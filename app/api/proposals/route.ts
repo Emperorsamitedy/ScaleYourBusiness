@@ -20,6 +20,7 @@ import { db } from "../../../db";
 import { fieldRecords, proposals } from "../../../db/schema";
 import { readEvidence, sourceFieldsOf } from "../../../lib/proposals/evidence";
 import { generateProposals } from "../../../lib/proposals/generate";
+import { proposePresence } from "../../../lib/presence/propose";
 import {
   ProposalError,
   approveProposal,
@@ -90,10 +91,29 @@ export async function POST(): Promise<NextResponse> {
   if (denied) return denied;
   try {
     const outcome = await generateProposals(profileId);
+    // TASKS-PRESENCE.md P-2: a missing website or page is proposed with the rest.
+    // Its own failure never costs the owner the proposals above.
+    const presence = await proposePresence(profileId).catch((error: unknown) => {
+      console.error(
+        JSON.stringify({
+          event: "presence_propose_failed",
+          profile_id: profileId,
+          ...logSafeError(error),
+        }),
+      );
+      return null;
+    });
     return NextResponse.json({
       created: outcome.created.length,
       blocked: outcome.blocked.length,
       skipped: outcome.skipped,
+      presence: presence
+        ? {
+            created: presence.created.length,
+            blocked: presence.blocked.length,
+            held: presence.held,
+          }
+        : null,
     });
   } catch (error) {
     return onError(error);

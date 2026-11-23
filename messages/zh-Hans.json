@@ -5900,6 +5900,83 @@
       "changes": "{count, plural, other {# 项更改}}"
     }
   },
+  "presence": {
+    "title": "客户在哪里找到您",
+    "lede": "人们在购买前会先查一查一家企业。以下是 ScaleX 找到的情况，以及它能和您一起搭建的东西。",
+    "place": {
+      "website": "网站",
+      "facebook": "Facebook 主页",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "已有",
+      "missing": "还没有",
+      "unknown": "尚不清楚"
+    },
+    "basis": {
+      "connected": "已连接用于发布。",
+      "salesChannel": "您的一个销售渠道在这里运作。",
+      "platforms": "您说过您在那里销售。",
+      "websiteAnswer": "来自您的回答：“{quote}”",
+      "noAddress": "您的回答中没有网址：“{quote}”",
+      "isSocial": "您给出的地址是另一个平台上的页面：“{quote}”",
+      "physicalOnly": "您说过这家企业只在线下经营。",
+      "socialNames": "您提到了它：“{quote}”",
+      "socialOther": "您关于社交媒体账户的回答中没有提到它：“{quote}”",
+      "saidUnknown": "您说过您不知道。",
+      "skipped": "您跳过了这个问题。",
+      "notAsked": "还没有问过。"
+    },
+    "answer": "去回答",
+    "build": {
+      "website": {
+        "title": "一个根据您的回答起草的网站",
+        "what": "一个页面，写明您的名称、您做什么、卖什么以及价格、营业时间和地点，都用您自己的话，并标明是在 AI 辅助下制作的。",
+        "who": "只有您能看到这份草稿。只有在您选定它放在哪里并同意之后，它才会上线。"
+      },
+      "meta": {
+        "title": "用于营销的 Facebook 主页和 Instagram",
+        "what": "名称、简介和 @用户名 已根据您的事实表准备好。Meta 只允许您本人在它自己的表单上创建它们，ScaleX 从不索要您的密码。",
+        "who": "一旦您连接它们，ScaleX 就会规划并起草您的帖子。每条帖子在您同意后发出，或在您设定的限制内自动发出。"
+      },
+      "tiktok": {
+        "title": "用于短视频的 TikTok 账户",
+        "what": "TikTok 只允许您本人在它自己的应用里创建这个账户，ScaleX 从不索要您的密码。",
+        "who": "一旦您连接它，ScaleX 就会规划并起草您的视频。每条视频在您同意后发出，或在您设定的限制内自动发出。"
+      }
+    },
+    "propose": "提出建议",
+    "proposing": "正在提出…",
+    "proposed": "已提出。它在“决定”中等待您同意。",
+    "openQueue": "打开“决定”",
+    "status": {
+      "pending": "已提出，正在等待您同意或拒绝。",
+      "approved": "您已同意。",
+      "rejected": "您已拒绝，因此不会再次提出。",
+      "blocked": "您自己的一条规则阻止了这项操作。"
+    },
+    "guide": "打开设置指南",
+    "failed": "没有成功。请再试一次。",
+    "site": {
+      "see": "查看页面",
+      "private": "只有您能看到这份草稿。",
+      "frame": "您的网站草稿",
+      "notReady": "这个页面首先需要企业的名称和它做什么。",
+      "offers": "我们提供",
+      "hours": "营业时间",
+      "findUs": "如何找到我们",
+      "label": "本页面在 AI 辅助下根据所有者本人的回答整理而成。"
+    },
+    "gap": {
+      "name": "企业名称",
+      "description": "企业做什么",
+      "business_type": "企业类型",
+      "offers": "您卖什么",
+      "opening_hours": "营业时间",
+      "address": "一个地址"
+    }
+  },
   "support": {
     "meta": {
       "title": "消息 · ScaleX"

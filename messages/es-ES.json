@@ -5900,6 +5900,83 @@
       "changes": "{count, plural, one {# cambio} many {# cambios} other {# cambios}}"
     }
   },
+  "presence": {
+    "title": "Dónde le encuentran los clientes",
+    "lede": "La gente busca un negocio antes de comprar. Esto es lo que ha encontrado ScaleX y lo que puede preparar con usted.",
+    "place": {
+      "website": "Sitio web",
+      "facebook": "Página de Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "Encontrado",
+      "missing": "Aún no existe",
+      "unknown": "Aún no se sabe"
+    },
+    "basis": {
+      "connected": "Conectado para publicar.",
+      "salesChannel": "Uno de sus canales de venta funciona ahí.",
+      "platforms": "Dijo que vende ahí.",
+      "websiteAnswer": "Según su respuesta: «{quote}»",
+      "noAddress": "Su respuesta no nombra ninguna dirección web: «{quote}»",
+      "isSocial": "La dirección que dio es una página en otra plataforma: «{quote}»",
+      "physicalOnly": "Dijo que el negocio solo es físico.",
+      "socialNames": "Lo nombró: «{quote}»",
+      "socialOther": "Su respuesta sobre las cuentas en redes sociales no lo nombra: «{quote}»",
+      "saidUnknown": "Dijo que no lo sabe.",
+      "skipped": "Se saltó la pregunta.",
+      "notAsked": "Aún no se ha preguntado."
+    },
+    "answer": "Responder",
+    "build": {
+      "website": {
+        "title": "Un sitio web, redactado a partir de sus respuestas",
+        "what": "Una página con su nombre, lo que hace, lo que vende y a qué precio, cuándo abre y dónde, con sus propias palabras y marcada como hecha con ayuda de IA.",
+        "who": "Solo usted ve el borrador. Se publica en la red solo cuando haya elegido dónde vive y haya dicho que sí."
+      },
+      "meta": {
+        "title": "Una página de Facebook e Instagram para el marketing",
+        "what": "El nombre, la biografía y el @nombre están listos a partir de su ficha de datos. Meta solo le deja crearlos a usted, en sus propios formularios, y ScaleX nunca le pide la contraseña.",
+        "who": "En cuanto los conecte, ScaleX planifica y redacta sus publicaciones. Cada una sale con su sí, o sola dentro de los límites que usted fije."
+      },
+      "tiktok": {
+        "title": "Una cuenta de TikTok para vídeos cortos",
+        "what": "TikTok solo le deja crear la cuenta a usted, en su propia aplicación, y ScaleX nunca le pide la contraseña.",
+        "who": "En cuanto la conecte, ScaleX planifica y redacta sus vídeos. Cada uno sale con su sí, o solo dentro de los límites que usted fije."
+      }
+    },
+    "propose": "Proponerlo",
+    "proposing": "Proponiendo…",
+    "proposed": "Propuesto. Espera su sí en Decisiones.",
+    "openQueue": "Abrir Decisiones",
+    "status": {
+      "pending": "Propuesto, a la espera de su sí o su no.",
+      "approved": "Dijo que sí.",
+      "rejected": "Dijo que no, así que no se volverá a proponer.",
+      "blocked": "Una de sus propias reglas lo impide."
+    },
+    "guide": "Abrir la guía de configuración",
+    "failed": "No ha funcionado. Inténtelo de nuevo.",
+    "site": {
+      "see": "Ver la página",
+      "private": "Solo usted ve este borrador.",
+      "frame": "Borrador de su sitio web",
+      "notReady": "La página necesita primero el nombre del negocio y lo que hace.",
+      "offers": "Lo que ofrecemos",
+      "hours": "Horario",
+      "findUs": "Dónde encontrarnos",
+      "label": "Esta página se preparó con ayuda de IA a partir de las propias respuestas del propietario."
+    },
+    "gap": {
+      "name": "El nombre del negocio",
+      "description": "Lo que hace el negocio",
+      "business_type": "El tipo de negocio",
+      "offers": "Lo que vende",
+      "opening_hours": "Horario",
+      "address": "Una dirección"
+    }
+  },
   "support": {
     "meta": {
       "title": "Mensajes · ScaleX"

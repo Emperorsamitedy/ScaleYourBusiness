@@ -88,4 +88,5 @@ holds (a Page id; an Instagram account id or none).
 X (Twitter) and TikTok accounts: both forbid or lack automated creation, and
 SYB publishes to neither through a Page. Google Business Profile: a listing is
 claimed and verified by post or phone, a different road; not part of this
-guide.
+guide. Both are taken up, with their own facts read, in
+`specs/presence-v1.md`.

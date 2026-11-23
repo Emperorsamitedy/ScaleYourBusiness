@@ -489,3 +489,98 @@
 .st-cap::first-letter {
   text-transform: uppercase;
 }
+
+/* Where customers can find you (TASKS-PRESENCE.md P-1 to P-3): shown only
+   when the business lacks a website or a page, or nobody knows yet. */
+.pr-card {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border-radius: var(--r-card);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pr-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.pr-lede {
+  margin: 0 0 14px;
+  color: var(--sheet-ink-2);
+}
+.pr-places {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.pr-place {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 8em) minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--sheet-rule, var(--desk-rule));
+}
+.pr-name {
+  font-weight: 600;
+}
+.pr-state {
+  font-size: 13px;
+}
+.pr-place.missing .pr-state {
+  color: var(--drift);
+}
+.pr-place.unknown .pr-state {
+  color: var(--sheet-ink-2);
+}
+.pr-basis {
+  color: var(--sheet-ink-2);
+  overflow-wrap: anywhere;
+}
+.pr-build {
+  margin: 0 0 14px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--sheet-rule, var(--desk-rule));
+}
+.pr-build p {
+  margin: 0 0 8px;
+}
+.pr-build-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.pr-who,
+.pr-private,
+.pr-status {
+  color: var(--sheet-ink-2);
+}
+.pr-propose {
+  min-height: 44px;
+}
+.pr-frame {
+  display: block;
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--sheet-rule, var(--desk-rule));
+  border-radius: var(--r-ctl, 0);
+  background: #fff;
+}
+.pr-gaps {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+.pr-notice {
+  margin: 8px 0 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .pr-place {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pr-basis {
+    grid-column: 1 / -1;
+  }
+}

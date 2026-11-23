@@ -38,6 +38,7 @@ import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { SiteAuditSheet } from "./SiteAuditSheet";
+import { PresenceSection } from "./PresenceSection";
 import { bareUrl, dayWord, euroLine, measuredValue, pagePath } from "./site-view";
 import { Logo } from "../brand/Mark";
 
@@ -397,6 +398,8 @@ export function SiteScreen({
             : tr("head.noCheck")}
       </PageHead>
       <ToolIntro tool="site" />
+
+      <PresenceSection />
 
       <Glance
         measured={measured.audit}

@@ -5900,6 +5900,83 @@
       "changes": "{count, plural, one {# change} other {# changes}}"
     }
   },
+  "presence": {
+    "title": "Where customers can find you",
+    "lede": "People look a business up before they buy. Here is what ScaleX found, and what it can set up with you.",
+    "place": {
+      "website": "Website",
+      "facebook": "Facebook Page",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "Found",
+      "missing": "Not there yet",
+      "unknown": "Not known yet"
+    },
+    "basis": {
+      "connected": "Connected for publishing.",
+      "salesChannel": "One of your sales channels runs on it.",
+      "platforms": "You said you sell there.",
+      "websiteAnswer": "From your answer: “{quote}”",
+      "noAddress": "Your answer names no web address: “{quote}”",
+      "isSocial": "The address you gave is a page on another platform: “{quote}”",
+      "physicalOnly": "You said the business is physical only.",
+      "socialNames": "You named it: “{quote}”",
+      "socialOther": "Your answer about social accounts doesn't name it: “{quote}”",
+      "saidUnknown": "You said you don't know.",
+      "skipped": "You skipped the question.",
+      "notAsked": "Not asked yet."
+    },
+    "answer": "Answer it",
+    "build": {
+      "website": {
+        "title": "A website, drafted from your answers",
+        "what": "One page with your name, what you do, what you sell and at what price, when you're open and where, in your own words, labelled as made with AI assistance.",
+        "who": "Only you can see the draft. It goes on the web only after you've chosen where it lives and said yes."
+      },
+      "meta": {
+        "title": "A Facebook Page and Instagram for marketing",
+        "what": "The name, the bio and the @name are ready from your fact sheet. Meta lets only you create them, on its own forms, and ScaleX never asks for your password.",
+        "who": "Once you connect them, ScaleX plans and drafts your posts. Each goes out on your yes, or on its own within limits you set."
+      },
+      "tiktok": {
+        "title": "A TikTok account for short videos",
+        "what": "TikTok lets only you create the account, in its own app, and ScaleX never asks for your password.",
+        "who": "Once you connect it, ScaleX plans and drafts your videos. Each goes out on your yes, or on its own within limits you set."
+      }
+    },
+    "propose": "Propose it",
+    "proposing": "Proposing…",
+    "proposed": "Proposed. It waits for your yes in Decisions.",
+    "openQueue": "Open Decisions",
+    "status": {
+      "pending": "Proposed, waiting for your yes or no.",
+      "approved": "You said yes.",
+      "rejected": "You said no, so it won't be proposed again.",
+      "blocked": "One of your own rules stops this."
+    },
+    "guide": "Open the guided set-up",
+    "failed": "That didn't work. Try again.",
+    "site": {
+      "see": "See the page",
+      "private": "Only you can see this draft.",
+      "frame": "Draft of your website",
+      "notReady": "The page needs the business's name and what it does first.",
+      "offers": "What we offer",
+      "hours": "Opening hours",
+      "findUs": "Where to find us",
+      "label": "This page was put together with AI assistance from the owner's own answers."
+    },
+    "gap": {
+      "name": "The business's name",
+      "description": "What the business does",
+      "business_type": "The kind of business",
+      "offers": "What you sell",
+      "opening_hours": "Opening hours",
+      "address": "An address"
+    }
+  },
   "support": {
     "meta": {
       "title": "Messages · ScaleX"
