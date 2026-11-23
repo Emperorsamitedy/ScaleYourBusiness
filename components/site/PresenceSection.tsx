@@ -25,7 +25,7 @@ import { useTr } from "../sheet/useTr";
 interface View {
   states: PresenceState[];
   site: SiteDraft;
-  proposals: Partial<Record<PresenceTarget, { id: string; status: string }>>;
+  proposals: Partial<Record<PresenceTarget, { id: string; status: string; taken_down: boolean }>>;
   /** The page ScaleX hosts for the business (P-4a), or null. */
   live: { slug: string; published_at: string } | null;
 }
@@ -77,7 +77,9 @@ export function PresenceSection() {
   const open = view.states.filter((s) => s.state !== "present");
   const website = view.proposals.website;
   const canPublish =
-    !view.live && (website?.status === "approved" || website?.status === "executed");
+    !view.live &&
+    website?.taken_down !== true &&
+    (website?.status === "approved" || website?.status === "executed");
   if (open.length === 0 && !view.live && !canPublish) return null;
 
   /** Publish now or take down: both run through the engine on the server. */
@@ -202,11 +204,13 @@ export function PresenceSection() {
 
       {PRESENCE_TARGETS.filter((t) => missing(t).length > 0).map((target) => {
         const p = view.proposals[target];
-        const settled = p && p.status !== "expired";
+        // A page taken down may be proposed again (P-4a); so may one that expired.
+        const settled = p && p.status !== "expired" && !p.taken_down;
         return (
           <div key={target} className="pr-build">
             <h3 className="pr-build-title">{tr(`build.${target}.title`)}</h3>
             <p>{tr(`build.${target}.what`)}</p>
+            {p?.taken_down && <p className="pr-status">{tr("live.downNote")}</p>}
             <p className="pr-who">{tr(`build.${target}.who`)}</p>
             {settled ? (
               <p className="pr-status">

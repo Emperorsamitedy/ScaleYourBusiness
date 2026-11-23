@@ -5987,7 +5987,8 @@
       "readyNote": "Elle est mise en ligne au prochain passage, ou tout de suite.",
       "publish": "La mettre en ligne maintenant",
       "published": "Elle est en ligne.",
-      "notYet": "Elle n’a pas été mise en ligne cette fois. Elle reste validée et un nouvel essai a lieu au prochain passage."
+      "notYet": "Elle n’a pas été mise en ligne cette fois. Elle reste validée et un nouvel essai a lieu au prochain passage.",
+      "downNote": "Vous avez retiré la page. Proposez-la à nouveau pour la remettre en ligne, rédigée à partir de vos réponses telles qu’elles sont maintenant."
     }
   },
   "support": {

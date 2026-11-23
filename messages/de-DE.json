@@ -5987,7 +5987,8 @@
       "readyNote": "Sie geht beim nächsten Durchlauf online oder jetzt gleich.",
       "publish": "Jetzt online stellen",
       "published": "Sie ist online.",
-      "notYet": "Diesmal ging sie nicht online. Die Freigabe bleibt bestehen, und beim nächsten Durchlauf wird es erneut versucht."
+      "notYet": "Diesmal ging sie nicht online. Die Freigabe bleibt bestehen, und beim nächsten Durchlauf wird es erneut versucht.",
+      "downNote": "Sie haben die Seite offline genommen. Schlagen Sie sie erneut vor, um sie wieder online zu stellen, entworfen aus Ihren Antworten, wie sie jetzt sind."
     }
   },
   "support": {

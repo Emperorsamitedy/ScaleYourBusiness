@@ -29,7 +29,7 @@
 
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
-import { businessProfiles, proposals } from "../../db/schema";
+import { businessProfiles, executions, proposals } from "../../db/schema";
 import { careState } from "../care/day-zero";
 import type { ScenarioBlock, ScenarioOutcome } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -213,12 +213,14 @@ export async function proposePresence(
   for (const { target, missing } of targets) {
     const ref = presenceRef(target);
     const [last] = await db
-      .select({ status: proposals.status })
+      .select({ id: proposals.id, status: proposals.status })
       .from(proposals)
       .where(and(eq(proposals.profile_id, profileId), eq(proposals.originating_finding, ref)))
       .orderBy(desc(proposals.created_at))
       .limit(1);
-    if (last && SETTLED.has(last.status)) {
+    // P-4a: a page the owner took down may be proposed again, drafted from the answers as they are now.
+    const takenDown = last ? await wasTakenDown(last.id) : false;
+    if (last && SETTLED.has(last.status) && !takenDown) {
       out.skipped.push({
         ref,
         reason: last.status === "rejected" ? "you declined this before" : "already proposed",
@@ -292,20 +294,30 @@ export async function proposePresence(
   return out;
 }
 
+/** Whether this proposal's execution was undone (a page taken down). Reads only. */
+async function wasTakenDown(proposalId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ status: executions.status })
+    .from(executions)
+    .where(eq(executions.proposal_id, proposalId));
+  return row?.status === "undone";
+}
+
 /** The latest presence proposal per target, for the screen: its id and status, or none. */
 export async function presenceProposals(
   profileId: string,
-): Promise<Partial<Record<PresenceTarget, { id: string; status: string }>>> {
+): Promise<Partial<Record<PresenceTarget, { id: string; status: string; taken_down: boolean }>>> {
   const rows = await db
     .select({ id: proposals.id, status: proposals.status, ref: proposals.originating_finding })
     .from(proposals)
     .where(and(eq(proposals.profile_id, profileId), eq(proposals.module, PRESENCE_MODULE)))
     .orderBy(desc(proposals.created_at));
-  const out: Partial<Record<PresenceTarget, { id: string; status: string }>> = {};
+  const out: Partial<Record<PresenceTarget, { id: string; status: string; taken_down: boolean }>> =
+    {};
   for (const r of rows) {
     const target = (r.ref ?? "").replace(/^presence:/, "") as PresenceTarget;
     if (!(target in out) && (target === "website" || target === "meta" || target === "tiktok")) {
-      out[target] = { id: r.id, status: r.status };
+      out[target] = { id: r.id, status: r.status, taken_down: await wasTakenDown(r.id) };
     }
   }
   return out;

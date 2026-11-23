@@ -163,6 +163,11 @@ describe("a business's first website, from proposal to the web and back", () => 
       .where(eq(presenceSites.profile_id, s.profile_id));
     expect(rows).toHaveLength(1);
     expect(rows[0]!.taken_down_at).not.toBeNull();
+
+    // A page taken down can be proposed again, drafted from the answers as they are now.
+    const again = await proposePresence(s.profile_id, { locale: "en", limitLlm: noLimits });
+    expect(again.created.map((p) => p.originating_finding)).toEqual(["presence:website"]);
+    expect(again.created[0]!.id).not.toBe(proposal.id);
   });
 
   it("serves no page for an address that was never live or is not an address", async () => {

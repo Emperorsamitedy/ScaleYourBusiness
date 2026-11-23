@@ -5987,7 +5987,8 @@
       "readyNote": "It goes up on the next run, or now.",
       "publish": "Put it up now",
       "published": "It's live.",
-      "notYet": "It didn't go up this time. It stays approved and is tried again on the next run."
+      "notYet": "It didn't go up this time. It stays approved and is tried again on the next run.",
+      "downNote": "You took the page down. Propose it again to put it back up, drafted from your answers as they are now."
     }
   },
   "support": {

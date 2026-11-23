@@ -5987,7 +5987,8 @@
       "readyNote": "Se publica en la próxima ejecución, o ahora mismo.",
       "publish": "Publicarla ahora",
       "published": "Está publicada.",
-      "notYet": "Esta vez no se publicó. Sigue aprobada y se vuelve a intentar en la próxima ejecución."
+      "notYet": "Esta vez no se publicó. Sigue aprobada y se vuelve a intentar en la próxima ejecución.",
+      "downNote": "Retiró la página. Vuelva a proponerla para publicarla de nuevo, redactada a partir de sus respuestas tal como están ahora."
     }
   },
   "support": {

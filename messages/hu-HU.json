@@ -5987,7 +5987,8 @@
       "readyNote": "A következő futáskor kerül fel, vagy most azonnal.",
       "publish": "Feltöltés most",
       "published": "Elérhető.",
-      "notYet": "Most nem került fel. Jóváhagyva marad, és a következő futáskor újra megpróbáljuk."
+      "notYet": "Most nem került fel. Jóváhagyva marad, és a következő futáskor újra megpróbáljuk.",
+      "downNote": "Levette az oldalt. Javasolja újra, hogy ismét felkerüljön, a mostani válaszaiból megírva."
     }
   },
   "support": {
