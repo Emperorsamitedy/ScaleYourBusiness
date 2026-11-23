@@ -5,9 +5,9 @@
 // connected is what the publishing connections already hold. Reads only: no
 // request goes to a platform from here, and no model is called.
 
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
-import { channels, offers } from "../../db/schema";
+import { channels, offers, presenceSites } from "../../db/schema";
 import { loadFactWords } from "../bank/words";
 import { metaAssets, tiktokAssets } from "../content/publish";
 import { enumCode } from "../core/enum-value";
@@ -51,6 +51,10 @@ export async function loadPresenceFacts(
     metaAssets(accountId).catch(() => null),
     tiktokAssets(accountId).catch(() => null),
   ]);
+  const [hosted] = await db
+    .select({ id: presenceSites.id })
+    .from(presenceSites)
+    .where(and(eq(presenceSites.profile_id, profileId), isNull(presenceSites.taken_down_at)));
   const channelList = await Promise.all(
     spine.map(async (c) => {
       const [t, p] = await Promise.all([
@@ -71,6 +75,7 @@ export async function loadPresenceFacts(
       instagram: meta !== null && meta.ig_user_id !== null,
       tiktok: tiktok !== null,
     },
+    hosted: hosted !== undefined,
   };
 }
 

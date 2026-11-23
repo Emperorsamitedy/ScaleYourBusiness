@@ -99,8 +99,11 @@ depend on it:
 - It is one self-contained HTML document: no script, no form, no outside
   request, the owner's words escaped. The owner sees it in a frame with every
   permission off (`sandbox=""`).
-- Nothing puts it on the public web. That waits for the owner's answer on
-  where it lives and for the real-write gate (`SESSION_D_REAL_WRITES`).
+- It goes public only after the owner approves it, at `/s/<slug>` on ScaleX's
+  own address (P-4, decided 2026-11-23), through the execution engine as the
+  `presence_site` provider; taking it down is the engine's undo, and the row is
+  kept. The public route serves only a live page and lets nothing but its own
+  inline style load.
 
 ## Who does what
 
@@ -110,6 +113,6 @@ depend on it:
 | Propose building it                   | ScaleX: one `channel_expansion` proposal                 | ScaleX: one proposal for both                                       | ScaleX: one proposal                      |
 | Say yes                               | the owner, in Decisions                                  | the owner                                                           | the owner                                 |
 | Prepare it                            | ScaleX: the page from the fact sheet                     | ScaleX: name, category hint, bio, @name (G-1)                       | ScaleX: the same kit                      |
-| Create the account                    | none needed: the address is the open question (P-4)       | **the owner**, on Meta's own forms (Developer Policies 11.5)        | **the owner**, in TikTok's app            |
+| Create the account                    | none needed: ScaleX hosts it at `/s/<slug>`              | **the owner**, on Meta's own forms (Developer Policies 11.5)        | **the owner**, in TikTok's app            |
 | Connect it                            | none                                                     | the owner gives publishing access on Connections (write consent, rule 13) | the owner, on Connections                 |
 | Run it                                | ScaleX keeps the page in step with the fact sheet, on approval | ScaleX plans and drafts posts; each runs on approval, or at station 4 within caps | the same                                  |

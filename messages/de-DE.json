@@ -5926,14 +5926,15 @@
       "socialOther": "Ihre Antwort zu Social-Media-Konten nennt es nicht: „{quote}“",
       "saidUnknown": "Sie haben gesagt, dass Sie es nicht wissen.",
       "skipped": "Sie haben die Frage übersprungen.",
-      "notAsked": "Noch nicht gefragt."
+      "notAsked": "Noch nicht gefragt.",
+      "hosted": "ScaleX stellt Ihre Seite bereit."
     },
     "answer": "Beantworten",
     "build": {
       "website": {
         "title": "Eine Website, aus Ihren Antworten entworfen",
         "what": "Eine Seite mit Ihrem Namen, dem, was Sie tun, was Sie verkaufen und zu welchem Preis, wann und wo Sie geöffnet haben, in Ihren eigenen Worten und als mit KI-Unterstützung erstellt gekennzeichnet.",
-        "who": "Nur Sie sehen den Entwurf. Ins Netz geht er erst, wenn Sie gewählt haben, wo er liegt, und Ja gesagt haben."
+        "who": "Mit Ihrer Freigabe geht genau diese Seite unter einer ScaleX-Adresse ins Netz. Das kostet nichts und braucht keine eigene Domain, und Sie können sie jederzeit offline nehmen."
       },
       "meta": {
         "title": "Eine Facebook-Seite und Instagram fürs Marketing",
@@ -5960,7 +5961,7 @@
     "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
     "site": {
       "see": "Die Seite ansehen",
-      "private": "Nur Sie sehen diesen Entwurf.",
+      "private": "Nur Sie sehen diesen Entwurf, bis Sie ihn freigeben.",
       "frame": "Entwurf Ihrer Website",
       "notReady": "Die Seite braucht zuerst den Namen des Unternehmens und was es tut.",
       "offers": "Unser Angebot",
@@ -5975,6 +5976,18 @@
       "offers": "Was Sie verkaufen",
       "opening_hours": "Öffnungszeiten",
       "address": "Eine Adresse"
+    },
+    "live": {
+      "title": "Ihre Seite ist online",
+      "note": "Das ist genau die Seite, die Sie freigegeben haben. Nehmen Sie sie offline, wann immer Sie möchten: Sie bleibt gespeichert und kann wieder online gehen.",
+      "takeDown": "Offline nehmen",
+      "takenDown": "Offline genommen. Sie bleibt gespeichert und kann wieder online gehen.",
+      "working": "Einen Moment…",
+      "readyTitle": "Ihre Seite ist freigegeben",
+      "readyNote": "Sie geht beim nächsten Durchlauf online oder jetzt gleich.",
+      "publish": "Jetzt online stellen",
+      "published": "Sie ist online.",
+      "notYet": "Diesmal ging sie nicht online. Die Freigabe bleibt bestehen, und beim nächsten Durchlauf wird es erneut versucht."
     }
   },
   "support": {
@@ -9722,7 +9735,8 @@
       "followup_email": "Nachfass-E-Mails zu ruhigen Deals",
       "purchase_order": "Bestellungen bei Lieferanten",
       "google_business_reviews": "Antworten auf Google-Bewertungen",
-      "shopify_write": "Änderungen in Ihrem Shopify-Shop"
+      "shopify_write": "Änderungen in Ihrem Shopify-Shop",
+      "presence_site": "Ihre einseitige Website"
     },
     "kicker": "Entscheidungen · Was Lex tun darf",
     "col": {

@@ -5926,14 +5926,15 @@
       "socialOther": "您关于社交媒体账户的回答中没有提到它：“{quote}”",
       "saidUnknown": "您说过您不知道。",
       "skipped": "您跳过了这个问题。",
-      "notAsked": "还没有问过。"
+      "notAsked": "还没有问过。",
+      "hosted": "您的页面由 ScaleX 托管。"
     },
     "answer": "去回答",
     "build": {
       "website": {
         "title": "一个根据您的回答起草的网站",
         "what": "一个页面，写明您的名称、您做什么、卖什么以及价格、营业时间和地点，都用您自己的话，并标明是在 AI 辅助下制作的。",
-        "who": "只有您能看到这份草稿。只有在您选定它放在哪里并同意之后，它才会上线。"
+        "who": "一经您批准，正是这个页面会以 ScaleX 地址上线。不收费，也不需要域名，您随时可以把它撤下。"
       },
       "meta": {
         "title": "用于营销的 Facebook 主页和 Instagram",
@@ -5960,7 +5961,7 @@
     "failed": "没有成功。请再试一次。",
     "site": {
       "see": "查看页面",
-      "private": "只有您能看到这份草稿。",
+      "private": "在您批准之前，只有您能看到这份草稿。",
       "frame": "您的网站草稿",
       "notReady": "这个页面首先需要企业的名称和它做什么。",
       "offers": "我们提供",
@@ -5975,6 +5976,18 @@
       "offers": "您卖什么",
       "opening_hours": "营业时间",
       "address": "一个地址"
+    },
+    "live": {
+      "title": "您的页面已上线",
+      "note": "这正是您批准的页面。随时都可以撤下：它会被保留，也可以重新上线。",
+      "takeDown": "撤下",
+      "takenDown": "已撤下。它会被保留，也可以重新上线。",
+      "working": "请稍候…",
+      "readyTitle": "您的页面已获批准",
+      "readyNote": "它会在下一次运行时上线，或者现在就上线。",
+      "publish": "现在上线",
+      "published": "已上线。",
+      "notYet": "这次没有上线。批准仍然有效，下一次运行时会再试一次。"
     }
   },
   "support": {
@@ -9722,7 +9735,8 @@
       "followup_email": "停滞交易的跟进邮件",
       "purchase_order": "向供应商下单",
       "google_business_reviews": "回复 Google 评价",
-      "shopify_write": "Shopify 店铺的修改"
+      "shopify_write": "Shopify 店铺的修改",
+      "presence_site": "您的单页网站"
     },
     "kicker": "决定 · Lex 可以做什么",
     "col": {

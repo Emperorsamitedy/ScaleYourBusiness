@@ -41,6 +41,18 @@ describe("a website", () => {
     });
   });
 
+  it("is present once ScaleX hosts its page, whatever was answered (P-4a)", () => {
+    const s = byKind(
+      detectPresence(facts({ type: said("physical_only"), hosted: true })),
+      "website",
+    );
+    expect(s).toEqual({
+      kind: "website",
+      state: "present",
+      basis: { field: "presence_sites", how: "hosted" },
+    });
+  });
+
   it("is present when a sales channel runs on it, whatever was typed", () => {
     const s = byKind(
       detectPresence(facts({ channels: [{ type: "website", platform: "own_website" }] })),

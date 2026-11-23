@@ -120,6 +120,8 @@ describe("a business with no website and no pages", () => {
   it("gets one proposal per thing to build, each logged, each saying it only records a yes", async () => {
     const s = await business();
     await answer(s.profile_id, "presence.type", "physical_only");
+    await answer(s.profile_id, "identity.legal_name", "Anna's Bakery");
+    await answer(s.profile_id, "identity.description", "Sourdough every morning.");
     await answer(s.profile_id, "marketing.social_accounts", "none yet");
 
     const out = await proposePresence(s.profile_id, { limitLlm: noLimits });
@@ -134,10 +136,25 @@ describe("a business with no website and no pages", () => {
     for (const p of got) {
       expect(p.status).toBe("pending");
       expect(p.module).toBe("presence");
-      const action = p.action as { kind: string; detail: { draft_only: boolean; sending: string } };
+      const action = p.action as {
+        kind: string;
+        detail: {
+          draft_only?: boolean;
+          execute_on_approval?: boolean;
+          site?: unknown;
+          sending: string;
+        };
+      };
       expect(action.kind).toBe("channel_expansion");
-      expect(action.detail.draft_only).toBe(true);
-      expect(action.detail.sending).toMatch(/^Approving records your yes\./);
+      if (p.originating_finding === "presence:website") {
+        // P-4a: the website proposal carries the exact page, and runs on approval.
+        expect(action.detail.execute_on_approval).toBe(true);
+        expect(action.detail.site).toBeTruthy();
+        expect(action.detail.sending).toMatch(/^Approving puts this exact page on the web/);
+      } else {
+        expect(action.detail.draft_only).toBe(true);
+        expect(action.detail.sending).toMatch(/^Approving records your yes\./);
+      }
       expect(action.detail.sending).not.toMatch(
         /I (create|made|will create) (the|your|an?) (account|page)/i,
       );
@@ -180,6 +197,8 @@ describe("a business with no website and no pages", () => {
   it("proposes one target when asked for one", async () => {
     const s = await business();
     await answer(s.profile_id, "presence.type", "physical_only");
+    await answer(s.profile_id, "identity.legal_name", "Anna's Bakery");
+    await answer(s.profile_id, "identity.description", "Sourdough every morning.");
     await answer(s.profile_id, "marketing.social_accounts", "none");
     const out = await proposePresence(s.profile_id, { only: "website", limitLlm: noLimits });
     expect(out.created.map((p) => p.originating_finding)).toEqual(["presence:website"]);
@@ -219,6 +238,8 @@ describe("what is not proposed", () => {
   it("a declined one is not proposed again", async () => {
     const s = await business();
     await answer(s.profile_id, "presence.type", "physical_only");
+    await answer(s.profile_id, "identity.legal_name", "Anna's Bakery");
+    await answer(s.profile_id, "identity.description", "Sourdough every morning.");
     await answer(s.profile_id, "marketing.social_accounts", "Instagram, Facebook and TikTok");
     const [first] = (await proposePresence(s.profile_id, { limitLlm: noLimits })).created;
     expect(first?.originating_finding).toBe("presence:website");

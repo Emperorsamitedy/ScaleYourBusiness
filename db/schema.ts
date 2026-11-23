@@ -6043,3 +6043,41 @@ export const labellingRecords = pgTable(
     index("labelling_records_item_idx").on(t.content_item_id),
   ],
 );
+
+/* ---------- Presence — a business's own one-page site (TASKS-PRESENCE.md P-4a) ---------- */
+
+/**
+ * A one-page site ScaleX hosts for a business that had none, at /s/<slug>.
+ * The page is exactly what the owner approved: the HTML is copied from the
+ * approved presence:website proposal by the presence_site provider, inside
+ * the execution engine, and never rendered again from the live fact sheet.
+ * Taking it down (the engine's undo, rule 16) sets taken_down_at and keeps
+ * the row. At most one live page per business, and a slug names one live page.
+ */
+export const presenceSites = pgTable(
+  "presence_sites",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** The approved proposal whose page this is. */
+    proposal_id: uuid("proposal_id")
+      .notNull()
+      .references(() => proposals.id),
+    slug: text("slug").notNull(),
+    html: text("html").notNull(),
+    published_at: timestamp("published_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    taken_down_at: timestamp("taken_down_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("presence_sites_live_slug_uq")
+      .on(t.slug)
+      .where(sql`taken_down_at IS NULL`),
+    uniqueIndex("presence_sites_live_profile_uq")
+      .on(t.profile_id)
+      .where(sql`taken_down_at IS NULL`),
+  ],
+);

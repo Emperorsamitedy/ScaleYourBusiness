@@ -55,11 +55,14 @@ export interface PresenceFacts {
   channels: readonly { type: string | null; platform: string | null }[];
   /** What the publishing connections hold today. */
   connected: { facebook: boolean; instagram: boolean; tiktok: boolean };
+  /** A page ScaleX hosts for the business is live (P-4a); optional, false when absent. */
+  hosted?: boolean;
 }
 
 /** How a state was worked out: a code the screen words in the reader's language. */
 export type BasisHow =
   | "connected"
+  | "hosted"
   | "sales_channel"
   | "platforms_answer"
   | "website_answer"
@@ -178,6 +181,9 @@ const notAnswered = (f: FactRead, field: string, question: string, kind: Presenc
 
 function website(facts: PresenceFacts): PresenceState {
   const kind = "website" as const;
+  if (facts.hosted) {
+    return { kind, state: "present", basis: { field: "presence_sites", how: "hosted" } };
+  }
   const channel = facts.channels.find((c) => c.platform === "own_website" || c.type === "website");
   if (channel) {
     return {

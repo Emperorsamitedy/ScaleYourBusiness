@@ -25,6 +25,7 @@ import { followUpExecutor } from "./followup-email";
 import { tiktokAdsExecutor } from "./tiktok-ads";
 import { shopifyWriteExecutor } from "./shopify";
 import { tiktokPublishExecutor } from "./tiktok";
+import { presenceSiteExecutor } from "./presence-site";
 
 const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   fixture: fixtureExecutor,
@@ -46,6 +47,8 @@ const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   tiktok_ads: tiktokAdsExecutor,
   // D6 (2026-11-16): page words, bundles and markdowns on a Shopify store, each reversible.
   shopify_write: shopifyWriteExecutor,
+  // P-4a (owner, 2026-11-23): the one page a business approved, on ScaleX's own address.
+  presence_site: presenceSiteExecutor,
 };
 
 export class UnknownExecutionProviderError extends Error {

@@ -5926,14 +5926,15 @@
       "socialOther": "Your answer about social accounts doesn't name it: “{quote}”",
       "saidUnknown": "You said you don't know.",
       "skipped": "You skipped the question.",
-      "notAsked": "Not asked yet."
+      "notAsked": "Not asked yet.",
+      "hosted": "ScaleX hosts your page."
     },
     "answer": "Answer it",
     "build": {
       "website": {
         "title": "A website, drafted from your answers",
         "what": "One page with your name, what you do, what you sell and at what price, when you're open and where, in your own words, labelled as made with AI assistance.",
-        "who": "Only you can see the draft. It goes on the web only after you've chosen where it lives and said yes."
+        "who": "Approving puts this exact page on the web at a ScaleX address. It costs nothing and needs no domain, and you can take it down at any time."
       },
       "meta": {
         "title": "A Facebook Page and Instagram for marketing",
@@ -5960,7 +5961,7 @@
     "failed": "That didn't work. Try again.",
     "site": {
       "see": "See the page",
-      "private": "Only you can see this draft.",
+      "private": "Only you can see this draft until you approve it.",
       "frame": "Draft of your website",
       "notReady": "The page needs the business's name and what it does first.",
       "offers": "What we offer",
@@ -5975,6 +5976,18 @@
       "offers": "What you sell",
       "opening_hours": "Opening hours",
       "address": "An address"
+    },
+    "live": {
+      "title": "Your page is live",
+      "note": "This is exactly the page you approved. Take it down whenever you like: it is kept and can go back up.",
+      "takeDown": "Take it down",
+      "takenDown": "Taken down. It is kept, and can go back up.",
+      "working": "One moment…",
+      "readyTitle": "Your page is approved",
+      "readyNote": "It goes up on the next run, or now.",
+      "publish": "Put it up now",
+      "published": "It's live.",
+      "notYet": "It didn't go up this time. It stays approved and is tried again on the next run."
     }
   },
   "support": {
@@ -9722,7 +9735,8 @@
       "followup_email": "Follow-ups on quiet deals",
       "purchase_order": "Orders to suppliers",
       "google_business_reviews": "Replies to Google reviews",
-      "shopify_write": "Changes in your Shopify store"
+      "shopify_write": "Changes in your Shopify store",
+      "presence_site": "Your one-page website"
     },
     "kicker": "Decisions · What Lex may do",
     "col": {

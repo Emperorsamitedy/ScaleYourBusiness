@@ -282,6 +282,35 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
           },
         ],
       },
+      // TASKS-PRESENCE.md P-4a (the owner, 2026-11-23: "open and actually
+      // working"): the one page a business approved, on ScaleX's own address.
+      // One write scope, one reversible op (taking it down is the undo), and
+      // two consent lines: what SYB may do, and what it never does.
+      presence_site: {
+        label: "Your one-page site (hosted by ScaleX)",
+        write_scopes: ["site.publish_page"],
+        readback_scopes: [],
+        operations: [
+          {
+            op: "publish_site",
+            description:
+              "Put the one page you approved on the web at its ScaleX address, exactly as approved.",
+            reversible: true,
+          },
+        ],
+        consent: [
+          {
+            scope: "site.publish_page",
+            grant: "your approval of the page (ScaleX's own address)",
+            why: "ScaleX may put the page you approved on the web at its ScaleX address, and takes it down when you say.",
+          },
+          {
+            scope: "site.publish_page",
+            grant: "your approval of the page (ScaleX's own address)",
+            why: "ScaleX never changes a word of it without a new approval, and never buys a domain or anything else in your name.",
+          },
+        ],
+      },
       // P6-04, 2026-11-08 (rule 27 amended by the owner): an approved purchase
       // order, emailed to the supplier. One write scope, one irreversible op
       // (a sent email can't be recalled), and two consent lines: what SYB

@@ -584,3 +584,23 @@
     grid-column: 1 / -1;
   }
 }
+.pr-live {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-ctl, 0);
+  box-shadow: inset 0 0 0 1px var(--sheet-rule, var(--desk-rule));
+}
+.pr-live p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.pr-takedown {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sheet-ink);
+  border-radius: var(--r-ctl, 0);
+  background: transparent;
+  color: var(--sheet-ink);
+  font: inherit;
+  cursor: pointer;
+}

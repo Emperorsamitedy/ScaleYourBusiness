@@ -5926,14 +5926,15 @@
       "socialOther": "Votre réponse sur les comptes de réseaux sociaux ne le nomme pas : « {quote} »",
       "saidUnknown": "Vous avez dit ne pas savoir.",
       "skipped": "Vous avez passé la question.",
-      "notAsked": "Pas encore demandé."
+      "notAsked": "Pas encore demandé.",
+      "hosted": "ScaleX héberge votre page."
     },
     "answer": "Y répondre",
     "build": {
       "website": {
         "title": "Un site web, rédigé à partir de vos réponses",
         "what": "Une page avec votre nom, ce que vous faites, ce que vous vendez et à quel prix, quand vous êtes ouvert et où, avec vos propres mots, signalée comme faite avec l’aide de l’IA.",
-        "who": "Vous seul voyez le brouillon. Il n’est mis en ligne qu’une fois choisi l’endroit où il vit, et après votre oui."
+        "who": "Votre validation met exactement cette page en ligne à une adresse ScaleX. C’est gratuit, sans nom de domaine, et vous pouvez la retirer à tout moment."
       },
       "meta": {
         "title": "Une Page Facebook et Instagram pour le marketing",
@@ -5960,7 +5961,7 @@
     "failed": "Cela n’a pas marché. Réessayez.",
     "site": {
       "see": "Voir la page",
-      "private": "Vous seul voyez ce brouillon.",
+      "private": "Vous seul voyez ce brouillon jusqu’à sa validation.",
       "frame": "Brouillon de votre site web",
       "notReady": "La page a d’abord besoin du nom de l’entreprise et de ce qu’elle fait.",
       "offers": "Ce que nous proposons",
@@ -5975,6 +5976,18 @@
       "offers": "Ce que vous vendez",
       "opening_hours": "Horaires d’ouverture",
       "address": "Une adresse"
+    },
+    "live": {
+      "title": "Votre page est en ligne",
+      "note": "C’est exactement la page que vous avez validée. Retirez-la quand vous voulez : elle est conservée et peut revenir en ligne.",
+      "takeDown": "La retirer",
+      "takenDown": "Retirée. Elle est conservée et peut revenir en ligne.",
+      "working": "Un instant…",
+      "readyTitle": "Votre page est validée",
+      "readyNote": "Elle est mise en ligne au prochain passage, ou tout de suite.",
+      "publish": "La mettre en ligne maintenant",
+      "published": "Elle est en ligne.",
+      "notYet": "Elle n’a pas été mise en ligne cette fois. Elle reste validée et un nouvel essai a lieu au prochain passage."
     }
   },
   "support": {
@@ -9722,7 +9735,8 @@
       "followup_email": "Relances des affaires en sommeil",
       "purchase_order": "Commandes aux fournisseurs",
       "google_business_reviews": "Réponses aux avis Google",
-      "shopify_write": "Modifications de votre boutique Shopify"
+      "shopify_write": "Modifications de votre boutique Shopify",
+      "presence_site": "Votre site web d’une page"
     },
     "kicker": "Décisions · Ce que Lex peut faire",
     "col": {

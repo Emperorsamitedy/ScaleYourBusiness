@@ -26,11 +26,14 @@ interface View {
   states: PresenceState[];
   site: SiteDraft;
   proposals: Partial<Record<PresenceTarget, { id: string; status: string }>>;
+  /** The page ScaleX hosts for the business (P-4a), or null. */
+  live: { slug: string; published_at: string } | null;
 }
 
 /** Which sentence says how a state was read. */
 const BASIS_KEY: Readonly<Record<BasisHow, string>> = {
   connected: "basis.connected",
+  hosted: "basis.hosted",
   sales_channel: "basis.salesChannel",
   platforms_answer: "basis.platforms",
   website_answer: "basis.websiteAnswer",
@@ -57,7 +60,7 @@ const STATUS_KEY: Readonly<Record<string, string>> = {
 export function PresenceSection() {
   const { tr, locale } = useTr("presence");
   const [view, setView] = useState<View | null>(null);
-  const [busy, setBusy] = useState<PresenceTarget | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -72,7 +75,36 @@ export function PresenceSection() {
 
   if (!view) return null;
   const open = view.states.filter((s) => s.state !== "present");
-  if (open.length === 0) return null;
+  const website = view.proposals.website;
+  const canPublish =
+    !view.live && (website?.status === "approved" || website?.status === "executed");
+  if (open.length === 0 && !view.live && !canPublish) return null;
+
+  /** Publish now or take down: both run through the engine on the server. */
+  const act = async (action: "publish" | "take_down") => {
+    setBusy(action);
+    setNotice(null);
+    const res = await fetch("/api/presence", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action }),
+    });
+    const j = (await res.json().catch(() => ({}))) as { error?: string; status?: string };
+    setBusy(null);
+    if (!res.ok) {
+      setNotice(j.error ?? tr("failed"));
+      return;
+    }
+    setNotice(
+      action === "take_down"
+        ? tr("live.takenDown")
+        : j.status === "succeeded"
+          ? tr("live.published")
+          : tr("live.notYet"),
+    );
+    await load();
+  };
+  const address = view.live ? `${window.location.origin}/s/${view.live.slug}` : null;
 
   const missing = (target: PresenceTarget) =>
     view.states.filter((s) => TARGET_KINDS[target].includes(s.kind) && s.state === "missing");
@@ -115,6 +147,40 @@ export function PresenceSection() {
         {tr("title")}
       </h2>
       <p className="pr-lede">{tr("lede")}</p>
+
+      {view.live && address && (
+        <div className="pr-live">
+          <p className="pr-build-title">{tr("live.title")}</p>
+          <p>
+            <a href={address} target="_blank" rel="noopener noreferrer">
+              {address}
+            </a>
+          </p>
+          <p className="pr-who">{tr("live.note")}</p>
+          <button
+            type="button"
+            className="pr-takedown"
+            disabled={busy !== null}
+            onClick={() => void act("take_down")}
+          >
+            {busy === "take_down" ? tr("live.working") : tr("live.takeDown")}
+          </button>
+        </div>
+      )}
+      {canPublish && (
+        <div className="pr-live">
+          <p className="pr-build-title">{tr("live.readyTitle")}</p>
+          <p className="pr-who">{tr("live.readyNote")}</p>
+          <button
+            type="button"
+            className="next pr-propose"
+            disabled={busy !== null}
+            onClick={() => void act("publish")}
+          >
+            {busy === "publish" ? tr("live.working") : tr("live.publish")}
+          </button>
+        </div>
+      )}
 
       <ul className="pr-places">
         {view.states.map((s) => (

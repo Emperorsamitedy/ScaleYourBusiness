@@ -72,6 +72,11 @@
 //     the approved row's own ref and the Shopify ids its generator stored
 //     while the store was connected. One made without them is unroutable,
 //     named, and the owner sets it up in Shopify
+//   - a business's first website (TASKS-PRESENCE.md P-4a, the owner 2026-11-23):
+//     lib/presence/publish's presencePlanFor routes an approved
+//     presence:website proposal to { presence_site, publish_site,
+//     {proposal_id} }. Approving it schedules it for now (execute_on_approval);
+//     the page that goes up is the one stored on the approved row
 //   - module "site": applySiteChange, which does its own drift check,
 //     health check and auto-rollback through the engine (on a Shopify
 //     store with store changes connected, through shopify_write)
@@ -116,6 +121,7 @@ import { followUpPlanFor } from "../pipeline/followup-send";
 import { googleReplyPlanFor } from "../review-desk/post";
 import { hoursPlanFor } from "../hours/trials";
 import { shopPlanFor } from "../shop/writes";
+import { presencePlanFor } from "../presence/publish";
 import { applySiteChange } from "../site/apply";
 import { SiteChangeError } from "../site/changes";
 import { activeExecutionConnection } from "./connections";
@@ -372,6 +378,7 @@ async function runOne(
     if (!plan) plan = followUpPlanFor(proposal);
     if (!plan) plan = googleReplyPlanFor(proposal);
     if (!plan) plan = hoursPlanFor(proposal);
+    if (!plan) plan = presencePlanFor(proposal);
     if (!plan) {
       const routed = shopPlanFor(proposal);
       if (routed && "unroutable" in routed) {

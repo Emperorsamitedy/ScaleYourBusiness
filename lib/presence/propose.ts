@@ -11,10 +11,11 @@
 //
 // What approving does, said on the card (`sending`), and nothing more:
 //
-//   website  records the yes. ScaleX keeps the one-page draft from the fact
-//            sheet ready to look at (./site). Nothing goes on the public web:
-//            where the site lives is the owner's question (P-4), and any
-//            publishing waits for the real-write gate.
+//   website  puts the exact page the proposal carries on the web at its
+//            ScaleX address (P-4a, the owner 2026-11-23: "open and actually
+//            working"), through the engine as presence_site.publish_site on
+//            the next run, or at once from the Website page. Only proposed
+//            once the page can be drafted (a name and what the business does).
 //   meta     records the yes. The owner makes the Page and the Instagram
 //            account on Meta's own forms with what ScaleX prepared (the guided
 //            set-up, G-1 to G-4), then connects them for publishing. From
@@ -43,7 +44,10 @@ import { createProposal } from "../proposals/service";
 import { suppressedKinds } from "../trust/suppression";
 import type { PresenceState, PresenceTarget } from "./detect";
 import { detectPresence, missingTargets, presenceRef } from "./detect";
-import { loadPresenceFacts } from "./load";
+import { loadPresenceFacts, loadSiteFacts } from "./load";
+import type { AppLocale } from "../i18n/locales";
+import { pageFor, SITE_PATH } from "./publish";
+import { draftSite } from "./site";
 
 export const PRESENCE_MODULE = "presence";
 export const PRESENCE_KIND = "channel_expansion" as const;
@@ -80,11 +84,11 @@ export function presenceWords(target: PresenceTarget): {
         summary: "Give the business a website: one page drafted from your answers",
         what: "A one-page website with your business's name, what it does, what you sell and at what price, when you're open and where, in your own words from the fact sheet, labelled as made with AI assistance.",
         sending:
-          "Approving records your yes. I keep the page ready for you to look at; nothing goes on the public web yet. Where it lives (a ScaleX address or your own domain) is still to be chosen.",
+          "Approving puts this exact page on the web at its ScaleX address, on the next run or at once from the Website page. It costs nothing and needs no domain. I change no word of it without a new yes, and you can take it down at any time.",
         steps: [
-          "I draft the page from your fact sheet: you see it before anyone else can.",
-          "You fill any gap it names (opening hours, prices, an address) in the interview.",
-          "Once where it lives is chosen, the page goes up only after your yes.",
+          "I drafted the page from your fact sheet: this is exactly what goes up.",
+          "Approve it, and it goes live at its ScaleX address.",
+          "Change a fact later and I propose the updated page; take it down whenever you like.",
         ],
       };
     case "meta":
@@ -185,7 +189,7 @@ function scenario(target: PresenceTarget, missing: readonly PresenceState[]): Sc
  */
 export async function proposePresence(
   profileId: string,
-  opts: { only?: PresenceTarget; now?: Date; limitLlm?: LimitLlm } = {},
+  opts: { only?: PresenceTarget; now?: Date; limitLlm?: LimitLlm; locale?: AppLocale } = {},
 ): Promise<PresenceOutcome> {
   const now = opts.now ?? new Date();
   const out: PresenceOutcome = { created: [], blocked: [], skipped: [], held: null };
@@ -228,6 +232,21 @@ export async function proposePresence(
       });
       continue;
     }
+    // The website proposal carries the exact page that goes up, in the owner's language.
+    let site: Record<string, unknown> = { draft_only: true };
+    if (target === "website") {
+      const locale = opts.locale ?? "en";
+      const draft = draftSite(await loadSiteFacts(profileId, locale));
+      if (!draft.ready) {
+        out.skipped.push({
+          ref,
+          reason: "the page needs the business's name and what it does first",
+        });
+        continue;
+      }
+      const page = pageFor(draft, profileId, locale);
+      site = { site: page, address: `${SITE_PATH}${page.slug}`, execute_on_approval: true };
+    }
     const words = presenceWords(target);
     const row = await createProposal({
       profile_id: profileId,
@@ -243,7 +262,7 @@ export async function proposePresence(
             missing: missing.map((s) => ({ kind: s.kind, basis: s.basis })),
           },
           steps: words.steps,
-          draft_only: true,
+          ...site,
           sending: words.sending,
           manual_limits: verdict.manual.map((l) => l.quote),
         },
@@ -253,7 +272,7 @@ export async function proposePresence(
         level: "easy",
         if_you_change_your_mind:
           target === "website"
-            ? "Nothing is public, so there is nothing to take down: say no and the draft stays unseen."
+            ? "Take the page down from the Website page at any time; it is kept, and can go back up."
             : "The account is yours: you can stop ScaleX posting on Connections, or delete the account on the platform.",
       },
       expires_at: new Date(now.getTime() + PRESENCE_EXPIRY_DAYS * 86_400_000).toISOString(),

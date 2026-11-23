@@ -5926,14 +5926,15 @@
       "socialOther": "A közösségimédia-fiókokról adott válasza nem nevezi meg: „{quote}”",
       "saidUnknown": "Azt mondta, nem tudja.",
       "skipped": "Kihagyta a kérdést.",
-      "notAsked": "Még nem kérdeztük."
+      "notAsked": "Még nem kérdeztük.",
+      "hosted": "Az oldalát a ScaleX tárolja."
     },
     "answer": "Megválaszolom",
     "build": {
       "website": {
         "title": "Egy weboldal, a válaszaiból megírva",
         "what": "Egy oldal a nevével, azzal, amit csinál, amit árul és milyen áron, mikor és hol van nyitva, a saját szavaival, MI-segítséggel készültként jelölve.",
-        "who": "A vázlatot csak Ön látja. Csak azután kerül a netre, hogy kiválasztotta, hol legyen, és igent mondott."
+        "who": "A jóváhagyásával pontosan ez az oldal kerül fel a netre egy ScaleX-címen. Ingyenes, nem kell hozzá domain, és bármikor leveheti."
       },
       "meta": {
         "title": "Facebook-oldal és Instagram a marketinghez",
@@ -5960,7 +5961,7 @@
     "failed": "Ez nem sikerült. Próbálja újra.",
     "site": {
       "see": "Az oldal megtekintése",
-      "private": "Ezt a vázlatot csak Ön látja.",
+      "private": "Ezt a vázlatot a jóváhagyásáig csak Ön látja.",
       "frame": "A weboldala vázlata",
       "notReady": "Az oldalhoz először a vállalkozás neve kell, és hogy mit csinál.",
       "offers": "Kínálatunk",
@@ -5975,6 +5976,18 @@
       "offers": "Mit árul",
       "opening_hours": "Nyitvatartás",
       "address": "Egy cím"
+    },
+    "live": {
+      "title": "Az oldala elérhető",
+      "note": "Pontosan az az oldal, amelyet jóváhagyott. Vegye le, amikor csak akarja: megmarad, és újra felkerülhet.",
+      "takeDown": "Levétel",
+      "takenDown": "Levéve. Megmarad, és újra felkerülhet.",
+      "working": "Egy pillanat…",
+      "readyTitle": "Az oldala jóvá van hagyva",
+      "readyNote": "A következő futáskor kerül fel, vagy most azonnal.",
+      "publish": "Feltöltés most",
+      "published": "Elérhető.",
+      "notYet": "Most nem került fel. Jóváhagyva marad, és a következő futáskor újra megpróbáljuk."
     }
   },
   "support": {
@@ -9722,7 +9735,8 @@
       "followup_email": "Utánkövetés elakadt üzleteknél",
       "purchase_order": "Megrendelések a beszállítóknak",
       "google_business_reviews": "Válaszok a Google-értékelésekre",
-      "shopify_write": "Változtatások a Shopify-boltjában"
+      "shopify_write": "Változtatások a Shopify-boltjában",
+      "presence_site": "Az egyoldalas weboldala"
     },
     "kicker": "Döntések · Mit tehet Lex",
     "col": {

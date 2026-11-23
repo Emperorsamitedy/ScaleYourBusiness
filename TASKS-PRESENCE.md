@@ -48,9 +48,11 @@ do is just approve") and the Trust Ladder's station 4:
 - **No write-scope call outside the fences.** Presence calls no platform at all.
   Creating a Google listing through the API would be a fourth `business.manage`
   write and needs the owner's word first (P-6).
-- **`SESSION_D_REAL_WRITES`.** Every real post, and the site going public,
-  waits for the two-week unattended test the owner kept. Until then all of it
-  is proven on fixtures, as the rest of publishing is.
+- **`SESSION_D_REAL_WRITES`, opened by the owner on 2026-11-23.** "i dont want
+  it blocked, i want it to be open and actually working", then, asked whether to
+  open only posting and the site or everything, "turn on everything" (recorded in
+  TASKS-PHASE3.md, "The gate, amended"). Real posts go out once a business has
+  connected its account and the post is approved (or within station-4 caps).
 - **Rule 14.** A presence proposal is a `channel_expansion`: the owner's rule
   "never expand onto platforms I've ruled out" blocks it, and the block shows.
 - **Rule 17.** The site and every post say they were made with AI assistance;
@@ -62,9 +64,10 @@ reading the source, each with a planted failing case:
 1. **The owner creates every account; ScaleX prepares.** Nothing in presence
    asks Meta, TikTok or Google for anything.
 2. **No platform password, ever.** No field takes one and no request carries one.
-3. **Nothing goes public from here.** Presence imports neither the execution
-   engine nor a provider. It records proposals only through `createProposal`,
-   which logs each one (rule 7).
+3. **Nothing goes public except through the execution engine.** One file,
+   `lib/presence/live.ts`, runs the engine (the approved page, and its undo);
+   no other presence file imports the engine or a provider. Proposals are
+   recorded only through `createProposal`, which logs each one (rule 7).
 4. **Free on every plan.** Nothing in it reads what the owner pays.
 
 ## Tasks
@@ -123,16 +126,38 @@ reading the source, each with a planted failing case:
       (the four rules), and the catalogue rules. The route has no test of its
       own: it hands the two loaders and `proposePresence` what the access check
       gives it.
-- [ ] **P-4 Where the site lives. Waits for the owner** (one question:
-      "Should ScaleX host each business's one-page site on a ScaleX address
-      for free, or should each business bring its own domain?"). Either way:
-      the page goes public only on the owner's yes and once
-      `SESSION_D_REAL_WRITES` is open, carries its AI label, and is taken down
-      on the owner's word (rule 16's permanent undo). A domain bought for the
-      business is the owner's to buy: ScaleX never pays for one (rule 26).
+- [x] **P-4 Where the site lives. Decided 2026-11-23** by the owner's "i want
+      it to be open and actually working": on a ScaleX address, `/s/<slug>`,
+      which costs the business nothing and needs no domain. A business's own
+      domain is a later step (P-4b); a domain is the owner's to buy, never
+      ScaleX's (rule 26).
+- [x] **P-4a The page goes live** (migration 0130 `presence_sites`;
+      `lib/execution/providers/presence-site.ts`; `lib/presence/publish.ts`,
+      `live.ts`; `app/s/[slug]/route.ts`). The website proposal now carries the
+      exact page in the owner's language, with its sha256, and
+      `execute_on_approval`; it is proposed only once the page can be drafted
+      (a name and what the business does). Approving it schedules it for the
+      due runner's next pass, and the Website page offers "Put it up now". Either
+      way it runs through the engine as a new provider, `presence_site`
+      (`publish_site`, reversible): the stop, the recorded yes, the Trust Ladder,
+      the ComplianceGate (each approval is the consent: ScaleX's own server, no
+      account of the business's), and a Proof Ledger plan (`site_copy`, pre/post
+      on revenue). The provider copies the page from the approved row only,
+      refuses one whose fingerprint changed or that lost its AI label, keeps one
+      live page per business, and its undo takes the page down and keeps the row
+      (rule 16); "Take it down" on the Website page is that undo. `/s/<slug>`
+      serves only a live page, with a policy that lets nothing but its own inline
+      style load. A live page counts as the business's website in detection.
+      Tests: `lib/presence/publish.test.ts` (the address, the fingerprint, the
+      label, the route) and `lib/presence/live.test.ts` through the real engine
+      (refused before the yes; published after it; served; counted as the
+      website; idempotent; taken down with the row kept).
+- [ ] **P-4b The business's own domain.** Point a domain the owner bought at the
+      page (the domain stays theirs; ScaleX never buys one).
 - [ ] **P-5 The page in step with the fact sheet.** When a fact on the page is
       superseded (a price, the hours), propose the changed page with "now
-      says / would say", like a Website change. Built after P-4.
+      says / would say", like a Website change; approving it replaces the live
+      page through the same provider.
 - [ ] **P-6 Google Business Profile.** The default, buildable now: a guided
       set-up like G-3 (what to type, from the fact sheet; Google's own form;
       the owner verifies by post or phone and owns the profile), then the
@@ -156,8 +181,11 @@ reading the source, each with a planted failing case:
       `presence:%`, like `stock:%` and `season:%`, so two runs at once cannot
       both propose. Today the check is read-then-write.
 
-## Blocked by Session D
+## What still stands between a business and real posts
 
-Real posting on Meta and TikTok and the site going public: held by
-`SESSION_D_REAL_WRITES` until the two-week unattended test completes. Proven on
-fixtures until then, like the rest of publishing.
+The real-write gate is open (2026-11-23, the owner). What is left is outside
+ScaleX's code: Meta lets an app post to other people's Pages only after its App
+Review grants advanced access (until then, only people with a role on the app);
+TikTok posting needs the app's keys in production and its audit, before which
+TikTok keeps every post private (`specs/presence-v1.md`). And P-7, so a newly
+connected account is planned onto.
