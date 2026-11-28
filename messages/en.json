@@ -5132,6 +5132,23 @@
       "rowsDone": "That's all",
       "fieldSkip": "Leave this out",
       "stop": "Stop here"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# proposal from {screen} is now in your queue.} other {# proposals from {screen} are now in your queue.}}",
+      "wait": "Each one waits for your yes, unless you've let me do that kind on my own within its limits.",
+      "carriedEngine": "Once you approve it, ScaleX carries it out itself.",
+      "carriedOwner": "Approving one records your decision; carrying it out stays with you.",
+      "carriedMixed": "Once you approve them, ScaleX carries some of these out and the rest stay with you; each one says which.",
+      "realWritesOff": "Changes to outside accounts stay switched off until the two-week unattended test finishes, so an approved one waits until then.",
+      "held": "{count, plural, one {# more was held back by one of your standing rules and won't run.} other {# more were held back by your standing rules and won't run.}}",
+      "nothing": "{screen} has nothing new to propose right now; its screen shows why.",
+      "screen": "That one is set up on {screen}, where you choose exactly what changes. Then it waits in your queue for your yes.",
+      "queuedOnly": "It's written up and waiting in your queue: nothing runs on phrasing alone, so the approval stays. Approving it records your decision, but nothing in ScaleX carries this one out by itself yet, so the doing stays with you.",
+      "never": {
+        "money": "I can't move money, and nothing in ScaleX can. I can prepare a payment for you to make in your own bank, on {screen}.",
+        "supplier_order": "I never change, cancel or pay a supplier order: that stays between you and the supplier. I can draft a new order from a reorder suggestion on {screen}.",
+        "person": "I don't judge, rank or compare people, and I don't advise on anyone's job. On {screen} I can show what each shift needs, by role."
+      }
     }
   },
   "mode": {

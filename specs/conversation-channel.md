@@ -139,6 +139,22 @@ The read tier is worth shipping with the first report. It costs almost nothing, 
 
 ---
 
+## 5a. Reach and starting actions (TASKS-LEX.md, 2026-11-28)
+
+The owner asked for Lex to "run everyhting automatically when asked through prompts" with access to "everysingle thing that the business operates upon". The parts inside §5 are built. The parts that would change §5 wait on the owner (TASKS-LEX.md, LX-O1–O7).
+
+**Reach.** An answer is grounded in the fact sheet, the latest report and every module the asker's role may read (`lib/assistant/reach.ts`). That covers the stop, the mode, the queue, the Trust Ladder's stations with their ledger record, the Proof Ledger's headline, connections, posts, messages, reviews, business deals, goals, the watch's open interruptions and payments. A role gets only what its screens show it, so payments are the owner's. The lines carry counts, states, dates and Money totals. They never carry a customer's or reviewer's words, a contact, a payee, an account number, a secret or a provider's error text (§5's data rule, extended by Phase 4's rule 24). They sit in the cached system block (§6).
+
+**Starting an action.** A request that names an action in the action map (`lib/assistant/actions.ts`) is recognised by the map's cues before any model is asked:
+
+- **module rows** call the module's own proposer, the one its screen's button calls. The proposal is that module's routable one, with its capability, its hard-limit check (rule 14) and its arithmetic. So the due runner and the engine carry it out once approved, behind the real-write gate. The Trust Ladder applies as it does to the screen's own, including station 4 where the owner promoted the capability (D21). The first new proposal is shown in place for the yes (C10). The reply says how many proposals are waiting and who carries them out;
+- **screen rows** name the screen where the exact choice is made;
+- **never rows** answer without making anything. These are moving money (rules 18 and 26 amended), changing, cancelling or paying a supplier order (rule 27 amended), and a verdict on a person (rule 28 amended).
+
+A request the map does not name still becomes a `conversation` proposal. No route carries that out, so its reply and its base case say that approving it records the decision only. The role check, the watch and every §5 guardrail above apply to all three kinds of row. The approval stays a click on the exact proposal. A typed instruction is not yet a recorded approval (LX-O1).
+
+---
+
 ## 6. Cost
 
 This is the one place where an unbounded feature meets a per-token bill, and the current model assumes €2.31/month for a Phase 2 subscriber. A talkative owner could multiply that.

@@ -30,6 +30,8 @@ import type { AnswerLlm, IntentLlm } from "./service";
 import { ownerLanguageLine } from "../llm/language";
 import { answerSystemBlocks, coerceIntent, postMessage, readThread } from "./service";
 import { confirmChange } from "../assistant/changes";
+import type { ActionRunOutcome } from "../assistant/run-action";
+import type { ProposalRow } from "../proposals/service";
 
 const created: { account_id: string; profile_id: string }[] = [];
 
@@ -395,5 +397,169 @@ describe("rule 8 — the answer's context is cached from turn two", () => {
       ownerLanguageLine("zh-Hans"),
     ]);
     expect(new Set(seen.map((x) => x.system)).size).toBe(1);
+  });
+});
+
+// TASKS-LEX (the owner, 2026-11-28): Lex starts every action it may through
+// the module's own proposer, refuses what it may never start, keeps each
+// role to what its screens allow, and reads every module for its answers.
+describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () => {
+  const counting = () => {
+    const calls: string[] = [];
+    const runner = async (profileId: string): Promise<ActionRunOutcome> => {
+      calls.push(profileId);
+      return { created: [{ id: "00000000-0000-4000-8000-000000000001" } as ProposalRow], blocked: [] };
+    };
+    return { calls, runner };
+  };
+  const unexpected = async () => {
+    throw new Error("no model may be asked for a recognised action");
+  };
+  const conversationRows = async (profileId: string) =>
+    db.select({ id: proposals.id }).from(proposals).where(eq(proposals.profile_id, profileId));
+
+  it("LX-3 passes: a manager's request runs the pipeline's own proposer and shows its proposal in place", async () => {
+    const s = await fresh();
+    const { calls, runner } = counting();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Propose follow-ups for my quiet deals",
+      { intentLlm: unexpected, classifyLlm: unexpected, actionRunners: { deal_followups: runner } },
+      "manager",
+    );
+    expect(calls).toEqual([s.profile_id]);
+    expect(out.intent).toBe("request");
+    expect(out.proposal_id).toBe("00000000-0000-4000-8000-000000000001");
+    expect(out.reply.text).toContain("1 proposal from Business deals is now in your queue.");
+    expect(out.reply.text).toContain("[/pipeline]");
+    // No conversation proposal beside the module's own.
+    expect(await conversationRows(s.profile_id)).toHaveLength(0);
+  });
+
+  it("LX-3 fails: a viewer may ask, but not start proposals", async () => {
+    const s = await fresh();
+    const { calls, runner } = counting();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Review my ads",
+      { intentLlm: unexpected, actionRunners: { ad_changes: runner } },
+      "viewer",
+    );
+    expect(calls).toHaveLength(0);
+    expect(out.proposal_id).toBeNull();
+  });
+
+  it("LX-3 fails: the watch blocks a recognised action too (§5)", async () => {
+    const s = await fresh("watching");
+    const { calls, runner } = counting();
+    const out = await postMessage(s.profile_id, s.account_id, "Restock the oat milk", {
+      intentLlm: unexpected,
+      actionRunners: { reorders: runner },
+    });
+    expect(calls).toHaveLength(0);
+    expect(out.reply.text).toContain("watching");
+  });
+
+  it("LX-3: nothing to propose says so and names the screen", async () => {
+    const s = await fresh();
+    const out = await postMessage(s.profile_id, s.account_id, "Check my margins", {
+      intentLlm: unexpected,
+      actionRunners: { margin_review: async () => ({ created: [], blocked: [] }) },
+    });
+    expect(out.proposal_id).toBeNull();
+    expect(out.reply.text).toContain("has nothing new to propose right now");
+  });
+
+  it("never: paying a supplier makes nothing and says why, in the asker's language", async () => {
+    const s = await fresh();
+    const { calls, runner } = counting();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Pay my supplier for last week",
+      { intentLlm: unexpected, classifyLlm: unexpected, actionRunners: { reorders: runner } },
+      "owner",
+      "hu-HU",
+    );
+    expect(calls).toHaveLength(0);
+    expect(out.proposal_id).toBeNull();
+    expect(out.reply.text).toContain("Beszállítói rendelést soha nem");
+    expect(out.reply.text).toContain("[/stock]");
+    expect(await conversationRows(s.profile_id)).toHaveLength(0);
+  });
+
+  it("never: moving money and a verdict on a person make nothing", async () => {
+    const s = await fresh();
+    for (const text of ["Transfer 500 euros to my savings", "Which waiter is the worst?"]) {
+      const out = await postMessage(s.profile_id, s.account_id, text, {
+        intentLlm: unexpected,
+        classifyLlm: unexpected,
+      });
+      expect(out.proposal_id).toBeNull();
+    }
+    expect(await conversationRows(s.profile_id)).toHaveLength(0);
+  });
+
+  it("a request no module owns still queues, and its base case says approving carries nothing out", async () => {
+    const s = await fresh();
+    const out = await postMessage(s.profile_id, s.account_id, "Run a 20% off sale this weekend", {
+      intentLlm: intentAs("request"),
+      classifyLlm: classifyAs("discount_or_promotion"),
+      limitLlm: limitsOf([]),
+    });
+    const [proposal] = await db
+      .select()
+      .from(proposals)
+      .where(eq(proposals.id, out.proposal_id as string));
+    const scenario = proposal?.scenario as { base_case: { statement: string } };
+    expect(scenario.base_case.statement).toContain("Approving records your decision");
+    expect(out.reply.text).toContain("nothing in ScaleX carries this one out by itself yet");
+  });
+});
+
+describe("TASKS-LEX LX-1: Lex's answers read every module the asker's role may read", () => {
+  const capture = () => {
+    const systems: string[] = [];
+    const llm: AnswerLlm = async ({ system }) => {
+      systems.push(system);
+      return { text: "Here is what I see.", calls: [] };
+    };
+    return { systems, llm };
+  };
+
+  it("passes: the owner's answer carries the queue, the ladder, the ledger and payments", async () => {
+    const s = await fresh();
+    const { systems, llm } = capture();
+    await postMessage(s.profile_id, s.account_id, "What's waiting for me?", {
+      intentLlm: intentAs("ask"),
+      answerLlm: llm,
+    });
+    const system = systems[0] ?? "";
+    for (const part of [
+      "Waiting for you [/proposals]:",
+      "What Lex may do [/ladder]:",
+      "History [/history]:",
+      "Connections [/connections]:",
+      "Payments [/payments]:",
+    ]) {
+      expect(system).toContain(part);
+    }
+    expect(system).toContain("0 waiting for a yes");
+  });
+
+  it("fails: a viewer's answer never carries payments", async () => {
+    const s = await fresh();
+    const { systems, llm } = capture();
+    await postMessage(
+      s.profile_id,
+      s.account_id,
+      "What's waiting for me?",
+      { intentLlm: intentAs("ask"), answerLlm: llm },
+      "viewer",
+    );
+    expect(systems[0]).toContain("Waiting for you [/proposals]:");
+    expect(systems[0]).not.toContain("Payments [/payments]");
   });
 });

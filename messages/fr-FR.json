@@ -5132,6 +5132,23 @@
       "rowsDone": "C’est tout",
       "fieldSkip": "Laisser de côté",
       "stop": "Arrêter ici"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# proposition de {screen} est maintenant dans ta file.} many {# propositions de {screen} sont maintenant dans ta file.} other {# propositions de {screen} sont maintenant dans ta file.}}",
+      "wait": "Chacune attend ton accord, sauf si tu m'as laissé faire ce type tout seul dans ses limites.",
+      "carriedEngine": "Dès que tu la valides, ScaleX s'en charge lui-même.",
+      "carriedOwner": "La valider enregistre ta décision ; la mettre en œuvre reste à ta charge.",
+      "carriedMixed": "Dès que tu les valides, ScaleX en met certaines en œuvre et les autres restent à ta charge ; chacune indique laquelle.",
+      "realWritesOff": "Les modifications sur les comptes externes restent désactivées jusqu'à la fin du test de deux semaines sans surveillance ; une proposition validée attend jusque-là.",
+      "held": "{count, plural, one {Une autre a été retenue par une de tes règles permanentes et ne sera pas exécutée.} many {# autres ont été retenues par tes règles permanentes et ne seront pas exécutées.} other {# autres ont été retenues par tes règles permanentes et ne seront pas exécutées.}}",
+      "nothing": "{screen} n'a rien de nouveau à proposer pour l'instant ; son écran explique pourquoi.",
+      "screen": "Cela se prépare sur {screen}, où tu choisis exactement ce qui change. Ensuite, cela attend ton accord dans ta file.",
+      "queuedOnly": "C'est rédigé et en attente dans ta file : rien ne s'exécute sur une simple formulation, la validation reste donc nécessaire. La valider enregistre ta décision, mais rien dans ScaleX ne la met encore en œuvre tout seul : la faire reste à ta charge.",
+      "never": {
+        "money": "Je ne peux pas déplacer d'argent, et rien dans ScaleX ne le peut. Je peux préparer un paiement que tu feras toi-même dans ta banque, sur {screen}.",
+        "supplier_order": "Je ne modifie, n'annule ni ne paie jamais une commande à un fournisseur : cela reste entre toi et le fournisseur. Je peux rédiger une nouvelle commande à partir d'une suggestion de réassort sur {screen}.",
+        "person": "Je ne juge, ne classe ni ne compare les personnes, et je ne conseille pas sur le poste de quiconque. Sur {screen}, je peux montrer ce dont chaque créneau a besoin, par rôle."
+      }
     }
   },
   "mode": {

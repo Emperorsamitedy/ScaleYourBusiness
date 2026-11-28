@@ -64,6 +64,13 @@ import { entryFor } from "../assistant/catalogue";
 import { guideText, screenFor } from "../assistant/guide";
 import type { Role, RoleAction } from "../auth/role-actions";
 import { refusalFor, roleAllows } from "../auth/role-actions";
+import type { ActionEntry } from "../assistant/actions";
+import { recogniseAction } from "../assistant/actions";
+import { readReach } from "../assistant/reach";
+import type { ActionRunners } from "../assistant/run-action";
+import { LIVE_ACTION_RUNNERS } from "../assistant/run-action";
+import { sessionDRealWritesOn } from "../env";
+import { trFor } from "../i18n/server-tr";
 
 export const INTENT_MODEL = "claude-haiku-5-5";
 // The answer model is SONNET_MODEL (lib/llm/models.ts), unset = claude-sonnet-5.
@@ -251,6 +258,10 @@ export interface ChatSeams extends ChangeSeams {
   answerLlm?: AnswerLlm;
   classifyLlm?: ClassifyLlm;
   limitLlm?: LimitLlm;
+  /** TASKS-LEX LX-3: the modules' own proposers (tests pass fakes). */
+  actionRunners?: Partial<ActionRunners>;
+  /** TASKS-LEX LX-1: what the screens hold, for the answer (tests pass a fake). */
+  reach?: (profileId: string, accountId: string, role: Role) => Promise<string>;
 }
 
 export interface ChatOutcome {
@@ -357,6 +368,27 @@ export async function postMessage(
     throw error;
   }
 
+  // TASKS-LEX LX-3: an action a prompt may start is recognised by the map's
+  // own cues before any model is asked, unless the change catalogue's rules
+  // already have it. A "never" row is answered here, whatever the phrasing.
+  const action = detectByRules(trimmed).change === null ? recogniseAction(trimmed) : null;
+  if (action !== null) {
+    const [owner] = await db
+      .insert(utterances)
+      .values({
+        profile_id: profileId,
+        thread_id: profileId,
+        role: "owner",
+        text: trimmed,
+        at: new Date().toISOString(),
+        intent: "request",
+        cost_eur: (0).toFixed(6),
+      })
+      .returning();
+    const outcome = await handleAction(profileId, action, seams, role, locale);
+    return { owner: owner as ChatTurn, ...outcome, intent: "request", change: null };
+  }
+
   const {
     intent,
     change,
@@ -395,7 +427,7 @@ export async function postMessage(
   }
 
   if (intent === "request") {
-    const outcome = await handleRequest(profileId, accountId, trimmed, ownerRow, seams);
+    const outcome = await handleRequest(profileId, accountId, trimmed, ownerRow, seams, locale);
     return { owner: ownerRow, ...outcome, intent, change: null };
   }
 
@@ -413,8 +445,10 @@ export async function postMessage(
   // ask + social → grounded answer.
   const answerLlm = seams.answerLlm ?? liveAnswerLlm;
   const context = await businessContext(profileId);
+  // TASKS-LEX LX-1: every module the asker's role may read, in the cached block.
+  const reach = await (seams.reach ?? liveReach)(profileId, accountId, role);
   const { text: answer, calls: answerCalls } = await answerLlm({
-    system: `${ANSWER_SYSTEM}\n\n${context}`,
+    system: `${ANSWER_SYSTEM}\n\n${context}\n\n${reach}`,
     user: askedFrom(trimmed, at),
     accountId,
     language: ownerLanguageLine(locale),
@@ -456,25 +490,91 @@ async function handleChange(
   return { reply, change: row };
 }
 
+const liveReach = (profileId: string, accountId: string, role: Role): Promise<string> =>
+  readReach({ profileId, accountId, now: new Date() }, role);
+
+/** §5: during the watch the channel is read and write only: the sentence, or null. */
+async function watchBlock(profileId: string): Promise<string | null> {
+  const decision = await latestDecision(profileId);
+  if (decision?.mode !== "watching") return null;
+  return (
+    `I can't take requests while I'm watching: the watch runs to ${decision.review_at.slice(0, 10)} ` +
+    "and blocks every change, however it's phrased. Ask me anything, tell me anything; " +
+    "doing things waits until the watch ends."
+  );
+}
+
+/**
+ * TASKS-LEX LX-3: one action from the map. "never" says why and makes
+ * nothing; "screen" names the screen as a button; "module" calls that
+ * module's own proposer, so the proposal is the routable one (its module,
+ * kind, capability and hard-limit check), and shows the first new one in
+ * place for the yes (C10). Nothing here approves or executes.
+ */
+async function handleAction(
+  profileId: string,
+  entry: ActionEntry,
+  seams: ChatSeams,
+  role: Role,
+  locale: AppLocale,
+): Promise<{ reply: ChatTurn; proposal_id: string | null }> {
+  const tr = trFor(locale, "chat");
+  const screen = trFor(locale, "nav")(`item.${entry.nav}`);
+  // The path in brackets is drawn as a button to the screen (lib/assistant/guide linksIn).
+  const cite = (sentence: string) => `${sentence} [${entry.route}]`;
+
+  if (entry.mode === "never") {
+    const reply = await say(profileId, cite(tr(`lex.never.${entry.rule}`, { screen })), 0);
+    return { reply, proposal_id: null };
+  }
+  if (entry.role_action !== null && !roleAllows(role, entry.role_action)) {
+    return { reply: await say(profileId, notYours(entry.role_action), 0), proposal_id: null };
+  }
+  if (entry.mode === "screen") {
+    return { reply: await say(profileId, cite(tr("lex.screen", { screen })), 0), proposal_id: null };
+  }
+  const blocked = await watchBlock(profileId);
+  if (blocked !== null) return { reply: await say(profileId, blocked, 0), proposal_id: null };
+
+  const runners: ActionRunners = { ...LIVE_ACTION_RUNNERS, ...seams.actionRunners };
+  if (!entry.runner) throw new Error(`action ${entry.id} names no runner`);
+  const run = await runners[entry.runner](
+    profileId,
+    seams.limitLlm ? { limitLlm: seams.limitLlm } : {},
+  );
+  if (run.created.length === 0 && run.blocked.length === 0) {
+    return { reply: await say(profileId, cite(tr("lex.nothing", { screen })), 0), proposal_id: null };
+  }
+  const parts: string[] = [];
+  if (run.created.length > 0) {
+    parts.push(tr("lex.queued", { count: run.created.length, screen }), tr("lex.wait"));
+    parts.push(
+      entry.carried_by === "owner"
+        ? tr("lex.carriedOwner")
+        : entry.carried_by === "mixed"
+          ? tr("lex.carriedMixed")
+          : tr("lex.carriedEngine"),
+    );
+    if (entry.carried_by !== "owner" && !sessionDRealWritesOn()) {
+      parts.push(tr("lex.realWritesOff"));
+    }
+  }
+  if (run.blocked.length > 0) parts.push(tr("lex.held", { count: run.blocked.length }));
+  const reply = await say(profileId, cite(parts.join(" ")), 0);
+  return { reply, proposal_id: run.created[0]?.id ?? null };
+}
+
 async function handleRequest(
   profileId: string,
   accountId: string,
   text: string,
   ownerRow: ChatTurn,
   seams: ChatSeams,
+  locale: AppLocale,
 ): Promise<{ reply: ChatTurn; proposal_id: string | null }> {
   // §5: during the watch the channel is read and write only. No requests.
-  const decision = await latestDecision(profileId);
-  if (decision?.mode === "watching") {
-    const reply = await say(
-      profileId,
-      `I can't take requests while I'm watching: the watch runs to ${decision.review_at.slice(0, 10)} ` +
-        "and blocks every change, however it's phrased. Ask me anything, tell me anything; " +
-        "doing things waits until the watch ends.",
-      0,
-    );
-    return { reply, proposal_id: null };
-  }
+  const blocked = await watchBlock(profileId);
+  if (blocked !== null) return { reply: await say(profileId, blocked, 0), proposal_id: null };
 
   const classify = seams.classifyLlm ?? liveClassifyLlm;
   const { text: kindJson } = await classify({
@@ -498,6 +598,7 @@ async function handleRequest(
     ownerUtteranceId: ownerRow.id,
     kind,
     summary: text,
+    carriedOut: false,
     ...(seams.limitLlm ? { limitLlm: seams.limitLlm } : {}),
   });
 
@@ -511,12 +612,8 @@ async function handleRequest(
             "not a chat message.",
           0,
         )
-      : await say(
-          profileId,
-          "It's written up and waiting in your approval queue with the rest. Nothing runs on " +
-            "phrasing alone, including “just do it”: the approval is the point, and it stays.",
-          0,
-        );
+      : // TASKS-LEX LX-3: no module owns this one, so approving it carries nothing out. Said so.
+        await say(profileId, trFor(locale, "chat")("lex.queuedOnly"), 0);
   return { reply, proposal_id: proposal.id };
 }
 
