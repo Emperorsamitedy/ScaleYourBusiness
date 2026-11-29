@@ -7172,7 +7172,10 @@
       "readDaysAre": "{days, plural, one {Se ha leído # día} many {Se han leído # días} other {Se han leído # días}} de {data} de {label}. Ya hay cifras medidas de {measured}.",
       "remeasured": "Nueva medición de {measured} a partir de {label}.",
       "published": "Se ha publicado «{title}» en {platform}.",
-      "withdrawn": "Se ha retirado «{title}» de {platform}."
+      "withdrawn": "Se ha retirado «{title}» de {platform}.",
+      "goalAlert": "Aviso: este objetivo lleva {count} revisiones semanales seguidas desviado. A continuación se revisará todo lo ocurrido desde el día cero.",
+      "seasonBusy": "Semanas fuertes por delante: el año pasado las mismas {weeks} semanas fueron {index} su semana normal. Este año empiezan el {date}, dentro de {lead} semanas.",
+      "seasonQuiet": "Semanas tranquilas por delante: el año pasado las mismas {weeks} semanas fueron {index} su semana normal. Este año empiezan el {date}, dentro de {lead} semanas."
     }
   },
   "queueWords": {
@@ -7424,7 +7427,8 @@
     "warning": {
       "open": "Abrir {screen}",
       "why": "Se lo digo una vez, la primera vez que aparece un aviso así.",
-      "stop": "Para dejar de recibir estos correos, desactívelos en {settings}."
+      "stop": "Para dejar de recibir estos correos, desactívelos en {settings}.",
+      "stopLink": "Dejar de recibir estos correos sin iniciar sesión"
     },
     "signIn": {
       "subject": "Su enlace de inicio de sesión · ScaleX",
@@ -9807,7 +9811,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Su caja podría ir justa en las próximas semanas",
-      "stock_warning": "Algo de lo que vende podría agotarse antes de la próxima entrega"
+      "stock_warning": "Algo de lo que vende podría agotarse antes de la próxima entrega",
+      "goal_alert": "Uno de sus objetivos lleva semanas desviado",
+      "season_warning": "Pronto vuelven semanas fuertes o tranquilas del año pasado"
     },
     "many": "{count, plural, one {# aviso que conviene conocer} many {# avisos que conviene conocer} other {# avisos que conviene conocer}}",
     "also": ", y {count, plural, one {un aviso que conviene conocer} many {# avisos que conviene conocer} other {# avisos que conviene conocer}}"
@@ -11685,5 +11691,22 @@
     "titleDone": "Su negocio está configurado",
     "ledeDone": "Su primer diagnóstico está listo. Lo que queda abajo es opcional: hágalo cuando le venga bien.",
     "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo."
+  },
+  "warningStop": {
+    "meta": "Correos de aviso · ScaleX",
+    "label": "Preferencias de correo",
+    "unknown": {
+      "title": "No reconocemos este enlace.",
+      "body": "Compruebe que se copió el enlace completo del correo. No ha cambiado nada."
+    },
+    "stopped": {
+      "title": "Los correos de aviso están desactivados.",
+      "body": "No volveré a enviarle avisos por correo. Siguen apareciendo en la aplicación y en su teléfono, y puede volver a activar los correos en <alerts>Avisos y módulos</alerts>."
+    },
+    "ask": {
+      "title": "¿Dejar de recibir correos de aviso?",
+      "body": "Las notificaciones del teléfono, el resumen semanal y los enlaces de inicio de sesión no se ven afectados.",
+      "button": "Dejar de recibir estos correos"
+    }
   }
 }

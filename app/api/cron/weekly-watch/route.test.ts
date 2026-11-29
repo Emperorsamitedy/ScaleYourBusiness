@@ -10,6 +10,7 @@ const reviewsPrune = vi.fn();
 const cartsPrune = vi.fn();
 const summaries = vi.fn();
 const warningSweep = vi.fn();
+const seasonWarnings = vi.fn();
 
 vi.mock("../../../../lib/watch/job", () => ({ runWeeklyWatch: async () => ({ profiles: 1 }) }));
 vi.mock("../../../../lib/care/progress", () => ({ runProgressChecks: async () => ({}) }));
@@ -18,6 +19,9 @@ vi.mock("../../../../lib/ads/proposals", () => ({ runAdProposals: async () => ({
 vi.mock("../../../../lib/stock/warnings", () => ({ runStockWarnings: async () => ({}) }));
 vi.mock("../../../../lib/stock/propose", () => ({ runStockProposals: async () => ({}) }));
 vi.mock("../../../../lib/content/season-push", () => ({ runSeasonPushes: async () => ({}) }));
+vi.mock("../../../../lib/seasons/warnings", () => ({
+  runSeasonWarnings: () => seasonWarnings(),
+}));
 vi.mock("../../../../lib/forecasts/run", () => ({ runForecastGrading: () => grading() }));
 vi.mock("../../../../lib/reviews/store", () => ({ pruneExpiredReviews: () => reviewsPrune() }));
 vi.mock("../../../../lib/carts/store", () => ({ pruneExpiredCarts: () => cartsPrune() }));
@@ -54,8 +58,11 @@ const call = async () => {
 describe("GET /api/cron/weekly-watch", () => {
   beforeEach(() => {
     process.env.CRON_SECRET = "test-secret";
-    for (const f of [grading, reviewsPrune, cartsPrune, summaries, warningSweep]) f.mockReset();
+    for (const f of [grading, reviewsPrune, cartsPrune, summaries, warningSweep, seasonWarnings]) {
+      f.mockReset();
+    }
     warningSweep.mockResolvedValue({ looked: 0, news: 0, alerts: 0, emails: 0, failed: 0 });
+    seasonWarnings.mockResolvedValue({ written: 0, failed: 0 });
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(console, "log").mockImplementation(() => {});
   });
@@ -106,6 +113,35 @@ describe("GET /api/cron/weekly-watch", () => {
     const body = (await (await call()).json()) as Record<string, unknown>;
     expect(order).toEqual(["summaries", "alerts"]);
     expect(body).toMatchObject({ warning_alerts: { news: 1, alerts: 1, emails: 0 } });
+  });
+
+  it("W-6: writes the season lines before the sweep, so a stretch ahead is told the same morning", async () => {
+    grading.mockResolvedValue({ due: 0, graded: 0, waiting: 0, failed: 0 });
+    reviewsPrune.mockResolvedValue(0);
+    cartsPrune.mockResolvedValue(0);
+    summaries.mockResolvedValue({ sent: 1 });
+    const order: string[] = [];
+    seasonWarnings.mockImplementation(async () => {
+      order.push("seasons");
+      return { written: 1, failed: 0 };
+    });
+    warningSweep.mockImplementation(async () => {
+      order.push("alerts");
+      return { looked: 1, news: 1, alerts: 1, emails: 1, failed: 0 };
+    });
+    const body = (await (await call()).json()) as Record<string, unknown>;
+    expect(order).toEqual(["seasons", "alerts"]);
+    expect(body).toMatchObject({ season_warnings: { written: 1 } });
+  });
+
+  it("W-6: season lines that throw are logged and reported as null; the summaries still go", async () => {
+    grading.mockResolvedValue({ due: 0, graded: 0, waiting: 0, failed: 0 });
+    reviewsPrune.mockResolvedValue(0);
+    cartsPrune.mockResolvedValue(0);
+    summaries.mockResolvedValue({ sent: 1 });
+    seasonWarnings.mockRejectedValue(new Error("seasons broke"));
+    const body = (await (await call()).json()) as Record<string, unknown>;
+    expect(body).toMatchObject({ season_warnings: null, summaries: { sent: 1 } });
   });
 
   it("a sweep that throws is logged and reported as null; the beat still answers", async () => {

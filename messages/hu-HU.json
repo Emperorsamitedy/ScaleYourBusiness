@@ -7172,7 +7172,10 @@
       "readDaysAre": "Beolvasva: {days} napnyi {data}, forrás: {label}. Mostantól mért: {measured}.",
       "remeasured": "{measured} újramérve, forrás: {label}.",
       "published": "„{title}” közzétéve itt: {platform}.",
-      "withdrawn": "„{title}” visszavonva innen: {platform}."
+      "withdrawn": "„{title}” visszavonva innen: {platform}.",
+      "goalAlert": "Figyelmeztetés: ez a cél {count} heti ellenőrzés óta egymás után nem halad a terv szerint. A következő lépés mindennek a teljes áttekintése a nulladik nap óta.",
+      "seasonBusy": "Forgalmas hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva.",
+      "seasonQuiet": "Csendes hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva."
     }
   },
   "queueWords": {
@@ -7424,7 +7427,8 @@
     "warning": {
       "open": "{screen} megnyitása",
       "why": "Egyszer szólok, amikor egy ilyen figyelmeztetés először megjelenik.",
-      "stop": "Ha nem kéri ezeket az e-maileket, kapcsolja ki őket itt: {settings}."
+      "stop": "Ha nem kéri ezeket az e-maileket, kapcsolja ki őket itt: {settings}.",
+      "stopLink": "E-mailek leállítása bejelentkezés nélkül"
     },
     "signIn": {
       "subject": "Az Ön bejelentkezési linkje · ScaleX",
@@ -9807,7 +9811,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "A következő hetekben szűkös lehet a pénze",
-      "stock_warning": "Valami, amit árul, elfogyhat a következő szállítás előtt"
+      "stock_warning": "Valami, amit árul, elfogyhat a következő szállítás előtt",
+      "goal_alert": "Az egyik célja hetek óta nem halad a terv szerint",
+      "season_warning": "Hamarosan visszatérnek a tavalyi forgalmas vagy csendes hetek"
     },
     "many": "{count, plural, one {# figyelmeztetés, amiről érdemes tudnia} other {# figyelmeztetés, amiről érdemes tudnia}}",
     "also": ", és {count, plural, one {egy figyelmeztetés, amiről érdemes tudnia} other {# figyelmeztetés, amiről érdemes tudnia}}"
@@ -11685,5 +11691,22 @@
     "titleDone": "A vállalkozása be van állítva",
     "ledeDone": "Elkészült az első diagnózisa. Ami lent még nyitva van, nem kötelező: akkor intézze, amikor Önnek megfelel.",
     "ledeAll": "Minden lépés kész, és a diagnózisa elkészült."
+  },
+  "warningStop": {
+    "meta": "Figyelmeztető e-mailek · ScaleX",
+    "label": "E-mail-beállítások",
+    "unknown": {
+      "title": "Ezt a linket nem ismerjük fel.",
+      "body": "Ellenőrizze, hogy az e-mailből a teljes linket kimásolta-e. Semmi sem változott."
+    },
+    "stopped": {
+      "title": "A figyelmeztető e-mailek kikapcsolva.",
+      "body": "Többé nem küldök figyelmeztetést e-mailben. Továbbra is látja őket az alkalmazásban és a telefonján, az e-maileket pedig itt kapcsolhatja vissza: <alerts>Értesítések és modulok</alerts>."
+    },
+    "ask": {
+      "title": "Leállítja a figyelmeztető e-maileket?",
+      "body": "A telefonos értesítéseket, a heti összefoglalót és a bejelentkezési linkeket ez nem érinti.",
+      "button": "E-mailek leállítása"
+    }
   }
 }

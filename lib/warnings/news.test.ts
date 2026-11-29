@@ -2,7 +2,7 @@
 // is news and a case that is not.
 
 import { describe, expect, it } from "vitest";
-import { cashIsNews, stockIsNews } from "./news";
+import { cashIsNews, goalIsNews, seasonIsNews, stockIsNews } from "./news";
 
 const week = (start: string, end: string) => ({ week_start: start, week_end: end });
 const stood = (start: string, end: string) => ({ ...week(start, end), cleared: false });
@@ -68,5 +68,47 @@ describe("a cash warning is news when nothing stood, or it is a different squeez
     expect(cashIsNews(null, { week_start: null, week_end: null })).toBe(false);
     expect(cashIsNews({ cleared: false, week_start: null, week_end: null }, dec29)).toBe(false);
     expect(cashIsNews(stood("not a day", "2026-12-07"), dec29)).toBe(false);
+  });
+});
+
+describe("W-6: a goal off its path is news unless the same goal was just said", () => {
+  const g1 = { goal_id: "goal-1" };
+
+  it("is news the first time a goal goes off its path, and for another goal", () => {
+    expect(goalIsNews([], g1)).toBe(true);
+    expect(goalIsNews([{ goal_id: "goal-2" }], g1)).toBe(true);
+  });
+
+  it("is not news when the same goal steadied a week and slipped again", () => {
+    expect(goalIsNews([g1], g1)).toBe(false);
+  });
+
+  it("is not news when the line does not say which goal", () => {
+    expect(goalIsNews([], { goal_id: null })).toBe(false);
+  });
+});
+
+describe("W-6: a season ahead is news unless the same stretch was just said", () => {
+  const busy = { run: "busy", starts_on: "2026-12-14" };
+
+  it("is news the first time a stretch is said", () => {
+    expect(seasonIsNews([], busy)).toBe(true);
+  });
+
+  it("is not news when the next week says the same stretch, its start re-read a week off", () => {
+    expect(seasonIsNews([busy], busy)).toBe(false);
+    expect(seasonIsNews([{ run: "busy", starts_on: "2026-12-07" }], busy)).toBe(false);
+  });
+
+  it("is news for a quiet stretch after a busy one, or a stretch weeks apart", () => {
+    expect(seasonIsNews([busy], { run: "quiet", starts_on: "2026-12-14" })).toBe(true);
+    expect(seasonIsNews([{ run: "busy", starts_on: "2026-11-02" }], busy)).toBe(true);
+  });
+
+  it("is not news when the line lacks its kind or its start, or names a kind there is none of", () => {
+    expect(seasonIsNews([], { run: null, starts_on: "2026-12-14" })).toBe(false);
+    expect(seasonIsNews([], { run: "busy", starts_on: null })).toBe(false);
+    expect(seasonIsNews([], { run: "busy", starts_on: "not a day" })).toBe(false);
+    expect(seasonIsNews([], { run: "rainy", starts_on: "2026-12-14" })).toBe(false);
   });
 });

@@ -86,3 +86,62 @@ export function cashIsNews(before: StandingCash | null, tight: SaidWeek): boolea
   const later = from > stoodTo + CASH_SAME_SQUEEZE_DAYS * DAY_MS;
   return sooner || later;
 }
+
+/* ── W-6: a goal off its path, a season coming round again ── */
+
+/**
+ * The goal check writes its alert once, the week the goal has been off track
+ * PROGRESS.alert_after_weeks checks in a row (lib/care/progress). A goal that
+ * steadies for a week and slips again raises it again; within this window
+ * that is the same trouble carrying on, not news.
+ */
+export const GOAL_NEWS_WINDOW_DAYS = 28;
+
+/** A goal alert as its log line records it: which goal. */
+export interface SaidGoal {
+  goal_id: string | null;
+}
+
+/**
+ * `earlier` is what the watch said about goals going off track for this
+ * business in the GOAL_NEWS_WINDOW_DAYS before `line`. News unless the same
+ * goal was said then.
+ */
+export function goalIsNews(earlier: readonly SaidGoal[], line: SaidGoal): boolean {
+  if (line.goal_id === null) return false;
+  return !earlier.some((e) => e.goal_id === line.goal_id);
+}
+
+/**
+ * The season line is written each week a busy or quiet stretch of last year
+ * starts two to three weeks ahead (lib/seasons/warnings), so the same stretch
+ * is said twice. Within this window it is still that stretch.
+ */
+export const SEASON_NEWS_WINDOW_DAYS = 60;
+
+/** Two stretch starts this close are one stretch, re-read as the weeks move. */
+export const SEASON_SAME_STRETCH_DAYS = 21;
+
+/** A season line as its meta records it: which kind of stretch, starting when. */
+export interface SaidSeason {
+  run: string | null;
+  starts_on: string | null;
+}
+
+const RUN_KINDS: ReadonlySet<string> = new Set(["busy", "quiet"]);
+
+/**
+ * `earlier` is what the watch said about seasons for this business in the
+ * SEASON_NEWS_WINDOW_DAYS before `line`. News unless a stretch of the same
+ * kind starting within SEASON_SAME_STRETCH_DAYS of this one was said then.
+ */
+export function seasonIsNews(earlier: readonly SaidSeason[], line: SaidSeason): boolean {
+  if (line.run === null || !RUN_KINDS.has(line.run) || line.starts_on === null) return false;
+  const start = dayOf(line.starts_on);
+  if (Number.isNaN(start)) return false;
+  return !earlier.some((e) => {
+    if (e.run !== line.run || e.starts_on === null) return false;
+    const other = dayOf(e.starts_on);
+    return !Number.isNaN(other) && Math.abs(other - start) <= SEASON_SAME_STRETCH_DAYS * DAY_MS;
+  });
+}
