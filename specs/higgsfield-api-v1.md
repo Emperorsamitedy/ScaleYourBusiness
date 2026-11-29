@@ -81,6 +81,40 @@ documented on the pages read, so SYB doesn't depend on it.
   least seven), then closed as failed and counted as spent. A download that drops is tried again
   on the next check.
 
+## Starting from a photo: image to video and file uploads (P6-03b)
+
+Read on Higgsfield's own pages on 2026-11-29 (not tested live):
+
+- [Kling 3.0 Pro, image to video](https://docs.higgsfield.ai/docs/models/kling-3/pro-image-to-video.md)
+- [File uploads](https://docs.higgsfield.ai/docs/concepts/file-uploads.md)
+- [Billing and retention](https://docs.higgsfield.ai/docs/concepts/billing-and-retention.md)
+- [Webhooks](https://docs.higgsfield.ai/docs/how-to/webhooks.md)
+
+| Fact                                                                                                         | verified |
+| ------------------------------------------------------------------------------------------------------------ | -------- |
+| Endpoint `kling-video/v3.0/pro/image-to-video` (also `std`, `4k` and `v3.0-turbo` forms)                      | true     |
+| `image_url` (string, uri) is required and is the first frame: "Public URL of the input image"                | true     |
+| `last_image_url` optionally sets the final frame (SYB doesn't send it)                                       | true     |
+| `prompt` up to 2,500 characters; `duration` 3 to 15, default 5; `sound` "on"/"off"; `cfg_scale` 0 to 1       | true     |
+| No `aspect_ratio` field in this workflow's schema (SYB sends none)                                           | true     |
+| The clip's shape follows the image                                                                           | false    |
+| Accepted image formats, size limits or dimensions for `image_url`                                            | false    |
+| Upload step 1: `POST /files/generate-upload-url` with the key and `{"content_type": "image/jpeg"}`           | true     |
+| It answers `public_url`, `upload_url`, `content_type`, `upload_headers`                                      | true     |
+| Upload step 2: `PUT` the file to `upload_url` with every `upload_headers` entry, **without** the API key     | true     |
+| The upload address expires after one hour; `public_url` is then passed as `image_url`                        | true     |
+| Upload content types include `image/jpeg`, `image/png`, `image/webp` (SYB sends JPEG and PNG)                | true     |
+| How long `public_url` stays readable                                                                         | false    |
+| A completed image-to-video request still answers `video.url`                                                 | true     |
+| `POST /estimate/{endpoint}` with the same body answers `{"usd": ...}` for the caller's own account           | true     |
+| A per-second price for Kling 3.0 image to video (SYB budgets it at the text-to-video figure)                 | false    |
+| Webhook: `hf_webhook` (an HTTPS URL in the submit's query string), signed per Standard Webhooks (unused)     | true     |
+
+SYB hands the photo over once per set and keeps `public_url` on the set, so a resubmission
+carries the same `Idempotency-Key` and the same body. SYB caps the photo at 10 MB itself.
+`scripts/higgsfield-live.ts estimate` reads the estimate endpoint; until it has been run with a
+real key, the image-to-video price is an assumption.
+
 ## Errors
 
 | HTTP | Meaning (Higgsfield's)                                    | SYB                                 | verified |

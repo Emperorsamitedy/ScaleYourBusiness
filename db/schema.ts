@@ -2297,6 +2297,15 @@ export const mediaGenerations = pgTable(
      * rows from before it stay), and the brief must cite evidence.
      */
     creative_brief_id: uuid("creative_brief_id"),
+    /**
+     * P6-03b: the owner's library photo the set's clips start from, and where
+     * the provider holds its copy (uploaded once per set, so a resubmission
+     * sends the same request). Null = made from words only.
+     */
+    reference_asset_id: uuid("reference_asset_id").references((): AnyPgColumn => libraryAssets.id, {
+      onDelete: "set null",
+    }),
+    reference_url: text("reference_url"),
     error: text("error"),
     created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
       .notNull()
