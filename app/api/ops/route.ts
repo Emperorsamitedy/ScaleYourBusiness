@@ -9,7 +9,7 @@ import { logSafeError } from "../../../lib/core/log-safe";
 import { type NextRequest, NextResponse } from "next/server";
 import { abandonmentSummary, costSummary, funnelSummary } from "../../../lib/ops/summary";
 import { openEscalations } from "../../../lib/care/review";
-import { crossCustomerApprovalRate } from "../../../lib/trust/gate";
+import { crossCustomerApprovalRate, crossCustomerOutcomes } from "../../../lib/trust/gate";
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.OPS_KEY;
@@ -23,14 +23,23 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   );
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
   try {
-    const [funnel, abandonment, costs, gate2, escalations] = await Promise.all([
+    const [funnel, abandonment, costs, gate2, outcomes, escalations] = await Promise.all([
       funnelSummary(since),
       abandonmentSummary(since),
       costSummary(since),
       crossCustomerApprovalRate(),
+      crossCustomerOutcomes(),
       openEscalations(),
     ]);
-    return NextResponse.json({ since, days, funnel, abandonment, costs, gate2, escalations });
+    return NextResponse.json({
+      since,
+      days,
+      funnel,
+      abandonment,
+      costs,
+      gate2: { ...gate2, outcomes },
+      escalations,
+    });
   } catch (error) {
     console.error(JSON.stringify({ event: "ops_summary_failed", ...logSafeError(error) }));
     return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });

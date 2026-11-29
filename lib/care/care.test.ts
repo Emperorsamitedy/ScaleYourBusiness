@@ -34,7 +34,7 @@ import { setAccountInternal } from "../ops/internal";
 import { costSummary, funnelSummary } from "../ops/summary";
 import { readCurrentField } from "../profile/field-store";
 import { approveProposal, createProposal, rejectProposal } from "../proposals/service";
-import { crossCustomerApprovalRate } from "../trust/gate";
+import { crossCustomerApprovalRate, crossCustomerOutcomes } from "../trust/gate";
 import { buildTrustView } from "../trust/scorecard";
 import { shiftDay } from "../trust/series";
 import { careState, hashTakeoverPayload, recordDayZero } from "./day-zero";
@@ -192,6 +192,34 @@ describe("P3-40b — internal accounts stay out of customer evidence", () => {
     const own = await buildTrustView(ours.profile_id);
     expect(own.scorecard.approved).toBe(2);
     expect(own.scorecard.approval_rate.value).toBe(100);
+  });
+
+  it("P3-38: the outcomes total is the scorecards' sum, internal accounts left out", async () => {
+    const before = await crossCustomerOutcomes();
+    const total = (o: typeof before.outcomes) => Object.values(o).reduce((a, b) => a + b, 0);
+    const customer = await fresh();
+    const ours = await fresh();
+    await decided(customer, "approve");
+    await decided(ours, "approve");
+    // Executed with no execution row: an honest "unmeasured", still counted.
+    await db
+      .update(proposals)
+      .set({ status: "executed", execution_result: { fixture: true } as never })
+      .where(inArray(proposals.profile_id, [customer.profile_id, ours.profile_id]));
+
+    const both = await crossCustomerOutcomes();
+    expect(total(both.outcomes) - total(before.outcomes)).toBe(2);
+    expect(both.outcomes.unmeasured - before.outcomes.unmeasured).toBe(2);
+    expect(both.profiles - before.profiles).toBe(2);
+
+    await setAccountInternal(ours.account_id, true);
+    const after = await crossCustomerOutcomes();
+    expect(total(after.outcomes) - total(before.outcomes)).toBe(1);
+    expect(after.profiles - before.profiles).toBe(1);
+    expect(after.arithmetic).toContain("customer profile(s)");
+
+    const own = await buildTrustView(customer.profile_id);
+    expect(own.scorecard.outcomes.unmeasured).toBe(1);
   });
 
   it("the ops funnel and cost view leave the internal account out", async () => {
