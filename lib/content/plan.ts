@@ -62,6 +62,22 @@ export async function listChannels(profileId: string): Promise<ChannelView[]> {
   return views;
 }
 
+const VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "youtube", "facebook"]);
+/** The video platforms a publish proposal can be made for (PUBLISH_PLATFORMS, lib/content/publish.ts). */
+const PUBLISHABLE_VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "facebook"]);
+
+/**
+ * Pure: the channel a shot list's video is made for. One ScaleX can publish
+ * to comes first, so the finished video can be offered for publishing; else
+ * any video platform; else null. Within each, the profile's own order.
+ */
+export function videoChannelOf(views: readonly ChannelView[]): ChannelView | null {
+  const video = views.filter((c) => c.platform !== null && VIDEO_PLATFORMS.has(c.platform));
+  return (
+    video.find((c) => PUBLISHABLE_VIDEO_PLATFORMS.has(c.platform as string)) ?? video[0] ?? null
+  );
+}
+
 /** Weekly cadence per channel type — deliberate, small, sustainable. Read by the simulator (lib/simulate). */
 export const CADENCE: Readonly<Record<string, { per_week: number; format: PlanFormat }>> = {
   social_organic: { per_week: 3, format: "short_video" },

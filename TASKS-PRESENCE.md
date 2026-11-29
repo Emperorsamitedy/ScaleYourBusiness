@@ -152,7 +152,7 @@ reading the source, each with a planted failing case:
       which costs the business nothing and needs no domain. A business's own
       domain is a later step (P-4b); a domain is the owner's to buy, never
       ScaleX's (rule 26).
-- [x] **P-4a The page goes live** (migration 0130 `presence_sites`;
+- [x] **P-4a The page goes live** (migration 0131 `presence_sites`, renumbered from 0130 at the merge with main;
       `lib/execution/providers/presence-site.ts`; `lib/presence/publish.ts`,
       `live.ts`; `app/s/[slug]/route.ts`). The website proposal now carries the
       exact page in the owner's language, with its sha256, and

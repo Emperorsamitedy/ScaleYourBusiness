@@ -61,6 +61,7 @@ import {
   WAITING_FOR_LABEL,
   collectCandidates,
   pickCandidate,
+  pickDefaultDay,
   studioVideoView,
 } from "./candidates";
 import { mediaDisclosureLabel } from "./disclosure";
@@ -361,6 +362,8 @@ async function bakery() {
     reversibility: { level: "easy", if_you_change_your_mind: "drafts are drafts" },
     expires_at: new Date(Date.now() + 86_400_000).toISOString(),
   });
+  // The two shapes production writes (lib/content/produce.ts): a brief's shot
+  // list has its channel and NO day; a calendar's has its whole slot and a day.
   const shotList = async (fromBrief = true) => {
     const [row] = await db
       .insert(contentItems)
@@ -369,15 +372,16 @@ async function bakery() {
         proposal_id: plan.id,
         kind: "shot_list",
         channel_label: "instagram",
-        scheduled_for: inDays(10),
+        scheduled_for: fromBrief ? null : inDays(10),
         title: "Film for instagram — Autumn loaves",
         body: "Close on the crust.\n\nShot list prepared with AI assistance.",
         disclosure: "Shot list prepared with AI assistance.",
-        provenance: {
-          item: { channel_id: ch!.id, focus: "Autumn loaves" },
-          evidence: [`channels.${ch!.id}.type`],
-          ...(fromBrief ? { brief_id: brief!.id, hook_index: 0 } : {}),
-        },
+        provenance: fromBrief
+          ? { item: { channel_id: ch!.id }, brief_id: brief!.id, hook_index: 0 }
+          : {
+              item: { channel_id: ch!.id, focus: "Autumn loaves" },
+              evidence: [`channels.${ch!.id}.type`],
+            },
       })
       .returning();
     return row!;
@@ -707,6 +711,8 @@ describe.skipIf(!ffmpegAvailable())("P6-03 — generating and picking", () => {
     // Offered for publishing — the usual yes — never published here.
     expect(video!.publish_proposal_id).not.toBeNull();
     expect(picked.publish_proposed).toBe(true);
+    // The brief's list had no day: the pick gave the video one, two days on.
+    expect(video!.scheduled_for).toBe(pickDefaultDay(new Date()));
 
     const after2 = await candidatesOf(p.id);
     expect(after2.map((r) => r.status)).toEqual(["not_chosen", "chosen", "not_chosen"]);

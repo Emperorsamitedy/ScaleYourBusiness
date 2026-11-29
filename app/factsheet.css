@@ -642,3 +642,258 @@
 )::first-letter {
   text-transform: var(--caps-first, inherit);
 }
+
+/* ── Said plainly (2026-11-29, the canvas design the owner approved) ──
+   The head names the business with one line and quiet figures, no bar;
+   the open questions are their own card; the record speaks in the app's
+   own type, with tabular figures, plain tabs and one line saying where
+   each fact came from. */
+
+.fs-lede {
+  margin: 8px 0 0;
+  max-width: var(--measure, 68ch);
+  color: var(--desk-ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+/* no rules between them: a figure that wraps to a second line starts it clean */
+.fs-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin: 16px 0 0;
+}
+.fs-figs div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.fs-figs dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--desk-ink);
+}
+.fs-figs dt {
+  font-size: 13px;
+  color: var(--desk-ink-2);
+}
+
+.fs-part {
+  margin-top: 20px;
+}
+.fs-part > .fs-card + .fs-card {
+  margin-top: 20px;
+}
+.fs-charts {
+  margin-top: 16px;
+}
+.fs-back {
+  margin: 0 0 12px;
+}
+.fs-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fs-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* the open questions, on their own sheet */
+.fs-open {
+  padding: 22px 26px 16px;
+}
+.fs-open h2,
+.fs-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.fs-lead {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+.fs-open .fs-gaps {
+  margin-top: 12px;
+}
+.fs-open .fs-gaps li {
+  padding: 12px 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.fs-open .fs-gap-q {
+  margin: 0;
+  font-size: 14.5px;
+}
+.fs-open .fs-sub,
+.fs-head + .fs-top .fs-label,
+.fs-table .fs-sub {
+  font-family: var(--f-prose);
+}
+.fs-open .fs-sub::first-letter {
+  text-transform: uppercase;
+}
+.fs-open .fs-more {
+  margin: 8px 0 0;
+}
+
+/* the record's head: its name, then the chart and the two spreadsheets */
+.fs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 22px 18px 0;
+}
+.fs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 13.5px;
+}
+.fs-head + .fs-top {
+  padding-top: 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.fs-head + .fs-top .fs-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fs-head + .fs-top .fs-input {
+  font-family: var(--f-prose);
+}
+
+/* plain tabs: the current one underlined, no boxes */
+.fs-head + .fs-top .fs-filters {
+  align-items: center;
+  gap: 4px 20px;
+}
+.fs-head + .fs-top .fs-filter {
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink-2);
+  font-family: var(--f-prose);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fs-head + .fs-top .fs-filter:hover {
+  background: none;
+  color: var(--sheet-ink);
+}
+.fs-head + .fs-top .fs-filter.on {
+  background: none;
+  color: var(--sheet-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--sheet-ink);
+}
+.fs-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+  cursor: pointer;
+}
+.fs-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sheet-ink);
+}
+
+/* the table in the app's own type */
+.fs-head ~ .fs-body .fs-table thead th {
+  border-bottom-color: var(--rule);
+  font-family: var(--f-prose);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.fs-head ~ .fs-body .fs-table td.fs-words,
+.fs-head ~ .fs-body .fs-table tbody .num {
+  font-family: var(--f-prose);
+  font-variant-numeric: tabular-nums;
+}
+.fs-head ~ .fs-body .fs-since {
+  font-size: 13px !important;
+  color: var(--sheet-ink-2);
+}
+.fs-head ~ .fs-body .fs-src {
+  min-width: 24ch;
+  font-family: var(--f-prose);
+  font-size: 13.5px;
+  color: var(--sheet-ink);
+  overflow-wrap: break-word;
+}
+.fs-was {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--sheet-ink-2);
+}
+.fs-how {
+  display: inline;
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: var(--sheet-ink-2);
+}
+.fs-how summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.fs-how summary::-webkit-details-marker {
+  display: none;
+}
+.fs-how[open] {
+  display: block;
+  margin: 3px 0 0;
+}
+.fs-how p {
+  margin: 3px 0 0;
+  max-width: 52ch;
+  overflow-wrap: anywhere;
+}
+.fs-head ~ .fs-foot,
+.fs-card > .fs-foot {
+  font-family: var(--f-prose);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .fs-open {
+    padding: 16px 14px 10px;
+  }
+  .fs-open .fs-gaps li {
+    padding: 12px 0;
+  }
+  .fs-head {
+    padding: 16px 14px 0;
+  }
+  .fs-figs {
+    gap: 10px 24px;
+  }
+  .fs-figs dd {
+    font-size: 22px;
+  }
+}

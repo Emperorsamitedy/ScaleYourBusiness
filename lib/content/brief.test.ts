@@ -20,6 +20,7 @@ import { db } from "../../db";
 import {
   accounts,
   businessProfiles,
+  channels,
   competitors,
   contentItems,
   creativeBriefs,
@@ -200,6 +201,7 @@ afterAll(async () => {
     await db.delete(utterances).where(inArray(utterances.profile_id, ids));
     await db.delete(competitors).where(inArray(competitors.profile_id, ids));
     await db.delete(offers).where(inArray(offers.profile_id, ids));
+    await db.delete(channels).where(inArray(channels.profile_id, ids));
     await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
     await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));
   }
@@ -481,13 +483,32 @@ describe("P3-51 — reading a brief, and making it", () => {
     await expect(
       proposeShotListFromBrief(s.profile_id, row.id, 7, { limitLlm: noLimits }),
     ).rejects.toThrow(/no such hook/);
+
+    // Failing case: no video channel on the profile, so the list names none.
+    const bare = await proposeShotListFromBrief(s.profile_id, row.id, 0, { limitLlm: noLimits });
+    expect((bare.action as { detail: { channel_id: unknown } }).detail.channel_id).toBeNull();
+
+    // YouTube is a video channel ScaleX can't publish to; Instagram is one it can, so it wins.
+    const made: string[] = [];
+    for (const platform of ["youtube", "instagram"]) {
+      const [ch] = await db
+        .insert(channels)
+        .values({ profile_id: s.profile_id })
+        .returning({ id: channels.id });
+      await owner(s.profile_id, `channels.${ch!.id}.type`, "social_organic");
+      await owner(s.profile_id, `channels.${ch!.id}.platform`, platform);
+      made.push(ch!.id);
+    }
     const proposal = await proposeShotListFromBrief(s.profile_id, row.id, 1, {
       limitLlm: noLimits,
     });
     expect(proposal.status).toBe("pending");
     const detail = (
-      proposal.action as { detail: { shots: unknown[]; brief_id: string; hook_index: number } }
+      proposal.action as {
+        detail: { shots: unknown[]; brief_id: string; hook_index: number; channel_id: unknown };
+      }
     ).detail;
+    expect(detail.channel_id).toBe(made[1]);
     expect(detail.shots).toHaveLength(3);
     expect(detail.brief_id).toBe(row.id);
     expect(detail.hook_index).toBe(1);
@@ -504,5 +525,10 @@ describe("P3-51 — reading a brief, and making it", () => {
     expect(items[0]!.body).toContain("What to say (in your own way):");
     expect(items[0]!.body).toContain(SCRIPT);
     expect((items[0]!.provenance as { brief_id?: string }).brief_id).toBe(row.id);
+    // The channel travels with the list, so the video made from it can be offered for publishing.
+    expect((items[0]!.provenance as { item?: { channel_id?: string } }).item?.channel_id).toBe(
+      made[1],
+    );
+    expect(items[0]!.scheduled_for).toBeNull();
   });
 });

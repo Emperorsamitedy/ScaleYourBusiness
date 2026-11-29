@@ -9,7 +9,7 @@
 //     short answer completes it
 //   · something customers would see becomes a PROPOSAL on the click,
 //     never an action; a request out in the world stays a proposal
-//   · link-only rows offer nothing to confirm
+//   · link-only rows offer nothing to confirm (removing a rule is no longer one: LX-O5)
 
 import "dotenv/config";
 import { and, eq, inArray } from "drizzle-orm";
@@ -378,7 +378,7 @@ describe("a standing rule and a goal", () => {
     });
     expect(out.intent).toBe("limit");
     expect(out.change?.status).toBe("prepared");
-    expect(out.reply.text).toContain("can't be removed from chat");
+    expect(out.reply.text).toContain("held against it until you remove it"); // LX-O5
     expect(await readFieldHistory(s.profile_id, BOUNDARIES_KEY)).toHaveLength(0);
     await confirmChange({
       profileId: s.profile_id,
@@ -391,22 +391,24 @@ describe("a standing rule and a goal", () => {
     expect(history[0]?.field.value).toBe("We never discount");
   });
 
-  it("removing a rule is link-only — nothing to confirm", async () => {
+  it("removing a rule is drafted, and the click supersedes it (LX-O5, the owner 2026-11-29)", async () => {
     const s = await fresh();
-    await ownerFact(s.profile_id, BOUNDARIES_KEY, "We never discount");
+    await ownerFact(s.profile_id, BOUNDARIES_KEY, "We never discount\nNo cold calls");
     const out = await postMessage(s.profile_id, s.account_id, "Remove the discount rule", {
       intentLlm: noModel,
     });
-    expect(out.change?.status).toBe("link_only");
+    expect(out.change?.status).toBe("prepared");
     expect(out.change?.current_text).toContain("We never discount");
-    await expect(
-      confirmChange({
-        profileId: s.profile_id,
-        accountId: s.account_id,
-        changeId: out.change?.id as string,
-        signedIn: true,
-      }),
-    ).rejects.toThrow(/nothing to confirm/);
+    expect(out.change?.proposed_text).toBe("No cold calls");
+    await confirmChange({
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      changeId: out.change?.id as string,
+      signedIn: true,
+    });
+    const history = await readFieldHistory<string>(s.profile_id, BOUNDARIES_KEY);
+    expect(history.map((h) => h.field.value)).toContain("No cold calls");
+    expect(history).toHaveLength(2); // the old rules stay in the history (rule 3)
   });
 
   it("rewording the one goal supersedes its statement on the click", async () => {

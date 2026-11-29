@@ -51,7 +51,7 @@
       "patterns": "Szezonok és csomagok",
       "cash": "Pénzáramlás",
       "stock": "Készlet",
-      "blindspots": "Vakfoltok",
+      "blindspots": "Ami hiányzik a weboldaláról",
       "competitors": "Versenytársak",
       "benchmarks": "Hasonló vállalkozások",
       "content": "Bejegyzések",
@@ -65,7 +65,7 @@
       "support": "Üzenetek",
       "factsheet": "Ténylap",
       "connections": "Összekapcsolt fiókok",
-      "mode": "Ahogyan dolgozom",
+      "mode": "Hogyan dolgozik Lex",
       "history": "Előzmények",
       "team_access": "Csapat hozzáférése",
       "language": "Nyelv és pénznem",
@@ -75,7 +75,6 @@
       "billing": "Csomag és számlázás",
       "mandates": "Hozzáféréssel rendelkező irodák",
       "partner": "Partnerkonzol",
-      "growth": "Növekedési stúdió",
       "erasure": "A vállalkozás törlése",
       "home": "Kezdőlap",
       "alerts": "Értesítések és modulok",
@@ -1190,6 +1189,62 @@
       "readingPages": "Az oldalaik olvasása",
       "readingPagesNow": "Az oldalaik olvasása…",
       "thatsOne": "Hozzáadás"
+    },
+    "plain": {
+      "title": "Ezt tudja Lex: {name}",
+      "lede": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és {open, plural, one {# kérdés} other {# kérdés}} még nyitott.",
+      "ledeDone": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és semmi sem maradt nyitva.",
+      "fig": {
+        "fromYou": "Ön mondta el",
+        "observed": "mért",
+        "derived": "Lex számolta ki",
+        "assumed": "feltételezett, amíg meg nem erősíti",
+        "unknown": "még nem tudja",
+        "skipped": "kihagyta",
+        "unasked": "még nem kérdezett",
+        "notApplicable": "nem vonatkozik"
+      },
+      "open": {
+        "heading": "Még nyitott",
+        "lede": "A válaszai pontosítják Lex jelentését és javaslatait. Mindegyik egy perc.",
+        "answer": "Válaszolok"
+      },
+      "all": {
+        "heading": "Minden, amit Lex tud",
+        "chart": "A számai diagramon",
+        "back": "Vissza a tényekhez",
+        "download": "Pénzügyi tények táblázatban",
+        "earlier": "Korábbi számok táblázatban"
+      },
+      "search": "Keresés a tények között",
+      "showEarlier": "Korábbi értékek mutatása",
+      "where": {
+        "col": "Honnan származik",
+        "how": "Hogyan",
+        "interview": "Ön, az interjúban",
+        "estimate": "Ön, az interjúban, becslésként",
+        "conversation": "Ön, Lexszel beszélgetve",
+        "conversationEstimate": "Ön, Lexszel beszélgetve, becslésként",
+        "measuredBy": "Mérte: {provider}",
+        "measured": "Az összekapcsolt fiókja mérte",
+        "readOn": "Olvasva itt: {site}",
+        "read": "A weben olvasva",
+        "worked": "Lex számolta ki",
+        "document": "Egy feltöltött fájlból",
+        "default": "Lex kiinduló feltevése, amíg meg nem erősíti"
+      },
+      "was": "Korábbi érték: {value}, eddig: {date}",
+      "wasGap": "Korábbi állapot: {value}, eddig: {date}",
+      "value": {
+        "pagesSilent": "Az oldalaik nem írták",
+        "unknown": "Még nem ismert",
+        "skipped": "Egyelőre kihagyva",
+        "notApplicable": "Nem vonatkozik",
+        "unasked": "Még nem kérdezett"
+      },
+      "caption": "{section}: minden tény az értékével, az eredetével és a dátummal, amelytől érvényes",
+      "fold": "Hogyan vezeti Lex ezt a nyilvántartást",
+      "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}."
     }
   },
   "watch": {
@@ -1255,7 +1310,7 @@
     },
     "modules": {
       "label": "Modulok",
-      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} lex_acts {Lex a szavamra cselekszik} other {{module}}}",
       "analytics": "elemzés, mindig bekapcsolva",
       "rolesNotPeople": "{module, select, team {csapat} other {{module}}}: szerepkörök, nem személyek",
       "teamLink": "A csapat képernyőjének megnyitása"
@@ -1266,7 +1321,7 @@
       "switch": "kérem e-mailben a heti összefoglalót",
       "signUp": "Regisztráljon, és arra a címre küldjük, amellyel bejelentkezik.",
       "off": "Kikapcsolva. Semmit sem küldünk e-mailben; minden ezen a képernyőn marad.",
-      "notDecided": "Akkor indul, amikor az „Ahogyan dolgozom” beállítás eldőlt.",
+      "notDecided": "Akkor indul, amikor az „Hogyan dolgozik Lex” beállítás eldőlt.",
       "noEmail": "Ezen a szerveren még nincs beállítva az e-mail-küldés, ezért egy sem megy ki.",
       "lastSent": "Utoljára elküldve: {date}.",
       "first": "Az első a következő hétfői ellenőrzéskor megy ki.",
@@ -1308,9 +1363,9 @@
     "none": {
       "title": "Még nem fut figyelés.",
       "instantTitle": "Nem fut figyelés. Ez a vállalkozás azonnali módban van.",
-      "notDecided": "Az „Ahogyan dolgozom” még nem dőlt el: a jelentés után következik.",
+      "notDecided": "Az „Hogyan dolgozik Lex” még nem dőlt el: a jelentés után következik.",
       "instant": "Itt nincs megfigyelési időszak. Semmi sem fut az Ön jóváhagyása nélkül.",
-      "link": "Ahogyan dolgozom"
+      "link": "Hogyan dolgozik Lex"
     },
     "title": {
       "learning": "Lex megismeri az Ön vállalkozását: {day}. nap / {of}",
@@ -1791,6 +1846,75 @@
       "happened": "Mi történt: {happened}",
       "foot": "Minden előrejelzést abban a pillanatban rögzítek, amikor megmutatom, a megadott tartománnyal együtt, és az idő leteltével kizárólag mért számok alapján minősítem. A minősítés nem változtatható meg.",
       "cantTell": "A „nem eldönthető” azt jelenti, hogy a mért számok nem álltak rendelkezésre, vagy közbejött valami, ami nem szerepelt az előrejelzésben, például egy szállítás. Soha nem számít találatnak."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {A lefutott változtatás segített} other {Mind a(z) # lefutott változtatás segített}}",
+        "someHelped": "{judged} lefutott változtatásból {helped} segített",
+        "notYetMeasured": "{count, plural, one {# változtatás lefutott; az eredménye még nincs mérve} other {# változtatás lefutott; az eredményük még nincs mérve}}",
+        "nothingRan": "Még semmi sem futott le"
+      },
+      "lede": "Minden, amit Lex javasolt, amit Ön eldöntött, és amit az egyes változtatások hoztak, a legújabb elöl.",
+      "figs": {
+        "decided": "eldöntött javaslat",
+        "ran": "lefutott változtatás",
+        "helped": "segített",
+        "forecasts": "beigazolódott előrejelzés"
+      },
+      "of": "{a}/{b}",
+      "heading": "Minden, a legújabb elöl",
+      "export": "Letöltés táblázatként",
+      "tab": {
+        "everything": "Minden",
+        "decisions": "Döntések",
+        "ran": "Ami lefutott",
+        "measured": "Eredmények",
+        "facts": "Frissített számok"
+      },
+      "today": "Ma",
+      "kind": {
+        "proposed": "Lex javasolta",
+        "withheld": "Az Ön korlátja visszatartotta",
+        "approved": "Ön jóváhagyta",
+        "declined": "Ön elutasította",
+        "expired": "Lejárt, sosem futott le",
+        "ran": "Lex lefuttatta",
+        "ranYou": "Ön lefuttatta",
+        "measured": "Lex megmérte",
+        "superseded": "Szám frissítve az összekapcsolt fiókjaiból",
+        "supersededYou": "Ön módosított egy számot",
+        "supersededMany": "{count, plural, one {# szám frissítve} other {# szám frissítve}}"
+      },
+      "more": "és még {count, plural, one {#} other {#}}",
+      "kept": "A régi számok megmaradnak.",
+      "reason": "„{reason}”",
+      "rule": "Az Ön szabálya: „{rule}”",
+      "measured": "{dir, select, up {{pct}%-os emelkedés} down {{pct}%-os csökkenés} other {Nincs változás}} a lefutás előtti napokhoz képest.",
+      "verdict": {
+        "helped": "Segített",
+        "did_nothing": "Nem hatott",
+        "backfired": "Visszafelé sült el",
+        "too_early": "Még korai",
+        "unmeasured": "Nincs mérve"
+      },
+      "waiting": "Önre vár",
+      "details": "Részletek",
+      "how": "Hogyan számolta ki Lex",
+      "forecasts": {
+        "title": "Lex előrejelzései",
+        "lead": "Ha egy előrejelzés napjai elmúltak, Lex összeveti azzal, amit az összekapcsolt fiókjai mértek.",
+        "legend": "{inside} beigazolódott · {off} mellément · {cant} nem eldönthető · {waiting} még vár",
+        "word": {
+          "inside": "Beigazolódott",
+          "above": "Mellément",
+          "below": "Mellément",
+          "cant_tell": "Nem eldönthető",
+          "waiting": "Vár"
+        },
+        "why": "Miért ez a tartomány",
+        "waiting": "{count, plural, one {# még vár} other {# még vár}}",
+        "how": "Hogyan ellenőrizzük az előrejelzéseket"
+      }
     }
   },
   "connections": {
@@ -3303,20 +3427,37 @@
       "unknown": "Nem tudom, hányan dolgoznak a vállalkozásban, ezért a csoport minden méretet felölel.",
       "spans": "Az Ön mérete az Eurostat két méretcsoportjába is beleesik, ezért a csoport minden méretet felölel."
     },
-    "how": "Hogyan működik"
+    "how": "Hogyan működik",
+    "plain": {
+      "title": "Hogyan áll a(z) {country} {group} mellett",
+      "lede": "Az Ön számai a(z) {country} {group} hivatalos adatai mellett (Eurostat). Az övéik az összes ilyen vállalkozás együttes számai, a nagyokat is beleértve, nem egy átlagos vállalkozásé, és kicsit másképp számolják őket, mint az Önéit. Durva iránytűként használja, ne osztályzatként.",
+      "others": "Mások ({country})",
+      "scope": {
+        "all": "minden méretű vállalkozással összevetve",
+        "yours": "az Önéhez hasonló méretű vállalkozásokkal összevetve"
+      },
+      "say": {
+        "above": "Az Öné magasabb: {gap}.",
+        "below": "Az Öné alacsonyabb: {gap}.",
+        "same": "Nagyjából ugyanannyi: {gap}."
+      },
+      "caveat": "<b>Nem teljesen összevethető:</b> {note}",
+      "how": "Hogyan jutott erre Lex",
+      "source": "Forrás: Eurostat, frissítve: {updated}. Ezen az oldalon semmi sem változtatja meg az Ön számait.",
+      "name": {
+        "operating_margin": "Ami az eladásokból a költségek után marad",
+        "purchases_share": "Amit beszerez, az eladások arányában",
+        "turnover_per_person": "Éves eladás minden dolgozó főre",
+        "staff_cost_per_employee": "Éves bér alkalmazottanként"
+      }
+    }
   },
   "blindspots": {
     "meta": {
-      "title": "Vakfoltok · ScaleX"
+      "title": "Ami hiányzik a weboldaláról · ScaleX"
     },
-    "kicker": "Elemzések · Vakfoltok",
+    "kicker": "Elemzések · Ami hiányzik a weboldaláról",
     "quoted": "„{text}”",
-    "where": {
-      "support": "támogatási chat",
-      "search": "keresés az oldalon",
-      "google": "Google",
-      "competitors": "{checked, number} versenytársból {showing, number}"
-    },
     "head": {
       "noSite": "A profiljában még nincs weboldal.",
       "notRead": "A weboldalát még nem olvastam be.",
@@ -3325,43 +3466,6 @@
       "foundBoth": "{count, number} keresés és kérdés nem talált semmit az oldalán.",
       "foundSearches": "{count, plural, one {# keresés nem talált semmit az oldalán.} other {# keresés nem talált semmit az oldalán.}}",
       "foundQuestions": "{count, plural, one {# kérdés nem talált semmit az oldalán.} other {# kérdés nem talált semmit az oldalán.}}"
-    },
-    "table": {
-      "aria": "Vakfoltok táblázata",
-      "lookedFor": "Amit kerestek",
-      "times": "Hányszor",
-      "share": "A legnagyobbhoz viszonyítva",
-      "where": "Hol merült fel",
-      "onSite": "Az oldalán",
-      "notFound": "Nem található"
-    },
-    "biggest": {
-      "label": "Legnagyobb vakfolt · {count, plural, one {# alkalom} other {# alkalom}}",
-      "title": "„{label}” nincs az oldalán",
-      "support": "Támogatási chat",
-      "notAsked": "nem kérdezték",
-      "unanswered": "{count, number} megválaszolatlan maradt",
-      "search": "Keresés az oldalon",
-      "notSearched": "nem keresték",
-      "google": "Google",
-      "notSeen": "nem jelent meg",
-      "impressions": "megjelenés · {count, plural, one {# kattintás} other {# kattintás}}",
-      "competitors": "Versenytársak",
-      "noneChecked": "egyiket sem ellenőriztem",
-      "showing": "{checked, number} közül {showing, number}",
-      "showIt": "megjeleníti a saját oldalán",
-      "toFix": "{arithmetic}. Javítás: {fix}."
-    },
-    "fixed": {
-      "label": "Hogyan javíthatók a vakfoltok",
-      "link": "Ellenőrzés a Weboldal menüpontban",
-      "stepFix": "A javítás: {fix}.",
-      "fixDefault": "a weboldal módosítása a jóváhagyási soron keresztül, vagy egy válasz a támogatási asszisztensében",
-      "stepWait": "Semmi sem változik magától: a javítás az „Önre vár” listában várakozik az Ön jóváhagyásáig.",
-      "stepRecheck": "Az oldalát {days, plural, one {naponta} other {# naponta}} újra beolvasom, így az a vakfolt, amelyet már megmutat, lekerül erről a listáról."
-    },
-    "coverage": {
-      "label": "Amit ez nem láthatott"
     },
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
@@ -3372,38 +3476,64 @@
       "body": "Hiba történt a mi oldalunkon. Frissítse az oldalt az újrapróbáláshoz."
     },
     "loading": "Annak beolvasása, amit az ügyfelek keresnek…",
-    "aside": {
-      "window": "Az utolsó {days, plural, one {# nap} other {# nap}} · {from} - {to}",
-      "siteRead": "oldal beolvasva: {day}",
-      "siteNotRead": "oldal nincs beolvasva",
-      "observed": "MEGFIGYELT"
-    },
     "list": {
-      "title": "{count, plural, one {# vakfolt, elöl a legnagyobb} other {# vakfolt, elöl a legnagyobb}}",
       "nothingMissing": "Semmi sem hiányzik",
       "nothingYet": "Még nincs mit összehasonlítani",
       "allThere": "Minden, amit az ügyfelek kérdeztek vagy kerestek, és amit párosítani tudok, megtalálható az oldalán.",
       "noSite": "Adja meg a weboldalát a profiljában, és legfeljebb öt oldalát beolvasom, majd összevetem azzal, amit az ügyfelek kérdeznek és keresnek.",
       "notRead": "A weboldalát még nem olvastam be, így semmiről sem mondható, hogy hiányzik róla.",
-      "notReadWhy": "A weboldalát még nem olvastam be: {why}, így semmiről sem mondható, hogy hiányzik róla."
+      "notReadWhy": "A weboldalát még nem olvastam be: {why}, így semmiről sem mondható, hogy hiányzik róla.",
+      "plainTitle": "Amit kerestek, a leggyakoribb elöl"
     },
     "factSheet": "Ténylap",
     "hard": {
-      "title": "Talán nehéz megtalálni",
+      "title": "Fent van a weboldalán, mégis kérdezik",
       "item": "<strong>{label}</strong>: {count, plural, one {# alkalommal} other {# alkalommal}} kérdezték a támogatási chatben; itt található: <link>{page}</link>."
     },
     "seen": {
-      "label": "Megjelenik a Google-ban, de ritkán kattintanak rá",
+      "label": "Megjelenik a Google-ben, de ritkán választják",
       "search": "Keresés",
       "shown": "Megjelenés",
       "clicked": "Kattintás",
-      "position": "Pozíció"
+      "position": "Pozíció",
+      "row": "{shown} alkalommal jelent meg, {clicked} kattintás, általában a(z) {position}. helyen a találatok között"
     },
     "topics": {
       "label": "Egyéb dolgok, amelyeket az emberek kerestek",
       "item": "<strong>{label}</strong>: {count, plural, one {# keresés} other {# keresés}} (pl. {examples})"
     },
-    "how": "Hogyan működik"
+    "lede": "Az elmúlt {days} napban ({from} és {to} között) az ügyfelek ezeket keresték vagy kérdezték, de a weboldala nem mutatja őket. Egy hiányzó válasz ok arra, hogy vásárlás nélkül távozzanak.",
+    "row": {
+      "missing": "Nincs a weboldalán",
+      "competitors": "{checked, number} követett versenytársból {showing, number} megmutatja",
+      "searched": "{count, plural, one {# alkalommal keresték a weboldalán} other {# alkalommal keresték a weboldalán}}",
+      "asked": "{count, plural, one {# alkalommal kérdezték a támogatási csevegésben} other {# alkalommal kérdezték a támogatási csevegésben}}",
+      "google": "{count, plural, one {# alkalommal jelent meg Google-keresésekben} other {# alkalommal jelent meg Google-keresésekben}}"
+    },
+    "fix": {
+      "title": "Hogyan javítsa",
+      "add": "Tegye ki a választ a weboldalára, arra az oldalra, ahová az emberek érkeznek. Lex megírja a szöveget, ha megkéri rá.",
+      "website": "Vagy módosítsa a szöveget a Weboldal oldalon: látja az oldalt előtte és utána, és semmi sem változik az Ön igenje nélkül.",
+      "link": "Weboldal megnyitása",
+      "recheck": "{count, plural, one {Lex # naponta újra átnézi a weboldalát. Ha a válasz már ott van, lekerül erről a listáról.} other {Lex # naponta újra átnézi a weboldalát. Ha a válasz már ott van, lekerül erről a listáról.}}"
+    },
+    "looked": {
+      "title": "Hol nézett Lex",
+      "pages": "A weboldala oldalai, utoljára olvasva: {date}",
+      "pagesNot": "A weboldala oldalai",
+      "notYet": "Még nincs olvasva",
+      "search": "A weboldala keresőmezője",
+      "support": "Kérdések a támogatási csevegésben",
+      "google": "Amit az emberek a Google-ben keresnek",
+      "googleHides": "A Google elrejti a ritka kereséseket, így a szám kicsit alacsonyabb.",
+      "competitors": "A versenytársai weboldalai",
+      "read": "Olvasva",
+      "connect": "Összekapcsolás",
+      "noneAsked": "Nem volt ezekben a napokban",
+      "noCompetitors": "Még egyet sem nézett meg",
+      "unmatched": "{count, plural, one {# kérdés semmihez sem illett ezen a listán.} other {# kérdés semmihez sem illett ezen a listán.}}",
+      "competitorsRead": "{count, plural, one {# megnézve} other {# megnézve}}"
+    }
   },
   "carts": {
     "meta": {
@@ -3578,7 +3708,96 @@
       "chartLabel": "A következő {weeks} hét · egyenleg minden hét végén"
     },
     "how": "Hogyan működik",
-    "details": "Részletek"
+    "details": "Részletek",
+    "plain": {
+      "title": {
+        "short": "{when, select, now {Ezen a héten} other {A {day} kezdetű héten}} elfogyhat a pénz",
+        "clearBuffer": "A pénze a következő {weeks, plural, one {# hétben} other {# hétben}} {amount} felett marad",
+        "clearZero": "A számlája a következő {weeks, plural, one {# hétben} other {# hétben}} nulla felett marad"
+      },
+      "lede": {
+        "clearBuffer": "Lassú eladások mellett is legfeljebb kb. {low} összegre csökken, ami a megtartani kívánt {amount} felett van.",
+        "clearZero": "Lassú eladások mellett is legfeljebb kb. {low} összegre csökken.",
+        "start": "Ezt a hetet {start} összeggel kezdi.",
+        "startBills": "Ezt a hetet {start} összeggel kezdi, és {day} napján {bills} számla megy ki.",
+        "startBillsWeek": "Ezt a hetet {start} összeggel kezdi, és a hét során {bills} számla megy ki.",
+        "bills": "{day} napján {bills} számla megy ki.",
+        "billsWeek": "A {day} kezdetű héten {bills} számla megy ki.",
+        "ends": "Lassú eladások mellett {when, select, now {a hét} other {a {day} kezdetű hét}} végére {lowSign, select, neg {kb. {low} mínuszban lenne} other {kb. {low} maradna}}; jó eladások mellett {highSign, select, neg {kb. {high} mínuszban} other {kb. {high}}}.",
+        "bothUnder": "Így is, úgy is a megtartani kívánt {amount} alatt van.",
+        "slowUnder": "Lassú eladások mellett ez a megtartani kívánt {amount} alatt van."
+      },
+      "start": {
+        "told": "Ez <b>{amount}</b> összegből indul, amit {day} napján adott meg Lexnek. Ha ma több vagy kevesebb van a bankban, <link>frissítse a mai egyenleget</link>, és minden lent követi.",
+        "toldUndated": "Ez <b>{amount}</b> összegből indul, amit Lexnek megadott. Ha ma több vagy kevesebb van a bankban, <link>frissítse a mai egyenleget</link>, és minden lent követi.",
+        "read": "Ez {day} napján {amount} banki egyenlegből indul ({source}).",
+        "readUndated": "Ez {amount} banki egyenlegből indul ({source})."
+      },
+      "fig": {
+        "startOn": "a bankban {day} napján ({source})",
+        "start": "a bankban ({source})",
+        "lowest": "legalacsonyabb pont, {when, select, now {ezen a héten} other {a {day} kezdetű héten}}, lassú eladásnál",
+        "end": "a bankban {day} napjáig"
+      },
+      "range": "{low} és {high} között",
+      "twelfth": "{item} (egy tizenketted)",
+      "bills": {
+        "on": "Számlák {day} napján, {total}: {items}",
+        "week": "Számlák ezen a héten, {total}: {items}"
+      },
+      "diff": {
+        "same": "Ugyanannyi, mint most",
+        "less": "{amount} összeggel kevesebb, mint most",
+        "lessRange": "{low} és {high} között kevesebb, mint most",
+        "more": "{amount} összeggel több, mint most",
+        "moreRange": "{low} és {high} között több, mint most",
+        "mixed": "{less} kevesebb és {more} több között, mint most"
+      },
+      "short": {
+        "never": "Soha nem fogy el.",
+        "when": "{when, select, now {Ezen a héten} other {A {day} kezdetű héttől}} elfogy; a legalacsonyabb pont lassú eladásnál {lowest}."
+      },
+      "weeks": {
+        "in": "Bejön",
+        "out": "Kimegy",
+        "left": "Marad a végén",
+        "thisWeek": "Ez a hét"
+      },
+      "mark": {
+        "overdrawn": "Mínuszban",
+        "under": "{amount} alatt"
+      },
+      "chart": {
+        "title": "A következő {weeks, plural, one {# hét} other {# hét}}",
+        "short": "Elfogy",
+        "good": "{amount}, ha jól megy az eladás",
+        "slow": "{amount}, ha lassú az eladás",
+        "line": "{amount}, amit meg akar tartani",
+        "zero": "{amount}, üres számla",
+        "under": "az alatt, amit meg akar tartani",
+        "overdrawn": "mínuszban",
+        "meta": "Egyenleg minden hét végén",
+        "noteSpan": "Lassú: az eladások az utóbbi hetekhez hasonlóak, a kifizetések a lassú végen; jó: az eladások a tavalyi azonos hetekhez hasonlóak.",
+        "note": "Lassú: az eladásai alsó határa, a kifizetések a lassú végen; jó: a felső határ.",
+        "slowCol": "Lassú eladásnál ({currency})",
+        "goodCol": "Jó eladásnál ({currency})"
+      },
+      "whatif": {
+        "title": "Próbáljon ki egy feltevést",
+        "meta": "Mindegyik egyetlen dolgot változtat, és újraszámolja ugyanazokat a heteket.",
+        "change": "Módosítás",
+        "missing": "Hiányzik egy szám",
+        "how": "Mit feltételeznek",
+        "by": "{day} napjáig <b>{amount}</b> lenne",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "Mire épül",
+        "line": "{label}: {value}, {source}",
+        "history": "Eladási előzmények: {from} és {to} között.",
+        "assumed": "Amit Lex feltételez"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -3730,7 +3949,8 @@
       "aboveZero": "Nullánál nagyobb célértéket adjon meg.",
       "notSaved": "Ezt nem sikerült menteni.",
       "savedNoBaseline": "Mentve. Még nincs kiinduló érték: {note}.",
-      "horizon": "Ha a dátumot üresen hagyja, a cél saját időtávja határozza meg."
+      "horizon": "Ha a dátumot üresen hagyja, a cél saját időtávja határozza meg.",
+      "track": "A cél követése"
     },
     "review": {
       "head": "Riasztás-felülvizsgálat · {day}",
@@ -3785,6 +4005,33 @@
     "how": {
       "label": "Hogyan működnek a célok",
       "copy": "A célokat a Tartalom oldalon tűzheti ki, ahol minden tervezett darab megnevezi a célt, amelyet szolgál. Tegyen egyet mérhetővé (árbevétel, eladások száma vagy weboldal-látogatások, egy dátumig), és hetente összevetem egy egyenes pályával a kiindulási ponttól oda, ahová el szeretne jutni. Az első nyolc hétben, illetve amíg még figyelek, semmit sem ítélek meg."
+    },
+    "plain": {
+      "titlePast": "{count, plural, one {Az egyik célja már túl van a célértéken} other {# célja már túl van a célértéken}}",
+      "titleWaiting": "{count, plural, one {A célját még nem értékeljük} other {A(z) # célját még nem értékeljük}}",
+      "ledePast": "{count, plural, one {A célérték felett jár} other {A célérték felett járnak}} az elmúlt {days} nap alapján.",
+      "ledeJudge": "Lex {day} napjától értékeli a haladást, amikor az első megfigyelési hetei véget érnek.",
+      "ledeUnmeasurable": "{count, plural, one {Egy cél még nem mérhető.} other {# cél még nem mérhető.}}",
+      "past": "Túl a célértéken",
+      "notYet": "Még nem",
+      "nowSub": "havonta, az elmúlt {days} nap alapján",
+      "perMonth": "havonta",
+      "expected": "Mostanra várható",
+      "expectedSub": "egyenletes emelkedéssel a célértékig",
+      "pastIt": "túl rajta",
+      "startEnd": "{value}, amikor beállította ({day})",
+      "targetEnd": "célérték {value}",
+      "measured": "A „Most” az elmúlt {days} napot fedi le ({count} mért nap), egy hónapra vetítve.",
+      "judgeFrom": "Lex {day} napjától értékeli ezt a célt, {weeks, plural, one {az első # hét} other {az első # hét}} megfigyelés után.",
+      "cantMeasure": "Lex ezt még nem tudja mérni: egyelőre ezeket követi: {metrics}. A követéshez válassza ki, melyik számot mozdítsa."
+    },
+    "line": {
+      "title": "{metric} naponta, hétről hétre",
+      "target": "célérték {value}",
+      "set": "cél beállítva",
+      "summary": "{metric} naponta, {count, plural, one {# hét} other {# hét}}: a legutóbbi hét átlaga napi {last}, a napi {target} célértékhez képest.",
+      "colWeek": "Hét kezdete",
+      "colPerDay": "Napi átlag"
     }
   },
   "hours": {
@@ -3850,7 +4097,9 @@
     "trials": {
       "title": "Próbák",
       "none": "Még nem javaslat",
-      "waiting": "Önre vár"
+      "waiting": "Önre vár",
+      "noneRunning": "Nem fut próba. Ha Lex javasol egyet, a Döntések között várja az Ön igenjét vagy nemjét.",
+      "open": "Döntések megnyitása"
     },
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
@@ -3897,7 +4146,58 @@
       "unparsed": "Nem tudtam beolvasni: {list}.",
       "wrong": "Rossz a nyitvatartás? Módosítsa a válaszát a <link>Ténylap</link> oldalon."
     },
-    "how": "Hogyan működik"
+    "how": "Hogyan működik",
+    "plain": {
+      "titleAll": "Mind a(z) {count, number} nyitvatartási órája megtérül",
+      "titleSome": "{count, number} nyitvatartási órájából {paying, number} megtérül",
+      "ledeOne": "Ami nem: {day}, {clock}, körülbelül {short} hiányzik a(z) {cost} órányi nyitvatartási költségből.",
+      "ledeSome": "{count, number} nem térül meg; a legrosszabb: {day}, {clock}, körülbelül {short} hiányzik a(z) {cost} órányi költségből.",
+      "ledeEarly": "Úgy tűnik, az ügyfelek már nyitás előtt érkeznek: {days}.",
+      "ledeEarlyAlso": "Úgy tűnik, az ügyfelek már nyitás előtt is érkeznek: {days}.",
+      "gridTitle": "A nyitvatartási órái, óráról órára",
+      "srcJudged": "Amit az egyes nyitvatartási órák átlagosan hoztak az elmúlt {weeks, plural, one {# hétben} other {# hétben}}, a(z) {cost} óránkénti nyitvatartási költség után. {from} - {to}.",
+      "src": "Amit az egyes nyitvatartási órák átlagosan hoztak az elmúlt {weeks, plural, one {# hétben} other {# hétben}}. {from} - {to}.",
+      "keyPays": "Megtérül: minél sötétebb, annál jobban",
+      "keyEven": "Nagyjából nullszaldó ({even} határon belül)",
+      "keyLoses": "Pénzt veszít",
+      "keyClosed": "Zárva",
+      "closed": "Zárva: {days}.",
+      "notesTitle": "Amit Lex észrevett",
+      "how": "Hogyan számolta ki Lex",
+      "foldLegend": "A csíkozott mezők zárt órák. Bevétel, nem árrés."
+    },
+    "note": {
+      "closing": {
+        "head": "Az utolsó óra nem térül meg: {days}",
+        "body": "A legtöbb mért napon kevesebbet hoz, mint amennyibe egy nyitvatartási óra kerül.",
+        "bodyCost": "A legtöbb mért napon kevesebbet hoz, mint a(z) {cost}, amennyibe egy nyitvatartási óra kerül."
+      },
+      "opening": {
+        "head": "Az ügyfelek már nyitás előtt érkeznek",
+        "body": "{days}: az első óra már a legjobb óra bevételének {low}-{high} részét hozza.",
+        "bodyOne": "{days}: az első óra már a legjobb óra bevételének {share} részét hozza."
+      },
+      "attention": {
+        "head": "Már nyitás előtt rákeresnek Önre",
+        "body": "{days}: a weboldal látogatásainak nagy része a nyitás előtti órákban érkezik."
+      },
+      "best": {
+        "head": "A legjobb órája: {days}, {clock}",
+        "body": "Átlagosan {money} a költsége felett."
+      },
+      "early": {
+        "head": "{days}: még korai megítélni",
+        "body": "Még kevés a mért nap."
+      },
+      "closed": {
+        "head": "Eladások zárva tartás alatt",
+        "body": "{amount} folyt be zárva tartás alatt ebben a(z) {weeks, plural, one {# hétben} other {# hétben}}.",
+        "bodyDay": "{amount} folyt be zárva tartás alatt ebben a(z) {weeks, plural, one {# hétben} other {# hétben}}, naponta körülbelül {perDay} ({days}).",
+        "next": "Ha ezek online rendelések, ez várható. Ha bolti eladások, a nyitvatartása talán elavult."
+      },
+      "trialEarlier": "Egy órával korábbi nyitás megérheti. Egy négyhetes próba mutatja meg.",
+      "trialLater": "Egy órával korábbi zárás pénzt takaríthat meg. Egy négyhetes próba mutatja meg."
+    }
   },
   "patterns": {
     "meta": {
@@ -3924,39 +4224,15 @@
       "cannot": "Amit még nem tudok megmondani"
     },
     "ahead": {
-      "label": "A következő {count, plural, one {# hét} other {# hét}} · a tavalyi azonos hetek mellett",
-      "none": "Nincs előttünk forgalmas vagy csendes időszak",
-      "meta": "A tavalyi hét, {weeks, number} héttel korábban, hogy a hétköznapok egyezzenek",
-      "week": "Hét: {day}",
-      "lastYear": "Tavaly, hét: {day}",
-      "notMeasured": "tavaly nem volt teljesen mérve",
-      "underWay": "{kind, select, busy {Forgalmas időszak zajlik} other {Csendes időszak zajlik}}",
-      "thisWeek": "{kind, select, busy {Ezen a héten forgalmas időszak kezdődik} other {Ezen a héten csendes időszak kezdődik}}",
-      "startsIn": "{kind, select, busy {{count, plural, one {# hét múlva} other {# hét múlva}} forgalmas időszak kezdődik} other {{count, plural, one {# hét múlva} other {# hét múlva}} csendes időszak kezdődik}}"
-    },
-    "flag": {
-      "busy": "forgalmas",
-      "quiet": "csendes"
+      "meta": "A tavalyi hét, {weeks, number} héttel korábban, hogy a hétköznapok egyezzenek"
     },
     "months": {
-      "title": "Minden hónap egy hétre arányosítva",
-      "meta": "Legalább {days, number} mért nappal rendelkező hónapok"
-    },
-    "col": {
-      "thisYear": "Idén",
-      "lastYear": "Tavaly",
-      "flag": "Jelzés",
-      "month": "Hónap",
-      "againstNormal": "A szokásoshoz képest",
-      "pair": "Pár",
-      "together": "Együtt",
-      "alsoSecond": "Az elsővel együtt a második is",
-      "againstChance": "A véletlenhez képest",
-      "margin": "A pár árrése",
-      "proposal": "Javaslat"
+      "title": "Hónapról hónapra",
+      "meta": "Legalább {days, number} mért nappal rendelkező hónapok",
+      "src": "Mennyire tért el a szokásostól {money, select, yes {a heti eladás} other {a heti {noun}}} az egyes hónapokban."
     },
     "read": {
-      "label": "Hogyan olvasom",
+      "label": "Hogyan számolta ki Lex",
       "otherCurrencies": "A más pénznemekben ({currencies}) lévő {noun} kimarad: két pénznemben lévő pénzt soha nem adok össze."
     },
     "count": {
@@ -3968,27 +4244,34 @@
       "visits": "látogatások"
     },
     "pairs": {
-      "label": "{kind, select, orders {Együtt vásárolva} other {Együtt foglalva}} · {source}",
       "tooFew": "Eddig csak {amount}",
       "tooFewBody": "Akkor keresek párokat, ha már {amount} van: kevesebb esetén a véletlen önmagában bármely két tételt elválaszthatatlannak mutathat.",
       "none": "Semmi sem fordul elő együtt gyakrabban a véletlennél",
-      "some": "{count, plural, one {# pár} other {# pár}} a véletlennél gyakrabban együtt",
-      "meta": "{amount}, {from} - {to} · MEGFIGYELT",
+      "meta": "{amount}, {source}, {from} és {to} között.",
       "footRule": "Egy pár akkor jelenik meg, ha legalább {amount} esetben szerepelt együtt, és legalább {lift} olyan gyakran fordult elő, mint a véletlen alapján várható.",
       "footBelow": "{below, plural, one {# pár} other {# pár}} túl ritkán fordult elő, {belowLift, number} pedig nem gyakrabban a véletlennél.",
       "footBelowUngrouped": "{below, plural, one {# pár} other {# pár}} túl ritkán fordult elő, {belowLift, number} pedig nem gyakrabban a véletlennél; {ungrouped, plural, one {# időpontot} other {# időpontot}} ügyfél vagy szolgáltatás nélkül nem lehetett látogatásba csoportosítani.",
       "single": "{kind, select, orders {Minden rendelése egyetlen tételt tartalmazott, így még semmit sem lehet párba állítani.} other {Minden látogatása egyetlen tételt tartalmazott, így még semmit sem lehet párba állítani.}}",
       "multi": "{multi, number} esetben ({units}) két vagy több tétel szerepelt, de egyetlen pár sem emelkedett ki a véletlenből.",
-      "aria": "Párok",
-      "share": "{units} {pct, number}%-a, ahol {a} is szerepel",
-      "had": "{amount} tartalmazta ezt: {a}",
-      "byChance": "véletlenül nagyjából {count, number}",
       "drafting": "Megfogalmazás…",
-      "propose": "Ezt a párt javaslom"
+      "propose": "Javaslat csomagként",
+      "title": "{kind, select, orders {Gyakran együtt vásárolt} other {Gyakran együtt foglalt}}",
+      "src": "{amount} alapján a(z) {source} rendszerből, az elmúlt évből. {count, plural, one {Egy pár sokkal gyakrabban fordul elő együtt, mint a véletlen alapján várható.} other {# pár sokkal gyakrabban fordul elő együtt, mint a véletlen alapján várható.}}",
+      "srcNone": "{amount} alapján a(z) {source} rendszerből, az elmúlt évből.",
+      "colPair": "Pár",
+      "colTogether": "{kind, select, orders {Közös rendelések} other {Közös látogatások}}",
+      "colChance": "Pusztán véletlenül",
+      "colPrice": "Ár párban",
+      "colLeft": "Költségek után marad",
+      "colAction": "Javaslat",
+      "name": "{a} <m>és</m> {b}",
+      "line": "A(z) {a} tételt tartalmazó {units} {pct, number}%-ában {b} is szerepelt.",
+      "of": "{count, number} közül",
+      "unknown": "Nem ismert",
+      "foot": "A csomag javaslata a Döntések közé kerül, ahol Ön igent vagy nemet mond. A webshopjában semmi sem változik, amíg Ön nem dönt."
     },
     "margin": {
-      "unknown": "Árrés ismeretlen: {why}.",
-      "known": "{price} a párért, költségek után {after} ({pct}%)."
+      "unknown": "Árrés ismeretlen: {why}."
     },
     "proposal": {
       "pending": "Önre vár",
@@ -4012,21 +4295,59 @@
       "body": "Hiba történt a mi oldalunkon. Frissítse az oldalt az újrapróbáláshoz."
     },
     "loading": "Az előzményei beolvasása…",
-    "aside": {
-      "none": "Még nincs mért adat",
-      "span": "{source} · {from} - {to} · MÉRT"
-    },
     "bundles": {
-      "section": "Ami együtt jár",
       "emptyTitle": "Még nincsenek beolvasható rendelések vagy látogatások",
       "emptyBody": "Kapcsolja össze a Shopifyt vagy a WooCommerce-t, és megjegyzem, mely termékek voltak az egyes rendelésekben, vagy importálja a foglalásait, és minden ügyfél látogatását csoportosítom.",
       "withoutLines": "{names} fizetéseket rögzít, nem termékeket, így nem tudja megmondani, mi járt együtt."
     },
     "connections": "Összekapcsolt fiókok",
-    "held": "A javaslat egy tervezet Önnek: mindkét tétel teljes áron, kedvezmény nélkül. Nem változtatok a webshopján vagy a fizetési folyamatán. A párt Ön állítja be.",
+    "held": "A javaslat egy tervezet Önnek: mindkét tétel teljes áron, kedvezmény nélkül. Lex nem változtat a webshopján vagy a fizetési folyamatán. A párt Ön állítja be.",
     "waiting": "Önre vár",
-    "how": "Hogyan működik",
-    "why": "Miért?"
+    "title": {
+      "underWay": "{kind, select, busy {Elkezdődött az erős szezonja} other {Elkezdődtek a csendes hetei}}",
+      "thisWeek": "{kind, select, busy {Az erős szezonja ezen a héten kezdődik} other {A csendes hetei ezen a héten kezdődnek}}",
+      "startsIn": "{kind, select, busy {Az erős szezonja {count, plural, one {# hét} other {# hét}} múlva kezdődik} other {A csendes hetei {count, plural, one {# hét} other {# hét}} múlva kezdődnek}}",
+      "even": "{count, plural, one {A következő héten} other {A következő # hétben}} nincs erős vagy csendes hét"
+    },
+    "lede": {
+      "first": "Tavaly {count, plural, one {ugyanez a hét} other {ugyanez a # hét}} {money, select, yes {bevétele} other {eredménye}}: {total}, {pct} {kind, select, busy {a szokásos felett} other {a szokásos alatt}}.",
+      "then": "{kind, select, busy {Utána újra élénkült, kezdete: {day}.} other {Utána csendesebb lett, kezdete: {day}.}}"
+    },
+    "year": {
+      "titleSales": "Az eladásai hétről hétre",
+      "title": "Hétről hétre: {noun}",
+      "src": "{count, plural, one {Az utolsó hét} other {Az utolsó # hét}} a(z) {source} adatai alapján, a szokásos {normal} értékű hetéhez mérve."
+    },
+    "chart": {
+      "lastYear": "{kind, select, busy {Tavalyi erős hetek} other {Tavalyi csendes hetek}}",
+      "lastYearSub": "{total} {count, plural, one {# hét} other {# hét}} alatt, {pct} {kind, select, busy {a szokásos felett} other {a szokásos alatt}}",
+      "now": "{kind, select, busy {Idén {day} óta erős} other {Idén {day} óta csendes}}",
+      "next": "{count, plural, one {A következő hete} other {A következő # hete}}, ahogy tavaly alakult",
+      "nextShort": "{count, plural, one {A következő hét} other {A következő # hét}}, tavaly",
+      "normal": "szokásos hét",
+      "summary": "{count, plural, one {# hét} other {# hét}}: {noun}, a szokásos {normal} értékű héthez mérve",
+      "colKind": "Erős vagy csendes",
+      "kind": {
+        "busy": "Erős",
+        "quiet": "Csendes",
+        "normal": "Szokásos"
+      }
+    },
+    "coming": {
+      "label": "Ami jön",
+      "now": "Most tart, vége: {day}",
+      "span": "{from} és {to} között",
+      "body": "{kind, select, busy {Erős hetek.} other {Csendes hetek.}} Tavaly {count, plural, one {ez a hét} other {ez a # hét}} {money, select, yes {bevétele} other {eredménye}}: {total}, {pct} {kind, select, busy {a szokásos felett} other {a szokásos alatt}}.",
+      "none": "Tavaly {count, plural, one {a következő hét} other {a következő # hét}} közel volt a szokásoshoz."
+    },
+    "weeks": {
+      "label": "Ugyanezek a hetek tavaly",
+      "colWeek": "Hét kezdete",
+      "colSales": "Eladás",
+      "colAgainst": "A szokásoshoz képest",
+      "notMeasured": "Nem teljesen mért",
+      "weekOf": "Hét kezdete: {day}"
+    }
   },
   "pipeline": {
     "meta": {
@@ -4701,7 +5022,13 @@
       "nothingSlow": "Semmi sem fogy lassan",
       "connect": "Kapcsolja össze a webshopját az Összekapcsolt fiókok oldalon, és minden szinkronizáláskor beolvasom a készletét, vagy importáljon lent egy készletfájlt.",
       "allSelling": "Minden beolvasott tételből adott el {stuckDays} napon belül, és mindegyik kevesebb mint {slowDays} napra elég.",
-      "connections": "Összekapcsolt fiókok"
+      "connections": "Összekapcsolt fiókok",
+      "plainTitle": "Nem fogy: {amount} áll benne",
+      "plainSrc": "Amit olyan készletért fizetett, ami nem mozdul.",
+      "lineSlow": "{onHand, number} raktáron, {sold, number} kelt el az elmúlt három hónapban: körülbelül {months, plural, one {# hónapra} other {# hónapra}} elég.",
+      "lineStuck": "{onHand, number} raktáron, egy sem kelt el az elmúlt {days, plural, one {# nap} other {# nap}} alatt.",
+      "plainButton": "Ezek a Döntések közé",
+      "plainAfter": "{count, plural, one {Az első tétel} other {Az első # tétel}} kiürítésének módjai a Döntések közé kerülnek, hogy igent vagy nemet mondjon. Jóváhagyása nélkül semmi sem fut."
     },
     "judge": {
       "label": "Hogyan ítélem meg a készletet",
@@ -4797,6 +5124,88 @@
         "held": "Visszatartva, nincs elküldve.",
         "byHand": "Kézzel elküldöttként megjelölve. E-mailben nem megy ki."
       }
+    },
+    "plain": {
+      "titleToday": "A(z) {name} nagyjából ma elfogy",
+      "titleIn": "A(z) {name} körülbelül {count, plural, one {# nap} other {# nap}} múlva elfogy",
+      "titleRange": "A(z) {name} {low}-{high} nap múlva elfogy",
+      "ledeOrder": "A(z) {supplier} szállítási ideje {days, plural, one {# nap} other {# nap}}, ezért rendeljen most.",
+      "ledeOrderAny": "A szállítás körülbelül {days, plural, one {# nap} other {# nap}}, ezért rendeljen most.",
+      "ledeSoldOut": "{count, plural, one {{names} már elfogyott.} other {{names} már elfogytak.}}",
+      "ledeTied": "{amount} áll {count, plural, one {egy alig fogyó tételben} other {# alig fogyó tételben}}.",
+      "how": "Hogyan számolta ki Lex",
+      "importFold": "Nincs összekötött webshop? Importáljon készletszámlálást",
+      "read": "Készlet olvasva innen: {sources}."
+    },
+    "order": {
+      "title": "Rendeljen most",
+      "src": "Olvasva innen: {source}, ekkor: {day}, és előrevetítve az egyes tételek eladási ütemével.",
+      "pace": "A(z) {day} állapot szerint {onHand, plural, one {# darab maradt} other {# darab maradt}}, és naponta körülbelül {perDay} fogy: {sold, number} az elmúlt {window, plural, one {# nap} other {# nap}} alatt.",
+      "runsToday": "Ebben az ütemben ma elfogy.",
+      "runsIn": "Ebben az ütemben körülbelül {count, plural, one {# nap} other {# nap}} múlva elfogy.",
+      "runsRange": "Ebben az ütemben {low}-{high} nap múlva elfogy.",
+      "late": "A(z) {supplier} szállítási ideje {days, plural, one {# nap} other {# nap}}, így egy ideig kifogy a készlet, még ha ma rendel is.",
+      "inTime": "A(z) {supplier} szállítási ideje {days, plural, one {# nap} other {# nap}}, így a most leadott rendelés megérkezik, mielőtt elfogyna.",
+      "lateAny": "A szállítás körülbelül {days, plural, one {# nap} other {# nap}}, így egy ideig kifogy a készlet, még ha ma rendel is.",
+      "inTimeAny": "A szállítás körülbelül {days, plural, one {# nap} other {# nap}}, így a most leadott rendelés megérkezik, mielőtt elfogyna.",
+      "boosted": "A rendelés számol az előttünk álló erős hetekkel.",
+      "soldOut": "{name} elfogyott. Az elmúlt {window, plural, one {# nap} other {# nap}} alatt {sold, number} darab kelt el.",
+      "suggested": "Javasolt rendelés innen: {supplier}",
+      "whyBoost": "Naponta körülbelül {perDay} a(z) {days, plural, one {# nap} other {# nap}} szállítási idő alatt, kicsit több az erős hetek miatt: {demand}.",
+      "whyPlain": "Naponta körülbelül {perDay} a(z) {days, plural, one {# nap} other {# nap}} szállítási idő alatt: {demand}.",
+      "whySpare": "Plusz {safety} tartalék arra az esetre, ha gyorsabban fogyna: {total}.",
+      "whyMoq": "A legkisebb rendelés innen: {supplier}: {moq}.",
+      "whyMoqAny": "A legkisebb rendelés: {moq}.",
+      "each": "{price} darabja",
+      "total": "{amount} beszerzési áron",
+      "email": "A(z) {supplier} e-mail-címe, hogy a jóváhagyott rendelés elküldhető legyen",
+      "noteFold": "Megjegyzés hozzáadása a beszállítónak",
+      "button": "A rendelés a Döntések közé",
+      "after": "Az Ön jóváhagyása nélkül semmit sem rendelünk meg.",
+      "sendReal": "Jóváhagyás után e-mailben megy a(z) {supplier} címére.",
+      "sendHeld": "A jóváhagyott rendelések itt várnak, amíg az e-mail-küldés be nem kapcsol.",
+      "noSupplier": "Ehhez nincs beszállító rögzítve: {items}, így nincs mit megrendelni. Adjon meg egyet itt:",
+      "remind": "Újrarendelési emlékeztető a Döntések közé",
+      "remindAfter": "Az emlékeztető rögzíti, hogy újra akar rendelni. Semmit nem rendel meg.",
+      "made": "Az Ön rendelései"
+    },
+    "lasts": {
+      "title": "Meddig tart az egyes tételek készlete",
+      "src": "Hány nap múlva fogy el az egyes tételek a mostani ütemben, a beszállító szállítási idejéhez mérve.",
+      "colStock": "Készleten",
+      "colSold": "Eladva, utolsó {days, plural, one {# nap} other {# nap}}",
+      "colLasts": "Kitart",
+      "colDays": "Napok",
+      "colStatus": "Mi kell neki",
+      "today": "Ma elfogy",
+      "about": "Körülbelül {count, plural, one {# nap} other {# nap}}",
+      "days": "{low}-{high} nap",
+      "soldOut": "Elfogyott",
+      "noSales": "Nincs eladás",
+      "unknown": "Még nem ismert",
+      "keyOne": "A jel a szállítási idő: {days, plural, one {# nap} other {# nap}}.",
+      "key": "A jel az egyes beszállítók szállítási ideje.",
+      "keyPale": "A halványabb vég a lassabb ütem."
+    },
+    "status": {
+      "order": "Rendeljen most",
+      "soon": "Rendeljen hamarosan",
+      "soldOut": "Elfogyott",
+      "enough": "Egyelőre elég",
+      "tooMuch": "Túl sok",
+      "noSales": "Nem fogy",
+      "early": "Még korai"
+    },
+    "ways": {
+      "title": "Így szabadíthatja fel a pénzt ebből: {name}, a legjobb elöl",
+      "colWay": "Mód",
+      "colBack": "Várhatóan visszajön",
+      "colGiven": "Lemond róla",
+      "colKeep": "Ami megmarad",
+      "nothing": "semmi",
+      "loses": "veszteség: {amount}",
+      "others": "Ugyanezek a módok legfeljebb {amount} összeget szabadítanának fel ebből: {name}.",
+      "yourself": "Az árakat és a párokat Ön módosítja; Lex soha."
     }
   },
   "chat": {
@@ -4868,76 +5277,110 @@
       "rowsDone": "Ez minden",
       "fieldSkip": "Ezt kihagyom",
       "stop": "Itt abbahagyom"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# javaslat érkezett a(z) {screen} oldalról az Ön sorába.} other {# javaslat érkezett a(z) {screen} oldalról az Ön sorába.}}",
+      "wait": "Mindegyik az Ön igenjére vár, hacsak meg nem engedte, hogy az ilyet a keretein belül magam intézzem.",
+      "approvedOnWord": "{count, plural, one {Az Ön szavára elintézve: jóváhagytam # javaslatot a(z) {screen} oldalról:} other {Az Ön szavára elintézve: jóváhagytam # javaslatot a(z) {screen} oldalról:}}",
+      "carriedEngine": "Jóváhagyás után a ScaleX maga hajtja végre.",
+      "carriedOwner": "A jóváhagyás rögzíti a döntését; a végrehajtás az Ön dolga marad.",
+      "carriedMixed": "Jóváhagyás után a ScaleX néhányat maga hajt végre, a többi Önnél marad; mindegyiknél ott áll, melyik melyik.",
+      "emailStep": "Maga az e-mail továbbra is az Ön igenjére vár a(z) {screen} oldalon, ahol pontosan elolvassa, mi áll benne.",
+      "realWritesOff": "A külső fiókok módosítása ki van kapcsolva, amíg a kéthetes felügyelet nélküli teszt véget nem ér, így egy jóváhagyott javaslat addig vár.",
+      "stopHint": "Ha nem erre gondolt, nyomja meg a vészleállítást az „Önre vár” oldalon, és semmi nem fut le.",
+      "held": "{count, plural, one {Egy további javaslatot visszatartott az egyik állandó szabálya, ez nem fog lefutni.} other {További # javaslatot visszatartottak az állandó szabályai, ezek nem fognak lefutni.}}",
+      "nothing": "A(z) {screen} oldalnak most nincs új javaslata; az oldala megmutatja, miért.",
+      "screen": "Ezt a(z) {screen} oldalon lehet beállítani, ahol pontosan kiválasztja, mi változzon. Utána a sorában vár az Ön igenjére.",
+      "queuedOnly": "Megírtam, és a sorában vár: puszta megfogalmazásra semmi nem fut le, így a jóváhagyás megmarad. A jóváhagyás rögzíti a döntését, de a ScaleX-ben még semmi nem hajtja végre magától, így a megvalósítás Önnél marad.",
+      "recordedOnWord": "Az Ön szavára jóváhagyva. A ScaleX-ben még semmi nem hajtja végre magától, így a jóváhagyás rögzíti a döntését, a megvalósítás pedig Önnél marad:",
+      "never": {
+        "money": "A pénzmozgatáshoz fizetési kapcsolat kell, és a ScaleX-nek még nincs ilyen. Addig a(z) {screen} oldalon előkészíthetek egy fizetést, amelyet Ön indít el a saját bankjában.",
+        "supplier_order": "Egy beszállítónak elküldött rendelés módosítása vagy lemondása még nincs megépítve, a kifizetéséhez pedig fizetési kapcsolat kell, ami a ScaleX-nek nincs. Egyelőre ez Önök között marad a beszállítóval; a(z) {screen} oldalon új rendelést tudok megfogalmazni."
+      }
     }
   },
   "mode": {
     "meta": {
-      "title": "Ahogyan dolgozom · ScaleX"
+      "title": "Hogyan dolgozik Lex · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Ahogyan dolgozom",
-    "yourBusiness": "az Ön vállalkozása",
+    "kicker": "Az Ön vállalkozása · Hogyan dolgozik Lex",
     "loading": {
-      "title": "Ahogyan dolgozom.",
+      "title": "Hogyan dolgozik Lex",
       "copy": "A döntés beolvasása…"
     },
     "signedOut": {
       "title": "Ehhez előbb bejelentkezés szükséges.",
-      "label": "Ahogyan dolgozom",
+      "label": "Hogyan dolgozik Lex",
       "signIn": "Bejelentkezés"
     },
     "none": {
       "title": "Még nincs döntés.",
-      "label": "Ahogyan dolgozom",
+      "label": "Hogyan dolgozik Lex",
       "sheetTitle": "Készen áll a döntésre.",
       "copy": "Egyetlen rögzített szabály olvassa el a válaszait, és választ: azonnali cselekvés vagy előbb figyelés. Pontosan látni fogja, mi döntött.",
       "decide": "Döntés most"
     },
     "deferred": {
       "label": "Még nem",
-      "sheetTitle": "Nem fogok találgatni.",
+      "sheetTitle": "Lex nem találgat.",
       "answer": "Válaszoljon az alapkérdésekre"
     },
-    "current": "Érvényben",
-    "a": {
-      "label": "„A” mód",
-      "title": "Előbb figyelés",
-      "copyWatching": "Mielőtt bármit javasolnék, {days, plural, one {# napig} other {# napig}} figyelem, hogyan működik valójában {noun}. A gyors változtatások eladásokba kerülhetnek. Ön nélkül semmi sem változik.",
-      "day": "Nap: {day} / {of} · vége: {date}",
-      "firstRead": "Az első áttekintés a figyelés alatt is megérkezik.",
-      "openWatching": "A Figyelés megnyitása",
-      "extending": "Meghosszabbítás…",
-      "extend": "Meghosszabbítás {days, plural, one {# napra} other {# napra}}",
-      "copyIdle": "Négy-nyolc hétig figyelek, mielőtt bármit javasolnék, hogy egy változtatás ne kerüljön olyan eladásokba, amelyeket még nem mértem fel.",
-      "chosenWith": "Akkor választom, ha havonta legalább {sales} eladás van, vannak alkalmazottak, fizetett hirdetések vagy ügyféltámogatási folyamat, vagy a vállalkozás legalább {months} hónapja működik"
-    },
-    "b": {
-      "label": "„B” mód",
-      "title": "Azonnali cselekvés",
-      "started": "Elindítva: {date}",
-      "seeFirstRead": "Az első áttekintés megtekintése",
-      "copyIdle": "A javaslatok az első áttekintéstől indulnak. Csak akkor választom, ha semmi sem fut, amit egy változtatás elronthatna.",
-      "onlyUnder": "Csak ha havonta kevesebb mint {sales} eladás van, nincsenek alkalmazottak, fizetett hirdetések és ügyféltámogatási folyamat, és a vállalkozás kevesebb mint {months} hónapja működik"
-    },
     "why": {
-      "labelWatching": "Miért javasoltam a figyelést",
-      "labelInstant": "Miért biztonságos most kezdeni",
-      "titleWatching": "Valódi ügyfelek vásárolnak",
-      "titleInstant": "Semmi sem fut, amit egy változtatás elronthatna",
-      "none": "Ehhez a döntéshez nincs rögzített indok."
+      "none": "Ehhez a döntéshez nincs rögzített indok.",
+      "watching": "Miért figyel itt Lex először",
+      "instant": "Miért kezdhet Lex azonnal"
     },
-    "never": {
-      "label": "Mindkét módban",
-      "title": "Ami soha nem változik",
-      "one": "Semmi sem fut az Ön jóváhagyása nélkül. A megválaszolatlan javaslatok lejárnak. Alapértelmezésként soha nem futnak le.",
-      "two": "Az <link>Önre vár</link> oldalon a „Minden leállítása” egyszerre megállít minden végrehajtást, bejelentkezés nélkül.",
-      "three": "Az Ön által megadott korlátok érvényesek: a korlátot sértő javaslatot visszatartom, és soha nem tárom Ön elé úgy, mintha rendben volna."
+    "title": {
+      "watching": "{count, plural, one {Lex # hétig figyel, mielőtt bármit javasolna} other {Lex # hétig figyel, mielőtt bármit javasolna}}",
+      "instant": "Lex az első átnézéstől kezdve javasol változtatásokat"
     },
-    "headline": {
-      "watching": "Előbb figyelés, {days, plural, one {# napig} other {# napig}}.",
-      "instant": "Azonnali cselekvés."
+    "lede": {
+      "watching": "A vállalkozása már működik, így egy elhamarkodott változtatás eladásokba kerülhet. Lex előbb megtanulja, milyen egy átlagos hét.",
+      "instant": "Még semmi sem működik, amit egy változtatás elronthatna, ezért Lex az első átnézéstől javasol. Mindegyik az Ön igenjére vár."
     },
-    "chosen": "Kiválasztva: {date}",
-    "chosenOverride": "{chosen} · {kind, select, extend {meghosszabbítva} other {lerövidítve}} {weeks, plural, one {# hétre} other {# hétre}} · {date}"
+    "override": "{kind, select, shorten {Lex {from} hét figyelést javasolt; Ön {to} hetet választott.} other {Lex {from} hét figyelést javasolt; Ön {to} hetet kért.}}",
+    "stand": {
+      "label": "Hol tartunk",
+      "day": "{day}. nap / {of}",
+      "watching": "Figyelés folyamatban",
+      "done": "A figyelés véget ért",
+      "span": "Kezdete: {start} · vége: {end} · utána Lex változtatásokat kezd javasolni",
+      "spanDone": "Kezdete: {start} · vége: {end} · Lex most már javasol, mindegyik az Ön igenjére vár",
+      "note": "{kind, select, shorten {Az Ön megjegyzése a rövidítéskor, {date}} other {Az Ön megjegyzése a hosszabbításkor, {date}}}",
+      "seeWatching": "Mit figyel Lex",
+      "extend": "{count, plural, one {Inkább # hétig figyeljen} other {Inkább # hétig figyeljen}}",
+      "extending": "Hosszabbítás…",
+      "started": "Kezdete: {date}",
+      "seeReport": "A jelentés megtekintése"
+    },
+    "quoted": "„{text}”",
+    "reason": {
+      "revenue": "Már érkezik bevétel az eladásokból",
+      "ads": "Fizetett hirdetések futnak",
+      "support": "Az ügyfeleknek egy támogatási folyamaton át válaszol",
+      "estimates": "A számok többsége becslés",
+      "fewOrders": "Még alig van rendelés",
+      "noRevenue": "Még nincs eladás",
+      "noStaff": "Senki más nem dolgozik a vállalkozásban",
+      "noAds": "Nincs fizetett hirdetés",
+      "new": "Kevesebb mint három hónapja működik",
+      "notTrading": "Még nem működik",
+      "orders": "{count, plural, one {Havonta nagyjából # rendelés} other {Havonta nagyjából # rendelés}}",
+      "staff": "{count, plural, one {# ember dolgozik Önnel} other {# ember dolgozik Önnel}}",
+      "tradingMonths": "{count, plural, one {# hónapja működik} other {# hónapja működik}}",
+      "tradingYears": "{count, plural, one {# éve működik} other {# éve működik}}",
+      "tradingOver": "{count, plural, one {Több mint # éve működik} other {Több mint # éve működik}}"
+    },
+    "other": {
+      "instant": "Lex csak egy nagyon új vagy nagyon kicsi vállalkozásnál javasol az első naptól: havi {sales} eladás alatt, alkalmazott, fizetett hirdetés és támogatási folyamat nélkül, {months} hónapnál rövidebb működés után. Ott egy változtatás nem ronthat el semmit, ami már működik.",
+      "watching": "Egy valódi ügyfelekkel, alkalmazottakkal, fizetett hirdetésekkel vagy támogatási folyamattal rendelkező vállalkozást Lex előbb négy-nyolc hétig figyel, hogy egy változtatás ne kerüljön olyan eladásokba, amelyeket még nem mért."
+    },
+    "always": {
+      "title": "Mindig igaz, figyeléskor és utána is",
+      "yes": "Semmi sem fut az Ön igenje nélkül, hacsak nem engedte Lexnek, hogy keretek között önállóan cselekedjen itt: <link>Mit tehet Lex</link>. A megválaszolatlan javaslat lejár; magától soha nem fut le.",
+      "stop": "A <b>Minden leállítása</b>, minden képernyő jobb felső sarkában, egyszerre mindent leállít.",
+      "limits": "Az Ön által megadott korlátok mindig érvényesek. Egy javaslatot, amely megsértene egyet, Lex visszatart, és sosem mutatja úgy, mintha rendben lenne."
+    }
   },
   "content": {
     "meta": {
@@ -5664,7 +6107,7 @@
     "auditTab": {
       "label": "Ellenőrzés · ekkor: {day}",
       "title": "Mit keresnek az ügyfelek, és mutatja-e a weboldala",
-      "foot": "Csak olvasás. Bármelyik javítása a jóváhagyási várólistán keresztül történik: <link>lásd: Vakfoltok</link>.",
+      "foot": "Csak olvasás. Bármelyik javítása a jóváhagyási várólistán keresztül történik: <link>lásd: Ami hiányzik a weboldaláról</link>.",
       "what": "Mit ellenőriznek",
       "onSite": "Az Ön weboldalán",
       "foundOn": "Itt található",
@@ -7399,7 +7842,7 @@
         "title": "Árváltozás ({change})",
         "titleMissing": "Árváltozás",
         "effect": "{name}: {change}",
-        "change": "Nyereség: heti {low} - {high} ettől a héttől, az árazási forgatókönyvek alapján.",
+        "change": "Nyereség: heti {low} és {high} között ettől a héttől, attól függően, hogyan fogadják a vevők az új árat.",
         "assumption": "Ezen a héten lép életbe, és az ügyfelek úgy reagálnak rá, ahogy az árazási forgatókönyvek sávja mutatja ({source}).",
         "whyCurrency": "Az árazási forgatókönyvek {pricing} pénznemben számolnak, a pénzkészlete viszont {cash} pénznemben van; nem váltok át.",
         "whyNothing": "Az árazási forgatókönyvekhez egy olyan ajánlatára van szükség, amelynek ára, teljesítési költsége és havi eladott mennyisége is meg van adva.",
@@ -9834,43 +10277,65 @@
     "title": "Havi kivonat",
     "none": "Bejelentkezés után látod a havi kivonatodat.",
     "nothing": "még semmi",
-    "did": "{count, plural, one {# elvégzett lépés} other {# elvégzett lépés}}, {undone, plural, =0 {egy sem visszavonva} one {# visszavonva} other {# visszavonva}}",
-    "worth": "Igazolt, nyereség és veszteség együtt: {amount}",
-    "losses": "Ebből veszteség: {amount}",
-    "fee": "Amennyibe a ScaleX ebben a hónapban került: {amount}",
-    "feeNone": "A ScaleX ebben a hónapban semmit nem számlázott.",
-    "net": "Igazolt, a ScaleX díja után: {amount}",
-    "unproven": "{count, plural, =0 {Semmi sem zárult bizonyíték nélkül} one {# változás egyelőre bizonyíték nélkül zárult} other {# változás egyelőre bizonyíték nélkül zárult}}",
-    "queued": "{count, plural, =0 {Semmi sem vár rád} one {# dolog vár rád} other {# dolog vár rád}}",
-    "decision": "Az egy döntés, amely rád vár:",
     "open": "megnyitás",
-    "noDecision": "Semmi sem vár rád.",
     "leaks": {
-      "title": "Talált szivárgások",
-      "none": "Még nem találtunk szivárgást.",
-      "range": "havonta {low} és {high} között",
-      "grade": "{grade} szint",
-      "rule": "Egy szivárgás csak akkor számít javítottnak, ha egy mért nyereség igazolja. Összegek A vagy B szinttől látszanak; alatta kapcsolj be egy eladási forrást a méréshez.",
-      "status": {
-        "open": "nyitott",
-        "in_progress": "javítás alatt",
-        "fixed_and_verified": "javítva és igazolva",
-        "accepted": "így elfogadva"
-      }
+      "range": "havonta {low} és {high} között"
     },
     "meta": {
       "title": "Havi kivonat"
     },
     "viz": {
-      "verified": "Igazolt, nyereség és veszteség együtt",
-      "losses": "Ebből veszteség",
-      "fee": "A ScaleX díja",
+      "verified": "Bizonyított érték",
+      "losses": "Benne lévő veszteség",
+      "fee": "ScaleX díja",
       "net": "A ScaleX díja után"
+    },
+    "plainTitle": "{month}: amit a ScaleX tett Önért",
+    "lede": "Amit Lex megváltoztatott, mennyit értek bizonyítottan ezek a változtatások, mennyibe került a ScaleX, és milyen problémákat talált. A pénz itt csak akkor számít, ha egy változtatás eredményét már megmérték.",
+    "month": {
+      "title": "Ebben a hónapban",
+      "did": "Lex változtatásai",
+      "worth": "Amennyit ezek a változtatások bizonyítottan értek",
+      "losses": "Ebben számolt veszteségek",
+      "waiting": "Változtatások, amelyek eredménye még várat magára",
+      "fee": "Amit a ScaleX felszámolt",
+      "feeNone": "Semmit",
+      "net": "Érték a ScaleX díja után",
+      "note": "A pénz itt csak akkor számít, ha egy változtatás eredményét már megmérték.",
+      "noteWatching": "Lex még az első figyelési heteiben jár, így még nem változtatott semmin. Ezért áll itt még minden nullán.",
+      "waitingValue": "{count, plural, =0 {Egy sem} one {#} other {#}}",
+      "didValue": "{count, plural, =0 {Még egy sem} one {#} other {#}}{undone, plural, =0 {} one { (# visszavonva)} other { (# visszavonva)}}"
+    },
+    "wait": {
+      "title": "Önre vár",
+      "first": "Az első:",
+      "open": "Döntések megnyitása",
+      "count": "{count, plural, =0 {Semmi sem vár az Ön igenjére vagy nemjére.} one {# döntés vár az Ön igenjére vagy nemjére.} other {# döntés vár az Ön igenjére vagy nemjére.}}"
+    },
+    "found": {
+      "title": "Amit Lex talált, és pénzébe kerül",
+      "sub": "Az Ön jelentéséből. Egy probléma csak akkor számít megoldottnak, ha egy mért nyereség bizonyítja.",
+      "none": "Lex még nem talált egyet sem.",
+      "noFigure": "Még nincs szám",
+      "either": "bármelyik irányba elmehet: a javítása többe kerülhet, mint amennyit megtakarít",
+      "howSure": "Mennyire biztos: jól mért, nagyrészt mért, részben becsült vagy nagyrészt becsült. Szám csak az első kettőnél látszik; kapcsoljon be egy eladási forrást a többi méréséhez.",
+      "status": {
+        "open": "Még nincs megoldva",
+        "in_progress": "Javítás alatt",
+        "fixed_and_verified": "Megoldva, a nyereség mérve",
+        "accepted": "Ön úgy döntött, így hagyja"
+      },
+      "grade": {
+        "A": "Jól mért",
+        "B": "Nagyrészt mért",
+        "C": "Részben becsült",
+        "D": "Nagyrészt becsült"
+      }
     }
   },
   "peers": {
-    "label": "Élő összehasonlítás",
-    "title": "Hogyan állsz a hozzád hasonló vállalkozásokhoz képest",
+    "label": "Más vállalkozások a ScaleX-en",
+    "title": "Más, az Önéhez hasonló vállalkozásokkal a ScaleX-en",
     "metric": {
       "average_order_value": "Átlagos kosárérték",
       "revenue_per_employee": "Árbevétel egy munkatársra",
@@ -9908,16 +10373,16 @@
       "wide_area": "a szomszédos országokkal együtt",
       "any_size": "minden méretű vállalkozás"
     },
-    "notEnough": "Még nincs elég összehasonlítható vállalkozás. Amint lesz, megmutatjuk.",
-    "official": "Az alábbi hivatalos uniós adatok az Eurostattól származnak, az évükkel jelölve. Élő összehasonlításunk ehhez még nem érhető el, és a kettőt soha nem keverjük egy számba.",
+    "notEnough": "még nincs elég belőlük. Akkor jelenik meg, ha legalább hét részt vesz.",
+    "official": "A fenti hivatalos számok az Eurostattól származnak, évszámmal. Ez az összevetés még nem érhető el, és a kettőt soha nem keverjük egy számba.",
     "notMeasured": "Még nem mérjük: {list}.",
     "unplaced": "Mondd el, milyen vállalkozás ez és melyik országban működik, és összehasonlítom.",
     "source": "ScaleX-et használó vállalkozásoktól, a saját értékesítési rendszereik mérése alapján, sosem abból, amit egy tulajdonos beírt. Hónap: {month}.",
     "contribute": {
       "on": "A mért adataid névtelenül kerülnek ezekbe az összehasonlításokba. Egy szám csak akkor jelenik meg, ha legalább hét vállalkozás van benne, és egyik sem tesz ki belőle egy negyednél többet.",
       "off": "Nem adod hozzá az adataidat. Minden összehasonlítást ugyanúgy látsz.",
-      "stop": "Ne adjam hozzá",
-      "start": "Hozzáadom újra",
+      "stop": "Ne ossza meg többé a számaimat",
+      "start": "Ossza meg újra a számaimat",
       "failed": "Ez nem mentődött el. Próbáld újra egy pillanat múlva."
     }
   },
@@ -11259,5 +11724,66 @@
         "s3": "Nézze meg, melyek zárulhatnak"
       }
     }
+  },
+  "journey": {
+    "meta": {
+      "title": "Első lépések"
+    },
+    "title": "Állítsuk be a vállalkozását",
+    "lede": "Öt lépés. Az első három végén megkapja az első diagnózisát; a másik kettő ráér, amikor Önnek megfelel.",
+    "progress": "{total} lépésből {done} kész",
+    "stepNo": "{n}. lépés",
+    "continue": "Tovább",
+    "setUp": "Mostantól belépéskor a(z) „{home}” nyílik meg.",
+    "status": {
+      "done": "Kész",
+      "next": "Következő",
+      "later": "Amikor szeretné",
+      "afterInterview": "A kérdések után",
+      "afterDiagnosis": "A diagnózis után"
+    },
+    "step": {
+      "language": {
+        "title": "Nyelv és pénznem",
+        "line": "A nyelv, amelyen a ScaleX-et olvassa, és a pénznem, amelyben a számai megjelennek."
+      },
+      "interview": {
+        "title": "Meséljen a vállalkozásáról",
+        "line": "Nagyjából nyolc perc kérdés. Bármikor megállhat; minden válasz megmarad.",
+        "started": "Már elkezdte: folytassa ott, ahol abbahagyta.",
+        "withLex": "Beszélje át Lexszel",
+        "withForm": "Űrlap kitöltése",
+        "both": "Lex ugyanezeket a kérdéseket teszi fel beszélgetésben. Mindkettő ugyanazt a ténylapot tölti ki, így bármikor válthat."
+      },
+      "diagnosis": {
+        "title": "Az első diagnózisa",
+        "line": "Hol szivárog a pénz, mennyit ér valószínűleg az egyes szivárgás, és mivel kezdjen.",
+        "open": "A diagnózisom megnyitása"
+      },
+      "connect": {
+        "title": "Adatai összekapcsolása",
+        "line": "Nem kötelező, és csak olvasás: a webshopja, a fizetések vagy az analitika, hogy a számok mértek legyenek, ne becsültek.",
+        "open": "Válassza ki, mit kapcsol össze"
+      },
+      "mode": {
+        "title": "Döntse el, hogyan dolgozzon Lex",
+        "line": "Mit tehet meg Lex magától, és mit kell előbb megkérdeznie Öntől.",
+        "open": "Kiválasztás"
+      }
+    },
+    "waits": "Az első diagnózis után nyílik meg",
+    "finish": {
+      "title": "A beállítás befejezése",
+      "open": "A hátralévő lépések"
+    },
+    "public": {
+      "startFree": "Ingyenes kezdés",
+      "startPlan": "Kezdés",
+      "saveCheck": "Mentés és a teljes diagnózis",
+      "saveCheckNote": "Ingyenes fiók. A vállalkozás típusa, az ország és a csapat mérete Önnel jön."
+    },
+    "titleDone": "A vállalkozása be van állítva",
+    "ledeDone": "Elkészült az első diagnózisa. Ami lent még nyitva van, nem kötelező: akkor intézze, amikor Önnek megfelel.",
+    "ledeAll": "Minden lépés kész, és a diagnózisa elkészült."
   }
 }

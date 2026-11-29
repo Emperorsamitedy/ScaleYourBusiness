@@ -59,7 +59,7 @@ Everything merged since the 17 October audit, in one list. The older list below 
    - set `CAMPAIGN_EMAIL_FROM` on its own subdomain;
    - record the law review on `/ops`;
    - record that account's first-campaign review on `/ops`;
-   - only then set `SESSION_D_REAL_WRITES=on`, and only after the two-week unattended clock.
+   - only then set `SESSION_D_REAL_WRITES=on`, and only after the two-week unattended clock. (Amended 2026-11-29 by the owner: the team's dropshipping test stores are that two-week run, and the switch may be set when they go live. The other steps in this list still come first for any email campaign.)
 5. **`APP_URL`** must be https, because unsubscribe links and emailed sign-in links use it.
 6. **Launch readiness.** `/ops?key=…` ends with a launch-readiness section: this list, worked out live from the deployment's environment and database (applied migrations against the bundled journal, the seeded bank, every key present or not, the webhook URLs to paste, the law review, the real-write gate), each item READY, MISSING, CHECK or OFF, with where to get the value. It shows presence only, never a value (`lib/ops/readiness.ts`). Then prove the real paths with the smoke tests, run from a machine with production's `DATABASE_URL` and keys; each names the database, refuses without its keys and writes nothing without `--yes`:
    - `npm run smoke:email -- --to you@your-domain --yes` sends one sign-in email and reports Resend's status and id;

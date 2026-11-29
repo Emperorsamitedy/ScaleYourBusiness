@@ -80,6 +80,7 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import { BOUNDARIES_KEY, ensureHardLimits } from "../proposals/hard-limits";
 import { applicableQuestions } from "../resolver/applicability";
 import { overlapScore, tokenize } from "../support/knowledge";
+import { ruleToRemove } from "./rule-remove";
 import { settingsForProfile } from "../support/settings";
 import { vocabularyCodes } from "../vocab/validate";
 import type { CatalogueEntry } from "./catalogue";
@@ -803,7 +804,7 @@ const ruleHandler: Handler = {
         existing === ""
           ? "You have no standing rules yet."
           : `Your standing rules now read ${quote(existing.replace(/\n/g, " · "))}.`,
-      extra: "Once added, a rule can't be removed from chat: limits exist to survive a bad day.",
+      extra: "Every future proposal is held against it until you remove it.",
       summary: `Add the standing rule ${quote(rule)}`,
       current: existing === "" ? "no standing rules" : existing.replace(/\n/g, " · "),
       proposed: rule,
@@ -817,19 +818,40 @@ const ruleHandler: Handler = {
   ),
 };
 
+// TASKS-LEX LX-O5 (the owner, 2026-11-29): a rule can be removed in chat.
+// The message names ONE rule; a tie or no match is a question back. The
+// removal supersedes the boundaries fact, so the old rules stay in its
+// history, and every future proposal is held against what remains.
 const ruleRemoveHandler: Handler = {
   async prepare(ctx, _change, entry) {
     const rec = await currentRecord(ctx.profileId, BOUNDARIES_KEY);
     const existing =
       rec && rec.field.status === "answered" && typeof rec.field.value === "string"
-        ? rec.field.value.replace(/\n/g, " · ")
-        : null;
-    return linkOnly(
-      entry,
-      existing ? `Your standing rules read ${quote(existing)}.` : "You have no standing rules.",
-      existing,
-    );
+        ? rec.field.value
+        : "";
+    const pick = ruleToRemove(existing === "none" ? "" : existing, ctx.ownerText);
+    if (pick.kind === "none") return already(entry, "You have no standing rules", "none");
+    if (pick.kind === "which") {
+      return asked(
+        entry,
+        `Which rule should go? Your rules read ${quote(pick.rules.join(" · "))}.`,
+      );
+    }
+    return prepared(entry, {
+      nowLine: `Your standing rules now read ${quote(existing.replace(/\n/g, " · "))}.`,
+      extra:
+        "Removed, it stops holding back proposals from now on; it stays in the rule's history.",
+      summary: `Remove the standing rule ${quote(pick.rule)}`,
+      current: existing.replace(/\n/g, " · "),
+      proposed: pick.remaining === "" ? "no standing rules" : pick.remaining.replace(/\n/g, " · "),
+      payload: { key: BOUNDARIES_KEY, value: pick.remaining === "" ? "none" : pick.remaining },
+      basis: factBasis(rec),
+    });
   },
+  basisNow: factBasisNow,
+  apply: applyFact(
+    "Removed. Proposals are no longer held against that rule; the old wording stays in the history.",
+  ),
 };
 
 /* ── goals ── */

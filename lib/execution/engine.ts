@@ -14,7 +14,9 @@
 //      The proposal becomes expired with the owner's sentence; nothing sent
 //   4. the watching block (P3-09, step 67) — a profile in watching
 //      mode, or with NO mode decision at all, cannot be written for.
-//      "This test protects a real business from you."
+//      "This test protects a real business from you." One exception
+//      (TASKS-LEX LX-O6, owner 2026-11-29): an action the owner asked
+//      Lex for and approved in their own words (prompt_approvals).
 //   5. the operation registry — an op the scope registry doesn't
 //      declare does not run, whatever the caller says
 //   6. reversibility honesty (P3-11) — an op with no undo must have
@@ -78,6 +80,7 @@ import { sessionDRealWritesOn } from "../env";
 import { businessCountryIso, check as complianceCheck } from "../compliance/gate";
 import { releaseUnpublishedMedia } from "../content/media";
 import { authorize, resumeAll, stopAll } from "../ladder/ladder";
+import { approvedOnWord } from "../assistant/on-word";
 import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
 import { latestDecision } from "../mode/service";
@@ -433,7 +436,11 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       "no mode decision on record: nothing executes before one",
     );
   }
-  if (decision.mode === "watching") {
+  // TASKS-LEX LX-O6 (the owner, 2026-11-29): the one way through the watch
+  // is an action the owner asked Lex for and approved in their own words
+  // (prompt_approvals). Everything the system proposed on its own, and
+  // anything approved any other way, stays blocked until the watch ends.
+  if (decision.mode === "watching" && !(await approvedOnWord(proposal.id))) {
     throw new ExecutionRefused(
       "watching",
       "this business is being watched, not changed: the watch blocks every write until it ends",

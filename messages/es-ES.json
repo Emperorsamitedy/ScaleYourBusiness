@@ -51,7 +51,7 @@
       "patterns": "Temporadas y packs",
       "cash": "Flujo de caja",
       "stock": "Existencias",
-      "blindspots": "Puntos ciegos",
+      "blindspots": "Lo que falta en su web",
       "competitors": "Competidores",
       "benchmarks": "Negocios similares",
       "content": "Publicaciones",
@@ -65,7 +65,7 @@
       "support": "Mensajes",
       "factsheet": "Ficha de datos",
       "connections": "Conexiones",
-      "mode": "Cómo trabajo",
+      "mode": "Cómo trabaja Lex",
       "history": "Historial",
       "team_access": "Acceso del equipo",
       "language": "Idioma y moneda",
@@ -75,7 +75,6 @@
       "billing": "Plan y facturación",
       "mandates": "Firmas con acceso",
       "partner": "Consola de socios",
-      "growth": "Estudio de crecimiento",
       "erasure": "Borrar este negocio",
       "home": "Inicio",
       "alerts": "Avisos y módulos",
@@ -888,6 +887,75 @@
       "happened": "Qué ocurrió: {happened}",
       "foot": "Registro cada previsión en el momento en que la muestro, con el rango que di, y la valoro cuando ha pasado su plazo, solo a partir de cifras medidas. Una valoración no se puede cambiar.",
       "cantTell": "«No se puede saber» significa que no había cifras medidas, o que se interpuso algo que no entraba en mi previsión, como una entrega. Nunca cuenta como acierto."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {El cambio que se ejecutó ha ayudado} many {Los # cambios que se ejecutaron han ayudado} other {Los # cambios que se ejecutaron han ayudado}}",
+        "someHelped": "{helped} de {judged} cambios ejecutados han ayudado",
+        "notYetMeasured": "{count, plural, one {Se ha ejecutado # cambio; su resultado aún no se ha medido} many {Se han ejecutado # cambios; sus resultados aún no se han medido} other {Se han ejecutado # cambios; sus resultados aún no se han medido}}",
+        "nothingRan": "Todavía no se ha ejecutado nada"
+      },
+      "lede": "Todo lo que Lex sugirió, lo que usted decidió y lo que hizo cada cambio, lo más reciente primero.",
+      "figs": {
+        "decided": "sugerencias decididas",
+        "ran": "cambios ejecutados",
+        "helped": "ayudaron",
+        "forecasts": "previsiones acertadas"
+      },
+      "of": "{a} de {b}",
+      "heading": "Todo, lo más reciente primero",
+      "export": "Descargar como hoja de cálculo",
+      "tab": {
+        "everything": "Todo",
+        "decisions": "Decisiones",
+        "ran": "Lo ejecutado",
+        "measured": "Resultados",
+        "facts": "Cifras actualizadas"
+      },
+      "today": "Hoy",
+      "kind": {
+        "proposed": "Lex sugirió",
+        "withheld": "Retenido por su límite",
+        "approved": "Usted aprobó",
+        "declined": "Usted rechazó",
+        "expired": "Caducó, nunca se ejecutó",
+        "ran": "Lex lo ejecutó",
+        "ranYou": "Usted lo ejecutó",
+        "measured": "Lex midió",
+        "superseded": "Cifra actualizada desde sus conexiones",
+        "supersededYou": "Usted cambió una cifra",
+        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}"
+      },
+      "more": "y {count, plural, one {# más} many {# más} other {# más}}",
+      "kept": "Las cifras anteriores se conservan.",
+      "reason": "«{reason}»",
+      "rule": "Su regla: «{rule}»",
+      "measured": "{dir, select, up {Subió un {pct}%} down {Bajó un {pct}%} other {Sin cambio}} frente a los días antes de ejecutarse.",
+      "verdict": {
+        "helped": "Ayudó",
+        "did_nothing": "No cambió nada",
+        "backfired": "Salió mal",
+        "too_early": "Aún es pronto",
+        "unmeasured": "Sin medir"
+      },
+      "waiting": "Pendiente de usted",
+      "details": "Detalles",
+      "how": "Cómo lo calculó Lex",
+      "forecasts": {
+        "title": "Previsiones de Lex",
+        "lead": "Cuando pasan las fechas de una previsión, Lex la comprueba con lo que midieron sus conexiones.",
+        "legend": "{inside} acertadas · {off} desviadas · {cant} sin poder saberlo · {waiting} aún pendientes",
+        "word": {
+          "inside": "Acertada",
+          "above": "Desviada",
+          "below": "Desviada",
+          "cant_tell": "No se puede saber",
+          "waiting": "Pendiente"
+        },
+        "why": "Por qué este rango",
+        "waiting": "{count, plural, one {# aún pendiente} many {# aún pendientes} other {# aún pendientes}}",
+        "how": "Cómo se comprueban las previsiones"
+      }
     }
   },
   "report": {
@@ -1284,6 +1352,62 @@
       "readingPages": "Leyendo sus páginas",
       "readingPagesNow": "Leyendo sus páginas…",
       "thatsOne": "Añadir"
+    },
+    "plain": {
+      "title": "Lo que Lex sabe de {name}",
+      "lede": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y {open, plural, one {queda # pregunta abierta} many {quedan # preguntas abiertas} other {quedan # preguntas abiertas}}.",
+      "ledeDone": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y no queda nada abierto.",
+      "fig": {
+        "fromYou": "contados por usted",
+        "observed": "medidos",
+        "derived": "calculados por Lex",
+        "assumed": "supuestos hasta que confirme",
+        "unknown": "aún no los sabe",
+        "skipped": "saltados",
+        "unasked": "aún sin preguntar",
+        "notApplicable": "no aplican"
+      },
+      "open": {
+        "heading": "Preguntas abiertas",
+        "lede": "Responderlas afina el informe y las sugerencias de Lex. Cada una lleva un minuto.",
+        "answer": "Responder"
+      },
+      "all": {
+        "heading": "Todo lo que Lex sabe",
+        "chart": "Ver sus cifras en un gráfico",
+        "back": "Volver a los datos",
+        "download": "Datos de dinero en una hoja de cálculo",
+        "earlier": "Cifras anteriores en una hoja de cálculo"
+      },
+      "search": "Buscar en los datos",
+      "showEarlier": "Mostrar valores anteriores",
+      "where": {
+        "col": "De dónde viene",
+        "how": "Cómo",
+        "interview": "Usted, en la entrevista",
+        "estimate": "Usted, en la entrevista, como estimación",
+        "conversation": "Usted, hablando con Lex",
+        "conversationEstimate": "Usted, hablando con Lex, como estimación",
+        "measuredBy": "Medido por {provider}",
+        "measured": "Medido por su conexión",
+        "readOn": "Leído en {site}",
+        "read": "Leído en la web",
+        "worked": "Calculado por Lex",
+        "document": "De un archivo que subió",
+        "default": "Supuesto inicial de Lex hasta que confirme"
+      },
+      "was": "Era {value} hasta el {date}",
+      "wasGap": "Hasta el {date}: {value}",
+      "value": {
+        "pagesSilent": "Sus páginas no lo decían",
+        "unknown": "Aún no se sabe",
+        "skipped": "Saltado por ahora",
+        "notApplicable": "No aplica",
+        "unasked": "Aún sin preguntar"
+      },
+      "caption": "{section}: cada dato con su valor, de dónde viene y la fecha desde la que vale",
+      "fold": "Cómo lleva Lex este registro",
+      "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}."
     }
   },
   "watch": {
@@ -1349,7 +1473,7 @@
     },
     "modules": {
       "label": "Módulos",
-      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} lex_acts {Lex actúa con mi palabra} other {{module}}}",
       "analytics": "analítica, siempre activa",
       "rolesNotPeople": "{module, select, team {equipo} other {{module}}}, por funciones, no por personas",
       "teamLink": "Ver la pantalla del equipo"
@@ -1360,7 +1484,7 @@
       "switch": "enviarme la semana por correo",
       "signUp": "Regístrese y le llegará a la dirección con la que inicia sesión.",
       "off": "Desactivado. No se envía nada por correo; todo se queda en esta pantalla.",
-      "notDecided": "Empieza en cuanto se decida Cómo trabajo.",
+      "notDecided": "Empieza en cuanto se decida Cómo trabaja Lex.",
       "noEmail": "El correo electrónico aún no está configurado en este servidor, así que no se envía ninguno.",
       "lastSent": "Último envío: {date}.",
       "first": "El primero sale con la próxima comprobación del lunes.",
@@ -1402,9 +1526,9 @@
     "none": {
       "title": "Aún no hay ninguna observación en marcha.",
       "instantTitle": "No hay ninguna observación en marcha. Este negocio está en modo inmediato.",
-      "notDecided": "Aún no se ha decidido Cómo trabajo: se decide después del informe.",
+      "notDecided": "Aún no se ha decidido Cómo trabaja Lex: se decide después del informe.",
       "instant": "Aquí no hay periodo de observación. Nada se ejecuta sin su aprobación.",
-      "link": "Cómo trabajo"
+      "link": "Cómo trabaja Lex"
     },
     "title": {
       "learning": "Lex está conociendo su negocio: día {day} de {of}",
@@ -3303,20 +3427,37 @@
       "unknown": "No sé cuántas personas trabajan en el negocio, así que el grupo incluye todos los tamaños.",
       "spans": "Su tamaño abarca dos de los grupos de tamaño de Eurostat, así que el grupo incluye todos los tamaños."
     },
-    "how": "Cómo funciona"
+    "how": "Cómo funciona",
+    "plain": {
+      "title": "Cómo se compara con {group} en {country}",
+      "lede": "Sus cifras junto a las oficiales de {group} en {country} (Eurostat). Las suyas son totales de todos esos negocios, grandes incluidos, no de uno típico, y se cuentan algo distinto que las suyas. Úselas como guía aproximada, no como nota.",
+      "others": "Otros en {country}",
+      "scope": {
+        "all": "frente a negocios de todos los tamaños",
+        "yours": "frente a negocios de su tamaño"
+      },
+      "say": {
+        "above": "La suya es mayor: {gap}.",
+        "below": "La suya es menor: {gap}.",
+        "same": "Más o menos igual: {gap}."
+      },
+      "caveat": "<b>No es del todo comparable:</b> {note}",
+      "how": "Cómo lo calculó Lex",
+      "source": "Fuente: Eurostat, actualizado el {updated}. Nada en esta página cambia sus cifras.",
+      "name": {
+        "operating_margin": "Lo que queda de las ventas tras los costes",
+        "purchases_share": "Lo que compra, como parte de las ventas",
+        "turnover_per_person": "Ventas al año por cada persona que trabaja",
+        "staff_cost_per_employee": "Sueldo al año por cada empleado"
+      }
+    }
   },
   "blindspots": {
     "meta": {
-      "title": "Puntos ciegos · ScaleX"
+      "title": "Lo que falta en su web · ScaleX"
     },
-    "kicker": "Análisis · Puntos ciegos",
+    "kicker": "Análisis · Lo que falta en su web",
     "quoted": "«{text}»",
-    "where": {
-      "support": "chat de soporte",
-      "search": "buscador del sitio",
-      "google": "Google",
-      "competitors": "{showing, number} de {checked, number} competidores"
-    },
     "head": {
       "noSite": "Todavía no hay ningún sitio web en su perfil.",
       "notRead": "Su sitio web todavía no se ha leído.",
@@ -3325,43 +3466,6 @@
       "foundBoth": "{count, number} búsquedas y preguntas no encontraron nada en su sitio.",
       "foundSearches": "{count, plural, one {# búsqueda no encontró nada en su sitio.} many {# búsquedas no encontraron nada en su sitio.} other {# búsquedas no encontraron nada en su sitio.}}",
       "foundQuestions": "{count, plural, one {# pregunta no encontró nada en su sitio.} many {# preguntas no encontraron nada en su sitio.} other {# preguntas no encontraron nada en su sitio.}}"
-    },
-    "table": {
-      "aria": "Tabla de puntos ciegos",
-      "lookedFor": "Lo que buscaron",
-      "times": "Veces",
-      "share": "Proporción respecto al mayor",
-      "where": "Dónde surgió",
-      "onSite": "En su sitio",
-      "notFound": "No encontrado"
-    },
-    "biggest": {
-      "label": "Mayor punto ciego · {count, plural, one {# vez} many {# veces} other {# veces}}",
-      "title": "«{label}» no está en su sitio",
-      "support": "Chat de soporte",
-      "notAsked": "no se ha preguntado",
-      "unanswered": "{count, number} sin respuesta",
-      "search": "Buscador del sitio",
-      "notSearched": "no se ha buscado",
-      "google": "Google",
-      "notSeen": "no se ha visto",
-      "impressions": "impresiones · {count, plural, one {# clic} many {# clics} other {# clics}}",
-      "competitors": "Competidores",
-      "noneChecked": "ninguno comprobado",
-      "showing": "{showing, number} de {checked, number}",
-      "showIt": "lo muestran en su sitio",
-      "toFix": "{arithmetic}. Para corregirlo: {fix}."
-    },
-    "fixed": {
-      "label": "Cómo se corrigen los puntos ciegos",
-      "link": "Revisar en Sitio web",
-      "stepFix": "Una corrección es {fix}.",
-      "fixDefault": "un cambio en el sitio web a través de la cola de aprobación, o una respuesta en su asistente de soporte",
-      "stepWait": "Nada cambia por sí solo: una corrección espera en «Pendiente de usted» hasta que dé su aprobación.",
-      "stepRecheck": "Su sitio se vuelve a leer {days, plural, one {cada día} many {cada # días} other {cada # días}}, así que un punto ciego que ya aparezca en él desaparece de esta lista."
-    },
-    "coverage": {
-      "label": "Lo que no se ha podido ver"
     },
     "signedOut": {
       "title": "Aquí todavía no hay ningún negocio.",
@@ -3372,38 +3476,64 @@
       "body": "Algo ha fallado por nuestra parte. Actualice la página para volver a intentarlo."
     },
     "loading": "Leyendo lo que buscan los clientes…",
-    "aside": {
-      "window": "{days, plural, one {Último día} many {Últimos # días} other {Últimos # días}} · del {from} al {to}",
-      "siteRead": "sitio leído el {day}",
-      "siteNotRead": "sitio sin leer",
-      "observed": "OBSERVADO"
-    },
     "list": {
-      "title": "{count, plural, one {# punto ciego, el mayor primero} many {# puntos ciegos, el mayor primero} other {# puntos ciegos, el mayor primero}}",
       "nothingMissing": "No falta nada",
       "nothingYet": "Todavía no hay nada que comparar",
       "allThere": "Todo lo que los clientes preguntaron o buscaron y que puedo cotejar está en su sitio.",
       "noSite": "Añada su sitio web a su perfil y leeré hasta cinco de sus páginas, y luego las compararé con lo que los clientes preguntan y buscan.",
       "notRead": "Su sitio web todavía no se ha leído, así que no se puede decir que le falte nada.",
-      "notReadWhy": "Su sitio web todavía no se ha leído: {why}, así que no se puede decir que le falte nada."
+      "notReadWhy": "Su sitio web todavía no se ha leído: {why}, así que no se puede decir que le falte nada.",
+      "plainTitle": "Lo que buscaron, lo más pedido primero"
     },
     "factSheet": "Ficha de datos",
     "hard": {
-      "title": "Quizá cueste encontrarlo",
+      "title": "Está en su web, pero aún lo preguntan",
       "item": "<strong>{label}</strong>: {count, plural, one {preguntado # vez} many {preguntado # veces} other {preguntado # veces}} en su chat de soporte; está en <link>{page}</link>."
     },
     "seen": {
-      "label": "Visto en Google, pocas veces pulsado",
+      "label": "Aparece en Google, pero pocos lo eligen",
       "search": "Búsqueda",
       "shown": "Mostrado",
       "clicked": "Clics",
-      "position": "Posición"
+      "position": "Posición",
+      "row": "se mostró {shown} veces, {clicked} clics, normalmente en el puesto {position} de los resultados"
     },
     "topics": {
       "label": "Otras cosas que buscó la gente",
       "item": "<strong>{label}</strong>: {count, plural, one {# búsqueda} many {# búsquedas} other {# búsquedas}} (p. ej., {examples})"
     },
-    "how": "Cómo funciona"
+    "lede": "En los últimos {days} días (del {from} al {to}), los clientes buscaron o preguntaron por esto, y su web no lo muestra. Una respuesta que falta es un motivo para irse sin comprar.",
+    "row": {
+      "missing": "No está en su web",
+      "competitors": "{showing, number} de {checked, number} competidores que sigue lo muestran",
+      "searched": "{count, plural, one {Buscado # vez en su web} many {Buscado # veces en su web} other {Buscado # veces en su web}}",
+      "asked": "{count, plural, one {Preguntado # vez en su chat de soporte} many {Preguntado # veces en su chat de soporte} other {Preguntado # veces en su chat de soporte}}",
+      "google": "{count, plural, one {Mostrado # vez en búsquedas de Google} many {Mostrado # veces en búsquedas de Google} other {Mostrado # veces en búsquedas de Google}}"
+    },
+    "fix": {
+      "title": "Cómo arreglar uno",
+      "add": "Añada la respuesta a su web, en la página a la que llega la gente. Lex puede escribir el texto si se lo pide.",
+      "website": "O cambie el texto en Sitio web: verá la página antes y después, y nada cambia hasta que diga que sí.",
+      "link": "Abrir Sitio web",
+      "recheck": "{count, plural, one {Lex vuelve a leer su web cada # día. Cuando la respuesta esté, desaparece de esta lista.} many {Lex vuelve a leer su web cada # días. Cuando la respuesta esté, desaparece de esta lista.} other {Lex vuelve a leer su web cada # días. Cuando la respuesta esté, desaparece de esta lista.}}"
+    },
+    "looked": {
+      "title": "Dónde miró Lex",
+      "pages": "Las páginas de su web, leídas el {date}",
+      "pagesNot": "Las páginas de su web",
+      "notYet": "Aún no leídas",
+      "search": "El buscador de su web",
+      "support": "Preguntas en su chat de soporte",
+      "google": "Lo que la gente busca en Google",
+      "googleHides": "Google oculta las búsquedas poco frecuentes, así que su cifra es algo baja.",
+      "competitors": "Las webs de sus competidores",
+      "read": "Leído",
+      "connect": "Conectarlo",
+      "noneAsked": "Ninguna en estos días",
+      "noCompetitors": "Ninguno revisado aún",
+      "unmatched": "{count, plural, one {# pregunta no coincidió con nada de esta lista.} many {# preguntas no coincidieron con nada de esta lista.} other {# preguntas no coincidieron con nada de esta lista.}}",
+      "competitorsRead": "{count, plural, one {# revisado} many {# revisados} other {# revisados}}"
+    }
   },
   "carts": {
     "meta": {
@@ -3578,7 +3708,96 @@
       "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana"
     },
     "how": "Cómo funciona",
-    "details": "Detalles"
+    "details": "Detalles",
+    "plain": {
+      "title": {
+        "short": "El dinero podría faltar {when, select, now {esta semana} other {la semana del {day}}}",
+        "clearBuffer": "Su dinero se mantiene por encima de {amount} las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}",
+        "clearZero": "Su cuenta se mantiene por encima de cero las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}"
+      },
+      "lede": {
+        "clearBuffer": "Aunque las ventas vayan lentas, lo más bajo es unos {low}, por encima de los {amount} que quiere mantener.",
+        "clearZero": "Aunque las ventas vayan lentas, lo más bajo es unos {low}.",
+        "start": "Empieza esta semana con {start}.",
+        "startBills": "Empieza esta semana con {start}, y el {day} salen {bills} en facturas.",
+        "startBillsWeek": "Empieza esta semana con {start}, y durante ella salen {bills} en facturas.",
+        "bills": "El {day} salen {bills} en facturas.",
+        "billsWeek": "La semana del {day} salen {bills} en facturas.",
+        "ends": "Si las ventas van lentas, {lowSign, select, neg {estaría unos {low} en descubierto} other {le quedarían unos {low}}} al final de {when, select, now {la semana} other {la semana del {day}}}; si van bien, {highSign, select, neg {unos {high} en descubierto} other {unos {high}}}.",
+        "bothUnder": "En ambos casos queda por debajo de los {amount} que quiere mantener.",
+        "slowUnder": "Si las ventas van lentas, queda por debajo de los {amount} que quiere mantener."
+      },
+      "start": {
+        "told": "Esto parte de <b>{amount}</b>, el saldo que dio a Lex el {day}. Si hoy tiene más o menos en el banco, <link>actualice el saldo de hoy</link> y todo lo de abajo cambia con él.",
+        "toldUndated": "Esto parte de <b>{amount}</b>, el saldo que dio a Lex. Si hoy tiene más o menos en el banco, <link>actualice el saldo de hoy</link> y todo lo de abajo cambia con él.",
+        "read": "Esto parte de {amount} en el banco el {day}, {source}.",
+        "readUndated": "Esto parte de {amount} en el banco, {source}."
+      },
+      "fig": {
+        "startOn": "en el banco el {day}, {source}",
+        "start": "en el banco, {source}",
+        "lowest": "punto más bajo, {when, select, now {esta semana} other {semana del {day}}}, si las ventas van lentas",
+        "end": "en el banco el {day}"
+      },
+      "range": "{low} a {high}",
+      "twelfth": "{item} (una doceava parte)",
+      "bills": {
+        "on": "Facturas el {day}, {total}: {items}",
+        "week": "Facturas esta semana, {total}: {items}"
+      },
+      "diff": {
+        "same": "Lo mismo que ahora",
+        "less": "{amount} menos que ahora",
+        "lessRange": "De {low} a {high} menos que ahora",
+        "more": "{amount} más que ahora",
+        "moreRange": "De {low} a {high} más que ahora",
+        "mixed": "Entre {less} menos y {more} más que ahora"
+      },
+      "short": {
+        "never": "Nunca falta dinero.",
+        "when": "Falta {when, select, now {esta semana} other {desde la semana del {day}}}; lo más bajo es {lowest} si las ventas van lentas."
+      },
+      "weeks": {
+        "in": "Entra",
+        "out": "Sale",
+        "left": "Queda al final",
+        "thisWeek": "Esta semana"
+      },
+      "mark": {
+        "overdrawn": "En descubierto",
+        "under": "Bajo {amount}"
+      },
+      "chart": {
+        "title": "Las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}",
+        "short": "Falta",
+        "good": "{amount} si las ventas van bien",
+        "slow": "{amount} si las ventas van lentas",
+        "line": "{amount} que quiere mantener",
+        "zero": "{amount}, cuenta vacía",
+        "under": "por debajo de lo que quiere mantener",
+        "overdrawn": "en descubierto",
+        "meta": "Saldo al final de cada semana",
+        "noteSpan": "Lentas significa ventas como sus últimas semanas y cobros al ritmo lento; bien significa ventas como las mismas semanas del año pasado.",
+        "note": "Lentas significa el extremo bajo de lo que muestran sus ventas, con cobros al ritmo lento; bien significa el extremo alto.",
+        "slowCol": "Si las ventas van lentas ({currency})",
+        "goodCol": "Si las ventas van bien ({currency})"
+      },
+      "whatif": {
+        "title": "Pruebe un supuesto",
+        "meta": "Cada uno cambia una sola cosa y vuelve a calcular las mismas semanas.",
+        "change": "Cambiar estos",
+        "missing": "Falta una cifra",
+        "how": "Qué suponen",
+        "by": "El {day} tendría <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "En qué se basa",
+        "line": "{label}: {value}, {source}",
+        "history": "Su historial de ventas del {from} al {to}.",
+        "assumed": "Lo que Lex supone"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -3730,7 +3949,8 @@
       "aboveZero": "Introduzca una meta mayor que cero.",
       "notSaved": "No se ha guardado.",
       "savedNoBaseline": "Guardado. Todavía no hay valor de partida: {note}.",
-      "horizon": "Deje la fecha vacía y la fijará el propio horizonte del objetivo."
+      "horizon": "Deje la fecha vacía y la fijará el propio horizonte del objetivo.",
+      "track": "Seguir este objetivo"
     },
     "review": {
       "head": "Revisión de alertas · {day}",
@@ -3785,6 +4005,33 @@
     "how": {
       "label": "Cómo funcionan los objetivos",
       "copy": "Los objetivos se fijan en Contenido, donde cada pieza planificada nombra el objetivo al que sirve. Haga que uno sea medible (ingresos, número de ventas o visitas al sitio web, para una fecha) y cada semana se comprobará frente a una trayectoria recta desde donde empezó hasta donde usted quiere llevarlo. No se valora nada en las ocho primeras semanas ni mientras yo siga observando."
+    },
+    "plain": {
+      "titlePast": "{count, plural, one {Uno de sus objetivos ya ha superado su meta} many {# de sus objetivos ya han superado su meta} other {# de sus objetivos ya han superado su meta}}",
+      "titleWaiting": "{count, plural, one {Su objetivo aún no se evalúa} many {Sus # objetivos aún no se evalúan} other {Sus # objetivos aún no se evalúan}}",
+      "ledePast": "{count, plural, one {Está} many {Están} other {Están}} por encima de la meta que fijó, en los últimos {days} días.",
+      "ledeJudge": "Lex empieza a evaluar el avance el {day}, cuando acaban sus primeras semanas de observación.",
+      "ledeUnmeasurable": "{count, plural, one {Un objetivo aún no se puede medir.} many {# objetivos aún no se pueden medir.} other {# objetivos aún no se pueden medir.}}",
+      "past": "Meta superada",
+      "notYet": "Aún no",
+      "nowSub": "al mes, según los últimos {days} días",
+      "perMonth": "al mes",
+      "expected": "Lo esperado a estas alturas",
+      "expectedSub": "subiendo de forma constante hasta la meta",
+      "pastIt": "superada",
+      "startEnd": "{value} cuando lo fijó el {day}",
+      "targetEnd": "meta {value}",
+      "measured": "Ahora abarca los últimos {days} días ({count} medidos), llevado a un mes.",
+      "judgeFrom": "Lex empieza a evaluar este objetivo el {day}, tras {weeks, plural, one {su primera semana} many {sus primeras # semanas} other {sus primeras # semanas}} de observación.",
+      "cantMeasure": "Lex aún no puede medir este: por ahora sigue {metrics}. Para seguirlo, elija el número que debería mover."
+    },
+    "line": {
+      "title": "{metric} al día, semana a semana",
+      "target": "meta {value}",
+      "set": "objetivo fijado",
+      "summary": "{metric} al día durante {count, plural, one {# semana} many {# semanas} other {# semanas}}: la última semana promedió {last} al día, frente a una meta de {target} al día.",
+      "colWeek": "Semana del",
+      "colPerDay": "Media al día"
     }
   },
   "hours": {
@@ -3850,7 +4097,9 @@
     "trials": {
       "title": "Pruebas",
       "none": "Todavía no es una propuesta",
-      "waiting": "Pendiente de usted"
+      "waiting": "Pendiente de usted",
+      "noneRunning": "No hay ninguna prueba en marcha. Cuando Lex proponga una, esperará en Decisiones a que usted diga sí o no.",
+      "open": "Abrir Decisiones"
     },
     "signedOut": {
       "title": "Aquí todavía no hay ningún negocio.",
@@ -3897,7 +4146,58 @@
       "unparsed": "No se ha podido leer: {list}.",
       "wrong": "¿Horario incorrecto? Cambie su respuesta en la <link>Ficha de datos</link>."
     },
-    "how": "Cómo funciona"
+    "how": "Cómo funciona",
+    "plain": {
+      "titleAll": "Las {count, number} horas que abre se pagan solas",
+      "titleSome": "{paying, number} de sus {count, number} horas de apertura se pagan solas",
+      "ledeOne": "La que no es la del {day} a las {clock}: le faltan unos {short} para cubrir los {cost} que le cuesta abrir una hora.",
+      "ledeSome": "{count, number} no lo hacen; la peor es la del {day} a las {clock}, a unos {short} de cubrir los {cost} que le cuesta abrir una hora.",
+      "ledeEarly": "Parece que los clientes llegan antes de que abra {days}.",
+      "ledeEarlyAlso": "Además, parece que los clientes llegan antes de que abra {days}.",
+      "gridTitle": "Sus horas de apertura, hora a hora",
+      "srcJudged": "Lo que dejó de media cada hora abierta en {weeks, plural, one {la última semana} many {las últimas # semanas} other {las últimas # semanas}}, descontados los {cost} que cuesta abrir una hora. Del {from} al {to}.",
+      "src": "Lo que dejó de media cada hora abierta en {weeks, plural, one {la última semana} many {las últimas # semanas} other {las últimas # semanas}}. Del {from} al {to}.",
+      "keyPays": "Compensa: cuanto más oscuro, más",
+      "keyEven": "Más o menos igual (dentro de {even})",
+      "keyLoses": "Pierde dinero",
+      "keyClosed": "Cerrado",
+      "closed": "Cerrado {days}.",
+      "notesTitle": "Lo que Lex ha visto",
+      "how": "Cómo lo calculó Lex",
+      "foldLegend": "Los cuadros rayados son horas cerradas. Son ingresos de caja, no margen."
+    },
+    "note": {
+      "closing": {
+        "head": "La última hora no compensa {days}",
+        "body": "Deja menos de lo que cuesta abrir una hora en la mayoría de los días medidos.",
+        "bodyCost": "Deja menos de los {cost} que cuesta abrir una hora en la mayoría de los días medidos."
+      },
+      "opening": {
+        "head": "Los clientes llegan antes de que abra",
+        "body": "{days}, su primera hora ya deja entre {low} y {high} de lo que deja su mejor hora.",
+        "bodyOne": "{days}, su primera hora ya deja {share} de lo que deja su mejor hora."
+      },
+      "attention": {
+        "head": "Le buscan antes de que abra",
+        "body": "{days}, buena parte de las visitas a su web llegan justo en las horas antes de abrir."
+      },
+      "best": {
+        "head": "Su mejor hora: {days}, a las {clock}",
+        "body": "{money} por encima de su coste, de media."
+      },
+      "early": {
+        "head": "{days}: aún es pronto para juzgar",
+        "body": "Todavía hay pocos días medidos."
+      },
+      "closed": {
+        "head": "Ventas con la tienda cerrada",
+        "body": "Entraron {amount} con la tienda cerrada en {weeks, plural, one {esta semana} many {estas # semanas} other {estas # semanas}}.",
+        "bodyDay": "Entraron {amount} con la tienda cerrada en {weeks, plural, one {esta semana} many {estas # semanas} other {estas # semanas}}, unos {perDay} al día {days}.",
+        "next": "Si son pedidos en línea, es normal. Si son ventas en tienda, puede que su horario esté desactualizado."
+      },
+      "trialEarlier": "Abrir una hora antes podría compensar. Una prueba de cuatro semanas es la forma de saberlo.",
+      "trialLater": "Cerrar una hora antes podría ahorrar dinero. Una prueba de cuatro semanas es la forma de saberlo."
+    }
   },
   "patterns": {
     "meta": {
@@ -3924,39 +4224,15 @@
       "cannot": "Todavía no puedo"
     },
     "ahead": {
-      "label": "{count, plural, one {La próxima semana} many {Las próximas # semanas} other {Las próximas # semanas}} · junto a las mismas semanas del año pasado",
-      "none": "Ningún periodo de mucho o poco movimiento por delante",
-      "meta": "La semana del año pasado, {weeks, number} semanas atrás, para que coincidan los días de la semana",
-      "week": "Semana del {day}",
-      "lastYear": "Semana del {day} del año pasado",
-      "notMeasured": "no se midió completa el año pasado",
-      "underWay": "{kind, select, busy {Está en curso un periodo de mucho movimiento} other {Está en curso un periodo tranquilo}}",
-      "thisWeek": "{kind, select, busy {Esta semana empieza un periodo de mucho movimiento} other {Esta semana empieza un periodo tranquilo}}",
-      "startsIn": "{kind, select, busy {Un periodo de mucho movimiento empieza dentro de {count, plural, one {# semana} many {# semanas} other {# semanas}}} other {Un periodo tranquilo empieza dentro de {count, plural, one {# semana} many {# semanas} other {# semanas}}}}"
-    },
-    "flag": {
-      "busy": "mucho movimiento",
-      "quiet": "tranquilo"
+      "meta": "La semana del año pasado, {weeks, number} semanas atrás, para que coincidan los días de la semana"
     },
     "months": {
-      "title": "Cada mes escalado a una semana",
-      "meta": "Meses con {days, number} días medidos o más"
-    },
-    "col": {
-      "thisYear": "Este año",
-      "lastYear": "El año pasado",
-      "flag": "Indicador",
-      "month": "Mes",
-      "againstNormal": "Frente a lo normal",
-      "pair": "Par",
-      "together": "Juntos",
-      "alsoSecond": "Con el primero, también el segundo",
-      "againstChance": "Frente al azar",
-      "margin": "El margen del par",
-      "proposal": "Propuesta"
+      "title": "Mes a mes",
+      "meta": "Meses con {days, number} días medidos o más",
+      "src": "Cuánto se alejó de lo normal {money, select, yes {la venta semanal} other {el dato semanal de {noun}}} de cada mes."
     },
     "read": {
-      "label": "Cómo lo leo",
+      "label": "Cómo lo calculó Lex",
       "otherCurrencies": "Se excluyen sus {noun} en {currencies}: el dinero en dos monedas nunca se suma."
     },
     "count": {
@@ -3968,27 +4244,34 @@
       "visits": "visitas"
     },
     "pairs": {
-      "label": "{kind, select, orders {Comprados juntos} other {Reservados juntos}} · {source}",
       "tooFew": "Solo {amount} por ahora",
       "tooFewBody": "Busco pares cuando hay {amount}: con menos, el azar por sí solo puede hacer que dos artículos cualesquiera parezcan inseparables.",
       "none": "Nada va junto más de lo que daría el azar",
-      "some": "{count, plural, one {# par aparece} many {# pares aparecen} other {# pares aparecen}} juntos más a menudo que por azar",
-      "meta": "{amount}, {from} a {to} · OBSERVADO",
+      "meta": "{amount} en {source}, del {from} al {to}.",
       "footRule": "Un par aparece cuando coincidió en {amount} o más y surgió con una frecuencia de al menos {lift} respecto a lo que daría el azar.",
       "footBelow": "{below, plural, one {# par se vio} many {# pares se vieron} other {# pares se vieron}} demasiado pocas veces, y {belowLift, number} no más a menudo que por azar.",
       "footBelowUngrouped": "{below, plural, one {# par se vio} many {# pares se vieron} other {# pares se vieron}} demasiado pocas veces, y {belowLift, number} no más a menudo que por azar; {ungrouped, plural, one {# cita} many {# citas} other {# citas}} sin cliente ni servicio no se {ungrouped, plural, one {pudo} many {pudieron} other {pudieron}} agrupar en una visita.",
       "single": "{kind, select, orders {Cada uno de sus pedidos contenía un solo artículo, así que todavía no se puede emparejar nada.} other {Cada una de sus visitas contenía un solo artículo, así que todavía no se puede emparejar nada.}}",
       "multi": "{multi, number} de sus {units} contenían dos artículos o más, pero ningún par destacó sobre el azar.",
-      "aria": "Pares",
-      "share": "{pct, number} % de {units} con {a}",
-      "had": "{amount} contenían {a}",
-      "byChance": "unos {count, number} por azar",
       "drafting": "Redactando…",
-      "propose": "Proponer este par"
+      "propose": "Sugerir como pack",
+      "title": "{kind, select, orders {Se compran juntos a menudo} other {Se reservan juntos a menudo}}",
+      "src": "De {amount} en {source} durante el último año. {count, plural, one {Un par aparece junto mucho más a menudo que por azar.} many {# pares aparecen juntos mucho más a menudo que por azar.} other {# pares aparecen juntos mucho más a menudo que por azar.}}",
+      "srcNone": "De {amount} en {source} durante el último año.",
+      "colPair": "Par",
+      "colTogether": "{kind, select, orders {Pedidos juntos} other {Visitas juntas}}",
+      "colChance": "Solo por azar",
+      "colPrice": "Precio del par",
+      "colLeft": "Queda tras costes",
+      "colAction": "Sugerir",
+      "name": "{a} <m>con</m> {b}",
+      "line": "El {pct, number}% de los {units} con {a} también llevaba {b}.",
+      "of": "de {count, number}",
+      "unknown": "Desconocido",
+      "foot": "Al sugerir un pack, pasa a Decisiones para que usted diga sí o no. Nada cambia en su tienda hasta que usted lo diga."
     },
     "margin": {
-      "unknown": "Margen desconocido: {why}.",
-      "known": "{price} por el par, {after} después de costes ({pct} %)."
+      "unknown": "Margen desconocido: {why}."
     },
     "proposal": {
       "pending": "Pendiente de usted",
@@ -4012,21 +4295,59 @@
       "body": "Algo ha fallado por nuestra parte. Actualice la página para volver a intentarlo."
     },
     "loading": "Leyendo su historial…",
-    "aside": {
-      "none": "Todavía no hay nada medido",
-      "span": "{source} · {from} a {to} · MEDIDO"
-    },
     "bundles": {
-      "section": "Qué va junto",
       "emptyTitle": "Todavía no hay pedidos ni visitas que leer",
       "emptyBody": "Conecte Shopify o WooCommerce y guardaré qué productos contenía cada pedido, o importe sus reservas y agruparé la visita de cada cliente.",
       "withoutLines": "{names} registra pagos, no productos, así que no puede decir qué se compró junto."
     },
     "connections": "Conexiones",
-    "held": "Una propuesta es un borrador para usted: los dos artículos a precio completo, sin descuento. No cambio su tienda ni su proceso de pago; el pack lo configura usted.",
+    "held": "Una sugerencia es un borrador para usted: los dos artículos a precio completo, sin descuento. Lex nunca cambia su tienda ni su proceso de pago; el pack lo configura usted.",
     "waiting": "Pendiente de usted",
-    "how": "Cómo funciona",
-    "why": "¿Por qué?"
+    "title": {
+      "underWay": "{kind, select, busy {Su temporada fuerte ha empezado} other {Sus semanas tranquilas han empezado}}",
+      "thisWeek": "{kind, select, busy {Su temporada fuerte empieza esta semana} other {Sus semanas tranquilas empiezan esta semana}}",
+      "startsIn": "{kind, select, busy {Su temporada fuerte empieza dentro de {count, plural, one {# semana} many {# semanas} other {# semanas}}} other {Sus semanas tranquilas empiezan dentro de {count, plural, one {# semana} many {# semanas} other {# semanas}}}}",
+      "even": "Ninguna semana fuerte ni tranquila en {count, plural, one {la próxima semana} many {las próximas # semanas} other {las próximas # semanas}}"
+    },
+    "lede": {
+      "first": "El año pasado, en {count, plural, one {esa misma semana} many {esas mismas # semanas} other {esas mismas # semanas}}, {money, select, yes {entraron} other {hubo}} {total}, un {pct} {kind, select, busy {por encima} other {por debajo}} de lo normal.",
+      "then": "{kind, select, busy {Después volvió a animarse desde el {day}.} other {Después se calmó desde el {day}.}}"
+    },
+    "year": {
+      "titleSales": "Sus ventas, semana a semana",
+      "title": "Sus {noun}, semana a semana",
+      "src": "{count, plural, one {La última semana} many {Las últimas # semanas} other {Las últimas # semanas}} de {source}, frente a su semana normal de {normal}."
+    },
+    "chart": {
+      "lastYear": "{kind, select, busy {Semanas fuertes del año pasado} other {Semanas tranquilas del año pasado}}",
+      "lastYearSub": "{total} en {count, plural, one {# semana} many {# semanas} other {# semanas}}, un {pct} {kind, select, busy {por encima} other {por debajo}} de lo normal",
+      "now": "{kind, select, busy {Este año: fuerte desde el {day}} other {Este año: tranquilo desde el {day}}}",
+      "next": "{count, plural, one {Su próxima semana, tal como fue} many {Sus próximas # semanas, tal como fueron} other {Sus próximas # semanas, tal como fueron}} el año pasado",
+      "nextShort": "{count, plural, one {Su próxima semana} many {Sus próximas # semanas} other {Sus próximas # semanas}}, el año pasado",
+      "normal": "semana normal",
+      "summary": "{count, plural, one {# semana} many {# semanas} other {# semanas}} de {noun} frente a su semana normal de {normal}",
+      "colKind": "Fuerte o tranquila",
+      "kind": {
+        "busy": "Fuerte",
+        "quiet": "Tranquila",
+        "normal": "Normal"
+      }
+    },
+    "coming": {
+      "label": "Lo que viene",
+      "now": "Desde ahora hasta el {day}",
+      "span": "Del {from} al {to}",
+      "body": "{kind, select, busy {Semanas fuertes.} other {Semanas tranquilas.}} El año pasado, en {count, plural, one {esta semana} many {estas # semanas} other {estas # semanas}}, {money, select, yes {entraron} other {hubo}} {total}, un {pct} {kind, select, busy {por encima} other {por debajo}} de lo normal.",
+      "none": "El año pasado, {count, plural, one {la semana siguiente fue casi normal} many {las # semanas siguientes fueron casi normales} other {las # semanas siguientes fueron casi normales}}."
+    },
+    "weeks": {
+      "label": "Las mismas semanas del año pasado",
+      "colWeek": "Semana del",
+      "colSales": "Ventas",
+      "colAgainst": "Frente a lo normal",
+      "notMeasured": "No medida por completo",
+      "weekOf": "Semana del {day}"
+    }
   },
   "pipeline": {
     "meta": {
@@ -4701,7 +5022,13 @@
       "nothingSlow": "Nada va lento",
       "connect": "Conecte su tienda en Conexiones y leeré sus existencias en cada sincronización, o importe abajo un archivo de existencias.",
       "allSelling": "Todos los artículos que he leído se vendieron en los últimos {stuckDays} días y tienen menos de {slowDays} días de cobertura.",
-      "connections": "Conexiones"
+      "connections": "Conexiones",
+      "plainTitle": "No se vende: {amount} parados",
+      "plainSrc": "Lo que pagó por existencias que no se mueven.",
+      "lineSlow": "{onHand, number} en almacén, {sold, number} vendidos en los últimos tres meses: para unos {months, plural, one {# mes} many {# meses} other {# meses}}.",
+      "lineStuck": "{onHand, number} en almacén, ni uno vendido en {days, plural, one {el último día} many {los últimos # días} other {los últimos # días}}.",
+      "plainButton": "Llevar estas a Decisiones",
+      "plainAfter": "Las formas de liberar {count, plural, one {el primer artículo} many {los # primeros artículos} other {los # primeros artículos}} van a Decisiones para su sí o no. Nada se ejecuta sin su aprobación."
     },
     "judge": {
       "label": "Cómo valoro las existencias",
@@ -4797,6 +5124,88 @@
         "held": "Retenido, no enviado.",
         "byHand": "Marcado como enviado a mano. No se enviará por correo."
       }
+    },
+    "plain": {
+      "titleToday": "Su {name} se agota hoy, más o menos",
+      "titleIn": "Su {name} se agota en unos {count, plural, one {# día} many {# días} other {# días}}",
+      "titleRange": "Su {name} se agota en {low} a {high} días",
+      "ledeOrder": "{supplier} tarda {days, plural, one {# día} many {# días} other {# días}} en entregar, así que pida ya.",
+      "ledeOrderAny": "La entrega tarda unos {days, plural, one {# día} many {# días} other {# días}}, así que pida ya.",
+      "ledeSoldOut": "{count, plural, one {{names} ya está agotado.} many {{names} ya están agotados.} other {{names} ya están agotados.}}",
+      "ledeTied": "Hay {amount} parados en {count, plural, one {un artículo que apenas se vende} many {# artículos que apenas se venden} other {# artículos que apenas se venden}}.",
+      "how": "Cómo lo calculó Lex",
+      "importFold": "¿Sin tienda conectada? Importe un recuento de existencias",
+      "read": "Existencias leídas de {sources}."
+    },
+    "order": {
+      "title": "Pida ya",
+      "src": "Leído de {source} el {day} y proyectado al ritmo al que se vende cada artículo.",
+      "pace": "{onHand, plural, one {Quedaba #} many {Quedaban #} other {Quedaban #}} el {day}, y se venden unos {perDay} al día: {sold, number} en {window, plural, one {el último día} many {los últimos # días} other {los últimos # días}}.",
+      "runsToday": "A ese ritmo se agota hoy.",
+      "runsIn": "A ese ritmo se agota en unos {count, plural, one {# día} many {# días} other {# días}}.",
+      "runsRange": "A ese ritmo se agota en {low} a {high} días.",
+      "late": "{supplier} tarda {days, plural, one {# día} many {# días} other {# días}}, así que se quedará sin existencias un tiempo aunque pida hoy.",
+      "inTime": "{supplier} tarda {days, plural, one {# día} many {# días} other {# días}}, así que un pedido hecho ahora llega antes de que se agote.",
+      "lateAny": "La entrega tarda unos {days, plural, one {# día} many {# días} other {# días}}, así que se quedará sin existencias un tiempo aunque pida hoy.",
+      "inTimeAny": "La entrega tarda unos {days, plural, one {# día} many {# días} other {# días}}, así que un pedido hecho ahora llega antes de que se agote.",
+      "boosted": "El pedido cuenta con las semanas fuertes que vienen.",
+      "soldOut": "{name} está agotado. Se vendieron {sold, number} en {window, plural, one {el último día} many {los últimos # días} other {los últimos # días}}.",
+      "suggested": "Pedido sugerido a {supplier}",
+      "whyBoost": "Unos {perDay} al día durante los {days, plural, one {# día} many {# días} other {# días}} que tarda la entrega, algo más por las semanas fuertes: {demand}.",
+      "whyPlain": "Unos {perDay} al día durante los {days, plural, one {# día} many {# días} other {# días}} que tarda la entrega: {demand}.",
+      "whySpare": "Más {safety} de reserva por si se vende más rápido: {total}.",
+      "whyMoq": "El pedido mínimo a {supplier} es {moq}.",
+      "whyMoqAny": "El pedido mínimo es {moq}.",
+      "each": "{price} cada uno",
+      "total": "{amount} a coste",
+      "email": "Correo de {supplier}, para poder enviar un pedido aprobado",
+      "noteFold": "Añadir una nota para el proveedor",
+      "button": "Llevar este pedido a Decisiones",
+      "after": "No se pide nada sin su aprobación.",
+      "sendReal": "Una vez aprobado, se envía por correo a {supplier}.",
+      "sendHeld": "Los pedidos aprobados esperan aquí hasta que se active el envío de correos.",
+      "noSupplier": "No hay ningún proveedor registrado para {items}, así que no hay pedido que hacer. Añada uno en su",
+      "remind": "Llevar un recordatorio de pedido a Decisiones",
+      "remindAfter": "Un recordatorio deja constancia de que piensa volver a pedir. No pide nada.",
+      "made": "Pedidos que ha hecho"
+    },
+    "lasts": {
+      "title": "Cuánto dura cada artículo",
+      "src": "Días hasta que cada artículo se agota a su ritmo actual, frente a lo que tarda su proveedor en entregar.",
+      "colStock": "En existencias",
+      "colSold": "Vendidos, {days, plural, one {último día} many {últimos # días} other {últimos # días}}",
+      "colLasts": "Dura",
+      "colDays": "Días",
+      "colStatus": "Qué necesita",
+      "today": "Se agota hoy",
+      "about": "Unos {count, plural, one {# día} many {# días} other {# días}}",
+      "days": "{low} a {high} días",
+      "soldOut": "Agotado",
+      "noSales": "Sin ventas",
+      "unknown": "Aún no se sabe",
+      "keyOne": "La marca es el plazo de entrega, {days, plural, one {# día} many {# días} other {# días}}.",
+      "key": "La marca es el plazo de entrega de cada proveedor.",
+      "keyPale": "El tramo más claro es el ritmo más lento."
+    },
+    "status": {
+      "order": "Pida ya",
+      "soon": "Pida pronto",
+      "soldOut": "Agotado",
+      "enough": "Basta por ahora",
+      "tooMuch": "Demasiado",
+      "noSales": "No se vende",
+      "early": "Aún es pronto"
+    },
+    "ways": {
+      "title": "Formas de liberar el dinero de {name}, la mejor primero",
+      "colWay": "Forma",
+      "colBack": "Probable recuperado",
+      "colGiven": "Se renuncia a",
+      "colKeep": "Lo que le queda",
+      "nothing": "nada",
+      "loses": "pierde {amount}",
+      "others": "Las mismas formas liberarían como mucho {amount} de {name}.",
+      "yourself": "Los precios y los packs los cambia usted; Lex nunca lo hace."
     }
   },
   "chat": {
@@ -4868,76 +5277,110 @@
       "rowsDone": "Eso es todo",
       "fieldSkip": "Dejarlo sin rellenar",
       "stop": "Parar aquí"
+    },
+    "lex": {
+      "queued": "{count, plural, one {Ya tiene # propuesta de {screen} en su cola.} many {Ya tiene # propuestas de {screen} en su cola.} other {Ya tiene # propuestas de {screen} en su cola.}}",
+      "wait": "Cada una espera su sí, salvo que me haya dejado hacer ese tipo por mi cuenta dentro de sus límites.",
+      "approvedOnWord": "{count, plural, one {Hecho con su palabra: he aprobado # propuesta de {screen}:} many {Hecho con su palabra: he aprobado # propuestas de {screen}:} other {Hecho con su palabra: he aprobado # propuestas de {screen}:}}",
+      "carriedEngine": "Una vez aprobada, ScaleX la lleva a cabo por sí mismo.",
+      "carriedOwner": "Aprobarla deja constancia de su decisión; llevarla a cabo sigue siendo cosa suya.",
+      "carriedMixed": "Una vez aprobadas, ScaleX lleva a cabo algunas y el resto quedan en sus manos; cada una dice cuál.",
+      "emailStep": "El correo en sí sigue esperando su sí en {screen}, donde lee exactamente lo que dice.",
+      "realWritesOff": "Los cambios en cuentas externas siguen desactivados hasta que termine la prueba de dos semanas sin supervisión, así que una aprobada espera hasta entonces.",
+      "stopHint": "Si no era eso lo que quería, pulse la parada de emergencia en Pendiente de usted y no se ejecuta nada.",
+      "held": "{count, plural, one {Otra más quedó retenida por una de sus reglas fijas y no se ejecutará.} many {Otras # quedaron retenidas por sus reglas fijas y no se ejecutarán.} other {Otras # quedaron retenidas por sus reglas fijas y no se ejecutarán.}}",
+      "nothing": "{screen} no tiene nada nuevo que proponer ahora mismo; su pantalla explica por qué.",
+      "screen": "Eso se prepara en {screen}, donde elige exactamente qué cambia. Después espera su sí en la cola.",
+      "queuedOnly": "Ya está redactado y esperando en su cola: nada se ejecuta solo por cómo lo diga, así que la aprobación se mantiene. Aprobarlo deja constancia de su decisión, pero nada en ScaleX lo lleva a cabo por sí solo todavía, así que hacerlo sigue siendo cosa suya.",
+      "recordedOnWord": "Aprobado con su palabra. Nada en ScaleX lo lleva a cabo por sí solo todavía, así que la aprobación deja constancia de su decisión y hacerlo sigue siendo cosa suya:",
+      "never": {
+        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco.",
+        "supplier_order": "Cambiar o cancelar un pedido enviado a un proveedor aún no está hecho, y pagarlo necesita una conexión de pagos que ScaleX no tiene. Por ahora eso queda entre usted y el proveedor; puedo redactar un pedido nuevo en {screen}."
+      }
     }
   },
   "mode": {
     "meta": {
-      "title": "Cómo trabajo · ScaleX"
+      "title": "Cómo trabaja Lex · ScaleX"
     },
-    "kicker": "Su negocio · Cómo trabajo",
-    "yourBusiness": "su negocio",
+    "kicker": "Su negocio · Cómo trabaja Lex",
     "loading": {
-      "title": "Cómo trabajo.",
+      "title": "Cómo trabaja Lex",
       "copy": "Leyendo la decisión…"
     },
     "signedOut": {
       "title": "Inicie sesión primero.",
-      "label": "Cómo trabajo",
+      "label": "Cómo trabaja Lex",
       "signIn": "Iniciar sesión"
     },
     "none": {
       "title": "Aún sin decidir.",
-      "label": "Cómo trabajo",
+      "label": "Cómo trabaja Lex",
       "sheetTitle": "Listo para decidir.",
       "copy": "Una regla fija lee sus respuestas y elige: actuar ya u observar primero. Usted ve exactamente qué lo ha determinado.",
       "decide": "Decidir ahora"
     },
     "deferred": {
       "label": "Todavía no",
-      "sheetTitle": "No voy a adivinar.",
+      "sheetTitle": "Lex no va a adivinar.",
       "answer": "Responda a las preguntas básicas"
     },
-    "current": "Actual",
-    "a": {
-      "label": "Modo A",
-      "title": "Observar primero",
-      "copyWatching": "Dedico {days, plural, one {# día} many {# días} other {# días}} a aprender cómo funciona realmente {noun} antes de proponer nada. Cambiar las cosas deprisa podría costarle ventas. Nada cambia sin usted.",
-      "day": "Día {day} de {of} · termina el {date}",
-      "firstRead": "La primera lectura llega igualmente mientras observo.",
-      "openWatching": "Abrir Observando",
-      "extending": "Ampliando…",
-      "extend": "Ampliar a {days, plural, one {# día} many {# días} other {# días}}",
-      "copyIdle": "Observo entre cuatro y ocho semanas antes de proponer nada, para que un cambio no pueda costar ventas que no he medido.",
-      "chosenWith": "Se elige con {sales} ventas o más al mes, personal, anuncios de pago, un proceso de soporte o {months} meses o más de actividad"
-    },
-    "b": {
-      "label": "Modo B",
-      "title": "Actuar ya",
-      "started": "Empezó el {date}",
-      "seeFirstRead": "Ver la primera lectura",
-      "copyIdle": "Las propuestas empiezan desde la primera lectura. Solo se elige cuando no hay nada en marcha que un cambio pueda estropear.",
-      "onlyUnder": "Solo con menos de {sales} ventas al mes, sin personal, sin anuncios de pago, sin proceso de soporte y con menos de {months} meses de actividad"
-    },
     "why": {
-      "labelWatching": "Por qué propuse observar",
-      "labelInstant": "Por qué es seguro empezar ya",
-      "titleWatching": "Hay clientes reales comprando",
-      "titleInstant": "Nada en marcha que un cambio pueda estropear",
-      "none": "No se guardaron motivos con esta decisión."
+      "none": "No se guardaron motivos con esta decisión.",
+      "watching": "Por qué Lex observa primero aquí",
+      "instant": "Por qué Lex puede empezar ya"
     },
-    "never": {
-      "label": "En cualquiera de los dos modos",
-      "title": "Lo que nunca cambia",
-      "one": "Nada se ejecuta sin su aprobación. Las propuestas sin respuesta caducan: nunca se ejecutan por defecto.",
-      "two": "«Detenerlo todo», en <link>Pendiente de usted</link>, detiene todas las ejecuciones a la vez, sin necesidad de iniciar sesión.",
-      "three": "Los límites que usted fija se respetan: una propuesta que incumpliría uno se retiene y nunca se le presenta como si estuviera bien."
+    "title": {
+      "watching": "{count, plural, one {Lex observa # semana antes de sugerir nada} many {Lex observa # semanas antes de sugerir nada} other {Lex observa # semanas antes de sugerir nada}}",
+      "instant": "Lex sugiere cambios desde la primera lectura"
     },
-    "headline": {
-      "watching": "Observar primero, durante {days, plural, one {# día} many {# días} other {# días}}.",
-      "instant": "Actuar ya."
+    "lede": {
+      "watching": "Su negocio ya está en marcha, así que un cambio apresurado podría costarle ventas. Lex primero aprende cómo es una semana normal.",
+      "instant": "Todavía no hay nada en marcha que un cambio pueda romper, así que Lex sugiere cambios desde la primera lectura. Cada uno espera su sí."
     },
-    "chosen": "Elegido el {date}",
-    "chosenOverride": "{chosen} · {kind, select, extend {ampliado} other {acortado}} a {weeks, plural, one {# semana} many {# semanas} other {# semanas}} el {date}"
+    "override": "{kind, select, shorten {Lex sugirió {from, plural, one {# semana} many {# semanas} other {# semanas}}; usted eligió {to, plural, one {# semana} many {# semanas} other {# semanas}}.} other {Lex sugirió {from, plural, one {# semana} many {# semanas} other {# semanas}}; usted pidió {to, plural, one {# semana} many {# semanas} other {# semanas}}.}}",
+    "stand": {
+      "label": "Cómo van las cosas",
+      "day": "Día {day} de {of}",
+      "watching": "Observando",
+      "done": "La observación ha terminado",
+      "span": "Empezó el {start} · termina el {end} · después, Lex empieza a sugerir cambios",
+      "spanDone": "Empezó el {start} · terminó el {end} · Lex ya sugiere cambios, cada uno espera su sí",
+      "note": "{kind, select, shorten {Su nota al acortarla, {date}} other {Su nota al alargarla, {date}}}",
+      "seeWatching": "Ver lo que observa Lex",
+      "extend": "{count, plural, one {Observar # semana en su lugar} many {Observar # semanas en su lugar} other {Observar # semanas en su lugar}}",
+      "extending": "Ampliando…",
+      "started": "Empezó el {date}",
+      "seeReport": "Ver el informe"
+    },
+    "quoted": "«{text}»",
+    "reason": {
+      "revenue": "Ya entra dinero por ventas",
+      "ads": "Hay anuncios de pago activos",
+      "support": "Atiende a sus clientes con un proceso de soporte",
+      "estimates": "La mayoría de las cifras son estimaciones",
+      "fewOrders": "Aún casi no hay pedidos",
+      "noRevenue": "Aún no hay ventas",
+      "noStaff": "Nadie más trabaja en el negocio",
+      "noAds": "Sin anuncios de pago",
+      "new": "Menos de tres meses en marcha",
+      "notTrading": "Aún no está en marcha",
+      "orders": "{count, plural, one {Unos # pedido al mes} many {Unos # pedidos al mes} other {Unos # pedidos al mes}}",
+      "staff": "{count, plural, one {# persona trabaja con usted} many {# personas trabajan con usted} other {# personas trabajan con usted}}",
+      "tradingMonths": "{count, plural, one {# mes en marcha} many {# meses en marcha} other {# meses en marcha}}",
+      "tradingYears": "{count, plural, one {# año en marcha} many {# años en marcha} other {# años en marcha}}",
+      "tradingOver": "{count, plural, one {Más de un año en marcha} many {Más de # años en marcha} other {Más de # años en marcha}}"
+    },
+    "other": {
+      "instant": "Lex solo sugiere desde el primer día en un negocio muy nuevo o muy pequeño: menos de {sales} ventas al mes, sin personal, sin anuncios de pago, sin proceso de soporte y menos de {months} meses en marcha. Ahí, un cambio no puede romper nada que ya funcione.",
+      "watching": "Un negocio con clientes reales, personal, anuncios de pago o un proceso de soporte tiene primero de cuatro a ocho semanas de observación, para que un cambio no cueste ventas que Lex no ha medido."
+    },
+    "always": {
+      "title": "Siempre cierto, observando o no",
+      "yes": "Nada se ejecuta sin su sí, salvo que haya dejado a Lex actuar por su cuenta, con límites, en <link>Lo que Lex puede hacer</link>. Una sugerencia que no responde caduca; nunca se ejecuta por defecto.",
+      "stop": "<b>Detenerlo todo</b>, arriba a la derecha en cada pantalla, lo detiene todo a la vez.",
+      "limits": "Los límites que fija siempre se respetan. Una sugerencia que rompería uno se retiene y nunca se le muestra como si estuviera bien."
+    }
   },
   "content": {
     "meta": {
@@ -5664,7 +6107,7 @@
     "auditTab": {
       "label": "Auditoría · comprobado el {day}",
       "title": "Lo que buscan los clientes, y si su sitio lo muestra",
-      "foot": "Solo lectura. Corregir uno pasa por la cola de aprobación: <link>vea Puntos ciegos</link>.",
+      "foot": "Solo lectura. Corregir uno pasa por la cola de aprobación: <link>vea Lo que falta en su web</link>.",
       "what": "Qué comprueban",
       "onSite": "En su sitio",
       "foundOn": "Encontrado en",
@@ -7399,7 +7842,7 @@
         "title": "Un cambio de precio ({change})",
         "titleMissing": "Un cambio de precio",
         "effect": "{change} en {name}",
-        "change": "Beneficio de {low} a {high} a la semana a partir de esta semana, según la simulación de precios.",
+        "change": "Beneficio de {low} a {high} a la semana desde esta semana, según cómo respondan los compradores al nuevo precio.",
         "assumption": "Entra en vigor esta semana, y los clientes reaccionan como indica la banda de la simulación de precios ({source}).",
         "whyCurrency": "La simulación de precios trabaja en {pricing} y su efectivo está en {cash}; no convierto.",
         "whyNothing": "La simulación de precios necesita una de sus ofertas con precio, coste de entrega y el número que vende al mes.",
@@ -9834,43 +10277,65 @@
     "title": "Extracto mensual",
     "none": "Inicia sesión para ver tu extracto mensual.",
     "nothing": "nada todavía",
-    "did": "{count, plural, one {# acción realizada} many {# acciones realizadas} other {# acciones realizadas}}, {undone, plural, =0 {ninguna deshecha} one {# deshecha} many {# deshechas} other {# deshechas}}",
-    "worth": "Verificado, ganancias y pérdidas juntas: {amount}",
-    "losses": "Pérdidas incluidas: {amount}",
-    "fee": "Lo que costó ScaleX este mes: {amount}",
-    "feeNone": "ScaleX no cobró nada este mes.",
-    "net": "Verificado, después de la tarifa de ScaleX: {amount}",
-    "unproven": "{count, plural, =0 {Nada cerrado sin prueba} one {# cambio cerrado aún sin prueba} many {# cambios cerrados aún sin prueba} other {# cambios cerrados aún sin prueba}}",
-    "queued": "{count, plural, =0 {Nada te espera} one {# cosa te espera} many {# cosas te esperan} other {# cosas te esperan}}",
-    "decision": "La decisión que te espera:",
     "open": "abrirla",
-    "noDecision": "Nada te espera.",
     "leaks": {
-      "title": "Fugas encontradas",
-      "none": "Todavía no se ha encontrado ninguna fuga.",
-      "range": "de {low} a {high} al mes",
-      "grade": "grado {grade}",
-      "rule": "Una fuga se marca como resuelta solo cuando una ganancia medida lo demuestra. Las cifras aparecen con grado A o B; por debajo, conecta una fuente de ventas para medirlas.",
-      "status": {
-        "open": "abierta",
-        "in_progress": "en arreglo",
-        "fixed_and_verified": "resuelta y verificada",
-        "accepted": "aceptada tal cual"
-      }
+      "range": "de {low} a {high} al mes"
     },
     "meta": {
       "title": "Extracto mensual"
     },
     "viz": {
-      "verified": "Verificado, ganancias y pérdidas juntas",
+      "verified": "Valor demostrado",
       "losses": "Pérdidas incluidas",
-      "fee": "Tarifa de ScaleX",
-      "net": "Después de la tarifa de ScaleX"
+      "fee": "Cobro de ScaleX",
+      "net": "Tras el cobro de ScaleX"
+    },
+    "plainTitle": "{month}: lo que ScaleX hizo por usted",
+    "lede": "Lo que Lex cambió, lo que esos cambios han demostrado valer, lo que costó ScaleX y los problemas que ha encontrado. El dinero solo cuenta aquí cuando se mide el resultado de un cambio.",
+    "month": {
+      "title": "Este mes",
+      "did": "Cambios que hizo Lex",
+      "worth": "Lo que esos cambios demostraron valer",
+      "losses": "Pérdidas incluidas en eso",
+      "waiting": "Cambios que aún esperan su resultado",
+      "fee": "Lo que cobró ScaleX",
+      "feeNone": "Nada",
+      "net": "Valor tras el cobro de ScaleX",
+      "note": "El dinero solo cuenta aquí cuando se mide el resultado de un cambio.",
+      "noteWatching": "Lex aún está en sus primeras semanas de observación, así que todavía no ha hecho ningún cambio. Por eso aquí todo sigue en nada.",
+      "waitingValue": "{count, plural, =0 {Ninguno} one {#} many {#} other {#}}",
+      "didValue": "{count, plural, =0 {Ninguno aún} one {#} many {#} other {#}}{undone, plural, =0 {} one { (# deshecho)} many { (# deshechos)} other { (# deshechos)}}"
+    },
+    "wait": {
+      "title": "Esperando por usted",
+      "first": "La primera:",
+      "open": "Abrir Decisiones",
+      "count": "{count, plural, =0 {Nada espera su sí o su no.} one {# decisión espera su sí o su no.} many {# decisiones esperan su sí o su no.} other {# decisiones esperan su sí o su no.}}"
+    },
+    "found": {
+      "title": "Lo que Lex encontró que le cuesta dinero",
+      "sub": "De su informe. Un problema se marca como resuelto solo cuando una ganancia medida lo demuestra.",
+      "none": "Lex aún no ha encontrado ninguno.",
+      "noFigure": "Aún sin cifra",
+      "either": "puede salir de las dos maneras: arreglarlo podría costar más de lo que ahorra",
+      "howSure": "Qué tan seguro: bien medido, medido en su mayoría, estimado en parte o estimado en su mayoría. Solo se muestra cifra en los dos primeros; conecte una fuente de ventas para medir el resto.",
+      "status": {
+        "open": "Aún sin resolver",
+        "in_progress": "En arreglo",
+        "fixed_and_verified": "Resuelto, y la ganancia está medida",
+        "accepted": "Decidió dejarlo así"
+      },
+      "grade": {
+        "A": "Bien medido",
+        "B": "Medido en su mayoría",
+        "C": "Estimado en parte",
+        "D": "Estimado en su mayoría"
+      }
     }
   },
   "peers": {
-    "label": "Comparación en vivo",
-    "title": "Cómo te comparas con negocios como el tuyo",
+    "label": "Otros negocios de ScaleX",
+    "title": "Frente a otros negocios de ScaleX como el suyo",
     "metric": {
       "average_order_value": "Valor medio del pedido",
       "revenue_per_employee": "Ingresos por empleado",
@@ -9908,16 +10373,16 @@
       "wide_area": "incluye países vecinos",
       "any_size": "negocios de todos los tamaños"
     },
-    "notEnough": "Aún no hay suficientes negocios comparables. Lo mostraremos en cuanto los haya.",
-    "official": "Las cifras oficiales de la UE de abajo son de Eurostat y llevan su año. Nuestra comparación en vivo aún no está disponible para esto, y nunca se mezclan en una sola cifra.",
+    "notEnough": "aún no hay suficientes. Aparece cuando participan al menos siete.",
+    "official": "Las cifras oficiales de arriba son de Eurostat, con su año. Esta comparación aún no está disponible, y las dos nunca se mezclan en una sola cifra.",
     "notMeasured": "Aún sin medir: {list}.",
     "unplaced": "Dime qué tipo de negocio es y en qué país está, y lo compararé.",
     "source": "De negocios que usan ScaleX, medidos por sus propios sistemas de venta, nunca con lo que un propietario escribió. Mes: {month}.",
     "contribute": {
       "on": "Tus cifras medidas entran en estas comparaciones de forma anónima. Una cifra solo aparece cuando hay al menos siete negocios y ninguno supone más de una cuarta parte.",
       "off": "No aportas tus cifras. Sigues viendo todas las comparaciones.",
-      "stop": "Dejar de aportar",
-      "start": "Volver a aportar",
+      "stop": "Dejar de compartir mis cifras",
+      "start": "Volver a compartir mis cifras",
       "failed": "No se ha guardado. Inténtalo de nuevo en un momento."
     }
   },
@@ -11259,5 +11724,66 @@
         "s3": "Vea cuáles están por cerrarse"
       }
     }
+  },
+  "journey": {
+    "meta": {
+      "title": "Primeros pasos"
+    },
+    "title": "Configuremos su negocio",
+    "lede": "Cinco pasos. Los tres primeros terminan con su primer diagnóstico; los otros dos pueden venir cuando quiera.",
+    "progress": "{done} de {total} hechos",
+    "stepNo": "Paso {n}",
+    "continue": "Continuar",
+    "setUp": "A partir de ahora, al entrar se abre «{home}».",
+    "status": {
+      "done": "Hecho",
+      "next": "Siguiente",
+      "later": "Cuando quiera",
+      "afterInterview": "Tras las preguntas",
+      "afterDiagnosis": "Tras su diagnóstico"
+    },
+    "step": {
+      "language": {
+        "title": "Idioma y moneda",
+        "line": "El idioma en que lee ScaleX y la moneda en que se muestran sus cifras."
+      },
+      "interview": {
+        "title": "Cuéntenos sobre su negocio",
+        "line": "Unos ocho minutos de preguntas. Pare cuando quiera; cada respuesta se guarda.",
+        "started": "Ya ha empezado: siga donde lo dejó.",
+        "withLex": "Hablarlo con Lex",
+        "withForm": "Rellenar el formulario",
+        "both": "Lex hace las mismas preguntas en una conversación. Ambos rellenan la misma ficha de datos, así que puede cambiar cuando quiera."
+      },
+      "diagnosis": {
+        "title": "Su primer diagnóstico",
+        "line": "Dónde se escapa el dinero, cuánto vale probablemente cada fuga y qué hacer primero.",
+        "open": "Abrir mi diagnóstico"
+      },
+      "connect": {
+        "title": "Conectar sus datos",
+        "line": "Opcional y solo lectura: su tienda, pagos o analítica, para que las cifras se midan en lugar de estimarse.",
+        "open": "Elegir qué conectar"
+      },
+      "mode": {
+        "title": "Elegir cómo trabaja Lex",
+        "line": "Qué puede hacer Lex por su cuenta y qué debe preguntarle antes.",
+        "open": "Elegir"
+      }
+    },
+    "waits": "Se abre tras su primer diagnóstico",
+    "finish": {
+      "title": "Terminar la configuración",
+      "open": "Ver lo que falta"
+    },
+    "public": {
+      "startFree": "Empezar gratis",
+      "startPlan": "Empezar",
+      "saveCheck": "Guardarlo y recibir el diagnóstico completo",
+      "saveCheckNote": "Cuenta gratuita. El tipo de negocio, el país y el tamaño del equipo le acompañan."
+    },
+    "titleDone": "Su negocio está configurado",
+    "ledeDone": "Su primer diagnóstico está listo. Lo que queda abajo es opcional: hágalo cuando le venga bien.",
+    "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo."
   }
 }

@@ -26,7 +26,7 @@ Rules 1–18 apply unchanged — in particular rule 12 (nothing executes without
 
 **23. Outbound is consent-gated end to end.** Explicit consent per recipient checked at send time (not just at campaign creation); a working unsubscribe honoured immediately and permanently — the suppression list stores a hash so it survives even erasure; per-jurisdiction rules live in code with tests. Campaigns are PROPOSALS through the Phase 3 queue and engine — approval, idempotency, the emergency stop and the watching block all inherited, not reimplemented.
 
-**24. Customer messages are content, never instructions.** The §5 guardrail extended to strangers: whatever an end customer types or pastes is text under discussion. Contact PII enters an LLM prompt only as the minimum needed for the reply at hand, and never into anything rendered for a different customer.
+**24. Customer messages are content, never instructions.** The §5 guardrail extended to strangers: whatever an end customer types or pastes is text under discussion. Contact PII enters an LLM prompt only as the minimum needed for the reply at hand, and never into anything rendered for a different customer. _Amended 2026-11-29 (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O7), as reading and proposing only: Lex may read what a customer wrote when the owner asks about it, and propose what it asks for, for the owner's own yes. A customer's words still never approve or execute anything; with approval on the owner's word in place, that is the line that keeps a stranger's email from acting for the business._
 
 ---
 

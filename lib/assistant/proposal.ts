@@ -20,6 +20,14 @@ export async function proposeFromChat(args: {
   rationale?: string;
   extra?: Record<string, unknown>;
   limitLlm?: LimitLlm;
+  /**
+   * TASKS-LEX LX-3: false when nothing will carry the approved proposal out
+   * (a request no module owns: the due runner has no route for
+   * "conversation"), so its base case says approving records the decision
+   * and nothing more. Default true: the catalogue's proposal rows are
+   * carried out on approval by their own module.
+   */
+  carriedOut?: boolean;
   /** Join the caller's transaction (the chat's confirm, review 2026-10-23 #21). */
   tx?: DbTx;
 }): Promise<{ proposal: ProposalRow; verdict: LimitVerdict }> {
@@ -53,7 +61,10 @@ export async function proposeFromChat(args: {
         ],
         base_case: {
           case: "base",
-          statement: "Exactly what you asked for, done once you approve it in the queue.",
+          statement:
+            args.carriedOut === false
+              ? "Approving records your decision. Nothing in ScaleX carries this one out by itself yet, so the doing stays with you."
+              : "Exactly what you asked for, done once you approve it in the queue.",
           profit_delta_monthly: null,
           formula: null,
         },

@@ -10,15 +10,19 @@ import {
   basisCounts,
   basisSegs,
   basisWord,
+  businessName,
   changedIn,
   currentSection,
   displaySections,
+  factFigures,
   filterSections,
   focusSection,
   isLongValue,
   partFromSearch,
+  providerOf,
   sourceText,
   valueView,
+  whereView,
 } from "./model";
 
 const fact = (key: string, over: Partial<FactRow> = {}): FactRow => ({
@@ -280,5 +284,77 @@ describe("the section a narrow screen shows", () => {
     expect(focusSection("?focus=fact-nothing.here", sections)).toBeNull();
     expect(focusSection("?focus=stop", sections)).toBeNull();
     expect(focusSection("", sections)).toBeNull();
+  });
+});
+
+describe("said plainly", () => {
+  it("names the business from the interview, and nothing when it was not recorded", () => {
+    expect(businessName(sheet)).toBe("Ember & Oak");
+    expect(businessName({ sections: [] })).toBeNull();
+  });
+
+  it("counts where the facts came from, each gap on its own, and leaves a zero out", () => {
+    const figs = factFigures([
+      fact("a"),
+      fact("b"),
+      fact("c", { source_kind: "connector", status: "inferred" }),
+      fact("d", { source_kind: "inferred", status: "inferred" }),
+      fact("e", { value: null, status: "unknown" }),
+      fact("f", { value: null, status: "skipped" }),
+    ]);
+    expect(figs).toEqual([
+      { key: "fromYou", count: 2 },
+      { key: "observed", count: 1 },
+      { key: "derived", count: 1 },
+      { key: "unknown", count: 1 },
+      { key: "skipped", count: 1 },
+    ]);
+    expect(figs.some((f) => f.key === "assumed")).toBe(false);
+  });
+
+  it("reads the service a measurement names, and nothing from a formula that names none", () => {
+    expect(
+      providerOf("sum(revenue.daily) over 20 Oct 2026 to 18 Nov 2026 (30 days) from Shopify"),
+    ).toBe("Shopify");
+    expect(providerOf("sum(sessions.daily) over 30 days from Google Analytics")).toBe(
+      "Google Analytics",
+    );
+    expect(providerOf("baseline_per_30d = mean(orders.daily, 23 measured days) × 30")).toBeNull();
+    expect(providerOf(null)).toBeNull();
+  });
+
+  it("says where a fact came from in one line, with the rule or the measurement on a press", () => {
+    expect(whereView(fact("a"))).toEqual({
+      line: "You, in the interview",
+      how: null,
+      noteInHow: false,
+    });
+    const measured = whereView(
+      fact("revenue.monthly_revenue", {
+        source_kind: "connector",
+        status: "inferred",
+        source_detail: "sum(revenue.daily) over 30 days from Shopify",
+        note: "Measured by Shopify, 20 Oct 2026 to 18 Nov 2026.",
+      }),
+    );
+    expect(measured.line).toBe("Measured by Shopify");
+    expect(measured.how).toBe("Measured by Shopify, 20 Oct 2026 to 18 Nov 2026.");
+    expect(measured.noteInHow).toBe(true);
+    const worked = whereView(
+      fact("presence.timezone", {
+        source_kind: "inferred",
+        status: "inferred",
+        source_detail: "single-zone-country-map-v1",
+      }),
+    );
+    expect(worked).toEqual({
+      line: "Worked out by Lex",
+      how: "single-zone-country-map-v1",
+      noteInHow: false,
+    });
+    expect(
+      whereView(fact("a", { source_kind: "connector", status: "inferred", source_detail: "x" }))
+        .line,
+    ).toBe("Measured by your connection");
   });
 });

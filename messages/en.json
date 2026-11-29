@@ -51,7 +51,7 @@
       "patterns": "Seasons & bundles",
       "cash": "Cash flow",
       "stock": "Stock",
-      "blindspots": "Blindspots",
+      "blindspots": "Missing from your site",
       "competitors": "Competitors",
       "benchmarks": "Similar businesses",
       "content": "Posts",
@@ -65,7 +65,7 @@
       "support": "Messages",
       "factsheet": "Fact sheet",
       "connections": "Connections",
-      "mode": "How I work",
+      "mode": "How Lex works",
       "history": "History",
       "team_access": "Team access",
       "language": "Language and currency",
@@ -75,7 +75,6 @@
       "billing": "Plan and billing",
       "mandates": "Firms with access",
       "partner": "Partner console",
-      "growth": "Growth studio",
       "erasure": "Erase this business",
       "home": "Home",
       "alerts": "Alerts and modules",
@@ -1190,6 +1189,62 @@
       "readingPages": "Reading their pages",
       "readingPagesNow": "Reading their pages…",
       "thatsOne": "Add"
+    },
+    "plain": {
+      "title": "What Lex knows about {name}",
+      "lede": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and {open, plural, one {# question is} other {# questions are}} still open.",
+      "ledeDone": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and nothing is left open.",
+      "fig": {
+        "fromYou": "you told Lex",
+        "observed": "measured",
+        "derived": "worked out by Lex",
+        "assumed": "assumed until you confirm",
+        "unknown": "you don’t know yet",
+        "skipped": "you skipped",
+        "unasked": "not asked yet",
+        "notApplicable": "don’t apply"
+      },
+      "open": {
+        "heading": "Still open",
+        "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
+        "answer": "Answer"
+      },
+      "all": {
+        "heading": "Everything Lex knows",
+        "chart": "See your numbers as a chart",
+        "back": "Back to the facts",
+        "download": "Money facts as a spreadsheet",
+        "earlier": "Earlier figures as a spreadsheet"
+      },
+      "search": "Search the facts",
+      "showEarlier": "Show earlier values",
+      "where": {
+        "col": "Where it came from",
+        "how": "How",
+        "interview": "You, in the interview",
+        "estimate": "You, in the interview, as an estimate",
+        "conversation": "You, talking with Lex",
+        "conversationEstimate": "You, talking with Lex, as an estimate",
+        "measuredBy": "Measured by {provider}",
+        "measured": "Measured by your connection",
+        "readOn": "Read on {site}",
+        "read": "Read on the web",
+        "worked": "Worked out by Lex",
+        "document": "From a file you uploaded",
+        "default": "Lex’s starting assumption until you confirm"
+      },
+      "was": "Was {value} until {date}",
+      "wasGap": "Until {date}: {value}",
+      "value": {
+        "pagesSilent": "Their pages didn’t say",
+        "unknown": "Not known yet",
+        "skipped": "Skipped for now",
+        "notApplicable": "Doesn’t apply",
+        "unasked": "Not asked yet"
+      },
+      "caption": "{section}: every fact with its value, where it came from and the date it holds from",
+      "fold": "How Lex keeps this record",
+      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
     }
   },
   "watch": {
@@ -1255,7 +1310,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} lex_acts {Lex acts on my word} other {{module}}}",
       "analytics": "analytics, always on",
       "rolesNotPeople": "{module, select, team {team} other {{module}}}, roles not people",
       "teamLink": "See the team screen"
@@ -1266,7 +1321,7 @@
       "switch": "email me the week",
       "signUp": "Sign up, and it goes to the address you sign in with.",
       "off": "Off. Nothing is emailed; everything stays on this screen.",
-      "notDecided": "It starts once How I work is decided.",
+      "notDecided": "It starts once How Lex works is decided.",
       "noEmail": "Email isn't set up on this server yet, so none is sent.",
       "lastSent": "Last sent {date}.",
       "first": "The first one goes out on the next Monday check.",
@@ -1308,9 +1363,9 @@
     "none": {
       "title": "No watch is running yet.",
       "instantTitle": "No watch is running. This business is in instant mode.",
-      "notDecided": "How I work hasn't been decided yet: it follows the report.",
+      "notDecided": "How Lex works hasn't been decided yet: it follows the report.",
       "instant": "There is no observation period here. Nothing runs until you approve it.",
-      "link": "How I work"
+      "link": "How Lex works"
     },
     "title": {
       "learning": "Lex is learning your business: day {day} of {of}",
@@ -1791,6 +1846,75 @@
       "happened": "What happened: {happened}",
       "foot": "I record each forecast the moment I show it, with the range I gave, and grade it once its time has passed, from measured figures only. A grade can’t be changed.",
       "cantTell": "“Can’t tell” means the measured figures weren’t there, or something I didn’t forecast got in the way, such as a delivery. It never counts as right."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {The change that ran has helped} other {All # changes that ran have helped}}",
+        "someHelped": "{helped} of {judged} changes that ran have helped",
+        "notYetMeasured": "{count, plural, one {# change has run; its result isn't measured yet} other {# changes have run; their results aren't measured yet}}",
+        "nothingRan": "Nothing has run yet"
+      },
+      "lede": "Everything Lex suggested, what you decided, and what each change did, newest first.",
+      "figs": {
+        "decided": "suggestions decided",
+        "ran": "changes ran",
+        "helped": "helped",
+        "forecasts": "forecasts came true"
+      },
+      "of": "{a} of {b}",
+      "heading": "Everything, newest first",
+      "export": "Download as a spreadsheet",
+      "tab": {
+        "everything": "Everything",
+        "decisions": "Decisions",
+        "ran": "What ran",
+        "measured": "Results",
+        "facts": "Figures updated"
+      },
+      "today": "Today",
+      "kind": {
+        "proposed": "Lex suggested",
+        "withheld": "Held back by your limit",
+        "approved": "You approved",
+        "declined": "You declined",
+        "expired": "Lapsed, never ran",
+        "ran": "Lex ran it",
+        "ranYou": "You ran it",
+        "measured": "Lex measured",
+        "superseded": "Figure updated from your connections",
+        "supersededYou": "You changed a figure",
+        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}"
+      },
+      "more": "and {count, plural, one {# more} other {# more}}",
+      "kept": "The old figures are kept.",
+      "reason": "“{reason}”",
+      "rule": "Your rule: “{rule}”",
+      "measured": "{dir, select, up {Up {pct}%} down {Down {pct}%} other {No change}} against the days before it ran.",
+      "verdict": {
+        "helped": "Helped",
+        "did_nothing": "Did nothing",
+        "backfired": "Backfired",
+        "too_early": "Too early to say",
+        "unmeasured": "Not measured"
+      },
+      "waiting": "Waiting for you",
+      "details": "Details",
+      "how": "How Lex worked this out",
+      "forecasts": {
+        "title": "Lex's forecasts",
+        "lead": "Once a forecast's dates pass, Lex checks it against what your connections measured.",
+        "legend": "{inside} came true · {off} off · {cant} couldn't tell · {waiting} still waiting",
+        "word": {
+          "inside": "Came true",
+          "above": "Off",
+          "below": "Off",
+          "cant_tell": "Couldn't tell",
+          "waiting": "Waiting"
+        },
+        "why": "Why this range",
+        "waiting": "{count, plural, one {# still waiting} other {# still waiting}}",
+        "how": "How forecasts are checked"
+      }
     }
   },
   "connections": {
@@ -3303,20 +3427,37 @@
       "unknown": "I don't know how many people work in the business, so the group is every size.",
       "spans": "Your size spans two of Eurostat's size groups, so the group is every size."
     },
-    "how": "How this works"
+    "how": "How this works",
+    "plain": {
+      "title": "How you compare with {group} in {country}",
+      "lede": "Your figures beside the official ones for {group} in {country} (Eurostat). Theirs are totals across all those businesses, big ones included, not a typical one, and they're counted a little differently from yours. Use them as a rough guide, not a score.",
+      "others": "Others in {country}",
+      "scope": {
+        "all": "compared with businesses of every size",
+        "yours": "compared with businesses your size"
+      },
+      "say": {
+        "above": "Yours is higher: {gap}.",
+        "below": "Yours is lower: {gap}.",
+        "same": "About the same: {gap}."
+      },
+      "caveat": "<b>Not quite like for like:</b> {note}",
+      "how": "How Lex worked this out",
+      "source": "Source: Eurostat, updated {updated}. Nothing on this page changes your figures.",
+      "name": {
+        "operating_margin": "What's left of sales after costs",
+        "purchases_share": "What you buy in, as a share of sales",
+        "turnover_per_person": "Sales a year for each person working",
+        "staff_cost_per_employee": "Pay a year for each employee"
+      }
+    }
   },
   "blindspots": {
     "meta": {
-      "title": "Blindspots · ScaleX"
+      "title": "Missing from your site · ScaleX"
     },
-    "kicker": "Insights · Blindspots",
+    "kicker": "Insights · Missing from your site",
     "quoted": "“{text}”",
-    "where": {
-      "support": "support chat",
-      "search": "site search",
-      "google": "Google",
-      "competitors": "{showing, number} of {checked, number} competitors"
-    },
     "head": {
       "noSite": "There's no website in your profile yet.",
       "notRead": "Your website hasn't been read yet.",
@@ -3325,43 +3466,6 @@
       "foundBoth": "{count, number} searches and questions found nothing on your site.",
       "foundSearches": "{count, plural, one {# search found nothing on your site.} other {# searches found nothing on your site.}}",
       "foundQuestions": "{count, plural, one {# question found nothing on your site.} other {# questions found nothing on your site.}}"
-    },
-    "table": {
-      "aria": "Blindspots table",
-      "lookedFor": "They looked for",
-      "times": "Times",
-      "share": "Share of the biggest",
-      "where": "Where it came up",
-      "onSite": "On your site",
-      "notFound": "Not found"
-    },
-    "biggest": {
-      "label": "Biggest blindspot · {count, plural, one {# time} other {# times}}",
-      "title": "“{label}” isn't on your site",
-      "support": "Support chat",
-      "notAsked": "not asked",
-      "unanswered": "{count, number} left unanswered",
-      "search": "Site search",
-      "notSearched": "not searched",
-      "google": "Google",
-      "notSeen": "not seen",
-      "impressions": "impressions · {count, plural, one {# click} other {# clicks}}",
-      "competitors": "Competitors",
-      "noneChecked": "none checked",
-      "showing": "{showing, number} of {checked, number}",
-      "showIt": "show it on their site",
-      "toFix": "{arithmetic}. To fix: {fix}."
-    },
-    "fixed": {
-      "label": "How blindspots get fixed",
-      "link": "Review on Website",
-      "stepFix": "A fix is {fix}.",
-      "fixDefault": "a website change through the approval queue, or an answer in your support assistant",
-      "stepWait": "Nothing changes on its own: a fix waits in “Waiting for you” until you approve it.",
-      "stepRecheck": "Your site is read again every {days, plural, one {# day} other {# days}}, so a blindspot it now shows drops off this list."
-    },
-    "coverage": {
-      "label": "What this couldn't see"
     },
     "signedOut": {
       "title": "There's no business here yet.",
@@ -3372,38 +3476,64 @@
       "body": "Something went wrong on our side. Refresh to try again."
     },
     "loading": "Reading what customers look for…",
-    "aside": {
-      "window": "Last {days, plural, one {# day} other {# days}} · {from} to {to}",
-      "siteRead": "site read {day}",
-      "siteNotRead": "site not read",
-      "observed": "OBSERVED"
-    },
     "list": {
-      "title": "{count, plural, one {# blindspot, biggest first} other {# blindspots, biggest first}}",
       "nothingMissing": "Nothing missing",
       "nothingYet": "Nothing to compare yet",
       "allThere": "Everything customers asked or searched for that I can match is on your site.",
       "noSite": "Add your website to your profile and I read up to five of its pages, then compare them with what customers ask and search for.",
       "notRead": "Your website hasn't been read yet, so nothing can be called missing from it.",
-      "notReadWhy": "Your website hasn't been read yet: {why}, so nothing can be called missing from it."
+      "notReadWhy": "Your website hasn't been read yet: {why}, so nothing can be called missing from it.",
+      "plainTitle": "What they looked for, most asked first"
     },
     "factSheet": "Fact sheet",
     "hard": {
-      "title": "Maybe hard to find",
+      "title": "On your site, but people still ask",
       "item": "<strong>{label}</strong>: asked {count, plural, one {# time} other {# times}} in your support chat; it's on <link>{page}</link>."
     },
     "seen": {
-      "label": "Seen on Google, rarely clicked",
+      "label": "Found on Google, but rarely chosen",
       "search": "Search",
       "shown": "Shown",
       "clicked": "Clicked",
-      "position": "Position"
+      "position": "Position",
+      "row": "shown {shown} times, clicked {clicked} times, usually number {position} in the results"
     },
     "topics": {
       "label": "Other things people searched for",
       "item": "<strong>{label}</strong>: {count, plural, one {# search} other {# searches}} (e.g. {examples})"
     },
-    "how": "How this works"
+    "lede": "In the last {days} days ({from} to {to}), customers searched or asked for these, and your site doesn't show them. A missing answer is a reason to leave without buying.",
+    "row": {
+      "missing": "Not on your site",
+      "competitors": "{showing, number} of {checked, number} competitors you follow show it",
+      "searched": "{count, plural, one {Searched # time on your site} other {Searched # times on your site}}",
+      "asked": "{count, plural, one {Asked # time in your support chat} other {Asked # times in your support chat}}",
+      "google": "{count, plural, one {Shown # time in Google searches} other {Shown # times in Google searches}}"
+    },
+    "fix": {
+      "title": "How to fix one",
+      "add": "Add the answer to your site, on the page people land on. Lex can write the words if you ask.",
+      "website": "Or change the words on Website: you see the page before and after, and nothing changes until you say yes.",
+      "link": "Open Website",
+      "recheck": "{count, plural, one {Lex reads your site again every # day. Once the answer is there, it drops off this list.} other {Lex reads your site again every # days. Once the answer is there, it drops off this list.}}"
+    },
+    "looked": {
+      "title": "Where Lex looked",
+      "pages": "Your site's pages, last read {date}",
+      "pagesNot": "Your site's pages",
+      "notYet": "Not read yet",
+      "search": "Your site's search box",
+      "support": "Questions in your support chat",
+      "google": "What people search on Google",
+      "googleHides": "Google hides rare searches, so its count is a little low.",
+      "competitors": "Your competitors' sites",
+      "read": "Read",
+      "connect": "Connect it",
+      "noneAsked": "None in these days",
+      "noCompetitors": "None looked at yet",
+      "unmatched": "{count, plural, one {# question matched nothing on this list.} other {# questions matched nothing on this list.}}",
+      "competitorsRead": "{count, plural, one {# looked at} other {# looked at}}"
+    }
   },
   "carts": {
     "meta": {
@@ -3578,7 +3708,96 @@
       "chartLabel": "The next {weeks} weeks · balance at each week's end"
     },
     "how": "How this works",
-    "details": "Details"
+    "details": "Details",
+    "plain": {
+      "title": {
+        "short": "Money could run short {when, select, now {this week} other {in the week of {day}}}",
+        "clearBuffer": "Your money stays above {amount} for the next {weeks, plural, one {# week} other {# weeks}}",
+        "clearZero": "Your balance stays above zero for the next {weeks, plural, one {# week} other {# weeks}}"
+      },
+      "lede": {
+        "clearBuffer": "Even if sales are slow, the lowest it goes is about {low}, above the {amount} you want to keep.",
+        "clearZero": "Even if sales are slow, the lowest it goes is about {low}.",
+        "start": "You start this week with {start}.",
+        "startBills": "You start this week with {start}, and {bills} of bills go out on {day}.",
+        "startBillsWeek": "You start this week with {start}, and {bills} of bills go out during it.",
+        "bills": "{bills} of bills go out on {day}.",
+        "billsWeek": "{bills} of bills go out in the week of {day}.",
+        "ends": "If sales are slow you’d {lowSign, select, neg {be about {low} overdrawn} other {have about {low} left}} by the end of {when, select, now {the week} other {the week of {day}}}; if they’re good, {highSign, select, neg {about {high} overdrawn} other {about {high}}}.",
+        "bothUnder": "Either way it’s under the {amount} you want to keep.",
+        "slowUnder": "If sales are slow, that’s under the {amount} you want to keep."
+      },
+      "start": {
+        "told": "This starts from <b>{amount}</b>, the balance you gave Lex on {day}. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "toldUndated": "This starts from <b>{amount}</b>, the balance you gave Lex. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "read": "This starts from {amount} in the bank on {day}, {source}.",
+        "readUndated": "This starts from {amount} in the bank, {source}."
+      },
+      "fig": {
+        "startOn": "in the bank on {day}, {source}",
+        "start": "in the bank, {source}",
+        "lowest": "lowest point, {when, select, now {this week} other {week of {day}}}, if sales are slow",
+        "end": "in the bank by {day}"
+      },
+      "range": "{low} to {high}",
+      "twelfth": "{item} (a twelfth)",
+      "bills": {
+        "on": "Bills on {day}, {total}: {items}",
+        "week": "Bills this week, {total}: {items}"
+      },
+      "diff": {
+        "same": "The same as now",
+        "less": "{amount} less than now",
+        "lessRange": "{low} to {high} less than now",
+        "more": "{amount} more than now",
+        "moreRange": "{low} to {high} more than now",
+        "mixed": "Between {less} less and {more} more than now"
+      },
+      "short": {
+        "never": "Never short.",
+        "when": "Short {when, select, now {this week} other {from the week of {day}}}; the lowest point is {lowest} if sales are slow."
+      },
+      "weeks": {
+        "in": "Comes in",
+        "out": "Goes out",
+        "left": "Left at the end",
+        "thisWeek": "This week"
+      },
+      "mark": {
+        "overdrawn": "Overdrawn",
+        "under": "Under {amount}"
+      },
+      "chart": {
+        "title": "The next {weeks, plural, one {# week} other {# weeks}}",
+        "short": "Short",
+        "good": "{amount} if sales are good",
+        "slow": "{amount} if sales are slow",
+        "line": "{amount} you want to keep",
+        "zero": "{amount}, nothing in the bank",
+        "under": "under what you want to keep",
+        "overdrawn": "overdrawn",
+        "meta": "Balance at the end of each week",
+        "noteSpan": "Slow means sales like your recent weeks and payouts at the slow end; good means sales like the same weeks last year.",
+        "note": "Slow means the low end of what your own sales show, with payouts at the slow end; good means the high end.",
+        "slowCol": "If sales are slow ({currency})",
+        "goodCol": "If sales are good ({currency})"
+      },
+      "whatif": {
+        "title": "Try a what-if",
+        "meta": "Each one changes a single thing and runs the same weeks again.",
+        "change": "Change these",
+        "missing": "Needs a figure",
+        "how": "What these assume",
+        "by": "By {day} you’d have <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "What this is built on",
+        "line": "{label}: {value}, {source}",
+        "history": "Your sales history from {from} to {to}.",
+        "assumed": "What Lex assumes"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -3730,7 +3949,8 @@
       "aboveZero": "Enter a target above zero.",
       "notSaved": "That didn't save.",
       "savedNoBaseline": "Saved. No starting value yet: {note}.",
-      "horizon": "Leave the date empty and the goal's own horizon sets it."
+      "horizon": "Leave the date empty and the goal's own horizon sets it.",
+      "track": "Track this goal"
     },
     "review": {
       "head": "Alert review · {day}",
@@ -3785,6 +4005,33 @@
     "how": {
       "label": "How goals work",
       "copy": "Goals are set on Content, where every planned piece names the goal it serves. Make one measurable (revenue, number of sales or website visits, by a date) and each week it is checked against a straight path from where it started to where you want it. Nothing is judged in the first eight weeks or while I'm still watching."
+    },
+    "plain": {
+      "titlePast": "{count, plural, one {One of your goals is already past its target} other {# of your goals are already past their target}}",
+      "titleWaiting": "{count, plural, one {Your goal isn't judged yet} other {Your # goals aren't judged yet}}",
+      "ledePast": "{count, plural, one {It sits} other {They sit}} above the target you set, over the last {days} days.",
+      "ledeJudge": "Lex starts judging progress on {day}, once its first weeks of watching end.",
+      "ledeUnmeasurable": "{count, plural, one {One goal can't be measured yet.} other {# goals can't be measured yet.}}",
+      "past": "Past the target",
+      "notYet": "Not there yet",
+      "nowSub": "a month, from the last {days} days",
+      "perMonth": "a month",
+      "expected": "Expected by now",
+      "expectedSub": "on a steady climb to the target",
+      "pastIt": "past it",
+      "startEnd": "{value} when you set it on {day}",
+      "targetEnd": "target {value}",
+      "measured": "Now covers the last {days} days ({count} measured), scaled to a month.",
+      "judgeFrom": "Lex starts judging this goal on {day}, after its first {weeks, plural, one {# week} other {# weeks}} of watching.",
+      "cantMeasure": "Lex can't measure this one yet: it follows {metrics} for now. To track it, pick the number it should move."
+    },
+    "line": {
+      "title": "{metric} per day, week by week",
+      "target": "target {value}",
+      "set": "goal set",
+      "summary": "{metric} per day over {count, plural, one {# week} other {# weeks}}: the latest week averaged {last} a day, against a target of {target} a day.",
+      "colWeek": "Week of",
+      "colPerDay": "Average per day"
     }
   },
   "hours": {
@@ -3850,7 +4097,9 @@
     "trials": {
       "title": "Trials",
       "none": "Not a proposal yet",
-      "waiting": "Waiting for you"
+      "waiting": "Waiting for you",
+      "noneRunning": "No trial is running. When Lex suggests one, it waits in Decisions for your yes or no.",
+      "open": "Open Decisions"
     },
     "signedOut": {
       "title": "There's no business here yet.",
@@ -3897,7 +4146,58 @@
       "unparsed": "Couldn't read: {list}.",
       "wrong": "Wrong hours? Change your answer on the <link>Fact sheet</link>."
     },
-    "how": "How this works"
+    "how": "How this works",
+    "plain": {
+      "titleAll": "All {count, number} of your open hours pay for themselves",
+      "titleSome": "{paying, number} of your {count, number} open hours pay for themselves",
+      "ledeOne": "The one that doesn't is {day} at {clock}, about {short} short of the {cost} an open hour costs you.",
+      "ledeSome": "{count, number} don't; the worst is {day} at {clock}, about {short} short of the {cost} an open hour costs you.",
+      "ledeEarly": "Customers seem to arrive before you open on {days}.",
+      "ledeEarlyAlso": "Customers also seem to arrive before you open on {days}.",
+      "gridTitle": "Your open hours, hour by hour",
+      "srcJudged": "What each open hour took on average over the last {weeks, plural, one {# week} other {# weeks}}, after the {cost} an open hour costs you. {from} to {to}.",
+      "src": "What each open hour took on average over the last {weeks, plural, one {# week} other {# weeks}}. {from} to {to}.",
+      "keyPays": "Pays: the darker, the more",
+      "keyEven": "About even (within {even})",
+      "keyLoses": "Loses money",
+      "keyClosed": "Closed",
+      "closed": "Closed {days}.",
+      "notesTitle": "What Lex noticed",
+      "how": "How Lex worked this out",
+      "foldLegend": "Hatched squares are closed hours. Takings, not margin."
+    },
+    "note": {
+      "closing": {
+        "head": "The last hour doesn't pay on {days}",
+        "body": "It takes less than an open hour costs on most measured days.",
+        "bodyCost": "It takes less than the {cost} an open hour costs on most measured days."
+      },
+      "opening": {
+        "head": "Customers arrive before you open",
+        "body": "On {days} your first hour already takes {low} to {high} of what your best hour takes.",
+        "bodyOne": "On {days} your first hour already takes {share} of what your best hour takes."
+      },
+      "attention": {
+        "head": "People look you up before you open",
+        "body": "On {days} a large share of website visits come in the hours just before you open."
+      },
+      "best": {
+        "head": "Your best hour: {days} at {clock}",
+        "body": "{money} over its cost, on average."
+      },
+      "early": {
+        "head": "{days}: too early to judge",
+        "body": "Too few measured days yet."
+      },
+      "closed": {
+        "head": "Sales while you're closed",
+        "body": "{amount} came in while you were closed over these {weeks, plural, one {# week} other {# weeks}}.",
+        "bodyDay": "{amount} came in while you were closed over these {weeks, plural, one {# week} other {# weeks}}, about {perDay} a day on {days}.",
+        "next": "If those are online orders, that's expected. If they're shop sales, your hours may be out of date."
+      },
+      "trialEarlier": "Opening an hour earlier may pay. A four-week trial is the way to know.",
+      "trialLater": "Closing an hour earlier may save money. A four-week trial is the way to know."
+    }
   },
   "patterns": {
     "meta": {
@@ -3924,39 +4224,15 @@
       "cannot": "I can't yet"
     },
     "ahead": {
-      "label": "The next {count, plural, one {# week} other {# weeks}} · beside the same weeks last year",
-      "none": "No busy or quiet stretch ahead",
-      "meta": "Last year's week, {weeks, number} weeks back, so weekdays line up",
-      "week": "Week of {day}",
-      "lastYear": "Week of {day} last year",
-      "notMeasured": "not measured in full last year",
-      "underWay": "{kind, select, busy {A busy stretch is under way} other {A quiet stretch is under way}}",
-      "thisWeek": "{kind, select, busy {A busy stretch starts this week} other {A quiet stretch starts this week}}",
-      "startsIn": "{kind, select, busy {A busy stretch starts in {count, plural, one {# week} other {# weeks}}} other {A quiet stretch starts in {count, plural, one {# week} other {# weeks}}}}"
-    },
-    "flag": {
-      "busy": "busy",
-      "quiet": "quiet"
+      "meta": "Last year's week, {weeks, number} weeks back, so weekdays line up"
     },
     "months": {
-      "title": "Each month scaled to one week",
-      "meta": "Months with {days, number} measured days or more"
-    },
-    "col": {
-      "thisYear": "This year",
-      "lastYear": "Last year",
-      "flag": "Flag",
-      "month": "Month",
-      "againstNormal": "Against normal",
-      "pair": "Pair",
-      "together": "Together",
-      "alsoSecond": "With the first, also the second",
-      "againstChance": "Against chance",
-      "margin": "The pair's margin",
-      "proposal": "Proposal"
+      "title": "Month by month",
+      "meta": "Months with {days, number} measured days or more",
+      "src": "How far each month's weekly {money, select, yes {sales} other {{noun}}} sat from normal."
     },
     "read": {
-      "label": "How I read it",
+      "label": "How Lex worked this out",
       "otherCurrencies": "Your {noun} in {currencies} is left out: money in two currencies is never added together."
     },
     "count": {
@@ -3968,27 +4244,34 @@
       "visits": "visits"
     },
     "pairs": {
-      "label": "{kind, select, orders {Bought together} other {Booked together}} · {source}",
       "tooFew": "Only {amount} so far",
       "tooFewBody": "I look for pairs once there are {amount}: with fewer, chance alone can make any two items look inseparable.",
       "none": "Nothing goes together more than chance",
-      "some": "{count, plural, one {# pair} other {# pairs}} more often together than chance",
-      "meta": "{amount}, {from} to {to} · OBSERVED",
+      "meta": "{amount} on {source}, {from} to {to}.",
       "footRule": "A pair shows when it shared {amount} or more and came up at least {lift} as often as chance would give.",
       "footBelow": "{below, plural, one {# pair was} other {# pairs were}} seen too rarely, and {belowLift, number} no more often than chance.",
       "footBelowUngrouped": "{below, plural, one {# pair was} other {# pairs were}} seen too rarely, and {belowLift, number} no more often than chance; {ungrouped, plural, one {# appointment} other {# appointments}} with no client or service couldn't be grouped into a visit.",
       "single": "{kind, select, orders {Every one of your orders held a single item, so nothing can be paired yet.} other {Every one of your visits held a single item, so nothing can be paired yet.}}",
       "multi": "{multi, number} of your {units} held two items or more, but no pair stood out from chance.",
-      "aria": "Pairs",
-      "share": "{pct, number}% of {units} with {a}",
-      "had": "{amount} had {a}",
-      "byChance": "about {count, number} by chance",
       "drafting": "Drafting…",
-      "propose": "Propose this pair"
+      "propose": "Suggest as a bundle",
+      "title": "{kind, select, orders {Often bought together} other {Often booked together}}",
+      "src": "From {amount} on {source} in the last year. {count, plural, one {One pair turns up together far more often than chance.} other {# pairs turn up together far more often than chance.}}",
+      "srcNone": "From {amount} on {source} in the last year.",
+      "colPair": "Pair",
+      "colTogether": "{kind, select, orders {Orders together} other {Visits together}}",
+      "colChance": "By chance alone",
+      "colPrice": "Price as a pair",
+      "colLeft": "Left after costs",
+      "colAction": "Suggest",
+      "name": "{a} <m>with</m> {b}",
+      "line": "{pct, number}% of the {units} with the {a} also had the {b}.",
+      "of": "of {count, number}",
+      "unknown": "Not known",
+      "foot": "Suggesting a bundle puts it in Decisions for your yes or no. Nothing changes in your shop until you say so."
     },
     "margin": {
-      "unknown": "Margin unknown: {why}.",
-      "known": "{price} for the pair, {after} after costs ({pct}%)."
+      "unknown": "Margin unknown: {why}."
     },
     "proposal": {
       "pending": "Waiting for you",
@@ -4012,21 +4295,59 @@
       "body": "Something went wrong on our side. Refresh to try again."
     },
     "loading": "Reading your history…",
-    "aside": {
-      "none": "Nothing measured yet",
-      "span": "{source} · {from} to {to} · MEASURED"
-    },
     "bundles": {
-      "section": "What goes together",
       "emptyTitle": "No orders or visits to read yet",
       "emptyBody": "Connect Shopify or WooCommerce and I keep which products each order held, or import your bookings and I group each client's visit.",
       "withoutLines": "{names} records payments, not products, so it can't say what went together."
     },
     "connections": "Connections",
-    "held": "A proposal is a draft for you: both items at full price, no discount. I don't change your shop or your checkout. You set the pair up.",
+    "held": "A suggestion is a draft for you: both items at full price, no discount. Lex never changes your shop or your checkout; you set the pair up.",
     "waiting": "Waiting for you",
-    "how": "How this works",
-    "why": "Why?"
+    "title": {
+      "underWay": "{kind, select, busy {Your busy season has started} other {Your quiet weeks have started}}",
+      "thisWeek": "{kind, select, busy {Your busy season starts this week} other {Your quiet weeks start this week}}",
+      "startsIn": "{kind, select, busy {Your busy season starts in {count, plural, one {# week} other {# weeks}}} other {Your quiet weeks start in {count, plural, one {# week} other {# weeks}}}}",
+      "even": "No busy or quiet weeks in the next {count, plural, one {# week} other {# weeks}}"
+    },
+    "lede": {
+      "first": "Last year the same {count, plural, one {week} other {# weeks}} {money, select, yes {brought in} other {came to}} {total}, {pct} {kind, select, busy {above} other {below}} normal.",
+      "then": "{kind, select, busy {Then it got busy again from {day}.} other {Then it went quiet from {day}.}}"
+    },
+    "year": {
+      "titleSales": "Your sales, week by week",
+      "title": "Your {noun}, week by week",
+      "src": "The last {count, plural, one {# week} other {# weeks}} from {source}, against your normal week of {normal}."
+    },
+    "chart": {
+      "lastYear": "{kind, select, busy {Last year's busy weeks} other {Last year's quiet weeks}}",
+      "lastYearSub": "{total} in {count, plural, one {# week} other {# weeks}}, {pct} {kind, select, busy {above} other {below}} normal",
+      "now": "{kind, select, busy {This year: busy since {day}} other {This year: quiet since {day}}}",
+      "next": "{count, plural, one {Your next week, as it went} other {Your next # weeks, as they went}} last year",
+      "nextShort": "{count, plural, one {Your next week} other {Your next # weeks}}, last year",
+      "normal": "normal week",
+      "summary": "{count, plural, one {# week} other {# weeks}} of {noun} against your normal week of {normal}",
+      "colKind": "Busy or quiet",
+      "kind": {
+        "busy": "Busy",
+        "quiet": "Quiet",
+        "normal": "Normal"
+      }
+    },
+    "coming": {
+      "label": "Coming up",
+      "now": "Now until {day}",
+      "span": "{from} to {to}",
+      "body": "{kind, select, busy {Busy weeks.} other {Quiet weeks.}} Last year {count, plural, one {this week} other {these # weeks}} {money, select, yes {brought in} other {came to}} {total}, {pct} {kind, select, busy {above} other {below}} normal.",
+      "none": "Last year {count, plural, one {the next week ran} other {the next # weeks ran}} close to normal."
+    },
+    "weeks": {
+      "label": "The same weeks last year",
+      "colWeek": "Week of",
+      "colSales": "Sales",
+      "colAgainst": "Against normal",
+      "notMeasured": "Not measured in full",
+      "weekOf": "Week of {day}"
+    }
   },
   "pipeline": {
     "meta": {
@@ -4701,7 +5022,13 @@
       "nothingSlow": "Nothing slow",
       "connect": "Connect your shop on Connections and I read its stock with every sync, or import a stock file below.",
       "allSelling": "Every item I read sold within {stuckDays} days and has under {slowDays} days of cover.",
-      "connections": "Connections"
+      "connections": "Connections",
+      "plainTitle": "Not selling: {amount} tied up",
+      "plainSrc": "What you paid for stock that isn't moving.",
+      "lineSlow": "{onHand, number} on hand, {sold, number} sold in the last three months: about {months, plural, one {# month’s} other {# months’}} worth.",
+      "lineStuck": "{onHand, number} on hand, not one sold in {days, plural, one {the last day} other {the last # days}}.",
+      "plainButton": "Put these in Decisions",
+      "plainAfter": "Ways to clear the top {count, plural, one {item} other {# items}} go to Decisions for your yes or no. Nothing runs until you approve."
     },
     "judge": {
       "label": "How I judge stock",
@@ -4797,6 +5124,88 @@
         "held": "Held, not sent.",
         "byHand": "Marked as sent by hand. It won't be emailed."
       }
+    },
+    "plain": {
+      "titleToday": "Your {name} runs out about today",
+      "titleIn": "Your {name} runs out in about {count, plural, one {# day} other {# days}}",
+      "titleRange": "Your {name} runs out in {low} to {high} days",
+      "ledeOrder": "{supplier} takes {days, plural, one {# day} other {# days}} to deliver, so order now.",
+      "ledeOrderAny": "Delivery takes about {days, plural, one {# day} other {# days}}, so order now.",
+      "ledeSoldOut": "{count, plural, one {{names} is already sold out.} other {{names} are already sold out.}}",
+      "ledeTied": "{amount} is sitting in {count, plural, one {an item that barely sells} other {# items that barely sell}}.",
+      "how": "How Lex worked this out",
+      "importFold": "No shop connected? Import a stock count",
+      "read": "Stock read from {sources}."
+    },
+    "order": {
+      "title": "Order now",
+      "src": "Read from {source} on {day} and counted forward at the pace each item sells.",
+      "pace": "{onHand, plural, one {# was left} other {# were left}} on {day}, and it sells about {perDay} a day: {sold, number} in the last {window, plural, one {# day} other {# days}}.",
+      "runsToday": "At that pace it runs out today.",
+      "runsIn": "At that pace it runs out in about {count, plural, one {# day} other {# days}}.",
+      "runsRange": "At that pace it runs out in {low} to {high} days.",
+      "late": "{supplier} takes {days, plural, one {# day} other {# days}}, so it will be out of stock for a while even if you order today.",
+      "inTime": "{supplier} takes {days, plural, one {# day} other {# days}}, so an order placed now arrives before it runs out.",
+      "lateAny": "Delivery takes about {days, plural, one {# day} other {# days}}, so it will be out of stock for a while even if you order today.",
+      "inTimeAny": "Delivery takes about {days, plural, one {# day} other {# days}}, so an order placed now arrives before it runs out.",
+      "boosted": "The busy weeks ahead are counted in the order.",
+      "soldOut": "{name} is sold out. It sold {sold, number} in the last {window, plural, one {# day} other {# days}}.",
+      "suggested": "Suggested order from {supplier}",
+      "whyBoost": "About {perDay} a day for the {days, plural, one {# day} other {# days}} delivery takes, a little more for the busy weeks: {demand}.",
+      "whyPlain": "About {perDay} a day for the {days, plural, one {# day} other {# days}} delivery takes: {demand}.",
+      "whySpare": "Plus {safety} spare in case it sells faster: {total}.",
+      "whyMoq": "The minimum order from {supplier} is {moq}.",
+      "whyMoqAny": "The minimum order is {moq}.",
+      "each": "{price} each",
+      "total": "{amount} at cost",
+      "email": "Email address for {supplier}, so an approved order can be sent",
+      "noteFold": "Add a note to the supplier",
+      "button": "Put this order in Decisions",
+      "after": "Nothing is ordered until you approve it.",
+      "sendReal": "Once approved, it is emailed to {supplier}.",
+      "sendHeld": "Approved orders wait here until email sending is switched on.",
+      "noSupplier": "There's no supplier on file for {items}, so there's no order to make. Add one on your",
+      "remind": "Put a reorder reminder in Decisions",
+      "remindAfter": "A reminder records that you mean to reorder. It orders nothing.",
+      "made": "Orders you've made"
+    },
+    "lasts": {
+      "title": "How long each item lasts",
+      "src": "Days until each item runs out at its current pace, against how long its supplier takes to deliver.",
+      "colStock": "In stock",
+      "colSold": "Sold, last {days, plural, one {# day} other {# days}}",
+      "colLasts": "Lasts",
+      "colDays": "Days",
+      "colStatus": "What it needs",
+      "today": "Runs out today",
+      "about": "About {count, plural, one {# day} other {# days}}",
+      "days": "{low} to {high} days",
+      "soldOut": "Sold out",
+      "noSales": "No sales",
+      "unknown": "Not known yet",
+      "keyOne": "The tick is the delivery time, {days, plural, one {# day} other {# days}}.",
+      "key": "The tick is each supplier's delivery time.",
+      "keyPale": "The paler end is the slower pace."
+    },
+    "status": {
+      "order": "Order now",
+      "soon": "Order soon",
+      "soldOut": "Sold out",
+      "enough": "Enough for now",
+      "tooMuch": "Far too much",
+      "noSales": "Not selling",
+      "early": "Too early to tell"
+    },
+    "ways": {
+      "title": "Ways to free the cash in the {name}, best first",
+      "colWay": "Way",
+      "colBack": "Likely back",
+      "colGiven": "Given up",
+      "colKeep": "What you keep",
+      "nothing": "nothing",
+      "loses": "loses {amount}",
+      "others": "The same ways would free at most {amount} from the {name}.",
+      "yourself": "You change prices and set up pairs yourself; Lex never does."
     }
   },
   "chat": {
@@ -4868,76 +5277,110 @@
       "rowsDone": "That's all",
       "fieldSkip": "Leave this out",
       "stop": "Stop here"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# proposal from {screen} is now in your queue.} other {# proposals from {screen} are now in your queue.}}",
+      "wait": "Each one waits for your yes, unless you've let me do that kind on my own within its limits.",
+      "approvedOnWord": "{count, plural, one {Done on your word: I approved # proposal from {screen}:} other {Done on your word: I approved # proposals from {screen}:}}",
+      "carriedEngine": "Once approved, ScaleX carries it out itself.",
+      "carriedOwner": "Approving one records your decision; carrying it out stays with you.",
+      "carriedMixed": "Once approved, ScaleX carries some of these out and the rest stay with you; each one says which.",
+      "emailStep": "The email itself still waits for your yes on {screen}, where you read exactly what it says.",
+      "realWritesOff": "Changes to outside accounts stay switched off until the two-week unattended test finishes, so an approved one waits until then.",
+      "stopHint": "If that's not what you meant, press the emergency stop on Waiting for you and nothing runs.",
+      "held": "{count, plural, one {# more was held back by one of your standing rules and won't run.} other {# more were held back by your standing rules and won't run.}}",
+      "nothing": "{screen} has nothing new to propose right now; its screen shows why.",
+      "screen": "That one is set up on {screen}, where you choose exactly what changes. Then it waits in your queue for your yes.",
+      "queuedOnly": "It's written up and waiting in your queue: nothing runs on phrasing alone, so the approval stays. Approving it records your decision, but nothing in ScaleX carries this one out by itself yet, so the doing stays with you.",
+      "recordedOnWord": "Approved on your word. Nothing in ScaleX carries this one out by itself yet, so the approval records your decision and the doing stays with you:",
+      "never": {
+        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank.",
+        "supplier_order": "Changing or cancelling an order you've sent to a supplier isn't built yet, and paying one needs a link to a payment provider that ScaleX doesn't have. For now that stays between you and the supplier; I can draft a new order on {screen}."
+      }
     }
   },
   "mode": {
     "meta": {
-      "title": "How I work · ScaleX"
+      "title": "How Lex works · ScaleX"
     },
-    "kicker": "Your business · How I work",
-    "yourBusiness": "your business",
+    "kicker": "Your business · How Lex works",
     "loading": {
-      "title": "How I work.",
+      "title": "How Lex works",
       "copy": "Reading the decision…"
     },
     "signedOut": {
       "title": "Sign in first.",
-      "label": "How I work",
+      "label": "How Lex works",
       "signIn": "Sign in"
     },
     "none": {
       "title": "Not decided yet.",
-      "label": "How I work",
+      "label": "How Lex works",
       "sheetTitle": "Ready to decide.",
       "copy": "One fixed rule reads your answers and picks: act now, or watch first. You see exactly what triggered it.",
       "decide": "Decide now"
     },
     "deferred": {
       "label": "Not yet",
-      "sheetTitle": "I won't guess.",
+      "sheetTitle": "Lex won't guess.",
       "answer": "Answer the core questions"
     },
-    "current": "Current",
-    "a": {
-      "label": "Mode A",
-      "title": "Watch first",
-      "copyWatching": "I spend {days, plural, one {# day} other {# days}} learning how {noun} actually behaves before proposing anything. Changing things quickly could cost you sales. Nothing changes without you.",
-      "day": "Day {day} of {of} · ends {date}",
-      "firstRead": "The first read still arrives while I watch.",
-      "openWatching": "Open Watching",
-      "extending": "Extending…",
-      "extend": "Extend to {days, plural, one {# day} other {# days}}",
-      "copyIdle": "I watch for four to eight weeks before proposing anything, so a change can’t cost sales I haven’t measured.",
-      "chosenWith": "Chosen with {sales}+ sales a month, staff, paid ads, a support process or {months}+ months trading"
-    },
-    "b": {
-      "label": "Mode B",
-      "title": "Act right away",
-      "started": "Started {date}",
-      "seeFirstRead": "See the first read",
-      "copyIdle": "Proposals start from the first read. Chosen only when there is nothing running that a change could break.",
-      "onlyUnder": "Only under {sales} sales a month, no staff, no paid ads, no support process, under {months} months"
-    },
     "why": {
-      "labelWatching": "Why I suggested watching",
-      "labelInstant": "Why it's safe to start now",
-      "titleWatching": "Real customers are buying",
-      "titleInstant": "Nothing running that a change could break",
-      "none": "No reasons were stored with this decision."
+      "none": "No reasons were stored with this decision.",
+      "watching": "Why Lex watches first here",
+      "instant": "Why Lex can start right away"
     },
-    "never": {
-      "label": "In either mode",
-      "title": "What never changes",
-      "one": "Nothing runs without your approval. Unanswered proposals expire. They never run by default.",
-      "two": "“Stop everything” on <link>Waiting for you</link> halts every execution at once, no sign-in needed.",
-      "three": "Limits you set hold: a proposal that would break one is withheld, never put to you as if it were fine."
+    "title": {
+      "watching": "{count, plural, one {Lex watches for # week before suggesting anything} other {Lex watches for # weeks before suggesting anything}}",
+      "instant": "Lex suggests changes from the first read"
     },
-    "headline": {
-      "watching": "Watching first, for {days, plural, one {# day} other {# days}}.",
-      "instant": "Acting right away."
+    "lede": {
+      "watching": "Your business is already running, so a hasty change could cost sales. Lex first learns what a normal week looks like.",
+      "instant": "Nothing is running yet that a change could break, so Lex suggests changes from the first read. Each one still waits for your yes."
     },
-    "chosen": "Chosen {date}",
-    "chosenOverride": "{chosen} · {kind, select, extend {extended} other {shortened}} to {weeks, plural, one {# week} other {# weeks}} {date}"
+    "override": "{kind, select, shorten {Lex suggested {from, plural, one {# week} other {# weeks}}; you chose {to, plural, one {# week} other {# weeks}}.} other {Lex suggested {from, plural, one {# week} other {# weeks}}; you asked for {to, plural, one {# week} other {# weeks}}.}}",
+    "stand": {
+      "label": "Where things stand",
+      "day": "Day {day} of {of}",
+      "watching": "Watching",
+      "done": "The watch is over",
+      "span": "Started {start} · ends {end} · after that, Lex starts suggesting changes",
+      "spanDone": "Started {start} · ended {end} · Lex now suggests changes, each waiting for your yes",
+      "note": "{kind, select, shorten {Your note when you shortened it, {date}} other {Your note when you extended it, {date}}}",
+      "seeWatching": "See what Lex is watching",
+      "extend": "{count, plural, one {Watch for # week instead} other {Watch for # weeks instead}}",
+      "extending": "Extending…",
+      "started": "Started {date}",
+      "seeReport": "See the report"
+    },
+    "quoted": "“{text}”",
+    "reason": {
+      "revenue": "Money is coming in from sales",
+      "ads": "Paid ads are running",
+      "support": "You answer customers through a support process",
+      "estimates": "Most of the figures are estimates",
+      "fewOrders": "Hardly any orders yet",
+      "noRevenue": "No sales yet",
+      "noStaff": "Nobody else works in the business",
+      "noAds": "No paid ads running",
+      "new": "Trading for under three months",
+      "notTrading": "Not trading yet",
+      "orders": "{count, plural, one {About # order a month} other {About # orders a month}}",
+      "staff": "{count, plural, one {# person works with you} other {# people work with you}}",
+      "tradingMonths": "{count, plural, one {Trading for # month} other {Trading for # months}}",
+      "tradingYears": "{count, plural, one {Trading for # year} other {Trading for # years}}",
+      "tradingOver": "{count, plural, one {Trading for over a year} other {Trading for over # years}}"
+    },
+    "other": {
+      "instant": "Lex starts suggesting from day one only for a very new or very small business: under {sales} sales a month, no staff, no paid ads, no support process and under {months} months of trading. There, a change can't break anything that's already working.",
+      "watching": "A business with real customers, staff, paid ads or a support process gets four to eight weeks of watching first, so a change can't cost sales Lex hasn't measured."
+    },
+    "always": {
+      "title": "Always true, watching or not",
+      "yes": "Nothing runs without your yes, unless you have let Lex act on its own, within limits, on <link>What Lex may do</link>. A suggestion you don't answer expires; it never runs by default.",
+      "stop": "<b>Stop everything</b>, at the top right of every screen, halts all of it at once.",
+      "limits": "Limits you set always hold. A suggestion that would break one is held back, never shown to you as if it were fine."
+    }
   },
   "content": {
     "meta": {
@@ -5664,7 +6107,7 @@
     "auditTab": {
       "label": "Audit · checked {day}",
       "title": "What customers look for, and whether your site shows it",
-      "foot": "Read-only. Fixing one goes through the approval queue: <link>see Blindspots</link>.",
+      "foot": "Read-only. Fixing one goes through the approval queue: <link>see Missing from your site</link>.",
       "what": "What they check",
       "onSite": "On your site",
       "foundOn": "Found on",
@@ -7399,7 +7842,7 @@
         "title": "A price change ({change})",
         "titleMissing": "A price change",
         "effect": "{change} on {name}",
-        "change": "Profit {low} to {high} a week from this week, from what-if pricing.",
+        "change": "Profit {low} to {high} a week from this week, depending on how buyers answer the new price.",
         "assumption": "It takes effect this week, and customers answer it as what-if pricing's band says ({source}).",
         "whyCurrency": "What-if pricing works in {pricing} and your cash is in {cash}; I don't convert.",
         "whyNothing": "What-if pricing needs one of your offers with a price, a cost to deliver and the number you sell a month.",
@@ -9834,43 +10277,65 @@
     "title": "Monthly statement",
     "none": "Sign in to see your monthly statement.",
     "nothing": "nothing yet",
-    "did": "{count, plural, one {# action carried out} other {# actions carried out}}, {undone, plural, =0 {none undone} one {# undone} other {# undone}}",
-    "worth": "Verified, gains and losses together: {amount}",
-    "losses": "Losses inside that: {amount}",
-    "fee": "What ScaleX cost this month: {amount}",
-    "feeNone": "ScaleX charged nothing this month.",
-    "net": "Verified, after ScaleX's fee: {amount}",
-    "unproven": "{count, plural, =0 {Nothing closed without proof} one {# change closed without proof yet} other {# changes closed without proof yet}}",
-    "queued": "{count, plural, =0 {Nothing waiting for you} one {# thing waiting for you} other {# things waiting for you}}",
-    "decision": "The one decision waiting on you:",
     "open": "open it",
-    "noDecision": "Nothing is waiting on you.",
     "leaks": {
-      "title": "Leaks found",
-      "none": "No leak has been found yet.",
-      "range": "{low} to {high} a month",
-      "grade": "grade {grade}",
-      "rule": "A leak is marked fixed only when a measured gain proves it. Money shows at grade A or B; below that, connect a sales source to measure it.",
-      "status": {
-        "open": "open",
-        "in_progress": "being fixed",
-        "fixed_and_verified": "fixed and verified",
-        "accepted": "accepted as it is"
-      }
+      "range": "{low} to {high} a month"
     },
     "meta": {
       "title": "Monthly statement"
     },
     "viz": {
-      "verified": "Verified, gains and losses together",
-      "losses": "Losses inside that",
-      "fee": "ScaleX's fee",
-      "net": "After ScaleX's fee"
+      "verified": "Proven worth",
+      "losses": "Losses in that",
+      "fee": "ScaleX's charge",
+      "net": "After ScaleX's charge"
+    },
+    "plainTitle": "{month}: what ScaleX did for you",
+    "lede": "What Lex changed, what those changes have proven to be worth, what ScaleX cost, and the problems it has found. Money counts here only once a change's result is measured.",
+    "month": {
+      "title": "This month",
+      "did": "Changes Lex made",
+      "worth": "What those changes proved to be worth",
+      "losses": "Losses counted in that",
+      "waiting": "Changes still waiting for their result",
+      "fee": "What ScaleX charged",
+      "feeNone": "Nothing",
+      "net": "Worth after ScaleX's charge",
+      "note": "Money counts here only once a change's result is measured.",
+      "noteWatching": "Lex is still in its first weeks of watching, so no change has been made yet. That's why everything here is still at nothing.",
+      "waitingValue": "{count, plural, =0 {None} one {#} other {#}}",
+      "didValue": "{count, plural, =0 {None yet} one {#} other {#}}{undone, plural, =0 {} one { (# undone)} other { (# undone)}}"
+    },
+    "wait": {
+      "title": "Waiting for you",
+      "first": "The first:",
+      "open": "Open Decisions",
+      "count": "{count, plural, =0 {Nothing is waiting for your yes or no.} one {# decision is waiting for your yes or no.} other {# decisions are waiting for your yes or no.}}"
+    },
+    "found": {
+      "title": "What Lex found that costs you money",
+      "sub": "From your report. A problem is marked fixed only when a measured gain proves it.",
+      "none": "Lex hasn't found any yet.",
+      "noFigure": "No figure yet",
+      "either": "could go either way: fixing it may cost more than it saves",
+      "howSure": "How sure: well measured, mostly measured, partly estimated or mostly estimated. A figure is shown only for the first two; connect a sales source to measure the rest.",
+      "status": {
+        "open": "Not fixed yet",
+        "in_progress": "Being fixed",
+        "fixed_and_verified": "Fixed, and the gain is measured",
+        "accepted": "You chose to leave it"
+      },
+      "grade": {
+        "A": "Well measured",
+        "B": "Mostly measured",
+        "C": "Partly estimated",
+        "D": "Mostly estimated"
+      }
     }
   },
   "peers": {
-    "label": "Live comparison",
-    "title": "How you compare with businesses like yours",
+    "label": "Other ScaleX businesses",
+    "title": "Against other ScaleX businesses like yours",
     "metric": {
       "average_order_value": "Average order value",
       "revenue_per_employee": "Revenue per employee",
@@ -9908,16 +10373,16 @@
       "wide_area": "neighbouring countries included",
       "any_size": "businesses of every size"
     },
-    "notEnough": "Not enough comparable businesses yet. We'll show this as soon as there are.",
-    "official": "The EU official figures below are Eurostat's, labelled with their year. Our live comparison isn't available for this yet, and the two are never mixed into one figure.",
+    "notEnough": "not enough of them yet. It appears once at least seven take part.",
+    "official": "The official figures above are Eurostat's, labelled with their year. This comparison isn't available yet, and the two are never mixed into one figure.",
     "notMeasured": "Not measured yet: {list}.",
     "unplaced": "Tell me what kind of business this is and which country it is in, and I'll compare it.",
     "source": "From businesses using ScaleX, measured by their own sales systems, never from what an owner typed in. Month: {month}.",
     "contribute": {
       "on": "Your measured figures join these comparisons anonymously. A figure shows only when at least seven businesses are in it and none is more than a quarter of it.",
       "off": "You don't contribute your figures. You still see every comparison.",
-      "stop": "Stop contributing",
-      "start": "Contribute again",
+      "stop": "Stop sharing my figures",
+      "start": "Share my figures again",
       "failed": "That didn't save. Try again in a moment."
     }
   },
@@ -11259,5 +11724,66 @@
         "s3": "See which are due to close"
       }
     }
+  },
+  "journey": {
+    "meta": {
+      "title": "Getting started"
+    },
+    "title": "Let's set up your business",
+    "lede": "Five steps. The first three end with your first diagnosis; the other two can follow whenever you're ready.",
+    "progress": "{done} of {total} done",
+    "stepNo": "Step {n}",
+    "continue": "Continue",
+    "setUp": "From now on, signing in opens {home}.",
+    "status": {
+      "done": "Done",
+      "next": "Next",
+      "later": "When you're ready",
+      "afterInterview": "After the questions",
+      "afterDiagnosis": "After your diagnosis"
+    },
+    "step": {
+      "language": {
+        "title": "Language and currency",
+        "line": "The language you read ScaleX in, and the currency your figures are shown in."
+      },
+      "interview": {
+        "title": "Tell us about your business",
+        "line": "About eight minutes of questions. Pause whenever you like; every answer is kept.",
+        "started": "You've begun: carry on where you stopped.",
+        "withLex": "Talk it through with Lex",
+        "withForm": "Fill in the form",
+        "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point."
+      },
+      "diagnosis": {
+        "title": "Your first diagnosis",
+        "line": "Where money leaks, what each leak is likely worth, and what to do first.",
+        "open": "Open my diagnosis"
+      },
+      "connect": {
+        "title": "Connect your data",
+        "line": "Optional and read-only: your shop, payments or analytics, so figures are measured rather than estimated.",
+        "open": "Choose what to connect"
+      },
+      "mode": {
+        "title": "Choose how Lex works",
+        "line": "What Lex may do on its own, and what it must ask you about first.",
+        "open": "Choose"
+      }
+    },
+    "waits": "Opens after your first diagnosis",
+    "finish": {
+      "title": "Finish setting up",
+      "open": "See what's left"
+    },
+    "public": {
+      "startFree": "Start free",
+      "startPlan": "Start",
+      "saveCheck": "Save this and get your full diagnosis",
+      "saveCheckNote": "Free account. Your business type, country and team size come with you."
+    },
+    "titleDone": "Your business is set up",
+    "ledeDone": "Your first diagnosis is ready. What's still open below is optional: do it whenever suits you.",
+    "ledeAll": "Every step is done, and your diagnosis is ready."
   }
 }
