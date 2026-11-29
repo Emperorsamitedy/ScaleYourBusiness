@@ -6,6 +6,7 @@
 // closed. Nothing is worked out differently: these read the grid and the
 // analysis as they are. Tested in hours-view.test.ts.
 
+import { perUnit } from "../../lib/core/money";
 import type { Weekday } from "../../lib/hours/schedule";
 import type { WeekdayAnalysis } from "../../lib/hours/trading";
 import type { GridRow, WeekGrid } from "../../lib/hours/grid";
@@ -67,7 +68,8 @@ export function firstHourShares(weekdays: readonly WeekdayAnalysis[]): {
     const w = weekdays.find((x) => x.weekday === d && x.verdict === "ok" && x.opening_signal);
     if (!w || w.first_hour === null || !w.peak || w.peak.mean_minor <= 0) return [];
     const first = w.curve.find((c) => c.hour === w.first_hour)?.mean_minor ?? 0;
-    return [{ day: d, share: Math.min(1, first / w.peak.mean_minor) }];
+    const share = first / w.peak.mean_minor; // not money: a share of the best hour, shown as a percentage
+    return [{ day: d, share: Math.min(1, share) }];
   });
   if (shares.length === 0) return null;
   const values = shares.map((s) => s.share);
@@ -88,7 +90,7 @@ export function takenWhileClosed(weekdays: readonly WeekdayAnalysis[]): {
     .filter((w) => w.verdict === "closed" && w.days_measured > 0 && w.outside_hours_minor > 0)
     .map((w) => ({
       weekday: w.weekday,
-      minor: Math.round(w.outside_hours_minor / w.days_measured),
+      minor: perUnit(w.outside_hours_minor, w.days_measured),
     }))
     .sort((a, b) => b.minor - a.minor);
   return { total_minor: total, perDay: closed[0] ?? null };
