@@ -17,7 +17,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { HOLIDAY_CALENDARS } from "./holidays";
+import { HOLIDAY_CALENDARS, calendarKeys } from "./holidays";
 
 const ROOT = process.cwd();
 const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
@@ -150,8 +150,13 @@ describe("every calendar says where it comes from", () => {
     });
 
     it(`${country}: every day on the list is a real day of the year, named once`, () => {
-      const keys = [...calendar.fixed.map((f) => f[2]), ...calendar.movable.map((m) => m[1])];
+      const keys = calendarKeys(calendar);
       expect(new Set(keys).size).toBe(keys.length);
+      for (const rule of calendar.weekday ?? []) {
+        expect(rule.month >= 1 && rule.month <= 12).toBe(true);
+        expect(rule.weekday >= 0 && rule.weekday <= 6).toBe(true);
+        expect(rule.nth === -1 || (rule.nth >= 1 && rule.nth <= 4)).toBe(true);
+      }
       for (const [month, day] of calendar.fixed) {
         const made = new Date(Date.UTC(2028, month - 1, day));
         expect(made.getUTCMonth()).toBe(month - 1);

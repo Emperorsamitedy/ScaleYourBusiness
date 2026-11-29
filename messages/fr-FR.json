@@ -1433,7 +1433,24 @@
       "all_saints": "Toussaint",
       "december_24": "Veille de Noël",
       "december_25": "Noël",
-      "december_26": "Lendemain de Noël"
+      "december_26": "Lendemain de Noël",
+      "epiphany": "Épiphanie",
+      "ascension": "Ascension",
+      "corpus_christi": "Fête-Dieu",
+      "assumption": "Assomption",
+      "at_state_holiday": "Fête de l'État",
+      "at_national_day": "Fête nationale",
+      "immaculate_conception": "Immaculée Conception",
+      "st_stephens_day": "Saint-Étienne",
+      "st_brigids_day": "Sainte-Brigitte",
+      "st_patricks_day": "Saint-Patrick",
+      "ie_may_holiday": "jour férié de mai",
+      "ie_june_holiday": "jour férié de juin",
+      "ie_august_holiday": "jour férié d'août",
+      "ie_october_holiday": "jour férié d'octobre",
+      "victory_1945": "Fête de la Victoire",
+      "fr_national_day": "Fête nationale",
+      "armistice_1918": "Armistice"
     },
     "cash": {
       "week": "{count, plural, one {Jour férié : {days}} many {Jours fériés : {days}} other {Jours fériés : {days}}}",
@@ -1448,7 +1465,19 @@
     "uncovered": "ScaleX n’a pas encore de calendrier des jours fériés pour {country} : aucun n’est donc affiché.",
     "source": "Jours fériés : {law}, dans sa version en vigueur le {day}.",
     "law": {
-      "HU": "Code du travail hongrois ({law})"
+      "HU": "Code du travail hongrois ({law})",
+      "IE": "loi irlandaise sur l'organisation du temps de travail ({law})",
+      "AT": "loi autrichienne sur le repos des salariés ({law})",
+      "FR": "Code du travail ({law})"
+    },
+    "regional": {
+      "FR": "Les jours fériés propres à l'Alsace-Moselle ou à l'outre-mer ne sont pas inclus."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Jour férié cette semaine : {days}.} many {Jours fériés cette semaine : {days}.} other {Jours fériés cette semaine : {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Un jour férié : {day}."
     }
   },
   "proposals": {

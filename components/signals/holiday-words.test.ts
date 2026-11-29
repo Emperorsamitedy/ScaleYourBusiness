@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { trFor } from "../../lib/i18n/server-tr";
 import { LOCALES } from "../../lib/i18n/locales";
-import { HOLIDAY_CALENDARS } from "../../lib/signals/holidays";
+import { HOLIDAY_CALENDARS, calendarKeys } from "../../lib/signals/holidays";
 import type { HolidayDay } from "../../lib/signals/view";
 import { outsideView } from "../../lib/signals/view";
 import {
@@ -19,7 +19,9 @@ import {
   holidayWords,
   leadHolidayLine,
   leadHolidayShort,
+  quietHolidayReasons,
   regionName,
+  weekAheadHolidayLine,
   weekHolidayLine,
 } from "./holiday-words";
 
@@ -154,13 +156,94 @@ describe("the words keep up with the calendars", () => {
   it("names every holiday a calendar holds, in every language", () => {
     const keys = new Set<string>();
     for (const calendar of Object.values(HOLIDAY_CALENDARS)) {
-      for (const [, , key] of calendar.fixed) keys.add(key);
-      for (const [, key] of calendar.movable) keys.add(key);
+      for (const key of calendarKeys(calendar)) keys.add(key);
     }
     expect(keys.size).toBeGreaterThan(0);
     for (const locale of LOCALES) {
       const { holiday } = catalogue(locale).signals;
       for (const key of keys) expect(holiday[key], `${locale} signals.holiday.${key}`).toBeTruthy();
     }
+  });
+
+  it("says what is left out for every calendar that leaves regional days out, in every language", () => {
+    for (const locale of LOCALES) {
+      const { regional } = catalogue(locale).signals as unknown as {
+        regional: Record<string, string>;
+      };
+      for (const [code, calendar] of Object.entries(HOLIDAY_CALENDARS)) {
+        if (calendar.regional_left_out) {
+          expect(regional?.[code], `${locale} signals.regional.${code}`).toBeTruthy();
+        }
+      }
+    }
+  });
+});
+
+describe("the other countries' lines", () => {
+  it("cites Ireland's Act and S.I., and Austria's section, in the reader's words", () => {
+    expect(holidaySource(outsideView("IE", "2026-11-30", 91))).toBe(
+      "Public holidays: Ireland's Organisation of Working Time Act (Organisation of Working Time Act 1997, Second Schedule; S.I. No. 50 of 2022), as in force on 11 Nov 2026.",
+    );
+    expect(holidaySource(outsideView("AT", "2026-11-30", 91))).toBe(
+      "Public holidays: Austria's Rest Periods Act (Arbeitsruhegesetz, § 7 (2)), as in force on 22 Mar 2019.",
+    );
+  });
+
+  it("says plainly that France's regional days are not included", () => {
+    expect(holidaySource(outsideView("FR", "2026-11-30", 91))).toBe(
+      "Public holidays: France's Labour Code (Code du travail, art. L3133-1), as in force on 1 Jan 2026. Days kept only in Alsace-Moselle or overseas are not included.",
+    );
+    const fr = trFor("fr-FR", "signals");
+    expect(holidaySource(outsideView("FR", "2026-11-30", 91), fr, "fr-FR")).toContain(
+      "Alsace-Moselle",
+    );
+  });
+
+  it("names Ireland's own days in English: St Stephen's Day, not Hungary's second day of Christmas", () => {
+    const view = outsideView("IE", "2026-12-21", 7);
+    expect(cashHolidaySummary(view, "Ireland")).toBe(
+      "2 public holidays in these weeks: Fri 25 Dec (Christmas Day) and Sat 26 Dec (St Stephen's Day).",
+    );
+  });
+});
+
+describe("the weekly summary's line and Watching's reason (S-6)", () => {
+  it("names the week's holidays, and says nothing when there are none or no calendar", () => {
+    expect(weekAheadHolidayLine(outsideView("IE", "2026-12-21", 7))).toBe(
+      "Public holidays this week: Fri 25 Dec (Christmas Day) and Sat 26 Dec (St Stephen's Day).",
+    );
+    expect(weekAheadHolidayLine(outsideView("IE", "2027-02-01", 7))).toBe(
+      "Public holiday this week: Mon 1 Feb (St Brigid's Day).",
+    );
+    expect(weekAheadHolidayLine(outsideView("IE", "2027-01-11", 7))).toBeNull();
+    expect(weekAheadHolidayLine(outsideView("DE", "2026-12-21", 7))).toBeNull();
+    expect(weekAheadHolidayLine(null)).toBeNull();
+    const hu = trFor("hu-HU", "signals");
+    expect(weekAheadHolidayLine(outsideView("HU", "2026-12-21", 7), hu, "hu-HU")).toMatch(
+      /^Munkaszüneti napok ezen a héten: /,
+    );
+  });
+
+  it("gives a reason only beside a quiet day that was a holiday, and changes no figure", () => {
+    const view = outsideView("IE", "2026-12-21", 7);
+    const days = [
+      { date: "2026-12-21", value: 900 },
+      { date: "2026-12-22", value: 950 },
+      { date: "2026-12-23", value: 1000 },
+      { date: "2026-12-24", value: 980 },
+      // Christmas Day: quiet, and a holiday.
+      { date: "2026-12-25", value: 10 },
+      // St Stephen's Day, but not quiet: no reason.
+      { date: "2026-12-26", value: 1200 },
+      // Quiet, but no holiday: no reason.
+      { date: "2026-12-27", value: 20 },
+    ];
+    const reasons = quietHolidayReasons(view, days);
+    expect([...reasons.entries()]).toEqual([
+      ["2026-12-25", "A public holiday: Fri 25 Dec (Christmas Day)."],
+    ]);
+    expect(days.find((d) => d.date === "2026-12-25")?.value).toBe(10);
+    expect(quietHolidayReasons(outsideView("DE", "2026-12-21", 7), days).size).toBe(0);
+    expect(quietHolidayReasons(view, days.slice(0, 1)).size).toBe(0);
   });
 });

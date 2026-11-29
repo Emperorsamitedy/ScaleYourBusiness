@@ -43,6 +43,8 @@ import {
   watchDays,
 } from "../../lib/watch/watch-view";
 import { MIN_BASELINE_DAYS, RUN_DAYS } from "../../lib/anomaly/baseline";
+import type { OutsideView } from "../../lib/signals/view";
+import { quietHolidayReasons } from "../signals/holiday-words";
 import type { WatchWords } from "../../lib/watch/words";
 import {
   logWords,
@@ -196,11 +198,14 @@ function SignalSpark({ signal, label }: { signal: WatchSignal; label: string }) 
 function SignalSheet({
   signal,
   name,
+  outside,
   onClose,
 }: {
   signal: WatchSignal | null;
   /** The signal as the table names it. */
   name: string;
+  /** The public holidays of the days shown, when the country has a calendar. */
+  outside: OutsideView | null;
   onClose: () => void;
 }) {
   const t = useTranslations("watch");
@@ -217,16 +222,27 @@ function SignalSheet({
       }
       width={560}
     >
-      {signal && <SignalDays signal={signal} name={name} />}
+      {signal && <SignalDays signal={signal} name={name} outside={outside} />}
     </Sheet>
   );
 }
 
-function SignalDays({ signal, name }: { signal: WatchSignal; name: string }) {
+function SignalDays({
+  signal,
+  name,
+  outside,
+}: {
+  signal: WatchSignal;
+  name: string;
+  outside: OutsideView | null;
+}) {
   const t = useTranslations("watch");
   const locale = useAppLocale();
+  const { tr: signalsTr } = useTr("signals");
   const days = signal.series ?? [];
   const read = days.flatMap((p) => (p.value === null ? [] : [{ date: p.date, value: p.value }]));
+  // S-6: a quiet day that was a public holiday says so beside it; its figure is untouched.
+  const holidayReasons = quietHolidayReasons(outside, read, signalsTr, locale);
   const latest = read.at(-1) ?? null;
   const high = read.reduce<(typeof read)[number] | null>(
     (best, p) => (best === null || p.value > best.value ? p : best),
@@ -289,6 +305,7 @@ function SignalDays({ signal, name }: { signal: WatchSignal; name: string }) {
                 <tr key={p.date}>
                   <th scope="row">{dayText(p.date, true, locale)}</th>
                   <td className="num">{dayFigure(signal, p.value, locale)}</td>
+                  <td className="wt-sig-why">{holidayReasons.get(p.date.slice(0, 10)) ?? ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -423,6 +440,7 @@ function SignalsCard({ reading }: { reading: WatchReading }) {
       <SignalSheet
         signal={opened}
         name={opened ? nameOf(opened) : ""}
+        outside={reading.outside ?? null}
         onClose={() => setOpen(null)}
       />
     </SheetCard>

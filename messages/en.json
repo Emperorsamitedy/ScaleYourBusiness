@@ -1433,7 +1433,24 @@
       "all_saints": "All Saints' Day",
       "december_24": "Christmas Eve",
       "december_25": "Christmas Day",
-      "december_26": "Second day of Christmas"
+      "december_26": "Second day of Christmas",
+      "epiphany": "Epiphany",
+      "ascension": "Ascension Day",
+      "corpus_christi": "Corpus Christi",
+      "assumption": "Assumption Day",
+      "at_state_holiday": "State Holiday",
+      "at_national_day": "National Day",
+      "immaculate_conception": "Immaculate Conception",
+      "st_stephens_day": "St Stephen's Day",
+      "st_brigids_day": "St Brigid's Day",
+      "st_patricks_day": "St Patrick's Day",
+      "ie_may_holiday": "May public holiday",
+      "ie_june_holiday": "June public holiday",
+      "ie_august_holiday": "August public holiday",
+      "ie_october_holiday": "October public holiday",
+      "victory_1945": "Victory in Europe Day",
+      "fr_national_day": "Bastille Day",
+      "armistice_1918": "Armistice Day"
     },
     "cash": {
       "week": "{count, plural, one {Public holiday: {days}} other {Public holidays: {days}}}",
@@ -1448,7 +1465,19 @@
     "uncovered": "ScaleX has no public holiday calendar for {country} yet, so none is shown.",
     "source": "Public holidays: {law}, as in force on {day}.",
     "law": {
-      "HU": "Hungary's Labour Code ({law})"
+      "HU": "Hungary's Labour Code ({law})",
+      "IE": "Ireland's Organisation of Working Time Act ({law})",
+      "AT": "Austria's Rest Periods Act ({law})",
+      "FR": "France's Labour Code ({law})"
+    },
+    "regional": {
+      "FR": "Days kept only in Alsace-Moselle or overseas are not included."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Public holiday this week: {days}.} other {Public holidays this week: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "A public holiday: {day}."
     }
   },
   "proposals": {

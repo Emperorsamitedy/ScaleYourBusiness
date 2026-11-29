@@ -1433,7 +1433,24 @@
       "all_saints": "诸圣节",
       "december_24": "平安夜",
       "december_25": "圣诞节",
-      "december_26": "圣诞节次日"
+      "december_26": "圣诞节次日",
+      "epiphany": "主显节",
+      "ascension": "耶稣升天节",
+      "corpus_christi": "基督圣体节",
+      "assumption": "圣母升天节",
+      "at_state_holiday": "国家节日",
+      "at_national_day": "国庆日",
+      "immaculate_conception": "圣母无染原罪节",
+      "st_stephens_day": "圣斯德望日",
+      "st_brigids_day": "圣布丽吉德节",
+      "st_patricks_day": "圣帕特里克节",
+      "ie_may_holiday": "五月公众假期",
+      "ie_june_holiday": "六月公众假期",
+      "ie_august_holiday": "八月公众假期",
+      "ie_october_holiday": "十月公众假期",
+      "victory_1945": "欧洲胜利日",
+      "fr_national_day": "法国国庆日",
+      "armistice_1918": "停战纪念日"
     },
     "cash": {
       "week": "{count, plural, other {法定假日：{days}}}",
@@ -1448,7 +1465,19 @@
     "uncovered": "ScaleX 还没有 {country} 的法定假日日历，因此不显示任何假日。",
     "source": "法定假日：{law}，以 {day} 生效的文本为准。",
     "law": {
-      "HU": "匈牙利《劳动法典》（{law}）"
+      "HU": "匈牙利《劳动法典》（{law}）",
+      "IE": "爱尔兰《工作时间组织法》（{law}）",
+      "AT": "奥地利《劳动休息法》（{law}）",
+      "FR": "法国《劳动法典》（{law}）"
+    },
+    "regional": {
+      "FR": "仅在阿尔萨斯-摩泽尔或海外省适用的假日未包括在内。"
+    },
+    "summary": {
+      "weekAhead": "{count, plural, other {本周法定假日：{days}。}}"
+    },
+    "watch": {
+      "quietDay": "法定假日：{day}。"
     }
   },
   "proposals": {

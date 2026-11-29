@@ -28,7 +28,15 @@ export interface OutsideView {
     | {
         covered: true;
         /** The law the list is in, where it was read, and from which day it answers. */
-        source: { country: string; law: string; url: string; in_force_on: string; read_on: string };
+        source: {
+          country: string;
+          law: string;
+          url: string;
+          in_force_on: string;
+          read_on: string;
+          /** Days kept only in part of the country are not in `days`. */
+          regional_left_out: boolean;
+        };
         days: HolidayDay[];
       }
     /** No calendar for this country (or no country): nothing is shown as if there were none. */
@@ -67,6 +75,7 @@ export function outsideView(country: string | null, from: string, days: number):
         url: calendar.url,
         in_force_on: calendar.in_force_on,
         read_on: calendar.read_on,
+        regional_left_out: calendar.regional_left_out === true,
       },
       days: answer.holidays.map((h) => ({ ...h, working_day: onAWorkingDay(h) })),
     },

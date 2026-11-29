@@ -1433,7 +1433,24 @@
       "all_saints": "mindenszentek",
       "december_24": "szenteste",
       "december_25": "karácsony",
-      "december_26": "karácsony másnapja"
+      "december_26": "karácsony másnapja",
+      "epiphany": "vízkereszt",
+      "ascension": "áldozócsütörtök",
+      "corpus_christi": "úrnapja",
+      "assumption": "Nagyboldogasszony",
+      "at_state_holiday": "állami ünnep",
+      "at_national_day": "nemzeti ünnep",
+      "immaculate_conception": "Szeplőtelen fogantatás",
+      "st_stephens_day": "Szent István vértanú napja",
+      "st_brigids_day": "Szent Brigitta napja",
+      "st_patricks_day": "Szent Patrik napja",
+      "ie_may_holiday": "májusi munkaszüneti nap",
+      "ie_june_holiday": "júniusi munkaszüneti nap",
+      "ie_august_holiday": "augusztusi munkaszüneti nap",
+      "ie_october_holiday": "októberi munkaszüneti nap",
+      "victory_1945": "a győzelem napja Európában",
+      "fr_national_day": "francia nemzeti ünnep",
+      "armistice_1918": "a fegyverszünet napja"
     },
     "cash": {
       "week": "{count, plural, one {Munkaszüneti nap: {days}} other {Munkaszüneti napok: {days}}}",
@@ -1448,7 +1465,19 @@
     "uncovered": "A ScaleX-nek még nincs munkaszünetinap-naptára ehhez az országhoz: {country}, ezért egyet sem mutat.",
     "source": "Munkaszüneti napok: {law}, a következő napon hatályos szöveg szerint: {day}.",
     "law": {
-      "HU": "a magyar munka törvénykönyve ({law})"
+      "HU": "a magyar munka törvénykönyve ({law})",
+      "IE": "az ír munkaidő-szervezési törvény ({law})",
+      "AT": "az osztrák munkaszüneti törvény ({law})",
+      "FR": "a francia munka törvénykönyve ({law})"
+    },
+    "regional": {
+      "FR": "Az csak Elzász-Moselle-ben vagy a tengerentúli területeken érvényes napok nincsenek benne."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Munkaszüneti nap ezen a héten: {days}.} other {Munkaszüneti napok ezen a héten: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Munkaszüneti nap: {day}."
     }
   },
   "proposals": {

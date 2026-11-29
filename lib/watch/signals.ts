@@ -19,6 +19,7 @@ import { NON_CONNECTOR_SOURCE_LABELS } from "../bookings/source";
 import { EXECUTE_READ_PROVIDERS, executeReadSource } from "../connectors/execute-reads";
 import { getProvider } from "../connectors/registry";
 import { isProviderId } from "../connectors/scopes";
+import type { OutsideView } from "../signals/view";
 import type { OpenAnomaly, WatchSignal, WatchedMetric } from "./watch-view";
 import { SIGNAL_NOUN, WATCHED_METRICS, summariseSeries } from "./watch-view";
 
@@ -28,6 +29,8 @@ export interface WatchReading {
   connections: number;
   /** Executions started since day 1 of the watch. */
   executions_since_start: number;
+  /** S-6: the public holidays of the days shown, set by the page beside the series. */
+  outside?: OutsideView | null;
 }
 
 function providerLabel(provider: string): string {
