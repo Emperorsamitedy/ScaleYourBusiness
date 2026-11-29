@@ -19,45 +19,42 @@
 // L-3a: the screen's words are the "factsheet" catalogue in the reader's
 // language, every figure and date the reader's own writing; the facts'
 // labels and coded values arrive named by the server (app/api/profile).
+//
+// Said plainly (2026-11-29, the canvas design the owner approved): the head
+// names the business and says how complete the picture is, with quiet
+// figures for where the facts came from; the open questions are their own
+// card at the top; each fact says where it came from in one line, its rule
+// or measurement one press away, and an earlier value reads "Was ... until ..."
+// beneath it. The charts and both spreadsheets are links in the record's
+// head. Nothing in the record is removed.
 
 import "../../app/factsheet.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { ChartsPanel } from "../charts/ChartsPanel";
-import { SegBar } from "../charts/Viz";
 import { PageHead } from "../sheet/PageHead";
-import { TabPanel, Tabs } from "../ui/Tabs";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import { fmtDay } from "../report/figures";
-import type {
-  DisplaySection,
-  FactSheet,
-  FsPart,
-  FsWords,
-  GapRow,
-  Mode,
-  SupersededFact,
-} from "./model";
+import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
   basisCounts,
-  basisSegs,
-  basisWord,
+  businessName,
   changedIn,
   currentSection,
   displaySections,
+  factFigures,
   filterSections,
   focusSection,
+  gapKey,
   isLongValue,
   partFromSearch,
-  sourceText,
   valueView,
+  whereView,
 } from "./model";
-import { newerKind, successorKind } from "../report/basis";
 import { WhyFold } from "../report/WhyFold";
 
 interface Candidate {
@@ -67,7 +64,6 @@ interface Candidate {
 }
 
 const anchor = (section: string) => `fs-${section}`;
-const GAPS = "fs-open";
 
 /** The sheet's words: the catalogue, the shared sheet words and the locale. */
 function useFsWords(): FsWords {
@@ -183,39 +179,34 @@ function LongValue({ text, marked }: { text: string; marked: boolean }) {
   );
 }
 
-function SupersededRow({
-  label,
-  h,
-  by,
+/** Where a fact came from, in one line; the rule or the measurement on a press. */
+function Where({
+  fact,
+  earlier,
 }: {
-  label: string;
-  h: SupersededFact;
-  by: ReturnType<typeof newerKind>;
+  fact: DisplaySection["facts"][number]["fact"];
+  earlier: { value: string; date: string; gap: boolean }[];
 }) {
-  const t = useTranslations("factsheet");
   const w = useFsWords();
-  const v = valueView(h, w);
+  const p = useTr("factsheet.plain").tr;
+  const v = whereView(fact, w);
   return (
-    <tr className="fs-sup">
-      <th scope="row">
-        <s>{label}</s>
-        <s className="fs-sub">
-          {t("superseded", { date: fmtDay(h.superseded_at, undefined, w.locale), kind: by })}
-        </s>
-      </th>
-      <td className="num" data-label={t("col.value")}>
-        <s>{v.text}</s>
-      </td>
-      <td className="fs-src" data-label={t("col.source")}>
-        {sourceText(h, w)}
-      </td>
-      <td data-label={t("col.basis")}>
-        <span className="fs-basis sup">{t("supersededWord")}</span>
-      </td>
-      <td className="num fs-since" data-label={t("col.since")}>
-        {fmtDay(h.observed_at, undefined, w.locale)}
-      </td>
-    </tr>
+    <>
+      {v.line}
+      {v.how !== null && (
+        <details className="fs-how">
+          <summary>{p("where.how")}</summary>
+          <p>{v.how}</p>
+        </details>
+      )}
+      {earlier.map((e, i) => (
+        <span className="fs-was" key={i}>
+          {e.gap
+            ? p("wasGap", { value: e.value, date: e.date })
+            : p("was", { value: e.value, date: e.date })}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -226,23 +217,24 @@ function SectionTable({
   showSuperseded,
 }: {
   s: DisplaySection;
-  history: Record<string, SupersededFact[]>;
+  history: NonNullable<FactSheet["history"]>;
   changed: ReadonlySet<string>;
   showSuperseded: boolean;
 }) {
   const t = useTranslations("factsheet");
+  const p = useTr("factsheet.plain").tr;
   const w = useFsWords();
+  const gapText = (f: { status: string; source_kind: string }) => p(`value.${gapKey(f)}`);
   return (
     <table className="fs-table">
-      <caption className="sr-only">{t("caption", { section: s.label })}</caption>
+      <caption className="sr-only">{p("caption", { section: s.label })}</caption>
       <thead>
         <tr>
           <th scope="col">{t("col.fact")}</th>
           <th scope="col" className="num">
             {t("col.value")}
           </th>
-          <th scope="col">{t("col.source")}</th>
-          <th scope="col">{t("col.basis")}</th>
+          <th scope="col">{p("where.col")}</th>
           <th scope="col" className="num">
             {t("col.since")}
           </th>
@@ -250,14 +242,22 @@ function SectionTable({
       </thead>
       <tbody>
         {s.facts.map((d) => {
-          const v = valueView(d.fact, w);
-          const b = basisWord(d.fact, w);
-          const past = showSuperseded ? (history[d.key] ?? []) : [];
-          return [
+          const v0 = valueView(d.fact, w);
+          const v = v0.gap ? { ...v0, text: gapText(d.fact) } : v0;
+          const where = whereView(d.fact, w);
+          const earlier = (showSuperseded ? (history[d.key] ?? []) : []).map((h) => {
+            const hv = valueView(h, w);
+            return {
+              value: hv.gap ? gapText(h) : hv.text,
+              date: fmtDay(h.superseded_at, undefined, w.locale),
+              gap: hv.gap,
+            };
+          });
+          return (
             <tr key={d.key} id={`fact-${d.key}`} className={v.gap ? "fs-gap" : undefined}>
               <th scope="row">
                 {d.label}
-                {d.fact.note !== null && d.fact.value !== null && (
+                {d.fact.note !== null && d.fact.value !== null && !where.noteInHow && (
                   <span className="fs-sub">{t("noted", { note: d.fact.note })}</span>
                 )}
               </th>
@@ -273,56 +273,43 @@ function SectionTable({
                   v.text
                 )}
               </td>
-              <td className="fs-src" data-label={t("col.source")}>
-                {sourceText(d.fact, w)}
-              </td>
-              <td data-label={t("col.basis")}>
-                <span className={`fs-basis ${b.tone}`}>{b.word}</span>
+              <td className="fs-src" data-label={p("where.col")}>
+                <Where fact={d.fact} earlier={earlier} />
               </td>
               <td className="num fs-since" data-label={t("col.since")}>
                 {fmtDay(d.fact.observed_at, undefined, w.locale)}
               </td>
-            </tr>,
-            ...past.map((h, i) => (
-              <SupersededRow
-                key={`${d.key}~${h.superseded_at}~${i}`}
-                label={d.label}
-                h={h}
-                by={newerKind(successorKind(past, i, d.fact.source_kind))}
-              />
-            )),
-          ];
+            </tr>
+          );
         })}
       </tbody>
     </table>
   );
 }
 
-const PRIORITIES = new Set(["core", "important", "deep", "optional"]);
-
 function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
   const t = useTranslations("factsheet");
+  const p = useTr("factsheet.plain").tr;
   const { locale } = useFsWords();
   const rw = useTr("reportWords").tr;
   const [all, setAll] = useState(false);
   const shown = all ? gaps : gaps.slice(0, 6);
   return (
-    <>
+    <section className="fs-card fs-open" aria-labelledby="fs-open-h">
+      <h2 id="fs-open-h">{p("open.heading")}</h2>
+      <p className="fs-lead">{p("open.lede")}</p>
       <ul className="fs-gaps">
         {shown.map((g) => (
           <li key={g.question_id}>
             <div>
-              <p className="fs-gap-head">
-                <span className="fs-sub">
-                  {PRIORITIES.has(g.priority) ? t(`priority.${g.priority}`) : g.priority}
-                </span>
-                {g.blocking && <span className="word drift">{t("blocking")}</span>}
-              </p>
               <p className="fs-gap-q">{g.prompt}</p>
-              <p className="fs-sub">{gapBuysWords(g.buys, g.priority, rw, locale)}</p>
+              <p className="fs-sub">
+                {gapBuysWords(g.buys, g.priority, rw, locale)}
+                {g.blocking && <> · {t("blocking")}</>}
+              </p>
             </div>
             <Link className="fs-btn" href={`/intake?ask=${encodeURIComponent(g.question_id)}`}>
-              {t("answerNow")}
+              {p("open.answer")}
             </Link>
           </li>
         ))}
@@ -332,13 +319,13 @@ function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
           {all ? t("showFewer") : t("showAll", { count: num(gaps.length, 0, locale) })}
         </button>
       )}
-    </>
+    </section>
   );
 }
 
 export function FactSheetScreen() {
   const t = useTranslations("factsheet");
-  const tc = useTranslations("charts.panel");
+  const p = useTr("factsheet.plain").tr;
   // Read from the address before anything is drawn: Home's chart tiles land here.
   const [part, setPart] = useState<FsPart>(() =>
     typeof window === "undefined" ? "record" : partFromSearch(window.location.search),
@@ -355,6 +342,7 @@ export function FactSheetScreen() {
   const businessNoun = useBusinessNoun();
   // "your salon" is English's own table (lib/core/business-noun); another language says "your business".
   const noun = w.locale === "en" ? businessNoun : t("yourBusiness");
+  const name = sheet ? businessName(sheet) : null;
 
   const load = useCallback(async (): Promise<void> => {
     try {
@@ -383,7 +371,7 @@ export function FactSheetScreen() {
   );
   const allFacts = useMemo(() => sections.flatMap((s) => s.facts.map((d) => d.fact)), [sections]);
   const counts = useMemo(() => basisCounts(allFacts), [allFacts]);
-  const segs = useMemo(() => basisSegs(allFacts, w), [allFacts, w]);
+  const figures = useMemo(() => factFigures(allFacts), [allFacts]);
   const supersededCount = useMemo(
     () => Object.values(history).reduce((x, l) => x + l.length, 0),
     [history],
@@ -396,13 +384,7 @@ export function FactSheetScreen() {
   // a deep link asks for (components/sheet/DeepLinkMark waits for it to be
   // visible), else the first.
   const [asked] = useState(() => (typeof window === "undefined" ? "" : window.location.search));
-  const listed = useMemo(
-    () => [
-      ...visible.map((s) => anchor(s.section)),
-      ...(!filtering && gaps.length > 0 ? [GAPS] : []),
-    ],
-    [visible, filtering, gaps.length],
-  );
+  const listed = useMemo(() => visible.map((s) => anchor(s.section)), [visible]);
   const holder = useMemo(() => {
     const s = focusSection(asked, sections);
     return s === null ? null : anchor(s);
@@ -425,7 +407,7 @@ export function FactSheetScreen() {
     );
     marked.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [visible, gaps.length]);
+  }, [visible]);
 
   const jump = (id: string) => {
     const el = document.getElementById(id);
@@ -465,65 +447,70 @@ export function FactSheetScreen() {
 
   const filters: { m: Mode; label: string }[] = [
     { m: "all", label: t("filter.all") },
-    { m: "assumed", label: t("filter.assumed", { count: n(counts.assumed) }) },
     { m: "changed", label: t("filter.changed", { count: n(changed.size) }) },
+    // An assumption is rare: its tab is there only when one is recorded.
+    ...(counts.assumed > 0 || mode === "assumed"
+      ? [{ m: "assumed" as Mode, label: t("filter.assumed", { count: n(counts.assumed) }) }]
+      : []),
   ];
-  const b = (chunks: ReactNode) => <b>{chunks}</b>;
+  const pct = n(Math.round(sheet.completeness.overall * 100));
+  const lede =
+    gaps.length > 0
+      ? p("lede", { count: allFacts.length, pct, open: gaps.length })
+      : p("ledeDone", { count: allFacts.length, pct });
 
   return (
     <main className="screen fs">
-      <PageHead
-        kicker={t("kicker")}
-        title={t("title", { count: allFacts.length, noun })}
-        aside={
-          // Idea 49: the money facts for whoever keeps the books. Signed-in owners only.
-          <p className="fs-export">
-            <a href="/api/profile/export?part=current" download>
-              {t("export.current")}
-            </a>
-            <a href="/api/profile/export?part=history" download>
-              {t("export.history")}
-            </a>
-          </p>
-        }
-      >
-        {segs.length > 0 && (
-          <div className="fs-mix">
-            <SegBar bare segs={segs} label={t("title", { count: allFacts.length, noun })} />
-          </div>
+      <PageHead kicker={t("kicker")} title={p("title", { name: name ?? noun })}>
+        <p className="fs-lede">{lede}</p>
+        {figures.length > 0 && (
+          <dl className="fs-figs">
+            {figures.map((f) => (
+              <div key={f.key}>
+                <dt>{p(`fig.${f.key}`)}</dt>
+                <dd>{n(f.count)}</dd>
+              </div>
+            ))}
+          </dl>
         )}
-        <p className="fs-counts">
-          <span>{t.rich("counts.observed", { count: counts.observed, b })}</span>
-          <span>{t.rich("counts.derived", { count: counts.derived, b })}</span>
-          <span>{t.rich("counts.fromYou", { count: counts.fromYou, b })}</span>
-          <span>{t.rich("counts.assumed", { count: counts.assumed, b })}</span>
-          {counts.gaps > 0 && <span>{t.rich("counts.gaps", { count: counts.gaps, b })}</span>}
-        </p>
       </PageHead>
 
-      <Tabs
-        id="fs"
-        label={t("parts")}
-        tabs={[
-          { key: "record", label: t("recordLabel"), count: allFacts.length },
-          { key: "charts", label: tc("label") },
-        ]}
-        value={part}
-        onChange={setPart}
-      />
-
-      <TabPanel id="fs" tab="charts" open={part === "charts"} className="fs-part">
-        <ChartsPanel />
-      </TabPanel>
+      {part === "charts" && (
+        <section className="fs-charts" aria-label={p("all.chart")}>
+          <p className="fs-back">
+            <button type="button" className="fs-link" onClick={() => setPart("record")}>
+              {p("all.back")}
+            </button>
+          </p>
+          <ChartsPanel />
+        </section>
+      )}
 
       {/* Kept in the page while the charts are open: a search, a filter and the
           place the reader had scrolled to are still there on the way back. */}
-      <TabPanel id="fs" tab="record" open={part === "record"} keep className="fs-part">
-        <section className="fs-card" aria-label={t("recordLabel")}>
+      <div className="fs-part" hidden={part !== "record"}>
+        {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
+
+        <section className="fs-card" aria-labelledby="fs-all-h">
+          <div className="fs-head">
+            <h2 id="fs-all-h">{p("all.heading")}</h2>
+            {/* Idea 49: the money facts for whoever keeps the books. Signed-in owners only. */}
+            <p className="fs-links">
+              <button type="button" className="fs-link" onClick={() => setPart("charts")}>
+                {p("all.chart")}
+              </button>
+              <a href="/api/profile/export?part=current" download>
+                {p("all.download")}
+              </a>
+              <a href="/api/profile/export?part=history" download>
+                {p("all.earlier")}
+              </a>
+            </p>
+          </div>
           <div className="fs-top">
             <div className="fs-search">
               <label className="fs-label" htmlFor="fs-q">
-                {t("search")}
+                {p("search")}
               </label>
               <input
                 id="fs-q"
@@ -545,15 +532,16 @@ export function FactSheetScreen() {
                   {f.label}
                 </button>
               ))}
-              <button
-                type="button"
-                className={`fs-filter fs-toggle${showSuperseded ? "" : " off"}`}
-                aria-pressed={showSuperseded}
-                onClick={() => setShowSuperseded((v) => !v)}
-                title={t("supersededCount", { count: supersededCount })}
-              >
-                {t("showSuperseded")}
-              </button>
+              {supersededCount > 0 && (
+                <label className="fs-check">
+                  <input
+                    type="checkbox"
+                    checked={showSuperseded}
+                    onChange={(e) => setShowSuperseded(e.target.checked)}
+                  />
+                  {p("showEarlier")}
+                </label>
+              )}
             </div>
           </div>
 
@@ -573,19 +561,6 @@ export function FactSheetScreen() {
                     </button>
                   </li>
                 ))}
-                {!filtering && gaps.length > 0 && (
-                  <li>
-                    <button
-                      type="button"
-                      className={`fs-nav-i${current === GAPS ? " on" : ""}`}
-                      aria-current={current === GAPS ? "location" : undefined}
-                      onClick={() => jump(GAPS)}
-                    >
-                      <span>{t("stillOpen")}</span>
-                      <span className="fs-nav-n">{n(gaps.length)}</span>
-                    </button>
-                  </li>
-                )}
               </ul>
             </nav>
 
@@ -636,33 +611,19 @@ export function FactSheetScreen() {
                   <CompetitorFinder onChanged={load} />
                 </section>
               )}
-              {!filtering && gaps.length > 0 && (
-                <section
-                  id={GAPS}
-                  data-sec
-                  className={current === GAPS ? "fs-sec on" : "fs-sec"}
-                  aria-labelledby={`${GAPS}-h`}
-                >
-                  <header className="fs-sec-head">
-                    <h2 id={`${GAPS}-h`}>{t("stillOpen")}</h2>
-                    <span className="fs-meta">{t("openMeta", { count: gaps.length })}</span>
-                  </header>
-                  <OpenQuestions gaps={gaps} />
-                </section>
-              )}
             </div>
           </div>
 
           <footer className="fs-foot">
-            <WhyFold>
-              {t("foot", {
+            <WhyFold summary={p("fold")}>
+              {p("foot", {
                 id: sheet.snapshot_id.slice(0, 8),
                 date: fmtDay(sheet.taken_at, undefined, w.locale),
               })}
             </WhyFold>
           </footer>
         </section>
-      </TabPanel>
+      </div>
     </main>
   );
 }

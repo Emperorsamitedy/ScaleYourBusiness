@@ -8,8 +8,18 @@
 // figures in the head are counted from the same record; a verdict renders
 // whatever it says — a backfired one gets the same typography as a helped
 // one. Export writes exactly the rows on screen, in the browser.
+//
+// Said plainly on 2026-11-28 (the canvas design the owner approved, then
+// made calmer at the owner's word): the title says how the changes that ran
+// turned out, four quiet figures sit under it, and the record is a timeline,
+// dates in the margin, one plain sentence per entry (who did what, and where
+// it stands), no reference codes on screen (the spreadsheet keeps them).
+// Measured lines that read the same at the same moment, and figures updated
+// together, show as one entry (ledger groupRows); suggestions never merge.
+// The forecasts sit in a slim column beside it (./TrackRecord).
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAppLocale, useTr } from "../sheet/useTr";
@@ -20,8 +30,16 @@ import { PageHead, SheetCard } from "../sheet/PageHead";
 import { keyWords } from "../report/figures";
 import type { TrackView } from "../../lib/forecasts/view";
 import type { FactChange } from "../../lib/trust/fact-change-view";
-import type { LedgerFilter, LedgerKind, LedgerOutcome, LedgerProposal, LedgerRow } from "./ledger";
-import { byDay, factRow, filterRows, proposalRows, rateArithmetic, toCsv } from "./ledger";
+import type { LedgerFilter, LedgerItem, LedgerOutcome, LedgerProposal, LedgerRow } from "./ledger";
+import {
+  byDay,
+  factRow,
+  filterRows,
+  groupRows,
+  proposalRows,
+  rateArithmetic,
+  toCsv,
+} from "./ledger";
 import { TrackRecord } from "./TrackRecord";
 import { WhyFold } from "../report/WhyFold";
 import "../../app/history.css";
@@ -52,17 +70,6 @@ type State =
 
 const TABS: LedgerFilter[] = ["everything", "decisions", "ran", "measured", "facts"];
 
-const KIND_TONE: Record<LedgerKind, string> = {
-  proposed: "",
-  withheld: "drift",
-  approved: "ok",
-  declined: "",
-  expired: "low",
-  ran: "",
-  measured: "ink",
-  superseded: "",
-};
-
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -78,6 +85,19 @@ function dayWords(at: number, locale: AppLocale): string {
   }
   return `${WEEKDAYS[d.getDay()] ?? ""} ${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()] ?? ""}`;
 }
+
+/** "28 Nov" for the day's margin, in the reader's writing. */
+const dayMonth = (at: number, locale: AppLocale) =>
+  new Intl.DateTimeFormat(locale === "en" ? "en-GB" : intlTag(locale), {
+    day: "numeric",
+    month: "short",
+  }).format(new Date(at));
+
+/** "Thursday" under it. */
+const weekdayLong = (at: number, locale: AppLocale) =>
+  new Intl.DateTimeFormat(locale === "en" ? "en-GB" : intlTag(locale), { weekday: "long" }).format(
+    new Date(at),
+  );
 
 const clock = (at: number, locale: AppLocale) =>
   new Date(at).toLocaleTimeString(locale === "en" ? "en-GB" : intlTag(locale), {
@@ -116,13 +136,8 @@ export function HistoryScreen({
   const lwTr = useTr("ledgerWords").tr;
   const lw = useMemo(() => ({ tr: lwTr, locale }), [lwTr, locale]);
   const n = (x: number) => num(x, 0, locale);
-  /** "Today · Sat 17 Oct" for today's group. */
-  const dayHead = (at: number, now: number): string => {
-    const words = dayWords(at, locale);
-    return new Date(now).toDateString() === new Date(at).toDateString()
-      ? t("today", { day: words })
-      : words;
-  };
+  /** Said plainly (2026-11-28): the screen's own words, "history.plain". */
+  const p = useTr("history.plain").tr;
   const [state, setState] = useState<State>({ phase: "loading" });
   const [filter, setFilter] = useState<LedgerFilter>("everything");
 
@@ -181,120 +196,208 @@ export function HistoryScreen({
   const decided = scorecard.approved + scorecard.rejected + scorecard.executed;
   const judged =
     scorecard.outcomes.helped + scorecard.outcomes.did_nothing + scorecard.outcomes.backfired;
+  const of = (a: number, b: number) => p("of", { a: n(a), b: n(b) });
   const figures: { label: string; value: string }[] = [
-    { label: t("figs.decided"), value: n(decided) },
-    { label: t("figs.ran"), value: n(scorecard.executed) },
+    { label: p("figs.decided"), value: n(decided) },
+    { label: p("figs.ran"), value: n(scorecard.executed) },
     ...(judged > 0
-      ? [{ label: t("figs.helped"), value: `${n(scorecard.outcomes.helped)} / ${n(judged)}` }]
+      ? [{ label: p("figs.helped"), value: of(scorecard.outcomes.helped, judged) }]
       : []),
-    ...(track && !track.too_soon
-      ? [{ label: t("figs.inside"), value: `${n(track.inside)} / ${n(track.graded)}` }]
+    ...(track && !track.too_soon && track.graded > 0
+      ? [{ label: p("figs.forecasts"), value: of(track.inside, track.graded) }]
       : []),
   ];
+  const title =
+    all.length === 0
+      ? t("title")
+      : judged > 0
+        ? scorecard.outcomes.helped === judged
+          ? p("title.allHelped", { count: judged })
+          : p("title.someHelped", { helped: n(scorecard.outcomes.helped), judged: n(judged) })
+        : scorecard.executed > 0
+          ? p("title.notYetMeasured", { count: scorecard.executed })
+          : p("title.nothingRan");
 
   const tabs = facts === null ? TABS.filter((id) => id !== "facts") : TABS;
   const visible = filterRows(all, filter);
   const groups = byDay(visible);
+  const today = (at: number) => new Date(state.now).toDateString() === new Date(at).toDateString();
+
+  /** Who did what, in words: the kind, and for a run or a figure, who. */
+  const whoOf = (item: LedgerItem): string => {
+    const first = item.rows[0]!;
+    if (item.kind === "superseded") {
+      if (item.rows.length > 1) return p("kind.supersededMany", { count: item.rows.length });
+      return first.actor === lw.tr("actor.you") ? p("kind.supersededYou") : p("kind.superseded");
+    }
+    if (item.kind === "ran")
+      return first.actor === lw.tr("actor.you") ? p("kind.ranYou") : p("kind.ran");
+    return p(`kind.${item.kind}`);
+  };
+
+  /** The line under the title: a reason or rule as written, the result in words, the figures. */
+  const subOf = (item: LedgerItem): ReactNode => {
+    const first = item.rows[0]!;
+    if (item.kind === "superseded") {
+      const shown = item.rows.slice(0, 3).map((r) => r.title);
+      const more = item.rows.length - shown.length;
+      return (
+        <>
+          {item.rows.length > 1 && (
+            <>
+              {shown.join(" · ")}
+              {more > 0 && <> {p("more", { count: more })}</>}.{" "}
+            </>
+          )}
+          {p("kept")}
+        </>
+      );
+    }
+    if (item.kind === "declined" && first.quote) return p("reason", { reason: first.quote });
+    if (item.kind === "withheld" && first.quote) return p("rule", { rule: first.quote });
+    if (item.kind === "expired" && first.detail) return first.detail;
+    if (item.kind === "measured" && first.delta !== undefined && first.delta !== null) {
+      return p("measured", {
+        pct: n(Math.abs(Math.round(first.delta))),
+        dir: first.delta > 0 ? "up" : first.delta < 0 ? "down" : "same",
+      });
+    }
+    return null;
+  };
+
+  /** The word on the right: what waits on the owner, when it runs, what the measurement said. */
+  const tagOf = (item: LedgerItem): { text: string; cls: string } | null => {
+    const first = item.rows[0]!;
+    if (item.kind === "measured" && first.verdict) {
+      return { text: p(`verdict.${first.verdict}`), cls: first.tone ?? "low" };
+    }
+    if (first.waiting) return { text: p("waiting"), cls: "ink" };
+    if (first.runsAt) return { text: first.note, cls: "ink" };
+    return null;
+  };
 
   return (
     <main className="screen hi-screen">
-      <PageHead
-        kicker={t("kicker")}
-        title={t("title")}
-        aside={
-          <dl className="hi-figs">
+      <PageHead kicker={t("kicker")} title={title}>
+        {all.length > 0 && <p className="hi-lede">{p("lede")}</p>}
+        {figures.length > 0 && all.length > 0 && (
+          <dl className="hi-figs-row">
             {figures.map((f) => (
               <div key={f.label}>
-                <dt>{f.label}</dt>
                 <dd>{f.value}</dd>
+                <dt>{f.label}</dt>
               </div>
             ))}
           </dl>
-        }
-      />
+        )}
+      </PageHead>
 
-      {track && <TrackRecord track={track} />}
-
-      <section className="cs hi-sheet" aria-labelledby="hi-tabs-label">
-        <header className="cs-head hi-head">
-          <h2 className="sr-only" id="hi-tabs-label">
-            {t("record")}
-          </h2>
-          <div className="hi-tabs" role="group" aria-label={t("show")}>
+      <div className={track ? "hi-cols" : undefined}>
+        <section className="cs hi-sheet" aria-labelledby="hi-record-title">
+          <div className="hi-top">
+            <h2 id="hi-record-title">{p("heading")}</h2>
+            {visible.length > 0 && (
+              <button
+                type="button"
+                className="hi-dl"
+                onClick={() => download(visible, filter, (c) => tCsv(c as "when"))}
+              >
+                {p("export")}
+              </button>
+            )}
+          </div>
+          <div className="hi-tabs-plain" role="group" aria-label={t("show")}>
             {tabs.map((id) => (
               <button
                 key={id}
                 type="button"
-                className="hi-tab"
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
               >
-                {t(`tab.${id}`)}
+                {p(`tab.${id}`)}
               </button>
             ))}
           </div>
-          {visible.length > 0 && (
-            <button
-              type="button"
-              className="hi-export"
-              onClick={() => download(visible, filter, (c) => tCsv(c as "when"))}
-            >
-              {t("export")}
-            </button>
-          )}
-        </header>
 
-        <div className="hi-body" aria-live="polite">
-          {groups.length === 0 && <p className="hi-copy hi-empty">{t(`empty.${filter}`)}</p>}
-          {groups.map((g) => (
-            <section key={g.day} className="hi-day" aria-label={dayHead(g.at, state.now)}>
-              <h3 className="hi-day-head">{dayHead(g.at, state.now)}</h3>
-              <ol className="hi-rows">
-                {g.rows.map((r) => {
-                  const tone = KIND_TONE[r.kind];
-                  return (
-                    <li key={r.key} className="hi-row">
-                      <span className="hi-time">
-                        {r.kind === "measured" ? t("now") : r.timed ? clock(r.at, locale) : "-"}
-                      </span>
-                      <span className="hi-kind">
-                        <span className={`word boxed ${tone}`}>{t(`kind.${r.kind}`)}</span>
-                      </span>
-                      <span className="hi-what">
-                        <span className="hi-title">{r.title}</span>
-                        <span className="hi-ref">{r.ref}</span>
-                        {r.detail && <span className="hi-detail">{r.detail}</span>}
-                      </span>
-                      <span className="hi-actor">{r.actor}</span>
-                      <span className={`hi-note${r.tone ? ` word ${r.tone}` : ""}`}>{r.note}</span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          ))}
-        </div>
+          <div aria-live="polite">
+            {groups.length === 0 && <p className="hi-copy hi-empty">{t(`empty.${filter}`)}</p>}
+            {groups.map((g) => (
+              <section key={g.day} className="hi-dayrow" aria-label={dayWords(g.at, locale)}>
+                <div className="hi-date">
+                  <b>{dayMonth(g.at, locale)}</b>
+                  <span>{today(g.at) ? p("today") : weekdayLong(g.at, locale)}</span>
+                </div>
+                <ol className="hi-line">
+                  {groupRows(g.rows).map((item) => {
+                    const first = item.rows[0]!;
+                    const tag = tagOf(item);
+                    const sub = subOf(item);
+                    const titles = item.rows.map((r) => r.title);
+                    return (
+                      <li key={item.key} className={`hi-entry hi-k-${item.kind}`}>
+                        <i className="hi-dot" aria-hidden="true" />
+                        <div className="hi-text">
+                          <p className="hi-who">{whoOf(item)}</p>
+                          {item.kind !== "superseded" || item.rows.length === 1 ? (
+                            <p className="hi-what">
+                              {titles[0]}
+                              {titles.length > 1 && <> {p("more", { count: titles.length - 1 })}</>}
+                            </p>
+                          ) : null}
+                          {sub && <p className="hi-sub">{sub}</p>}
+                          {(item.kind === "measured" || titles.length > 1) && (
+                            <details className="hi-more">
+                              <summary>{p("details")}</summary>
+                              <ul>
+                                {item.rows.map((r) => (
+                                  <li key={r.key}>
+                                    {r.title}
+                                    {r.detail && item.kind === "measured" && <> · {r.detail}</>}
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          )}
+                        </div>
+                        <div className="hi-meta">
+                          <span className="hi-clock">
+                            {first.kind === "measured"
+                              ? t("now")
+                              : first.timed
+                                ? clock(first.at, locale)
+                                : "-"}
+                          </span>
+                          {tag && <span className={`hi-tag ${tag.cls}`}>{tag.text}</span>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </section>
 
-        <footer className="cs-foot hi-foot">
-          {(scorecard.outcomes.too_early > 0 || scorecard.outcomes.unmeasured > 0) && (
-            <p>
-              {scorecard.outcomes.too_early > 0 &&
-                `${t("foot.tooEarly", { count: scorecard.outcomes.too_early })} `}
-              {scorecard.outcomes.unmeasured > 0 &&
-                t("foot.unmeasured", { count: scorecard.outcomes.unmeasured })}
-            </p>
-          )}
-          <WhyFold>
-            <p>
-              {t("foot.rate", {
-                arithmetic: locale === "en" ? scorecard.arithmetic : rateArithmetic(scorecard, lw),
-              })}
-            </p>
-            <p>{t("foot.append")}</p>
-            <p>{t("foot.verdict")}</p>
-          </WhyFold>
-        </footer>
-      </section>
+        {track && <TrackRecord track={track} />}
+      </div>
+
+      <WhyFold summary={p("how")} className="hi-how">
+        {(scorecard.outcomes.too_early > 0 || scorecard.outcomes.unmeasured > 0) && (
+          <p>
+            {scorecard.outcomes.too_early > 0 &&
+              `${t("foot.tooEarly", { count: scorecard.outcomes.too_early })} `}
+            {scorecard.outcomes.unmeasured > 0 &&
+              t("foot.unmeasured", { count: scorecard.outcomes.unmeasured })}
+          </p>
+        )}
+        <p>
+          {t("foot.rate", {
+            arithmetic: locale === "en" ? scorecard.arithmetic : rateArithmetic(scorecard, lw),
+          })}
+        </p>
+        <p>{t("foot.append")}</p>
+        <p>{t("foot.verdict")}</p>
+      </WhyFold>
     </main>
   );
 }

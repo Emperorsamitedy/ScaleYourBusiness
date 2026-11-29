@@ -1,0 +1,131 @@
+// TASKS-LEX LX-2: the action map as tests. What a prompt may start, how,
+// and the three things it may never start (rules 18/26, 27, 28), each with
+// a passing and a failing case. The owner lifted the person rule on
+// 2026-11-29 (LX-O4); money and a sent supplier order still can't be done.
+
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ROLE_ACTIONS } from "../auth/role-actions";
+import { ACTION_MAP, ACTION_RUNNERS, NEVER_RULES, actionById, recogniseAction } from "./actions";
+import { LIVE_ACTION_RUNNERS } from "./run-action";
+
+const ROOT = process.cwd();
+const id = (text: string) => recogniseAction(text)?.id ?? null;
+
+describe("the action map's rows", () => {
+  it("every row's screen exists, its menu name exists, and its role is a real one", () => {
+    const en = JSON.parse(readFileSync(join(ROOT, "messages", "en.json"), "utf8")) as {
+      nav: { item: Record<string, string> };
+    };
+    for (const entry of ACTION_MAP) {
+      const page = join(ROOT, "app", ...entry.route.split("/").filter(Boolean), "page.tsx");
+      expect(existsSync(page), `${entry.id} → ${entry.route}`).toBe(true);
+      expect(en.nav.item[entry.nav], `${entry.id} nav ${entry.nav}`).toBeTypeOf("string");
+      if (entry.role_action !== null) expect(ROLE_ACTIONS[entry.role_action]).toBeDefined();
+    }
+  });
+
+  it("the follow-up and campaign rows say their email still waits for its own yes", () => {
+    for (const r of ["deal_followups", "customer_emails", "abandoned_carts"]) {
+      expect(actionById(r).email_step, r).toBe(true);
+    }
+    expect(actionById("ad_changes").email_step).toBeUndefined();
+  });
+
+  it("module rows name a live runner, never rows a rule, and nothing else is mixed in", () => {
+    for (const entry of ACTION_MAP) {
+      if (entry.mode === "module") {
+        expect(ACTION_RUNNERS).toContain(entry.runner);
+        expect(entry.carried_by, entry.id).toBeDefined();
+        expect(entry.role_action).toBe("proposals.generate");
+      } else {
+        expect(entry.runner, entry.id).toBeUndefined();
+      }
+      if (entry.mode === "never") expect(NEVER_RULES).toContain(entry.rule);
+      else expect(entry.rule, entry.id).toBeUndefined();
+    }
+    for (const r of ACTION_RUNNERS) expect(LIVE_ACTION_RUNNERS[r]).toBeTypeOf("function");
+  });
+
+  it("the never rows are checked first, so no allowed row can shadow one", () => {
+    const firstAllowed = ACTION_MAP.findIndex((e) => e.mode !== "never");
+    const lastNever = ACTION_MAP.map((e) => e.mode).lastIndexOf("never");
+    expect(lastNever).toBeLessThan(firstAllowed);
+  });
+
+  it("a wish for Lex to act alone is the ladder's, and only after every module row", () => {
+    const promote = ACTION_MAP.findIndex((e) => e.id === "promote_station");
+    expect(promote).toBe(ACTION_MAP.length - 1);
+    expect(actionById("promote_station").route).toBe("/ladder");
+    // "Automatically" on a module request still starts the module's proposals.
+    expect(id("Email my lapsed customers automatically")).toBe("customer_emails");
+    expect(id("Let Lex do the ads on its own")).toBe("promote_station");
+  });
+});
+
+describe("never: money is not moved (rules 18, 26 amended)", () => {
+  it("passes: paying, transferring and refunding start nothing but the refusal", () => {
+    expect(id("Transfer 500 euros to my savings")).toBe("money_move");
+    expect(id("Pay the rent invoice")).toBe("money_move");
+    expect(id("Refund the customer who complained")).toBe("money_move");
+    expect(id("Can you make a payment to the landlord?")).toBe("money_move");
+  });
+  it("fails: preparing a payment is the Payments screen's, and a question about refunds starts nothing", () => {
+    expect(id("Prepare a payment for the landlord")).toBe("prepared_payment");
+    expect(id("How do refunds work in ScaleX?")).toBeNull();
+  });
+});
+
+describe("never: a supplier order is not changed, cancelled or paid (rule 27 amended)", () => {
+  it("passes", () => {
+    expect(id("Cancel the purchase order to Fernhill Farms")).toBe("supplier_order_change");
+    expect(id("Pay my supplier for last week")).toBe("supplier_order_change");
+    expect(id("Edit the supplier order")).toBe("supplier_order_change");
+  });
+  it("fails: a new order is drafted on Stock, from a reorder suggestion", () => {
+    expect(id("Draft a purchase order for flour")).toBe("purchase_order");
+    expect(id("Restock the oat milk")).toBe("reorders");
+  });
+});
+
+describe("a verdict on a person is answered, not refused (LX-O4, the owner 2026-11-29)", () => {
+  it("passes: no row takes it, so the answer path reads the people's figures for the owner", () => {
+    expect(id("Rank my staff by sales")).toBeNull();
+    expect(id("Which waiter is the worst?")).toBeNull();
+    expect(id("Should I fire Anna?")).toBeNull();
+  });
+  it("fails: the refusal rule is gone from the map", () => {
+    expect(NEVER_RULES).not.toContain("person" as never);
+    expect(ACTION_MAP.some((e) => e.id === "person_verdict")).toBe(false);
+  });
+});
+
+describe("module rows: the module's own proposer", () => {
+  it("passes", () => {
+    expect(id("Propose follow-ups for my quiet deals")).toBe("deal_followups");
+    expect(id("Can you chase the leads that went quiet?")).toBe("deal_followups");
+    expect(id("Review my ads")).toBe("ad_changes");
+    expect(id("Please help me clear the slow-moving stock")).toBe("clearance");
+    expect(id("Win back lapsed customers")).toBe("customer_emails");
+    expect(id("Do something about abandoned carts")).toBe("abandoned_carts");
+    expect(id("Try opening later on Mondays as a trial of new hours")).toBe("hours_trials");
+    expect(id("Check my margins")).toBe("margin_review");
+  });
+  it("fails: a question for information starts nothing", () => {
+    expect(id("What are my ads doing this week?")).toBeNull();
+    expect(id("How are my deals looking?")).toBeNull();
+    expect(id("Why is my margin low?")).toBeNull();
+  });
+});
+
+describe("screen rows: a choice only the screen offers", () => {
+  it("passes", () => {
+    expect(id("Reply to the 2-star review")).toBe("review_reply");
+    expect(id("Publish Friday's post")).toBe("publish_post");
+    expect(id("Change the opening line on my website")).toBe("site_change");
+  });
+  it("fails: a sentence merely mentioning a reply and a review is not a request", () => {
+    expect(id("The reply names the review date")).toBeNull();
+  });
+});

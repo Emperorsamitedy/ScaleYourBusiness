@@ -1189,6 +1189,62 @@
       "readingPages": "Lecture de leurs pages",
       "readingPagesNow": "Lecture de leurs pages…",
       "thatsOne": "Ajouter"
+    },
+    "plain": {
+      "title": "Ce que Lex sait de {name}",
+      "lede": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et {open, plural, one {# question reste ouverte} many {# questions restent ouvertes} other {# questions restent ouvertes}}.",
+      "ledeDone": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et rien ne reste ouvert.",
+      "fig": {
+        "fromYou": "donnés par vous",
+        "observed": "mesurés",
+        "derived": "calculés par Lex",
+        "assumed": "supposés jusqu’à confirmation",
+        "unknown": "pas encore connus",
+        "skipped": "passés",
+        "unasked": "pas encore demandés",
+        "notApplicable": "sans objet"
+      },
+      "open": {
+        "heading": "Questions ouvertes",
+        "lede": "Y répondre affine le rapport et les suggestions de Lex. Chacune prend une minute.",
+        "answer": "Répondre"
+      },
+      "all": {
+        "heading": "Tout ce que Lex sait",
+        "chart": "Voir vos chiffres en graphique",
+        "back": "Retour aux faits",
+        "download": "Faits d’argent en tableur",
+        "earlier": "Chiffres antérieurs en tableur"
+      },
+      "search": "Chercher dans les faits",
+      "showEarlier": "Afficher les valeurs antérieures",
+      "where": {
+        "col": "D’où cela vient",
+        "how": "Comment",
+        "interview": "Vous, pendant l’entretien",
+        "estimate": "Vous, pendant l’entretien, en estimation",
+        "conversation": "Vous, en parlant avec Lex",
+        "conversationEstimate": "Vous, en parlant avec Lex, en estimation",
+        "measuredBy": "Mesuré par {provider}",
+        "measured": "Mesuré par votre connexion",
+        "readOn": "Lu sur {site}",
+        "read": "Lu sur le web",
+        "worked": "Calculé par Lex",
+        "document": "D’un fichier que vous avez envoyé",
+        "default": "Hypothèse de départ de Lex jusqu’à confirmation"
+      },
+      "was": "Valait {value} jusqu’au {date}",
+      "wasGap": "Jusqu’au {date} : {value}",
+      "value": {
+        "pagesSilent": "Leurs pages ne le disaient pas",
+        "unknown": "Pas encore connu",
+        "skipped": "Passé pour l’instant",
+        "notApplicable": "Sans objet",
+        "unasked": "Pas encore demandé"
+      },
+      "caption": "{section} : chaque fait avec sa valeur, sa provenance et la date depuis laquelle il vaut",
+      "fold": "Comment Lex tient ce registre",
+      "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}."
     }
   },
   "watch": {
@@ -1254,7 +1310,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} lex_acts {Lex agit sur ma parole} other {{module}}}",
       "analytics": "analyse, toujours active",
       "rolesNotPeople": "{module, select, team {équipe} other {{module}}} : des rôles, pas des personnes",
       "teamLink": "Voir l’écran de l’équipe"
@@ -1791,6 +1847,75 @@
       "happened": "Ce qui s’est passé : {happened}",
       "foot": "J’enregistre chaque prévision au moment où je la montre, avec la fourchette donnée, et je la note une fois son échéance passée, uniquement à partir de chiffres mesurés. Une note ne peut pas être modifiée.",
       "cantTell": "« Impossible à dire » signifie que les chiffres mesurés n’étaient pas là, ou que quelque chose d’absent de ma prévision s’est interposé, comme une livraison. Cela ne compte jamais comme juste."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {Le changement exécuté a aidé} many {Les # changements exécutés ont tous aidé} other {Les # changements exécutés ont tous aidé}}",
+        "someHelped": "{helped} des {judged} changements exécutés ont aidé",
+        "notYetMeasured": "{count, plural, one {# changement a été exécuté ; son résultat n’est pas encore mesuré} many {# changements ont été exécutés ; leurs résultats ne sont pas encore mesurés} other {# changements ont été exécutés ; leurs résultats ne sont pas encore mesurés}}",
+        "nothingRan": "Rien n’a encore été exécuté"
+      },
+      "lede": "Tout ce que Lex a suggéré, ce que vous avez décidé et ce que chaque changement a donné, du plus récent au plus ancien.",
+      "figs": {
+        "decided": "suggestions tranchées",
+        "ran": "changements exécutés",
+        "helped": "ont aidé",
+        "forecasts": "prévisions justes"
+      },
+      "of": "{a} sur {b}",
+      "heading": "Tout, du plus récent au plus ancien",
+      "export": "Télécharger en tableur",
+      "tab": {
+        "everything": "Tout",
+        "decisions": "Décisions",
+        "ran": "Exécuté",
+        "measured": "Résultats",
+        "facts": "Chiffres mis à jour"
+      },
+      "today": "Aujourd’hui",
+      "kind": {
+        "proposed": "Lex a suggéré",
+        "withheld": "Retenu par votre limite",
+        "approved": "Vous avez validé",
+        "declined": "Vous avez refusé",
+        "expired": "Expiré, jamais exécuté",
+        "ran": "Lex l’a exécuté",
+        "ranYou": "Vous l’avez exécuté",
+        "measured": "Lex a mesuré",
+        "superseded": "Chiffre mis à jour depuis vos connexions",
+        "supersededYou": "Vous avez modifié un chiffre",
+        "supersededMany": "{count, plural, one {# chiffre mis à jour} many {# chiffres mis à jour} other {# chiffres mis à jour}}"
+      },
+      "more": "et {count, plural, one {# autre} many {# autres} other {# autres}}",
+      "kept": "Les anciens chiffres sont conservés.",
+      "reason": "« {reason} »",
+      "rule": "Votre règle : « {rule} »",
+      "measured": "{dir, select, up {En hausse de {pct} %} down {En baisse de {pct} %} other {Sans changement}} par rapport aux jours d’avant.",
+      "verdict": {
+        "helped": "A aidé",
+        "did_nothing": "Sans effet",
+        "backfired": "Contre-productif",
+        "too_early": "Trop tôt pour dire",
+        "unmeasured": "Non mesuré"
+      },
+      "waiting": "En attente de votre décision",
+      "details": "Détails",
+      "how": "Comment Lex l’a calculé",
+      "forecasts": {
+        "title": "Les prévisions de Lex",
+        "lead": "Une fois les dates d’une prévision passées, Lex la vérifie avec ce que vos connexions ont mesuré.",
+        "legend": "{inside} justes · {off} à côté · {cant} impossibles à dire · {waiting} en attente",
+        "word": {
+          "inside": "Juste",
+          "above": "À côté",
+          "below": "À côté",
+          "cant_tell": "Impossible à dire",
+          "waiting": "En attente"
+        },
+        "why": "Pourquoi cette fourchette",
+        "waiting": "{count, plural, one {# encore en attente} many {# encore en attente} other {# encore en attente}}",
+        "how": "Comment les prévisions sont vérifiées"
+      }
     }
   },
   "connections": {
@@ -3584,7 +3709,96 @@
       "chartLabel": "Les {weeks} prochaines semaines · solde à la fin de chaque semaine"
     },
     "how": "Comment ça marche",
-    "details": "Détails"
+    "details": "Détails",
+    "plain": {
+      "title": {
+        "short": "L’argent pourrait manquer {when, select, now {cette semaine} other {la semaine du {day}}}",
+        "clearBuffer": "Votre argent reste au-dessus de {amount} pendant les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}",
+        "clearZero": "Votre compte reste au-dessus de zéro pendant les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}"
+      },
+      "lede": {
+        "clearBuffer": "Même si les ventes sont lentes, le point le plus bas est d’environ {low}, au-dessus des {amount} que vous voulez garder.",
+        "clearZero": "Même si les ventes sont lentes, le point le plus bas est d’environ {low}.",
+        "start": "Vous commencez cette semaine avec {start}.",
+        "startBills": "Vous commencez cette semaine avec {start}, et {bills} de factures partent le {day}.",
+        "startBillsWeek": "Vous commencez cette semaine avec {start}, et {bills} de factures partent dans la semaine.",
+        "bills": "{bills} de factures partent le {day}.",
+        "billsWeek": "{bills} de factures partent la semaine du {day}.",
+        "ends": "Si les ventes sont lentes, vous seriez {lowSign, select, neg {à découvert d’environ {low}} other {à environ {low}}} à la fin de {when, select, now {la semaine} other {la semaine du {day}}} ; si elles sont bonnes, {highSign, select, neg {à découvert d’environ {high}} other {à environ {high}}}.",
+        "bothUnder": "Dans les deux cas, c’est sous les {amount} que vous voulez garder.",
+        "slowUnder": "Si les ventes sont lentes, c’est sous les {amount} que vous voulez garder."
+      },
+      "start": {
+        "told": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex le {day}. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
+        "toldUndated": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
+        "read": "Tout part de {amount} en banque le {day}, {source}.",
+        "readUndated": "Tout part de {amount} en banque, {source}."
+      },
+      "fig": {
+        "startOn": "en banque le {day}, {source}",
+        "start": "en banque, {source}",
+        "lowest": "point le plus bas, {when, select, now {cette semaine} other {semaine du {day}}}, si les ventes sont lentes",
+        "end": "en banque au {day}"
+      },
+      "range": "{low} à {high}",
+      "twelfth": "{item} (un douzième)",
+      "bills": {
+        "on": "Factures le {day}, {total} : {items}",
+        "week": "Factures cette semaine, {total} : {items}"
+      },
+      "diff": {
+        "same": "Pareil qu’aujourd’hui",
+        "less": "{amount} de moins qu’aujourd’hui",
+        "lessRange": "De {low} à {high} de moins qu’aujourd’hui",
+        "more": "{amount} de plus qu’aujourd’hui",
+        "moreRange": "De {low} à {high} de plus qu’aujourd’hui",
+        "mixed": "Entre {less} de moins et {more} de plus qu’aujourd’hui"
+      },
+      "short": {
+        "never": "Jamais à court.",
+        "when": "À court {when, select, now {cette semaine} other {dès la semaine du {day}}} ; le point le plus bas est {lowest} si les ventes sont lentes."
+      },
+      "weeks": {
+        "in": "Entre",
+        "out": "Sort",
+        "left": "Reste à la fin",
+        "thisWeek": "Cette semaine"
+      },
+      "mark": {
+        "overdrawn": "À découvert",
+        "under": "Sous {amount}"
+      },
+      "chart": {
+        "title": "Les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}",
+        "short": "À court",
+        "good": "{amount} si les ventes sont bonnes",
+        "slow": "{amount} si les ventes sont lentes",
+        "line": "{amount} à garder",
+        "zero": "{amount}, un compte vide",
+        "under": "sous ce que vous voulez garder",
+        "overdrawn": "à découvert",
+        "meta": "Solde à la fin de chaque semaine",
+        "noteSpan": "Lentes veut dire des ventes comme vos dernières semaines et des versements au rythme lent ; bonnes veut dire des ventes comme les mêmes semaines l’an dernier.",
+        "note": "Lentes veut dire le bas de ce que montrent vos ventes, avec des versements au rythme lent ; bonnes veut dire le haut.",
+        "slowCol": "Si les ventes sont lentes ({currency})",
+        "goodCol": "Si les ventes sont bonnes ({currency})"
+      },
+      "whatif": {
+        "title": "Essayez une hypothèse",
+        "meta": "Chacune change une seule chose et refait les mêmes semaines.",
+        "change": "Les modifier",
+        "missing": "Il manque un chiffre",
+        "how": "Ce qu’elles supposent",
+        "by": "Au {day} vous auriez <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "Sur quoi cela repose",
+        "line": "{label} : {value}, {source}",
+        "history": "Votre historique de ventes du {from} au {to}.",
+        "assumed": "Ce que Lex suppose"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -5064,6 +5278,26 @@
       "rowsDone": "C’est tout",
       "fieldSkip": "Laisser de côté",
       "stop": "Arrêter ici"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# proposition de {screen} est maintenant dans votre file.} many {# propositions de {screen} sont maintenant dans votre file.} other {# propositions de {screen} sont maintenant dans votre file.}}",
+      "wait": "Chacune attend votre accord, sauf si vous m'avez laissé faire ce type seul dans ses limites.",
+      "approvedOnWord": "{count, plural, one {Fait sur votre parole : j'ai validé # proposition de {screen} :} many {Fait sur votre parole : j'ai validé # propositions de {screen} :} other {Fait sur votre parole : j'ai validé # propositions de {screen} :}}",
+      "carriedEngine": "Une fois validée, ScaleX s'en charge lui-même.",
+      "carriedOwner": "La valider enregistre votre décision ; la mettre en œuvre reste à votre charge.",
+      "carriedMixed": "Une fois validées, ScaleX en met certaines en œuvre et les autres restent à votre charge ; chacune indique laquelle.",
+      "emailStep": "L'e-mail lui-même attend encore votre accord sur {screen}, où vous lisez exactement ce qu'il dit.",
+      "realWritesOff": "Les modifications sur les comptes externes restent désactivées jusqu'à la fin du test de deux semaines sans surveillance ; une proposition validée attend jusque-là.",
+      "stopHint": "Si ce n'est pas ce que vous vouliez, appuyez sur l'arrêt d'urgence dans « En attente de votre décision » et rien ne s'exécute.",
+      "held": "{count, plural, one {Une autre a été retenue par une de vos règles permanentes et ne sera pas exécutée.} many {# autres ont été retenues par vos règles permanentes et ne seront pas exécutées.} other {# autres ont été retenues par vos règles permanentes et ne seront pas exécutées.}}",
+      "nothing": "{screen} n'a rien de nouveau à proposer pour l'instant ; son écran explique pourquoi.",
+      "screen": "Cela se prépare sur {screen}, où vous choisissez exactement ce qui change. Ensuite, cela attend votre accord dans votre file.",
+      "queuedOnly": "C'est rédigé et en attente dans votre file : rien ne s'exécute sur une simple formulation, la validation reste donc nécessaire. La valider enregistre votre décision, mais rien dans ScaleX ne la met encore en œuvre seul : la faire reste à votre charge.",
+      "recordedOnWord": "Validé sur votre parole. Rien dans ScaleX ne le met encore en œuvre seul : la validation enregistre votre décision, et la mise en œuvre reste à votre charge :",
+      "never": {
+        "money": "Déplacer de l'argent nécessite une connexion de paiement, et ScaleX n'en a pas encore. D'ici là, je peux préparer le paiement sur {screen} pour que vous le fassiez vous-même dans votre banque.",
+        "supplier_order": "Modifier ou annuler une commande envoyée à un fournisseur n'est pas encore construit, et la payer nécessite une connexion de paiement que ScaleX n'a pas. Pour l'instant, cela reste entre vous et le fournisseur ; je peux rédiger une nouvelle commande sur {screen}."
+      }
     }
   },
   "mode": {
@@ -7512,7 +7746,7 @@
         "title": "Un changement de prix ({change})",
         "titleMissing": "Un changement de prix",
         "effect": "{change} sur {name}",
-        "change": "Bénéfice de {low} à {high} par semaine à partir de cette semaine, d’après la simulation de prix.",
+        "change": "Bénéfice de {low} à {high} par semaine dès cette semaine, selon la réaction des acheteurs au nouveau prix.",
         "assumption": "Il prend effet cette semaine, et les clients y réagissent comme l’indique la fourchette de la simulation de prix ({source}).",
         "whyCurrency": "La simulation de prix travaille en {pricing} et votre trésorerie est en {cash} ; je ne convertis pas.",
         "whyNothing": "La simulation de prix a besoin d’une de vos offres avec un prix, un coût de revient et le nombre que vous en vendez par mois.",

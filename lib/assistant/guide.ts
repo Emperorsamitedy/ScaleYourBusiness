@@ -100,10 +100,10 @@ export const GUIDE: readonly GuideScreen[] = [
     nav: "cash",
     name: "Cash flow",
     place: "Insights",
-    what: "A forecast of cash week by week from your bank statement and what is known to come in and go out: the lowest point ahead and any week that is tight.",
+    what: "A forecast of cash week by week from your bank statement and what is known to come in and go out, if sales are slow and if they are good: the lowest point ahead and any week that runs short.",
     how: [
-      "To bring it up to date: import a newer bank statement on Connections, under Your own files.",
-      "To set the least you want to keep in the account: Cash flow has a link to that question when none is stated; a week under that line is marked tight.",
+      "To bring it up to date: import a newer bank statement on Connections, under Your own files. When it starts from a balance you gave, the link Update today's balance asks for it again.",
+      "To set the least you want to keep in the account: Cash flow has a link to that question when none is stated; a week under that line is marked Under that amount, and a week that can go below zero is marked Overdrawn.",
       "Public holidays in the weeks ahead are named under the week they fall in, with the law they come from under the table. They change no figure. They show for a business whose country is on the Fact sheet and has a calendar here (Hungary so far); another country is told there is no calendar yet.",
     ],
   },
@@ -162,7 +162,7 @@ export const GUIDE: readonly GuideScreen[] = [
     name: "Competitors",
     place: "Insights",
     what: "The competitors you named or ScaleX found: their prices and pages, read again every Monday.",
-    how: ["To add one: on the Fact sheet, in Competitors, press Find competitors."],
+    how: ["To add one: on the Fact sheet, in Competitors, press Find my competitors."],
   },
   {
     route: "/benchmarks",
@@ -256,11 +256,11 @@ export const GUIDE: readonly GuideScreen[] = [
     nav: "factsheet",
     name: "Fact sheet",
     place: "Your business (the left bar)",
-    what: "Everything ScaleX knows about the business: every fact with its source, its basis and its date. A changed fact keeps its earlier value under it.",
+    what: "Everything ScaleX knows about the business: the questions still open at the top, then every fact with where it came from and its date. A changed fact keeps its earlier value under it.",
     how: [
       "To change a fact: tell Lex the change in one sentence (for example: set our opening hours to 9 to 5 on weekdays) and confirm the card it drafts, or answer the question again in the interview.",
-      "To find a fact: search the record, or pick its section.",
-      "To give the money facts to whoever keeps the books: Money facts, CSV at the top of the Fact sheet.",
+      "To find a fact: Search the facts, or pick its section. Changed this month shows only what changed.",
+      "To give the money facts to whoever keeps the books: Money facts as a spreadsheet, beside Everything Lex knows on the Fact sheet.",
     ],
   },
   {

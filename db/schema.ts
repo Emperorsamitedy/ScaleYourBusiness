@@ -6043,3 +6043,27 @@ export const labellingRecords = pgTable(
     index("labelling_records_item_idx").on(t.content_item_id),
   ],
 );
+
+/**
+ * TASKS-LEX LX-O1 (the owner, 2026-11-29: "approve all of those Lex should be
+ * really powerful"): an approval given in the owner's own words to Lex. One
+ * row per proposal approved that way, naming the signed-in person and the
+ * message that carried the yes. Append-only by trigger (migration 0130),
+ * like the decision log, and ids only (rule 22): erasure never collides.
+ * The engine reads it for one thing: the watch lets an owner-asked action
+ * through (LX-O6).
+ */
+export const promptApprovals = pgTable(
+  "prompt_approvals",
+  {
+    proposal_id: uuid("proposal_id").primaryKey(),
+    profile_id: uuid("profile_id").notNull(),
+    user_id: uuid("user_id").notNull(),
+    /** The owner's message that carried the yes (utterances.id). */
+    utterance_id: uuid("utterance_id").notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("prompt_approvals_profile_idx").on(t.profile_id)],
+);

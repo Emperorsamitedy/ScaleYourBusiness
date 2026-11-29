@@ -1,0 +1,128 @@
+// Approval on the owner's word — TASKS-LEX LX-O1 (the owner, 2026-11-29:
+// "no approve all of those Lex should be really powerful mate").
+//
+// Rule 12 as amended here: a signed-in person who may decide proposals
+// (proposals.decide) can approve one by asking Lex for it in their own
+// words. Lex makes the module's own proposal, approves it through the SAME
+// approveProposal the queue's Approve button calls (so each module's
+// approval side effects run exactly as on a click), records the approval
+// with the person and the message that carried it (prompt_approvals,
+// append-only), and shows back exactly what it approved. Everything after
+// the approval is unchanged: the emergency stop, the real-write gate
+// (SESSION_D_REAL_WRITES), the Trust Ladder, ComplianceGate and the Proof
+// Ledger, in the engine.
+//
+// What it is NOT: a customer's words never approve anything (rule 24 kept;
+// LX-O7 lets Lex read and propose from them, and the yes stays the owner's),
+// and the switch is the owner's: "Lex acts on my word", on by default by the
+// owner's words, off on /watch's Modules card.
+
+import type { Role } from "../auth/role-actions";
+import { roleAllows } from "../auth/role-actions";
+
+/** The account_modules row that switches it (missing row = the default). */
+export const LEX_ACTS_MODULE = "lex_acts";
+/** On unless the owner switches it off: the owner's own words, 2026-11-29. */
+export const LEX_ACTS_DEFAULT_ON = true;
+
+/** Pure: whether the switch is on, from the account's module rows. */
+export function lexActsOnFrom(rows: readonly { module: string; enabled: boolean }[]): boolean {
+  const row = rows.find((r) => r.module === LEX_ACTS_MODULE);
+  return row ? row.enabled : LEX_ACTS_DEFAULT_ON;
+}
+
+export async function lexActsOn(accountId: string): Promise<boolean> {
+  const { and, eq } = await import("drizzle-orm");
+  const { db } = await import("../../db");
+  const { accountModules } = await import("../../db/schema");
+  const rows = await db
+    .select({ module: accountModules.module, enabled: accountModules.enabled })
+    .from(accountModules)
+    .where(
+      and(eq(accountModules.account_id, accountId), eq(accountModules.module, LEX_ACTS_MODULE)),
+    );
+  return lexActsOnFrom(rows);
+}
+
+/**
+ * Pure: may this message's words count as the approval? Only with the
+ * switch on, a signed-in person (an approval carries a name, rule 12), and
+ * a role that may decide proposals at all.
+ */
+export function mayApproveOnWord(args: {
+  on: boolean;
+  userId: string | null;
+  role: Role;
+}): boolean {
+  return args.on && args.userId !== null && roleAllows(args.role, "proposals.decide");
+}
+
+/** Pure: which proposals this person's word may approve. A payment is the owner's alone (rule 26 amended). */
+export function approvableOnWord<T extends { module: string }>(
+  rows: readonly T[],
+  role: Role,
+): T[] {
+  return rows.filter((r) => r.module !== "payments" || roleAllows(role, "payments.prepare"));
+}
+
+export interface ApprovedOnWord {
+  id: string;
+  summary: string;
+}
+
+/**
+ * Approve each proposal on the owner's word, then record that it was. A
+ * proposal that can't be approved (already decided, expired, blocked by a
+ * standing rule) is left as it is and not listed.
+ */
+export async function approveOnWord(args: {
+  profileId: string;
+  userId: string;
+  utteranceId: string;
+  role: Role;
+  proposals: readonly { id: string; module: string; action: unknown }[];
+}): Promise<ApprovedOnWord[]> {
+  const { approveProposal } = await import("../proposals/service");
+  const { db } = await import("../../db");
+  const { promptApprovals } = await import("../../db/schema");
+  const out: ApprovedOnWord[] = [];
+  for (const p of approvableOnWord(args.proposals, args.role)) {
+    try {
+      await approveProposal({ proposalId: p.id, userId: args.userId, profileId: args.profileId });
+    } catch {
+      continue;
+    }
+    await db
+      .insert(promptApprovals)
+      .values({
+        proposal_id: p.id,
+        profile_id: args.profileId,
+        user_id: args.userId,
+        utterance_id: args.utteranceId,
+      })
+      .onConflictDoNothing();
+    const summary = (p.action as { summary?: unknown } | null)?.summary;
+    out.push({ id: p.id, summary: typeof summary === "string" ? summary : "" });
+  }
+  return out;
+}
+
+/**
+ * Whether this proposal was approved on the owner's word (the engine's watch
+ * exemption, LX-O6). It fails closed: if the record can't be read, the
+ * answer is no, and the watch holds.
+ */
+export async function approvedOnWord(proposalId: string): Promise<boolean> {
+  try {
+    const { eq } = await import("drizzle-orm");
+    const { db } = await import("../../db");
+    const { promptApprovals } = await import("../../db/schema");
+    const [row] = await db
+      .select({ id: promptApprovals.proposal_id })
+      .from(promptApprovals)
+      .where(eq(promptApprovals.proposal_id, proposalId));
+    return row !== undefined;
+  } catch {
+    return false;
+  }
+}

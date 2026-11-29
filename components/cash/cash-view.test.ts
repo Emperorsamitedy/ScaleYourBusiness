@@ -12,14 +12,21 @@ import { compareScenarios, defaultChoice } from "../../lib/cash/scenarios";
 import { tightWeek } from "../../lib/cash/warnings";
 import {
   PLANNING_NOTE,
+  billsLine,
   cashChartModel,
+  diffWords,
   cashTiles,
   headLede,
   headTitle,
   headline,
+  plainFigures,
+  plainLede,
+  plainTitle,
   rangeText,
   scenarioColumns,
+  shortWords,
   sourcesLine,
+  weekMark,
   weekRows,
 } from "./cash-view";
 
@@ -138,5 +145,87 @@ describe("P5-10 — the chart model and the tables", () => {
   it("a range prints both ends, a point once", () => {
     expect(rangeText({ low: 310_000, high: 540_000 }, "EUR")).toBe("€3,100 to €5,400");
     expect(rangeText({ low: 310_000, high: 310_049 }, "EUR")).toBe("€3,100");
+  });
+});
+
+describe("said plainly (2026-11-29)", () => {
+  const view = viewOf(forecastCash(tightInputs));
+
+  it("names the short week in the title, and why in the line under it, from the forecast's own figures", () => {
+    expect(view.tight).not.toBeNull();
+    expect(plainTitle(view)).toMatch(/^Money could run short (this week|in the week of )/);
+    const lede = plainLede(view)!;
+    expect(lede).toMatch(
+      /If sales are slow you’d (be about €[\d,]+ overdrawn|have about €[\d,]+ left)/,
+    );
+    expect(lede).not.toMatch(/cautious|hopeful/);
+  });
+
+  it("a clear forecast says what it stays above, and never that it runs short", () => {
+    const calm = forecastCash(baseInputs({ revenue: daily(TODAY, 120, () => 100_000) }));
+    const v = viewOf(calm);
+    if (v.tight === null) {
+      expect(plainTitle(v)).toMatch(/stays above/);
+      expect(plainLede(v)).toMatch(/^Even if sales are slow/);
+    }
+  });
+
+  it("three quiet figures: where it starts, the lowest point if sales are slow, and the end", () => {
+    const figs = plainFigures(ready);
+    expect(figs.map((f) => f.key)).toEqual(["start", "lowest", "end"]);
+    expect(figs[0]!.value).toBe("€5,000");
+    expect(figs[1]!.label).toMatch(/if sales are slow$/);
+    expect(figs[2]!.label).toMatch(/^in the bank by /);
+  });
+
+  it("marks a week overdrawn only below zero, and under the line only below the line", () => {
+    const line = { amount_minor: 100_000, kind: "buffer" as const };
+    expect(weekMark({ low: -1, high: 50 }, line)).toBe("overdrawn");
+    expect(weekMark({ low: 50_000, high: 90_000 }, line)).toBe("under");
+    expect(weekMark({ low: 100_000, high: 200_000 }, line)).toBeNull();
+  });
+
+  it("lists a week's bills with their day and total, and nothing for a week with none", () => {
+    const due = [
+      {
+        key: "a",
+        label: "Rent",
+        amount_minor: 145_000,
+        cadence: "monthly" as const,
+        debt: false,
+        set_aside: false,
+        on: "2026-12-01",
+      },
+      {
+        key: "b",
+        label: "Loan",
+        amount_minor: 45_000,
+        cadence: "monthly" as const,
+        debt: true,
+        set_aside: false,
+        on: "2026-12-01",
+      },
+    ];
+    expect(billsLine({ due }, "EUR")).toBe("Bills on 1 Dec, €1,900: Rent €1,450, Loan €450");
+    expect(billsLine({ due: [] }, "EUR")).toBeNull();
+  });
+
+  it("says a what-if against now in words, less, more, or either way", () => {
+    expect(diffWords({ low: -393_200, high: -630_000 }, "EUR")).toBe(
+      "€3,932 to €6,300 less than now",
+    );
+    expect(diffWords({ low: 514_300, high: 514_300 }, "EUR")).toBe("€5,143 more than now");
+    expect(diffWords({ low: -153_800, high: 114_700 }, "EUR")).toBe(
+      "Between €1,538 less and €1,147 more than now",
+    );
+    expect(diffWords({ low: 0, high: 0 }, "EUR")).toBe("The same as now");
+  });
+
+  it("says when a what-if runs short, or that it never does", () => {
+    const lowest = { index: 0, balance: { low: -839_900, high: -100 } };
+    expect(shortWords({ tight: { index: 0, start: "2026-11-29" }, lowest }, "EUR")).toBe(
+      "Short this week; the lowest point is −€8,399 if sales are slow.",
+    );
+    expect(shortWords({ tight: null, lowest }, "EUR")).toBe("Never short.");
   });
 });

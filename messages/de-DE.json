@@ -1189,6 +1189,62 @@
       "readingPages": "Ihre Seiten werden gelesen",
       "readingPagesNow": "Ihre Seiten werden gelesen…",
       "thatsOne": "Hinzufügen"
+    },
+    "plain": {
+      "title": "Was Lex über {name} weiß",
+      "lede": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und {open, plural, one {# Frage ist} other {# Fragen sind}} noch offen.",
+      "ledeDone": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und nichts ist mehr offen.",
+      "fig": {
+        "fromYou": "von Ihnen genannt",
+        "observed": "gemessen",
+        "derived": "von Lex berechnet",
+        "assumed": "angenommen, bis Sie bestätigen",
+        "unknown": "wissen Sie noch nicht",
+        "skipped": "übersprungen",
+        "unasked": "noch nicht gefragt",
+        "notApplicable": "trifft nicht zu"
+      },
+      "open": {
+        "heading": "Noch offen",
+        "lede": "Ihre Antworten schärfen den Bericht und die Vorschläge von Lex. Jede dauert eine Minute.",
+        "answer": "Antworten"
+      },
+      "all": {
+        "heading": "Alles, was Lex weiß",
+        "chart": "Ihre Zahlen als Diagramm",
+        "back": "Zurück zu den Fakten",
+        "download": "Geldfakten als Tabelle",
+        "earlier": "Frühere Zahlen als Tabelle"
+      },
+      "search": "Fakten durchsuchen",
+      "showEarlier": "Frühere Werte zeigen",
+      "where": {
+        "col": "Woher es kommt",
+        "how": "Wie",
+        "interview": "Sie, im Interview",
+        "estimate": "Sie, im Interview, als Schätzung",
+        "conversation": "Sie, im Gespräch mit Lex",
+        "conversationEstimate": "Sie, im Gespräch mit Lex, als Schätzung",
+        "measuredBy": "Gemessen von {provider}",
+        "measured": "Gemessen über Ihre Verbindung",
+        "readOn": "Gelesen auf {site}",
+        "read": "Im Web gelesen",
+        "worked": "Von Lex berechnet",
+        "document": "Aus einer hochgeladenen Datei",
+        "default": "Startannahme von Lex, bis Sie bestätigen"
+      },
+      "was": "War {value} bis {date}",
+      "wasGap": "Bis {date}: {value}",
+      "value": {
+        "pagesSilent": "Ihre Seiten sagten es nicht",
+        "unknown": "Noch nicht bekannt",
+        "skipped": "Vorerst übersprungen",
+        "notApplicable": "Trifft nicht zu",
+        "unasked": "Noch nicht gefragt"
+      },
+      "caption": "{section}: jeder Fakt mit Wert, Herkunft und dem Datum, ab dem er gilt",
+      "fold": "Wie Lex diese Aufzeichnung führt",
+      "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}."
     }
   },
   "watch": {
@@ -1254,7 +1310,7 @@
     },
     "modules": {
       "label": "Module",
-      "name": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} other {{module}}}",
+      "name": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} lex_acts {Lex handelt auf mein Wort} other {{module}}}",
       "analytics": "Analyse, immer aktiv",
       "rolesNotPeople": "{module, select, team {Team} other {{module}}}: Rollen, nicht Personen",
       "teamLink": "Zur Team-Besetzung"
@@ -1791,6 +1847,75 @@
       "happened": "Was passiert ist: {happened}",
       "foot": "Ich erfasse jede Prognose in dem Moment, in dem ich sie zeige, mit der genannten Spanne, und beurteile sie, sobald ihre Zeit vorbei ist, nur anhand gemessener Zahlen. Ein Urteil lässt sich nicht ändern.",
       "cantTell": "„Nicht feststellbar“ heißt, dass die gemessenen Zahlen fehlten oder etwas dazwischenkam, das in meiner Prognose nicht vorkam, etwa eine Lieferung. Es zählt nie als Treffer."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {Die ausgeführte Änderung hat geholfen} other {Alle # ausgeführten Änderungen haben geholfen}}",
+        "someHelped": "{helped} von {judged} ausgeführten Änderungen haben geholfen",
+        "notYetMeasured": "{count, plural, one {# Änderung wurde ausgeführt; ihr Ergebnis ist noch nicht gemessen} other {# Änderungen wurden ausgeführt; ihre Ergebnisse sind noch nicht gemessen}}",
+        "nothingRan": "Noch ist nichts ausgeführt"
+      },
+      "lede": "Alles, was Lex vorgeschlagen hat, was Sie entschieden haben und was jede Änderung bewirkt hat, das Neueste zuerst.",
+      "figs": {
+        "decided": "Vorschläge entschieden",
+        "ran": "Änderungen ausgeführt",
+        "helped": "haben geholfen",
+        "forecasts": "Prognosen eingetroffen"
+      },
+      "of": "{a} von {b}",
+      "heading": "Alles, das Neueste zuerst",
+      "export": "Als Tabelle herunterladen",
+      "tab": {
+        "everything": "Alles",
+        "decisions": "Entscheidungen",
+        "ran": "Ausgeführt",
+        "measured": "Ergebnisse",
+        "facts": "Aktualisierte Zahlen"
+      },
+      "today": "Heute",
+      "kind": {
+        "proposed": "Lex hat vorgeschlagen",
+        "withheld": "Von Ihrem Limit zurückgehalten",
+        "approved": "Sie haben freigegeben",
+        "declined": "Sie haben abgelehnt",
+        "expired": "Verfallen, nie ausgeführt",
+        "ran": "Lex hat es ausgeführt",
+        "ranYou": "Sie haben es ausgeführt",
+        "measured": "Lex hat gemessen",
+        "superseded": "Zahl aus Ihren Verbindungen aktualisiert",
+        "supersededYou": "Sie haben eine Zahl geändert",
+        "supersededMany": "{count, plural, one {# Zahl aktualisiert} other {# Zahlen aktualisiert}}"
+      },
+      "more": "und {count, plural, one {# weitere} other {# weitere}}",
+      "kept": "Die alten Zahlen bleiben erhalten.",
+      "reason": "„{reason}“",
+      "rule": "Ihre Regel: „{rule}“",
+      "measured": "{dir, select, up {Plus {pct}%} down {Minus {pct}%} other {Keine Veränderung}} gegenüber den Tagen vor der Ausführung.",
+      "verdict": {
+        "helped": "Hat geholfen",
+        "did_nothing": "Hat nichts bewirkt",
+        "backfired": "Hat geschadet",
+        "too_early": "Noch zu früh",
+        "unmeasured": "Nicht gemessen"
+      },
+      "waiting": "Wartet auf Sie",
+      "details": "Details",
+      "how": "Wie Lex das berechnet hat",
+      "forecasts": {
+        "title": "Die Prognosen von Lex",
+        "lead": "Sobald die Tage einer Prognose vorbei sind, prüft Lex sie an dem, was Ihre Verbindungen gemessen haben.",
+        "legend": "{inside} eingetroffen · {off} daneben · {cant} nicht feststellbar · {waiting} noch ausstehend",
+        "word": {
+          "inside": "Eingetroffen",
+          "above": "Daneben",
+          "below": "Daneben",
+          "cant_tell": "Nicht feststellbar",
+          "waiting": "Ausstehend"
+        },
+        "why": "Warum diese Spanne",
+        "waiting": "{count, plural, one {# noch ausstehend} other {# noch ausstehend}}",
+        "how": "Wie Prognosen geprüft werden"
+      }
     }
   },
   "connections": {
@@ -3584,7 +3709,96 @@
       "chartLabel": "Die nächsten {weeks} Wochen · Kontostand am Ende jeder Woche"
     },
     "how": "So funktioniert es",
-    "details": "Einzelheiten"
+    "details": "Einzelheiten",
+    "plain": {
+      "title": {
+        "short": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden",
+        "clearBuffer": "Ihr Geld bleibt die nächsten {weeks, plural, one {# Woche} other {# Wochen}} über {amount}",
+        "clearZero": "Ihr Konto bleibt die nächsten {weeks, plural, one {# Woche} other {# Wochen}} über null"
+      },
+      "lede": {
+        "clearBuffer": "Selbst bei schwachen Verkäufen sinkt es höchstens auf etwa {low}, über den {amount}, die Sie behalten wollen.",
+        "clearZero": "Selbst bei schwachen Verkäufen sinkt es höchstens auf etwa {low}.",
+        "start": "Sie beginnen diese Woche mit {start}.",
+        "startBills": "Sie beginnen diese Woche mit {start}, und am {day} gehen {bills} an Rechnungen ab.",
+        "startBillsWeek": "Sie beginnen diese Woche mit {start}, und im Lauf der Woche gehen {bills} an Rechnungen ab.",
+        "bills": "Am {day} gehen {bills} an Rechnungen ab.",
+        "billsWeek": "In der Woche vom {day} gehen {bills} an Rechnungen ab.",
+        "ends": "Bei schwachen Verkäufen wären Sie am Ende {when, select, now {der Woche} other {der Woche vom {day}}} {lowSign, select, neg {etwa {low} im Minus} other {bei etwa {low}}}; bei guten {highSign, select, neg {etwa {high} im Minus} other {bei etwa {high}}}.",
+        "bothUnder": "So oder so liegt das unter den {amount}, die Sie behalten wollen.",
+        "slowUnder": "Bei schwachen Verkäufen liegt das unter den {amount}, die Sie behalten wollen."
+      },
+      "start": {
+        "told": "Ausgangspunkt sind <b>{amount}</b>, der Kontostand, den Sie Lex am {day} genannt haben. Haben Sie heute mehr oder weniger auf dem Konto, <link>aktualisieren Sie den heutigen Stand</link>, und alles darunter passt sich an.",
+        "toldUndated": "Ausgangspunkt sind <b>{amount}</b>, der Kontostand, den Sie Lex genannt haben. Haben Sie heute mehr oder weniger auf dem Konto, <link>aktualisieren Sie den heutigen Stand</link>, und alles darunter passt sich an.",
+        "read": "Ausgangspunkt sind {amount} auf dem Konto am {day}, {source}.",
+        "readUndated": "Ausgangspunkt sind {amount} auf dem Konto, {source}."
+      },
+      "fig": {
+        "startOn": "auf dem Konto am {day}, {source}",
+        "start": "auf dem Konto, {source}",
+        "lowest": "tiefster Stand, {when, select, now {diese Woche} other {Woche vom {day}}}, bei schwachen Verkäufen",
+        "end": "auf dem Konto am {day}"
+      },
+      "range": "{low} bis {high}",
+      "twelfth": "{item} (ein Zwölftel)",
+      "bills": {
+        "on": "Rechnungen am {day}, {total}: {items}",
+        "week": "Rechnungen diese Woche, {total}: {items}"
+      },
+      "diff": {
+        "same": "Gleich wie jetzt",
+        "less": "{amount} weniger als jetzt",
+        "lessRange": "{low} bis {high} weniger als jetzt",
+        "more": "{amount} mehr als jetzt",
+        "moreRange": "{low} bis {high} mehr als jetzt",
+        "mixed": "Zwischen {less} weniger und {more} mehr als jetzt"
+      },
+      "short": {
+        "never": "Nie knapp.",
+        "when": "Knapp {when, select, now {diese Woche} other {ab der Woche vom {day}}}; der tiefste Stand ist {lowest} bei schwachen Verkäufen."
+      },
+      "weeks": {
+        "in": "Geht ein",
+        "out": "Geht ab",
+        "left": "Bleibt am Ende",
+        "thisWeek": "Diese Woche"
+      },
+      "mark": {
+        "overdrawn": "Im Minus",
+        "under": "Unter {amount}"
+      },
+      "chart": {
+        "title": "Die nächsten {weeks, plural, one {# Woche} other {# Wochen}}",
+        "short": "Knapp",
+        "good": "{amount} bei guten Verkäufen",
+        "slow": "{amount} bei schwachen Verkäufen",
+        "line": "{amount}, die Sie behalten wollen",
+        "zero": "{amount}, ein leeres Konto",
+        "under": "unter dem, was Sie behalten wollen",
+        "overdrawn": "im Minus",
+        "meta": "Kontostand am Ende jeder Woche",
+        "noteSpan": "Schwach heißt Verkäufe wie in Ihren letzten Wochen und Auszahlungen am langsamen Ende; gut heißt Verkäufe wie in denselben Wochen im Vorjahr.",
+        "note": "Schwach heißt das untere Ende dessen, was Ihre Verkäufe zeigen, mit Auszahlungen am langsamen Ende; gut heißt das obere Ende.",
+        "slowCol": "Bei schwachen Verkäufen ({currency})",
+        "goodCol": "Bei guten Verkäufen ({currency})"
+      },
+      "whatif": {
+        "title": "Ein Was-wäre-wenn",
+        "meta": "Jedes ändert genau eine Sache und rechnet dieselben Wochen neu.",
+        "change": "Diese ändern",
+        "missing": "Eine Zahl fehlt",
+        "how": "Was sie annehmen",
+        "by": "Am {day} hätten Sie <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "Worauf das beruht",
+        "line": "{label}: {value}, {source}",
+        "history": "Ihre Verkaufsdaten vom {from} bis {to}.",
+        "assumed": "Was Lex annimmt"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -5064,6 +5278,26 @@
       "rowsDone": "Das ist alles",
       "fieldSkip": "Auslassen",
       "stop": "Hier aufhören"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# Vorschlag aus {screen} liegt jetzt in Ihrer Warteschlange.} other {# Vorschläge aus {screen} liegen jetzt in Ihrer Warteschlange.}}",
+      "wait": "Jeder wartet auf Ihr Ja, außer Sie haben mir erlaubt, diese Art innerhalb ihrer Grenzen selbst zu erledigen.",
+      "approvedOnWord": "{count, plural, one {Auf Ihr Wort erledigt: Ich habe # Vorschlag aus {screen} freigegeben:} other {Auf Ihr Wort erledigt: Ich habe # Vorschläge aus {screen} freigegeben:}}",
+      "carriedEngine": "Nach der Freigabe führt ScaleX ihn selbst aus.",
+      "carriedOwner": "Eine Freigabe hält Ihre Entscheidung fest; ausführen müssen Sie ihn selbst.",
+      "carriedMixed": "Nach der Freigabe führt ScaleX einige davon selbst aus, den Rest erledigen Sie; bei jedem steht, welcher Fall es ist.",
+      "emailStep": "Die E-Mail selbst wartet weiter auf Ihr Ja auf {screen}, wo Sie genau lesen, was darin steht.",
+      "realWritesOff": "Änderungen an externen Konten bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; ein freigegebener Vorschlag wartet so lange.",
+      "stopHint": "Wenn Sie das nicht gemeint haben, drücken Sie auf „Wartet auf Sie“ den Notstopp, und nichts läuft.",
+      "held": "{count, plural, one {Ein weiterer wurde von einer Ihrer festen Regeln zurückgehalten und läuft nicht.} other {# weitere wurden von Ihren festen Regeln zurückgehalten und laufen nicht.}}",
+      "nothing": "{screen} hat gerade nichts Neues vorzuschlagen; die Seite zeigt, warum.",
+      "screen": "Das wird auf {screen} eingerichtet, wo Sie genau wählen, was sich ändert. Danach wartet es in Ihrer Warteschlange auf Ihr Ja.",
+      "queuedOnly": "Es ist aufgeschrieben und wartet in Ihrer Warteschlange: Nichts läuft allein aufgrund einer Formulierung, die Freigabe bleibt also. Eine Freigabe hält Ihre Entscheidung fest, aber nichts in ScaleX führt das bisher selbst aus, also bleibt die Umsetzung bei Ihnen.",
+      "recordedOnWord": "Auf Ihr Wort freigegeben. Nichts in ScaleX führt das bisher selbst aus, die Freigabe hält also Ihre Entscheidung fest, und die Umsetzung bleibt bei Ihnen:",
+      "never": {
+        "money": "Geld zu bewegen braucht eine Zahlungsverbindung, und ScaleX hat noch keine. Bis dahin kann ich auf {screen} eine Zahlung vorbereiten, die Sie selbst bei Ihrer Bank ausführen.",
+        "supplier_order": "Eine an einen Lieferanten gesendete Bestellung zu ändern oder zu stornieren ist noch nicht gebaut, und sie zu bezahlen braucht eine Zahlungsverbindung, die ScaleX nicht hat. Vorerst bleibt das zwischen Ihnen und dem Lieferanten; auf {screen} kann ich eine neue Bestellung entwerfen."
+      }
     }
   },
   "mode": {
@@ -7512,7 +7746,7 @@
         "title": "Eine Preisänderung ({change})",
         "titleMissing": "Eine Preisänderung",
         "effect": "{change} bei {name}",
-        "change": "Gewinn {low} bis {high} pro Woche ab dieser Woche, laut „Preise durchspielen“.",
+        "change": "Gewinn {low} bis {high} pro Woche ab dieser Woche, je nachdem, wie Käufer auf den neuen Preis reagieren.",
         "assumption": "Sie gilt ab dieser Woche, und die Kunden reagieren so, wie es die Spanne von „Preise durchspielen“ sagt ({source}).",
         "whyCurrency": "„Preise durchspielen“ rechnet in {pricing}, Ihre liquiden Mittel sind in {cash}; ich rechne nicht um.",
         "whyNothing": "„Preise durchspielen“ braucht eines Ihrer Angebote mit Preis, Kosten der Erbringung und der Menge, die Sie pro Monat verkaufen.",

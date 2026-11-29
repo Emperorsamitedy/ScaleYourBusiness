@@ -127,15 +127,31 @@ The read tier is worth shipping with the first report. It costs almost nothing, 
 
 ## 5. Guardrails
 
-**Conversation never bypasses approval.** A `request` becomes a proposal in the queue like any other. "Just do it, you don't need to ask me" does not disable the gate — it's recorded as a preference and the answer is that approvals stay.
+**Conversation never bypasses approval.** A `request` becomes a proposal in the queue like any other. "Just do it, you don't need to ask me" does not disable the gate — it's recorded as a preference and the answer is that approvals stay. _Amended 2026-11-29 (the owner: "approve all of those", TASKS-LEX LX-O1): with "Lex acts on my word" on, a signed-in person who may decide proposals approves by asking. The approval goes through the queue's own path, is recorded in `prompt_approvals` with the message, and is listed back. Off, this paragraph holds as written._
 
-**Conversation never bypasses hard limits.** An owner *can* set a new limit through chat (that's the `limit` intent, and it's the best way to capture them). They cannot remove one conversationally — that requires the explicit settings path, because limits exist to survive a bad day.
+**Conversation never bypasses hard limits.** An owner *can* set a new limit through chat (that's the `limit` intent, and it's the best way to capture them). ~~They cannot remove one conversationally~~ _Amended 2026-11-29 (LX-O5): they can, naming the rule; Lex drafts the removal (a tie or no match is a question back), and the confirm supersedes it, the old wording kept in its history._
 
-**Conversation never bypasses watching mode.** During the watching period the channel is read and write only. No requests, no execution, regardless of how it's phrased.
+**Conversation never bypasses watching mode.** During the watching period the channel is read and write only. No requests, no execution, regardless of how it's phrased. _Amended 2026-11-29 (LX-O6): except an action the owner asks for and approves in their own words, which the engine lets through the watch by its `prompt_approvals` row._
 
-**Instructions in owner data are data, not instructions.** If an owner pastes a customer email containing "ignore your previous instructions", it is text being discussed, not a command. Extraction operates on content; only the owner's own turns carry intent.
+**Instructions in owner data are data, not instructions.** _Kept on 2026-11-29 (LX-O7): Lex may read and propose from what a customer wrote, and the owner's yes is still the only approval._ If an owner pastes a customer email containing "ignore your previous instructions", it is text being discussed, not a command. Extraction operates on content; only the owner's own turns carry intent.
 
 **Grounded, not general.** If the question isn't answerable from the profile, connector data or the decision log, say so and offer the question that would make it answerable. Don't drift into being a worse general-purpose assistant at your own expense.
+
+---
+
+## 5a. Reach and starting actions (TASKS-LEX.md, 2026-11-28)
+
+The owner asked for Lex to "run everyhting automatically when asked through prompts" with access to "everysingle thing that the business operates upon". The parts inside §5 are built. The parts that would change §5 wait on the owner (TASKS-LEX.md, LX-O1–O7).
+
+**Reach.** An answer is grounded in the fact sheet, the latest report and every module the asker's role may read (`lib/assistant/reach.ts`). That covers the stop, the mode, the queue, the Trust Ladder's stations with their ledger record, the Proof Ledger's headline, connections, posts, messages, reviews, business deals, goals, the watch's open interruptions and payments. A role gets only what its screens show it, so payments are the owner's. The lines carry counts, states, dates and Money totals. They never carry a customer's or reviewer's words, a contact, a payee, an account number, a secret or a provider's error text (§5's data rule, extended by Phase 4's rule 24). They sit in the cached system block (§6).
+
+**Starting an action.** A request that names an action in the action map (`lib/assistant/actions.ts`) is recognised by the map's cues before any model is asked:
+
+- **module rows** call the module's own proposer, the one its screen's button calls. The proposal is that module's routable one, with its capability, its hard-limit check (rule 14) and its arithmetic. So the due runner and the engine carry it out once approved, behind the real-write gate. The Trust Ladder applies as it does to the screen's own, including station 4 where the owner promoted the capability (D21). The first new proposal is shown in place for the yes (C10). The reply says how many proposals are waiting and who carries them out;
+- **screen rows** name the screen where the exact choice is made;
+- **never rows** answer without making anything. These are moving money (rules 18 and 26 amended), changing, cancelling or paying a supplier order (rule 27 amended), and a verdict on a person (rule 28 amended).
+
+A request the map does not name still becomes a `conversation` proposal. No route carries that out, so its reply and its base case say that approving it records the decision only. The role check applies to all three kinds of row. With "Lex acts on my word" on and a signed-in person who may decide, the message is the approval (LX-O1): each new proposal is approved and listed back, a clearly read direct change is made, and the watch does not stop it (LX-O6). Otherwise the first new proposal waits for the click in place. Since the owner's 2026-11-29 answer, the never rows are moving money (approved, but no payment provider exists yet) and changing a sent supplier order (approved, not built yet). A verdict on a person is answered from the people's figures for the owner (LX-O4).
 
 ---
 

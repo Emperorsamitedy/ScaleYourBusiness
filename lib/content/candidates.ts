@@ -1254,6 +1254,18 @@ export async function pendingCandidates(profileId: string): Promise<number> {
 
 /* ── 3. the owner picks one ── */
 
+/** A picked clip with no planned day is offered for this many days ahead. */
+export const PICK_LEAD_DAYS = 2;
+
+/**
+ * Pure: the day (YYYY-MM-DD) a picked clip is offered for when its shot list
+ * names none. Two days on, so the posting hour is still ahead in every
+ * timezone and the owner has a day to read the proposal.
+ */
+export function pickDefaultDay(now: Date): string {
+  return new Date(now.getTime() + PICK_LEAD_DAYS * 86_400_000).toISOString().slice(0, 10);
+}
+
 export interface PickOutcome {
   candidate_id: string;
   item_id: string;
@@ -1336,6 +1348,10 @@ export async function pickCandidate(args: {
         prompt_sha256: c.prompt_sha256,
       },
       store,
+      // A brief's shot list has no day of its own, and an item with no day is
+      // never offered for publishing. The day is on the publish proposal the
+      // owner reads, and the calendar moves it.
+      scheduledFor: target.scheduled_for ?? pickDefaultDay(now),
       ...(args.limitLlm ? { limitLlm: args.limitLlm } : {}),
       now,
     });

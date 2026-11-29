@@ -1189,6 +1189,62 @@
       "readingPages": "Reading their pages",
       "readingPagesNow": "Reading their pages…",
       "thatsOne": "Add"
+    },
+    "plain": {
+      "title": "What Lex knows about {name}",
+      "lede": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and {open, plural, one {# question is} other {# questions are}} still open.",
+      "ledeDone": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and nothing is left open.",
+      "fig": {
+        "fromYou": "you told Lex",
+        "observed": "measured",
+        "derived": "worked out by Lex",
+        "assumed": "assumed until you confirm",
+        "unknown": "you don’t know yet",
+        "skipped": "you skipped",
+        "unasked": "not asked yet",
+        "notApplicable": "don’t apply"
+      },
+      "open": {
+        "heading": "Still open",
+        "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
+        "answer": "Answer"
+      },
+      "all": {
+        "heading": "Everything Lex knows",
+        "chart": "See your numbers as a chart",
+        "back": "Back to the facts",
+        "download": "Money facts as a spreadsheet",
+        "earlier": "Earlier figures as a spreadsheet"
+      },
+      "search": "Search the facts",
+      "showEarlier": "Show earlier values",
+      "where": {
+        "col": "Where it came from",
+        "how": "How",
+        "interview": "You, in the interview",
+        "estimate": "You, in the interview, as an estimate",
+        "conversation": "You, talking with Lex",
+        "conversationEstimate": "You, talking with Lex, as an estimate",
+        "measuredBy": "Measured by {provider}",
+        "measured": "Measured by your connection",
+        "readOn": "Read on {site}",
+        "read": "Read on the web",
+        "worked": "Worked out by Lex",
+        "document": "From a file you uploaded",
+        "default": "Lex’s starting assumption until you confirm"
+      },
+      "was": "Was {value} until {date}",
+      "wasGap": "Until {date}: {value}",
+      "value": {
+        "pagesSilent": "Their pages didn’t say",
+        "unknown": "Not known yet",
+        "skipped": "Skipped for now",
+        "notApplicable": "Doesn’t apply",
+        "unasked": "Not asked yet"
+      },
+      "caption": "{section}: every fact with its value, where it came from and the date it holds from",
+      "fold": "How Lex keeps this record",
+      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
     }
   },
   "watch": {
@@ -1254,7 +1310,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} lex_acts {Lex acts on my word} other {{module}}}",
       "analytics": "analytics, always on",
       "rolesNotPeople": "{module, select, team {team} other {{module}}}, roles not people",
       "teamLink": "See the team screen"
@@ -1791,6 +1847,75 @@
       "happened": "What happened: {happened}",
       "foot": "I record each forecast the moment I show it, with the range I gave, and grade it once its time has passed, from measured figures only. A grade can’t be changed.",
       "cantTell": "“Can’t tell” means the measured figures weren’t there, or something I didn’t forecast got in the way, such as a delivery. It never counts as right."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {The change that ran has helped} other {All # changes that ran have helped}}",
+        "someHelped": "{helped} of {judged} changes that ran have helped",
+        "notYetMeasured": "{count, plural, one {# change has run; its result isn't measured yet} other {# changes have run; their results aren't measured yet}}",
+        "nothingRan": "Nothing has run yet"
+      },
+      "lede": "Everything Lex suggested, what you decided, and what each change did, newest first.",
+      "figs": {
+        "decided": "suggestions decided",
+        "ran": "changes ran",
+        "helped": "helped",
+        "forecasts": "forecasts came true"
+      },
+      "of": "{a} of {b}",
+      "heading": "Everything, newest first",
+      "export": "Download as a spreadsheet",
+      "tab": {
+        "everything": "Everything",
+        "decisions": "Decisions",
+        "ran": "What ran",
+        "measured": "Results",
+        "facts": "Figures updated"
+      },
+      "today": "Today",
+      "kind": {
+        "proposed": "Lex suggested",
+        "withheld": "Held back by your limit",
+        "approved": "You approved",
+        "declined": "You declined",
+        "expired": "Lapsed, never ran",
+        "ran": "Lex ran it",
+        "ranYou": "You ran it",
+        "measured": "Lex measured",
+        "superseded": "Figure updated from your connections",
+        "supersededYou": "You changed a figure",
+        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}"
+      },
+      "more": "and {count, plural, one {# more} other {# more}}",
+      "kept": "The old figures are kept.",
+      "reason": "“{reason}”",
+      "rule": "Your rule: “{rule}”",
+      "measured": "{dir, select, up {Up {pct}%} down {Down {pct}%} other {No change}} against the days before it ran.",
+      "verdict": {
+        "helped": "Helped",
+        "did_nothing": "Did nothing",
+        "backfired": "Backfired",
+        "too_early": "Too early to say",
+        "unmeasured": "Not measured"
+      },
+      "waiting": "Waiting for you",
+      "details": "Details",
+      "how": "How Lex worked this out",
+      "forecasts": {
+        "title": "Lex's forecasts",
+        "lead": "Once a forecast's dates pass, Lex checks it against what your connections measured.",
+        "legend": "{inside} came true · {off} off · {cant} couldn't tell · {waiting} still waiting",
+        "word": {
+          "inside": "Came true",
+          "above": "Off",
+          "below": "Off",
+          "cant_tell": "Couldn't tell",
+          "waiting": "Waiting"
+        },
+        "why": "Why this range",
+        "waiting": "{count, plural, one {# still waiting} other {# still waiting}}",
+        "how": "How forecasts are checked"
+      }
     }
   },
   "connections": {
@@ -3584,7 +3709,96 @@
       "chartLabel": "The next {weeks} weeks · balance at each week's end"
     },
     "how": "How this works",
-    "details": "Details"
+    "details": "Details",
+    "plain": {
+      "title": {
+        "short": "Money could run short {when, select, now {this week} other {in the week of {day}}}",
+        "clearBuffer": "Your money stays above {amount} for the next {weeks, plural, one {# week} other {# weeks}}",
+        "clearZero": "Your balance stays above zero for the next {weeks, plural, one {# week} other {# weeks}}"
+      },
+      "lede": {
+        "clearBuffer": "Even if sales are slow, the lowest it goes is about {low}, above the {amount} you want to keep.",
+        "clearZero": "Even if sales are slow, the lowest it goes is about {low}.",
+        "start": "You start this week with {start}.",
+        "startBills": "You start this week with {start}, and {bills} of bills go out on {day}.",
+        "startBillsWeek": "You start this week with {start}, and {bills} of bills go out during it.",
+        "bills": "{bills} of bills go out on {day}.",
+        "billsWeek": "{bills} of bills go out in the week of {day}.",
+        "ends": "If sales are slow you’d {lowSign, select, neg {be about {low} overdrawn} other {have about {low} left}} by the end of {when, select, now {the week} other {the week of {day}}}; if they’re good, {highSign, select, neg {about {high} overdrawn} other {about {high}}}.",
+        "bothUnder": "Either way it’s under the {amount} you want to keep.",
+        "slowUnder": "If sales are slow, that’s under the {amount} you want to keep."
+      },
+      "start": {
+        "told": "This starts from <b>{amount}</b>, the balance you gave Lex on {day}. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "toldUndated": "This starts from <b>{amount}</b>, the balance you gave Lex. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "read": "This starts from {amount} in the bank on {day}, {source}.",
+        "readUndated": "This starts from {amount} in the bank, {source}."
+      },
+      "fig": {
+        "startOn": "in the bank on {day}, {source}",
+        "start": "in the bank, {source}",
+        "lowest": "lowest point, {when, select, now {this week} other {week of {day}}}, if sales are slow",
+        "end": "in the bank by {day}"
+      },
+      "range": "{low} to {high}",
+      "twelfth": "{item} (a twelfth)",
+      "bills": {
+        "on": "Bills on {day}, {total}: {items}",
+        "week": "Bills this week, {total}: {items}"
+      },
+      "diff": {
+        "same": "The same as now",
+        "less": "{amount} less than now",
+        "lessRange": "{low} to {high} less than now",
+        "more": "{amount} more than now",
+        "moreRange": "{low} to {high} more than now",
+        "mixed": "Between {less} less and {more} more than now"
+      },
+      "short": {
+        "never": "Never short.",
+        "when": "Short {when, select, now {this week} other {from the week of {day}}}; the lowest point is {lowest} if sales are slow."
+      },
+      "weeks": {
+        "in": "Comes in",
+        "out": "Goes out",
+        "left": "Left at the end",
+        "thisWeek": "This week"
+      },
+      "mark": {
+        "overdrawn": "Overdrawn",
+        "under": "Under {amount}"
+      },
+      "chart": {
+        "title": "The next {weeks, plural, one {# week} other {# weeks}}",
+        "short": "Short",
+        "good": "{amount} if sales are good",
+        "slow": "{amount} if sales are slow",
+        "line": "{amount} you want to keep",
+        "zero": "{amount}, nothing in the bank",
+        "under": "under what you want to keep",
+        "overdrawn": "overdrawn",
+        "meta": "Balance at the end of each week",
+        "noteSpan": "Slow means sales like your recent weeks and payouts at the slow end; good means sales like the same weeks last year.",
+        "note": "Slow means the low end of what your own sales show, with payouts at the slow end; good means the high end.",
+        "slowCol": "If sales are slow ({currency})",
+        "goodCol": "If sales are good ({currency})"
+      },
+      "whatif": {
+        "title": "Try a what-if",
+        "meta": "Each one changes a single thing and runs the same weeks again.",
+        "change": "Change these",
+        "missing": "Needs a figure",
+        "how": "What these assume",
+        "by": "By {day} you’d have <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "What this is built on",
+        "line": "{label}: {value}, {source}",
+        "history": "Your sales history from {from} to {to}.",
+        "assumed": "What Lex assumes"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -5064,6 +5278,26 @@
       "rowsDone": "That's all",
       "fieldSkip": "Leave this out",
       "stop": "Stop here"
+    },
+    "lex": {
+      "queued": "{count, plural, one {# proposal from {screen} is now in your queue.} other {# proposals from {screen} are now in your queue.}}",
+      "wait": "Each one waits for your yes, unless you've let me do that kind on my own within its limits.",
+      "approvedOnWord": "{count, plural, one {Done on your word: I approved # proposal from {screen}:} other {Done on your word: I approved # proposals from {screen}:}}",
+      "carriedEngine": "Once approved, ScaleX carries it out itself.",
+      "carriedOwner": "Approving one records your decision; carrying it out stays with you.",
+      "carriedMixed": "Once approved, ScaleX carries some of these out and the rest stay with you; each one says which.",
+      "emailStep": "The email itself still waits for your yes on {screen}, where you read exactly what it says.",
+      "realWritesOff": "Changes to outside accounts stay switched off until the two-week unattended test finishes, so an approved one waits until then.",
+      "stopHint": "If that's not what you meant, press the emergency stop on Waiting for you and nothing runs.",
+      "held": "{count, plural, one {# more was held back by one of your standing rules and won't run.} other {# more were held back by your standing rules and won't run.}}",
+      "nothing": "{screen} has nothing new to propose right now; its screen shows why.",
+      "screen": "That one is set up on {screen}, where you choose exactly what changes. Then it waits in your queue for your yes.",
+      "queuedOnly": "It's written up and waiting in your queue: nothing runs on phrasing alone, so the approval stays. Approving it records your decision, but nothing in ScaleX carries this one out by itself yet, so the doing stays with you.",
+      "recordedOnWord": "Approved on your word. Nothing in ScaleX carries this one out by itself yet, so the approval records your decision and the doing stays with you:",
+      "never": {
+        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank.",
+        "supplier_order": "Changing or cancelling an order you've sent to a supplier isn't built yet, and paying one needs a link to a payment provider that ScaleX doesn't have. For now that stays between you and the supplier; I can draft a new order on {screen}."
+      }
     }
   },
   "mode": {
@@ -7512,7 +7746,7 @@
         "title": "A price change ({change})",
         "titleMissing": "A price change",
         "effect": "{change} on {name}",
-        "change": "Profit {low} to {high} a week from this week, from what-if pricing.",
+        "change": "Profit {low} to {high} a week from this week, depending on how buyers answer the new price.",
         "assumption": "It takes effect this week, and customers answer it as what-if pricing's band says ({source}).",
         "whyCurrency": "What-if pricing works in {pricing} and your cash is in {cash}; I don't convert.",
         "whyNothing": "What-if pricing needs one of your offers with a price, a cost to deliver and the number you sell a month.",

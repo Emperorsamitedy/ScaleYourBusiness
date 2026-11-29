@@ -90,6 +90,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       await requestLocale(),
       // The screen they asked from: used only if it is one of the guide's.
       typeof body.path === "string" ? body.path.slice(0, 200) : null,
+      // TASKS-LEX LX-O1: only a signed-in person's words can approve.
+      access.session?.user_id ?? null,
     );
     return NextResponse.json({
       intent: outcome.intent,

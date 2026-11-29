@@ -18,9 +18,9 @@
 //   prepare "proposal"  one click puts it in the approval queue — it
 //                       changes what customers see or what gets published,
 //                       so it waits for a yes there (rule 12)
-//   prepare "link"      only a link: it needs the owner's own login, or
-//                       the explicit settings path (a limit is never
-//                       removed from chat, conversation-channel §5)
+//   prepare "link"      only a link: it needs the owner's own login
+//                       (a limit IS removed from chat since 2026-11-29,
+//                       TASKS-LEX LX-O5)
 //
 // `section` names the element the deep link scrolls to and marks; a
 // "{slot}" in it is filled per change (the fact's key, the goal's id).
@@ -186,15 +186,15 @@ export const CHANGE_CATALOGUE: readonly CatalogueEntry[] = [
     route: "/profile",
     section: "fact-goals.owner_boundaries",
     target: "goals.owner_boundaries",
-    prepare: "link",
-    confirm: null,
+    prepare: "direct",
+    confirm: "Remove this rule",
     signed_in: false,
     role_action: "profile.edit",
     cues: [
       /\b(remove|drop|delete|lift|scrap|cancel|undo|forget)\b[^.?!]{0,30}\b(rule|limit|boundary|boundaries)\b/i,
       /\bwe can (discount|advertise|cold[- ]call)\b/i,
     ],
-    note: "A limit can be set in chat and never removed in chat: limits exist to survive a bad day, so removing one is your explicit change to the answer.",
+    note: "Removing a rule is your change to the answer (LX-O5, the owner 2026-11-29): it supersedes the rule, and the old wording stays in its history.",
   },
   {
     kind: "standing_rule",
@@ -330,7 +330,13 @@ export function deepLink(entry: CatalogueEntry, slot?: string | null): string {
 export function entryOwningField(fieldKey: string): CatalogueEntry | null {
   return (
     CHANGE_CATALOGUE.find(
-      (e) => e.kind !== "fact_value" && e.prepare !== "link" && e.target === fieldKey,
+      // The removal row shares the boundaries field with the rule row; writing
+      // the field is the rule row's (LX-O5 made the removal "direct").
+      (e) =>
+        e.kind !== "fact_value" &&
+        e.kind !== "standing_rule_remove" &&
+        e.prepare !== "link" &&
+        e.target === fieldKey,
     ) ?? null
   );
 }
