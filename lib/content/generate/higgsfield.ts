@@ -44,6 +44,7 @@ import type {
   GenerationRequest,
   JobCheck,
   MediaProvider,
+  ReferenceImage,
   SubmittedJob,
 } from "./provider";
 import { GENERATED_CLIP_SECONDS, ProviderError } from "./provider";
@@ -93,6 +94,26 @@ export interface HiggsfieldOptions {
 export type HiggsfieldStatus =
   "queued" | "in_progress" | "completed" | "failed" | "nsfw" | "canceled";
 
+/** What POST /files/generate-upload-url answers (specs/higgsfield-api-v1.md). */
+interface UploadGrantBody {
+  public_url?: unknown;
+  upload_url?: unknown;
+  upload_headers?: unknown;
+}
+
+/** A product photo is a few MB; Higgsfield states no limit, so SYB sets its own. */
+export const HIGGSFIELD_MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Pure: the image-to-video endpoint beside a text-to-video one
+ * ("kling-video/v3.0/pro/text-to-video" → ".../image-to-video"), or null
+ * when the model has no such twin SYB knows the body of.
+ */
+export function higgsfieldImageModel(model: string): string | null {
+  if (!model.startsWith("kling-video/") || !model.endsWith("/text-to-video")) return null;
+  return `${model.slice(0, -"/text-to-video".length)}/image-to-video`;
+}
+
 interface StatusBody {
   status?: unknown;
   request_id?: unknown;
@@ -115,13 +136,23 @@ export function higgsfieldPrice(usdMicrosPerSecond: number, seconds: number): Mo
  */
 export function higgsfieldBody(
   model: string,
-  req: Pick<GenerationRequest, "prompt" | "instruction" | "aspect" | "seconds">,
+  req: Pick<GenerationRequest, "prompt" | "instruction" | "aspect" | "seconds" | "image_url">,
   maxChars: number = HIGGSFIELD_LIMITS.max_prompt_chars,
 ): Record<string, unknown> {
   // The fixed instruction always goes; the prompt gives way when the two are too long together.
   const room = maxChars - req.instruction.length - 2;
   const prompt =
     req.prompt.length > room ? `${req.prompt.slice(0, Math.max(0, room - 1))}…` : req.prompt;
+  if (req.image_url) {
+    // Kling 3.0 image to video: the image is the first frame and sets the
+    // frame's shape, so no aspect_ratio is documented or sent.
+    return {
+      image_url: req.image_url,
+      prompt: `${prompt}\n\n${req.instruction}`,
+      duration: req.seconds ?? GENERATED_CLIP_SECONDS,
+      sound: "off",
+    };
+  }
   const body: Record<string, unknown> = {
     prompt: `${prompt}\n\n${req.instruction}`,
     duration: req.seconds ?? GENERATED_CLIP_SECONDS,
@@ -180,6 +211,7 @@ export function higgsfieldMediaProvider(opts: HiggsfieldOptions): MediaProvider 
   const vetUrl = opts.vetUrl ?? vetAddresses;
   const key = opts.key;
   const model = opts.model;
+  const imageModel = higgsfieldImageModel(model);
   const auth = key ? `Key ${key.id}:${key.secret}` : "";
   const priceOf = (seconds = GENERATED_CLIP_SECONDS) =>
     higgsfieldPrice(opts.usd_micros_per_second, seconds);
@@ -190,12 +222,20 @@ export function higgsfieldMediaProvider(opts: HiggsfieldOptions): MediaProvider 
     doFetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
 
   async function post(req: GenerationRequest, idempotencyKey: string): Promise<StatusBody> {
-    const body = JSON.stringify(higgsfieldBody(model, req, limits.max_prompt_chars));
+    // A clip that starts from the owner's photo goes to the model's image-to-video twin.
+    const endpoint = req.image_url ? imageModel : model;
+    if (!endpoint) {
+      throw new ProviderError(`Higgsfield's model "${model}" can't start a clip from a photo here`);
+    }
+    if (req.image_url && !req.image_url.startsWith("https://")) {
+      throw new ProviderError("the photo's address at Higgsfield isn't usable");
+    }
+    const body = JSON.stringify(higgsfieldBody(endpoint, req, limits.max_prompt_chars));
     let lastError = "Higgsfield didn't answer";
     for (let n = 1; n <= limits.max_submits; n++) {
       let res: Response;
       try {
-        res = await call(`${HIGGSFIELD_ORIGIN}/${model}`, {
+        res = await call(`${HIGGSFIELD_ORIGIN}/${endpoint}`, {
           method: "POST",
           headers: {
             authorization: auth,
@@ -223,7 +263,7 @@ export function higgsfieldMediaProvider(opts: HiggsfieldOptions): MediaProvider 
         );
       }
       if (res.status === 404) {
-        throw new ProviderError(`Higgsfield doesn't offer the model "${model}" to this account`);
+        throw new ProviderError(`Higgsfield doesn't offer the model "${endpoint}" to this account`);
       }
       if (res.status === 400 || res.status === 422) {
         throw new ProviderError(`Higgsfield refused the request: ${detail}`);
@@ -286,6 +326,82 @@ export function higgsfieldMediaProvider(opts: HiggsfieldOptions): MediaProvider 
       throw new ProviderError("Higgsfield returned something that isn't an MP4 video", charged);
     }
     return bytes;
+  }
+
+  /**
+   * Two steps, as documented: ask for an upload address with the key, then
+   * PUT the file there WITHOUT the key (it is presigned storage, not the
+   * API). Nothing is billed.
+   */
+  async function uploadImage(image: ReferenceImage): Promise<string> {
+    if (!key) throw new ProviderError(HIGGSFIELD_NO_KEY);
+    if (image.bytes.byteLength === 0 || image.bytes.byteLength > HIGGSFIELD_MAX_IMAGE_BYTES) {
+      throw new ProviderError("the photo is empty or larger than 10 MB");
+    }
+    let grant: UploadGrantBody;
+    try {
+      const res = await call(`${HIGGSFIELD_ORIGIN}/files/generate-upload-url`, {
+        method: "POST",
+        headers: {
+          authorization: auth,
+          "content-type": "application/json",
+          accept: "application/json",
+        },
+        body: JSON.stringify({ content_type: image.content_type }),
+      });
+      if (res.status === 401) {
+        throw new ProviderError(
+          "Higgsfield refused the API key: check HIGGSFIELD_API_KEY and HIGGSFIELD_API_SECRET",
+        );
+      }
+      if (!res.ok) {
+        throw new ProviderError(`Higgsfield wouldn't take the photo (${await detailOf(res)})`, {
+          retryable: res.status >= 500 || res.status === 429,
+        });
+      }
+      grant = (await res.json()) as UploadGrantBody;
+    } catch (error) {
+      if (error instanceof ProviderError) throw error;
+      throw new ProviderError("Higgsfield didn't answer about the photo", { retryable: true });
+    }
+    const publicUrl = grant.public_url;
+    const uploadUrl = grant.upload_url;
+    if (
+      typeof publicUrl !== "string" ||
+      typeof uploadUrl !== "string" ||
+      !publicUrl.startsWith("https://") ||
+      !uploadUrl.startsWith("https://")
+    ) {
+      throw new ProviderError("Higgsfield gave no usable address for the photo");
+    }
+    // The storage host isn't Higgsfield's API: vetted like the delivery URL, and never sent the key.
+    try {
+      await vetUrl(new URL(uploadUrl));
+    } catch {
+      throw new ProviderError("Higgsfield's upload address doesn't look safe to use");
+    }
+    const headers: Record<string, string> = { "content-type": image.content_type };
+    if (grant.upload_headers && typeof grant.upload_headers === "object") {
+      for (const [k, v] of Object.entries(grant.upload_headers as Record<string, unknown>)) {
+        if (typeof v === "string" && k.toLowerCase() !== "authorization") headers[k] = v;
+      }
+    }
+    let put: Response;
+    try {
+      put = await call(
+        uploadUrl,
+        { method: "PUT", headers, body: image.bytes as BodyInit, redirect: "error" },
+        limits.download_timeout_ms,
+      );
+    } catch {
+      throw new ProviderError("the photo couldn't be handed to Higgsfield", { retryable: true });
+    }
+    if (!put.ok) {
+      throw new ProviderError(`the photo couldn't be handed to Higgsfield (HTTP ${put.status})`, {
+        retryable: put.status >= 500 || put.status === 429,
+      });
+    }
+    return publicUrl;
   }
 
   return {
@@ -409,6 +525,8 @@ export function higgsfieldMediaProvider(opts: HiggsfieldOptions): MediaProvider 
           request_id: job.request_id,
         };
       },
+
+      ...(imageModel ? { uploadImage } : {}),
 
       async cancel(job): Promise<boolean> {
         if (!key || !onHiggsfieldHost(job.cancel_url)) return false;

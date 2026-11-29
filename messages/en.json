@@ -1632,6 +1632,7 @@
       "goLive": "Put the ad live",
       "pause": "Pause “{name}”",
       "raise": "Raise “{name}” by {pct} %",
+      "resume": "Resume “{name}”",
       "send": "{count, plural, one {Send to # customer} other {Send to # customers}}",
       "publish": "Publish to {platform}"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "{amount} a day",
       "pausedNothing": "paused · nothing spent",
       "raisedTo": "about {amount} a day (+{pct} %)",
+      "stoppedFor": "stopped · nothing spent for {days, plural, one {# day} other {# days}}",
+      "resumedAt": "about {amount} a day again",
       "audience": "Audience",
       "nobody": "nobody",
       "people": "{count, plural, one {{n} person} other {{n} people}}",

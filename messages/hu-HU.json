@@ -1632,6 +1632,7 @@
       "goLive": "A hirdetés élesítése",
       "pause": "„{name}” szüneteltetése",
       "raise": "„{name}” emelése {pct} százalékkal",
+      "resume": "„{name}” folytatása",
       "send": "{count, plural, one {Küldés # ügyfélnek} other {Küldés # ügyfélnek}}",
       "publish": "Közzététel itt: {platform}"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "napi {amount}",
       "pausedNothing": "szüneteltetve · semmi sincs elköltve",
       "raisedTo": "körülbelül napi {amount} (+{pct} %)",
+      "stoppedFor": "leállítva · {days, plural, one {# napja} other {# napja}} semmi sincs elköltve",
+      "resumedAt": "ismét körülbelül napi {amount}",
       "audience": "Közönség",
       "nobody": "senki",
       "people": "{count, plural, one {{n} fő} other {{n} fő}}",

@@ -1795,6 +1795,7 @@
       "goLive": "Activar el anuncio",
       "pause": "Pausar «{name}»",
       "raise": "Subir «{name}» un {pct} %",
+      "resume": "Reanudar «{name}»",
       "send": "{count, plural, one {Enviar a # cliente} many {Enviar a # clientes} other {Enviar a # clientes}}",
       "publish": "Publicar en {platform}"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "{amount} al día",
       "pausedNothing": "en pausa · no se ha gastado nada",
       "raisedTo": "unos {amount} al día (+{pct} %)",
+      "stoppedFor": "detenida · nada gastado en {days, plural, one {# día} many {# días} other {# días}}",
+      "resumedAt": "de nuevo unos {amount} al día",
       "audience": "Público",
       "nobody": "nadie",
       "people": "{count, plural, one {{n} persona} many {{n} personas} other {{n} personas}}",

@@ -39,6 +39,7 @@ import {
   mediaGenerations,
   proposals,
   users,
+  libraryAssets,
 } from "../../db/schema";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
@@ -48,6 +49,7 @@ import type { SourceRef } from "../core/source-ref";
 import { HIGGSFIELD_DEFAULTS } from "../env";
 import { connectForExecution, expectedExecutionScopes } from "../execution/connections";
 import { bootstrapIntake } from "../intake/service";
+import { addAsset } from "../growth/library";
 import { growthReady } from "../growth/test-support";
 import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -84,7 +86,7 @@ import {
 import type { MediaStore } from "./media";
 import { memoryMediaStore } from "./media";
 import { mediaOf } from "./media-item";
-import { SHOT_ANGLES } from "./video-prompt";
+import { PHOTO_ANGLES, SHOT_ANGLES } from "./video-prompt";
 
 const run = promisify(execFile);
 const limitsLlm: LimitLlm = async () => ({ text: JSON.stringify({ limits: [] }), calls: [] });
@@ -249,6 +251,7 @@ afterAll(async () => {
   if (ids.length > 0) {
     await db.delete(mediaCandidates).where(inArray(mediaCandidates.profile_id, ids));
     await db.delete(mediaGenerations).where(inArray(mediaGenerations.profile_id, ids));
+    await db.delete(libraryAssets).where(inArray(libraryAssets.profile_id, ids));
     await db.delete(footageClips).where(inArray(footageClips.profile_id, ids));
     await db.delete(contentItems).where(inArray(contentItems.profile_id, ids));
     await db.delete(proposals).where(inArray(proposals.profile_id, ids));
@@ -1124,5 +1127,217 @@ describe.skipIf(!ffmpegAvailable())("P6-03 — generating and picking", () => {
     await expect(
       db.insert(mediaCandidates).values({ ...row, label: LABEL }),
     ).resolves.toBeDefined();
+  });
+});
+
+/* ── P6-03b: a set that starts from the owner's own photo ── */
+
+const PHOTO_PUBLIC = "https://files.higgsfield.test/in/loaf.jpg";
+const PHOTO_UPLOAD = "https://storage.higgsfield.test/put/loaf.jpg?sig=abc";
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 9, 9, 9, 9]);
+
+/** fakeHiggsfield plus its two upload steps. */
+function withUploads(api: ReturnType<typeof fakeHiggsfield>) {
+  const uploads: { url: string; method: string; key: boolean; bytes: number }[] = [];
+  const fetch: HttpFetch = async (url, init) => {
+    const headers = (init.headers ?? {}) as Record<string, string>;
+    const upload = url === `${HIGGSFIELD_ORIGIN}/files/generate-upload-url` || url === PHOTO_UPLOAD;
+    if (!upload) return api.fetch(url, init);
+    uploads.push({
+      url,
+      method: init.method ?? "GET",
+      key: "authorization" in headers,
+      bytes: init.body instanceof Uint8Array ? init.body.byteLength : 0,
+    });
+    if (url === PHOTO_UPLOAD) return new Response(null, { status: 200 });
+    return Response.json({ public_url: PHOTO_PUBLIC, upload_url: PHOTO_UPLOAD });
+  };
+  return { fetch, uploads };
+}
+
+/** A photo in the bakery's library, stored where the generation reads it back. */
+async function libraryPhoto(
+  profileId: string,
+  store: MediaStore,
+  opts: { description: string; person?: boolean },
+) {
+  const stored = await store.put(
+    `library/${profileId}/${Math.random().toString(16).slice(2)}.jpg`,
+    JPEG,
+    "image/jpeg",
+  );
+  return addAsset({
+    profileId,
+    kind: "photo",
+    url: stored.url,
+    contentType: "image/jpeg",
+    description: opts.description,
+    shotBy: "the owner",
+    personAppears: opts.person ?? false,
+  });
+}
+
+describe("P6-03b — proposing from the owner's photo", () => {
+  it("starts from the newest photo with no person in it, and says so; a photo of a person is never used", async () => {
+    const b = await bakery();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const api = fakeHiggsfield();
+    const up = withUploads(api);
+    const setup = higgsfield(up.fetch);
+
+    // Failing case: the only photo shows a person, so the set is made from words.
+    const other = await bakery();
+    const otherList = await other.shotList();
+    await libraryPhoto(other.profile_id, store, {
+      description: "Anna shaping loaves",
+      person: true,
+    });
+    const words = await proposeGeneration({
+      profileId: other.profile_id,
+      itemId: otherList.id,
+      media: "video",
+      setup,
+      limitLlm: limitsLlm,
+    });
+    const wd = (words.action as { detail: { reference: unknown; prompts: string[] } }).detail;
+    expect(wd.reference).toBeNull();
+    expect(wd.prompts[0]).toContain(SHOT_ANGLES[0]);
+
+    // A person's photo beside it changes nothing: the person-free one is used.
+    await libraryPhoto(b.profile_id, store, { description: "Anna at the oven", person: true });
+
+    const loaf = await libraryPhoto(b.profile_id, store, {
+      description: "The rye loaf on the counter",
+    });
+    const p = await proposeGeneration({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      media: "video",
+      setup,
+      limitLlm: limitsLlm,
+    });
+    const action = p.action as {
+      summary: string;
+      detail: { reference: Record<string, unknown>; prompts: string[]; rationale: string };
+    };
+    expect(action.summary).toContain('starting from your photo "The rye loaf on the counter"');
+    expect(action.detail.reference).toEqual({
+      asset_id: loaf.id,
+      description: "The rye loaf on the counter",
+      shot_by: "the owner",
+      person_appears: false,
+    });
+    expect(action.detail.rationale).toContain("starts from your own photo");
+    action.detail.prompts.forEach((prompt, i) => {
+      expect(prompt).toContain("Start from the supplied photo");
+      expect(prompt).toContain("The rye loaf on the counter");
+      expect(prompt).toContain(PHOTO_ANGLES[i]);
+      expect(prompt).toContain("Sourdough bread and pastries");
+    });
+    // Proposing hands nothing to the provider.
+    expect(up.uploads).toHaveLength(0);
+    expect(api.sent).toHaveLength(0);
+  });
+});
+
+describe.skipIf(!ffmpegAvailable())("P6-03b — generating from the owner's photo", () => {
+  it("hands the photo over once, without the key on the storage host, and every clip starts from it", async () => {
+    const b = await bakery();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const api = fakeHiggsfield();
+    const up = withUploads(api);
+    const setup = higgsfield(up.fetch);
+    const loaf = await libraryPhoto(b.profile_id, store, { description: "The rye loaf" });
+    const p = await proposeGeneration({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      media: "video",
+      setup,
+      limitLlm: limitsLlm,
+    });
+    await b.approve(p.id);
+    const out = await generateFromProposal({ proposalId: p.id, setup, store });
+    expect(out.status).toBe("generating");
+
+    expect(up.uploads).toEqual([
+      {
+        url: `${HIGGSFIELD_ORIGIN}/files/generate-upload-url`,
+        method: "POST",
+        key: true,
+        bytes: 0,
+      },
+      { url: PHOTO_UPLOAD, method: "PUT", key: false, bytes: JPEG.byteLength },
+    ]);
+    const submits = api.sent.filter((s) => s.method === "POST");
+    expect(submits).toHaveLength(3);
+    for (const s of submits) {
+      expect(s.url).toBe(`${HIGGSFIELD_ORIGIN}/kling-video/v3.0/pro/image-to-video`);
+      expect(s.body).toMatchObject({ image_url: PHOTO_PUBLIC, sound: "off" });
+      expect(s.body).not.toHaveProperty("aspect_ratio");
+    }
+    expect(await claimOf(p.id)).toMatchObject({
+      reference_asset_id: loaf.id,
+      reference_url: PHOTO_PUBLIC,
+    });
+  });
+
+  it("a photo that left the library, or gained a person, generates nothing and charges nothing", async () => {
+    const b = await bakery();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const api = fakeHiggsfield();
+    const up = withUploads(api);
+    const setup = higgsfield(up.fetch);
+    const loaf = await libraryPhoto(b.profile_id, store, { description: "The rye loaf" });
+    const p = await proposeGeneration({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      media: "video",
+      setup,
+      limitLlm: limitsLlm,
+    });
+    await b.approve(p.id);
+    await db
+      .update(libraryAssets)
+      .set({ person_appears: true })
+      .where(eq(libraryAssets.id, loaf.id));
+    await expect(generateFromProposal({ proposalId: p.id, setup, store })).rejects.toMatchObject({
+      status: 409,
+    });
+    expect(up.uploads).toHaveLength(0);
+    expect(api.sent).toHaveLength(0);
+    expect(
+      await db.select().from(mediaGenerations).where(eq(mediaGenerations.proposal_id, p.id)),
+    ).toHaveLength(0);
+  });
+
+  it("a photo the provider won't take leaves the proposal approved and nothing claimed", async () => {
+    const b = await bakery();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const api = fakeHiggsfield();
+    const refusing: HttpFetch = async (url, init) =>
+      url === `${HIGGSFIELD_ORIGIN}/files/generate-upload-url`
+        ? Response.json({ detail: "storage is down" }, { status: 503 })
+        : api.fetch(url, init);
+    const setup = higgsfield(refusing);
+    await libraryPhoto(b.profile_id, store, { description: "The rye loaf" });
+    const p = await proposeGeneration({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      media: "video",
+      setup,
+      limitLlm: limitsLlm,
+    });
+    await b.approve(p.id);
+    await expect(generateFromProposal({ proposalId: p.id, setup, store })).rejects.toMatchObject({
+      status: 503,
+    });
+    expect(api.sent).toHaveLength(0);
+    expect(
+      await db.select().from(mediaGenerations).where(eq(mediaGenerations.proposal_id, p.id)),
+    ).toHaveLength(0);
   });
 });

@@ -55,6 +55,18 @@ export interface GenerationRequest {
    * twice for a request that timed out on the way back.
    */
   idempotency_key?: string;
+  /**
+   * P6-03b: where the provider holds the owner's own photo the clip starts
+   * from (its first frame), as `MediaJobs.uploadImage` returned it. The clip
+   * then shows the real thing the business sells instead of an invented one.
+   */
+  image_url?: string;
+}
+
+/** A still the clip starts from: the owner's own photo, with no person in it. */
+export interface ReferenceImage {
+  bytes: Uint8Array;
+  content_type: "image/jpeg" | "image/png";
 }
 
 export interface GenerationOutput {
@@ -113,6 +125,12 @@ export interface MediaJobs {
   fetchResult(job: SubmittedJob, resultUrl: string): Promise<GenerationOutput>;
   /** Cancel a request still queued: true = accepted, so nothing is billed. */
   cancel(job: SubmittedJob): Promise<boolean>;
+  /**
+   * P6-03b: hand the provider a still to start clips from, and return where
+   * it now holds it (sent back as `GenerationRequest.image_url`). Unbilled.
+   * Absent = the provider makes video from words only.
+   */
+  uploadImage?(image: ReferenceImage): Promise<string>;
 }
 
 export interface MediaProvider {

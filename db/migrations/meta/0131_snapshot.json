@@ -1,5 +1,5 @@
 {
-  "id": "b3d23f65-1858-4cd5-bd65-a72de44fb481",
+  "id": "18180939-18b5-4c07-83c1-bbdfaa6ae0d4",
   "prevId": "09e61d3b-0f3c-4c45-b47e-da79357c2ea6",
   "version": "7",
   "dialect": "postgresql",
@@ -11613,6 +11613,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "reference_asset_id": {
+          "name": "reference_asset_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reference_url": {
+          "name": "reference_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "error": {
           "name": "error",
           "type": "text",
@@ -11745,6 +11757,19 @@
           "tableTo": "content_items",
           "columnsFrom": [
             "result_item_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "media_generations_reference_asset_id_library_assets_id_fk": {
+          "name": "media_generations_reference_asset_id_library_assets_id_fk",
+          "tableFrom": "media_generations",
+          "tableTo": "library_assets",
+          "columnsFrom": [
+            "reference_asset_id"
           ],
           "columnsTo": [
             "id"
@@ -14116,123 +14141,6 @@
           "value": "(\"prepared_payments\".\"paid_stated_at\" IS NULL) = (\"prepared_payments\".\"paid_stated_by\" IS NULL)"
         }
       },
-      "isRLSEnabled": false
-    },
-    "public.presence_sites": {
-      "name": "presence_sites",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "proposal_id": {
-          "name": "proposal_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "slug": {
-          "name": "slug",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "html": {
-          "name": "html",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "published_at": {
-          "name": "published_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "taken_down_at": {
-          "name": "taken_down_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "presence_sites_live_slug_uq": {
-          "name": "presence_sites_live_slug_uq",
-          "columns": [
-            {
-              "expression": "slug",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "taken_down_at IS NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "presence_sites_live_profile_uq": {
-          "name": "presence_sites_live_profile_uq",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "taken_down_at IS NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "presence_sites_profile_id_business_profiles_id_fk": {
-          "name": "presence_sites_profile_id_business_profiles_id_fk",
-          "tableFrom": "presence_sites",
-          "tableTo": "business_profiles",
-          "columnsFrom": [
-            "profile_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "presence_sites_proposal_id_proposals_id_fk": {
-          "name": "presence_sites_proposal_id_proposals_id_fk",
-          "tableFrom": "presence_sites",
-          "tableTo": "proposals",
-          "columnsFrom": [
-            "proposal_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.price_book": {

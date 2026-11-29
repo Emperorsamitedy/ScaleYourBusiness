@@ -1632,6 +1632,7 @@
       "goLive": "Anzeige live schalten",
       "pause": "„{name}“ pausieren",
       "raise": "„{name}“ um {pct} % erhöhen",
+      "resume": "„{name}“ fortsetzen",
       "send": "{count, plural, one {An # Kunden senden} other {An # Kunden senden}}",
       "publish": "Auf {platform} veröffentlichen"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "{amount} pro Tag",
       "pausedNothing": "pausiert · nichts ausgegeben",
       "raisedTo": "etwa {amount} pro Tag (+{pct} %)",
+      "stoppedFor": "gestoppt · seit {days, plural, one {# Tag} other {# Tagen}} nichts ausgegeben",
+      "resumedAt": "wieder etwa {amount} pro Tag",
       "audience": "Zielgruppe",
       "nobody": "niemand",
       "people": "{count, plural, one {{n} Person} other {{n} Personen}}",

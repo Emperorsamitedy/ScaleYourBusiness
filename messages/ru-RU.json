@@ -1632,6 +1632,7 @@
       "goLive": "Запустить объявление",
       "pause": "Поставить на паузу «{name}»",
       "raise": "Повысить «{name}» на {pct} %",
+      "resume": "Возобновить «{name}»",
       "send": "{count, plural, one {Отправить # клиенту} few {Отправить # клиентам} many {Отправить # клиентам} other {Отправить # клиента}}",
       "publish": "Опубликовать в {platform}"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "{amount} в день",
       "pausedNothing": "на паузе · ничего не потрачено",
       "raisedTo": "около {amount} в день (+{pct} %)",
+      "stoppedFor": "остановлена · ничего не потрачено за {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+      "resumedAt": "снова около {amount} в день",
       "audience": "Аудитория",
       "nobody": "никто",
       "people": "{count, plural, one {{n} человек} few {{n} человека} many {{n} человек} other {{n} человека}}",

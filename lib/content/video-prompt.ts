@@ -90,6 +90,17 @@ export const SHOT_ANGLES: readonly string[] = [
   "a slow, steady shot of the place where it is made or sold, with no one facing the camera",
 ];
 
+/**
+ * P6-03b: the same three choices when the clip starts from the owner's own
+ * photo. The photo is the first frame, so each angle is a camera move over
+ * what is already there, never a new object.
+ */
+export const PHOTO_ANGLES: readonly string[] = [
+  "a slow push-in towards the product in the photo, the light shifting gently across its surface",
+  "a slow sideways drift past the product in the photo, as if the phone were moved by hand",
+  "the camera held almost still on the photo's scene, with only small natural movement in the light and the background",
+];
+
 const FACT_MAX = 220;
 /** The words before the fixed instruction; Kling takes 2,500 characters in all. */
 export const VIDEO_PROMPT_MAX = 1_800;
@@ -125,6 +136,8 @@ export function buildVideoPrompts(args: {
   facts: readonly VideoFact[];
   hook: Pick<VideoHook, "hook"> | null;
   seconds?: number;
+  /** P6-03b: the clip starts from the owner's photo, described in their words. */
+  photo?: { description: string } | null;
 }): string[] | null {
   const usable = args.facts.filter(
     (f) =>
@@ -158,9 +171,12 @@ export function buildVideoPrompts(args: {
   const hook = args.hook ? cleanFact(args.hook.hook, 200) : "";
   if (hook) lines.push(`The idea, from the business's creative brief: ${hook}.`);
 
-  return SHOT_ANGLES.map((angle) => {
+  const photo = args.photo ? cleanFact(args.photo.description, 200) : "";
+  return (args.photo ? PHOTO_ANGLES : SHOT_ANGLES).map((angle) => {
     const prompt = [
-      `Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, real materials, gentle handheld movement, one continuous shot, vertical 9:16, ${seconds} seconds. No on-screen text or captions. Not animated, not illustrated.`,
+      args.photo
+        ? `Start from the supplied photo, which is the business's own${photo ? ` and shows: ${photo}` : ""}. Keep what is in it exactly as it is: the same object, shape, colour, surface and setting; add nothing and remove nothing. Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, one continuous shot, ${seconds} seconds. No on-screen text or captions. No people. Not animated, not illustrated.`
+        : `Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, real materials, gentle handheld movement, one continuous shot, vertical 9:16, ${seconds} seconds. No on-screen text or captions. Not animated, not illustrated.`,
       `The shot: ${angle}.`,
       ...lines,
     ]

@@ -1632,6 +1632,7 @@
       "goLive": "Mettre la publicité en ligne",
       "pause": "Mettre « {name} » en pause",
       "raise": "Augmenter « {name} » de {pct} %",
+      "resume": "Relancer « {name} »",
       "send": "{count, plural, one {Envoyer à # client} many {Envoyer à # clients} other {Envoyer à # clients}}",
       "publish": "Publier sur {platform}"
     },
@@ -7292,6 +7293,8 @@
       "perDay": "{amount} par jour",
       "pausedNothing": "en pause · aucune dépense",
       "raisedTo": "environ {amount} par jour (+{pct} %)",
+      "stoppedFor": "arrêtée · aucune dépense depuis {days, plural, one {# jour} many {# jours} other {# jours}}",
+      "resumedAt": "à nouveau environ {amount} par jour",
       "audience": "Audience",
       "nobody": "personne",
       "people": "{count, plural, one {{n} personne} many {{n} personnes} other {{n} personnes}}",

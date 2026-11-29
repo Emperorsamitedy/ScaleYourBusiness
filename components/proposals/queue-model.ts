@@ -592,7 +592,8 @@ function pageOf(url: unknown): string | null {
  *   - a site wording change (detail.find / replace): the page's text, in full
  *   - an ad change (detail.change "pause" | "raise_budget" with the
  *     measured spend): the campaign's average daily spend over the
- *     measured days, before and after
+ *     measured days, before and after; a "resume": stopped for N days,
+ *     then that average day again
  *   - a customer email (detail.contact_ids): who receives it, and what
  *   - a publish (detail.platform + publish_at): not posted → posted then
  */
@@ -624,6 +625,19 @@ export function changeLines(
   const spend = int(d.spend_minor);
   const days = int(d.measured_days);
   const currency = str(d.currency);
+  // P3-22g: a stopped campaign switched back on — nothing now, its old average day after.
+  const quiet = int(d.quiet_days);
+  if (change === "resume" && name && spend !== null && days && currency && quiet !== null) {
+    const daily = Math.round(spend / Math.max(1, days));
+    return [
+      {
+        line: tr("change.campaignLine", { name }),
+        sub: tr("change.averageOver", { days }),
+        before: tr("change.stoppedFor", { days: quiet }),
+        after: tr("change.resumedAt", { amount: moneyText(daily, currency, locale) }),
+      },
+    ];
+  }
   if (
     (change === "pause" || change === "raise_budget") &&
     name &&
@@ -708,6 +722,7 @@ export function consequence(action: ActionLike, tr: Tr = EN(), locale: AppLocale
   if (change === "go_live") return tr("act.goLive");
   const name = str(d.campaign_name);
   if (change === "pause" && name) return tr("act.pause", { name });
+  if (change === "resume" && name) return tr("act.resume", { name });
   if (change === "raise_budget" && name && typeof d.share === "number") {
     return tr("act.raise", { name, pct: num(d.share * 100, 0, locale) });
   }
