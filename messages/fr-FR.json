@@ -5967,7 +5967,15 @@
       "offers": "Ce que nous proposons",
       "hours": "Horaires d’ouverture",
       "findUs": "Où nous trouver",
-      "label": "Cette page a été préparée avec l’aide de l’IA à partir des propres réponses du propriétaire."
+      "label": "Cette page a été préparée avec l’aide de l’IA à partir des propres réponses du propriétaire.",
+      "directions": "Itinéraire",
+      "instagram": "Instagram",
+      "closed": "Fermé",
+      "openNow": "Ouvert maintenant",
+      "closesAt": "Ferme à {time}",
+      "closedNow": "Fermé en ce moment",
+      "opensAt": "Ouvre à {time}",
+      "opensDay": "Ouvre {day} à {time}"
     },
     "gap": {
       "name": "Le nom de l’entreprise",

@@ -5967,7 +5967,15 @@
       "offers": "我们提供",
       "hours": "营业时间",
       "findUs": "如何找到我们",
-      "label": "本页面在 AI 辅助下根据所有者本人的回答整理而成。"
+      "label": "本页面在 AI 辅助下根据所有者本人的回答整理而成。",
+      "directions": "查看路线",
+      "instagram": "Instagram",
+      "closed": "休息",
+      "openNow": "营业中",
+      "closesAt": "{time} 打烊",
+      "closedNow": "休息中",
+      "opensAt": "{time} 开门",
+      "opensDay": "{day} {time} 开门"
     },
     "gap": {
       "name": "企业名称",

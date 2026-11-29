@@ -106,6 +106,27 @@ reading the source, each with a planted failing case:
       question. The AI label is the page's last line and `renderSiteHtml` takes
       no option to leave it out. One self-contained document: no script, form or
       outside request; the owner's words escaped.
+- [x] **P-3b The page made a real site** (owner, 2026-11-28: "i need it to be
+      super advanced not some AI slop"). Still only the owner's answers, now
+      laid out the way a local business's site works: a hero with the name and
+      what the business does, a "Visit" column with a live "Open now · Closes
+      at 15:00" (or "Closed now · Opens Tuesday at 07:00") worked out when the
+      page is served from the parsed week (`presence.opening_schedule`) in the
+      business's own timezone (`lib/presence/status.ts`; a day the owner did
+      not mention is never offered, a night past midnight counts), the week's
+      hours with today marked, a menu-style price list in tabular figures,
+      "Get directions" (a Google Maps search link) and the Instagram handle the
+      owner gave (`instagramHandle`, derived and labelled), pinned to the foot
+      of a phone's screen. schema.org data (LocalBusiness by kind, address,
+      hours, priced offers, Instagram), a title, a description and link-preview
+      tags, all from the answers. The accent colour follows the kind of
+      business; the type is the reader's own system fonts. A short
+      description is said once. No spaced capitals, no glow, no invented phone
+      number or photo. The one script tag is a JSON data block whose "<" is
+      escaped; the only outside addresses are the two links. Tests:
+      `site.test.ts`, `status.test.ts`. Seen in a browser at 1280 and at a
+      phone's width, in English and Hungarian, and published through the real
+      flow on the local test database.
 - [x] **P-3a On the Website page** (`components/site/PresenceSection.tsx`,
       `GET/POST /api/presence`): "Where customers can find you", shown only
       when something is missing or not known. Each place with its state and

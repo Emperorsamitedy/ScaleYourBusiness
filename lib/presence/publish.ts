@@ -37,7 +37,7 @@ export interface StoredPage {
 export const pageSha = (html: string): string => createHash("sha256").update(html).digest("hex");
 
 /** The label every page ends with (./site renders it in its footer). */
-export const LABEL_MARK = '<footer><p class="label">';
+export const LABEL_MARK = '<footer class="wrap"><p class="label">';
 
 /**
  * Pure: the page's address from the business's name. Small Latin letters and
@@ -71,6 +71,15 @@ export function pageWords(locale: AppLocale) {
     hours: tr("site.hours"),
     findUs: tr("site.findUs"),
     label: tr("site.label"),
+    directions: tr("site.directions"),
+    instagram: tr("site.instagram"),
+    closed: tr("site.closed"),
+    openNow: tr("site.openNow"),
+    // The time and the day are filled when the page is served (./status).
+    closesAt: tr("site.closesAt", { time: "{time}" }),
+    closedNow: tr("site.closedNow"),
+    opensAt: tr("site.opensAt", { time: "{time}" }),
+    opensDay: tr("site.opensDay", { day: "{day}", time: "{time}" }),
   };
 }
 

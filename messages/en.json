@@ -5967,7 +5967,15 @@
       "offers": "What we offer",
       "hours": "Opening hours",
       "findUs": "Where to find us",
-      "label": "This page was put together with AI assistance from the owner's own answers."
+      "label": "This page was put together with AI assistance from the owner's own answers.",
+      "directions": "Get directions",
+      "instagram": "Instagram",
+      "closed": "Closed",
+      "openNow": "Open now",
+      "closesAt": "Closes at {time}",
+      "closedNow": "Closed now",
+      "opensAt": "Opens at {time}",
+      "opensDay": "Opens {day} at {time}"
     },
     "gap": {
       "name": "The business's name",

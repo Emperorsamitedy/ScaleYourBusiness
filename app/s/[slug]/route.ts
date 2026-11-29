@@ -10,6 +10,7 @@
 import { NextResponse } from "next/server";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { servedPage } from "../../../lib/presence/live";
+import { fillOpenNow } from "../../../lib/presence/status";
 
 const HEADERS = {
   "content-type": "text/html; charset=utf-8",
@@ -31,7 +32,8 @@ export async function GET(
         headers: { "content-type": "text/plain; charset=utf-8" },
       });
     }
-    return new NextResponse(html, { status: 200, headers: HEADERS });
+    // The "open now" line and today's hours row, from the approved week, at this moment.
+    return new NextResponse(fillOpenNow(html, new Date()), { status: 200, headers: HEADERS });
   } catch (error) {
     console.error(
       JSON.stringify({ event: "presence_site_serve_failed", slug, ...logSafeError(error) }),

@@ -53,7 +53,7 @@ describe("the page a proposal carries", () => {
   });
 
   it("is refused without its AI label (rule 17)", () => {
-    const html = page.html.replace(LABEL_MARK, "<footer><p>");
+    const html = page.html.replace(LABEL_MARK, '<footer class="wrap"><p>');
     expect(pageRefusal({ ...page, html, sha256: pageSha(html) })).toMatch(/lost its AI label/);
   });
 

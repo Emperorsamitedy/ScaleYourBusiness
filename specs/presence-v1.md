@@ -96,7 +96,14 @@ depend on it:
 - It ends with an AI label that cannot be switched off ("This page was put
   together with AI assistance from the owner's own answers"), per rule 17 and
   the landing page's promise.
-- It is one self-contained HTML document: no script, no form, no outside
+- It is laid out as a local business's site (P-3b): a live "open now" line
+  from the parsed week in the business's timezone, filled when the page is
+  served (`lib/presence/status.ts`); the week's hours with today marked; a
+  price list; "Get directions" (a Google Maps search link: nothing is loaded)
+  and the Instagram handle the owner gave; schema.org LocalBusiness data and
+  link-preview tags, all from the answers.
+- It is one self-contained HTML document: no executable script (one JSON data
+  block for search engines), no form, no outside
   request, the owner's words escaped. The owner sees it in a frame with every
   permission off (`sandbox=""`).
 - It goes public only after the owner approves it, at `/s/<slug>` on ScaleX's

@@ -5967,7 +5967,15 @@
       "offers": "Kínálatunk",
       "hours": "Nyitvatartás",
       "findUs": "Hol talál meg minket",
-      "label": "Ez az oldal MI-segítséggel készült, a tulajdonos saját válaszaiból."
+      "label": "Ez az oldal MI-segítséggel készült, a tulajdonos saját válaszaiból.",
+      "directions": "Útvonal",
+      "instagram": "Instagram",
+      "closed": "Zárva",
+      "openNow": "Most nyitva",
+      "closesAt": "Zár: {time}",
+      "closedNow": "Most zárva",
+      "opensAt": "Nyit: {time}",
+      "opensDay": "Nyit: {day} {time}"
     },
     "gap": {
       "name": "A vállalkozás neve",

@@ -81,18 +81,22 @@ export async function loadPresenceFacts(
 
 /** The site draft's facts for one business, the business type worded in `locale`. */
 export async function loadSiteFacts(profileId: string, locale: AppLocale): Promise<SiteFacts> {
-  const [name, description, type, hours, address, spine] = await Promise.all([
-    fact(profileId, SITE_FIELDS.name.field),
-    fact(profileId, SITE_FIELDS.description.field),
-    fact(profileId, SITE_FIELDS.business_type.field),
-    fact(profileId, SITE_FIELDS.opening_hours.field),
-    fact(profileId, SITE_FIELDS.address.field),
-    db
-      .select({ id: offers.id })
-      .from(offers)
-      .where(eq(offers.profile_id, profileId))
-      .orderBy(offers.created_at),
-  ]);
+  const [name, description, type, hours, address, spine, schedule, timezone, social] =
+    await Promise.all([
+      fact(profileId, SITE_FIELDS.name.field),
+      fact(profileId, SITE_FIELDS.description.field),
+      fact(profileId, SITE_FIELDS.business_type.field),
+      fact(profileId, SITE_FIELDS.opening_hours.field),
+      fact(profileId, SITE_FIELDS.address.field),
+      db
+        .select({ id: offers.id })
+        .from(offers)
+        .where(eq(offers.profile_id, profileId))
+        .orderBy(offers.created_at),
+      fact(profileId, "presence.opening_schedule"),
+      fact(profileId, "presence.timezone"),
+      fact(profileId, PRESENCE_FIELDS.social.field),
+    ]);
   const code = enumCode(held(type));
   let typeWords: string | null = null;
   if (code !== null) {
@@ -122,8 +126,12 @@ export async function loadSiteFacts(profileId: string, locale: AppLocale): Promi
     name: text(held(name)),
     description: text(held(description)),
     business_type: typeWords,
+    business_type_code: code,
     opening_hours: text(held(hours)),
+    schedule: (held(schedule) as SiteFacts["schedule"]) ?? null,
+    timezone: text(held(timezone)),
     address: text(held(address)),
+    social_accounts: text(held(social)),
     offers: offerList,
   };
 }

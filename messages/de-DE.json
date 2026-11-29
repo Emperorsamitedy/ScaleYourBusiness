@@ -5967,7 +5967,15 @@
       "offers": "Unser Angebot",
       "hours": "Öffnungszeiten",
       "findUs": "So finden Sie uns",
-      "label": "Diese Seite wurde mit KI-Unterstützung aus den eigenen Antworten des Inhabers erstellt."
+      "label": "Diese Seite wurde mit KI-Unterstützung aus den eigenen Antworten des Inhabers erstellt.",
+      "directions": "Route planen",
+      "instagram": "Instagram",
+      "closed": "Geschlossen",
+      "openNow": "Jetzt geöffnet",
+      "closesAt": "Schließt um {time}",
+      "closedNow": "Jetzt geschlossen",
+      "opensAt": "Öffnet um {time}",
+      "opensDay": "Öffnet {day} um {time}"
     },
     "gap": {
       "name": "Der Name des Unternehmens",
