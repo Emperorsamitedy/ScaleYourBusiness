@@ -36,14 +36,24 @@ export interface Breach {
   match: string;
 }
 
+// G-5 widens "a platform" to Google, X and TikTok: their APIs, and SYB's own
+// Google Business write consent and TikTok providers, are never touched here.
 const PLATFORM_CALL =
-  /graph\.facebook\.com|graph\.instagram\.com|META_GRAPH_ORIGIN|metaExecution|createMetaExecution|\/me\/accounts/;
+  /graph\.facebook\.com|graph\.instagram\.com|META_GRAPH_ORIGIN|metaExecution|createMetaExecution|\/me\/accounts|googleapis\.com|mybusiness|google-business|api\.x\.com|api\.twitter\.com|tiktokapis\.com|business-api\.tiktok\.com|providers\/tiktok|tiktok-posting/;
 const TYPING = /<input\b|<textarea\b|type=["']password["']|contentEditable/;
 const PLAN = /lib\/billing|\/billing\/|planOf\(|subscription|paymentsConfigured|entitle/i;
 const WRITES = /\.insert\(|\.update\(|\.delete\(|method:\s*["'](POST|PUT|PATCH|DELETE)["']/;
 
-export function breaches(source: string): Breach[] {
-  const text = code(source);
+/**
+ * G-5: the guide's one request that changes anything, exactly as written:
+ * asking for the first three posts, which makes a proposal in the owner's
+ * queue (rule 12) and nothing else. One copy of it is allowed on the screen.
+ */
+const FIRST_POSTS_REQUEST =
+  /fetch\("\/api\/content",\s*\{\s*method:\s*"POST",\s*headers:\s*\{[^}]*\},\s*body:\s*JSON\.stringify\(\{\s*action:\s*"first_posts"\s*\}\),?\s*\}\)/;
+
+export function breaches(source: string, allow: RegExp | null = null): Breach[] {
+  const text = allow === null ? code(source) : code(source).replace(allow, "");
   const out: Breach[] = [];
   const hit = (rule: Breach["rule"], re: RegExp) => {
     const m = re.exec(text);
@@ -68,11 +78,26 @@ describe("the guide's own files keep its three rules", () => {
     );
   });
 
+  it("finds the files G-5 added", () => {
+    expect(SOURCES).toContain("lib/pages/places.ts");
+  });
+
   for (const file of SOURCES) {
+    const allow =
+      file === "components/connections/PageSetupSection.tsx" ? FIRST_POSTS_REQUEST : null;
     it(`${file} asks no platform, takes no typing, reads no plan, writes nothing`, () => {
-      expect(breaches(read(file)), file).toEqual([]);
+      expect(breaches(read(file), allow), file).toEqual([]);
     });
   }
+
+  it("the first three posts are asked for once, and the content route only proposes them", () => {
+    const screen = code(read("components/connections/PageSetupSection.tsx"));
+    expect(screen.match(new RegExp(FIRST_POSTS_REQUEST.source, "g")) ?? []).toHaveLength(1);
+    const route = code(read("app/api/content/route.ts"));
+    expect(route).toMatch(
+      /body\.action === "first_posts"\)\s*\{\s*const proposal = await proposeContentPlan\(profileId, \{ firstPosts: true \}\);/,
+    );
+  });
 
   it("the route can only be read: it exports GET and nothing that changes anything", () => {
     const route = code(read("app/api/page-setup/route.ts"));
@@ -85,7 +110,7 @@ describe("the guide's own files keep its three rules", () => {
   it("the only request the screen makes is for its own data", () => {
     const screen = code(read("components/connections/PageSetupSection.tsx"));
     const calls = [...screen.matchAll(/fetch\(\s*["'`]([^"'`]+)["'`]/g)].map((m) => m[1]);
-    expect(calls).toEqual(["/api/page-setup"]);
+    expect([...calls].sort()).toEqual(["/api/content", "/api/page-setup"]);
   });
 
   it("the links out go to the platforms' own sites, in a new tab, with no way back in", () => {
@@ -128,6 +153,38 @@ describe("the scanner sees what it is looking for", () => {
     expect(breaches('fetch("/api/x", { method: "POST" })')).toContainEqual(
       expect.objectContaining({ rule: "writes" }),
     );
+  });
+
+  it("catches a call to Google, X or TikTok, and a reach into the Google write consent", () => {
+    for (const planted of [
+      // Not a Business Profile host by name: lib/google-business's own gate scans every file for those.
+      'fetch("https://www.googleapis.com/business/v1/locations")',
+      'import { postReply } from "../google-business/client";',
+      'fetch("https://api.x.com/2/users")',
+      'fetch("https://open.tiktokapis.com/v2/user/info/")',
+    ]) {
+      expect(breaches(planted), planted).toContainEqual(
+        expect.objectContaining({ rule: "asks_a_platform" }),
+      );
+    }
+  });
+
+  const firstPosts = `const res = await fetch("/api/content", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "first_posts" }),
+    });`;
+
+  it("allows the one first-posts request and nothing beside it", () => {
+    expect(breaches(firstPosts, FIRST_POSTS_REQUEST)).toEqual([]);
+    expect(breaches(firstPosts)).toContainEqual(expect.objectContaining({ rule: "writes" }));
+    // A second copy, or the same request asking for something else, is a write.
+    expect(breaches(firstPosts + firstPosts, FIRST_POSTS_REQUEST)).toContainEqual(
+      expect.objectContaining({ rule: "writes" }),
+    );
+    expect(
+      breaches(firstPosts.replace("first_posts", "produce"), FIRST_POSTS_REQUEST),
+    ).toContainEqual(expect.objectContaining({ rule: "writes" }));
   });
 
   it("does not take a comment about a rule for a breach of it", () => {

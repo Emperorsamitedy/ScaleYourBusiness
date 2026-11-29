@@ -2006,7 +2006,12 @@
         "short": "Short description",
         "about": "Longer description",
         "website": "Website",
-        "username": "Username idea"
+        "username": "Username idea",
+        "displayName": "Display name",
+        "bio": "Bio",
+        "businessName": "Business name",
+        "address": "Address",
+        "hours": "Opening hours"
       },
       "src": {
         "name": "Your business's name, from your fact sheet",
@@ -2016,7 +2021,12 @@
         "shortFirst": "The first sentence of what you told me the business does",
         "shortCut": "Shortened from what you told me the business does. Check that it still reads right.",
         "website": "Your website, from your fact sheet",
-        "username": "Worked out from the name: small letters, no accents, full stops for spaces. A suggestion: someone may already have it."
+        "username": "Worked out from the name: small letters, no accents, full stops for spaces. A suggestion: someone may already have it.",
+        "nameCut": "Your business's name, shortened to fit. Check that it still reads right.",
+        "address": "The postal address you gave for your emails. Check that it's where customers come.",
+        "hours": "Your opening hours, as you wrote them on your fact sheet",
+        "usernameX": "Worked out from the name: small letters, no accents, underscores for spaces, {max} characters or fewer. A suggestion: someone may already have it.",
+        "usernameTiktok": "Worked out from the name: small letters, no accents, full stops for spaces, {max} characters or fewer. A suggestion: someone may already have it."
       },
       "copy": "Copy",
       "copied": "Copied",
@@ -2038,7 +2048,53 @@
         "instagramYes": "Instagram: connected"
       },
       "change": "Change any of this on your fact sheet",
-      "foot": "ScaleX never asks for your Facebook or Instagram password. This guide is free on every plan."
+      "foot": "ScaleX never asks for your Facebook or Instagram password. This guide is free on every plan.",
+      "step4": {
+        "title": "Plan your first three posts",
+        "lede": "ScaleX plans three posts for next week on your new Page: one to introduce the business, one about what you sell, one on how to find you. It's a proposal: nothing is written or posted until you approve it.",
+        "afterPage": "Once your Page is connected, ScaleX can plan your first three posts for it.",
+        "watching": "ScaleX is still getting to know the business, so it proposes nothing before {date}. Your first posts can be planned from then.",
+        "noChannel": "Your fact sheet doesn't list Facebook or Instagram as a channel yet. Add it, then come back to plan your first posts.",
+        "ask": "Plan my first three posts",
+        "asking": "Planning…",
+        "done": "Planned. The proposal is waiting for your approval.",
+        "waiting": "A content plan is already waiting for your approval. Approve or decline that one first.",
+        "queue": "Open proposals",
+        "denied": "Your role can't ask for proposals. Ask the business's owner.",
+        "failed": "That didn't work. Try again in a moment."
+      },
+      "more": {
+        "title": "Other places customers look for you",
+        "lede": "The same rule applies: you create each one on the platform's own site, and ScaleX hands you what to type."
+      },
+      "google": {
+        "title": "Add the business to Google (Business Profile)",
+        "lede": "Your business can show up on Google Search and Maps. Add it on Google's own form; it costs nothing.",
+        "serviceArea": "You said customers don't come to your address. Google asks a business like that to leave its address off and list the areas it serves instead.",
+        "phone": "Google also asks for a phone number. Your fact sheet doesn't hold one, so type the number customers call.",
+        "verify": "Google then checks that the business is yours, by phone or text, email, video or post. Google picks the ways open to you, and you do this step yourself. It can take up to five business days.",
+        "open": "Open Google's form",
+        "guide": "Google's own guide",
+        "verifyGuide": "How Google checks"
+      },
+      "x": {
+        "title": "Create an account on X",
+        "lede": "Sign up on X's own site, then add the name and the bio under Edit profile.",
+        "open": "Open X's own guide"
+      },
+      "tiktok": {
+        "title": "Create a TikTok account",
+        "lede": "Sign up on TikTok's own site or app, then add the name, the bio and the username under Edit profile.",
+        "open": "Open TikTok's own guide"
+      },
+      "placeGap": {
+        "name": "The name of the business.",
+        "business_type": "What type of business it is.",
+        "description": "What the business does, in a few sentences.",
+        "customers_visit": "Whether customers come to your address.",
+        "opening_hours": "Your opening hours.",
+        "postal_address": "The business's address."
+      }
     },
     "panel": {
       "label": "Patch panel",
