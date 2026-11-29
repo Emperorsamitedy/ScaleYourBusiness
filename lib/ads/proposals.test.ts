@@ -8,7 +8,7 @@
 // business is being watched.
 
 import "dotenv/config";
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
@@ -31,7 +31,17 @@ import { bootstrapIntake } from "../intake/service";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { shiftDay } from "../trust/series";
 import type { CampaignSeries } from "./proposals";
-import { ADS, adChangeFor, budgetGuard, proposeAdChanges } from "./proposals";
+import {
+  ADS,
+  adChangeFor,
+  budgetGuard,
+  campaignKeyOfRef,
+  isStopped,
+  proposeAdChanges,
+  resumeFor,
+} from "./proposals";
+import { adsPlan } from "./executing";
+import type { ProposalRow } from "../proposals/service";
 
 const TODAY = "2026-10-17";
 const YESTERDAY = shiftDay(TODAY, -1);
@@ -74,6 +84,52 @@ describe("P3-22a — what the measured days call for", () => {
     s.days.push({ date: TODAY, spend_minor: 99_999, value_minor: 0 }); // today: never whole
     const change = adChangeFor(s, TODAY);
     expect(change?.window.spend_minor).toBe(14_000);
+  });
+});
+
+/** n active days whose last is `endAgo` days before TODAY. */
+function stopped(
+  n: number,
+  endAgo: number,
+  spend: number,
+  value: number,
+  ref = "9",
+): CampaignSeries {
+  const s = series(n, spend, value, ref);
+  s.days = s.days.map((d) => ({ ...d, date: shiftDay(d.date, -(endAgo - 1)) }));
+  return s;
+}
+
+describe("P3-22g — resuming a stopped campaign that earned it", () => {
+  it("stopped is 7 days without spend; 6 isn't", () => {
+    expect(isStopped(stopped(20, 8, 1_000, 3_500), TODAY)).toBe(true);
+    expect(isStopped(stopped(20, 7, 1_000, 3_500), TODAY)).toBe(false);
+    expect(isStopped(series(20, 1_000, 3_500), TODAY)).toBe(false);
+  });
+
+  it("resumes at 3.0 over its last 28 active days with 14 measured, and counts the quiet days", () => {
+    expect(resumeFor(stopped(20, 10, 1_000, 3_500), TODAY)).toMatchObject({
+      change: "resume",
+      last_spend_date: shiftDay(TODAY, -10),
+      quiet_days: 9,
+      window: { measured_days: 20, spend_minor: 20_000, value_minor: 70_000 },
+    });
+    expect(resumeFor(stopped(20, 10, 1_000, 2_990), TODAY)).toBeNull();
+    expect(resumeFor(stopped(13, 10, 1_000, 9_000), TODAY)).toBeNull();
+  });
+
+  it("leaves a campaign that stopped more than 90 days ago, and one still running", () => {
+    expect(resumeFor(stopped(20, 91, 1_000, 5_000), TODAY)).toBeNull();
+    expect(resumeFor(stopped(20, 90, 1_000, 5_000), TODAY)?.change).toBe("resume");
+    expect(resumeFor(series(20, 1_000, 5_000), TODAY)).toBeNull();
+  });
+
+  it("reads the campaign a pause ref names, on every platform", () => {
+    expect(campaignKeyOfRef("ads:120000001:pause:2026-09", "pause")).toBe("meta:120000001");
+    expect(campaignKeyOfRef("ads:google:555:pause:2026-10", "pause")).toBe("google:555");
+    expect(campaignKeyOfRef("ads:tiktok:777:pause:2026-10", "pause")).toBe("tiktok:777");
+    expect(campaignKeyOfRef("ads:120000001:raise_budget:2026-09", "pause")).toBeNull();
+    expect(campaignKeyOfRef("ads:run:abc", "pause")).toBeNull();
   });
 });
 
@@ -170,7 +226,8 @@ async function business(mode: "instant" | "watching" = "instant") {
   });
   const [conn] = await db
     .insert(connections)
-    .values({ account_id: s.account_id, provider: "meta_ads" })
+    // Read this morning: a quiet campaign on it really has stopped (P3-22g).
+    .values({ account_id: s.account_id, provider: "meta_ads", last_sync_at: NOW.toISOString() })
     .returning({ id: connections.id });
   const campaign = async (
     ref: string,
@@ -178,9 +235,11 @@ async function business(mode: "instant" | "watching" = "instant") {
     days: number,
     spend: number,
     value: number,
+    /** The last measured day is this many days before TODAY (1 = yesterday: still running). */
+    endAgo = 1,
   ) => {
     const rows = [];
-    for (let i = 1; i <= days; i++) {
+    for (let i = endAgo; i < endAgo + days; i++) {
       const date = shiftDay(TODAY, -i);
       for (const [metric, v] of [
         ["ad_spend.campaign.daily", spend],
@@ -317,5 +376,122 @@ describe("8.1i — the owner's stated ad ceiling, at generation", () => {
     expect(run.skipped.find((s) => s.ref.includes("raise_budget"))?.reason).toMatch(
       /ceiling is in HUF and this campaign spends in EUR/,
     );
+  });
+});
+
+describe("P3-22g — proposeAdChanges resumes a stopped campaign that earned it", () => {
+  const detail = (p: ProposalRow) => (p.action as { detail: Record<string, unknown> }).detail;
+
+  it("proposes the resume with its arithmetic, routed to resume_campaign — never a raise for a stopped one", async () => {
+    const b = await business();
+    await b.campaign("520000001", "Summer glazes", 20, 1_000, 3_500, 10); // ROAS 3.5, stopped 9 days
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toHaveLength(1);
+    const p = run.created[0]!;
+    expect(p.action).toMatchObject({
+      kind: "paid_ads_start_or_increase",
+      summary: expect.stringContaining('Resume "Summer glazes"'),
+    });
+    expect(detail(p)).toMatchObject({
+      change: "resume",
+      campaign_ref: "520000001",
+      measured_days: 20,
+      quiet_days: 9,
+      daily_spend_minor: 1_000,
+      execute_on_approval: true,
+    });
+    expect(p.reversibility).toMatchObject({ level: "easy" });
+    expect(adsPlan(p)).toEqual({
+      plan: { provider: "meta_ads", op: "resume_campaign", params: { campaign_id: "520000001" } },
+    });
+    // Deduped for the month.
+    expect(
+      (await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits })).created,
+    ).toEqual([]);
+  });
+
+  it("a quiet campaign on a connection that hasn't been read for days isn't called stopped", async () => {
+    const b = await business();
+    await db
+      .update(connections)
+      .set({ last_sync_at: new Date(NOW.getTime() - 4 * 86_400_000).toISOString() })
+      .where(eq(connections.account_id, b.account_id));
+    await b.campaign("520000006", "Maybe running", 20, 1_000, 4_000, 10);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toEqual([]);
+    expect(run.skipped.find((s) => s.ref === "520000006")?.reason).toMatch(
+      /hasn't been read in the last 3 days/,
+    );
+  });
+
+  it("a stopped campaign that didn't earn it gets nothing at all", async () => {
+    const b = await business();
+    await b.campaign("520000002", "Old loss", 20, 1_000, 500, 10);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toEqual([]);
+    expect(run.skipped.find((s) => s.ref === "520000002")?.reason).toMatch(/stopped/);
+  });
+
+  it("never proposes resuming a campaign ScaleX paused itself", async () => {
+    const b = await business();
+    await b.campaign("520000003", "Paused by us", 20, 1_000, 3_500, 10);
+    await db.insert(proposals).values({
+      profile_id: b.profile_id,
+      module: "ads",
+      originating_finding: "ads:520000003:pause:2026-09",
+      action: { kind: "paid_ads_decrease_or_pause", summary: "fixture", detail: {} },
+      scenario: {},
+      reversibility: { level: "easy" },
+      status: "executed",
+      expires_at: NOW.toISOString(),
+    });
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toEqual([]);
+    expect(run.skipped.find((s) => s.ref.includes("resume"))?.reason).toMatch(
+      /paused this campaign myself/,
+    );
+  });
+
+  it("a resume that would cross the owner's ceiling is refused, naming both figures", async () => {
+    const b = await business();
+    await b.campaign("520000004", "Big one", 20, 1_000, 4_000, 10); // €10/day → €300/month
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      b.profile_id,
+      createField<{ amount_minor: number; currency: string }>({
+        id: fieldId("marketing.monthly_ad_ceiling"),
+        value: { amount_minor: 20_000, currency: "EUR" },
+        status: "answered",
+        confidence: confidence(0.8),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toEqual([]);
+    expect(run.skipped.find((s) => s.ref.includes("resume"))?.reason).toMatch(
+      /300.*over your stated ceiling of .*200/,
+    );
+  });
+
+  it("a 'no paid ads' limit makes the resume born blocked", async () => {
+    const b = await business();
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      b.profile_id,
+      createField<string>({
+        id: fieldId("goals.owner_boundaries"),
+        value: "We don't do paid ads.",
+        status: "answered",
+        confidence: confidence(0.8),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+    await b.campaign("520000005", "Strong", 20, 1_000, 4_000, 10);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noPaidAds });
+    expect(run.created.map((p) => p.status)).toEqual(["blocked"]);
   });
 });

@@ -1576,6 +1576,7 @@
       "goLive": "让广告上线",
       "pause": "暂停“{name}”",
       "raise": "将“{name}”提高 {pct} %",
+      "resume": "恢复“{name}”",
       "send": "{count, plural, other {发送给 # 位客户}}",
       "publish": "发布到 {platform}"
     },
@@ -6959,6 +6960,8 @@
       "perDay": "每天 {amount}",
       "pausedNothing": "已暂停 · 没有花费",
       "raisedTo": "约每天 {amount}（+{pct}%）",
+      "stoppedFor": "已停止 · {days, plural, other {# 天}}没有花费",
+      "resumedAt": "再次约每天 {amount}",
       "audience": "受众",
       "nobody": "无人",
       "people": "{count, plural, other {{n} 人}}",
