@@ -56,6 +56,8 @@ export const PUBLIC: Record<string, string> = {
   "email/events/route.ts": "Resend webhook, Svix-signed",
   "entry/route.ts":
     "the v1 spec §8.2's free entry: no account by design; same-origin, capped per hashed address",
+  "entry/keep/route.ts":
+    "the free check's \"save this\" (ux-spec §7.0): reads no business; remembers the result's own share token in a cookie for an hour and opens Create account",
   "idea/route.ts":
     "the idea check (TASKS-IDEAS): no account by design; same-origin, capped per hashed address",
   "idea/describe/route.ts":
