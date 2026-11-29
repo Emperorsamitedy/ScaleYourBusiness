@@ -38,6 +38,8 @@ export const PUBLIC: Record<string, string> = {
     "redeems the 6-digit code from the sign-in email; same-origin, guesses capped in lib/auth/service",
   "auth/oauth/[provider]/start/route.ts": "starts a provider sign-in",
   "auth/oauth/[provider]/callback/route.ts": "finishes a provider sign-in",
+  "entry/keep/route.ts":
+    "before sign-up: keeps the free check's share token in a one-hour cookie, reads no business",
   "cron/collect-video/route.ts": "Vercel cron, CRON_SECRET (P6-03's AI video collection)",
   "cron/competitor-read/route.ts": "Vercel cron, CRON_SECRET",
   "cron/connector-sync/route.ts": "Vercel cron, CRON_SECRET",

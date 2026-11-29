@@ -210,7 +210,8 @@ describe("the catalogues (rule 1: no English left behind)", () => {
         expect(out.length, `${l} ${k}`).toBeGreaterThan(0);
       }
     }
-  });
+    // Every message in every language: ~17s alone, longer beside the DB suite.
+  }, 120_000);
 });
 
 describe("rule 3: figures are formatted, never written in", () => {
