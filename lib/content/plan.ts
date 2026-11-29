@@ -118,7 +118,20 @@ export interface PlanArgs {
   simulation?: SimulationAttachment;
   /** I-46a: raised ahead of a busy stretch (./season-push) — its ref, reason and figures ride along. */
   occasion?: PlanOccasion;
+  /** G-5: a new Page's first three posts, onto its Facebook or Instagram channels only. */
+  firstPosts?: boolean;
 }
+
+/** G-5: how many posts the guide's first plan holds, and what each one is about. */
+export const FIRST_POSTS = 3;
+const FIRST_POST_PLATFORMS = ["facebook", "instagram"] as const;
+const FIRST_POST_BRIEFS: readonly ((focus: string) => string)[] = [
+  () =>
+    "Introduce the business on its new Page: who you are, what you do, and why you started. In the owner's voice.",
+  (focus) => `A post about ${focus}, in the owner's voice: what it is and who it's for.`,
+  () =>
+    "How to find you: where you are or how to order, and when you're open. In the owner's voice.",
+];
 
 /** Why a calendar was raised without the owner asking: one busy stretch, once (I-46a). */
 export interface PlanOccasion {
@@ -170,7 +183,16 @@ export async function proposeContentPlan(
   }
 
   const allChannels = await listChannels(profileId);
-  const plannable = allChannels.filter((c) => c.type !== null && c.type in CADENCE);
+  // First posts: Facebook before Instagram, since a Page post needs no picture and an Instagram one does.
+  const plannable = args.firstPosts
+    ? FIRST_POST_PLATFORMS.flatMap((p) => allChannels.filter((c) => c.platform === p))
+    : allChannels.filter((c) => c.type !== null && c.type in CADENCE);
+  if (plannable.length === 0 && args.firstPosts) {
+    throw new ContentError(
+      "no Facebook or Instagram channel on your fact sheet yet: add it where you're asked where your sales come from, then plan your first posts",
+      422,
+    );
+  }
   if (plannable.length === 0) {
     throw new ContentError(
       "no plannable channels on the profile: the calendar only plans onto channels you already run",
@@ -186,7 +208,27 @@ export async function proposeContentPlan(
   start.setUTCDate(start.getUTCDate() + ((8 - start.getUTCDay()) % 7 || 7));
 
   const items: PlannedItem[] = [];
-  for (let week = 0; week < weeks; week++) {
+  for (let n = 0; args.firstPosts && n < FIRST_POSTS; n++) {
+    const channel = plannable[n % plannable.length]!;
+    const day = new Date(start);
+    day.setUTCDate(day.getUTCDate() + (WEEK_SLOTS[n] ?? 0));
+    const goal = goals[n % Math.max(goals.length, 1)] ?? null;
+    items.push({
+      date: day.toISOString().slice(0, 10),
+      channel_id: channel.channel_id,
+      channel_label: channel.label,
+      format: "post",
+      goal_id: goal?.goal_id ?? null,
+      focus: focus?.name ?? "the business itself",
+      brief: FIRST_POST_BRIEFS[n]!(focus?.name ?? "what you sell"),
+      evidence: [
+        `channels.${channel.channel_id}.platform`,
+        ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
+        ...(focus?.evidence ?? []),
+      ],
+    });
+  }
+  for (let week = 0; !args.firstPosts && week < weeks; week++) {
     for (const channel of plannable) {
       const cadence = CADENCE[channel.type as keyof typeof CADENCE];
       if (!cadence) continue;
@@ -266,14 +308,20 @@ export async function proposeContentPlan(
       "no spend: the cost is your review time, and every draft waits for your yes",
   };
 
-  const what = `${weeks}-week content calendar: ${items.length} pieces across ${plannable.length} channel${plannable.length === 1 ? "" : "s"}`;
+  const channelCount = new Set(items.map((i) => i.channel_id)).size;
+  const what = `${weeks}-week content calendar: ${items.length} pieces across ${channelCount} channel${channelCount === 1 ? "" : "s"}`;
+  const summary = args.firstPosts
+    ? `Your first ${items.length} posts on your new Page, next week`
+    : args.occasion
+      ? `${args.occasion.lead}: a ${what}`
+      : `A ${what}`;
   return createProposal({
     profile_id: profileId,
     module: "content",
-    originating_finding: args.occasion?.ref ?? null,
+    originating_finding: args.occasion?.ref ?? (args.firstPosts ? "first_posts" : null),
     action: {
       kind: "content_publishing",
-      summary: args.occasion ? `${args.occasion.lead}: a ${what}` : `A ${what}`,
+      summary,
       detail: {
         items,
         ...(args.occasion ? { season: args.occasion.detail } : {}),
