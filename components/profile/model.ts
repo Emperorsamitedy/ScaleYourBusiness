@@ -326,17 +326,7 @@ export function valueView(
   w: FsWords = ENGLISH_FS(),
 ): ValueView {
   if (f.value === null) {
-    const key =
-      f.status === "unknown"
-        ? f.source_kind === "web_research"
-          ? "value.pagesSilent"
-          : "value.unknown"
-        : f.status === "skipped"
-          ? "value.skipped"
-          : f.status === "not_applicable"
-            ? "value.notApplicable"
-            : "value.unasked";
-    return { text: w.tr(key), figure: false, gap: true };
+    return { text: w.tr(`value.${gapKey(f)}`), figure: false, gap: true };
   }
   if (isFigureText(f.value)) {
     return { text: refigureNumber(f.value, w.locale), figure: true, gap: false };
@@ -435,3 +425,140 @@ export function filterSections(
 /** How many facts of a section changed since the month began. */
 export const changedIn = (s: DisplaySection, changed: ReadonlySet<string>): number =>
   s.facts.filter((d) => changed.has(d.key)).length;
+
+/* ── said plainly (2026-11-29, the canvas design the owner approved) ──
+   One line says where a fact came from, in words: the source and its
+   basis together ("You, in the interview", "Measured by Shopify"), the
+   rule or the measurement one press away. Every fact, source, date and
+   earlier value is still shown; only the words change. */
+
+/** The gap statuses, each kept apart (rule 5), as the record's own word keys. */
+export function gapKey(f: { status: string; source_kind: string }): string {
+  if (f.status === "unknown") return f.source_kind === "web_research" ? "pagesSilent" : "unknown";
+  if (f.status === "skipped") return "skipped";
+  if (f.status === "not_applicable") return "notApplicable";
+  return "unasked";
+}
+
+/** The business's own name, when the interview recorded one. */
+export function businessName(sheet: Pick<FactSheet, "sections">): string | null {
+  const facts = sheet.sections.flatMap((s) => s.facts);
+  for (const key of ["identity.trading_name", "identity.business_name", "identity.legal_name"]) {
+    const v = facts.find((f) => f.key === key)?.value;
+    if (typeof v === "string" && v.trim() !== "") return v.trim();
+  }
+  return null;
+}
+
+export type FigureKey =
+  | "fromYou"
+  | "observed"
+  | "derived"
+  | "assumed"
+  | "unknown"
+  | "skipped"
+  | "unasked"
+  | "notApplicable";
+
+/**
+ * The head's quiet figures: how many facts came from the owner, were
+ * measured, were worked out or assumed, and each kind of gap on its own
+ * (rule 5: not known and skipped are different answers). A zero is left out.
+ */
+export function factFigures(
+  facts: readonly (BasisInput & { source_kind: string })[],
+): { key: FigureKey; count: number }[] {
+  const order: FigureKey[] = [
+    "fromYou",
+    "observed",
+    "derived",
+    "assumed",
+    "unknown",
+    "skipped",
+    "unasked",
+    "notApplicable",
+  ];
+  const n = new Map<FigureKey, number>();
+  const add = (k: FigureKey) => n.set(k, (n.get(k) ?? 0) + 1);
+  for (const f of facts) {
+    const b = basisOf(f);
+    if (b === "STATED" || b === "ESTIMATED") add("fromYou");
+    else if (b === "OBSERVED") add("observed");
+    else if (b === "DERIVED") add("derived");
+    else if (b === "ASSUMED") add("assumed");
+    else {
+      const g = gapKey(f);
+      add(g === "pagesSilent" ? "unknown" : (g as FigureKey));
+    }
+  }
+  return order.flatMap((key) => {
+    const count = n.get(key) ?? 0;
+    return count > 0 ? [{ key, count }] : [];
+  });
+}
+
+/** The service a measurement names at its end: "… from Shopify" → "Shopify". */
+export function providerOf(detail: string | null): string | null {
+  if (!detail) return null;
+  const m = /\bfrom ([A-Z][A-Za-z0-9 .]*[A-Za-z0-9])\s*$/.exec(detail);
+  return m ? m[1]! : null;
+}
+
+export interface WhereView {
+  /** "You, in the interview", "Measured by Shopify", "Worked out by Lex". */
+  line: string;
+  /** The rule or the measurement, shown on a press; null when there is none to show. */
+  how: string | null;
+  /** Whether the fact's note is said by `how` (so it is not repeated under the name). */
+  noteInHow: boolean;
+}
+
+/** Where a fact came from, in one plain line (the words are "factsheet.plain.where"). */
+export function whereView(
+  f: BasisInput & {
+    source_kind: string;
+    source_detail: string | null;
+    note: string | null;
+  },
+  w: FsWords = ENGLISH_FS(),
+): WhereView {
+  const tr = (k: string, v?: Record<string, string>) => w.tr(`plain.where.${k}`, v);
+  const d = f.source_detail;
+  const basis = basisOf(f);
+  switch (f.source_kind) {
+    case "owner_input":
+      return {
+        line: tr(basis === "ESTIMATED" ? "estimate" : "interview"),
+        how: null,
+        noteInHow: false,
+      };
+    case "conversation":
+      return {
+        line: tr(basis === "ESTIMATED" ? "conversationEstimate" : "conversation"),
+        how: null,
+        noteInHow: false,
+      };
+    case "connector": {
+      const p = providerOf(d);
+      return {
+        line: p ? tr("measuredBy", { provider: p }) : tr("measured"),
+        how: f.note ?? d,
+        noteInHow: f.note !== null,
+      };
+    }
+    case "web_research":
+      return {
+        line: d ? tr("readOn", { site: tidyUrl(d) }) : tr("read"),
+        how: f.note,
+        noteInHow: f.note !== null,
+      };
+    case "inferred":
+      return { line: tr("worked"), how: d, noteInHow: false };
+    case "document":
+      return { line: tr("document"), how: d, noteInHow: false };
+    case "system_default":
+      return { line: tr("default"), how: d, noteInHow: false };
+    default:
+      return { line: sourceText(f, w), how: null, noteInHow: false };
+  }
+}

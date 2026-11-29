@@ -1189,6 +1189,62 @@
       "readingPages": "正在阅读他们的网页",
       "readingPagesNow": "正在阅读他们的网页…",
       "thatsOne": "添加"
+    },
+    "plain": {
+      "title": "Lex 对{name}的了解",
+      "lede": "目前共有 {count, plural, other {# 条事实}}。资料完整度为 {pct}%，还有 {open, plural, other {# 个问题}}未回答。",
+      "ledeDone": "目前共有 {count, plural, other {# 条事实}}。资料完整度为 {pct}%，没有未回答的问题。",
+      "fig": {
+        "fromYou": "由您告知",
+        "observed": "实测",
+        "derived": "由 Lex 计算",
+        "assumed": "在您确认前为假设",
+        "unknown": "您尚不知道",
+        "skipped": "您已跳过",
+        "unasked": "尚未询问",
+        "notApplicable": "不适用"
+      },
+      "open": {
+        "heading": "尚未回答",
+        "lede": "回答这些问题会让 Lex 的报告和建议更准确。每个只需一分钟。",
+        "answer": "回答"
+      },
+      "all": {
+        "heading": "Lex 知道的一切",
+        "chart": "用图表查看您的数字",
+        "back": "返回事实",
+        "download": "金额事实电子表格",
+        "earlier": "早前数字电子表格"
+      },
+      "search": "搜索事实",
+      "showEarlier": "显示早前的值",
+      "where": {
+        "col": "来源",
+        "how": "怎么得出",
+        "interview": "您，在访谈中",
+        "estimate": "您，在访谈中，估计值",
+        "conversation": "您，与 Lex 交谈时",
+        "conversationEstimate": "您，与 Lex 交谈时，估计值",
+        "measuredBy": "由 {provider} 实测",
+        "measured": "通过您的连接实测",
+        "readOn": "读取自 {site}",
+        "read": "读取自网络",
+        "worked": "由 Lex 计算",
+        "document": "来自您上传的文件",
+        "default": "Lex 的初始假设，待您确认"
+      },
+      "was": "{date} 之前为 {value}",
+      "wasGap": "{date} 之前：{value}",
+      "value": {
+        "pagesSilent": "对方页面未说明",
+        "unknown": "尚不知道",
+        "skipped": "暂时跳过",
+        "notApplicable": "不适用",
+        "unasked": "尚未询问"
+      },
+      "caption": "{section}：每条事实及其值、来源和生效日期",
+      "fold": "Lex 如何保存这份记录",
+      "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。"
     }
   },
   "watch": {

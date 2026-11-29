@@ -1189,6 +1189,62 @@
       "readingPages": "Reading their pages",
       "readingPagesNow": "Reading their pages…",
       "thatsOne": "Add"
+    },
+    "plain": {
+      "title": "What Lex knows about {name}",
+      "lede": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and {open, plural, one {# question is} other {# questions are}} still open.",
+      "ledeDone": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and nothing is left open.",
+      "fig": {
+        "fromYou": "you told Lex",
+        "observed": "measured",
+        "derived": "worked out by Lex",
+        "assumed": "assumed until you confirm",
+        "unknown": "you don’t know yet",
+        "skipped": "you skipped",
+        "unasked": "not asked yet",
+        "notApplicable": "don’t apply"
+      },
+      "open": {
+        "heading": "Still open",
+        "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
+        "answer": "Answer"
+      },
+      "all": {
+        "heading": "Everything Lex knows",
+        "chart": "See your numbers as a chart",
+        "back": "Back to the facts",
+        "download": "Money facts as a spreadsheet",
+        "earlier": "Earlier figures as a spreadsheet"
+      },
+      "search": "Search the facts",
+      "showEarlier": "Show earlier values",
+      "where": {
+        "col": "Where it came from",
+        "how": "How",
+        "interview": "You, in the interview",
+        "estimate": "You, in the interview, as an estimate",
+        "conversation": "You, talking with Lex",
+        "conversationEstimate": "You, talking with Lex, as an estimate",
+        "measuredBy": "Measured by {provider}",
+        "measured": "Measured by your connection",
+        "readOn": "Read on {site}",
+        "read": "Read on the web",
+        "worked": "Worked out by Lex",
+        "document": "From a file you uploaded",
+        "default": "Lex’s starting assumption until you confirm"
+      },
+      "was": "Was {value} until {date}",
+      "wasGap": "Until {date}: {value}",
+      "value": {
+        "pagesSilent": "Their pages didn’t say",
+        "unknown": "Not known yet",
+        "skipped": "Skipped for now",
+        "notApplicable": "Doesn’t apply",
+        "unasked": "Not asked yet"
+      },
+      "caption": "{section}: every fact with its value, where it came from and the date it holds from",
+      "fold": "How Lex keeps this record",
+      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
     }
   },
   "watch": {

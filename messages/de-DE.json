@@ -1189,6 +1189,62 @@
       "readingPages": "Ihre Seiten werden gelesen",
       "readingPagesNow": "Ihre Seiten werden gelesen…",
       "thatsOne": "Hinzufügen"
+    },
+    "plain": {
+      "title": "Was Lex über {name} weiß",
+      "lede": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und {open, plural, one {# Frage ist} other {# Fragen sind}} noch offen.",
+      "ledeDone": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und nichts ist mehr offen.",
+      "fig": {
+        "fromYou": "von Ihnen genannt",
+        "observed": "gemessen",
+        "derived": "von Lex berechnet",
+        "assumed": "angenommen, bis Sie bestätigen",
+        "unknown": "wissen Sie noch nicht",
+        "skipped": "übersprungen",
+        "unasked": "noch nicht gefragt",
+        "notApplicable": "trifft nicht zu"
+      },
+      "open": {
+        "heading": "Noch offen",
+        "lede": "Ihre Antworten schärfen den Bericht und die Vorschläge von Lex. Jede dauert eine Minute.",
+        "answer": "Antworten"
+      },
+      "all": {
+        "heading": "Alles, was Lex weiß",
+        "chart": "Ihre Zahlen als Diagramm",
+        "back": "Zurück zu den Fakten",
+        "download": "Geldfakten als Tabelle",
+        "earlier": "Frühere Zahlen als Tabelle"
+      },
+      "search": "Fakten durchsuchen",
+      "showEarlier": "Frühere Werte zeigen",
+      "where": {
+        "col": "Woher es kommt",
+        "how": "Wie",
+        "interview": "Sie, im Interview",
+        "estimate": "Sie, im Interview, als Schätzung",
+        "conversation": "Sie, im Gespräch mit Lex",
+        "conversationEstimate": "Sie, im Gespräch mit Lex, als Schätzung",
+        "measuredBy": "Gemessen von {provider}",
+        "measured": "Gemessen über Ihre Verbindung",
+        "readOn": "Gelesen auf {site}",
+        "read": "Im Web gelesen",
+        "worked": "Von Lex berechnet",
+        "document": "Aus einer hochgeladenen Datei",
+        "default": "Startannahme von Lex, bis Sie bestätigen"
+      },
+      "was": "War {value} bis {date}",
+      "wasGap": "Bis {date}: {value}",
+      "value": {
+        "pagesSilent": "Ihre Seiten sagten es nicht",
+        "unknown": "Noch nicht bekannt",
+        "skipped": "Vorerst übersprungen",
+        "notApplicable": "Trifft nicht zu",
+        "unasked": "Noch nicht gefragt"
+      },
+      "caption": "{section}: jeder Fakt mit Wert, Herkunft und dem Datum, ab dem er gilt",
+      "fold": "Wie Lex diese Aufzeichnung führt",
+      "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}."
     }
   },
   "watch": {

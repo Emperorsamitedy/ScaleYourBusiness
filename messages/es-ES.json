@@ -1352,6 +1352,62 @@
       "readingPages": "Leyendo sus páginas",
       "readingPagesNow": "Leyendo sus páginas…",
       "thatsOne": "Añadir"
+    },
+    "plain": {
+      "title": "Lo que Lex sabe de {name}",
+      "lede": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y {open, plural, one {queda # pregunta abierta} many {quedan # preguntas abiertas} other {quedan # preguntas abiertas}}.",
+      "ledeDone": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y no queda nada abierto.",
+      "fig": {
+        "fromYou": "contados por usted",
+        "observed": "medidos",
+        "derived": "calculados por Lex",
+        "assumed": "supuestos hasta que confirme",
+        "unknown": "aún no los sabe",
+        "skipped": "saltados",
+        "unasked": "aún sin preguntar",
+        "notApplicable": "no aplican"
+      },
+      "open": {
+        "heading": "Preguntas abiertas",
+        "lede": "Responderlas afina el informe y las sugerencias de Lex. Cada una lleva un minuto.",
+        "answer": "Responder"
+      },
+      "all": {
+        "heading": "Todo lo que Lex sabe",
+        "chart": "Ver sus cifras en un gráfico",
+        "back": "Volver a los datos",
+        "download": "Datos de dinero en una hoja de cálculo",
+        "earlier": "Cifras anteriores en una hoja de cálculo"
+      },
+      "search": "Buscar en los datos",
+      "showEarlier": "Mostrar valores anteriores",
+      "where": {
+        "col": "De dónde viene",
+        "how": "Cómo",
+        "interview": "Usted, en la entrevista",
+        "estimate": "Usted, en la entrevista, como estimación",
+        "conversation": "Usted, hablando con Lex",
+        "conversationEstimate": "Usted, hablando con Lex, como estimación",
+        "measuredBy": "Medido por {provider}",
+        "measured": "Medido por su conexión",
+        "readOn": "Leído en {site}",
+        "read": "Leído en la web",
+        "worked": "Calculado por Lex",
+        "document": "De un archivo que subió",
+        "default": "Supuesto inicial de Lex hasta que confirme"
+      },
+      "was": "Era {value} hasta el {date}",
+      "wasGap": "Hasta el {date}: {value}",
+      "value": {
+        "pagesSilent": "Sus páginas no lo decían",
+        "unknown": "Aún no se sabe",
+        "skipped": "Saltado por ahora",
+        "notApplicable": "No aplica",
+        "unasked": "Aún sin preguntar"
+      },
+      "caption": "{section}: cada dato con su valor, de dónde viene y la fecha desde la que vale",
+      "fold": "Cómo lleva Lex este registro",
+      "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}."
     }
   },
   "watch": {

@@ -1189,6 +1189,62 @@
       "readingPages": "Lecture de leurs pages",
       "readingPagesNow": "Lecture de leurs pages…",
       "thatsOne": "Ajouter"
+    },
+    "plain": {
+      "title": "Ce que Lex sait de {name}",
+      "lede": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et {open, plural, one {# question reste ouverte} many {# questions restent ouvertes} other {# questions restent ouvertes}}.",
+      "ledeDone": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et rien ne reste ouvert.",
+      "fig": {
+        "fromYou": "donnés par vous",
+        "observed": "mesurés",
+        "derived": "calculés par Lex",
+        "assumed": "supposés jusqu’à confirmation",
+        "unknown": "pas encore connus",
+        "skipped": "passés",
+        "unasked": "pas encore demandés",
+        "notApplicable": "sans objet"
+      },
+      "open": {
+        "heading": "Questions ouvertes",
+        "lede": "Y répondre affine le rapport et les suggestions de Lex. Chacune prend une minute.",
+        "answer": "Répondre"
+      },
+      "all": {
+        "heading": "Tout ce que Lex sait",
+        "chart": "Voir vos chiffres en graphique",
+        "back": "Retour aux faits",
+        "download": "Faits d’argent en tableur",
+        "earlier": "Chiffres antérieurs en tableur"
+      },
+      "search": "Chercher dans les faits",
+      "showEarlier": "Afficher les valeurs antérieures",
+      "where": {
+        "col": "D’où cela vient",
+        "how": "Comment",
+        "interview": "Vous, pendant l’entretien",
+        "estimate": "Vous, pendant l’entretien, en estimation",
+        "conversation": "Vous, en parlant avec Lex",
+        "conversationEstimate": "Vous, en parlant avec Lex, en estimation",
+        "measuredBy": "Mesuré par {provider}",
+        "measured": "Mesuré par votre connexion",
+        "readOn": "Lu sur {site}",
+        "read": "Lu sur le web",
+        "worked": "Calculé par Lex",
+        "document": "D’un fichier que vous avez envoyé",
+        "default": "Hypothèse de départ de Lex jusqu’à confirmation"
+      },
+      "was": "Valait {value} jusqu’au {date}",
+      "wasGap": "Jusqu’au {date} : {value}",
+      "value": {
+        "pagesSilent": "Leurs pages ne le disaient pas",
+        "unknown": "Pas encore connu",
+        "skipped": "Passé pour l’instant",
+        "notApplicable": "Sans objet",
+        "unasked": "Pas encore demandé"
+      },
+      "caption": "{section} : chaque fait avec sa valeur, sa provenance et la date depuis laquelle il vaut",
+      "fold": "Comment Lex tient ce registre",
+      "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}."
     }
   },
   "watch": {

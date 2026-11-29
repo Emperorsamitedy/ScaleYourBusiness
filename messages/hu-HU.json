@@ -1189,6 +1189,62 @@
       "readingPages": "Az oldalaik olvasása",
       "readingPagesNow": "Az oldalaik olvasása…",
       "thatsOne": "Hozzáadás"
+    },
+    "plain": {
+      "title": "Ezt tudja Lex: {name}",
+      "lede": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és {open, plural, one {# kérdés} other {# kérdés}} még nyitott.",
+      "ledeDone": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és semmi sem maradt nyitva.",
+      "fig": {
+        "fromYou": "Ön mondta el",
+        "observed": "mért",
+        "derived": "Lex számolta ki",
+        "assumed": "feltételezett, amíg meg nem erősíti",
+        "unknown": "még nem tudja",
+        "skipped": "kihagyta",
+        "unasked": "még nem kérdezett",
+        "notApplicable": "nem vonatkozik"
+      },
+      "open": {
+        "heading": "Még nyitott",
+        "lede": "A válaszai pontosítják Lex jelentését és javaslatait. Mindegyik egy perc.",
+        "answer": "Válaszolok"
+      },
+      "all": {
+        "heading": "Minden, amit Lex tud",
+        "chart": "A számai diagramon",
+        "back": "Vissza a tényekhez",
+        "download": "Pénzügyi tények táblázatban",
+        "earlier": "Korábbi számok táblázatban"
+      },
+      "search": "Keresés a tények között",
+      "showEarlier": "Korábbi értékek mutatása",
+      "where": {
+        "col": "Honnan származik",
+        "how": "Hogyan",
+        "interview": "Ön, az interjúban",
+        "estimate": "Ön, az interjúban, becslésként",
+        "conversation": "Ön, Lexszel beszélgetve",
+        "conversationEstimate": "Ön, Lexszel beszélgetve, becslésként",
+        "measuredBy": "Mérte: {provider}",
+        "measured": "Az összekapcsolt fiókja mérte",
+        "readOn": "Olvasva itt: {site}",
+        "read": "A weben olvasva",
+        "worked": "Lex számolta ki",
+        "document": "Egy feltöltött fájlból",
+        "default": "Lex kiinduló feltevése, amíg meg nem erősíti"
+      },
+      "was": "Korábbi érték: {value}, eddig: {date}",
+      "wasGap": "Korábbi állapot: {value}, eddig: {date}",
+      "value": {
+        "pagesSilent": "Az oldalaik nem írták",
+        "unknown": "Még nem ismert",
+        "skipped": "Egyelőre kihagyva",
+        "notApplicable": "Nem vonatkozik",
+        "unasked": "Még nem kérdezett"
+      },
+      "caption": "{section}: minden tény az értékével, az eredetével és a dátummal, amelytől érvényes",
+      "fold": "Hogyan vezeti Lex ezt a nyilvántartást",
+      "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}."
     }
   },
   "watch": {

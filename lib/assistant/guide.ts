@@ -162,7 +162,7 @@ export const GUIDE: readonly GuideScreen[] = [
     name: "Competitors",
     place: "Insights",
     what: "The competitors you named or ScaleX found: their prices and pages, read again every Monday.",
-    how: ["To add one: on the Fact sheet, in Competitors, press Find competitors."],
+    how: ["To add one: on the Fact sheet, in Competitors, press Find my competitors."],
   },
   {
     route: "/benchmarks",
@@ -256,11 +256,11 @@ export const GUIDE: readonly GuideScreen[] = [
     nav: "factsheet",
     name: "Fact sheet",
     place: "Your business (the left bar)",
-    what: "Everything ScaleX knows about the business: every fact with its source, its basis and its date. A changed fact keeps its earlier value under it.",
+    what: "Everything ScaleX knows about the business: the questions still open at the top, then every fact with where it came from and its date. A changed fact keeps its earlier value under it.",
     how: [
       "To change a fact: tell Lex the change in one sentence (for example: set our opening hours to 9 to 5 on weekdays) and confirm the card it drafts, or answer the question again in the interview.",
-      "To find a fact: search the record, or pick its section.",
-      "To give the money facts to whoever keeps the books: Money facts, CSV at the top of the Fact sheet.",
+      "To find a fact: Search the facts, or pick its section. Changed this month shows only what changed.",
+      "To give the money facts to whoever keeps the books: Money facts as a spreadsheet, beside Everything Lex knows on the Fact sheet.",
     ],
   },
   {
