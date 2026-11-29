@@ -1377,7 +1377,24 @@
       "all_saints": "Allerheiligen",
       "december_24": "Heiligabend",
       "december_25": "Erster Weihnachtstag",
-      "december_26": "Zweiter Weihnachtstag"
+      "december_26": "Zweiter Weihnachtstag",
+      "epiphany": "Heilige Drei Könige",
+      "ascension": "Christi Himmelfahrt",
+      "corpus_christi": "Fronleichnam",
+      "assumption": "Mariä Himmelfahrt",
+      "at_state_holiday": "Staatsfeiertag",
+      "at_national_day": "Nationalfeiertag",
+      "immaculate_conception": "Mariä Empfängnis",
+      "st_stephens_day": "Stephanstag",
+      "st_brigids_day": "St.-Brigid-Tag",
+      "st_patricks_day": "St. Patrick's Day",
+      "ie_may_holiday": "Feiertag im Mai",
+      "ie_june_holiday": "Feiertag im Juni",
+      "ie_august_holiday": "Feiertag im August",
+      "ie_october_holiday": "Feiertag im Oktober",
+      "victory_1945": "Tag des Sieges in Europa",
+      "fr_national_day": "französischer Nationalfeiertag",
+      "armistice_1918": "Waffenstillstandstag"
     },
     "cash": {
       "week": "{count, plural, one {Feiertag: {days}} other {Feiertage: {days}}}",
@@ -1392,7 +1409,19 @@
     "uncovered": "ScaleX hat für {country} noch keinen Feiertagskalender, deshalb wird keiner angezeigt.",
     "source": "Gesetzliche Feiertage: {law}, in der Fassung vom {day}.",
     "law": {
-      "HU": "ungarisches Arbeitsgesetzbuch ({law})"
+      "HU": "ungarisches Arbeitsgesetzbuch ({law})",
+      "IE": "irisches Arbeitszeitgesetz ({law})",
+      "AT": "österreichisches Arbeitsruhegesetz ({law})",
+      "FR": "französisches Arbeitsgesetzbuch ({law})"
+    },
+    "regional": {
+      "FR": "Tage, die nur im Elsass und in Lothringen (Moselle) oder in Übersee gelten, sind nicht enthalten."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Gesetzlicher Feiertag diese Woche: {days}.} other {Gesetzliche Feiertage diese Woche: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Ein gesetzlicher Feiertag: {day}."
     }
   },
   "proposals": {

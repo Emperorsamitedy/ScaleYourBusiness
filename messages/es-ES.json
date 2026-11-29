@@ -1471,7 +1471,24 @@
       "all_saints": "Todos los Santos",
       "december_24": "Nochebuena",
       "december_25": "Navidad",
-      "december_26": "Segundo día de Navidad"
+      "december_26": "Segundo día de Navidad",
+      "epiphany": "Epifanía",
+      "ascension": "Ascensión",
+      "corpus_christi": "Corpus Christi",
+      "assumption": "Asunción de la Virgen",
+      "at_state_holiday": "Fiesta del Estado",
+      "at_national_day": "Fiesta nacional",
+      "immaculate_conception": "Inmaculada Concepción",
+      "st_stephens_day": "San Esteban",
+      "st_brigids_day": "Día de Santa Brígida",
+      "st_patricks_day": "Día de San Patricio",
+      "ie_may_holiday": "festivo de mayo",
+      "ie_june_holiday": "festivo de junio",
+      "ie_august_holiday": "festivo de agosto",
+      "ie_october_holiday": "festivo de octubre",
+      "victory_1945": "Día de la Victoria en Europa",
+      "fr_national_day": "Fiesta nacional de Francia",
+      "armistice_1918": "Día del Armisticio"
     },
     "cash": {
       "week": "{count, plural, one {Festivo: {days}} many {Festivos: {days}} other {Festivos: {days}}}",
@@ -1486,7 +1503,19 @@
     "uncovered": "ScaleX aún no tiene calendario de festivos para {country}, así que no muestra ninguno.",
     "source": "Festivos: {law}, según el texto vigente el {day}.",
     "law": {
-      "HU": "Código del Trabajo de Hungría ({law})"
+      "HU": "Código del Trabajo de Hungría ({law})",
+      "IE": "Ley de Organización del Tiempo de Trabajo de Irlanda ({law})",
+      "AT": "Ley de Descanso Laboral de Austria ({law})",
+      "FR": "Código del Trabajo de Francia ({law})"
+    },
+    "regional": {
+      "FR": "No se incluyen los días que solo se celebran en Alsacia-Mosela o en ultramar."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Festivo esta semana: {days}.} many {Festivos esta semana: {days}.} other {Festivos esta semana: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Un festivo: {day}."
     }
   },
   "proposals": {
