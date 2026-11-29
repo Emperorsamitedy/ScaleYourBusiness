@@ -575,7 +575,7 @@ async function onWordFor(
   role: Role,
   seams: ChatSeams,
 ): Promise<OnWord> {
-  let on = false;
+  let on: boolean;
   try {
     on = await (seams.lexActsOn ?? lexActsOn)(accountId);
   } catch {
