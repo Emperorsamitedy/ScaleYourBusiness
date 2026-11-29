@@ -443,9 +443,10 @@ describe("P3-22g — proposeAdChanges resumes a stopped campaign that earned it"
       scenario: {},
       reversibility: { level: "easy" },
       status: "executed",
-      // proposals_decided_by_human: an executed row carries its decision.
+      // proposals_decided_by_human / _executed_has_result: an executed row carries its decision and result.
       approved_within_limits: true,
       decided_at: NOW.toISOString(),
+      execution_result: { op: "pause_campaign", ok: true },
       expires_at: NOW.toISOString(),
     });
     const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
