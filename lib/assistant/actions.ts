@@ -14,8 +14,13 @@
 //   "screen"  the action needs a choice only its screen offers (which post,
 //             which review and its words, which supplier). Lex names the
 //             screen; nothing is queued from the sentence.
-//   "never"   a non-negotiable forbids it (rules 18/26, 27, 28). Lex says
-//             why and names the nearest thing it may do. Nothing is made.
+//   "never"   it can't be done yet, or a rule forbids it: moving money
+//             (rules 18/26: the owner approved it on 2026-11-29, LX-O2, but
+//             no payment connection exists yet) and changing a sent
+//             supplier order (LX-O3, approved, not built yet). Lex says so
+//             and names the nearest thing it may do. Nothing is made.
+//             A verdict on a person was a never row until the owner lifted
+//             it (LX-O4): Lex now answers it from the people's figures.
 //
 // Nothing here runs anything. Recognition is deterministic (cost
 // discipline): the first row whose cue matches wins, and the "never" rows
@@ -39,7 +44,7 @@ export const ACTION_RUNNERS = [
 export type ActionRunner = (typeof ACTION_RUNNERS)[number];
 
 /** Which rule a "never" row answers with (messages: chat.lex.never.<rule>). */
-export const NEVER_RULES = ["money", "supplier_order", "person"] as const;
+export const NEVER_RULES = ["money", "supplier_order"] as const;
 export type NeverRule = (typeof NEVER_RULES)[number];
 
 export interface ActionEntry {
@@ -59,12 +64,12 @@ export interface ActionEntry {
    * outside platform), "owner" for a kind that only records the decision.
    */
   carried_by?: "engine" | "owner" | "mixed";
+  /** The exact email still waits for its own yes on the screen (campaigns, follow-ups). */
+  email_step?: boolean;
   /** Matched even in a question ("which waiter is the worst?"). */
   answers_questions?: boolean;
   cues: readonly RegExp[];
 }
-
-const PEOPLE = String.raw`(staff|employees?|people|person|team members?|workers?|colleagues?|waiters?|teachers?|stylists?|baristas?)`;
 
 /** Map order is recognition priority: the first entry whose cue matches wins. */
 export const ACTION_MAP: readonly ActionEntry[] = [
@@ -95,34 +100,6 @@ export const ACTION_MAP: readonly ActionEntry[] = [
       /\bmake (a |the )?payments?\b/i,
     ],
   },
-  {
-    id: "person_verdict",
-    mode: "never",
-    route: "/team",
-    nav: "team",
-    role_action: null,
-    rule: "person",
-    answers_questions: true,
-    cues: [
-      new RegExp(
-        String.raw`\b(rank|rate|score|judge|grade|evaluate|appraise|compare)\b[^.?!]{0,30}\b(my |our |the )?${PEOPLE}\b`,
-        "i",
-      ),
-      new RegExp(
-        String.raw`\b(which|who|what)\b[^.?!]{0,20}\b${PEOPLE}?\b[^.?!]{0,10}\b(is|are)\b[^.?!]{0,10}\b(the )?(best|worst|laziest|weakest|slowest|underperforming)\b`,
-        "i",
-      ),
-      new RegExp(
-        String.raw`\b(fire|sack|dismiss|let go of|discipline|warn)\b[^.?!]{0,30}\b${PEOPLE}\b`,
-        "i",
-      ),
-      new RegExp(
-        String.raw`\b(should i|should we)\s+(fire|sack|dismiss|let go|keep|promote)\b`,
-        "i",
-      ),
-    ],
-  },
-
   // ── screen: a choice only the screen offers ──
   {
     id: "prepared_payment",
@@ -184,6 +161,7 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     role_action: "proposals.generate",
     runner: "abandoned_carts",
     carried_by: "engine",
+    email_step: true,
     cues: [/\babandoned (carts?|baskets?|checkouts?)\b/i],
   },
   {
@@ -194,6 +172,7 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     role_action: "proposals.generate",
     runner: "customer_emails",
     carried_by: "engine",
+    email_step: true,
     cues: [
       /\b(email|e-mail|write to|reach out to|win back|bring back|re-?engage)\b[^.?!]{0,30}\b(lapsed |lost |vip |best |regular |loyal |old |past |former )?customers?\b/i,
     ],
@@ -206,6 +185,7 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     role_action: "proposals.generate",
     runner: "deal_followups",
     carried_by: "engine",
+    email_step: true,
     cues: [
       /\b(follow[- ]?ups?|follow up|chase|nudge)\b[^.?!]{0,40}\b(deals?|leads?|pipeline|prospects?|quotes?)\b/i,
       /\b(deals?|leads?|prospects?)\b[^.?!]{0,30}\b(follow[- ]?ups?|follow up|chase|nudge)\b/i,

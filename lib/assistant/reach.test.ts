@@ -183,3 +183,30 @@ describe("the ladder, connections and posts", () => {
     ]);
   });
 });
+
+describe("people's own figures (owner only; LX-O4, rule 28 amended)", () => {
+  it("passes: each person with every figure's basis, and the owner alone reads them", async () => {
+    const { formatPeople } = await import("./reach");
+    const lines = formatPeople({ from: "2026-11-01", to: "2026-11-28" }, [
+      {
+        person: "Anna",
+        appointments: 40,
+        completed: 36,
+        revenue: { status: "measured", value: { amount_minor: 180_000, currency: "EUR" }, part: 36, of: 40 },
+        no_show_rate: { status: "measured", value: 5, part: 2, of: 40 },
+        utilisation: { status: "unmeasured", why: "no_capacity" },
+        rebooking_rate: { status: "too_few", count: 4, min: 10 },
+      },
+    ]);
+    expect(lines[0]).toBe("Each person's own figures, 2026-11-01 to 2026-11-28, from the bookings:");
+    expect(lines[1]).toContain("Anna: 40 appointments, 36 completed");
+    expect(lines[1]).toContain("no-shows 5% (2 of 40)");
+    expect(lines[1]).toContain("utilisation not measured (no capacity)");
+    expect(lines[1]).toContain("rebooking too few to say (4, needs 10)");
+    expect(reachFor("owner").map((r) => r.id)).toContain("people");
+  });
+  it("fails: a manager and a viewer never read them", () => {
+    expect(reachFor("manager").map((r) => r.id)).not.toContain("people");
+    expect(reachFor("viewer").map((r) => r.id)).not.toContain("people");
+  });
+});

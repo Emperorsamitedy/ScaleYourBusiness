@@ -213,7 +213,7 @@ describe("P3-36 — limits through chat (§5), confirmed first (feature 33, §3)
     });
     expect(out.change?.kind).toBe("standing_rule");
     expect(out.change?.status).toBe("prepared");
-    expect(out.reply.text).toContain("can't be removed from chat");
+    expect(out.reply.text).toContain("held against it until you remove it"); // LX-O5
     expect(await readFieldHistory(s.profile_id, BOUNDARIES_KEY)).toHaveLength(0);
     await confirmChange({
       profileId: s.profile_id,
@@ -472,7 +472,7 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
     expect(out.reply.text).toContain("has nothing new to propose right now");
   });
 
-  it("never: paying a supplier makes nothing and says why, in the asker's language", async () => {
+  it("never (yet): paying a supplier makes nothing and says why, in the asker's language", async () => {
     const s = await fresh();
     const { calls, runner } = counting();
     const out = await postMessage(
@@ -485,14 +485,14 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
     );
     expect(calls).toHaveLength(0);
     expect(out.proposal_id).toBeNull();
-    expect(out.reply.text).toContain("Beszállítói rendelést soha nem");
+    expect(out.reply.text).toContain("beszállítónak elküldött rendelés");
     expect(out.reply.text).toContain("[/stock]");
     expect(await conversationRows(s.profile_id)).toHaveLength(0);
   });
 
-  it("never: moving money and a verdict on a person make nothing", async () => {
+  it("never (yet): moving money makes nothing", async () => {
     const s = await fresh();
-    for (const text of ["Transfer 500 euros to my savings", "Which waiter is the worst?"]) {
+    for (const text of ["Transfer 500 euros to my savings", "Refund the customer who complained"]) {
       const out = await postMessage(s.profile_id, s.account_id, text, {
         intentLlm: unexpected,
         classifyLlm: unexpected,
@@ -561,5 +561,106 @@ describe("TASKS-LEX LX-1: Lex's answers read every module the asker's role may r
     );
     expect(systems[0]).toContain("Waiting for you [/proposals]:");
     expect(systems[0]).not.toContain("Payments [/payments]");
+  });
+});
+
+// TASKS-LEX LX-O1 / LX-O6 (the owner, 2026-11-29: "approve all of those"):
+// a signed-in person's words approve, with the switch on; what was approved
+// is listed back; an owner-asked action is not stopped by the watch.
+describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
+  const USER = "00000000-0000-4000-8000-0000000000aa";
+  const made = {
+    id: "00000000-0000-4000-8000-000000000002",
+    module: "pipeline",
+    action: { summary: "Follow up the bakery deal" },
+  } as unknown as ProposalRow;
+  const seamsWith = (on: boolean) => {
+    const approvals: { userId: string; utteranceId: string; ids: string[] }[] = [];
+    const runs: string[] = [];
+    return {
+      approvals,
+      runs,
+      seams: {
+        intentLlm: async () => {
+          throw new Error("no model may be asked for a recognised action");
+        },
+        lexActsOn: async () => on,
+        actionRunners: {
+          deal_followups: async (profileId: string): Promise<ActionRunOutcome> => {
+            runs.push(profileId);
+            return { created: [made], blocked: [] };
+          },
+        },
+        approveOnWord: async (args: {
+          userId: string;
+          utteranceId: string;
+          proposals: readonly { id: string; action: unknown }[];
+        }) => {
+          approvals.push({
+            userId: args.userId,
+            utteranceId: args.utteranceId,
+            ids: args.proposals.map((p) => p.id),
+          });
+          return args.proposals.map((p) => ({
+            id: p.id,
+            summary: (p.action as { summary: string }).summary,
+          }));
+        },
+      },
+    };
+  };
+  const ask = (s: { profile_id: string; account_id: string }, seams: object, userId: string | null) =>
+    postMessage(
+      s.profile_id,
+      s.account_id,
+      "Propose follow-ups for my quiet deals",
+      seams as never,
+      "owner",
+      "en",
+      null,
+      userId,
+    );
+
+  it("passes: signed in, switch on: approved on the word, named, and listed back", async () => {
+    const s = await fresh();
+    const t = seamsWith(true);
+    const out = await ask(s, t.seams, USER);
+    expect(t.approvals).toEqual([{ userId: USER, utteranceId: out.owner.id, ids: [made.id] }]);
+    expect(out.reply.text).toContain("Done on your word: I approved 1 proposal from Business deals:");
+    expect(out.reply.text).toContain("• Follow up the bakery deal");
+    expect(out.reply.text).toContain("The email itself still waits for your yes");
+    expect(out.reply.text).toContain("emergency stop");
+    expect(out.proposal_id).toBeNull(); // nothing left waiting for a click
+  });
+
+  it("fails: the switch off, or nobody signed in, leaves it waiting for the click", async () => {
+    for (const [on, user] of [
+      [false, USER],
+      [true, null],
+    ] as const) {
+      const s = await fresh();
+      const t = seamsWith(on);
+      const out = await ask(s, t.seams, user);
+      expect(t.approvals).toHaveLength(0);
+      expect(out.proposal_id).toBe(made.id);
+      expect(out.reply.text).toContain("is now in your queue");
+    }
+  });
+
+  it("LX-O6 passes: during the watch, the owner's own word still starts and approves it", async () => {
+    const s = await fresh("watching");
+    const t = seamsWith(true);
+    const out = await ask(s, t.seams, USER);
+    expect(t.runs).toEqual([s.profile_id]);
+    expect(t.approvals).toHaveLength(1);
+    expect(out.reply.text).not.toContain("watching");
+  });
+
+  it("LX-O6 fails: during the watch, without the owner's word, nothing starts", async () => {
+    const s = await fresh("watching");
+    const t = seamsWith(false);
+    const out = await ask(s, t.seams, USER);
+    expect(t.runs).toHaveLength(0);
+    expect(out.reply.text).toContain("watching");
   });
 });

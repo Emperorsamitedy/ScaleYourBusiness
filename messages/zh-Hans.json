@@ -1254,7 +1254,7 @@
     },
     "modules": {
       "label": "模块",
-      "name": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} other {{module}}}",
+      "name": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} lex_acts {Lex 按我的话执行} other {{module}}}",
       "analytics": "分析，始终开启",
       "rolesNotPeople": "{module, select, team {团队} other {{module}}}，按岗位而非个人",
       "teamLink": "查看团队页面"
@@ -5134,20 +5134,23 @@
       "stop": "先到这里"
     },
     "lex": {
-      "queued": "{count, plural, other {来自{screen}的 # 条提案已进入你的队列。}}",
-      "wait": "每一条都等你点头，除非你已允许我在限额内自行处理这一类。",
-      "carriedEngine": "你一旦批准，ScaleX 就会自行执行。",
-      "carriedOwner": "批准只会记录你的决定；执行仍由你来做。",
-      "carriedMixed": "你一旦批准，其中一部分由 ScaleX 执行，其余仍由你来做；每一条都会写明。",
+      "queued": "{count, plural, other {来自{screen}的 # 条提案已进入您的队列。}}",
+      "wait": "每一条都等您点头，除非您已允许我在限额内自行处理这一类。",
+      "approvedOnWord": "{count, plural, other {已按您的话办理：我批准了来自{screen}的 # 条提案：}}",
+      "carriedEngine": "批准后，ScaleX 会自行执行。",
+      "carriedOwner": "批准只会记录您的决定；执行仍由您来做。",
+      "carriedMixed": "批准后，其中一部分由 ScaleX 执行，其余仍由您来做；每一条都会写明。",
+      "emailStep": "邮件本身仍在{screen}上等您点头，您可以在那里逐字查看内容。",
       "realWritesOff": "在为期两周的无人值守测试结束前，对外部账户的更改保持关闭，所以已批准的会等到那时。",
-      "held": "{count, plural, other {另有 # 条被你的常设规则拦下，不会执行。}}",
+      "stopHint": "如果这不是您的意思，请在“等待您处理”中按下紧急停止，任何操作都不会执行。",
+      "held": "{count, plural, other {另有 # 条被您的常设规则拦下，不会执行。}}",
       "nothing": "{screen}目前没有新的提议；它的页面会说明原因。",
-      "screen": "这需要在{screen}上设置，你在那里准确选择要改什么。之后它会在队列里等你点头。",
-      "queuedOnly": "已经写好，正在你的队列中等待：任何事都不会仅凭一句话就执行，所以批准这一步仍然保留。批准会记录你的决定，但 ScaleX 目前还没有任何功能能自行执行这一条，所以仍需你亲自去做。",
+      "screen": "这需要在{screen}上设置，您在那里准确选择要改什么。之后它会在队列里等您点头。",
+      "queuedOnly": "已经写好，正在您的队列中等待：任何事都不会仅凭一句话就执行，所以批准这一步仍然保留。批准会记录您的决定，但 ScaleX 目前还没有任何功能能自行执行这一条，所以仍需您亲自去做。",
+      "recordedOnWord": "已按您的话批准。ScaleX 目前还没有任何功能能自行执行这一条，所以批准只记录您的决定，仍需您亲自去做：",
       "never": {
-        "money": "我不能转移资金，ScaleX 里也没有任何功能可以。我可以在{screen}上为你准备一笔付款，由你在自己的银行完成。",
-        "supplier_order": "我从不修改、取消或支付向供应商下的订单：这是你和供应商之间的事。我可以在{screen}上根据补货建议起草一份新订单。",
-        "person": "我不评判、排名或比较任何人，也不就任何人的工作提供建议。在{screen}上，我可以按岗位显示每个班次需要什么。"
+        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。",
+        "supplier_order": "修改或取消已发给供应商的订单尚未开发，而付款需要 ScaleX 尚未具备的支付连接。目前这仍是您和供应商之间的事；我可以在{screen}上起草一份新订单。"
       }
     }
   },

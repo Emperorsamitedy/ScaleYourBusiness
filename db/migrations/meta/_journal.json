@@ -883,6 +883,13 @@
       "when": 1795197539549,
       "tag": "0129_warning_alerts",
       "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1795936267683,
+      "tag": "0130_prompt_approvals",
+      "breakpoints": true
     }
   ]
 }

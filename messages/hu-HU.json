@@ -1254,7 +1254,7 @@
     },
     "modules": {
       "label": "Modulok",
-      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} lex_acts {Lex a szavamra cselekszik} other {{module}}}",
       "analytics": "elemzés, mindig bekapcsolva",
       "rolesNotPeople": "{module, select, team {csapat} other {{module}}}: szerepkörök, nem személyek",
       "teamLink": "A csapat képernyőjének megnyitása"
@@ -5134,20 +5134,23 @@
       "stop": "Itt abbahagyom"
     },
     "lex": {
-      "queued": "{count, plural, one {# javaslat érkezett a(z) {screen} oldalról a sorodba.} other {# javaslat érkezett a(z) {screen} oldalról a sorodba.}}",
-      "wait": "Mindegyik az igenedre vár, hacsak meg nem engedted, hogy az ilyet a keretein belül magam intézzem.",
-      "carriedEngine": "Ha jóváhagyod, a ScaleX maga hajtja végre.",
-      "carriedOwner": "A jóváhagyás rögzíti a döntésedet; a végrehajtás a te dolgod marad.",
-      "carriedMixed": "Ha jóváhagyod őket, a ScaleX néhányat maga hajt végre, a többi nálad marad; mindegyiknél ott áll, melyik melyik.",
+      "queued": "{count, plural, one {# javaslat érkezett a(z) {screen} oldalról az Ön sorába.} other {# javaslat érkezett a(z) {screen} oldalról az Ön sorába.}}",
+      "wait": "Mindegyik az Ön igenjére vár, hacsak meg nem engedte, hogy az ilyet a keretein belül magam intézzem.",
+      "approvedOnWord": "{count, plural, one {Az Ön szavára elintézve: jóváhagytam # javaslatot a(z) {screen} oldalról:} other {Az Ön szavára elintézve: jóváhagytam # javaslatot a(z) {screen} oldalról:}}",
+      "carriedEngine": "Jóváhagyás után a ScaleX maga hajtja végre.",
+      "carriedOwner": "A jóváhagyás rögzíti a döntését; a végrehajtás az Ön dolga marad.",
+      "carriedMixed": "Jóváhagyás után a ScaleX néhányat maga hajt végre, a többi Önnél marad; mindegyiknél ott áll, melyik melyik.",
+      "emailStep": "Maga az e-mail továbbra is az Ön igenjére vár a(z) {screen} oldalon, ahol pontosan elolvassa, mi áll benne.",
       "realWritesOff": "A külső fiókok módosítása ki van kapcsolva, amíg a kéthetes felügyelet nélküli teszt véget nem ér, így egy jóváhagyott javaslat addig vár.",
-      "held": "{count, plural, one {Egy további javaslatot visszatartott az egyik állandó szabályod, ez nem fog lefutni.} other {További # javaslatot visszatartottak az állandó szabályaid, ezek nem fognak lefutni.}}",
+      "stopHint": "Ha nem erre gondolt, nyomja meg a vészleállítást az „Önre vár” oldalon, és semmi nem fut le.",
+      "held": "{count, plural, one {Egy további javaslatot visszatartott az egyik állandó szabálya, ez nem fog lefutni.} other {További # javaslatot visszatartottak az állandó szabályai, ezek nem fognak lefutni.}}",
       "nothing": "A(z) {screen} oldalnak most nincs új javaslata; az oldala megmutatja, miért.",
-      "screen": "Ezt a(z) {screen} oldalon lehet beállítani, ahol pontosan kiválasztod, mi változzon. Utána a sorodban vár az igenedre.",
-      "queuedOnly": "Megírtam, és a sorodban vár: puszta megfogalmazásra semmi nem fut le, így a jóváhagyás megmarad. A jóváhagyás rögzíti a döntésedet, de a ScaleX-ben még semmi nem hajtja végre magától, így a megvalósítás nálad marad.",
+      "screen": "Ezt a(z) {screen} oldalon lehet beállítani, ahol pontosan kiválasztja, mi változzon. Utána a sorában vár az Ön igenjére.",
+      "queuedOnly": "Megírtam, és a sorában vár: puszta megfogalmazásra semmi nem fut le, így a jóváhagyás megmarad. A jóváhagyás rögzíti a döntését, de a ScaleX-ben még semmi nem hajtja végre magától, így a megvalósítás Önnél marad.",
+      "recordedOnWord": "Az Ön szavára jóváhagyva. A ScaleX-ben még semmi nem hajtja végre magától, így a jóváhagyás rögzíti a döntését, a megvalósítás pedig Önnél marad:",
       "never": {
-        "money": "Pénzt nem tudok mozgatni, és a ScaleX-ben semmi sem tud. A(z) {screen} oldalon előkészíthetek egy fizetést, amelyet te indítasz el a saját bankodban.",
-        "supplier_order": "Beszállítói rendelést soha nem módosítok, mondok le vagy fizetek ki: ez köztetek marad a beszállítóval. A(z) {screen} oldalon egy újrarendelési javaslatból új rendelést tudok megfogalmazni.",
-        "person": "Embereket nem ítélek meg, nem rangsorolok és nem hasonlítok össze, és senki munkájáról nem adok tanácsot. A(z) {screen} oldalon szerepkörönként megmutatom, mire van szüksége az egyes műszakoknak."
+        "money": "A pénzmozgatáshoz fizetési kapcsolat kell, és a ScaleX-nek még nincs ilyen. Addig a(z) {screen} oldalon előkészíthetek egy fizetést, amelyet Ön indít el a saját bankjában.",
+        "supplier_order": "Egy beszállítónak elküldött rendelés módosítása vagy lemondása még nincs megépítve, a kifizetéséhez pedig fizetési kapcsolat kell, ami a ScaleX-nek nincs. Egyelőre ez Önök között marad a beszállítóval; a(z) {screen} oldalon új rendelést tudok megfogalmazni."
       }
     }
   },

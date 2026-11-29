@@ -70,7 +70,8 @@ describe("the change catalogue", () => {
     // The ones the brief names: connecting needs the owner's login; the stop is one click.
     expect(entryFor("connection").prepare).toBe("link");
     expect(entryFor("stop").prepare).toBe("direct");
-    expect(entryFor("standing_rule_remove").prepare).toBe("link");
+    // TASKS-LEX LX-O5 (the owner, 2026-11-29): a rule is removed in chat, on a confirm.
+    expect(entryFor("standing_rule_remove").prepare).toBe("direct");
     // Customer-facing words and anything published go through the queue (rule 12).
     expect(entryFor("knowledge_answer").prepare).toBe("proposal");
     expect(entryFor("content_item").prepare).toBe("proposal");

@@ -1417,7 +1417,7 @@
     },
     "modules": {
       "label": "Módulos",
-      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} lex_acts {Lex actúa con mi palabra} other {{module}}}",
       "analytics": "analítica, siempre activa",
       "rolesNotPeople": "{module, select, team {equipo} other {{module}}}, por funciones, no por personas",
       "teamLink": "Ver la pantalla del equipo"
@@ -5134,20 +5134,23 @@
       "stop": "Parar aquí"
     },
     "lex": {
-      "queued": "{count, plural, one {Ya tienes # propuesta de {screen} en tu cola.} many {Ya tienes # propuestas de {screen} en tu cola.} other {Ya tienes # propuestas de {screen} en tu cola.}}",
-      "wait": "Cada una espera tu sí, salvo que me hayas dejado hacer ese tipo por mi cuenta dentro de sus límites.",
-      "carriedEngine": "En cuanto des tu aprobación, ScaleX la lleva a cabo por sí mismo.",
-      "carriedOwner": "Aprobarla deja constancia de tu decisión; llevarla a cabo sigue siendo cosa tuya.",
-      "carriedMixed": "En cuanto des tu aprobación, ScaleX lleva a cabo algunas y el resto quedan en tus manos; cada una dice cuál.",
+      "queued": "{count, plural, one {Ya tiene # propuesta de {screen} en su cola.} many {Ya tiene # propuestas de {screen} en su cola.} other {Ya tiene # propuestas de {screen} en su cola.}}",
+      "wait": "Cada una espera su sí, salvo que me haya dejado hacer ese tipo por mi cuenta dentro de sus límites.",
+      "approvedOnWord": "{count, plural, one {Hecho con su palabra: he aprobado # propuesta de {screen}:} many {Hecho con su palabra: he aprobado # propuestas de {screen}:} other {Hecho con su palabra: he aprobado # propuestas de {screen}:}}",
+      "carriedEngine": "Una vez aprobada, ScaleX la lleva a cabo por sí mismo.",
+      "carriedOwner": "Aprobarla deja constancia de su decisión; llevarla a cabo sigue siendo cosa suya.",
+      "carriedMixed": "Una vez aprobadas, ScaleX lleva a cabo algunas y el resto quedan en sus manos; cada una dice cuál.",
+      "emailStep": "El correo en sí sigue esperando su sí en {screen}, donde lee exactamente lo que dice.",
       "realWritesOff": "Los cambios en cuentas externas siguen desactivados hasta que termine la prueba de dos semanas sin supervisión, así que una aprobada espera hasta entonces.",
-      "held": "{count, plural, one {Otra más quedó retenida por una de tus reglas fijas y no se ejecutará.} many {Otras # quedaron retenidas por tus reglas fijas y no se ejecutarán.} other {Otras # quedaron retenidas por tus reglas fijas y no se ejecutarán.}}",
+      "stopHint": "Si no era eso lo que quería, pulse la parada de emergencia en Pendiente de usted y no se ejecuta nada.",
+      "held": "{count, plural, one {Otra más quedó retenida por una de sus reglas fijas y no se ejecutará.} many {Otras # quedaron retenidas por sus reglas fijas y no se ejecutarán.} other {Otras # quedaron retenidas por sus reglas fijas y no se ejecutarán.}}",
       "nothing": "{screen} no tiene nada nuevo que proponer ahora mismo; su pantalla explica por qué.",
-      "screen": "Eso se prepara en {screen}, donde eliges exactamente qué cambia. Después espera tu sí en la cola.",
-      "queuedOnly": "Ya está redactado y esperando en tu cola: nada se ejecuta solo por cómo lo digas, así que la aprobación se mantiene. Aprobarlo deja constancia de tu decisión, pero nada en ScaleX lo lleva a cabo por sí solo todavía, así que hacerlo sigue siendo cosa tuya.",
+      "screen": "Eso se prepara en {screen}, donde elige exactamente qué cambia. Después espera su sí en la cola.",
+      "queuedOnly": "Ya está redactado y esperando en su cola: nada se ejecuta solo por cómo lo diga, así que la aprobación se mantiene. Aprobarlo deja constancia de su decisión, pero nada en ScaleX lo lleva a cabo por sí solo todavía, así que hacerlo sigue siendo cosa suya.",
+      "recordedOnWord": "Aprobado con su palabra. Nada en ScaleX lo lleva a cabo por sí solo todavía, así que la aprobación deja constancia de su decisión y hacerlo sigue siendo cosa suya:",
       "never": {
-        "money": "No puedo mover dinero, y nada en ScaleX puede. Puedo preparar un pago para que lo hagas tú en tu propio banco, en {screen}.",
-        "supplier_order": "Nunca cambio, cancelo ni pago un pedido a un proveedor: eso queda entre tú y el proveedor. Puedo redactar un pedido nuevo a partir de una sugerencia de reposición en {screen}.",
-        "person": "No juzgo, clasifico ni comparo a las personas, ni aconsejo sobre el puesto de nadie. En {screen} puedo mostrar lo que necesita cada turno, por función."
+        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco.",
+        "supplier_order": "Cambiar o cancelar un pedido enviado a un proveedor aún no está hecho, y pagarlo necesita una conexión de pagos que ScaleX no tiene. Por ahora eso queda entre usted y el proveedor; puedo redactar un pedido nuevo en {screen}."
       }
     }
   },

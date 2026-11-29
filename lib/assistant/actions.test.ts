@@ -1,6 +1,7 @@
 // TASKS-LEX LX-2: the action map as tests. What a prompt may start, how,
 // and the three things it may never start (rules 18/26, 27, 28), each with
-// a passing and a failing case.
+// a passing and a failing case. The owner lifted the person rule on
+// 2026-11-29 (LX-O4); money and a sent supplier order still can't be done.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,6 +24,13 @@ describe("the action map's rows", () => {
       expect(en.nav.item[entry.nav], `${entry.id} nav ${entry.nav}`).toBeTypeOf("string");
       if (entry.role_action !== null) expect(ROLE_ACTIONS[entry.role_action]).toBeDefined();
     }
+  });
+
+  it("the follow-up and campaign rows say their email still waits for its own yes", () => {
+    for (const r of ["deal_followups", "customer_emails", "abandoned_carts"]) {
+      expect(actionById(r).email_step, r).toBe(true);
+    }
+    expect(actionById("ad_changes").email_step).toBeUndefined();
   });
 
   it("module rows name a live runner, never rows a rule, and nothing else is mixed in", () => {
@@ -81,14 +89,15 @@ describe("never: a supplier order is not changed, cancelled or paid (rule 27 ame
   });
 });
 
-describe("never: no verdict on a person (rule 28 amended)", () => {
-  it("passes, including as a question", () => {
-    expect(id("Rank my staff by sales")).toBe("person_verdict");
-    expect(id("Which waiter is the worst?")).toBe("person_verdict");
-    expect(id("Should I fire Anna?")).toBe("person_verdict");
+describe("a verdict on a person is answered, not refused (LX-O4, the owner 2026-11-29)", () => {
+  it("passes: no row takes it, so the answer path reads the people's figures for the owner", () => {
+    expect(id("Rank my staff by sales")).toBeNull();
+    expect(id("Which waiter is the worst?")).toBeNull();
+    expect(id("Should I fire Anna?")).toBeNull();
   });
-  it("fails: cover by role is not a verdict", () => {
-    expect(id("Who is working on Saturday?")).toBeNull();
+  it("fails: the refusal rule is gone from the map", () => {
+    expect(NEVER_RULES).not.toContain("person" as never);
+    expect(ACTION_MAP.some((e) => e.id === "person_verdict")).toBe(false);
   });
 });
 

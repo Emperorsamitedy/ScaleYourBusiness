@@ -34,21 +34,21 @@ bank. No bank credential, payment-initiation scope or transfer call exists
 anywhere. Rule 26's gate test widens from `lib/cash` to `lib/payments`.
 Amended again 2026-11-09 (the owner): a payment goes into one downloaded file
 at most, a file downloaded again is the same file with the same message id,
-and payments and their files are the owner's alone to see.
+and payments and their files are the owner's alone to see. _Lifted by the owner on 2026-11-29 (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O2), and not built: moving money needs a payment-initiation provider, its licence terms and the bank's own strong customer authentication. Until that is chosen and connected, this rule holds as written and Lex says so._
 
 **27 (amended). A purchase order goes out only on a recorded yes.** A
 reorder suggestion can become a purchase order proposal: supplier, lines,
 quantities and the arithmetic behind them. Approved, it is emailed to the
 supplier's address on file from the owner's sending domain, journaled like
 any execution. SYB never edits, cancels or pays an order, and never signs in
-to a supplier's system.
+to a supplier's system. _Lifted by the owner on 2026-11-29 for changing and cancelling a sent order (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O3), not built yet: the next step is an amendment or cancellation email to the supplier, through the same approval and engine path as the order. Paying one is money (LX-O2). A purchase order still never reaches station 4._
 
 **28 (amended). Per-person figures are facts about the work, shown to the
 owner.** A person's own numbers come from what the owner's systems recorded
 (bookings, sales), each with its window and source. They are visible to the
 owner role only, never ranked into a verdict, and never turned into a
 proposal about the person. A person can be removed, their figures with them
-(rule 22).
+(rule 22). _Amended 2026-11-29 (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O4): for the owner, Lex compares, ranks and gives its read of the people on the team from these figures, each with its window and basis. What happens to a person stays the owner's decision; nothing is ever carried out about a person, and no proposal is made about one._
 
 **31. The phone AI says it is an AI, first.** Its first sentence names the
 business and says it is SYB's automated assistant. It answers only from the

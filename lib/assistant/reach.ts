@@ -15,7 +15,8 @@
 //   - a secret, or a provider's own error text (rule 10);
 //   - a payee or an account number (rule 26 amended: payments are the
 //     owner's alone to see; the row is owner-only and counts totals);
-//   - a person's own figures (rule 28 amended): Lex reads cover by role only.
+//   - a person's own figures, except for the owner (rule 28 amended, LX-O4):
+//     the people row is owner only, and carries the figures with their basis.
 // A section a role's screens would not show it is left out for that role.
 
 import { and, eq, inArray } from "drizzle-orm";
@@ -228,6 +229,46 @@ export function formatPayments(rows: readonly PaymentLine[]): string[] {
       `- ${stage}: ${rows.filter((r) => r.stage === stage).length}, totalling ` +
       [...t.entries()].map(([currency, amount_minor]) => money({ amount_minor, currency })).join(" + "),
   );
+}
+
+export interface PersonLine {
+  person: string;
+  appointments: number;
+  completed: number;
+  revenue: FigureLike<Money>;
+  no_show_rate: FigureLike<number>;
+  utilisation: FigureLike<number>;
+  rebooking_rate: FigureLike<number>;
+}
+
+type FigureLike<T> =
+  | { status: "measured"; value: T; part: number; of: number }
+  | { status: "too_few"; count: number; min: number }
+  | { status: "unmeasured"; why: string };
+
+function figureText<T>(f: FigureLike<T>, show: (v: T) => string): string {
+  if (f.status === "measured") return `${show(f.value)} (${f.part} of ${f.of})`;
+  if (f.status === "too_few") return `too few to say (${f.count}, needs ${f.min})`;
+  return `not measured (${f.why.replace(/_/g, " ")})`;
+}
+
+/**
+ * Owner only (rule 28 amended; LX-O4, the owner 2026-11-29): each person's
+ * own figures, each with what it was counted from, over the stated window,
+ * so Lex can compare people when the owner asks. Facts about the work, from
+ * the owner's own bookings; nothing is ever carried out about a person.
+ */
+export function formatPeople(window: { from: string; to: string }, rows: readonly PersonLine[]): string[] {
+  if (rows.length === 0) return ["No one is recorded on the bookings."];
+  return [
+    `Each person's own figures, ${window.from} to ${window.to}, from the bookings:`,
+    ...rows.map(
+      (p) =>
+        `- ${clip(p.person, 40)}: ${p.appointments} appointments, ${p.completed} completed; ` +
+        `revenue ${figureText(p.revenue, money)}; no-shows ${figureText(p.no_show_rate, (v) => `${v}%`)}; ` +
+        `utilisation ${figureText(p.utilisation, (v) => `${v}%`)}; rebooking ${figureText(p.rebooking_rate, (v) => `${v}%`)}`,
+    ),
+  ];
 }
 
 /* ── the rows ── */
@@ -443,6 +484,30 @@ export const REACH: readonly ReachEntry[] = [
       return open
         .slice(0, REACH_ITEM_CAP)
         .map((o) => `- ${o.metric_key}: a ${o.direction} on ${day(o.last_date)}: ${clip(o.detail)}`);
+    },
+  },
+  {
+    id: "people",
+    route: "/team",
+    screen: "Team cover",
+    read_action: "people.read",
+    load: async ({ accountId, now }) => {
+      const { peopleView } = await import("../people/service");
+      const v = await peopleView(accountId, now);
+      if (!v.enabled) return ["The team module is off, so no one's figures are read."];
+      if (v.status !== "ok") return ["No bookings yet, so no one's figures."];
+      return formatPeople(
+        { from: v.figures.from, to: v.figures.to },
+        v.figures.people.slice(0, 20).map((p) => ({
+          person: p.person,
+          appointments: p.appointments,
+          completed: p.completed,
+          revenue: p.revenue,
+          no_show_rate: p.no_show_rate,
+          utilisation: p.utilisation,
+          rebooking_rate: p.rebooking_rate,
+        })),
+      );
     },
   },
   {

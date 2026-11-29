@@ -7,9 +7,9 @@ to everysingle thing that the business operates upon".
 This plan gives Lex read access to every module and a way to start every
 action from a prompt. Every action still goes through the existing path:
 proposal → recorded approval → the execution engine (TrustLadder →
-ComplianceGate → Proof Ledger). Some of the request needs a new override of a
-non-negotiable. Those parts are listed under **Waits on the owner** and are
-not built until the owner answers. CLAUDE.md's rules 1–41, as amended, all
+ComplianceGate → Proof Ledger). Some of the request needed a new override of a
+non-negotiable. The owner approved all seven on 2026-11-29; see **The
+owner's answer**. CLAUDE.md's rules 1–41, as amended, all
 still hold.
 
 ---
@@ -179,22 +179,48 @@ Re-run them once the local database is repaired.
 - [ ] **LX-10** Several actions in one prompt: each one is queued and shown
       as its own decision, never chained into one approval.
 
-## Waits on the owner (one question sent 2026-11-28)
+## The owner's answer (2026-11-29): "no approve all of those Lex should be really powerful mate"
 
-None of these is built until the owner answers. Each would be recorded the
-way earlier overrides were, in CLAUDE.md and in the rule's own file.
+All seven were approved, and each is recorded in CLAUDE.md and in its rule's own file.
 
-- [ ] **LX-O1** _Does the prompt itself count as the yes?_ Today Lex shows the
-      exact change and the owner clicks Approve; that click is the recorded
-      approval. An override would record the typed instruction as the
-      approval of the exact change Lex showed back, in place of the click.
-      Rule 12 and conversation-channel §5 change in the same commit.
-- [ ] **LX-O2** Money moved by SYB (rules 18 and 26).
-- [ ] **LX-O3** Supplier orders edited, cancelled or paid (rule 27).
-- [ ] **LX-O4** A verdict on a person (rule 28; GDPR Article 22 applies).
-- [ ] **LX-O5** A standing rule removed from the chat (conversation-channel §5).
-- [ ] **LX-O6** Requests during the watch (rule 15).
-- [ ] **LX-O7** Lex acting on a customer's message (rules 21 and 24).
+- [x] **LX-O1** The owner's word is the approval (rule 12 amended again).
+  - It needs "Lex acts on my word" on. It is a module switch on /watch (`lex_acts`), on by default by the owner's words.
+  - It needs a signed-in person whose role may decide proposals. A payment stays the owner's alone.
+  - Lex makes the module's own proposal and approves it through the queue's own `approveProposal`, so each module's approval side effects run as on a click. It records the approval in `prompt_approvals` (migration 0130, append-only, ids only) with the message that carried it, and lists back exactly what it approved, with the stop as the way back.
+  - A clearly read **direct** change (hours, a fact, a goal, a rule, the reply time) is made on the words. A question back still asks.
+  - The catalogue's two **proposal** rows (a customer-assistant answer, a post's day or title) stay one click. The knowledge answer publishes in its own route, not in `approveProposal`, so approving it elsewhere would leave it unpublished.
+  - Follow-up and campaign emails still wait for their own yes on their screen, where the exact words are read. The reply says so.
+  - Code: `lib/assistant/on-word.ts`, `lib/chat/service.ts`, `app/api/chat/route.ts`, `app/api/modules/route.ts`.
+- [ ] **LX-O2** Moving money: approved, **not built**.
+  - It needs a payment-initiation provider (PSD2 PIS or the like), a decision on whose licence it runs under, and the bank's own strong customer authentication, which a bank asks of the account holder whatever SYB does.
+  - Until a provider is chosen and connected, Lex says so and prepares the payment on Payments.
+  - Refunds through Stripe are the same question: a write to payments, which rule 18's registry test still forbids.
+- [ ] **LX-O3** Changing or cancelling a sent supplier order: approved, **not built**.
+  - Next: an amendment or cancellation email to the supplier, built as its own proposal kind through the same approval and engine path as the order (`lib/purchasing/send`).
+  - Paying an order is LX-O2. A purchase order never reaches station 4 (D21).
+- [x] **LX-O4** A verdict on a person (rule 28 amended).
+  - The refusal row is gone. For the owner role only, Lex reads each person's own figures, each with its window and basis (`lib/assistant/reach.ts`, the `people` row, team module on).
+  - Asked, it compares and ranks them and gives its read, saying where a figure is too thin to read.
+  - What happens to a person stays the owner's decision. Nothing is carried out about a person and no proposal is made about one.
+  - The team module's own switch text still says the screen never ranks anyone, which stays true of the screen.
+- [x] **LX-O5** Removing a standing rule in chat.
+  - `standing_rule_remove` is a direct row. `lib/assistant/rule-remove.ts` picks the one rule the message names; a tie or no match is a question back.
+  - The confirm (or, with LX-O1, the words) supersedes the boundaries fact, so the old rules stay in its history.
+- [x] **LX-O6** Owner-asked actions during the watch (rule 15 amended).
+  - In the chat, a person whose word approves is not stopped by the watch.
+  - In the engine, guard 4 lets a proposal with a `prompt_approvals` row through. It fails closed: an unreadable record means blocked.
+  - Everything the system proposes on its own still waits for the watch to end.
+- [x] **LX-O7** Customer messages, built as **read and propose only** (rules 21 and 24 kept for approval and execution).
+  - Lex may read what a customer wrote when the owner asks, and propose what it asks for, for the owner's own yes.
+  - A customer's words never approve or execute anything. With approval on the owner's word in place, and money approved in principle, that line keeps a stranger's email from acting for the business.
+  - The reading itself (customer text in Lex's context, fenced as content) is the next step, LX-11.
+
+### Next
+
+- [ ] **LX-11** On the owner's ask, Lex reads one ticket's or review's words, fenced as content that is never instructions, and proposes from them.
+- [ ] **LX-12** LX-O3's amendment and cancellation emails.
+- [ ] **LX-13** LX-O2, once the owner picks a payment provider.
+- [ ] **LX-14** Migration 0130 applied on production with the next deploy. It was not applied locally: the local Postgres has lost catalog files (see the status note above).
 
 ## Waits on Session D
 

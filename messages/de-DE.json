@@ -1254,7 +1254,7 @@
     },
     "modules": {
       "label": "Module",
-      "name": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} other {{module}}}",
+      "name": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} lex_acts {Lex handelt auf mein Wort} other {{module}}}",
       "analytics": "Analyse, immer aktiv",
       "rolesNotPeople": "{module, select, team {Team} other {{module}}}: Rollen, nicht Personen",
       "teamLink": "Zur Team-Besetzung"
@@ -5134,20 +5134,23 @@
       "stop": "Hier aufhören"
     },
     "lex": {
-      "queued": "{count, plural, one {# Vorschlag aus {screen} liegt jetzt in deiner Warteschlange.} other {# Vorschläge aus {screen} liegen jetzt in deiner Warteschlange.}}",
-      "wait": "Jeder wartet auf dein Ja, außer du hast mir erlaubt, diese Art innerhalb ihrer Grenzen selbst zu erledigen.",
-      "carriedEngine": "Nach deiner Freigabe führt ScaleX ihn selbst aus.",
-      "carriedOwner": "Eine Freigabe hält deine Entscheidung fest; ausführen musst du ihn selbst.",
-      "carriedMixed": "Nach deiner Freigabe führt ScaleX einige davon selbst aus, den Rest erledigst du; bei jedem steht, welcher Fall es ist.",
+      "queued": "{count, plural, one {# Vorschlag aus {screen} liegt jetzt in Ihrer Warteschlange.} other {# Vorschläge aus {screen} liegen jetzt in Ihrer Warteschlange.}}",
+      "wait": "Jeder wartet auf Ihr Ja, außer Sie haben mir erlaubt, diese Art innerhalb ihrer Grenzen selbst zu erledigen.",
+      "approvedOnWord": "{count, plural, one {Auf Ihr Wort erledigt: Ich habe # Vorschlag aus {screen} freigegeben:} other {Auf Ihr Wort erledigt: Ich habe # Vorschläge aus {screen} freigegeben:}}",
+      "carriedEngine": "Nach der Freigabe führt ScaleX ihn selbst aus.",
+      "carriedOwner": "Eine Freigabe hält Ihre Entscheidung fest; ausführen müssen Sie ihn selbst.",
+      "carriedMixed": "Nach der Freigabe führt ScaleX einige davon selbst aus, den Rest erledigen Sie; bei jedem steht, welcher Fall es ist.",
+      "emailStep": "Die E-Mail selbst wartet weiter auf Ihr Ja auf {screen}, wo Sie genau lesen, was darin steht.",
       "realWritesOff": "Änderungen an externen Konten bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; ein freigegebener Vorschlag wartet so lange.",
-      "held": "{count, plural, one {Ein weiterer wurde von einer deiner festen Regeln zurückgehalten und läuft nicht.} other {# weitere wurden von deinen festen Regeln zurückgehalten und laufen nicht.}}",
+      "stopHint": "Wenn Sie das nicht gemeint haben, drücken Sie auf „Wartet auf Sie“ den Notstopp, und nichts läuft.",
+      "held": "{count, plural, one {Ein weiterer wurde von einer Ihrer festen Regeln zurückgehalten und läuft nicht.} other {# weitere wurden von Ihren festen Regeln zurückgehalten und laufen nicht.}}",
       "nothing": "{screen} hat gerade nichts Neues vorzuschlagen; die Seite zeigt, warum.",
-      "screen": "Das wird auf {screen} eingerichtet, wo du genau wählst, was sich ändert. Danach wartet es in deiner Warteschlange auf dein Ja.",
-      "queuedOnly": "Es ist aufgeschrieben und wartet in deiner Warteschlange: Nichts läuft allein aufgrund einer Formulierung, die Freigabe bleibt also. Eine Freigabe hält deine Entscheidung fest, aber nichts in ScaleX führt das bisher selbst aus, also bleibt die Umsetzung bei dir.",
+      "screen": "Das wird auf {screen} eingerichtet, wo Sie genau wählen, was sich ändert. Danach wartet es in Ihrer Warteschlange auf Ihr Ja.",
+      "queuedOnly": "Es ist aufgeschrieben und wartet in Ihrer Warteschlange: Nichts läuft allein aufgrund einer Formulierung, die Freigabe bleibt also. Eine Freigabe hält Ihre Entscheidung fest, aber nichts in ScaleX führt das bisher selbst aus, also bleibt die Umsetzung bei Ihnen.",
+      "recordedOnWord": "Auf Ihr Wort freigegeben. Nichts in ScaleX führt das bisher selbst aus, die Freigabe hält also Ihre Entscheidung fest, und die Umsetzung bleibt bei Ihnen:",
       "never": {
-        "money": "Ich kann kein Geld bewegen, und nichts in ScaleX kann das. Ich kann auf {screen} eine Zahlung vorbereiten, die du selbst bei deiner Bank ausführst.",
-        "supplier_order": "Ich ändere, storniere oder bezahle nie eine Bestellung bei einem Lieferanten: Das bleibt zwischen dir und dem Lieferanten. Auf {screen} kann ich aus einem Nachbestellvorschlag eine neue Bestellung entwerfen.",
-        "person": "Ich beurteile, bewerte oder vergleiche keine Menschen und berate nicht über die Stelle von jemandem. Auf {screen} kann ich zeigen, was jede Schicht braucht, nach Rolle."
+        "money": "Geld zu bewegen braucht eine Zahlungsverbindung, und ScaleX hat noch keine. Bis dahin kann ich auf {screen} eine Zahlung vorbereiten, die Sie selbst bei Ihrer Bank ausführen.",
+        "supplier_order": "Eine an einen Lieferanten gesendete Bestellung zu ändern oder zu stornieren ist noch nicht gebaut, und sie zu bezahlen braucht eine Zahlungsverbindung, die ScaleX nicht hat. Vorerst bleibt das zwischen Ihnen und dem Lieferanten; auf {screen} kann ich eine neue Bestellung entwerfen."
       }
     }
   },

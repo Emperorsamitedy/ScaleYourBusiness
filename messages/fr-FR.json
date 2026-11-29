@@ -1254,7 +1254,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} lex_acts {Lex agit sur ma parole} other {{module}}}",
       "analytics": "analyse, toujours active",
       "rolesNotPeople": "{module, select, team {équipe} other {{module}}} : des rôles, pas des personnes",
       "teamLink": "Voir l’écran de l’équipe"
@@ -5134,20 +5134,23 @@
       "stop": "Arrêter ici"
     },
     "lex": {
-      "queued": "{count, plural, one {# proposition de {screen} est maintenant dans ta file.} many {# propositions de {screen} sont maintenant dans ta file.} other {# propositions de {screen} sont maintenant dans ta file.}}",
-      "wait": "Chacune attend ton accord, sauf si tu m'as laissé faire ce type tout seul dans ses limites.",
-      "carriedEngine": "Dès que tu la valides, ScaleX s'en charge lui-même.",
-      "carriedOwner": "La valider enregistre ta décision ; la mettre en œuvre reste à ta charge.",
-      "carriedMixed": "Dès que tu les valides, ScaleX en met certaines en œuvre et les autres restent à ta charge ; chacune indique laquelle.",
+      "queued": "{count, plural, one {# proposition de {screen} est maintenant dans votre file.} many {# propositions de {screen} sont maintenant dans votre file.} other {# propositions de {screen} sont maintenant dans votre file.}}",
+      "wait": "Chacune attend votre accord, sauf si vous m'avez laissé faire ce type seul dans ses limites.",
+      "approvedOnWord": "{count, plural, one {Fait sur votre parole : j'ai validé # proposition de {screen} :} many {Fait sur votre parole : j'ai validé # propositions de {screen} :} other {Fait sur votre parole : j'ai validé # propositions de {screen} :}}",
+      "carriedEngine": "Une fois validée, ScaleX s'en charge lui-même.",
+      "carriedOwner": "La valider enregistre votre décision ; la mettre en œuvre reste à votre charge.",
+      "carriedMixed": "Une fois validées, ScaleX en met certaines en œuvre et les autres restent à votre charge ; chacune indique laquelle.",
+      "emailStep": "L'e-mail lui-même attend encore votre accord sur {screen}, où vous lisez exactement ce qu'il dit.",
       "realWritesOff": "Les modifications sur les comptes externes restent désactivées jusqu'à la fin du test de deux semaines sans surveillance ; une proposition validée attend jusque-là.",
-      "held": "{count, plural, one {Une autre a été retenue par une de tes règles permanentes et ne sera pas exécutée.} many {# autres ont été retenues par tes règles permanentes et ne seront pas exécutées.} other {# autres ont été retenues par tes règles permanentes et ne seront pas exécutées.}}",
+      "stopHint": "Si ce n'est pas ce que vous vouliez, appuyez sur l'arrêt d'urgence dans « En attente de votre décision » et rien ne s'exécute.",
+      "held": "{count, plural, one {Une autre a été retenue par une de vos règles permanentes et ne sera pas exécutée.} many {# autres ont été retenues par vos règles permanentes et ne seront pas exécutées.} other {# autres ont été retenues par vos règles permanentes et ne seront pas exécutées.}}",
       "nothing": "{screen} n'a rien de nouveau à proposer pour l'instant ; son écran explique pourquoi.",
-      "screen": "Cela se prépare sur {screen}, où tu choisis exactement ce qui change. Ensuite, cela attend ton accord dans ta file.",
-      "queuedOnly": "C'est rédigé et en attente dans ta file : rien ne s'exécute sur une simple formulation, la validation reste donc nécessaire. La valider enregistre ta décision, mais rien dans ScaleX ne la met encore en œuvre tout seul : la faire reste à ta charge.",
+      "screen": "Cela se prépare sur {screen}, où vous choisissez exactement ce qui change. Ensuite, cela attend votre accord dans votre file.",
+      "queuedOnly": "C'est rédigé et en attente dans votre file : rien ne s'exécute sur une simple formulation, la validation reste donc nécessaire. La valider enregistre votre décision, mais rien dans ScaleX ne la met encore en œuvre seul : la faire reste à votre charge.",
+      "recordedOnWord": "Validé sur votre parole. Rien dans ScaleX ne le met encore en œuvre seul : la validation enregistre votre décision, et la mise en œuvre reste à votre charge :",
       "never": {
-        "money": "Je ne peux pas déplacer d'argent, et rien dans ScaleX ne le peut. Je peux préparer un paiement que tu feras toi-même dans ta banque, sur {screen}.",
-        "supplier_order": "Je ne modifie, n'annule ni ne paie jamais une commande à un fournisseur : cela reste entre toi et le fournisseur. Je peux rédiger une nouvelle commande à partir d'une suggestion de réassort sur {screen}.",
-        "person": "Je ne juge, ne classe ni ne compare les personnes, et je ne conseille pas sur le poste de quiconque. Sur {screen}, je peux montrer ce dont chaque créneau a besoin, par rôle."
+        "money": "Déplacer de l'argent nécessite une connexion de paiement, et ScaleX n'en a pas encore. D'ici là, je peux préparer le paiement sur {screen} pour que vous le fassiez vous-même dans votre banque.",
+        "supplier_order": "Modifier ou annuler une commande envoyée à un fournisseur n'est pas encore construit, et la payer nécessite une connexion de paiement que ScaleX n'a pas. Pour l'instant, cela reste entre vous et le fournisseur ; je peux rédiger une nouvelle commande sur {screen}."
       }
     }
   },
