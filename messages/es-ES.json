@@ -887,6 +887,75 @@
       "happened": "Qué ocurrió: {happened}",
       "foot": "Registro cada previsión en el momento en que la muestro, con el rango que di, y la valoro cuando ha pasado su plazo, solo a partir de cifras medidas. Una valoración no se puede cambiar.",
       "cantTell": "«No se puede saber» significa que no había cifras medidas, o que se interpuso algo que no entraba en mi previsión, como una entrega. Nunca cuenta como acierto."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {El cambio que se ejecutó ha ayudado} many {Los # cambios que se ejecutaron han ayudado} other {Los # cambios que se ejecutaron han ayudado}}",
+        "someHelped": "{helped} de {judged} cambios ejecutados han ayudado",
+        "notYetMeasured": "{count, plural, one {Se ha ejecutado # cambio; su resultado aún no se ha medido} many {Se han ejecutado # cambios; sus resultados aún no se han medido} other {Se han ejecutado # cambios; sus resultados aún no se han medido}}",
+        "nothingRan": "Todavía no se ha ejecutado nada"
+      },
+      "lede": "Todo lo que Lex sugirió, lo que usted decidió y lo que hizo cada cambio, lo más reciente primero.",
+      "figs": {
+        "decided": "sugerencias decididas",
+        "ran": "cambios ejecutados",
+        "helped": "ayudaron",
+        "forecasts": "previsiones acertadas"
+      },
+      "of": "{a} de {b}",
+      "heading": "Todo, lo más reciente primero",
+      "export": "Descargar como hoja de cálculo",
+      "tab": {
+        "everything": "Todo",
+        "decisions": "Decisiones",
+        "ran": "Lo ejecutado",
+        "measured": "Resultados",
+        "facts": "Cifras actualizadas"
+      },
+      "today": "Hoy",
+      "kind": {
+        "proposed": "Lex sugirió",
+        "withheld": "Retenido por su límite",
+        "approved": "Usted aprobó",
+        "declined": "Usted rechazó",
+        "expired": "Caducó, nunca se ejecutó",
+        "ran": "Lex lo ejecutó",
+        "ranYou": "Usted lo ejecutó",
+        "measured": "Lex midió",
+        "superseded": "Cifra actualizada desde sus conexiones",
+        "supersededYou": "Usted cambió una cifra",
+        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}"
+      },
+      "more": "y {count, plural, one {# más} many {# más} other {# más}}",
+      "kept": "Las cifras anteriores se conservan.",
+      "reason": "«{reason}»",
+      "rule": "Su regla: «{rule}»",
+      "measured": "{dir, select, up {Subió un {pct}%} down {Bajó un {pct}%} other {Sin cambio}} frente a los días antes de ejecutarse.",
+      "verdict": {
+        "helped": "Ayudó",
+        "did_nothing": "No cambió nada",
+        "backfired": "Salió mal",
+        "too_early": "Aún es pronto",
+        "unmeasured": "Sin medir"
+      },
+      "waiting": "Pendiente de usted",
+      "details": "Detalles",
+      "how": "Cómo lo calculó Lex",
+      "forecasts": {
+        "title": "Previsiones de Lex",
+        "lead": "Cuando pasan las fechas de una previsión, Lex la comprueba con lo que midieron sus conexiones.",
+        "legend": "{inside} acertadas · {off} desviadas · {cant} sin poder saberlo · {waiting} aún pendientes",
+        "word": {
+          "inside": "Acertada",
+          "above": "Desviada",
+          "below": "Desviada",
+          "cant_tell": "No se puede saber",
+          "waiting": "Pendiente"
+        },
+        "why": "Por qué este rango",
+        "waiting": "{count, plural, one {# aún pendiente} many {# aún pendientes} other {# aún pendientes}}",
+        "how": "Cómo se comprueban las previsiones"
+      }
     }
   },
   "report": {

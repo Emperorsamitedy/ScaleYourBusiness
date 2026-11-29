@@ -1790,6 +1790,75 @@
       "happened": "Ce qui s’est passé : {happened}",
       "foot": "J’enregistre chaque prévision au moment où je la montre, avec la fourchette donnée, et je la note une fois son échéance passée, uniquement à partir de chiffres mesurés. Une note ne peut pas être modifiée.",
       "cantTell": "« Impossible à dire » signifie que les chiffres mesurés n’étaient pas là, ou que quelque chose d’absent de ma prévision s’est interposé, comme une livraison. Cela ne compte jamais comme juste."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {Le changement exécuté a aidé} many {Les # changements exécutés ont tous aidé} other {Les # changements exécutés ont tous aidé}}",
+        "someHelped": "{helped} des {judged} changements exécutés ont aidé",
+        "notYetMeasured": "{count, plural, one {# changement a été exécuté ; son résultat n’est pas encore mesuré} many {# changements ont été exécutés ; leurs résultats ne sont pas encore mesurés} other {# changements ont été exécutés ; leurs résultats ne sont pas encore mesurés}}",
+        "nothingRan": "Rien n’a encore été exécuté"
+      },
+      "lede": "Tout ce que Lex a suggéré, ce que vous avez décidé et ce que chaque changement a donné, du plus récent au plus ancien.",
+      "figs": {
+        "decided": "suggestions tranchées",
+        "ran": "changements exécutés",
+        "helped": "ont aidé",
+        "forecasts": "prévisions justes"
+      },
+      "of": "{a} sur {b}",
+      "heading": "Tout, du plus récent au plus ancien",
+      "export": "Télécharger en tableur",
+      "tab": {
+        "everything": "Tout",
+        "decisions": "Décisions",
+        "ran": "Exécuté",
+        "measured": "Résultats",
+        "facts": "Chiffres mis à jour"
+      },
+      "today": "Aujourd’hui",
+      "kind": {
+        "proposed": "Lex a suggéré",
+        "withheld": "Retenu par votre limite",
+        "approved": "Vous avez validé",
+        "declined": "Vous avez refusé",
+        "expired": "Expiré, jamais exécuté",
+        "ran": "Lex l’a exécuté",
+        "ranYou": "Vous l’avez exécuté",
+        "measured": "Lex a mesuré",
+        "superseded": "Chiffre mis à jour depuis vos connexions",
+        "supersededYou": "Vous avez modifié un chiffre",
+        "supersededMany": "{count, plural, one {# chiffre mis à jour} many {# chiffres mis à jour} other {# chiffres mis à jour}}"
+      },
+      "more": "et {count, plural, one {# autre} many {# autres} other {# autres}}",
+      "kept": "Les anciens chiffres sont conservés.",
+      "reason": "« {reason} »",
+      "rule": "Votre règle : « {rule} »",
+      "measured": "{dir, select, up {En hausse de {pct} %} down {En baisse de {pct} %} other {Sans changement}} par rapport aux jours d’avant.",
+      "verdict": {
+        "helped": "A aidé",
+        "did_nothing": "Sans effet",
+        "backfired": "Contre-productif",
+        "too_early": "Trop tôt pour dire",
+        "unmeasured": "Non mesuré"
+      },
+      "waiting": "En attente de votre décision",
+      "details": "Détails",
+      "how": "Comment Lex l’a calculé",
+      "forecasts": {
+        "title": "Les prévisions de Lex",
+        "lead": "Une fois les dates d’une prévision passées, Lex la vérifie avec ce que vos connexions ont mesuré.",
+        "legend": "{inside} justes · {off} à côté · {cant} impossibles à dire · {waiting} en attente",
+        "word": {
+          "inside": "Juste",
+          "above": "À côté",
+          "below": "À côté",
+          "cant_tell": "Impossible à dire",
+          "waiting": "En attente"
+        },
+        "why": "Pourquoi cette fourchette",
+        "waiting": "{count, plural, one {# encore en attente} many {# encore en attente} other {# encore en attente}}",
+        "how": "Comment les prévisions sont vérifiées"
+      }
     }
   },
   "connections": {

@@ -1790,6 +1790,75 @@
       "happened": "Was passiert ist: {happened}",
       "foot": "Ich erfasse jede Prognose in dem Moment, in dem ich sie zeige, mit der genannten Spanne, und beurteile sie, sobald ihre Zeit vorbei ist, nur anhand gemessener Zahlen. Ein Urteil lässt sich nicht ändern.",
       "cantTell": "„Nicht feststellbar“ heißt, dass die gemessenen Zahlen fehlten oder etwas dazwischenkam, das in meiner Prognose nicht vorkam, etwa eine Lieferung. Es zählt nie als Treffer."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {Die ausgeführte Änderung hat geholfen} other {Alle # ausgeführten Änderungen haben geholfen}}",
+        "someHelped": "{helped} von {judged} ausgeführten Änderungen haben geholfen",
+        "notYetMeasured": "{count, plural, one {# Änderung wurde ausgeführt; ihr Ergebnis ist noch nicht gemessen} other {# Änderungen wurden ausgeführt; ihre Ergebnisse sind noch nicht gemessen}}",
+        "nothingRan": "Noch ist nichts ausgeführt"
+      },
+      "lede": "Alles, was Lex vorgeschlagen hat, was Sie entschieden haben und was jede Änderung bewirkt hat, das Neueste zuerst.",
+      "figs": {
+        "decided": "Vorschläge entschieden",
+        "ran": "Änderungen ausgeführt",
+        "helped": "haben geholfen",
+        "forecasts": "Prognosen eingetroffen"
+      },
+      "of": "{a} von {b}",
+      "heading": "Alles, das Neueste zuerst",
+      "export": "Als Tabelle herunterladen",
+      "tab": {
+        "everything": "Alles",
+        "decisions": "Entscheidungen",
+        "ran": "Ausgeführt",
+        "measured": "Ergebnisse",
+        "facts": "Aktualisierte Zahlen"
+      },
+      "today": "Heute",
+      "kind": {
+        "proposed": "Lex hat vorgeschlagen",
+        "withheld": "Von Ihrem Limit zurückgehalten",
+        "approved": "Sie haben freigegeben",
+        "declined": "Sie haben abgelehnt",
+        "expired": "Verfallen, nie ausgeführt",
+        "ran": "Lex hat es ausgeführt",
+        "ranYou": "Sie haben es ausgeführt",
+        "measured": "Lex hat gemessen",
+        "superseded": "Zahl aus Ihren Verbindungen aktualisiert",
+        "supersededYou": "Sie haben eine Zahl geändert",
+        "supersededMany": "{count, plural, one {# Zahl aktualisiert} other {# Zahlen aktualisiert}}"
+      },
+      "more": "und {count, plural, one {# weitere} other {# weitere}}",
+      "kept": "Die alten Zahlen bleiben erhalten.",
+      "reason": "„{reason}“",
+      "rule": "Ihre Regel: „{rule}“",
+      "measured": "{dir, select, up {Plus {pct}%} down {Minus {pct}%} other {Keine Veränderung}} gegenüber den Tagen vor der Ausführung.",
+      "verdict": {
+        "helped": "Hat geholfen",
+        "did_nothing": "Hat nichts bewirkt",
+        "backfired": "Hat geschadet",
+        "too_early": "Noch zu früh",
+        "unmeasured": "Nicht gemessen"
+      },
+      "waiting": "Wartet auf Sie",
+      "details": "Details",
+      "how": "Wie Lex das berechnet hat",
+      "forecasts": {
+        "title": "Die Prognosen von Lex",
+        "lead": "Sobald die Tage einer Prognose vorbei sind, prüft Lex sie an dem, was Ihre Verbindungen gemessen haben.",
+        "legend": "{inside} eingetroffen · {off} daneben · {cant} nicht feststellbar · {waiting} noch ausstehend",
+        "word": {
+          "inside": "Eingetroffen",
+          "above": "Daneben",
+          "below": "Daneben",
+          "cant_tell": "Nicht feststellbar",
+          "waiting": "Ausstehend"
+        },
+        "why": "Warum diese Spanne",
+        "waiting": "{count, plural, one {# noch ausstehend} other {# noch ausstehend}}",
+        "how": "Wie Prognosen geprüft werden"
+      }
     }
   },
   "connections": {

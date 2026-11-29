@@ -1790,6 +1790,75 @@
       "happened": "实际情况：{happened}",
       "foot": "我在展示每项预测的那一刻，就把它连同我给出的范围记录下来，并在时间到了之后仅根据测量到的数字评分。评分无法更改。",
       "cantTell": "“无法判断”表示没有测量到的数字，或者有我没有预测到的事情干扰了结果，比如一次送货。它永远不会被算作正确。"
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, other {已执行的 # 项改动都起了作用}}",
+        "someHelped": "已执行的 {judged} 项改动中有 {helped} 项起了作用",
+        "notYetMeasured": "{count, plural, other {已有 # 项改动执行，结果尚未测量}}",
+        "nothingRan": "还没有执行任何改动"
+      },
+      "lede": "Lex 提出的所有建议、您做出的决定，以及每项改动的效果，最新的在前。",
+      "figs": {
+        "decided": "项建议已决定",
+        "ran": "项改动已执行",
+        "helped": "起了作用",
+        "forecasts": "项预测应验"
+      },
+      "of": "{a}/{b}",
+      "heading": "全部记录，最新的在前",
+      "export": "下载为表格",
+      "tab": {
+        "everything": "全部",
+        "decisions": "决定",
+        "ran": "已执行",
+        "measured": "结果",
+        "facts": "数字更新"
+      },
+      "today": "今天",
+      "kind": {
+        "proposed": "Lex 建议",
+        "withheld": "被您的限制拦下",
+        "approved": "您已批准",
+        "declined": "您已拒绝",
+        "expired": "已过期，从未执行",
+        "ran": "Lex 已执行",
+        "ranYou": "您已执行",
+        "measured": "Lex 已测量",
+        "superseded": "从您的连接更新了数字",
+        "supersededYou": "您修改了一个数字",
+        "supersededMany": "{count, plural, other {更新了 # 个数字}}"
+      },
+      "more": "{count, plural, other {另有 # 项}}",
+      "kept": "旧数字仍然保留。",
+      "reason": "“{reason}”",
+      "rule": "您的规则：“{rule}”",
+      "measured": "与执行前相比{dir, select, up {上升了 {pct}%} down {下降了 {pct}%} other {没有变化}}。",
+      "verdict": {
+        "helped": "起了作用",
+        "did_nothing": "没有效果",
+        "backfired": "适得其反",
+        "too_early": "现在下结论还太早",
+        "unmeasured": "未测量"
+      },
+      "waiting": "等待您处理",
+      "details": "详情",
+      "how": "Lex 是如何算出来的",
+      "forecasts": {
+        "title": "Lex 的预测",
+        "lead": "预测的日期一过，Lex 就会用您的连接测得的数据来核对。",
+        "legend": "{inside} 项应验 · {off} 项偏离 · {cant} 项无法判断 · {waiting} 项仍在等待",
+        "word": {
+          "inside": "应验",
+          "above": "偏离",
+          "below": "偏离",
+          "cant_tell": "无法判断",
+          "waiting": "等待中"
+        },
+        "why": "为什么是这个范围",
+        "waiting": "{count, plural, other {还有 # 项在等待}}",
+        "how": "预测是如何核对的"
+      }
     }
   },
   "connections": {

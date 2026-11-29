@@ -1790,6 +1790,75 @@
       "happened": "What happened: {happened}",
       "foot": "I record each forecast the moment I show it, with the range I gave, and grade it once its time has passed, from measured figures only. A grade can’t be changed.",
       "cantTell": "“Can’t tell” means the measured figures weren’t there, or something I didn’t forecast got in the way, such as a delivery. It never counts as right."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {The change that ran has helped} other {All # changes that ran have helped}}",
+        "someHelped": "{helped} of {judged} changes that ran have helped",
+        "notYetMeasured": "{count, plural, one {# change has run; its result isn't measured yet} other {# changes have run; their results aren't measured yet}}",
+        "nothingRan": "Nothing has run yet"
+      },
+      "lede": "Everything Lex suggested, what you decided, and what each change did, newest first.",
+      "figs": {
+        "decided": "suggestions decided",
+        "ran": "changes ran",
+        "helped": "helped",
+        "forecasts": "forecasts came true"
+      },
+      "of": "{a} of {b}",
+      "heading": "Everything, newest first",
+      "export": "Download as a spreadsheet",
+      "tab": {
+        "everything": "Everything",
+        "decisions": "Decisions",
+        "ran": "What ran",
+        "measured": "Results",
+        "facts": "Figures updated"
+      },
+      "today": "Today",
+      "kind": {
+        "proposed": "Lex suggested",
+        "withheld": "Held back by your limit",
+        "approved": "You approved",
+        "declined": "You declined",
+        "expired": "Lapsed, never ran",
+        "ran": "Lex ran it",
+        "ranYou": "You ran it",
+        "measured": "Lex measured",
+        "superseded": "Figure updated from your connections",
+        "supersededYou": "You changed a figure",
+        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}"
+      },
+      "more": "and {count, plural, one {# more} other {# more}}",
+      "kept": "The old figures are kept.",
+      "reason": "“{reason}”",
+      "rule": "Your rule: “{rule}”",
+      "measured": "{dir, select, up {Up {pct}%} down {Down {pct}%} other {No change}} against the days before it ran.",
+      "verdict": {
+        "helped": "Helped",
+        "did_nothing": "Did nothing",
+        "backfired": "Backfired",
+        "too_early": "Too early to say",
+        "unmeasured": "Not measured"
+      },
+      "waiting": "Waiting for you",
+      "details": "Details",
+      "how": "How Lex worked this out",
+      "forecasts": {
+        "title": "Lex's forecasts",
+        "lead": "Once a forecast's dates pass, Lex checks it against what your connections measured.",
+        "legend": "{inside} came true · {off} off · {cant} couldn't tell · {waiting} still waiting",
+        "word": {
+          "inside": "Came true",
+          "above": "Off",
+          "below": "Off",
+          "cant_tell": "Couldn't tell",
+          "waiting": "Waiting"
+        },
+        "why": "Why this range",
+        "waiting": "{count, plural, one {# still waiting} other {# still waiting}}",
+        "how": "How forecasts are checked"
+      }
     }
   },
   "connections": {

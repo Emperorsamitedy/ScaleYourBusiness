@@ -1790,6 +1790,75 @@
       "happened": "Mi történt: {happened}",
       "foot": "Minden előrejelzést abban a pillanatban rögzítek, amikor megmutatom, a megadott tartománnyal együtt, és az idő leteltével kizárólag mért számok alapján minősítem. A minősítés nem változtatható meg.",
       "cantTell": "A „nem eldönthető” azt jelenti, hogy a mért számok nem álltak rendelkezésre, vagy közbejött valami, ami nem szerepelt az előrejelzésben, például egy szállítás. Soha nem számít találatnak."
+    },
+    "plain": {
+      "title": {
+        "allHelped": "{count, plural, one {A lefutott változtatás segített} other {Mind a(z) # lefutott változtatás segített}}",
+        "someHelped": "{judged} lefutott változtatásból {helped} segített",
+        "notYetMeasured": "{count, plural, one {# változtatás lefutott; az eredménye még nincs mérve} other {# változtatás lefutott; az eredményük még nincs mérve}}",
+        "nothingRan": "Még semmi sem futott le"
+      },
+      "lede": "Minden, amit Lex javasolt, amit Ön eldöntött, és amit az egyes változtatások hoztak, a legújabb elöl.",
+      "figs": {
+        "decided": "eldöntött javaslat",
+        "ran": "lefutott változtatás",
+        "helped": "segített",
+        "forecasts": "beigazolódott előrejelzés"
+      },
+      "of": "{a}/{b}",
+      "heading": "Minden, a legújabb elöl",
+      "export": "Letöltés táblázatként",
+      "tab": {
+        "everything": "Minden",
+        "decisions": "Döntések",
+        "ran": "Ami lefutott",
+        "measured": "Eredmények",
+        "facts": "Frissített számok"
+      },
+      "today": "Ma",
+      "kind": {
+        "proposed": "Lex javasolta",
+        "withheld": "Az Ön korlátja visszatartotta",
+        "approved": "Ön jóváhagyta",
+        "declined": "Ön elutasította",
+        "expired": "Lejárt, sosem futott le",
+        "ran": "Lex lefuttatta",
+        "ranYou": "Ön lefuttatta",
+        "measured": "Lex megmérte",
+        "superseded": "Szám frissítve az összekapcsolt fiókjaiból",
+        "supersededYou": "Ön módosított egy számot",
+        "supersededMany": "{count, plural, one {# szám frissítve} other {# szám frissítve}}"
+      },
+      "more": "és még {count, plural, one {#} other {#}}",
+      "kept": "A régi számok megmaradnak.",
+      "reason": "„{reason}”",
+      "rule": "Az Ön szabálya: „{rule}”",
+      "measured": "{dir, select, up {{pct}%-os emelkedés} down {{pct}%-os csökkenés} other {Nincs változás}} a lefutás előtti napokhoz képest.",
+      "verdict": {
+        "helped": "Segített",
+        "did_nothing": "Nem hatott",
+        "backfired": "Visszafelé sült el",
+        "too_early": "Még korai",
+        "unmeasured": "Nincs mérve"
+      },
+      "waiting": "Önre vár",
+      "details": "Részletek",
+      "how": "Hogyan számolta ki Lex",
+      "forecasts": {
+        "title": "Lex előrejelzései",
+        "lead": "Ha egy előrejelzés napjai elmúltak, Lex összeveti azzal, amit az összekapcsolt fiókjai mértek.",
+        "legend": "{inside} beigazolódott · {off} mellément · {cant} nem eldönthető · {waiting} még vár",
+        "word": {
+          "inside": "Beigazolódott",
+          "above": "Mellément",
+          "below": "Mellément",
+          "cant_tell": "Nem eldönthető",
+          "waiting": "Vár"
+        },
+        "why": "Miért ez a tartomány",
+        "waiting": "{count, plural, one {# még vár} other {# még vár}}",
+        "how": "Hogyan ellenőrizzük az előrejelzéseket"
+      }
     }
   },
   "connections": {

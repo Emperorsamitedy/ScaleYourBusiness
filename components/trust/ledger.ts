@@ -87,6 +87,17 @@ export interface LedgerRow {
   note: string;
   /** Colour for the note when it is a verdict. */
   tone: "ok" | "drift" | "alarm" | "low" | null;
+  /**
+   * Said plainly (2026-11-28): the parts the screen words itself, beside the
+   * note and detail the CSV keeps as they were. The verdict and its signed
+   * percentage on a measured line; a decline's reason or a limit's rule as
+   * written; a proposal still waiting for the owner; when an approved one runs.
+   */
+  verdict?: Verdict | null;
+  delta?: number | null;
+  quote?: string | null;
+  waiting?: boolean;
+  runsAt?: number | null;
 }
 
 /** Postgres prints "2026-10-17 15:20:35.26+00"; make it ISO before parsing. */
@@ -217,6 +228,7 @@ export function proposalRows(
       actor: SYB,
       note: tr("note.withheld"),
       tone: null,
+      quote: p.blocked_by_limit ? p.blocked_by_limit.replace(/^13\.5:\s*/, "") : null,
     });
     return rows;
   }
@@ -232,6 +244,7 @@ export function proposalRows(
     actor: SYB,
     note: p.status === "pending" ? tr("note.waiting") : "",
     tone: null,
+    waiting: p.status === "pending",
   });
 
   // Review 2026-10-23 (Session D #1): approved, then lapsed before it could
@@ -303,6 +316,7 @@ export function proposalRows(
           ? tr("note.runs", { clock: clock(runs, locale) })
           : "",
       tone: null,
+      runsAt: p.status === "approved" && runs !== null && runs > now ? runs : null,
     });
   }
 
@@ -318,6 +332,7 @@ export function proposalRows(
       actor: YOU,
       note: "",
       tone: null,
+      quote: p.rejection_reason,
     });
   }
 
@@ -364,6 +379,8 @@ export function proposalRows(
       actor: SYB,
       note: delta === null ? verdict : tr("note.delta", { delta, verdict }),
       tone: TONE[outcome.verdict],
+      verdict: outcome.verdict,
+      delta: d,
     });
   }
 
@@ -424,6 +441,39 @@ export function byDay(
     else groups.push({ day, at: r.at, rows: [r] });
   }
   return groups;
+}
+
+/** One line on screen: a row, or several of the same kind recorded together. */
+export interface LedgerItem {
+  key: string;
+  kind: LedgerKind;
+  rows: LedgerRow[];
+}
+
+/**
+ * Pure, for the screen only (the CSV keeps every row): within one day's rows,
+ * newest first, measured lines that read the same way at the same moment, and
+ * figures updated by the same source in the same minute, become one item.
+ * Suggestions and decisions are never merged: each one's title matters.
+ */
+export function groupRows(rows: readonly LedgerRow[]): LedgerItem[] {
+  const items: LedgerItem[] = [];
+  const minute = (at: number) => Math.floor(at / 60_000);
+  for (const r of rows) {
+    const last = items[items.length - 1];
+    const prev = last?.rows[last.rows.length - 1];
+    const same =
+      last !== undefined &&
+      prev !== undefined &&
+      last.kind === r.kind &&
+      prev.actor === r.actor &&
+      minute(prev.at) === minute(r.at) &&
+      ((r.kind === "measured" && prev.detail === r.detail && prev.note === r.note) ||
+        r.kind === "superseded");
+    if (same) last.rows.push(r);
+    else items.push({ key: r.key, kind: r.kind, rows: [r] });
+  }
+  return items;
 }
 
 /** The CSV's columns, as exports.history in messages/<locale>.json names them. */
