@@ -21,7 +21,7 @@ import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
 import { evidenceAssumption, performanceEvidence } from "./performance";
-import { listChannels } from "./plan";
+import { listChannels, videoChannelOf } from "./plan";
 import { ContentError } from "./plan";
 import { assertNotWatching } from "./watch";
 
@@ -32,8 +32,6 @@ export interface Shot {
   /** Field keys this shot's reasoning rests on. */
   evidence: string[];
 }
-
-const VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "youtube", "facebook"]);
 
 /**
  * Build the shot list for the strongest offer, as a proposal. The
@@ -75,9 +73,7 @@ export async function proposeShotList(
     }
   }
 
-  const videoChannel = (await listChannels(profileId)).find(
-    (c) => c.platform !== null && VIDEO_PLATFORMS.has(c.platform),
-  );
+  const videoChannel = videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const channelEvidence = videoChannel ? [`channels.${videoChannel.channel_id}.platform`] : [];
 
@@ -145,6 +141,8 @@ export async function proposeShotList(
         shots,
         offer_id: offerId,
         channel_label: channelLabel,
+        // The video cut from this list is offered for publishing on this channel.
+        channel_id: videoChannel?.channel_id ?? null,
         manual_limits: verdict.manual.map((l) => l.quote),
         rationale:
           "Real footage only. You film these on a phone; the cutting room trims, captions and crops per platform. No generated video, ever.",

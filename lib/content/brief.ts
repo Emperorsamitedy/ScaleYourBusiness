@@ -65,7 +65,7 @@ import { postOutcomes } from "../trust/post-readback";
 import { listGoals } from "./goals";
 import { borrowedIndex, findBorrowings } from "./overlap";
 import { performanceEvidence } from "./performance";
-import { ContentError, listChannels } from "./plan";
+import { ContentError, listChannels, videoChannelOf } from "./plan";
 import type { Shot } from "./shotlist";
 import { buildVoiceCard } from "./voice";
 import { assertNotWatching } from "./watch";
@@ -934,8 +934,6 @@ export async function listBriefs(
 
 /* ── "make this": a hook into the existing shot-list path ── */
 
-const VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "youtube", "facebook"]);
-
 /**
  * One hook of a brief, as a shot-list PROPOSAL (P3-17's shape): approved
  * in the queue, it produces the "film this" item through the same
@@ -961,9 +959,7 @@ export async function proposeShotListFromBrief(
   const hook = brief.hooks[hookIndex];
   if (!hook) throw new ContentError("no such hook in this brief", 404);
 
-  const videoChannel = (await listChannels(profileId)).find(
-    (c) => c.platform !== null && VIDEO_PLATFORMS.has(c.platform),
-  );
+  const videoChannel = videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, "content_publishing");
@@ -978,6 +974,8 @@ export async function proposeShotListFromBrief(
       detail: {
         shots,
         channel_label: channelLabel,
+        // The video made from this list is offered for publishing on this channel.
+        channel_id: videoChannel?.channel_id ?? null,
         brief_id: brief.id,
         hook_index: hookIndex,
         hook: hook.hook,

@@ -73,6 +73,8 @@ export async function produceFromProposal(
       shots?: Shot[];
       offer_id?: string;
       channel_label?: string;
+      /** The channel the list's video is made for, when the profile has one. */
+      channel_id?: string | null;
       /** P3-51: a shot list made from a creative brief's hook carries its script. */
       script?: string;
       brief_id?: string;
@@ -195,6 +197,11 @@ export async function produceFromProposal(
         shots: action.detail.shots,
         offer_id: action.detail.offer_id ?? null,
         voice_card: card,
+        // publishReadiness reads the platform from `item.channel_id`: without it
+        // the video made from this list could never be offered for publishing.
+        ...(typeof action.detail.channel_id === "string"
+          ? { item: { channel_id: action.detail.channel_id } }
+          : {}),
         ...(action.detail.brief_id
           ? { brief_id: action.detail.brief_id, hook_index: action.detail.hook_index ?? null }
           : {}),
