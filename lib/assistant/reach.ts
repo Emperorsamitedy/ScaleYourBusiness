@@ -199,7 +199,8 @@ export function formatDeals(rows: readonly DealLine[]): string[] {
   for (const r of rows) {
     const s = byStage.get(r.stage) ?? { n: 0, totals: new Map<string, number>() };
     s.n += 1;
-    if (r.value) s.totals.set(r.value.currency, (s.totals.get(r.value.currency) ?? 0) + r.value.amount_minor);
+    if (r.value)
+      s.totals.set(r.value.currency, (s.totals.get(r.value.currency) ?? 0) + r.value.amount_minor);
     byStage.set(r.stage, s);
   }
   return [...byStage.entries()].map(([stage, s]) => {
@@ -227,7 +228,9 @@ export function formatPayments(rows: readonly PaymentLine[]): string[] {
   return [...byStage.entries()].map(
     ([stage, t]) =>
       `- ${stage}: ${rows.filter((r) => r.stage === stage).length}, totalling ` +
-      [...t.entries()].map(([currency, amount_minor]) => money({ amount_minor, currency })).join(" + "),
+      [...t.entries()]
+        .map(([currency, amount_minor]) => money({ amount_minor, currency }))
+        .join(" + "),
   );
 }
 
@@ -258,7 +261,10 @@ function figureText<T>(f: FigureLike<T>, show: (v: T) => string): string {
  * so Lex can compare people when the owner asks. Facts about the work, from
  * the owner's own bookings; nothing is ever carried out about a person.
  */
-export function formatPeople(window: { from: string; to: string }, rows: readonly PersonLine[]): string[] {
+export function formatPeople(
+  window: { from: string; to: string },
+  rows: readonly PersonLine[],
+): string[] {
   if (rows.length === 0) return ["No one is recorded on the bookings."];
   return [
     `Each person's own figures, ${window.from} to ${window.to}, from the bookings:`,
@@ -282,7 +288,11 @@ export const REACH: readonly ReachEntry[] = [
     load: async ({ accountId }) => {
       const { haltState } = await import("../execution/engine");
       const h = await haltState(accountId);
-      return [h.halted ? `The emergency stop is ON since ${day(h.halted_at)}: nothing runs.` : "The emergency stop is off."];
+      return [
+        h.halted
+          ? `The emergency stop is ON since ${day(h.halted_at)}: nothing runs.`
+          : "The emergency stop is off.",
+      ];
     },
   },
   {
@@ -379,7 +389,11 @@ export const REACH: readonly ReachEntry[] = [
           status: String(c.status),
           last_sync_at: c.last_sync_at,
         })),
-        ...execute.map((c) => ({ label: c.label, purpose: "execute" as const, status: String(c.status) })),
+        ...execute.map((c) => ({
+          label: c.label,
+          purpose: "execute" as const,
+          status: String(c.status),
+        })),
       ]);
     },
   },
@@ -392,7 +406,11 @@ export const REACH: readonly ReachEntry[] = [
       const { contentQueue } = await import("../content/produce");
       const rows = await contentQueue(profileId);
       return formatPosts(
-        rows.map((r) => ({ title: r.title, status: String(r.status), scheduled_for: r.scheduled_for })),
+        rows.map((r) => ({
+          title: r.title,
+          status: String(r.status),
+          scheduled_for: r.scheduled_for,
+        })),
         now,
       );
     },
@@ -409,7 +427,10 @@ export const REACH: readonly ReachEntry[] = [
         .select({ status: supportTickets.status, created_at: supportTickets.created_at })
         .from(supportTickets)
         .where(eq(supportTickets.profile_id, profileId));
-      return formatTickets(rows.map((r) => ({ ...r, status: String(r.status) })), now);
+      return formatTickets(
+        rows.map((r) => ({ ...r, status: String(r.status) })),
+        now,
+      );
     },
   },
   {
@@ -444,7 +465,11 @@ export const REACH: readonly ReachEntry[] = [
       const { db } = await import("../../db");
       const { deals } = await import("../../db/schema");
       const rows = await db
-        .select({ stage: deals.stage, value_minor: deals.value_minor, value_currency: deals.value_currency })
+        .select({
+          stage: deals.stage,
+          value_minor: deals.value_minor,
+          value_currency: deals.value_currency,
+        })
         .from(deals)
         .where(eq(deals.profile_id, profileId));
       return formatDeals(
@@ -469,7 +494,10 @@ export const REACH: readonly ReachEntry[] = [
       if (goals.length === 0) return ["No goals set."];
       return goals
         .slice(0, REACH_ITEM_CAP)
-        .map((g) => `- ${clip(g.statement ?? "(no statement)")}${g.target_value ? `, target ${g.target_value}` : ""}`);
+        .map(
+          (g) =>
+            `- ${clip(g.statement ?? "(no statement)")}${g.target_value ? `, target ${g.target_value}` : ""}`,
+        );
     },
   },
   {
@@ -483,7 +511,9 @@ export const REACH: readonly ReachEntry[] = [
       if (open.length === 0) return ["No open interruptions: nothing unusual in the figures."];
       return open
         .slice(0, REACH_ITEM_CAP)
-        .map((o) => `- ${o.metric_key}: a ${o.direction} on ${day(o.last_date)}: ${clip(o.detail)}`);
+        .map(
+          (o) => `- ${o.metric_key}: a ${o.direction} on ${day(o.last_date)}: ${clip(o.detail)}`,
+        );
     },
   },
   {
@@ -547,7 +577,8 @@ export async function readReach(
       }
     }),
   );
-  return ["What the business's screens hold now (read only; counts, no customer's words):", ...parts].join(
-    "\n\n",
-  );
+  return [
+    "What the business's screens hold now (read only; counts, no customer's words):",
+    ...parts,
+  ].join("\n\n");
 }

@@ -107,7 +107,9 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     route: "/payments",
     nav: "payments",
     role_action: "payments.prepare",
-    cues: [/\b(prepare|draft|set up|get ready)\b[^.?!]{0,20}\b(a |the )?(payment|bank transfer)s?\b/i],
+    cues: [
+      /\b(prepare|draft|set up|get ready)\b[^.?!]{0,20}\b(a |the )?(payment|bank transfer)s?\b/i,
+    ],
   },
   {
     id: "purchase_order",
@@ -264,7 +266,6 @@ export const ACTION_MAP: readonly ActionEntry[] = [
       /\b(promote|station ?4|autopilot|autonomous)\b/i,
     ],
   },
-
 ];
 
 /** A question for information ("what are my ads doing?") starts nothing. */

@@ -408,7 +408,10 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
     const calls: string[] = [];
     const runner = async (profileId: string): Promise<ActionRunOutcome> => {
       calls.push(profileId);
-      return { created: [{ id: "00000000-0000-4000-8000-000000000001" } as ProposalRow], blocked: [] };
+      return {
+        created: [{ id: "00000000-0000-4000-8000-000000000001" } as ProposalRow],
+        blocked: [],
+      };
     };
     return { calls, runner };
   };
@@ -609,7 +612,11 @@ describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
       },
     };
   };
-  const ask = (s: { profile_id: string; account_id: string }, seams: object, userId: string | null) =>
+  const ask = (
+    s: { profile_id: string; account_id: string },
+    seams: object,
+    userId: string | null,
+  ) =>
     postMessage(
       s.profile_id,
       s.account_id,
@@ -626,7 +633,9 @@ describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
     const t = seamsWith(true);
     const out = await ask(s, t.seams, USER);
     expect(t.approvals).toEqual([{ userId: USER, utteranceId: out.owner.id, ids: [made.id] }]);
-    expect(out.reply.text).toContain("Done on your word: I approved 1 proposal from Business deals:");
+    expect(out.reply.text).toContain(
+      "Done on your word: I approved 1 proposal from Business deals:",
+    );
     expect(out.reply.text).toContain("• Follow up the bakery deal");
     expect(out.reply.text).toContain("The email itself still waits for your yes");
     expect(out.reply.text).toContain("emergency stop");

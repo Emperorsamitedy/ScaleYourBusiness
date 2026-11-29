@@ -452,7 +452,11 @@ export async function postMessage(
     // drafted (not a question back) — and the reply says what was written.
     // A row that goes through the queue stays one click (C10).
     const word = await onWordFor(accountId, userId, role, seams);
-    if (word.onWord && outcome.change.status === "prepared" && entryFor(change.kind).prepare === "direct") {
+    if (
+      word.onWord &&
+      outcome.change.status === "prepared" &&
+      entryFor(change.kind).prepare === "direct"
+    ) {
       try {
         const done = await confirmChange({
           profileId,
@@ -624,7 +628,10 @@ async function handleAction(
     return { reply: await say(profileId, notYours(entry.role_action), 0), proposal_id: null };
   }
   if (entry.mode === "screen") {
-    return { reply: await say(profileId, cite(tr("lex.screen", { screen })), 0), proposal_id: null };
+    return {
+      reply: await say(profileId, cite(tr("lex.screen", { screen })), 0),
+      proposal_id: null,
+    };
   }
   if (!word.onWord) {
     const blocked = await watchBlock(profileId);
@@ -638,7 +645,10 @@ async function handleAction(
     seams.limitLlm ? { limitLlm: seams.limitLlm } : {},
   );
   if (run.created.length === 0 && run.blocked.length === 0) {
-    return { reply: await say(profileId, cite(tr("lex.nothing", { screen })), 0), proposal_id: null };
+    return {
+      reply: await say(profileId, cite(tr("lex.nothing", { screen })), 0),
+      proposal_id: null,
+    };
   }
 
   const approved =
@@ -655,7 +665,9 @@ async function handleAction(
 
   const parts: string[] = [];
   if (approved.length > 0) {
-    parts.push(tr("lex.approvedOnWord", { count: approved.length, screen }) + approvedLines(approved));
+    parts.push(
+      tr("lex.approvedOnWord", { count: approved.length, screen }) + approvedLines(approved),
+    );
   }
   if (waiting.length > 0) {
     parts.push(tr("lex.queued", { count: waiting.length, screen }), tr("lex.wait"));

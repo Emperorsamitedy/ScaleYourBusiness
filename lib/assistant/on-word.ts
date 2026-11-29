@@ -38,7 +38,9 @@ export async function lexActsOn(accountId: string): Promise<boolean> {
   const rows = await db
     .select({ module: accountModules.module, enabled: accountModules.enabled })
     .from(accountModules)
-    .where(and(eq(accountModules.account_id, accountId), eq(accountModules.module, LEX_ACTS_MODULE)));
+    .where(
+      and(eq(accountModules.account_id, accountId), eq(accountModules.module, LEX_ACTS_MODULE)),
+    );
   return lexActsOnFrom(rows);
 }
 
@@ -47,12 +49,19 @@ export async function lexActsOn(accountId: string): Promise<boolean> {
  * switch on, a signed-in person (an approval carries a name, rule 12), and
  * a role that may decide proposals at all.
  */
-export function mayApproveOnWord(args: { on: boolean; userId: string | null; role: Role }): boolean {
+export function mayApproveOnWord(args: {
+  on: boolean;
+  userId: string | null;
+  role: Role;
+}): boolean {
   return args.on && args.userId !== null && roleAllows(args.role, "proposals.decide");
 }
 
 /** Pure: which proposals this person's word may approve. A payment is the owner's alone (rule 26 amended). */
-export function approvableOnWord<T extends { module: string }>(rows: readonly T[], role: Role): T[] {
+export function approvableOnWord<T extends { module: string }>(
+  rows: readonly T[],
+  role: Role,
+): T[] {
   return rows.filter((r) => r.module !== "payments" || roleAllows(role, "payments.prepare"));
 }
 

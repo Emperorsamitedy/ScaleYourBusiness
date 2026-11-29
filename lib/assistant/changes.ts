@@ -839,7 +839,8 @@ const ruleRemoveHandler: Handler = {
     }
     return prepared(entry, {
       nowLine: `Your standing rules now read ${quote(existing.replace(/\n/g, " · "))}.`,
-      extra: "Removed, it stops holding back proposals from now on; it stays in the rule's history.",
+      extra:
+        "Removed, it stops holding back proposals from now on; it stays in the rule's history.",
       summary: `Remove the standing rule ${quote(pick.rule)}`,
       current: existing.replace(/\n/g, " · "),
       proposed: pick.remaining === "" ? "no standing rules" : pick.remaining.replace(/\n/g, " · "),

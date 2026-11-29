@@ -35,8 +35,19 @@ describe("the rows", () => {
   it("reads every module the owner runs on", () => {
     expect(REACH.map((r) => r.id)).toEqual(
       expect.arrayContaining([
-        "stop", "mode", "queue", "ladder", "ledger", "connections", "posts",
-        "support", "reviews", "deals", "goals", "watch", "payments",
+        "stop",
+        "mode",
+        "queue",
+        "ladder",
+        "ledger",
+        "connections",
+        "posts",
+        "support",
+        "reviews",
+        "deals",
+        "goals",
+        "watch",
+        "payments",
       ]),
     );
   });
@@ -55,7 +66,13 @@ describe("a role reads what its screens show it", () => {
 describe("one module failing to load never hides the rest", () => {
   it("names the unreadable section and keeps the others", async () => {
     const text = await readReach({ profileId: "p", accountId: "a", now: NOW }, "owner", [
-      { id: "ok", route: "/watch", screen: "Watching", read_action: null, load: async () => ["fine"] },
+      {
+        id: "ok",
+        route: "/watch",
+        screen: "Watching",
+        read_action: null,
+        load: async () => ["fine"],
+      },
       {
         id: "bad",
         route: "/cash",
@@ -74,14 +91,40 @@ describe("one module failing to load never hides the rest", () => {
 
 describe("the queue", () => {
   const rows = [
-    { module: "pipeline", kind: "deal_followup", status: "pending", summary: "Follow up the bakery deal", created_at: "2026-11-27T10:00:00Z" },
-    { module: "payments", kind: "prepared_payment", status: "pending", summary: "Pay Kovács Kft HU12 3456", created_at: "2026-11-26T10:00:00Z" },
-    { module: "ads", kind: "paid_ads_decrease_or_pause", status: "approved", summary: "Pause the autumn ad", created_at: "2026-11-25T10:00:00Z" },
-    { module: "content", kind: "content_publishing", status: "blocked", summary: "Discount post", created_at: "2026-11-24T10:00:00Z" },
+    {
+      module: "pipeline",
+      kind: "deal_followup",
+      status: "pending",
+      summary: "Follow up the bakery deal",
+      created_at: "2026-11-27T10:00:00Z",
+    },
+    {
+      module: "payments",
+      kind: "prepared_payment",
+      status: "pending",
+      summary: "Pay Kovács Kft HU12 3456",
+      created_at: "2026-11-26T10:00:00Z",
+    },
+    {
+      module: "ads",
+      kind: "paid_ads_decrease_or_pause",
+      status: "approved",
+      summary: "Pause the autumn ad",
+      created_at: "2026-11-25T10:00:00Z",
+    },
+    {
+      module: "content",
+      kind: "content_publishing",
+      status: "blocked",
+      summary: "Discount post",
+      created_at: "2026-11-24T10:00:00Z",
+    },
   ];
   it("passes: counts each state and names what waits", () => {
     const lines = formatQueue(rows);
-    expect(lines[0]).toBe("2 waiting for a yes, 1 approved and not yet carried out, 1 held back by a standing rule.");
+    expect(lines[0]).toBe(
+      "2 waiting for a yes, 1 approved and not yet carried out, 1 held back by a standing rule.",
+    );
     expect(lines.join("\n")).toContain("Follow up the bakery deal");
   });
   it("fails: a payment's payee and account never appear", () => {
@@ -106,7 +149,9 @@ describe("customers' words and contacts never enter (rule 24)", () => {
       ],
       NOW,
     );
-    expect(lines).toEqual(["2 open, 0 answered, 1 closed; the oldest open one has waited 24 hours."]);
+    expect(lines).toEqual([
+      "2 open, 0 answered, 1 closed; the oldest open one has waited 24 hours.",
+    ]);
   });
   it("reviews: stars and counts, never a reviewer or their words", () => {
     const lines = formatReviews([
@@ -158,7 +203,12 @@ describe("the ladder, connections and posts", () => {
     expect(formatConnections([])).toEqual(["Nothing is connected."]);
     expect(
       formatConnections([
-        { label: "Stripe", purpose: "measure", status: "active", last_sync_at: "2026-11-28T03:00:00Z" },
+        {
+          label: "Stripe",
+          purpose: "measure",
+          status: "active",
+          last_sync_at: "2026-11-28T03:00:00Z",
+        },
         { label: "Meta", purpose: "execute", status: "paused" },
       ]),
     ).toEqual([
@@ -192,13 +242,20 @@ describe("people's own figures (owner only; LX-O4, rule 28 amended)", () => {
         person: "Anna",
         appointments: 40,
         completed: 36,
-        revenue: { status: "measured", value: { amount_minor: 180_000, currency: "EUR" }, part: 36, of: 40 },
+        revenue: {
+          status: "measured",
+          value: { amount_minor: 180_000, currency: "EUR" },
+          part: 36,
+          of: 40,
+        },
         no_show_rate: { status: "measured", value: 5, part: 2, of: 40 },
         utilisation: { status: "unmeasured", why: "no_capacity" },
         rebooking_rate: { status: "too_few", count: 4, min: 10 },
       },
     ]);
-    expect(lines[0]).toBe("Each person's own figures, 2026-11-01 to 2026-11-28, from the bookings:");
+    expect(lines[0]).toBe(
+      "Each person's own figures, 2026-11-01 to 2026-11-28, from the bookings:",
+    );
     expect(lines[1]).toContain("Anna: 40 appointments, 36 completed");
     expect(lines[1]).toContain("no-shows 5% (2 of 40)");
     expect(lines[1]).toContain("utilisation not measured (no capacity)");

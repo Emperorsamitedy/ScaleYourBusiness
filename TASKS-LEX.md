@@ -53,44 +53,44 @@ reach station 4.
 
 ## What Lex could not reach
 
-| Module (screen)                       | Read  | Starting an action                                                     |
-| ------------------------------------- | ----- | ---------------------------------------------------------------------- |
-| Waiting for you (/proposals)          | no    | approving in place: yes (C10)                                          |
-| What Lex may do (/ladder)             | no    | promotion: on the screen only (needs ledger evidence and caps)        |
-| History, ledger (/history)            | no    | n/a                                                                    |
-| Connections (/connections)            | no    | link only (the provider's own login)                                   |
-| Posts (/content)                      | no    | a draft's day or title only; publishing and plans not reachable       |
-| Ads and videos (/studio), ads         | no    | not reachable (`proposeAdChanges`, `proposeAdRun`)                     |
-| Messages (/support), phone            | no    | a knowledge answer only                                                |
-| Reviews (/reviews)                    | no    | not reachable (`approveGoogleReply`)                                   |
-| Customer list, abandoned carts        | no    | not reachable (`proposeFromSegments`)                                  |
-| Business deals (/pipeline)            | no    | not reachable (`proposeFollowUps`)                                     |
-| Stock (/stock)                        | no    | not reachable (`proposeClearance`, `proposeReorders`, purchase orders) |
-| Seasons & bundles (/patterns)         | no    | not reachable (`proposeBundle`)                                        |
-| Trading hours (/hours)                | no    | the hours fact only; trials not reachable (`proposeHoursTrials`)       |
-| Website (/site)                       | no    | not reachable (`proposeSiteChange`)                                    |
-| Payments (/payments)                  | no    | not reachable (`draftPaymentProposal`, owner only)                     |
-| Cash flow, Similar businesses, Goals  | no    | margin review not reachable (`proposeMarginReview`)                    |
-| Team cover, people's figures          | no    | none exists, and none may (rule 28)                                    |
-| Watching, Missing from your site      | no    | n/a                                                                    |
+| Module (screen)                      | Read | Starting an action                                                     |
+| ------------------------------------ | ---- | ---------------------------------------------------------------------- |
+| Waiting for you (/proposals)         | no   | approving in place: yes (C10)                                          |
+| What Lex may do (/ladder)            | no   | promotion: on the screen only (needs ledger evidence and caps)         |
+| History, ledger (/history)           | no   | n/a                                                                    |
+| Connections (/connections)           | no   | link only (the provider's own login)                                   |
+| Posts (/content)                     | no   | a draft's day or title only; publishing and plans not reachable        |
+| Ads and videos (/studio), ads        | no   | not reachable (`proposeAdChanges`, `proposeAdRun`)                     |
+| Messages (/support), phone           | no   | a knowledge answer only                                                |
+| Reviews (/reviews)                   | no   | not reachable (`approveGoogleReply`)                                   |
+| Customer list, abandoned carts       | no   | not reachable (`proposeFromSegments`)                                  |
+| Business deals (/pipeline)           | no   | not reachable (`proposeFollowUps`)                                     |
+| Stock (/stock)                       | no   | not reachable (`proposeClearance`, `proposeReorders`, purchase orders) |
+| Seasons & bundles (/patterns)        | no   | not reachable (`proposeBundle`)                                        |
+| Trading hours (/hours)               | no   | the hours fact only; trials not reachable (`proposeHoursTrials`)       |
+| Website (/site)                      | no   | not reachable (`proposeSiteChange`)                                    |
+| Payments (/payments)                 | no   | not reachable (`draftPaymentProposal`, owner only)                     |
+| Cash flow, Similar businesses, Goals | no   | margin review not reachable (`proposeMarginReview`)                    |
+| Team cover, people's figures         | no   | none exists, and none may (rule 28)                                    |
+| Watching, Missing from your site     | no   | n/a                                                                    |
 
 ## The request against the rules
 
-| Part of "run everything, access everything"            | Rule                                     | Verdict                                                                 |
-| ------------------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------- |
+| Part of "run everything, access everything"            | Rule                                      | Verdict                                                                                          |
+| ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Read every module                                      | 22, 24, 26 (am.), 28 (am.), idea 52 roles | inside, if each section keeps its screen's role and carries no customer words or contact details |
-| Start any action from a prompt                         | 12, 14, 15                               | inside, as a proposal through the module's own path                     |
-| Approve it in the chat after Lex shows it back         | 12, C10 (owner 2026-11-17)               | inside: the click is the recorded yes on the exact proposal             |
-| **The prompt itself counts as the yes, with no click** | 12, conversation-channel §5              | **needs an override**                                                   |
-| Station 4 for a capability the owner promotes          | 12 as amended (D21)                      | inside, through the ladder screen; a routable proposal inherits it      |
-| **Moving money (paying, transferring, refunding)**     | 18, 26 (amended)                         | **needs an override**; a prepared payment is inside                     |
-| **Editing, cancelling or paying a supplier order**     | 27 (amended)                             | **needs an override**; drafting a new order is inside, never at station 4 |
-| **A verdict on a person (ranking, judging staff)**     | 28 (amended), GDPR Art. 22               | **needs an override**                                                   |
-| **Removing a standing rule from the chat**             | conversation-channel §5                  | **needs an override**                                                   |
-| **Acting during the watch**                            | 15                                       | **needs an override**                                                   |
-| **Lex acting on what a customer wrote**                | 21, 24                                   | **needs an override**; Lex reading it as content is inside              |
-| Real writes to outside platforms                       | `SESSION_D_REAL_WRITES`                  | waits on Session D's two-week unattended test, which the owner kept     |
-| Connecting an account or granting write access         | 13                                       | stays the owner's own login and consent; Lex links to it               |
+| Start any action from a prompt                         | 12, 14, 15                                | inside, as a proposal through the module's own path                                              |
+| Approve it in the chat after Lex shows it back         | 12, C10 (owner 2026-11-17)                | inside: the click is the recorded yes on the exact proposal                                      |
+| **The prompt itself counts as the yes, with no click** | 12, conversation-channel §5               | **needs an override**                                                                            |
+| Station 4 for a capability the owner promotes          | 12 as amended (D21)                       | inside, through the ladder screen; a routable proposal inherits it                               |
+| **Moving money (paying, transferring, refunding)**     | 18, 26 (amended)                          | **needs an override**; a prepared payment is inside                                              |
+| **Editing, cancelling or paying a supplier order**     | 27 (amended)                              | **needs an override**; drafting a new order is inside, never at station 4                        |
+| **A verdict on a person (ranking, judging staff)**     | 28 (amended), GDPR Art. 22                | **needs an override**                                                                            |
+| **Removing a standing rule from the chat**             | conversation-channel §5                   | **needs an override**                                                                            |
+| **Acting during the watch**                            | 15                                        | **needs an override**                                                                            |
+| **Lex acting on what a customer wrote**                | 21, 24                                    | **needs an override**; Lex reading it as content is inside                                       |
+| Real writes to outside platforms                       | `SESSION_D_REAL_WRITES`                   | waits on Session D's two-week unattended test, which the owner kept                              |
+| Connecting an account or granting write access         | 13                                        | stays the owner's own login and consent; Lex links to it                                         |
 
 ---
 
@@ -112,19 +112,16 @@ reach station 4.
       cached system block (rule 8).
 - [x] **LX-2** The action map (`lib/assistant/actions.ts`): every action a
       prompt may start, as data. Each row has its cues, the module that owns
-      it, its screen, and how it starts:
-      - **module**: Lex calls the module's own proposer, the one its screen's
-        button calls, so the proposal is the routable one with its
-        capability, its hard-limit check and its arithmetic. These are ad
-        changes, deal follow-ups, reorder notes, slow-stock clearance, hours
-        trials, customer emails (and abandoned carts), and the margin review;
-      - **screen**: the action needs a choice only its screen offers (which
-        post, which review and its words, which supplier and quantities,
-        which payee, which page text, a station promotion). Lex names the
-        screen as a button;
-      - **never**: moving money (rules 18, 26), changing, cancelling or
-        paying a supplier order (27), and a verdict on a person (28). Lex
-        says why, names the nearest thing it may do, and creates nothing.
+      it, its screen, and how it starts: - **module**: Lex calls the module's own proposer, the one its screen's
+      button calls, so the proposal is the routable one with its
+      capability, its hard-limit check and its arithmetic. These are ad
+      changes, deal follow-ups, reorder notes, slow-stock clearance, hours
+      trials, customer emails (and abandoned carts), and the margin review; - **screen**: the action needs a choice only its screen offers (which
+      post, which review and its words, which supplier and quantities,
+      which payee, which page text, a station promotion). Lex names the
+      screen as a button; - **never**: moving money (rules 18, 26), changing, cancelling or
+      paying a supplier order (27), and a verdict on a person (28). Lex
+      says why, names the nearest thing it may do, and creates nothing.
       The rows are checked in order and the "never" rows come first. A plain
       question starts nothing.
 - [x] **LX-3** Routing in the chat (`lib/chat/service.ts`). A recognised
@@ -158,12 +155,9 @@ Re-run them once the local database is repaired.
 ## Session LX-B — next, still inside the rules
 
 - [ ] **LX-6** Screen rows that a sentence can fill exactly. Lex drafts the
-      exact proposal and shows it back for the click:
-      - "reply to the 2-star review: …" builds `approveGoogleReply`'s
-        proposal from the owner's own words;
-      - "change 'Open daily' to 'Open Tue–Sun' on my site" builds
-        `proposeSiteChange`'s, with its drift check;
-      - "publish Friday's post" builds `proposePublishing`'s for that item.
+      exact proposal and shows it back for the click: - "reply to the 2-star review: …" builds `approveGoogleReply`'s
+      proposal from the owner's own words; - "change 'Open daily' to 'Open Tue–Sun' on my site" builds
+      `proposeSiteChange`'s, with its drift check; - "publish Friday's post" builds `proposePublishing`'s for that item.
       Each card shows the exact text before anything is queued.
 - [ ] **LX-7** A purchase order from a reorder suggestion named in the chat
       (`proposePurchaseOrder`). Lex shows the supplier, lines and arithmetic
