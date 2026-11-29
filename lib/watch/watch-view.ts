@@ -230,6 +230,7 @@ export const NOTED_KINDS: ReadonlySet<string> = new Set([
   STOCK_WARNING_KIND, // P5-02: an item's cover falls below its supplier's delivery time
   "cash_warning", // P5-08: the cash forecast's first tight week, or its clearing
   REVIEW_ALERT_KIND, // idea 45: a review of 3 stars or fewer, or flagged words with no stars
+  "season_warning", // W-6: a busy or quiet stretch of last year starts two to three weeks out
 ]);
 
 /** The watch day a log entry fell on; null when it predates the watch. */

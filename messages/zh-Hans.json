@@ -6857,7 +6857,10 @@
       "readDaysAre": "已读取 {label} {days} 天的{data}。{measured}现在都已是测量值。",
       "remeasured": "已根据 {label} 重新测量{measured}。",
       "published": "已将“{title}”发布到 {platform}。",
-      "withdrawn": "已从 {platform} 撤下“{title}”。"
+      "withdrawn": "已从 {platform} 撤下“{title}”。",
+      "goalAlert": "提醒：这个目标已连续 {count} 次每周检查偏离进度。接下来会全面复盘从第零天至今的一切。",
+      "seasonBusy": "繁忙的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。",
+      "seasonQuiet": "清淡的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。"
     }
   },
   "queueWords": {
@@ -7109,7 +7112,8 @@
     "warning": {
       "open": "打开{screen}",
       "why": "这类提醒第一次出现时，我只告诉您一次。",
-      "stop": "如不想再收到这些邮件，请在“{settings}”中关闭。"
+      "stop": "如不想再收到这些邮件，请在“{settings}”中关闭。",
+      "stopLink": "无需登录即可停止这些邮件"
     },
     "signIn": {
       "subject": "您的登录链接 · ScaleX",
@@ -9492,7 +9496,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "未来几周您的现金可能吃紧",
-      "stock_warning": "您卖的某样东西可能在下次到货前卖完"
+      "stock_warning": "您卖的某样东西可能在下次到货前卖完",
+      "goal_alert": "您的一个目标已连续几周偏离进度",
+      "season_warning": "去年的繁忙或清淡几周即将再次到来"
     },
     "many": "{count, plural, other {# 条值得了解的提醒}}",
     "also": "，另有 {count, plural, other {# 条值得了解的提醒}}"
@@ -11370,5 +11376,22 @@
     "titleDone": "您的企业已设置完成",
     "ledeDone": "您的第一份诊断已就绪。下面尚未完成的步骤是可选的，方便时再做即可。",
     "ledeAll": "所有步骤都已完成，您的诊断已就绪。"
+  },
+  "warningStop": {
+    "meta": "提醒邮件 · ScaleX",
+    "label": "邮件偏好",
+    "unknown": {
+      "title": "我们不认识这个链接。",
+      "body": "请检查是否复制了邮件中的完整链接。没有任何改动。"
+    },
+    "stopped": {
+      "title": "提醒邮件已关闭。",
+      "body": "我不会再通过邮件发送提醒。它们仍会显示在应用和您的手机上，您可以在“<alerts>提醒与模块</alerts>”中重新开启邮件。"
+    },
+    "ask": {
+      "title": "停止提醒邮件？",
+      "body": "手机提醒、每周摘要和登录链接不受影响。",
+      "button": "停止这些邮件"
+    }
   }
 }

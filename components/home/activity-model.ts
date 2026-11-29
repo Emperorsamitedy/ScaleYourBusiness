@@ -72,6 +72,7 @@ const LOG: Readonly<Record<string, { tag: FeedTag; href: string }>> = {
   competitor_change: { tag: "noticed", href: "/competitors" },
   cash_warning: { tag: "noticed", href: "/cash" },
   stock_warning: { tag: "noticed", href: "/stock" },
+  season_warning: { tag: "noticed", href: "/patterns" },
   review_alert: { tag: "noticed", href: "/reviews" },
   approval_lapsed: { tag: "expired", href: "/proposals" },
   ad_changed: { tag: "done", href: "/history" },

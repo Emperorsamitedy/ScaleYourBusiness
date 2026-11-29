@@ -6857,7 +6857,10 @@
       "readDaysAre": "{data} von {label} für {days, plural, one {# Tag} other {# Tage}} gelesen. {measured} werden jetzt gemessen.",
       "remeasured": "{measured} aus {label} neu gemessen.",
       "published": "„{title}“ auf {platform} veröffentlicht.",
-      "withdrawn": "„{title}“ von {platform} zurückgezogen."
+      "withdrawn": "„{title}“ von {platform} zurückgezogen.",
+      "goalAlert": "Warnung: Dieses Ziel liegt seit {count} wöchentlichen Prüfungen in Folge nicht im Plan. Als Nächstes folgt eine vollständige Prüfung von allem seit Tag null.",
+      "seasonBusy": "Starke Wochen voraus: Im Vorjahr lagen dieselben {weeks} Wochen beim {index} Ihrer normalen Woche. Dieses Jahr beginnen sie am {date}, in {lead} Wochen.",
+      "seasonQuiet": "Ruhige Wochen voraus: Im Vorjahr lagen dieselben {weeks} Wochen beim {index} Ihrer normalen Woche. Dieses Jahr beginnen sie am {date}, in {lead} Wochen."
     }
   },
   "queueWords": {
@@ -7109,7 +7112,8 @@
     "warning": {
       "open": "{screen} öffnen",
       "why": "Ich sage es Ihnen einmal, wenn eine solche Warnung zum ersten Mal auftritt.",
-      "stop": "Um diese E-Mails zu beenden, schalten Sie sie unter {settings} aus."
+      "stop": "Um diese E-Mails zu beenden, schalten Sie sie unter {settings} aus.",
+      "stopLink": "Diese E-Mails ohne Anmeldung beenden"
     },
     "signIn": {
       "subject": "Ihr Anmeldelink · ScaleX",
@@ -9492,7 +9496,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Ihr Geld könnte in den nächsten Wochen knapp werden",
-      "stock_warning": "Etwas, das Sie verkaufen, könnte vor der nächsten Lieferung ausgehen"
+      "stock_warning": "Etwas, das Sie verkaufen, könnte vor der nächsten Lieferung ausgehen",
+      "goal_alert": "Eines Ihrer Ziele liegt seit Wochen nicht im Plan",
+      "season_warning": "Starke oder ruhige Wochen aus dem Vorjahr stehen bald wieder an"
     },
     "many": "{count, plural, one {# Warnung, die Sie kennen sollten} other {# Warnungen, die Sie kennen sollten}}",
     "also": ", dazu {count, plural, one {eine Warnung, die Sie kennen sollten} other {# Warnungen, die Sie kennen sollten}}"
@@ -11370,5 +11376,22 @@
     "titleDone": "Ihr Unternehmen ist eingerichtet",
     "ledeDone": "Ihre erste Diagnose ist fertig. Was unten noch offen ist, ist freiwillig: Erledigen Sie es, wann es Ihnen passt.",
     "ledeAll": "Alle Schritte sind erledigt, und Ihre Diagnose ist fertig."
+  },
+  "warningStop": {
+    "meta": "Warn-E-Mails · ScaleX",
+    "label": "E-Mail-Einstellungen",
+    "unknown": {
+      "title": "Diesen Link kennen wir nicht.",
+      "body": "Prüfen Sie, ob der ganze Link aus der E-Mail kopiert wurde. Es hat sich nichts geändert."
+    },
+    "stopped": {
+      "title": "Warn-E-Mails sind aus.",
+      "body": "Ich sende Ihnen keine Warnungen mehr per E-Mail. Sie erscheinen weiterhin in der App und auf Ihrem Telefon, und unter <alerts>Hinweise und Module</alerts> können Sie die E-Mails wieder einschalten."
+    },
+    "ask": {
+      "title": "Warn-E-Mails beenden?",
+      "body": "Telefon-Benachrichtigungen, die wöchentliche Zusammenfassung und Anmeldelinks sind nicht betroffen.",
+      "button": "Diese E-Mails beenden"
+    }
   }
 }

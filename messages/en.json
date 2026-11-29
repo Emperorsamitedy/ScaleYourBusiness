@@ -6857,7 +6857,10 @@
       "readDaysAre": "Read {days} days of {label} {data}. {measured} are now measured.",
       "remeasured": "{measured} re-measured from {label}.",
       "published": "Published ''{title}'' to {platform}.",
-      "withdrawn": "Withdrew ''{title}'' from {platform}."
+      "withdrawn": "Withdrew ''{title}'' from {platform}.",
+      "goalAlert": "Alert: this goal has been off track for {count} weekly checks in a row. A full review of everything since day zero comes next.",
+      "seasonBusy": "Busy weeks ahead: last year the same {weeks} weeks ran at {index} your normal week. This year they start on {date}, in {lead} weeks.",
+      "seasonQuiet": "Quiet weeks ahead: last year the same {weeks} weeks ran at {index} your normal week. This year they start on {date}, in {lead} weeks."
     }
   },
   "queueWords": {
@@ -7109,7 +7112,8 @@
     "warning": {
       "open": "Open {screen}",
       "why": "I tell you once, the first time a warning like this appears.",
-      "stop": "To stop these emails, switch them off under {settings}."
+      "stop": "To stop these emails, switch them off under {settings}.",
+      "stopLink": "Stop these emails without signing in"
     },
     "signIn": {
       "subject": "Your sign-in link · ScaleX",
@@ -9492,7 +9496,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Your cash could get tight in the weeks ahead",
-      "stock_warning": "Something you sell could run out before its next delivery"
+      "stock_warning": "Something you sell could run out before its next delivery",
+      "goal_alert": "A goal of yours has been off track for weeks",
+      "season_warning": "Busy or quiet weeks from last year come round again soon"
     },
     "many": "{count, plural, one {# warning worth knowing} other {# warnings worth knowing}}",
     "also": ", and {count, plural, one {a warning worth knowing} other {# warnings worth knowing}}"
@@ -11370,5 +11376,22 @@
     "titleDone": "Your business is set up",
     "ledeDone": "Your first diagnosis is ready. What's still open below is optional: do it whenever suits you.",
     "ledeAll": "Every step is done, and your diagnosis is ready."
+  },
+  "warningStop": {
+    "meta": "Warning emails · ScaleX",
+    "label": "Email preferences",
+    "unknown": {
+      "title": "This link isn’t one we recognise.",
+      "body": "Check that the whole link from the email was copied. Nothing has changed."
+    },
+    "stopped": {
+      "title": "Warning emails are off.",
+      "body": "I won’t email you warnings again. They still show in the app and on your phone, and you can switch the emails back on under <alerts>Alerts and modules</alerts>."
+    },
+    "ask": {
+      "title": "Stop warning emails?",
+      "body": "Phone alerts, the weekly summary and sign-in links are not affected.",
+      "button": "Stop these emails"
+    }
   }
 }

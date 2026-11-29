@@ -6857,7 +6857,10 @@
       "readDaysAre": "Lu {days, plural, one {# jour} many {# jours} other {# jours}} de {data} {label}. Ce qui est désormais mesuré : {measured}.",
       "remeasured": "Nouvelle mesure depuis {label} : {measured}.",
       "published": "Publication de « {title} » sur {platform}.",
-      "withdrawn": "Retrait de « {title} » de {platform}."
+      "withdrawn": "Retrait de « {title} » de {platform}.",
+      "goalAlert": "Alerte : cet objectif n’est plus sur la bonne voie depuis {count} vérifications hebdomadaires d’affilée. Un examen complet de tout ce qui s’est passé depuis le jour zéro suit.",
+      "seasonBusy": "Semaines chargées à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
+      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines."
     }
   },
   "queueWords": {
@@ -7109,7 +7112,8 @@
     "warning": {
       "open": "Ouvrir {screen}",
       "why": "Je vous le dis une fois, la première fois qu’une alerte de ce genre apparaît.",
-      "stop": "Pour ne plus recevoir ces e-mails, désactivez-les dans {settings}."
+      "stop": "Pour ne plus recevoir ces e-mails, désactivez-les dans {settings}.",
+      "stopLink": "Arrêter ces e-mails sans vous connecter"
     },
     "signIn": {
       "subject": "Votre lien de connexion · ScaleX",
@@ -9492,7 +9496,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Votre caisse pourrait être tendue dans les semaines à venir",
-      "stock_warning": "Un article que vous vendez pourrait manquer avant la prochaine livraison"
+      "stock_warning": "Un article que vous vendez pourrait manquer avant la prochaine livraison",
+      "goal_alert": "Un de vos objectifs n’est plus sur la bonne voie depuis des semaines",
+      "season_warning": "Des semaines chargées ou calmes de l’an dernier reviennent bientôt"
     },
     "many": "{count, plural, one {# alerte à connaître} many {# alertes à connaître} other {# alertes à connaître}}",
     "also": ", et {count, plural, one {une alerte à connaître} many {# alertes à connaître} other {# alertes à connaître}}"
@@ -11370,5 +11376,22 @@
     "titleDone": "Votre entreprise est configurée",
     "ledeDone": "Votre premier diagnostic est prêt. Ce qui reste ci-dessous est facultatif : faites-le quand cela vous convient.",
     "ledeAll": "Toutes les étapes sont faites et votre diagnostic est prêt."
+  },
+  "warningStop": {
+    "meta": "E-mails d’alerte · ScaleX",
+    "label": "Préférences e-mail",
+    "unknown": {
+      "title": "Nous ne reconnaissons pas ce lien.",
+      "body": "Vérifiez que le lien complet de l’e-mail a bien été copié. Rien n’a changé."
+    },
+    "stopped": {
+      "title": "Les e-mails d’alerte sont désactivés.",
+      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Alertes et modules</alerts>."
+    },
+    "ask": {
+      "title": "Arrêter les e-mails d’alerte ?",
+      "body": "Les notifications sur téléphone, le résumé hebdomadaire et les liens de connexion ne sont pas concernés.",
+      "button": "Arrêter ces e-mails"
+    }
   }
 }
