@@ -3708,7 +3708,96 @@
       "chartLabel": "The next {weeks} weeks · balance at each week's end"
     },
     "how": "How this works",
-    "details": "Details"
+    "details": "Details",
+    "plain": {
+      "title": {
+        "short": "Money could run short {when, select, now {this week} other {in the week of {day}}}",
+        "clearBuffer": "Your money stays above {amount} for the next {weeks, plural, one {# week} other {# weeks}}",
+        "clearZero": "Your balance stays above zero for the next {weeks, plural, one {# week} other {# weeks}}"
+      },
+      "lede": {
+        "clearBuffer": "Even if sales are slow, the lowest it goes is about {low}, above the {amount} you want to keep.",
+        "clearZero": "Even if sales are slow, the lowest it goes is about {low}.",
+        "start": "You start this week with {start}.",
+        "startBills": "You start this week with {start}, and {bills} of bills go out on {day}.",
+        "startBillsWeek": "You start this week with {start}, and {bills} of bills go out during it.",
+        "bills": "{bills} of bills go out on {day}.",
+        "billsWeek": "{bills} of bills go out in the week of {day}.",
+        "ends": "If sales are slow you’d {lowSign, select, neg {be about {low} overdrawn} other {have about {low} left}} by the end of {when, select, now {the week} other {the week of {day}}}; if they’re good, {highSign, select, neg {about {high} overdrawn} other {about {high}}}.",
+        "bothUnder": "Either way it’s under the {amount} you want to keep.",
+        "slowUnder": "If sales are slow, that’s under the {amount} you want to keep."
+      },
+      "start": {
+        "told": "This starts from <b>{amount}</b>, the balance you gave Lex on {day}. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "toldUndated": "This starts from <b>{amount}</b>, the balance you gave Lex. If you have more or less in the bank today, <link>update today’s balance</link> and everything below follows.",
+        "read": "This starts from {amount} in the bank on {day}, {source}.",
+        "readUndated": "This starts from {amount} in the bank, {source}."
+      },
+      "fig": {
+        "startOn": "in the bank on {day}, {source}",
+        "start": "in the bank, {source}",
+        "lowest": "lowest point, {when, select, now {this week} other {week of {day}}}, if sales are slow",
+        "end": "in the bank by {day}"
+      },
+      "range": "{low} to {high}",
+      "twelfth": "{item} (a twelfth)",
+      "bills": {
+        "on": "Bills on {day}, {total}: {items}",
+        "week": "Bills this week, {total}: {items}"
+      },
+      "diff": {
+        "same": "The same as now",
+        "less": "{amount} less than now",
+        "lessRange": "{low} to {high} less than now",
+        "more": "{amount} more than now",
+        "moreRange": "{low} to {high} more than now",
+        "mixed": "Between {less} less and {more} more than now"
+      },
+      "short": {
+        "never": "Never short.",
+        "when": "Short {when, select, now {this week} other {from the week of {day}}}; the lowest point is {lowest} if sales are slow."
+      },
+      "weeks": {
+        "in": "Comes in",
+        "out": "Goes out",
+        "left": "Left at the end",
+        "thisWeek": "This week"
+      },
+      "mark": {
+        "overdrawn": "Overdrawn",
+        "under": "Under {amount}"
+      },
+      "chart": {
+        "title": "The next {weeks, plural, one {# week} other {# weeks}}",
+        "short": "Short",
+        "good": "{amount} if sales are good",
+        "slow": "{amount} if sales are slow",
+        "line": "{amount} you want to keep",
+        "zero": "{amount}, nothing in the bank",
+        "under": "under what you want to keep",
+        "overdrawn": "overdrawn",
+        "meta": "Balance at the end of each week",
+        "noteSpan": "Slow means sales like your recent weeks and payouts at the slow end; good means sales like the same weeks last year.",
+        "note": "Slow means the low end of what your own sales show, with payouts at the slow end; good means the high end.",
+        "slowCol": "If sales are slow ({currency})",
+        "goodCol": "If sales are good ({currency})"
+      },
+      "whatif": {
+        "title": "Try a what-if",
+        "meta": "Each one changes a single thing and runs the same weeks again.",
+        "change": "Change these",
+        "missing": "Needs a figure",
+        "how": "What these assume",
+        "by": "By {day} you’d have <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "What this is built on",
+        "line": "{label}: {value}, {source}",
+        "history": "Your sales history from {from} to {to}.",
+        "assumed": "What Lex assumes"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -7654,7 +7743,7 @@
         "title": "A price change ({change})",
         "titleMissing": "A price change",
         "effect": "{change} on {name}",
-        "change": "Profit {low} to {high} a week from this week, from what-if pricing.",
+        "change": "Profit {low} to {high} a week from this week, depending on how buyers answer the new price.",
         "assumption": "It takes effect this week, and customers answer it as what-if pricing's band says ({source}).",
         "whyCurrency": "What-if pricing works in {pricing} and your cash is in {cash}; I don't convert.",
         "whyNothing": "What-if pricing needs one of your offers with a price, a cost to deliver and the number you sell a month.",

@@ -3708,7 +3708,96 @@
       "chartLabel": "Les {weeks} prochaines semaines · solde à la fin de chaque semaine"
     },
     "how": "Comment ça marche",
-    "details": "Détails"
+    "details": "Détails",
+    "plain": {
+      "title": {
+        "short": "L’argent pourrait manquer {when, select, now {cette semaine} other {la semaine du {day}}}",
+        "clearBuffer": "Votre argent reste au-dessus de {amount} pendant les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}",
+        "clearZero": "Votre compte reste au-dessus de zéro pendant les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}"
+      },
+      "lede": {
+        "clearBuffer": "Même si les ventes sont lentes, le point le plus bas est d’environ {low}, au-dessus des {amount} que vous voulez garder.",
+        "clearZero": "Même si les ventes sont lentes, le point le plus bas est d’environ {low}.",
+        "start": "Vous commencez cette semaine avec {start}.",
+        "startBills": "Vous commencez cette semaine avec {start}, et {bills} de factures partent le {day}.",
+        "startBillsWeek": "Vous commencez cette semaine avec {start}, et {bills} de factures partent dans la semaine.",
+        "bills": "{bills} de factures partent le {day}.",
+        "billsWeek": "{bills} de factures partent la semaine du {day}.",
+        "ends": "Si les ventes sont lentes, vous seriez {lowSign, select, neg {à découvert d’environ {low}} other {à environ {low}}} à la fin de {when, select, now {la semaine} other {la semaine du {day}}} ; si elles sont bonnes, {highSign, select, neg {à découvert d’environ {high}} other {à environ {high}}}.",
+        "bothUnder": "Dans les deux cas, c’est sous les {amount} que vous voulez garder.",
+        "slowUnder": "Si les ventes sont lentes, c’est sous les {amount} que vous voulez garder."
+      },
+      "start": {
+        "told": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex le {day}. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
+        "toldUndated": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
+        "read": "Tout part de {amount} en banque le {day}, {source}.",
+        "readUndated": "Tout part de {amount} en banque, {source}."
+      },
+      "fig": {
+        "startOn": "en banque le {day}, {source}",
+        "start": "en banque, {source}",
+        "lowest": "point le plus bas, {when, select, now {cette semaine} other {semaine du {day}}}, si les ventes sont lentes",
+        "end": "en banque au {day}"
+      },
+      "range": "{low} à {high}",
+      "twelfth": "{item} (un douzième)",
+      "bills": {
+        "on": "Factures le {day}, {total} : {items}",
+        "week": "Factures cette semaine, {total} : {items}"
+      },
+      "diff": {
+        "same": "Pareil qu’aujourd’hui",
+        "less": "{amount} de moins qu’aujourd’hui",
+        "lessRange": "De {low} à {high} de moins qu’aujourd’hui",
+        "more": "{amount} de plus qu’aujourd’hui",
+        "moreRange": "De {low} à {high} de plus qu’aujourd’hui",
+        "mixed": "Entre {less} de moins et {more} de plus qu’aujourd’hui"
+      },
+      "short": {
+        "never": "Jamais à court.",
+        "when": "À court {when, select, now {cette semaine} other {dès la semaine du {day}}} ; le point le plus bas est {lowest} si les ventes sont lentes."
+      },
+      "weeks": {
+        "in": "Entre",
+        "out": "Sort",
+        "left": "Reste à la fin",
+        "thisWeek": "Cette semaine"
+      },
+      "mark": {
+        "overdrawn": "À découvert",
+        "under": "Sous {amount}"
+      },
+      "chart": {
+        "title": "Les {weeks, plural, one {# prochaine semaine} many {# prochaines semaines} other {# prochaines semaines}}",
+        "short": "À court",
+        "good": "{amount} si les ventes sont bonnes",
+        "slow": "{amount} si les ventes sont lentes",
+        "line": "{amount} à garder",
+        "zero": "{amount}, un compte vide",
+        "under": "sous ce que vous voulez garder",
+        "overdrawn": "à découvert",
+        "meta": "Solde à la fin de chaque semaine",
+        "noteSpan": "Lentes veut dire des ventes comme vos dernières semaines et des versements au rythme lent ; bonnes veut dire des ventes comme les mêmes semaines l’an dernier.",
+        "note": "Lentes veut dire le bas de ce que montrent vos ventes, avec des versements au rythme lent ; bonnes veut dire le haut.",
+        "slowCol": "Si les ventes sont lentes ({currency})",
+        "goodCol": "Si les ventes sont bonnes ({currency})"
+      },
+      "whatif": {
+        "title": "Essayez une hypothèse",
+        "meta": "Chacune change une seule chose et refait les mêmes semaines.",
+        "change": "Les modifier",
+        "missing": "Il manque un chiffre",
+        "how": "Ce qu’elles supposent",
+        "by": "Au {day} vous auriez <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "Sur quoi cela repose",
+        "line": "{label} : {value}, {source}",
+        "history": "Votre historique de ventes du {from} au {to}.",
+        "assumed": "Ce que Lex suppose"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -7654,7 +7743,7 @@
         "title": "Un changement de prix ({change})",
         "titleMissing": "Un changement de prix",
         "effect": "{change} sur {name}",
-        "change": "Bénéfice de {low} à {high} par semaine à partir de cette semaine, d’après la simulation de prix.",
+        "change": "Bénéfice de {low} à {high} par semaine dès cette semaine, selon la réaction des acheteurs au nouveau prix.",
         "assumption": "Il prend effet cette semaine, et les clients y réagissent comme l’indique la fourchette de la simulation de prix ({source}).",
         "whyCurrency": "La simulation de prix travaille en {pricing} et votre trésorerie est en {cash} ; je ne convertis pas.",
         "whyNothing": "La simulation de prix a besoin d’une de vos offres avec un prix, un coût de revient et le nombre que vous en vendez par mois.",

@@ -3708,7 +3708,96 @@
       "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana"
     },
     "how": "Cómo funciona",
-    "details": "Detalles"
+    "details": "Detalles",
+    "plain": {
+      "title": {
+        "short": "El dinero podría faltar {when, select, now {esta semana} other {la semana del {day}}}",
+        "clearBuffer": "Su dinero se mantiene por encima de {amount} las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}",
+        "clearZero": "Su cuenta se mantiene por encima de cero las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}"
+      },
+      "lede": {
+        "clearBuffer": "Aunque las ventas vayan lentas, lo más bajo es unos {low}, por encima de los {amount} que quiere mantener.",
+        "clearZero": "Aunque las ventas vayan lentas, lo más bajo es unos {low}.",
+        "start": "Empieza esta semana con {start}.",
+        "startBills": "Empieza esta semana con {start}, y el {day} salen {bills} en facturas.",
+        "startBillsWeek": "Empieza esta semana con {start}, y durante ella salen {bills} en facturas.",
+        "bills": "El {day} salen {bills} en facturas.",
+        "billsWeek": "La semana del {day} salen {bills} en facturas.",
+        "ends": "Si las ventas van lentas, {lowSign, select, neg {estaría unos {low} en descubierto} other {le quedarían unos {low}}} al final de {when, select, now {la semana} other {la semana del {day}}}; si van bien, {highSign, select, neg {unos {high} en descubierto} other {unos {high}}}.",
+        "bothUnder": "En ambos casos queda por debajo de los {amount} que quiere mantener.",
+        "slowUnder": "Si las ventas van lentas, queda por debajo de los {amount} que quiere mantener."
+      },
+      "start": {
+        "told": "Esto parte de <b>{amount}</b>, el saldo que dio a Lex el {day}. Si hoy tiene más o menos en el banco, <link>actualice el saldo de hoy</link> y todo lo de abajo cambia con él.",
+        "toldUndated": "Esto parte de <b>{amount}</b>, el saldo que dio a Lex. Si hoy tiene más o menos en el banco, <link>actualice el saldo de hoy</link> y todo lo de abajo cambia con él.",
+        "read": "Esto parte de {amount} en el banco el {day}, {source}.",
+        "readUndated": "Esto parte de {amount} en el banco, {source}."
+      },
+      "fig": {
+        "startOn": "en el banco el {day}, {source}",
+        "start": "en el banco, {source}",
+        "lowest": "punto más bajo, {when, select, now {esta semana} other {semana del {day}}}, si las ventas van lentas",
+        "end": "en el banco el {day}"
+      },
+      "range": "{low} a {high}",
+      "twelfth": "{item} (una doceava parte)",
+      "bills": {
+        "on": "Facturas el {day}, {total}: {items}",
+        "week": "Facturas esta semana, {total}: {items}"
+      },
+      "diff": {
+        "same": "Lo mismo que ahora",
+        "less": "{amount} menos que ahora",
+        "lessRange": "De {low} a {high} menos que ahora",
+        "more": "{amount} más que ahora",
+        "moreRange": "De {low} a {high} más que ahora",
+        "mixed": "Entre {less} menos y {more} más que ahora"
+      },
+      "short": {
+        "never": "Nunca falta dinero.",
+        "when": "Falta {when, select, now {esta semana} other {desde la semana del {day}}}; lo más bajo es {lowest} si las ventas van lentas."
+      },
+      "weeks": {
+        "in": "Entra",
+        "out": "Sale",
+        "left": "Queda al final",
+        "thisWeek": "Esta semana"
+      },
+      "mark": {
+        "overdrawn": "En descubierto",
+        "under": "Bajo {amount}"
+      },
+      "chart": {
+        "title": "Las próximas {weeks, plural, one {# semana} many {# semanas} other {# semanas}}",
+        "short": "Falta",
+        "good": "{amount} si las ventas van bien",
+        "slow": "{amount} si las ventas van lentas",
+        "line": "{amount} que quiere mantener",
+        "zero": "{amount}, cuenta vacía",
+        "under": "por debajo de lo que quiere mantener",
+        "overdrawn": "en descubierto",
+        "meta": "Saldo al final de cada semana",
+        "noteSpan": "Lentas significa ventas como sus últimas semanas y cobros al ritmo lento; bien significa ventas como las mismas semanas del año pasado.",
+        "note": "Lentas significa el extremo bajo de lo que muestran sus ventas, con cobros al ritmo lento; bien significa el extremo alto.",
+        "slowCol": "Si las ventas van lentas ({currency})",
+        "goodCol": "Si las ventas van bien ({currency})"
+      },
+      "whatif": {
+        "title": "Pruebe un supuesto",
+        "meta": "Cada uno cambia una sola cosa y vuelve a calcular las mismas semanas.",
+        "change": "Cambiar estos",
+        "missing": "Falta una cifra",
+        "how": "Qué suponen",
+        "by": "El {day} tendría <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "En qué se basa",
+        "line": "{label}: {value}, {source}",
+        "history": "Su historial de ventas del {from} al {to}.",
+        "assumed": "Lo que Lex supone"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -7654,7 +7743,7 @@
         "title": "Un cambio de precio ({change})",
         "titleMissing": "Un cambio de precio",
         "effect": "{change} en {name}",
-        "change": "Beneficio de {low} a {high} a la semana a partir de esta semana, según la simulación de precios.",
+        "change": "Beneficio de {low} a {high} a la semana desde esta semana, según cómo respondan los compradores al nuevo precio.",
         "assumption": "Entra en vigor esta semana, y los clientes reaccionan como indica la banda de la simulación de precios ({source}).",
         "whyCurrency": "La simulación de precios trabaja en {pricing} y su efectivo está en {cash}; no convierto.",
         "whyNothing": "La simulación de precios necesita una de sus ofertas con precio, coste de entrega y el número que vende al mes.",

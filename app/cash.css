@@ -477,3 +477,158 @@
 :is(.cf-sub)::first-letter {
   text-transform: var(--caps-first, inherit);
 }
+
+/* ── Said plainly (2026-11-29, the canvas design the owner approved) ──
+   The starting balance said out loud, three quiet figures with no boxes,
+   the chart's lines labelled at their ends in the app's own type, a week
+   marked as it is, and the what-ifs as one sheet of short results. */
+
+.cf-start {
+  margin: 14px 0 0;
+  max-width: 780px;
+  padding: 11px 16px;
+  border-left: 3px solid var(--warn, #e8b04a);
+  background: var(--desk-2, rgba(255, 255, 255, 0.04));
+  color: var(--desk-ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.cf-start a {
+  font-weight: 600;
+}
+.cf-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 18px 0 0;
+}
+.cf-figs > div {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+}
+.cf-figs dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--desk-ink);
+}
+.cf-figs dt {
+  font-size: 13px;
+  color: var(--desk-ink-2);
+}
+.cf-figs .neg dd {
+  color: #ff9a8a;
+}
+.cf-plan {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--desk-ink-2);
+}
+
+/* the chart, plain: words at the lines' ends in the app's own type */
+.cf-plain .sc-svg .val,
+.cf-plain .sc-svg .tick {
+  font-family: var(--f-prose);
+  font-size: 12.5px;
+}
+.cf-plain .sc-svg .pane-label {
+  font-family: var(--f-prose);
+  letter-spacing: 0;
+}
+.cf-plain .sc-readout,
+.cf-plain .sc-readout b {
+  font-family: var(--f-prose);
+  font-size: 13px;
+}
+.cf-plain-note {
+  margin: 10px 0 0;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sheet-ink-2);
+}
+
+/* a week as it is: overdrawn, or under the line */
+.cf-mark {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--drift);
+}
+.cf-mark.under {
+  color: var(--warn-ink, #8a6a1c);
+}
+.cf-card-missing .cf-mark {
+  margin-left: 0;
+}
+.cf-weeks td.num,
+.cf-weeks thead th {
+  font-family: var(--f-prose);
+  font-variant-numeric: tabular-nums;
+}
+.cf-weeks td.cf-neg {
+  color: var(--drift);
+}
+
+/* the what-ifs: one sheet, two columns of short results */
+.cf-screen .cf-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 4px 26px 8px;
+  border-radius: var(--r-card);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.cf-screen .cf-card {
+  padding: 14px 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1px solid var(--rule-soft);
+}
+.cf-screen .cf-card:nth-child(-n + 2) {
+  border-top: 0;
+}
+.cf-screen .cf-card-title {
+  font-family: var(--f-prose);
+  font-size: 15px;
+  font-weight: 650;
+}
+.cf-screen .cf-card-change {
+  flex: none;
+  font-size: 13px;
+}
+.cf-card-end {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-card-diff {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sheet-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.cf-built {
+  margin-top: 8px;
+}
+
+@media (max-width: 759px) {
+  .cf-figs {
+    gap: 10px 24px;
+  }
+  .cf-figs dd {
+    font-size: 22px;
+  }
+  .cf-screen .cf-cards {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 16px 8px;
+  }
+  .cf-screen .cf-card:nth-child(2) {
+    border-top: 1px solid var(--rule-soft);
+  }
+}

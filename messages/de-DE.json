@@ -3708,7 +3708,96 @@
       "chartLabel": "Die nächsten {weeks} Wochen · Kontostand am Ende jeder Woche"
     },
     "how": "So funktioniert es",
-    "details": "Einzelheiten"
+    "details": "Einzelheiten",
+    "plain": {
+      "title": {
+        "short": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden",
+        "clearBuffer": "Ihr Geld bleibt die nächsten {weeks, plural, one {# Woche} other {# Wochen}} über {amount}",
+        "clearZero": "Ihr Konto bleibt die nächsten {weeks, plural, one {# Woche} other {# Wochen}} über null"
+      },
+      "lede": {
+        "clearBuffer": "Selbst bei schwachen Verkäufen sinkt es höchstens auf etwa {low}, über den {amount}, die Sie behalten wollen.",
+        "clearZero": "Selbst bei schwachen Verkäufen sinkt es höchstens auf etwa {low}.",
+        "start": "Sie beginnen diese Woche mit {start}.",
+        "startBills": "Sie beginnen diese Woche mit {start}, und am {day} gehen {bills} an Rechnungen ab.",
+        "startBillsWeek": "Sie beginnen diese Woche mit {start}, und im Lauf der Woche gehen {bills} an Rechnungen ab.",
+        "bills": "Am {day} gehen {bills} an Rechnungen ab.",
+        "billsWeek": "In der Woche vom {day} gehen {bills} an Rechnungen ab.",
+        "ends": "Bei schwachen Verkäufen wären Sie am Ende {when, select, now {der Woche} other {der Woche vom {day}}} {lowSign, select, neg {etwa {low} im Minus} other {bei etwa {low}}}; bei guten {highSign, select, neg {etwa {high} im Minus} other {bei etwa {high}}}.",
+        "bothUnder": "So oder so liegt das unter den {amount}, die Sie behalten wollen.",
+        "slowUnder": "Bei schwachen Verkäufen liegt das unter den {amount}, die Sie behalten wollen."
+      },
+      "start": {
+        "told": "Ausgangspunkt sind <b>{amount}</b>, der Kontostand, den Sie Lex am {day} genannt haben. Haben Sie heute mehr oder weniger auf dem Konto, <link>aktualisieren Sie den heutigen Stand</link>, und alles darunter passt sich an.",
+        "toldUndated": "Ausgangspunkt sind <b>{amount}</b>, der Kontostand, den Sie Lex genannt haben. Haben Sie heute mehr oder weniger auf dem Konto, <link>aktualisieren Sie den heutigen Stand</link>, und alles darunter passt sich an.",
+        "read": "Ausgangspunkt sind {amount} auf dem Konto am {day}, {source}.",
+        "readUndated": "Ausgangspunkt sind {amount} auf dem Konto, {source}."
+      },
+      "fig": {
+        "startOn": "auf dem Konto am {day}, {source}",
+        "start": "auf dem Konto, {source}",
+        "lowest": "tiefster Stand, {when, select, now {diese Woche} other {Woche vom {day}}}, bei schwachen Verkäufen",
+        "end": "auf dem Konto am {day}"
+      },
+      "range": "{low} bis {high}",
+      "twelfth": "{item} (ein Zwölftel)",
+      "bills": {
+        "on": "Rechnungen am {day}, {total}: {items}",
+        "week": "Rechnungen diese Woche, {total}: {items}"
+      },
+      "diff": {
+        "same": "Gleich wie jetzt",
+        "less": "{amount} weniger als jetzt",
+        "lessRange": "{low} bis {high} weniger als jetzt",
+        "more": "{amount} mehr als jetzt",
+        "moreRange": "{low} bis {high} mehr als jetzt",
+        "mixed": "Zwischen {less} weniger und {more} mehr als jetzt"
+      },
+      "short": {
+        "never": "Nie knapp.",
+        "when": "Knapp {when, select, now {diese Woche} other {ab der Woche vom {day}}}; der tiefste Stand ist {lowest} bei schwachen Verkäufen."
+      },
+      "weeks": {
+        "in": "Geht ein",
+        "out": "Geht ab",
+        "left": "Bleibt am Ende",
+        "thisWeek": "Diese Woche"
+      },
+      "mark": {
+        "overdrawn": "Im Minus",
+        "under": "Unter {amount}"
+      },
+      "chart": {
+        "title": "Die nächsten {weeks, plural, one {# Woche} other {# Wochen}}",
+        "short": "Knapp",
+        "good": "{amount} bei guten Verkäufen",
+        "slow": "{amount} bei schwachen Verkäufen",
+        "line": "{amount}, die Sie behalten wollen",
+        "zero": "{amount}, ein leeres Konto",
+        "under": "unter dem, was Sie behalten wollen",
+        "overdrawn": "im Minus",
+        "meta": "Kontostand am Ende jeder Woche",
+        "noteSpan": "Schwach heißt Verkäufe wie in Ihren letzten Wochen und Auszahlungen am langsamen Ende; gut heißt Verkäufe wie in denselben Wochen im Vorjahr.",
+        "note": "Schwach heißt das untere Ende dessen, was Ihre Verkäufe zeigen, mit Auszahlungen am langsamen Ende; gut heißt das obere Ende.",
+        "slowCol": "Bei schwachen Verkäufen ({currency})",
+        "goodCol": "Bei guten Verkäufen ({currency})"
+      },
+      "whatif": {
+        "title": "Ein Was-wäre-wenn",
+        "meta": "Jedes ändert genau eine Sache und rechnet dieselben Wochen neu.",
+        "change": "Diese ändern",
+        "missing": "Eine Zahl fehlt",
+        "how": "Was sie annehmen",
+        "by": "Am {day} hätten Sie <b>{amount}</b>",
+        "result": "{diff}. {short}"
+      },
+      "built": {
+        "title": "Worauf das beruht",
+        "line": "{label}: {value}, {source}",
+        "history": "Ihre Verkaufsdaten vom {from} bis {to}.",
+        "assumed": "Was Lex annimmt"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -7654,7 +7743,7 @@
         "title": "Eine Preisänderung ({change})",
         "titleMissing": "Eine Preisänderung",
         "effect": "{change} bei {name}",
-        "change": "Gewinn {low} bis {high} pro Woche ab dieser Woche, laut „Preise durchspielen“.",
+        "change": "Gewinn {low} bis {high} pro Woche ab dieser Woche, je nachdem, wie Käufer auf den neuen Preis reagieren.",
         "assumption": "Sie gilt ab dieser Woche, und die Kunden reagieren so, wie es die Spanne von „Preise durchspielen“ sagt ({source}).",
         "whyCurrency": "„Preise durchspielen“ rechnet in {pricing}, Ihre liquiden Mittel sind in {cash}; ich rechne nicht um.",
         "whyNothing": "„Preise durchspielen“ braucht eines Ihrer Angebote mit Preis, Kosten der Erbringung und der Menge, die Sie pro Monat verkaufen.",

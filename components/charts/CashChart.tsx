@@ -57,6 +57,26 @@ export interface CashChartModel {
   currency: string;
 }
 
+/**
+ * The cash flow screen said plainly (2026-11-29): each line carries its own
+ * words at its end ("€58,005 if sales are good"), the dashed line says what
+ * it is, and a short note says what the two ends mean, in place of a key and
+ * a fold. Home's band does not pass it and keeps its look.
+ */
+export interface CashChartPlain {
+  good: (amount: string) => string;
+  slow: (amount: string) => string;
+  line: (amount: string) => string;
+  /** Said when the pointed week is under the line. */
+  under: string;
+  /** The chart's one-line subtitle, in the key's place. */
+  meta: string;
+  /** What the two ends mean, under the chart. */
+  note: string;
+  slowCol: string;
+  goodCol: string;
+}
+
 /** Bills falling due, pinned on the axis (Home's money picture, 2026-11-23). */
 export interface CashChartPin {
   /** Position in the points, fractional: today is 0, the end of week n is n + 1. */
@@ -69,6 +89,7 @@ export function CashChart({
   tightWord,
   bare = false,
   pins = [],
+  plain,
 }: {
   model: CashChartModel;
   /** The screen's own word for a tight week ("Tight"), so the chart and the page say it one way. */
@@ -80,6 +101,7 @@ export function CashChart({
    */
   bare?: boolean;
   pins?: readonly CashChartPin[];
+  plain?: CashChartPlain;
 }) {
   const t = useTranslations("charts.cash");
   const locale = useAppLocale();
@@ -88,7 +110,9 @@ export function CashChart({
   const pts = model.points;
   const TOP = bare && pins.length > 0 ? 26 : 14;
   const H = bare ? (narrow ? 96 : 124) : narrow ? 160 : 220;
-  const AXIS_W = narrow ? 64 : 76;
+  // Words at the lines' ends need the room; a phone keeps the figures alone.
+  const worded = plain !== undefined && !narrow;
+  const AXIS_W = worded ? 200 : narrow ? 64 : 76;
   const height = TOP + H + 28;
   const plotR = width - AXIS_W;
   const step = (plotR - 12) / Math.max(1, pts.length - 1);
@@ -121,11 +145,28 @@ export function CashChart({
   // The figures at the right edge: where the band ends, and the line.
   const ends = last
     ? [
-        { key: "high", y: y(last.high), text: money(last.high), line: false },
+        {
+          key: "high",
+          y: y(last.high),
+          text: worded && plain ? plain.good(money(last.high)) : money(last.high),
+          line: false,
+        },
         ...(money(last.low) === money(last.high)
           ? []
-          : [{ key: "low", y: y(last.low), text: money(last.low), line: false }]),
-        { key: "line", y: y(model.line.amount), text: money(model.line.amount), line: true },
+          : [
+              {
+                key: "low",
+                y: y(last.low),
+                text: worded && plain ? plain.slow(money(last.low)) : money(last.low),
+                line: false,
+              },
+            ]),
+        {
+          key: "line",
+          y: y(model.line.amount),
+          text: worded && plain ? plain.line(money(model.line.amount)) : money(model.line.amount),
+          line: true,
+        },
       ]
     : [];
   const sideLabels = spreadLabels(ends, TOP + 4, TOP + H, 15);
@@ -259,6 +300,10 @@ export function CashChart({
       <b>{p.label}</b> ·{" "}
       {p.low === p.high ? (
         <b>{money(p.low)}</b>
+      ) : plain ? (
+        <>
+          {plain.slow(money(p.low))} · {plain.good(money(p.high))}
+        </>
       ) : (
         t.rich("readoutRange", {
           low: money(p.low),
@@ -266,7 +311,7 @@ export function CashChart({
           b: (c) => <b>{c}</b>,
         })
       )}
-      {p.low < model.line.amount && <> · {t("underLine")}</>}
+      {p.low < model.line.amount && <> · {plain ? plain.under : t("underLine")}</>}
     </p>
   );
   const table = (
@@ -276,8 +321,12 @@ export function CashChart({
         <thead>
           <tr>
             <th scope="col">{t("when")}</th>
-            <th scope="col">{t("cautiousCol", { currency: model.currency })}</th>
-            <th scope="col">{t("hopefulCol", { currency: model.currency })}</th>
+            <th scope="col">
+              {plain ? plain.slowCol : t("cautiousCol", { currency: model.currency })}
+            </th>
+            <th scope="col">
+              {plain ? plain.goodCol : t("hopefulCol", { currency: model.currency })}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -300,6 +349,17 @@ export function CashChart({
         {at !== null && readout}
         {table}
       </div>
+    );
+  }
+
+  if (plain) {
+    return (
+      <SheetCard className="sc cf cf-plain" title={model.label} meta={plain.meta}>
+        {plot}
+        {readout}
+        <p className="cf-plain-note">{plain.note}</p>
+        {table}
+      </SheetCard>
     );
   }
 

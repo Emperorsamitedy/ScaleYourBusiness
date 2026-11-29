@@ -3708,7 +3708,96 @@
       "chartLabel": "接下来 {weeks} 周 · 每周末的余额"
     },
     "how": "运作方式",
-    "details": "详情"
+    "details": "详情",
+    "plain": {
+      "title": {
+        "short": "{when, select, now {本周} other {{day} 那一周}}资金可能不足",
+        "clearBuffer": "未来 {weeks, plural, other {# 周}}您的资金都高于 {amount}",
+        "clearZero": "未来 {weeks, plural, other {# 周}}您的账户都高于零"
+      },
+      "lede": {
+        "clearBuffer": "即使销售放缓，最低也约为 {low}，高于您希望保留的 {amount}。",
+        "clearZero": "即使销售放缓，最低也约为 {low}。",
+        "start": "本周开始时您有 {start}。",
+        "startBills": "本周开始时您有 {start}，{day} 要支付 {bills} 账单。",
+        "startBillsWeek": "本周开始时您有 {start}，本周内要支付 {bills} 账单。",
+        "bills": "{day} 要支付 {bills} 账单。",
+        "billsWeek": "{day} 那一周要支付 {bills} 账单。",
+        "ends": "如果销售放缓，到{when, select, now {本周} other {{day} 那一周}}结束时您{lowSign, select, neg {约透支 {low}} other {约剩 {low}}}；如果销售良好，{highSign, select, neg {约透支 {high}} other {约剩 {high}}}。",
+        "bothUnder": "无论哪种情况，都低于您希望保留的 {amount}。",
+        "slowUnder": "如果销售放缓，就低于您希望保留的 {amount}。"
+      },
+      "start": {
+        "told": "这里从 <b>{amount}</b> 开始计算，这是您 {day} 告诉 Lex 的余额。如果今天银行里的钱更多或更少，请<link>更新今天的余额</link>，下面的一切都会随之更新。",
+        "toldUndated": "这里从 <b>{amount}</b> 开始计算，这是您告诉 Lex 的余额。如果今天银行里的钱更多或更少，请<link>更新今天的余额</link>，下面的一切都会随之更新。",
+        "read": "这里从 {day} 银行里的 {amount} 开始计算，{source}。",
+        "readUndated": "这里从银行里的 {amount} 开始计算，{source}。"
+      },
+      "fig": {
+        "startOn": "{day} 的银行余额，{source}",
+        "start": "银行余额，{source}",
+        "lowest": "最低点，{when, select, now {本周} other {{day} 那一周}}，销售放缓时",
+        "end": "到 {day} 的银行余额"
+      },
+      "range": "{low} 至 {high}",
+      "twelfth": "{item}（十二分之一）",
+      "bills": {
+        "on": "{day} 的账单，共 {total}：{items}",
+        "week": "本周账单，共 {total}：{items}"
+      },
+      "diff": {
+        "same": "与现在相同",
+        "less": "比现在少 {amount}",
+        "lessRange": "比现在少 {low} 至 {high}",
+        "more": "比现在多 {amount}",
+        "moreRange": "比现在多 {low} 至 {high}",
+        "mixed": "介于比现在少 {less} 和多 {more} 之间"
+      },
+      "short": {
+        "never": "任何一周都不短缺。",
+        "when": "{when, select, now {本周} other {从 {day} 那一周起}}短缺；销售放缓时最低为 {lowest}。"
+      },
+      "weeks": {
+        "in": "流入",
+        "out": "流出",
+        "left": "周末余额",
+        "thisWeek": "本周"
+      },
+      "mark": {
+        "overdrawn": "透支",
+        "under": "低于 {amount}"
+      },
+      "chart": {
+        "title": "未来 {weeks, plural, other {# 周}}",
+        "short": "短缺",
+        "good": "销售良好时 {amount}",
+        "slow": "销售放缓时 {amount}",
+        "line": "希望保留的 {amount}",
+        "zero": "{amount}，账户为空",
+        "under": "低于您希望保留的金额",
+        "overdrawn": "透支",
+        "meta": "每周末的余额",
+        "noteSpan": "放缓指销售与最近几周相当、回款按较慢的时间；良好指销售与去年同期相当。",
+        "note": "放缓指您销售数据的低端，回款按较慢的时间；良好指高端。",
+        "slowCol": "销售放缓时（{currency}）",
+        "goodCol": "销售良好时（{currency}）"
+      },
+      "whatif": {
+        "title": "试一个假设",
+        "meta": "每个只改变一件事，并重新计算同样的几周。",
+        "change": "修改这些",
+        "missing": "缺少一个数字",
+        "how": "它们的假设",
+        "by": "到 {day} 您将有 <b>{amount}</b>",
+        "result": "{diff}。{short}"
+      },
+      "built": {
+        "title": "依据是什么",
+        "line": "{label}：{value}，{source}",
+        "history": "您的销售记录：{from} 至 {to}。",
+        "assumed": "Lex 的假设"
+      }
+    }
   },
   "competitors": {
     "meta": {
@@ -7654,7 +7743,7 @@
         "title": "调价（{change}）",
         "titleMissing": "调价",
         "effect": "{name} 调价 {change}",
-        "change": "从本周起，每周利润 {low} 至 {high}，来自假设定价。",
+        "change": "从本周起，每周利润 {low} 至 {high}，取决于买家对新价格的反应。",
         "assumption": "从本周起生效，客户的反应按假设定价给出的区间（{source}）。",
         "whyCurrency": "假设定价以 {pricing} 计，而您的现金以 {cash} 计；我不做换算。",
         "whyNothing": "假设定价需要您的一项产品或服务有价格、交付成本和每月销量。",

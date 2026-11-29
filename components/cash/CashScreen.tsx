@@ -21,6 +21,17 @@
 // works" (decluttered 2026-11-09 on the owner's instruction): reachable on
 // every visit, read out on none (rule 25).
 //
+// Said plainly (2026-11-29, the canvas design the owner approved): the two
+// ends of the range read "if sales are slow" and "if sales are good"; the
+// title says the week runs short and the line under it says why, from the
+// week's own bills and the starting balance; that balance and its age are
+// said out loud, with a link to update it; three quiet figures replace the
+// tiles; the chart labels its own lines; a week is marked "Overdrawn" or
+// "Under €9,600" as it is; each what-if is one result ("By 27 Feb you'd
+// have …", "… less than now"); and the sources and assumptions are one fold,
+// "What this is built on". The planning note stands at the foot in every
+// state. Every figure is the forecast's own; nothing is worked out anew.
+//
 // L-3b: the screen's fixed words are the "cash" catalogue; figures and
 // dates in the reader's locale, in the business's currency. L-4b: what the
 // forecast says from data (its headline, sources, reasons, scenarios,
@@ -47,25 +58,29 @@ import {
   weekHolidayLine,
 } from "../signals/holiday-words";
 import { CashChart } from "../charts/CashChart";
-import { basisName } from "../report/basis";
+import { shortDate } from "../../lib/charts/model";
+import { wholeMoney } from "../../lib/cash/model";
 import { num } from "../sheet/num";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
-import { WhySheet } from "../sheet/WhySheet";
-import type { WhyContent } from "../sheet/WhySheet";
 import { Sheet } from "../ui/Sheet";
 import { Skeleton } from "../ui/Skeleton";
 import type { CashWords, SentenceWords } from "./cash-view";
 import {
+  billsLine,
   cashChartModel,
-  cashTiles,
+  diffWords,
   forecastDay,
-  headLede,
-  headTitle,
   percentText,
-  scenarioColumns,
+  plainFigures,
+  plainLede,
+  plainRange,
+  plainTitle,
+  shortWords,
   sourcesLine,
+  startIsTold,
+  weekMark,
   weekOptions,
   weekRows,
 } from "./cash-view";
@@ -76,6 +91,11 @@ const FIRST_WEEKS = 3;
 /** The screen's words and the reader's locale. */
 function useCashWords(): CashWords {
   return useTr("cash");
+}
+
+/** The plain words (2026-11-29): "cash.plain". */
+function usePlain(): CashWords {
+  return useTr("cash.plain");
 }
 
 /** The sentences' words (L-4b): "cashWords", the basis names, and the locale. */
@@ -90,33 +110,37 @@ function Frame({
   lede,
   notes,
   forecast,
+  built = false,
   children,
 }: {
   title: ReactNode;
-  /** One line under the title: the figures the title left out. */
+  /** One line under the title: why, in the forecast's own figures. */
   lede?: ReactNode;
-  /** Under the line: a "Why?" fold, a link. */
+  /** Under the line: the starting balance, the figures. */
   notes?: ReactNode;
   forecast: CashForecast | null;
+  /** The page shows its own "What this is built on", so the short sources line is not repeated. */
+  built?: boolean;
   children?: ReactNode;
 }) {
   const { tr } = useCashWords();
   const sentences = useSentenceWords();
   return (
     <main className="screen cf-screen">
-      <PageHead
-        kicker={tr("kicker")}
-        title={title}
-        aside={<span className="ph-pill">{tr("aside")}</span>}
-      >
+      <PageHead kicker={tr("kicker")} title={title}>
         {lede && <p className="ph-lede">{lede}</p>}
         {notes}
       </PageHead>
       {children}
-      <Fold summary={tr("how")} className="on-desk cf-how">
-        <p className="cf-note">{tr("planningNote")}</p>
-        <p className="cf-note">{forecast ? sourcesLine(forecast, sentences) : tr("sourcesNone")}</p>
-      </Fold>
+      {!built && (
+        <Fold summary={tr("how")} className="on-desk cf-how">
+          <p className="cf-note">
+            {forecast ? sourcesLine(forecast, sentences) : tr("sourcesNone")}
+          </p>
+        </Fold>
+      )}
+      {/* Rule 26: said on the page in every state, refusals included. */}
+      <p className="cf-plan">{tr("planningNote")}</p>
     </main>
   );
 }
@@ -175,11 +199,15 @@ function Refused({ f }: { f: Extract<CashForecast, { status: "refused" }> }) {
   );
 }
 
-/** Under the headline: why the week is tight, one press away; and how to set the line. */
-function HeadNotes({ view, f }: { view: CashView; f: CashReady }) {
-  const { tr } = useCashWords();
+/** Under the headline: where the forecast starts, and three quiet figures. */
+function HeadNotes({ f }: { f: CashReady }) {
   const rich = useTranslations("cash");
-  const t = view.tight;
+  const pr = useTranslations("cash.plain");
+  const plain = usePlain();
+  const { tr, locale } = plain;
+  const amount = wholeMoney(f.start.amount_minor, f.currency, locale);
+  const day = f.start.on ? shortDate(f.start.on, locale) : "";
+  const b = (c: ReactNode) => <b>{c}</b>;
   return (
     <>
       {f.line.kind === "zero" && (
@@ -189,84 +217,40 @@ function HeadNotes({ view, f }: { view: CashView; f: CashReady }) {
           })}
         </p>
       )}
-      <Fold label={t ? "why" : "how"} className="on-desk">
-        {t && (
-          <ul className="cf-list cf-reasons">
-            {t.reasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        )}
-        <p>{f.line.kind === "buffer" ? tr("warning.metaBuffer") : tr("warning.metaZero")}</p>
-        <p>{tr("warning.reading")}</p>
-      </Fold>
+      <p className="cf-start">
+        {startIsTold(f)
+          ? pr.rich(f.start.on ? "start.told" : "start.toldUndated", {
+              amount,
+              day,
+              b,
+              link: (c) => <Link href="/intake?ask=5.3e">{c}</Link>,
+            })
+          : tr(f.start.on ? "start.read" : "start.readUndated", {
+              amount,
+              day,
+              source: f.start.source,
+            })}
+      </p>
+      <dl className="cf-figs">
+        {plainFigures(f, plain).map((x) => (
+          <div key={x.key} className={x.negative ? "neg" : undefined}>
+            <dt>{x.label}</dt>
+            <dd>{x.value}</dd>
+          </div>
+        ))}
+      </dl>
     </>
-  );
-}
-
-/** Three figures over the chart. Cash today opens where it came from. */
-function Tiles({ f, onWhy }: { f: CashReady; onWhy: (c: WhyContent) => void }) {
-  const words = useCashWords();
-  const { tr, locale } = words;
-  const home = useTr("home").tr;
-  const chart = useTr("charts.cash").tr;
-  const { sheet } = useSentenceWords();
-  const tiles = cashTiles(f, words);
-  return (
-    <div className="cf-tiles">
-      <button
-        type="button"
-        className="cf-tile cf-tile-btn"
-        onClick={() =>
-          onWhy({
-            title: home("readings.cash"),
-            value: tiles.today.value,
-            rows: [
-              { label: home("why.basis"), value: basisName(tiles.today.basis, sheet) },
-              { label: home("why.from"), value: tiles.today.source },
-              ...(tiles.today.on ? [{ label: home("why.when"), value: tiles.today.on }] : []),
-            ],
-          })
-        }
-      >
-        <span className="cf-tile-top">
-          <span className="cf-tile-lab">{home("readings.cash")}</span>
-          <span className="cf-tile-more">{home("why.open")}</span>
-        </span>
-        <span className="cf-tile-val">{tiles.today.value}</span>
-        <span className="cf-tile-note cap1">
-          {tiles.today.on ? `${tiles.today.source} · ${tiles.today.on}` : tiles.today.source}
-        </span>
-      </button>
-      <div className="cf-tile">
-        <span className="cf-tile-top">
-          <span className="cf-tile-lab">{home("readings.lowest")}</span>
-          <span className={`flag ${tiles.lowest.under ? "drift" : "ok"}`}>
-            {tiles.lowest.under ? home("flag.tight") : home("flag.clear")}
-          </span>
-        </span>
-        <span className="cf-tile-val">{tiles.lowest.value}</span>
-        <span className="cf-tile-note">{tiles.lowest.week}</span>
-      </div>
-      <div className="cf-tile">
-        <span className="cf-tile-top">
-          <span className="cf-tile-lab">
-            {tr("scenarios.after", { weeks: num(CASH.horizon_weeks, 0, locale) })}
-          </span>
-        </span>
-        <span className="cf-tile-val">{tiles.end.value}</span>
-        <span className="cf-tile-note cap1">{chart("band")}</span>
-      </div>
-    </div>
   );
 }
 
 function Weeks({ f, outside }: { f: CashReady; outside: OutsideView | null }) {
   const words = useCashWords();
-  const home = useTr("home").tr;
   const signals = useTr("signals");
   const { tr } = words;
+  const plain = usePlain();
+  const p = plain.tr;
   const rows = weekRows(f, words);
+  const lineWords = wholeMoney(f.line.amount_minor, f.currency, plain.locale);
   const [all, setAll] = useState(false);
   const shown = all ? rows : rows.slice(0, FIRST_WEEKS);
   // Outside signals: the public holidays of these weeks, said under the table with the
@@ -320,42 +304,55 @@ function Weeks({ f, outside }: { f: CashReady; outside: OutsideView | null }) {
             <tr>
               <th scope="col">{tr("weeks.week")}</th>
               <th scope="col" className="num">
-                {tr("weeks.moneyIn")}
+                {p("weeks.in")}
               </th>
               <th scope="col" className="num">
-                {tr("weeks.goingOut")}
+                {p("weeks.out")}
               </th>
               <th scope="col" className="num">
-                {tr("weeks.balanceEnd")}
+                {p("weeks.left")}
               </th>
             </tr>
           </thead>
           <tbody>
-            {shown.map((r) => (
-              <tr key={r.key}>
-                <th scope="row">
-                  <span className="cf-week">{r.week}</span>
-                  {r.under && <span className="flag drift">{home("flag.tight")}</span>}
-                  {r.due !== "-" && (
-                    <span className="cf-due">
-                      {tr("weeks.due")}: {r.due}
-                    </span>
-                  )}
-                  {holidayOf(r.key) !== null && (
-                    <span className="cf-due cf-holiday">{holidayOf(r.key)}</span>
-                  )}
-                </th>
-                <td className="num" data-label={tr("weeks.moneyIn")}>
-                  {r.money_in}
-                </td>
-                <td className="num" data-label={tr("weeks.goingOut")}>
-                  {r.going_out}
-                </td>
-                <td className="num" data-label={tr("weeks.balance")}>
-                  {r.balance}
-                </td>
-              </tr>
-            ))}
+            {shown.map((r, i) => {
+              const week = f.weeks[i]!;
+              const mark = weekMark(week.balance, {
+                amount_minor: f.line.amount_minor,
+                kind: f.line.kind,
+              });
+              const bills = billsLine(week, f.currency, plain);
+              return (
+                <tr key={r.key}>
+                  <th scope="row">
+                    <span className="cf-week">{i === 0 ? p("weeks.thisWeek") : r.week}</span>
+                    {mark !== null && (
+                      <span className={`cf-mark ${mark}`}>
+                        {mark === "overdrawn"
+                          ? p("mark.overdrawn")
+                          : p("mark.under", { amount: lineWords })}
+                      </span>
+                    )}
+                    {bills !== null && <span className="cf-due">{bills}</span>}
+                    {holidayOf(r.key) !== null && (
+                      <span className="cf-due cf-holiday">{holidayOf(r.key)}</span>
+                    )}
+                  </th>
+                  <td className="num" data-label={p("weeks.in")}>
+                    {r.money_in}
+                  </td>
+                  <td className="num" data-label={p("weeks.out")}>
+                    {r.going_out}
+                  </td>
+                  <td
+                    className={`num${week.balance.low < 0 ? " cf-neg" : ""}`}
+                    data-label={p("weeks.left")}
+                  >
+                    {r.balance}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -378,14 +375,15 @@ function WhatIf({
   const choice = view.choice!;
   const words = useCashWords();
   const { tr, locale } = words;
+  const plain = usePlain();
+  const p = plain.tr;
+  const pr = useTranslations("cash.plain");
   const [sizing, setSizing] = useState(false);
-  const cols = scenarioColumns(f, view.tight?.index ?? null, view.scenarios ?? [], words).filter(
-    (c) => c.key !== "plain",
-  );
+  const cells = view.scenarios ?? [];
   const exp = minorUnitExponent(f.currency);
   const major = (minor: number | null) => (minor === null ? "" : String(minor / 10 ** exp));
   const weeks = weekOptions(f, words);
-  const after = tr("scenarios.after", { weeks: num(CASH.horizon_weeks, 0, locale) });
+  const lastDay = shortDate(f.weeks[f.weeks.length - 1]!.end, locale);
   const submit = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const q = new URLSearchParams();
@@ -405,26 +403,26 @@ function WhatIf({
       <header className="cf-sec-head">
         <div>
           <h2 className="cf-sec-title" id="cf-what-title">
-            {tr("scenarios.title")}
+            {p("whatif.title")}
           </h2>
-          <p className="cf-sec-note">{tr("scenarios.meta")}</p>
+          <p className="cf-sec-note">{p("whatif.meta")}</p>
         </div>
         <button type="button" className="cf-btn on-desk" onClick={() => setSizing(true)}>
           <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden="true" />
-          {tr("scenarios.form")}
+          {p("whatif.change")}
         </button>
       </header>
       <div className={busy ? "cf-cards is-busy" : "cf-cards"} aria-busy={busy}>
-        {cols.map((c) =>
+        {cells.map((c) =>
           c.status === "missing" ? (
-            <article key={c.key} className="cf-card cf-card-missing">
+            <article key={c.kind} className="cf-card cf-card-missing">
               <h3 className="cf-card-title">{c.title}</h3>
               <p className="cf-card-change">
-                <span className="flag drift">{tr("scenarios.missing")}</span> {c.why}
+                <span className="cf-mark under">{p("whatif.missing")}</span> {c.why}
               </p>
               <p className="cf-card-links">
                 <button type="button" className="cf-linkbtn" onClick={() => setSizing(true)}>
-                  {tr("scenarios.form")}
+                  {p("whatif.change")}
                 </button>
                 {c.needs.map((n) => (
                   <Link key={n.href} href={n.href}>
@@ -434,37 +432,31 @@ function WhatIf({
               </p>
             </article>
           ) : (
-            <article key={c.key} className="cf-card">
-              <h3 className="cf-card-title">{c.title}</h3>
-              <p className="cf-card-change">{c.change}</p>
-              <p className="cf-card-lab">{tr("scenarios.lowest")}</p>
-              <p className="cf-card-fig">
-                <span className="fig">{c.lowest}</span>
-                {c.lowest_week && <span className="cf-card-week cap1">{c.lowest_week}</span>}
+            <article key={c.result.kind} className="cf-card">
+              <h3 className="cf-card-title">{c.result.title}</h3>
+              <p className="cf-card-change">{c.result.change}</p>
+              <p className="cf-card-end">
+                {pr.rich("whatif.by", {
+                  day: lastDay,
+                  amount: plainRange(c.result.end, f.currency, plain),
+                  b: (x) => <b>{x}</b>,
+                })}
               </p>
-              <dl className="cf-card-rows">
-                <div>
-                  <dt>{after}</dt>
-                  <dd className="fig">{c.end}</dd>
-                </div>
-                <div>
-                  <dt>{tr("scenarios.against")}</dt>
-                  <dd className="fig">{c.vs_plain}</dd>
-                </div>
-                <div>
-                  <dt>{tr("scenarios.firstTight")}</dt>
-                  <dd className="cap1">{c.tight}</dd>
-                </div>
-              </dl>
+              <p className="cf-card-diff">
+                {p("whatif.result", {
+                  diff: diffWords(c.result.vs_plain, f.currency, plain),
+                  short: shortWords(c.result, f.currency, plain),
+                })}
+              </p>
             </article>
           ),
         )}
       </div>
       {assumptions.length > 0 && (
-        <Fold summary={tr("how")} className="on-desk">
+        <Fold summary={p("whatif.how")} className="on-desk">
           <ul className="cf-list">
             {assumptions.map((a) => (
-              <li key={a.key}>{tr("scenarios.assumed", { text: a.text })}</li>
+              <li key={a.key}>{a.text}</li>
             ))}
           </ul>
         </Fold>
@@ -472,8 +464,8 @@ function WhatIf({
       <Sheet
         open={sizing}
         onClose={() => setSizing(false)}
-        title={tr("scenarios.form")}
-        kicker={tr("scenarios.title")}
+        title={p("whatif.change")}
+        kicker={p("whatif.title")}
         width={460}
         foot={
           <button type="submit" form="cf-sizes" className="act cf-run" disabled={busy}>
@@ -481,7 +473,7 @@ function WhatIf({
           </button>
         }
       >
-        <form id="cf-sizes" className="cf-form" onSubmit={submit} aria-label={tr("scenarios.form")}>
+        <form id="cf-sizes" className="cf-form" onSubmit={submit} aria-label={p("whatif.change")}>
           <div className="cf-pair">
             <label>
               <span>{tr("scenarios.slow")}</span>
@@ -566,74 +558,56 @@ function WhatIf({
   );
 }
 
-function Sources({ f }: { f: CashReady }) {
+/** What the forecast rests on, one line a source, with what it assumes, in one fold. */
+function BuiltOn({ f }: { f: CashReady }) {
   const { tr, locale } = useCashWords();
-  const { sheet } = useSentenceWords();
+  const p = usePlain().tr;
   return (
-    <SheetCard
-      className="cf-sources-card"
-      title={tr("sources.title")}
-      meta={tr("sources.meta", {
-        from: forecastDay(f.pattern.from, locale),
-        to: forecastDay(f.pattern.to, locale),
-      })}
-    >
-      <Fold summary={tr("details")}>
-        <div className="cf-wrap">
-          <table className="rt rt-stack cf-sources">
-            <thead>
-              <tr>
-                <th scope="col">{tr("sources.input")}</th>
-                <th scope="col">{tr("sources.value")}</th>
-                <th scope="col">{tr("sources.basis")}</th>
-                <th scope="col">{tr("sources.cameFrom")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {f.sources.map((s) => (
-                <tr key={s.key}>
-                  <th scope="row">{s.label}</th>
-                  <td data-label={tr("sources.value")}>{s.value}</td>
-                  <td data-label={tr("sources.basis")}>
-                    {s.basis ? <span className="flag">{basisName(s.basis, sheet)}</span> : "-"}
-                  </td>
-                  <td data-label={tr("sources.from")}>{s.source}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="cf-sub">{tr("sources.assumedByName")}</p>
-        <ul className="cf-list">
-          {f.assumptions.map((a) => (
-            <li key={a}>{tr("scenarios.assumed", { text: a })}</li>
-          ))}
-        </ul>
-        {f.left_out.length > 0 && (
-          <>
-            <p className="cf-sub">{tr("sources.leftOut")}</p>
-            <ul className="cf-list">
-              {f.left_out.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          </>
-        )}
-        {f.needs.length > 0 && (
-          <>
-            <p className="cf-sub">{tr("sources.sharpen")}</p>
-            <ul className="cf-list">
-              {f.needs.map((n) => (
-                <li key={n.href + n.what}>
-                  <Link href={n.href}>{n.what}</Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <p className="cf-copy cf-quiet">{tr("sources.yours")}</p>
-      </Fold>
-    </SheetCard>
+    <Fold summary={p("built.title")} className="on-desk cf-built">
+      <ul className="cf-list">
+        {f.sources.map((s) => (
+          <li key={s.key}>
+            {p("built.line", { label: s.label, value: s.value, source: s.source })}
+          </li>
+        ))}
+      </ul>
+      <p className="cf-sub">
+        {p("built.history", {
+          from: forecastDay(f.pattern.from, locale),
+          to: forecastDay(f.pattern.to, locale),
+        })}
+      </p>
+      <p className="cf-sub">{p("built.assumed")}</p>
+      <ul className="cf-list">
+        {f.assumptions.map((a) => (
+          <li key={a}>{a}</li>
+        ))}
+      </ul>
+      {f.left_out.length > 0 && (
+        <>
+          <p className="cf-sub">{tr("sources.leftOut")}</p>
+          <ul className="cf-list">
+            {f.left_out.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {f.needs.length > 0 && (
+        <>
+          <p className="cf-sub">{tr("sources.sharpen")}</p>
+          <ul className="cf-list">
+            {f.needs.map((n) => (
+              <li key={n.href + n.what}>
+                <Link href={n.href}>{n.what}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="cf-copy cf-quiet">{tr("sources.yours")}</p>
+      <p className="cf-copy cf-quiet">{tr("warning.reading")}</p>
+    </Fold>
   );
 }
 
@@ -641,10 +615,10 @@ function Sources({ f }: { f: CashReady }) {
 function Reading() {
   return (
     <div aria-busy="true">
-      <div className="cf-tiles">
+      <div className="cf-figs">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="cf-tile">
-            <Skeleton lines={3} />
+          <div key={i}>
+            <Skeleton lines={2} />
           </div>
         ))}
       </div>
@@ -664,8 +638,8 @@ export function CashScreen() {
   const [view, setView] = useState<CashView | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [busy, setBusy] = useState(false);
-  const [why, setWhy] = useState<WhyContent | null>(null);
-  const shut = useCallback(() => setWhy(null), []);
+  const plain = usePlain();
+  const cp = plain.tr;
   const load = useCallback(async (q?: URLSearchParams) => {
     setBusy(true);
     try {
@@ -717,32 +691,47 @@ export function CashScreen() {
   const f = view.forecast;
   if (f.status !== "ready") {
     return (
-      <Frame title={headTitle(view, sentences)} forecast={f}>
+      <Frame title={plainTitle(view, plain)} forecast={f}>
         <Refused f={f} />
       </Frame>
     );
   }
+  const model = cashChartModel(f, view.tight?.index ?? null, words, sentences);
   return (
     <Frame
-      title={headTitle(view, sentences)}
-      lede={headLede(view, sentences, words)}
-      notes={<HeadNotes view={view} f={f} />}
+      title={plainTitle(view, plain)}
+      lede={plainLede(view, plain)}
+      notes={<HeadNotes f={f} />}
       forecast={f}
+      built
     >
       {failed === "error" && (
         <p className="cf-fail" role="alert">
           {tr("failedTitle")} {tr("failedBody")}
         </p>
       )}
-      <Tiles f={f} onWhy={setWhy} />
       <CashChart
-        model={cashChartModel(f, view.tight?.index ?? null, words, sentences)}
-        tightWord={home("flag.tight")}
+        model={{ ...model, label: cp("chart.title", { weeks: CASH.horizon_weeks }) }}
+        tightWord={cp("chart.short")}
+        plain={{
+          good: (a) => cp("chart.good", { amount: a }),
+          slow: (a) => cp("chart.slow", { amount: a }),
+          line: (a) =>
+            f.line.kind === "buffer"
+              ? cp("chart.line", { amount: a })
+              : cp("chart.zero", { amount: a }),
+          under: f.line.kind === "buffer" ? cp("chart.under") : cp("chart.overdrawn"),
+          meta: cp("chart.meta"),
+          note: cp(
+            f.pattern.kind === "season" && !f.pattern.growth ? "chart.noteSpan" : "chart.note",
+          ),
+          slowCol: cp("chart.slowCol", { currency: f.currency }),
+          goodCol: cp("chart.goodCol", { currency: f.currency }),
+        }}
       />
-      <WhatIf view={view} f={f} onRun={(q) => void load(q)} busy={busy} />
       <Weeks f={f} outside={view.outside ?? null} />
-      <Sources f={f} />
-      <WhySheet content={why} onClose={shut} />
+      <WhatIf view={view} f={f} onRun={(q) => void load(q)} busy={busy} />
+      <BuiltOn f={f} />
     </Frame>
   );
 }
