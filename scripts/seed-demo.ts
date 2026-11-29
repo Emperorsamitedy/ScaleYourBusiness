@@ -410,7 +410,7 @@ async function seed(): Promise<void> {
   const { decideMode } = await import("../lib/mode/decide");
   const { overrideWatch } = await import("../lib/mode/service");
   const { hashTakeoverPayload, careState } = await import("../lib/care/day-zero");
-  const { setGoalMeasure } = await import("../lib/care/goal-measure");
+  const { measureBaseline, setGoalMeasure } = await import("../lib/care/goal-measure");
   const { checkGoal } = await import("../lib/care/progress");
   const { updateGoal } = await import("../lib/content/goals");
   const { logHoursFindings, logCashWarning } = await import("../lib/watch/job");
@@ -1563,10 +1563,23 @@ async function seed(): Promise<void> {
       { metric: "sessions", target_per_30d: 50_000, currency: null },
     ];
     for (const [i, m] of measures.entries()) {
+      // The generated history moves with the seed date, so a fixed target can
+      // already be met; keep each goal 20% above what the seed measures.
+      const measured = await measureBaseline(ids.profile, {
+        ...(m as { metric: "revenue" | "orders" | "sessions"; currency: string | null }),
+        target_per_30d: m.target_per_30d,
+        direction: "increase",
+        deadline: "2099-12-31",
+        set_on: now.toISOString().slice(0, 10),
+      });
+      const target =
+        "reason" in measured
+          ? m.target_per_30d
+          : Math.max(m.target_per_30d, Math.ceil(measured.baseline.per_30d * 1.2));
       const result = await setGoalMeasure(
         ids.profile,
         goalIds[i] as string,
-        { ...m, direction: "increase" },
+        { ...m, target_per_30d: target, direction: "increase" },
         now,
       );
       log(
