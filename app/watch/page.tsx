@@ -11,6 +11,9 @@ import { WatchScreen } from "../../components/watch/WatchScreen";
 import { resolveAccess } from "../../lib/auth/access";
 import { logSafeError } from "../../lib/core/log-safe";
 import { latestDecision } from "../../lib/mode/service";
+import { loadOutside } from "../../lib/signals/outside";
+import type { OutsideView } from "../../lib/signals/view";
+import { daySpan } from "../../lib/signals/view";
 import type { WatchReading } from "../../lib/watch/signals";
 import { loadWatchReading } from "../../lib/watch/signals";
 import { watchDays } from "../../lib/watch/watch-view";
@@ -26,7 +29,31 @@ async function reading(): Promise<WatchReading | null> {
   if (!access) return null;
   const w = watchDays(await latestDecision(access.profile_id), new Date());
   if (!w) return null;
-  return loadWatchReading(access.profile_id, w.start);
+  const read = await loadWatchReading(access.profile_id, w.start);
+  return { ...read, outside: await holidaysShown(access.profile_id, read) };
+}
+
+/**
+ * S-6: the public holidays of the days the series show, so a quiet day can say
+ * it was one. Beside the series, never in them; a failure costs only the reason.
+ */
+async function holidaysShown(profileId: string, read: WatchReading): Promise<OutsideView | null> {
+  const dates = read.signals.flatMap((s) => (s.series ?? []).map((p) => p.date.slice(0, 10)));
+  if (dates.length === 0) return null;
+  const first = dates.reduce((a, b) => (b < a ? b : a));
+  const last = dates.reduce((a, b) => (b > a ? b : a));
+  try {
+    return await loadOutside(profileId, first, daySpan(first, last));
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "watch_holidays_failed",
+        profile_id: profileId,
+        ...logSafeError(error),
+      }),
+    );
+    return null;
+  }
 }
 
 export default async function WatchPage() {
