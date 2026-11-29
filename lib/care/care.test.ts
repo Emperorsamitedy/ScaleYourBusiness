@@ -204,7 +204,7 @@ describe("P3-40b — internal accounts stay out of customer evidence", () => {
     // Executed with no execution row: an honest "unmeasured", still counted.
     await db
       .update(proposals)
-      .set({ status: "executed" })
+      .set({ status: "executed", execution_result: { fixture: true } as never })
       .where(inArray(proposals.profile_id, [customer.profile_id, ours.profile_id]));
 
     const both = await crossCustomerOutcomes();

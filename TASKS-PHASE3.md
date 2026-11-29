@@ -640,6 +640,8 @@ Runs after Session E has real traffic through it. Not a formality; 35 dev-weeks 
 - [ ] **P3-38** Outcomes measured on approved actions against their scenario predictions, stated honestly — the scorecard's aggregate, not a new number.
 - [ ] **P3-39** Decide, on the record: high approval and measurable results → continue to Phase 4 planning. High approval and flat results → the software works and doesn't produce outcomes; that is a positioning problem and it gets solved before selling harder.
 
+**Status 2026-11-29:** both instruments are built; the boxes stay open until real customer traffic exists to read. P3-37's `crossCustomerApprovalRate()` was already served as `gate2` on `/api/ops`. P3-38 is now `crossCustomerOutcomes()` in `lib/trust/gate.ts`: each customer profile's own scorecard verdicts summed (helped, did nothing, backfired, too early, unmeasured), internal accounts left out, never a new number. `/api/ops` returns it as `gate2.outcomes`, and `/ops` gains a Gate 2 card with the rate, both arithmetic lines and the decision rule in words. Test in `lib/care/care.test.ts` (the sum, the internal account dropped, the profile's own scorecard untouched). P3-39 is the owner's decision, read off that card.
+
 ---
 
 ## Cost discipline, Phase 3 shape
