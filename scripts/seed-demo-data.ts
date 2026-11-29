@@ -266,6 +266,23 @@ function demandLevel(day: string, today: string, drift: number): number {
   return (season / (SEASON[9] ?? 1)) * growth * recent;
 }
 
+/**
+ * How far the season has lifted the shop over the two months before `today`,
+ * against the October level the story's goal targets were written for; never
+ * under 1. The goals' targets are scaled by it, so a demo seeded in the
+ * Christmas months still has goals ahead of what it measures.
+ */
+export function seasonLift(today: string): number {
+  let top = 1;
+  for (let back = 0; back <= 60; back += 1) {
+    const day = shiftDay(today, -back);
+    const month = Number(day.slice(5, 7)) - 1;
+    const season = month === 11 && Number(day.slice(8, 10)) > 22 ? 0.75 : (SEASON[month] ?? 1);
+    top = Math.max(top, season / (SEASON[9] ?? 1));
+  }
+  return top;
+}
+
 /** A local wall-clock time on `day` as a UTC ISO instant. */
 function localInstant(day: string, hour: number, minute: number): string {
   const at =
