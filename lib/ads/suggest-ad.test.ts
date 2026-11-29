@@ -161,7 +161,8 @@ async function business(roasValue: number) {
       action: { kind: "content_calendar", summary: "fixture", detail: {} },
       scenario: {},
       reversibility: { level: "easy" },
-      status: "executed",
+      // Only a parent for the items: its own state doesn't matter here.
+      status: "pending",
       expires_at: NOW.toISOString(),
     })
     .returning({ id: proposals.id });
