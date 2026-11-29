@@ -1881,7 +1881,12 @@
         "short": "Rövid leírás",
         "about": "Hosszabb leírás",
         "website": "Weboldal",
-        "username": "Felhasználónév-ötlet"
+        "username": "Felhasználónév-ötlet",
+        "displayName": "Megjelenített név",
+        "bio": "Bemutatkozás",
+        "businessName": "A vállalkozás neve",
+        "address": "Cím",
+        "hours": "Nyitvatartás"
       },
       "src": {
         "name": "A vállalkozás neve a ténylapjáról",
@@ -1891,7 +1896,12 @@
         "shortFirst": "Az első mondat abból, amit a vállalkozás tevékenységéről mondott",
         "shortCut": "Rövidítve abból, amit a vállalkozás tevékenységéről mondott. Ellenőrizze, hogy így is jól olvasható-e.",
         "website": "A weboldala a ténylapjáról",
-        "username": "A névből készült: kisbetűk, ékezetek nélkül, szóközök helyett pontok. Csak javaslat: lehet, hogy már foglalt."
+        "username": "A névből készült: kisbetűk, ékezetek nélkül, szóközök helyett pontok. Csak javaslat: lehet, hogy már foglalt.",
+        "nameCut": "A vállalkozás neve, rövidítve, hogy elférjen. Ellenőrizze, hogy így is jól olvasható-e.",
+        "address": "Az e-mailjeihez megadott postacím. Ellenőrizze, hogy oda jönnek-e az ügyfelek.",
+        "hours": "A nyitvatartása, ahogy a ténylapján megadta",
+        "usernameX": "A névből képezve: kisbetűk, ékezetek nélkül, szóközök helyett aláhúzás, legfeljebb {max} karakter. Csak javaslat: lehet, hogy már másé.",
+        "usernameTiktok": "A névből képezve: kisbetűk, ékezetek nélkül, szóközök helyett pont, legfeljebb {max} karakter. Csak javaslat: lehet, hogy már másé."
       },
       "copy": "Másolás",
       "copied": "Kimásolva",
@@ -1913,7 +1923,53 @@
         "instagramYes": "Instagram: csatlakoztatva"
       },
       "change": "Bármelyiket módosíthatja a ténylapján",
-      "foot": "A ScaleX soha nem kéri a Facebook- vagy Instagram-jelszavát. Ez az útmutató minden csomagban ingyenes."
+      "foot": "A ScaleX soha nem kéri a Facebook- vagy Instagram-jelszavát. Ez az útmutató minden csomagban ingyenes.",
+      "step4": {
+        "title": "Tervezze meg az első három bejegyzését",
+        "lede": "A ScaleX három bejegyzést tervez a jövő hétre az új oldalára: egyet, amely bemutatja a vállalkozást, egyet arról, amit árul, és egyet arról, hogyan találják meg. Ez egy javaslat: az Ön jóváhagyása nélkül semmi nem készül el és nem jelenik meg.",
+        "afterPage": "Amint az oldala össze van kapcsolva, a ScaleX megtervezheti hozzá az első három bejegyzését.",
+        "watching": "A ScaleX még ismerkedik a vállalkozással, ezért {date} előtt nem javasol semmit. Az első bejegyzései attól kezdve tervezhetők.",
+        "noChannel": "A ténylapján még nem szerepel csatornaként a Facebook vagy az Instagram. Adja hozzá, majd térjen vissza az első bejegyzései megtervezéséhez.",
+        "ask": "Az első három bejegyzésem megtervezése",
+        "asking": "Tervezés…",
+        "done": "Megterveztük. A javaslat a jóváhagyására vár.",
+        "waiting": "Már vár egy tartalomterv a jóváhagyására. Előbb azt hagyja jóvá vagy utasítsa el.",
+        "queue": "A javaslatok megnyitása",
+        "denied": "Az Ön szerepköre nem kérhet javaslatot. Kérje meg a vállalkozás tulajdonosát.",
+        "failed": "Ez nem sikerült. Próbálja újra egy kis idő múlva."
+      },
+      "more": {
+        "title": "Más helyek, ahol az ügyfelek keresik",
+        "lede": "Ugyanaz a szabály érvényes: minden fiókot Ön hoz létre a platform saját oldalán, a ScaleX pedig megadja, mit írjon be."
+      },
+      "google": {
+        "title": "A vállalkozás felvétele a Google-ba (Cégprofil)",
+        "lede": "A vállalkozása megjelenhet a Google Keresőben és a Térképen. Vegye fel a Google saját űrlapján; ez ingyenes.",
+        "serviceArea": "Azt mondta, hogy az ügyfelek nem jönnek a címére. A Google az ilyen vállalkozást arra kéri, hogy hagyja el a címét, és helyette adja meg, mely területeket szolgál ki.",
+        "phone": "A Google telefonszámot is kér. A ténylapján nincs ilyen, ezért írja be azt a számot, amelyen az ügyfelek hívják.",
+        "verify": "Ezután a Google ellenőrzi, hogy a vállalkozás az Öné: telefonon vagy SMS-ben, e-mailben, videóval vagy postán. Azt, hogy melyik mód érhető el, a Google választja ki, és ezt a lépést Ön végzi el. Akár öt munkanapig is tarthat.",
+        "open": "A Google űrlapjának megnyitása",
+        "guide": "A Google saját útmutatója",
+        "verifyGuide": "Hogyan ellenőriz a Google"
+      },
+      "x": {
+        "title": "Fiók létrehozása az X-en",
+        "lede": "Regisztráljon az X saját oldalán, majd a Profil szerkesztése alatt adja meg a nevet és a bemutatkozást.",
+        "open": "Az X útmutatójának megnyitása"
+      },
+      "tiktok": {
+        "title": "TikTok-fiók létrehozása",
+        "lede": "Regisztráljon a TikTok saját oldalán vagy alkalmazásában, majd a Profil szerkesztése alatt adja meg a nevet, a bemutatkozást és a felhasználónevet.",
+        "open": "A TikTok útmutatójának megnyitása"
+      },
+      "placeGap": {
+        "name": "A vállalkozás neve.",
+        "business_type": "Milyen típusú vállalkozás.",
+        "description": "Mivel foglalkozik a vállalkozás, néhány mondatban.",
+        "customers_visit": "Hogy az ügyfelek a címére jönnek-e.",
+        "opening_hours": "A nyitvatartása.",
+        "postal_address": "A vállalkozás címe."
+      }
     },
     "panel": {
       "label": "Kapcsolótábla",

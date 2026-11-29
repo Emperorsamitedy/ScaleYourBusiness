@@ -1881,7 +1881,12 @@
         "short": "Courte description",
         "about": "Description plus longue",
         "website": "Site web",
-        "username": "Idée de nom d’utilisateur"
+        "username": "Idée de nom d’utilisateur",
+        "displayName": "Nom affiché",
+        "bio": "Bio",
+        "businessName": "Nom de l’entreprise",
+        "address": "Adresse",
+        "hours": "Horaires d’ouverture"
       },
       "src": {
         "name": "Le nom de votre entreprise, d’après votre fiche des faits",
@@ -1891,7 +1896,12 @@
         "shortFirst": "La première phrase de ce que vous m’avez dit de l’activité de l’entreprise",
         "shortCut": "Raccourci à partir de ce que vous m’avez dit de l’activité de l’entreprise. Vérifiez que cela se lit encore bien.",
         "website": "Votre site web, d’après votre fiche des faits",
-        "username": "Formé à partir du nom : minuscules, sans accents, des points à la place des espaces. Une suggestion : il est peut-être déjà pris."
+        "username": "Formé à partir du nom : minuscules, sans accents, des points à la place des espaces. Une suggestion : il est peut-être déjà pris.",
+        "nameCut": "Le nom de votre entreprise, raccourci pour tenir. Vérifiez qu’il se lit toujours bien.",
+        "address": "L’adresse postale indiquée pour vos e-mails. Vérifiez que c’est là que viennent les clients.",
+        "hours": "Vos horaires d’ouverture, tels que vous les avez écrits sur votre fiche des faits",
+        "usernameX": "Tiré du nom : minuscules, sans accents, tirets bas à la place des espaces, {max} caractères au plus. Une suggestion : quelqu’un l’a peut-être déjà.",
+        "usernameTiktok": "Tiré du nom : minuscules, sans accents, points à la place des espaces, {max} caractères au plus. Une suggestion : quelqu’un l’a peut-être déjà."
       },
       "copy": "Copier",
       "copied": "Copié",
@@ -1913,7 +1923,53 @@
         "instagramYes": "Instagram : connecté"
       },
       "change": "Modifiez tout cela dans votre fiche des faits",
-      "foot": "ScaleX ne vous demande jamais votre mot de passe Facebook ou Instagram. Ce guide est gratuit dans toutes les formules."
+      "foot": "ScaleX ne vous demande jamais votre mot de passe Facebook ou Instagram. Ce guide est gratuit dans toutes les formules.",
+      "step4": {
+        "title": "Planifiez vos trois premières publications",
+        "lede": "ScaleX planifie trois publications pour la semaine prochaine sur votre nouvelle Page : une pour présenter l’entreprise, une sur ce que vous vendez, une pour dire comment vous trouver. C’est une proposition : rien n’est rédigé ni publié avant votre validation.",
+        "afterPage": "Une fois votre Page connectée, ScaleX pourra planifier vos trois premières publications.",
+        "watching": "ScaleX apprend encore à connaître l’entreprise et ne propose donc rien avant le {date}. Vos premières publications pourront être planifiées à partir de là.",
+        "noChannel": "Votre fiche des faits n’indique pas encore Facebook ou Instagram comme canal. Ajoutez-le, puis revenez planifier vos premières publications.",
+        "ask": "Planifier mes trois premières publications",
+        "asking": "Planification…",
+        "done": "C’est planifié. La proposition attend votre validation.",
+        "waiting": "Un plan de contenu attend déjà votre validation. Validez-le ou refusez-le d’abord.",
+        "queue": "Ouvrir les propositions",
+        "denied": "Votre rôle ne permet pas de demander des propositions. Demandez au propriétaire de l’entreprise.",
+        "failed": "Cela n’a pas marché. Réessayez dans un instant."
+      },
+      "more": {
+        "title": "Autres endroits où les clients vous cherchent",
+        "lede": "La même règle s’applique : vous créez chaque compte sur le site de la plateforme, et ScaleX vous donne quoi saisir."
+      },
+      "google": {
+        "title": "Ajouter l’entreprise sur Google (fiche d’établissement)",
+        "lede": "Votre entreprise peut apparaître dans la recherche Google et dans Maps. Ajoutez-la avec le formulaire de Google ; c’est gratuit.",
+        "serviceArea": "Vous avez dit que les clients ne viennent pas à votre adresse. Google demande à une telle entreprise de ne pas afficher son adresse et d’indiquer plutôt les zones qu’elle dessert.",
+        "phone": "Google demande aussi un numéro de téléphone. Votre fiche des faits n’en contient pas : saisissez le numéro que les clients appellent.",
+        "verify": "Google vérifie ensuite que l’entreprise est bien la vôtre : par téléphone ou SMS, e-mail, vidéo ou courrier. Google choisit les moyens qui vous sont ouverts, et cette étape, vous la faites vous-même. Elle peut prendre jusqu’à cinq jours ouvrés.",
+        "open": "Ouvrir le formulaire de Google",
+        "guide": "Le guide de Google",
+        "verifyGuide": "Comment Google vérifie"
+      },
+      "x": {
+        "title": "Créer un compte sur X",
+        "lede": "Inscrivez-vous sur le site de X, puis ajoutez le nom et la bio dans « Éditer le profil ».",
+        "open": "Ouvrir le guide de X"
+      },
+      "tiktok": {
+        "title": "Créer un compte TikTok",
+        "lede": "Inscrivez-vous sur le site ou dans l’application TikTok, puis ajoutez le nom, la bio et le nom d’utilisateur dans « Modifier le profil ».",
+        "open": "Ouvrir le guide de TikTok"
+      },
+      "placeGap": {
+        "name": "Le nom de l’entreprise.",
+        "business_type": "Le type d’entreprise.",
+        "description": "Ce que fait l’entreprise, en quelques phrases.",
+        "customers_visit": "Si les clients viennent à votre adresse.",
+        "opening_hours": "Vos horaires d’ouverture.",
+        "postal_address": "L’adresse de l’entreprise."
+      }
     },
     "panel": {
       "label": "Panneau de brassage",

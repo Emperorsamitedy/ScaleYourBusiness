@@ -11,16 +11,59 @@
 // here creates or claims a Page. No platform password: there is no field for
 // one, and the owner signs in on the platform's own site. And it is free on
 // every plan: nothing here asks what the owner pays.
+//
+// G-5 adds a fourth step, the first three posts: the one request here that
+// changes anything, and what it makes is a proposal waiting for the owner's
+// yes (rule 12). And the other places customers look (a Google Business
+// Profile, X, TikTok), each made by the owner on the platform's own site.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DerivedPiece, KitFactKey, PageKit } from "../../lib/pages/kit";
+import type { GoogleKit, PlaceFactKey, SocialKit } from "../../lib/pages/places";
+import { TIKTOK_LIMITS, X_LIMITS } from "../../lib/pages/places";
 import { useCn } from "./useCn";
 
 interface View {
   kit: PageKit;
+  google: GoogleKit;
+  x: SocialKit;
+  tiktok: SocialKit;
   connected: { page: boolean; instagram: boolean };
-  links: { facebook_guide: string; instagram_guide: string };
+  first_posts: { channels: number; watching_until: string | null };
+  links: {
+    facebook_guide: string;
+    instagram_guide: string;
+    google_add: string;
+    google_guide: string;
+    google_verify: string;
+    x_guide: string;
+    tiktok_guide: string;
+  };
+}
+
+type FirstPostsState = "idle" | "asking" | "done" | "waiting" | "denied" | "no_channel" | "failed";
+
+/**
+ * G-5: ask for the first three posts. This is the guide's one request that
+ * changes anything, and what it makes is a proposal in the owner's queue
+ * (rule 12): nothing is drafted or published until the owner approves it.
+ */
+async function askForFirstPosts(): Promise<FirstPostsState> {
+  try {
+    const res = await fetch("/api/content", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "first_posts" }),
+    });
+    if (res.ok) return "done";
+    if (res.status === 409) return "waiting";
+    if (res.status === 403) return "denied";
+    if (res.status === 422) return "no_channel";
+    return "failed";
+  } catch {
+    return "failed";
+  }
 }
 
 /** Which sentence says how a short line was made. */
@@ -47,6 +90,7 @@ export function PageSetupSection() {
   const [failed, setFailed] = useState(false);
   /** The row last copied, and whether it worked: said beside its button and to a screen reader. */
   const [copied, setCopied] = useState<{ row: string; ok: boolean } | null>(null);
+  const [firstPosts, setFirstPosts] = useState<FirstPostsState>("idle");
   /**
    * The guide is folded until asked for: most owners already have a Page, and
    * three steps of text are a lot to meet unasked. An address that names it
@@ -96,7 +140,7 @@ export function PageSetupSection() {
     );
   }
 
-  const { kit, connected, links } = view;
+  const { kit, google, x, tiktok, connected, first_posts, links } = view;
   const title = !connected.page
     ? t("title.todo")
     : connected.instagram
@@ -121,6 +165,153 @@ export function PageSetupSection() {
           {copied?.row === key && copied.ok ? t("copied") : t("copy")}
         </button>
       </dd>
+    </div>
+  );
+
+  /** A link out to a platform's own page, in a new tab. */
+  const out = (href: string, label: string) => (
+    <a className="ghost" href={href} target="_blank" rel="noopener noreferrer">
+      {label}
+      <span className="sr-only"> {t("newTab")}</span>
+    </a>
+  );
+
+  /** An X or TikTok kit: a display name, a bio and an @name idea. */
+  const social = (id: "x" | "tiktok", s: SocialKit) => (
+    <dl className="cn-kit">
+      {s.name &&
+        row(
+          `${id}-name`,
+          t("row.displayName"),
+          s.name.value,
+          s.name.formula === "as_given" ? t("src.name") : t("src.nameCut"),
+        )}
+      {s.bio && row(`${id}-bio`, t("row.bio"), s.bio.value, t(SHORT_SOURCE[s.bio.formula]))}
+      {s.username &&
+        row(
+          `${id}-username`,
+          t("row.username"),
+          s.username.value,
+          id === "x"
+            ? t("src.usernameX", { max: X_LIMITS.username })
+            : t("src.usernameTiktok", { max: TIKTOK_LIMITS.username }),
+        )}
+    </dl>
+  );
+
+  const placeGaps = [...google.gaps, ...x.gaps, ...tiktok.gaps].filter(
+    (g, i, all) => all.findIndex((o) => o.key === g.key) === i,
+  );
+  const watchingUntil =
+    first_posts.watching_until === null
+      ? null
+      : new Date(first_posts.watching_until).toLocaleDateString();
+
+  const firstPostsStep = (
+    <li>
+      <h3 className="cn-setup-step">{t("step4.title")}</h3>
+      {!connected.page ? (
+        <p className="cn-note">{t("step4.afterPage")}</p>
+      ) : watchingUntil !== null ? (
+        <p className="cn-note">{t("step4.watching", { date: watchingUntil })}</p>
+      ) : first_posts.channels === 0 || firstPosts === "no_channel" ? (
+        <p className="cn-note">
+          {t("step4.noChannel")} <Link href="/intake?ask=7.1">{t("gaps.answer")}</Link>
+        </p>
+      ) : firstPosts === "done" ? (
+        <p className="cn-note">
+          {t("step4.done")} <Link href="/proposals">{t("step4.queue")}</Link>
+        </p>
+      ) : (
+        <>
+          <p className="cn-note">{t("step4.lede")}</p>
+          <p className="cn-setup-go">
+            <button
+              type="button"
+              disabled={firstPosts === "asking"}
+              onClick={() => {
+                setFirstPosts("asking");
+                void askForFirstPosts().then(setFirstPosts);
+              }}
+            >
+              {firstPosts === "asking" ? t("step4.asking") : t("step4.ask")}
+            </button>
+          </p>
+          {firstPosts === "waiting" && (
+            <p className="cn-note">
+              {t("step4.waiting")} <Link href="/proposals">{t("step4.queue")}</Link>
+            </p>
+          )}
+          {firstPosts === "denied" && <p className="cn-error">{t("step4.denied")}</p>}
+          {firstPosts === "failed" && <p className="cn-error">{t("step4.failed")}</p>}
+        </>
+      )}
+    </li>
+  );
+
+  const places = (
+    <div className="cn-setup-more">
+      <h3 className="cn-sub">{t("more.title")}</h3>
+      <p className="cn-note">{t("more.lede")}</p>
+      <ol className="cn-setup-steps">
+        <li>
+          <h3 className="cn-setup-step">{t("google.title")}</h3>
+          <p className="cn-note">{t("google.lede")}</p>
+          <dl className="cn-kit">
+            {google.name && row("g-name", t("row.businessName"), google.name.value, t("src.name"))}
+            {google.category_hint && (
+              <div className="cn-kit-row">
+                <dt>{t("row.category")}</dt>
+                <dd>
+                  <span className="cn-kit-value">
+                    {t("row.categoryHint", { type: google.category_hint.value })}
+                  </span>
+                  <span className="cn-kit-src">{t("src.type")}</span>
+                </dd>
+              </div>
+            )}
+            {google.address &&
+              row("g-address", t("row.address"), google.address.value, t("src.address"))}
+            {google.hours && row("g-hours", t("row.hours"), google.hours.value, t("src.hours"))}
+            {google.website &&
+              row("g-website", t("row.website"), google.website.value, t("src.website"))}
+          </dl>
+          {google.service_area && <p className="cn-note">{t("google.serviceArea")}</p>}
+          <p className="cn-note">{t("google.phone")}</p>
+          <p className="cn-note">{t("google.verify")}</p>
+          <p className="cn-setup-go">
+            {out(links.google_add, t("google.open"))} {out(links.google_guide, t("google.guide"))}{" "}
+            {out(links.google_verify, t("google.verifyGuide"))}
+          </p>
+        </li>
+        <li>
+          <h3 className="cn-setup-step">{t("x.title")}</h3>
+          <p className="cn-note">{t("x.lede")}</p>
+          {social("x", x)}
+          <p className="cn-setup-go">{out(links.x_guide, t("x.open"))}</p>
+        </li>
+        <li>
+          <h3 className="cn-setup-step">{t("tiktok.title")}</h3>
+          <p className="cn-note">{t("tiktok.lede")}</p>
+          {social("tiktok", tiktok)}
+          <p className="cn-setup-go">{out(links.tiktok_guide, t("tiktok.open"))}</p>
+        </li>
+      </ol>
+      {placeGaps.length > 0 && (
+        <div className="cn-setup-gaps">
+          <p className="cn-sub">{t("gaps.title")}</p>
+          <ul>
+            {placeGaps.map((g) => (
+              <li key={g.key}>
+                {t(`placeGap.${g.key satisfies PlaceFactKey}`)}{" "}
+                <Link href={`/intake?ask=${encodeURIComponent(g.question)}`}>
+                  {t("gaps.answer")}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 
@@ -203,6 +394,7 @@ export function PageSetupSection() {
             </li>
           </ul>
         </li>
+        {firstPostsStep}
       </ol>
 
       {kit.gaps.length > 0 && (
@@ -220,6 +412,7 @@ export function PageSetupSection() {
           </ul>
         </div>
       )}
+      {places}
       <p className="cn-note">
         <Link href="/profile">{t("change")}</Link>
       </p>

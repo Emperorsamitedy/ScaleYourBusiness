@@ -1881,7 +1881,12 @@
         "short": "Kurze Beschreibung",
         "about": "Längere Beschreibung",
         "website": "Website",
-        "username": "Idee für den Nutzernamen"
+        "username": "Idee für den Nutzernamen",
+        "displayName": "Anzeigename",
+        "bio": "Bio",
+        "businessName": "Name des Unternehmens",
+        "address": "Adresse",
+        "hours": "Öffnungszeiten"
       },
       "src": {
         "name": "Der Name Ihres Unternehmens aus Ihrem Faktenblatt",
@@ -1891,7 +1896,12 @@
         "shortFirst": "Der erste Satz dessen, was Sie mir über die Tätigkeit des Unternehmens gesagt haben",
         "shortCut": "Gekürzt aus dem, was Sie mir über die Tätigkeit des Unternehmens gesagt haben. Prüfen Sie, ob es sich noch gut liest.",
         "website": "Ihre Website aus Ihrem Faktenblatt",
-        "username": "Aus dem Namen gebildet: Kleinbuchstaben, ohne Akzente, Punkte statt Leerzeichen. Ein Vorschlag: Vielleicht ist er schon vergeben."
+        "username": "Aus dem Namen gebildet: Kleinbuchstaben, ohne Akzente, Punkte statt Leerzeichen. Ein Vorschlag: Vielleicht ist er schon vergeben.",
+        "nameCut": "Der Name Ihres Unternehmens, gekürzt, damit er passt. Prüfen Sie, ob er noch stimmt.",
+        "address": "Die Postanschrift, die Sie für Ihre E-Mails angegeben haben. Prüfen Sie, ob Kunden dorthin kommen.",
+        "hours": "Ihre Öffnungszeiten, so wie Sie sie auf Ihrem Faktenblatt angegeben haben",
+        "usernameX": "Aus dem Namen abgeleitet: Kleinbuchstaben, ohne Akzente, Unterstriche statt Leerzeichen, höchstens {max} Zeichen. Ein Vorschlag: Vielleicht ist er schon vergeben.",
+        "usernameTiktok": "Aus dem Namen abgeleitet: Kleinbuchstaben, ohne Akzente, Punkte statt Leerzeichen, höchstens {max} Zeichen. Ein Vorschlag: Vielleicht ist er schon vergeben."
       },
       "copy": "Kopieren",
       "copied": "Kopiert",
@@ -1913,7 +1923,53 @@
         "instagramYes": "Instagram: verbunden"
       },
       "change": "Ändern Sie alles davon in Ihrem Faktenblatt",
-      "foot": "ScaleX fragt nie nach Ihrem Facebook- oder Instagram-Passwort. Diese Anleitung ist in jedem Tarif kostenlos."
+      "foot": "ScaleX fragt nie nach Ihrem Facebook- oder Instagram-Passwort. Diese Anleitung ist in jedem Tarif kostenlos.",
+      "step4": {
+        "title": "Planen Sie Ihre ersten drei Beiträge",
+        "lede": "ScaleX plant drei Beiträge für nächste Woche auf Ihrer neuen Seite: einen, der das Unternehmen vorstellt, einen über das, was Sie verkaufen, und einen dazu, wie man Sie findet. Es ist ein Vorschlag: Nichts wird geschrieben oder veröffentlicht, bevor Sie ihn freigeben.",
+        "afterPage": "Sobald Ihre Seite verbunden ist, kann ScaleX Ihre ersten drei Beiträge dafür planen.",
+        "watching": "ScaleX lernt das Unternehmen noch kennen und schlägt deshalb vor dem {date} nichts vor. Ab dann können Ihre ersten Beiträge geplant werden.",
+        "noChannel": "Ihr Faktenblatt führt Facebook oder Instagram noch nicht als Kanal. Ergänzen Sie es und kommen Sie dann zurück, um Ihre ersten Beiträge zu planen.",
+        "ask": "Meine ersten drei Beiträge planen",
+        "asking": "Wird geplant…",
+        "done": "Geplant. Der Vorschlag wartet auf Ihre Freigabe.",
+        "waiting": "Ein Inhaltsplan wartet schon auf Ihre Freigabe. Geben Sie diesen zuerst frei oder lehnen Sie ihn ab.",
+        "queue": "Vorschläge öffnen",
+        "denied": "Mit Ihrer Rolle können Sie keine Vorschläge anfordern. Fragen Sie den Inhaber des Unternehmens.",
+        "failed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal."
+      },
+      "more": {
+        "title": "Weitere Orte, an denen Kunden Sie suchen",
+        "lede": "Es gilt dieselbe Regel: Sie legen jedes Konto auf der eigenen Seite der Plattform an, und ScaleX gibt Ihnen, was Sie eintippen."
+      },
+      "google": {
+        "title": "Das Unternehmen bei Google eintragen (Unternehmensprofil)",
+        "lede": "Ihr Unternehmen kann in der Google Suche und in Maps erscheinen. Tragen Sie es über Googles eigenes Formular ein; das kostet nichts.",
+        "serviceArea": "Sie haben gesagt, dass Kunden nicht zu Ihrer Adresse kommen. Google bittet ein solches Unternehmen, die Adresse wegzulassen und stattdessen die Gebiete anzugeben, die es bedient.",
+        "phone": "Google fragt auch nach einer Telefonnummer. Ihr Faktenblatt enthält keine, also tippen Sie die Nummer ein, unter der Kunden Sie anrufen.",
+        "verify": "Danach prüft Google, ob das Unternehmen Ihnen gehört: per Telefon oder SMS, E-Mail, Video oder Post. Google wählt die Wege, die Ihnen offenstehen, und diesen Schritt erledigen Sie selbst. Er kann bis zu fünf Werktage dauern.",
+        "open": "Googles Formular öffnen",
+        "guide": "Googles eigene Anleitung",
+        "verifyGuide": "So prüft Google"
+      },
+      "x": {
+        "title": "Ein Konto auf X anlegen",
+        "lede": "Registrieren Sie sich auf der eigenen Seite von X und ergänzen Sie dann unter „Profil bearbeiten“ den Namen und die Bio.",
+        "open": "Die Anleitung von X öffnen"
+      },
+      "tiktok": {
+        "title": "Ein TikTok-Konto anlegen",
+        "lede": "Registrieren Sie sich auf der eigenen Seite oder in der App von TikTok und ergänzen Sie dann unter „Profil bearbeiten“ den Namen, die Bio und den Benutzernamen.",
+        "open": "Die Anleitung von TikTok öffnen"
+      },
+      "placeGap": {
+        "name": "Den Namen des Unternehmens.",
+        "business_type": "Welche Art von Unternehmen es ist.",
+        "description": "Was das Unternehmen macht, in ein paar Sätzen.",
+        "customers_visit": "Ob Kunden zu Ihrer Adresse kommen.",
+        "opening_hours": "Ihre Öffnungszeiten.",
+        "postal_address": "Die Adresse des Unternehmens."
+      }
     },
     "panel": {
       "label": "Patchfeld",
