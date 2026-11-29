@@ -40,6 +40,7 @@ import type { DbOrTx } from "../../db";
 import {
   contentItems,
   decisionLog,
+  libraryAssets,
   mediaCandidates,
   mediaGenerations,
   proposals,
@@ -61,7 +62,13 @@ import { mediaDisclosureLabel } from "./disclosure";
 import { readVideoComment, stampVideo, videoLabellingAvailable } from "./generate/label";
 import { BriefError, requireGenerationBrief } from "../growth/brief";
 import { recordLabelling } from "../growth/library";
-import type { GenerationOutput, MediaJobs, MediaProvider, SubmittedJob } from "./generate/provider";
+import type {
+  GenerationOutput,
+  MediaJobs,
+  MediaProvider,
+  ReferenceImage,
+  SubmittedJob,
+} from "./generate/provider";
 import { FIXED_INSTRUCTION, GENERATED_CLIP_SECONDS, ProviderError } from "./generate/provider";
 import { screenPrompt } from "./generate/guard";
 import type { GenerationCaps, GenerationOutcome, GenerationSetup } from "./generation";
@@ -126,6 +133,72 @@ export const NEEDS_BRIEF =
 export const NEEDS_FACTS =
   "ScaleX doesn't know yet what the business sells, so there is nothing true to film: answer that in the interview first";
 
+/* ── P6-03b: the owner's photo a set starts from ── */
+
+/** A reference photo is read back from the store; larger than this is refused. */
+export const REFERENCE_MAX_BYTES = 10 * 1024 * 1024;
+const REFERENCE_TYPES = ["image/jpeg", "image/png"] as const;
+
+export type ReferencePhoto = Pick<
+  typeof libraryAssets.$inferSelect,
+  "id" | "url" | "content_type" | "description" | "shot_by"
+>;
+
+/**
+ * The library photo a set's clips start from: the newest photo with no
+ * person in it (a person needs an identity release, and a generated clip of
+ * one is a likeness; rule 33 and FIXED_INSTRUCTION), JPEG or PNG. Null when
+ * the library has none: the set is then made from words only, as before.
+ */
+export async function referencePhotoFor(profileId: string): Promise<ReferencePhoto | null> {
+  const [row] = await db
+    .select({
+      id: libraryAssets.id,
+      url: libraryAssets.url,
+      content_type: libraryAssets.content_type,
+      description: libraryAssets.description,
+      shot_by: libraryAssets.shot_by,
+    })
+    .from(libraryAssets)
+    .where(
+      and(
+        eq(libraryAssets.profile_id, profileId),
+        eq(libraryAssets.kind, "photo"),
+        eq(libraryAssets.person_appears, false),
+        inArray(libraryAssets.content_type, [...REFERENCE_TYPES]),
+      ),
+    )
+    .orderBy(desc(libraryAssets.created_at))
+    .limit(1);
+  return row ?? null;
+}
+
+/** The approved photo, still the business's own and still person-free, or null. */
+async function approvedReference(
+  profileId: string,
+  assetId: string,
+): Promise<ReferencePhoto | null> {
+  const [row] = await db
+    .select({
+      id: libraryAssets.id,
+      url: libraryAssets.url,
+      content_type: libraryAssets.content_type,
+      description: libraryAssets.description,
+      shot_by: libraryAssets.shot_by,
+    })
+    .from(libraryAssets)
+    .where(
+      and(
+        eq(libraryAssets.id, assetId),
+        eq(libraryAssets.profile_id, profileId),
+        eq(libraryAssets.kind, "photo"),
+        eq(libraryAssets.person_appears, false),
+        inArray(libraryAssets.content_type, [...REFERENCE_TYPES]),
+      ),
+    );
+  return row ?? null;
+}
+
 /** sha256 of a set's exact prompts, the fixed instruction included — what the approval covers. */
 export function promptsHash(prompts: readonly string[]): string {
   return createHash("sha256")
@@ -152,7 +225,15 @@ export async function proposeCandidates(args: {
   if (!found?.hook || !ref || ref.hook_index === null) throw new ContentError(NEEDS_BRIEF, 409);
 
   const facts = await readVideoFacts(args.profileId);
-  const built = buildVideoPrompts({ facts, hook: found.hook, seconds: GENERATED_CLIP_SECONDS });
+  // P6-03b: a provider that can start from a still gets the owner's own photo,
+  // so the clip shows the real thing the business sells.
+  const reference = provider.jobs?.uploadImage ? await referencePhotoFor(args.profileId) : null;
+  const built = buildVideoPrompts({
+    facts,
+    hook: found.hook,
+    seconds: GENERATED_CLIP_SECONDS,
+    photo: reference,
+  });
   if (!built) throw new ContentError(NEEDS_FACTS, 409);
   const prompts = built.slice(0, args.candidates);
   const brands = await competitorNames(args.profileId);
@@ -185,7 +266,7 @@ export async function proposeCandidates(args: {
     originating_finding: `generate:${item.id}`,
     action: {
       kind: GENERATION_KIND,
-      summary: `Generate ${n} AI video candidates (${seconds} seconds each) for "${item.title}": about ${cost} in all; you pick one, because there's no footage for it`,
+      summary: `Generate ${n} AI video candidates (${seconds} seconds each) for "${item.title}"${reference ? `, starting from your photo "${reference.description}"` : ""}: about ${cost} in all; you pick one, because there's no footage for it`,
       detail: {
         target_item_id: item.id,
         media: "video",
@@ -195,6 +276,15 @@ export async function proposeCandidates(args: {
         prompts,
         instruction: FIXED_INSTRUCTION,
         prompt_sha256: promptsHash(prompts),
+        // P6-03b: the photo every clip starts from, with its rights record.
+        reference: reference
+          ? {
+              asset_id: reference.id,
+              description: reference.description,
+              shot_by: reference.shot_by,
+              person_appears: false,
+            }
+          : null,
         estimate: total,
         estimate_each: each,
         caps: {
@@ -220,8 +310,7 @@ export async function proposeCandidates(args: {
           recorded_at: f.recorded_at,
         })),
         manual_limits: limit.manual.map((l) => l.quote),
-        rationale:
-          "Real footage first: this is the fallback for a shot list with none. The prompts are built from your profile facts and the brief, never from anyone's typed words. Every clip is labelled as AI-generated from the moment it exists, you pick one, and it still needs its own yes before it is published.",
+        rationale: `Real footage first: this is the fallback for a shot list with none. The prompts are built from your profile facts and the brief, never from anyone's typed words. ${reference ? "Each clip starts from your own photo, so it shows the real thing you sell; the movement around it is generated. " : ""}Every clip is labelled as AI-generated from the moment it exists, you pick one, and it still needs its own yes before it is published.`,
       },
     },
     scenario: {
@@ -272,6 +361,7 @@ interface CandidateDetail {
   seconds?: unknown;
   prompts?: unknown;
   prompt_sha256?: unknown;
+  reference?: { asset_id?: unknown } | null;
   brief?: { brief_id?: unknown; hook_index?: unknown };
 }
 
@@ -299,6 +389,8 @@ interface SetContext extends SetLog {
   seconds: number;
   /** The set's approved prompts, by ordinal - 1. */
   prompts: string[];
+  /** P6-03b: where the provider holds the set's reference photo; null = words only. */
+  imageUrl: string | null;
 }
 
 /** Pure: the approved prompts of a candidate proposal, or null when it doesn't say what to make. */
@@ -492,6 +584,7 @@ async function submitCandidate(
         seconds: ctx.seconds,
         account_id: ctx.accountId,
         idempotency_key: `syb-${ctx.generationId}-${c.ordinal}-${attempt}`,
+        ...(ctx.imageUrl ? { image_url: ctx.imageUrl } : {}),
       });
       await db
         .update(mediaCandidates)
@@ -673,6 +766,48 @@ export async function generateCandidatesFromProposal(args: {
     }
   }
 
+  // P6-03b: the approved photo goes to the provider once, before the claim.
+  // Handing it over is unbilled, so a failure here leaves the proposal approved.
+  let referenceAssetId: string | null = null;
+  let imageUrl: string | null = null;
+  if (typeof d.reference?.asset_id === "string") {
+    const asset = await approvedReference(proposal.profile_id, d.reference.asset_id);
+    if (!asset) {
+      throw new ContentError(
+        "Nothing was generated: the photo this was approved with is no longer in your library as a photo with no person in it. Decline this and ask again.",
+        409,
+      );
+    }
+    if (!provider.jobs.uploadImage || !store.get) {
+      throw new ContentError(
+        "Nothing was generated: this server can't hand your photo to the video provider now. It stays approved.",
+        503,
+      );
+    }
+    let image: ReferenceImage;
+    try {
+      image = {
+        bytes: await store.get(asset.url, REFERENCE_MAX_BYTES),
+        content_type: asset.content_type as ReferenceImage["content_type"],
+      };
+    } catch {
+      throw new ContentError(
+        "Nothing was generated: your photo couldn't be read back from storage. It stays approved.",
+        503,
+      );
+    }
+    try {
+      imageUrl = await provider.jobs.uploadImage(image);
+    } catch (error) {
+      if (!(error instanceof ProviderError)) throw error;
+      throw new ContentError(
+        `Nothing was generated and nothing was charged: ${error.message}. It stays approved.`,
+        503,
+      );
+    }
+    referenceAssetId = asset.id;
+  }
+
   // The caps, BEFORE anything is submitted: the whole set must fit.
   const each = provider.estimate({ media: "video", seconds });
   if (each.currency !== caps.currency) {
@@ -712,6 +847,8 @@ export async function generateCandidatesFromProposal(args: {
           currency: caps.currency,
           prompt_sha256: promptsHash(prompts),
           creative_brief_id: evidenceBriefId,
+          reference_asset_id: referenceAssetId,
+          reference_url: imageUrl,
           created_at: now.toISOString(),
         })
         .returning({ id: mediaGenerations.id });
@@ -767,6 +904,7 @@ export async function generateCandidatesFromProposal(args: {
     each,
     seconds,
     prompts,
+    imageUrl,
     now,
   };
   // Submitted side by side; nothing here waits for a clip.
@@ -933,7 +1071,10 @@ export async function collectCandidates(
     const known = contexts.get(c.generation_id);
     if (known) return known;
     const [gen] = await db
-      .select({ account_id: mediaGenerations.account_id })
+      .select({
+        account_id: mediaGenerations.account_id,
+        reference_url: mediaGenerations.reference_url,
+      })
       .from(mediaGenerations)
       .where(eq(mediaGenerations.id, c.generation_id));
     const log: SetLog = {
@@ -975,6 +1116,7 @@ export async function collectCandidates(
           each,
           seconds: GENERATED_CLIP_SECONDS,
           prompts: promptsOf(d) ?? [],
+          imageUrl: gen?.reference_url ?? null,
         },
       };
     }
