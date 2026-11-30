@@ -61,6 +61,26 @@ export interface CompetitorsView {
   summary: { matched: number; below: number; above: number };
 }
 
+/**
+ * What the last Ad Library read found for each listed competitor (the route
+ * adds it from lib/research/niche): the screen's context before any price
+ * is read. `searched` names the competitors that read looked for.
+ */
+export interface CompetitorAds {
+  read_at: string | null;
+  searched: string[];
+  groups: {
+    competitor_id: string;
+    running_days: number;
+    versions: number;
+    active: boolean;
+    started: string;
+    platforms: string[];
+    hook: string | null;
+    offer: string | null;
+  }[];
+}
+
 /** The reasons lib/competitors/read and lib/site/fetch store word for word: catalogue keys. */
 const FIXED_REASONS = [
   "notAddress",

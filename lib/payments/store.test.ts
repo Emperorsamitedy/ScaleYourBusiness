@@ -192,7 +192,12 @@ describe("draftPaymentProposal — a payment is a proposal first (rule 12)", () 
     const things = await payableThings(s.profile_id);
     expect(things.suppliers).toEqual([{ id: sup!.id, name: "Mill & Co" }]);
     expect(things.fixed_costs).toEqual([
-      { id: cost!.id, label: "Rent", amount: { amount_minor: 95_000, currency: "EUR" } },
+      {
+        id: cost!.id,
+        label: "Rent",
+        amount: { amount_minor: 95_000, currency: "EUR" },
+        cadence: null,
+      },
     ]);
 
     const bySupplier = await draft(s, {

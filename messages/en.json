@@ -3613,6 +3613,41 @@
       "left": "Left unfinished",
       "recovered": "Finished later",
       "prior": "the {days, plural, one {# day} other {# days}} before: {count}"
+    },
+    "plain": {
+      "title": "{count, plural, one {# cart was} other {# carts were}} left at checkout, but Lex can’t remind anyone yet",
+      "lede": {
+        "neither": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs the shopper’s email and their yes to marketing emails, and Lex has neither yet.",
+        "noShopper": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs the shopper’s email, and Lex can’t see who they are yet.",
+        "noConsent": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs a yes to marketing emails, and none of them gave one at checkout."
+      },
+      "fig": {
+        "carts": "carts left, read {day}",
+        "yes": "agreed to marketing emails",
+        "orders": "orders a reminder could bring back, by a rule of thumb"
+      },
+      "range": "{low} to {high}",
+      "steps": {
+        "title": "{count, plural, one {One thing opens this up} other {# things open this up}}",
+        "shopper": {
+          "title": "Let Lex see who left a cart",
+          "body": "Your store connection doesn’t give Lex the shoppers’ details yet, so it sees that a cart was left but not whose. Allow it on the connection.",
+          "go": "Open your connections"
+        },
+        "consent": {
+          "title": "Ask for a yes at checkout",
+          "body": "None of the {count} agreed to marketing emails at checkout. Your store can show a tick box there, in its checkout settings. Lex only ever writes to people who ticked it."
+        },
+        "fresh": {
+          "title": "A fresh read",
+          "body": "Lex last read your carts on {day}, so it isn’t showing a newer count. It reads again with the next sync.",
+          "go": "Check the connection"
+        }
+      },
+      "worth": {
+        "title": "What a reminder could bring back",
+        "body": "With {carts} carts, that is about {low} to {high} orders. Once reminders go out, Lex measures your own figure."
+      }
     }
   },
   "cash": {
@@ -3904,7 +3939,34 @@
       "failedCopy": "Something went wrong on our side. Refresh to try again.",
       "loading": "Reading what I know about your competitors…"
     },
-    "how": "How this works"
+    "how": "How this works",
+    "plain": {
+      "title": "What Lex knows about your {count, plural, one {competitor} other {# competitors}} so far",
+      "lede": {
+        "base": "Lex reads their public pages once a week and sets their prices beside yours.",
+        "readable": "Ready to read now: {names}.",
+        "missing": "{count, plural, one {One needs its website added.} other {# need their website added.}}"
+      },
+      "ad": {
+        "running": "Their ad has run for <b>{days} days</b>, since {since}, in {versions, plural, one {# version} other {# versions}} on {platforms}, and is still running.",
+        "ran": "Their ad ran for <b>{days} days</b> from {since}, in {versions, plural, one {# version} other {# versions}} on {platforms}.",
+        "quote": "“{hook}”",
+        "source": "From Meta’s Ad Library, read {day}. It shows the ad, not what it earned.",
+        "none": "No ads of theirs in the Ad Library read on {day}."
+      },
+      "noSite": "Only the name so far. Add their website and Lex reads their prices every week.",
+      "siteLabel": "Website of {name}",
+      "addSite": "Add",
+      "readFirst": "Read their prices now",
+      "own": {
+        "title": "Your prices, ready to compare",
+        "meta": "Their price goes beside each once it’s read",
+        "what": "What you sell",
+        "yours": "Your price",
+        "theirs": "Theirs",
+        "notRead": "Not read yet"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5667,6 +5729,31 @@
       "planned": "planned",
       "overdue": "past its date",
       "outside": "{count, plural, one {# more outside these weeks} other {# more outside these weeks}}"
+    },
+    "plain": {
+      "title": "No posts yet. This is what Lex would plan them around",
+      "lede": "Pick what your posts are for and Lex proposes the next four weeks of posts, each one drafted. Nothing is posted until you approve it.",
+      "knows": "What Lex already knows",
+      "busy": {
+        "now": "<b>Your busiest {weeks, plural, one {week is} other {# weeks are}} under way.</b> Last year {start} to {end} sold about {times} times a normal week, {total} in all.",
+        "ahead": "<b>Your busiest {weeks, plural, one {week is} other {# weeks are}} coming.</b> Last year {start} to {end} sold about {times} times a normal week, {total} in all."
+      },
+      "seller": {
+        "withNext": "<b>{name} is what people buy most.</b> {sold} sold in the month your store last measured; {next} is next at {nextSold}.",
+        "one": "<b>{name} is what people buy most.</b> {sold} sold in the month your store last measured."
+      },
+      "ads": {
+        "lasting": "<b>What lasts in your trade:</b> {name}’s ad has run {days} days. It opens “{hook}”"
+      },
+      "quiet": {
+        "after": "<b>Quieter weeks follow.</b> Last year {start} to {end} sold about {under}% under a normal week."
+      },
+      "from": {
+        "seasons": "From a year of your sales · Seasons & bundles",
+        "shopify": "Measured by your store · Fact sheet",
+        "ads": "From Meta’s Ad Library, read {day} · Ads and videos",
+        "adsUndated": "From Meta’s Ad Library · Ads and videos"
+      }
     }
   },
   "customers": {
@@ -10127,6 +10214,25 @@
       "sameId": "The copy is the same file, with the same message ID ({id}): your bank should refuse it if it has already seen it.",
       "confirm": "I've checked my bank: download the same file again",
       "erased": "This file can't be made again: a payment in it had its bank details erased."
+    },
+    "plain": {
+      "title": "{amount} of bills are due on {day}",
+      "lede": "From the costs you listed. Lex can prepare each one as a payment for you to approve, and you pay it in your own bank. ScaleX can’t move money.",
+      "payer": {
+        "need": "First, where they’re paid from: Lex needs the name and IBAN your bank knows you by, once.",
+        "go": "Add your bank details"
+      },
+      "due": {
+        "title": "Due soon",
+        "meta": "Monthly costs on the first of the month and quarterly ones on the first day of the quarter, as Lex assumes; change the date when you prepare one",
+        "when": "When",
+        "what": "What",
+        "amount": "Amount",
+        "prepare": "Prepare",
+        "unnamed": "A cost from your list",
+        "quarterly": "Quarterly: you haven’t given its date, so Lex assumes the first day of the quarter",
+        "other": "Prepare a different payment"
+      }
     }
   },
   "ladder": {

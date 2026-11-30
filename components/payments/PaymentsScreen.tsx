@@ -24,7 +24,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PaymentRow, PaymentsView } from "../../app/api/payments/route";
-import { dayMonthYear } from "../../lib/i18n/format";
+import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { PageHead, SheetCard } from "../sheet/PageHead";
@@ -37,21 +37,100 @@ import {
   groupPayments,
   inFileWord,
   moneyText,
+  dueBills,
   newFileRows,
   refusalWords,
+  soonest,
   stageWord,
 } from "./payments-view";
+import type { DueBill } from "./payments-view";
+import { shortDate } from "../../lib/charts/model";
 
 type Act = (body: Record<string, unknown>, done: string) => void;
 type Download = (format: "sepa" | "steps", count: number) => void;
 
-function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
+function Frame({
+  title,
+  lede,
+  children,
+}: {
+  title: ReactNode;
+  /** With context: the line under the title, which also says ScaleX can't move money. */
+  lede?: ReactNode;
+  children?: ReactNode;
+}) {
   const { tr } = useTr("payments");
   return (
     <main className="screen py-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={tr("never")} />
+      <PageHead kicker={tr("kicker")} title={title} aside={lede ? undefined : tr("never")}>
+        {lede && <p className="ph-lede">{lede}</p>}
+      </PageHead>
       {children}
     </main>
+  );
+}
+
+/**
+ * With context (2026-11-30, the owner: screens that open empty "look fake"):
+ * before anything is prepared, the bills the owner's costs list says are
+ * coming, each one a press away from the form, filled in.
+ */
+function DueCard({
+  bills,
+  onPrepare,
+  onOther,
+  locale,
+}: {
+  bills: DueBill[];
+  onPrepare: (b: DueBill) => void;
+  onOther: () => void;
+  locale: AppLocale;
+}) {
+  const p = useTr("payments.plain").tr;
+  return (
+    <SheetCard title={p("due.title")}>
+      <p className="py-fine py-due-meta">{p("due.meta")}</p>
+      <div className="py-due-wrap">
+        <table className="rt py-due">
+          <thead>
+            <tr>
+              <th scope="col">{p("due.when")}</th>
+              <th scope="col">{p("due.what")}</th>
+              <th scope="col" className="num">
+                {p("due.amount")}
+              </th>
+              <th scope="col">
+                <span className="sr-only">{p("due.prepare")}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {bills.map((b) => (
+              <tr key={b.id}>
+                <td className="py-due-day">{shortDate(b.on, locale)}</td>
+                <th scope="row">
+                  {b.label ?? p("due.unnamed")}
+                  {b.cadence === "quarterly" && (
+                    <span className="py-fine">{p("due.quarterly")}</span>
+                  )}
+                </th>
+                <td className="num">{moneyText(b.amount, locale)}</td>
+                <td className="num">
+                  <button type="button" className="act" onClick={() => onPrepare(b)}>
+                    {p("due.prepare")}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="py-fine">
+        <button type="button" className="py-link" onClick={onOther}>
+          {p("due.other")}
+        </button>
+      </p>
+    </SheetCard>
   );
 }
 
@@ -381,24 +460,27 @@ function NewPaymentCard({
   act,
   busy,
   tr,
+  preset = null,
 }: {
   view: PaymentsView;
   act: Act;
   busy: boolean;
   tr: Tr;
+  /** A bill from the due list: the form opens filled in for it. */
+  preset?: DueBill | null;
 }) {
   const blank = {
-    kind: view.things.suppliers.length > 0 ? "supplier" : "other",
+    kind: preset ? "fixed_cost" : view.things.suppliers.length > 0 ? "supplier" : "other",
     supplier_id: view.things.suppliers[0]?.id ?? "",
-    cost_item_id: view.things.fixed_costs[0]?.id ?? "",
+    cost_item_id: preset?.id ?? view.things.fixed_costs[0]?.id ?? "",
     ref: "",
     payee_name: "",
     iban: "",
     bic: "",
-    amount: "",
-    currency: "EUR",
-    reference: "",
-    execution_date: view.today,
+    amount: preset ? moneyText(preset.amount, "en").replace(/[^0-9.]/g, "") : "",
+    currency: preset?.amount.currency ?? "EUR",
+    reference: preset?.label ?? "",
+    execution_date: preset && preset.on >= view.today ? preset.on : view.today,
   };
   const [f, setF] = useState(blank);
   const minor = amountToMinor(f.amount, f.currency);
@@ -549,6 +631,16 @@ export function PaymentsScreen() {
   const [refused, setRefused] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const plain = useTr("payments.plain");
+  const [preset, setPreset] = useState<{ bill: DueBill | null; n: number } | null>(null);
+  const openForm = (bill: DueBill | null) => {
+    setPreset((x) => ({ bill, n: (x?.n ?? 0) + 1 }));
+    window.setTimeout(
+      () =>
+        document.getElementById("py-new")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      50,
+    );
+  };
 
   const load = useCallback(async () => {
     try {
@@ -656,14 +748,46 @@ export function PaymentsScreen() {
     );
   }
   const groups = groupPayments(view.payments);
+  // With context: nothing prepared yet, and the costs list says what is coming.
+  const bills =
+    view.payments.length === 0 && view.can_prepare
+      ? dueBills(view.things.fixed_costs, view.today)
+      : [];
+  const first = soonest(bills);
+  const showForm = bills.length === 0 || preset !== null;
   return (
     <Frame
       title={
         groups.ready.length > 0
           ? tr("title.ready", { count: groups.ready.length })
-          : tr("title.none")
+          : first
+            ? plain.tr("title", {
+                amount: presentMoney(first.total, plain.locale, {
+                  whole: first.total.amount_minor % 100 === 0,
+                }),
+                day: shortDate(first.on, plain.locale),
+                count: first.count,
+              })
+            : tr("title.none")
       }
+      lede={first ? plain.tr("lede") : undefined}
     >
+      {first && !view.payer && (
+        <p className="py-first">
+          {plain.tr("payer.need")}{" "}
+          <a href="#py-payer" className="py-first-link">
+            {plain.tr("payer.go")}
+          </a>
+        </p>
+      )}
+      {bills.length > 0 && (
+        <DueCard
+          bills={bills}
+          onPrepare={(b) => openForm(b)}
+          onOther={() => openForm(null)}
+          locale={plain.locale}
+        />
+      )}
       {note && (
         <p className="py-note" role="status">
           {note}
@@ -672,8 +796,21 @@ export function PaymentsScreen() {
       <ReadyCard view={view} rows={groups.ready} act={act} download={download} busy={busy} />
       <FilesCard files={view.exports} />
       <WaitingCard rows={groups.waiting} />
-      {view.can_prepare && <NewPaymentCard view={view} act={act} busy={busy} tr={tr} />}
-      <PayerCard view={view} act={act} busy={busy} />
+      {view.can_prepare && showForm && (
+        <div id="py-new">
+          <NewPaymentCard
+            key={preset?.n ?? 0}
+            view={view}
+            act={act}
+            busy={busy}
+            tr={tr}
+            preset={preset?.bill ?? null}
+          />
+        </div>
+      )}
+      <div id="py-payer">
+        <PayerCard view={view} act={act} busy={busy} />
+      </div>
       <ClosedCard rows={groups.closed} act={act} busy={busy} canPrepare={view.can_prepare} />
       {!view.can_prepare && <p className="py-fine">{tr("ownerOnly")}</p>}
     </Frame>

@@ -3613,6 +3613,41 @@
       "left": "Abandonados",
       "recovered": "Terminados más tarde",
       "prior": "{days, plural, one {el día anterior} many {los # días anteriores} other {los # días anteriores}}: {count}"
+    },
+    "plain": {
+      "title": "{count, plural, one {Se dejó # carrito} many {Se dejaron # carritos} other {Se dejaron # carritos}} en el pago, pero Lex aún no puede recordárselo a nadie",
+      "lede": {
+        "neither": "La última lectura de {source} que hizo Lex, el {day}, encontró {count, plural, one {# carrito} many {# carritos} other {# carritos}} abandonados en el pago. Un recordatorio necesita el correo del cliente y su sí a los correos de marketing, y Lex aún no tiene ninguna de las dos cosas.",
+        "noShopper": "La última lectura de {source} que hizo Lex, el {day}, encontró {count, plural, one {# carrito} many {# carritos} other {# carritos}} abandonados en el pago. Un recordatorio necesita el correo del cliente, y Lex aún no puede ver quién es.",
+        "noConsent": "La última lectura de {source} que hizo Lex, el {day}, encontró {count, plural, one {# carrito} many {# carritos} other {# carritos}} abandonados en el pago. Un recordatorio necesita un sí a los correos de marketing, y ninguno lo dio en el pago."
+      },
+      "fig": {
+        "carts": "carritos abandonados, leídos el {day}",
+        "yes": "aceptaron correos de marketing",
+        "orders": "pedidos que un recordatorio podría recuperar, según una regla general"
+      },
+      "range": "{low} a {high}",
+      "steps": {
+        "title": "{count, plural, one {Una cosa lo desbloquea} many {# cosas lo desbloquean} other {# cosas lo desbloquean}}",
+        "shopper": {
+          "title": "Deje que Lex vea quién dejó un carrito",
+          "body": "La conexión de su tienda aún no da a Lex los datos de los clientes, así que ve que se dejó un carrito pero no de quién. Permítalo en la conexión.",
+          "go": "Abrir sus conexiones"
+        },
+        "consent": {
+          "title": "Pida un sí en el pago",
+          "body": "Ninguno de los {count} aceptó correos de marketing en el pago. Su tienda puede mostrar una casilla ahí, en sus ajustes de pago. Lex solo escribe a quien la marcó."
+        },
+        "fresh": {
+          "title": "Una lectura nueva",
+          "body": "Lex leyó sus carritos por última vez el {day}, así que no muestra un recuento más reciente. Volverá a leer con la próxima sincronización.",
+          "go": "Revisar la conexión"
+        }
+      },
+      "worth": {
+        "title": "Lo que un recordatorio podría recuperar",
+        "body": "Con {carts} carritos, serían unos {low} a {high} pedidos. Cuando salgan recordatorios, Lex medirá su propia cifra."
+      }
     }
   },
   "cash": {
@@ -3904,7 +3939,34 @@
       "failedCopy": "Algo ha fallado por nuestra parte. Actualice la página para volver a intentarlo.",
       "loading": "Leyendo lo que sé sobre sus competidores…"
     },
-    "how": "Cómo funciona"
+    "how": "Cómo funciona",
+    "plain": {
+      "title": "Lo que Lex sabe hasta ahora de {count, plural, one {su competidor} many {sus # competidores} other {sus # competidores}}",
+      "lede": {
+        "base": "Lex lee sus páginas públicas una vez por semana y pone sus precios junto a los suyos.",
+        "readable": "Se puede leer ya: {names}.",
+        "missing": "{count, plural, one {A uno le falta añadir su sitio web.} many {A # les falta añadir su sitio web.} other {A # les falta añadir su sitio web.}}"
+      },
+      "ad": {
+        "running": "Su anuncio lleva <b>{days} días</b>, desde el {since}, en {versions, plural, one {# versión} many {# versiones} other {# versiones}} en {platforms}, y sigue activo.",
+        "ran": "Su anuncio estuvo <b>{days} días</b> desde el {since}, en {versions, plural, one {# versión} many {# versiones} other {# versiones}} en {platforms}.",
+        "quote": "«{hook}»",
+        "source": "De la Biblioteca de anuncios de Meta, leída el {day}. Muestra el anuncio, no lo que ganó.",
+        "none": "Ningún anuncio suyo en la Biblioteca de anuncios leída el {day}."
+      },
+      "noSite": "Solo el nombre por ahora. Añada su sitio web y Lex leerá sus precios cada semana.",
+      "siteLabel": "Sitio web de {name}",
+      "addSite": "Añadir",
+      "readFirst": "Leer sus precios ahora",
+      "own": {
+        "title": "Sus precios, listos para comparar",
+        "meta": "El precio de ellos aparece al lado en cuanto se lea",
+        "what": "Lo que vende",
+        "yours": "Su precio",
+        "theirs": "El suyo",
+        "notRead": "Aún sin leer"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5667,6 +5729,31 @@
       "planned": "previsto",
       "overdue": "fuera de fecha",
       "outside": "{count, plural, one {# más fuera de estas semanas} many {# más fuera de estas semanas} other {# más fuera de estas semanas}}"
+    },
+    "plain": {
+      "title": "Aún no hay publicaciones. Esto es en torno a lo que Lex las planificaría",
+      "lede": "Elija para qué son sus publicaciones y Lex propone las próximas cuatro semanas, cada una redactada. No se publica nada sin su aprobación.",
+      "knows": "Lo que Lex ya sabe",
+      "busy": {
+        "now": "<b>{weeks, plural, one {Su semana de más ventas está en marcha.} many {Sus # semanas de más ventas están en marcha.} other {Sus # semanas de más ventas están en marcha.}}</b> El año pasado, del {start} al {end} vendió unas {times} veces una semana normal, {total} en total.",
+        "ahead": "<b>{weeks, plural, one {Llega su semana de más ventas.} many {Llegan sus # semanas de más ventas.} other {Llegan sus # semanas de más ventas.}}</b> El año pasado, del {start} al {end} vendió unas {times} veces una semana normal, {total} en total."
+      },
+      "seller": {
+        "withNext": "<b>{name} es lo que más se compra.</b> {sold} vendidos en el mes que su tienda midió por última vez; le sigue {next} con {nextSold}.",
+        "one": "<b>{name} es lo que más se compra.</b> {sold} vendidos en el mes que su tienda midió por última vez."
+      },
+      "ads": {
+        "lasting": "<b>Lo que dura en su sector:</b> el anuncio de {name} lleva {days} días. Empieza «{hook}»"
+      },
+      "quiet": {
+        "after": "<b>Después vienen semanas más tranquilas.</b> El año pasado, del {start} al {end} vendió un {under}% menos que una semana normal."
+      },
+      "from": {
+        "seasons": "De un año de sus ventas · Temporadas y lotes",
+        "shopify": "Medido por su tienda · Ficha de datos",
+        "ads": "De la Biblioteca de anuncios de Meta, leída el {day} · Anuncios y vídeos",
+        "adsUndated": "De la Biblioteca de anuncios de Meta · Anuncios y vídeos"
+      }
     }
   },
   "customers": {
@@ -10127,6 +10214,25 @@
       "sameId": "La copia es el mismo archivo, con el mismo ID de mensaje ({id}): su banco debería rechazarla si ya lo ha visto.",
       "confirm": "Ya revisé mi banco: volver a descargar el mismo archivo",
       "erased": "Este archivo no se puede volver a generar: se borraron los datos bancarios de uno de sus pagos."
+    },
+    "plain": {
+      "title": "Vencen {amount} en facturas el {day}",
+      "lede": "De los costes que indicó. Lex puede preparar cada uno como un pago para su aprobación, y usted lo paga en su propio banco. ScaleX no puede mover dinero.",
+      "payer": {
+        "need": "Primero, la cuenta de la que salen: Lex necesita una vez el nombre y el IBAN con los que le conoce su banco.",
+        "go": "Añadir sus datos bancarios"
+      },
+      "due": {
+        "title": "Vencen pronto",
+        "meta": "Los costes mensuales el primer día del mes y los trimestrales el primer día del trimestre, según supone Lex; cambie la fecha al preparar uno",
+        "when": "Cuándo",
+        "what": "Qué",
+        "amount": "Importe",
+        "prepare": "Preparar",
+        "unnamed": "Un coste de su lista",
+        "quarterly": "Trimestral: no ha indicado su fecha, así que Lex supone el primer día del trimestre",
+        "other": "Preparar otro pago"
+      }
     }
   },
   "ladder": {

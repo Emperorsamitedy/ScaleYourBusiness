@@ -3613,6 +3613,41 @@
       "left": "Abgebrochen",
       "recovered": "Später abgeschlossen",
       "prior": "{days, plural, one {der # Tag} other {die # Tage}} davor: {count}"
+    },
+    "plain": {
+      "title": "{count, plural, one {# Warenkorb wurde} other {# Warenkörbe wurden}} an der Kasse stehen gelassen, aber Lex kann noch niemanden erinnern",
+      "lede": {
+        "neither": "Lex’ letzte Abfrage von {source} am {day} fand {count, plural, one {# verlassenen Warenkorb} other {# verlassene Warenkörbe}} an der Kasse. Eine Erinnerung braucht die E-Mail der Kundschaft und ihr Ja zu Werbe-E-Mails, und Lex hat noch keins von beidem.",
+        "noShopper": "Lex’ letzte Abfrage von {source} am {day} fand {count, plural, one {# verlassenen Warenkorb} other {# verlassene Warenkörbe}} an der Kasse. Eine Erinnerung braucht die E-Mail der Kundschaft, und Lex sieht noch nicht, wer sie sind.",
+        "noConsent": "Lex’ letzte Abfrage von {source} am {day} fand {count, plural, one {# verlassenen Warenkorb} other {# verlassene Warenkörbe}} an der Kasse. Eine Erinnerung braucht ein Ja zu Werbe-E-Mails, und an der Kasse hat keiner eines gegeben."
+      },
+      "fig": {
+        "carts": "verlassene Warenkörbe, gelesen am {day}",
+        "yes": "stimmten Werbe-E-Mails zu",
+        "orders": "Bestellungen, die eine Erinnerung zurückholen könnte, nach Faustregel"
+      },
+      "range": "{low} bis {high}",
+      "steps": {
+        "title": "{count, plural, one {Eine Sache öffnet das} other {# Dinge öffnen das}}",
+        "shopper": {
+          "title": "Lex sehen lassen, wer einen Warenkorb verlassen hat",
+          "body": "Die Verbindung zu Ihrem Shop gibt Lex die Daten der Kundschaft noch nicht, also sieht Lex, dass ein Warenkorb verlassen wurde, aber nicht von wem. Erlauben Sie es in der Verbindung.",
+          "go": "Ihre Verbindungen öffnen"
+        },
+        "consent": {
+          "title": "An der Kasse um ein Ja bitten",
+          "body": "Keiner der {count} hat an der Kasse Werbe-E-Mails zugestimmt. Ihr Shop kann dort ein Kästchen zeigen, in seinen Kasseneinstellungen. Lex schreibt nur denen, die es angekreuzt haben."
+        },
+        "fresh": {
+          "title": "Eine neue Abfrage",
+          "body": "Lex hat Ihre Warenkörbe zuletzt am {day} gelesen und zeigt deshalb keine neuere Zahl. Gelesen wird wieder mit dem nächsten Abgleich.",
+          "go": "Verbindung prüfen"
+        }
+      },
+      "worth": {
+        "title": "Was eine Erinnerung zurückholen könnte",
+        "body": "Bei {carts} Warenkörben wären das etwa {low} bis {high} Bestellungen. Sobald Erinnerungen rausgehen, misst Lex Ihre eigene Zahl."
+      }
     }
   },
   "cash": {
@@ -3904,7 +3939,34 @@
       "failedCopy": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu, um es erneut zu versuchen.",
       "loading": "Es wird gelesen, was ich über Ihre Wettbewerber weiß…"
     },
-    "how": "So funktioniert es"
+    "how": "So funktioniert es",
+    "plain": {
+      "title": "Was Lex bisher über {count, plural, one {Ihren Wettbewerber} other {Ihre # Wettbewerber}} weiß",
+      "lede": {
+        "base": "Lex liest einmal pro Woche ihre öffentlichen Seiten und stellt ihre Preise neben Ihre.",
+        "readable": "Jetzt lesbar: {names}.",
+        "missing": "{count, plural, one {Bei einem fehlt noch die Website.} other {Bei # fehlt noch die Website.}}"
+      },
+      "ad": {
+        "running": "Ihre Anzeige läuft seit <b>{days} Tagen</b>, seit dem {since}, in {versions, plural, one {# Version} other {# Versionen}} auf {platforms}, und läuft noch.",
+        "ran": "Ihre Anzeige lief <b>{days} Tage</b> ab dem {since}, in {versions, plural, one {# Version} other {# Versionen}} auf {platforms}.",
+        "quote": "„{hook}“",
+        "source": "Aus Metas Werbebibliothek, gelesen am {day}. Sie zeigt die Anzeige, nicht was sie eingebracht hat.",
+        "none": "Keine Anzeigen von ihnen in der Werbebibliothek, gelesen am {day}."
+      },
+      "noSite": "Bisher nur der Name. Fügen Sie ihre Website hinzu, und Lex liest ihre Preise jede Woche.",
+      "siteLabel": "Website von {name}",
+      "addSite": "Hinzufügen",
+      "readFirst": "Ihre Preise jetzt lesen",
+      "own": {
+        "title": "Ihre Preise, bereit zum Vergleich",
+        "meta": "Ihr Preis steht daneben, sobald er gelesen ist",
+        "what": "Was Sie verkaufen",
+        "yours": "Ihr Preis",
+        "theirs": "Deren Preis",
+        "notRead": "Noch nicht gelesen"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5667,6 +5729,31 @@
       "planned": "vorgesehen",
       "overdue": "überfällig",
       "outside": "{count, plural, one {# weiterer außerhalb dieser Wochen} other {# weitere außerhalb dieser Wochen}}"
+    },
+    "plain": {
+      "title": "Noch keine Beiträge. Darum herum würde Lex sie planen",
+      "lede": "Wählen Sie, wofür Ihre Beiträge da sind, und Lex schlägt die nächsten vier Wochen vor, jeden Beitrag ausformuliert. Nichts wird gepostet, bevor Sie es freigeben.",
+      "knows": "Was Lex schon weiß",
+      "busy": {
+        "now": "<b>{weeks, plural, one {Ihre stärkste Woche läuft.} other {Ihre # stärksten Wochen laufen.}}</b> Letztes Jahr verkauften Sie vom {start} bis {end} etwa das {times}-Fache einer normalen Woche, {total} insgesamt.",
+        "ahead": "<b>{weeks, plural, one {Ihre stärkste Woche kommt.} other {Ihre # stärksten Wochen kommen.}}</b> Letztes Jahr verkauften Sie vom {start} bis {end} etwa das {times}-Fache einer normalen Woche, {total} insgesamt."
+      },
+      "seller": {
+        "withNext": "<b>{name} wird am meisten gekauft.</b> {sold} verkauft im Monat, den Ihr Shop zuletzt gemessen hat; danach kommt {next} mit {nextSold}.",
+        "one": "<b>{name} wird am meisten gekauft.</b> {sold} verkauft im Monat, den Ihr Shop zuletzt gemessen hat."
+      },
+      "ads": {
+        "lasting": "<b>Was in Ihrer Branche lange läuft:</b> Die Anzeige von {name} läuft seit {days} Tagen. Sie beginnt mit „{hook}“"
+      },
+      "quiet": {
+        "after": "<b>Danach kommen ruhigere Wochen.</b> Letztes Jahr lag {start} bis {end} etwa {under}% unter einer normalen Woche."
+      },
+      "from": {
+        "seasons": "Aus einem Jahr Ihrer Verkäufe · Saisons & Bündel",
+        "shopify": "Von Ihrem Shop gemessen · Faktenblatt",
+        "ads": "Aus Metas Werbebibliothek, gelesen am {day} · Anzeigen und Videos",
+        "adsUndated": "Aus Metas Werbebibliothek · Anzeigen und Videos"
+      }
     }
   },
   "customers": {
@@ -10127,6 +10214,25 @@
       "sameId": "Die Kopie ist dieselbe Datei mit derselben Nachrichten-ID ({id}): Ihre Bank sollte sie ablehnen, wenn sie sie schon kennt.",
       "confirm": "Ich habe meine Bank geprüft: dieselbe Datei erneut herunterladen",
       "erased": "Diese Datei lässt sich nicht erneut erstellen: Die Bankdaten einer Zahlung darin wurden gelöscht."
+    },
+    "plain": {
+      "title": "Am {day} sind {amount} an Rechnungen fällig",
+      "lede": "Aus den Kosten, die Sie angegeben haben. Lex kann jede als Zahlung vorbereiten, die Sie freigeben, und Sie bezahlen sie in Ihrer eigenen Bank. ScaleX kann kein Geld bewegen.",
+      "payer": {
+        "need": "Zuerst das Konto, von dem sie abgehen: Lex braucht einmal den Namen und die IBAN, unter denen Ihre Bank Sie kennt.",
+        "go": "Ihre Bankdaten hinzufügen"
+      },
+      "due": {
+        "title": "Bald fällig",
+        "meta": "Monatliche Kosten am Monatsersten, vierteljährliche am ersten Tag des Quartals, wie Lex annimmt; ändern Sie das Datum beim Vorbereiten",
+        "when": "Wann",
+        "what": "Was",
+        "amount": "Betrag",
+        "prepare": "Vorbereiten",
+        "unnamed": "Kosten aus Ihrer Liste",
+        "quarterly": "Vierteljährlich: Sie haben kein Datum angegeben, daher nimmt Lex den ersten Tag des Quartals an",
+        "other": "Eine andere Zahlung vorbereiten"
+      }
     }
   },
   "ladder": {
