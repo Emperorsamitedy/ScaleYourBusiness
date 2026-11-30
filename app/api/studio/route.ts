@@ -3,6 +3,8 @@
 //   GET  /api/studio                                   the niche's ads, the briefs, the goals
 //   POST /api/studio {action:"research", terms?, fresh?}  read Meta's Ad Library (read-only)
 //   POST /api/studio {action:"brief", campaign?, goal_id?} Sonnet writes one brief (capped)
+//   POST /api/studio {action:"trend_brief", trend:{name, format, first_seen, sound}}
+//                                                            D102: a trend-bridge brief (capped, the same way)
 //   POST /api/studio {action:"make", brief_id, hook_index}  a shot-list PROPOSAL from one hook
 //   POST /api/studio {action:"propose_video", item_id}       P6-03: a PROPOSAL for three AI video
 //                                                            candidates for a brief's shot list
@@ -30,6 +32,7 @@ import {
   writeBrief,
 } from "../../../lib/content/brief";
 import { listGoals } from "../../../lib/content/goals";
+import { writeTrendBrief } from "../../../lib/content/trend";
 import {
   collectCandidates,
   pendingCandidates,
@@ -119,6 +122,7 @@ export async function GET(): Promise<NextResponse> {
 const STUDIO_ROLE: Record<string, RoleAction> = {
   research: "content.draft",
   brief: "content.draft",
+  trend_brief: "content.draft",
   make: "proposals.generate",
   propose_video: "proposals.generate",
   generate_video: "content.draft",
@@ -243,6 +247,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       });
       return NextResponse.json({ brief_id: row.id, attempts: row.attempts });
     }
+    if (body.action === "trend_brief") {
+      if (!(await matchingSession())) {
+        return NextResponse.json(
+          { error: "writing a brief needs you signed in: it spends real model calls" },
+          { status: 401 },
+        );
+      }
+      const t =
+        typeof body.trend === "object" && body.trend !== null && !Array.isArray(body.trend)
+          ? (body.trend as Record<string, unknown>)
+          : {};
+      const row = await writeTrendBrief({
+        profileId: access.profile_id,
+        accountId: access.account_id,
+        trend: { name: t.name, format: t.format, first_seen: t.first_seen, sound: t.sound },
+        locale: await requestLocale(),
+      });
+      return NextResponse.json({ brief_id: row.id, attempts: row.attempts });
+    }
     if (body.action === "make") {
       if (typeof body.brief_id !== "string" || typeof body.hook_index !== "number") {
         return NextResponse.json(
@@ -260,7 +283,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json(
       {
         error:
-          'action must be "research", "brief", "make", "propose_video", "generate_video", "collect_video" or "pick"',
+          'action must be "research", "brief", "trend_brief", "make", "propose_video", "generate_video", "collect_video" or "pick"',
       },
       { status: 422 },
     );

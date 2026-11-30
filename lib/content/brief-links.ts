@@ -19,6 +19,7 @@ import { creativeBriefs } from "../../db/schema";
 import type { AdAudienceInput } from "../ads/targeting";
 import { type BriefRead, briefReadOf } from "./brief";
 import type { BriefInput } from "./generation";
+import { briefRefOf } from "./hooks";
 
 export interface ItemBrief {
   brief: BriefRead;
@@ -26,17 +27,8 @@ export interface ItemBrief {
   hook: BriefRead["hooks"][number] | null;
 }
 
-/** The brief id and hook index an item's provenance names, or null. */
-export function briefRefOf(
-  provenance: unknown,
-): { brief_id: string; hook_index: number | null } | null {
-  const p = provenance as { brief_id?: unknown; hook_index?: unknown } | null;
-  if (typeof p?.brief_id !== "string" || !/^[0-9a-f-]{36}$/i.test(p.brief_id)) return null;
-  return {
-    brief_id: p.brief_id,
-    hook_index: Number.isInteger(p.hook_index) ? (p.hook_index as number) : null,
-  };
-}
+/** The brief id and hook index an item's provenance names, or null (pure; ./hooks.ts). */
+export { briefRefOf };
 
 /** The brief an item was made from, read for that item's own business. */
 export async function briefForItem(

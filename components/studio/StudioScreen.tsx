@@ -22,6 +22,7 @@ import { useTranslations } from "next-intl";
 import type { BriefCitation, BriefRead, BriefSource } from "../../lib/content/brief";
 import type { StudioVideoView } from "../../lib/content/candidates";
 import type { NicheView } from "../../lib/research/niche";
+import { TREND_RULES, TREND_SOUNDS } from "../../lib/content/trend-rules";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { formatMinor } from "../content/content-view";
 import { PageHead, SheetCard } from "../sheet/PageHead";
@@ -365,6 +366,11 @@ function BriefCard({
       title={brief.campaign}
       meta={
         <>
+          {brief.trend &&
+            `${tr("trend.cardTrend", {
+              name: brief.trend.name,
+              day: dayText(`${brief.trend.first_seen}T00:00:00Z`, locale),
+            })} · `}
           {brief.disclosure} · {tr("brief.attempts", { count: brief.attempts })}
         </>
       }
@@ -401,8 +407,19 @@ function BriefCard({
       <ol className="st-hooks">
         {brief.hooks.map((h) => (
           <li key={h.index} className="st-hook">
+            {h.pattern && h.pattern !== "trend_bridge" && (
+              <span className="st-src">
+                {tr("brief.opening", { name: tr(`patterns.${h.pattern}`) })}
+              </span>
+            )}
+            {h.transition && (
+              <span className="st-src">
+                {tr("trend.transition", { name: tr(`trend.transitions.${h.transition}`) })}
+              </span>
+            )}
             <p className="st-hook-line">{h.hook}</p>
             <Cites cites={h.cites} sources={brief.sources} />
+            {h.bridge && <p className="st-script">{tr("trend.bridge", { bridge: h.bridge })}</p>}
             <p className="st-script">
               <span className="st-src">{tr("brief.script", { seconds: h.seconds })}</span>
               {h.script}
@@ -436,6 +453,87 @@ function BriefCard({
         ))}
       </ol>
     </SheetCard>
+  );
+}
+
+/** D102: the trend-bridge form. The trend is described in words; no link or account is taken. */
+function TrendForm({
+  data,
+  busy,
+  onWrite,
+}: {
+  data: StudioData;
+  busy: boolean;
+  onWrite: (trend: { name: string; format: string; first_seen: string; sound: string }) => void;
+}) {
+  const { tr } = useTr("studio");
+  const [name, setName] = useState("");
+  const [format, setFormat] = useState("");
+  const [firstSeen, setFirstSeen] = useState(() => new Date().toISOString().slice(0, 10));
+  const [sound, setSound] = useState<string>(TREND_SOUNDS[0]);
+  return (
+    <form
+      className="st-brief-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onWrite({ name, format, first_seen: firstSeen, sound });
+      }}
+    >
+      <p className="st-note st-wide">
+        <b>{tr("trend.title")}</b> {tr("trend.lede")}
+      </p>
+      <label>
+        <span>{tr("trend.name")}</span>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={TREND_RULES.max_name_chars}
+          placeholder={tr("trend.namePlaceholder")}
+          autoComplete="off"
+          required
+        />
+      </label>
+      <label className="st-wide">
+        <span>{tr("trend.format")}</span>
+        <textarea
+          value={format}
+          onChange={(e) => setFormat(e.target.value)}
+          maxLength={TREND_RULES.max_format_chars}
+          placeholder={tr("trend.formatPlaceholder")}
+          rows={2}
+          required
+        />
+      </label>
+      <label>
+        <span>{tr("trend.firstSeen")}</span>
+        <input
+          type="date"
+          value={firstSeen}
+          onChange={(e) => setFirstSeen(e.target.value)}
+          required
+        />
+      </label>
+      <label>
+        <span>{tr("trend.sound")}</span>
+        <select value={sound} onChange={(e) => setSound(e.target.value)}>
+          {TREND_SOUNDS.map((s) => (
+            <option key={s} value={s}>
+              {tr(`trend.sounds.${s}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button
+        type="submit"
+        className="act solid"
+        disabled={busy || data.brief_allowance.calls_left === 0}
+      >
+        {busy ? tr("trend.writing") : tr("trend.write")}
+      </button>
+      <p className="st-note st-wide">
+        {tr("trend.firstSeenNote", { days: TREND_RULES.max_age_days })} {tr("trend.soundNote")}
+      </p>
+    </form>
   );
 }
 
@@ -694,6 +792,24 @@ export function StudioScreen() {
     await load();
   };
 
+  const writeTrend = async (trend: {
+    name: string;
+    format: string;
+    first_seen: string;
+    sound: string;
+  }) => {
+    setWriting(true);
+    setNotice(null);
+    const res = await post({ action: "trend_brief", trend });
+    if (res.ok) {
+      const { brief_id } = (await res.json()) as { brief_id: string };
+      setShown(brief_id);
+      setNotice(tr("notice.written"));
+    } else setNotice(await errorOf(res, tr));
+    setWriting(false);
+    await load();
+  };
+
   const make = async (briefId: string, hookIndex: number) => {
     setMaking(`${briefId}:${hookIndex}`);
     setNotice(null);
@@ -797,6 +913,7 @@ export function StudioScreen() {
         meta={tr("brief.meta")}
       >
         <BriefForm data={data} busy={writing} onWrite={write} />
+        <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
         {data.briefs.length > 1 && (
           <p className="st-note">
             {tr("brief.earlier")}{" "}

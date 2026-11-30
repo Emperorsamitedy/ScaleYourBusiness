@@ -4,7 +4,7 @@
 // The team's own dropshipping test stores are new and unregistered, which is
 // exactly what two of the ladder's rules hold back: the v1 spec §4.2 keeps a
 // new business in shadow for 30 days, and the multi-market spec §C keeps a
-// sole trader at station 2 for good. A three-to-four-week test of what SYB
+// sole trader at station 2 for good. A three-to-four-week test of what ScaleX
 // does would end before either let one real action through.
 //
 // A business an operator marks here, on /ops with their name and a reason,
@@ -17,7 +17,7 @@
 //
 // The mark is three columns on the business (who, when, why), set and
 // cleared only through this module, and every change is logged. It is not a
-// fact about the business (no Field<T>): it is how SYB treats its own test.
+// fact about the business (no Field<T>): it is how ScaleX treats its own test.
 
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { db } from "../../db";

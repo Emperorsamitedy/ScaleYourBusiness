@@ -5928,7 +5928,8 @@
       "voice": "您的原话",
       "post": "您的帖子",
       "competitor": "竞争对手",
-      "ad": "细分市场广告"
+      "ad": "细分市场广告",
+      "trend": "趋势"
     },
     "notice": {
       "readNow": "刚刚读取了广告资料库。",
@@ -6005,7 +6006,46 @@
       "proposing": "正在提议…",
       "make": "制作这个",
       "watching": "观察将持续到 {day}；在此之前不会提议任何内容。",
-      "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。"
+      "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。",
+      "opening": "开场：{name}"
+    },
+    "trend": {
+      "title": "或者从一个趋势开始",
+      "lede": "描述一个大家已经熟悉的形式，我会写两到三个版本，以它开场，再转到您的产品。请用文字描述：我从不使用其他创作者的视频、面孔或名字。",
+      "name": "趋势名称",
+      "namePlaceholder": "例如：Pinterest 与现实",
+      "format": "其中发生了什么",
+      "formatPlaceholder": "例如：一张完美的照片，旁边是真实而凌乱的尝试",
+      "firstSeen": "首次看到",
+      "firstSeenNote": "趋势几天内就会消退，所以我只为最近 {days} 天内首次看到的趋势撰写。",
+      "sound": "声音",
+      "sounds": {
+        "business_library": "已获品牌使用授权的音乐",
+        "original_audio": "您自己的音频",
+        "voice_only": "仅人声，无音乐"
+      },
+      "soundNote": "大多数热门歌曲未获品牌使用授权，使用这类歌曲的视频无法加推。",
+      "write": "撰写趋势桥接",
+      "writing": "正在撰写…",
+      "cardTrend": "趋势：{name}，首次看到于 {day}",
+      "transition": "转场：{name}",
+      "bridge": "转折：{bridge}",
+      "transitions": {
+        "object_match": "物体匹配剪辑",
+        "palm_cover": "手掌遮镜",
+        "whip_pan": "甩镜",
+        "beat_drop": "卡点换景",
+        "throw_catch": "抛接",
+        "freeze_fakeout": "定格转折"
+      }
+    },
+    "patterns": {
+      "problem": "问题",
+      "result_first": "先看结果",
+      "contrarian": "唱反调",
+      "pov": "第一视角",
+      "silent_demo": "无声演示",
+      "trend_bridge": "趋势桥接"
     },
     "video": {
       "label": "AI 视频",

@@ -1,4 +1,4 @@
-# TASKS — Phase 7: SYB v1 (the owner's build spec)
+# TASKS — Phase 7: ScaleX v1 (the owner's build spec)
 
 **Opened 2026-11-10 by the owner.** The spec of record is
 `specs/syb-v1-build-spec.pdf` — sections 1–13, built in its §12 phase order,
@@ -46,7 +46,7 @@ table whose trigger refuses a laundered grade, `lib/connectors/contract.ts`,
       break, the daily chain head published to an append-only store
 - [x] **P7-36** `MeasurementRequiredError`: no plan, no run
 - [x] **P7-37** The headline counter (§3.4): losses in, inconclusive and
-      unmeasurable shown apart as "not yet proven", SYB's fee as its own line
+      unmeasurable shown apart as "not yet proven", ScaleX's fee as its own line
 - [x] **P7-38** Calibration score: median absolute forecast error over the
       trailing 20 closed plans, per business and globally
 
@@ -243,3 +243,52 @@ The same day the owner set the social cadence ("vids gotta get posted and tracke
 every 2 days"): a social channel's calendar slots are every second day from the
 plan's first Monday, where they were Monday, Wednesday and Friday
 (`lib/content/plan.ts` CADENCE `every_days`; the simulator counts 3.5 a week).
+
+## Hook patterns and the winner rule (owner, 2026-11-30: "now build the hook patterns and winner rule into the briefs")
+
+From the research of 2026-11-30 on short-video reach, cut to what ScaleX can measure.
+
+- [x] **HW-1** Every hook a creative brief writes names one opening pattern from a
+      closed list (`lib/content/hooks.ts`: problem, result first, contrarian, POV,
+      silent demo), and a brief's hooks use different ones. The prompt also asks
+      that the first shot show the product or the problem within 2 seconds.
+      Checked in code (`checkBrief`), like every other brief rule. D101.
+- [x] **HW-2** The winner rule (`lib/content/winners.ts`): each published video
+      against the business's own earlier videos at the same age (day 2, then
+      day 7), on reach (views on Facebook) and interactions per person reached.
+      Winner: both in the top quarter. Rework the body or the hook: one of them.
+      Drop: both below the median at day 7. Six earlier videos measured at that
+      age before any call. Arithmetic only.
+- [x] **HW-3** The calls reach the next brief: each pattern's record is a P
+      source, a pattern that won must be used by at least one hook, and one
+      dropped twice with no win is left out (unless that would leave fewer
+      patterns than a brief needs).
+- [ ] **HW-4** Read Instagram's `shares` and the Reels watch figures in the
+      per-post readback, and rank on sends per reach as the research advises.
+      Not built: each new metric must first be checked against a real Meta
+      answer, since one unsupported metric fails the whole insights call.
+- [ ] **HW-5** Show each video's call to the owner on /content or /studio.
+
+## Trend-bridge videos (owner, 2026-12-01: "yep build it")
+
+From the research of 2026-12-01 on trend-to-product videos and on what is legal.
+
+- [x] **TB-1** The trend-bridge brief (`lib/content/trend.ts`, D102). The team
+      names a trend and describes its format in words, with the day it was first
+      seen and a sound a brand may use. Refused: a trend first seen more than 7
+      days ago, a link, an @handle, or any other sound. Two or three variants,
+      each with a different transition from six (object match, palm cover, whip
+      pan, beat-drop change, throw and catch, freeze-frame turn). Checked in
+      code: 15 to 25 seconds; the product in frame in the first 2 seconds;
+      trend beats, one turn at 35 to 50% of the runtime, then product beats;
+      at least one product beat filmed for real; the product on screen at the
+      end; the bridge cites the trend and a fact about the product.
+- [x] **TB-2** Stored as a brief whose variants are hooks with pattern
+      `trend_bridge`, so "make this", the cutting room and AI video take it
+      unchanged. On /studio under the ordinary brief, in all seven languages.
+- [x] **TB-3** The 50/50 split: the calendar alternates a channel's video slots,
+      a problem-and-demo video first, then a trend bridge. The winner rule
+      scores `trend_bridge` like any opening and adds a line comparing the
+      trend-bridge videos with all the others.
+- [ ] **TB-4** Read Instagram's trending audio (`GET /ig_audio`, June 2026) to
+      suggest sounds. Needs the Meta app's permission for it checked first.

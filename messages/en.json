@@ -5928,7 +5928,8 @@
       "voice": "YOUR WORDS",
       "post": "YOUR POST",
       "competitor": "COMPETITOR",
-      "ad": "NICHE AD"
+      "ad": "NICHE AD",
+      "trend": "TREND"
     },
     "notice": {
       "readNow": "Read the Ad Library just now.",
@@ -6005,7 +6006,46 @@
       "proposing": "Proposing…",
       "make": "Make this",
       "watching": "Still watching until {day}; nothing is proposed before then.",
-      "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room."
+      "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room.",
+      "opening": "Opening: {name}"
+    },
+    "trend": {
+      "title": "Or start from a trend",
+      "lede": "Describe a format people already know, and I write two or three versions that open on it and turn into your product. Describe it in words: I never use another creator’s video, face or name.",
+      "name": "The trend’s name",
+      "namePlaceholder": "e.g. Pinterest vs reality",
+      "format": "What happens in it",
+      "formatPlaceholder": "e.g. A perfect photo, then the messy real attempt, side by side",
+      "firstSeen": "First seen",
+      "firstSeenNote": "Trends fade within days, so I only write for one first seen in the last {days} days.",
+      "sound": "Sound",
+      "sounds": {
+        "business_library": "A track cleared for brands",
+        "original_audio": "Your own audio",
+        "voice_only": "Voice only, no music"
+      },
+      "soundNote": "Most trending songs aren’t cleared for brands, and a video that uses one can’t be boosted.",
+      "write": "Write a trend bridge",
+      "writing": "Writing…",
+      "cardTrend": "Trend: {name}, first seen {day}",
+      "transition": "Transition: {name}",
+      "bridge": "The turn: {bridge}",
+      "transitions": {
+        "object_match": "Object match cut",
+        "palm_cover": "Palm cover",
+        "whip_pan": "Whip pan",
+        "beat_drop": "Beat-drop change",
+        "throw_catch": "Throw and catch",
+        "freeze_fakeout": "Freeze-frame turn"
+      }
+    },
+    "patterns": {
+      "problem": "Problem",
+      "result_first": "Result first",
+      "contrarian": "Contrarian",
+      "pov": "POV",
+      "silent_demo": "Silent demo",
+      "trend_bridge": "Trend bridge"
     },
     "video": {
       "label": "AI VIDEO",

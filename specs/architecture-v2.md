@@ -1,7 +1,7 @@
-# SYB architecture v2 — the five subsystems
+# ScaleX architecture v2 — the five subsystems
 
 > **Superseded as the spec of record by `specs/syb-v1-build-spec.pdf`**
-> (the owner's full "SYB v1 build spec", Nov 9 2026, received 2026-11-10).
+> (the owner's full "ScaleX v1 build spec", Nov 9 2026, received 2026-11-10).
 > Section 2 below is that spec's section 2. Where a decision here conflicts
 > with the full spec, the full spec wins; the "Decisions after the full
 > spec" list at the end says which ones changed and records the owner's
@@ -30,7 +30,7 @@ Tests for the acceptance criteria are written before the implementation.
 
 Five subsystems, one dependency chain. The Proof Ledger sits at the centre:
 every other subsystem either writes to it or reads from it, and nothing in
-SYB may change the outside world without passing through it.
+ScaleX may change the outside world without passing through it.
 
 Call order for any agent action, with no exception path:
 
@@ -129,7 +129,7 @@ binding until the owner changes it here.
 - **D15 — reading peer benchmarks** needs no opt-in; contributing does. A
   business is never part of its own cohort.
 - **D16 — a purchase order's write consent is its approval.** It goes out from
-  SYB's own email service, with no account of the business's to connect, so
+  ScaleX's own email service, with no account of the business's to connect, so
   ComplianceGate's write-consent rule doesn't apply to it.
 - **D17 — a stop pressed mid-flight** is caught by the ladder (every station is
   already 1) before anything is claimed, and reported as the stop.
@@ -224,7 +224,7 @@ binding until the owner changes it here.
   `expected_effect_eur` and the rest are `*_minor` with the plan's
   `currency` (CLAUDE.md rule 1); nothing is converted, and the counter sums
   per currency.
-- **D29 — designs SYB can't run yet aren't claimed.** §3.3's preference
+- **D29 — designs ScaleX can't run yet aren't claimed.** §3.3's preference
   table is data (`DESIGN_PREFERENCE`); no holdout, split or switchback is
   built yet, so every plan is pre/post (grade C at best) or unmeasurable,
   with the downgrade's reason recorded on the plan.
@@ -247,8 +247,8 @@ The owner's multi-market spec (Parts A–E) and their answers of 2026-11-10:
 clean ledger rebuild, placeholder quotas, segments "by form, then staff",
 screenshot slots for the NAV guide.
 
-- **D39 — SYB's own spend caps stay in euros.** The support, review and
-  follow-up budgets are SYB's own money, kept in SYB's books in EUR; saying
+- **D39 — ScaleX's own spend caps stay in euros.** The support, review and
+  follow-up budgets are ScaleX's own money, kept in ScaleX's books in EUR; saying
   "this month's support budget (€5) is spent" is not a converted figure of
   the business's. A business's own money is never shown converted.
 - **D40 — the ledger's clean rebuild.** The v1 ledger tables were never
@@ -280,7 +280,7 @@ screenshot slots for the NAV guide.
   235 Ft per euro of list price) to §7.5's €39 / €29 / €22: 9 000, 7 000 and
   5 000 Ft. Seeded off, for the owner to confirm.
 - **D48 — known gap: the LLM cost meter** estimates EUR from USD prices with
-  a fixed rate in lib/llm/pricing.ts. It is SYB's internal cost estimate, not
+  a fixed rate in lib/llm/pricing.ts. It is ScaleX's internal cost estimate, not
   a business's money; moving it to stored ECB rates is a follow-up.
   *Closed in Phase 3 (2026-11-12):* the meter loads the stored ECB USD rate
   once a day and prices with it; the fixed rate is only the fallback while
@@ -288,10 +288,10 @@ screenshot slots for the NAV guide.
 
 ## Decisions taken building Phase 2 (2026-11-10)
 
-- **D34 — what a standing rule's expiry does.** An "allow" widens what SYB
+- **D34 — what a standing rule's expiry does.** An "allow" widens what ScaleX
   may do, so once expired it stops applying; a "forbid" or
   "require_approval" narrows it, so it keeps binding past its date, still
-  flagged for renewal, rather than loosening SYB's leash by the calendar.
+  flagged for renewal, rather than loosening ScaleX's leash by the calendar.
   Rules surface for renewal in their last 14 days. The owner's free-text
   boundaries (Phase 3 rule 14's hard limits) stay the owner's never-list.
 - **D35 — where the 30-day shadow period starts.** A business's shadow
@@ -359,7 +359,7 @@ screenshot slots for the NAV guide.
   still publishes), and a cohort widens by cutting it: "56.30" → "56.3" →
   "56". A type broader than any 2-digit division (construction, professional
   services, logistics, manufacturing) is held at its section letter, its only
-  level. "other" has no cohort. Each code is SYB's reading, for the owner to
+  level. "other" has no cohort. Each code is ScaleX's reading, for the owner to
   correct.
 - **D57 — contribution on by default (§5.5), supersedes D7.** The consent
   table is kept and reread: a business's latest row decides, a live row is in,
@@ -401,7 +401,7 @@ screenshot slots for the NAV guide.
   revenue band (§5.1's yearly bands ÷ 12), headcount, one channel question,
   and one operations question chosen by sector group. The one leak is the
   first rule that holds, priced as the band's midpoint × a low and a high
-  rate. Every rate is SYB's rule of thumb, labelled grade D and "your
+  rate. Every rate is ScaleX's rule of thumb, labelled grade D and "your
   estimate", with the rate shown, for the owner to correct. The euro range
   is in euro, as §8.1 says. The peer comparison is revenue per person from
   the live cohort, in euro only. The lead keeps the answers and the result,
@@ -443,7 +443,7 @@ screenshot slots for the NAV guide.
   `lib/partners` puts it in its WHERE or asks it first, and nothing caches
   its answer, so a revocation applies to the very next request. A trigger
   lets a granted mandate change in one way only: its revocation, set once.
-- **D70 — partners act as themselves.** A firm member is an ordinary SYB
+- **D70 — partners act as themselves.** A firm member is an ordinary ScaleX
   user acting through their own session, never through the client's door.
   Their firm role (principal, manager, staff) decides what they may do in
   the console; the client's mandate decides what they may do in the
@@ -452,9 +452,9 @@ screenshot slots for the NAV guide.
   holds: a named human). Every partner action writes a `partner_action`
   entry whose reference keeps the firm readable.
 - **D71 — a client grants from the email with no account beforehand.** The
-  emailed link proves the address. With no SYB user for it, the grant makes
+  emailed link proves the address. With no ScaleX user for it, the grant makes
   the business and its owner and signs them in on the connections page. An
-  address that already uses SYB grants from Settings → Firms with access,
+  address that already uses ScaleX grants from Settings → Firms with access,
   signed in, for the business it chooses.
 - **D72 — the book's money and order.** A leak's money shows only at
   Diagnosis Grade A or B, as on the owner's report (§6.2). Money stays per
@@ -463,7 +463,7 @@ screenshot slots for the NAV guide.
   proof ledger (§7.4) is per quarter and per currency.
 - **D73 — the sender domain is stored, not used yet.** A firm's emails go
   out from a domain only after it is verified with the email provider;
-  until then SYB's own sender is used and the domain is kept.
+  until then ScaleX's own sender is used and the domain is kept.
 - **D74 — the 30-minute onboarding is a timed test with a person**, like
   P0-71. The automated part (40 clients imported, asked and emailed in
   their languages) runs in seconds in the test suite.
@@ -516,11 +516,11 @@ screenshot slots for the NAV guide.
   The strictest version is the only version: every country, every call.
 - **D83 — the no-record path came first.** A refused call is listened to by
   keypad only, never by speech; it can be put through to a person by keypad
-  (never recorded), or ends politely. Not even SYB's own lines are kept as a
+  (never recorded), or ends politely. Not even ScaleX's own lines are kept as a
   transcript, and speech that arrives anyway is dropped unread — the call
   completes with no transcript and no audio. A late 1 can't change it.
 - **D84 — ContentLabeller is lib/compliance/labeller.ts**, the one statement
-  of how SYB marks what a model made: the in-file stamp for images and video
+  of how ScaleX marks what a model made: the in-file stamp for images and video
   (unchanged, at render), a C2PA-style provenance manifest on every labelling
   record (generator, digital source type, visible label, method, standard,
   file hash), and an `X-AI-Generated` header on every AI-drafted email (the
@@ -532,7 +532,7 @@ screenshot slots for the NAV guide.
   none to recompute) and the request is in the decision log. A person removes
   the data and stamps completed_at — a whole-business deletion is not run by
   a button.
-- **D86 — voiceprints don't exist in SYB.** §9.4 asks that enrolment sit
+- **D86 — voiceprints don't exist in ScaleX.** §9.4 asks that enrolment sit
   behind its own flag, off by default, with nothing depending on it; there is
   no voiceprint code at all, and a source scan keeps it that way until a
   decision says otherwise.
@@ -733,5 +733,28 @@ the defaults to its five open questions; the defaults are taken as D91.
   `_by`, `_reason`; migration 0133). The owner decided it on 2026-11-30 ("Yes,
   build it") for the team's own three-to-four-week dropshipping test. A marked
   store defaults to station 3; promotion, the tier's ceiling, the stop, the watch
-  and every consent are unchanged. The mark is how SYB treats its own test, not
+  and every consent are unchanged. The mark is how ScaleX treats its own test, not
   a fact about the business, so it is not a `Field<T>`.
+
+- **D101. Briefs name their opening, and the business's own videos decide what wins.**
+  The owner asked on 2026-11-30 for the hook patterns and the winner rule in the
+  briefs. A hook's pattern is one of a closed list and a brief tests different
+  ones. A "social proof" opening is left out of the list because no brief source
+  carries a real customer's words and a brief never invents a testimonial. The
+  winner rule compares a video only with the same business's earlier videos at
+  the same age, never with outside benchmarks, which the research found to be
+  mostly vendors' paid-ad figures. It ranks reach and interactions per reach,
+  because those are what the readback measures today; sends and the three-second
+  view rate are named as not read yet (TASKS-PHASE7.md HW-4).
+
+- **D102. Trend-bridge videos recreate a trend, never reuse one.** The owner
+  asked on 2026-12-01 for videos that open on a trend the audience knows and
+  turn into the product. The research found that reusing a creator's clip costs
+  Instagram's original-content ranking (April 2026), is a copyright risk in an
+  ad, and breaks the rights promise in Higgsfield's terms, and that most trending
+  songs can't be used by a brand or boosted. So the trend is described in words
+  and recreated; links and @handles are refused; the sound is one a brand may
+  use; and a trend older than 7 days is refused because the median trend lasts
+  days. AI never shows the product doing its job. The research found no
+  independent evidence that trend videos sell better than a straight demo, so
+  the calendar alternates the two and the winner rule compares them.

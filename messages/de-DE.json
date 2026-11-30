@@ -5928,7 +5928,8 @@
       "voice": "IHRE WORTE",
       "post": "IHR BEITRAG",
       "competitor": "WETTBEWERBER",
-      "ad": "NISCHEN-ANZEIGE"
+      "ad": "NISCHEN-ANZEIGE",
+      "trend": "TREND"
     },
     "notice": {
       "readNow": "Die Werbebibliothek wurde gerade gelesen.",
@@ -6005,7 +6006,46 @@
       "proposing": "Wird vorgeschlagen…",
       "make": "Umsetzen",
       "watching": "Beobachtung läuft noch bis {day}; bis dahin wird nichts vorgeschlagen.",
-      "makeNote": "Legt diese Drehliste unter „Wartet auf Sie“ ab. Nach der Freigabe wird daraus ein Eintrag „zum Drehen“; Ihr Filmmaterial geht in den Schneideraum."
+      "makeNote": "Legt diese Drehliste unter „Wartet auf Sie“ ab. Nach der Freigabe wird daraus ein Eintrag „zum Drehen“; Ihr Filmmaterial geht in den Schneideraum.",
+      "opening": "Einstieg: {name}"
+    },
+    "trend": {
+      "title": "Oder mit einem Trend beginnen",
+      "lede": "Beschreiben Sie ein Format, das die Leute schon kennen, und ich schreibe zwei oder drei Fassungen, die damit beginnen und dann zu Ihrem Produkt wechseln. Beschreiben Sie es in Worten: Ich verwende nie das Video, das Gesicht oder den Namen anderer Creator.",
+      "name": "Name des Trends",
+      "namePlaceholder": "z. B. Pinterest gegen Realität",
+      "format": "Was darin passiert",
+      "formatPlaceholder": "z. B. Ein perfektes Foto, dann der chaotische echte Versuch, nebeneinander",
+      "firstSeen": "Zuerst gesehen am",
+      "firstSeenNote": "Trends verblassen innerhalb weniger Tage, deshalb schreibe ich nur für einen, der in den letzten {days} Tagen zuerst gesehen wurde.",
+      "sound": "Ton",
+      "sounds": {
+        "business_library": "Ein für Marken freigegebener Titel",
+        "original_audio": "Ihr eigener Ton",
+        "voice_only": "Nur Stimme, keine Musik"
+      },
+      "soundNote": "Die meisten Trend-Songs sind für Marken nicht freigegeben, und ein Video damit kann nicht beworben werden.",
+      "write": "Trend-Brücke schreiben",
+      "writing": "Wird geschrieben…",
+      "cardTrend": "Trend: {name}, zuerst gesehen am {day}",
+      "transition": "Übergang: {name}",
+      "bridge": "Die Wende: {bridge}",
+      "transitions": {
+        "object_match": "Objekt-Match-Schnitt",
+        "palm_cover": "Hand vor der Linse",
+        "whip_pan": "Reißschwenk",
+        "beat_drop": "Wechsel auf den Beat",
+        "throw_catch": "Werfen und Fangen",
+        "freeze_fakeout": "Standbild-Wende"
+      }
+    },
+    "patterns": {
+      "problem": "Problem",
+      "result_first": "Ergebnis zuerst",
+      "contrarian": "Gegenthese",
+      "pov": "POV",
+      "silent_demo": "Stumme Vorführung",
+      "trend_bridge": "Trend-Brücke"
     },
     "video": {
       "label": "KI-VIDEO",

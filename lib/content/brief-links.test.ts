@@ -19,9 +19,14 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
     ...over,
   },
   offer: { text: "A beginner class for two", cites: [] },
+  trend: null,
   hooks: [
     {
       index: 0,
+      pattern: null,
+      pattern_name: null,
+      transition: null,
+      bridge: null,
       hook: "Your first bowl, in one afternoon",
       script: "Script one.",
       seconds: 20,
@@ -30,6 +35,10 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
     },
     {
       index: 1,
+      pattern: null,
+      pattern_name: null,
+      transition: null,
+      bridge: null,
       hook: "Date night, but muddy",
       script: "Script two.",
       seconds: 15,

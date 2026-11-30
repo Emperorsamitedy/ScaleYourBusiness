@@ -5928,7 +5928,8 @@
       "voice": "SAJÁT SZAVAI",
       "post": "SAJÁT BEJEGYZÉS",
       "competitor": "VERSENYTÁRS",
-      "ad": "PIACI HIRDETÉS"
+      "ad": "PIACI HIRDETÉS",
+      "trend": "TREND"
     },
     "notice": {
       "readNow": "Épp most olvastam be a Hirdetéstárat.",
@@ -6005,7 +6006,46 @@
       "proposing": "Javaslattétel…",
       "make": "Elkészítés",
       "watching": "A figyelés még tart, vége: {day}; addig semmit sem javaslok.",
-      "makeNote": "Ezt a felvételi listát az Önre vár részbe teszi. Jóváhagyás után „ezt vegye fel” elem lesz belőle; a felvételei a vágószobába kerülnek."
+      "makeNote": "Ezt a felvételi listát az Önre vár részbe teszi. Jóváhagyás után „ezt vegye fel” elem lesz belőle; a felvételei a vágószobába kerülnek.",
+      "opening": "Nyitás: {name}"
+    },
+    "trend": {
+      "title": "Vagy induljon egy trendből",
+      "lede": "Írjon le egy formátumot, amelyet az emberek már ismernek, és két vagy három változatot írok, amelyek ezzel kezdődnek, majd átváltanak az Ön termékére. Szavakkal írja le: soha nem használom más alkotó videóját, arcát vagy nevét.",
+      "name": "A trend neve",
+      "namePlaceholder": "pl. Pinterest kontra valóság",
+      "format": "Mi történik benne",
+      "formatPlaceholder": "pl. Egy tökéletes fotó, majd a kusza valódi próbálkozás, egymás mellett",
+      "firstSeen": "Először látva",
+      "firstSeenNote": "A trendek napok alatt elhalványulnak, ezért csak olyanhoz írok, amelyet az elmúlt {days} napban láttak először.",
+      "sound": "Hang",
+      "sounds": {
+        "business_library": "Márkák számára engedélyezett zeneszám",
+        "original_audio": "Saját hang",
+        "voice_only": "Csak beszéd, zene nélkül"
+      },
+      "soundNote": "A legtöbb felkapott dal márkák számára nem engedélyezett, és az ilyen dalt használó videó nem hirdethető.",
+      "write": "Trendhíd írása",
+      "writing": "Írás…",
+      "cardTrend": "Trend: {name}, először látva: {day}",
+      "transition": "Átmenet: {name}",
+      "bridge": "A fordulat: {bridge}",
+      "transitions": {
+        "object_match": "Tárgyillesztéses vágás",
+        "palm_cover": "Tenyér a lencse előtt",
+        "whip_pan": "Gyors svenk",
+        "beat_drop": "Váltás az ütemre",
+        "throw_catch": "Dobás és elkapás",
+        "freeze_fakeout": "Kimerevített fordulat"
+      }
+    },
+    "patterns": {
+      "problem": "Probléma",
+      "result_first": "Eredmény előbb",
+      "contrarian": "Ellenvélemény",
+      "pov": "POV",
+      "silent_demo": "Néma bemutató",
+      "trend_bridge": "Trendhíd"
     },
     "video": {
       "label": "MI-VIDEÓ",

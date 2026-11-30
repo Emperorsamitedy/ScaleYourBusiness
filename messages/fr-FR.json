@@ -5928,7 +5928,8 @@
       "voice": "VOS MOTS",
       "post": "VOTRE PUBLICATION",
       "competitor": "CONCURRENT",
-      "ad": "PUB DE LA NICHE"
+      "ad": "PUB DE LA NICHE",
+      "trend": "TENDANCE"
     },
     "notice": {
       "readNow": "Bibliothèque publicitaire lue à l’instant.",
@@ -6005,7 +6006,46 @@
       "proposing": "Proposition en cours…",
       "make": "Le réaliser",
       "watching": "Observation en cours jusqu’au {day} ; rien n’est proposé avant.",
-      "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle devient un élément « à filmer » ; vos images partent en salle de montage."
+      "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle devient un élément « à filmer » ; vos images partent en salle de montage.",
+      "opening": "Ouverture : {name}"
+    },
+    "trend": {
+      "title": "Ou partir d’une tendance",
+      "lede": "Décrivez un format que les gens connaissent déjà, et j’écris deux ou trois versions qui s’ouvrent dessus puis passent à votre produit. Décrivez-le avec des mots : je n’utilise jamais la vidéo, le visage ni le nom d’un autre créateur.",
+      "name": "Le nom de la tendance",
+      "namePlaceholder": "p. ex. Pinterest contre la réalité",
+      "format": "Ce qui s’y passe",
+      "formatPlaceholder": "p. ex. Une photo parfaite, puis le vrai essai brouillon, côte à côte",
+      "firstSeen": "Vue pour la première fois le",
+      "firstSeenNote": "Les tendances s’éteignent en quelques jours : je n’écris que pour une tendance vue pour la première fois dans les {days} derniers jours.",
+      "sound": "Son",
+      "sounds": {
+        "business_library": "Un morceau autorisé pour les marques",
+        "original_audio": "Votre propre son",
+        "voice_only": "Voix seule, sans musique"
+      },
+      "soundNote": "La plupart des chansons à la mode ne sont pas autorisées pour les marques, et une vidéo qui en utilise une ne peut pas être sponsorisée.",
+      "write": "Écrire un pont de tendance",
+      "writing": "Rédaction…",
+      "cardTrend": "Tendance : {name}, vue pour la première fois le {day}",
+      "transition": "Transition : {name}",
+      "bridge": "Le tournant : {bridge}",
+      "transitions": {
+        "object_match": "Raccord sur objet",
+        "palm_cover": "Paume sur l’objectif",
+        "whip_pan": "Panoramique filé",
+        "beat_drop": "Changement sur le temps fort",
+        "throw_catch": "Lancer et rattraper",
+        "freeze_fakeout": "Tournant sur arrêt sur image"
+      }
+    },
+    "patterns": {
+      "problem": "Problème",
+      "result_first": "Résultat d’abord",
+      "contrarian": "À contre-courant",
+      "pov": "POV",
+      "silent_demo": "Démo muette",
+      "trend_bridge": "Pont de tendance"
     },
     "video": {
       "label": "VIDÉO IA",

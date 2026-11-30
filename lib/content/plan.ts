@@ -103,8 +103,21 @@ export interface PlannedItem {
   goal_id: string | null;
   focus: string;
   brief: string;
+  /**
+   * D102: a video slot's angle. The calendar alternates them on each channel,
+   * a straight demo first, so the winner rule can compare the two (the 50/50
+   * split the research of 2026-12-01 advised for a new account).
+   */
+  angle?: VideoAngle;
   /** Field keys and entity ids this slot rests on. */
   evidence: string[];
+}
+
+export type VideoAngle = "demo" | "trend_bridge";
+
+/** Pure: the angle of a channel's nth video slot in a plan (0-based): demo, trend, demo, … */
+export function videoAngle(n: number): VideoAngle {
+  return n % 2 === 0 ? "demo" : "trend_bridge";
 }
 
 /** Offsets from the Monday start: Mon/Wed/Fri first, then Tue/Thu/Sat/Sun. */
@@ -220,6 +233,7 @@ export async function proposeContentPlan(
   start.setUTCDate(start.getUTCDate() + ((8 - start.getUTCDay()) % 7 || 7));
 
   const items: PlannedItem[] = [];
+  const videoSlots = new Map<string, number>();
   for (let week = 0; week < weeks; week++) {
     for (const channel of plannable) {
       const cadence = CADENCE[channel.type as keyof typeof CADENCE];
@@ -228,6 +242,13 @@ export async function proposeContentPlan(
         const day = new Date(start);
         day.setUTCDate(day.getUTCDate() + offset);
         const goal = goals[items.length % Math.max(goals.length, 1)] ?? null;
+        const what = focus?.name ?? "the business";
+        let angle: VideoAngle | undefined;
+        if (cadence.format === "short_video") {
+          const n = videoSlots.get(channel.channel_id) ?? 0;
+          videoSlots.set(channel.channel_id, n + 1);
+          angle = videoAngle(n);
+        }
         items.push({
           date: day.toISOString().slice(0, 10),
           channel_id: channel.channel_id,
@@ -238,9 +259,12 @@ export async function proposeContentPlan(
           brief:
             cadence.format === "email"
               ? `One useful email about ${focus?.name ?? "the business"}, serving: ${goal?.statement ?? "the owner's stated direction"}.`
-              : cadence.format === "short_video"
-                ? `A short vertical video about ${focus?.name ?? "the business"}: real footage, owner's voice.`
-                : `A post about ${focus?.name ?? "the business"}, in the owner's voice.`,
+              : angle === "trend_bridge"
+                ? `A trend-bridge video about ${what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into ${what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.`
+                : angle === "demo"
+                  ? `A problem-and-demo video about ${what}: the problem in the first 2 seconds, then ${what} solving it, filmed for real, in the owner's voice.`
+                  : `A post about ${what}, in the owner's voice.`,
+          ...(angle ? { angle } : {}),
           evidence: [
             `channels.${channel.channel_id}.type`,
             ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
