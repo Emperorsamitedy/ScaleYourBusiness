@@ -8,6 +8,14 @@
 // and matches work sits folded under "How this works" (decluttered
 // 2026-11-09 on the owner's instruction).
 //
+// With context (2026-11-30, the owner: screens that open empty "look fake"):
+// before any price is read, the screen opens on what Lex already knows. The
+// title counts the competitors, a line says what a read will do and which
+// can be read now; a competitor's ads from the last Ad Library read (Ads and
+// videos) stand under its name; one with no website gets a box to add it;
+// and the owner's own prices sit ready for theirs. Nothing is invented: the
+// ads are the read's own words, dated.
+//
 // L-3b (TASKS-LANGUAGES.md): the screen's own words are the "competitors"
 // catalogue; figures, money and dates in the reader's locale, each price in
 // its own currency. What the read found (their offer names, a change's
@@ -21,6 +29,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ChangeFlag } from "../../lib/competitors/changes";
 import type {
+  CompetitorAds,
   CompetitorCard,
   CompetitorsView,
   PriceRow,
@@ -121,6 +130,100 @@ function readWords(
   return { state: "read", text: tr("read.done", { day: at }) };
 }
 
+/** Nothing has been read from any competitor yet: the screen speaks from what it already knows. */
+export function nothingRead(view: CompetitorsView): boolean {
+  return (
+    view.competitors.length > 0 &&
+    view.rows.length === 0 &&
+    view.competitors.every((c) => c.read.state === "unread")
+  );
+}
+
+/** "Facebook and Instagram", in the reader's language. */
+function platformsText(platforms: readonly string[], locale: AppLocale): string {
+  const named = platforms.map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+  try {
+    return new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(named);
+  } catch {
+    return named.join(", ");
+  }
+}
+
+/** What the last Ad Library read found for one competitor, or that it found nothing. */
+function AdNote({ c, ads }: { c: CompetitorCard; ads: CompetitorAds | undefined }) {
+  const p = useTr("competitors.plain");
+  const pr = useTranslations("competitors.plain");
+  if (!ads || ads.read_at === null) return null;
+  const g = ads.groups.find((x) => x.competitor_id === c.id);
+  const day = dayText(ads.read_at, p.locale);
+  if (!g) {
+    return ads.searched.includes(c.id) ? (
+      <p className="cp-ad-none">{p.tr("ad.none", { day })}</p>
+    ) : null;
+  }
+  return (
+    <div className="cp-ad">
+      <p>
+        {pr.rich(g.active ? "ad.running" : "ad.ran", {
+          days: num(g.running_days, 0, p.locale),
+          since: dayText(g.started, p.locale),
+          versions: g.versions,
+          platforms: platformsText(g.platforms, p.locale),
+          b: (x) => <b>{x}</b>,
+        })}
+        {g.offer && <> {g.offer}</>}
+      </p>
+      {g.hook && <p className="cp-quote">{p.tr("ad.quote", { hook: g.hook })}</p>}
+      <p className="cp-src">{p.tr("ad.source", { day })}</p>
+    </div>
+  );
+}
+
+/** A competitor with only a name: one box for its website, saved as an edit. */
+function AddSite({
+  c,
+  onSave,
+}: {
+  c: CompetitorCard;
+  onSave: (url: string) => Promise<string | null>;
+}) {
+  const p = useTr("competitors.plain").tr;
+  const { tr } = useTr("competitors");
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (url.trim() === "") return;
+    setBusy(true);
+    setError(await onSave(url.trim()));
+    setBusy(false);
+  };
+  return (
+    <form className="cp-addsite" onSubmit={submit}>
+      <p className="cp-src">{p("noSite")}</p>
+      <div className="cp-addsite-row">
+        <input
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder={tr("form.websitePlaceholder")}
+          aria-label={p("siteLabel", { name: c.name })}
+          inputMode="url"
+          autoComplete="off"
+        />
+        <button type="submit" className="act" disabled={busy || url.trim() === ""}>
+          {busy ? tr("form.saving") : p("addSite")}
+        </button>
+      </div>
+      {error && (
+        <p className="cp-error" role="alert">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}
+
 /* ── the add / edit form ── */
 
 interface Draft {
@@ -218,18 +321,21 @@ function CompetitorForm({
 
 function WatchList({
   view,
+  ads,
   reading,
   onRead,
   onSave,
   onRemove,
 }: {
   view: CompetitorsView;
+  ads: CompetitorAds | undefined;
   reading: string | null;
   onRead: (id: string) => void;
   onSave: (id: string | null, d: Draft) => Promise<string | null>;
   onRemove: (id: string) => void;
 }) {
   const { tr, locale } = useTr("competitors");
+  const p = useTr("competitors.plain").tr;
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const list = view.competitors;
   return (
@@ -282,19 +388,26 @@ function WatchList({
                   <div className="cp-row">
                     <div className="cp-who">
                       <strong>{c.name}</strong>
-                      <span className="cp-src">
-                        {[...new Set([host(c.url), host(c.listing_url)].filter(Boolean))].join(
-                          " · ",
-                        ) || tr("watch.noPagesListed")}
-                        {c.pages > 0 && ` · ${tr("watch.pages", { count: c.pages })}`}
-                      </span>
+                      {c.pages > 0 && (
+                        <span className="cp-src">
+                          {[...new Set([host(c.url), host(c.listing_url)].filter(Boolean))].join(
+                            " · ",
+                          )}
+                          {` · ${tr("watch.pages", { count: c.pages })}`}
+                        </span>
+                      )}
+                      <AdNote c={c} ads={ads} />
+                      {c.pages === 0 && (
+                        <AddSite c={c} onSave={(url) => onSave(c.id, { ...draftOf(c), url })} />
+                      )}
                     </div>
                     <div className="cp-state">
                       {busy ? (
                         <span className="live">
                           <span className="live-dot" aria-hidden="true" /> {tr("watch.reading")}
                         </span>
-                      ) : (
+                      ) : c.pages === 0 ? null : (
+                        // A competitor with no pages says so in its own box, beside its name.
                         <span className={`cp-read ${w.state}`} title={w.title}>
                           {w.text}
                         </span>
@@ -317,14 +430,16 @@ function WatchList({
                       </span>
                     </div>
                     <div className="cp-row-acts">
-                      <button
-                        type="button"
-                        className="act"
-                        disabled={busy || reading !== null || c.pages === 0}
-                        onClick={() => onRead(c.id)}
-                      >
-                        {tr("watch.readNow")}
-                      </button>
+                      {c.pages > 0 && (
+                        <button
+                          type="button"
+                          className={c.read.state === "unread" ? "act solid" : "act"}
+                          disabled={busy || reading !== null}
+                          onClick={() => onRead(c.id)}
+                        >
+                          {c.read.state === "unread" ? p("readFirst") : tr("watch.readNow")}
+                        </button>
+                      )}
                       <button type="button" className="act" onClick={() => setEditing(c.id)}>
                         {tr("watch.edit")}
                       </button>
@@ -377,6 +492,40 @@ function priceCell(r: Pick<PriceRow, "their_price" | "from">, tr: Tr, locale: Ap
   return r.from ? tr("prices.from", { price }) : price;
 }
 
+/** Before any price is read: the owner's own prices, each with room for theirs. */
+function OwnPrices({ view }: { view: CompetitorsView }) {
+  const { locale } = useTr("competitors");
+  const p = useTr("competitors.plain").tr;
+  return (
+    <SheetCard title={p("own.title")} meta={p("own.meta")}>
+      <div className="cp-table-wrap">
+        <table className="rt cp-table cp-own">
+          <thead>
+            <tr>
+              <th scope="col">{p("own.what")}</th>
+              <th scope="col" className="num">
+                {p("own.yours")}
+              </th>
+              <th scope="col">{p("own.theirs")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {view.own_offers.map((o) => (
+              <tr key={o.id}>
+                <th scope="row">{o.name}</th>
+                <td className="num">
+                  {o.price ? moneyText(o.price.amount_minor, o.price.currency, locale) : "-"}
+                </td>
+                <td className="cp-src">{p("own.notRead")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </SheetCard>
+  );
+}
+
 function PriceTable({
   view,
   onMatch,
@@ -387,6 +536,9 @@ function PriceTable({
   const { tr, locale } = useTr("competitors");
   const t = useTranslations("competitors");
   const rows = view.rows.slice(0, 80);
+  if (view.rows.length === 0 && view.competitors.length > 0 && view.own_offers.length > 0) {
+    return <OwnPrices view={view} />;
+  }
   if (view.rows.length === 0) {
     return (
       <SheetCard label={tr("prices.label")} title={tr("prices.noneTitle")}>
@@ -496,19 +648,46 @@ function PriceTable({
 function Frame({
   title,
   aside,
+  lede,
   children,
 }: {
   title: ReactNode;
   aside?: ReactNode;
+  /** One line under the title: what a read does, and what can be read now. */
+  lede?: ReactNode;
   children?: ReactNode;
 }) {
   const { tr } = useTr("competitors");
   return (
     <main className="screen cp-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+        {lede && <p className="ph-lede">{lede}</p>}
+      </PageHead>
       {children}
     </main>
   );
+}
+
+/** The line under the title before anything is read. */
+export function plainLede(
+  view: CompetitorsView,
+  tr: Tr = englishTr("competitors.plain"),
+  locale: AppLocale = "en",
+): string {
+  const readable = view.competitors.filter((c) => c.pages > 0).map((c) => c.name);
+  const missing = view.competitors.filter((c) => c.pages === 0).length;
+  const parts = [tr("lede.base")];
+  if (readable.length > 0) {
+    let names = readable.join(", ");
+    try {
+      names = new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(readable);
+    } catch {
+      // the plain join stands
+    }
+    parts.push(tr("lede.readable", { names, count: readable.length }));
+  }
+  if (missing > 0) parts.push(tr("lede.missing", { count: missing }));
+  return parts.join(" ");
 }
 
 async function errorOf(res: Response, tr: Tr): Promise<string> {
@@ -523,7 +702,8 @@ async function errorOf(res: Response, tr: Tr): Promise<string> {
 export function CompetitorsScreen() {
   const { tr, locale } = useTr("competitors");
   const t = useTranslations("competitors");
-  const [view, setView] = useState<CompetitorsView | null>(null);
+  const p = useTr("competitors.plain").tr;
+  const [view, setView] = useState<(CompetitorsView & { ads?: CompetitorAds }) | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [reading, setReading] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -533,7 +713,7 @@ export function CompetitorsScreen() {
       const res = await fetch("/api/competitors");
       if (res.status === 401) return setFailed("signed_out");
       if (!res.ok) return setFailed("error");
-      setView((await res.json()) as CompetitorsView);
+      setView((await res.json()) as CompetitorsView & { ads?: CompetitorAds });
     } catch {
       setFailed("error");
     }
@@ -599,16 +779,28 @@ export function CompetitorsScreen() {
   }
   if (!view) return <Frame title={tr("screen.loading")} />;
 
+  const fresh = nothingRead(view);
   return (
-    <Frame title={headline(view, tr, locale)} aside={tr("aside")}>
+    <Frame
+      title={fresh ? p("title", { count: view.competitors.length }) : headline(view, tr, locale)}
+      aside={fresh ? undefined : tr("aside")}
+      lede={fresh ? plainLede(view, p, locale) : undefined}
+    >
       {notice && (
         <p className="cp-notice" role="status">
           {notice}
         </p>
       )}
-      <div className="cp-grid">
-        <WatchList view={view} reading={reading} onRead={read} onSave={save} onRemove={remove} />
-        <Changes view={view} />
+      <div className={fresh ? "cp-grid cp-one" : "cp-grid"}>
+        <WatchList
+          view={view}
+          ads={view.ads}
+          reading={reading}
+          onRead={read}
+          onSave={save}
+          onRemove={remove}
+        />
+        {!fresh && <Changes view={view} />}
       </div>
       <PriceTable view={view} onMatch={match} />
     </Frame>

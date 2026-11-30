@@ -120,3 +120,82 @@ export function inFileWord(
   if (row.in_file === null) return tr("exported.no");
   return tr(`exported.${row.in_file.format}`, { date: date(row.in_file.made_on) });
 }
+
+/* ── With context (2026-11-30, the owner: screens that open empty "look fake") ──
+   Before anything is prepared, the screen lists the bills the owner's own
+   costs list says are coming, each one ready to prepare. The days follow the
+   cash forecast's own rule (lib/cash/model): a monthly cost on the 1st, a
+   quarterly one on the 1st of January, April, July and October; a yearly
+   cost with no date is set aside, not listed. Nothing is paid from here. */
+
+export interface DueBill {
+  id: string;
+  label: string | null;
+  amount: Money;
+  /** The day it falls due, YYYY-MM-DD. */
+  on: string;
+  cadence: "monthly" | "quarterly";
+}
+
+const QUARTER_STARTS = new Set([1, 4, 7, 10]);
+
+/** Pure: the next 1st of a month on or after a day, in a month the test accepts. */
+function nextFirst(today: string, ok: (month: number) => boolean): string {
+  let y = Number(today.slice(0, 4));
+  let m = Number(today.slice(5, 7));
+  if (Number(today.slice(8, 10)) !== 1) m += 1;
+  for (let i = 0; i < 13; i++) {
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+    if (ok(m)) return `${y}-${String(m).padStart(2, "0")}-01`;
+    m += 1;
+  }
+  return today;
+}
+
+/** Pure: the next time each monthly or quarterly cost falls due, soonest first. */
+export function dueBills(
+  costs: readonly {
+    id: string;
+    label: string | null;
+    amount: Money | null;
+    cadence?: string | null;
+  }[],
+  today: string,
+): DueBill[] {
+  const out: DueBill[] = [];
+  for (const c of costs) {
+    if (!c.amount || (c.cadence !== "monthly" && c.cadence !== "quarterly")) continue;
+    out.push({
+      id: c.id,
+      label: c.label,
+      amount: c.amount,
+      cadence: c.cadence,
+      on: nextFirst(today, c.cadence === "monthly" ? () => true : (m) => QUARTER_STARTS.has(m)),
+    });
+  }
+  return out.sort(
+    (a, b) => a.on.localeCompare(b.on) || b.amount.amount_minor - a.amount.amount_minor,
+  );
+}
+
+/** Pure: the soonest day's bills in one currency: the head's figure. Null when there are none. */
+export function soonest(
+  bills: readonly DueBill[],
+): { on: string; total: Money; count: number } | null {
+  const first = bills[0];
+  if (!first) return null;
+  const same = bills.filter(
+    (b) => b.on === first.on && b.amount.currency === first.amount.currency,
+  );
+  return {
+    on: first.on,
+    count: same.length,
+    total: {
+      amount_minor: same.reduce((n, b) => n + b.amount.amount_minor, 0),
+      currency: first.amount.currency,
+    },
+  };
+}

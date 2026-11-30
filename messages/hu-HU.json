@@ -3613,6 +3613,41 @@
       "left": "Félbemaradt",
       "recovered": "Később befejeződött",
       "prior": "az előző {days, plural, one {# nap} other {# nap}}: {count}"
+    },
+    "plain": {
+      "title": "{count, plural, one {# kosár maradt} other {# kosár maradt}} a pénztárnál, de Lex még senkit sem tud emlékeztetni",
+      "lede": {
+        "neither": "Lex legutóbbi olvasása ({source}, {day}) {count, plural, one {# elhagyott kosarat} other {# elhagyott kosarat}} talált a pénztárnál. Az emlékeztetőhöz kell a vásárló e-mail-címe és az igenje a marketing e-mailekre, és Lexnek még egyik sincs meg.",
+        "noShopper": "Lex legutóbbi olvasása ({source}, {day}) {count, plural, one {# elhagyott kosarat} other {# elhagyott kosarat}} talált a pénztárnál. Az emlékeztetőhöz kell a vásárló e-mail-címe, és Lex még nem látja, kik ők.",
+        "noConsent": "Lex legutóbbi olvasása ({source}, {day}) {count, plural, one {# elhagyott kosarat} other {# elhagyott kosarat}} talált a pénztárnál. Az emlékeztetőhöz kell egy igen a marketing e-mailekre, és a pénztárnál senki sem adta meg."
+      },
+      "fig": {
+        "carts": "elhagyott kosár, olvasva: {day}",
+        "yes": "fogadta el a marketing e-maileket",
+        "orders": "rendelés, amit egy emlékeztető visszahozhat, ökölszabály szerint"
+      },
+      "range": "{low} és {high} között",
+      "steps": {
+        "title": "{count, plural, one {Egy dolog nyitja meg} other {# dolog nyitja meg}}",
+        "shopper": {
+          "title": "Lássa Lex, ki hagyta ott a kosarat",
+          "body": "Az áruháza összekapcsolása még nem adja meg Lexnek a vásárlók adatait, így látja, hogy ott maradt egy kosár, de azt nem, kié. Engedélyezze az összekapcsolásnál.",
+          "go": "Összekapcsolások megnyitása"
+        },
+        "consent": {
+          "title": "Kérjen igent a pénztárnál",
+          "body": "A(z) {count} közül senki sem fogadta el a marketing e-maileket a pénztárnál. Az áruháza ott mutathat egy jelölőnégyzetet, a pénztár beállításaiban. Lex csak annak ír, aki bejelölte."
+        },
+        "fresh": {
+          "title": "Friss olvasás",
+          "body": "Lex legutóbb {day} napján olvasta a kosarait, ezért nem mutat újabb számot. A következő szinkronizáláskor újra olvas.",
+          "go": "Összekapcsolás ellenőrzése"
+        }
+      },
+      "worth": {
+        "title": "Amit egy emlékeztető visszahozhat",
+        "body": "{carts} kosárnál ez nagyjából {low} és {high} közötti rendelés. Amint emlékeztetők mennek ki, Lex a saját számát méri."
+      }
     }
   },
   "cash": {
@@ -3904,7 +3939,34 @@
       "failedCopy": "Hiba történt a mi oldalunkon. Frissítse az oldalt az újrapróbáláshoz.",
       "loading": "Annak beolvasása, amit a versenytársairól tudok…"
     },
-    "how": "Hogyan működik"
+    "how": "Hogyan működik",
+    "plain": {
+      "title": "Amit Lex eddig tud {count, plural, one {a versenytársáról} other {a(z) # versenytársáról}}",
+      "lede": {
+        "base": "Lex hetente egyszer elolvassa a nyilvános oldalaikat, és az áraikat az Önéi mellé teszi.",
+        "readable": "Most olvasható: {names}.",
+        "missing": "{count, plural, one {Egynél még hozzá kell adni a weboldalt.} other {#-nál még hozzá kell adni a weboldalt.}}"
+      },
+      "ad": {
+        "running": "A hirdetésük <b>{days} napja</b> fut, {since} óta, {versions, plural, one {# változatban} other {# változatban}} itt: {platforms}, és még fut.",
+        "ran": "A hirdetésük <b>{days} napig</b> futott {since} kezdettel, {versions, plural, one {# változatban} other {# változatban}} itt: {platforms}.",
+        "quote": "„{hook}”",
+        "source": "A Meta hirdetéstárából, olvasva: {day}. A hirdetést mutatja, nem azt, mennyit hozott.",
+        "none": "Nincs tőlük hirdetés a {day} napján olvasott hirdetéstárban."
+      },
+      "noSite": "Egyelőre csak a név. Adja hozzá a weboldalukat, és Lex minden héten elolvassa az áraikat.",
+      "siteLabel": "{name} weboldala",
+      "addSite": "Hozzáadás",
+      "readFirst": "Áraik elolvasása most",
+      "own": {
+        "title": "Az Ön árai, összevetésre készen",
+        "meta": "Az ő áruk mellé kerül, amint elolvasta",
+        "what": "Amit árul",
+        "yours": "Az Ön ára",
+        "theirs": "Az övék",
+        "notRead": "Még nem olvasta"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5667,6 +5729,31 @@
       "planned": "tervezett",
       "overdue": "lejárt dátumú",
       "outside": "{count, plural, one {még # ezeken a heteken kívül} other {még # ezeken a heteken kívül}}"
+    },
+    "plain": {
+      "title": "Még nincs bejegyzés. Ezek köré tervezné őket Lex",
+      "lede": "Válassza ki, mire szolgálnak a bejegyzései, és Lex javaslatot tesz a következő négy hétre, minden bejegyzést megírva. A jóváhagyása nélkül semmi sem kerül ki.",
+      "knows": "Amit Lex már tud",
+      "busy": {
+        "now": "<b>{weeks, plural, one {A legforgalmasabb hete zajlik.} other {A # legforgalmasabb hete zajlik.}}</b> Tavaly {start} és {end} között egy átlagos hét kb. {times}-szeresét adta el, összesen {total} értékben.",
+        "ahead": "<b>{weeks, plural, one {Jön a legforgalmasabb hete.} other {Jön a # legforgalmasabb hete.}}</b> Tavaly {start} és {end} között egy átlagos hét kb. {times}-szeresét adta el, összesen {total} értékben."
+      },
+      "seller": {
+        "withNext": "<b>A legtöbbet vett termék: {name}.</b> {sold} darab fogyott abban a hónapban, amelyet az áruháza legutóbb mért; utána {next} jön, {nextSold} darabbal.",
+        "one": "<b>A legtöbbet vett termék: {name}.</b> {sold} darab fogyott abban a hónapban, amelyet az áruháza legutóbb mért."
+      },
+      "ads": {
+        "lasting": "<b>Ami tartósan fut a szakmájában:</b> {name} hirdetése {days} napja fut. Így kezdődik: „{hook}”"
+      },
+      "quiet": {
+        "after": "<b>Csendesebb hetek jönnek.</b> Tavaly {start} és {end} között kb. {under}%-kal kevesebbet adott el egy átlagos hétnél."
+      },
+      "from": {
+        "seasons": "Egy évnyi eladásából · Szezonok és csomagok",
+        "shopify": "Az áruháza mérte · Ténylap",
+        "ads": "A Meta hirdetéstárából, olvasva: {day} · Hirdetések és videók",
+        "adsUndated": "A Meta hirdetéstárából · Hirdetések és videók"
+      }
     }
   },
   "customers": {
@@ -10167,6 +10254,25 @@
       "sameId": "A másolat ugyanaz a fájl, ugyanazzal az üzenetazonosítóval ({id}): a bankjának el kell utasítania, ha már látta.",
       "confirm": "Megnéztem a bankomban, letöltöm újra ugyanezt a fájlt",
       "erased": "Ez a fájl nem készíthető el újra: egy benne lévő kifizetés banki adatait törölték."
+    },
+    "plain": {
+      "title": "{day} napján {amount} számla esedékes",
+      "lede": "Az Ön által megadott költségekből. Lex mindegyiket előkészítheti fizetésként, amit Ön jóváhagy, és a saját bankjában fizeti ki. A ScaleX nem tud pénzt mozgatni.",
+      "payer": {
+        "need": "Először a számla, amelyről indulnak: Lexnek egyszer kell a név és az IBAN, amelyen a bankja ismeri.",
+        "go": "Banki adatok megadása"
+      },
+      "due": {
+        "title": "Hamarosan esedékes",
+        "meta": "A havi költségek a hónap elsején, a negyedévesek a negyedév első napján, ahogy Lex feltételezi; előkészítéskor módosíthatja a dátumot",
+        "when": "Mikor",
+        "what": "Mi",
+        "amount": "Összeg",
+        "prepare": "Előkészítés",
+        "unnamed": "Egy költség a listájáról",
+        "quarterly": "Negyedéves: nem adta meg a dátumát, ezért Lex a negyedév első napját feltételezi",
+        "other": "Másik fizetés előkészítése"
+      }
     }
   },
   "ladder": {

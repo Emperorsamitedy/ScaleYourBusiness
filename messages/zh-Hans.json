@@ -3613,6 +3613,41 @@
       "left": "被留下",
       "recovered": "之后完成",
       "prior": "之前的{days, plural, other { # 天}}：{count}"
+    },
+    "plain": {
+      "title": "结账时留下了 {count, plural, other {# 个购物车}}，但 Lex 还无法提醒任何人",
+      "lede": {
+        "neither": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客的电子邮件和他们同意接收营销邮件，而 Lex 两者都还没有。",
+        "noShopper": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客的电子邮件，而 Lex 还看不到他们是谁。",
+        "noConsent": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客同意接收营销邮件，而结账时没有人同意。"
+      },
+      "fig": {
+        "carts": "被放弃的购物车，读取于 {day}",
+        "yes": "同意接收营销邮件",
+        "orders": "提醒可能挽回的订单，按经验法则"
+      },
+      "range": "{low} 至 {high}",
+      "steps": {
+        "title": "{count, plural, other {# 件事可以解决}}",
+        "shopper": {
+          "title": "让 Lex 看到是谁留下了购物车",
+          "body": "您店铺的连接还没有向 Lex 提供顾客信息，所以它能看到有购物车被留下，但不知道是谁的。请在连接中允许。",
+          "go": "打开您的连接"
+        },
+        "consent": {
+          "title": "在结账时征求同意",
+          "body": "这 {count} 位顾客在结账时都没有同意接收营销邮件。您的店铺可以在结账设置中显示一个勾选框。Lex 只会给勾选了的人写信。"
+        },
+        "fresh": {
+          "title": "重新读取",
+          "body": "Lex 最后一次读取您的购物车是在 {day}，因此不会显示更新的数字。下次同步时会再次读取。",
+          "go": "检查连接"
+        }
+      },
+      "worth": {
+        "title": "提醒可能挽回什么",
+        "body": "按 {carts} 个购物车计算，大约是 {low} 至 {high} 个订单。提醒开始发送后，Lex 会测量您自己的数字。"
+      }
     }
   },
   "cash": {
@@ -3904,7 +3939,34 @@
       "failedCopy": "我们这边出了问题。请刷新页面重试。",
       "loading": "正在读取我所知道的关于您竞争对手的信息…"
     },
-    "how": "运作方式"
+    "how": "运作方式",
+    "plain": {
+      "title": "Lex 目前对您的 {count, plural, other {# 个竞争对手}}的了解",
+      "lede": {
+        "base": "Lex 每周读取一次他们的公开页面，并把他们的价格放在您的价格旁边。",
+        "readable": "现在可以读取：{names}。",
+        "missing": "{count, plural, other {还有 # 个需要添加网站。}}"
+      },
+      "ad": {
+        "running": "他们的广告已投放 <b>{days} 天</b>，自 {since} 起，共 {versions, plural, other {# 个版本}}，投放于 {platforms}，目前仍在投放。",
+        "ran": "他们的广告自 {since} 起投放了 <b>{days} 天</b>，共 {versions, plural, other {# 个版本}}，投放于 {platforms}。",
+        "quote": "“{hook}”",
+        "source": "来自 Meta 广告资料库，读取于 {day}。它显示广告本身，而不是广告带来的收益。",
+        "none": "在 {day} 读取的广告资料库中没有他们的广告。"
+      },
+      "noSite": "目前只有名称。添加他们的网站后，Lex 每周都会读取他们的价格。",
+      "siteLabel": "{name} 的网站",
+      "addSite": "添加",
+      "readFirst": "立即读取他们的价格",
+      "own": {
+        "title": "您的价格，可供比较",
+        "meta": "读取后，他们的价格会显示在旁边",
+        "what": "您卖的东西",
+        "yours": "您的价格",
+        "theirs": "他们的价格",
+        "notRead": "尚未读取"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5667,6 +5729,31 @@
       "planned": "计划中",
       "overdue": "已过期",
       "outside": "{count, plural, other {另有 # 条不在这几周内}}"
+    },
+    "plain": {
+      "title": "还没有帖子。Lex 会围绕这些来规划",
+      "lede": "选择您的帖子用途，Lex 会提出接下来四周的帖子，每篇都写好草稿。在您批准之前不会发布任何内容。",
+      "knows": "Lex 已经知道的",
+      "busy": {
+        "now": "<b>您最忙的 {weeks, plural, other {# 周}}正在进行。</b>去年 {start} 至 {end} 的销量约为平常一周的 {times} 倍，共 {total}。",
+        "ahead": "<b>您最忙的 {weeks, plural, other {# 周}}即将到来。</b>去年 {start} 至 {end} 的销量约为平常一周的 {times} 倍，共 {total}。"
+      },
+      "seller": {
+        "withNext": "<b>{name} 是买得最多的。</b>在您店铺最近测量的一个月内售出 {sold} 件；其次是 {next}，{nextSold} 件。",
+        "one": "<b>{name} 是买得最多的。</b>在您店铺最近测量的一个月内售出 {sold} 件。"
+      },
+      "ads": {
+        "lasting": "<b>您所在行业中持久的内容：</b>{name} 的广告已投放 {days} 天。开头是“{hook}”"
+      },
+      "quiet": {
+        "after": "<b>随后是较淡的几周。</b>去年 {start} 至 {end} 的销量比平常一周约低 {under}%。"
+      },
+      "from": {
+        "seasons": "来自您一年的销售 · 季节与组合",
+        "shopify": "由您的店铺测量 · 事实表",
+        "ads": "来自 Meta 广告资料库，读取于 {day} · 广告与视频",
+        "adsUndated": "来自 Meta 广告资料库 · 广告与视频"
+      }
     }
   },
   "customers": {
@@ -10167,6 +10254,25 @@
       "sameId": "副本是同一个文件，报文 ID 相同（{id}）：如果银行已经见过它，应当会拒绝。",
       "confirm": "我已查看银行：再次下载同一文件",
       "erased": "无法再次生成此文件：其中一笔付款的银行信息已被清除。"
+    },
+    "plain": {
+      "title": "{day} 有 {amount} 的账单到期",
+      "lede": "来自您列出的成本。Lex 可以把每一项准备成一笔付款，由您批准，然后在您自己的银行付款。ScaleX 无法转移资金。",
+      "payer": {
+        "need": "首先是付款账户：Lex 需要一次您的银行登记的名称和 IBAN。",
+        "go": "添加您的银行信息"
+      },
+      "due": {
+        "title": "即将到期",
+        "meta": "按 Lex 的假设，每月成本在每月第一天，每季度成本在季度第一天；准备时可以修改日期",
+        "when": "时间",
+        "what": "项目",
+        "amount": "金额",
+        "prepare": "准备",
+        "unnamed": "您列表中的一项成本",
+        "quarterly": "每季度：您没有提供日期，因此 Lex 假设为季度第一天",
+        "other": "准备其他付款"
+      }
     }
   },
   "ladder": {

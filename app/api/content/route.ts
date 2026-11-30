@@ -27,6 +27,7 @@ import { ExecutionRefused } from "../../../lib/execution/engine";
 import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
+import { postsContext } from "../../../lib/content/context";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
   CAPTION_MAX,
@@ -53,11 +54,6 @@ import { postOutcomes } from "../../../lib/trust/post-readback";
 import { requireRole } from "../../../lib/auth/roles";
 import type { RoleAction } from "../../../lib/auth/roles";
 
-async function resolveProfile(): Promise<string | null> {
-  // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
-  return (await resolveAccess())?.profile_id ?? null;
-}
-
 function onError(error: unknown): NextResponse {
   if (
     error instanceof ContentError ||
@@ -76,8 +72,10 @@ function onError(error: unknown): NextResponse {
 }
 
 export async function GET(): Promise<NextResponse> {
-  const profileId = await resolveProfile();
-  if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
+  const access = await resolveAccess();
+  const profileId = access?.profile_id ?? null;
+  if (!access || !profileId)
+    return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     // L-4c: the server's own sentences in the reader's language.
     const { tr, locale } = await requestTr(CONTENT_WORDS);
@@ -103,6 +101,8 @@ export async function GET(): Promise<NextResponse> {
     }
     return NextResponse.json({
       items,
+      // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
+      context: items.length === 0 ? await postsContext(access.account_id, profileId) : null,
       media: {
         upload_mode: mode,
         limits: {

@@ -12,6 +12,14 @@
 // and the consent notices sit folded under "How this works" (decluttered
 // 2026-11-09 on the owner's instruction).
 //
+// With context (2026-11-30, the owner: screens that open empty "look fake"):
+// when there is no fresh measure and nobody can be reminded, the screen
+// opens on what the last read found (how many carts, and how many shoppers
+// said yes to emails), the steps that would open reminders up (let Lex see
+// who left a cart, ask for a yes at checkout, a fresh read), and what the
+// rule of thumb says a reminder could bring back, in orders. Every count is
+// the route's own; nothing is measured anew.
+//
 // L-3b: the screen's fixed words are the "carts" catalogue; money, counts
 // and shares in the reader's locale. L-4b: the sentences carts-view builds
 // from the counts are the "cartsWords" catalogue, and the server words the
@@ -30,6 +38,8 @@ import { PageHead, SheetCard } from "../sheet/PageHead";
 import { ToolIntro } from "../grow/ToolIntro";
 import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { shortDate } from "../../lib/charts/model";
+import type { AppLocale } from "../../lib/i18n/locales";
 import type { CartsSentences, CartsWords, Measured } from "./carts-view";
 import {
   cartsHeadline,
@@ -62,16 +72,20 @@ function useCartsSentences(): CartsSentences {
 function Frame({
   title,
   aside,
+  lede,
   children,
 }: {
   title: ReactNode;
   aside?: ReactNode;
+  lede?: ReactNode;
   children?: ReactNode;
 }) {
   const { tr } = useCartsWords();
   return (
     <main className="screen ct-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+        {lede && <p className="ph-lede">{lede}</p>}
+      </PageHead>
       <ToolIntro tool="carts" />
       {children}
       <Fold summary={tr("how")}>
@@ -286,10 +300,137 @@ function ConsentCard({ m, view }: { m: Measured; view: CartsScreenView }) {
   );
 }
 
+/** Pure: whether the screen opens with context, and what it says. Null when the measured screen stands. */
+export function cartsContext(view: CartsScreenView): {
+  carts: number;
+  read_at: string | null;
+  shopperBlocked: boolean;
+  noConsent: boolean;
+  stale: boolean;
+  orders: { low: number; high: number } | null;
+} | null {
+  const m = view.measure;
+  if (m && m.status !== "refused") return null;
+  const src = (view.sources ?? []).filter((x) => x.carts > 0);
+  const carts = src.reduce((n, x) => n + x.carts, 0);
+  if (carts === 0) return null;
+  const shopperBlocked = src.some((x) => x.shopper === "not_granted");
+  const noConsent = (view.checkout_consent?.said_yes ?? 0) === 0;
+  if (!shopperBlocked && !noConsent) return null;
+  const read_at =
+    src
+      .map((x) => x.read_at)
+      .filter((x): x is string => x !== null)
+      .sort()
+      .pop() ?? null;
+  const rule = view.rule_of_thumb;
+  return {
+    carts,
+    read_at,
+    shopperBlocked,
+    noConsent,
+    stale: m?.basis === "stale",
+    orders: rule
+      ? { low: Math.round(carts * rule.low), high: Math.round(carts * rule.high) }
+      : null,
+  };
+}
+
+/** "19 Nov": the day of a read, in the reader's language. */
+function readDay(iso: string | null, locale: AppLocale): string {
+  // A stored timestamp ("2026-11-19 20:01:04.193+03") is not always a date the
+  // browser parses; its day is all that is said, the way every screen says one.
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return "";
+  return shortDate(iso.slice(0, 10), locale);
+}
+
+/** The context screen: what the last read found, and what opens reminders up. */
+function CartsContext({
+  view,
+  c,
+}: {
+  view: CartsScreenView;
+  c: NonNullable<ReturnType<typeof cartsContext>>;
+}) {
+  const { locale } = useCartsWords();
+  const p = useTr("carts.plain").tr;
+  const day = readDay(c.read_at, locale);
+  const n = (x: number) => num(x, 0, locale);
+  return (
+    <>
+      <dl className="ct-figs">
+        <div>
+          <dt>{p("fig.carts", { day })}</dt>
+          <dd>{n(c.carts)}</dd>
+        </div>
+        <div>
+          <dt>{p("fig.yes")}</dt>
+          <dd>{n(view.checkout_consent?.said_yes ?? 0)}</dd>
+        </div>
+        {c.orders && (
+          <div>
+            <dt>{p("fig.orders")}</dt>
+            <dd>{p("range", { low: n(c.orders.low), high: n(c.orders.high) })}</dd>
+          </div>
+        )}
+      </dl>
+      <SheetCard
+        title={p("steps.title", {
+          count: Number(c.shopperBlocked) + Number(c.noConsent) + Number(c.stale),
+        })}
+      >
+        <ol className="ct-steps">
+          {c.shopperBlocked && (
+            <li>
+              <div>
+                <h3>{p("steps.shopper.title")}</h3>
+                <p>{p("steps.shopper.body")}</p>
+              </div>
+              <Link className="act solid" href="/connections">
+                {p("steps.shopper.go")}
+              </Link>
+            </li>
+          )}
+          {c.noConsent && (
+            <li>
+              <div>
+                <h3>{p("steps.consent.title")}</h3>
+                <p>{p("steps.consent.body", { count: n(c.carts) })}</p>
+              </div>
+            </li>
+          )}
+          {c.stale && (
+            <li>
+              <div>
+                <h3>{p("steps.fresh.title")}</h3>
+                <p>{p("steps.fresh.body", { day })}</p>
+              </div>
+              <Link className="act" href="/connections">
+                {p("steps.fresh.go")}
+              </Link>
+            </li>
+          )}
+        </ol>
+      </SheetCard>
+      {view.rule_of_thumb && c.orders && (
+        <SheetCard title={p("worth.title")}>
+          <p className="ct-copy">
+            {view.rule_of_thumb.statement}{" "}
+            {p("worth.body", { carts: n(c.carts), low: n(c.orders.low), high: n(c.orders.high) })}
+          </p>
+        </SheetCard>
+      )}
+    </>
+  );
+}
+
 export function CartsScreen() {
   const { tr, locale } = useCartsWords();
   const sentences = useCartsSentences();
   const rich = useTranslations("carts");
+  const plainTr = useTr("carts.plain").tr;
+  const ctxTitle = (v: Record<string, string | number>) => plainTr("title", v);
+  const ctxLede = (key: string, v: Record<string, string | number>) => plainTr(key, v);
   const [view, setView] = useState<CartsScreenView | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -381,6 +522,30 @@ export function CartsScreen() {
       {m?.status === "measured" ? tr("measured") : tr("notYet")}
     </>
   );
+
+  const ctx = cartsContext(view);
+  if (ctx) {
+    const day = readDay(ctx.read_at, locale);
+    return (
+      <Frame
+        title={ctxTitle({ count: ctx.carts })}
+        lede={ctxLede(
+          ctx.shopperBlocked && ctx.noConsent
+            ? "lede.neither"
+            : ctx.shopperBlocked
+              ? "lede.noShopper"
+              : "lede.noConsent",
+          {
+            day,
+            count: ctx.carts,
+            source: (view.sources ?? []).map((x) => x.label).join(", "),
+          },
+        )}
+      >
+        <CartsContext view={view} c={ctx} />
+      </Frame>
+    );
+  }
 
   if (!m || m.status === "refused") {
     return (

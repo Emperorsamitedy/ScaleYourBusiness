@@ -249,3 +249,64 @@
 :is(.cp-form label > span)::first-letter {
   text-transform: var(--caps-first, inherit);
 }
+
+/* ── With context (2026-11-30): before any price is read ── */
+.cp-grid.cp-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Before anything is read, a competitor's row is mostly what Lex knows: give it the room. */
+@media (min-width: 720px) {
+  .cp-one .cp-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: start;
+  }
+  .cp-one .cp-who {
+    max-width: 72ch;
+  }
+}
+.cp-ad {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink);
+}
+.cp-ad p {
+  margin: 0;
+}
+.cp-ad .cp-quote {
+  margin: 6px 0 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--rule);
+}
+.cp-ad-none {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.cp-addsite {
+  margin-top: 6px;
+}
+.cp-addsite .cp-src {
+  display: block;
+  margin-bottom: 8px;
+}
+.cp-addsite-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cp-addsite-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 340px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 4px);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font: inherit;
+}
+.cp-own td.cp-src {
+  color: var(--sheet-ink-2);
+}
