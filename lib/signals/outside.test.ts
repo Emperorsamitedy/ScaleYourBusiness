@@ -76,6 +76,19 @@ describe("the business's own country decides which calendar is read", () => {
     expect(view.holidays.source.law).toContain("102. § (1)");
   });
 
+  it("gives an Irish business Ireland's days, St Stephen's Day among them (S-5)", async () => {
+    const s = await business("Ireland");
+    const view = await loadOutside(s.profile_id, "2026-12-21", 7);
+    expect(view.country).toBe("IE");
+    expect(view.holidays.covered).toBe(true);
+    if (!view.holidays.covered) return;
+    expect(view.holidays.days.map((d) => `${d.date} ${d.key}`)).toEqual([
+      "2026-12-25 december_25",
+      "2026-12-26 st_stephens_day",
+    ]);
+    expect(view.holidays.source.regional_left_out).toBe(false);
+  });
+
   it("gives a business in a country with no calendar none, and says which country", async () => {
     const s = await business("Germany");
     expect(await loadOutside(s.profile_id, "2026-12-21", 7)).toMatchObject({

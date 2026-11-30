@@ -1,7 +1,8 @@
 // The content API — Phase 3 Session C (P3-15..17).
 //
 //   GET  /api/content                    the scheduled queue + producible proposals
-//   POST /api/content {action}           "plan" | "shotlist" → a PROPOSAL (drafts nothing)
+//   POST /api/content {action}           "plan" | "first_posts" | "shotlist" → a PROPOSAL
+//                                        (drafts nothing; first_posts is G-5's three posts)
 //   POST /api/content {action:"produce"} an approved proposal → drafted, disclosed items
 //   POST /api/content {action:"withdraw", item_id}  P3-21e: a published post's stored
 //                                        undo, through the engine (deletes it on Meta)
@@ -154,6 +155,7 @@ export async function GET(): Promise<NextResponse> {
 /** Idea 52: the role each action needs (lib/auth/roles); an action not listed asks for an owner. */
 const CONTENT_ROLE: Record<string, RoleAction> = {
   plan: "proposals.generate",
+  first_posts: "proposals.generate",
   shotlist: "proposals.generate",
   run_ad: "proposals.generate",
   go_live: "proposals.generate",
@@ -181,6 +183,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     if (body.action === "plan") {
       const proposal = await proposeContentPlan(profileId);
+      return NextResponse.json({ proposal_id: proposal.id, status: proposal.status });
+    }
+    if (body.action === "first_posts") {
+      const proposal = await proposeContentPlan(profileId, { firstPosts: true });
       return NextResponse.json({ proposal_id: proposal.id, status: proposal.status });
     }
     if (body.action === "shotlist") {

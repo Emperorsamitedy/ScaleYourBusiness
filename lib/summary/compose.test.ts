@@ -16,10 +16,42 @@ import {
   readbackLine,
   summarySections,
 } from "./compose";
+import { outsideView } from "../signals/view";
 import { stopToken, summaryOn, summaryPref, verifyStopToken } from "./switch";
 import { dayLabel, isoWeek, summaryWindow } from "./week";
 
 const NOW = new Date("2026-10-26T06:00:00Z");
+
+describe("S-6 — the week's public holidays, one line beside the week", () => {
+  const christmas = outsideView("IE", "2026-12-21", 7);
+
+  it("prints the line in both parts, and a quiet week stays quiet", () => {
+    const c = composeSummary(input({ holidays_ahead: christmas }));
+    const line =
+      "Public holidays this week: Fri 25 Dec (Christmas Day) and Sat 26 Dec (St Stephen's Day).";
+    expect(c.holidays).toBe(line);
+    expect(c.text).toContain(line);
+    expect(c.html).toContain(
+      "Public holidays this week: Fri 25 Dec (Christmas Day) and Sat 26 Dec (St Stephen&#39;s Day).",
+    );
+    expect(c.quiet).toBe(true);
+    expect(c.line_count).toBe(0);
+    expect(c.subject).toBe("Your week with ScaleX: a quiet one");
+  });
+
+  it("says nothing for a week with none, a country with no calendar, or none handed", () => {
+    for (const view of [
+      outsideView("IE", "2027-01-11", 7),
+      outsideView("DE", "2026-12-21", 7),
+      null,
+    ]) {
+      const c = composeSummary(input({ holidays_ahead: view }));
+      expect(c.holidays).toBeNull();
+      expect(c.text).not.toContain("Public holiday");
+    }
+    expect(composeSummary(input()).holidays).toBeNull();
+  });
+});
 
 function input(over: Partial<SummaryInput> = {}): SummaryInput {
   return {

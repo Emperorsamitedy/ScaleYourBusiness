@@ -2,8 +2,10 @@
 // watch's warning lines become an alert.
 //
 // The writers only write (lib/watch/job for cash, lib/stock/warnings for
-// stock): nothing in them contacts anyone, as before. The sweep reads the
-// cash and stock warning lines of the last two days that have no alert yet,
+// stock, lib/care/progress for a goal off its path, lib/seasons/warnings for
+// a stretch of last year coming round again): nothing in them contacts
+// anyone, as before. The sweep reads those warning lines of the last two
+// days that have no alert yet,
 // keeps the ones that are news (./news: a warning said again because the week
 // turned, or a squeeze that carries on, is not), and hands each business's
 // lot to `raiseWarningAlerts` (./alerts), which records them, sends the one
@@ -27,8 +29,16 @@ import type { PushService } from "../push/send";
 import { parseInstant } from "../watch/watch-view";
 import type { WarningLine } from "./alerts";
 import { raiseWarningAlerts } from "./alerts";
-import type { SaidStock, StandingCash } from "./news";
-import { STOCK_NEWS_WINDOW_DAYS, cashIsNews, stockIsNews } from "./news";
+import type { SaidGoal, SaidSeason, SaidStock, StandingCash } from "./news";
+import {
+  GOAL_NEWS_WINDOW_DAYS,
+  SEASON_NEWS_WINDOW_DAYS,
+  STOCK_NEWS_WINDOW_DAYS,
+  cashIsNews,
+  goalIsNews,
+  seasonIsNews,
+  stockIsNews,
+} from "./news";
 
 /** A line older than this is no longer told as news. */
 export const WARNING_SWEEP_HOURS = 48;
@@ -76,7 +86,44 @@ function stockOf(meta: unknown): SaidStock {
   return { key: text(m.key), level: text(m.level) };
 }
 
+/** What a goal alert's meta says about its goal (lib/care/progress writes it). */
+function goalOf(meta: unknown): SaidGoal {
+  const m = (meta ?? {}) as Record<string, unknown>;
+  return { goal_id: text(m.goal_id) };
+}
+
+/** What a season line's meta says about its stretch (lib/seasons/warnings writes it). */
+function seasonOf(meta: unknown): SaidSeason {
+  const m = (meta ?? {}) as Record<string, unknown>;
+  return { run: text(m.run), starts_on: text(m.starts_on) };
+}
+
+/** The same kind's lines for this business in the `days` before `line`. */
+async function saidBefore(line: Candidate, days: number): Promise<unknown[]> {
+  const since = new Date(parseInstant(line.at) - days * DAY_MS).toISOString();
+  const rows = await db
+    .select({ meta: watchActivity.meta })
+    .from(watchActivity)
+    .where(
+      and(
+        eq(watchActivity.profile_id, line.profile_id),
+        eq(watchActivity.kind, line.kind),
+        lt(watchActivity.at, line.at),
+        gt(watchActivity.at, since),
+      ),
+    );
+  return rows.map((r) => r.meta);
+}
+
 async function isNews(line: Candidate): Promise<boolean> {
+  if (line.kind === "goal_alert") {
+    const earlier = await saidBefore(line, GOAL_NEWS_WINDOW_DAYS);
+    return goalIsNews(earlier.map(goalOf), goalOf(line.meta));
+  }
+  if (line.kind === "season_warning") {
+    const earlier = await saidBefore(line, SEASON_NEWS_WINDOW_DAYS);
+    return seasonIsNews(earlier.map(seasonOf), seasonOf(line.meta));
+  }
   if (line.kind === "cash_warning") {
     const said = cashOf(line.meta);
     if (said.cleared) return false; // good news is a line to read, not an alert

@@ -236,6 +236,89 @@ describe("P3-15 — the calendar proposal", () => {
   });
 });
 
+describe("G-5 — a new Page's first three posts", () => {
+  it("is one proposal of three posts next week on the Facebook or Instagram channel, drafting nothing", async () => {
+    const s = await business();
+    const proposal = await proposeContentPlan(s.profile_id, {
+      firstPosts: true,
+      now: new Date("2026-09-22T10:00:00Z"),
+      limitLlm: limitsLlm,
+    });
+    expect(proposal.status).toBe("pending");
+    expect(proposal.originating_finding).toBe("first_posts");
+    const action = proposal.action as {
+      summary: string;
+      detail: {
+        items: {
+          date: string;
+          format: string;
+          channel_id: string;
+          brief: string;
+          evidence: string[];
+        }[];
+      };
+    };
+    expect(action.summary).toBe("Your first 3 posts on your new Page, next week");
+    expect(action.detail.items.map((i) => i.date)).toEqual([
+      "2026-09-28",
+      "2026-09-30",
+      "2026-10-02",
+    ]);
+    for (const item of action.detail.items) {
+      expect(item.format).toBe("post");
+      expect(item.channel_id).toBe(s.channel_id);
+      expect(item.evidence).toContain(`channels.${s.channel_id}.platform`);
+    }
+    expect(action.detail.items[1]!.brief).toContain("Ember Candle");
+    expect(await contentQueue(s.profile_id)).toHaveLength(0);
+  });
+
+  it("puts Facebook first and never plans onto a channel that isn't Facebook or Instagram", async () => {
+    const s = await business();
+    const [web] = await db
+      .insert(channels)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: channels.id });
+    await owner(s.profile_id, `channels.${web!.id}.type`, "website");
+    const [fb] = await db
+      .insert(channels)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: channels.id });
+    await owner(s.profile_id, `channels.${fb!.id}.type`, "social_organic");
+    await owner(s.profile_id, `channels.${fb!.id}.platform`, "facebook");
+    const proposal = await proposeContentPlan(s.profile_id, {
+      firstPosts: true,
+      limitLlm: limitsLlm,
+    });
+    const items = (proposal.action as { detail: { items: { channel_id: string }[] } }).detail.items;
+    expect(items.map((i) => i.channel_id)).toEqual([fb!.id, s.channel_id, fb!.id]);
+  });
+
+  it("refuses with a 422 when the fact sheet has no Facebook or Instagram channel", async () => {
+    const bare = await bootstrapIntake();
+    created.push(bare);
+    const [web] = await db
+      .insert(channels)
+      .values({ profile_id: bare.profile_id })
+      .returning({ id: channels.id });
+    await owner(bare.profile_id, `channels.${web!.id}.type`, "website");
+    await expect(
+      proposeContentPlan(bare.profile_id, { firstPosts: true, limitLlm: limitsLlm }),
+    ).rejects.toMatchObject({
+      status: 422,
+      message: expect.stringMatching(/no Facebook or Instagram/),
+    });
+  });
+
+  it("is one waiting plan at a time, like any calendar", async () => {
+    const s = await business();
+    await proposeContentPlan(s.profile_id, { firstPosts: true, limitLlm: limitsLlm });
+    await expect(
+      proposeContentPlan(s.profile_id, { firstPosts: true, limitLlm: limitsLlm }),
+    ).rejects.toMatchObject({ status: 409 });
+  });
+});
+
 describe("P3-17 — the shot list proposal", () => {
   it("targets the strongest offer with evidence, and every shot says why", async () => {
     const s = await business();

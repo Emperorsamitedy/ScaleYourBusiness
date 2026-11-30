@@ -147,22 +147,30 @@ const PLAIN: Readonly<Record<string, string>> = {
  * dropped, anything that is not a letter or a number as one full stop, at
  * most USERNAME_MAX characters, cut at a full stop when it has to be cut.
  * Null when nothing in Latin letters is left (a name written in another
- * script): the owner picks one themselves.
+ * script): the owner picks one themselves. `sep` is the one joining mark
+ * the platform allows: a full stop, or an underscore where full stops are
+ * not allowed (X).
  */
-export function usernameIdea(name: string, max: number = USERNAME_MAX): string | null {
+export function usernameIdea(
+  name: string,
+  max: number = USERNAME_MAX,
+  sep: "." | "_" = ".",
+): string | null {
   const lower = (clean(name) ?? "").toLowerCase();
   const plain = [...lower.normalize("NFD")]
     .map((ch) => PLAIN[ch] ?? ch)
     .join("")
     .replace(/\p{M}+/gu, "");
+  const runs = new RegExp(`\\${sep}{2,}`, "g");
+  const ends = new RegExp(`^\\${sep}+|\\${sep}+$`, "g");
   let handle = plain
     .replace(/&/g, " ")
-    .replace(/[^a-z0-9]+/g, ".")
-    .replace(/\.{2,}/g, ".")
-    .replace(/^\.+|\.+$/g, "");
+    .replace(/[^a-z0-9]+/g, sep)
+    .replace(runs, sep)
+    .replace(ends, "");
   if (handle.length > max) {
-    const cut = handle.slice(0, max + 1).lastIndexOf(".");
-    handle = (cut >= 3 ? handle.slice(0, cut) : handle.slice(0, max)).replace(/\.+$/g, "");
+    const cut = handle.slice(0, max + 1).lastIndexOf(sep);
+    handle = (cut >= 3 ? handle.slice(0, cut) : handle.slice(0, max)).replace(ends, "");
   }
   return handle.length >= 3 ? handle : null;
 }

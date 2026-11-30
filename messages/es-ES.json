@@ -1596,7 +1596,24 @@
       "all_saints": "Todos los Santos",
       "december_24": "Nochebuena",
       "december_25": "Navidad",
-      "december_26": "Segundo día de Navidad"
+      "december_26": "Segundo día de Navidad",
+      "epiphany": "Epifanía",
+      "ascension": "Ascensión",
+      "corpus_christi": "Corpus Christi",
+      "assumption": "Asunción de la Virgen",
+      "at_state_holiday": "Fiesta del Estado",
+      "at_national_day": "Fiesta nacional",
+      "immaculate_conception": "Inmaculada Concepción",
+      "st_stephens_day": "San Esteban",
+      "st_brigids_day": "Día de Santa Brígida",
+      "st_patricks_day": "Día de San Patricio",
+      "ie_may_holiday": "festivo de mayo",
+      "ie_june_holiday": "festivo de junio",
+      "ie_august_holiday": "festivo de agosto",
+      "ie_october_holiday": "festivo de octubre",
+      "victory_1945": "Día de la Victoria en Europa",
+      "fr_national_day": "Fiesta nacional de Francia",
+      "armistice_1918": "Día del Armisticio"
     },
     "cash": {
       "week": "{count, plural, one {Festivo: {days}} many {Festivos: {days}} other {Festivos: {days}}}",
@@ -1611,7 +1628,19 @@
     "uncovered": "ScaleX aún no tiene calendario de festivos para {country}, así que no muestra ninguno.",
     "source": "Festivos: {law}, según el texto vigente el {day}.",
     "law": {
-      "HU": "Código del Trabajo de Hungría ({law})"
+      "HU": "Código del Trabajo de Hungría ({law})",
+      "IE": "Ley de Organización del Tiempo de Trabajo de Irlanda ({law})",
+      "AT": "Ley de Descanso Laboral de Austria ({law})",
+      "FR": "Código del Trabajo de Francia ({law})"
+    },
+    "regional": {
+      "FR": "No se incluyen los días que solo se celebran en Alsacia-Mosela o en ultramar."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Festivo esta semana: {days}.} many {Festivos esta semana: {days}.} other {Festivos esta semana: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Un festivo: {day}."
     }
   },
   "proposals": {
@@ -2007,7 +2036,12 @@
         "short": "Descripción breve",
         "about": "Descripción más larga",
         "website": "Sitio web",
-        "username": "Idea de nombre de usuario"
+        "username": "Idea de nombre de usuario",
+        "displayName": "Nombre visible",
+        "bio": "Biografía",
+        "businessName": "Nombre del negocio",
+        "address": "Dirección",
+        "hours": "Horario"
       },
       "src": {
         "name": "El nombre de su negocio, de su ficha de datos",
@@ -2017,7 +2051,12 @@
         "shortFirst": "La primera frase de lo que me dijo que hace el negocio",
         "shortCut": "Acortado a partir de lo que me dijo que hace el negocio. Compruebe que sigue leyéndose bien.",
         "website": "Su sitio web, de su ficha de datos",
-        "username": "Formado a partir del nombre: minúsculas, sin acentos, puntos en lugar de espacios. Es una sugerencia: puede que ya esté cogido."
+        "username": "Formado a partir del nombre: minúsculas, sin acentos, puntos en lugar de espacios. Es una sugerencia: puede que ya esté cogido.",
+        "nameCut": "El nombre de su negocio, acortado para que quepa. Compruebe que sigue leyéndose bien.",
+        "address": "La dirección postal que dio para sus correos. Compruebe que es donde acuden los clientes.",
+        "hours": "Su horario, tal como lo escribió en su ficha de datos",
+        "usernameX": "Sacado del nombre: minúsculas, sin acentos, guiones bajos en lugar de espacios, {max} caracteres o menos. Es una sugerencia: puede que alguien ya lo tenga.",
+        "usernameTiktok": "Sacado del nombre: minúsculas, sin acentos, puntos en lugar de espacios, {max} caracteres o menos. Es una sugerencia: puede que alguien ya lo tenga."
       },
       "copy": "Copiar",
       "copied": "Copiado",
@@ -2039,7 +2078,53 @@
         "instagramYes": "Instagram: conectado"
       },
       "change": "Cambie cualquiera de estos datos en su ficha de datos",
-      "foot": "ScaleX nunca le pide su contraseña de Facebook o Instagram. Esta guía es gratuita en todos los planes."
+      "foot": "ScaleX nunca le pide su contraseña de Facebook o Instagram. Esta guía es gratuita en todos los planes.",
+      "step4": {
+        "title": "Planifique sus tres primeras publicaciones",
+        "lede": "ScaleX planifica tres publicaciones para la semana que viene en su nueva página: una para presentar el negocio, otra sobre lo que vende y otra sobre cómo encontrarle. Es una propuesta: no se escribe ni se publica nada sin su aprobación.",
+        "afterPage": "Cuando su página esté conectada, ScaleX podrá planificar sus tres primeras publicaciones.",
+        "watching": "ScaleX aún está conociendo el negocio, así que no propone nada antes del {date}. A partir de entonces podrá planificar sus primeras publicaciones.",
+        "noChannel": "Su ficha de datos aún no incluye Facebook ni Instagram como canal. Añádalo y vuelva para planificar sus primeras publicaciones.",
+        "ask": "Planificar mis tres primeras publicaciones",
+        "asking": "Planificando…",
+        "done": "Planificado. La propuesta espera su aprobación.",
+        "waiting": "Ya hay un plan de contenido esperando su aprobación. Apruébelo o recházelo primero.",
+        "queue": "Abrir propuestas",
+        "denied": "Su función no permite pedir propuestas. Pídaselo al propietario del negocio.",
+        "failed": "No ha funcionado. Inténtelo de nuevo en un momento."
+      },
+      "more": {
+        "title": "Otros lugares donde los clientes le buscan",
+        "lede": "Se aplica la misma regla: usted crea cada cuenta en el propio sitio de la plataforma, y ScaleX le da lo que debe escribir."
+      },
+      "google": {
+        "title": "Añadir el negocio a Google (Perfil de Empresa)",
+        "lede": "Su negocio puede aparecer en la Búsqueda de Google y en Maps. Añádalo en el formulario de Google; no cuesta nada.",
+        "serviceArea": "Dijo que los clientes no acuden a su dirección. Google pide a un negocio así que no muestre su dirección y que indique en su lugar las zonas a las que da servicio.",
+        "phone": "Google también pide un número de teléfono. Su ficha de datos no tiene ninguno, así que escriba el número al que llaman los clientes.",
+        "verify": "Después, Google comprueba que el negocio es suyo: por teléfono o SMS, correo electrónico, vídeo o correo postal. Google elige las opciones disponibles para usted, y este paso lo hace usted. Puede tardar hasta cinco días hábiles.",
+        "open": "Abrir el formulario de Google",
+        "guide": "La guía de Google",
+        "verifyGuide": "Cómo lo comprueba Google"
+      },
+      "x": {
+        "title": "Crear una cuenta en X",
+        "lede": "Regístrese en el propio sitio de X y añada después el nombre y la biografía en «Editar perfil».",
+        "open": "Abrir la guía de X"
+      },
+      "tiktok": {
+        "title": "Crear una cuenta de TikTok",
+        "lede": "Regístrese en el sitio o en la aplicación de TikTok y añada después el nombre, la biografía y el nombre de usuario en «Editar perfil».",
+        "open": "Abrir la guía de TikTok"
+      },
+      "placeGap": {
+        "name": "El nombre del negocio.",
+        "business_type": "Qué tipo de negocio es.",
+        "description": "A qué se dedica el negocio, en unas frases.",
+        "customers_visit": "Si los clientes acuden a su dirección.",
+        "opening_hours": "Su horario.",
+        "postal_address": "La dirección del negocio."
+      }
     },
     "panel": {
       "label": "Panel de conexiones",
@@ -7272,7 +7357,10 @@
       "readDaysAre": "{days, plural, one {Se ha leído # día} many {Se han leído # días} other {Se han leído # días}} de {data} de {label}. Ya hay cifras medidas de {measured}.",
       "remeasured": "Nueva medición de {measured} a partir de {label}.",
       "published": "Se ha publicado «{title}» en {platform}.",
-      "withdrawn": "Se ha retirado «{title}» de {platform}."
+      "withdrawn": "Se ha retirado «{title}» de {platform}.",
+      "goalAlert": "Aviso: este objetivo lleva {count} revisiones semanales seguidas desviado. A continuación se revisará todo lo ocurrido desde el día cero.",
+      "seasonBusy": "Semanas fuertes por delante: el año pasado las mismas {weeks} semanas fueron {index} su semana normal. Este año empiezan el {date}, dentro de {lead} semanas.",
+      "seasonQuiet": "Semanas tranquilas por delante: el año pasado las mismas {weeks} semanas fueron {index} su semana normal. Este año empiezan el {date}, dentro de {lead} semanas."
     }
   },
   "queueWords": {
@@ -7526,7 +7614,8 @@
     "warning": {
       "open": "Abrir {screen}",
       "why": "Se lo digo una vez, la primera vez que aparece un aviso así.",
-      "stop": "Para dejar de recibir estos correos, desactívelos en {settings}."
+      "stop": "Para dejar de recibir estos correos, desactívelos en {settings}.",
+      "stopLink": "Dejar de recibir estos correos sin iniciar sesión"
     },
     "signIn": {
       "subject": "Su enlace de inicio de sesión · ScaleX",
@@ -9909,7 +9998,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Su caja podría ir justa en las próximas semanas",
-      "stock_warning": "Algo de lo que vende podría agotarse antes de la próxima entrega"
+      "stock_warning": "Algo de lo que vende podría agotarse antes de la próxima entrega",
+      "goal_alert": "Uno de sus objetivos lleva semanas desviado",
+      "season_warning": "Pronto vuelven semanas fuertes o tranquilas del año pasado"
     },
     "many": "{count, plural, one {# aviso que conviene conocer} many {# avisos que conviene conocer} other {# avisos que conviene conocer}}",
     "also": ", y {count, plural, one {un aviso que conviene conocer} many {# avisos que conviene conocer} other {# avisos que conviene conocer}}"
@@ -11788,5 +11879,22 @@
     "titleDone": "Su negocio está configurado",
     "ledeDone": "Su primer diagnóstico está listo. Lo que queda abajo es opcional: hágalo cuando le venga bien.",
     "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo."
+  },
+  "warningStop": {
+    "meta": "Correos de aviso · ScaleX",
+    "label": "Preferencias de correo",
+    "unknown": {
+      "title": "No reconocemos este enlace.",
+      "body": "Compruebe que se copió el enlace completo del correo. No ha cambiado nada."
+    },
+    "stopped": {
+      "title": "Los correos de aviso están desactivados.",
+      "body": "No volveré a enviarle avisos por correo. Siguen apareciendo en la aplicación y en su teléfono, y puede volver a activar los correos en <alerts>Avisos y módulos</alerts>."
+    },
+    "ask": {
+      "title": "¿Dejar de recibir correos de aviso?",
+      "body": "Las notificaciones del teléfono, el resumen semanal y los enlaces de inicio de sesión no se ven afectados.",
+      "button": "Dejar de recibir estos correos"
+    }
   }
 }

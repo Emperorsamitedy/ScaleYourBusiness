@@ -1433,7 +1433,24 @@
       "all_saints": "诸圣节",
       "december_24": "平安夜",
       "december_25": "圣诞节",
-      "december_26": "圣诞节次日"
+      "december_26": "圣诞节次日",
+      "epiphany": "主显节",
+      "ascension": "耶稣升天节",
+      "corpus_christi": "基督圣体节",
+      "assumption": "圣母升天节",
+      "at_state_holiday": "国家节日",
+      "at_national_day": "国庆日",
+      "immaculate_conception": "圣母无染原罪节",
+      "st_stephens_day": "圣斯德望日",
+      "st_brigids_day": "圣布丽吉德节",
+      "st_patricks_day": "圣帕特里克节",
+      "ie_may_holiday": "五月公众假期",
+      "ie_june_holiday": "六月公众假期",
+      "ie_august_holiday": "八月公众假期",
+      "ie_october_holiday": "十月公众假期",
+      "victory_1945": "欧洲胜利日",
+      "fr_national_day": "法国国庆日",
+      "armistice_1918": "停战纪念日"
     },
     "cash": {
       "week": "{count, plural, other {法定假日：{days}}}",
@@ -1448,7 +1465,19 @@
     "uncovered": "ScaleX 还没有 {country} 的法定假日日历，因此不显示任何假日。",
     "source": "法定假日：{law}，以 {day} 生效的文本为准。",
     "law": {
-      "HU": "匈牙利《劳动法典》（{law}）"
+      "HU": "匈牙利《劳动法典》（{law}）",
+      "IE": "爱尔兰《工作时间组织法》（{law}）",
+      "AT": "奥地利《劳动休息法》（{law}）",
+      "FR": "法国《劳动法典》（{law}）"
+    },
+    "regional": {
+      "FR": "仅在阿尔萨斯-摩泽尔或海外省适用的假日未包括在内。"
+    },
+    "summary": {
+      "weekAhead": "{count, plural, other {本周法定假日：{days}。}}"
+    },
+    "watch": {
+      "quietDay": "法定假日：{day}。"
     }
   },
   "proposals": {
@@ -2007,7 +2036,12 @@
         "short": "简短说明",
         "about": "较长说明",
         "website": "网站",
-        "username": "用户名建议"
+        "username": "用户名建议",
+        "displayName": "显示名称",
+        "bio": "简介",
+        "businessName": "企业名称",
+        "address": "地址",
+        "hours": "营业时间"
       },
       "src": {
         "name": "您的企业名称，来自您的事实表",
@@ -2017,7 +2051,12 @@
         "shortFirst": "您告诉我的企业业务中的第一句",
         "shortCut": "根据您告诉我的企业业务缩短而成。请检查读起来是否仍然通顺。",
         "website": "您的网站，来自您的事实表",
-        "username": "由名称生成：小写字母，去掉变音符号，空格改为句点。仅为建议：可能已被他人使用。"
+        "username": "由名称生成：小写字母，去掉变音符号，空格改为句点。仅为建议：可能已被他人使用。",
+        "nameCut": "您的企业名称，为了放得下已缩短。请检查读起来是否仍然正确。",
+        "address": "您为邮件填写的邮寄地址。请确认客户就是到这里来。",
+        "hours": "您的营业时间，按您在事实表中填写的",
+        "usernameX": "由名称生成：小写字母、去掉重音符号、用下划线代替空格，不超过 {max} 个字符。只是建议：可能已有人在用。",
+        "usernameTiktok": "由名称生成：小写字母、去掉重音符号、用句点代替空格，不超过 {max} 个字符。只是建议：可能已有人在用。"
       },
       "copy": "复制",
       "copied": "已复制",
@@ -2039,7 +2078,53 @@
         "instagramYes": "Instagram：已连接"
       },
       "change": "这些内容都可以在您的事实表中修改",
-      "foot": "ScaleX 绝不会索要您的 Facebook 或 Instagram 密码。本指南在所有套餐中均免费。"
+      "foot": "ScaleX 绝不会索要您的 Facebook 或 Instagram 密码。本指南在所有套餐中均免费。",
+      "step4": {
+        "title": "规划您的前三条帖子",
+        "lede": "ScaleX 为您的新主页规划下周的三条帖子：一条介绍企业，一条介绍您卖的东西，一条说明怎样找到您。这是一个提案：在您批准之前，不会撰写或发布任何内容。",
+        "afterPage": "您的主页连接后，ScaleX 就可以为它规划前三条帖子。",
+        "watching": "ScaleX 仍在了解这家企业，因此在 {date} 之前不会提出任何建议。从那天起就可以规划您的第一批帖子。",
+        "noChannel": "您的事实表中还没有把 Facebook 或 Instagram 列为渠道。请先添加，然后回来规划您的第一批帖子。",
+        "ask": "规划我的前三条帖子",
+        "asking": "正在规划…",
+        "done": "已规划。该提案正在等待您的批准。",
+        "waiting": "已有一个内容计划在等待您的批准。请先批准或拒绝那一个。",
+        "queue": "打开提案",
+        "denied": "您的角色不能请求提案。请联系企业的所有者。",
+        "failed": "没有成功。请稍后再试。"
+      },
+      "more": {
+        "title": "客户还会在哪里找您",
+        "lede": "规则相同：每个账号都由您在平台自己的网站上创建，ScaleX 告诉您要填写什么。"
+      },
+      "google": {
+        "title": "把企业添加到 Google（商家资料）",
+        "lede": "您的企业可以出现在 Google 搜索和地图中。请通过 Google 自己的表单添加；这是免费的。",
+        "serviceArea": "您说过客户不会到您的地址来。Google 要求这样的企业不显示地址，而是列出其服务的区域。",
+        "phone": "Google 还会要求填写电话号码。您的事实表中没有电话号码，所以请填写客户打来的号码。",
+        "verify": "之后，Google 会确认企业属于您：通过电话或短信、电子邮件、视频或邮寄。可用的方式由 Google 选择，这一步由您自己完成。最多可能需要五个工作日。",
+        "open": "打开 Google 的表单",
+        "guide": "Google 的指南",
+        "verifyGuide": "Google 如何确认"
+      },
+      "x": {
+        "title": "在 X 上创建账户",
+        "lede": "在 X 自己的网站上注册，然后在“编辑个人资料”中添加名称和简介。",
+        "open": "打开 X 的指南"
+      },
+      "tiktok": {
+        "title": "创建 TikTok 账户",
+        "lede": "在 TikTok 自己的网站或应用中注册，然后在“编辑主页”中添加名称、简介和用户名。",
+        "open": "打开 TikTok 的指南"
+      },
+      "placeGap": {
+        "name": "企业名称。",
+        "business_type": "企业的类型。",
+        "description": "企业做什么，用几句话说明。",
+        "customers_visit": "客户是否会到您的地址来。",
+        "opening_hours": "您的营业时间。",
+        "postal_address": "企业的地址。"
+      }
     },
     "panel": {
       "label": "配线架",
@@ -7272,7 +7357,10 @@
       "readDaysAre": "已读取 {label} {days} 天的{data}。{measured}现在都已是测量值。",
       "remeasured": "已根据 {label} 重新测量{measured}。",
       "published": "已将“{title}”发布到 {platform}。",
-      "withdrawn": "已从 {platform} 撤下“{title}”。"
+      "withdrawn": "已从 {platform} 撤下“{title}”。",
+      "goalAlert": "提醒：这个目标已连续 {count} 次每周检查偏离进度。接下来会全面复盘从第零天至今的一切。",
+      "seasonBusy": "繁忙的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。",
+      "seasonQuiet": "清淡的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。"
     }
   },
   "queueWords": {
@@ -7526,7 +7614,8 @@
     "warning": {
       "open": "打开{screen}",
       "why": "这类提醒第一次出现时，我只告诉您一次。",
-      "stop": "如不想再收到这些邮件，请在“{settings}”中关闭。"
+      "stop": "如不想再收到这些邮件，请在“{settings}”中关闭。",
+      "stopLink": "无需登录即可停止这些邮件"
     },
     "signIn": {
       "subject": "您的登录链接 · ScaleX",
@@ -9909,7 +9998,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "未来几周您的现金可能吃紧",
-      "stock_warning": "您卖的某样东西可能在下次到货前卖完"
+      "stock_warning": "您卖的某样东西可能在下次到货前卖完",
+      "goal_alert": "您的一个目标已连续几周偏离进度",
+      "season_warning": "去年的繁忙或清淡几周即将再次到来"
     },
     "many": "{count, plural, other {# 条值得了解的提醒}}",
     "also": "，另有 {count, plural, other {# 条值得了解的提醒}}"
@@ -11788,5 +11879,22 @@
     "titleDone": "您的企业已设置完成",
     "ledeDone": "您的第一份诊断已就绪。下面尚未完成的步骤是可选的，方便时再做即可。",
     "ledeAll": "所有步骤都已完成，您的诊断已就绪。"
+  },
+  "warningStop": {
+    "meta": "提醒邮件 · ScaleX",
+    "label": "邮件偏好",
+    "unknown": {
+      "title": "我们不认识这个链接。",
+      "body": "请检查是否复制了邮件中的完整链接。没有任何改动。"
+    },
+    "stopped": {
+      "title": "提醒邮件已关闭。",
+      "body": "我不会再通过邮件发送提醒。它们仍会显示在应用和您的手机上，您可以在“<alerts>提醒与模块</alerts>”中重新开启邮件。"
+    },
+    "ask": {
+      "title": "停止提醒邮件？",
+      "body": "手机提醒、每周摘要和登录链接不受影响。",
+      "button": "停止这些邮件"
+    }
   }
 }

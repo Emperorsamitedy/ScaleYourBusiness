@@ -210,7 +210,8 @@ describe("the catalogues (rule 1: no English left behind)", () => {
         expect(out.length, `${l} ${k}`).toBeGreaterThan(0);
       }
     }
-  });
+    // Every message in every language: ~17s alone, longer beside the DB suite.
+  }, 120_000);
 });
 
 describe("rule 3: figures are formatted, never written in", () => {
@@ -340,6 +341,11 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   ...L3D_GLOSSARY_EXCEPTIONS,
   // L-4c's (team, site, customers, content, support, connections).
   ...L4C_GLOSSARY_EXCEPTIONS,
+  "watchWords.log.goalAlert": {
+    terms: ["review"],
+    reason:
+      "W-6: “a full review of everything since day zero” is a check of the goal, not a customer review",
+  },
   "report.panel.legend": {
     terms: ["support"],
     reason: "“a range the data supports”: backs up, not customer support",

@@ -80,6 +80,7 @@ export const PUBLIC: Record<string, string> = {
   "support/inbound/route.ts": "Resend inbound webhook, Svix-signed",
   "support/public/route.ts": "the public widget: a site key and a conversation token",
   "u/[token]/route.ts": "one-click unsubscribe, the signed token",
+  "warnings/stop/[token]/route.ts": "one-click stop of warning emails, the signed token (W-6)",
 };
 
 /** Where a business id in the request is legitimate, and why. */

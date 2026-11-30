@@ -80,6 +80,9 @@ export const ALLOWED: Record<string, Partial<Record<Method, string>>> = {
   "summary/stop/[token]/route.ts": {
     POST: "one-click stop of the weekly summary: the signed token is the credential",
   },
+  "warnings/stop/[token]/route.ts": {
+    POST: "one-click stop of warning emails (W-6): the signed token is the credential",
+  },
   "ops/campaign-review/route.ts": { POST: "the operator panel: OPS_KEY, not a business session" },
   "ops/law-review/route.ts": { POST: "the operator panel: OPS_KEY, not a business session" },
   "ops/test-store/route.ts": { POST: "the operator panel: OPS_KEY, not a business session" },

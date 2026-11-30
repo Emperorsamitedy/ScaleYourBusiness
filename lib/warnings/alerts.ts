@@ -35,12 +35,14 @@ import type { PushService } from "../push/send";
 import { accountOwner } from "../summary/prefs";
 import { logWords } from "../watch/words";
 import { composeWarningEmail } from "./email";
-import { warningEmailOn, warningPref } from "./switch";
+import { warningEmailOn, warningPref, warningStopToken } from "./switch";
 
 /** The menu's own key for each warning's screen. */
 const SCREEN_NAME: Readonly<Record<WarningKind, string>> = {
   cash_warning: "item.cash",
   stock_warning: "item.stock",
+  goal_alert: "item.goals",
+  season_warning: "item.patterns",
 };
 
 export type WarningEmailOutcome =
@@ -147,6 +149,7 @@ async function emailWarnings(
       origin: origin.replace(/\/+$/, ""),
       to: owner.email,
       alert_id: first.alert_id,
+      stop_token: warningStopToken(owner.id),
     },
     w,
     pw,
