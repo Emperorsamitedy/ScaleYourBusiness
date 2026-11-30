@@ -144,6 +144,17 @@ export const businessProfiles = pgTable(
      * stay at station 3 (D18). A recorded station always wins.
      */
     shadow_until: timestamp("shadow_until", { withTimezone: true, mode: "string" }),
+    /**
+     * The team's own test stores (the owner, 2026-11-30: "Yes, build it";
+     * TASKS-PHASE7.md, "The test-store exemption"). Set from /ops only, with
+     * who and why. While set, the 30-day shadow and the sole-trader ceiling
+     * don't apply to this business (lib/ladder/test-store.ts). Nothing else
+     * is loosened: rule 12's yes, the tier's ceiling, the stop and the watch
+     * hold as for every business. Null for every other business.
+     */
+    test_store_since: timestamp("test_store_since", { withTimezone: true, mode: "string" }),
+    test_store_by: text("test_store_by"),
+    test_store_reason: text("test_store_reason"),
     // The interviewer's last pick, so that reading the intake state does not
     // re-run the interviewer. It is a cache, not a fact: it is honoured only
     // while it is still an open candidate, which makes it self-invalidating —

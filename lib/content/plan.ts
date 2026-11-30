@@ -78,9 +78,16 @@ export function videoChannelOf(views: readonly ChannelView[]): ChannelView | nul
   );
 }
 
-/** Weekly cadence per channel type — deliberate, small, sustainable. Read by the simulator (lib/simulate). */
-export const CADENCE: Readonly<Record<string, { per_week: number; format: PlanFormat }>> = {
-  social_organic: { per_week: 3, format: "short_video" },
+/**
+ * Weekly cadence per channel type — deliberate, small, sustainable. Read by the simulator (lib/simulate).
+ * `every_days` (the owner, 2026-11-30: "vids gotta get posted and tracked every 2 days") spaces a
+ * channel's slots evenly from the plan's first Monday instead of on fixed weekdays; `per_week` is
+ * then the average the simulator counts with (7 / every_days).
+ */
+export const CADENCE: Readonly<
+  Record<string, { per_week: number; every_days?: number; format: PlanFormat }>
+> = {
+  social_organic: { per_week: 3.5, every_days: 2, format: "short_video" },
   email: { per_week: 1, format: "email" },
   website: { per_week: 1, format: "post" },
   direct_message: { per_week: 1, format: "post" },
@@ -102,6 +109,17 @@ export interface PlannedItem {
 
 /** Offsets from the Monday start: Mon/Wed/Fri first, then Tue/Thu/Sat/Sun. */
 const WEEK_SLOTS = [0, 2, 4, 1, 3, 5, 6];
+
+/** Day offsets from the plan's first Monday that fall in this week, for one channel's cadence. */
+function weekOffsets(cadence: { per_week: number; every_days?: number }, week: number): number[] {
+  const first = week * 7;
+  if (cadence.every_days && cadence.every_days > 0) {
+    const out: number[] = [];
+    for (let d = first; d < first + 7; d++) if (d % cadence.every_days === 0) out.push(d);
+    return out;
+  }
+  return WEEK_SLOTS.slice(0, cadence.per_week).map((slot) => first + slot);
+}
 
 async function topOffer(
   profileId: string,
@@ -206,9 +224,9 @@ export async function proposeContentPlan(
     for (const channel of plannable) {
       const cadence = CADENCE[channel.type as keyof typeof CADENCE];
       if (!cadence) continue;
-      for (let slot = 0; slot < cadence.per_week; slot++) {
+      for (const offset of weekOffsets(cadence, week)) {
         const day = new Date(start);
-        day.setUTCDate(day.getUTCDate() + week * 7 + (WEEK_SLOTS[slot] ?? 0));
+        day.setUTCDate(day.getUTCDate() + offset);
         const goal = goals[items.length % Math.max(goals.length, 1)] ?? null;
         items.push({
           date: day.toISOString().slice(0, 10),

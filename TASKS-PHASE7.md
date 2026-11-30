@@ -217,3 +217,29 @@ first, the ledger being append-only). Decisions D39–D48.
 - [x] **MM-A9** The LLM cost meter onto stored ECB rates (D48)
 - [ ] **Owner** NAV registration answer from counsel; NAV guide screenshots;
       confirm quotas and HU prices; counsel's HU matrix sign-off; NAV DPIA/DPA
+
+## The test-store exemption (owner, 2026-11-30: "Yes, build it")
+
+The team's own dropshipping test (TASKS-PHASE3.md, "The gate, amended again") runs
+three to four weeks on new, unregistered stores. Two ladder rules would have held
+every real action back for the whole test: the 30-day shadow (the v1 spec §4.2) and
+the sole-trader ceiling at station 2 (the multi-market spec §C). Asked "Should I
+build the test-store exemption now?", the owner answered "Yes, build it". This is
+the same recorded kind of override as P0-86 and the phase openings; nobody should
+later mistake it for the shadow period having run.
+
+- [x] **TS-1** A business an operator marks on /ops (sign-in email, the operator's
+      name, a reason) skips the 30-day shadow and the segment ceiling
+      (`lib/ladder/test-store.ts`, migration 0133, D100). It sits at station 3:
+      every action still waits for its recorded yes (rule 12).
+- [x] **TS-2** Nothing else is loosened, each held by a test: a raise still needs
+      the ledger's evidence, an unmarked sole trader stays in shadow, removing the
+      mark returns the store to shadow, and a wrong OPS_KEY answers like a missing
+      route. The tier's ceiling, the stop, the watching block, ComplianceGate,
+      `SESSION_D_REAL_WRITES` and each write consent are untouched.
+- [ ] **Owner** After the test, remove the mark on /ops for each store.
+
+The same day the owner set the social cadence ("vids gotta get posted and tracked
+every 2 days"): a social channel's calendar slots are every second day from the
+plan's first Monday, where they were Monday, Wednesday and Friday
+(`lib/content/plan.ts` CADENCE `every_days`; the simulator counts 3.5 a week).

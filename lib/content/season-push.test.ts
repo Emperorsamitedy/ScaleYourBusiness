@@ -172,7 +172,7 @@ describe("I-46a — the proposal", () => {
     };
     expect(action.kind).toBe("content_publishing");
     expect(action.summary).toBe(
-      "Ahead of your busy weeks from 23 Nov: a 3-week content calendar: 9 pieces across 1 channel",
+      "Ahead of your busy weeks from 23 Nov: a 3-week content calendar: 11 pieces across 1 channel",
     );
     // From next Monday, through the stretch's first week.
     expect(action.detail.items[0]?.date).toBe("2026-11-09");

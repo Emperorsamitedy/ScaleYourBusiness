@@ -96,6 +96,7 @@ Claude Code tends to helpfully scaffold ahead. Don't.
   - Approved but not built: moving money (LX-O2, needs a payment provider and licensing decisions) and changing or cancelling a sent supplier order (LX-O3).
   - LX-O7 is built as reading and proposing only. A customer's words never approve or execute anything, because with money and approval-by-word in play that would let any stranger's email move the business.
   - Everything after the approval is unchanged: the stop, `SESSION_D_REAL_WRITES`, the ladder, ComplianceGate and the ledger.
+- **The test-store exemption, 2026-11-30 (owner: "Yes, build it"):** a business an operator marks on /ops skips the 30-day shadow and the sole-trader ceiling for the team's own dropshipping test, and nothing else; every action still needs its recorded yes (TASKS-PHASE7.md, "The test-store exemption"; D100)
 - No auth beyond what the intake needs — except idea 52 (several businesses per email, team invites, three roles), opened by the owner on 2026-10-29 ("go ahead with 52 too"); see TASKS-FEEDBACK.md
 - No premature abstraction for modules that don't exist
 
