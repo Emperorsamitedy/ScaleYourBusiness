@@ -12,10 +12,12 @@ import { HIGGSFIELD_DEFAULTS, higgsfieldEnv, mediaProviderSetting } from "../../
 import { GENERATION_OFF, generationSetup } from "../generation";
 import {
   HIGGSFIELD_LIMITS,
+  HIGGSFIELD_MAX_IMAGE_BYTES,
   HIGGSFIELD_NO_KEY,
   HIGGSFIELD_ORIGIN,
   HIGGSFIELD_VIDEO_ONLY,
   higgsfieldBody,
+  higgsfieldImageModel,
   higgsfieldMediaProvider,
   higgsfieldPrice,
   looksLikeMp4,
@@ -23,7 +25,7 @@ import {
 } from "./higgsfield";
 import type { HttpFetch } from "./higgsfield";
 import { FIXED_INSTRUCTION, ProviderError } from "./provider";
-import type { GenerationRequest, SubmittedJob } from "./provider";
+import type { GenerationRequest, ReferenceImage, SubmittedJob } from "./provider";
 
 const MODEL = HIGGSFIELD_DEFAULTS.model;
 const KEY = { id: "kid-123", secret: "ksecret-456" };
@@ -450,5 +452,149 @@ describe("P6-03 — the switch and its keys", () => {
     expect(on.provider?.id).toBe("higgsfield");
     expect(on).toMatchObject({ reason: null, candidates: 3, caps: { currency: "USD" } });
     expect(generationSetup("off").reason).toBe(GENERATION_OFF);
+  });
+});
+
+describe("P6-03b — a clip that starts from the owner's photo (fake HTTP only)", () => {
+  const IMAGE_MODEL = "kling-video/v3.0/pro/image-to-video";
+  const PUBLIC = "https://files.higgsfield.test/in/photo.jpg";
+  const UPLOAD = "https://storage.higgsfield.test/put/photo.jpg?sig=abc";
+  const photo: ReferenceImage = {
+    bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]),
+    content_type: "image/jpeg",
+  };
+
+  /** Higgsfield's two upload steps and the image-to-video submit, scripted. */
+  function uploadApi(script: { grant?: Response; put?: number } = {}) {
+    const sent: (Sent & { bytes: number })[] = [];
+    const fetch: HttpFetch = async (url, init) => {
+      const headers = Object.fromEntries(
+        Object.entries((init.headers ?? {}) as Record<string, string>).map(([k, v]) => [
+          k.toLowerCase(),
+          v,
+        ]),
+      );
+      sent.push({
+        url,
+        method: init.method ?? "GET",
+        headers,
+        body: typeof init.body === "string" ? JSON.parse(init.body) : null,
+        bytes: init.body instanceof Uint8Array ? init.body.byteLength : 0,
+      });
+      if (url === `${HIGGSFIELD_ORIGIN}/files/generate-upload-url`) {
+        return (
+          script.grant ??
+          json(200, {
+            public_url: PUBLIC,
+            upload_url: UPLOAD,
+            content_type: "image/jpeg",
+            upload_headers: { "x-amz-tagging": "ttl=1d", Authorization: "never copied" },
+          })
+        );
+      }
+      if (url === UPLOAD) return new Response(null, { status: script.put ?? 200 });
+      if (url === `${HIGGSFIELD_ORIGIN}/${IMAGE_MODEL}`) {
+        return json(200, { status: "queued", request_id: ID });
+      }
+      throw new Error(`unexpected call to ${url}`);
+    };
+    return { fetch, sent };
+  }
+
+  it("knows a model's image-to-video twin, and which models have none", () => {
+    expect(higgsfieldImageModel(MODEL)).toBe(IMAGE_MODEL);
+    expect(higgsfieldImageModel("kling-video/v3.0-turbo/text-to-video")).toBe(
+      "kling-video/v3.0-turbo/image-to-video",
+    );
+    // Failing cases: another family, and a model that already is one.
+    expect(higgsfieldImageModel("seedance/v1/text-to-video")).toBeNull();
+    expect(higgsfieldImageModel(IMAGE_MODEL)).toBeNull();
+    const other = higgsfieldMediaProvider({
+      key: KEY,
+      model: "seedance/v1/text-to-video",
+      usd_micros_per_second: 1,
+    });
+    expect(other.jobs?.uploadImage).toBeUndefined();
+  });
+
+  it("the image body is the documented one: the photo, the prompt, no aspect ratio, no sound", () => {
+    const body = higgsfieldBody(IMAGE_MODEL, { ...request, image_url: PUBLIC });
+    expect(body).toEqual({
+      image_url: PUBLIC,
+      prompt: `${request.prompt}\n\n${FIXED_INSTRUCTION}`,
+      duration: 5,
+      sound: "off",
+    });
+    // Failing case: without a photo it stays the text-to-video body.
+    expect(higgsfieldBody(MODEL, request)).toHaveProperty("aspect_ratio", "9:16");
+  });
+
+  it("uploads in two steps: the key asks for an address, the file goes there without it", async () => {
+    const api = uploadApi();
+    const url = await provider(api.fetch).jobs!.uploadImage!(photo);
+    expect(url).toBe(PUBLIC);
+    expect(api.sent).toHaveLength(2);
+    expect(api.sent[0]).toMatchObject({
+      url: `${HIGGSFIELD_ORIGIN}/files/generate-upload-url`,
+      method: "POST",
+      headers: { authorization: `Key ${KEY.id}:${KEY.secret}` },
+      body: { content_type: "image/jpeg" },
+    });
+    expect(api.sent[1]).toMatchObject({ url: UPLOAD, method: "PUT", bytes: 7 });
+    expect(api.sent[1]!.headers).toEqual({
+      "content-type": "image/jpeg",
+      "x-amz-tagging": "ttl=1d",
+    });
+  });
+
+  it("a submit with the photo goes to the image-to-video endpoint", async () => {
+    const api = uploadApi();
+    const job = await provider(api.fetch).jobs!.submit({ ...request, image_url: PUBLIC });
+    expect(job.request_id).toBe(ID);
+    expect(api.sent[0]).toMatchObject({
+      url: `${HIGGSFIELD_ORIGIN}/${IMAGE_MODEL}`,
+      body: { image_url: PUBLIC, duration: 5, sound: "off" },
+    });
+    expect(api.sent[0]!.body).not.toHaveProperty("aspect_ratio");
+    // Failing case: an address that isn't https is refused before anything is sent.
+    const none = uploadApi();
+    await rejection(
+      provider(none.fetch).jobs!.submit({ ...request, image_url: "http://files.test/a.jpg" }),
+    );
+    expect(none.sent).toHaveLength(0);
+  });
+
+  it("refuses an empty or oversized photo, an unusable address, and an address vetUrl refuses", async () => {
+    const api = uploadApi();
+    const jobs = provider(api.fetch).jobs!;
+    await rejection(jobs.uploadImage!({ ...photo, bytes: new Uint8Array() }));
+    await rejection(
+      jobs.uploadImage!({ ...photo, bytes: new Uint8Array(HIGGSFIELD_MAX_IMAGE_BYTES + 1) }),
+    );
+    expect(api.sent).toHaveLength(0);
+
+    const bad = uploadApi({ grant: json(200, { public_url: PUBLIC, upload_url: "ftp://x/y" }) });
+    await rejection(provider(bad.fetch).jobs!.uploadImage!(photo));
+    expect(bad.sent).toHaveLength(1);
+
+    const unsafe = uploadApi();
+    await rejection(
+      provider(unsafe.fetch, {}, async () => {
+        throw new Error("private address");
+      }).jobs!.uploadImage!(photo),
+    );
+    expect(unsafe.sent.some((s) => s.method === "PUT")).toBe(false);
+  });
+
+  it("names a refused key, and says a busy storage host is worth another try", async () => {
+    const denied = uploadApi({ grant: json(401, { detail: "bad key" }) });
+    const e1 = await rejection(provider(denied.fetch).jobs!.uploadImage!(photo));
+    expect(e1.message).toMatch(/HIGGSFIELD_API_KEY/);
+    expect(e1.retryable).toBe(false);
+
+    const busy = uploadApi({ put: 503 });
+    const e2 = await rejection(provider(busy.fetch).jobs!.uploadImage!(photo));
+    expect(e2.retryable).toBe(true);
+    expect(e2.cost).toBeNull();
   });
 });

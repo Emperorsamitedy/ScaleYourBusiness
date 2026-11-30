@@ -213,7 +213,14 @@ describe("P3-15 — the calendar proposal", () => {
         detail: { items: { date: string; evidence: string[] }[]; manual_limits: string[] };
       }
     ).detail;
-    expect(detail.items).toHaveLength(6); // one social channel × 3/wk × 2 wks
+    expect(detail.items).toHaveLength(7); // one social channel, every 2 days over 2 wks
+    expect(detail.items.map((i: { date: string }) => i.date).slice(0, 5)).toEqual([
+      "2026-09-28",
+      "2026-09-30",
+      "2026-10-02",
+      "2026-10-04",
+      "2026-10-06",
+    ]);
     expect(detail.items[0]?.date).toBe("2026-09-28"); // the next Monday itself — first slot IS Monday
     for (const item of detail.items) expect(item.evidence.length).toBeGreaterThan(0);
     expect(detail.manual_limits).toContain("never sound corporate");
@@ -351,7 +358,7 @@ describe("Session C — production from an approved plan", () => {
       draftLlm: fakeDraft,
       limitLlm: limitsLlm,
     });
-    expect(items).toHaveLength(3); // 1 wk × 3 social slots → shot lists (short_video)
+    expect(items).toHaveLength(4); // 1 wk, every 2 days → shot lists (short_video)
     for (const item of items) {
       expect(item.disclosure).not.toBe("");
       expect(item.goal_id).toBe(goal.goal_id);
@@ -360,7 +367,7 @@ describe("Session C — production from an approved plan", () => {
     }
     const [prop] = await db.select().from(proposals).where(eq(proposals.id, proposal.id));
     expect(prop?.status).toBe("executed");
-    expect(await contentQueue(s.profile_id)).toHaveLength(3);
+    expect(await contentQueue(s.profile_id)).toHaveLength(4);
   });
 
   it("drafted posts speak from the voice card and end disclosed", async () => {

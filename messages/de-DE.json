@@ -1661,6 +1661,7 @@
       "goLive": "Anzeige live schalten",
       "pause": "„{name}“ pausieren",
       "raise": "„{name}“ um {pct} % erhöhen",
+      "resume": "„{name}“ fortsetzen",
       "send": "{count, plural, one {An # Kunden senden} other {An # Kunden senden}}",
       "publish": "Auf {platform} veröffentlichen"
     },
@@ -6428,6 +6429,105 @@
       "changes": "{count, plural, one {# Änderung} other {# Änderungen}}"
     }
   },
+  "presence": {
+    "title": "Wo Kunden Sie finden",
+    "lede": "Menschen schlagen ein Unternehmen nach, bevor sie kaufen. Das hat ScaleX gefunden, und das kann es mit Ihnen einrichten.",
+    "place": {
+      "website": "Website",
+      "facebook": "Facebook-Seite",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "Vorhanden",
+      "missing": "Noch nicht da",
+      "unknown": "Noch nicht bekannt"
+    },
+    "basis": {
+      "connected": "Zum Veröffentlichen verbunden.",
+      "salesChannel": "Einer Ihrer Verkaufskanäle läuft darüber.",
+      "platforms": "Sie haben gesagt, dass Sie dort verkaufen.",
+      "websiteAnswer": "Aus Ihrer Antwort: „{quote}“",
+      "noAddress": "Ihre Antwort nennt keine Webadresse: „{quote}“",
+      "isSocial": "Die angegebene Adresse ist eine Seite auf einer anderen Plattform: „{quote}“",
+      "physicalOnly": "Sie haben gesagt, dass das Unternehmen nur vor Ort tätig ist.",
+      "socialNames": "Sie haben es genannt: „{quote}“",
+      "socialOther": "Ihre Antwort zu Social-Media-Konten nennt es nicht: „{quote}“",
+      "saidUnknown": "Sie haben gesagt, dass Sie es nicht wissen.",
+      "skipped": "Sie haben die Frage übersprungen.",
+      "notAsked": "Noch nicht gefragt.",
+      "hosted": "ScaleX stellt Ihre Seite bereit."
+    },
+    "answer": "Beantworten",
+    "build": {
+      "website": {
+        "title": "Eine Website, aus Ihren Antworten entworfen",
+        "what": "Eine Seite mit Ihrem Namen, dem, was Sie tun, was Sie verkaufen und zu welchem Preis, wann und wo Sie geöffnet haben, in Ihren eigenen Worten und als mit KI-Unterstützung erstellt gekennzeichnet.",
+        "who": "Mit Ihrer Freigabe geht genau diese Seite unter einer ScaleX-Adresse ins Netz. Das kostet nichts und braucht keine eigene Domain, und Sie können sie jederzeit offline nehmen."
+      },
+      "meta": {
+        "title": "Eine Facebook-Seite und Instagram fürs Marketing",
+        "what": "Name, Kurzbeschreibung und @Name stehen aus Ihrem Faktenblatt bereit. Meta lässt nur Sie beides anlegen, in den eigenen Formularen, und ScaleX fragt nie nach Ihrem Passwort.",
+        "who": "Sobald Sie beides verbinden, plant und entwirft ScaleX Ihre Beiträge. Jeder geht mit Ihrem Ja hinaus oder von selbst innerhalb der Grenzen, die Sie setzen."
+      },
+      "tiktok": {
+        "title": "Ein TikTok-Konto für kurze Videos",
+        "what": "TikTok lässt nur Sie das Konto anlegen, in der eigenen App, und ScaleX fragt nie nach Ihrem Passwort.",
+        "who": "Sobald Sie es verbinden, plant und entwirft ScaleX Ihre Videos. Jedes geht mit Ihrem Ja hinaus oder von selbst innerhalb der Grenzen, die Sie setzen."
+      }
+    },
+    "propose": "Vorschlagen",
+    "proposing": "Wird vorgeschlagen…",
+    "proposed": "Vorgeschlagen. Es wartet unter Entscheidungen auf Ihr Ja.",
+    "openQueue": "Entscheidungen öffnen",
+    "status": {
+      "pending": "Vorgeschlagen, wartet auf Ihr Ja oder Nein.",
+      "approved": "Sie haben Ja gesagt.",
+      "rejected": "Sie haben Nein gesagt, also wird es nicht noch einmal vorgeschlagen.",
+      "blocked": "Eine Ihrer eigenen Regeln verhindert das."
+    },
+    "guide": "Die Anleitung zur Einrichtung öffnen",
+    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+    "site": {
+      "see": "Die Seite ansehen",
+      "private": "Nur Sie sehen diesen Entwurf, bis Sie ihn freigeben.",
+      "frame": "Entwurf Ihrer Website",
+      "notReady": "Die Seite braucht zuerst den Namen des Unternehmens und was es tut.",
+      "offers": "Unser Angebot",
+      "hours": "Öffnungszeiten",
+      "findUs": "So finden Sie uns",
+      "label": "Diese Seite wurde mit KI-Unterstützung aus den eigenen Antworten des Inhabers erstellt.",
+      "directions": "Route planen",
+      "instagram": "Instagram",
+      "closed": "Geschlossen",
+      "openNow": "Jetzt geöffnet",
+      "closesAt": "Schließt um {time}",
+      "closedNow": "Jetzt geschlossen",
+      "opensAt": "Öffnet um {time}",
+      "opensDay": "Öffnet {day} um {time}"
+    },
+    "gap": {
+      "name": "Der Name des Unternehmens",
+      "description": "Was das Unternehmen tut",
+      "business_type": "Die Art des Unternehmens",
+      "offers": "Was Sie verkaufen",
+      "opening_hours": "Öffnungszeiten",
+      "address": "Eine Adresse"
+    },
+    "live": {
+      "title": "Ihre Seite ist online",
+      "note": "Das ist genau die Seite, die Sie freigegeben haben. Nehmen Sie sie offline, wann immer Sie möchten: Sie bleibt gespeichert und kann wieder online gehen.",
+      "takeDown": "Offline nehmen",
+      "takenDown": "Offline genommen. Sie bleibt gespeichert und kann wieder online gehen.",
+      "working": "Einen Moment…",
+      "readyTitle": "Ihre Seite ist freigegeben",
+      "readyNote": "Sie geht beim nächsten Durchlauf online oder jetzt gleich.",
+      "publish": "Jetzt online stellen",
+      "published": "Sie ist online.",
+      "notYet": "Diesmal ging sie nicht online. Die Freigabe bleibt bestehen, und beim nächsten Durchlauf wird es erneut versucht.",
+      "downNote": "Sie haben die Seite offline genommen. Schlagen Sie sie erneut vor, um sie wieder online zu stellen, entworfen aus Ihren Antworten, wie sie jetzt sind."
+    }
+  },
   "support": {
     "meta": {
       "title": "Nachrichten · ScaleX"
@@ -7281,6 +7381,8 @@
       "perDay": "{amount} pro Tag",
       "pausedNothing": "pausiert · nichts ausgegeben",
       "raisedTo": "etwa {amount} pro Tag (+{pct} %)",
+      "stoppedFor": "gestoppt · seit {days, plural, one {# Tag} other {# Tagen}} nichts ausgegeben",
+      "resumedAt": "wieder etwa {amount} pro Tag",
       "audience": "Zielgruppe",
       "nobody": "niemand",
       "people": "{count, plural, one {{n} Person} other {{n} Personen}}",
@@ -10179,7 +10281,8 @@
       "followup_email": "Nachfass-E-Mails zu ruhigen Deals",
       "purchase_order": "Bestellungen bei Lieferanten",
       "google_business_reviews": "Antworten auf Google-Bewertungen",
-      "shopify_write": "Änderungen in Ihrem Shopify-Shop"
+      "shopify_write": "Änderungen in Ihrem Shopify-Shop",
+      "presence_site": "Ihre einseitige Website"
     },
     "kicker": "Entscheidungen · Was Lex tun darf",
     "col": {

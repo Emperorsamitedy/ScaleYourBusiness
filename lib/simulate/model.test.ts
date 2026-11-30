@@ -55,7 +55,8 @@ describe("the pinned constants agree with the figures they repeat", () => {
     expect(SIM.content_min_posts).toBe(POST_READBACK.min_baseline_posts);
     expect(SIM.content_age_days).toBe(POST_READBACK.judge_age_days);
     expect(CONTENT_WEEKS).toBe(4);
-    expect(CADENCE.social_organic?.per_week).toBe(3);
+    expect(CADENCE.social_organic?.per_week).toBe(3.5);
+    expect(CADENCE.social_organic?.every_days).toBe(2);
   });
 });
 

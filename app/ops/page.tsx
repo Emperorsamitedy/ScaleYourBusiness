@@ -25,6 +25,7 @@ import { ComplianceMatrix } from "../../components/ops/ComplianceMatrix";
 import { listCountryRules, recentCountryChanges } from "../../lib/compliance/matrix";
 import { Logo } from "../../components/brand/Mark";
 import { crossCustomerApprovalRate, crossCustomerOutcomes } from "../../lib/trust/gate";
+import { listTestStores } from "../../lib/ladder/test-store";
 
 export const metadata: Metadata = { title: "Ops · ScaleX" };
 export const dynamic = "force-dynamic";
@@ -60,6 +61,7 @@ export default async function OpsPage({
     law_review?: string;
     campaign_review?: string;
     compliance_matrix?: string;
+    test_store?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -96,6 +98,7 @@ export default async function OpsPage({
     crossCustomerApprovalRate(),
     crossCustomerOutcomes(),
   ]);
+  const testStores = await listTestStores();
   // P4-15: the email-law review — the table as it is now, and whether a review covers it.
   const tableHash = jurisdictionTableHash();
   const verdict = lawReviewVerdict(review, tableHash);
@@ -280,6 +283,81 @@ export default async function OpsPage({
           </label>
           <button type="submit" className="next">
             Record that this table was reviewed against current law
+          </button>
+        </form>
+      </section>
+
+      <section className="card ops-card" aria-labelledby="ops-test-store-title">
+        <span className="auth-eyebrow" id="ops-test-store-title">
+          our own test stores
+        </span>
+        <p className="auth-copy">
+          A business marked here skips the 30-day shadow and the sole-trader ceiling, so a new,
+          unregistered test store can act from its first day. Nothing else changes: every action
+          still waits for a yes, and the stop, the watch and each write consent hold. Mark a store
+          before approving anything on it.
+        </p>
+        {params.test_store && (
+          <p className="auth-copy" role="status">
+            {params.test_store}
+          </p>
+        )}
+        {testStores.length > 0 && (
+          <table className="ops-table">
+            <thead>
+              <tr>
+                <th>Owner&rsquo;s sign-in</th>
+                <th>Business</th>
+                <th>Marked</th>
+                <th>By</th>
+                <th>Why</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              {testStores.map((s) => (
+                <tr key={s.profile_id}>
+                  <td>{s.owner_email ?? "no owner yet"}</td>
+                  <td className="ops-mono">{s.profile_id.slice(0, 8)}</td>
+                  <td>{s.since.slice(0, 10)}</td>
+                  <td>{s.by}</td>
+                  <td>{s.reason}</td>
+                  <td>
+                    <form className="ops-form" method="post" action="/api/ops/test-store">
+                      <input type="hidden" name="key" value={params.key ?? ""} />
+                      <input type="hidden" name="unmark_profile_id" value={s.profile_id} />
+                      <input
+                        name="actor"
+                        required
+                        maxLength={200}
+                        autoComplete="off"
+                        placeholder="Your name"
+                        aria-label="Your name"
+                      />
+                      <button type="submit" className="next">
+                        Remove
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <form className="ops-form" method="post" action="/api/ops/test-store">
+          <input type="hidden" name="key" value={params.key ?? ""} />
+          <label className="auth-copy">
+            The store&rsquo;s sign-in email{" "}
+            <input name="email" type="email" required maxLength={320} autoComplete="off" />
+          </label>
+          <label className="auth-copy">
+            Your name <input name="actor" required maxLength={200} autoComplete="off" />
+          </label>
+          <label className="auth-copy">
+            Why <input name="reason" required maxLength={500} autoComplete="off" />
+          </label>
+          <button type="submit" className="next">
+            Mark every business under this email as a test store
           </button>
         </form>
       </section>

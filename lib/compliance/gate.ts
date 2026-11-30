@@ -61,6 +61,8 @@ export const APPROVAL_IS_THE_CONSENT: ReadonlySet<string> = new Set([
   "purchase_order",
   // P5-16b: a deal follow-up, sent from SYB's own email service on its approved text.
   "followup_email",
+  // TASKS-PRESENCE.md P-4a: the business's one page, on ScaleX's own server.
+  "presence_site",
 ]);
 
 async function liveWriteConsent(accountId: string, capability: string): Promise<boolean> {

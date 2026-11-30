@@ -198,6 +198,8 @@ export interface AdRunArgs {
   run_days?: number;
   now?: Date;
   limitLlm?: LimitLlm;
+  /** Set when ScaleX suggests the ad unprompted (lib/ads/suggest-ad): why, in measured figures. */
+  evidence?: string;
 }
 
 export type AdRunOutcome = { created: ProposalRow } | { skipped: string };
@@ -420,9 +422,18 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
         sending: AD_RUN_SENDING,
         manual_limits: hard.manual.map((l) => l.quote),
         ...(audience ? { audience_from: "brief" } : { audience_from: "profile" }),
+        ...(args.evidence ? { suggested: true, evidence: args.evidence } : {}),
       },
     },
-    scenario: sized.scenario,
+    scenario: args.evidence
+      ? {
+          ...sized.scenario,
+          assumptions: [
+            { statement: args.evidence, value: null, source_field: null, sensitivity: "medium" },
+            ...sized.scenario.assumptions,
+          ],
+        }
+      : sized.scenario,
     reversibility: { level: "hard", if_you_change_your_mind: AD_RUN_UNDO },
     expires_at: new Date(now.getTime() + ADCREATE.expiry_days * 86_400_000).toISOString(),
     blocked_by_limit: hard.verdict === "blocked" ? limitCaption(hard.limit) : null,

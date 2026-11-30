@@ -604,6 +604,39 @@ export const EXECUTION_SCOPE_REGISTRY = {
       },
     ],
   },
+  /**
+   * Presence (TASKS-PRESENCE.md P-4a; the owner, 2026-11-23: "i want it to be
+   * open and actually working"). A business with no website gets the one page
+   * it approved, hosted by ScaleX at /s/<slug>. ScaleX's own server: no
+   * account of the business's is involved, so each approval of the exact page
+   * is the consent (lib/compliance/gate APPROVAL_IS_THE_CONSENT). Taking it
+   * down is the undo, and the row is kept for good (rule 16).
+   */
+  presence_site: {
+    label: "Your one-page site (hosted by ScaleX)",
+    write_scopes: ["site.publish_page"],
+    readback_scopes: [],
+    operations: [
+      {
+        op: "publish_site",
+        description:
+          "Put the one page you approved on the web at its ScaleX address, exactly as approved.",
+        reversible: true,
+      },
+    ],
+    consent: [
+      {
+        scope: "site.publish_page",
+        grant: "your approval of the page (ScaleX's own address)",
+        why: "ScaleX may put the page you approved on the web at its ScaleX address, and takes it down when you say.",
+      },
+      {
+        scope: "site.publish_page",
+        grant: "your approval of the page (ScaleX's own address)",
+        why: "ScaleX never changes a word of it without a new approval, and never buys a domain or anything else in your name.",
+      },
+    ],
+  },
 } as const satisfies Record<string, ExecutionProviderSpec>;
 
 export type ExecutionProviderId = keyof typeof EXECUTION_SCOPE_REGISTRY;

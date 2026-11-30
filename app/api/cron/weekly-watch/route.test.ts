@@ -16,6 +16,7 @@ vi.mock("../../../../lib/watch/job", () => ({ runWeeklyWatch: async () => ({ pro
 vi.mock("../../../../lib/care/progress", () => ({ runProgressChecks: async () => ({}) }));
 vi.mock("../../../../lib/hours/trials", () => ({ runHoursTrials: async () => ({}) }));
 vi.mock("../../../../lib/ads/proposals", () => ({ runAdProposals: async () => ({}) }));
+vi.mock("../../../../lib/ads/suggest-ad", () => ({ runAdSuggestions: async () => ({}) }));
 vi.mock("../../../../lib/stock/warnings", () => ({ runStockWarnings: async () => ({}) }));
 vi.mock("../../../../lib/stock/propose", () => ({ runStockProposals: async () => ({}) }));
 vi.mock("../../../../lib/content/season-push", () => ({ runSeasonPushes: async () => ({}) }));

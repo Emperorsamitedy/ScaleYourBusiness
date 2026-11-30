@@ -37,9 +37,9 @@ export function section(w: SimText, prefix: string): Tr {
   return (key, values) => w.tr(`${prefix}.${key}`, values);
 }
 
-/** A whole count the code printed bare ("3", "1000"): bare in English, the language's own elsewhere. */
+/** A count the code printed bare ("3", "1000"; "3.5" a week is the one that isn't whole): bare in English, the language's own elsewhere. */
 export function int(n: number, locale: AppLocale): string {
-  return locale === "en" ? String(n) : num(n, 0, locale);
+  return locale === "en" ? String(n) : num(n, Number.isInteger(n) ? 0 : 1, locale);
 }
 
 /** A day the code printed as ISO: ISO in English, as before; the language's own date elsewhere. */

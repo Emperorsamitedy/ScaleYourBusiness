@@ -144,6 +144,17 @@ export const businessProfiles = pgTable(
      * stay at station 3 (D18). A recorded station always wins.
      */
     shadow_until: timestamp("shadow_until", { withTimezone: true, mode: "string" }),
+    /**
+     * The team's own test stores (the owner, 2026-11-30: "Yes, build it";
+     * TASKS-PHASE7.md, "The test-store exemption"). Set from /ops only, with
+     * who and why. While set, the 30-day shadow and the sole-trader ceiling
+     * don't apply to this business (lib/ladder/test-store.ts). Nothing else
+     * is loosened: rule 12's yes, the tier's ceiling, the stop and the watch
+     * hold as for every business. Null for every other business.
+     */
+    test_store_since: timestamp("test_store_since", { withTimezone: true, mode: "string" }),
+    test_store_by: text("test_store_by"),
+    test_store_reason: text("test_store_reason"),
     // The interviewer's last pick, so that reading the intake state does not
     // re-run the interviewer. It is a cache, not a fact: it is honoured only
     // while it is still an open candidate, which makes it self-invalidating —
@@ -2297,6 +2308,15 @@ export const mediaGenerations = pgTable(
      * rows from before it stay), and the brief must cite evidence.
      */
     creative_brief_id: uuid("creative_brief_id"),
+    /**
+     * P6-03b: the owner's library photo the set's clips start from, and where
+     * the provider holds its copy (uploaded once per set, so a resubmission
+     * sends the same request). Null = made from words only.
+     */
+    reference_asset_id: uuid("reference_asset_id").references((): AnyPgColumn => libraryAssets.id, {
+      onDelete: "set null",
+    }),
+    reference_url: text("reference_url"),
     error: text("error"),
     created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
       .notNull()
@@ -6066,4 +6086,42 @@ export const promptApprovals = pgTable(
       .defaultNow(),
   },
   (t) => [index("prompt_approvals_profile_idx").on(t.profile_id)],
+);
+
+/* ---------- Presence — a business's own one-page site (TASKS-PRESENCE.md P-4a) ---------- */
+
+/**
+ * A one-page site ScaleX hosts for a business that had none, at /s/<slug>.
+ * The page is exactly what the owner approved: the HTML is copied from the
+ * approved presence:website proposal by the presence_site provider, inside
+ * the execution engine, and never rendered again from the live fact sheet.
+ * Taking it down (the engine's undo, rule 16) sets taken_down_at and keeps
+ * the row. At most one live page per business, and a slug names one live page.
+ */
+export const presenceSites = pgTable(
+  "presence_sites",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** The approved proposal whose page this is. */
+    proposal_id: uuid("proposal_id")
+      .notNull()
+      .references(() => proposals.id),
+    slug: text("slug").notNull(),
+    html: text("html").notNull(),
+    published_at: timestamp("published_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    taken_down_at: timestamp("taken_down_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("presence_sites_live_slug_uq")
+      .on(t.slug)
+      .where(sql`taken_down_at IS NULL`),
+    uniqueIndex("presence_sites_live_profile_uq")
+      .on(t.profile_id)
+      .where(sql`taken_down_at IS NULL`),
+  ],
 );

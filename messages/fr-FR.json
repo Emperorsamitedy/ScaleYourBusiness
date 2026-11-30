@@ -1661,6 +1661,7 @@
       "goLive": "Mettre la publicité en ligne",
       "pause": "Mettre « {name} » en pause",
       "raise": "Augmenter « {name} » de {pct} %",
+      "resume": "Relancer « {name} »",
       "send": "{count, plural, one {Envoyer à # client} many {Envoyer à # clients} other {Envoyer à # clients}}",
       "publish": "Publier sur {platform}"
     },
@@ -6428,6 +6429,105 @@
       "changes": "{count, plural, one {# changement} many {# changements} other {# changements}}"
     }
   },
+  "presence": {
+    "title": "Où les clients vous trouvent",
+    "lede": "Les gens cherchent une entreprise avant d’acheter. Voici ce que ScaleX a trouvé, et ce qu’il peut mettre en place avec vous.",
+    "place": {
+      "website": "Site web",
+      "facebook": "Page Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "Trouvé",
+      "missing": "Pas encore là",
+      "unknown": "Pas encore connu"
+    },
+    "basis": {
+      "connected": "Connecté pour publier.",
+      "salesChannel": "L’un de vos canaux de vente passe par là.",
+      "platforms": "Vous avez dit y vendre.",
+      "websiteAnswer": "D’après votre réponse : « {quote} »",
+      "noAddress": "Votre réponse ne donne aucune adresse web : « {quote} »",
+      "isSocial": "L’adresse donnée est une page sur une autre plateforme : « {quote} »",
+      "physicalOnly": "Vous avez dit que l’entreprise est uniquement physique.",
+      "socialNames": "Vous l’avez nommé : « {quote} »",
+      "socialOther": "Votre réponse sur les comptes de réseaux sociaux ne le nomme pas : « {quote} »",
+      "saidUnknown": "Vous avez dit ne pas savoir.",
+      "skipped": "Vous avez passé la question.",
+      "notAsked": "Pas encore demandé.",
+      "hosted": "ScaleX héberge votre page."
+    },
+    "answer": "Y répondre",
+    "build": {
+      "website": {
+        "title": "Un site web, rédigé à partir de vos réponses",
+        "what": "Une page avec votre nom, ce que vous faites, ce que vous vendez et à quel prix, quand vous êtes ouvert et où, avec vos propres mots, signalée comme faite avec l’aide de l’IA.",
+        "who": "Votre validation met exactement cette page en ligne à une adresse ScaleX. C’est gratuit, sans nom de domaine, et vous pouvez la retirer à tout moment."
+      },
+      "meta": {
+        "title": "Une Page Facebook et Instagram pour le marketing",
+        "what": "Le nom, la bio et le @nom sont prêts à partir de votre fiche des faits. Meta ne laisse que vous les créer, sur ses propres formulaires, et ScaleX ne demande jamais votre mot de passe.",
+        "who": "Dès que vous les connectez, ScaleX planifie et rédige vos publications. Chacune part avec votre oui, ou d’elle-même dans les limites que vous fixez."
+      },
+      "tiktok": {
+        "title": "Un compte TikTok pour les vidéos courtes",
+        "what": "TikTok ne laisse que vous créer le compte, dans sa propre application, et ScaleX ne demande jamais votre mot de passe.",
+        "who": "Dès que vous le connectez, ScaleX planifie et rédige vos vidéos. Chacune part avec votre oui, ou d’elle-même dans les limites que vous fixez."
+      }
+    },
+    "propose": "Le proposer",
+    "proposing": "Proposition en cours…",
+    "proposed": "Proposé. Il attend votre oui dans Décisions.",
+    "openQueue": "Ouvrir Décisions",
+    "status": {
+      "pending": "Proposé, en attente de votre oui ou de votre non.",
+      "approved": "Vous avez dit oui.",
+      "rejected": "Vous avez dit non : ce ne sera plus proposé.",
+      "blocked": "L’une de vos propres règles l’empêche."
+    },
+    "guide": "Ouvrir le guide de mise en place",
+    "failed": "Cela n’a pas marché. Réessayez.",
+    "site": {
+      "see": "Voir la page",
+      "private": "Vous seul voyez ce brouillon jusqu’à sa validation.",
+      "frame": "Brouillon de votre site web",
+      "notReady": "La page a d’abord besoin du nom de l’entreprise et de ce qu’elle fait.",
+      "offers": "Ce que nous proposons",
+      "hours": "Horaires d’ouverture",
+      "findUs": "Où nous trouver",
+      "label": "Cette page a été préparée avec l’aide de l’IA à partir des propres réponses du propriétaire.",
+      "directions": "Itinéraire",
+      "instagram": "Instagram",
+      "closed": "Fermé",
+      "openNow": "Ouvert maintenant",
+      "closesAt": "Ferme à {time}",
+      "closedNow": "Fermé en ce moment",
+      "opensAt": "Ouvre à {time}",
+      "opensDay": "Ouvre {day} à {time}"
+    },
+    "gap": {
+      "name": "Le nom de l’entreprise",
+      "description": "Ce que fait l’entreprise",
+      "business_type": "Le type d’entreprise",
+      "offers": "Ce que vous vendez",
+      "opening_hours": "Horaires d’ouverture",
+      "address": "Une adresse"
+    },
+    "live": {
+      "title": "Votre page est en ligne",
+      "note": "C’est exactement la page que vous avez validée. Retirez-la quand vous voulez : elle est conservée et peut revenir en ligne.",
+      "takeDown": "La retirer",
+      "takenDown": "Retirée. Elle est conservée et peut revenir en ligne.",
+      "working": "Un instant…",
+      "readyTitle": "Votre page est validée",
+      "readyNote": "Elle est mise en ligne au prochain passage, ou tout de suite.",
+      "publish": "La mettre en ligne maintenant",
+      "published": "Elle est en ligne.",
+      "notYet": "Elle n’a pas été mise en ligne cette fois. Elle reste validée et un nouvel essai a lieu au prochain passage.",
+      "downNote": "Vous avez retiré la page. Proposez-la à nouveau pour la remettre en ligne, rédigée à partir de vos réponses telles qu’elles sont maintenant."
+    }
+  },
   "support": {
     "meta": {
       "title": "Messages · ScaleX"
@@ -7281,6 +7381,8 @@
       "perDay": "{amount} par jour",
       "pausedNothing": "en pause · aucune dépense",
       "raisedTo": "environ {amount} par jour (+{pct} %)",
+      "stoppedFor": "arrêtée · aucune dépense depuis {days, plural, one {# jour} many {# jours} other {# jours}}",
+      "resumedAt": "à nouveau environ {amount} par jour",
       "audience": "Audience",
       "nobody": "personne",
       "people": "{count, plural, one {{n} personne} many {{n} personnes} other {{n} personnes}}",
@@ -10179,7 +10281,8 @@
       "followup_email": "Relances des affaires en sommeil",
       "purchase_order": "Commandes aux fournisseurs",
       "google_business_reviews": "Réponses aux avis Google",
-      "shopify_write": "Modifications de votre boutique Shopify"
+      "shopify_write": "Modifications de votre boutique Shopify",
+      "presence_site": "Votre site web d’une page"
     },
     "kicker": "Décisions · Ce que Lex peut faire",
     "col": {

@@ -1850,7 +1850,7 @@ function writesGroup(env: ReadinessEnv): ReadinessGroup {
     ? item(
         "SESSION_D_REAL_WRITES",
         "check",
-        "The real-write gate is ON: approved Meta and TikTok posts really go out, approved Google, TikTok and Meta ad changes really run, campaign emails really send, and approved purchase orders are really emailed to suppliers. That is right only once the two-week unattended clock has completed and its date is in TASKS-PHASE3.md.",
+        "The real-write gate is ON: approved Meta and TikTok posts really go out, approved Google, TikTok and Meta ad changes really run, campaign emails really send, and approved purchase orders are really emailed to suppliers. The owner switched it on on 2026-11-23, before the two-week unattended clock completed (TASKS-PHASE3.md, “The gate, amended”).",
         LINKS.vercelEnv,
       )
     : item(

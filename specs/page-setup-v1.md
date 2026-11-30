@@ -170,4 +170,6 @@ and joins the username with full stops.
 Creating any account or listing for the owner, on any platform: none of
 these allows an ordinary app to, and the guide never asks one to. A business
 account on TikTok and a professional switch on X are not walked through,
-since neither page was read.
+since neither page was read. Creating a Google Business Profile listing
+through the API, and connecting the accounts afterwards, are taken up in
+`specs/presence-v1.md`.

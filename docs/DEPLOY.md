@@ -47,8 +47,8 @@ The sections below hold the detail.
    in a private window. Set `OPS_KEY` to any long string and open
    `/ops?key=<OPS_KEY>` to see which keys are still missing.
 
-What stays off on purpose: `SESSION_D_REAL_WRITES` (real posting waits
-for Meta's App Review and Business Verification, P3-20i) and
+`SESSION_D_REAL_WRITES` is `on` since 2026-11-29 (owner override, see
+Leave off below). What stays off on purpose:
 `GOOGLE_BUSINESS_API_APPROVED` (waits for Google). The site is live
 without them; the screens say what each one waits for.
 
@@ -241,8 +241,9 @@ confirmed and what isn't)
 
 **Leave off**
 
-- `SESSION_D_REAL_WRITES`: no real publishing until the unattended-sync
-  clock is judged complete (TASKS-PHASE3.md).
+- `SESSION_D_REAL_WRITES`: was off until the unattended-sync clock was judged
+  complete; the owner overrode that on 2026-11-29 and it is `on` in production
+  (TASKS-PHASE3.md). Emptying it and redeploying switches every real write off again.
 - `MEDIA_PROVIDER`: leave empty until the Higgsfield API key above is set;
   then `higgsfield`. Never `fake` in production (it is refused there).
 - `PUSH_SERVICE`: development only.

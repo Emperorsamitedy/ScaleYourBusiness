@@ -1557,10 +1557,19 @@ async function seed(): Promise<void> {
 
   await phase("goals made measurable", at(17, "20:00"), async () => {
     const now = new Date();
+    // The targets are October's; in the Christmas months the shop already
+    // measures past them, and a goal already reached is refused. Visits swing
+    // with the season less than orders do (seed-demo-data's ga4Rows).
+    const lift = data.seasonLift(today);
+    const step = (n: number, to: number) => Math.round(n / to) * to;
     const measures = [
-      { metric: "revenue", target_per_30d: 5_000_000, currency: "EUR" },
-      { metric: "orders", target_per_30d: 750, currency: null },
-      { metric: "sessions", target_per_30d: 50_000, currency: null },
+      { metric: "revenue", target_per_30d: step(5_000_000 * lift, 100_000), currency: "EUR" },
+      { metric: "orders", target_per_30d: step(750 * lift, 10), currency: null },
+      {
+        metric: "sessions",
+        target_per_30d: step(50_000 * (0.35 + 0.65 * lift), 1_000),
+        currency: null,
+      },
     ];
     for (const [i, m] of measures.entries()) {
       // The generated history moves with the seed date, so a fixed target can

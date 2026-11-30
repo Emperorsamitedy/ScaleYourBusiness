@@ -3,7 +3,9 @@
 // station is raised only on the ledger's evidence (./promotion.ts), station
 // 4 acts within the owner's caps (./caps.ts), two consecutive losses demote
 // one station with the owner told, and a station never passes the business's
-// segment ceiling or, once payments are armed, its tier's (D49).
+// segment ceiling or, once payments are armed, its tier's (D49). The team's
+// own marked test stores skip the shadow and the segment ceiling, and
+// nothing else (./test-store.ts; the owner, 2026-11-30).
 //
 // Each business holds a station per capability (an execution provider id):
 //   1 BLOCKED · 2 SHADOW · 3 NEEDS_APPROVAL · 4 AUTHORIZED
@@ -30,6 +32,7 @@ import {
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
 import { segmentStationCeiling } from "../segments/segment";
+import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
 export type Station = 1 | 2 | 3 | 4;
@@ -105,9 +108,14 @@ async function tierCeiling(profileId: string): Promise<Station> {
   return TIER_CEILING[sub.tier] ?? 3;
 }
 
-/** Every ceiling over this business: its segment's and its tier's. */
+/**
+ * Every ceiling over this business: its segment's and its tier's. A marked
+ * test store (./test-store.ts) is not held by its segment; its tier still holds.
+ */
 export async function stationCeiling(profileId: string): Promise<Station> {
-  const segment = segmentStationCeiling((await segmentOf(profileId)).segment);
+  const segment = (await isTestStore(profileId))
+    ? 4
+    : segmentStationCeiling((await segmentOf(profileId)).segment);
   const tier = await tierCeiling(profileId);
   return (segment < tier ? segment : tier) as Station;
 }
@@ -132,10 +140,18 @@ export async function stationOf(
     raw = row.station;
   } else {
     const [p] = await executor
-      .select({ shadow_until: businessProfiles.shadow_until })
+      .select({
+        shadow_until: businessProfiles.shadow_until,
+        test_store_since: businessProfiles.test_store_since,
+      })
       .from(businessProfiles)
       .where(eq(businessProfiles.id, profileId));
-    raw = p?.shadow_until && Date.parse(p.shadow_until) > now.getTime() ? 2 : DEFAULT_STATION;
+    // A marked test store skips the 30-day shadow (./test-store.ts) and asks first, like station 3.
+    const inShadow =
+      p?.test_store_since == null &&
+      p?.shadow_until != null &&
+      Date.parse(p.shadow_until) > now.getTime();
+    raw = inShadow ? 2 : DEFAULT_STATION;
   }
   // The multi-market spec §C and the tier (D49): ceilings hold whatever is
   // stored — no path, the owner's, a partner's or the engine's, passes them.

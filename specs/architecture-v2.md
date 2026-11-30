@@ -723,3 +723,15 @@ the defaults to its five open questions; the defaults are taken as D91.
   the page is made (at least 100 visits; 10 % saying they'd buy passes,
   under 3 % fails, fixed values from `idea-v1.json`). The owner shares it;
   ScaleX posts it nowhere (rule 40). It closes at launch.
+
+## Decisions taken for the team's own test stores (2026-11-30)
+
+- **D100. A marked test store skips the shadow period and the segment ceiling.**
+  The v1 spec §4.2 (30 days in shadow) and the multi-market spec §C (a sole trader
+  never passes station 2) stay as written for every business except one an
+  operator marks on /ops with their name and a reason (`business_profiles.test_store_since`,
+  `_by`, `_reason`; migration 0133). The owner decided it on 2026-11-30 ("Yes,
+  build it") for the team's own three-to-four-week dropshipping test. A marked
+  store defaults to station 3; promotion, the tier's ceiling, the stop, the watch
+  and every consent are unchanged. The mark is how SYB treats its own test, not
+  a fact about the business, so it is not a `Field<T>`.

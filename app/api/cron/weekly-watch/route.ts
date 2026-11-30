@@ -10,6 +10,7 @@ import { logSafeError } from "../../../../lib/core/log-safe";
 import { type NextRequest, NextResponse } from "next/server";
 import { runProgressChecks } from "../../../../lib/care/progress";
 import { runAdProposals } from "../../../../lib/ads/proposals";
+import { runAdSuggestions } from "../../../../lib/ads/suggest-ad";
 import { runForecastGrading } from "../../../../lib/forecasts/run";
 import { runHoursTrials } from "../../../../lib/hours/trials";
 import { runStockProposals } from "../../../../lib/stock/propose";
@@ -54,8 +55,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const progress = await runProgressChecks();
     // P3-41: this month's trading-hours signals become trial proposals.
     const trials = await runHoursTrials();
-    // P3-22a: measured campaigns become pause / raise proposals — never executed here.
+    // P3-22a: measured campaigns become pause / raise / resume proposals — never executed here.
     const ads = await runAdProposals();
+    // P3-54b: where paid reach measurably pays, the newest ready post proposed as a paused ad.
+    const ad_suggestions = await isolated("ad_suggestions", () => runAdSuggestions());
     // P5-02: items whose cover falls below their delivery time, into the watch log.
     const stock_warnings = await runStockWarnings();
     // Feature 34: slow stock becomes ways to clear it, and P5-03 low stock a
@@ -97,6 +100,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         progress,
         trials,
         ads,
+        ad_suggestions,
         stock_warnings,
         stock,
         season_push,
@@ -116,6 +120,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       progress,
       trials,
       ads,
+      ad_suggestions,
       stock_warnings,
       stock,
       season_push,

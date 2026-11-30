@@ -38,8 +38,6 @@ export const PUBLIC: Record<string, string> = {
     "redeems the 6-digit code from the sign-in email; same-origin, guesses capped in lib/auth/service",
   "auth/oauth/[provider]/start/route.ts": "starts a provider sign-in",
   "auth/oauth/[provider]/callback/route.ts": "finishes a provider sign-in",
-  "entry/keep/route.ts":
-    "before sign-up: keeps the free check's share token in a one-hour cookie, reads no business",
   "cron/collect-video/route.ts": "Vercel cron, CRON_SECRET (P6-03's AI video collection)",
   "cron/competitor-read/route.ts": "Vercel cron, CRON_SECRET",
   "cron/connector-sync/route.ts": "Vercel cron, CRON_SECRET",
@@ -58,6 +56,8 @@ export const PUBLIC: Record<string, string> = {
   "email/events/route.ts": "Resend webhook, Svix-signed",
   "entry/route.ts":
     "the v1 spec §8.2's free entry: no account by design; same-origin, capped per hashed address",
+  "entry/keep/route.ts":
+    "the free check's \"save this\" (ux-spec §7.0): reads no business; remembers the result's own share token in a cookie for an hour and opens Create account",
   "idea/route.ts":
     "the idea check (TASKS-IDEAS): no account by design; same-origin, capped per hashed address",
   "idea/describe/route.ts":
@@ -71,6 +71,7 @@ export const PUBLIC: Record<string, string> = {
   "ops/route.ts": "operator panel, OPS_KEY",
   "ops/campaign-review/route.ts": "operator panel, OPS_KEY",
   "ops/law-review/route.ts": "operator panel, OPS_KEY",
+  "ops/test-store/route.ts": "operator panel, OPS_KEY",
   "ops/compliance-matrix/route.ts": "operator panel, OPS_KEY (the v1 spec §9.2's country matrix)",
   "phone/voice/route.ts": "Twilio voice webhook, X-Twilio-Signature (P6-02)",
   "phone/recording/route.ts": "Twilio recording status callback, X-Twilio-Signature (P6-08)",

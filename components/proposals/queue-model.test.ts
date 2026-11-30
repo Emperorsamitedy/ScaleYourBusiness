@@ -244,6 +244,29 @@ describe("the design's derived lines — only from the action's own data", () =>
     expect(changeLines(raise)?.[0]?.before).toBe("€12 a day");
   });
 
+  it("a resume (P3-22g): stopped for its quiet days before, its old average day after", () => {
+    const resume = {
+      summary: "Resume it",
+      detail: {
+        change: "resume",
+        campaign_name: "Summer glazes",
+        spend_minor: 20000,
+        measured_days: 20,
+        quiet_days: 9,
+        currency: "EUR",
+      },
+    };
+    expect(changeLines(resume)).toEqual([
+      {
+        line: "Campaign “Summer glazes”",
+        sub: "daily spend, average over 20 measured days",
+        before: "stopped · nothing spent for 9 days",
+        after: "about €10 a day again",
+      },
+    ]);
+    expect(consequence(resume)).toBe("Resume “Summer glazes”");
+  });
+
   it("a site wording change shows the page's text before and after, in full", () => {
     const find = "dipped in our oatmeal speckle glaze. Every one is slightly different.";
     const replace =

@@ -61,6 +61,19 @@ const nextConfig: NextConfig = {
       // The operator panel takes its key in the URL; it must never leave in a Referer.
       { source: "/ops", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
       { source: "/api/ops", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+      // TASKS-PRESENCE.md P-4a: a business's own page. It has no script, form or
+      // outside request, and its policy keeps it that way: nothing loads but
+      // its own inline style.
+      {
+        source: "/s/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          },
+        ],
+      },
       // Idea 51: a shared report's token is its URL. It must never leave in a
       // Referer, never be indexed, and never sit in a shared cache.
       {

@@ -1,0 +1,3 @@
+ALTER TABLE "media_generations" ADD COLUMN "reference_asset_id" uuid;--> statement-breakpoint
+ALTER TABLE "media_generations" ADD COLUMN "reference_url" text;--> statement-breakpoint
+ALTER TABLE "media_generations" ADD CONSTRAINT "media_generations_reference_asset_id_library_assets_id_fk" FOREIGN KEY ("reference_asset_id") REFERENCES "public"."library_assets"("id") ON DELETE set null ON UPDATE no action;

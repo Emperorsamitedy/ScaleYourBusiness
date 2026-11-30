@@ -68,7 +68,8 @@ export function firstHourShares(weekdays: readonly WeekdayAnalysis[]): {
     const w = weekdays.find((x) => x.weekday === d && x.verdict === "ok" && x.opening_signal);
     if (!w || w.first_hour === null || !w.peak || w.peak.mean_minor <= 0) return [];
     const first = w.curve.find((c) => c.hour === w.first_hour)?.mean_minor ?? 0;
-    return [{ day: d, share: Math.min(1, first / w.peak.mean_minor) }]; // not money: a share of the best hour, said in words
+    const share = first / w.peak.mean_minor; // not money: a share of the best hour, shown as a percentage
+    return [{ day: d, share: Math.min(1, share) }];
   });
   if (shares.length === 0) return null;
   const values = shares.map((s) => s.share);

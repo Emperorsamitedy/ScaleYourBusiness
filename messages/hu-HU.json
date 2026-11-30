@@ -1661,6 +1661,7 @@
       "goLive": "A hirdetés élesítése",
       "pause": "„{name}” szüneteltetése",
       "raise": "„{name}” emelése {pct} százalékkal",
+      "resume": "„{name}” folytatása",
       "send": "{count, plural, one {Küldés # ügyfélnek} other {Küldés # ügyfélnek}}",
       "publish": "Közzététel itt: {platform}"
     },
@@ -6428,6 +6429,105 @@
       "changes": "{count, plural, one {# módosítás} other {# módosítás}}"
     }
   },
+  "presence": {
+    "title": "Hol találnak meg az ügyfelek",
+    "lede": "Az emberek vásárlás előtt utánanéznek egy vállalkozásnak. Ezt találta a ScaleX, és ezt tudja beállítani Önnel.",
+    "place": {
+      "website": "Weboldal",
+      "facebook": "Facebook-oldal",
+      "instagram": "Instagram",
+      "tiktok": "TikTok"
+    },
+    "state": {
+      "present": "Megvan",
+      "missing": "Még nincs",
+      "unknown": "Még nem tudni"
+    },
+    "basis": {
+      "connected": "Közzétételhez kapcsolva.",
+      "salesChannel": "Az egyik értékesítési csatornája ott működik.",
+      "platforms": "Azt mondta, ott értékesít.",
+      "websiteAnswer": "A válasza szerint: „{quote}”",
+      "noAddress": "A válasza nem nevez meg webcímet: „{quote}”",
+      "isSocial": "A megadott cím egy másik platform oldala: „{quote}”",
+      "physicalOnly": "Azt mondta, a vállalkozás csak fizikai helyen működik.",
+      "socialNames": "Megnevezte: „{quote}”",
+      "socialOther": "A közösségimédia-fiókokról adott válasza nem nevezi meg: „{quote}”",
+      "saidUnknown": "Azt mondta, nem tudja.",
+      "skipped": "Kihagyta a kérdést.",
+      "notAsked": "Még nem kérdeztük.",
+      "hosted": "Az oldalát a ScaleX tárolja."
+    },
+    "answer": "Megválaszolom",
+    "build": {
+      "website": {
+        "title": "Egy weboldal, a válaszaiból megírva",
+        "what": "Egy oldal a nevével, azzal, amit csinál, amit árul és milyen áron, mikor és hol van nyitva, a saját szavaival, MI-segítséggel készültként jelölve.",
+        "who": "A jóváhagyásával pontosan ez az oldal kerül fel a netre egy ScaleX-címen. Ingyenes, nem kell hozzá domain, és bármikor leveheti."
+      },
+      "meta": {
+        "title": "Facebook-oldal és Instagram a marketinghez",
+        "what": "A név, a bemutatkozás és a @név a ténylapjából készen áll. A Meta csak Önnek engedi létrehozni őket, a saját űrlapjain, és a ScaleX soha nem kéri a jelszavát.",
+        "who": "Amint összekapcsolja őket, a ScaleX megtervezi és megírja a bejegyzéseit. Mindegyik az Ön igenjével megy ki, vagy magától, az Ön által megadott korlátokon belül."
+      },
+      "tiktok": {
+        "title": "TikTok-fiók rövid videókhoz",
+        "what": "A TikTok csak Önnek engedi létrehozni a fiókot, a saját alkalmazásában, és a ScaleX soha nem kéri a jelszavát.",
+        "who": "Amint összekapcsolja, a ScaleX megtervezi és megírja a videóit. Mindegyik az Ön igenjével megy ki, vagy magától, az Ön által megadott korlátokon belül."
+      }
+    },
+    "propose": "Javaslom",
+    "proposing": "Javaslat készül…",
+    "proposed": "Javasolva. A Döntések között várja az igenjét.",
+    "openQueue": "Döntések megnyitása",
+    "status": {
+      "pending": "Javasolva, az Ön igenjére vagy nemjére vár.",
+      "approved": "Igent mondott.",
+      "rejected": "Nemet mondott, így nem javasoljuk újra.",
+      "blocked": "Az egyik saját szabálya megakadályozza."
+    },
+    "guide": "A beállítási útmutató megnyitása",
+    "failed": "Ez nem sikerült. Próbálja újra.",
+    "site": {
+      "see": "Az oldal megtekintése",
+      "private": "Ezt a vázlatot a jóváhagyásáig csak Ön látja.",
+      "frame": "A weboldala vázlata",
+      "notReady": "Az oldalhoz először a vállalkozás neve kell, és hogy mit csinál.",
+      "offers": "Kínálatunk",
+      "hours": "Nyitvatartás",
+      "findUs": "Hol talál meg minket",
+      "label": "Ez az oldal MI-segítséggel készült, a tulajdonos saját válaszaiból.",
+      "directions": "Útvonal",
+      "instagram": "Instagram",
+      "closed": "Zárva",
+      "openNow": "Most nyitva",
+      "closesAt": "Zár: {time}",
+      "closedNow": "Most zárva",
+      "opensAt": "Nyit: {time}",
+      "opensDay": "Nyit: {day} {time}"
+    },
+    "gap": {
+      "name": "A vállalkozás neve",
+      "description": "Mit csinál a vállalkozás",
+      "business_type": "A vállalkozás fajtája",
+      "offers": "Mit árul",
+      "opening_hours": "Nyitvatartás",
+      "address": "Egy cím"
+    },
+    "live": {
+      "title": "Az oldala elérhető",
+      "note": "Pontosan az az oldal, amelyet jóváhagyott. Vegye le, amikor csak akarja: megmarad, és újra felkerülhet.",
+      "takeDown": "Levétel",
+      "takenDown": "Levéve. Megmarad, és újra felkerülhet.",
+      "working": "Egy pillanat…",
+      "readyTitle": "Az oldala jóvá van hagyva",
+      "readyNote": "A következő futáskor kerül fel, vagy most azonnal.",
+      "publish": "Feltöltés most",
+      "published": "Elérhető.",
+      "notYet": "Most nem került fel. Jóváhagyva marad, és a következő futáskor újra megpróbáljuk.",
+      "downNote": "Levette az oldalt. Javasolja újra, hogy ismét felkerüljön, a mostani válaszaiból megírva."
+    }
+  },
   "support": {
     "meta": {
       "title": "Üzenetek · ScaleX"
@@ -7281,6 +7381,8 @@
       "perDay": "napi {amount}",
       "pausedNothing": "szüneteltetve · semmi sincs elköltve",
       "raisedTo": "körülbelül napi {amount} (+{pct} %)",
+      "stoppedFor": "leállítva · {days, plural, one {# napja} other {# napja}} semmi sincs elköltve",
+      "resumedAt": "ismét körülbelül napi {amount}",
       "audience": "Közönség",
       "nobody": "senki",
       "people": "{count, plural, one {{n} fő} other {{n} fő}}",
@@ -10179,7 +10281,8 @@
       "followup_email": "Utánkövetés elakadt üzleteknél",
       "purchase_order": "Megrendelések a beszállítóknak",
       "google_business_reviews": "Válaszok a Google-értékelésekre",
-      "shopify_write": "Változtatások a Shopify-boltjában"
+      "shopify_write": "Változtatások a Shopify-boltjában",
+      "presence_site": "Az egyoldalas weboldala"
     },
     "kicker": "Döntések · Mit tehet Lex",
     "col": {

@@ -9,6 +9,13 @@
 //           the campaign spends more than Meta says it brings back
 //   raise   return on ad spend at or above 3.0 over the last 28 days, with
 //           at least 14 of them measured — a 20% daily-budget increase
+//   resume  a campaign that has spent nothing for 7 days (stopped), whose
+//           last 28 active days returned 3.0 or more with 14 measured, and
+//           whose last spend is within 90 days — switched back on as it was.
+//           Never one ScaleX itself paused (that was for losing money), and
+//           a stopped campaign is never offered a pause or a raise. Added
+//           2026-11-29 (owner: "make all these automatic all the owner
+//           should do is just approve", then "build those")
 //
 // Every proposal carries its arithmetic (spend, attributed value, ROAS,
 // days) in minor units with the currency (rule 1), runs the hard limits
@@ -96,6 +103,12 @@ export const ADS = {
   raise_roas_at_least: 3.0,
   /** The raise itself, as a share of the current daily budget. */
   raise_share: 0.2,
+  /** No spend for this many days ending yesterday: the campaign has stopped. */
+  resume_quiet_days: 7,
+  /** …and only when its platform was read this recently: a broken sync is not a stopped campaign. */
+  fresh_read_days: 3,
+  /** A stopped campaign whose last spend is older than this is left alone. */
+  resume_lookback_days: 90,
   /** P3-22c: no single change beyond this share of the current budget (lib/ads/guard). */
   max_change_share: MAX_CHANGE_SHARE,
   expiry_days: 14,
@@ -176,7 +189,54 @@ export type AdChange =
       share: number;
       window: CampaignWindow;
       window_days: number;
+    }
+  | {
+      change: "resume";
+      /** The 28 days up to its last spend. */
+      window: CampaignWindow;
+      window_days: number;
+      last_spend_date: string;
+      /** Whole days since that last spend, today excluded. */
+      quiet_days: number;
     };
+
+/** Pure: no spend in the resume_quiet_days ending yesterday — the campaign isn't running. */
+export function isStopped(series: CampaignSeries, today: string): boolean {
+  const end = shiftDay(today, -1);
+  return windowOf(series, shiftDay(end, -(ADS.resume_quiet_days - 1)), end).measured_days === 0;
+}
+
+/**
+ * Pure: a stopped campaign worth switching back on — its last 28 active days
+ * returned resume-worthy money (the raise threshold), and it stopped within
+ * the lookback. Null for anything else, including a campaign still running.
+ */
+export function resumeFor(
+  series: CampaignSeries,
+  today: string,
+): Extract<AdChange, { change: "resume" }> | null {
+  if (!isStopped(series, today)) return null;
+  const last = series.days
+    .filter((d) => d.date < today)
+    .reduce<string | null>((m, d) => (m === null || d.date > m ? d.date : m), null);
+  if (last === null || last < shiftDay(today, -ADS.resume_lookback_days)) return null;
+  const window = windowOf(series, shiftDay(last, -(ADS.raise_window_days - 1)), last);
+  if (
+    window.measured_days < ADS.min_measured_days ||
+    window.roas === null ||
+    window.roas < ADS.raise_roas_at_least
+  ) {
+    return null;
+  }
+  const quiet = Math.round((Date.parse(today) - Date.parse(last)) / 86_400_000) - 1;
+  return {
+    change: "resume",
+    window,
+    window_days: ADS.raise_window_days,
+    last_spend_date: last,
+    quiet_days: quiet,
+  };
+}
 
 /**
  * Pure: what the measured days say to do with one campaign, if anything.
@@ -372,8 +432,18 @@ interface AdContext {
   campaigns: CampaignSeries[];
   ceiling: Awaited<ReturnType<typeof monthlyAdCeiling>>;
   existing: Set<string | null>;
+  /** "<platform>:<campaign_ref>" of every campaign a ScaleX pause was executed on. */
+  pausedBySyb: Set<string>;
+  /** Platforms whose campaign read succeeded within fresh_read_days. */
+  freshPlatforms: Set<AdPlatform>;
   suppressed: Awaited<ReturnType<typeof suppressedKinds>>;
   limits: () => Promise<Awaited<ReturnType<typeof ensureHardLimits>>["limits"]>;
+}
+
+/** Pure: the campaign an ad proposal's dedupe ref names, as "<platform>:<campaign_ref>". */
+export function campaignKeyOfRef(ref: string, change: string): string | null {
+  const m = new RegExp(`^ads:(?:(google|tiktok):)?(.+):${change}:\\d{4}-\\d{2}$`).exec(ref);
+  return m ? `${m[1] ?? "meta"}:${m[2]}` : null;
 }
 
 /** The care check (rule 15) and everything a run reads; `skip` says why nothing is proposed. */
@@ -396,17 +466,38 @@ async function adContext(
   if (!profile) return { skip: "no such business" };
 
   const today = now.toISOString().slice(0, 10);
-  const from = shiftDay(today, -(Math.max(ADS.pause_window_days, ADS.raise_window_days) + 1));
+  // Far enough back for a stopped campaign's last active weeks (the resume rule).
+  const from = shiftDay(today, -(ADS.resume_lookback_days + ADS.raise_window_days + 1));
   const campaigns = await loadCampaignSeries(profile.account_id, from, shiftDay(today, -1));
   if (campaigns.length === 0) return { skip: "no campaign is measured yet" };
 
-  const existing = new Set(
+  const adRows = await db
+    .select({ ref: proposals.originating_finding, status: proposals.status })
+    .from(proposals)
+    .where(and(eq(proposals.profile_id, profileId), eq(proposals.module, ADS_MODULE)));
+  const existing = new Set(adRows.map((r) => r.ref));
+  const freshSince = new Date(now.getTime() - ADS.fresh_read_days * 86_400_000).toISOString();
+  const freshPlatforms = new Set<AdPlatform>(
     (
       await db
-        .select({ ref: proposals.originating_finding })
-        .from(proposals)
-        .where(and(eq(proposals.profile_id, profileId), eq(proposals.module, ADS_MODULE)))
-    ).map((r) => r.ref),
+        .select({ provider: connections.provider, last_sync_at: connections.last_sync_at })
+        .from(connections)
+        .where(
+          and(
+            eq(connections.account_id, profile.account_id),
+            inArray(connections.provider, ["meta_ads", "google_ads", "tiktok_ads"]),
+            gte(connections.last_sync_at, freshSince),
+          ),
+        )
+    ).map((r) =>
+      r.provider === "google_ads" ? "google" : r.provider === "tiktok_ads" ? "tiktok" : "meta",
+    ),
+  );
+  const pausedBySyb = new Set(
+    adRows
+      .filter((r) => r.status === "executed" && r.ref)
+      .map((r) => campaignKeyOfRef(r.ref!, "pause"))
+      .filter((k): k is string => k !== null),
   );
   let limits: Awaited<ReturnType<typeof ensureHardLimits>>["limits"] | null = null;
   return {
@@ -417,6 +508,8 @@ async function adContext(
     campaigns,
     ceiling: await monthlyAdCeiling(profileId),
     existing,
+    pausedBySyb,
+    freshPlatforms,
     suppressed: await suppressedKinds(profileId),
     limits: async () =>
       (limits ??= (await ensureHardLimits(profileId, limitLlm ?? liveLimitLlm)).limits),
@@ -436,7 +529,9 @@ async function recordAdChange(
   simulation?: SimulationAttachment,
 ): Promise<{ created: ProposalRow } | { skipped: { ref: string; reason: string } }> {
   const kind =
-    change.change === "raise_budget" ? "paid_ads_start_or_increase" : "paid_ads_decrease_or_pause";
+    change.change === "raise_budget" || change.change === "resume"
+      ? "paid_ads_start_or_increase"
+      : "paid_ads_decrease_or_pause";
   const platform: AdPlatform = c.platform ?? "meta";
   const pw = PLATFORM_WORDS[platform];
   const ref = `ads:${platform === "meta" ? "" : `${platform}:`}${c.campaign_ref}:${change.change}:${ctx.month}`;
@@ -454,7 +549,43 @@ async function recordAdChange(
   const fmt = (m: number) => format(money(m, c.currency));
   const dailySpend = perUnit(w.spend_minor, Math.max(1, w.measured_days));
   const ceiling = ctx.ceiling;
-  if (change.change !== "pause") {
+  if (change.change === "resume") {
+    if (ctx.pausedBySyb.has(`${platform}:${c.campaign_ref}`)) {
+      return {
+        skipped: {
+          ref,
+          reason:
+            "I paused this campaign myself because it was losing money: I won't propose resuming it",
+        },
+      };
+    }
+    if (ceiling && ceiling.currency.toUpperCase() !== c.currency.toUpperCase()) {
+      return {
+        skipped: {
+          ref,
+          reason: `your ad ceiling is in ${ceiling.currency} and this campaign spends in ${c.currency}: I won't convert to compare them`,
+        },
+      };
+    }
+    if (ceiling) {
+      // The others' average day now, plus this one's average day before it stopped, × 30.
+      const others = accountDailySpend(
+        ctx.campaigns.filter((s) => s !== c),
+        ctx.today,
+        c.currency,
+      );
+      const monthly = (others + dailySpend) * 30;
+      if (monthly > ceiling.amount_minor) {
+        return {
+          skipped: {
+            ref,
+            reason: `resuming it would take your ad spend to about ${fmt(monthly)} a month, over your stated ceiling of ${fmt(ceiling.amount_minor)}`,
+          },
+        };
+      }
+    }
+  }
+  if (change.change === "raise_budget" || change.change === "lower_budget") {
     if (
       change.change === "raise_budget" &&
       ceiling &&
@@ -478,11 +609,21 @@ async function recordAdChange(
   }
   const verdict = checkHardLimits(await ctx.limits(), kind);
 
-  const arithmetic = `${fmt(w.spend_minor)} spent, ${fmt(w.value_minor)} in ${pw.value}, over ${w.measured_days} measured days: return on ad spend ${roasWord(w.roas)}`;
+  const arithmetic =
+    change.change === "resume"
+      ? `${fmt(w.spend_minor)} spent, ${fmt(w.value_minor)} in ${pw.value}, over its last ${w.measured_days} active days up to ${change.last_spend_date}: return on ad spend ${roasWord(w.roas)}. It has spent nothing for ${change.quiet_days} days since.`
+      : `${fmt(w.spend_minor)} spent, ${fmt(w.value_minor)} in ${pw.value}, over ${w.measured_days} measured days: return on ad spend ${roasWord(w.roas)}`;
   const monthlyLoss =
     w.measured_days > 0 ? scaleMinorBy(w.spend_minor - w.value_minor, 30, w.measured_days) : 0;
-  const sharePct = change.change === "pause" ? 0 : Math.round(change.share * 100);
-  const deltaDaily = change.change === "pause" ? 0 : scaleMinor(dailySpend, change.share);
+  const sharePct =
+    change.change === "pause" || change.change === "resume" ? 0 : Math.round(change.share * 100);
+  // A resume brings back its whole average day; a budget change moves it by the share.
+  const deltaDaily =
+    change.change === "pause"
+      ? 0
+      : change.change === "resume"
+        ? dailySpend
+        : scaleMinor(dailySpend, change.share);
   // × ROAS is × value ÷ spend, taken exactly as that ratio of integers.
   const attributed = fmt(
     w.spend_minor > 0 ? scaleMinorBy(deltaDaily * 30, w.value_minor, w.spend_minor) : 0,
@@ -510,23 +651,29 @@ async function recordAdChange(
       statement:
         change.change === "pause"
           ? `About ${fmt(Math.max(0, monthlyLoss))} a month stops going out beyond what ${pw.name} says comes back.`
-          : change.change === "raise_budget"
-            ? `About ${fmt(deltaDaily * 30)} more a month in spend, with about ${attributed} in attributed purchases at the same return.`
-            : `About ${fmt(deltaDaily * 30)} less a month in spend, and about ${attributed} less in attributed purchases at the same return.`,
+          : change.change === "resume"
+            ? `About ${fmt(deltaDaily * 30)} a month in spend again, with about ${attributed} in attributed purchases if it returns as it did before it stopped.`
+            : change.change === "raise_budget"
+              ? `About ${fmt(deltaDaily * 30)} more a month in spend, with about ${attributed} in attributed purchases at the same return.`
+              : `About ${fmt(deltaDaily * 30)} less a month in spend, and about ${attributed} less in attributed purchases at the same return.`,
       profit_delta_monthly: null,
       formula:
         change.change === "pause"
           ? `(${fmt(w.spend_minor)} − ${fmt(w.value_minor)}) ÷ ${w.measured_days} days × 30`
-          : `${fmt(dailySpend)} a day × ${sharePct}% × 30 × ROAS ${roasWord(w.roas)}`,
+          : change.change === "resume"
+            ? `${fmt(dailySpend)} a day × 30 × ROAS ${roasWord(w.roas)}`
+            : `${fmt(dailySpend)} a day × ${sharePct}% × 30 × ROAS ${roasWord(w.roas)}`,
     },
     downside_case: {
       case: "downside",
       statement:
         change.change === "pause"
           ? "Some sales the campaign did drive stop. Resuming it restores it."
-          : change.change === "raise_budget"
-            ? "The extra spend returns less than the campaign's average. Restoring the budget undoes it."
-            : "The spend you cut was earning more than the average. Restoring the budget undoes it.",
+          : change.change === "resume"
+            ? "Things changed while it was stopped and it returns less than before. Pausing it again undoes it. If you stopped it on purpose (a season, no stock), decline and say why."
+            : change.change === "raise_budget"
+              ? "The extra spend returns less than the campaign's average. Restoring the budget undoes it."
+              : "The spend you cut was earning more than the average. Restoring the budget undoes it.",
       profit_delta_monthly: null,
       formula: null,
     },
@@ -535,14 +682,16 @@ async function recordAdChange(
       statement:
         change.change === "pause"
           ? "The budget goes to a campaign that pays for itself."
-          : change.change === "raise_budget"
-            ? "The return holds at the higher budget."
-            : "The return holds on what's left.",
+          : change.change === "resume"
+            ? "It picks up where it left off and pays back as it did."
+            : change.change === "raise_budget"
+              ? "The return holds at the higher budget."
+              : "The return holds on what's left.",
       profit_delta_monthly: null,
       formula: null,
     },
     breakeven_condition:
-      change.change === "pause"
+      change.change === "pause" || change.change === "resume"
         ? "a return on ad spend of 1.0: the campaign paying for itself"
         : change.change === "raise_budget"
           ? "the extra spend returning at least what it costs"
@@ -559,9 +708,11 @@ async function recordAdChange(
           ? w.roas !== null && w.roas < ADS.pause_roas_below
             ? `Pause "${c.campaign_name}": it spent more than ${pw.name} says it brought back over ${w.measured_days} days`
             : `Pause "${c.campaign_name}": return on ad spend ${roasWord(w.roas)} over ${w.measured_days} days`
-          : change.change === "raise_budget"
-            ? `Raise "${c.campaign_name}"'s daily budget by ${sharePct}%: return on ad spend ${roasWord(w.roas)} over ${w.measured_days} days`
-            : `Cut "${c.campaign_name}"'s daily budget by ${sharePct}%: return on ad spend ${roasWord(w.roas)} over ${w.measured_days} days`,
+          : change.change === "resume"
+            ? `Resume "${c.campaign_name}": it returned ${roasWord(w.roas)} on ad spend over its last ${w.measured_days} active days, then stopped ${change.quiet_days} days ago`
+            : change.change === "raise_budget"
+              ? `Raise "${c.campaign_name}"'s daily budget by ${sharePct}%: return on ad spend ${roasWord(w.roas)} over ${w.measured_days} days`
+              : `Cut "${c.campaign_name}"'s daily budget by ${sharePct}%: return on ad spend ${roasWord(w.roas)} over ${w.measured_days} days`,
       detail: {
         campaign_ref: c.campaign_ref,
         campaign_name: c.campaign_name,
@@ -572,6 +723,13 @@ async function recordAdChange(
           : change.change === "lower_budget"
             ? { share: -change.share }
             : {}),
+        ...(change.change === "resume"
+          ? {
+              last_spend_date: change.last_spend_date,
+              quiet_days: change.quiet_days,
+              daily_spend_minor: dailySpend,
+            }
+          : {}),
         window_days: change.window_days,
         measured_days: w.measured_days,
         spend_minor: w.spend_minor,
@@ -599,7 +757,9 @@ async function recordAdChange(
       if_you_change_your_mind:
         change.change === "pause"
           ? "Resume the campaign: it picks up where it stopped."
-          : "Restore the previous daily budget.",
+          : change.change === "resume"
+            ? "Pause it again: it stops where it is."
+            : "Restore the previous daily budget.",
     },
     expires_at: new Date(ctx.now.getTime() + ADS.expiry_days * 86_400_000).toISOString(),
     blocked_by_limit: verdict.verdict === "blocked" ? limitCaption(verdict.limit) : null,
@@ -608,7 +768,7 @@ async function recordAdChange(
   return { created: row };
 }
 
-/** Propose pauses and raises for one profile from its measured campaigns. */
+/** Propose pauses, raises and resumes for one profile from its measured campaigns. */
 export async function proposeAdChanges(
   profileId: string,
   opts: { now?: Date; limitLlm?: LimitLlm } = {},
@@ -621,6 +781,28 @@ export async function proposeAdChanges(
     return out;
   }
   for (const c of ctx.campaigns) {
+    if (isStopped(c, ctx.today)) {
+      // A stopped campaign is never paused or raised: only, when it earned it, resumed.
+      if (!ctx.freshPlatforms.has(c.platform ?? "meta")) {
+        out.skipped.push({
+          ref: c.campaign_ref,
+          reason: `no spend read for ${ADS.resume_quiet_days} days, but its connection hasn't been read in the last ${ADS.fresh_read_days} days either: I can't tell whether it stopped`,
+        });
+        continue;
+      }
+      const resume = resumeFor(c, ctx.today);
+      if (!resume) {
+        out.skipped.push({
+          ref: c.campaign_ref,
+          reason: "stopped, and its last active weeks don't call for switching it back on",
+        });
+        continue;
+      }
+      const result = await recordAdChange(ctx, c, resume);
+      if ("created" in result) out.created.push(result.created);
+      else out.skipped.push(result.skipped);
+      continue;
+    }
     const change = adChangeFor(c, ctx.today);
     if (!change) {
       out.skipped.push({ ref: c.campaign_ref, reason: "nothing the measured days call for" });
