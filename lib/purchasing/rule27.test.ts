@@ -1,8 +1,14 @@
 // Rule 27 amended (2026-11-08) — "a purchase order goes out only on a recorded
 // yes … SYB never edits, cancels or pays an order, and never signs in to a
-// supplier's system." The build-failing half, by reading the source:
-//   · the registry holds ONE supplier operation, send_purchase_order, and it
-//     is irreversible; no op anywhere edits, cancels, pays or signs in;
+// supplier's system." Lifted for cancelling by the owner on 2026-11-29
+// (TASKS-LEX.md LX-O3, "no approve all of those Lex should be really powerful
+// mate"; built 2026-12-01, "make it do all those"): a SENT order may be
+// cancelled by email, on its own approval, through the engine. A change is a
+// cancellation and a new order. Editing in place, paying and signing in stay
+// out. The build-failing half, by reading the source:
+//   · the registry holds TWO supplier operations, send_purchase_order and
+//     send_purchase_order_cancellation, both irreversible; no op anywhere
+//     edits, pays or signs in, and no other op cancels;
 //   · the one network call is the POST to the email service's send endpoint,
 //     made from one place, inside the provider's execute, after the stop;
 //   · nothing outside the engine calls the provider's execute, and the
@@ -38,21 +44,27 @@ const SOURCES = ["app", "lib", "components", "scripts"].flatMap((d) =>
 
 /** What no order code may do: act on an order beyond sending it, pay, or sign in anywhere. */
 const FORBIDDEN_OP = /cancel|edit|update|amend|delete|pay|refund|charge|login|sign_?in|auth/i;
+/** The one exception, LX-O3 (the owner, 2026-11-29): a sent order's cancellation email. */
+const ALLOWED_CANCEL_OP = "send_purchase_order_cancellation";
 
 /** What lib/purchasing must never contain: a way out, or a supplier system. */
 const PURCHASING_FORBIDDEN: readonly [RegExp, string][] = [
   [/\bfetch\s*\(/, "a network call"],
   [/\bhttps?:\/\//, "a URL"],
   [/\b(password|oauth|access_token|sign_?in_to)\b/i, "a sign-in"],
-  [/\b(cancel|edit|pay)_?(purchase_)?order\b/i, "an order operation beyond sending"],
+  [
+    /\b(edit|amend|update|modify|pay|refund)_?(purchase_)?order\b/i,
+    "an order operation beyond sending or cancelling",
+  ],
 ];
 const purchasingViolations = (src: string) =>
   PURCHASING_FORBIDDEN.filter(([re]) => re.test(src)).map(([, what]) => what);
 
 describe("rule 27 amended — the registry", () => {
-  it("one supplier operation exists: sending an approved purchase order, irreversible", () => {
+  it("two supplier operations exist: sending an approved order, and cancelling a sent one — both irreversible", () => {
     expect(EXECUTION_SCOPE_REGISTRY.purchase_order.operations).toEqual([
       expect.objectContaining({ op: "send_purchase_order", reversible: false }),
+      expect.objectContaining({ op: ALLOWED_CANCEL_OP, reversible: false }),
     ]);
     expect(EXECUTION_SCOPE_REGISTRY.purchase_order.write_scopes).toEqual([
       "email.send_purchase_order",
@@ -60,15 +72,34 @@ describe("rule 27 amended — the registry", () => {
     expect(EXECUTION_SCOPE_REGISTRY.purchase_order.readback_scopes).toEqual([]);
   });
 
-  it("no provider declares an op that edits, cancels or pays an order, or signs in", () => {
-    const ops = Object.values(EXECUTION_SCOPE_REGISTRY).flatMap((p) =>
-      p.operations.map((o) => o.op as string),
+  it("no provider declares an op that edits or pays an order, or signs in; the one cancel is the purchase order's email", () => {
+    const ops = Object.entries(EXECUTION_SCOPE_REGISTRY).flatMap(([provider, p]) =>
+      p.operations.map((o) => ({ provider, op: o.op as string })),
     );
+    const flagged = ops.filter(
+      (o) => /order|supplier|purchase/i.test(o.op) && FORBIDDEN_OP.test(o.op),
+    );
+    // Exactly the cancellation, on the purchase order provider, and nothing else.
+    expect(flagged).toEqual([{ provider: "purchase_order", op: ALLOWED_CANCEL_OP }]);
+    // No op anywhere edits, amends or pays an order, or signs in to a supplier.
     expect(
-      ops.filter((op) => /order|supplier|purchase/i.test(op) && FORBIDDEN_OP.test(op)),
+      ops.filter(
+        (o) =>
+          /(edit|update|amend|modify|pay|refund|charge|login|sign_?in)/i.test(o.op) &&
+          /order|supplier|purchase/i.test(o.op),
+      ),
     ).toEqual([]);
     expect(FORBIDDEN_OP.test("cancel_purchase_order")).toBe(true);
+    expect(FORBIDDEN_OP.test("edit_purchase_order")).toBe(true);
+    expect(FORBIDDEN_OP.test("pay_purchase_order")).toBe(true);
     expect(FORBIDDEN_OP.test("send_purchase_order")).toBe(false);
+  });
+
+  it("the cancellation stays capped at station 3, like the order (D21): same provider, same cap", async () => {
+    const { MAX_STATION } = await import("../ladder/promotion");
+    const { capabilityOf } = await import("../ledger/plans");
+    expect(MAX_STATION.purchase_order).toBe(3);
+    expect(capabilityOf("purchase_order", "stock", ALLOWED_CANCEL_OP)).toBe("purchase_order");
   });
 
   it("no plan carried in a proposal can run it", () => {
@@ -129,11 +160,12 @@ describe("rule 27 amended — lib/purchasing reaches nothing outside ScaleX", ()
         "lib/purchasing/propose.ts",
         "lib/purchasing/send.ts",
         "lib/purchasing/pdf.ts",
+        "lib/purchasing/cancel.ts",
       ]),
     );
   });
 
-  it("no network call, no URL, no sign-in, no order operation beyond sending", () => {
+  it("no network call, no URL, no sign-in, no order operation beyond sending or cancelling", () => {
     for (const f of files) {
       expect({ file: f.file, found: purchasingViolations(f.text) }).toEqual({
         file: f.file,
@@ -147,9 +179,13 @@ describe("rule 27 amended — lib/purchasing reaches nothing outside ScaleX", ()
       "a network call",
       "a URL",
     ]);
-    expect(purchasingViolations("const op = 'cancel_order';")).toEqual([
-      "an order operation beyond sending",
+    expect(purchasingViolations("const op = 'edit_order';")).toEqual([
+      "an order operation beyond sending or cancelling",
     ]);
+    expect(purchasingViolations("const op = 'pay_purchase_order';")).toEqual([
+      "an order operation beyond sending or cancelling",
+    ]);
+    expect(purchasingViolations("const op = 'send_purchase_order_cancellation';")).toEqual([]);
     expect(purchasingViolations("const t = { password: 'x' };")).toEqual(["a sign-in"]);
     expect(purchasingViolations("emails an approved purchase order")).toEqual([]);
   });

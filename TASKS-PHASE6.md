@@ -41,7 +41,7 @@ reorder suggestion can become a purchase order proposal: supplier, lines,
 quantities and the arithmetic behind them. Approved, it is emailed to the
 supplier's address on file from the owner's sending domain, journaled like
 any execution. SYB never edits, cancels or pays an order, and never signs in
-to a supplier's system. _Lifted by the owner on 2026-11-29 for changing and cancelling a sent order (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O3), not built yet: the next step is an amendment or cancellation email to the supplier, through the same approval and engine path as the order. Paying one is money (LX-O2). A purchase order still never reaches station 4._
+to a supplier's system. _Lifted by the owner on 2026-11-29 for changing and cancelling a sent order (the owner, 2026-11-29: "no approve all of those Lex should be really powerful mate"; TASKS-LEX.md LX-O3), built 2026-12-01 as a cancellation email to the supplier (a change is cancel-and-reorder), through the same approval and engine path as the order (`lib/purchasing/cancel.ts`, op `send_purchase_order_cancellation`). Paying one is money (LX-O2). A purchase order still never reaches station 4._
 
 **28 (amended). Per-person figures are facts about the work, shown to the
 owner.** A person's own numbers come from what the owner's systems recorded

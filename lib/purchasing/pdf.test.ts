@@ -101,7 +101,9 @@ describe("the PDF carries the order", () => {
       "Expected total: €490.00, plus 1 line with the price to be confirmed by the supplier",
     );
     expect(text).toContain("Please ring before delivery.");
-    expect(text).toContain("Prepared with ScaleX. ScaleX never changes, cancels or pays an order.");
+    expect(text).toContain(
+      "Prepared with ScaleX. ScaleX cancels an order only when the business approves it, and never pays one.",
+    );
     expect(text).toContain("PO-0007 · 1/1");
   });
 

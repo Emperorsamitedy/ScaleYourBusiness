@@ -5357,8 +5357,32 @@
       "queuedOnly": "It's written up and waiting in your queue: nothing runs on phrasing alone, so the approval stays. Approving it records your decision, but nothing in ScaleX carries this one out by itself yet, so the doing stays with you.",
       "recordedOnWord": "Approved on your word. Nothing in ScaleX carries this one out by itself yet, so the approval records your decision and the doing stays with you:",
       "never": {
-        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank.",
-        "supplier_order": "Changing or cancelling an order you've sent to a supplier isn't built yet, and paying one needs a link to a payment provider that ScaleX doesn't have. For now that stays between you and the supplier; I can draft a new order on {screen}."
+        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank."
+      },
+      "do": {
+        "failed": "That didn't go through: {why}",
+        "sent": "Sent.",
+        "held": "It's approved and waiting: {why}",
+        "posted": "Posted on Google.",
+        "which": "Which one do you mean? {options}",
+        "reviewNone": "I can't find a Google review still waiting for a reply that matches what you said.",
+        "reviewOnScreen": "Here's the reply I'd post. Post it from {screen}, or switch on “Lex acts on my word” and ask me again.",
+        "postNone": "I can't find a drafted post that matches. Name its day or its title.",
+        "siteHow": "Put the exact words in quotes, like: change “Open daily” to “Open Tuesday to Sunday”.",
+        "siteNoUrl": "I don't know your website's address. Add it to the sentence, like: on fernhill.example.",
+        "siteApplied": "It's changed on the page.",
+        "siteRolledBack": "I changed it, but the page failed its check afterwards, so I put it back.",
+        "poNone": "Nothing with a supplier on file is running low, so there's no order to make.",
+        "poOpen": "{supplier} already has order {number} open; orders go one at a time.",
+        "poNoEmail": "I don't have an email address for {supplier}. Add it on {screen}.",
+        "payNeeds": "To prepare it I need, in one message: who it's to, their IBAN, the amount with its currency, and a reference such as the invoice number.",
+        "payBank": "Once approved, the bank file is on {screen} for you to send from your own bank.",
+        "ladderOnScreen": "Switch on “Lex acts on my word”, or change it yourself on {screen}.",
+        "ladderTop": "{capability} is already as far up as it can go: station {station}.",
+        "ladderNotYet": "{capability} can't move up yet: {reasons}",
+        "ladderDone": "Done: {capability} is now at station {station}.",
+        "cancelNone": "There's no order sent to a supplier that I could cancel.",
+        "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one."
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "Please confirm the order, its price and the delivery date by replying to this email.",
       "closing": "Thank you,\n{business}",
       "footer": "This order was prepared with ScaleX, an AI assistant, and approved by the business before it was sent. Replies go to the business directly.",
+      "cancel": {
+        "subject": "Cancellation of purchase order {number}",
+        "intro": "{business} asks you to cancel purchase order {number}, sent to you on {day}.",
+        "reasonHead": "Reason:",
+        "replacement": "A new order replacing it follows in a separate email.",
+        "confirm": "Please reply to this email to confirm the order is cancelled, and say if anything from it has already been shipped or invoiced.",
+        "footer": "This cancellation was prepared with ScaleX, an AI assistant, and approved by the business before it was sent. Replies go to the business directly."
+      },
       "doc": {
         "title": "Purchase order {number}",
         "prepared": "{business} · prepared on {day}",
@@ -7747,7 +7779,7 @@
         "unit": "Unit price (expected)",
         "lineTotal": "Line total",
         "toConfirm": "to be confirmed",
-        "foot": "Prepared with ScaleX. ScaleX never changes, cancels or pays an order."
+        "foot": "Prepared with ScaleX. ScaleX cancels an order only when the business approves it, and never pays one."
       }
     }
   },

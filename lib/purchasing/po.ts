@@ -26,8 +26,14 @@
 //     engine runs the order against the fake sender and the screen says why;
 //   · the email and the document, in the words it is handed.
 //
-// SYB never edits, cancels or pays an order and never signs in to a
-// supplier's system: there is nothing here, or anywhere, that could.
+// What may happen to an order once it is sent: since the owner's override
+// of 2026-11-29 (TASKS-LEX.md LX-O3: "no approve all of those Lex should be
+// really powerful mate", then on 2026-12-01 "make it do all those"), a SENT
+// order may be cancelled by email — its own proposal, its own recorded yes,
+// through the engine like the order (lib/purchasing/cancel). A change is a
+// cancellation and a new order, never an edit in place. ScaleX still never
+// pays an order (that is money, LX-O2) and never signs in to a supplier's
+// system: there is nothing here, or anywhere, that could.
 
 import { createHash } from "node:crypto";
 import type { Money } from "../core/money";
@@ -38,9 +44,16 @@ import { exactMoney, isoDay } from "../stock/words";
 
 /** The proposal kind a purchase order carries (lib/proposals/hard-limits ORDER_KINDS). */
 export const PO_KIND = "purchase_order";
-/** The provider and its one operation (lib/execution/scopes). */
+/** The provider and its order operation (lib/execution/scopes). */
 export const PO_PROVIDER = "purchase_order";
 export const PO_OP = "send_purchase_order";
+/**
+ * LX-O3 (the owner, 2026-11-29): a sent order's cancellation — its own
+ * proposal kind, and the provider's second operation, an email to the same
+ * supplier asking them to cancel it. Irreversible, like the order.
+ */
+export const PO_CANCEL_KIND = "purchase_order_cancel";
+export const PO_CANCEL_OP = "send_purchase_order_cancellation";
 
 export const PO = {
   /** An order is about this week's stock: it lapses, undecided, after this many days. */
@@ -454,4 +467,73 @@ ${po.note ? `<p class="label">${esc(w.t("noteHead"))}</p><pre>${esc(po.note)}</p
 </body>
 </html>
 `;
+}
+
+/* ── a sent order's cancellation (LX-O3) ── */
+
+/** Longest reason the owner may give the supplier, in characters. */
+export const PO_CANCEL_MAX_REASON = 600;
+
+/**
+ * What a cancellation email names: the order it calls off (by its proposal
+ * id and number), the business, the supplier and the address the order
+ * went to, the day it went, and the owner's reason when they gave one.
+ * Stored on the cancellation proposal and fingerprinted like an order.
+ */
+export interface PoCancellation {
+  /** The proposal the order was sent from. */
+  po_proposal_id: string;
+  number: string;
+  business: string;
+  supplier: { id: string; name: string; email: string };
+  /** YYYY-MM-DD: the day ScaleX emailed the order. */
+  sent_on: string;
+  reason: string | null;
+  /** True when a new order replaces it (a change is a cancellation and a new order). */
+  replaced: boolean;
+  /** YYYY-MM-DD, the day the cancellation was prepared. */
+  prepared_on: string;
+}
+
+/** Pure: the cancellation as approved, fingerprinted. */
+export function poCancelSha256(c: PoCancellation): string {
+  return createHash("sha256").update(canonicalJson(c)).digest("hex");
+}
+
+/**
+ * Pure: the cancellation email to the supplier, in the words it is handed
+ * (the "emails.purchaseOrder" namespace, its `cancel` keys, in the
+ * business's language). Plain text and a matching HTML part; every value
+ * from data is escaped in the HTML.
+ */
+export function poCancelEmail(c: PoCancellation, w: RecipientWords): PoEmail {
+  const day = isoDay(c.sent_on, w.locale);
+  const subject = w.t("cancel.subject", { number: c.number, business: c.business });
+  const greeting = w.t("greeting", { supplier: c.supplier.name });
+  const intro = w.t("cancel.intro", { business: c.business, number: c.number, day });
+  const confirm = w.t("cancel.confirm");
+  const closing = w.t("closing", { business: c.business });
+  const footer = w.t("cancel.footer");
+  const reasonHead = w.t("cancel.reasonHead");
+  const replaced = c.replaced ? w.t("cancel.replacement") : null;
+  const br = (s: string) => esc(s).replace(/\n/g, "<br>");
+  const text = [
+    greeting,
+    intro,
+    ...(c.reason ? [`${reasonHead}\n${c.reason}`] : []),
+    ...(replaced ? [replaced] : []),
+    confirm,
+    closing,
+    footer,
+  ].join("\n\n");
+  const html = [
+    `<p>${esc(greeting)}</p>`,
+    `<p>${esc(intro)}</p>`,
+    ...(c.reason ? [`<p><strong>${esc(reasonHead)}</strong><br>${br(c.reason)}</p>`] : []),
+    ...(replaced ? [`<p>${esc(replaced)}</p>`] : []),
+    `<p>${esc(confirm)}</p>`,
+    `<p>${br(closing)}</p>`,
+    `<p style="color:#666;font-size:12px">${esc(footer)}</p>`,
+  ].join("\n");
+  return { subject, text, html };
 }

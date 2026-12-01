@@ -5357,8 +5357,32 @@
       "queuedOnly": "Ya está redactado y esperando en su cola: nada se ejecuta solo por cómo lo diga, así que la aprobación se mantiene. Aprobarlo deja constancia de su decisión, pero nada en ScaleX lo lleva a cabo por sí solo todavía, así que hacerlo sigue siendo cosa suya.",
       "recordedOnWord": "Aprobado con su palabra. Nada en ScaleX lo lleva a cabo por sí solo todavía, así que la aprobación deja constancia de su decisión y hacerlo sigue siendo cosa suya:",
       "never": {
-        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco.",
-        "supplier_order": "Cambiar o cancelar un pedido enviado a un proveedor aún no está hecho, y pagarlo necesita una conexión de pagos que ScaleX no tiene. Por ahora eso queda entre usted y el proveedor; puedo redactar un pedido nuevo en {screen}."
+        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco."
+      },
+      "do": {
+        "failed": "No se pudo hacer: {why}",
+        "sent": "Enviado.",
+        "held": "Está aprobado y en espera: {why}",
+        "posted": "Publicado en Google.",
+        "which": "¿A cuál se refiere? {options}",
+        "reviewNone": "No encuentro ninguna reseña de Google pendiente de respuesta que coincida con lo que dijo.",
+        "reviewOnScreen": "Esta es la respuesta que publicaría. Publíquela desde {screen}, o active “Lex actúa con mi palabra” y vuelva a pedírmelo.",
+        "postNone": "No encuentro ninguna publicación en borrador que coincida. Diga su día o su título.",
+        "siteHow": "Ponga las palabras exactas entre comillas, por ejemplo: cambie “Abierto todos los días” por “Abierto de martes a domingo”.",
+        "siteNoUrl": "No conozco la dirección de su sitio web. Añádala a la frase, por ejemplo: en fernhill.example.",
+        "siteApplied": "Ya está cambiado en la página.",
+        "siteRolledBack": "Lo cambié, pero la página no pasó la comprobación posterior, así que lo deshice.",
+        "poNone": "No hay nada de un proveedor registrado que se esté agotando, así que no hay pedido que hacer.",
+        "poOpen": "{supplier} ya tiene abierto el pedido {number}; los pedidos van de uno en uno.",
+        "poNoEmail": "No tengo la dirección de correo de {supplier}. Añádala en {screen}.",
+        "payNeeds": "Para prepararlo necesito, en un solo mensaje: a quién va, su IBAN, el importe con su moneda y una referencia, como el número de factura.",
+        "payBank": "Una vez aprobado, el archivo para el banco está en {screen} para que lo envíe desde su propio banco.",
+        "ladderOnScreen": "Active “Lex actúa con mi palabra”, o cámbielo usted en {screen}.",
+        "ladderTop": "{capability} ya está en lo más alto posible: estación {station}.",
+        "ladderNotYet": "{capability} todavía no puede subir: {reasons}",
+        "ladderDone": "Hecho: {capability} está ahora en la estación {station}.",
+        "cancelNone": "No hay ningún pedido enviado a un proveedor que pueda cancelar.",
+        "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo."
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "Por favor, confirme el pedido, su precio y la fecha de entrega respondiendo a este correo.",
       "closing": "Gracias,\n{business}",
       "footer": "Este pedido se preparó con ScaleX, un asistente de IA, y el negocio lo aprobó antes de enviarlo. Las respuestas llegan directamente al negocio.",
+      "cancel": {
+        "subject": "Cancelación del pedido de compra {number}",
+        "intro": "{business} le pide que cancele el pedido de compra {number}, que le enviamos el {day}.",
+        "reasonHead": "Motivo:",
+        "replacement": "Un nuevo pedido que lo sustituye llegará en un correo aparte.",
+        "confirm": "Responda a este correo para confirmar que el pedido queda cancelado e indíquenos si ya se ha enviado o facturado algo de él.",
+        "footer": "Esta cancelación se preparó con ScaleX, un asistente de IA, y el negocio la aprobó antes de enviarla. Las respuestas llegan directamente al negocio."
+      },
       "doc": {
         "title": "Pedido de compra {number}",
         "prepared": "{business} · preparado el {day}",
@@ -7747,7 +7779,7 @@
         "unit": "Precio unitario (previsto)",
         "lineTotal": "Total de la línea",
         "toConfirm": "a confirmar",
-        "foot": "Preparado con ScaleX. ScaleX nunca modifica, cancela ni paga un pedido."
+        "foot": "Preparado con ScaleX. ScaleX solo cancela un pedido con la aprobación del negocio, y nunca paga ninguno."
       }
     }
   },

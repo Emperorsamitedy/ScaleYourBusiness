@@ -5357,8 +5357,32 @@
       "queuedOnly": "已经写好，正在您的队列中等待：任何事都不会仅凭一句话就执行，所以批准这一步仍然保留。批准会记录您的决定，但 ScaleX 目前还没有任何功能能自行执行这一条，所以仍需您亲自去做。",
       "recordedOnWord": "已按您的话批准。ScaleX 目前还没有任何功能能自行执行这一条，所以批准只记录您的决定，仍需您亲自去做：",
       "never": {
-        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。",
-        "supplier_order": "修改或取消已发给供应商的订单尚未开发，而付款需要 ScaleX 尚未具备的支付连接。目前这仍是您和供应商之间的事；我可以在{screen}上起草一份新订单。"
+        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。"
+      },
+      "do": {
+        "failed": "没有完成：{why}",
+        "sent": "已发送。",
+        "held": "已批准，正在等待：{why}",
+        "posted": "已发布到 Google。",
+        "which": "您指的是哪一个？{options}",
+        "reviewNone": "我找不到与您所说相符、仍在等待回复的 Google 评价。",
+        "reviewOnScreen": "这是我会发布的回复。请在{screen}上发布，或打开“Lex 按我的话执行”后再让我做一次。",
+        "postNone": "我找不到相符的帖子草稿。请说出它的日期或标题。",
+        "siteHow": "请把确切的文字放在引号里，例如：把“每天营业”改成“周二至周日营业”。",
+        "siteNoUrl": "我不知道您网站的地址。请把它写进这句话里，例如：在 fernhill.example 上。",
+        "siteApplied": "页面上已更改。",
+        "siteRolledBack": "我改了，但页面随后没有通过检查，所以我已改回原样。",
+        "poNone": "已登记供应商的商品都没有短缺，所以没有需要下的订单。",
+        "poOpen": "{supplier}已有一张未完成的订单 {number}；订单一次只下一张。",
+        "poNoEmail": "我没有{supplier}的电子邮件地址。请在{screen}上补充。",
+        "payNeeds": "要准备这笔付款，请在一条消息里告诉我：收款方、对方的 IBAN、金额和货币，以及附言，例如发票号。",
+        "payBank": "批准后，银行文件会在{screen}上，供您从自己的银行发出。",
+        "ladderOnScreen": "请打开“Lex 按我的话执行”，或在{screen}上自行更改。",
+        "ladderTop": "{capability}已经处于可达到的最高级别：第 {station} 级。",
+        "ladderNotYet": "{capability}暂时还不能升级：{reasons}",
+        "ladderDone": "完成：{capability}现在处于第 {station} 级。",
+        "cancelNone": "没有可以取消的、已发给供应商的订单。",
+        "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。"
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "请回复此邮件，确认订单、价格和交货日期。",
       "closing": "谢谢！\n{business}",
       "footer": "此订单由 AI 助手 ScaleX 准备，并在发送前经企业批准。回复会直接发给企业。",
+      "cancel": {
+        "subject": "取消采购订单 {number}",
+        "intro": "{business} 请您取消于 {day} 发给您的采购订单 {number}。",
+        "reasonHead": "原因：",
+        "replacement": "替代它的新订单将另行通过邮件发送。",
+        "confirm": "请回复此邮件确认订单已取消，并告知其中是否已有货物发出或已开具发票。",
+        "footer": "此取消通知由 AI 助手 ScaleX 准备，并在发送前经企业批准。回复会直接发给企业。"
+      },
       "doc": {
         "title": "采购订单 {number}",
         "prepared": "{business} · 准备于 {day}",
@@ -7747,7 +7779,7 @@
         "unit": "单价（预计）",
         "lineTotal": "小计",
         "toConfirm": "待确认",
-        "foot": "由 ScaleX 准备。ScaleX 从不修改、取消或支付订单。"
+        "foot": "由 ScaleX 准备。ScaleX 仅在企业批准后才会取消订单，且从不支付订单。"
       }
     }
   },

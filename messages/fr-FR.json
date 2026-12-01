@@ -5357,8 +5357,32 @@
       "queuedOnly": "C'est rédigé et en attente dans votre file : rien ne s'exécute sur une simple formulation, la validation reste donc nécessaire. La valider enregistre votre décision, mais rien dans ScaleX ne la met encore en œuvre seul : la faire reste à votre charge.",
       "recordedOnWord": "Validé sur votre parole. Rien dans ScaleX ne le met encore en œuvre seul : la validation enregistre votre décision, et la mise en œuvre reste à votre charge :",
       "never": {
-        "money": "Déplacer de l'argent nécessite une connexion de paiement, et ScaleX n'en a pas encore. D'ici là, je peux préparer le paiement sur {screen} pour que vous le fassiez vous-même dans votre banque.",
-        "supplier_order": "Modifier ou annuler une commande envoyée à un fournisseur n'est pas encore construit, et la payer nécessite une connexion de paiement que ScaleX n'a pas. Pour l'instant, cela reste entre vous et le fournisseur ; je peux rédiger une nouvelle commande sur {screen}."
+        "money": "Déplacer de l'argent nécessite une connexion de paiement, et ScaleX n'en a pas encore. D'ici là, je peux préparer le paiement sur {screen} pour que vous le fassiez vous-même dans votre banque."
+      },
+      "do": {
+        "failed": "Cela n'a pas abouti : {why}",
+        "sent": "Envoyé.",
+        "held": "C'est validé et en attente : {why}",
+        "posted": "Publié sur Google.",
+        "which": "Lequel voulez-vous dire ? {options}",
+        "reviewNone": "Je ne trouve aucun avis Google encore sans réponse qui corresponde à ce que vous avez dit.",
+        "reviewOnScreen": "Voici la réponse que je publierais. Publiez-la depuis {screen}, ou activez « Lex agit sur ma parole » et redemandez-le-moi.",
+        "postNone": "Je ne trouve aucune publication en brouillon qui corresponde. Indiquez son jour ou son titre.",
+        "siteHow": "Mettez les mots exacts entre guillemets, par exemple : remplace « Ouvert tous les jours » par « Ouvert du mardi au dimanche ».",
+        "siteNoUrl": "Je ne connais pas l'adresse de votre site web. Ajoutez-la à la phrase, par exemple : sur fernhill.example.",
+        "siteApplied": "C'est changé sur la page.",
+        "siteRolledBack": "Je l'ai changé, mais la page n'a pas passé la vérification ensuite, alors je l'ai remis comme avant.",
+        "poNone": "Rien n'est en train de manquer chez un fournisseur enregistré, donc il n'y a pas de commande à passer.",
+        "poOpen": "{supplier} a déjà la commande {number} ouverte ; les commandes se font une à la fois.",
+        "poNoEmail": "Je n'ai pas d'adresse e-mail pour {supplier}. Ajoutez-la sur {screen}.",
+        "payNeeds": "Pour le préparer, il me faut, dans un seul message : le bénéficiaire, son IBAN, le montant avec sa devise et une référence, comme le numéro de facture.",
+        "payBank": "Une fois validé, le fichier bancaire est sur {screen}, à envoyer depuis votre propre banque.",
+        "ladderOnScreen": "Activez « Lex agit sur ma parole », ou changez-le vous-même sur {screen}.",
+        "ladderTop": "{capability} est déjà au plus haut possible : niveau {station}.",
+        "ladderNotYet": "{capability} ne peut pas encore monter : {reasons}",
+        "ladderDone": "C'est fait : {capability} est maintenant au niveau {station}.",
+        "cancelNone": "Il n'y a aucune commande envoyée à un fournisseur que je puisse annuler.",
+        "cancelThenOrder": "L'e-mail prévient le fournisseur qu'une nouvelle commande suit. Demandez-la-moi et j'enverrai la nouvelle."
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "Merci de confirmer la commande, son prix et la date de livraison en répondant à cet e-mail.",
       "closing": "Merci,\n{business}",
       "footer": "Cette commande a été préparée avec ScaleX, un assistant IA, et approuvée par l'entreprise avant son envoi. Les réponses vont directement à l'entreprise.",
+      "cancel": {
+        "subject": "Annulation du bon de commande {number}",
+        "intro": "{business} vous demande d'annuler le bon de commande {number}, envoyé le {day}.",
+        "reasonHead": "Motif :",
+        "replacement": "Une nouvelle commande qui la remplace suivra dans un e-mail séparé.",
+        "confirm": "Merci de confirmer l'annulation en répondant à cet e-mail, et de nous dire si une partie a déjà été expédiée ou facturée.",
+        "footer": "Cette annulation a été préparée avec ScaleX, un assistant IA, et approuvée par l'entreprise avant son envoi. Les réponses vont directement à l'entreprise."
+      },
       "doc": {
         "title": "Bon de commande {number}",
         "prepared": "{business} · préparé le {day}",
@@ -7747,7 +7779,7 @@
         "unit": "Prix unitaire (prévu)",
         "lineTotal": "Total de la ligne",
         "toConfirm": "à confirmer",
-        "foot": "Préparé avec ScaleX. ScaleX ne modifie, n'annule ni ne paie jamais une commande."
+        "foot": "Préparé avec ScaleX. ScaleX n'annule une commande qu'après sa validation par l'entreprise et ne paie jamais une commande."
       }
     }
   },

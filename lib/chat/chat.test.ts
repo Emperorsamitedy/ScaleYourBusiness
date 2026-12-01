@@ -19,6 +19,7 @@ import {
   intakeEvents,
   modeDecisions,
   proposals,
+  reviews,
   utterances,
 } from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
@@ -30,7 +31,7 @@ import type { AnswerLlm, IntentLlm } from "./service";
 import { ownerLanguageLine } from "../llm/language";
 import { answerSystemBlocks, coerceIntent, postMessage, readThread } from "./service";
 import { confirmChange } from "../assistant/changes";
-import type { ActionRunOutcome } from "../assistant/run-action";
+import type { ActionRunOutcome, RunContext } from "../assistant/run-action";
 import type { ProposalRow } from "../proposals/service";
 
 const created: { account_id: string; profile_id: string }[] = [];
@@ -406,8 +407,8 @@ describe("rule 8 — the answer's context is cached from turn two", () => {
 describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () => {
   const counting = () => {
     const calls: string[] = [];
-    const runner = async (profileId: string): Promise<ActionRunOutcome> => {
-      calls.push(profileId);
+    const runner = async (ctx: RunContext): Promise<ActionRunOutcome> => {
+      calls.push(ctx.profileId);
       return {
         created: [{ id: "00000000-0000-4000-8000-000000000001" } as ProposalRow],
         blocked: [],
@@ -488,8 +489,9 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
     );
     expect(calls).toHaveLength(0);
     expect(out.proposal_id).toBeNull();
-    expect(out.reply.text).toContain("beszállítónak elküldött rendelés");
-    expect(out.reply.text).toContain("[/stock]");
+    // Paying a supplier is money (LX-O2): no payment provider is connected.
+    expect(out.reply.text).toContain("A pénzmozgatáshoz");
+    expect(out.reply.text).toContain("[/payments]");
     expect(await conversationRows(s.profile_id)).toHaveLength(0);
   });
 
@@ -589,8 +591,8 @@ describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
         },
         lexActsOn: async () => on,
         actionRunners: {
-          deal_followups: async (profileId: string): Promise<ActionRunOutcome> => {
-            runs.push(profileId);
+          deal_followups: async (ctx: RunContext): Promise<ActionRunOutcome> => {
+            runs.push(ctx.profileId);
             return { created: [made], blocked: [] };
           },
         },
@@ -671,5 +673,165 @@ describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
     const out = await ask(s, t.seams, USER);
     expect(t.runs).toHaveLength(0);
     expect(out.reply.text).toContain("watching");
+  });
+});
+
+// TASKS-LEX LX-6..8 (the owner, 2026-12-01: "make it do all those"): a
+// runner asks back for what the sentence lacks, shows the exact text, and
+// does the screen's second step only for what the owner's word approved.
+describe("TASKS-LEX LX-6..8: one sentence, the whole action", () => {
+  const USER = "00000000-0000-4000-8000-0000000000bb";
+  const made = {
+    id: "00000000-0000-4000-8000-000000000003",
+    module: "site",
+    action: { summary: "Change the opening line" },
+  } as unknown as ProposalRow;
+  const approveFake = async (args: { proposals: readonly { id: string; action: unknown }[] }) =>
+    args.proposals.map((p) => ({ id: p.id, summary: (p.action as { summary: string }).summary }));
+  const noModel = async () => {
+    throw new Error("no model may be asked for a recognised action");
+  };
+
+  it("a sentence missing its input is a question back, and nothing is made", async () => {
+    const s = await fresh();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Change the opening line on my website",
+      {
+        intentLlm: noModel,
+        lexActsOn: async () => true,
+        actionRunners: {
+          site_change: async () => ({ created: [], blocked: [], ask: { key: "lex.do.siteHow" } }),
+        },
+      } as never,
+      "owner",
+      "en",
+      null,
+      USER,
+    );
+    expect(out.proposal_id).toBeNull();
+    expect(out.reply.text).toContain("Put the exact words in quotes");
+  });
+
+  it("passes: on the word, approved, the second step run, the exact text shown back", async () => {
+    const s = await fresh();
+    const afterIds: string[][] = [];
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      'Change "Open daily" to "Open Tue–Sun" on my website',
+      {
+        intentLlm: noModel,
+        lexActsOn: async () => true,
+        approveOnWord: approveFake,
+        actionRunners: {
+          site_change: async () => ({
+            created: [made],
+            blocked: [],
+            show: ["https://fernhill.example\n“Open daily” → “Open Tue–Sun”"],
+            after: async (ids: readonly string[]) => {
+              afterIds.push([...ids]);
+              return { notes: [{ key: "lex.do.siteApplied" }], show: [] };
+            },
+          }),
+        },
+      } as never,
+      "owner",
+      "en",
+      null,
+      USER,
+    );
+    expect(afterIds).toEqual([[made.id]]);
+    expect(out.reply.text).toContain("It's changed on the page.");
+    expect(out.reply.text).toContain("“Open daily” → “Open Tue–Sun”");
+    expect(out.proposal_id).toBeNull();
+  });
+
+  it("fails: without the word, the second step never runs and it waits for the click", async () => {
+    const s = await fresh();
+    let ran = false;
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      'Change "Open daily" to "Open Tue–Sun" on my website',
+      {
+        intentLlm: noModel,
+        lexActsOn: async () => false,
+        actionRunners: {
+          site_change: async () => ({
+            created: [made],
+            blocked: [],
+            after: async () => {
+              ran = true;
+              return { notes: [], show: [] };
+            },
+          }),
+        },
+      } as never,
+      "owner",
+      "en",
+      null,
+      USER,
+    );
+    expect(ran).toBe(false);
+    expect(out.proposal_id).toBe(made.id);
+    expect(out.reply.text).toContain("is now in your queue");
+  });
+
+  it("an IBAN said in chat is stored masked (rule 26 amended)", async () => {
+    const s = await fresh();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Prepare a payment of 450 EUR to Kovács Kft, IBAN HU42117730161111101800000000, reference invoice 7",
+      {
+        intentLlm: noModel,
+        lexActsOn: async () => false,
+        actionRunners: { prepared_payment: async () => ({ created: [], blocked: [] }) },
+      } as never,
+      "owner",
+      "en",
+      null,
+      USER,
+    );
+    expect(out.owner.text).not.toContain("HU42117730161111101800000000");
+  });
+});
+
+describe("TASKS-LEX LX-6: the real review runner, read from the database", () => {
+  it("names the one review, says the owner's words back, and posts nothing without the word", async () => {
+    const s = await fresh();
+    const now = new Date().toISOString();
+    await db.insert(reviews).values({
+      profile_id: s.profile_id,
+      account_id: s.account_id,
+      platform: "google",
+      source: "google",
+      read_by: "api",
+      stars: 2,
+      reviewer: "Anna",
+      text: "The mug arrived chipped.",
+      reviewed_at: now,
+      dedupe_key: `lex-test-${s.profile_id}`,
+      worth_knowing: true,
+      expires_at: new Date(Date.now() + 365 * 86_400_000).toISOString(),
+    });
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Reply to Anna's review saying sorry, a new one is on its way",
+      {
+        intentLlm: async () => {
+          throw new Error("no model");
+        },
+        lexActsOn: async () => false,
+      },
+      "owner",
+    );
+    expect(out.reply.text).toContain("→ sorry, a new one is on its way");
+    expect(out.reply.text).toContain("Post it from Reviews");
+    const queued = await db.select().from(proposals).where(eq(proposals.profile_id, s.profile_id));
+    expect(queued).toHaveLength(0);
   });
 });

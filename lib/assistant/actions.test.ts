@@ -38,7 +38,8 @@ describe("the action map's rows", () => {
       if (entry.mode === "module") {
         expect(ACTION_RUNNERS).toContain(entry.runner);
         expect(entry.carried_by, entry.id).toBeDefined();
-        expect(entry.role_action).toBe("proposals.generate");
+        // Each row asks for the role its screen's own button asks for.
+        expect(entry.role_action, entry.id).not.toBeNull();
       } else {
         expect(entry.runner, entry.id).toBeUndefined();
       }
@@ -48,10 +49,30 @@ describe("the action map's rows", () => {
     for (const r of ACTION_RUNNERS) expect(LIVE_ACTION_RUNNERS[r]).toBeTypeOf("function");
   });
 
-  it("the never rows are checked first, so no allowed row can shadow one", () => {
-    const firstAllowed = ACTION_MAP.findIndex((e) => e.mode !== "never");
-    const lastNever = ACTION_MAP.map((e) => e.mode).lastIndexOf("never");
-    expect(lastNever).toBeLessThan(firstAllowed);
+  it("the never rows come first, after only the owner's own bank file", () => {
+    // Preparing a payment is read first so "prepare a bank transfer" isn't refused;
+    // its cue needs prepare/draft/set up, so it can't shadow moving money.
+    const before = ACTION_MAP.slice(0, ACTION_MAP.map((e) => e.mode).lastIndexOf("never"));
+    expect(before.filter((e) => e.mode !== "never").map((e) => e.id)).toEqual(["prepared_payment"]);
+    expect(id("Transfer 500 euros to my savings")).toBe("money_move");
+    expect(id("Prepare a bank transfer of 500 euros to Kovács Kft")).toBe("prepared_payment");
+  });
+
+  it("the screens' choices are runnable from a sentence now (2026-12-01)", () => {
+    for (const r of [
+      "review_reply",
+      "publish_post",
+      "site_change",
+      "purchase_order",
+      "prepared_payment",
+      "promote_station",
+    ]) {
+      expect(actionById(r).mode, r).toBe("module");
+      expect(actionById(r).runner, r).toBe(r);
+    }
+    // Planning content stays the Posts screen's: "make a post" never publishes one.
+    expect(id("Make a post about the new mugs")).toBe("content_plan");
+    expect(actionById("content_plan").mode).toBe("screen");
   });
 
   it("a wish for Lex to act alone is the ladder's, and only after every module row", () => {
@@ -77,11 +98,15 @@ describe("never: money is not moved (rules 18, 26 amended)", () => {
   });
 });
 
-describe("never: a supplier order is not changed, cancelled or paid (rule 27 amended)", () => {
-  it("passes", () => {
+describe("a sent supplier order is cancelled or changed by email; paying one is money (LX-O3, LX-O2)", () => {
+  it("passes: cancel and change run as actions", () => {
     expect(id("Cancel the purchase order to Fernhill Farms")).toBe("supplier_order_change");
-    expect(id("Pay my supplier for last week")).toBe("supplier_order_change");
     expect(id("Edit the supplier order")).toBe("supplier_order_change");
+    expect(actionById("supplier_order_change").mode).toBe("module");
+    expect(actionById("supplier_order_change").runner).toBe("cancel_order");
+  });
+  it("fails: paying a supplier is the money refusal", () => {
+    expect(id("Pay my supplier for last week")).toBe("money_move");
   });
   it("fails: a new order is drafted on Stock, from a reorder suggestion", () => {
     expect(id("Draft a purchase order for flour")).toBe("purchase_order");

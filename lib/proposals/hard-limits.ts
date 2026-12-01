@@ -99,7 +99,15 @@ export type NoteKind = (typeof NOTE_KINDS)[number];
  * the engine. Outside ACTION_KINDS for the note kinds' reason: no classifier
  * or review can emit one, only lib/purchasing, from the owner's own request.
  */
-export const ORDER_KINDS = ["purchase_order"] as const;
+export const ORDER_KINDS = [
+  "purchase_order",
+  /**
+   * LX-O3 (the owner, 2026-11-29): a sent order's cancellation, emailed to
+   * the same supplier through the engine once approved. Only lib/purchasing
+   * makes one, from the owner's own request (lib/purchasing/cancel).
+   */
+  "purchase_order_cancel",
+] as const;
 export type OrderKind = (typeof ORDER_KINDS)[number];
 /**
  * I-45a lifted (2026-11-16): a reply the owner wrote or approved, posted under

@@ -5357,8 +5357,32 @@
       "queuedOnly": "Es ist aufgeschrieben und wartet in Ihrer Warteschlange: Nichts läuft allein aufgrund einer Formulierung, die Freigabe bleibt also. Eine Freigabe hält Ihre Entscheidung fest, aber nichts in ScaleX führt das bisher selbst aus, also bleibt die Umsetzung bei Ihnen.",
       "recordedOnWord": "Auf Ihr Wort freigegeben. Nichts in ScaleX führt das bisher selbst aus, die Freigabe hält also Ihre Entscheidung fest, und die Umsetzung bleibt bei Ihnen:",
       "never": {
-        "money": "Geld zu bewegen braucht eine Zahlungsverbindung, und ScaleX hat noch keine. Bis dahin kann ich auf {screen} eine Zahlung vorbereiten, die Sie selbst bei Ihrer Bank ausführen.",
-        "supplier_order": "Eine an einen Lieferanten gesendete Bestellung zu ändern oder zu stornieren ist noch nicht gebaut, und sie zu bezahlen braucht eine Zahlungsverbindung, die ScaleX nicht hat. Vorerst bleibt das zwischen Ihnen und dem Lieferanten; auf {screen} kann ich eine neue Bestellung entwerfen."
+        "money": "Geld zu bewegen braucht eine Zahlungsverbindung, und ScaleX hat noch keine. Bis dahin kann ich auf {screen} eine Zahlung vorbereiten, die Sie selbst bei Ihrer Bank ausführen."
+      },
+      "do": {
+        "failed": "Das hat nicht geklappt: {why}",
+        "sent": "Gesendet.",
+        "held": "Es ist freigegeben und wartet: {why}",
+        "posted": "Auf Google veröffentlicht.",
+        "which": "Welche meinen Sie? {options}",
+        "reviewNone": "Ich finde keine Google-Bewertung, die noch auf eine Antwort wartet und zu Ihren Worten passt.",
+        "reviewOnScreen": "Das ist die Antwort, die ich veröffentlichen würde. Veröffentlichen Sie sie auf {screen}, oder schalten Sie „Lex handelt auf mein Wort“ ein und fragen Sie mich noch einmal.",
+        "postNone": "Ich finde keinen passenden Beitragsentwurf. Nennen Sie seinen Tag oder seinen Titel.",
+        "siteHow": "Setzen Sie die genauen Worte in Anführungszeichen, etwa: ändere „Täglich geöffnet“ in „Dienstag bis Sonntag geöffnet“.",
+        "siteNoUrl": "Ich kenne die Adresse Ihrer Website nicht. Nennen Sie sie im Satz, etwa: auf fernhill.example.",
+        "siteApplied": "Es ist auf der Seite geändert.",
+        "siteRolledBack": "Ich habe es geändert, aber die Seite hat die Prüfung danach nicht bestanden, also habe ich es zurückgesetzt.",
+        "poNone": "Bei keinem hinterlegten Lieferanten wird etwas knapp, also gibt es nichts zu bestellen.",
+        "poOpen": "Für {supplier} ist die Bestellung {number} schon offen; Bestellungen laufen eine nach der anderen.",
+        "poNoEmail": "Ich habe keine E-Mail-Adresse für {supplier}. Tragen Sie sie auf {screen} ein.",
+        "payNeeds": "Um sie vorzubereiten, brauche ich in einer Nachricht: an wen sie geht, die IBAN, den Betrag mit Währung und einen Verwendungszweck wie die Rechnungsnummer.",
+        "payBank": "Nach der Freigabe liegt die Bankdatei auf {screen}, damit Sie sie von Ihrer eigenen Bank aus senden.",
+        "ladderOnScreen": "Schalten Sie „Lex handelt auf mein Wort“ ein, oder ändern Sie es selbst auf {screen}.",
+        "ladderTop": "{capability} ist schon so weit oben wie möglich: Stufe {station}.",
+        "ladderNotYet": "{capability} kann noch nicht aufsteigen: {reasons}",
+        "ladderDone": "Erledigt: {capability} ist jetzt auf Stufe {station}.",
+        "cancelNone": "Es gibt keine an einen Lieferanten gesendete Bestellung, die ich stornieren könnte.",
+        "cancelThenOrder": "Die E-Mail sagt dem Lieferanten, dass eine neue Bestellung folgt. Sagen Sie Bescheid, dann sende ich die neue."
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "Bitte bestätigen Sie die Bestellung, den Preis und den Liefertermin per Antwort auf diese E-Mail.",
       "closing": "Vielen Dank\n{business}",
       "footer": "Diese Bestellung wurde mit ScaleX, einem KI-Assistenten, vorbereitet und vom Unternehmen vor dem Versand freigegeben. Antworten gehen direkt an das Unternehmen.",
+      "cancel": {
+        "subject": "Stornierung der Bestellung {number}",
+        "intro": "{business} bittet Sie, die Bestellung {number} vom {day} zu stornieren.",
+        "reasonHead": "Grund:",
+        "replacement": "Eine neue Bestellung, die sie ersetzt, folgt in einer separaten E-Mail.",
+        "confirm": "Bitte bestätigen Sie die Stornierung mit einer Antwort auf diese E-Mail und teilen Sie uns mit, ob davon bereits etwas versandt oder in Rechnung gestellt wurde.",
+        "footer": "Diese Stornierung wurde mit ScaleX, einem KI-Assistenten, vorbereitet und vom Unternehmen vor dem Versand freigegeben. Antworten gehen direkt an das Unternehmen."
+      },
       "doc": {
         "title": "Bestellung {number}",
         "prepared": "{business} · erstellt am {day}",
@@ -7747,7 +7779,7 @@
         "unit": "Stückpreis (voraussichtlich)",
         "lineTotal": "Positionssumme",
         "toConfirm": "wird bestätigt",
-        "foot": "Mit ScaleX erstellt. ScaleX ändert, storniert oder bezahlt nie eine Bestellung."
+        "foot": "Mit ScaleX erstellt. ScaleX storniert eine Bestellung nur mit Freigabe des Unternehmens und bezahlt nie eine."
       }
     }
   },

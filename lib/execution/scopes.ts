@@ -372,10 +372,18 @@ export const EXECUTION_SCOPE_REGISTRY = {
    * verified sending address under the business's name, with replies going
    * to the person who approved it. Like campaign email there is no owner
    * credential: each order carries its own approval of the exact supplier,
-   * address and lines. A sent email can't be recalled, so the one op is
-   * irreversible and labelled so before approval. SYB never edits, cancels
-   * or pays an order, and never signs in to a supplier's system: there is
-   * no op for any of it, and lib/purchasing/rule27.test.ts pins that.
+   * address and lines. A sent email can't be recalled, so the op is
+   * irreversible and labelled so before approval.
+   *
+   * LX-O3 (the owner's override of 2026-11-29, "no approve all of those Lex
+   * should be really powerful mate"; built on 2026-12-01, "make it do all
+   * those"): a second op, the cancellation of an order ScaleX already sent —
+   * its own proposal and its own recorded yes, emailed to the same supplier
+   * at the same address, irreversible like the order. A change is a
+   * cancellation and a new order. ScaleX still never edits an order in
+   * place, never pays one (money, LX-O2), and never signs in to a supplier's
+   * system: there is no op for any of it, and lib/purchasing/rule27.test.ts
+   * pins that.
    */
   purchase_order: {
     label: "Purchase order email",
@@ -388,6 +396,12 @@ export const EXECUTION_SCOPE_REGISTRY = {
           "Email one approved purchase order to the supplier's address on file, exactly as approved.",
         reversible: false,
       },
+      {
+        op: "send_purchase_order_cancellation",
+        description:
+          "Email the supplier an approved cancellation of an order ScaleX already sent them, at the address the order went to.",
+        reversible: false,
+      },
     ],
     consent: [
       {
@@ -398,7 +412,7 @@ export const EXECUTION_SCOPE_REGISTRY = {
       {
         scope: "email.send_purchase_order",
         grant: "your approval of each order (ScaleX's own email service)",
-        why: "ScaleX never edits, cancels or pays an order, and never signs in to a supplier's system.",
+        why: "ScaleX may email a supplier a cancellation of an order it sent them, only when you approve that cancellation. It never edits an order in place, never pays one, and never signs in to a supplier's system.",
       },
     ],
   },

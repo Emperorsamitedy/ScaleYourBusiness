@@ -32,8 +32,16 @@
 // (Before 2026-11-09 such a run went through a fake sender and was marked
 // executed with {sent: false}; those rows are still read, never written.)
 //
-// What SYB never does, and nothing here could: edit, cancel or pay an order,
-// or sign in to a supplier's system. The one network call is a POST to
+// A second op since LX-O3 (the owner's override of 2026-11-29, "no approve
+// all of those Lex should be really powerful mate"; built 2026-12-01, "make
+// it do all those"): send_purchase_order_cancellation, the email asking the
+// supplier to cancel an order ScaleX already sent them. Its own proposal
+// (lib/purchasing/cancel), its own recorded yes, the same guards and the
+// same held-while-sending-is-off rule; no attachment. A change to an order is
+// a cancellation and a new order.
+//
+// What SYB never does, and nothing here could: edit an order in place, pay
+// one, or sign in to a supplier's system. The one network call is a POST to
 // Resend's send endpoint, made from one place (sendPurchaseOrderEmail, called
 // once, inside execute, after the stop is checked) — pinned by
 // lib/purchasing/rule27.test.ts.
@@ -42,8 +50,14 @@
 // without one): the reads live behind PurchaseOrderBackend
 // (lib/purchasing/send.ts), loaded on first use.
 
-import type { NotSentReason, PoEmail, PurchaseOrder, SendingMode } from "../../purchasing/po";
-import { PO_OP, poFromHeader, sendingMode } from "../../purchasing/po";
+import type {
+  NotSentReason,
+  PoCancellation,
+  PoEmail,
+  PurchaseOrder,
+  SendingMode,
+} from "../../purchasing/po";
+import { PO_CANCEL_OP, PO_OP, poFromHeader, sendingMode } from "../../purchasing/po";
 import type { ExecutionContext, ExecutionProvider, PreflightRefusal } from "./fixture";
 
 const RESEND_SEND_URL = "https://api.resend.com/emails";
@@ -83,6 +97,15 @@ export function heldSentence(reasons: readonly NotSentReason[]): string {
   ].join(" ");
 }
 
+/** Pure: the owner's sentence for a cancellation held while sending is off. */
+export function cancelHeldSentence(reasons: readonly NotSentReason[]): string {
+  return [
+    PO_HELD,
+    ...reasons.map((r) => HELD_WHY[r]),
+    "Nothing was sent: the cancellation stays approved and goes out on the first run after sending is switched on. If it can't wait, tell the supplier yourself.",
+  ].join(" ");
+}
+
 /* ── what the backend answers ── */
 
 export interface PurchaseOrderPlan {
@@ -110,6 +133,29 @@ export interface PurchaseOrderBackend {
   readiness(proposalId: string, ctx: ExecutionContext): Promise<string | null>;
   /** The run's plan, or the readiness sentence again if something changed since. */
   plan(proposalId: string, ctx: ExecutionContext): Promise<PurchaseOrderPlan | { refused: string }>;
+}
+
+/** A sent order's cancellation, as the run will email it (LX-O3). */
+export interface PoCancellationPlan {
+  proposal_id: string;
+  cancellation: PoCancellation;
+  cancellation_sha256: string;
+  /** The supplier's address the order went to, exactly as approved. */
+  to: string;
+  /** The approver's own address, for the supplier's reply. Null = none on file. */
+  reply_to: string | null;
+  /** The email, in the business's language. */
+  email: PoEmail;
+}
+
+export interface PoCancellationBackend {
+  /** Guard 6b: null = ready; otherwise the owner's sentence. Reads only. */
+  readiness(proposalId: string, ctx: ExecutionContext): Promise<string | null>;
+  /** The run's plan, or the readiness sentence again if something changed since. */
+  plan(
+    proposalId: string,
+    ctx: ExecutionContext,
+  ): Promise<PoCancellationPlan | { refused: string }>;
 }
 
 /* ── the one way out ── */
@@ -218,6 +264,16 @@ export interface PoAttachmentRecord {
  */
 export type PurchaseOrderResult =
   | {
+      /** LX-O3: a cancellation of an order already sent. */
+      sent: true;
+      cancellation: true;
+      number: string;
+      po_proposal_id: string;
+      provider_id: string;
+      to_domain: string;
+      cancellation_sha256: string;
+    }
+  | {
       sent: true;
       number: string;
       provider_id: string;
@@ -239,6 +295,7 @@ export type PurchaseOrderResult =
 export interface PurchaseOrderOptions {
   fetch?: PoMailFetch;
   backend?: PurchaseOrderBackend;
+  cancelBackend?: PoCancellationBackend;
   /** Tests: the environment reading in place of process.env. */
   mode?: () => SendingMode;
 }
@@ -253,8 +310,15 @@ export function createPurchaseOrderExecutor(options: PurchaseOrderOptions = {}):
     const { dbPurchaseOrderBackend } = await import("../../purchasing/send");
     return dbPurchaseOrderBackend();
   };
+  const loadCancelBackend = async (): Promise<PoCancellationBackend> => {
+    if (options.cancelBackend) return options.cancelBackend;
+    const { dbPoCancellationBackend } = await import("../../purchasing/cancel");
+    return dbPoCancellationBackend();
+  };
   const proposalOf = (op: string, params: Record<string, unknown>): string => {
-    if (op !== PO_OP) throw new PurchaseOrderRefused(`a purchase order has no "${op}" operation`);
+    if (op !== PO_OP && op !== PO_CANCEL_OP) {
+      throw new PurchaseOrderRefused(`a purchase order has no "${op}" operation`);
+    }
     const id = params.proposal_id;
     if (typeof id !== "string" || id === "") {
       throw new PurchaseOrderRefused("the send names no purchase order");
@@ -275,8 +339,16 @@ export function createPurchaseOrderExecutor(options: PurchaseOrderOptions = {}):
       // Held, not run (2026-11-09): while sending is off nothing is claimed or
       // marked done; the proposal stays approved for the first run after.
       const now = mode();
-      if (now.mode === "fake") return { code: "deferred", message: heldSentence(now.reasons) };
-      const refusal = await (await loadBackend()).readiness(proposalId, ctx);
+      const cancel = op === PO_CANCEL_OP;
+      if (now.mode === "fake") {
+        return {
+          code: "deferred",
+          message: cancel ? cancelHeldSentence(now.reasons) : heldSentence(now.reasons),
+        };
+      }
+      const refusal = cancel
+        ? await (await loadCancelBackend()).readiness(proposalId, ctx)
+        : await (await loadBackend()).readiness(proposalId, ctx);
       return refusal === null ? null : { code: "refused", message: refusal };
     },
 
@@ -290,77 +362,129 @@ export function createPurchaseOrderExecutor(options: PurchaseOrderOptions = {}):
       if (!ctx.execution_id) {
         throw new PurchaseOrderRefused("a purchase order goes out only inside an engine run");
       }
-      const plan = await (await loadBackend()).plan(proposalId, ctx);
-      if ("refused" in plan) throw new PurchaseOrderRefused(plan.refused);
+      const cancel = op === PO_CANCEL_OP;
+      const what = cancel ? "cancellation" : "order";
+      // The email this op sends, built from the approved row (never from params).
+      const out = cancel
+        ? await cancellationMail(await (await loadCancelBackend()).plan(proposalId, ctx))
+        : await orderMail(await (await loadBackend()).plan(proposalId, ctx));
       // The stop, right before the one send (rule 15).
       if (ctx.halted && (await ctx.halted())) {
         throw new PurchaseOrderHold(
-          "The emergency stop came on before the order went out. Nothing was sent; it goes out after you resume.",
+          `The emergency stop came on before the ${what} went out. Nothing was sent; it goes out after you resume.`,
         );
       }
-      const base = {
-        number: plan.po.number,
-        to_domain: domainOf(plan.to),
-        po_sha256: plan.po_sha256,
-        // P6-09: the PDF, by name and size — journaled, never its bytes.
-        attachments: [
-          { filename: plan.attachment.filename, bytes: plan.attachment.content.byteLength },
-        ],
-      };
       const now = mode();
       if (now.mode === "fake") {
         // Sending went off between the pre-flight and here: nothing leaves SYB
         // and nothing is marked done. The run ends (never retried in-run); the
         // owner's Send now runs it again once sending is on.
-        logSend(ctx, plan.proposal_id, "held", { reasons: now.reasons });
+        logSend(ctx, out.proposal_id, "held", { op, reasons: now.reasons });
         throw new PurchaseOrderRefused(
-          "Sending was switched off just as this order was about to go. Nothing was sent; press Send now once sending is on again.",
+          `Sending was switched off just as this ${what} was about to go. Nothing was sent; press Send now once sending is on again.`,
         );
       }
       const outcome = await sendPurchaseOrderEmail(
-        {
-          from: poFromHeader(plan.po.business, now.from_address),
-          to: plan.to,
-          reply_to: plan.reply_to,
-          subject: plan.email.subject,
-          text: plan.email.text,
-          html: plan.email.html,
-          attachments: [
-            {
-              filename: plan.attachment.filename,
-              content: Buffer.from(plan.attachment.content).toString("base64"),
-            },
-          ],
-          idempotency_key: `syb-po-${plan.proposal_id}`,
-        },
+        { ...out.mail, from: poFromHeader(out.business, now.from_address) },
         now.api_key,
         fetchImpl,
       );
-      logSend(ctx, plan.proposal_id, outcome.kind, {
+      logSend(ctx, out.proposal_id, outcome.kind, {
+        op,
         ...(outcome.kind === "refused" ? { status: outcome.status } : {}),
         // Rule 34: the email out as a cost line, tagged by workload.
         ...(outcome.kind === "refused"
           ? {}
           : { workload: PO_EMAIL_WORKLOAD, cost_eur: PO_EMAIL_COST_EUR }),
       });
-      if (outcome.kind === "sent") {
-        return { sent: true, provider_id: outcome.provider_id, ...base };
-      }
+      if (outcome.kind === "sent") return out.result(outcome.provider_id);
       if (outcome.kind === "refused") {
         throw new PurchaseOrderRefused(
-          `The email service refused the order (it answered ${outcome.status}). Nothing went out; you can send it again once that is fixed.`,
+          `The email service refused the ${what} (it answered ${outcome.status}). Nothing went out; you can send it again once that is fixed.`,
         );
       }
       throw new PurchaseOrderRefused(
-        `${PO_UNCONFIRMED} It may have reached ${plan.po.supplier.name}, so ScaleX won't send it again: download it and check with them.`,
+        `${PO_UNCONFIRMED} It may have reached ${out.supplier}, so ScaleX won't send it again: ${cancel ? "check with them" : "download it and check with them"}.`,
       );
     },
 
     async undo() {
       throw new PurchaseOrderRefused(
-        "A sent order can't be recalled, and ScaleX never changes or cancels an order. Tell the supplier yourself.",
+        "A sent email can't be recalled. To call off an order ScaleX sent, approve a cancellation of it; ScaleX never edits an order in place or pays one.",
       );
     },
+  };
+}
+
+/** What execute sends and records, whichever op it is. */
+interface OutgoingMail {
+  proposal_id: string;
+  business: string;
+  supplier: string;
+  mail: Omit<PurchaseOrderMail, "from">;
+  result: (providerId: string) => PurchaseOrderResult;
+}
+
+async function orderMail(plan: PurchaseOrderPlan | { refused: string }): Promise<OutgoingMail> {
+  if ("refused" in plan) throw new PurchaseOrderRefused(plan.refused);
+  const base = {
+    number: plan.po.number,
+    to_domain: domainOf(plan.to),
+    po_sha256: plan.po_sha256,
+    // P6-09: the PDF, by name and size — journaled, never its bytes.
+    attachments: [
+      { filename: plan.attachment.filename, bytes: plan.attachment.content.byteLength },
+    ],
+  };
+  return {
+    proposal_id: plan.proposal_id,
+    business: plan.po.business,
+    supplier: plan.po.supplier.name,
+    mail: {
+      to: plan.to,
+      reply_to: plan.reply_to,
+      subject: plan.email.subject,
+      text: plan.email.text,
+      html: plan.email.html,
+      attachments: [
+        {
+          filename: plan.attachment.filename,
+          content: Buffer.from(plan.attachment.content).toString("base64"),
+        },
+      ],
+      idempotency_key: `syb-po-${plan.proposal_id}`,
+    },
+    result: (provider_id) => ({ sent: true, provider_id, ...base }),
+  };
+}
+
+async function cancellationMail(
+  plan: PoCancellationPlan | { refused: string },
+): Promise<OutgoingMail> {
+  if ("refused" in plan) throw new PurchaseOrderRefused(plan.refused);
+  const c = plan.cancellation;
+  return {
+    proposal_id: plan.proposal_id,
+    business: c.business,
+    supplier: c.supplier.name,
+    mail: {
+      to: plan.to,
+      reply_to: plan.reply_to,
+      subject: plan.email.subject,
+      text: plan.email.text,
+      html: plan.email.html,
+      attachments: [],
+      idempotency_key: `syb-po-cancel-${plan.proposal_id}`,
+    },
+    result: (provider_id) => ({
+      sent: true,
+      cancellation: true,
+      number: c.number,
+      po_proposal_id: c.po_proposal_id,
+      provider_id,
+      to_domain: domainOf(plan.to),
+      cancellation_sha256: plan.cancellation_sha256,
+    }),
   };
 }
 

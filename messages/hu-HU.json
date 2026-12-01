@@ -5357,8 +5357,32 @@
       "queuedOnly": "Megírtam, és a sorában vár: puszta megfogalmazásra semmi nem fut le, így a jóváhagyás megmarad. A jóváhagyás rögzíti a döntését, de a ScaleX-ben még semmi nem hajtja végre magától, így a megvalósítás Önnél marad.",
       "recordedOnWord": "Az Ön szavára jóváhagyva. A ScaleX-ben még semmi nem hajtja végre magától, így a jóváhagyás rögzíti a döntését, a megvalósítás pedig Önnél marad:",
       "never": {
-        "money": "A pénzmozgatáshoz fizetési kapcsolat kell, és a ScaleX-nek még nincs ilyen. Addig a(z) {screen} oldalon előkészíthetek egy fizetést, amelyet Ön indít el a saját bankjában.",
-        "supplier_order": "Egy beszállítónak elküldött rendelés módosítása vagy lemondása még nincs megépítve, a kifizetéséhez pedig fizetési kapcsolat kell, ami a ScaleX-nek nincs. Egyelőre ez Önök között marad a beszállítóval; a(z) {screen} oldalon új rendelést tudok megfogalmazni."
+        "money": "A pénzmozgatáshoz fizetési kapcsolat kell, és a ScaleX-nek még nincs ilyen. Addig a(z) {screen} oldalon előkészíthetek egy fizetést, amelyet Ön indít el a saját bankjában."
+      },
+      "do": {
+        "failed": "Ez nem sikerült: {why}",
+        "sent": "Elküldve.",
+        "held": "Jóváhagyva, és vár: {why}",
+        "posted": "Közzétéve a Google-on.",
+        "which": "Melyikre gondol? {options}",
+        "reviewNone": "Nem találok olyan, válaszra váró Google-értékelést, amely illik ahhoz, amit mondott.",
+        "reviewOnScreen": "Ezt a választ tenném közzé. Tegye közzé a(z) {screen} oldalon, vagy kapcsolja be a „Lex a szavamra cselekszik” beállítást, és kérje újra.",
+        "postNone": "Nem találok illeszkedő bejegyzésvázlatot. Mondja meg a napját vagy a címét.",
+        "siteHow": "Tegye idézőjelbe a pontos szavakat, például: cseréld a „Minden nap nyitva” szöveget erre: „Keddtől vasárnapig nyitva”.",
+        "siteNoUrl": "Nem ismerem a weboldala címét. Írja bele a mondatba, például: a fernhill.example oldalon.",
+        "siteApplied": "Az oldalon megváltozott.",
+        "siteRolledBack": "Megváltoztattam, de az oldal utána nem ment át az ellenőrzésen, ezért visszaállítottam.",
+        "poNone": "Egyik nyilvántartott beszállítótól származó termék sem fogy ki, így nincs mit rendelni.",
+        "poOpen": "{supplier} beszállítónál már nyitva van a(z) {number} rendelés; a rendelések egyenként mennek.",
+        "poNoEmail": "Nincs e-mail-címem ehhez: {supplier}. Adja meg a(z) {screen} oldalon.",
+        "payNeeds": "Az előkészítéshez egy üzenetben kell: a kedvezményezett, az IBAN-ja, az összeg a pénznemével, és egy közlemény, például a számla száma.",
+        "payBank": "Jóváhagyás után a banki fájl a(z) {screen} oldalon van, hogy a saját bankjából küldje el.",
+        "ladderOnScreen": "Kapcsolja be a „Lex a szavamra cselekszik” beállítást, vagy módosítsa maga a(z) {screen} oldalon.",
+        "ladderTop": "{capability} már a lehető legmagasabb szinten van: {station}. szint.",
+        "ladderNotYet": "{capability} még nem léphet feljebb: {reasons}",
+        "ladderDone": "Kész: {capability} most a(z) {station}. szinten van.",
+        "cancelNone": "Nincs olyan beszállítónak elküldött rendelés, amelyet lemondhatnék.",
+        "cancelThenOrder": "Az e-mail jelzi a beszállítónak, hogy új rendelés következik. Kérje, és elküldöm az újat."
       }
     }
   },
@@ -7730,6 +7754,14 @@
       "confirm": "Kérjük, erre az e-mailre válaszolva erősítse meg a rendelést, az árat és a szállítás napját.",
       "closing": "Köszönettel:\n{business}",
       "footer": "Ezt a megrendelést a ScaleX, egy MI-asszisztens készítette elő, és a vállalkozás küldés előtt jóváhagyta. A válaszok közvetlenül a vállalkozáshoz mennek.",
+      "cancel": {
+        "subject": "Megrendelés lemondása: {number}",
+        "intro": "{business} kéri a(z) {number} számú megrendelés lemondását, amelyet {day} napján küldtünk el Önöknek.",
+        "reasonHead": "Indok:",
+        "replacement": "A helyette küldött új megrendelés külön e-mailben érkezik.",
+        "confirm": "Kérjük, válaszában erősítse meg, hogy a megrendelést törölték, és jelezze, ha belőle már valamit kiszállítottak vagy kiszámláztak.",
+        "footer": "Ezt a lemondást a ScaleX, egy MI-asszisztens készítette elő, és a vállalkozás küldés előtt jóváhagyta. A válaszok közvetlenül a vállalkozáshoz mennek."
+      },
       "doc": {
         "title": "{number} számú megrendelés",
         "prepared": "{business} · készült: {day}",
@@ -7747,7 +7779,7 @@
         "unit": "Egységár (várható)",
         "lineTotal": "Tétel összesen",
         "toConfirm": "megerősítésre vár",
-        "foot": "A ScaleX-szel készült. A ScaleX soha nem módosít, nem mond le és nem fizet ki megrendelést."
+        "foot": "A ScaleX-szel készült. A ScaleX csak a vállalkozás jóváhagyásával mond le megrendelést, és soha nem fizet ki megrendelést."
       }
     }
   },

@@ -1,10 +1,12 @@
 // Rule 27 — stock suggestions stop at the owner. A build-failing test:
 //   · the reorder note's kind is a NOTE kind, never one the diagnosis
 //     classifier or the alert review can emit, and no executor knows it;
-//   · amended 2026-11-08 (P6-04, TASKS-PHASE6.md): the ONE supplier operation
-//     any provider declares is purchase_order's send_purchase_order — an
+//   · amended 2026-11-08 (P6-04, TASKS-PHASE6.md): the supplier operations
+//     any provider declares are purchase_order's send_purchase_order — an
 //     approved order emailed through the engine, from lib/purchasing, never
-//     from here. lib/purchasing/rule27.test.ts holds its own fence;
+//     from here — and, since LX-O3 (the owner, 2026-11-29), its
+//     send_purchase_order_cancellation for an order already sent.
+//     lib/purchasing/rule27.test.ts holds its own fence;
 //   · nothing in lib/stock can reach a network, an executor or a supplier:
 //     no fetch, no execution import, no write scope, no order operation;
 //   · a stock proposal that carries an execution plan in its detail is not
@@ -80,8 +82,10 @@ describe("rule 27 — a reorder note records intent only", () => {
       p.operations.map((o) => ({ provider, op: o.op as string, reversible: o.reversible })),
     );
     expect(ops.length).toBeGreaterThan(0);
+    // LX-O3 (the owner, 2026-11-29): a sent order's cancellation email, beside the order.
     expect(ops.filter((o) => /order|supplier|purchase|stock|inventory/i.test(o.op))).toEqual([
       { provider: "purchase_order", op: "send_purchase_order", reversible: false },
+      { provider: "purchase_order", op: "send_purchase_order_cancellation", reversible: false },
     ]);
   });
 

@@ -32,6 +32,13 @@ export type ActionMode = "module" | "screen" | "never";
 
 /** Which proposer a "module" row calls (lib/assistant/run-action.ts). */
 export const ACTION_RUNNERS = [
+  "review_reply",
+  "publish_post",
+  "site_change",
+  "purchase_order",
+  "prepared_payment",
+  "promote_station",
+  "cancel_order",
   "ad_changes",
   "deal_followups",
   "reorders",
@@ -44,7 +51,7 @@ export const ACTION_RUNNERS = [
 export type ActionRunner = (typeof ACTION_RUNNERS)[number];
 
 /** Which rule a "never" row answers with (messages: chat.lex.never.<rule>). */
-export const NEVER_RULES = ["money", "supplier_order"] as const;
+export const NEVER_RULES = ["money"] as const;
 export type NeverRule = (typeof NEVER_RULES)[number];
 
 export interface ActionEntry {
@@ -74,16 +81,18 @@ export interface ActionEntry {
 /** Map order is recognition priority: the first entry whose cue matches wins. */
 export const ACTION_MAP: readonly ActionEntry[] = [
   // ── never (rules 18/26, 27, 28) ──
+  // Preparing a payment is the owner's own bank file (rule 26 amended), read
+  // before the money rows so "prepare a bank transfer" isn't refused.
   {
-    id: "supplier_order_change",
-    mode: "never",
-    route: "/stock",
-    nav: "stock",
-    role_action: null,
-    rule: "supplier_order",
+    id: "prepared_payment",
+    mode: "module",
+    runner: "prepared_payment",
+    carried_by: "owner",
+    route: "/payments",
+    nav: "payments",
+    role_action: "payments.prepare",
     cues: [
-      /\b(cancel|edit|change|amend|modify|pay|pay for|settle)\b[^.?!]{0,30}\b(purchase orders?|supplier orders?|orders? (to|with|from) (the |my |our )?suppliers?|POs?)\b/i,
-      /\bpay\b[^.?!]{0,20}\b(the |my |our )?suppliers?\b/i,
+      /\b(prepare|draft|set up|get ready)\b[^.?!]{0,20}\b(a |the )?(payment|bank transfer)s?\b/i,
     ],
   },
   {
@@ -94,26 +103,35 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     role_action: null,
     rule: "money",
     cues: [
+      // Paying a supplier or an order is money (LX-O2), not a change to the order.
+      /\b(pay|pay for|settle)\b[^.?!]{0,30}\b(purchase orders?|supplier orders?|POs?|(the |my |our )?suppliers?)\b/i,
       /\b(transfer|wire|send|move|pay out|withdraw)\b[^.?!]{0,30}\b(money|funds|cash|payments?|€|\$|£|euros?|dollars?|pounds?|forints?|huf|eur|usd)\b/i,
       /\b(pay|settle)\b[^.?!]{0,20}\b(the |my |our |this |that )?(invoices?|bills?|rent|salar(y|ies)|wages|tax(es)?|vat)\b/i,
       /\b(refund|reimburse)\b/i,
       /\bmake (a |the )?payments?\b/i,
     ],
   },
-  // ── screen: a choice only the screen offers ──
+  // LX-O3 (the owner, 2026-11-29; built 2026-12-01): a SENT order is
+  // cancelled by email to the supplier, through the engine like the order.
+  // "Change" is cancel-and-reorder: the email says a new order follows.
   {
-    id: "prepared_payment",
-    mode: "screen",
-    route: "/payments",
-    nav: "payments",
-    role_action: "payments.prepare",
+    id: "supplier_order_change",
+    mode: "module",
+    runner: "cancel_order",
+    carried_by: "engine",
+    route: "/stock",
+    nav: "stock",
+    role_action: "proposals.generate",
     cues: [
-      /\b(prepare|draft|set up|get ready)\b[^.?!]{0,20}\b(a |the )?(payment|bank transfer)s?\b/i,
+      /\b(cancel|edit|change|amend|modify|withdraw|call off)\b[^.?!]{0,30}\b(purchase orders?|supplier orders?|orders? (to|with|from) (the |my |our )?suppliers?|POs?)\b/i,
     ],
   },
+  // ── screen: a choice only the screen offers ──
   {
     id: "purchase_order",
-    mode: "screen",
+    mode: "module",
+    runner: "purchase_order",
+    carried_by: "engine",
     route: "/stock",
     nav: "stock",
     role_action: "proposals.generate",
@@ -124,7 +142,9 @@ export const ACTION_MAP: readonly ActionEntry[] = [
   },
   {
     id: "review_reply",
-    mode: "screen",
+    mode: "module",
+    runner: "review_reply",
+    carried_by: "engine",
     route: "/reviews",
     nav: "reviews",
     role_action: "reviews.answer",
@@ -134,23 +154,35 @@ export const ACTION_MAP: readonly ActionEntry[] = [
   },
   {
     id: "publish_post",
-    mode: "screen",
+    mode: "module",
+    runner: "publish_post",
+    carried_by: "engine",
     route: "/content",
     nav: "content",
     role_action: "proposals.generate",
     cues: [
       /\b(publish|post|put up|share)\b[^.?!]{0,30}\b(posts?|reels?|videos?|drafts?|photos?)\b/i,
-      /\b(plan|make|write|draft|create)\b[^.?!]{0,20}\b(posts?|content|reels?|captions?)\b/i,
     ],
   },
   {
-    id: "site_change",
+    id: "content_plan",
     mode: "screen",
+    route: "/content",
+    nav: "content",
+    role_action: "proposals.generate",
+    cues: [/\b(plan|make|write|draft|create)\b[^.?!]{0,20}\b(posts?|content|reels?|captions?)\b/i],
+  },
+  {
+    id: "site_change",
+    mode: "module",
+    runner: "site_change",
+    carried_by: "engine",
     route: "/site",
     nav: "site",
     role_action: "proposals.generate",
     cues: [
-      /\b(change|edit|update|fix|rewrite|correct)\b[^.?!]{0,30}\b(on|in) (my |our |the )?(website|site|web page|home ?page)\b/i,
+      // Room for two quoted phrases: change "Open daily" to "Open Tue–Sun" on my website.
+      /\b(change|edit|update|fix|rewrite|correct|replace)\b[^?!]{0,160}\b(on|in) (my |our |the )?(website|site|web page|home ?page)\b/i,
       /\b(my |our |the )(website|site)('s)? (text|wording|copy|page)\b/i,
     ],
   },
@@ -257,7 +289,9 @@ export const ACTION_MAP: readonly ActionEntry[] = [
   // ── last: a wish for Lex to act alone is the ladder's (D21) ──
   {
     id: "promote_station",
-    mode: "screen",
+    mode: "module",
+    runner: "promote_station",
+    carried_by: "owner",
     route: "/ladder",
     nav: "ladder",
     role_action: "ladder.manage",
