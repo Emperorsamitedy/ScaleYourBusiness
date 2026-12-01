@@ -5754,6 +5754,25 @@
         "ads": "Bibliothèque publicitaire de Meta, lue le {day} · Publicités et vidéos",
         "adsUndated": "Bibliothèque publicitaire de Meta · Publicités et vidéos"
       }
+    },
+    "call": {
+      "label": "Par rapport à vos vidéos précédentes, jour {day} :",
+      "word": {
+        "winner": "GAGNANTE",
+        "rework_body": "À RETRAVAILLER",
+        "rework_hook": "À RETRAVAILLER",
+        "drop": "À ABANDONNER",
+        "ordinary": "HABITUEL",
+        "too_early": "TROP TÔT"
+      },
+      "means": {
+        "winner": "Faites-en deux ou trois variantes.",
+        "rework_body": "Elle a circulé, mais les gens n’ont pas réagi : gardez l’ouverture, changez la suite.",
+        "rework_hook": "Ceux qui l’ont vue ont réagi, mais elle n’a pas circulé : gardez la suite, changez l’ouverture.",
+        "drop": "Sous votre habitude sur les deux points après une semaine : abandonnez cet angle.",
+        "ordinary": "À peu près comme d’habitude.",
+        "too_early": "Je tranche dès que {count} vidéos précédentes sont mesurées au même âge."
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "Changement sur le temps fort",
         "throw_catch": "Lancer et rattraper",
         "freeze_fakeout": "Tournant sur arrêt sur image"
+      },
+      "audio": {
+        "show": "Voir ce qui est tendance sur Instagram",
+        "loading": "Lecture…",
+        "lede": "La musique tendance sur Instagram en ce moment, les morceaux autorisés pour la publicité d’abord. Seuls ceux-là peuvent rester dans une vidéo que vous sponsorisez.",
+        "cleared": "Autorisé pour la publicité",
+        "notCleared": "Non autorisé pour la publicité",
+        "unknown": "Publicité : inconnu",
+        "use": "Utiliser",
+        "listen": "Écouter",
+        "none": "Instagram n’a listé aucune musique tendance pour l’instant.",
+        "notConnected": "Connectez d’abord Instagram pour la publication : la liste est lue par ce biais.",
+        "refused": "Instagram n’a pas répondu : {why}"
       }
     },
     "patterns": {

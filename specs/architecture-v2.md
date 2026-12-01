@@ -758,3 +758,13 @@ the defaults to its five open questions; the defaults are taken as D91.
   days. AI never shows the product doing its job. The research found no
   independent evidence that trend videos sell better than a straight demo, so
   the calendar alternates the two and the winner rule compares them.
+
+- **D103. Shares and trending audio are read, never acted on.** The owner said
+  on 2026-12-01 "build that too and ship all these". Instagram's `shares` joins the
+  per-post read (a refused call retries once without it), and the winner rule
+  prefers shares per person reached, the strongest signal the research found.
+  Meta's Audio API is read only when the team asks, on /studio, through the
+  Instagram publishing connection, since Meta names `instagram_content_publish`
+  for it; it is a GET that lists tracks, kept apart from META_READBACK_REQUESTS
+  because that list holds no publish permission. The tracks are never stored,
+  and none is attached to a post by ScaleX.

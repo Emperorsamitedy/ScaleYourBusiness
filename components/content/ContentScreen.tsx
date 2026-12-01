@@ -71,6 +71,8 @@ import {
   shortId,
   stateWord,
   tileMedia,
+  CALL_TONE,
+  WINNER_MIN_BASELINE,
 } from "./content-view";
 import { Logo } from "../brand/Mark";
 
@@ -115,6 +117,13 @@ interface ContentItem {
   paused_connection_id?: string | null;
 }
 
+/** HW-5: the winner rule's call on one published video (lib/content/winners). */
+interface VideoCallLike {
+  call: string;
+  age_days: number | null;
+  arithmetic: string;
+}
+
 interface Producible {
   id: string;
   summary: string;
@@ -139,6 +148,8 @@ type State =
       watchingUntil: string | null;
       /** P3-23b: item id → its measured figures and verdict, published items only. */
       performance: Record<string, PerformanceLike>;
+      /** HW-5 (D101): video item id → its call under the winner rule. */
+      videoCalls: Record<string, VideoCallLike>;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
       ads: Record<string, AdStateLike>;
       /** 2026-11-08: item id → its TikTok post settings and whether they may still change. */
@@ -331,6 +342,7 @@ export function ContentScreen() {
       real_writes?: boolean;
       watching_until?: string | null;
       performance?: Record<string, PerformanceLike>;
+      video_calls?: Record<string, VideoCallLike>;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -348,6 +360,7 @@ export function ContentScreen() {
       realWrites: content.real_writes === true,
       watchingUntil: content.watching_until ?? null,
       performance: content.performance ?? {},
+      videoCalls: content.video_calls ?? {},
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
       media: content.media ?? null,
@@ -875,6 +888,21 @@ export function ContentScreen() {
                       <span className="src ct-sub">{perf.arithmetic}</span>
                     </p>
                   </>
+                );
+              })()}
+              {(() => {
+                // HW-5 (D101): the winner rule's call, against this business's own earlier videos.
+                const vc = s.videoCalls[open.id];
+                if (!vc || vc.age_days === null) return null;
+                return (
+                  <p className="ct-why">
+                    {tr("call.label", { day: vc.age_days })}{" "}
+                    <span className={`word boxed ${CALL_TONE[vc.call] ?? "low"}`}>
+                      {tr(`call.word.${vc.call}`)}
+                    </span>{" "}
+                    {tr(`call.means.${vc.call}`, { count: WINNER_MIN_BASELINE })}
+                    <span className="src ct-sub">{vc.arithmetic}</span>
+                  </p>
                 );
               })()}
               {(() => {

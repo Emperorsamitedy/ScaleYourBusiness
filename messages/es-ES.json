@@ -5754,6 +5754,25 @@
         "ads": "De la Biblioteca de anuncios de Meta, leída el {day} · Anuncios y vídeos",
         "adsUndated": "De la Biblioteca de anuncios de Meta · Anuncios y vídeos"
       }
+    },
+    "call": {
+      "label": "Frente a sus vídeos anteriores, día {day}:",
+      "word": {
+        "winner": "GANADOR",
+        "rework_body": "REHACER",
+        "rework_hook": "REHACER",
+        "drop": "DESCARTAR",
+        "ordinary": "LO HABITUAL",
+        "too_early": "DEMASIADO PRONTO"
+      },
+      "means": {
+        "winner": "Haga dos o tres variantes.",
+        "rework_body": "Llegó lejos, pero la gente no reaccionó: mantenga el inicio y cambie lo que sigue.",
+        "rework_hook": "Quien lo vio reaccionó, pero no llegó lejos: mantenga el resto y cambie el inicio.",
+        "drop": "Por debajo de lo habitual en ambas cosas tras una semana: descarte este enfoque.",
+        "ordinary": "Más o menos lo habitual.",
+        "too_early": "Lo valoro cuando haya {count} vídeos anteriores medidos a la misma edad."
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "Cambio con el ritmo",
         "throw_catch": "Lanzar y atrapar",
         "freeze_fakeout": "Giro con imagen congelada"
+      },
+      "audio": {
+        "show": "Ver qué es tendencia en Instagram",
+        "loading": "Leyendo…",
+        "lede": "La música que es tendencia ahora en Instagram, primero las pistas autorizadas para anuncios. Solo esas pueden quedarse en un vídeo que promocione.",
+        "cleared": "Autorizada para anuncios",
+        "notCleared": "No autorizada para anuncios",
+        "unknown": "Anuncios: no se sabe",
+        "use": "Usar",
+        "listen": "Escuchar",
+        "none": "Instagram no ha mostrado música de tendencia ahora mismo.",
+        "notConnected": "Primero conecte Instagram para publicar: la lista se lee a través de él.",
+        "refused": "Instagram no respondió: {why}"
       }
     },
     "patterns": {

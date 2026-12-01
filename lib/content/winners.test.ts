@@ -165,6 +165,30 @@ describe("D101 — the winner rule, against the business's own earlier videos", 
     );
   });
 
+  it("HW-4: ranks on shares per person reached once enough videos have them", () => {
+    // Six earlier videos with 1 share per 100 reached; this one 5 per 100 but few interactions.
+    const withShares = SIX.map((b) => ({ ...b, shares: (b.audience ?? 0) / 100 }));
+    const out = judgeVideo({
+      figures: { audience: 500, interactions: 5, shares: 25 },
+      baseline: withShares,
+      age_days: 2,
+      final: false,
+      audience_word: "reach",
+    });
+    expect(out.call).toBe("winner");
+    expect(out.arithmetic).toContain("shares per person reached 5.0%");
+    // Without shares on enough earlier videos, interactions decide, and say so.
+    const fallback = judgeVideo({
+      figures: { audience: 500, interactions: 5, shares: 25 },
+      baseline: SIX,
+      age_days: 2,
+      final: false,
+      audience_word: "reach",
+    });
+    expect(fallback.call).toBe("rework_body");
+    expect(fallback.arithmetic).toContain("interactions per person reached 1.0%");
+  });
+
   it("turns calls into lessons per pattern: a winner to build on, a pattern dropped twice to leave out", () => {
     const v = (pattern: VideoVerdict["pattern"], call: VideoVerdict["call"]): VideoVerdict => ({
       item_id: crypto.randomUUID(),

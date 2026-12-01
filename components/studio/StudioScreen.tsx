@@ -50,6 +50,19 @@ import {
   setProgress,
 } from "./studio-view";
 
+/** TB-4: the studio's view of Instagram's trending music (lib/content/trending-audio). */
+interface TrendingSoundView {
+  audio_id: string;
+  title: string;
+  artist: string | null;
+  ads_eligible: boolean | null;
+  preview_url: string | null;
+}
+type TrendingAudioView =
+  | { status: "read"; sounds: TrendingSoundView[] }
+  | { status: "not_connected" }
+  | { status: "refused"; why: string };
+
 type Brief = BriefRead & { sources: BriefSource[]; attempts: number; cost_eur: number };
 
 interface StudioData {
@@ -471,6 +484,32 @@ function TrendForm({
   const [format, setFormat] = useState("");
   const [firstSeen, setFirstSeen] = useState(() => new Date().toISOString().slice(0, 10));
   const [sound, setSound] = useState<string>(TREND_SOUNDS[0]);
+  // TB-4: Instagram's trending music, read only when asked, never stored.
+  const [audio, setAudio] = useState<TrendingAudioView | "loading" | null>(null);
+  const readAudio = async () => {
+    setAudio("loading");
+    try {
+      const res = await fetch("/api/studio", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "trending_audio" }),
+      });
+      setAudio(
+        res.ok
+          ? ((await res.json()) as TrendingAudioView)
+          : { status: "refused", why: res.statusText },
+      );
+    } catch {
+      setAudio({ status: "refused", why: "" });
+    }
+  };
+  const pickSound = (t: TrendingSoundView) => {
+    setSound("business_library");
+    const line = ` ${t.title}${t.artist ? `, ${t.artist}` : ""}.`;
+    setFormat((f) =>
+      f.includes(t.title) ? f : `${f.trim()}${line}`.slice(0, TREND_RULES.max_format_chars),
+    );
+  };
   return (
     <form
       className="st-brief-form"
@@ -533,6 +572,55 @@ function TrendForm({
       <p className="st-note st-wide">
         {tr("trend.firstSeenNote", { days: TREND_RULES.max_age_days })} {tr("trend.soundNote")}
       </p>
+      <div className="st-wide">
+        <button
+          type="button"
+          className="act"
+          disabled={audio === "loading"}
+          onClick={() => void readAudio()}
+        >
+          {audio === "loading" ? tr("trend.audio.loading") : tr("trend.audio.show")}
+        </button>
+        {audio !== null && audio !== "loading" && (
+          <div className="st-note">
+            {audio.status === "not_connected" && <p>{tr("trend.audio.notConnected")}</p>}
+            {audio.status === "refused" && <p>{tr("trend.audio.refused", { why: audio.why })}</p>}
+            {audio.status === "read" && audio.sounds.length === 0 && (
+              <p>{tr("trend.audio.none")}</p>
+            )}
+            {audio.status === "read" && audio.sounds.length > 0 && (
+              <>
+                <p>{tr("trend.audio.lede")}</p>
+                <ol className="st-shots">
+                  {audio.sounds.map((t) => (
+                    <li key={t.audio_id}>
+                      {t.title}
+                      {t.artist && ` · ${t.artist}`}{" "}
+                      <span className="st-src">
+                        {t.ads_eligible === true
+                          ? tr("trend.audio.cleared")
+                          : t.ads_eligible === false
+                            ? tr("trend.audio.notCleared")
+                            : tr("trend.audio.unknown")}
+                      </span>{" "}
+                      {t.preview_url && (
+                        <a href={t.preview_url} target="_blank" rel="noopener noreferrer">
+                          {tr("trend.audio.listen")}
+                        </a>
+                      )}{" "}
+                      {t.ads_eligible === true && (
+                        <button type="button" className="st-link" onClick={() => pickSound(t)}>
+                          {tr("trend.audio.use")}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </form>
   );
 }

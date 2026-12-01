@@ -146,6 +146,9 @@ export const META_EXEC_REQUESTS = {
   // P3-23a, added deliberately: the per-post readback. GET only, under readback scopes only.
   page_post_insights: { method: "GET", path: "/{post_id}/insights" },
   ig_media_insights: { method: "GET", path: "/{ig_media_id}/insights" },
+  // TB-4 (D102), added deliberately: Instagram's trending audio, a GET that lists
+  // tracks and changes nothing (META_AUDIO_REQUEST says what it relies on).
+  ig_audio: { method: "GET", path: "/ig_audio" },
   // P3-54, added deliberately: ad creation. Every create is on the ad account's
   // own edges and is sent PAUSED; an ad video is uploaded by its public URL.
   advideo_upload: { method: "POST", path: "/act_{ad_account_id}/advideos" },
@@ -810,6 +813,8 @@ export interface MetaExecution {
   ads: ExecutionProvider;
   /** P3-23a: per-post insights, GET only, under the readback scopes only. */
   readback: MetaReadback;
+  /** TB-4: Instagram trending audio, a GET that lists tracks (META_AUDIO_REQUEST). */
+  audio: MetaAudio;
   // No standalone Instagram publisher (review 2026-10-23, Session D #6): it
   // published past approval, the real-write gate, idempotency and the
   // journal. Every post goes out through `publish`, under executeProposal.
@@ -4285,8 +4290,17 @@ export const META_READBACK_REQUESTS = {
   ig_media_insights: ["instagram_basic", "instagram_manage_insights", "pages_read_engagement"],
 } as const satisfies Partial<Record<MetaExecRequest, readonly string[]>>;
 
-/** Instagram media metrics asked for: views-based, no impressions. */
-export const IG_POST_METRICS = ["views", "reach", "total_interactions"] as const;
+/**
+ * Instagram media metrics asked for: views-based, no impressions. HW-4
+ * (D101, 2026-12-01): `shares` too, which Meta's media-insights page lists
+ * for FEED and REELS (read 2026-12-01). Meta doesn't say whether one
+ * metric it won't give for a media type fails the whole call, so a post
+ * whose call fails is asked once more without it (IG_POST_METRICS_BASE):
+ * shares can cost a post its share count, never its other figures.
+ */
+export const IG_POST_METRICS = ["views", "reach", "total_interactions", "shares"] as const;
+/** The metrics read before HW-4: the one retry when Meta refuses the full list. */
+export const IG_POST_METRICS_BASE = ["views", "reach", "total_interactions"] as const;
 /** Facebook post metrics asked for: views-based, no *_unique. */
 export const FB_POST_METRICS = ["post_media_view", "post_reactions_by_type_total"] as const;
 
@@ -4302,6 +4316,8 @@ export interface PostFigures {
   views: number | null;
   reach: number | null;
   interactions: number | null;
+  /** HW-4: Instagram shares (sends) to date; null on Facebook, and when Meta gives none. */
+  shares: number | null;
 }
 
 export type PostInsights = { figures: PostFigures } | { unreadable: string };
@@ -4352,6 +4368,7 @@ export function parseIgInsights(body: Record<string, unknown>): PostFigures {
     views: count(e.get("views")),
     reach: count(e.get("reach")),
     interactions: count(e.get("total_interactions")),
+    shares: count(e.get("shares")),
   };
 }
 
@@ -4368,7 +4385,7 @@ export function parseFbPostInsights(body: Record<string, unknown>): PostFigures 
   } else if (reactions !== undefined) {
     interactions = count(reactions);
   }
-  return { views: count(e.get("post_media_view")), reach: null, interactions };
+  return { views: count(e.get("post_media_view")), reach: null, interactions, shares: null };
 }
 
 /**
@@ -4394,15 +4411,24 @@ function readbackCalls(ctx: Context): MetaReadback {
         }
         try {
           if (post.platform === "instagram") {
-            const body = await metaRequest(
-              ctx,
-              { bearer: cred.access_token },
-              "ig_media_insights",
-              { ig_media_id: post.platform_post_id },
-              { metric: IG_POST_METRICS.join(",") },
-              `Instagram post ${post.platform_post_id}`,
-              { account_id: accountId },
-            );
+            const ask = (metrics: readonly string[]) =>
+              metaRequest(
+                ctx,
+                { bearer: cred.access_token },
+                "ig_media_insights",
+                { ig_media_id: post.platform_post_id },
+                { metric: metrics.join(",") },
+                `Instagram post ${post.platform_post_id}`,
+                { account_id: accountId },
+              );
+            let body: Record<string, unknown>;
+            try {
+              body = await ask(IG_POST_METRICS);
+            } catch (error) {
+              if (connectionRefused(error)) throw error;
+              // HW-4: one retry without shares, so they never cost the post its other figures.
+              body = await ask(IG_POST_METRICS_BASE);
+            }
             out.push({ post, insights: { figures: parseIgInsights(body) } });
             continue;
           }
@@ -4513,6 +4539,90 @@ export function createMetaExecution(options: MetaExecutionOptions = {}): MetaExe
       return dbAdsBackend();
     }),
     readback: readbackCalls(ctx),
+    audio: audioCalls(ctx),
+  };
+}
+
+/* ── TB-4 (D102): Instagram's trending audio ── */
+
+/**
+ * GET /ig_audio, Meta's Instagram Audio API (changelog 2026-06-01; docs read
+ * 2026-12-01). With no search query it returns what is trending, music or
+ * original sounds, each flagged is_ads_eligible. Meta asks for
+ * instagram_basic and instagram_content_publish on a user token through
+ * Facebook Login, so it rides the meta_publish consent's token. It is a
+ * GET that lists tracks and changes nothing; it is not in
+ * META_READBACK_REQUESTS because Meta names a publish permission for it.
+ */
+export const META_AUDIO_REQUEST = {
+  ig_audio: ["instagram_basic", "instagram_content_publish"],
+} as const satisfies Partial<Record<MetaExecRequest, readonly string[]>>;
+
+export interface TrendingSound {
+  audio_id: string;
+  title: string;
+  /** The artist for music, the account for an original sound; null when Meta gives neither. */
+  artist: string | null;
+  duration_ms: number | null;
+  /** Meta's own flag: may this track run in an ad (and a boosted Reel)? Null when Meta doesn't say. */
+  ads_eligible: boolean | null;
+  /** Meta's on-platform preview link, when it gives one. */
+  preview_url: string | null;
+}
+
+/** Pure: Meta's /ig_audio answer → sounds. Entries without an id or a title are dropped. */
+export function parseTrendingAudio(body: Record<string, unknown>): TrendingSound[] {
+  const list = Array.isArray(body["audio"]) ? body["audio"] : [];
+  const out: TrendingSound[] = [];
+  for (const raw of list) {
+    if (raw === null || typeof raw !== "object") continue;
+    const a = raw as Record<string, unknown>;
+    const id = typeof a["audio_id"] === "string" ? a["audio_id"] : null;
+    const title = typeof a["title"] === "string" ? a["title"].trim() : "";
+    if (id === null || title === "") continue;
+    const text = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v.trim() : null);
+    const link = text(a["on_platform_audio_preview_link"]);
+    out.push({
+      audio_id: id,
+      title,
+      artist: text(a["display_artist"]) ?? text(a["ig_username"]),
+      duration_ms: count(a["duration_in_ms"]),
+      ads_eligible: typeof a["is_ads_eligible"] === "boolean" ? a["is_ads_eligible"] : null,
+      preview_url: link && /^https:\/\//.test(link) ? link : null,
+    });
+  }
+  return out;
+}
+
+export interface MetaAudio {
+  /** What is trending now on Instagram: music, or original sounds. */
+  trending(
+    cred: MetaExecutionCredential,
+    audioType: "music" | "original_sound",
+    accountId: string,
+  ): Promise<TrendingSound[]>;
+}
+
+function audioCalls(ctx: Context): MetaAudio {
+  return {
+    async trending(cred, audioType, accountId) {
+      if (cred.ig_user_id === null) {
+        throw new ExecutionConnectionError(
+          "meta: this connection has no Instagram account, so Instagram's trending audio can't be read",
+          422,
+        );
+      }
+      const body = await metaRequest(
+        ctx,
+        { bearer: cred.access_token },
+        "ig_audio",
+        {},
+        { audio_type: audioType, user_id: cred.ig_user_id },
+        "Instagram's trending audio",
+        { account_id: accountId },
+      );
+      return parseTrendingAudio(body);
+    },
   };
 }
 
@@ -4554,3 +4664,4 @@ export const metaExecution = createMetaExecution();
 export const metaPublishExecutor = metaExecution.publish;
 export const metaAdsExecutor = metaExecution.ads;
 export const metaReadback = metaExecution.readback;
+export const metaAudio = metaExecution.audio;

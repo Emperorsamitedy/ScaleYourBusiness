@@ -5754,6 +5754,25 @@
         "ads": "From Meta’s Ad Library, read {day} · Ads and videos",
         "adsUndated": "From Meta’s Ad Library · Ads and videos"
       }
+    },
+    "call": {
+      "label": "Against your earlier videos, day {day}:",
+      "word": {
+        "winner": "WINNER",
+        "rework_body": "REWORK",
+        "rework_hook": "REWORK",
+        "drop": "DROP",
+        "ordinary": "USUAL",
+        "too_early": "TOO EARLY"
+      },
+      "means": {
+        "winner": "Make two or three variants of it.",
+        "rework_body": "It travelled, but people didn’t react: keep the opening, change what follows.",
+        "rework_hook": "People who saw it reacted, but it didn’t travel: keep the rest, change the opening.",
+        "drop": "Below your usual on both counts after a week: drop this angle.",
+        "ordinary": "About your usual.",
+        "too_early": "I call it once {count} earlier videos are measured at the same age."
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "Beat-drop change",
         "throw_catch": "Throw and catch",
         "freeze_fakeout": "Freeze-frame turn"
+      },
+      "audio": {
+        "show": "See what’s trending on Instagram",
+        "loading": "Reading…",
+        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost.",
+        "cleared": "Cleared for ads",
+        "notCleared": "Not cleared for ads",
+        "unknown": "Ads not known",
+        "use": "Use",
+        "listen": "Listen",
+        "none": "Instagram listed no trending music just now.",
+        "notConnected": "Connect Instagram for publishing first: the list is read through it.",
+        "refused": "Instagram didn’t answer: {why}"
       }
     },
     "patterns": {

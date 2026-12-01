@@ -99,7 +99,10 @@ describe("P3-23b — the per-post thresholds, at the boundary, both directions",
     expect(ageInDays("2026-10-01", "2026-10-08")).toBe(7);
     const snaps = (ages: number[]) =>
       new Map(
-        ages.map((a) => [shiftDay("2026-10-01", a), { views: 1, reach: 1, interactions: 1 }]),
+        ages.map((a) => [
+          shiftDay("2026-10-01", a),
+          { views: 1, reach: 1, interactions: 1, shares: null },
+        ]),
       );
     expect(comparisonAge("2026-10-01", snaps([0, 1, 2]))).toEqual({ age: 2, measured_days: 2 });
     expect(comparisonAge("2026-10-01", snaps([1, 2, 3, 8, 9]))).toEqual({

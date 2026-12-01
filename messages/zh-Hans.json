@@ -5754,6 +5754,25 @@
         "ads": "来自 Meta 广告资料库，读取于 {day} · 广告与视频",
         "adsUndated": "来自 Meta 广告资料库 · 广告与视频"
       }
+    },
+    "call": {
+      "label": "与您以往的视频相比，第 {day} 天：",
+      "word": {
+        "winner": "胜出",
+        "rework_body": "需改",
+        "rework_hook": "需改",
+        "drop": "放弃",
+        "ordinary": "一般",
+        "too_early": "太早"
+      },
+      "means": {
+        "winner": "做两到三个变体。",
+        "rework_body": "传播开了，但大家没有互动：保留开场，修改后面的内容。",
+        "rework_hook": "看到的人有互动，但没有传播开：保留后面的内容，修改开场。",
+        "drop": "一周后两项都低于您的平常水平：放弃这个角度。",
+        "ordinary": "与平常差不多。",
+        "too_early": "等到有 {count} 个以往视频在相同天数被测量后，我再判断。"
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "卡点换景",
         "throw_catch": "抛接",
         "freeze_fakeout": "定格转折"
+      },
+      "audio": {
+        "show": "查看 Instagram 上的热门",
+        "loading": "正在读取…",
+        "lede": "Instagram 上当前的热门音乐，已获广告授权的曲目排在前面。只有这些曲目可以保留在您加推的视频中。",
+        "cleared": "已获广告授权",
+        "notCleared": "未获广告授权",
+        "unknown": "广告授权未知",
+        "use": "使用",
+        "listen": "试听",
+        "none": "Instagram 目前没有列出热门音乐。",
+        "notConnected": "请先连接用于发布的 Instagram：列表通过它读取。",
+        "refused": "Instagram 没有回应：{why}"
       }
     },
     "patterns": {

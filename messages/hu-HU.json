@@ -5754,6 +5754,25 @@
         "ads": "A Meta hirdetéstárából, olvasva: {day} · Hirdetések és videók",
         "adsUndated": "A Meta hirdetéstárából · Hirdetések és videók"
       }
+    },
+    "call": {
+      "label": "A korábbi videóihoz képest, {day}. nap:",
+      "word": {
+        "winner": "NYERŐ",
+        "rework_body": "ÁTDOLGOZANDÓ",
+        "rework_hook": "ÁTDOLGOZANDÓ",
+        "drop": "ELVETENDŐ",
+        "ordinary": "SZOKÁSOS",
+        "too_early": "TÚL KORAI"
+      },
+      "means": {
+        "winner": "Készítsen belőle két vagy három változatot.",
+        "rework_body": "Messzire jutott, de az emberek nem reagáltak: tartsa meg a nyitást, a folytatást cserélje.",
+        "rework_hook": "Aki látta, reagált, de nem jutott messzire: tartsa meg a folytatást, a nyitást cserélje.",
+        "drop": "Egy hét után mindkettőben a szokásos alatt: vesse el ezt a megközelítést.",
+        "ordinary": "Nagyjából a szokásos.",
+        "too_early": "Akkor döntök, ha {count} korábbi videót azonos korban megmértünk."
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "Váltás az ütemre",
         "throw_catch": "Dobás és elkapás",
         "freeze_fakeout": "Kimerevített fordulat"
+      },
+      "audio": {
+        "show": "Nézze meg, mi a felkapott az Instagramon",
+        "loading": "Olvasás…",
+        "lede": "Az Instagramon most felkapott zene, elöl a hirdetésre engedélyezett számok. Csak ezek maradhatnak egy hirdetett videóban.",
+        "cleared": "Hirdetésre engedélyezett",
+        "notCleared": "Hirdetésre nem engedélyezett",
+        "unknown": "Hirdetés: nem ismert",
+        "use": "Használom",
+        "listen": "Meghallgatás",
+        "none": "Az Instagram most nem mutatott felkapott zenét.",
+        "notConnected": "Előbb kösse össze az Instagramot a közzétételhez: a listát azon keresztül olvasom.",
+        "refused": "Az Instagram nem válaszolt: {why}"
       }
     },
     "patterns": {

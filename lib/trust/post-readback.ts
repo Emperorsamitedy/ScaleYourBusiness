@@ -156,6 +156,7 @@ const METRIC_FIGURE: Readonly<Record<string, keyof PostFigures>> = {
   "content.views.daily": "views",
   "content.reach.daily": "reach",
   "content.interactions.daily": "interactions",
+  "content.shares.daily": "shares",
 };
 
 /** Every measured snapshot of these posts, from the account's Meta publishing connection(s). */
@@ -201,7 +202,12 @@ export async function loadPostSnapshots(
     const figure = METRIC_FIGURE[r.metric_key];
     if (!id || !figure || r.value_num === null) continue;
     const byDay = out.get(id) ?? new Map<string, PostFigures>();
-    const f = byDay.get(r.period_date) ?? { views: null, reach: null, interactions: null };
+    const f = byDay.get(r.period_date) ?? {
+      views: null,
+      reach: null,
+      interactions: null,
+      shares: null,
+    };
     f[figure] = Number(r.value_num);
     byDay.set(r.period_date, f);
     out.set(id, byDay);

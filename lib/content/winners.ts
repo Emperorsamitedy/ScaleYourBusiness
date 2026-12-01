@@ -19,11 +19,12 @@
 //     earlier videos measured at that age is "too early" (rule 5: a gap is
 //     an answer, never a guess).
 //
-// What it can't see yet, said plainly: Instagram's sends (shares) and the
-// three-second view rate are the strongest signals the research found, and
-// ScaleX's readback doesn't read them (lib/content/insights.ts reads views,
-// reach and total interactions). Reach and interactions per reach are the
-// nearest figures it has.
+// HW-4 (2026-12-01): where Instagram's shares are read for this video and
+// for at least WINNER_RULE.min_baseline earlier ones, "how much people
+// reacted" is SHARES per person reached, the strongest signal the research
+// found; otherwise interactions per person reached, and the arithmetic says
+// which. The three-second view rate is still not read: Meta's media
+// insights don't offer it for organic Reels.
 //
 // The calls feed the briefs (./brief.ts): which hook patterns (./hooks.ts)
 // won, and which were dropped. All arithmetic, no model.
@@ -63,6 +64,8 @@ export interface VideoFigures {
   /** Reach (Instagram) or views (Facebook). */
   audience: number | null;
   interactions: number | null;
+  /** HW-4: Instagram shares to date; null when not read. */
+  shares?: number | null;
 }
 
 /** Pure: linear-interpolated quantile; null for no values. */
@@ -75,10 +78,10 @@ export function quantile(values: readonly number[], q: number): number | null {
   return s[lo]! + (s[hi]! - s[lo]!) * (pos - lo);
 }
 
-const perReach = (f: VideoFigures): number | null =>
-  f.audience !== null && f.audience > 0 && f.interactions !== null
-    ? f.interactions / f.audience
-    : null;
+const perReach = (f: VideoFigures, by: "shares" | "interactions"): number | null => {
+  const n = by === "shares" ? (f.shares ?? null) : f.interactions;
+  return f.audience !== null && f.audience > 0 && n !== null ? n / f.audience : null;
+};
 
 const fig = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const rate = (v: number) => `${(Math.round(v * 1000) / 10).toFixed(1)}%`;
@@ -104,8 +107,19 @@ export function judgeVideo(args: {
   }
   const audTop = quantile(audiences, WINNER_RULE.strong_quantile)!;
   const audMid = median(audiences)!;
-  const rates = baseline.map(perReach).filter((v): v is number => v !== null);
-  const mine = perReach(figures);
+  // HW-4: shares per person reached when enough videos have them, else interactions.
+  const shareRates = baseline
+    .map((b) => perReach(b, "shares"))
+    .filter((v): v is number => v !== null);
+  const by =
+    perReach(figures, "shares") !== null && shareRates.length >= WINNER_RULE.min_baseline
+      ? "shares"
+      : "interactions";
+  const rates =
+    by === "shares"
+      ? shareRates
+      : baseline.map((b) => perReach(b, "interactions")).filter((v): v is number => v !== null);
+  const mine = perReach(figures, by);
   const rateKnown = mine !== null && rates.length >= WINNER_RULE.min_baseline;
   const rateTop = rateKnown ? quantile(rates, WINNER_RULE.strong_quantile)! : null;
   const rateMid = rateKnown ? median(rates)! : null;
@@ -115,7 +129,7 @@ export function judgeVideo(args: {
   const parts = [
     `${args.audience_word} ${fig(figures.audience)} against a top quarter from ${fig(audTop)} and a median of ${fig(audMid)}`,
     rateKnown
-      ? `interactions per person reached ${rate(mine!)} against a top quarter from ${rate(rateTop!)} and a median of ${rate(rateMid!)}`
+      ? `${by} per person reached ${rate(mine!)} against a top quarter from ${rate(rateTop!)} and a median of ${rate(rateMid!)}`
       : "interactions per person reached not measured for enough videos",
   ];
   const arithmetic = `day ${args.age_days}, ${audiences.length} earlier videos: ${parts.join("; ")}`;
@@ -165,7 +179,7 @@ function figuresAt(
   const f = snapshots?.get(shiftDay(publishedAt.slice(0, 10), age));
   if (!f) return null;
   const metric = audienceMetricFor(platform);
-  return { audience: f[metric], interactions: f.interactions };
+  return { audience: f[metric], interactions: f.interactions, shares: f.shares };
 }
 
 /** Every published video's call, oldest first, with the hook pattern it opened with. */

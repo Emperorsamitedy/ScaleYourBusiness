@@ -75,6 +75,8 @@ export const METRIC_KEYS = [
   "content.views.daily",
   "content.reach.daily",
   "content.interactions.daily",
+  /** HW-4: one Instagram post's shares (sends) to date, the same way. */
+  "content.shares.daily",
   /**
    * Bookings (specs/bookings.md): appointments per day by what happened to
    * them, from Square's Bookings read or an owner's bookings export. Counted

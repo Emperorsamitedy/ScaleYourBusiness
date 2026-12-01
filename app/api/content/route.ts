@@ -51,6 +51,7 @@ import { ProposalError } from "../../../lib/proposals/service";
 import { adItemStates, proposeAdRun, proposeGoLive } from "../../../lib/ads/adcreate";
 import type { AdAudienceInput } from "../../../lib/ads/targeting";
 import { postOutcomes } from "../../../lib/trust/post-readback";
+import { videoVerdicts } from "../../../lib/content/winners";
 import { requireRole } from "../../../lib/auth/roles";
 import type { RoleAction } from "../../../lib/auth/roles";
 
@@ -134,6 +135,15 @@ export async function GET(): Promise<NextResponse> {
       watching_until: await contentWatchUntil(profileId),
       // P3-23b: each published item's own measured figures and verdict.
       performance: await postOutcomes(profileId),
+      // HW-5 (D101): each published video's call under the winner rule, once it has been measured.
+      video_calls: Object.fromEntries(
+        (await videoVerdicts(profileId))
+          .filter((v) => v.age_days !== null)
+          .map((v) => [
+            v.item_id,
+            { call: v.call, age_days: v.age_days, arithmetic: v.arithmetic },
+          ]),
+      ),
       // P3-54: per item, whether it can run as an ad and where its ad stands.
       ads: await adItemStates(profileId, items),
       // 2026-11-08: items headed for TikTok — the settings chosen, and whether they may change.

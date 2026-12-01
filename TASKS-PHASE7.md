@@ -263,11 +263,15 @@ From the research of 2026-11-30 on short-video reach, cut to what ScaleX can mea
       source, a pattern that won must be used by at least one hook, and one
       dropped twice with no win is left out (unless that would leave fewer
       patterns than a brief needs).
-- [ ] **HW-4** Read Instagram's `shares` and the Reels watch figures in the
-      per-post readback, and rank on sends per reach as the research advises.
-      Not built: each new metric must first be checked against a real Meta
-      answer, since one unsupported metric fails the whole insights call.
-- [ ] **HW-5** Show each video's call to the owner on /content or /studio.
+- [x] **HW-4** Instagram's `shares` in the per-post readback
+      (`content.shares.daily`; Meta's media-insights page lists it for FEED and
+      REELS, read 2026-12-01). A post whose call Meta refuses is asked once more
+      without it, so shares never cost a post its other figures. The winner rule
+      ranks on shares per person reached once this video and 6 earlier ones have
+      them, else on interactions, and says which. The three-second view rate is
+      still not read: Meta's media insights don't offer it for organic Reels.
+- [x] **HW-5** Each published video's call on /content, in the item's detail,
+      with the arithmetic under it, in all seven languages.
 
 ## Trend-bridge videos (owner, 2026-12-01: "yep build it")
 
@@ -290,5 +294,11 @@ From the research of 2026-12-01 on trend-to-product videos and on what is legal.
       a problem-and-demo video first, then a trend bridge. The winner rule
       scores `trend_bridge` like any opening and adds a line comparing the
       trend-bridge videos with all the others.
-- [ ] **TB-4** Read Instagram's trending audio (`GET /ig_audio`, June 2026) to
-      suggest sounds. Needs the Meta app's permission for it checked first.
+- [x] **TB-4** "See what's trending on Instagram" in the trend form: Meta's
+      Audio API (`GET /ig_audio`, trending music when no search is given), read
+      on demand through the business's Instagram publishing connection (Meta
+      asks for `instagram_basic` and `instagram_content_publish`), never
+      stored. Tracks Meta clears for ads come first, and only those offer
+      "Use", which sets the sound and names the track in the trend's
+      description. Nothing attaches a track to a post: that stays the owner's
+      choice in the editor. Not yet tried against a real account.

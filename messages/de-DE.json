@@ -5754,6 +5754,25 @@
         "ads": "Aus Metas Werbebibliothek, gelesen am {day} · Anzeigen und Videos",
         "adsUndated": "Aus Metas Werbebibliothek · Anzeigen und Videos"
       }
+    },
+    "call": {
+      "label": "Gegen Ihre früheren Videos, Tag {day}:",
+      "word": {
+        "winner": "GEWINNER",
+        "rework_body": "ÜBERARBEITEN",
+        "rework_hook": "ÜBERARBEITEN",
+        "drop": "VERWERFEN",
+        "ordinary": "ÜBLICH",
+        "too_early": "ZU FRÜH"
+      },
+      "means": {
+        "winner": "Machen Sie zwei oder drei Varianten davon.",
+        "rework_body": "Es hat sich verbreitet, aber die Leute haben nicht reagiert: Behalten Sie den Einstieg, ändern Sie den Rest.",
+        "rework_hook": "Wer es sah, hat reagiert, aber es hat sich nicht verbreitet: Behalten Sie den Rest, ändern Sie den Einstieg.",
+        "drop": "Nach einer Woche bei beidem unter Ihrem Üblichen: Lassen Sie diesen Ansatz fallen.",
+        "ordinary": "Etwa Ihr Übliches.",
+        "too_early": "Ich urteile, sobald {count} frühere Videos im gleichen Alter gemessen sind."
+      }
     }
   },
   "customers": {
@@ -6124,6 +6143,19 @@
         "beat_drop": "Wechsel auf den Beat",
         "throw_catch": "Werfen und Fangen",
         "freeze_fakeout": "Standbild-Wende"
+      },
+      "audio": {
+        "show": "Sehen, was auf Instagram im Trend liegt",
+        "loading": "Wird gelesen…",
+        "lede": "Musik, die gerade auf Instagram im Trend liegt, die für Werbung freigegebenen Titel zuerst. Nur diese dürfen in einem Video bleiben, das Sie bewerben.",
+        "cleared": "Für Werbung freigegeben",
+        "notCleared": "Nicht für Werbung freigegeben",
+        "unknown": "Werbung unbekannt",
+        "use": "Verwenden",
+        "listen": "Anhören",
+        "none": "Instagram hat gerade keine Trendmusik aufgeführt.",
+        "notConnected": "Verbinden Sie zuerst Instagram zum Veröffentlichen: Die Liste wird darüber gelesen.",
+        "refused": "Instagram hat nicht geantwortet: {why}"
       }
     },
     "patterns": {

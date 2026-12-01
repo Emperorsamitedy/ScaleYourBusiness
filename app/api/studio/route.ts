@@ -5,6 +5,8 @@
 //   POST /api/studio {action:"brief", campaign?, goal_id?} Sonnet writes one brief (capped)
 //   POST /api/studio {action:"trend_brief", trend:{name, format, first_seen, sound}}
 //                                                            D102: a trend-bridge brief (capped, the same way)
+//   POST /api/studio {action:"trending_audio"}             TB-4: what's trending on Instagram now,
+//                                                            read on demand, never stored
 //   POST /api/studio {action:"make", brief_id, hook_index}  a shot-list PROPOSAL from one hook
 //   POST /api/studio {action:"propose_video", item_id}       P6-03: a PROPOSAL for three AI video
 //                                                            candidates for a brief's shot list
@@ -33,6 +35,7 @@ import {
 } from "../../../lib/content/brief";
 import { listGoals } from "../../../lib/content/goals";
 import { writeTrendBrief } from "../../../lib/content/trend";
+import { trendingSounds } from "../../../lib/content/trending-audio";
 import {
   collectCandidates,
   pendingCandidates,
@@ -123,6 +126,7 @@ const STUDIO_ROLE: Record<string, RoleAction> = {
   research: "content.draft",
   brief: "content.draft",
   trend_brief: "content.draft",
+  trending_audio: "content.draft",
   make: "proposals.generate",
   propose_video: "proposals.generate",
   generate_video: "content.draft",
@@ -266,6 +270,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       });
       return NextResponse.json({ brief_id: row.id, attempts: row.attempts });
     }
+    if (body.action === "trending_audio") {
+      return NextResponse.json(await trendingSounds(access.account_id));
+    }
     if (body.action === "make") {
       if (typeof body.brief_id !== "string" || typeof body.hook_index !== "number") {
         return NextResponse.json(
@@ -283,7 +290,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json(
       {
         error:
-          'action must be "research", "brief", "trend_brief", "make", "propose_video", "generate_video", "collect_video" or "pick"',
+          'action must be "research", "brief", "trend_brief", "trending_audio", "make", "propose_video", "generate_video", "collect_video" or "pick"',
       },
       { status: 422 },
     );
