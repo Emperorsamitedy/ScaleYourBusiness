@@ -9,7 +9,7 @@
 
 import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -22,6 +22,7 @@ import {
   reviews,
   utterances,
 } from "../../db/schema";
+import { loadBank } from "../bank/loader";
 import { bootstrapIntake } from "../intake/service";
 import { readFieldHistory } from "../profile/field-store";
 import type { ClassifyLlm } from "../proposals/generate";
@@ -68,6 +69,12 @@ const classifyAs =
 const limitsOf =
   (limits: { code: string; quote: string }[]): LimitLlm =>
   async () => ({ text: JSON.stringify({ limits }), calls: [] });
+
+// The answers read the fact sheet, which needs a current bank. CI starts with an
+// empty database and runs the largest files first, so each file loads its own.
+beforeAll(async () => {
+  await loadBank("specs/question-bank-v1.json");
+});
 
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);
