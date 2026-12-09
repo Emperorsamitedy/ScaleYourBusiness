@@ -1245,6 +1245,18 @@
       "caption": "{section} : chaque fait avec sa valeur, sa provenance et la date depuis laquelle il vaut",
       "fold": "Comment Lex tient ce registre",
       "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}."
+    },
+    "fill": {
+      "heading": "Informations encore manquantes",
+      "lede": "Des champs qu’une ligne enregistrée n’a jamais eus. Chacun se remplit seul, le reste de la ligne ne change pas.",
+      "unnamed": "Une ligne sans nom",
+      "choose": "Choisir…",
+      "yes": "Oui",
+      "no": "Non",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "empty": "Saisissez ou choisissez d’abord une valeur.",
+      "failed": "L’enregistrement a échoué. Réessayez dans un instant."
     }
   },
   "watch": {

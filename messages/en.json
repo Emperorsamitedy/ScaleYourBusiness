@@ -1245,6 +1245,18 @@
       "caption": "{section}: every fact with its value, where it came from and the date it holds from",
       "fold": "How Lex keeps this record",
       "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
+    },
+    "fill": {
+      "heading": "Details still missing",
+      "lede": "Fields a saved row never had. Each one is filled on its own, and the rest of the row stays as it is.",
+      "unnamed": "A row with no name",
+      "choose": "Choose…",
+      "yes": "Yes",
+      "no": "No",
+      "save": "Save",
+      "saving": "Saving…",
+      "empty": "Type or choose something first.",
+      "failed": "That didn’t save. Try again in a moment."
     }
   },
   "watch": {

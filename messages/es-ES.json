@@ -1408,6 +1408,18 @@
       "caption": "{section}: cada dato con su valor, de dónde viene y la fecha desde la que vale",
       "fold": "Cómo lleva Lex este registro",
       "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}."
+    },
+    "fill": {
+      "heading": "Datos que aún faltan",
+      "lede": "Campos que una fila guardada nunca tuvo. Cada uno se completa por separado y el resto de la fila no cambia.",
+      "unnamed": "Una fila sin nombre",
+      "choose": "Elegir…",
+      "yes": "Sí",
+      "no": "No",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "empty": "Escribe o elige algo primero.",
+      "failed": "No se ha guardado. Inténtalo de nuevo en un momento."
     }
   },
   "watch": {

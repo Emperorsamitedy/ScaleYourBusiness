@@ -287,6 +287,157 @@ function SectionTable({
   );
 }
 
+interface FillableField {
+  key: string;
+  prompt: string;
+  input_type: string;
+  options: { code: string; label: string }[];
+  currency: string;
+}
+interface FillableRow {
+  entity: string;
+  question_id: string;
+  name: string | null;
+  fields: FillableField[];
+}
+
+/**
+ * A saved row's never-recorded details (POST /api/intake/fill): one field at
+ * a time, so filling a gap never re-enters the whole list.
+ */
+function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
+  const t = useTranslations("factsheet.fill");
+  const [rows, setRows] = useState<FillableRow[] | null>(null);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+  const [note, setNote] = useState<{ id: string; text: string } | null>(null);
+
+  const read = useCallback(async () => {
+    try {
+      const res = await fetch("/api/intake/fill");
+      if (!res.ok) return setRows([]);
+      setRows(((await res.json()) as { rows: FillableRow[] }).rows);
+    } catch {
+      setRows([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    void read();
+  }, [read]);
+
+  const save = useCallback(
+    async (row: FillableRow, field: FillableField) => {
+      const id = `${row.entity}.${field.key}`;
+      const raw = (values[id] ?? "").trim();
+      if (raw === "") return setNote({ id, text: t("empty") });
+      setBusy(id);
+      setNote(null);
+      try {
+        const res = await fetch("/api/intake/fill", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            entity: row.entity,
+            field: field.key,
+            value: field.input_type === "boolean" ? raw === "true" : raw,
+          }),
+        });
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => ({}))) as { error?: string };
+          setNote({ id, text: payload.error ?? t("failed") });
+          return;
+        }
+        setValues((v) => ({ ...v, [id]: "" }));
+        await Promise.all([read(), onChanged()]);
+      } catch {
+        setNote({ id, text: t("failed") });
+      } finally {
+        setBusy(null);
+      }
+    },
+    [values, read, onChanged, t],
+  );
+
+  if (rows === null || rows.length === 0) return null;
+  return (
+    <section className="fs-card fs-open" aria-labelledby="fs-fill-h">
+      <h2 id="fs-fill-h">{t("heading")}</h2>
+      <p className="fs-lead">{t("lede")}</p>
+      <ul className="fs-gaps">
+        {rows.flatMap((row) =>
+          row.fields.map((field) => {
+            const id = `${row.entity}.${field.key}`;
+            const inputId = `fill-${id}`;
+            const value = values[id] ?? "";
+            const set = (v: string) => setValues((s) => ({ ...s, [id]: v }));
+            return (
+              <li key={id}>
+                <div>
+                  <label className="fs-gap-q" htmlFor={inputId}>
+                    {row.name ?? t("unnamed")} · {field.prompt}
+                  </label>
+                  {field.input_type === "single_select" || field.input_type === "boolean" ? (
+                    <select id={inputId} value={value} onChange={(e) => set(e.target.value)}>
+                      <option value="">{t("choose")}</option>
+                      {(field.input_type === "boolean"
+                        ? [
+                            { code: "true", label: t("yes") },
+                            { code: "false", label: t("no") },
+                          ]
+                        : field.options
+                      ).map((o) => (
+                        <option key={o.code} value={o.code}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : field.input_type === "long_text" ? (
+                    <textarea
+                      id={inputId}
+                      rows={3}
+                      value={value}
+                      onChange={(e) => set(e.target.value)}
+                    />
+                  ) : (
+                    <input
+                      id={inputId}
+                      type="text"
+                      inputMode={
+                        field.input_type === "number" || field.input_type === "money"
+                          ? "decimal"
+                          : undefined
+                      }
+                      value={value}
+                      onChange={(e) => set(e.target.value)}
+                    />
+                  )}
+                  {field.input_type === "money" && (
+                    <span className="fs-sub"> {field.currency}</span>
+                  )}
+                  {note?.id === id && (
+                    <p className="fs-note" role="alert">
+                      {note.text}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="fs-btn"
+                  onClick={() => void save(row, field)}
+                  disabled={busy !== null}
+                >
+                  {busy === id ? t("saving") : t("save")}
+                </button>
+              </li>
+            );
+          }),
+        )}
+      </ul>
+    </section>
+  );
+}
+
 function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
   const t = useTranslations("factsheet");
   const p = useTr("factsheet.plain").tr;
@@ -490,6 +641,7 @@ export function FactSheetScreen() {
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
         {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
+        {!filtering && <MissingDetails onChanged={load} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">
           <div className="fs-head">

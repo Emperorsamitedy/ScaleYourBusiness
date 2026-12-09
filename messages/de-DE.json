@@ -1245,6 +1245,18 @@
       "caption": "{section}: jeder Fakt mit Wert, Herkunft und dem Datum, ab dem er gilt",
       "fold": "Wie Lex diese Aufzeichnung führt",
       "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}."
+    },
+    "fill": {
+      "heading": "Noch fehlende Angaben",
+      "lede": "Felder, die eine gespeicherte Zeile nie hatte. Jedes wird einzeln ergänzt, der Rest der Zeile bleibt, wie er ist.",
+      "unnamed": "Eine Zeile ohne Namen",
+      "choose": "Auswählen…",
+      "yes": "Ja",
+      "no": "Nein",
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "empty": "Bitte zuerst etwas eingeben oder auswählen.",
+      "failed": "Das wurde nicht gespeichert. Bitte gleich noch einmal versuchen."
     }
   },
   "watch": {

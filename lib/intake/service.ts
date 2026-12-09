@@ -76,10 +76,17 @@ import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
-import { costBucketFor, entityChipDisplay, loadEntityFields, writeEntityRows } from "./entities";
+import {
+  costBucketFor,
+  entityChipDisplay,
+  loadEntityFields,
+  missingEntityFields,
+  writeEntityRows,
+} from "./entities";
 import type {
   AnswerAction,
   AnswerResponse,
+  EntityField,
   IntakeChip,
   IntakeFinding,
   IntakeOption,
@@ -1246,4 +1253,163 @@ export async function submitEntityCount(
     dot: "solid",
   };
   return { chip, state: await getIntakeState(accountId, profileId) };
+}
+
+/* ── filling one empty field on a saved row ── */
+
+/** The lists whose rows the fact sheet shows one by one, and so can fill. */
+const FILL_SPINES: ReadonlySet<string> = new Set([
+  "offers",
+  "suppliers",
+  "competitors",
+  "channels",
+]);
+
+export interface FillableRow {
+  /** "offers.<id>": the prefix the row's field keys share. */
+  entity: string;
+  question_id: string;
+  /** The row's own name, when it has one. */
+  name: string | null;
+  fields: EntityField[];
+}
+
+/** The live rows of every list the sheet shows: its question, its schema and the ids the answer names. */
+async function liveEntityRows(profileId: string) {
+  const [applicable, view] = await Promise.all([
+    applicableQuestions(profileId),
+    loadRecords(profileId),
+  ]);
+  const lists: { question: ApplicableQuestion; schema: string; prefix: string; ids: string[] }[] =
+    [];
+  for (const q of applicable) {
+    const spec = q.input as InputSpec;
+    if (spec.type !== "entity_list" || !spec.entity_schema) continue;
+    const prefix = q.writes_to.split(".")[0] ?? q.writes_to;
+    if (!FILL_SPINES.has(prefix)) continue;
+    const marker = view.byKey.get(q.writes_to)?.value as { entity_ids?: unknown } | undefined;
+    const ids = Array.isArray(marker?.entity_ids)
+      ? marker.entity_ids.filter((id): id is string => typeof id === "string")
+      : [];
+    if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
+  }
+  return { lists, view };
+}
+
+/**
+ * Every saved row's never-recorded fields, for the fact sheet. Only rows the
+ * current answer names count: a row a later answer replaced is history.
+ */
+export async function fillableEntityRows(
+  profileId: string,
+  locale: AppLocale = "en",
+): Promise<FillableRow[]> {
+  const words = await loadBankWords(locale);
+  const currency = await reportingCurrency(profileId);
+  const { lists, view } = await liveEntityRows(profileId);
+  const out: FillableRow[] = [];
+  for (const list of lists) {
+    const fields = await loadEntityFields(
+      list.schema,
+      (s) => optionsFor(profileId, s, words),
+      currency,
+      words,
+    );
+    for (const id of list.ids) {
+      const entity = `${list.prefix}.${id}`;
+      const recorded = new Set<string>();
+      for (const key of view.byKey.keys()) {
+        if (key.startsWith(`${entity}.`)) recorded.add(key.slice(entity.length + 1));
+      }
+      const missing = missingEntityFields(list.schema, fields, recorded);
+      if (missing.length === 0) continue;
+      const name = view.byKey.get(`${entity}.name`)?.value;
+      out.push({
+        entity,
+        question_id: list.question.id,
+        name: typeof name === "string" ? name : null,
+        // The wire shape the interview's rows use; the input spec stays on the server.
+        fields: missing.map((f) => ({
+          key: f.key,
+          prompt: f.prompt,
+          input_type: f.input_type,
+          options: f.options,
+          priority: f.priority,
+          currency: f.currency,
+        })),
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Fill one never-recorded field on a saved row, as the owner stated it.
+ * The value is coerced exactly as the interview coerces a row's field and
+ * written through the field store (rule 3 and the decision log, rule 7).
+ * A field that already holds anything, "I don't know" included, is changed
+ * by answering its question again, not here.
+ */
+export async function fillEntityField(
+  profileId: string,
+  entity: string,
+  fieldKey: string,
+  wire: unknown,
+  locale: AppLocale = "en",
+): Promise<{ field_key: string }> {
+  const { lists, view } = await liveEntityRows(profileId);
+  const dot = entity.indexOf(".");
+  const prefix = dot > 0 ? entity.slice(0, dot) : "";
+  const id = dot > 0 ? entity.slice(dot + 1) : "";
+  const list = lists.find((l) => l.prefix === prefix && l.ids.includes(id));
+  if (!list) {
+    throw new IntakeError(`${entity} is not a saved row`, 404, "not_entity");
+  }
+  const words = await loadBankWords(locale);
+  const currency = await reportingCurrency(profileId);
+  const fields = await loadEntityFields(
+    list.schema,
+    (s) => optionsFor(profileId, s, words),
+    currency,
+    words,
+  );
+  const field = fields.find((f) => f.key === fieldKey);
+  if (!field) {
+    throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
+  }
+  const key = `${entity}.${fieldKey}`;
+  const recorded: ReadonlySet<string> = view.byKey.has(key) ? new Set([fieldKey]) : new Set();
+  if (missingEntityFields(list.schema, [field], recorded).length === 0) {
+    throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
+  }
+  if (wire === null || wire === undefined || wire === "") {
+    throw new IntakeError("a value is needed", 422, "needs_answer");
+  }
+  const coerced = coerceParsedValue(
+    field.input,
+    wire,
+    field.options.map((o) => o.code),
+    currency,
+  );
+  if (!coerced.ok) {
+    throw new IntakeError(`${field.prompt}: ${coerced.reason}`, 422, coerced.code, {
+      ...(coerced.values ?? {}),
+      field: field.prompt,
+    });
+  }
+  const at = isoDateTime(new Date().toISOString());
+  await writeField(
+    profileId,
+    createField<unknown>({
+      id: fieldId(key),
+      value: coerced.value,
+      status: "answered",
+      confidence: 0.75,
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+      note: null,
+    }),
+  );
+  return { field_key: key };
 }

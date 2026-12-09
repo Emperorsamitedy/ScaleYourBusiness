@@ -1,0 +1,70 @@
+// /api/intake/fill — a saved row's never-recorded fields, and filling one.
+//
+// Re-answering a list question writes a whole new set of rows, and every
+// module that reads a spine table directly would then see both sets. A
+// field a row never had is filled here instead, one field at a time,
+// through the same field store as the interview (rules 2, 3 and 7).
+
+import { NextResponse, type NextRequest } from "next/server";
+import { resolveAccess } from "../../../../lib/auth/access";
+import { requireRole } from "../../../../lib/auth/roles";
+import { fillableEntityRows, fillEntityField, IntakeError } from "../../../../lib/intake/service";
+import { requestLocale } from "../../../../lib/i18n/server";
+import { logSafeError } from "../../../../lib/core/log-safe";
+
+function errorResponse(error: unknown, accountId: string | null): NextResponse {
+  if (error instanceof IntakeError) {
+    return NextResponse.json(
+      { error: error.message, code: error.code, values: error.values },
+      { status: error.status },
+    );
+  }
+  console.error(
+    JSON.stringify({ event: "intake_fill_error", account_id: accountId, ...logSafeError(error) }),
+  );
+  return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
+}
+
+export async function GET(): Promise<NextResponse> {
+  const session = await resolveAccess();
+  // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
+  if (!session) return NextResponse.json({ error: "no intake session" }, { status: 404 });
+  try {
+    return NextResponse.json({
+      rows: await fillableEntityRows(session.profile_id, await requestLocale()),
+    });
+  } catch (error) {
+    return errorResponse(error, session.account_id);
+  }
+}
+
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  const session = await resolveAccess();
+  // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
+  if (!session) return NextResponse.json({ error: "no intake session" }, { status: 404 });
+  const denied = requireRole(session, "profile.edit");
+  if (denied) return denied;
+  try {
+    const body = (await request.json()) as { entity?: unknown; field?: unknown; value?: unknown };
+    if (typeof body.entity !== "string" || typeof body.field !== "string") {
+      return NextResponse.json({ error: "entity and field required" }, { status: 400 });
+    }
+    const result = await fillEntityField(
+      session.profile_id,
+      body.entity,
+      body.field,
+      body.value,
+      await requestLocale(),
+    );
+    console.log(
+      JSON.stringify({
+        event: "intake_field_filled",
+        account_id: session.account_id,
+        field_key: result.field_key,
+      }),
+    );
+    return NextResponse.json(result);
+  } catch (error) {
+    return errorResponse(error, session.account_id);
+  }
+}

@@ -1245,6 +1245,18 @@
       "caption": "{section}: minden tény az értékével, az eredetével és a dátummal, amelytől érvényes",
       "fold": "Hogyan vezeti Lex ezt a nyilvántartást",
       "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}."
+    },
+    "fill": {
+      "heading": "Még hiányzó adatok",
+      "lede": "Egy mentett sor soha meg nem adott mezői. Mindegyik külön tölthető ki, a sor többi része változatlan marad.",
+      "unnamed": "Név nélküli sor",
+      "choose": "Válasszon…",
+      "yes": "Igen",
+      "no": "Nem",
+      "save": "Mentés",
+      "saving": "Mentés…",
+      "empty": "Előbb írjon be vagy válasszon valamit.",
+      "failed": "Nem sikerült menteni. Próbálja újra egy pillanat múlva."
     }
   },
   "watch": {

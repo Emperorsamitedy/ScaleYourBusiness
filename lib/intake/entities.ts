@@ -32,6 +32,7 @@ import type { ApplicableQuestion } from "../resolver/applicability";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS } from "../bank/words";
 import type { EntityField, IntakeOption } from "./types";
+export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
   input: InputSpec;
