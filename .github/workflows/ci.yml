@@ -47,6 +47,11 @@ jobs:
           }
 
       - name: Typecheck
+        # tsc aborted with exit code 134 on CI from eabe3f2 on, while it
+        # passes locally under Node 20 and 24 using about 1.2 GB. 134 from
+        # tsc is almost always V8's heap limit; the runner has the memory.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run typecheck
 
       - name: Lint
