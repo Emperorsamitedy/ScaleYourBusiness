@@ -11978,7 +11978,8 @@
         "started": "You've begun: carry on where you stopped.",
         "withLex": "Talk it through with Lex",
         "withForm": "Fill in the form",
-        "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point."
+        "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point.",
+        "withRecon": "Read it from my website"
       },
       "diagnosis": {
         "title": "Your first diagnosis",
@@ -12010,5 +12011,32 @@
     "titleDone": "Your business is set up",
     "ledeDone": "Your first diagnosis is ready. What's still open below is optional: do it whenever suits you.",
     "ledeAll": "Every step is done, and your diagnosis is ready."
+  },
+  "recon": {
+    "kicker": "Getting started",
+    "title": "Read my business from the web",
+    "lede": "Already trading? Give your website and any other pages of your own, like a listing or a social profile. ScaleX reads them and suggests answers; you tick the right ones before anything is kept.",
+    "website": "Your website",
+    "other": "Another page of yours (optional)",
+    "otherHint": "a listing, a shop page or a social profile",
+    "read": "Read my pages",
+    "reading": "Reading your pages…",
+    "skip": "Answer the questions instead",
+    "promise": "Only the pages you give and a few standard ones on the same site (about, contact, shipping) are read. Nothing is recorded until you press Record.",
+    "found": "{count, plural, =0 {Nothing to suggest yet} one {1 suggestion} other {# suggestions}} from {pages, plural, one {1 page} other {# pages}}",
+    "nothingRead": "None of those pages could be read. Check the address, or answer the questions instead.",
+    "offers": "What your pages sell",
+    "noPrice": "No price shown on the page",
+    "otherCurrency": "Priced in {currency} on the page, so the price is left for you",
+    "pagesSkipped": "Pages that weren't read",
+    "record": "{count, plural, one {Record the 1 ticked answer} other {Record the # ticked answers}}",
+    "recording": "Recording…",
+    "recordNote": "Untick anything that's wrong. The interview asks only what's left, and you can change any answer later.",
+    "recorded": "{count, plural, =0 {Nothing was recorded} one {1 answer recorded} other {# answers recorded}}",
+    "notRecorded": "{count, plural, one {1 was already answered or doesn't apply, so it was left as it was.} other {# were already answered or don't apply, so they were left as they were.}}",
+    "continue": "Continue the interview",
+    "failed": "That didn't work. Try again in a moment.",
+    "yes": "Yes",
+    "no": "No"
   }
 }

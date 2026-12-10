@@ -1,0 +1,78 @@
+/* /intake/recon — the start page's tokens and buttons, plus the review list. */
+.rc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.rc-links {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+.rc-links label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.rc-links input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.95;
+}
+.rc-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.rc-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 8px;
+}
+.rc-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+}
+.rc-q {
+  font-size: 12px;
+  opacity: 0.75;
+  margin: 0;
+}
+.rc-v {
+  font-weight: 600;
+  margin: 2px 0 6px;
+  overflow-wrap: anywhere;
+}
+.rc-quote {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+.rc-quote a {
+  color: inherit;
+}
+.rc-h2 {
+  font-size: 18px;
+  margin: 28px 0 4px;
+}
+.rc-status {
+  margin: 12px 0;
+}
+.rc-pages {
+  font-size: 13px;
+  opacity: 0.8;
+}

@@ -11978,7 +11978,8 @@
         "started": "Ya ha empezado: siga donde lo dejó.",
         "withLex": "Hablarlo con Lex",
         "withForm": "Rellenar el formulario",
-        "both": "Lex hace las mismas preguntas en una conversación. Ambos rellenan la misma ficha de datos, así que puede cambiar cuando quiera."
+        "both": "Lex hace las mismas preguntas en una conversación. Ambos rellenan la misma ficha de datos, así que puede cambiar cuando quiera.",
+        "withRecon": "Leerlo de mi web"
       },
       "diagnosis": {
         "title": "Su primer diagnóstico",
@@ -12010,5 +12011,32 @@
     "titleDone": "Su negocio está configurado",
     "ledeDone": "Su primer diagnóstico está listo. Lo que queda abajo es opcional: hágalo cuando le venga bien.",
     "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo."
+  },
+  "recon": {
+    "kicker": "Primeros pasos",
+    "title": "Leer mi negocio desde la web",
+    "lede": "¿Ya vendes? Indica tu web y otras páginas tuyas, como una ficha o un perfil social. ScaleX las lee y sugiere respuestas; marcas las correctas antes de que se guarde nada.",
+    "website": "Tu web",
+    "other": "Otra página tuya (opcional)",
+    "otherHint": "una ficha, una página de tienda o un perfil social",
+    "read": "Leer mis páginas",
+    "reading": "Leyendo tus páginas…",
+    "skip": "Prefiero responder las preguntas",
+    "promise": "Solo se leen las páginas que indicas y algunas estándar del mismo sitio (quiénes somos, contacto, envíos). No se guarda nada hasta que pulses Guardar.",
+    "found": "{count, plural, =0 {Aún nada que sugerir} one {1 sugerencia} other {# sugerencias}} de {pages, plural, one {1 página} other {# páginas}}",
+    "nothingRead": "No se ha podido leer ninguna de esas páginas. Revisa la dirección o responde las preguntas.",
+    "offers": "Lo que venden tus páginas",
+    "noPrice": "La página no muestra precio",
+    "otherCurrency": "La página lo marca en {currency}, así que el precio lo pones tú",
+    "pagesSkipped": "Páginas que no se leyeron",
+    "record": "{count, plural, one {Guardar la respuesta marcada} other {Guardar las # respuestas marcadas}}",
+    "recording": "Guardando…",
+    "recordNote": "Desmarca lo que no sea correcto. La entrevista solo pregunta lo que falta y puedes cambiar cualquier respuesta después.",
+    "recorded": "{count, plural, =0 {No se ha guardado nada} one {1 respuesta guardada} other {# respuestas guardadas}}",
+    "notRecorded": "{count, plural, one {1 ya tenía respuesta o no aplica, así que se ha dejado igual.} other {# ya tenían respuesta o no aplican, así que se han dejado igual.}}",
+    "continue": "Seguir con la entrevista",
+    "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
+    "yes": "Sí",
+    "no": "No"
   }
 }

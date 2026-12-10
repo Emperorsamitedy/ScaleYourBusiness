@@ -768,3 +768,22 @@ the defaults to its five open questions; the defaults are taken as D91.
   for it; it is a GET that lists tracks, kept apart from META_READBACK_REQUESTS
   because that list holds no publish permission. The tracks are never stored,
   and none is attached to a post by ScaleX.
+
+## Decisions taken for faster interviews (2026-12-10)
+
+- **D104. A saved row's missing field is filled on its own, never by
+  re-entering the list.** Found feeding the Kineglow test store: re-answering
+  3.1 writes a new set of spine rows and only repoints the marker, while many
+  modules read the spine tables directly, so the store would have shown
+  twelve products. `/api/intake/fill` lists each row's never-recorded fields
+  and writes one through the field store (owner_input, rules 3 and 7); a field
+  with any current record, "I don't know" included, is changed by reopening
+  its question. Multi-choice fields are not offered yet.
+- **D105. Recon reads an operating business's own pages into proposals the
+  owner confirms** (specs/recon-v1.md). The owner said on 2026-12-10 that the
+  interview "seems to be such a drag" for a business already trading online.
+  The owner gives the links; ScaleX does not search for the business by name,
+  because a search can find someone else's business with the same name. A
+  confirmed proposal is the owner's statement (owner_input, 0.75) with a note
+  naming the page, not web_research at 0.5, because the owner has read it and
+  said yes; an unconfirmed one is never written (conversation-channel §3).

@@ -46,6 +46,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | `specs/public-holidays-v1.md`          | Public holidays by law (Hungary): each fact `verified` or not (S-1)  |
 | `specs/glossary-v1.json`               | Business terms per language; one term, one translation (L-1)         |
 | `specs/presence-v1.md`                 | A missing website or page: who creates what, each fact `verified`    |
+| `specs/recon-v1.md`                    | Reading a trading business's own pages into answers it confirms      |
 | `specs/syb-v1-build-spec.pdf`          | The owner's v1 build spec (Phase 7): sections 1–13, build order §12  |
 | `specs/architecture-v2.md`             | Decisions taken against the v1 spec, incl. the owner's D18–D21       |
 | `scripts/lint_bank.py`                 | Validates the question bank. Must pass in CI.                        |

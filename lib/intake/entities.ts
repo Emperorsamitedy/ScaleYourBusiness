@@ -212,6 +212,8 @@ export async function writeEntityRows(args: {
   fields: readonly EntityFieldSpec[];
   rows: readonly Record<string, unknown>[];
   currency: string;
+  /** Where the rows were read from, for recon's confirmed rows (specs/recon-v1.md R1). */
+  note?: string | null;
 }): Promise<EntityWriteResult> {
   const prefix = args.question.writes_to.split(".")[0] ?? args.question.writes_to;
   const at = isoDateTime(new Date().toISOString());
@@ -293,7 +295,7 @@ export async function writeEntityRows(args: {
           source: { kind: "owner_input" },
           observed_at: at,
           recorded_at: at,
-          note: null,
+          note: args.note ?? null,
         }),
       );
       if (COST_KEYS.has(key)) rowHasCost = true;

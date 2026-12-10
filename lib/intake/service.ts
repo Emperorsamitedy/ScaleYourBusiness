@@ -350,7 +350,7 @@ export function parseSection(raw: unknown): ProfileSection | undefined {
   return typeof raw === "string" && isProfileSection(raw) ? raw : undefined;
 }
 
-async function optionsFor(
+export async function optionsFor(
   profileId: string,
   spec: InputSpec,
   words: BankWords = ENGLISH_WORDS,
@@ -437,7 +437,7 @@ function progressOf(
   };
 }
 
-async function reportingCurrency(profileId: string): Promise<string> {
+export async function reportingCurrency(profileId: string): Promise<string> {
   const [row] = await db
     .select({ currency: accounts.reporting_currency })
     .from(businessProfiles)
@@ -915,6 +915,8 @@ export async function submitAnswer(
   action: AnswerAction,
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
+  /** Server-only: where a confirmed answer was read from (recon R1). Never from the wire. */
+  opts: { note?: string } = {},
 ): Promise<AnswerResponse> {
   const words = await loadBankWords(locale);
   const [applicable, view, currency] = await Promise.all([
@@ -1018,6 +1020,7 @@ export async function submitAnswer(
       confidence = 0.55; // §8.1: owner input, estimated
       note = "owner marked as estimate";
     }
+    if (opts.note) note = note ? `${note}; ${opts.note}` : opts.note;
     display = displayOf(spec, value, options);
   }
 
@@ -1057,7 +1060,7 @@ export async function submitAnswer(
 
   const provenance =
     status === "answered"
-      ? `${question.id} · owner · ${note ? "estimate" : "stated"}`
+      ? `${question.id} · owner · ${action.kind === "value" && action.estimate ? "estimate" : "stated"}`
       : status === "unknown"
         ? `${question.id} · gap · will revisit`
         : `${question.id} · skipped · will return`;
@@ -1097,6 +1100,8 @@ export async function submitEntities(
   rows: readonly Record<string, unknown>[],
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
+  /** Server-only: where confirmed rows were read from (recon R1). Never from the wire. */
+  opts: { note?: string } = {},
 ): Promise<AnswerResponse> {
   if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
@@ -1138,6 +1143,7 @@ export async function submitEntities(
       fields,
       rows,
       currency,
+      note: opts.note ?? null,
     });
     const chip: IntakeChip = {
       question_id: question.id,

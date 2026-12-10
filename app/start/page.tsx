@@ -137,6 +137,10 @@ export default async function StartPage() {
                       </Link>
                       <Link className="gs-btn" href={STEP_HREF.interview}>
                         {t("step.interview.withForm")}
+                      </Link>{" "}
+                      {/* specs/recon-v1.md: an operating business reads its own pages first. */}
+                      <Link className="gs-btn" href="/intake/recon">
+                        {t("step.interview.withRecon")}
                       </Link>
                     </p>
                     <p className="gs-note">{t("step.interview.both")}</p>

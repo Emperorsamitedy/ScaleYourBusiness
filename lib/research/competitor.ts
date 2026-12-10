@@ -65,6 +65,8 @@ export const RESEARCH_WORKLOADS = {
   extract: "research_extract",
   /** "Find my competitors": one call, up to three searches. */
   discovery: "research_discovery",
+  /** Recon: reading the owner's own pages into proposed answers (specs/recon-v1.md R5). */
+  recon: "intake_recon",
 } as const;
 
 /**

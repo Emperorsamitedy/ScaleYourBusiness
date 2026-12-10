@@ -11978,7 +11978,8 @@
         "started": "Sie haben begonnen: Machen Sie dort weiter, wo Sie aufgehört haben.",
         "withLex": "Mit Lex durchsprechen",
         "withForm": "Formular ausfüllen",
-        "both": "Lex stellt dieselben Fragen im Gespräch. Beide füllen dasselbe Faktenblatt, Sie können also jederzeit wechseln."
+        "both": "Lex stellt dieselben Fragen im Gespräch. Beide füllen dasselbe Faktenblatt, Sie können also jederzeit wechseln.",
+        "withRecon": "Von meiner Website lesen"
       },
       "diagnosis": {
         "title": "Ihre erste Diagnose",
@@ -12010,5 +12011,32 @@
     "titleDone": "Ihr Unternehmen ist eingerichtet",
     "ledeDone": "Ihre erste Diagnose ist fertig. Was unten noch offen ist, ist freiwillig: Erledigen Sie es, wann es Ihnen passt.",
     "ledeAll": "Alle Schritte sind erledigt, und Ihre Diagnose ist fertig."
+  },
+  "recon": {
+    "kicker": "Erste Schritte",
+    "title": "Mein Unternehmen aus dem Web lesen",
+    "lede": "Schon im Geschäft? Geben Sie Ihre Website und weitere eigene Seiten an, etwa einen Eintrag oder ein Social-Media-Profil. ScaleX liest sie und schlägt Antworten vor; Sie haken die richtigen ab, bevor etwas gespeichert wird.",
+    "website": "Ihre Website",
+    "other": "Eine weitere eigene Seite (optional)",
+    "otherHint": "ein Eintrag, eine Shopseite oder ein Social-Media-Profil",
+    "read": "Meine Seiten lesen",
+    "reading": "Ihre Seiten werden gelesen…",
+    "skip": "Lieber die Fragen beantworten",
+    "promise": "Gelesen werden nur die angegebenen Seiten und einige Standardseiten derselben Website (Über uns, Kontakt, Versand). Nichts wird gespeichert, bevor Sie auf Speichern drücken.",
+    "found": "{count, plural, =0 {Noch keine Vorschläge} one {1 Vorschlag} other {# Vorschläge}} aus {pages, plural, one {1 Seite} other {# Seiten}}",
+    "nothingRead": "Keine dieser Seiten konnte gelesen werden. Prüfen Sie die Adresse oder beantworten Sie die Fragen.",
+    "offers": "Was Ihre Seiten verkaufen",
+    "noPrice": "Auf der Seite steht kein Preis",
+    "otherCurrency": "Auf der Seite in {currency} ausgezeichnet, daher bleibt der Preis Ihnen überlassen",
+    "pagesSkipped": "Nicht gelesene Seiten",
+    "record": "{count, plural, one {Die 1 abgehakte Antwort speichern} other {Die # abgehakten Antworten speichern}}",
+    "recording": "Wird gespeichert…",
+    "recordNote": "Entfernen Sie den Haken bei allem, was nicht stimmt. Das Interview fragt nur noch den Rest, und jede Antwort lässt sich später ändern.",
+    "recorded": "{count, plural, =0 {Nichts gespeichert} one {1 Antwort gespeichert} other {# Antworten gespeichert}}",
+    "notRecorded": "{count, plural, one {1 war schon beantwortet oder passt nicht und blieb unverändert.} other {# waren schon beantwortet oder passen nicht und blieben unverändert.}}",
+    "continue": "Mit dem Interview weitermachen",
+    "failed": "Das hat nicht geklappt. Bitte gleich noch einmal versuchen.",
+    "yes": "Ja",
+    "no": "Nein"
   }
 }

@@ -11978,7 +11978,8 @@
         "started": "Már elkezdte: folytassa ott, ahol abbahagyta.",
         "withLex": "Beszélje át Lexszel",
         "withForm": "Űrlap kitöltése",
-        "both": "Lex ugyanezeket a kérdéseket teszi fel beszélgetésben. Mindkettő ugyanazt a ténylapot tölti ki, így bármikor válthat."
+        "both": "Lex ugyanezeket a kérdéseket teszi fel beszélgetésben. Mindkettő ugyanazt a ténylapot tölti ki, így bármikor válthat.",
+        "withRecon": "Olvassa be a weboldalamról"
       },
       "diagnosis": {
         "title": "Az első diagnózisa",
@@ -12010,5 +12011,32 @@
     "titleDone": "A vállalkozása be van állítva",
     "ledeDone": "Elkészült az első diagnózisa. Ami lent még nyitva van, nem kötelező: akkor intézze, amikor Önnek megfelel.",
     "ledeAll": "Minden lépés kész, és a diagnózisa elkészült."
+  },
+  "recon": {
+    "kicker": "Első lépések",
+    "title": "A vállalkozásom beolvasása a webről",
+    "lede": "Már működik a vállalkozása? Adja meg a weboldalát és más saját oldalait, például egy listázást vagy közösségi profilt. A ScaleX elolvassa őket és válaszokat javasol; Ön jelöli ki a helyeseket, mielőtt bármi mentésre kerülne.",
+    "website": "Az Ön weboldala",
+    "other": "Egy másik saját oldal (nem kötelező)",
+    "otherHint": "listázás, webshop-oldal vagy közösségi profil",
+    "read": "Oldalaim beolvasása",
+    "reading": "Oldalai beolvasása…",
+    "skip": "Inkább válaszolok a kérdésekre",
+    "promise": "Csak a megadott oldalakat és ugyanazon webhely néhány szokásos oldalát olvassuk (rólunk, kapcsolat, szállítás). Semmi sem kerül mentésre, amíg meg nem nyomja a Mentés gombot.",
+    "found": "{count, plural, =0 {Még nincs javaslat} one {1 javaslat} other {# javaslat}} {pages, plural, one {1 oldalról} other {# oldalról}}",
+    "nothingRead": "Egyik oldalt sem sikerült beolvasni. Ellenőrizze a címet, vagy válaszoljon a kérdésekre.",
+    "offers": "Amit az oldalai árulnak",
+    "noPrice": "Az oldalon nincs ár",
+    "otherCurrency": "Az oldalon {currency} pénznemben szerepel, ezért az árat Önre bízzuk",
+    "pagesSkipped": "Be nem olvasott oldalak",
+    "record": "{count, plural, one {A kijelölt válasz mentése} other {A # kijelölt válasz mentése}}",
+    "recording": "Mentés…",
+    "recordNote": "Vegye ki a jelölést mindenből, ami nem helyes. Az interjú csak a hiányzókat kérdezi, és bármelyik válasz később módosítható.",
+    "recorded": "{count, plural, =0 {Semmi sem lett mentve} one {1 válasz mentve} other {# válasz mentve}}",
+    "notRecorded": "{count, plural, one {1 már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.} other {# már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.}}",
+    "continue": "Az interjú folytatása",
+    "failed": "Ez nem sikerült. Próbálja újra egy pillanat múlva.",
+    "yes": "Igen",
+    "no": "Nem"
   }
 }
