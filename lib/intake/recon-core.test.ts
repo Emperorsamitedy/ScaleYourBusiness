@@ -66,8 +66,8 @@ describe("links", () => {
   });
 
   it("caps the owner's links", () => {
-    const many = Array.from({ length: 9 }, (_, i) => `site${i}.com`);
-    const own = candidateUrls(many).filter((u) => /site\d\.com\/$/.test(u));
+    const many = Array.from({ length: 14 }, (_, i) => `site${i}.com`);
+    const own = candidateUrls(many).filter((u) => /site\d+\.com\/$/.test(u));
     expect(own).toHaveLength(RECON_CAPS.max_links);
   });
 });

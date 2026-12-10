@@ -76,3 +76,20 @@
   font-size: 13px;
   opacity: 0.8;
 }
+.rc-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+.rc-remove {
+  font: inherit;
+  font-size: 13px;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 10px 4px;
+  opacity: 0.8;
+}

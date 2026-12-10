@@ -13,6 +13,8 @@ interface Proposal {
   prompt: string;
   input_type: string;
   wire: unknown;
+  /** A choice in the interview's own words, from the server. */
+  display: string | null;
   quote: string;
   source_url: string;
 }
@@ -47,8 +49,12 @@ const humanize = (code: string) => {
   return w.charAt(0).toUpperCase() + w.slice(1);
 };
 
+/** The owner's links: as many as they have, up to what one read takes (specs/recon-v1.md R5). */
+const MAX_LINKS = 10;
+
 function shown(p: Proposal, yes: string, no: string): string {
   if (typeof p.wire === "boolean") return p.wire ? yes : no;
+  if (p.display !== null) return p.display;
   if (Array.isArray(p.wire)) return p.wire.map((c) => humanize(String(c))).join(", ");
   if (p.input_type === "single_select") return humanize(String(p.wire));
   return String(p.wire);
@@ -56,7 +62,7 @@ function shown(p: Proposal, yes: string, no: string): string {
 
 export function ReconScreen() {
   const t = useTranslations("recon");
-  const [links, setLinks] = useState<string[]>(["", "", ""]);
+  const [links, setLinks] = useState<string[]>(["", ""]);
   const [busy, setBusy] = useState<"read" | "record" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -151,21 +157,45 @@ export function ReconScreen() {
           }}
         >
           {links.map((l, i) => (
-            <label key={i} htmlFor={`rc-link-${i}`}>
-              {i === 0 ? t("website") : t("other")}
-              <input
-                id={`rc-link-${i}`}
-                type="text"
-                inputMode="url"
-                autoComplete={i === 0 ? "url" : "off"}
-                placeholder={i === 0 ? "yourshop.com" : t("otherHint")}
-                value={l}
-                onChange={(e) =>
-                  setLinks((all) => all.map((x, j) => (j === i ? e.target.value : x)))
-                }
-              />
-            </label>
+            <div className="rc-link" key={i}>
+              <label htmlFor={`rc-link-${i}`}>
+                {i === 0 ? t("website") : t("other")}
+                <input
+                  id={`rc-link-${i}`}
+                  type="text"
+                  inputMode="url"
+                  autoComplete={i === 0 ? "url" : "off"}
+                  placeholder={i === 0 ? "yourshop.com" : t("otherHint")}
+                  value={l}
+                  onChange={(e) =>
+                    setLinks((all) => all.map((x, j) => (j === i ? e.target.value : x)))
+                  }
+                />
+              </label>
+              {i > 0 && (
+                <button
+                  type="button"
+                  className="rc-remove"
+                  onClick={() => setLinks((all) => all.filter((_, j) => j !== i))}
+                >
+                  {t("removeLink")}
+                </button>
+              )}
+            </div>
           ))}
+          {links.length < MAX_LINKS ? (
+            <p>
+              <button
+                type="button"
+                className="gs-btn"
+                onClick={() => setLinks((all) => [...all, ""])}
+              >
+                {t("addLink")}
+              </button>
+            </p>
+          ) : (
+            <p className="gs-note">{t("linksFull")}</p>
+          )}
           <p className="gs-acts">
             <button
               type="submit"

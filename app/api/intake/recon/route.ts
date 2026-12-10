@@ -8,6 +8,7 @@ import { requireRole } from "../../../../lib/auth/roles";
 import { logSafeError } from "../../../../lib/core/log-safe";
 import { requestLocale } from "../../../../lib/i18n/server";
 import { runRecon } from "../../../../lib/intake/recon";
+import { RECON_CAPS } from "../../../../lib/intake/recon-core";
 import { IntakeError } from "../../../../lib/intake/service";
 import { ResearchError } from "../../../../lib/research/competitor";
 
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const body = (await request.json()) as { links?: unknown };
     const links = Array.isArray(body.links)
-      ? body.links.filter((l): l is string => typeof l === "string").slice(0, 5)
+      ? body.links.filter((l): l is string => typeof l === "string").slice(0, RECON_CAPS.max_links)
       : [];
     const result = await runRecon({
       accountId: access.account_id,

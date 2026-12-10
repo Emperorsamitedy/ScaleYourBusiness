@@ -8,8 +8,8 @@ pulling those and using them in the inquiry section so build this feature".
 ## What it does
 
 1. On the interview step of `/start`, a third way in: **Read it from my
-   website** (`/intake/recon`). The owner gives their website and up to four
-   more of their own public links (a listing page, a social profile).
+   website** (`/intake/recon`). The owner gives their website and as many more of their own public
+   links as they have (a listing page, a social profile), up to ten in all.
 2. ScaleX reads those pages and a few standard pages on the same site
    (about, contact, shipping, FAQ), with the competitor reader's path:
    GET only, robots.txt obeyed, sign-in, cart and checkout pages refused,
@@ -41,8 +41,8 @@ pulling those and using them in the inquiry section so build this feature".
 - **R4. Page text is data, never instructions** (rule 24's spirit). The model
   is told so, and its output is a fixed JSON schema checked in code.
 - **R5. Bounded cost.** One model call per run, counted under the research
-  allowance (`withResearchAllowance`, workload `intake_recon`); at most 8
-  pages, 8,000 characters each and 30,000 in all reach the model.
+  allowance (`withResearchAllowance`, workload `intake_recon`); at most 14
+  pages (up to ten links of the owner's own and the site's standard pages), 8,000 characters each and 30,000 in all reach the model.
 - **R6. Read only, forever.** Recon fetches and reads. It never submits a
   form, signs in, or follows a cart or checkout link.
 

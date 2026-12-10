@@ -12022,8 +12022,8 @@
     "read": "Oldalaim beolvasása",
     "reading": "Oldalai beolvasása…",
     "skip": "Inkább válaszolok a kérdésekre",
-    "promise": "Csak a megadott oldalakat és ugyanazon webhely néhány szokásos oldalát olvassuk (rólunk, kapcsolat, szállítás). Semmi sem kerül mentésre, amíg meg nem nyomja a Mentés gombot.",
-    "found": "{count, plural, =0 {Még nincs javaslat} one {1 javaslat} other {# javaslat}} {pages, plural, one {1 oldalról} other {# oldalról}}",
+    "promise": "Csak a megadott oldalakat és ugyanazon webhely néhány szokásos oldalát olvassuk (rólunk, szállítás, GYIK). Semmi sem kerül mentésre, amíg meg nem nyomja a Mentés gombot.",
+    "found": "{count, plural, =0 {Még nincs javaslat} one {# javaslat} other {# javaslat}} {pages, plural, one {# oldalról} other {# oldalról}}",
     "nothingRead": "Egyik oldalt sem sikerült beolvasni. Ellenőrizze a címet, vagy válaszoljon a kérdésekre.",
     "offers": "Amit az oldalai árulnak",
     "noPrice": "Az oldalon nincs ár",
@@ -12032,11 +12032,14 @@
     "record": "{count, plural, one {A kijelölt válasz mentése} other {A # kijelölt válasz mentése}}",
     "recording": "Mentés…",
     "recordNote": "Vegye ki a jelölést mindenből, ami nem helyes. Az interjú csak a hiányzókat kérdezi, és bármelyik válasz később módosítható.",
-    "recorded": "{count, plural, =0 {Semmi sem lett mentve} one {1 válasz mentve} other {# válasz mentve}}",
-    "notRecorded": "{count, plural, one {1 már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.} other {# már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.}}",
+    "recorded": "{count, plural, =0 {Semmi sem lett mentve} one {# válasz mentve} other {# válasz mentve}}",
+    "notRecorded": "{count, plural, one {# már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.} other {# már meg volt válaszolva vagy nem vonatkozik Önre, ezért változatlan maradt.}}",
     "continue": "Az interjú folytatása",
     "failed": "Ez nem sikerült. Próbálja újra egy pillanat múlva.",
     "yes": "Igen",
-    "no": "Nem"
+    "no": "Nem",
+    "addLink": "Újabb oldal hozzáadása",
+    "removeLink": "Eltávolítás",
+    "linksFull": "Egy beolvasás ennél több oldalt nem olvas."
   }
 }

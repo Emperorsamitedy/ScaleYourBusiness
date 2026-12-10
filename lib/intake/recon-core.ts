@@ -28,14 +28,14 @@ export const RECON_QUESTIONS: readonly string[] = [
 /** R5: what may reach the model. */
 export const RECON_CAPS = {
   /** Links the owner may give, their website included. */
-  max_links: 5,
+  max_links: 10,
   /** Pages read in one run, robots.txt not counted. */
-  max_pages: 8,
+  max_pages: 14,
   max_page_chars: 8_000,
   max_total_chars: 30_000,
   max_offers: 20,
   /** A quote shorter than this proves nothing. */
-  min_quote_chars: 3,
+  min_quote_chars: 8,
 } as const;
 
 /** The standard pages most shops and service sites have, tried after the owner's own links. */
@@ -57,6 +57,8 @@ export interface ReconQuestion {
   prompt: string;
   input_type: string;
   codes: readonly string[];
+  /** Each code in the reader's language, as the interview words it. */
+  labels?: Readonly<Record<string, string>>;
 }
 
 /** One page read, as the model and the checks see it. */
@@ -72,6 +74,8 @@ export interface ReconProposal {
   input_type: string;
   /** The wire the interview's own submitAnswer takes. */
   wire: unknown;
+  /** A choice in the interview's own words; null for yes/no (the screen words it) and text. */
+  display: string | null;
   /** The words on the page this came from. */
   quote: string;
   source_url: string;
@@ -270,11 +274,18 @@ export function checkProposals(
     }
     if (wire === null) continue;
     done.add(q.id);
+    const label = (c: string) => q.labels?.[c] ?? c;
     out.push({
       question_id: q.id,
       prompt: q.prompt,
       input_type: q.input_type,
       wire,
+      display:
+        typeof wire === "string" && q.input_type === "single_select"
+          ? label(wire)
+          : Array.isArray(wire)
+            ? wire.map((c) => label(String(c))).join(", ")
+            : null,
       quote: String(got.quote).trim(),
       source_url: source,
     });

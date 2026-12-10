@@ -10,6 +10,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { bankQuestions, bankVersions } from "../../db/schema";
+import { englishLabel } from "../bank/english-labels";
 import { loadBankWords } from "../bank/words";
 import { toDecimalString } from "../core/money";
 import type { PageFetcher as GuardedFetch } from "../site/fetch";
@@ -48,7 +49,13 @@ import {
   reconSchema,
   reconUserMessage,
 } from "./recon-core";
-import { IntakeError, reportingCurrency, submitAnswer, submitEntities } from "./service";
+import {
+  IntakeError,
+  humanizeCode,
+  reportingCurrency,
+  submitAnswer,
+  submitEntities,
+} from "./service";
 
 /** Honest about who we are and why (R6); robots.txt groups match on "SYB". */
 export const RECON_USER_AGENT =
@@ -88,15 +95,30 @@ export async function loadReconQuestions(locale: AppLocale = "en"): Promise<Reco
   for (const q of rows.filter((r) => wanted.has(r.id))) {
     const spec = q.input as InputSpec;
     const en = (q.prompt as { en?: string } | null)?.en ?? q.id;
+    const vocab =
+      (spec.type === "single_select" || spec.type === "multi_select") && spec.vocabulary_id
+        ? spec.vocabulary_id
+        : null;
+    const codes = vocab ? await vocabularyCodes(vocab) : [];
+    // The interview's own words for each code (lib/intake/service optionsFor).
+    const labels: Record<string, string> = {};
+    for (const code of codes) {
+      labels[code] = words.option(
+        vocab as string,
+        code,
+        spec.option_labels?.[code]?.en?.trim() ||
+          englishLabel(vocab as string, code) ||
+          humanizeCode(code),
+        q.id,
+      );
+    }
     out.push({
       id: q.id,
       writes_to: q.writes_to,
       prompt: words.prompt(q.id, en),
       input_type: spec.type,
-      codes:
-        (spec.type === "single_select" || spec.type === "multi_select") && spec.vocabulary_id
-          ? await vocabularyCodes(spec.vocabulary_id)
-          : [],
+      codes,
+      labels,
     });
   }
   return out.sort((a, b) => naturalIdCompare(a.id, b.id));
@@ -237,6 +259,7 @@ export async function runRecon(args: {
       prompt: webQ.prompt,
       input_type: webQ.input_type,
       wire: host,
+      display: null,
       quote: site,
       source_url: site,
     });
