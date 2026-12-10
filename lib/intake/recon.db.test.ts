@@ -10,7 +10,6 @@ import { accounts, businessProfiles, fieldRecords, offers } from "../../db/schem
 import { loadBank } from "../bank/loader";
 import type { ReconLlm, ReconReader } from "./recon";
 import { confirmRecon, runRecon } from "./recon";
-import { schemaKey } from "./recon-core";
 import { bootstrapIntake, submitAnswer } from "./service";
 
 let accountId: string;
@@ -29,13 +28,16 @@ const reader: ReconReader = async (urls) => ({
 
 const llm: ReconLlm = async () =>
   JSON.stringify({
-    [schemaKey("1.1")]: { value: "Kineglow", quote: "Kineglow. Walk in." },
-    [schemaKey("1.2")]: { value: "ecommerce_store", quote: "Motion sensor lights shipped" },
-    [schemaKey("1.3")]: {
-      value: "Motion sensor lights shipped across the US.",
-      quote: "Motion sensor lights shipped across the US",
-    },
-    [schemaKey("6.1b")]: { value: "Invented answer", quote: "this sentence is on no page" },
+    answers: [
+      { question: "1.1", value: "Kineglow", quote: "Kineglow. Walk in." },
+      { question: "1.2", value: "ecommerce_store", quote: "Motion sensor lights shipped" },
+      {
+        question: "1.3",
+        value: "Motion sensor lights shipped across the US.",
+        quote: "Motion sensor lights shipped across the US",
+      },
+      { question: "6.1b", value: "Invented answer", quote: "this sentence is on no page" },
+    ],
     offers: [],
   });
 

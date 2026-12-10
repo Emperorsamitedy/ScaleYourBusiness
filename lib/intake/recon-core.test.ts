@@ -11,7 +11,6 @@ import {
   pageOf,
   reconSchema,
   reconUserMessage,
-  schemaKey,
 } from "./recon-core";
 
 const Q: ReconQuestion[] = [
@@ -77,7 +76,7 @@ describe("R2: nothing invented", () => {
   it("keeps a proposal whose quote occurs on a read page, and names that page", () => {
     expect(pageOf("support@KINEGLOW.com", PAGES)).toBe("https://kineglow.com/pages/contact");
     const out = checkProposals(
-      { [schemaKey("1.1")]: { value: "Kineglow", quote: "Kineglow — Walk in" } },
+      { answers: [{ question: "1.1", value: "Kineglow", quote: "Kineglow — Walk in" }] },
       Q,
       PAGES,
     );
@@ -93,8 +92,10 @@ describe("R2: nothing invented", () => {
   it("drops a proposal whose quote is on no page, or too short to prove anything", () => {
     const out = checkProposals(
       {
-        [schemaKey("1.1")]: { value: "Lumen Ltd", quote: "Lumen Ltd since 1998" },
-        [schemaKey("8.3a")]: { value: true, quote: "Jo" },
+        answers: [
+          { question: "1.1", value: "Lumen Ltd", quote: "Lumen Ltd since 1998" },
+          { question: "8.3a", value: "yes", quote: "Jo" },
+        ],
       },
       Q,
       PAGES,
@@ -105,13 +106,19 @@ describe("R2: nothing invented", () => {
   it("keeps only the question's own codes", () => {
     const out = checkProposals(
       {
-        [schemaKey("1.2")]: { value: "space_agency", quote: "Motion sensor lights" },
-        [schemaKey("9.3a")]: { value: ["email", "carrier_pigeon"], quote: "Email us" },
+        answers: [
+          { question: "1.2", value: "space_agency", quote: "Motion sensor lights" },
+          { question: "9.3a", value: "email, carrier_pigeon", quote: "Email us" },
+          { question: "8.3a", value: "yes", quote: "Join our newsletter" },
+        ],
       },
       Q,
       PAGES,
     );
-    expect(out.map((p) => [p.question_id, p.wire])).toEqual([["9.3a", ["email"]]]);
+    expect(out.map((p) => [p.question_id, p.wire])).toEqual([
+      ["9.3a", ["email"]],
+      ["8.3a", true],
+    ]);
   });
 
   it("returns nothing for output that is not an object", () => {
@@ -169,12 +176,22 @@ describe("offers", () => {
 });
 
 describe("R4, R5: the model's input and output are fixed", () => {
-  it("builds a closed schema with the questions' codes and no entity lists", () => {
+  it("builds a closed schema that names only the questions recon may answer", () => {
     const schema = reconSchema(Q, ["physical"]);
     expect(schema.additionalProperties).toBe(false);
-    expect(Object.keys(schema.properties)).toContain(schemaKey("1.2"));
-    expect(Object.keys(schema.properties)).not.toContain(schemaKey("3.1"));
-    expect(JSON.stringify(schema.properties[schemaKey("1.2")])).toContain("ecommerce_store");
+    const ids = schema.properties.answers.items.properties.question.enum;
+    expect(ids).toContain("1.2");
+    expect(ids).not.toContain("3.1");
+  });
+
+  it("has no nullable or union-typed field (structured outputs allow at most 16; found live)", () => {
+    const json = JSON.stringify(reconSchema(Q, ["physical"]));
+    expect(json).not.toContain("anyOf");
+    expect(json).not.toMatch(/"type":\[/);
+  });
+
+  it("names every question's codes to the model", () => {
+    expect(reconUserMessage(Q, PAGES)).toContain("1.2 (one code; codes: ecommerce_store, cafe)");
   });
 
   it("caps what reaches the model", () => {
