@@ -787,3 +787,9 @@ the defaults to its five open questions; the defaults are taken as D91.
   confirmed proposal is the owner's statement (owner_input, 0.75) with a note
   naming the page, not web_research at 0.5, because the owner has read it and
   said yes; an unconfirmed one is never written (conversation-channel §3).
+- **D106. A marked test store's report is free** (TASKS-PHASE7.md TS-3). The
+  owner said on 2026-12-10, of the team's own test stores, "this is me my test
+  acc so it gotta be free mate". This widens D100 by one thing: the report's
+  payment step. The mark is already the operator's record that a business is
+  ours, set on /ops with a name and a reason, so it needs no second flag. No
+  payment row is written, so a free report is never counted as revenue.

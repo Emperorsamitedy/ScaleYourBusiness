@@ -11,7 +11,8 @@ import { resolveAccess } from "../../../lib/auth/access";
 import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
 import { type NextRequest, NextResponse } from "next/server";
 import { DiagnosisError } from "../../../lib/diagnosis/findings";
-import { hasPaidReport, paymentsConfigured } from "../../../lib/billing/stripe";
+import { reportAccess } from "../../../lib/billing/report-gate";
+import { paymentsConfigured } from "../../../lib/billing/stripe";
 import { ReportError, generateReport, latestReport } from "../../../lib/report/service";
 import { requireRole } from "../../../lib/auth/roles";
 import type { Access } from "../../../lib/auth/access";
@@ -89,12 +90,21 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // already has a report keeps access to it (the cost guard returns the
     // existing one); what payment buys is the expensive generation.
     if (paymentsConfigured()) {
-      const paid = await hasPaidReport(session.profile_id);
-      const existing = await latestReport(session.profile_id);
-      if (!paid && !existing) {
+      const access = await reportAccess(session.profile_id);
+      if (access === "payment_required") {
         return NextResponse.json(
           { error: "the report needs to be paid for first", payment_required: true },
           { status: 402 },
+        );
+      }
+      // D106: logged, so a free test-store report is never mistaken for a paid one.
+      if (access === "test_store") {
+        console.log(
+          JSON.stringify({
+            event: "report_gate_test_store",
+            account_id: session.account_id,
+            profile_id: session.profile_id,
+          }),
         );
       }
     } else {

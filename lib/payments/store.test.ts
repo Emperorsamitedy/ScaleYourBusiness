@@ -89,16 +89,25 @@ const input = (over: Partial<PaymentDraftInput> = {}): PaymentDraftInput => ({
   ...over,
 });
 
-const draft = (
+const draft = async (
   s: { account_id: string; profile_id: string },
   over: Partial<PaymentDraftInput> = {},
-) =>
-  draftPaymentProposal({
+) => {
+  const d = await draftPaymentProposal({
     profileId: s.profile_id,
     accountId: s.account_id,
     input: input(over),
     now: NOW,
   });
+  // The draft is dated NOW (a fixed day), but a decision reads the real
+  // clock, so the 30-day expiry passed on 2026-12-08 and the tests that
+  // decide failed. Keep each one open: these tests are not about expiry.
+  await db
+    .update(proposals)
+    .set({ expires_at: new Date(Date.now() + 86_400_000).toISOString() })
+    .where(eq(proposals.id, d.proposal_id));
+  return d;
+};
 
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);

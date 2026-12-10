@@ -237,6 +237,11 @@ later mistake it for the shadow period having run.
       mark returns the store to shadow, and a wrong OPS_KEY answers like a missing
       route. The tier's ceiling, the stop, the watching block, ComplianceGate,
       `SESSION_D_REAL_WRITES` and each write consent are untouched.
+- [x] **TS-3** (owner, 2026-12-10: "this is me my test acc so it gotta be free
+      mate") A marked test store opens its diagnosis report without the payment
+      step (`app/api/report/route.ts`, logged as `report_gate_test_store`, D106).
+      Only the payment step is skipped: the report is the same Opus report, under
+      the same cost guard, and an unmarked business still pays.
 - [ ] **Owner** After the test, remove the mark on /ops for each store.
 
 The same day the owner set the social cadence ("vids gotta get posted and tracked
