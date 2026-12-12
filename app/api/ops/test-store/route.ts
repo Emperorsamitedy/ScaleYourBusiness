@@ -4,8 +4,9 @@
 // The form on /ops posts here: the OPS_KEY, the operator's name, and either
 // a sign-in email with a reason (mark every operating business under it) or
 // one business's id (unmark it). A wrong key answers like a missing route.
-// A marked store skips the 30-day shadow and the sole-trader ceiling and
-// nothing else; every action still waits for its yes. Back to /ops after.
+// A marked store skips the 30-day shadow, the sole-trader ceiling, the watch
+// and the report's payment, and nothing else; every action still waits for
+// its yes. Back to /ops after.
 
 import { type NextRequest, NextResponse } from "next/server";
 import { secretMatches } from "../../../../lib/core/secret-compare";

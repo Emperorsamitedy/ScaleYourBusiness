@@ -5439,6 +5439,7 @@
     },
     "lede": {
       "watching": "Su negocio ya está en marcha, así que un cambio apresurado podría costarle ventas. Lex primero aprende cómo es una semana normal.",
+      "testStore": "Normalmente Lex observaría primero un negocio como este. Es una tienda de prueba, así que Lex sugiere cambios desde ya. Cada uno espera su sí.",
       "instant": "Todavía no hay nada en marcha que un cambio pueda romper, así que Lex sugiere cambios desde la primera lectura. Cada uno espera su sí."
     },
     "override": "{kind, select, shorten {Lex sugirió {from, plural, one {# semana} many {# semanas} other {# semanas}}; usted eligió {to, plural, one {# semana} many {# semanas} other {# semanas}}.} other {Lex sugirió {from, plural, one {# semana} many {# semanas} other {# semanas}}; usted pidió {to, plural, one {# semana} many {# semanas} other {# semanas}}.}}",
@@ -5465,6 +5466,7 @@
       "fewOrders": "Aún casi no hay pedidos",
       "noRevenue": "Aún no hay ventas",
       "noStaff": "Nadie más trabaja en el negocio",
+      "testStore": "Está marcada como una de nuestras tiendas de prueba",
       "noAds": "Sin anuncios de pago",
       "new": "Menos de tres meses en marcha",
       "notTrading": "Aún no está en marcha",

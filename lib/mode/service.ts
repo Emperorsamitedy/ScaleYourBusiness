@@ -7,6 +7,7 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "../../db";
 import { modeDecisions, watchActivity } from "../../db/schema";
 import { recordDayZero } from "../care/day-zero";
+import { isTestStore } from "../ladder/test-store";
 import { assembleInputs } from "./inputs";
 import type { DeferredRuling, ModeRuling } from "./decide";
 import { decideMode } from "./decide";
@@ -41,6 +42,8 @@ export interface ModeDecisionRow {
   confidence: number;
   owner_override: OwnerOverride | null;
   review_at: string;
+  /** Set by modeInForce only: the rule said watch, and the test-store mark waives it. */
+  test_store?: true;
 }
 
 function toRow(r: typeof modeDecisions.$inferSelect): ModeDecisionRow {
@@ -68,6 +71,19 @@ export async function latestDecision(profileId: string): Promise<ModeDecisionRow
     .orderBy(desc(modeDecisions.decided_at))
     .limit(1);
   return row ? toRow(row) : null;
+}
+
+/**
+ * The mode a business is actually treated under: what every block and every
+ * screen asks. It is the latest decision, except that a marked test store
+ * (TS-4, the owner 2026-12-12; lib/ladder/test-store) skips the watch, so it
+ * reads as instant. The stored decision is never changed: removing the mark
+ * brings the rest of the watch straight back. latestDecision stays the record.
+ */
+export async function modeInForce(profileId: string): Promise<ModeDecisionRow | null> {
+  const decision = await latestDecision(profileId);
+  if (decision?.mode !== "watching" || !(await isTestStore(profileId))) return decision;
+  return { ...decision, mode: "instant", watch_weeks: null, test_store: true };
 }
 
 export type DecisionOutcome =

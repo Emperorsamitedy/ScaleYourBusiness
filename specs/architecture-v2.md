@@ -793,3 +793,12 @@ the defaults to its five open questions; the defaults are taken as D91.
   payment step. The mark is already the operator's record that a business is
   ours, set on /ops with a name and a reason, so it needs no second flag. No
   payment row is written, so a free report is never counted as revenue.
+- **D107. A marked test store skips the watch** (TASKS-PHASE7.md TS-4). Asked on
+  2026-12-12 whether marked test stores may skip it, the owner said "Yes, build
+  it" and "yeah skip the watch". This widens D100 by one more rule (rule 15's
+  watch; its emergency stop is untouched), because the team's whole paid test
+  would otherwise run inside the watch. The mode rule still rules and its decision
+  is still stored; `modeInForce` reads it as instant while the mark stands. Rule
+  12, the stop, the hard limits, ComplianceGate, the tier's ceiling,
+  `SESSION_D_REAL_WRITES` and every consent are unchanged, and no other business
+  is affected.

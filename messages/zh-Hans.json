@@ -5439,6 +5439,7 @@
     },
     "lede": {
       "watching": "您的企业已经在运营，仓促的改动可能让您损失销售。Lex 会先弄清一周的正常情况。",
+      "testStore": "像这样的企业，Lex 通常会先观察。这是一家测试店铺，所以 Lex 会立即提出更改建议。每一项仍等您同意。",
       "instant": "目前还没有任何改动可能破坏的东西，所以 Lex 从第一次读取起就提出建议。每一项仍等您同意。"
     },
     "override": "{kind, select, shorten {Lex 建议观察 {from, plural, other {# 周}}；您选择了 {to, plural, other {# 周}}。} other {Lex 建议观察 {from, plural, other {# 周}}；您要求延长到 {to, plural, other {# 周}}。}}",
@@ -5465,6 +5466,7 @@
       "fewOrders": "目前几乎还没有订单",
       "noRevenue": "还没有销售",
       "noStaff": "企业里没有其他人工作",
+      "testStore": "已标记为我们自己的测试店铺",
       "noAds": "没有投放付费广告",
       "new": "经营不到三个月",
       "notTrading": "尚未开始经营",

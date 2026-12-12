@@ -329,13 +329,15 @@ export const REACH: readonly ReachEntry[] = [
     screen: "How Lex works",
     read_action: null,
     load: async ({ profileId }) => {
-      const { latestDecision } = await import("../mode/service");
-      const d = await latestDecision(profileId);
+      const { modeInForce } = await import("../mode/service");
+      const d = await modeInForce(profileId);
       if (!d) return ["No mode decided yet: nothing may be carried out for this business."];
       return [
         d.mode === "watching"
           ? `Watching until ${day(d.review_at)}: requests and execution are blocked until then.`
-          : `Mode: ${d.mode}.`,
+          : d.test_store
+            ? "This is a marked test store, so the watch is skipped: suggestions and actions are open, each on the owner's yes."
+            : `Mode: ${d.mode}.`,
       ];
     },
   },

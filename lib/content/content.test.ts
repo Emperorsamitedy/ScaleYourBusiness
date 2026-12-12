@@ -8,7 +8,7 @@
 
 import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import * as disclosureModule from "./disclosure";
 import {
@@ -25,6 +25,7 @@ import {
   users,
   utterances,
 } from "../../db/schema";
+import { loadBank } from "../bank/loader";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -113,6 +114,12 @@ const limitsLlm: LimitLlm = async () => ({
 const fakeDraft: DraftLlm = async ({ system }) => ({
   text: `Real fireplace, not perfume counter. The Ember Candle is back on the bench this week. [voice:${system.includes("Emberworks") ? "card" : "missing"}]`,
 });
+
+// The goals read the bank's vocabularies. CI starts with an empty database, so
+// the file loads its own rather than relying on another file having run first.
+beforeAll(async () => {
+  await loadBank("specs/question-bank-v1.json");
+}, 60_000);
 
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);
@@ -374,6 +381,17 @@ describe("the watch holds every content proposal", () => {
     const later = new Date(Date.now() + 26 * 7 * 86_400_000);
     expect(await contentWatchUntil(s.profile_id, later)).toBeNull();
     const shot = await proposeShotList(s.profile_id, { limitLlm: limitsLlm, now: later });
+    expect(shot.status).toBe("pending");
+  });
+
+  it("a marked test store proposes during the watch, and still waits for a yes (TS-4)", async () => {
+    const s = await watched(6);
+    await db
+      .update(businessProfiles)
+      .set({ test_store_since: new Date().toISOString() })
+      .where(eq(businessProfiles.id, s.profile_id));
+    expect(await contentWatchUntil(s.profile_id)).toBeNull();
+    const shot = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
     expect(shot.status).toBe("pending");
   });
 });

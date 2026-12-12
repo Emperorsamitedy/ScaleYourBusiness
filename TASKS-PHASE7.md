@@ -242,6 +242,14 @@ later mistake it for the shadow period having run.
       step (`app/api/report/route.ts`, logged as `report_gate_test_store`, D106).
       Only the payment step is skipped: the report is the same Opus report, under
       the same cost guard, and an unmarked business still pays.
+- [x] **TS-4** (owner, 2026-12-12: "Yes, build it", then "yeah skip the watch")
+      A marked test store skips the 4 to 8 week watch. Its paid run (28 December to
+      24 January) fell wholly inside the watch, so ScaleX could have proposed and
+      posted nothing during the test. `modeInForce` (`lib/mode/service.ts`) and
+      `careState` are the two places that say whether the watch applies, and every
+      block and screen asks one of them. The stored decision isn't changed, so
+      removing the mark brings the rest of the watch back. This replaces "the
+      watching block" in TS-2's list; every action still needs its yes (D107).
 - [ ] **Owner** After the test, remove the mark on /ops for each store.
 
 The same day the owner set the social cadence ("vids gotta get posted and tracked

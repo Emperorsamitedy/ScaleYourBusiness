@@ -266,10 +266,10 @@ export default async function OpsPage({
           our own test stores
         </span>
         <p className="auth-copy">
-          A business marked here skips the 30-day shadow and the sole-trader ceiling, so a new,
-          unregistered test store can act from its first day. Nothing else changes: every action
-          still waits for a yes, and the stop, the watch and each write consent hold. Mark a store
-          before approving anything on it.
+          A business marked here skips the 30-day shadow, the sole-trader ceiling and the 4 to 8
+          week watch, and opens its report without paying, so a new, unregistered test store can act
+          from its first day. Nothing else changes: every action still waits for a yes, and the stop
+          and each write consent hold. Removing the mark brings the rest of the watch back.
         </p>
         {params.test_store && (
           <p className="auth-copy" role="status">

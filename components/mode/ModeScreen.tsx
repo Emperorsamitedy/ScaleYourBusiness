@@ -213,7 +213,7 @@ export function ModeScreen() {
     <main className="screen md-screen">
       <PageHead kicker={KICKER} title={title(decision, tr)}>
         <p className="md-lede">
-          {tr(watching ? "lede.watching" : "lede.instant")}
+          {tr(decision.test_store ? "lede.testStore" : watching ? "lede.watching" : "lede.instant")}
           {said && <> {said}</>}
         </p>
       </PageHead>

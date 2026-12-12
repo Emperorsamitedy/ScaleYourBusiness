@@ -68,7 +68,7 @@ import {
   liveScheduleLlm,
 } from "../hours/schedule";
 import type { InputSpec } from "../interviewer/harness/answers";
-import { latestDecision } from "../mode/service";
+import { modeInForce } from "../mode/service";
 import { coerceParsedValue } from "../parser/coerce";
 import { isDynamicVocabulary } from "../profile/dynamic-vocab";
 import type { FieldRecordRow } from "../profile/field-codec";
@@ -1189,7 +1189,7 @@ const connectionHandler: Handler = {
 /* ── the two that become proposals ── */
 
 async function watchingLink(ctx: Ctx, entry: CatalogueEntry): Promise<Prepared | null> {
-  const decision = await latestDecision(ctx.profileId);
+  const decision = await modeInForce(ctx.profileId);
   if (decision?.mode !== "watching") return null;
   return linkOnly(
     entry,
@@ -1203,7 +1203,7 @@ async function watchingLink(ctx: Ctx, entry: CatalogueEntry): Promise<Prepared |
  * drafted before the watch began must not queue anything once it runs.
  */
 async function watchRefusal(ctx: Ctx): Promise<string | null> {
-  const decision = await latestDecision(ctx.profileId);
+  const decision = await modeInForce(ctx.profileId);
   if (decision?.mode !== "watching") return null;
   return `Not queued: I'm watching until ${decision.review_at.slice(0, 10)}, and nothing can be queued while the watch runs.`;
 }

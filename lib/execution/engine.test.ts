@@ -24,6 +24,7 @@ import {
 } from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
 import { connectForExecution, expectedExecutionScopes } from "./connections";
+import { markTestStores, unmarkTestStore } from "../ladder/test-store";
 import { approveProposal, createProposal } from "../proposals/service";
 import type { ProposalRow } from "../proposals/service";
 import type { ExecutionRefused } from "./engine";
@@ -152,6 +153,44 @@ describe("P3-09 — the watching block (step 67)", () => {
     const s = await fresh("none");
     const p = await approved(s);
     await expect(run(p.id)).rejects.toMatchObject({ code: "no_mode_decision" });
+    expect(fixtureExecuteCalls()).toBe(0);
+  });
+
+  // TS-4 (the owner, 2026-12-12): the team's own marked test stores skip the watch.
+  const mark = async (s: { user_id: string }) => {
+    const [u] = await db.select({ email: users.email }).from(users).where(eq(users.id, s.user_id));
+    return markTestStores({ email: u!.email, actor: "Sam", reason: "the dropshipping test" });
+  };
+
+  it("a marked test store runs an approved action and its undo during the watch", async () => {
+    const s = await fresh("watching");
+    await mark(s);
+    const p = await approved(s);
+    const done = await run(p.id);
+    expect(done.status).toBe("succeeded");
+    const undone = await undoExecution({
+      executionId: done.id,
+      provider: fixtureExecutor,
+      userId: s.user_id,
+    });
+    expect(undone.status).toBe("undone");
+  });
+
+  it("the mark never stands in for the owner's yes, and removing it brings the watch back", async () => {
+    const s = await fresh("watching");
+    await mark(s);
+    const pending = await createProposal({
+      profile_id: s.profile_id,
+      module: "diagnosis",
+      action: { kind: "operations_change", summary: "pending" },
+      scenario,
+      reversibility: { level: "easy", if_you_change_your_mind: "undo it" },
+      expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+    });
+    await expect(run(pending.id)).rejects.toMatchObject({ code: "not_approved" });
+    const p = await approved(s);
+    await unmarkTestStore({ profileId: s.profile_id, actor: "Sam" });
+    await expect(run(p.id)).rejects.toMatchObject({ code: "watching" });
     expect(fixtureExecuteCalls()).toBe(0);
   });
 });

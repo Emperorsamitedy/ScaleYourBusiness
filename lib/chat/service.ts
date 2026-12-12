@@ -65,7 +65,7 @@ import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
-import { latestDecision } from "../mode/service";
+import { modeInForce } from "../mode/service";
 import { buildFactSheet } from "../profile/factsheet";
 import type { ClassifyLlm } from "../proposals/generate";
 import { coerceKind, liveClassifyLlm } from "../proposals/generate";
@@ -567,7 +567,7 @@ const liveReach = (profileId: string, accountId: string, role: Role): Promise<st
 
 /** §5: during the watch the channel is read and write only: the sentence, or null. */
 async function watchBlock(profileId: string): Promise<string | null> {
-  const decision = await latestDecision(profileId);
+  const decision = await modeInForce(profileId);
   if (decision?.mode !== "watching") return null;
   return (
     `I can't take requests while I'm watching: the watch runs to ${decision.review_at.slice(0, 10)} ` +

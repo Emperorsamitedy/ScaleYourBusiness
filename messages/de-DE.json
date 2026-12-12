@@ -5439,6 +5439,7 @@
     },
     "lede": {
       "watching": "Ihr Unternehmen läuft bereits, eine voreilige Änderung könnte also Umsatz kosten. Lex lernt zuerst, wie eine normale Woche aussieht.",
+      "testStore": "Normalerweise würde Lex ein Unternehmen wie dieses zuerst beobachten. Dies ist ein Testshop, daher schlägt Lex sofort Änderungen vor. Jede wartet auf Ihr Ja.",
       "instant": "Noch läuft nichts, was eine Änderung kaputtmachen könnte, daher schlägt Lex ab der ersten Auswertung Änderungen vor. Jede wartet auf Ihr Ja."
     },
     "override": "{kind, select, shorten {Lex hat {from, plural, one {# Woche} other {# Wochen}} vorgeschlagen; Sie haben {to, plural, one {# Woche} other {# Wochen}} gewählt.} other {Lex hat {from, plural, one {# Woche} other {# Wochen}} vorgeschlagen; Sie wollten {to, plural, one {# Woche} other {# Wochen}}.}}",
@@ -5465,6 +5466,7 @@
       "fewOrders": "Noch kaum Bestellungen",
       "noRevenue": "Noch keine Verkäufe",
       "noStaff": "Niemand sonst arbeitet im Unternehmen",
+      "testStore": "Als einer unserer eigenen Testshops markiert",
       "noAds": "Keine bezahlten Anzeigen",
       "new": "Seit weniger als drei Monaten im Geschäft",
       "notTrading": "Noch nicht im Geschäft",

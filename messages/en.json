@@ -5439,6 +5439,7 @@
     },
     "lede": {
       "watching": "Your business is already running, so a hasty change could cost sales. Lex first learns what a normal week looks like.",
+      "testStore": "Lex would normally watch a business like this first. This one is a test store, so Lex suggests changes straight away. Each one still waits for your yes.",
       "instant": "Nothing is running yet that a change could break, so Lex suggests changes from the first read. Each one still waits for your yes."
     },
     "override": "{kind, select, shorten {Lex suggested {from, plural, one {# week} other {# weeks}}; you chose {to, plural, one {# week} other {# weeks}}.} other {Lex suggested {from, plural, one {# week} other {# weeks}}; you asked for {to, plural, one {# week} other {# weeks}}.}}",
@@ -5465,6 +5466,7 @@
       "fewOrders": "Hardly any orders yet",
       "noRevenue": "No sales yet",
       "noStaff": "Nobody else works in the business",
+      "testStore": "It’s marked as one of our own test stores",
       "noAds": "No paid ads running",
       "new": "Trading for under three months",
       "notTrading": "Not trading yet",

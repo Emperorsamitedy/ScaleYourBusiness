@@ -21,7 +21,7 @@ import { logSafeError } from "../../../lib/core/log-safe";
 import { countStoppedReads } from "../../../lib/connectors/service";
 import { countPausedExecutionConnections } from "../../../lib/execution/connections";
 import type { SizeBand } from "../../../lib/core/size-features";
-import { latestDecision } from "../../../lib/mode/service";
+import { modeInForce } from "../../../lib/mode/service";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../../../lib/profile/size-band";
 import { watchDays } from "../../../lib/watch/watch-view";
 import { stockApplies } from "../../../lib/stock/load";
@@ -159,7 +159,7 @@ export async function GET(): Promise<NextResponse> {
             isNull(fieldRecords.superseded_at),
           ),
         ),
-      latestDecision(profileId),
+      modeInForce(profileId),
       db
         .select({ n: count() })
         .from(supportTickets)

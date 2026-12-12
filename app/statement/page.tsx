@@ -28,7 +28,7 @@ import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
-import { latestDecision } from "../../lib/mode/service";
+import { modeInForce } from "../../lib/mode/service";
 import { watchDays } from "../../lib/watch/watch-view";
 import "../plain.css";
 
@@ -88,7 +88,7 @@ export default async function StatementPage({
   const [s, leaks, decision] = await Promise.all([
     monthlyStatement(access.profile_id, month),
     leaksOf(access.profile_id),
-    latestDecision(access.profile_id),
+    modeInForce(access.profile_id),
   ]);
   const monthWords = new Intl.DateTimeFormat(locale, {
     month: "long",

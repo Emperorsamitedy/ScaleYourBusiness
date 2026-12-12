@@ -8,11 +8,12 @@
 // does would end before either let one real action through.
 //
 // A business an operator marks here, on /ops with their name and a reason,
-// is exempt from those two rules, and its report needs no payment (D106,
-// app/api/report/route.ts), and from nothing else:
+// is exempt from those two rules, its report needs no payment (D106,
+// app/api/report/route.ts), and it skips the watch (TS-4, D107, the owner
+// 2026-12-12; lib/mode/service.ts modeInForce). Nothing else is loosened:
 //   - rule 12 holds: every action still needs its recorded yes;
-//   - the tier's ceiling, the emergency stop, the watching block, the
-//     ComplianceGate, SESSION_D_REAL_WRITES and each write consent hold;
+//   - the tier's ceiling, the emergency stop, the ComplianceGate,
+//     SESSION_D_REAL_WRITES and each write consent hold;
 //   - a station is still raised only on the ledger's evidence, so a marked
 //     store sits at station 3 (asks first), never 4, until it has earned it.
 //

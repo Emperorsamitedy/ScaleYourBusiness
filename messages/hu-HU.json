@@ -5439,6 +5439,7 @@
     },
     "lede": {
       "watching": "A vállalkozása már működik, így egy elhamarkodott változtatás eladásokba kerülhet. Lex előbb megtanulja, milyen egy átlagos hét.",
+      "testStore": "Lex egy ilyen vállalkozást rendszerint előbb figyelne. Ez egy tesztbolt, ezért Lex azonnal javasol változtatásokat. Mindegyik az Ön igenjére vár.",
       "instant": "Még semmi sem működik, amit egy változtatás elronthatna, ezért Lex az első átnézéstől javasol. Mindegyik az Ön igenjére vár."
     },
     "override": "{kind, select, shorten {Lex {from} hét figyelést javasolt; Ön {to} hetet választott.} other {Lex {from} hét figyelést javasolt; Ön {to} hetet kért.}}",
@@ -5465,6 +5466,7 @@
       "fewOrders": "Még alig van rendelés",
       "noRevenue": "Még nincs eladás",
       "noStaff": "Senki más nem dolgozik a vállalkozásban",
+      "testStore": "Saját tesztboltunkként van megjelölve",
       "noAds": "Nincs fizetett hirdetés",
       "new": "Kevesebb mint három hónapja működik",
       "notTrading": "Még nem működik",
