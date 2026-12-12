@@ -2118,6 +2118,10 @@
       "matchedTo": "已匹配到 <b>{label}</b>",
       "notMatched": "尚未匹配",
       "suggested": "{title}（建议）",
+      "notOnSale": {
+        "archived": "{title}，已归档",
+        "unpublished": "{title}，未发布"
+      },
       "noneOfThese": "都不是",
       "saving": "正在保存…",
       "confirm": "确认",

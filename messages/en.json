@@ -2118,6 +2118,10 @@
       "matchedTo": "matched to <b>{label}</b>",
       "notMatched": "not matched yet",
       "suggested": "{title} (suggested)",
+      "notOnSale": {
+        "archived": "{title}, archived",
+        "unpublished": "{title}, not published"
+      },
       "noneOfThese": "None of these",
       "saving": "saving…",
       "confirm": "Confirm",

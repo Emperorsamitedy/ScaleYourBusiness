@@ -49,6 +49,7 @@ import type {
   SyncFailedLine,
   SyncProgressLine,
 } from "../../lib/connectors/sync-stream";
+import { notOnSale } from "../../lib/connectors/item-status";
 import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stream";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
@@ -276,6 +277,11 @@ function MappingPanel({ connection }: { connection: Connection }) {
   }
 
   const unmatchedCount = view.unmapped_items.length;
+  /** A product's name, saying so when it isn't on sale: an old copy can share a live one's name. */
+  const named = (ref: string, title: string): string => {
+    const why = notOnSale(view.items.find((i) => i.ref === ref)?.status ?? null);
+    return why === null ? title : t(`mapping.notOnSale.${why}`, { title });
+  };
   return (
     <div className="cn-mapping">
       <Fold>
@@ -289,7 +295,10 @@ function MappingPanel({ connection }: { connection: Connection }) {
               <span className="cn-map-offer">{entity.name}</span>
               {entity.mapped !== null ? (
                 <span className="cn-map-state">
-                  {t.rich("mapping.matchedTo", { ...bold, label: entity.mapped.label_raw })}
+                  {t.rich("mapping.matchedTo", {
+                    ...bold,
+                    label: named(entity.mapped.ref, entity.mapped.label_raw),
+                  })}
                 </span>
               ) : entity.no_match ? (
                 <span className="cn-map-state">{t(`mapping.${kind}.noMatch`)}</span>
@@ -312,14 +321,16 @@ function MappingPanel({ connection }: { connection: Connection }) {
                   <option value="">{t(`mapping.${kind}.choose`)}</option>
                   {entity.suggestion !== null && (
                     <option value={entity.suggestion.ref}>
-                      {t("mapping.suggested", { title: entity.suggestion.title })}
+                      {t("mapping.suggested", {
+                        title: named(entity.suggestion.ref, entity.suggestion.title),
+                      })}
                     </option>
                   )}
                   {view.items
                     .filter((i) => i.ref !== entity.suggestion?.ref)
                     .map((i) => (
                       <option key={i.ref} value={i.ref}>
-                        {i.title}
+                        {named(i.ref, i.title)}
                       </option>
                     ))}
                   <option value={NONE}>{t("mapping.noneOfThese")}</option>

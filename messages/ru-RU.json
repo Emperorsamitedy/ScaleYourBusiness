@@ -2118,6 +2118,10 @@
       "matchedTo": "сопоставлено с <b>{label}</b>",
       "notMatched": "пока не сопоставлено",
       "suggested": "{title} (рекомендуется)",
+      "notOnSale": {
+        "archived": "{title}, в архиве",
+        "unpublished": "{title}, не опубликован"
+      },
       "noneOfThese": "Ничего из этого",
       "saving": "сохранение…",
       "confirm": "Подтвердить",

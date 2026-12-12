@@ -2118,6 +2118,10 @@
       "matchedTo": "párosítva ezzel: <b>{label}</b>",
       "notMatched": "még nincs párosítva",
       "suggested": "{title} (javasolt)",
+      "notOnSale": {
+        "archived": "{title}, archivált",
+        "unpublished": "{title}, nincs közzétéve"
+      },
       "noneOfThese": "Egyik sem",
       "saving": "mentés…",
       "confirm": "Megerősítés",

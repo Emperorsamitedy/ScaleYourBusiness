@@ -39,6 +39,7 @@ import {
   suggestMatches,
   titleSimilarity,
 } from "./mapping";
+import { notOnSale } from "./item-status";
 import { isMeasuredSource } from "./measured";
 import { createShopifyProvider } from "./providers/shopify";
 import type { FakeShopifyOrder } from "./providers/shopify-fake";
@@ -171,6 +172,32 @@ describe("P2-15 — suggesting matches, without a model", () => {
       ["a", "p1"],
       ["b", "p2"],
     ]);
+  });
+
+  it("suggests the product on sale over an archived copy with the same name, whichever is older", () => {
+    const pick = (older: string | null, newer: string | null) =>
+      suggestMatches(
+        [{ entity_id: "a", name: "Luggage Scale" }],
+        [
+          { ref: "p1", title: "Luggage Scale", status: older },
+          { ref: "p2", title: "Luggage Scale", status: newer },
+        ],
+      ).map((s) => s.item.ref);
+    expect(pick("ARCHIVED", "ACTIVE")).toEqual(["p2"]);
+    expect(pick("ACTIVE", "ARCHIVED")).toEqual(["p1"]);
+    expect(pick("draft", "publish")).toEqual(["p2"]);
+    // Nothing on sale: still suggested, and the screen says it is archived.
+    expect(pick("ARCHIVED", "ARCHIVED")).toEqual(["p1"]);
+  });
+
+  it("reads a status it doesn't know as on sale, never as archived", () => {
+    expect(notOnSale("ARCHIVED")).toBe("archived");
+    expect(notOnSale("DRAFT")).toBe("unpublished");
+    expect(notOnSale("ACTIVE")).toBeNull();
+    expect(notOnSale("UNLISTED")).toBeNull();
+    expect(notOnSale("publish")).toBeNull();
+    expect(notOnSale("something_new")).toBeNull();
+    expect(notOnSale(null)).toBeNull();
   });
 });
 

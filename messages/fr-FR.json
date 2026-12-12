@@ -2118,6 +2118,10 @@
       "matchedTo": "associé à <b>{label}</b>",
       "notMatched": "pas encore associé",
       "suggested": "{title} (suggéré)",
+      "notOnSale": {
+        "archived": "{title}, archivé",
+        "unpublished": "{title}, non publié"
+      },
       "noneOfThese": "Aucun de ceux-ci",
       "saving": "enregistrement…",
       "confirm": "Confirmer",
