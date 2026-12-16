@@ -9,7 +9,7 @@ export const STATIONS = [1, 2, 3, 4] as const;
 
 /** The kinds of action a row belongs to, in the order the screen shows them. */
 export const GROUPS: readonly { key: string; capabilities: readonly string[] }[] = [
-  { key: "posts", capabilities: ["meta_publish", "tiktok_publish"] },
+  { key: "posts", capabilities: ["meta_publish", "tiktok_publish", "instagram_publish"] },
   { key: "ads", capabilities: ["meta_ads", "tiktok_ads", "google_ads"] },
   {
     key: "customers",

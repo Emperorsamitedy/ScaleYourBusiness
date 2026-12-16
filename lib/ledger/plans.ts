@@ -89,6 +89,8 @@ export const PROVIDER_CAPABILITY: Readonly<Record<string, PlanCapability>> = {
   tiktok_ads: "tiktok_ads",
   tiktok_publish: "tiktok_post",
   meta_publish: "meta_post",
+  // 2026-12-15: an Instagram post through Instagram's own sign-in is a Meta post, measured the same.
+  instagram_publish: "meta_post",
   email_campaign: "email_campaign",
   purchase_order: "purchase_order",
   followup_email: "deal_followup",

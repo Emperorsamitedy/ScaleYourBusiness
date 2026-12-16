@@ -2909,6 +2909,72 @@
       },
       "readback": "Um zu sehen, wie Ihre öffentlichen Beiträge ankommen, liest dieselbe Anmeldung außerdem:"
     },
+    "instagram": {
+      "status": {
+        "connected": "verbunden",
+        "paused": "pausiert",
+        "failed": "fehlgeschlagen",
+        "disconnected": "getrennt"
+      },
+      "consentedOn": "eingewilligt am {day} · {status}",
+      "notGranted": "nicht erteilt",
+      "notSetUpYet": "noch nicht eingerichtet",
+      "connect": "Verbinden",
+      "close": "Schließen",
+      "keepIt": "Behalten",
+      "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
+      "typeToConfirm": "Geben Sie zur Bestätigung <b>{phrase}</b> ein",
+      "before": "Bevor es funktioniert",
+      "sectionLabel": "Instagram, angemeldet mit Instagram · eine eigene Einwilligung",
+      "label": "Posten auf Instagram (angemeldet mit Instagram)",
+      "title": {
+        "on": "Erteilt: ScaleX postet auf Instagram, was Sie freigeben",
+        "off": "Aus. Über die eigene Anmeldung von Instagram wird nichts gepostet."
+      },
+      "disconnectFailed": "Das Trennen hat nicht geklappt.",
+      "connected": "Instagram ist angemeldet, und Ihre Einwilligung ist erfasst.",
+      "youCancelled": "Sie haben auf der Seite von Instagram abgebrochen. Es wurde nichts verbunden.",
+      "disconnected": "Getrennt. Der Zugriff von ScaleX auf Instagram ist hier gelöscht. Um ScaleX auch bei Instagram zu entfernen, öffnen Sie die Einstellungen von Instagram und entfernen Sie es aus der Liste der Apps dort.",
+      "fact": {
+        "status": "Status",
+        "account": "Instagram-Konto",
+        "undo": "einen Beitrag entfernen",
+        "noUndo": "nur in der Instagram-App"
+      },
+      "trade": "Die Anmeldung mit Instagram braucht keine Facebook-Seite, aber Instagram lässt ScaleX einen so erstellten Beitrag nicht löschen. Über Facebook kann ScaleX einen Beitrag wieder entfernen.",
+      "needs": {
+        "professional": "Das Instagram-Konto ist ein professionelles Konto, umgestellt in den Einstellungen von Instagram. Eine Facebook-Seite ist nicht nötig.",
+        "tester": "Solange die Meta-App von ScaleX im Testbetrieb ist, wird das Konto dort als Instagram-Tester hinzugefügt und nimmt die Einladung in den Einstellungen von Instagram an.",
+        "password": "Die Anmeldung erfolgt auf der eigenen Seite von Instagram, mit Benutzername und Passwort des Kontos. ScaleX sieht das Passwort nie."
+      },
+      "notSetUp": "Noch nicht eingerichtet: Die Schlüssel der Instagram-App von ScaleX fehlen. Bis dahin kann auf diesem Weg nichts gepostet werden.",
+      "disconnectAsk": "ScaleX postet auf diesem Weg nicht mehr auf Instagram. Bereits gepostete Beiträge bleiben.",
+      "disconnecting": "Wird getrennt…",
+      "yesDisconnect": "Ja, trennen",
+      "disconnect": "Trennen",
+      "disconnectNote": "Trennen löscht den Zugriff von ScaleX hier sofort. Beiträge auf Instagram bleiben dort. Um ScaleX auch bei Instagram zu entfernen, öffnen Sie die Einstellungen von Instagram und entfernen Sie es aus der Liste der Apps dort.",
+      "instagramScreen": "Instagram zeigt dann seine eigene Anmeldeseite. Melden Sie sich dort mit Benutzername und Passwort des Kontos an, erlauben Sie das Posten, und Sie kommen hierher zurück. ScaleX sieht das Passwort nie.",
+      "opening": "Instagram wird geöffnet…",
+      "signIn": "Mit Instagram anmelden und das Posten erlauben",
+      "nothingWritten": "Nichts wird gepostet, bevor Sie es freigeben. ScaleX liest nur den Namen und die Kennung des Kontos.",
+      "readback": "Um das Konto zu benennen und die Anmeldung gültig zu halten, liest dieselbe Anmeldung außerdem:",
+      "reason": {
+        "start_here": "Starten Sie die Instagram-Anmeldung auf der Seite „Verbindungen“ von ScaleX, mit der Schaltfläche dort. An Instagram wurde nichts gesendet.",
+        "signed_out": "Zuerst bei ScaleX anmelden, danach erneut mit Instagram anmelden.",
+        "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An Instagram wurde nichts gesendet.",
+        "unavailable": "Die Anmeldung mit Instagram ist noch nicht eingerichtet.",
+        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "already_connected": "Instagram ist bereits angemeldet. Trennen Sie es zuerst, um ein anderes Konto zu nutzen.",
+        "start_again": "Diese Instagram-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbindungen“ neu.",
+        "foreign": "Diese Instagram-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
+        "instagram_error": "Die Instagram-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
+        "scope": "Instagram hat nicht genau das erteilt, was ScaleX anfragt. Erlauben Sie auf der Seite von Instagram alles Aufgeführte und versuchen Sie es erneut.",
+        "not_professional": "Dieses Instagram-Konto ist ein privates Konto. Stellen Sie es in den Einstellungen von Instagram auf ein professionelles Konto um. Danach ist eine erneute Anmeldung nötig.",
+        "instagram_refused": "Instagram hat die Anmeldung abgelehnt. Es wurde nichts verbunden.",
+        "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
+        "generic": "Die Instagram-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · lesen und handeln, eine Einwilligung",
       "label": "TikTok-Anzeigenverwaltung",

@@ -121,6 +121,34 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
           },
         ],
       },
+      // 2026-12-15, the owner ("Yes, build it"): Instagram posting through
+      // Instagram's own sign-in, beside meta_publish. Meta's delete exists
+      // only through Facebook Login, so the one op is IRREVERSIBLE.
+      instagram_publish: {
+        label: "Instagram posting (signed in with Instagram)",
+        write_scopes: ["instagram_business_content_publish"],
+        readback_scopes: ["instagram_business_basic"],
+        operations: [
+          {
+            op: "publish_ig_media",
+            description:
+              "Publish an approved post or Reel to the Instagram account you signed in with.",
+            reversible: false,
+          },
+        ],
+        consent: [
+          {
+            scope: "instagram_business_content_publish",
+            grant: "instagram_business_content_publish",
+            why: "ScaleX may publish posts and Reels to the Instagram account you sign in with, each one only after you approve it.",
+          },
+          {
+            scope: "instagram_business_content_publish",
+            grant: "instagram_business_content_publish",
+            why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+          },
+        ],
+      },
       // 2026-11-08, the owner's override ("should be done by today"): TikTok
       // posting. One write scope, one IRREVERSIBLE op (TikTok's API can't
       // delete a post), two consent lines on that scope: what SYB may do, and
@@ -750,6 +778,12 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
   it("TikTok posting: the one op is labelled irreversible — TikTok's API has no delete", () => {
     const ops = EXECUTION_SCOPE_REGISTRY.tiktok_publish.operations;
     expect(ops.map((o) => o.op)).toEqual(["publish_tiktok_video"]);
+    for (const o of ops) expect(o.reversible).toBe(false);
+  });
+
+  it("Instagram login: the one op is labelled irreversible — delete is Facebook Login only", () => {
+    const ops = EXECUTION_SCOPE_REGISTRY.instagram_publish.operations;
+    expect(ops.map((o) => o.op)).toEqual(["publish_ig_media"]);
     for (const o of ops) expect(o.reversible).toBe(false);
   });
 

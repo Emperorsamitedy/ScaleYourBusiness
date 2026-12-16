@@ -24,6 +24,7 @@ import { businessProfiles, contentItems } from "../../db/schema";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { parseMetaExecutionCredential } from "../execution/providers/meta";
 import { parseTikTokCredential } from "../execution/providers/tiktok";
+import { INSTAGRAM_PROVIDER, parseInstagramCredential } from "../execution/providers/instagram";
 import { DEFAULT_POSTING_HOUR, postingClock } from "../market/buyers";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -57,6 +58,16 @@ export const PUBLISH_UNDO = "ScaleX deletes the post; Meta keeps no copy.";
 export const TIKTOK_PUBLISH_UNDO =
   "TikTok doesn't let apps delete a post, so ScaleX can't take it down: delete it in the TikTok app.";
 
+/**
+ * 2026-12-15: Instagram's own sign-in has no delete, so an Instagram post
+ * going out that way is labelled irreversible ("hard") before approval.
+ */
+export const INSTAGRAM_LOGIN_PUBLISH_UNDO =
+  "Instagram doesn't let ScaleX delete a post made through Instagram's own sign-in, so ScaleX can't take it down: delete it in the Instagram app.";
+
+/** The route an Instagram publish proposal takes: Facebook Login (Meta) or Instagram's own sign-in. */
+export const INSTAGRAM_LOGIN_ROUTE = "instagram_login";
+
 export type PublishPlatform = "facebook" | "instagram" | "tiktok";
 
 /** channel_platform vocabulary value → what publishing needs for it (Meta, and TikTok since 2026-11-08). */
@@ -74,6 +85,11 @@ export const PUBLISH_PLATFORMS: Readonly<
 /** The connected TikTok account's id (2026-11-08). */
 export interface TikTokAssets {
   open_id: string;
+}
+
+/** The Instagram account signed in through Instagram's own sign-in (2026-12-15). */
+export interface InstagramLoginAssets {
+  ig_user_id: string;
 }
 
 /** Item kinds that are published as posts. Shot lists are filmed; emails are sent elsewhere. */
@@ -100,10 +116,11 @@ export interface ReadinessItem {
 }
 
 export type Readiness =
-  { ok: true; platform: PublishPlatform; target: PublishTarget } | { ok: false; reason: string };
+  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: "instagram_login" }
+  | { ok: false; reason: string };
 
 type Check =
-  | { ok: true; platform: PublishPlatform; target: PublishTarget }
+  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: "instagram_login" }
   | { ok: false; block: PublishBlock };
 
 /** A refusal as its code and values (L-4c). */
@@ -117,6 +134,8 @@ type ReadinessArgs = {
   assets: MetaAssets | null;
   /** The connected TikTok account, when there is one. */
   tiktok?: TikTokAssets | null;
+  /** The Instagram account from Instagram's own sign-in, when there is one (2026-12-15). */
+  instagramLogin?: InstagramLoginAssets | null;
   zone: string | null;
   zoneReason?: string;
 };
@@ -158,8 +177,16 @@ function check(args: ReadinessArgs): Check {
     if (args.zone === null) return no("zone", { reason: args.zoneReason ?? ZONE_UNKNOWN });
     return { ok: true, platform: "tiktok", target: { open_id: tiktok.open_id } };
   }
-  if (assets === null) return no("connect", { platform: spec.label });
-  const id = spec.target === "page_id" ? assets.page_id : assets.ig_user_id;
+  // 2026-12-15: Instagram through Instagram's own sign-in, when Meta has no Instagram account.
+  const igLogin = args.instagramLogin ?? null;
+  const viaInstagramLogin =
+    platform === "instagram" && igLogin !== null && (assets === null || assets.ig_user_id === null);
+  if (assets === null && !viaInstagramLogin) return no("connect", { platform: spec.label });
+  const id = viaInstagramLogin
+    ? (igLogin as InstagramLoginAssets).ig_user_id
+    : spec.target === "page_id"
+      ? (assets as MetaAssets).page_id
+      : (assets as MetaAssets).ig_user_id;
   if (id === null) return no("noInstagram");
   if (spec.needs_media && item.media_path === null)
     return no("needsMedia", { platform: spec.label });
@@ -168,7 +195,12 @@ function check(args: ReadinessArgs): Check {
   }
   if (item.scheduled_for === null) return no("noDate");
   if (args.zone === null) return no("zone", { reason: args.zoneReason ?? ZONE_UNKNOWN });
-  return { ok: true, platform: platform as PublishPlatform, target: { [spec.target]: id } };
+  return {
+    ok: true,
+    platform: platform as PublishPlatform,
+    target: { [spec.target]: id },
+    ...(viaInstagramLogin ? { route: "instagram_login" as const } : {}),
+  };
 }
 
 function localMs(at: Date, zone: string): number {
@@ -218,6 +250,15 @@ export async function tiktokAssets(accountId: string): Promise<TikTokAssets | nu
   const row = await activeExecutionConnection(accountId, "tiktok_publish");
   if (!row || row.status !== "connected") return null;
   return { open_id: parseTikTokCredential(executionSecret(row)).open_id };
+}
+
+/** The Instagram account from Instagram's own sign-in, id only, or null (2026-12-15). */
+export async function instagramLoginAssets(
+  accountId: string,
+): Promise<InstagramLoginAssets | null> {
+  const row = await activeExecutionConnection(accountId, INSTAGRAM_PROVIDER);
+  if (!row || row.status !== "connected") return null;
+  return { ig_user_id: parseInstagramCredential(executionSecret(row)).ig_user_id };
 }
 
 /** The channel_platform value behind an item, from the planned slot's channel. */
@@ -272,6 +313,7 @@ export async function proposePublishing(
     .where(eq(businessProfiles.id, profileId));
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
+  const instagramLogin = profile ? await instagramLoginAssets(profile.account_id) : null;
   const zone = clock.zone;
 
   let limitsChecked = false;
@@ -284,6 +326,7 @@ export async function proposePublishing(
       platform: await itemPlatform(profileId, item.provenance),
       assets,
       tiktok,
+      instagramLogin,
       zone,
       ...(clock.zone === null ? { zoneReason: clock.reason ?? ZONE_UNKNOWN } : {}),
     });
@@ -310,6 +353,9 @@ export async function proposePublishing(
 
     const spec = PUBLISH_PLATFORMS[ready.platform];
     const isTikTok = ready.platform === "tiktok";
+    // 2026-12-15: Instagram's own sign-in has no delete — labelled like TikTok.
+    const viaInstagramLogin = ready.route === "instagram_login";
+    const irreversible = isTikTok || viaInstagramLogin;
     const hh = `${String(hour).padStart(2, "0")}:00`;
     const evidence = evidenceOf(item.provenance);
     const expires = Math.min(now.getTime() + PUBLISH_EXPIRY_DAYS * 86_400_000, publishAt.getTime());
@@ -329,6 +375,7 @@ export async function proposePublishing(
           publish_at: publishAt.toISOString(),
           disclosure: item.disclosure,
           evidence,
+          ...(viaInstagramLogin ? { route: INSTAGRAM_LOGIN_ROUTE } : {}),
           // TikTok's AI-generated content label goes on generated clips (rule 17).
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),
         },
@@ -352,7 +399,9 @@ export async function proposePublishing(
           case: "downside",
           statement: isTikTok
             ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the TikTok app."
-            : "It does nothing you can measure, and you can withdraw it at any time.",
+            : viaInstagramLogin
+              ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the Instagram app."
+              : "It does nothing you can measure, and you can withdraw it at any time.",
           profit_delta_monthly: null,
           formula: null,
         },
@@ -366,8 +415,11 @@ export async function proposePublishing(
         breakeven_condition: "no spend: the cost is your review time",
       } as never,
       // TikTok's API has no delete: labelled irreversible BEFORE approval (rule 16).
-      reversibility: isTikTok
-        ? { level: "hard", if_you_change_your_mind: TIKTOK_PUBLISH_UNDO }
+      reversibility: irreversible
+        ? {
+            level: "hard",
+            if_you_change_your_mind: isTikTok ? TIKTOK_PUBLISH_UNDO : INSTAGRAM_LOGIN_PUBLISH_UNDO,
+          }
         : { level: "easy", if_you_change_your_mind: PUBLISH_UNDO },
       expires_at: new Date(expires).toISOString(),
       blocked_by_limit: blockedBy,
@@ -409,6 +461,7 @@ export async function publishBlocks(
     .where(eq(businessProfiles.id, profileId));
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
+  const instagramLogin = profile ? await instagramLoginAssets(profile.account_id) : null;
   const tz = await postingClock(profileId);
   const notes: Record<string, PublishBlock> = {};
   for (const item of drafted) {
@@ -417,6 +470,7 @@ export async function publishBlocks(
       platform: await itemPlatform(profileId, item.provenance),
       assets,
       tiktok,
+      instagramLogin,
       zone: tz.zone,
       ...(tz.zone === null ? { zoneReason: tz.reason ?? ZONE_UNKNOWN } : {}),
     });

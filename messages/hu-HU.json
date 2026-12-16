@@ -2909,6 +2909,72 @@
       },
       "readback": "Hogy lássa, hogyan teljesítenek a nyilvános bejegyzései, ugyanez a bejelentkezés ezeket is olvassa:"
     },
+    "instagram": {
+      "status": {
+        "connected": "összekapcsolva",
+        "paused": "szüneteltetve",
+        "failed": "sikertelen",
+        "disconnected": "leválasztva"
+      },
+      "consentedOn": "hozzájárulás: {day} · {status}",
+      "notGranted": "nincs megadva",
+      "notSetUpYet": "még nincs beállítva",
+      "connect": "Összekapcsolás",
+      "close": "Bezárás",
+      "keepIt": "Megtartom",
+      "unreachable": "Nem értem el a szervert. Próbálja újra.",
+      "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
+      "before": "Mielőtt működik",
+      "sectionLabel": "Instagram, Instagram-bejelentkezéssel · külön hozzájárulás",
+      "label": "Közzététel Instagramon (Instagram-bejelentkezéssel)",
+      "title": {
+        "on": "Megadva: a ScaleX közzéteszi Instagramon, amit jóváhagy",
+        "off": "Kikapcsolva. Az Instagram saját bejelentkezésén keresztül semmi sem kerül ki."
+      },
+      "disconnectFailed": "A leválasztás nem sikerült.",
+      "connected": "Az Instagram-bejelentkezés kész, és a hozzájárulása rögzítve van.",
+      "youCancelled": "Az Instagram oldalán megszakította. Semmi sem lett összekapcsolva.",
+      "disconnected": "Leválasztva. A ScaleX hozzáférése az Instagramhoz itt törölve. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
+      "fact": {
+        "status": "állapot",
+        "account": "Instagram-fiók",
+        "undo": "bejegyzés levétele",
+        "noUndo": "csak az Instagram alkalmazásban"
+      },
+      "trade": "Az Instagram-bejelentkezéshez nem kell Facebook-oldal, de az Instagram nem engedi, hogy a ScaleX töröljön egy így készült bejegyzést. Facebookon keresztül a ScaleX le tud venni egy bejegyzést.",
+      "needs": {
+        "professional": "Az Instagram-fiók szakmai fiók, az Instagram beállításaiban átállítva. Facebook-oldal nem kell.",
+        "tester": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a fiókot Instagram-tesztelőként hozzáadják, és a fiók az Instagram beállításaiban elfogadja a meghívást.",
+        "password": "A bejelentkezés az Instagram saját oldalán történik, a fiók felhasználónevével és jelszavával. A ScaleX soha nem látja a jelszót."
+      },
+      "notSetUp": "Még nincs beállítva: a ScaleX Instagram-alkalmazásának kulcsai hiányoznak. Addig ezen az úton semmit sem lehet közzétenni.",
+      "disconnectAsk": "A ScaleX ezen az úton nem tesz közzé többet Instagramon. A már kint lévő bejegyzések maradnak.",
+      "disconnecting": "Leválasztás…",
+      "yesDisconnect": "Igen, leválasztom",
+      "disconnect": "Leválasztás",
+      "disconnectNote": "A leválasztás azonnal törli itt a ScaleX hozzáférését. Az Instagramon lévő bejegyzések ott maradnak. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
+      "instagramScreen": "Ezután az Instagram a saját bejelentkezési oldalát mutatja. Jelentkezzen be ott a fiók felhasználónevével és jelszavával, engedélyezze a közzétételt, és visszajut ide. A ScaleX soha nem látja a jelszót.",
+      "opening": "Az Instagram megnyitása…",
+      "signIn": "Bejelentkezés Instagrammal és a közzététel engedélyezése",
+      "nothingWritten": "Semmi sem kerül ki a jóváhagyása előtt. A ScaleX csak a fiók nevét és azonosítóját olvassa.",
+      "readback": "Hogy megnevezze a fiókot és érvényben tartsa a bejelentkezést, ugyanez a bejelentkezés ezt is olvassa:",
+      "reason": {
+        "start_here": "Indítsa az Instagram-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve az Instagramnak.",
+        "signed_out": "Előbb a ScaleX-be kell bejelentkeznie, utána újra az Instagrammal.",
+        "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve az Instagramnak.",
+        "unavailable": "Az Instagram-bejelentkezés még nincs beállítva.",
+        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "already_connected": "Az Instagram-bejelentkezés már megtörtént. Másik fiók használatához előbb válassza le.",
+        "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
+        "instagram_error": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
+        "scope": "Az Instagram nem pontosan azt adta meg, amit a ScaleX kér. Az Instagram oldalán engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
+        "not_professional": "Ez az Instagram-fiók személyes fiók. Állítsa át szakmai fiókra az Instagram beállításaiban, és utána ismételje meg a bejelentkezést.",
+        "instagram_refused": "Az Instagram elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
+        "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
+        "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · olvasás és cselekvés, egyetlen hozzájárulás",
       "label": "TikTok-hirdetéskezelés",

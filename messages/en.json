@@ -2909,6 +2909,72 @@
       },
       "readback": "To see how your public posts do, the same sign-in also reads:"
     },
+    "instagram": {
+      "status": {
+        "connected": "connected",
+        "paused": "paused",
+        "failed": "failed",
+        "disconnected": "disconnected"
+      },
+      "consentedOn": "consented {day} · {status}",
+      "notGranted": "not granted",
+      "notSetUpYet": "not set up yet",
+      "connect": "Connect",
+      "close": "Close",
+      "keepIt": "Keep it",
+      "unreachable": "I couldn't reach the server. Try again.",
+      "typeToConfirm": "To confirm, type <b>{phrase}</b>",
+      "before": "Before it works",
+      "sectionLabel": "Instagram, signed in with Instagram · a separate consent",
+      "label": "Instagram posting (signed in with Instagram)",
+      "title": {
+        "on": "Granted: ScaleX posts what you approve to Instagram",
+        "off": "Off. Nothing is posted through Instagram's own sign-in."
+      },
+      "disconnectFailed": "That didn't disconnect.",
+      "connected": "Instagram is signed in, and your consent is on record.",
+      "youCancelled": "You cancelled on Instagram's page. Nothing was connected.",
+      "disconnected": "Disconnected. ScaleX's access to Instagram is deleted here. To remove ScaleX on Instagram's side too, open Instagram's settings and remove it from the apps listed there.",
+      "fact": {
+        "status": "status",
+        "account": "Instagram account",
+        "undo": "taking a post down",
+        "noUndo": "only in the Instagram app"
+      },
+      "trade": "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through Facebook, ScaleX can take a post down again.",
+      "needs": {
+        "professional": "The Instagram account is a professional account, switched over in Instagram's settings. No Facebook Page is needed.",
+        "tester": "While ScaleX's Meta app is in testing, the account is added to it as an Instagram tester and accepts the invite in Instagram's settings.",
+        "password": "You sign in on Instagram's own page with the account's username and password. ScaleX never sees the password."
+      },
+      "notSetUp": "Not set up yet: ScaleX's Instagram app keys aren't in place. Until then, nothing can be posted this way.",
+      "disconnectAsk": "ScaleX stops posting to Instagram this way. Posts already there stay.",
+      "disconnecting": "Disconnecting…",
+      "yesDisconnect": "Yes, disconnect",
+      "disconnect": "Disconnect",
+      "disconnectNote": "Disconnecting deletes ScaleX's access here at once. Posts already on Instagram stay there. To remove ScaleX on Instagram's side too, open Instagram's settings and remove it from the apps listed there.",
+      "instagramScreen": "Instagram then shows its own sign-in page. Sign in there with the account's username and password, allow posting, and you come back here. ScaleX never sees the password.",
+      "opening": "Opening Instagram…",
+      "signIn": "Sign in with Instagram and allow posting",
+      "nothingWritten": "Nothing is posted until you approve it. ScaleX reads only the account's name and id.",
+      "readback": "To name the account and keep the sign-in working, the same sign-in also reads:",
+      "reason": {
+        "start_here": "Start the Instagram sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Instagram.",
+        "signed_out": "Sign in to ScaleX first, then sign in with Instagram again.",
+        "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Instagram.",
+        "unavailable": "Instagram sign-in isn't set up yet.",
+        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "already_connected": "Instagram is already signed in. Disconnect it first to use another account.",
+        "start_again": "That Instagram sign-in expired or was already used. Start again from Connections.",
+        "foreign": "That Instagram sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
+        "instagram_error": "Instagram sign-in didn't finish. Nothing was connected.",
+        "scope": "Instagram didn't grant exactly what ScaleX asks for. On Instagram's page, allow everything listed, then try again.",
+        "not_professional": "That Instagram account is a personal account. Switch it to a professional account in Instagram's settings, then sign in again.",
+        "instagram_refused": "Instagram refused the sign-in. Nothing was connected.",
+        "internal": "Something went wrong on our side. Nothing was connected.",
+        "generic": "Instagram sign-in didn't finish. Nothing was connected."
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · reading and acting, one consent",
       "label": "TikTok ad management",

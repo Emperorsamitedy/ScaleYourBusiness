@@ -2909,6 +2909,72 @@
       },
       "readback": "为了查看您公开帖子的表现，同一次登录还会读取："
     },
+    "instagram": {
+      "status": {
+        "connected": "已连接",
+        "paused": "已暂停",
+        "failed": "失败",
+        "disconnected": "已断开"
+      },
+      "consentedOn": "于 {day} 同意 · {status}",
+      "notGranted": "未授予",
+      "notSetUpYet": "尚未设置",
+      "connect": "连接",
+      "close": "关闭",
+      "keepIt": "保留",
+      "unreachable": "我无法连接到服务器。请重试。",
+      "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
+      "before": "开始使用之前",
+      "sectionLabel": "Instagram，使用 Instagram 登录 · 单独的同意",
+      "label": "发布到 Instagram（使用 Instagram 登录）",
+      "title": {
+        "on": "已授予：ScaleX 将您批准的内容发布到 Instagram",
+        "off": "已关闭。不会通过 Instagram 自己的登录发布任何内容。"
+      },
+      "disconnectFailed": "断开没有成功。",
+      "connected": "Instagram 已登录，您的同意已记录在案。",
+      "youCancelled": "您在 Instagram 的页面上取消了。没有连接任何内容。",
+      "disconnected": "已断开。ScaleX 对 Instagram 的访问权限已在这里删除。如果也要在 Instagram 那边移除 ScaleX，请打开 Instagram 的设置，从那里列出的应用中移除它。",
+      "fact": {
+        "status": "状态",
+        "account": "Instagram 账户",
+        "undo": "撤下帖子",
+        "noUndo": "只能在 Instagram 应用中进行"
+      },
+      "trade": "使用 Instagram 登录不需要 Facebook 主页，但 Instagram 不允许 ScaleX 删除这样发布的帖子。通过 Facebook，ScaleX 可以再撤下帖子。",
+      "needs": {
+        "professional": "该 Instagram 账户是专业账户，已在 Instagram 的设置中切换。不需要 Facebook 主页。",
+        "tester": "在 ScaleX 的 Meta 应用处于测试阶段时，需要把该账户添加为 Instagram 测试人员，并在 Instagram 的设置中接受邀请。",
+        "password": "您在 Instagram 自己的页面上用该账户的用户名和密码登录。ScaleX 永远看不到密码。"
+      },
+      "notSetUp": "尚未设置：ScaleX 的 Instagram 应用密钥还没有到位。在此之前，无法通过这种方式发布任何内容。",
+      "disconnectAsk": "ScaleX 将停止通过这种方式向 Instagram 发布。已经发布的帖子会保留。",
+      "disconnecting": "正在断开…",
+      "yesDisconnect": "是的，断开",
+      "disconnect": "断开",
+      "disconnectNote": "断开会立即删除 ScaleX 在这里的访问权限。Instagram 上已有的帖子会保留。如果也要在 Instagram 那边移除 ScaleX，请打开 Instagram 的设置，从那里列出的应用中移除它。",
+      "instagramScreen": "随后 Instagram 会显示它自己的登录页面。请在那里用该账户的用户名和密码登录，允许发布，然后您会回到这里。ScaleX 永远看不到密码。",
+      "opening": "正在打开 Instagram…",
+      "signIn": "使用 Instagram 登录并允许发布",
+      "nothingWritten": "在您批准之前不会发布任何内容。ScaleX 只读取该账户的名称和编号。",
+      "readback": "为了识别该账户并保持登录有效，同一次登录还会读取：",
+      "reason": {
+        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Instagram 登录。没有向 Instagram 发送任何内容。",
+        "signed_out": "请先登录 ScaleX，然后再次使用 Instagram 登录。",
+        "owner_only": "只有所有者才能授予或收回这项权限。没有向 Instagram 发送任何内容。",
+        "unavailable": "Instagram 登录尚未设置。",
+        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "already_connected": "Instagram 已经登录。请先断开它，再使用另一个账户。",
+        "start_again": "这次 Instagram 登录已过期或已被使用。请从“连接”重新开始。",
+        "foreign": "这次 Instagram 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
+        "instagram_error": "Instagram 登录没有完成。没有连接任何内容。",
+        "scope": "Instagram 没有恰好授予 ScaleX 申请的权限。请在 Instagram 的页面上允许列出的所有项目，然后重试。",
+        "not_professional": "这个 Instagram 账户是个人账户。请在 Instagram 的设置中把它切换为专业账户，然后重新登录。",
+        "instagram_refused": "Instagram 拒绝了这次登录。没有连接任何内容。",
+        "internal": "我们这边出了问题。没有连接任何内容。",
+        "generic": "Instagram 登录没有完成。没有连接任何内容。"
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · 读取与操作，一项同意",
       "label": "TikTok 广告管理",

@@ -2909,6 +2909,72 @@
       },
       "readback": "Pour voir comment vont vos publications publiques, la même connexion lit aussi :"
     },
+    "instagram": {
+      "status": {
+        "connected": "connecté",
+        "paused": "en pause",
+        "failed": "en échec",
+        "disconnected": "déconnecté"
+      },
+      "consentedOn": "consentement donné le {day} · {status}",
+      "notGranted": "non accordé",
+      "notSetUpYet": "pas encore configuré",
+      "connect": "Connecter",
+      "close": "Fermer",
+      "keepIt": "Le garder",
+      "unreachable": "Je n’ai pas pu joindre le serveur. Réessayez.",
+      "typeToConfirm": "Pour confirmer, saisissez <b>{phrase}</b>",
+      "before": "Avant que cela fonctionne",
+      "sectionLabel": "Instagram, connexion avec Instagram · un consentement à part",
+      "label": "Publication sur Instagram (connexion avec Instagram)",
+      "title": {
+        "on": "Accordé : ScaleX publie sur Instagram ce que vous validez",
+        "off": "Désactivé. Rien n’est publié par la connexion propre à Instagram."
+      },
+      "disconnectFailed": "La déconnexion n’a pas abouti.",
+      "connected": "Instagram est connecté, et votre consentement est enregistré.",
+      "youCancelled": "Vous avez annulé sur la page d’Instagram. Rien n’a été connecté.",
+      "disconnected": "Déconnecté. L’accès de ScaleX à Instagram est supprimé ici. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
+      "fact": {
+        "status": "état",
+        "account": "compte Instagram",
+        "undo": "retirer une publication",
+        "noUndo": "seulement dans l’app Instagram"
+      },
+      "trade": "La connexion avec Instagram ne demande pas de page Facebook, mais Instagram ne laisse pas ScaleX supprimer une publication faite ainsi. Par Facebook, ScaleX peut retirer une publication.",
+      "needs": {
+        "professional": "Le compte Instagram est un compte professionnel, basculé dans les réglages d’Instagram. Aucune page Facebook n’est nécessaire.",
+        "tester": "Tant que l’app Meta de ScaleX est en test, le compte y est ajouté comme testeur Instagram et accepte l’invitation dans les réglages d’Instagram.",
+        "password": "Vous vous connectez sur la page propre à Instagram avec le nom d’utilisateur et le mot de passe du compte. ScaleX ne voit jamais le mot de passe."
+      },
+      "notSetUp": "Pas encore configuré : les clés de l’app Instagram de ScaleX ne sont pas en place. D’ici là, rien ne peut être publié par cette voie.",
+      "disconnectAsk": "ScaleX cesse de publier sur Instagram par cette voie. Les publications déjà en ligne restent.",
+      "disconnecting": "Déconnexion…",
+      "yesDisconnect": "Oui, déconnecter",
+      "disconnect": "Déconnecter",
+      "disconnectNote": "La déconnexion supprime aussitôt l’accès de ScaleX ici. Les publications déjà sur Instagram y restent. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
+      "instagramScreen": "Instagram affiche alors sa propre page de connexion. Connectez-vous-y avec le nom d’utilisateur et le mot de passe du compte, autorisez la publication, et vous revenez ici. ScaleX ne voit jamais le mot de passe.",
+      "opening": "Ouverture d’Instagram…",
+      "signIn": "Se connecter avec Instagram et autoriser la publication",
+      "nothingWritten": "Rien n’est publié tant que vous ne l’avez pas validé. ScaleX lit seulement le nom et l’identifiant du compte.",
+      "readback": "Pour nommer le compte et garder la connexion valide, la même connexion lit aussi :",
+      "reason": {
+        "start_here": "Lancez la connexion avec Instagram depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Instagram.",
+        "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez-vous avec Instagram.",
+        "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Instagram.",
+        "unavailable": "La connexion avec Instagram n’est pas encore configurée.",
+        "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
+        "already_connected": "Instagram est déjà connecté. Déconnectez-le d’abord pour utiliser un autre compte.",
+        "start_again": "Cette connexion avec Instagram a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "foreign": "Cette connexion avec Instagram a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
+        "instagram_error": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté.",
+        "scope": "Instagram n’a pas accordé exactement ce que ScaleX demande. Sur la page d’Instagram, autorisez tout ce qui est listé, puis réessayez.",
+        "not_professional": "Ce compte Instagram est un compte personnel. Passez-le en compte professionnel dans les réglages d’Instagram, puis reconnectez-vous.",
+        "instagram_refused": "Instagram a refusé la connexion. Rien n’a été connecté.",
+        "internal": "Un problème est survenu de notre côté. Rien n’a été connecté.",
+        "generic": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté."
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · lire et agir, un seul consentement",
       "label": "Gestion des publicités TikTok",

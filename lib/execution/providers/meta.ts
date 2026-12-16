@@ -281,7 +281,30 @@ export function parseMetaExecutionCredential(
 interface Context {
   fetch: MetaExecFetch;
   sleep: (ms: number) => Promise<void>;
+  /**
+   * 2026-12-15: the Graph host. Unset = graph.facebook.com (Facebook Login).
+   * Instagram's own sign-in answers on graph.instagram.com, and a context
+   * pointed there may send only INSTAGRAM_LOGIN_REQUESTS.
+   */
+  graphOrigin?: string;
 }
+
+/** Instagram's own sign-in host (specs/instagram-login-api-v1.md). */
+export const INSTAGRAM_GRAPH_ORIGIN = "https://graph.instagram.com";
+
+/**
+ * 2026-12-15: the only requests a graph.instagram.com context may send —
+ * the Instagram publish path and its reads. No delete (Meta offers none
+ * through Instagram Login), no Page, no ad, no audio. Checked in metaCall.
+ */
+export const INSTAGRAM_LOGIN_REQUESTS: ReadonlySet<MetaExecRequest> = new Set<MetaExecRequest>([
+  "ig_container",
+  "ig_publish",
+  "ig_publishing_limit",
+  "ig_container_status",
+  "ig_media",
+  "ig_media_list",
+]);
 
 function backoffMs(attempt: number): number {
   return 1000 * 2 ** (attempt - 1) + Math.floor(Math.random() * 250);
@@ -296,8 +319,15 @@ function pathFor(which: MetaExecRequest, ids: Readonly<Record<string, string>>):
   return `/${META_EXEC_API_VERSION}${path}`;
 }
 
-function originFor(which: MetaExecRequest): string {
+/** Exported for the fence's tests: where one request goes for a context's host. */
+export function originFor(ctx: Pick<Context, "graphOrigin">, which: MetaExecRequest): string {
   const spec: MetaRequestSpec = META_EXEC_REQUESTS[which];
+  if (ctx.graphOrigin !== undefined) {
+    if (spec.origin === "rupload" || !INSTAGRAM_LOGIN_REQUESTS.has(which)) {
+      throw new Error(`meta: ${which} is never sent through Instagram's own sign-in`);
+    }
+    return ctx.graphOrigin;
+  }
   return spec.origin === "rupload" ? `${META_RUPLOAD_ORIGIN}/video-upload` : META_GRAPH_ORIGIN;
 }
 
@@ -579,7 +609,7 @@ async function metaCall(
   const method = META_EXEC_REQUESTS[which].method;
   const asBody = "bearer" in auth && method === "POST";
   const query = asBody ? "" : new URLSearchParams(params).toString();
-  const url = `${originFor(which)}${pathFor(which, ids)}${query ? `?${query}` : ""}`;
+  const url = `${originFor(ctx, which)}${pathFor(which, ids)}${query ? `?${query}` : ""}`;
   const init: MetaExecRequestInit =
     "bearer" in auth
       ? {
@@ -1762,9 +1792,42 @@ function logPublish(event: Record<string, unknown>): void {
   console.log(JSON.stringify({ event: "content_publish", ...event }));
 }
 
+/**
+ * 2026-12-15: which connection a publish provider runs on. Meta's own
+ * (Facebook Login: a Page and its Instagram, undo by deletion) or
+ * Instagram's own sign-in (Instagram only, and no delete: Meta offers
+ * none through Instagram Login, so the op is irreversible in the registry).
+ */
+export interface PublishVariant {
+  id: "meta_publish" | "instagram_publish";
+  platforms: readonly PublishPlatform[];
+  can_undo: boolean;
+  /** How the connection is named in a sentence: "the Meta connection". */
+  connection: string;
+}
+
+export const META_PUBLISH_VARIANT: PublishVariant = {
+  id: "meta_publish",
+  platforms: ["facebook", "instagram"],
+  can_undo: true,
+  connection: "the Meta connection",
+};
+
+export const INSTAGRAM_PUBLISH_VARIANT: PublishVariant = {
+  id: "instagram_publish",
+  platforms: ["instagram"],
+  can_undo: false,
+  connection: "the Instagram sign-in",
+};
+
+/** What withdrawing says when ScaleX can't delete the post (Instagram's own sign-in). */
+export const INSTAGRAM_LOGIN_NO_UNDO =
+  "Instagram doesn't let ScaleX delete a post made through Instagram's own sign-in, so ScaleX can't take it down: delete it in the Instagram app.";
+
 function publishProvider(
   ctx: Context,
   loadBackend: () => Promise<PublishBackend>,
+  variant: PublishVariant = META_PUBLISH_VARIANT,
 ): MetaPublishProvider {
   const now = () => new Date();
 
@@ -1778,7 +1841,7 @@ function publishProvider(
     const current = p.platform === "facebook" ? cred.page_id : cred.ig_user_id;
     if (current !== p.target_id) {
       throw new PublishError(
-        `You approved this for ${PLATFORM_LABEL[p.platform]} account ${p.target_id}, but the Meta connection now points at ${current ?? "none"}. Nothing was sent; it needs approving again.`,
+        `You approved this for ${PLATFORM_LABEL[p.platform]} account ${p.target_id}, but ${variant.connection} now points at ${current ?? "none"}. Nothing was sent; it needs approving again.`,
       );
     }
     return cred;
@@ -1821,7 +1884,7 @@ function publishProvider(
   }
 
   return {
-    id: "meta_publish",
+    id: variant.id,
     external: true,
 
     async staleApproval(_op, params, pctx, approval) {
@@ -1861,6 +1924,12 @@ function publishProvider(
         p = publishParams(params);
       } catch (error) {
         return { code: "refused", message: (error as Error).message };
+      }
+      if (!variant.platforms.includes(p.platform)) {
+        return {
+          code: "refused",
+          message: `${variant.connection} doesn't post to ${PLATFORM_LABEL[p.platform]}: nothing was sent`,
+        };
       }
       const item = await b.item(p.item_id, pctx.profile_id);
       if (!item)
@@ -1967,6 +2036,8 @@ function publishProvider(
     },
 
     async captureUndo(_op, params, pctx) {
+      // Instagram's own sign-in has no delete: nothing to capture (the op is irreversible).
+      if (!variant.can_undo) return null;
       const b = await loadBackend();
       const p = publishParams(params);
       const item = await b.item(p.item_id, pctx.profile_id);
@@ -1983,6 +2054,11 @@ function publishProvider(
     async execute(op, params, pctx) {
       const b = await loadBackend();
       const p = publishParams(params);
+      if (!variant.platforms.includes(p.platform)) {
+        throw new PublishError(
+          `${variant.connection} doesn't post to ${PLATFORM_LABEL[p.platform]}: nothing was sent`,
+        );
+      }
       const item = await b.item(p.item_id, pctx.profile_id);
       if (!item) throw new PublishError("the item to publish is gone: nothing was sent");
       if (item.status === "published" && item.platform_post_id !== null) {
@@ -2112,6 +2188,7 @@ function publishProvider(
     },
 
     async undo(_op, undoPayload, pctx) {
+      if (!variant.can_undo) throw new PublishError(INSTAGRAM_LOGIN_NO_UNDO, false);
       const b = await loadBackend();
       const u = (undoPayload ?? {}) as {
         platform?: unknown;
@@ -4543,6 +4620,31 @@ export function createMetaExecution(options: MetaExecutionOptions = {}): MetaExe
   };
 }
 
+/**
+ * 2026-12-15: the instagram_publish executor — the same Instagram publish
+ * path (container, wait, media_publish, read-back), sent to
+ * graph.instagram.com with the token from Instagram's own sign-in. No
+ * delete: undo refuses with INSTAGRAM_LOGIN_NO_UNDO.
+ */
+export function createInstagramLoginPublish(
+  options: Pick<MetaExecutionOptions, "fetch" | "sleep" | "backend"> = {},
+): MetaPublishProvider {
+  const ctx: Context = {
+    fetch: options.fetch ?? defaultFetch,
+    sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
+    graphOrigin: INSTAGRAM_GRAPH_ORIGIN,
+  };
+  return publishProvider(
+    ctx,
+    async () => {
+      if (options.backend) return options.backend;
+      const { dbPublishBackend } = await import("../../content/publishing");
+      return dbPublishBackend({ provider: "instagram_publish" });
+    },
+    INSTAGRAM_PUBLISH_VARIANT,
+  );
+}
+
 /* ── TB-4 (D102): Instagram's trending audio ── */
 
 /**
@@ -4665,3 +4767,4 @@ export const metaPublishExecutor = metaExecution.publish;
 export const metaAdsExecutor = metaExecution.ads;
 export const metaReadback = metaExecution.readback;
 export const metaAudio = metaExecution.audio;
+export const instagramPublishExecutor = createInstagramLoginPublish();

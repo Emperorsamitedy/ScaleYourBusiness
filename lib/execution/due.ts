@@ -235,6 +235,7 @@ export interface DueRunOptions {
   providers?: {
     meta_publish?: MetaPublishProvider;
     tiktok_publish?: TikTokPublishProvider;
+    instagram_publish?: MetaPublishProvider;
   } & Partial<Record<ExecutionProviderId, ExecutionProvider>>;
 }
 
@@ -274,6 +275,9 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     ...(opts.profileId ? { profileId: opts.profileId } : {}),
     ...(opts.providers?.meta_publish ? { provider: opts.providers.meta_publish } : {}),
     ...(opts.providers?.tiktok_publish ? { tiktokProvider: opts.providers.tiktok_publish } : {}),
+    ...(opts.providers?.instagram_publish
+      ? { instagramProvider: opts.providers.instagram_publish }
+      : {}),
   });
 
   const conditions = [
@@ -343,6 +347,7 @@ const PAUSED_DETAIL = {
   meta_publish: "The Meta publishing connection is paused",
   meta_ads: "The Meta ad connection is paused",
   tiktok_publish: "The TikTok posting connection is paused",
+  instagram_publish: "The Instagram sign-in is paused",
 } as const;
 
 async function accountOf(profileId: string): Promise<string> {

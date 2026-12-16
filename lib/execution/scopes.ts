@@ -199,6 +199,40 @@ export const EXECUTION_SCOPE_REGISTRY = {
     ],
   },
   /**
+   * Instagram posting through Instagram's own sign-in (owner, 2026-12-15:
+   * "we gotta login thru password tho not thru facebook", then "Yes, build
+   * it"). Beside meta_publish, never in place of it: no Facebook Page, the
+   * password typed on instagram.com, the token here. Meta's delete exists
+   * only through Facebook Login (specs/instagram-login-api-v1.md), so the
+   * one op is IRREVERSIBLE and labelled so before approval. The readback
+   * scope names the account and is what Instagram needs to refresh the token.
+   */
+  instagram_publish: {
+    label: "Instagram posting (signed in with Instagram)",
+    write_scopes: ["instagram_business_content_publish"],
+    readback_scopes: ["instagram_business_basic"],
+    operations: [
+      {
+        op: "publish_ig_media",
+        description:
+          "Publish an approved post or Reel to the Instagram account you signed in with.",
+        reversible: false,
+      },
+    ],
+    consent: [
+      {
+        scope: "instagram_business_content_publish",
+        grant: "instagram_business_content_publish",
+        why: "ScaleX may publish posts and Reels to the Instagram account you sign in with, each one only after you approve it.",
+      },
+      {
+        scope: "instagram_business_content_publish",
+        grant: "instagram_business_content_publish",
+        why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+      },
+    ],
+  },
+  /**
    * Meta ad management (P3-20f). Creating anything is irreversible: Meta's
    * DELETED and ARCHIVED states are both permanent, so a campaign, ad set,
    * creative or ad once created cannot be un-created (P3-54 adds the last

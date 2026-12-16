@@ -40,6 +40,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | `specs/shopify-admin-api-v1.md`        | Shopify Admin API facts for the shop writes (D6), each `verified`    |
 | `specs/higgsfield-api-v1.md`           | Higgsfield's video API as SYB uses it (P6-03), each fact `verified`  |
 | `specs/tiktok-posting-api-v1.md`       | TikTok's Content Posting API as SYB uses it, each fact `verified`    |
+| `specs/instagram-login-api-v1.md`      | Instagram Login (no Facebook Page): each fact `verified`             |
 | `specs/whatsapp-summary-v1.md`         | The weekly summary on WhatsApp (P6-07): Twilio facts, the template   |
 | `specs/twilio-recording-v1.md`         | Twilio call recording as SYB uses it (P6-08), confirmed vs not       |
 | `specs/page-setup-v1.md`               | Guided page set-up: what Meta allows, each fact `verified` or not    |

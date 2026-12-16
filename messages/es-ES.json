@@ -2909,6 +2909,72 @@
       },
       "readback": "Para ver cómo van sus publicaciones públicas, el mismo inicio de sesión también lee:"
     },
+    "instagram": {
+      "status": {
+        "connected": "conectado",
+        "paused": "en pausa",
+        "failed": "con error",
+        "disconnected": "desconectado"
+      },
+      "consentedOn": "consentimiento dado el {day} · {status}",
+      "notGranted": "no concedido",
+      "notSetUpYet": "aún sin configurar",
+      "connect": "Conectar",
+      "close": "Cerrar",
+      "keepIt": "Mantenerlo",
+      "unreachable": "No he podido llegar al servidor. Inténtelo de nuevo.",
+      "typeToConfirm": "Para confirmar, escriba <b>{phrase}</b>",
+      "before": "Antes de que funcione",
+      "sectionLabel": "Instagram, con inicio de sesión de Instagram · un consentimiento aparte",
+      "label": "Publicación en Instagram (con inicio de sesión de Instagram)",
+      "title": {
+        "on": "Concedido: ScaleX publica en Instagram lo que tiene su aprobación",
+        "off": "Desactivado. No se publica nada con el inicio de sesión propio de Instagram."
+      },
+      "disconnectFailed": "No se ha podido desconectar.",
+      "connected": "Instagram tiene la sesión iniciada y su consentimiento queda registrado.",
+      "youCancelled": "Ha cancelado en la página de Instagram. No se ha conectado nada.",
+      "disconnected": "Desconectado. El acceso de ScaleX a Instagram se ha borrado aquí. Para quitar ScaleX también en Instagram, abra los ajustes de Instagram y quítelo de la lista de apps.",
+      "fact": {
+        "status": "estado",
+        "account": "cuenta de Instagram",
+        "undo": "retirar una publicación",
+        "noUndo": "solo en la app de Instagram"
+      },
+      "trade": "El inicio de sesión con Instagram no necesita una página de Facebook, pero Instagram no deja a ScaleX borrar una publicación hecha así. A través de Facebook, ScaleX sí puede retirar una publicación.",
+      "needs": {
+        "professional": "La cuenta de Instagram es una cuenta profesional, cambiada en los ajustes de Instagram. No hace falta una página de Facebook.",
+        "tester": "Mientras la app de Meta de ScaleX esté en pruebas, la cuenta se añade a ella como tester de Instagram y acepta la invitación en los ajustes de Instagram.",
+        "password": "Usted inicia sesión en la página propia de Instagram con el nombre de usuario y la contraseña de la cuenta. ScaleX nunca ve la contraseña."
+      },
+      "notSetUp": "Aún sin configurar: faltan las claves de la app de Instagram de ScaleX. Hasta entonces no se puede publicar nada por esta vía.",
+      "disconnectAsk": "ScaleX deja de publicar en Instagram por esta vía. Las publicaciones que ya están allí se quedan.",
+      "disconnecting": "Desconectando…",
+      "yesDisconnect": "Sí, desconectar",
+      "disconnect": "Desconectar",
+      "disconnectNote": "Desconectar borra al instante el acceso de ScaleX aquí. Las publicaciones que ya están en Instagram se quedan. Para quitar ScaleX también en Instagram, abra los ajustes de Instagram y quítelo de la lista de apps.",
+      "instagramScreen": "Instagram muestra entonces su propia página de inicio de sesión. Inicie sesión allí con el nombre de usuario y la contraseña de la cuenta, permita publicar y volverá aquí. ScaleX nunca ve la contraseña.",
+      "opening": "Abriendo Instagram…",
+      "signIn": "Iniciar sesión con Instagram y permitir publicar",
+      "nothingWritten": "No se publica nada hasta que usted da su aprobación. ScaleX solo lee el nombre y el identificador de la cuenta.",
+      "readback": "Para nombrar la cuenta y mantener válido el inicio de sesión, el mismo inicio de sesión también lee:",
+      "reason": {
+        "start_here": "Empiece el inicio de sesión con Instagram desde la pantalla Conexiones de ScaleX, con el botón que hay allí. No se ha enviado nada a Instagram.",
+        "signed_out": "Inicie sesión primero en ScaleX y vuelva a iniciar sesión con Instagram.",
+        "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a Instagram.",
+        "unavailable": "El inicio de sesión con Instagram todavía no está configurado.",
+        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "already_connected": "Instagram ya tiene la sesión iniciada. Desconéctelo primero para usar otra cuenta.",
+        "start_again": "Ese inicio de sesión con Instagram ha caducado o ya se ha usado. Vuelva a empezar desde Conexiones.",
+        "foreign": "Ese inicio de sesión con Instagram empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
+        "instagram_error": "El inicio de sesión con Instagram no ha terminado. No se ha conectado nada.",
+        "scope": "Instagram no ha concedido exactamente lo que pide ScaleX. En la página de Instagram, permita todo lo que aparece y vuelva a intentarlo.",
+        "not_professional": "Esa cuenta de Instagram es una cuenta personal. Cámbiela a cuenta profesional en los ajustes de Instagram y vuelva a iniciar sesión.",
+        "instagram_refused": "Instagram ha rechazado el inicio de sesión. No se ha conectado nada.",
+        "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada.",
+        "generic": "El inicio de sesión con Instagram no ha terminado. No se ha conectado nada."
+      }
+    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · leer y actuar, un solo consentimiento",
       "label": "Gestión de anuncios de TikTok",
