@@ -10503,6 +10503,7 @@
     "capability": {
       "meta_publish": "Facebook- és Instagram-bejegyzések",
       "tiktok_publish": "TikTok-bejegyzések",
+      "instagram_publish": "Instagram-bejegyzések (Instagram-bejelentkezéssel)",
       "meta_ads": "Facebook- és Instagram-hirdetések",
       "tiktok_ads": "TikTok-hirdetések",
       "google_ads": "Google Ads",

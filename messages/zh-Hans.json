@@ -10503,6 +10503,7 @@
     "capability": {
       "meta_publish": "Facebook 和 Instagram 帖子",
       "tiktok_publish": "TikTok 帖子",
+      "instagram_publish": "Instagram 帖子（使用 Instagram 登录）",
       "meta_ads": "Facebook 和 Instagram 广告",
       "tiktok_ads": "TikTok 广告",
       "google_ads": "Google Ads",

@@ -498,7 +498,13 @@ describe("rules 13 and 18 — what the connector can send", () => {
     expect(check).toBeGreaterThan(0);
     expect(check).toBeLessThan(helper.indexOf("ctx.fetch(url, init)"));
     // One function makes Instagram containers, and it sets is_ai_generated last.
-    expect(source.match(/"ig_container",/g)).toHaveLength(1);
+    // (INSTAGRAM_LOGIN_REQUESTS only names the request for the fence; it sends nothing.)
+    const fenceList = source.slice(
+      source.indexOf("export const INSTAGRAM_LOGIN_REQUESTS"),
+      source.indexOf("]);", source.indexOf("export const INSTAGRAM_LOGIN_REQUESTS")),
+    );
+    expect(fenceList).toContain('"ig_container",');
+    expect(source.replace(fenceList, "").match(/"ig_container",/g)).toHaveLength(1);
     const maker = source.slice(source.indexOf("async function igContainer("));
     expect(maker.slice(0, maker.indexOf("\n}\n"))).toContain(
       '{ ...params, is_ai_generated: "true" }',

@@ -10503,6 +10503,7 @@
     "capability": {
       "meta_publish": "Facebook- und Instagram-Beiträge",
       "tiktok_publish": "TikTok-Beiträge",
+      "instagram_publish": "Instagram-Beiträge (angemeldet mit Instagram)",
       "meta_ads": "Facebook- und Instagram-Anzeigen",
       "tiktok_ads": "TikTok-Anzeigen",
       "google_ads": "Google Ads",

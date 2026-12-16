@@ -10503,6 +10503,7 @@
     "capability": {
       "meta_publish": "Публикации в Facebook и Instagram",
       "tiktok_publish": "Публикации в TikTok",
+      "instagram_publish": "Публикации в Instagram (вход через Instagram)",
       "meta_ads": "Реклама в Facebook и Instagram",
       "tiktok_ads": "Реклама TikTok",
       "google_ads": "Google Ads",
