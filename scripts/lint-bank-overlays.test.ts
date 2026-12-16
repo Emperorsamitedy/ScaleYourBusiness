@@ -365,7 +365,7 @@ describe("the real bank", () => {
       encoding: "utf8",
       env: { ...process.env, PYTHONIOENCODING: "utf-8" },
     });
-    expect(out).toContain("712 strings to translate");
+    expect(out).toContain("714 strings to translate");
     expect(out).toContain("overlays: de-DE, es-ES, fr-FR, hu-HU, ru-RU, zh-Hans");
   });
 });
