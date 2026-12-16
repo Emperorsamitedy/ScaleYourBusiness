@@ -2429,7 +2429,8 @@
           "ad": "使用 Facebook 登录并选择广告账户",
           "page": "使用 Facebook 登录并选择公共主页"
         },
-        "signIn": "使用 Facebook 登录"
+        "signIn": "使用 Facebook 登录",
+        "devMode": "在 ScaleX 的 Meta 应用处于开发模式期间，Meta 只向在该应用中有角色的人展示它发布的内容。一条帖子在您看来已发布，但对您的客户仍可能是隐藏的：请用一个在该应用中没有角色的账户检查。"
       },
       "facebookOff": "尚未开启。",
       "pick": {
@@ -2871,7 +2872,8 @@
       },
       "access": {
         "unaudited": "在 TikTok 审核 ScaleX 的应用之前，ScaleX 发布的所有内容都以私密方式发出：在 TikTok 上只有您能看到。审核通过后，由您选择每个帖子谁能看到。在此之前，TikTok 每天也只允许 ScaleX 的应用为少数几个账户发布。",
-        "audited": "TikTok 已审核 ScaleX 的应用：您可以从 TikTok 自己的选项中选择每个帖子谁能看到。"
+        "audited": "TikTok 已审核 ScaleX 的应用：您可以从 TikTok 自己的选项中选择每个帖子谁能看到。",
+        "privateAccount": "此外，除非 TikTok 账户本身设为私密，否则 TikTok 会拦截 ScaleX 的每条帖子。如需在审核前测试，请连接一个备用账户，而不是店铺自己的账户，让店铺账户保持公开。"
       },
       "before": "开始使用之前",
       "needs": {
@@ -5815,6 +5817,29 @@
         "ordinary": "与平常差不多。",
         "too_early": "等到有 {count} 个以往视频在相同天数被测量后，我再判断。"
       }
+    },
+    "market": {
+      "clock": "帖子发布时间",
+      "hourLabel": "帖子发布的钟点",
+      "zoneLabel": "帖子遵循的时区",
+      "zoneTime": "{city} 时间",
+      "why": {
+        "owner": "您的选择",
+        "buyersOnly": "您在 {country} 的买家的时间",
+        "buyersMost": "{country} 大多数人居住的地方；如果您的买家在别处，请选择其他时区",
+        "business": "您自己的时区：告诉我您向哪些国家销售，我就按买家的时间安排",
+        "none": "还没有时区：请告诉我您向哪些国家销售"
+      },
+      "save": "保存",
+      "saved": "已保存。新帖子会按这个时间安排；已在等待的帖子保留原时间。",
+      "sellTo": "广告会展示给 {countries} 的所有人，即您销售的国家。每条广告都可以另选国家。",
+      "sellToOperates": "在您说明买家在哪里之前，广告会在您经营所在的 {countries} 展示。",
+      "sellToUnknown": "我还不知道您的买家在哪里，所以无法定向广告。",
+      "askLink": "说明您向哪些国家销售",
+      "adWhere": "此广告展示于",
+      "adAll": "您销售的所有国家",
+      "adOther": "其他国家",
+      "adOtherLabel": "国家名称"
     }
   },
   "customers": {
@@ -8017,7 +8042,8 @@
       "sameDay": "当天",
       "days": "{count, plural, other {# 天}}",
       "sameDayTo": "当天至{count, plural, other { # 天}}",
-      "range": "{low}-{high, plural, other {# 天}}"
+      "range": "{low}-{high, plural, other {# 天}}",
+      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}"
     },
     "tight": {
       "quarterly": "{label}（{amount}，按季度）",

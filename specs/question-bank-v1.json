@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -1351,6 +1351,25 @@
       },
       "condition": null,
       "priority": "core",
+      "cost": 1
+    },
+    {
+      "id": "1.1c",
+      "version": 1,
+      "section": "identity",
+      "writes_to": "customers.countries",
+      "prompt": {
+        "en": "Which countries do you sell to?"
+      },
+      "help_text": {
+        "en": "Where your customers are, if not only where the business operates. Ads are shown there and posts go out at their time of day. Name each country, separated by commas."
+      },
+      "input": {
+        "type": "text",
+        "allow_unknown": true
+      },
+      "condition": null,
+      "priority": "important",
       "cost": 1
     },
     {

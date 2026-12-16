@@ -2429,7 +2429,8 @@
           "ad": "Bejelentkezés Facebookkal és a hirdetési fiók kiválasztása",
           "page": "Bejelentkezés Facebookkal és az oldal kiválasztása"
         },
-        "signIn": "Bejelentkezés Facebookkal"
+        "signIn": "Bejelentkezés Facebookkal",
+        "devMode": "Amíg a ScaleX Meta-alkalmazása fejlesztői módban van, a Meta csak azoknak mutatja, amit közzétesz, akiknek szerepe van az alkalmazásban. Egy bejegyzés Önnek közzétettnek tűnhet, az ügyfelei elől mégis rejtve maradhat: ellenőrizze egy olyan fiókból, amelynek nincs szerepe az alkalmazásban."
       },
       "facebookOff": "Még nincs bekapcsolva.",
       "pick": {
@@ -2871,7 +2872,8 @@
       },
       "access": {
         "unaudited": "Amíg a TikTok nem auditálja a ScaleX alkalmazását, minden, amit a ScaleX közzétesz, privátként megy ki: TikTokon csak Ön látja. Ha az audit sikeres, Ön választja meg, ki látja az egyes bejegyzéseket. Addig a TikTok azt is csak néhány fiók esetében engedi naponta, hogy a ScaleX alkalmazása közzétegyen.",
-        "audited": "A TikTok auditálta a ScaleX alkalmazását: a TikTok saját lehetőségei közül Ön választja meg, ki láthatja az egyes bejegyzéseket."
+        "audited": "A TikTok auditálta a ScaleX alkalmazását: a TikTok saját lehetőségei közül Ön választja meg, ki láthatja az egyes bejegyzéseket.",
+        "privateAccount": "A TikTok emellett a ScaleX minden bejegyzését blokkolja, amíg maga a TikTok-fiók nincs privátra állítva. Ha az audit előtt tesztelne, egy tartalék fiókot kössön össze, ne az üzletéét, hogy az üzlete fiókja nyilvános maradjon."
       },
       "before": "Mielőtt működik",
       "needs": {
@@ -5815,6 +5817,29 @@
         "ordinary": "Nagyjából a szokásos.",
         "too_early": "Akkor döntök, ha {count} korábbi videót azonos korban megmértünk."
       }
+    },
+    "market": {
+      "clock": "A bejegyzések ekkor mennek ki:",
+      "hourLabel": "A bejegyzések órája",
+      "zoneLabel": "A bejegyzések időzónája",
+      "zoneTime": "{city} idő szerint",
+      "why": {
+        "owner": "az Ön választása",
+        "buyersOnly": "a vevői ideje itt: {country}",
+        "buyersMost": "ahol a legtöbben élnek itt: {country}; válasszon másik zónát, ha a vevői máshol vannak",
+        "business": "a saját időzónája: mondja meg, mely országokba ad el, és a vevői idejét követem",
+        "none": "még nincs időzóna: mondja meg, mely országokba ad el"
+      },
+      "save": "Mentés",
+      "saved": "Mentve. Az új bejegyzéseket erre az időre tervezem; a már várakozók megtartják a magukét.",
+      "sellTo": "A hirdetéseket mindenki látja itt: {countries}, azokban az országokban, ahová elad. Minden hirdetésnél másikat is választhat.",
+      "sellToOperates": "A hirdetések itt jelennek meg: {countries}, ahol működik, amíg meg nem mondja, hol vannak a vevői.",
+      "sellToUnknown": "Még nem tudom, hol vannak a vevői, ezért nem tudok hirdetést célozni.",
+      "askLink": "Mely országokba ad el?",
+      "adWhere": "A hirdetés megjelenése:",
+      "adAll": "minden ország, ahová elad",
+      "adOther": "másik ország",
+      "adOtherLabel": "Az ország neve"
     }
   },
   "customers": {
@@ -8017,7 +8042,8 @@
       "sameDay": "ugyanaznap",
       "days": "{count, plural, one {# nap} other {# nap}}",
       "sameDayTo": "ugyanaznaptól {count, plural, one {# napig} other {# napig}}",
-      "range": "{low}-{high, plural, one {# nap} other {# nap}}"
+      "range": "{low}-{high, plural, one {# nap} other {# nap}}",
+      "newAccount": "azt mondta, a(z) {provider} fizet ki, és a vállalkozás új: egy új fiók első kifizetéseit a szolgáltató ellenőrzésre visszatarthatja, ezért ennyivel számolok: {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, negyedéves)",

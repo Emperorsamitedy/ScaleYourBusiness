@@ -2429,7 +2429,8 @@
           "ad": "Se connecter avec Facebook et choisir le compte publicitaire",
           "page": "Se connecter avec Facebook et choisir la Page"
         },
-        "signIn": "Se connecter avec Facebook"
+        "signIn": "Se connecter avec Facebook",
+        "devMode": "Tant que l’application Meta de ScaleX est en mode développement, Meta ne montre ce qu’elle publie qu’aux personnes ayant un rôle dans l’application. Une publication peut vous sembler publiée et rester cachée pour vos clients : vérifiez-la depuis un compte sans rôle dans l’application."
       },
       "facebookOff": "Pas encore activé.",
       "pick": {
@@ -2871,7 +2872,8 @@
       },
       "access": {
         "unaudited": "Tant que TikTok n’a pas audité l’app de ScaleX, tout ce que ScaleX publie part en privé : vous seul le voyez sur TikTok. Une fois l’audit réussi, vous choisissez qui voit chaque publication. D’ici là, TikTok ne laisse aussi l’app de ScaleX publier que pour quelques comptes par jour.",
-        "audited": "TikTok a audité l’app de ScaleX : vous choisissez qui peut voir chaque publication, parmi les options de TikTok."
+        "audited": "TikTok a audité l’app de ScaleX : vous choisissez qui peut voir chaque publication, parmi les options de TikTok.",
+        "privateAccount": "TikTok bloque aussi toute publication de ScaleX tant que le compte TikTok lui-même n’est pas privé. Pour tester avant l’audit, connectez un compte de secours, pas celui de votre boutique, afin que le compte de votre boutique reste public."
       },
       "before": "Avant que cela fonctionne",
       "needs": {
@@ -5815,6 +5817,29 @@
         "ordinary": "À peu près comme d’habitude.",
         "too_early": "Je tranche dès que {count} vidéos précédentes sont mesurées au même âge."
       }
+    },
+    "market": {
+      "clock": "Les publications partent à",
+      "hourLabel": "Heure des publications",
+      "zoneLabel": "Fuseau horaire des publications",
+      "zoneTime": "heure de {city}",
+      "why": {
+        "owner": "votre choix",
+        "buyersOnly": "l’heure de vos acheteurs en {country}",
+        "buyersMost": "là où vit la plupart des gens en {country} ; choisissez un autre fuseau si vos acheteurs sont ailleurs",
+        "business": "votre propre fuseau : dites-moi dans quels pays vous vendez et je suivrai l’heure de vos acheteurs",
+        "none": "pas encore de fuseau horaire : dites-moi dans quels pays vous vendez"
+      },
+      "save": "Enregistrer",
+      "saved": "Enregistré. Les nouvelles publications sont prévues à cette heure ; celles déjà en attente gardent la leur.",
+      "sellTo": "Les publicités sont montrées à tout le monde en {countries}, les pays où vous vendez. Vous pouvez en choisir un autre pour chaque publicité.",
+      "sellToOperates": "Les publicités sont montrées en {countries}, où vous exercez, jusqu’à ce que vous disiez où sont vos acheteurs.",
+      "sellToUnknown": "Je ne sais pas encore où sont vos acheteurs, je ne peux donc pas cibler de publicité.",
+      "askLink": "Indiquer dans quels pays vous vendez",
+      "adWhere": "Montrer cette publicité en",
+      "adAll": "tous les pays où vous vendez",
+      "adOther": "un autre pays",
+      "adOtherLabel": "Nom du pays"
     }
   },
   "customers": {
@@ -8017,7 +8042,8 @@
       "sameDay": "le jour même",
       "days": "{count, plural, one {# jour} many {# jours} other {# jours}}",
       "sameDayTo": "du jour même à {count, plural, one {# jour} many {# jours} other {# jours}}",
-      "range": "{low} à {high, plural, one {# jour} many {# jours} other {# jours}}"
+      "range": "{low} à {high, plural, one {# jour} many {# jours} other {# jours}}",
+      "newAccount": "vous m’avez dit être payé via {provider}, et l’entreprise est nouvelle : les premiers versements d’un nouveau compte peuvent être retenus pour les vérifications du prestataire, je prévois donc {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, trimestriel)",

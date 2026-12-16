@@ -75,6 +75,8 @@ import {
   WINNER_MIN_BASELINE,
 } from "./content-view";
 import { Logo } from "../brand/Mark";
+import type { MarketView } from "./MarketBar";
+import { AdCountryPick, PostingClockLine, SellToLine } from "./MarketBar";
 
 interface Goal {
   goal_id: string;
@@ -150,6 +152,10 @@ type State =
       performance: Record<string, PerformanceLike>;
       /** HW-5 (D101): video item id → its call under the winner rule. */
       videoCalls: Record<string, VideoCallLike>;
+      /** D108: where the buyers are and the clock posts are planned on. */
+      market: MarketView | null;
+      /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
+      adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
       ads: Record<string, AdStateLike>;
       /** 2026-11-08: item id → its TikTok post settings and whether they may still change. */
@@ -343,6 +349,7 @@ export function ContentScreen() {
       watching_until?: string | null;
       performance?: Record<string, PerformanceLike>;
       video_calls?: Record<string, VideoCallLike>;
+      market?: MarketView | null;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -361,6 +368,8 @@ export function ContentScreen() {
       watchingUntil: content.watching_until ?? null,
       performance: content.performance ?? {},
       videoCalls: content.video_calls ?? {},
+      market: content.market ?? null,
+      adCountry: cur.phase === "ready" ? cur.adCountry : "",
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
       media: content.media ?? null,
@@ -524,6 +533,19 @@ export function ContentScreen() {
         <p className="ct-notice" aria-live="polite">
           {s.notice}
         </p>
+      )}
+
+      {s.market && (
+        <>
+          <PostingClockLine
+            market={s.market}
+            busy={s.busy}
+            onSave={(hour, zone) =>
+              void act({ action: "posting_clock", hour, zone }, tr("market.saved"))
+            }
+          />
+          <SellToLine market={s.market} />
+        </>
       )}
 
       {strips.length > 0 && (
@@ -980,17 +1002,37 @@ export function ContentScreen() {
                 {(() => {
                   const ad = adLine(s.ads[open.id], s.realWrites, tr);
                   if (ad?.action === "run_ad") {
+                    // D108: the place defaults to every country the business sells to; the owner may pick another.
+                    const where = s.adCountry.trim();
                     return (
-                      <button
-                        type="button"
-                        className="prop-btn"
-                        disabled={s.busy}
-                        onClick={() =>
-                          void act({ action: "run_ad", item_id: open.id }, tr("ad.runDone"))
-                        }
-                      >
-                        {tr("ad.run")}
-                      </button>
+                      <>
+                        {s.market && (
+                          <AdCountryPick
+                            market={s.market}
+                            value={s.adCountry}
+                            onChange={(c) => setState({ ...s, adCountry: c })}
+                          />
+                        )}
+                        <button
+                          type="button"
+                          className="prop-btn"
+                          disabled={s.busy}
+                          onClick={() =>
+                            void act(
+                              {
+                                action: "run_ad",
+                                item_id: open.id,
+                                ...(where !== ""
+                                  ? { audience: { location: { country: where } } }
+                                  : {}),
+                              },
+                              tr("ad.runDone"),
+                            )
+                          }
+                        >
+                          {tr("ad.run")}
+                        </button>
+                      </>
                     );
                   }
                   if (ad?.action === "go_live") {

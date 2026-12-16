@@ -53,7 +53,16 @@ import type { AppLocale } from "../i18n/locales";
 import { SEASONS, addDays, quantile } from "../seasons/forecast";
 import { CASH_ASK } from "./keys";
 import type { PayoutChoice } from "./payout";
-import { PAYOUT_UNKNOWN, dayRange, payoutFor } from "./payout";
+import { NEW_ACCOUNT_DAYS, PAYOUT_UNKNOWN, dayRange, payoutFor } from "./payout";
+
+/** Pure: whether a business that started on `founded` (YYYY-MM-DD) still has a new payment account today. */
+export function isNewAccount(founded: string | null, today: string): boolean {
+  if (founded === null || !/^\d{4}-\d{2}-\d{2}/.test(founded)) return false;
+  const age =
+    (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${founded.slice(0, 10)}T00:00:00Z`)) /
+    86_400_000;
+  return Number.isFinite(age) && age >= 0 && age <= NEW_ACCOUNT_DAYS;
+}
 import type { Words } from "./words";
 import {
   cashEnglish,
@@ -172,7 +181,12 @@ export interface CashInputs {
   volume: CountSeries | null;
   /** 4.1b, orders a month, when no count series is measured. */
   orders_month: CountFact | null;
-  payout: { provider: string | null; methods: readonly string[] | null };
+  payout: {
+    provider: string | null;
+    methods: readonly string[] | null;
+    /** 1.5b, YYYY-MM-DD, when answered: a new business's first payouts may be held (D108). */
+    founded?: string | null;
+  };
   costs: readonly CostLine[];
   offers: readonly OfferLine[];
   /** What to connect when nothing is measured, in the owner's words. */
@@ -836,6 +850,7 @@ export function forecastCash(
       provider: inputs.payout.provider,
       methods: inputs.payout.methods,
       series_provider: series.provider,
+      new_account: isNewAccount(inputs.payout.founded ?? null, today),
     },
     words,
   );

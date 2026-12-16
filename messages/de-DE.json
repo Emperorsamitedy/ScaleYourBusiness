@@ -2429,7 +2429,8 @@
           "ad": "Mit Facebook anmelden und das Werbekonto wählen",
           "page": "Mit Facebook anmelden und die Seite wählen"
         },
-        "signIn": "Mit Facebook anmelden"
+        "signIn": "Mit Facebook anmelden",
+        "devMode": "Solange die Meta-App von ScaleX im Entwicklungsmodus ist, zeigt Meta, was sie veröffentlicht, nur Personen mit einer Rolle in der App. Ein Beitrag kann für Sie veröffentlicht aussehen und für Ihre Kunden trotzdem verborgen sein: Prüfen Sie ihn von einem Konto ohne Rolle in der App."
       },
       "facebookOff": "Noch nicht eingeschaltet.",
       "pick": {
@@ -2871,7 +2872,8 @@
       },
       "access": {
         "unaudited": "Bis TikTok die App von ScaleX geprüft hat, geht alles, was ScaleX postet, privat hinaus: Nur Sie sehen es auf TikTok. Nach bestandener Prüfung wählen Sie, wer jeden Beitrag sieht. Bis dahin lässt TikTok die App von ScaleX außerdem nur für wenige Konten am Tag posten.",
-        "audited": "TikTok hat die App von ScaleX geprüft: Sie wählen aus den Optionen von TikTok, wer jeden Beitrag sehen kann."
+        "audited": "TikTok hat die App von ScaleX geprüft: Sie wählen aus den Optionen von TikTok, wer jeden Beitrag sehen kann.",
+        "privateAccount": "TikTok blockiert außerdem jeden Beitrag von ScaleX, solange das TikTok-Konto selbst nicht auf privat gestellt ist. Verbinden Sie für einen Test vor der Prüfung ein Zweitkonto, nicht das Ihres Shops, damit das Konto Ihres Shops öffentlich bleibt."
       },
       "before": "Bevor es funktioniert",
       "needs": {
@@ -5815,6 +5817,29 @@
         "ordinary": "Etwa Ihr Übliches.",
         "too_early": "Ich urteile, sobald {count} frühere Videos im gleichen Alter gemessen sind."
       }
+    },
+    "market": {
+      "clock": "Beiträge gehen raus um",
+      "hourLabel": "Uhrzeit der Beiträge",
+      "zoneLabel": "Zeitzone der Beiträge",
+      "zoneTime": "Zeit in {city}",
+      "why": {
+        "owner": "Ihre Wahl",
+        "buyersOnly": "die Zeit Ihrer Käufer in {country}",
+        "buyersMost": "wo die meisten Menschen in {country} leben; wählen Sie eine andere Zone, wenn Ihre Käufer woanders sind",
+        "business": "Ihre eigene Zeitzone: Sagen Sie mir, in welche Länder Sie verkaufen, dann folge ich der Zeit Ihrer Käufer",
+        "none": "noch keine Zeitzone: Sagen Sie mir, in welche Länder Sie verkaufen"
+      },
+      "save": "Speichern",
+      "saved": "Gespeichert. Neue Beiträge werden zu dieser Zeit geplant; schon wartende behalten ihre.",
+      "sellTo": "Anzeigen werden allen in {countries} gezeigt, den Ländern, in die Sie verkaufen. Bei jeder Anzeige können Sie ein anderes wählen.",
+      "sellToOperates": "Anzeigen werden in {countries} gezeigt, wo Sie tätig sind, bis Sie sagen, wo Ihre Käufer sind.",
+      "sellToUnknown": "Ich weiß noch nicht, wo Ihre Käufer sind, also kann ich keine Anzeige ausrichten.",
+      "askLink": "Angeben, in welche Länder Sie verkaufen",
+      "adWhere": "Diese Anzeige zeigen in",
+      "adAll": "allen Ländern, in die Sie verkaufen",
+      "adOther": "einem anderen Land",
+      "adOtherLabel": "Name des Landes"
     }
   },
   "customers": {
@@ -8017,7 +8042,8 @@
       "sameDay": "am selben Tag",
       "days": "nach {count, plural, one {# Tag} other {# Tagen}}",
       "sameDayTo": "am selben Tag oder bis zu {count, plural, one {# Tag} other {# Tage}} später",
-      "range": "nach {low} bis {high, plural, one {# Tag} other {# Tagen}}"
+      "range": "nach {low} bis {high, plural, one {# Tag} other {# Tagen}}",
+      "newAccount": "Sie haben mir gesagt, dass Sie über {provider} bezahlt werden, und das Unternehmen ist neu: Die ersten Auszahlungen eines neuen Kontos können für Prüfungen des Anbieters zurückgehalten werden, daher rechne ich mit {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, vierteljährlich)",

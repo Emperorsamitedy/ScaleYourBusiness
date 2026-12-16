@@ -109,7 +109,7 @@ describe("P3-54 — special ad categories: set with restricted targeting, or ref
 describe("P3-54 — the audience", () => {
   const base = {
     audience: null,
-    profile_country: "HU",
+    profile_countries: ["HU"],
     categories: [],
     instagram: true,
     video: false,
@@ -137,9 +137,24 @@ describe("P3-54 — the audience", () => {
     if ("refused" in r) throw new Error(r.refused);
     expect(r.targeting.geo_locations).toEqual({ countries: ["HU"] });
     expect(r.notes[0]).toMatch(/"Budapest" isn't a place I can put on Meta's map yet/);
-    expect(buildTargeting({ ...base, profile_country: null })).toMatchObject({
+    expect(buildTargeting({ ...base, profile_countries: [] })).toMatchObject({
       refused: /which country/,
     });
+  });
+
+  it("D108: shown in every country the business sells to, or in the one the owner picks for this ad", () => {
+    const r = buildTargeting({ ...base, profile_countries: ["US", "CA"] });
+    if ("refused" in r) throw new Error(r.refused);
+    expect(r.targeting.geo_locations).toEqual({ countries: ["US", "CA"] });
+    expect(r.words.location).toBe("everyone in United States and Canada");
+    expect(targetingViolation([], r.targeting)).toBeNull();
+    const picked = buildTargeting({
+      ...base,
+      profile_countries: ["US", "CA"],
+      audience: { location: { country: "CA" } },
+    });
+    if ("refused" in picked) throw new Error(picked.refused);
+    expect(picked.targeting.geo_locations).toEqual({ countries: ["CA"] });
   });
 
   it("never under 18; a special category gets no age band and a radius of at least 25 km", () => {

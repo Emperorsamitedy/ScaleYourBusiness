@@ -802,3 +802,17 @@ the defaults to its five open questions; the defaults are taken as D91.
   12, the stop, the hard limits, ComplianceGate, the tier's ceiling,
   `SESSION_D_REAL_WRITES` and every consent are unchanged, and no other business
   is affected.
+
+- **D108. Where the buyers are is its own fact.** The store team's note of
+  2026-12-13 showed ScaleX assuming a business sells where it is registered:
+  ads aimed at Hungary and posts planned at 04:00 in New York for stores that
+  sell only to the US. Question 1.1c (`customers.countries`) asks where the
+  customers are; ads and briefs use it, with the operating country standing in
+  and saying so; the owner may pick another country per ad. Posts are planned
+  on the buyers' clock: a single-zone country's zone, or where most of a
+  several-zone country's people live, which the screen names and the owner can
+  change with the hour. That is a stated planning choice for posts only; the
+  business's own zone stays "unknown" for those countries and is never guessed
+  (lib/hours/timezone). A business started in the last 90 days plans for a new
+  account's held first payouts (Shopify Payments and Stripe 14 days, PayPal 21),
+  as assumptions labelled like every payout range.

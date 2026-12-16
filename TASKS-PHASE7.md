@@ -315,3 +315,34 @@ From the research of 2026-12-01 on trend-to-product videos and on what is legal.
       "Use", which sets the sound and names the track in the trend's
       description. Nothing attaches a track to a post: that stays the owner's
       choice in the editor. Not yet tried against a real account.
+
+## The store team's notes (2026-12-13, setting up PackSlim and Kineglow)
+
+From the team running the two test stores: what ScaleX got wrong or left unsaid
+for a business registered in Hungary that sells only to the US. D108.
+
+- [x] **SN-1** Question 1.1c, "Which countries do you sell to?" (bank 1.10.0,
+      `customers.countries`, in all seven languages). Ads are shown in every
+      country listed, and "Run as an ad" on /content lets the owner pick another
+      country for that ad, any country. Briefs are written for the sell-to
+      countries. A brief no longer passes its own country to an ad, since one
+      written before 1.1c holds the business's country, not its buyers'. With no
+      answer the operating country stands in and /content says so, with a link.
+- [x] **SN-2** Posts are planned on the buyers' clock: the hour (default 10:00)
+      in the sell-to country's zone, or where most of a several-zone country's
+      people live (the US: New York), shown on /content, where the owner can
+      change the hour and the zone. New publish proposals use it; ones already
+      waiting keep their time. The proposal names the zone.
+- [x] **SN-3** TikTok's connect screen says that an unaudited app's posts are
+      blocked unless the TikTok account itself is private, and to test with a
+      spare account so the store's own stays public.
+- [x] **SN-4** Facebook sign-in for testers says that while ScaleX's Meta app is
+      in development mode Meta shows its posts only to people with a role on the
+      app, so a post can look published and still be hidden from customers.
+- [x] **SN-5** A business that started in the last 90 days (1.5b) gets the slow
+      end a new account's first payouts can take: Shopify Payments and Stripe up
+      to 14 days, PayPal up to 21, said in the forecast's own words.
+- [ ] **Store team** Check in the accounts: whether the Meta app is still in
+      development mode and when it was last used; the TikTok audit; whether both
+      stores are marked on /ops; the hourly job's GitHub secrets; Higgsfield
+      credit. Production needs `db:seed` for bank 1.10.0, which the build runs.

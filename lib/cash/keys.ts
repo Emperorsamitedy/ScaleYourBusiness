@@ -11,6 +11,8 @@ export const DEBT_KEY = "costs.debt";
 /** 4.2a and 4.2b: how customers pay, and through which provider. */
 export const PAYMENT_METHODS_KEY = "revenue.payment.methods";
 export const PAYMENT_PROVIDER_KEY = "revenue.payment.provider";
+/** 1.5b: when the business started; a new one's first payouts may be held (D108). */
+export const FOUNDED_KEY = "identity.founded";
 /** 4.1b: orders a month, stated (or measured, superseding it). */
 export const ORDERS_MONTHLY_KEY = "revenue.order_count_monthly";
 

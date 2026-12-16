@@ -2429,7 +2429,8 @@
           "ad": "Sign in with Facebook and pick the ad account",
           "page": "Sign in with Facebook and pick the Page"
         },
-        "signIn": "Sign in with Facebook"
+        "signIn": "Sign in with Facebook",
+        "devMode": "While ScaleX’s Meta app is in development mode, Meta shows what it posts only to people with a role on the app. A post can look published to you and still be hidden from your customers: check it from an account with no role on the app."
       },
       "facebookOff": "Not switched on yet.",
       "pick": {
@@ -2871,7 +2872,8 @@
       },
       "access": {
         "unaudited": "Until TikTok audits ScaleX's app, everything ScaleX posts goes out private: only you can see it on TikTok. Once the audit passes, you choose who sees each post. Until then TikTok also lets ScaleX's app post for only a few accounts a day.",
-        "audited": "TikTok has audited ScaleX's app: you choose who can see each post, from TikTok's own options."
+        "audited": "TikTok has audited ScaleX's app: you choose who can see each post, from TikTok's own options.",
+        "privateAccount": "TikTok also blocks every post from ScaleX unless the TikTok account itself is set to private. To test before the audit, connect a spare account, not your store’s own, so your store’s account stays public."
       },
       "before": "Before it works",
       "needs": {
@@ -5815,6 +5817,29 @@
         "ordinary": "About your usual.",
         "too_early": "I call it once {count} earlier videos are measured at the same age."
       }
+    },
+    "market": {
+      "clock": "Posts go out at",
+      "hourLabel": "Hour posts go out",
+      "zoneLabel": "Time zone posts follow",
+      "zoneTime": "{city} time",
+      "why": {
+        "owner": "your choice",
+        "buyersOnly": "your buyers’ time in {country}",
+        "buyersMost": "where most people in {country} live; pick another zone if your buyers are elsewhere",
+        "business": "your own time zone: tell me the countries you sell to and I’ll follow your buyers’ time",
+        "none": "no time zone yet: tell me the countries you sell to"
+      },
+      "save": "Save",
+      "saved": "Saved. New posts are planned at this time; ones already waiting keep theirs.",
+      "sellTo": "Ads are shown to everyone in {countries}, the countries you sell to. You can pick another on each ad.",
+      "sellToOperates": "Ads are shown in {countries}, where you operate, until you say where your buyers are.",
+      "sellToUnknown": "I don’t know where your buyers are yet, so I can’t aim an ad.",
+      "askLink": "Say which countries you sell to",
+      "adWhere": "Show this ad in",
+      "adAll": "every country you sell to",
+      "adOther": "another country",
+      "adOtherLabel": "Country name"
     }
   },
   "customers": {
@@ -8017,7 +8042,8 @@
       "sameDay": "the same day",
       "days": "{count, plural, one {# day} other {# days}}",
       "sameDayTo": "the same day to {count, plural, one {# day} other {# days}}",
-      "range": "{low} to {high, plural, one {# day} other {# days}}"
+      "range": "{low} to {high, plural, one {# day} other {# days}}",
+      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, quarterly)",

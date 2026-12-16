@@ -82,6 +82,7 @@ import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
 import type { Shot } from "./shotlist";
 import { buildVoiceCard } from "./voice";
+import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
 import { type HookLessons, hookLessons } from "./winners";
 
@@ -379,6 +380,7 @@ export async function gatherBriefSources(
   }
 
   const coverage = adLibraryCoverage(country);
+  const sellTo = await sellToCountries(profileId);
   return {
     sources,
     borrowed,
@@ -386,7 +388,8 @@ export async function gatherBriefSources(
     campaign: label,
     goal_id: goal?.goal_id ?? null,
     niche_read_id: read?.id ?? null,
-    countries: coverage.country ? [coverage.country] : [],
+    // D108: the countries the business sells to (1.1c), else the one it operates in.
+    countries: sellTo.codes.length > 0 ? sellTo.codes : coverage.country ? [coverage.country] : [],
     lessons,
   };
 }

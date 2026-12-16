@@ -24,7 +24,7 @@ import { businessProfiles, contentItems } from "../../db/schema";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { parseMetaExecutionCredential } from "../execution/providers/meta";
 import { parseTikTokCredential } from "../execution/providers/tiktok";
-import { ensureTimezone } from "../hours/timezone";
+import { DEFAULT_POSTING_HOUR, postingClock } from "../market/buyers";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import {
@@ -42,8 +42,12 @@ import type { PublishBlock } from "./publish-words";
 import { ZONE_UNKNOWN, blockWords } from "./publish-words";
 
 export const PUBLISH_KIND = "content_publishing";
-/** The local hour a publish proposal posts at unless the owner picks another (P3-21a). */
-export const DEFAULT_POSTING_HOUR = 10;
+/**
+ * The hour a publish proposal posts at unless the owner picks another
+ * (P3-21a). Since D108 (2026-12-13) it is an hour on the buyers' clock
+ * (lib/market/buyers postingClock), not the business's own.
+ */
+export { DEFAULT_POSTING_HOUR };
 export const PUBLISH_EXPIRY_DAYS = 14;
 export const PUBLISH_UNDO = "ScaleX deletes the post; Meta keeps no copy.";
 /**
@@ -254,7 +258,9 @@ export async function proposePublishing(
   const out: PublishRun = { created: [], skipped: [], blocks: {} };
   if (itemIds.length === 0) return out;
   const now = opts.now ?? new Date();
-  const hour = opts.postingHour ?? DEFAULT_POSTING_HOUR;
+  // D108: the hour and zone are the owner's, else the buyers', else the business's own.
+  const clock = await postingClock(profileId);
+  const hour = opts.postingHour ?? clock.hour;
 
   const items = await db
     .select()
@@ -266,8 +272,7 @@ export async function proposePublishing(
     .where(eq(businessProfiles.id, profileId));
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
-  const tz = await ensureTimezone(profileId);
-  const zone = tz.zone;
+  const zone = clock.zone;
 
   let limitsChecked = false;
   let blockedBy: string | null = null;
@@ -280,7 +285,7 @@ export async function proposePublishing(
       assets,
       tiktok,
       zone,
-      ...(tz.zone === null ? { zoneReason: tz.reason } : {}),
+      ...(clock.zone === null ? { zoneReason: clock.reason ?? ZONE_UNKNOWN } : {}),
     });
     if (!ready.ok) {
       skip(out, item.id, ready.block);
@@ -314,7 +319,7 @@ export async function proposePublishing(
       originating_finding: `publish:${item.id}`,
       action: {
         kind: PUBLISH_KIND,
-        summary: `Publish "${item.title}" to ${spec.label} on ${date} at ${hh}`,
+        summary: `Publish "${item.title}" to ${spec.label} on ${date} at ${hh} (${zone})`,
         detail: {
           item_id: item.id,
           platform: ready.platform,
@@ -404,7 +409,7 @@ export async function publishBlocks(
     .where(eq(businessProfiles.id, profileId));
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
-  const tz = await ensureTimezone(profileId);
+  const tz = await postingClock(profileId);
   const notes: Record<string, PublishBlock> = {};
   for (const item of drafted) {
     const block = publishBlockOf({
@@ -413,7 +418,7 @@ export async function publishBlocks(
       assets,
       tiktok,
       zone: tz.zone,
-      ...(tz.zone === null ? { zoneReason: tz.reason } : {}),
+      ...(tz.zone === null ? { zoneReason: tz.reason ?? ZONE_UNKNOWN } : {}),
     });
     if (block) notes[item.id] = block;
   }

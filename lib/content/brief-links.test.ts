@@ -70,9 +70,8 @@ describe("Session K — an item's creative brief reaches the fallback and the ad
     expect(briefInputOf(null)).toBeNull();
   });
 
-  it("the ad gets the brief's country and its audience in words; an empty brief adds nothing", () => {
+  it("the ad gets the brief's audience in words, never its country (D108); an empty brief adds nothing", () => {
     expect(briefAudienceOf({ brief: brief(), hook: null })).toEqual({
-      location: { country: "IE" },
       interests: "Couples in Dublin looking for a weekend activity",
     });
     expect(briefAudienceOf({ brief: brief({ countries: [] }), hook: null })).toEqual({

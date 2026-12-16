@@ -1,12 +1,16 @@
 {
-  "about": "Russian words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Russian words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "ru-RU",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": { "prompt": "Как называется ваш бизнес?" },
     "1.1b": {
       "prompt": "В какой стране работает ваш бизнес?",
       "help_text": "От этого зависят налоги, правила рекламы и требования к защите данных."
+    },
+    "1.1c": {
+      "prompt": "В какие страны вы продаёте?",
+      "help_text": "Где ваши клиенты, если не только там, где работает бизнес. Реклама показывается там, а посты выходят в их время суток. Назовите каждую страну через запятую."
     },
     "1.2": { "prompt": "Какой у вас вид бизнеса?" },
     "1.3": { "prompt": "Опишите в нескольких предложениях, чем занимается ваш бизнес." },

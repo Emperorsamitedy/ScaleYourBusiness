@@ -56,11 +56,9 @@ export function briefInputOf(found: ItemBrief | null): BriefInput | null {
 /** P3-54's audience input: the brief's country and its audience in words. */
 export function briefAudienceOf(found: ItemBrief | null): AdAudienceInput | null {
   if (!found) return null;
-  const country = found.brief.audience.countries[0];
+  // D108: the place comes from the countries the business sells to (1.1c) or
+  // the owner's pick for the ad, never from a brief: a brief written before
+  // 1.1c existed holds the country the business operates in, not its buyers'.
   const words = found.brief.audience.text.trim();
-  if (!country && !words) return null;
-  return {
-    ...(country ? { location: { country } } : {}),
-    ...(words ? { interests: words } : {}),
-  };
+  return words ? { interests: words } : null;
 }

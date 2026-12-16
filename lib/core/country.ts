@@ -88,7 +88,46 @@ export const MULTI_ZONE: Record<string, string[]> = {
   CN: ["china"],
 };
 
+/**
+ * Where most people in a several-zone country live: the zone a business
+ * selling there plans its posts in until the owner picks another (the store
+ * team's note of 2026-12-13, A2). Never written as the business's own zone,
+ * which stays "unknown" for these countries (lib/hours/timezone).
+ */
+export const MOST_PEOPLE_ZONE: Readonly<Record<string, string>> = {
+  US: "America/New_York",
+  CA: "America/Toronto",
+  AU: "Australia/Sydney",
+  BR: "America/Sao_Paulo",
+  MX: "America/Mexico_City",
+  RU: "Europe/Moscow",
+  ID: "Asia/Jakarta",
+  KZ: "Asia/Almaty",
+  ES: "Europe/Madrid",
+  PT: "Europe/Lisbon",
+  AR: "America/Argentina/Buenos_Aires",
+  CL: "America/Santiago",
+  CN: "Asia/Shanghai",
+};
+
 export const normCountry = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+/**
+ * Pure: the countries in an owner's list ("United States, Canada", "US and
+ * UK"), as ISO alpha-2 codes in the order given, and the parts it can't read.
+ */
+export function countryList(raw: string): { codes: string[]; unread: string[] } {
+  const codes: string[] = [];
+  const unread: string[] = [];
+  for (const part of raw.split(/[,;/\n]|\s+and\s+|\s*&\s*/i)) {
+    const t = part.trim();
+    if (t === "") continue;
+    const code = countryCode(t);
+    if (code === null) unread.push(t);
+    else if (!codes.includes(code)) codes.push(code);
+  }
+  return { codes, unread };
+}
 
 /** Pure: the ISO alpha-2 code for a country as the owner typed it, or null. */
 export function countryCode(raw: string): string | null {

@@ -320,6 +320,8 @@ function FacebookSignIn({
       {login.available ? (
         <>
           <p className="cn-note">{t("facebook.testerNote")}</p>
+          {/* D108: in development mode Meta shows what the app posts only to the app's role users. */}
+          <p className="cn-note">{t("facebook.devMode")}</p>
           <p className="cn-note">{t("facebook.oneConsent")}</p>
           <form
             className="cn-form"

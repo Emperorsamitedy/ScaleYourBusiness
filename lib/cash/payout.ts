@@ -25,16 +25,25 @@ export interface PayoutDays {
   high: number;
   /** How the screen names the provider. */
   label: string;
+  /**
+   * The slow end while the account is new (D108, the store team's note of
+   * 2026-12-13): a new account's first payouts can be held for the
+   * provider's checks. Unset where the provider doesn't hold new accounts.
+   */
+  new_high?: number;
 }
 
+/** A business that started this many days ago or fewer has a new payment account (1.5b). */
+export const NEW_ACCOUNT_DAYS = 90;
+
 export const PAYOUT_DAYS: Readonly<Record<string, PayoutDays>> = {
-  stripe: { low: 2, high: 7, label: "Stripe" },
-  paypal: { low: 0, high: 1, label: "PayPal" },
+  stripe: { low: 2, high: 7, label: "Stripe", new_high: 14 },
+  paypal: { low: 0, high: 1, label: "PayPal", new_high: 21 },
   square: { low: 1, high: 2, label: "Square" },
   adyen: { low: 1, high: 3, label: "Adyen" },
   mollie: { low: 1, high: 3, label: "Mollie" },
   klarna: { low: 7, high: 14, label: "Klarna" },
-  shopify_payments: { low: 2, high: 5, label: "Shopify Payments" },
+  shopify_payments: { low: 2, high: 5, label: "Shopify Payments", new_high: 14 },
   apple_google_pay: { low: 1, high: 3, label: "Apple Pay or Google Pay" },
   local_provider: { low: 1, high: 5, label: "your local payment provider" },
   bank_only: { low: 0, high: 0, label: "your bank" },
@@ -81,6 +90,8 @@ export function payoutFor(
     provider: string | null;
     methods: readonly string[] | null;
     series_provider: string | null;
+    /** D108: the business started within NEW_ACCOUNT_DAYS (1.5b), so first payouts may be held. */
+    new_account?: boolean;
   },
   words: Words = cashEnglish(),
 ): PayoutChoice {
@@ -93,6 +104,18 @@ export function payoutFor(
     }
   }
   const stated = args.provider !== null ? PAYOUT_DAYS[args.provider] : undefined;
+  if (stated && args.provider !== null && args.new_account === true && stated.new_high) {
+    const days = { ...stated, high: stated.new_high };
+    return {
+      days,
+      code: args.provider,
+      why: tr("payout.newAccount", {
+        provider: tr(`payout.provider.${args.provider}`),
+        days: dayRange(days, words),
+        source,
+      }),
+    };
+  }
   if (stated && args.provider !== null) {
     return {
       days: stated,

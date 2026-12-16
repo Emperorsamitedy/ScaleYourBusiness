@@ -173,6 +173,9 @@ export function TikTokPostingSection({
               <p className="cn-note">
                 {view.audited ? t("access.audited") : t("access.unaudited")}
               </p>
+              {/* D108 (the store team's note, 2026-12-13): TikTok blocks an unaudited app's
+                  post unless the TikTok account itself is private. */}
+              {!view.audited && <p className="cn-note">{t("access.privateAccount")}</p>}
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>

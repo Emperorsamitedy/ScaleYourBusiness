@@ -3,6 +3,7 @@
   "names": {
     "identity.legal_name": "business name",
     "legal.country": "country",
+    "customers.countries": "countries sold to",
     "identity.business_type": "business type",
     "identity.description": "what the business does",
     "identity.sells": "what it sells",

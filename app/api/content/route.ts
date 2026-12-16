@@ -8,6 +8,8 @@
 //   POST /api/content {action:"run_ad", item_id, audience?, daily_budget_minor?, run_days?}
 //                                        P3-54: "Run this as an ad" → ONE proposal that,
 //                                        approved, creates the ad on Meta, paused
+//   POST /api/content {action:"posting_clock", hour, zone?}  D108: the hour (and zone)
+//                                        posts are planned at, on the buyers' clock
 //   POST /api/content {action:"go_live", build_id}  P3-54: the separate go-live
 //                                        proposal for a created ad (made automatically
 //                                        when the build completes; this is the fallback)
@@ -53,6 +55,14 @@ import type { AdAudienceInput } from "../../../lib/ads/targeting";
 import { postOutcomes } from "../../../lib/trust/post-readback";
 import { videoVerdicts } from "../../../lib/content/winners";
 import { requireRole } from "../../../lib/auth/roles";
+import {
+  PostingClockError,
+  buyerZone,
+  postingClock,
+  sellToCountries,
+  setPostingClock,
+} from "../../../lib/market/buyers";
+import { ensureTimezone } from "../../../lib/hours/timezone";
 import type { RoleAction } from "../../../lib/auth/roles";
 
 function onError(error: unknown): NextResponse {
@@ -67,6 +77,9 @@ function onError(error: unknown): NextResponse {
   // The owner's sentence from the publish path (meta-errors / P3-24a), never Meta's raw text.
   if (error instanceof PublishError) {
     return NextResponse.json({ error: error.message }, { status: 409 });
+  }
+  if (error instanceof PostingClockError) {
+    return NextResponse.json({ error: error.message }, { status: error.status });
   }
   console.error(JSON.stringify({ event: "content_error", ...logSafeError(error) }));
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
@@ -131,6 +144,23 @@ export async function GET(): Promise<NextResponse> {
       })()),
       // The Session D real-write gate (lib/env.ts): off until the two-week test completes.
       real_writes: sessionDRealWritesOn(),
+      // D108: where the buyers are (ads aim there) and the clock posts are planned on.
+      market: await (async () => {
+        const [sellTo, clock] = await Promise.all([
+          sellToCountries(profileId),
+          postingClock(profileId),
+        ]);
+        const zones = [
+          ...new Set(
+            [
+              clock.zone,
+              ...sellTo.codes.map((c) => buyerZone(c)?.zone ?? null),
+              await ensureTimezone(profileId).then((t) => t.zone),
+            ].filter((z): z is string => z !== null),
+          ),
+        ];
+        return { sell_to: sellTo, clock, zones };
+      })(),
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
       // P3-23b: each published item's own measured figures and verdict.
@@ -169,6 +199,7 @@ const CONTENT_ROLE: Record<string, RoleAction> = {
   go_live: "proposals.generate",
   produce: "content.draft",
   withdraw: "proposals.carry_out",
+  posting_clock: "content.draft",
 };
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -185,6 +216,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       audience?: unknown;
       daily_budget_minor?: unknown;
       run_days?: unknown;
+      hour?: unknown;
+      zone?: unknown;
     };
     const denied = requireRole(access, CONTENT_ROLE[String(body.action)] ?? "rules.manage");
     if (denied) return denied;
@@ -241,6 +274,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       });
       if ("skipped" in out) return NextResponse.json({ error: out.skipped }, { status: 409 });
       return NextResponse.json({ proposal_id: out.created.id, status: out.created.status });
+    }
+    if (body.action === "posting_clock") {
+      // D108: new publish proposals use it; ones already made keep their time.
+      const clock = await setPostingClock(profileId, { hour: body.hour, zone: body.zone });
+      return NextResponse.json({ clock });
     }
     if (body.action === "go_live") {
       if (typeof body.build_id !== "string") {
