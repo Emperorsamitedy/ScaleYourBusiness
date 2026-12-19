@@ -416,10 +416,16 @@
   outline: 2px solid var(--desk-ink);
   outline-offset: 2px;
 }
-/* Under "Your business": switching business, who you are here, and the way out. */
+/* Under "Your business": switching business, who you are here, and the way out.
+   It stays at the column's foot while the column's own list scrolls (asked
+   for 2026-12-19: the account lines at the bottom of the left column). */
 .sx-rail-foot {
-  margin-top: auto;
-  padding-top: 12px;
+  position: sticky;
+  bottom: -16px;
+  z-index: 1;
+  margin: auto -12px -16px;
+  padding: 12px 12px 16px;
+  background: var(--masthead);
   border-top: 1px solid var(--desk-rule);
   display: grid;
   gap: 2px;
