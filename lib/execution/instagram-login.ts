@@ -269,9 +269,9 @@ export function buildInstagramAuthorizeUrl(args: {
   url.searchParams.set("response_type", "code");
   url.searchParams.set("scope", instagramScopeParam());
   url.searchParams.set("state", args.state);
-  // Always Instagram's own sign-in with the account's own credentials, even
-  // with a live session: the owner sees which account is granted.
-  url.searchParams.set("force_reauth", "true");
+  // No force_reauth: on 2026-12-19 it sent PackSlim's owner from Instagram's
+  // sign-in straight back to it, again and again. Without it Instagram uses
+  // the session already signed in, and its consent screen names the account.
   // This route is for signing in with Instagram itself, not Facebook.
   url.searchParams.set("enable_fb_login", "false");
   return url.toString();

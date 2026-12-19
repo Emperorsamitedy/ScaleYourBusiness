@@ -140,7 +140,7 @@ describe("the authorize URL", () => {
       "instagram_business_basic,instagram_business_content_publish",
     );
     expect(url.searchParams.get("response_type")).toBe("code");
-    expect(url.searchParams.get("force_reauth")).toBe("true");
+    expect(url.searchParams.has("force_reauth")).toBe(false);
     expect(url.searchParams.get("enable_fb_login")).toBe("false");
     expect(url.searchParams.get("client_id")).toBe("123");
   });

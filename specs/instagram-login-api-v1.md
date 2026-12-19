@@ -37,7 +37,7 @@ against fakes, never the network.
 | --- | --- |
 | Authorize at `https://www.instagram.com/oauth/authorize` with `client_id` (the **Instagram** app ID, not the Meta app ID), `redirect_uri` (exactly as registered), `response_type=code`, `scope`, optional `state` | true |
 | `scope` is comma-separated (or URL-encoded space-separated) | true |
-| `force_reauth=true` makes the person sign in with the professional account's credentials even with a live Instagram session; ScaleX sends it so the owner always sees which account is granted | true |
+| `force_reauth=true` makes the person sign in with the professional account's credentials even with a live Instagram session. ScaleX sent it until 2026-12-19, when it looped PackSlim's owner back to the sign-in page after every log-in; ScaleX no longer sends it, and the consent screen still names the account | true |
 | `enable_fb_login` (default true) offers "log in with Facebook" on Instagram's screen; ScaleX sends `false`, since this route exists for people signing in with Instagram itself | true |
 | The code lives 1 hour and is single-use | true |
 | The redirect may end in `#_`, which is not part of the code | true (browsers don't send the fragment to the server; ScaleX strips a trailing `#_` anyway) |
