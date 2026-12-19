@@ -73,4 +73,8 @@ jobs:
       - name: Production build
         # What Vercel runs on deploy: a page that only breaks at build time
         # is caught here, before merge, not on the live site.
+        # The same heap as the type-check: from 1a71b69 the build failed on
+        # CI about 85 s in while it passes locally and on Vercel.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build
