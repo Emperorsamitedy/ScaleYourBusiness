@@ -4,10 +4,13 @@
 // module that reads a spine table directly would then see both sets. A
 // field a row never had is filled here instead, one field at a time,
 // through the same field store as the interview (rules 2, 3 and 7).
+// A competitor's site facts are never asked here: they are looked up
+// (D109, lib/research/pending).
 
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
+import { scheduleCompetitorLookUp } from "../../../../lib/research/lookup-after";
 import { fillableEntityRows, fillEntityField, IntakeError } from "../../../../lib/intake/service";
 import { requestLocale } from "../../../../lib/i18n/server";
 import { logSafeError } from "../../../../lib/core/log-safe";
@@ -30,9 +33,12 @@ export async function GET(): Promise<NextResponse> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
   if (!session) return NextResponse.json({ error: "no intake session" }, { status: 404 });
   try {
-    return NextResponse.json({
-      rows: await fillableEntityRows(session.profile_id, await requestLocale()),
-    });
+    const rows = await fillableEntityRows(session.profile_id, await requestLocale());
+    // D109: a competitor still to look up is looked up now, after the response.
+    if (rows.some((r) => r.looking_up) && requireRole(session, "competitors.manage") === null) {
+      scheduleCompetitorLookUp(session.account_id, session.profile_id);
+    }
+    return NextResponse.json({ rows });
   } catch (error) {
     return errorResponse(error, session.account_id);
   }

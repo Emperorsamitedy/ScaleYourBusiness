@@ -342,6 +342,12 @@ for a business registered in Hungary that sells only to the US. D108.
 - [x] **SN-5** A business that started in the last 90 days (1.5b) gets the slow
       end a new account's first payouts can take: Shopify Payments and Stripe up
       to 14 days, PayPal up to 21, said in the forecast's own words.
+- [x] **SN-6** (2026-12-19, D109) Competitors fill themselves. The owner
+      names one; ScaleX looks up its website, prices, delivery, hours,
+      strengths and weaknesses from the web after the answer is saved, when the
+      fact sheet shows one still to look up, and in the weekly run. The fact
+      sheet stops asking for those fields and says ScaleX is looking them up.
+      `lib/research/pending.ts`, tested in `pending.test.ts`.
 - [ ] **Store team** Check in the accounts: whether the Meta app is still in
       development mode and when it was last used; the TikTok audit; whether both
       stores are marked on /ops; the hourly job's GitHub secrets; Higgsfield

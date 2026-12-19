@@ -39,6 +39,7 @@ import {
 import { recordFunnelEvent } from "../../../lib/intake/telemetry";
 import type { AnswerAction } from "../../../lib/intake/types";
 import { requireRole } from "../../../lib/auth/roles";
+import { scheduleCompetitorLookUp } from "../../../lib/research/lookup-after";
 import { pendingChoices, requestLocale } from "../../../lib/i18n/server";
 
 async function resolveSession(): Promise<Access | null> {
@@ -186,16 +187,17 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: "question_id required" }, { status: 400 });
     }
     if (Array.isArray(body.rows)) {
-      return NextResponse.json(
-        await submitEntities(
-          session.account_id,
-          session.profile_id,
-          body.question_id,
-          body.rows,
-          parseSection(body.section),
-          await requestLocale(),
-        ),
+      const saved = await submitEntities(
+        session.account_id,
+        session.profile_id,
+        body.question_id,
+        body.rows,
+        parseSection(body.section),
+        await requestLocale(),
       );
+      // D109: named competitors are looked up after the response; a no-op for any other list.
+      scheduleCompetitorLookUp(session.account_id, session.profile_id);
+      return NextResponse.json(saved);
     }
     if (typeof body.count !== "number") {
       return NextResponse.json({ error: "rows or count required" }, { status: 400 });

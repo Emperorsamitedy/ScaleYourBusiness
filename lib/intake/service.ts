@@ -51,6 +51,12 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { writeField } from "../profile/field-store";
+import type { CompetitorLookUpState } from "../research/pending";
+import {
+  competitorLookUpStates,
+  lookUpPending,
+  NOT_ASKED_COMPETITOR_FIELDS,
+} from "../research/pending";
 import { recordFunnelEvent } from "./telemetry";
 import { openFindings, resolveFinding } from "../validation/engine";
 import type { ConditionExpr } from "../conditions/evaluate";
@@ -1278,6 +1284,8 @@ export interface FillableRow {
   /** The row's own name, when it has one. */
   name: string | null;
   fields: EntityField[];
+  /** A competitor ScaleX hasn't looked up yet: its site's facts are still to come (D109). */
+  looking_up: boolean;
 }
 
 /** The live rows of every list the sheet shows: its question, its schema and the ids the answer names. */
@@ -1313,6 +1321,9 @@ export async function fillableEntityRows(
   const words = await loadBankWords(locale);
   const currency = await reportingCurrency(profileId);
   const { lists, view } = await liveEntityRows(profileId);
+  const lookUps = lists.some((l) => l.prefix === "competitors")
+    ? new Map((await competitorLookUpStates(profileId)).map((c) => [c.id, c]))
+    : new Map<string, CompetitorLookUpState>();
   const out: FillableRow[] = [];
   for (const list of lists) {
     const fields = await loadEntityFields(
@@ -1327,8 +1338,13 @@ export async function fillableEntityRows(
       for (const key of view.byKey.keys()) {
         if (key.startsWith(`${entity}.`)) recorded.add(key.slice(entity.length + 1));
       }
-      const missing = missingEntityFields(list.schema, fields, recorded);
-      if (missing.length === 0) continue;
+      // D109: a competitor's site facts are looked up, never asked of the owner.
+      const missing = missingEntityFields(list.schema, fields, recorded).filter(
+        (f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key),
+      );
+      const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
+      const lookingUp = state !== undefined && lookUpPending(state);
+      if (missing.length === 0 && !lookingUp) continue;
       const name = view.byKey.get(`${entity}.name`)?.value;
       out.push({
         entity,
@@ -1343,6 +1359,7 @@ export async function fillableEntityRows(
           priority: f.priority,
           currency: f.currency,
         })),
+        looking_up: lookingUp,
       });
     }
   }

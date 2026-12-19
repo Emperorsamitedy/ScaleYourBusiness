@@ -1250,6 +1250,7 @@
       "heading": "Még hiányzó adatok",
       "lede": "Egy mentett sor soha meg nem adott mezői. Mindegyik külön tölthető ki, a sor többi része változatlan marad.",
       "unnamed": "Név nélküli sor",
+      "lookingUp": "{name}: a weboldalát, az árait, a szállítást, a nyitvatartást, az erősségeit és a gyengeségeit a ScaleX keresi ki. Itt nincs mit kitölteni.",
       "choose": "Válasszon…",
       "yes": "Igen",
       "no": "Nem",

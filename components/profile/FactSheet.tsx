@@ -299,7 +299,12 @@ interface FillableRow {
   question_id: string;
   name: string | null;
   fields: FillableField[];
+  /** A competitor ScaleX is still looking up (D109): its site facts are never asked. */
+  looking_up: boolean;
 }
+
+/** One re-read after a look-up started: it runs after the response and takes under a minute. */
+const LOOKUP_REREAD_MS = 45_000;
 
 /**
  * A saved row's never-recorded details (POST /api/intake/fill): one field at
@@ -325,6 +330,18 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
   useEffect(() => {
     void read();
   }, [read]);
+
+  // A look-up started by this visit fills its row in the background: read once more when it's done.
+  const lookingUp = rows?.some((r) => r.looking_up) ?? false;
+  const [reread, setReread] = useState(false);
+  useEffect(() => {
+    if (!lookingUp || reread) return;
+    const timer = setTimeout(() => {
+      setReread(true);
+      void Promise.all([read(), onChanged()]);
+    }, LOOKUP_REREAD_MS);
+    return () => clearTimeout(timer);
+  }, [lookingUp, reread, read, onChanged]);
 
   const save = useCallback(
     async (row: FillableRow, field: FillableField) => {
@@ -365,6 +382,16 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
       <h2 id="fs-fill-h">{t("heading")}</h2>
       <p className="fs-lead">{t("lede")}</p>
       <ul className="fs-gaps">
+        {rows
+          .filter((row) => row.looking_up)
+          .map((row) => (
+            <li key={`${row.entity}.lookup`}>
+              <p className="fs-sub" role="status">
+                <span className="live-dot" aria-hidden="true" />{" "}
+                {t("lookingUp", { name: row.name ?? t("unnamed") })}
+              </p>
+            </li>
+          ))}
         {rows.flatMap((row) =>
           row.fields.map((field) => {
             const id = `${row.entity}.${field.key}`;

@@ -1413,6 +1413,7 @@
       "heading": "Datos que aún faltan",
       "lede": "Campos que una fila guardada nunca tuvo. Cada uno se completa por separado y el resto de la fila no cambia.",
       "unnamed": "Una fila sin nombre",
+      "lookingUp": "{name}: ScaleX busca su web, sus precios, la entrega, el horario, sus puntos fuertes y débiles. Aquí no hay nada que rellenar.",
       "choose": "Elegir…",
       "yes": "Sí",
       "no": "No",

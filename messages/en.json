@@ -1250,6 +1250,7 @@
       "heading": "Details still missing",
       "lede": "Fields a saved row never had. Each one is filled on its own, and the rest of the row stays as it is.",
       "unnamed": "A row with no name",
+      "lookingUp": "{name}: ScaleX looks up their website, prices, delivery, opening hours, strengths and weaknesses. Nothing to fill in here.",
       "choose": "Choose…",
       "yes": "Yes",
       "no": "No",

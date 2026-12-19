@@ -224,6 +224,8 @@ const FIELDS = [
   "why_customers_choose_them",
 ] as const;
 type CompetitorField = (typeof FIELDS)[number];
+/** The fields a look-up fills: nobody asks the owner for these (D109, lib/research/pending). */
+export const RESEARCH_FIELDS: readonly string[] = FIELDS;
 
 const EXTRACTION_SCHEMA = {
   type: "object" as const,

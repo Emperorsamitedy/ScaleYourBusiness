@@ -816,3 +816,19 @@ the defaults to its five open questions; the defaults are taken as D91.
   (lib/hours/timezone). A business started in the last 90 days plans for a new
   account's held first payouts (Shopify Payments and Stripe 14 days, PayPal 21),
   as assumptions labelled like every payout range.
+
+- **D109. A competitor's facts are looked up, not asked.** The store team's
+  note of 2026-12-19: the fact sheet asked the owner for each competitor's
+  website, listing page, price pages, typical prices, delivery promise, opening
+  hours and weaknesses, which an owner can't know and ScaleX can read. The owner
+  names a competitor; ScaleX runs Session C's `researchCompetitor` on it after
+  the answer is saved, after a fact sheet visit that shows one still to look up,
+  and in the weekly competitor run, two per pass and one per business weekly,
+  under the research daily cap, its lock and its one-day cooldown. The fact
+  sheet no longer lists those fields (`NOT_ASKED_COMPETITOR_FIELDS`) and says
+  ScaleX is looking them up; it still asks why customers choose the owner, which
+  is the owner's to say. Research rules stand: what the pages don't state is
+  recorded unknown, an owner's own answer is never overwritten. A look-up that
+  finds nothing writes one attempt fact (`competitors.<id>.lookup`) and waits a
+  week. Discovery is unchanged: a competitor ScaleX finds by itself still needs
+  the owner's "That's one" before it is added.

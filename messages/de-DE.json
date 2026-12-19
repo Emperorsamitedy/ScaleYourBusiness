@@ -1250,6 +1250,7 @@
       "heading": "Noch fehlende Angaben",
       "lede": "Felder, die eine gespeicherte Zeile nie hatte. Jedes wird einzeln ergänzt, der Rest der Zeile bleibt, wie er ist.",
       "unnamed": "Eine Zeile ohne Namen",
+      "lookingUp": "{name}: ScaleX sucht Website, Preise, Lieferung, Öffnungszeiten, Stärken und Schwächen selbst heraus. Hier ist nichts auszufüllen.",
       "choose": "Auswählen…",
       "yes": "Ja",
       "no": "Nein",

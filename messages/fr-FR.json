@@ -1250,6 +1250,7 @@
       "heading": "Informations encore manquantes",
       "lede": "Des champs qu’une ligne enregistrée n’a jamais eus. Chacun se remplit seul, le reste de la ligne ne change pas.",
       "unnamed": "Une ligne sans nom",
+      "lookingUp": "Pour {name}, ScaleX cherche le site, les prix, la livraison, les horaires, les points forts et les points faibles. Rien à remplir ici.",
       "choose": "Choisir…",
       "yes": "Oui",
       "no": "Non",
