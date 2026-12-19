@@ -273,7 +273,8 @@ export function TikTokPostingSection({
                       spellCheck={false}
                       value={typed}
                       onChange={(e) => setTyped(e.target.value)}
-                      disabled={leaving}
+                      // Locked, not disabled: a disabled field is left out of the form it submits.
+                      readOnly={leaving}
                     />
                   </label>
                   <button className="next" type="submit" disabled={leaving || !confirmed}>
