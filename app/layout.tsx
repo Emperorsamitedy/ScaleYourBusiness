@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/site-origin";
 import { AppFrame } from "../components/nav/AppFrame";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -35,8 +36,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin()),
   title: "ScaleX",
   description: "Find out where your business actually leaks money.",
+  openGraph: { siteName: "ScaleX", type: "website" },
 };
 
 // L-1: the language comes from the language cookie through the status gate
