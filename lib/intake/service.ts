@@ -76,6 +76,7 @@ import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
+import type { EntityFieldSpec } from "./entities";
 import { costBucketFor, entityChipDisplay, loadEntityFields, writeEntityRows } from "./entities";
 import type { AnswerBasis } from "./basis";
 import {
@@ -379,6 +380,25 @@ async function optionsFor(
   }));
 }
 
+/**
+ * An entity schema's fields with their options and the reporting currency,
+ * worded in the person's language: what the sheet's "add a detail" form
+ * (lib/intake/row-field) offers and checks against.
+ */
+export async function entityFieldsFor(
+  profileId: string,
+  schemaKey: string,
+  locale: AppLocale = "en",
+): Promise<EntityFieldSpec[]> {
+  const words = await loadBankWords(locale);
+  return loadEntityFields(
+    schemaKey,
+    (s) => optionsFor(profileId, s, words),
+    await reportingCurrency(profileId),
+    words,
+  );
+}
+
 async function toIntakeQuestion(
   profileId: string,
   q: ApplicableQuestion,
@@ -414,6 +434,7 @@ async function toIntakeQuestion(
     missing_piece: area.alreadyRead !== null && area.alreadyRead.key !== q.writes_to,
     unlocks: area.unlocks,
   };
+  if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
   if (spec.type === "entity_list" && spec.entity_schema) {
     base.entity_fields = await loadEntityFields(
       spec.entity_schema,

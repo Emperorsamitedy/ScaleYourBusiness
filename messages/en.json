@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exact<sr> amount, {currency}</sr>",
+      "currency": "Currency",
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
@@ -1209,6 +1210,28 @@
         "heading": "Still open",
         "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
         "answer": "Answer"
+      },
+      "rows": {
+        "heading": "Details your entries are missing",
+        "lede": "These were entered without the details below. Add any you know; the rest can wait.",
+        "add": "Add",
+        "save": "Save",
+        "cancel": "Cancel",
+        "yes": "Yes",
+        "no": "No",
+        "choose": "Choose…",
+        "failed": "That didn’t save. Check the value and try again.",
+        "noun": {
+          "offer": "Product",
+          "supplier": "Supplier",
+          "competitor": "Competitor",
+          "channel": "Channel",
+          "staff_role": "Role",
+          "cost_item": "Cost",
+          "customer_segment": "Customer group",
+          "goal": "Goal"
+        },
+        "estimate": "This is an estimate"
       },
       "all": {
         "heading": "Everything Lex knows",
@@ -7322,6 +7345,7 @@
       "fixedPartial": "these cost items have no amount, no cadence, or a per-unit cadence that isn't a fixed monthly figure",
       "noFixed": "no fixed monthly costs recorded, so there is nothing to cover",
       "fixedIncomplete": "some fixed costs have no amount or are in another currency, so break-even would come out too low",
+      "variableIncomplete": "some per-sale costs have no amount or share, or are in another currency, so break-even would come out too low",
       "noContribution": "no offer has both a price and a cost, so a contribution per sale can't be computed",
       "losesMoney": "every sale loses money at these prices: there is no volume that breaks even",
       "aovInputs": "both monthly revenue and an order count are needed; I won't estimate either",
@@ -7343,6 +7367,10 @@
       "fixed": "Σ(fixed cost ÷ cadence months)",
       "breakEvenWeighted": "fixed costs ÷ weighted contribution per unit: assumes the current offer mix holds",
       "breakEvenMean": "fixed costs ÷ mean contribution per unit: no volumes recorded, so the mix is assumed even",
+      "breakEvenWeightedNet": "fixed costs ÷ weighted contribution per unit less per-sale costs: assumes the current offer mix holds",
+      "breakEvenMeanNet": "fixed costs ÷ mean contribution per unit less per-sale costs: no volumes recorded, so the mix is assumed even",
+      "perSale": "per-item costs + per-order costs ÷ items per order + price × share of each sale",
+      "perSaleOneItem": "per-item costs + per-order costs + price × share of each sale: assumes one item per order",
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)"

@@ -50,6 +50,8 @@ export interface InputSpec {
   /** A number question's bounds, from the bank (inclusive). */
   min?: number;
   max?: number;
+  /** A date question's grain: "day" asks for the day, anything else a month (1.5b). */
+  precision?: "month" | "day";
 }
 
 export class HarnessAnswerError extends Error {

@@ -9,18 +9,25 @@
       "help_text": "Ez befolyásolja az adózást, a reklámszabályokat és az adatvédelmi követelményeket."
     },
     "1.2": { "prompt": "Milyen típusú vállalkozásról van szó?" },
+    "1.2a": { "prompt": "Néhány szóban: milyen vállalkozásról van szó?" },
     "1.3": { "prompt": "Néhány mondatban: mivel foglalkozik a vállalkozás?" },
     "1.4": {
       "prompt": "Mit értékesít a vállalkozás?",
       "help_text": "Jelöljön be mindent, ami érvényes."
     },
+    "1.4a": { "prompt": "Mit árul még a vállalkozás?" },
     "1.4.4": { "prompt": "Ezek közül melyik hozza a legtöbb pénzt?" },
     "1.5": { "prompt": "Jelenleg milyen szakaszban tart a vállalkozás?" },
     "1.5b": {
       "prompt": "Mikor kezdte meg működését a vállalkozás?",
       "help_text": "Elég egy hozzávetőleges hónap."
     },
+    "1.5c": {
+      "prompt": "Melyik napon nyitott meg a vállalkozás először az ügyfelek előtt?",
+      "help_text": "Az előtte lévő napok, például amikor a bolt még jelszó mögött volt, nem számítanak eladás nélküli napnak."
+    },
     "1.5.1": { "prompt": "Jelenleg mire összpontosít leginkább?" },
+    "1.5.1a": { "prompt": "Jelenleg mire összpontosít még?" },
     "1.6": { "prompt": "Hányan dolgoznak a vállalkozásban, Önt is beleszámítva?" },
     "1.6a": {
       "prompt": "Hogyan jellemezné a vállalkozás méretét?",
@@ -287,6 +294,7 @@
     "13.2": {
       "prompt": "Jelenleg mi az az egyetlen dolog, amely leginkább gátolja a növekedést?"
     },
+    "13.2a": { "prompt": "A saját szavaival: mi gátolja a növekedést?" },
     "13.3a": { "prompt": "Mivel próbálkozott már a vállalkozás növekedése érdekében?" },
     "13.3b": { "prompt": "Mi nem vált be, és Ön szerint miért?" },
     "13.3c": { "prompt": "Mit nem szabad semmiképp újra megpróbálni, ha van ilyen?" },

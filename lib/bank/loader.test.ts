@@ -58,12 +58,12 @@ afterAll(async () => {
   await loadBank(BANK_PATH);
 });
 
-describe("P0-36 — loads 160 questions, 57 vocabularies, 8 entity schemas", () => {
+describe("P0-36 — loads 165 questions, 57 vocabularies, 8 entity schemas", () => {
   it("loads the real bank with exact counts and marks it current", async () => {
     const result = await loadBank(BANK_PATH);
     expect(result).toEqual({
       bank_version: "1.10.0",
-      questions: 160,
+      questions: 165,
       vocabularies: 57,
       entity_schemas: 8,
       overlays: ["es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"],
@@ -145,7 +145,7 @@ describe("P0-37 — a new bank version does not invalidate existing answers", ()
     writeFileSync(nextPath, JSON.stringify(bank));
 
     const result = await loadBank(nextPath);
-    expect(result.questions).toBe(159);
+    expect(result.questions).toBe(164);
 
     // Both versions coexist, current pointer moved.
     const versions = await db.select().from(bankVersions);
@@ -155,7 +155,7 @@ describe("P0-37 — a new bank version does not invalidate existing answers", ()
       .select()
       .from(bankQuestions)
       .where(eq(bankQuestions.bank_version, "1.10.0"));
-    expect(oldQuestions).toHaveLength(160);
+    expect(oldQuestions).toHaveLength(165);
 
     // The answer written under 1.1.0 is untouched and fully readable.
     const answer = await readCurrentField<EnumValue[]>(profileId, "identity.sells");

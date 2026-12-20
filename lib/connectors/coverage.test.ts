@@ -6,6 +6,9 @@ import {
   CONNECTOR_CONFIDENCE,
   coverageConfidence,
   coverageNote,
+  openingDayOf,
+  openingNote,
+  tradingWindow,
   trailingWindow,
   windowDays,
 } from "./derive";
@@ -30,5 +33,33 @@ describe("S3 — a connector figure is only as sure as the days it read", () => 
 
   it("nothing read is nothing trusted", () => {
     expect(coverageConfidence(0, w)).toBe(0);
+  });
+});
+
+// A store's days behind its password have no sales because nobody could
+// buy: from the day the owner says it opened, they are unread, not zero.
+describe("S3 — days before the business opened are not read as zero sales", () => {
+  it("takes the later of the owner's opening day and start date, dates only", () => {
+    expect(openingDayOf(["2026-12-05", "2026-12-01"])).toBe("2026-12-05");
+    expect(openingDayOf(["2026-11-01"])).toBe("2026-11-01");
+    expect(openingDayOf([null, "soon", 12])).toBeNull();
+    expect(openingDayOf([])).toBeNull();
+  });
+
+  it("starts a window that began before opening on the opening day, and says so", () => {
+    const opened = isoDate("2026-12-05");
+    expect(tradingWindow(w, opened)).toEqual({ from: "2026-12-05", to: "2026-12-19" });
+    expect(openingNote(w, opened)).toBe(
+      " It opened to customers on 2026-12-05; days before that are not counted.",
+    );
+    // 15 open days of 30, all read, still enter as part of a month (0.95 × 15 ÷ 30).
+    expect(coverageConfidence(15, w)).toBe(0.48);
+  });
+
+  it("leaves a window alone when the business opened before it, or no day is known", () => {
+    expect(tradingWindow(w, isoDate("2025-01-01"))).toEqual(w);
+    expect(tradingWindow(w, null)).toEqual(w);
+    expect(openingNote(w, isoDate("2025-01-01"))).toBe("");
+    expect(openingNote(w, null)).toBe("");
   });
 });

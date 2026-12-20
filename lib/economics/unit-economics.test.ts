@@ -96,6 +96,25 @@ async function addFixedCost(
   await w(`costs.${row.id}.cadence`, { code: cadence });
 }
 
+/** A 5.2 row: an amount with a per-sale cadence, a share of each sale, or both. */
+async function addPerSaleCost(
+  label: string,
+  amount: { major: number; cadence: string; currency?: string } | null,
+  sharePct: number | null = null,
+): Promise<void> {
+  const [row] = await db
+    .insert(costItems)
+    .values({ profile_id: profileId, bucket: "variable", scales_with_sales: true })
+    .returning();
+  if (!row) throw new Error("cost insert failed");
+  await w(`costs.${row.id}.label`, label);
+  if (amount) {
+    await w(`costs.${row.id}.amount`, money(amount.major * 100, amount.currency ?? HUF));
+    await w(`costs.${row.id}.cadence`, { code: amount.cadence });
+  }
+  if (sharePct !== null) await w(`costs.${row.id}.share_of_sale`, sharePct);
+}
+
 async function economics() {
   const snap = await takeSnapshot(profileId, "report");
   return computeEconomics(await readSnapshot(snap.id), HUF);
@@ -249,6 +268,63 @@ describe("P1-09 — break-even", () => {
     const e = await economics();
     expect(e.break_even).toBeNull();
     expect(e.refusals.some((r) => r.what === "break-even")).toBe(true);
+  });
+});
+
+// Audit 2026-12-20, S5: 5.2's costs (card fees as a share, per-item and
+// per-order costs) used to be stored and then ignored by break-even.
+describe("S5 — break-even nets out the costs that come with each sale", () => {
+  it("a card fee as a share of the price lowers what each sale leaves", async () => {
+    await addOffer("Szörp 0.5L", 5000, 4100, 100); // contributes 900
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Card fee", null, 2.6); // 130 of 5 000
+    const e = await economics();
+
+    expect(e.costs_per_sale?.value.share_of_sale_pct).toBe(2.6);
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(77_000, HUF)); // 770
+    expect(e.break_even?.value.units_per_month).toBe(585); // 450 000 ÷ 770, rounded up
+    expect(e.break_even?.value.units_per_month).not.toBe(500); // what ignoring the fee gave
+    expect(e.break_even?.formula).toContain("less per-sale costs");
+  });
+
+  it("spreads a per-order cost over the items in an order when the profile says how many", async () => {
+    await addOffer("X", 5000, 4100, 100); // 100 items a month
+    await w("revenue.order_count_monthly", 50); // 2 items an order
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Packaging", { major: 100, cadence: "per_unit" });
+    await addPerSaleCost("Postage", { major: 200, cadence: "per_job" });
+    const e = await economics();
+
+    expect(e.costs_per_sale?.value.items_per_order).toBe(2);
+    // 900 − 100 − 200 ÷ 2 = 700 a sale.
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(70_000, HUF));
+    expect(e.costs_per_sale?.formula).not.toContain("assumes one item per order");
+  });
+
+  it("without order figures, a per-order cost counts once a sale, and says so", async () => {
+    await addOffer("X", 5000, 4100, null);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Postage", { major: 200, cadence: "per_job" });
+    const e = await economics();
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(70_000, HUF));
+    expect(e.costs_per_sale?.formula).toContain("assumes one item per order");
+  });
+
+  it("refuses break-even when a per-sale cost is in another currency", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Fee", { major: 1, cadence: "per_unit", currency: "EUR" });
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("per-sale costs have no amount"))).toBe(true);
+  });
+
+  it("no per-sale costs recorded: break-even reads exactly as before", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    const e = await economics();
+    expect(e.costs_per_sale).toBeNull();
+    expect(e.break_even?.value.units_per_month).toBe(500);
   });
 });
 

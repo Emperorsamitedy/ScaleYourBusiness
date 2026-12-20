@@ -250,18 +250,26 @@ interface IdentitySection {
   legal_name: Field<string>;
   trading_name: Field<string>;
   business_type: Field<EnumValue>;         // 1.2, searchable vocabulary
+  business_type_other: Field<string>;      // 1.2a, bank 1.10.0: only when 1.2 is "other"
   description: Field<string>;              // 1.3, 2–5 sentences
   sells: Field<EnumValue[]>;               // 1.4, multi-select — drives branching
+  sells_other: Field<string>;              // 1.4a, bank 1.10.0: only when 1.4 includes "other"
   primary_revenue_driver: Field<EnumValue>;// 1.4.4, only if sells.length > 1
   stage: Field<EnumValue>;                 // 1.5
   current_focus: Field<EnumValue[]>;       // 1.5.1
-  founded: Field<ISODate>;
+  current_focus_other: Field<string>;      // 1.5.1a, bank 1.10.0: only when 1.5.1 includes "other"
+  founded: Field<ISODate>;                 // 1.5b, a month (the first of it)
+  opened_on: Field<ISODate>;               // 1.5c, bank 1.10.0: the day it opened to customers; recently launched only
   team_size: Field<number>;
   size_band: Field<EnumValue>;             // 1.6a, business_size: solo | small | medium | large
 }
 ```
 
 `size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a. An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
+
+An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
+
+`opened_on` is the day a recently launched business first opened to customers. Connector sales figures read from that day (or `founded`, whichever is later): a shop's days behind its password are not read as days of zero sales (S3, `lib/connectors/derive.ts`).
 
 `sells` is the single most consequential field in the schema. It determines which of the 1.4.x branches exist at all, and it feeds the mode decision. It is asked early and its answer is confirmed rather than assumed when later answers contradict it — for example, an owner who selects "services" but then describes holding inventory triggers a reconciliation prompt.
 
@@ -588,7 +596,7 @@ interface CostItem {
 }
 ```
 
-A cost row's amount carries the currency the owner picked for it, the reporting currency first (audit 2026-12-20, S5); it is never converted. A fixed cost in another currency, or one with no amount, makes the fixed monthly total a floor: the total of the rows that could be counted is shown, each other row is named, and break-even is refused, since on a floor it would come out too low. A percentage fee is `share_of_sale` (0 to 100) rather than an amount; the unit economics do not use it yet.
+A cost row's amount carries the currency the owner picked for it, the reporting currency first (audit 2026-12-20, S5); it is never converted. A fixed cost in another currency, or one with no amount, makes the fixed monthly total a floor: the total of the rows that could be counted is shown, each other row is named, and break-even is refused, since on a floor it would come out too low. A percentage fee is `share_of_sale` (0 to 100) rather than an amount. Break-even nets each sale's variable costs out of its contribution: per-item (`per_unit`) amounts, per-order (`per_job`) amounts spread over the items in an order (units ÷ `revenue.order_count_monthly` when both are known, one item an order otherwise, and the formula says which), and the price × `share_of_sale`. A variable row in another currency, or with neither an amount nor a share, refuses break-even the way a fixed one does. Offer margins and contributions stay gross (price − cost to deliver); the per-sale costs are reported beside them as `costs_per_sale`.
 
 Revenue is a dated series rather than a scalar because trend detection, seasonality, and the anomaly alerts in later phases all need history. Even at intake, asking for "best month and worst month" (MAIN.txt 4.1) populates two points, and a connector backfills the rest.
 
@@ -751,7 +759,7 @@ Starting values by source, adjusted by rules:
 
 An owner record enters at its basis (audit 2026-12-20, S1; `lib/intake/basis.ts`): precise 0.75; estimated 0.55 when the owner pressed the estimate button, a text begins "Estimate:", or a table row's own words say "(estimate)"; owner-entered research 0.5 when a text begins "Research:" or a row says "(research)". A gap (`unknown`, `skipped`, `unasked`) carries no value and enters at 0, so it lowers `data_confidence` rather than lifting it. A choice whose code says "I don't know" (`unsure`, `unknown`) is stored as status `unknown`, never `answered` (rule 5, S2).
 
-A connector figure summed over a window covering fewer observed days than the window enters at 0.95 × covered ÷ window days, and its note says how many days were read (S3).
+A connector figure summed over a window covering fewer observed days than the window enters at 0.95 × covered ÷ window days, and its note says how many days were read (S3). For the sales-side series (revenue, orders, sessions, units), days before the owner's opening day (`identity.opened_on`, else `identity.founded`) are not read: they count as unread days, never as zero sales, and the note names the day.
 
 Adjustments: −0.2 if the field is older than 90 days and the business is in a fast-moving stage; −0.3 if involved in an unresolved contradiction; +0.1 if independently corroborated by a second source.
 

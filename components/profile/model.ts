@@ -90,6 +90,20 @@ export interface FactSheet {
   history?: Record<string, SupersededFact[]>;
   changed_since?: string;
   changed?: string[];
+  /** S6: core and important details rows on the sheet are missing. Absent from an older server. */
+  row_gaps?: RowFieldGap[];
+}
+/** One missing detail of one row (lib/intake/row-field RowFieldGap, as the wire carries it). */
+export interface RowFieldGap {
+  row: string;
+  row_name: string | null;
+  schema: string;
+  field: string;
+  label: string;
+  input_type: string;
+  options: { code: string; label: string }[];
+  currency: string;
+  priority: string;
 }
 
 /* ── sections, in the data model's order, in the owner's words ── */

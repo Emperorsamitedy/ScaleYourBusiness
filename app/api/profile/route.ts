@@ -1,6 +1,7 @@
 // GET /api/profile — the fact sheet (P1-59/60): every captured fact
 // with its source, from the snapshot, plus the gaps and what answering
-// each would buy. Session-scoped like the intake; read-only.
+// each would buy, and the details rows are missing (S6). Session-scoped like
+// the intake; read-only (adding a detail is POST /api/profile/row-field).
 
 import { logSafeError } from "../../../lib/core/log-safe";
 import { resolveAccess } from "../../../lib/auth/access";
@@ -12,6 +13,7 @@ import { buildFactSheet } from "../../../lib/profile/factsheet";
 import { entityTextValue, factWords } from "../../../lib/bank/fact-words";
 import { loadBankWords } from "../../../lib/bank/words";
 import { requestLocale } from "../../../lib/i18n/server";
+import { rowFieldGaps } from "../../../lib/intake/row-field";
 
 type Sheet = Awaited<ReturnType<typeof buildFactSheet>>;
 
@@ -75,7 +77,12 @@ export async function GET(): Promise<NextResponse> {
   if (!row) return NextResponse.json({ error: "no intake session" }, { status: 401 });
 
   try {
-    return NextResponse.json(await inLanguage(await buildFactSheet(row.id)));
+    const [sheet, rowGaps] = await Promise.all([
+      buildFactSheet(row.id),
+      // S6: details a row already on the sheet is missing, to add in place.
+      rowFieldGaps(row.id, await requestLocale()),
+    ]);
+    return NextResponse.json({ ...(await inLanguage(sheet)), row_gaps: rowGaps });
   } catch (error) {
     console.error(
       JSON.stringify({

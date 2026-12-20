@@ -56,6 +56,7 @@ import {
   whereView,
 } from "./model";
 import { WhyFold } from "../report/WhyFold";
+import { RowDetails } from "./RowDetails";
 
 interface Candidate {
   name: string;
@@ -490,6 +491,9 @@ export function FactSheetScreen() {
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
         {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
+        {!filtering && (sheet.row_gaps?.length ?? 0) > 0 && (
+          <RowDetails gaps={sheet.row_gaps ?? []} onSaved={load} />
+        )}
 
         <section className="fs-card" aria-labelledby="fs-all-h">
           <div className="fs-head">

@@ -897,3 +897,54 @@
     font-size: 22px;
   }
 }
+
+/* S6: the details a row is missing, added in place (components/profile/RowDetails) */
+.rd-rows > li {
+  display: block;
+}
+.rd-fields {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.rd-fields > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+.rd-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.rd-form > label.fs-gap-q {
+  flex-basis: 100%;
+  margin: 0;
+}
+.rd-form input[type="text"],
+.rd-form input[type="date"],
+.rd-form select,
+.rd-form textarea {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-soft);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font: inherit;
+  border-radius: var(--r-ctl, 0);
+}
+.rd-form textarea {
+  flex-basis: 100%;
+  padding: 8px 10px;
+}
+.rd-money,
+.rd-picks,
+.rd-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
