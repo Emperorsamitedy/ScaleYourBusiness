@@ -193,6 +193,7 @@
 .fs-pane {
   position: relative;
   min-width: 0;
+  container: fs-pane / inline-size;
   max-height: max(440px, calc(100dvh - 300px));
   overflow-y: auto;
   padding: 15px 14px 17px 15px;
@@ -293,9 +294,9 @@
   max-width: 46ch;
   text-align: left;
 }
-/* Room for it where there is room: beside the rail on a narrower screen the
-   table has none to give. */
-@media (min-width: 1200px) {
+/* Room for it where there is room: the list's own width says so, not the
+   screen's (at 1280px wide the facts had 653px and this pushed the table out). */
+@container fs-pane (min-width: 760px) {
   .fs-table td.fs-wide {
     min-width: 34ch;
   }
@@ -531,6 +532,28 @@
   .fs-pane {
     padding: 8px 0 15px;
   }
+  .fs-cands li,
+  .fs-gaps li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 14px;
+  }
+  .fs-finder,
+  .fs-more,
+  .fs-note,
+  .fs-empty {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+  .fs-foot {
+    padding: 12px 14px;
+  }
+}
+
+/* The table stacks by the room it has, not by the screen (2026-12-21): beside
+   the sections at a laptop's width the facts had ~430px and four columns, and
+   the value column broke words letter by letter. Every phone is narrower too. */
+@container fs-pane (max-width: 640px) {
   .fs-sec-head {
     padding: 0 14px;
   }
@@ -617,22 +640,6 @@
   .fs-table tbody td.fs-src ~ td {
     order: 3;
     flex: none;
-  }
-  .fs-cands li,
-  .fs-gaps li {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 14px;
-  }
-  .fs-finder,
-  .fs-more,
-  .fs-note,
-  .fs-empty {
-    margin-left: 14px;
-    margin-right: 14px;
-  }
-  .fs-foot {
-    padding: 12px 14px;
   }
 }
 
