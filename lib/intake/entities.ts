@@ -32,6 +32,7 @@ import type { ApplicableQuestion } from "../resolver/applicability";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS } from "../bank/words";
 import type { EntityField, IntakeOption } from "./types";
+import { basisNote, basisOfRow, choiceSaysUnknown, ownerConfidence } from "./basis";
 
 export interface EntityFieldSpec extends EntityField {
   input: InputSpec;
@@ -281,20 +282,28 @@ export async function writeEntityRows(args: {
 
     let rowHasCost = false;
     const labelParts: string[] = [];
+    // §8.1 (S1): a row whose own words say "(estimate)" or "(research)"
+    // enters every one of its facts at that basis, not at 0.75.
+    const basis = basisOfRow(values.map(([, v]) => v));
     for (const [key, value] of values) {
+      // Rule 5 (S2): a cell that picked "Unsure" is a gap, never an answer.
+      const saysUnknown =
+        byKey.get(key)?.input.type === "single_select" && choiceSaysUnknown(value);
+      const status = saysUnknown ? "unknown" : "answered";
       await writeField(
         args.profileId,
         createField<unknown>({
           id: fieldId(`${prefix}.${entityId}.${key}`),
-          value,
-          status: "answered",
-          confidence: 0.75,
+          value: saysUnknown ? null : value,
+          status,
+          confidence: ownerConfidence(status, basis),
           source: { kind: "owner_input" },
           observed_at: at,
           recorded_at: at,
-          note: null,
+          note: saysUnknown ? "owner chose unsure" : basisNote(basis),
         }),
       );
+      if (saysUnknown) continue;
       if (COST_KEYS.has(key)) rowHasCost = true;
       if (NAME_KEYS.includes(key) && labelParts.length === 0) {
         labelParts.push(String(value));

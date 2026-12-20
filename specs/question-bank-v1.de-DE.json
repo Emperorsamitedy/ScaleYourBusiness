@@ -1,7 +1,7 @@
 {
   "about": "German words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": { "prompt": "Wie heißt das Unternehmen?" },
     "1.1b": {
@@ -383,7 +383,8 @@
         "category": "Kategorie",
         "label": "Was ist es?",
         "amount": "Betrag",
-        "cadence": "Wie oft?"
+        "cadence": "Wie oft?",
+        "share_of_sale": "Oder ein Anteil an jedem Verkauf (%)"
       }
     },
     "customer_segment": {

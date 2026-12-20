@@ -585,6 +585,7 @@
     "panel": {
       "label": "Panneau de diagnostic · spécimen {id} · émis le {issued}",
       "prior": " · précédent : {date}",
+      "changedSince": "{count, plural, one {# fait a changé} many {# faits ont changé} other {# faits ont changé}} depuis la rédaction de ce rapport. Il ne {count, plural, one {l’inclut} many {les inclut} other {les inclut}} pas : générez-le à nouveau pour voir ce qui a bougé.",
       "headUnit": "variation du bénéfice / mois · si vous faites {ref} · CALCULÉ",
       "computed": "{computed} sur {total}",
       "computedUnit": "mesures calculées",
@@ -1161,7 +1162,7 @@
       "fromYouEstimate": "DE VOUS · ESTIM."
     },
     "source": {
-      "interview": "vous · entretien",
+      "interview": "vous · réponse",
       "conversation": "vous · conversation",
       "measured": "mesuré · {detail}",
       "measuredConnected": "mesuré · compte connecté",
@@ -1221,8 +1222,8 @@
       "where": {
         "col": "D’où cela vient",
         "how": "Comment",
-        "interview": "Vous, pendant l’entretien",
-        "estimate": "Vous, pendant l’entretien, en estimation",
+        "interview": "Vous, dans vos réponses",
+        "estimate": "Vous, dans vos réponses, en estimation",
         "conversation": "Vous, en parlant avec Lex",
         "conversationEstimate": "Vous, en parlant avec Lex, en estimation",
         "measuredBy": "Mesuré par {provider}",
@@ -7320,6 +7321,7 @@
       "fixedCurrency": "enregistrés en {recorded}, alors que le profil présente ses chiffres en {reporting} : convertir demanderait un taux de change que personne ne m’a donné",
       "fixedPartial": "ces postes de coût n’ont pas de montant, pas de fréquence, ou une fréquence par unité qui ne donne pas un montant mensuel fixe",
       "noFixed": "aucun coût fixe mensuel n’est enregistré : il n’y a donc rien à couvrir",
+      "fixedIncomplete": "certains coûts fixes n’ont pas de montant ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
       "noContribution": "aucune offre n’a à la fois un prix et un coût : la contribution par vente ne peut donc pas être calculée",
       "losesMoney": "chaque vente fait perdre de l’argent à ces prix : aucun volume n’atteint le seuil de rentabilité",
       "aovInputs": "il faut à la fois le chiffre d’affaires mensuel et un nombre de commandes ; je n’estimerai ni l’un ni l’autre",

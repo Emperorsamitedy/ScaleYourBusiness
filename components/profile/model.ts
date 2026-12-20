@@ -279,7 +279,7 @@ export function basisSegs(facts: readonly BasisInput[], w: FsWords = ENGLISH_FS(
 
 const tidyUrl = (d: string) => d.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-/** "you · interview", "measured · stripe charges", "computed · price − cost" … */
+/** "you · answer", "measured · stripe charges", "computed · price − cost" … */
 export function sourceText(
   f: { source_kind: string; source_detail: string | null },
   w: FsWords = ENGLISH_FS(),
@@ -428,7 +428,7 @@ export const changedIn = (s: DisplaySection, changed: ReadonlySet<string>): numb
 
 /* ── said plainly (2026-11-29, the canvas design the owner approved) ──
    One line says where a fact came from, in words: the source and its
-   basis together ("You, in the interview", "Measured by Shopify"), the
+   basis together ("You, in your answers", "Measured by Shopify"), the
    rule or the measurement one press away. Every fact, source, date and
    earlier value is still shown; only the words change. */
 
@@ -505,7 +505,7 @@ export function providerOf(detail: string | null): string | null {
 }
 
 export interface WhereView {
-  /** "You, in the interview", "Measured by Shopify", "Worked out by Lex". */
+  /** "You, in your answers", "Measured by Shopify", "Worked out by Lex". */
   line: string;
   /** The rule or the measurement, shown on a press; null when there is none to show. */
   how: string | null;
@@ -527,6 +527,8 @@ export function whereView(
   const basis = basisOf(f);
   switch (f.source_kind) {
     case "owner_input":
+      // S9: an owner record is an interview answer, a later gap fill or a
+      // product match alike, so the line names no one place for it.
       return {
         line: tr(basis === "ESTIMATED" ? "estimate" : "interview"),
         how: null,

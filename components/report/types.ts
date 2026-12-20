@@ -166,4 +166,6 @@ export interface ReportView {
   diff?: unknown;
   /** §6.3: every gap priced and ranked; the first three are the first week. */
   priced_gaps?: unknown[];
+  /** S8: facts recorded after the report's snapshot (lib/report/service.ts). */
+  changed_since?: { since: string; count: number; keys: string[] };
 }

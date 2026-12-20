@@ -101,6 +101,8 @@ export interface FakeShopifyCall {
 
 export interface FakeShopifyOptions {
   orders?: FakeShopifyOrder[];
+  /** shop.createdAt, read beside the orders (audit S3). Unset: the shop field is left out. */
+  shopCreatedAt?: string;
   products?: FakeShopifyProduct[];
   carts?: FakeShopifyCart[];
   scopes?: string[];
@@ -222,6 +224,9 @@ export function fakeShopify(options: FakeShopifyOptions = {}): FakeShopify {
       const next = startIndex + page.length;
       return shopifyJson(200, {
         data: {
+          ...(options.shopCreatedAt === undefined
+            ? {}
+            : { shop: { createdAt: options.shopCreatedAt } }),
           orders: {
             nodes: page.map((o) => ({
               id: o.id,

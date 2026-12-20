@@ -289,15 +289,26 @@ function blendedMargin(offers: OfferEconomics[]): Computed<number> | null {
   };
 }
 
+/**
+ * The fixed monthly total, and the fixed cost rows it could not count: no
+ * amount, no cadence, or an amount in another currency (audit S5). Those
+ * rows make the total a floor, not the figure, and break-even on a floor
+ * comes out too low — 1 unit a month once the plan was left out.
+ */
+interface FixedTotal {
+  computed: Computed<Money> | null;
+  uncounted: string[];
+}
+
 /** Fixed monthly costs, normalised from their cadence. */
 function fixedMonthly(
   view: SnapshotView,
   entities: SnapshotEntity[],
   currency: string,
   refusals: Refusal[],
-): Computed<Money> | null {
+): FixedTotal {
   const fixed = entities.filter((e) => e.spine === "cost_items" && e.kind === "fixed");
-  if (fixed.length === 0) return null;
+  if (fixed.length === 0) return { computed: null, uncounted: [] };
 
   // Totalled in twelfths of a month's minor units, so every cadence divides exactly
   // and the one rounding happens at the end (hard rule 1).
@@ -305,6 +316,7 @@ function fixedMonthly(
   const from: string[] = [];
   const inputs: FactLike[] = [];
   const skipped: string[] = [];
+  const uncounted: string[] = [];
 
   for (const e of fixed) {
     const f = entityFacts(view, "costs", e.id);
@@ -313,15 +325,19 @@ function fixedMonthly(
     const cadence = asCode(f.get("cadence")?.value ?? null);
     if (!amount || !cadence) {
       skipped.push(`costs.${e.id}`);
+      uncounted.push(`costs.${e.id}`);
       continue;
     }
     if (amount.currency !== currency) {
+      // Rule 1: never blended, never converted. The row is named, and the
+      // rows in the reporting currency are still totalled (as a floor).
       refusals.push({
         what: "fixed costs per month",
         missing: [`costs.${e.id}.amount`],
         why: `recorded in ${amount.currency}, the profile reports in ${currency}: converting would need an FX rate nobody has given me`,
       });
-      return null;
+      uncounted.push(`costs.${e.id}.amount`);
+      continue;
     }
     const divisor = CADENCE_DIVISOR[cadence];
     if (divisor === undefined) {
@@ -335,7 +351,7 @@ function fixedMonthly(
     if (amountFact) inputs.push(amountFact);
   }
 
-  if (inputs.length === 0) return null;
+  if (inputs.length === 0) return { computed: null, uncounted };
   if (skipped.length > 0) {
     refusals.push({
       what: "fixed costs per month (partial)",
@@ -345,21 +361,34 @@ function fixedMonthly(
   }
 
   return {
-    value: money(perUnit(totalTwelfths, 12), currency),
-    derived_from: from,
-    formula: "Σ(fixed cost ÷ cadence months)",
-    confidence: derivedConfidence(inputs),
-    grade: inputsGrade(inputs),
+    computed: {
+      value: money(perUnit(totalTwelfths, 12), currency),
+      derived_from: from,
+      formula: "Σ(fixed cost ÷ cadence months)",
+      confidence: derivedConfidence(inputs),
+      grade: inputsGrade(inputs),
+    },
+    uncounted,
   };
 }
 
 /** P1-09: break-even, with the volume assumption stated out loud. */
 function breakEven(
   offers: OfferEconomics[],
-  fixed: Computed<Money> | null,
+  fixedTotal: FixedTotal,
   currency: string,
   refusals: Refusal[],
 ): Computed<BreakEven> | null {
+  const fixed = fixedTotal.computed;
+  if (fixedTotal.uncounted.length > 0) {
+    // S5: a total missing a row is a floor; break-even on it is too low.
+    refusals.push({
+      what: "break-even",
+      missing: fixedTotal.uncounted,
+      why: "some fixed costs have no amount or are in another currency, so break-even would come out too low",
+    });
+    return null;
+  }
   if (!fixed) {
     refusals.push({
       what: "break-even",
@@ -599,7 +628,8 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
   const refusals: Refusal[] = [];
   const offers = offerEconomics(view, view.entities);
   const blended = blendedMargin(offers);
-  const fixed = fixedMonthly(view, view.entities, currency, refusals);
+  const fixedTotal = fixedMonthly(view, view.entities, currency, refusals);
+  const fixed = fixedTotal.computed;
 
   if (offers.length === 0) {
     refusals.push({
@@ -624,7 +654,7 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
     currency,
     offers,
     blended_margin_pct: blended,
-    break_even: breakEven(offers, fixed, currency, refusals),
+    break_even: breakEven(offers, fixedTotal, currency, refusals),
     average_order_value: averageOrderValue(view, currency, refusals),
     cost_per_acquisition: costPerAcquisition(view, currency, refusals),
     return_on_ad_spend: returnOnAdSpend(view, currency, refusals),

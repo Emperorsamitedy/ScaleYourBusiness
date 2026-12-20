@@ -168,7 +168,7 @@ describe("basisSegs — the head line as one bar", () => {
 
 describe("sourceText and valueView", () => {
   it("names the source in words, with what it points at", () => {
-    expect(sourceText(fact("a.b"))).toBe("you · interview");
+    expect(sourceText(fact("a.b"))).toBe("you · answer");
     expect(sourceText({ source_kind: "web_research", source_detail: "https://www.x.hu/" })).toBe(
       "researched · x.hu",
     );
@@ -324,11 +324,14 @@ describe("said plainly", () => {
   });
 
   it("says where a fact came from in one line, with the rule or the measurement on a press", () => {
+    // Audit 2026-12-20, S9: an owner record may come from the interview, a
+    // later gap fill or a product match, so its line names no one place.
     expect(whereView(fact("a"))).toEqual({
-      line: "You, in the interview",
+      line: "You, in your answers",
       how: null,
       noteInHow: false,
     });
+    expect(whereView(fact("a")).line).not.toMatch(/interview/);
     const measured = whereView(
       fact("revenue.monthly_revenue", {
         source_kind: "connector",

@@ -585,6 +585,7 @@
     "panel": {
       "label": "诊断面板 · 样本 {id} · 签发于 {issued}",
       "prior": " · 上次 {date}",
+      "changedSince": "自本报告撰写以来，有 {count} 项事实发生了变化。报告未包含这些变化：请重新生成以查看变动。",
       "headUnit": "利润变化 / 月 · 如果您执行 {ref} · 推导",
       "computed": "{computed} / {total}",
       "computedUnit": "项指标已计算",
@@ -1161,7 +1162,7 @@
       "fromYouEstimate": "来自您 · 估计"
     },
     "source": {
-      "interview": "您 · 访谈",
+      "interview": "您 · 回答",
       "conversation": "您 · 对话",
       "measured": "已测量 · {detail}",
       "measuredConnected": "已测量 · 已连接的账户",
@@ -1221,8 +1222,8 @@
       "where": {
         "col": "来源",
         "how": "怎么得出",
-        "interview": "您，在访谈中",
-        "estimate": "您，在访谈中，估计值",
+        "interview": "您，在您的回答中",
+        "estimate": "您，在您的回答中，估计值",
         "conversation": "您，与 Lex 交谈时",
         "conversationEstimate": "您，与 Lex 交谈时，估计值",
         "measuredBy": "由 {provider} 实测",
@@ -7320,6 +7321,7 @@
       "fixedCurrency": "记录的货币是 {recorded}，而档案以 {reporting} 呈报：换算需要汇率，但没有人提供给我",
       "fixedPartial": "这些成本项没有金额、没有支付周期，或者按单位计费，不是固定的每月数字",
       "noFixed": "没有记录每月固定成本，因此没有需要覆盖的部分",
+      "fixedIncomplete": "部分固定成本没有金额或使用其他货币，因此算出的盈亏平衡点会偏低",
       "noContribution": "没有任何产品同时记录了价格和成本，因此无法计算每笔销售的贡献",
       "losesMoney": "按这些价格，每笔销售都在亏钱：无论销量多少都无法达到盈亏平衡",
       "aovInputs": "月营收和订单数量两者都需要；我不会估算其中任何一个",

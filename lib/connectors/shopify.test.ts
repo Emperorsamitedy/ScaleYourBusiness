@@ -406,6 +406,22 @@ describe("P2-16 — the arithmetic", () => {
     expect(refunded.map((o) => o.metric_key)).toEqual(["orders.hourly"]);
   });
 
+  // Audit 2026-12-20, S3: a store created on 2 Dec read "zero sales" for
+  // the days before it existed, and the monthly figure counted them.
+  it("S3: no observation for a day before the shop existed — a gap, not a zero", () => {
+    const opened = aggregateOrders([], start, end, "x", new Date("2026-09-02T15:30:00Z"));
+    expect(orderDays(opened)).toEqual(["2026-09-02", "2026-09-03"]);
+    expect(opened.some((o) => o.period_date === "2026-09-01")).toBe(false);
+  });
+
+  it("S3: without the opening day every day is read, as before", () => {
+    expect(orderDays(aggregateOrders([], start, end, "x", null))).toEqual([
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+    ]);
+  });
+
   it("an amount more precise than the currency is an error naming the order, not a rounding", () => {
     expect(() =>
       aggregateOrders([order({ id: "gid://shopify/Order/9", total: "10.005" })], start, end, "x"),
@@ -430,6 +446,17 @@ describe("P2-16 — history and sync", () => {
     expect(days.at(-1)).toBe("2026-09-13");
     expect(revenueOf(all, "EUR")).toBe(4_000);
     expect(pages.at(-1)).toMatchObject({ cursor: "2026-09-13", done: true });
+  });
+
+  it("S3: the backfill starts at the day the shop was created, read beside the orders", async () => {
+    const { provider } = shopify({
+      shopCreatedAt: "2026-09-02T08:00:00Z",
+      orders: [shopOrder("2026-09-10T10:00:00Z", "40.00")],
+    });
+    const days = orderDays((await runToDone(provider)).flatMap((p) => p.observations));
+    expect(days[0]).toBe("2026-09-02");
+    expect(days.at(-1)).toBe("2026-09-13");
+    expect(days).toHaveLength(12);
   });
 
   it("with read_all_orders, it reads a full year", async () => {

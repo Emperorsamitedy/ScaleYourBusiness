@@ -72,6 +72,46 @@ describe("P0-45 — weighted score, core heavy, optional near-zero", () => {
   });
 });
 
+// Audit 2026-12-20, S4: "99% complete" while key facts were unknown.
+describe("S4 — an explicit unknown is asked, not known", () => {
+  const unknown = (
+    priority: ScorableQuestion["priority"],
+    writes_to: string,
+  ): ScorableQuestion => ({
+    priority,
+    section: "identity",
+    writes_to,
+    responded: true,
+    unknown: true,
+  });
+
+  it("earns half its weight in overall, nothing in known, and is named", () => {
+    const score = scoreQuestions(
+      [q("core", true, "identity.a"), unknown("core", "legal.country")],
+      AT,
+    );
+    expect(score.overall).toBe(0.75); // (5 + 2.5) ÷ 10
+    expect(score.known).toBe(0.5);
+    expect(score.unknown_gaps).toEqual(["legal.country"]);
+    // §8.2: still counts for core_complete — the question was answered honestly.
+    expect(score.core_complete).toBe(true);
+  });
+
+  it("a profile of unknowns no longer reads as complete", () => {
+    const score = scoreQuestions(
+      [unknown("core", "a"), unknown("core", "b"), unknown("important", "c")],
+      AT,
+    );
+    expect(score.overall).not.toBe(1);
+    expect(score.overall).toBe(0.5);
+    expect(score.known).toBe(0);
+  });
+
+  it("an optional unknown is not listed as a gap that matters", () => {
+    expect(scoreQuestions([unknown("optional", "x")], AT).unknown_gaps).toEqual([]);
+  });
+});
+
 describe("P0-46 — core_complete when the always-asked are answered or explicitly unknown", () => {
   it("true when every core question has a response — unknown counts", () => {
     const score = scoreQuestions(

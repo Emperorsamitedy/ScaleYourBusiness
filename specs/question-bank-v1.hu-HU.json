@@ -1,7 +1,7 @@
 {
   "about": "Hungarian words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "hu-HU",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": { "prompt": "Mi a vállalkozás neve?" },
     "1.1b": {
@@ -385,7 +385,8 @@
         "category": "Kategória",
         "label": "Mi ez?",
         "amount": "Összeg",
-        "cadence": "Milyen gyakran?"
+        "cadence": "Milyen gyakran?",
+        "share_of_sale": "Vagy minden eladás hányada (%)"
       }
     },
     "customer_segment": {

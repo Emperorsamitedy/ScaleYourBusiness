@@ -149,6 +149,9 @@ export const SHOPIFY_QUERIES = {
   }
 }`,
   orders: `query Orders($first: Int!, $lineItems: Int!, $after: String, $search: String!) {
+  shop {
+    createdAt
+  }
   orders(first: $first, after: $after, sortKey: CREATED_AT, query: $search) {
     nodes {
       id
@@ -681,11 +684,21 @@ async function remainingLines(
   return out;
 }
 
+/** Audit S3: the day the shop was created, read beside the orders; null when not given. */
+export function shopOpenedAt(shop: unknown): Date | null {
+  if (shop === null || typeof shop !== "object") return null;
+  const raw = (shop as { createdAt?: unknown }).createdAt;
+  if (typeof raw !== "string") return null;
+  const at = new Date(raw);
+  return Number.isFinite(at.getTime()) ? at : null;
+}
+
 async function fetchOrders(
   ctx: Context,
   cred: ShopifyCredential,
   start: Date,
   end: Date,
+  opened?: { at: Date | null },
 ): Promise<ShopifyOrder[] | "too_many"> {
   const search = `created_at:>='${isoSeconds(start)}' created_at:<'${isoSeconds(addDays(end, 1))}'`;
   const out: ShopifyOrder[] = [];
@@ -697,6 +710,7 @@ async function fetchOrders(
       after,
       search,
     });
+    if (opened && page === 0) opened.at = shopOpenedAt(data["shop"]);
     const orders = parseConnection(data["orders"], "orders");
     for (const node of orders.nodes) {
       const { order, moreLines } = parseOrder(node);
@@ -718,14 +732,19 @@ async function fetchOrders(
 /**
  * Daily observations for every day in [start, end]: revenue per currency
  * (zero days included), order count (zero days included), and units per
- * product for products that sold.
+ * product for products that sold. A day before the shop existed is not a
+ * day of zero sales but a day nothing could sell (audit S3): with
+ * `openedAt` given, those days get no observation at all — a gap, which
+ * the monthly figure then counts as unread rather than as zero.
  */
 export function aggregateOrders(
   orders: readonly ShopifyOrder[],
   start: Date,
   end: Date,
   observedAt: string,
+  openedAt: Date | null = null,
 ): Observation[] {
+  const openedDay = openedAt === null ? null : dayString(openedAt);
   const revenue = new Map<string, Map<string, number>>();
   const counts = new Map<string, number>();
   const units = new Map<string, Map<string, number>>();
@@ -769,6 +788,7 @@ export function aggregateOrders(
   const out: Observation[] = [];
   for (let d = start; d.getTime() <= end.getTime(); d = addDays(d, 1)) {
     const day = dayString(d);
+    if (openedDay !== null && day < openedDay) continue;
     for (const currency of sortedCurrencies) {
       out.push({
         metric_key: "revenue.daily",
@@ -1207,13 +1227,14 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
       if (plan === null) return { observations: [], cursor, done: true };
 
       let { start, end } = plan;
-      let orders = await fetchOrders(ctx, cred, start, end);
+      const opened: { at: Date | null } = { at: null };
+      let orders = await fetchOrders(ctx, cred, start, end, opened);
       if (orders === "too_many") {
         const day = oneNewDay(plan);
         if (day === null) return { observations: [], cursor, done: true };
         start = day;
         end = day;
-        orders = await fetchOrders(ctx, cred, start, end);
+        orders = await fetchOrders(ctx, cred, start, end, opened);
         if (orders === "too_many") {
           throw new ProviderError(
             `shopify: more than ${SHOPIFY_ORDERS_PAGE * SHOPIFY_MAX_PAGES_PER_WINDOW} orders on ${dayString(start)}, which one sync cannot read yet`,
@@ -1222,7 +1243,7 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
       }
 
       return {
-        observations: aggregateOrders(orders, start, end, now.toISOString()),
+        observations: aggregateOrders(orders, start, end, now.toISOString(), opened.at),
         baskets: basketsOfOrders(orders, start, end),
         cursor: advanceCursor(cursor, end),
         done: end.getTime() === plan.yesterday.getTime(),

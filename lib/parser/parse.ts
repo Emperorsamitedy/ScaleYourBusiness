@@ -31,12 +31,20 @@ import type { ApplicableQuestion } from "../resolver/applicability";
 import { vocabularyCodes } from "../vocab/validate";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "./coerce";
+import {
+  OWNER_ESTIMATE,
+  OWNER_PRECISE,
+  basisNote,
+  basisOfAnswer,
+  choiceSaysUnknown,
+  ownerConfidence,
+} from "../intake/basis";
 
 export const PARSER_MODEL = "claude-haiku-5-5";
 
-/** §8.1 base confidences: owner input, precise vs estimated. */
-export const CONFIDENCE_PRECISE = 0.75;
-export const CONFIDENCE_ESTIMATED = 0.55;
+/** §8.1 base confidences: owner input, precise vs estimated (the values live in ../intake/basis). */
+export const CONFIDENCE_PRECISE = OWNER_PRECISE;
+export const CONFIDENCE_ESTIMATED = OWNER_ESTIMATE;
 
 export class ParserError extends Error {
   constructor(message: string) {
@@ -251,14 +259,25 @@ export async function parseAndWriteAnswer(args: {
       rejected.push({ field_key: extracted.field_key, reason: coerced.reason });
       continue;
     }
-    const confidence = extracted.is_estimate ? CONFIDENCE_ESTIMATED : CONFIDENCE_PRECISE;
-    const note = extracted.is_estimate ? extracted.estimate_wording?.trim() || "estimated" : null;
+    // Rule 5 (S2): "Unsure" picked in the owner's words is a gap, not an answer.
+    const saysUnknown =
+      (question.input as InputSpec).type === "single_select" && choiceSaysUnknown(coerced.value);
+    // §8.1 (S1): the hedge the model heard, or the answer's own "Estimate:"
+    // or "Research:" words, set the base.
+    const basis = basisOfAnswer(coerced.value, extracted.is_estimate);
+    const status = saysUnknown ? "unknown" : "answered";
+    const confidence = ownerConfidence(status, basis);
+    const note = saysUnknown
+      ? "owner said unsure"
+      : extracted.is_estimate
+        ? extracted.estimate_wording?.trim() || "estimated"
+        : basisNote(basis);
     await writeField(
       args.profileId,
       createField<unknown>({
         id: fieldId(question.writes_to),
-        value: coerced.value,
-        status: "answered",
+        value: saysUnknown ? null : coerced.value,
+        status,
         confidence,
         source: { kind: "owner_input" },
         observed_at: at,
