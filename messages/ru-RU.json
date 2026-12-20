@@ -1156,6 +1156,10 @@
       "locations": "Точка"
     },
     "entityName": "{noun} · название",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "ОТ ВАС",
       "fromYouEstimate": "ОТ ВАС · ОЦЕНКА"

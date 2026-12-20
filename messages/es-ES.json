@@ -1319,6 +1319,10 @@
       "locations": "Ubicación"
     },
     "entityName": "{noun}: nombre",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "DE USTED",
       "fromYouEstimate": "DE USTED · EST."

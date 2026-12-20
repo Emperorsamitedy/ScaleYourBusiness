@@ -4,7 +4,7 @@
 // what it is (rule 5), and the filters.
 
 import { describe, expect, it } from "vitest";
-import type { FactRow, FactSheet } from "./model";
+import type { EntityGroup, FactRow, FactSheet } from "./model";
 import {
   LONG_VALUE,
   basisCounts,
@@ -14,7 +14,9 @@ import {
   changedIn,
   currentSection,
   displaySections,
+  entityHeadings,
   factFigures,
+  factRuns,
   filterSections,
   focusSection,
   isLongValue,
@@ -87,8 +89,116 @@ describe("displaySections — every fact filed, sections in the data model's ord
   it("files an entity's facts under its spine's section, keyed by the full field key", () => {
     const channels = displaySections(sheet).find((x) => x.section === "channels")!;
     expect(channels.facts.map((f) => f.key)).toEqual([`${CH}.platform`, `${CH}.type`]);
-    // a channel has no name: its platform names it
-    expect(channels.facts[1]!.label).toBe("Instagram · type");
+    // a channel has no name: its platform names it, in the heading over its rows
+    expect(channels.facts[1]!.label).toBe("Type");
+    expect(channels.facts[1]!.group).toEqual({ id: CH, heading: "Channel · Instagram" });
+  });
+});
+
+/* ── where a new topic starts (the owner, 2026-12-20) ── */
+
+const SUP1 = "suppliers.11111111-1111-4111-8111-111111111111";
+const SUP2 = "suppliers.22222222-2222-4222-8222-222222222222";
+const OFF = "offers.33333333-3333-4333-8333-333333333333";
+
+const supplier = (id: string, over: Partial<FactRow>[] = []): EntityGroup => ({
+  id,
+  spine: "suppliers",
+  name: "CJdropshipping",
+  // the server sorts an instance's facts by key, which put the name mid-list
+  facts: [
+    fact("country", over[0] ?? { value: "China" }),
+    fact("lead_time_days", over[1] ?? { value: "16" }),
+    fact("name", { value: "CJdropshipping" }),
+    fact("payment_terms", { value: "per order" }),
+  ],
+});
+const shop = (entities: EntityGroup[]): FactSheet => ({
+  ...sheet,
+  sections: [{ section: "offers", facts: [fact("offers.count", { value: "2" })] }],
+  entities,
+});
+
+describe("entityHeadings — every instance named, no two headings alike", () => {
+  it("names an instance by its kind and its name", () => {
+    const product: EntityGroup = {
+      id: OFF,
+      spine: "offers",
+      name: "Gallery: Gold Picture Light",
+      facts: [fact("name", { value: "Gallery: Gold Picture Light" })],
+    };
+    expect(entityHeadings([product]).get(OFF)).toBe("Product · Gallery: Gold Picture Light");
+    expect(entityHeadings([supplier(SUP1)]).get(SUP1)).toBe("Supplier · CJdropshipping");
+  });
+
+  it("tells two same-named suppliers apart by their country", () => {
+    const h = entityHeadings([
+      supplier(SUP1),
+      supplier(SUP2, [{ value: "United States" }, { value: "10" }]),
+    ]);
+    expect(h.get(SUP1)).toBe("Supplier · CJdropshipping (China)");
+    expect(h.get(SUP2)).toBe("Supplier · CJdropshipping (United States)");
+  });
+
+  it("numbers them when nothing tells them apart — never two alike headings", () => {
+    const h = entityHeadings([supplier(SUP1), supplier(SUP2)]);
+    expect(h.get(SUP1)).toBe("Supplier · CJdropshipping (1)");
+    expect(h.get(SUP2)).toBe("Supplier · CJdropshipping (2)");
+    expect(h.get(SUP1)).not.toBe(h.get(SUP2));
+  });
+
+  it("an unnamed instance is its kind alone", () => {
+    const role: EntityGroup = { id: "staff_roles.x", spine: "staff_roles", name: null, facts: [] };
+    expect(entityHeadings([role]).get("staff_roles.x")).toBe("Role");
+  });
+});
+
+describe("factRuns — each instance's rows together under its heading", () => {
+  const offers = () =>
+    displaySections(
+      shop([supplier(SUP1), supplier(SUP2, [{ value: "United States" }, { value: "10" }])]),
+    ).find((s) => s.section === "offers")!;
+
+  it("cuts the section's own facts, then one run per supplier, the name row first", () => {
+    const runs = factRuns(offers().facts);
+    expect(runs.map((r) => r.group?.heading ?? null)).toEqual([
+      null,
+      "Supplier · CJdropshipping (China)",
+      "Supplier · CJdropshipping (United States)",
+    ]);
+    expect(runs[1]!.facts.map((d) => d.label)).toEqual([
+      "Supplier name",
+      "Country",
+      "Lead time days",
+      "Payment terms",
+    ]);
+    expect(runs[2]!.facts.every((d) => d.key.startsWith(SUP2))).toBe(true);
+  });
+
+  it("does not merge two instances, nor split one, under a filter", () => {
+    const filtered = filterSections([offers()], {
+      mode: "all",
+      query: "lead time",
+      changed: new Set(),
+    })[0]!;
+    const runs = factRuns(filtered.facts);
+    expect(runs).toHaveLength(2);
+    expect(runs.map((r) => r.facts.length)).toEqual([1, 1]);
+    // a heading is searchable too: "united states" finds the second supplier's rows
+    const us = filterSections([offers()], {
+      mode: "all",
+      query: "united states",
+      changed: new Set(),
+    })[0]!;
+    expect(factRuns(us.facts).map((r) => r.group?.id)).toEqual([SUP2]);
+  });
+
+  it("a list with no entity facts is one run with no heading", () => {
+    const own = displaySections(sheet).find((s) => s.section === "presence")!;
+    const runs = factRuns(own.facts);
+    expect(runs).toHaveLength(1);
+    expect(runs[0]!.group).toBeNull();
+    expect(factRuns([])).toEqual([]);
   });
 });
 

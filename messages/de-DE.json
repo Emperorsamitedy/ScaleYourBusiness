@@ -1156,6 +1156,10 @@
       "locations": "Standort"
     },
     "entityName": "Name ({noun})",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "VON IHNEN",
       "fromYouEstimate": "VON IHNEN · GESCH."

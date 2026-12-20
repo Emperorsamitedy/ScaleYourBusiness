@@ -257,6 +257,20 @@
   line-height: 1.3;
   min-width: 11em;
 }
+/* Where a new topic starts (the owner, 2026-12-20): each product, supplier,
+   channel … opens with its name over a rule, so one runs into the next nowhere. */
+.fs-table tbody tr.fs-grp-h th {
+  padding: 20px 10px 7px;
+  border-bottom: 1px solid var(--sheet-ink);
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: var(--w-display, 700);
+  line-height: 1.2;
+  min-width: 0;
+}
+.fs-table thead + tbody.fs-grp tr.fs-grp-h th {
+  padding-top: 14px;
+}
 .fs-table .num {
   text-align: right;
 }
@@ -554,6 +568,21 @@
   .fs-table tbody tr.fs-sup {
     background: var(--inset);
     padding-left: 20px;
+  }
+  /* an instance's heading is one line of its own, its rule under it */
+  .fs-table tbody tr.fs-grp-h {
+    display: block;
+    padding: 18px 14px 6px;
+    border-bottom: 1px solid var(--sheet-ink);
+  }
+  .fs-table tbody tr.fs-grp-h::after {
+    content: none;
+  }
+  .fs-table tbody tr.fs-grp-h th {
+    border-bottom: 0;
+  }
+  .fs-table thead + tbody.fs-grp tr.fs-grp-h {
+    padding-top: 10px;
   }
   .fs-table tbody th,
   .fs-table tbody td {

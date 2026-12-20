@@ -1156,6 +1156,10 @@
       "locations": "Helyszín"
     },
     "entityName": "{noun} neve",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "ÖNTŐL",
       "fromYouEstimate": "ÖNTŐL · BECSLÉS"

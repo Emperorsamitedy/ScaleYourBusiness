@@ -1156,6 +1156,10 @@
       "locations": "地点"
     },
     "entityName": "{noun}名称",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading}（{detail}）"
+    },
     "basis": {
       "fromYou": "来自您",
       "fromYouEstimate": "来自您 · 估计"

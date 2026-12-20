@@ -1156,6 +1156,10 @@
       "locations": "Lieu"
     },
     "entityName": "{noun} · nom",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "DE VOUS",
       "fromYouEstimate": "DE VOUS · ESTIM."
