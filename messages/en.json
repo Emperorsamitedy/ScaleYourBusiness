@@ -1263,7 +1263,8 @@
       "save": "Save",
       "saving": "Saving…",
       "empty": "Type or choose something first.",
-      "failed": "That didn’t save. Try again in a moment."
+      "failed": "That didn’t save. Try again in a moment.",
+      "currency": "Currency"
     }
   },
   "watch": {
@@ -7437,7 +7438,7 @@
       "fixedPartial": "these cost items have no amount, no cadence, or a per-unit cadence that isn't a fixed monthly figure",
       "noFixed": "no fixed monthly costs recorded, so there is nothing to cover",
       "fixedIncomplete": "some fixed costs have no amount or are in another currency, so break-even would come out too low",
-      "variableIncomplete": "some per-sale costs have no amount or share, or are in another currency, so break-even would come out too low",
+      "variableIncomplete": "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
       "noContribution": "no offer has both a price and a cost, so a contribution per sale can't be computed",
       "losesMoney": "every sale loses money at these prices: there is no volume that breaks even",
       "aovInputs": "both monthly revenue and an order count are needed; I won't estimate either",
@@ -7449,7 +7450,8 @@
       "roasCurrency": "revenue is in {revenue} and ad spend in {spend}; the profile reports in {reporting}, and converting needs an FX rate nobody has given me",
       "noPrice": "no offer has a price recorded yet",
       "mixedCurrency": "price and cost are in different currencies",
-      "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed"
+      "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed",
+      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies"
     },
     "formula": {
       "offerMargin": "(price − cost_to_deliver) ÷ price × {hundred}",
@@ -8020,7 +8022,8 @@
       "noOrders": "Your per-order costs aren't counted: I don't know how many orders you take a week.",
       "perOrder": "Per order: {each} × ({how}) = {share} of each sale",
       "none": "No per-sale cost is stated, so none is counted.",
-      "together": "Together: {share} of each week's sales, paid in the week of the sale."
+      "together": "Together: {share} of each week's sales, paid in the week of the sale.",
+      "share": "{names}: {share} of each sale"
     },
     "leftOut": {
       "noAmount": "{label} has no amount, so it isn't counted.",

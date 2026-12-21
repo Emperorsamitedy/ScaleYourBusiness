@@ -42,6 +42,22 @@ describe("missingEntityFields", () => {
     expect(missingEntityFields("channel", [f("kind", "single_select")], new Set())).toHaveLength(1);
   });
 
+  it("a cost needs an amount and how often, or a share of each sale, never both", () => {
+    const COST = [
+      f("category", "single_select"),
+      f("amount", "money"),
+      f("cadence", "single_select"),
+      f("share_of_sale", "number"),
+    ];
+    const missing = (...held: string[]) =>
+      missingEntityFields("cost_item", COST, new Set(["category", ...held])).map((m) => m.key);
+    expect(missing()).toEqual(["amount", "cadence", "share_of_sale"]);
+    expect(missing("cadence")).toEqual(["amount", "share_of_sale"]); // the Shopify plan row
+    expect(missing("amount")).toEqual(["cadence"]);
+    expect(missing("share_of_sale")).toEqual([]);
+    expect(missing("amount", "share_of_sale")).toEqual(["cadence"]);
+  });
+
   it("skips input types a single field cannot be filled with", () => {
     expect(FILLABLE_INPUTS.has("multi_select")).toBe(false);
     const missing = missingEntityFields("offer", OFFER, new Set());

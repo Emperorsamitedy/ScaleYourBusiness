@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { SEASONS, addDays } from "../seasons/forecast";
 import { TODAY, baseInputs, cost, daily, eur, offer } from "./fixtures";
-import type { CashForecast, CashReady, CashRefusal } from "./model";
+import type { CashForecast, CashReady, CashRefusal, CostLine } from "./model";
 import { CASH, arrivals, blockSum, forecastCash } from "./model";
 import { PAYOUT_DAYS, PAYOUT_UNKNOWN, payoutFor } from "./payout";
 
@@ -226,6 +226,27 @@ describe("money out — by stated frequency (5.1, 5.2)", () => {
       "Cleaner has no frequency, so I can't place it in a week.",
     ]);
     expect(f.weeks.every((w) => w.fixed_out === 0)).toBe(true);
+  });
+
+  it("takes a card fee's share off every week's sales", () => {
+    const fee: CostLine = {
+      ...cost("Card fee", 0, "per_unit"),
+      amount: null,
+      cadence: null,
+      share_pct: 10,
+    };
+    const withFee = ready(forecastCash(baseInputs({ costs: [fee] })));
+    const without = ready(forecastCash(baseInputs()));
+    expect(withFee.left_out).toEqual([]);
+    expect(withFee.end).not.toEqual(without.end);
+  });
+
+  it("names a per-sale cost in another currency or with no amount", () => {
+    const usd = cost("Postage", 5, "per_job", { amount: { ...eur(5), currency: "USD" } });
+    const bare = { ...cost("Box", 0, "per_unit"), amount: null };
+    const f = ready(forecastCash(baseInputs({ costs: [usd, bare] })));
+    expect(f.left_out.join(" ")).toMatch(/Postage is in USD and your cash is in EUR/);
+    expect(f.left_out).toContain("Box has no amount, so it isn't counted.");
   });
 
   it("rule 1: a cost in another currency is left out by name, never converted", () => {

@@ -93,6 +93,12 @@ function entityIds(f: Field<unknown> | undefined): string[] {
   return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string") : [];
 }
 
+/** Pure: a cost's share of each sale in percent, when one above zero is stated. */
+function shareOf(f: Field<unknown> | undefined): number | null {
+  if (!f || !VALUE_BEARING.has(f.status) || typeof f.value !== "number") return null;
+  return f.value > 0 ? f.value : null;
+}
+
 /** Pure: the cost lines of 5.1 and 5.2, from the cost_items rows and their facts. */
 export function costLines(
   facts: Facts,
@@ -120,6 +126,7 @@ export function costLines(
       list: variableIds.has(item.id) ? "variable" : item.bucket,
       amount: moneyFactOf(fact("amount")),
       cadence: codesOf(fact("cadence"))?.[0] ?? null,
+      share_pct: shareOf(fact("share_of_sale")),
     };
   });
 }

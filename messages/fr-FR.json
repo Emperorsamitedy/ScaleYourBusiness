@@ -1263,7 +1263,8 @@
       "save": "Enregistrer",
       "saving": "Enregistrement…",
       "empty": "Saisissez ou choisissez d’abord une valeur.",
-      "failed": "L’enregistrement a échoué. Réessayez dans un instant."
+      "failed": "L’enregistrement a échoué. Réessayez dans un instant.",
+      "currency": "Devise"
     }
   },
   "watch": {
@@ -7437,7 +7438,7 @@
       "fixedPartial": "ces postes de coût n’ont pas de montant, pas de fréquence, ou une fréquence par unité qui ne donne pas un montant mensuel fixe",
       "noFixed": "aucun coût fixe mensuel n’est enregistré : il n’y a donc rien à couvrir",
       "fixedIncomplete": "certains coûts fixes n’ont pas de montant ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
-      "variableIncomplete": "certains coûts par vente n’ont ni montant ni part, ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
+      "variableIncomplete": "certains coûts par vente n’ont pas de montant, de part ou de fréquence, ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
       "noContribution": "aucune offre n’a à la fois un prix et un coût : la contribution par vente ne peut donc pas être calculée",
       "losesMoney": "chaque vente fait perdre de l’argent à ces prix : aucun volume n’atteint le seuil de rentabilité",
       "aovInputs": "il faut à la fois le chiffre d’affaires mensuel et un nombre de commandes ; je n’estimerai ni l’un ni l’autre",
@@ -7449,7 +7450,8 @@
       "roasCurrency": "le chiffre d’affaires est en {revenue} et les dépenses publicitaires en {spend} ; le profil présente ses chiffres en {reporting}, et convertir demande un taux de change que personne ne m’a donné",
       "noPrice": "aucune offre n’a encore de prix enregistré",
       "mixedCurrency": "le prix et le coût sont dans des devises différentes",
-      "noCost": "aucun coût de revient n’est enregistré : la marge est donc inconnue plutôt que supposée"
+      "noCost": "aucun coût de revient n’est enregistré : la marge est donc inconnue plutôt que supposée",
+      "offerCurrency": "certaines offres ont un prix dans une autre devise que vos coûts, et je ne convertis pas d’une devise à l’autre"
     },
     "formula": {
       "offerMargin": "(prix − coût de revient) ÷ prix × {hundred}",
@@ -8020,7 +8022,8 @@
       "noOrders": "Vos coûts par commande ne sont pas comptés : je ne sais pas combien de commandes vous prenez par semaine.",
       "perOrder": "Par commande : {each} × ({how}) = {share} de chaque vente",
       "none": "Aucun coût par vente n’est déclaré : aucun n’est donc compté.",
-      "together": "Au total : {share} des ventes de chaque semaine, payés la semaine même de la vente."
+      "together": "Au total : {share} des ventes de chaque semaine, payés la semaine même de la vente.",
+      "share": "{names} : {share} de chaque vente"
     },
     "leftOut": {
       "noAmount": "{label} n’a pas de montant : ce coût n’est donc pas compté.",

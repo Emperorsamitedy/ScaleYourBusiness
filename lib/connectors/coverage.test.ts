@@ -39,8 +39,10 @@ describe("S3 — a connector figure is only as sure as the days it read", () => 
 // A store's days behind its password have no sales because nobody could
 // buy: from the day the owner says it opened, they are unread, not zero.
 describe("S3 — days before the business opened are not read as zero sales", () => {
-  it("takes the later of the owner's opening day and start date, dates only", () => {
+  it("takes the exact opening day before the approximate start month, dates only", () => {
     expect(openingDayOf(["2026-12-05", "2026-12-01"])).toBe("2026-12-05");
+    expect(openingDayOf(["2026-11-27", "2026-12-01"])).toBe("2026-11-27");
+    expect(openingDayOf([null, "2026-12-01"])).toBe("2026-12-01");
     expect(openingDayOf(["2026-11-01"])).toBe("2026-11-01");
     expect(openingDayOf([null, "soon", 12])).toBeNull();
     expect(openingDayOf([])).toBeNull();
@@ -61,5 +63,10 @@ describe("S3 — days before the business opened are not read as zero sales", ()
     expect(tradingWindow(w, null)).toEqual(w);
     expect(openingNote(w, isoDate("2025-01-01"))).toBe("");
     expect(openingNote(w, null)).toBe("");
+  });
+
+  it("leaves a window alone when the opening day is still to come", () => {
+    expect(tradingWindow(w, isoDate("2027-02-01"))).toEqual(w);
+    expect(openingNote(w, isoDate("2027-02-01"))).toBe("");
   });
 });

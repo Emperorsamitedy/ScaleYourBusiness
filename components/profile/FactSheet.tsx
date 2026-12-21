@@ -37,6 +37,7 @@ import { ChartsPanel } from "../charts/ChartsPanel";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { amountWire, rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import { fmtDay } from "../report/figures";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
@@ -326,6 +327,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
   const t = useTranslations("factsheet.fill");
   const [rows, setRows] = useState<FillableRow[] | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
+  const [currencies, setCurrencies] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<{ id: string; text: string } | null>(null);
 
@@ -369,7 +371,12 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
           body: JSON.stringify({
             entity: row.entity,
             field: field.key,
-            value: field.input_type === "boolean" ? raw === "true" : raw,
+            value:
+              field.input_type === "boolean"
+                ? raw === "true"
+                : field.input_type === "money"
+                  ? amountWire(raw, currencies[id], field.currency)
+                  : raw,
           }),
         });
         if (!res.ok) {
@@ -385,7 +392,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
         setBusy(null);
       }
     },
-    [values, read, onChanged, t],
+    [values, currencies, read, onChanged, t],
   );
 
   if (rows === null || rows.length === 0) return null;
@@ -452,7 +459,17 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
                     />
                   )}
                   {field.input_type === "money" && (
-                    <span className="fs-sub"> {field.currency}</span>
+                    <select
+                      aria-label={`${field.prompt}: ${t("currency")}`}
+                      value={currencies[id] ?? field.currency}
+                      onChange={(e) => setCurrencies((s) => ({ ...s, [id]: e.target.value }))}
+                    >
+                      {rowCurrencyChoices(field.currency).map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
                   )}
                   {note?.id === id && (
                     <p className="fs-note" role="alert">

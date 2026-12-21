@@ -4241,9 +4241,28 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "customers.marketing_consent_status",
-        "value": "no_consent"
+        "op": "or",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "customers.marketing_consent_status",
+            "value": "no_consent"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "customers.has_contact_database",
+                "value": true
+              },
+              {
+                "op": "unanswered",
+                "field": "customers.marketing_consent_status"
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1

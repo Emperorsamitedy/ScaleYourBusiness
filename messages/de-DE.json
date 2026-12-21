@@ -1263,7 +1263,8 @@
       "save": "Speichern",
       "saving": "Wird gespeichert…",
       "empty": "Bitte zuerst etwas eingeben oder auswählen.",
-      "failed": "Das wurde nicht gespeichert. Bitte gleich noch einmal versuchen."
+      "failed": "Das wurde nicht gespeichert. Bitte gleich noch einmal versuchen.",
+      "currency": "Währung"
     }
   },
   "watch": {
@@ -7437,7 +7438,7 @@
       "fixedPartial": "diese Kostenposten haben keinen Betrag, keinen Turnus oder einen Turnus pro Einheit, der keinen festen Monatsbetrag ergibt",
       "noFixed": "keine monatlichen Fixkosten erfasst, also gibt es nichts zu decken",
       "fixedIncomplete": "einige Fixkosten haben keinen Betrag oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
-      "variableIncomplete": "einige Kosten je Verkauf haben keinen Betrag oder Anteil oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
+      "variableIncomplete": "einige Kosten je Verkauf haben keinen Betrag, Anteil oder keine Häufigkeit oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
       "noContribution": "kein Angebot hat sowohl einen Preis als auch Kosten, daher lässt sich kein Deckungsbeitrag pro Verkauf berechnen",
       "losesMoney": "jeder Verkauf verliert zu diesen Preisen Geld: bei keiner Menge wird die Gewinnschwelle erreicht",
       "aovInputs": "sowohl der Monatsumsatz als auch die Zahl der Bestellungen werden benötigt; ich schätze keines von beiden",
@@ -7449,7 +7450,8 @@
       "roasCurrency": "der Umsatz ist in {revenue} und die Werbeausgaben in {spend}; das Profil rechnet in {reporting}, und eine Umrechnung braucht einen Wechselkurs, den mir niemand genannt hat",
       "noPrice": "für noch kein Angebot ist ein Preis erfasst",
       "mixedCurrency": "Preis und Kosten sind in unterschiedlichen Währungen",
-      "noCost": "keine Kosten der Leistung erfasst, daher ist die Marge unbekannt statt angenommen"
+      "noCost": "keine Kosten der Leistung erfasst, daher ist die Marge unbekannt statt angenommen",
+      "offerCurrency": "einige Angebote haben einen Preis in einer anderen Währung als Ihre Kosten, und ich rechne nicht zwischen Währungen um"
     },
     "formula": {
       "offerMargin": "(Preis − Kosten der Leistung) ÷ Preis × {hundred}",
@@ -8020,7 +8022,8 @@
       "noOrders": "Ihre Kosten pro Bestellung werden nicht gezählt: Ich weiß nicht, wie viele Bestellungen Sie pro Woche erhalten.",
       "perOrder": "Pro Bestellung: {each} × ({how}) = {share} jedes Verkaufs",
       "none": "Es sind keine Kosten pro Verkauf angegeben, deshalb werden keine gezählt.",
-      "together": "Zusammen: {share} des Umsatzes jeder Woche, bezahlt in der Woche des Verkaufs."
+      "together": "Zusammen: {share} des Umsatzes jeder Woche, bezahlt in der Woche des Verkaufs.",
+      "share": "{names}: {share} jedes Verkaufs"
     },
     "leftOut": {
       "noAmount": "{label} hat keinen Betrag, deshalb wird es nicht gezählt.",

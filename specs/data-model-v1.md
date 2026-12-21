@@ -269,7 +269,7 @@ interface IdentitySection {
 
 An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
 
-`opened_on` is the day a recently launched business first opened to customers. Connector sales figures read from that day (or `founded`, whichever is later): a shop's days behind its password are not read as days of zero sales (S3, `lib/connectors/derive.ts`).
+`opened_on` is the day a recently launched business first opened to customers. Connector sales figures read from that day (or, with no exact day given, from `founded`): a shop's days behind its password are not read as days of zero sales (S3, `lib/connectors/derive.ts`). Only empty days are ever left out: a sale recorded before the stated day (or, for sessions, a visit) means the whole window is read, and a day still to come cuts nothing.
 
 `sells` is the single most consequential field in the schema. It determines which of the 1.4.x branches exist at all, and it feeds the mode decision. It is asked early and its answer is confirmed rather than assumed when later answers contradict it — for example, an owner who selects "services" but then describes holding inventory triggers a reconciliation prompt.
 

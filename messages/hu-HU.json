@@ -1263,7 +1263,8 @@
       "save": "Mentés",
       "saving": "Mentés…",
       "empty": "Előbb írjon be vagy válasszon valamit.",
-      "failed": "Nem sikerült menteni. Próbálja újra egy pillanat múlva."
+      "failed": "Nem sikerült menteni. Próbálja újra egy pillanat múlva.",
+      "currency": "Pénznem"
     }
   },
   "watch": {
@@ -7437,7 +7438,7 @@
       "fixedPartial": "ezeknél a költségtételeknél nincs összeg, nincs gyakoriság, vagy a gyakoriság egységenkénti, ami nem fix havi összeg",
       "noFixed": "nincs rögzített havi fix költség, így nincs mit fedezni",
       "fixedIncomplete": "néhány fix költségnek nincs összege, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
-      "variableIncomplete": "néhány eladásonkénti költségnek nincs összege vagy hányada, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
+      "variableIncomplete": "néhány eladásonkénti költségnek nincs összege, hányada vagy gyakorisága, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
       "noContribution": "egyik ajánlatnál sincs meg egyszerre az ár és a költség, így az eladásonkénti fedezet nem számítható ki",
       "losesMoney": "ezeken az árakon minden eladás veszteséges: nincs olyan mennyiség, amelynél elérné a fedezeti pontot",
       "aovInputs": "a havi árbevétel és a rendelések száma is kell; egyiket sem fogom megbecsülni",
@@ -7449,7 +7450,8 @@
       "roasCurrency": "az árbevétel pénzneme {revenue}, a hirdetési költésé {spend}; a profil pénzneme {reporting}, és az átváltáshoz árfolyam kellene, amelyet senki sem adott meg nekem",
       "noPrice": "még egyik ajánlatnál sincs rögzített ár",
       "mixedCurrency": "az ár és a költség különböző pénznemben van",
-      "noCost": "nincs rögzített teljesítési költség, így az árrés ismeretlen, nem pedig feltételezett"
+      "noCost": "nincs rögzített teljesítési költség, így az árrés ismeretlen, nem pedig feltételezett",
+      "offerCurrency": "néhány ajánlat ára más pénznemben van, mint az Ön költségei, és pénznemek között nem váltok át"
     },
     "formula": {
       "offerMargin": "(ár − teljesítési költség) ÷ ár × {hundred}",
@@ -8020,7 +8022,8 @@
       "noOrders": "A rendelésenkénti költségei nem számítanak bele: nem tudom, hány rendelést kap hetente.",
       "perOrder": "Rendelésenként: {each} × ({how}) = minden eladásból {share}",
       "none": "Nincs megadott eladásonkénti költség, így egyik sem számít bele.",
-      "together": "Összesen: minden heti eladásból {share}, az eladás hetében fizetve."
+      "together": "Összesen: minden heti eladásból {share}, az eladás hetében fizetve.",
+      "share": "{names}: minden eladásból {share}"
     },
     "leftOut": {
       "noAmount": "{label}: nincs összege, ezért nem számít bele.",

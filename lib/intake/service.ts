@@ -1292,7 +1292,17 @@ const FILL_SPINES: ReadonlySet<string> = new Set([
   "suppliers",
   "competitors",
   "channels",
+  "costs",
 ]);
+
+/** The fields a saved row holds a record for, by their own keys. */
+function recordedFieldsOf(entity: string, keys: Iterable<string>): Set<string> {
+  const out = new Set<string>();
+  for (const key of keys) {
+    if (key.startsWith(`${entity}.`)) out.add(key.slice(entity.length + 1));
+  }
+  return out;
+}
 
 export interface FillableRow {
   /** "offers.<id>": the prefix the row's field keys share. */
@@ -1351,10 +1361,7 @@ export async function fillableEntityRows(
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;
-      const recorded = new Set<string>();
-      for (const key of view.byKey.keys()) {
-        if (key.startsWith(`${entity}.`)) recorded.add(key.slice(entity.length + 1));
-      }
+      const recorded = recordedFieldsOf(entity, view.byKey.keys());
       // D109: a competitor's site facts are looked up, never asked of the owner.
       const missing = missingEntityFields(list.schema, fields, recorded).filter(
         (f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key),
@@ -1362,7 +1369,14 @@ export async function fillableEntityRows(
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
       const lookingUp = state !== undefined && lookUpPending(state);
       if (missing.length === 0 && !lookingUp) continue;
-      const name = view.byKey.get(`${entity}.name`)?.value;
+      // A cost has a label, else its category, where the others have a name.
+      const category = view.byKey.get(`${entity}.category`)?.value as
+        { code?: unknown } | undefined;
+      const name =
+        view.byKey.get(`${entity}.name`)?.value ??
+        view.byKey.get(`${entity}.label`)?.value ??
+        fields.find((f) => f.key === "category")?.options.find((o) => o.code === category?.code)
+          ?.label;
       out.push({
         entity,
         question_id: list.question.id,
@@ -1418,7 +1432,7 @@ export async function fillEntityField(
     throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
   }
   const key = `${entity}.${fieldKey}`;
-  const recorded: ReadonlySet<string> = view.byKey.has(key) ? new Set([fieldKey]) : new Set();
+  const recorded = recordedFieldsOf(entity, view.byKey.keys());
   if (missingEntityFields(list.schema, [field], recorded).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
   }

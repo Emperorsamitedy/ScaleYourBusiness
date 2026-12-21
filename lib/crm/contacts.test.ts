@@ -175,6 +175,24 @@ describe("P4-02 — the consent gate, every gradation at its boundary", () => {
 });
 
 describe("consent posture reads the intake's answer shape", () => {
+  it('"Unsure" is an answer: caution, not unknown', async () => {
+    const s = await fresh();
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      s.profile_id,
+      createField<string>({
+        id: fieldId("customers.marketing_consent_status"),
+        value: null,
+        status: "unknown",
+        confidence: confidence(0),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+    expect(await outboundPosture(s.profile_id)).toBe("caution");
+  });
+
   it("reads an intake-written {code} answer, not only a bare string", async () => {
     const s = await fresh();
     const at = isoDateTime(new Date().toISOString());

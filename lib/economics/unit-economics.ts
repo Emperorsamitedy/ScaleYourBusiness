@@ -342,6 +342,8 @@ function fixedMonthly(
     const amountFact = f.get("amount") ?? null;
     const amount = asMoney(amountFact?.value);
     const cadence = asCode(f.get("cadence")?.value ?? null);
+    // A row that is only a share of each sale is a per-sale cost (perSaleCosts).
+    if (!amount && (asNumber(f.get("share_of_sale")?.value) ?? 0) > 0) continue;
     if (!amount || !cadence) {
       skipped.push(`costs.${e.id}`);
       uncounted.push(`costs.${e.id}`);
@@ -399,15 +401,19 @@ interface PerSaleTotal {
 /**
  * Audit S5: 5.2's rows. A row is a per-item amount, a per-order amount,
  * or a share of the sale (`share_of_sale`, bank 1.11.0), or both an
- * amount and a share. A row in another currency, or with neither, can't
- * be counted, and break-even on what is left would come out too low.
+ * amount and a share. A row in another currency, with neither, or with an
+ * amount but no word on how often, can't be counted, and break-even on
+ * what is left would come out too low. A share given on a 5.1 row counts
+ * here too: its amount is fixedMonthly's.
  */
 function perSaleCosts(
   view: SnapshotView,
   offers: OfferEconomics[],
   currency: string,
 ): PerSaleTotal {
-  const rows = view.entities.filter((e) => e.spine === "cost_items" && e.kind === "variable");
+  const rows = view.entities.filter(
+    (e) => e.spine === "cost_items" && (e.kind === "variable" || e.kind === "fixed"),
+  );
   if (rows.length === 0) return { computed: null, uncounted: [] };
 
   let perItem = 0;
@@ -424,9 +430,14 @@ function perSaleCosts(
     const cadence = asCode(f.get("cadence")?.value ?? null);
     const shareFact = f.get("share_of_sale") ?? null;
     const share = asNumber(shareFact?.value);
-    let counted = false;
+    const fixedRow = e.kind === "fixed";
+    let counted = fixedRow; // a 5.1 row's amount is fixedMonthly's to count or name
 
-    if (amount && (cadence === "per_unit" || cadence === "per_job")) {
+    if (!fixedRow && amount && cadence === null) {
+      uncounted.push(`costs.${e.id}.cadence`);
+      continue;
+    }
+    if (!fixedRow && amount && (cadence === "per_unit" || cadence === "per_job")) {
       if (amount.currency !== currency) {
         uncounted.push(`costs.${e.id}.amount`);
         continue;
@@ -511,7 +522,7 @@ function breakEven(
     refusals.push({
       what: "break-even",
       missing: perSale.uncounted,
-      why: "some per-sale costs have no amount or share, or are in another currency, so break-even would come out too low",
+      why: "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
     });
     return null;
   }
@@ -546,6 +557,16 @@ function breakEven(
   const use = weighted.length > 0 ? weighted : contributing;
   const weightOf = (o: OfferEconomics) => (weighted.length > 0 ? (o.volume ?? 0) : 1);
   const totalWeight = use.reduce((n, o) => n + weightOf(o), 0);
+  // Rule 1: a sale in one currency can't be set against costs in another.
+  const foreign = use.filter((o) => o.price.currency !== currency);
+  if (foreign.length > 0) {
+    refusals.push({
+      what: "break-even",
+      missing: foreign.map((o) => `offers.${o.offer_id}.price`),
+      why: "some offers are priced in another currency than your costs, and I don't convert between currencies",
+    });
+    return null;
+  }
   const costs = perSale.computed;
   // S5: what one sale leaves once its per-sale costs are paid.
   const netOf = (o: OfferEconomics): number =>

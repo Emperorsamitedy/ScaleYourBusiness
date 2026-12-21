@@ -142,3 +142,31 @@ describe("S6 — choosing Other opens an in-your-words question", () => {
     expect(new Set((await applicableQuestions(profileId)).map((q) => q.id)).has("1.4a")).toBe(true);
   });
 });
+
+describe("11.1e — the postal address a marketing email must carry", () => {
+  const answer = (key: string, value: unknown) => {
+    const at = isoDateTime(new Date().toISOString());
+    return writeField(
+      profileId,
+      createField<unknown>({
+        id: fieldId(key),
+        value,
+        status: value === null ? "unknown" : "answered",
+        confidence: value === null ? 0 : 0.75,
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+        note: null,
+      }),
+    );
+  };
+  const asked = async () => (await applicableQuestions(profileId)).some((q) => q.id === "11.1e");
+
+  it("is asked when consent is unsure, and not when there is none", async () => {
+    await answer("customers.has_contact_database", true);
+    await answer("customers.marketing_consent_status", null);
+    expect(await asked()).toBe(true);
+    await answer("customers.marketing_consent_status", { code: "no_consent" });
+    expect(await asked()).toBe(false);
+  });
+});

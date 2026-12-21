@@ -28,5 +28,7 @@ describe("S7 — employee_count leaves out every owner", () => {
 
   it("never goes below zero when more owners are listed than the team size says", () => {
     expect(employeeCount(2, ["owner", "owner", "owner"])).toBe(0);
+    // One owner in two roles never cancels out the employee the list names.
+    expect(employeeCount(2, ["owner", "owner", "employee"])).toBe(1);
   });
 });

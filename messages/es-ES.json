@@ -1426,7 +1426,8 @@
       "save": "Guardar",
       "saving": "Guardando…",
       "empty": "Escribe o elige algo primero.",
-      "failed": "No se ha guardado. Inténtalo de nuevo en un momento."
+      "failed": "No se ha guardado. Inténtalo de nuevo en un momento.",
+      "currency": "Moneda"
     }
   },
   "watch": {
@@ -7437,7 +7438,7 @@
       "fixedPartial": "a estas partidas de coste les falta el importe o la periodicidad, o tienen una periodicidad por unidad que no es una cifra mensual fija",
       "noFixed": "no hay costes fijos mensuales registrados, así que no hay nada que cubrir",
       "fixedIncomplete": "algunos costes fijos no tienen importe o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
-      "variableIncomplete": "algunos costes por venta no tienen importe ni porcentaje, o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
+      "variableIncomplete": "algunos costes por venta no tienen importe, porcentaje o frecuencia, o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
       "noContribution": "ninguna oferta tiene a la vez precio y coste, así que no se puede calcular la contribución por venta",
       "losesMoney": "con estos precios, cada venta pierde dinero: no hay ningún volumen que alcance el punto de equilibrio",
       "aovInputs": "hacen falta tanto los ingresos mensuales como el número de pedidos; no voy a estimar ninguno de los dos",
@@ -7449,7 +7450,8 @@
       "roasCurrency": "los ingresos están en {revenue} y el gasto en anuncios en {spend}; la moneda del perfil es {reporting}, y convertir exige un tipo de cambio que nadie me ha dado",
       "noPrice": "ninguna oferta tiene todavía un precio registrado",
       "mixedCurrency": "el precio y el coste están en monedas distintas",
-      "noCost": "no hay ningún coste de entrega registrado, así que el margen es desconocido, no supuesto"
+      "noCost": "no hay ningún coste de entrega registrado, así que el margen es desconocido, no supuesto",
+      "offerCurrency": "algunas ofertas tienen el precio en una moneda distinta de la de sus costes, y no convierto entre monedas"
     },
     "formula": {
       "offerMargin": "(precio − coste de entrega) ÷ precio × {hundred}",
@@ -8020,7 +8022,8 @@
       "noOrders": "No se cuentan sus costes por pedido: no sé cuántos pedidos recibe a la semana.",
       "perOrder": "Por pedido: {each} × ({how}) = {share} de cada venta",
       "none": "No se ha indicado ningún coste por venta, así que no se cuenta ninguno.",
-      "together": "En total: {share} de las ventas de cada semana, pagado en la semana de la venta."
+      "together": "En total: {share} de las ventas de cada semana, pagado en la semana de la venta.",
+      "share": "{names}: {share} de cada venta"
     },
     "leftOut": {
       "noAmount": "{label} no tiene importe, así que no se cuenta.",

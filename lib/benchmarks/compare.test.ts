@@ -198,6 +198,29 @@ describe("the operating margin", () => {
     expect(m.needs.map((n) => n.href)).toEqual([BENCH_ASK.orders, BENCH_ASK.costs]);
   });
 
+  it("counts a cost's share of each sale, alone or beside its amount", () => {
+    const run = (over: Partial<CostLine>) => {
+      const m = ownMargin(
+        inputs({
+          costs: [{ ...cost("card", "other", null, null, "variable"), ...over }],
+          team_size: count(1),
+        }),
+      );
+      if ("why" in m) throw new Error(m.why);
+      return m;
+    };
+    const base = run({ amount: eur(0), cadence: "monthly" }).pct;
+    const alone = run({ share_pct: 2.5 });
+    expect(alone.pct).toBeCloseTo(base - 2.5, 5);
+    expect(alone.left_out.join(" ")).not.toContain("card");
+    expect(alone.derived_from).toContain("costs.card.share_of_sale");
+    // €200 a month beside it is 1% of €20,000 more.
+    expect(run({ share_pct: 2.5, amount: eur(200), cadence: "monthly" }).pct).toBeCloseTo(
+      base - 3.5,
+      5,
+    );
+  });
+
   it("adds the team list's employees when the costs list has no salaries, never the owner", () => {
     const m = ownMargin(
       inputs({

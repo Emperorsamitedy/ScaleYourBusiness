@@ -204,11 +204,16 @@ export function panelRows(
     });
   }
 
+  // One refusal per row left out can share a measure: each keeps an id of its own.
+  const ids = new Set<string>();
   for (const r of refusals) {
     if (used.has(r.what) || r.what === "offer margins") continue;
+    const base = `refused:${r.what}`;
+    const id = ids.has(base) ? `${base}:${r.missing.join(",")}` : base;
+    ids.add(id);
     const local = localRefusal(r, w);
     rows.push({
-      id: `refused:${r.what}`,
+      id,
       name: sentence(local.what),
       result: null,
       prior: null,

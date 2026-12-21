@@ -617,7 +617,8 @@ export function ownMargin(
   // Review 2026-10-30: a stated gross margin already took these off; never twice.
   const alreadyIn = (c: CostLine): boolean => {
     if (!fromGrossMargin || !insideGrossMargin(enumCode(c.category))) return false;
-    leftOut.push(tr("leftOut.inGrossMargin", { label: c.label }));
+    const line = tr("leftOut.inGrossMargin", { label: c.label });
+    if (!leftOut.includes(line)) leftOut.push(line);
     return true;
   };
   // Review 2026-10-30: a salaries line that can't be counted refuses the margin,
@@ -627,12 +628,19 @@ export function ownMargin(
     if (costTreatment(enumCode(c.category)) === "staff") staffMissed.push(c.label);
   };
 
-  // Per-sale costs from 5.2: per piece × units sold, per order × orders.
+  // Per-sale costs from 5.2: a share of the sales, per piece × units sold, per order × orders.
   let perSale = 0;
   for (const c of x.costs) {
     const cadence = enumCode(c.cadence);
-    if (cadence !== "per_unit" && cadence !== "per_job") continue;
+    const perSaleCadence = cadence === "per_unit" || cadence === "per_job";
+    const share = c.share_pct ?? 0;
+    if (!perSaleCadence && share <= 0) continue;
     if (alreadyIn(c)) continue;
+    if (share > 0) {
+      perSale += scaleMinor(r.amount_minor, Number(`${share}e-2`));
+      derived.push(`${c.key}.share_of_sale`);
+      if (!c.amount || !perSaleCadence) continue; // a dated amount is a running cost, below
+    }
     const amount = c.amount;
     if (!amount || amount.currency !== cur) {
       leftOut.push(
@@ -671,6 +679,7 @@ export function ownMargin(
       leftOut.push(tr("leftOut.loan", { label: c.label }));
       continue;
     }
+    if (!c.amount && c.share_pct) continue; // counted above, with the per-sale costs
     if (!c.amount) {
       leftOut.push(tr("leftOut.noAmount", { label: c.label }));
       needs.push({ what: tr("need.amountOf", { label: c.label }), href: BENCH_ASK.costs });

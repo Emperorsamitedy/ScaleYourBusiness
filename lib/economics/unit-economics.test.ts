@@ -319,6 +319,39 @@ describe("S5 — break-even nets out the costs that come with each sale", () => 
     expect(e.refusals.some((r) => r.why.includes("per-sale costs have no amount"))).toBe(true);
   });
 
+  it("refuses break-even when an offer is priced in another currency than the costs", async () => {
+    // Priced and costed in EUR on a HUF profile: 900 EUR a sale was read as HUF.
+    const id = await addOffer("X", 5000, null, 10, "EUR");
+    await w(`offers.${id}.cost_to_deliver`, money(410_000, "EUR"));
+    await addFixedCost("Rent", 450_000, "monthly");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    const refusal = e.refusals.find((r) => r.why.includes("priced in another currency"));
+    expect(refusal?.missing).toEqual([`offers.${id}.price`]);
+  });
+
+  it("counts a share of each sale given on a fixed-cost row, beside its amount", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    const [row] = await db.select().from(costItems).where(eq(costItems.profile_id, profileId));
+    await w(`costs.${row!.id}.share_of_sale`, 2.6);
+    const e = await economics();
+    expect(e.fixed_costs_monthly?.value).toEqual(money(45_000_000, HUF));
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(77_000, HUF)); // 900 − 130
+  });
+
+  it("names a per-sale amount with no frequency, though its share could be counted", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Card fee", null, 2.6);
+    const rows = await db.select().from(costItems).where(eq(costItems.profile_id, profileId));
+    const fee = rows.find((r) => r.bucket === "variable")!;
+    await w(`costs.${fee.id}.amount`, money(3_000, HUF));
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.flatMap((r) => r.missing)).toContain(`costs.${fee.id}.cadence`);
+  });
+
   it("no per-sale costs recorded: break-even reads exactly as before", async () => {
     await addOffer("X", 5000, 4100, 100);
     await addFixedCost("Rent", 450_000, "monthly");
