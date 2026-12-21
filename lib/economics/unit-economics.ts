@@ -67,6 +67,18 @@ export interface BreakEven {
   contribution_per_unit: Money;
 }
 
+/** What one sale costs beyond its cost to deliver, before it is priced per offer. */
+export interface PerSaleCosts {
+  /** Σ per-item (per_unit) costs. */
+  per_item: Money;
+  /** Σ per-order (per_job) costs, spread over the items in an order. */
+  per_order: Money;
+  /** Items per order the per-order costs are spread over (1 when no figures say otherwise). */
+  items_per_order: number;
+  /** Σ shares of each sale's price, in percent (2.6 = 2.6 %). */
+  share_of_sale_pct: number;
+}
+
 export interface StatedVsComputed {
   stated_pct: number;
   computed_pct: number;
@@ -85,6 +97,13 @@ export interface EconomicsResult {
   /** P2-21. Absent on reports generated before Phase 2 Session D. */
   return_on_ad_spend?: Computed<number> | null;
   fixed_costs_monthly: Computed<Money> | null;
+  /**
+   * 5.2's costs that come with each sale (audit S5): per item, per order,
+   * and a share of the price (card fees). Break-even nets them out of
+   * each sale's contribution. Null when none are recorded; absent on
+   * reports generated before 2026-12-21.
+   */
+  costs_per_sale?: Computed<PerSaleCosts> | null;
   stated_vs_computed_margin: StatedVsComputed | null;
   refusals: Refusal[];
   /**
@@ -372,14 +391,130 @@ function fixedMonthly(
   };
 }
 
+interface PerSaleTotal {
+  computed: Computed<PerSaleCosts> | null;
+  uncounted: string[];
+}
+
+/**
+ * Audit S5: 5.2's rows. A row is a per-item amount, a per-order amount,
+ * or a share of the sale (`share_of_sale`, bank 1.11.0), or both an
+ * amount and a share. A row in another currency, or with neither, can't
+ * be counted, and break-even on what is left would come out too low.
+ */
+function perSaleCosts(
+  view: SnapshotView,
+  offers: OfferEconomics[],
+  currency: string,
+): PerSaleTotal {
+  const rows = view.entities.filter((e) => e.spine === "cost_items" && e.kind === "variable");
+  if (rows.length === 0) return { computed: null, uncounted: [] };
+
+  let perItem = 0;
+  let perOrder = 0;
+  let shareBps = 0; // hundredths of a percent, so the sum stays whole
+  const from: string[] = [];
+  const inputs: FactLike[] = [];
+  const uncounted: string[] = [];
+
+  for (const e of rows) {
+    const f = entityFacts(view, "costs", e.id);
+    const amountFact = f.get("amount") ?? null;
+    const amount = asMoney(amountFact?.value);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
+    const shareFact = f.get("share_of_sale") ?? null;
+    const share = asNumber(shareFact?.value);
+    let counted = false;
+
+    if (amount && (cadence === "per_unit" || cadence === "per_job")) {
+      if (amount.currency !== currency) {
+        uncounted.push(`costs.${e.id}.amount`);
+        continue;
+      }
+      if (cadence === "per_unit") perItem += amount.amount_minor;
+      else perOrder += amount.amount_minor;
+      from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
+      if (amountFact) inputs.push(amountFact);
+      counted = true;
+    }
+    if (share !== null && share > 0) {
+      shareBps += Math.round(share * 100);
+      from.push(`costs.${e.id}.share_of_sale`);
+      if (shareFact) inputs.push(shareFact);
+      counted = true;
+    }
+    // A monthly figure filed under 5.2 is not a per-sale cost: it is left
+    // out here, as fixedMonthly leaves out per-sale cadences.
+    if (!counted && !(amount && cadence && CADENCE_DIVISOR[cadence] !== undefined)) {
+      uncounted.push(`costs.${e.id}`);
+    }
+  }
+  if (inputs.length === 0) return { computed: null, uncounted };
+
+  // Per-order costs are spread over the items in an order when the
+  // profile says how many that is (units sold ÷ orders, both monthly);
+  // otherwise one item per order, and the formula says so.
+  let itemsPerOrder = 1;
+  let spreadStated = false;
+  if (perOrder > 0) {
+    const orders = fact(view, "revenue.order_count_monthly");
+    const orderCount = asNumber(orders?.value ?? null);
+    const units = offers.reduce((n, o) => n + (o.volume ?? 0), 0);
+    if (orders && orderCount !== null && orderCount > 0 && units > 0) {
+      itemsPerOrder = Math.round((units / orderCount) * 100) / 100;
+      spreadStated = true;
+      from.push("revenue.order_count_monthly");
+      inputs.push(orders);
+    }
+  }
+
+  return {
+    computed: {
+      value: {
+        per_item: money(perItem, currency),
+        per_order: money(perOrder, currency),
+        items_per_order: Math.max(1, itemsPerOrder),
+        share_of_sale_pct: shareBps / 100,
+      },
+      derived_from: from,
+      formula:
+        perOrder > 0 && !spreadStated
+          ? "per-item costs + per-order costs + price × share of each sale: assumes one item per order"
+          : "per-item costs + per-order costs ÷ items per order + price × share of each sale",
+      confidence: derivedConfidence(inputs),
+      grade: inputsGrade(inputs),
+    },
+    uncounted,
+  };
+}
+
+/** One sale's per-sale costs, for an offer at this price, in minor units. */
+export function perSaleMinor(costs: PerSaleCosts, priceMinor: number): number {
+  const perOrder =
+    costs.items_per_order === 1
+      ? costs.per_order.amount_minor
+      : perCount(costs.per_order.amount_minor, costs.items_per_order);
+  const share = scaleMinor(priceMinor, costs.share_of_sale_pct / 100);
+  return costs.per_item.amount_minor + perOrder + share;
+}
+
 /** P1-09: break-even, with the volume assumption stated out loud. */
 function breakEven(
   offers: OfferEconomics[],
   fixedTotal: FixedTotal,
+  perSale: PerSaleTotal,
   currency: string,
   refusals: Refusal[],
 ): Computed<BreakEven> | null {
   const fixed = fixedTotal.computed;
+  if (perSale.uncounted.length > 0) {
+    refusals.push({
+      what: "break-even",
+      missing: perSale.uncounted,
+      why: "some per-sale costs have no amount or share, or are in another currency, so break-even would come out too low",
+    });
+    return null;
+  }
   if (fixedTotal.uncounted.length > 0) {
     // S5: a total missing a row is a floor; break-even on it is too low.
     refusals.push({
@@ -411,12 +546,14 @@ function breakEven(
   const use = weighted.length > 0 ? weighted : contributing;
   const weightOf = (o: OfferEconomics) => (weighted.length > 0 ? (o.volume ?? 0) : 1);
   const totalWeight = use.reduce((n, o) => n + weightOf(o), 0);
+  const costs = perSale.computed;
+  // S5: what one sale leaves once its per-sale costs are paid.
+  const netOf = (o: OfferEconomics): number =>
+    o.contribution!.value.amount_minor -
+    (costs ? perSaleMinor(costs.value, o.price.amount_minor) : 0);
 
   // Σ(contribution × weight) and Σ(price × weight), each line scaled exactly to minor units.
-  const contribSum = use.reduce(
-    (n, o) => n + scaleMinor(o.contribution!.value.amount_minor, weightOf(o)),
-    0,
-  );
+  const contribSum = use.reduce((n, o) => n + scaleMinor(netOf(o), weightOf(o)), 0);
   if (contribSum <= 0) {
     refusals.push({
       what: "break-even",
@@ -439,13 +576,28 @@ function breakEven(
       fixed_costs_per_month: fixed.value,
       contribution_per_unit: money(perCount(contribSum, totalWeight), currency),
     },
-    derived_from: [...fixed.derived_from, ...use.flatMap((o) => o.contribution!.derived_from)],
-    formula:
-      weighted.length > 0
+    derived_from: [
+      ...fixed.derived_from,
+      ...use.flatMap((o) => o.contribution!.derived_from),
+      ...(costs ? costs.derived_from : []),
+    ],
+    formula: costs
+      ? weighted.length > 0
+        ? "fixed costs ÷ weighted contribution per unit less per-sale costs: assumes the current offer mix holds"
+        : "fixed costs ÷ mean contribution per unit less per-sale costs: no volumes recorded, so the mix is assumed even"
+      : weighted.length > 0
         ? "fixed costs ÷ weighted contribution per unit: assumes the current offer mix holds"
         : "fixed costs ÷ mean contribution per unit: no volumes recorded, so the mix is assumed even",
-    confidence: Math.min(fixed.confidence, ...use.map((o) => o.contribution!.confidence)),
-    grade: lowestGrade([fixed.grade, ...use.map((o) => o.contribution!.grade)]),
+    confidence: Math.min(
+      fixed.confidence,
+      ...use.map((o) => o.contribution!.confidence),
+      ...(costs ? [costs.confidence] : []),
+    ),
+    grade: lowestGrade([
+      fixed.grade,
+      ...use.map((o) => o.contribution!.grade),
+      ...(costs ? [costs.grade] : []),
+    ]),
   };
 }
 
@@ -630,6 +782,7 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
   const blended = blendedMargin(offers);
   const fixedTotal = fixedMonthly(view, view.entities, currency, refusals);
   const fixed = fixedTotal.computed;
+  const perSale = perSaleCosts(view, offers, currency);
 
   if (offers.length === 0) {
     refusals.push({
@@ -654,11 +807,12 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
     currency,
     offers,
     blended_margin_pct: blended,
-    break_even: breakEven(offers, fixedTotal, currency, refusals),
+    break_even: breakEven(offers, fixedTotal, perSale, currency, refusals),
     average_order_value: averageOrderValue(view, currency, refusals),
     cost_per_acquisition: costPerAcquisition(view, currency, refusals),
     return_on_ad_spend: returnOnAdSpend(view, currency, refusals),
     fixed_costs_monthly: fixed,
+    costs_per_sale: perSale.computed,
     stated_vs_computed_margin: statedVsComputed(view, blended),
     refusals,
   };

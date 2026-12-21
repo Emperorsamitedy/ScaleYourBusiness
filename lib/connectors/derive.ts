@@ -147,6 +147,48 @@ export function coverageNote(daysRead: number, w: DeriveWindow): string {
   return daysRead >= span ? "" : ` Only ${daysRead} of ${span} days were read.`;
 }
 
+/**
+ * Audit S3: the day the business opened to customers, as the owner said it
+ * (1.5c `identity.opened_on`, or 1.5b `identity.founded`; the later of the
+ * two). A store's days before it, behind a password, have no sales because
+ * nobody could buy, not because nobody wanted to: they are not read.
+ */
+export const OPENING_KEYS = ["identity.opened_on", "identity.founded"] as const;
+
+/** The sales-side metrics a closed shop reads as zero. Ad spend before opening is real spend. */
+const TRADING_METRICS: ReadonlySet<MetricKey> = new Set<MetricKey>([
+  "revenue.daily",
+  "orders.daily",
+  "sessions.daily",
+  "units.daily",
+]);
+
+/** Pure: the later of the owner's opening dates, or null when neither is a date. */
+export function openingDayOf(values: readonly unknown[]): ISODate | null {
+  const days = values.filter(
+    (v): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v),
+  );
+  if (days.length === 0) return null;
+  return isoDate(days.sort().at(-1)!);
+}
+
+/** Pure: the part of a window the business was open for; the window itself when it opened before. */
+export function tradingWindow(w: DeriveWindow, openedOn: ISODate | null): DeriveWindow {
+  if (openedOn === null || openedOn <= w.from) return w;
+  return { from: openedOn, to: w.to };
+}
+
+/** The note's words when the window starts before the business opened. */
+export function openingNote(w: DeriveWindow, openedOn: ISODate | null): string {
+  if (openedOn === null || openedOn <= w.from) return "";
+  return ` It opened to customers on ${openedOn}; days before that are not counted.`;
+}
+
+async function openingDay(profileId: string): Promise<ISODate | null> {
+  const facts = await Promise.all(OPENING_KEYS.map((k) => readCurrentField<unknown>(profileId, k)));
+  return openingDayOf(facts.filter((f) => f?.status === "answered").map((f) => f?.value));
+}
+
 export function trailingWindow(to: ISODate, days = DEFAULT_WINDOW_DAYS): DeriveWindow {
   const end = new Date(`${to}T00:00:00Z`);
   const start = new Date(end.getTime() - (days - 1) * DAY_MS);
@@ -478,8 +520,11 @@ async function deriveEntityMeasures(
   profileId: string,
   w: DeriveWindow,
   recordedAt: ISODateTime,
+  openedOn: ISODate | null = null,
 ): Promise<DeriveOutcome[]> {
   const outcomes: DeriveOutcome[] = [];
+  // Both entity measures are sales-side: read from the day the business opened.
+  const tw = tradingWindow(w, openedOn);
   for (const measure of ENTITY_MEASURES) {
     const table = measure.kind === "product" ? offers : channels;
     const spine = await db
@@ -503,7 +548,7 @@ async function deriveEntityMeasures(
     }
     if (matched.length === 0) continue;
 
-    const coverage = await wholeRows(conn.id, measure.coverage, w);
+    const coverage = await wholeRows(conn.id, measure.coverage, tw);
     for (const { id, ref } of matched) {
       const fieldKey = `${measure.kind === "product" ? "offers" : "channels"}.${id}.${measure.field}`;
       if (coverage.days === 0) {
@@ -522,8 +567,8 @@ async function deriveEntityMeasures(
             eq(metricObservations.connection_id, conn.id),
             eq(metricObservations.metric_key, measure.metric),
             eq(metricObservations.dimension_key, canonicalDimensions({ [measure.dimension]: ref })),
-            gte(metricObservations.period_date, w.from),
-            lte(metricObservations.period_date, w.to),
+            gte(metricObservations.period_date, tw.from),
+            lte(metricObservations.period_date, tw.to),
           ),
         );
       outcomes.push(
@@ -538,7 +583,7 @@ async function deriveEntityMeasures(
             `(${coverage.days} days read) from ${conn.provider} connection ${conn.id}`,
           window: w,
           recordedAt,
-          note: `Measured by ${conn.provider}: ${measure.noun}, ${w.from} to ${w.to}.${coverageNote(coverage.days, w)}`,
+          note: `Measured by ${conn.provider}: ${measure.noun}, ${w.from} to ${w.to}.${coverageNote(coverage.days, w)}${openingNote(w, openedOn)}`,
           daysRead: coverage.days,
         }),
       );
@@ -585,6 +630,7 @@ export async function deriveFactsFromObservations(
 
   const now = isoDateTime(new Date().toISOString());
   const outcomes: DeriveOutcome[] = [];
+  const openedOn = await openingDay(profile.id);
 
   for (const d of DERIVATIONS) {
     // P2-20: ad spend is the business's across every ad platform it measures.
@@ -595,7 +641,10 @@ export async function deriveFactsFromObservations(
         continue;
       }
     }
-    const whole = await wholeRows(connectionId, d.metric, w);
+    // Audit S3: a sales figure is read from the day the business opened;
+    // the window's days before it count as unread, never as zero sales.
+    const opened = TRADING_METRICS.has(d.metric) ? openedOn : null;
+    const whole = await wholeRows(connectionId, d.metric, tradingWindow(w, opened));
     if (whole.rows.length === 0) {
       outcomes.push({
         field_key: d.field_key,
@@ -629,7 +678,7 @@ export async function deriveFactsFromObservations(
           `(${whole.days} days, ${whole.rows.length} observations) from ${conn.provider} connection ${conn.id}`,
         window: w,
         recordedAt: now,
-        note: `Measured by ${conn.provider}, ${w.from} to ${w.to}.${coverageNote(whole.days, w)}`,
+        note: `Measured by ${conn.provider}, ${w.from} to ${w.to}.${coverageNote(whole.days, w)}${openingNote(w, opened)}`,
         daysRead: whole.days,
       }),
     );
@@ -637,6 +686,6 @@ export async function deriveFactsFromObservations(
 
   const ratio = await deriveCostPerPurchase(conn, profile.id, w, now);
   if (ratio !== null) outcomes.push(ratio);
-  outcomes.push(...(await deriveEntityMeasures(conn, profile.id, w, now)));
+  outcomes.push(...(await deriveEntityMeasures(conn, profile.id, w, now, openedOn)));
   return outcomes;
 }

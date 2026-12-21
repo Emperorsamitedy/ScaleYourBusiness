@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Pontos<sr> összeg, {currency}</sr>",
+      "currency": "Pénznem",
       "estimate": "Ez becslés",
       "estimated": "Becslésként megjelölve",
       "which": "Melyikre gondolt?",
@@ -7432,6 +7433,7 @@
       "fixedPartial": "ezeknél a költségtételeknél nincs összeg, nincs gyakoriság, vagy a gyakoriság egységenkénti, ami nem fix havi összeg",
       "noFixed": "nincs rögzített havi fix költség, így nincs mit fedezni",
       "fixedIncomplete": "néhány fix költségnek nincs összege, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
+      "variableIncomplete": "néhány eladásonkénti költségnek nincs összege vagy hányada, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
       "noContribution": "egyik ajánlatnál sincs meg egyszerre az ár és a költség, így az eladásonkénti fedezet nem számítható ki",
       "losesMoney": "ezeken az árakon minden eladás veszteséges: nincs olyan mennyiség, amelynél elérné a fedezeti pontot",
       "aovInputs": "a havi árbevétel és a rendelések száma is kell; egyiket sem fogom megbecsülni",
@@ -7453,6 +7455,10 @@
       "fixed": "Σ(fix költség ÷ gyakoriság hónapokban)",
       "breakEvenWeighted": "fix költségek ÷ súlyozott egységenkénti fedezet: feltételezi, hogy a jelenlegi ajánlatösszetétel nem változik",
       "breakEvenMean": "fix költségek ÷ átlagos egységenkénti fedezet: nincs rögzített mennyiség, így egyenletes összetételt feltételezek",
+      "breakEvenWeightedNet": "fix költségek ÷ súlyozott egységenkénti fedezet az eladásonkénti költségek nélkül: feltételezi, hogy a jelenlegi ajánlatösszetétel nem változik",
+      "breakEvenMeanNet": "fix költségek ÷ átlagos egységenkénti fedezet az eladásonkénti költségek nélkül: nincs rögzített mennyiség, így egyenletes összetételt feltételezek",
+      "perSale": "tételenkénti költségek + rendelésenkénti költségek ÷ tételek rendelésenként + ár × az egyes eladások hányada",
+      "perSaleOneItem": "tételenkénti költségek + rendelésenkénti költségek + ár × az egyes eladások hányada: rendelésenként egy tételt feltételez",
       "aov": "havi árbevétel ÷ havi rendelések száma",
       "cpa": "hirdetési költés ÷ (rendelések × ({one} − visszatérési arány))",
       "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)"

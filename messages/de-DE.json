@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Genau<sr>er Betrag, {currency}</sr>",
+      "currency": "Währung",
       "estimate": "Das ist eine Schätzung",
       "estimated": "Als Schätzung markiert",
       "which": "Was meinten Sie?",
@@ -7432,6 +7433,7 @@
       "fixedPartial": "diese Kostenposten haben keinen Betrag, keinen Turnus oder einen Turnus pro Einheit, der keinen festen Monatsbetrag ergibt",
       "noFixed": "keine monatlichen Fixkosten erfasst, also gibt es nichts zu decken",
       "fixedIncomplete": "einige Fixkosten haben keinen Betrag oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
+      "variableIncomplete": "einige Kosten je Verkauf haben keinen Betrag oder Anteil oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
       "noContribution": "kein Angebot hat sowohl einen Preis als auch Kosten, daher lässt sich kein Deckungsbeitrag pro Verkauf berechnen",
       "losesMoney": "jeder Verkauf verliert zu diesen Preisen Geld: bei keiner Menge wird die Gewinnschwelle erreicht",
       "aovInputs": "sowohl der Monatsumsatz als auch die Zahl der Bestellungen werden benötigt; ich schätze keines von beiden",
@@ -7453,6 +7455,10 @@
       "fixed": "Σ(Fixkosten ÷ Monate pro Turnus)",
       "breakEvenWeighted": "Fixkosten ÷ gewichteter Deckungsbeitrag pro Einheit: setzt voraus, dass der aktuelle Angebotsmix bleibt",
       "breakEvenMean": "Fixkosten ÷ durchschnittlicher Deckungsbeitrag pro Einheit: keine Mengen erfasst, daher wird ein gleichmäßiger Mix angenommen",
+      "breakEvenWeightedNet": "Fixkosten ÷ gewichteter Deckungsbeitrag pro Einheit abzüglich der Kosten je Verkauf: setzt voraus, dass der aktuelle Angebotsmix bleibt",
+      "breakEvenMeanNet": "Fixkosten ÷ durchschnittlicher Deckungsbeitrag pro Einheit abzüglich der Kosten je Verkauf: keine Mengen erfasst, daher wird ein gleichmäßiger Mix angenommen",
+      "perSale": "Kosten je Artikel + Kosten je Bestellung ÷ Artikel je Bestellung + Preis × Anteil an jedem Verkauf",
+      "perSaleOneItem": "Kosten je Artikel + Kosten je Bestellung + Preis × Anteil an jedem Verkauf: setzt einen Artikel je Bestellung voraus",
       "aov": "Monatsumsatz ÷ monatliche Bestellungen",
       "cpa": "Werbeausgaben ÷ (Bestellungen × ({one} − Wiederkaufrate))",
       "roas": "Monatsumsatz ÷ monatliche Werbeausgaben (zusammengefasst: gesamter Umsatz über alle Werbeausgaben, nicht zugeordnet)"

@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exacto<sr>: importe en {currency}</sr>",
+      "currency": "Moneda",
       "estimate": "Es una estimación",
       "estimated": "Marcado como estimación",
       "which": "¿Qué quería decir?",
@@ -7432,6 +7433,7 @@
       "fixedPartial": "a estas partidas de coste les falta el importe o la periodicidad, o tienen una periodicidad por unidad que no es una cifra mensual fija",
       "noFixed": "no hay costes fijos mensuales registrados, así que no hay nada que cubrir",
       "fixedIncomplete": "algunos costes fijos no tienen importe o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
+      "variableIncomplete": "algunos costes por venta no tienen importe ni porcentaje, o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
       "noContribution": "ninguna oferta tiene a la vez precio y coste, así que no se puede calcular la contribución por venta",
       "losesMoney": "con estos precios, cada venta pierde dinero: no hay ningún volumen que alcance el punto de equilibrio",
       "aovInputs": "hacen falta tanto los ingresos mensuales como el número de pedidos; no voy a estimar ninguno de los dos",
@@ -7453,6 +7455,10 @@
       "fixed": "Σ(coste fijo ÷ meses de su periodicidad)",
       "breakEvenWeighted": "costes fijos ÷ contribución ponderada por unidad: supone que se mantiene la combinación actual de ofertas",
       "breakEvenMean": "costes fijos ÷ contribución media por unidad: no hay volúmenes registrados, así que se supone una combinación uniforme",
+      "breakEvenWeightedNet": "costes fijos ÷ contribución ponderada por unidad menos los costes por venta: supone que se mantiene la combinación actual de ofertas",
+      "breakEvenMeanNet": "costes fijos ÷ contribución media por unidad menos los costes por venta: no hay volúmenes registrados, así que se supone una combinación uniforme",
+      "perSale": "costes por artículo + costes por pedido ÷ artículos por pedido + precio × parte de cada venta",
+      "perSaleOneItem": "costes por artículo + costes por pedido + precio × parte de cada venta: supone un artículo por pedido",
       "aov": "ingresos mensuales ÷ pedidos mensuales",
       "cpa": "gasto en anuncios ÷ (pedidos × ({one} − tasa de repetición))",
       "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)"

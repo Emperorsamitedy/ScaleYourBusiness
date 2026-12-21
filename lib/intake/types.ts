@@ -28,6 +28,8 @@ export interface IntakeQuestion {
   currency: string;
   /** For entity_list: which entity schema (offer, supplier, …). */
   entity_schema: string | null;
+  /** For a date: the grain the bank asks for (1.5c the day; absent, a month). */
+  date_precision?: "month" | "day";
   /** For entity_list: the row sub-fields (P0-68). */
   entity_fields?: EntityField[];
   /** The field this question writes (the bank's writes_to). */

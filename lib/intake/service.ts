@@ -427,6 +427,7 @@ async function toIntakeQuestion(
     missing_piece: area.alreadyRead !== null && area.alreadyRead.key !== q.writes_to,
     unlocks: area.unlocks,
   };
+  if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
   if (spec.type === "entity_list" && spec.entity_schema) {
     base.entity_fields = await loadEntityFields(
       spec.entity_schema,

@@ -59,7 +59,7 @@ describe("P0-42 — currently applicable questions for a profile", () => {
   it("an empty profile gets exactly the unconditioned questions, none answered", async () => {
     const applicable = await applicableQuestions(profileId);
     expect(applicable.length).toBeGreaterThan(0);
-    // 71 of 161 carry no condition; an empty profile satisfies no condition.
+    // 71 of 166 carry no condition; an empty profile satisfies no condition.
     expect(applicable.every((q) => q.already_answered === false)).toBe(true);
     const ids = new Set(applicable.map((q) => q.id));
     expect(ids.has("1.1")).toBe(true); // business name, always asked
@@ -101,5 +101,44 @@ describe("P0-44 — adding physical products later makes the branch appear", () 
     // Second-level gates stay closed until their own upstream is answered
     // (ships_products is still unasked).
     expect(ids.has("1.4.1.5a")).toBe(false);
+  });
+});
+
+// Audit 2026-12-20, S6: an "Other" answer said nothing about what the
+// other thing was. Each core "Other" now opens its own box, in the bank.
+describe("S6 — choosing Other opens an in-your-words question", () => {
+  function blockerField(code: string) {
+    const at = isoDateTime(new Date().toISOString());
+    return createField<EnumValue>({
+      id: fieldId("goals.growth_blocker"),
+      value: enumValue(code),
+      status: "answered",
+      confidence: 0.75,
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+      note: null,
+    });
+  }
+
+  it("a named blocker opens no box", async () => {
+    await writeField(profileId, blockerField("cash_flow"));
+    const ids = new Set((await applicableQuestions(profileId)).map((q) => q.id));
+    expect(ids.has("13.2a")).toBe(false);
+  });
+
+  it("Other as the blocker opens 13.2a", async () => {
+    await writeField(profileId, blockerField("other"));
+    const ids = new Set((await applicableQuestions(profileId)).map((q) => q.id));
+    expect(ids.has("13.2a")).toBe(true);
+  });
+
+  it("Other among what it sells opens 1.4a; without it, 1.4a stays shut", async () => {
+    await writeField(profileId, sellsField(["services"]));
+    expect(new Set((await applicableQuestions(profileId)).map((q) => q.id)).has("1.4a")).toBe(
+      false,
+    );
+    await writeField(profileId, sellsField(["services", "other"]));
+    expect(new Set((await applicableQuestions(profileId)).map((q) => q.id)).has("1.4a")).toBe(true);
   });
 });

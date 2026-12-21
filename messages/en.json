@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exact<sr> amount, {currency}</sr>",
+      "currency": "Currency",
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
@@ -7432,6 +7433,7 @@
       "fixedPartial": "these cost items have no amount, no cadence, or a per-unit cadence that isn't a fixed monthly figure",
       "noFixed": "no fixed monthly costs recorded, so there is nothing to cover",
       "fixedIncomplete": "some fixed costs have no amount or are in another currency, so break-even would come out too low",
+      "variableIncomplete": "some per-sale costs have no amount or share, or are in another currency, so break-even would come out too low",
       "noContribution": "no offer has both a price and a cost, so a contribution per sale can't be computed",
       "losesMoney": "every sale loses money at these prices: there is no volume that breaks even",
       "aovInputs": "both monthly revenue and an order count are needed; I won't estimate either",
@@ -7453,6 +7455,10 @@
       "fixed": "Σ(fixed cost ÷ cadence months)",
       "breakEvenWeighted": "fixed costs ÷ weighted contribution per unit: assumes the current offer mix holds",
       "breakEvenMean": "fixed costs ÷ mean contribution per unit: no volumes recorded, so the mix is assumed even",
+      "breakEvenWeightedNet": "fixed costs ÷ weighted contribution per unit less per-sale costs: assumes the current offer mix holds",
+      "breakEvenMeanNet": "fixed costs ÷ mean contribution per unit less per-sale costs: no volumes recorded, so the mix is assumed even",
+      "perSale": "per-item costs + per-order costs ÷ items per order + price × share of each sale",
+      "perSaleOneItem": "per-item costs + per-order costs + price × share of each sale: assumes one item per order",
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)"

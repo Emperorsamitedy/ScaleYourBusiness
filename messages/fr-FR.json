@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exact<sr> (montant, {currency})</sr>",
+      "currency": "Devise",
       "estimate": "C’est une estimation",
       "estimated": "Marqué comme estimation",
       "which": "Que vouliez-vous dire ?",
@@ -7432,6 +7433,7 @@
       "fixedPartial": "ces postes de coût n’ont pas de montant, pas de fréquence, ou une fréquence par unité qui ne donne pas un montant mensuel fixe",
       "noFixed": "aucun coût fixe mensuel n’est enregistré : il n’y a donc rien à couvrir",
       "fixedIncomplete": "certains coûts fixes n’ont pas de montant ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
+      "variableIncomplete": "certains coûts par vente n’ont ni montant ni part, ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
       "noContribution": "aucune offre n’a à la fois un prix et un coût : la contribution par vente ne peut donc pas être calculée",
       "losesMoney": "chaque vente fait perdre de l’argent à ces prix : aucun volume n’atteint le seuil de rentabilité",
       "aovInputs": "il faut à la fois le chiffre d’affaires mensuel et un nombre de commandes ; je n’estimerai ni l’un ni l’autre",
@@ -7453,6 +7455,10 @@
       "fixed": "Σ(coût fixe ÷ fréquence en mois)",
       "breakEvenWeighted": "coûts fixes ÷ contribution pondérée par unité : suppose que la répartition actuelle des offres se maintient",
       "breakEvenMean": "coûts fixes ÷ contribution moyenne par unité : aucun volume enregistré, la répartition est donc supposée égale",
+      "breakEvenWeightedNet": "coûts fixes ÷ contribution pondérée par unité, moins les coûts par vente : suppose que le mix d’offres actuel se maintient",
+      "breakEvenMeanNet": "coûts fixes ÷ contribution moyenne par unité, moins les coûts par vente : aucun volume enregistré, donc un mix égal est supposé",
+      "perSale": "coûts par article + coûts par commande ÷ articles par commande + prix × part de chaque vente",
+      "perSaleOneItem": "coûts par article + coûts par commande + prix × part de chaque vente : suppose un article par commande",
       "aov": "chiffre d’affaires mensuel ÷ commandes mensuelles",
       "cpa": "dépenses publicitaires ÷ (commandes × ({one} − taux de réachat))",
       "roas": "chiffre d’affaires mensuel ÷ dépenses publicitaires mensuelles (global : tout le chiffre d’affaires rapporté à toutes les dépenses publicitaires, sans attribution)"
