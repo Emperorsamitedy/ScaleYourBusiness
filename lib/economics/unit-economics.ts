@@ -338,7 +338,9 @@ function fixedMonthly(
     if (e.kind === "fixed") return true;
     return amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
   });
-  if (fixed.length === 0) return { computed: null, uncounted: [] };
+  // With no 5.1 row, rent and pay are unknown: a monthly 5.2 cost alone is
+  // not the fixed total, and break-even on it would come out far too low.
+  if (!fixed.some((e) => e.kind === "fixed")) return { computed: null, uncounted: [] };
 
   // Totalled in twelfths of a month's minor units, so every cadence divides exactly
   // and the one rounding happens at the end (hard rule 1).

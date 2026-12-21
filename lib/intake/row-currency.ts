@@ -8,6 +8,7 @@
 // tests share it.
 
 import { isIsoCurrency } from "../core/money";
+import type { TypedAmount } from "./amount-input";
 import { readTypedAmount } from "./amount-input";
 
 /** Currencies small businesses on ScaleX are billed in, after the reporting one. */
@@ -27,6 +28,20 @@ export const ROW_CURRENCIES = [
   "AUD",
 ] as const;
 
+/** Digits and their separators; a percent sign after a plain number. */
+const PLAIN_FIGURE = /^[\s\d.,'’-]+$/;
+
+/**
+ * What a typed figure says. The shared reader skips letters and signs, so
+ * "450k" would read as 450 and "€500" would lose its currency: here such a
+ * figure is unreadable, and the person types it out.
+ */
+export function readFigure(type: string, raw: string): TypedAmount {
+  const text = type === "number" ? raw.trim().replace(/\s*%$/, "") : raw.trim();
+  if (text !== "" && !PLAIN_FIGURE.test(text)) return { kind: "unreadable" };
+  return readTypedAmount(text);
+}
+
 /**
  * One typed cell of a saved row as the wire the server reads, or null when
  * a figure can't be read yet: unreadable, or it reads two ways and neither
@@ -40,7 +55,7 @@ export function fillWire(
 ): unknown {
   if (type === "boolean") return raw === "true";
   if (type !== "number" && type !== "money") return raw;
-  const read = readTypedAmount(raw);
+  const read = readFigure(type, raw);
   const decimal =
     read.kind === "value"
       ? read.decimal

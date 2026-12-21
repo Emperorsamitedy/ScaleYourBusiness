@@ -439,15 +439,15 @@
   margin: 12px 10px 0;
 }
 .fs-cands,
-/* The picked reading of a figure that could be read two ways. */
-.fs-gaps .ix-link[aria-pressed="true"] {
-  font-weight: 600;
-  text-decoration: underline;
-}
 .fs-gaps {
   list-style: none;
   margin: 10px 0 0;
   padding: 0;
+}
+/* The picked reading of a figure that could be read two ways. */
+.fs-gaps .ix-link[aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
 }
 .fs-cands li,
 .fs-gaps li {

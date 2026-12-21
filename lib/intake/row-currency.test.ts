@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { coerceParsedValue } from "../parser/coerce";
 import { money } from "../core/money";
-import { amountWire, fillWire, rowCurrencyChoices } from "./row-currency";
+import { amountWire, fillWire, readFigure, rowCurrencyChoices } from "./row-currency";
 
 describe("S5 — a cost row's amount in another currency", () => {
   it("offers the reporting currency first, each currency once", () => {
@@ -44,6 +44,15 @@ describe("a figure typed into a saved row's gap", () => {
       ok: true,
       value: money(1250, "EUR"),
     });
+  });
+
+  it("never drops a letter or a sign to make a figure", () => {
+    for (const raw of ["450k", "1.5k", "2 mio", "1e5", "€500"]) {
+      expect(fillWire("money", raw, none, "USD"), raw).toBeNull();
+      expect(readFigure("money", raw).kind, raw).toBe("unreadable"); // and the box says so
+    }
+    expect(fillWire("money", "1 200", none, "USD")).toEqual({ amount_major: "1200" });
+    expect(fillWire("number", "2.9 %", none, "USD")).toBe(2.9);
   });
 
   it("waits for a figure that reads two ways, or not at all", () => {

@@ -352,6 +352,15 @@ describe("S5 — break-even nets out the costs that come with each sale", () => 
     expect(e.refusals.filter((r) => r.what.startsWith("fixed costs"))).toEqual([]);
   });
 
+  it("a monthly cost on 5.2 is no fixed total by itself: with nothing on 5.1, still refused", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addPerSaleCost("Storage", { major: 900, cadence: "monthly" });
+    const e = await economics();
+    expect(e.fixed_costs_monthly).toBeNull();
+    expect(e.break_even).toBeNull(); // not 1 unit a month
+    expect(e.refusals.some((r) => r.what === "break-even")).toBe(true);
+  });
+
   it("names a per-sale amount with no frequency, though its share could be counted", async () => {
     await addOffer("X", 5000, 4100, 100);
     await addFixedCost("Rent", 450_000, "monthly");

@@ -37,8 +37,7 @@ import { ChartsPanel } from "../charts/ChartsPanel";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { readTypedAmount } from "../../lib/intake/amount-input";
-import { fillWire, rowCurrencyChoices } from "../../lib/intake/row-currency";
+import { fillWire, readFigure, rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { AmountChoice } from "../intake/controls/AmountChoice";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import { fmtDay } from "../report/figures";
@@ -477,7 +476,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
                   )}
                   {figure && (
                     <AmountChoice
-                      reading={readTypedAmount(value)}
+                      reading={readFigure(field.input_type, value)}
                       picked={readings[id] ?? null}
                       onPick={(d) => setReadings((s) => ({ ...s, [id]: d }))}
                       locale={locale}
