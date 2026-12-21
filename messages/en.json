@@ -1155,7 +1155,8 @@
       "competitors": "Competitor",
       "channels": "Channel",
       "staff_roles": "Role",
-      "locations": "Location"
+      "locations": "Location",
+      "costs": "Cost"
     },
     "entityName": "{noun} name",
     "group": {
@@ -1264,6 +1265,30 @@
       "saving": "Saving…",
       "empty": "Type or choose something first.",
       "failed": "That didn’t save. Try again in a moment.",
+      "summary": "{fields, plural, one {# field is} other {# fields are}} missing across {rows, plural, one {# saved record} other {# saved records}}.",
+      "filled": "<b>{filled}</b> of {total} filled",
+      "filledLabel": "Fields filled",
+      "discard": "Discard",
+      "saveCount": "{count, plural, =0 {Save changes} one {Save # change} other {Save # changes}}",
+      "show": "Show",
+      "all": "All",
+      "group": {
+        "offers": "Products",
+        "suppliers": "Suppliers",
+        "competitors": "Competitors",
+        "channels": "Channels",
+        "costs": "Costs"
+      },
+      "researching": "{count, plural, one {Researching # competitor} other {Researching # competitors}}",
+      "researchingNote": "fills in by itself",
+      "recorded": "Recorded",
+      "status": {
+        "head": "Status",
+        "missing": "Missing",
+        "edited": "Edited",
+        "failed": "Not saved"
+      },
+      "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is.",
       "currency": "Currency"
     }
   },

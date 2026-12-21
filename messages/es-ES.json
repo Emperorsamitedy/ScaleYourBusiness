@@ -1318,7 +1318,8 @@
       "competitors": "Competidor",
       "channels": "Canal",
       "staff_roles": "Puesto",
-      "locations": "Ubicación"
+      "locations": "Ubicación",
+      "costs": "Coste"
     },
     "entityName": "{noun}: nombre",
     "group": {
@@ -1427,6 +1428,30 @@
       "saving": "Guardando…",
       "empty": "Escribe o elige algo primero.",
       "failed": "No se ha guardado. Inténtalo de nuevo en un momento.",
+      "summary": "Faltan {fields, plural, one {# campo} many {# campos} other {# campos}} en {rows, plural, one {# registro guardado} many {# registros guardados} other {# registros guardados}}.",
+      "filled": "<b>{filled}</b> de {total} completados",
+      "filledLabel": "Campos completados",
+      "discard": "Descartar",
+      "saveCount": "{count, plural, =0 {Guardar cambios} one {Guardar # cambio} many {Guardar # cambios} other {Guardar # cambios}}",
+      "show": "Mostrar",
+      "all": "Todo",
+      "group": {
+        "offers": "Productos",
+        "suppliers": "Proveedores",
+        "competitors": "Competidores",
+        "channels": "Canales",
+        "costs": "Costes"
+      },
+      "researching": "{count, plural, one {Investigando # competidor} many {Investigando # competidores} other {Investigando # competidores}}",
+      "researchingNote": "se completa solo",
+      "recorded": "Registrado",
+      "status": {
+        "head": "Estado",
+        "missing": "Falta",
+        "edited": "Editado",
+        "failed": "No guardado"
+      },
+      "foot": "Cada valor se guarda por separado en la ficha de datos, marcado como dato tuyo. El resto del registro no cambia.",
       "currency": "Moneda"
     }
   },

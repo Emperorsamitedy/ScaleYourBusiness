@@ -1155,7 +1155,8 @@
       "competitors": "Concurrent",
       "channels": "Canal",
       "staff_roles": "Rôle",
-      "locations": "Lieu"
+      "locations": "Lieu",
+      "costs": "Coût"
     },
     "entityName": "{noun} · nom",
     "group": {
@@ -1264,6 +1265,30 @@
       "saving": "Enregistrement…",
       "empty": "Saisissez ou choisissez d’abord une valeur.",
       "failed": "L’enregistrement a échoué. Réessayez dans un instant.",
+      "summary": "{fields, plural, one {# champ manque} many {# champs manquent} other {# champs manquent}} dans {rows, plural, one {# fiche enregistrée} many {# fiches enregistrées} other {# fiches enregistrées}}.",
+      "filled": "<b>{filled}</b> sur {total} remplis",
+      "filledLabel": "Champs remplis",
+      "discard": "Annuler",
+      "saveCount": "{count, plural, =0 {Enregistrer les modifications} one {Enregistrer # modification} many {Enregistrer # modifications} other {Enregistrer # modifications}}",
+      "show": "Afficher",
+      "all": "Tout",
+      "group": {
+        "offers": "Produits",
+        "suppliers": "Fournisseurs",
+        "competitors": "Concurrents",
+        "channels": "Canaux",
+        "costs": "Coûts"
+      },
+      "researching": "{count, plural, one {Recherche sur # concurrent} many {Recherche sur # concurrents} other {Recherche sur # concurrents}}",
+      "researchingNote": "se remplit tout seul",
+      "recorded": "Enregistré",
+      "status": {
+        "head": "État",
+        "missing": "Manquant",
+        "edited": "Modifié",
+        "failed": "Non enregistré"
+      },
+      "foot": "Chaque valeur entre seule dans la fiche des faits, marquée comme venant de vous. Le reste de la fiche ne change pas.",
       "currency": "Devise"
     }
   },

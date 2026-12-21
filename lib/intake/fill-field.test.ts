@@ -2,7 +2,7 @@
 // as missing. Pure, so no database is needed.
 
 import { describe, expect, it } from "vitest";
-import { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
+import { FILLABLE_INPUTS, fillRowName, missingEntityFields } from "./fill-fields";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 const f = (key: string, type: string): { key: string; input: InputSpec } => ({
@@ -68,5 +68,27 @@ describe("missingEntityFields", () => {
     expect(FILLABLE_INPUTS.has("multi_select")).toBe(false);
     const missing = missingEntityFields("offer", OFFER, new Set());
     expect(missing.map((m) => m.key)).not.toContain("problems");
+  });
+});
+
+describe("fillRowName", () => {
+  const channel = [
+    { key: "type", options: [{ code: "marketplace", label: "Marketplace" }] },
+    { key: "platform", options: [{ code: "etsy", label: "Etsy" }] },
+  ];
+  const from = (values: Record<string, unknown>) => (key: string) => values[key];
+
+  it("uses the row's own name", () => {
+    expect(fillRowName([{ key: "name", options: [] }], from({ name: "Ribbon" }))).toBe("Ribbon");
+  });
+  it("calls a channel by its type, and its platform when recorded", () => {
+    expect(fillRowName(channel, from({ type: "marketplace" }))).toBe("Marketplace");
+    expect(fillRowName(channel, from({ type: "marketplace", platform: "etsy" }))).toBe(
+      "Marketplace: Etsy",
+    );
+  });
+  it("leaves a named kind of row with no name unnamed", () => {
+    expect(fillRowName([{ key: "name", options: [] }], from({ type: "x" }))).toBeNull();
+    expect(fillRowName(channel, from({}))).toBeNull();
   });
 });

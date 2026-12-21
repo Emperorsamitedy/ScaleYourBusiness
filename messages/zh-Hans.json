@@ -1155,7 +1155,8 @@
       "competitors": "竞争对手",
       "channels": "渠道",
       "staff_roles": "岗位",
-      "locations": "地点"
+      "locations": "地点",
+      "costs": "成本"
     },
     "entityName": "{noun}名称",
     "group": {
@@ -1264,6 +1265,30 @@
       "saving": "正在保存…",
       "empty": "请先输入或选择内容。",
       "failed": "未能保存。请稍后再试。",
+      "summary": "{rows, plural, other {# 条已保存的记录}}中还缺 {fields, plural, other {# 个字段}}。",
+      "filled": "已填写 <b>{filled}</b> / {total}",
+      "filledLabel": "已填写的字段",
+      "discard": "放弃",
+      "saveCount": "{count, plural, =0 {保存更改} other {保存 # 项更改}}",
+      "show": "显示",
+      "all": "全部",
+      "group": {
+        "offers": "产品",
+        "suppliers": "供应商",
+        "competitors": "竞争对手",
+        "channels": "渠道",
+        "costs": "成本"
+      },
+      "researching": "{count, plural, other {正在研究 # 个竞争对手}}",
+      "researchingNote": "会自动填写",
+      "recorded": "已记录",
+      "status": {
+        "head": "状态",
+        "missing": "缺少",
+        "edited": "已修改",
+        "failed": "未保存"
+      },
+      "foot": "每个值单独保存到事实表中，并标记为由你提供。记录的其他内容保持不变。",
       "currency": "货币"
     }
   },

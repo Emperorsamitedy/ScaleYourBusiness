@@ -44,3 +44,36 @@ function costHasOther(key: string, recorded: ReadonlySet<string>, zeroShare: boo
   if (key === "cadence") return share && !recorded.has("amount");
   return false;
 }
+
+/**
+ * Pure: what a saved row is called on the fact sheet's "Details still
+ * missing". A sales channel has no name field, so it goes by its type, with
+ * its platform when recorded ("Marketplace: Etsy"); a cost by its label,
+ * else its category.
+ */
+export function fillRowName(
+  fields: readonly { key: string; options: readonly { code: string; label: string }[] }[],
+  valueOf: (key: string) => unknown,
+): string | null {
+  const word = (key: string): string | null => {
+    const raw = valueOf(key);
+    // A choice is stored as {code}; a name as text.
+    const value =
+      raw !== null && typeof raw === "object" && "code" in raw
+        ? (raw as { code: unknown }).code
+        : raw;
+    if (typeof value !== "string" || value.trim() === "") return null;
+    const option = fields.find((f) => f.key === key)?.options.find((o) => o.code === value);
+    return option?.label ?? value;
+  };
+  const name = word("name");
+  if (name !== null) return name;
+  if (fields.some((f) => f.key === "name")) return null;
+  // A cost goes by its label, else its category ("Software").
+  const label = word("label") ?? word("category");
+  if (label !== null) return label;
+  const type = word("type");
+  const platform = word("platform");
+  if (type === null) return platform;
+  return platform === null || platform === type ? type : `${type}: ${platform}`;
+}

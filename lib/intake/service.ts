@@ -98,6 +98,7 @@ import {
   choiceSaysUnknown,
   ownerConfidence,
 } from "./basis";
+import { fillRowName } from "./fill-fields";
 import type {
   AnswerAction,
   AnswerResponse,
@@ -1372,18 +1373,10 @@ export async function fillableEntityRows(
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
       const lookingUp = state !== undefined && lookUpPending(state);
       if (missing.length === 0 && !lookingUp) continue;
-      // A cost has a label, else its category, where the others have a name.
-      const category = view.byKey.get(`${entity}.category`)?.value as
-        { code?: unknown } | undefined;
-      const name =
-        view.byKey.get(`${entity}.name`)?.value ??
-        view.byKey.get(`${entity}.label`)?.value ??
-        fields.find((f) => f.key === "category")?.options.find((o) => o.code === category?.code)
-          ?.label;
       out.push({
         entity,
         question_id: list.question.id,
-        name: typeof name === "string" ? name : null,
+        name: fillRowName(fields, (key) => view.byKey.get(`${entity}.${key}`)?.value),
         // The wire shape the interview's rows use; the input spec stays on the server.
         fields: missing.map((f) => ({
           key: f.key,

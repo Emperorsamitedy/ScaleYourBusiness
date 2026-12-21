@@ -188,15 +188,31 @@ export function entityHeadings(
   w: FsWords = ENGLISH_FS(),
 ): Map<string, string> {
   const base = new Map<string, string>();
-  const alike = new Map<string, EntityGroup[]>();
   for (const g of entities) {
     const noun = nounOf(g.spine, w);
     const name = g.name ?? shown(namerOf(g) ?? undefined);
     base.set(g.id, name !== null ? w.tr("group.of", { noun, name: sentence(name) }) : noun);
+  }
+  const out = new Map(base);
+  for (const [id, detail] of entityDetails(entities)) {
+    out.set(id, w.tr("group.which", { heading: base.get(id)!, detail }));
+  }
+  return out;
+}
+
+/**
+ * Pure: what tells same-named instances of one kind apart, by id; an
+ * instance with a name of its own is left out. "Details still missing"
+ * uses it too, so a supplier is told apart the same way in both places.
+ */
+export function entityDetails(entities: readonly EntityGroup[]): Map<string, string> {
+  const alike = new Map<string, EntityGroup[]>();
+  for (const g of entities) {
+    const name = g.name ?? shown(namerOf(g) ?? undefined);
     const same = `${g.spine}\u0000${(name ?? "").toLowerCase()}`;
     alike.set(same, [...(alike.get(same) ?? []), g]);
   }
-  const out = new Map(base);
+  const out = new Map<string, string>();
   for (const set of alike.values()) {
     if (set.length < 2) continue;
     const tell = TELL_APART.find((k) => {
@@ -205,9 +221,10 @@ export function entityHeadings(
       return new Set(vs.map((v) => v!.toLowerCase())).size === vs.length;
     });
     set.forEach((g, i) => {
-      const detail =
-        tell !== undefined ? shown(g.facts.find((f) => f.key === tell))! : String(i + 1);
-      out.set(g.id, w.tr("group.which", { heading: base.get(g.id)!, detail }));
+      out.set(
+        g.id,
+        tell !== undefined ? shown(g.facts.find((f) => f.key === tell))! : String(i + 1),
+      );
     });
   }
   return out;

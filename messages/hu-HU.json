@@ -1155,7 +1155,8 @@
       "competitors": "Versenytárs",
       "channels": "Csatorna",
       "staff_roles": "Szerepkör",
-      "locations": "Helyszín"
+      "locations": "Helyszín",
+      "costs": "Költség"
     },
     "entityName": "{noun} neve",
     "group": {
@@ -1264,6 +1265,30 @@
       "saving": "Mentés…",
       "empty": "Előbb írjon be vagy válasszon valamit.",
       "failed": "Nem sikerült menteni. Próbálja újra egy pillanat múlva.",
+      "summary": "{rows, plural, one {# mentett tételből} other {# mentett tételből}} {fields, plural, one {# mező hiányzik} other {# mező hiányzik}}.",
+      "filled": "<b>{filled}</b> / {total} kitöltve",
+      "filledLabel": "Kitöltött mezők",
+      "discard": "Elvetés",
+      "saveCount": "{count, plural, =0 {Módosítások mentése} one {# módosítás mentése} other {# módosítás mentése}}",
+      "show": "Megjelenítés",
+      "all": "Mind",
+      "group": {
+        "offers": "Termékek",
+        "suppliers": "Beszállítók",
+        "competitors": "Versenytársak",
+        "channels": "Csatornák",
+        "costs": "Költségek"
+      },
+      "researching": "{count, plural, one {# versenytárs adatainak keresése} other {# versenytárs adatainak keresése}}",
+      "researchingNote": "magától kitöltődik",
+      "recorded": "Rögzítve",
+      "status": {
+        "head": "Állapot",
+        "missing": "Hiányzik",
+        "edited": "Módosítva",
+        "failed": "Nincs mentve"
+      },
+      "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad.",
       "currency": "Pénznem"
     }
   },
