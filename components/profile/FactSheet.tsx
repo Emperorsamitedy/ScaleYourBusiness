@@ -47,6 +47,7 @@ import {
   currentSection,
   displaySections,
   factFigures,
+  factRuns,
   filterSections,
   focusSection,
   gapKey,
@@ -240,49 +241,60 @@ function SectionTable({
           </th>
         </tr>
       </thead>
-      <tbody>
-        {s.facts.map((d) => {
-          const v0 = valueView(d.fact, w);
-          const v = v0.gap ? { ...v0, text: gapText(d.fact) } : v0;
-          const where = whereView(d.fact, w);
-          const earlier = (showSuperseded ? (history[d.key] ?? []) : []).map((h) => {
-            const hv = valueView(h, w);
-            return {
-              value: hv.gap ? gapText(h) : hv.text,
-              date: fmtDay(h.superseded_at, undefined, w.locale),
-              gap: hv.gap,
-            };
-          });
-          return (
-            <tr key={d.key} id={`fact-${d.key}`} className={v.gap ? "fs-gap" : undefined}>
-              <th scope="row">
-                {d.label}
-                {d.fact.note !== null && d.fact.value !== null && !where.noteInHow && (
-                  <span className="fs-sub">{t("noted", { note: d.fact.note })}</span>
-                )}
+      {/* A new topic starts visibly (the owner, 2026-12-20): each product,
+          supplier, channel … is its own body under a heading naming it. */}
+      {factRuns(s.facts).map((run) => (
+        <tbody key={run.group?.id ?? "own"} className={run.group ? "fs-grp" : undefined}>
+          {run.group && (
+            <tr className="fs-grp-h">
+              <th scope="rowgroup" colSpan={4}>
+                {run.group.heading}
               </th>
-              <td
-                className={`num${v.figure ? "" : " fs-words"}${isLongValue(v) ? " fs-wide" : ""}`}
-                data-label={t("col.value")}
-              >
-                {isLongValue(v) ? (
-                  <LongValue text={v.text} marked={changed.has(d.key)} />
-                ) : changed.has(d.key) ? (
-                  <span className="marked">{v.text}</span>
-                ) : (
-                  v.text
-                )}
-              </td>
-              <td className="fs-src" data-label={p("where.col")}>
-                <Where fact={d.fact} earlier={earlier} />
-              </td>
-              <td className="num fs-since" data-label={t("col.since")}>
-                {fmtDay(d.fact.observed_at, undefined, w.locale)}
-              </td>
             </tr>
-          );
-        })}
-      </tbody>
+          )}
+          {run.facts.map((d) => {
+            const v0 = valueView(d.fact, w);
+            const v = v0.gap ? { ...v0, text: gapText(d.fact) } : v0;
+            const where = whereView(d.fact, w);
+            const earlier = (showSuperseded ? (history[d.key] ?? []) : []).map((h) => {
+              const hv = valueView(h, w);
+              return {
+                value: hv.gap ? gapText(h) : hv.text,
+                date: fmtDay(h.superseded_at, undefined, w.locale),
+                gap: hv.gap,
+              };
+            });
+            return (
+              <tr key={d.key} id={`fact-${d.key}`} className={v.gap ? "fs-gap" : undefined}>
+                <th scope="row">
+                  {d.label}
+                  {d.fact.note !== null && d.fact.value !== null && !where.noteInHow && (
+                    <span className="fs-sub">{t("noted", { note: d.fact.note })}</span>
+                  )}
+                </th>
+                <td
+                  className={`num${v.figure ? "" : " fs-words"}${isLongValue(v) ? " fs-wide" : ""}`}
+                  data-label={t("col.value")}
+                >
+                  {isLongValue(v) ? (
+                    <LongValue text={v.text} marked={changed.has(d.key)} />
+                  ) : changed.has(d.key) ? (
+                    <span className="marked">{v.text}</span>
+                  ) : (
+                    v.text
+                  )}
+                </td>
+                <td className="fs-src" data-label={p("where.col")}>
+                  <Where fact={d.fact} earlier={earlier} />
+                </td>
+                <td className="num fs-since" data-label={t("col.since")}>
+                  {fmtDay(d.fact.observed_at, undefined, w.locale)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
     </table>
   );
 }

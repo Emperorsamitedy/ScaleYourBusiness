@@ -193,6 +193,7 @@
 .fs-pane {
   position: relative;
   min-width: 0;
+  container: fs-pane / inline-size;
   max-height: max(440px, calc(100dvh - 300px));
   overflow-y: auto;
   padding: 15px 14px 17px 15px;
@@ -257,6 +258,20 @@
   line-height: 1.3;
   min-width: 11em;
 }
+/* Where a new topic starts (the owner, 2026-12-20): each product, supplier,
+   channel … opens with its name over a rule, so one runs into the next nowhere. */
+.fs-table tbody tr.fs-grp-h th {
+  padding: 20px 10px 7px;
+  border-bottom: 1px solid var(--sheet-ink);
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: var(--w-display, 700);
+  line-height: 1.2;
+  min-width: 0;
+}
+.fs-table thead + tbody.fs-grp tr.fs-grp-h th {
+  padding-top: 14px;
+}
 .fs-table .num {
   text-align: right;
 }
@@ -279,9 +294,9 @@
   max-width: 46ch;
   text-align: left;
 }
-/* Room for it where there is room: beside the rail on a narrower screen the
-   table has none to give. */
-@media (min-width: 1200px) {
+/* Room for it where there is room: the list's own width says so, not the
+   screen's (at 1280px wide the facts had 653px and this pushed the table out). */
+@container fs-pane (min-width: 760px) {
   .fs-table td.fs-wide {
     min-width: 34ch;
   }
@@ -517,6 +532,28 @@
   .fs-pane {
     padding: 8px 0 15px;
   }
+  .fs-cands li,
+  .fs-gaps li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 14px;
+  }
+  .fs-finder,
+  .fs-more,
+  .fs-note,
+  .fs-empty {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+  .fs-foot {
+    padding: 12px 14px;
+  }
+}
+
+/* The table stacks by the room it has, not by the screen (2026-12-21): beside
+   the sections at a laptop's width the facts had ~430px and four columns, and
+   the value column broke words letter by letter. Every phone is narrower too. */
+@container fs-pane (max-width: 640px) {
   .fs-sec-head {
     padding: 0 14px;
   }
@@ -555,6 +592,21 @@
     background: var(--inset);
     padding-left: 20px;
   }
+  /* an instance's heading is one line of its own, its rule under it */
+  .fs-table tbody tr.fs-grp-h {
+    display: block;
+    padding: 18px 14px 6px;
+    border-bottom: 1px solid var(--sheet-ink);
+  }
+  .fs-table tbody tr.fs-grp-h::after {
+    content: none;
+  }
+  .fs-table tbody tr.fs-grp-h th {
+    border-bottom: 0;
+  }
+  .fs-table thead + tbody.fs-grp tr.fs-grp-h {
+    padding-top: 10px;
+  }
   .fs-table tbody th,
   .fs-table tbody td {
     padding: 0 !important;
@@ -588,22 +640,6 @@
   .fs-table tbody td.fs-src ~ td {
     order: 3;
     flex: none;
-  }
-  .fs-cands li,
-  .fs-gaps li {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 14px;
-  }
-  .fs-finder,
-  .fs-more,
-  .fs-note,
-  .fs-empty {
-    margin-left: 14px;
-    margin-right: 14px;
-  }
-  .fs-foot {
-    padding: 12px 14px;
   }
 }
 
