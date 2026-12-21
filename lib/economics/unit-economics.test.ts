@@ -359,6 +359,16 @@ describe("S5 — break-even nets out the costs that come with each sale", () => 
     expect(e.fixed_costs_monthly).toBeNull();
     expect(e.break_even).toBeNull(); // not 1 unit a month
     expect(e.refusals.some((r) => r.what === "break-even")).toBe(true);
+
+    // A 5.1 row that is only a share of each sale gives no fixed amount either.
+    const [row] = await db
+      .insert(costItems)
+      .values({ profile_id: profileId, bucket: "fixed", scales_with_sales: false })
+      .returning();
+    await w(`costs.${row!.id}.share_of_sale`, 2.6);
+    const withShare = await economics();
+    expect(withShare.fixed_costs_monthly).toBeNull();
+    expect(withShare.break_even).toBeNull();
   });
 
   it("names a per-sale amount with no frequency, though its share could be counted", async () => {

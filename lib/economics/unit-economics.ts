@@ -338,10 +338,6 @@ function fixedMonthly(
     if (e.kind === "fixed") return true;
     return amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
   });
-  // With no 5.1 row, rent and pay are unknown: a monthly 5.2 cost alone is
-  // not the fixed total, and break-even on it would come out far too low.
-  if (!fixed.some((e) => e.kind === "fixed")) return { computed: null, uncounted: [] };
-
   // Totalled in twelfths of a month's minor units, so every cadence divides exactly
   // and the one rounding happens at the end (hard rule 1).
   let totalTwelfths = 0;
@@ -349,6 +345,7 @@ function fixedMonthly(
   const inputs: FactLike[] = [];
   const skipped: string[] = [];
   const uncounted: string[] = [];
+  let anyFrom51 = false;
 
   for (const e of fixed) {
     const f = entityFacts(view, "costs", e.id);
@@ -383,9 +380,13 @@ function fixedMonthly(
     totalTwelfths += amount.amount_minor * twelfths;
     from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
     if (amountFact) inputs.push(amountFact);
+    if (e.kind === "fixed") anyFrom51 = true;
   }
 
-  if (inputs.length === 0) return { computed: null, uncounted };
+  // With no amount from 5.1, rent and pay are unknown: a monthly 5.2 cost
+  // alone is not the fixed total, and break-even on it would come out far
+  // too low.
+  if (!anyFrom51) return { computed: null, uncounted };
   if (skipped.length > 0) {
     refusals.push({
       what: "fixed costs per month (partial)",
