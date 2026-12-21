@@ -122,6 +122,31 @@ const ENTITY_MEASURES: readonly {
 
 const DAY_MS = 86_400_000;
 
+/** Days in a window, both ends included. */
+export function windowDays(w: DeriveWindow): number {
+  return (
+    Math.round((Date.parse(`${w.to}T00:00:00Z`) - Date.parse(`${w.from}T00:00:00Z`)) / DAY_MS) + 1
+  );
+}
+
+/**
+ * §8.1 for a partial read (audit S3): a "monthly" figure summed from 8
+ * observed days of a 30-day window is not a month measured. It enters at
+ * the connector base scaled by the share of the window actually read.
+ */
+export function coverageConfidence(daysRead: number, w: DeriveWindow): number {
+  const span = windowDays(w);
+  if (span <= 0 || daysRead >= span) return CONNECTOR_CONFIDENCE;
+  const share = Math.max(0, daysRead) / span;
+  return Math.round(CONNECTOR_CONFIDENCE * share * 100) / 100;
+}
+
+/** The note's words for a partial read; empty when the whole window was read. */
+export function coverageNote(daysRead: number, w: DeriveWindow): string {
+  const span = windowDays(w);
+  return daysRead >= span ? "" : ` Only ${daysRead} of ${span} days were read.`;
+}
+
 export function trailingWindow(to: ISODate, days = DEFAULT_WINDOW_DAYS): DeriveWindow {
   const end = new Date(`${to}T00:00:00Z`);
   const start = new Date(end.getTime() - (days - 1) * DAY_MS);
@@ -189,6 +214,8 @@ export async function writeMeasured(args: {
   window: DeriveWindow;
   recordedAt: ISODateTime;
   note: string;
+  /** Distinct days observed in the window; fewer than the window lowers confidence (S3). */
+  daysRead?: number;
 }): Promise<DeriveOutcome> {
   const current = await readCurrentField<unknown>(args.profileId, args.fieldKey);
   if (
@@ -205,7 +232,10 @@ export async function writeMeasured(args: {
     id: fieldId(args.fieldKey),
     value: args.value,
     status: "inferred",
-    confidence: CONNECTOR_CONFIDENCE,
+    confidence:
+      args.daysRead === undefined
+        ? CONNECTOR_CONFIDENCE
+        : coverageConfidence(args.daysRead, args.window),
     source: {
       kind: "inferred",
       // Names the observation SERIES, not a profile field: the inputs live in
@@ -508,7 +538,8 @@ async function deriveEntityMeasures(
             `(${coverage.days} days read) from ${conn.provider} connection ${conn.id}`,
           window: w,
           recordedAt,
-          note: `Measured by ${conn.provider}: ${measure.noun}, ${w.from} to ${w.to}.`,
+          note: `Measured by ${conn.provider}: ${measure.noun}, ${w.from} to ${w.to}.${coverageNote(coverage.days, w)}`,
+          daysRead: coverage.days,
         }),
       );
     }
@@ -598,7 +629,8 @@ export async function deriveFactsFromObservations(
           `(${whole.days} days, ${whole.rows.length} observations) from ${conn.provider} connection ${conn.id}`,
         window: w,
         recordedAt: now,
-        note: `Measured by ${conn.provider}, ${w.from} to ${w.to}.`,
+        note: `Measured by ${conn.provider}, ${w.from} to ${w.to}.${coverageNote(whole.days, w)}`,
+        daysRead: whole.days,
       }),
     );
   }

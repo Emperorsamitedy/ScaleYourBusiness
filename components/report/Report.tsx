@@ -329,6 +329,12 @@ function Panel({
           {t("panel.issued", { issued: fmtDate(report.generated_at, locale) })}
           {prior && t("panel.prior", { date: fmtDate(prior.generated_at, locale) })}
         </p>
+        {report.changed_since && report.changed_since.count > 0 && (
+          // S8: the facts under this report have moved since it was written.
+          <p className="rq-stale" role="status">
+            {t("panel.changedSince", { count: report.changed_since.count })}
+          </p>
+        )}
         <h1 id="rq-panel-h" className="rq-head-line">
           {head ? (
             <>

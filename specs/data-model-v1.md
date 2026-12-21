@@ -582,12 +582,15 @@ interface CostItem {
   id: CostItemId;
   category: Field<EnumValue>;               // rent | salaries | software | ads | materials | ...
   label: Field<string>;
-  amount: Field<Money>;
+  amount: Field<Money>;                     // any currency the owner picks on the row (rule 1)
   cadence: Field<EnumValue>;                // monthly | annual | per_unit | per_job
+  share_of_sale?: Field<number>;            // bank 1.11.0: a fee as a % of each sale (card fees, 5.2)
   scales_with_sales: boolean;
   linked_offer_id?: OfferId;
 }
 ```
+
+A cost row's amount carries the currency the owner picked for it, the reporting currency first (audit 2026-12-20, S5); it is never converted. A fixed cost in another currency, or one with no amount, makes the fixed monthly total a floor: the total of the rows that could be counted is shown, each other row is named, and break-even is refused, since on a floor it would come out too low. A percentage fee is `share_of_sale` (0 to 100) rather than an amount; the unit economics do not use it yet.
 
 Revenue is a dated series rather than a scalar because trend detection, seasonality, and the anomaly alerts in later phases all need history. Even at intake, asking for "best month and worst month" (MAIN.txt 4.1) populates two points, and a connector backfills the rest.
 
@@ -748,6 +751,10 @@ Starting values by source, adjusted by rules:
 | Web research on a competitor | 0.5 |
 | System default | 0.2 |
 
+An owner record enters at its basis (audit 2026-12-20, S1; `lib/intake/basis.ts`): precise 0.75; estimated 0.55 when the owner pressed the estimate button, a text begins "Estimate:", or a table row's own words say "(estimate)"; owner-entered research 0.5 when a text begins "Research:" or a row says "(research)". A gap (`unknown`, `skipped`, `unasked`) carries no value and enters at 0, so it lowers `data_confidence` rather than lifting it. A choice whose code says "I don't know" (`unsure`, `unknown`) is stored as status `unknown`, never `answered` (rule 5, S2).
+
+A connector figure summed over a window covering fewer observed days than the window enters at 0.95 × covered ÷ window days, and its note says how many days were read (S3).
+
 Adjustments: −0.2 if the field is older than 90 days and the business is in a fast-moving stage; −0.3 if involved in an unresolved contradiction; +0.1 if independently corroborated by a second source.
 
 **Grades** (architecture-v2 D4, hard rule 3): A ≥ 0.85, B ≥ 0.70, C ≥ 0.50, D below. A derived figure's grade is the lowest of its inputs' grades. It is read from the inputs, never from the inferred number: `min(inputs) × 0.9` stays the number's own confidence, but it can fall below the weakest input's band, and the grade must not (`lib/core/grade.ts`).
@@ -756,7 +763,9 @@ Adjustments: −0.2 if the field is older than 90 days and the business is in a 
 
 ```ts
 interface CompletenessScore {
-  overall: number;                          // 0–1, weighted
+  overall: number;                          // 0–1, weighted; an explicit unknown earns half its weight (S4)
+  known: number;                            // 0–1, the same weights, only questions with a value
+  unknown_gaps: FieldId[];                  // core and important questions answered "I don't know"
   by_section: Map<SectionId, number>;
   core_complete: boolean;                   // all "core" questions answered or explicitly unknown
   blocking_gaps: FieldId[];                 // gaps that materially limit the diagnosis
@@ -764,7 +773,7 @@ interface CompletenessScore {
 }
 ```
 
-Completeness weights `core` questions heavily and `optional` barely at all, so an owner who answers the important 25 sees a high score rather than a demoralizing 8%.
+Completeness weights `core` questions heavily and `optional` barely at all, so an owner who answers the important 25 sees a high score rather than a demoralizing 8%. An explicit "I don't know" is progress (the question was asked and answered honestly) but not knowledge: it counts in full for `core_complete`, at half its weight in `overall`, and not at all in `known`; the diagnosis is told which facts the owner doesn't know (audit 2026-12-20, S4).
 
 ### 8.3 Conflict between stated and computed
 
@@ -797,7 +806,7 @@ interface ModeDecisionInputs {
   has_revenue: boolean;
   monthly_order_count: number | null;
   months_operating: number | null;
-  employee_count: number;
+  employee_count: number;               // 1.6 team size minus every owner: 9.2 rows engaged as "owner", at least one (S7)
   has_active_ad_spend: boolean;
   has_customer_support_process: boolean;
   has_existing_automations: boolean;

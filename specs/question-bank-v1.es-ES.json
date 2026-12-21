@@ -1,7 +1,7 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.10.0",
+  "bank_version": "1.11.0",
   "questions": {
     "1.1": { "prompt": "¿Cómo se llama el negocio?" },
     "1.1b": {
@@ -391,7 +391,8 @@
         "category": "Categoría",
         "label": "¿Qué es?",
         "amount": "Importe",
-        "cadence": "¿Con qué frecuencia?"
+        "cadence": "¿Con qué frecuencia?",
+        "share_of_sale": "O una parte de cada venta (%)"
       }
     },
     "customer_segment": {

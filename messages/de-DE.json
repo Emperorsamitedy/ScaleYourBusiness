@@ -585,6 +585,7 @@
     "panel": {
       "label": "Diagnosetafel · Probe {id} · ausgestellt {issued}",
       "prior": " · vorher {date}",
+      "changedSince": "{count, plural, one {# Fakt hat} other {# Fakten haben}} sich geändert, seit dieser Bericht geschrieben wurde. Er berücksichtigt {count, plural, one {ihn} other {sie}} nicht: Erstellen Sie ihn neu, um zu sehen, was sich bewegt hat.",
       "headUnit": "Gewinnänderung / Monat · wenn Sie {ref} umsetzen · ABGELEITET",
       "computed": "{computed} von {total}",
       "computedUnit": "Kennzahlen berechnet",
@@ -1161,7 +1162,7 @@
       "fromYouEstimate": "VON IHNEN · GESCH."
     },
     "source": {
-      "interview": "Sie · Interview",
+      "interview": "Sie · Antwort",
       "conversation": "Sie · Gespräch",
       "measured": "gemessen · {detail}",
       "measuredConnected": "gemessen · verbundenes Konto",
@@ -1221,8 +1222,8 @@
       "where": {
         "col": "Woher es kommt",
         "how": "Wie",
-        "interview": "Sie, im Interview",
-        "estimate": "Sie, im Interview, als Schätzung",
+        "interview": "Sie, in Ihren Antworten",
+        "estimate": "Sie, in Ihren Antworten, als Schätzung",
         "conversation": "Sie, im Gespräch mit Lex",
         "conversationEstimate": "Sie, im Gespräch mit Lex, als Schätzung",
         "measuredBy": "Gemessen von {provider}",
@@ -7430,6 +7431,7 @@
       "fixedCurrency": "erfasst in {recorded}, das Profil rechnet in {reporting}: eine Umrechnung bräuchte einen Wechselkurs, den mir niemand genannt hat",
       "fixedPartial": "diese Kostenposten haben keinen Betrag, keinen Turnus oder einen Turnus pro Einheit, der keinen festen Monatsbetrag ergibt",
       "noFixed": "keine monatlichen Fixkosten erfasst, also gibt es nichts zu decken",
+      "fixedIncomplete": "einige Fixkosten haben keinen Betrag oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
       "noContribution": "kein Angebot hat sowohl einen Preis als auch Kosten, daher lässt sich kein Deckungsbeitrag pro Verkauf berechnen",
       "losesMoney": "jeder Verkauf verliert zu diesen Preisen Geld: bei keiner Menge wird die Gewinnschwelle erreicht",
       "aovInputs": "sowohl der Monatsumsatz als auch die Zahl der Bestellungen werden benötigt; ich schätze keines von beiden",

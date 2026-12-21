@@ -585,6 +585,7 @@
     "panel": {
       "label": "Diagnosztikai panel · minta: {id} · kiadva: {issued}",
       "prior": " · előző: {date}",
+      "changedSince": "{count, plural, one {# tény} other {# tény}} változott, mióta ez a jelentés készült. A jelentés nem tartalmazza: készítse el újra, hogy lássa, mi mozdult.",
       "headUnit": "nyereségváltozás / hó · ha ezt teszi: {ref} · SZÁMÍTOTT",
       "computed": "{computed} / {total}",
       "computedUnit": "kiszámított mérőszám",
@@ -1161,7 +1162,7 @@
       "fromYouEstimate": "ÖNTŐL · BECSLÉS"
     },
     "source": {
-      "interview": "Ön · interjú",
+      "interview": "Ön · válasz",
       "conversation": "Ön · beszélgetés",
       "measured": "mért · {detail}",
       "measuredConnected": "mért · összekapcsolt fiók",
@@ -1221,8 +1222,8 @@
       "where": {
         "col": "Honnan származik",
         "how": "Hogyan",
-        "interview": "Ön, az interjúban",
-        "estimate": "Ön, az interjúban, becslésként",
+        "interview": "Ön, a válaszaiban",
+        "estimate": "Ön, a válaszaiban, becslésként",
         "conversation": "Ön, Lexszel beszélgetve",
         "conversationEstimate": "Ön, Lexszel beszélgetve, becslésként",
         "measuredBy": "Mérte: {provider}",
@@ -7430,6 +7431,7 @@
       "fixedCurrency": "{recorded} pénznemben rögzítve, a profil pénzneme viszont {reporting}: az átváltáshoz árfolyam kellene, amelyet senki sem adott meg nekem",
       "fixedPartial": "ezeknél a költségtételeknél nincs összeg, nincs gyakoriság, vagy a gyakoriság egységenkénti, ami nem fix havi összeg",
       "noFixed": "nincs rögzített havi fix költség, így nincs mit fedezni",
+      "fixedIncomplete": "néhány fix költségnek nincs összege, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
       "noContribution": "egyik ajánlatnál sincs meg egyszerre az ár és a költség, így az eladásonkénti fedezet nem számítható ki",
       "losesMoney": "ezeken az árakon minden eladás veszteséges: nincs olyan mennyiség, amelynél elérné a fedezeti pontot",
       "aovInputs": "a havi árbevétel és a rendelések száma is kell; egyiket sem fogom megbecsülni",

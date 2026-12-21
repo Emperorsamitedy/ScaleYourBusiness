@@ -1,7 +1,7 @@
 {
-  "about": "Russian words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Russian words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "ru-RU",
-  "bank_version": "1.10.0",
+  "bank_version": "1.11.0",
   "questions": {
     "1.1": { "prompt": "Как называется ваш бизнес?" },
     "1.1b": {
@@ -372,7 +372,8 @@
         "category": "Категория",
         "label": "Что это?",
         "amount": "Сумма",
-        "cadence": "Как часто?"
+        "cadence": "Как часто?",
+        "share_of_sale": "Или доля от каждой продажи (%)"
       }
     },
     "customer_segment": {

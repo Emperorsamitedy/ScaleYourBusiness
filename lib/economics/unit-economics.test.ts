@@ -80,14 +80,19 @@ async function addOffer(
   return row.id;
 }
 
-async function addFixedCost(label: string, amountMajor: number, cadence: string): Promise<void> {
+async function addFixedCost(
+  label: string,
+  amountMajor: number | null,
+  cadence: string,
+  currency = HUF,
+): Promise<void> {
   const [row] = await db
     .insert(costItems)
     .values({ profile_id: profileId, bucket: "fixed", scales_with_sales: false })
     .returning();
   if (!row) throw new Error("cost insert failed");
   await w(`costs.${row.id}.label`, label);
-  await w(`costs.${row.id}.amount`, money(amountMajor * 100, HUF));
+  if (amountMajor !== null) await w(`costs.${row.id}.amount`, money(amountMajor * 100, currency));
   await w(`costs.${row.id}.cadence`, { code: cadence });
 }
 
@@ -200,6 +205,43 @@ describe("P1-09 — break-even", () => {
 
     expect(e.break_even).toBeNull();
     expect(e.refusals.some((r) => r.why.includes("no volume that breaks even"))).toBe(true);
+  });
+
+  // Audit 2026-12-20, S5: the Shopify plan billed in EUR on a USD profile
+  // was left out, fixed costs came to $0.98 and break-even to 1 unit.
+  it("refuses break-even when a fixed cost is in another currency, and still names the row", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Domain", 12_000, "annual");
+    await addFixedCost("Shop plan", 27, "monthly", "EUR");
+    const e = await economics();
+
+    expect(e.break_even).toBeNull();
+    const refusal = e.refusals.find(
+      (r) => r.what === "break-even" && r.why.includes("would come out too low"),
+    );
+    expect(refusal?.missing).toHaveLength(1);
+    expect(refusal?.missing[0]).toMatch(/^costs\..+\.amount$/);
+    // The floor in the reporting currency is still shown, beside the EUR refusal.
+    expect(e.fixed_costs_monthly?.value).toEqual(money(100_000, HUF));
+    expect(e.refusals.some((r) => r.why.includes("recorded in EUR"))).toBe(true);
+  });
+
+  it("refuses break-even when a fixed cost has no amount", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addFixedCost("Shop plan", null, "monthly");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("would come out too low"))).toBe(true);
+  });
+
+  it("only another currency: the refusal says so, not that no fixed costs exist", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Shop plan", 27, "monthly", "EUR");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("nothing to cover"))).toBe(false);
+    expect(e.refusals.some((r) => r.why.includes("would come out too low"))).toBe(true);
   });
 
   it("refuses when there are no fixed costs to cover", async () => {

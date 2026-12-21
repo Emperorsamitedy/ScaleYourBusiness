@@ -58,6 +58,40 @@ async function coreDataConfidence(profileId: string): Promise<number> {
   return sum / responded.length;
 }
 
+/**
+ * §9 employee_count from 1.6's team size and 9.2's rows (audit S7). The
+ * team size counts everyone "including you"; every 9.2 row engaged as
+ * "owner" is an owner too, not staff — three co-owners are a team of
+ * three with no employees. With no team size, the rows engaged as
+ * "employee" are the count.
+ */
+export function employeeCount(
+  teamSize: number | null,
+  engagements: readonly (string | null)[] | null,
+): number {
+  const owners = (engagements ?? []).filter((e) => e === "owner").length;
+  if (teamSize === null) {
+    return (engagements ?? []).filter((e) => e === "employee").length;
+  }
+  return Math.max(0, teamSize - Math.max(1, owners));
+}
+
+/** 9.2's engagement codes, one per row; null when the team list was never given. */
+async function staffEngagements(profileId: string): Promise<(string | null)[] | null> {
+  const marker = await readCurrentField<unknown>(profileId, "operations.staff");
+  if (!marker || marker.status !== "answered" || marker.value === null) return null;
+  const ids = (marker.value as { entity_ids?: unknown }).entity_ids;
+  if (!Array.isArray(ids)) return null;
+  return Promise.all(
+    ids
+      .filter((id): id is string => typeof id === "string")
+      .map(async (id) => {
+        const f = await readCurrentField<unknown>(profileId, `operations.${id}.engagement`);
+        return f && f.status === "answered" ? asCode(f.value) : null;
+      }),
+  );
+}
+
 export interface AssembledInputs {
   inputs: ModeDecisionInputs;
   /** marketing.monthly_ad_spend in minor units, when given — feeds the 8-week rule. */
@@ -77,6 +111,7 @@ export async function assembleInputs(profileId: string): Promise<AssembledInputs
     automations,
     completeness,
     confidence,
+    engagements,
   ] = await Promise.all([
     readCurrentField<unknown>(profileId, "identity.stage"),
     readCurrentField<unknown>(profileId, "revenue.generates_revenue"),
@@ -89,6 +124,7 @@ export async function assembleInputs(profileId: string): Promise<AssembledInputs
     readCurrentField<unknown>(profileId, "tooling.has_automations"),
     computeCompleteness(profileId),
     coreDataConfidence(profileId),
+    staffEngagements(profileId),
   ]);
 
   const teamSizeValue = asNumber(teamSize?.value ?? null);
@@ -100,9 +136,9 @@ export async function assembleInputs(profileId: string): Promise<AssembledInputs
       has_revenue: asCode(generates?.value ?? null) === "yes",
       monthly_order_count: asNumber(orders?.value ?? null),
       months_operating: monthsSince(typeof founded?.value === "string" ? founded.value : null),
-      // team_size includes the owner (1.6 asks "including you"); §9's
-      // employee_count does not. A solo founder is zero employees.
-      employee_count: teamSizeValue === null ? 0 : Math.max(0, teamSizeValue - 1),
+      // team_size includes the owner (1.6 asks "including you") and every
+      // co-owner 9.2 lists; §9's employee_count counts none of them.
+      employee_count: employeeCount(teamSizeValue, engagements),
       has_active_ad_spend: asCode(adStatus?.value ?? null) === "yes",
       has_customer_support_process: asBoolean(support?.value ?? null),
       has_existing_automations: asBoolean(automations?.value ?? null),

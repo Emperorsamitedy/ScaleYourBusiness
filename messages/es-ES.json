@@ -984,6 +984,7 @@
     "panel": {
       "label": "Panel de diagnóstico · muestra {id} · emitido el {issued}",
       "prior": " · anterior: {date}",
+      "changedSince": "{count, plural, one {# dato ha cambiado} many {# datos han cambiado} other {# datos han cambiado}} desde que se escribió este informe. No {count, plural, one {lo incluye} many {los incluye} other {los incluye}}: vuelva a generarlo para ver qué se ha movido.",
       "headUnit": "variación del beneficio / mes · si aplica {ref} · DERIVADO",
       "computed": "{computed} de {total}",
       "computedUnit": "medidas calculadas",
@@ -1324,7 +1325,7 @@
       "fromYouEstimate": "DE USTED · EST."
     },
     "source": {
-      "interview": "usted · entrevista",
+      "interview": "usted · respuesta",
       "conversation": "usted · conversación",
       "measured": "medido · {detail}",
       "measuredConnected": "medido · cuenta conectada",
@@ -1384,8 +1385,8 @@
       "where": {
         "col": "De dónde viene",
         "how": "Cómo",
-        "interview": "Usted, en la entrevista",
-        "estimate": "Usted, en la entrevista, como estimación",
+        "interview": "Usted, en sus respuestas",
+        "estimate": "Usted, en sus respuestas, como estimación",
         "conversation": "Usted, hablando con Lex",
         "conversationEstimate": "Usted, hablando con Lex, como estimación",
         "measuredBy": "Medido por {provider}",
@@ -7430,6 +7431,7 @@
       "fixedCurrency": "registrados en {recorded}, pero la moneda del perfil es {reporting}: convertirlos exigiría un tipo de cambio que nadie me ha dado",
       "fixedPartial": "a estas partidas de coste les falta el importe o la periodicidad, o tienen una periodicidad por unidad que no es una cifra mensual fija",
       "noFixed": "no hay costes fijos mensuales registrados, así que no hay nada que cubrir",
+      "fixedIncomplete": "algunos costes fijos no tienen importe o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo",
       "noContribution": "ninguna oferta tiene a la vez precio y coste, así que no se puede calcular la contribución por venta",
       "losesMoney": "con estos precios, cada venta pierde dinero: no hay ningún volumen que alcance el punto de equilibrio",
       "aovInputs": "hacen falta tanto los ingresos mensuales como el número de pedidos; no voy a estimar ninguno de los dos",

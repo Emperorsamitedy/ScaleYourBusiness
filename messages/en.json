@@ -585,6 +585,7 @@
     "panel": {
       "label": "Diagnostic panel · specimen {id} · issued {issued}",
       "prior": " · prior {date}",
+      "changedSince": "{count, plural, one {# fact has} other {# facts have}} changed since this report was written. It doesn’t include {count, plural, one {it} other {them}}: generate it again to see what moved.",
       "headUnit": "profit change / month · if you do {ref} · DERIVED",
       "computed": "{computed} of {total}",
       "computedUnit": "measures computed",
@@ -1161,7 +1162,7 @@
       "fromYouEstimate": "FROM YOU · EST."
     },
     "source": {
-      "interview": "you · interview",
+      "interview": "you · answer",
       "conversation": "you · conversation",
       "measured": "measured · {detail}",
       "measuredConnected": "measured · connected account",
@@ -1221,8 +1222,8 @@
       "where": {
         "col": "Where it came from",
         "how": "How",
-        "interview": "You, in the interview",
-        "estimate": "You, in the interview, as an estimate",
+        "interview": "You, in your answers",
+        "estimate": "You, in your answers, as an estimate",
         "conversation": "You, talking with Lex",
         "conversationEstimate": "You, talking with Lex, as an estimate",
         "measuredBy": "Measured by {provider}",
@@ -7430,6 +7431,7 @@
       "fixedCurrency": "recorded in {recorded}, the profile reports in {reporting}: converting would need an FX rate nobody has given me",
       "fixedPartial": "these cost items have no amount, no cadence, or a per-unit cadence that isn't a fixed monthly figure",
       "noFixed": "no fixed monthly costs recorded, so there is nothing to cover",
+      "fixedIncomplete": "some fixed costs have no amount or are in another currency, so break-even would come out too low",
       "noContribution": "no offer has both a price and a cost, so a contribution per sale can't be computed",
       "losesMoney": "every sale loses money at these prices: there is no volume that breaks even",
       "aovInputs": "both monthly revenue and an order count are needed; I won't estimate either",

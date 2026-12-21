@@ -30,10 +30,17 @@
 
 import { logSafeError } from "../core/log-safe";
 import { createHash } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gt, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import bankFile from "../../specs/question-bank-v1.json";
-import { accounts, businessProfiles, decisionLog, diagnosisReports } from "../../db/schema";
+import {
+  accounts,
+  businessProfiles,
+  decisionLog,
+  diagnosisReports,
+  fieldRecords,
+  profileSnapshots,
+} from "../../db/schema";
 import { displaySourceKind } from "../connectors/measured";
 import { statedVsMeasured } from "../connectors/stated-vs-measured";
 import { format, money } from "../core/money";
@@ -194,6 +201,55 @@ export interface ReportView {
   diff: ReportDiff | null;
   /** §6.3: every gap priced and ranked; the first three are the first week. */
   priced_gaps: PricedGap[];
+  /**
+   * Audit 2026-12-20, S8: the facts recorded after this report's snapshot,
+   * read at view time. A report is never rewritten under the reader (its
+   * numbers stay reproducible); it says instead that the facts under it
+   * have moved, and which.
+   */
+  changed_since: ChangedSince;
+}
+
+export interface ChangedSince {
+  /** The snapshot the report was written from was taken at this instant. */
+  since: string;
+  count: number;
+  /** The changed field keys, sorted, at most CHANGED_KEYS_SHOWN of them. */
+  keys: string[];
+}
+
+export const CHANGED_KEYS_SHOWN = 20;
+
+/** Pure: the current records recorded after `since`, one per key. */
+export function changedSince(
+  rows: readonly { field_key: string; recorded_at: string }[],
+  since: string,
+): ChangedSince {
+  const at = Date.parse(since);
+  const keys = [
+    ...new Set(rows.filter((r) => Date.parse(r.recorded_at) > at).map((r) => r.field_key)),
+  ].sort();
+  return { since, count: keys.length, keys: keys.slice(0, CHANGED_KEYS_SHOWN) };
+}
+
+/** The profile's current facts recorded after the report's snapshot was taken. */
+async function factsChangedSince(profileId: string, snapshotId: string): Promise<ChangedSince> {
+  const [snap] = await db
+    .select({ taken_at: profileSnapshots.taken_at })
+    .from(profileSnapshots)
+    .where(eq(profileSnapshots.id, snapshotId));
+  if (!snap) return { since: "", count: 0, keys: [] };
+  const rows = await db
+    .select({ field_key: fieldRecords.field_key, recorded_at: fieldRecords.recorded_at })
+    .from(fieldRecords)
+    .where(
+      and(
+        eq(fieldRecords.profile_id, profileId),
+        isNull(fieldRecords.superseded_at),
+        gt(fieldRecords.recorded_at, snap.taken_at),
+      ),
+    );
+  return changedSince(rows, snap.taken_at);
 }
 
 export interface PriorReport {
@@ -243,12 +299,13 @@ async function priorReport(row: typeof diagnosisReports.$inferSelect): Promise<P
 }
 
 async function viewOf(row: typeof diagnosisReports.$inferSelect): Promise<ReportView> {
-  const [facts, history, prior] = await Promise.all([
+  const [facts, history, prior, changed] = await Promise.all([
     factMap(row.snapshot_id),
     readSupersededFacts(row.profile_id),
     priorReport(row),
+    factsChangedSince(row.profile_id, row.snapshot_id),
   ]);
-  return rowToView(row, facts, history, prior);
+  return rowToView(row, facts, history, prior, changed);
 }
 
 function rowToView(
@@ -256,6 +313,7 @@ function rowToView(
   facts: ReportView["fact_map"],
   history: FactHistory,
   prior: PriorReport | null,
+  changed: ChangedSince,
 ): ReportView {
   return {
     id: row.id,
@@ -278,6 +336,7 @@ function rowToView(
     version: row.version ?? 1,
     diff: (row.diff as ReportDiff | null) ?? null,
     priced_gaps: (row.priced_gaps as PricedGap[] | null) ?? [],
+    changed_since: changed,
   };
 }
 

@@ -1,7 +1,7 @@
 {
-  "about": "Simplified Chinese words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Simplified Chinese words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "zh-Hans",
-  "bank_version": "1.10.0",
+  "bank_version": "1.11.0",
   "questions": {
     "1.1": { "prompt": "您的企业叫什么名字？" },
     "1.1b": {
@@ -341,7 +341,8 @@
         "category": "类别",
         "label": "这是什么？",
         "amount": "金额",
-        "cadence": "多久一次？"
+        "cadence": "多久一次？",
+        "share_of_sale": "或按每笔销售的比例 (%)"
       }
     },
     "customer_segment": {
