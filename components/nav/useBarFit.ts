@@ -26,12 +26,14 @@ import type { RefObject } from "react";
  *   4  the rule after the wordmark goes, the tools sit closer, the
  *      business's name gives up a few letters
  *   5  the open place is its icon too
+ *   6  the business's name goes (a phone: it pushed the stop off the edge)
+ *   7  the tools sit closer still (the longest stop word on a 320px phone)
  */
-export const BAR_FIT_STEPS = 5;
+export const BAR_FIT_STEPS = 7;
 
 /**
  * Pure: the first step at which the bar fits, trying the roomiest first;
- * the last step when nothing fits (a phone's layout takes over long before).
+ * the last step when nothing fits.
  */
 export function firstFit(fits: (step: number) => boolean, steps: number = BAR_FIT_STEPS): number {
   for (let step = 0; step < steps; step++) if (fits(step)) return step;
