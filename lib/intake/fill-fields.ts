@@ -19,25 +19,28 @@ export const FILLABLE_INPUTS: ReadonlySet<string> = new Set([
  * know" or a skip) is an answer, not a gap (rule 5), so it is left alone;
  * an offer's kind lives on its spine row, not in a field record. A cost is
  * an amount and how often, or a share of each sale: the one it has means
- * the other isn't missing.
+ * the other isn't missing. A share of 0 is no cost at all, so it stands in
+ * for nothing (`zeroShare`): the amount is still wanted.
  */
 export function missingEntityFields<F extends { key: string; input: InputSpec }>(
   schemaKey: string,
   fields: readonly F[],
   recordedKeys: ReadonlySet<string>,
+  zeroShare = false,
 ): F[] {
   return fields.filter(
     (f) =>
       !recordedKeys.has(f.key) &&
       FILLABLE_INPUTS.has(f.input.type) &&
       !(schemaKey === "offer" && f.key === "kind") &&
-      !(schemaKey === "cost_item" && costHasOther(f.key, recordedKeys)),
+      !(schemaKey === "cost_item" && costHasOther(f.key, recordedKeys, zeroShare)),
   );
 }
 
-function costHasOther(key: string, recorded: ReadonlySet<string>): boolean {
+function costHasOther(key: string, recorded: ReadonlySet<string>, zeroShare: boolean): boolean {
+  const share = recorded.has("share_of_sale") && !zeroShare;
   if (key === "share_of_sale") return recorded.has("amount");
-  if (key === "amount") return recorded.has("share_of_sale");
-  if (key === "cadence") return recorded.has("share_of_sale") && !recorded.has("amount");
+  if (key === "amount") return share;
+  if (key === "cadence") return share && !recorded.has("amount");
   return false;
 }

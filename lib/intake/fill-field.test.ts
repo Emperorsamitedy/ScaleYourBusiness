@@ -56,6 +56,12 @@ describe("missingEntityFields", () => {
     expect(missing("amount")).toEqual(["cadence"]);
     expect(missing("share_of_sale")).toEqual([]);
     expect(missing("amount", "share_of_sale")).toEqual(["cadence"]);
+    // A share of 0 is no cost: the amount and how often are still wanted.
+    const held = new Set(["category", "share_of_sale"]);
+    expect(missingEntityFields("cost_item", COST, held, true).map((m) => m.key)).toEqual([
+      "amount",
+      "cadence",
+    ]);
   });
 
   it("skips input types a single field cannot be filled with", () => {

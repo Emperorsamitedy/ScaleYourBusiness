@@ -340,6 +340,18 @@ describe("S5 — break-even nets out the costs that come with each sale", () => 
     expect(e.break_even?.value.contribution_per_unit).toEqual(money(77_000, HUF)); // 900 − 130
   });
 
+  it("counts a cost by how often it is paid, whichever list it was typed on", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addFixedCost("Packaging", 300, "per_unit"); // on 5.1: 300 off every sale
+    await addPerSaleCost("Storage", { major: 90_000, cadence: "monthly" }); // on 5.2
+    const e = await economics();
+    expect(e.fixed_costs_monthly?.value).toEqual(money(54_000_000, HUF));
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(60_000, HUF));
+    expect(e.break_even?.value.units_per_month).toBe(900); // 540 000 ÷ 600
+    expect(e.refusals.filter((r) => r.what.startsWith("fixed costs"))).toEqual([]);
+  });
+
   it("names a per-sale amount with no frequency, though its share could be counted", async () => {
     await addOffer("X", 5000, 4100, 100);
     await addFixedCost("Rent", 450_000, "monthly");

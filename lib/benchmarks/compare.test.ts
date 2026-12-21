@@ -221,6 +221,25 @@ describe("the operating margin", () => {
     );
   });
 
+  it("a commission as a share is not the payroll, and a loan repaid as one is still a loan", () => {
+    const team = [{ key: "operations.b", engagement: "employee", cost: eur(3_000) }];
+    const pct = (costs: CostLine[]) => {
+      const m = ownMargin(inputs({ costs, staff: team }));
+      if ("why" in m) throw new Error(m.why);
+      return m;
+    };
+    const share = (id: string, category: string, share_pct: number): CostLine => ({
+      ...cost(id, category, null, null, "variable"),
+      share_pct,
+    });
+    expect(pct([]).pct).toBe(55); // 70% − 3,000 of pay
+    expect(pct([share("commission", "salaries", 5)]).pct).toBe(50);
+    const loan = pct([share("capital", "loan_payments", 10)]);
+    expect(loan.pct).toBe(55);
+    expect(loan.left_out).toHaveLength(1);
+    expect(loan.left_out[0]).toMatch(/^capital: a loan repayment/);
+  });
+
   it("adds the team list's employees when the costs list has no salaries, never the owner", () => {
     const m = ownMargin(
       inputs({

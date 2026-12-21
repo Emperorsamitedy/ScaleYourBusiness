@@ -326,7 +326,18 @@ function fixedMonthly(
   currency: string,
   refusals: Refusal[],
 ): FixedTotal {
-  const fixed = entities.filter((e) => e.spine === "cost_items" && e.kind === "fixed");
+  // How often it is paid decides where a cost counts, not the list it was
+  // typed on: a monthly amount filed under 5.2 is a monthly cost, and a
+  // per-item one filed under 5.1 comes with each sale (perSaleCosts).
+  const fixed = entities.filter((e) => {
+    if (e.spine !== "cost_items") return false;
+    const f = entityFacts(view, "costs", e.id);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
+    const amount = asMoney(f.get("amount")?.value);
+    if (amount && isPerSale(cadence)) return false;
+    if (e.kind === "fixed") return true;
+    return amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
+  });
   if (fixed.length === 0) return { computed: null, uncounted: [] };
 
   // Totalled in twelfths of a month's minor units, so every cadence divides exactly
@@ -362,8 +373,8 @@ function fixedMonthly(
     }
     const divisor = CADENCE_DIVISOR[cadence];
     if (divisor === undefined) {
-      // per_unit / per_job depend on volume — they are variable, not fixed.
       skipped.push(`costs.${e.id} (${cadence})`);
+      uncounted.push(`costs.${e.id}.cadence`);
       continue;
     }
     const twelfths = 12 / divisor; // 12, 4 or 1: whole
@@ -393,6 +404,9 @@ function fixedMonthly(
   };
 }
 
+const isPerSale = (cadence: string | null): boolean =>
+  cadence === "per_unit" || cadence === "per_job";
+
 interface PerSaleTotal {
   computed: Computed<PerSaleCosts> | null;
   uncounted: string[];
@@ -403,8 +417,9 @@ interface PerSaleTotal {
  * or a share of the sale (`share_of_sale`, bank 1.11.0), or both an
  * amount and a share. A row in another currency, with neither, or with an
  * amount but no word on how often, can't be counted, and break-even on
- * what is left would come out too low. A share given on a 5.1 row counts
- * here too: its amount is fixedMonthly's.
+ * what is left would come out too low. A share, or a per-sale
+ * amount, given on a 5.1 row counts here too; an amount paid by the month,
+ * quarter or year is fixedMonthly's, whichever list holds it.
  */
 function perSaleCosts(
   view: SnapshotView,
@@ -430,14 +445,16 @@ function perSaleCosts(
     const cadence = asCode(f.get("cadence")?.value ?? null);
     const shareFact = f.get("share_of_sale") ?? null;
     const share = asNumber(shareFact?.value);
-    const fixedRow = e.kind === "fixed";
-    let counted = fixedRow; // a 5.1 row's amount is fixedMonthly's to count or name
+    const perSale = isPerSale(cadence);
+    // fixedMonthly counts or names a dated amount, and any other 5.1 row.
+    const dated = amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
+    let counted = !(amount && perSale) && (e.kind === "fixed" || dated);
 
-    if (!fixedRow && amount && cadence === null) {
+    if (e.kind === "variable" && amount && cadence === null) {
       uncounted.push(`costs.${e.id}.cadence`);
       continue;
     }
-    if (!fixedRow && amount && (cadence === "per_unit" || cadence === "per_job")) {
+    if (amount && perSale) {
       if (amount.currency !== currency) {
         uncounted.push(`costs.${e.id}.amount`);
         continue;
@@ -454,9 +471,7 @@ function perSaleCosts(
       if (shareFact) inputs.push(shareFact);
       counted = true;
     }
-    // A monthly figure filed under 5.2 is not a per-sale cost: it is left
-    // out here, as fixedMonthly leaves out per-sale cadences.
-    if (!counted && !(amount && cadence && CADENCE_DIVISOR[cadence] !== undefined)) {
+    if (!counted) {
       uncounted.push(`costs.${e.id}`);
     }
   }

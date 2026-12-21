@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { coerceParsedValue } from "../parser/coerce";
 import { money } from "../core/money";
-import { amountWire, rowCurrencyChoices } from "./row-currency";
+import { amountWire, fillWire, rowCurrencyChoices } from "./row-currency";
 
 describe("S5 — a cost row's amount in another currency", () => {
   it("offers the reporting currency first, each currency once", () => {
@@ -28,5 +28,31 @@ describe("S5 — a cost row's amount in another currency", () => {
   it("a code that isn't a currency is never sent", () => {
     expect(amountWire(5, "XYZQ", "USD")).toEqual({ amount_major: 5 });
     expect(amountWire(5, "XYZQ", "USD")).not.toHaveProperty("currency");
+  });
+});
+
+describe("a figure typed into a saved row's gap", () => {
+  const none = { reading: null, currency: null };
+
+  it("sends a number as a number, and money as people write it", () => {
+    expect(fillWire("number", "2.9", none, "USD")).toBe(2.9);
+    expect(
+      coerceParsedValue({ type: "number" }, fillWire("number", "2,9", none, "USD"), [], "USD"),
+    ).toEqual({ ok: true, value: 2.9 });
+    const wire = fillWire("money", "12,50", { reading: null, currency: "EUR" }, "USD");
+    expect(coerceParsedValue({ type: "money" }, wire, [], "USD")).toEqual({
+      ok: true,
+      value: money(1250, "EUR"),
+    });
+  });
+
+  it("waits for a figure that reads two ways, or not at all", () => {
+    expect(fillWire("money", "1.200", none, "USD")).toBeNull();
+    expect(fillWire("money", "1.200", { reading: "1200" }, "USD")).toEqual({
+      amount_major: "1200",
+    });
+    // A pick left over from another figure settles nothing.
+    expect(fillWire("money", "3.400", { reading: "1200" }, "USD")).toBeNull();
+    expect(fillWire("number", "lots", none, "USD")).toBeNull();
   });
 });

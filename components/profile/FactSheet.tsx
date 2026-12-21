@@ -37,7 +37,9 @@ import { ChartsPanel } from "../charts/ChartsPanel";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { amountWire, rowCurrencyChoices } from "../../lib/intake/row-currency";
+import { readTypedAmount } from "../../lib/intake/amount-input";
+import { fillWire, rowCurrencyChoices } from "../../lib/intake/row-currency";
+import { AmountChoice } from "../intake/controls/AmountChoice";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import { fmtDay } from "../report/figures";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
@@ -325,8 +327,11 @@ const LOOKUP_REREAD_MS = 45_000;
  */
 function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
   const t = useTranslations("factsheet.fill");
+  const { locale } = useFsWords();
   const [rows, setRows] = useState<FillableRow[] | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
+  /** Which reading was meant, for a figure that could be read two ways. */
+  const [readings, setReadings] = useState<Record<string, string>>({});
   const [currencies, setCurrencies] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<{ id: string; text: string } | null>(null);
@@ -362,6 +367,13 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
       const id = `${row.entity}.${field.key}`;
       const raw = (values[id] ?? "").trim();
       if (raw === "") return setNote({ id, text: t("empty") });
+      const value = fillWire(
+        field.input_type,
+        raw,
+        { reading: readings[id] ?? null, currency: currencies[id] ?? null },
+        field.currency,
+      );
+      if (value === null) return; // the question under the box says what is missing
       setBusy(id);
       setNote(null);
       try {
@@ -371,12 +383,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
           body: JSON.stringify({
             entity: row.entity,
             field: field.key,
-            value:
-              field.input_type === "boolean"
-                ? raw === "true"
-                : field.input_type === "money"
-                  ? amountWire(raw, currencies[id], field.currency)
-                  : raw,
+            value,
           }),
         });
         if (!res.ok) {
@@ -392,7 +399,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
         setBusy(null);
       }
     },
-    [values, currencies, read, onChanged, t],
+    [values, readings, currencies, read, onChanged, t],
   );
 
   if (rows === null || rows.length === 0) return null;
@@ -416,6 +423,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
             const id = `${row.entity}.${field.key}`;
             const inputId = `fill-${id}`;
             const value = values[id] ?? "";
+            const figure = field.input_type === "number" || field.input_type === "money";
             const set = (v: string) => setValues((s) => ({ ...s, [id]: v }));
             return (
               <li key={id}>
@@ -449,11 +457,7 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
                     <input
                       id={inputId}
                       type="text"
-                      inputMode={
-                        field.input_type === "number" || field.input_type === "money"
-                          ? "decimal"
-                          : undefined
-                      }
+                      inputMode={figure ? "decimal" : undefined}
                       value={value}
                       onChange={(e) => set(e.target.value)}
                     />
@@ -470,6 +474,14 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
                         </option>
                       ))}
                     </select>
+                  )}
+                  {figure && (
+                    <AmountChoice
+                      reading={readTypedAmount(value)}
+                      picked={readings[id] ?? null}
+                      onPick={(d) => setReadings((s) => ({ ...s, [id]: d }))}
+                      locale={locale}
+                    />
                   )}
                   {note?.id === id && (
                     <p className="fs-note" role="alert">

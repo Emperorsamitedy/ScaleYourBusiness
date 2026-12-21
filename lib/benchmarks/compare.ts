@@ -483,7 +483,10 @@ function staffPay(
 ):
   | { minor: number; from: string[]; inputs: OwnInput[]; source: "costs" | "team" | "none" }
   | { needs: Need[]; why: string } {
-  const salaries = x.costs.filter((c) => costTreatment(enumCode(c.category)) === "staff");
+  // A commission given only as a share of each sale is not the payroll.
+  const salaries = x.costs.filter(
+    (c) => costTreatment(enumCode(c.category)) === "staff" && (c.amount || !c.share_pct),
+  );
   if (salaries.length > 0) return { minor: 0, from: [], inputs: [], source: "costs" }; // counted with the running costs
   if (x.staff !== null) {
     const employees = x.staff.filter(isEmployee);
@@ -636,6 +639,11 @@ export function ownMargin(
     const share = c.share_pct ?? 0;
     if (!perSaleCadence && share <= 0) continue;
     if (alreadyIn(c)) continue;
+    if (costTreatment(enumCode(c.category)) === "financing") {
+      // A loan repaid per sale is a loan all the same; a dated one is named below.
+      if (perSaleCadence) leftOut.push(tr("leftOut.loan", { label: c.label }));
+      continue;
+    }
     if (share > 0) {
       perSale += scaleMinor(r.amount_minor, Number(`${share}e-2`));
       derived.push(`${c.key}.share_of_sale`);

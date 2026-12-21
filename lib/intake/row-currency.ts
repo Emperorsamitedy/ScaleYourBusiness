@@ -8,6 +8,7 @@
 // tests share it.
 
 import { isIsoCurrency } from "../core/money";
+import { readTypedAmount } from "./amount-input";
 
 /** Currencies small businesses on ScaleX are billed in, after the reporting one. */
 export const ROW_CURRENCIES = [
@@ -25,6 +26,31 @@ export const ROW_CURRENCIES = [
   "CAD",
   "AUD",
 ] as const;
+
+/**
+ * One typed cell of a saved row as the wire the server reads, or null when
+ * a figure can't be read yet: unreadable, or it reads two ways and neither
+ * was picked (L-2: never guessed).
+ */
+export function fillWire(
+  type: string,
+  raw: string,
+  picked: { reading?: string | null; currency?: string | null },
+  reporting: string,
+): unknown {
+  if (type === "boolean") return raw === "true";
+  if (type !== "number" && type !== "money") return raw;
+  const read = readTypedAmount(raw);
+  const decimal =
+    read.kind === "value"
+      ? read.decimal
+      : read.kind === "ambiguous" &&
+          (picked.reading === read.grouped || picked.reading === read.decimal)
+        ? picked.reading
+        : null;
+  if (decimal === null) return null;
+  return type === "number" ? Number(decimal) : amountWire(decimal, picked.currency, reporting);
+}
 
 /** The choices for one amount: the reporting currency first, each once. */
 export function rowCurrencyChoices(reporting: string): string[] {

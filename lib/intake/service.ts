@@ -1363,9 +1363,12 @@ export async function fillableEntityRows(
       const entity = `${list.prefix}.${id}`;
       const recorded = recordedFieldsOf(entity, view.byKey.keys());
       // D109: a competitor's site facts are looked up, never asked of the owner.
-      const missing = missingEntityFields(list.schema, fields, recorded).filter(
-        (f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key),
-      );
+      const missing = missingEntityFields(
+        list.schema,
+        fields,
+        recorded,
+        view.byKey.get(`${entity}.share_of_sale`)?.value === 0,
+      ).filter((f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key));
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
       const lookingUp = state !== undefined && lookUpPending(state);
       if (missing.length === 0 && !lookingUp) continue;
@@ -1433,7 +1436,8 @@ export async function fillEntityField(
   }
   const key = `${entity}.${fieldKey}`;
   const recorded = recordedFieldsOf(entity, view.byKey.keys());
-  if (missingEntityFields(list.schema, [field], recorded).length === 0) {
+  const zeroShare = view.byKey.get(`${entity}.share_of_sale`)?.value === 0;
+  if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
   }
   if (wire === null || wire === undefined || wire === "") {
