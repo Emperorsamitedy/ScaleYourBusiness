@@ -31,3 +31,27 @@ export function missingEntityFields<F extends { key: string; input: InputSpec }>
       !(schemaKey === "offer" && f.key === "kind"),
   );
 }
+
+/**
+ * Pure: what a saved row is called on the fact sheet's "Details still
+ * missing". A sales channel has no name field, so it goes by its type, with
+ * its platform when recorded ("Marketplace: Etsy").
+ */
+export function fillRowName(
+  fields: readonly { key: string; options: readonly { code: string; label: string }[] }[],
+  valueOf: (key: string) => unknown,
+): string | null {
+  const word = (key: string): string | null => {
+    const value = valueOf(key);
+    if (typeof value !== "string" || value.trim() === "") return null;
+    const option = fields.find((f) => f.key === key)?.options.find((o) => o.code === value);
+    return option?.label ?? value;
+  };
+  const name = word("name");
+  if (name !== null) return name;
+  if (fields.some((f) => f.key === "name")) return null;
+  const type = word("type");
+  const platform = word("platform");
+  if (type === null) return platform;
+  return platform === null || platform === type ? type : `${type}: ${platform}`;
+}

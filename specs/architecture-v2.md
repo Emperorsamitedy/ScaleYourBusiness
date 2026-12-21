@@ -778,7 +778,12 @@ the defaults to its five open questions; the defaults are taken as D91.
   twelve products. `/api/intake/fill` lists each row's never-recorded fields
   and writes one through the field store (owner_input, rules 3 and 7); a field
   with any current record, "I don't know" included, is changed by reopening
-  its question. Multi-choice fields are not offered yet.
+  its question. Multi-choice fields are not offered yet. Since 2026-12-21 the
+  screen is one table saved together, each value still written on its own; a
+  figure is sent as a number and an amount as its exact decimal, read by the
+  interview's own reader (`lib/intake/amount-input.ts`), so one that reads two
+  ways is asked about. Until then both were sent as text and always refused. A
+  sales channel, which has no name field, is called by its type and platform.
 - **D105. Recon reads an operating business's own pages into proposals the
   owner confirms** (specs/recon-v1.md). The owner said on 2026-12-10 that the
   interview "seems to be such a drag" for a business already trading online.

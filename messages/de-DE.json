@@ -1261,7 +1261,30 @@
       "save": "Speichern",
       "saving": "Wird gespeichert…",
       "empty": "Bitte zuerst etwas eingeben oder auswählen.",
-      "failed": "Das wurde nicht gespeichert. Bitte gleich noch einmal versuchen."
+      "failed": "Das wurde nicht gespeichert. Bitte gleich noch einmal versuchen.",
+      "summary": "{fields, plural, one {# Feld fehlt} other {# Felder fehlen}} in {rows, plural, one {# gespeicherten Eintrag} other {# gespeicherten Einträgen}}.",
+      "filled": "<b>{filled}</b> von {total} ausgefüllt",
+      "filledLabel": "Ausgefüllte Felder",
+      "discard": "Verwerfen",
+      "saveCount": "{count, plural, =0 {Änderungen speichern} one {# Änderung speichern} other {# Änderungen speichern}}",
+      "show": "Anzeigen",
+      "all": "Alle",
+      "group": {
+        "offers": "Produkte",
+        "suppliers": "Lieferanten",
+        "competitors": "Wettbewerber",
+        "channels": "Kanäle"
+      },
+      "researching": "{count, plural, one {# Wettbewerber wird recherchiert} other {# Wettbewerber werden recherchiert}}",
+      "researchingNote": "füllt sich von selbst",
+      "recorded": "Erfasst",
+      "status": {
+        "head": "Status",
+        "missing": "Fehlt",
+        "edited": "Geändert",
+        "failed": "Nicht gespeichert"
+      },
+      "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist."
     }
   },
   "watch": {

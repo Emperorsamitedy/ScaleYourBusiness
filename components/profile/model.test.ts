@@ -14,6 +14,7 @@ import {
   changedIn,
   currentSection,
   displaySections,
+  entityDetails,
   entityHeadings,
   factFigures,
   factRuns,
@@ -142,6 +143,8 @@ describe("entityHeadings — every instance named, no two headings alike", () =>
 
   it("numbers them when nothing tells them apart — never two alike headings", () => {
     const h = entityHeadings([supplier(SUP1), supplier(SUP2)]);
+    expect(entityDetails([supplier(SUP1), supplier(SUP2)]).get(SUP2)).toBe("2");
+    expect(entityDetails([supplier(SUP1)]).size).toBe(0);
     expect(h.get(SUP1)).toBe("Supplier · CJdropshipping (1)");
     expect(h.get(SUP2)).toBe("Supplier · CJdropshipping (2)");
     expect(h.get(SUP1)).not.toBe(h.get(SUP2));

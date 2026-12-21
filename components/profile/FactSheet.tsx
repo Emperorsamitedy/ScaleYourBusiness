@@ -29,15 +29,32 @@
 // head. Nothing in the record is removed.
 
 import "../../app/factsheet.css";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { ChartsPanel } from "../charts/ChartsPanel";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { isAppLocale } from "../../lib/i18n/locales";
+import { decimalsOf } from "../../lib/intake/amount-input";
 import { gapBuysWords } from "../../lib/profile/gap-words";
+import {
+  columnOf,
+  editedIds,
+  fillTracks,
+  fillWire,
+  MAX_LEDGER_COLUMNS,
+  fieldId,
+  groupFillRows,
+  missingCount,
+  splitRowName,
+  type FillableField,
+  type FillableRow,
+  type FillColumn,
+  type FillGroupKey,
+} from "./fill-table";
 import { fmtDay } from "../report/figures";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
@@ -46,6 +63,7 @@ import {
   changedIn,
   currentSection,
   displaySections,
+  entityDetails,
   factFigures,
   factRuns,
   filterSections,
@@ -299,55 +317,70 @@ function SectionTable({
   );
 }
 
-interface FillableField {
-  key: string;
-  prompt: string;
-  input_type: string;
-  options: { code: string; label: string }[];
-  currency: string;
-}
-interface FillableRow {
-  entity: string;
-  question_id: string;
-  name: string | null;
-  fields: FillableField[];
-  /** A competitor ScaleX is still looking up (D109): its site facts are never asked. */
-  looking_up: boolean;
+/** Why a typed value wasn't saved: a line saying so, or a figure that reads two ways. */
+type FillError =
+  { kind: "text"; text: string } | { kind: "which"; grouped: string; decimal: string };
+
+function without<T>(record: Record<string, T>, id: string): Record<string, T> {
+  const next = { ...record };
+  delete next[id];
+  return next;
 }
 
 /** One re-read after a look-up started: it runs after the response and takes under a minute. */
 const LOOKUP_REREAD_MS = 45_000;
 
 /**
- * A saved row's never-recorded details (POST /api/intake/fill): one field at
- * a time, so filling a gap never re-enters the whole list.
+ * A saved row's never-recorded details (POST /api/intake/fill), as one
+ * table per list (the canvas design the owner approved on 2026-12-21): a
+ * row per record, a column per missing field, units inside the boxes, and
+ * one "Save changes" for everything typed. Each value still goes to the
+ * server on its own, so filling a gap never re-enters the whole list.
  */
-function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
+function MissingDetails({
+  details,
+  onChanged,
+}: {
+  /** What tells same-named records apart, by id: as the facts' headings say it. */
+  details: ReadonlyMap<string, string>;
+  onChanged: () => Promise<void>;
+}) {
   const t = useTranslations("factsheet.fill");
+  const noun = useTranslations("factsheet.spine");
+  const say = useTranslations("intake");
+  const locale = useLocale();
   const [rows, setRows] = useState<FillableRow[] | null>(null);
+  const [atStart, setAtStart] = useState<number | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState<string | null>(null);
-  const [note, setNote] = useState<{ id: string; text: string } | null>(null);
+  const [errors, setErrors] = useState<Record<string, FillError>>({});
+  /** Which reading was meant, for a figure that reads two ways ("1.200"). */
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<FillGroupKey | "all">("all");
 
   const read = useCallback(async () => {
     try {
       const res = await fetch("/api/intake/fill");
-      if (!res.ok) return setRows([]);
-      setRows(((await res.json()) as { rows: FillableRow[] }).rows);
+      if (!res.ok) return setRows((r) => r ?? []);
+      const next = ((await res.json()) as { rows: FillableRow[] }).rows;
+      setRows(next);
+      setAtStart((n) => n ?? missingCount(next));
     } catch {
-      setRows([]);
+      // A failed re-read leaves the table, and anything typed in it, as it was.
+      setRows((r) => r ?? []);
     }
   }, []);
 
+  // Read again when the language changes: the fields' names come from the server.
   useEffect(() => {
     void read();
-  }, [read]);
+  }, [read, locale]);
 
   // A look-up started by this visit fills its row in the background: read once more when it's done.
-  const lookingUp = rows?.some((r) => r.looking_up) ?? false;
+  const lookingUp = useMemo(() => (rows ?? []).filter((r) => r.looking_up), [rows]);
   const [reread, setReread] = useState(false);
   useEffect(() => {
-    if (!lookingUp || reread) return;
+    if (lookingUp.length === 0 || reread) return;
     const timer = setTimeout(() => {
       setReread(true);
       void Promise.all([read(), onChanged()]);
@@ -355,125 +388,367 @@ function MissingDetails({ onChanged }: { onChanged: () => Promise<void> }) {
     return () => clearTimeout(timer);
   }, [lookingUp, reread, read, onChanged]);
 
-  const save = useCallback(
-    async (row: FillableRow, field: FillableField) => {
-      const id = `${row.entity}.${field.key}`;
-      const raw = (values[id] ?? "").trim();
-      if (raw === "") return setNote({ id, text: t("empty") });
-      setBusy(id);
-      setNote(null);
-      try {
-        const res = await fetch("/api/intake/fill", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            entity: row.entity,
-            field: field.key,
-            value: field.input_type === "boolean" ? raw === "true" : raw,
-          }),
-        });
-        if (!res.ok) {
-          const payload = (await res.json().catch(() => ({}))) as { error?: string };
-          setNote({ id, text: payload.error ?? t("failed") });
-          return;
+  const groups = useMemo(() => groupFillRows(rows ?? []), [rows]);
+  const edited = useMemo(() => editedIds(rows ?? [], values), [rows, values]);
+
+  const saveAll = useCallback(async () => {
+    if (!rows || edited.length === 0) return;
+    setBusy(true);
+    const failed: Record<string, FillError> = {};
+    const done: string[] = [];
+    // One value at a time, as the interview writes them (rule 3 and the decision log, rule 7).
+    for (const row of rows) {
+      for (const field of row.fields) {
+        const id = fieldId(row, field);
+        const raw = (values[id] ?? "").trim();
+        if (raw === "") continue;
+        const wire = fillWire(field.input_type, raw, picks[id] ?? null);
+        if (wire.kind === "which") {
+          failed[id] = wire;
+          continue;
         }
-        setValues((v) => ({ ...v, [id]: "" }));
-        await Promise.all([read(), onChanged()]);
-      } catch {
-        setNote({ id, text: t("failed") });
-      } finally {
-        setBusy(null);
+        if (wire.kind === "unreadable") {
+          failed[id] = { kind: "text", text: say("amount.unreadable") };
+          continue;
+        }
+        try {
+          const res = await fetch("/api/intake/fill", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ entity: row.entity, field: field.key, value: wire.value }),
+          });
+          if (res.ok) done.push(id);
+          else {
+            const payload = (await res.json().catch(() => ({}))) as {
+              code?: string;
+              values?: Record<string, string | number>;
+            };
+            // The refusal in the reader's language, by its code; a general line otherwise.
+            const key = `error.${payload.code ?? ""}` as "error.invalid";
+            const text = say.has(key)
+              ? say("error.field", {
+                  field: columnOf(field).label,
+                  problem: say(key, payload.values ?? {}),
+                })
+              : t("failed");
+            failed[id] = { kind: "text", text };
+          }
+        } catch {
+          failed[id] = { kind: "text", text: t("failed") };
+        }
       }
-    },
-    [values, read, onChanged, t],
-  );
+    }
+    setValues((v) => {
+      const next = { ...v };
+      for (const id of done) delete next[id];
+      return next;
+    });
+    setErrors(failed);
+    if (done.length > 0) await Promise.all([read(), onChanged()]);
+    setBusy(false);
+  }, [rows, edited, values, picks, read, onChanged, t, say]);
+
+  const type = useCallback((id: string, value: string) => {
+    setValues((v) => ({ ...v, [id]: value }));
+    setErrors((r) => without(r, id));
+    setPicks((r) => without(r, id));
+  }, []);
+
+  const pick = useCallback((id: string, decimal: string) => {
+    setPicks((p) => ({ ...p, [id]: decimal }));
+    setErrors((r) => without(r, id));
+  }, []);
+
+  const discard = useCallback(() => {
+    setValues({});
+    setErrors({});
+    setPicks({});
+  }, []);
 
   if (rows === null || rows.length === 0) return null;
+  const left = missingCount(rows);
+  const total = Math.max(atStart ?? left, left);
+  const filled = total - left;
+  // A list whose last gap was just filled has no tab any more: show them all.
+  const open = groups.some((g) => g.key === tab) ? tab : "all";
+  const shown = open === "all" ? groups : groups.filter((g) => g.key === open);
+  const records = new Set(rows.filter((r) => r.fields.length > 0).map((r) => r.entity)).size;
+
   return (
-    <section className="fs-card fs-open" aria-labelledby="fs-fill-h">
-      <h2 id="fs-fill-h">{t("heading")}</h2>
-      <p className="fs-lead">{t("lede")}</p>
-      <ul className="fs-gaps">
-        {rows
-          .filter((row) => row.looking_up)
-          .map((row) => (
-            <li key={`${row.entity}.lookup`}>
-              <p className="fs-sub" role="status">
-                <span className="live-dot" aria-hidden="true" />{" "}
-                {t("lookingUp", { name: row.name ?? t("unnamed") })}
-              </p>
-            </li>
-          ))}
-        {rows.flatMap((row) =>
-          row.fields.map((field) => {
-            const id = `${row.entity}.${field.key}`;
-            const inputId = `fill-${id}`;
-            const value = values[id] ?? "";
-            const set = (v: string) => setValues((s) => ({ ...s, [id]: v }));
-            return (
-              <li key={id}>
-                <div>
-                  <label className="fs-gap-q" htmlFor={inputId}>
-                    {row.name ?? t("unnamed")} · {field.prompt}
-                  </label>
-                  {field.input_type === "single_select" || field.input_type === "boolean" ? (
-                    <select id={inputId} value={value} onChange={(e) => set(e.target.value)}>
-                      <option value="">{t("choose")}</option>
-                      {(field.input_type === "boolean"
-                        ? [
-                            { code: "true", label: t("yes") },
-                            { code: "false", label: t("no") },
-                          ]
-                        : field.options
-                      ).map((o) => (
-                        <option key={o.code} value={o.code}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : field.input_type === "long_text" ? (
-                    <textarea
-                      id={inputId}
-                      rows={3}
-                      value={value}
-                      onChange={(e) => set(e.target.value)}
-                    />
-                  ) : (
-                    <input
-                      id={inputId}
-                      type="text"
-                      inputMode={
-                        field.input_type === "number" || field.input_type === "money"
-                          ? "decimal"
-                          : undefined
-                      }
-                      value={value}
-                      onChange={(e) => set(e.target.value)}
-                    />
-                  )}
-                  {field.input_type === "money" && (
-                    <span className="fs-sub"> {field.currency}</span>
-                  )}
-                  {note?.id === id && (
-                    <p className="fs-note" role="alert">
-                      {note.text}
-                    </p>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  className="fs-btn"
-                  onClick={() => void save(row, field)}
-                  disabled={busy !== null}
-                >
-                  {busy === id ? t("saving") : t("save")}
-                </button>
-              </li>
-            );
-          }),
+    <section className="fs-card fs-fill" aria-labelledby="fs-fill-h">
+      <header className="fs-fill-head">
+        <div className="fs-fill-title">
+          <h2 id="fs-fill-h">{t("heading")}</h2>
+          {left > 0 && <p className="fs-lead">{t("summary", { fields: left, rows: records })}</p>}
+        </div>
+        {left > 0 && (
+          <div className="fs-fill-tools">
+            <div className="fs-fill-meter">
+              <span>{t.rich("filled", { filled, total, b: (c) => <b>{c}</b> })}</span>
+              <span
+                className="fs-fill-track"
+                role="progressbar"
+                aria-label={t("filledLabel")}
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={filled}
+              >
+                <span
+                  style={{ width: `${total === 0 ? 0 : Math.round((filled / total) * 100)}%` }}
+                />
+              </span>
+            </div>
+            <span className="fs-fill-sep" aria-hidden="true" />
+            <button
+              type="button"
+              className="fs-fill-btn"
+              onClick={discard}
+              disabled={busy || edited.length === 0}
+            >
+              {t("discard")}
+            </button>
+            <button
+              type="button"
+              className="fs-fill-btn go"
+              onClick={() => void saveAll()}
+              disabled={busy || edited.length === 0}
+            >
+              {busy ? t("saving") : t("saveCount", { count: edited.length })}
+            </button>
+          </div>
         )}
-      </ul>
+      </header>
+
+      {(groups.length > 1 || lookingUp.length > 0) && (
+        <div className="fs-fill-bar">
+          {groups.length > 1 ? (
+            <div className="fs-fill-tabs" role="group" aria-label={t("show")}>
+              {(["all", ...groups.map((g) => g.key)] as const).map((k) => (
+                <button key={k} type="button" aria-pressed={open === k} onClick={() => setTab(k)}>
+                  {k === "all" ? t("all") : t(`group.${k}`)}{" "}
+                  <span>{k === "all" ? left : (groups.find((g) => g.key === k)?.count ?? 0)}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span />
+          )}
+          {lookingUp.length > 0 && (
+            <p className="fs-fill-research" role="status">
+              <span className="fs-fill-spin" aria-hidden="true" />
+              <span>
+                <b>{t("researching", { count: lookingUp.length })}</b>
+                {" · "}
+                {lookingUp.map((r) => r.name ?? t("unnamed")).join(", ")}
+                {" · "}
+                {t("researchingNote")}
+              </span>
+            </p>
+          )}
+        </div>
+      )}
+
+      {shown.map((group) => {
+        // Read only where the columns fit (app/factsheet.css); elsewhere each box carries its name.
+        const cols = { "--fill-cols": fillTracks(group.columns) } as CSSProperties;
+        return (
+          <div className="fs-fill-group" key={group.key}>
+            <div
+              className="fs-fill-table"
+              role="table"
+              aria-label={t(`group.${group.key}`)}
+              data-cols={group.columns.length > MAX_LEDGER_COLUMNS ? "many" : group.columns.length}
+              style={cols}
+            >
+              <div className="fs-fill-tr fs-fill-th" role="row">
+                <span role="columnheader">
+                  {noun(group.key)} <i>· {group.rows.length}</i>
+                </span>
+                {group.columns.map((c) => (
+                  <span role="columnheader" className="fs-fill-col" key={c.key}>
+                    {c.label}
+                  </span>
+                ))}
+                <span role="columnheader" className="fs-fill-status">
+                  {t("status.head")}
+                </span>
+              </div>
+              {group.rows.map((row) => {
+                const name = splitRowName(
+                  row.name ?? t("unnamed"),
+                  details.get(row.entity) ?? null,
+                );
+                const failed = row.fields.filter((f) => errors[fieldId(row, f)] !== undefined);
+                const typed = row.fields.some((f) => (values[fieldId(row, f)] ?? "").trim() !== "");
+                return (
+                  <div className="fs-fill-rowset" key={row.entity}>
+                    <div className="fs-fill-tr" role="row" data-edited={typed || undefined}>
+                      <span role="cell" className="fs-fill-name">
+                        <b>{name.lead}</b>
+                        {name.rest && <span>{name.rest}</span>}
+                      </span>
+                      <span className="fs-fill-cells" role="presentation">
+                        {group.columns.map((c) => {
+                          const f = row.fields.find((x) => x.key === c.key);
+                          if (!f) {
+                            return (
+                              <span
+                                role="cell"
+                                key={c.key}
+                                className="fs-fill-rec"
+                                data-label={c.label}
+                              >
+                                {t("recorded")}
+                              </span>
+                            );
+                          }
+                          const id = fieldId(row, f);
+                          return (
+                            <span role="cell" key={c.key} data-label={c.label}>
+                              <FillControl
+                                id={`fill-${id}`}
+                                field={f}
+                                column={c}
+                                label={`${[name.lead, name.rest].filter(Boolean).join(" ")} · ${c.label}`}
+                                value={values[id] ?? ""}
+                                bad={errors[id] !== undefined}
+                                disabled={busy}
+                                choose={t("choose")}
+                                yes={t("yes")}
+                                no={t("no")}
+                                onChange={(v) => type(id, v)}
+                              />
+                            </span>
+                          );
+                        })}
+                      </span>
+                      <span
+                        role="cell"
+                        className="fs-fill-status"
+                        data-state={failed.length > 0 ? "failed" : typed ? "edited" : "missing"}
+                      >
+                        {failed.length > 0
+                          ? t("status.failed")
+                          : typed
+                            ? t("status.edited")
+                            : t("status.missing")}
+                      </span>
+                    </div>
+                    {failed.length > 0 && (
+                      <div className="fs-fill-err" role="alert">
+                        {failed.map((f) => {
+                          const id = fieldId(row, f);
+                          const error = errors[id];
+                          if (!error) return null;
+                          if (error.kind === "text") return <p key={id}>{error.text}</p>;
+                          return (
+                            <p key={id}>
+                              {columnOf(f).label}: {say("amount.which")}{" "}
+                              {[error.grouped, error.decimal].map((d) => (
+                                <button
+                                  key={d}
+                                  type="button"
+                                  className="fs-link"
+                                  onClick={() => pick(id, d)}
+                                >
+                                  {num(
+                                    Number(d),
+                                    decimalsOf(d),
+                                    isAppLocale(locale) ? locale : "en",
+                                  )}
+                                </button>
+                              ))}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      {left > 0 && <p className="fs-fill-foot">{t("foot")}</p>}
     </section>
+  );
+}
+
+/** One box in the table: the unit sits inside it, so the column lines up. */
+function FillControl({
+  id,
+  field,
+  column,
+  label,
+  value,
+  bad,
+  disabled,
+  choose,
+  yes,
+  no,
+  onChange,
+}: {
+  id: string;
+  field: FillableField;
+  column: FillColumn;
+  label: string;
+  value: string;
+  bad: boolean;
+  disabled: boolean;
+  choose: string;
+  yes: string;
+  no: string;
+  onChange: (v: string) => void;
+}) {
+  const state = bad ? "bad" : value.trim() !== "" ? "edited" : undefined;
+  if (field.input_type === "single_select" || field.input_type === "boolean") {
+    const options =
+      field.input_type === "boolean"
+        ? [
+            { code: "true", label: yes },
+            { code: "false", label: no },
+          ]
+        : field.options;
+    return (
+      <select
+        id={id}
+        className="fs-fill-in"
+        aria-label={label}
+        data-state={state}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">{choose}</option>
+        {options.map((o) => (
+          <option key={o.code} value={o.code}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    );
+  }
+  const numeric = field.input_type === "number" || field.input_type === "money";
+  return (
+    <span className="fs-fill-box" data-unit={column.unit ?? undefined}>
+      {column.unit === "money" && <span className="fs-fill-unit pre">{column.currency}</span>}
+      <input
+        id={id}
+        className="fs-fill-in"
+        aria-label={label}
+        data-state={state}
+        data-num={numeric || undefined}
+        type={field.input_type === "date" ? "date" : "text"}
+        inputMode={numeric ? "decimal" : undefined}
+        placeholder={numeric ? "\u2014" : undefined}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {column.unit === "percent" && <span className="fs-fill-unit post">%</span>}
+    </span>
   );
 }
 
@@ -553,6 +828,7 @@ export function FactSheetScreen() {
   }, [load]);
 
   const sections = useMemo(() => (sheet ? displaySections(sheet, w) : []), [sheet, w]);
+  const details = useMemo(() => entityDetails(sheet?.entities ?? []), [sheet]);
   const changed = useMemo(() => new Set(sheet?.changed ?? []), [sheet]);
   const history = useMemo(() => sheet?.history ?? {}, [sheet]);
   const visible = useMemo(
@@ -680,7 +956,7 @@ export function FactSheetScreen() {
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
         {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
-        {!filtering && <MissingDetails onChanged={load} />}
+        {!filtering && <MissingDetails details={details} onChanged={load} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">
           <div className="fs-head">
