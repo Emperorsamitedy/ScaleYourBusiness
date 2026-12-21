@@ -49,6 +49,12 @@
 //     schedules it for now (execute_on_approval), so the next pass sends it;
 //     the provider decides at that moment whether it really goes out or runs
 //     against the fake sender, and says which
+//   - a sent order's cancellation (LX-O3, the owner 2026-11-29): lib/
+//     purchasing/cancel's poCancellationPlanFor routes a stock
+//     purchase_order_cancel proposal to { purchase_order,
+//     send_purchase_order_cancellation, {proposal_id} }. Approving it
+//     schedules it for now (execute_on_approval); while sending is off the
+//     provider defers it, unclaimed, and it stays approved
 //   - a deal follow-up (P5-16b, rule 29 amended 2026-11-16): lib/pipeline/
 //     followup-send's followUpPlanFor routes a pipeline deal_followup
 //     proposal to { followup_email, send_followup, {proposal_id} }. Its
@@ -117,6 +123,7 @@ import { adsPlan, isAdProposal } from "../ads/executing";
 import { reclaimStaleAdBuilds } from "../ads/adcreate";
 import { campaignPlanFor, reclaimStaleCampaignRuns } from "../crm/campaign-send";
 import { purchaseOrderPlanFor } from "../purchasing/send";
+import { poCancellationPlanFor } from "../purchasing/cancel";
 import { followUpPlanFor } from "../pipeline/followup-send";
 import { googleReplyPlanFor } from "../review-desk/post";
 import { hoursPlanFor } from "../hours/trials";
@@ -228,6 +235,7 @@ export interface DueRunOptions {
   providers?: {
     meta_publish?: MetaPublishProvider;
     tiktok_publish?: TikTokPublishProvider;
+    instagram_publish?: MetaPublishProvider;
   } & Partial<Record<ExecutionProviderId, ExecutionProvider>>;
 }
 
@@ -267,6 +275,9 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     ...(opts.profileId ? { profileId: opts.profileId } : {}),
     ...(opts.providers?.meta_publish ? { provider: opts.providers.meta_publish } : {}),
     ...(opts.providers?.tiktok_publish ? { tiktokProvider: opts.providers.tiktok_publish } : {}),
+    ...(opts.providers?.instagram_publish
+      ? { instagramProvider: opts.providers.instagram_publish }
+      : {}),
   });
 
   const conditions = [
@@ -336,6 +347,7 @@ const PAUSED_DETAIL = {
   meta_publish: "The Meta publishing connection is paused",
   meta_ads: "The Meta ad connection is paused",
   tiktok_publish: "The TikTok posting connection is paused",
+  instagram_publish: "The Instagram sign-in is paused",
 } as const;
 
 async function accountOf(profileId: string): Promise<string> {
@@ -375,6 +387,7 @@ async function runOne(
     }
     if (!plan) plan = campaignPlanFor(proposal);
     if (!plan) plan = purchaseOrderPlanFor(proposal);
+    if (!plan) plan = poCancellationPlanFor(proposal);
     if (!plan) plan = followUpPlanFor(proposal);
     if (!plan) plan = googleReplyPlanFor(proposal);
     if (!plan) plan = hoursPlanFor(proposal);

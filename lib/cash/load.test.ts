@@ -143,7 +143,11 @@ describe("P5-06/07 — the intake's answers become the forecast's inputs", () =>
       fact: { amount_minor: 640_000, basis: "STATED" },
     });
     expect(inputs.buffer).toMatchObject({ status: "known", fact: { amount_minor: 250_000 } });
-    expect(inputs.payout).toEqual({ provider: "stripe", methods: ["card", "online_payment"] });
+    expect(inputs.payout).toEqual({
+      provider: "stripe",
+      methods: ["card", "online_payment"],
+      founded: null,
+    });
     expect(inputs.revenue).toMatchObject({ source: "Stripe", provider: "stripe", currency: "EUR" });
     expect(inputs.revenue?.values.size).toBe(120);
     expect(inputs.volume?.noun).toBe("orders");

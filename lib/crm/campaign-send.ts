@@ -60,7 +60,7 @@ import type { ExecutionContext, ExecutionProvider } from "../execution/providers
 import type { DispatchPlan } from "../execution/due";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { COUNTRY_KEY } from "../hours/timezone";
-import { latestDecision } from "../mode/service";
+import { modeInForce } from "../mode/service";
 import { readCurrentField } from "../profile/field-store";
 import type { ProposalRow } from "../proposals/service";
 import { campaignDraftFor, POSTAL_ADDRESS_KEY } from "./campaign-draft";
@@ -281,7 +281,7 @@ export async function campaignGates(
   const gates: Gate[] = [];
   if ((await haltState(accountId)).halted)
     gates.push({ code: "stopped", words: GATE_WORDS.stopped });
-  const decision = await latestDecision(proposal.profile_id);
+  const decision = await modeInForce(proposal.profile_id);
   if (!decision) gates.push({ code: "no_mode_decision", words: GATE_WORDS.no_mode_decision });
   else if (decision.mode === "watching")
     gates.push({ code: "watching", words: GATE_WORDS.watching });

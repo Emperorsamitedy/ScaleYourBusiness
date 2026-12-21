@@ -79,6 +79,11 @@ describe("mode view", () => {
     expect(plainReasons(watching)).toBeNull();
   });
 
+  it("gives the mark as the only reason a test store skips the watch (TS-4)", () => {
+    const d = { ...watching, inputs: { employee_count: 2 }, test_store: true };
+    expect(plainReasons(d)).toEqual([{ key: "testStore" }]);
+  });
+
   it("says why an instant start is safe", () => {
     const d = {
       ...watching,

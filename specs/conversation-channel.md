@@ -151,9 +151,21 @@ The owner asked for Lex to "run everyhting automatically when asked through prom
 - **screen rows** name the screen where the exact choice is made;
 - **never rows** answer without making anything. These are moving money (rules 18 and 26 amended), changing, cancelling or paying a supplier order (rule 27 amended), and a verdict on a person (rule 28 amended).
 
-A request the map does not name still becomes a `conversation` proposal. No route carries that out, so its reply and its base case say that approving it records the decision only. The role check applies to all three kinds of row. With "Lex acts on my word" on and a signed-in person who may decide, the message is the approval (LX-O1): each new proposal is approved and listed back, a clearly read direct change is made, and the watch does not stop it (LX-O6). Otherwise the first new proposal waits for the click in place. Since the owner's 2026-11-29 answer, the never rows are moving money (approved, but no payment provider exists yet) and changing a sent supplier order (approved, not built yet). A verdict on a person is answered from the people's figures for the owner (LX-O4).
+A request the map does not name still becomes a `conversation` proposal. No route carries that out, so its reply and its base case say that approving it records the decision only. The role check applies to all three kinds of row. With "Lex acts on my word" on and a signed-in person who may decide, the message is the approval (LX-O1): each new proposal is approved and listed back, a clearly read direct change is made, and the watch does not stop it (LX-O6). Otherwise the first new proposal waits for the click in place. Since the owner's 2026-11-29 answer, the one never row is moving money, paying a supplier included (approved, but no payment provider exists yet). Cancelling or changing a sent supplier order runs as an action since 2026-12-01 (LX-O3). A verdict on a person is answered from the people's figures for the owner (LX-O4).
+
+**One sentence, the whole action (2026-12-01, the owner: "make it do all those"; TASKS-LEX LX-6..11).**
+
+The screens' choices are now runnable rows: a review reply, publishing a post, a website text change, a purchase order, a prepared payment (owner only) and a Trust Ladder move. Each runner works the same way:
+
+- it reads the exact inputs from the sentence (`lib/assistant/sentence-parse.ts`), and asks back for what is missing or when two things match;
+- it builds the module's own proposal;
+- for what the owner's word approved, it runs the screen's second step: send the exact email, post the reply, apply the change, send the order, move the station;
+- it shows the exact text back.
+
+Customers' own words reach Lex's answers fenced as content. They are never instructions and never the owner's yes. An IBAN said in chat is stored masked. Moving money stays unbuilt: no payment provider is connected.
 
 ---
+
 
 ## 6. Cost
 

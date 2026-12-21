@@ -96,6 +96,7 @@ import {
   specialCategories,
 } from "./targeting";
 import { watchingUntil } from "../care/watch-words";
+import { sellToCountries } from "../market/buyers";
 
 export { ADCREATE, AD_RUN_UNDO, CREATES_PAUSED_NOTE, GO_LIVE_UNDO, adReadiness, adScenario };
 export type { AdItemLike };
@@ -317,10 +318,17 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
     item_text: `${item.title}\n${item.body}`,
   });
   if (verdict.refused) return { skipped: verdict.refused };
-  const profileCountry = countryRaw ? countryCode(countryRaw) : null;
+  // D108: the countries the business sells to (1.1c), else the one it operates in.
+  const sellTo = await sellToCountries(profileId);
+  const profileCountries =
+    sellTo.codes.length > 0
+      ? sellTo.codes
+      : countryRaw && countryCode(countryRaw)
+        ? [countryCode(countryRaw)!]
+        : [];
   const target = buildTargeting({
     audience: audience ?? null,
-    profile_country: profileCountry,
+    profile_countries: profileCountries,
     categories: verdict.categories,
     instagram: identity.ig_user_id !== null,
     video: ready.media.kind === "video",
@@ -329,9 +337,10 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   if ("refused" in target) return { skipped: `I won't propose this: ${target.refused}` };
 
   const geo = target.targeting.geo_locations;
-  const shownIn = "countries" in geo ? geo.countries[0]! : profileCountry;
+  // D108: an ad may show in several countries; any EU one needs the DSA names.
+  const shownIn: readonly string[] = "countries" in geo ? geo.countries : profileCountries;
   let dsa: AdRunParams["dsa"] = null;
-  if (shownIn === null || DSA_COUNTRIES.has(shownIn)) {
+  if (shownIn.length === 0 || shownIn.some((c) => DSA_COUNTRIES.has(c))) {
     if (!legalName) {
       return {
         skipped:

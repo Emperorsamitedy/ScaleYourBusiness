@@ -25,6 +25,7 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { readCurrentField, writeField } from "../profile/field-store";
+import { notOnSale } from "./item-status";
 import type { ExternalItem, Provider } from "./provider";
 import { getProvider } from "./registry";
 import { decryptSecret } from "./secrets";
@@ -158,7 +159,8 @@ function similarity(kind: MappingKind, entity: MatchableEntity, item: ExternalIt
 
 /**
  * Best one-to-one suggestions at or above the threshold, strongest first,
- * each entity and each item used at most once. Deterministic.
+ * each entity and each item used at most once. Equal names go to the item
+ * on sale before an archived or unpublished copy of it. Deterministic.
  */
 export function suggestMatches(
   entities: readonly MatchableEntity[],
@@ -175,6 +177,7 @@ export function suggestMatches(
   pairs.sort(
     (a, b) =>
       b.score - a.score ||
+      Number(notOnSale(a.item.status) !== null) - Number(notOnSale(b.item.status) !== null) ||
       (a.entity_id < b.entity_id ? -1 : a.entity_id > b.entity_id ? 1 : 0) ||
       (a.item.ref < b.item.ref ? -1 : a.item.ref > b.item.ref ? 1 : 0),
   );

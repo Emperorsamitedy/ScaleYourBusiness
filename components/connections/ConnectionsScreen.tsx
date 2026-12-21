@@ -33,6 +33,8 @@ import type { GoogleView } from "./GoogleBusinessSection";
 import { GoogleBusinessSection } from "./GoogleBusinessSection";
 import type { TikTokView } from "./TikTokAdsSection";
 import { TikTokAdsSection } from "./TikTokAdsSection";
+import type { InstagramLoginView } from "./InstagramLoginSection";
+import { InstagramLoginSection } from "./InstagramLoginSection";
 import type { TikTokPostingView } from "./TikTokPostingSection";
 import { TikTokPostingSection } from "./TikTokPostingSection";
 import type { GoogleAdsView } from "./GoogleAdsSection";
@@ -49,6 +51,7 @@ import type {
   SyncFailedLine,
   SyncProgressLine,
 } from "../../lib/connectors/sync-stream";
+import { notOnSale } from "../../lib/connectors/item-status";
 import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stream";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
@@ -276,6 +279,11 @@ function MappingPanel({ connection }: { connection: Connection }) {
   }
 
   const unmatchedCount = view.unmapped_items.length;
+  /** A product's name, saying so when it isn't on sale: an old copy can share a live one's name. */
+  const named = (ref: string, title: string): string => {
+    const why = notOnSale(view.items.find((i) => i.ref === ref)?.status ?? null);
+    return why === null ? title : t(`mapping.notOnSale.${why}`, { title });
+  };
   return (
     <div className="cn-mapping">
       <Fold>
@@ -289,7 +297,10 @@ function MappingPanel({ connection }: { connection: Connection }) {
               <span className="cn-map-offer">{entity.name}</span>
               {entity.mapped !== null ? (
                 <span className="cn-map-state">
-                  {t.rich("mapping.matchedTo", { ...bold, label: entity.mapped.label_raw })}
+                  {t.rich("mapping.matchedTo", {
+                    ...bold,
+                    label: named(entity.mapped.ref, entity.mapped.label_raw),
+                  })}
                 </span>
               ) : entity.no_match ? (
                 <span className="cn-map-state">{t(`mapping.${kind}.noMatch`)}</span>
@@ -312,14 +323,16 @@ function MappingPanel({ connection }: { connection: Connection }) {
                   <option value="">{t(`mapping.${kind}.choose`)}</option>
                   {entity.suggestion !== null && (
                     <option value={entity.suggestion.ref}>
-                      {t("mapping.suggested", { title: entity.suggestion.title })}
+                      {t("mapping.suggested", {
+                        title: named(entity.suggestion.ref, entity.suggestion.title),
+                      })}
                     </option>
                   )}
                   {view.items
                     .filter((i) => i.ref !== entity.suggestion?.ref)
                     .map((i) => (
                       <option key={i.ref} value={i.ref}>
-                        {i.title}
+                        {named(i.ref, i.title)}
                       </option>
                     ))}
                   <option value={NONE}>{t("mapping.noneOfThese")}</option>
@@ -745,6 +758,8 @@ export function ConnectionsScreen() {
   const [google, setGoogle] = useState<GoogleView | null>(null);
   // 2026-11-08: TikTok posting, its own consent.
   const [tiktok, setTiktok] = useState<TikTokPostingView | null>(null);
+  // 2026-12-15: Instagram posting through Instagram's own sign-in, its own consent.
+  const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
   const [gads, setGads] = useState<GoogleAdsView | null>(null);
   // TikTok Ads: reading and acting, one consent (TikTok can't separate them for one app).
@@ -787,6 +802,15 @@ export function ConnectionsScreen() {
       setTiktok(res.ok ? ((await res.json()) as TikTokPostingView) : null);
     } catch {
       setTiktok(null);
+    }
+  }, []);
+
+  const loadInstagram = useCallback(async () => {
+    try {
+      const res = await fetch("/api/connections/instagram");
+      setInstagram(res.ok ? ((await res.json()) as InstagramLoginView) : null);
+    } catch {
+      setInstagram(null);
     }
   }, []);
 
@@ -841,9 +865,10 @@ export function ConnectionsScreen() {
     void loadEmail();
     void loadGoogle();
     void loadTiktok();
+    void loadInstagram();
     void loadGads();
     void loadTtads();
-  }, [load, loadExec, loadEmail, loadGoogle, loadTiktok, loadGads, loadTtads]);
+  }, [load, loadExec, loadEmail, loadGoogle, loadTiktok, loadInstagram, loadGads, loadTtads]);
 
   /**
    * Read one source again now. Its progress and how it ended are said where it
@@ -1199,6 +1224,16 @@ export function ConnectionsScreen() {
           )}
           {/* P3-20h: write access, visibly apart from everything above. */}
           {exec !== null && <ExecutionSection view={exec} onChanged={loadExec} />}
+
+          {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}
+          {instagram !== null && (
+            <InstagramLoginSection
+              view={instagram}
+              onChanged={async () => {
+                await Promise.all([loadInstagram(), loadExec()]);
+              }}
+            />
+          )}
 
           {/* P4-15: campaign email — no token of yours, SYB's own email service, your consent. */}
           {email !== null && <EmailCampaignSection view={email} onChanged={loadEmail} />}

@@ -9,6 +9,8 @@
 //   POST /api/content {action:"run_ad", item_id, audience?, daily_budget_minor?, run_days?}
 //                                        P3-54: "Run this as an ad" → ONE proposal that,
 //                                        approved, creates the ad on Meta, paused
+//   POST /api/content {action:"posting_clock", hour, zone?}  D108: the hour (and zone)
+//                                        posts are planned at, on the buyers' clock
 //   POST /api/content {action:"go_live", build_id}  P3-54: the separate go-live
 //                                        proposal for a created ad (made automatically
 //                                        when the build completes; this is the fallback)
@@ -28,6 +30,7 @@ import { ExecutionRefused } from "../../../lib/execution/engine";
 import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
+import { postsContext } from "../../../lib/content/context";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
   CAPTION_MAX,
@@ -51,13 +54,17 @@ import { ProposalError } from "../../../lib/proposals/service";
 import { adItemStates, proposeAdRun, proposeGoLive } from "../../../lib/ads/adcreate";
 import type { AdAudienceInput } from "../../../lib/ads/targeting";
 import { postOutcomes } from "../../../lib/trust/post-readback";
+import { videoVerdicts } from "../../../lib/content/winners";
 import { requireRole } from "../../../lib/auth/roles";
+import {
+  PostingClockError,
+  buyerZone,
+  postingClock,
+  sellToCountries,
+  setPostingClock,
+} from "../../../lib/market/buyers";
+import { ensureTimezone } from "../../../lib/hours/timezone";
 import type { RoleAction } from "../../../lib/auth/roles";
-
-async function resolveProfile(): Promise<string | null> {
-  // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
-  return (await resolveAccess())?.profile_id ?? null;
-}
 
 function onError(error: unknown): NextResponse {
   if (
@@ -72,13 +79,18 @@ function onError(error: unknown): NextResponse {
   if (error instanceof PublishError) {
     return NextResponse.json({ error: error.message }, { status: 409 });
   }
+  if (error instanceof PostingClockError) {
+    return NextResponse.json({ error: error.message }, { status: error.status });
+  }
   console.error(JSON.stringify({ event: "content_error", ...logSafeError(error) }));
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
 export async function GET(): Promise<NextResponse> {
-  const profileId = await resolveProfile();
-  if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
+  const access = await resolveAccess();
+  const profileId = access?.profile_id ?? null;
+  if (!access || !profileId)
+    return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     // L-4c: the server's own sentences in the reader's language.
     const { tr, locale } = await requestTr(CONTENT_WORDS);
@@ -104,6 +116,8 @@ export async function GET(): Promise<NextResponse> {
     }
     return NextResponse.json({
       items,
+      // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
+      context: items.length === 0 ? await postsContext(access.account_id, profileId) : null,
       media: {
         upload_mode: mode,
         limits: {
@@ -131,10 +145,36 @@ export async function GET(): Promise<NextResponse> {
       })()),
       // The Session D real-write gate (lib/env.ts): off until the two-week test completes.
       real_writes: sessionDRealWritesOn(),
+      // D108: where the buyers are (ads aim there) and the clock posts are planned on.
+      market: await (async () => {
+        const [sellTo, clock] = await Promise.all([
+          sellToCountries(profileId),
+          postingClock(profileId),
+        ]);
+        const zones = [
+          ...new Set(
+            [
+              clock.zone,
+              ...sellTo.codes.map((c) => buyerZone(c)?.zone ?? null),
+              await ensureTimezone(profileId).then((t) => t.zone),
+            ].filter((z): z is string => z !== null),
+          ),
+        ];
+        return { sell_to: sellTo, clock, zones };
+      })(),
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
       // P3-23b: each published item's own measured figures and verdict.
       performance: await postOutcomes(profileId),
+      // HW-5 (D101): each published video's call under the winner rule, once it has been measured.
+      video_calls: Object.fromEntries(
+        (await videoVerdicts(profileId))
+          .filter((v) => v.age_days !== null)
+          .map((v) => [
+            v.item_id,
+            { call: v.call, age_days: v.age_days, arithmetic: v.arithmetic },
+          ]),
+      ),
       // P3-54: per item, whether it can run as an ad and where its ad stands.
       ads: await adItemStates(profileId, items),
       // 2026-11-08: items headed for TikTok — the settings chosen, and whether they may change.
@@ -161,6 +201,7 @@ const CONTENT_ROLE: Record<string, RoleAction> = {
   go_live: "proposals.generate",
   produce: "content.draft",
   withdraw: "proposals.carry_out",
+  posting_clock: "content.draft",
 };
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -177,6 +218,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       audience?: unknown;
       daily_budget_minor?: unknown;
       run_days?: unknown;
+      hour?: unknown;
+      zone?: unknown;
     };
     const denied = requireRole(access, CONTENT_ROLE[String(body.action)] ?? "rules.manage");
     if (denied) return denied;
@@ -237,6 +280,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       });
       if ("skipped" in out) return NextResponse.json({ error: out.skipped }, { status: 409 });
       return NextResponse.json({ proposal_id: out.created.id, status: out.created.status });
+    }
+    if (body.action === "posting_clock") {
+      // D108: new publish proposals use it; ones already made keep their time.
+      const clock = await setPostingClock(profileId, { hour: body.hour, zone: body.zone });
+      return NextResponse.json({ clock });
     }
     if (body.action === "go_live") {
       if (typeof body.build_id !== "string") {

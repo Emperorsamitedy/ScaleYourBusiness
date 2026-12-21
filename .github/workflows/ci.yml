@@ -47,6 +47,11 @@ jobs:
           }
 
       - name: Typecheck
+        # tsc aborted with exit code 134 on CI from eabe3f2 on, while it
+        # passes locally under Node 20 and 24 using about 1.2 GB. 134 from
+        # tsc is almost always V8's heap limit; the runner has the memory.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run typecheck
 
       - name: Lint
@@ -68,4 +73,8 @@ jobs:
       - name: Production build
         # What Vercel runs on deploy: a page that only breaks at build time
         # is caught here, before merge, not on the live site.
+        # The same heap as the type-check: from 1a71b69 the build failed on
+        # CI about 85 s in while it passes locally and on Vercel.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build

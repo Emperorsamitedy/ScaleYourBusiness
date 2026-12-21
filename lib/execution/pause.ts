@@ -59,11 +59,16 @@ import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
 export type PausableProvider = Extract<
   ExecutionProviderId,
-  "meta_publish" | "meta_ads" | "tiktok_publish"
+  "meta_publish" | "meta_ads" | "tiktok_publish" | "instagram_publish"
 >;
 
 /** Review 2026-11-08: TikTok posting pauses and resumes the way Meta's publishing does. */
-const PAUSABLE: readonly PausableProvider[] = ["meta_publish", "meta_ads", "tiktok_publish"];
+const PAUSABLE: readonly PausableProvider[] = [
+  "meta_publish",
+  "meta_ads",
+  "tiktok_publish",
+  "instagram_publish",
+];
 
 export function isPausableProvider(p: string): p is PausableProvider {
   return (PAUSABLE as readonly string[]).includes(p);
@@ -73,6 +78,7 @@ export function isPausableProvider(p: string): p is PausableProvider {
 const PUBLISH_PLATFORMS: Readonly<Partial<Record<PausableProvider, readonly string[]>>> = {
   meta_publish: ["facebook", "instagram"],
   tiktok_publish: ["tiktok"],
+  instagram_publish: ["instagram"],
 };
 
 /** What met the refusal: Meta's classified failure, or TikTok's sentence and code. */

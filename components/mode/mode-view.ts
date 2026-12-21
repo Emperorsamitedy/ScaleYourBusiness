@@ -33,6 +33,8 @@ export interface ModeDecision {
     /** The owner's own words when they changed it (P1-44), when on record. */
     acknowledgement?: { text: string; at: string } | null;
   } | null;
+  /** A marked test store skips the watch the rule chose (TS-4). */
+  test_store?: boolean;
   /** The rule's named inputs, stored with the decision: the reasons are said from these. */
   inputs?: Partial<ModeDecisionInputs> | null;
 }
@@ -102,6 +104,8 @@ export interface PlainReason {
  * shows the stored reasons instead.
  */
 export function plainReasons(d: ModeDecision): PlainReason[] | null {
+  // The rule's inputs argued for a watch, so they don't explain skipping it.
+  if (d.test_store) return [{ key: "testStore" }];
   const i = d.inputs;
   if (!i) return null;
   const out: PlainReason[] = [];

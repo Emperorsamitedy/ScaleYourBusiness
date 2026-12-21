@@ -1,12 +1,16 @@
 {
-  "about": "German words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "German words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": { "prompt": "Wie heißt das Unternehmen?" },
     "1.1b": {
       "prompt": "In welchem Land ist das Unternehmen tätig?",
       "help_text": "Davon hängen Steuern, Werberegeln und Datenschutzpflichten ab."
+    },
+    "1.1c": {
+      "prompt": "In welche Länder verkaufen Sie?",
+      "help_text": "Wo Ihre Kunden sind, wenn nicht nur dort, wo das Unternehmen tätig ist. Anzeigen werden dort gezeigt, und Beiträge gehen zu deren Tageszeit raus. Nennen Sie jedes Land, durch Kommas getrennt."
     },
     "1.2": { "prompt": "Um welche Art von Unternehmen handelt es sich?" },
     "1.3": { "prompt": "Beschreiben Sie in wenigen Sätzen, was das Unternehmen macht." },

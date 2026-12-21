@@ -9,7 +9,11 @@
    small curve, pills for places and counts, and a movement for hover, press
    and open. Colour still only means something. */
 
-:root:has(.app-frame, .q-app, .rq, .ix) {
+/* On :root without a :has() condition (2026-12-19): a browser without :has()
+   (Firefox before 121, Safari before 15.4) never got these, and the rail
+   lost its height and its place under the bar, so Sign out sat below the
+   window. The names are the shell's own; no other page reads them. */
+:root {
   --sx-top: 60px;
   --sx-rail: 236px;
   --sx-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -351,6 +355,8 @@
   z-index: 30;
   align-self: flex-start;
   flex: none;
+  /* vh first, for a browser without dvh (Safari before 15.4). */
+  height: calc(100vh - var(--sx-top));
   height: calc(100dvh - var(--sx-top));
 }
 .sx-rail {
@@ -416,10 +422,16 @@
   outline: 2px solid var(--desk-ink);
   outline-offset: 2px;
 }
-/* Under "Your business": switching business, who you are here, and the way out. */
+/* Under "Your business": switching business, who you are here, and the way out.
+   It stays at the column's foot while the column's own list scrolls (asked
+   for 2026-12-19: the account lines at the bottom of the left column). */
 .sx-rail-foot {
-  margin-top: auto;
-  padding-top: 12px;
+  position: sticky;
+  bottom: -16px;
+  z-index: 1;
+  margin: auto -12px -16px;
+  padding: 12px 12px 16px;
+  background: var(--masthead);
   border-top: 1px solid var(--desk-rule);
   display: grid;
   gap: 2px;

@@ -130,11 +130,20 @@ const SPINE_NOUN: Record<string, string> = {
   locations: "Location",
 };
 
+/** The one product, supplier, channel … a run of facts belongs to. */
+export interface FactGroupRef {
+  /** The entity's id: `<spine>.<uuid>`. */
+  id: string;
+  /** "Supplier · CJdropshipping (China)" — never the same as another group's. */
+  heading: string;
+}
 export interface DisplayFact {
   /** The full field_key — what history and "changed" are keyed by. */
   key: string;
   label: string;
   fact: FactRow;
+  /** Set on an entity's facts: the instance they describe. Absent on a scalar fact. */
+  group?: FactGroupRef;
 }
 export interface DisplaySection {
   section: string;
@@ -143,6 +152,105 @@ export interface DisplaySection {
 }
 
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * The fields that say which instance an entity is, best first — the
+ * server's NAME_FIELDS (lib/profile/factsheet.ts). A channel has no name
+ * field; its platform or type says which one it is.
+ */
+const NAMERS = ["name", "label", "role_title", "statement", "platform", "type"] as const;
+/** The fields that tell two same-named instances apart, best first. */
+const TELL_APART = ["country", "platform", "type", "url", "engagement"] as const;
+
+const shown = (f: FactRow | undefined): string | null => {
+  const v = f ? (f.value_words ?? f.value) : null;
+  return v !== null && v.trim() !== "" ? v.trim() : null;
+};
+const namerOf = (g: EntityGroup): FactRow | null => {
+  for (const k of NAMERS) {
+    const f = g.facts.find((x) => x.key === k);
+    if (shown(f) !== null) return f!;
+  }
+  return null;
+};
+const nounOf = (spine: string, w: FsWords): string =>
+  SPINE_NOUN[spine] !== undefined ? w.tr(`spine.${spine}`) : sentence(spine.replace(/_/g, " "));
+
+/**
+ * Pure: each entity's heading, by id — "Product · Gallery: Gold Picture
+ * Light", "Supplier · CJdropshipping". Two instances of one kind with the
+ * same name (or none) are told apart: by the first field in TELL_APART that
+ * every one of them has and no two share ("(China)", "(United States)"),
+ * else by their place in the list ("(1)", "(2)"). No two headings are alike.
+ */
+export function entityHeadings(
+  entities: readonly EntityGroup[],
+  w: FsWords = ENGLISH_FS(),
+): Map<string, string> {
+  const base = new Map<string, string>();
+  for (const g of entities) {
+    const noun = nounOf(g.spine, w);
+    const name = g.name ?? shown(namerOf(g) ?? undefined);
+    base.set(g.id, name !== null ? w.tr("group.of", { noun, name: sentence(name) }) : noun);
+  }
+  const out = new Map(base);
+  for (const [id, detail] of entityDetails(entities)) {
+    out.set(id, w.tr("group.which", { heading: base.get(id)!, detail }));
+  }
+  return out;
+}
+
+/**
+ * Pure: what tells same-named instances of one kind apart, by id; an
+ * instance with a name of its own is left out. "Details still missing"
+ * uses it too, so a supplier is told apart the same way in both places.
+ */
+export function entityDetails(entities: readonly EntityGroup[]): Map<string, string> {
+  const alike = new Map<string, EntityGroup[]>();
+  for (const g of entities) {
+    const name = g.name ?? shown(namerOf(g) ?? undefined);
+    const same = `${g.spine}\u0000${(name ?? "").toLowerCase()}`;
+    alike.set(same, [...(alike.get(same) ?? []), g]);
+  }
+  const out = new Map<string, string>();
+  for (const set of alike.values()) {
+    if (set.length < 2) continue;
+    const tell = TELL_APART.find((k) => {
+      const vs = set.map((g) => shown(g.facts.find((f) => f.key === k)));
+      if (vs.some((v) => v === null)) return false;
+      return new Set(vs.map((v) => v!.toLowerCase())).size === vs.length;
+    });
+    set.forEach((g, i) => {
+      out.set(
+        g.id,
+        tell !== undefined ? shown(g.facts.find((f) => f.key === tell))! : String(i + 1),
+      );
+    });
+  }
+  return out;
+}
+
+/** A run of a section's facts: one entity instance's, or the section's own (group null). */
+export interface FactRun {
+  group: FactGroupRef | null;
+  facts: DisplayFact[];
+}
+
+/**
+ * Pure: a section's facts cut where a new topic starts — each entity
+ * instance its own run under its heading; the section's own facts a run
+ * with no heading. Order is kept, so a filtered list cuts the same way.
+ */
+export function factRuns(facts: readonly DisplayFact[]): FactRun[] {
+  const runs: FactRun[] = [];
+  for (const d of facts) {
+    const last = runs[runs.length - 1];
+    const id = d.group?.id ?? null;
+    if (last !== undefined && (last.group?.id ?? null) === id) last.facts.push(d);
+    else runs.push({ group: d.group ?? null, facts: [d] });
+  }
+  return runs;
+}
 
 /** Every fact, scalar and entity, filed under its section, sections in order. */
 export function displaySections(sheet: FactSheet, w: FsWords = ENGLISH_FS()): DisplaySection[] {
@@ -153,23 +261,20 @@ export function displaySections(sheet: FactSheet, w: FsWords = ENGLISH_FS()): Di
     for (const f of s.facts)
       add(s.section, { key: f.key, label: f.label ?? sentence(keyWords(f.key)), fact: f });
   }
+  const headings = entityHeadings(sheet.entities, w);
+  // Each instance's facts together under its heading, the one that names it first.
   for (const g of sheet.entities) {
     const section = SPINE_SECTION[g.spine] ?? g.spine;
-    const noun =
-      SPINE_NOUN[g.spine] !== undefined
-        ? w.tr(`spine.${g.spine}`)
-        : sentence(g.spine.replace(/_/g, " "));
-    // A channel has no name field; its platform or type says which one it is.
-    const namer =
-      g.facts.find((f) => f.key === "platform") ?? g.facts.find((f) => f.key === "type") ?? null;
-    const named = g.name ?? (namer ? (namer.value_words ?? namer.value) : null);
-    for (const f of g.facts) {
-      const field = f.label ?? keyWords(f.key, false);
+    const noun = nounOf(g.spine, w);
+    const group: FactGroupRef = { id: g.id, heading: headings.get(g.id) ?? noun };
+    const namer = namerOf(g);
+    const facts = namer ? [namer, ...g.facts.filter((f) => f !== namer)] : g.facts;
+    for (const f of facts) {
       const label =
         f.key === "name"
           ? w.tr("entityName", { noun })
-          : `${named !== null ? sentence(named) : noun} · ${field}`;
-      add(section, { key: `${g.id}.${f.key}`, label, fact: f });
+          : sentence(f.label ?? keyWords(f.key, false));
+      add(section, { key: `${g.id}.${f.key}`, label, fact: f, group });
     }
   }
   return [...by.entries()]
@@ -408,6 +513,7 @@ export function filterSections(
         if (q === "") return true;
         const hay = [
           d.label,
+          d.group?.heading ?? "",
           d.fact.value_words ?? d.fact.value ?? "",
           sourceText(d.fact, w),
           basisWord(d.fact, w).word,

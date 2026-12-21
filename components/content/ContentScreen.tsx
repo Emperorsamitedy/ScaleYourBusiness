@@ -32,7 +32,9 @@
 // are shown as they are.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { EmergencyStop } from "../execution/EmergencyStop";
 import { MediaPanel } from "./MediaPanel";
@@ -41,6 +43,7 @@ import { TikTokPostForm } from "./TikTokPostForm";
 import { HBars } from "../charts/Viz";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import type { PostsContext } from "../../lib/content/context";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -68,8 +71,12 @@ import {
   shortId,
   stateWord,
   tileMedia,
+  CALL_TONE,
+  WINNER_MIN_BASELINE,
 } from "./content-view";
 import { Logo } from "../brand/Mark";
+import type { MarketView } from "./MarketBar";
+import { AdCountryPick, PostingClockLine, SellToLine } from "./MarketBar";
 
 interface Goal {
   goal_id: string;
@@ -112,6 +119,13 @@ interface ContentItem {
   paused_connection_id?: string | null;
 }
 
+/** HW-5: the winner rule's call on one published video (lib/content/winners). */
+interface VideoCallLike {
+  call: string;
+  age_days: number | null;
+  arithmetic: string;
+}
+
 interface Producible {
   id: string;
   summary: string;
@@ -136,12 +150,20 @@ type State =
       watchingUntil: string | null;
       /** P3-23b: item id → its measured figures and verdict, published items only. */
       performance: Record<string, PerformanceLike>;
+      /** HW-5 (D101): video item id → its call under the winner rule. */
+      videoCalls: Record<string, VideoCallLike>;
+      /** D108: where the buyers are and the clock posts are planned on. */
+      market: MarketView | null;
+      /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
+      adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
       ads: Record<string, AdStateLike>;
       /** 2026-11-08: item id → its TikTok post settings and whether they may still change. */
       tiktok: Record<string, TikTokItemStateLike>;
       /** P3-52/53: footage, renders and the AI fallback, for the items that can take media. */
       media: MediaState | null;
+      /** 2026-11-30: before any post exists, what Lex would plan them around. */
+      context: PostsContext | null;
       /** The item whose Withdraw is waiting on a second click. */
       confirmWithdraw: string | null;
       busy: boolean;
@@ -209,12 +231,106 @@ function watchDay(day: string, locale: AppLocale = "en"): string {
   });
 }
 
+/** "€72,543": a season's total, whole units, in the reader's language. */
+function seasonMoney(minor: number, currency: string | null, locale: AppLocale): string {
+  if (!currency) return num(minor, 0, locale);
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(minor / 100);
+}
+
+/**
+ * Before any post exists (2026-11-30, the owner: screens that open empty
+ * "look fake"): what Lex would plan the posts around, each line from a
+ * screen the owner can open, and where it came from.
+ */
+function PostsContextCard({ c, locale }: { c: PostsContext; locale: AppLocale }) {
+  const p = useTr("content.plain").tr;
+  const pr = useTranslations("content.plain");
+  const b = (x: ReactNode) => <b>{x}</b>;
+  const lines: { key: string; body: ReactNode; from: string }[] = [];
+  if (c.busy) {
+    lines.push({
+      key: "busy",
+      body: pr.rich(c.busy.now ? "busy.now" : "busy.ahead", {
+        weeks: c.busy.weeks,
+        start: shortDay(c.busy.start, locale),
+        end: shortDay(c.busy.end, locale),
+        times: num(
+          Math.round(c.busy.index * 10) / 10,
+          Number.isInteger(Math.round(c.busy.index * 10) / 10) ? 0 : 1,
+          locale,
+        ),
+        total: seasonMoney(c.busy.total_minor, c.busy.currency, locale),
+        b,
+      }),
+      from: p("from.seasons"),
+    });
+  }
+  const [top, next] = c.sellers;
+  if (top) {
+    lines.push({
+      key: "seller",
+      body: pr.rich(next ? "seller.withNext" : "seller.one", {
+        name: top.name,
+        sold: num(top.sold, 0, locale),
+        next: next?.name ?? "",
+        nextSold: next ? num(next.sold, 0, locale) : "",
+        b,
+      }),
+      from: p("from.shopify"),
+    });
+  }
+  if (c.ads.length > 0) {
+    lines.push({
+      key: "ads",
+      body: pr.rich("ads.lasting", {
+        name: c.ads[0]!.page_name,
+        days: num(c.ads[0]!.running_days, 0, locale),
+        hook: c.ads[0]!.hook,
+        b,
+      }),
+      from: c.ads_read_at
+        ? p("from.ads", { day: shortDay(c.ads_read_at, locale) })
+        : p("from.adsUndated"),
+    });
+  }
+  if (c.quiet) {
+    lines.push({
+      key: "quiet",
+      body: pr.rich("quiet.after", {
+        start: shortDay(c.quiet.start, locale),
+        end: shortDay(c.quiet.end, locale),
+        under: num(Math.round((1 - c.quiet.index) * 100), 0, locale),
+        b,
+      }),
+      from: p("from.seasons"),
+    });
+  }
+  if (lines.length === 0) return null;
+  return (
+    <SheetCard title={p("knows")}>
+      <ul className="ct-knows">
+        {lines.map((l) => (
+          <li key={l.key}>
+            <p>{l.body}</p>
+            <span>{l.from}</span>
+          </li>
+        ))}
+      </ul>
+    </SheetCard>
+  );
+}
+
 export function ContentScreen() {
   const [state, setState] = useState<State>({ phase: "loading" });
   /** Tile sources that didn't load: such an item gets no tile rather than an empty one. */
   const [unloadable, setUnloadable] = useState<ReadonlySet<string>>(new Set());
   const detailRef = useRef<HTMLElement | null>(null);
   const { tr, locale } = useTr("content");
+  const plainWords = useTr("content.plain");
   const day = (iso: string) => dayWord(iso, locale);
   const short = (iso: string) => shortDay(iso, locale);
   const kindWord = (kind: ContentItem["kind"]) => tr(`kind.${kind}`);
@@ -232,9 +348,12 @@ export function ContentScreen() {
       real_writes?: boolean;
       watching_until?: string | null;
       performance?: Record<string, PerformanceLike>;
+      video_calls?: Record<string, VideoCallLike>;
+      market?: MarketView | null;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
+      context?: PostsContext | null;
     };
     const goals = (await goalsRes.json()) as { goals: Goal[]; suggestions: Suggestion[] };
     setState((cur) => ({
@@ -248,9 +367,13 @@ export function ContentScreen() {
       realWrites: content.real_writes === true,
       watchingUntil: content.watching_until ?? null,
       performance: content.performance ?? {},
+      videoCalls: content.video_calls ?? {},
+      market: content.market ?? null,
+      adCountry: cur.phase === "ready" ? cur.adCountry : "",
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
       media: content.media ?? null,
+      context: content.context ?? null,
       confirmWithdraw: null,
       busy: false,
       notice: null,
@@ -327,7 +450,9 @@ export function ContentScreen() {
       .map((i) => i.scheduled_for)
       .filter((d): d is string => d !== null && d >= today)
       .sort()[0] ?? null;
-  const headline = contentHeadline(
+  const plainTr = plainWords.tr;
+  const empty = s.items.length === 0;
+  const headline0 = contentHeadline(
     {
       items: s.items,
       producible: s.producible.length,
@@ -336,6 +461,7 @@ export function ContentScreen() {
     },
     tr,
   );
+  const headline = empty ? plainTr("title") : headline0;
 
   // The open draft: the owner's pick, else the first one waiting on them, else the first draft.
   const open =
@@ -393,8 +519,11 @@ export function ContentScreen() {
             {tr("aside")} <span aria-hidden="true">→</span>
           </a>
         }
-      />
+      >
+        {empty && <p className="ph-lede">{plainTr("lede")}</p>}
+      </PageHead>
       <ToolIntro tool="posts" />
+      {empty && s.context && <PostsContextCard c={s.context} locale={locale} />}
 
       <div className="ct-stop">
         <EmergencyStop />
@@ -404,6 +533,19 @@ export function ContentScreen() {
         <p className="ct-notice" aria-live="polite">
           {s.notice}
         </p>
+      )}
+
+      {s.market && (
+        <>
+          <PostingClockLine
+            market={s.market}
+            busy={s.busy}
+            onSave={(hour, zone) =>
+              void act({ action: "posting_clock", hour, zone }, tr("market.saved"))
+            }
+          />
+          <SellToLine market={s.market} />
+        </>
       )}
 
       {strips.length > 0 && (
@@ -771,6 +913,21 @@ export function ContentScreen() {
                 );
               })()}
               {(() => {
+                // HW-5 (D101): the winner rule's call, against this business's own earlier videos.
+                const vc = s.videoCalls[open.id];
+                if (!vc || vc.age_days === null) return null;
+                return (
+                  <p className="ct-why">
+                    {tr("call.label", { day: vc.age_days })}{" "}
+                    <span className={`word boxed ${CALL_TONE[vc.call] ?? "low"}`}>
+                      {tr(`call.word.${vc.call}`)}
+                    </span>{" "}
+                    {tr(`call.means.${vc.call}`, { count: WINNER_MIN_BASELINE })}
+                    <span className="src ct-sub">{vc.arithmetic}</span>
+                  </p>
+                );
+              })()}
+              {(() => {
                 // P3-54: "Run this as an ad" — a proposal, never a send from this screen.
                 const ad = adLine(s.ads[open.id], s.realWrites, tr);
                 if (!ad) return null;
@@ -845,17 +1002,37 @@ export function ContentScreen() {
                 {(() => {
                   const ad = adLine(s.ads[open.id], s.realWrites, tr);
                   if (ad?.action === "run_ad") {
+                    // D108: the place defaults to every country the business sells to; the owner may pick another.
+                    const where = s.adCountry.trim();
                     return (
-                      <button
-                        type="button"
-                        className="prop-btn"
-                        disabled={s.busy}
-                        onClick={() =>
-                          void act({ action: "run_ad", item_id: open.id }, tr("ad.runDone"))
-                        }
-                      >
-                        {tr("ad.run")}
-                      </button>
+                      <>
+                        {s.market && (
+                          <AdCountryPick
+                            market={s.market}
+                            value={s.adCountry}
+                            onChange={(c) => setState({ ...s, adCountry: c })}
+                          />
+                        )}
+                        <button
+                          type="button"
+                          className="prop-btn"
+                          disabled={s.busy}
+                          onClick={() =>
+                            void act(
+                              {
+                                action: "run_ad",
+                                item_id: open.id,
+                                ...(where !== ""
+                                  ? { audience: { location: { country: where } } }
+                                  : {}),
+                              },
+                              tr("ad.runDone"),
+                            )
+                          }
+                        >
+                          {tr("ad.run")}
+                        </button>
+                      </>
                     );
                   }
                   if (ad?.action === "go_live") {

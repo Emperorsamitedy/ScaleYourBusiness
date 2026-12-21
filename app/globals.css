@@ -108,6 +108,10 @@ body {
   position: absolute;
   width: 1px;
   height: 1px;
+  /* A paragraph's own margin made the page 15px taller than the frame, and
+     the pinned left column rode up under the top bar at the page's end. */
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;

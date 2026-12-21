@@ -121,6 +121,34 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
           },
         ],
       },
+      // 2026-12-15, the owner ("Yes, build it"): Instagram posting through
+      // Instagram's own sign-in, beside meta_publish. Meta's delete exists
+      // only through Facebook Login, so the one op is IRREVERSIBLE.
+      instagram_publish: {
+        label: "Instagram posting (signed in with Instagram)",
+        write_scopes: ["instagram_business_content_publish"],
+        readback_scopes: ["instagram_business_basic"],
+        operations: [
+          {
+            op: "publish_ig_media",
+            description:
+              "Publish an approved post or Reel to the Instagram account you signed in with.",
+            reversible: false,
+          },
+        ],
+        consent: [
+          {
+            scope: "instagram_business_content_publish",
+            grant: "instagram_business_content_publish",
+            why: "ScaleX may publish posts and Reels to the Instagram account you sign in with, each one only after you approve it.",
+          },
+          {
+            scope: "instagram_business_content_publish",
+            grant: "instagram_business_content_publish",
+            why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+          },
+        ],
+      },
       // 2026-11-08, the owner's override ("should be done by today"): TikTok
       // posting. One write scope, one IRREVERSIBLE op (TikTok's API can't
       // delete a post), two consent lines on that scope: what SYB may do, and
@@ -315,7 +343,8 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
       // order, emailed to the supplier. One write scope, one irreversible op
       // (a sent email can't be recalled), and two consent lines: what SYB
       // may do, and what it never does (edit, cancel or pay an order, or sign
-      // in to a supplier's system).
+      // in to a supplier's system). LX-O3 (the owner, 2026-11-29): a second
+      // irreversible op, a sent order's cancellation on its own approval.
       purchase_order: {
         label: "Purchase order email",
         write_scopes: ["email.send_purchase_order"],
@@ -325,6 +354,12 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
             op: "send_purchase_order",
             description:
               "Email one approved purchase order to the supplier's address on file, exactly as approved.",
+            reversible: false,
+          },
+          {
+            op: "send_purchase_order_cancellation",
+            description:
+              "Email the supplier an approved cancellation of an order ScaleX already sent them, at the address the order went to.",
             reversible: false,
           },
         ],
@@ -337,7 +372,7 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
           {
             scope: "email.send_purchase_order",
             grant: "your approval of each order (ScaleX's own email service)",
-            why: "ScaleX never edits, cancels or pays an order, and never signs in to a supplier's system.",
+            why: "ScaleX may email a supplier a cancellation of an order it sent them, only when you approve that cancellation. It never edits an order in place, never pays one, and never signs in to a supplier's system.",
           },
         ],
       },
@@ -743,6 +778,12 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
   it("TikTok posting: the one op is labelled irreversible — TikTok's API has no delete", () => {
     const ops = EXECUTION_SCOPE_REGISTRY.tiktok_publish.operations;
     expect(ops.map((o) => o.op)).toEqual(["publish_tiktok_video"]);
+    for (const o of ops) expect(o.reversible).toBe(false);
+  });
+
+  it("Instagram login: the one op is labelled irreversible — delete is Facebook Login only", () => {
+    const ops = EXECUTION_SCOPE_REGISTRY.instagram_publish.operations;
+    expect(ops.map((o) => o.op)).toEqual(["publish_ig_media"]);
     for (const o of ops) expect(o.reversible).toBe(false);
   });
 

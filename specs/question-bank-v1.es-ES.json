@@ -1,12 +1,16 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": { "prompt": "¿Cómo se llama el negocio?" },
     "1.1b": {
       "prompt": "¿En qué país opera el negocio?",
       "help_text": "Esto afecta a los impuestos, a las normas de publicidad y a los requisitos de protección de datos."
+    },
+    "1.1c": {
+      "prompt": "¿A qué países vende?",
+      "help_text": "Dónde están sus clientes, si no es solo donde opera el negocio. Los anuncios se muestran allí y las publicaciones salen a su hora del día. Nombre cada país, separados por comas."
     },
     "1.2": { "prompt": "¿Qué tipo de negocio es?" },
     "1.3": { "prompt": "En pocas frases, ¿a qué se dedica el negocio?" },

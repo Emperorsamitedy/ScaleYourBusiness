@@ -11,7 +11,7 @@ import { db } from "../../../db";
 import { businessProfiles, fieldRecords } from "../../../db/schema";
 import { openInterruptions } from "../../../lib/anomaly/detect";
 import { thresholdTexts } from "../../../lib/anomaly/thresholds";
-import { latestDecision } from "../../../lib/mode/service";
+import { modeInForce } from "../../../lib/mode/service";
 import { watchLog } from "../../../lib/watch/job";
 
 export async function GET(): Promise<NextResponse> {
@@ -24,7 +24,7 @@ export async function GET(): Promise<NextResponse> {
     .where(eq(businessProfiles.id, profileId));
   if (!row) return NextResponse.json({ error: "no intake session" }, { status: 401 });
 
-  const decision = await latestDecision(profileId);
+  const decision = await modeInForce(profileId);
   const log = await watchLog(profileId);
   const goals = await goalStatements(profileId, log);
   const daysRemaining =

@@ -1,4 +1,4 @@
-# TASKS — Phase 7: SYB v1 (the owner's build spec)
+# TASKS — Phase 7: ScaleX v1 (the owner's build spec)
 
 **Opened 2026-11-10 by the owner.** The spec of record is
 `specs/syb-v1-build-spec.pdf` — sections 1–13, built in its §12 phase order,
@@ -46,7 +46,7 @@ table whose trigger refuses a laundered grade, `lib/connectors/contract.ts`,
       break, the daily chain head published to an append-only store
 - [x] **P7-36** `MeasurementRequiredError`: no plan, no run
 - [x] **P7-37** The headline counter (§3.4): losses in, inconclusive and
-      unmeasurable shown apart as "not yet proven", SYB's fee as its own line
+      unmeasurable shown apart as "not yet proven", ScaleX's fee as its own line
 - [x] **P7-38** Calibration score: median absolute forecast error over the
       trailing 20 closed plans, per business and globally
 
@@ -237,9 +237,118 @@ later mistake it for the shadow period having run.
       mark returns the store to shadow, and a wrong OPS_KEY answers like a missing
       route. The tier's ceiling, the stop, the watching block, ComplianceGate,
       `SESSION_D_REAL_WRITES` and each write consent are untouched.
+- [x] **TS-3** (owner, 2026-12-10: "this is me my test acc so it gotta be free
+      mate") A marked test store opens its diagnosis report without the payment
+      step (`app/api/report/route.ts`, logged as `report_gate_test_store`, D106).
+      Only the payment step is skipped: the report is the same Opus report, under
+      the same cost guard, and an unmarked business still pays.
+- [x] **TS-4** (owner, 2026-12-12: "Yes, build it", then "yeah skip the watch")
+      A marked test store skips the 4 to 8 week watch. Its paid run (28 December to
+      24 January) fell wholly inside the watch, so ScaleX could have proposed and
+      posted nothing during the test. `modeInForce` (`lib/mode/service.ts`) and
+      `careState` are the two places that say whether the watch applies, and every
+      block and screen asks one of them. The stored decision isn't changed, so
+      removing the mark brings the rest of the watch back. This replaces "the
+      watching block" in TS-2's list; every action still needs its yes (D107).
 - [ ] **Owner** After the test, remove the mark on /ops for each store.
 
 The same day the owner set the social cadence ("vids gotta get posted and tracked
 every 2 days"): a social channel's calendar slots are every second day from the
 plan's first Monday, where they were Monday, Wednesday and Friday
 (`lib/content/plan.ts` CADENCE `every_days`; the simulator counts 3.5 a week).
+
+## Hook patterns and the winner rule (owner, 2026-11-30: "now build the hook patterns and winner rule into the briefs")
+
+From the research of 2026-11-30 on short-video reach, cut to what ScaleX can measure.
+
+- [x] **HW-1** Every hook a creative brief writes names one opening pattern from a
+      closed list (`lib/content/hooks.ts`: problem, result first, contrarian, POV,
+      silent demo), and a brief's hooks use different ones. The prompt also asks
+      that the first shot show the product or the problem within 2 seconds.
+      Checked in code (`checkBrief`), like every other brief rule. D101.
+- [x] **HW-2** The winner rule (`lib/content/winners.ts`): each published video
+      against the business's own earlier videos at the same age (day 2, then
+      day 7), on reach (views on Facebook) and interactions per person reached.
+      Winner: both in the top quarter. Rework the body or the hook: one of them.
+      Drop: both below the median at day 7. Six earlier videos measured at that
+      age before any call. Arithmetic only.
+- [x] **HW-3** The calls reach the next brief: each pattern's record is a P
+      source, a pattern that won must be used by at least one hook, and one
+      dropped twice with no win is left out (unless that would leave fewer
+      patterns than a brief needs).
+- [x] **HW-4** Instagram's `shares` in the per-post readback
+      (`content.shares.daily`; Meta's media-insights page lists it for FEED and
+      REELS, read 2026-12-01). A post whose call Meta refuses is asked once more
+      without it, so shares never cost a post its other figures. The winner rule
+      ranks on shares per person reached once this video and 6 earlier ones have
+      them, else on interactions, and says which. The three-second view rate is
+      still not read: Meta's media insights don't offer it for organic Reels.
+- [x] **HW-5** Each published video's call on /content, in the item's detail,
+      with the arithmetic under it, in all seven languages.
+
+## Trend-bridge videos (owner, 2026-12-01: "yep build it")
+
+From the research of 2026-12-01 on trend-to-product videos and on what is legal.
+
+- [x] **TB-1** The trend-bridge brief (`lib/content/trend.ts`, D102). The team
+      names a trend and describes its format in words, with the day it was first
+      seen and a sound a brand may use. Refused: a trend first seen more than 7
+      days ago, a link, an @handle, or any other sound. Two or three variants,
+      each with a different transition from six (object match, palm cover, whip
+      pan, beat-drop change, throw and catch, freeze-frame turn). Checked in
+      code: 15 to 25 seconds; the product in frame in the first 2 seconds;
+      trend beats, one turn at 35 to 50% of the runtime, then product beats;
+      at least one product beat filmed for real; the product on screen at the
+      end; the bridge cites the trend and a fact about the product.
+- [x] **TB-2** Stored as a brief whose variants are hooks with pattern
+      `trend_bridge`, so "make this", the cutting room and AI video take it
+      unchanged. On /studio under the ordinary brief, in all seven languages.
+- [x] **TB-3** The 50/50 split: the calendar alternates a channel's video slots,
+      a problem-and-demo video first, then a trend bridge. The winner rule
+      scores `trend_bridge` like any opening and adds a line comparing the
+      trend-bridge videos with all the others.
+- [x] **TB-4** "See what's trending on Instagram" in the trend form: Meta's
+      Audio API (`GET /ig_audio`, trending music when no search is given), read
+      on demand through the business's Instagram publishing connection (Meta
+      asks for `instagram_basic` and `instagram_content_publish`), never
+      stored. Tracks Meta clears for ads come first, and only those offer
+      "Use", which sets the sound and names the track in the trend's
+      description. Nothing attaches a track to a post: that stays the owner's
+      choice in the editor. Not yet tried against a real account.
+
+## The store team's notes (2026-12-13, setting up PackSlim and Kineglow)
+
+From the team running the two test stores: what ScaleX got wrong or left unsaid
+for a business registered in Hungary that sells only to the US. D108.
+
+- [x] **SN-1** Question 1.1c, "Which countries do you sell to?" (bank 1.10.0,
+      `customers.countries`, in all seven languages). Ads are shown in every
+      country listed, and "Run as an ad" on /content lets the owner pick another
+      country for that ad, any country. Briefs are written for the sell-to
+      countries. A brief no longer passes its own country to an ad, since one
+      written before 1.1c holds the business's country, not its buyers'. With no
+      answer the operating country stands in and /content says so, with a link.
+- [x] **SN-2** Posts are planned on the buyers' clock: the hour (default 10:00)
+      in the sell-to country's zone, or where most of a several-zone country's
+      people live (the US: New York), shown on /content, where the owner can
+      change the hour and the zone. New publish proposals use it; ones already
+      waiting keep their time. The proposal names the zone.
+- [x] **SN-3** TikTok's connect screen says that an unaudited app's posts are
+      blocked unless the TikTok account itself is private, and to test with a
+      spare account so the store's own stays public.
+- [x] **SN-4** Facebook sign-in for testers says that while ScaleX's Meta app is
+      in development mode Meta shows its posts only to people with a role on the
+      app, so a post can look published and still be hidden from customers.
+- [x] **SN-5** A business that started in the last 90 days (1.5b) gets the slow
+      end a new account's first payouts can take: Shopify Payments and Stripe up
+      to 14 days, PayPal up to 21, said in the forecast's own words.
+- [x] **SN-6** (2026-12-19, D109) Competitors fill themselves. The owner
+      names one; ScaleX looks up its website, prices, delivery, hours,
+      strengths and weaknesses from the web after the answer is saved, when the
+      fact sheet shows one still to look up, and in the weekly run. The fact
+      sheet stops asking for those fields and says ScaleX is looking them up.
+      `lib/research/pending.ts`, tested in `pending.test.ts`.
+- [ ] **Store team** Check in the accounts: whether the Meta app is still in
+      development mode and when it was last used; the TikTok audit; whether both
+      stores are marked on /ops; the hourly job's GitHub secrets; Higgsfield
+      credit. Production needs `db:seed` for bank 1.10.0, which the build runs.

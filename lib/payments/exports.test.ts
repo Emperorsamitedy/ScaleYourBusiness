@@ -85,6 +85,13 @@ async function ready(s: S, over: Partial<PaymentDraftInput> = {}): Promise<strin
     input: input(over),
     now: NOW,
   });
+  // The draft is dated NOW (a fixed day), but approval reads the real clock,
+  // so its 30-day expiry passed on 2026-12-09 and every test here failed.
+  // Keep it open: what this file tests is the export, not the expiry.
+  await db
+    .update(proposals)
+    .set({ expires_at: new Date(Date.now() + 86_400_000).toISOString() })
+    .where(eq(proposals.id, d.proposal_id));
   await approveProposal({ proposalId: d.proposal_id, userId: s.user_id });
   return d.payment_id;
 }

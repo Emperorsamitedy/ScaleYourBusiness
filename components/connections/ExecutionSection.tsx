@@ -320,6 +320,8 @@ function FacebookSignIn({
       {login.available ? (
         <>
           <p className="cn-note">{t("facebook.testerNote")}</p>
+          {/* D108: in development mode Meta shows what the app posts only to the app's role users. */}
+          <p className="cn-note">{t("facebook.devMode")}</p>
           <p className="cn-note">{t("facebook.oneConsent")}</p>
           <form
             className="cn-form"
@@ -338,7 +340,8 @@ function FacebookSignIn({
                 spellCheck={false}
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
-                disabled={leaving}
+                // Locked, not disabled: a disabled field is left out of the form it submits.
+                readOnly={leaving}
               />
             </label>
             <button className="next" type="submit" disabled={leaving || !confirmed}>

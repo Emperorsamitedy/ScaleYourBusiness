@@ -65,6 +65,8 @@ export const RESEARCH_WORKLOADS = {
   extract: "research_extract",
   /** "Find my competitors": one call, up to three searches. */
   discovery: "research_discovery",
+  /** Recon: reading the owner's own pages into proposed answers (specs/recon-v1.md R5). */
+  recon: "intake_recon",
 } as const;
 
 /**
@@ -222,6 +224,8 @@ const FIELDS = [
   "why_customers_choose_them",
 ] as const;
 type CompetitorField = (typeof FIELDS)[number];
+/** The fields a look-up fills: nobody asks the owner for these (D109, lib/research/pending). */
+export const RESEARCH_FIELDS: readonly string[] = FIELDS;
 
 const EXTRACTION_SCHEMA = {
   type: "object" as const,

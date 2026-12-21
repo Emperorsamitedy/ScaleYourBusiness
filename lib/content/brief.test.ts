@@ -149,6 +149,7 @@ function goodBrief(user: string, overrides: { script?: string } = {}) {
   const ad = ids["A"]?.[0]?.id ?? anyFact;
   const voice = ids["V"]?.[0]?.id ?? anyFact;
   const hook = (n: number) => ({
+    pattern: ["problem", "result_first", "pov"][n - 1],
     hook: `A mug with a thumbprint, number ${n}`,
     script: overrides.script ?? SCRIPT,
     cites: [ad, offerFact, voice],
@@ -228,7 +229,13 @@ const shots = [
 const valid = () => ({
   audience: { text: "Cooks.", cites: ["F2"] },
   offer: { text: "The mug.", cites: ["F1"] },
-  hooks: [1, 2, 3].map((n) => ({ hook: `Hook ${n}`, script: SCRIPT, cites: ["A1", "F1"], shots })),
+  hooks: [1, 2, 3].map((n) => ({
+    pattern: ["problem", "result_first", "pov"][n - 1],
+    hook: `Hook ${n}`,
+    script: SCRIPT,
+    cites: ["A1", "F1"],
+    shots,
+  })),
 });
 
 describe("P3-51 — the checks, in code", () => {

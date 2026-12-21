@@ -121,6 +121,7 @@ export const SOURCE_WORD: Readonly<Record<string, string>> = {
   post: "YOUR POST",
   competitor: "COMPETITOR",
   ad: "NICHE AD",
+  trend: "TREND",
 };
 
 /** A citation's kind in the reader's language; an unknown kind shows as its code. */

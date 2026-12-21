@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
 import { decisionLog, goals, modeDecisions } from "../../db/schema";
+import { isTestStore } from "../ladder/test-store";
 import { takeSnapshot } from "../profile/snapshot";
 
 /** Canonical sha256 of a takeover entry. Key order fixed by construction. */
@@ -82,7 +83,10 @@ export interface CareState {
   snapshot_id: string | null;
   /** True when a takeover entry exists; false when inferred from the first decision. */
   recorded: boolean;
-  /** When the current watching period ends (rule 15); null when not watching. */
+  /**
+   * When the current watching period ends (rule 15); null when not watching,
+   * and for a marked test store, which skips the watch (TS-4).
+   */
   watch_ends_at: string | null;
 }
 
@@ -106,10 +110,11 @@ export async function careState(profileId: string): Promise<CareState | null> {
     .where(eq(modeDecisions.profile_id, profileId))
     .orderBy(desc(modeDecisions.decided_at))
     .limit(1);
+  const watched = latest?.mode === "watching" && !(await isTestStore(profileId));
   return {
     day_zero: takeover?.at ?? (first?.decided_at as string),
     snapshot_id: takeover?.ref_id ?? null,
     recorded: takeover !== undefined,
-    watch_ends_at: latest?.mode === "watching" ? latest.review_at : null,
+    watch_ends_at: watched ? latest.review_at : null,
   };
 }

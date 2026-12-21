@@ -173,6 +173,9 @@ export function TikTokPostingSection({
               <p className="cn-note">
                 {view.audited ? t("access.audited") : t("access.unaudited")}
               </p>
+              {/* D108 (the store team's note, 2026-12-13): TikTok blocks an unaudited app's
+                  post unless the TikTok account itself is private. */}
+              {!view.audited && <p className="cn-note">{t("access.privateAccount")}</p>}
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>
@@ -270,7 +273,8 @@ export function TikTokPostingSection({
                       spellCheck={false}
                       value={typed}
                       onChange={(e) => setTyped(e.target.value)}
-                      disabled={leaving}
+                      // Locked, not disabled: a disabled field is left out of the form it submits.
+                      readOnly={leaving}
                     />
                   </label>
                   <button className="next" type="submit" disabled={leaving || !confirmed}>

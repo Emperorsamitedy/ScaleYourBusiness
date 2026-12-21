@@ -1156,6 +1156,10 @@
       "locations": "Location"
     },
     "entityName": "{noun} name",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading} ({detail})"
+    },
     "basis": {
       "fromYou": "FROM YOU",
       "fromYouEstimate": "FROM YOU · EST."
@@ -1245,6 +1249,42 @@
       "caption": "{section}: every fact with its value, where it came from and the date it holds from",
       "fold": "How Lex keeps this record",
       "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
+    },
+    "fill": {
+      "heading": "Details still missing",
+      "lede": "Fields a saved row never had. Each one is filled on its own, and the rest of the row stays as it is.",
+      "unnamed": "A row with no name",
+      "lookingUp": "{name}: ScaleX looks up their website, prices, delivery, opening hours, strengths and weaknesses. Nothing to fill in here.",
+      "choose": "Choose…",
+      "yes": "Yes",
+      "no": "No",
+      "save": "Save",
+      "saving": "Saving…",
+      "empty": "Type or choose something first.",
+      "failed": "That didn’t save. Try again in a moment.",
+      "summary": "{fields, plural, one {# field is} other {# fields are}} missing across {rows, plural, one {# saved record} other {# saved records}}.",
+      "filled": "<b>{filled}</b> of {total} filled",
+      "filledLabel": "Fields filled",
+      "discard": "Discard",
+      "saveCount": "{count, plural, =0 {Save changes} one {Save # change} other {Save # changes}}",
+      "show": "Show",
+      "all": "All",
+      "group": {
+        "offers": "Products",
+        "suppliers": "Suppliers",
+        "competitors": "Competitors",
+        "channels": "Channels"
+      },
+      "researching": "{count, plural, one {Researching # competitor} other {Researching # competitors}}",
+      "researchingNote": "fills in by itself",
+      "recorded": "Recorded",
+      "status": {
+        "head": "Status",
+        "missing": "Missing",
+        "edited": "Edited",
+        "failed": "Not saved"
+      },
+      "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is."
     }
   },
   "watch": {
@@ -2191,6 +2231,10 @@
       "matchedTo": "matched to <b>{label}</b>",
       "notMatched": "not matched yet",
       "suggested": "{title} (suggested)",
+      "notOnSale": {
+        "archived": "{title}, archived",
+        "unpublished": "{title}, not published"
+      },
       "noneOfThese": "None of these",
       "saving": "saving…",
       "confirm": "Confirm",
@@ -2498,7 +2542,8 @@
           "ad": "Sign in with Facebook and pick the ad account",
           "page": "Sign in with Facebook and pick the Page"
         },
-        "signIn": "Sign in with Facebook"
+        "signIn": "Sign in with Facebook",
+        "devMode": "While ScaleX’s Meta app is in development mode, Meta shows what it posts only to people with a role on the app. A post can look published to you and still be hidden from your customers: check it from an account with no role on the app."
       },
       "facebookOff": "Not switched on yet.",
       "pick": {
@@ -2940,7 +2985,8 @@
       },
       "access": {
         "unaudited": "Until TikTok audits ScaleX's app, everything ScaleX posts goes out private: only you can see it on TikTok. Once the audit passes, you choose who sees each post. Until then TikTok also lets ScaleX's app post for only a few accounts a day.",
-        "audited": "TikTok has audited ScaleX's app: you choose who can see each post, from TikTok's own options."
+        "audited": "TikTok has audited ScaleX's app: you choose who can see each post, from TikTok's own options.",
+        "privateAccount": "TikTok also blocks every post from ScaleX unless the TikTok account itself is set to private. To test before the audit, connect a spare account, not your store’s own, so your store’s account stays public."
       },
       "before": "Before it works",
       "needs": {
@@ -3104,6 +3150,72 @@
         "google_refused": "Google refused the sign-in. Nothing was connected.",
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Google sign-in didn't finish. Nothing was connected."
+      }
+    },
+    "instagram": {
+      "status": {
+        "connected": "connected",
+        "paused": "paused",
+        "failed": "failed",
+        "disconnected": "disconnected"
+      },
+      "consentedOn": "consented {day} · {status}",
+      "notGranted": "not granted",
+      "notSetUpYet": "not set up yet",
+      "connect": "Connect",
+      "close": "Close",
+      "keepIt": "Keep it",
+      "unreachable": "I couldn't reach the server. Try again.",
+      "typeToConfirm": "To confirm, type <b>{phrase}</b>",
+      "before": "Before it works",
+      "sectionLabel": "Instagram, signed in with Instagram · a separate consent",
+      "label": "Instagram posting (signed in with Instagram)",
+      "title": {
+        "on": "Granted: ScaleX posts what you approve to Instagram",
+        "off": "Off. Nothing is posted through Instagram's own sign-in."
+      },
+      "disconnectFailed": "That didn't disconnect.",
+      "connected": "Instagram is signed in, and your consent is on record.",
+      "youCancelled": "You cancelled on Instagram's page. Nothing was connected.",
+      "disconnected": "Disconnected. ScaleX's access to Instagram is deleted here. To remove ScaleX on Instagram's side too, open Instagram's settings and remove it from the apps listed there.",
+      "fact": {
+        "status": "status",
+        "account": "Instagram account",
+        "undo": "taking a post down",
+        "noUndo": "only in the Instagram app"
+      },
+      "trade": "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through Facebook, ScaleX can take a post down again.",
+      "needs": {
+        "professional": "The Instagram account is a professional account, switched over in Instagram's settings. No Facebook Page is needed.",
+        "tester": "While ScaleX's Meta app is in testing, the account is added to it as an Instagram tester and accepts the invite in Instagram's settings.",
+        "password": "You sign in on Instagram's own page with the account's username and password. ScaleX never sees the password."
+      },
+      "notSetUp": "Not set up yet: ScaleX's Instagram app keys aren't in place. Until then, nothing can be posted this way.",
+      "disconnectAsk": "ScaleX stops posting to Instagram this way. Posts already there stay.",
+      "disconnecting": "Disconnecting…",
+      "yesDisconnect": "Yes, disconnect",
+      "disconnect": "Disconnect",
+      "disconnectNote": "Disconnecting deletes ScaleX's access here at once. Posts already on Instagram stay there. To remove ScaleX on Instagram's side too, open Instagram's settings and remove it from the apps listed there.",
+      "instagramScreen": "Instagram then shows its own sign-in page. Sign in there with the account's username and password, allow posting, and you come back here. ScaleX never sees the password.",
+      "opening": "Opening Instagram…",
+      "signIn": "Sign in with Instagram and allow posting",
+      "nothingWritten": "Nothing is posted until you approve it. ScaleX reads only the account's name and id.",
+      "readback": "To name the account and keep the sign-in working, the same sign-in also reads:",
+      "reason": {
+        "start_here": "Start the Instagram sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Instagram.",
+        "signed_out": "Sign in to ScaleX first, then sign in with Instagram again.",
+        "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Instagram.",
+        "unavailable": "Instagram sign-in isn't set up yet.",
+        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "already_connected": "Instagram is already signed in. Disconnect it first to use another account.",
+        "start_again": "That Instagram sign-in expired or was already used. Start again from Connections.",
+        "foreign": "That Instagram sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
+        "instagram_error": "Instagram sign-in didn't finish. Nothing was connected.",
+        "scope": "Instagram didn't grant exactly what ScaleX asks for. On Instagram's page, allow everything listed, then try again.",
+        "not_professional": "That Instagram account is a personal account. Switch it to a professional account in Instagram's settings, then sign in again.",
+        "instagram_refused": "Instagram refused the sign-in. Nothing was connected.",
+        "internal": "Something went wrong on our side. Nothing was connected.",
+        "generic": "Instagram sign-in didn't finish. Nothing was connected."
       }
     }
   },
@@ -3698,6 +3810,41 @@
       "left": "Left unfinished",
       "recovered": "Finished later",
       "prior": "the {days, plural, one {# day} other {# days}} before: {count}"
+    },
+    "plain": {
+      "title": "{count, plural, one {# cart was} other {# carts were}} left at checkout, but Lex can’t remind anyone yet",
+      "lede": {
+        "neither": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs the shopper’s email and their yes to marketing emails, and Lex has neither yet.",
+        "noShopper": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs the shopper’s email, and Lex can’t see who they are yet.",
+        "noConsent": "Lex’s last read of {source}, on {day}, found {count, plural, one {# cart} other {# carts}} left at checkout. A reminder needs a yes to marketing emails, and none of them gave one at checkout."
+      },
+      "fig": {
+        "carts": "carts left, read {day}",
+        "yes": "agreed to marketing emails",
+        "orders": "orders a reminder could bring back, by a rule of thumb"
+      },
+      "range": "{low} to {high}",
+      "steps": {
+        "title": "{count, plural, one {One thing opens this up} other {# things open this up}}",
+        "shopper": {
+          "title": "Let Lex see who left a cart",
+          "body": "Your store connection doesn’t give Lex the shoppers’ details yet, so it sees that a cart was left but not whose. Allow it on the connection.",
+          "go": "Open your connections"
+        },
+        "consent": {
+          "title": "Ask for a yes at checkout",
+          "body": "None of the {count} agreed to marketing emails at checkout. Your store can show a tick box there, in its checkout settings. Lex only ever writes to people who ticked it."
+        },
+        "fresh": {
+          "title": "A fresh read",
+          "body": "Lex last read your carts on {day}, so it isn’t showing a newer count. It reads again with the next sync.",
+          "go": "Check the connection"
+        }
+      },
+      "worth": {
+        "title": "What a reminder could bring back",
+        "body": "With {carts} carts, that is about {low} to {high} orders. Once reminders go out, Lex measures your own figure."
+      }
     }
   },
   "cash": {
@@ -3989,7 +4136,34 @@
       "failedCopy": "Something went wrong on our side. Refresh to try again.",
       "loading": "Reading what I know about your competitors…"
     },
-    "how": "How this works"
+    "how": "How this works",
+    "plain": {
+      "title": "What Lex knows about your {count, plural, one {competitor} other {# competitors}} so far",
+      "lede": {
+        "base": "Lex reads their public pages once a week and sets their prices beside yours.",
+        "readable": "Ready to read now: {names}.",
+        "missing": "{count, plural, one {One needs its website added.} other {# need their website added.}}"
+      },
+      "ad": {
+        "running": "Their ad has run for <b>{days} days</b>, since {since}, in {versions, plural, one {# version} other {# versions}} on {platforms}, and is still running.",
+        "ran": "Their ad ran for <b>{days} days</b> from {since}, in {versions, plural, one {# version} other {# versions}} on {platforms}.",
+        "quote": "“{hook}”",
+        "source": "From Meta’s Ad Library, read {day}. It shows the ad, not what it earned.",
+        "none": "No ads of theirs in the Ad Library read on {day}."
+      },
+      "noSite": "Only the name so far. Add their website and Lex reads their prices every week.",
+      "siteLabel": "Website of {name}",
+      "addSite": "Add",
+      "readFirst": "Read their prices now",
+      "own": {
+        "title": "Your prices, ready to compare",
+        "meta": "Their price goes beside each once it’s read",
+        "what": "What you sell",
+        "yours": "Your price",
+        "theirs": "Theirs",
+        "notRead": "Not read yet"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5380,8 +5554,32 @@
       "queuedOnly": "It's written up and waiting in your queue: nothing runs on phrasing alone, so the approval stays. Approving it records your decision, but nothing in ScaleX carries this one out by itself yet, so the doing stays with you.",
       "recordedOnWord": "Approved on your word. Nothing in ScaleX carries this one out by itself yet, so the approval records your decision and the doing stays with you:",
       "never": {
-        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank.",
-        "supplier_order": "Changing or cancelling an order you've sent to a supplier isn't built yet, and paying one needs a link to a payment provider that ScaleX doesn't have. For now that stays between you and the supplier; I can draft a new order on {screen}."
+        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank."
+      },
+      "do": {
+        "failed": "That didn't go through: {why}",
+        "sent": "Sent.",
+        "held": "It's approved and waiting: {why}",
+        "posted": "Posted on Google.",
+        "which": "Which one do you mean? {options}",
+        "reviewNone": "I can't find a Google review still waiting for a reply that matches what you said.",
+        "reviewOnScreen": "Here's the reply I'd post. Post it from {screen}, or switch on “Lex acts on my word” and ask me again.",
+        "postNone": "I can't find a drafted post that matches. Name its day or its title.",
+        "siteHow": "Put the exact words in quotes, like: change “Open daily” to “Open Tuesday to Sunday”.",
+        "siteNoUrl": "I don't know your website's address. Add it to the sentence, like: on fernhill.example.",
+        "siteApplied": "It's changed on the page.",
+        "siteRolledBack": "I changed it, but the page failed its check afterwards, so I put it back.",
+        "poNone": "Nothing with a supplier on file is running low, so there's no order to make.",
+        "poOpen": "{supplier} already has order {number} open; orders go one at a time.",
+        "poNoEmail": "I don't have an email address for {supplier}. Add it on {screen}.",
+        "payNeeds": "To prepare it I need, in one message: who it's to, their IBAN, the amount with its currency, and a reference such as the invoice number.",
+        "payBank": "Once approved, the bank file is on {screen} for you to send from your own bank.",
+        "ladderOnScreen": "Switch on “Lex acts on my word”, or change it yourself on {screen}.",
+        "ladderTop": "{capability} is already as far up as it can go: station {station}.",
+        "ladderNotYet": "{capability} can't move up yet: {reasons}",
+        "ladderDone": "Done: {capability} is now at station {station}.",
+        "cancelNone": "There's no order sent to a supplier that I could cancel.",
+        "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one."
       }
     }
   },
@@ -5422,6 +5620,7 @@
     },
     "lede": {
       "watching": "Your business is already running, so a hasty change could cost sales. Lex first learns what a normal week looks like.",
+      "testStore": "Lex would normally watch a business like this first. This one is a test store, so Lex suggests changes straight away. Each one still waits for your yes.",
       "instant": "Nothing is running yet that a change could break, so Lex suggests changes from the first read. Each one still waits for your yes."
     },
     "override": "{kind, select, shorten {Lex suggested {from, plural, one {# week} other {# weeks}}; you chose {to, plural, one {# week} other {# weeks}}.} other {Lex suggested {from, plural, one {# week} other {# weeks}}; you asked for {to, plural, one {# week} other {# weeks}}.}}",
@@ -5448,6 +5647,7 @@
       "fewOrders": "Hardly any orders yet",
       "noRevenue": "No sales yet",
       "noStaff": "Nobody else works in the business",
+      "testStore": "It’s marked as one of our own test stores",
       "noAds": "No paid ads running",
       "new": "Trading for under three months",
       "notTrading": "Not trading yet",
@@ -5752,6 +5952,73 @@
       "planned": "planned",
       "overdue": "past its date",
       "outside": "{count, plural, one {# more outside these weeks} other {# more outside these weeks}}"
+    },
+    "plain": {
+      "title": "No posts yet. This is what Lex would plan them around",
+      "lede": "Pick what your posts are for and Lex proposes the next four weeks of posts, each one drafted. Nothing is posted until you approve it.",
+      "knows": "What Lex already knows",
+      "busy": {
+        "now": "<b>Your busiest {weeks, plural, one {week is} other {# weeks are}} under way.</b> Last year {start} to {end} sold about {times} times a normal week, {total} in all.",
+        "ahead": "<b>Your busiest {weeks, plural, one {week is} other {# weeks are}} coming.</b> Last year {start} to {end} sold about {times} times a normal week, {total} in all."
+      },
+      "seller": {
+        "withNext": "<b>{name} is what people buy most.</b> {sold} sold in the month your store last measured; {next} is next at {nextSold}.",
+        "one": "<b>{name} is what people buy most.</b> {sold} sold in the month your store last measured."
+      },
+      "ads": {
+        "lasting": "<b>What lasts in your trade:</b> {name}’s ad has run {days} days. It opens “{hook}”"
+      },
+      "quiet": {
+        "after": "<b>Quieter weeks follow.</b> Last year {start} to {end} sold about {under}% under a normal week."
+      },
+      "from": {
+        "seasons": "From a year of your sales · Seasons & bundles",
+        "shopify": "Measured by your store · Fact sheet",
+        "ads": "From Meta’s Ad Library, read {day} · Ads and videos",
+        "adsUndated": "From Meta’s Ad Library · Ads and videos"
+      }
+    },
+    "call": {
+      "label": "Against your earlier videos, day {day}:",
+      "word": {
+        "winner": "WINNER",
+        "rework_body": "REWORK",
+        "rework_hook": "REWORK",
+        "drop": "DROP",
+        "ordinary": "USUAL",
+        "too_early": "TOO EARLY"
+      },
+      "means": {
+        "winner": "Make two or three variants of it.",
+        "rework_body": "It travelled, but people didn’t react: keep the opening, change what follows.",
+        "rework_hook": "People who saw it reacted, but it didn’t travel: keep the rest, change the opening.",
+        "drop": "Below your usual on both counts after a week: drop this angle.",
+        "ordinary": "About your usual.",
+        "too_early": "I call it once {count} earlier videos are measured at the same age."
+      }
+    },
+    "market": {
+      "clock": "Posts go out at",
+      "hourLabel": "Hour posts go out",
+      "zoneLabel": "Time zone posts follow",
+      "zoneTime": "{city} time",
+      "why": {
+        "owner": "your choice",
+        "buyersOnly": "your buyers’ time in {country}",
+        "buyersMost": "where most people in {country} live; pick another zone if your buyers are elsewhere",
+        "business": "your own time zone: tell me the countries you sell to and I’ll follow your buyers’ time",
+        "none": "no time zone yet: tell me the countries you sell to"
+      },
+      "save": "Save",
+      "saved": "Saved. New posts are planned at this time; ones already waiting keep theirs.",
+      "sellTo": "Ads are shown to everyone in {countries}, the countries you sell to. You can pick another on each ad.",
+      "sellToOperates": "Ads are shown in {countries}, where you operate, until you say where your buyers are.",
+      "sellToUnknown": "I don’t know where your buyers are yet, so I can’t aim an ad.",
+      "askLink": "Say which countries you sell to",
+      "adWhere": "Show this ad in",
+      "adAll": "every country you sell to",
+      "adOther": "another country",
+      "adOtherLabel": "Country name"
     }
   },
   "customers": {
@@ -6013,7 +6280,8 @@
       "voice": "YOUR WORDS",
       "post": "YOUR POST",
       "competitor": "COMPETITOR",
-      "ad": "NICHE AD"
+      "ad": "NICHE AD",
+      "trend": "TREND"
     },
     "notice": {
       "readNow": "Read the Ad Library just now.",
@@ -6090,7 +6358,59 @@
       "proposing": "Proposing…",
       "make": "Make this",
       "watching": "Still watching until {day}; nothing is proposed before then.",
-      "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room."
+      "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room.",
+      "opening": "Opening: {name}"
+    },
+    "trend": {
+      "title": "Or start from a trend",
+      "lede": "Describe a format people already know, and I write two or three versions that open on it and turn into your product. Describe it in words: I never use another creator’s video, face or name.",
+      "name": "The trend’s name",
+      "namePlaceholder": "e.g. Pinterest vs reality",
+      "format": "What happens in it",
+      "formatPlaceholder": "e.g. A perfect photo, then the messy real attempt, side by side",
+      "firstSeen": "First seen",
+      "firstSeenNote": "Trends fade within days, so I only write for one first seen in the last {days} days.",
+      "sound": "Sound",
+      "sounds": {
+        "business_library": "A track cleared for brands",
+        "original_audio": "Your own audio",
+        "voice_only": "Voice only, no music"
+      },
+      "soundNote": "Most trending songs aren’t cleared for brands, and a video that uses one can’t be boosted.",
+      "write": "Write a trend bridge",
+      "writing": "Writing…",
+      "cardTrend": "Trend: {name}, first seen {day}",
+      "transition": "Transition: {name}",
+      "bridge": "The turn: {bridge}",
+      "transitions": {
+        "object_match": "Object match cut",
+        "palm_cover": "Palm cover",
+        "whip_pan": "Whip pan",
+        "beat_drop": "Beat-drop change",
+        "throw_catch": "Throw and catch",
+        "freeze_fakeout": "Freeze-frame turn"
+      },
+      "audio": {
+        "show": "See what’s trending on Instagram",
+        "loading": "Reading…",
+        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost.",
+        "cleared": "Cleared for ads",
+        "notCleared": "Not cleared for ads",
+        "unknown": "Ads not known",
+        "use": "Use",
+        "listen": "Listen",
+        "none": "Instagram listed no trending music just now.",
+        "notConnected": "Connect Instagram for publishing first: the list is read through it.",
+        "refused": "Instagram didn’t answer: {why}"
+      }
+    },
+    "patterns": {
+      "problem": "Problem",
+      "result_first": "Result first",
+      "contrarian": "Contrarian",
+      "pov": "POV",
+      "silent_demo": "Silent demo",
+      "trend_bridge": "Trend bridge"
     },
     "video": {
       "label": "AI VIDEO",
@@ -7660,6 +7980,14 @@
       "confirm": "Please confirm the order, its price and the delivery date by replying to this email.",
       "closing": "Thank you,\n{business}",
       "footer": "This order was prepared with ScaleX, an AI assistant, and approved by the business before it was sent. Replies go to the business directly.",
+      "cancel": {
+        "subject": "Cancellation of purchase order {number}",
+        "intro": "{business} asks you to cancel purchase order {number}, sent to you on {day}.",
+        "reasonHead": "Reason:",
+        "replacement": "A new order replacing it follows in a separate email.",
+        "confirm": "Please reply to this email to confirm the order is cancelled, and say if anything from it has already been shipped or invoiced.",
+        "footer": "This cancellation was prepared with ScaleX, an AI assistant, and approved by the business before it was sent. Replies go to the business directly."
+      },
       "doc": {
         "title": "Purchase order {number}",
         "prepared": "{business} · prepared on {day}",
@@ -7677,7 +8005,7 @@
         "unit": "Unit price (expected)",
         "lineTotal": "Line total",
         "toConfirm": "to be confirmed",
-        "foot": "Prepared with ScaleX. ScaleX never changes, cancels or pays an order."
+        "foot": "Prepared with ScaleX. ScaleX cancels an order only when the business approves it, and never pays one."
       }
     }
   },
@@ -7897,7 +8225,8 @@
       "sameDay": "the same day",
       "days": "{count, plural, one {# day} other {# days}}",
       "sameDayTo": "the same day to {count, plural, one {# day} other {# days}}",
-      "range": "{low} to {high, plural, one {# day} other {# days}}"
+      "range": "{low} to {high, plural, one {# day} other {# days}}",
+      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, quarterly)",
@@ -10218,6 +10547,25 @@
       "sameId": "The copy is the same file, with the same message ID ({id}): your bank should refuse it if it has already seen it.",
       "confirm": "I've checked my bank: download the same file again",
       "erased": "This file can't be made again: a payment in it had its bank details erased."
+    },
+    "plain": {
+      "title": "{amount} of bills are due on {day}",
+      "lede": "From the costs you listed. Lex can prepare each one as a payment for you to approve, and you pay it in your own bank. ScaleX can’t move money.",
+      "payer": {
+        "need": "First, where they’re paid from: Lex needs the name and IBAN your bank knows you by, once.",
+        "go": "Add your bank details"
+      },
+      "due": {
+        "title": "Due soon",
+        "meta": "Monthly costs on the first of the month and quarterly ones on the first day of the quarter, as Lex assumes; change the date when you prepare one",
+        "when": "When",
+        "what": "What",
+        "amount": "Amount",
+        "prepare": "Prepare",
+        "unnamed": "A cost from your list",
+        "quarterly": "Quarterly: you haven’t given its date, so Lex assumes the first day of the quarter",
+        "other": "Prepare a different payment"
+      }
     }
   },
   "ladder": {
@@ -10274,6 +10622,7 @@
     "capability": {
       "meta_publish": "Facebook and Instagram posts",
       "tiktok_publish": "TikTok posts",
+      "instagram_publish": "Instagram posts (signed in with Instagram)",
       "meta_ads": "Facebook and Instagram ads",
       "tiktok_ads": "TikTok ads",
       "google_ads": "Google Ads",
@@ -11847,7 +12196,8 @@
         "started": "You've begun: carry on where you stopped.",
         "withLex": "Talk it through with Lex",
         "withForm": "Fill in the form",
-        "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point."
+        "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point.",
+        "withRecon": "Read it from my website"
       },
       "diagnosis": {
         "title": "Your first diagnosis",
@@ -11896,5 +12246,35 @@
       "body": "Phone alerts, the weekly summary and sign-in links are not affected.",
       "button": "Stop these emails"
     }
+  },
+  "recon": {
+    "kicker": "Getting started",
+    "title": "Read my business from the web",
+    "lede": "Already trading? Give your website and any other pages of your own, like a listing or a social profile. ScaleX reads them and suggests answers; you tick the right ones before anything is kept.",
+    "website": "Your website",
+    "other": "Another page of yours (optional)",
+    "otherHint": "a listing, a shop page or a social profile",
+    "read": "Read my pages",
+    "reading": "Reading your pages…",
+    "skip": "Answer the questions instead",
+    "promise": "Only the pages you give and a few standard ones on the same site (about us, shipping, FAQ) are read. Nothing is recorded until you press Record.",
+    "found": "{count, plural, =0 {Nothing to suggest yet} one {# suggestion} other {# suggestions}} from {pages, plural, one {# page} other {# pages}}",
+    "nothingRead": "None of those pages could be read. Check the address, or answer the questions instead.",
+    "offers": "What your pages sell",
+    "noPrice": "No price shown on the page",
+    "otherCurrency": "Priced in {currency} on the page, so the price is left for you",
+    "pagesSkipped": "Pages that weren't read",
+    "record": "{count, plural, one {Record the # ticked answer} other {Record the # ticked answers}}",
+    "recording": "Recording…",
+    "recordNote": "Untick anything that's wrong. The interview asks only what's left, and you can change any answer later.",
+    "recorded": "{count, plural, =0 {Nothing was recorded} one {# answer recorded} other {# answers recorded}}",
+    "notRecorded": "{count, plural, one {# was already answered or doesn't apply, so it was left as it was.} other {# were already answered or don't apply, so they were left as they were.}}",
+    "continue": "Continue the interview",
+    "failed": "That didn't work. Try again in a moment.",
+    "yes": "Yes",
+    "no": "No",
+    "addLink": "Add another page",
+    "removeLink": "Remove",
+    "linksFull": "That's the most pages one read takes."
   }
 }

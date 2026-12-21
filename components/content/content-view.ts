@@ -623,3 +623,16 @@ export function mediaWord(provenance: unknown, tr: Tr = EN()): string {
   if (origin === "generated_video") return tr("origin.generatedVideo");
   return tr("origin.footage");
 }
+
+/** Each call's tone, in the screen's existing word colours. */
+export const CALL_TONE: Readonly<Record<string, string>> = {
+  winner: "ok",
+  rework_body: "drift",
+  rework_hook: "drift",
+  drop: "alarm",
+  ordinary: "low",
+  too_early: "low",
+};
+
+/** The winner rule's minimum of earlier videos (WINNER_RULE.min_baseline; pinned by a test). */
+export const WINNER_MIN_BASELINE = 6;

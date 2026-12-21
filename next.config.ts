@@ -5,6 +5,15 @@ import createNextIntlPlugin from "next-intl/plugin";
 // language from a cookie, never in the URL, so no proxy/middleware is needed.
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
+/** The provider sign-in pages the connection forms hand off to (their *_AUTHORIZE_URL hosts). */
+const SIGN_IN_ORIGINS = [
+  "https://www.instagram.com",
+  "https://www.facebook.com",
+  "https://www.tiktok.com",
+  "https://business-api.tiktok.com",
+  "https://accounts.google.com",
+];
+
 // Security headers — the security review of 2026-10-17 found none at all.
 //
 // No page of this app may be framed by another site (the consent screen
@@ -17,7 +26,12 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const SECURITY_HEADERS = [
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+    // form-action also governs where a submitted form's redirect may go, so
+    // each "sign in with …" form (it POSTs here, then 303s to the provider's
+    // own sign-in page) needs that page's origin here, and only that. Until
+    // 2026-12-19 it was 'self' alone and Chrome silently stopped every one of
+    // those hand-offs (found connecting PackSlim's Instagram).
+    value: `frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' ${SIGN_IN_ORIGINS.join(" ")}`,
   },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },

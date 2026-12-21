@@ -1156,6 +1156,10 @@
       "locations": "地点"
     },
     "entityName": "{noun}名称",
+    "group": {
+      "of": "{noun} · {name}",
+      "which": "{heading}（{detail}）"
+    },
     "basis": {
       "fromYou": "来自您",
       "fromYouEstimate": "来自您 · 估计"
@@ -1245,6 +1249,42 @@
       "caption": "{section}：每条事实及其值、来源和生效日期",
       "fold": "Lex 如何保存这份记录",
       "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。"
+    },
+    "fill": {
+      "heading": "仍缺少的信息",
+      "lede": "已保存的行中从未填写的字段。每个字段单独填写，行中其他内容保持不变。",
+      "unnamed": "未命名的行",
+      "lookingUp": "{name}：网站、价格、配送、营业时间、优势和劣势由 ScaleX 自行查找，这里无需填写。",
+      "choose": "请选择…",
+      "yes": "是",
+      "no": "否",
+      "save": "保存",
+      "saving": "正在保存…",
+      "empty": "请先输入或选择内容。",
+      "failed": "未能保存。请稍后再试。",
+      "summary": "{rows, plural, other {# 条已保存的记录}}中还缺 {fields, plural, other {# 个字段}}。",
+      "filled": "已填写 <b>{filled}</b> / {total}",
+      "filledLabel": "已填写的字段",
+      "discard": "放弃",
+      "saveCount": "{count, plural, =0 {保存更改} other {保存 # 项更改}}",
+      "show": "显示",
+      "all": "全部",
+      "group": {
+        "offers": "产品",
+        "suppliers": "供应商",
+        "competitors": "竞争对手",
+        "channels": "渠道"
+      },
+      "researching": "{count, plural, other {正在研究 # 个竞争对手}}",
+      "researchingNote": "会自动填写",
+      "recorded": "已记录",
+      "status": {
+        "head": "状态",
+        "missing": "缺少",
+        "edited": "已修改",
+        "failed": "未保存"
+      },
+      "foot": "每个值单独保存到事实表中，并标记为由你提供。记录的其他内容保持不变。"
     }
   },
   "watch": {
@@ -2191,6 +2231,10 @@
       "matchedTo": "已匹配到 <b>{label}</b>",
       "notMatched": "尚未匹配",
       "suggested": "{title}（建议）",
+      "notOnSale": {
+        "archived": "{title}，已归档",
+        "unpublished": "{title}，未发布"
+      },
       "noneOfThese": "都不是",
       "saving": "正在保存…",
       "confirm": "确认",
@@ -2498,7 +2542,8 @@
           "ad": "使用 Facebook 登录并选择广告账户",
           "page": "使用 Facebook 登录并选择公共主页"
         },
-        "signIn": "使用 Facebook 登录"
+        "signIn": "使用 Facebook 登录",
+        "devMode": "在 ScaleX 的 Meta 应用处于开发模式期间，Meta 只向在该应用中有角色的人展示它发布的内容。一条帖子在您看来已发布，但对您的客户仍可能是隐藏的：请用一个在该应用中没有角色的账户检查。"
       },
       "facebookOff": "尚未开启。",
       "pick": {
@@ -2940,7 +2985,8 @@
       },
       "access": {
         "unaudited": "在 TikTok 审核 ScaleX 的应用之前，ScaleX 发布的所有内容都以私密方式发出：在 TikTok 上只有您能看到。审核通过后，由您选择每个帖子谁能看到。在此之前，TikTok 每天也只允许 ScaleX 的应用为少数几个账户发布。",
-        "audited": "TikTok 已审核 ScaleX 的应用：您可以从 TikTok 自己的选项中选择每个帖子谁能看到。"
+        "audited": "TikTok 已审核 ScaleX 的应用：您可以从 TikTok 自己的选项中选择每个帖子谁能看到。",
+        "privateAccount": "此外，除非 TikTok 账户本身设为私密，否则 TikTok 会拦截 ScaleX 的每条帖子。如需在审核前测试，请连接一个备用账户，而不是店铺自己的账户，让店铺账户保持公开。"
       },
       "before": "开始使用之前",
       "needs": {
@@ -3104,6 +3150,72 @@
         "google_refused": "Google 拒绝了这次登录。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Google 登录没有完成。没有连接任何内容。"
+      }
+    },
+    "instagram": {
+      "status": {
+        "connected": "已连接",
+        "paused": "已暂停",
+        "failed": "失败",
+        "disconnected": "已断开"
+      },
+      "consentedOn": "于 {day} 同意 · {status}",
+      "notGranted": "未授予",
+      "notSetUpYet": "尚未设置",
+      "connect": "连接",
+      "close": "关闭",
+      "keepIt": "保留",
+      "unreachable": "我无法连接到服务器。请重试。",
+      "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
+      "before": "开始使用之前",
+      "sectionLabel": "Instagram，使用 Instagram 登录 · 单独的同意",
+      "label": "发布到 Instagram（使用 Instagram 登录）",
+      "title": {
+        "on": "已授予：ScaleX 将您批准的内容发布到 Instagram",
+        "off": "已关闭。不会通过 Instagram 自己的登录发布任何内容。"
+      },
+      "disconnectFailed": "断开没有成功。",
+      "connected": "Instagram 已登录，您的同意已记录在案。",
+      "youCancelled": "您在 Instagram 的页面上取消了。没有连接任何内容。",
+      "disconnected": "已断开。ScaleX 对 Instagram 的访问权限已在这里删除。如果也要在 Instagram 那边移除 ScaleX，请打开 Instagram 的设置，从那里列出的应用中移除它。",
+      "fact": {
+        "status": "状态",
+        "account": "Instagram 账户",
+        "undo": "撤下帖子",
+        "noUndo": "只能在 Instagram 应用中进行"
+      },
+      "trade": "使用 Instagram 登录不需要 Facebook 主页，但 Instagram 不允许 ScaleX 删除这样发布的帖子。通过 Facebook，ScaleX 可以再撤下帖子。",
+      "needs": {
+        "professional": "该 Instagram 账户是专业账户，已在 Instagram 的设置中切换。不需要 Facebook 主页。",
+        "tester": "在 ScaleX 的 Meta 应用处于测试阶段时，需要把该账户添加为 Instagram 测试人员，并在 Instagram 的设置中接受邀请。",
+        "password": "您在 Instagram 自己的页面上用该账户的用户名和密码登录。ScaleX 永远看不到密码。"
+      },
+      "notSetUp": "尚未设置：ScaleX 的 Instagram 应用密钥还没有到位。在此之前，无法通过这种方式发布任何内容。",
+      "disconnectAsk": "ScaleX 将停止通过这种方式向 Instagram 发布。已经发布的帖子会保留。",
+      "disconnecting": "正在断开…",
+      "yesDisconnect": "是的，断开",
+      "disconnect": "断开",
+      "disconnectNote": "断开会立即删除 ScaleX 在这里的访问权限。Instagram 上已有的帖子会保留。如果也要在 Instagram 那边移除 ScaleX，请打开 Instagram 的设置，从那里列出的应用中移除它。",
+      "instagramScreen": "随后 Instagram 会显示它自己的登录页面。请在那里用该账户的用户名和密码登录，允许发布，然后您会回到这里。ScaleX 永远看不到密码。",
+      "opening": "正在打开 Instagram…",
+      "signIn": "使用 Instagram 登录并允许发布",
+      "nothingWritten": "在您批准之前不会发布任何内容。ScaleX 只读取该账户的名称和编号。",
+      "readback": "为了识别该账户并保持登录有效，同一次登录还会读取：",
+      "reason": {
+        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Instagram 登录。没有向 Instagram 发送任何内容。",
+        "signed_out": "请先登录 ScaleX，然后再次使用 Instagram 登录。",
+        "owner_only": "只有所有者才能授予或收回这项权限。没有向 Instagram 发送任何内容。",
+        "unavailable": "Instagram 登录尚未设置。",
+        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "already_connected": "Instagram 已经登录。请先断开它，再使用另一个账户。",
+        "start_again": "这次 Instagram 登录已过期或已被使用。请从“连接”重新开始。",
+        "foreign": "这次 Instagram 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
+        "instagram_error": "Instagram 登录没有完成。没有连接任何内容。",
+        "scope": "Instagram 没有恰好授予 ScaleX 申请的权限。请在 Instagram 的页面上允许列出的所有项目，然后重试。",
+        "not_professional": "这个 Instagram 账户是个人账户。请在 Instagram 的设置中把它切换为专业账户，然后重新登录。",
+        "instagram_refused": "Instagram 拒绝了这次登录。没有连接任何内容。",
+        "internal": "我们这边出了问题。没有连接任何内容。",
+        "generic": "Instagram 登录没有完成。没有连接任何内容。"
       }
     }
   },
@@ -3698,6 +3810,41 @@
       "left": "被留下",
       "recovered": "之后完成",
       "prior": "之前的{days, plural, other { # 天}}：{count}"
+    },
+    "plain": {
+      "title": "结账时留下了 {count, plural, other {# 个购物车}}，但 Lex 还无法提醒任何人",
+      "lede": {
+        "neither": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客的电子邮件和他们同意接收营销邮件，而 Lex 两者都还没有。",
+        "noShopper": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客的电子邮件，而 Lex 还看不到他们是谁。",
+        "noConsent": "Lex 最近一次读取 {source}（{day}）时发现结账时留下了 {count, plural, other {# 个购物车}}。提醒需要顾客同意接收营销邮件，而结账时没有人同意。"
+      },
+      "fig": {
+        "carts": "被放弃的购物车，读取于 {day}",
+        "yes": "同意接收营销邮件",
+        "orders": "提醒可能挽回的订单，按经验法则"
+      },
+      "range": "{low} 至 {high}",
+      "steps": {
+        "title": "{count, plural, other {# 件事可以解决}}",
+        "shopper": {
+          "title": "让 Lex 看到是谁留下了购物车",
+          "body": "您店铺的连接还没有向 Lex 提供顾客信息，所以它能看到有购物车被留下，但不知道是谁的。请在连接中允许。",
+          "go": "打开您的连接"
+        },
+        "consent": {
+          "title": "在结账时征求同意",
+          "body": "这 {count} 位顾客在结账时都没有同意接收营销邮件。您的店铺可以在结账设置中显示一个勾选框。Lex 只会给勾选了的人写信。"
+        },
+        "fresh": {
+          "title": "重新读取",
+          "body": "Lex 最后一次读取您的购物车是在 {day}，因此不会显示更新的数字。下次同步时会再次读取。",
+          "go": "检查连接"
+        }
+      },
+      "worth": {
+        "title": "提醒可能挽回什么",
+        "body": "按 {carts} 个购物车计算，大约是 {low} 至 {high} 个订单。提醒开始发送后，Lex 会测量您自己的数字。"
+      }
     }
   },
   "cash": {
@@ -3989,7 +4136,34 @@
       "failedCopy": "我们这边出了问题。请刷新页面重试。",
       "loading": "正在读取我所知道的关于您竞争对手的信息…"
     },
-    "how": "运作方式"
+    "how": "运作方式",
+    "plain": {
+      "title": "Lex 目前对您的 {count, plural, other {# 个竞争对手}}的了解",
+      "lede": {
+        "base": "Lex 每周读取一次他们的公开页面，并把他们的价格放在您的价格旁边。",
+        "readable": "现在可以读取：{names}。",
+        "missing": "{count, plural, other {还有 # 个需要添加网站。}}"
+      },
+      "ad": {
+        "running": "他们的广告已投放 <b>{days} 天</b>，自 {since} 起，共 {versions, plural, other {# 个版本}}，投放于 {platforms}，目前仍在投放。",
+        "ran": "他们的广告自 {since} 起投放了 <b>{days} 天</b>，共 {versions, plural, other {# 个版本}}，投放于 {platforms}。",
+        "quote": "“{hook}”",
+        "source": "来自 Meta 广告资料库，读取于 {day}。它显示广告本身，而不是广告带来的收益。",
+        "none": "在 {day} 读取的广告资料库中没有他们的广告。"
+      },
+      "noSite": "目前只有名称。添加他们的网站后，Lex 每周都会读取他们的价格。",
+      "siteLabel": "{name} 的网站",
+      "addSite": "添加",
+      "readFirst": "立即读取他们的价格",
+      "own": {
+        "title": "您的价格，可供比较",
+        "meta": "读取后，他们的价格会显示在旁边",
+        "what": "您卖的东西",
+        "yours": "您的价格",
+        "theirs": "他们的价格",
+        "notRead": "尚未读取"
+      }
+    }
   },
   "goals": {
     "meta": {
@@ -5380,8 +5554,32 @@
       "queuedOnly": "已经写好，正在您的队列中等待：任何事都不会仅凭一句话就执行，所以批准这一步仍然保留。批准会记录您的决定，但 ScaleX 目前还没有任何功能能自行执行这一条，所以仍需您亲自去做。",
       "recordedOnWord": "已按您的话批准。ScaleX 目前还没有任何功能能自行执行这一条，所以批准只记录您的决定，仍需您亲自去做：",
       "never": {
-        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。",
-        "supplier_order": "修改或取消已发给供应商的订单尚未开发，而付款需要 ScaleX 尚未具备的支付连接。目前这仍是您和供应商之间的事；我可以在{screen}上起草一份新订单。"
+        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。"
+      },
+      "do": {
+        "failed": "没有完成：{why}",
+        "sent": "已发送。",
+        "held": "已批准，正在等待：{why}",
+        "posted": "已发布到 Google。",
+        "which": "您指的是哪一个？{options}",
+        "reviewNone": "我找不到与您所说相符、仍在等待回复的 Google 评价。",
+        "reviewOnScreen": "这是我会发布的回复。请在{screen}上发布，或打开“Lex 按我的话执行”后再让我做一次。",
+        "postNone": "我找不到相符的帖子草稿。请说出它的日期或标题。",
+        "siteHow": "请把确切的文字放在引号里，例如：把“每天营业”改成“周二至周日营业”。",
+        "siteNoUrl": "我不知道您网站的地址。请把它写进这句话里，例如：在 fernhill.example 上。",
+        "siteApplied": "页面上已更改。",
+        "siteRolledBack": "我改了，但页面随后没有通过检查，所以我已改回原样。",
+        "poNone": "已登记供应商的商品都没有短缺，所以没有需要下的订单。",
+        "poOpen": "{supplier}已有一张未完成的订单 {number}；订单一次只下一张。",
+        "poNoEmail": "我没有{supplier}的电子邮件地址。请在{screen}上补充。",
+        "payNeeds": "要准备这笔付款，请在一条消息里告诉我：收款方、对方的 IBAN、金额和货币，以及附言，例如发票号。",
+        "payBank": "批准后，银行文件会在{screen}上，供您从自己的银行发出。",
+        "ladderOnScreen": "请打开“Lex 按我的话执行”，或在{screen}上自行更改。",
+        "ladderTop": "{capability}已经处于可达到的最高级别：第 {station} 级。",
+        "ladderNotYet": "{capability}暂时还不能升级：{reasons}",
+        "ladderDone": "完成：{capability}现在处于第 {station} 级。",
+        "cancelNone": "没有可以取消的、已发给供应商的订单。",
+        "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。"
       }
     }
   },
@@ -5422,6 +5620,7 @@
     },
     "lede": {
       "watching": "您的企业已经在运营，仓促的改动可能让您损失销售。Lex 会先弄清一周的正常情况。",
+      "testStore": "像这样的企业，Lex 通常会先观察。这是一家测试店铺，所以 Lex 会立即提出更改建议。每一项仍等您同意。",
       "instant": "目前还没有任何改动可能破坏的东西，所以 Lex 从第一次读取起就提出建议。每一项仍等您同意。"
     },
     "override": "{kind, select, shorten {Lex 建议观察 {from, plural, other {# 周}}；您选择了 {to, plural, other {# 周}}。} other {Lex 建议观察 {from, plural, other {# 周}}；您要求延长到 {to, plural, other {# 周}}。}}",
@@ -5448,6 +5647,7 @@
       "fewOrders": "目前几乎还没有订单",
       "noRevenue": "还没有销售",
       "noStaff": "企业里没有其他人工作",
+      "testStore": "已标记为我们自己的测试店铺",
       "noAds": "没有投放付费广告",
       "new": "经营不到三个月",
       "notTrading": "尚未开始经营",
@@ -5752,6 +5952,73 @@
       "planned": "计划中",
       "overdue": "已过期",
       "outside": "{count, plural, other {另有 # 条不在这几周内}}"
+    },
+    "plain": {
+      "title": "还没有帖子。Lex 会围绕这些来规划",
+      "lede": "选择您的帖子用途，Lex 会提出接下来四周的帖子，每篇都写好草稿。在您批准之前不会发布任何内容。",
+      "knows": "Lex 已经知道的",
+      "busy": {
+        "now": "<b>您最忙的 {weeks, plural, other {# 周}}正在进行。</b>去年 {start} 至 {end} 的销量约为平常一周的 {times} 倍，共 {total}。",
+        "ahead": "<b>您最忙的 {weeks, plural, other {# 周}}即将到来。</b>去年 {start} 至 {end} 的销量约为平常一周的 {times} 倍，共 {total}。"
+      },
+      "seller": {
+        "withNext": "<b>{name} 是买得最多的。</b>在您店铺最近测量的一个月内售出 {sold} 件；其次是 {next}，{nextSold} 件。",
+        "one": "<b>{name} 是买得最多的。</b>在您店铺最近测量的一个月内售出 {sold} 件。"
+      },
+      "ads": {
+        "lasting": "<b>您所在行业中持久的内容：</b>{name} 的广告已投放 {days} 天。开头是“{hook}”"
+      },
+      "quiet": {
+        "after": "<b>随后是较淡的几周。</b>去年 {start} 至 {end} 的销量比平常一周约低 {under}%。"
+      },
+      "from": {
+        "seasons": "来自您一年的销售 · 季节与组合",
+        "shopify": "由您的店铺测量 · 事实表",
+        "ads": "来自 Meta 广告资料库，读取于 {day} · 广告与视频",
+        "adsUndated": "来自 Meta 广告资料库 · 广告与视频"
+      }
+    },
+    "call": {
+      "label": "与您以往的视频相比，第 {day} 天：",
+      "word": {
+        "winner": "胜出",
+        "rework_body": "需改",
+        "rework_hook": "需改",
+        "drop": "放弃",
+        "ordinary": "一般",
+        "too_early": "太早"
+      },
+      "means": {
+        "winner": "做两到三个变体。",
+        "rework_body": "传播开了，但大家没有互动：保留开场，修改后面的内容。",
+        "rework_hook": "看到的人有互动，但没有传播开：保留后面的内容，修改开场。",
+        "drop": "一周后两项都低于您的平常水平：放弃这个角度。",
+        "ordinary": "与平常差不多。",
+        "too_early": "等到有 {count} 个以往视频在相同天数被测量后，我再判断。"
+      }
+    },
+    "market": {
+      "clock": "帖子发布时间",
+      "hourLabel": "帖子发布的钟点",
+      "zoneLabel": "帖子遵循的时区",
+      "zoneTime": "{city} 时间",
+      "why": {
+        "owner": "您的选择",
+        "buyersOnly": "您在 {country} 的买家的时间",
+        "buyersMost": "{country} 大多数人居住的地方；如果您的买家在别处，请选择其他时区",
+        "business": "您自己的时区：告诉我您向哪些国家销售，我就按买家的时间安排",
+        "none": "还没有时区：请告诉我您向哪些国家销售"
+      },
+      "save": "保存",
+      "saved": "已保存。新帖子会按这个时间安排；已在等待的帖子保留原时间。",
+      "sellTo": "广告会展示给 {countries} 的所有人，即您销售的国家。每条广告都可以另选国家。",
+      "sellToOperates": "在您说明买家在哪里之前，广告会在您经营所在的 {countries} 展示。",
+      "sellToUnknown": "我还不知道您的买家在哪里，所以无法定向广告。",
+      "askLink": "说明您向哪些国家销售",
+      "adWhere": "此广告展示于",
+      "adAll": "您销售的所有国家",
+      "adOther": "其他国家",
+      "adOtherLabel": "国家名称"
     }
   },
   "customers": {
@@ -6013,7 +6280,8 @@
       "voice": "您的原话",
       "post": "您的帖子",
       "competitor": "竞争对手",
-      "ad": "细分市场广告"
+      "ad": "细分市场广告",
+      "trend": "趋势"
     },
     "notice": {
       "readNow": "刚刚读取了广告资料库。",
@@ -6090,7 +6358,59 @@
       "proposing": "正在提议…",
       "make": "制作这个",
       "watching": "观察将持续到 {day}；在此之前不会提议任何内容。",
-      "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。"
+      "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。",
+      "opening": "开场：{name}"
+    },
+    "trend": {
+      "title": "或者从一个趋势开始",
+      "lede": "描述一个大家已经熟悉的形式，我会写两到三个版本，以它开场，再转到您的产品。请用文字描述：我从不使用其他创作者的视频、面孔或名字。",
+      "name": "趋势名称",
+      "namePlaceholder": "例如：Pinterest 与现实",
+      "format": "其中发生了什么",
+      "formatPlaceholder": "例如：一张完美的照片，旁边是真实而凌乱的尝试",
+      "firstSeen": "首次看到",
+      "firstSeenNote": "趋势几天内就会消退，所以我只为最近 {days} 天内首次看到的趋势撰写。",
+      "sound": "声音",
+      "sounds": {
+        "business_library": "已获品牌使用授权的音乐",
+        "original_audio": "您自己的音频",
+        "voice_only": "仅人声，无音乐"
+      },
+      "soundNote": "大多数热门歌曲未获品牌使用授权，使用这类歌曲的视频无法加推。",
+      "write": "撰写趋势桥接",
+      "writing": "正在撰写…",
+      "cardTrend": "趋势：{name}，首次看到于 {day}",
+      "transition": "转场：{name}",
+      "bridge": "转折：{bridge}",
+      "transitions": {
+        "object_match": "物体匹配剪辑",
+        "palm_cover": "手掌遮镜",
+        "whip_pan": "甩镜",
+        "beat_drop": "卡点换景",
+        "throw_catch": "抛接",
+        "freeze_fakeout": "定格转折"
+      },
+      "audio": {
+        "show": "查看 Instagram 上的热门",
+        "loading": "正在读取…",
+        "lede": "Instagram 上当前的热门音乐，已获广告授权的曲目排在前面。只有这些曲目可以保留在您加推的视频中。",
+        "cleared": "已获广告授权",
+        "notCleared": "未获广告授权",
+        "unknown": "广告授权未知",
+        "use": "使用",
+        "listen": "试听",
+        "none": "Instagram 目前没有列出热门音乐。",
+        "notConnected": "请先连接用于发布的 Instagram：列表通过它读取。",
+        "refused": "Instagram 没有回应：{why}"
+      }
+    },
+    "patterns": {
+      "problem": "问题",
+      "result_first": "先看结果",
+      "contrarian": "唱反调",
+      "pov": "第一视角",
+      "silent_demo": "无声演示",
+      "trend_bridge": "趋势桥接"
     },
     "video": {
       "label": "AI 视频",
@@ -7660,6 +7980,14 @@
       "confirm": "请回复此邮件，确认订单、价格和交货日期。",
       "closing": "谢谢！\n{business}",
       "footer": "此订单由 AI 助手 ScaleX 准备，并在发送前经企业批准。回复会直接发给企业。",
+      "cancel": {
+        "subject": "取消采购订单 {number}",
+        "intro": "{business} 请您取消于 {day} 发给您的采购订单 {number}。",
+        "reasonHead": "原因：",
+        "replacement": "替代它的新订单将另行通过邮件发送。",
+        "confirm": "请回复此邮件确认订单已取消，并告知其中是否已有货物发出或已开具发票。",
+        "footer": "此取消通知由 AI 助手 ScaleX 准备，并在发送前经企业批准。回复会直接发给企业。"
+      },
       "doc": {
         "title": "采购订单 {number}",
         "prepared": "{business} · 准备于 {day}",
@@ -7677,7 +8005,7 @@
         "unit": "单价（预计）",
         "lineTotal": "小计",
         "toConfirm": "待确认",
-        "foot": "由 ScaleX 准备。ScaleX 从不修改、取消或支付订单。"
+        "foot": "由 ScaleX 准备。ScaleX 仅在企业批准后才会取消订单，且从不支付订单。"
       }
     }
   },
@@ -7897,7 +8225,8 @@
       "sameDay": "当天",
       "days": "{count, plural, other {# 天}}",
       "sameDayTo": "当天至{count, plural, other { # 天}}",
-      "range": "{low}-{high, plural, other {# 天}}"
+      "range": "{low}-{high, plural, other {# 天}}",
+      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}"
     },
     "tight": {
       "quarterly": "{label}（{amount}，按季度）",
@@ -10218,6 +10547,25 @@
       "sameId": "副本是同一个文件，报文 ID 相同（{id}）：如果银行已经见过它，应当会拒绝。",
       "confirm": "我已查看银行：再次下载同一文件",
       "erased": "无法再次生成此文件：其中一笔付款的银行信息已被清除。"
+    },
+    "plain": {
+      "title": "{day} 有 {amount} 的账单到期",
+      "lede": "来自您列出的成本。Lex 可以把每一项准备成一笔付款，由您批准，然后在您自己的银行付款。ScaleX 无法转移资金。",
+      "payer": {
+        "need": "首先是付款账户：Lex 需要一次您的银行登记的名称和 IBAN。",
+        "go": "添加您的银行信息"
+      },
+      "due": {
+        "title": "即将到期",
+        "meta": "按 Lex 的假设，每月成本在每月第一天，每季度成本在季度第一天；准备时可以修改日期",
+        "when": "时间",
+        "what": "项目",
+        "amount": "金额",
+        "prepare": "准备",
+        "unnamed": "您列表中的一项成本",
+        "quarterly": "每季度：您没有提供日期，因此 Lex 假设为季度第一天",
+        "other": "准备其他付款"
+      }
     }
   },
   "ladder": {
@@ -10274,6 +10622,7 @@
     "capability": {
       "meta_publish": "Facebook 和 Instagram 帖子",
       "tiktok_publish": "TikTok 帖子",
+      "instagram_publish": "Instagram 帖子（使用 Instagram 登录）",
       "meta_ads": "Facebook 和 Instagram 广告",
       "tiktok_ads": "TikTok 广告",
       "google_ads": "Google Ads",
@@ -11847,7 +12196,8 @@
         "started": "您已经开始了：从上次停下的地方继续。",
         "withLex": "和 Lex 聊一聊",
         "withForm": "填写表单",
-        "both": "Lex 会在对话中问同样的问题。两种方式填写的是同一张事实表，您可以随时切换。"
+        "both": "Lex 会在对话中问同样的问题。两种方式填写的是同一张事实表，您可以随时切换。",
+        "withRecon": "从我的网站读取"
       },
       "diagnosis": {
         "title": "您的第一份诊断",
@@ -11896,5 +12246,35 @@
       "body": "手机提醒、每周摘要和登录链接不受影响。",
       "button": "停止这些邮件"
     }
+  },
+  "recon": {
+    "kicker": "开始使用",
+    "title": "从网上读取我的企业",
+    "lede": "已经在经营了吗？请提供您的网站和其他属于您的页面，例如商家页面或社交主页。ScaleX 会阅读这些页面并建议答案；在保存任何内容之前，由您勾选正确的答案。",
+    "website": "您的网站",
+    "other": "另一个您的页面（可选）",
+    "otherHint": "商家页面、店铺页面或社交主页",
+    "read": "读取我的页面",
+    "reading": "正在读取您的页面…",
+    "skip": "改为回答问题",
+    "promise": "只读取您提供的页面，以及同一网站上的几个常见页面（关于我们、配送、常见问题）。在您按下保存之前，不会保存任何内容。",
+    "found": "从 {pages} 个页面得到 {count} 条建议",
+    "nothingRead": "这些页面都无法读取。请检查地址，或改为回答问题。",
+    "offers": "您的页面在售的商品",
+    "noPrice": "页面上没有标价",
+    "otherCurrency": "页面上以 {currency} 标价，因此价格由您填写",
+    "pagesSkipped": "未读取的页面",
+    "record": "保存已勾选的 {count} 条答案",
+    "recording": "正在保存…",
+    "recordNote": "取消勾选任何不正确的内容。访谈只会询问剩下的问题，之后也可以修改任何答案。",
+    "recorded": "已保存 {count} 条答案",
+    "notRecorded": "有 {count} 条已经有答案或不适用，因此保持不变。",
+    "continue": "继续访谈",
+    "failed": "没有成功。请稍后再试。",
+    "yes": "是",
+    "no": "否",
+    "addLink": "再添加一个页面",
+    "removeLink": "移除",
+    "linksFull": "一次读取最多就是这么多页面。"
   }
 }

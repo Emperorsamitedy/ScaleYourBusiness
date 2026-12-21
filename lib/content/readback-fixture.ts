@@ -217,7 +217,13 @@ export async function fxSnapshots(
   platform: "facebook" | "instagram",
   postId: string,
   publishedDay: string,
-  byAge: readonly { age: number; views?: number; reach?: number; interactions?: number }[],
+  byAge: readonly {
+    age: number;
+    views?: number;
+    reach?: number;
+    interactions?: number;
+    shares?: number;
+  }[],
 ) {
   const dimensions = { platform, platform_post_id: postId };
   const rows = byAge.flatMap((s) =>
@@ -226,6 +232,7 @@ export async function fxSnapshots(
         ["content.views.daily", s.views],
         ["content.reach.daily", s.reach],
         ["content.interactions.daily", s.interactions],
+        ["content.shares.daily", s.shares],
       ] as const
     ).flatMap(([metric, v]) =>
       v === undefined

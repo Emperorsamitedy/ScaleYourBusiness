@@ -14,13 +14,16 @@ import {
   fieldRecords,
   intakeEvents,
   ladderEvents,
+  modeDecisions,
   users,
 } from "../../db/schema";
+import { careState } from "../care/day-zero";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
+import { latestDecision, modeInForce } from "../mode/service";
 import { writeField } from "../profile/field-store";
 import { authorize, setStation, startShadowPeriod, stationOf } from "./ladder";
 import {
@@ -35,6 +38,7 @@ const created: { account_id: string; profile_id: string }[] = [];
 
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);
+  await db.delete(modeDecisions).where(inArray(modeDecisions.profile_id, ids));
   await db.delete(ladderEvents).where(inArray(ladderEvents.profile_id, ids));
   await db.delete(capabilityStations).where(inArray(capabilityStations.profile_id, ids));
   await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));
@@ -110,6 +114,40 @@ describe("a marked test store", () => {
     await unmarkTestStore({ profileId: s.profile_id, actor: "Sam" });
     expect(await isTestStore(s.profile_id)).toBe(false);
     expect(await stationOf(s.profile_id, "meta_publish")).toBe(2);
+  });
+});
+
+describe("the watch (TS-4)", () => {
+  async function watched() {
+    const s = await newSoleTrader();
+    await db.insert(modeDecisions).values({
+      profile_id: s.profile_id,
+      mode: "watching",
+      watch_weeks: 8,
+      inputs: { reasons: [] },
+      reasoning: "fixture",
+      confidence: "0.900",
+      review_at: new Date(Date.now() + 56 * 86_400_000).toISOString(),
+    });
+    return s;
+  }
+
+  it("is skipped by a marked store, with the stored decision left as it was", async () => {
+    const s = await watched();
+    await mark(s.email);
+    expect((await careState(s.profile_id))?.watch_ends_at).toBeNull();
+    expect(await modeInForce(s.profile_id)).toMatchObject({ mode: "instant", test_store: true });
+    expect(await latestDecision(s.profile_id)).toMatchObject({ mode: "watching", watch_weeks: 8 });
+  });
+
+  it("holds an unmarked business, and comes back when the mark is removed", async () => {
+    const s = await watched();
+    expect((await careState(s.profile_id))?.watch_ends_at).not.toBeNull();
+    expect((await modeInForce(s.profile_id))?.mode).toBe("watching");
+    await mark(s.email);
+    await unmarkTestStore({ profileId: s.profile_id, actor: "Sam" });
+    expect((await careState(s.profile_id))?.watch_ends_at).not.toBeNull();
+    expect((await modeInForce(s.profile_id))?.mode).toBe("watching");
   });
 });
 

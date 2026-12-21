@@ -59,6 +59,7 @@ import {
   DISCLOSED_TEXT_FIELD,
   FB_POST_METRICS,
   IG_POST_METRICS,
+  IG_POST_METRICS_BASE,
   META_EXEC_MAX_ATTEMPTS,
   META_EXEC_REQUESTS,
   META_READBACK_REQUESTS,
@@ -342,6 +343,8 @@ describe("rules 13 and 18 — what the connector can send", () => {
       // P3-23a, added deliberately: the per-post readback, GET only.
       page_post_insights: { method: "GET", path: "/{post_id}/insights" },
       ig_media_insights: { method: "GET", path: "/{ig_media_id}/insights" },
+      // TB-4, added deliberately: Instagram's trending audio, a GET that lists tracks.
+      ig_audio: { method: "GET", path: "/ig_audio" },
       // P3-54, added deliberately: ad creation on the ad account's own edges, all PAUSED…
       advideo_upload: { method: "POST", path: "/act_{ad_account_id}/advideos" },
       adset_create: { method: "POST", path: "/act_{ad_account_id}/adsets" },
@@ -453,7 +456,15 @@ describe("rules 13 and 18 — what the connector can send", () => {
     const exec = createMetaExecution({
       fetch: async () => ({ status: 500, json: async () => ({}) }),
     });
-    expect(Object.keys(exec).sort()).toEqual(["ads", "login", "publish", "readback", "verifier"]);
+    // TB-4: `audio` reads Instagram's trending tracks (GET /ig_audio) and publishes nothing.
+    expect(Object.keys(exec).sort()).toEqual([
+      "ads",
+      "audio",
+      "login",
+      "publish",
+      "readback",
+      "verifier",
+    ]);
     // The seam has no default transport: its fetch is a required argument.
     const source = readFileSync(self, "utf8");
     expect(source).toMatch(/export function instagramPublishForTests\(\s*fetch: MetaExecFetch,/);
@@ -487,7 +498,13 @@ describe("rules 13 and 18 — what the connector can send", () => {
     expect(check).toBeGreaterThan(0);
     expect(check).toBeLessThan(helper.indexOf("ctx.fetch(url, init)"));
     // One function makes Instagram containers, and it sets is_ai_generated last.
-    expect(source.match(/"ig_container",/g)).toHaveLength(1);
+    // (INSTAGRAM_LOGIN_REQUESTS only names the request for the fence; it sends nothing.)
+    const fenceList = source.slice(
+      source.indexOf("export const INSTAGRAM_LOGIN_REQUESTS"),
+      source.indexOf("]);", source.indexOf("export const INSTAGRAM_LOGIN_REQUESTS")),
+    );
+    expect(fenceList).toContain('"ig_container",');
+    expect(source.replace(fenceList, "").match(/"ig_container",/g)).toHaveLength(1);
     const maker = source.slice(source.indexOf("async function igContainer("));
     expect(maker.slice(0, maker.indexOf("\n}\n"))).toContain(
       '{ ...params, is_ai_generated: "true" }',
@@ -563,7 +580,8 @@ describe("P3-23a — the readback reads only, under the readback scopes only", (
     for (const metric of [...IG_POST_METRICS, ...FB_POST_METRICS]) {
       expect(metric).not.toMatch(/_unique$|impressions/);
     }
-    expect([...IG_POST_METRICS]).toEqual(["views", "reach", "total_interactions"]);
+    expect([...IG_POST_METRICS]).toEqual(["views", "reach", "total_interactions", "shares"]);
+    expect([...IG_POST_METRICS_BASE]).toEqual(["views", "reach", "total_interactions"]);
     expect([...FB_POST_METRICS]).toEqual(["post_media_view", "post_reactions_by_type_total"]);
     // The failing case the check exists for.
     expect("post_impressions_unique").toMatch(/_unique$|impressions/);
@@ -577,8 +595,16 @@ describe("P3-23a — the readback reads only, under the readback scopes only", (
           { name: "reach", period: "lifetime", total_value: { value: 80 } },
         ],
       }),
-    ).toEqual({ views: 120, reach: 80, interactions: null });
-    expect(parseIgInsights({ data: [] })).toEqual({ views: null, reach: null, interactions: null });
+    ).toEqual({ views: 120, reach: 80, interactions: null, shares: null });
+    expect(parseIgInsights({ data: [] })).toEqual({
+      views: null,
+      reach: null,
+      interactions: null,
+      shares: null,
+    });
+    expect(
+      parseIgInsights({ data: [{ name: "shares", period: "lifetime", values: [{ value: 14 }] }] }),
+    ).toMatchObject({ shares: 14 });
     expect(
       parseFbPostInsights({
         data: [
@@ -586,10 +612,41 @@ describe("P3-23a — the readback reads only, under the readback scopes only", (
           { name: "post_reactions_by_type_total", values: [{ value: { like: 5, love: 2 } }] },
         ],
       }),
-    ).toEqual({ views: 300, reach: null, interactions: 7 });
+    ).toEqual({ views: 300, reach: null, interactions: 7, shares: null });
     expect(
       parseFbPostInsights({ data: [{ name: "post_media_view", values: [{ value: -1 }] }] }),
-    ).toEqual({ views: null, reach: null, interactions: null });
+    ).toEqual({ views: null, reach: null, interactions: null, shares: null });
+  });
+
+  it("HW-4: a post Meta won't give shares for is asked once more without them, never losing its figures", async () => {
+    const asked: string[] = [];
+    const fetch: MetaExecFetch = async (raw) => {
+      const metric = new URL(raw).searchParams.get("metric") ?? "";
+      asked.push(metric);
+      if (metric.includes("shares")) {
+        return metaError(
+          100,
+          "The Media Insights API does not support the shares metric for this media product type",
+        ) as never;
+      }
+      return metaJson(200, {
+        data: [
+          { name: "views", values: [{ value: 50 }] },
+          { name: "reach", values: [{ value: 40 }] },
+          { name: "total_interactions", values: [{ value: 6 }] },
+        ],
+      }) as never;
+    };
+    const exec = createMetaExecution({ fetch, sleep: async () => {} });
+    const out = await exec.readback.read(
+      { access_token: "EAAFakeToken", page_id: null, ig_user_id: "1", ad_account_id: null },
+      [{ platform: "instagram", platform_post_id: "17900000000000099", reel: false }],
+      "acct",
+    );
+    expect(asked).toEqual([IG_POST_METRICS.join(","), IG_POST_METRICS_BASE.join(",")]);
+    expect(out[0]!.insights).toEqual({
+      figures: { views: 50, reach: 40, interactions: 6, shares: null },
+    });
   });
 });
 

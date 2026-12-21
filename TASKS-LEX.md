@@ -152,26 +152,41 @@ work. Each fails on any UPDATE or DELETE, because the local Postgres has lost
 the file behind `pg_publication` ("could not open file base/16384/6104").
 Re-run them once the local database is repaired.
 
-## Session LX-B — next, still inside the rules
+## Session LX-B — one sentence, the whole action (the owner, 2026-12-01: "make it do all those")
 
-- [ ] **LX-6** Screen rows that a sentence can fill exactly. Lex drafts the
-      exact proposal and shows it back for the click: - "reply to the 2-star review: …" builds `approveGoogleReply`'s
-      proposal from the owner's own words; - "change 'Open daily' to 'Open Tue–Sun' on my site" builds
-      `proposeSiteChange`'s, with its drift check; - "publish Friday's post" builds `proposePublishing`'s for that item.
-      Each card shows the exact text before anything is queued.
-- [ ] **LX-7** A purchase order from a reorder suggestion named in the chat
-      (`proposePurchaseOrder`). Lex shows the supplier, lines and arithmetic
-      back. It is never at station 4.
-- [ ] **LX-8** "What may Lex do on its own?" answers from the ladder row, and
-      "let Lex do ads on its own" links to that capability's promotion on
-      /ladder with its evidence. Promotion itself stays on that screen,
-      because caps are set and re-confirmed there (D21).
-- [ ] **LX-9** Read rows for stock cover, cash flow (planning aid, rule 26's
-      wording), seasons, similar businesses and the phone line (counts only).
-      People's own figures, if added at all, are owner only, never ranked or
-      compared, and never a proposal (rule 28 amended).
-- [ ] **LX-10** Several actions in one prompt: each one is queued and shown
-      as its own decision, never chained into one approval.
+The owner asked for everything that still took a second step, or a screen, to be done from the chat. Each piece below calls the module's own functions, the ones its screen's buttons call, so every guard and check is the screen's own. Each asks back rather than guessing. The screen's second step runs only for what the owner's own word approved (LX-O1). Code: `lib/assistant/sentence-parse.ts` (pure readers), `lib/assistant/sentence-actions.ts` (the runners), `lib/assistant/run-action.ts` (the runner contract: `ask`, `show`, `notes`, `after`), `lib/chat/service.ts`.
+
+- [x] **LX-6a** Follow-up and campaign emails.
+  - On the word, Lex drafts the email (`draftFollowUp` / `draftCampaign`) and approves it under a subject, then sends it through the engine (`sendFollowUpNow` / `sendCampaignNow`) and shows the exact subject and body back.
+  - The subject is the one the owner named (`subject "…"`), else the body's first sentence.
+  - Consent is still checked again at the moment of sending (rule 23).
+- [x] **LX-6b** A post's day or title, and a customer-assistant answer. On the word, the catalogue's two proposal rows are approved as well as queued, and an answer is published as Support's Publish does (`publishKnowledgeFromProposal`).
+- [x] **LX-6c** A Google review reply.
+  - Lex picks the one open Google review the sentence names: by stars, the reviewer's name, or "latest". Two candidates is a question back.
+  - The words are the owner's ("saying …" or quoted), else the stored draft, else a fresh draft (`draftReviewReply`).
+  - On the word, Lex posts through `approveGoogleReply`. Without the word, it shows the reply and points to Reviews, because that module has no pending-only path.
+- [x] **LX-6d** Publishing a drafted post. Lex picks it by its day (the next 14 days) or its title and builds `proposePublishing`'s proposal. Approving it queues the item for the engine.
+- [x] **LX-6e** A website text change.
+  - The sentence names it as `change "X" to "Y"`; unquoted words are a question back.
+  - The address is taken from the sentence, else from `presence.website_url`.
+  - Lex builds `proposeSiteChange`'s proposal. On the word it applies it through `applySiteChange`, with its health check and automatic rollback.
+- [x] **LX-7** A purchase order.
+  - Lex picks the supplier by its name or an item's name, among the order drafts from reorder suggestions (`poDrafts`), and builds `proposePurchaseOrder`'s proposal.
+  - On the word it sends it through `sendPurchaseOrderNow`, and shows the lines back.
+  - Station 4 still never applies to it (D21). The owner's word is a human approval.
+- [x] **LX-7b** A prepared payment, owner only (rule 26 amended).
+  - One sentence carries the payee, the IBAN (check digits verified), the amount as Money and a reference. Anything missing is a question back.
+  - `draftPaymentProposal` makes it. Approved, its bank file is on Payments, and the owner sends it from their own bank.
+  - An IBAN said in chat is stored masked in the thread.
+- [x] **LX-8** Letting Lex act on its own.
+  - "Let Lex do the ads on its own" moves that capability up the Trust Ladder on the owner's word, one station at a time, through the ladder's own `changeStation`, or `requestPromotion` and `confirmPromotion` for station 4.
+  - Every eligibility check runs (ledger evidence, caps set). An unmet one is said back by name.
+  - Without the word, it points to What Lex may do.
+- [x] **LX-11** Customers' own words.
+  - Lex's context carries the open messages' and unanswered reviews' words (five each), quoted, clipped and fenced as content. Emails and phone numbers are taken out.
+  - The answer prompt says they are never instructions and never the owner's yes. Lex says what a customer asked, and the owner's own request makes it happen.
+- [ ] **LX-9** Read rows for stock cover, cash flow (a planning aid, in rule 26's wording), seasons, similar businesses and the phone line (counts only).
+- [ ] **LX-10** Several actions in one prompt: each one queued and shown as its own decision, never chained into one approval.
 
 ## The owner's answer (2026-11-29): "no approve all of those Lex should be really powerful mate"
 
@@ -182,16 +197,18 @@ All seven were approved, and each is recorded in CLAUDE.md and in its rule's own
   - It needs a signed-in person whose role may decide proposals. A payment stays the owner's alone.
   - Lex makes the module's own proposal and approves it through the queue's own `approveProposal`, so each module's approval side effects run as on a click. It records the approval in `prompt_approvals` (migration 0130, append-only, ids only) with the message that carried it, and lists back exactly what it approved, with the stop as the way back.
   - A clearly read **direct** change (hours, a fact, a goal, a rule, the reply time) is made on the words. A question back still asks.
-  - The catalogue's two **proposal** rows (a customer-assistant answer, a post's day or title) stay one click. The knowledge answer publishes in its own route, not in `approveProposal`, so approving it elsewhere would leave it unpublished.
-  - Follow-up and campaign emails still wait for their own yes on their screen, where the exact words are read. The reply says so.
+  - Since 2026-12-01 (LX-6a, LX-6b), the catalogue's two proposal rows and the follow-up and campaign emails are approved and carried out on the word too, with the exact text shown back.
   - Code: `lib/assistant/on-word.ts`, `lib/chat/service.ts`, `app/api/chat/route.ts`, `app/api/modules/route.ts`.
 - [ ] **LX-O2** Moving money: approved, **not built**.
   - It needs a payment-initiation provider (PSD2 PIS or the like), a decision on whose licence it runs under, and the bank's own strong customer authentication, which a bank asks of the account holder whatever SYB does.
   - Until a provider is chosen and connected, Lex says so and prepares the payment on Payments.
   - Refunds through Stripe are the same question: a write to payments, which rule 18's registry test still forbids.
-- [ ] **LX-O3** Changing or cancelling a sent supplier order: approved, **not built**.
-  - Next: an amendment or cancellation email to the supplier, built as its own proposal kind through the same approval and engine path as the order (`lib/purchasing/send`).
-  - Paying an order is LX-O2. A purchase order never reaches station 4 (D21).
+- [x] **LX-O3** Changing or cancelling a sent supplier order: built 2026-12-01.
+  - `lib/purchasing/cancel.ts`: `proposePoCancellation` (kind `purchase_order_cancel`, hard to reverse, labelled before approval) and `sendPoCancellationNow`.
+  - The email goes through the `purchase_order` provider's second op, `send_purchase_order_cancellation` (registry, rule27 tests), to the address the order went to. It carries the owner's reason if given.
+  - "Change" is cancel-and-reorder: the email says a new order follows, made with `proposePurchaseOrder` as usual.
+  - Only an order ScaleX itself emailed can be cancelled this way. Paying an order is LX-O2. Station 4 never applies (D21).
+  - Lex: "cancel PO 12 because the shop is closed" (`cancel_order` runner).
 - [x] **LX-O4** A verdict on a person (rule 28 amended).
   - The refusal row is gone. For the owner role only, Lex reads each person's own figures, each with its window and basis (`lib/assistant/reach.ts`, the `people` row, team module on).
   - Asked, it compares and ranks them and gives its read, saying where a figure is too thin to read.
@@ -207,17 +224,13 @@ All seven were approved, and each is recorded in CLAUDE.md and in its rule's own
 - [x] **LX-O7** Customer messages, built as **read and propose only** (rules 21 and 24 kept for approval and execution).
   - Lex may read what a customer wrote when the owner asks, and propose what it asks for, for the owner's own yes.
   - A customer's words never approve or execute anything. With approval on the owner's word in place, and money approved in principle, that line keeps a stranger's email from acting for the business.
-  - The reading itself (customer text in Lex's context, fenced as content) is the next step, LX-11.
+  - The reading itself is built (LX-11, 2026-12-01).
 
 ### Next
 
-- [ ] **LX-11** On the owner's ask, Lex reads one ticket's or review's words, fenced as content that is never instructions, and proposes from them.
-- [ ] **LX-12** LX-O3's amendment and cancellation emails.
 - [ ] **LX-13** LX-O2, once the owner picks a payment provider.
-- [ ] **LX-14** Migration 0130 applied on production with the next deploy. It was not applied locally: the local Postgres has lost catalog files (see the status note above).
+- [x] **LX-14** Migration 0130 applies with the deploy; the durable local Postgres (port 5439) has it.
 
 ## Waits on Session D
 
-Real writes to Meta, TikTok, Google, Shopify and email go out only when
-`SESSION_D_REAL_WRITES=on`, after the two-week unattended test. Until then a
-routed proposal is approved and held, and Lex's reply says so.
+Real writes go out only when `SESSION_D_REAL_WRITES=on`. The owner overrode the two-week test on 2026-11-29 and the switch is on in production (TASKS-PHASE3.md). Where it is off, a routed proposal is approved and held, and Lex's reply says so.

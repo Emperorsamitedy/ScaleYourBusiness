@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: trFor(locale, "landingV2")("meta.title"),
     description: trFor(locale, "landingV2")("hero.lede"),
+    alternates: { canonical: "/" },
   };
 }
 

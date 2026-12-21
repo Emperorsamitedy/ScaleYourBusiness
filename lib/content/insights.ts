@@ -68,6 +68,7 @@ export const POST_METRICS = [
   "content.views.daily",
   "content.reach.daily",
   "content.interactions.daily",
+  "content.shares.daily",
 ] as const;
 
 export type PostReadbackSkip =
@@ -92,6 +93,7 @@ const FIGURE_METRIC: Readonly<Record<keyof PostFigures, (typeof POST_METRICS)[nu
   views: "content.views.daily",
   reach: "content.reach.daily",
   interactions: "content.interactions.daily",
+  shares: "content.shares.daily",
 };
 
 /** Pure: one post's figures as observations for the day read. Null figures write nothing. */

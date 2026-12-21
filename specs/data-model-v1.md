@@ -265,6 +265,8 @@ interface IdentitySection {
 
 `sells` is the single most consequential field in the schema. It determines which of the 1.4.x branches exist at all, and it feeds the mode decision. It is asked early and its answer is confirmed rather than assumed when later answers contradict it — for example, an owner who selects "services" but then describes holding inventory triggers a reconciliation prompt.
 
+**Where the buyers are (bank 1.10.0, D108).** `customers.countries` is question 1.1c, "Which countries do you sell to?", free text naming each country (important, cost 1, I-don't-know allowed). A business can operate in one country and sell to others: the team's own test stores are registered in Hungary and sell only to the US. It is read by `lib/market/buyers.ts` into ISO alpha-2 codes; ads are shown in those countries and briefs written for them, and with no answer `legal.country` stands in, with the screen saying so. Two owner facts set the clock posts go out on: `presence.posting_hour` (0–23, default 10) and `presence.posting_zone` (an IANA zone). With neither, posts follow the buyers' zone: a single-zone country's own, or where most of a several-zone country's people live (`MOST_PEOPLE_ZONE`, named on the screen), else the business's `presence.timezone`, which these never change.
+
 ### 5.3 Offers
 
 The 1.4.x branches and section 3 collapse into one entity with type-specific extensions. A single "offer" table with variants is dramatically easier to query than three parallel structures.

@@ -19,9 +19,14 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
     ...over,
   },
   offer: { text: "A beginner class for two", cites: [] },
+  trend: null,
   hooks: [
     {
       index: 0,
+      pattern: null,
+      pattern_name: null,
+      transition: null,
+      bridge: null,
       hook: "Your first bowl, in one afternoon",
       script: "Script one.",
       seconds: 20,
@@ -30,6 +35,10 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
     },
     {
       index: 1,
+      pattern: null,
+      pattern_name: null,
+      transition: null,
+      bridge: null,
       hook: "Date night, but muddy",
       script: "Script two.",
       seconds: 15,
@@ -61,9 +70,8 @@ describe("Session K — an item's creative brief reaches the fallback and the ad
     expect(briefInputOf(null)).toBeNull();
   });
 
-  it("the ad gets the brief's country and its audience in words; an empty brief adds nothing", () => {
+  it("the ad gets the brief's audience in words, never its country (D108); an empty brief adds nothing", () => {
     expect(briefAudienceOf({ brief: brief(), hook: null })).toEqual({
-      location: { country: "IE" },
       interests: "Couples in Dublin looking for a weekend activity",
     });
     expect(briefAudienceOf({ brief: brief({ countries: [] }), hook: null })).toEqual({

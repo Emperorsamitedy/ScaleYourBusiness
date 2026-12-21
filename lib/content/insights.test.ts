@@ -290,7 +290,7 @@ describe("P3-23a — the reads, through the readback scopes only", () => {
   it("postObservations: a null figure is no observation, never a zero", () => {
     const obs = postObservations(
       { platform: "facebook", platform_post_id: "1_2" },
-      { views: 5, reach: null, interactions: 0 },
+      { views: 5, reach: null, interactions: 0, shares: null },
       TODAY,
       NOW.toISOString(),
     );

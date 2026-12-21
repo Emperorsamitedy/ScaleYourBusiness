@@ -4,20 +4,22 @@
 // The team's own dropshipping test stores are new and unregistered, which is
 // exactly what two of the ladder's rules hold back: the v1 spec §4.2 keeps a
 // new business in shadow for 30 days, and the multi-market spec §C keeps a
-// sole trader at station 2 for good. A three-to-four-week test of what SYB
+// sole trader at station 2 for good. A three-to-four-week test of what ScaleX
 // does would end before either let one real action through.
 //
 // A business an operator marks here, on /ops with their name and a reason,
-// is exempt from those two rules and from nothing else:
+// is exempt from those two rules, its report needs no payment (D106,
+// app/api/report/route.ts), and it skips the watch (TS-4, D107, the owner
+// 2026-12-12; lib/mode/service.ts modeInForce). Nothing else is loosened:
 //   - rule 12 holds: every action still needs its recorded yes;
-//   - the tier's ceiling, the emergency stop, the watching block, the
-//     ComplianceGate, SESSION_D_REAL_WRITES and each write consent hold;
+//   - the tier's ceiling, the emergency stop, the ComplianceGate,
+//     SESSION_D_REAL_WRITES and each write consent hold;
 //   - a station is still raised only on the ledger's evidence, so a marked
 //     store sits at station 3 (asks first), never 4, until it has earned it.
 //
 // The mark is three columns on the business (who, when, why), set and
 // cleared only through this module, and every change is logged. It is not a
-// fact about the business (no Field<T>): it is how SYB treats its own test.
+// fact about the business (no Field<T>): it is how ScaleX treats its own test.
 
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { db } from "../../db";

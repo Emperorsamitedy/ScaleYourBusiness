@@ -1,7 +1,7 @@
 {
-  "about": "French words for question bank 1.9.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "French words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "fr-FR",
-  "bank_version": "1.9.0",
+  "bank_version": "1.10.0",
   "questions": {
     "1.1": {
       "prompt": "Quel est le nom de l’entreprise ?"
@@ -9,6 +9,10 @@
     "1.1b": {
       "prompt": "Dans quel pays l’entreprise exerce-t-elle son activité ?",
       "help_text": "Cela détermine la fiscalité, les règles publicitaires et les obligations en matière de protection des données."
+    },
+    "1.1c": {
+      "prompt": "Dans quels pays vendez-vous ?",
+      "help_text": "Où sont vos clients, si ce n’est pas seulement là où l’entreprise exerce. Les publicités y sont montrées et les publications partent à leur heure de la journée. Nommez chaque pays, séparés par des virgules."
     },
     "1.2": {
       "prompt": "De quel type d’entreprise s’agit-il ?"

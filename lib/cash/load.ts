@@ -35,6 +35,7 @@ import {
   BUFFER_KEY,
   CASH_KEY,
   DEBT_KEY,
+  FOUNDED_KEY,
   ORDERS_MONTHLY_KEY,
   PAYMENT_METHODS_KEY,
   PAYMENT_PROVIDER_KEY,
@@ -50,6 +51,13 @@ interface Group {
   metric: MetricKey;
   currency: string | null;
   values: Map<string, number>;
+}
+
+/** An answered date fact as YYYY-MM-DD, or null. */
+function dateOf(f: Field<unknown> | undefined): string | null {
+  if (!f || f.status !== "answered") return null;
+  const v = f.value;
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null;
 }
 
 /** The profile's current facts under the keys the forecast reads. */
@@ -70,6 +78,7 @@ async function currentFacts(profileId: string): Promise<Map<string, Field<unknow
             PAYMENT_METHODS_KEY,
             PAYMENT_PROVIDER_KEY,
             ORDERS_MONTHLY_KEY,
+            FOUNDED_KEY,
           ]),
         ),
       ),
@@ -266,6 +275,7 @@ export async function loadCashInputs(
     payout: {
       provider: codesOf(facts.get(PAYMENT_PROVIDER_KEY))?.[0] ?? null,
       methods: codesOf(facts.get(PAYMENT_METHODS_KEY)),
+      founded: dateOf(facts.get(FOUNDED_KEY)),
     },
     costs: costLines(facts, items),
     offers: offerLines(

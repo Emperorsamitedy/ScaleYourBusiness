@@ -10,7 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { WatchScreen } from "../../components/watch/WatchScreen";
 import { resolveAccess } from "../../lib/auth/access";
 import { logSafeError } from "../../lib/core/log-safe";
-import { latestDecision } from "../../lib/mode/service";
+import { modeInForce } from "../../lib/mode/service";
 import { loadOutside } from "../../lib/signals/outside";
 import type { OutsideView } from "../../lib/signals/view";
 import { daySpan } from "../../lib/signals/view";
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 async function reading(): Promise<WatchReading | null> {
   const access = await resolveAccess();
   if (!access) return null;
-  const w = watchDays(await latestDecision(access.profile_id), new Date());
+  const w = watchDays(await modeInForce(access.profile_id), new Date());
   if (!w) return null;
   const read = await loadWatchReading(access.profile_id, w.start);
   return { ...read, outside: await holidaysShown(access.profile_id, read) };

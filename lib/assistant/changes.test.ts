@@ -13,7 +13,7 @@
 
 import "dotenv/config";
 import { and, eq, inArray } from "drizzle-orm";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -40,6 +40,7 @@ import { addGoal } from "../content/goals";
 import { haltState, resumeExecutions } from "../execution/engine";
 import type { ScheduleLlm } from "../hours/schedule";
 import { HOURS_KEY, SCHEDULE_KEY } from "../hours/schedule";
+import { loadBank } from "../bank/loader";
 import { bootstrapIntake } from "../intake/service";
 import { readFieldHistory, writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -135,6 +136,12 @@ async function changeLogEntries(profileId: string) {
     .from(decisionLog)
     .where(and(eq(decisionLog.profile_id, profileId), eq(decisionLog.kind, "assistant_change")));
 }
+
+// The answers read the fact sheet, which needs a current bank. CI starts with an
+// empty database and runs the largest files first, so each file loads its own.
+beforeAll(async () => {
+  await loadBank("specs/question-bank-v1.json");
+});
 
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);

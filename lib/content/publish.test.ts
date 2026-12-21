@@ -260,7 +260,8 @@ describe("P3-21a — proposePublishing", () => {
     });
     expect(p!.action).toMatchObject({
       kind: "content_publishing",
-      summary: 'Publish "Autumn menu — facebook" to Facebook on 2026-10-20 at 10:00',
+      summary:
+        'Publish "Autumn menu — facebook" to Facebook on 2026-10-20 at 10:00 (Europe/Budapest)',
       detail: {
         item_id: fb.id,
         platform: "facebook",

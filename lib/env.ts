@@ -293,6 +293,33 @@ export function tiktokPostingEnv(source: EnvSource = process.env): TikTokPosting
   };
 }
 
+/** ScaleX's Instagram app for Instagram's own sign-in (2026-12-15), as the environment holds it. */
+export interface InstagramLoginEnv {
+  /** The INSTAGRAM app id from the Meta dashboard's Instagram product, not META_APP_ID. */
+  app_id: string;
+  app_secret: string;
+  /** INSTAGRAM_REDIRECT_URI when set; otherwise derived from APP_URL or the request's origin. */
+  redirect_uri: string | null;
+  app_url: string | null;
+}
+
+/**
+ * Instagram sign-in (2026-12-15) is offered only when BOTH INSTAGRAM_APP_ID
+ * and INSTAGRAM_APP_SECRET are set. Null otherwise: the card says it isn't
+ * set up yet and every route refuses.
+ */
+export function instagramLoginEnv(source: EnvSource = process.env): InstagramLoginEnv | null {
+  const app_id = source.INSTAGRAM_APP_ID?.trim() ?? "";
+  const app_secret = source.INSTAGRAM_APP_SECRET?.trim() ?? "";
+  if (app_id === "" || app_secret === "") return null;
+  return {
+    app_id,
+    app_secret,
+    redirect_uri: source.INSTAGRAM_REDIRECT_URI?.trim() || null,
+    app_url: appUrl(source),
+  };
+}
+
 export type TikTokAuditStatus = "unaudited" | "audited";
 
 /**

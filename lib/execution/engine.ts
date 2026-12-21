@@ -83,7 +83,7 @@ import { authorize, resumeAll, stopAll } from "../ladder/ladder";
 import { approvedOnWord } from "../assistant/on-word";
 import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
-import { latestDecision } from "../mode/service";
+import { modeInForce } from "../mode/service";
 import { approveWithinLimits, cancelPendingProposals, recordExecution } from "../proposals/service";
 import { recordLimitAction, withinLimits } from "../ladder/limits";
 import type { ExecutionProviderId } from "./scopes";
@@ -429,7 +429,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
 
   // Guard 4 — the watching block (step 67). No decision is also a block:
   // a profile the mode rule has never cleared does not get written for.
-  const decision = await latestDecision(proposal.profile_id);
+  const decision = await modeInForce(proposal.profile_id);
   if (!decision) {
     throw new ExecutionRefused(
       "no_mode_decision",
@@ -894,7 +894,7 @@ export async function undoExecution(args: {
   }
   // The watching block applies to undo like any other write (the comment
   // above said so; the code didn't check — security review 2026-10-17).
-  const decision = await latestDecision(ctx.profile_id);
+  const decision = await modeInForce(ctx.profile_id);
   if (decision?.mode === "watching") {
     throw new ExecutionRefused(
       "watching",

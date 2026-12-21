@@ -25,15 +25,24 @@
 // /content, which goes through the engine's undoExecution like any undo.
 
 import { markLabellingPublished } from "../growth/library";
-import { and, eq, inArray, lt, or, sql } from "drizzle-orm";
+import { and, eq, inArray, lt, ne, or, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   businessProfiles,
+  connections,
   contentItems,
   executions,
   proposals,
   watchActivity,
 } from "../../db/schema";
+import { encryptSecret } from "../connectors/secrets";
+import type { InstagramCalls } from "../execution/providers/instagram";
+import {
+  INSTAGRAM_PROVIDER,
+  InstagramRequestError,
+  parseInstagramCredential,
+  refreshDue,
+} from "../execution/providers/instagram";
 import { logSafeError } from "../core/log-safe";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { pauseExecutionConnection } from "../execution/pause";
@@ -48,6 +57,7 @@ import type {
   PublishPlatform,
   ReconcileOutcome,
 } from "../execution/providers/meta";
+import type { MetaExecutionCredential } from "../execution/providers/meta";
 import { parseMetaExecutionCredential, publishOpFor } from "../execution/providers/meta";
 import { ProposalError, recordExecution } from "../proposals/service";
 import type { ProposalRow } from "../proposals/service";
@@ -55,7 +65,7 @@ import type { MediaStore } from "./media";
 import { vercelBlobStore } from "./media";
 import { supersededByFootage } from "./media-item";
 import { ContentError } from "./plan";
-import { isPublishProposal } from "./publish";
+import { INSTAGRAM_LOGIN_ROUTE, isPublishProposal } from "./publish";
 
 const LABEL: Readonly<Record<PublishPlatform, string>> = {
   facebook: "Facebook",
@@ -136,9 +146,98 @@ export async function releaseMedia(
   }
 }
 
+/** Instagram's own sign-in stopped working: the sentence on the paused connection. */
+export const INSTAGRAM_SIGN_IN_LAPSED =
+  "Instagram's sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connections.";
+
+/**
+ * 2026-12-15: the live instagram_publish credential in the shape the publish
+ * path reads, refreshed when it is due (a 60-day token, refreshed once it
+ * has under 45 days left). The row is locked across read, refresh and
+ * store, so two runs never refresh at once. A token Instagram refuses, or
+ * one past its expiry, pauses the connection with one sentence.
+ */
+export async function instagramLoginCredential(
+  accountId: string,
+  opts: { calls?: Pick<InstagramCalls, "refresh">; now?: Date } = {},
+): Promise<MetaExecutionCredential | { refused: string }> {
+  const now = opts.now ?? new Date();
+  const outcome = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select()
+      .from(connections)
+      .where(
+        and(
+          eq(connections.account_id, accountId),
+          eq(connections.provider, INSTAGRAM_PROVIDER),
+          eq(connections.purpose, "execute"),
+          ne(connections.status, "disconnected"),
+        ),
+      )
+      .limit(1)
+      .for("update");
+    if (!row) {
+      return {
+        refused:
+          "Instagram isn't signed in. Sign in with Instagram on Connections; nothing was sent.",
+      } as const;
+    }
+    if (row.status !== "connected") {
+      return {
+        refused: `The Instagram sign-in is ${row.status}. Sign in again on Connections; nothing was sent.`,
+      } as const;
+    }
+    let cred = parseInstagramCredential(executionSecret(row));
+    if (refreshDue(cred, now)) {
+      try {
+        const calls =
+          opts.calls ?? (await import("../execution/providers/instagram")).instagramCalls;
+        const next = await calls.refresh(cred.access_token, now);
+        cred = {
+          ...cred,
+          access_token: next.access_token,
+          expires_at: next.expires_at,
+          issued_at: now.getTime(),
+        };
+        await tx
+          .update(connections)
+          .set({ encrypted_secret: encryptSecret(JSON.stringify(cred)) })
+          .where(eq(connections.id, row.id));
+      } catch (error) {
+        if (error instanceof InstagramRequestError && error.auth) return { lapsed: true } as const;
+        // Didn't answer: the stored token still works until it expires.
+      }
+    }
+    if (cred.expires_at <= now.getTime()) return { lapsed: true } as const;
+    return {
+      cred: {
+        access_token: cred.access_token,
+        page_id: null,
+        ig_user_id: cred.ig_user_id,
+        ad_account_id: null,
+      } satisfies MetaExecutionCredential,
+    } as const;
+  });
+  if ("refused" in outcome) return { refused: outcome.refused };
+  if ("lapsed" in outcome) {
+    await pauseExecutionConnection({
+      accountId,
+      provider: INSTAGRAM_PROVIDER,
+      failure: { owner_sentence: INSTAGRAM_SIGN_IN_LAPSED, code: null },
+      source: "publish",
+    });
+    return { refused: INSTAGRAM_SIGN_IN_LAPSED };
+  }
+  return outcome.cred;
+}
+
 /** The database behind the Meta publish executor. `store` is the media store (Blob by default). */
-export function dbPublishBackend(opts: { store?: MediaStore } = {}): PublishBackend {
+export function dbPublishBackend(
+  opts: { store?: MediaStore; provider?: "meta_publish" | "instagram_publish" } = {},
+): PublishBackend {
   const store = () => opts.store ?? vercelBlobStore();
+  // 2026-12-15: Instagram's own sign-in shares this database side; only the connection differs.
+  const provider = opts.provider ?? "meta_publish";
   return {
     async item(itemId, profileId) {
       const [row] = await db
@@ -149,6 +248,7 @@ export function dbPublishBackend(opts: { store?: MediaStore } = {}): PublishBack
     },
 
     async credential(accountId) {
+      if (provider === "instagram_publish") return instagramLoginCredential(accountId);
       const row = await activeExecutionConnection(accountId, "meta_publish");
       if (!row) {
         return {
@@ -261,7 +361,7 @@ export function dbPublishBackend(opts: { store?: MediaStore } = {}): PublishBack
     async paused({ account_id, failure, item_id }) {
       await pauseExecutionConnection({
         accountId: account_id,
-        provider: "meta_publish",
+        provider,
         failure,
         itemId: item_id ?? null,
         source: "publish",
@@ -300,6 +400,8 @@ interface PublishDetail {
   item_id?: unknown;
   platform?: unknown;
   target?: unknown;
+  /** "instagram_login" when approved for Instagram's own sign-in (2026-12-15). */
+  route?: unknown;
 }
 
 function detailOf(proposal: Pick<ProposalRow, "action">): PublishDetail {
@@ -344,7 +446,11 @@ export async function publishPlan(
   }
   return {
     plan: {
-      provider: "meta_publish",
+      // 2026-12-15: approved for Instagram's own sign-in, it goes out that way and no other.
+      provider:
+        d.platform === "instagram" && d.route === INSTAGRAM_LOGIN_ROUTE
+          ? "instagram_publish"
+          : "meta_publish",
       op,
       params: { item_id: item.id, platform: d.platform, target: d.target ?? null },
     },
@@ -408,6 +514,8 @@ export async function reconcilePublishing(
     provider?: MetaPublishProvider;
     /** 2026-11-08: TikTok items read back through their own provider. */
     tiktokProvider?: Pick<MetaPublishProvider, "reconcile">;
+    /** 2026-12-15: items sent through Instagram's own sign-in read back through it. */
+    instagramProvider?: Pick<MetaPublishProvider, "reconcile">;
     now?: () => Date;
     profileId?: string;
   } = {},
@@ -435,6 +543,9 @@ export async function reconcilePublishing(
     opts.provider ?? (await import("../execution/providers/meta")).metaExecution.publish;
   const tiktok = async () =>
     opts.tiktokProvider ?? (await import("../execution/providers/tiktok")).tiktokPublishExecutor;
+  const instagram = async () =>
+    opts.instagramProvider ??
+    (await import("../execution/providers/meta")).instagramPublishExecutor;
 
   for (const { item, execution, account_id } of rows) {
     const sentAt = (item.publish_attempt as PublishAttempt | null)?.sent_at;
@@ -448,7 +559,12 @@ export async function reconcilePublishing(
     const d = detailOf(proposal);
     let outcome: ReconcileOutcome;
     try {
-      const provider = item.platform === "tiktok" ? await tiktok() : await meta();
+      const provider =
+        item.platform === "tiktok"
+          ? await tiktok()
+          : execution.provider === "instagram_publish"
+            ? await instagram()
+            : await meta();
       outcome = await provider.reconcile(
         { item_id: item.id, platform: d.platform, target: d.target },
         { profile_id: item.profile_id, account_id },

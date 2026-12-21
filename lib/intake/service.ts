@@ -51,6 +51,12 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { writeField } from "../profile/field-store";
+import type { CompetitorLookUpState } from "../research/pending";
+import {
+  competitorLookUpStates,
+  lookUpPending,
+  NOT_ASKED_COMPETITOR_FIELDS,
+} from "../research/pending";
 import { recordFunnelEvent } from "./telemetry";
 import { openFindings, resolveFinding } from "../validation/engine";
 import type { ConditionExpr } from "../conditions/evaluate";
@@ -76,10 +82,18 @@ import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
-import { costBucketFor, entityChipDisplay, loadEntityFields, writeEntityRows } from "./entities";
+import {
+  costBucketFor,
+  entityChipDisplay,
+  loadEntityFields,
+  missingEntityFields,
+  writeEntityRows,
+} from "./entities";
+import { fillRowName } from "./fill-fields";
 import type {
   AnswerAction,
   AnswerResponse,
+  EntityField,
   IntakeChip,
   IntakeFinding,
   IntakeOption,
@@ -343,7 +357,7 @@ export function parseSection(raw: unknown): ProfileSection | undefined {
   return typeof raw === "string" && isProfileSection(raw) ? raw : undefined;
 }
 
-async function optionsFor(
+export async function optionsFor(
   profileId: string,
   spec: InputSpec,
   words: BankWords = ENGLISH_WORDS,
@@ -430,7 +444,7 @@ function progressOf(
   };
 }
 
-async function reportingCurrency(profileId: string): Promise<string> {
+export async function reportingCurrency(profileId: string): Promise<string> {
   const [row] = await db
     .select({ currency: accounts.reporting_currency })
     .from(businessProfiles)
@@ -908,6 +922,8 @@ export async function submitAnswer(
   action: AnswerAction,
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
+  /** Server-only: where a confirmed answer was read from (recon R1). Never from the wire. */
+  opts: { note?: string } = {},
 ): Promise<AnswerResponse> {
   const words = await loadBankWords(locale);
   const [applicable, view, currency] = await Promise.all([
@@ -1011,6 +1027,7 @@ export async function submitAnswer(
       confidence = 0.55; // §8.1: owner input, estimated
       note = "owner marked as estimate";
     }
+    if (opts.note) note = note ? `${note}; ${opts.note}` : opts.note;
     display = displayOf(spec, value, options);
   }
 
@@ -1050,7 +1067,7 @@ export async function submitAnswer(
 
   const provenance =
     status === "answered"
-      ? `${question.id} · owner · ${note ? "estimate" : "stated"}`
+      ? `${question.id} · owner · ${action.kind === "value" && action.estimate ? "estimate" : "stated"}`
       : status === "unknown"
         ? `${question.id} · gap · will revisit`
         : `${question.id} · skipped · will return`;
@@ -1090,6 +1107,8 @@ export async function submitEntities(
   rows: readonly Record<string, unknown>[],
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
+  /** Server-only: where confirmed rows were read from (recon R1). Never from the wire. */
+  opts: { note?: string } = {},
 ): Promise<AnswerResponse> {
   if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
@@ -1131,6 +1150,7 @@ export async function submitEntities(
       fields,
       rows,
       currency,
+      note: opts.note ?? null,
     });
     const chip: IntakeChip = {
       question_id: question.id,
@@ -1246,4 +1266,173 @@ export async function submitEntityCount(
     dot: "solid",
   };
   return { chip, state: await getIntakeState(accountId, profileId) };
+}
+
+/* ── filling one empty field on a saved row ── */
+
+/** The lists whose rows the fact sheet shows one by one, and so can fill. */
+const FILL_SPINES: ReadonlySet<string> = new Set([
+  "offers",
+  "suppliers",
+  "competitors",
+  "channels",
+]);
+
+export interface FillableRow {
+  /** "offers.<id>": the prefix the row's field keys share. */
+  entity: string;
+  question_id: string;
+  /** The row's own name, when it has one. */
+  name: string | null;
+  fields: EntityField[];
+  /** A competitor ScaleX hasn't looked up yet: its site's facts are still to come (D109). */
+  looking_up: boolean;
+}
+
+/** The live rows of every list the sheet shows: its question, its schema and the ids the answer names. */
+async function liveEntityRows(profileId: string) {
+  const [applicable, view] = await Promise.all([
+    applicableQuestions(profileId),
+    loadRecords(profileId),
+  ]);
+  const lists: { question: ApplicableQuestion; schema: string; prefix: string; ids: string[] }[] =
+    [];
+  for (const q of applicable) {
+    const spec = q.input as InputSpec;
+    if (spec.type !== "entity_list" || !spec.entity_schema) continue;
+    const prefix = q.writes_to.split(".")[0] ?? q.writes_to;
+    if (!FILL_SPINES.has(prefix)) continue;
+    const marker = view.byKey.get(q.writes_to)?.value as { entity_ids?: unknown } | undefined;
+    const ids = Array.isArray(marker?.entity_ids)
+      ? marker.entity_ids.filter((id): id is string => typeof id === "string")
+      : [];
+    if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
+  }
+  return { lists, view };
+}
+
+/**
+ * Every saved row's never-recorded fields, for the fact sheet. Only rows the
+ * current answer names count: a row a later answer replaced is history.
+ */
+export async function fillableEntityRows(
+  profileId: string,
+  locale: AppLocale = "en",
+): Promise<FillableRow[]> {
+  const words = await loadBankWords(locale);
+  const currency = await reportingCurrency(profileId);
+  const { lists, view } = await liveEntityRows(profileId);
+  const lookUps = lists.some((l) => l.prefix === "competitors")
+    ? new Map((await competitorLookUpStates(profileId)).map((c) => [c.id, c]))
+    : new Map<string, CompetitorLookUpState>();
+  const out: FillableRow[] = [];
+  for (const list of lists) {
+    const fields = await loadEntityFields(
+      list.schema,
+      (s) => optionsFor(profileId, s, words),
+      currency,
+      words,
+    );
+    for (const id of list.ids) {
+      const entity = `${list.prefix}.${id}`;
+      const recorded = new Set<string>();
+      for (const key of view.byKey.keys()) {
+        if (key.startsWith(`${entity}.`)) recorded.add(key.slice(entity.length + 1));
+      }
+      // D109: a competitor's site facts are looked up, never asked of the owner.
+      const missing = missingEntityFields(list.schema, fields, recorded).filter(
+        (f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key),
+      );
+      const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
+      const lookingUp = state !== undefined && lookUpPending(state);
+      if (missing.length === 0 && !lookingUp) continue;
+      out.push({
+        entity,
+        question_id: list.question.id,
+        name: fillRowName(fields, (key) => view.byKey.get(`${entity}.${key}`)?.value),
+        // The wire shape the interview's rows use; the input spec stays on the server.
+        fields: missing.map((f) => ({
+          key: f.key,
+          prompt: f.prompt,
+          input_type: f.input_type,
+          options: f.options,
+          priority: f.priority,
+          currency: f.currency,
+        })),
+        looking_up: lookingUp,
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Fill one never-recorded field on a saved row, as the owner stated it.
+ * The value is coerced exactly as the interview coerces a row's field and
+ * written through the field store (rule 3 and the decision log, rule 7).
+ * A field that already holds anything, "I don't know" included, is changed
+ * by answering its question again, not here.
+ */
+export async function fillEntityField(
+  profileId: string,
+  entity: string,
+  fieldKey: string,
+  wire: unknown,
+  locale: AppLocale = "en",
+): Promise<{ field_key: string }> {
+  const { lists, view } = await liveEntityRows(profileId);
+  const dot = entity.indexOf(".");
+  const prefix = dot > 0 ? entity.slice(0, dot) : "";
+  const id = dot > 0 ? entity.slice(dot + 1) : "";
+  const list = lists.find((l) => l.prefix === prefix && l.ids.includes(id));
+  if (!list) {
+    throw new IntakeError(`${entity} is not a saved row`, 404, "not_entity");
+  }
+  const words = await loadBankWords(locale);
+  const currency = await reportingCurrency(profileId);
+  const fields = await loadEntityFields(
+    list.schema,
+    (s) => optionsFor(profileId, s, words),
+    currency,
+    words,
+  );
+  const field = fields.find((f) => f.key === fieldKey);
+  if (!field) {
+    throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
+  }
+  const key = `${entity}.${fieldKey}`;
+  const recorded: ReadonlySet<string> = view.byKey.has(key) ? new Set([fieldKey]) : new Set();
+  if (missingEntityFields(list.schema, [field], recorded).length === 0) {
+    throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
+  }
+  if (wire === null || wire === undefined || wire === "") {
+    throw new IntakeError("a value is needed", 422, "needs_answer");
+  }
+  const coerced = coerceParsedValue(
+    field.input,
+    wire,
+    field.options.map((o) => o.code),
+    currency,
+  );
+  if (!coerced.ok) {
+    throw new IntakeError(`${field.prompt}: ${coerced.reason}`, 422, coerced.code, {
+      ...(coerced.values ?? {}),
+      field: field.prompt,
+    });
+  }
+  const at = isoDateTime(new Date().toISOString());
+  await writeField(
+    profileId,
+    createField<unknown>({
+      id: fieldId(key),
+      value: coerced.value,
+      status: "answered",
+      confidence: 0.75,
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+      note: null,
+    }),
+  );
+  return { field_key: key };
 }

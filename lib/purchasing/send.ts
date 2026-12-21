@@ -90,7 +90,7 @@ export function storedOrder(action: unknown): { po: PurchaseOrder; sha: string }
 
 /* ── the recorded yes ── */
 
-type YesRow = Pick<ProposalRow, "id" | "profile_id" | "decided_by">;
+export type YesRow = Pick<ProposalRow, "id" | "profile_id" | "decided_by">;
 
 /** The approval the queue wrote for this row: by the person it names (rule 12). */
 function approvalHash(p: YesRow): string {
@@ -104,7 +104,7 @@ function approvalHash(p: YesRow): string {
 }
 
 /** The owner's yes again for an order held past 14 days: by the person who pressed Send now. */
-function reconfirmHash(p: YesRow, userId: string): string {
+export function reconfirmHash(p: YesRow, userId: string): string {
   return hashProposalPayload("approval", {
     proposal_id: p.id,
     profile_id: p.profile_id,
@@ -115,7 +115,7 @@ function reconfirmHash(p: YesRow, userId: string): string {
   });
 }
 
-interface YesEntry {
+export interface YesEntry {
   ref_id: string;
   payload_hash: string;
   user_id: string | null;
@@ -143,7 +143,7 @@ export function yesOf(
   };
 }
 
-async function yesEntries(profileId: string, ids: readonly string[]): Promise<YesEntry[]> {
+export async function yesEntries(profileId: string, ids: readonly string[]): Promise<YesEntry[]> {
   if (ids.length === 0) return [];
   return db
     .select({

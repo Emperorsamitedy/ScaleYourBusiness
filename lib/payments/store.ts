@@ -37,6 +37,7 @@ import {
 } from "../../db/schema";
 import type { Money } from "../core/money";
 import { isIsoCurrency, money } from "../core/money";
+import { enumCode } from "../core/enum-value";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
@@ -228,7 +229,19 @@ function moneyOf(v: unknown): Money | null {
 /** What a payment can be linked to: the owner's suppliers and fixed costs, by name. */
 export interface PayableThings {
   suppliers: { id: string; name: string | null }[];
-  fixed_costs: { id: string; label: string | null; amount: Money | null }[];
+  fixed_costs: {
+    id: string;
+    label: string | null;
+    amount: Money | null;
+    /** How often it falls due, as the owner gave it (monthly, quarterly, annual …); null when not given. */
+    cadence: string | null;
+  }[];
+}
+
+/** The first code of an answered value ("monthly"), the way the cash forecast reads it. */
+function codeOf(v: unknown): string | null {
+  const first = Array.isArray(v) ? v[0] : v;
+  return enumCode(first);
 }
 
 export async function payableThings(profileId: string): Promise<PayableThings> {
@@ -256,6 +269,7 @@ export async function payableThings(profileId: string): Promise<PayableThings> {
         id: c.id,
         label: text(await currentValue(profileId, `costs.${c.id}.label`)),
         amount: moneyOf(await currentValue(profileId, `costs.${c.id}.amount`)),
+        cadence: codeOf(await currentValue(profileId, `costs.${c.id}.cadence`)),
       })),
     ),
   };

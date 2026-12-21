@@ -489,7 +489,7 @@ export function purchaseOrderProposal(
         arithmetic: formula,
         evidence: rows.map((r) => `${r.item.name}: ${r.cover.warning?.sentence ?? ""}`.trim()),
         manual_limits: verdict.manual.map((l) => l.quote),
-        sending: `Approving emails this order to ${po.supplier.email}, from ScaleX's address with replies going to you. A sent email can't be recalled, and I never change, cancel or pay an order: you do.`,
+        sending: `Approving emails this order to ${po.supplier.email}, from ScaleX's address with replies going to you. A sent email can't be recalled: to call the order off once it's gone, ask me for a cancellation, which you approve the same way. I never pay an order: you do.`,
       },
     },
     scenario: {
@@ -517,7 +517,7 @@ export function purchaseOrderProposal(
     },
     reversibility: {
       level: "hard",
-      if_you_change_your_mind: `A sent email can't be recalled. If you change your mind after it goes, tell ${po.supplier.name} yourself: I never change, cancel or pay an order.`,
+      if_you_change_your_mind: `A sent email can't be recalled. If you change your mind after it goes, ask me to email ${po.supplier.name} a cancellation (you approve it first), or tell them yourself. A change is a cancellation and a new order; I never pay an order.`,
     },
     expires_at: new Date(now.getTime() + PO.expiry_days * 86_400_000).toISOString(),
     blocked_by_limit: verdict.verdict === "blocked" ? limitCaption(verdict.limit) : null,

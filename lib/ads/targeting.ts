@@ -191,8 +191,11 @@ const finite = (v: unknown): v is number => typeof v === "number" && Number.isFi
 /** Pure: the targeting an ad is created with, or why there is none. */
 export function buildTargeting(args: {
   audience: AdAudienceInput | null;
-  /** ISO alpha-2 from the profile's country, when known. */
-  profile_country: string | null;
+  /**
+   * ISO alpha-2: the countries the business sells to (1.1c), else the one it
+   * operates in (1.1b); empty when neither is known (D108).
+   */
+  profile_countries: readonly string[];
   categories: readonly SpecialAdCategory[];
   instagram: boolean;
   video: boolean;
@@ -232,20 +235,23 @@ export function buildTargeting(args: {
     };
     where = `${radius} km around ${loc.label?.trim() || "the place you gave"}`;
   } else {
-    const country = asked ?? args.profile_country;
-    if (!country) {
+    const countries = asked ? [asked] : [...args.profile_countries];
+    if (countries.length === 0) {
       return {
         refused:
-          "I don't know which country to show it in: tell me the country the business operates in (question 1.1b)",
+          "I don't know which country to show it in: tell me the countries you sell to (question 1.1c), or pick one for this ad",
       };
     }
+    const names = countries.map(regionName);
+    const across =
+      names.length === 1 ? names[0]! : `${names.slice(0, -1).join(", ")} and ${names.at(-1)!}`;
     if (loc.label && loc.label.trim() !== "") {
       notes.push(
-        `"${loc.label.trim()}" isn't a place I can put on Meta's map yet, so it shows across ${regionName(country)}`,
+        `"${loc.label.trim()}" isn't a place I can put on Meta's map yet, so it shows across ${across}`,
       );
     }
-    geo = { countries: [country] };
-    where = `everyone in ${regionName(country)}`;
+    geo = { countries };
+    where = `everyone in ${across}`;
   }
 
   let ageMin = finite(a.age_min) ? Math.round(a.age_min) : AD_AGE.min;

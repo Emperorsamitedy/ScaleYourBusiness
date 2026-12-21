@@ -19,7 +19,7 @@ import { fixtureSiteExecutor } from "./fixture-site";
 import { emailCampaignExecutor } from "./email-campaign";
 import { googleAdsExecutor } from "./google-ads";
 import { googleBusinessExecutor } from "./google-business";
-import { metaAdsExecutor, metaPublishExecutor } from "./meta";
+import { instagramPublishExecutor, metaAdsExecutor, metaPublishExecutor } from "./meta";
 import { purchaseOrderExecutor } from "./purchase-order";
 import { followUpExecutor } from "./followup-email";
 import { tiktokAdsExecutor } from "./tiktok-ads";
@@ -33,6 +33,8 @@ const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   meta_publish: metaPublishExecutor,
   // 2026-11-08, the owner's override: an approved video posted to TikTok (irreversible).
   tiktok_publish: tiktokPublishExecutor,
+  // 2026-12-15, the owner: Instagram posting through Instagram's own sign-in (irreversible).
+  instagram_publish: instagramPublishExecutor,
   meta_ads: metaAdsExecutor,
   email_campaign: emailCampaignExecutor,
   // I-45a: read-only use of a write-capable consent — refuses every op.
