@@ -357,7 +357,15 @@ export async function buildDiagnosisPrompt(
     .map(([key, field]) => factLine(key, field));
 
   const user = [
-    `PROFILE (${lines.length} facts, completeness ${(completeness.overall * 100).toFixed(0)}%):`,
+    `PROFILE (${lines.length} facts, completeness ${(completeness.overall * 100).toFixed(0)}%, ` +
+      `known ${(completeness.known * 100).toFixed(0)}%):`,
+    // S4: the facts the owner said they don't know, named, so a high
+    // completeness never reads as "everything is known".
+    ...(completeness.unknown_gaps.length > 0
+      ? [
+          `UNKNOWN TO THE OWNER (${completeness.unknown_gaps.length}): ${completeness.unknown_gaps.join(", ")}`,
+        ]
+      : []),
     ...lines,
     "",
     validation.length > 0

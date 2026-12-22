@@ -6,7 +6,14 @@ import "dotenv/config";
 import { and, eq, isNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
-import { accounts, businessProfiles, decisionLog, fieldRecords, offers } from "../../db/schema";
+import {
+  accounts,
+  businessProfiles,
+  costItems,
+  decisionLog,
+  fieldRecords,
+  offers,
+} from "../../db/schema";
 import { loadBank } from "../bank/loader";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -59,6 +66,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, profileId));
   await db.delete(offers).where(eq(offers.profile_id, profileId));
+  await db.delete(costItems).where(eq(costItems.profile_id, profileId));
   await db.delete(businessProfiles).where(eq(businessProfiles.id, profileId));
   await db.delete(accounts).where(eq(accounts.id, accountId));
 });
@@ -136,5 +144,36 @@ describe("filling a field", () => {
     expect(all).toHaveLength(2);
     const [marker] = await current("offers");
     expect(marker?.value).toEqual({ entity_ids: [liveId] });
+  });
+});
+
+// The test stores' Shopify plan: a 5.1 row with no amount, billed in EUR on
+// a USD profile. Break-even waits for it, so it must be fillable.
+describe("a cost row left without its amount", () => {
+  it("is listed by its label, and takes an amount in the currency it is billed in", async () => {
+    const [row] = await db
+      .insert(costItems)
+      .values({ profile_id: profileId, bucket: "fixed", scales_with_sales: false })
+      .returning({ id: costItems.id });
+    const entity = `costs.${row!.id}`;
+    await stated("costs.fixed_monthly", { entity_ids: [row!.id] });
+    await stated(`${entity}.category`, { code: "software" });
+    await stated(`${entity}.cadence`, { code: "monthly" });
+
+    const listed = async () =>
+      (await fillableEntityRows(profileId)).find((r) => r.entity === entity);
+    expect((await listed())?.name).toBeTruthy(); // its category, with no label yet
+    await stated(`${entity}.label`, "Shopify plan");
+    expect((await listed())?.name).toBe("Shopify plan");
+    expect((await listed())?.fields.map((f) => f.key)).toEqual(["amount", "share_of_sale"]);
+
+    await fillEntityField(profileId, entity, "amount", { amount_major: "1", currency: "EUR" });
+    const [rec] = await current(`${entity}.amount`);
+    expect(rec?.value).toEqual({ amount_minor: 100, currency: "EUR" });
+    expect(await listed()).toBeUndefined();
+    // With an amount, a share is no longer a gap to fill.
+    await expect(fillEntityField(profileId, entity, "share_of_sale", 2)).rejects.toThrow(
+      IntakeError,
+    );
   });
 });

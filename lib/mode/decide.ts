@@ -69,7 +69,7 @@ export function decideMode(
       completeness: inputs.completeness,
       reasoning:
         "The profile is under half complete, so I won't guess how carefully " +
-        "to treat your business. I'll decide once the core questions are answered.",
+        "to treat your business. I'll decide once more of the questions have an answer.",
     };
   }
 

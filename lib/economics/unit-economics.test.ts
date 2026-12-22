@@ -80,15 +80,39 @@ async function addOffer(
   return row.id;
 }
 
-async function addFixedCost(label: string, amountMajor: number, cadence: string): Promise<void> {
+async function addFixedCost(
+  label: string,
+  amountMajor: number | null,
+  cadence: string,
+  currency = HUF,
+): Promise<void> {
   const [row] = await db
     .insert(costItems)
     .values({ profile_id: profileId, bucket: "fixed", scales_with_sales: false })
     .returning();
   if (!row) throw new Error("cost insert failed");
   await w(`costs.${row.id}.label`, label);
-  await w(`costs.${row.id}.amount`, money(amountMajor * 100, HUF));
+  if (amountMajor !== null) await w(`costs.${row.id}.amount`, money(amountMajor * 100, currency));
   await w(`costs.${row.id}.cadence`, { code: cadence });
+}
+
+/** A 5.2 row: an amount with a per-sale cadence, a share of each sale, or both. */
+async function addPerSaleCost(
+  label: string,
+  amount: { major: number; cadence: string; currency?: string } | null,
+  sharePct: number | null = null,
+): Promise<void> {
+  const [row] = await db
+    .insert(costItems)
+    .values({ profile_id: profileId, bucket: "variable", scales_with_sales: true })
+    .returning();
+  if (!row) throw new Error("cost insert failed");
+  await w(`costs.${row.id}.label`, label);
+  if (amount) {
+    await w(`costs.${row.id}.amount`, money(amount.major * 100, amount.currency ?? HUF));
+    await w(`costs.${row.id}.cadence`, { code: amount.cadence });
+  }
+  if (sharePct !== null) await w(`costs.${row.id}.share_of_sale`, sharePct);
 }
 
 async function economics() {
@@ -202,11 +226,169 @@ describe("P1-09 — break-even", () => {
     expect(e.refusals.some((r) => r.why.includes("no volume that breaks even"))).toBe(true);
   });
 
+  // Audit 2026-12-20, S5: the Shopify plan billed in EUR on a USD profile
+  // was left out, fixed costs came to $0.98 and break-even to 1 unit.
+  it("refuses break-even when a fixed cost is in another currency, and still names the row", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Domain", 12_000, "annual");
+    await addFixedCost("Shop plan", 27, "monthly", "EUR");
+    const e = await economics();
+
+    expect(e.break_even).toBeNull();
+    const refusal = e.refusals.find(
+      (r) => r.what === "break-even" && r.why.includes("would come out too low"),
+    );
+    expect(refusal?.missing).toHaveLength(1);
+    expect(refusal?.missing[0]).toMatch(/^costs\..+\.amount$/);
+    // The floor in the reporting currency is still shown, beside the EUR refusal.
+    expect(e.fixed_costs_monthly?.value).toEqual(money(100_000, HUF));
+    expect(e.refusals.some((r) => r.why.includes("recorded in EUR"))).toBe(true);
+  });
+
+  it("refuses break-even when a fixed cost has no amount", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addFixedCost("Shop plan", null, "monthly");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("would come out too low"))).toBe(true);
+  });
+
+  it("only another currency: the refusal says so, not that no fixed costs exist", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Shop plan", 27, "monthly", "EUR");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("nothing to cover"))).toBe(false);
+    expect(e.refusals.some((r) => r.why.includes("would come out too low"))).toBe(true);
+  });
+
   it("refuses when there are no fixed costs to cover", async () => {
     await addOffer("X", 5000, 4100, 10);
     const e = await economics();
     expect(e.break_even).toBeNull();
     expect(e.refusals.some((r) => r.what === "break-even")).toBe(true);
+  });
+});
+
+// Audit 2026-12-20, S5: 5.2's costs (card fees as a share, per-item and
+// per-order costs) used to be stored and then ignored by break-even.
+describe("S5 — break-even nets out the costs that come with each sale", () => {
+  it("a card fee as a share of the price lowers what each sale leaves", async () => {
+    await addOffer("Szörp 0.5L", 5000, 4100, 100); // contributes 900
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Card fee", null, 2.6); // 130 of 5 000
+    const e = await economics();
+
+    expect(e.costs_per_sale?.value.share_of_sale_pct).toBe(2.6);
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(77_000, HUF)); // 770
+    expect(e.break_even?.value.units_per_month).toBe(585); // 450 000 ÷ 770, rounded up
+    expect(e.break_even?.value.units_per_month).not.toBe(500); // what ignoring the fee gave
+    expect(e.break_even?.formula).toContain("less per-sale costs");
+  });
+
+  it("spreads a per-order cost over the items in an order when the profile says how many", async () => {
+    await addOffer("X", 5000, 4100, 100); // 100 items a month
+    await w("revenue.order_count_monthly", 50); // 2 items an order
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Packaging", { major: 100, cadence: "per_unit" });
+    await addPerSaleCost("Postage", { major: 200, cadence: "per_job" });
+    const e = await economics();
+
+    expect(e.costs_per_sale?.value.items_per_order).toBe(2);
+    // 900 − 100 − 200 ÷ 2 = 700 a sale.
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(70_000, HUF));
+    expect(e.costs_per_sale?.formula).not.toContain("assumes one item per order");
+  });
+
+  it("without order figures, a per-order cost counts once a sale, and says so", async () => {
+    await addOffer("X", 5000, 4100, null);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Postage", { major: 200, cadence: "per_job" });
+    const e = await economics();
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(70_000, HUF));
+    expect(e.costs_per_sale?.formula).toContain("assumes one item per order");
+  });
+
+  it("refuses break-even when a per-sale cost is in another currency", async () => {
+    await addOffer("X", 5000, 4100, 10);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Fee", { major: 1, cadence: "per_unit", currency: "EUR" });
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.some((r) => r.why.includes("per-sale costs have no amount"))).toBe(true);
+  });
+
+  it("refuses break-even when an offer is priced in another currency than the costs", async () => {
+    // Priced and costed in EUR on a HUF profile: 900 EUR a sale was read as HUF.
+    const id = await addOffer("X", 5000, null, 10, "EUR");
+    await w(`offers.${id}.cost_to_deliver`, money(410_000, "EUR"));
+    await addFixedCost("Rent", 450_000, "monthly");
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    const refusal = e.refusals.find((r) => r.why.includes("priced in another currency"));
+    expect(refusal?.missing).toEqual([`offers.${id}.price`]);
+  });
+
+  it("counts a share of each sale given on a fixed-cost row, beside its amount", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    const [row] = await db.select().from(costItems).where(eq(costItems.profile_id, profileId));
+    await w(`costs.${row!.id}.share_of_sale`, 2.6);
+    const e = await economics();
+    expect(e.fixed_costs_monthly?.value).toEqual(money(45_000_000, HUF));
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(77_000, HUF)); // 900 − 130
+  });
+
+  it("counts a cost by how often it is paid, whichever list it was typed on", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addFixedCost("Packaging", 300, "per_unit"); // on 5.1: 300 off every sale
+    await addPerSaleCost("Storage", { major: 90_000, cadence: "monthly" }); // on 5.2
+    const e = await economics();
+    expect(e.fixed_costs_monthly?.value).toEqual(money(54_000_000, HUF));
+    expect(e.break_even?.value.contribution_per_unit).toEqual(money(60_000, HUF));
+    expect(e.break_even?.value.units_per_month).toBe(900); // 540 000 ÷ 600
+    expect(e.refusals.filter((r) => r.what.startsWith("fixed costs"))).toEqual([]);
+  });
+
+  it("a monthly cost on 5.2 is no fixed total by itself: with nothing on 5.1, still refused", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addPerSaleCost("Storage", { major: 900, cadence: "monthly" });
+    const e = await economics();
+    expect(e.fixed_costs_monthly).toBeNull();
+    expect(e.break_even).toBeNull(); // not 1 unit a month
+    expect(e.refusals.some((r) => r.what === "break-even")).toBe(true);
+
+    // A 5.1 row that is only a share of each sale gives no fixed amount either.
+    const [row] = await db
+      .insert(costItems)
+      .values({ profile_id: profileId, bucket: "fixed", scales_with_sales: false })
+      .returning();
+    await w(`costs.${row!.id}.share_of_sale`, 2.6);
+    const withShare = await economics();
+    expect(withShare.fixed_costs_monthly).toBeNull();
+    expect(withShare.break_even).toBeNull();
+  });
+
+  it("names a per-sale amount with no frequency, though its share could be counted", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    await addPerSaleCost("Card fee", null, 2.6);
+    const rows = await db.select().from(costItems).where(eq(costItems.profile_id, profileId));
+    const fee = rows.find((r) => r.bucket === "variable")!;
+    await w(`costs.${fee.id}.amount`, money(3_000, HUF));
+    const e = await economics();
+    expect(e.break_even).toBeNull();
+    expect(e.refusals.flatMap((r) => r.missing)).toContain(`costs.${fee.id}.cadence`);
+  });
+
+  it("no per-sale costs recorded: break-even reads exactly as before", async () => {
+    await addOffer("X", 5000, 4100, 100);
+    await addFixedCost("Rent", 450_000, "monthly");
+    const e = await economics();
+    expect(e.costs_per_sale).toBeNull();
+    expect(e.break_even?.value.units_per_month).toBe(500);
   });
 });
 

@@ -151,7 +151,9 @@ describe("GET /api/support/phone — what callers said, for owners and managers 
       caller_number: "•••123",
       message: null,
     });
-    const body = JSON.stringify(json);
+    // The business's own line is a random +4477009… number: one in ten holds
+    // the caller's digits by chance, so it is left out of the leak check.
+    const body = JSON.stringify({ ...json, line: null });
     expect(body).not.toContain(CALLER);
     expect(body).not.toContain("7700900");
     expect(body).not.toContain(MESSAGE);

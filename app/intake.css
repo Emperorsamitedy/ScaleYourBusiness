@@ -880,6 +880,15 @@ button.ix-tile:disabled {
   align-items: baseline;
   gap: 6px;
 }
+/* The amount's currency (rule 1, S5): reads as the note it replaced, still a choice. */
+.ix .ix-currency {
+  padding: 0 2px;
+  border: 0;
+  border-bottom: var(--hair);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
 .ix-chips {
   display: flex;
   flex-wrap: wrap;

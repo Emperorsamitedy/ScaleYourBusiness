@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "精确<sr>金额，{currency}</sr>",
+      "currency": "货币",
       "estimate": "这是估计值",
       "estimated": "已标记为估计值",
       "which": "您指的是哪一个？",
@@ -585,6 +586,7 @@
     "panel": {
       "label": "诊断面板 · 样本 {id} · 签发于 {issued}",
       "prior": " · 上次 {date}",
+      "changedSince": "自本报告撰写以来，有 {count} 项事实发生了变化。报告未包含这些变化：请重新生成以查看变动。",
       "headUnit": "利润变化 / 月 · 如果您执行 {ref} · 推导",
       "computed": "{computed} / {total}",
       "computedUnit": "项指标已计算",
@@ -1153,7 +1155,8 @@
       "competitors": "竞争对手",
       "channels": "渠道",
       "staff_roles": "岗位",
-      "locations": "地点"
+      "locations": "地点",
+      "costs": "成本"
     },
     "entityName": "{noun}名称",
     "group": {
@@ -1165,7 +1168,7 @@
       "fromYouEstimate": "来自您 · 估计"
     },
     "source": {
-      "interview": "您 · 访谈",
+      "interview": "您 · 回答",
       "conversation": "您 · 对话",
       "measured": "已测量 · {detail}",
       "measuredConnected": "已测量 · 已连接的账户",
@@ -1225,8 +1228,8 @@
       "where": {
         "col": "来源",
         "how": "怎么得出",
-        "interview": "您，在访谈中",
-        "estimate": "您，在访谈中，估计值",
+        "interview": "您，在您的回答中",
+        "estimate": "您，在您的回答中，估计值",
         "conversation": "您，与 Lex 交谈时",
         "conversationEstimate": "您，与 Lex 交谈时，估计值",
         "measuredBy": "由 {provider} 实测",
@@ -1273,7 +1276,8 @@
         "offers": "产品",
         "suppliers": "供应商",
         "competitors": "竞争对手",
-        "channels": "渠道"
+        "channels": "渠道",
+        "costs": "成本"
       },
       "researching": "{count, plural, other {正在研究 # 个竞争对手}}",
       "researchingNote": "会自动填写",
@@ -1284,7 +1288,8 @@
         "edited": "已修改",
         "failed": "未保存"
       },
-      "foot": "每个值单独保存到事实表中，并标记为由你提供。记录的其他内容保持不变。"
+      "foot": "每个值单独保存到事实表中，并标记为由你提供。记录的其他内容保持不变。",
+      "currency": "货币"
     }
   },
   "watch": {
@@ -7542,6 +7547,8 @@
       "fixedCurrency": "记录的货币是 {recorded}，而档案以 {reporting} 呈报：换算需要汇率，但没有人提供给我",
       "fixedPartial": "这些成本项没有金额、没有支付周期，或者按单位计费，不是固定的每月数字",
       "noFixed": "没有记录每月固定成本，因此没有需要覆盖的部分",
+      "fixedIncomplete": "部分固定成本没有金额或使用其他货币，因此算出的盈亏平衡点会偏低",
+      "variableIncomplete": "部分每笔销售成本没有填写金额、占比或频率，或使用其他货币，因此算出的盈亏平衡点会偏低",
       "noContribution": "没有任何产品同时记录了价格和成本，因此无法计算每笔销售的贡献",
       "losesMoney": "按这些价格，每笔销售都在亏钱：无论销量多少都无法达到盈亏平衡",
       "aovInputs": "月营收和订单数量两者都需要；我不会估算其中任何一个",
@@ -7553,7 +7560,8 @@
       "roasCurrency": "营收以 {revenue} 计，广告支出以 {spend} 计；档案以 {reporting} 呈报，换算需要汇率，但没有人提供给我",
       "noPrice": "还没有任何产品记录了价格",
       "mixedCurrency": "价格和成本使用的是不同的货币",
-      "noCost": "没有记录交付成本，因此利润率是未知的，而不是假定的"
+      "noCost": "没有记录交付成本，因此利润率是未知的，而不是假定的",
+      "offerCurrency": "部分产品或服务的定价货币与您的成本货币不同，而我不做货币换算"
     },
     "formula": {
       "offerMargin": "(价格 − 交付成本) ÷ 价格 × {hundred}",
@@ -7563,6 +7571,10 @@
       "fixed": "Σ(固定成本 ÷ 支付周期月数)",
       "breakEvenWeighted": "固定成本 ÷ 每单位加权贡献：假定当前的产品组合保持不变",
       "breakEvenMean": "固定成本 ÷ 每单位平均贡献：没有记录销量，因此假定产品组合均匀",
+      "breakEvenWeightedNet": "固定成本 ÷ 扣除每笔销售成本后的加权单位贡献：假设当前的产品组合保持不变",
+      "breakEvenMeanNet": "固定成本 ÷ 扣除每笔销售成本后的平均单位贡献：没有记录销量，因此假设各产品比例相同",
+      "perSale": "每件成本 + 每单成本 ÷ 每单件数 + 价格 × 每笔销售的比例",
+      "perSaleOneItem": "每件成本 + 每单成本 + 价格 × 每笔销售的比例：假设每单一件",
       "aov": "月营收 ÷ 月订单数",
       "cpa": "广告支出 ÷ (订单数 × ({one} − 复购率))",
       "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）"
@@ -8124,7 +8136,8 @@
       "noOrders": "您的按订单成本未计入：我不知道您每周接多少订单。",
       "perOrder": "按订单计：{each} ×（{how}）= 每笔销售的 {share}",
       "none": "没有陈述任何按销售计的成本，因此未计入。",
-      "together": "合计：每周销售额的 {share}，在销售发生的当周支付。"
+      "together": "合计：每周销售额的 {share}，在销售发生的当周支付。",
+      "share": "{names}：每笔销售的 {share}"
     },
     "leftOut": {
       "noAmount": "{label} 没有金额，因此未计入。",

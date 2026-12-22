@@ -66,6 +66,18 @@ describe("panelRows — a row per measure computed or refused", () => {
     expect(rows[0]!.refusal?.why).toBe("no data");
   });
 
+  it("two refusals of one measure keep an id each", () => {
+    const rows = panelRows(
+      empty({
+        refusals: [
+          { what: "a cost", why: "in EUR", missing: ["costs.a.amount"] },
+          { what: "a cost", why: "in EUR", missing: ["costs.b.amount"] },
+        ],
+      }),
+    );
+    expect(new Set(rows.map((r) => r.id)).size).toBe(2);
+  });
+
   it("money prints with its unit; break-even in units a month", () => {
     const rows = panelRows(
       empty({

@@ -67,6 +67,18 @@ export interface BreakEven {
   contribution_per_unit: Money;
 }
 
+/** What one sale costs beyond its cost to deliver, before it is priced per offer. */
+export interface PerSaleCosts {
+  /** Σ per-item (per_unit) costs. */
+  per_item: Money;
+  /** Σ per-order (per_job) costs, spread over the items in an order. */
+  per_order: Money;
+  /** Items per order the per-order costs are spread over (1 when no figures say otherwise). */
+  items_per_order: number;
+  /** Σ shares of each sale's price, in percent (2.6 = 2.6 %). */
+  share_of_sale_pct: number;
+}
+
 export interface StatedVsComputed {
   stated_pct: number;
   computed_pct: number;
@@ -85,6 +97,13 @@ export interface EconomicsResult {
   /** P2-21. Absent on reports generated before Phase 2 Session D. */
   return_on_ad_spend?: Computed<number> | null;
   fixed_costs_monthly: Computed<Money> | null;
+  /**
+   * 5.2's costs that come with each sale (audit S5): per item, per order,
+   * and a share of the price (card fees). Break-even nets them out of
+   * each sale's contribution. Null when none are recorded; absent on
+   * reports generated before 2026-12-21.
+   */
+  costs_per_sale?: Computed<PerSaleCosts> | null;
   stated_vs_computed_margin: StatedVsComputed | null;
   refusals: Refusal[];
   /**
@@ -289,53 +308,85 @@ function blendedMargin(offers: OfferEconomics[]): Computed<number> | null {
   };
 }
 
+/**
+ * The fixed monthly total, and the fixed cost rows it could not count: no
+ * amount, no cadence, or an amount in another currency (audit S5). Those
+ * rows make the total a floor, not the figure, and break-even on a floor
+ * comes out too low — 1 unit a month once the plan was left out.
+ */
+interface FixedTotal {
+  computed: Computed<Money> | null;
+  uncounted: string[];
+}
+
 /** Fixed monthly costs, normalised from their cadence. */
 function fixedMonthly(
   view: SnapshotView,
   entities: SnapshotEntity[],
   currency: string,
   refusals: Refusal[],
-): Computed<Money> | null {
-  const fixed = entities.filter((e) => e.spine === "cost_items" && e.kind === "fixed");
-  if (fixed.length === 0) return null;
-
+): FixedTotal {
+  // How often it is paid decides where a cost counts, not the list it was
+  // typed on: a monthly amount filed under 5.2 is a monthly cost, and a
+  // per-item one filed under 5.1 comes with each sale (perSaleCosts).
+  const fixed = entities.filter((e) => {
+    if (e.spine !== "cost_items") return false;
+    const f = entityFacts(view, "costs", e.id);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
+    const amount = asMoney(f.get("amount")?.value);
+    if (amount && isPerSale(cadence)) return false;
+    if (e.kind === "fixed") return true;
+    return amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
+  });
   // Totalled in twelfths of a month's minor units, so every cadence divides exactly
   // and the one rounding happens at the end (hard rule 1).
   let totalTwelfths = 0;
   const from: string[] = [];
   const inputs: FactLike[] = [];
   const skipped: string[] = [];
+  const uncounted: string[] = [];
+  let anyFrom51 = false;
 
   for (const e of fixed) {
     const f = entityFacts(view, "costs", e.id);
     const amountFact = f.get("amount") ?? null;
     const amount = asMoney(amountFact?.value);
     const cadence = asCode(f.get("cadence")?.value ?? null);
+    // A row that is only a share of each sale is a per-sale cost (perSaleCosts).
+    if (!amount && (asNumber(f.get("share_of_sale")?.value) ?? 0) > 0) continue;
     if (!amount || !cadence) {
       skipped.push(`costs.${e.id}`);
+      uncounted.push(`costs.${e.id}`);
       continue;
     }
     if (amount.currency !== currency) {
+      // Rule 1: never blended, never converted. The row is named, and the
+      // rows in the reporting currency are still totalled (as a floor).
       refusals.push({
         what: "fixed costs per month",
         missing: [`costs.${e.id}.amount`],
         why: `recorded in ${amount.currency}, the profile reports in ${currency}: converting would need an FX rate nobody has given me`,
       });
-      return null;
+      uncounted.push(`costs.${e.id}.amount`);
+      continue;
     }
     const divisor = CADENCE_DIVISOR[cadence];
     if (divisor === undefined) {
-      // per_unit / per_job depend on volume — they are variable, not fixed.
       skipped.push(`costs.${e.id} (${cadence})`);
+      uncounted.push(`costs.${e.id}.cadence`);
       continue;
     }
     const twelfths = 12 / divisor; // 12, 4 or 1: whole
     totalTwelfths += amount.amount_minor * twelfths;
     from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
     if (amountFact) inputs.push(amountFact);
+    if (e.kind === "fixed") anyFrom51 = true;
   }
 
-  if (inputs.length === 0) return null;
+  // With no amount from 5.1, rent and pay are unknown: a monthly 5.2 cost
+  // alone is not the fixed total, and break-even on it would come out far
+  // too low.
+  if (!anyFrom51) return { computed: null, uncounted };
   if (skipped.length > 0) {
     refusals.push({
       what: "fixed costs per month (partial)",
@@ -345,21 +396,163 @@ function fixedMonthly(
   }
 
   return {
-    value: money(perUnit(totalTwelfths, 12), currency),
-    derived_from: from,
-    formula: "Σ(fixed cost ÷ cadence months)",
-    confidence: derivedConfidence(inputs),
-    grade: inputsGrade(inputs),
+    computed: {
+      value: money(perUnit(totalTwelfths, 12), currency),
+      derived_from: from,
+      formula: "Σ(fixed cost ÷ cadence months)",
+      confidence: derivedConfidence(inputs),
+      grade: inputsGrade(inputs),
+    },
+    uncounted,
   };
+}
+
+const isPerSale = (cadence: string | null): boolean =>
+  cadence === "per_unit" || cadence === "per_job";
+
+interface PerSaleTotal {
+  computed: Computed<PerSaleCosts> | null;
+  uncounted: string[];
+}
+
+/**
+ * Audit S5: 5.2's rows. A row is a per-item amount, a per-order amount,
+ * or a share of the sale (`share_of_sale`, bank 1.11.0), or both an
+ * amount and a share. A row in another currency, with neither, or with an
+ * amount but no word on how often, can't be counted, and break-even on
+ * what is left would come out too low. A share, or a per-sale
+ * amount, given on a 5.1 row counts here too; an amount paid by the month,
+ * quarter or year is fixedMonthly's, whichever list holds it.
+ */
+function perSaleCosts(
+  view: SnapshotView,
+  offers: OfferEconomics[],
+  currency: string,
+): PerSaleTotal {
+  const rows = view.entities.filter(
+    (e) => e.spine === "cost_items" && (e.kind === "variable" || e.kind === "fixed"),
+  );
+  if (rows.length === 0) return { computed: null, uncounted: [] };
+
+  let perItem = 0;
+  let perOrder = 0;
+  let shareBps = 0; // hundredths of a percent, so the sum stays whole
+  const from: string[] = [];
+  const inputs: FactLike[] = [];
+  const uncounted: string[] = [];
+
+  for (const e of rows) {
+    const f = entityFacts(view, "costs", e.id);
+    const amountFact = f.get("amount") ?? null;
+    const amount = asMoney(amountFact?.value);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
+    const shareFact = f.get("share_of_sale") ?? null;
+    const share = asNumber(shareFact?.value);
+    const perSale = isPerSale(cadence);
+    // fixedMonthly counts or names a dated amount, and any other 5.1 row.
+    const dated = amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
+    let counted = !(amount && perSale) && (e.kind === "fixed" || dated);
+
+    if (e.kind === "variable" && amount && cadence === null) {
+      uncounted.push(`costs.${e.id}.cadence`);
+      continue;
+    }
+    if (amount && perSale) {
+      if (amount.currency !== currency) {
+        uncounted.push(`costs.${e.id}.amount`);
+        continue;
+      }
+      if (cadence === "per_unit") perItem += amount.amount_minor;
+      else perOrder += amount.amount_minor;
+      from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
+      if (amountFact) inputs.push(amountFact);
+      counted = true;
+    }
+    if (share !== null && share > 0) {
+      shareBps += Math.round(share * 100);
+      from.push(`costs.${e.id}.share_of_sale`);
+      if (shareFact) inputs.push(shareFact);
+      counted = true;
+    }
+    if (!counted) {
+      uncounted.push(`costs.${e.id}`);
+    }
+  }
+  if (inputs.length === 0) return { computed: null, uncounted };
+
+  // Per-order costs are spread over the items in an order when the
+  // profile says how many that is (units sold ÷ orders, both monthly);
+  // otherwise one item per order, and the formula says so.
+  let itemsPerOrder = 1;
+  let spreadStated = false;
+  if (perOrder > 0) {
+    const orders = fact(view, "revenue.order_count_monthly");
+    const orderCount = asNumber(orders?.value ?? null);
+    const units = offers.reduce((n, o) => n + (o.volume ?? 0), 0);
+    if (orders && orderCount !== null && orderCount > 0 && units > 0) {
+      itemsPerOrder = Math.round((units / orderCount) * 100) / 100;
+      spreadStated = true;
+      from.push("revenue.order_count_monthly");
+      inputs.push(orders);
+    }
+  }
+
+  return {
+    computed: {
+      value: {
+        per_item: money(perItem, currency),
+        per_order: money(perOrder, currency),
+        items_per_order: Math.max(1, itemsPerOrder),
+        share_of_sale_pct: shareBps / 100,
+      },
+      derived_from: from,
+      formula:
+        perOrder > 0 && !spreadStated
+          ? "per-item costs + per-order costs + price × share of each sale: assumes one item per order"
+          : "per-item costs + per-order costs ÷ items per order + price × share of each sale",
+      confidence: derivedConfidence(inputs),
+      grade: inputsGrade(inputs),
+    },
+    uncounted,
+  };
+}
+
+/** One sale's per-sale costs, for an offer at this price, in minor units. */
+export function perSaleMinor(costs: PerSaleCosts, priceMinor: number): number {
+  const perOrder =
+    costs.items_per_order === 1
+      ? costs.per_order.amount_minor
+      : perCount(costs.per_order.amount_minor, costs.items_per_order);
+  const share = scaleMinor(priceMinor, costs.share_of_sale_pct / 100);
+  return costs.per_item.amount_minor + perOrder + share;
 }
 
 /** P1-09: break-even, with the volume assumption stated out loud. */
 function breakEven(
   offers: OfferEconomics[],
-  fixed: Computed<Money> | null,
+  fixedTotal: FixedTotal,
+  perSale: PerSaleTotal,
   currency: string,
   refusals: Refusal[],
 ): Computed<BreakEven> | null {
+  const fixed = fixedTotal.computed;
+  if (perSale.uncounted.length > 0) {
+    refusals.push({
+      what: "break-even",
+      missing: perSale.uncounted,
+      why: "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
+    });
+    return null;
+  }
+  if (fixedTotal.uncounted.length > 0) {
+    // S5: a total missing a row is a floor; break-even on it is too low.
+    refusals.push({
+      what: "break-even",
+      missing: fixedTotal.uncounted,
+      why: "some fixed costs have no amount or are in another currency, so break-even would come out too low",
+    });
+    return null;
+  }
   if (!fixed) {
     refusals.push({
       what: "break-even",
@@ -382,12 +575,24 @@ function breakEven(
   const use = weighted.length > 0 ? weighted : contributing;
   const weightOf = (o: OfferEconomics) => (weighted.length > 0 ? (o.volume ?? 0) : 1);
   const totalWeight = use.reduce((n, o) => n + weightOf(o), 0);
+  // Rule 1: a sale in one currency can't be set against costs in another.
+  const foreign = use.filter((o) => o.price.currency !== currency);
+  if (foreign.length > 0) {
+    refusals.push({
+      what: "break-even",
+      missing: foreign.map((o) => `offers.${o.offer_id}.price`),
+      why: "some offers are priced in another currency than your costs, and I don't convert between currencies",
+    });
+    return null;
+  }
+  const costs = perSale.computed;
+  // S5: what one sale leaves once its per-sale costs are paid.
+  const netOf = (o: OfferEconomics): number =>
+    o.contribution!.value.amount_minor -
+    (costs ? perSaleMinor(costs.value, o.price.amount_minor) : 0);
 
   // Σ(contribution × weight) and Σ(price × weight), each line scaled exactly to minor units.
-  const contribSum = use.reduce(
-    (n, o) => n + scaleMinor(o.contribution!.value.amount_minor, weightOf(o)),
-    0,
-  );
+  const contribSum = use.reduce((n, o) => n + scaleMinor(netOf(o), weightOf(o)), 0);
   if (contribSum <= 0) {
     refusals.push({
       what: "break-even",
@@ -410,13 +615,28 @@ function breakEven(
       fixed_costs_per_month: fixed.value,
       contribution_per_unit: money(perCount(contribSum, totalWeight), currency),
     },
-    derived_from: [...fixed.derived_from, ...use.flatMap((o) => o.contribution!.derived_from)],
-    formula:
-      weighted.length > 0
+    derived_from: [
+      ...fixed.derived_from,
+      ...use.flatMap((o) => o.contribution!.derived_from),
+      ...(costs ? costs.derived_from : []),
+    ],
+    formula: costs
+      ? weighted.length > 0
+        ? "fixed costs ÷ weighted contribution per unit less per-sale costs: assumes the current offer mix holds"
+        : "fixed costs ÷ mean contribution per unit less per-sale costs: no volumes recorded, so the mix is assumed even"
+      : weighted.length > 0
         ? "fixed costs ÷ weighted contribution per unit: assumes the current offer mix holds"
         : "fixed costs ÷ mean contribution per unit: no volumes recorded, so the mix is assumed even",
-    confidence: Math.min(fixed.confidence, ...use.map((o) => o.contribution!.confidence)),
-    grade: lowestGrade([fixed.grade, ...use.map((o) => o.contribution!.grade)]),
+    confidence: Math.min(
+      fixed.confidence,
+      ...use.map((o) => o.contribution!.confidence),
+      ...(costs ? [costs.confidence] : []),
+    ),
+    grade: lowestGrade([
+      fixed.grade,
+      ...use.map((o) => o.contribution!.grade),
+      ...(costs ? [costs.grade] : []),
+    ]),
   };
 }
 
@@ -599,7 +819,9 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
   const refusals: Refusal[] = [];
   const offers = offerEconomics(view, view.entities);
   const blended = blendedMargin(offers);
-  const fixed = fixedMonthly(view, view.entities, currency, refusals);
+  const fixedTotal = fixedMonthly(view, view.entities, currency, refusals);
+  const fixed = fixedTotal.computed;
+  const perSale = perSaleCosts(view, offers, currency);
 
   if (offers.length === 0) {
     refusals.push({
@@ -624,11 +846,12 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
     currency,
     offers,
     blended_margin_pct: blended,
-    break_even: breakEven(offers, fixed, currency, refusals),
+    break_even: breakEven(offers, fixedTotal, perSale, currency, refusals),
     average_order_value: averageOrderValue(view, currency, refusals),
     cost_per_acquisition: costPerAcquisition(view, currency, refusals),
     return_on_ad_spend: returnOnAdSpend(view, currency, refusals),
     fixed_costs_monthly: fixed,
+    costs_per_sale: perSale.computed,
     stated_vs_computed_margin: statedVsComputed(view, blended),
     refusals,
   };

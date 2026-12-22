@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exact<sr> (montant, {currency})</sr>",
+      "currency": "Devise",
       "estimate": "C’est une estimation",
       "estimated": "Marqué comme estimation",
       "which": "Que vouliez-vous dire ?",
@@ -585,6 +586,7 @@
     "panel": {
       "label": "Panneau de diagnostic · spécimen {id} · émis le {issued}",
       "prior": " · précédent : {date}",
+      "changedSince": "{count, plural, one {# fait a changé} many {# faits ont changé} other {# faits ont changé}} depuis la rédaction de ce rapport. Il ne {count, plural, one {l’inclut} many {les inclut} other {les inclut}} pas : générez-le à nouveau pour voir ce qui a bougé.",
       "headUnit": "variation du bénéfice / mois · si vous faites {ref} · CALCULÉ",
       "computed": "{computed} sur {total}",
       "computedUnit": "mesures calculées",
@@ -1153,7 +1155,8 @@
       "competitors": "Concurrent",
       "channels": "Canal",
       "staff_roles": "Rôle",
-      "locations": "Lieu"
+      "locations": "Lieu",
+      "costs": "Coût"
     },
     "entityName": "{noun} · nom",
     "group": {
@@ -1165,7 +1168,7 @@
       "fromYouEstimate": "DE VOUS · ESTIM."
     },
     "source": {
-      "interview": "vous · entretien",
+      "interview": "vous · réponse",
       "conversation": "vous · conversation",
       "measured": "mesuré · {detail}",
       "measuredConnected": "mesuré · compte connecté",
@@ -1225,8 +1228,8 @@
       "where": {
         "col": "D’où cela vient",
         "how": "Comment",
-        "interview": "Vous, pendant l’entretien",
-        "estimate": "Vous, pendant l’entretien, en estimation",
+        "interview": "Vous, dans vos réponses",
+        "estimate": "Vous, dans vos réponses, en estimation",
         "conversation": "Vous, en parlant avec Lex",
         "conversationEstimate": "Vous, en parlant avec Lex, en estimation",
         "measuredBy": "Mesuré par {provider}",
@@ -1273,7 +1276,8 @@
         "offers": "Produits",
         "suppliers": "Fournisseurs",
         "competitors": "Concurrents",
-        "channels": "Canaux"
+        "channels": "Canaux",
+        "costs": "Coûts"
       },
       "researching": "{count, plural, one {Recherche sur # concurrent} many {Recherche sur # concurrents} other {Recherche sur # concurrents}}",
       "researchingNote": "se remplit tout seul",
@@ -1284,7 +1288,8 @@
         "edited": "Modifié",
         "failed": "Non enregistré"
       },
-      "foot": "Chaque valeur entre seule dans la fiche des faits, marquée comme venant de vous. Le reste de la fiche ne change pas."
+      "foot": "Chaque valeur entre seule dans la fiche des faits, marquée comme venant de vous. Le reste de la fiche ne change pas.",
+      "currency": "Devise"
     }
   },
   "watch": {
@@ -7542,6 +7547,8 @@
       "fixedCurrency": "enregistrés en {recorded}, alors que le profil présente ses chiffres en {reporting} : convertir demanderait un taux de change que personne ne m’a donné",
       "fixedPartial": "ces postes de coût n’ont pas de montant, pas de fréquence, ou une fréquence par unité qui ne donne pas un montant mensuel fixe",
       "noFixed": "aucun coût fixe mensuel n’est enregistré : il n’y a donc rien à couvrir",
+      "fixedIncomplete": "certains coûts fixes n’ont pas de montant ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
+      "variableIncomplete": "certains coûts par vente n’ont pas de montant, de part ou de fréquence, ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas",
       "noContribution": "aucune offre n’a à la fois un prix et un coût : la contribution par vente ne peut donc pas être calculée",
       "losesMoney": "chaque vente fait perdre de l’argent à ces prix : aucun volume n’atteint le seuil de rentabilité",
       "aovInputs": "il faut à la fois le chiffre d’affaires mensuel et un nombre de commandes ; je n’estimerai ni l’un ni l’autre",
@@ -7553,7 +7560,8 @@
       "roasCurrency": "le chiffre d’affaires est en {revenue} et les dépenses publicitaires en {spend} ; le profil présente ses chiffres en {reporting}, et convertir demande un taux de change que personne ne m’a donné",
       "noPrice": "aucune offre n’a encore de prix enregistré",
       "mixedCurrency": "le prix et le coût sont dans des devises différentes",
-      "noCost": "aucun coût de revient n’est enregistré : la marge est donc inconnue plutôt que supposée"
+      "noCost": "aucun coût de revient n’est enregistré : la marge est donc inconnue plutôt que supposée",
+      "offerCurrency": "certaines offres ont un prix dans une autre devise que vos coûts, et je ne convertis pas d’une devise à l’autre"
     },
     "formula": {
       "offerMargin": "(prix − coût de revient) ÷ prix × {hundred}",
@@ -7563,6 +7571,10 @@
       "fixed": "Σ(coût fixe ÷ fréquence en mois)",
       "breakEvenWeighted": "coûts fixes ÷ contribution pondérée par unité : suppose que la répartition actuelle des offres se maintient",
       "breakEvenMean": "coûts fixes ÷ contribution moyenne par unité : aucun volume enregistré, la répartition est donc supposée égale",
+      "breakEvenWeightedNet": "coûts fixes ÷ contribution pondérée par unité, moins les coûts par vente : suppose que le mix d’offres actuel se maintient",
+      "breakEvenMeanNet": "coûts fixes ÷ contribution moyenne par unité, moins les coûts par vente : aucun volume enregistré, donc un mix égal est supposé",
+      "perSale": "coûts par article + coûts par commande ÷ articles par commande + prix × part de chaque vente",
+      "perSaleOneItem": "coûts par article + coûts par commande + prix × part de chaque vente : suppose un article par commande",
       "aov": "chiffre d’affaires mensuel ÷ commandes mensuelles",
       "cpa": "dépenses publicitaires ÷ (commandes × ({one} − taux de réachat))",
       "roas": "chiffre d’affaires mensuel ÷ dépenses publicitaires mensuelles (global : tout le chiffre d’affaires rapporté à toutes les dépenses publicitaires, sans attribution)"
@@ -8124,7 +8136,8 @@
       "noOrders": "Vos coûts par commande ne sont pas comptés : je ne sais pas combien de commandes vous prenez par semaine.",
       "perOrder": "Par commande : {each} × ({how}) = {share} de chaque vente",
       "none": "Aucun coût par vente n’est déclaré : aucun n’est donc compté.",
-      "together": "Au total : {share} des ventes de chaque semaine, payés la semaine même de la vente."
+      "together": "Au total : {share} des ventes de chaque semaine, payés la semaine même de la vente.",
+      "share": "{names} : {share} de chaque vente"
     },
     "leftOut": {
       "noAmount": "{label} n’a pas de montant : ce coût n’est donc pas compté.",

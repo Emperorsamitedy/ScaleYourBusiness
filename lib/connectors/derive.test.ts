@@ -232,6 +232,80 @@ describe("P2-05 — measured supersedes stated", () => {
   });
 });
 
+// Audit S3: a shop behind its password reads as days of no orders. From the
+// day the owner says it opened, those days are unread, not zero sales.
+describe("S3 — days before the owner's opening day are not counted", () => {
+  it("sums only the days from opening, and enters as part of a month", async () => {
+    const s = await scenario();
+    await ownerSays(s.profile_id, "identity.opened_on", "2026-08-29"); // day 15 of 30
+    await upsertObservations(
+      s.connection_id,
+      "fixture",
+      days.map((d) => dailyOrders(d, d < "2026-08-29" ? 0 : 4)),
+    );
+    await deriveFactsFromObservations(s.connection_id, WINDOW);
+    const orders = await readCurrentField<number>(s.profile_id, "revenue.order_count_monthly");
+    expect(orders?.value).toBe(64); // 16 open days × 4
+    // 16 of 30 days read: 0.95 × 16 ÷ 30, not the whole-month 0.95.
+    expect(orders?.confidence).toBeCloseTo(0.51, 2);
+    expect(orders?.note).toContain("Only 16 of 30 days were read.");
+    expect(orders?.note).toContain("opened to customers on 2026-08-29");
+  });
+
+  it("keeps sales recorded before the stated day: that day is not when it began", async () => {
+    const s = await scenario();
+    await ownerSays(s.profile_id, "identity.founded", "2026-08-29");
+    await upsertObservations(
+      s.connection_id,
+      "fixture",
+      days.map((d) => dailyOrders(d, 4)),
+    );
+    await deriveFactsFromObservations(s.connection_id, WINDOW);
+    const orders = await readCurrentField<number>(s.profile_id, "revenue.order_count_monthly");
+    expect(orders?.value).toBe(120); // all 30 days × 4
+    expect(orders?.confidence).toBeCloseTo(CONNECTOR_CONFIDENCE, 3);
+    expect(orders?.note).not.toContain("opened to customers");
+  });
+
+  it("still measures a business whose opening day is to come", async () => {
+    const s = await scenario();
+    await ownerSays(s.profile_id, "identity.founded", "2027-02-01");
+    await upsertObservations(
+      s.connection_id,
+      "fixture",
+      days.map((d) => dailyOrders(d, 0)),
+    );
+    await deriveFactsFromObservations(s.connection_id, WINDOW);
+    const orders = await readCurrentField<number>(s.profile_id, "revenue.order_count_monthly");
+    expect(orders?.value).toBe(0);
+    expect(orders?.confidence).toBeCloseTo(CONNECTOR_CONFIDENCE, 3);
+  });
+
+  it("counts a day with orders read but no revenue row as read", async () => {
+    const s = await scenario();
+    await upsertObservations(s.connection_id, "fixture", [
+      ...days.map((d, i) => dailyOrders(d, i === 3 ? 1 : 0)),
+      dailyRevenue(days[3]!, 4_000),
+    ]);
+    await deriveFactsFromObservations(s.connection_id, WINDOW);
+    const revenue = await readCurrentField<unknown>(s.profile_id, "revenue.monthly_revenue");
+    expect(revenue?.confidence).toBeCloseTo(CONNECTOR_CONFIDENCE, 3);
+    expect(revenue?.note).not.toContain("days were read");
+  });
+
+  it("without an opening day, the zeros count as before", async () => {
+    const s = await scenario();
+    await upsertObservations(
+      s.connection_id,
+      "fixture",
+      days.map((d) => dailyOrders(d, d < "2026-08-29" ? 0 : 4)),
+    );
+    await deriveFactsFromObservations(s.connection_id, WINDOW);
+    const orders = await readCurrentField<number>(s.profile_id, "revenue.order_count_monthly");
+    expect(orders?.confidence).toBeCloseTo(CONNECTOR_CONFIDENCE, 3);
+  });
+});
+
 describe("P2-05 — rule 1 holds at the connector boundary", () => {
   it("refuses to total a window holding two currencies, and leaves the owner's figure current", async () => {
     const s = await scenario();

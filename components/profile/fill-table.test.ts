@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { money } from "../../lib/core/money";
 import { coerceParsedValue, type WireValue } from "../../lib/parser/coerce";
 import {
   columnOf,
@@ -87,7 +88,7 @@ describe("groupFillRows", () => {
   it("leaves out a row with nothing to type and a list it does not know", () => {
     const groups = groupFillRows([
       row("competitors.c", "VST", [], true),
-      row("costs.k", "Rent", [price]),
+      row("staff_roles.k", "Baker", [price]),
     ]);
     expect(groups).toEqual([]);
   });
@@ -168,5 +169,43 @@ describe("fillWire", () => {
     expect(fillWire("number", "lots")).toEqual({ kind: "unreadable" });
     expect(fillWire("boolean", "false")).toEqual({ kind: "send", value: false });
     expect(fillWire("text", " homeowners ")).toEqual({ kind: "send", value: "homeowners" });
+  });
+});
+
+describe("fillWire — figures are never made by dropping letters, and keep their currency", () => {
+  it("refuses a figure with a letter or a sign in it", () => {
+    for (const raw of ["450k", "1.5k", "2 mio", "1e5", "€500"]) {
+      expect(fillWire("money", raw), raw).toEqual({ kind: "unreadable" });
+    }
+    expect(fillWire("number", "2.9 %")).toEqual({ kind: "send", value: 2.9 });
+  });
+
+  it("an amount picked in EUR on a USD profile is sent, and stored, as EUR", () => {
+    const wire = fillWire("money", "12,50", null, { picked: "EUR", reporting: "USD" });
+    if (wire.kind !== "send") throw new Error("not sent");
+    expect(coerceParsedValue({ type: "money" }, wire.value, [], "USD")).toEqual({
+      ok: true,
+      value: money(1250, "EUR"),
+    });
+    // The reporting currency, or no pick, sends none.
+    expect(fillWire("money", "5", null, { picked: "USD", reporting: "USD" })).toEqual({
+      kind: "send",
+      value: { amount_major: "5" },
+    });
+  });
+
+  it("groups a cost row with the costs", () => {
+    const rows = groupFillRows([
+      {
+        entity: "costs.a",
+        question_id: "5.1",
+        name: "Shopify plan",
+        fields: [
+          { key: "amount", prompt: "Amount", input_type: "money", options: [], currency: "USD" },
+        ],
+        looking_up: false,
+      },
+    ]);
+    expect(rows.map((g) => g.key)).toEqual(["costs"]);
   });
 });

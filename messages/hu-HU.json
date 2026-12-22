@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Pontos<sr> összeg, {currency}</sr>",
+      "currency": "Pénznem",
       "estimate": "Ez becslés",
       "estimated": "Becslésként megjelölve",
       "which": "Melyikre gondolt?",
@@ -585,6 +586,7 @@
     "panel": {
       "label": "Diagnosztikai panel · minta: {id} · kiadva: {issued}",
       "prior": " · előző: {date}",
+      "changedSince": "{count, plural, one {# tény} other {# tény}} változott, mióta ez a jelentés készült. A jelentés nem tartalmazza: készítse el újra, hogy lássa, mi mozdult.",
       "headUnit": "nyereségváltozás / hó · ha ezt teszi: {ref} · SZÁMÍTOTT",
       "computed": "{computed} / {total}",
       "computedUnit": "kiszámított mérőszám",
@@ -1153,7 +1155,8 @@
       "competitors": "Versenytárs",
       "channels": "Csatorna",
       "staff_roles": "Szerepkör",
-      "locations": "Helyszín"
+      "locations": "Helyszín",
+      "costs": "Költség"
     },
     "entityName": "{noun} neve",
     "group": {
@@ -1165,7 +1168,7 @@
       "fromYouEstimate": "ÖNTŐL · BECSLÉS"
     },
     "source": {
-      "interview": "Ön · interjú",
+      "interview": "Ön · válasz",
       "conversation": "Ön · beszélgetés",
       "measured": "mért · {detail}",
       "measuredConnected": "mért · összekapcsolt fiók",
@@ -1225,8 +1228,8 @@
       "where": {
         "col": "Honnan származik",
         "how": "Hogyan",
-        "interview": "Ön, az interjúban",
-        "estimate": "Ön, az interjúban, becslésként",
+        "interview": "Ön, a válaszaiban",
+        "estimate": "Ön, a válaszaiban, becslésként",
         "conversation": "Ön, Lexszel beszélgetve",
         "conversationEstimate": "Ön, Lexszel beszélgetve, becslésként",
         "measuredBy": "Mérte: {provider}",
@@ -1273,7 +1276,8 @@
         "offers": "Termékek",
         "suppliers": "Beszállítók",
         "competitors": "Versenytársak",
-        "channels": "Csatornák"
+        "channels": "Csatornák",
+        "costs": "Költségek"
       },
       "researching": "{count, plural, one {# versenytárs adatainak keresése} other {# versenytárs adatainak keresése}}",
       "researchingNote": "magától kitöltődik",
@@ -1284,7 +1288,8 @@
         "edited": "Módosítva",
         "failed": "Nincs mentve"
       },
-      "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad."
+      "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad.",
+      "currency": "Pénznem"
     }
   },
   "watch": {
@@ -7542,6 +7547,8 @@
       "fixedCurrency": "{recorded} pénznemben rögzítve, a profil pénzneme viszont {reporting}: az átváltáshoz árfolyam kellene, amelyet senki sem adott meg nekem",
       "fixedPartial": "ezeknél a költségtételeknél nincs összeg, nincs gyakoriság, vagy a gyakoriság egységenkénti, ami nem fix havi összeg",
       "noFixed": "nincs rögzített havi fix költség, így nincs mit fedezni",
+      "fixedIncomplete": "néhány fix költségnek nincs összege, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
+      "variableIncomplete": "néhány eladásonkénti költségnek nincs összege, hányada vagy gyakorisága, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki",
       "noContribution": "egyik ajánlatnál sincs meg egyszerre az ár és a költség, így az eladásonkénti fedezet nem számítható ki",
       "losesMoney": "ezeken az árakon minden eladás veszteséges: nincs olyan mennyiség, amelynél elérné a fedezeti pontot",
       "aovInputs": "a havi árbevétel és a rendelések száma is kell; egyiket sem fogom megbecsülni",
@@ -7553,7 +7560,8 @@
       "roasCurrency": "az árbevétel pénzneme {revenue}, a hirdetési költésé {spend}; a profil pénzneme {reporting}, és az átváltáshoz árfolyam kellene, amelyet senki sem adott meg nekem",
       "noPrice": "még egyik ajánlatnál sincs rögzített ár",
       "mixedCurrency": "az ár és a költség különböző pénznemben van",
-      "noCost": "nincs rögzített teljesítési költség, így az árrés ismeretlen, nem pedig feltételezett"
+      "noCost": "nincs rögzített teljesítési költség, így az árrés ismeretlen, nem pedig feltételezett",
+      "offerCurrency": "néhány ajánlat ára más pénznemben van, mint az Ön költségei, és pénznemek között nem váltok át"
     },
     "formula": {
       "offerMargin": "(ár − teljesítési költség) ÷ ár × {hundred}",
@@ -7563,6 +7571,10 @@
       "fixed": "Σ(fix költség ÷ gyakoriság hónapokban)",
       "breakEvenWeighted": "fix költségek ÷ súlyozott egységenkénti fedezet: feltételezi, hogy a jelenlegi ajánlatösszetétel nem változik",
       "breakEvenMean": "fix költségek ÷ átlagos egységenkénti fedezet: nincs rögzített mennyiség, így egyenletes összetételt feltételezek",
+      "breakEvenWeightedNet": "fix költségek ÷ súlyozott egységenkénti fedezet az eladásonkénti költségek nélkül: feltételezi, hogy a jelenlegi ajánlatösszetétel nem változik",
+      "breakEvenMeanNet": "fix költségek ÷ átlagos egységenkénti fedezet az eladásonkénti költségek nélkül: nincs rögzített mennyiség, így egyenletes összetételt feltételezek",
+      "perSale": "tételenkénti költségek + rendelésenkénti költségek ÷ tételek rendelésenként + ár × az egyes eladások hányada",
+      "perSaleOneItem": "tételenkénti költségek + rendelésenkénti költségek + ár × az egyes eladások hányada: rendelésenként egy tételt feltételez",
       "aov": "havi árbevétel ÷ havi rendelések száma",
       "cpa": "hirdetési költés ÷ (rendelések × ({one} − visszatérési arány))",
       "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)"
@@ -8124,7 +8136,8 @@
       "noOrders": "A rendelésenkénti költségei nem számítanak bele: nem tudom, hány rendelést kap hetente.",
       "perOrder": "Rendelésenként: {each} × ({how}) = minden eladásból {share}",
       "none": "Nincs megadott eladásonkénti költség, így egyik sem számít bele.",
-      "together": "Összesen: minden heti eladásból {share}, az eladás hetében fizetve."
+      "together": "Összesen: minden heti eladásból {share}, az eladás hetében fizetve.",
+      "share": "{names}: minden eladásból {share}"
     },
     "leftOut": {
       "noAmount": "{label}: nincs összege, ezért nem számít bele.",

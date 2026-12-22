@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { readTypedAmount } from "@/lib/intake/amount-input";
+import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion } from "@/lib/intake/types";
 import { useIntakeWords } from "../words";
@@ -25,6 +26,37 @@ interface EntityListProps {
 
 /** A figure's settled reading, carried beside the typed text: "1.200" plus which one was meant. */
 const PICK = "\u0000";
+
+/** Where a row keeps the currency picked for one of its amounts (rule 1, S5). */
+const currencyKey = (fieldKey: string): string => `${fieldKey}\u0000currency`;
+
+/** The amount's currency, picked beside the box; the reporting currency first. */
+function CurrencyPick({
+  field,
+  value,
+  onChange,
+}: {
+  field: EntityField;
+  value: string | undefined;
+  onChange: (code: string) => void;
+}) {
+  const reporting = field.currency;
+  if (reporting === "") return null;
+  return (
+    <select
+      className="ix-note ix-currency"
+      aria-label={`${field.prompt}: currency`}
+      value={value ?? reporting}
+      onChange={(e) => onChange(e.target.value)}
+    >
+      {rowCurrencyChoices(reporting).map((c) => (
+        <option key={c} value={c}>
+          {c}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 /**
  * Build the wire value for one sub-field from its raw input state. In
@@ -57,11 +89,15 @@ function SubField({
   value,
   onChange,
   onEnter,
+  currency,
+  onCurrency,
 }: {
   field: EntityField;
   value: string | boolean | string[];
   onChange: (v: string | boolean | string[]) => void;
   onEnter: () => void;
+  currency?: string | undefined;
+  onCurrency?: ((code: string) => void) | undefined;
 }) {
   const { tr, locale } = useIntakeWords();
   const enter = (e: React.KeyboardEvent): void => {
@@ -137,7 +173,16 @@ function SubField({
       );
     case "money":
       if (locale !== "en")
-        return <LocalFigure field={field} value={value} onChange={onChange} onEnter={enter} />;
+        return (
+          <LocalFigure
+            field={field}
+            value={value}
+            onChange={onChange}
+            onEnter={enter}
+            currency={currency}
+            onCurrency={onCurrency}
+          />
+        );
       return (
         <span className="ix-sub-money">
           <input
@@ -150,7 +195,7 @@ function SubField({
             onChange={(e) => onChange(e.target.value.replace(/[^\d.,\s]/g, ""))}
             onKeyDown={enter}
           />
-          <span className="ix-note">{field.currency}</span>
+          <CurrencyPick field={field} value={currency} onChange={(c) => onCurrency?.(c)} />
         </span>
       );
     case "number":
@@ -188,11 +233,15 @@ function LocalFigure({
   value,
   onChange,
   onEnter,
+  currency,
+  onCurrency,
 }: {
   field: EntityField;
   value: string | boolean | string[];
   onChange: (v: string) => void;
   onEnter: (e: React.KeyboardEvent) => void;
+  currency?: string | undefined;
+  onCurrency?: ((code: string) => void) | undefined;
 }) {
   const { locale } = useIntakeWords();
   const [typed = "", picked = null] = (typeof value === "string" ? value : "").split(PICK);
@@ -208,7 +257,9 @@ function LocalFigure({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onEnter}
       />
-      {field.input_type === "money" && <span className="ix-note">{field.currency}</span>}
+      {field.input_type === "money" && (
+        <CurrencyPick field={field} value={currency} onChange={(c) => onCurrency?.(c)} />
+      )}
       <AmountChoice
         reading={readTypedAmount(typed)}
         picked={picked}
@@ -217,6 +268,11 @@ function LocalFigure({
       />
     </span>
   );
+}
+
+function currencyOf(row: Record<string, unknown>, fieldKey: string): string | undefined {
+  const v = row[currencyKey(fieldKey)];
+  return typeof v === "string" ? v : undefined;
 }
 
 export function EntityListControl({ question, onRowsChange, onRequestSubmit }: EntityListProps) {
@@ -246,7 +302,17 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
           const raw = r[f.key];
           if (raw === undefined) continue;
           const wire = wireOf(f, raw, locale);
-          if (wire !== undefined) out[f.key] = wire;
+          if (wire === undefined) continue;
+          if (f.input_type === "money") {
+            const picked = r[currencyKey(f.key)];
+            out[f.key] = amountWire(
+              (wire as { amount_major: number | string }).amount_major,
+              typeof picked === "string" ? picked : null,
+              f.currency,
+            );
+          } else {
+            out[f.key] = wire;
+          }
         }
         return out;
       }),
@@ -284,6 +350,8 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
                 value={row[f.key] ?? (f.input_type === "multi_select" ? [] : "")}
                 onChange={(v) => setCell(i, f.key, v)}
                 onEnter={submit}
+                currency={currencyOf(row, f.key)}
+                onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
               />
             ))}
           </div>
@@ -296,6 +364,8 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
                   value={row[f.key] ?? (f.input_type === "multi_select" ? [] : "")}
                   onChange={(v) => setCell(i, f.key, v)}
                   onEnter={submit}
+                  currency={currencyOf(row, f.key)}
+                  onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
                 />
               ))}
             </div>

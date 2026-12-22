@@ -131,6 +131,8 @@ export interface CostLine {
   amount: MoneyFact | null;
   /** Bank cost_cadence code: monthly | quarterly | annual | per_unit | per_job. */
   cadence: string | null;
+  /** A share of each sale in percent (a card fee), beside or instead of the amount. */
+  share_pct?: number | null;
 }
 
 export interface OfferLine {
@@ -540,6 +542,22 @@ function variableCosts(
   }
   const perUnit = inputs.costs.filter((c) => same(c.amount) && enumCode(c.cadence) === "per_unit");
   const perJob = inputs.costs.filter((c) => same(c.amount) && enumCode(c.cadence) === "per_job");
+  // A per-sale cost that can't be counted is left out by name, never in silence.
+  for (const c of inputs.costs) {
+    const cadence = enumCode(c.cadence);
+    if (cadence === null || DATED.has(cadence)) continue; // named by datedCosts
+    if (!c.amount) {
+      if (!c.share_pct) leftOut.push(tr("leftOut.noAmount", { label: c.label }));
+    } else if (c.amount.currency !== currency) {
+      leftOut.push(
+        tr("leftOut.otherCurrency", {
+          label: c.label,
+          currency: c.amount.currency,
+          cash: currency,
+        }),
+      );
+    }
+  }
   const perUnitEach = perUnit.reduce((s, c) => s + c.amount!.amount_minor, 0);
   const perJobEach = perJob.reduce((s, c) => s + c.amount!.amount_minor, 0);
 
@@ -623,7 +641,19 @@ function variableCosts(
     }
   }
   for (const c of [...perUnit, ...perJob]) bases.push(c.amount!.basis);
-  const ratio = unitRatio + jobRatio;
+  // A share of each sale (card fees) is already the ratio it takes.
+  const shares = inputs.costs.filter((c) => (c.share_pct ?? 0) > 0);
+  const shareRatio = shares.reduce((s, c) => s + c.share_pct!, 0) / 100;
+  if (shares.length > 0) {
+    lines.push(
+      tr("perSale.share", {
+        names: shares.map((c) => c.label).join(", "),
+        share: pctText(shareRatio, locale),
+      }),
+    );
+    bases.push("STATED");
+  }
+  const ratio = unitRatio + jobRatio + shareRatio;
   if (lines.length === 0) lines.push(tr("perSale.none"));
   else lines.push(tr("perSale.together", { share: pctText(ratio, locale) }));
   return { ratio, lines, basis: bases.length > 0 ? "DERIVED" : "STATED" };
@@ -647,6 +677,7 @@ function datedCosts(
     const cadence = enumCode(c.cadence);
     if (cadence !== null && !DATED.has(cadence)) continue; // per-sale: variableCosts
     if (!c.amount) {
+      if (c.share_pct) continue; // a share of each sale: variableCosts
       leftOut.push(tr("leftOut.noAmount", { label: c.label }));
       continue;
     }

@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Genau<sr>er Betrag, {currency}</sr>",
+      "currency": "Währung",
       "estimate": "Das ist eine Schätzung",
       "estimated": "Als Schätzung markiert",
       "which": "Was meinten Sie?",
@@ -585,6 +586,7 @@
     "panel": {
       "label": "Diagnosetafel · Probe {id} · ausgestellt {issued}",
       "prior": " · vorher {date}",
+      "changedSince": "{count, plural, one {# Fakt hat} other {# Fakten haben}} sich geändert, seit dieser Bericht geschrieben wurde. Er berücksichtigt {count, plural, one {ihn} other {sie}} nicht: Erstellen Sie ihn neu, um zu sehen, was sich bewegt hat.",
       "headUnit": "Gewinnänderung / Monat · wenn Sie {ref} umsetzen · ABGELEITET",
       "computed": "{computed} von {total}",
       "computedUnit": "Kennzahlen berechnet",
@@ -1153,7 +1155,8 @@
       "competitors": "Wettbewerber",
       "channels": "Kanal",
       "staff_roles": "Rolle",
-      "locations": "Standort"
+      "locations": "Standort",
+      "costs": "Kosten"
     },
     "entityName": "Name ({noun})",
     "group": {
@@ -1165,7 +1168,7 @@
       "fromYouEstimate": "VON IHNEN · GESCH."
     },
     "source": {
-      "interview": "Sie · Interview",
+      "interview": "Sie · Antwort",
       "conversation": "Sie · Gespräch",
       "measured": "gemessen · {detail}",
       "measuredConnected": "gemessen · verbundenes Konto",
@@ -1225,8 +1228,8 @@
       "where": {
         "col": "Woher es kommt",
         "how": "Wie",
-        "interview": "Sie, im Interview",
-        "estimate": "Sie, im Interview, als Schätzung",
+        "interview": "Sie, in Ihren Antworten",
+        "estimate": "Sie, in Ihren Antworten, als Schätzung",
         "conversation": "Sie, im Gespräch mit Lex",
         "conversationEstimate": "Sie, im Gespräch mit Lex, als Schätzung",
         "measuredBy": "Gemessen von {provider}",
@@ -1273,7 +1276,8 @@
         "offers": "Produkte",
         "suppliers": "Lieferanten",
         "competitors": "Wettbewerber",
-        "channels": "Kanäle"
+        "channels": "Kanäle",
+        "costs": "Kosten"
       },
       "researching": "{count, plural, one {# Wettbewerber wird recherchiert} other {# Wettbewerber werden recherchiert}}",
       "researchingNote": "füllt sich von selbst",
@@ -1284,7 +1288,8 @@
         "edited": "Geändert",
         "failed": "Nicht gespeichert"
       },
-      "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist."
+      "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist.",
+      "currency": "Währung"
     }
   },
   "watch": {
@@ -7542,6 +7547,8 @@
       "fixedCurrency": "erfasst in {recorded}, das Profil rechnet in {reporting}: eine Umrechnung bräuchte einen Wechselkurs, den mir niemand genannt hat",
       "fixedPartial": "diese Kostenposten haben keinen Betrag, keinen Turnus oder einen Turnus pro Einheit, der keinen festen Monatsbetrag ergibt",
       "noFixed": "keine monatlichen Fixkosten erfasst, also gibt es nichts zu decken",
+      "fixedIncomplete": "einige Fixkosten haben keinen Betrag oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
+      "variableIncomplete": "einige Kosten je Verkauf haben keinen Betrag, Anteil oder keine Häufigkeit oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus",
       "noContribution": "kein Angebot hat sowohl einen Preis als auch Kosten, daher lässt sich kein Deckungsbeitrag pro Verkauf berechnen",
       "losesMoney": "jeder Verkauf verliert zu diesen Preisen Geld: bei keiner Menge wird die Gewinnschwelle erreicht",
       "aovInputs": "sowohl der Monatsumsatz als auch die Zahl der Bestellungen werden benötigt; ich schätze keines von beiden",
@@ -7553,7 +7560,8 @@
       "roasCurrency": "der Umsatz ist in {revenue} und die Werbeausgaben in {spend}; das Profil rechnet in {reporting}, und eine Umrechnung braucht einen Wechselkurs, den mir niemand genannt hat",
       "noPrice": "für noch kein Angebot ist ein Preis erfasst",
       "mixedCurrency": "Preis und Kosten sind in unterschiedlichen Währungen",
-      "noCost": "keine Kosten der Leistung erfasst, daher ist die Marge unbekannt statt angenommen"
+      "noCost": "keine Kosten der Leistung erfasst, daher ist die Marge unbekannt statt angenommen",
+      "offerCurrency": "einige Angebote haben einen Preis in einer anderen Währung als Ihre Kosten, und ich rechne nicht zwischen Währungen um"
     },
     "formula": {
       "offerMargin": "(Preis − Kosten der Leistung) ÷ Preis × {hundred}",
@@ -7563,6 +7571,10 @@
       "fixed": "Σ(Fixkosten ÷ Monate pro Turnus)",
       "breakEvenWeighted": "Fixkosten ÷ gewichteter Deckungsbeitrag pro Einheit: setzt voraus, dass der aktuelle Angebotsmix bleibt",
       "breakEvenMean": "Fixkosten ÷ durchschnittlicher Deckungsbeitrag pro Einheit: keine Mengen erfasst, daher wird ein gleichmäßiger Mix angenommen",
+      "breakEvenWeightedNet": "Fixkosten ÷ gewichteter Deckungsbeitrag pro Einheit abzüglich der Kosten je Verkauf: setzt voraus, dass der aktuelle Angebotsmix bleibt",
+      "breakEvenMeanNet": "Fixkosten ÷ durchschnittlicher Deckungsbeitrag pro Einheit abzüglich der Kosten je Verkauf: keine Mengen erfasst, daher wird ein gleichmäßiger Mix angenommen",
+      "perSale": "Kosten je Artikel + Kosten je Bestellung ÷ Artikel je Bestellung + Preis × Anteil an jedem Verkauf",
+      "perSaleOneItem": "Kosten je Artikel + Kosten je Bestellung + Preis × Anteil an jedem Verkauf: setzt einen Artikel je Bestellung voraus",
       "aov": "Monatsumsatz ÷ monatliche Bestellungen",
       "cpa": "Werbeausgaben ÷ (Bestellungen × ({one} − Wiederkaufrate))",
       "roas": "Monatsumsatz ÷ monatliche Werbeausgaben (zusammengefasst: gesamter Umsatz über alle Werbeausgaben, nicht zugeordnet)"
@@ -8124,7 +8136,8 @@
       "noOrders": "Ihre Kosten pro Bestellung werden nicht gezählt: Ich weiß nicht, wie viele Bestellungen Sie pro Woche erhalten.",
       "perOrder": "Pro Bestellung: {each} × ({how}) = {share} jedes Verkaufs",
       "none": "Es sind keine Kosten pro Verkauf angegeben, deshalb werden keine gezählt.",
-      "together": "Zusammen: {share} des Umsatzes jeder Woche, bezahlt in der Woche des Verkaufs."
+      "together": "Zusammen: {share} des Umsatzes jeder Woche, bezahlt in der Woche des Verkaufs.",
+      "share": "{names}: {share} jedes Verkaufs"
     },
     "leftOut": {
       "noAmount": "{label} hat keinen Betrag, deshalb wird es nicht gezählt.",

@@ -20,6 +20,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
 import { readTypedAmount } from "@/lib/intake/amount-input";
+import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { num } from "../../sheet/num";
 import { currencyMark } from "../record";
 import { useIntakeWords } from "../words";
@@ -50,6 +51,8 @@ export function MoneyControl({
   const [display, setDisplay] = useState("");
   const [estimate, setEstimate] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  // Rule 1 (audit S5): the amount's own currency, the reporting one first.
+  const [currency, setCurrency] = useState(question.currency);
   const { locale } = useIntakeWords();
   const t = useTranslations("intake.amount");
   const local = locale !== "en";
@@ -68,15 +71,19 @@ export function MoneyControl({
     }
   }, [display]);
 
-  const wireOf = (formatted: string, choice: string | null = picked): unknown => {
+  const wireOf = (
+    formatted: string,
+    choice: string | null = picked,
+    code: string = currency,
+  ): unknown => {
     if (local) {
       const decimal = settledDecimal(readTypedAmount(formatted), choice);
-      return decimal === null ? null : { amount_major: decimal };
+      return decimal === null ? null : amountWire(decimal, code, question.currency);
     }
     const { intPart, decPart } = parse(formatted);
     if (intPart === "" && (decPart === undefined || decPart === "")) return null;
     const n = Number(`${intPart === "" ? "0" : intPart}.${decPart ?? "0"}`);
-    return Number.isFinite(n) ? { amount_major: n } : null;
+    return Number.isFinite(n) ? amountWire(n, code, question.currency) : null;
   };
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>): void => {
@@ -110,12 +117,17 @@ export function MoneyControl({
     onChange({ wire: wireOf(display), estimate: next });
   };
 
+  const pickCurrency = (code: string): void => {
+    setCurrency(code);
+    onChange({ wire: wireOf(display, picked, code), estimate });
+  };
+
   const pick = (decimal: string): void => {
     setPicked(decimal);
     onChange({ wire: wireOf(display, decimal), estimate });
   };
 
-  const { mark, before } = currencyMark(question.currency, locale);
+  const { mark, before } = currencyMark(currency, locale);
   const inputId = `money-${question.id}`;
   const reading = local ? readTypedAmount(display) : null;
   return (
@@ -123,7 +135,7 @@ export function MoneyControl({
       <div className="ix-money-box">
         <label className="ix-money-label" htmlFor={inputId}>
           {t.rich("exact", {
-            currency: question.currency,
+            currency,
             sr: (chunks) => <span className="sr-only">{chunks}</span>,
           })}
         </label>
@@ -157,6 +169,18 @@ export function MoneyControl({
         <button type="button" className="ix-link" aria-pressed={estimate} onClick={toggleEstimate}>
           {estimate ? t("estimated") : t("estimate")}
         </button>
+        <select
+          className="ix-note ix-currency"
+          aria-label={t("currency")}
+          value={currency}
+          onChange={(e) => pickCurrency(e.target.value)}
+        >
+          {rowCurrencyChoices(question.currency).map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );

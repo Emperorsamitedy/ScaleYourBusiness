@@ -172,6 +172,15 @@ a.rq-sub-i:hover {
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
 }
+/* S8: the facts under the report have moved since it was written. */
+.rq-stale {
+  max-width: var(--measure);
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--sheet-ink);
+  font-size: 14px;
+  color: var(--sheet-ink);
+}
 .rq-none {
   color: var(--sheet-ink-2);
 }

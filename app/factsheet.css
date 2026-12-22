@@ -1255,6 +1255,20 @@
   font-size: 12px;
   font-weight: 600;
 }
+/* The amount's currency, picked in the unit's place (rule 1, S5). */
+.fs-fill-unit.fs-fill-cur {
+  left: 4px;
+  width: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--sheet-ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: pointer;
+}
 .fs-fill-unit.post {
   right: 10px;
 }

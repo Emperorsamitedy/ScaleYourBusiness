@@ -15,13 +15,14 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { and, eq, isNull } from "drizzle-orm";
 import { NextRequest } from "next/server";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
 import { authSessions, decisionLog, modeDecisions, proposals, users } from "../../db/schema";
 import { AUTH_COOKIE, INTAKE_COOKIE, signProfileCookie } from "../../lib/auth/access";
 import { createInvite } from "../../lib/auth/members";
 import type { Role } from "../../lib/auth/roles";
 import { currentSession, openSession } from "../../lib/auth/service";
+import { loadBank } from "../../lib/bank/loader";
 import { bootstrapIntake } from "../../lib/intake/service";
 import { createProposal } from "../../lib/proposals/service";
 
@@ -110,6 +111,12 @@ const files = walk(ROOT).map((p) => ({
   rel: relative(ROOT, p).split(sep).join("/"),
   source: readFileSync(p, "utf8"),
 }));
+
+// The fact sheet needs a current bank, and CI starts with an empty database:
+// this file loads its own rather than borrowing an earlier file's.
+beforeAll(async () => {
+  await loadBank("specs/question-bank-v1.json");
+});
 
 describe("structurally: one door, and no business id from the request", () => {
   it("the scanners catch what they're for", () => {

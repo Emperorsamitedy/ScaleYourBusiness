@@ -89,6 +89,15 @@ import {
   missingEntityFields,
   writeEntityRows,
 } from "./entities";
+import type { AnswerBasis } from "./basis";
+import {
+  GAP_CONFIDENCE,
+  OWN_UNKNOWN_CODES,
+  basisNote,
+  basisOfAnswer,
+  choiceSaysUnknown,
+  ownerConfidence,
+} from "./basis";
 import { fillRowName } from "./fill-fields";
 import type {
   AnswerAction,
@@ -143,9 +152,6 @@ export function interviewerMode(): "llm" | "deterministic" {
 export { naturalIdCompare };
 
 /** "physical_products" → "Physical products". */
-/** Choice codes that already say "I don't know" in the question's own words. */
-const OWN_UNKNOWN: ReadonlySet<string> = new Set(["unknown", "unsure"]);
-
 export function humanizeCode(code: string): string {
   const words = code.replace(/_/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -263,6 +269,7 @@ function readinessOf(applicable: readonly ApplicableQuestion[], ctx: ConditionCo
         responded:
           view !== undefined &&
           (VALUE_BEARING_STATUSES.has(view.status) || view.status === "unknown"),
+        unknown: view?.status === "unknown",
       };
     }),
     isoDateTime(new Date().toISOString()),
@@ -410,7 +417,8 @@ async function toIntakeQuestion(
     // A choice list that already holds its own "Unknown" or "Unsure"
     // (revenue trend, consent) shows that, not a second "I don't know"
     // beside it. The server still accepts an unknown (submitUnknown).
-    allow_unknown: spec.allow_unknown !== false && !options.some((o) => OWN_UNKNOWN.has(o.code)),
+    allow_unknown:
+      spec.allow_unknown !== false && !options.some((o) => OWN_UNKNOWN_CODES.has(o.code)),
     currency,
     entity_schema: spec.entity_schema ?? null,
     writes_to: q.writes_to,
@@ -420,6 +428,7 @@ async function toIntakeQuestion(
     missing_piece: area.alreadyRead !== null && area.alreadyRead.key !== q.writes_to,
     unlocks: area.unlocks,
   };
+  if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
   if (spec.type === "entity_list" && spec.entity_schema) {
     base.entity_fields = await loadEntityFields(
       spec.entity_schema,
@@ -874,7 +883,7 @@ export async function reconcileFinding(
         id: fieldId(q.writes_to),
         value: null,
         status: "unasked",
-        confidence: 0.75,
+        confidence: GAP_CONFIDENCE,
         source: { kind: "owner_input" },
         observed_at: at,
         recorded_at: at,
@@ -958,7 +967,7 @@ export async function submitAnswer(
         id: fieldId(target.writes_to),
         value: null,
         status: "unasked",
-        confidence: 0.75,
+        confidence: GAP_CONFIDENCE,
         source: { kind: "owner_input" },
         observed_at: reopenAt,
         recorded_at: reopenAt,
@@ -998,7 +1007,7 @@ export async function submitAnswer(
 
   let status: FieldStatus;
   let value: unknown = null;
-  let confidence = 0.75;
+  let basis: AnswerBasis = "stated";
   let note: string | null = null;
   let display: string;
 
@@ -1021,15 +1030,23 @@ export async function submitAnswer(
     if (!coerced.ok) {
       throw new IntakeError(coerced.reason, 422, coerced.code, coerced.values ?? {});
     }
-    status = "answered";
-    value = coerced.value;
-    if (action.estimate) {
-      confidence = 0.55; // §8.1: owner input, estimated
-      note = "owner marked as estimate";
+    display = displayOf(spec, coerced.value, options);
+    if (spec.type === "single_select" && choiceSaysUnknown(coerced.value)) {
+      // "Unsure" is the owner saying they don't know, in the question's own
+      // words: a gap with its wording kept, never an answer (rule 5, S2).
+      status = "unknown";
+      note = `owner chose "${display}"`;
+    } else {
+      status = "answered";
+      value = coerced.value;
+      // §8.1 (S1): the estimate button, or the answer's own "Estimate:" /
+      // "Research:" words, lower the base from 0.75.
+      basis = basisOfAnswer(value, action.estimate === true);
+      note = basisNote(basis);
     }
     if (opts.note) note = note ? `${note}; ${opts.note}` : opts.note;
-    display = displayOf(spec, value, options);
   }
+  const confidence = ownerConfidence(status, basis);
 
   await writeField(
     profileId,
@@ -1067,7 +1084,7 @@ export async function submitAnswer(
 
   const provenance =
     status === "answered"
-      ? `${question.id} · owner · ${action.kind === "value" && action.estimate ? "estimate" : "stated"}`
+      ? `${question.id} · owner · ${basis}`
       : status === "unknown"
         ? `${question.id} · gap · will revisit`
         : `${question.id} · skipped · will return`;
@@ -1276,7 +1293,17 @@ const FILL_SPINES: ReadonlySet<string> = new Set([
   "suppliers",
   "competitors",
   "channels",
+  "costs",
 ]);
+
+/** The fields a saved row holds a record for, by their own keys. */
+function recordedFieldsOf(entity: string, keys: Iterable<string>): Set<string> {
+  const out = new Set<string>();
+  for (const key of keys) {
+    if (key.startsWith(`${entity}.`)) out.add(key.slice(entity.length + 1));
+  }
+  return out;
+}
 
 export interface FillableRow {
   /** "offers.<id>": the prefix the row's field keys share. */
@@ -1335,14 +1362,14 @@ export async function fillableEntityRows(
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;
-      const recorded = new Set<string>();
-      for (const key of view.byKey.keys()) {
-        if (key.startsWith(`${entity}.`)) recorded.add(key.slice(entity.length + 1));
-      }
+      const recorded = recordedFieldsOf(entity, view.byKey.keys());
       // D109: a competitor's site facts are looked up, never asked of the owner.
-      const missing = missingEntityFields(list.schema, fields, recorded).filter(
-        (f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key),
-      );
+      const missing = missingEntityFields(
+        list.schema,
+        fields,
+        recorded,
+        view.byKey.get(`${entity}.share_of_sale`)?.value === 0,
+      ).filter((f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key));
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
       const lookingUp = state !== undefined && lookUpPending(state);
       if (missing.length === 0 && !lookingUp) continue;
@@ -1401,8 +1428,9 @@ export async function fillEntityField(
     throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
   }
   const key = `${entity}.${fieldKey}`;
-  const recorded: ReadonlySet<string> = view.byKey.has(key) ? new Set([fieldKey]) : new Set();
-  if (missingEntityFields(list.schema, [field], recorded).length === 0) {
+  const recorded = recordedFieldsOf(entity, view.byKey.keys());
+  const zeroShare = view.byKey.get(`${entity}.share_of_sale`)?.value === 0;
+  if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
   }
   if (wire === null || wire === undefined || wire === "") {
@@ -1421,17 +1449,22 @@ export async function fillEntityField(
     });
   }
   const at = isoDateTime(new Date().toISOString());
+  // The same rules as an interview answer: "Unsure" is a gap (rule 5), and
+  // the answer's own "Estimate:" / "Research:" words lower its basis (§8.1).
+  const saysUnknown = field.input.type === "single_select" && choiceSaysUnknown(coerced.value);
+  const status = saysUnknown ? "unknown" : "answered";
+  const basis = basisOfAnswer(coerced.value, false);
   await writeField(
     profileId,
     createField<unknown>({
       id: fieldId(key),
-      value: coerced.value,
-      status: "answered",
-      confidence: 0.75,
+      value: saysUnknown ? null : coerced.value,
+      status,
+      confidence: ownerConfidence(status, basis),
       source: { kind: "owner_input" },
       observed_at: at,
       recorded_at: at,
-      note: null,
+      note: saysUnknown ? "owner chose unsure" : basisNote(basis),
     }),
   );
   return { field_key: key };

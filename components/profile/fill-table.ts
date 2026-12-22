@@ -4,7 +4,7 @@
 // competitors, channels); each group's columns are the fields any of its
 // rows still lacks: figures first, then in the order the bank asks them.
 
-import { readTypedAmount } from "../../lib/intake/amount-input";
+import { amountWire, readFigure } from "../../lib/intake/row-currency";
 
 export interface FillableField {
   key: string;
@@ -25,7 +25,7 @@ export interface FillableRow {
 }
 
 /** The lists a field can be filled on, in the order their groups are shown (FILL_SPINES). */
-export const FILL_GROUPS = ["offers", "suppliers", "competitors", "channels"] as const;
+export const FILL_GROUPS = ["offers", "costs", "suppliers", "competitors", "channels"] as const;
 export type FillGroupKey = (typeof FILL_GROUPS)[number];
 
 export interface FillColumn {
@@ -168,11 +168,19 @@ export type FillWire =
  * Pure: a typed value in the shape /api/intake/fill coerces. A figure goes
  * as a number and an amount as its exact decimal, through the interview's
  * own reader; until 2026-12-21 both went as text and were always refused.
+ * A figure with letters or signs ("450k", "€500") is unreadable, never
+ * read without them; an amount carries the currency picked beside it,
+ * when that isn't the reporting one (rule 1, S5).
  */
-export function fillWire(inputType: string, raw: string, picked: string | null = null): FillWire {
+export function fillWire(
+  inputType: string,
+  raw: string,
+  picked: string | null = null,
+  currency: { picked: string | null; reporting: string } | null = null,
+): FillWire {
   if (inputType === "boolean") return { kind: "send", value: raw === "true" };
   if (inputType !== "number" && inputType !== "money") return { kind: "send", value: raw.trim() };
-  const reading = readTypedAmount(raw);
+  const reading = readFigure(inputType, raw);
   let decimal: string;
   if (reading.kind === "value") decimal = reading.decimal;
   else if (reading.kind === "ambiguous") {
@@ -183,6 +191,9 @@ export function fillWire(inputType: string, raw: string, picked: string | null =
   } else return { kind: "unreadable" };
   return {
     kind: "send",
-    value: inputType === "money" ? { amount_major: decimal } : Number(decimal),
+    value:
+      inputType === "money"
+        ? amountWire(decimal, currency?.picked ?? null, currency?.reporting ?? "")
+        : Number(decimal),
   };
 }

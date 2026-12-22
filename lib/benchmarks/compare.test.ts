@@ -198,6 +198,48 @@ describe("the operating margin", () => {
     expect(m.needs.map((n) => n.href)).toEqual([BENCH_ASK.orders, BENCH_ASK.costs]);
   });
 
+  it("counts a cost's share of each sale, alone or beside its amount", () => {
+    const run = (over: Partial<CostLine>) => {
+      const m = ownMargin(
+        inputs({
+          costs: [{ ...cost("card", "other", null, null, "variable"), ...over }],
+          team_size: count(1),
+        }),
+      );
+      if ("why" in m) throw new Error(m.why);
+      return m;
+    };
+    const base = run({ amount: eur(0), cadence: "monthly" }).pct;
+    const alone = run({ share_pct: 2.5 });
+    expect(alone.pct).toBeCloseTo(base - 2.5, 5);
+    expect(alone.left_out.join(" ")).not.toContain("card");
+    expect(alone.derived_from).toContain("costs.card.share_of_sale");
+    // €200 a month beside it is 1% of €20,000 more.
+    expect(run({ share_pct: 2.5, amount: eur(200), cadence: "monthly" }).pct).toBeCloseTo(
+      base - 3.5,
+      5,
+    );
+  });
+
+  it("a commission as a share is not the payroll, and a loan repaid as one is still a loan", () => {
+    const team = [{ key: "operations.b", engagement: "employee", cost: eur(3_000) }];
+    const pct = (costs: CostLine[]) => {
+      const m = ownMargin(inputs({ costs, staff: team }));
+      if ("why" in m) throw new Error(m.why);
+      return m;
+    };
+    const share = (id: string, category: string, share_pct: number): CostLine => ({
+      ...cost(id, category, null, null, "variable"),
+      share_pct,
+    });
+    expect(pct([]).pct).toBe(55); // 70% − 3,000 of pay
+    expect(pct([share("commission", "salaries", 5)]).pct).toBe(50);
+    const loan = pct([share("capital", "loan_payments", 10)]);
+    expect(loan.pct).toBe(55);
+    expect(loan.left_out).toHaveLength(1);
+    expect(loan.left_out[0]).toMatch(/^capital: a loan repayment/);
+  });
+
   it("adds the team list's employees when the costs list has no salaries, never the owner", () => {
     const m = ownMargin(
       inputs({

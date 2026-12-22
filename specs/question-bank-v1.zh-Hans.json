@@ -1,7 +1,7 @@
 {
-  "about": "Simplified Chinese words for question bank 1.10.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Simplified Chinese words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "zh-Hans",
-  "bank_version": "1.10.0",
+  "bank_version": "1.11.0",
   "questions": {
     "1.1": { "prompt": "您的企业叫什么名字？" },
     "1.1b": {
@@ -13,12 +13,19 @@
       "help_text": "您的客户在哪里（如果不只是企业经营所在地）。广告会在那里展示，帖子会在他们当地的时间发布。请列出每个国家，用逗号分隔。"
     },
     "1.2": { "prompt": "这是一家什么类型的企业？" },
+    "1.2a": { "prompt": "简单说说，这是什么类型的企业？" },
     "1.3": { "prompt": "请用几句话说明，您的企业是做什么的？" },
     "1.4": { "prompt": "您的企业销售什么？", "help_text": "请选择所有适用项。" },
+    "1.4a": { "prompt": "企业还卖什么？" },
     "1.4.4": { "prompt": "其中哪一项带来的收入最多？" },
     "1.5": { "prompt": "您的企业目前处于哪个阶段？" },
     "1.5b": { "prompt": "您的企业是什么时候开始经营的？", "help_text": "填写大致月份即可。" },
+    "1.5c": {
+      "prompt": "企业是哪一天首次对客户开放的？",
+      "help_text": "在此之前的日子（例如商店仍设有密码时）不会被算作没有销售的日子。"
+    },
     "1.5.1": { "prompt": "您目前的重点是什么？" },
+    "1.5.1a": { "prompt": "您目前还关注什么？" },
     "1.6": { "prompt": "包括您在内，企业里有多少人工作？" },
     "1.6a": {
       "prompt": "您如何描述企业的规模？",
@@ -245,6 +252,7 @@
     "12.3b": { "prompt": "您所在市场的客户主要看价格购买吗？" },
     "13.1": { "prompt": "在未来 3 个月、6 个月和 12 个月里，您想实现什么？" },
     "13.2": { "prompt": "目前阻碍增长的最大因素是什么？" },
+    "13.2a": { "prompt": "用您自己的话说，是什么在阻碍增长？" },
     "13.3a": { "prompt": "为了发展企业，您已经尝试过哪些做法？" },
     "13.3b": { "prompt": "哪些失败了？您认为原因是什么？" },
     "13.3c": { "prompt": "有哪些做法绝对不应再尝试（如有）？" },
@@ -341,7 +349,8 @@
         "category": "类别",
         "label": "这是什么？",
         "amount": "金额",
-        "cadence": "多久一次？"
+        "cadence": "多久一次？",
+        "share_of_sale": "或按每笔销售的比例 (%)"
       }
     },
     "customer_segment": {

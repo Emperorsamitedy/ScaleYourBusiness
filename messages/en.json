@@ -367,6 +367,7 @@
     },
     "amount": {
       "exact": "Exact<sr> amount, {currency}</sr>",
+      "currency": "Currency",
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
@@ -585,6 +586,7 @@
     "panel": {
       "label": "Diagnostic panel · specimen {id} · issued {issued}",
       "prior": " · prior {date}",
+      "changedSince": "{count, plural, one {# fact has} other {# facts have}} changed since this report was written. It doesn’t include {count, plural, one {it} other {them}}: generate it again to see what moved.",
       "headUnit": "profit change / month · if you do {ref} · DERIVED",
       "computed": "{computed} of {total}",
       "computedUnit": "measures computed",
@@ -1153,7 +1155,8 @@
       "competitors": "Competitor",
       "channels": "Channel",
       "staff_roles": "Role",
-      "locations": "Location"
+      "locations": "Location",
+      "costs": "Cost"
     },
     "entityName": "{noun} name",
     "group": {
@@ -1165,7 +1168,7 @@
       "fromYouEstimate": "FROM YOU · EST."
     },
     "source": {
-      "interview": "you · interview",
+      "interview": "you · answer",
       "conversation": "you · conversation",
       "measured": "measured · {detail}",
       "measuredConnected": "measured · connected account",
@@ -1225,8 +1228,8 @@
       "where": {
         "col": "Where it came from",
         "how": "How",
-        "interview": "You, in the interview",
-        "estimate": "You, in the interview, as an estimate",
+        "interview": "You, in your answers",
+        "estimate": "You, in your answers, as an estimate",
         "conversation": "You, talking with Lex",
         "conversationEstimate": "You, talking with Lex, as an estimate",
         "measuredBy": "Measured by {provider}",
@@ -1273,7 +1276,8 @@
         "offers": "Products",
         "suppliers": "Suppliers",
         "competitors": "Competitors",
-        "channels": "Channels"
+        "channels": "Channels",
+        "costs": "Costs"
       },
       "researching": "{count, plural, one {Researching # competitor} other {Researching # competitors}}",
       "researchingNote": "fills in by itself",
@@ -1284,7 +1288,8 @@
         "edited": "Edited",
         "failed": "Not saved"
       },
-      "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is."
+      "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is.",
+      "currency": "Currency"
     }
   },
   "watch": {
@@ -7542,6 +7547,8 @@
       "fixedCurrency": "recorded in {recorded}, the profile reports in {reporting}: converting would need an FX rate nobody has given me",
       "fixedPartial": "these cost items have no amount, no cadence, or a per-unit cadence that isn't a fixed monthly figure",
       "noFixed": "no fixed monthly costs recorded, so there is nothing to cover",
+      "fixedIncomplete": "some fixed costs have no amount or are in another currency, so break-even would come out too low",
+      "variableIncomplete": "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
       "noContribution": "no offer has both a price and a cost, so a contribution per sale can't be computed",
       "losesMoney": "every sale loses money at these prices: there is no volume that breaks even",
       "aovInputs": "both monthly revenue and an order count are needed; I won't estimate either",
@@ -7553,7 +7560,8 @@
       "roasCurrency": "revenue is in {revenue} and ad spend in {spend}; the profile reports in {reporting}, and converting needs an FX rate nobody has given me",
       "noPrice": "no offer has a price recorded yet",
       "mixedCurrency": "price and cost are in different currencies",
-      "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed"
+      "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed",
+      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies"
     },
     "formula": {
       "offerMargin": "(price − cost_to_deliver) ÷ price × {hundred}",
@@ -7563,6 +7571,10 @@
       "fixed": "Σ(fixed cost ÷ cadence months)",
       "breakEvenWeighted": "fixed costs ÷ weighted contribution per unit: assumes the current offer mix holds",
       "breakEvenMean": "fixed costs ÷ mean contribution per unit: no volumes recorded, so the mix is assumed even",
+      "breakEvenWeightedNet": "fixed costs ÷ weighted contribution per unit less per-sale costs: assumes the current offer mix holds",
+      "breakEvenMeanNet": "fixed costs ÷ mean contribution per unit less per-sale costs: no volumes recorded, so the mix is assumed even",
+      "perSale": "per-item costs + per-order costs ÷ items per order + price × share of each sale",
+      "perSaleOneItem": "per-item costs + per-order costs + price × share of each sale: assumes one item per order",
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)"
@@ -8124,7 +8136,8 @@
       "noOrders": "Your per-order costs aren't counted: I don't know how many orders you take a week.",
       "perOrder": "Per order: {each} × ({how}) = {share} of each sale",
       "none": "No per-sale cost is stated, so none is counted.",
-      "together": "Together: {share} of each week's sales, paid in the week of the sale."
+      "together": "Together: {share} of each week's sales, paid in the week of the sale.",
+      "share": "{names}: {share} of each sale"
     },
     "leftOut": {
       "noAmount": "{label} has no amount, so it isn't counted.",

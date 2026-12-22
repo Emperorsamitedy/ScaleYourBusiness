@@ -39,6 +39,7 @@ import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { isAppLocale } from "../../lib/i18n/locales";
 import { decimalsOf } from "../../lib/intake/amount-input";
+import { rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import {
   columnOf,
@@ -355,6 +356,8 @@ function MissingDetails({
   const [errors, setErrors] = useState<Record<string, FillError>>({});
   /** Which reading was meant, for a figure that reads two ways ("1.200"). */
   const [picks, setPicks] = useState<Record<string, string>>({});
+  /** The currency picked for an amount, when it is billed in another (rule 1, S5). */
+  const [currencies, setCurrencies] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<FillGroupKey | "all">("all");
 
@@ -402,7 +405,10 @@ function MissingDetails({
         const id = fieldId(row, field);
         const raw = (values[id] ?? "").trim();
         if (raw === "") continue;
-        const wire = fillWire(field.input_type, raw, picks[id] ?? null);
+        const wire = fillWire(field.input_type, raw, picks[id] ?? null, {
+          picked: currencies[id] ?? null,
+          reporting: field.currency,
+        });
         if (wire.kind === "which") {
           failed[id] = wire;
           continue;
@@ -446,7 +452,7 @@ function MissingDetails({
     setErrors(failed);
     if (done.length > 0) await Promise.all([read(), onChanged()]);
     setBusy(false);
-  }, [rows, edited, values, picks, read, onChanged, t, say]);
+  }, [rows, edited, values, picks, currencies, read, onChanged, t, say]);
 
   const type = useCallback((id: string, value: string) => {
     setValues((v) => ({ ...v, [id]: value }));
@@ -463,6 +469,7 @@ function MissingDetails({
     setValues({});
     setErrors({});
     setPicks({});
+    setCurrencies({});
   }, []);
 
   if (rows === null || rows.length === 0) return null;
@@ -617,6 +624,9 @@ function MissingDetails({
                                 yes={t("yes")}
                                 no={t("no")}
                                 onChange={(v) => type(id, v)}
+                                currency={currencies[id] ?? f.currency}
+                                currencyLabel={t("currency")}
+                                onCurrency={(c) => setCurrencies((s) => ({ ...s, [id]: c }))}
                               />
                             </span>
                           );
@@ -689,6 +699,9 @@ function FillControl({
   yes,
   no,
   onChange,
+  currency,
+  currencyLabel,
+  onCurrency,
 }: {
   id: string;
   field: FillableField;
@@ -701,6 +714,9 @@ function FillControl({
   yes: string;
   no: string;
   onChange: (v: string) => void;
+  currency: string;
+  currencyLabel: string;
+  onCurrency: (code: string) => void;
 }) {
   const state = bad ? "bad" : value.trim() !== "" ? "edited" : undefined;
   if (field.input_type === "single_select" || field.input_type === "boolean") {
@@ -733,7 +749,21 @@ function FillControl({
   const numeric = field.input_type === "number" || field.input_type === "money";
   return (
     <span className="fs-fill-box" data-unit={column.unit ?? undefined}>
-      {column.unit === "money" && <span className="fs-fill-unit pre">{column.currency}</span>}
+      {column.unit === "money" && column.currency !== "" && (
+        <select
+          className="fs-fill-unit pre fs-fill-cur"
+          aria-label={`${label} · ${currencyLabel}`}
+          value={currency}
+          disabled={disabled}
+          onChange={(e) => onCurrency(e.target.value)}
+        >
+          {rowCurrencyChoices(column.currency).map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      )}
       <input
         id={id}
         className="fs-fill-in"

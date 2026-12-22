@@ -209,6 +209,8 @@ export type OutboundPosture = "enabled" | "caution" | "disabled" | "unknown";
  */
 export async function outboundPosture(profileId: string): Promise<OutboundPosture> {
   const field = await readCurrentField<unknown>(profileId, "customers.marketing_consent_status");
+  // "Unsure" is stored as unknown (rule 5): the owner did answer.
+  if (field?.status === "unknown") return "caution";
   const code = field && field.status === "answered" ? enumCode(field.value) : null;
   if (code === null) return "unknown";
   if (code === "no_consent") return "disabled";

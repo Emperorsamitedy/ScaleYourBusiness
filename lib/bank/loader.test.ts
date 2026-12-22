@@ -58,12 +58,12 @@ afterAll(async () => {
   await loadBank(BANK_PATH);
 });
 
-describe("P0-36 — loads 161 questions, 57 vocabularies, 8 entity schemas", () => {
+describe("P0-36 — loads 166 questions, 57 vocabularies, 8 entity schemas", () => {
   it("loads the real bank with exact counts and marks it current", async () => {
     const result = await loadBank(BANK_PATH);
     expect(result).toEqual({
-      bank_version: "1.10.0",
-      questions: 161,
+      bank_version: "1.11.0",
+      questions: 166,
       vocabularies: 57,
       entity_schemas: 8,
       overlays: ["es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"],
@@ -72,7 +72,7 @@ describe("P0-36 — loads 161 questions, 57 vocabularies, 8 entity schemas", () 
     const [versionRow] = await db
       .select()
       .from(bankVersions)
-      .where(eq(bankVersions.version, "1.10.0"));
+      .where(eq(bankVersions.version, "1.11.0"));
     expect(versionRow?.is_current).toBe(true);
     expect(versionRow?.source_hash).toHaveLength(64);
   });
@@ -81,7 +81,7 @@ describe("P0-36 — loads 161 questions, 57 vocabularies, 8 entity schemas", () 
     const [q11] = await db
       .select()
       .from(bankQuestions)
-      .where(and(eq(bankQuestions.bank_version, "1.10.0"), eq(bankQuestions.id, "1.1")));
+      .where(and(eq(bankQuestions.bank_version, "1.11.0"), eq(bankQuestions.id, "1.1")));
     expect(q11?.writes_to).toBe("identity.legal_name");
     expect(q11?.priority).toBe("core");
     expect((q11?.prompt as { en: string }).en).toMatch(/name of the business/);
@@ -90,7 +90,7 @@ describe("P0-36 — loads 161 questions, 57 vocabularies, 8 entity schemas", () 
     const [q121] = await db
       .select()
       .from(bankQuestions)
-      .where(and(eq(bankQuestions.bank_version, "1.10.0"), eq(bankQuestions.id, "12.1")));
+      .where(and(eq(bankQuestions.bank_version, "1.11.0"), eq(bankQuestions.id, "12.1")));
     expect(q121?.section).toBe("competitors");
   });
 
@@ -98,7 +98,7 @@ describe("P0-36 — loads 161 questions, 57 vocabularies, 8 entity schemas", () 
     const schemas = await db
       .select()
       .from(bankEntitySchemas)
-      .where(eq(bankEntitySchemas.bank_version, "1.10.0"));
+      .where(eq(bankEntitySchemas.bank_version, "1.11.0"));
     expect(schemas.map((s) => s.key).sort()).toEqual([
       "channel",
       "competitor",
@@ -145,17 +145,17 @@ describe("P0-37 — a new bank version does not invalidate existing answers", ()
     writeFileSync(nextPath, JSON.stringify(bank));
 
     const result = await loadBank(nextPath);
-    expect(result.questions).toBe(160);
+    expect(result.questions).toBe(165);
 
     // Both versions coexist, current pointer moved.
     const versions = await db.select().from(bankVersions);
-    expect(versions.find((v) => v.version === "1.10.0")?.is_current).toBe(false);
+    expect(versions.find((v) => v.version === "1.11.0")?.is_current).toBe(false);
     expect(versions.find((v) => v.version === "1.0.1-test")?.is_current).toBe(true);
     const oldQuestions = await db
       .select()
       .from(bankQuestions)
-      .where(eq(bankQuestions.bank_version, "1.10.0"));
-    expect(oldQuestions).toHaveLength(161);
+      .where(eq(bankQuestions.bank_version, "1.11.0"));
+    expect(oldQuestions).toHaveLength(166);
 
     // The answer written under 1.1.0 is untouched and fully readable.
     const answer = await readCurrentField<EnumValue[]>(profileId, "identity.sells");
@@ -186,7 +186,7 @@ describe("L-2 — the language overlays load with their bank version", () => {
     const rows = await db
       .select()
       .from(bankOverlays)
-      .where(eq(bankOverlays.bank_version, "1.10.0"));
+      .where(eq(bankOverlays.bank_version, "1.11.0"));
     expect(rows.map((r) => r.locale).sort()).toEqual(
       ["de-DE", "es-ES", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"].sort(),
     );
@@ -232,7 +232,7 @@ describe("L-2 — the language overlays load with their bank version", () => {
     );
     await expect(loadBank(`${dir}/bank.json`)).rejects.toThrow(BankLintError);
     // …and the loader reads which version each overlay names.
-    expect(readBankOverlays(`${dir}/bank.json`).map((o) => o.bank_version)).toEqual(["1.10.0"]);
+    expect(readBankOverlays(`${dir}/bank.json`).map((o) => o.bank_version)).toEqual(["1.11.0"]);
     const versions = await db.select().from(bankVersions);
     expect(versions.some((v) => v.version === "1.0.2-test")).toBe(false);
   });
