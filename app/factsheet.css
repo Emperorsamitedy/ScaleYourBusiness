@@ -1226,7 +1226,8 @@
   padding-right: 30px;
 }
 .fs-fill-box[data-unit="money"] .fs-fill-in {
-  padding-left: 48px;
+  /* Room for the currency picker: a code and its arrow. */
+  padding-left: 64px;
 }
 .fs-fill-in[data-state="edited"] {
   border-color: var(--ok);
@@ -1258,7 +1259,7 @@
 /* The amount's currency, picked in the unit's place (rule 1, S5). */
 .fs-fill-unit.fs-fill-cur {
   left: 4px;
-  width: 44px;
+  width: 58px;
   padding: 0 2px;
   border: 0;
   background: transparent;
