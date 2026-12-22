@@ -113,8 +113,17 @@ export interface QueuedReview {
 /** A review alert older than this is dropped, not sent late. */
 export const REVIEW_PUSH_FRESH_DAYS = 2;
 
-/** The warnings that raise a phone alert: the watch log's own kinds. */
-export const WARNING_KINDS = ["cash_warning", "stock_warning"] as const;
+/**
+ * The warnings that raise a phone alert: the watch log's own kinds. W-6 adds
+ * a goal off its path for weeks in a row (lib/care/progress) and a busy or
+ * quiet stretch of last year coming round again (lib/seasons/warnings).
+ */
+export const WARNING_KINDS = [
+  "cash_warning",
+  "stock_warning",
+  "goal_alert",
+  "season_warning",
+] as const;
 export type WarningKind = (typeof WARNING_KINDS)[number];
 
 export function isWarningKind(v: unknown): v is WarningKind {
@@ -125,6 +134,8 @@ export function isWarningKind(v: unknown): v is WarningKind {
 export const WARNING_SCREEN: Readonly<Record<WarningKind, string>> = {
   cash_warning: "/cash",
   stock_warning: "/stock",
+  goal_alert: "/progress",
+  season_warning: "/patterns",
 };
 
 /** A warning waiting for its phone alert (a warning_alerts row). */

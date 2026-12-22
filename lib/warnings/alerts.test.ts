@@ -193,7 +193,7 @@ describe("a warning that looks ahead is told at once", () => {
   it("raises nothing for a line that is not a warning of these kinds", async () => {
     const b = await business();
     await device(b);
-    const line = await logged(b, "goal_alert", "A goal is behind its path.");
+    const line = await logged(b, "competitor_change", "A competitor changed a price.");
     const push = fakePushService();
     const mail = provider();
     expect(

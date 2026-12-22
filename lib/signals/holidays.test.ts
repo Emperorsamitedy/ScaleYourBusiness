@@ -110,6 +110,119 @@ describe("the holidays between two days", () => {
   });
 });
 
+describe("Ireland's public holidays, as the Second Schedule and S.I. No. 50 of 2022 set them", () => {
+  const IE = HOLIDAY_CALENDARS.IE!;
+
+  it("names the Act and the S.I., read on the revised text", () => {
+    expect(IE.law).toContain("Second Schedule");
+    expect(IE.law).toContain("S.I. No. 50 of 2022");
+    expect(new URL(IE.url).hostname).toBe("revisedacts.lawreform.ie");
+    expect(IE.in_force_on).toBe("2026-11-11");
+  });
+
+  it("is ten days in a year, Mondays where the law says Mondays", () => {
+    expect(holidaysOfYear(IE, 2027).map((h) => `${h.date} ${h.key}`)).toEqual([
+      "2027-01-01 new_year",
+      // 1 February 2027 is itself the first Monday.
+      "2027-02-01 st_brigids_day",
+      "2027-03-17 st_patricks_day",
+      "2027-03-29 easter_monday",
+      "2027-05-03 ie_may_holiday",
+      "2027-06-07 ie_june_holiday",
+      "2027-08-02 ie_august_holiday",
+      "2027-10-25 ie_october_holiday",
+      "2027-12-25 december_25",
+      "2027-12-26 st_stephens_day",
+    ]);
+  });
+
+  it("puts the February day on the first Monday, or on the 1st when it is a Friday", () => {
+    const brigid = (year: number) =>
+      holidaysOfYear(IE, year).find((h) => h.key === "st_brigids_day")?.date;
+    // 1 February 2026 is a Sunday: the first Monday is the 2nd.
+    expect(brigid(2026)).toBe("2026-02-02");
+    // 1 February 2030 is a Friday: regulation 5 makes the 1st the day.
+    expect(brigid(2030)).toBe("2030-02-01");
+    // 1 February 2028 is a Tuesday: the first Monday is the 7th.
+    expect(brigid(2028)).toBe("2028-02-07");
+  });
+
+  it("takes the last Monday of October from the month's end", () => {
+    const october = (year: number) =>
+      holidaysOfYear(IE, year).find((h) => h.key === "ie_october_holiday")?.date;
+    expect(october(2026)).toBe("2026-10-26");
+    // 31 October 2033 is a Monday: the last Monday is the 31st itself.
+    expect(october(2033)).toBe("2033-10-31");
+  });
+
+  it("has no Good Friday: it is not on the list", () => {
+    expect(holidaysOfYear(IE, 2027).some((h) => h.key === "good_friday")).toBe(false);
+  });
+
+  it("answers only from the day its revised text was stated up to date", () => {
+    const out = publicHolidays("IE", "2026-10-01", "2026-12-31");
+    expect(out.covered && out.from).toBe("2026-11-11");
+    expect(out.covered && out.holidays.map((h) => h.date)).toEqual(["2026-12-25", "2026-12-26"]);
+  });
+});
+
+describe("Austria's public holidays, as the Arbeitsruhegesetz § 7 (2) lists them", () => {
+  const AT = HOLIDAY_CALENDARS.AT!;
+
+  it("is thirteen days, four of them hung on Easter", () => {
+    expect(holidaysOfYear(AT, 2027).map((h) => `${h.date} ${h.key}`)).toEqual([
+      "2027-01-01 new_year",
+      "2027-01-06 epiphany",
+      "2027-03-29 easter_monday",
+      "2027-05-01 at_state_holiday",
+      "2027-05-06 ascension",
+      "2027-05-17 whit_monday",
+      "2027-05-27 corpus_christi",
+      "2027-08-15 assumption",
+      "2027-10-26 at_national_day",
+      "2027-11-01 all_saints",
+      "2027-12-08 immaculate_conception",
+      "2027-12-25 december_25",
+      "2027-12-26 st_stephens_day",
+    ]);
+  });
+
+  it("has no Good Friday since 2019, and answers from the day that text came in", () => {
+    expect(holidaysOfYear(AT, 2027).some((h) => h.key === "good_friday")).toBe(false);
+    expect(AT.in_force_on).toBe("2019-03-22");
+    expect(AT.law).toContain("§ 7 (2)");
+  });
+});
+
+describe("France's fêtes légales, as Service Public lists L3133-1's", () => {
+  const FR = HOLIDAY_CALENDARS.FR!;
+
+  it("gives the eleven days of 2026 exactly as the page's table dates them", () => {
+    const out = publicHolidays("FR", "2026-01-01", "2026-12-31");
+    expect(out.covered && out.holidays.map((h) => `${h.date} ${h.key}`)).toEqual([
+      "2026-01-01 new_year",
+      "2026-04-06 easter_monday",
+      "2026-05-01 may_1",
+      "2026-05-08 victory_1945",
+      "2026-05-14 ascension",
+      "2026-05-25 whit_monday",
+      "2026-07-14 fr_national_day",
+      "2026-08-15 assumption",
+      "2026-11-01 all_saints",
+      "2026-11-11 armistice_1918",
+      "2026-12-25 december_25",
+    ]);
+  });
+
+  it("says that days kept only in part of the country are left out", () => {
+    expect(FR.regional_left_out).toBe(true);
+    expect(HOLIDAY_CALENDARS.HU!.regional_left_out).toBeUndefined();
+    // Alsace-Moselle's Good Friday and 26 December are not in the national list.
+    expect(holidaysOfYear(FR, 2026).some((h) => h.key === "good_friday")).toBe(false);
+    expect(holidaysOfYear(FR, 2026).some((h) => h.date === "2026-12-26")).toBe(false);
+  });
+});
+
 describe("a stretch of days, such as a delivery time", () => {
   const year = holidaysOfYear(HU, 2026).concat(holidaysOfYear(HU, 2027));
 

@@ -20,8 +20,11 @@
 // Intl in that language. The lines the watch log already wrote (a row's
 // `detail`) and a proposal's own summary are printed as recorded.
 
+import { weekAheadHolidayLine } from "../../components/signals/holiday-words";
 import { format, money } from "../core/money";
 import { intlTag } from "../i18n/locales";
+import { trFor } from "../i18n/server-tr";
+import type { OutsideView } from "../signals/view";
 import type { Words } from "../i18n/recipient";
 import { englishWords } from "../i18n/recipient";
 import type { JudgedOn, OutcomeVerdict } from "../trust/readback";
@@ -70,6 +73,12 @@ export interface SummaryInput {
   provider_labels: Readonly<Record<string, string>>;
   /** Idea 54: SYB's own forecasts graded this week, by verdict. */
   forecasts?: ForecastsGraded;
+  /**
+   * S-6: the public holidays of the seven days from the send, from the law's
+   * calendar for the business's country. A calendar fact beside the week, not
+   * activity: it never makes a quiet week busy and is counted in no line.
+   */
+  holidays_ahead?: OutsideView | null;
 }
 
 /** Idea 54: how the week's graded forecasts came out. */
@@ -106,6 +115,8 @@ export interface ComposedSummary {
   sections: SummarySection[];
   /** Real lines carried, across sections (the waiting counts included). */
   line_count: number;
+  /** S-6: the week's public holidays in one line; null when none or no calendar. */
+  holidays: string | null;
   text: string;
   html: string;
 }
@@ -423,6 +434,7 @@ function renderText(
 ): string {
   const out: string[] = [c.heading, c.period, ""];
   if (c.quiet) out.push(w.t("quiet"), "");
+  if (c.holidays) out.push(c.holidays, "");
   for (const s of c.sections) {
     out.push(
       w.locale === "en" ? s.title.toUpperCase() : s.title.toLocaleUpperCase(intlTag(w.locale)),
@@ -466,6 +478,9 @@ function renderHtml(
   );
   if (c.quiet) {
     parts.push(`<p style="margin:0 0 24px">${escapeHtml(w.t("quiet"))}</p>`);
+  }
+  if (c.holidays) {
+    parts.push(`<p style="margin:0 0 24px">${escapeHtml(c.holidays)}</p>`);
   }
   for (const s of c.sections) {
     const items = s.lines
@@ -522,6 +537,11 @@ export function composeSummary(input: SummaryInput, w: Words = ENGLISH()): Compo
     quiet,
     sections,
     line_count: sections.reduce((n, s) => n + s.lines.length + s.more, 0),
+    holidays: weekAheadHolidayLine(
+      input.holidays_ahead ?? null,
+      trFor(w.locale, "signals"),
+      w.locale,
+    ),
   };
   return { ...base, text: renderText(base, input, w), html: renderHtml(base, input, w) };
 }

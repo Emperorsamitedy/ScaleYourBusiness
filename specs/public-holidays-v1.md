@@ -55,6 +55,86 @@ The calendar in `lib/signals/holidays.ts` is the list in 102. § (1) and
 nothing else: twelve days a year. It is in force from 2026-11-14 as far as
 ScaleX knows, so it answers from that day on.
 
+## Ireland (S-5)
+
+Read on **2026-11-28**: the Law Reform Commission's revised text of the
+Organisation of Working Time Act 1997,
+`https://revisedacts.lawreform.ie/eli/1997/act/20/revised/en/html`, and S.I.
+No. 50 of 2022 on the Irish Statute Book,
+`https://www.irishstatutebook.ie/eli/2022/si/50/made/en/html`, each fetched as
+served and read as its own text.
+
+| Fact | verified |
+| ---- | -------- |
+| The revised text says: "as of 11 November 2026, this Act is up to date with all changes known to be in force" | true |
+| Second Schedule, paragraph 1: "(a) Christmas Day, (b) St. Stephen's Day, (c) St. Patrick's Day, (d) Easter Monday, the first Monday in May, the first Monday in June and the first Monday in August, (e) the last Monday in October, (f) the 1st day of January, (g) any other day or days prescribed" | true |
+| S.I. No. 50 of 2022, regulation 4: "the first Monday in February 2023 and the first Monday in February each year thereafter is prescribed for the purposes of paragraph 1 of the Second Schedule" | true |
+| Regulation 5: regulation 4 does not apply in a year where 1 February falls on a Friday, and "instead, in each such year, the 1st day of February is prescribed" | true |
+| The S.I.'s explanatory note names the February day "Imbolc/St. Brigid's day" (the note says it is not part of the Instrument) | true |
+| Regulation 3's day, 18 March 2022, was for that year only and is past | true |
+| Paragraph 3 lets an employer give a Church holiday instead of a public holiday; that is the employer's choice and is not shown | true |
+| Good Friday is not on the list in paragraph 1 | true |
+
+The calendar is the ten days a year of paragraph 1 and regulations 4–5, from
+2026-11-11.
+
+## Austria (S-5)
+
+Read on **2026-11-28** on RIS's open-data copy of the text, found through
+RIS's open-data search API (`ris.bka.gv.at`'s own page answered with a bot
+check, which was not passed):
+`https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html`.
+
+| Fact | verified |
+| ---- | -------- |
+| The document is the Arbeitsruhegesetz (BGBl. Nr. 144/1983, last amended by BGBl. I Nr. 22/2019), § 7, "Inkrafttretensdatum 22.03.2019", with no end date in the API's listing | true |
+| § 7 (2): "1. Jänner (Neujahr), 6. Jänner (Heilige Drei Könige), Ostermontag, 1. Mai (Staatsfeiertag), Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 15. August (Mariä Himmelfahrt), 26. Oktober (Nationalfeiertag), 1. November (Allerheiligen), 8. Dezember (Mariä Empfängnis), 25. Dezember (Weihnachten), 26. Dezember (Stephanstag)" | true |
+| § 7 (3) was repealed by BGBl. I Nr. 22/2019 | true |
+| What (3) said before it was repealed | false |
+| Ascension falls 39 days after Easter Sunday (France's page below dates it 14 May 2026, Easter Sunday 5 April + 39) | true |
+| Corpus Christi falls 60 days after Easter Sunday (the Thursday after Trinity Sunday; no page read states a date for it) | false |
+
+The calendar is the thirteen days of § 7 (2), from 2019-03-22. Corpus
+Christi's offset is its one `verified: false` reliance, to check against a
+published date.
+
+## France (S-5)
+
+Légifrance's text of the Code du travail, L3133-1, answered with a bot check,
+which was not passed, so the article's own text was **not** read. Read
+instead on **2026-11-28**: Service Public's page "Jours fériés et ponts dans
+le secteur privé", `https://www.service-public.fr/particuliers/vosdroits/F2405`
+(the government's information service), which cites L3133-1.
+
+| Fact | verified |
+| ---- | -------- |
+| The page says "Vérifié le 01 janvier 2026 - Service Public / Direction de l'information légale et administrative (Premier ministre)" and cites "Code du travail : articles L3133-1 à L3133-3" | true |
+| Its 2026 table, "Cas général": Jour de l'An 1 Jan, Lundi de Pâques 6 Apr, Journée internationale des travailleurs 1 May, Victoire 1945 8 May, Ascension 14 May, Lundi de Pentecôte 25 May, Fête nationale 14 Jul, Assomption 15 Aug, Toussaint 1 Nov, Armistice 1918 11 Nov, Noël 25 Dec | true |
+| Its Alsace-Moselle table adds Vendredi Saint (in communes with a Protestant temple or a mixed church) and the second day of Christmas | true |
+| Its overseas table adds the commemoration of the abolition of slavery, on a date per department | true |
+| The text of L3133-1 itself | false |
+
+The calendar is the eleven days of "Cas général", from 2026-01-01, checked in
+tests against the page's own 2026 dates. A fact sheet holds the country, not
+the region, so the Alsace-Moselle and overseas days are left out and the
+source line says so in every language.
+
+## Countries left out, and why (S-5)
+
+- **Germany and Spain:** their public holidays are set mostly by the Länder
+  and the autonomous communities; a national list would leave out days a
+  business there closes on. Not built until the fact sheet can hold a region.
+- **Every other country:** not read yet. Web search was unavailable on
+  2026-11-28, and a country is added only once its own law, or its
+  government's own page of it, has been read.
+
+## Hungary's moved working days (S-6, not built)
+
+The decrees under 102. § (5) for 2026 and 2027 were **not read**: the National
+Legislation Database's search is a page script that can't be read without a
+browser, and web search was unavailable on 2026-11-28. No working Saturday or
+moved rest day is shown until the decree itself is read.
+
 ## What a line may say
 
 | Where                         | What is said                                                                                                         |
@@ -87,10 +167,18 @@ recorded as found.
 
 ## What is not in scope
 
-Every other country: each needs its own law read and listed the same way
-before a business there is shown a single day (S-5). The working Saturdays and
-moved rest days a minister sets by decree each year under 102. § (5): they are
-not public holidays, and a calendar that ignored one would mislead more than
-it helps, so they wait for the decree to be read each autumn (S-6). Regional
-and local holidays, school holidays, bank-specific closing days and a
-supplier's own closing days. Weather and prices: other signals, not built.
+Every country beyond Hungary, Ireland, Austria and France: each needs its own
+law read and listed the same way before a business there is shown a single
+day (S-5). The working Saturdays and moved rest days a minister sets by decree
+each year under 102. § (5): they are not public holidays, and a calendar that
+ignored one would mislead more than it helps, so they wait for the decree to
+be read (S-6). Regional and local holidays, school holidays, bank-specific
+closing days and a supplier's own closing days. Weather, market prices,
+inflation, search trends and news: other signals, not built, because each
+needs a source whose terms allow commercial use (S-6).
+
+Two more places now show the days, beside and never in a figure (S-6): one
+line in the weekly summary naming the public holidays of the seven days from
+the send (it never makes a quiet week busy and is counted in no line), and on
+Watching, beside a day in a signal's daily table that was both quiet (below
+the middle of the days shown) and a public holiday, "A public holiday: …".

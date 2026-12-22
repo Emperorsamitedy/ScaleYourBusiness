@@ -6,7 +6,9 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { users } from "../../db/schema";
-import { WARNING_PREF_KEY } from "./switch";
+import { WARNING_PREF_KEY, verifyWarningStopToken, warningPref } from "./switch";
+
+export { WARNING_STOP_TOKEN_RE, verifyWarningStopToken, warningStopToken } from "./switch";
 
 /** Set the switch. Returns the account, or null for no such user. */
 export async function setWarningPref(userId: string, enabled: boolean): Promise<string | null> {
@@ -18,4 +20,34 @@ export async function setWarningPref(userId: string, enabled: boolean): Promise<
     .where(eq(users.id, userId))
     .returning({ account_id: users.account_id });
   return rows[0]?.account_id ?? null;
+}
+
+/** W-6, the stop page's read: null = not a link SYB minted. Writes nothing. */
+export async function viewWarningStop(token: string): Promise<{ stopped: boolean } | null> {
+  const userId = verifyWarningStopToken(token);
+  if (!userId) return null;
+  const [row] = await db
+    .select({ prefs: users.notification_prefs })
+    .from(users)
+    .where(eq(users.id, userId));
+  if (!row) return null;
+  return { stopped: warningPref(row.prefs) === false };
+}
+
+/** W-6, the POST: switch warning emails off, now. Idempotent. Null = not a link SYB minted. */
+export async function stopWarningEmails(token: string): Promise<{ stopped: true } | null> {
+  const userId = verifyWarningStopToken(token);
+  if (!userId) return null;
+  const accountId = await setWarningPref(userId, false);
+  if (!accountId) return null;
+  // Ids only, never the address.
+  console.log(
+    JSON.stringify({
+      event: "warning_emails_switched",
+      account_id: accountId,
+      on: false,
+      via: "link",
+    }),
+  );
+  return { stopped: true };
 }

@@ -7,7 +7,7 @@ import "dotenv/config";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
-import { accounts, businessProfiles, fieldRecords, intakeEvents } from "../../db/schema";
+import { accounts, businessProfiles, channels, fieldRecords, intakeEvents } from "../../db/schema";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -17,6 +17,7 @@ import { writeField } from "../profile/field-store";
 import { loadKitFacts, loadPageSetup } from "./kit-load";
 
 const created: { account_id: string; profile_id: string }[] = [];
+const channelIds: string[] = [];
 
 beforeEach(() => {
   vi.stubGlobal("fetch", () => {
@@ -26,6 +27,7 @@ beforeEach(() => {
 
 afterAll(async () => {
   vi.unstubAllGlobals();
+  for (const id of channelIds) await db.delete(channels).where(eq(channels.id, id));
   for (const s of created) {
     await db.delete(intakeEvents).where(eq(intakeEvents.profile_id, s.profile_id));
     await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, s.profile_id));
@@ -87,6 +89,35 @@ describe("the kit is read from the fact sheet as it stands", () => {
     expect(view.kit.gaps).toEqual([]);
     // Nothing is connected for publishing: the guide's last step says so.
     expect(view.connected).toEqual({ page: false, instagram: false });
+  });
+
+  it("G-5: reads the Google, X and TikTok kits and the channels the first posts would go on", async () => {
+    const s = await business();
+    await answer(s.profile_id, "identity.legal_name", "Emberworks Candles");
+    await answer(s.profile_id, "legal.postal_address", "4 Mill Lane, Cork");
+    await answer(s.profile_id, "presence.opening_hours", "Thu–Sun 11–17");
+    await answer(s.profile_id, "presence.customers_visit", false);
+
+    let view = await loadPageSetup(s.account_id, s.profile_id, "en");
+    // Customers don't come: Google asks for a service area, not the address.
+    expect(view.google.address).toBeNull();
+    expect(view.google.service_area).toEqual({ derived_from: "presence.customers_visit" });
+    expect(view.google.hours?.value).toBe("Thu–Sun 11–17");
+    expect(view.x.username?.value).toBe("emberworks");
+    expect(view.tiktok.username?.value).toBe("emberworks.candles");
+    expect(view.first_posts).toEqual({ channels: 0, watching_until: null });
+
+    const [ch] = await db
+      .insert(channels)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: channels.id });
+    channelIds.push(ch!.id);
+    await answer(s.profile_id, `channels.${ch!.id}.type`, "social_organic");
+    await answer(s.profile_id, `channels.${ch!.id}.platform`, "facebook");
+    await answer(s.profile_id, "presence.customers_visit", true);
+    view = await loadPageSetup(s.account_id, s.profile_id, "en");
+    expect(view.first_posts.channels).toBe(1);
+    expect(view.google.address?.value).toBe("4 Mill Lane, Cork");
   });
 
   it("words the business type in the reader's language", async () => {

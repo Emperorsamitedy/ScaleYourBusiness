@@ -116,8 +116,62 @@ export function holidaySource(
   // The law in the reader's words, with its own citation inside them. Every country
   // that has a calendar has this line: holiday-words.test.ts holds the two together.
   // The day carries its year: a text in force "on 14 Nov" says nothing a year on.
-  return tr("source", {
+  const line = tr("source", {
     law: tr(`law.${s.country}`, { law: s.law }),
     day: dayMonthYear(s.in_force_on, locale),
   });
+  // A calendar that leaves out days kept in only part of the country says so.
+  return s.regional_left_out ? `${line} ${tr(`regional.${s.country}`)}` : line;
+}
+
+/**
+ * One line for the weekly summary: the public holidays in the week ahead, or
+ * null when there are none or the country has no calendar here.
+ */
+export function weekAheadHolidayLine(
+  view: OutsideView | null,
+  tr: Tr = EN(),
+  locale: AppLocale = "en",
+): string | null {
+  if (!view || !view.holidays.covered || view.holidays.days.length === 0) return null;
+  return tr("summary.weekAhead", {
+    count: view.holidays.days.length,
+    days: holidaysList(view.holidays.days, tr, locale),
+  });
+}
+
+/**
+ * Watching's daily table: for each day that was quiet (below the middle of
+ * the days shown) and a public holiday, the reason beside it, keyed by day.
+ * Only a reason is given; the figure is the day's own, untouched.
+ */
+export function quietHolidayReasons(
+  view: OutsideView | null,
+  days: readonly { date: string; value: number }[],
+  tr: Tr = EN(),
+  locale: AppLocale = "en",
+): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!view || !view.holidays.covered || days.length < 2) return out;
+  const sorted = days.map((d) => d.value).sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+  for (const d of days) {
+    if (!(d.value < median)) continue;
+    const reason = quietDayHolidayReason(view, d.date, tr, locale);
+    if (reason) out.set(d.date.slice(0, 10), reason);
+  }
+  return out;
+}
+
+/** The reason beside a quiet day on Watching, when that day was a public holiday; else null. */
+export function quietDayHolidayReason(
+  view: OutsideView | null,
+  day: string,
+  tr: Tr = EN(),
+  locale: AppLocale = "en",
+): string | null {
+  if (!view || !view.holidays.covered) return null;
+  const hit = view.holidays.days.find((d) => d.date === day.slice(0, 10));
+  return hit ? tr("watch.quietDay", { day: holidayWords(hit, tr, locale) }) : null;
 }

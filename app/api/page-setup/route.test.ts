@@ -15,6 +15,7 @@ import { fieldId } from "../../../lib/core/ids";
 import { isoDateTime } from "../../../lib/core/iso";
 import { bootstrapIntake } from "../../../lib/intake/service";
 import type { PageKit } from "../../../lib/pages/kit";
+import type { GoogleKit } from "../../../lib/pages/places";
 import { writeField } from "../../../lib/profile/field-store";
 
 const jar = vi.hoisted(() => new Map<string, string>());
@@ -60,7 +61,9 @@ async function answer(profileId: string, key: string, value: unknown) {
 
 interface Body {
   kit: PageKit;
+  google: GoogleKit;
   connected: { page: boolean; instagram: boolean };
+  first_posts: { channels: number; watching_until: string | null };
   links: Record<string, string>;
 }
 
@@ -92,10 +95,21 @@ describe("GET /api/page-setup", () => {
       { key: "business_type", field: "identity.business_type", question: "1.2" },
     ]);
     expect(body.connected).toEqual({ page: false, instagram: false });
-    expect(Object.keys(body.links).sort()).toEqual(["facebook_guide", "instagram_guide"]);
+    expect(Object.keys(body.links).sort()).toEqual([
+      "facebook_guide",
+      "google_add",
+      "google_guide",
+      "google_verify",
+      "instagram_guide",
+      "tiktok_guide",
+      "x_guide",
+    ]);
+    // Every link is to the platform's own site, never back into ScaleX.
     for (const url of Object.values(body.links)) {
-      expect(new URL(url).hostname).toMatch(/(^|\.)(facebook|instagram)\.com$/);
+      expect(new URL(url).hostname).toMatch(/(^|\.)(facebook|instagram|google|x|tiktok)\.com$/);
     }
+    expect(body.first_posts).toEqual({ channels: 0, watching_until: null });
+    expect(body.google.phone_on_sheet).toBe(false);
   });
 
   it("gives nothing to a caller with no business", async () => {

@@ -45,6 +45,8 @@ export interface WarningEmailInput {
   to: string;
   /** The first alert's id: what makes a second send of the same warnings a duplicate. */
   alert_id: string;
+  /** W-6: the owner's signed stop token (./switch), for a stop link that needs no sign-in. */
+  stop_token?: string;
 }
 
 const ENGLISH = (): Words => englishWords("emails.warning");
@@ -68,6 +70,11 @@ export function composeWarningEmail(
   const settingsUrl = `${input.origin}/settings/alerts`;
   const open = w.t("open", { screen: input.screen });
   const stop = w.t("stop", { settings: input.settings });
+  // W-6: GET shows a page with one button; only a POST switches anything off.
+  const token = input.stop_token ? encodeURIComponent(input.stop_token) : null;
+  const stopPage = token ? `${input.origin}/warnings/stop/${token}` : null;
+  const oneClick = token ? `${input.origin}/api/warnings/stop/${token}` : null;
+  const stopLink = w.t("stopLink");
   const text = [
     ...input.sentences,
     "",
@@ -75,6 +82,7 @@ export function composeWarningEmail(
     "",
     w.t("why"),
     `${stop} ${settingsUrl}`,
+    ...(stopPage ? [`${stopLink}: ${stopPage}`] : []),
   ].join("\n");
   const html =
     `<!doctype html><html lang="${w.locale}"><head><meta charset="utf-8">` +
@@ -88,12 +96,24 @@ export function composeWarningEmail(
     `<div style="border-top:1px solid ${RULE};padding:16px 0 0;font-size:14px;color:${INK_2}">` +
     `<p style="margin:0 0 8px">${escapeHtml(w.t("why"))}</p>` +
     `<p style="margin:0">${escapeHtml(stop)} <a href="${escapeHtml(settingsUrl)}" style="color:${INK};text-decoration:underline">${escapeHtml(input.settings)}</a></p>` +
+    (stopPage
+      ? `<p style="margin:8px 0 0"><a href="${escapeHtml(stopPage)}" style="color:${INK};text-decoration:underline">${escapeHtml(stopLink)}</a></p>`
+      : "") +
     `</div></div></body></html>`;
   return {
     to: input.to,
     subject,
     text,
     html,
+    // RFC 8058: a mail client's own "unsubscribe" POSTs here and it's done.
+    ...(oneClick
+      ? {
+          headers: {
+            "List-Unsubscribe": `<${oneClick}>`,
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+          },
+        }
+      : {}),
     idempotency_key: `warning-${input.alert_id}`,
   };
 }

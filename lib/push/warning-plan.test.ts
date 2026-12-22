@@ -133,7 +133,7 @@ describe("a warning's own phone alert", () => {
     const plan = pushPlan({
       ...base,
       now: MORNING,
-      warnings: [warning(W1, { created_at: old }), warning(W2, { kind: "goal_alert" })],
+      warnings: [warning(W1, { created_at: old }), warning(W2, { kind: "competitor_change" })],
     });
     expect(plan).toMatchObject({ act: "drop", why: "nothing_waiting", warnings_done: [W1, W2] });
     // Held for quiet hours, the stale one is settled and the fresh one keeps waiting.
@@ -144,7 +144,46 @@ describe("a warning's own phone alert", () => {
     });
     expect(held).toMatchObject({ act: "hold", warnings_done: [W1] });
     expect(isWarningKind("cash_warning")).toBe(true);
-    expect(isWarningKind("goal_alert")).toBe(false);
+    expect(isWarningKind("competitor_change")).toBe(false);
+  });
+
+  it("W-6: a goal off its path and a season ahead each say what they are about, with no figure, and tap to their screen", () => {
+    const goal = pushPlan({
+      ...base,
+      now: MORNING,
+      warnings: [warning(W1, { kind: "goal_alert" })],
+    });
+    expect(goal).toMatchObject({
+      act: "send",
+      payload: { body: "A goal of yours has been off track for weeks", url: "/progress" },
+    });
+    const season = pushPlan({
+      ...base,
+      now: MORNING,
+      warnings: [warning(W1, { kind: "season_warning" })],
+    });
+    expect(season).toMatchObject({
+      act: "send",
+      payload: {
+        body: "Busy or quiet weeks from last year come round again soon",
+        url: "/patterns",
+      },
+    });
+    for (const p of [goal, season]) {
+      if (p.act === "send") expect(p.payload.body).not.toMatch(/\d/);
+    }
+    expect(isWarningKind("goal_alert")).toBe(true);
+    expect(isWarningKind("season_warning")).toBe(true);
+  });
+
+  it("W-6: they share the one alert a day: a second the same day is held to the morning", () => {
+    const plan = pushPlan({
+      ...base,
+      now: MORNING,
+      lastSentAt: new Date(MORNING.getTime() - 3_600_000).toISOString(),
+      warnings: [warning(W1, { kind: "goal_alert" }), warning(W2, { kind: "season_warning" })],
+    });
+    expect(plan).toMatchObject({ act: "hold", why: "daily_cap" });
   });
 
   it("without warnings, the plan is exactly as before", () => {

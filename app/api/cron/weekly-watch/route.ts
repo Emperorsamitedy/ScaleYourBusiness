@@ -15,6 +15,7 @@ import { runForecastGrading } from "../../../../lib/forecasts/run";
 import { runHoursTrials } from "../../../../lib/hours/trials";
 import { runStockProposals } from "../../../../lib/stock/propose";
 import { runSeasonPushes } from "../../../../lib/content/season-push";
+import { runSeasonWarnings } from "../../../../lib/seasons/warnings";
 import { runStockWarnings } from "../../../../lib/stock/warnings";
 import { runWeeklySummaries } from "../../../../lib/summary/run";
 import { raiseDueWarningAlerts } from "../../../../lib/warnings/sweep";
@@ -66,6 +67,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     // I-46a: a busy stretch two to three weeks out becomes one content-calendar
     // proposal — never drafted or published here.
     const season_push = await isolated("season_push", () => runSeasonPushes());
+    // W-6: a busy or quiet stretch of last year two to three weeks out, into the
+    // watch log; the sweep below decides whether it is news.
+    const season_warnings = await isolated("season_warnings", () => runSeasonWarnings());
     // Idea 54: SYB's own forecasts whose window has closed, graded from
     // measured rows — before the summary, so the week's grades are in it.
     const forecasts = await isolated("forecast_grading", () => runForecastGrading());
@@ -100,6 +104,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         stock_warnings,
         stock,
         season_push,
+        season_warnings,
         forecasts,
         reviews_expired,
         carts_expired,
@@ -119,6 +124,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       stock_warnings,
       stock,
       season_push,
+      season_warnings,
       forecasts,
       reviews_expired,
       carts_expired,

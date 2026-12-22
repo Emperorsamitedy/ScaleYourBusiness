@@ -1478,7 +1478,24 @@
       "all_saints": "Toussaint",
       "december_24": "Veille de Noël",
       "december_25": "Noël",
-      "december_26": "Lendemain de Noël"
+      "december_26": "Lendemain de Noël",
+      "epiphany": "Épiphanie",
+      "ascension": "Ascension",
+      "corpus_christi": "Fête-Dieu",
+      "assumption": "Assomption",
+      "at_state_holiday": "Fête de l'État",
+      "at_national_day": "Fête nationale",
+      "immaculate_conception": "Immaculée Conception",
+      "st_stephens_day": "Saint-Étienne",
+      "st_brigids_day": "Sainte-Brigitte",
+      "st_patricks_day": "Saint-Patrick",
+      "ie_may_holiday": "jour férié de mai",
+      "ie_june_holiday": "jour férié de juin",
+      "ie_august_holiday": "jour férié d'août",
+      "ie_october_holiday": "jour férié d'octobre",
+      "victory_1945": "Fête de la Victoire",
+      "fr_national_day": "Fête nationale",
+      "armistice_1918": "Armistice"
     },
     "cash": {
       "week": "{count, plural, one {Jour férié : {days}} many {Jours fériés : {days}} other {Jours fériés : {days}}}",
@@ -1493,7 +1510,19 @@
     "uncovered": "ScaleX n’a pas encore de calendrier des jours fériés pour {country} : aucun n’est donc affiché.",
     "source": "Jours fériés : {law}, dans sa version en vigueur le {day}.",
     "law": {
-      "HU": "Code du travail hongrois ({law})"
+      "HU": "Code du travail hongrois ({law})",
+      "IE": "loi irlandaise sur l'organisation du temps de travail ({law})",
+      "AT": "loi autrichienne sur le repos des salariés ({law})",
+      "FR": "Code du travail ({law})"
+    },
+    "regional": {
+      "FR": "Les jours fériés propres à l'Alsace-Moselle ou à l'outre-mer ne sont pas inclus."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Jour férié cette semaine : {days}.} many {Jours fériés cette semaine : {days}.} other {Jours fériés cette semaine : {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Un jour férié : {day}."
     }
   },
   "proposals": {
@@ -2052,7 +2081,12 @@
         "short": "Courte description",
         "about": "Description plus longue",
         "website": "Site web",
-        "username": "Idée de nom d’utilisateur"
+        "username": "Idée de nom d’utilisateur",
+        "displayName": "Nom affiché",
+        "bio": "Bio",
+        "businessName": "Nom de l’entreprise",
+        "address": "Adresse",
+        "hours": "Horaires d’ouverture"
       },
       "src": {
         "name": "Le nom de votre entreprise, d’après votre fiche des faits",
@@ -2062,7 +2096,12 @@
         "shortFirst": "La première phrase de ce que vous m’avez dit de l’activité de l’entreprise",
         "shortCut": "Raccourci à partir de ce que vous m’avez dit de l’activité de l’entreprise. Vérifiez que cela se lit encore bien.",
         "website": "Votre site web, d’après votre fiche des faits",
-        "username": "Formé à partir du nom : minuscules, sans accents, des points à la place des espaces. Une suggestion : il est peut-être déjà pris."
+        "username": "Formé à partir du nom : minuscules, sans accents, des points à la place des espaces. Une suggestion : il est peut-être déjà pris.",
+        "nameCut": "Le nom de votre entreprise, raccourci pour tenir. Vérifiez qu’il se lit toujours bien.",
+        "address": "L’adresse postale indiquée pour vos e-mails. Vérifiez que c’est là que viennent les clients.",
+        "hours": "Vos horaires d’ouverture, tels que vous les avez écrits sur votre fiche des faits",
+        "usernameX": "Tiré du nom : minuscules, sans accents, tirets bas à la place des espaces, {max} caractères au plus. Une suggestion : quelqu’un l’a peut-être déjà.",
+        "usernameTiktok": "Tiré du nom : minuscules, sans accents, points à la place des espaces, {max} caractères au plus. Une suggestion : quelqu’un l’a peut-être déjà."
       },
       "copy": "Copier",
       "copied": "Copié",
@@ -2084,7 +2123,53 @@
         "instagramYes": "Instagram : connecté"
       },
       "change": "Modifiez tout cela dans votre fiche des faits",
-      "foot": "ScaleX ne vous demande jamais votre mot de passe Facebook ou Instagram. Ce guide est gratuit dans toutes les formules."
+      "foot": "ScaleX ne vous demande jamais votre mot de passe Facebook ou Instagram. Ce guide est gratuit dans toutes les formules.",
+      "step4": {
+        "title": "Planifiez vos trois premières publications",
+        "lede": "ScaleX planifie trois publications pour la semaine prochaine sur votre nouvelle Page : une pour présenter l’entreprise, une sur ce que vous vendez, une pour dire comment vous trouver. C’est une proposition : rien n’est rédigé ni publié avant votre validation.",
+        "afterPage": "Une fois votre Page connectée, ScaleX pourra planifier vos trois premières publications.",
+        "watching": "ScaleX apprend encore à connaître l’entreprise et ne propose donc rien avant le {date}. Vos premières publications pourront être planifiées à partir de là.",
+        "noChannel": "Votre fiche des faits n’indique pas encore Facebook ou Instagram comme canal. Ajoutez-le, puis revenez planifier vos premières publications.",
+        "ask": "Planifier mes trois premières publications",
+        "asking": "Planification…",
+        "done": "C’est planifié. La proposition attend votre validation.",
+        "waiting": "Un plan de contenu attend déjà votre validation. Validez-le ou refusez-le d’abord.",
+        "queue": "Ouvrir les propositions",
+        "denied": "Votre rôle ne permet pas de demander des propositions. Demandez au propriétaire de l’entreprise.",
+        "failed": "Cela n’a pas marché. Réessayez dans un instant."
+      },
+      "more": {
+        "title": "Autres endroits où les clients vous cherchent",
+        "lede": "La même règle s’applique : vous créez chaque compte sur le site de la plateforme, et ScaleX vous donne quoi saisir."
+      },
+      "google": {
+        "title": "Ajouter l’entreprise sur Google (fiche d’établissement)",
+        "lede": "Votre entreprise peut apparaître dans la recherche Google et dans Maps. Ajoutez-la avec le formulaire de Google ; c’est gratuit.",
+        "serviceArea": "Vous avez dit que les clients ne viennent pas à votre adresse. Google demande à une telle entreprise de ne pas afficher son adresse et d’indiquer plutôt les zones qu’elle dessert.",
+        "phone": "Google demande aussi un numéro de téléphone. Votre fiche des faits n’en contient pas : saisissez le numéro que les clients appellent.",
+        "verify": "Google vérifie ensuite que l’entreprise est bien la vôtre : par téléphone ou SMS, e-mail, vidéo ou courrier. Google choisit les moyens qui vous sont ouverts, et cette étape, vous la faites vous-même. Elle peut prendre jusqu’à cinq jours ouvrés.",
+        "open": "Ouvrir le formulaire de Google",
+        "guide": "Le guide de Google",
+        "verifyGuide": "Comment Google vérifie"
+      },
+      "x": {
+        "title": "Créer un compte sur X",
+        "lede": "Inscrivez-vous sur le site de X, puis ajoutez le nom et la bio dans « Éditer le profil ».",
+        "open": "Ouvrir le guide de X"
+      },
+      "tiktok": {
+        "title": "Créer un compte TikTok",
+        "lede": "Inscrivez-vous sur le site ou dans l’application TikTok, puis ajoutez le nom, la bio et le nom d’utilisateur dans « Modifier le profil ».",
+        "open": "Ouvrir le guide de TikTok"
+      },
+      "placeGap": {
+        "name": "Le nom de l’entreprise.",
+        "business_type": "Le type d’entreprise.",
+        "description": "Ce que fait l’entreprise, en quelques phrases.",
+        "customers_visit": "Si les clients viennent à votre adresse.",
+        "opening_hours": "Vos horaires d’ouverture.",
+        "postal_address": "L’adresse de l’entreprise."
+      }
     },
     "panel": {
       "label": "Panneau de brassage",
@@ -2942,72 +3027,6 @@
       },
       "readback": "Pour voir comment vont vos publications publiques, la même connexion lit aussi :"
     },
-    "instagram": {
-      "status": {
-        "connected": "connecté",
-        "paused": "en pause",
-        "failed": "en échec",
-        "disconnected": "déconnecté"
-      },
-      "consentedOn": "consentement donné le {day} · {status}",
-      "notGranted": "non accordé",
-      "notSetUpYet": "pas encore configuré",
-      "connect": "Connecter",
-      "close": "Fermer",
-      "keepIt": "Le garder",
-      "unreachable": "Je n’ai pas pu joindre le serveur. Réessayez.",
-      "typeToConfirm": "Pour confirmer, saisissez <b>{phrase}</b>",
-      "before": "Avant que cela fonctionne",
-      "sectionLabel": "Instagram, connexion avec Instagram · un consentement à part",
-      "label": "Publication sur Instagram (connexion avec Instagram)",
-      "title": {
-        "on": "Accordé : ScaleX publie sur Instagram ce que vous validez",
-        "off": "Désactivé. Rien n’est publié par la connexion propre à Instagram."
-      },
-      "disconnectFailed": "La déconnexion n’a pas abouti.",
-      "connected": "Instagram est connecté, et votre consentement est enregistré.",
-      "youCancelled": "Vous avez annulé sur la page d’Instagram. Rien n’a été connecté.",
-      "disconnected": "Déconnecté. L’accès de ScaleX à Instagram est supprimé ici. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
-      "fact": {
-        "status": "état",
-        "account": "compte Instagram",
-        "undo": "retirer une publication",
-        "noUndo": "seulement dans l’app Instagram"
-      },
-      "trade": "La connexion avec Instagram ne demande pas de page Facebook, mais Instagram ne laisse pas ScaleX supprimer une publication faite ainsi. Par Facebook, ScaleX peut retirer une publication.",
-      "needs": {
-        "professional": "Le compte Instagram est un compte professionnel, basculé dans les réglages d’Instagram. Aucune page Facebook n’est nécessaire.",
-        "tester": "Tant que l’app Meta de ScaleX est en test, le compte y est ajouté comme testeur Instagram et accepte l’invitation dans les réglages d’Instagram.",
-        "password": "Vous vous connectez sur la page propre à Instagram avec le nom d’utilisateur et le mot de passe du compte. ScaleX ne voit jamais le mot de passe."
-      },
-      "notSetUp": "Pas encore configuré : les clés de l’app Instagram de ScaleX ne sont pas en place. D’ici là, rien ne peut être publié par cette voie.",
-      "disconnectAsk": "ScaleX cesse de publier sur Instagram par cette voie. Les publications déjà en ligne restent.",
-      "disconnecting": "Déconnexion…",
-      "yesDisconnect": "Oui, déconnecter",
-      "disconnect": "Déconnecter",
-      "disconnectNote": "La déconnexion supprime aussitôt l’accès de ScaleX ici. Les publications déjà sur Instagram y restent. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
-      "instagramScreen": "Instagram affiche alors sa propre page de connexion. Connectez-vous-y avec le nom d’utilisateur et le mot de passe du compte, autorisez la publication, et vous revenez ici. ScaleX ne voit jamais le mot de passe.",
-      "opening": "Ouverture d’Instagram…",
-      "signIn": "Se connecter avec Instagram et autoriser la publication",
-      "nothingWritten": "Rien n’est publié tant que vous ne l’avez pas validé. ScaleX lit seulement le nom et l’identifiant du compte.",
-      "readback": "Pour nommer le compte et garder la connexion valide, la même connexion lit aussi :",
-      "reason": {
-        "start_here": "Lancez la connexion avec Instagram depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Instagram.",
-        "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez-vous avec Instagram.",
-        "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Instagram.",
-        "unavailable": "La connexion avec Instagram n’est pas encore configurée.",
-        "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
-        "already_connected": "Instagram est déjà connecté. Déconnectez-le d’abord pour utiliser un autre compte.",
-        "start_again": "Cette connexion avec Instagram a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
-        "foreign": "Cette connexion avec Instagram a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
-        "instagram_error": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté.",
-        "scope": "Instagram n’a pas accordé exactement ce que ScaleX demande. Sur la page d’Instagram, autorisez tout ce qui est listé, puis réessayez.",
-        "not_professional": "Ce compte Instagram est un compte personnel. Passez-le en compte professionnel dans les réglages d’Instagram, puis reconnectez-vous.",
-        "instagram_refused": "Instagram a refusé la connexion. Rien n’a été connecté.",
-        "internal": "Un problème est survenu de notre côté. Rien n’a été connecté.",
-        "generic": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté."
-      }
-    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · lire et agir, un seul consentement",
       "label": "Gestion des publicités TikTok",
@@ -3136,6 +3155,72 @@
         "google_refused": "Google a refusé la connexion. Rien n’a été connecté.",
         "internal": "Une erreur s’est produite de notre côté. Rien n’a été connecté.",
         "generic": "La connexion avec Google n’a pas abouti. Rien n’a été connecté."
+      }
+    },
+    "instagram": {
+      "status": {
+        "connected": "connecté",
+        "paused": "en pause",
+        "failed": "en échec",
+        "disconnected": "déconnecté"
+      },
+      "consentedOn": "consentement donné le {day} · {status}",
+      "notGranted": "non accordé",
+      "notSetUpYet": "pas encore configuré",
+      "connect": "Connecter",
+      "close": "Fermer",
+      "keepIt": "Le garder",
+      "unreachable": "Je n’ai pas pu joindre le serveur. Réessayez.",
+      "typeToConfirm": "Pour confirmer, saisissez <b>{phrase}</b>",
+      "before": "Avant que cela fonctionne",
+      "sectionLabel": "Instagram, connexion avec Instagram · un consentement à part",
+      "label": "Publication sur Instagram (connexion avec Instagram)",
+      "title": {
+        "on": "Accordé : ScaleX publie sur Instagram ce que vous validez",
+        "off": "Désactivé. Rien n’est publié par la connexion propre à Instagram."
+      },
+      "disconnectFailed": "La déconnexion n’a pas abouti.",
+      "connected": "Instagram est connecté, et votre consentement est enregistré.",
+      "youCancelled": "Vous avez annulé sur la page d’Instagram. Rien n’a été connecté.",
+      "disconnected": "Déconnecté. L’accès de ScaleX à Instagram est supprimé ici. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
+      "fact": {
+        "status": "état",
+        "account": "compte Instagram",
+        "undo": "retirer une publication",
+        "noUndo": "seulement dans l’app Instagram"
+      },
+      "trade": "La connexion avec Instagram ne demande pas de page Facebook, mais Instagram ne laisse pas ScaleX supprimer une publication faite ainsi. Par Facebook, ScaleX peut retirer une publication.",
+      "needs": {
+        "professional": "Le compte Instagram est un compte professionnel, basculé dans les réglages d’Instagram. Aucune page Facebook n’est nécessaire.",
+        "tester": "Tant que l’app Meta de ScaleX est en test, le compte y est ajouté comme testeur Instagram et accepte l’invitation dans les réglages d’Instagram.",
+        "password": "Vous vous connectez sur la page propre à Instagram avec le nom d’utilisateur et le mot de passe du compte. ScaleX ne voit jamais le mot de passe."
+      },
+      "notSetUp": "Pas encore configuré : les clés de l’app Instagram de ScaleX ne sont pas en place. D’ici là, rien ne peut être publié par cette voie.",
+      "disconnectAsk": "ScaleX cesse de publier sur Instagram par cette voie. Les publications déjà en ligne restent.",
+      "disconnecting": "Déconnexion…",
+      "yesDisconnect": "Oui, déconnecter",
+      "disconnect": "Déconnecter",
+      "disconnectNote": "La déconnexion supprime aussitôt l’accès de ScaleX ici. Les publications déjà sur Instagram y restent. Pour retirer ScaleX aussi du côté d’Instagram, ouvrez les réglages d’Instagram et retirez-le de la liste des apps.",
+      "instagramScreen": "Instagram affiche alors sa propre page de connexion. Connectez-vous-y avec le nom d’utilisateur et le mot de passe du compte, autorisez la publication, et vous revenez ici. ScaleX ne voit jamais le mot de passe.",
+      "opening": "Ouverture d’Instagram…",
+      "signIn": "Se connecter avec Instagram et autoriser la publication",
+      "nothingWritten": "Rien n’est publié tant que vous ne l’avez pas validé. ScaleX lit seulement le nom et l’identifiant du compte.",
+      "readback": "Pour nommer le compte et garder la connexion valide, la même connexion lit aussi :",
+      "reason": {
+        "start_here": "Lancez la connexion avec Instagram depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Instagram.",
+        "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez-vous avec Instagram.",
+        "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Instagram.",
+        "unavailable": "La connexion avec Instagram n’est pas encore configurée.",
+        "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
+        "already_connected": "Instagram est déjà connecté. Déconnectez-le d’abord pour utiliser un autre compte.",
+        "start_again": "Cette connexion avec Instagram a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "foreign": "Cette connexion avec Instagram a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
+        "instagram_error": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté.",
+        "scope": "Instagram n’a pas accordé exactement ce que ScaleX demande. Sur la page d’Instagram, autorisez tout ce qui est listé, puis réessayez.",
+        "not_professional": "Ce compte Instagram est un compte personnel. Passez-le en compte professionnel dans les réglages d’Instagram, puis reconnectez-vous.",
+        "instagram_refused": "Instagram a refusé la connexion. Rien n’a été connecté.",
+        "internal": "Un problème est survenu de notre côté. Rien n’a été connecté.",
+        "generic": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté."
       }
     }
   },
@@ -7604,7 +7689,10 @@
       "readDaysAre": "Lu {days, plural, one {# jour} many {# jours} other {# jours}} de {data} {label}. Ce qui est désormais mesuré : {measured}.",
       "remeasured": "Nouvelle mesure depuis {label} : {measured}.",
       "published": "Publication de « {title} » sur {platform}.",
-      "withdrawn": "Retrait de « {title} » de {platform}."
+      "withdrawn": "Retrait de « {title} » de {platform}.",
+      "goalAlert": "Alerte : cet objectif n’est plus sur la bonne voie depuis {count} vérifications hebdomadaires d’affilée. Un examen complet de tout ce qui s’est passé depuis le jour zéro suit.",
+      "seasonBusy": "Semaines chargées à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
+      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines."
     }
   },
   "queueWords": {
@@ -7858,7 +7946,8 @@
     "warning": {
       "open": "Ouvrir {screen}",
       "why": "Je vous le dis une fois, la première fois qu’une alerte de ce genre apparaît.",
-      "stop": "Pour ne plus recevoir ces e-mails, désactivez-les dans {settings}."
+      "stop": "Pour ne plus recevoir ces e-mails, désactivez-les dans {settings}.",
+      "stopLink": "Arrêter ces e-mails sans vous connecter"
     },
     "signIn": {
       "subject": "Votre lien de connexion · ScaleX",
@@ -10251,7 +10340,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "Votre caisse pourrait être tendue dans les semaines à venir",
-      "stock_warning": "Un article que vous vendez pourrait manquer avant la prochaine livraison"
+      "stock_warning": "Un article que vous vendez pourrait manquer avant la prochaine livraison",
+      "goal_alert": "Un de vos objectifs n’est plus sur la bonne voie depuis des semaines",
+      "season_warning": "Des semaines chargées ou calmes de l’an dernier reviennent bientôt"
     },
     "many": "{count, plural, one {# alerte à connaître} many {# alertes à connaître} other {# alertes à connaître}}",
     "also": ", et {count, plural, one {une alerte à connaître} many {# alertes à connaître} other {# alertes à connaître}}"
@@ -12151,6 +12242,23 @@
     "titleDone": "Votre entreprise est configurée",
     "ledeDone": "Votre premier diagnostic est prêt. Ce qui reste ci-dessous est facultatif : faites-le quand cela vous convient.",
     "ledeAll": "Toutes les étapes sont faites et votre diagnostic est prêt."
+  },
+  "warningStop": {
+    "meta": "E-mails d’alerte · ScaleX",
+    "label": "Préférences e-mail",
+    "unknown": {
+      "title": "Nous ne reconnaissons pas ce lien.",
+      "body": "Vérifiez que le lien complet de l’e-mail a bien été copié. Rien n’a changé."
+    },
+    "stopped": {
+      "title": "Les e-mails d’alerte sont désactivés.",
+      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Alertes et modules</alerts>."
+    },
+    "ask": {
+      "title": "Arrêter les e-mails d’alerte ?",
+      "body": "Les notifications sur téléphone, le résumé hebdomadaire et les liens de connexion ne sont pas concernés.",
+      "button": "Arrêter ces e-mails"
+    }
   },
   "recon": {
     "kicker": "Premiers pas",

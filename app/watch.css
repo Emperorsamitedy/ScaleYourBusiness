@@ -215,6 +215,11 @@
 .wt-sig-days th {
   font-weight: 400;
 }
+/* S-6: the reason beside a quiet day that was a public holiday. */
+.wt-sig-days .wt-sig-why {
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+}
 .wt-empty {
   margin: 4px 0;
   max-width: var(--measure);

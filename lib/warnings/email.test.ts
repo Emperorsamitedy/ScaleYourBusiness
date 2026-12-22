@@ -1,9 +1,21 @@
 // Warnings sent at once: the email and its switch. Pure: no database.
 
 import { describe, expect, it } from "vitest";
+
+process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
 import { wordsFor } from "../i18n/recipient";
 import { composeWarningEmail } from "./email";
-import { WARNING_PREF_KEY, warningEmailOn, warningPref } from "./switch";
+import { stopToken as summaryStopToken } from "../summary/switch";
+import { logWords } from "../watch/words";
+import { seasonLine } from "../seasons/warning-line";
+import {
+  WARNING_PREF_KEY,
+  verifyWarningStopToken,
+  warningEmailOn,
+  warningPref,
+  warningStopToken,
+} from "./switch";
 
 const input = {
   kind: "cash_warning" as const,
@@ -83,6 +95,90 @@ describe("the warning's email", () => {
     );
     expect(de.subject).toBe("Ihr Geld könnte in den nächsten Wochen knapp werden");
     expect(de.text).toContain("Cashflow öffnen: https://app.example/cash");
+  });
+});
+
+describe("W-6: the stop link that needs no sign-in", () => {
+  const USER = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+  const token = warningStopToken(USER);
+  const mail = composeWarningEmail({ ...input, stop_token: token });
+
+  it("links a page that asks first, and gives mail clients a one-click POST", () => {
+    expect(mail.text).toContain(
+      `Stop these emails without signing in: https://app.example/warnings/stop/${token}`,
+    );
+    expect(mail.html).toContain(`href="https://app.example/warnings/stop/${token}"`);
+    expect(mail.headers).toEqual({
+      "List-Unsubscribe": `<https://app.example/api/warnings/stop/${token}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    });
+  });
+
+  it("has no stop link and no headers without a token", () => {
+    const bare = composeWarningEmail(input);
+    expect(bare.text).not.toContain("/warnings/stop/");
+    expect(bare.headers).toBeUndefined();
+  });
+
+  it("verifies as its own user only", () => {
+    expect(verifyWarningStopToken(token)).toBe(USER);
+    const other = "ffffffff-ffff-4fff-8fff-ffffffffffff";
+    // Another user's id with this user's signature is not a token.
+    expect(verifyWarningStopToken(`${other}.${token.split(".")[1]}`)).toBeNull();
+    expect(verifyWarningStopToken(warningStopToken(other))).toBe(other);
+  });
+
+  it("refuses a forged or mangled token", () => {
+    const [id, mac] = token.split(".") as [string, string];
+    const flipped = `${id}.${(mac[0] === "A" ? "B" : "A") + mac.slice(1)}`;
+    expect(verifyWarningStopToken(flipped)).toBeNull();
+    expect(verifyWarningStopToken(`${id}.${"x".repeat(43)}`)).toBeNull();
+    expect(verifyWarningStopToken("not-a-token")).toBeNull();
+    expect(verifyWarningStopToken(`${token}x`)).toBeNull();
+  });
+
+  it("is not the weekly summary's token, either way round", () => {
+    const summary = summaryStopToken(USER);
+    expect(summary).not.toBe(token);
+    expect(verifyWarningStopToken(summary)).toBeNull();
+  });
+});
+
+describe("W-6: the goal and season lines in the owner's language", () => {
+  it("reads a goal alert back in Hungarian, and the English as stored", async () => {
+    const line =
+      "Alert: this goal has been off track for 3 weekly checks in a row. A full review of everything since day zero comes next.";
+    const hu = await wordsFor("hu-HU", "watchWords");
+    expect(logWords(line, { tr: hu.t, locale: "hu-HU" })).toContain("3 heti ellenőrzés");
+    const en = await wordsFor("en", "watchWords");
+    expect(logWords(line, { tr: en.t, locale: "en" })).toBe(line);
+  });
+
+  it("reads the season line the writer writes back in German, its date the German way", async () => {
+    const { detail } = seasonLine({
+      run: {
+        kind: "busy",
+        start: "2025-12-15",
+        end: "2025-12-28",
+        weeks: 2,
+        total: 0,
+        index: 1.8,
+        low: 1.6,
+        high: 2,
+      },
+      starts_in_weeks: 3,
+      starts_on: "2026-12-14",
+      ends_on: "2026-12-27",
+      in_progress: false,
+      sentence: "",
+    });
+    expect(detail).toBe(
+      "Busy weeks ahead: last year the same 2 weeks ran at 1.8× your normal week. This year they start on 2026-12-14, in 3 weeks.",
+    );
+    const de = await wordsFor("de-DE", "watchWords");
+    const said = logWords(detail, { tr: de.t, locale: "de-DE" });
+    expect(said).toMatch(/^Starke Wochen voraus/);
+    expect(said).toContain("14. Dez. 2026");
   });
 });
 

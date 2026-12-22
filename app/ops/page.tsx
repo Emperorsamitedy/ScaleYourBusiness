@@ -24,6 +24,7 @@ import { LaunchReadiness } from "../../components/ops/LaunchReadiness";
 import { ComplianceMatrix } from "../../components/ops/ComplianceMatrix";
 import { listCountryRules, recentCountryChanges } from "../../lib/compliance/matrix";
 import { Logo } from "../../components/brand/Mark";
+import { crossCustomerApprovalRate, crossCustomerOutcomes } from "../../lib/trust/gate";
 import { listTestStores } from "../../lib/ladder/test-store";
 
 export const metadata: Metadata = { title: "Ops · ScaleX" };
@@ -74,17 +75,29 @@ export default async function OpsPage({
   }
   const days = Math.min(365, Math.max(1, Number.parseInt(params.days ?? "30", 10) || 30));
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
-  const [funnel, abandonment, costs, storage, review, awaiting, matrix, matrixChanges] =
-    await Promise.all([
-      funnelSummary(since),
-      abandonmentSummary(since),
-      costSummary(since),
-      storageSummary(),
-      latestLawReview(),
-      campaignsAwaitingReview(),
-      listCountryRules(),
-      recentCountryChanges(),
-    ]);
+  const [
+    funnel,
+    abandonment,
+    costs,
+    storage,
+    review,
+    awaiting,
+    matrix,
+    matrixChanges,
+    gate2,
+    gate2Outcomes,
+  ] = await Promise.all([
+    funnelSummary(since),
+    abandonmentSummary(since),
+    costSummary(since),
+    storageSummary(),
+    latestLawReview(),
+    campaignsAwaitingReview(),
+    listCountryRules(),
+    recentCountryChanges(),
+    crossCustomerApprovalRate(),
+    crossCustomerOutcomes(),
+  ]);
   const testStores = await listTestStores();
   // P4-15: the email-law review — the table as it is now, and whether a review covers it.
   const tableHash = jurisdictionTableHash();
@@ -191,6 +204,19 @@ export default async function OpsPage({
           </table>
         )}
         <p className="auth-copy">Blob storage · {storageLine(storage)}</p>
+      </section>
+
+      <section className="card ops-card" aria-labelledby="ops-gate2-title">
+        <span className="auth-eyebrow" id="ops-gate2-title">
+          gate 2 · approval rate{" "}
+          {gate2.approval_rate.value === null ? "not yet" : `${gate2.approval_rate.value}%`}
+        </span>
+        <p className="auth-copy">{gate2.arithmetic}</p>
+        <p className="auth-copy">Outcomes · {gate2Outcomes.arithmetic}</p>
+        <p className="auth-copy">
+          Under 30% means stop adding modules. High approval with flat outcomes is a positioning
+          problem to solve before selling harder. Internal accounts are not counted.
+        </p>
       </section>
 
       <section className="card ops-card" aria-labelledby="ops-law-title">

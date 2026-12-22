@@ -15,8 +15,9 @@
 // licence to keep (specs/public-holidays-v1.md says which sources were
 // turned down for theirs).
 //
-// ONE COUNTRY, AND SAYING SO. Hungary's list was read on the National
-// Legislation Database on 2026-11-21 (the text in force on 2026-11-14). A
+// FOUR COUNTRIES, AND SAYING SO. Hungary's list was read on the National
+// Legislation Database on 2026-11-21 (the text in force on 2026-11-14);
+// Ireland's, Austria's and France's on 2026-11-28 (S-5, each below). A
 // country with no calendar here gets no signal and is told there is none
 // (rule 5: a gap is said, never filled with a guess). A calendar is also
 // only claimed from the day its text was in force: the list changes (24
@@ -41,7 +42,36 @@ export type HolidayKey =
   | "all_saints"
   | "december_24"
   | "december_25"
-  | "december_26";
+  | "december_26"
+  | "epiphany"
+  | "ascension"
+  | "corpus_christi"
+  | "assumption"
+  | "at_state_holiday"
+  | "at_national_day"
+  | "immaculate_conception"
+  | "st_stephens_day"
+  | "st_brigids_day"
+  | "st_patricks_day"
+  | "ie_may_holiday"
+  | "ie_june_holiday"
+  | "ie_august_holiday"
+  | "ie_october_holiday"
+  | "victory_1945"
+  | "fr_national_day"
+  | "armistice_1918";
+
+/** A day set as "the first Monday in May" or "the last Monday in October". */
+export interface WeekdayRule {
+  month: number;
+  /** 0 is Sunday, 1 Monday … 6 Saturday. */
+  weekday: number;
+  /** 1 for the first, 2 for the second …; -1 for the last. */
+  nth: number;
+  key: HolidayKey;
+  /** Ireland's February day: the 1st itself in a year it falls on a Friday. */
+  first_of_month_if_friday?: boolean;
+}
 
 export interface HolidayCalendar {
   /** ISO 3166-1 alpha-2. */
@@ -58,6 +88,13 @@ export interface HolidayCalendar {
   fixed: readonly (readonly [month: number, day: number, key: HolidayKey])[];
   /** Days from Easter Sunday, each year. */
   movable: readonly (readonly [offset: number, key: HolidayKey])[];
+  /** A weekday of a month, each year. */
+  weekday?: readonly WeekdayRule[];
+  /**
+   * Days kept only in part of the country are left out, and the source line
+   * says so (France: Alsace-Moselle and the overseas departments).
+   */
+  regional_left_out?: boolean;
 }
 
 /**
@@ -99,7 +136,133 @@ const HU: HolidayCalendar = {
   ],
 };
 
-export const HOLIDAY_CALENDARS: Readonly<Record<string, HolidayCalendar>> = { HU };
+/**
+ * Ireland: the Organisation of Working Time Act 1997, Second Schedule,
+ * paragraph 1, as revised (the Law Reform Commission's revised text, stated
+ * up to date with every change in force as of 2026-11-11): Christmas Day, St
+ * Stephen's Day, St Patrick's Day, Easter Monday, the first Monday in May,
+ * June and August, the last Monday in October and 1 January. Paragraph 1(g)'s
+ * prescribed day, from S.I. No. 50 of 2022 regulations 4 and 5: the first
+ * Monday in February each year from 2023, or 1 February itself in a year it
+ * falls on a Friday (St Brigid's Day, as the S.I.'s explanatory note names
+ * it). Good Friday is not on the list. Paragraph 3 lets an employer give a
+ * Church holiday instead of one of these; that is the employer's choice and
+ * not a public holiday, so it is not here.
+ */
+const IE: HolidayCalendar = {
+  country: "IE",
+  law: "Organisation of Working Time Act 1997, Second Schedule; S.I. No. 50 of 2022",
+  url: "https://revisedacts.lawreform.ie/eli/1997/act/20/revised/en/html",
+  in_force_on: "2026-11-11",
+  read_on: "2026-11-28",
+  fixed: [
+    [1, 1, "new_year"],
+    [3, 17, "st_patricks_day"],
+    [12, 25, "december_25"],
+    [12, 26, "st_stephens_day"],
+  ],
+  movable: [[1, "easter_monday"]],
+  weekday: [
+    { month: 2, weekday: 1, nth: 1, key: "st_brigids_day", first_of_month_if_friday: true },
+    { month: 5, weekday: 1, nth: 1, key: "ie_may_holiday" },
+    { month: 6, weekday: 1, nth: 1, key: "ie_june_holiday" },
+    { month: 8, weekday: 1, nth: 1, key: "ie_august_holiday" },
+    { month: 10, weekday: 1, nth: -1, key: "ie_october_holiday" },
+  ],
+};
+
+/**
+ * Austria: the Arbeitsruhegesetz § 7 (2), in force from 2019-03-22 (BGBl. I
+ * Nr. 22/2019, which repealed (3) and with it Good Friday for some
+ * denominations): 1 and 6 January, Easter Monday, 1 May (Staatsfeiertag),
+ * Ascension, Whit Monday, Corpus Christi, 15 August, 26 October, 1 November,
+ * 8, 25 and 26 December. Read on RIS's open-data copy of the text.
+ */
+const AT: HolidayCalendar = {
+  country: "AT",
+  law: "Arbeitsruhegesetz, § 7 (2)",
+  url: "https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html",
+  in_force_on: "2019-03-22",
+  read_on: "2026-11-28",
+  fixed: [
+    [1, 1, "new_year"],
+    [1, 6, "epiphany"],
+    [5, 1, "at_state_holiday"],
+    [8, 15, "assumption"],
+    [10, 26, "at_national_day"],
+    [11, 1, "all_saints"],
+    [12, 8, "immaculate_conception"],
+    [12, 25, "december_25"],
+    [12, 26, "st_stephens_day"],
+  ],
+  movable: [
+    [1, "easter_monday"],
+    // Ascension is the fortieth day of Easter, 39 days after Easter Sunday.
+    [39, "ascension"],
+    [50, "whit_monday"],
+    // Corpus Christi is the Thursday after Trinity Sunday, 60 days after Easter Sunday.
+    [60, "corpus_christi"],
+  ],
+};
+
+/**
+ * France: the fêtes légales of the Code du travail, L3133-1, as listed by
+ * Service Public (the government's information service, the page checked on
+ * 2026-01-01): 1 January, Easter Monday, 1 May, 8 May, Ascension, Whit
+ * Monday, 14 July, 15 August, 1 November, 11 November and Christmas Day.
+ * Légifrance's own text of the article could not be read (it answered with a
+ * bot check). Alsace-Moselle adds Good Friday (in communes with a Protestant
+ * or mixed church) and 26 December, and each overseas department its day
+ * marking the abolition of slavery: a business's fact sheet says the country,
+ * not the region, so those are left out and the source line says so.
+ */
+const FR: HolidayCalendar = {
+  country: "FR",
+  law: "Code du travail, art. L3133-1",
+  url: "https://www.service-public.fr/particuliers/vosdroits/F2405",
+  in_force_on: "2026-01-01",
+  read_on: "2026-11-28",
+  fixed: [
+    [1, 1, "new_year"],
+    [5, 1, "may_1"],
+    [5, 8, "victory_1945"],
+    [7, 14, "fr_national_day"],
+    [8, 15, "assumption"],
+    [11, 1, "all_saints"],
+    [11, 11, "armistice_1918"],
+    [12, 25, "december_25"],
+  ],
+  movable: [
+    [1, "easter_monday"],
+    [39, "ascension"],
+    [50, "whit_monday"],
+  ],
+  regional_left_out: true,
+};
+
+export const HOLIDAY_CALENDARS: Readonly<Record<string, HolidayCalendar>> = { HU, IE, AT, FR };
+
+/** Every holiday key a calendar holds. */
+export function calendarKeys(calendar: HolidayCalendar): HolidayKey[] {
+  return [
+    ...calendar.fixed.map(([, , key]) => key),
+    ...calendar.movable.map(([, key]) => key),
+    ...(calendar.weekday ?? []).map((r) => r.key),
+  ];
+}
+
+/** The day a weekday rule gives in one year, as YYYY-MM-DD. */
+export function weekdayRuleDate(rule: WeekdayRule, year: number): string {
+  const firstMs = Date.UTC(year, rule.month - 1, 1);
+  if (rule.first_of_month_if_friday && new Date(firstMs).getUTCDay() === 5) return iso(firstMs);
+  if (rule.nth > 0) {
+    const ahead = (rule.weekday - new Date(firstMs).getUTCDay() + 7) % 7;
+    return iso(firstMs + (ahead + (rule.nth - 1) * 7) * DAY_MS);
+  }
+  const lastMs = Date.UTC(year, rule.month, 0);
+  const back = (new Date(lastMs).getUTCDay() - rule.weekday + 7) % 7;
+  return iso(lastMs - back * DAY_MS);
+}
 
 export interface PublicHoliday {
   /** YYYY-MM-DD. */
@@ -147,6 +310,10 @@ export function holidaysOfYear(calendar: HolidayCalendar, year: number): PublicH
       key,
     })),
     ...calendar.movable.map(([offset, key]) => ({ date: shiftDays(easter, offset), key })),
+    ...(calendar.weekday ?? []).map((rule) => ({
+      date: weekdayRuleDate(rule, year),
+      key: rule.key,
+    })),
   ];
   return days.sort((x, y) => x.date.localeCompare(y.date));
 }

@@ -42,6 +42,8 @@ import { appUrl, whatsappEnv } from "../env";
 import type { AppLocale } from "../i18n/locales";
 import { personLocale, wordsFor } from "../i18n/recipient";
 import { readCurrentField } from "../profile/field-store";
+import { loadOutside } from "../signals/outside";
+import type { OutsideView } from "../signals/view";
 import { READBACK, readbackForProposal } from "../trust/readback";
 import type { ComposedSummary, ForecastsGraded, SummaryInput, SummaryReadback } from "./compose";
 import { composeSummary } from "./compose";
@@ -211,7 +213,24 @@ export async function gatherSummary(args: {
     readbacks,
     provider_labels: providerLabels,
     forecasts,
+    holidays_ahead: await holidaysAhead(profileId, now),
   };
+}
+
+/** S-6: the seven days from the send; a failure to read them never costs the summary. */
+async function holidaysAhead(profileId: string, now: Date): Promise<OutsideView | null> {
+  try {
+    return await loadOutside(profileId, now.toISOString().slice(0, 10), 7);
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        event: "summary_holidays_failed",
+        profile_id: profileId,
+        ...logSafeError(err),
+      }),
+    );
+    return null;
+  }
 }
 
 /** A proposal's own summary, or null for none (the email says "A proposal" in the owner's words). */

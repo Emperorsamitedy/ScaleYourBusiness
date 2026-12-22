@@ -1478,7 +1478,24 @@
       "all_saints": "mindenszentek",
       "december_24": "szenteste",
       "december_25": "karácsony",
-      "december_26": "karácsony másnapja"
+      "december_26": "karácsony másnapja",
+      "epiphany": "vízkereszt",
+      "ascension": "áldozócsütörtök",
+      "corpus_christi": "úrnapja",
+      "assumption": "Nagyboldogasszony",
+      "at_state_holiday": "állami ünnep",
+      "at_national_day": "nemzeti ünnep",
+      "immaculate_conception": "Szeplőtelen fogantatás",
+      "st_stephens_day": "Szent István vértanú napja",
+      "st_brigids_day": "Szent Brigitta napja",
+      "st_patricks_day": "Szent Patrik napja",
+      "ie_may_holiday": "májusi munkaszüneti nap",
+      "ie_june_holiday": "júniusi munkaszüneti nap",
+      "ie_august_holiday": "augusztusi munkaszüneti nap",
+      "ie_october_holiday": "októberi munkaszüneti nap",
+      "victory_1945": "a győzelem napja Európában",
+      "fr_national_day": "francia nemzeti ünnep",
+      "armistice_1918": "a fegyverszünet napja"
     },
     "cash": {
       "week": "{count, plural, one {Munkaszüneti nap: {days}} other {Munkaszüneti napok: {days}}}",
@@ -1493,7 +1510,19 @@
     "uncovered": "A ScaleX-nek még nincs munkaszünetinap-naptára ehhez az országhoz: {country}, ezért egyet sem mutat.",
     "source": "Munkaszüneti napok: {law}, a következő napon hatályos szöveg szerint: {day}.",
     "law": {
-      "HU": "a magyar munka törvénykönyve ({law})"
+      "HU": "a magyar munka törvénykönyve ({law})",
+      "IE": "az ír munkaidő-szervezési törvény ({law})",
+      "AT": "az osztrák munkaszüneti törvény ({law})",
+      "FR": "a francia munka törvénykönyve ({law})"
+    },
+    "regional": {
+      "FR": "Az csak Elzász-Moselle-ben vagy a tengerentúli területeken érvényes napok nincsenek benne."
+    },
+    "summary": {
+      "weekAhead": "{count, plural, one {Munkaszüneti nap ezen a héten: {days}.} other {Munkaszüneti napok ezen a héten: {days}.}}"
+    },
+    "watch": {
+      "quietDay": "Munkaszüneti nap: {day}."
     }
   },
   "proposals": {
@@ -2052,7 +2081,12 @@
         "short": "Rövid leírás",
         "about": "Hosszabb leírás",
         "website": "Weboldal",
-        "username": "Felhasználónév-ötlet"
+        "username": "Felhasználónév-ötlet",
+        "displayName": "Megjelenített név",
+        "bio": "Bemutatkozás",
+        "businessName": "A vállalkozás neve",
+        "address": "Cím",
+        "hours": "Nyitvatartás"
       },
       "src": {
         "name": "A vállalkozás neve a ténylapjáról",
@@ -2062,7 +2096,12 @@
         "shortFirst": "Az első mondat abból, amit a vállalkozás tevékenységéről mondott",
         "shortCut": "Rövidítve abból, amit a vállalkozás tevékenységéről mondott. Ellenőrizze, hogy így is jól olvasható-e.",
         "website": "A weboldala a ténylapjáról",
-        "username": "A névből készült: kisbetűk, ékezetek nélkül, szóközök helyett pontok. Csak javaslat: lehet, hogy már foglalt."
+        "username": "A névből készült: kisbetűk, ékezetek nélkül, szóközök helyett pontok. Csak javaslat: lehet, hogy már foglalt.",
+        "nameCut": "A vállalkozás neve, rövidítve, hogy elférjen. Ellenőrizze, hogy így is jól olvasható-e.",
+        "address": "Az e-mailjeihez megadott postacím. Ellenőrizze, hogy oda jönnek-e az ügyfelek.",
+        "hours": "A nyitvatartása, ahogy a ténylapján megadta",
+        "usernameX": "A névből képezve: kisbetűk, ékezetek nélkül, szóközök helyett aláhúzás, legfeljebb {max} karakter. Csak javaslat: lehet, hogy már másé.",
+        "usernameTiktok": "A névből képezve: kisbetűk, ékezetek nélkül, szóközök helyett pont, legfeljebb {max} karakter. Csak javaslat: lehet, hogy már másé."
       },
       "copy": "Másolás",
       "copied": "Kimásolva",
@@ -2084,7 +2123,53 @@
         "instagramYes": "Instagram: csatlakoztatva"
       },
       "change": "Bármelyiket módosíthatja a ténylapján",
-      "foot": "A ScaleX soha nem kéri a Facebook- vagy Instagram-jelszavát. Ez az útmutató minden csomagban ingyenes."
+      "foot": "A ScaleX soha nem kéri a Facebook- vagy Instagram-jelszavát. Ez az útmutató minden csomagban ingyenes.",
+      "step4": {
+        "title": "Tervezze meg az első három bejegyzését",
+        "lede": "A ScaleX három bejegyzést tervez a jövő hétre az új oldalára: egyet, amely bemutatja a vállalkozást, egyet arról, amit árul, és egyet arról, hogyan találják meg. Ez egy javaslat: az Ön jóváhagyása nélkül semmi nem készül el és nem jelenik meg.",
+        "afterPage": "Amint az oldala össze van kapcsolva, a ScaleX megtervezheti hozzá az első három bejegyzését.",
+        "watching": "A ScaleX még ismerkedik a vállalkozással, ezért {date} előtt nem javasol semmit. Az első bejegyzései attól kezdve tervezhetők.",
+        "noChannel": "A ténylapján még nem szerepel csatornaként a Facebook vagy az Instagram. Adja hozzá, majd térjen vissza az első bejegyzései megtervezéséhez.",
+        "ask": "Az első három bejegyzésem megtervezése",
+        "asking": "Tervezés…",
+        "done": "Megterveztük. A javaslat a jóváhagyására vár.",
+        "waiting": "Már vár egy tartalomterv a jóváhagyására. Előbb azt hagyja jóvá vagy utasítsa el.",
+        "queue": "A javaslatok megnyitása",
+        "denied": "Az Ön szerepköre nem kérhet javaslatot. Kérje meg a vállalkozás tulajdonosát.",
+        "failed": "Ez nem sikerült. Próbálja újra egy kis idő múlva."
+      },
+      "more": {
+        "title": "Más helyek, ahol az ügyfelek keresik",
+        "lede": "Ugyanaz a szabály érvényes: minden fiókot Ön hoz létre a platform saját oldalán, a ScaleX pedig megadja, mit írjon be."
+      },
+      "google": {
+        "title": "A vállalkozás felvétele a Google-ba (Cégprofil)",
+        "lede": "A vállalkozása megjelenhet a Google Keresőben és a Térképen. Vegye fel a Google saját űrlapján; ez ingyenes.",
+        "serviceArea": "Azt mondta, hogy az ügyfelek nem jönnek a címére. A Google az ilyen vállalkozást arra kéri, hogy hagyja el a címét, és helyette adja meg, mely területeket szolgál ki.",
+        "phone": "A Google telefonszámot is kér. A ténylapján nincs ilyen, ezért írja be azt a számot, amelyen az ügyfelek hívják.",
+        "verify": "Ezután a Google ellenőrzi, hogy a vállalkozás az Öné: telefonon vagy SMS-ben, e-mailben, videóval vagy postán. Azt, hogy melyik mód érhető el, a Google választja ki, és ezt a lépést Ön végzi el. Akár öt munkanapig is tarthat.",
+        "open": "A Google űrlapjának megnyitása",
+        "guide": "A Google saját útmutatója",
+        "verifyGuide": "Hogyan ellenőriz a Google"
+      },
+      "x": {
+        "title": "Fiók létrehozása az X-en",
+        "lede": "Regisztráljon az X saját oldalán, majd a Profil szerkesztése alatt adja meg a nevet és a bemutatkozást.",
+        "open": "Az X útmutatójának megnyitása"
+      },
+      "tiktok": {
+        "title": "TikTok-fiók létrehozása",
+        "lede": "Regisztráljon a TikTok saját oldalán vagy alkalmazásában, majd a Profil szerkesztése alatt adja meg a nevet, a bemutatkozást és a felhasználónevet.",
+        "open": "A TikTok útmutatójának megnyitása"
+      },
+      "placeGap": {
+        "name": "A vállalkozás neve.",
+        "business_type": "Milyen típusú vállalkozás.",
+        "description": "Mivel foglalkozik a vállalkozás, néhány mondatban.",
+        "customers_visit": "Hogy az ügyfelek a címére jönnek-e.",
+        "opening_hours": "A nyitvatartása.",
+        "postal_address": "A vállalkozás címe."
+      }
     },
     "panel": {
       "label": "Kapcsolótábla",
@@ -2942,72 +3027,6 @@
       },
       "readback": "Hogy lássa, hogyan teljesítenek a nyilvános bejegyzései, ugyanez a bejelentkezés ezeket is olvassa:"
     },
-    "instagram": {
-      "status": {
-        "connected": "összekapcsolva",
-        "paused": "szüneteltetve",
-        "failed": "sikertelen",
-        "disconnected": "leválasztva"
-      },
-      "consentedOn": "hozzájárulás: {day} · {status}",
-      "notGranted": "nincs megadva",
-      "notSetUpYet": "még nincs beállítva",
-      "connect": "Összekapcsolás",
-      "close": "Bezárás",
-      "keepIt": "Megtartom",
-      "unreachable": "Nem értem el a szervert. Próbálja újra.",
-      "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
-      "before": "Mielőtt működik",
-      "sectionLabel": "Instagram, Instagram-bejelentkezéssel · külön hozzájárulás",
-      "label": "Közzététel Instagramon (Instagram-bejelentkezéssel)",
-      "title": {
-        "on": "Megadva: a ScaleX közzéteszi Instagramon, amit jóváhagy",
-        "off": "Kikapcsolva. Az Instagram saját bejelentkezésén keresztül semmi sem kerül ki."
-      },
-      "disconnectFailed": "A leválasztás nem sikerült.",
-      "connected": "Az Instagram-bejelentkezés kész, és a hozzájárulása rögzítve van.",
-      "youCancelled": "Az Instagram oldalán megszakította. Semmi sem lett összekapcsolva.",
-      "disconnected": "Leválasztva. A ScaleX hozzáférése az Instagramhoz itt törölve. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
-      "fact": {
-        "status": "állapot",
-        "account": "Instagram-fiók",
-        "undo": "bejegyzés levétele",
-        "noUndo": "csak az Instagram alkalmazásban"
-      },
-      "trade": "Az Instagram-bejelentkezéshez nem kell Facebook-oldal, de az Instagram nem engedi, hogy a ScaleX töröljön egy így készült bejegyzést. Facebookon keresztül a ScaleX le tud venni egy bejegyzést.",
-      "needs": {
-        "professional": "Az Instagram-fiók szakmai fiók, az Instagram beállításaiban átállítva. Facebook-oldal nem kell.",
-        "tester": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a fiókot Instagram-tesztelőként hozzáadják, és a fiók az Instagram beállításaiban elfogadja a meghívást.",
-        "password": "A bejelentkezés az Instagram saját oldalán történik, a fiók felhasználónevével és jelszavával. A ScaleX soha nem látja a jelszót."
-      },
-      "notSetUp": "Még nincs beállítva: a ScaleX Instagram-alkalmazásának kulcsai hiányoznak. Addig ezen az úton semmit sem lehet közzétenni.",
-      "disconnectAsk": "A ScaleX ezen az úton nem tesz közzé többet Instagramon. A már kint lévő bejegyzések maradnak.",
-      "disconnecting": "Leválasztás…",
-      "yesDisconnect": "Igen, leválasztom",
-      "disconnect": "Leválasztás",
-      "disconnectNote": "A leválasztás azonnal törli itt a ScaleX hozzáférését. Az Instagramon lévő bejegyzések ott maradnak. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
-      "instagramScreen": "Ezután az Instagram a saját bejelentkezési oldalát mutatja. Jelentkezzen be ott a fiók felhasználónevével és jelszavával, engedélyezze a közzétételt, és visszajut ide. A ScaleX soha nem látja a jelszót.",
-      "opening": "Az Instagram megnyitása…",
-      "signIn": "Bejelentkezés Instagrammal és a közzététel engedélyezése",
-      "nothingWritten": "Semmi sem kerül ki a jóváhagyása előtt. A ScaleX csak a fiók nevét és azonosítóját olvassa.",
-      "readback": "Hogy megnevezze a fiókot és érvényben tartsa a bejelentkezést, ugyanez a bejelentkezés ezt is olvassa:",
-      "reason": {
-        "start_here": "Indítsa az Instagram-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve az Instagramnak.",
-        "signed_out": "Előbb a ScaleX-be kell bejelentkeznie, utána újra az Instagrammal.",
-        "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve az Instagramnak.",
-        "unavailable": "Az Instagram-bejelentkezés még nincs beállítva.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
-        "already_connected": "Az Instagram-bejelentkezés már megtörtént. Másik fiók használatához előbb válassza le.",
-        "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
-        "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
-        "instagram_error": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
-        "scope": "Az Instagram nem pontosan azt adta meg, amit a ScaleX kér. Az Instagram oldalán engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
-        "not_professional": "Ez az Instagram-fiók személyes fiók. Állítsa át szakmai fiókra az Instagram beállításaiban, és utána ismételje meg a bejelentkezést.",
-        "instagram_refused": "Az Instagram elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
-        "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
-        "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
-      }
-    },
     "tiktokAds": {
       "sectionLabel": "TikTok Ads · olvasás és cselekvés, egyetlen hozzájárulás",
       "label": "TikTok-hirdetéskezelés",
@@ -3136,6 +3155,72 @@
         "google_refused": "A Google elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
         "internal": "Hiba történt a mi oldalunkon. Semmi sem lett összekapcsolva.",
         "generic": "A Google-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
+      }
+    },
+    "instagram": {
+      "status": {
+        "connected": "összekapcsolva",
+        "paused": "szüneteltetve",
+        "failed": "sikertelen",
+        "disconnected": "leválasztva"
+      },
+      "consentedOn": "hozzájárulás: {day} · {status}",
+      "notGranted": "nincs megadva",
+      "notSetUpYet": "még nincs beállítva",
+      "connect": "Összekapcsolás",
+      "close": "Bezárás",
+      "keepIt": "Megtartom",
+      "unreachable": "Nem értem el a szervert. Próbálja újra.",
+      "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
+      "before": "Mielőtt működik",
+      "sectionLabel": "Instagram, Instagram-bejelentkezéssel · külön hozzájárulás",
+      "label": "Közzététel Instagramon (Instagram-bejelentkezéssel)",
+      "title": {
+        "on": "Megadva: a ScaleX közzéteszi Instagramon, amit jóváhagy",
+        "off": "Kikapcsolva. Az Instagram saját bejelentkezésén keresztül semmi sem kerül ki."
+      },
+      "disconnectFailed": "A leválasztás nem sikerült.",
+      "connected": "Az Instagram-bejelentkezés kész, és a hozzájárulása rögzítve van.",
+      "youCancelled": "Az Instagram oldalán megszakította. Semmi sem lett összekapcsolva.",
+      "disconnected": "Leválasztva. A ScaleX hozzáférése az Instagramhoz itt törölve. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
+      "fact": {
+        "status": "állapot",
+        "account": "Instagram-fiók",
+        "undo": "bejegyzés levétele",
+        "noUndo": "csak az Instagram alkalmazásban"
+      },
+      "trade": "Az Instagram-bejelentkezéshez nem kell Facebook-oldal, de az Instagram nem engedi, hogy a ScaleX töröljön egy így készült bejegyzést. Facebookon keresztül a ScaleX le tud venni egy bejegyzést.",
+      "needs": {
+        "professional": "Az Instagram-fiók szakmai fiók, az Instagram beállításaiban átállítva. Facebook-oldal nem kell.",
+        "tester": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a fiókot Instagram-tesztelőként hozzáadják, és a fiók az Instagram beállításaiban elfogadja a meghívást.",
+        "password": "A bejelentkezés az Instagram saját oldalán történik, a fiók felhasználónevével és jelszavával. A ScaleX soha nem látja a jelszót."
+      },
+      "notSetUp": "Még nincs beállítva: a ScaleX Instagram-alkalmazásának kulcsai hiányoznak. Addig ezen az úton semmit sem lehet közzétenni.",
+      "disconnectAsk": "A ScaleX ezen az úton nem tesz közzé többet Instagramon. A már kint lévő bejegyzések maradnak.",
+      "disconnecting": "Leválasztás…",
+      "yesDisconnect": "Igen, leválasztom",
+      "disconnect": "Leválasztás",
+      "disconnectNote": "A leválasztás azonnal törli itt a ScaleX hozzáférését. Az Instagramon lévő bejegyzések ott maradnak. Ha az Instagram oldalán is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és távolítsa el az ott felsorolt alkalmazások közül.",
+      "instagramScreen": "Ezután az Instagram a saját bejelentkezési oldalát mutatja. Jelentkezzen be ott a fiók felhasználónevével és jelszavával, engedélyezze a közzétételt, és visszajut ide. A ScaleX soha nem látja a jelszót.",
+      "opening": "Az Instagram megnyitása…",
+      "signIn": "Bejelentkezés Instagrammal és a közzététel engedélyezése",
+      "nothingWritten": "Semmi sem kerül ki a jóváhagyása előtt. A ScaleX csak a fiók nevét és azonosítóját olvassa.",
+      "readback": "Hogy megnevezze a fiókot és érvényben tartsa a bejelentkezést, ugyanez a bejelentkezés ezt is olvassa:",
+      "reason": {
+        "start_here": "Indítsa az Instagram-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve az Instagramnak.",
+        "signed_out": "Előbb a ScaleX-be kell bejelentkeznie, utána újra az Instagrammal.",
+        "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve az Instagramnak.",
+        "unavailable": "Az Instagram-bejelentkezés még nincs beállítva.",
+        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "already_connected": "Az Instagram-bejelentkezés már megtörtént. Másik fiók használatához előbb válassza le.",
+        "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
+        "instagram_error": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
+        "scope": "Az Instagram nem pontosan azt adta meg, amit a ScaleX kér. Az Instagram oldalán engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
+        "not_professional": "Ez az Instagram-fiók személyes fiók. Állítsa át szakmai fiókra az Instagram beállításaiban, és utána ismételje meg a bejelentkezést.",
+        "instagram_refused": "Az Instagram elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
+        "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
+        "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       }
     }
   },
@@ -7604,7 +7689,10 @@
       "readDaysAre": "Beolvasva: {days} napnyi {data}, forrás: {label}. Mostantól mért: {measured}.",
       "remeasured": "{measured} újramérve, forrás: {label}.",
       "published": "„{title}” közzétéve itt: {platform}.",
-      "withdrawn": "„{title}” visszavonva innen: {platform}."
+      "withdrawn": "„{title}” visszavonva innen: {platform}.",
+      "goalAlert": "Figyelmeztetés: ez a cél {count} heti ellenőrzés óta egymás után nem halad a terv szerint. A következő lépés mindennek a teljes áttekintése a nulladik nap óta.",
+      "seasonBusy": "Forgalmas hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva.",
+      "seasonQuiet": "Csendes hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva."
     }
   },
   "queueWords": {
@@ -7858,7 +7946,8 @@
     "warning": {
       "open": "{screen} megnyitása",
       "why": "Egyszer szólok, amikor egy ilyen figyelmeztetés először megjelenik.",
-      "stop": "Ha nem kéri ezeket az e-maileket, kapcsolja ki őket itt: {settings}."
+      "stop": "Ha nem kéri ezeket az e-maileket, kapcsolja ki őket itt: {settings}.",
+      "stopLink": "E-mailek leállítása bejelentkezés nélkül"
     },
     "signIn": {
       "subject": "Az Ön bejelentkezési linkje · ScaleX",
@@ -10251,7 +10340,9 @@
   "warningPush": {
     "one": {
       "cash_warning": "A következő hetekben szűkös lehet a pénze",
-      "stock_warning": "Valami, amit árul, elfogyhat a következő szállítás előtt"
+      "stock_warning": "Valami, amit árul, elfogyhat a következő szállítás előtt",
+      "goal_alert": "Az egyik célja hetek óta nem halad a terv szerint",
+      "season_warning": "Hamarosan visszatérnek a tavalyi forgalmas vagy csendes hetek"
     },
     "many": "{count, plural, one {# figyelmeztetés, amiről érdemes tudnia} other {# figyelmeztetés, amiről érdemes tudnia}}",
     "also": ", és {count, plural, one {egy figyelmeztetés, amiről érdemes tudnia} other {# figyelmeztetés, amiről érdemes tudnia}}"
@@ -12151,6 +12242,23 @@
     "titleDone": "A vállalkozása be van állítva",
     "ledeDone": "Elkészült az első diagnózisa. Ami lent még nyitva van, nem kötelező: akkor intézze, amikor Önnek megfelel.",
     "ledeAll": "Minden lépés kész, és a diagnózisa elkészült."
+  },
+  "warningStop": {
+    "meta": "Figyelmeztető e-mailek · ScaleX",
+    "label": "E-mail-beállítások",
+    "unknown": {
+      "title": "Ezt a linket nem ismerjük fel.",
+      "body": "Ellenőrizze, hogy az e-mailből a teljes linket kimásolta-e. Semmi sem változott."
+    },
+    "stopped": {
+      "title": "A figyelmeztető e-mailek kikapcsolva.",
+      "body": "Többé nem küldök figyelmeztetést e-mailben. Továbbra is látja őket az alkalmazásban és a telefonján, az e-maileket pedig itt kapcsolhatja vissza: <alerts>Értesítések és modulok</alerts>."
+    },
+    "ask": {
+      "title": "Leállítja a figyelmeztető e-maileket?",
+      "body": "A telefonos értesítéseket, a heti összefoglalót és a bejelentkezési linkeket ez nem érinti.",
+      "button": "E-mailek leállítása"
+    }
   },
   "recon": {
     "kicker": "Első lépések",

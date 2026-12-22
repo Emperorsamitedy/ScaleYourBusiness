@@ -11,12 +11,16 @@
 // Reads only. No request goes to a platform from here, and no model is called.
 
 import { loadFactWords } from "../bank/words";
+import { listChannels } from "../content/plan";
 import { metaAssets } from "../content/publish";
+import { contentWatchUntil } from "../content/watch";
 import { enumCode } from "../core/enum-value";
 import type { AppLocale } from "../i18n/locales";
 import { readCurrentField } from "../profile/field-store";
 import type { KitFacts, PageKit } from "./kit";
 import { KIT_FIELDS, pageKit } from "./kit";
+import type { GoogleKit, PlaceFacts, SocialKit } from "./places";
+import { PLACE_FIELDS, googleKit, tiktokKit, xKit } from "./places";
 
 /** A fact's value when the fact sheet holds one; null for unknown, skipped and unasked. */
 async function held(profileId: string, key: string): Promise<unknown> {
@@ -51,14 +55,43 @@ export async function loadKitFacts(profileId: string, locale: AppLocale): Promis
   };
 }
 
+/** The Page kit's facts plus what a Business Profile needs. */
+export async function loadPlaceFacts(profileId: string, locale: AppLocale): Promise<PlaceFacts> {
+  const [base, address, hours, visit] = await Promise.all([
+    loadKitFacts(profileId, locale),
+    held(profileId, PLACE_FIELDS.postal_address.field),
+    held(profileId, PLACE_FIELDS.opening_hours.field),
+    held(profileId, PLACE_FIELDS.customers_visit.field),
+  ]);
+  return {
+    ...base,
+    postal_address: text(address),
+    opening_hours: text(hours),
+    customers_visit: typeof visit === "boolean" ? visit : null,
+  };
+}
+
 export interface PageSetupView {
   kit: PageKit;
+  /** G-5: the other places customers look, each made by the owner on the platform's own site. */
+  google: GoogleKit;
+  x: SocialKit;
+  tiktok: SocialKit;
   /** What the publishing connection holds today. */
   connected: {
     /** A Facebook Page is connected for publishing. */
     page: boolean;
     /** That Page's Instagram business account is connected too. */
     instagram: boolean;
+  };
+  /**
+   * G-5: the first three posts. They are planned onto the fact sheet's Facebook
+   * or Instagram channels, so the count says whether there is one to plan onto.
+   */
+  first_posts: {
+    channels: number;
+    /** While the watch holds proposing back (rule 15), the day it ends; null when it doesn't. */
+    watching_until: string | null;
   };
 }
 
@@ -68,14 +101,24 @@ export async function loadPageSetup(
   profileId: string,
   locale: AppLocale,
 ): Promise<PageSetupView> {
-  const [facts, assets] = await Promise.all([
-    loadKitFacts(profileId, locale),
+  const [facts, assets, channelList, watchingUntil] = await Promise.all([
+    loadPlaceFacts(profileId, locale),
     // A connection that cannot be read (a credential from another key) is "not connected" here:
     // the guide still shows, and Connections says what is wrong with the connection itself.
     metaAssets(accountId).catch(() => null),
+    listChannels(profileId),
+    contentWatchUntil(profileId),
   ]);
   return {
     kit: pageKit(facts),
+    google: googleKit(facts),
+    x: xKit(facts),
+    tiktok: tiktokKit(facts),
     connected: { page: assets !== null, instagram: assets !== null && assets.ig_user_id !== null },
+    first_posts: {
+      channels: channelList.filter((c) => c.platform === "facebook" || c.platform === "instagram")
+        .length,
+      watching_until: watchingUntil,
+    },
   };
 }
