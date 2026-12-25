@@ -330,7 +330,9 @@
       "title": "The interview is complete.",
       "lede": "I have the record I need for a first read on the business. Deeper questions come later, once you have seen the first report.",
       "answers": "Answers on record",
-      "gaps": "Gaps to revisit",
+      "skipped": "Skipped",
+      "unknown": "Answered “I don’t know”",
+      "notAsked": "Not asked yet",
       "completeness": "Profile completeness",
       "good": "good",
       "moderate": "moderate",
@@ -338,7 +340,7 @@
       "nextValue": "deciding how carefully to move",
       "keep": "Leave an email and I’ll give you a link back to this profile. No password, no account.",
       "home": "Go to Home",
-      "revisit": "Answer what you skipped",
+      "revisit": "Answer what you left open",
       "kept": "Everything you answered is kept in your account. You can change any of it on the fact sheet."
     },
     "question": {
@@ -778,7 +780,8 @@
       "others": "{count, plural, one {You own another business without a paid report: add it to the same payment at {price} each.} other {You own other businesses without a paid report: add them to the same payment at {price} each.}}",
       "total": "{count, plural, one {Total: {total} for # report, one payment. Each business’s report is written when you open it there.} other {Total: {total} for # reports, one payment. Each business’s report is written when you open it there.}}",
       "pay": "Pay {total}",
-      "notNow": "Not now"
+      "notNow": "Not now",
+      "code": "Have a discount code? You can enter it on the next page."
     },
     "state": {
       "label": "Diagnostic panel",

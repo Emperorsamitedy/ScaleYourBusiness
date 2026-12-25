@@ -330,7 +330,9 @@
       "title": "L’entretien est terminé.",
       "lede": "J’ai ce qu’il me faut pour une première lecture de l’entreprise. Les questions plus approfondies viendront plus tard, une fois que vous aurez vu le premier rapport.",
       "answers": "Réponses enregistrées",
-      "gaps": "Lacunes à revoir",
+      "skipped": "Passées",
+      "unknown": "Répondues « je ne sais pas »",
+      "notAsked": "Pas encore posées",
       "completeness": "Complétude du profil",
       "good": "bonne",
       "moderate": "moyenne",
@@ -338,7 +340,7 @@
       "nextValue": "décider avec quelle prudence avancer",
       "keep": "Laissez une adresse e-mail et je vous donnerai un lien pour revenir à ce profil. Pas de mot de passe, pas de compte.",
       "home": "Aller à l’accueil",
-      "revisit": "Répondre à ce que vous avez passé",
+      "revisit": "Répondre aux questions restées ouvertes",
       "kept": "Tout ce que vous avez répondu est conservé dans votre compte. Vous pouvez le modifier sur la fiche des faits."
     },
     "question": {
@@ -778,7 +780,8 @@
       "others": "{count, plural, one {Vous possédez une autre entreprise sans rapport payé : ajoutez-la au même paiement, pour {price}.} many {Vous possédez d’autres entreprises sans rapport payé : ajoutez-les au même paiement, à {price} chacune.} other {Vous possédez d’autres entreprises sans rapport payé : ajoutez-les au même paiement, à {price} chacune.}}",
       "total": "{count, plural, one {Total : {total} pour # rapport, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.} many {Total : {total} pour # rapports, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.} other {Total : {total} pour # rapports, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.}}",
       "pay": "Payer {total}",
-      "notNow": "Pas maintenant"
+      "notNow": "Pas maintenant",
+      "code": "Vous avez un code de réduction ? Vous pourrez le saisir à la page suivante."
     },
     "state": {
       "label": "Panneau de diagnostic",

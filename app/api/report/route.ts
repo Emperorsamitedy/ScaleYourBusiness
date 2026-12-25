@@ -1,6 +1,7 @@
 // The report API — Session G.
 //
-//   GET  /api/report   the latest report, or 404 when none exists yet
+//   GET  /api/report   the latest report, or 404 when none exists yet, saying
+//                      whether it would have to be paid for first
 //   POST /api/report   generate — returns the existing report unchanged
 //                      when the profile has not moved (the cost guard)
 //
@@ -57,7 +58,11 @@ export async function GET(): Promise<NextResponse> {
   if (!session) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const report = await latestReport(session.profile_id);
-    if (!report) return NextResponse.json({ error: "no report yet" }, { status: 404 });
+    if (!report) {
+      const payment_required =
+        paymentsConfigured() && (await reportAccess(session.profile_id)) === "payment_required";
+      return NextResponse.json({ error: "no report yet", payment_required }, { status: 404 });
+    }
     return NextResponse.json(await inLanguage(report));
   } catch (error) {
     console.error(

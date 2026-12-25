@@ -29,6 +29,7 @@ import type { AlsoBusiness } from "../../../lib/billing/stripe";
 import {
   MAX_CHECKOUT_BUSINESSES,
   PaymentError,
+  anyPaidWithMoney,
   extraReportPrice,
   paidProfiles,
   paymentsConfigured,
@@ -60,12 +61,13 @@ async function ownedBusinesses(
   const owned = (await membershipsFor(session.email)).filter(
     (m) => m.role === "owner" && m.profile_id !== null && m.account_id !== access.account_id,
   );
-  const paid = await paidProfiles(owned.map((m) => m.profile_id!));
+  const ids = owned.map((m) => m.profile_id!);
+  const paid = await paidProfiles(ids);
   return {
     others: owned
       .filter((m) => !paid.has(m.profile_id!))
       .map((m) => ({ profile_id: m.profile_id!, name: m.business })),
-    paidBefore: paid.size > 0,
+    paidBefore: await anyPaidWithMoney(ids),
   };
 }
 

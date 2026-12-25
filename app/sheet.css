@@ -370,9 +370,11 @@
 }
 
 /* Focus is always visible and never confused with hover: a 2px ring
-   in whichever ink the surface underneath reads in (globals.css). */
+   in whichever ink the surface underneath reads in (globals.css). Paper
+   sets both halves of a button: its ink, and what is written on that ink. */
 .sheet {
   --ink: var(--sheet-ink);
+  --on-ember: var(--paper);
   --mut: var(--sheet-ink-2);
 }
 button,
@@ -569,6 +571,7 @@ optgroup {
   border: var(--card-border, 1px solid var(--rule));
   border-radius: var(--r-card, 0);
   --ink: var(--sheet-ink);
+  --on-ember: var(--paper);
   --mut: var(--sheet-ink-2);
 }
 .cs-head {

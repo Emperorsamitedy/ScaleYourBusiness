@@ -44,13 +44,13 @@ import { ReconcilePanel } from "./ReconcilePanel";
 import { RecordSheet } from "./RecordSheet";
 import { Tape } from "./Tape";
 import {
-  areaAskable,
   areaName,
   channelNo,
   connectorLegend,
   factLabel,
   factValue,
   leftInArea,
+  openCount,
   previousQuestion,
 } from "./record";
 import { num } from "../sheet/num";
@@ -71,8 +71,9 @@ interface ErrorPayload {
 
 /**
  * The closing card. For someone signed in it gives the way onward: Home, the
- * fact sheet, and the questions that were skipped (the readout counted the
- * gaps and offered no way to them). The "leave an email for a link back" form
+ * fact sheet. Everyone gets the way back through what was skipped, answered
+ * "I don't know" or never asked: the readout counts exactly those. The "leave
+ * an email for a link back" form
  * is for a visitor with no account, who has no other way back in; a signed-in
  * owner was asked for an address to no purpose (the owner, 2026-11-20:
  * "remove the get my link thing from here if unnecessary").
@@ -84,7 +85,7 @@ function DoneCard({
 }: {
   readout: NonNullable<IntakeState["readout"]>;
   signedIn: boolean;
-  /** Asks the skipped questions again; null when none can be asked. */
+  /** Goes back through every question left open; null when there is none. */
   onRevisit: (() => void) | null;
 }) {
   const t = useTranslations("intake.done");
@@ -100,8 +101,16 @@ function DoneCard({
       <dl className="ix-readout">
         <dt className="ix-cap">{t("answers")}</dt>
         <dd className="fig">{num(readout.answered, 0, locale)}</dd>
-        <dt className="ix-cap">{t("gaps")}</dt>
-        <dd className="fig">{num(readout.gaps, 0, locale)}</dd>
+        <dt className="ix-cap">{t("skipped")}</dt>
+        <dd className="fig">{num(readout.skipped, 0, locale)}</dd>
+        <dt className="ix-cap">{t("unknown")}</dt>
+        <dd className="fig">{num(readout.unknown, 0, locale)}</dd>
+        {readout.not_asked > 0 && (
+          <>
+            <dt className="ix-cap">{t("notAsked")}</dt>
+            <dd className="fig">{num(readout.not_asked, 0, locale)}</dd>
+          </>
+        )}
         <dt className="ix-cap">{t("completeness")}</dt>
         <dd>{t(completenessWord(readout.completeness))}</dd>
         <dt className="ix-cap">{t("next")}</dt>
@@ -130,6 +139,13 @@ function DoneCard({
         </>
       ) : (
         <>
+          {onRevisit && (
+            <div className="ix-done-acts">
+              <button type="button" className="act" onClick={onRevisit}>
+                {t("revisit")}
+              </button>
+            </div>
+          )}
           <section className="ix-keep-block" aria-labelledby="ix-keep-h">
             <h3 className="ix-keep-title" id="ix-keep-h">
               {tKeep("title")}
@@ -247,9 +263,20 @@ export function IntakeStage({
     return () => document.removeEventListener("visibilitychange", onHide);
   }, [flushEvents]);
 
+  // Going back through what is open: when it began. Sent with every request,
+  // and kept in the address so a reload carries on instead of starting over.
+  const again = useRef<string | null>(null);
+
   /** Take a new state; an area focus ends once the area has nothing left to ask. */
   const adopt = useCallback((next: IntakeState, focus: string | null): void => {
     setState(next);
+    again.current = next.again?.since ?? null;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("again") !== again.current) {
+      if (again.current) url.searchParams.set("again", again.current);
+      else url.searchParams.delete("again");
+      window.history.replaceState(null, "", url);
+    }
     setFocusSection(focus !== null && next.question?.section === focus ? focus : null);
   }, []);
 
@@ -261,9 +288,16 @@ export function IntakeStage({
       let next = (await res.json()) as IntakeState;
       // A gap on the fact sheet links here as /intake?ask=<question_id>;
       // re-read with the preference so that question is the one presented.
-      const ask = new URLSearchParams(window.location.search).get("ask");
-      if (ask !== null && ask !== "") {
-        const preferred = await fetch(`/api/intake?ask=${encodeURIComponent(ask)}`);
+      // "Answer more first" on the report comes as ?again=start, and a reload
+      // while going back through what is open as ?again=<when it began>.
+      const from = new URLSearchParams(window.location.search);
+      const wanted = new URLSearchParams();
+      for (const key of ["ask", "again"]) {
+        const value = from.get(key);
+        if (value) wanted.set(key, value);
+      }
+      if (wanted.toString() !== "") {
+        const preferred = await fetch(`/api/intake?${wanted}`);
         if (preferred.ok) next = (await preferred.json()) as IntakeState;
       }
       adopt(next, null);
@@ -291,7 +325,11 @@ export function IntakeStage({
         const res = await fetch("/api/intake", {
           method,
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(focusSection ? { ...body, section: focusSection } : body),
+          body: JSON.stringify({
+            ...body,
+            ...(focusSection ? { section: focusSection } : {}),
+            ...(again.current ? { again: again.current } : {}),
+          }),
         });
         await departed;
         if (res.ok) {
@@ -326,12 +364,16 @@ export function IntakeStage({
     [adopt, begin, end, focusSection, refusal],
   );
 
-  /** Read a state with a preference: an area from the tiles, or one question. */
+  /** Read a state with a preference: an area from the tiles, one question, or all that is open. */
   const steer = useCallback(
-    async (query: string, focus: string | null): Promise<void> => {
+    async (wanted: Record<string, string>, focus: string | null): Promise<void> => {
       setServerError(null);
       begin();
       try {
+        const query = new URLSearchParams({
+          ...(again.current ? { again: again.current } : {}),
+          ...wanted,
+        });
         const res = await fetch(`/api/intake?${query}`);
         if (!res.ok) {
           setServerError(words.current.tr("error.open"));
@@ -351,14 +393,15 @@ export function IntakeStage({
   const chooseArea = useCallback(
     (section: string): void => {
       if (phase !== "answering") return;
-      void steer(`section=${encodeURIComponent(section)}`, section);
+      // From the finished card a part is the start of going back through what is open.
+      void steer(state?.done ? { section, again: "start" } : { section }, section);
     },
-    [phase, steer],
+    [phase, state?.done, steer],
   );
 
   const askQuestion = useCallback(
     (questionId: string): void => {
-      void steer(`ask=${encodeURIComponent(questionId)}`, null);
+      void steer({ ask: questionId }, null);
     },
     [steer],
   );
@@ -426,7 +469,11 @@ export function IntakeStage({
         const res = await fetch("/api/intake", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question_id: questionId, action: { kind: "reopen", reason } }),
+          body: JSON.stringify({
+            question_id: questionId,
+            action: { kind: "reopen", reason },
+            ...(again.current ? { again: again.current } : {}),
+          }),
         });
         if (!res.ok) {
           const payload = (await res.json().catch(() => null)) as ErrorPayload | null;
@@ -464,7 +511,11 @@ export function IntakeStage({
         const res = await fetch("/api/intake/reconcile", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ finding_id: findingId, choice }),
+          body: JSON.stringify({
+            finding_id: findingId,
+            choice,
+            ...(again.current ? { again: again.current } : {}),
+          }),
         });
         if (!res.ok) {
           const payload = (await res.json().catch(() => null)) as ErrorPayload | null;
@@ -501,8 +552,6 @@ export function IntakeStage({
   const flagged = new Set(state?.findings.flatMap((f) => f.question_ids) ?? []);
 
   const areas = state?.areas ?? [];
-  // The first part with something still to ask: where "Answer what you skipped" begins.
-  const revisit = areas.find(areaAskable) ?? null;
   const activeSection = state?.done ? null : (question?.section ?? null);
   const activeIndex = areas.findIndex((a) => a.section === activeSection);
   const activeArea = activeIndex >= 0 ? areas[activeIndex] : undefined;
@@ -584,7 +633,9 @@ export function IntakeStage({
             <DoneCard
               readout={state.readout}
               signedIn={signedIn}
-              onRevisit={revisit ? () => chooseArea(revisit.section) : null}
+              onRevisit={
+                openCount(state.readout) > 0 ? () => void steer({ again: "start" }, null) : null
+              }
             />
           )}
           {!state?.done && question && (
@@ -592,7 +643,7 @@ export function IntakeStage({
               key={question.id}
               question={question}
               channel={channel}
-              left={activeArea ? leftInArea(activeArea) : 0}
+              left={state?.again?.left ?? (activeArea ? leftInArea(activeArea) : 0)}
               previous={previous}
               leaving={phase === "leaving"}
               serverError={serverError}

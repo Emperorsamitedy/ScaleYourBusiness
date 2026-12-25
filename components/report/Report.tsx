@@ -1430,6 +1430,7 @@ export function CheckoutChoice({
       <p className="rq-prose">
         {t("checkout.total", { total: money(total, price.currency), count: also.length + 1 })}
       </p>
+      <p className="rq-prose">{t("checkout.code")}</p>
       <div className="rp-actions">
         <button className="rp-act" onClick={onPay}>
           {t("checkout.pay", { total: money(total, price.currency) })}
@@ -1451,6 +1452,10 @@ export function checkoutTotal(full: number, extra: number, added: number): numbe
 const CONFIRM_TRIES = 10;
 const CONFIRM_WAIT_MS = 3_000;
 
+/** The address Stripe sends a finished checkout back to; it stays until the payment is confirmed. */
+const backFromStripe = () =>
+  new URLSearchParams(window.location.search).get("checkout") === "success";
+
 export function ReportScreen() {
   const nav = useNav();
   const { t } = useWords();
@@ -1463,6 +1468,8 @@ export function ReportScreen() {
   // I-52a: the owner's other unpaid businesses, offered in the same checkout.
   const [options, setOptions] = useState<CheckoutOptions | null>(null);
   const [also, setAlso] = useState<string[]>([]);
+  /** The report has to be paid for first, so the discount code is worth a line. */
+  const [toPay, setToPay] = useState(false);
 
   const load = useCallback(async (): Promise<boolean> => {
     const res = await fetch("/api/report");
@@ -1471,15 +1478,19 @@ export function ReportScreen() {
       setState("ready");
       return true;
     }
+    const none = (await res.json().catch(() => null)) as { payment_required?: boolean } | null;
+    setToPay(none?.payment_required === true);
     return false;
   }, []);
 
   useEffect(() => {
     void (async () => {
       try {
-        if (!(await load())) setState("none");
+        // Only from "loading": back from Stripe the report is already being
+        // asked for, and its button must not come back to start a second checkout.
+        if (!(await load())) setState((cur) => (cur === "loading" ? "none" : cur));
       } catch {
-        setState("error");
+        setState((cur) => (cur === "loading" ? "error" : cur));
       }
     })();
   }, [load]);
@@ -1535,6 +1546,8 @@ export function ReportScreen() {
           setState(report ? "ready" : "none");
           return;
         }
+        // Confirmed: a refresh has nothing left to wait for.
+        if (afterPayment) window.history.replaceState(null, "", "/report");
         if (res.status === 402) {
           // P1-50: the report is paid. Start checkout and hand the browser
           // to Stripe; the webhook makes it real, and coming back here with
@@ -1574,15 +1587,13 @@ export function ReportScreen() {
   );
 
   // Back from Stripe: kick generation once, waiting for the webhook if it
-  // is still in flight (never a second checkout). Deliberately mount-only.
+  // is still in flight (never a second checkout). The address keeps
+  // ?checkout=success until then, so a refresh waits again. Mount-only.
   const kicked = useRef(false);
   useEffect(() => {
     if (kicked.current) return;
     kicked.current = true;
-    if (new URLSearchParams(window.location.search).get("checkout") === "success") {
-      window.history.replaceState(null, "", "/report");
-      void generate(true);
-    }
+    if (backFromStripe()) void generate(true);
   }, [generate]);
 
   /* ── P1-41: the three non-report states ── */
@@ -1635,11 +1646,12 @@ export function ReportScreen() {
                   {error}
                 </p>
               )}
+              {toPay && !backFromStripe() && <p className="rq-prose">{t("checkout.code")}</p>}
               <div className="rp-actions">
-                <button className="rp-act" onClick={() => void generate()}>
+                <button className="rp-act" onClick={() => void generate(backFromStripe())}>
                   {t("state.readNow")}
                 </button>
-                <Link className="rp-act" href="/intake">
+                <Link className="rp-act" href="/intake?again=start">
                   {t("state.answerMore")}
                 </Link>
               </div>

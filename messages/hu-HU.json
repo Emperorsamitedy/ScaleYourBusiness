@@ -330,7 +330,9 @@
       "title": "Az interjú befejeződött.",
       "lede": "Megvan minden, amire szükségem van a vállalkozás első áttekintéséhez. A mélyebb kérdések később jönnek, miután látta az első jelentést.",
       "answers": "Rögzített válaszok",
-      "gaps": "Később pótolandó hiányok",
+      "skipped": "Kihagyva",
+      "unknown": "„Nem tudom” válasz",
+      "notAsked": "Még nem kérdeztem",
       "completeness": "A profil teljessége",
       "good": "jó",
       "moderate": "közepes",
@@ -338,7 +340,7 @@
       "nextValue": "annak eldöntése, milyen óvatosan haladjunk",
       "keep": "Adjon meg egy e-mail-címet, és adok egy linket, amellyel visszatérhet ehhez a profilhoz. Nincs jelszó, nincs fiók.",
       "home": "Tovább a Kezdőlapra",
-      "revisit": "A kihagyottak megválaszolása",
+      "revisit": "A nyitva maradt kérdések megválaszolása",
       "kept": "Minden válasza megmarad a fiókjában. A ténylapon bármelyiket módosíthatja."
     },
     "question": {
@@ -778,7 +780,8 @@
       "others": "{count, plural, one {Van egy másik vállalkozása fizetett jelentés nélkül: vegye fel ugyanabba a fizetésbe, darabonként {price} áron.} other {Vannak más vállalkozásai fizetett jelentés nélkül: vegye fel őket ugyanabba a fizetésbe, darabonként {price} áron.}}",
       "total": "{count, plural, one {Összesen: {total} # jelentésért, egyetlen fizetéssel. Minden vállalkozás jelentése akkor készül el, amikor ott megnyitja.} other {Összesen: {total} # jelentésért, egyetlen fizetéssel. Minden vállalkozás jelentése akkor készül el, amikor ott megnyitja.}}",
       "pay": "Fizetés: {total}",
-      "notNow": "Most nem"
+      "notNow": "Most nem",
+      "code": "Van kedvezménykódja? A következő oldalon megadhatja."
     },
     "state": {
       "label": "Diagnosztikai panel",

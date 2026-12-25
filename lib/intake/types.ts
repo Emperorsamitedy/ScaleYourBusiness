@@ -244,8 +244,22 @@ export interface IntakeState {
   live_reading: LiveReading | null;
   /** The current area's facts, for the record card; null when nothing is being asked. */
   area_record: AreaRecord | null;
-  /** Populated when done: the closing readout. */
-  readout: { answered: number; gaps: number; completeness: number } | null;
+  /**
+   * The person is going back through what is open: when they began (sent back
+   * with every request) and how many are left in this part, this one included.
+   */
+  again: { since: string; left: number } | null;
+  /**
+   * Populated when done: the closing readout, in questions. The three kinds
+   * without an answer stay apart (rule 5), and all three can be gone through.
+   */
+  readout: {
+    answered: number;
+    skipped: number;
+    unknown: number;
+    not_asked: number;
+    completeness: number;
+  } | null;
 }
 
 /** Response of the reconcile endpoint (P0-83). */

@@ -8,7 +8,7 @@ import type { NextRequest } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "../../../../db";
 import { businessProfiles } from "../../../../db/schema";
-import { IntakeError, reconcileFinding } from "../../../../lib/intake/service";
+import { IntakeError, parseAgain, reconcileFinding } from "../../../../lib/intake/service";
 import { requireRole } from "../../../../lib/auth/roles";
 import { requestLocale } from "../../../../lib/i18n/server";
 
@@ -27,7 +27,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const profile = rows[0];
     if (!profile) return NextResponse.json({ error: "no intake session" }, { status: 404 });
 
-    const body = (await request.json()) as { finding_id?: string; choice?: string };
+    const body = (await request.json()) as {
+      finding_id?: string;
+      choice?: string;
+      again?: unknown;
+    };
     if (!body.finding_id || (body.choice !== "confirm" && body.choice !== "fix")) {
       return NextResponse.json({ error: "finding_id and choice required" }, { status: 400 });
     }
@@ -38,6 +42,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         body.finding_id,
         body.choice,
         await requestLocale(),
+        parseAgain(body.again),
       ),
     );
   } catch (error) {

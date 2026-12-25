@@ -330,7 +330,9 @@
       "title": "La entrevista ha terminado.",
       "lede": "Tengo el registro que necesito para una primera lectura del negocio. Las preguntas más a fondo llegarán después, cuando haya visto el primer informe.",
       "answers": "Respuestas registradas",
-      "gaps": "Huecos por revisar",
+      "skipped": "Omitidas",
+      "unknown": "Respondidas con «no lo sé»",
+      "notAsked": "Aún sin preguntar",
       "completeness": "Perfil completado",
       "good": "bueno",
       "moderate": "moderado",
@@ -338,7 +340,7 @@
       "nextValue": "decidir con cuánta cautela avanzar",
       "keep": "Deje un correo electrónico y le daré un enlace para volver a este perfil. Sin contraseña ni cuenta.",
       "home": "Ir a Inicio",
-      "revisit": "Responder lo que omitió",
+      "revisit": "Responder lo que quedó pendiente",
       "kept": "Todo lo que ha respondido queda guardado en su cuenta. Puede cambiarlo en la ficha de datos."
     },
     "question": {
@@ -1177,7 +1179,8 @@
       "others": "{count, plural, one {Tiene otro negocio sin informe pagado: añádalo al mismo pago por {price} cada uno.} many {Tiene otros negocios sin informe pagado: añádalos al mismo pago por {price} cada uno.} other {Tiene otros negocios sin informe pagado: añádalos al mismo pago por {price} cada uno.}}",
       "total": "{count, plural, one {Total: {total} por # informe, en un solo pago. El informe de cada negocio se redacta cuando lo abre desde ese negocio.} many {Total: {total} por # informes, en un solo pago. El informe de cada negocio se redacta cuando lo abre desde ese negocio.} other {Total: {total} por # informes, en un solo pago. El informe de cada negocio se redacta cuando lo abre desde ese negocio.}}",
       "pay": "Pagar {total}",
-      "notNow": "Ahora no"
+      "notNow": "Ahora no",
+      "code": "¿Tiene un código de descuento? Podrá introducirlo en la página siguiente."
     },
     "state": {
       "label": "Panel de diagnóstico",

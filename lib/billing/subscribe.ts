@@ -18,7 +18,7 @@
 // a stub; with no STRIPE_SECRET_KEY nothing here reaches Stripe, as with the
 // report gate (lib/billing/stripe.ts). Money stays integer minor units.
 
-import { and, desc, eq, inArray, max, ne } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, max, ne } from "drizzle-orm";
 import { db } from "../../db";
 import {
   billingEvents,
@@ -101,13 +101,20 @@ const TIER_NAMES: Record<string, string> = {
 
 /**
  * §8.1: every paid diagnosis becomes a deferred credit, created when its
- * payment is marked paid. Idempotent per payment.
+ * payment is marked paid. Idempotent per payment. One a 100% code made free
+ * took no money, so there is nothing to credit.
  */
 export async function deferDiagnosisCredits(checkoutSessionId: string): Promise<number> {
   const paid = await db
     .select()
     .from(payments)
-    .where(and(eq(payments.checkout_session_id, checkoutSessionId), eq(payments.status, "paid")));
+    .where(
+      and(
+        eq(payments.checkout_session_id, checkoutSessionId),
+        eq(payments.status, "paid"),
+        gt(payments.amount_minor, 0),
+      ),
+    );
   if (paid.length === 0) return 0;
   const made = await db
     .insert(diagnosisCredits)

@@ -8,16 +8,25 @@ import { createHmac } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
-import { accounts, businessProfiles, fieldRecords, payments } from "../../db/schema";
+import {
+  accounts,
+  businessProfiles,
+  diagnosisCredits,
+  fieldRecords,
+  payments,
+} from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
 import {
   alsoLine,
   checkoutAmounts,
+  checkoutSettled,
   extraReportPrice,
   hasPaidReport,
   markCheckoutPaid,
+  paidTotal,
   paymentsConfigured,
   reportPrice,
+  splitPaid,
   verifyStripeSignature,
 } from "./stripe";
 import { POST as webhook } from "../../app/api/stripe/webhook/route";
@@ -37,6 +46,7 @@ afterEach(() => {
 
 afterAll(async () => {
   for (const s of created) {
+    await db.delete(diagnosisCredits).where(eq(diagnosisCredits.profile_id, s.profile_id));
     await db.delete(payments).where(eq(payments.profile_id, s.profile_id));
     await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, s.profile_id));
     await db.delete(businessProfiles).where(eq(businessProfiles.id, s.profile_id));
@@ -235,5 +245,156 @@ describe("I-52a — one bill for several businesses", () => {
     expect(await hasPaidReport(one.profile_id)).toBe(true);
     expect(await hasPaidReport(two.profile_id)).toBe(true);
     expect(await markCheckoutPaid(session)).toBe("already");
+  });
+});
+
+// 2026-12-25: Stripe's promotion codes. A code that takes everything off
+// opens the report, and what is recorded is what was really paid.
+describe("discount codes: the report opens, and only real money is recorded", () => {
+  async function checkout(lists: number[]) {
+    const session = `cs_test_code_${crypto.randomUUID()}`;
+    const businesses = [];
+    for (const amount_minor of lists) {
+      const s = await bootstrapIntake();
+      created.push(s);
+      businesses.push(s);
+      await db.insert(payments).values({
+        account_id: s.account_id,
+        profile_id: s.profile_id,
+        checkout_session_id: session,
+        amount_minor,
+        currency: "eur",
+      });
+    }
+    return { session, businesses };
+  }
+  async function deliver(object: Record<string, unknown>, type = "checkout.session.completed") {
+    vi.stubEnv("STRIPE_WEBHOOK_SECRET", SECRET);
+    const body = JSON.stringify({ type, data: { object: { mode: "payment", ...object } } });
+    const res = await webhook(
+      new Request("http://localhost/api/stripe/webhook", {
+        method: "POST",
+        headers: { "stripe-signature": sign(body) },
+        body,
+      }) as never,
+    );
+    expect(res.status).toBe(200);
+  }
+  const rowsOf = async (session: string) =>
+    (await db.select().from(payments).where(eq(payments.checkout_session_id, session))).sort(
+      (a, b) => b.amount_minor - a.amount_minor,
+    );
+  const creditsOf = (profileId: string) =>
+    db.select().from(diagnosisCredits).where(eq(diagnosisCredits.profile_id, profileId));
+
+  it("a 100% code opens the report, records 0 and leaves nothing to credit", async () => {
+    const { session, businesses } = await checkout([4900]);
+    const free = {
+      id: session,
+      payment_status: "no_payment_required",
+      amount_total: 0,
+      currency: "eur",
+    };
+    await deliver(free);
+    expect(await hasPaidReport(businesses[0]!.profile_id)).toBe(true);
+    const first = await rowsOf(session);
+    expect(first).toMatchObject([{ status: "paid", amount_minor: 0 }]);
+    expect(await creditsOf(businesses[0]!.profile_id)).toEqual([]);
+    await deliver(free); // Stripe redelivers
+    expect(await rowsOf(session)).toEqual(first);
+    expect(await creditsOf(businesses[0]!.profile_id)).toEqual([]);
+  });
+
+  it("a full payment records and credits the whole price, once", async () => {
+    const { session, businesses } = await checkout([4900]);
+    const paid = { id: session, payment_status: "paid", amount_total: 4900, currency: "eur" };
+    await deliver(paid);
+    const first = await rowsOf(session);
+    expect(first).toMatchObject([{ status: "paid", amount_minor: 4900 }]);
+    expect(await creditsOf(businesses[0]!.profile_id)).toMatchObject([{ amount_minor: 4900 }]);
+    await deliver(paid);
+    expect(await rowsOf(session)).toEqual(first);
+    expect(await creditsOf(businesses[0]!.profile_id)).toHaveLength(1);
+  });
+
+  it("a part discount records and credits the smaller amount", async () => {
+    const { session, businesses } = await checkout([4900]);
+    await deliver({ id: session, payment_status: "paid", amount_total: 2450, currency: "eur" });
+    expect(await rowsOf(session)).toMatchObject([{ status: "paid", amount_minor: 2450 }]);
+    expect(await creditsOf(businesses[0]!.profile_id)).toMatchObject([{ amount_minor: 2450 }]);
+  });
+
+  it("fails: an unpaid session opens nothing and keeps its price, whatever its total", async () => {
+    const { session, businesses } = await checkout([4900]);
+    await deliver({ id: session, payment_status: "unpaid", amount_total: 2450, currency: "eur" });
+    await deliver({ id: session, payment_status: "no_payment_required", amount_total: 4900 });
+    expect(await hasPaidReport(businesses[0]!.profile_id)).toBe(false);
+    expect(await rowsOf(session)).toMatchObject([{ status: "pending", amount_minor: 4900 }]);
+  });
+
+  it("two businesses in one checkout share what was paid, to the cent", async () => {
+    const { session, businesses } = await checkout([4900, 2900]);
+    await deliver({ id: session, payment_status: "paid", amount_total: 3901, currency: "eur" });
+    const rows = await rowsOf(session);
+    expect(rows.map((r) => r.amount_minor)).toEqual([2451, 1450]);
+    expect(rows.every((r) => r.status === "paid")).toBe(true);
+    for (const b of businesses) {
+      expect(await hasPaidReport(b.profile_id)).toBe(true);
+      expect(await creditsOf(b.profile_id)).toHaveLength(1);
+    }
+  });
+
+  it("two businesses made free by one code both open, with no credit", async () => {
+    const { session, businesses } = await checkout([4900, 2900]);
+    await deliver({ id: session, payment_status: "no_payment_required", amount_total: 0 });
+    expect((await rowsOf(session)).map((r) => r.amount_minor)).toEqual([0, 0]);
+    for (const b of businesses) {
+      expect(await hasPaidReport(b.profile_id)).toBe(true);
+      expect(await creditsOf(b.profile_id)).toEqual([]);
+    }
+  });
+
+  it("two deliveries at once split it once", async () => {
+    const { session } = await checkout([4900, 2900]);
+    const settled = { payment_status: "paid", amount_total: 3900, currency: "eur" };
+    const outcomes = await Promise.all([
+      markCheckoutPaid(session, settled),
+      markCheckoutPaid(session, settled),
+    ]);
+    expect(outcomes.sort()).toEqual(["already", "paid"]);
+    expect((await rowsOf(session)).map((r) => r.amount_minor)).toEqual([2450, 1450]);
+  });
+
+  it("settles on paid, on free, and on a delayed payment arriving; never on unpaid", () => {
+    const done = "checkout.session.completed";
+    expect(checkoutSettled(done, { payment_status: "paid", amount_total: 4900 })).toBe(true);
+    expect(checkoutSettled(done, { payment_status: "paid", amount_total: 0 })).toBe(true);
+    expect(checkoutSettled(done, { payment_status: "no_payment_required", amount_total: 0 })).toBe(
+      true,
+    );
+    expect(checkoutSettled("checkout.session.async_payment_succeeded", {})).toBe(true);
+    expect(checkoutSettled(done, { payment_status: "unpaid", amount_total: 0 })).toBe(false);
+    expect(checkoutSettled(done, { payment_status: "no_payment_required" })).toBe(false);
+    expect(checkoutSettled(done, {})).toBe(false);
+    expect(checkoutSettled("checkout.session.expired", { payment_status: "paid" })).toBe(false);
+  });
+
+  it("the parts always add up to what was paid", () => {
+    expect(splitPaid(7800, [4900, 2900])).toEqual([4900, 2900]);
+    expect(splitPaid(0, [4900, 2900])).toEqual([0, 0]);
+    expect(splitPaid(100, [2900, 2900, 2900])).toEqual([34, 33, 33]);
+    for (const total of [1, 2, 99, 3901, 7799]) {
+      const parts = splitPaid(total, [4900, 2900, 2900]);
+      expect(parts.reduce((a, b) => a + b, 0)).toBe(total);
+      expect(parts.every((p) => Number.isInteger(p) && p >= 0)).toBe(true);
+    }
+  });
+
+  it("a total in another currency, or none, keeps the list price; it is never converted", () => {
+    expect(paidTotal({ amount_total: 2450, currency: "EUR" }, "eur")).toBe(2450);
+    expect(paidTotal({ amount_total: 0, currency: "huf" }, "eur")).toBe(0);
+    expect(paidTotal({ amount_total: 990_000, currency: "huf" }, "eur")).toBeNull();
+    expect(paidTotal({}, "eur")).toBeNull();
+    expect(paidTotal({ amount_total: -1 }, "eur")).toBeNull();
   });
 });

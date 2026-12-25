@@ -66,7 +66,8 @@ import { PROVIDER_IDS } from "../connectors/scopes";
 import type { ProfileSection } from "../profile/sections";
 import { isProfileSection } from "../profile/sections";
 import type { ApplicableQuestion } from "../resolver/applicability";
-import { applyFirstInterview } from "../interviewer/first-interview";
+import { withinBudget } from "../interviewer/budget";
+import { applyFirstInterview, measuredMetricsFor } from "../interviewer/first-interview";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
 import type { AreaQuestion, ResponseKind } from "./areas";
 import { computeAreas, naturalIdCompare, responseKindOf } from "./areas";
@@ -181,7 +182,7 @@ const SPINES = [
 interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
-  byKey: Map<string, { status: FieldStatus; value: unknown }>;
+  byKey: Map<string, { status: FieldStatus; value: unknown; recorded_at: string }>;
   /** The current records in full, for the record sheet. */
   rows: CurrentRow[];
   /** The same rows as Field codec rows, for the live economics view. */
@@ -210,10 +211,10 @@ async function loadRecords(profileId: string): Promise<RecordsView> {
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
   const responded = new Set<string>();
   const skippedKeys = new Set<string>();
-  const byKey = new Map<string, { status: FieldStatus; value: unknown }>();
+  const byKey: RecordsView["byKey"] = new Map();
   const responseKinds = new Map<string, ResponseKind>();
   for (const r of rows) {
-    byKey.set(r.field_key, { status: r.status, value: r.value });
+    byKey.set(r.field_key, { status: r.status, value: r.value, recorded_at: r.recorded_at });
     const kind = responseKindOf(r.status, displaySourceKind(r.source));
     if (kind !== null) responseKinds.set(r.field_key, kind);
     if (r.status === "answered" || r.status === "inferred" || r.status === "unknown") {
@@ -362,6 +363,20 @@ function providerLabel(id: string): string {
 /** A preferred area from the wire: a real profile section, or nothing. */
 export function parseSection(raw: unknown): ProfileSection | undefined {
   return typeof raw === "string" && isProfileSection(raw) ? raw : undefined;
+}
+
+/**
+ * Going back through the open questions starts at a moment ("start" is now),
+ * and that moment comes back with every request, so a reload carries on where
+ * it was. A little ahead of this server's clock is now; anything else that is
+ * not a past time is no walk at all.
+ */
+export function parseAgain(raw: unknown, now = new Date()): string | undefined {
+  if (raw === "start") return now.toISOString();
+  if (typeof raw !== "string") return undefined;
+  const at = Date.parse(raw);
+  if (Number.isNaN(at) || at > now.getTime() + 60_000) return undefined;
+  return new Date(Math.min(at, now.getTime())).toISOString();
 }
 
 export async function optionsFor(
@@ -596,16 +611,65 @@ async function intakeFindings(
   }));
 }
 
-/** Open questions in one area in bank order, then that area's skips. */
+/** Open questions in one area in bank order, then (unless one was just skipped) that area's skips. */
 function pickInSection(
   applicable: readonly ApplicableQuestion[],
   view: RecordsView,
   section: ProfileSection,
+  justSkipped = false,
 ): ApplicableQuestion | undefined {
   const inArea = applicable
     .filter((q) => q.section === section && !view.responded.has(q.writes_to))
     .sort((a, b) => naturalIdCompare(a.id, b.id));
-  return inArea.find((q) => !view.skippedKeys.has(q.writes_to)) ?? inArea[0];
+  const open = inArea.find((q) => !view.skippedKeys.has(q.writes_to));
+  return open ?? (justSkipped ? undefined : inArea[0]);
+}
+
+/** What the person gave this question so far, when it was no answer: a skip, or "I don't know". */
+function gapOf(view: RecordsView, q: ApplicableQuestion): "skipped" | "unknown" | null {
+  const status = view.byKey.get(q.writes_to)?.status;
+  if (status === "unknown") return "unknown";
+  return status === "skipped" && !view.responded.has(q.writes_to) ? "skipped" : null;
+}
+
+/**
+ * May the person answer this question when they come to it themselves?
+ * Never asked, skipped, or "I don't know": a gap is not an answer, so
+ * filling it needs no reason and supersedes it (rule 3). An answer changes
+ * through reopen.
+ */
+const mayAnswer = (view: RecordsView, q: ApplicableQuestion): boolean =>
+  !view.responded.has(q.writes_to) || gapOf(view, q) === "unknown";
+
+const PRIORITY_ORDER: Readonly<Record<string, number>> = { core: 0, important: 1, deep: 2 };
+
+/**
+ * Every question still without an answer, in the interview's own order (core
+ * first, then the bank's): never asked, skipped, and "I don't know". One a
+ * live connection measures is not asked for the first time here either. Only
+ * the person's own press leads here; the automatic picker reads none of it.
+ */
+function leftOpen(
+  applicable: readonly ApplicableQuestion[],
+  view: RecordsView,
+  measured: ReadonlySet<string>,
+): ApplicableQuestion[] {
+  const open = applicable.filter((q) => mayAnswer(view, q));
+  const neverAsked = open.filter((q) => gapOf(view, q) === null);
+  const order = (q: ApplicableQuestion) => PRIORITY_ORDER[q.priority] ?? 3;
+  return [
+    ...open.filter((q) => gapOf(view, q) !== null),
+    ...withinBudget(neverAsked, null, measured),
+  ].sort((a, b) => order(a) - order(b) || naturalIdCompare(a.id, b.id));
+}
+
+/**
+ * Not yet come to in a walk that began at `since`. Skipping or "I don't
+ * know" again writes a newer record, so each is met once and the walk ends.
+ */
+function notYetMet(view: RecordsView, q: ApplicableQuestion, since: string): boolean {
+  if (gapOf(view, q) === null) return true;
+  return Date.parse(view.byKey.get(q.writes_to)!.recorded_at) < Date.parse(since);
 }
 
 /**
@@ -629,6 +693,8 @@ export async function getIntakeState(
   preferId?: string,
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
+  /** `since`: the person is going back through what is open (parseAgain). `justSkipped`: they just skipped one. */
+  walk: { since?: string | undefined; justSkipped?: boolean } = {},
 ): Promise<IntakeState> {
   const words = await loadBankWords(locale);
   const [applicable, view, currency, bank, ctx, profileRow] = await Promise.all([
@@ -676,16 +742,25 @@ export async function getIntakeState(
   // An explicit ask names the question the owner wants — a gap on the
   // fact sheet or a reopen. It resolves against everything applicable
   // and unanswered, NOT the auto-selection candidates, for two reasons
-  // the candidates cannot cover. Skipped questions: auto-selection never
-  // re-surfaces a skip, but the owner pressing "Answer now" on that gap
+  // the candidates cannot cover. Skips and "I don't know"s: auto-selection
+  // never re-surfaces them, but the owner pressing "Answer now" on that gap
   // is the owner changing their mind. Finished interviews: once tier is
   // null there are no candidates at all, yet a finished interview is
   // exactly where the gaps view matters — it is the only state with a
   // report. Found live: every "Answer now" on a completed profile landed
   // on the done screen with no question.
   const preferred = preferId
-    ? applicable.find((q) => q.id === preferId && !view.responded.has(q.writes_to))
+    ? applicable.find((q) => q.id === preferId && mayAnswer(view, q))
     : undefined;
+
+  // The person going back through what is open. The usual questions still
+  // come first; then each of these once, with no model asked which.
+  const left =
+    selection.tier === null || walk.since
+      ? leftOpen(applicable, view, await measuredMetricsFor(accountId))
+      : [];
+  const since = walk.since;
+  const toMeet = since ? left.filter((q) => notYetMet(view, q, since)) : [];
 
   const ordered = [...selection.candidates].sort((a, b) => naturalIdCompare(a.id, b.id));
 
@@ -696,8 +771,11 @@ export async function getIntakeState(
   const sectionPick =
     !preferred && preferSection
       ? (ordered.find((q) => q.section === preferSection) ??
-        pickInSection(applicable, view, preferSection))
+        (since
+          ? toMeet.find((q) => q.section === preferSection)
+          : pickInSection(applicable, view, preferSection, walk.justSkipped)))
       : undefined;
+  const walkPick = !preferred && !sectionPick && selection.tier === null ? toMeet[0] : undefined;
 
   // The record sheet, the masthead name and the area tiles, for every state.
   const questionIdByKey = new Map(applicable.map((q) => [q.writes_to, q.id]));
@@ -733,9 +811,9 @@ export async function getIntakeState(
     }
   };
 
-  if (selection.tier === null && !preferred && !sectionPick) {
+  if (selection.tier === null && !preferred && !sectionPick && !walkPick) {
     const score = await computeCompleteness(profileId);
-    const answered = [...view.responded].length;
+    const gaps = left.map((q) => gapOf(view, q));
     return {
       profile_id: profileId,
       business_name: businessName,
@@ -749,9 +827,12 @@ export async function getIntakeState(
       on_deck: null,
       progress,
       findings,
+      again: null,
       readout: {
-        answered,
-        gaps: score.blocking_gaps.length + view.skippedKeys.size,
+        answered: applicable.filter((q) => !mayAnswer(view, q)).length,
+        skipped: gaps.filter((g) => g === "skipped").length,
+        unknown: gaps.filter((g) => g === "unknown").length,
+        not_asked: gaps.filter((g) => g === null).length,
         completeness: score.overall,
       },
     };
@@ -760,8 +841,8 @@ export async function getIntakeState(
   // A preferred question (reopen, gap link) goes straight to the centre
   // (P0-75, §4.1) — even when it is not an auto-selection candidate. An
   // area pick is the owner's choice too, so the interviewer is not asked.
-  let chosen = preferred ?? sectionPick ?? ordered[0];
-  if (!preferred && !sectionPick && interviewerMode() === "llm") {
+  let chosen = preferred ?? sectionPick ?? walkPick ?? ordered[0];
+  if (!preferred && !sectionPick && !walkPick && interviewerMode() === "llm") {
     // Reuse the last pick when it is still an open candidate.
     //
     // This function runs on every read of the intake state — every page
@@ -800,7 +881,8 @@ export async function getIntakeState(
       .where(eq(businessProfiles.id, profileId));
   }
 
-  const onDeck = ordered.find((q) => q.id !== chosen.id);
+  const chosenId = chosen.id;
+  const onDeck = [...ordered, ...toMeet].find((q) => q.id !== chosenId);
   const earlierInArea = applicable.filter(
     (q) =>
       q.section === chosen.section &&
@@ -830,6 +912,9 @@ export async function getIntakeState(
     on_deck: onDeck ? promptOf(onDeck, words) || null : null,
     progress,
     findings,
+    again: since
+      ? { since, left: toMeet.filter((q) => q.section === chosen.section).length }
+      : null,
     readout: null,
   };
 }
@@ -847,6 +932,7 @@ export async function reconcileFinding(
   findingId: string,
   choice: "confirm" | "fix",
   locale: AppLocale = "en",
+  since?: string,
 ): Promise<ReconcileResponse> {
   const findings = await openFindings(profileId);
   const finding = findings.find((f) => f.id === findingId);
@@ -862,7 +948,7 @@ export async function reconcileFinding(
     await resolveFinding(findingId, "owner_confirmed", "both are right");
     return {
       reopened: [],
-      state: await getIntakeState(accountId, profileId, undefined, undefined, locale),
+      state: await getIntakeState(accountId, profileId, undefined, undefined, locale, { since }),
     };
   }
 
@@ -894,7 +980,7 @@ export async function reconcileFinding(
   }
   return {
     reopened,
-    state: await getIntakeState(accountId, profileId, reopened[0], undefined, locale),
+    state: await getIntakeState(accountId, profileId, reopened[0], undefined, locale, { since }),
   };
 }
 
@@ -931,8 +1017,12 @@ export async function submitAnswer(
   action: AnswerAction,
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
-  /** Server-only: where a confirmed answer was read from (recon R1). Never from the wire. */
-  opts: { note?: string } = {},
+  /**
+   * note is server-only: where a confirmed answer was read from (recon R1),
+   * never from the wire. since: the walk through the open questions this
+   * answer is part of (parseAgain).
+   */
+  opts: { note?: string; since?: string | undefined } = {},
 ): Promise<AnswerResponse> {
   const words = await loadBankWords(locale);
   const [applicable, view, currency] = await Promise.all([
@@ -982,7 +1072,9 @@ export async function submitAnswer(
         provenance: `${target.id} · reopened`,
         dot: "hollow",
       },
-      state: await getIntakeState(accountId, profileId, target.id, undefined, locale),
+      state: await getIntakeState(accountId, profileId, target.id, undefined, locale, {
+        since: opts.since,
+      }),
     };
   }
 
@@ -991,13 +1083,13 @@ export async function submitAnswer(
   );
   const selection = selectCandidates(applicable, view.responded, skippedIds);
   // Candidates first; then anything applicable and unanswered, so a
-  // question reached through a gap link — skipped earlier, or after the
-  // interview finished — can actually be answered. Answered questions
-  // still 409 here: changing an answer goes through reopen, with a
+  // question reached through a gap link — skipped or "I don't know"
+  // earlier, or after the interview finished — can actually be answered.
+  // Answered questions still 409 here: changing an answer goes through reopen, with a
   // reason, so the supersession trail says why.
   const question =
     selection.candidates.find((q) => q.id === questionId) ??
-    applicable.find((q) => q.id === questionId && !view.responded.has(q.writes_to));
+    applicable.find((q) => q.id === questionId && mayAnswer(view, q));
   if (!question) {
     throw new IntakeError(`question ${questionId} is not currently askable`, 409, "not_askable");
   }
@@ -1098,7 +1190,10 @@ export async function submitAnswer(
   };
   return {
     chip,
-    state: await getIntakeState(accountId, profileId, undefined, preferSection, locale),
+    state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
+      since: opts.since,
+      justSkipped: status === "skipped",
+    }),
   };
 }
 
@@ -1124,8 +1219,8 @@ export async function submitEntities(
   rows: readonly Record<string, unknown>[],
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
-  /** Server-only: where confirmed rows were read from (recon R1). Never from the wire. */
-  opts: { note?: string } = {},
+  /** note is server-only (recon R1), never from the wire; since: as in submitAnswer. */
+  opts: { note?: string; since?: string | undefined } = {},
 ): Promise<AnswerResponse> {
   if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
@@ -1144,7 +1239,7 @@ export async function submitEntities(
   // question that was skipped or that outlived the interview.
   const question =
     selection.candidates.find((q) => q.id === questionId) ??
-    applicable.find((q) => q.id === questionId && !view.responded.has(q.writes_to));
+    applicable.find((q) => q.id === questionId && mayAnswer(view, q));
   if (!question) {
     throw new IntakeError(`question ${questionId} is not currently askable`, 409, "not_askable");
   }
@@ -1179,7 +1274,9 @@ export async function submitEntities(
     };
     return {
       chip,
-      state: await getIntakeState(accountId, profileId, undefined, preferSection, locale),
+      state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
+        since: opts.since,
+      }),
     };
   } catch (error) {
     const e = error as {
