@@ -67,6 +67,10 @@ export const RESEARCH_WORKLOADS = {
   discovery: "research_discovery",
   /** Recon: reading the owner's own pages into proposed answers (specs/recon-v1.md R5). */
   recon: "intake_recon",
+  /** Reading the bios of a business's own profiles (specs/social-profiles-v1.md). */
+  bios: "research_bios",
+  /** The advertising rules (specs/ad-restrictions-v1.md): which topics fit, and reading a country's page. */
+  restrictions: "research_restrictions",
 } as const;
 
 /**
