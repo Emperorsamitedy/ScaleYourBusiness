@@ -35,7 +35,14 @@ import type {
   IntakeState,
   ReconcileResponse,
 } from "../../lib/intake/types";
-import { areaAskable, areaName, areaStatusWord, channelNo, leftInArea } from "../intake/record";
+import {
+  areaAskable,
+  areaName,
+  areaStatusWord,
+  channelNo,
+  leftInArea,
+  openCount,
+} from "../intake/record";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
@@ -601,10 +608,16 @@ export function LexInterview({
     },
     [busy, refusal],
   );
-  const json = (method: string, body: Record<string, unknown>): RequestInit => ({
+  /** When going back through what is open began; every request carries it. */
+  const again = state?.again?.since ?? null;
+  const json = (method: string, body: Record<string, unknown>, part = focus): RequestInit => ({
     method,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(focus ? { ...body, section: focus } : body),
+    body: JSON.stringify({
+      ...body,
+      ...(part ? { section: part } : {}),
+      ...(again ? { again } : {}),
+    }),
   });
 
   const keep = (q: IntakeQuestion, answer: string, answered: boolean) => {
@@ -645,10 +658,17 @@ export function LexInterview({
   const choosePart = (section: string) => {
     setChoosing(false);
     void call<IntakeState>(
-      `/api/intake?section=${encodeURIComponent(section)}`,
+      `/api/intake?${new URLSearchParams({ section, ...(again ? { again } : {}) })}`,
       undefined,
       "error.open",
       (next) => adopt(next, section),
+    );
+  };
+
+  /** From the closing card: every question skipped, not known or never asked, once each. */
+  const revisit = () => {
+    void call<IntakeState>("/api/intake?again=start", undefined, "error.open", (next) =>
+      adopt(next, null),
     );
   };
 
@@ -656,14 +676,14 @@ export function LexInterview({
   const change = (x: Exchange & { n: number }) => {
     void call<AnswerResponse>(
       "/api/intake",
-      {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      json(
+        "PUT",
+        {
           question_id: x.id,
           action: { kind: "reopen", reason: `changed in the conversation with ${ASSISTANT}` },
-        }),
-      },
+        },
+        null,
+      ),
       "error.reopen",
       (next) => {
         setPast((p) => p.filter((e) => e.n !== x.n));
@@ -675,11 +695,7 @@ export function LexInterview({
   const reconcile = (found: IntakeFinding, choice: "confirm" | "fix") => {
     void call<ReconcileResponse>(
       "/api/intake/reconcile",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ finding_id: found.id, choice }),
-      },
+      json("POST", { finding_id: found.id, choice }, null),
       "error.record",
       (next) => adopt(next.state, null),
     );
@@ -692,6 +708,7 @@ export function LexInterview({
   const areas = state?.areas ?? [];
   const area = question ? (areas.find((a) => a.section === question.section) ?? null) : null;
   const areaIndex = area ? areas.indexOf(area) : -1;
+  const left = state?.again?.left ?? (area ? leftInArea(area) : 0);
   /** More than one part with something to ask: only then is there another to choose. */
   const canChoose = areas.filter(areaAskable).length > 1;
 
@@ -731,6 +748,11 @@ export function LexInterview({
             <Link className="act" href="/profile">
               {nav("item.factsheet")}
             </Link>
+            {state.readout && openCount(state.readout) > 0 && (
+              <button type="button" className="act" disabled={busy} onClick={revisit}>
+                {it("done.revisit")}
+              </button>
+            )}
           </p>
         </div>
       )}
@@ -753,8 +775,7 @@ export function LexInterview({
                   channel: channelNo(areaIndex),
                   area: areaName(area.section, it),
                 })}
-                {" · "}
-                {tr("interview.left", { count: leftInArea(area) })}
+                {left > 0 && ` · ${tr("interview.left", { count: left })}`}
               </span>
             )}
           </p>

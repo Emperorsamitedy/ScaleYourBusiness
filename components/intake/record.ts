@@ -16,6 +16,7 @@ import type {
   IntakeArea,
   IntakeQuestion,
   IntakeRecord,
+  IntakeState,
   RecordFact,
 } from "@/lib/intake/types";
 import { toDecimalString } from "@/lib/core/money";
@@ -145,6 +146,10 @@ export function connectorLegend(sources: IntakeRecord["sources"], tr: Tr = EN_TR
   if (names.length <= 2) return names.join(" & ");
   return `${names.slice(0, 2).join(", ")} +${names.length - 2}`;
 }
+
+/** Questions the closing card can go back through: skipped, "I don't know" and never asked. */
+export const openCount = (readout: NonNullable<IntakeState["readout"]>): number =>
+  readout.skipped + readout.unknown + readout.not_asked;
 
 /** A tile can be chosen when its area has something to ask: open questions, or skips. */
 export const areaAskable = (area: IntakeArea): boolean => area.open > 0 || area.skipped > 0;

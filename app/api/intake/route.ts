@@ -10,6 +10,10 @@
 // chose on the tile row: the next question comes from that area while it
 // has one, then normal order resumes. An unknown section is ignored.
 //
+// GET ?again=start goes back through every question left open (never asked,
+// skipped, "I don't know"), each once; the moment it answers with (`again` in
+// the state) comes back as ?again= or `again` in a body, so a reload carries on.
+//
 // L-2: every state is worded in the person's language — the L-1 locale
 // (the language cookie through the status gate, lib/i18n/server
 // requestLocale), so a visitor who isn't a named reviewer reads English
@@ -31,6 +35,7 @@ import {
   bootstrapIntake,
   getIntakeState,
   IntakeError,
+  parseAgain,
   parseSection,
   submitAnswer,
   submitEntities,
@@ -128,6 +133,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     // inapplicable ids simply fall back to normal selection.
     const ask = request.nextUrl.searchParams.get("ask") ?? undefined;
     const section = parseSection(request.nextUrl.searchParams.get("section"));
+    const since = parseAgain(request.nextUrl.searchParams.get("again"));
     return NextResponse.json(
       await getIntakeState(
         session.account_id,
@@ -135,6 +141,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         ask,
         section,
         await requestLocale(),
+        { since },
       ),
     );
   } catch (error) {
@@ -152,6 +159,7 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       question_id?: string;
       action?: AnswerAction;
       section?: unknown;
+      again?: unknown;
     };
     if (!body.question_id || !body.action) {
       return NextResponse.json({ error: "question_id and action required" }, { status: 400 });
@@ -164,6 +172,7 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
         body.action,
         parseSection(body.section),
         await requestLocale(),
+        { since: parseAgain(body.again) },
       ),
     );
   } catch (error) {
@@ -182,6 +191,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       count?: number;
       rows?: Record<string, unknown>[];
       section?: unknown;
+      again?: unknown;
     };
     if (!body.question_id) {
       return NextResponse.json({ error: "question_id required" }, { status: 400 });
@@ -194,6 +204,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
         body.rows,
         parseSection(body.section),
         await requestLocale(),
+        { since: parseAgain(body.again) },
       );
       // D109: named competitors are looked up after the response; a no-op for any other list.
       scheduleCompetitorLookUp(session.account_id, session.profile_id);

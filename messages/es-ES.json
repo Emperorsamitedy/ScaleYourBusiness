@@ -330,7 +330,9 @@
       "title": "La entrevista ha terminado.",
       "lede": "Tengo el registro que necesito para una primera lectura del negocio. Las preguntas más a fondo llegarán después, cuando haya visto el primer informe.",
       "answers": "Respuestas registradas",
-      "gaps": "Huecos por revisar",
+      "skipped": "Omitidas",
+      "unknown": "Respondidas con «no lo sé»",
+      "notAsked": "Aún sin preguntar",
       "completeness": "Perfil completado",
       "good": "bueno",
       "moderate": "moderado",
@@ -338,7 +340,7 @@
       "nextValue": "decidir con cuánta cautela avanzar",
       "keep": "Deje un correo electrónico y le daré un enlace para volver a este perfil. Sin contraseña ni cuenta.",
       "home": "Ir a Inicio",
-      "revisit": "Responder lo que omitió",
+      "revisit": "Responder lo que quedó pendiente",
       "kept": "Todo lo que ha respondido queda guardado en su cuenta. Puede cambiarlo en la ficha de datos."
     },
     "question": {

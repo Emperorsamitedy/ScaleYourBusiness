@@ -330,7 +330,9 @@
       "title": "Das Interview ist abgeschlossen.",
       "lede": "Ich habe die Akte, die ich für eine erste Einschätzung des Unternehmens brauche. Tiefere Fragen kommen später, wenn Sie den ersten Bericht gesehen haben.",
       "answers": "Erfasste Antworten",
-      "gaps": "Lücken für später",
+      "skipped": "Übersprungen",
+      "unknown": "Mit „weiß ich nicht“ beantwortet",
+      "notAsked": "Noch nicht gefragt",
       "completeness": "Vollständigkeit des Profils",
       "good": "gut",
       "moderate": "mittel",
@@ -338,7 +340,7 @@
       "nextValue": "entscheiden, wie vorsichtig wir vorgehen",
       "keep": "Hinterlassen Sie eine E-Mail-Adresse, und ich gebe Ihnen einen Link zurück zu diesem Profil. Kein Passwort, kein Konto.",
       "home": "Zur Startseite",
-      "revisit": "Übersprungenes beantworten",
+      "revisit": "Offene Fragen beantworten",
       "kept": "Alles, was Sie beantwortet haben, ist in Ihrem Konto gespeichert. Auf dem Faktenblatt können Sie alles ändern."
     },
     "question": {

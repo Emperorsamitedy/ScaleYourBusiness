@@ -330,7 +330,9 @@
       "title": "Az interjú befejeződött.",
       "lede": "Megvan minden, amire szükségem van a vállalkozás első áttekintéséhez. A mélyebb kérdések később jönnek, miután látta az első jelentést.",
       "answers": "Rögzített válaszok",
-      "gaps": "Később pótolandó hiányok",
+      "skipped": "Kihagyva",
+      "unknown": "„Nem tudom” válasz",
+      "notAsked": "Még nem kérdeztem",
       "completeness": "A profil teljessége",
       "good": "jó",
       "moderate": "közepes",
@@ -338,7 +340,7 @@
       "nextValue": "annak eldöntése, milyen óvatosan haladjunk",
       "keep": "Adjon meg egy e-mail-címet, és adok egy linket, amellyel visszatérhet ehhez a profilhoz. Nincs jelszó, nincs fiók.",
       "home": "Tovább a Kezdőlapra",
-      "revisit": "A kihagyottak megválaszolása",
+      "revisit": "A nyitva maradt kérdések megválaszolása",
       "kept": "Minden válasza megmarad a fiókjában. A ténylapon bármelyiket módosíthatja."
     },
     "question": {

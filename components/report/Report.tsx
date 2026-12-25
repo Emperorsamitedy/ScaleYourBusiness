@@ -1651,7 +1651,7 @@ export function ReportScreen() {
                 <button className="rp-act" onClick={() => void generate(backFromStripe())}>
                   {t("state.readNow")}
                 </button>
-                <Link className="rp-act" href="/intake">
+                <Link className="rp-act" href="/intake?again=start">
                   {t("state.answerMore")}
                 </Link>
               </div>
