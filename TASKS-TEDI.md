@@ -98,8 +98,8 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 
 ## Emails
 
-- [ ] 66. A welcome email at sign-up. Samples are confirmed first
-- [ ] 67. Every email in the dashboard's colours. Samples are confirmed first
+- [ ] 66. A welcome email at sign-up. Samples are confirmed first (built; `docs/email-samples/index.html` waits for a yes)
+- [ ] 67. Every email in the dashboard's colours. Samples are confirmed first (built; the same page waits for a yes)
 
 ## Marketing
 

@@ -7941,6 +7941,8 @@
       "footStop": "You get this email once a week. Switch it off on the Watching screen, or stop it with one click:",
       "footWatchingHtml": "Everything I do is on your <link>Watching screen</link>. Nothing runs until you approve it.",
       "footStopHtml": "You get this email once a week. Switch it off on the Watching screen, or <link>stop these emails</link> with one click.",
+      "buttonWaiting": "See what's waiting",
+      "button": "Open ScaleX",
       "whatsappBusiness": "your business"
     },
     "warning": {
@@ -7953,7 +7955,16 @@
       "subject": "Your sign-in link · ScaleX",
       "intro": "Click to sign in to ScaleX:",
       "expiry": "The link works once and expires in {minutes, plural, one {# minute} other {# minutes}}. If you didn't ask for it, ignore this email. Nothing happens without the link.",
-      "code": "Or type this code on the sign-in page: {code}"
+      "code": "Or type this code on the sign-in page: {code}",
+      "button": "Sign in"
+    },
+    "welcome": {
+      "subject": "Welcome to ScaleX",
+      "intro": "Your account is ready. ScaleX gets to know your business, shows you where money leaks and what to do first, and prepares the work for you. Nothing runs until you approve it.",
+      "next": "The next step is to tell me about your business: about eight minutes of questions. Pause whenever you like, every answer is kept, and \"I don't know\" is a good answer too. After that you get your first diagnosis.",
+      "nextIdea": "Your idea check is where you left it. Keep the idea in your account, and record what your test shows.",
+      "button": "Carry on in ScaleX",
+      "why": "You get this email once, because a ScaleX account was just created with this address."
     },
     "invite": {
       "subject": "You're invited to {business} on ScaleX",
@@ -7961,14 +7972,16 @@
       "intro": "You've been invited to join {business} on ScaleX as {role, select, owner {an owner} manager {a manager} other {a viewer}}.",
       "introUnnamed": "You've been invited to join a business on ScaleX as {role, select, owner {an owner} manager {a manager} other {a viewer}}.",
       "open": "Open this link to accept:",
-      "expiry": "It works once and expires in {days, plural, one {# day} other {# days}}. You'll sign in with this address, {email}. If you weren't expecting it, ignore this email. Nothing happens without you."
+      "expiry": "It works once and expires in {days, plural, one {# day} other {# days}}. You'll sign in with this address, {email}. If you weren't expecting it, ignore this email. Nothing happens without you.",
+      "button": "Accept the invite"
     },
     "supportNotice": {
       "subject": "A customer emailed you · ScaleX",
       "waiting": "A customer emailed {business}, and it's waiting for you in Support: {url}",
       "waitingNoLink": "A customer emailed {business}, and it's waiting for you in Support.",
       "nothingSent": "Nothing has been sent to them. A reply goes only when you approve it.",
-      "atMost": "You get at most one of these an hour. Switch them off on the Support screen."
+      "atMost": "You get at most one of these an hour. Switch them off on the Support screen.",
+      "button": "Open Support"
     },
     "supportReply": {
       "subject": "Your question to {business}"
@@ -11448,7 +11461,9 @@
       "subject": "{firm} asks for access to your business on ScaleX",
       "intro": "{firm} would like to work with {business} on ScaleX. They are asking to be allowed to:",
       "open": "To say yes, open this link. You don't need an account first:",
-      "after": "You can take the permission back at any time, in one tap, and you'll see everything the firm does."
+      "after": "You can take the permission back at any time, in one tap, and you'll see everything the firm does.",
+      "noAccount": "You don't need an account first.",
+      "button": "See the request"
     },
     "nav": {
       "link": "Set up NAV for your clients",

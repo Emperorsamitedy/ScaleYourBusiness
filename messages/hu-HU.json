@@ -7941,6 +7941,8 @@
       "footStop": "Ezt az e-mailt hetente egyszer kapja. A Figyelés képernyőn kikapcsolhatja, vagy egy kattintással leállíthatja:",
       "footWatchingHtml": "Mindent, amit teszek, megtalál a <link>Figyelés képernyőn</link>. Semmi sem fut az Ön jóváhagyása nélkül.",
       "footStopHtml": "Ezt az e-mailt hetente egyszer kapja. A Figyelés képernyőn kikapcsolhatja, vagy egy kattintással <link>leállíthatja ezeket az e-maileket</link>.",
+      "buttonWaiting": "Nézze meg, mi vár Önre",
+      "button": "A ScaleX megnyitása",
       "whatsappBusiness": "az Ön vállalkozása"
     },
     "warning": {
@@ -7953,7 +7955,16 @@
       "subject": "Az Ön bejelentkezési linkje · ScaleX",
       "intro": "Kattintson ide a ScaleX-be való bejelentkezéshez:",
       "expiry": "A link egyszer használható, és {minutes, plural, one {# perc} other {# perc}} múlva lejár. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt. A link nélkül semmi sem történik.",
-      "code": "Vagy írja be ezt a kódot a bejelentkezési oldalon: {code}"
+      "code": "Vagy írja be ezt a kódot a bejelentkezési oldalon: {code}",
+      "button": "Bejelentkezés"
+    },
+    "welcome": {
+      "subject": "Üdvözöljük a ScaleX-ben",
+      "intro": "Elkészült a fiókja. A ScaleX megismeri a vállalkozását, megmutatja, hol szivárog a pénz és mivel érdemes kezdeni, majd előkészíti Önnek a teendőket. Semmi sem indul el az Ön jóváhagyása nélkül.",
+      "next": "A következő lépés: meséljen a vállalkozásáról. Nagyjából nyolc perc kérdés vár Önre. Bármikor megállhat, minden válasza megmarad, és a „nem tudom” is jó válasz. Utána megkapja az első diagnózisát.",
+      "nextIdea": "Az ötletellenőrzését ott találja, ahol abbahagyta. Tartsa meg az ötletet a fiókjában, és rögzítse, mit mutat a tesztje.",
+      "button": "Folytatás a ScaleX-ben",
+      "why": "Ezt az e-mailt egyszer kapja, mert ezzel a címmel most jött létre egy ScaleX-fiók."
     },
     "invite": {
       "subject": "Meghívást kapott egy vállalkozáshoz a ScaleX-ben: {business}",
@@ -7961,14 +7972,16 @@
       "intro": "Meghívták, hogy {role, select, owner {tulajdonosként} manager {menedzserként} other {megtekintőként}} csatlakozzon a ScaleX-ben ehhez a vállalkozáshoz: {business}.",
       "introUnnamed": "Meghívták, hogy {role, select, owner {tulajdonosként} manager {menedzserként} other {megtekintőként}} csatlakozzon egy vállalkozáshoz a ScaleX-ben.",
       "open": "Az elfogadáshoz nyissa meg ezt a linket:",
-      "expiry": "Egyszer használható, és {days, plural, one {# nap} other {# nap}} múlva lejár. Ezzel a címmel fog bejelentkezni: {email}. Ha nem számított rá, hagyja figyelmen kívül ezt az e-mailt. Ön nélkül semmi sem történik."
+      "expiry": "Egyszer használható, és {days, plural, one {# nap} other {# nap}} múlva lejár. Ezzel a címmel fog bejelentkezni: {email}. Ha nem számított rá, hagyja figyelmen kívül ezt az e-mailt. Ön nélkül semmi sem történik.",
+      "button": "Meghívás elfogadása"
     },
     "supportNotice": {
       "subject": "Egy ügyfél e-mailt írt Önnek · ScaleX",
       "waiting": "{business}: egy ügyfél e-mailt írt, és az üzenet a Támogatás képernyőn várja Önt: {url}",
       "waitingNoLink": "{business}: egy ügyfél e-mailt írt, és az üzenet a Támogatás képernyőn várja Önt.",
       "nothingSent": "Még semmit sem küldtem neki. Válasz csak az Ön jóváhagyásával megy ki.",
-      "atMost": "Ilyen értesítést óránként legfeljebb egyet kap. A Támogatás képernyőn kikapcsolhatja őket."
+      "atMost": "Ilyen értesítést óránként legfeljebb egyet kap. A Támogatás képernyőn kikapcsolhatja őket.",
+      "button": "A Támogatás megnyitása"
     },
     "supportReply": {
       "subject": "Az Ön kérdése ehhez a vállalkozáshoz: {business}"
@@ -11448,7 +11461,9 @@
       "subject": "A(z) {firm} hozzáférést kér a vállalkozásodhoz a ScaleX-ben",
       "intro": "A(z) {firm} a ScaleX-ben szeretne dolgozni a(z) {business} vállalkozással, és engedélyt kér a következőkre:",
       "open": "Ha igent mondasz, nyisd meg ezt a linket. Előtte nincs szükséged fiókra:",
-      "after": "Az engedélyt bármikor visszavonhatod egyetlen koppintással, és mindent látsz, amit az iroda tesz."
+      "after": "Az engedélyt bármikor visszavonhatod egyetlen koppintással, és mindent látsz, amit az iroda tesz.",
+      "noAccount": "Ehhez előtte nincs szükséged fiókra.",
+      "button": "A kérés megtekintése"
     },
     "nav": {
       "link": "NAV beállítása az ügyfeleknek",

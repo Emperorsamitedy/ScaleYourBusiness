@@ -84,7 +84,7 @@ describe("the warning's email", () => {
       "Plates run out in about 5 days.",
       "Bowls run out in about 6 days.",
     ]);
-    expect(three.html.match(/<p style="margin:0 0 12px">/g)).toHaveLength(3);
+    expect(three.html.match(/<p style="margin:0 0 16px">\w+ run out in/g)).toHaveLength(3);
   });
 
   it("speaks the owner's language (L-6)", async () => {

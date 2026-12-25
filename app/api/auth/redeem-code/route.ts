@@ -38,6 +38,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const back = request.cookies.get(RETURN_COOKIE)?.value;
     const session = await redeemLoginCode(body.email, body.code, clientIp, {
       business: !isIdeaReturn(back),
+      back,
     });
     const landing = landingPath(session, back);
     return setSignInCookies(NextResponse.json({ landing }), session);

@@ -8,7 +8,7 @@
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -30,6 +30,7 @@ import {
   users,
 } from "../../db/schema";
 import { createOwner } from "../auth/service";
+import * as welcome from "../auth/welcome";
 import { loadBank } from "../bank/loader";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -543,12 +544,17 @@ describe("§7.6 — bulk onboarding: 40 clients in one session", { timeout: 120_
     // One client answers the email.
     const token = sent[0]!.link.split("/mandate/")[1]!;
     expect(await requestByToken(token)).not.toBeNull();
+    const welcomed = vi.spyOn(welcome, "scheduleWelcome").mockImplementation(() => {});
     const granted = await grantByToken(token);
+    // TASKS-TEDI 66: this made their first account, so they are welcomed, once.
+    expect(welcomed.mock.calls.map(([p]) => p.email)).toEqual([sent[0]!.to]);
     profiles.push(granted.profile_id);
     accountIds.push(granted.session.account_id);
     expect(await partnerMay(p.user.id, granted.profile_id, "approve_actions")).toBe(true);
     expect(await requestByToken(token)).toBeNull(); // used once
     await expect(grantByToken(token)).rejects.toThrow(/isn't open/);
+    expect(welcomed).toHaveBeenCalledTimes(1);
+    welcomed.mockRestore();
   });
 
   it("a principal adds members; staff can't import", async () => {

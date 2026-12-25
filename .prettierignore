@@ -5,3 +5,5 @@ specs/
 package-lock.json
 # Written by drizzle-kit, never by hand: its own layout, not ours to reformat.
 db/migrations/meta/
+# Written by scripts/email-samples.ts: the bytes a mail program gets.
+docs/email-samples/

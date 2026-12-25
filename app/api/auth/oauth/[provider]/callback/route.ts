@@ -77,7 +77,7 @@ async function finish(
         language: store.get(LANGUAGE_COOKIE)?.value,
         currency: store.get(CURRENCY_COOKIE)?.value,
       },
-      { business: !isIdeaReturn(back) },
+      { business: !isIdeaReturn(back), back },
     );
     console.log(
       JSON.stringify({

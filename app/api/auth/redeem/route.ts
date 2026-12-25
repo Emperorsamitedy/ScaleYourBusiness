@@ -46,7 +46,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     // L8: a sign-in on its way to an idea makes no business of its own.
     const back = request.cookies.get(RETURN_COOKIE)?.value;
-    const session = await redeemLogin(token, { business: !isIdeaReturn(back) });
+    const session = await redeemLogin(token, { business: !isIdeaReturn(back), back });
     const landing = landingPath(session, back);
     return setSignInCookies(NextResponse.redirect(new URL(landing, origin), 303), session);
   } catch (error) {

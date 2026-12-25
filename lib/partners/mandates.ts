@@ -30,6 +30,7 @@ import {
 } from "../../db/schema";
 import { sendMandateEmail } from "../auth/email";
 import { createOwner, openSession } from "../auth/service";
+import { scheduleWelcome } from "../auth/welcome";
 import { parseDelimited } from "../bookings/parse";
 import { bootstrapIntake } from "../intake/service";
 import type { AppLocale } from "../i18n/locales";
@@ -330,6 +331,12 @@ export async function grantByToken(token: string, now = new Date()) {
     .limit(1);
   if (existing)
     throw new MandateError("sign in to ScaleX with this address and grant it from Settings", 409);
+  // Nobody live by this address; somebody taken off a team is still known, so not welcomed.
+  const [known] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, request.email))
+    .limit(1);
 
   const s = await bootstrapIntake({
     language: isAppLocale(request.locale) ? request.locale : "en",
@@ -349,6 +356,13 @@ export async function grantByToken(token: string, now = new Date()) {
     .set({ status: "granted", mandate_id: m.id })
     .where(eq(mandateRequests.id, request.id));
   const session = await openSession(owner);
+  if (!known) {
+    scheduleWelcome({
+      email: request.email,
+      account_id: s.account_id,
+      language: request.locale,
+    });
+  }
   return { mandate: m, profile_id: s.profile_id, session };
 }
 
