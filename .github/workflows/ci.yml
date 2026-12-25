@@ -5,7 +5,7 @@ on:
   pull_request:
 
 # Three jobs side by side, each with its own database: the same checks as one
-# job after another, in under half the time.
+# job after another, in about half the time (5 minutes, was 10).
 jobs:
   checks:
     runs-on: ubuntu-latest
