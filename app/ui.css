@@ -237,6 +237,11 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+/* the red light: something needs the person now. Still, and always with its number. */
+.ui-badge.is-urgent {
+  background: var(--needs);
+  color: #fff;
+}
 
 /* ── a key, as printed in the shortcuts list and the palette's foot ── */
 
@@ -394,6 +399,50 @@
   padding: 12px 14px 14px;
   border-top: 1px solid var(--rule-soft);
   font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+
+/* the bell's list (components/nav/Notifications.tsx): what needs the person
+   first, a red light before its words; then the open questions, each with
+   when it was asked under it; then what to connect, each with its way out */
+.ui-menu .bl-needs {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+.ui-menu .bl-needs::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--needs);
+}
+.ui-menu [role="group"]:not(:first-child) > .ui-menu-label {
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 14px;
+}
+.ui-menu .bl-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.4;
+}
+.bl-sub {
+  font-size: 12.5px;
+  color: var(--sheet-ink-2);
+}
+.ui-menu .bl-all {
+  font-weight: 600;
+}
+.bl-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+.ui-menu .bl-away {
+  justify-content: center;
+  align-items: center;
+  padding: 0;
   color: var(--sheet-ink-2);
 }
 

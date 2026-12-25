@@ -257,6 +257,7 @@ export function HomeScreen({
   const fresh = nav !== null && knowsNothing(nav.facts) && count === 0;
   const steps = nextSteps({
     pending: count,
+    open: nav ? (nav.open_questions ?? null) : null,
     connections: nav ? nav.connections : null,
     live,
     buffer: cash ? cash.lineKind === "buffer" : null,
@@ -599,7 +600,7 @@ export function HomeScreen({
             <h2 className="hx-col-title" id="home-needs-title" tabIndex={-1}>
               {t("tabs.needs")}
               {needsCount !== null && needsCount > 0 && (
-                <span className="hx-count">{needsCount}</span>
+                <span className="hx-count is-needed">{needsCount}</span>
               )}
             </h2>
             <Link href="/proposals" className="hx-col-link">
@@ -616,6 +617,7 @@ export function HomeScreen({
                 support={nav?.support_open ?? 0}
                 tightWeek={tightWeek}
                 steps={steps}
+                open={nav?.open_questions ?? 0}
                 locale={locale}
                 onDecided={afterAnswer}
                 onReview={openReview}
@@ -706,6 +708,8 @@ export function HomeScreen({
         <button type="button" aria-haspopup="dialog" onClick={() => setArranging(true)}>
           {t("arrange.open")}
         </button>
+        {/* Done or not, the set-up steps stay open to be seen and changed. */}
+        <Link href="/start">{jt("steps")}</Link>
       </p>
       <ArrangeHome
         open={arranging}

@@ -108,7 +108,13 @@
       "paused": "{count, plural, one {# Verbindung pausiert} other {# Verbindungen pausiert}}",
       "support": "{count, plural, one {# Support-Ticket offen} other {# Support-Tickets offen}}",
       "empty": "Nichts braucht Sie.",
-      "reading": "Wird gelesen…"
+      "reading": "Wird gelesen…",
+      "open": "{count, plural, one {# offene Frage} other {# offene Fragen}}",
+      "toConnect": "{count, plural, one {# Konto zu verbinden} other {# Konten zu verbinden}}",
+      "asked": "Zuerst gefragt: {date}",
+      "all": "{count, plural, one {Die offene Frage ansehen} other {Alle # offenen Fragen ansehen}}",
+      "connect": "Das nutzen Sie. Jetzt verbinden",
+      "putAway": "Nicht mehr an {name} erinnern"
     },
     "place": {
       "decisions": "Entscheidungen"
@@ -1290,6 +1296,15 @@
       },
       "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist.",
       "currency": "Währung"
+    },
+    "firstAsked": "zuerst gefragt: {date}",
+    "toConnect": {
+      "heading": "Verbinden, was Sie nutzen",
+      "lede": "Sie sagten, dass Sie diese nutzen. Einmal verbunden, kommen die Zahlen von selbst.",
+      "connect": "Verbinden",
+      "connectNamed": "{name} verbinden",
+      "putAway": "Nicht erinnern",
+      "putAwayNamed": "Nicht an {name} erinnern"
     }
   },
   "watch": {
@@ -11748,6 +11763,10 @@
       "goal": {
         "text": "Setzen Sie ein Ziel, auf das ich hinarbeiten kann.",
         "go": "Ziele"
+      },
+      "questions": {
+        "text": "{count, plural, one {# Frage ist noch offen. Beantworten Sie sie zuerst} other {# Fragen sind noch offen. Beantworten Sie sie zuerst}}, damit meine Zahlen und Vorschläge zu Ihrem Unternehmen passen.",
+        "go": "Antworten"
       }
     },
     "made": {
@@ -12205,7 +12224,9 @@
         "withLex": "Mit Lex durchsprechen",
         "withForm": "Formular ausfüllen",
         "both": "Lex stellt dieselben Fragen im Gespräch. Beide füllen dasselbe Faktenblatt, Sie können also jederzeit wechseln.",
-        "withRecon": "Von meiner Website lesen"
+        "withRecon": "Von meiner Website lesen",
+        "left": "{count, plural, one {# Frage ist noch offen.} other {# Fragen sind noch offen.}} Ihre Diagnose folgt, sobald weniger als {limit} übrig sind. Auch „weiß ich nicht“ ist eine Antwort.",
+        "leave": "Meine Diagnose mit den bisherigen Antworten öffnen"
       },
       "diagnosis": {
         "title": "Ihre erste Diagnose",
@@ -12236,7 +12257,15 @@
     },
     "titleDone": "Ihr Unternehmen ist eingerichtet",
     "ledeDone": "Ihre erste Diagnose ist fertig. Was unten noch offen ist, ist freiwillig: Erledigen Sie es, wann es Ihnen passt.",
-    "ledeAll": "Alle Schritte sind erledigt, und Ihre Diagnose ist fertig."
+    "ledeAll": "Alle Schritte sind erledigt, und Ihre Diagnose ist fertig.",
+    "change": {
+      "language": "Sprache oder Währung ändern",
+      "interview": "Meine Antworten ansehen oder ändern",
+      "diagnosis": "Meine Diagnose öffnen",
+      "connect": "Verbindungen ändern",
+      "mode": "Ändern, wie Lex arbeitet"
+    },
+    "steps": "Einrichtungsschritte"
   },
   "warningStop": {
     "meta": "Warn-E-Mails · ScaleX",

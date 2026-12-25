@@ -781,6 +781,16 @@
 .fs-open .fs-more {
   margin: 8px 0 0;
 }
+.fs-connect-acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+}
+.fs-connect-acts .fs-link {
+  min-height: 40px;
+  font-size: 14px;
+}
 
 /* the record's head: its name, then the chart and the two spreadsheets */
 .fs-head {

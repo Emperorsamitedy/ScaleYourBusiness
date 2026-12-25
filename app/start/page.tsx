@@ -19,7 +19,15 @@ import { profileKind } from "../../lib/ideas/keep";
 import { pickerContext } from "../../lib/i18n/server";
 import { ENTRY_COOKIE, isEntryToken } from "../../lib/journey/entry-wires";
 import { journeyFor } from "../../lib/journey/read";
-import { INTERVIEW_WITH_LEX, JOURNEY_STEPS, STEP_HREF, statusOf } from "../../lib/journey/stage";
+import {
+  CHANGE_HREF,
+  INTERVIEW_WHAT_IS_OPEN,
+  INTERVIEW_WITH_LEX,
+  JOURNEY_STEPS,
+  QUESTIONS_LEFT,
+  STEP_HREF,
+  statusOf,
+} from "../../lib/journey/stage";
 import "../auth-v2.css";
 import "../start.css";
 
@@ -51,9 +59,19 @@ export default async function StartPage() {
   const [t, tNav] = await Promise.all([getTranslations("journey"), getTranslations("nav")]);
   const next = journey.next;
   const total = JOURNEY_STEPS.length;
+  // The core is behind them and many questions are still open: what is left is
+  // walked through on the form, each once, "I don't know" included.
+  const coreDone = journey.core_done;
+  const formHref = coreDone ? INTERVIEW_WHAT_IS_OPEN : STEP_HREF.interview;
   // The interview's own way in is chosen on its card; Continue takes Lex, the default.
   const continueHref =
-    next === null ? "/home" : next === "interview" ? INTERVIEW_WITH_LEX : STEP_HREF[next];
+    next === null
+      ? "/home"
+      : next !== "interview"
+        ? STEP_HREF[next]
+        : coreDone
+          ? INTERVIEW_WHAT_IS_OPEN
+          : INTERVIEW_WITH_LEX;
 
   return (
     <main className="screen start" aria-labelledby="gs-title">
@@ -120,10 +138,20 @@ export default async function StartPage() {
                 </p>
                 <h2 className="gs-name">{t(`step.${step}.title`)}</h2>
                 <p className="gs-line">
-                  {step === "interview" && journey.interview_started
-                    ? t("step.interview.started")
-                    : t(`step.${step}.line`)}
+                  {step !== "interview" || !journey.interview_started
+                    ? t(`step.${step}.line`)
+                    : coreDone && journey.keep_answering !== null
+                      ? t("step.interview.left", {
+                          count: journey.keep_answering,
+                          limit: QUESTIONS_LEFT,
+                        })
+                      : t("step.interview.started")}
                 </p>
+                {status === "done" && (
+                  <p className="gs-change">
+                    <Link href={CHANGE_HREF[step]}>{t(`change.${step}`)}</Link>
+                  </p>
+                )}
                 {step === "language" && status === "next" && (
                   <div className="ax gs-lang">
                     <FirstStep data={picker.data} />
@@ -135,7 +163,7 @@ export default async function StartPage() {
                       <Link className="gs-btn gs-primary" href={INTERVIEW_WITH_LEX}>
                         {t("step.interview.withLex")}
                       </Link>
-                      <Link className="gs-btn" href={STEP_HREF.interview}>
+                      <Link className="gs-btn" href={formHref}>
                         {t("step.interview.withForm")}
                       </Link>{" "}
                       {/* specs/recon-v1.md: an operating business reads its own pages first. */}
@@ -144,6 +172,12 @@ export default async function StartPage() {
                       </Link>
                     </p>
                     <p className="gs-note">{t("step.interview.both")}</p>
+                    {/* Nobody is held here: the diagnosis opens on what is known so far. */}
+                    {journey.interview_started && (
+                      <p className="gs-change">
+                        <Link href={STEP_HREF.diagnosis}>{t("step.interview.leave")}</Link>
+                      </p>
+                    )}
                   </>
                 )}
                 {step !== "language" && step !== "interview" && open && (

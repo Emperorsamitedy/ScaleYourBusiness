@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionCount, attentionItems } from "./attention";
+import { attentionCount, attentionItems, bellList, needsYou } from "./attention";
 
 describe("what the bell lists", () => {
   it("lists what needs the owner, the most urgent first, each with where it lives", () => {
@@ -19,5 +19,53 @@ describe("what the bell lists", () => {
     ]);
     expect(attentionItems(null)).toEqual([]);
     expect(attentionCount([])).toBe(0);
+  });
+});
+
+const quiet = { pending: 0, needs_reconnect: 0, support_open: 0 };
+const question = (id: string) => ({ id, prompt: `Question ${id}?`, asked_at: null });
+const shopify = {
+  platform: "shopify" as const,
+  name: "Shopify",
+  href: "/connections?tab=read&focus=cn-src-shopify",
+};
+
+// TASKS-TEDI items 25, 26 and 28.
+describe("the bell's whole list", () => {
+  it("counts the decisions, the open questions and the accounts to connect together", () => {
+    const list = bellList({
+      ...quiet,
+      pending: 2,
+      open_questions: 40,
+      open_first: ["1.1", "1.2", "1.3"].map(question),
+      to_connect: [shopify],
+    });
+    expect(list.needs.map((i) => i.key)).toEqual(["decisions"]);
+    expect(list.open).toBe(40);
+    expect(list.questions).toHaveLength(3); // the first few, never all forty
+    expect(list.total).toBe(43);
+    expect(list.urgent).toBe(true);
+  });
+
+  it("is not red for questions and reminders alone: they can wait", () => {
+    const list = bellList({ ...quiet, open_questions: 7, to_connect: [shopify] });
+    expect(list.total).toBe(8);
+    expect(list.urgent).toBe(false);
+  });
+
+  it("lists nothing for unknown counts, and nothing before they are read", () => {
+    const empty = { needs: [], open: 0, questions: [], connect: [], total: 0, urgent: false };
+    expect(bellList({ ...quiet, open_questions: null })).toEqual(empty);
+    expect(bellList(null)).toEqual(empty);
+  });
+});
+
+describe("the red light beside a menu item", () => {
+  it("is on only where something needs the owner", () => {
+    const counts = { ...quiet, needs_reconnect: 1 };
+    expect(needsYou(counts, "/connections")).toBe(true);
+    expect(needsYou(counts, "/proposals")).toBe(false);
+    expect(needsYou(counts, "/profile")).toBe(false); // open questions are not urgent
+    expect(needsYou(null, "/connections")).toBe(false);
   });
 });

@@ -1,24 +1,39 @@
 "use client";
 
-// The bell (docs/DASHBOARD-OVERHAUL.md B3): what needs the owner right
-// now, from the menu's own counts (components/nav/attention.ts). A count
-// on the button, a short menu under it, each row a link to where the thing
-// lives. It lists; it never decides anything. Before the counts have been
-// read it says it is reading: "Nothing needs you." is a claim, made only
-// under counted zeros.
+// The bell (docs/DASHBOARD-OVERHAUL.md B3; TASKS-TEDI items 25, 26, 28):
+// what needs the owner right now, then the questions still open with when
+// each was first asked, then the accounts they said they use and has not
+// connected, all from the menu's own counts (components/nav/attention.ts).
+// A count on the button, red while something needs them now; a short menu
+// under it, each row a link to where the thing lives. It lists; it never
+// decides anything. Before the counts have been read it says it is reading:
+// "Nothing needs you." is a claim, made only when nothing at all is listed.
 
 import Link from "next/link";
-import { Bell } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Bell, X } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
+import { DEFAULT_LOCALE, isAppLocale } from "../../lib/i18n/locales";
+import { fmtDay } from "../report/figures";
 import { IconButton } from "../ui/IconButton";
 import { Menu } from "../ui/Menu";
-import { attentionCount, attentionItems } from "./attention";
+import { attentionCount, bellList } from "./attention";
+import { usePutAway } from "./usePutAway";
+
+/** Every open question, on the fact sheet's own list. */
+const ALL_OPEN = "/profile?focus=fs-open-h";
 
 export function Notifications({ counts }: { counts: NavCounts | null }) {
   const t = useTranslations("nav.bell");
-  const items = attentionItems(counts);
-  const total = attentionCount(items);
+  const saying = useLocale();
+  const locale = isAppLocale(saying) ? saying : DEFAULT_LOCALE;
+  const { shown, putAway } = usePutAway(counts?.to_connect ?? []);
+  const list = bellList(counts && { ...counts, to_connect: shown });
+  const said = [
+    t("count", { count: attentionCount(list.needs) }),
+    ...(list.open > 0 ? [t("open", { count: list.open })] : []),
+    ...(list.connect.length > 0 ? [t("toConnect", { count: list.connect.length })] : []),
+  ].join(". ");
   return (
     <Menu
       label={t("title")}
@@ -26,24 +41,78 @@ export function Notifications({ counts }: { counts: NavCounts | null }) {
         <IconButton
           {...props}
           className="sx-tool"
-          label={counts ? t("count", { count: total }) : t("title")}
-          badge={total > 0 ? (total > 9 ? "9+" : total) : null}
+          label={counts ? said : t("title")}
+          badge={list.total > 0 ? (list.total > 99 ? "99+" : list.total) : null}
+          badgeUrgent={list.urgent}
         >
           <Bell size={18} strokeWidth={1.75} aria-hidden="true" />
         </IconButton>
       )}
     >
-      <p className="ui-menu-label">{t("title")}</p>
+      {(!counts || list.total === 0 || list.needs.length > 0) && (
+        <p className="ui-menu-label">{t("title")}</p>
+      )}
       {!counts ? (
         <p className="ui-menu-empty">{t("reading")}</p>
-      ) : items.length === 0 ? (
-        <p className="ui-menu-empty">{t("empty")}</p>
       ) : (
-        items.map((i) => (
-          <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item">
-            {t(i.key, { count: i.count })}
-          </Link>
-        ))
+        list.total === 0 && <p className="ui-menu-empty">{t("empty")}</p>
+      )}
+      {list.needs.map((i) => (
+        <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item bl-needs">
+          {t(i.key, { count: i.count })}
+        </Link>
+      ))}
+      {list.open > 0 && (
+        <div role="group" aria-label={t("open", { count: list.open })}>
+          <p className="ui-menu-label">{t("open", { count: list.open })}</p>
+          {list.questions.map((q) => (
+            <Link
+              key={q.id}
+              href={`/intake?ask=${encodeURIComponent(q.id)}`}
+              role="menuitem"
+              className="ui-menu-item bl-row"
+            >
+              <span>{q.prompt}</span>
+              {q.asked_at && (
+                <span className="bl-sub">
+                  {t("asked", { date: fmtDay(q.asked_at, undefined, locale) })}
+                </span>
+              )}
+            </Link>
+          ))}
+          {list.open > list.questions.length && (
+            <Link href={ALL_OPEN} role="menuitem" className="ui-menu-item bl-all">
+              {t("all", { count: list.open })}
+            </Link>
+          )}
+        </div>
+      )}
+      {list.connect.length > 0 && (
+        <div role="group" aria-label={t("connect")}>
+          <p className="ui-menu-label">{t("connect")}</p>
+          {list.connect.map((c) => (
+            <div key={c.platform} className="bl-connect">
+              <Link href={c.href} role="menuitem" className="ui-menu-item">
+                {c.name}
+              </Link>
+              <button
+                type="button"
+                role="menuitem"
+                className="ui-menu-item bl-away"
+                aria-label={t("putAway", { name: c.name })}
+                title={t("putAway", { name: c.name })}
+                onClick={(e) => {
+                  // The list stays open for the next one; the menu takes the focus the row had.
+                  e.stopPropagation();
+                  e.currentTarget.closest<HTMLElement>('[role="menu"]')?.focus();
+                  void putAway(c.platform);
+                }}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+          ))}
+        </div>
       )}
     </Menu>
   );

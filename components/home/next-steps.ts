@@ -3,11 +3,15 @@
 // else: no model call, no new figure. A decision waiting always comes
 // first, so while one waits (or while the count is unknown) there are none.
 
-export type NextStep = "connect" | "analytics" | "buffer" | "goal";
+import { INTERVIEW_WHAT_IS_OPEN, QUESTIONS_LEFT } from "../../lib/journey/stage";
+
+export type NextStep = "questions" | "connect" | "analytics" | "buffer" | "goal";
 
 export interface NextInput {
   /** Decisions waiting; null while the count is unknown. */
   pending: number | null;
+  /** Questions still open; null while unknown. */
+  open: number | null;
   /** Measurement connections being read; null while unknown. */
   connections: number | null;
   /** The live-visitors line's state; null before its first reading. */
@@ -20,6 +24,7 @@ export interface NextInput {
 
 /** The screen each step opens. */
 export const NEXT_HREF: Readonly<Record<NextStep, string>> = {
+  questions: INTERVIEW_WHAT_IS_OPEN,
   connect: "/connections",
   analytics: "/connections",
   buffer: "/cash",
@@ -36,11 +41,16 @@ export function knowsNothing(facts: number | null | undefined): boolean {
   return facts === 0;
 }
 
-/** Pure: the steps, the most useful first. Only a known gap is a step: an unknown is not a zero. */
+/**
+ * Pure: the steps, the most useful first. Only a known gap is a step: an
+ * unknown is not a zero. While many questions are open (lib/journey's line),
+ * answering them is the first step and connecting an account waits.
+ */
 export function nextSteps(i: NextInput, limit = 3): NextStep[] {
   if (i.pending === null || i.pending > 0) return [];
   const out: NextStep[] = [];
-  if (i.connections === 0) out.push("connect");
+  if (i.open !== null && i.open >= QUESTIONS_LEFT) out.push("questions");
+  else if (i.connections === 0) out.push("connect");
   else if (i.connections !== null && i.live === "not_connected") out.push("analytics");
   if (i.buffer === false) out.push("buffer");
   if (i.goals === 0) out.push("goal");

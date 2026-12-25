@@ -37,15 +37,15 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 - [ ] 20. "Erase" becomes "Delete", at the very bottom, not constantly in view
 - [ ] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
 - [ ] 22. No page scrolls through empty space (Firms, How Lex works)
-- [ ] 23. Space between the top bar and Home's question box
+- [x] 23. Space between the top bar and Home's question box
 - [ ] 24. Things reachable from more than one place, pages still spacious
 
 ## Notifications
 
-- [ ] 25. Open questions in the bell, with when each was asked; a count on the closed bell
-- [ ] 26. Reminders to connect the socials and tools they said they use, on the fact sheet too
+- [x] 25. Open questions in the bell, with when each was asked; a count on the closed bell
+- [x] 26. Reminders to connect the socials and tools they said they use, on the fact sheet too
 - [ ] 27. A notification when the week's summary was sent
-- [ ] 28. A small red light where something is needed (quiet with reduced motion)
+- [x] 28. A small red light where something is needed (quiet with reduced motion)
 
 ## Settings wording
 
@@ -85,15 +85,15 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 
 ## Fact sheet and first diagnosis
 
-- [ ] 56. When each open question was first asked
+- [x] 56. When each open question was first asked
 - [ ] 57. The numbers centred over their labels, and a sixth for open questions
 - [ ] 58. Answered against still needed, also before starting
 - [ ] 59. Margin in money or in %
 - [ ] 60. Clear boxes (a Marketing cost asks "What is it?")
 - [~] 61. "Read my profile now" readable on hover
 - [~] 62. "Answer more first" reopens the "not sure" questions (a tester was stuck with 32)
-- [ ] 63. A new business keeps answering until fewer than 10 are open, before the set-up steps
-- [ ] 64. Finished set-up steps can still be changed
+- [x] 63. A new business keeps answering until fewer than 10 are open, before the set-up steps
+- [x] 64. Finished set-up steps can still be changed
 - [~] 65. A 100% discount code before paying, for tests (marked important three times)
 
 ## Emails

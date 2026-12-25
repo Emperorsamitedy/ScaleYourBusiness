@@ -108,7 +108,13 @@
       "paused": "{count, plural, one {# connexion en pause} many {# connexions en pause} other {# connexions en pause}}",
       "support": "{count, plural, one {# ticket d’assistance ouvert} many {# tickets d’assistance ouverts} other {# tickets d’assistance ouverts}}",
       "empty": "Rien ne vous attend.",
-      "reading": "Lecture…"
+      "reading": "Lecture…",
+      "open": "{count, plural, one {# question ouverte} many {# questions ouvertes} other {# questions ouvertes}}",
+      "toConnect": "{count, plural, one {# compte à connecter} many {# comptes à connecter} other {# comptes à connecter}}",
+      "asked": "Posée pour la première fois : {date}",
+      "all": "{count, plural, one {Voir la question ouverte} many {Voir les # questions ouvertes} other {Voir les # questions ouvertes}}",
+      "connect": "Vous les utilisez. Connectez-les",
+      "putAway": "Ne plus me rappeler {name}"
     },
     "place": {
       "decisions": "Décisions"
@@ -1290,6 +1296,15 @@
       },
       "foot": "Chaque valeur entre seule dans la fiche des faits, marquée comme venant de vous. Le reste de la fiche ne change pas.",
       "currency": "Devise"
+    },
+    "firstAsked": "posée pour la première fois : {date}",
+    "toConnect": {
+      "heading": "Connectez ce que vous utilisez",
+      "lede": "Vous avez dit les utiliser. Une fois connectés, leurs chiffres arrivent tout seuls.",
+      "connect": "Connecter",
+      "connectNamed": "Connecter {name}",
+      "putAway": "Ne pas me le rappeler",
+      "putAwayNamed": "Ne pas me rappeler {name}"
     }
   },
   "watch": {
@@ -11748,6 +11763,10 @@
       "goal": {
         "text": "Fixez un objectif vers lequel je puisse travailler.",
         "go": "Objectifs"
+      },
+      "questions": {
+        "text": "{count, plural, one {# question est encore ouverte. Répondez-y d’abord} many {# questions sont encore ouvertes. Répondez-y d’abord} other {# questions sont encore ouvertes. Répondez-y d’abord}}, pour que mes chiffres et mes suggestions correspondent à votre entreprise.",
+        "go": "Répondre"
       }
     },
     "made": {
@@ -12205,7 +12224,9 @@
         "withLex": "En parler avec Lex",
         "withForm": "Remplir le formulaire",
         "both": "Lex pose les mêmes questions dans une conversation. Les deux remplissent la même fiche des faits : vous pouvez changer à tout moment.",
-        "withRecon": "Le lire sur mon site"
+        "withRecon": "Le lire sur mon site",
+        "left": "{count, plural, one {# question est encore ouverte.} many {# questions sont encore ouvertes.} other {# questions sont encore ouvertes.}} Votre diagnostic vient ensuite, dès qu’il en reste moins de {limit}. « Je ne sais pas » compte comme une réponse.",
+        "leave": "Ouvrir mon diagnostic avec mes réponses actuelles"
       },
       "diagnosis": {
         "title": "Votre premier diagnostic",
@@ -12236,7 +12257,15 @@
     },
     "titleDone": "Votre entreprise est configurée",
     "ledeDone": "Votre premier diagnostic est prêt. Ce qui reste ci-dessous est facultatif : faites-le quand cela vous convient.",
-    "ledeAll": "Toutes les étapes sont faites et votre diagnostic est prêt."
+    "ledeAll": "Toutes les étapes sont faites et votre diagnostic est prêt.",
+    "change": {
+      "language": "Changer la langue ou la devise",
+      "interview": "Voir ou modifier mes réponses",
+      "diagnosis": "Ouvrir mon diagnostic",
+      "connect": "Modifier mes connexions",
+      "mode": "Modifier la façon dont Lex travaille"
+    },
+    "steps": "Étapes de configuration"
   },
   "warningStop": {
     "meta": "E-mails d’alerte · ScaleX",

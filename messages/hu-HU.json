@@ -108,7 +108,13 @@
       "paused": "{count, plural, one {# összekapcsolt fiók szünetel} other {# összekapcsolt fiók szünetel}}",
       "support": "{count, plural, one {# nyitott támogatási jegy} other {# nyitott támogatási jegy}}",
       "empty": "Semmi sem vár Önre.",
-      "reading": "Olvasom…"
+      "reading": "Olvasom…",
+      "open": "{count, plural, one {# nyitott kérdés} other {# nyitott kérdés}}",
+      "toConnect": "{count, plural, one {# összekapcsolható fiók} other {# összekapcsolható fiók}}",
+      "asked": "Először feltéve: {date}",
+      "all": "{count, plural, one {A nyitott kérdés megnyitása} other {Mind a # nyitott kérdés}}",
+      "connect": "Ezeket használja, kapcsolja össze őket",
+      "putAway": "Erre ne emlékeztessen többet: {name}"
     },
     "place": {
       "decisions": "Döntések"
@@ -1290,6 +1296,15 @@
       },
       "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad.",
       "currency": "Pénznem"
+    },
+    "firstAsked": "először feltéve: {date}",
+    "toConnect": {
+      "heading": "Kapcsolja össze, amit használ",
+      "lede": "Azt mondta, hogy ezeket használja. Ha összekapcsolja őket, a számaik maguktól megérkeznek.",
+      "connect": "Összekapcsolás",
+      "connectNamed": "Összekapcsolás: {name}",
+      "putAway": "Ne emlékeztessen",
+      "putAwayNamed": "Erre ne emlékeztessen: {name}"
     }
   },
   "watch": {
@@ -11748,6 +11763,10 @@
       "goal": {
         "text": "Tűzzön ki egy célt, amelyért dolgozhatok.",
         "go": "Célok"
+      },
+      "questions": {
+        "text": "{count, plural, one {Még # kérdés nyitott. Először erre válaszoljon} other {Még # kérdés nyitott. Először ezekre válaszoljon}}, hogy a számaim és a javaslataim a vállalkozásához illjenek.",
+        "go": "Válaszolok"
       }
     },
     "made": {
@@ -12205,7 +12224,9 @@
         "withLex": "Beszélje át Lexszel",
         "withForm": "Űrlap kitöltése",
         "both": "Lex ugyanezeket a kérdéseket teszi fel beszélgetésben. Mindkettő ugyanazt a ténylapot tölti ki, így bármikor válthat.",
-        "withRecon": "Olvassa be a weboldalamról"
+        "withRecon": "Olvassa be a weboldalamról",
+        "left": "{count, plural, one {Még # kérdés nyitott.} other {Még # kérdés nyitott.}} Ha {limit}-nél kevesebb marad, a diagnózis következik. A „nem tudom” is válasz.",
+        "leave": "A diagnózisom megnyitása az eddigi válaszaimmal"
       },
       "diagnosis": {
         "title": "Az első diagnózisa",
@@ -12236,7 +12257,15 @@
     },
     "titleDone": "A vállalkozása be van állítva",
     "ledeDone": "Elkészült az első diagnózisa. Ami lent még nyitva van, nem kötelező: akkor intézze, amikor Önnek megfelel.",
-    "ledeAll": "Minden lépés kész, és a diagnózisa elkészült."
+    "ledeAll": "Minden lépés kész, és a diagnózisa elkészült.",
+    "change": {
+      "language": "Nyelv vagy pénznem módosítása",
+      "interview": "Válaszaim megnézése vagy módosítása",
+      "diagnosis": "A diagnózisom megnyitása",
+      "connect": "Összekapcsolt fiókok módosítása",
+      "mode": "Lex munkamódjának módosítása"
+    },
+    "steps": "Beállítási lépések"
   },
   "warningStop": {
     "meta": "Figyelmeztető e-mailek · ScaleX",

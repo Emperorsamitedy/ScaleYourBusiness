@@ -74,6 +74,7 @@ import type { PaletteScreen } from "./CommandPalette";
 import { LexHost, inlineComposer } from "./LexPanel";
 import { Notifications } from "./Notifications";
 import { RouteProgress } from "./RouteProgress";
+import { needsYou } from "./attention";
 import { Shortcuts } from "./Shortcuts";
 import {
   BusinessNameProvider,
@@ -609,10 +610,21 @@ function SignOut({ className, role }: { className: string; role?: "menuitem" | u
 }
 
 /** The number beside a screen, with what it counts said in full where the number alone would not tell. */
-export function ItemCount({ item, count }: { item: Pick<Item, "counts">; count: string | null }) {
+export function ItemCount({
+  item,
+  count,
+  needed = false,
+}: {
+  item: Pick<Item, "counts">;
+  count: string | null;
+  /** Something behind it needs the owner (attention.ts): the small red light. */
+  needed?: boolean;
+}) {
   const t = useTranslations("nav");
   if (count === null) return null;
-  if (!item.counts) return <span className="sx-item-count">{count}</span>;
+  if (!item.counts) {
+    return <span className={needed ? "sx-item-count is-needed" : "sx-item-count"}>{count}</span>;
+  }
   const said = t(`count.${item.counts}`, { count: Number(count) });
   return (
     <span className="sx-item-count" title={said}>
@@ -678,7 +690,7 @@ function BusinessLinks({
           >
             <ScreenIcon href={i.href} size={17} />
             <span className="sx-item-label">{t(`nav.item.${itemKey(i)}`)}</span>
-            <ItemCount item={i} count={c} />
+            <ItemCount item={i} count={c} needed={needsYou(counts, i.href)} />
           </Link>
         );
       })}
@@ -852,7 +864,7 @@ export function Rail({
         <Link href={i.href} className="sx-item" aria-current={active ? "page" : undefined}>
           <ScreenIcon href={i.href} />
           <span className="sx-item-label">{label}</span>
-          <ItemCount item={i} count={c} />
+          <ItemCount item={i} count={c} needed={needsYou(counts, i.href)} />
         </Link>
       </li>
     );
