@@ -22,6 +22,7 @@ import type { Field } from "../core/field";
 import { toDecimalString } from "../core/money";
 import { moneyDigits } from "../core/currency-table";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
+import { stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
 import type { ProfileSection } from "./sections";
 import { sectionOfFieldKey } from "./sections";
@@ -663,19 +664,10 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   for (const rows of sections.values()) rows.sort((a, b) => a.key.localeCompare(b.key));
   for (const group of entities.values()) group.facts.sort((a, b) => a.key.localeCompare(b.key));
 
-  // Gaps: applicable questions the snapshot holds no response for. The
-  // scorer's definition of "responded" is the one that counts — an
-  // explicit unknown is an answer, not a gap (rule 5).
-  const respondedKeys = new Set(
-    [...view.facts.entries()]
-      .filter(
-        ([, f]) => f.status === "answered" || f.status === "inferred" || f.status === "unknown",
-      )
-      .map(([key]) => key),
-  );
+  // Gaps: applicable questions the snapshot holds no response for, by the
+  // definition the menu's number uses too (open-questions.ts).
   const blocking = new Set(completeness.blocking_gaps);
-  const gaps: GapRow[] = applicable
-    .filter((q) => !respondedKeys.has(q.writes_to))
+  const gaps: GapRow[] = stillOpen(applicable, (key) => view.facts.get(key)?.status)
     .map((q) => ({
       question_id: q.id,
       prompt:

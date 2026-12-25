@@ -17,12 +17,15 @@ import {
 } from "../../../db/schema";
 import { resolveAccess } from "../../../lib/auth/access";
 import { enumCode } from "../../../lib/core/enum-value";
+import type { FieldStatus } from "../../../lib/core/field-status";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { countStoppedReads } from "../../../lib/connectors/service";
 import { countPausedExecutionConnections } from "../../../lib/execution/connections";
 import type { SizeBand } from "../../../lib/core/size-features";
 import { modeInForce } from "../../../lib/mode/service";
+import { countOpenQuestions } from "../../../lib/profile/open-questions";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../../../lib/profile/size-band";
+import { buildConditionContext } from "../../../lib/resolver/applicability";
 import { watchDays } from "../../../lib/watch/watch-view";
 import { stockApplies } from "../../../lib/stock/load";
 import { teamModuleOn } from "../../../lib/team/module";
@@ -61,7 +64,14 @@ export interface NavCounts {
   /** Pending proposals per module, for Content / Website / Support. */
   by_module: Record<string, number>;
   goals: number;
+  /** Facts recorded: what Lex and the report say is known. The menu does not print it. */
   facts: number;
+  /**
+   * Questions still open for the person to answer: the number beside "Fact
+   * sheet", and exactly the fact sheet's own "Still open" list
+   * (lib/profile/open-questions). Null when no question bank is loaded.
+   */
+  open_questions: number | null;
   connections: number;
   /**
    * P3-24b, the needs-you flag beside Connections: write connections that
@@ -115,10 +125,18 @@ export async function GET(): Promise<NextResponse> {
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   const profileId = access.profile_id;
   try {
+    // Read once, for every number below that rests on the answers' conditions.
+    const conditions = buildConditionContext(profileId);
+    const current = db
+      .select({ key: fieldRecords.field_key, status: fieldRecords.status })
+      .from(fieldRecords)
+      .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)))
+      .then((rows) => new Map(rows.map((r) => [r.key, r.status as FieldStatus])));
     const [
       pendingRows,
       goalRows,
-      factRows,
+      statuses,
+      openQuestions,
       connRows,
       pausedCount,
       stoppedCount,
@@ -137,10 +155,8 @@ export async function GET(): Promise<NextResponse> {
         .where(and(eq(proposals.profile_id, profileId), eq(proposals.status, "pending")))
         .groupBy(proposals.module),
       db.select({ n: count() }).from(goals).where(eq(goals.profile_id, profileId)),
-      db
-        .select({ n: count() })
-        .from(fieldRecords)
-        .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at))),
+      current,
+      Promise.all([conditions, current]).then(([ctx, held]) => countOpenQuestions(ctx, held)),
       db
         .select({ n: count() })
         .from(connections)
@@ -180,9 +196,9 @@ export async function GET(): Promise<NextResponse> {
             isNull(fieldRecords.superseded_at),
           ),
         ),
-      stockApplies(profileId),
+      conditions.then((ctx) => stockApplies(profileId, ctx)),
       teamModuleOn(access.account_id),
-      pipelineApplies(profileId),
+      conditions.then((ctx) => pipelineApplies(profileId, ctx)),
       cartsApply(access.account_id),
     ]);
     const memberships = access.session ? await membershipsFor(access.session.email) : [];
@@ -214,7 +230,8 @@ export async function GET(): Promise<NextResponse> {
       pending,
       by_module,
       goals: Number(goalRows[0]?.n ?? 0),
-      facts: Number(factRows[0]?.n ?? 0),
+      facts: statuses.size,
+      open_questions: openQuestions,
       connections: Number(connRows[0]?.n ?? 0),
       needs_reconnect: pausedCount + stoppedCount,
       support_open: Number(openRows[0]?.n ?? 0),

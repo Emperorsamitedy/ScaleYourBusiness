@@ -97,6 +97,11 @@ export interface ApplicableQuestion {
   already_answered: boolean;
 }
 
+/** Pure: whether a stored condition holds for this profile (null: always). */
+export function conditionHolds(condition: unknown, ctx: ConditionContext): boolean {
+  return condition === null || evaluate(condition as ConditionExpr, ctx);
+}
+
 /**
  * The questions from the CURRENT bank whose condition holds for this
  * profile right now (null condition = always applicable). Applicability
@@ -116,7 +121,7 @@ export async function applicableQuestions(profileId: string): Promise<Applicable
     .where(eq(bankQuestions.bank_version, current.version));
 
   return questions
-    .filter((q) => q.condition === null || evaluate(q.condition as ConditionExpr, ctx))
+    .filter((q) => conditionHolds(q.condition, ctx))
     .map((q) => {
       const view = ctx.get(q.writes_to);
       return {

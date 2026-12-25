@@ -21,6 +21,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "../../db";
 import { contacts, dealEvents, deals } from "../../db/schema";
+import type { ConditionContext } from "../conditions/evaluate";
 import { evaluate } from "../conditions/evaluate";
 import type { Money } from "../core/money";
 import { isIsoCurrency, money } from "../core/money";
@@ -46,9 +47,9 @@ export type ValueBasis = "quoted" | "estimated";
 export const NOT_B2B =
   "Your pipeline is for businesses that sell to other businesses: you told me you sell to consumers (6.1a).";
 
-/** Who the pipeline exists for — 6.1a is b2b or both, by the condition in data. */
-export async function pipelineApplies(profileId: string): Promise<boolean> {
-  return evaluate(PIPELINE_APPLIES, await buildConditionContext(profileId));
+/** Who the pipeline exists for — 6.1a is b2b or both, by the condition in data; `ctx` when already read. */
+export async function pipelineApplies(profileId: string, ctx?: ConditionContext): Promise<boolean> {
+  return evaluate(PIPELINE_APPLIES, ctx ?? (await buildConditionContext(profileId)));
 }
 
 export interface DealValueInput {
