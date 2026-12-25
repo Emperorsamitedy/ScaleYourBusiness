@@ -164,7 +164,7 @@ describe("the bar folds until what it holds fits", () => {
         return false;
       }),
     ).toBe(BAR_FIT_STEPS);
-    expect(tried).toEqual([0, 1, 2, 3, 4]);
+    expect(tried).toEqual([0, 1, 2, 3, 4, 5, 6]);
   });
 });
 

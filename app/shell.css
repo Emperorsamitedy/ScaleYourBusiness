@@ -1097,30 +1097,71 @@
 }
 
 /* step 2 and on: "Ask Lex" is Lex's face; the stop says one word */
-.sx-top:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .sx-ask-word {
+.sx-top:is(
+    [data-fit="2"],
+    [data-fit="3"],
+    [data-fit="4"],
+    [data-fit="5"],
+    [data-fit="6"],
+    [data-fit="7"]
+  )
+  .sx-ask-word {
   display: none;
 }
-.sx-top:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .sx-ask {
+.sx-top:is(
+    [data-fit="2"],
+    [data-fit="3"],
+    [data-fit="4"],
+    [data-fit="5"],
+    [data-fit="6"],
+    [data-fit="7"]
+  )
+  .sx-ask {
   padding: 0 5px;
 }
-.sx-top:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .sx-biz {
+.sx-top:is(
+    [data-fit="2"],
+    [data-fit="3"],
+    [data-fit="4"],
+    [data-fit="5"],
+    [data-fit="6"],
+    [data-fit="7"]
+  )
+  .sx-biz {
   max-width: 150px;
 }
-.sx-top:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .es-long {
+.sx-top:is(
+    [data-fit="2"],
+    [data-fit="3"],
+    [data-fit="4"],
+    [data-fit="5"],
+    [data-fit="6"],
+    [data-fit="7"]
+  )
+  .es-long {
   display: none;
 }
-.sx-top:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .es-short {
+.sx-top:is(
+    [data-fit="2"],
+    [data-fit="3"],
+    [data-fit="4"],
+    [data-fit="5"],
+    [data-fit="6"],
+    [data-fit="7"]
+  )
+  .es-short {
   display: inline;
 }
 
 /* step 3 and on: a place that is not open is its icon (its name stays for a
    screen reader and on hover) */
-.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"]) .sx-place {
+.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"])
+  .sx-place {
   position: relative;
   padding: 0 10px;
   gap: 6px;
 }
-.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"])
+.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"])
   .sx-place:not([aria-current])
   > span:not(.sx-count) {
   position: absolute;
@@ -1130,21 +1171,21 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"]) .sx-biz {
+.sx-top:is([data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) .sx-biz {
   max-width: 120px;
 }
 
 /* step 4: the rule after the wordmark goes, the tools sit closer, and the
    business's name gives up a few more letters */
-.sx-top:is([data-fit="4"], [data-fit="5"]) {
+.sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) {
   gap: 6px;
   padding-left: 14px;
   padding-right: 14px;
 }
-.sx-top:is([data-fit="4"], [data-fit="5"]) .sx-sep {
+.sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) .sx-sep {
   display: none;
 }
-.sx-top:is([data-fit="4"], [data-fit="5"]) .sx-biz {
+.sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) .sx-biz {
   max-width: 88px;
 }
 
@@ -1152,11 +1193,30 @@
    ("Insights · Cash flow"), for a screen reader and on hover. Only the
    longest words at the narrowest width before a phone's layout come to this
    (German at 760px). */
-.sx-top[data-fit="5"] .sx-place > span:not(.sx-count) {
+.sx-top:is([data-fit="5"], [data-fit="6"], [data-fit="7"]) .sx-place > span:not(.sx-count) {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* step 6: the business's name goes (2026-12-21). On a 375px phone the stop
+   hung past the right edge and the page scrolled sideways; the name, cut to
+   a letter or two, said nothing anyway. The page's own head names it. */
+.sx-top:is([data-fit="6"], [data-fit="7"]) .sx-biz {
+  display: none;
+}
+
+/* step 7: the tools sit closer still, so the longest stop word fits on a
+   320px phone ("Leállítás"); every control keeps its full touch size. */
+.sx-top[data-fit="7"] {
+  gap: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.sx-top[data-fit="7"] .es-mast-stop {
+  gap: 6px;
+  padding: 0 10px;
 }
