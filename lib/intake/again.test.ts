@@ -162,6 +162,52 @@ describe("going back through what is open", () => {
     },
   );
 
+  it(
+    'skipping past an "I don\'t know" again leaves it one: the profile loses nothing (rule 5)',
+    { timeout: 180_000 },
+    async () => {
+      const s = await finished();
+      const measure = async () => {
+        const state = await getIntakeState(s.account_id, s.profile_id);
+        return {
+          completeness: state.readout!.completeness,
+          skipped: state.readout!.skipped,
+          unknown: state.readout!.unknown,
+          core_done: state.progress.core_done,
+        };
+      };
+      const before = await measure();
+      const since = parseAgain("start");
+      const opts = { since };
+      let state = await getIntakeState(
+        s.account_id,
+        s.profile_id,
+        undefined,
+        undefined,
+        "en",
+        opts,
+      );
+      let met = 0;
+      while (state.question && met <= s.gaps.length) {
+        met += 1;
+        state = (
+          await submitAnswer(
+            s.account_id,
+            s.profile_id,
+            state.question.id,
+            { kind: "skip" },
+            undefined,
+            "en",
+            opts,
+          )
+        ).state;
+      }
+      expect(met).toBe(s.gaps.length);
+      expect(before.unknown).toBeGreaterThan(0);
+      expect(await measure()).toEqual(before);
+    },
+  );
+
   it('an answer on the second pass supersedes the "I don\'t know", which stays in history', async () => {
     const s = await finished();
     const gap = s.gaps.find((g) => g.id === "13.5")!; // a plain text question

@@ -20,6 +20,7 @@ import "../../app/report.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { CheckoutOptions } from "../../app/api/checkout/route";
+import { paymentConfirmed, readStatus } from "./payment-return";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { quietLine, splitByMateriality } from "../../lib/connectors/materiality";
@@ -1107,8 +1108,10 @@ export function ReportBody({
 
   const onWhy = useCallback((id: string) => {
     setSelected(id);
-    // Stacked under the panel on a narrow screen: bring the sheet into view.
-    if (window.matchMedia("(max-width: 900px)").matches) {
+    // Stacked under the panel (app/report.css, by the room the report has, not
+    // the window's width): bring the sheet into view.
+    const top = whyRef.current?.closest(".rq-top");
+    if (top && getComputedStyle(top).gridTemplateColumns.trim().split(/\s+/).length === 1) {
       whyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, []);
@@ -1529,25 +1532,28 @@ export function ReportScreen() {
       setStep(afterPayment ? "confirming" : "reading");
       setError(null);
       try {
-        let res = await fetch("/api/report", { method: "POST" });
         // Review 2026-11-01: back from Stripe, the webhook may still be on its
         // way. Wait for it rather than open another checkout, which could
         // charge twice (and, since I-52a, offer just-paid businesses again).
-        for (
-          let tries = 0;
-          afterPayment && res.status === 402 && tries < CONFIRM_TRIES;
-          tries += 1
-        ) {
-          await new Promise((r) => setTimeout(r, CONFIRM_WAIT_MS));
-          res = await fetch("/api/report", { method: "POST" });
+        // Only read while waiting: the mark goes from the address before the
+        // report is asked for, so a refresh can't start a second one.
+        if (afterPayment) {
+          let confirmed = false;
+          for (let tries = 0; !confirmed && tries <= CONFIRM_TRIES; tries += 1) {
+            if (tries > 0) await new Promise((r) => setTimeout(r, CONFIRM_WAIT_MS));
+            confirmed = paymentConfirmed(await fetch("/api/report").then(readStatus));
+          }
+          if (!confirmed) {
+            setError(t("state.notConfirmed"));
+            setState(report ? "ready" : "none");
+            return;
+          }
+          window.history.replaceState(null, "", "/report");
+          setStep("reading");
         }
-        if (res.status === 402 && afterPayment) {
-          setError(t("state.notConfirmed"));
-          setState(report ? "ready" : "none");
-          return;
-        }
-        // Confirmed: a refresh has nothing left to wait for.
-        if (afterPayment) window.history.replaceState(null, "", "/report");
+        const res = await fetch("/api/report", { method: "POST" });
+        // Anything but "pay first" means there is no next page to enter a code on.
+        if (res.status !== 402) setToPay(false);
         if (res.status === 402) {
           // P1-50: the report is paid. Start checkout and hand the browser
           // to Stripe; the webhook makes it real, and coming back here with

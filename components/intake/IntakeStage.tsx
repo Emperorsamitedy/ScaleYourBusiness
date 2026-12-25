@@ -272,11 +272,11 @@ export function IntakeStage({
     setState(next);
     again.current = next.again?.since ?? null;
     const url = new URL(window.location.href);
-    if (url.searchParams.get("again") !== again.current) {
-      if (again.current) url.searchParams.set("again", again.current);
-      else url.searchParams.delete("again");
-      window.history.replaceState(null, "", url);
-    }
+    if (again.current) url.searchParams.set("again", again.current);
+    else url.searchParams.delete("again");
+    // The question a gap linked to, once passed, is not asked again by a reload.
+    if (url.searchParams.get("ask") !== (next.question?.id ?? null)) url.searchParams.delete("ask");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
     setFocusSection(focus !== null && next.question?.section === focus ? focus : null);
   }, []);
 

@@ -1109,6 +1109,13 @@ export async function submitAnswer(
     }
     status = "unknown";
     display = "Not known";
+  } else if (action.kind === "skip" && view.byKey.get(question.writes_to)?.status === "unknown") {
+    // Passing over an "I don't know" again takes nothing back: it was an
+    // answer (rule 5), and a skip in its place would empty the profile. The
+    // new record is what tells a walk through the open questions it was met.
+    status = "unknown";
+    display = "Not known";
+    note = "passed over again, still not known";
   } else if (action.kind === "skip") {
     status = "skipped";
     display = "Skipped for now";
@@ -1192,7 +1199,7 @@ export async function submitAnswer(
     chip,
     state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
       since: opts.since,
-      justSkipped: status === "skipped",
+      justSkipped: action.kind === "skip",
     }),
   };
 }
