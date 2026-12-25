@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} paused",
-      "open": "{count} open"
+      "open": "{count} open",
+      "questions": "{count, plural, one {# question still open} other {# questions still open}}"
     },
     "role": {
       "owner": "You're an owner here",
@@ -114,8 +115,6 @@
     },
     "more": "More",
     "rail": {
-      "fold": "Fold the menu",
-      "unfold": "Unfold the menu",
       "more": "{count} more",
       "fewer": "Show fewer"
     },
@@ -243,7 +242,6 @@
     "unavailable": "That language isn’t available yet.",
     "badCurrency": "That isn’t a currency I know.",
     "settings": {
-      "kicker": "Your business",
       "title": "Language and currency",
       "you": "You",
       "business": "This business",
@@ -1074,7 +1072,6 @@
     "meta": {
       "title": "Your fact sheet · ScaleX"
     },
-    "kicker": "Your business · Fact sheet",
     "titleEmpty": "The record.",
     "title": "{count, plural, one {# fact about {noun}.} other {# facts about {noun}.}}",
     "yourBusiness": "your business",
@@ -1856,7 +1853,6 @@
     "meta": {
       "title": "History · ScaleX"
     },
-    "kicker": "Your business · History",
     "title": "The ledger.",
     "reading": "Reading the record…",
     "label": "History",
@@ -1999,7 +1995,6 @@
     "meta": {
       "title": "Connections · ScaleX"
     },
-    "kicker": "Your business · Connections",
     "tabs": {
       "label": "The parts of this screen",
       "read": "What I read",
@@ -5595,7 +5590,6 @@
     "meta": {
       "title": "How Lex works · ScaleX"
     },
-    "kicker": "Your business · How Lex works",
     "loading": {
       "title": "How Lex works",
       "copy": "Reading the decision…"
@@ -7347,7 +7341,6 @@
     "meta": {
       "title": "Team access · ScaleX"
     },
-    "kicker": "Your business · Team access",
     "loading": "Reading who’s on the team…",
     "signedOut": {
       "title": "Sign up first.",
@@ -11799,7 +11792,6 @@
     "meta": {
       "title": "Alerts and modules · ScaleX"
     },
-    "kicker": "Your business · Alerts and modules",
     "title": "Where I work, and how I tell you."
   },
   "landingV2": {

@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import { PostForm } from "../../../components/partner/PostForm";
+import { BusinessKicker } from "../../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { resolveAccess } from "../../../lib/auth/access";
 import { erasureOf } from "../../../lib/compliance/erasure";
@@ -18,14 +19,13 @@ export const dynamic = "force-dynamic";
 export default async function DataPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "erasure");
-  const nav = trFor(locale, "nav");
   const access = await resolveAccess();
   const r = access ? await erasureOf(access.profile_id) : null;
   return (
     <main className="screen pg">
       {/* Once asked, the headline is the state: when, and what it already did. */}
       <PageHead
-        kicker={`${nav("group.business")} · ${nav("item.erasure")}`}
+        kicker={<BusinessKicker screen="erasure" />}
         title={
           r
             ? tr("requested", { date: dayMonthYear(r.requested_at.slice(0, 10), locale) })

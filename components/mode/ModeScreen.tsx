@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import { WhyFold } from "../report/WhyFold";
@@ -41,7 +42,7 @@ export function ModeScreen() {
   const [state, setState] = useState<State>({ phase: "loading" });
   const { tr, locale } = useTr("mode");
   const t = useTranslations("mode");
-  const KICKER = tr("kicker");
+  const KICKER = <BusinessKicker screen="mode" />;
 
   const load = useCallback(async () => {
     const res = await fetch("/api/mode");

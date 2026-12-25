@@ -26,6 +26,7 @@ import { useAppLocale, useTr } from "../sheet/useTr";
 import { num } from "../sheet/num";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { keyWords } from "../report/figures";
 import type { TrackView } from "../../lib/forecasts/view";
@@ -168,7 +169,7 @@ export function HistoryScreen({
   if (state.phase === "loading") {
     return (
       <main className="screen hi-screen">
-        <PageHead kicker={t("kicker")} title={t("title")} />
+        <PageHead kicker={<BusinessKicker screen="history" />} title={t("title")} />
         <p className="hi-wait">{t("reading")}</p>
       </main>
     );
@@ -176,7 +177,7 @@ export function HistoryScreen({
   if (state.phase === "signedout" || state.phase === "error") {
     return (
       <main className="screen hi-screen">
-        <PageHead kicker={t("kicker")} title={t("title")} />
+        <PageHead kicker={<BusinessKicker screen="history" />} title={t("title")} />
         <SheetCard
           label={t("label")}
           title={state.phase === "signedout" ? t("signedOut.title") : t("failed.title")}
@@ -278,7 +279,7 @@ export function HistoryScreen({
 
   return (
     <main className="screen hi-screen">
-      <PageHead kicker={t("kicker")} title={title}>
+      <PageHead kicker={<BusinessKicker screen="history" />} title={title}>
         {all.length > 0 && <p className="hi-lede">{p("lede")}</p>}
         {figures.length > 0 && all.length > 0 && (
           <dl className="hi-figs-row">

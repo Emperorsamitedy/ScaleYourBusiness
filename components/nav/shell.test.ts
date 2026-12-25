@@ -183,3 +183,32 @@ describe("the first-question chips", () => {
     expect(chipQuestions(null)).toEqual([]);
   });
 });
+
+// The owner, 2026-12-25: the left column never folds, draws no scrollbar, and
+// its foot stands near the bottom of the screen.
+describe("the left column's rules", () => {
+  const css = readFileSync("app/shell.css", "utf8");
+  const frame = readFileSync("components/nav/AppFrame.tsx", "utf8");
+  /** The first rule for exactly this selector, as written. */
+  const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
+
+  it("has one fixed width and nothing that folds it, whatever a browser had stored", () => {
+    expect(rule(".sx-rail")).toContain("width: var(--sx-rail);");
+    expect(rule(".sx-rail")).toContain("flex: none;");
+    expect(css).not.toMatch(/rail-folded|sx-fold/);
+    expect(frame).not.toMatch(/rail-folded|sx-fold|scalex:rail/);
+  });
+
+  it("scrolls its list without a scrollbar, and still scrolls", () => {
+    expect(rule(".sx-rail-list")).toContain("overflow-y: auto;");
+    expect(rule(".sx-rail-list")).toContain("scrollbar-width: none;");
+    expect(rule(".sx-rail-list::-webkit-scrollbar")).toContain("display: none;");
+    expect(rule(".sx-top")).not.toContain("scrollbar-width"); // the reader reads one rule at a time
+  });
+
+  it("keeps the foot under the list, out of what scrolls", () => {
+    expect(rule(".sx-rail")).toContain("flex-direction: column;");
+    expect(rule(".sx-rail-foot")).toContain("flex: none;");
+    expect(rule(".sx-rail-foot")).not.toContain("sticky");
+  });
+});

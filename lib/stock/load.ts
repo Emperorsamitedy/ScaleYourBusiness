@@ -16,6 +16,7 @@
 import { and, eq, gte, inArray, ne, or } from "drizzle-orm";
 import { db } from "../../db";
 import { connections, metricObservations, offers } from "../../db/schema";
+import type { ConditionContext } from "../conditions/evaluate";
 import { evaluate } from "../conditions/evaluate";
 import { mappingKey } from "../connectors/mapping";
 import { getProvider } from "../connectors/registry";
@@ -35,8 +36,9 @@ export { STOCK_APPLIES };
 /** The owner's own estimate of dead stock (1.4.1.2.1f), shown beside the measured figure (rule 11). */
 export const DEAD_STOCK_KEY = "offers.physical.inventory.dead_stock_value";
 
-export async function stockApplies(profileId: string): Promise<boolean> {
-  return evaluate(STOCK_APPLIES, await buildConditionContext(profileId));
+/** `ctx`: the profile's conditions when the caller has read them already (/api/nav). */
+export async function stockApplies(profileId: string, ctx?: ConditionContext): Promise<boolean> {
+  return evaluate(STOCK_APPLIES, ctx ?? (await buildConditionContext(profileId)));
 }
 
 /** Store providers are the ones that can take a stock snapshot: read from the registry. */

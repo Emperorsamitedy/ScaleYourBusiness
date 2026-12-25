@@ -1,9 +1,10 @@
 /* The diagnosis report — the owner's report design (2026-10-17) on the
    sheet system (app/sheet.css). Imported by components/report/Report.tsx.
 
-   A focused view: AppFrame draws no rail on /report, so this sheet draws
-   its own ink masthead with the cobalt rule, a left sub-nav, the
-   diagnostic panel and the derivation sheet beside it. Square corners,
+   It sits beside the app's left column (components/nav/AppFrame.tsx) and
+   keeps columns of its own: a sub-nav, the diagnostic panel and the
+   derivation sheet beside it, laid out by the room the column leaves
+   ("inside the frame", below). Square corners,
    no shadows, no icons; separation is rules, surface and space.
    Everything is scoped under .rq. */
 
@@ -279,6 +280,8 @@ a.rq-sub-i:hover {
 
 /* the results table */
 .rq-table-wrap {
+  /* Holds the header's spoken-only words too, so they can't widen the page. */
+  position: relative;
   padding: 0 12px;
   overflow-x: auto;
 }
@@ -759,6 +762,82 @@ a.rq-sub-i:hover {
   .rq-print {
     margin: 0 0 0 8px;
   }
+  .rq-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rq-why-slot {
+    position: static;
+  }
+}
+
+/* ── inside the frame: laid out by the room the left column leaves ──
+   Measured on the report itself, not the window: the column, Lex's lane and
+   Lex docked beside the page each take some of it, and a very wide window is
+   drawn larger. First the sub-nav goes above, then the cells sit closer,
+   then the derivation sheet goes under the panel; the results table is never
+   cut. A phone has no column and keeps the rules above and below. */
+
+@media screen and (min-width: 760px) {
+  .app-main .rq {
+    container: report / inline-size;
+  }
+}
+@container report (max-width: 1379px) {
+  .rq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rq-sub {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 0;
+  }
+  .rq-sub ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .rq-sub-i {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .rq-sub-rule {
+    display: none;
+  }
+  .rq-print {
+    margin: 0 0 0 8px;
+  }
+}
+@container report (max-width: 1185px) {
+  .rq-top {
+    grid-template-columns: minmax(0, 1fr) 264px;
+    gap: 12px;
+  }
+  .rq-table-wrap {
+    padding: 0 6px;
+  }
+  .rq-table thead th,
+  .rq-table tbody th,
+  .rq-table tbody td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .rq-table thead th.rq-wrap {
+    min-width: 0;
+  }
+  .rq-measure {
+    min-width: 6.5em;
+  }
+  /* "6,405 €" stays whole; its "/ month" may go under it. */
+  .rq-result {
+    font-size: 14px;
+    white-space: normal;
+  }
+  .rq-unit {
+    display: inline-block;
+  }
+}
+@container report (max-width: 939px) {
   .rq-top {
     grid-template-columns: minmax(0, 1fr);
   }

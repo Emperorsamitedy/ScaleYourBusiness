@@ -14,6 +14,7 @@
 // questions earn nothing.
 
 import type { ConditionContext } from "../conditions/evaluate";
+import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import { isoDateTime } from "../core/iso";
 import type { ISODateTime } from "../core/iso";
@@ -110,11 +111,16 @@ export function scoreQuestions(
   };
 }
 
-/** A response exists when the field's status is value-bearing or explicit unknown. */
+/**
+ * Pure: whether a field's status is a response: a value, or an explicit
+ * unknown. Skipped, unasked and never recorded are not (rule 5).
+ */
+export function isResponse(status: FieldStatus | undefined): boolean {
+  return status !== undefined && (VALUE_BEARING_STATUSES.has(status) || status === "unknown");
+}
+
 function responded(ctx: ConditionContext, writesTo: string): boolean {
-  const view = ctx.get(writesTo);
-  if (view === undefined) return false;
-  return VALUE_BEARING_STATUSES.has(view.status) || view.status === "unknown";
+  return isResponse(ctx.get(writesTo)?.status);
 }
 
 /** Score a live profile: applicable questions × current field statuses. */

@@ -24,6 +24,7 @@ import "../../app/team-access.css";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import type { Role } from "../../lib/auth/role-actions";
@@ -143,7 +144,7 @@ export function TeamAccessScreen() {
   if (state === "signed_out") {
     return (
       <main className="screen ta-screen">
-        <PageHead kicker={tr("kicker")} title={tr("signedOut.title")} />
+        <PageHead kicker={<BusinessKicker screen="team_access" />} title={tr("signedOut.title")} />
         <p className="ta-copy">{tr("signedOut.body")}</p>
       </main>
     );
@@ -164,7 +165,7 @@ export function TeamAccessScreen() {
   return (
     <main className="screen ta-screen">
       <PageHead
-        kicker={tr("kicker")}
+        kicker={<BusinessKicker screen="team_access" />}
         title={title}
         aside={<span>{tr("youAre", { role: view.you.role })}</span>}
       />

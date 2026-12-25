@@ -1,17 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it, vi } from "vitest";
 import type { NavCounts } from "../../app/api/nav/route";
 import { SIZE_BANDS } from "../../lib/core/size-features";
 import {
   GROUPS,
   PLACES,
+  Rail,
   connectionsCount,
-  foldsRail,
   groupFor,
   groupHome,
   onItem,
   placeFor,
   placeGroups,
-  placeHasRail,
   railGroupsFor,
   placeHome,
   railItems,
@@ -23,7 +25,36 @@ import {
   visibleGroups,
   waitsForSetUp,
 } from "./AppFrame";
+import en from "../../messages/en.json";
+import { BusinessKicker } from "./BusinessKicker";
+import { BusinessNameProvider } from "./NavContext";
 import { PLACE_ICONS, SCREEN_ICONS } from "./nav-icons";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/profile",
+  useRouter: () => ({ push: () => undefined, refresh: () => undefined }),
+}));
+
+const COUNTS: NavCounts = {
+  set_up: true,
+  business: "Fernhill Ceramics",
+  business_type: null,
+  watch: null,
+  pending: 0,
+  by_module: {},
+  goals: 0,
+  facts: 381,
+  open_questions: 7,
+  connections: 0,
+  needs_reconnect: 0,
+  support_open: 0,
+  size_band: null,
+  stock: false,
+  team: false,
+  pipeline: false,
+  carts: false,
+  access: { role: "owner", signed_in: true, businesses: [] },
+};
 
 // The owner's menu design, reorganised 2026-11-15: six labelled groups, Today first.
 describe("app navigation", () => {
@@ -164,14 +195,16 @@ describe("app navigation", () => {
     expect(placeGroups("grow", without).map((g) => g.key)).toEqual(["grow"]);
   });
 
-  it("gives a place a rail only when it has more than one screen on it", () => {
-    // 2026-11-23: Home's rail is "Your business", which no longer sits behind a menu.
-    expect(placeHasRail("home", GROUPS)).toBe(true);
-    expect(placeHasRail("decisions", GROUPS)).toBe(true);
-    expect(placeHasRail("insights", GROUPS)).toBe(true);
-    expect(placeHasRail("grow", GROUPS)).toBe(true);
-    expect(placeHasRail("business", GROUPS)).toBe(true);
-    expect(placeHasRail("decisions", [])).toBe(false);
+  // The owner, 2026-12-25: one left column on every page inside the frame.
+  it("gives every screen inside the frame a rail with something on it", () => {
+    for (const g of GROUPS)
+      for (const i of g.items)
+        for (const page of [i.href, ...(i.pages ?? [])]) {
+          const place = placeFor(page);
+          expect(place, page).not.toBeNull();
+          expect(railGroupsFor(place!, GROUPS).length, page).toBeGreaterThan(0);
+        }
+    expect(placeFor("/login")).toBeNull(); // outside the frame there is none
   });
 
   // The owner, 2026-11-23: "all those things that are under the business's name has to be on the left bar".
@@ -212,14 +245,9 @@ describe("app navigation", () => {
 
   // The owner, 2026-11-18: from the screens that filled the window "there's no
   // clear way to go back". The queue and the report are inside the frame now.
-  it("keeps the queue and the report inside the frame, with the rail folded", () => {
+  it("keeps the queue and the report inside the frame", () => {
     expect(showsNav("/report")).toBe(true);
     expect(showsNav("/proposals")).toBe(true);
-    expect(foldsRail("/report")).toBe(true);
-    expect(foldsRail("/proposals")).toBe(true);
-    expect(foldsRail("/proposals/abc")).toBe(true);
-    expect(foldsRail("/watch")).toBe(false);
-    expect(foldsRail("/home")).toBe(false);
   });
 
   it("keeps the frame off public pages", () => {
@@ -271,6 +299,7 @@ describe("app navigation", () => {
       by_module: {},
       goals: 0,
       facts: 0,
+      open_questions: 0,
       connections: 0,
       needs_reconnect: 0,
       support_open: 0,
@@ -300,6 +329,7 @@ describe("app navigation", () => {
       by_module: {},
       goals: 0,
       facts: 0,
+      open_questions: 0,
       connections: 1,
       needs_reconnect: 0,
       support_open: 0,
@@ -339,6 +369,7 @@ describe("several businesses and the team", () => {
     by_module: {},
     goals: 0,
     facts: 0,
+    open_questions: 0,
     connections: 0,
     needs_reconnect: 0,
     support_open: 0,
@@ -413,5 +444,69 @@ describe("waitsForSetUp: the journey (ux-spec §7.0)", () => {
   it("dims nothing once set up, or while the counts are still loading", () => {
     expect(waitsForSetUp("insights", { href: "/cash" }, ready)).toBe(false);
     expect(waitsForSetUp("insights", { href: "/cash" }, null)).toBe(false);
+  });
+});
+
+describe("the left column as drawn (2026-12-25)", () => {
+  const words = { paused: (n: number) => `${n} paused`, open: (n: number) => `${n} open` };
+  const draw = (over: Partial<NavCounts> = {}, business = "Fernhill Ceramics", path = "/report") =>
+    renderToStaticMarkup(
+      createElement(
+        NextIntlClientProvider,
+        { locale: "en", messages: en, timeZone: "UTC" } as never,
+        createElement(Rail, {
+          title: "Insights",
+          business,
+          groups: railGroupsFor("insights", GROUPS),
+          full: [],
+          path,
+          counts: { ...COUNTS, ...over },
+          words: words as never,
+          access: null,
+        }),
+      ),
+    );
+
+  it("writes every screen's name beside its icon, on the report too, with nothing to fold it", () => {
+    const out = draw();
+    for (const name of ["Report", "Watching", "Fact sheet", "Connections"])
+      expect(out).toContain(`<span class="sx-item-label">${name}</span>`);
+    expect(out).not.toMatch(/sx-fold|rail-folded|data-tip/);
+  });
+
+  it("names the business's section with its own name, and Your business only when it is given that", () => {
+    expect(draw()).toContain('title="Fernhill Ceramics">Fernhill Ceramics</p>');
+    expect(draw()).not.toContain("Your business");
+    expect(draw({}, "Your business")).toContain(">Your business</p>");
+  });
+
+  it("counts the open questions beside Fact sheet, said in full, never the facts recorded", () => {
+    const out = draw();
+    expect(out).toContain('title="7 questions still open"><span aria-hidden="true">7</span>');
+    expect(out).toContain('<span class="sr-only">7 questions still open</span>');
+    expect(out).not.toContain("381");
+    expect(draw({ open_questions: 1 })).toContain("1 question still open");
+  });
+
+  it("shows no number at none, or while it isn't known", () => {
+    expect(draw({ open_questions: 0 })).not.toContain("still open");
+    expect(draw({ open_questions: null })).not.toContain("still open");
+  });
+
+  it("puts the business's own name above its screens' headings", () => {
+    const kicker = (name: string | null) =>
+      renderToStaticMarkup(
+        createElement(
+          NextIntlClientProvider,
+          { locale: "en", messages: en, timeZone: "UTC" } as never,
+          createElement(
+            BusinessNameProvider,
+            { value: name },
+            createElement(BusinessKicker, { screen: "mandates" }),
+          ),
+        ),
+      ).replace(/<[^>]+>/g, "");
+    expect(kicker("Fernhill Ceramics")).toBe("Fernhill Ceramics · Firms with access");
+    expect(kicker(null)).toBe("Your business · Firms with access");
   });
 });

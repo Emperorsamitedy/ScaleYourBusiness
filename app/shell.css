@@ -1,7 +1,7 @@
 /* The owner app's shell (components/nav/AppFrame.tsx), redrawn 2026-11-18
    from the mockups the owner picked ("a mix between A and B"; yes to the
    navigation). A bar across the top with four places; under it a rail of
-   the open place's screens that folds to icons; on a phone the places are a
+   the open place's screens; on a phone the places are a
    bar along the bottom and the screens a row that scrolls sideways.
 
    The palette is the sheet system's own (app/sheet.css): the bar and the
@@ -346,37 +346,45 @@
 .app-main .wordmark {
   display: none;
 }
-/* The rail and its fold tab: the tab sits on the rail's edge at its middle
-   (the owner, 2026-11-23), outside the part that scrolls, so the wrapper
-   carries the stickiness and the rail scrolls inside it. */
-.sx-rail-wrap {
+/* The rail: one column, the same place and width beside every page. Only its
+   list scrolls, with no scrollbar drawn (Windows draws arrows on it); the
+   wheel, a finger and the keyboard still move it. The foot under the list
+   stays at the bottom of the screen whether the list is short or scrolls. */
+.sx-rail {
   position: sticky;
   top: var(--sx-top);
   z-index: 30;
   align-self: flex-start;
   flex: none;
-  /* vh first, for a browser without dvh (Safari before 15.4). */
-  height: calc(100vh - var(--sx-top));
-  height: calc(100dvh - var(--sx-top));
-}
-.sx-rail {
   display: flex;
   flex-direction: column;
   width: var(--sx-rail);
-  height: 100%;
+  /* vh first, for a browser without dvh (Safari before 15.4). The zoom of a
+     very wide window (the end of this file) would make a screen's height
+     taller than the screen, so it is divided out. */
+  height: calc(100vh / var(--sx-zoom, 1) - var(--sx-top));
+  height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top));
   box-sizing: border-box;
-  padding: 14px 12px 16px;
-  overflow-y: auto;
   background: var(--masthead);
   color: var(--desk-ink);
   border-right: 1px solid var(--desk-rule);
-  transition: width var(--d-move) var(--sx-ease);
+}
+.sx-rail-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sx-rail-list::-webkit-scrollbar {
+  display: none;
 }
 .sx-rail ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
 .sx-rail-head {
@@ -395,49 +403,27 @@
   font-weight: 600;
   color: var(--desk-ink-2);
 }
-.sx-fold {
-  position: absolute;
-  top: 50%;
-  right: -13px;
-  transform: translateY(-50%);
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid var(--desk-rule);
-  border-radius: var(--r-ctl);
-  background: var(--masthead);
-  color: var(--desk-ink-2);
-  cursor: pointer;
-  transition:
-    background-color 0.16s var(--sx-ease),
-    color 0.16s var(--sx-ease);
-}
-.sx-fold:hover {
-  background: var(--raised);
-  color: var(--desk-ink);
-}
-.sx-fold:focus-visible {
-  outline: 2px solid var(--desk-ink);
-  outline-offset: 2px;
-}
-/* Under "Your business": switching business, who you are here, and the way out.
-   It stays at the column's foot while the column's own list scrolls (asked
-   for 2026-12-19: the account lines at the bottom of the left column). */
+/* Under the business's own screens: switching business, who you are here, and
+   the way out, one small gap above the bottom of the screen. */
 .sx-rail-foot {
-  position: sticky;
-  bottom: -16px;
-  z-index: 1;
-  margin: auto -12px -16px;
-  padding: 12px 12px 16px;
-  background: var(--masthead);
+  flex: none;
+  padding: 8px 12px;
   border-top: 1px solid var(--desk-rule);
   display: grid;
   gap: 2px;
 }
 .sx-rail-foot .sx-switch {
-  margin: 0 0 6px;
+  margin: 4px 0 6px;
+  border-top: 0;
+}
+/* Somebody with many businesses scrolls these too, so they never take the list's room. */
+.sx-rail-foot .sx-switch ul {
+  max-height: 146px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sx-rail-foot .sx-switch ul::-webkit-scrollbar {
+  display: none;
 }
 .sx-rail-foot .sx-who {
   margin: 4px 0 2px;
@@ -450,10 +436,10 @@
   text-align: left;
   cursor: pointer;
 }
-.sx-rail-foot .sx-signout {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* Its icon is the menu sheet's size; drawn at the column's, the names line up. */
+.sx-rail-foot .sx-signout > svg {
+  width: 18px;
+  height: 18px;
 }
 .sx-rail-group + .sx-rail-group {
   margin-top: 12px;
@@ -466,6 +452,12 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--desk-ink-2);
+}
+/* The business's own name as the section's: a long one is cut on its line. */
+.sx-rail-biz {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .sx-item {
   position: relative;
@@ -518,6 +510,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A name is never cut in the column: one longer than its line takes two. */
+.sx-rail .sx-item-label {
+  padding: 5px 0;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .sx-item-count {
   flex: none;
   font-family: var(--f-fig);
@@ -541,57 +540,6 @@
 }
 .sx-more-items.open {
   display: block;
-}
-
-/* folded: a column of icons; a screen's name shows on hover and on focus */
-.rail-folded .sx-rail {
-  width: 64px;
-  padding: 14px 12px 16px;
-  overflow: visible;
-}
-.rail-folded .sx-rail-head {
-  justify-content: center;
-  padding: 0 0 10px;
-}
-.rail-folded .sx-rail-title,
-.rail-folded .sx-rail-sec,
-.rail-folded .sx-item-label,
-.rail-folded .sx-item-count {
-  display: none;
-}
-.rail-folded .sx-rail-foot .sx-rail-sec,
-.rail-folded .sx-signout span {
-  display: none;
-}
-.rail-folded .sx-item {
-  justify-content: center;
-  width: 40px;
-  padding: 0;
-}
-.rail-folded .sx-item:hover::after,
-.rail-folded .sx-item:focus-visible::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: 52px;
-  top: 5px;
-  z-index: 60;
-  padding: 5px 10px;
-  border-radius: var(--r-ctl);
-  background: var(--paper);
-  color: var(--sheet-ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 20px;
-  white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  pointer-events: none;
-  animation: sx-tip 0.14s var(--sx-ease);
-}
-@keyframes sx-tip {
-  from {
-    opacity: 0;
-    transform: translateX(-4px);
-  }
 }
 
 /* The bar along the bottom is a phone's: it is drawn only in the narrow
@@ -840,15 +788,14 @@
     flex-direction: column;
   }
   /* The rail is one row that scrolls sideways; nothing is held behind "more". */
-  .sx-rail,
-  .rail-folded .sx-rail {
+  .sx-rail {
     position: static;
     /* The row is as wide as the screen and scrolls inside itself. */
     align-self: stretch;
     min-width: 0;
     width: auto;
     height: auto;
-    display: flex;
+    flex-direction: row;
     gap: 6px;
     padding: 8px 12px;
     overflow-x: auto;
@@ -856,31 +803,20 @@
     border-right: 0;
     border-bottom: 1px solid var(--desk-rule);
     scrollbar-width: none;
-    transition: none;
   }
   .sx-rail::-webkit-scrollbar {
     display: none;
   }
-  /* The row needs no tab to fold, and its foot is the sheet behind "More". */
-  .sx-rail-wrap {
-    position: static;
-    align-self: stretch;
-    min-width: 0;
-    height: auto;
-  }
-  .sx-fold,
+  /* The row's foot is the sheet behind "More". */
   .sx-rail-foot {
     display: none;
   }
   /* "Your business" is the sheet behind "More" here, not chips in the row;
      on Home, where it is the whole rail, there is no row at all. */
-  .sx-rail {
-    flex-direction: row;
-  }
   .sx-rail-group[data-group="business"] {
     display: none;
   }
-  .sx-rail-wrap:not(:has(.sx-rail-group:not([data-group="business"]))) {
+  .sx-rail:not(:has(.sx-rail-group:not([data-group="business"]))) {
     display: none;
   }
   .sx-rail-head,
@@ -888,9 +824,7 @@
   .sx-more-row {
     display: none;
   }
-  .rail-folded .sx-rail-head {
-    display: none;
-  }
+  .sx-rail-list,
   .sx-rail-group,
   .sx-rail ul,
   .sx-rail li,
@@ -903,8 +837,11 @@
     padding: 0;
     border: 0;
   }
-  .sx-item,
-  .rail-folded .sx-item {
+  .sx-rail .sx-item-label {
+    padding: 0;
+    white-space: nowrap;
+  }
+  .sx-item {
     flex: none;
     width: auto;
     min-height: 40px;
@@ -912,10 +849,6 @@
     gap: 8px;
     border: 1px solid var(--desk-rule);
     border-radius: var(--r-pill);
-  }
-  .rail-folded .sx-item-label,
-  .rail-folded .sx-item-count {
-    display: inline;
   }
   .sx-item[aria-current] {
     background: var(--paper);
@@ -925,9 +858,7 @@
   .sx-item[aria-current] .sx-item-count {
     color: var(--sheet-ink-2);
   }
-  .sx-item[aria-current]::before,
-  .rail-folded .sx-item:hover::after,
-  .rail-folded .sx-item:focus-visible::after {
+  .sx-item[aria-current]::before {
     display: none;
   }
   .sx-bar {
@@ -1009,17 +940,18 @@
 
 @media (min-width: 1800px) {
   .app-frame {
-    zoom: 1.08;
+    --sx-zoom: 1.08;
+    zoom: var(--sx-zoom);
   }
 }
 @media (min-width: 2400px) {
   .app-frame {
-    zoom: 1.2;
+    --sx-zoom: 1.2;
+    zoom: var(--sx-zoom);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sx-rail,
   .sx-place,
   .sx-item,
   .sx-fab,
@@ -1027,10 +959,6 @@
     transition: none;
   }
   .sx-answer {
-    animation: none;
-  }
-  .rail-folded .sx-item:hover::after,
-  .rail-folded .sx-item:focus-visible::after {
     animation: none;
   }
   .app-progress::after {
@@ -1043,7 +971,6 @@
 @media print {
   .sx-top,
   .sx-rail,
-  .sx-fold,
   .sx-bar,
   .sx-fab {
     display: none;

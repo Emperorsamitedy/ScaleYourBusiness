@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} pausiert",
-      "open": "{count} offen"
+      "open": "{count} offen",
+      "questions": "{count, plural, one {# Frage noch offen} other {# Fragen noch offen}}"
     },
     "role": {
       "owner": "Ihre Rolle hier: Inhaber",
@@ -114,8 +115,6 @@
     },
     "more": "Mehr",
     "rail": {
-      "fold": "Menü einklappen",
-      "unfold": "Menü ausklappen",
       "more": "{count} weitere",
       "fewer": "Weniger zeigen"
     },
@@ -243,7 +242,6 @@
     "unavailable": "Diese Sprache ist noch nicht verfügbar.",
     "badCurrency": "Diese Währung kenne ich nicht.",
     "settings": {
-      "kicker": "Ihr Unternehmen",
       "title": "Sprache und Währung",
       "you": "Sie",
       "business": "Dieses Unternehmen",
@@ -1074,7 +1072,6 @@
     "meta": {
       "title": "Ihr Faktenblatt · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · Faktenblatt",
     "titleEmpty": "Die Akte.",
     "title": "{count, plural, one {# Fakt über {noun}.} other {# Fakten über {noun}.}}",
     "yourBusiness": "Ihr Unternehmen",
@@ -1856,7 +1853,6 @@
     "meta": {
       "title": "Verlauf · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · Verlauf",
     "title": "Das Protokoll.",
     "reading": "Die Akte wird gelesen…",
     "label": "Verlauf",
@@ -1999,7 +1995,6 @@
     "meta": {
       "title": "Verbindungen · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · Verbindungen",
     "tabs": {
       "label": "Die Teile dieser Seite",
       "read": "Was ich lese",
@@ -5595,7 +5590,6 @@
     "meta": {
       "title": "So arbeitet Lex · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · So arbeitet Lex",
     "loading": {
       "title": "So arbeitet Lex",
       "copy": "Die Entscheidung wird gelesen…"
@@ -7347,7 +7341,6 @@
     "meta": {
       "title": "Teamzugang · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · Teamzugang",
     "loading": "Es wird gelesen, wer zum Team gehört…",
     "signedOut": {
       "title": "Registrieren Sie sich zuerst.",
@@ -11799,7 +11792,6 @@
     "meta": {
       "title": "Hinweise und Module · ScaleX"
     },
-    "kicker": "Ihr Unternehmen · Hinweise und Module",
     "title": "Wo ich arbeite und wie ich Ihnen Bescheid gebe."
   },
   "landingV2": {

@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} szüneteltetve",
-      "open": "{count} nyitott"
+      "open": "{count} nyitott",
+      "questions": "{count, plural, one {még # nyitott kérdés} other {még # nyitott kérdés}}"
     },
     "role": {
       "owner": "Az Ön szerepköre itt: tulajdonos",
@@ -114,8 +115,6 @@
     },
     "more": "Több",
     "rail": {
-      "fold": "Menü összecsukása",
-      "unfold": "Menü kinyitása",
       "more": "még {count}",
       "fewer": "Kevesebb"
     },
@@ -243,7 +242,6 @@
     "unavailable": "Ez a nyelv még nem érhető el.",
     "badCurrency": "Ezt a pénznemet nem ismerem.",
     "settings": {
-      "kicker": "Az Ön vállalkozása",
       "title": "Nyelv és pénznem",
       "you": "Ön",
       "business": "Ez a vállalkozás",
@@ -1074,7 +1072,6 @@
     "meta": {
       "title": "Az Ön ténylapja · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Ténylap",
     "titleEmpty": "A nyilvántartás.",
     "title": "{count, plural, one {{noun}: # tény.} other {{noun}: # tény.}}",
     "yourBusiness": "Az Ön vállalkozása",
@@ -1856,7 +1853,6 @@
     "meta": {
       "title": "Előzmények · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Előzmények",
     "title": "A napló.",
     "reading": "A nyilvántartás olvasása…",
     "label": "Előzmények",
@@ -1999,7 +1995,6 @@
     "meta": {
       "title": "Összekapcsolt fiókok · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Összekapcsolt fiókok",
     "tabs": {
       "label": "A képernyő részei",
       "read": "Amit olvasok",
@@ -5595,7 +5590,6 @@
     "meta": {
       "title": "Hogyan dolgozik Lex · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Hogyan dolgozik Lex",
     "loading": {
       "title": "Hogyan dolgozik Lex",
       "copy": "A döntés beolvasása…"
@@ -7347,7 +7341,6 @@
     "meta": {
       "title": "Csapat hozzáférése · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Csapat hozzáférése",
     "loading": "Annak beolvasása, ki tartozik a csapathoz…",
     "signedOut": {
       "title": "Előbb regisztráljon.",
@@ -11799,7 +11792,6 @@
     "meta": {
       "title": "Értesítések és modulok · ScaleX"
     },
-    "kicker": "Az Ön vállalkozása · Értesítések és modulok",
     "title": "Hol dolgozom, és hogyan szólok Önnek."
   },
   "landingV2": {

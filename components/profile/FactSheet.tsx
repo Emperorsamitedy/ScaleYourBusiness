@@ -34,6 +34,8 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { ChartsPanel } from "../charts/ChartsPanel";
+import { BusinessKicker } from "../nav/BusinessKicker";
+import { useNavRefresh } from "../nav/NavContext";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -852,6 +854,12 @@ export function FactSheetScreen() {
       setError("failed");
     }
   }, []);
+  // An answer given here closes a question: the menu's number is read again too.
+  const refreshNav = useNavRefresh();
+  const answered = useCallback(async (): Promise<void> => {
+    await load();
+    refreshNav();
+  }, [load, refreshNav]);
 
   useEffect(() => {
     void load();
@@ -923,7 +931,7 @@ export function FactSheetScreen() {
   if (error !== null || sheet === null) {
     return (
       <main className="screen fs">
-        <PageHead kicker={t("kicker")} title={t("titleEmpty")} />
+        <PageHead kicker={<BusinessKicker screen="factsheet" />} title={t("titleEmpty")} />
         <section className="fs-card fs-msg">
           {error === "no-session" ? (
             <p>
@@ -957,7 +965,10 @@ export function FactSheetScreen() {
 
   return (
     <main className="screen fs">
-      <PageHead kicker={t("kicker")} title={p("title", { name: name ?? noun })}>
+      <PageHead
+        kicker={<BusinessKicker screen="factsheet" />}
+        title={p("title", { name: name ?? noun })}
+      >
         <p className="fs-lede">{lede}</p>
         {figures.length > 0 && (
           <dl className="fs-figs">
@@ -986,7 +997,7 @@ export function FactSheetScreen() {
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
         {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
-        {!filtering && <MissingDetails details={details} onChanged={load} />}
+        {!filtering && <MissingDetails details={details} onChanged={answered} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">
           <div className="fs-head">
@@ -1095,7 +1106,7 @@ export function FactSheetScreen() {
                       changed={changed}
                       showSuperseded={showSuperseded}
                     />
-                    {s.section === "competitors" && <CompetitorFinder onChanged={load} />}
+                    {s.section === "competitors" && <CompetitorFinder onChanged={answered} />}
                   </section>
                 );
               })}
@@ -1105,7 +1116,7 @@ export function FactSheetScreen() {
                     <h2 id="fs-comp-h">{t("section.competitors")}</h2>
                     <span className="fs-meta">{t("noneRecorded")}</span>
                   </header>
-                  <CompetitorFinder onChanged={load} />
+                  <CompetitorFinder onChanged={answered} />
                 </section>
               )}
             </div>
