@@ -21,9 +21,11 @@ import { GUIDE } from "../assistant/guide";
 export const RETURN_COOKIE = "syb_return";
 
 /** The app's own screens, by their exact address. The interview is entered from Home, not returned to. */
-const SCREENS: ReadonlySet<string> = new Set(
-  GUIDE.map((s) => s.route).filter((route) => route !== "/intake"),
-);
+const SCREENS: ReadonlySet<string> = new Set([
+  ...GUIDE.map((s) => s.route).filter((route) => route !== "/intake"),
+  // Settings' address until 2026-12-25: emails already sent link to it, and it leads there.
+  "/settings/alerts",
+]);
 
 const CARD_PATH = /^\/proposals(\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/;
 

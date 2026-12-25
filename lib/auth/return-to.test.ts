@@ -70,6 +70,10 @@ describe("returnPath — the app's own screens (2026-11-20)", () => {
     expect(returnPath("/customers")).toBe("/customers");
     expect(returnPath("/profile")).toBe("/profile");
     expect(returnPath("/settings/team")).toBe("/settings/team");
+    expect(returnPath("/settings")).toBe("/settings");
+    // The address emails sent before 2026-12-25 carry.
+    expect(returnPath("/settings/alerts")).toBe("/settings/alerts");
+    expect(returnPath("/settings/nowhere")).toBeNull();
     expect(returnPath("/chat")).toBe("/chat");
     expect(returnPath(" /Cash ")).toBe("/cash");
   });

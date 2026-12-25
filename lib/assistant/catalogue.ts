@@ -268,7 +268,7 @@ export const CHANGE_CATALOGUE: readonly CatalogueEntry[] = [
   {
     kind: "connection",
     thing: "a connected account",
-    screen: "Connections",
+    screen: "Connected platforms",
     route: "/connections",
     section: "cn-src-{slot}",
     target: "connections (read-only, per provider)",

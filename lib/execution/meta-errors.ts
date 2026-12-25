@@ -43,7 +43,7 @@ export const PAGE_LIMIT_CODE = 80001;
 /** Meta's own "temporary — try again" codes: 1 (API unknown) and 2 (service unavailable). */
 export const TEMPORARY_CODES: ReadonlySet<number> = new Set([1, 2]);
 
-const RECONNECT = "Reconnect it on Connections and I'll pick up where I left off.";
+const RECONNECT = "Reconnect it on Connected platforms and I'll pick up where I left off.";
 
 /** Why the sign-in stopped working, when Meta says (code 190's subcodes). */
 const AUTH_SUBCODE_REASON: Readonly<Record<number, string>> = {
@@ -104,7 +104,7 @@ export function classifyMetaError(args: {
       ...base,
       kind: "permission",
       owner_sentence:
-        "Meta says ScaleX isn't allowed to do that: a permission was removed, or the Page or account isn't assigned to the connection. Reconnect with the permissions listed on Connections.",
+        "Meta says ScaleX isn't allowed to do that: a permission was removed, or the Page or account isn't assigned to the connection. Reconnect with the permissions listed on Connected platforms.",
       connection_state: "paused",
       next_step: "reconnect",
       retryable: false,

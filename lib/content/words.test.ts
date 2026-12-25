@@ -40,7 +40,7 @@ describe("contentWords English is what publishReadiness said before L-4c", () =>
       "ScaleX can't publish to youtube: only to a Facebook Page, an Instagram account or a TikTok account you connect",
     );
     expect(say({ code: "connect", values: { platform: "Facebook" } })).toBe(
-      "connect Meta publishing on Connections to publish this to Facebook",
+      "connect Meta publishing on Connected platforms to publish this to Facebook",
     );
     expect(say({ code: "zone", values: { reason: "the business's timezone isn't known" } })).toBe(
       "the posting time can't be set: the business's timezone isn't known",
@@ -59,7 +59,7 @@ describe("contentWords English is what publishReadiness said before L-4c", () =>
     const block = publishBlockOf(a);
     expect(r).toEqual({
       ok: false,
-      reason: "connect Meta publishing on Connections to publish this to Facebook",
+      reason: "connect Meta publishing on Connected platforms to publish this to Facebook",
     });
     expect(block).toEqual({ code: "connect", values: { platform: "Facebook" } });
     expect(block && opensConnections(block)).toBe(true);

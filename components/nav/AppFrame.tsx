@@ -122,6 +122,11 @@ export interface Item {
    * the item's own address needs no entry here.
    */
   pages?: readonly string[];
+  /**
+   * 2026-12-25: a page of Settings. Settings opens it, and search and its own
+   * address still find it; the menu does not list it.
+   */
+  inSettings?: boolean;
 }
 
 export interface Group {
@@ -321,7 +326,7 @@ export const GROUPS: readonly Group[] = [
       },
       {
         href: "/connections",
-        label: "Connections",
+        label: "Connected platforms",
         feature: "nav.connections",
         rail: true,
         count: connectionsCount,
@@ -330,20 +335,38 @@ export const GROUPS: readonly Group[] = [
       { href: "/history", label: "History", feature: "nav.history", rail: true },
       { href: "/mode", label: "How Lex works", feature: "nav.mode" },
       { href: "/billing", label: "Plan and billing", feature: "nav.billing" },
-      { href: "/settings/mandates", label: "Firms with access", feature: "nav.mandates" },
-      { href: "/settings/data", label: "Erase this business", feature: "nav.erasure" },
       { href: "/partner", label: "Partner console", feature: "nav.partner" },
+      // 2026-12-25: one entry for every setting (it was five): the weekly
+      // summary, warnings, phone notifications and areas on the page itself,
+      // the rest as its pages below.
+      { href: "/settings", label: "Settings", feature: "nav.settings" },
+      // L-1: the language you read, and the business's language and currency.
+      {
+        href: "/settings/language",
+        label: "Language and currency",
+        feature: "nav.language",
+        inSettings: true,
+      },
       {
         href: "/settings/team",
         label: "Team access",
         feature: "nav.team_access",
         // Idea 52: who can sign in — there is a team once someone has signed up.
         appliesTo: (c) => c.access?.signed_in === true,
+        inSettings: true,
       },
-      // 2026-11-15: the weekly summary, phone alerts and module switches, moved from Watching.
-      { href: "/settings/alerts", label: "Alerts and modules", feature: "nav.alerts" },
-      // L-1: the language you read, and the business's language and currency.
-      { href: "/settings/language", label: "Language and currency", feature: "nav.language" },
+      {
+        href: "/settings/mandates",
+        label: "Accountants and agencies",
+        feature: "nav.mandates",
+        inSettings: true,
+      },
+      {
+        href: "/settings/data",
+        label: "Delete this business",
+        feature: "nav.erasure",
+        inSettings: true,
+      },
     ],
   },
 ];
@@ -390,20 +413,26 @@ export function onItem(path: string, item: Pick<Item, "href" | "pages">): boolea
   return matches(path, item.href) || (item.pages ?? []).some((p) => matches(path, p));
 }
 
+/** Pure: the items a menu lists for a group: all but the pages of Settings. */
+export function menuItems(group: Group): Item[] {
+  return group.items.filter((i) => !i.inSettings);
+}
+
 /**
  * Pure: the items the rail lists first for a group — its main screens, plus
  * the screen open now if it is one of the others. A group with no main
  * screen marked lists them all (Grow: four screens of equal weight).
  */
 export function railItems(group: Group, path: string): Item[] {
-  if (!group.items.some((i) => i.rail)) return group.items;
-  return group.items.filter((i) => i.rail === true || onItem(path, i));
+  const items = menuItems(group);
+  if (!items.some((i) => i.rail)) return items;
+  return items.filter((i) => i.rail === true || onItem(path, i));
 }
 
 /** Pure: the screens a group keeps behind "more": the rest, once `railItems` are listed. */
 export function railMore(group: Group, path: string): Item[] {
   const first = railItems(group, path);
-  return group.items.filter((i) => !first.includes(i));
+  return menuItems(group).filter((i) => !first.includes(i));
 }
 
 /** Screens that already carry the emergency stop in their own body. */
@@ -651,7 +680,7 @@ function BusinessLinks({
   const who = roleKey(access);
   return (
     <>
-      {group?.items.map((i) => {
+      {(group ? menuItems(group) : []).map((i) => {
         const active = onItem(path, i);
         const c = counts && i.count ? i.count(counts, words) : null;
         if (group && waitsForSetUp(group.key, i, counts)) {
@@ -871,7 +900,7 @@ export function Rail({
           </span>
         </div>
         {groups.map((g, i) => {
-          const listed = full.includes(g.key) ? g.items : railItems(g, path);
+          const listed = full.includes(g.key) ? menuItems(g) : railItems(g, path);
           const more = full.includes(g.key) ? [] : railMore(g, path);
           const shown = open[g.key] === true;
           return (

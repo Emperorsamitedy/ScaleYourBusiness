@@ -102,7 +102,7 @@ export const GUIDE: readonly GuideScreen[] = [
     place: "Insights",
     what: "A forecast of cash week by week from your bank statement and what is known to come in and go out, if sales are slow and if they are good: the lowest point ahead and any week that runs short.",
     how: [
-      "To bring it up to date: import a newer bank statement on Connections, under Your own files. When it starts from a balance you gave, the link Update today's balance asks for it again.",
+      "To bring it up to date: import a newer bank statement on Connected platforms, under Your own files. When it starts from a balance you gave, the link Update today's balance asks for it again.",
       "To set the least you want to keep in the account: Cash flow has a link to that question when none is stated; a week under that line is marked Under that amount, and a week that can go below zero is marked Overdrawn.",
       "Public holidays in the weeks ahead are named under the week they fall in, with the law they come from under the table. They change no figure. They show for a business whose country is on the Fact sheet and has a calendar here (Hungary so far); another country is told there is no calendar yet.",
     ],
@@ -120,7 +120,7 @@ export const GUIDE: readonly GuideScreen[] = [
     name: "Team cover",
     place: "Insights",
     what: "Hours of cover by role against how busy each hour is. It is off until switched on, and it is by role, never about a person.",
-    how: ["To switch it on: Alerts and modules, the last row of Modules."],
+    how: ["To switch it on: Settings, the last row of Modules."],
   },
   {
     route: "/patterns",
@@ -266,14 +266,14 @@ export const GUIDE: readonly GuideScreen[] = [
   {
     route: "/connections",
     nav: "connections",
-    name: "Connections",
+    name: "Connected platforms",
     place: "Your business (the left bar, under the business's own name)",
     what: "In three parts: what ScaleX reads (a shop, payments, ads, analytics), your own files (bookings, a bank statement), and what it may change.",
     how: [
-      "To connect a source: Connections, What I read, pick the source and sign in on its own page. Reading never changes anything there.",
-      "To let ScaleX post or change something: Connections, What I may change, and grant that one permission. It is separate from reading, and every change still needs your yes.",
-      "To import bookings or a bank statement: Connections, Your own files.",
-      "No Facebook Page or professional Instagram account yet: Connections, What I may change, the set-up guide. ScaleX cannot create one for you (no app may), so it gives you what to type from your fact sheet and you make it on Facebook and Instagram yourself. It never asks for your password there, and the guide is free.",
+      "To connect a source: Connected platforms, What I read, pick the source and sign in on its own page. Reading never changes anything there.",
+      "To let ScaleX post or change something: Connected platforms, What I may change, and grant that one permission. It is separate from reading, and every change still needs your yes.",
+      "To import bookings or a bank statement: Connected platforms, Your own files.",
+      "No Facebook Page or professional Instagram account yet: Connected platforms, What I may change, the set-up guide. ScaleX cannot create one for you (no app may), so it gives you what to type from your fact sheet and you make it on Facebook and Instagram yourself. It never asks for your password there, and the guide is free.",
     ],
   },
   {
@@ -316,40 +316,44 @@ export const GUIDE: readonly GuideScreen[] = [
     route: "/settings/team",
     nav: "team_access",
     name: "Team access",
-    place: "Your business (the left bar, under the business's own name)",
+    place: "Your business (the left bar, under the business's own name), then Settings",
     what: "Who else may use this business in ScaleX, and as what: owner, manager or viewer.",
-    how: ["To invite someone: Team access, enter their email and their role; they get a link."],
+    how: [
+      "To invite someone: Settings, Team access, enter their email and their role; they get a link.",
+    ],
   },
   {
-    route: "/settings/alerts",
-    nav: "alerts",
-    name: "Alerts and modules",
+    route: "/settings",
+    nav: "settings",
+    name: "Settings",
     place: "Your business (the left bar, under the business's own name)",
-    what: "Which alerts reach you and where (the phone, email, the weekly summary), and which modules are switched on.",
+    what: "The weekly summary, warnings by email, phone notifications and the modules, and the way to language and currency, team access, accountants and agencies, and deleting the business.",
     how: [
-      'To get, or stop, an email the day a cash or stock warning appears: Alerts and modules, the Weekly email card, "email me a warning the day it appears".',
+      'To get, or stop, an email the day a warning appears (money, stock, a goal, a season): Settings, Weekly summary, "Email me a warning the day it appears".',
+      "To get notifications on a phone: open Settings on that phone, Phone notifications, Switch on for this device.",
     ],
   },
   {
     route: "/settings/language",
     nav: "language",
     name: "Language and currency",
-    place: "Your business (the left bar, under the business's own name)",
+    place: "Your business (the left bar, under the business's own name), then Settings",
     what: "Your own language, and the business's language and currency.",
   },
   {
     route: "/settings/mandates",
     nav: "mandates",
-    name: "Firms with access",
-    place: "Your business (the left bar, under the business's own name)",
-    what: "The accountants or firms you allowed to see this business, and taking that back.",
+    name: "Accountants and agencies",
+    place: "Your business (the left bar, under the business's own name), then Settings",
+    what: "The accountants or agencies you allowed to help with this business, what each may do, and taking that back.",
   },
   {
     route: "/settings/data",
     nav: "erasure",
-    name: "Erase this business",
-    place: "Your business (the left bar, under the business's own name)",
-    what: "Asking for this business's data to be erased.",
+    name: "Delete this business",
+    place:
+      "Your business (the left bar, under the business's own name), then Settings, its last line",
+    what: "Asking for this business and its data to be deleted.",
   },
   {
     route: "/partner",
@@ -386,7 +390,7 @@ export const GUIDE: readonly GuideScreen[] = [
 
 /** Things that are not one screen. */
 const EVERYWHERE: readonly string[] = [
-  "The four places at the top of every screen are Home, Decisions, Insights and Grow. Customer list, Reviews, Abandoned carts, Business deals and Messages are under Grow, and All tools lists every Grow tool on one page. The business's own screens (Fact sheet, Connections, the statement, History and the settings) are in the left bar, under the business's own name.",
+  "The four places at the top of every screen are Home, Decisions, Insights and Grow. Customer list, Reviews, Abandoned carts, Business deals and Messages are under Grow, and All tools lists every Grow tool on one page. The business's own screens (Fact sheet, Connected platforms, the statement, History and Settings) are in the left bar, under the business's own name.",
   "Search, at the top (Ctrl K), finds any screen by name.",
   "Stop everything, at the top right of every screen, halts at once whatever ScaleX is doing or about to do.",
   "Lex only ever drafts: a change to a setting or a fact is a card you confirm, and anything that acts outside ScaleX is a proposal you approve.",

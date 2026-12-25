@@ -6,7 +6,7 @@
 // is actually on record, and nothing else.
 
 import "dotenv/config";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
@@ -21,7 +21,7 @@ import {
 import type { OwnerEmail, OwnerEmailOutcome } from "../auth/email";
 import { bootstrapIntake } from "../intake/service";
 import { setSummaryPref, stopSummaries, stopToken, viewStop } from "./prefs";
-import { runWeeklySummaries } from "./run";
+import { SUMMARY_SENT_KIND, runWeeklySummaries } from "./run";
 import { isoWeek } from "./week";
 
 process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
@@ -146,6 +146,67 @@ describe("I-42 — once per account per week", () => {
       .from(weeklySummaries)
       .where(eq(weeklySummaries.account_id, b.account_id));
     expect(row?.status).toBe("unknown");
+  });
+});
+
+describe("TASKS-TEDI 27 — the app says the summary was sent", () => {
+  const notes = (profileId: string) =>
+    db
+      .select({ detail: watchActivity.detail, meta: watchActivity.meta })
+      .from(watchActivity)
+      .where(
+        and(eq(watchActivity.profile_id, profileId), eq(watchActivity.kind, SUMMARY_SENT_KIND)),
+      );
+
+  it("one line per sent summary, however often the cron fires", async () => {
+    const b = await business();
+    const fake = fakeSender();
+    const scope = { accountIds: [b.account_id], send: fake.send, origin: ORIGIN };
+    await runWeeklySummaries(NOW, scope);
+    await runWeeklySummaries(NOW, scope);
+    const rows = await notes(b.profile_id);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      detail: "The week's summary was sent to you by email.",
+      meta: { iso_week: isoWeek(NOW) },
+    });
+
+    // Next week's email doesn't report last week's as news: a quiet week stays quiet.
+    await runWeeklySummaries(new Date(NOW.getTime() + 7 * 86_400_000), scope);
+    expect(fake.sent[1]?.subject).toBe("Your week with ScaleX: a quiet one");
+    expect(await notes(b.profile_id)).toHaveLength(2);
+  });
+
+  it("none when it was refused, may not have gone, is switched off or can't be sent", async () => {
+    const outcomes: OwnerEmailOutcome[] = [
+      { kind: "refused", status: 422 },
+      { kind: "unknown", why: "Resend answered 503" },
+    ];
+    for (const outcome of outcomes) {
+      const b = await business();
+      await runWeeklySummaries(NOW, {
+        accountIds: [b.account_id],
+        origin: ORIGIN,
+        send: async () => outcome,
+      });
+      expect(await notes(b.profile_id), outcome.kind).toHaveLength(0);
+    }
+    const off = await business();
+    await setSummaryPref(off.user_id!, false);
+    const unset = await business();
+    const fake = fakeSender();
+    await runWeeklySummaries(NOW, {
+      accountIds: [off.account_id],
+      origin: ORIGIN,
+      send: fake.send,
+    });
+    await runWeeklySummaries(NOW, {
+      accountIds: [unset.account_id],
+      origin: null,
+      send: fake.send,
+    });
+    expect(await notes(off.profile_id)).toHaveLength(0);
+    expect(await notes(unset.profile_id)).toHaveLength(0);
   });
 });
 

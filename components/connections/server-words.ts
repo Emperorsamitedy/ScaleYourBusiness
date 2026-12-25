@@ -113,9 +113,11 @@ function englishAt(path: string): [string, string][] {
 
 /** Pure: a stored sentence's key and values, when SYB's English for them is exactly it. */
 export function parseServer(
-  stored: string,
+  written: string,
 ): { key: string; values: Record<string, string | number> } | null {
   const tr = english();
+  // The page was called Connections until 2026-12-25, and rows stored then say so.
+  const stored = written.replace(/\bon Connections\b/g, "on Connected platforms");
   for (const shape of allShapes()) {
     const m = shape.re.exec(stored);
     if (!m) continue;

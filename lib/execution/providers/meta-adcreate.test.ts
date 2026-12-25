@@ -763,7 +763,9 @@ describe("P3-54 — the proposal", () => {
     expect(
       await proposeAdRun(b.profile_id, { item_id: b.item_id, limitLlm: noLimits }),
     ).toMatchObject({
-      skipped: expect.stringMatching(/reconnect it on Connections to agree to the new wording/),
+      skipped: expect.stringMatching(
+        /reconnect it on Connected platforms to agree to the new wording/,
+      ),
     });
   });
 });

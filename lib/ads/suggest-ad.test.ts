@@ -200,7 +200,7 @@ describe("P3-54b — suggestAdRun", () => {
     await b.item("Newest, no media", null, "2026-11-28T10:00:00Z");
     const out = await suggestAdRun(b.profile_id, { now: NOW, limitLlm: noLimits });
     // The fixture holds no meta_ads execute connection: proposeAdRun refuses, by name.
-    expect(out).toEqual({ skipped: "connect Meta ad management on Connections first" });
+    expect(out).toEqual({ skipped: "connect Meta ad management on Connected platforms first" });
   });
 
   it("with nothing ready to run, says so", async () => {

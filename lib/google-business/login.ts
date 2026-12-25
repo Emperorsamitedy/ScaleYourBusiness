@@ -77,7 +77,7 @@ export class GoogleLoginError extends ExecutionConnectionError {
 }
 
 const START_AGAIN =
-  "That Google sign-in expired or was already used. Start again from Connections.";
+  "That Google sign-in expired or was already used. Start again from Connected platforms.";
 
 /* ── configuration ─────────────────────────────────────────────────── */
 

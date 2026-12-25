@@ -166,7 +166,7 @@ export function tiktokFailureSentence(
 ): string {
   switch (kind) {
     case "auth":
-      return "TikTok didn't accept ScaleX's access. It may have been revoked: reconnect TikTok on Connections.";
+      return "TikTok didn't accept ScaleX's access. It may have been revoked: reconnect TikTok on Connected platforms.";
     case "permission":
       return "TikTok says ScaleX's access can't do that on this ad account. Reconnect TikTok and allow the listed permissions.";
     case "rate_limit":

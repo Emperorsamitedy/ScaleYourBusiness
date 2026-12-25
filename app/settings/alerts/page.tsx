@@ -1,16 +1,8 @@
-// /settings/alerts — Your business · Alerts and modules (2026-11-15): the
-// module switches, the weekly summary and phone alerts, moved here from
-// the foot of Watching so that screen says only what is being watched.
+// /settings/alerts — the address of "Alerts and modules" until 2026-12-25, when
+// it became Settings. Emails already sent link here, so it leads there.
 
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { WatchSettingsScreen } from "../../../components/watch/WatchScreen";
+import { redirect } from "next/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("alerts.meta");
-  return { title: t("title") };
-}
-
-export default function AlertsPage() {
-  return <WatchSettingsScreen />;
+export default function AlertsPage(): never {
+  redirect("/settings");
 }

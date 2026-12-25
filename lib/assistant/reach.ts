@@ -403,7 +403,7 @@ export const REACH: readonly ReachEntry[] = [
   {
     id: "connections",
     route: "/connections",
-    screen: "Connections",
+    screen: "Connected platforms",
     read_action: null,
     load: async ({ accountId }) => {
       const { listConnections } = await import("../connectors/service");

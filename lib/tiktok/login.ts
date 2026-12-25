@@ -73,7 +73,7 @@ export class TikTokLoginError extends ExecutionConnectionError {
 }
 
 const START_AGAIN =
-  "That TikTok sign-in expired or was already used. Start again from Connections.";
+  "That TikTok sign-in expired or was already used. Start again from Connected platforms.";
 
 export function tiktokPhraseMatches(typed: string): boolean {
   return typed.trim().toLowerCase() === TIKTOK_PHRASE;

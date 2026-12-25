@@ -1,6 +1,6 @@
 "use client";
 
-// Phone alerts — idea 53 (I-53.2), beside the weekly email on /watch.
+// Phone alerts — idea 53 (I-53.2), on /settings.
 //
 // Switching on asks the browser for permission from the tap itself (Apple:
 // call the subscribe method immediately from the gesture's handler; MDN:
@@ -204,8 +204,8 @@ export function PhoneAlertsCard() {
   const canSwitch = view.signed_in && view.configured && where === "ok" && !mine;
 
   return (
-    <SheetCard label={t("label")} title={t("title")}>
-      <WhyFold className="wt-fold">{t("lede", { from: QUIET_FROM, to: QUIET_TO })}</WhyFold>
+    <SheetCard title={t("label")}>
+      <p className="wt-why">{t("lede", { from: QUIET_FROM, to: QUIET_TO })}</p>
       {status && <p className="wt-why">{status}</p>}
       {canSwitch && (
         <p className="wt-why">
@@ -245,6 +245,7 @@ export function PhoneAlertsCard() {
           {note}
         </p>
       )}
+      <WhyFold className="wt-fold">{t("how")}</WhyFold>
     </SheetCard>
   );
 }

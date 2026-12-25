@@ -48,7 +48,10 @@ export default async function StopSummaryPage({ params }: { params: Promise<{ to
               {t("stopped.title")}
             </h1>
             <p className="prose">
-              {t.rich("stopped.body", { watch: (chunks) => <Link href="/watch">{chunks}</Link> })}
+              {t.rich("stopped.body", {
+                watch: (chunks) => <Link href="/watch">{chunks}</Link>,
+                settings: (chunks) => <Link href="/settings">{chunks}</Link>,
+              })}
             </p>
           </>
         ) : (

@@ -239,12 +239,13 @@ export function dbGoogleAdsBackend(opts: { now?: () => Date } = {}): GoogleAdsBa
       const row = await activeExecutionConnection(accountId, "google_ads");
       if (!row) {
         return {
-          refused: "Google Ads isn't connected. Connect it on Connections; nothing was changed.",
+          refused:
+            "Google Ads isn't connected. Connect it on Connected platforms; nothing was changed.",
         };
       }
       if (row.status !== "connected") {
         return {
-          refused: `The Google Ads connection is ${row.status}. Reconnect it on Connections; nothing was changed.`,
+          refused: `The Google Ads connection is ${row.status}. Reconnect it on Connected platforms; nothing was changed.`,
         };
       }
       const secret = readGoogleAdsSecret(executionSecret(row));
@@ -261,7 +262,7 @@ export function dbGoogleAdsBackend(opts: { now?: () => Date } = {}): GoogleAdsBa
       } catch {
         return {
           refused:
-            "Google no longer accepts ScaleX's Google Ads access. Reconnect it on Connections; nothing was changed.",
+            "Google no longer accepts ScaleX's Google Ads access. Reconnect it on Connected platforms; nothing was changed.",
         };
       }
     },
@@ -336,12 +337,12 @@ export function dbTikTokAdsBackend(opts: { now?: () => Date } = {}): TikTokAdsBa
       if (!row) {
         return {
           refused:
-            "TikTok ad management isn't connected. Connect it on Connections; nothing was changed.",
+            "TikTok ad management isn't connected. Connect it on Connected platforms; nothing was changed.",
         };
       }
       if (row.status !== "connected") {
         return {
-          refused: `The TikTok ad connection is ${row.status}. Reconnect it on Connections; nothing was changed.`,
+          refused: `The TikTok ad connection is ${row.status}. Reconnect it on Connected platforms; nothing was changed.`,
         };
       }
       return parseTikTokCredential(executionSecret(row));
@@ -363,12 +364,12 @@ export function dbAdsBackend(opts: { now?: () => Date } = {}): AdsBackend {
       if (!row) {
         return {
           refused:
-            "Meta ad management isn't connected. Connect it on Connections; nothing was changed.",
+            "Meta ad management isn't connected. Connect it on Connected platforms; nothing was changed.",
         };
       }
       if (row.status !== "connected") {
         return {
-          refused: `The Meta ad connection is ${row.status}. Reconnect it on Connections; nothing was changed.`,
+          refused: `The Meta ad connection is ${row.status}. Reconnect it on Connected platforms; nothing was changed.`,
         };
       }
       return parseMetaExecutionCredential(executionSecret(row), "meta_ads");

@@ -44,7 +44,7 @@ import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
 import type { CnTab } from "./patch";
-import { headline, lastRead, tabCounts, tabFromSearch } from "./patch";
+import { PLATFORM_GROUPS, headline, inGroup, lastRead, tabCounts, tabFromSearch } from "./patch";
 import "../../app/connections.css";
 import { useRole } from "../auth/RoleContext";
 import type {
@@ -1086,100 +1086,113 @@ export function ConnectionsScreen() {
                     </th>
                   </tr>
                 </thead>
-                <tbody>
-                  {rows.map((r) => {
-                    const c = r.connection;
-                    const isOpen = open === r.id;
-                    const canConnect = c === null && r.provider !== null;
-                    const panelId = `cn-row-${r.id}`;
-                    return (
-                      <Fragment key={r.id}>
-                        <tr id={`cn-src-${r.id}`} className={isOpen ? "on" : undefined}>
-                          <th scope="row" className="cn-name" data-label={t("panel.source")}>
-                            {r.label}
-                          </th>
-                          <td className="cn-gives" data-label={t("panel.gives")}>
-                            {r.gives}
-                          </td>
-                          <td className="cn-c" data-label={t("panel.read")}>
-                            <ReadBox c={c} />
-                          </td>
-                          <td className="cn-c" data-label={t("panel.write")}>
-                            <span className="cn-dash" aria-hidden="true">
-                              -
-                            </span>
-                            <span className="sr-only">{t("panel.writeNever")}</span>
-                          </td>
-                          <td className="num cn-last" data-label={t("panel.lastRead")}>
-                            {lastRead(c?.last_sync_at ?? null, now, locale)}
-                            {c !== null && c.status !== "connected" && (
-                              <span className={`word ${c.status === "failed" ? "alarm" : "drift"}`}>
-                                {statusWord(t, c.status)}
-                              </span>
-                            )}
-                          </td>
-                          <td className="cn-act">
-                            {(c !== null || canConnect) && (
-                              <button
-                                type="button"
-                                className="prop-btn"
-                                aria-expanded={isOpen}
-                                aria-controls={panelId}
-                                onClick={() => {
-                                  setOpen(isOpen ? null : r.id);
-                                  setConfirming(null);
-                                }}
-                              >
-                                {isOpen ? (
-                                  t("panel.close")
-                                ) : c !== null ? (
-                                  t("panel.settings")
-                                ) : (
-                                  <>
-                                    {t("panel.connect")} <span aria-hidden="true">→</span>
-                                  </>
+                {PLATFORM_GROUPS.map((group) => {
+                  const listed = inGroup(rows, group);
+                  if (listed.length === 0) return null;
+                  return (
+                    <tbody key={group}>
+                      <tr className="cn-group">
+                        <th colSpan={6} scope="rowgroup">
+                          {t(`group.${group}`)}
+                        </th>
+                      </tr>
+                      {listed.map((r) => {
+                        const c = r.connection;
+                        const isOpen = open === r.id;
+                        const canConnect = c === null && r.provider !== null;
+                        const panelId = `cn-row-${r.id}`;
+                        return (
+                          <Fragment key={r.id}>
+                            <tr id={`cn-src-${r.id}`} className={isOpen ? "on" : undefined}>
+                              <th scope="row" className="cn-name" data-label={t("panel.source")}>
+                                {r.label}
+                              </th>
+                              <td className="cn-gives" data-label={t("panel.gives")}>
+                                {r.gives}
+                              </td>
+                              <td className="cn-c" data-label={t("panel.read")}>
+                                <ReadBox c={c} />
+                              </td>
+                              <td className="cn-c" data-label={t("panel.write")}>
+                                <span className="cn-dash" aria-hidden="true">
+                                  -
+                                </span>
+                                <span className="sr-only">{t("panel.writeNever")}</span>
+                              </td>
+                              <td className="num cn-last" data-label={t("panel.lastRead")}>
+                                {lastRead(c?.last_sync_at ?? null, now, locale)}
+                                {c !== null && c.status !== "connected" && (
+                                  <span
+                                    className={`word ${c.status === "failed" ? "alarm" : "drift"}`}
+                                  >
+                                    {statusWord(t, c.status)}
+                                  </span>
                                 )}
-                                <span className="sr-only"> {r.label}</span>
-                              </button>
+                              </td>
+                              <td className="cn-act">
+                                {(c !== null || canConnect) && (
+                                  <button
+                                    type="button"
+                                    className="prop-btn"
+                                    aria-expanded={isOpen}
+                                    aria-controls={panelId}
+                                    onClick={() => {
+                                      setOpen(isOpen ? null : r.id);
+                                      setConfirming(null);
+                                    }}
+                                  >
+                                    {isOpen ? (
+                                      t("panel.close")
+                                    ) : c !== null ? (
+                                      t("panel.settings")
+                                    ) : (
+                                      <>
+                                        {t("panel.connect")} <span aria-hidden="true">→</span>
+                                      </>
+                                    )}
+                                    <span className="sr-only"> {r.label}</span>
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+                            {isOpen && (
+                              <tr className="cn-open" id={panelId}>
+                                <td colSpan={6}>
+                                  {c !== null ? (
+                                    <SourceSettings
+                                      connection={c}
+                                      busy={busy === c.id}
+                                      confirming={confirming === c.id}
+                                      progress={
+                                        progress?.id === c.id && progress.from === "row"
+                                          ? progress
+                                          : null
+                                      }
+                                      note={rowNote?.id === c.id ? rowNote.text : null}
+                                      onSync={() => void syncNow(c, "row")}
+                                      onAskDisconnect={() => setConfirming(c.id)}
+                                      onCancel={() => setConfirming(null)}
+                                      onDisconnect={() => void disconnectOne(c)}
+                                    />
+                                  ) : r.provider !== null ? (
+                                    <ConnectPanel
+                                      provider={r.provider}
+                                      onConnected={async (message) => {
+                                        setNotice(message);
+                                        setOpen(null);
+                                        await load();
+                                      }}
+                                    />
+                                  ) : null}
+                                </td>
+                              </tr>
                             )}
-                          </td>
-                        </tr>
-                        {isOpen && (
-                          <tr className="cn-open" id={panelId}>
-                            <td colSpan={6}>
-                              {c !== null ? (
-                                <SourceSettings
-                                  connection={c}
-                                  busy={busy === c.id}
-                                  confirming={confirming === c.id}
-                                  progress={
-                                    progress?.id === c.id && progress.from === "row"
-                                      ? progress
-                                      : null
-                                  }
-                                  note={rowNote?.id === c.id ? rowNote.text : null}
-                                  onSync={() => void syncNow(c, "row")}
-                                  onAskDisconnect={() => setConfirming(c.id)}
-                                  onCancel={() => setConfirming(null)}
-                                  onDisconnect={() => void disconnectOne(c)}
-                                />
-                              ) : r.provider !== null ? (
-                                <ConnectPanel
-                                  provider={r.provider}
-                                  onConnected={async (message) => {
-                                    setNotice(message);
-                                    setOpen(null);
-                                    await load();
-                                  }}
-                                />
-                              ) : null}
-                            </td>
-                          </tr>
-                        )}
-                      </Fragment>
-                    );
-                  })}
-                </tbody>
+                          </Fragment>
+                        );
+                      })}
+                    </tbody>
+                  );
+                })}
               </table>
             </div>
             <footer className="cs-foot cn-foot">
@@ -1224,7 +1237,8 @@ export function ConnectionsScreen() {
             </p>
           )}
           {/* P3-20h: write access, visibly apart from everything above. */}
-          {exec !== null && <ExecutionSection view={exec} onChanged={loadExec} />}
+          <h2 className="cn-group-title">{t("group.social")}</h2>
+          {exec !== null && <ExecutionSection view={exec} group="social" onChanged={loadExec} />}
 
           {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}
           {instagram !== null && (
@@ -1236,11 +1250,32 @@ export function ConnectionsScreen() {
             />
           )}
 
-          {/* P4-15: campaign email — no token of yours, SYB's own email service, your consent. */}
-          {email !== null && <EmailCampaignSection view={email} onChanged={loadEmail} />}
-
-          {/* The four with no note beside them: two to a row. */}
           <div className="cn-pairs">
+            {/* 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit. */}
+            {tiktok !== null && (
+              <TikTokPostingSection
+                view={tiktok}
+                onChanged={async () => {
+                  await Promise.all([loadTiktok(), loadExec()]);
+                }}
+              />
+            )}
+
+            {/* TikTok Ads — reading and acting are one TikTok permission list, so one consent. */}
+            {ttads !== null && (
+              <TikTokAdsSection
+                view={ttads}
+                onChanged={async () => {
+                  await Promise.all([loadTtads(), loadExec(), load()]);
+                }}
+              />
+            )}
+          </div>
+
+          <h2 className="cn-group-title">{t("group.other")}</h2>
+          <div className="cn-pairs">
+            {exec !== null && <ExecutionSection view={exec} group="other" onChanged={loadExec} />}
+
             {/* I-45a: Google Business Profile — a permission that can write, used only to read reviews. */}
             {google !== null && (
               <GoogleBusinessSection
@@ -1248,16 +1283,6 @@ export function ConnectionsScreen() {
                 onChanged={async () => {
                   // The headline counts every write consent, so it re-reads too.
                   await Promise.all([loadGoogle(), loadExec()]);
-                }}
-              />
-            )}
-
-            {/* 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit. */}
-            {tiktok !== null && (
-              <TikTokPostingSection
-                view={tiktok}
-                onChanged={async () => {
-                  await Promise.all([loadTiktok(), loadExec()]);
                 }}
               />
             )}
@@ -1272,15 +1297,8 @@ export function ConnectionsScreen() {
               />
             )}
 
-            {/* TikTok Ads — reading and acting are one TikTok permission list, so one consent. */}
-            {ttads !== null && (
-              <TikTokAdsSection
-                view={ttads}
-                onChanged={async () => {
-                  await Promise.all([loadTtads(), loadExec(), load()]);
-                }}
-              />
-            )}
+            {/* P4-15: campaign email — no token of yours, SYB's own email service, your consent. */}
+            {email !== null && <EmailCampaignSection view={email} onChanged={loadEmail} />}
           </div>
         </fieldset>
       </TabPanel>

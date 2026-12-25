@@ -11,6 +11,7 @@ import {
   connectionsCount,
   groupFor,
   groupHome,
+  menuItems,
   onItem,
   placeFor,
   placeGroups,
@@ -26,7 +27,7 @@ import {
   waitsForSetUp,
 } from "./AppFrame";
 import en from "../../messages/en.json";
-import { BusinessKicker } from "./BusinessKicker";
+import { BusinessKicker, SettingsKicker } from "./BusinessKicker";
 import { BusinessNameProvider } from "./NavContext";
 import { PLACE_ICONS, SCREEN_ICONS } from "./nav-icons";
 
@@ -469,7 +470,7 @@ describe("the left column as drawn (2026-12-25)", () => {
 
   it("writes every screen's name beside its icon, on the report too, with nothing to fold it", () => {
     const out = draw();
-    for (const name of ["Report", "Watching", "Fact sheet", "Connections"])
+    for (const name of ["Report", "Watching", "Fact sheet", "Connected platforms"])
       expect(out).toContain(`<span class="sx-item-label">${name}</span>`);
     expect(out).not.toMatch(/sx-fold|rail-folded|data-tip/);
   });
@@ -494,19 +495,50 @@ describe("the left column as drawn (2026-12-25)", () => {
   });
 
   it("puts the business's own name above its screens' headings", () => {
-    const kicker = (name: string | null) =>
+    const kicker = (
+      name: string | null,
+      line = createElement(BusinessKicker, { screen: "mode" }),
+    ) =>
       renderToStaticMarkup(
         createElement(
           NextIntlClientProvider,
           { locale: "en", messages: en, timeZone: "UTC" } as never,
-          createElement(
-            BusinessNameProvider,
-            { value: name },
-            createElement(BusinessKicker, { screen: "mandates" }),
-          ),
+          createElement(BusinessNameProvider, { value: name }, line),
         ),
       ).replace(/<[^>]+>/g, "");
-    expect(kicker("Fernhill Ceramics")).toBe("Fernhill Ceramics · Firms with access");
-    expect(kicker(null)).toBe("Your business · Firms with access");
+    expect(kicker("Fernhill Ceramics")).toBe("Fernhill Ceramics · How Lex works");
+    expect(kicker(null)).toBe("Your business · How Lex works");
+    // Settings' own heading says its name; its pages say where they sit, never their own name twice.
+    expect(kicker("Fernhill Ceramics", createElement(BusinessKicker))).toBe("Fernhill Ceramics");
+    expect(kicker("Fernhill Ceramics", createElement(SettingsKicker))).toBe(
+      "Fernhill Ceramics · Settings",
+    );
+  });
+
+  it("lists Settings once, and none of its pages; they keep their address, frame and search", () => {
+    const business = GROUPS.find((g) => g.key === "business")!;
+    const pages = business.items.filter((i) => i.inSettings).map((i) => i.href);
+    expect(pages).toEqual([
+      "/settings/language",
+      "/settings/team",
+      "/settings/mandates",
+      "/settings/data",
+    ]);
+    const listed = menuItems(business).map((i) => i.href);
+    expect(listed.filter((h) => h.startsWith("/settings"))).toEqual(["/settings"]);
+    for (const page of pages) {
+      expect(showsNav(page), page).toBe(true);
+      // The menu shows where the reader is: on Settings, never the page itself.
+      const open = railItems(business, page).filter((i) => onItem(page, i));
+      expect(
+        open.map((i) => i.href),
+        page,
+      ).toEqual(["/settings"]);
+      expect(railMore(business, page).map((i) => i.href)).not.toContain(page);
+    }
+    // Another screen of the business is not Settings.
+    expect(railItems(business, "/history").map((i) => i.href)).not.toContain("/settings");
+    const drawn = draw({});
+    expect(drawn).not.toContain("Delete this business");
   });
 });

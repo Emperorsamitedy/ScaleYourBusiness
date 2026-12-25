@@ -188,7 +188,7 @@ function refusal(status: number, body: unknown): InstagramRequestError {
   }
   return new InstagramRequestError(
     auth
-      ? "Instagram refused the sign-in: it expired or was withdrawn. Sign in with Instagram again on Connections."
+      ? "Instagram refused the sign-in: it expired or was withdrawn. Sign in with Instagram again on Connected platforms."
       : "Instagram refused the request.",
     auth ? 422 : 502,
     auth,

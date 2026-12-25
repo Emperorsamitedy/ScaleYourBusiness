@@ -2,8 +2,8 @@
 
 // /settings/language — Your business · Language and currency (L-1).
 //
-// Two cards. "You": the language this person reads SYB in — anyone's own
-// choice, whatever their role. "This business": the language its
+// Two cards. "Your language": the one this person reads SYB in — anyone's own
+// choice, whatever their role. The business's, under its own name: the language its
 // customers will read and the currency every figure is in — an owner's;
 // anyone else sees them and is told who can change them. Saving refreshes
 // the page in place, so the screen speaks the new language at once.
@@ -15,7 +15,8 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { LANGUAGE_NAMES } from "../../lib/i18n/locales";
 import type { PickerData } from "../../lib/i18n/picker";
 import { Fold } from "../sheet/Fold";
-import { BusinessKicker } from "../nav/BusinessKicker";
+import { SettingsKicker } from "../nav/BusinessKicker";
+import { useBusinessName } from "../nav/NavContext";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { SaveRefusal } from "./LocalePicker";
 import {
@@ -35,6 +36,7 @@ export interface LocaleSettingsProps {
 export function LocaleSettings({ data, business }: LocaleSettingsProps) {
   const t = useTranslations();
   const router = useRouter();
+  const businessName = useBusinessName();
   const currencyId = useId();
   const [own, setOwn] = useState<AppLocale>(data.language);
   const [bizLanguage, setBizLanguage] = useState<AppLocale | null>(business?.language ?? null);
@@ -73,14 +75,15 @@ export function LocaleSettings({ data, business }: LocaleSettingsProps) {
 
   return (
     <main className="screen lp-screen">
-      <PageHead kicker={<BusinessKicker screen="language" />} title={t("locale.settings.title")} />
-      <SheetCard label={t("locale.settings.you")} title={t("locale.yourLanguage")}>
+      <PageHead kicker={<SettingsKicker />} title={t("locale.settings.title")} />
+      <SheetCard title={t("locale.yourLanguage")}>
         <LanguageChoice
           languages={data.languages}
           value={own}
           onChange={setOwn}
           disabled={busy !== null}
           legend={t("locale.yourLanguage")}
+          legendHidden
         />
         <div className="lp-actions">
           <button
@@ -100,7 +103,7 @@ export function LocaleSettings({ data, business }: LocaleSettingsProps) {
       </SheetCard>
 
       {business && bizLanguage && (
-        <SheetCard label={t("locale.settings.business")} title={t("locale.businessLanguage")}>
+        <SheetCard title={businessName ?? t("locale.settings.business")}>
           <LanguageChoice
             languages={bizLanguages}
             value={bizLanguage}

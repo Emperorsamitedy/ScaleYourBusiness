@@ -181,7 +181,7 @@ export interface TikTokFailure {
   pauses: boolean;
 }
 
-const RECONNECT = "Reconnect TikTok on Connections.";
+const RECONNECT = "Reconnect TikTok on Connected platforms.";
 
 /** Pure: one TikTok refusal, said once, for every screen and log line. */
 export function classifyTikTokError(httpStatus: number, code: string | null): TikTokFailure {

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { CN_TABS, gives, headline, lastRead, tabCounts, tabFromSearch } from "./patch";
+import {
+  CN_TABS,
+  gives,
+  headline,
+  inGroup,
+  lastRead,
+  platformGroup,
+  tabCounts,
+  tabFromSearch,
+} from "./patch";
 
 describe("gives", () => {
   it("takes each scope's subject from the registry's own words", () => {
@@ -15,6 +24,40 @@ describe("gives", () => {
     expect(gives([{ why: "Your orders." }, { why: "your orders, again" }, { why: "" }])).toBe(
       "Your orders",
     );
+  });
+});
+
+describe("the two groups of platforms (TASKS-TEDI 21)", () => {
+  const ids = (xs: { id: string }[]) => xs.map((x) => x.id);
+  const all = [
+    "stripe",
+    "shopify",
+    "woocommerce",
+    "ga4",
+    "meta_ads",
+    "search_console",
+    "square",
+  ].map((id) => ({ id }));
+  it("files Facebook, Instagram and TikTok under social media, whatever the permission", () => {
+    for (const id of ["meta_ads", "meta_publish", "instagram", "tiktok", "tiktok_ads"])
+      expect(platformGroup(id), id).toBe("social");
+  });
+  it("files everything else apart, a name that only looks alike included", () => {
+    for (const id of ["stripe", "shopify_write", "google_ads", "metabase", "email_campaign"])
+      expect(platformGroup(id), id).toBe("other");
+  });
+  it("lists payments, then shops, then analytics, and loses no platform", () => {
+    expect(ids(inGroup(all, "social"))).toEqual(["meta_ads"]);
+    expect(ids(inGroup(all, "other"))).toEqual([
+      "stripe",
+      "square",
+      "shopify",
+      "woocommerce",
+      "ga4",
+      "search_console",
+    ]);
+    // One with no place named still gets its row, at the end.
+    expect(ids(inGroup([{ id: "fixture" }, { id: "ga4" }], "other"))).toEqual(["ga4", "fixture"]);
   });
 });
 

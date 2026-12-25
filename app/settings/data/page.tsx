@@ -2,7 +2,7 @@
 
 import type { Metadata } from "next";
 import { PostForm } from "../../../components/partner/PostForm";
-import { BusinessKicker } from "../../../components/nav/BusinessKicker";
+import { SettingsKicker } from "../../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { resolveAccess } from "../../../lib/auth/access";
 import { erasureOf } from "../../../lib/compliance/erasure";
@@ -25,7 +25,7 @@ export default async function DataPage() {
     <main className="screen pg">
       {/* Once asked, the headline is the state: when, and what it already did. */}
       <PageHead
-        kicker={<BusinessKicker screen="erasure" />}
+        kicker={<SettingsKicker />}
         title={
           r
             ? tr("requested", { date: dayMonthYear(r.requested_at.slice(0, 10), locale) })

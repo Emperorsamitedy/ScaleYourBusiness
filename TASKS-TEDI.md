@@ -33,10 +33,10 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 - [~] 16. Sign out closer to the bottom of the screen
 - [~] 17. The business's own name wherever "Your business" is shown
 - [~] 18. The number beside Fact sheet counts open questions, not answers
-- [ ] 19. "Alerts and modules" becomes "Settings", with language, currency and the other settings inside
-- [ ] 20. "Erase" becomes "Delete", at the very bottom, not constantly in view
-- [ ] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
-- [ ] 22. No page scrolls through empty space (Firms, How Lex works)
+- [~] 19. "Alerts and modules" becomes "Settings", with language, currency and the other settings inside
+- [~] 20. "Erase" becomes "Delete", at the very bottom, not constantly in view
+- [~] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
+- [~] 22. No page scrolls through empty space (Firms, How Lex works)
 - [ ] 23. Space between the top bar and Home's question box
 - [ ] 24. Things reachable from more than one place, pages still spacious
 
@@ -44,18 +44,18 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 
 - [ ] 25. Open questions in the bell, with when each was asked; a count on the closed bell
 - [ ] 26. Reminders to connect the socials and tools they said they use, on the fact sheet too
-- [ ] 27. A notification when the week's summary was sent
+- [~] 27. A notification when the week's summary was sent
 - [ ] 28. A small red light where something is needed (quiet with reduced motion)
 
 ## Settings wording
 
-- [ ] 29. "Email me the week's summary"
-- [ ] 30. "Every Monday, next in X days"
-- [ ] 31. The warning email says what it warns about (money tight, stock running out)
-- [ ] 32. "Add a phone number to get notifications on WhatsApp as well."
-- [ ] 33. "When something new waits for your yes, your phone gets a notification. Nothing between 21:00 and 08:00, and at most one a day."
-- [ ] 34. Short, exact, direct words everywhere
-- [ ] 35. Language page: no doubled headings; "This business" is the business's name
+- [~] 29. "Email me the week's summary"
+- [~] 30. "Every Monday, next in X days"
+- [~] 31. The warning email says what it warns about (money tight, stock running out)
+- [~] 32. "Add a phone number to get notifications on WhatsApp as well."
+- [~] 33. "When something new waits for your yes, your phone gets a notification. Nothing between 21:00 and 08:00, and at most one a day."
+- [~] 34. Short, exact, direct words everywhere
+- [~] 35. Language page: no doubled headings; "This business" is the business's name
 
 ## The questions
 

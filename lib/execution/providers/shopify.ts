@@ -359,7 +359,7 @@ class ShopifyClient {
       }
       if (res.status !== 200) {
         throw new ShopifyChangeError(
-          "Shopify didn't accept ScaleX's store-changes app. Check the app is installed on the store, then reconnect it on Connections. Nothing was changed.",
+          "Shopify didn't accept ScaleX's store-changes app. Check the app is installed on the store, then reconnect it on Connected platforms. Nothing was changed.",
         );
       }
       const body = (await res.json().catch(() => null)) as {
@@ -434,7 +434,7 @@ class ShopifyClient {
       }
       if (res.status === 401 || res.status === 403) {
         throw new ShopifyChangeError(
-          "Shopify stopped accepting ScaleX's store-changes app. Reconnect it on Connections; nothing was changed.",
+          "Shopify stopped accepting ScaleX's store-changes app. Reconnect it on Connected platforms; nothing was changed.",
         );
       }
       if ((res.status === 429 || res.status >= 500) && attempt < MAX_ATTEMPTS) {

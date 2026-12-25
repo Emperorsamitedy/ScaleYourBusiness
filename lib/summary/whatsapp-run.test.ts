@@ -16,6 +16,7 @@ import {
   businessProfiles,
   modeDecisions,
   users,
+  watchActivity,
   weeklySummaries,
   whatsappOptins,
 } from "../../db/schema";
@@ -24,7 +25,7 @@ import { removeMember } from "../auth/members";
 import { bootstrapIntake } from "../intake/service";
 import { setSummaryChannel } from "./prefs";
 import type { SummaryChannel } from "./switch";
-import { runWeeklySummaries } from "./run";
+import { SUMMARY_SENT_KIND, runWeeklySummaries } from "./run";
 import { isoWeek } from "./week";
 import { DIGEST_SEPARATOR, variableProblems } from "./whatsapp";
 import {
@@ -332,6 +333,17 @@ describe("P6-07 — one claim a week, never retried", () => {
     const all = await rows(b.account_id);
     expect(all).toHaveLength(1);
     expect(all[0]).toMatchObject({ status: "sent", provider_id: "re_1", whatsapp_status: "sent" });
+    // The app says it went once, naming both channels.
+    const said = await db
+      .select({ kind: watchActivity.kind, detail: watchActivity.detail })
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, b.profile_id));
+    expect(said).toEqual([
+      {
+        kind: SUMMARY_SENT_KIND,
+        detail: "The week's summary was sent to you by email and on WhatsApp.",
+      },
+    ]);
   });
 
   it("a Twilio refusal is recorded with its code, counted, and never retried", async () => {

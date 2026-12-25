@@ -242,7 +242,7 @@ export function createGoogleAdsExecution(
     if ("refused" in cred) throw new GoogleAdChangeError(cred.refused);
     if (!CUSTOMER_ID_RE.test(cred.customer_id)) {
       throw new GoogleAdChangeError(
-        "The Google Ads connection names no ad account. Reconnect it on Connections; nothing was changed.",
+        "The Google Ads connection names no ad account. Reconnect it on Connected platforms; nothing was changed.",
       );
     }
     return { b, cred, account_id: accountId };

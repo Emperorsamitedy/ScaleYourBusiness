@@ -103,7 +103,7 @@ export class MetaLoginError extends ExecutionConnectionError {
 }
 
 const START_AGAIN =
-  "That Facebook sign-in expired or was already used. Start again from Connections.";
+  "That Facebook sign-in expired or was already used. Start again from Connected platforms.";
 
 export function isMetaLoginProvider(value: unknown): value is MetaExecutionProviderId {
   return (

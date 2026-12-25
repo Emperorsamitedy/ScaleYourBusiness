@@ -64,7 +64,7 @@
       "pipeline": "Affaires avec des entreprises",
       "support": "Messages",
       "factsheet": "Fiche des faits",
-      "connections": "Connexions",
+      "connections": "Plateformes connectées",
       "mode": "Comment Lex travaille",
       "history": "Historique",
       "team_access": "Accès de l’équipe",
@@ -73,11 +73,11 @@
       "ladder": "Ce que Lex peut faire",
       "statement": "Relevé mensuel",
       "billing": "Formule et facturation",
-      "mandates": "Cabinets avec accès",
+      "mandates": "Comptables et agences",
       "partner": "Console partenaire",
-      "erasure": "Effacer cette entreprise",
+      "erasure": "Supprimer cette entreprise",
       "home": "Accueil",
-      "alerts": "Alertes et modules",
+      "settings": "Réglages",
       "grow": "Tous les outils"
     },
     "count": {
@@ -230,7 +230,7 @@
       "headline": "Choisissez votre langue et votre devise."
     },
     "yourLanguage": "Votre langue",
-    "businessLanguage": "La langue de votre entreprise",
+    "businessLanguage": "Langue pour vos clients",
     "businessLanguageHelp": "Ce que liront vos clients : les réponses de l’assistance, les e-mails et les réponses aux avis.",
     "currency": "Devise",
     "currencyHelp": "Chaque chiffre de cette entreprise s’affiche dans cette devise. Rien n’est converti : les montants déjà enregistrés gardent la devise dans laquelle ils ont été saisis.",
@@ -243,7 +243,6 @@
     "badCurrency": "Je ne connais pas cette devise.",
     "settings": {
       "title": "Langue et devise",
-      "you": "Vous",
       "business": "Cette entreprise",
       "saveBusiness": "Enregistrer pour l’entreprise"
     }
@@ -575,7 +574,7 @@
       "shadow": "Registre fantôme",
       "outcomes": "Résultats",
       "rules": "Règles permanentes",
-      "connections": "Connexions",
+      "connections": "Plateformes connectées",
       "notBuilt": "Pas encore disponible",
       "print": "Imprimer / PDF"
     },
@@ -951,7 +950,7 @@
       },
       "empty": {
         "nothing": "Rien à tracer pour l’instant.",
-        "connections": "Aller dans Connexions",
+        "connections": "Aller dans Plateformes connectées",
         "would": "Une fois la connexion faite, je chiffrerai où l’argent s’échappe :"
       },
       "weekOf": "Semaine du {day}",
@@ -1319,7 +1318,7 @@
       "nothing": "Rien à lire pour l’instant",
       "thinRule": "Trop peu de jours pour juger : moins de {min} des {of} derniers jours sont enregistrés, Lex ne peut donc pas encore dire ce qui est habituel.",
       "driftRule": "En hausse ou en baisse : hors de sa plage habituelle {days} jours de suite ou plus. Lex le note et ne change rien pour autant pendant qu’il observe.",
-      "connect": "Connectez vos paiements, votre caisse ou votre boutique en ligne, vos statistiques ou vos publicités, et chaque chiffre global de l’entreprise qu’ils contiennent est lu ici chaque jour. <a>Connexions</a>",
+      "connect": "Connectez vos paiements, votre caisse ou votre boutique en ligne, vos statistiques ou vos publicités, et chaque chiffre global de l’entreprise qu’ils contiennent est lu ici chaque jour. <a>Plateformes connectées</a>",
       "noDaily": "Vos connexions ne contiennent encore aucun chiffre quotidien. Ils arriveront avec la prochaine synchronisation.",
       "col": {
         "from": "Lu depuis",
@@ -1361,18 +1360,15 @@
       "teamLink": "Voir l’écran de l’équipe"
     },
     "summary": {
-      "label": "E-mail hebdomadaire",
-      "title": "Un résumé chaque lundi",
-      "switch": "m’envoyer la semaine par e-mail",
+      "title": "Résumé hebdomadaire",
+      "switch": "M’envoyer le résumé de la semaine par e-mail",
       "signUp": "Inscrivez-vous, et il sera envoyé à l’adresse avec laquelle vous vous connectez.",
-      "off": "Désactivé. Rien n’est envoyé par e-mail ; tout reste sur cet écran.",
-      "notDecided": "Il démarre dès que « Comment Lex travaille » est décidée.",
-      "noEmail": "L’envoi d’e-mails n’est pas encore configuré sur ce serveur, donc aucun n’est envoyé.",
+      "off": "Désactivé. Aucun résumé n’est envoyé.",
+      "notDecided": "Il démarre dès que « Comment Lex travaille » est décidé.",
+      "noEmail": "L’envoi d’e-mails n’est pas encore disponible : rien n’est envoyé.",
       "lastSent": "Dernier envoi le {date}.",
-      "first": "Le premier part lors de la prochaine vérification du lundi.",
-      "warningsSwitch": "m’envoyer une alerte par e-mail le jour où elle apparaît",
-      "warningsWhy": "Un e-mail, la première fois que l’argent semble juste dans les semaines à venir ou qu’un article que vous vendez pourrait manquer avant la prochaine livraison.",
-      "warningsOff": "Désactivé. Une alerte n’apparaît que dans l’application et dans l’e-mail du lundi.",
+      "warningsSwitch": "M’envoyer une alerte par e-mail le jour où elle apparaît",
+      "warningsOff": "Désactivé. Les alertes n’apparaissent que dans l’application et dans le résumé hebdomadaire.",
       "channel": {
         "legend": "L’envoyer par",
         "email": "E-mail",
@@ -1387,13 +1383,22 @@
         "on": "WhatsApp est envoyé au {number} depuis le {date}.",
         "withdraw": "Arrêter WhatsApp",
         "forget": "Arrêter et oublier mon numéro",
-        "none": "Pas encore de numéro : rien n’est envoyé sur WhatsApp.",
-        "notSetUp": "WhatsApp n’est pas encore configuré sur ce serveur. Il manque : {keys}.",
+        "none": "Ajoutez un numéro de téléphone pour recevoir aussi des notifications sur WhatsApp.",
+        "notSetUp": "WhatsApp n’est pas encore disponible : rien n’y est envoyé.",
         "invalid": "Ce n’est pas un numéro international complet. Commencez par un signe plus et l’indicatif du pays.",
         "changed": "Ce texte a changé pendant que la page était ouverte. Rechargez-la et relisez-le.",
         "notYours": "Seule la personne qui reçoit le résumé peut donner un numéro WhatsApp.",
-        "needsYes": "Rien n’est envoyé sur WhatsApp tant qu’un numéro n’a pas été donné et accepté ci-dessous.",
-        "failed": "L’enregistrement a échoué. Réessayez."
+        "needsYes": "Rien n’est envoyé sur WhatsApp tant que vous n’avez pas donné un numéro et accepté ci-dessous.",
+        "failed": "L’enregistrement a échoué. Réessayez.",
+        "only": "Pour l’instant, seul le résumé hebdomadaire y est envoyé."
+      },
+      "next": "{day, select, sunday {Chaque dimanche} other {Chaque lundi}}, le prochain {days, plural, =0 {aujourd’hui} =1 {demain} one {dans # jour} many {dans # jours} other {dans # jours}}.",
+      "warningsWhen": "Vous en recevez une quand :",
+      "warning": {
+        "cash_warning": "l’argent semble juste dans les semaines à venir",
+        "stock_warning": "un article risque de manquer avant la prochaine livraison",
+        "goal_alert": "un objectif s’écarte de sa trajectoire trois semaines de suite",
+        "season_warning": "une période chargée ou calme commence dans deux à trois semaines"
       }
     },
     "signedOut": {
@@ -1417,39 +1422,38 @@
       "learned": "Lex a fini de connaître votre entreprise"
     },
     "notes": {
-      "none": "Aucune connexion n’est encore lue, Lex n’a donc rien à observer. <a>Connexions</a>",
+      "none": "Aucune connexion n’est encore lue, Lex n’a donc rien à observer. <a>Plateformes connectées</a>",
       "changes": "{count, plural, one {# changement fait jusqu’ici, avec votre oui.} many {# changements faits jusqu’ici, chacun avec votre oui.} other {# changements faits jusqu’ici, chacun avec votre oui.}}"
     },
     "alerts": {
-      "label": "Alertes sur téléphone",
-      "title": "Quelques mots quand quelque chose vous attend",
-      "lede": "Quand quelque chose de nouveau attend votre accord, votre téléphone reçoit quelques mots : jamais un chiffre, un nom ou une adresse, car un écran verrouillé est public. Le toucher ouvre la proposition concernée, et vous décidez sur sa fiche, jamais sur l’alerte. Rien entre {from} et {to}, et au maximum une par jour.",
+      "label": "Notifications sur téléphone",
+      "lede": "Quand quelque chose de nouveau attend votre accord, votre téléphone reçoit une notification. Rien entre {from} et {to}, et une par jour au maximum.",
       "status": {
-        "signIn": "Connectez-vous sur cet appareil pour activer les alertes.",
-        "noKeys": "Ce serveur ne peut pas encore envoyer d’alertes sur téléphone : ses clés ne sont pas configurées.",
-        "iphoneTab": "Ajoutez d’abord ScaleX à votre écran d’accueil, puis activez les alertes depuis là. Dans Safari : Partager, puis Sur l’écran d’accueil (iOS {version} ou ultérieur).",
-        "unsupported": "Ce navigateur ne peut pas recevoir d’alertes. Sur un iPhone, ajoutez d’abord ScaleX à votre écran d’accueil, puis activez les alertes depuis là.",
-        "denied": "Les alertes sont bloquées pour ScaleX dans les paramètres de ce navigateur. Autorisez-les là, puis activez-les ici.",
+        "signIn": "Connectez-vous sur cet appareil pour activer les notifications.",
+        "noKeys": "Les notifications sur téléphone ne sont pas encore disponibles.",
+        "iphoneTab": "Ajoutez d’abord ScaleX à votre écran d’accueil, puis activez les notifications depuis là. Dans Safari : Partager, puis Sur l’écran d’accueil (iOS {version} ou ultérieur).",
+        "unsupported": "Ce navigateur ne peut pas recevoir de notifications. Sur un iPhone, ajoutez d’abord ScaleX à votre écran d’accueil, puis activez les notifications depuis là.",
+        "denied": "Les notifications sont bloquées pour ScaleX dans les paramètres de ce navigateur. Autorisez-les là, puis activez-les ici.",
         "on": "Activées sur cet appareil."
       },
       "switchOn": "Activer sur cet appareil",
       "thisDevice": "cet appareil",
       "onSince": "activées depuis le {date}",
-      "lastAlert": "dernière alerte le {date}",
+      "lastAlert": "dernière notification le {date}",
       "remove": "Retirer",
       "test": "Envoyer un test",
       "noPermission": "Rien n’a été activé : le navigateur n’a pas donné l’autorisation.",
-      "switchedOn": "Activées. Cet appareil reçoit quelques mots quand quelque chose de nouveau attend votre accord.",
+      "switchedOn": "Activées. Cet appareil reçoit une notification quand quelque chose de nouveau attend votre accord.",
       "notSwitchedOn": "Non activées : {error}.",
-      "refused": "Non activées : ce navigateur a refusé l’inscription aux alertes. Réessayez dans un instant.",
-      "removed": "Retiré : {device} ne reçoit plus d’alertes.",
+      "refused": "Non activées : ce navigateur a refusé l’inscription aux notifications. Réessayez dans un instant.",
+      "removed": "Retiré : {device} ne reçoit plus de notifications.",
       "notRemoved": "Non retiré : {error}.",
       "tested": "Test : {results}.",
       "notTested": "Aucun test envoyé : {error}.",
-      "ourSide": "un problème est survenu de notre côté"
+      "ourSide": "un problème est survenu de notre côté",
+      "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. La toucher ouvre ce qui attend, et vous décidez là. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour."
     },
-    "moved": "Le résumé hebdomadaire, les alertes sur téléphone et les modules sont dans les Réglages.",
-    "movedLink": "Alertes et modules",
+    "moved": "Le résumé hebdomadaire, les notifications sur téléphone et les modules sont dans <a>Réglages</a>.",
     "lede": "Pendant ses premières semaines, Lex observe seulement vos chiffres, pour savoir à quoi ressemble une semaine normale avant de suggérer un changement. Rien ne change dans votre entreprise sans votre oui.",
     "plain": {
       "rose": "{noun} : hausse à {actual} le {date}, {pct} % de plus que d’habitude pour ce jour de la semaine, {days, plural, one {pendant # jour} many {# jours de suite} other {# jours de suite}}.",
@@ -1993,7 +1997,7 @@
   },
   "connections": {
     "meta": {
-      "title": "Connexions · ScaleX"
+      "title": "Plateformes connectées · ScaleX"
     },
     "tabs": {
       "label": "Les parties de cet écran",
@@ -2005,13 +2009,13 @@
     "unreachable": "Je n’ai pas pu joindre le serveur. Veuillez réessayer.",
     "error": {
       "title": "Les connexions ne se sont pas chargées.",
-      "label": "Connexions",
+      "label": "Plateformes connectées",
       "cardTitle": "Une erreur s’est produite.",
       "body": "Une erreur s’est produite au chargement de vos connexions. Actualisez la page pour réessayer."
     },
     "signedOut": {
       "title": "Connectez-vous pour relier vos chiffres.",
-      "cardTitle": "Les connexions sont liées à votre compte.",
+      "cardTitle": "Les plateformes connectées sont liées à votre compte.",
       "body": "Un compte de paiement, une caisse ou une boutique en ligne, ou un compte publicitaire se relie à votre compte, pas seulement à ce navigateur.",
       "signIn": "Se connecter"
     },
@@ -2022,7 +2026,7 @@
       "writesUnknown": "L’accès en écriture n’a pas pu être lu.",
       "canWrite": "Écriture possible pour {labels} : uniquement ce que vous validez.",
       "nothingWritten": "Rien ne peut être écrit.",
-      "readOnly": "Pour {labels}, une autorisation détenue permettrait d’écrire \u0001 ScaleX ne s’en sert que pour lire."
+      "readOnly": "Pour {labels}, une autorisation détenue permettrait d’écrire ; ScaleX ne s’en sert que pour lire."
     },
     "status": {
       "connected": "connecté",
@@ -2188,7 +2192,7 @@
       "close": "Fermer",
       "settings": "Paramètres",
       "connect": "Connecter",
-      "past": "{label} a été déconnecté. L’identifiant d’accès a été supprimé \u0001 l’historique mesuré qu’il a produit reste dans votre profil.",
+      "past": "{label} a été déconnecté. L’identifiant d’accès a été supprimé ; l’historique mesuré qu’il a produit reste dans votre profil.",
       "foot": "Les chiffres mesurés remplacent vos estimations dans le rapport, et vos estimations restent dans votre historique. Google Ads n’est pas encore disponible : ScaleX doit d’abord obtenir l’accord de Google avant qu’un compte puisse s’y connecter."
     },
     "settings": {
@@ -2206,7 +2210,7 @@
       "carts": "paniers",
       "cartsRead": "Je lis les paiements laissés inachevés, avec ce qu’ils contenaient, sous le même read_orders.",
       "cartsCustomers": "Avec read_customers, je lis aussi l’e-mail de l’acheteur de chaque panier et son réglage de marketing par e-mail. Les paniers n’en gardent qu’une copie brouillée. Les acheteurs que Shopify indique comme abonnés deviennent des contacts, avec leur e-mail, que vous pouvez effacer.",
-      "cartsNoCustomers": "Shopify n’indique qui a laissé un panier qu’à une application autorisée à lire vos clients. Ajoutez l’autorisation facultative read_customers et je rapproche les paniers de vos contacts \u0001 sans elle, aucun n’est rapproché.",
+      "cartsNoCustomers": "Shopify n’indique qui a laissé un panier qu’à une application autorisée à lire vos clients. Ajoutez l’autorisation facultative read_customers et je rapproche les paniers de vos contacts ; sans elle, aucun n’est rapproché.",
       "lastError": "dernière erreur",
       "inARow": "({count} de suite)",
       "syncing": "Synchronisation…",
@@ -2214,7 +2218,7 @@
       "hideMatching": "Masquer les correspondances",
       "matchProducts": "Associer les produits",
       "matchChannels": "Associer les canaux",
-      "disconnectAsk": "Déconnecter {label} \u0001 L’identifiant d’accès est supprimé et la synchronisation s’arrête. L’historique mesuré reste.",
+      "disconnectAsk": "Déconnecter {label} ? L’identifiant d’accès est supprimé et la synchronisation s’arrête. L’historique mesuré reste.",
       "yesDisconnect": "Oui, déconnecter",
       "keepIt": "Conserver",
       "disconnect": "Déconnecter",
@@ -2243,7 +2247,7 @@
       "confirm": "Confirmer",
       "product": {
         "none": "Votre profil ne contient encore aucune offre à associer. Ajoutez-les d’abord pendant l’entretien.",
-        "intro": "Associez chaque chose que vous vendez à son produit {label}. Les ventes d’un produit associé deviennent les unités mensuelles mesurées de cette offre. Je suggère des correspondances \u0001 rien ne compte tant que vous ne les avez pas confirmées.",
+        "intro": "Associez chaque chose que vous vendez à son produit {label}. Les ventes d’un produit associé deviennent les unités mensuelles mesurées de cette offre. Je suggère des correspondances ; rien ne compte tant que vous ne les avez pas confirmées.",
         "noMatch": "aucun produit correspondant",
         "select": "Produit {label} pour {name}",
         "choose": "choisir un produit…",
@@ -2251,7 +2255,7 @@
       },
       "channel": {
         "none": "Votre profil ne contient encore aucun canal à associer. Ajoutez-les d’abord pendant l’entretien.",
-        "intro": "Associez chacun de vos canaux de vente au canal de trafic {label} qui lui correspond. Les visites d’un canal associé deviennent les visites mensuelles mesurées de ce canal. Je suggère des correspondances \u0001 rien ne compte tant que vous ne les avez pas confirmées.",
+        "intro": "Associez chacun de vos canaux de vente au canal de trafic {label} qui lui correspond. Les visites d’un canal associé deviennent les visites mensuelles mesurées de ce canal. Je suggère des correspondances ; rien ne compte tant que vous ne les avez pas confirmées.",
         "noMatch": "aucun canal de trafic correspondant",
         "select": "Canal de trafic {label} pour {name}",
         "choose": "choisir un canal de trafic…",
@@ -2403,7 +2407,7 @@
       "square": {
         "s1": "Dans la <b>Square Developer Console</b>, créez une application (ou ouvrez-en une) et copiez son <b>Production access token</b>.",
         "s2": "Accordez-lui uniquement ces autorisations :",
-        "s3": "Collez le jeton ci-dessous. Les paiements enregistrés dans Square (carte et espèces) sont lus \u0001 les espèces qui ne passent jamais par la caisse ne sont visibles par aucun outil. Avec les deux autorisations de rendez-vous, vos réservations Square Appointments sont lues aussi."
+        "s3": "Collez le jeton ci-dessous. Les paiements enregistrés dans Square (carte et espèces) sont lus ; les espèces qui ne passent jamais par la caisse ne sont visibles par aucun outil. Avec les deux autorisations de rendez-vous, vos réservations Square Appointments sont lues aussi."
       },
       "search_console": {
         "s1": "Dans <b>Google Cloud Console</b>, activez la <b>Google Search Console API</b> sur un projet et créez un compte de service avec une <b>clé JSON</b> : celui que vous utilisez pour Google Analytics convient aussi.",
@@ -2667,20 +2671,20 @@
       "allowConnect": "Autoriser et connecter",
       "youCancelled": "Vous avez annulé la connexion avec Facebook. Rien n’a été connecté.",
       "reason": {
-        "start_here": "Lancez la connexion avec Facebook depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Meta.",
+        "start_here": "Lancez la connexion avec Facebook depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Meta.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez Meta.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer l’accès en écriture. Rien n’a été envoyé à Meta.",
         "unavailable": "La connexion avec Facebook n’est pas encore disponible. Utilisez plutôt votre propre application Meta.",
         "provider": "Ce n’est pas une connexion Meta proposée par ScaleX.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
         "already_connected": "Cette connexion Meta est déjà établie. Déconnectez-la d’abord.",
-        "start_again": "Cette connexion avec Facebook a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec Facebook a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec Facebook a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "meta_error": "La connexion avec Facebook n’a pas abouti. Rien n’a été connecté.",
         "no_pages": "Meta n’a montré à ScaleX aucune Page pour ce compte Facebook. Dans la fenêtre de Meta, choisissez la Page (et son compte Instagram) sur laquelle ScaleX doit publier, puis réessayez. Pas encore de Page ? Le guide de mise en place de cet écran indique quoi saisir.",
         "no_ad_accounts": "Meta n’a montré à ScaleX aucun compte publicitaire pour ce compte Facebook. Dans la fenêtre de Meta, choisissez le compte publicitaire que ScaleX doit gérer, puis réessayez.",
-        "meta_auth": "La connexion avec Facebook n’a pas abouti : Meta n’a pas accepté la connexion. Recommencez depuis Connexions.",
-        "meta_permission": "La connexion avec Facebook n’a pas abouti : selon Meta, ScaleX n’est pas autorisé à faire cela. Vérifiez les autorisations listées dans Connexions et recommencez.",
+        "meta_auth": "La connexion avec Facebook n’a pas abouti : Meta n’a pas accepté la connexion. Recommencez depuis Plateformes connectées.",
+        "meta_permission": "La connexion avec Facebook n’a pas abouti : selon Meta, ScaleX n’est pas autorisé à faire cela. Vérifiez les autorisations listées dans Plateformes connectées et recommencez.",
         "meta_busy": "La connexion avec Facebook n’a pas abouti : Meta était surchargé ou n’a pas répondu. Rien n’a été connecté. Réessayez dans quelques minutes.",
         "meta_refused": "La connexion avec Facebook n’a pas abouti : Meta l’a refusée. Rien n’a été connecté.",
         "internal": "Une erreur s’est produite de notre côté. Rien n’a été connecté.",
@@ -2770,7 +2774,7 @@
         "title": "Depuis le service d’e-mail de ScaleX, sous votre nom.",
         "body": "Vous ne donnez à ScaleX aucun mot de passe ni aucune clé pour cela. Chaque campagne ne part qu’aux clients qui ont explicitement accepté d’avoir de vos nouvelles, chacun étant revérifié au moment de l’envoi, et chaque e-mail comporte son propre lien de désinscription, appliqué immédiatement et définitivement."
       },
-      "realSendsOff": "Les envois réels de {label} sont coupés jusqu’à la fin du test de deux semaines sans surveillance. Rien n’a été envoyé \u0001 la validation reste acquise. L’envoi aura lieu à la première exécution après leur activation.",
+      "realSendsOff": "Les envois réels de {label} sont coupés jusqu’à la fin du test de deux semaines sans surveillance. Rien n’a été envoyé ; la validation reste acquise. L’envoi aura lieu à la première exécution après leur activation.",
       "sharedSender": "Pour l’instant, les campagnes et les e-mails de connexion de ScaleX partent de la même adresse d’envoi. Si une campagne suscitait de nombreuses plaintes pour spam, les e-mails de connexion pourraient aussi être ralentis."
     },
     "google": {
@@ -2821,19 +2825,19 @@
       "signIn": "Se connecter avec Google et autoriser les réponses et les horaires",
       "nothingWritten": "La connexion enregistre votre consentement et lit vos avis une fois par jour. ScaleX ne publie une réponse ou ne change vos horaires qu’après que vous avez validé ce changement précis, et ne modifie rien d’autre sur votre fiche.",
       "reason": {
-        "start_here": "Lancez la connexion avec Google depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Google.",
+        "start_here": "Lancez la connexion avec Google depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Google.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez Google.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Google.",
         "unavailable": "La lecture des avis depuis Google n’est pas encore configurée.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
         "already_connected": "La Fiche d’établissement Google est déjà connectée. Révoquez-la d’abord pour en connecter une autre.",
-        "start_again": "Cette connexion avec Google a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec Google a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec Google a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "google_error": "La connexion avec Google n’a pas abouti. Rien n’a été connecté.",
         "scope": "Google n’a pas accordé exactement la seule autorisation que ScaleX demande. Sur l’écran de Google, autorisez l’accès à la Fiche d’établissement, puis réessayez.",
         "no_refresh": "Google n’a pas donné à ScaleX d’accès durable. Recommencez : Google vous redemandera, et ScaleX a besoin de cette réponse.",
         "no_locations": "Google n’a montré à ScaleX aucune Fiche d’établissement pour ce compte Google. Connectez-vous avec le compte qui gère votre fiche, puis réessayez.",
-        "google_auth": "Google n’a pas accepté la connexion. Recommencez depuis Connexions.",
+        "google_auth": "Google n’a pas accepté la connexion. Recommencez depuis Plateformes connectées.",
         "google_permission": "Selon Google, ScaleX n’est pas encore autorisé à lire les Fiches d’établissement. Rien n’a été connecté.",
         "google_busy": "Google était surchargé ou n’a pas répondu. Rien n’a été connecté. Réessayez dans quelques minutes.",
         "google_refused": "Google a refusé la connexion. Rien n’a été connecté.",
@@ -2864,7 +2868,7 @@
       "through": "Le dernier jour couvert par le relevé, s’il est postérieur à sa dernière ligne (facultatif)",
       "submit": "Importer ce relevé",
       "failed": "Ce relevé n’a pas été importé.",
-      "overlap": "Importer à nouveau un relevé qui en chevauche un autre est sans risque : les jours qu’il couvre sont remplacés, pas comptés deux fois. Le relevé doit comporter une colonne de solde \u0001 une simple liste de montants ne peut pas dire ce qu’il y avait sur le compte.",
+      "overlap": "Importer à nouveau un relevé qui en chevauche un autre est sans risque : les jours qu’il couvre sont remplacés, pas comptés deux fois. Le relevé doit comporter une colonne de solde ; une simple liste de montants ne peut pas dire ce qu’il y avait sur le compte.",
       "outcome": "{rows, plural, one {# ligne lue} many {# lignes lues} other {# lignes lues}} : un solde de clôture pour {days, plural, one {# jour} many {chacun des # jours} other {chacun des # jours}}, du {from} au {through}, avec un solde final de {amount}.",
       "skipped": {
         "date": "{count} avec une date que je n’ai pas pu lire",
@@ -3009,13 +3013,13 @@
       "signIn": "Se connecter avec TikTok et autoriser la publication",
       "nothingWritten": "Rien n’est publié tant que vous n’avez pas validé la vidéo terminée et choisi qui peut la voir. ScaleX lit seulement le nom de votre profil TikTok et les chiffres de vos vidéos publiques.",
       "reason": {
-        "start_here": "Lancez la connexion avec TikTok depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à TikTok.",
+        "start_here": "Lancez la connexion avec TikTok depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à TikTok.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez TikTok.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à TikTok.",
         "unavailable": "La publication sur TikTok n’est pas encore configurée.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
         "already_connected": "La publication sur TikTok est déjà connectée. Révoquez-la d’abord pour connecter un autre compte.",
-        "start_again": "Cette connexion avec TikTok a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec TikTok a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec TikTok a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "tiktok_error": "La connexion avec TikTok n’a pas abouti. Rien n’a été connecté.",
         "scope": "TikTok n’a pas accordé exactement ce que ScaleX demande. Sur l’écran de TikTok, autorisez tout ce qui est listé, puis réessayez.",
@@ -3083,16 +3087,16 @@
       "yesRevoke": "Oui, révoquer",
       "revoke": "Révoquer",
       "reason": {
-        "start_here": "Lancez la connexion avec TikTok depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à TikTok.",
+        "start_here": "Lancez la connexion avec TikTok depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à TikTok.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez TikTok.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à TikTok.",
         "unavailable": "TikTok Ads n’est pas encore configuré.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
         "already_connected": "TikTok est déjà connecté. Révoquez-le d’abord pour le reconnecter.",
-        "start_again": "Cette connexion avec TikTok a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec TikTok a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec TikTok a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "tiktok_error": "La connexion avec TikTok n’a pas abouti. Rien n’a été connecté.",
-        "scope": "TikTok n’a pas accordé exactement les autorisations que ScaleX demande. Comparez le « Scope of permission » de l’application à la liste de Connexions, puis réessayez.",
+        "scope": "TikTok n’a pas accordé exactement les autorisations que ScaleX demande. Comparez le « Scope of permission » de l’application à la liste de Plateformes connectées, puis réessayez.",
         "no_advertisers": "TikTok n’a montré aucun compte publicitaire à ScaleX pour cette connexion. Connectez-vous avec l’identifiant TikTok qui gère vos publicités, puis réessayez.",
         "tiktok_auth": "TikTok n’a pas accepté la connexion. Si TikTok examine encore l’application de ScaleX, attendez qu’elle soit acceptée ; sinon, recommencez.",
         "tiktok_permission": "TikTok indique que l’application de ScaleX ne peut pas lire ce compte publicitaire. Rien n’a été connecté.",
@@ -3140,15 +3144,15 @@
         "managers_only": "Ce compte Google n’atteint que des comptes gestionnaires. ScaleX connecte le compte publicitaire lui-même : donnez-y accès à votre compte Google, puis réessayez.",
         "access_level": "Google n’a pas encore validé l’accès Google Ads de ScaleX pour de vrais comptes publicitaires. Rien n’a été connecté.",
         "google_permission": "Google indique que ScaleX n’a pas accès à ce compte Google Ads. Rien n’a été connecté.",
-        "start_here": "Lancez la connexion avec Google depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Google.",
+        "start_here": "Lancez la connexion avec Google depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Google.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez Google.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Google.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
-        "start_again": "Cette connexion avec Google a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec Google a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec Google a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "google_error": "La connexion avec Google n’a pas abouti. Rien n’a été connecté.",
         "no_refresh": "Google n’a pas donné à ScaleX d’accès durable. Recommencez : Google vous redemandera, et ScaleX a besoin de cette réponse.",
-        "google_auth": "Google n’a pas accepté la connexion. Recommencez depuis Connexions.",
+        "google_auth": "Google n’a pas accepté la connexion. Recommencez depuis Plateformes connectées.",
         "google_busy": "Google était surchargé ou n’a pas répondu. Rien n’a été connecté. Réessayez dans quelques minutes.",
         "google_refused": "Google a refusé la connexion. Rien n’a été connecté.",
         "internal": "Une erreur s’est produite de notre côté. Rien n’a été connecté.",
@@ -3205,13 +3209,13 @@
       "nothingWritten": "Rien n’est publié tant que vous ne l’avez pas validé. ScaleX lit seulement le nom et l’identifiant du compte.",
       "readback": "Pour nommer le compte et garder la connexion valide, la même connexion lit aussi :",
       "reason": {
-        "start_here": "Lancez la connexion avec Instagram depuis l’écran Connexions de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Instagram.",
+        "start_here": "Lancez la connexion avec Instagram depuis l’écran Plateformes connectées de ScaleX, avec le bouton qui s’y trouve. Rien n’a été envoyé à Instagram.",
         "signed_out": "Connectez-vous d’abord à ScaleX, puis reconnectez-vous avec Instagram.",
         "owner_only": "Seul un propriétaire peut accorder ou retirer cette autorisation. Rien n’a été envoyé à Instagram.",
         "unavailable": "La connexion avec Instagram n’est pas encore configurée.",
         "phrase": "La phrase de confirmation ne correspondait pas. Saisissez-la telle qu’elle est affichée, puis recommencez.",
         "already_connected": "Instagram est déjà connecté. Déconnectez-le d’abord pour utiliser un autre compte.",
-        "start_again": "Cette connexion avec Instagram a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "start_again": "Cette connexion avec Instagram a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "foreign": "Cette connexion avec Instagram a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "instagram_error": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté.",
         "scope": "Instagram n’a pas accordé exactement ce que ScaleX demande. Sur la page d’Instagram, autorisez tout ce qui est listé, puis réessayez.",
@@ -3220,6 +3224,10 @@
         "internal": "Un problème est survenu de notre côté. Rien n’a été connecté.",
         "generic": "La connexion avec Instagram n’a pas abouti. Rien n’a été connecté."
       }
+    },
+    "group": {
+      "social": "Réseaux sociaux",
+      "other": "Tout le reste"
     }
   },
   "landing": {
@@ -3567,10 +3575,10 @@
     },
     "stopped": {
       "title": "Le résumé hebdomadaire est désactivé.",
-      "body": "Je ne vous l’enverrai plus. Tout ce qu’il contenait reste sur votre écran <watch>Observation</watch>, et vous pouvez le réactiver depuis cet écran."
+      "body": "Je ne vous l’enverrai plus. Tout ce qu’il contenait reste sur votre écran <watch>Observation</watch>, et vous pouvez le réactiver dans <settings>Réglages</settings>."
     },
     "ask": {
-      "title": "Arrêter l’e-mail du résumé hebdomadaire \u0001",
+      "title": "Arrêter l’e-mail du résumé hebdomadaire ?",
       "body": "Les liens de connexion et les notifications de l’écran Assistance ne sont pas concernés.",
       "button": "Arrêter ces e-mails"
     }
@@ -3748,7 +3756,7 @@
     "failedBody": "Une erreur s’est produite de notre côté. Actualisez la page pour réessayer.",
     "reading": "Lecture de vos paniers…",
     "connect": "Connectez votre boutique Shopify et je lirai ses paiements inachevés à chaque synchronisation.",
-    "connections": "Connexions",
+    "connections": "Plateformes connectées",
     "measured": "MESURÉ",
     "notYet": "PAS ENCORE",
     "waitingForYou": "En attente de votre décision",
@@ -4227,7 +4235,7 @@
     },
     "foot": {
       "waiting": "En attente de votre décision",
-      "connections": "Connexions",
+      "connections": "Plateformes connectées",
       "history": "Historique",
       "unconnected": "Aucune connexion ne mesure encore {metric}. Connectez-en une et son historique remplira le graphique et le point de départ.",
       "unchecked": "La vérification hebdomadaire lit chaque objectif mesurable le lundi."
@@ -4382,7 +4390,7 @@
       "title": "Ce qu’il faut pour cela",
       "body": "Vos horaires d’ouverture tirés de l’entretien, votre fuseau horaire, et les ventes par carte heure par heure d’une caisse connectée, d’un compte de paiement ou d’une boutique en ligne."
     },
-    "connections": "Connexions",
+    "connections": "Plateformes connectées",
     "week": {
       "titleAll": "{count, plural, one {Votre # heure d’ouverture hebdomadaire} many {Vos # heures d’ouverture hebdomadaires} other {Vos # heures d’ouverture hebdomadaires}}, heure par heure.",
       "titlePay": "{count, plural, one {Votre # heure d’ouverture hebdomadaire est rentable} many {Vos # heures d’ouverture hebdomadaires sont toutes rentables} other {Vos # heures d’ouverture hebdomadaires sont toutes rentables}}.",
@@ -4473,7 +4481,7 @@
     },
     "seasons": {
       "nothing": "Rien de mesuré pour l’instant",
-      "noData": "{connect}. Je lis vos saisons uniquement dans votre propre historique. <link>Connexions</link>"
+      "noData": "{connect}. Je lis vos saisons uniquement dans votre propre historique. <link>Plateformes connectées</link>"
     },
     "tooLittle": {
       "label": "Ce dont je dispose · {source}",
@@ -4563,7 +4571,7 @@
       "emptyBody": "Connectez Shopify ou WooCommerce et je garde les produits contenus dans chaque commande, ou importez vos réservations et je regroupe la visite de chaque client.",
       "withoutLines": "{names} enregistre des paiements, pas des produits : impossible donc de dire ce qui allait ensemble."
     },
-    "connections": "Connexions",
+    "connections": "Plateformes connectées",
     "held": "Une suggestion est un brouillon pour vous : les deux articles à prix plein, sans remise. Lex ne modifie ni votre boutique ni votre paiement. C’est vous qui mettez la paire en place.",
     "waiting": "En attente de votre décision",
     "title": {
@@ -4878,7 +4886,7 @@
       "posting": "Publication…",
       "postNote": "ScaleX publie exactement ce texte sous l’avis, terminé par « Written with AI assistance. », et peut le retirer si vous changez d’avis.",
       "notGoogle": "ScaleX ne peut pas publier sur {site} : il n’a aucun moyen d’y répondre. Copiez la réponse et publiez-la vous-même.",
-      "reconnect": "Pour que ScaleX publie des réponses sur Google, reconnectez votre Fiche d’établissement dans Connexions.",
+      "reconnect": "Pour que ScaleX publie des réponses sur Google, reconnectez votre Fiche d’établissement dans Plateformes connectées.",
       "postState": {
         "waiting": "Approuvée. Elle paraîtra sur Google au premier passage après l’activation des changements réels.",
         "posted": "Publiée sur Google.",
@@ -4904,8 +4912,8 @@
       "readingFor": "Lecture de vos avis Google pour {location}",
       "readDirectly": "Lire vos avis Google directement",
       "notSetUpTitle": "La lecture depuis Google n’est pas encore configurée",
-      "manage": "Gérez-la ou révoquez-la dans Connexions",
-      "connect": "Connectez-la dans Connexions",
+      "manage": "Gérez-la ou révoquez-la dans Plateformes connectées",
+      "connect": "Connectez-la dans Plateformes connectées",
       "connected": "ScaleX lit vos avis une fois par jour et classe ici les nouveaux, à côté de ceux que vous transférez. Un même avis arrivé par les deux voies n’apparaît qu’une fois.",
       "lastRead": "Dernière lecture le {day}.",
       "before": "Avant que cela puisse fonctionner",
@@ -5083,7 +5091,7 @@
       "failed": "La simulation de prix ne s’est pas chargée.",
       "empty": {
         "title": "Rien n’a encore de prix dans votre profil.",
-        "body": "<ask>Indiquez ce que vous vendez, avec son prix</ask>, ou importez vos réservations dans <conn>Connexions</conn>, et cette page se remplira."
+        "body": "<ask>Indiquez ce que vous vendez, avec son prix</ask>, ou importez vos réservations dans <conn>Plateformes connectées</conn>, et cette page se remplira."
       },
       "noPrice": "{name} n’a pas encore de prix dans votre profil.",
       "pickItem": "Choisissez un produit ou une prestation dont changer le prix.",
@@ -5283,9 +5291,9 @@
       "working": "Préparation des options",
       "emptyLabel": "Ce qui ne se vend pas",
       "nothingSlow": "Rien de lent",
-      "connect": "Connectez votre boutique dans Connexions et je lirai son stock à chaque synchronisation, ou importez un fichier de stock ci-dessous.",
+      "connect": "Connectez votre boutique dans Plateformes connectées et je lirai son stock à chaque synchronisation, ou importez un fichier de stock ci-dessous.",
       "allSelling": "Chaque article que j’ai lu s’est vendu en moins de {stuckDays} jours et a moins de {slowDays} jours de couverture.",
-      "connections": "Connexions",
+      "connections": "Plateformes connectées",
       "plainTitle": "Ne se vend pas : {amount} immobilisés",
       "plainSrc": "Ce que vous avez payé pour du stock qui ne bouge pas.",
       "lineSlow": "{onHand, number} en réserve, {sold, number} vendus sur les trois derniers mois : environ {months, plural, one {# mois} many {# mois} other {# mois}} de ventes.",
@@ -5840,7 +5848,7 @@
     "action": {
       "decide": "Décider dans la file",
       "reconnect": "Reconnecter",
-      "connections": "Connexions"
+      "connections": "Plateformes connectées"
     },
     "fine": {
       "on": "Rien n’est publié depuis cet écran. Un élément ne part qu’après son propre oui dans la file, à son heure, par l’exécuteur ; l’arrêt d’urgence l’interrompt, et « Retirer » le supprime à nouveau.",
@@ -7206,14 +7214,14 @@
     "aside": "Rôles et heures · jamais des personnes",
     "limits": {
       "head": "Des rôles, jamais des personnes",
-      "switchOff": "Le module équipe peut être désactivé par vous dans <link>Observation</link>."
+      "switchOff": "Vous pouvez désactiver le module équipe dans <link>Réglages</link>."
     },
     "refused": {
       "readyOn": "Prêt vers le {day}, si les données continuent d’arriver.",
       "title": "Pas encore assez de données à lire",
       "can": "Je peux",
       "cannot": "Je ne peux pas encore",
-      "history": "{history, plural, one {# jour} many {# jours} other {# jours}} d’historique ; il m’en faut au moins {needed}. <link>Connexions</link>"
+      "history": "{history, plural, one {# jour} many {# jours} other {# jours}} d’historique ; il m’en faut au moins {needed}. <link>Plateformes connectées</link>"
     },
     "roles": {
       "label": "Rôles",
@@ -7275,7 +7283,7 @@
     "loading": "Lecture de la couverture de la semaine…",
     "off": {
       "title": "Le module équipe est désactivé.",
-      "body": "Il reste désactivé tant que vous ne l’activez pas, dans Modules sur <link>Observation</link>. Une fois activé, il détecte quand la semaine manque de couverture, ou en a plus que nécessaire, par rôle et par heure, et jamais rien au sujet d’une personne."
+      "body": "Il reste désactivé tant que vous ne l’activez pas, dans Modules sous <link>Réglages</link>. Une fois activé, il détecte quand la semaine manque de couverture, ou en a plus que nécessaire, par rôle et par heure, et jamais rien au sujet d’une personne."
     },
     "how": "Comment ça marche",
     "why": "Pourquoi ?"
@@ -7291,7 +7299,7 @@
       "import": "votre export de réservations {platform}",
       "importPlain": "votre export de réservations"
     },
-    "noBookings": "Aucune réservation n’est encore lue, il n’y a donc rien à montrer par personne. Importez un export de réservations dans <link>Connexions</link>.",
+    "noBookings": "Aucune réservation n’est encore lue, il n’y a donc rien à montrer par personne. Importez un export de réservations dans <link>Plateformes connectées</link>.",
     "none": "Aucun rendez-vous de ces quatre semaines n’indique de personne. Quand votre export de réservations comporte une colonne pour le personnel (membre de l’équipe, coiffeur, praticien), les chiffres propres à chaque personne apparaissent ici.",
     "unattributed": "{count, plural, one {# rendez-vous} many {# rendez-vous} other {# rendez-vous}} de ces quatre semaines n’indiquent personne, ou quelqu’un que vous avez retiré. Ils ne comptent que dans les chiffres de l’entreprise.",
     "sales": "Ventes par personne : aucune de vos sources de ventes n’enregistre qui a fait la vente, il n’y en a donc aucune à montrer.",
@@ -7640,7 +7648,7 @@
       "reopen": "Vous rouvrez une réponse essentielle sur laquelle repose le diagnostic"
     },
     "module": {
-      "analytics": "Le mode observation est aveugle sans mesure : c’est avec l’analyse qu’il observe.",
+      "analytics": "L’analyse reste active : c’est par elle que Lex voit votre entreprise.",
       "team": "Équipe : quand la semaine demande plus de présence, ou en a plus que nécessaire, par rôle et par heure, et, pour le propriétaire seulement, les chiffres propres à chaque personne d’après vos réservations. Il ne note ni ne classe personne, et ne suggère jamais rien sur une personne. Désactivé tant que vous ne l’activez pas."
     },
     "data": {
@@ -7688,7 +7696,10 @@
       "withdrawn": "Retrait de « {title} » de {platform}.",
       "goalAlert": "Alerte : cet objectif n’est plus sur la bonne voie depuis {count} vérifications hebdomadaires d’affilée. Un examen complet de tout ce qui s’est passé depuis le jour zéro suit.",
       "seasonBusy": "Semaines chargées à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
-      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines."
+      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
+      "summaryEmail": "Le résumé de la semaine vous a été envoyé par e-mail.",
+      "summaryWhatsapp": "Le résumé de la semaine vous a été envoyé sur WhatsApp.",
+      "summaryBoth": "Le résumé de la semaine vous a été envoyé par e-mail et sur WhatsApp."
     }
   },
   "queueWords": {
@@ -8650,7 +8661,7 @@
       },
       "ads": {
         "thisCampaign": "cette campagne",
-        "metaNeeds": "votre compte publicitaire Meta, connecté dans Connexions",
+        "metaNeeds": "votre compte publicitaire Meta, connecté dans Plateformes connectées",
         "typedSource": "le budget que vous avez saisi ici",
         "typedNeeds": "le budget quotidien que vous envisagez",
         "newSpendFormula": "{daily} par jour × {days} jours",
@@ -9863,7 +9874,7 @@
       "no_mode_decision": "Il n’y a pas encore de décision sur ma façon de travailler avec votre entreprise, donc rien ne part.",
       "watching": "J’observe votre entreprise sans la modifier, donc rien ne part avant la fin de l’observation.",
       "labelled_undoable": "Cette campagne a été validée comme annulable, or un e-mail envoyé ne peut pas être rappelé. Refusez-la dans la file et proposez-la à nouveau.",
-      "not_connected": "L’e-mail de campagne n’est pas connecté. Accordez d’abord l’accès dans Connexions.",
+      "not_connected": "L’e-mail de campagne n’est pas connecté. Accordez d’abord l’accès dans Plateformes connectées.",
       "outbound_off": "Votre propre réponse sur le consentement de vos clients était « aucun consentement », donc les e-mails sortants restent désactivés tant que vos données ne disent pas autre chose.",
       "email_not_set_up": "L’e-mail n’est pas encore configuré : la clé d’envoi de ScaleX ou son adresse web publique manque, donc un lien de désinscription n’a nulle part où pointer.",
       "no_draft": "Aucun e-mail n’est encore rédigé pour cette campagne.",
@@ -10096,7 +10107,7 @@
         "shape": "{provider} : la liste est revenue sous une forme que ScaleX ne sait pas lire"
       },
       "metaLogin": {
-        "startAgain": "Cette connexion avec Facebook a expiré ou a déjà été utilisée. Recommencez depuis Connexions.",
+        "startAgain": "Cette connexion avec Facebook a expiré ou a déjà été utilisée. Recommencez depuis Plateformes connectées.",
         "noPending": "Aucune connexion avec Facebook n’est en attente, ou elle a expiré. Reconnectez-vous avec Facebook.",
         "foreign": "Cette connexion avec Facebook a été lancée depuis un autre compte ScaleX. Connectez-vous à ScaleX avec ce compte, ou recommencez.",
         "phraseNoMatch": "La phrase de confirmation ne correspondait pas. Recommencez.",
@@ -10108,8 +10119,8 @@
         "pickAd": "Choisissez l’un des comptes publicitaires de la liste."
       },
       "meta": {
-        "auth": "Je n’ai pas pu joindre Meta : {why}. Reconnectez-la depuis Connexions et je reprendrai là où j’en étais.",
-        "permission": "Meta indique que ScaleX n’a pas le droit de faire cela : une autorisation a été retirée, ou la Page ou le compte n’est pas attribué à la connexion. Reconnectez avec les autorisations indiquées dans Connexions.",
+        "auth": "Je n’ai pas pu joindre Meta : {why}. Reconnectez-la depuis Plateformes connectées et je reprendrai là où j’en étais.",
+        "permission": "Meta indique que ScaleX n’a pas le droit de faire cela : une autorisation a été retirée, ou la Page ou le compte n’est pas attribué à la connexion. Reconnectez avec les autorisations indiquées dans Plateformes connectées.",
         "pageLimit": "La limite de Meta pour cette Page est atteinte pour l’instant. Rien n’est perdu. Je réessaierai après une pause.",
         "rateLimit": "Meta a demandé à ScaleX de ralentir. Rien n’est perdu. Je réessaierai après une pause.",
         "unavailablePublished": "Meta n’a pas répondu pour l’instant. Rien n’a été publié. Je réessaierai.",
@@ -10259,7 +10270,7 @@
         "email": "ScaleX n’envoie pas encore d’e-mails",
         "kind": "ce type d’élément ({kind}) n’est pas publié",
         "channel": "ScaleX ne peut pas publier sur {channel} : seulement sur une Page Facebook, un compte Instagram ou un compte TikTok que vous connectez",
-        "connect": "activez la publication Meta dans Connexions pour publier ceci sur {platform}",
+        "connect": "activez la publication Meta dans Plateformes connectées pour publier ceci sur {platform}",
         "noInstagram": "la connexion Meta n’a pas de compte Instagram : reconnectez-la avec son identifiant pour y publier",
         "needsMedia": "{platform} demande une image ou une vidéo, et cet élément n’en a pas encore",
         "png": "Instagram n’accepte que des images JPEG, et l’image de cet élément est un PNG",
@@ -10267,7 +10278,7 @@
         "zone": "l’heure de publication ne peut pas être fixée : {reason}",
         "declined": "{count, plural, one {vous avez refusé la publication # fois ; je ne la propose plus} many {vous avez refusé la publication # fois ; je ne la propose plus} other {vous avez refusé la publication # fois ; je ne la propose plus}}",
         "passed": "sa date ({date}) est passée",
-        "connectTikTok": "activez la publication sur TikTok dans Connexions pour publier ceci sur TikTok",
+        "connectTikTok": "activez la publication sur TikTok dans Plateformes connectées pour publier ceci sur TikTok",
         "tiktokNeedsVideo": "TikTok demande une vidéo, et cet élément n’en a pas encore"
       },
       "zoneReason": {
@@ -11486,11 +11497,11 @@
   },
   "mandates": {
     "meta": {
-      "title": "Cabinets avec accès"
+      "title": "Comptables et agences"
     },
-    "kicker": "Cabinets avec accès",
-    "intro": "Un cabinet n’accède à votre entreprise qu’avec votre mandat : ce qu’il peut faire, jusqu’à quand, et la lettre de mission sur laquelle il repose. Retirez-le d’un geste. Tout ce que fait un cabinet est listé ci-dessous.",
-    "none": "Aucun cabinet n’a accès à votre entreprise.",
+    "kicker": "Comptables et agences",
+    "intro": "Un comptable ou une agence ne peut intervenir ici pour votre entreprise qu’après votre accord. Vous voyez ce que chacun peut faire et jusqu’à quand, et vous pouvez retirer l’accès à tout moment.",
+    "none": "Aucun comptable ni aucune agence n’a accès à votre entreprise.",
     "active": "{firm}, jusqu’au {date}",
     "revoked": "{firm}, retiré le {date}",
     "expired": "{firm}, terminé le {date}",
@@ -11498,7 +11509,7 @@
     "revoke": "Retirer l’accès",
     "waiting": "En attente de votre réponse",
     "grant": "Accorder l’accès",
-    "activity": "Ce que les cabinets ont fait",
+    "activity": "Ce qu’ils ont fait",
     "activityNone": "Rien pour l’instant.",
     "activityLine": "{date} : {person} chez {firm}, {what}",
     "act": {
@@ -11591,12 +11602,12 @@
   },
   "erasure": {
     "meta": {
-      "title": "Effacer cette entreprise"
+      "title": "Supprimer cette entreprise"
     },
-    "kicker": "Effacer cette entreprise",
-    "body": "Vous pouvez demander l’effacement de cette entreprise et de tout ce que ScaleX détient à son sujet. Dès la demande, ses chiffres sortent de toute comparaison avec des entreprises semblables ; le reste est supprimé par une personne chez ScaleX, qui confirme quand c’est fait.",
-    "ask": "Demander l’effacement",
-    "requested": "Effacement demandé le {date}. Ses chiffres sont déjà hors de toute comparaison.",
+    "kicker": "Supprimer cette entreprise",
+    "body": "Vous pouvez demander la suppression de cette entreprise et de tout ce que ScaleX détient à son sujet. Dès la demande, ses chiffres sortent de toute comparaison avec des entreprises semblables ; le reste est supprimé par une personne chez ScaleX, qui confirme quand c’est fait.",
+    "ask": "Demander la suppression",
+    "requested": "Suppression demandée le {date}. Ses chiffres sont déjà hors de toute comparaison.",
     "failed": "Cela n’a pas fonctionné : {why}"
   },
   "home": {
@@ -11788,11 +11799,10 @@
       "horizon": "Horizon"
     }
   },
-  "alerts": {
-    "meta": {
-      "title": "Alertes et modules · ScaleX"
-    },
-    "title": "Où je travaille, et comment je vous préviens."
+  "settings": {
+    "meta": "Réglages · ScaleX",
+    "team": "Qui peut se connecter",
+    "mandates": "Qui peut aider votre entreprise"
   },
   "landingV2": {
     "aMonth": "{amount} par mois",
@@ -12247,7 +12257,7 @@
     },
     "stopped": {
       "title": "Les e-mails d’alerte sont désactivés.",
-      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Alertes et modules</alerts>."
+      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Réglages</alerts>."
     },
     "ask": {
       "title": "Arrêter les e-mails d’alerte ?",

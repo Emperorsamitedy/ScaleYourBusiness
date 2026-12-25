@@ -44,13 +44,13 @@ export function dbGoogleBusinessBackend(
       if (!row) {
         return {
           refused:
-            "Google Business Profile isn't connected. Connect it on Connections; nothing was sent to Google.",
+            "Google Business Profile isn't connected. Connect it on Connected platforms; nothing was sent to Google.",
         };
       }
       if (row.status !== "connected") {
         return {
           refused:
-            "Google stopped accepting ScaleX's access. Reconnect Google Business Profile on Connections; nothing was sent to Google.",
+            "Google stopped accepting ScaleX's access. Reconnect Google Business Profile on Connected platforms; nothing was sent to Google.",
         };
       }
       if (!(await googleWriteConsentCurrent(accountId))) return { refused: GOOGLE_RECONSENT };
@@ -77,7 +77,7 @@ export function dbGoogleBusinessBackend(
         if (error instanceof GbpRequestError && error.kind === "auth") {
           return {
             refused:
-              "Google no longer accepts ScaleX's access. Reconnect Google Business Profile on Connections; nothing was sent to Google.",
+              "Google no longer accepts ScaleX's access. Reconnect Google Business Profile on Connected platforms; nothing was sent to Google.",
           };
         }
         throw error;

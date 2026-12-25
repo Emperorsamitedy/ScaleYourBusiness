@@ -22,7 +22,11 @@
 .sx {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  /* The frame alone fills the window: a screen inside it is as tall as what it
+     holds, so no page scrolls through nothing. The zoom of a very wide window
+     (the end of this file) is divided out, as on the rail. */
+  min-height: calc(100vh / var(--sx-zoom, 1));
+  min-height: calc(100dvh / var(--sx-zoom, 1));
 }
 
 /* ── the bar across the top ── */
@@ -333,11 +337,10 @@
   flex: 1 1 auto;
   min-width: 0;
 }
-/* A screen was the window's height when it had the window to itself. On a
-   wide window it keeps a column that can be read across, in the middle of
-   the room the rail leaves (Home's own width, app/home.css). */
+/* On a wide window a screen keeps a column that can be read across, in the
+   middle of the room the rail leaves (Home's own width, app/home.css). It
+   claims no height of its own: that is the frame's (.sx, above). */
 .app-main .screen {
-  min-height: calc(100dvh - var(--sx-top));
   max-width: 1376px;
   margin-inline: auto;
   box-sizing: border-box;
@@ -646,7 +649,7 @@
    because the queue reads from it whether everything is stopped. */
 .app-main .q-app,
 .app-main .rq {
-  min-height: calc(100dvh - var(--sx-top));
+  min-height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top));
 }
 .app-main .q-wordmark,
 .app-main .rq-mark,
@@ -661,7 +664,7 @@
   border-bottom: 1px solid var(--desk-rule);
 }
 .app-main .q-side {
-  min-height: calc(100dvh - var(--sx-top) - 49px);
+  min-height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top) - 49px);
 }
 .app-main .rq-sub,
 .app-main .rq-why-slot {

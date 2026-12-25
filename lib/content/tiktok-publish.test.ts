@@ -335,7 +335,7 @@ describe("TikTok — which drafts qualify (pure)", () => {
   it("says why not otherwise: connect TikTok, or it needs a video", () => {
     expect(ready({ tiktok: null })).toEqual({
       ok: false,
-      reason: "connect TikTok posting on Connections to publish this to TikTok",
+      reason: "connect TikTok posting on Connected platforms to publish this to TikTok",
     });
     expect(ready({ item: { ...DRAFT, media_path: null } })).toEqual({
       ok: false,
@@ -484,7 +484,7 @@ describe("TikTok — the proposal and the owner's choice", () => {
     const skipped = await proposePublishing(none.profile_id, [w.id], { limitLlm: limitsLlm });
     expect(skipped.created).toHaveLength(0);
     expect(skipped.skipped[0]?.reason).toBe(
-      "connect TikTok posting on Connections to publish this to TikTok",
+      "connect TikTok posting on Connected platforms to publish this to TikTok",
     );
   });
 

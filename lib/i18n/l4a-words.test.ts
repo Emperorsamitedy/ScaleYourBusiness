@@ -318,6 +318,15 @@ describe("the watch (watchWords)", () => {
     expect(sp(deRun)).toContain("1.234,50 €");
     expect(deRun).toContain("Freitag");
 
+    // The line lib/summary/run writes when a week's summary went out.
+    for (const by of ["by email", "on WhatsApp", "by email and on WhatsApp"]) {
+      const line = `The week's summary was sent to you ${by}.`;
+      expect(logWords(line, de), line).toMatch(/^Die Zusammenfassung der Woche/);
+    }
+    expect(logWords("The week's summary was not sent.", de)).toBe(
+      "The week's summary was not sent.",
+    );
+
     const zhStarted = logWords("Started watching: 4 weeks, reviewing 2026-11-30.", zh);
     expect(zhStarted).toMatch(/[一-鿿]/);
     expect(zhStarted).toContain("2026");

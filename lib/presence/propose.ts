@@ -96,11 +96,11 @@ export function presenceWords(target: PresenceTarget): {
         summary: "Set up a Facebook Page and Instagram for the business",
         what: "A Facebook Page and a professional Instagram account, ready for marketing. Meta lets only you create them, so I prepare what to type, from your fact sheet, and take over the posting once you connect them.",
         sending:
-          "Approving records your yes. I don't create any account and never ask for a password: you make the Page and the Instagram account on Meta's own forms with what I prepared, then connect them on Connections. After that I plan and draft posts; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
+          "Approving records your yes. I don't create any account and never ask for a password: you make the Page and the Instagram account on Meta's own forms with what I prepared, then connect them on Connected platforms. After that I plan and draft posts; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
         steps: [
-          "Open the guided set-up on Connections: the name, the bio and the @name are ready to copy.",
+          "Open the guided set-up on Connected platforms: the name, the bio and the @name are ready to copy.",
           "Create the Page on Facebook, make the Instagram account professional and connect it to the Page.",
-          "Give ScaleX publishing access on Connections; posts are planned from then on.",
+          "Give ScaleX publishing access on Connected platforms; posts are planned from then on.",
         ],
       };
     case "tiktok":
@@ -108,10 +108,10 @@ export function presenceWords(target: PresenceTarget): {
         summary: "Set up a TikTok account for the business",
         what: "A TikTok account for short videos. TikTok lets only you create it, in its own app; once you connect it, I plan and draft the videos.",
         sending:
-          "Approving records your yes. I don't create the account and never ask for a password: you make it in TikTok's app, then connect it on Connections. After that I plan and draft videos; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
+          "Approving records your yes. I don't create the account and never ask for a password: you make it in TikTok's app, then connect it on Connected platforms. After that I plan and draft videos; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
         steps: [
           "Create the account in the TikTok app, with the name and bio from the guided set-up.",
-          "Connect it for posting on Connections.",
+          "Connect it for posting on Connected platforms.",
           "Videos are planned from then on; each needs your yes until you say otherwise.",
         ],
       };
@@ -275,7 +275,7 @@ export async function proposePresence(
         if_you_change_your_mind:
           target === "website"
             ? "Take the page down from the Website page at any time; it is kept, and can go back up."
-            : "The account is yours: you can stop ScaleX posting on Connections, or delete the account on the platform.",
+            : "The account is yours: you can stop ScaleX posting on Connected platforms, or delete the account on the platform.",
       },
       expires_at: new Date(now.getTime() + PRESENCE_EXPIRY_DAYS * 86_400_000).toISOString(),
       blocked_by_limit: verdict.verdict === "blocked" ? limitCaption(verdict.limit) : null,

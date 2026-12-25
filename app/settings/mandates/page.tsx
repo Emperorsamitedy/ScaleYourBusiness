@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { PostForm } from "../../../components/partner/PostForm";
-import { BusinessKicker } from "../../../components/nav/BusinessKicker";
+import { SettingsKicker } from "../../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { db } from "../../../db";
 import { decisionLog, firms, users } from "../../../db/schema";
@@ -28,8 +28,7 @@ export default async function MandatesPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "mandates");
   const scopeWords = trFor(locale, "partner");
-  // Where this screen sits: under the business's own name, in the menu's words.
-  const kicker = <BusinessKicker screen="mandates" />;
+  const kicker = <SettingsKicker />;
   const access = await resolveAccess();
   if (!access?.session) {
     return (

@@ -10,14 +10,15 @@
 
 export const CONNECTIONS_REASONS = {
   start_here:
-    "Start Facebook sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Meta.",
+    "Start Facebook sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Meta.",
   signed_out: "Sign in to ScaleX first, then connect Meta again.",
   owner_only: "Only an owner can grant or take back write access. Nothing was sent to Meta.",
   unavailable: "Facebook sign-in isn't available yet. Use your own Meta app instead.",
   provider: "That isn't a Meta connection ScaleX offers.",
   phrase: "The confirmation phrase didn't match. Type it as shown, then start again.",
   already_connected: "That Meta connection is already connected. Disconnect it first.",
-  start_again: "That Facebook sign-in expired or was already used. Start again from Connections.",
+  start_again:
+    "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
   foreign:
     "That Facebook sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
   meta_error: "Facebook sign-in didn't finish. Nothing was connected.",
@@ -28,9 +29,9 @@ export const CONNECTIONS_REASONS = {
   no_ad_accounts:
     "Meta showed ScaleX no ad accounts for that Facebook account. In Meta's dialog, choose the ad account you want ScaleX to manage, then try again.",
   meta_auth:
-    "Facebook sign-in didn't finish: Meta didn't accept the sign-in. Start again from Connections.",
+    "Facebook sign-in didn't finish: Meta didn't accept the sign-in. Start again from Connected platforms.",
   meta_permission:
-    "Facebook sign-in didn't finish: Meta says ScaleX isn't allowed to do that. Check the permissions listed on Connections and start again.",
+    "Facebook sign-in didn't finish: Meta says ScaleX isn't allowed to do that. Check the permissions listed on Connected platforms and start again.",
   meta_busy:
     "Facebook sign-in didn't finish: Meta was busy or didn't answer. Nothing was connected. Try again in a few minutes.",
   meta_refused: "Facebook sign-in didn't finish: Meta refused it. Nothing was connected.",

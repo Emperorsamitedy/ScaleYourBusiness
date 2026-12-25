@@ -98,6 +98,8 @@ interface SummaryView {
   sending: boolean;
   configured: boolean;
   last_sent_at: string | null;
+  /** The next run by the real schedule, on the business's own calendar (lib/summary/week nextSummary). */
+  next?: { weekday: "monday" | "sunday"; in_days: number };
   /** P6-07: email (the default), WhatsApp, or both. */
   channel?: "email" | "whatsapp" | "both";
   /** Warnings sent at once (2026-11-20): one email the day a warning appears. On unless switched off. */
@@ -616,6 +618,14 @@ function NoticedCard({ log }: { log: LogEntry[] }) {
   );
 }
 
+/** The four warnings that email the owner, in the order the card lists them (lib/push/plan WARNING_KINDS). */
+export const WARNING_LINES = [
+  "cash_warning",
+  "stock_warning",
+  "goal_alert",
+  "season_warning",
+] as const;
+
 function ModulesCard({
   modules,
   onToggle,
@@ -626,7 +636,7 @@ function ModulesCard({
   const t = useTranslations("watch");
   const ww = useWatchWords();
   return (
-    <SheetCard label={t("modules.label")}>
+    <SheetCard title={t("modules.label")}>
       <fieldset className="wt-modules">
         <legend className="sr-only">{t("modules.label")}</legend>
         {modules.modules
@@ -699,18 +709,16 @@ function SummaryCard({
         ? t("notDecided")
         : !summary.configured
           ? t("noEmail")
-          : summary.last_sent_at
-            ? t("lastSent", { date: dayText(summary.last_sent_at, false, locale) })
-            : t("first");
-  const warningsNote = !summary.owner
-    ? t("signUp")
-    : summary.warnings === false
-      ? t("warningsOff")
-      : !summary.configured
-        ? t("noEmail")
-        : t("warningsWhy");
+          : [
+              summary.next && t("next", { day: summary.next.weekday, days: summary.next.in_days }),
+              summary.last_sent_at &&
+                t("lastSent", { date: dayText(summary.last_sent_at, false, locale) }),
+            ]
+              .filter(Boolean)
+              .join(locale === "zh-Hans" ? "" : " ");
+  const warningsOn = summary.owner && summary.warnings !== false;
   return (
-    <SheetCard label={t("label")} title={t("title")}>
+    <SheetCard title={t("title")}>
       <label className="wt-module">
         <input
           type="checkbox"
@@ -720,19 +728,32 @@ function SummaryCard({
         />
         <span>{t("switch")}</span>
       </label>
-      <p className="wt-why">{status}</p>
+      {status && <p className="wt-why">{status}</p>}
       {/* Warnings sent at once: a warning that looks ahead is worth one email the day it appears. */}
       <label className="wt-module">
         <input
           type="checkbox"
-          checked={summary.owner && summary.warnings !== false}
+          checked={warningsOn}
           disabled={!summary.owner}
           onChange={(e) => onWarnings(e.target.checked)}
         />
         <span>{t("warningsSwitch")}</span>
       </label>
-      {/* The same sentence twice reads as a slip: said once, it covers both switches. */}
-      {warningsNote !== status && <p className="wt-why">{warningsNote}</p>}
+      {summary.owner && !warningsOn ? (
+        <p className="wt-why">{t("warningsOff")}</p>
+      ) : (
+        <>
+          <p className="wt-why">{t("warningsWhen")}</p>
+          <ul className="wt-when">
+            {WARNING_LINES.map((kind) => (
+              <li key={kind}>{t(`warning.${kind}`)}</li>
+            ))}
+          </ul>
+          {summary.owner && !summary.configured && status !== t("noEmail") && (
+            <p className="wt-why">{t("noEmail")}</p>
+          )}
+        </>
+      )}
       {summary.owner && summary.whatsapp && (
         <WhatsAppSettings summary={summary} onChanged={onChanged} />
       )}
@@ -812,7 +833,7 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
         ))}
       </fieldset>
       {channel !== "email" && wa.missing.length > 0 && (
-        <p className="wt-why">{t("whatsapp.notSetUp", { keys: wa.missing.join(", ") })}</p>
+        <p className="wt-why">{t("whatsapp.notSetUp")}</p>
       )}
       {wa.opted_in ? (
         <>
@@ -839,9 +860,12 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
         </>
       ) : (
         <>
-          <p className="wt-why">
-            {channel === "email" ? t("whatsapp.none") : t("whatsapp.needsYes")}
-          </p>
+          {wa.yours && (
+            <p className="wt-why">
+              {t("whatsapp.none")} {t("whatsapp.only")}
+            </p>
+          )}
+          {channel !== "email" && <p className="wt-why">{t("whatsapp.needsYes")}</p>}
           {wa.yours ? (
             <form
               className="wt-whatsapp-form"
@@ -913,13 +937,24 @@ function Frame({
 }
 
 /**
- * The settings that used to sit at the foot of Watching (2026-11-15):
- * which modules SYB works in, the weekly summary and phone alerts. Same
- * cards, same APIs, now on /settings/alerts under Your business.
+ * Settings (TASKS-TEDI 19): the pages of its own first, then what used to sit
+ * at the foot of Watching (until 2026-11-15): the weekly summary, phone
+ * notifications and the modules, on the same APIs. Deleting the business is
+ * the last line of the page. The list and that line stand even when the
+ * switches can't be read.
  */
-export function WatchSettingsScreen() {
+export function WatchSettingsScreen({
+  language,
+  signedIn,
+}: {
+  /** What is chosen now: "English · HUF". */
+  language: string;
+  /** There is a team once someone has signed up (idea 52). */
+  signedIn: boolean;
+}) {
   const t = useTranslations("watch");
-  const a = useTranslations("alerts");
+  const s = useTranslations("settings");
+  const nav = useTranslations("nav.item");
   const [modules, setModules] = useState<ModulesView | null>(null);
   const [summary, setSummary] = useState<SummaryView | null>(null);
   const [failed, setFailed] = useState(false);
@@ -974,25 +1009,51 @@ export function WatchSettingsScreen() {
 
   return (
     <main className="screen wt-screen">
-      <PageHead kicker={<BusinessKicker screen="alerts" />} title={a("title")} />
+      <PageHead kicker={<BusinessKicker />} title={nav("settings")} />
+      <div className="wt-settings">
+        <div className="wt-settings-col">
+          <ul className="cs wt-pages">
+            <li>
+              <Link href="/settings/language">
+                <b>{nav("language")}</b>
+                <span>{language}</span>
+              </Link>
+            </li>
+            {signedIn && (
+              <li>
+                <Link href="/settings/team">
+                  <b>{nav("team_access")}</b>
+                  <span>{s("team")}</span>
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link href="/settings/mandates">
+                <b>{nav("mandates")}</b>
+                <span>{s("mandates")}</span>
+              </Link>
+            </li>
+          </ul>
+          <PhoneAlertsCard />
+          {modules && <ModulesCard modules={modules} onToggle={(m, on) => void toggle(m, on)} />}
+        </div>
+        {summary && (
+          <SummaryCard
+            summary={summary}
+            onToggle={(on) => void toggleSummary(on)}
+            onWarnings={(on) => void toggleWarnings(on)}
+            onChanged={() => void load()}
+          />
+        )}
+      </div>
       {failed ? (
         <p className="wt-wait">{t("failed.lede")}</p>
-      ) : !modules ? (
-        <p className="wt-wait">{t("reading")}</p>
       ) : (
-        <div className="wt-settings">
-          <ModulesCard modules={modules} onToggle={(m, on) => void toggle(m, on)} />
-          {summary && (
-            <SummaryCard
-              summary={summary}
-              onToggle={(on) => void toggleSummary(on)}
-              onWarnings={(on) => void toggleWarnings(on)}
-              onChanged={() => void load()}
-            />
-          )}
-          <PhoneAlertsCard />
-        </div>
+        !modules && <p className="wt-wait">{t("reading")}</p>
       )}
+      <p className="wt-delete">
+        <Link href="/settings/data">{nav("erasure")}</Link>
+      </p>
     </main>
   );
 }
@@ -1040,7 +1101,7 @@ export function WatchScreen({ reading }: { reading: WatchReading | null }) {
   const w = watchDays(view.decision, new Date());
   const moved = (
     <p className="wt-moved">
-      {t("moved")} <Link href="/settings/alerts">{t("movedLink")}</Link>
+      {t.rich("moved", { a: (chunks) => <Link href="/settings">{chunks}</Link> })}
     </p>
   );
 

@@ -20,7 +20,7 @@
 // outcome lands on the same row, and neither is ever retried. An
 // email-only owner gets exactly what they got before.
 
-import { and, desc, eq, gt, inArray, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, lte, ne, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   businessProfiles,
@@ -100,6 +100,8 @@ export async function gatherSummary(args: {
     .where(
       and(
         eq(watchActivity.profile_id, profileId),
+        // Last Monday's "the summary was sent" is not news of this week.
+        ne(watchActivity.kind, SUMMARY_SENT_KIND),
         gt(watchActivity.at, window.from),
         lte(watchActivity.at, window.to),
       ),
@@ -411,7 +413,58 @@ export async function summariseAccount(
       }),
     );
   }
+  await noteSummarySent({
+    profileId: account.profile_id,
+    accountId: account.account_id,
+    summaryId: claim.id,
+    week,
+    email: configured && statuses[0] === "sent",
+    whatsapp: wa !== null && statuses[statuses.length - 1] === "sent",
+  });
   return combined(statuses);
+}
+
+/** The log's kind for "your week's summary went out" (TASKS-TEDI 27). */
+export const SUMMARY_SENT_KIND = "summary_sent";
+
+/**
+ * The app says the summary went, once per summary: one line in the
+ * business's log, naming the channels that carried it. Nothing is written
+ * when nothing was sent, or when it is not known whether it was. A line that
+ * can't be written never turns a sent summary into a failed one.
+ */
+async function noteSummarySent(args: {
+  profileId: string;
+  accountId: string;
+  summaryId: string;
+  week: string;
+  email: boolean;
+  whatsapp: boolean;
+}): Promise<void> {
+  if (!args.email && !args.whatsapp) return;
+  const by =
+    args.email && args.whatsapp
+      ? "by email and on WhatsApp"
+      : args.email
+        ? "by email"
+        : "on WhatsApp";
+  try {
+    await db.insert(watchActivity).values({
+      profile_id: args.profileId,
+      kind: SUMMARY_SENT_KIND,
+      detail: `The week's summary was sent to you ${by}.`,
+      meta: { summary_id: args.summaryId, iso_week: args.week },
+    });
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "weekly_summary_note_failed",
+        account_id: args.accountId,
+        summary_id: args.summaryId,
+        ...logSafeError(error),
+      }),
+    );
+  }
 }
 
 /** The email, as it always went: one send, its outcome recorded on the claimed row. */

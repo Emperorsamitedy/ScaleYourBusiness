@@ -91,12 +91,13 @@ async function liveRow(
   const row = await activeExecutionConnection(accountId, TIKTOK_PROVIDER);
   if (!row) {
     return {
-      refused: "TikTok posting isn't connected. Connect it on Connections; nothing was sent.",
+      refused:
+        "TikTok posting isn't connected. Connect it on Connected platforms; nothing was sent.",
     };
   }
   if (row.status !== "connected") {
     return {
-      refused: `The TikTok connection is ${row.status}. Reconnect it on Connections; nothing was sent.`,
+      refused: `The TikTok connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
     };
   }
   return { id: row.id, credential: parseTikTokCredential(executionSecret(row)) };
@@ -143,7 +144,7 @@ export async function pauseTikTok(
 
 /** A refresh whose grant no longer matches the consent (another account, other scopes). */
 export const TIKTOK_GRANT_CHANGED =
-  "TikTok's sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connections.";
+  "TikTok's sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connected platforms.";
 
 /**
  * The account's live TikTok posting credential, refreshed when it is due —
@@ -178,12 +179,13 @@ export async function freshTikTokCredential(
       .for("update");
     if (!row) {
       return {
-        refused: "TikTok posting isn't connected. Connect it on Connections; nothing was sent.",
+        refused:
+          "TikTok posting isn't connected. Connect it on Connected platforms; nothing was sent.",
       };
     }
     if (row.status !== "connected") {
       return {
-        refused: `The TikTok connection is ${row.status}. Reconnect it on Connections; nothing was sent.`,
+        refused: `The TikTok connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
       };
     }
     const stored = parseTikTokCredential(executionSecret(row));

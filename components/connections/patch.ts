@@ -94,6 +94,39 @@ export function headline(
   return joinSentences(parts, locale);
 }
 
+/** The two groups the platforms are listed under, in this order (TASKS-TEDI 21). */
+export type PlatformGroup = "social" | "other";
+export const PLATFORM_GROUPS: readonly PlatformGroup[] = ["social", "other"];
+
+/** The order inside a group: what holds the most of a business's own figures first. */
+const PLATFORM_ORDER: readonly string[] = [
+  "meta_ads",
+  "tiktok_ads",
+  "stripe",
+  "square",
+  "shopify",
+  "woocommerce",
+  "ga4",
+  "search_console",
+  "google_ads",
+];
+
+/** Pure: Facebook, Instagram and TikTok are social media, whatever the permission; the rest is not. */
+export function platformGroup(id: string): PlatformGroup {
+  return /^(meta|facebook|instagram|tiktok)(_|$)/.test(id) ? "social" : "other";
+}
+
+/** Pure: one group's platforms in their order; one with no place named keeps its own, at the end. */
+export function inGroup<T extends { id: string }>(items: readonly T[], group: PlatformGroup): T[] {
+  const place = (id: string) => {
+    const i = PLATFORM_ORDER.indexOf(id);
+    return i < 0 ? PLATFORM_ORDER.length : i;
+  };
+  return items
+    .filter((i) => platformGroup(i.id) === group)
+    .sort((a, b) => place(a.id) - place(b.id));
+}
+
 /** The screen's three parts (L6): what is read, the owner's own files, what may be changed. */
 export type CnTab = "read" | "files" | "write";
 export const CN_TABS: readonly CnTab[] = ["read", "files", "write"];
