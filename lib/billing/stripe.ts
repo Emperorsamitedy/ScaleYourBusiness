@@ -24,9 +24,13 @@
 //     I-52e (owner 2026-10-31: "go ahead with I-52e too"): once a person
 //     has paid for any business they own, every business in a later
 //     checkout is at the extra price, the first included.
+//   · A discount code (2026-12-25) is Stripe's own promotion code, typed on
+//     Stripe's page and made and limited in its dashboard; none is kept
+//     here. What a code took off was never paid, so the webhook writes what
+//     the session really took over the list price. A free one is 0.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { and, eq, inArray, ne } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, ne } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, payments } from "../../db/schema";
 import { resolvePrice } from "./price-book";
@@ -118,7 +122,7 @@ export function checkoutAmounts(
   return Array.from({ length: Math.max(0, n) }, (_, i) => (i === 0 && !paidBefore ? full : extra));
 }
 
-/** The businesses of `profileIds` that already have a verified payment. */
+/** The businesses of `profileIds` already paid for, a free one (a 100% code) included. */
 export async function paidProfiles(profileIds: readonly string[]): Promise<Set<string>> {
   if (profileIds.length === 0) return new Set();
   const rows = await db
@@ -126,6 +130,26 @@ export async function paidProfiles(profileIds: readonly string[]): Promise<Set<s
     .from(payments)
     .where(and(inArray(payments.profile_id, [...profileIds]), eq(payments.status, "paid")));
   return new Set(rows.map((r) => r.profile_id));
+}
+
+/**
+ * I-52e: has any of these businesses been paid for with money? A report a
+ * 100% code made free opens that business, and earns no lower price.
+ */
+export async function anyPaidWithMoney(profileIds: readonly string[]): Promise<boolean> {
+  if (profileIds.length === 0) return false;
+  const [row] = await db
+    .select({ id: payments.id })
+    .from(payments)
+    .where(
+      and(
+        inArray(payments.profile_id, [...profileIds]),
+        eq(payments.status, "paid"),
+        gt(payments.amount_minor, 0),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
 }
 
 /** Has this profile a verified payment? The report gate's one question. */
@@ -207,6 +231,8 @@ export async function startCheckout(
     mode: "payment",
     success_url: `${appUrl}/report?checkout=success`,
     cancel_url: `${appUrl}/report?checkout=cancelled`,
+    // Stripe's page shows its own code field; the codes live in its dashboard.
+    allow_promotion_codes: "true",
     "metadata[profile_id]": profileId,
   });
   const names = ["ScaleX business diagnosis", ...also.map((a) => alsoLine(a.name))];
@@ -303,23 +329,107 @@ export function verifyStripeSignature(
   });
 }
 
+/** The parts of a Checkout Session the webhook reads to settle it. */
+export interface SettledSession {
+  payment_status?: string | null;
+  /** What was really charged, after any code, in minor units. */
+  amount_total?: number | null;
+  currency?: string | null;
+}
+
 /**
- * Mark a checkout session paid: every business it paid for (I-52a), in
- * one statement. Idempotent: Stripe retries webhooks, and a second
- * delivery of the same event must change nothing.
+ * Pure: does this verified event mean the checkout is settled? Paid means
+ * PAID: "completed" also fires with payment_status "unpaid" for delayed
+ * methods (SEPA, bank transfer), whose money may never arrive; those settle
+ * on async_payment_succeeded (the security review of 2026-10-17). A code
+ * that takes everything off completes with nothing to collect:
+ * "no_payment_required" and a total of 0, both of which are asked for.
+ */
+export function checkoutSettled(eventType: string | undefined, session: SettledSession): boolean {
+  if (eventType === "checkout.session.async_payment_succeeded") return true;
+  if (eventType !== "checkout.session.completed") return false;
+  return (
+    session.payment_status === "paid" ||
+    (session.payment_status === "no_payment_required" && session.amount_total === 0)
+  );
+}
+
+/**
+ * Pure: what each business paid, when the checkout took `total` for lines
+ * listed at `list`: each its share of the total, whole minor units, the odd
+ * ones to the largest remainders, so the parts add up to `total` exactly.
+ */
+export function splitPaid(total: number, list: readonly number[]): number[] {
+  const sum = list.reduce((a, b) => a + b, 0);
+  if (sum <= 0) return list.map((_, i) => (i === 0 ? total : 0));
+  const shares = list.map((amount, i) => {
+    const exact = BigInt(total) * BigInt(amount);
+    return { i, whole: Number(exact / BigInt(sum)), rest: Number(exact % BigInt(sum)) };
+  });
+  let left = total - shares.reduce((a, s) => a + s.whole, 0);
+  const parts = shares.map((s) => s.whole);
+  for (const s of [...shares].sort((a, b) => b.rest - a.rest || a.i - b.i)) {
+    if (left <= 0) break;
+    parts[s.i]! += 1;
+    left -= 1;
+  }
+  return parts;
+}
+
+/**
+ * Pure: the session's total, when it can be recorded against rows in
+ * `currency`. Null keeps the list price: no total was sent, or it is in
+ * another currency (never converted, rule 1). Nothing is nothing in any
+ * currency.
+ */
+export function paidTotal(session: SettledSession, currency: string): number | null {
+  const total = session.amount_total;
+  if (typeof total !== "number" || !Number.isSafeInteger(total) || total < 0) return null;
+  if (total === 0) return 0;
+  const same = !session.currency || session.currency.toLowerCase() === currency.toLowerCase();
+  return same ? total : null;
+}
+
+/**
+ * Mark a checkout session paid: every business it paid for (I-52a), in one
+ * transaction, each row with its share of what was really paid. Idempotent:
+ * Stripe retries webhooks, and a second delivery of the same event must
+ * change nothing.
  */
 export async function markCheckoutPaid(
   checkoutSessionId: string,
+  session: SettledSession = {},
 ): Promise<"paid" | "already" | "unknown"> {
-  const rows = await db
-    .select({ id: payments.id })
-    .from(payments)
-    .where(eq(payments.checkout_session_id, checkoutSessionId));
-  if (rows.length === 0) return "unknown";
-  const marked = await db
-    .update(payments)
-    .set({ status: "paid", paid_at: new Date().toISOString() })
-    .where(and(eq(payments.checkout_session_id, checkoutSessionId), ne(payments.status, "paid")))
-    .returning({ id: payments.id });
-  return marked.length > 0 ? "paid" : "already";
+  return db.transaction(async (tx) => {
+    // Locked, so two deliveries at once can't both split it. The order only
+    // decides which business takes an odd cent, the same one every time.
+    const rows = await tx
+      .select()
+      .from(payments)
+      .where(eq(payments.checkout_session_id, checkoutSessionId))
+      .orderBy(desc(payments.amount_minor), asc(payments.id))
+      .for("update");
+    if (rows.length === 0) return "unknown";
+    if (rows.every((r) => r.status === "paid")) return "already";
+    const total = paidTotal(session, rows[0]!.currency);
+    if (total === null && typeof session.amount_total === "number") {
+      console.error(
+        JSON.stringify({
+          event: "checkout_total_not_recorded",
+          session: checkoutSessionId,
+          currency: session.currency ?? null,
+        }),
+      );
+    }
+    const list = rows.map((r) => r.amount_minor);
+    const parts = total === null ? list : splitPaid(total, list);
+    const paid_at = new Date().toISOString();
+    for (const [i, row] of rows.entries()) {
+      await tx
+        .update(payments)
+        .set({ status: "paid", paid_at, amount_minor: parts[i]! })
+        .where(and(eq(payments.id, row.id), ne(payments.status, "paid")));
+    }
+    return "paid";
+  });
 }

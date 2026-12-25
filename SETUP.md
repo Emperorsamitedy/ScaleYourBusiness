@@ -61,6 +61,8 @@ while it is empty. The comments in `.env.example` have the exact formats.
 - [ ] Prices are moving into a price book table (the multi-market spec,
       Part B). `REPORT_PRICE_MINOR`, `REPORT_CURRENCY` and
       `EXTRA_REPORT_PRICE_MINOR` still work until that lands.
+- [ ] A 100% discount code for testers: the steps are under
+      "A 100% discount code" at the end of this section.
 - [ ] **Subscriptions (v1 spec §8).** Plans, the €49 credit, dunning and
       the guarantee are built and tested against a stand-in Stripe. When
       the keys exist, in the Stripe dashboard: - the webhook endpoint `/api/stripe/webhook` sends
@@ -84,6 +86,44 @@ while it is empty. The comments in `.env.example` have the exact formats.
       30 minutes).
 - [ ] **The free check's leak rates** (`specs/entry-v1.json`) are SYB's
       rules of thumb, shown as grade-D estimates. Correct any you know better.
+
+### A 100% discount code
+
+So a tester gets the diagnosis free. The code is made in the Stripe dashboard
+and typed on Stripe's payment page, never in ScaleX. Make it once in test mode
+and once in live mode: the two are separate, so a code made in one doesn't
+exist in the other.
+
+1. Open <https://dashboard.stripe.com>. For test mode, switch to the sandbox (or
+   turn on **Test mode**) that `STRIPE_SECRET_KEY` belongs to (`sk_test_…`). For
+   live mode, be outside it (`sk_live_…`).
+2. Open **Product catalog**, then **Coupons**, then **New**.
+3. Name: what the person sees on Stripe's page, such as `ScaleX tester`. Type:
+   **Percentage**. Percentage off: `100`. Duration: **Once**. Leave **Apply to
+   specific products** off: each checkout makes its own product, so a limit by
+   product would never match.
+4. Under **Redemption limits**, limit the total number of times it can be
+   redeemed and type how many testers you have, such as `10`. Set a last day too
+   if you want one.
+5. Turn on **Use customer-facing promotion codes** and type the code, such as
+   `TESTER100`. Capitals don't matter. Turn on **Limit the number of times this
+   code can be redeemed** and type the same number. Leave **Eligible for
+   first-time order only** and **Require minimum order value** off.
+6. Press **Create coupon**. The code works at once.
+7. Try it. On `/report` press "Read my profile now". On Stripe's page, add the
+   promotion code. The total becomes 0 and no card is asked for. You come back to
+   ScaleX and the report is written.
+
+Good to know:
+
+- To stop a code, open the coupon, press **⋯** beside the code, then **Archive
+  promotion code**. Anyone who has a live code can use it until its limit, so
+  keep the limit small and give it only to testers.
+- Free orders need Stripe's API version `2023-08-16` or later. Workbench shows
+  the account's version and the webhook endpoint's; both should be later.
+- A free report is recorded as 0: it is not a sale, and nothing is credited
+  against the first month. A code for less than 100% records what was really
+  paid.
 
 ## 4. Measuring a business (read-only connectors)
 

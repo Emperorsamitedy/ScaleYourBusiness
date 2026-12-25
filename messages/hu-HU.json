@@ -778,7 +778,8 @@
       "others": "{count, plural, one {Van egy másik vállalkozása fizetett jelentés nélkül: vegye fel ugyanabba a fizetésbe, darabonként {price} áron.} other {Vannak más vállalkozásai fizetett jelentés nélkül: vegye fel őket ugyanabba a fizetésbe, darabonként {price} áron.}}",
       "total": "{count, plural, one {Összesen: {total} # jelentésért, egyetlen fizetéssel. Minden vállalkozás jelentése akkor készül el, amikor ott megnyitja.} other {Összesen: {total} # jelentésért, egyetlen fizetéssel. Minden vállalkozás jelentése akkor készül el, amikor ott megnyitja.}}",
       "pay": "Fizetés: {total}",
-      "notNow": "Most nem"
+      "notNow": "Most nem",
+      "code": "Van kedvezménykódja? A következő oldalon megadhatja."
     },
     "state": {
       "label": "Diagnosztikai panel",

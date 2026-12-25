@@ -7,7 +7,12 @@
 // forever and paged about.
 
 import { type NextRequest, NextResponse } from "next/server";
-import { markCheckoutPaid, verifyStripeSignature } from "../../../../lib/billing/stripe";
+import type { SettledSession } from "../../../../lib/billing/stripe";
+import {
+  checkoutSettled,
+  markCheckoutPaid,
+  verifyStripeSignature,
+} from "../../../../lib/billing/stripe";
 import type { StripeEvent } from "../../../../lib/billing/subscribe";
 import { deferDiagnosisCredits, handleBillingEvent } from "../../../../lib/billing/subscribe";
 
@@ -34,7 +39,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   let event: {
     id?: string;
     type?: string;
-    data?: { object?: { id?: string; payment_status?: string; mode?: string } };
+    data?: { object?: SettledSession & { id?: string; mode?: string } };
   };
   try {
     event = JSON.parse(rawBody) as typeof event;
@@ -55,29 +60,24 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ received: true });
   }
 
-  // Paid means PAID: "completed" also fires with payment_status "unpaid"
-  // for delayed methods (SEPA, bank transfer), whose money may never
-  // arrive. Those unlock on async_payment_succeeded instead (the security
-  // review of 2026-10-17).
-  const paid =
-    (event.type === "checkout.session.completed" &&
-      event.data?.object?.payment_status === "paid") ||
-    event.type === "checkout.session.async_payment_succeeded";
+  // Paid, or free by a 100% code; "unpaid" still unlocks nothing (checkoutSettled).
+  const session = event.data?.object ?? {};
+  const paid = checkoutSettled(event.type, session);
   if (event.type === "checkout.session.completed" && !paid) {
     console.log(
       JSON.stringify({
         event: "stripe_webhook",
         type: event.type,
         outcome: "awaiting_payment",
-        payment_status: event.data?.object?.payment_status ?? null,
+        payment_status: session.payment_status ?? null,
       }),
     );
   }
   if (paid) {
-    const sessionId = event.data?.object?.id;
+    const sessionId = session.id;
     if (typeof sessionId === "string" && sessionId !== "") {
-      const outcome = await markCheckoutPaid(sessionId);
-      // §8.1: a paid diagnosis is deferred revenue, credited against month 1.
+      const outcome = await markCheckoutPaid(sessionId, session);
+      // §8.1: what a diagnosis was paid is deferred revenue, credited against month 1.
       if (outcome === "paid") await deferDiagnosisCredits(sessionId);
       console.log(JSON.stringify({ event: "stripe_webhook", type: event.type, outcome }));
       if (outcome === "unknown") {

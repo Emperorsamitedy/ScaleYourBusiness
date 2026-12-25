@@ -778,7 +778,8 @@
       "others": "{count, plural, one {Vous possédez une autre entreprise sans rapport payé : ajoutez-la au même paiement, pour {price}.} many {Vous possédez d’autres entreprises sans rapport payé : ajoutez-les au même paiement, à {price} chacune.} other {Vous possédez d’autres entreprises sans rapport payé : ajoutez-les au même paiement, à {price} chacune.}}",
       "total": "{count, plural, one {Total : {total} pour # rapport, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.} many {Total : {total} pour # rapports, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.} other {Total : {total} pour # rapports, en un seul paiement. Le rapport de chaque entreprise est rédigé quand vous l’ouvrez depuis cette entreprise.}}",
       "pay": "Payer {total}",
-      "notNow": "Pas maintenant"
+      "notNow": "Pas maintenant",
+      "code": "Vous avez un code de réduction ? Vous pourrez le saisir à la page suivante."
     },
     "state": {
       "label": "Panneau de diagnostic",

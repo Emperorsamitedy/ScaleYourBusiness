@@ -778,7 +778,8 @@
       "others": "{count, plural, other {您还有其他企业没有付费报告：可以把它们加入同一笔付款，每份 {price}。}}",
       "total": "{count, plural, other {合计：{total}，共 # 份报告，一次付款。每个企业的报告会在您到那里打开时撰写。}}",
       "pay": "支付 {total}",
-      "notNow": "暂不"
+      "notNow": "暂不",
+      "code": "有折扣码？可以在下一页输入。"
     },
     "state": {
       "label": "诊断面板",

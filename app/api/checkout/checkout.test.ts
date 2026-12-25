@@ -42,6 +42,7 @@ vi.mock("next/headers", () => ({
 
 const { GET, POST } = await import("./route");
 const { POST: webhook } = await import("../stripe/webhook/route");
+const { GET: report } = await import("../report/route");
 
 const WEBHOOK_SECRET = "whsec_bill_test";
 let stripeCalls: URLSearchParams[] = [];
@@ -135,12 +136,12 @@ describe("I-52a — the businesses offered", () => {
   });
 });
 
-const paidFor = (biz: { account_id: string; profile_id: string }) =>
+const paidFor = (biz: { account_id: string; profile_id: string }, amount_minor = 4900) =>
   db.insert(payments).values({
     account_id: biz.account_id,
     profile_id: biz.profile_id,
     checkout_session_id: `cs_paid_${crypto.randomUUID()}`,
-    amount_minor: 4900,
+    amount_minor,
     currency: "eur",
     status: "paid",
   });
@@ -172,6 +173,19 @@ describe("I-52e — an owner who has paid before", () => {
     expect(stripeCalls).toHaveLength(0);
   });
 
+  // 2026-12-25: a 100% code opens that business and is not money paid.
+  it("a business a code made free is not offered again, and earns no lower price", async () => {
+    const { b } = await world();
+    await paidFor(b, 0);
+    const opts = (await (await GET()).json()) as {
+      first_price: { amount_minor: number };
+      others: unknown[];
+    };
+    expect(opts.first_price.amount_minor).toBe(4900);
+    expect(opts.others).toEqual([]);
+    expect(await (await POST(post({}))).json()).toMatchObject({ amount_minor: 4900 });
+  });
+
   it("a paid business they only manage doesn't count", async () => {
     const { c } = await world();
     await paidFor(c);
@@ -195,6 +209,9 @@ describe("I-52a — one checkout, several businesses", () => {
     expect(stripeCalls).toHaveLength(1);
     const p = stripeCalls[0]!;
     expect(p.get("mode")).toBe("payment");
+    // Stripe's own code field; no code and no discount is sent from here.
+    expect(p.get("allow_promotion_codes")).toBe("true");
+    expect([...p.keys()].filter((k) => k.startsWith("discounts"))).toEqual([]);
     expect(p.get("line_items[0][price_data][unit_amount]")).toBe("4900");
     expect(p.get("line_items[1][price_data][unit_amount]")).toBe("2900");
     expect(p.get("line_items[1][price_data][currency]")).toBe("eur");
@@ -281,5 +298,28 @@ describe("I-52a — one checkout, several businesses", () => {
     expect((await GET()).status).toBe(403);
     expect((await POST(post({}))).status).toBe(403);
     expect(stripeCalls).toHaveLength(0);
+  });
+});
+
+// The discount code's line on /report shows only when payment applies.
+describe("GET /api/report with no report yet says whether it must be paid for", () => {
+  const toPay = async () => {
+    const res = await report();
+    expect(res.status).toBe(404);
+    return ((await res.json()) as { payment_required: boolean }).payment_required;
+  };
+
+  it("yes when payments are on and nothing is paid", async () => {
+    await world();
+    expect(await toPay()).toBe(true);
+  });
+
+  it("no when payments are off, and no once it is paid or made free", async () => {
+    const { a } = await world();
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    expect(await toPay()).toBe(false);
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_bill");
+    await paidFor(a, 0);
+    expect(await toPay()).toBe(false);
   });
 });

@@ -778,7 +778,8 @@
       "others": "{count, plural, one {Sie besitzen ein weiteres Unternehmen ohne bezahlten Bericht: Nehmen Sie es für je {price} in dieselbe Zahlung auf.} other {Sie besitzen weitere Unternehmen ohne bezahlten Bericht: Nehmen Sie sie für je {price} in dieselbe Zahlung auf.}}",
       "total": "{count, plural, one {Gesamt: {total} für # Bericht, eine Zahlung. Der Bericht jedes Unternehmens wird geschrieben, wenn Sie ihn dort öffnen.} other {Gesamt: {total} für # Berichte, eine Zahlung. Der Bericht jedes Unternehmens wird geschrieben, wenn Sie ihn dort öffnen.}}",
       "pay": "{total} bezahlen",
-      "notNow": "Nicht jetzt"
+      "notNow": "Nicht jetzt",
+      "code": "Sie haben einen Rabattcode? Geben Sie ihn auf der nächsten Seite ein."
     },
     "state": {
       "label": "Diagnosetafel",
