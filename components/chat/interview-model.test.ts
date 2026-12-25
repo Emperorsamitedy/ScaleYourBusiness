@@ -12,13 +12,13 @@ import {
   choicesOf,
   fieldAnswered,
   fieldKind,
-  monthAnswer,
   pickedAnswer,
   rowDetail,
   rowWords,
   rowsPlan,
   startRows,
   typedAnswer,
+  withoutNewRow,
   withoutRow,
 } from "./interview-model";
 
@@ -27,7 +27,7 @@ const q = (input_type: IntakeQuestion["input_type"], options: [string, string][]
   options: options.map(([code, label]) => ({ code, label })),
 });
 const WORDS = { yes: "Yes", no: "No" };
-const SAID = { unknown: "I don't know", skipped: "Skipped for now" };
+const SAID = { unknown: "Not sure", skipped: "Skipped for now" };
 
 describe("how a question is answered in the conversation", () => {
   it("presses for a choice, picks for several, types for the rest", () => {
@@ -40,8 +40,8 @@ describe("how a question is answered in the conversation", () => {
     expect(answerKind(q("money"))).toBe("amount");
   });
 
-  it("picks a month, builds a table row by row, and says a file cannot be given yet", () => {
-    expect(answerKind(q("date"))).toBe("month");
+  it("types a date, builds a table row by row, and says a file cannot be given yet", () => {
+    expect(answerKind(q("date"))).toBe("date");
     expect(answerKind(q("entity_list"))).toBe("rows");
     expect(answerKind(q("file"))).toBe("file");
   });
@@ -51,14 +51,47 @@ describe("how a question is answered in the conversation", () => {
   });
 });
 
-describe("a picked month", () => {
-  it("goes back as the first of that month, as the form's picker sends it", () => {
-    expect(monthAnswer("2021-03")).toEqual({ kind: "value", wire: "2021-03-01" });
+describe("a date typed in the conversation (TASKS-TEDI 43)", () => {
+  const box = { currency: null, locale: "en" as const, today: "2026-12-25" };
+  it("goes back as precisely as it was typed", () => {
+    const wire = (raw: string) => {
+      const r = typedAnswer("date", raw, box);
+      return r.ok && r.action.kind === "value" ? r.action.wire : null;
+    };
+    expect(wire("2021-03")).toBe("2021-03");
+    expect(wire("today")).toBe("2026-12-25");
+    expect(wire("2026 december")).toBe("2026-12");
+    expect(wire(" dec 23 ")).toBe("2026-12-23");
   });
 
-  it("keeps a full date typed where there is no picker, and nothing picked is no answer", () => {
-    expect(monthAnswer(" 2021-03-15 ")).toEqual({ kind: "value", wire: "2021-03-15" });
-    expect(monthAnswer("  ")).toBeNull();
+  it("says when it can't be read, needs the day, or is a 'not sure'", () => {
+    expect(typedAnswer("date", "a while back", box)).toEqual({ ok: false, reason: "unreadable" });
+    expect(typedAnswer("date", "2026 december", { ...box, precision: "day" })).toEqual({
+      ok: false,
+      reason: "needs_day",
+    });
+    expect(typedAnswer("date", "I don't know", box)).toEqual({ ok: false, reason: "unknown" });
+    expect(typedAnswer("date", "  ", box)).toEqual({ ok: false, reason: "empty" });
+  });
+});
+
+describe("zero and 'not sure', typed (TASKS-TEDI 41, 44)", () => {
+  it("reads a zero said in words as 0", () => {
+    expect(typedAnswer("figure", "none yet")).toEqual({
+      ok: true,
+      action: { kind: "value", wire: 0 },
+    });
+    expect(typedAnswer("amount", "ingyenes", { currency: "HUF", locale: "hu-HU" })).toEqual({
+      ok: true,
+      action: { kind: "value", wire: { amount_major: 0 } },
+    });
+  });
+
+  it("keeps 'not sure' an unknown and 'n/a' unread: neither is zero", () => {
+    expect(typedAnswer("amount", "Not sure")).toEqual({ ok: false, reason: "unknown" });
+    expect(typedAnswer("figure", "n/a")).toEqual({ ok: false, reason: "unreadable" });
+    // "450k" is not 450: it goes to the reader, never recorded without its letter.
+    expect(typedAnswer("amount", "450k")).toEqual({ ok: false, reason: "unreadable" });
   });
 });
 
@@ -157,7 +190,7 @@ describe("the answer the conversation keeps beside its question", () => {
 
   it("is what was typed, and says so when a question was skipped or not known", () => {
     expect(answerWords({ kind: "value", wire: 34 }, [], " 34 ", SAID)).toBe("34");
-    expect(answerWords({ kind: "unknown" }, choices, "", SAID)).toBe("I don't know");
+    expect(answerWords({ kind: "unknown" }, choices, "", SAID)).toBe("Not sure");
     expect(answerWords({ kind: "skip" }, choices, "", SAID)).toBe("Skipped for now");
   });
 });
@@ -248,6 +281,24 @@ describe("a table built in the conversation", () => {
     expect(d.rows.map((r) => r.name)).toEqual(["Plate"]);
     // With no row left, the first one is asked for again.
     expect(withoutRow(d, plan, 0)).toEqual(startRows(plan));
+  });
+
+  it("drops a row that was started and not wanted, and keeps the finished ones", () => {
+    const done = fieldAnswered(fieldAnswered(startRows(plan), plan, "Mug"), plan, undefined);
+    // Stepped out at its first field, and after its first field was answered.
+    expect(withoutNewRow(anotherRow(done, plan))).toEqual(done);
+    const named = fieldAnswered(anotherRow(done, plan), plan, "Plate");
+    expect(withoutNewRow(named).rows).toEqual([{ name: "Mug" }]);
+    expect(withoutNewRow(named).asking).toBeNull();
+  });
+
+  it("has no row to drop at the first one, between rows, or while one is given its detail", () => {
+    const first = startRows(plan);
+    expect(withoutNewRow(first)).toBe(first);
+    const done = fieldAnswered(fieldAnswered(first, plan, "Mug"), plan, undefined);
+    expect(withoutNewRow(done)).toBe(done);
+    const detail = rowDetail(done, plan);
+    expect(withoutNewRow(detail)).toBe(detail);
   });
 
   it("changes nothing when a step makes no sense where the table stands", () => {

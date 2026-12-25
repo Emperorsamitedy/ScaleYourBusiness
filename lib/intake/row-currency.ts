@@ -10,6 +10,7 @@
 import { isIsoCurrency } from "../core/money";
 import type { TypedAmount } from "./amount-input";
 import { readTypedAmount } from "./amount-input";
+import { saysZero } from "./said-words";
 
 /** Currencies small businesses on ScaleX are billed in, after the reporting one. */
 export const ROW_CURRENCIES = [
@@ -34,9 +35,10 @@ const PLAIN_FIGURE = /^[\s\d.,'’-]+$/;
 /**
  * What a typed figure says. The shared reader skips letters and signs, so
  * "450k" would read as 450 and "€500" would lose its currency: here such a
- * figure is unreadable, and the person types it out.
+ * figure is unreadable. "Free" and "none yet" are 0 (TASKS-TEDI 44).
  */
 export function readFigure(type: string, raw: string): TypedAmount {
+  if (saysZero(raw)) return { kind: "value", decimal: "0" };
   const text = type === "number" ? raw.trim().replace(/\s*%$/, "") : raw.trim();
   if (text !== "" && !PLAIN_FIGURE.test(text)) return { kind: "unreadable" };
   return readTypedAmount(text);

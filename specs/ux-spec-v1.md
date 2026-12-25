@@ -396,11 +396,19 @@ Your instinct is right: one question at a time removes the dread of a 300-field 
 
 Under `prefers-reduced-motion` all three are instant, and so are the depart wait and the confirm beat. Fact lines append downward, and the newest one carries the `--marker` highlight: ink just laid down.
 
-**"I don't know" is a first-class control**, styled as a visible link rather than hidden in a menu. It writes `status: unknown`, and the record line reads `GAP RECORDED · Not known`, with a follow-up note. A skip reads `NOT PROVIDED`; the two stay distinct. This is the interface honouring the schema rule that a gap is a finding, not a failure. An owner who feels forced to guess will guess, and every downstream conclusion inherits that guess.
+**"Not sure" is a first-class control** (2026-12-25, TASKS-TEDI 41: it read "I don't know" before; the words changed, the stored status `unknown` did not, and either, typed into a box in any of the seven languages, is the same answer), styled as a visible link rather than hidden in a menu. It writes `status: unknown`, and the record line reads `GAP RECORDED · Not known`, with a follow-up note. A skip reads `NOT PROVIDED`; the two stay distinct. This is the interface honouring the schema rule that a gap is a finding, not a failure. An owner who feels forced to guess will guess, and every downstream conclusion inherits that guess.
 
 **Progress is the record filling up:** `6 core facts on record · 6 core questions open`, never an `N / M` counter and never a percentage. The core count changes as branches open and close, so a counter or a percentage would jump backwards, and that destroys trust. Two plain counts that each only grow or shrink for a visible reason are honest.
 
-**Validation** is inline and specific: "Answer this, or choose I don't know to move on." It appears under the control, in ink, and clears on the next keystroke. Errors never block with a modal and never apologise.
+**Validation** is inline and specific: "Answer this, or choose “Not sure” to move on." It appears under the control, in ink, and clears on the next keystroke. Errors never block with a modal and never apologise.
+
+**Typed answers are read as people write them** (2026-12-25, TASKS-TEDI 43–45), in the form, in Lex's interview and in the fact sheet's "Details still missing". Plain code reads first, in any of the seven languages whatever the screen's:
+
+- **Dates** (`lib/intake/typed-date.ts`): "today", "last month", "3 weeks ago", "dec 23", "2026.12.23", "2026 december", any common order and separator. The box is a text box, not a picker. A date keeps the precision it was typed with; a month or a year never gains a day, and a question that asks for the day says so. "Today" is the person's own day, from their device. With no year, it is the latest such day that has happened. Figures that read two ways ("03/04/2026") follow the person's language. The box says what it read, with the other reading beside it as a button.
+- **Zero** (`lib/intake/said-words.ts`): "free", "none", "none yet", "nothing yet" are 0 wherever a figure or an amount is asked. "Not sure" and "n/a" never are.
+- **Figures** (`lib/intake/amount-input.ts`): a figure with other letters in it ("450k") is never read without them.
+
+What plain code can't read goes to the parser on Next (in a table, on leaving the box; in "Details still missing", on Save): Haiku, a strict schema that can say "not clear", at most two attempts, 30 readings an hour per business and 500 a day in all, metered under `parser` (`lib/parser/read-typed.ts`, `POST /api/intake/understand`). Nothing is saved by that: the reading goes back into the box with "I read “two and a half grand” as €2,500", and the person's next press records it. When it isn't clear, the box asks for figures or gives an example date. A table with a figure that isn't settled isn't sent, since the figure would be lost without a word.
 
 **Speaking an answer (idea 50, 2026-10-29; the notice removed 2026-11-17).** The microphone sits on free-text boxes only: under the intake's text and long-text answers and the support reply draft as a compact "Speak" button, and inside a composer (Home, the conversation page, Lex's sheet) as an icon button with a spoken name. Never on number, money, date, choice or entity-list answers, where a misheard word is a wrong fact. Speech fills the box as a draft, appended after what is typed; the owner reads it, fixes it and presses the box's own button, so nothing is recorded by speaking. The button has a fixed name with `aria-pressed`, is filled with ink while listening, and one `aria-live` line says "Listening…" or, in one short sentence, what went wrong ("The microphone is blocked. Allow it in your browser's site settings."). **One press listens.** The first-press notice ("Your browser turns your speech into text. In Chrome, Google does this; ScaleX never receives the audio.") left the screen on the owner's instruction ("the user doesn't necessarily need to know that"); the privacy page keeps the sentence in full (`legal.privacy.speaking`). Listening stops on a second press, after 8 seconds of silence, at one minute ("Stopped after a minute."), or as soon as the owner types. It uses the browser's own recognition, on the device where the browser has it. Where the browser has no recognition (Firefox), the button isn't drawn.
 
@@ -409,6 +417,8 @@ Under `prefers-reduced-motion` all three are instant, and so are the depart wait
 The one place a single centred question doesn't work. "List what the business sells" needs a sub-form, not a text field.
 
 The card expands in place into a compact repeating row — name, type, price, cost, monthly volume — with "Add another" beneath. Only `core` sub-fields show initially; a quiet "Add detail" reveals the rest per row. When submitted, the whole list settles into the column as one chip reading `4 products · 3 with costs`, which expands on click.
+
+In Lex's interview a row is asked one field at a time. Once one row is done, a row just started can be dropped at any field with "Don't add another row": the finished rows stay (2026-12-25, TASKS-TEDI 47). On the form an empty added row is ignored, and Remove takes any row out.
 
 This keeps the metaphor intact while acknowledging that a catalogue is not a question. It also directly serves the completeness score: an owner can add five products with names and prices in ninety seconds and fill in costs later, rather than abandoning at product two.
 
@@ -447,12 +457,12 @@ The intake now follows the owner's "calibrating the record" design (`components/
 **Question panel:**
 - a quiet line above the question showing the question, the part, and how many questions and minutes are left (45 seconds a question); it was a dark band over a graph-paper body with a watermark of the question number until 2026-11-20
 - "Already measured" and "The missing piece" boxes, shown only when connector data exists for the question
-- numbered option tiles, answered with keys 1–9
+- option tiles, numbered and answered with keys 1–9 when the question has nine tiles or fewer, "Not sure" counted; a longer question shows no numbers and takes no keys (TASKS-TEDI 48)
 - the exact-amount input, with a ruler only when a measured value exists
 - Back / Skip / Next, with the question's purpose under a closed "Why?" beside them
 
 **Right column:**
-- a live blended-margin dial with a neutral track. It has no bands until a reference range exists. Its provenance (derived, the formula, how many facts) is under a closed "How this works".
+- a live dial of the blended margin with a neutral track, named "What you keep from each sale" (2026-12-25, TASKS-TEDI 53) with one line in the owner's own money: "Of every €100 you take in, about €38 is left after the direct costs." While it can't be worked out, the dial has no needle and the line says what is still missing. It has no bands until a reference range exists. Its provenance (derived, the formula, how many facts) is under a closed "How this works".
 - report readiness: completeness shown as 25 cells
 - the area's record, with "what this answer unlocks" taken from the bank's `unlocks`
 

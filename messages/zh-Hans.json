@@ -355,14 +355,14 @@
       "next": "下一题",
       "yes": "是",
       "no": "否",
-      "unknown": "无读数，我不知道",
-      "emptyUnknown": "请回答此问题，或选择“无读数，我不知道”继续。",
+      "unknown": "不确定",
+      "emptyUnknown": "请回答此问题，或选择“不确定”继续。",
       "emptySkip": "请回答此问题，或选择“暂时跳过”继续。",
       "entityEmpty": "至少填写一行的第一个字段才能记录。",
       "speak": "语音回答",
       "spokenAfter": "请检查一遍并修改，然后按“下一题”记录。",
       "fileStub": "上传功能将在后续版本推出",
-      "fileUnknown": "选择“无读数，我不知道”继续",
+      "fileUnknown": "选择“不确定”继续",
       "fileSkip": "暂时跳过以继续"
     },
     "amount": {
@@ -372,6 +372,18 @@
       "estimated": "已标记为估计值",
       "which": "您指的是哪一个？",
       "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。"
+    },
+    "typed": {
+      "reading": "正在读取您的回答…",
+      "readBack": "我把“{said}”理解为 {value}。如果正确，请按“下一题”；否则请修改。",
+      "readBackRow": "我把“{said}”理解为 {value}。如果不对，请修改。",
+      "readBackSave": "我把“{said}”理解为 {value}。如果正确，请再保存一次；否则请修改。",
+      "readAs": "我理解为 {value}。",
+      "meant": "我的意思是 {value}",
+      "needsDay": "请把日期也写上，例如 {example}。",
+      "notDate": "我看不出这是哪一天。请写成这样：{example}。",
+      "unread": "有一行里的内容我还没能读懂。请改正或清空，然后按“下一题”。",
+      "leaveEmpty": "不确定？请把这一格留空，它会继续作为缺少的内容列在这里。"
     },
     "entity": {
       "choose": "{prompt}…",
@@ -449,7 +461,13 @@
       "stated": "您陈述的是 <fig>{value} %</fig>",
       "foot": "<strong>推导</strong> · {formula} · 基于 {inputs, plural, other {<fig>#</fig> 项已记录的事实}}",
       "readiness": "报告就绪度",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "每收入 {hundred}，扣除直接成本后您大约还剩 {kept}。",
+      "lost": "每收入 {hundred}，您大约亏损 {lost}：直接成本高于价格。",
+      "missingOffers": "还缺少：您卖什么、价格是多少，以及每件的成本。",
+      "missingPrice": "还缺少：至少一种所售产品或服务的价格。",
+      "missingCost": "还缺少：制作或交付一件需要多少成本。",
+      "missingCurrency": "还缺少：同一货币的价格和成本。"
     },
     "reconcile": {
       "flag": "待核对",
@@ -493,6 +511,7 @@
       "too_large": "数值太大，无法精确保存",
       "expected_boolean": "请回答是或否",
       "invalid_date": "这不是有效的日期",
+      "needs_day": "还需要写明是哪一天",
       "unknown_option": "该选项不在列表中",
       "not_parseable": "此回答需要用专门的表单填写",
       "needs_answer": "此问题需要回答",
@@ -5541,6 +5560,7 @@
       "openForm": "在那里打开",
       "rowsDone": "就这些",
       "fieldSkip": "这项不填",
+      "rowBack": "不再添加一行",
       "stop": "先到这里"
     },
     "lex": {
@@ -6778,7 +6798,7 @@
       "physicalOnly": "您说过这家企业只在线下经营。",
       "socialNames": "您提到了它：“{quote}”",
       "socialOther": "您关于社交媒体账户的回答中没有提到它：“{quote}”",
-      "saidUnknown": "您说过您不知道。",
+      "saidUnknown": "您说过您不确定。",
       "skipped": "您跳过了这个问题。",
       "notAsked": "还没有问过。",
       "hosted": "您的页面由 ScaleX 托管。"
@@ -7580,7 +7600,7 @@
       "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）"
     },
     "live": {
-      "label": "综合利润率"
+      "label": "每笔销售您能留下多少"
     }
   },
   "reportWords": {
@@ -10954,7 +10974,7 @@
     "intro": "大约两分钟。用你自己的数字算一遍：需要多少客户才能覆盖成本，钱会在什么时候用完，计划最依赖哪个数字，以及最便宜的验证方法。旁边列出 Eurostat 关于同类企业的数据。绝不是对你想法的评判。",
     "fromCheck": "还没开始经营？那就先把一个想法算一遍。",
     "pick": "请选择…",
-    "dontKnow": "我还不知道",
+    "dontKnow": "我还不确定",
     "submit": "算一遍",
     "working": "正在计算…",
     "failed": "没有成功。请稍后再试。",
@@ -11914,7 +11934,7 @@
     "s1": {
       "kicker": "第 {n} 步：连接并回答",
       "title": "几个问题。<em>每个答案</em>都连同来源一起保存。",
-      "lede": "ScaleX 一次只问一个问题。“不知道”也是合理的回答。您说的、ScaleX 测得的和它算出的，都记在同一张事实表上，附有日期和来源。",
+      "lede": "ScaleX 一次只问一个问题。“不确定”也是合理的回答。您说的、ScaleX 测得的和它算出的，都记在同一张事实表上，附有日期和来源。",
       "interview": "访谈",
       "asks": "ScaleX 提问",
       "oneAtATime": "一次一个问题",
@@ -11926,7 +11946,7 @@
       },
       "under": "低于 {amount}",
       "over": "高于 {amount}",
-      "dontKnow": "我不知道",
+      "dontKnow": "不确定",
       "srcTold": "您告诉我的",
       "srcGap": "尚不清楚",
       "notKnown": "未知",

@@ -57,23 +57,42 @@ export function currentRecordsView(
 }
 
 /**
+ * What the figure still needs, the first thing missing: something to sell,
+ * a price on one, what one costs, or the two in one currency.
+ */
+function missingFor(economics: EconomicsResult, sold: number): LiveReading["missing"] {
+  if (sold === 0) return "offers";
+  if (economics.offers.length === 0) return "price";
+  return economics.offers.some((o) => o.cost_to_deliver !== null) ? "currency" : "cost";
+}
+
+/**
  * The figure the card shows: the blended margin, when the economics engine
  * could compute one. It is the one percentage the engine produces on a
  * fixed 0–100 scale, which is what a dial needs; money figures have no
- * natural scale to put a needle on. Null — and the card hides — when the
- * engine refused (no priced offer with a cost to deliver).
+ * natural scale to put a needle on. When the engine refused, the reading
+ * has no value and names what is still missing (TASKS-TEDI 53).
  *
  * L-4a: the label and the formula in the reader's language ("econWords"),
  * English by default.
  */
 export function liveReadingOf(
   economics: EconomicsResult,
+  /** How many things the business sells, priced or not. */
+  sold: number,
   words: EconWords = ENGLISH_ECON,
-): LiveReading | null {
+): LiveReading {
   const blended = economics.blended_margin_pct;
-  if (blended === null || !Number.isFinite(blended.value)) return null;
+  const label = words.tr("live.label");
+  const { currency } = economics;
+  if (blended === null || !Number.isFinite(blended.value)) {
+    const missing = missingFor(economics, sold);
+    return { label, currency, value_pct: null, formula: "", inputs: 0, stated_pct: null, missing };
+  }
   return {
-    label: words.tr("live.label"),
+    label,
+    currency,
+    missing: null,
     value_pct: blended.value,
     formula: econText(blended.formula, "formula", words),
     inputs: new Set(blended.derived_from).size,

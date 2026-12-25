@@ -1,0 +1,91 @@
+// TASKS-TEDI 45: a reading put back in the box, and the interview's reader
+// asked for it. The server is stood in for; nothing is called.
+
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFormFigure } from "@/lib/intake/amount-input";
+import { readTypedDate } from "@/lib/intake/typed-date";
+import { LOCALES } from "@/lib/i18n/locales";
+import { cellDecimal } from "./controls/EntityList";
+import { filledFrom, understand } from "./understand";
+
+const EUR = { currency: "EUR", locale: "en" as const };
+afterEach(() => vi.unstubAllGlobals());
+
+describe("a reading as the box's own text", () => {
+  it("is what the box reads back as the same value, in every language", () => {
+    for (const locale of LOCALES) {
+      const money = filledFrom(
+        { kind: "amount", decimal: "2500.5", currency: null, estimate: false },
+        "two and a half grand",
+        { currency: "EUR", locale },
+      );
+      expect(readFormFigure(money?.text ?? "", "EUR", locale), locale).toEqual({
+        kind: "value",
+        decimal: "2500.5",
+      });
+      const date = filledFrom({ kind: "date", date: "2021-04", estimate: false }, "spring", {
+        currency: "EUR",
+        locale,
+      });
+      expect(readTypedDate(date?.text ?? "", { today: "2026-12-25", locale }), locale).toEqual({
+        kind: "value",
+        date: "2021-04",
+        other: null,
+      });
+    }
+  });
+
+  it("says the value in the currency that was named, or the box's", () => {
+    const said = (currency: string | null) =>
+      filledFrom({ kind: "amount", decimal: "2500", currency, estimate: true }, "x", EUR);
+    expect(said(null)).toMatchObject({ value: "€2,500", currency: null, estimate: true });
+    expect(said("HUF")).toMatchObject({ value: "2,500 HUF", currency: "HUF" });
+  });
+
+  it("puts nothing in the box for 'not clear' or 'not sure'", () => {
+    expect(filledFrom({ kind: "not_clear" }, "x", EUR)).toBeNull();
+    expect(filledFrom({ kind: "unknown" }, "x", EUR)).toBeNull();
+  });
+});
+
+describe("asking for a reading", () => {
+  it("asks once for the same words, and never for 'not sure'", async () => {
+    const fetcher = vi.fn(async () =>
+      Response.json({ kind: "number", decimal: "12", estimate: false }),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
+    expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
+    expect(await understand("q1", null, "nem tudom")).toEqual({ kind: "unknown" });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("is not clear when the server refuses, fails or answers something else", async () => {
+    const replies: (() => Promise<Response>)[] = [
+      async () => Response.json({ error: "no" }, { status: 500 }),
+      async () => Response.json({ kind: "surprise" }),
+      async () => {
+        throw new Error("offline");
+      },
+    ];
+    for (const reply of replies) {
+      vi.stubGlobal("fetch", reply);
+      expect(await understand("q2", null, "a few")).toEqual({ kind: "not_clear" });
+    }
+  });
+});
+
+describe("a figure in a table's row", () => {
+  const price = { input_type: "money", currency: "EUR" } as const;
+  it("is its decimal, 0 for free", () => {
+    expect(cellDecimal(price, "24.50", undefined, "en")).toBe("24.5");
+    expect(cellDecimal(price, "free", undefined, "en")).toBe("0");
+    expect(cellDecimal(price, "4 090 Ft", "HUF", "hu-HU")).toBe("4090");
+  });
+  it("is left out when empty or 'not sure', and unsettled when it can't be read", () => {
+    expect(cellDecimal(price, " ", undefined, "en")).toBeUndefined();
+    expect(cellDecimal(price, "not sure", undefined, "en")).toBeUndefined();
+    expect(cellDecimal(price, "about ten", undefined, "en")).toBeNull();
+    expect(cellDecimal(price, "1.200", undefined, "de-DE")).toBeNull();
+  });
+});

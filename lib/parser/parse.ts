@@ -125,7 +125,7 @@ Wire formats by input type:
 - number: plain number
 - money: {"amount_major": <number in major units, with word-units expanded to digits: "4 and a half million" → 4500000, "20k" → 20000>, "currency": "<ISO code if the owner names one, else omit>"}
 - boolean: true/false
-- date: "YYYY-MM-DD"
+- date: "YYYY-MM-DD", or "YYYY-MM" or "YYYY" when that is all the reply says (never add a day or a month)
 - single_select: one code from the question's listed codes
 - multi_select: array of codes from the question's listed codes
 
@@ -169,21 +169,32 @@ export function parserUserMessage(
   ].join("\n");
 }
 
-/** Default live implementation of the LLM seam. */
-export const liveExtractionLlm: ExtractionLlm = async ({ system, user, accountId }) => {
+/**
+ * One Haiku call of the parser's: free text in, JSON of the given schema out,
+ * metered under workload "parser". `options` bounds the client's own retries
+ * and wait where a person is waiting on the answer.
+ */
+export async function callParser(
+  { system, user, accountId }: { system: string; user: string; accountId: string },
+  schema: { [key: string]: unknown },
+  options: { maxRetries?: number; timeout?: number } = {},
+): Promise<{ text: string; calls: LlmCallRecord[] }> {
   const started = Date.now();
-  const response = await anthropicClient().messages.create({
-    model: PARSER_MODEL,
-    // Room for adaptive thinking ahead of the extracted fields.
-    max_tokens: 2_000,
-    system,
-    output_config: {
-      // Free text to typed wire values is extraction: the lowest effort.
-      effort: "low",
-      format: { type: "json_schema", schema: EXTRACTION_SCHEMA },
+  const response = await anthropicClient().messages.create(
+    {
+      model: PARSER_MODEL,
+      // Room for adaptive thinking ahead of the extracted fields.
+      max_tokens: 2_000,
+      system,
+      output_config: {
+        // Free text to typed wire values is extraction: the lowest effort.
+        effort: "low",
+        format: { type: "json_schema", schema },
+      },
+      messages: [{ role: "user", content: user }],
     },
-    messages: [{ role: "user", content: user }],
-  });
+    options,
+  );
   const record = buildCallRecord({
     workload: "parser",
     account_id: accountId,
@@ -205,7 +216,10 @@ export const liveExtractionLlm: ExtractionLlm = async ({ system, user, accountId
     throw new ParserError(`unexpected stop_reason "${response.stop_reason}"`);
   }
   return { text, calls: [record] };
-};
+}
+
+/** Default live implementation of the LLM seam. */
+export const liveExtractionLlm: ExtractionLlm = (args) => callParser(args, EXTRACTION_SCHEMA);
 
 /**
  * Parse a raw reply against the asked question plus other open questions

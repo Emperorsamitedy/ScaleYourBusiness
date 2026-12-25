@@ -11,12 +11,15 @@
 // conversation and how the answer is put into the shape that endpoint takes.
 //
 // Since 2026-11-20 (the owner: "work on the three things you said it doesn't
-// do") every kind of question is answered here: a month is picked, a table
+// do") every kind of question is answered here: a date is typed, a table
 // is built one row and one field at a time, and a file says what the form
 // says (uploads are not open yet). Typed words that plainly ask for the
 // interview start it, with no model.
 
-import { readTypedAmount } from "../../lib/intake/amount-input";
+import { readBoxFigure } from "../../lib/intake/amount-input";
+import { saysUnknown } from "../../lib/intake/said-words";
+import { localToday, readTypedDate } from "../../lib/intake/typed-date";
+import type { AppLocale } from "../../lib/i18n/locales";
 import type { AnswerAction, EntityField, IntakeQuestion } from "../../lib/intake/types";
 
 /**
@@ -26,14 +29,14 @@ import type { AnswerAction, EntityField, IntakeQuestion } from "../../lib/intake
  *   "words"   a sentence or a name is typed
  *   "figure"  a number is typed
  *   "amount"  an amount of money is typed, in the business's currency
- *   "month"   a month is picked (the bank's one date asks for a month)
+ *   "date"    a date is typed the way the person writes it ("dec 23", "2026 december")
  *   "rows"    a table: one row at a time, one field of it at a time
  *   "file"    a file: uploads are not open yet, so it is skipped or not known
  *   "form"    a kind of question this conversation has no way to take yet:
  *             Lex gives the way to it on the form
  */
 export type AnswerKind =
-  "choice" | "many" | "words" | "figure" | "amount" | "month" | "rows" | "file" | "form";
+  "choice" | "many" | "words" | "figure" | "amount" | "date" | "rows" | "file" | "form";
 
 export function answerKind(question: Pick<IntakeQuestion, "input_type">): AnswerKind {
   switch (question.input_type) {
@@ -50,7 +53,7 @@ export function answerKind(question: Pick<IntakeQuestion, "input_type">): Answer
     case "money":
       return "amount";
     case "date":
-      return "month";
+      return "date";
     case "entity_list":
       return "rows";
     case "file":
@@ -88,19 +91,48 @@ export type Typed =
   /** Not a number at all. */
   | { ok: false; reason: "unreadable" }
   /** "1.200": twelve hundred, or one point two? Never guessed (lib/intake/amount-input). */
-  | { ok: false; reason: "unclear" };
+  | { ok: false; reason: "unclear" }
+  /** A month, for a question that asks for the day. */
+  | { ok: false; reason: "needs_day" }
+  /** "Not sure", typed: the same answer as the button (rule 5). */
+  | { ok: false; reason: "unknown" };
+
+/** Whose box it is: what a figure or a date in it is read by. */
+export interface BoxContext {
+  /** The amount's own currency; null for anything else. */
+  currency: string | null;
+  locale: AppLocale;
+  precision?: "month" | "day" | undefined;
+  /** The person's own day; this device's when left out. */
+  today?: string;
+}
 
 /**
  * Pure: what was typed, as the answer the interview's endpoint takes. Money
  * stays a decimal the server turns into minor units with the business's
- * currency (rule 1); a figure that can be read two ways is not guessed.
+ * currency (rule 1); a figure that can be read two ways is not guessed. A
+ * date is as precise as it was typed (TASKS-TEDI 43). What none of this can
+ * read is "unreadable", and the box has it read (TASKS-TEDI 45).
  */
-export function typedAnswer(kind: AnswerKind, raw: string): Typed {
+export function typedAnswer(
+  kind: AnswerKind,
+  raw: string,
+  box: BoxContext = { currency: null, locale: "en" },
+): Typed {
   const text = raw.trim();
   if (text === "") return { ok: false, reason: "empty" };
   if (kind === "words") return { ok: true, action: { kind: "value", wire: text } };
-  if (kind !== "figure" && kind !== "amount") return { ok: false, reason: "unreadable" };
-  const read = readTypedAmount(text);
+  if (kind !== "figure" && kind !== "amount" && kind !== "date") {
+    return { ok: false, reason: "unreadable" };
+  }
+  if (saysUnknown(text)) return { ok: false, reason: "unknown" };
+  if (kind === "date") {
+    const { locale, precision, today = localToday() } = box;
+    const date = readTypedDate(text, { today, locale, precision });
+    if (date.kind === "value") return { ok: true, action: { kind: "value", wire: date.date } };
+    return { ok: false, reason: date.kind };
+  }
+  const read = readBoxFigure(text, kind === "amount" ? box.currency : null, box.locale);
   if (read.kind === "empty") return { ok: false, reason: "empty" };
   if (read.kind === "ambiguous") return { ok: false, reason: "unclear" };
   if (read.kind === "unreadable") return { ok: false, reason: "unreadable" };
@@ -115,18 +147,6 @@ export function typedAnswer(kind: AnswerKind, raw: string): Typed {
 /** Pure: the picked options of a "many" question as its answer, or null when none is picked. */
 export function pickedAnswer(picked: readonly string[]): AnswerAction | null {
   return picked.length === 0 ? null : { kind: "value", wire: [...picked] };
-}
-
-/**
- * Pure: a picked month ("2021-03") as the date the endpoint takes, the first
- * of that month, exactly as the form's month picker sends it. A browser with
- * no month picker shows a text box, where a full date typed out is kept as
- * it is. Null when nothing was picked.
- */
-export function monthAnswer(raw: string): AnswerAction | null {
-  const v = raw.trim();
-  if (v === "") return null;
-  return { kind: "value", wire: /^\d{4}-\d{2}$/.test(v) ? `${v}-01` : v };
 }
 
 /** One exchange of the interview, as the conversation shows it afterwards. */
@@ -261,6 +281,16 @@ export function anotherRow(draft: RowsDraft, plan: RowsPlan): RowsDraft {
   return { ...draft, current: {}, asking: plan.anchor.key, editing: null };
 }
 
+/**
+ * Pure: a row that was started and not wanted after all is dropped, and the
+ * rows already finished stay as they are (TASKS-TEDI 47). The table's first
+ * row has nothing to go back to: the question itself is skipped instead.
+ */
+export function withoutNewRow(draft: RowsDraft): RowsDraft {
+  if (draft.current === null || draft.editing !== null || draft.rows.length === 0) return draft;
+  return { ...draft, current: null, asking: null };
+}
+
 /** Pure: the last row is given its detail: the fields that are not asked for every row. */
 export function rowDetail(draft: RowsDraft, plan: RowsPlan): RowsDraft {
   const at = draft.rows.length - 1;
@@ -305,7 +335,8 @@ export function rowWords(
     } else if (typeof v === "boolean") out.push(v ? say.yes : say.no);
     else if (typeof v === "number") out.push(say.figure(v));
     else if (typeof v === "object" && "amount_major" in v) {
-      out.push(say.money(Number((v as { amount_major: unknown }).amount_major), f.currency));
+      const amount = v as { amount_major: unknown; currency?: string };
+      out.push(say.money(Number(amount.amount_major), amount.currency ?? f.currency));
     } else out.push(f.options.length > 0 ? label(v) : String(v));
   }
   return out;

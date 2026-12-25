@@ -44,6 +44,9 @@ describe("S3 — days before the business opened are not read as zero sales", ()
     expect(openingDayOf(["2026-11-27", "2026-12-01"])).toBe("2026-11-27");
     expect(openingDayOf([null, "2026-12-01"])).toBe("2026-12-01");
     expect(openingDayOf(["2026-11-01"])).toBe("2026-11-01");
+    // A month or a year counts from its first day (TASKS-TEDI 43).
+    expect(openingDayOf([null, "2026-11"])).toBe("2026-11-01");
+    expect(openingDayOf(["2026"])).toBe("2026-01-01");
     expect(openingDayOf([null, "soon", 12])).toBeNull();
     expect(openingDayOf([])).toBeNull();
   });

@@ -56,6 +56,7 @@ import {
   type FillColumn,
   type FillGroupKey,
 } from "./fill-table";
+import { readFillWords } from "./fill-read";
 import { fmtDay } from "../report/figures";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
@@ -414,7 +415,20 @@ function MissingDetails({
           continue;
         }
         if (wire.kind === "unreadable") {
-          failed[id] = { kind: "text", text: say("amount.unreadable") };
+          // Words the box can't read are read and put back in it, saved on the next press.
+          const got = await readFillWords(row, field, raw, currencies[id] ?? null, locale);
+          if (got.kind === "filled") {
+            setValues((v) => ({ ...v, [id]: got.filled.text }));
+            const named = got.filled.currency;
+            if (named !== null) setCurrencies((c) => ({ ...c, [id]: named }));
+          }
+          failed[id] = {
+            kind: "text",
+            text:
+              got.kind === "filled"
+                ? say("typed.readBackSave", { said: raw, value: got.filled.value })
+                : say(got.kind === "unknown" ? "typed.leaveEmpty" : "amount.unreadable"),
+          };
           continue;
         }
         try {
@@ -452,7 +466,7 @@ function MissingDetails({
     setErrors(failed);
     if (done.length > 0) await Promise.all([read(), onChanged()]);
     setBusy(false);
-  }, [rows, edited, values, picks, currencies, read, onChanged, t, say]);
+  }, [rows, edited, values, picks, currencies, read, onChanged, t, say, locale]);
 
   const type = useCallback((id: string, value: string) => {
     setValues((v) => ({ ...v, [id]: value }));

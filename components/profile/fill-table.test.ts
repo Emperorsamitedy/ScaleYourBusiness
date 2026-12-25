@@ -209,3 +209,21 @@ describe("fillWire — figures are never made by dropping letters, and keep thei
     expect(rows.map((g) => g.key)).toEqual(["costs"]);
   });
 });
+
+describe("a zero said in words, in the table (TASKS-TEDI 44)", () => {
+  it("is saved as 0 for a figure and an amount", () => {
+    for (const said of ["none yet", "zero", "Nothing yet", "free", "még nincs", "aucune"]) {
+      expect(fillWire("number", said), said).toEqual({ kind: "send", value: 0 });
+      expect(fillWire("money", said, null, { picked: null, reporting: "EUR" }), said).toEqual({
+        kind: "send",
+        value: { amount_major: "0" },
+      });
+    }
+  });
+
+  it("is never read from 'not sure' or 'n/a'", () => {
+    for (const said of ["not sure", "n/a", "nem tudom"]) {
+      expect(fillWire("number", said), said).toEqual({ kind: "unreadable" });
+    }
+  });
+});

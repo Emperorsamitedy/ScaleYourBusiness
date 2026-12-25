@@ -368,7 +368,7 @@ export const GUIDE: readonly GuideScreen[] = [
       "To do the interview: Start the interview opens the form; Do it with Lex asks the same questions here in the conversation, one at a time, with the choices as buttons. Asked for the interview, Lex gives both buttons. Both ways write the same facts.",
       "With Lex every kind of question is answered in the conversation: a month is picked, and a list (what you sell, your suppliers) is built one entry at a time. Under each question, All parts asks from another part; beside an answer you gave, Change this answer asks it again.",
       "To answer a question: pick one of the choices (the number keys 1 to 9 pick too), or type in the box and press Next.",
-      "If you do not know: choose I don't know. If you would rather not answer now: Skip for now. Both are real answers and nothing breaks; the question can be answered later.",
+      "If you do not know: choose Not sure. If you would rather not answer now: Skip for now. Both are real answers and nothing breaks; the question can be answered later.",
       "An estimate is fine: say what you think, and it is kept as an estimate until something measures it.",
       "To change an earlier answer: Back, or open that fact on the Fact sheet. The old answer is kept in the history.",
       "To stop and continue later: Finish later, at the top right. Your answers are kept in your account; come back from Home whenever you like.",

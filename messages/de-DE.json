@@ -355,14 +355,14 @@
       "next": "Weiter",
       "yes": "Ja",
       "no": "Nein",
-      "unknown": "Kein Wert, weiß ich nicht",
-      "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Kein Wert, weiß ich nicht“, um weiterzugehen.",
+      "unknown": "Nicht sicher",
+      "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
       "emptySkip": "Beantworten Sie die Frage, oder wählen Sie „Vorerst überspringen“, um weiterzugehen.",
       "entityEmpty": "Füllen Sie mindestens das erste Feld einer Zeile aus, um zu erfassen.",
       "speak": "Antwort einsprechen",
       "spokenAfter": "Lesen Sie den Text durch und korrigieren Sie, was nötig ist; drücken Sie dann „Weiter“, um ihn zu erfassen.",
       "fileStub": "Uploads kommen in einer späteren Version",
-      "fileUnknown": "wählen Sie „Kein Wert, weiß ich nicht“, um weiterzugehen",
+      "fileUnknown": "wählen Sie „Nicht sicher“, um weiterzugehen",
       "fileSkip": "vorerst überspringen, um weiterzugehen"
     },
     "amount": {
@@ -372,6 +372,18 @@
       "estimated": "Als Schätzung markiert",
       "which": "Was meinten Sie?",
       "unreadable": "Das lässt sich nicht als Zahl lesen. Verwenden Sie Ziffern, mit Komma oder Punkt für Dezimalstellen."
+    },
+    "typed": {
+      "reading": "Ihre Antwort wird gelesen…",
+      "readBack": "Ich lese „{said}“ als {value}. Drücken Sie „Weiter“, wenn das stimmt, oder ändern Sie es.",
+      "readBackRow": "Ich lese „{said}“ als {value}. Ändern Sie es, falls das nicht stimmt.",
+      "readBackSave": "Ich lese „{said}“ als {value}. Speichern Sie noch einmal, wenn das stimmt, oder ändern Sie es.",
+      "readAs": "Ich lese das als {value}.",
+      "meant": "Ich meinte {value}",
+      "needsDay": "Geben Sie auch den Tag an, zum Beispiel {example}.",
+      "notDate": "Ich kann nicht erkennen, welches Datum das ist. Schreiben Sie es zum Beispiel so: {example}.",
+      "unread": "In einer Zeile steht etwas, das ich noch nicht lesen konnte. Korrigieren oder leeren Sie es und drücken Sie dann „Weiter“.",
+      "leaveEmpty": "Nicht sicher? Lassen Sie das Feld leer. Es bleibt hier als fehlend stehen."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -449,7 +461,13 @@
       "stated": "Sie haben <fig>{value} %</fig> angegeben",
       "foot": "<strong>Abgeleitet</strong> · {formula} · aus {inputs, plural, one {<fig>#</fig> erfasstem Fakt} other {<fig>#</fig> erfassten Fakten}}",
       "readiness": "Berichtsreife",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "Von je {hundred} Einnahmen bleiben Ihnen nach den direkten Kosten etwa {kept}.",
+      "lost": "Bei je {hundred} Einnahmen verlieren Sie etwa {lost}: Die direkten Kosten sind höher als der Preis.",
+      "missingOffers": "Es fehlt noch: was Sie verkaufen, zu welchem Preis und was Sie ein Stück oder ein Auftrag kostet.",
+      "missingPrice": "Es fehlt noch: der Preis von mindestens einer Sache, die Sie verkaufen.",
+      "missingCost": "Es fehlt noch: was es Sie kostet, eines davon herzustellen oder zu liefern.",
+      "missingCurrency": "Es fehlt noch: ein Preis und Kosten in derselben Währung."
     },
     "reconcile": {
       "flag": "Zu klären",
@@ -493,6 +511,7 @@
       "too_large": "zu groß, um es exakt zu speichern",
       "expected_boolean": "Ja oder Nein erwartet",
       "invalid_date": "das ist kein gültiges Datum",
+      "needs_day": "dafür wird auch der Tag gebraucht",
       "unknown_option": "diese Auswahl steht nicht auf der Liste",
       "not_parseable": "diese Antwort braucht ein eigenes Formular",
       "needs_answer": "diese Frage braucht eine Antwort",
@@ -5541,6 +5560,7 @@
       "openForm": "Dort öffnen",
       "rowsDone": "Das ist alles",
       "fieldSkip": "Auslassen",
+      "rowBack": "Doch keine weitere Zeile",
       "stop": "Hier aufhören"
     },
     "lex": {
@@ -6778,7 +6798,7 @@
       "physicalOnly": "Sie haben gesagt, dass das Unternehmen nur vor Ort tätig ist.",
       "socialNames": "Sie haben es genannt: „{quote}“",
       "socialOther": "Ihre Antwort zu Social-Media-Konten nennt es nicht: „{quote}“",
-      "saidUnknown": "Sie haben gesagt, dass Sie es nicht wissen.",
+      "saidUnknown": "Sie haben gesagt, dass Sie nicht sicher sind.",
       "skipped": "Sie haben die Frage übersprungen.",
       "notAsked": "Noch nicht gefragt.",
       "hosted": "ScaleX stellt Ihre Seite bereit."
@@ -7580,7 +7600,7 @@
       "roas": "Monatsumsatz ÷ monatliche Werbeausgaben (zusammengefasst: gesamter Umsatz über alle Werbeausgaben, nicht zugeordnet)"
     },
     "live": {
-      "label": "Mischmarge"
+      "label": "Was Ihnen von jedem Verkauf bleibt"
     }
   },
   "reportWords": {
@@ -10954,7 +10974,7 @@
     "intro": "Etwa zwei Minuten. Deine eigenen Zahlen, durchgerechnet: wie viele Kunden es braucht, um deine Kosten zu decken, wann das Geld ausgehen würde, auf welcher Zahl der Plan am stärksten aufbaut und der günstigste Weg, sie zu testen. Daneben die Zahlen von Eurostat für ähnliche Unternehmen. Nie ein Urteil über deine Idee.",
     "fromCheck": "Noch nicht gestartet? Rechne stattdessen eine Idee durch.",
     "pick": "Wählen…",
-    "dontKnow": "Weiß ich noch nicht",
+    "dontKnow": "Noch nicht sicher",
     "submit": "Durchrechnen",
     "working": "Wird durchgerechnet…",
     "failed": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
@@ -11914,7 +11934,7 @@
     "s1": {
       "kicker": "Schritt {n}: verbinden und antworten",
       "title": "Ein paar Fragen. <em>Jede Antwort</em> wird mit ihrer Quelle aufbewahrt.",
-      "lede": "ScaleX stellt eine Frage nach der anderen. „Weiß ich nicht“ ist eine gute Antwort. Was Sie sagen, was ScaleX misst und was es ausrechnet, landet auf einem Faktenblatt, mit Datum und Herkunft.",
+      "lede": "ScaleX stellt eine Frage nach der anderen. „Nicht sicher“ ist eine gute Antwort. Was Sie sagen, was ScaleX misst und was es ausrechnet, landet auf einem Faktenblatt, mit Datum und Herkunft.",
       "interview": "Interview",
       "asks": "ScaleX fragt",
       "oneAtATime": "eine Frage nach der anderen",
@@ -11926,7 +11946,7 @@
       },
       "under": "Unter {amount}",
       "over": "Über {amount}",
-      "dontKnow": "Ich weiß es nicht",
+      "dontKnow": "Nicht sicher",
       "srcTold": "von Ihnen",
       "srcGap": "noch nicht bekannt",
       "notKnown": "nicht bekannt",

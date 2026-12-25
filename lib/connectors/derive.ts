@@ -42,7 +42,7 @@ import {
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import type { ISODate, ISODateTime } from "../core/iso";
-import { isoDate, isoDateTime } from "../core/iso";
+import { earliestDay, isoDate, isoDateTime } from "../core/iso";
 import type { Money } from "../core/money";
 import { money, scaleMinorBy } from "../core/money";
 import { readCurrentField, writeField } from "../profile/field-store";
@@ -150,7 +150,7 @@ export function coverageNote(daysRead: number, w: DeriveWindow): string {
 /**
  * Audit S3: the day the business opened to customers, as the owner said it:
  * the exact day (1.5c `identity.opened_on`), else the month it started
- * (1.5b `identity.founded`, the first of an approximate month). A store's
+ * (1.5b `identity.founded`: a month or a year counts from its first day). A store's
  * days before it, behind a password, have no sales because
  * nobody could buy, not because nobody wanted to: they are not read.
  */
@@ -166,10 +166,11 @@ const TRADING_METRICS: ReadonlySet<MetricKey> = new Set<MetricKey>([
 
 /** Pure: the first of the owner's opening dates that is a date, the exact day before the month. */
 export function openingDayOf(values: readonly unknown[]): ISODate | null {
-  const day = values.find(
-    (v): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v),
-  );
-  return day === undefined ? null : isoDate(day);
+  for (const v of values) {
+    const day = earliestDay(v);
+    if (day !== null) return day;
+  }
+  return null;
 }
 
 /** Pure: the opening day falls inside the window, after its first day. A day still to come cuts nothing. */

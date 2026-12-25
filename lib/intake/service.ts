@@ -291,7 +291,8 @@ function liveReading(
       new Date().toISOString(),
     );
     // L-4a: the label and formula in the reader's language (lib/economics/words).
-    return liveReadingOf(computeEconomics(records, currency), {
+    const sold = view.entities.filter((e) => e.spine === "offers").length;
+    return liveReadingOf(computeEconomics(records, currency), sold, {
       tr: trFor(locale, "econWords"),
       locale,
     });

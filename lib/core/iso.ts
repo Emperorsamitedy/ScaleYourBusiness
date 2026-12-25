@@ -36,6 +36,33 @@ export function isoDate(value: string): ISODate {
   return value as ISODate;
 }
 
+/**
+ * A date as precisely as it is known: "2026-12-23", "2026-12" or "2026"
+ * (TASKS-TEDI 43). A month someone gives stays a month: no day is made up.
+ */
+export function isoPartialDate(value: string): string {
+  if (ISO_DATE_RE.test(value)) return isoDate(value);
+  if (/^\d{4}$/.test(value)) return value;
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) return value;
+  throw new InvalidISODateError(`expected "YYYY-MM-DD", "YYYY-MM" or "YYYY", got "${value}"`);
+}
+
+/**
+ * The first day a date, month or year can mean, for arithmetic that needs a
+ * day; null when it is none of them. Never shown or stored as the answer.
+ */
+export function earliestDay(value: unknown): ISODate | null {
+  if (typeof value !== "string") return null;
+  try {
+    const known = isoPartialDate(value);
+    return isoDate(
+      known.length === 4 ? `${known}-01-01` : known.length === 7 ? `${known}-01` : known,
+    );
+  } catch {
+    return null;
+  }
+}
+
 /** A validated ISO 8601 timestamp with an explicit zone. Construct via isoDateTime(). */
 export type ISODateTime = string & { readonly [ISODateTimeBrand]: true };
 

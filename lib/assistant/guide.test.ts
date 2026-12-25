@@ -65,7 +65,7 @@ describe("the block Lex's answers are given", () => {
   it("holds every screen with its path, and how the interview is answered", () => {
     const text = guideText();
     for (const s of GUIDE) expect(text).toContain(`${s.name} [${s.route}]`);
-    expect(text).toContain("I don't know");
+    expect(text).toContain("choose Not sure");
     expect(text).toContain("Skip for now");
     expect(text).toContain("Stop everything");
   });

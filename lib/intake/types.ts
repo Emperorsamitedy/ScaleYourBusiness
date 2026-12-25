@@ -147,10 +147,14 @@ export type AreaBar = "owner" | "measured" | "derived" | "current" | "open" | "u
  * the current records (never a snapshot), with the formula it came from.
  */
 export interface LiveReading {
-  /** What the figure is, in words: "Blended margin". */
+  /** What the figure is, in plain words: "What you keep from each sale" (the blended margin). */
   label: string;
-  /** Percentage points, 0–100 scale. */
-  value_pct: number;
+  /** Percentage points, 0–100 scale; null while it can't be worked out. */
+  value_pct: number | null;
+  /** The first thing still missing, while there is no value (TASKS-TEDI 53). */
+  missing: "offers" | "price" | "cost" | "currency" | null;
+  /** The currency the business reports in, for "of every 100 you take in". */
+  currency: string;
   /** The formula, as lib/economics wrote it (rule 6). */
   formula: string;
   /** How many recorded facts it rests on. */

@@ -49,13 +49,13 @@ describe("currentRecordsView", () => {
     );
     expect(view.facts.size).toBe(3);
     expect(view.summary.id).toBe("current-records"); // never claims to be a stored snapshot
-    const reading = liveReadingOf(computeEconomics(view, "EUR"));
-    expect(reading).not.toBeNull();
-    expect(reading!.value_pct).toBe(38);
-    expect(reading!.label).toBe("Blended margin");
+    const reading = liveReadingOf(computeEconomics(view, "EUR"), 1);
+    expect(reading.value_pct).toBe(38);
+    expect(reading.missing).toBeNull();
+    expect(reading.label).toBe("What you keep from each sale");
     // Rule 6: the figure carries its formula and what it rests on.
-    expect(reading!.formula).toMatch(/margin/);
-    expect(reading!.inputs).toBe(2);
+    expect(reading.formula).toMatch(/margin/);
+    expect(reading.inputs).toBe(2);
   });
 
   it("fails closed: a row the Field codec rejects is left out, not let in", () => {
@@ -86,11 +86,24 @@ describe("liveReadingOf", () => {
     refusals: [],
   };
 
-  it("is null — the card hides — when the engine refused the margin", () => {
-    expect(liveReadingOf(base)).toBeNull();
+  it("has no value, and says what is still missing, when the engine refused the margin", () => {
+    const missing = (rows: FieldRecordRow[], sold = 1) => {
+      const view = currentRecordsView(PROFILE, rows, sold === 0 ? [] : ENTITIES, AT);
+      const reading = liveReadingOf(computeEconomics(view, "EUR"), sold);
+      expect(reading.value_pct).toBeNull();
+      return reading.missing;
+    };
+    expect(liveReadingOf(base, 0)).toMatchObject({ value_pct: null, missing: "offers" });
+    expect(missing([], 0)).toBe("offers");
+    expect(missing([row(`offers.${MUG}.name`, "Mug")])).toBe("price");
     // A price with no cost is a refusal, not a guess.
-    const view = currentRecordsView(PROFILE, [row(`offers.${MUG}.price`, eur(2000))], ENTITIES, AT);
-    expect(liveReadingOf(computeEconomics(view, "EUR"))).toBeNull();
+    expect(missing([row(`offers.${MUG}.price`, eur(2000))])).toBe("cost");
+    expect(
+      missing([
+        row(`offers.${MUG}.price`, eur(2000)),
+        row(`offers.${MUG}.cost_to_deliver`, { amount_minor: 1240, currency: "USD" }),
+      ]),
+    ).toBe("currency");
   });
 
   it("carries the owner's own stated margin when there is one, else null", () => {
@@ -101,23 +114,28 @@ describe("liveReadingOf", () => {
       confidence: 0.6,
       grade: "C" as const,
     };
-    const withStated = liveReadingOf({
-      ...base,
-      blended_margin_pct: blended,
-      stated_vs_computed_margin: {
-        stated_pct: 58,
-        computed_pct: 71.4,
-        delta_pts: 13.4,
-        used_for_analysis: "computed",
+    const withStated = liveReadingOf(
+      {
+        ...base,
+        blended_margin_pct: blended,
+        stated_vs_computed_margin: {
+          stated_pct: 58,
+          computed_pct: 71.4,
+          delta_pts: 13.4,
+          used_for_analysis: "computed",
+        },
       },
-    });
+      1,
+    );
     expect(withStated).toEqual({
-      label: "Blended margin",
+      label: "What you keep from each sale",
+      currency: "EUR",
+      missing: null,
       value_pct: 71.4,
       formula: "f",
       inputs: 2,
       stated_pct: 58,
     });
-    expect(liveReadingOf({ ...base, blended_margin_pct: blended })?.stated_pct).toBeNull();
+    expect(liveReadingOf({ ...base, blended_margin_pct: blended }, 1).stated_pct).toBeNull();
   });
 });

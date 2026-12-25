@@ -178,7 +178,7 @@ describe("the economics' refusals and formulas (econWords)", () => {
     );
     expect(de).toContain("100");
     expect(de).not.toContain("price");
-    expect(englishTr("econWords")("live.label")).toBe("Blended margin");
+    expect(englishTr("econWords")("live.label")).toBe("What you keep from each sale");
   });
 });
 

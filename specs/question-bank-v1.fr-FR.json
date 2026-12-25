@@ -1049,7 +1049,7 @@
       "exempt": "Exonéré",
       "below_threshold": "Sous le seuil (franchise en base)",
       "not_applicable": "Non applicable",
-      "unsure": "Je ne sais pas"
+      "unsure": "Pas sûr"
     },
     "growth_blocker": {
       "not_enough_leads": "Pas assez de prospects",
@@ -1112,7 +1112,7 @@
       "growing": "En hausse",
       "stable": "Stable",
       "declining": "En baisse",
-      "unsure": "Je ne sais pas"
+      "unsure": "Pas sûr"
     },
     "support_channel": {
       "email": "E-mail",
@@ -1163,7 +1163,7 @@
       "explicit_consent": "Consentement explicite",
       "implied_consent": "Consentement implicite",
       "no_consent": "Pas de consentement",
-      "unsure": "Je ne sais pas"
+      "unsure": "Pas sûr"
     },
     "goal_horizon": {
       "3_months": "3 mois",
@@ -1174,7 +1174,7 @@
       "too_low": "Trop bas",
       "about_right": "Corrects",
       "too_high": "Trop élevés",
-      "unsure": "Je ne sais pas"
+      "unsure": "Pas sûr"
     },
     "sales_asset": {
       "scripts": "Argumentaires",

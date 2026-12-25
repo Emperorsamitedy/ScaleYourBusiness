@@ -355,14 +355,14 @@
       "next": "Tovább",
       "yes": "Igen",
       "no": "Nem",
-      "unknown": "Nincs adat, nem tudom",
-      "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nincs adat, nem tudom” lehetőséget.",
+      "unknown": "Nem vagyok biztos benne",
+      "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget.",
       "emptySkip": "Válaszoljon, vagy a továbblépéshez válassza a „Most kihagyom” lehetőséget.",
       "entityEmpty": "A rögzítéshez töltse ki legalább egy sor első mezőjét.",
       "speak": "Mondja el a válaszát",
       "spokenAfter": "Olvassa át, javítson, amit kell, majd a rögzítéshez nyomja meg a Tovább gombot.",
       "fileStub": "A feltöltés egy későbbi munkamenetben érkezik",
-      "fileUnknown": "a továbblépéshez válassza a „Nincs adat, nem tudom” lehetőséget",
+      "fileUnknown": "a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget",
       "fileSkip": "a továbblépéshez hagyja ki most"
     },
     "amount": {
@@ -372,6 +372,18 @@
       "estimated": "Becslésként megjelölve",
       "which": "Melyikre gondolt?",
       "unreadable": "Ezt nem tudom számként értelmezni. Számjegyeket használjon, a tizedesekhez vesszőt vagy pontot."
+    },
+    "typed": {
+      "reading": "Olvasom a válaszát…",
+      "readBack": "Ezt írta: „{said}”. Így értettem: {value}. Ha jó, nyomja meg a Tovább gombot; ha nem, javítsa ki.",
+      "readBackRow": "Ezt írta: „{said}”. Így értettem: {value}. Ha nem jó, javítsa ki.",
+      "readBackSave": "Ezt írta: „{said}”. Így értettem: {value}. Ha jó, mentse el még egyszer; ha nem, javítsa ki.",
+      "readAs": "Így értettem: {value}.",
+      "meant": "Erre gondoltam: {value}",
+      "needsDay": "Írja be a napot is, például így: {example}.",
+      "notDate": "Nem tudom megállapítani, melyik dátum ez. Írja be például így: {example}.",
+      "unread": "Az egyik sorban van valami, amit még nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Tovább gombot.",
+      "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -449,7 +461,13 @@
       "stated": "Ön ennyit adott meg: <fig>{value} %</fig>",
       "foot": "<strong>Számított</strong> · {formula} · {inputs, plural, one {<fig>#</fig> rögzített tény alapján} other {<fig>#</fig> rögzített tény alapján}}",
       "readiness": "A jelentés készültsége",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "Minden {hundred} bevételből körülbelül {kept} marad Önnek a közvetlen költségek után.",
+      "lost": "Minden {hundred} bevételen körülbelül {lost} a vesztesége: a közvetlen költségek magasabbak az árnál.",
+      "missingOffers": "Még hiányzik: mit árul, mennyiért, és mennyibe kerül Önnek egy darab vagy egy alkalom.",
+      "missingPrice": "Még hiányzik: legalább egy termékének vagy szolgáltatásának az ára.",
+      "missingCost": "Még hiányzik: mennyibe kerül Önnek egyet elkészíteni vagy teljesíteni.",
+      "missingCurrency": "Még hiányzik: egy ár és egy költség ugyanabban a pénznemben."
     },
     "reconcile": {
       "flag": "Egyeztetendő",
@@ -493,6 +511,7 @@
       "too_large": "túl nagy ahhoz, hogy pontosan tárolható legyen",
       "expected_boolean": "igent vagy nemet várok",
       "invalid_date": "ez nem létező dátum",
+      "needs_day": "ehhez a nap is kell",
       "unknown_option": "ez a lehetőség nem szerepel a listán",
       "not_parseable": "ehhez a válaszhoz külön űrlap tartozik",
       "needs_answer": "erre a kérdésre válaszolni kell",
@@ -5541,6 +5560,7 @@
       "openForm": "Megnyitás ott",
       "rowsDone": "Ez minden",
       "fieldSkip": "Ezt kihagyom",
+      "rowBack": "Mégsem kell újabb sor",
       "stop": "Itt abbahagyom"
     },
     "lex": {
@@ -6778,7 +6798,7 @@
       "physicalOnly": "Azt mondta, a vállalkozás csak fizikai helyen működik.",
       "socialNames": "Megnevezte: „{quote}”",
       "socialOther": "A közösségimédia-fiókokról adott válasza nem nevezi meg: „{quote}”",
-      "saidUnknown": "Azt mondta, nem tudja.",
+      "saidUnknown": "Azt mondta, nem biztos benne.",
       "skipped": "Kihagyta a kérdést.",
       "notAsked": "Még nem kérdeztük.",
       "hosted": "Az oldalát a ScaleX tárolja."
@@ -7580,7 +7600,7 @@
       "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)"
     },
     "live": {
-      "label": "Összesített árrés"
+      "label": "Ennyi marad Önnek az eladásokból"
     }
   },
   "reportWords": {
@@ -10954,7 +10974,7 @@
     "intro": "Nagyjából két perc. A saját számaid, végigszámolva: hány ügyfél kell a költségeid fedezéséhez, mikor fogyna el a pénz, melyik számon múlik leginkább a terv, és mi a legolcsóbb módja a kipróbálásának. Mellette az Eurostat adatai a hasonló vállalkozásokról. Soha nem ítélet az ötletedről.",
     "fromCheck": "Még nem működsz? Számolj végig inkább egy ötletet.",
     "pick": "Válassz…",
-    "dontKnow": "Még nem tudom",
+    "dontKnow": "Még nem vagyok biztos benne",
     "submit": "Számold végig",
     "working": "Végigszámolom…",
     "failed": "Ez nem sikerült. Próbáld újra egy kicsit később.",
@@ -11914,7 +11934,7 @@
     "s1": {
       "kicker": "{n}. lépés: összekapcsolás és válaszok",
       "title": "Néhány kérdés. <em>Minden válasz</em> a forrásával együtt marad meg.",
-      "lede": "A ScaleX egyszerre egy kérdést tesz fel. A „nem tudom” is jó válasz. Amit Ön mond, amit a ScaleX mér, és amit kiszámol, mind egy ténylapra kerül, dátummal és forrással.",
+      "lede": "A ScaleX egyszerre egy kérdést tesz fel. A „nem vagyok biztos benne” is jó válasz. Amit Ön mond, amit a ScaleX mér, és amit kiszámol, mind egy ténylapra kerül, dátummal és forrással.",
       "interview": "Interjú",
       "asks": "A ScaleX kérdez",
       "oneAtATime": "egyszerre egy kérdés",
@@ -11926,7 +11946,7 @@
       },
       "under": "{amount} alatt",
       "over": "{amount} felett",
-      "dontKnow": "Nem tudom",
+      "dontKnow": "Nem vagyok biztos benne",
       "srcTold": "Ön mondta",
       "srcGap": "még nem ismert",
       "notKnown": "nem ismert",

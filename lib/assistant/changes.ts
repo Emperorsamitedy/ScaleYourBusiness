@@ -67,6 +67,9 @@ import {
   coerceSchedule,
   liveScheduleLlm,
 } from "../hours/schedule";
+import { TIMEZONE_KEY } from "../hours/timezone";
+import { saysZero } from "../intake/said-words";
+import { readTypedDate, todayInZone } from "../intake/typed-date";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { modeInForce } from "../mode/service";
 import { coerceParsedValue } from "../parser/coerce";
@@ -473,6 +476,8 @@ function amountToken(text: string): string | null {
  * could be fifteen hundred or one and a half (review 2026-10-23, #4).
  */
 function readOwnerAmount(text: string): string | AskBack | null {
+  // "Free" and "none yet" are 0 (TASKS-TEDI 44).
+  if (saysZero(text)) return "0";
   const token = amountToken(text);
   if (token === null) return null;
   const read = readAmount(token, null);
@@ -506,6 +511,8 @@ export function wireFor(
   raw: string,
   codes: readonly string[],
   currentCurrency: string | null,
+  /** The business's own day, for "today" and "last month" (TASKS-TEDI 43). */
+  today: string = todayInZone(null),
 ): unknown {
   const text = raw.trim();
   switch (spec.type) {
@@ -530,8 +537,13 @@ export function wireFor(
       if (/^(yes|yep|true|we do|it is|on)\b/i.test(text)) return true;
       if (/^(no|nope|false|we don'?t|it isn'?t|off)\b/i.test(text)) return false;
       return null;
-    case "date":
+    case "date": {
+      // This catalogue is English, so a date is read the English way; the
+      // summary the owner confirms says what was read.
+      const read = readTypedDate(text, { today, locale: "en", precision: spec.precision });
+      if (read.kind === "value") return read.date;
       return /\d{4}-\d{2}-\d{2}/.exec(text)?.[0] ?? null;
+    }
     case "single_select": {
       const t = text.toLowerCase().replace(/^(a|an|the)\s+/, "");
       const exact = codes.find(
@@ -619,7 +631,10 @@ async function prepareFact(
     rec && typeof rec.field.value === "object" && rec.field.value !== null
       ? (((rec.field.value as { currency?: unknown }).currency as string | undefined) ?? null)
       : null;
-  const wire = wireFor(spec, rawValue, codes, currentCurrency);
+  const zone =
+    spec.type === "date" ? (await currentRecord(ctx.profileId, TIMEZONE_KEY))?.field.value : null;
+  const today = todayInZone(typeof zone === "string" ? zone : null);
+  const wire = wireFor(spec, rawValue, codes, currentCurrency, today);
   if (isAskBack(wire)) return asked(entry, wire.ask, slot);
   // A share asked as a percent, answered as a fraction: "0.35" is 35 %, or a
   // typo for 0.35 % — ask, never store 0.35 points (review 2026-10-23, #13).

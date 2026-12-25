@@ -28,6 +28,7 @@ import {
   factCountText,
   factLabel,
   factValue,
+  keysShown,
   numberKeyIndex,
   provenanceLines,
   sourceWord,
@@ -307,6 +308,17 @@ describe("keys", () => {
     expect(numberKeyIndex("1", { tagName: "BODY" }, { ...none, ctrl: true })).toBeNull();
     expect(numberKeyIndex("0", { tagName: "BODY" }, none)).toBeNull();
     expect(numberKeyIndex("a", { tagName: "BODY" }, none)).toBeNull();
+  });
+});
+
+describe("number keys on all tiles or none (TASKS-TEDI 48)", () => {
+  it("shows them up to nine tiles, 'Not sure' counted", () => {
+    expect(keysShown(2)).toBe(true);
+    expect(keysShown(9)).toBe(true);
+  });
+  it("shows none from ten on", () => {
+    expect(keysShown(10)).toBe(false);
+    expect(keysShown(57)).toBe(false);
   });
 });
 

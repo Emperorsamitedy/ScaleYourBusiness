@@ -64,22 +64,22 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 - [ ] 38. VAT: "Not registered"; not asked when the business isn't registered
 - [ ] 39. Exact wording ("Do you ship products to customers?" had four readings; "Could you export that data if needed?")
 - [ ] 40. An "i" that explains each question in 2 or 3 sentences
-- [ ] 41. "Not sure" instead of "I don't know"
+- [x] 41. "Not sure" instead of "I don't know"
 - [ ] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere
 
 ## Answering
 
-- [ ] 43. Dates as people write them: "today", "dec 23", "december 23", "2026.12.23", "2026 december"
-- [ ] 44. "free", "zero", "none yet" are zero, on the fill table too
-- [ ] 45. Typed answers understood by AI where rules can't
+- [x] 43. Dates as people write them: "today", "dec 23", "december 23", "2026.12.23", "2026 december"
+- [x] 44. "free", "zero", "none yet" are zero, on the fill table too
+- [x] 45. Typed answers understood by AI where rules can't
 - [ ] 46. "Leave this out" is kept like Skip and can be changed later
-- [ ] 47. A way back out of "one more row", keeping the finished rows
-- [ ] 48. Number keys on all options or on none
+- [x] 47. A way back out of "one more row", keeping the finished rows
+- [x] 48. Number keys on all options or on none
 - [ ] 49. File upload: drag and drop, and a button (Q14.1)
 - [ ] 50. "Check on my website" fills the product list
 - [ ] 51. ScaleX researches advertising and industry restrictions itself
 - [ ] 52. The question stays while the right side scrolls
-- [ ] 53. "Blended margin" in plain words, the gauge kept
+- [x] 53. "Blended margin" in plain words, the gauge kept
 - [ ] 54. The finished screen's first button is the next open question
 - [ ] 55. A clearer name for "Answer what you skipped"
 

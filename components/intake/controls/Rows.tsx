@@ -1,12 +1,14 @@
 "use client";
 
 // Option tiles (owner design intake-v2): a row of ink-ruled tiles, two to
-// four across and wrapping, each with its label and a small boxed key
-// number at the bottom right. The number keys 1–9 press the matching tile;
+// four across and wrapping, each with its label and, on a question of nine
+// tiles or fewer, a small boxed key number at the bottom right. The number
+// keys press the matching tile. A longer question shows no keys and takes
+// none, so a key never works on some tiles and not on others (TEDI 48);
 // QuestionCard owns the key listener so the digits never fire while the
 // owner is typing in a field.
 //
-// "I don't know" is the same control in a dashed tile, set
+// "Not sure" is the same control in a dashed tile, set
 // apart from the choices: it records an explicit unknown (rule 5).
 //
 // The design prints help lines under each label ("post, letterbox"). The
@@ -23,27 +25,29 @@ export interface RowSpec {
   help?: string | null;
   pressed: boolean;
   onPress: () => void;
-  /** "I don't know" — the dashed tile. */
+  /** "Not sure" — the dashed tile. */
   unknown?: boolean;
 }
 
 export const OptionRow = forwardRef<
   HTMLButtonElement,
-  { row: RowSpec; index: number; disabled: boolean }
->(function OptionRow({ row, index, disabled }, ref) {
+  { row: RowSpec; index: number; keyed: boolean; disabled: boolean }
+>(function OptionRow({ row, index, keyed, disabled }, ref) {
   return (
     <button
       ref={ref}
       type="button"
-      className={row.unknown ? "ix-opt ix-opt-unknown" : "ix-opt"}
+      className={["ix-opt", row.unknown && "ix-opt-unknown", !keyed && "keyless"]
+        .filter(Boolean)
+        .join(" ")}
       aria-pressed={row.pressed}
-      aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
+      aria-keyshortcuts={keyed ? String(index + 1) : undefined}
       disabled={disabled}
       onClick={row.onPress}
     >
       <span className="ix-opt-label">{row.label}</span>
       {row.help && <span className="ix-opt-help">{row.help}</span>}
-      {index < 9 && (
+      {keyed && (
         <span className="ix-key" aria-hidden="true">
           {index + 1}
         </span>
@@ -54,11 +58,14 @@ export const OptionRow = forwardRef<
 
 export function OptionRows({
   rows,
+  keyed,
   labelledBy,
   disabled,
   firstRef,
 }: {
   rows: readonly RowSpec[];
+  /** Whether the question's tiles have number keys (record.ts keysShown). */
+  keyed: boolean;
   labelledBy: string;
   disabled: boolean;
   firstRef?: React.Ref<HTMLButtonElement>;
@@ -76,6 +83,7 @@ export function OptionRows({
           ref={i === 0 ? firstRef : undefined}
           row={row}
           index={i}
+          keyed={keyed}
           disabled={disabled}
         />
       ))}
