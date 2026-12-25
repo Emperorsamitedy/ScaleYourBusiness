@@ -113,7 +113,7 @@ function Pointer({ name }: { name: string }) {
       <path
         d="M3 1.5v14.2l3.9-3.4 2.5 5.9 2.3-1-2.5-5.8h5.2z"
         fill="#fff"
-        stroke="#0D1321"
+        stroke="#0E1A13"
         strokeWidth="1.3"
         strokeLinejoin="round"
       />
@@ -181,8 +181,6 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
       tr("tour.tab.finding"),
       tr("decisions"),
     ],
-    tourWaiting: tr("decide.nothing"),
-    tourRecorded: tr("decide.recorded"),
     facts: (count) => tr("factCount", { count }),
     questions: [
       {
@@ -229,9 +227,6 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
     approve: tr("decide.approve"),
     undo: tr("decide.undo"),
     onRecord: (count) => tr("s4.onRecord", { count }),
-    ledgerEntry: tr("s4.raiseShort", { pct: pct(V2.mug.risePct) }),
-    byYou: tr("s4.byYou"),
-    approved: tr("s4.approved"),
     scanned: (n) => tr("s2.scanned", { pct: pct(n) }),
     found: (count, unpriced) =>
       unpriced > 0
@@ -240,6 +235,9 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
     aMonth: (low, high) => aMonth(low === high ? eur(high) : range(low, high)),
     dayOf: (n) => tr("s5.dayOf", { day: num(n, 0, locale), days: num(V2.chartDays, 0, locale) }),
     money: eur,
+    loss: (minor) => (minor > 0 ? `−${eur(minor)}` : eur(0)),
+    range: (low, high) => (high > low ? range(low, high) : eur(low)),
+    margin: (n) => pct(n, 1),
     checkRange: (kind, sales) => {
       const r = checkRange(kind, sales);
       return range(r.low_minor, r.high_minor);
@@ -262,21 +260,21 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
     .reverse();
   const candles = (
     <>
-      <polygon points={[...top, ...bottom].join(" ")} fill="#F5A623" opacity=".28" />
-      <polyline points={top.join(" ")} fill="none" stroke="#B26A00" strokeWidth="1.4" />
+      <polygon points={[...top, ...bottom].join(" ")} className="slip" />
+      <polyline points={top.join(" ")} className="slip-top" />
       {series.map((c, i) => {
         const x = geo.x(i);
         const y1 = geo.y(Math.max(c.open_minor, c.close_minor));
         const y2 = geo.y(Math.min(c.open_minor, c.close_minor));
         return (
           <g key={i}>
-            <line x1={x} x2={x} y1={geo.y(c.high_minor)} y2={geo.y(c.low_minor)} stroke="#0D1321" />
+            <line x1={x} x2={x} y1={geo.y(c.high_minor)} y2={geo.y(c.low_minor)} className="wick" />
             <rect
               x={x - geo.bw / 2}
               y={y1}
               width={geo.bw}
               height={Math.max(1.5, y2 - y1)}
-              fill={c.close_minor >= c.open_minor ? "#00A86B" : "#0D1321"}
+              className={c.close_minor >= c.open_minor ? "up" : "down"}
             />
           </g>
         );
@@ -382,20 +380,32 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
             </div>
             <div className="tourwrap">
               <i className="tour-ground" aria-hidden="true" />
-              <div className="win fx" data-m="tour" role="group" aria-label={tr("tour.aria")}>
+              <div className="win fx" data-m="tour">
                 <Bar who={store} screen={<span data-m="tourScr">{tr("tour.connections")}</span>}>
                   {tr("tour.demo")}
                 </Bar>
-                <div className="tabs" role="tablist">
+                <div className="tabs" role="tablist" aria-label={tr("tour.aria")}>
                   {TABS.map((k) => (
-                    <button key={k} type="button" role="tab" aria-selected="false">
+                    <button
+                      key={k}
+                      type="button"
+                      role="tab"
+                      id={`lx-tab-${k}`}
+                      aria-controls={`lx-step-${k}`}
+                      aria-selected="false"
+                    >
                       {tr(`tour.tab.${k}`)}
                       <i />
                     </button>
                   ))}
                 </div>
                 <div className="scenes">
-                  <div className="scene">
+                  <div
+                    className="scene"
+                    role="tabpanel"
+                    id="lx-step-connect"
+                    aria-labelledby="lx-tab-connect"
+                  >
                     <p className="lb st" style={at(0)}>
                       <span>{tr("tour.connections")}</span>
                       <span>{tr("tour.readsOnly")}</span>
@@ -412,15 +422,23 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                           <b>{name}</b>
                           <small>{tr(`tour.reads.${k}`)}</small>
                         </span>
-                        <span className="flag low a">{tr("tour.connecting")}</span>
-                        <span className="flag ok b">{tr("tour.connected")}</span>
+                        <span className="hold">
+                          <span className="flag low">{tr("tour.connecting")}</span>
+                          <span className="flag ok off">{tr("tour.connected")}</span>
+                        </span>
+                        <i className="wire" aria-hidden="true" />
                       </div>
                     ))}
                     <p className="foot st" style={at(4)}>
                       {tr("tour.noPasswords")}
                     </p>
                   </div>
-                  <div className="scene">
+                  <div
+                    className="scene"
+                    role="tabpanel"
+                    id="lx-step-facts"
+                    aria-labelledby="lx-tab-facts"
+                  >
                     <p className="lb st" style={at(0)}>
                       <span>{tr("factSheet")}</span>
                       <span data-m="tourFacts">{tr("factCount", { count: 0 })}</span>
@@ -430,14 +448,22 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                         {tr("fact.revenue", { days: num(V2.revenueDays, 0, locale) })}
                         <small>{tr("fact.revenueSrc")}</small>
                       </span>
-                      <span className="v">{eur(V2.revenue_minor)}</span>
+                      <span className="v">
+                        <span className="ink" data-m="tourRevenue">
+                          {eur(V2.revenue_minor)}
+                        </span>
+                      </span>
                     </div>
                     <div className="rw st" style={at(2)}>
                       <span>
                         {tr("fact.margin")}
                         <small>{tr("fact.marginSrc")}</small>
                       </span>
-                      <span className="v">{pct(V2.marginPct, 1)}</span>
+                      <span className="v">
+                        <span className="ink" data-m="tourMargin">
+                          {pct(V2.marginPct, 1)}
+                        </span>
+                      </span>
                     </div>
                     <div className="rw st" style={at(3)}>
                       <span>
@@ -445,7 +471,9 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                         <small>{tr("fact.shippingSrc", { day: day(V2.toldOn) })}</small>
                       </span>
                       <span className="v">
-                        {range(V2.shippingLow_minor, V2.shippingHigh_minor)}
+                        <span className="ink" data-m="tourShipping">
+                          {range(V2.shippingLow_minor, V2.shippingHigh_minor)}
+                        </span>
                       </span>
                     </div>
                     <div className="rw st" style={at(4)}>
@@ -456,13 +484,20 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                       <span className="flag low">{tr("fact.unknown")}</span>
                     </div>
                   </div>
-                  <div className="scene diag">
+                  <div
+                    className="scene diag"
+                    role="tabpanel"
+                    id="lx-step-diagnosis"
+                    aria-labelledby="lx-tab-diagnosis"
+                  >
                     <p className="lb st" style={at(0)}>
                       <span>{tr("tour.tab.diagnosis")}</span>
                       <span>{tr("found", { count: leaks.length })}</span>
                     </p>
                     <div className="stake st" style={at(1)}>
-                      <p className="stake-v">{range(stake.low_minor, stake.high_minor)}</p>
+                      <p className="stake-v" data-m="tourStake">
+                        {range(stake.low_minor, stake.high_minor)}
+                      </p>
                       <p className="stake-k">
                         {tr("tour.atStake")}
                         <span>
@@ -473,8 +508,8 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                         </span>
                       </p>
                     </div>
-                    <div className="meter auto">
-                      <i />
+                    <div className="meter">
+                      <i data-m="tourMeter" />
                     </div>
                     <p className="fnd-h st" style={at(2)}>
                       <span>{tr("tour.findingCol")}</span>
@@ -503,7 +538,12 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                       {tr("tour.twoMore")}
                     </p>
                   </div>
-                  <div className="scene">
+                  <div
+                    className="scene"
+                    role="tabpanel"
+                    id="lx-step-finding"
+                    aria-labelledby="lx-tab-finding"
+                  >
                     <p className="lb st" style={at(0)}>
                       <span>
                         {tr("tour.tab.finding")} · {tr("area.marketing")}
@@ -514,16 +554,18 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                       {tr("leak.ads")}
                     </h3>
                     <p className="big st" style={at(2)}>
-                      −{eur(monthly)}
+                      <span data-m="tourLoss">−{eur(monthly)}</span>
                       <small>{tr("s3.perMonth")}</small>
                     </p>
                     <div className="split st" style={at(3)}>
-                      <i className="back" style={width(split.back)} />
-                      <i className="lost" style={width(split.lost)} />
+                      <i className="back" data-m="tourBack" style={width(split.back)} />
+                      <i className="lost" data-m="tourLost" style={width(split.lost)} />
                     </div>
                     <p className="legend st" style={at(4)}>
-                      <span>{tr("s3.cameBack", { amount: eur(V2.ad.back_minor) })}</span>
-                      <span>
+                      <span data-m="tourCame">
+                        {tr("s3.cameBack", { amount: eur(V2.ad.back_minor) })}
+                      </span>
+                      <span data-m="tourGone">
                         {tr("s3.lost", {
                           lost: eur(adLost_minor()),
                           spent: eur(V2.ad.spent_minor),
@@ -534,7 +576,12 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                       {tr("s3.source", { days: num(V2.ad.days, 0, locale) })}
                     </p>
                   </div>
-                  <div className="scene">
+                  <div
+                    className="scene"
+                    role="tabpanel"
+                    id="lx-step-yes"
+                    aria-labelledby="lx-tab-yes"
+                  >
                     <p className="lb st" style={at(0)}>
                       <span>{tr("decide.waiting")}</span>
                     </p>
@@ -547,7 +594,11 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     </div>
                     <div className="rw st" style={at(3)}>
                       <span>{tr("decide.ifApprove")}</span>
-                      <span className="v good">{tr("decide.kept", { amount: eur(monthly) })}</span>
+                      <span className="v good">
+                        <span className="ink" data-m="tourKept">
+                          {tr("decide.kept", { amount: eur(monthly) })}
+                        </span>
+                      </span>
                     </div>
                     <div className="rw st" style={at(4)}>
                       <span>{tr("decide.undo")}</span>
@@ -562,8 +613,11 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     >
                       <span>{tr("decide.approve")}</span>
                     </button>
-                    <p className="foot st" style={at(6)} data-m="tourLog">
-                      {tr("decide.nothing")}
+                    <p className="foot st hold" style={at(6)}>
+                      <span data-m="tourWaits">{tr("decide.nothing")}</span>
+                      <span className="off" data-m="tourSaved">
+                        {tr("decide.recorded")}
+                      </span>
                     </p>
                     <div className="stamp">
                       <span>{tr("decide.stamp")}</span>
@@ -655,9 +709,18 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     </div>
                   ))}
                   <p className="total">
-                    <span data-m="scanFound">{tr("found", { count: 0 })}</span>
-                    <span className="m" data-m="scanSum">
-                      —
+                    {/* The finished words hold the room, so the card is one height from 0 to 100%. */}
+                    <span className="hold">
+                      <span data-m="scanFound">{tr("found", { count: 0 })}</span>
+                      <span className="off" aria-hidden="true">
+                        {words.found(stake.found, stake.unpriced)}
+                      </span>
+                    </span>
+                    <span className="m hold">
+                      <span data-m="scanSum">—</span>
+                      <span className="off" aria-hidden="true">
+                        {words.aMonth(stake.low_minor, stake.high_minor)}
+                      </span>
                     </span>
                   </p>
                 </div>
@@ -788,7 +851,7 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     <span>{tr("decide.stamp")}</span>
                   </div>
                 </div>
-                <div className="ledger st2" style={at(7)} data-m="ledger">
+                <div className="ledger st2" style={at(7)}>
                   <div className="ledger-head">
                     <span className="lb">
                       <span>{tr("s4.ledger")}</span>
@@ -796,6 +859,21 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                         {tr("s4.onRecord", { count: V2.ledger.onRecord })}
                       </span>
                     </span>
+                  </div>
+                  {/* The record's next line. It has its full height before the press, so
+                      approving changes nothing's place: not the card's, not the words' beside it. */}
+                  <div className="hold next-line">
+                    <p data-m="ledgerWaits">{tr("decide.nothing")}</p>
+                    <div className="off" data-m="ledgerRow">
+                      <span className="m" data-m="ledgerClock" />
+                      <span>
+                        <span className="mk">
+                          {tr("s4.raiseShort", { pct: pct(V2.mug.risePct) })}
+                        </span>{" "}
+                        · {tr("s4.byYou")}
+                      </span>
+                      <span className="flag ok">{tr("s4.approved")}</span>
+                    </div>
                   </div>
                   <div>
                     <span className="m">{day(V2.ledger.lastDay)}</span>
@@ -845,7 +923,7 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                   {[0, 1, 2, 3].map((k) => {
                     const y = geo.T + (k * (geo.H - geo.T - geo.B)) / 3;
                     return (
-                      <line key={k} x1={geo.L} x2={geo.W - geo.R} y1={y} y2={y} stroke="#D5DAE2" />
+                      <line key={k} x1={geo.L} x2={geo.W - geo.R} y1={y} y2={y} className="grid" />
                     );
                   })}
                   <g opacity=".16">{candles}</g>
@@ -854,10 +932,10 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     data-m="chartHair"
                     y1={geo.T - 6}
                     y2={geo.H - geo.B + 4}
-                    stroke="#0D1321"
+                    className="hair"
                     strokeDasharray="3 3"
                   />
-                  <circle data-m="chartDot" r="4" fill="#fff" stroke="#0D1321" strokeWidth="1.5" />
+                  <circle data-m="chartDot" r="4" className="dot" strokeWidth="1.5" />
                   <text x={geo.L} y={geo.H - 6} className="axis">
                     {tr("s5.daysAgo", { days: num(V2.chartDays, 0, locale) })}
                   </text>

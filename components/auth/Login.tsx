@@ -121,9 +121,12 @@ function rememberLastUsed(door: string) {
 export function AuthFooter({
   languages,
   language,
+  pinned = false,
 }: {
   languages: readonly LanguageOption[];
   language?: string | undefined;
+  /** The corner's language switch stays on the screen while the page scrolls. */
+  pinned?: boolean;
 }) {
   const t = useTranslations("auth.foot");
   const router = useRouter();
@@ -143,7 +146,7 @@ export function AuthFooter({
     <footer className="ax-foot">
       {/* The owner, 2026-11-20: a button in the top right corner between Hungarian and
           English. Every page of the entrance has this footer, so the corner is drawn from here. */}
-      <LanguageCorner />
+      <LanguageCorner pinned={pinned} />
       {languages.length > 1 && (
         <label className="ax-lang">
           <svg

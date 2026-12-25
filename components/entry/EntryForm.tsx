@@ -8,6 +8,8 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { EntryResult } from "../../lib/entry/one-number";
+import type { ShownRate } from "../../lib/fx/shown";
+import { dayMonthYear } from "../../lib/i18n/format";
 import { ShareLink } from "../ladder/ShareLink";
 import { useTr } from "../sheet/useTr";
 import { EntryResultView } from "./EntryResultView";
@@ -23,6 +25,8 @@ export interface EntryFormProps {
   operations: Record<string, { question: string; options: string[] }>;
   /** The share token this visit came from (?ref=), for the referral chain. */
   referredBy: string | null;
+  /** The rate the amounts are shown at (Hungarian: forints); null shows euros. */
+  rate: ShownRate | null;
 }
 
 const EMPTY = {
@@ -76,7 +80,7 @@ export function EntryForm(p: EntryFormProps) {
   if (done) {
     return (
       <div className="ax-form ax-check-result">
-        <EntryResultView result={done.result} tr={tr} locale={locale} />
+        <EntryResultView result={done.result} tr={tr} locale={locale} rate={p.rate} />
         {/* The journey (ux-spec §7.0): the result's way on is an account that keeps it. */}
         <a
           className="ax-btn ax-primary"
@@ -100,7 +104,12 @@ export function EntryForm(p: EntryFormProps) {
     );
   }
 
-  const select = (k: keyof typeof EMPTY, label: string, options: Option[]) => (
+  const select = (
+    k: keyof typeof EMPTY,
+    label: string,
+    options: Option[],
+    note?: string | null,
+  ) => (
     <label className="ax-field">
       <span className="ax-label">{label}</span>
       <select className="ax-input" value={a[k]} onChange={set(k)} required>
@@ -111,6 +120,7 @@ export function EntryForm(p: EntryFormProps) {
           </option>
         ))}
       </select>
+      {note && <span className="ax-note">{note}</span>}
     </label>
   );
 
@@ -118,7 +128,12 @@ export function EntryForm(p: EntryFormProps) {
     <form className="ax-form" onSubmit={submit}>
       {select("sector", tr("q.sector"), p.sectors)}
       {select("country", tr("q.country"), p.countries)}
-      {select("revenue_band", tr("q.revenue_band"), p.bands)}
+      {select(
+        "revenue_band",
+        tr("q.revenue_band"),
+        p.bands,
+        p.rate && tr("rateNote", { day: dayMonthYear(p.rate.date, locale) }),
+      )}
       <label className="ax-field">
         <span className="ax-label">{tr("q.employees")}</span>
         <input

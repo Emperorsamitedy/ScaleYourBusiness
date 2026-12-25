@@ -82,14 +82,16 @@ export function LanguageToggle({ className }: { className?: string }) {
  * The switch in the top right corner of a page that has no bar of its own
  * (the entrance: sign-in, sign-up, the free check, the idea check). It is
  * laid on the page itself, not on whatever card or column draws it, so it is
- * in the same corner on every one of them and scrolls away with the page.
+ * in the same corner on every one of them and scrolls away with the page;
+ * `pinned` keeps it on the screen instead (the free check, whose left column
+ * is the only thing that scrolls).
  */
-export function LanguageCorner() {
+export function LanguageCorner({ pinned = false }: { pinned?: boolean }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   return createPortal(
-    <div className="ax-corner">
+    <div className={pinned ? "ax-corner pinned" : "ax-corner"}>
       <LanguageToggle />
     </div>,
     document.body,

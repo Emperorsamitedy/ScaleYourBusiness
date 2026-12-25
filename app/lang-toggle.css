@@ -57,6 +57,9 @@
   right: 22px;
   z-index: 5;
 }
+.ax-corner.pinned {
+  position: fixed;
+}
 .ax-corner .lang-toggle {
   border-color: rgba(255, 255, 255, 0.22);
   background: rgba(13, 19, 33, 0.78);

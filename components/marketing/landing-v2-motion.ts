@@ -5,8 +5,8 @@
 // what a figure is: every word and amount arrives formatted, in the
 // reader's language, from the component (MotionWords).
 //
-// Reduced motion: no video, no loops, no leaning screens — each screen
-// stands in its finished state and the scenes are their still frames.
+// Reduced motion: no video, no loops, no leaning or pinned screens — each
+// screen stands in its finished state and the scenes are their still frames.
 
 import {
   V2,
@@ -16,6 +16,7 @@ import {
   type Candle,
   type CheckKind,
 } from "../../lib/marketing/landing-v2";
+import { heldFor, leakShown, part, settle, stepMs } from "../../lib/marketing/tour";
 
 export interface MotionQuestion {
   question: string;
@@ -30,8 +31,6 @@ export interface MotionQuestion {
 export interface MotionWords {
   /** The tour's five screen names, in order. */
   screens: string[];
-  tourWaiting: string;
-  tourRecorded: string;
   facts: (count: number) => string;
   questions: MotionQuestion[];
   leaking: string;
@@ -43,14 +42,16 @@ export interface MotionWords {
   approve: string;
   undo: string;
   onRecord: (count: number) => string;
-  ledgerEntry: string;
-  byYou: string;
-  approved: string;
   scanned: (pct: number) => string;
   found: (count: number, unpriced: number) => string;
   aMonth: (low_minor: number, high_minor: number) => string;
   dayOf: (day: number) => string;
   money: (amount_minor: number) => string;
+  /** An amount lost, with its minus; nothing lost is a plain zero. */
+  loss: (amount_minor: number) => string;
+  range: (low_minor: number, high_minor: number) => string;
+  /** The margin, a percent with one decimal. */
+  margin: (pct: number) => string;
   checkRange: (kind: CheckKind, sales_minor: number) => string;
   sorted: string;
   clock: () => string;
@@ -71,15 +72,15 @@ export function chartGeo(series: Candle[]) {
   };
 }
 
-/** How long each tour screen stays up, in milliseconds; the diagnosis, the screen the tour opens on, longest. */
-const TOUR_MS = [4400, 4600, 7200, 4800, 5600];
 /** The tour opens on the diagnosis: the money at stake is the first thing a visitor reads. */
 const TOUR_START = 2;
 
 /** Start the page's motion on a rendered LandingV2; the returned function stops all of it. */
 export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const narrow = () => window.innerWidth < 900;
+  /** One column (the breakpoint of app/landing-v2.css). */
+  const oneColumn = window.matchMedia("(max-width: 900px)");
+  const narrow = () => oneColumn.matches;
   let alive = true;
   const timers = new Set<number>();
   const offs: (() => void)[] = [];
@@ -142,93 +143,202 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     if (then) later(950, then);
   };
 
-  // ── hero: the product tour, five screens on a loop ──
+  // ── hero: the product tour, five steps on a loop ──
+  // One clock runs it. A step is drawn from how much of it has played (k, 0
+  // to 1), so it can pause in the middle, go on from there, and play slower
+  // when its tab is pressed again (lib/marketing/tour.ts).
   {
     const tour = one("tour");
     const scenes = all(".scene");
     const tabs = all<HTMLButtonElement>(".tabs button");
+    const lines = tabs.map((t) => t.querySelector<HTMLElement>("i"));
     const cur = one("tourCur");
     const scr = one("tourScr");
-    const btn = one("tourBtn");
-    const log = one("tourLog");
-    const count = one("tourFacts");
-    let run: number[] = [];
-    const soon = (ms: number, fn: () => void) => run.push(later(ms, fn));
 
-    const acts: (() => void)[] = [
-      () => {
-        all(".conn").forEach((row, i) => {
-          row.classList.remove("ok");
-          soon(900 + i * 800, () => row.classList.add("ok"));
-        });
-      },
-      () => {
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          if (!alive || !scenes[1]?.classList.contains("on")) return;
-          const k = Math.min(1, (t - t0) / 2600);
-          count.textContent = w.facts(Math.round(V2.tourFacts * (1 - Math.pow(1 - k, 3))));
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      () => {},
-      () => {},
-      () => {
-        const sc = scenes[4];
-        if (!sc) return;
-        sc.classList.remove("is-done");
-        btn.classList.remove("press");
-        log.textContent = w.tourWaiting;
-        cur.classList.remove("show");
-        cur.style.transform = "translate(360px,40px)";
-        soon(1700, () =>
-          pointTo(cur, btn, () => {
-            btn.classList.add("press");
-            soon(180, () => {
-              sc.classList.add("is-done");
-              log.textContent = w.tourRecorded;
-            });
-            soon(900, () => cur.classList.remove("show"));
-          }),
-        );
-      },
-    ];
-
-    const go = (i: number) => {
-      run.forEach((id) => {
-        window.clearTimeout(id);
-        timers.delete(id);
-      });
-      run = [];
-      scr.textContent = w.screens[i] ?? "";
-      tour.style.setProperty("--dur", `${TOUR_MS[i] ?? 4000}ms`);
-      scenes.forEach((s, j) => s.classList.toggle("on", j === i));
-      tabs.forEach((t, j) => {
-        t.classList.remove("on");
-        t.classList.toggle("past", j < i);
-        t.setAttribute("aria-selected", j === i ? "true" : "false");
-        if (j === i) {
-          void t.offsetWidth; // restart the tab's progress line
-          t.classList.add("on");
-        }
-      });
-      acts[i]?.();
-      if (!reduced) soon(TOUR_MS[i] ?? 4000, () => go((i + 1) % scenes.length));
+    /** A line's share of the step: the later its number (--i), the later it lands. */
+    const landed = scenes.map((s) =>
+      Array.from(s.querySelectorAll<HTMLElement>(".st")).map((node) => {
+        const from = 0.03 + Number(node.style.getPropertyValue("--i") || 0) * 0.055;
+        return { node, from };
+      }),
+    );
+    const show = (name: string, on: boolean) => one(name).classList.toggle("off", !on);
+    /** Fresh ink: the marker runs under the figure, then dries. */
+    const ink = (name: string, k: number, from: number) => {
+      const node = one(name);
+      node.style.setProperty("--s", settle(part(k, from, from + 0.16)).toFixed(3));
+      node.style.setProperty("--m", (1 - part(k, from + 0.3, from + 0.5)).toFixed(3));
     };
-    tabs.forEach((t, j) => on(t, "click", () => go(j)));
 
-    if (reduced) {
-      // Stand on the diagnosis, finished: the money at stake in one still frame.
-      scenes.forEach((s, j) => s.classList.toggle("on", j === TOUR_START));
-      tabs.forEach((t, j) => t.classList.toggle("past", j <= TOUR_START));
-      scr.textContent = w.screens[TOUR_START] ?? "";
-      log.textContent = w.tourRecorded;
-      count.textContent = w.facts(V2.tourFacts);
-    } else {
-      go(TOUR_START);
-      on(document, "visibilitychange", () => {
-        if (!document.hidden) go(TOUR_START);
+    // Connect: each source's own line is drawn, and only then does it say connected.
+    const conns = all(".conn").map((row) => ({
+      wire: row.querySelector<HTMLElement>(".wire"),
+      flags: Array.from(row.querySelectorAll(".flag")),
+    }));
+    const connect = (k: number) =>
+      conns.forEach((c, i) => {
+        const made = part(k, 0.14 + i * 0.19, 0.36 + i * 0.19);
+        if (c.wire) c.wire.style.transform = `scaleX(${settle(made).toFixed(3)})`;
+        c.flags[0]?.classList.toggle("off", made >= 1);
+        c.flags[1]?.classList.toggle("off", made < 1);
+      });
+
+    // Facts: the figures are read in and written down; the count is of the whole sheet.
+    const count = one("tourFacts");
+    const revenue = one("tourRevenue");
+    const margin = one("tourMargin");
+    const facts = (k: number) => {
+      const whole = settle(part(k, 0.05, 0.66));
+      count.textContent = w.facts(Math.round(V2.tourFacts * whole));
+      const read = settle(part(k, 0.1, 0.5));
+      revenue.textContent = w.money(Math.round((V2.revenue_minor / 100) * read) * 100); // not money: a figure counting up on its way to V2's own
+      margin.textContent = w.margin(V2.marginPct * settle(part(k, 0.16, 0.56)));
+      ink("tourRevenue", k, 0.14);
+      ink("tourMargin", k, 0.24);
+      ink("tourShipping", k, 0.34);
+    };
+
+    // Diagnosis: every priced finding that lands adds its own range to the money at risk.
+    const stake = one("tourStake");
+    const meter = one("tourMeter");
+    const found = Array.from(scenes[2]?.querySelectorAll<HTMLElement>(".fnd") ?? []).map((n) => ({
+      sev: n.querySelector<HTMLElement>(".sev"),
+      from: 0.03 + Number(n.style.getPropertyValue("--i") || 0) * 0.055,
+    }));
+    const priced = scanLeaks().filter((l) => l.high_minor !== null);
+    const diagnosis = (k: number) => {
+      let low = 0;
+      let high = 0;
+      found.forEach((f, i) => {
+        const in_ = settle(part(k, f.from, f.from + 0.2));
+        low += (priced[i]?.low_minor ?? 0) * in_; // not money: the total rolling to the next sum
+        high += (priced[i]?.high_minor ?? 0) * in_; // not money: as above
+        if (f.sev) f.sev.style.transform = `scaleY(${in_.toFixed(3)})`;
+      });
+      const euros = (n: number) => Math.round(n / 100) * 100; // not money: whole euros while it rolls
+      stake.textContent = w.range(euros(low), euros(high));
+      meter.style.width = `${(part(k, 0.05, 0.62) * 100).toFixed(1)}%`;
+    };
+
+    // Finding: the spend fills up with what came back; the rest runs out as the month's loss.
+    const lossNum = one("tourLoss");
+    const backBar = one("tourBack");
+    const lostBar = one("tourLost");
+    const share = (n: HTMLElement) => parseFloat(n.style.getPropertyValue("--w")) || 0;
+    const lossMinor = scanLeaks().find((l) => l.key === "ads")?.high_minor ?? 0;
+    const finding = (k: number) => {
+      const came = settle(part(k, 0.16, 0.42));
+      const gone = settle(part(k, 0.4, 0.68));
+      backBar.style.width = `${(share(backBar) * came).toFixed(2)}%`;
+      lostBar.style.width = `${(share(lostBar) * gone).toFixed(2)}%`;
+      lossNum.textContent = w.loss(Math.round((lossMinor / 100) * gone) * 100); // not money: a figure counting up
+      one("tourCame").style.opacity = String(part(k, 0.3, 0.42));
+      one("tourGone").style.opacity = String(part(k, 0.56, 0.68));
+    };
+
+    // Your yes: the pointer reaches Approve and presses; the yes is recorded, and what it keeps is inked.
+    const btn = one("tourBtn");
+    const yes = (k: number) => {
+      const way = part(k, 0.3, 0.54);
+      const e = way * way * (3 - 2 * way);
+      const x = btn.offsetLeft + btn.offsetWidth * 0.6;
+      const y = btn.offsetTop + btn.offsetHeight * 0.55;
+      const x0 = btn.offsetLeft + btn.offsetWidth * 0.92;
+      cur.style.transform = `translate(${(x0 + (x - x0) * e).toFixed(1)}px,${(40 + (y - 40) * e).toFixed(1)}px)`;
+      cur.classList.toggle("show", k > 0.28 && k < 0.8);
+      btn.classList.toggle("press", k > 0.55 && k < 0.61);
+      const done = k >= 0.6;
+      scenes[4]?.classList.toggle("is-done", done);
+      show("tourWaits", !done);
+      show("tourSaved", done);
+      ink("tourKept", k, 0.62);
+    };
+
+    const acts = [connect, facts, diagnosis, finding, yes];
+    const draw = (i: number, k: number) => {
+      landed[i]?.forEach(({ node, from }) => {
+        const r = settle(part(k, from, from + 0.14));
+        node.style.opacity = r.toFixed(3);
+        node.style.transform = r < 1 ? `translateY(${((1 - r) * 10).toFixed(1)}px)` : "";
+      });
+      acts[i]?.(k);
+      const line = lines[i];
+      if (line) line.style.transform = `scaleX(${k.toFixed(4)})`;
+    };
+
+    let step = TOUR_START;
+    let played = 0;
+    let lasts = stepMs(0);
+    let pressed = -1;
+    let presses = 0;
+    const open = (i: number, ms: number) => {
+      step = i;
+      played = 0;
+      lasts = ms;
+      scr.textContent = w.screens[i] ?? "";
+      scenes.forEach((s, j) => s.classList.toggle("on", j === i));
+      cur.classList.remove("show");
+      tabs.forEach((t, j) => {
+        t.classList.toggle("on", j === i);
+        t.setAttribute("aria-selected", j === i ? "true" : "false");
+        t.tabIndex = j === i ? 0 : -1;
+        const line = lines[j];
+        if (line) line.style.transform = "scaleX(0)";
+      });
+      draw(i, reduced ? 1 : 0);
+    };
+    const press = (i: number) => {
+      presses = i === pressed ? presses + 1 : 1;
+      pressed = i;
+      open(i, stepMs(presses));
+    };
+    tabs.forEach((t, j) => {
+      on(t, "click", () => press(j));
+      on(t, "keydown", (e) => {
+        const to = {
+          ArrowRight: (j + 1) % tabs.length,
+          ArrowLeft: (j + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        }[(e as KeyboardEvent).key];
+        if (to === undefined) return;
+        e.preventDefault();
+        press(to);
+        tabs[to]?.focus();
+      });
+    });
+    open(TOUR_START, stepMs(0));
+
+    if (!reduced) {
+      // It plays only while someone can see it, and goes on from where it stopped.
+      let seen = false;
+      let frame = 0;
+      let last = 0;
+      const tick = (now: number) => {
+        played += Math.min(100, now - last);
+        last = now;
+        if (played >= lasts) open((step + 1) % scenes.length, stepMs(0));
+        else draw(step, played / lasts);
+        frame = requestAnimationFrame(tick);
+      };
+      const run = () => {
+        cancelAnimationFrame(frame);
+        if (!seen || document.hidden) return;
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      };
+      const watch = new IntersectionObserver(
+        (entries) => {
+          seen = entries[entries.length - 1]?.isIntersecting ?? false;
+          run();
+        },
+        { threshold: 0.25 },
+      );
+      watch.observe(tour);
+      on(document, "visibilitychange", run);
+      offs.push(() => {
+        watch.disconnect();
+        cancelAnimationFrame(frame);
       });
     }
   }
@@ -290,18 +400,19 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     if (!reduced) on(one("w1"), "shown", () => later(1500, show), { once: true });
   }
 
-  // ── 2 · the scan follows the scroll; the total only counts what has been found so far ──
+  // ── 2 · the box stops on the screen, then the scan follows the scroll: five leaks, an equal
+  //        share of it each. The total only counts what has been found so far ──
   const leakRows = all(".leak");
-  const leaks = scanLeaks();
   const scanBar = one("scanBar");
   const scanPct = one("scanPct");
   const scanFound = one("scanFound");
   const scanSum = one("scanSum");
-  const scanHud = (p: number) => {
-    const q = Math.min(1, p / 0.86);
-    scanBar.style.width = `${q * 100}%`;
+  const scanHud = (q: number) => {
+    scanBar.style.width = `${(q * 100).toFixed(2)}%`;
     scanPct.textContent = w.scanned(Math.round(q * 100));
-    leakRows.forEach((row, i) => row.classList.toggle("on", q >= (leaks[i]?.at ?? 2)));
+    leakRows.forEach((row, i) =>
+      row.style.setProperty("--r", leakShown(q, i, leakRows.length).toFixed(3)),
+    );
     const total = scanTotal(q);
     scanFound.textContent = w.found(total.found, total.unpriced);
     scanSum.textContent = total.high_minor > 0 ? w.aMonth(total.low_minor, total.high_minor) : "—";
@@ -332,33 +443,29 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     });
   }
 
-  // ── 4 · approval: the stamp lands and a new line is written in the ledger ──
+  // ── 4 · approval: the stamp lands and the record's next line is written. Both texts of that
+  //        line are always there (LandingV2), so nothing on the page changes its place ──
   {
     const sheet = one("dsheet");
     const btn = one("approveBtn");
     const label = one("approveLabel");
     const record = one("ledgerCount");
-    const ledger = one("ledger");
-    let row: HTMLElement | null = null;
+    const waits = one("ledgerWaits");
+    const row = one("ledgerRow");
+    const clock = one("ledgerClock");
+    const inked = row.querySelector(".mk");
+    clock.textContent = w.clock();
     on(btn, "click", () => {
-      if (sheet.classList.contains("is-done")) {
-        sheet.classList.remove("is-done");
-        label.textContent = w.approve;
-        record.textContent = w.onRecord(V2.ledger.onRecord);
-        row?.remove();
-        row = null;
-        return;
-      }
-      sheet.classList.add("is-done");
-      label.textContent = w.undo;
-      record.textContent = w.onRecord(V2.ledger.onRecord + 1);
-      row = el("div", "fact new");
-      const what = el("span", "");
-      const ink = el("span", "mk", w.ledgerEntry);
-      what.append(ink, ` · ${w.byYou}`);
-      row.append(el("span", "m", w.clock()), what, el("span", "flag ok", w.approved));
-      ledger.insertBefore(row, ledger.children[1] ?? null);
-      requestAnimationFrame(() => ink.classList.add("dry"));
+      const yes = !sheet.classList.contains("is-done");
+      sheet.classList.toggle("is-done", yes);
+      label.textContent = yes ? w.undo : w.approve;
+      record.textContent = w.onRecord(V2.ledger.onRecord + (yes ? 1 : 0));
+      waits.classList.toggle("off", yes);
+      row.classList.toggle("off", !yes);
+      inked?.classList.remove("dry");
+      if (!yes) return;
+      clock.textContent = w.clock();
+      requestAnimationFrame(() => inked?.classList.add("dry"));
     });
   }
 
@@ -478,6 +585,48 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       v.addEventListener("playing", () => v.classList.add("playing"), { once: true });
     };
 
+    // The two pinned sections: what is held (both columns, or the screen alone in one column),
+    // and how far through its hold it is, smoothed a little so a wheel's steps do not show.
+    const pins = all(".s.tall").map((section, i) => ({
+      section,
+      inner: section.querySelector<HTMLElement>(".stickyin"),
+      demo: section.querySelector<HTMLElement>(".demo"),
+      win: section.querySelector<HTMLElement>(".win"),
+      hud: i === 0 ? scanHud : chartHud,
+      q: -1,
+    }));
+    const held = (p: (typeof pins)[number]) => (narrow() ? p.win : p.inner);
+    const measure = () =>
+      pins.forEach((p) =>
+        p.section.style.setProperty("--pin-h", `${held(p)?.offsetHeight ?? 0}px`),
+      );
+    if (!reduced) {
+      const size = new ResizeObserver(measure);
+      pins.forEach((p) => {
+        if (p.inner) size.observe(p.inner);
+        if (p.win) size.observe(p.win);
+      });
+      offs.push(() => size.disconnect());
+      measure();
+    }
+    const holds = (dt: number) =>
+      pins.forEach((p) => {
+        const box = held(p);
+        const track = narrow() ? p.demo : p.section;
+        let to = 1;
+        if (!reduced && box && track) {
+          const css = getComputedStyle(track);
+          const above = parseFloat(css.paddingTop);
+          const room = track.clientHeight - above - parseFloat(css.paddingBottom);
+          const moved = box.getBoundingClientRect().top - track.getBoundingClientRect().top - above;
+          to = heldFor(moved, room - box.offsetHeight);
+        }
+        if (p.q === to) return;
+        const near = p.q < 0 || Math.abs(to - p.q) < 0.002;
+        p.q = near ? to : p.q + (to - p.q) * (1 - Math.pow(0.00001, dt));
+        p.hud(p.q);
+      });
+
     /** Each section's pull on the scene (0–1) and how far the reader is through it (0–1). */
     const weights = () => {
       const vh = window.innerHeight;
@@ -587,8 +736,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
 
       const doc = document.documentElement;
       prog.style.width = `${(window.scrollY / Math.max(1, doc.scrollHeight - vh)) * 100}%`;
-      scanHud(gp[2] ?? 0);
-      chartHud(gp[5] ?? 0);
+      holds(dt);
       first = false;
       if (!reduced) frame = requestAnimationFrame(step);
     };

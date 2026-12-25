@@ -11,6 +11,7 @@ import { AuthFooter } from "../../../components/auth/Login";
 import { Logo } from "../../../components/brand/Mark";
 import { EntryResultView } from "../../../components/entry/EntryResultView";
 import { entryByToken } from "../../../lib/entry/one-number";
+import { shownRate } from "../../../lib/fx/ecb";
 import { pickerContext, requestLocale } from "../../../lib/i18n/server";
 import { trFor } from "../../../lib/i18n/server-tr";
 import "../../auth-v2.css";
@@ -24,7 +25,11 @@ export default async function SharedEntryPage({ params }: { params: Promise<{ to
   const { token } = await params;
   const locale = await requestLocale();
   const tr = trFor(locale, "entry");
-  const [shared, picker] = await Promise.all([entryByToken(token), pickerContext()]);
+  const [shared, picker, rate] = await Promise.all([
+    entryByToken(token),
+    pickerContext(),
+    shownRate(locale),
+  ]);
   return (
     <div className="ax ax-signin ax-shared">
       <Link href="/" className="ax-logo">
@@ -34,7 +39,7 @@ export default async function SharedEntryPage({ params }: { params: Promise<{ to
         {shared ? (
           <>
             <p className="ax-kicker">{tr("sharedLabel")}</p>
-            <EntryResultView result={shared.result} tr={tr} locale={locale} />
+            <EntryResultView result={shared.result} tr={tr} locale={locale} rate={rate} />
           </>
         ) : (
           <p className="ax-copy">{tr("missing")}</p>

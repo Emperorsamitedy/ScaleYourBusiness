@@ -12,6 +12,9 @@ import { fxRates } from "../../db/schema";
 import { isIsoCurrency } from "../core/currencies";
 import type { FxRate } from "../core/fx";
 import { ECB_SOURCE, FxError } from "../core/fx";
+import { logSafeError } from "../core/log-safe";
+import type { AppLocale } from "../i18n/locales";
+import { shownCurrency, type ShownRate } from "./shown";
 
 export const ECB_DAILY_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml";
 const MAX_BYTES = 200_000;
@@ -66,4 +69,27 @@ export async function rateOn(currency: string, date: string): Promise<FxRate | n
   return row
     ? { currency: row.currency, date: row.date, per_eur: row.per_eur, source: row.source }
     : null;
+}
+
+/**
+ * The rate a reader's euro amounts are shown at, or null for euros: the last
+ * one stored. Only ever read from fx_rates, never fetched, so changing the
+ * language costs one read. A database that can't answer shows euros.
+ */
+export async function shownRate(
+  locale: AppLocale,
+  today = new Date().toISOString().slice(0, 10),
+  read: typeof rateOn = rateOn,
+): Promise<ShownRate | null> {
+  const currency = shownCurrency(locale);
+  if (!currency) return null;
+  try {
+    const rate = await read(currency, today);
+    return rate && { currency: rate.currency, date: rate.date, per_eur: rate.per_eur };
+  } catch (error) {
+    console.error(
+      JSON.stringify({ event: "shown_rate_failed", account_id: null, ...logSafeError(error) }),
+    );
+    return null;
+  }
 }

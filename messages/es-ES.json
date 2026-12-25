@@ -10846,6 +10846,8 @@
     "meta": {
       "title": "Revisión gratuita"
     },
+    "back": "Volver a la página principal",
+    "rateNote": "Convertido al tipo del Banco Central Europeo del {day}, redondeado.",
     "kicker": "Revisión gratuita · sin cuenta",
     "title": "Una cifra sobre tu negocio, en tres minutos",
     "intro": "Seis preguntas. Sin cuenta, nada que conectar, nada que instalar. Obtienes una fuga con su tamaño probable y cómo te comparas con negocios parecidos.",
@@ -11831,7 +11833,7 @@
     },
     "hero": {
       "kicker": "Para negocios de cualquier tamaño",
-      "lede": "Su marketing, sus anuncios y su sitio web, gestionados por ScaleX. Encuentra lo que le hace perder dinero, dice cuánto y lo arregla. Nada cambia hasta que pulsa Aprobar, y cualquier cambio se puede deshacer.",
+      "lede": "Marketing, anuncios y sitio web, gestionados por ScaleX. Encuentra dónde pierde dinero y dónde podría ganar más, dice cuánto y se pone a ello. Nada cambia sin su aprobación, y cualquier cambio se puede deshacer.",
       "run": "Revisar mi negocio gratis",
       "see": "Cómo funciona",
       "trust": "Solo lectura. Sin contraseñas. Nada cambia sin usted.",

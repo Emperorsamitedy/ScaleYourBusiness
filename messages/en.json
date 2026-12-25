@@ -10846,6 +10846,8 @@
     "meta": {
       "title": "Free check"
     },
+    "back": "Back to the front page",
+    "rateNote": "Converted at the European Central Bank’s rate of {day}, rounded.",
     "kicker": "Free check · no account",
     "title": "One number about your business, in three minutes",
     "intro": "Six questions. No account, nothing to connect, nothing to install. You get one leak with its likely size, and how you compare with similar businesses.",
@@ -11831,7 +11833,7 @@
     },
     "hero": {
       "kicker": "For businesses of every size",
-      "lede": "Your marketing, ads and website, run for you. ScaleX finds what loses you money, says how much, and fixes it. Nothing changes until you press Approve, and you can undo any change.",
+      "lede": "Marketing, ads and website, run for you. ScaleX finds where you lose money and where you could earn more, says how much, and acts on it. Nothing changes until you approve, and you can undo it.",
       "run": "Check my business for free",
       "see": "See how it works",
       "trust": "Read-only. No passwords. Nothing changes without you.",

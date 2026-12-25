@@ -4,14 +4,12 @@
 // take. Pure: the form (client) and the shared page (server) both render it.
 
 import type { EntryResult } from "../../lib/entry/one-number";
-import { presentMoney } from "../../lib/i18n/format";
+import { eurText, type ShownRate } from "../../lib/fx/shown";
+import { dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { peerStrip } from "../benchmarks/peer-strip";
 import { RangeBar } from "../sheet/RangeBar";
-
-const eur = (minor: number, locale: AppLocale) =>
-  presentMoney({ amount_minor: minor, currency: "EUR" }, locale, { whole: true });
 
 const pct = (bp: number, locale: AppLocale) =>
   new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(bp / 10_000); // not money: a rate
@@ -20,11 +18,17 @@ export function EntryResultView({
   result,
   tr,
   locale,
+  rate = null,
 }: {
   result: EntryResult;
   tr: Tr;
   locale: AppLocale;
+  /** The rate euro amounts are shown at (Hungarian: forints); null shows euros. */
+  rate?: ShownRate | null;
 }) {
+  const eur = (minor: number) => eurText(minor, locale, rate);
+  // The peers' figures sit close together: one figure more keeps them apart.
+  const near = (minor: number) => eurText(minor, locale, rate, 3);
   const { leak, comparison } = result;
   const leakTop = leak.high_minor * 1.15; // not money: the strip's drawing scale
   const leakDrawn = leakTop > 0 && leak.low_minor >= 0 && leak.low_minor <= leak.high_minor;
@@ -38,8 +42,8 @@ export function EntryResultView({
       <h2 className="ax-title">{tr(`leak.${leak.id}`)}</h2>
       <p className="entry-figure">
         {tr("result.range", {
-          low: eur(leak.low_minor, locale),
-          high: eur(leak.high_minor, locale),
+          low: eur(leak.low_minor),
+          high: eur(leak.high_minor),
         })}
       </p>
       {leakDrawn && (
@@ -69,10 +73,10 @@ export function EntryResultView({
           <p className="ax-copy">
             {tr("peer.served", {
               count: String(comparison.cohort.businesses),
-              p50: eur(comparison.p50, locale),
-              p25: eur(comparison.p25, locale),
-              p75: eur(comparison.p75, locale),
-              own: eur(result.own_minor, locale),
+              p50: near(comparison.p50),
+              p25: near(comparison.p25),
+              p75: near(comparison.p75),
+              own: near(result.own_minor),
             })}
           </p>
           {comparison.precision.level === "rough" && (
@@ -91,6 +95,9 @@ export function EntryResultView({
         </>
       ) : (
         <p className="ax-copy">{tr("peer.notEnough")}</p>
+      )}
+      {rate && (
+        <p className="ax-note">{tr("rateNote", { day: dayMonthYear(rate.date, locale) })}</p>
       )}
     </section>
   );

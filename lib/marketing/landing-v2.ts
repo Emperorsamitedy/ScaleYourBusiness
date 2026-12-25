@@ -101,7 +101,7 @@ export interface ScanLeak {
   key: "breakage" | "ads" | "pricing" | "bowl" | "repeat";
   area: "operations" | "marketing" | "pricing" | "product" | "customers";
   severity: Severity;
-  /** How far through the scan (0–1) this leak is found. */
+  /** How far through the scan (0–1) this leak is found: five equal shares. */
   at: number;
   /** A month, in minor units; null while the leak has no price yet. */
   low_minor: number | null;
@@ -116,16 +116,16 @@ export function scanLeaks(): ScanLeak[] {
       key: "breakage",
       area: "operations",
       severity: "high",
-      at: 0.14,
+      at: 0.2,
       low_minor: null,
       high_minor: null,
     },
-    { key: "ads", area: "marketing", severity: "high", at: 0.3, low_minor: ads, high_minor: ads },
+    { key: "ads", area: "marketing", severity: "high", at: 0.4, low_minor: ads, high_minor: ads },
     {
       key: "pricing",
       area: "pricing",
       severity: "medium",
-      at: 0.46,
+      at: 0.6,
       low_minor: 13_400,
       high_minor: 123_800,
     },
@@ -133,7 +133,7 @@ export function scanLeaks(): ScanLeak[] {
       key: "bowl",
       area: "product",
       severity: "medium",
-      at: 0.62,
+      at: 0.8,
       low_minor: 46_100,
       high_minor: 89_500,
     },
@@ -141,7 +141,7 @@ export function scanLeaks(): ScanLeak[] {
       key: "repeat",
       area: "customers",
       severity: "low",
-      at: 0.78,
+      at: 1,
       low_minor: null,
       high_minor: null,
     },
