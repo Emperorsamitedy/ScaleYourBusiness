@@ -64,7 +64,7 @@ Every text token is measured on each surface it appears on (WCAG 2 ratio; the fi
 
 Colour never carries meaning alone: every status is a worded flag, and the screen must read in grayscale.
 
-**Cobalt is machine state only.** Interactive elements are ink on paper: a full 1px border, a verb label with a typographic arrow ("APPROVE →"), underlined links, an ink-fill inversion on hover and press within 100ms, and a 2px focus ring in the ink of the surface underneath, offset 3px. Never cobalt, never a pill, and at least 48px tall.
+**Cobalt is machine state only.** Interactive elements are ink on paper: a full 1px border, a verb label with a typographic arrow ("APPROVE →"), underlined links, an ink-fill inversion on hover and press within 100ms, and a 2px focus ring in the ink of the surface underneath, offset 3px. Never cobalt, never a pill, and at least 48px tall. An inverted button is written in the colour of its own surface: on a paper card, paper on ink (16.5:1), set once on the card (`.cs`, `.sheet`) and not screen by screen (2026-12-25).
 
 ### Type
 
