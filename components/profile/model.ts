@@ -19,6 +19,8 @@ import type { Seg, Tone } from "../charts/Viz";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import { MARGIN_AMOUNT_FIELD } from "../../lib/profile/margin";
+import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
 export interface FsWords {
@@ -86,6 +88,8 @@ export interface FactSheet {
   sections: { section: string; facts: FactRow[] }[];
   entities: EntityGroup[];
   gaps: GapRow[];
+  /** The questions that apply, counted (lib/profile/open-questions); absent from an older server. */
+  questions?: QuestionCounts;
   /** Absent from a server older than the history view. */
   history?: Record<string, SupersededFact[]>;
   changed_since?: string;
@@ -273,7 +277,9 @@ export function displaySections(sheet: FactSheet, w: FsWords = ENGLISH_FS()): Di
       const label =
         f.key === "name"
           ? w.tr("entityName", { noun })
-          : sentence(f.label ?? keyWords(f.key, false));
+          : f.key === MARGIN_AMOUNT_FIELD
+            ? w.tr("plain.marginAmount") // no question writes it, so the bank has no words for it
+            : sentence(f.label ?? keyWords(f.key, false));
       add(section, { key: `${g.id}.${f.key}`, label, fact: f, group });
     }
   }
@@ -564,15 +570,18 @@ export type FigureKey =
   | "unknown"
   | "skipped"
   | "unasked"
-  | "notApplicable";
+  | "notApplicable"
+  | "open";
 
 /**
  * The head's quiet figures: how many facts came from the owner, were
  * measured, were worked out or assumed, and each kind of gap on its own
- * (rule 5: not known and skipped are different answers). A zero is left out.
+ * (rule 5: not known and skipped are different answers). Last, the questions
+ * still open: the menu's number, counted by the server. A zero is left out.
  */
 export function factFigures(
   facts: readonly (BasisInput & { source_kind: string })[],
+  open = 0,
 ): { key: FigureKey; count: number }[] {
   const order: FigureKey[] = [
     "fromYou",
@@ -583,8 +592,9 @@ export function factFigures(
     "skipped",
     "unasked",
     "notApplicable",
+    "open",
   ];
-  const n = new Map<FigureKey, number>();
+  const n = new Map<FigureKey, number>([["open", open]]);
   const add = (k: FigureKey) => n.set(k, (n.get(k) ?? 0) + 1);
   for (const f of facts) {
     const b = basisOf(f);

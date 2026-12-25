@@ -425,6 +425,38 @@ describe("said plainly", () => {
     expect(figs.some((f) => f.key === "assumed")).toBe(false);
   });
 
+  it("ends the figures with the questions still open, and leaves a zero out", () => {
+    const facts = [fact("a"), fact("b", { value: null, status: "skipped" })];
+    expect(factFigures(facts, 7)).toEqual([
+      { key: "fromYou", count: 1 },
+      { key: "skipped", count: 1 },
+      { key: "open", count: 7 },
+    ]);
+    expect(factFigures(facts, 0).some((f) => f.key === "open")).toBe(false);
+    // A new business has no fact yet, and still sees what there is to answer.
+    expect(factFigures([], 96)).toEqual([{ key: "open", count: 96 }]);
+  });
+
+  it("names a margin given in money in the screen's own words; other fields keep theirs", () => {
+    const id = "offers.26c8cb8f-76b6-48c8-b529-56a040357694";
+    const [s] = displaySections({
+      ...sheet,
+      sections: [],
+      entities: [
+        {
+          id,
+          spine: "offers",
+          name: "Mug",
+          facts: [fact("margin_amount_stated"), fact("margin_stated")],
+        },
+      ],
+    });
+    expect(s?.facts.map((f) => f.label)).toEqual([
+      "Margin per sale, as you gave it",
+      "Margin stated",
+    ]);
+  });
+
   it("reads the service a measurement names, and nothing from a formula that names none", () => {
     expect(
       providerOf("sum(revenue.daily) over 20 Oct 2026 to 18 Nov 2026 (30 days) from Shopify"),

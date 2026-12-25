@@ -19,10 +19,11 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { getIntakeState } from "../intake/service";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
 import { buildFactSheet } from "./factsheet";
 import { writeField } from "./field-store";
-import { countOpenQuestions, stillOpen } from "./open-questions";
+import { countOpenQuestions, questionCounts, stillOpen } from "./open-questions";
 
 const q = (writes_to: string) => ({ writes_to });
 
@@ -45,6 +46,26 @@ describe("which questions are still open", () => {
   it("keeps the order and the questions it was given", () => {
     const status: Record<string, FieldStatus> = { b: "answered" };
     expect(stillOpen([q("a"), q("b"), q("c")], (k) => status[k])).toEqual([q("a"), q("c")]);
+  });
+});
+
+describe("answered against still needed", () => {
+  const status: Record<string, FieldStatus> = {
+    a: "answered",
+    b: "inferred",
+    c: "unknown",
+    d: "skipped",
+  };
+  const five = ["a", "b", "c", "d", "e"].map(q);
+
+  it("counts a value, an I don't know and an open question each on its own (rule 5)", () => {
+    const n = questionCounts(five, (k) => status[k]);
+    expect(n).toEqual({ answered: 2, unknown: 1, open: 2 });
+    expect(n.open).toBe(stillOpen(five, (k) => status[k]).length);
+  });
+
+  it("shows a new business everything there is to answer, and nothing answered", () => {
+    expect(questionCounts(five, () => undefined)).toEqual({ answered: 0, unknown: 0, open: 5 });
   });
 });
 
@@ -129,5 +150,35 @@ describe("the menu's count and the fact sheet's list", () => {
     expect(after.count).toBe(after.keys.length);
     expect(after.keys).not.toContain(second); // "I don't know" is an answer
     expect(after.keys).not.toContain(third);
+  });
+
+  it("agree with the interview's own closing count once it has nothing left to ask", async () => {
+    // Answer what opens nothing, then skip the rest until no question is new.
+    for (let round = 0; round < 12; round++) {
+      const { keys } = await both();
+      const held = new Set(
+        (
+          await db
+            .select({ key: fieldRecords.field_key })
+            .from(fieldRecords)
+            .where(eq(fieldRecords.profile_id, profileId))
+        ).map((r) => r.key),
+      );
+      const fresh = keys.filter((k) => !held.has(k));
+      if (fresh.length === 0) break;
+      for (const [i, key] of fresh.entries()) {
+        await says(key, i % 9 === 0 ? "unknown" : "skipped", null);
+      }
+    }
+    await says("identity.legal_name", "answered", "Fernhill Ceramics");
+    const readout = (await getIntakeState(accountId, profileId)).readout;
+    const { questions, gaps } = await buildFactSheet(profileId);
+    expect(readout).toBeTruthy();
+    expect(questions.answered).toBe(readout!.answered);
+    expect(questions.answered).toBeGreaterThan(0);
+    expect(questions.unknown).toBe(readout!.unknown);
+    expect(questions.open).toBe(readout!.skipped + readout!.not_asked);
+    expect(questions.open).toBe(gaps.length);
+    expect(questions.open).toBe((await both()).count);
   });
 });

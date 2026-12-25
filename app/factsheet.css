@@ -692,18 +692,56 @@
   font-size: 16px;
   line-height: 1.5;
 }
-/* no rules between them: a figure that wraps to a second line starts it clean */
-.fs-figs {
+/* Answered against still needed (TASKS-TEDI 58): the counts in words, then
+   one line that fills as answers come in. */
+.fs .ph-main {
+  flex: 1 1 100%;
+}
+.fs-prog {
+  max-width: 640px;
+  margin: 14px 0 0;
+}
+.fs-prog p {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 36px;
-  margin: 16px 0 0;
+  gap: 2px 24px;
+  margin: 0 0 7px;
+  font-size: 14px;
+  color: var(--desk-ink-2);
+}
+.fs-prog b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--desk-ink);
+}
+.fs-prog-line {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--desk-rule);
+  overflow: hidden;
+}
+.fs-prog-line > span {
+  display: block;
+  height: 100%;
+  background: var(--desk-ink);
+}
+/* Equal columns, each number centred over its own label: the numbers share
+   one line however many lines a label takes, in any language. */
+.fs-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 132px));
+  gap: 14px 12px;
+  margin: 18px 0 0;
 }
 .fs-figs div {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
+  min-width: 0;
+  text-align: center;
 }
 .fs-figs dd {
+  order: -1;
   margin: 0;
   font-size: 26px;
   font-weight: 650;
@@ -713,6 +751,8 @@
 }
 .fs-figs dt {
   font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: break-word;
   color: var(--desk-ink-2);
 }
 
@@ -927,7 +967,8 @@
     padding: 16px 14px 0;
   }
   .fs-figs {
-    gap: 10px 24px;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 14px 8px;
   }
   .fs-figs dd {
     font-size: 22px;
@@ -1183,6 +1224,14 @@
   color: var(--alarm);
   font-weight: 600;
 }
+/* What a margin in money comes to, or what it still needs (TASKS-TEDI 59). */
+.fs-fill-note {
+  margin: 0;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--inset);
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
 .fs-fill-err {
   margin: 0;
   padding: 8px 24px;
@@ -1217,6 +1266,15 @@
   color: var(--sheet-ink);
   font: inherit;
   font-size: 14px;
+}
+/* The example, in words that read: full strength, set apart by its colour and size. */
+.fs-fill-in::placeholder {
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+  opacity: 1;
+}
+.fs-fill-in:placeholder-shown {
+  text-overflow: ellipsis;
 }
 .fs-fill-in[data-num] {
   text-align: right;
@@ -1375,6 +1433,7 @@
     text-align: left;
   }
   .fs-fill-err,
+  .fs-fill-note,
   .fs-fill-foot {
     padding-left: 14px;
     padding-right: 14px;

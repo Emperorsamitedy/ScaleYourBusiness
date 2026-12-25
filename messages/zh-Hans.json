@@ -1199,7 +1199,7 @@
     },
     "plain": {
       "title": "Lex 对{name}的了解",
-      "lede": "目前共有 {count, plural, other {# 条事实}}。资料完整度为 {pct}%，还有 {open, plural, other {# 个问题}}未回答。",
+      "lede": "目前共有 {count, plural, other {# 条事实}}。资料完整度为 {pct}%。",
       "ledeDone": "目前共有 {count, plural, other {# 条事实}}。资料完整度为 {pct}%，没有未回答的问题。",
       "fig": {
         "fromYou": "由您告知",
@@ -1209,7 +1209,8 @@
         "unknown": "您尚不知道",
         "skipped": "您已跳过",
         "unasked": "尚未询问",
-        "notApplicable": "不适用"
+        "notApplicable": "不适用",
+        "open": "未回答的问题"
       },
       "open": {
         "heading": "尚未回答",
@@ -1251,7 +1252,13 @@
       },
       "caption": "{section}：每条事实及其值、来源和生效日期",
       "fold": "Lex 如何保存这份记录",
-      "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。"
+      "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。",
+      "progress": {
+        "answered": "{total} 个问题中已回答 <b>{answered}</b> 个",
+        "unknown": "<b>{unknown}</b> 个您尚不知道",
+        "open": "还需回答 <b>{open}</b> 个"
+      },
+      "marginAmount": "您填写的每笔销售利润"
     },
     "fill": {
       "heading": "仍缺少的信息",
@@ -1289,7 +1296,54 @@
         "failed": "未保存"
       },
       "foot": "每个值单独保存到事实表中，并标记为由你提供。记录的其他内容保持不变。",
-      "currency": "货币"
+      "currency": "货币",
+      "eg": "例如：{example}",
+      "example": {
+        "offers": {
+          "name": "蓝色马克杯",
+          "description": "手工陶瓷马克杯",
+          "main_customer_segment": "买礼物的人"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "波兰",
+          "payment_terms": "一个月内付款",
+          "reliability_issues": "节假日前常延误"
+        },
+        "competitors": {
+          "name": "街对面的店",
+          "why_customers_choose_them": "运费更低",
+          "why_customers_choose_us": "回复更快"
+        },
+        "costs": {
+          "rent": "店铺租金",
+          "salaries": "店员",
+          "contractors": "自由设计师",
+          "software": "开票软件",
+          "insurance": "店铺保险",
+          "utilities": "电费",
+          "loan_payments": "银行贷款",
+          "accounting": "每月记账",
+          "hosting": "网站托管",
+          "vehicle": "货车租赁",
+          "warehouse": "仓储间",
+          "marketing": "Facebook 广告",
+          "materials": "陶土和釉料",
+          "packaging": "纸箱和胶带",
+          "shipping": "快递",
+          "payment_fees": "刷卡手续费",
+          "platform_fees": "Etsy 费用",
+          "other": "保洁"
+        }
+      },
+      "margin": {
+        "unit": "按 % 或按金额",
+        "reads": "该利润率为价格的 {percent}%。",
+        "no_price": "该产品还没有价格。请先填写价格，或以 % 填写利润率。",
+        "other_currency": "价格使用的是另一种货币。请用同一货币填写利润，或以 % 填写利润率。",
+        "over_price": "利润不能高于价格。请检查金额。",
+        "under_minimum": "这样每笔销售的亏损会超过全价。请检查金额。"
+      }
     }
   },
   "watch": {

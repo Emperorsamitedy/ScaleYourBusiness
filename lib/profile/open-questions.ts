@@ -21,6 +21,26 @@ export function stillOpen<Q extends { writes_to: string }>(
   return applicable.filter((q) => !isResponse(statusOf(q.writes_to)));
 }
 
+/** How far the answering has come: the three add up to every question that applies. */
+export interface QuestionCounts {
+  /** Holding a value, the owner's or a worked-out one. */
+  answered: number;
+  /** Answered "I don't know": not open, and not known either (rule 5). */
+  unknown: number;
+  /** The menu's number: never asked, or skipped. */
+  open: number;
+}
+
+/** Pure: the applicable questions counted, by the same definition of open. */
+export function questionCounts(
+  applicable: readonly { writes_to: string }[],
+  statusOf: (fieldKey: string) => FieldStatus | undefined,
+): QuestionCounts {
+  const open = stillOpen(applicable, statusOf).length;
+  const unknown = applicable.filter((q) => statusOf(q.writes_to) === "unknown").length;
+  return { answered: applicable.length - open - unknown, unknown, open };
+}
+
 /**
  * How many questions are still open, for a read that runs every minute: one
  * query for what decides it (never the wording), over a condition context

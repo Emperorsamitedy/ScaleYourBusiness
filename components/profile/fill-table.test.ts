@@ -1,16 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { money } from "../../lib/core/money";
+import { LOCALES } from "../../lib/i18n/locales";
+import { missingEntityFields } from "../../lib/intake/fill-fields";
+import type { InputSpec } from "../../lib/interviewer/harness/answers";
+import { NOT_ASKED_COMPETITOR_FIELDS } from "../../lib/research/pending";
+import bank from "../../specs/question-bank-v1.json";
 import { coerceParsedValue, type WireValue } from "../../lib/parser/coerce";
 import {
   columnOf,
   editedIds,
+  exampleOf,
   fillTracks,
   fillWire,
   groupFillRows,
+  marginCurrency,
+  marginPreview,
   missingCount,
   splitRowName,
   type FillableField,
   type FillableRow,
+  type FillGroupKey,
 } from "./fill-table";
 
 const field = (key: string, prompt: string, input_type = "text"): FillableField => ({
@@ -45,6 +54,13 @@ describe("columnOf", () => {
       label: "Profit margin, if you know it",
       unit: "percent",
     });
+  });
+  it("reads it in full-width brackets too, as the Chinese bank writes them", () => {
+    expect(columnOf(field("share_of_sale", "按比例（%）", "number"))).toMatchObject({
+      label: "按比例",
+      unit: "percent",
+    });
+    expect(columnOf(field("moq", "数量（件）", "number")).unit).toBeNull();
   });
   it("reads money from the type and leaves a plain question as it is", () => {
     expect(columnOf(price)).toMatchObject({
@@ -207,5 +223,118 @@ describe("fillWire — figures are never made by dropping letters, and keep thei
       },
     ]);
     expect(rows.map((g) => g.key)).toEqual(["costs"]);
+  });
+});
+
+describe("a margin in money", () => {
+  const priceBox = field("price", "Price", "money");
+  const id = "offers.x.margin_stated";
+  const priceId = "offers.x.price";
+  const typed = (
+    values: Record<string, string>,
+    currencies: Record<string, string> = { [id]: "USD" },
+    picks: Record<string, string> = {},
+  ) => ({ values, currencies, picks });
+  const priced = { ...row("offers.x", "Mug", [margin]), price: money(4500, "USD") };
+  const unpriced = { ...row("offers.x", "Mug", [priceBox, margin]), price: null };
+
+  it("says what it comes to as % of the recorded price", () => {
+    expect(marginPreview(priced, margin, typed({ [id]: "27" }))).toEqual({ ok: true, percent: 60 });
+  });
+  it("works from a price being typed beside it, in that price's currency", () => {
+    const t = typed({ [id]: "3 000", [priceId]: "10 000" }, { [id]: "USD", [priceId]: "HUF" });
+    expect(marginCurrency(unpriced, margin, t)).toBe("HUF");
+    expect(marginPreview(unpriced, margin, t)).toEqual({ ok: true, percent: 30 });
+  });
+  it("says the price is missing, never guessing it", () => {
+    expect(marginPreview(unpriced, margin, typed({ [id]: "27" }))).toEqual({
+      ok: false,
+      problem: "no_price",
+    });
+    // "1.200" reads two ways: until one is picked there is no price to work from.
+    const twoWays = { [id]: "27", [priceId]: "1.200" };
+    expect(marginPreview(unpriced, margin, typed(twoWays))).toMatchObject({ problem: "no_price" });
+    expect(
+      marginPreview(unpriced, margin, typed(twoWays, { [id]: "USD" }, { [priceId]: "1200" })),
+    ).toEqual({ ok: true, percent: 2.25 });
+  });
+  it("has nothing to say about a margin in %, or before an amount is typed", () => {
+    expect(marginPreview(unpriced, margin, typed({ [id]: "27" }, {}))).toBeNull();
+    expect(marginPreview(unpriced, margin, typed({ [id]: "27" }, { [id]: "%" }))).toBeNull();
+    expect(marginPreview(priced, margin, typed({}))).toBeNull();
+  });
+});
+
+describe("an example in every box", () => {
+  const at = { category: null, currency: "EUR", marginInMoney: false };
+  const SCHEMA: Record<FillGroupKey, string> = {
+    offers: "offer",
+    costs: "cost_item",
+    suppliers: "supplier",
+    competitors: "competitor",
+    channels: "channel",
+  };
+  type RawField = { key: string; input: InputSpec };
+  const schemas = bank.entity_schemas as unknown as Record<string, { fields: RawField[] }>;
+  /** Every box a brand-new row of each kind could show, by the rule that decides it. */
+  const boxes = (Object.keys(SCHEMA) as FillGroupKey[]).flatMap((group) =>
+    missingEntityFields(SCHEMA[group], schemas[SCHEMA[group]]!.fields, new Set())
+      .filter((f) => group !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key))
+      .map((f) => ({ group, key: f.key, input_type: f.input.type })),
+  );
+  const catalogue = async (locale: string) => {
+    const file = (await import(`../../messages/${locale}.json`)) as {
+      default: { factsheet: { fill: { example: Record<string, Record<string, string>> } } };
+    };
+    return file.default.factsheet.fill.example;
+  };
+  const categories = (bank.vocabularies as unknown as Record<string, string[]>).cost_category!;
+
+  it("covers every kind of row, in all seven languages", async () => {
+    expect(new Set(boxes.map((b) => b.group)).size).toBe(5);
+    for (const locale of LOCALES) {
+      const words = await catalogue(locale);
+      for (const b of boxes) {
+        const choice = b.input_type === "single_select" || b.input_type === "boolean";
+        const ex = exampleOf(b.group, b, at);
+        if (choice) expect(ex, `${b.group}.${b.key}`).toBeNull();
+        else expect(ex, `${b.group}.${b.key}`).not.toBeNull();
+        if (ex?.kind !== "words") continue;
+        const [list = "", key = ""] = ex.key.split(".");
+        expect(words[list]?.[key], `${locale} ${ex.key}`).toBeTruthy();
+      }
+      expect(Object.keys(words.costs ?? {}).sort(), locale).toEqual([...categories].sort());
+    }
+  });
+  it("picks a cost's example by its category, and a plain one with none", () => {
+    const name = field("label", "What is it?");
+    expect(exampleOf("costs", name, { ...at, category: "marketing" })).toEqual({
+      kind: "words",
+      key: "costs.marketing",
+    });
+    expect(exampleOf("costs", name, at)).toEqual({ kind: "words", key: "costs.other" });
+  });
+  it("keeps an amount believable in forints, and a count as it is", () => {
+    const amount = field("price", "Price", "money");
+    expect(exampleOf("offers", amount, at)).toEqual({ kind: "figure", value: 45 });
+    expect(exampleOf("offers", amount, { ...at, currency: "HUF" })).toEqual({
+      kind: "figure",
+      value: 4500,
+    });
+    expect(exampleOf("suppliers", moq, { ...at, currency: "HUF" })).toEqual({
+      kind: "figure",
+      value: 50,
+    });
+    expect(exampleOf("offers", margin, { ...at, currency: "HUF", marginInMoney: true })).toEqual({
+      kind: "figure",
+      value: 2700,
+    });
+    expect(exampleOf("offers", margin, { ...at, currency: "HUF" })).toEqual({
+      kind: "figure",
+      value: 60,
+    });
+  });
+  it("has none for a field it does not know", () => {
+    expect(exampleOf("offers", field("nothing", "?", "number"), at)).toBeNull();
   });
 });

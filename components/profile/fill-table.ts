@@ -4,7 +4,12 @@
 // competitors, channels); each group's columns are the fields any of its
 // rows still lacks: figures first, then in the order the bank asks them.
 
+import { displayDecimals } from "../../lib/core/currency-table";
+import type { Money } from "../../lib/core/money";
+import { parseAmountMinor } from "../../lib/core/money";
 import { amountWire, readFigure } from "../../lib/intake/row-currency";
+import type { MarginReading } from "../../lib/profile/margin";
+import { MARGIN_FIELD, marginPercent } from "../../lib/profile/margin";
 
 export interface FillableField {
   key: string;
@@ -22,6 +27,10 @@ export interface FillableRow {
   fields: FillableField[];
   /** A competitor ScaleX is still looking up (D109): its site facts are never asked. */
   looking_up: boolean;
+  /** A product's recorded price, which turns a margin in money into %. */
+  price?: Money | null;
+  /** A cost's category code, which picks the example its name box shows. */
+  category?: string | null;
 }
 
 /** The lists a field can be filled on, in the order their groups are shown (FILL_SPINES). */
@@ -54,7 +63,8 @@ export function fieldId(
   return `${row.entity}.${field.key}`;
 }
 
-const PERCENT_TAIL = /\s*\(\s*%\s*\)\s*$/;
+/** "(%)" at a question's end, in Latin or full-width brackets (Chinese). */
+const PERCENT_TAIL = /\s*[(（]\s*%\s*[)）]\s*$/;
 
 /** A column from a field: its unit read from its type, or from a "(%)" at the end of its question. */
 export function columnOf(field: FillableField): FillColumn {
@@ -196,4 +206,142 @@ export function fillWire(
         ? amountWire(decimal, currency?.picked ?? null, currency?.reporting ?? "")
         : Number(decimal),
   };
+}
+
+/* ── an example in every box (TASKS-TEDI 60) ── */
+
+/**
+ * The figure each number box shows as its example. An amount is in a
+ * currency priced like the euro; in one written without decimals (HUF,
+ * JPY) it reads a hundred times that, so it stays a believable price.
+ */
+const EXAMPLE_FIGURES: Readonly<Record<string, number>> = {
+  "offers.price": 45,
+  "offers.cost_to_deliver": 18,
+  "offers.margin_stated": 60,
+  "offers.volume_period": 120,
+  "costs.amount": 60,
+  "costs.share_of_sale": 2.9,
+  "suppliers.purchase_price": 12,
+  "suppliers.moq": 50,
+  "suppliers.lead_time_days": 14,
+  "channels.monthly_sales": 40,
+  "channels.revenue_monthly": 900,
+  "channels.cost_monthly": 150,
+  "channels.monthly_leads": 25,
+  "channels.conversion_rate": 2.5,
+};
+/** A margin of 60% on the example price, as money. */
+const EXAMPLE_MARGIN_AMOUNT = 27;
+
+export type FillExample =
+  /** A number for the reader's own formatter. */
+  | { kind: "figure"; value: number }
+  /** A key under factsheet.fill.example. */
+  | { kind: "words"; key: string };
+
+/** Written without decimals: its amounts run to hundreds and thousands. */
+function wholeAmounts(currency: string): boolean {
+  try {
+    return displayDecimals(currency) === 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Pure: the example a typed box shows, by its list and field; a cost's name
+ * by its category ("Facebook ads" for marketing). Null for a choice, which
+ * says "Choose…", and for a field with no example.
+ */
+export function exampleOf(
+  group: FillGroupKey,
+  field: Pick<FillableField, "key" | "input_type">,
+  row: { category: string | null; currency: string; marginInMoney: boolean },
+): FillExample | null {
+  if (field.input_type === "number" || field.input_type === "money") {
+    const inMoney = field.key === MARGIN_FIELD && row.marginInMoney;
+    const base = inMoney ? EXAMPLE_MARGIN_AMOUNT : EXAMPLE_FIGURES[`${group}.${field.key}`];
+    if (base === undefined) return null;
+    const amount = field.input_type === "money" || inMoney;
+    return { kind: "figure", value: amount && wholeAmounts(row.currency) ? base * 100 : base };
+  }
+  if (field.input_type !== "text" && field.input_type !== "long_text") return null;
+  return {
+    kind: "words",
+    key: group === "costs" ? `costs.${row.category ?? "other"}` : `${group}.${field.key}`,
+  };
+}
+
+/* ── a margin in % or in money (TASKS-TEDI 59) ── */
+
+/** The choice that means "in %", beside the currency code that means "in money". */
+export const PERCENT = "%";
+
+/** What the row's boxes hold so far, by field id. */
+export interface Typed {
+  values: Readonly<Record<string, string>>;
+  picks: Readonly<Record<string, string>>;
+  currencies: Readonly<Record<string, string>>;
+}
+
+/** Whether a margin box is being filled in money: anything but "%" was picked. */
+export function marginInMoney(id: string, typed: Pick<Typed, "currencies">): boolean {
+  return (typed.currencies[id] ?? PERCENT) !== PERCENT;
+}
+
+/** The amount a money box holds, when it reads one way only (or the reading was picked). */
+function amountIn(raw: string, picked: string | null, currency: string): Money | null {
+  if (raw.trim() === "") return null;
+  const wire = fillWire("money", raw, picked, { picked: currency, reporting: "" });
+  if (wire.kind !== "send") return null;
+  const { amount_major } = wire.value as { amount_major: string };
+  const read = parseAmountMinor(amount_major, currency, "dot_decimal");
+  return read.ok ? { amount_minor: read.minor, currency } : null;
+}
+
+/** The row's price: the recorded one, else the one being typed beside it. Null when there is none. */
+export function rowPrice(row: FillableRow, typed: Typed): Money | null {
+  if (row.price) return row.price;
+  const field = row.fields.find((f) => f.key === "price");
+  if (!field) return null;
+  const id = fieldId(row, field);
+  const currency = typed.currencies[id] ?? field.currency;
+  return amountIn(typed.values[id] ?? "", typed.picks[id] ?? null, currency);
+}
+
+/** A margin in money is in the price's own currency; with no price yet, the one the price box is set to. */
+export function marginCurrency(
+  row: FillableRow,
+  field: Pick<FillableField, "currency">,
+  typed: Typed,
+): string {
+  const price = row.fields.find((f) => f.key === "price");
+  return (
+    row.price?.currency ??
+    (price ? typed.currencies[fieldId(row, price)] : undefined) ??
+    field.currency
+  );
+}
+
+/**
+ * What a margin in money comes to as % of the price, or what stops it. Null
+ * while there is nothing to say: it is in %, or no amount is typed yet and
+ * the price is there.
+ */
+export function marginPreview(
+  row: FillableRow,
+  field: FillableField,
+  typed: Typed,
+): MarginReading | null {
+  const id = fieldId(row, field);
+  if (field.key !== MARGIN_FIELD || !marginInMoney(id, typed)) return null;
+  const price = rowPrice(row, typed);
+  if (price === null) return { ok: false, problem: "no_price" };
+  const margin = amountIn(
+    typed.values[id] ?? "",
+    typed.picks[id] ?? null,
+    marginCurrency(row, field, typed),
+  );
+  return margin === null ? null : marginPercent(margin, price);
 }

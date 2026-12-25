@@ -86,10 +86,10 @@ Status: `[ ]` to do, `[~]` being built, `[x]` merged and checked.
 ## Fact sheet and first diagnosis
 
 - [ ] 56. When each open question was first asked
-- [ ] 57. The numbers centred over their labels, and a sixth for open questions
-- [ ] 58. Answered against still needed, also before starting
-- [ ] 59. Margin in money or in %
-- [ ] 60. Clear boxes (a Marketing cost asks "What is it?")
+- [~] 57. The numbers centred over their labels, and a sixth for open questions
+- [~] 58. Answered against still needed, also before starting
+- [~] 59. Margin in money or in %
+- [~] 60. Clear boxes (a Marketing cost asks "What is it?")
 - [~] 61. "Read my profile now" readable on hover
 - [~] 62. "Answer more first" reopens the "not sure" questions (a tester was stuck with 32)
 - [ ] 63. A new business keeps answering until fewer than 10 are open, before the set-up steps

@@ -1199,7 +1199,7 @@
     },
     "plain": {
       "title": "What Lex knows about {name}",
-      "lede": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and {open, plural, one {# question is} other {# questions are}} still open.",
+      "lede": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete.",
       "ledeDone": "{count, plural, one {# fact} other {# facts}} so far. The picture is {pct}% complete, and nothing is left open.",
       "fig": {
         "fromYou": "you told Lex",
@@ -1209,7 +1209,8 @@
         "unknown": "you don’t know yet",
         "skipped": "you skipped",
         "unasked": "not asked yet",
-        "notApplicable": "don’t apply"
+        "notApplicable": "don’t apply",
+        "open": "questions still open"
       },
       "open": {
         "heading": "Still open",
@@ -1251,7 +1252,13 @@
       },
       "caption": "{section}: every fact with its value, where it came from and the date it holds from",
       "fold": "How Lex keeps this record",
-      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}."
+      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
+      "progress": {
+        "answered": "<b>{answered}</b> of {total, plural, one {# question} other {# questions}} answered",
+        "unknown": "<b>{unknown}</b> you don’t know yet",
+        "open": "<b>{open}</b> still needed"
+      },
+      "marginAmount": "Margin per sale, as you gave it"
     },
     "fill": {
       "heading": "Details still missing",
@@ -1289,7 +1296,54 @@
         "failed": "Not saved"
       },
       "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is.",
-      "currency": "Currency"
+      "currency": "Currency",
+      "eg": "e.g. {example}",
+      "example": {
+        "offers": {
+          "name": "blue mug",
+          "description": "handmade mug",
+          "main_customer_segment": "people buying a gift"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "Poland",
+          "payment_terms": "within a month",
+          "reliability_issues": "late before holidays"
+        },
+        "competitors": {
+          "name": "the shop next door",
+          "why_customers_choose_them": "cheaper delivery",
+          "why_customers_choose_us": "faster replies"
+        },
+        "costs": {
+          "rent": "shop rent",
+          "salaries": "shop assistant",
+          "contractors": "freelance designer",
+          "software": "invoicing app",
+          "insurance": "shop insurance",
+          "utilities": "electricity",
+          "loan_payments": "bank loan",
+          "accounting": "monthly bookkeeping",
+          "hosting": "website hosting",
+          "vehicle": "van lease",
+          "warehouse": "storage unit",
+          "marketing": "Facebook ads",
+          "materials": "clay and glaze",
+          "packaging": "boxes and tape",
+          "shipping": "courier",
+          "payment_fees": "card fees",
+          "platform_fees": "Etsy fees",
+          "other": "cleaning"
+        }
+      },
+      "margin": {
+        "unit": "In % or in money",
+        "reads": "That margin is {percent}% of the price.",
+        "no_price": "This product has no price yet. Add its price first, or give the margin in %.",
+        "other_currency": "The price is in another currency. Give the margin in that one, or in %.",
+        "over_price": "The margin can’t be more than the price. Check the amount.",
+        "under_minimum": "That loses more than the whole price on each sale. Check the amount."
+      }
     }
   },
   "watch": {
