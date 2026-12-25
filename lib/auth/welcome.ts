@@ -24,12 +24,12 @@ import { db } from "../../db";
 import { welcomeEmails } from "../../db/schema";
 import { stableKey } from "../core/derived-key";
 import { logSafeError } from "../core/log-safe";
-import { emailPage, paragraph, text } from "../email/layout";
 import { appUrl } from "../env";
-import type { Words } from "../i18n/recipient";
-import { englishWords, personLocale, wordsFor } from "../i18n/recipient";
-import type { EmailContent, EmailFetch, OwnerEmailOutcome } from "./email";
+import { personLocale, wordsFor } from "../i18n/recipient";
+import { journeyFor } from "../journey/read";
+import type { EmailFetch, OwnerEmailOutcome } from "./email";
 import { ownerEmailConfigured, sendOwnerEmail } from "./email";
+import { welcomeEmailContent, welcomeNext } from "./email-content";
 
 /** The first try, and one more when the provider's answer was lost. */
 export const WELCOME_MAX_TRIES = 2;
@@ -38,6 +38,8 @@ export interface NewPerson {
   /** The address they proved, normalised. */
   email: string;
   account_id: string;
+  /** Their business. It may hold answers already: the interview opens before a sign-up. */
+  profile_id?: string | undefined;
   /** Their language, not yet through the gate. */
   language?: string | null | undefined;
   /** The idea check a sign-in to keep an idea came from: that is where they are. */
@@ -49,33 +51,6 @@ export type WelcomeOutcome = "sent" | "refused" | "unknown" | "already" | "not_c
 /** The person, as the claim holds them: a keyed hash, so the table can't be tested for an address. */
 export function welcomeHash(email: string): string {
   return `h1:${createHmac("sha256", stableKey("syb-welcome-v1")).update(email.trim().toLowerCase()).digest("hex")}`;
-}
-
-/** Pure: the email in one language. `idea_path` null is a business, else the idea check to go back to. */
-export function welcomeEmailContent(
-  args: { origin: string; idea_path?: string | null | undefined },
-  w: Words = englishWords("emails.welcome"),
-): EmailContent {
-  const subject = w.t("subject");
-  const intro = w.t("intro");
-  const next = w.t(args.idea_path ? "nextIdea" : "next");
-  const button = w.t("button");
-  const why = w.t("why");
-  // Home decides by itself: the first step not done, or the day's Home once set up.
-  const href = `${args.origin}${args.idea_path ?? "/home"}`;
-  return {
-    subject,
-    text: `${intro}\n\n${next}\n\n${button}: ${href}\n\n${why}`,
-    html: emailPage({
-      locale: w.locale,
-      title: subject,
-      heading: subject,
-      preview: intro,
-      body: [paragraph(text(intro)), paragraph(text(next))],
-      button: { href, label: button },
-      foot: [text(why)],
-    }),
-  };
 }
 
 /** Claim the person and send. Resolves whatever happens; the sign-in is long answered. */
@@ -98,8 +73,11 @@ export async function sendWelcome(
     const origin = appUrl()?.replace(/\/+$/, "");
     if (!ownerEmailConfigured() || !origin) return done("not_configured");
     const locale = personLocale(person.language, person);
+    const next = (false as boolean) && person.profile_id
+      ? welcomeNext(await journeyFor(person.account_id, person.profile_id))
+      : "next";
     const content = welcomeEmailContent(
-      { origin, idea_path: person.idea_path },
+      { origin, idea_path: person.idea_path, next },
       await wordsFor(locale, "emails.welcome"),
     );
     const hash = welcomeHash(person.email);

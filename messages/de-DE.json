@@ -7962,6 +7962,9 @@
       "subject": "Willkommen bei ScaleX",
       "intro": "Ihr Konto ist bereit. ScaleX lernt Ihr Unternehmen kennen, zeigt Ihnen, wo Geld verloren geht und was zuerst zu tun ist, und bereitet die Arbeit für Sie vor. Nichts läuft, bevor Sie es freigeben.",
       "next": "Als Nächstes erzählen Sie mir von Ihrem Unternehmen: etwa acht Minuten Fragen. Sie können jederzeit pausieren, jede Antwort bleibt gespeichert, und auch „Weiß ich nicht“ ist eine gute Antwort. Danach erhalten Sie Ihre erste Diagnose.",
+      "nextStarted": "Als Nächstes erzählen Sie mir den Rest über Ihr Unternehmen. Ihre bisherigen Antworten sind gespeichert, Sie machen also dort weiter, wo Sie aufgehört haben. Danach erhalten Sie Ihre erste Diagnose.",
+      "nextDiagnosis": "Von Ihrem Unternehmen haben Sie mir schon erzählt, und Ihre Antworten sind in Ihrem Konto gespeichert. Als Nächstes kommt Ihre erste Diagnose, die daraus entsteht.",
+      "nextReady": "Von Ihrem Unternehmen haben Sie mir schon erzählt, und Ihre erste Diagnose ist fertig. Sie finden sie zusammen mit Ihren Antworten in Ihrem Konto.",
       "nextIdea": "Ihr Ideen-Check wartet dort, wo Sie aufgehört haben. Behalten Sie die Idee in Ihrem Konto und halten Sie fest, was Ihr Test zeigt.",
       "button": "Weiter in ScaleX",
       "why": "Sie erhalten diese E-Mail einmal, weil mit dieser Adresse gerade ein ScaleX-Konto erstellt wurde."

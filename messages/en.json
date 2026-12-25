@@ -7962,6 +7962,9 @@
       "subject": "Welcome to ScaleX",
       "intro": "Your account is ready. ScaleX gets to know your business, shows you where money leaks and what to do first, and prepares the work for you. Nothing runs until you approve it.",
       "next": "The next step is to tell me about your business: about eight minutes of questions. Pause whenever you like, every answer is kept, and \"I don't know\" is a good answer too. After that you get your first diagnosis.",
+      "nextStarted": "The next step is to finish telling me about your business. The answers you have given are saved, so you carry on where you stopped. After that you get your first diagnosis.",
+      "nextDiagnosis": "You have already told me about your business, and your answers are saved in your account. The next step is your first diagnosis, which is made from them.",
+      "nextReady": "You have already told me about your business, and your first diagnosis is ready. You will find it, and your answers, in your account.",
       "nextIdea": "Your idea check is where you left it. Keep the idea in your account, and record what your test shows.",
       "button": "Carry on in ScaleX",
       "why": "You get this email once, because a ScaleX account was just created with this address."

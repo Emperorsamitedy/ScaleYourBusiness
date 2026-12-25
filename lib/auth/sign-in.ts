@@ -223,8 +223,10 @@ export async function signInWithEmail(
     user = await createOwner(accountId, email);
   }
 
+  let businessId: string | undefined;
   if (options.business !== false) {
     const business = await ensureProfile(user.account_id, { language: chosen.language });
+    businessId = business.profile_id;
     // The v1 spec §4.2 (D35): a new business's first 30 days are shadow.
     if (business.created) await startShadowPeriod(business.profile_id);
   }
@@ -238,6 +240,7 @@ export async function signInWithEmail(
     scheduleWelcome({
       email,
       account_id: user.account_id,
+      profile_id: businessId,
       language: session.language,
       idea_path: isIdeaReturn(options.back) ? options.back : undefined,
     });

@@ -7962,6 +7962,9 @@
       "subject": "Üdvözöljük a ScaleX-ben",
       "intro": "Elkészült a fiókja. A ScaleX megismeri a vállalkozását, megmutatja, hol szivárog a pénz és mivel érdemes kezdeni, majd előkészíti Önnek a teendőket. Semmi sem indul el az Ön jóváhagyása nélkül.",
       "next": "A következő lépés: meséljen a vállalkozásáról. Nagyjából nyolc perc kérdés vár Önre. Bármikor megállhat, minden válasza megmarad, és a „nem tudom” is jó válasz. Utána megkapja az első diagnózisát.",
+      "nextStarted": "A következő lépés: válaszolja meg a vállalkozásáról szóló többi kérdést is. Az eddigi válaszai megmaradtak, így ott folytathatja, ahol abbahagyta. Utána megkapja az első diagnózisát.",
+      "nextDiagnosis": "A vállalkozásáról már mesélt, és a válaszait megőriztük a fiókjában. A következő lépés az első diagnózisa, amely ezekből a válaszokból készül.",
+      "nextReady": "A vállalkozásáról már mesélt, és az első diagnózisa is elkészült. A válaszaival együtt a fiókjában találja.",
       "nextIdea": "Az ötletellenőrzését ott találja, ahol abbahagyta. Tartsa meg az ötletet a fiókjában, és rögzítse, mit mutat a tesztje.",
       "button": "Folytatás a ScaleX-ben",
       "why": "Ezt az e-mailt egyszer kapja, mert ezzel a címmel most jött létre egy ScaleX-fiók."

@@ -27,7 +27,8 @@ import {
   weeklySummaries,
 } from "../../db/schema";
 import type { OwnerEmail, OwnerEmailOutcome } from "../auth/email";
-import { inviteEmailContent, loginEmailContent, sendLoginEmail } from "../auth/email";
+import { sendLoginEmail } from "../auth/email";
+import { inviteEmailContent, loginEmailContent } from "../auth/email-content";
 import { complianceFooter } from "../crm/campaign-draft";
 import { bootstrapIntake } from "../intake/service";
 import { toCsv as moneyCsv, CURRENT_COLUMNS } from "../profile/money-export";

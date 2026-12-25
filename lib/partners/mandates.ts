@@ -360,6 +360,7 @@ export async function grantByToken(token: string, now = new Date()) {
     scheduleWelcome({
       email: request.email,
       account_id: s.account_id,
+      profile_id: s.profile_id,
       language: request.locale,
     });
   }

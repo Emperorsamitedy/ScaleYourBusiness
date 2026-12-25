@@ -21,16 +21,20 @@ import {
   accounts,
   authSessions,
   businessProfiles,
+  intakeEvents,
   loginTokens,
   rateLimits,
   teamInvites,
   users,
   welcomeEmails,
 } from "../../db/schema";
+import { bootstrapIntake } from "../intake/service";
+import { journeyOf } from "../journey/stage";
 import type { EmailFetch } from "./email";
+import { welcomeEmailContent, welcomeNext } from "./email-content";
 import { requestLogin } from "./service";
 import { redeemLogin, signInWithEmail } from "./sign-in";
-import { sendWelcome, welcomeEmailContent, welcomeHash } from "./welcome";
+import { sendWelcome, welcomeHash } from "./welcome";
 
 process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
@@ -254,6 +258,23 @@ describe("who gets one", () => {
     expect(business!.text).not.toContain("idea");
   });
 
+  it("somebody who answered the questions before signing up is not asked to start them", async () => {
+    const fresh = await bootstrapIntake();
+    await signInWithEmail(email(), fresh.profile_id);
+    const answered = await bootstrapIntake();
+    await db.insert(intakeEvents).values({
+      profile_id: answered.profile_id,
+      kind: "funnel_core_completed",
+    });
+    await signInWithEmail(email(), answered.profile_id);
+
+    const [before, after] = await run();
+    expect(before!.text).toContain("about eight minutes of questions");
+    expect(after!.text).not.toContain("eight minutes");
+    expect(after!.text).toContain("The next step is your first diagnosis");
+    expect(after!.text).toContain("https://app.example/home");
+  });
+
   it("a sign-in still works where nothing can run afterwards", async () => {
     scheduled.outside = true;
     const session = await signInWithEmail(email(), null);
@@ -263,6 +284,24 @@ describe("who gets one", () => {
 });
 
 describe("what it says", () => {
+  it("names the step this business is at, in lib/journey's own terms", () => {
+    const f = {
+      currency_chosen: false,
+      facts: 0,
+      core_done: false,
+      has_report: false,
+      connections: 0,
+      mode_decided: false,
+    };
+    const at = (facts: Partial<typeof f>) => welcomeNext(journeyOf({ ...f, ...facts }));
+    expect(at({})).toBe("next");
+    // The language step alone is not an answer to a question.
+    expect(at({ currency_chosen: true })).toBe("next");
+    expect(at({ facts: 3 })).toBe("nextStarted");
+    expect(at({ facts: 30, core_done: true })).toBe("nextDiagnosis");
+    expect(at({ facts: 30, core_done: true, has_report: true })).toBe("nextReady");
+  });
+
   it("what ScaleX does, one next step and one button", () => {
     const c = welcomeEmailContent({ origin: "https://app.example" });
     expect(c.subject).toBe("Welcome to ScaleX");

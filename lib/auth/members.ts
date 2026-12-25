@@ -42,6 +42,7 @@ import type { Role } from "./role-actions";
 import { isRole } from "./role-actions";
 import type { AuthedSession, RedeemedSession } from "./service";
 import { AuthError, hash, openSession } from "./service";
+import { INVITE_TTL_DAYS } from "./ttl";
 
 export class TeamError extends Error {
   readonly status: number;
@@ -52,7 +53,7 @@ export class TeamError extends Error {
   }
 }
 
-export const INVITE_TTL_DAYS = 7;
+export { INVITE_TTL_DAYS };
 const TOKEN_BYTES = 32;
 /** A token as minted: 43 base64url characters. Anything else is refused before a query. */
 export const INVITE_TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;

@@ -9,9 +9,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { EmailContent } from "../lib/auth/email";
-import { inviteEmailContent, loginEmailContent, mandateEmailContent } from "../lib/auth/email";
-import { welcomeEmailContent } from "../lib/auth/welcome";
+import type { EmailContent } from "../lib/auth/email-content";
+import {
+  inviteEmailContent,
+  loginEmailContent,
+  mandateEmailContent,
+  welcomeEmailContent,
+} from "../lib/auth/email-content";
+import "../lib/auth/welcome";
 import { escapeHtml } from "../lib/email/layout";
 import type { AppLocale } from "../lib/i18n/locales";
 import { wordsFor } from "../lib/i18n/recipient";
@@ -19,7 +24,7 @@ import { outsideView } from "../lib/signals/view";
 import type { SummaryInput } from "../lib/summary/compose";
 import { composeSummary } from "../lib/summary/compose";
 import { summaryWindow } from "../lib/summary/week";
-import { ownerNoticeContent } from "../lib/support/notify-owner";
+import { ownerNoticeContent } from "../lib/support/owner-notice";
 import { composeWarningEmail } from "../lib/warnings/email";
 import { logWords } from "../lib/watch/words";
 
@@ -143,6 +148,21 @@ export async function emailSamples(locale: AppLocale): Promise<EmailSample[]> {
       content: welcomeEmailContent({ origin: ORIGIN }, welcome),
     },
     {
+      id: "welcome-started",
+      about: "Welcome (new), for somebody who answered some questions before signing up",
+      content: welcomeEmailContent({ origin: ORIGIN, next: "nextStarted" }, welcome),
+    },
+    {
+      id: "welcome-diagnosis",
+      about: "Welcome (new), for somebody who answered them all before signing up",
+      content: welcomeEmailContent({ origin: ORIGIN, next: "nextDiagnosis" }, welcome),
+    },
+    {
+      id: "welcome-ready",
+      about: "Welcome (new), for somebody who had a first diagnosis before signing up",
+      content: welcomeEmailContent({ origin: ORIGIN, next: "nextReady" }, welcome),
+    },
+    {
       id: "welcome-idea",
       about: "Welcome (new), for somebody who signed up to keep an idea",
       content: welcomeEmailContent({ origin: ORIGIN, idea_path: "/i/sample-idea" }, welcome),
@@ -221,12 +241,14 @@ p{margin:0 0 8px;max-width:75ch}
 .subject{font-weight:700}.subject a{color:inherit}
 iframe{display:block;width:var(--w,100%);max-width:100%;height:640px;border:1px solid #71897d}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 monospace}
-summary{padding:8px 0;cursor:pointer}button{margin-right:8px;padding:8px 14px;font:inherit}
+summary{padding:8px 0;cursor:pointer}button{margin-right:8px;padding:8px 14px;font:inherit}button[aria-pressed=true]{background:#132119;color:#eaf2ed}
 @media (max-width:760px){body{padding:12px}.pair{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <h1>The emails ScaleX sends its own users</h1>
 <p>English on the left, Hungarian on the right. The business, the people and the links are invented, and nothing here was sent. Written by <code>npm run email:samples</code>.</p>
 <p>In the weekly summary and the warnings, a line of the activity log (a cash or stock warning, for one) and a proposal's own title print as they were recorded, which is in English today.</p>
+<p>In a mail program each one follows the reader's own light or dark setting. Choose here which of the two to see.</p>
+<p><button type="button" data-look="light" aria-pressed="true">Light</button><button type="button" data-look="dark" aria-pressed="false">Dark</button></p>
 <p><button type="button" data-w="375px">Phone, 375 px</button><button type="button" data-w="700px">Computer, 700 px</button></p>
 ${first
   .map(
@@ -241,7 +263,16 @@ const frames = [...document.querySelectorAll("iframe")];
 const fit = (f) => { f.style.height = "0"; f.style.height = f.contentDocument.documentElement.scrollHeight + 2 + "px"; };
 frames.forEach((f) => { f.addEventListener("load", () => fit(f)); if (f.contentDocument?.readyState === "complete") fit(f); });
 addEventListener("resize", () => frames.forEach(fit));
-document.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+const own = frames.map((f) => f.srcdoc);
+const inLook = (html, look) => html.replace("(prefers-color-scheme:dark)", look === "dark" ? "all" : "not all").replaceAll("light dark", look);
+const looks = [...document.querySelectorAll("[data-look]")];
+const show = (look) => {
+  looks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === look)));
+  frames.forEach((f, i) => { f.srcdoc = inLook(own[i], look); });
+};
+looks.forEach((b) => b.addEventListener("click", () => show(b.dataset.look)));
+show("light");
+document.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => {
   document.body.style.setProperty("--w", b.dataset.w);
   frames.forEach(fit);
 }));

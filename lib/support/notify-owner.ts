@@ -18,9 +18,8 @@ import { and, asc, eq, isNull, lt, or } from "drizzle-orm";
 import { db } from "../../db";
 import { supportSettings, users } from "../../db/schema";
 import { appUrl, resendApiKey } from "../env";
-import { emailPage, headingOf, paragraph, text } from "../email/layout";
-import type { Words } from "../i18n/recipient";
-import { englishWords, personLocale, wordsFor } from "../i18n/recipient";
+import { personLocale, wordsFor } from "../i18n/recipient";
+import { ownerNoticeContent } from "./owner-notice";
 
 export const OWNER_NOTICE_GAP_MS = 60 * 60 * 1000;
 /** A notice Resend hasn't answered by now is given up on (review 2026-10-23, #24): the webhook waits on it. */
@@ -30,34 +29,6 @@ export type NoticeOutcome =
   "sent" | "not_configured" | "off" | "recently_sent" | "no_owner" | "failed";
 
 export type NoticeFetch = (url: string, init: RequestInit) => Promise<Response>;
-
-/** Pure: the notice in one language (L-6; English by default, as before), text and HTML alike. */
-export function ownerNoticeContent(
-  business: string,
-  origin: string,
-  w: Words = englishWords("emails.supportNotice"),
-): { subject: string; text: string; html: string } {
-  const waiting = origin
-    ? w.t("waiting", { business, url: `${origin}/support` })
-    : w.t("waitingNoLink", { business });
-  const subject = w.t("subject");
-  return {
-    subject,
-    text: `${waiting}\n\n${w.t("nothingSent")}\n\n${w.t("atMost")}`,
-    html: emailPage({
-      locale: w.locale,
-      title: subject,
-      heading: headingOf(subject),
-      preview: w.t("waitingNoLink", { business }),
-      body: [
-        paragraph(text(w.t("waitingNoLink", { business }))),
-        paragraph(text(w.t("nothingSent"))),
-      ],
-      button: origin ? { href: `${origin}/support`, label: w.t("button") } : null,
-      foot: [text(w.t("atMost"))],
-    }),
-  };
-}
 
 export async function notifyOwnerOfEmailTicket(args: {
   profileId: string;

@@ -169,7 +169,7 @@ interface WelcomeEmail {
 }
 ```
 
-A person gets one welcome email, ever: the primary key lets one claim through, however many first sign-ins arrive at once, and a row is never deleted. Only an act that creates somebody's first account asks for one (a proven sign-in, or a client granting a firm's request from its email). An address with any `users` row before that, a removed one included, never does, so nobody who had an account before the migration gets one, and accepting a team invite or adding another business sends none. It is sent after the response: a sign-in never waits for it, and a failure is logged, not shown. An answer that was lost is tried once more under the same Idempotency-Key; a refusal is final.
+A person gets one welcome email, ever: the primary key lets one claim through, however many first sign-ins arrive at once, and a row is never deleted. Only an act that creates somebody's first account asks for one (a proven sign-in, or a client granting a firm's request from its email). An address with any `users` row before that, a removed one included, never does, so nobody who had an account before the migration gets one, and accepting a team invite or adding another business sends none. It is sent after the response: a sign-in never waits for it, and a failure is logged, not shown. An answer that was lost is tried once more under the same Idempotency-Key; a refusal is final. Its next step is the one the business is at (`lib/journey`): the questions, the rest of them, the first diagnosis, or the diagnosis already there, because an interview can be answered before a sign-up.
 
 **Phone alerts (idea 53, migration 0068).** One row per browser that switched alerts on, in `push_subscriptions`:
 

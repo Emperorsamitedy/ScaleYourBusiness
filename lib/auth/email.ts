@@ -13,14 +13,12 @@
 // under `emails.signIn` and `emails.invite`.
 //
 // TASKS-TEDI 67: every one goes out as a text part and an HTML part that say
-// the same thing, the HTML in ScaleX's one email layout (lib/email/layout).
+// the same thing, the HTML in ScaleX's one email layout (lib/email/layout). What
+// each one says is ./email-content.
 
-import { codeSentence, emailPage, headingOf, list, paragraph, text } from "../email/layout";
 import type { AppLocale } from "../i18n/locales";
-import type { Words } from "../i18n/recipient";
-import { englishWords, wordsFor } from "../i18n/recipient";
-import { INVITE_TTL_DAYS } from "./members";
-import { LOGIN_TTL_MINUTES } from "./service";
+import { wordsFor } from "../i18n/recipient";
+import { inviteEmailContent, loginEmailContent, mandateEmailContent } from "./email-content";
 
 export interface LoginEmail {
   to: string;
@@ -29,40 +27,6 @@ export interface LoginEmail {
   code?: string;
   /** The recipient's language, already through the gate. English when absent. */
   locale?: AppLocale;
-}
-
-/** What an email of ScaleX's own is made of, before it has an address. */
-export interface EmailContent {
-  subject: string;
-  text: string;
-  html: string;
-}
-
-/** Pure: the sign-in email in one language. */
-export function loginEmailContent(
-  link: string,
-  w: Words = englishWords("emails.signIn"),
-  code?: string,
-): EmailContent {
-  // Spaced "123 456" so it reads at a glance; the screen accepts it either way.
-  const spaced = code ? `${code.slice(0, 3)} ${code.slice(3)}` : null;
-  const codeLine = spaced ? w.t("code", { code: spaced }) : null;
-  const subject = w.t("subject");
-  const expiry = w.t("expiry", { minutes: LOGIN_TTL_MINUTES });
-  return {
-    subject,
-    text: `${w.t("intro")}\n\n${link}\n\n${codeLine ? `${codeLine}\n\n` : ""}${expiry}`,
-    html: emailPage({
-      locale: w.locale,
-      title: subject,
-      heading: headingOf(subject),
-      preview: expiry,
-      body: [],
-      button: { href: link, label: w.t("button") },
-      after: spaced && codeLine ? [codeSentence(codeLine, spaced)] : [],
-      foot: [text(expiry)],
-    }),
-  };
 }
 
 export interface SendResult {
@@ -215,33 +179,6 @@ export interface InviteEmail {
   locale?: AppLocale;
 }
 
-/** Pure: the invite email in one language. */
-export function inviteEmailContent(
-  mail: Pick<InviteEmail, "to" | "link" | "business" | "role">,
-  w: Words = englishWords("emails.invite"),
-): EmailContent {
-  const named = mail.business !== null;
-  const business = mail.business ?? "";
-  const subject = named ? w.t("subject", { business }) : w.t("subjectUnnamed");
-  const intro = named
-    ? w.t("intro", { business, role: mail.role })
-    : w.t("introUnnamed", { role: mail.role });
-  const expiry = w.t("expiry", { days: INVITE_TTL_DAYS, email: mail.to });
-  return {
-    subject,
-    text: `${intro}\n\n${w.t("open")}\n\n${mail.link}\n\n${expiry}`,
-    html: emailPage({
-      locale: w.locale,
-      title: subject,
-      heading: subject,
-      preview: intro,
-      body: [paragraph(text(intro))],
-      button: { href: mail.link, label: w.t("button") },
-      foot: [text(expiry)],
-    }),
-  };
-}
-
 export interface InviteSendResult {
   /** "resend" when emailed; "not_configured" with no key; "failed" when the send didn't happen. */
   delivered_via: "resend" | "not_configured" | "failed";
@@ -290,38 +227,6 @@ export interface MandateRequestEmail {
   business: string;
   link: string;
   scopes: readonly string[];
-}
-
-/**
- * Pure: the mandate request's email. The words are the "partner.mail"
- * catalogue; the scopes are listed as the client will grant them.
- */
-export function mandateEmailContent(
-  mail: Pick<MandateRequestEmail, "firm" | "business" | "link" | "scopes">,
-  w: Words = englishWords("partner"),
-): EmailContent {
-  const subject = w.t("mail.subject", { firm: mail.firm });
-  const intro = w.t("mail.intro", { firm: mail.firm, business: mail.business });
-  const scopes = mail.scopes.map((s) => w.t(`scope.${s}`));
-  return {
-    subject,
-    text:
-      `${intro}\n\n${scopes.map((s) => `• ${s}`).join("\n")}\n\n` +
-      `${w.t("mail.open")}\n\n${mail.link}\n\n${w.t("mail.after")}`,
-    html: emailPage({
-      locale: w.locale,
-      title: subject,
-      heading: subject,
-      preview: intro,
-      body: [
-        paragraph(text(intro)),
-        list(scopes.map((s) => ({ line: text(s) }))),
-        paragraph(text(w.t("mail.noAccount"))),
-      ],
-      button: { href: mail.link, label: w.t("mail.button") },
-      foot: [text(w.t("mail.after"))],
-    }),
-  };
 }
 
 /**

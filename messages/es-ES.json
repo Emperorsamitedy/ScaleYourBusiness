@@ -7962,6 +7962,9 @@
       "subject": "Le damos la bienvenida a ScaleX",
       "intro": "Su cuenta está lista. ScaleX aprende cómo funciona su negocio, le muestra por dónde se escapa el dinero y qué hacer primero, y le prepara el trabajo. Nada se ejecuta sin su aprobación.",
       "next": "El siguiente paso es hablarme de su negocio: unos ocho minutos de preguntas. Pare cuando quiera, cada respuesta se guarda y «no lo sé» también es una buena respuesta. Después tendrá su primer diagnóstico.",
+      "nextStarted": "El siguiente paso es terminar de hablarme de su negocio. Las respuestas que ya ha dado están guardadas, así que sigue donde lo dejó. Después tendrá su primer diagnóstico.",
+      "nextDiagnosis": "Ya me ha hablado de su negocio y sus respuestas están guardadas en su cuenta. El siguiente paso es su primer diagnóstico, que se hace a partir de ellas.",
+      "nextReady": "Ya me ha hablado de su negocio y su primer diagnóstico está listo. Lo encontrará en su cuenta, junto con sus respuestas.",
       "nextIdea": "Su revisión de idea sigue donde la dejó. Guarde la idea en su cuenta y anote lo que muestre su prueba.",
       "button": "Continuar en ScaleX",
       "why": "Recibe este correo una sola vez, porque se acaba de crear una cuenta de ScaleX con esta dirección."

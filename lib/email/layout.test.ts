@@ -8,11 +8,12 @@ import { describe, expect, it } from "vitest";
 process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 import { emailSamples, indexPage } from "../../scripts/email-samples";
-import { inviteEmailContent, mandateEmailContent, sendMandateEmail } from "../auth/email";
+import { sendMandateEmail } from "../auth/email";
+import { inviteEmailContent, mandateEmailContent } from "../auth/email-content";
 import { LOCALES } from "../i18n/locales";
 import { composeSummary } from "../summary/compose";
 import { summaryWindow } from "../summary/week";
-import { ownerNoticeContent } from "../support/notify-owner";
+import { ownerNoticeContent } from "../support/owner-notice";
 import { EMAIL_COLOURS, EMAIL_MAX_WIDTH, codeSentence, emailPage, paragraph, text } from "./layout";
 
 const buttons = (html: string) => html.match(/<td class="e-btn"/g)?.length ?? 0;
@@ -98,6 +99,9 @@ describe("every email ScaleX sends its own users", () => {
     expect(english.map((s) => s.id)).toEqual([
       "sign-in",
       "welcome",
+      "welcome-started",
+      "welcome-diagnosis",
+      "welcome-ready",
       "welcome-idea",
       "team-invite",
       "firm-request",
@@ -215,5 +219,24 @@ describe("every email ScaleX sends its own users", () => {
     const page = indexPage(rows);
     expect(page.match(/<iframe /g)).toHaveLength(rows[0]!.length * 2);
     expect(page).toContain('href="welcome.hu-HU.html"');
+    // Whoever approves the look sees both, whatever their own computer is set to.
+    expect(page).toMatch(/data-look="light"[^>]*>Light</);
+    expect(page).toMatch(/data-look="dark"[^>]*>Dark</);
+  });
+
+  it("the page's Light and Dark hold every email to one look, by the email's own rules", async () => {
+    const samples = await emailSamples("en");
+    const source = /const inLook = (.+);\n/.exec(indexPage([samples]))?.[1];
+    const inLook = new Function(`return ${source}`)() as (html: string, look: string) => string;
+    for (const { id, content } of samples) {
+      const dark = inLook(content.html, "dark");
+      const light = inLook(content.html, "light");
+      expect(dark, id).toContain("@media all{.e-bg");
+      expect(light, id).toContain("@media not all{.e-bg");
+      for (const html of [dark, light]) {
+        expect(html, id).not.toContain("prefers-color-scheme");
+        expect(html, id).not.toContain("light dark");
+      }
+    }
   });
 });
