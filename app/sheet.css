@@ -517,6 +517,17 @@ optgroup {
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
 }
+/* The business's own name in that line (components/nav/BusinessKicker.tsx): as
+   the owner wrote it, and cut when it is long so the screen's name stays. */
+.ph-biz {
+  display: inline-block;
+  max-width: min(32ch, 45vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  text-transform: none;
+}
 .ph-title {
   margin: 0;
   font-family: var(--f-display);

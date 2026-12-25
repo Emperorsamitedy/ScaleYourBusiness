@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} en pause",
-      "open": "{count, plural, one {# ouvert} many {# ouverts} other {# ouverts}}"
+      "open": "{count, plural, one {# ouvert} many {# ouverts} other {# ouverts}}",
+      "questions": "{count, plural, one {# question ouverte} many {# questions ouvertes} other {# questions ouvertes}}"
     },
     "role": {
       "owner": "Votre rôle ici : propriétaire",
@@ -114,8 +115,6 @@
     },
     "more": "Plus",
     "rail": {
-      "fold": "Replier le menu",
-      "unfold": "Déplier le menu",
       "more": "{count} de plus",
       "fewer": "Afficher moins"
     },
@@ -243,7 +242,6 @@
     "unavailable": "Cette langue n’est pas encore disponible.",
     "badCurrency": "Je ne connais pas cette devise.",
     "settings": {
-      "kicker": "Votre entreprise",
       "title": "Langue et devise",
       "you": "Vous",
       "business": "Cette entreprise",
@@ -1071,7 +1069,6 @@
     "meta": {
       "title": "Votre fiche des faits · ScaleX"
     },
-    "kicker": "Votre entreprise · Fiche des faits",
     "titleEmpty": "Le dossier.",
     "title": "{count, plural, one {# fait sur {noun}.} many {# faits sur {noun}.} other {# faits sur {noun}.}}",
     "yourBusiness": "votre entreprise",
@@ -1853,7 +1850,6 @@
     "meta": {
       "title": "Historique · ScaleX"
     },
-    "kicker": "Votre entreprise · Historique",
     "title": "Le registre.",
     "reading": "Lecture du registre…",
     "label": "Historique",
@@ -1996,7 +1992,6 @@
     "meta": {
       "title": "Connexions · ScaleX"
     },
-    "kicker": "Votre entreprise · Connexions",
     "tabs": {
       "label": "Les parties de cet écran",
       "read": "Ce que je lis",
@@ -5592,7 +5587,6 @@
     "meta": {
       "title": "Comment Lex travaille · ScaleX"
     },
-    "kicker": "Votre entreprise · Comment Lex travaille",
     "loading": {
       "title": "Comment Lex travaille",
       "copy": "Lecture de la décision…"
@@ -7344,7 +7338,6 @@
     "meta": {
       "title": "Accès de l’équipe · ScaleX"
     },
-    "kicker": "Votre entreprise · Accès de l’équipe",
     "loading": "Lecture de la composition de l’équipe…",
     "signedOut": {
       "title": "Inscrivez-vous d’abord.",
@@ -11796,7 +11789,6 @@
     "meta": {
       "title": "Alertes et modules · ScaleX"
     },
-    "kicker": "Votre entreprise · Alertes et modules",
     "title": "Où je travaille, et comment je vous préviens."
   },
   "landingV2": {

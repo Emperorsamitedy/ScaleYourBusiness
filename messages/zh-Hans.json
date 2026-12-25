@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} 个已暂停",
-      "open": "{count} 个待处理"
+      "open": "{count} 个待处理",
+      "questions": "还有 {count, plural, other {# 个问题}}未回答"
     },
     "role": {
       "owner": "您在这里的角色：所有者",
@@ -114,8 +115,6 @@
     },
     "more": "更多",
     "rail": {
-      "fold": "收起菜单",
-      "unfold": "展开菜单",
       "more": "还有 {count} 个",
       "fewer": "收起"
     },
@@ -243,7 +242,6 @@
     "unavailable": "该语言暂不可用。",
     "badCurrency": "我不认识这种货币。",
     "settings": {
-      "kicker": "您的企业",
       "title": "语言和货币",
       "you": "您",
       "business": "此企业",
@@ -1071,7 +1069,6 @@
     "meta": {
       "title": "您的事实表 · ScaleX"
     },
-    "kicker": "您的企业 · 事实表",
     "titleEmpty": "记录。",
     "title": "{count, plural, other {关于{noun}的 # 项事实。}}",
     "yourBusiness": "您的企业",
@@ -1853,7 +1850,6 @@
     "meta": {
       "title": "历史记录 · ScaleX"
     },
-    "kicker": "您的企业 · 历史记录",
     "title": "账本。",
     "reading": "正在读取记录…",
     "label": "历史记录",
@@ -1996,7 +1992,6 @@
     "meta": {
       "title": "连接 · ScaleX"
     },
-    "kicker": "您的企业 · 连接",
     "tabs": {
       "label": "本页的各部分",
       "read": "我读取的内容",
@@ -5592,7 +5587,6 @@
     "meta": {
       "title": "Lex 的工作方式 · ScaleX"
     },
-    "kicker": "您的企业 · Lex 的工作方式",
     "loading": {
       "title": "Lex 的工作方式",
       "copy": "正在读取决定…"
@@ -7344,7 +7338,6 @@
     "meta": {
       "title": "团队权限 · ScaleX"
     },
-    "kicker": "您的企业 · 团队权限",
     "loading": "正在读取团队成员…",
     "signedOut": {
       "title": "请先注册。",
@@ -11796,7 +11789,6 @@
     "meta": {
       "title": "提醒与模块 · ScaleX"
     },
-    "kicker": "您的企业 · 提醒与模块",
     "title": "我在哪里工作，以及如何通知您。"
   },
   "landingV2": {

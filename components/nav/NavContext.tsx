@@ -15,6 +15,14 @@ export function useNavRefresh(): () => void {
   return useContext(RefreshCtx);
 }
 
+const BusinessCtx = createContext<string | null>(null);
+export const BusinessNameProvider = BusinessCtx.Provider;
+
+/** The business's own name as the menu read it; null while unknown, and outside the frame. */
+export function useBusinessName(): string | null {
+  return useContext(BusinessCtx);
+}
+
 export interface LexApi {
   /** Opens Lex's sheet; with a question, asks it at once. */
   open: (question?: string) => void;

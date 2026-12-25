@@ -23,6 +23,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { PhoneAlertsCard } from "./PhoneAlertsCard";
 import { Spark, Trend } from "../charts/Viz";
@@ -973,7 +974,7 @@ export function WatchSettingsScreen() {
 
   return (
     <main className="screen wt-screen">
-      <PageHead kicker={a("kicker")} title={a("title")} />
+      <PageHead kicker={<BusinessKicker screen="alerts" />} title={a("title")} />
       {failed ? (
         <p className="wt-wait">{t("failed.lede")}</p>
       ) : !modules ? (

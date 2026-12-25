@@ -1579,6 +1579,58 @@
   }
 }
 
+/* Inside the frame the room is what the app's left column, and Lex beside the
+   page, leave: measured on the queue itself. With less of it the list takes
+   less, the two charts of a decision stack, and a long address in the
+   change's table breaks instead of pushing the last column out. */
+@media screen and (min-width: 760px) {
+  .app-main .q-app {
+    container: queue / inline-size;
+  }
+}
+@container queue (max-width: 1179px) {
+  .q-fig-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container queue (max-width: 899px) {
+  .q-body {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+  /* The list is narrow here: the ring stands above its key, which a longer
+     language's words need whole. */
+  .q-side-ring {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .q-side-ring > :first-child {
+    width: 104px;
+  }
+  .q-side-ring .q-ring-key {
+    width: 100%;
+  }
+  .q-main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .q-lines {
+    overflow-wrap: anywhere;
+  }
+}
+@container queue (max-width: 639px) {
+  .q-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .q-side-ring {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .q-side {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--desk-rule);
+  }
+}
+
 /* The stop's one-word name, shown only where the strip is short (a phone). */
 .es-short {
   display: none;

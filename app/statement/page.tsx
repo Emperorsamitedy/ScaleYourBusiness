@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { HBars } from "../../components/charts/Viz";
+import { BusinessKicker } from "../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { resolveAccess } from "../../lib/auth/access";
 import type { Grade } from "../../lib/core/grade";
@@ -72,9 +73,8 @@ export default async function StatementPage({
 }) {
   const locale = await requestLocale();
   const tr = trFor(locale, "statement");
-  const nav = trFor(locale, "nav");
-  // Where this screen sits, in the menu's own words.
-  const kicker = `${nav("group.business")} · ${nav("item.statement")}`;
+  // Where this screen sits: under the business's own name, in the menu's words.
+  const kicker = <BusinessKicker screen="statement" />;
   const access = await resolveAccess();
   if (!access) {
     return (

@@ -27,12 +27,18 @@
 // phone the four places are a bar along the bottom with "More", and the
 // open place's screens are one row that scrolls sideways.
 //
+// 2026-12-25, asked for by the person testing the live product: one left
+// column, the same place and width on every page of the frame, its names
+// always written out. It no longer folds, on its own or by hand: the tab on
+// its edge and the remembered fold are gone. The queue and the report keep
+// their own columns in the room beside it (app/report.css, app/queue.css).
+// Its list scrolls without a drawn scrollbar and its foot stays at the
+// bottom of the screen. "Your business" is said with the business's own name.
+//
 // The menu's data did not change: GROUPS is still six groups, each screen
-// in exactly one, and PLACES says which groups make a place. The queue and
-// the report used to drop the frame; they keep their own columns, so the
-// rail is folded on them, but the bar stays and every place is one press
-// away. The landing, the interview, sign-in, the operator panel and a
-// stranger's shared report never show any of it.
+// in exactly one, and PLACES says which groups make a place. The landing,
+// the interview, sign-in, the operator panel and a stranger's shared report
+// never show any of it.
 //
 // The shell is interactive (docs/DASHBOARD-OVERHAUL.md B): the counts stay
 // live, a thin cobalt bar shows while the next screen loads, "Ask Lex" opens
@@ -43,15 +49,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Ellipsis,
-  LogOut,
-  Menu as MenuIcon,
-  Repeat,
-  Search,
-} from "lucide-react";
+import { Ellipsis, LogOut, Menu as MenuIcon, Repeat, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type en from "../../messages/en.json";
 import { usePathname, useRouter } from "next/navigation";
@@ -78,6 +76,7 @@ import { Notifications } from "./Notifications";
 import { RouteProgress } from "./RouteProgress";
 import { Shortcuts } from "./Shortcuts";
 import {
+  BusinessNameProvider,
   NavRefreshProvider,
   ReviewOpenerProvider,
   useLex,
@@ -106,6 +105,11 @@ export interface Item {
   /** One of the group's main screens, listed in the rail; the rest are tabs. */
   rail?: boolean;
   count?: (c: NavCounts, words?: CountWords) => string | null;
+  /**
+   * What the count counts, where the number alone would not say: read out in
+   * its place and shown on hover (nav.count.<this>).
+   */
+  counts?: "questions";
   /**
    * Feature 34: whether the screen exists for this business at all, read
    * from data the menu's counts carry (never an if on a business type). An
@@ -311,7 +315,9 @@ export const GROUPS: readonly Group[] = [
         label: "Fact sheet",
         feature: "nav.factsheet",
         rail: true,
-        count: (c) => n(c.facts),
+        // What is left for the person to answer, as the fact sheet itself lists it.
+        count: (c) => n(c.open_questions ?? 0),
+        counts: "questions",
       },
       {
         href: "/connections",
@@ -375,8 +381,6 @@ export function visibleGroups(band: SizeBand | null, counts?: NavCounts | null):
   })).filter((g) => g.items.length > 0);
 }
 
-/** The queue and the report keep their own columns, so the rail stays folded to icons on them. */
-const FOCUSED = ["/report", "/proposals"];
 const LOOSE_ROUTES = ["/chat"];
 
 const matches = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
@@ -421,14 +425,9 @@ export function groupHome(group: Pick<Group, "items">): string {
   return (group.items.find((i) => i.rail) ?? group.items[0])?.href ?? "/home";
 }
 
-/** Pure: whether a path is inside the frame: the bar, and the rail where its place has one. */
+/** Pure: whether a path is inside the frame: the bar across the top and the column on the left. */
 export function showsNav(path: string): boolean {
   return groupFor(path) !== null || LOOSE_ROUTES.some((r) => matches(path, r));
-}
-
-/** Pure: whether the rail stays folded on this path, because the screen has columns of its own. */
-export function foldsRail(path: string): boolean {
-  return FOCUSED.some((r) => matches(path, r));
 }
 
 /* ── the places ── */
@@ -484,11 +483,6 @@ export function railGroupsFor(place: PlaceKey, groups: readonly Group[]): Group[
   const business = placeGroups("business", groups);
   if (place === "home" || place === "business") return business;
   return [...placeGroups(place, groups), ...business];
-}
-
-/** Pure: whether a place has a rail at all: only with two or more screens on it. */
-export function placeHasRail(place: PlaceKey, groups: readonly Group[]): boolean {
-  return railGroupsFor(place, groups).reduce((sum, g) => sum + g.items.length, 0) > 1;
 }
 
 /** How often the menu's counts are read again while the tab is visible. */
@@ -558,35 +552,6 @@ function useCounts(path: string, live: boolean): { counts: NavCounts | null; ref
   return { counts, refresh };
 }
 
-/** Where the rail's fold is remembered, per browser. */
-const FOLD_KEY = "scalex:rail";
-
-/**
- * Whether the owner folded the rail to icons. Remembered in this browser;
- * storage can be missing or blocked, and then the rail is simply open.
- */
-function useRailFold(): [boolean, () => void] {
-  const [folded, setFolded] = useState(false);
-  useEffect(() => {
-    try {
-      setFolded(window.localStorage.getItem(FOLD_KEY) === "folded");
-    } catch {
-      // a private window, or storage blocked: the rail stays open
-    }
-  }, []);
-  const toggle = useCallback(() => {
-    setFolded((was) => {
-      try {
-        window.localStorage.setItem(FOLD_KEY, was ? "open" : "folded");
-      } catch {
-        // not remembered, still folded for this visit
-      }
-      return !was;
-    });
-  }, []);
-  return [folded, toggle];
-}
-
 /** The catalogue key of a menu item's label: its size-feature key without "nav.". */
 export type NavItemKey = keyof (typeof en)["nav"]["item"];
 export type NavGroupKey = keyof (typeof en)["nav"]["group"];
@@ -630,8 +595,6 @@ function SignOut({ className, role }: { className: string; role?: "menuitem" | u
       type="button"
       role={role}
       className={className}
-      // Its name on hover and on focus when the rail is folded to icons.
-      data-tip={t("signOut")}
       disabled={busy}
       onClick={async () => {
         setBusy(true);
@@ -642,6 +605,20 @@ function SignOut({ className, role }: { className: string; role?: "menuitem" | u
       <LogOut size={17} strokeWidth={1.75} aria-hidden="true" />
       <span>{busy ? t("signingOut") : t("signOut")}</span>
     </button>
+  );
+}
+
+/** The number beside a screen, with what it counts said in full where the number alone would not tell. */
+export function ItemCount({ item, count }: { item: Pick<Item, "counts">; count: string | null }) {
+  const t = useTranslations("nav");
+  if (count === null) return null;
+  if (!item.counts) return <span className="sx-item-count">{count}</span>;
+  const said = t(`count.${item.counts}`, { count: Number(count) });
+  return (
+    <span className="sx-item-count" title={said}>
+      <span aria-hidden="true">{count}</span>
+      <span className="sr-only">{said}</span>
+    </span>
   );
 }
 
@@ -701,7 +678,7 @@ function BusinessLinks({
           >
             <ScreenIcon href={i.href} size={17} />
             <span className="sx-item-label">{t(`nav.item.${itemKey(i)}`)}</span>
-            {c && <span className="sx-item-count">{c}</span>}
+            <ItemCount item={i} count={c} />
           </Link>
         );
       })}
@@ -815,24 +792,25 @@ function ModKey() {
 }
 
 /**
- * The rail: the open place's screens, each with its icon. A group's main
- * screens come first; the rest wait behind "n more". Folded, it is a column
- * of icons whose names show on hover and on focus.
+ * The rail: the open place's screens, each with its icon and its name. A
+ * group's main screens come first; the rest wait behind "n more". The list
+ * scrolls when a place has more screens than the window is tall; the foot
+ * under it stays where it is.
  */
-function Rail({
+export function Rail({
   title,
+  business,
   groups,
   full,
   path,
   counts,
   words,
   access,
-  folded,
-  locked,
-  onFold,
 }: {
-  /** The rail's name: the place's, or "Your business" on Home. */
+  /** The rail's name: the place's, or the business's on Home and its own screens. */
   title: string;
+  /** What the business's section is called: its own name, or "Your business" until one is known. */
+  business: string;
   groups: Group[];
   /** The groups listed in full, with nothing held behind "more". */
   full: readonly string[];
@@ -840,10 +818,6 @@ function Rail({
   counts: NavCounts | null;
   words: CountWords;
   access: NavAccess | null;
-  folded: boolean;
-  /** The screen keeps the rail folded (the queue, the report): no button to unfold it. */
-  locked: boolean;
-  onFold: () => void;
 }) {
   const t = useTranslations("nav");
   const tAll = useTranslations();
@@ -864,10 +838,9 @@ function Rail({
     const c = counts && i.count ? i.count(counts, words) : null;
     const label = t(`item.${itemKey(i)}`);
     if (waitsForSetUp(groupKey, i, counts)) {
-      const waits = tAll("journey.waits");
       return (
         <li key={i.href}>
-          <span className="sx-item sx-waits" aria-disabled="true" data-tip={`${label} · ${waits}`}>
+          <span className="sx-item sx-waits" aria-disabled="true" title={tAll("journey.waits")}>
             <ScreenIcon href={i.href} />
             <span className="sx-item-label">{label}</span>
           </span>
@@ -876,15 +849,10 @@ function Rail({
     }
     return (
       <li key={i.href}>
-        <Link
-          href={i.href}
-          className="sx-item"
-          aria-current={active ? "page" : undefined}
-          data-tip={c ? `${label} · ${c}` : label}
-        >
+        <Link href={i.href} className="sx-item" aria-current={active ? "page" : undefined}>
           <ScreenIcon href={i.href} />
           <span className="sx-item-label">{label}</span>
-          {c && <span className="sx-item-count">{c}</span>}
+          <ItemCount item={i} count={c} />
         </Link>
       </li>
     );
@@ -895,10 +863,12 @@ function Rail({
   const own = groups.filter((g) => g.key !== "business").length;
   const named = (i: number) => groups.length > 1 && (i > 0 || own > 1);
   return (
-    <div className="sx-rail-wrap">
-      <nav className="sx-rail" aria-label={title} ref={rail}>
+    <nav className="sx-rail" aria-label={title} ref={rail}>
+      <div className="sx-rail-list">
         <div className="sx-rail-head">
-          <span className="sx-rail-title">{title}</span>
+          <span className="sx-rail-title" title={title}>
+            {title}
+          </span>
         </div>
         {groups.map((g, i) => {
           const listed = full.includes(g.key) ? g.items : railItems(g, path);
@@ -906,11 +876,16 @@ function Rail({
           const shown = open[g.key] === true;
           return (
             <div key={g.key} className="sx-rail-group" data-group={g.key}>
-              {named(i) && (
-                <p className="sx-rail-sec">
-                  {g.key === "grow" ? t("section.marketing") : t(`group.${g.key as NavGroupKey}`)}
-                </p>
-              )}
+              {named(i) &&
+                (g.key === "business" ? (
+                  <p className="sx-rail-sec sx-rail-biz" title={business}>
+                    {business}
+                  </p>
+                ) : (
+                  <p className="sx-rail-sec">
+                    {g.key === "grow" ? t("section.marketing") : t(`group.${g.key as NavGroupKey}`)}
+                  </p>
+                ))}
               <ul>
                 {listed.map(row(g.key))}
                 {more.length > 0 && (
@@ -920,7 +895,6 @@ function Rail({
                         type="button"
                         className="sx-item sx-more"
                         aria-expanded={shown}
-                        data-tip={shown ? t("rail.fewer") : t("rail.more", { count: more.length })}
                         onClick={() => setOpen((o) => ({ ...o, [g.key]: !shown }))}
                       >
                         <Ellipsis size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -939,26 +913,9 @@ function Rail({
             </div>
           );
         })}
-        {hasBusiness && <RailFoot access={access} />}
-      </nav>
-      {/* The fold sits on the rail's edge, at its middle, outside the part that scrolls. */}
-      {!locked && (
-        <button
-          type="button"
-          className="sx-fold"
-          aria-pressed={folded}
-          aria-label={folded ? t("rail.unfold") : t("rail.fold")}
-          title={folded ? t("rail.unfold") : t("rail.fold")}
-          onClick={onFold}
-        >
-          {folded ? (
-            <ChevronRight size={15} strokeWidth={2} aria-hidden="true" />
-          ) : (
-            <ChevronLeft size={15} strokeWidth={2} aria-hidden="true" />
-          )}
-        </button>
-      )}
-    </div>
+      </div>
+      {hasBusiness && <RailFoot access={access} />}
+    </nav>
   );
 }
 
@@ -987,7 +944,7 @@ function RailFoot({ access }: { access: NavAccess | null }) {
                     name="account_id"
                     value={b.account_id}
                     className="sx-item"
-                    data-tip={name}
+                    title={name}
                   >
                     <Repeat size={18} strokeWidth={1.75} aria-hidden="true" />
                     <span className="sx-item-label">{name}</span>
@@ -1014,7 +971,6 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const [help, setHelp] = useState(false);
   const [more, setMore] = useState(false);
   useEffect(() => setMore(false), [path]);
-  const [foldedByOwner, toggleFold] = useRailFold();
   const stopped = useStopped(framed);
   // The bar folds until what it holds fits, in any language (useBarFit.ts).
   const bar = useRef<HTMLElement>(null);
@@ -1024,13 +980,16 @@ export function AppFrame({ children }: { children: ReactNode }) {
     if (groupFor(path)) rememberScreen(path);
   }, [path]);
   const access = counts?.access ?? null;
+  // What the business's own section is called everywhere: its name, once one is known.
+  const name = counts?.business ?? t("group.business");
   const groups = visibleGroups(counts?.size_band?.band ?? null, counts);
   const screens: PaletteScreen[] = groups.flatMap((g) =>
     g.items.map((i) => ({
       href: i.href,
       label: t(`item.${itemKey(i)}`),
-      group: t(`group.${g.key as NavGroupKey}`),
-      keywords: `${i.label} ${g.label}`,
+      group: g.key === "business" ? name : t(`group.${g.key as NavGroupKey}`),
+      // The group's own word still finds its screens where the business's name stands in for it.
+      keywords: `${i.label} ${g.label} ${t(`group.${g.key as NavGroupKey}`)}`,
     })),
   );
   if (!framed) {
@@ -1045,19 +1004,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const place = placeFor(path);
   const business = placeGroups("business", groups)[0] ?? null;
   const railGroups = place ? railGroupsFor(place, groups) : [];
-  const hasRail = railGroups.reduce((sum, g) => sum + g.items.length, 0) > 1;
-  const locked = foldsRail(path);
-  const folded = locked || foldedByOwner;
-  const name = counts?.business ?? t("group.business");
   const pending = counts && counts.pending > 0 ? String(counts.pending) : null;
-  const frame = [
-    "app-frame",
-    "sx",
-    hasRail ? "has-rail" : "",
-    hasRail && folded ? "rail-folded" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   return (
     <ToastProvider>
@@ -1069,7 +1016,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
               business={counts?.business ?? null}
               facts={counts ? counts.facts : null}
             >
-              <div className={frame}>
+              <div className="app-frame sx">
                 <header className="sx-top" ref={bar}>
                   <Link href="/home" className="sx-logo" aria-label="ScaleX">
                     <Logo onDark />
@@ -1120,23 +1067,23 @@ export function AppFrame({ children }: { children: ReactNode }) {
                 </header>
                 <RouteProgress path={path} />
                 <div className="sx-body">
-                  {hasRail && place && (
+                  {place && (
                     <Rail
-                      title={place === "home" ? t("group.business") : placeName(t, place)}
+                      title={place === "home" || place === "business" ? name : placeName(t, place)}
+                      business={name}
                       groups={railGroups}
                       full={place === "home" || place === "business" ? ["business"] : []}
                       path={path}
                       counts={counts}
                       words={words}
                       access={access}
-                      folded={folded}
-                      locked={locked}
-                      onFold={toggleFold}
                     />
                   )}
                   <div className="app-main">
                     <DeepLinkMark />
-                    {children}
+                    <BusinessNameProvider value={counts?.business ?? null}>
+                      {children}
+                    </BusinessNameProvider>
                   </div>
                 </div>
                 <nav className="sx-bar" aria-label={t("dock")}>
@@ -1168,12 +1115,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                 </nav>
                 <LexFab path={path} stopped={stopped} />
               </div>
-              <Sheet
-                open={more}
-                onClose={() => setMore(false)}
-                title={name}
-                kicker={t("group.business")}
-              >
+              <Sheet open={more} onClose={() => setMore(false)} title={name}>
                 <div className="sx-sheet-list">
                   <BusinessLinks
                     as="sheet"

@@ -11,8 +11,8 @@ export function PageHead({
   aside,
   children,
 }: {
-  /** e.g. "Insights · Watching" — set in mono caps. */
-  kicker: string;
+  /** e.g. "Insights · Watching" — set in mono caps. A business's own screens pass BusinessKicker. */
+  kicker: ReactNode;
   /** The screen's one display line. */
   title: ReactNode;
   /** Right-aligned mono context or a single action. */

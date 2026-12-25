@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PostForm } from "../../components/partner/PostForm";
+import { BusinessKicker } from "../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { loadFactWords } from "../../lib/bank/words";
 import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
@@ -62,9 +63,8 @@ export default async function PartnerPage() {
   const tr = trFor(locale, "partner");
   const session = await partnerSession();
   const failed = tr("failed", { why: "{why}" });
-  const nav = trFor(locale, "nav");
-  // Where this screen sits, in the menu's own words.
-  const kicker = `${nav("group.business")} · ${nav("item.partner")}`;
+  // Where this screen sits: under the business's own name, in the menu's words.
+  const kicker = <BusinessKicker screen="partner" />;
   if (!session) {
     return (
       <main className="screen pg">

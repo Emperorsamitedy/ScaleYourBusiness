@@ -82,7 +82,8 @@
     },
     "count": {
       "paused": "{count} en pausa",
-      "open": "{count, plural, one {# abierto} many {# abiertos} other {# abiertos}}"
+      "open": "{count, plural, one {# abierto} many {# abiertos} other {# abiertos}}",
+      "questions": "{count, plural, one {# pregunta abierta} many {# preguntas abiertas} other {# preguntas abiertas}}"
     },
     "role": {
       "owner": "Su rol aquí: propietario",
@@ -114,8 +115,6 @@
     },
     "more": "Más",
     "rail": {
-      "fold": "Plegar el menú",
-      "unfold": "Desplegar el menú",
       "more": "{count} más",
       "fewer": "Mostrar menos"
     },
@@ -243,7 +242,6 @@
     "unavailable": "Ese idioma aún no está disponible.",
     "badCurrency": "No conozco esa moneda.",
     "settings": {
-      "kicker": "Su negocio",
       "title": "Idioma y moneda",
       "you": "Usted",
       "business": "Este negocio",
@@ -820,7 +818,6 @@
     "meta": {
       "title": "Historial · ScaleX"
     },
-    "kicker": "Su negocio · Historial",
     "title": "El libro de registro.",
     "reading": "Leyendo el registro…",
     "label": "Historial",
@@ -1234,7 +1231,6 @@
     "meta": {
       "title": "Su ficha de datos · ScaleX"
     },
-    "kicker": "Su negocio · Ficha de datos",
     "titleEmpty": "El registro.",
     "title": "{count, plural, one {# dato sobre {noun}.} many {# datos sobre {noun}.} other {# datos sobre {noun}.}}",
     "yourBusiness": "su negocio",
@@ -1996,7 +1992,6 @@
     "meta": {
       "title": "Conexiones · ScaleX"
     },
-    "kicker": "Su negocio · Conexiones",
     "tabs": {
       "label": "Las partes de esta pantalla",
       "read": "Lo que leo",
@@ -5592,7 +5587,6 @@
     "meta": {
       "title": "Cómo trabaja Lex · ScaleX"
     },
-    "kicker": "Su negocio · Cómo trabaja Lex",
     "loading": {
       "title": "Cómo trabaja Lex",
       "copy": "Leyendo la decisión…"
@@ -7344,7 +7338,6 @@
     "meta": {
       "title": "Acceso del equipo · ScaleX"
     },
-    "kicker": "Su negocio · Acceso del equipo",
     "loading": "Leyendo quién forma parte del equipo…",
     "signedOut": {
       "title": "Regístrese primero.",
@@ -11796,7 +11789,6 @@
     "meta": {
       "title": "Avisos y módulos · ScaleX"
     },
-    "kicker": "Su negocio · Avisos y módulos",
     "title": "Dónde trabajo y cómo le aviso."
   },
   "landingV2": {

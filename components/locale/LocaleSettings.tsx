@@ -15,6 +15,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { LANGUAGE_NAMES } from "../../lib/i18n/locales";
 import type { PickerData } from "../../lib/i18n/picker";
 import { Fold } from "../sheet/Fold";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { SaveRefusal } from "./LocalePicker";
 import {
@@ -72,10 +73,7 @@ export function LocaleSettings({ data, business }: LocaleSettingsProps) {
 
   return (
     <main className="screen lp-screen">
-      <PageHead
-        kicker={`${t("locale.settings.kicker")} · ${t("locale.settings.title")}`}
-        title={t("locale.settings.title")}
-      />
+      <PageHead kicker={<BusinessKicker screen="language" />} title={t("locale.settings.title")} />
       <SheetCard label={t("locale.settings.you")} title={t("locale.yourLanguage")}>
         <LanguageChoice
           languages={data.languages}

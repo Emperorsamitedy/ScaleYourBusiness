@@ -10,6 +10,7 @@ import { and, desc, eq, ne } from "drizzle-orm";
 import { BillingButton } from "../../components/billing/BillingButton";
 import { CancelFlow } from "../../components/billing/CancelFlow";
 import { Bullet } from "../../components/charts/Viz";
+import { BusinessKicker } from "../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { db } from "../../db";
 import { subscriptions } from "../../db/schema";
@@ -38,9 +39,8 @@ const STOPS: Record<string, string[]> = {
 export default async function BillingPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "billing");
-  const nav = trFor(locale, "nav");
-  // Where this screen sits, in the menu's own words.
-  const kicker = `${nav("group.business")} · ${nav("item.billing")}`;
+  // Where this screen sits: under the business's own name, in the menu's words.
+  const kicker = <BusinessKicker screen="billing" />;
   const access = await resolveAccess();
   const words = { failed: tr("failed"), notArmed: tr("notArmed") };
   const [sub] = access

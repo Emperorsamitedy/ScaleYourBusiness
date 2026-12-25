@@ -9,10 +9,8 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { NavConnect } from "../../../components/connections/nav/NavConnect";
+import { BusinessKicker } from "../../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
-import type { AppLocale } from "../../../lib/i18n/locales";
-import { isAppLocale } from "../../../lib/i18n/locales";
-import { trFor } from "../../../lib/i18n/server-tr";
 import { NAV_GUIDE_STEPS, navGuideReady } from "../../../lib/connectors/nav/guide";
 import { navSoftwareFromEnv } from "../../../lib/connectors/nav/service";
 import "../../plain.css";
@@ -30,10 +28,8 @@ export default async function NavPage() {
     configured = false;
   }
   const ready = configured && navGuideReady();
-  // Where this screen sits, in the menu's own words.
-  const where: AppLocale = isAppLocale(locale) ? locale : "en";
-  const nav = trFor(where, "nav");
-  const kicker = `${nav("group.business")} · ${nav("item.connections")}`;
+  // Where this screen sits: under the business's own name, in the menu's words.
+  const kicker = <BusinessKicker screen="connections" />;
   if (!ready) {
     return (
       <main className="screen pg">

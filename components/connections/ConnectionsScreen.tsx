@@ -24,6 +24,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Fold } from "../sheet/Fold";
 import { TabPanel, Tabs } from "../ui/Tabs";
+import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { ExecView } from "./ExecutionSection";
 import { ExecutionSection } from "./ExecutionSection";
@@ -937,14 +938,14 @@ export function ConnectionsScreen() {
   if (state === "loading" || (state === "ready" && !execDone)) {
     return (
       <main className="screen cn-screen">
-        <PageHead kicker={t("kicker")} title={t("loading")} />
+        <PageHead kicker={<BusinessKicker screen="connections" />} title={t("loading")} />
       </main>
     );
   }
   if (state === "error") {
     return (
       <main className="screen cn-screen">
-        <PageHead kicker={t("kicker")} title={t("error.title")} />
+        <PageHead kicker={<BusinessKicker screen="connections" />} title={t("error.title")} />
         <SheetCard label={t("error.label")} title={t("error.cardTitle")}>
           <p className="cn-copy">{t("error.body")}</p>
         </SheetCard>
@@ -954,7 +955,7 @@ export function ConnectionsScreen() {
   if (state === "signed_out") {
     return (
       <main className="screen cn-screen">
-        <PageHead kicker={t("kicker")} title={t("signedOut.title")} />
+        <PageHead kicker={<BusinessKicker screen="connections" />} title={t("signedOut.title")} />
         <SheetCard label={t("error.label")} title={t("signedOut.cardTitle")}>
           <p className="cn-copy">{t("signedOut.body")}</p>
           <Link className="next" href="/login">
@@ -1001,7 +1002,7 @@ export function ConnectionsScreen() {
 
   return (
     <main className="screen cn-screen">
-      <PageHead kicker={t("kicker")} title={title} />
+      <PageHead kicker={<BusinessKicker screen="connections" />} title={title} />
 
       {notice !== null && (
         <p className="cn-banner" aria-live="polite">
