@@ -1,15 +1,15 @@
 {
-  "about": "Hungarian words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Hungarian words for question bank 1.12.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "hu-HU",
-  "bank_version": "1.11.0",
+  "bank_version": "1.12.0",
   "questions": {
     "1.1": { "prompt": "Mi a vállalkozás neve?" },
     "1.1b": {
-      "prompt": "Melyik országban működik a vállalkozás?",
+      "prompt": "Melyik országban van a vállalkozás székhelye?",
       "help_text": "Ez befolyásolja az adózást, a reklámszabályokat és az adatvédelmi követelményeket."
     },
     "1.1c": {
-      "prompt": "Mely országokba ad el?",
+      "prompt": "Mely országokba ad el, vagy tervez eladni?",
       "help_text": "Hol vannak az ügyfelei, ha nem csak ott, ahol a vállalkozás működik. A hirdetések ott jelennek meg, a bejegyzések pedig az ő napszakukban mennek ki. Nevezze meg az egyes országokat, vesszővel elválasztva."
     },
     "1.2": { "prompt": "Milyen típusú vállalkozásról van szó?" },
@@ -20,17 +20,17 @@
       "help_text": "Jelöljön be mindent, ami érvényes."
     },
     "1.4a": { "prompt": "Mit árul még a vállalkozás?" },
-    "1.4.4": { "prompt": "Ezek közül melyik hozza a legtöbb pénzt?" },
+    "1.4.4": { "prompt": "Abból, amit értékesít, mi hozza a legtöbb pénzt?" },
     "1.5": { "prompt": "Jelenleg milyen szakaszban tart a vállalkozás?" },
     "1.5b": {
       "prompt": "Mikor kezdte meg működését a vállalkozás?",
-      "help_text": "Elég egy hozzávetőleges hónap."
+      "help_text": "Az a hónap, amikor először szolgált ki ügyfelet vagy fogadott rendelést. Elég hozzávetőlegesen."
     },
     "1.5c": {
       "prompt": "Melyik napon nyitott meg a vállalkozás először az ügyfelek előtt?",
       "help_text": "Az előtte lévő napok, például amikor a bolt még jelszó mögött volt, nem számítanak eladás nélküli napnak."
     },
-    "1.5.1": { "prompt": "Jelenleg mire összpontosít leginkább?" },
+    "1.5.1": { "prompt": "Mire összpontosít most a vállalkozásban?" },
     "1.5.1a": { "prompt": "Jelenleg mire összpontosít még?" },
     "1.6": { "prompt": "Hányan dolgoznak a vállalkozásban, Önt is beleszámítva?" },
     "1.6a": {
@@ -43,10 +43,13 @@
         "large": "Nagyobb vállalkozás"
       }
     },
-    "2.1": { "prompt": "A vállalkozás online működik, fizikai helyszínen, vagy mindkét módon?" },
+    "2.1": {
+      "prompt": "Online, fizikai helyszínen vagy mindkét módon működik a vállalkozás?",
+      "help_text": "Fizikai helyszín az üzlet, az iroda, a műhely vagy bármely más hely, ahol dolgozik."
+    },
     "2.1.1.1": { "prompt": "Hány fizikai helyszín van?" },
-    "2.1.1.2": { "prompt": "Milyen jellegű helyről van szó?" },
-    "2.1.1.3": { "prompt": "Az ügyfelek felkeresik ezt a helyszínt?" },
+    "2.1.1.2": { "prompt": "Milyen jellegű hely a fő helyszíne?" },
+    "2.1.1.3": { "prompt": "Eljönnek az ügyfelek személyesen a helyszínére?" },
     "2.1.1.7": {
       "prompt": "Mi a nyitvatartási idő?",
       "help_text": "Naponként, ahogy az ajtóra kiírná – pl. H–Cs 20:00–01:00, P–Szo 18:00–02:00, V zárva."
@@ -58,19 +61,31 @@
     "2.1.1.8": {
       "prompt": "Mi szab határt annak, mennyit tud kiszolgálni? Például az ülőhelyek, a napi időpontok száma vagy a tárolóhely."
     },
-    "2.1.2.1": { "prompt": "Mi a weboldala címe?" },
+    "2.1.2.1": {
+      "prompt": "Mi a weboldala címe, ha van weboldala?",
+      "help_text": "Ha nincs weboldala, írja be, hogy „nincs”."
+    },
     "2.1.2.2": { "prompt": "Az ügyfelek közvetlenül a weboldalon is vásárolhatnak?" },
-    "2.1.2.4": { "prompt": "Mely platformokon értékesít vagy tesz közzé?" },
-    "2.2.1": { "prompt": "Helyben, országosan vagy nemzetközileg értékesít?" },
+    "2.1.2.4": {
+      "prompt": "Ezek közül melyiket használja a weboldalához vagy az online értékesítéshez?"
+    },
+    "2.2.1": {
+      "prompt": "Csak a környékén, az egész országban vagy más országokban is értékesít?"
+    },
     "2.2.3": { "prompt": "Mire szolgál elsősorban a weboldal?" },
     "3.1": {
       "prompt": "Sorolja fel, mit értékesít a vállalkozás.",
       "help_text": "Vegyen fel minden terméket vagy szolgáltatást. Kezdheti a legfontosabbakkal, és később bővítheti a listát."
     },
-    "3.2": { "prompt": "Melyikből ad el a legtöbbet?" },
-    "3.3": { "prompt": "Melyiknél a legnagyobb az árrés?" },
-    "3.4": { "prompt": "Melyik értékesítését szeretné leginkább növelni?" },
-    "1.4.1.2": { "prompt": "Tart készletet a fizikai termékeiből?" },
+    "3.2": { "prompt": "Melyik termékéből vagy szolgáltatásából ad el a legtöbbet?" },
+    "3.3": {
+      "prompt": "Melyik termékén vagy szolgáltatásán a legnagyobb az árrése?",
+      "help_text": "Az árrés az árnak az a része, amely a költségek levonása után megmarad."
+    },
+    "3.4": {
+      "prompt": "Melyik termékének vagy szolgáltatásának az eladásait szeretné leginkább növelni?"
+    },
+    "1.4.1.2": { "prompt": "Készleten tartja a fizikai termékeit?" },
     "1.4.1.2.1a": { "prompt": "Hogyan követi a készletszintet?" },
     "1.4.1.2.1b": { "prompt": "Milyen gyakran tölti fel a készletet?" },
     "1.4.1.2.1c": { "prompt": "Mely termékek fogynak ki a leggyakrabban?" },
@@ -84,60 +99,80 @@
       "help_text": "Ha nincs ilyen, írjon 0-t."
     },
     "1.4.1.2.2": { "prompt": "Ha nem tart készletet, hogyan jutnak el a termékek az ügyfélhez?" },
-    "1.4.1.3": { "prompt": "Kik a termékei beszállítói?" },
+    "1.4.1.3": {
+      "prompt": "Kiktől szerzi be a termékeit vagy az alapanyagokat, amelyekből készülnek?"
+    },
     "1.4.1.4": { "prompt": "Ön maga készíti vagy szabja személyre a termékeket?" },
     "1.4.1.4a": { "prompt": "Mennyit tud hetente előállítani?" },
     "1.4.1.4b": { "prompt": "Mi lassítja leginkább a termelést?" },
-    "1.4.1.5": { "prompt": "Szállít termékeket az ügyfeleknek?" },
-    "1.4.1.5a": { "prompt": "Mely futárszolgálatokat használja?" },
+    "1.4.1.5y": {
+      "prompt": "A beszállítója postán vagy futárral küldi el a termékeket az ügyfeleinek, igaz?"
+    },
+    "1.4.1.5": {
+      "prompt": "Postán vagy futárral jutnak el a termékei az ügyfelekhez, bárki is adja fel őket?"
+    },
+    "1.4.1.5a": { "prompt": "Mely futár- vagy postai szolgáltatók viszik a csomagjait?" },
     "1.4.1.5b": { "prompt": "Ki fizeti a szállítást?" },
     "1.4.1.5c": {
       "prompt": "Milyen gondok szoktak lenni a visszaküldésekkel vagy az elveszett, sérült csomagokkal, ha vannak?"
     },
-    "1.4.1.6": { "prompt": "Saját maga szállít ki helyben?" },
+    "1.4.1.6": {
+      "prompt": "Ön vagy a munkatársai maguk is visznek ki termékeket a környékbeli ügyfeleknek?"
+    },
     "1.4.1.6a": { "prompt": "Mik a helyi kiszállítás fő problémái?" },
     "1.4.2.2": {
       "prompt": "Mondja el lépésről lépésre, hogyan zajlik egy szolgáltatás az első kapcsolatfelvételtől a befejezésig."
     },
     "1.4.2.3": { "prompt": "Foglalnak időpontot az ügyfelek?" },
-    "1.4.2.3a": { "prompt": "Hogyan foglalnak, és milyen eszközzel?" },
+    "1.4.2.3a": { "prompt": "Hogyan foglalnak az ügyfelek, és milyen eszközzel?" },
     "1.4.2.3b": { "prompt": "Hetente hány időpontot tud vállalni?" },
     "1.4.2.3c": {
       "prompt": "Mekkora gondot okoznak a meg nem jelenések és a késői lemondások, ha egyáltalán?"
     },
     "1.4.2.4": {
-      "prompt": "El tudná végezni valaki más a szolgáltatást, ha Ön nem érne rá?",
+      "prompt": "Ha Ön nem érne rá, mennyire könnyen tudná más elvégezni a munkát az ügyfeleinek?",
       "help_text": "Ez az egyik legnagyobb kockázat egy szolgáltató vállalkozásban."
     },
     "1.4.2.5": { "prompt": "Hogyan biztosítja az egyenletes szolgáltatási minőséget?" },
     "1.4.3.1": { "prompt": "Milyen digitális termékről van szó?" },
-    "1.4.3.2": { "prompt": "Milyen szakaszban tart a termék?" },
-    "1.4.3.4a": { "prompt": "Hány regisztrált felhasználó van?" },
-    "1.4.3.4b": { "prompt": "Közülük hányan fizetnek?" },
-    "1.4.3.4c": { "prompt": "Mekkora a havi lemorzsolódási arány, ha tudja?" },
+    "1.4.3.2": { "prompt": "Milyen szakaszban tart a digitális terméke?" },
+    "1.4.3.4a": { "prompt": "Hányan regisztráltak a digitális termékére?" },
+    "1.4.3.4b": { "prompt": "Hányan fizetnek a digitális termékéért?" },
+    "1.4.3.4c": { "prompt": "A fizető felhasználók nagyjából hány százaléka mond le havonta?" },
     "1.4.3.4d": { "prompt": "Miért szoktak lemondani a felhasználók?" },
-    "1.4.3.5a": { "prompt": "Milyen technológiára épül, és hol van a tárhelye?" },
+    "1.4.3.5a": { "prompt": "Mivel készült a digitális terméke, és hol fut?" },
     "1.4.3.5b": {
       "prompt": "Mely hibák vagy hiányzó funkciók fogják vissza a növekedést, ha vannak ilyenek?"
+    },
+    "4.1y": {
+      "prompt": "Még nem érkezik pénz a vállalkozásba, igaz?",
+      "help_text": "Bármilyen eladás számít, akkor is, ha a vállalkozás még nem nyereséges.",
+      "option_labels": {
+        "not_launched": "Még nincs eladás",
+        "yes": "Már érkezik pénz",
+        "previously": "Korábban érkezett, de már nem"
+      }
     },
     "4.1": {
       "prompt": "Jelenleg érkezik pénz a vállalkozásba?",
       "help_text": "Bármilyen eladás számít, akkor is, ha a vállalkozás még nem nyereséges."
     },
-    "4.1a": { "prompt": "Nagyjából mekkora a havi árbevétel?" },
+    "4.1a": {
+      "prompt": "Nagyjából mennyi pénzt hoznak havonta az eladásai, a költségek levonása előtt?"
+    },
     "4.1b": { "prompt": "Havonta hány eladás vagy rendelés van?" },
     "4.1c": { "prompt": "Az árbevétel nő, stabil vagy csökken?" },
-    "4.1d": { "prompt": "Az ügyfelek nagyjából mekkora része vásárol újra?" },
+    "4.1d": { "prompt": "Az ügyfelek nagyjából hány százaléka vásárol Öntől újra?" },
     "4.1e": {
-      "prompt": "Melyik volt a legjobb és melyik a legrosszabb hónapja, és nagyjából mekkora összeggel?",
+      "prompt": "Melyik hónapban jött be a legtöbb, melyikben a legkevesebb pénz, és nagyjából mennyi?",
       "help_text": "Így teljes nyilvántartás nélkül is van két pontom, amelyből kiindulhatok."
     },
-    "4.1f": { "prompt": "Szezonális a vállalkozás?" },
-    "4.1n1": { "prompt": "Mi hiányzik még ahhoz, hogy elkezdhesse az értékesítést?" },
+    "4.1f": { "prompt": "Mekkora szezonális ingadozás van az eladásaiban?" },
+    "4.1n1": { "prompt": "Mi kell még ahhoz, hogy elinduljanak az eladások?" },
     "4.1n2": { "prompt": "Hogyan tervezi megszerezni az első ügyfeleit?" },
     "4.1p": { "prompt": "Miért nem hoz már pénzt a vállalkozás?" },
-    "4.2a": { "prompt": "Hogyan fizetnek az ügyfelek?" },
-    "4.2b": { "prompt": "Melyik fizetési szolgáltatót használja?" },
+    "4.2a": { "prompt": "Milyen fizetési módokat fogad el?" },
+    "4.2b": { "prompt": "Melyik cég kezeli az online fizetéseit?" },
     "4.2c": { "prompt": "Mi a visszatérítési szabályzata?" },
     "4.3a": { "prompt": "Változtatott az árain? Mi változott, és miért?" },
     "4.3b": {
@@ -148,15 +183,16 @@
       "help_text": "Bérleti díj, fizetések, szoftverek, biztosítás, hitelek, előfizetések és így tovább."
     },
     "5.2": {
-      "prompt": "Mely költségek nőnek, ha többet ad el – azon a teljesítési költségen felül, amelyet termékenként már megadott?"
+      "prompt": "Azon felül, amibe egy-egy termék vagy szolgáltatás kerül Önnek, mely költségek nőnek, ha többet ad el, például a kártyadíj vagy a csomagolás?",
+      "help_text": "Hagyja ki, amit a termékenként megadott költségbe már beleszámolt."
     },
     "5.3a": {
-      "prompt": "Mekkora a bruttó árrése?",
-      "help_text": "Az egyes eladásokból a közvetlen teljesítési költség levonása után megmaradó rész, százalékban. Ha még sosem számolta ki, jelezze, hogy nem tudja."
+      "prompt": "Az eladásaiból hány százalék marad meg az eladott termék vagy szolgáltatás közvetlen költsége után?",
+      "help_text": "Ez a bruttó árrése. A fix költségeket, például a bérleti díjat, ne számolja bele. Ha még sosem számolta ki, jelezze, hogy nem tudja."
     },
-    "5.3b": { "prompt": "Vannak pénzáramlási gondjai vagy későn fizető ügyfelei?" },
+    "5.3b": { "prompt": "Előfordul, hogy kevés a pénze, vagy hogy az ügyfelek késve fizetnek?" },
     "5.3c": {
-      "prompt": "Mekkora adóssága vagy finanszírozása van a vállalkozásnak?",
+      "prompt": "Mennyit kell még visszafizetnie a vállalkozásnak hitelből, halasztott fizetésből vagy befektetői pénzből?",
       "help_text": "Ha nincs ilyen, írjon 0-t. Hitelek, hitelkeretek, a készletre igénybe vett halasztott fizetés, visszafizetendő befektetői pénz."
     },
     "5.3d": { "prompt": "Ön szerint hol folyik el feleslegesen pénz?" },
@@ -175,29 +211,33 @@
     "6.1b": {
       "prompt": "Milyen problémát szeretnének megoldani az ügyfelek, amikor Önhöz fordulnak?"
     },
-    "6.1c": { "prompt": "Mi miatt haboznak az emberek a vásárlás előtt?" },
+    "6.1c": { "prompt": "Mi tarthatja vissza az embereket attól, hogy Öntől vásároljanak?" },
     "6.1d": { "prompt": "Írja le a tipikus ügyfelét. Életkor, lakóhely, bármi, ami lényeges." },
-    "6.1e": { "prompt": "Milyen cégek vásárolnak Öntől, és ki dönt náluk?" },
+    "6.1e": { "prompt": "Milyen cégeknek értékesít, és ki dönt náluk a vásárlásról?" },
     "6.1f": {
       "prompt": "A más vállalkozásokkal folytatott üzletek közül, amelyekért elindul, nagyjából hány százalékot nyer meg?",
       "help_text": "Elég egy hozzávetőleges arány: ha nagyjából minden negyediket megnyeri, az 25. Az értékesítési tölcsére ezzel súlyozza a nyitott üzleteket, amíg nincs elég saját lezárt üzlete a méréshez."
     },
-    "6.2": { "prompt": "Vannak egyértelműen eltérő ügyféltípusok?" },
+    "6.2": {
+      "prompt": "Milyen, egymástól jól elkülönülő ügyféltípusokat szolgál ki vagy tervez kiszolgálni, ha vannak ilyenek?"
+    },
     "6.3a": { "prompt": "Hogyan találnak rá általában az ügyfelek?" },
-    "6.3b": { "prompt": "Mennyi idő alatt döntenek a vásárlásról?" },
+    "6.3b": { "prompt": "Általában mennyi idő alatt döntik el az ügyfelek, hogy vásárolnak?" },
     "6.3c": { "prompt": "Ajánlják Önt az ügyfelek másoknak?" },
     "6.4": {
       "prompt": "Vezet valahol listát az ügyfelek elérhetőségeiről?",
       "help_text": "Egy táblázat is számít."
     },
-    "6.4a": { "prompt": "Nagyjából hány elérhetőséget tartalmaz?" },
+    "6.4a": { "prompt": "Nagyjából hány ember elérhetősége van a listáján?" },
     "6.4b": {
-      "prompt": "Van engedélye arra, hogy marketingcélú e-maileket küldjön ezekre az elérhetőségekre?",
+      "prompt": "A listáján szereplő emberek hozzájárultak, hogy marketingcélú e-maileket küldjön nekik?",
       "help_text": "Ez jogilag fontos, mielőtt bármit kiküldene."
     },
-    "7.1": { "prompt": "Honnan származnak az eladásai?" },
-    "7.3a": { "prompt": "Melyik a fő értékesítési csatornája?" },
-    "7.3b": { "prompt": "Melyik csatorna teljesít a várakozás alatt?" },
+    "7.1": {
+      "prompt": "Mely csatornákon értékesít, például a weboldalán, egy üzletben vagy a közösségi médiában?"
+    },
+    "7.3a": { "prompt": "Melyik értékesítési csatornája hozza a legtöbb eladást?" },
+    "7.3b": { "prompt": "Melyik értékesítési csatornáján ad el kevesebbet, mint kellene?" },
     "7.4": {
       "prompt": "Mi történik attól, hogy valaki először hall Önről, addig, amíg ténylegesen fizet?"
     },
@@ -210,40 +250,56 @@
       "prompt": "Legfeljebb mennyit szeretne egy hónapban hirdetésekre költeni?",
       "help_text": "Ez felső határ, nem cél. A ScaleX soha nem javasolja, hogy a hirdetési keret ezt túllépje."
     },
-    "8.1b": { "prompt": "Mely platformokon hirdet?" },
+    "8.1b": { "prompt": "Mely platformokon hirdet, vagy hirdetett korábban?" },
     "8.1c": { "prompt": "Nagyjából mennyibe kerül Önnek egy hirdetésből származó eladás?" },
     "8.1d": { "prompt": "Mi történt, amikor korábban hirdetett, és miért hagyta abba?" },
     "8.1e": {
-      "prompt": "Tesz közzé valahol tartalmat?",
+      "prompt": "Közzétesz bármit az interneten a vállalkozásról, például fotókat, videókat vagy cikkeket?",
       "help_text": "Közösségi média, videó, blog, hírlevél – bármi, amit saját maga tesz közzé."
     },
     "8.1f": { "prompt": "Milyen gyakran posztol?" },
-    "8.1g": { "prompt": "Eddig milyen tartalom vált be a legjobban?" },
+    "8.1g": { "prompt": "Eddig melyik bejegyzésének volt a legjobb a fogadtatása?" },
     "8.1h": {
-      "prompt": "Milyen közösségimédia-fiókjai vannak a vállalkozásnak? Kérjük, adja meg a felhasználóneveket is."
+      "prompt": "Milyen közösségimédia-fiókjai vannak a vállalkozásnak, ha vannak? Kérjük, írja be a nevüket is."
     },
-    "8.2a": { "prompt": "Van logója és márkaszínei?" },
+    "8.2a": { "prompt": "Van logója, és vannak márkaszínei is?" },
     "8.2b": {
       "prompt": "Ha egyetlen mondatban kellene elmondania valakinek, miért válassza Önt, mi lenne az?"
     },
     "8.2c": { "prompt": "Mit érezzenek az ügyfelek a márkával kapcsolatban?" },
-    "8.2d": { "prompt": "Ki a vállalkozás arca, ha van ilyen?" },
+    "8.2d": {
+      "prompt": "Ki szerepel a vállalkozás arcaként a fotókon és a videókon, ha van ilyen személy?"
+    },
     "8.3a": {
-      "prompt": "Gyűjt e-mail-címeket vagy érdeklődői adatokat azoktól, akik nem vásárolnak azonnal?"
+      "prompt": "Elkéri azoknak az elérhetőségét, akik érdeklődnek, de még nem vásároltak?"
     },
     "8.3b": {
       "prompt": "Hol olvashatnak az emberek értékeléseket vagy véleményeket Önről, ha van ilyen hely?"
     },
+    "9.1y": {
+      "prompt": "A vállalkozás még nem nyitott meg, igaz?",
+      "option_labels": {
+        "being_set_up": "Még kialakítás alatt áll",
+        "operating": "Már működik",
+        "paused": "Szünetel"
+      }
+    },
+    "9.1z": {
+      "prompt": "A vállalkozás jelenleg szünetel, igaz?",
+      "option_labels": {
+        "paused": "Szünetel",
+        "operating": "Működik",
+        "seasonal": "Csak szezonban van nyitva"
+      }
+    },
     "9.1": { "prompt": "Jelenleg rendesen működik a vállalkozás?" },
     "9.1a": { "prompt": "Írjon le egy átlagos munkanapot a vállalkozásban." },
-    "9.1b": { "prompt": "Mi viszi el hetente a legtöbb időt?" },
+    "9.1b": { "prompt": "Hetente melyik munka viszi el a legtöbb időt a vállalkozásban?" },
     "9.1c": { "prompt": "Mi szokott a leggyakrabban félremenni?" },
     "9.2": { "prompt": "Kik dolgoznak a vállalkozásban, és mi a feladatuk?" },
     "9.2b": { "prompt": "Ön személyesen mivel tölti az ideje legnagyobb részét?" },
     "9.3a": { "prompt": "Hogyan lépnek kapcsolatba Önnel az ügyfelek, ha problémájuk van?" },
-    "9.3b": {
-      "prompt": "Van kialakult módja az ügyfélkérdések kezelésének, vagy eseti alapon történik?"
-    },
+    "9.3b": { "prompt": "Van kialakult módja annak, ahogyan az ügyfelek kérdéseire válaszol?" },
     "9.3c": { "prompt": "Mit kérdeznek az ügyfelek a leggyakrabban?" },
     "9.3d": { "prompt": "Mire panaszkodnak az ügyfelek a leggyakrabban?" },
     "9.4a": {
@@ -256,20 +312,34 @@
     },
     "10.1b": { "prompt": "Ezek közül mely területekre van már eszköze?" },
     "10.1c": {
-      "prompt": "Van már beállított automatizálása?",
+      "prompt": "Működik már bármi magától, automatikusan a vállalkozásban?",
       "help_text": "Automatikus e-mailek, rendelésszinkronizálás, időzített posztok – bármi, ami magától fut."
     },
     "10.2": { "prompt": "Ezek közül mit végez még kézzel?" },
     "10.3": { "prompt": "Ha holnap eltűnhetne egy feladat, melyik lenne az?" },
-    "10.4a": { "prompt": "Milyen számokat követ már, és hol tárolja őket?" },
-    "10.4b": { "prompt": "Szükség esetén ki tudná exportálni ezeket az adatokat?" },
-    "11.1a": { "prompt": "Milyen jogi formában működik a vállalkozás?" },
-    "11.1b": { "prompt": "Mi az ÁFA-státusza?" },
+    "10.4a": {
+      "prompt": "Mely számokat követi, például az eladásokat vagy a költségeket, és hol vezeti őket?"
+    },
+    "10.4b": {
+      "prompt": "El tudná menteni a követett számait egy fájlba, például táblázatba, és feltölteni a ScaleX-be?"
+    },
+    "11.1a": { "prompt": "Milyen jogi formában van bejegyezve a vállalkozás?" },
+    "11.1b": {
+      "prompt": "ÁFA-körös a vállalkozás?",
+      "option_labels": {
+        "registered": "ÁFA-körös",
+        "not_registered": "Nem ÁFA-körös",
+        "exempt": "ÁFA-mentes",
+        "below_threshold": "Alanyi adómentes, mert az értékhatár alatt van",
+        "not_applicable": "Az ÁFA nem vonatkozik rá",
+        "unsure": "Nem tudom biztosan"
+      }
+    },
     "11.1c": {
       "prompt": "Milyen engedélyek, hatósági engedélyek vagy biztosítások kellenek a vállalkozás működéséhez, ha vannak ilyenek?"
     },
     "11.1d": {
-      "prompt": "Van közzétett általános szerződési feltétele és adatvédelmi tájékoztatója?"
+      "prompt": "Az általános szerződési feltételei és az adatvédelmi tájékoztatója is elérhető az interneten?"
     },
     "11.1e": {
       "prompt": "Milyen postai cím szerepeljen a marketing-e-mailjei alján?",
@@ -278,31 +348,31 @@
     "11.2a": {
       "prompt": "Melyik az az egy platform vagy fiók, amelynek elvesztését a vállalkozás nem élné túl, ha van ilyen?"
     },
-    "11.2b": { "prompt": "Mi állíthatná le holnap a vállalkozást?" },
+    "11.2b": {
+      "prompt": "Mi az az egy dolog, amely a legnagyobb eséllyel leállítaná a vállalkozást?"
+    },
     "11.3": {
-      "prompt": "Milyen reklámozási vagy ágazati korlátozások vonatkoznak a területére, ha vannak ilyenek?",
+      "prompt": "Milyen szabályok korlátozzák, hogy mit adhat el vagy hogyan hirdethet, ha vannak ilyenek?",
       "help_text": "Például korhatárok, egészségre vonatkozó állítások vagy szabályozott termékek."
     },
     "12.1": {
       "prompt": "Kik a fő versenytársai?",
       "help_text": "Kezdésnek elég a név és a link. A többinek én nézek utána."
     },
-    "12.2a": { "prompt": "Miben különbözik tőlük?" },
+    "12.2a": { "prompt": "Miben különbözik a versenytársaitól?" },
     "12.2b": {
-      "prompt": "Mivel tudja bizonyítani, hogy ez igaz? Értékelések, eredmények, számok."
+      "prompt": "Mivel tudja igazolni azt, amiben más, például értékelésekkel, eredményekkel vagy számokkal?"
     },
-    "12.2c": { "prompt": "Miben jobbak egyértelműen a versenytársak Önnél?" },
+    "12.2c": { "prompt": "Mit csinálnak a versenytársai egyértelműen jobban, mint Ön?" },
     "12.3a": { "prompt": "A piacán a kereslet nő, stabil vagy csökken?" },
-    "12.3b": { "prompt": "A piacán az ügyfelek főleg az ár alapján vásárolnak?" },
+    "12.3b": { "prompt": "A piacán az ügyfelek többnyire az ár alapján választanak?" },
     "13.1": { "prompt": "Mit szeretne elérni a következő 3, 6 és 12 hónapban?" },
-    "13.2": {
-      "prompt": "Jelenleg mi az az egyetlen dolog, amely leginkább gátolja a növekedést?"
-    },
-    "13.2a": { "prompt": "A saját szavaival: mi gátolja a növekedést?" },
+    "13.2": { "prompt": "Jelenleg mi fogja vissza leginkább a vállalkozást?" },
+    "13.2a": { "prompt": "A saját szavaival: mi fogja vissza a vállalkozást?" },
     "13.3a": { "prompt": "Mivel próbálkozott már a vállalkozás növekedése érdekében?" },
-    "13.3b": { "prompt": "Mi nem vált be, és Ön szerint miért?" },
+    "13.3b": { "prompt": "Mi nem vált be abból, amit kipróbált, és Ön szerint miért?" },
     "13.3c": { "prompt": "Mit nem szabad semmiképp újra megpróbálni, ha van ilyen?" },
-    "13.4": { "prompt": "Tervezi ezek közül bármelyiket?" },
+    "13.4": { "prompt": "Ezek közül melyeket tervezi, ha van ilyen?" },
     "13.5": {
       "prompt": "Mit ne tegyen soha a vállalkozás, az eredményektől függetlenül?",
       "help_text": "Hangnem, taktikák, platformok, kedvezmények. Ezeket szigorú korlátként kezelem."
@@ -323,14 +393,14 @@
         "kind": "Milyen típusú?",
         "description": "Rövid leírás",
         "price": "Ár",
-        "price_model": "Hogyan fizetnek érte?",
-        "cost_to_deliver": "Mennyibe kerül Önnek egy egység teljesítése?",
+        "price_model": "Egyszer fizetnek az ügyfelek, előfizetéssel vagy másképp?",
+        "cost_to_deliver": "Mennyibe kerül Önnek egy darab beszerzése, elkészítése vagy elvégzése, az Ön által fizetett szállítással együtt?",
         "margin_stated": "Árrés, ha tudja (%)",
-        "volume_period": "Nagyjából hányat ad el belőle havonta?",
-        "purchase_type": "Egyszeri, rendszeres vagy ismételt vásárlás?",
-        "lifecycle": "Állapot",
+        "volume_period": "Nagyjából hányat ad el belőle havonta? Ha még egyet sem, írjon 0-t.",
+        "purchase_type": "Egyszer veszik meg az ügyfelek, vagy újra és újra?",
+        "lifecycle": "Most is értékesíti?",
         "main_customer_segment": "Kik vásárolják főként?",
-        "problems": "Van gond ezzel a termékkel vagy szolgáltatással?"
+        "problems": "Milyen gondok vannak vele, ha vannak?"
       }
     },
     "supplier": {
@@ -340,11 +410,11 @@
         "country": "Ország",
         "supplies_offers": "Milyen termékeket szállít?",
         "purchase_price": "Szokásos beszerzési ár",
-        "moq": "Minimális rendelési mennyiség",
-        "lead_time_days": "Szállítási idő napokban",
-        "payment_terms": "Fizetési feltételek",
+        "moq": "A legkisebb rendelhető mennyiség",
+        "lead_time_days": "A rendeléstől az érkezésig eltelt napok",
+        "payment_terms": "Mikor kell fizetnie nekik",
         "reliability_issues": "Vannak megbízhatósági problémák?",
-        "has_alternative": "Van erre alternatív beszállítója?",
+        "has_alternative": "Van másik beszállítója, aki ezt helyettesíthetné?",
         "import_duties_apply": "Vonatkozik rá importvám vagy vámeljárás?"
       }
     },
@@ -356,8 +426,8 @@
         "monthly_sales": "Havi eladások ebből a csatornából",
         "revenue_monthly": "Havi árbevétel ebből a csatornából",
         "cost_monthly": "Mennyibe kerül ez a csatorna havonta?",
-        "monthly_leads": "Havi érdeklődők száma",
-        "conversion_rate": "Konverziós arány (%)",
+        "monthly_leads": "Havonta ennyien érdeklődnek",
+        "conversion_rate": "Az érdeklődőkből vásárlóvá válók (%)",
         "effort_level": "Mennyi erőfeszítést igényel?",
         "customer_quality": "Az innen érkező ügyfelek minősége",
         "trend": "Nő vagy csökken?"
@@ -372,7 +442,7 @@
         "price_pages": "További oldalaik, ahol árak szerepelnek, soronként egy link",
         "what_they_sell": "Mit árulnak?",
         "price_points": "Jellemző áraik",
-        "delivery_promise": "Mit ígérnek a szállításra vagy a teljesítésre?",
+        "delivery_promise": "Mit ígérnek a szállításról?",
         "opening_hours": "Nyitvatartásuk",
         "strengths": "Erősségeik",
         "weaknesses": "Gyengeségeik",
@@ -384,11 +454,11 @@
       "label": "Személy vagy szerepkör",
       "fields": {
         "role_title": "Szerepkör",
-        "engagement": "Típus",
+        "engagement": "Alkalmazott, alvállalkozó vagy más?",
         "main_tasks": "Fő feladatok",
         "hours_per_week": "Heti óraszám",
-        "cost_monthly": "Havi költség",
-        "replaceability": "Mennyire pótolható ez a szerepkör?"
+        "cost_monthly": "Ennyibe kerül a vállalkozásnak havonta",
+        "replaceability": "Mennyire könnyen venné át más ezt a munkát?"
       }
     },
     "cost_item": {
@@ -415,8 +485,8 @@
     "goal": {
       "label": "Cél",
       "fields": {
-        "horizon": "Időtáv",
-        "area": "Terület",
+        "horizon": "Mikorra?",
+        "area": "A vállalkozás melyik részéről szól?",
         "statement": "Mit szeretne elérni?",
         "target_value": "Célszám, ha van"
       }
@@ -601,7 +671,8 @@
       "membership_platform": "Tagsági platform",
       "community": "Közösség",
       "paid_newsletter": "Fizetős hírlevél",
-      "other": "Egyéb"
+      "other": "Egyéb",
+      "not_digital": "Nem digitális termék"
     },
     "digital_stage": {
       "idea": "Ötlet",
@@ -617,6 +688,11 @@
       "yes": "Igen",
       "no": "Nem",
       "not_launched": "Még nem indult el",
+      "previously": "Korábban igen"
+    },
+    "revenue_status_before_launch": {
+      "not_launched": "Még nem indult el",
+      "yes": "Igen",
       "previously": "Korábban igen"
     },
     "revenue_trend": {
@@ -773,6 +849,16 @@
       "seasonal": "Szezonálisan működik",
       "temporarily_closed": "Ideiglenesen zárva"
     },
+    "operating_status_before_launch": {
+      "being_set_up": "Kialakítás alatt",
+      "operating": "Működik",
+      "paused": "Szünetel"
+    },
+    "operating_status_paused": {
+      "paused": "Szünetel",
+      "operating": "Működik",
+      "seasonal": "Szezonálisan működik"
+    },
     "engagement_type": {
       "owner": "Tulajdonos",
       "employee": "Alkalmazott",
@@ -830,6 +916,7 @@
     },
     "vat_status": {
       "registered": "ÁFA-körös",
+      "not_registered": "Nem ÁFA-körös",
       "exempt": "ÁFA-mentes",
       "below_threshold": "Alanyi adómentes (értékhatár alatt)",
       "not_applicable": "Nem vonatkozik rám",
@@ -1007,6 +1094,9 @@
     },
     "questions/6.4b/prompt": {
       "contact": "customers' contact details (elérhetőségek), not a business contact person"
+    },
+    "questions/8.3a/prompt": {
+      "contact": "people's contact details (elérhetőségek), not a business contact person"
     },
     "vocabularies/support_channel/contact_form": {
       "contact": "a contact form is kapcsolatfelvételi űrlap, not a contact person"

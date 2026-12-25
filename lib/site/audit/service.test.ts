@@ -265,10 +265,14 @@ describe("P5-11 — a run, stored with its provenance", () => {
   it("refuses, in words, when the profile has no website", async () => {
     const s = await bootstrapIntake();
     created.push(s);
-    expect(await runSiteAudit({ profileId: s.profile_id, apiKey: null })).toEqual({
+    const refused = {
       status: "refused",
       why: "There's no website in your profile to audit. Add it to your fact sheet.",
-    });
+    };
+    expect(await runSiteAudit({ profileId: s.profile_id, apiKey: null })).toEqual(refused);
+    // 2.1.2.1 tells an owner without a site to write "none".
+    await put(s.profile_id, "presence.website_url", "none");
+    expect(await runSiteAudit({ profileId: s.profile_id, apiKey: null })).toEqual(refused);
   });
 });
 

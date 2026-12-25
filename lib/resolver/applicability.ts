@@ -73,10 +73,11 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     // An empty spine is NOT an answer: a blank profile has zero offers, but
     // "what do you sell" is still unasked. Only existing entities produce a
     // value-bearing view (and with it, a truthy `answered`/.length base).
-    views.set(
-      key,
-      rows.length > 0 ? { status: "answered", value: rows } : { status: "unasked", value: null },
-    );
+    // "I don't know" and a skip of the list question itself stay what they
+    // are (rule 5): competitors nobody could name are unknown, not unasked.
+    const said = views.get(key)?.status;
+    const status = said === "unknown" || said === "skipped" ? said : "unasked";
+    views.set(key, rows.length > 0 ? { status: "answered", value: rows } : { status, value: null });
   }
 
   return { get: (fieldKey) => views.get(fieldKey) };

@@ -265,7 +265,7 @@ interface IdentitySection {
 }
 ```
 
-`size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a. An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
+`size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a, except of someone who works alone (bank 1.12.0), whose headcount already says "Just me". An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
 
 An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
 
@@ -273,7 +273,7 @@ An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own questio
 
 `sells` is the single most consequential field in the schema. It determines which of the 1.4.x branches exist at all, and it feeds the mode decision. It is asked early and its answer is confirmed rather than assumed when later answers contradict it — for example, an owner who selects "services" but then describes holding inventory triggers a reconciliation prompt.
 
-**Where the buyers are (bank 1.10.0, D108).** `customers.countries` is question 1.1c, "Which countries do you sell to?", free text naming each country (important, cost 1, I-don't-know allowed). A business can operate in one country and sell to others: the team's own test stores are registered in Hungary and sell only to the US. It is read by `lib/market/buyers.ts` into ISO alpha-2 codes; ads are shown in those countries and briefs written for them, and with no answer `legal.country` stands in, with the screen saying so. Two owner facts set the clock posts go out on: `presence.posting_hour` (0–23, default 10) and `presence.posting_zone` (an IANA zone). With neither, posts follow the buyers' zone: a single-zone country's own, or where most of a several-zone country's people live (`MOST_PEOPLE_ZONE`, named on the screen), else the business's `presence.timezone`, which these never change.
+**Where the buyers are (bank 1.10.0, D108).** `customers.countries` is question 1.1c, "Which countries do you sell to, or plan to sell to?", free text naming each country (important, cost 1, I-don't-know allowed; not asked once 2.2.1 says the business sells only in its own area or country, bank 1.12.0). A business can operate in one country and sell to others: the team's own test stores are registered in Hungary and sell only to the US. It is read by `lib/market/buyers.ts` into ISO alpha-2 codes; ads are shown in those countries and briefs written for them, and with no answer `legal.country` stands in, with the screen saying so. Two owner facts set the clock posts go out on: `presence.posting_hour` (0–23, default 10) and `presence.posting_zone` (an IANA zone). With neither, posts follow the buyers' zone: a single-zone country's own, or where most of a several-zone country's people live (`MOST_PEOPLE_ZONE`, named on the screen), else the business's `presence.timezone`, which these never change.
 
 ### 5.3 Offers
 
@@ -508,6 +508,10 @@ Trading hours (Phase 2 Session F, bank 1.3.0):
   derived for a multi-zone country.
 - `presence.open_hour_cost` is `Field<Money>`, from question 2.1.1.7a.
 
+VAT (bank 1.12.0): `legal.vat_status` is `Field<EnumValue>`, one of registered | not_registered | exempt | below_threshold | not_applicable | unsure (question 11.1b, "Is the business registered for VAT?"). It is not asked when 11.1a says the business itself is not registered; the field then stays unasked and `legal.entity_type` is the fact to read. `unsure` is stored as an unknown, like every "Unsure" (rule 5). `not_registered` says only that there is no registration; `below_threshold` and `exempt` say why.
+
+The website (bank 1.12.0): `presence.website_url` is the owner's own words, and 2.1.2.1 tells someone without a site to write "none". A web address has a dot in it: with no dot there is no website, so the questions about the site are not asked, the site audit and site checks have nothing to read, and no public answer names it.
+
 Email marketing (Phase 4 Session F, bank 1.4.0): `legal.postal_address` is the owner's own words for the address at the foot of marketing emails (question 11.1e, asked unless the owner's consent posture is `no_consent`). The US and Canada require one in every marketing message (`lib/crm/jurisdiction.ts`); a send under those regimes without it is refused by name.
 
 Ad spend ceiling (Phase 3 Session D, bank 1.5.0): `marketing.monthly_ad_ceiling` is `Field<Money>`, the most the owner wants to spend on ads in a month (question 8.1i, asked when they advertise). An ad budget raise (P3-22a/c) that would take the account's total monthly ad spend past it is refused at generation, naming both figures. A ceiling in a different currency from the campaign is never converted: the raise is refused instead (rule 1). A NEW ad (P3-54, "Run this as an ad") needs a stated ceiling: with none, no new spend is proposed; with one, the account's average day plus the new ad set's daily budget, × 30, must stay under it, and its budget never goes under Meta's floor (`newSpendGuard`, lib/ads/guard.ts). The build's journal is `ad_builds` (migration 0062): per step a `sent_at` written before the create and Meta's id after, so a resumed build never creates twice.
@@ -648,9 +652,9 @@ Branching is expressed in a small, serializable expression language rather than 
 ```ts
 type ConditionExpr =
   | { op: "eq" | "neq"; field: FieldId; value: unknown }
-  | { op: "includes"; field: FieldId; value: string }
+  | { op: "includes"; field: FieldId; value: string }   // a list holds the code, or a text contains it
   | { op: "gt" | "gte" | "lt" | "lte"; field: FieldId; value: number }
-  | { op: "answered" | "unanswered"; field: FieldId }
+  | { op: "answered" | "unanswered" | "unknown"; field: FieldId }
   | { op: "and" | "or"; terms: ConditionExpr[] }
   | { op: "not"; term: ConditionExpr };
 ```
@@ -668,6 +672,10 @@ Example, for the inventory branch:
   }
 }
 ```
+
+`unknown` is true only when the owner said they don't know. A skipped or never-asked field is not `unknown` (rule 5), so "ask unless the parent is unknown" is `not unknown(parent)`, and "ask unless an earlier answer settles it" is `not eq(...)`. Both keep asking while the earlier answer is missing or skipped. For an entity list the status is the list question's own when no row exists: competitors nobody could name are unknown.
+
+**A question no earlier answer has settled, and its confirmation (bank 1.12.0).** A question is not asked when an earlier answer already settles it: no best seller, sales channel or no-show rate before the business sells anything, no VAT question for an unregistered business, no proof of a difference the owner couldn't name. When the earlier answer makes one answer very likely but not certain, a second question with its own id (ending in y or z), condition and wording asks for a confirmation and writes the same field: at "preparing to launch", 4.1y asks "Money is not coming into the business yet, correct?" where 4.1 asks "Is money coming into the business at the moment?". A confirmation stores the same codes with the same meaning, its vocabulary only puts the likely answer first, and at most one question of such a pair ever applies to a profile. `lint_bank.py` refuses a bank where two of them could be asked together, or where a confirmation stores another type or a code its question doesn't know. The question itself comes last of the pair in the file: it names the stored fact.
 
 This is the direct fix for the branching errors you flagged. Conditions become testable data: a lint pass can find questions whose condition references a field no question writes to, questions unreachable under any answer combination, and questions asked in more than one branch.
 

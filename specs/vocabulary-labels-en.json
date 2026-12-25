@@ -51,7 +51,8 @@
       "b2b": "Businesses (B2B)"
     },
     "digital_product_type": {
-      "saas": "SaaS"
+      "saas": "SaaS",
+      "not_digital": "It isn't a digital product"
     },
     "digital_stage": {
       "mvp": "MVP"
@@ -120,6 +121,25 @@
     "tool_category": {
       "crm": "CRM",
       "ai_tools": "AI tools"
+    },
+    "consent_status": {
+      "explicit_consent": "They clearly agreed",
+      "implied_consent": "Only implied, for example because they bought from you",
+      "no_consent": "They have not agreed"
+    },
+    "offer_lifecycle": {
+      "active": "Selling now",
+      "discontinued": "No longer sold"
+    },
+    "purchase_type": {
+      "one_time": "Once",
+      "recurring": "On a regular schedule, such as a subscription",
+      "repeat": "Again whenever they need it"
+    },
+    "replaceability": {
+      "easy": "Easily",
+      "hard": "With difficulty",
+      "single_point_of_failure": "Nobody else could"
     }
   }
 }

@@ -15,6 +15,7 @@ only words, keyed by the bank's own ids. Every overlay found beside a bank
 is linted with it; the default bank must have one for every language in
 lib/i18n/locales.ts (--require-overlays says the same for another path).
 """
+import itertools
 import json
 import re
 import sys
@@ -65,6 +66,75 @@ def cond_fields(cond, acc):
     elif "field" in cond:
         acc.append(cond["field"])
     return acc
+
+
+# Every operator lib/conditions/evaluate.ts reads (data-model-v1.md section 6.2).
+CONDITION_OPS = {
+    "eq", "neq", "includes", "gt", "gte", "lt", "lte",
+    "answered", "unanswered", "unknown", "and", "or", "not",
+}
+
+
+def cond_nodes(cond):
+    """Every node of a condition tree."""
+    if not cond:
+        return
+    yield cond
+    for t in cond.get("terms") or ([cond["term"]] if "term" in cond else []):
+        yield from cond_nodes(t)
+
+
+def holds(cond, values):
+    """lib/conditions/evaluate.ts on {field: value}; a field that is None has no answer."""
+    if cond is None:
+        return True
+    op = cond["op"]
+    if op == "and":
+        return all(holds(t, values) for t in cond["terms"])
+    if op == "or":
+        return any(holds(t, values) for t in cond["terms"])
+    if op == "not":
+        return not holds(cond["term"], values)
+    value = values.get(cond["field"])
+    if op == "unanswered":
+        return value is None
+    if op == "answered":
+        return value is not None
+    if op == "eq":
+        return value is not None and value == cond["value"]
+    if op == "neq":
+        return value is not None and value != cond["value"]
+    if op == "includes":
+        return value is not None and cond["value"] in value
+    raise ValueError(op)
+
+
+def asked_together(a, b, questions, vocabs):
+    """
+    An answer set under which both questions would be asked, or None.
+
+    Two questions may write one field (a question and its confirmation) only
+    when no set of answers asks both. Checked by trying every value of every
+    field the two conditions read, including no answer at all.
+    """
+    writers = {q["writes_to"]: q["input"] for q in questions}
+    fields = sorted(set(cond_fields(a, []) + cond_fields(b, [])))
+    domains = []
+    for field in fields:
+        spec = writers.get(field, {})
+        codes = vocabs.get(spec.get("vocabulary_id"), [])
+        if spec.get("type") == "boolean":
+            domain = [None, True, False]
+        elif spec.get("type") == "multi_select":
+            domain = [None, *[[c] for c in codes], codes]
+        else:
+            domain = [None, *codes]
+        domains.append(domain)
+    for combo in itertools.product(*domains):
+        values = dict(zip(fields, combo))
+        if holds(a, values) and holds(b, values):
+            return values
+    return None
 
 
 def lint(bank):
@@ -134,6 +204,36 @@ def lint(bank):
                 issues["yes_no_prompt_multi_select_without_none"].append(
                     f"{label}: {prompt_en}"
                 )
+
+    for q in questions:
+        for node in cond_nodes(q.get("condition")):
+            if node.get("op") not in CONDITION_OPS:
+                issues["unknown_condition_operator"].append(f"{q['id']} -> {node.get('op')}")
+
+    # A question and its confirmation write one field ("Is money coming in?" and
+    # "Money is not coming in yet, correct?"): never both asked, the same kind of
+    # answer, and every code the confirmation stores is one the question knows.
+    # The question itself comes last: lib/bank/fact-words.ts names the stored
+    # fact with the last question that writes it.
+    by_field = collections.defaultdict(list)
+    for q in questions:
+        by_field[q["writes_to"]].append(q)
+    for field, same in by_field.items():
+        *confirmations, main = same
+        for q in confirmations:
+            label = f"{q['id']} and {main['id']} -> {field}"
+            if q["input"]["type"] != main["input"]["type"]:
+                issues["confirmation_stores_another_type"].append(label)
+            codes = set(vocabs.get(q["input"].get("vocabulary_id"), []))
+            if codes - set(vocabs.get(main["input"].get("vocabulary_id"), [])):
+                issues["confirmation_stores_another_code"].append(label)
+        for a, b in itertools.combinations(same, 2):
+            try:
+                both = asked_together(a.get("condition"), b.get("condition"), questions, vocabs)
+            except ValueError:
+                both = {"condition": "cannot be checked"}
+            if both is not None:
+                issues["one_field_asked_twice"].append(f"{a['id']} and {b['id']} -> {field}: {both}")
 
     for q in questions:
         label = q["id"]

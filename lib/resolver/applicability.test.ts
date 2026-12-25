@@ -13,7 +13,8 @@ import type { EnumValue } from "../core/enum-value";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
-import { writeField } from "../profile/field-store";
+import { submitAnswer } from "../intake/service";
+import { readCurrentField, writeField } from "../profile/field-store";
 import { applicableQuestions } from "./applicability";
 
 let accountId: string;
@@ -56,10 +57,10 @@ afterAll(async () => {
 });
 
 describe("P0-42 — currently applicable questions for a profile", () => {
-  it("an empty profile gets exactly the unconditioned questions, none answered", async () => {
+  it("an empty profile gets the questions nothing gates, none answered", async () => {
     const applicable = await applicableQuestions(profileId);
     expect(applicable.length).toBeGreaterThan(0);
-    // 71 of 166 carry no condition; an empty profile satisfies no condition.
+    // An empty profile gets every question no earlier answer could settle.
     expect(applicable.every((q) => q.already_answered === false)).toBe(true);
     const ids = new Set(applicable.map((q) => q.id));
     expect(ids.has("1.1")).toBe(true); // business name, always asked
@@ -168,5 +169,63 @@ describe("11.1e — the postal address a marketing email must carry", () => {
     expect(await asked()).toBe(true);
     await answer("customers.marketing_consent_status", { code: "no_consent" });
     expect(await asked()).toBe(false);
+  });
+});
+
+// Bank 1.12.0: a question about something the owner said they don't know is
+// not asked; one they skipped still is (rule 5).
+describe("an entity list the owner couldn't fill keeps its own status", () => {
+  const say = (key: string, status: "unknown" | "skipped") => {
+    const at = isoDateTime(new Date().toISOString());
+    return writeField(
+      profileId,
+      createField<unknown>({
+        id: fieldId(key),
+        value: null,
+        status,
+        confidence: 0,
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+        note: null,
+      }),
+    );
+  };
+  const asked = async (id: string) =>
+    (await applicableQuestions(profileId)).some((q) => q.id === id);
+
+  it("asks what competitors do better until the owner says they know of none", async () => {
+    expect(await asked("12.2c")).toBe(true);
+    await say("competitors", "skipped");
+    expect(await asked("12.2c")).toBe(true);
+    await say("competitors", "unknown");
+    expect(await asked("12.2c")).toBe(false);
+  });
+});
+
+// TASKS-TEDI 37 and 38, through the interview's own answer path.
+describe("a confirmation and Not registered store what the question stores", () => {
+  const answer = (question: string, wire: string) =>
+    submitAnswer(accountId, profileId, question, { kind: "value", wire });
+  const stored = async (key: string) => (await readCurrentField<EnumValue>(profileId, key))?.value;
+
+  it("4.1y writes 4.1's field with 4.1's code, and 4.1 itself can't be answered then", async () => {
+    await answer("1.5", "preparing_to_launch");
+    await expect(answer("4.1", "not_launched")).rejects.toThrow("not currently askable");
+    await answer("4.1y", "not_launched");
+    expect(await stored("revenue.generates_revenue")).toEqual({ code: "not_launched" });
+  });
+
+  it("VAT takes Not registered, and refuses a code the list doesn't have", async () => {
+    await expect(answer("11.1b", "no_vat")).rejects.toThrow();
+    await answer("11.1b", "not_registered");
+    expect(await stored("legal.vat_status")).toEqual({ code: "not_registered" });
+  });
+
+  it("no VAT question once the business itself is not registered", async () => {
+    const vat = async () => (await applicableQuestions(profileId)).some((q) => q.id === "11.1b");
+    expect(await vat()).toBe(true);
+    await answer("11.1a", "not_registered");
+    expect(await vat()).toBe(false);
   });
 });

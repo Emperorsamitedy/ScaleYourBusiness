@@ -86,7 +86,8 @@ export function googleKit(facts: PlaceFacts): GoogleKit {
   const type = clean(facts.business_type);
   const address = clean(facts.postal_address);
   const hours = clean(facts.opening_hours);
-  const website = clean(facts.website);
+  // "none" (2.1.2.1) is no address: a web address has a dot in it.
+  const website = facts.website?.includes(".") ? clean(facts.website) : null;
   const serviceArea = facts.customers_visit === false;
 
   const gaps: PlaceGap[] = [];

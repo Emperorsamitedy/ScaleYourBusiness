@@ -148,6 +148,8 @@ describe("the kit", () => {
     const kit = pageKit(facts({ website: null }));
     expect(kit.website).toBeNull();
     expect(kit.gaps).toEqual([]);
+    // The owner's own word for having none is not an address to paste.
+    expect(pageKit(facts({ website: "none" })).website).toBeNull();
   });
 
   it("asks the interview's own questions, and sends the owner only to the platforms' own pages", () => {

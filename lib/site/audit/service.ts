@@ -80,7 +80,8 @@ async function ownerSite(profileId: string): Promise<string | null> {
   const field = await readCurrentField<string>(profileId, WEBSITE_KEY);
   if (!field || field.status !== "answered" || typeof field.value !== "string") return null;
   const raw = field.value.trim();
-  if (raw === "") return null;
+  // "none" (2.1.2.1) is no address: a web address has a dot in it.
+  if (!raw.includes(".")) return null;
   try {
     // "shop.example" and "https://shop.example" are the same home page: https://shop.example/
     return new URL(raw.includes("://") ? raw : `https://${raw}`).href;

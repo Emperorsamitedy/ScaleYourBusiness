@@ -8,15 +8,15 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 
 | | Count |
 |---|---|
-| Questions | 166 |
-| Controlled vocabularies | 57 |
+| Questions | 170 |
+| Controlled vocabularies | 60 |
 | Entity schemas | 8 |
-| Core questions, always asked | 25 |
-| Core questions including conditional branches | 44 |
-| Important | 113 |
+| Core questions, always asked | 21 |
+| Core questions including conditional branches | 47 |
+| Important | 114 |
 | Deep | 9 |
 
-Counts as of bank 1.11.0, as `lint_bank.py` prints them (1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.12.0, as `lint_bank.py` prints them (1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -40,7 +40,7 @@ A lint script (`lint_bank.py`) checks for dangling condition references, `unlock
 
 ## 3. The 25 core questions
 
-These are asked of every business regardless of type, and together they produce enough for a first diagnosis plus every input the mode decision needs.
+These are asked of every business regardless of type (since bank 1.12.0, 6.3a, 7.4 and 9.3b wait until the business is open, and 4.1 and 9.1 have a confirmation that stands in for them), and together they produce enough for a first diagnosis plus every input the mode decision needs.
 
 | # | ID | Question |
 |---|---|---|
@@ -70,7 +70,7 @@ These are asked of every business regardless of type, and together they produce 
 | 24 | 13.2 | Biggest growth blocker |
 | 25 | 13.5 | Hard limits — what the business must never do |
 
-A further 19 are core but conditional: revenue figures if revenue exists, pre-launch questions if it doesn't, inventory if physical products are sold, key-person dependency if services are sold, and so on.
+The others are core but conditional: revenue figures if revenue exists, pre-launch questions if it doesn't, inventory if physical products are sold, key-person dependency if services are sold, and so on.
 
 Three of these deserve comment because they are not in MAIN.txt:
 
@@ -110,11 +110,46 @@ You said the `if`s in MAIN.txt weren't fully correct. Fifteen issues found. Thes
 
 **4.12 — Content questions were trapped inside the "no ads" branch.** MAIN.txt puts content, posting frequency and brand assets under "if no ads", but a business running ads also posts content. *Fix:* content questions `8.1e`–`8.1g` are unconditional.
 
-**4.13 — Operating status was asked twice.** 1.5 stage includes "paused" and 9.1 asks operating status including "paused". *Fix:* both retained because they genuinely differ — stage is strategic, 9.1 is current — but 9.1 is pre-filled from stage and presented as a confirmation, and a mismatch raises a contradiction finding.
+**4.13 — Operating status was asked twice.** 1.5 stage includes "paused" and 9.1 asks operating status including "paused". *Fix:* both retained because they genuinely differ — stage is strategic, 9.1 is current — but after "paused" 9.1 is presented as a confirmation (9.1z, bank 1.12.0), and a mismatch raises a contradiction finding.
 
 **4.14 — Booking questions triggered on the wrong condition.** 1.4.2.3 sits under services, but physical businesses take reservations too, and 2.1.1.5 asks about appointments separately. *Fix:* `1.4.2.3` triggers on selling services; `2.1.1.x` no longer duplicates it.
 
 **4.15 — Inventory sub-questions assumed a yes/no answer to a three-way question.** 1.4.1.2 offers yes/no/partly, but 1.4.1.2.1 fires "if yes" and 1.4.1.2.2 fires "if no", leaving "partly" with no follow-up at all. *Fix:* the stock-detail questions fire on `!= no`, and the no-inventory question fires on `== no`. "Partly" now gets both paths where relevant.
+
+---
+
+## 4a. What an earlier answer already settles (bank 1.12.0, TASKS-TEDI 36-39)
+
+Every question was read against the answers that can come before it. One rule for all of them: a question is left out only when an earlier answer settles it. While that answer is missing or skipped the question is still asked, so the conditions say `not eq(...)`, not `neq`.
+
+**Nothing sold yet.** Two conditions, both reading 4.1 (is money coming in) first and 1.5 (stage) only while 4.1 has no answer:
+
+- *Sales have happened* (4.1 is yes or previously; without an answer, any stage but idea and preparing to launch): 1.4.4, 3.2, 1.4.1.2.1c, 1.4.1.2.1d, 1.4.1.5c, 1.4.1.6a, 1.4.2.3c, 1.4.3.4b, 6.1f, 8.1c.
+- *Open to customers* (the same, but 4.1 "no" at a running stage also counts): 2.1.1.7a, 1.4.1.2.1b, 1.4.1.2.1f, 1.4.1.4b, 1.4.2.5, 4.2a, 6.3a, 7.1, 7.4, 8.3b, 9.1c, 9.3a, 9.3b, 9.3c, 13.3a, 13.3c.
+
+1.5b (when it started) is not asked at preparing to launch either. Only an idea: 4.3b, 5.3d, 9.1b, 9.4a, 9.4b, 10.2, 10.3 and 10.4a are not asked, because nothing runs yet.
+
+**Other answers.**
+
+| Not asked | When |
+|---|---|
+| 1.6a size, 9.2b the owner's own time | 1.6 says one person (the size is "Just me", and 9.1b already asks what takes the time) |
+| 1.1c countries sold to | 2.2.1 says only in the area or the country |
+| 2.1.2.2, 2.2.3 about the website | 2.1.2.1 holds no web address ("none") |
+| 11.1d terms published online | 2.1.2.1 is answered and holds no web address |
+| 1.4.1.4 making products, 1.4.1.6 delivering locally | the supplier sends them (1.4.1.2.2 dropshipping or supplier shipped) |
+| the rest of the digital branch | 1.4.3.1 says it isn't a digital product: a subscription can be to coffee beans, and 1.4 alone cannot tell |
+| 1.4.3.4a, 1.4.3.4b, 1.4.3.5a, 1.4.3.5b | 1.4.3.2 says idea (or prototype, for the two about users) |
+| 1.4.3.4c, 1.4.3.4d cancelling | the product is a template or a file, bought once |
+| 8.1g best post | 8.1f says never |
+| 11.1b VAT | 11.1a says the business is not registered |
+| 12.2b proof | 12.2a is "I don't know" |
+| 12.2c what competitors do better | 12.1 is "I don't know" |
+| 13.3c what not to try again | 13.3a is "I don't know" |
+
+**Confirmations.** 4.1y and 9.1y ("... yet, correct?") before launch, 9.1z after "paused", 1.4.1.5y when the supplier ships. Each writes the field of the question it stands in for, with the same codes; see `data-model-v1.md` section 6.2. Their option labels are statements ("No sales yet"), never "Correct", because the fact sheet shows them as the fact's value.
+
+**Wording.** Each prompt was read for a second meaning or a word an owner wouldn't use, and the unclear ones say it in one plain sentence. "Do you ship products to customers?" (me, my courier, a delivery company?) is "Do customers get your products by post or courier, whoever sends them?". "Could you export that data if needed?" names the data and where it goes. "Which one ...?" names what is being chosen. No question changed what its field stores, and no id changed. A question's `version` goes up when its words change, not when only its condition does.
 
 ---
 
@@ -138,7 +173,7 @@ Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in 
 
 ## 6. Wording principles applied
 
-Prompts are written the way a person would ask, not the way a form would label. MAIN.txt says "Key person dependencies"; the bank asks "Could someone else deliver the service if you were unavailable?" The information is identical and the second one gets answered.
+Prompts are written the way a person would ask, not the way a form would label. MAIN.txt says "Key person dependencies"; the bank asks "How easily could someone else do the work for your customers if you were away?" The information is identical and the second one gets answered.
 
 Three rules held throughout:
 

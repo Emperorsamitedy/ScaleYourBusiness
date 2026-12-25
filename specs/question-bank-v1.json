@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.11.0",
+  "bank_version": "1.12.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -182,7 +182,8 @@
       "membership_platform",
       "community",
       "paid_newsletter",
-      "other"
+      "other",
+      "not_digital"
     ],
     "digital_stage": [
       "idea",
@@ -198,6 +199,11 @@
       "yes",
       "no",
       "not_launched",
+      "previously"
+    ],
+    "revenue_status_before_launch": [
+      "not_launched",
+      "yes",
       "previously"
     ],
     "revenue_trend": [
@@ -354,6 +360,16 @@
       "seasonal",
       "temporarily_closed"
     ],
+    "operating_status_before_launch": [
+      "being_set_up",
+      "operating",
+      "paused"
+    ],
+    "operating_status_paused": [
+      "paused",
+      "operating",
+      "seasonal"
+    ],
     "engagement_type": [
       "owner",
       "employee",
@@ -411,6 +427,7 @@
     ],
     "vat_status": [
       "registered",
+      "not_registered",
       "exempt",
       "below_threshold",
       "not_applicable",
@@ -617,7 +634,7 @@
         {
           "key": "price_model",
           "prompt": {
-            "en": "How is it charged?"
+            "en": "Do customers pay once, by subscription, or another way?"
           },
           "input": {
             "type": "single_select",
@@ -628,7 +645,7 @@
         {
           "key": "cost_to_deliver",
           "prompt": {
-            "en": "What does it cost you to deliver one?"
+            "en": "What does one cost you to buy, make or provide, including any shipping you pay?"
           },
           "input": {
             "type": "money",
@@ -652,7 +669,7 @@
         {
           "key": "volume_period",
           "prompt": {
-            "en": "Roughly how many do you sell per month?"
+            "en": "Roughly how many do you sell per month? Enter 0 if none yet."
           },
           "input": {
             "type": "number",
@@ -663,7 +680,7 @@
         {
           "key": "purchase_type",
           "prompt": {
-            "en": "One-time, recurring or repeat purchase?"
+            "en": "Do customers buy it once or again and again?"
           },
           "input": {
             "type": "single_select",
@@ -674,7 +691,7 @@
         {
           "key": "lifecycle",
           "prompt": {
-            "en": "Status"
+            "en": "Do you sell it now?"
           },
           "input": {
             "type": "single_select",
@@ -696,7 +713,7 @@
         {
           "key": "problems",
           "prompt": {
-            "en": "Any problems with this offer?"
+            "en": "What problems does it have, if any?"
           },
           "input": {
             "type": "multi_select",
@@ -756,7 +773,7 @@
         {
           "key": "moq",
           "prompt": {
-            "en": "Minimum order quantity"
+            "en": "Smallest quantity they let you order"
           },
           "input": {
             "type": "number",
@@ -767,7 +784,7 @@
         {
           "key": "lead_time_days",
           "prompt": {
-            "en": "Delivery time in days"
+            "en": "Days from your order until it arrives"
           },
           "input": {
             "type": "number",
@@ -778,7 +795,7 @@
         {
           "key": "payment_terms",
           "prompt": {
-            "en": "Payment terms"
+            "en": "When you have to pay them"
           },
           "input": {
             "type": "text",
@@ -800,7 +817,7 @@
         {
           "key": "has_alternative",
           "prompt": {
-            "en": "Do you have an alternative supplier for this?"
+            "en": "Do you have another supplier who could replace this one?"
           },
           "input": {
             "type": "boolean"
@@ -883,7 +900,7 @@
         {
           "key": "monthly_leads",
           "prompt": {
-            "en": "Leads per month"
+            "en": "People who show interest per month"
           },
           "input": {
             "type": "number",
@@ -894,7 +911,7 @@
         {
           "key": "conversion_rate",
           "prompt": {
-            "en": "Conversion rate (%)"
+            "en": "Interested people who buy (%)"
           },
           "input": {
             "type": "number",
@@ -1011,7 +1028,7 @@
         {
           "key": "delivery_promise",
           "prompt": {
-            "en": "What do they promise on delivery or fulfilment?"
+            "en": "What do they promise about delivery?"
           },
           "input": {
             "type": "text",
@@ -1094,7 +1111,7 @@
         {
           "key": "engagement",
           "prompt": {
-            "en": "Type"
+            "en": "Employee, contractor or something else?"
           },
           "input": {
             "type": "single_select",
@@ -1126,7 +1143,7 @@
         {
           "key": "cost_monthly",
           "prompt": {
-            "en": "Monthly cost"
+            "en": "What they cost the business per month"
           },
           "input": {
             "type": "money",
@@ -1137,7 +1154,7 @@
         {
           "key": "replaceability",
           "prompt": {
-            "en": "How replaceable is this role?"
+            "en": "How easily could someone else take over this work?"
           },
           "input": {
             "type": "single_select",
@@ -1286,7 +1303,7 @@
         {
           "key": "horizon",
           "prompt": {
-            "en": "Time horizon"
+            "en": "By when?"
           },
           "input": {
             "type": "single_select",
@@ -1297,7 +1314,7 @@
         {
           "key": "area",
           "prompt": {
-            "en": "Area"
+            "en": "Which part of the business is it about?"
           },
           "input": {
             "type": "single_select",
@@ -1348,11 +1365,11 @@
     },
     {
       "id": "1.1b",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "legal.country",
       "prompt": {
-        "en": "Which country does the business operate in?"
+        "en": "Which country is the business based in?"
       },
       "help_text": {
         "en": "This affects tax, advertising rules and data protection requirements."
@@ -1367,11 +1384,11 @@
     },
     {
       "id": "1.1c",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "customers.countries",
       "prompt": {
-        "en": "Which countries do you sell to?"
+        "en": "Which countries do you sell to, or plan to sell to?"
       },
       "help_text": {
         "en": "Where your customers are, if not only where the business operates. Ads are shown there and posts go out at their time of day. Name each country, separated by commas."
@@ -1380,7 +1397,27 @@
         "type": "text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "presence.market_scope",
+              "value": "local"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "presence.market_scope",
+              "value": "national"
+            }
+          }
+        ]
+      },
       "priority": "important",
       "cost": 1
     },
@@ -1485,20 +1522,65 @@
     },
     {
       "id": "1.4.4",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.primary_revenue_driver",
       "prompt": {
-        "en": "Which of those brings in the most money?"
+        "en": "Which of the things you sell brings in the most money?"
       },
       "input": {
         "type": "single_select",
         "vocabulary_id": "sells_type"
       },
       "condition": {
-        "op": "gt",
-        "field": "identity.sells.length",
-        "value": 1
+        "op": "and",
+        "terms": [
+          {
+            "op": "gt",
+            "field": "identity.sells.length",
+            "value": 1
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "core",
       "cost": 1
@@ -1522,26 +1604,39 @@
     },
     {
       "id": "1.5b",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.founded",
       "prompt": {
         "en": "When did the business start operating?"
       },
       "help_text": {
-        "en": "An approximate month is fine."
+        "en": "The month you first served customers or took orders. A rough month is fine."
       },
       "input": {
         "type": "date",
         "allow_unknown": true
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "preparing_to_launch"
+            }
+          }
+        ]
       },
       "priority": "core",
       "cost": 1
@@ -1572,11 +1667,11 @@
     },
     {
       "id": "1.5.1",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.current_focus",
       "prompt": {
-        "en": "What is your main focus right now?"
+        "en": "What are you focusing on in the business right now?"
       },
       "input": {
         "type": "multi_select",
@@ -1654,17 +1749,27 @@
         },
         "allow_unknown": false
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.team_size",
+          "value": 1
+        }
+      },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "2.1",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.type",
       "prompt": {
-        "en": "Is the business online, physical, or both?"
+        "en": "Does the business work online, from a physical place, or both?"
+      },
+      "help_text": {
+        "en": "A physical place is a shop, office, workshop or anywhere else you work from."
       },
       "input": {
         "type": "single_select",
@@ -1701,11 +1806,11 @@
     },
     {
       "id": "2.1.1.2",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.location_type",
       "prompt": {
-        "en": "What kind of place is it?"
+        "en": "What kind of place is your main location?"
       },
       "input": {
         "type": "single_select",
@@ -1721,11 +1826,11 @@
     },
     {
       "id": "2.1.1.3",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.customers_visit",
       "prompt": {
-        "en": "Do customers come to this location?"
+        "en": "Do customers come to your location in person?"
       },
       "input": {
         "type": "boolean"
@@ -1777,9 +1882,58 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "presence.customers_visit",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "presence.customers_visit",
+            "value": true
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -1806,11 +1960,14 @@
     },
     {
       "id": "2.1.2.1",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.website_url",
       "prompt": {
-        "en": "What is your website address?"
+        "en": "What is your website address, if you have one?"
+      },
+      "help_text": {
+        "en": "If you don't have a website, write \"none\"."
       },
       "input": {
         "type": "text",
@@ -1836,19 +1993,20 @@
         "type": "boolean"
       },
       "condition": {
-        "op": "answered",
-        "field": "presence.website_url"
+        "op": "includes",
+        "field": "presence.website_url",
+        "value": "."
       },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "2.1.2.4",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.platforms",
       "prompt": {
-        "en": "Which platforms do you sell or publish on?"
+        "en": "Which of these do you use for your website or to sell online?"
       },
       "input": {
         "type": "multi_select",
@@ -1864,11 +2022,11 @@
     },
     {
       "id": "2.2.1",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.market_scope",
       "prompt": {
-        "en": "Do you sell locally, nationally or internationally?"
+        "en": "Do you sell only in your area, across your country, or in other countries too?"
       },
       "input": {
         "type": "single_select",
@@ -1892,8 +2050,9 @@
         "vocabulary_id": "website_purpose"
       },
       "condition": {
-        "op": "answered",
-        "field": "presence.website_url"
+        "op": "includes",
+        "field": "presence.website_url",
+        "value": "."
       },
       "priority": "important",
       "cost": 1
@@ -1920,31 +2079,79 @@
     },
     {
       "id": "3.2",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.best_seller_id",
       "prompt": {
-        "en": "Which one sells the most?"
+        "en": "Which of your products or services sells the most?"
       },
       "input": {
         "type": "single_select",
         "vocabulary_id": "__offers__"
       },
       "condition": {
-        "op": "gt",
-        "field": "offers.length",
-        "value": 1
+        "op": "and",
+        "terms": [
+          {
+            "op": "gt",
+            "field": "offers.length",
+            "value": 1
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "core",
       "cost": 1
     },
     {
       "id": "3.3",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.most_profitable_id",
       "prompt": {
-        "en": "Which one has the best profit margin?"
+        "en": "Which of your products or services has the best profit margin?"
+      },
+      "help_text": {
+        "en": "Profit margin is the share of the price left after what it costs you."
       },
       "input": {
         "type": "single_select",
@@ -1961,11 +2168,11 @@
     },
     {
       "id": "3.4",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.strategic_id",
       "prompt": {
-        "en": "Which one do you most want to grow?"
+        "en": "Which of your products or services do you most want to grow?"
       },
       "input": {
         "type": "single_select",
@@ -1981,11 +2188,11 @@
     },
     {
       "id": "1.4.1.2",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.holds_inventory",
       "prompt": {
-        "en": "Do you hold stock of your physical products?"
+        "en": "Do you keep your physical products in stock?"
       },
       "input": {
         "type": "single_select",
@@ -2036,9 +2243,58 @@
         "vocabulary_id": "restock_frequency"
       },
       "condition": {
-        "op": "neq",
-        "field": "offers.physical.holds_inventory",
-        "value": "no"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "offers.physical.holds_inventory",
+            "value": "no"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2057,9 +2313,54 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "offers.physical.holds_inventory",
-        "value": "no"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "offers.physical.holds_inventory",
+            "value": "no"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2081,9 +2382,54 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "offers.physical.holds_inventory",
-        "value": "no"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "offers.physical.holds_inventory",
+            "value": "no"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2124,9 +2470,58 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "offers.physical.holds_inventory",
-        "value": "no"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "offers.physical.holds_inventory",
+            "value": "no"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "deep",
       "cost": 2
@@ -2153,11 +2548,11 @@
     },
     {
       "id": "1.4.1.3",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "suppliers",
       "prompt": {
-        "en": "Who supplies your products?"
+        "en": "Who supplies your products, or the materials you make them from?"
       },
       "input": {
         "type": "entity_list",
@@ -2184,9 +2579,30 @@
         "type": "boolean"
       },
       "condition": {
-        "op": "includes",
-        "field": "identity.sells",
-        "value": "physical_products"
+        "op": "and",
+        "terms": [
+          {
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "dropshipping"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "supplier_shipped"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1,
@@ -2228,28 +2644,142 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "offers.physical.manufactures_in_house",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "offers.physical.manufactures_in_house",
+            "value": true
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
     },
     {
-      "id": "1.4.1.5",
+      "id": "1.4.1.5y",
       "version": 1,
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
-        "en": "Do you ship products to customers?"
+        "en": "Your supplier sends the products to your customers by post or courier, correct?"
       },
       "input": {
         "type": "boolean"
       },
       "condition": {
-        "op": "includes",
-        "field": "identity.sells",
-        "value": "physical_products"
+        "op": "and",
+        "terms": [
+          {
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "offers.physical.no_inventory_model",
+                "value": "dropshipping"
+              },
+              {
+                "op": "eq",
+                "field": "offers.physical.no_inventory_model",
+                "value": "supplier_shipped"
+              }
+            ]
+          }
+        ]
+      },
+      "priority": "important",
+      "cost": 1,
+      "unlocks": [
+        "1.4.1.5a",
+        "1.4.1.5b",
+        "1.4.1.5c"
+      ]
+    },
+    {
+      "id": "1.4.1.5",
+      "version": 2,
+      "section": "offers",
+      "writes_to": "fulfilment.ships_products",
+      "prompt": {
+        "en": "Do customers get your products by post or courier, whoever sends them?"
+      },
+      "input": {
+        "type": "boolean"
+      },
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "dropshipping"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "supplier_shipped"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1,
@@ -2261,11 +2791,11 @@
     },
     {
       "id": "1.4.1.5a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.shipping_providers",
       "prompt": {
-        "en": "Which carriers do you use?"
+        "en": "Which delivery companies carry your parcels?"
       },
       "input": {
         "type": "text",
@@ -2312,28 +2842,94 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "fulfilment.ships_products",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "fulfilment.ships_products",
+            "value": true
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "1.4.1.6",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.local_delivery",
       "prompt": {
-        "en": "Do you deliver locally yourself?"
+        "en": "Do you or your staff deliver products to local customers yourselves?"
       },
       "input": {
         "type": "boolean"
       },
       "condition": {
-        "op": "includes",
-        "field": "identity.sells",
-        "value": "physical_products"
+        "op": "and",
+        "terms": [
+          {
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "dropshipping"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "offers.physical.no_inventory_model",
+              "value": "supplier_shipped"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2351,9 +2947,54 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "fulfilment.local_delivery",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "fulfilment.local_delivery",
+            "value": true
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "deep",
       "cost": 2
@@ -2403,11 +3044,11 @@
     },
     {
       "id": "1.4.2.3a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.booking_tool",
       "prompt": {
-        "en": "How do they book, and with which tool?"
+        "en": "How do customers book, and with which tool?"
       },
       "input": {
         "type": "text",
@@ -2454,20 +3095,65 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "service.uses_booking",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "service.uses_booking",
+            "value": true
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "1.4.2.4",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.key_person_dependency",
       "prompt": {
-        "en": "Could someone else deliver the service if you were unavailable?"
+        "en": "How easily could someone else do the work for your customers if you were away?"
       },
       "help_text": {
         "en": "This is one of the biggest risks in a service business."
@@ -2497,9 +3183,58 @@
         "vocabulary_id": "quality_process"
       },
       "condition": {
-        "op": "includes",
-        "field": "identity.sells",
-        "value": "services"
+        "op": "and",
+        "terms": [
+          {
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "services"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2541,68 +3276,153 @@
     },
     {
       "id": "1.4.3.2",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.stage",
       "prompt": {
-        "en": "What stage is the product in?"
+        "en": "What stage is your digital product in?"
       },
       "input": {
         "type": "single_select",
         "vocabulary_id": "digital_stage"
       },
       "condition": {
-        "op": "answered",
-        "field": "digital.product_type"
+        "op": "neq",
+        "field": "digital.product_type",
+        "value": "not_digital"
       },
       "priority": "core",
       "cost": 1
     },
     {
       "id": "1.4.3.4a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.registered_users",
       "prompt": {
-        "en": "How many registered users are there?"
+        "en": "How many people have signed up for your digital product?"
       },
       "input": {
         "type": "number",
         "allow_unknown": true
       },
       "condition": {
-        "op": "answered",
-        "field": "digital.product_type"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "digital.product_type",
+            "value": "not_digital"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "prototype"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "1.4.3.4b",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.paying_users",
       "prompt": {
-        "en": "How many are paying?"
+        "en": "How many people pay for your digital product?"
       },
       "input": {
         "type": "number",
         "allow_unknown": true
       },
       "condition": {
-        "op": "answered",
-        "field": "digital.product_type"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "digital.product_type",
+            "value": "not_digital"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "prototype"
+            }
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "1.4.3.4c",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.churn_rate_monthly",
       "prompt": {
-        "en": "What is your monthly churn rate, if you know it?"
+        "en": "Roughly what percentage of paying users cancel each month?"
       },
       "input": {
         "type": "number",
@@ -2611,9 +3431,30 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "gt",
-        "field": "digital.paying_users",
-        "value": 0
+        "op": "and",
+        "terms": [
+          {
+            "op": "gt",
+            "field": "digital.paying_users",
+            "value": 0
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.product_type",
+              "value": "template"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.product_type",
+              "value": "digital_file"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -2631,28 +3472,63 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "gt",
-        "field": "digital.paying_users",
-        "value": 0
+        "op": "and",
+        "terms": [
+          {
+            "op": "gt",
+            "field": "digital.paying_users",
+            "value": 0
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.product_type",
+              "value": "template"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.product_type",
+              "value": "digital_file"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "1.4.3.5a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.tech_stack",
       "prompt": {
-        "en": "What is it built on and where is it hosted?"
+        "en": "What is your digital product built with, and where does it run?"
       },
       "input": {
         "type": "text",
         "allow_unknown": true
       },
       "condition": {
-        "op": "answered",
-        "field": "digital.product_type"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "digital.product_type",
+            "value": "not_digital"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "deep",
       "cost": 1
@@ -2670,11 +3546,74 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "answered",
-        "field": "digital.product_type"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "digital.product_type",
+            "value": "not_digital"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "digital.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
+    },
+    {
+      "id": "4.1y",
+      "version": 1,
+      "section": "revenue",
+      "writes_to": "revenue.generates_revenue",
+      "prompt": {
+        "en": "Money is not coming into the business yet, correct?"
+      },
+      "help_text": {
+        "en": "Any sales at all, even if the business is not making a profit yet."
+      },
+      "input": {
+        "type": "single_select",
+        "vocabulary_id": "revenue_status_before_launch",
+        "option_labels": {
+          "not_launched": {
+            "en": "No sales yet"
+          },
+          "yes": {
+            "en": "Money is coming in"
+          },
+          "previously": {
+            "en": "It did before, but it has stopped"
+          }
+        },
+        "allow_unknown": false
+      },
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "idea"
+          },
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "preparing_to_launch"
+          }
+        ]
+      },
+      "priority": "core",
+      "cost": 1,
+      "unlocks": [
+        "4.1a",
+        "4.1n1"
+      ]
     },
     {
       "id": "4.1",
@@ -2692,7 +3631,27 @@
         "vocabulary_id": "revenue_status",
         "allow_unknown": false
       },
-      "condition": null,
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "preparing_to_launch"
+            }
+          }
+        ]
+      },
       "priority": "core",
       "cost": 1,
       "unlocks": [
@@ -2702,11 +3661,11 @@
     },
     {
       "id": "4.1a",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.monthly_revenue",
       "prompt": {
-        "en": "Roughly how much revenue per month?"
+        "en": "Roughly how much do your sales bring in per month, before any costs?"
       },
       "input": {
         "type": "money",
@@ -2762,11 +3721,11 @@
     },
     {
       "id": "4.1d",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.repeat_customer_rate",
       "prompt": {
-        "en": "Roughly what share of customers buy again?"
+        "en": "Roughly what percentage of customers buy from you again?"
       },
       "input": {
         "type": "number",
@@ -2784,11 +3743,11 @@
     },
     {
       "id": "4.1e",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.best_worst_month",
       "prompt": {
-        "en": "Which was your best month and which was your worst, and roughly how much?"
+        "en": "Which months brought in the most and the least money, and roughly how much each?"
       },
       "help_text": {
         "en": "This gives me two points to work from even without full records."
@@ -2807,11 +3766,11 @@
     },
     {
       "id": "4.1f",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.seasonality",
       "prompt": {
-        "en": "Is the business seasonal?"
+        "en": "How much do your sales change with the seasons?"
       },
       "input": {
         "type": "single_select",
@@ -2827,11 +3786,11 @@
     },
     {
       "id": "4.1n1",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.pre_launch.blocking_items",
       "prompt": {
-        "en": "What is missing before you can start selling?"
+        "en": "What still has to happen before sales can come in?"
       },
       "input": {
         "type": "long_text"
@@ -2905,31 +3864,70 @@
     },
     {
       "id": "4.2a",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.payment.methods",
       "prompt": {
-        "en": "How do customers pay?"
+        "en": "Which ways of paying do you accept?"
       },
       "input": {
         "type": "multi_select",
         "vocabulary_id": "payment_method"
       },
       "condition": {
-        "op": "neq",
-        "field": "revenue.generates_revenue",
-        "value": "not_launched"
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "4.2b",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.payment.provider",
       "prompt": {
-        "en": "Which payment provider do you use?"
+        "en": "Which company processes your online payments?"
       },
       "input": {
         "type": "single_select",
@@ -2996,7 +3994,14 @@
         "type": "single_select",
         "vocabulary_id": "price_feeling"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 1
     },
@@ -3022,11 +4027,14 @@
     },
     {
       "id": "5.2",
-      "version": 1,
+      "version": 2,
       "section": "costs",
       "writes_to": "costs.variable",
       "prompt": {
-        "en": "Which costs go up when you sell more, beyond the delivery cost you already gave per product?"
+        "en": "Besides what each product or service costs you, which costs go up when you sell more, such as card fees or packaging?"
+      },
+      "help_text": {
+        "en": "Leave out anything already in the cost you gave per product."
       },
       "input": {
         "type": "entity_list",
@@ -3039,14 +4047,14 @@
     },
     {
       "id": "5.3a",
-      "version": 2,
+      "version": 3,
       "section": "costs",
       "writes_to": "costs.gross_margin",
       "prompt": {
-        "en": "What is your gross profit margin?"
+        "en": "What percentage of each sale is left after the direct cost of what you sold?"
       },
       "help_text": {
-        "en": "The percentage of each sale left after the direct cost of delivering it. If you have never worked it out, say you don't know."
+        "en": "This is your gross profit margin. Leave out fixed costs such as rent. If you have never worked it out, say you don't know."
       },
       "input": {
         "type": "number",
@@ -3064,11 +4072,11 @@
     },
     {
       "id": "5.3b",
-      "version": 1,
+      "version": 2,
       "section": "costs",
       "writes_to": "costs.cash_flow_problems",
       "prompt": {
-        "en": "Do you have cash flow problems or late-paying customers?"
+        "en": "Do you sometimes run short of money, or do customers pay you late?"
       },
       "input": {
         "type": "boolean",
@@ -3084,11 +4092,11 @@
     },
     {
       "id": "5.3c",
-      "version": 2,
+      "version": 3,
       "section": "costs",
       "writes_to": "costs.debt",
       "prompt": {
-        "en": "How much debt or financing is the business carrying?"
+        "en": "How much does the business still owe on loans, credit or investor money to pay back?"
       },
       "help_text": {
         "en": "Enter 0 if there is none. Loans, credit lines, buy-now-pay-later on stock, investor money to repay."
@@ -3113,7 +4121,14 @@
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
@@ -3229,11 +4244,11 @@
     },
     {
       "id": "6.1c",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.objections",
       "prompt": {
-        "en": "What makes people hesitate before buying?"
+        "en": "What might make people hesitate before buying from you?"
       },
       "input": {
         "type": "long_text",
@@ -3265,11 +4280,11 @@
     },
     {
       "id": "6.1e",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.b2b_profile",
       "prompt": {
-        "en": "What kind of companies buy from you, and who decides?"
+        "en": "What kind of companies do you sell to, and who there decides to buy?"
       },
       "input": {
         "type": "long_text",
@@ -3301,20 +4316,65 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "customers.type",
-        "value": "b2c"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "customers.type",
+            "value": "b2c"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "deep",
       "cost": 1
     },
     {
       "id": "6.2",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.segments",
       "prompt": {
-        "en": "Are there clearly different types of customer?"
+        "en": "Which clearly different types of customer do you serve, or plan to serve, if any?"
       },
       "input": {
         "type": "entity_list",
@@ -3336,17 +4396,60 @@
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "core",
       "cost": 2
     },
     {
       "id": "6.3b",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.decision_time",
       "prompt": {
-        "en": "How long does it take them to decide to buy?"
+        "en": "How long do customers usually take to decide to buy?"
       },
       "input": {
         "type": "text",
@@ -3404,11 +4507,11 @@
     },
     {
       "id": "6.4a",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.contact_count",
       "prompt": {
-        "en": "Roughly how many contacts?"
+        "en": "Roughly how many people are on your contact list?"
       },
       "input": {
         "type": "number",
@@ -3424,11 +4527,11 @@
     },
     {
       "id": "6.4b",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.marketing_consent_status",
       "prompt": {
-        "en": "Do you have permission to email those contacts for marketing?"
+        "en": "Have the people on your contact list agreed to get marketing emails from you?"
       },
       "help_text": {
         "en": "This matters legally before anything is sent."
@@ -3447,11 +4550,11 @@
     },
     {
       "id": "7.1",
-      "version": 1,
+      "version": 2,
       "section": "channels",
       "writes_to": "channels",
       "prompt": {
-        "en": "Where do your sales come from?"
+        "en": "Which channels do you sell through, such as your website, a shop or social media?"
       },
       "input": {
         "type": "entity_list",
@@ -3459,20 +4562,59 @@
         "allow_unknown": false
       },
       "condition": {
-        "op": "neq",
-        "field": "revenue.generates_revenue",
-        "value": "not_launched"
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
       },
       "priority": "core",
       "cost": 3
     },
     {
       "id": "7.3a",
-      "version": 1,
+      "version": 2,
       "section": "channels",
       "writes_to": "channels.primary_id",
       "prompt": {
-        "en": "Which is your main sales channel?"
+        "en": "Which of your sales channels brings in the most sales?"
       },
       "input": {
         "type": "single_select",
@@ -3488,11 +4630,11 @@
     },
     {
       "id": "7.3b",
-      "version": 1,
+      "version": 2,
       "section": "channels",
       "writes_to": "channels.underperforming_id",
       "prompt": {
-        "en": "Which channel is underperforming?"
+        "en": "Which of your sales channels sells less than it should?"
       },
       "input": {
         "type": "single_select",
@@ -3518,7 +4660,50 @@
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
       "cost": 3
     },
@@ -3606,11 +4791,11 @@
     },
     {
       "id": "8.1b",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.ad_platforms",
       "prompt": {
-        "en": "Which platforms do you advertise on?"
+        "en": "Which platforms do you advertise on, or did you advertise on before?"
       },
       "input": {
         "type": "multi_select",
@@ -3637,9 +4822,54 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "marketing.advertising_status",
-        "value": "yes"
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "marketing.advertising_status",
+            "value": "yes"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "unanswered",
+                    "field": "revenue.generates_revenue"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -3665,11 +4895,11 @@
     },
     {
       "id": "8.1e",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.creates_content",
       "prompt": {
-        "en": "Do you post content anywhere?"
+        "en": "Do you post anything online for the business, such as photos, videos or articles?"
       },
       "help_text": {
         "en": "Social media, video, a blog, a newsletter — anything you publish yourself."
@@ -3707,31 +4937,44 @@
     },
     {
       "id": "8.1g",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.best_performing_content",
       "prompt": {
-        "en": "What content has worked best so far?"
+        "en": "Which of your posts got the best response so far?"
       },
       "input": {
         "type": "long_text",
         "allow_unknown": true
       },
       "condition": {
-        "op": "eq",
-        "field": "marketing.creates_content",
-        "value": true
+        "op": "and",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "marketing.creates_content",
+            "value": true
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "marketing.content_frequency",
+              "value": "never"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "8.1h",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.social_accounts",
       "prompt": {
-        "en": "Which social accounts does the business have? Please include the handles."
+        "en": "Which social media accounts does the business have, if any? Please include their names."
       },
       "input": {
         "type": "text",
@@ -3743,11 +4986,11 @@
     },
     {
       "id": "8.2a",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.brand.has_assets",
       "prompt": {
-        "en": "Do you have a logo and brand colours?"
+        "en": "Do you have both a logo and brand colours?"
       },
       "input": {
         "type": "boolean"
@@ -3789,11 +5032,11 @@
     },
     {
       "id": "8.2d",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.brand.public_face",
       "prompt": {
-        "en": "Who is the face of the business, if anyone?"
+        "en": "Who appears as the face of the business in photos and videos, if anyone?"
       },
       "input": {
         "type": "text",
@@ -3805,11 +5048,11 @@
     },
     {
       "id": "8.3a",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.collects_leads",
       "prompt": {
-        "en": "Do you collect email addresses or leads from people who don't buy immediately?"
+        "en": "Do you collect contact details from people who are interested but haven't bought yet?"
       },
       "input": {
         "type": "boolean"
@@ -3830,8 +5073,125 @@
         "type": "text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
+      "cost": 1
+    },
+    {
+      "id": "9.1y",
+      "version": 1,
+      "section": "operations",
+      "writes_to": "operations.status",
+      "prompt": {
+        "en": "The business is not open yet, correct?"
+      },
+      "input": {
+        "type": "single_select",
+        "vocabulary_id": "operating_status_before_launch",
+        "option_labels": {
+          "being_set_up": {
+            "en": "Still being set up"
+          },
+          "operating": {
+            "en": "It is open"
+          },
+          "paused": {
+            "en": "It is on hold"
+          }
+        },
+        "allow_unknown": false
+      },
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "idea"
+          },
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "preparing_to_launch"
+          }
+        ]
+      },
+      "priority": "core",
+      "cost": 1
+    },
+    {
+      "id": "9.1z",
+      "version": 1,
+      "section": "operations",
+      "writes_to": "operations.status",
+      "prompt": {
+        "en": "The business is paused at the moment, correct?"
+      },
+      "input": {
+        "type": "single_select",
+        "vocabulary_id": "operating_status_paused",
+        "option_labels": {
+          "paused": {
+            "en": "Paused"
+          },
+          "operating": {
+            "en": "It is open"
+          },
+          "seasonal": {
+            "en": "It opens only in season"
+          }
+        },
+        "allow_unknown": false
+      },
+      "condition": {
+        "op": "eq",
+        "field": "identity.stage",
+        "value": "paused"
+      },
+      "priority": "core",
       "cost": 1
     },
     {
@@ -3847,7 +5207,35 @@
         "vocabulary_id": "operating_status",
         "allow_unknown": false
       },
-      "condition": null,
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "preparing_to_launch"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "paused"
+            }
+          }
+        ]
+      },
       "priority": "core",
       "cost": 1
     },
@@ -3872,16 +5260,23 @@
     },
     {
       "id": "9.1b",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.most_time_consuming",
       "prompt": {
-        "en": "What takes up the most time each week?"
+        "en": "What work takes up the most time in the business each week?"
       },
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
@@ -3897,7 +5292,50 @@
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
       "cost": 2
     },
@@ -3933,7 +5371,14 @@
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.team_size",
+          "value": 1
+        }
+      },
       "priority": "important",
       "cost": 2
     },
@@ -3950,22 +5395,108 @@
         "vocabulary_id": "support_channel",
         "allow_unknown": false
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "9.3b",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.has_support_process",
       "prompt": {
-        "en": "Is there a set way of handling customer questions, or is it ad hoc?"
+        "en": "Do you have a set way of answering customer questions?"
       },
       "input": {
         "type": "boolean"
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "core",
       "cost": 1
     },
@@ -3981,7 +5512,50 @@
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
       "cost": 2
     },
@@ -4016,7 +5590,14 @@
       "input": {
         "type": "boolean"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 1
     },
@@ -4032,7 +5613,14 @@
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
@@ -4073,11 +5661,11 @@
     },
     {
       "id": "10.1c",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.has_automations",
       "prompt": {
-        "en": "Do you have any automations set up already?"
+        "en": "Does anything in the business already run automatically?"
       },
       "help_text": {
         "en": "Automatic emails, order syncing, scheduled posts, anything that runs on its own."
@@ -4101,7 +5689,14 @@
         "type": "multi_select",
         "vocabulary_id": "manual_task"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 1
     },
@@ -4116,33 +5711,47 @@
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "10.4a",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.data_tracked",
       "prompt": {
-        "en": "What numbers do you already track, and where do they live?"
+        "en": "Which numbers do you keep track of, such as sales or costs, and where do you keep them?"
       },
       "input": {
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "identity.stage",
+          "value": "idea"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "10.4b",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.data_exportable",
       "prompt": {
-        "en": "Could you export that data if needed?"
+        "en": "Could you save the numbers you track as a file, such as a spreadsheet, and upload it to ScaleX?"
       },
       "input": {
         "type": "boolean",
@@ -4157,11 +5766,11 @@
     },
     {
       "id": "11.1a",
-      "version": 1,
+      "version": 2,
       "section": "legal",
       "writes_to": "legal.entity_type",
       "prompt": {
-        "en": "What legal form is the business?"
+        "en": "Under what legal form is the business registered?"
       },
       "input": {
         "type": "single_select",
@@ -4174,18 +5783,45 @@
     },
     {
       "id": "11.1b",
-      "version": 1,
+      "version": 2,
       "section": "legal",
       "writes_to": "legal.vat_status",
       "prompt": {
-        "en": "What is your VAT status?"
+        "en": "Is the business registered for VAT?"
       },
       "input": {
         "type": "single_select",
         "vocabulary_id": "vat_status",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "option_labels": {
+          "registered": {
+            "en": "Registered for VAT"
+          },
+          "not_registered": {
+            "en": "Not registered"
+          },
+          "exempt": {
+            "en": "Exempt from VAT"
+          },
+          "below_threshold": {
+            "en": "Below the limit, so not registered"
+          },
+          "not_applicable": {
+            "en": "VAT doesn't apply"
+          },
+          "unsure": {
+            "en": "Unsure"
+          }
+        }
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "eq",
+          "field": "legal.entity_type",
+          "value": "not_registered"
+        }
+      },
       "priority": "important",
       "cost": 1
     },
@@ -4207,20 +5843,39 @@
     },
     {
       "id": "11.1d",
-      "version": 1,
+      "version": 2,
       "section": "legal",
       "writes_to": "legal.has_privacy_policy",
       "prompt": {
-        "en": "Do you have terms and conditions and a privacy policy published?"
+        "en": "Are your terms and conditions and your privacy policy both published online?"
       },
       "input": {
         "type": "boolean",
         "allow_unknown": true
       },
       "condition": {
-        "op": "neq",
-        "field": "presence.type",
-        "value": "physical_only"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "presence.type",
+            "value": "physical_only"
+          },
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "includes",
+                "field": "presence.website_url",
+                "value": "."
+              },
+              {
+                "op": "unanswered",
+                "field": "presence.website_url"
+              }
+            ]
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -4285,11 +5940,11 @@
     },
     {
       "id": "11.2b",
-      "version": 1,
+      "version": 2,
       "section": "legal",
       "writes_to": "legal.biggest_risk",
       "prompt": {
-        "en": "What could stop the business tomorrow?"
+        "en": "What is the one thing most likely to stop the business?"
       },
       "input": {
         "type": "long_text"
@@ -4300,11 +5955,11 @@
     },
     {
       "id": "11.3",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.advertising_restrictions",
       "prompt": {
-        "en": "What advertising or industry restrictions apply in your field, if any?"
+        "en": "Which rules limit what you can sell or how you can advertise, if any?"
       },
       "help_text": {
         "en": "For example age limits, health claims, or regulated products."
@@ -4339,11 +5994,11 @@
     },
     {
       "id": "12.2a",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "positioning.differentiator",
       "prompt": {
-        "en": "What makes you different from them?"
+        "en": "What makes you different from your competitors?"
       },
       "input": {
         "type": "long_text"
@@ -4354,33 +6009,45 @@
     },
     {
       "id": "12.2b",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "positioning.proof",
       "prompt": {
-        "en": "What proof do you have that it's true? Reviews, results, numbers."
+        "en": "What can you show to prove what makes you different, such as reviews, results or numbers?"
       },
       "input": {
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "unknown",
+          "field": "positioning.differentiator"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "12.2c",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "positioning.weakest_point",
       "prompt": {
-        "en": "Where are competitors clearly better than you?"
+        "en": "What do your competitors clearly do better than you?"
       },
       "input": {
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "not",
+        "term": {
+          "op": "unknown",
+          "field": "competitors"
+        }
+      },
       "priority": "important",
       "cost": 2
     },
@@ -4402,11 +6069,11 @@
     },
     {
       "id": "12.3b",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "market.price_sensitivity",
       "prompt": {
-        "en": "Do customers in your market shop mainly on price?"
+        "en": "Do customers in your market mostly choose by price?"
       },
       "input": {
         "type": "boolean",
@@ -4435,11 +6102,11 @@
     },
     {
       "id": "13.2",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.growth_blocker",
       "prompt": {
-        "en": "What is the single biggest thing stopping growth right now?"
+        "en": "What is holding the business back the most right now?"
       },
       "input": {
         "type": "single_select",
@@ -4452,11 +6119,11 @@
     },
     {
       "id": "13.2a",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.growth_blocker_other",
       "prompt": {
-        "en": "In your own words, what is stopping growth?"
+        "en": "In your own words, what is holding the business back?"
       },
       "input": {
         "type": "long_text",
@@ -4481,17 +6148,60 @@
       "input": {
         "type": "long_text"
       },
-      "condition": null,
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "revenue.generates_revenue",
+                  "value": "not_launched"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
+          }
+        ]
+      },
       "priority": "important",
       "cost": 2
     },
     {
       "id": "13.3b",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.what_failed",
       "prompt": {
-        "en": "What failed, and why do you think it failed?"
+        "en": "Which of the things you tried didn't work, and why do you think that is?"
       },
       "input": {
         "type": "long_text",
@@ -4516,17 +6226,72 @@
         "type": "long_text",
         "allow_unknown": true
       },
-      "condition": null,
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "or",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "yes"
+              },
+              {
+                "op": "eq",
+                "field": "revenue.generates_revenue",
+                "value": "previously"
+              },
+              {
+                "op": "and",
+                "terms": [
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "idea"
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "identity.stage",
+                      "value": "preparing_to_launch"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "unknown",
+              "field": "goals.previous_attempts"
+            }
+          }
+        ]
+      },
       "priority": "important",
       "cost": 1
     },
     {
       "id": "13.4",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.expansion_plans",
       "prompt": {
-        "en": "Are you planning any of these?"
+        "en": "Which of these are you planning, if any?"
       },
       "input": {
         "type": "multi_select",

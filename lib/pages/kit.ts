@@ -180,7 +180,8 @@ export function pageKit(facts: KitFacts): PageKit {
   const name = clean(facts.name);
   const description = clean(facts.description);
   const type = clean(facts.business_type);
-  const website = clean(facts.website);
+  // "none" (2.1.2.1) is no address: a web address has a dot in it.
+  const website = facts.website?.includes(".") ? clean(facts.website) : null;
 
   const short = description === null ? null : shortLine(description);
   const handle = name === null ? null : usernameIdea(name);

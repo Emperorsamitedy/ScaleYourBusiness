@@ -91,27 +91,32 @@ describe("choosing an area", () => {
     expect(state.question?.section).toBe("identity");
   });
 
-  it("an area whose rest waits on revenue reads blocked, needing revenue", async () => {
-    // Channels: 7.4 and 7.5 are unconditional; 7.1 waits on
-    // revenue.generates_revenue, 7.3a/b on the channel list 7.1 writes.
-    for (let guard = 0; guard < 3; guard++) {
-      const s = await getIntakeState(accountId, profileId, undefined, "channels");
-      const q = s.question;
-      if (!q || q.section !== "channels") break;
-      await submitAnswer(accountId, profileId, q.id, { kind: "unknown" }, "channels");
+  it("an area whose rest waits on another area reads blocked, needing that area", async () => {
+    // Legal: six questions are open from the start; 11.1d waits on how the
+    // business is run (presence), 11.1e on its customer contacts.
+    const answers = [
+      ["11.1a", { kind: "unknown" }],
+      ["11.1b", { kind: "value", wire: "unsure" }],
+      ["11.1c", { kind: "unknown" }],
+      ["11.2a", { kind: "unknown" }],
+      ["11.2b", { kind: "value", wire: "The kiln breaking down" }],
+      ["11.3", { kind: "unknown" }],
+    ] as const;
+    for (const [id, action] of answers) {
+      await submitAnswer(accountId, profileId, id, action, "legal");
     }
     const state = await getIntakeState(accountId, profileId);
-    expect(state.areas.find((a) => a.section === "channels")).toMatchObject({
+    expect(state.areas.find((a) => a.section === "legal")).toMatchObject({
       status: "blocked",
-      needs: "revenue",
-      answered: 2,
+      needs: "presence",
+      answered: 6,
       open: 0,
     });
   });
 
   it("a blocked area has nothing to ask, so the default question stands", async () => {
     const before = await getIntakeState(accountId, profileId);
-    const state = await getIntakeState(accountId, profileId, undefined, "channels");
+    const state = await getIntakeState(accountId, profileId, undefined, "legal");
     expect(state.question?.id).toBe(before.question?.id);
   });
 

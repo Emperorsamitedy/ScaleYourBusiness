@@ -162,7 +162,8 @@ export async function runSiteChecks(
     !site ||
     site.status !== "answered" ||
     typeof site.value !== "string" ||
-    site.value.trim() === ""
+    // "none" (2.1.2.1) is no address: a web address has a dot in it.
+    !site.value.includes(".")
   ) {
     return { reason: NO_WEBSITE_REASON };
   }

@@ -1,15 +1,15 @@
 {
-  "about": "German words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "German words for question bank 1.12.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.11.0",
+  "bank_version": "1.12.0",
   "questions": {
     "1.1": { "prompt": "Wie heißt das Unternehmen?" },
     "1.1b": {
-      "prompt": "In welchem Land ist das Unternehmen tätig?",
+      "prompt": "In welchem Land hat das Unternehmen seinen Sitz?",
       "help_text": "Davon hängen Steuern, Werberegeln und Datenschutzpflichten ab."
     },
     "1.1c": {
-      "prompt": "In welche Länder verkaufen Sie?",
+      "prompt": "In welche Länder verkaufen Sie oder möchten Sie verkaufen?",
       "help_text": "Wo Ihre Kunden sind, wenn nicht nur dort, wo das Unternehmen tätig ist. Anzeigen werden dort gezeigt, und Beiträge gehen zu deren Tageszeit raus. Nennen Sie jedes Land, durch Kommas getrennt."
     },
     "1.2": { "prompt": "Um welche Art von Unternehmen handelt es sich?" },
@@ -20,17 +20,17 @@
       "help_text": "Wählen Sie alles aus, was zutrifft."
     },
     "1.4a": { "prompt": "Was verkauft das Unternehmen sonst noch?" },
-    "1.4.4": { "prompt": "Was davon bringt am meisten Geld ein?" },
+    "1.4.4": { "prompt": "Was von dem, was Sie verkaufen, bringt am meisten Geld ein?" },
     "1.5": { "prompt": "In welcher Phase befindet sich das Unternehmen gerade?" },
     "1.5b": {
       "prompt": "Seit wann ist das Unternehmen tätig?",
-      "help_text": "Ein ungefährer Monat genügt."
+      "help_text": "Der Monat, in dem Sie zum ersten Mal Kunden bedient oder Bestellungen angenommen haben. Ein ungefährer Monat genügt."
     },
     "1.5c": {
       "prompt": "An welchem Tag hat das Unternehmen zum ersten Mal für Kunden geöffnet?",
       "help_text": "Tage davor, etwa als der Shop noch hinter seinem Passwort lag, zählen nicht als Tage ohne Verkäufe."
     },
-    "1.5.1": { "prompt": "Worauf liegt Ihr Schwerpunkt gerade?" },
+    "1.5.1": { "prompt": "Worauf konzentrieren Sie sich im Unternehmen gerade?" },
     "1.5.1a": { "prompt": "Worauf liegt Ihr Schwerpunkt gerade sonst noch?" },
     "1.6": { "prompt": "Wie viele Personen arbeiten im Unternehmen, Sie selbst eingeschlossen?" },
     "1.6a": {
@@ -43,10 +43,13 @@
         "large": "Ein größeres Unternehmen"
       }
     },
-    "2.1": { "prompt": "Ist das Unternehmen online, stationär oder beides?" },
+    "2.1": {
+      "prompt": "Arbeitet das Unternehmen online, an einem festen Ort oder beides?",
+      "help_text": "Ein fester Ort ist ein Laden, ein Büro, eine Werkstatt oder jeder andere Ort, an dem Sie arbeiten."
+    },
     "2.1.1.1": { "prompt": "Wie viele Standorte vor Ort gibt es?" },
-    "2.1.1.2": { "prompt": "Was für ein Standort ist es?" },
-    "2.1.1.3": { "prompt": "Kommen Kunden an diesen Standort?" },
+    "2.1.1.2": { "prompt": "Was für ein Ort ist Ihr Hauptstandort?" },
+    "2.1.1.3": { "prompt": "Kommen Kunden persönlich an Ihren Standort?" },
     "2.1.1.7": {
       "prompt": "Wie sind die Öffnungszeiten?",
       "help_text": "Pro Tag, so wie Sie es an die Tür schreiben würden – z. B. Mo–Do 20:00–01:00, Fr–Sa 18:00–02:00, So geschlossen."
@@ -58,19 +61,31 @@
     "2.1.1.8": {
       "prompt": "Was begrenzt, wie viel Sie bedienen können? Zum Beispiel Sitzplätze, Termine pro Tag oder Lagerfläche."
     },
-    "2.1.2.1": { "prompt": "Wie lautet die Adresse Ihrer Website?" },
+    "2.1.2.1": {
+      "prompt": "Wie lautet die Adresse Ihrer Website, falls Sie eine haben?",
+      "help_text": "Wenn Sie keine Website haben, schreiben Sie „keine“."
+    },
     "2.1.2.2": { "prompt": "Können Kunden direkt auf der Website kaufen?" },
-    "2.1.2.4": { "prompt": "Auf welchen Plattformen verkaufen oder veröffentlichen Sie?" },
-    "2.2.1": { "prompt": "Verkaufen Sie lokal, national oder international?" },
+    "2.1.2.4": { "prompt": "Was davon nutzen Sie für Ihre Website oder für den Onlineverkauf?" },
+    "2.2.1": {
+      "prompt": "Verkaufen Sie nur in Ihrer Umgebung, im ganzen Land oder auch in anderen Ländern?"
+    },
     "2.2.3": { "prompt": "Wofür ist die Website hauptsächlich da?" },
     "3.1": {
       "prompt": "Listen Sie auf, was das Unternehmen verkauft.",
       "help_text": "Tragen Sie jedes Produkt und jede Dienstleistung ein. Sie können mit den wichtigsten beginnen und später weitere ergänzen."
     },
-    "3.2": { "prompt": "Was verkauft sich am besten?" },
-    "3.3": { "prompt": "Was hat die beste Gewinnmarge?" },
-    "3.4": { "prompt": "Was möchten Sie am meisten ausbauen?" },
-    "1.4.1.2": { "prompt": "Führen Sie einen Lagerbestand für Ihre physischen Produkte?" },
+    "3.2": {
+      "prompt": "Welches Ihrer Produkte oder welche Ihrer Dienstleistungen verkauft sich am besten?"
+    },
+    "3.3": {
+      "prompt": "Welches Ihrer Produkte oder welche Ihrer Dienstleistungen hat die beste Gewinnmarge?",
+      "help_text": "Die Gewinnmarge ist der Teil des Preises, der nach Abzug Ihrer Kosten übrig bleibt."
+    },
+    "3.4": {
+      "prompt": "Bei welchem Produkt oder welcher Dienstleistung möchten Sie am liebsten wachsen?"
+    },
+    "1.4.1.2": { "prompt": "Halten Sie von Ihren physischen Produkten einen Lagerbestand?" },
     "1.4.1.2.1a": { "prompt": "Wie behalten Sie Ihren Lagerbestand im Blick?" },
     "1.4.1.2.1b": { "prompt": "Wie oft füllen Sie Ihren Bestand auf?" },
     "1.4.1.2.1c": { "prompt": "Welche Produkte sind am häufigsten ausverkauft?" },
@@ -86,60 +101,82 @@
     "1.4.1.2.2": {
       "prompt": "Wie gelangen die Produkte zu den Kunden, wenn Sie keinen Lagerbestand führen?"
     },
-    "1.4.1.3": { "prompt": "Wer beliefert Sie mit Ihren Produkten?" },
+    "1.4.1.3": {
+      "prompt": "Wer liefert Ihnen Ihre Produkte oder das Material, aus dem Sie sie herstellen?"
+    },
     "1.4.1.4": { "prompt": "Stellen Sie die Produkte selbst her oder passen Sie sie selbst an?" },
     "1.4.1.4a": { "prompt": "Wie viel können Sie pro Woche produzieren?" },
     "1.4.1.4b": { "prompt": "Was bremst die Produktion am meisten?" },
-    "1.4.1.5": { "prompt": "Versenden Sie Produkte an Kunden?" },
-    "1.4.1.5a": { "prompt": "Welche Versanddienstleister nutzen Sie?" },
+    "1.4.1.5y": {
+      "prompt": "Ihr Lieferant schickt die Produkte per Post oder Paketdienst an Ihre Kunden, richtig?"
+    },
+    "1.4.1.5": {
+      "prompt": "Kommen Ihre Produkte per Post oder Paketdienst zu den Kunden, egal wer sie verschickt?"
+    },
+    "1.4.1.5a": { "prompt": "Welche Paketdienste befördern Ihre Sendungen?" },
     "1.4.1.5b": { "prompt": "Wer zahlt den Versand?" },
     "1.4.1.5c": {
       "prompt": "Was läuft bei Retouren oder bei verlorenen und beschädigten Paketen schief, falls überhaupt etwas?"
     },
-    "1.4.1.6": { "prompt": "Liefern Sie vor Ort selbst aus?" },
+    "1.4.1.6": {
+      "prompt": "Bringen Sie oder Ihre Mitarbeiter Produkte selbst zu Kunden in der Umgebung?"
+    },
     "1.4.1.6a": { "prompt": "Was sind die größten Probleme bei der Auslieferung vor Ort?" },
     "1.4.2.2": {
       "prompt": "Beschreiben Sie Schritt für Schritt, wie eine Dienstleistung erbracht wird – vom ersten Kontakt bis zum Abschluss."
     },
     "1.4.2.3": { "prompt": "Buchen Kunden Termine?" },
-    "1.4.2.3a": { "prompt": "Wie wird gebucht, und mit welchem Tool?" },
+    "1.4.2.3a": { "prompt": "Wie buchen Ihre Kunden, und mit welchem Tool?" },
     "1.4.2.3b": { "prompt": "Wie viele Termine können Sie pro Woche bewältigen?" },
     "1.4.2.3c": {
       "prompt": "Wie groß ist das Problem mit nicht wahrgenommenen Terminen und kurzfristigen Absagen, falls überhaupt?"
     },
     "1.4.2.4": {
-      "prompt": "Könnte jemand anderes die Dienstleistung erbringen, wenn Sie ausfallen?",
+      "prompt": "Wie leicht könnte jemand anderes die Arbeit für Ihre Kunden übernehmen, wenn Sie ausfallen?",
       "help_text": "Das ist eines der größten Risiken in einem Dienstleistungsunternehmen."
     },
     "1.4.2.5": { "prompt": "Wie sorgen Sie für eine gleichbleibende Servicequalität?" },
     "1.4.3.1": { "prompt": "Welche Art von digitalem Produkt ist es?" },
-    "1.4.3.2": { "prompt": "In welcher Phase ist das Produkt?" },
-    "1.4.3.4a": { "prompt": "Wie viele Personen sind registriert?" },
-    "1.4.3.4b": { "prompt": "Wie viele davon zahlen?" },
-    "1.4.3.4c": { "prompt": "Wie hoch ist Ihre monatliche Kündigungsrate, falls Sie sie kennen?" },
+    "1.4.3.2": { "prompt": "In welcher Phase ist Ihr digitales Produkt?" },
+    "1.4.3.4a": {
+      "prompt": "Wie viele Personen haben sich für Ihr digitales Produkt registriert?"
+    },
+    "1.4.3.4b": { "prompt": "Wie viele Personen zahlen für Ihr digitales Produkt?" },
+    "1.4.3.4c": { "prompt": "Wie viel Prozent der zahlenden Nutzer kündigen ungefähr pro Monat?" },
     "1.4.3.4d": { "prompt": "Aus welchen Gründen wird meistens gekündigt?" },
-    "1.4.3.5a": { "prompt": "Worauf basiert es technisch, und wo wird es gehostet?" },
+    "1.4.3.5a": { "prompt": "Womit ist Ihr digitales Produkt gebaut, und wo läuft es?" },
     "1.4.3.5b": {
       "prompt": "Welche Fehler oder fehlenden Funktionen bremsen das Wachstum, falls es welche gibt?"
+    },
+    "4.1y": {
+      "prompt": "Es kommt noch kein Geld in das Unternehmen, richtig?",
+      "help_text": "Jeder Verkauf zählt, auch wenn das Unternehmen noch keinen Gewinn macht.",
+      "option_labels": {
+        "not_launched": "Noch keine Verkäufe",
+        "yes": "Es kommt schon Geld herein",
+        "previously": "Früher ja, jetzt nicht mehr"
+      }
     },
     "4.1": {
       "prompt": "Kommt derzeit Geld in das Unternehmen?",
       "help_text": "Jeder Verkauf zählt, auch wenn das Unternehmen noch keinen Gewinn macht."
     },
-    "4.1a": { "prompt": "Wie hoch ist Ihr Umsatz ungefähr pro Monat?" },
+    "4.1a": {
+      "prompt": "Wie viel Geld bringen Ihre Verkäufe ungefähr pro Monat ein, vor Abzug aller Kosten?"
+    },
     "4.1b": { "prompt": "Wie viele Verkäufe oder Bestellungen haben Sie pro Monat?" },
     "4.1c": { "prompt": "Wächst Ihr Umsatz, ist er stabil oder geht er zurück?" },
-    "4.1d": { "prompt": "Welcher Anteil Ihrer Kunden kauft ungefähr erneut?" },
+    "4.1d": { "prompt": "Wie viel Prozent Ihrer Kunden kaufen ungefähr noch einmal bei Ihnen?" },
     "4.1e": {
-      "prompt": "Was war Ihr bester und was Ihr schlechtester Monat, und wie viel ungefähr?",
+      "prompt": "In welchem Monat kam am meisten und in welchem am wenigsten Geld herein, und wie viel jeweils ungefähr?",
       "help_text": "So habe ich zwei Anhaltspunkte, auch ohne vollständige Unterlagen."
     },
-    "4.1f": { "prompt": "Ist das Unternehmen saisonabhängig?" },
-    "4.1n1": { "prompt": "Was fehlt noch, bevor Sie mit dem Verkauf beginnen können?" },
+    "4.1f": { "prompt": "Wie stark schwanken Ihre Verkäufe mit den Jahreszeiten?" },
+    "4.1n1": { "prompt": "Was muss noch passieren, bevor die ersten Verkäufe kommen können?" },
     "4.1n2": { "prompt": "Wie wollen Sie Ihre ersten Kunden gewinnen?" },
     "4.1p": { "prompt": "Warum nimmt das Unternehmen kein Geld mehr ein?" },
-    "4.2a": { "prompt": "Wie bezahlen Ihre Kunden?" },
-    "4.2b": { "prompt": "Welchen Zahlungsanbieter nutzen Sie?" },
+    "4.2a": { "prompt": "Welche Zahlungsarten akzeptieren Sie?" },
+    "4.2b": { "prompt": "Welche Firma wickelt Ihre Onlinezahlungen ab?" },
     "4.2c": { "prompt": "Wie sieht Ihre Regelung für Rückerstattungen aus?" },
     "4.3a": { "prompt": "Haben Sie Ihre Preise geändert? Was hat sich geändert, und warum?" },
     "4.3b": { "prompt": "Halten Sie Ihre Preise für zu niedrig, zu hoch oder etwa richtig?" },
@@ -148,15 +185,16 @@
       "help_text": "Miete, Gehälter, Software, Versicherungen, Kredite, Abonnements und so weiter."
     },
     "5.2": {
-      "prompt": "Welche Kosten steigen, wenn Sie mehr verkaufen – über die Lieferkosten hinaus, die Sie bereits pro Produkt angegeben haben?"
+      "prompt": "Welche Kosten steigen, wenn Sie mehr verkaufen, abgesehen von dem, was jedes Produkt oder jede Dienstleistung Sie kostet, zum Beispiel Kartengebühren oder Verpackung?",
+      "help_text": "Lassen Sie weg, was in den Kosten pro Produkt schon enthalten ist."
     },
     "5.3a": {
-      "prompt": "Wie hoch ist Ihre Bruttomarge?",
-      "help_text": "Der Prozentsatz jedes Verkaufs, der nach den direkten Kosten seiner Erbringung übrig bleibt. Wenn Sie ihn nie berechnet haben, sagen Sie, dass Sie ihn nicht kennen."
+      "prompt": "Wie viel Prozent bleiben von jedem Verkauf übrig, nachdem die direkten Kosten des Verkauften abgezogen sind?",
+      "help_text": "Das ist Ihre Bruttomarge. Rechnen Sie Fixkosten wie die Miete nicht mit. Wenn Sie sie nie berechnet haben, sagen Sie, dass Sie es nicht wissen."
     },
-    "5.3b": { "prompt": "Haben Sie Probleme mit dem Cashflow oder mit Kunden, die spät zahlen?" },
+    "5.3b": { "prompt": "Ist das Geld manchmal knapp, oder zahlen Kunden zu spät?" },
     "5.3c": {
-      "prompt": "Wie hoch sind die Schulden oder Finanzierungen, die das Unternehmen trägt?",
+      "prompt": "Wie viel muss das Unternehmen noch zurückzahlen, zum Beispiel an Darlehen, Krediten oder Investorengeld?",
       "help_text": "Geben Sie 0 ein, wenn es keine gibt. Kredite, Kreditlinien, „Jetzt kaufen, später zahlen“ für den Lagerbestand, zurückzuzahlendes Geld von Investoren."
     },
     "5.3d": { "prompt": "Wo wird Ihrer Meinung nach Geld verschwendet?" },
@@ -173,31 +211,41 @@
     },
     "6.1a": { "prompt": "Verkaufen Sie an Privatpersonen, an Unternehmen oder an beide?" },
     "6.1b": { "prompt": "Welches Problem wollen Kunden lösen, wenn sie zu Ihnen kommen?" },
-    "6.1c": { "prompt": "Was lässt Menschen vor dem Kauf zögern?" },
+    "6.1c": { "prompt": "Was könnte Menschen zögern lassen, bei Ihnen zu kaufen?" },
     "6.1d": {
       "prompt": "Beschreiben Sie Ihre typischen Kundinnen und Kunden. Alter, Ort, alles, was relevant ist."
     },
-    "6.1e": { "prompt": "Welche Art von Firmen kauft bei Ihnen, und wer entscheidet?" },
+    "6.1e": {
+      "prompt": "An welche Art von Firmen verkaufen Sie, und wer entscheidet dort über den Kauf?"
+    },
     "6.1f": {
       "prompt": "Von den Deals, die Sie mit anderen Unternehmen anstreben: Wie viel Prozent gewinnen Sie ungefähr?",
       "help_text": "Ein grober Anteil genügt: Wenn Sie etwa einen von vier gewinnen, sind das 25. Ihre Pipeline gewichtet damit offene Deals, bis genug eigene abgeschlossene vorliegen, um es selbst zu messen."
     },
-    "6.2": { "prompt": "Gibt es klar unterschiedliche Kundengruppen?" },
+    "6.2": {
+      "prompt": "Welche klar unterschiedlichen Arten von Kunden bedienen Sie oder möchten Sie bedienen, falls es solche gibt?"
+    },
     "6.3a": { "prompt": "Wie finden Kunden Sie normalerweise?" },
-    "6.3b": { "prompt": "Wie lange brauchen sie für die Kaufentscheidung?" },
+    "6.3b": {
+      "prompt": "Wie lange brauchen Kunden normalerweise, um sich für einen Kauf zu entscheiden?"
+    },
     "6.3c": { "prompt": "Empfehlen Kunden Sie weiter?" },
     "6.4": {
       "prompt": "Führen Sie irgendwo eine Liste mit Kundenkontakten?",
       "help_text": "Auch eine Tabelle zählt."
     },
-    "6.4a": { "prompt": "Wie viele Kontakte ungefähr?" },
+    "6.4a": { "prompt": "Wie viele Personen stehen ungefähr auf Ihrer Kontaktliste?" },
     "6.4b": {
-      "prompt": "Dürfen Sie diesen Kontakten Marketing-E-Mails senden?",
+      "prompt": "Haben die Personen auf Ihrer Kontaktliste zugestimmt, Marketing-E-Mails von Ihnen zu bekommen?",
       "help_text": "Das ist rechtlich wichtig, bevor irgendetwas versendet wird."
     },
-    "7.1": { "prompt": "Woher kommen Ihre Verkäufe?" },
-    "7.3a": { "prompt": "Was ist Ihr wichtigster Vertriebskanal?" },
-    "7.3b": { "prompt": "Welcher Kanal bleibt hinter den Erwartungen zurück?" },
+    "7.1": {
+      "prompt": "Über welche Kanäle verkaufen Sie, zum Beispiel Ihre Website, einen Laden oder soziale Medien?"
+    },
+    "7.3a": { "prompt": "Welcher Ihrer Vertriebskanäle bringt die meisten Verkäufe?" },
+    "7.3b": {
+      "prompt": "Über welchen Ihrer Vertriebskanäle verkaufen Sie weniger, als Sie sollten?"
+    },
     "7.4": {
       "prompt": "Was passiert zwischen dem Moment, in dem jemand zum ersten Mal von Ihnen hört, und der tatsächlichen Zahlung?"
     },
@@ -210,41 +258,59 @@
       "prompt": "Wie viel möchten Sie höchstens in einem Monat für Werbung ausgeben?",
       "help_text": "Eine Obergrenze, kein Ziel. ScaleX schlägt nie vor, ein Werbebudget darüber hinaus zu erhöhen."
     },
-    "8.1b": { "prompt": "Auf welchen Plattformen werben Sie?" },
+    "8.1b": { "prompt": "Auf welchen Plattformen werben Sie, oder haben Sie früher geworben?" },
     "8.1c": { "prompt": "Was kostet Sie ein Verkauf über Werbung ungefähr?" },
     "8.1d": {
       "prompt": "Was ist passiert, als Sie früher geworben haben, und warum haben Sie aufgehört?"
     },
     "8.1e": {
-      "prompt": "Veröffentlichen Sie irgendwo Inhalte?",
+      "prompt": "Veröffentlichen Sie für das Unternehmen etwas im Internet, zum Beispiel Fotos, Videos oder Artikel?",
       "help_text": "Social Media, Videos, ein Blog, ein Newsletter – alles, was Sie selbst veröffentlichen."
     },
     "8.1f": { "prompt": "Wie oft posten Sie?" },
-    "8.1g": { "prompt": "Welche Inhalte haben bisher am besten funktioniert?" },
+    "8.1g": { "prompt": "Welcher Ihrer Beiträge kam bisher am besten an?" },
     "8.1h": {
-      "prompt": "Welche Social-Media-Konten hat das Unternehmen? Bitte geben Sie die Nutzernamen an."
+      "prompt": "Welche Social-Media-Konten hat das Unternehmen, falls es welche hat? Bitte geben Sie auch die Namen an."
     },
-    "8.2a": { "prompt": "Haben Sie ein Logo und Markenfarben?" },
+    "8.2a": { "prompt": "Haben Sie sowohl ein Logo als auch Markenfarben?" },
     "8.2b": {
       "prompt": "Wenn Sie in einem Satz sagen müssten, warum man Sie wählen sollte – wie würde er lauten?"
     },
     "8.2c": { "prompt": "Was sollen Kunden bei Ihrer Marke empfinden?" },
-    "8.2d": { "prompt": "Wer ist das Gesicht des Unternehmens, falls es jemanden gibt?" },
+    "8.2d": {
+      "prompt": "Wer ist auf Fotos und in Videos als Gesicht des Unternehmens zu sehen, falls es jemanden gibt?"
+    },
     "8.3a": {
-      "prompt": "Sammeln Sie E-Mail-Adressen oder Leads von Personen, die nicht sofort kaufen?"
+      "prompt": "Sammeln Sie Kontaktdaten von Personen, die Interesse haben, aber noch nichts gekauft haben?"
     },
     "8.3b": {
       "prompt": "Wo kann man Bewertungen oder Erfahrungsberichte über Sie lesen, falls irgendwo?"
     },
+    "9.1y": {
+      "prompt": "Das Unternehmen hat noch nicht geöffnet, richtig?",
+      "option_labels": {
+        "being_set_up": "Noch im Aufbau",
+        "operating": "Es ist geöffnet",
+        "paused": "Es ruht gerade"
+      }
+    },
+    "9.1z": {
+      "prompt": "Das Unternehmen pausiert derzeit, richtig?",
+      "option_labels": {
+        "paused": "Pausiert",
+        "operating": "Es ist geöffnet",
+        "seasonal": "Es öffnet nur in der Saison"
+      }
+    },
     "9.1": { "prompt": "Läuft das Unternehmen gerade normal?" },
     "9.1a": { "prompt": "Beschreiben Sie einen normalen Arbeitstag im Unternehmen." },
-    "9.1b": { "prompt": "Was kostet jede Woche die meiste Zeit?" },
+    "9.1b": { "prompt": "Welche Arbeit kostet im Unternehmen jede Woche die meiste Zeit?" },
     "9.1c": { "prompt": "Was geht am häufigsten schief?" },
     "9.2": { "prompt": "Wer arbeitet im Unternehmen, und mit welchen Aufgaben?" },
     "9.2b": { "prompt": "Womit verbringen Sie persönlich die meiste Zeit?" },
     "9.3a": { "prompt": "Wie kontaktieren Kunden Sie, wenn sie ein Problem haben?" },
     "9.3b": {
-      "prompt": "Gibt es einen festen Ablauf für Fragen von Kunden, oder geschieht das spontan?"
+      "prompt": "Haben Sie eine feste Vorgehensweise, um Fragen von Kunden zu beantworten?"
     },
     "9.3c": { "prompt": "Wonach fragen Kunden am häufigsten?" },
     "9.3d": { "prompt": "Worüber beschweren sich Kunden am häufigsten?" },
@@ -260,19 +326,35 @@
     },
     "10.1b": { "prompt": "Für welche dieser Bereiche haben Sie bereits ein Tool?" },
     "10.1c": {
-      "prompt": "Haben Sie bereits Automatisierungen eingerichtet?",
+      "prompt": "Läuft im Unternehmen schon etwas automatisch?",
       "help_text": "Automatische E-Mails, Bestellsynchronisierung, geplante Beiträge – alles, was von selbst läuft."
     },
     "10.2": { "prompt": "Welche dieser Aufgaben erledigen Sie noch von Hand?" },
     "10.3": { "prompt": "Wenn morgen eine Aufgabe verschwinden könnte, welche wäre es?" },
-    "10.4a": { "prompt": "Welche Zahlen verfolgen Sie bereits, und wo werden sie festgehalten?" },
-    "10.4b": { "prompt": "Könnten Sie diese Daten bei Bedarf exportieren?" },
-    "11.1a": { "prompt": "Welche Rechtsform hat das Unternehmen?" },
-    "11.1b": { "prompt": "Wie ist Ihr Umsatzsteuerstatus?" },
+    "10.4a": {
+      "prompt": "Welche Zahlen halten Sie fest, zum Beispiel Verkäufe oder Kosten, und wo?"
+    },
+    "10.4b": {
+      "prompt": "Könnten Sie die Zahlen, die Sie festhalten, als Datei speichern, zum Beispiel als Tabelle, und bei ScaleX hochladen?"
+    },
+    "11.1a": { "prompt": "In welcher Rechtsform ist das Unternehmen angemeldet?" },
+    "11.1b": {
+      "prompt": "Ist das Unternehmen für die Umsatzsteuer registriert?",
+      "option_labels": {
+        "registered": "Für die Umsatzsteuer registriert",
+        "not_registered": "Nicht registriert",
+        "exempt": "Von der Umsatzsteuer befreit",
+        "below_threshold": "Unter der Grenze, daher nicht registriert (Kleinunternehmer)",
+        "not_applicable": "Umsatzsteuer betrifft uns nicht",
+        "unsure": "Unsicher"
+      }
+    },
     "11.1c": {
       "prompt": "Welche Lizenzen, Genehmigungen oder Versicherungen braucht das Unternehmen für den Betrieb, falls überhaupt?"
     },
-    "11.1d": { "prompt": "Haben Sie AGB und eine Datenschutzerklärung veröffentlicht?" },
+    "11.1d": {
+      "prompt": "Sind Ihre AGB und Ihre Datenschutzerklärung beide online veröffentlicht?"
+    },
     "11.1e": {
       "prompt": "Welche Postanschrift soll in der Fußzeile Ihrer Marketing-E-Mails stehen?",
       "help_text": "In den USA und in Kanada ist in jeder Marketing-E-Mail eine echte Postanschrift vorgeschrieben; anderswo ist sie gute Praxis. Ein Postfach, das Sie regelmäßig leeren, ist in Ordnung."
@@ -280,27 +362,31 @@
     "11.2a": {
       "prompt": "Ohne welche einzelne Plattform oder welches Konto könnte das Unternehmen nicht überleben, falls es so etwas gibt?"
     },
-    "11.2b": { "prompt": "Was könnte das Unternehmen morgen zum Stillstand bringen?" },
+    "11.2b": { "prompt": "Was könnte das Unternehmen am ehesten zum Stillstand bringen?" },
     "11.3": {
-      "prompt": "Welche Werbe- oder Branchenbeschränkungen gelten in Ihrem Bereich, falls überhaupt?",
+      "prompt": "Welche Regeln schränken ein, was Sie verkaufen oder wie Sie werben dürfen, falls es welche gibt?",
       "help_text": "Zum Beispiel Altersgrenzen, Gesundheitsversprechen oder regulierte Produkte."
     },
     "12.1": {
       "prompt": "Wer sind Ihre wichtigsten Wettbewerber?",
       "help_text": "Namen und Links genügen für den Anfang. Den Rest recherchiere ich."
     },
-    "12.2a": { "prompt": "Was unterscheidet Sie von ihnen?" },
-    "12.2b": { "prompt": "Welche Belege haben Sie dafür? Bewertungen, Ergebnisse, Zahlen." },
-    "12.2c": { "prompt": "Wo sind Wettbewerber eindeutig besser als Sie?" },
+    "12.2a": { "prompt": "Was unterscheidet Sie von Ihren Wettbewerbern?" },
+    "12.2b": {
+      "prompt": "Womit können Sie belegen, was Sie anders macht, zum Beispiel mit Bewertungen, Ergebnissen oder Zahlen?"
+    },
+    "12.2c": { "prompt": "Was machen Ihre Wettbewerber eindeutig besser als Sie?" },
     "12.3a": { "prompt": "Wächst die Nachfrage in Ihrem Markt, ist sie stabil oder schrumpft sie?" },
-    "12.3b": { "prompt": "Kaufen die Kunden in Ihrem Markt vor allem nach dem Preis?" },
+    "12.3b": { "prompt": "Entscheiden die Kunden in Ihrem Markt meist nach dem Preis?" },
     "13.1": { "prompt": "Was möchten Sie in den nächsten 3, 6 und 12 Monaten erreichen?" },
-    "13.2": { "prompt": "Was ist derzeit das größte Hindernis für Ihr Wachstum?" },
-    "13.2a": { "prompt": "Was bremst Ihr Wachstum, in Ihren eigenen Worten?" },
+    "13.2": { "prompt": "Was bremst das Unternehmen im Moment am meisten?" },
+    "13.2a": { "prompt": "Was bremst das Unternehmen, in Ihren eigenen Worten?" },
     "13.3a": { "prompt": "Was haben Sie bereits versucht, um das Unternehmen wachsen zu lassen?" },
-    "13.3b": { "prompt": "Was ist gescheitert, und warum ist es Ihrer Meinung nach gescheitert?" },
+    "13.3b": {
+      "prompt": "Was von dem, was Sie versucht haben, hat nicht funktioniert, und woran lag es Ihrer Meinung nach?"
+    },
     "13.3c": { "prompt": "Was sollte auf keinen Fall noch einmal versucht werden, falls etwas?" },
-    "13.4": { "prompt": "Planen Sie etwas davon?" },
+    "13.4": { "prompt": "Was davon planen Sie, falls überhaupt etwas?" },
     "13.5": {
       "prompt": "Was sollte das Unternehmen niemals tun, unabhängig von den Ergebnissen?",
       "help_text": "Tonfall, Taktiken, Plattformen, Rabatte. Ich behandle das als feste Grenzen."
@@ -321,14 +407,14 @@
         "kind": "Welche Art ist es?",
         "description": "Kurzbeschreibung",
         "price": "Preis",
-        "price_model": "Wie wird abgerechnet?",
-        "cost_to_deliver": "Was kostet Sie die Lieferung einer Einheit?",
+        "price_model": "Zahlen Kunden einmalig, per Abonnement oder anders?",
+        "cost_to_deliver": "Was kostet es Sie, eine Einheit einzukaufen, herzustellen oder zu erbringen, einschließlich Versand, den Sie zahlen?",
         "margin_stated": "Gewinnmarge, falls bekannt (%)",
-        "volume_period": "Wie viele verkaufen Sie ungefähr pro Monat?",
-        "purchase_type": "Einmalkauf, Abo-Kauf oder Wiederholungskauf?",
-        "lifecycle": "Status",
+        "volume_period": "Wie viele verkaufen Sie ungefähr pro Monat? Geben Sie 0 ein, wenn noch keine.",
+        "purchase_type": "Kaufen Kunden es einmal oder immer wieder?",
+        "lifecycle": "Verkaufen Sie es derzeit?",
         "main_customer_segment": "Wer kauft das hauptsächlich?",
-        "problems": "Gibt es Probleme mit diesem Angebot?"
+        "problems": "Welche Probleme gibt es damit, falls es welche gibt?"
       }
     },
     "supplier": {
@@ -338,11 +424,11 @@
         "country": "Land",
         "supplies_offers": "Welche Produkte werden geliefert?",
         "purchase_price": "Üblicher Einkaufspreis",
-        "moq": "Mindestbestellmenge",
-        "lead_time_days": "Lieferzeit in Tagen",
-        "payment_terms": "Zahlungsbedingungen",
+        "moq": "Kleinste Menge, die Sie bestellen können",
+        "lead_time_days": "Tage von Ihrer Bestellung bis zur Ankunft",
+        "payment_terms": "Wann Sie zahlen müssen",
         "reliability_issues": "Gibt es Probleme mit der Zuverlässigkeit?",
-        "has_alternative": "Haben Sie dafür einen alternativen Lieferanten?",
+        "has_alternative": "Haben Sie einen anderen Lieferanten, der diesen ersetzen könnte?",
         "import_duties_apply": "Fallen Einfuhrzölle oder Zollgebühren an?"
       }
     },
@@ -354,8 +440,8 @@
         "monthly_sales": "Verkäufe pro Monat über diesen Kanal",
         "revenue_monthly": "Umsatz pro Monat über diesen Kanal",
         "cost_monthly": "Was kostet dieser Kanal pro Monat?",
-        "monthly_leads": "Leads pro Monat",
-        "conversion_rate": "Konversionsrate (%)",
+        "monthly_leads": "Interessenten pro Monat",
+        "conversion_rate": "Interessenten, die kaufen (%)",
         "effort_level": "Wie viel Aufwand erfordert er?",
         "customer_quality": "Qualität der Kunden aus diesem Kanal",
         "trend": "Wachsend oder rückläufig?"
@@ -370,7 +456,7 @@
         "price_pages": "Weitere Seiten von ihnen mit Preisen, ein Link pro Zeile",
         "what_they_sell": "Was verkaufen sie?",
         "price_points": "Deren übliche Preise",
-        "delivery_promise": "Was versprechen sie bei Lieferung oder Abwicklung?",
+        "delivery_promise": "Was versprechen sie zur Lieferung?",
         "opening_hours": "Deren Öffnungszeiten",
         "strengths": "Deren Stärken",
         "weaknesses": "Deren Schwächen",
@@ -382,11 +468,11 @@
       "label": "Person oder Rolle",
       "fields": {
         "role_title": "Rolle",
-        "engagement": "Art der Beschäftigung",
+        "engagement": "Angestellt, im Auftrag oder etwas anderes?",
         "main_tasks": "Hauptaufgaben",
         "hours_per_week": "Stunden pro Woche",
-        "cost_monthly": "Monatliche Kosten",
-        "replaceability": "Wie ersetzbar ist diese Rolle?"
+        "cost_monthly": "Was die Person das Unternehmen pro Monat kostet",
+        "replaceability": "Wie leicht könnte jemand anderes diese Arbeit übernehmen?"
       }
     },
     "cost_item": {
@@ -413,8 +499,8 @@
     "goal": {
       "label": "Ziel",
       "fields": {
-        "horizon": "Zeithorizont",
-        "area": "Bereich",
+        "horizon": "Bis wann?",
+        "area": "Um welchen Teil des Unternehmens geht es?",
         "statement": "Was möchten Sie erreichen?",
         "target_value": "Zielwert, falls es einen gibt"
       }
@@ -599,7 +685,8 @@
       "membership_platform": "Mitgliederplattform",
       "community": "Community",
       "paid_newsletter": "Bezahlter Newsletter",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "not_digital": "Kein digitales Produkt"
     },
     "digital_stage": {
       "idea": "Idee",
@@ -615,6 +702,11 @@
       "yes": "Ja",
       "no": "Nein",
       "not_launched": "Noch nicht gestartet",
+      "previously": "Früher ja"
+    },
+    "revenue_status_before_launch": {
+      "not_launched": "Noch nicht gestartet",
+      "yes": "Ja",
       "previously": "Früher ja"
     },
     "revenue_trend": {
@@ -771,6 +863,16 @@
       "seasonal": "Saisonal",
       "temporarily_closed": "Vorübergehend geschlossen"
     },
+    "operating_status_before_launch": {
+      "being_set_up": "Im Aufbau",
+      "operating": "In Betrieb",
+      "paused": "Pausiert"
+    },
+    "operating_status_paused": {
+      "paused": "Pausiert",
+      "operating": "In Betrieb",
+      "seasonal": "Saisonal"
+    },
     "engagement_type": {
       "owner": "Inhaber/in",
       "employee": "Angestellt",
@@ -828,6 +930,7 @@
     },
     "vat_status": {
       "registered": "Umsatzsteuerpflichtig",
+      "not_registered": "Nicht registriert",
       "exempt": "Von der Umsatzsteuer befreit",
       "below_threshold": "Unter der Grenze (Kleinunternehmer)",
       "not_applicable": "Nicht zutreffend",
@@ -985,7 +1088,6 @@
   },
   "same_as_english": {
     "entity_schemas/offer/fields/name": "the same word in German",
-    "entity_schemas/offer/fields/lifecycle": "the same word in German",
     "entity_schemas/competitor/fields/name": "the same word in German",
     "vocabularies/sells_type/software": "the same word in German",
     "vocabularies/cost_category/software": "the same word in German",
