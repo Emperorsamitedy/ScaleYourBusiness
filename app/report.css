@@ -419,8 +419,8 @@ a.rq-sub-i:hover {
 
 .rq-why-slot {
   position: sticky;
-  top: 16px;
-  scroll-margin-top: 16px;
+  top: calc(var(--sx-top, 0px) + 16px);
+  scroll-margin-top: calc(var(--sx-top, 0px) + 16px);
 }
 .rq-why {
   background: var(--paper);
