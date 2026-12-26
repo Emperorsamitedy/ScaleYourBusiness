@@ -16,6 +16,7 @@
 // as it was. A finding never records anything: that takes the person's yes.
 
 import { createHash } from "node:crypto";
+import type { LeftoverFinding, RestsOn } from "../../../db/schema";
 import type { EnumValue } from "../../core/enum-value";
 import type { FieldStatus } from "../../core/field-status";
 import { toDecimalString } from "../../core/money";
@@ -32,7 +33,6 @@ import {
 import { PRIORITY_WEIGHTS } from "../../scorer/completeness";
 import { naturalIdCompare } from "../areas";
 import { OWN_UNKNOWN_CODES } from "../basis";
-import type { RestsOn } from "./left-out";
 import { factHash } from "./left-out";
 import { FROM_EARLIER_METHOD } from "./types";
 
@@ -53,18 +53,7 @@ export const SHORT_LIST = QUESTIONS_LEFT;
  */
 export const MAX_CHECKED = 20;
 
-export type LeftoverFinding =
-  | { question_id: string; kind: "settled"; rests_on: RestsOn[] }
-  | {
-      question_id: string;
-      kind: "answered";
-      rests_on: RestsOn[];
-      /** The value as an answer on the wire (lib/parser/coerce reads it). */
-      wire: unknown;
-      /** How it follows from the facts (rule 6). */
-      method: string;
-    }
-  | { question_id: string; kind: "matters"; reason: string };
+export type { LeftoverFinding };
 
 /** What the check needs of a question. */
 export interface LeftoverQuestion {

@@ -13,14 +13,11 @@
 // to undo.
 
 import { createHash } from "node:crypto";
+import type { RestsOn } from "../../../db/schema";
 import type { FieldView } from "../../conditions/evaluate";
 import { VALUE_BEARING_STATUSES } from "../../core/field-status";
 
-/** A fact a finding rests on: its field, and what it said at that moment. */
-export interface RestsOn {
-  key: string;
-  hash: string;
-}
+export type { RestsOn };
 
 /** What a stored value said, as a short fingerprint: a value recorded again unchanged keeps it. */
 export function factHash(value: unknown): string {

@@ -50,7 +50,13 @@ const KEPT: Readonly<Record<string, string>> = {
   "'": "&#39;",
 };
 
-const WINDOWS = new TextDecoder("windows-1252");
+/**
+ * Windows-1252's own characters at 128 to 159; the five it leaves empty stay
+ * what they are. Written out: Node 20's decoder reads them as Latin-1.
+ */
+const WINDOWS =
+  "\u20AC\u0081\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\u008D\u017D\u008F" +
+  "\u0090\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\u009D\u017E\u0178";
 const UNSEEN = /[\u00AD\u200B-\u200F\u2060\uFEFF]/g;
 
 /**
@@ -58,7 +64,7 @@ const UNSEEN = /[\u00AD\u200B-\u200F\u2060\uFEFF]/g;
  * for none. 128 to 159 are Windows-1252's, as every browser reads them.
  */
 export function codePoint(n: number): string {
-  if (n >= 128 && n < 160) return WINDOWS.decode(Uint8Array.of(n));
+  if (n >= 128 && n < 160) return WINDOWS.charAt(n - 128);
   const real = Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n < 0xe000);
   return real ? String.fromCodePoint(n) : "\uFFFD";
 }

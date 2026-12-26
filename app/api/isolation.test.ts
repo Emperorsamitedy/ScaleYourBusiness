@@ -57,6 +57,10 @@ export const PUBLIC: Record<string, string> = {
   "email/events/route.ts": "Resend webhook, Svix-signed",
   "entry/route.ts":
     "the v1 spec §8.2's free entry: no account by design; same-origin, capped per hashed address",
+  "entry/save/route.ts":
+    'the free check\'s "start with this" and "share this" (TASKS-TEDI 7): no account by design; same-origin, capped per hashed address, writes only its own free-check result',
+  "entry/site/route.ts":
+    "the free check's website block (TASKS-TEDI 7): no account by design; same-origin, capped per hashed address, per website and per day; stores nothing",
   "entry/keep/route.ts":
     "the free check's \"save this\" (ux-spec §7.0): reads no business; remembers the result's own share token in a cookie for an hour and opens Create account",
   "idea/route.ts":

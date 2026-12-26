@@ -34,6 +34,12 @@ export const ALLOWED: Record<string, Partial<Record<Method, string>>> = {
   "entry/route.ts": {
     POST: "the v1 spec §8.2's free entry: no account and no business, so no role; it writes only its own lead",
   },
+  "entry/save/route.ts": {
+    POST: "TASKS-TEDI 7, the free check: no account and no business, so no role; it writes only its own result",
+  },
+  "entry/site/route.ts": {
+    POST: "TASKS-TEDI 7, the free check: no account; reads a public website once and stores nothing",
+  },
   "idea/route.ts": {
     POST: "TASKS-IDEAS's free idea check: no account and no business, so no role; it writes only its own check",
   },

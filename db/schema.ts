@@ -25,8 +25,6 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
-import type { LeftoverFinding } from "../lib/intake/leftover/findings";
-import type { RestsOn } from "../lib/intake/leftover/left-out";
 
 // ---------------------------------------------------------------------------
 // Identity and account structures — data-model-v1.md §4.
@@ -6147,6 +6145,26 @@ export const presenceSites = pgTable(
 );
 
 /* ---------- The last open questions, checked against the answers (TASKS-TEDI 42) ---------- */
+
+/** A fact a finding rests on: its field, and what it said at that moment. */
+export interface RestsOn {
+  key: string;
+  hash: string;
+}
+
+/** What the check found about one question (lib/intake/leftover). Here, so the schema imports nothing. */
+export type LeftoverFinding =
+  | { question_id: string; kind: "settled"; rests_on: RestsOn[] }
+  | {
+      question_id: string;
+      kind: "answered";
+      rests_on: RestsOn[];
+      /** The value as an answer on the wire (lib/parser/coerce reads it). */
+      wire: unknown;
+      /** How it follows from the facts (rule 6). */
+      method: string;
+    }
+  | { question_id: string; kind: "matters"; reason: string };
 
 /**
  * The last check of a business's skipped and "I don't know" questions against
