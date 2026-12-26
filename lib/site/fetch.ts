@@ -248,6 +248,8 @@ export interface FetchedPage {
   status: number;
   html: string;
   headers: Record<string, string>;
+  /** The page is longer than the byte cap: what stands past it was not read. */
+  cut?: true;
   /** Wall-clock, for the load-regression baseline (P3-33). */
   duration_ms: number;
 }
@@ -263,6 +265,8 @@ export interface GuardedFetchOptions {
   timeoutMs?: number;
   /** Bytes read before the body is cut off. Defaults to MAX_BYTES; never above it. */
   maxBytes?: number;
+  /** Judges every hop before it is asked: why the reader won't open it, or null. */
+  refuse?: (url: URL) => string | null;
 }
 
 export const SITE_USER_AGENT = "SYB-SiteRead/1.0 (owner-requested)";
@@ -276,7 +280,7 @@ export function createGuardedFetcher(opts: GuardedFetchOptions = {}): PageFetche
   const userAgent = opts.userAgent ?? SITE_USER_AGENT;
   const timeoutMs = opts.timeoutMs ?? FETCH_TIMEOUT_MS;
   const maxBytes = Math.min(opts.maxBytes ?? MAX_BYTES, MAX_BYTES);
-  return (rawUrl) => guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes);
+  return (rawUrl) => guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes, opts.refuse);
 }
 
 async function guardedFetch(
@@ -284,6 +288,7 @@ async function guardedFetch(
   userAgent: string,
   timeoutMs: number,
   maxBytes: number,
+  refuse: GuardedFetchOptions["refuse"],
 ): Promise<FetchedPage> {
   let url: URL;
   try {
@@ -298,6 +303,8 @@ async function guardedFetch(
     if (!standardWebPort(current)) {
       throw new SiteFetchError("only http(s) on the standard ports 80 and 443 can be read");
     }
+    const refused = refuse?.(current) ?? null;
+    if (refused !== null) throw new SiteFetchError(refused);
     // Resolve once, vet, and pin the connection to exactly those
     // addresses. TLS still validates against the hostname.
     const vetted = await vetAddresses(current);
@@ -324,6 +331,7 @@ async function guardedFetch(
       const reader = response.body?.getReader();
       let html = "";
       let bytes = 0;
+      let cut = false;
       if (reader) {
         const decoder = new TextDecoder();
         for (;;) {
@@ -332,6 +340,7 @@ async function guardedFetch(
           bytes += value.byteLength;
           if (bytes > maxBytes) {
             await reader.cancel();
+            cut = true;
             break;
           }
           html += decoder.decode(value, { stream: true });
@@ -346,6 +355,7 @@ async function guardedFetch(
         status: response.status,
         html,
         headers,
+        ...(cut ? { cut } : {}),
         duration_ms: Date.now() - started,
       };
     } finally {

@@ -15,6 +15,7 @@ import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
 import { readCurrentField, writeField } from "../profile/field-store";
 import type { PageFetcher } from "../site/fetch";
+import { SiteFetchError } from "../site/fetch";
 import type { JsonAsk } from "./json-call";
 import type { ConnectedRead } from "./social-connected";
 import {
@@ -22,6 +23,7 @@ import {
   SOCIAL_CHECK_KEY,
   labelOf,
   latestSocialCheck,
+  notOpened,
   oembedName,
   runSocialCheck,
 } from "./social-check";
@@ -50,7 +52,7 @@ async function business(facts: Record<string, string>) {
   return s;
 }
 
-type Page = { status?: number; html?: string; type?: string };
+type Page = { status?: number; html?: string; type?: string; to?: string; cut?: true };
 /** A little web: every request is written down; an address nobody listed is a 404. */
 function web(pages: Record<string, Page>) {
   const asked: string[] = [];
@@ -61,7 +63,8 @@ function web(pages: Record<string, Page>) {
     );
     const p = key ? pages[key]! : { status: 404 };
     return {
-      url,
+      url: p.to ?? url,
+      ...(p.cut ? { cut: p.cut } : {}),
       status: p.status ?? 200,
       html: p.html ?? "",
       headers: { "content-type": p.type ?? "text/html; charset=utf-8" },
@@ -161,7 +164,7 @@ describe("a look at the profiles", () => {
       now: () => NOW,
     });
     expect(asked.every((u) => u.endsWith("/robots.txt"))).toBe(true);
-    expect(check.site?.outcome).toBe("refused");
+    expect(check.site?.outcome).toBe("robots");
     expect(check.findings).toEqual([]);
     expect(check.label_raw).toBe("none of the profiles could be looked at");
   });
@@ -259,6 +262,197 @@ describe("a look at the profiles", () => {
       }),
     ).rejects.toBeInstanceOf(NothingToLookAt);
     expect(await latestSocialCheck(empty.profile_id)).toBeNull();
+  });
+});
+
+/** One look over a little web, with nothing asked of a model. */
+async function lookAt(
+  facts: Record<string, string>,
+  pages: Record<string, Page>,
+  read: Partial<ConnectedRead> = {},
+) {
+  const s = await business(facts);
+  const { fetcher, asked } = web(pages);
+  const check = await runSocialCheck({
+    accountId: s.account_id,
+    profileId: s.profile_id,
+    fetcher,
+    connected: connected(read),
+    llm: noModel,
+    now: () => NOW,
+  });
+  return { check, asked, codes: check.findings.map((f) => f.code) };
+}
+const instagram = (link: string) => ({
+  profiles: [
+    {
+      platform: "instagram" as const,
+      handle: "bodza",
+      url: "https://www.instagram.com/bodza/",
+      seen: { link },
+    },
+  ],
+});
+
+describe("what is opened", () => {
+  const PLATFORM = /(youtube|tiktok|facebook|instagram|x|linkedin|pinterest)\.com|youtu\.be|fb\.me/;
+
+  it("opens no platform's page, whether a bio, an answer or a redirect leads there", async () => {
+    const open = { "https://*": { html: "<a href=/>x</a>" } };
+    for (const link of [
+      "https://www.youtube.com/@bodza",
+      "https://www.tiktok.com/@bodza",
+      "https://youtu.be/abc",
+      "https://fb.me/bodza",
+    ]) {
+      const { asked } = await lookAt({}, open, instagram(link));
+      expect(asked, link).toEqual([]);
+    }
+    for (const website of ["https://www.youtube.com/watch?v=1", "https://fb.me/bodza"]) {
+      const { check, asked } = await lookAt(
+        { "presence.website_url": website },
+        open,
+        instagram("https://bodza.example/"),
+      );
+      expect(check.site, website).toBeNull();
+      expect(
+        asked.filter((u) => PLATFORM.test(new URL(u).hostname)),
+        website,
+      ).toEqual([]);
+    }
+    // The page a redirect lands on is not read either, nor its robots.txt.
+    const { check, asked } = await lookAt(
+      { "presence.website_url": SITE, "marketing.social_accounts": "Instagram @bodza" },
+      { [SITE]: { to: "https://www.facebook.com/bodza", html: "<a href=/>x</a>" } },
+    );
+    expect(check.site?.outcome).toBe("platform");
+    expect(asked).toEqual(["https://bodza.example/robots.txt", SITE]);
+    expect(check.findings).toEqual([]);
+  });
+
+  it("asks TikTok for its public lookup and nothing else, judged before every hop", () => {
+    expect(notOpened(new URL("https://www.tiktok.com/oembed?url=x"))).toBeNull();
+    expect(notOpened(new URL("https://www.tiktok.com/robots.txt"))).toBeNull();
+    expect(notOpened(new URL("https://bodza.example/"))).toBeNull();
+    for (const u of ["https://www.tiktok.com/@bodza", "https://www.instagram.com/robots.txt"]) {
+      expect(notOpened(new URL(u)), u).not.toBeNull();
+    }
+  });
+});
+
+describe("what is said of the website", () => {
+  const PROFILE = { "marketing.social_accounts": "Instagram @bodza" };
+  const at = (website: string) => ({ ...PROFILE, "presence.website_url": website });
+  const LINKED = '<a href="https://www.instagram.com/bodza">i</a>';
+
+  it("reads a front page with a sign-in box in its header", async () => {
+    const { check, codes } = await lookAt(at(SITE), {
+      [SITE]: { html: `<form><input type="password"></form>${LINKED}` },
+    });
+    expect(check.site?.outcome).toBe("read");
+    expect(check.profiles[0]!.from).toEqual(["answer", "website"]);
+    expect(codes).toEqual([]);
+  });
+
+  it("tells a page that turned it away from one that asked not to be read", async () => {
+    const outcome = async (page: Page) =>
+      (await lookAt(at(SITE), { [SITE]: page })).check.site?.outcome;
+    expect(await outcome({ status: 403 })).toBe("closed");
+    expect(await outcome({ status: 500 })).toBe("failed");
+    expect(await outcome({ html: "<div id=app></div>" })).toBe("no_links");
+    const unread = await lookAt(at(SITE), {
+      "https://bodza.example/robots.txt": { status: 503 },
+    });
+    expect(unread.check.site?.outcome).toBe("failed");
+  });
+
+  it("says an address can't be opened, and keeps it in full", async () => {
+    const s = await business(at("bodza-nincs-ilyen.example"));
+    const check = await runSocialCheck({
+      accountId: s.account_id,
+      profileId: s.profile_id,
+      fetcher: async () => {
+        throw new SiteFetchError("doesn't resolve");
+      },
+      connected: connected({}),
+      llm: noModel,
+      now: () => NOW,
+    });
+    expect(check.site).toMatchObject({
+      url: "https://bodza-nincs-ilyen.example/",
+      outcome: "address",
+    });
+    expect(check.findings).toEqual([]);
+  });
+
+  it("claims no missing link on a page that was cut off", async () => {
+    const { codes } = await lookAt(at(SITE), { [SITE]: { html: "<a href=/>x</a>", cut: true } });
+    expect(codes).toEqual([]);
+    expect((await lookAt(at(SITE), { [SITE]: { html: "<a href=/>x</a>" } })).codes).toEqual([
+      "site_not_linked",
+    ]);
+  });
+});
+
+describe("where a bio's link leads", () => {
+  const page = { html: '<a href="https://www.instagram.com/bodza">i</a>' };
+  const look = (website: string, link: string, pages: Record<string, Page>) =>
+    lookAt({ "presence.website_url": website }, pages, instagram(link));
+
+  it("compares where both ended, not how they were written", async () => {
+    const real = "https://bodza.example/";
+    expect(
+      (
+        await look("https://old.example/", real, {
+          "https://old.example/": { ...page, to: real },
+          [real]: page,
+        })
+      ).codes,
+    ).toEqual([]);
+    expect(
+      (
+        await look(real, "https://short.example/b", {
+          [real]: page,
+          "https://short.example/b": { ...page, to: real },
+        })
+      ).codes,
+    ).toEqual([]);
+    expect(
+      (await look(real, "https://other.example/", { [real]: page, "https://other.example/": page }))
+        .codes,
+    ).toEqual(["link_elsewhere"]);
+    // The site didn't give its page, so where it leads isn't known.
+    const no = { html: "User-agent: *\nDisallow: /" };
+    expect(
+      (
+        await look("https://old.example/", real, {
+          "https://old.example/robots.txt": no,
+          [real]: page,
+        })
+      ).codes,
+    ).toEqual([]);
+  });
+});
+
+describe("a connected TikTok account without its @name", () => {
+  const tiktok = { name: "Bodza", last_post_at: null };
+
+  it("is looked at under its shown name when no address was given", async () => {
+    const { check, codes } = await lookAt({}, {}, { tiktok });
+    expect(check.profiles).toMatchObject([
+      { platform: "tiktok", handle: "Bodza", url: null, how: "connection", from: ["connection"] },
+    ]);
+    expect(codes).toEqual(["never_posted"]);
+    expect(check.label_raw).toBe("1 thing to fix, from TikTok");
+  });
+
+  it("is the one address given, when there is one", async () => {
+    const { check } = await lookAt(
+      { "marketing.social_accounts": "TikTok @bodza" },
+      {},
+      { tiktok },
+    );
+    expect(check.profiles.map((p) => [p.handle, p.how])).toEqual([["bodza", "connection"]]);
   });
 });
 

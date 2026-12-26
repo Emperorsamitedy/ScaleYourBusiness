@@ -4,6 +4,8 @@
 import { describe, expect, it } from "vitest";
 import type { SiteSeen, SocialPlatform, SocialProfile } from "./social-profiles";
 import {
+  hasShortenedLink,
+  onPlatform,
   pictureDistance,
   profileUrl,
   profilesInAnswer,
@@ -35,12 +37,13 @@ const site = (html: string): SiteSeen => ({
   outcome: "read",
   at: AT,
   links: socialLinksOnPage(html),
+  whole: !hasShortenedLink(html),
 });
 const find = (over: Partial<Parameters<typeof socialFindings>[0]>) =>
   socialFindings({
     profiles: [],
     site: null,
-    siteHost: "bodza.example",
+    siteHosts: ["bodza.example"],
     nameFits: null,
     opened: {},
     judged: [],
@@ -81,6 +84,30 @@ describe("which addresses are a profile", () => {
     expect(socialLink("https://instagram.com/shopify")?.kind).toBe("theme");
   });
 
+  it("keeps a link that doesn't say whose profile it opens as just that", () => {
+    for (const [u, platform] of [
+      ["https://www.facebook.com/share/1AbCdEf/", "facebook"],
+      ["https://www.facebook.com/p/Bodza-61550001/", "facebook"],
+      ["https://fb.me/bodza", "facebook"],
+      ["https://www.youtube.com/bodza", "youtube"],
+      ["https://vm.tiktok.com/ZM1/", "tiktok"],
+      ["https://lnkd.in/abc", "linkedin"],
+    ] as const) {
+      expect(socialLink(u), u).toMatchObject({ kind: "unnamed", platform });
+    }
+    // A post is a post, whatever the form of its address.
+    expect(socialLink("https://www.facebook.com/share/p/1AbCdEf/")).toBeNull();
+  });
+
+  it("knows a platform's address in all its forms, and no look-alike", () => {
+    for (const h of ["www.youtube.com", "youtu.be", "fb.me", "vm.tiktok.com", "t.co", "wa.me"]) {
+      expect(onPlatform(h), h).toBe(true);
+    }
+    for (const h of ["bodza.hu", "notfb.me", "about.co", "linktr.ee"]) {
+      expect(onPlatform(h), h).toBe(false);
+    }
+  });
+
   it("reads an answer's addresses and @names, and never guesses one", () => {
     expect(
       profilesInAnswer(
@@ -114,6 +141,32 @@ describe("what the website's links say", () => {
       where: "https://bodza.example/",
       seen_at: AT,
     });
+  });
+
+  it("sees a link in any form it is written in, and calls none missing that it can't name", () => {
+    const p = (platform: SocialPlatform) => [profile(platform, "bodza")];
+    // Minified: no quotes. The address is read, so the check knows it is the same one.
+    expect(socialLinksOnPage("<a href=https://www.instagram.com/bodza>i</a>")).toMatchObject([
+      { kind: "profile", platform: "instagram", handle: "bodza" },
+    ]);
+    expect(
+      socialLinksOnPage('<a data-href="/x" class=y href="https://x.com/bodza">x</a>'),
+    ).toHaveLength(1);
+    for (const [html, platform] of [
+      ['<a href="https://www.facebook.com/share/1AbCdEf/">f</a>', "facebook"],
+      ['<a href="https://fb.me/bodza">f</a>', "facebook"],
+      ['<a href="https://www.youtube.com/bodza">y</a>', "youtube"],
+      ['<a href="https://bit.ly/bodza-ig">Instagram</a>', "instagram"],
+    ] as const) {
+      expect(codes({ site: site(html), profiles: p(platform) }), html).toEqual([]);
+    }
+    // A page cut off before its foot shows nothing of what stands there.
+    expect(
+      codes({ site: { ...site("<a href=/>x</a>"), whole: false }, profiles: p("instagram") }),
+    ).toEqual([]);
+    expect(codes({ site: site("<a href=/>x</a>"), profiles: p("instagram") })).toEqual([
+      "site_not_linked",
+    ]);
   });
 
   it("says nothing when the site links to the named profile, or could not be read", () => {
@@ -182,7 +235,12 @@ describe("the bio, its link, the pictures and the last post", () => {
       }),
       profile("instagram", "bodza", { bio: "Virágok", link: null, last_post_at: null }),
     ];
-    expect(codes({ profiles, opened: { "https://old.example/": false } })).toEqual([
+    expect(
+      codes({
+        profiles,
+        opened: { "https://old.example/": { ok: false, url: "https://old.example/" } },
+      }),
+    ).toEqual([
       "bio_empty",
       "link_missing",
       "link_broken",
@@ -209,7 +267,39 @@ describe("the bio, its link, the pictures and the last post", () => {
     ]) {
       expect(codes({ profiles: [whole(link)] }), link).toEqual([]);
     }
-    expect(codes({ profiles: [whole("https://elsewhere.example/")] })).toEqual(["link_elsewhere"]);
+  });
+
+  it("says a link goes elsewhere only when it is known where it led", () => {
+    const linked = (link: string, to: string | null, siteHosts = ["bodza.example"]) =>
+      codes({
+        profiles: [profile("instagram", "bodza", { link })],
+        siteHosts,
+        opened: to === null ? {} : { [link]: { ok: true, url: to } },
+      });
+    const other = "https://elsewhere.example/";
+    expect(linked(other, other)).toEqual(["link_elsewhere"]);
+    // A platform's own address is known without opening it.
+    expect(linked("https://www.youtube.com/@bodza", null)).toEqual(["link_elsewhere"]);
+    // The typed address leads to the real one, and the bio has the real one.
+    expect(linked("https://bodza.hu/", "https://bodza.hu/", ["bodza.com", "bodza.hu"])).toEqual([]);
+    // A short link that lands on the site.
+    expect(linked("https://bit.ly/bodza", "https://www.bodza.example/")).toEqual([]);
+    // The site was typed as its shop, the bio has the front page.
+    expect(linked("https://bodza.hu/", "https://bodza.hu/", ["shop.bodza.hu"])).toEqual([]);
+    expect(linked("https://bit.ly/b", "https://linktr.ee/bodza")).toEqual([]);
+    // Not opened, or the site itself didn't answer: nothing is claimed.
+    expect(linked("https://bit.ly/bodza", null)).toEqual([]);
+    expect(linked("https://fb.me/bodza", null)).toEqual([]);
+    expect(linked(other, other, [])).toEqual([]);
+  });
+
+  it("keeps a connected account without an address out of what needs one", () => {
+    const unaddressed = profile("tiktok", "Bodza Kert", { last_post_at: null }, { url: null });
+    const got = find({
+      profiles: [profile("instagram", "bodza", {}, { from: ["answer", "website"] }), unaddressed],
+      site: site('<a href="https://www.instagram.com/bodza">i</a><a href="//tiktok.com/@x">t</a>'),
+    });
+    expect(got.map((f) => [f.code, f.where])).toEqual([["never_posted", null]]);
   });
 
   it("gives no finding for anything that was not seen", () => {

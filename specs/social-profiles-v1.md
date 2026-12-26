@@ -24,8 +24,10 @@ round a block and writes nothing. All pages below were read on 2026-12-25 or
 | TikTok    | oEmbed for a creator profile is offered by TikTok; private accounts can't be embedded   | true     | https://developers.tiktok.com/docs/en/embed-creator-profiles |
 | TikTok    | that lookup answers 200 with `author_name` for a public profile, 400 for one it doesn't know | true | tried on 2026-12-26 |
 
-So no profile page is opened on any platform. The only public lookup used is
-TikTok's oEmbed, which gives the name.
+So no profile page is opened on any platform, also when a bio, a website
+answer or a redirect leads to one (`notOpened`, asked before every hop; the
+platforms' short addresses and messengers count too). The only public lookup
+used is TikTok's oEmbed, which gives the name.
 
 ## Through a connection the business made
 
@@ -47,9 +49,24 @@ connection, so ScaleX says it did not look.
 Runs when a person asks. It opens the front page of the business's own site
 (robots.txt first), TikTok's lookup, and the links in the bios, all through the
 guarded fetcher. The findings are plain rules (`social-profiles.ts`), each with
-what was seen, where and when; something not seen gives no finding. Only a bio's
-wording goes to a model: one Haiku call, under the research allowance, once per
-changed text, and a misspelt word is kept only if it stands in the bio.
+what was seen, where and when; something not seen gives no finding:
+
+- A link to a platform that doesn't say whose profile it opens
+  (`facebook.com/share/…`, `fb.me/…`, `youtube.com/<name>`) counts as a link
+  that is there. A page cut off at the reader's size, or one with a shortened
+  link, is never said to lack a link.
+- A bio's link is called wrong only when its page was opened and both it and
+  the site were followed to where they end. A subdomain either way is the same
+  site; a link page (Linktree and the like) is no mistake.
+- A site that wasn't read says why: robots.txt said no, a sign-in or a refusal,
+  a social platform, an address that can't be opened, or no proper answer. A
+  sign-in box beside a front page's content doesn't stop it being read.
+- A connected TikTok account whose @name isn't known stands under the name it
+  shows, with no address, unless the business gave exactly one address.
+
+Only a bio's wording goes to a model: one Haiku call, under the research
+allowance, once per changed text, and a misspelt word is kept only if it stands
+in the bio.
 
 A profile counts as quiet after thirty days without a post. Two pictures are
 compared by a 64-bit print made in memory; no picture is kept.

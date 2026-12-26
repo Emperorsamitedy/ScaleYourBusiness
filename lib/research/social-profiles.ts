@@ -48,6 +48,20 @@ const HOSTS: Readonly<Record<SocialPlatform, RegExp>> = {
   pinterest: /(^|\.)pinterest\.(com|[a-z]{2}|co\.uk|com\.[a-z]{2})$/i,
 };
 
+/** The platforms' own short addresses: they lead to a profile without naming it. */
+const SHORT_HOSTS: Readonly<Partial<Record<SocialPlatform, RegExp>>> = {
+  facebook: /^(www\.)?fb\.me$/i,
+  instagram: /^(www\.)?ig\.me$/i,
+  tiktok: /^v[mt]\.tiktok\.com$/i,
+  linkedin: /^(www\.)?lnkd\.in$/i,
+  x: /^(www\.)?t\.co$/i,
+  pinterest: /^(www\.)?pin\.it$/i,
+};
+
+/** Addresses of the same companies and of messengers that are never a profile, and not opened either. */
+const ALSO_NOT_OPENED =
+  /(^|\.)(youtu\.be|youtube-nocookie\.com|fb\.watch|m\.me|messenger\.com|threads\.(net|com)|wa\.me|whatsapp\.com|t\.me|telegram\.(me|org)|snapchat\.com)$/i;
+
 /** How people write the platforms' names in an answer, in the app's seven languages. */
 const NAMES: Readonly<Record<SocialPlatform, RegExp>> = {
   instagram: /instagram|\binsta\b|\big\b|инстаграм|照片墙/iu,
@@ -87,12 +101,23 @@ export type SocialLink =
   /** The platform's front page: the link names nobody. */
   | { kind: "front_page"; platform: SocialPlatform; url: string }
   /** The shop theme's own account, left in place. */
-  | { kind: "theme"; platform: SocialPlatform; handle: string; url: string };
+  | { kind: "theme"; platform: SocialPlatform; handle: string; url: string }
+  /** A link that may well be the profile's, but whose address doesn't say which. */
+  | { kind: "unnamed"; platform: SocialPlatform; url: string };
 
 /** Pure: which platform a host belongs to, or null. */
 export function platformOf(host: string): SocialPlatform | null {
   for (const p of SOCIAL_PLATFORMS) if (HOSTS[p].test(host)) return p;
   return null;
+}
+
+/** The platform a short address belongs to, or null. */
+const shortFor = (host: string): SocialPlatform | null =>
+  SOCIAL_PLATFORMS.find((p) => SHORT_HOSTS[p]?.test(host)) ?? null;
+
+/** Pure: whether an address is a social platform's or a messenger's, in any of its forms. */
+export function onPlatform(host: string): boolean {
+  return platformOf(host) !== null || shortFor(host) !== null || ALSO_NOT_OPENED.test(host);
 }
 
 /** Pure: the address a profile is opened at. */
@@ -138,11 +163,14 @@ export function socialLink(raw: string): SocialLink | null {
     return null;
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-  const platform = platformOf(url.hostname);
+  const short = shortFor(url.hostname);
+  const platform = short ?? platformOf(url.hostname);
   if (platform === null) return null;
   const parts = url.pathname.split("/").filter(Boolean).map(decode);
   const clean = `https://${url.hostname.toLowerCase()}${url.pathname}`;
-  if (parts.length === 0) return { kind: "front_page", platform, url: clean };
+  if (parts.length === 0) return short ? null : { kind: "front_page", platform, url: clean };
+  const unnamed: SocialLink = { kind: "unnamed", platform, url: clean };
+  if (short) return unnamed;
   let first = parts[0]!;
   let page = clean;
   if (platform === "facebook") {
@@ -155,17 +183,27 @@ export function socialLink(raw: string): SocialLink | null {
       const named = first === "pg" ? parts[1] : (parts[2] ?? parts[1]);
       if (!named) return null;
       first = named;
+    } else if (first === "l.php" || (/^(share|p)$/.test(first) && (parts[1]?.length ?? 0) > 1)) {
+      // facebook.com/share/<code> and /p/<name>-<number> open a Page; share/p/ and share/r/ a post.
+      return unnamed;
     }
+  } else if (platform === "instagram") {
+    if (first === "share" && parts[1]) return unnamed;
+    if (first === "_u" && parts[1]) first = parts[1];
   } else if (platform === "youtube") {
     if (first === "channel" || first === "c" || first === "user") {
       if (!parts[1]) return null;
       first = parts[1];
-    } else if (!first.startsWith("@")) return null;
+    } else if (!first.startsWith("@")) {
+      // youtube.com/<name> is a channel's old address; the name need not be its @handle.
+      return NOT_A_PROFILE.has(first.toLowerCase()) ? null : unnamed;
+    }
   } else if (platform === "linkedin") {
     if (!["company", "in", "school", "showcase"].includes(first) || !parts[1]) return null;
     first = parts[1];
   } else if (platform === "tiktok") {
     // A video's address carries its account: tiktok.com/@name/video/1.
+    if (first === "t" && parts[1]) return unnamed;
     if (!first.startsWith("@")) return null;
   }
   const handle = first.replace(/^@/, "");
@@ -219,13 +257,14 @@ const sameHandle = (
   b: { platform: SocialPlatform; handle: string },
 ) => a.platform === b.platform && a.handle.toLowerCase() === b.handle.toLowerCase();
 
-const HREF = /<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+/** Quoted or not: minified pages leave the quotes out. */
+const HREF = /<a\b[^>]*?[\s"'/]href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
 
 /** Pure: the links to the platforms on a page of the business's own site, each once. */
 export function socialLinksOnPage(html: string): SocialLink[] {
   const out: SocialLink[] = [];
   for (const m of html.matchAll(HREF)) {
-    const href = (m[1] ?? m[2] ?? "").replace(/&amp;/g, "&").trim();
+    const href = (m[1] ?? m[2] ?? m[3] ?? "").replace(/&amp;/g, "&").trim();
     if (!/^(https?:)?\/\//i.test(href)) continue;
     const link = socialLink(href);
     if (link === null) continue;
@@ -237,6 +276,19 @@ export function socialLinksOnPage(html: string): SocialLink[] {
     if (!out.some(same)) out.push(link);
   }
   return out;
+}
+
+/** Services that shorten any address: where one leads can't be read off it. */
+const SHORTENER =
+  /^(www\.)?(bit\.ly|tinyurl\.com|goo\.gl|ow\.ly|buff\.ly|rebrand\.ly|cutt\.ly|is\.gd|t\.ly|shorturl\.at|rb\.gy|dub\.sh)$/i;
+
+/** Pure: whether a page holds a shortened link, which may lead to any of the profiles. */
+export function hasShortenedLink(html: string): boolean {
+  for (const m of html.matchAll(HREF)) {
+    const host = hostOf((m[1] ?? m[2] ?? m[3] ?? "").replace(/^\/\//, "https://"));
+    if (host !== null && SHORTENER.test(host)) return true;
+  }
+  return false;
 }
 
 /* ── what was seen ── */
@@ -269,20 +321,46 @@ export interface ProfileSeen {
 
 export interface SocialProfile {
   platform: SocialPlatform;
+  /** The @name; for a connected account that didn't give one, the name it shows. */
   handle: string;
-  url: string;
+  /** Null when only the connection knows the profile and gave no address. */
+  url: string | null;
   from: ProfileFrom[];
   how: SeenHow;
   at: string;
   seen: ProfileSeen;
 }
 
+/**
+ * How a page answered. "read": it opened. "robots": its robots.txt says no.
+ * "closed": it wants a sign-in or turned the reader away (401, 403).
+ * "platform": it leads to a social platform, which is not opened. "address":
+ * the address itself can't be opened (no such site, a private one).
+ * "failed": no answer this time, or not a web page.
+ */
+export type PageState = "read" | "robots" | "closed" | "platform" | "address" | "failed";
+
 /** The business's own website, as far as the check read it. */
 export interface SiteSeen {
+  /** A full web address: where it led when it answered, else as the business gave it. */
   url: string;
-  outcome: "read" | "refused" | "failed";
+  /** "no_links": it opened, but holds no link at all until its scripts run. */
+  outcome: PageState | "no_links";
   at: string;
   links: SocialLink[];
+  /**
+   * Whether a link that wasn't seen isn't there: false when the page was
+   * longer than what is read, or holds a shortened link that may be the one.
+   */
+  whole: boolean;
+}
+
+/** Where a bio's link led, for the links whose page answered. */
+export interface Opened {
+  /** False when the page itself said it is gone (404, 410). */
+  ok: boolean;
+  /** The address it ended at. */
+  url: string;
 }
 
 /** What a model may say of one bio (./social-bios), after its quotes were checked. */
@@ -324,8 +402,8 @@ export interface SocialFinding {
   platforms: SocialPlatform[];
   /** What was seen, as it stood: a link, a name, a bio. Null when the finding is an absence. */
   seen: string | null;
-  /** The page or profile it was seen on. */
-  where: string;
+  /** The page or profile it was seen on; null for a connected profile whose address isn't known. */
+  where: string | null;
   seen_at: string;
 }
 
@@ -371,6 +449,24 @@ export function hostOf(raw: string): string | null {
 const LINK_PAGE =
   /(^|\.)(linktr\.ee|beacons\.ai|bio\.link|lnk\.bio|taplink\.cc|linkin\.bio|campsite\.bio|carrd\.co)$/i;
 
+/** The same host, or one of them a subdomain of the other. */
+const sameSite = (a: string, b: string) => a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`);
+
+/**
+ * Pure: whether a bio's link is known to lead away from the business's site.
+ * Known means its page was opened and ended elsewhere, or it is a platform's
+ * own address, which needs no opening. A link that didn't open may redirect
+ * to the site, so nothing is said of it.
+ */
+function leadsElsewhere(link: string, to: Opened | undefined, site: readonly string[]): boolean {
+  if (site.length === 0) return false;
+  const written = hostOf(link);
+  const hosts = [written, to ? hostOf(to.url) : null].filter((h) => h !== null);
+  if (hosts.some((h) => LINK_PAGE.test(h) || site.some((s) => sameSite(h, s)))) return false;
+  if (to) return true;
+  return written !== null && onPlatform(written) && socialLink(link)?.kind !== "unnamed";
+}
+
 /**
  * Pure: what is worth fixing, from what was seen. Order: what sends a
  * visitor nowhere first, then what makes the business hard to recognise,
@@ -379,12 +475,12 @@ const LINK_PAGE =
 export function socialFindings(args: {
   profiles: readonly SocialProfile[];
   site: SiteSeen | null;
-  /** The business's own website's host, or null. */
-  siteHost: string | null;
+  /** The hosts of the business's own website, as given and where it led; none when it didn't answer. */
+  siteHosts: readonly string[];
   /** Whether a name reads as the business's own (1.1), or null when the business gave none. */
   nameFits: ((name: string) => boolean) | null;
-  /** Links in a bio that were opened, and whether they opened. */
-  opened: Readonly<Record<string, boolean>>;
+  /** Links in a bio whose page answered, and where they led. */
+  opened: Readonly<Record<string, Opened>>;
   judged: readonly BioJudgement[];
   now: Date;
 }): SocialFinding[] {
@@ -394,7 +490,7 @@ export function socialFindings(args: {
     code: FindingCode,
     platforms: SocialPlatform[],
     seen: string | null,
-    where: string,
+    where: string | null,
     seen_at: string,
   ) => out.push({ code, platforms, seen, where, seen_at });
 
@@ -409,16 +505,20 @@ export function socialFindings(args: {
     }
     for (const p of profiles) {
       if (p.from.includes("website") || p.seen.not_found) continue;
-      const other = site.links.find((l) => l.platform === p.platform);
-      if (other === undefined) add("site_not_linked", [p.platform], null, site.url, site.at);
-      else if (other.kind === "profile" && chosen(other.handle) && chosen(p.handle)) {
+      const theirs = site.links.filter((l) => l.platform === p.platform);
+      // A link that doesn't say whose it is may be this profile's.
+      if (theirs.some((l) => l.kind === "unnamed")) continue;
+      const other = theirs.find((l) => l.kind === "profile");
+      if (theirs.length === 0) {
+        if (site.whole) add("site_not_linked", [p.platform], null, site.url, site.at);
+      } else if (other && p.url !== null && chosen(other.handle) && chosen(p.handle)) {
         add("site_other_profile", [p.platform], other.url, site.url, site.at);
       }
     }
   }
 
   // A site that links to another account is said once, above, not again as a second name.
-  const mine = profiles.filter((p) => !p.seen.not_found && chosen(p.handle));
+  const mine = profiles.filter((p) => p.url !== null && !p.seen.not_found && chosen(p.handle));
   const own = mine.filter(
     (p) =>
       p.from.some((f) => f !== "website") ||
@@ -471,17 +571,9 @@ export function socialFindings(args: {
     if (s.link !== undefined) {
       const link = s.link?.trim() ?? "";
       if (link === "") add("link_missing", one, null, p.url, p.at);
-      else if (args.opened[link] === false) add("link_broken", one, link, p.url, p.at);
-      else if (args.siteHost !== null) {
-        const host = hostOf(link);
-        if (
-          host !== null &&
-          host !== args.siteHost &&
-          !host.endsWith(`.${args.siteHost}`) &&
-          !LINK_PAGE.test(host)
-        ) {
-          add("link_elsewhere", one, link, p.url, p.at);
-        }
+      else if (args.opened[link]?.ok === false) add("link_broken", one, link, p.url, p.at);
+      else if (leadsElsewhere(link, args.opened[link], args.siteHosts)) {
+        add("link_elsewhere", one, link, p.url, p.at);
       }
     }
     if (s.bio !== undefined) {

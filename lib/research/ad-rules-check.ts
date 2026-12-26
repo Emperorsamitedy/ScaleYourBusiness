@@ -31,8 +31,9 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { logSafeError } from "../core/log-safe";
 import { basisNote, basisOfAnswer, ownerConfidence } from "../intake/basis";
-import { SELL_TO_KEY, sellToCountries } from "../market/buyers";
+import { OPERATES_KEY, SELL_TO_KEY } from "../market/buyers";
 import { readCurrentField, runFieldValidation, writeField } from "../profile/field-store";
+import { createGuardedFetcher } from "../site/fetch";
 import type { AdTopic } from "./ad-rules";
 import {
   AD_RULES_VERSION,
@@ -51,7 +52,13 @@ import { CAPS, RESEARCH_CONFIDENCE, RESEARCH_WORKLOADS, ResearchError } from "./
 import { withResearchAllowance } from "./competitor";
 import type { JsonAsk, JsonLlm } from "./json-call";
 import { liveJsonLlm } from "./json-call";
-import { livePageFetcher, liveSearchProvider } from "./live";
+import {
+  MAX_FETCH_CHARS,
+  RESEARCH_USER_AGENT,
+  createLivePageFetcher,
+  liveSearchProvider,
+} from "./live";
+import { WHOLE_EU, countriesNamed, countryNamed } from "./sell-to";
 
 export const RESTRICTIONS_FOUND_KEY = "legal.restrictions_found";
 /** The person's own answer to question 11.3. */
@@ -72,6 +79,13 @@ export const RULES_CAPS = {
 export const RULES_FRESH_MS = 90 * 24 * 60 * 60 * 1000;
 /** A list with a part missing (the allowance was spent) may be finished after this. */
 export const RULES_RETRY_MS = 24 * 60 * 60 * 1000;
+/** What a step is given before a run's end; one that doesn't fit is not started. */
+export const RULES_TIME = {
+  /** Reading the business's own words: one call. */
+  words_ms: 30_000,
+  /** One country: a search, up to ten pages of eight seconds, a reading. */
+  country_ms: 120_000,
+} as const;
 
 export interface FoundTopic {
   topic: AdTopic;
@@ -106,9 +120,10 @@ export interface FoundCountry {
   /**
    * table: its own law is in the table. looked: official pages were read.
    * nothing: searched, and no official page gave a sentence. not_looked: not
-   * searched (the cap, or the day's allowance).
+   * searched (the cap, the day's allowance or the run's end). union: the EU
+   * named as a whole, so its common rules and no member state's own.
    */
-  how: "table" | "looked" | "nothing" | "not_looked";
+  how: "table" | "looked" | "nothing" | "not_looked" | "union";
 }
 
 export interface RestrictionsFound {
@@ -119,8 +134,14 @@ export interface RestrictionsFound {
   /** The answers it was made from: when they change, it is made again. */
   inputs: string;
   countries: FoundCountry[];
-  /** operates: no answer to where it sells, so the country it operates in stands in. */
-  countries_from: "stated" | "operates" | "unknown";
+  /**
+   * operates: no answer to where it sells, so the country it operates in
+   * stands in. unread: it stands in because no country in the answer could
+   * be read. unknown: neither is answered.
+   */
+  countries_from: "stated" | "operates" | "unread" | "unknown";
+  /** Parts of the answer to where it sells that couldn't be read as a country, as written. */
+  unread: string[];
   topics: FoundTopic[];
   /** Whether the business's own words were read for topics; false when the allowance was spent. */
   words_read: boolean;
@@ -147,6 +168,7 @@ export interface RuleInputs {
   words: string;
   countries: string[];
   countries_from: RestrictionsFound["countries_from"];
+  unread: string[];
   /** The facts used, for derived_from (rule 6), and the weakest one's confidence. */
   keys: string[];
   confidence: number;
@@ -161,18 +183,15 @@ const WORD_KEYS = [
 ] as const;
 
 export async function ruleInputs(profileId: string): Promise<RuleInputs> {
-  const [rows, sellTo] = await Promise.all([
-    db
-      .select({
-        key: fieldRecords.field_key,
-        value: fieldRecords.value,
-        status: fieldRecords.status,
-        confidence: fieldRecords.confidence,
-      })
-      .from(fieldRecords)
-      .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at))),
-    sellToCountries(profileId),
-  ]);
+  const rows = await db
+    .select({
+      key: fieldRecords.field_key,
+      value: fieldRecords.value,
+      status: fieldRecords.status,
+      confidence: fieldRecords.confidence,
+    })
+    .from(fieldRecords)
+    .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
   const facts = new Map(rows.filter((r) => r.status === "answered").map((r) => [r.key, r]));
   const keys: string[] = [];
   const use = (key: string): unknown => {
@@ -180,28 +199,38 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
     if (f) keys.push(key);
     return f?.value;
   };
+  const useText = (key: string): string | null => {
+    const v = use(key);
+    return typeof v === "string" && v.trim() !== "" ? v.trim() : null;
+  };
   const businessType = enumCode(use("identity.business_type"));
   const sold = use("identity.sells");
   const lines: string[] = [];
-  for (const key of WORD_KEYS) {
-    const v = use(key);
-    if (typeof v === "string" && v.trim() !== "") lines.push(v.trim());
-  }
+  for (const key of WORD_KEYS) lines.push(useText(key) ?? "");
   const offerKeys = [...facts.keys()]
     .filter((k) => /^offers\.[0-9a-f-]{36}\.(name|description)$/.test(k))
     .sort();
-  for (const key of offerKeys) {
-    const v = use(key);
-    if (typeof v === "string" && v.trim() !== "") lines.push(v.trim());
+  for (const key of offerKeys) lines.push(useText(key) ?? "");
+  const sellTo = useText(SELL_TO_KEY);
+  const named = sellTo === null ? null : countriesNamed(sellTo);
+  let countries = named?.codes ?? [];
+  let from: RestrictionsFound["countries_from"] = named === null ? "unknown" : "stated";
+  if (countries.length === 0) {
+    const operates = countryNamed(useText(OPERATES_KEY) ?? "");
+    if (operates !== null) countries = [operates];
+    if (named !== null) from = "unread";
+    else if (operates !== null) from = "operates";
   }
-  if (sellTo.basis === "stated") use(SELL_TO_KEY);
-  if (sellTo.basis === "operates") use("legal.country");
   return {
     business_type: businessType,
     sells: Array.isArray(sold) ? sold.flatMap((s) => enumCode(s) ?? []) : [],
-    words: lines.join("\n").slice(0, RULES_CAPS.max_words),
-    countries: sellTo.codes,
-    countries_from: sellTo.basis,
+    words: lines
+      .filter((l) => l !== "")
+      .join("\n")
+      .slice(0, RULES_CAPS.max_words),
+    countries,
+    countries_from: from,
+    unread: named?.unread ?? [],
     keys,
     confidence: Math.min(...keys.map((k) => Number(facts.get(k)!.confidence)), 1),
   };
@@ -210,7 +239,9 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
 /** Pure: a short mark of the answers a list was made from. */
 export function inputsMark(i: RuleInputs): string {
   return createHash("sha256")
-    .update(JSON.stringify([i.business_type, i.sells, i.words, i.countries]))
+    .update(
+      JSON.stringify([i.business_type, i.sells, i.words, i.countries, i.countries_from, i.unread]),
+    )
     .digest("hex")
     .slice(0, 16);
 }
@@ -324,7 +355,7 @@ export function quotesAsk(
   };
 }
 
-/** Pure: the sentences copied, each held to the page it names. */
+/** Pure: the sentences copied, each held to the page it names, and that page to its country. */
 export function checkQuotes(
   answer: unknown,
   args: { country: string; topics: readonly AdTopic[]; pages: readonly FetchedPage[]; at: string },
@@ -337,7 +368,7 @@ export function checkQuotes(
     const quote = raw?.["quote"];
     const page = typeof raw?.["page"] === "number" ? args.pages[raw["page"]] : undefined;
     if (topic !== "everyone" && !(args.topics as readonly unknown[]).includes(topic)) continue;
-    if (!page || typeof quote !== "string") continue;
+    if (!page || typeof quote !== "string" || !officialPage(page.url, args.country)) continue;
     const words = quote.replace(/\s+/g, " ").trim();
     if (words.length < 25 || words.length > 400) continue;
     if (!quoteStands(words, page.text.slice(0, CAPS.max_page_chars))) continue;
@@ -368,6 +399,10 @@ export interface FindRulesArgs {
   fetchPage?: PageFetcher;
   usage?: ResearchUsage;
   now?: () => Date;
+  /** Epoch ms by which the run must be done: a country that wouldn't fit is left "not looked at". */
+  finishBy?: number;
+  /** The clock finishBy is read against; real time unless a test says otherwise. */
+  clock?: () => number;
 }
 
 /** The last list, or null. */
@@ -380,10 +415,11 @@ export async function latestRestrictions(profileId: string): Promise<Restriction
 export function listStands(last: RestrictionsFound, mark: string, now: Date): boolean {
   if (last.inputs !== mark || last.version !== AD_RULES_VERSION) return false;
   const age = now.getTime() - Date.parse(last.found_at);
-  const whole = last.words_read && last.countries.every((c) => c.how !== "not_looked");
+  const toSearch = last.countries.filter((c) => c.how !== "table" && c.how !== "union");
+  const left = toSearch.filter((c) => c.how === "not_looked").length;
   // Countries past the cap stay "not looked at": trying again changes nothing.
-  const past = last.countries.filter((c) => c.how !== "table").length > RULES_CAPS.max_countries;
-  return age < (whole || (past && last.words_read) ? RULES_FRESH_MS : RULES_RETRY_MS);
+  const whole = last.words_read && left <= Math.max(0, toSearch.length - RULES_CAPS.max_countries);
+  return age < (whole ? RULES_FRESH_MS : RULES_RETRY_MS);
 }
 
 /** Whether asking now would do anything: false while the list stands. */
@@ -464,13 +500,20 @@ async function find(
 
   const countries: FoundCountry[] = [];
   const quotes: FoundQuote[] = [];
+  const clock = args.clock ?? Date.now;
+  const fits = () =>
+    args.finishBy === undefined || clock() + RULES_TIME.country_ms <= args.finishBy;
   let searched = 0;
   for (const code of inputs.countries) {
     if (OWN_LAW.has(code)) {
       countries.push({ code, how: "table" });
       continue;
     }
-    if (searched >= RULES_CAPS.max_countries) {
+    if (code === WHOLE_EU) {
+      countries.push({ code, how: "union" });
+      continue;
+    }
+    if (searched >= RULES_CAPS.max_countries || !fits()) {
       countries.push({ code, how: "not_looked" });
       continue;
     }
@@ -509,6 +552,7 @@ async function find(
     inputs: mark,
     countries,
     countries_from: inputs.countries_from,
+    unread: inputs.unread,
     topics,
     words_read: wordsRead,
     rules,
@@ -537,6 +581,18 @@ async function find(
   return found;
 }
 
+/** Research's own page fetcher, kept to a country's official hosts through every redirect. */
+const officialPageFetcher = (country: string): PageFetcher =>
+  createLivePageFetcher(
+    createGuardedFetcher({
+      userAgent: RESEARCH_USER_AGENT,
+      timeoutMs: CAPS.page_timeout_ms,
+      maxBytes: MAX_FETCH_CHARS,
+      refuse: (u) =>
+        officialPage(u.href, country) ? null : "it isn't an official page of this country",
+    }),
+  );
+
 /** One search, up to three official pages, one reading. */
 async function lookAtCountry(
   args: FindRulesArgs,
@@ -551,12 +607,12 @@ async function lookAtCountry(
     CAPS.max_results * 2,
     args.accountId,
   );
+  const fetchPage = args.fetchPage ?? officialPageFetcher(country);
   const pages: FetchedPage[] = [];
-  for (const hit of hits.filter((h) => officialPage(h.url))) {
+  for (const hit of hits.filter((h) => officialPage(h.url, country))) {
     if (pages.length >= CAPS.max_pages) break;
-    const page = await (args.fetchPage ?? livePageFetcher)(hit.url, CAPS.page_timeout_ms);
-    // The address it was read at must be official too, whatever it redirected from.
-    if (page && page.text.trim() !== "" && officialPage(page.url)) pages.push(page);
+    const page = await fetchPage(hit.url, CAPS.page_timeout_ms);
+    if (page && page.text.trim() !== "" && officialPage(page.url, country)) pages.push(page);
   }
   if (pages.length === 0) return [];
   const answer = await llm(quotesAsk(args.accountId, country, topics, pages));
@@ -565,12 +621,12 @@ async function lookAtCountry(
 
 /**
  * The weekly pass (/api/cron/competitor-read, after the look-ups): every
- * business with enough answers and no list that stands, while time remains.
+ * business with enough answers and no list that stands. Everything is done by
+ * finishBy: a business is started only while its first call still fits.
  */
 export async function findRestrictionsForAll(
   args: Omit<FindRulesArgs, "accountId" | "profileId"> & {
-    deadline: number;
-    clock?: () => number;
+    finishBy: number;
     /** Tests name the profiles; the cron takes every business. */
     only?: readonly string[];
   },
@@ -591,7 +647,7 @@ export async function findRestrictionsForAll(
     );
   const out = { found: 0, failed: 0 };
   for (const row of rows) {
-    if (clock() >= args.deadline) break;
+    if (clock() + RULES_TIME.words_ms > args.finishBy) break;
     if (args.only && !args.only.includes(row.profile_id)) continue;
     try {
       if (!(await rulesDue(row.profile_id, now()))) continue;
