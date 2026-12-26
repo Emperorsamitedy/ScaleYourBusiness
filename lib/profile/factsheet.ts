@@ -709,9 +709,23 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
     PRIORITY_WEIGHTS[b.priority] - PRIORITY_WEIGHTS[a.priority] ||
     a.question_id.localeCompare(b.question_id);
   const gaps = open.map(rowOf).sort(usefulFirst);
+  // "Not sure" is an answer, so a core question answered so no longer holds the
+  // diagnosis back: its line says what knowing it now would add, not that.
   const not_sure = unsure
     .map((q): NotSureRow => ({ ...rowOf(q), field_key: q.writes_to }))
-    .sort(usefulFirst);
+    .sort(usefulFirst)
+    .map((g) =>
+      g.priority === "core" && !g.blocking
+        ? {
+            ...g,
+            priority: "important" as const,
+            buys: g.buys.replace(
+              gapBuys({ priority: "core", unlocks: null }),
+              gapBuys({ priority: "important", unlocks: null }),
+            ),
+          }
+        : g,
+    );
 
   return {
     profile_id: profileId,

@@ -201,6 +201,9 @@ describe("the menu's count and the fact sheet's list", () => {
       const { not_sure, gaps } = await buildFactSheet(profileId);
       const open = new Set(gaps.map((g) => g.question_id));
       expect(not_sure.filter((g) => open.has(g.question_id))).toEqual([]);
+      // Answered, so the diagnosis runs without it; an open core question holds it back.
+      expect(not_sure.filter((g) => /will not run/.test(g.buys) || g.blocking)).toEqual([]);
+      expect(gaps.some((g) => /will not run/.test(g.buys) && g.blocking)).toBe(true);
       return not_sure.map((g) => g.field_key);
     };
     const before = await listed();
