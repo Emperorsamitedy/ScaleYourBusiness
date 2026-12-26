@@ -36,6 +36,24 @@ export function printOf(grey: Uint8Array): string | null {
   return hex;
 }
 
+/** The body, or null once it passes the cap: a length nobody declared is counted as it arrives. */
+async function capped(res: Response): Promise<Buffer | null> {
+  const reader = res.body?.getReader();
+  if (!reader) return null;
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return Buffer.concat(parts);
+    size += value.byteLength;
+    if (size > MAX_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    parts.push(value);
+  }
+}
+
 /** The print of the picture at an address, or null when it can't be read. Never throws. */
 export async function picturePrint(
   raw: string,
@@ -48,8 +66,8 @@ export async function picturePrint(
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok || Number(res.headers.get("content-length") ?? 0) > MAX_BYTES) return null;
-    const bytes = Buffer.from(await res.arrayBuffer());
-    if (bytes.length === 0 || bytes.length > MAX_BYTES) return null;
+    const bytes = await capped(res);
+    if (bytes === null || bytes.length === 0) return null;
     const { default: sharp } = await import("sharp");
     const grey = await sharp(bytes)
       .flatten({ background: "#ffffff" })

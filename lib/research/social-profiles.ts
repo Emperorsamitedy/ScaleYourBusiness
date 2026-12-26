@@ -131,7 +131,9 @@ export function socialLink(raw: string): SocialLink | null {
   let url: URL;
   try {
     const t = raw.trim();
-    url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(t) ? t : t.startsWith("//") ? `https:${t}` : `https://${t}`);
+    url = new URL(
+      /^[a-z][a-z0-9+.-]*:/i.test(t) ? t : t.startsWith("//") ? `https:${t}` : `https://${t}`,
+    );
   } catch {
     return null;
   }
@@ -418,7 +420,9 @@ export function socialFindings(args: {
   // A site that links to another account is said once, above, not again as a second name.
   const mine = profiles.filter((p) => !p.seen.not_found && chosen(p.handle));
   const own = mine.filter(
-    (p) => p.from.some((f) => f !== "website") || !mine.some((o) => o !== p && o.platform === p.platform),
+    (p) =>
+      p.from.some((f) => f !== "website") ||
+      !mine.some((o) => o !== p && o.platform === p.platform),
   );
   if (new Set(own.map((p) => plainHandle(p.handle))).size > 1) {
     add(
@@ -429,7 +433,9 @@ export function socialFindings(args: {
       own[0]!.at,
     );
   }
-  const named = profiles.filter((p) => typeof p.seen.name === "string" && p.seen.name.trim() !== "");
+  const named = profiles.filter(
+    (p) => typeof p.seen.name === "string" && p.seen.name.trim() !== "",
+  );
   if (new Set(named.map((p) => plainName(p.seen.name!))).size > 1) {
     add(
       "names_differ",
@@ -446,8 +452,17 @@ export function socialFindings(args: {
   }
   const pictured = profiles.filter((p) => typeof p.seen.picture === "string");
   const first = pictured[0];
-  if (first && pictured.some((p) => pictureDistance(first.seen.picture!, p.seen.picture!) > PICTURE_DISTANCE)) {
-    add("pictures_differ", pictured.map((p) => p.platform), null, first.url, first.at);
+  if (
+    first &&
+    pictured.some((p) => pictureDistance(first.seen.picture!, p.seen.picture!) > PICTURE_DISTANCE)
+  ) {
+    add(
+      "pictures_differ",
+      pictured.map((p) => p.platform),
+      null,
+      first.url,
+      first.at,
+    );
   }
 
   for (const p of profiles) {

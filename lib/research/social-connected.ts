@@ -10,8 +10,9 @@
 // The tokens are the ones the posting connections already hold, used within
 // the read permissions they were granted (lib/execution/scopes.ts). They
 // travel in a header, never in an address, and are never logged. A
-// connection that is missing, paused or refused is "not connected" here:
-// this check never pauses one and never asks for a new permission.
+// connection that is missing, paused or refused is "not connected" here,
+// and no new permission is asked for. Reading a credential goes through the
+// posting connections' own code, which may renew a token that is due.
 
 import { META_GRAPH_ORIGIN } from "../connectors/providers/meta-ads";
 import { dbPublishBackend } from "../content/publishing";

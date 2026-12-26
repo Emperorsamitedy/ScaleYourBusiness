@@ -45,6 +45,7 @@ import { coerceFallback, liveReviewParseLlm } from "../reviews/fallback";
 import { originalMail } from "../reviews/parse";
 import { coercePhoneReply, livePhoneLlm } from "../phone/line";
 import { liveDiscoveryLlm } from "../research/discovery";
+import { liveJsonLlm } from "../research/json-call";
 import { liveSearchProvider } from "../research/live";
 import { liveDraftLlm as liveReplyDraftLlm } from "../support-desk/draft";
 import { coerceSupportIntent, liveSupportAnswerLlm, liveSupportIntentLlm } from "../support/chat";
@@ -348,6 +349,32 @@ describe("phone line (P6-02, rule 31): Haiku, low effort, short timeout; a refus
   it("throws on a refusal, and reads no answer from it", async () => {
     fake.replies.push(refusal(json));
     await expect(livePhoneLlm(phoneArgs)).rejects.toBeInstanceOf(ModelRefusalError);
+  });
+});
+
+describe("research answers in a schema (TASKS-TEDI 51 and 69): low effort; a refusal records nothing", () => {
+  const ask = {
+    ...args,
+    workload: "research_bios" as const,
+    schema: { type: "object" },
+    maxTokens: 1_500,
+  };
+  it("reads the JSON behind thinking, held to the schema", async () => {
+    fake.replies.push(thinksThen(text('{"bios":[]}')));
+    expect(await liveJsonLlm(ask)).toEqual({ bios: [] });
+    expectHaiku("low");
+    expect(lastSent().output_config).toMatchObject({
+      format: { type: "json_schema", schema: { type: "object" } },
+    });
+  });
+  it("throws on a refusal, an answer cut off and broken JSON", async () => {
+    fake.replies.push(
+      refusal('{"bios":[]}'),
+      { ...thinksThen(text('{"bios":[]}')), stop_reason: "max_tokens" },
+      thinksThen(text("not json")),
+    );
+    for (let i = 0; i < 3; i++)
+      await expect(liveJsonLlm(ask)).rejects.toBeInstanceOf(ResearchError);
   });
 });
 

@@ -92,22 +92,29 @@ interface Look {
 function looker(fetcher: PageFetcher, now: () => Date) {
   const robotsCache = new Map<string, RobotsRules | { refused: string }>();
   return async (url: string): Promise<Look> => {
-    let page: { url: string; status: number; html: string } | null = null;
+    let page: { url: string; status: number; html: string; type: string } | null = null;
     const [outcome] = await readListedPages({
       urls: [url],
       now,
       robotsCache,
       fetcher: async (u) => {
         const res = await fetcher(u);
-        if (!new URL(u).pathname.endsWith("/robots.txt")) page = res;
+        if (!new URL(u).pathname.endsWith("/robots.txt")) {
+          page = { ...res, type: res.headers["content-type"] ?? "" };
+        }
         return res;
       },
     });
-    const got = page as { url: string; status: number; html: string } | null;
+    const got = page as { url: string; status: number; html: string; type: string } | null;
+    // The reader is for web pages and turns a lookup's JSON away as its last
+    // step, after robots.txt, the sign-in check and the status all agreed.
+    const json =
+      outcome?.outcome === "failed" && got?.status === 200 && /application\/json/i.test(got.type);
+    const read = json || outcome?.outcome === "read";
     return {
-      outcome: outcome?.outcome ?? "failed",
+      outcome: read ? "read" : (outcome?.outcome ?? "failed"),
       status: got?.status ?? null,
-      html: outcome?.outcome === "read" ? (got?.html ?? "") : "",
+      html: read ? (got?.html ?? "") : "",
       url: got?.url ?? url,
       at: outcome?.fetched_at ?? now().toISOString(),
     };
@@ -147,7 +154,11 @@ export async function socialInputs(
   // A business whose "website" is its Facebook page has no site to read.
   const host = website ? hostOf(website) : null;
   const isProfile = website !== null && profilesInAnswer(website).length > 0;
-  return { given, website: host !== null && host.includes(".") && !isProfile ? website : null, name };
+  return {
+    given,
+    website: host !== null && host.includes(".") && !isProfile ? website : null,
+    name,
+  };
 }
 
 /** The last look, or null. */
@@ -195,9 +206,11 @@ async function look(
   let site: SiteSeen | null = null;
   if (website) {
     const page = await open(website);
+    // A page that builds its links in the browser shows none here: not seen, not absent.
+    const noLinks = page.outcome === "read" && !/<a\b[^>]*\bhref/i.test(page.html);
     site = {
       url: page.url,
-      outcome: page.outcome,
+      outcome: noLinks ? "failed" : page.outcome,
       at: page.at,
       links: page.outcome === "read" ? socialLinksOnPage(page.html) : [],
     };
@@ -282,12 +295,23 @@ async function look(
     judged,
     bios_judged: all,
   };
-  const n = check.findings.length;
-  check.label_raw =
-    `${n === 0 ? "nothing to fix" : n === 1 ? "1 thing to fix" : `${n} things to fix`} on ` +
-    (profiles.map((p) => PLATFORM_NAME[p.platform]).join(", ") || "the website's profile links");
+  check.label_raw = labelOf(check);
   await store(args.profileId, check, website ?? profiles[0]!.url);
   return check;
+}
+
+/** Pure: the fact sheet's line. It names only what was looked at, so a closed platform never reads as fine. */
+export function labelOf(check: Pick<SocialCheck, "findings" | "profiles" | "site">): string {
+  const looked = [
+    ...check.profiles
+      .filter((p) => p.how === "connection" || p.how === "public")
+      .map((p) => PLATFORM_NAME[p.platform]),
+    ...(check.site?.outcome === "read" ? ["the website's profile links"] : []),
+  ];
+  const n = check.findings.length;
+  if (looked.length === 0 && n === 0) return "none of the profiles could be looked at";
+  const things = n === 0 ? "nothing to fix" : n === 1 ? "1 thing to fix" : `${n} things to fix`;
+  return looked.length === 0 ? things : `${things}, from ${[...new Set(looked)].join(", ")}`;
 }
 
 /** Bios already judged keep their judgement; the rest go to the model together, if the allowance lets them. */
