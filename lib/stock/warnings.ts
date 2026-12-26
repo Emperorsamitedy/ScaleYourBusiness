@@ -62,6 +62,8 @@ export function warningMeta(row: CoverRow, now: Date) {
     reorder_quantity: c.reorder?.quantity ?? null,
     sources: c.sources,
     assumed: c.assumed,
+    // The sentence's figures, so an email can say it in its reader's language.
+    facts: c.warning?.facts ?? null,
   };
 }
 

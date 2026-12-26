@@ -53,7 +53,12 @@ import { isIsoCurrency, readAmount } from "../core/money";
 import type { SizeBand } from "../core/size-features";
 import { addGoal, listGoals, setGoalAttr } from "../content/goals";
 import type { CalendarBasis, CalendarEdit } from "../content/calendar";
-import { EDITABLE_STATUS, isCalendarBasis, isCalendarEdit } from "../content/calendar";
+import {
+  EDITABLE_STATUS,
+  calendarSummary,
+  isCalendarBasis,
+  isCalendarEdit,
+} from "../content/calendar";
 import { contentQueue } from "../content/produce";
 import { proposeCustomKnowledge, listKnowledge } from "../crm/knowledge";
 import { ensureSupportSettings, setNotifyOwner, setReplyHours } from "../crm/support-settings";
@@ -1452,10 +1457,7 @@ const contentHandler: Handler = {
         : describe({ title: edit.to, scheduled_for: item.scheduled_for });
     return prepared(entry, {
       nowLine: `On your calendar now: ${describe(item)}.`,
-      summary:
-        edit.op === "reschedule"
-          ? `Move ${quote(item.title)} from ${item.scheduled_for ?? "no day"} to ${edit.to}`
-          : `Rename ${quote(item.title)} to ${quote(edit.to)}`,
+      summary: calendarSummary(item.title, edit),
       current: describe(item),
       proposed: after,
       payload: { item_id: item.id, title: item.title, edit, basis },

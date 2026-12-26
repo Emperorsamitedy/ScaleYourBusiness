@@ -133,6 +133,8 @@ export async function logCashWarning(
           line: tight.line,
           line_kind: tight.line_kind,
           reasons: tight.reasons,
+          // The sentence's figures, so an email can say it in its reader's language.
+          facts: tight.facts,
         }
       : { signature: "", cleared: true },
   });

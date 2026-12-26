@@ -33,7 +33,7 @@ import type { WarningKind } from "../push/plan";
 import { isWarningKind } from "../push/plan";
 import type { PushService } from "../push/send";
 import { accountOwner } from "../summary/prefs";
-import { logWords } from "../watch/words";
+import { lineIn } from "../watch/line";
 import { composeWarningEmail } from "./email";
 import { warningEmailOn, warningPref, warningStopToken } from "./switch";
 
@@ -69,6 +69,8 @@ export interface WarningLine {
   kind: string;
   /** The line as logged, in English. */
   detail: string;
+  /** The figures logged beside it, which say it in the owner's language. */
+  meta?: unknown;
   /** When the line was written, as the log holds it; absent, no summary is taken to carry it. */
   at?: string;
 }
@@ -77,6 +79,7 @@ interface Raised {
   alert_id: string;
   kind: WarningKind;
   detail: string;
+  meta: unknown;
   at: string | null;
 }
 
@@ -133,17 +136,16 @@ async function emailWarnings(
   if (!first) return "sent";
 
   const locale = personLocale(owner.language, { email: owner.email, account_id: accountId });
-  const [w, pw, nav, ww] = await Promise.all([
+  const [w, pw, nav] = await Promise.all([
     wordsFor(locale, "emails.warning"),
     wordsFor(locale, "warningPush"),
     wordsFor(locale, "nav"),
-    wordsFor(locale, "watchWords"),
   ]);
   // One kind in a run of the watch is the usual case; a mixed lot opens on the first.
   const mail = composeWarningEmail(
     {
       kind: first.kind,
-      sentences: mine.map((r) => logWords(r.detail, { tr: ww.t, locale })),
+      sentences: mine.map((r) => lineIn(r, locale)),
       screen: nav.t(SCREEN_NAME[first.kind]),
       settings: nav.t("item.alerts"),
       origin: origin.replace(/\/+$/, ""),
@@ -183,7 +185,15 @@ export async function raiseWarningAlerts(
     const raised: Raised[] = made.flatMap((m) => {
       const line = wanted.find((l) => l.id === m.activity_id);
       return line
-        ? [{ alert_id: m.id, kind: line.kind, detail: line.detail, at: line.at ?? null }]
+        ? [
+            {
+              alert_id: m.id,
+              kind: line.kind,
+              detail: line.detail,
+              meta: line.meta,
+              at: line.at ?? null,
+            },
+          ]
         : [];
     });
     if (raised.length === 0) return { alert_ids: [], email: null };

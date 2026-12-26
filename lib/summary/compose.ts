@@ -17,8 +17,11 @@
 // <locale>.json (`emails.summary`) in the owner's language, chosen by the
 // runner through the gate (lib/i18n/recipient); English by default, word
 // for word what it said before. Dates, money and percentages go through
-// Intl in that language. The lines the watch log already wrote (a row's
-// `detail`) and a proposal's own summary are printed as recorded.
+// Intl in that language. A watch-log line and a proposal's title are stored
+// in English and said again in the owner's language here, from the figures
+// or the sentence on record (lib/watch/line, lib/proposals/title-words);
+// one that can't be said again whole, and any title a person or a model
+// wrote, is printed as recorded. The log itself is never changed.
 
 import { weekAheadHolidayLine } from "../../components/signals/holiday-words";
 import { format, money } from "../core/money";
@@ -38,7 +41,9 @@ import {
 } from "../email/layout";
 import type { Words } from "../i18n/recipient";
 import { englishWords } from "../i18n/recipient";
+import { titleIn } from "../proposals/title-words";
 import type { JudgedOn, OutcomeVerdict } from "../trust/readback";
+import { lineIn } from "../watch/line";
 import { NOTED_KINDS, REVIEW_ALERT_KIND, STOCK_WARNING_KIND } from "../watch/watch-view";
 import type { SummaryWindow } from "./week";
 import { dayLabel, windowLabel } from "./week";
@@ -51,10 +56,16 @@ export interface SummaryActivity {
   meta: unknown;
 }
 
-/** An executed proposal's readback, as the trust layer judged it. */
-export interface SummaryReadback {
+/** A proposal's title as the summary is given it. */
+export interface SummaryTitle {
   /** The proposal's own summary; null when it has none ("A proposal"). */
   summary: string | null;
+  /** The proposal's detail, when its title needs more than its words to be said again. */
+  detail?: unknown;
+}
+
+/** An executed proposal's readback, as the trust layer judged it. */
+export interface SummaryReadback extends SummaryTitle {
   verdict: OutcomeVerdict;
   judged_on: JudgedOn;
   currency: string | null;
@@ -74,9 +85,9 @@ export interface SummaryInput {
   stop_url: string;
   activity: readonly SummaryActivity[];
   /** Changes that ran this week — each one approved by the owner; `undone` when since undone. */
-  executed: readonly { at: string; summary: string | null; undone?: boolean }[];
+  executed: readonly (SummaryTitle & { at: string; undone?: boolean })[];
   /** Proposals waiting for a decision, newest first. */
-  pending: readonly { summary: string | null }[];
+  pending: readonly SummaryTitle[];
   /** Support tickets open and waiting for the owner. A count, never their text. */
   open_tickets: number;
   readbacks: readonly SummaryReadback[];
@@ -174,10 +185,13 @@ function pctText(delta: number, w: Words): string {
   }).format(delta / 100);
 }
 
+/** A proposal's title in the owner's language; "A proposal" for one with none. */
+const titleOf = (p: SummaryTitle, w: Words): string => titleIn(p, w.locale) ?? w.t("aProposal");
+
 /** One readback as a sentence, or null for a verdict with nothing to say. */
 export function readbackLine(r: SummaryReadback, w: Words = ENGLISH()): string | null {
   if (r.verdict === "unmeasured") return null;
-  const summary = r.summary ?? w.t("aProposal");
+  const summary = titleOf(r, w);
   if (r.verdict === "too_early") return w.t("tooEarly", { summary });
   const verdict = w.t(`verdicts.${r.verdict}`);
   const pct = r.delta_pct !== null ? pctText(r.delta_pct, w) : null;
@@ -246,13 +260,14 @@ function syncLines(
 export function summarySections(input: SummaryInput, w: Words = ENGLISH()): SummarySection[] {
   const sections: SummarySection[] = [];
   const day = (at: string) => dayLabel(at, w.locale);
+  const said = (r: SummaryActivity) => lineIn(r, w.locale);
 
   // Waiting for you — the only part that asks anything of the owner.
   const waiting: SummaryLine[] = [];
   if (input.pending.length > 0) {
     waiting.push({ text: w.t("pending", { count: input.pending.length }) });
     for (const p of input.pending.slice(0, 3)) {
-      waiting.push({ text: `- ${p.summary ?? w.t("aProposal")}` });
+      waiting.push({ text: `- ${titleOf(p, w)}` });
     }
     if (input.pending.length > 3) {
       waiting.push({ text: w.t("pendingMore", { count: input.pending.length - 3 }) });
@@ -289,7 +304,7 @@ export function summarySections(input: SummaryInput, w: Words = ENGLISH()): Summ
     sections.push({
       key: "stock",
       title: w.t("titles.stock"),
-      ...capped([...latestByItem.values()].map((r) => ({ at: day(r.at), text: r.detail }))),
+      ...capped([...latestByItem.values()].map((r) => ({ at: day(r.at), text: said(r) }))),
       href: "/stock",
       link_text: w.t("links.stock"),
     });
@@ -302,7 +317,7 @@ export function summarySections(input: SummaryInput, w: Words = ENGLISH()): Summ
     sections.push({
       key: "reviews",
       title: w.t("titles.reviews"),
-      ...capped(reviewAlerts.map((r) => ({ at: day(r.at), text: r.detail }))),
+      ...capped(reviewAlerts.map((r) => ({ at: day(r.at), text: said(r) }))),
       href: "/reviews",
       link_text: w.t("links.reviews"),
     });
@@ -328,11 +343,11 @@ export function summarySections(input: SummaryInput, w: Words = ENGLISH()): Summ
     ...chronological(input.executed).map((e) => ({
       at: day(e.at),
       text: w.t(e.undone ? "executedUndone" : "executed", {
-        summary: e.summary ?? w.t("aProposal"),
+        summary: titleOf(e, w),
       }),
     })),
     ...syncs.lines,
-    ...dedupe(chronological(work)).map((r) => ({ at: day(r.at), text: r.detail })),
+    ...dedupe(chronological(work)).map((r) => ({ at: day(r.at), text: said(r) })),
   ];
   if (done.length > 0) {
     sections.push({
@@ -348,7 +363,7 @@ export function summarySections(input: SummaryInput, w: Words = ENGLISH()): Summ
     sections.push({
       key: "noticed",
       title: w.t("titles.noticed"),
-      ...capped(dedupe(noticed).map((r) => ({ at: day(r.at), text: r.detail }))),
+      ...capped(dedupe(noticed).map((r) => ({ at: day(r.at), text: said(r) }))),
       href: "/watch",
       link_text: w.t("links.watching"),
     });
@@ -364,7 +379,7 @@ export function summarySections(input: SummaryInput, w: Words = ENGLISH()): Summ
     sections.push({
       key: "goals",
       title: w.t("titles.goals"),
-      ...capped([...latestByGoal.values()].map((g) => ({ text: g.detail }))),
+      ...capped([...latestByGoal.values()].map((g) => ({ text: said(g) }))),
       href: "/progress",
       link_text: w.t("links.goals"),
     });

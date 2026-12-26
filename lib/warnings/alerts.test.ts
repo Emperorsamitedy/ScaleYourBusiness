@@ -10,9 +10,13 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vites
 import { db } from "../../db";
 import { users, warningAlerts, watchActivity } from "../../db/schema";
 import type { EmailFetch } from "../auth/email";
+import type { TightFacts } from "../cash/warnings";
+import { tightSentence } from "../cash/warnings";
 import { flushHeldPushes } from "../push/flush";
 import { fakePushService } from "../push/send";
 import { business, cleanup, device } from "../push/test-fixtures";
+import { warningSentence } from "../stock/cover";
+import { lineIn } from "../watch/line";
 import { raiseWarningAlerts } from "./alerts";
 import { WARNING_PREF_KEY } from "./switch";
 
@@ -41,12 +45,17 @@ function provider() {
 }
 
 /** A line as the watch writes it. */
-async function logged(b: { profile_id: string }, kind: string, detail: string) {
+async function logged(
+  b: { profile_id: string },
+  kind: string,
+  detail: string,
+  meta: Record<string, unknown> = {},
+) {
   const [row] = await db
     .insert(watchActivity)
-    .values({ profile_id: b.profile_id, kind, detail, meta: {} })
+    .values({ profile_id: b.profile_id, kind, detail, meta })
     .returning({ id: watchActivity.id });
-  return { id: row!.id, kind, detail };
+  return { id: row!.id, kind, detail, meta };
 }
 
 const alertsOf = (profileId: string) =>
@@ -206,5 +215,72 @@ describe("a warning that looks ahead is told at once", () => {
     expect(push.sent).toHaveLength(0);
     expect(mail.sent).toHaveLength(0);
     expect(await alertsOf(b.profile_id)).toHaveLength(0);
+  });
+});
+
+describe("the email is in its owner's language", () => {
+  const STOCK = {
+    name: "Blue Mug",
+    low: 7,
+    high: 10,
+    supplier: "Midland Clay",
+    lead_days: 7,
+    stretch: null,
+  };
+  const NO_BALANCE: TightFacts = {
+    now: false,
+    week_start: "2026-12-29",
+    currency: "EUR",
+    low_minor: -60_000,
+    high_minor: null,
+    line_kind: "buffer",
+    line_minor: 200_000,
+    reasons: [{ kind: "monthly", amount_minor: 120_000 }],
+  };
+
+  async function hungarian() {
+    const b = await business();
+    await db.update(users).set({ language: "hu-HU" }).where(eq(users.id, b.user_id));
+    const [owner] = await db.select().from(users).where(eq(users.id, b.user_id));
+    vi.stubEnv("LANGUAGE_REVIEW_ACCOUNTS", owner!.email);
+    return b;
+  }
+
+  it("a cash and a stock warning are built from their figures; the log keeps its English", async () => {
+    const b = await hungarian();
+    const lines = [
+      await logged(b, "cash_warning", tightSentence(NO_BALANCE), { facts: NO_BALANCE }),
+      await logged(b, "stock_warning", warningSentence(STOCK), { facts: STOCK }),
+    ];
+    const mail = provider();
+    await raiseWarningAlerts(b.profile_id, lines, {
+      push: fakePushService(),
+      now: MORNING,
+      fetchImpl: mail.fetchImpl,
+    });
+    const text = mail.sent[0]!.text.replace(/[\u00a0\u202f]/g, " ");
+    for (const l of lines) {
+      expect(text).not.toContain(l.detail);
+      expect(text).toContain(lineIn(l, "hu-HU").replace(/[\u00a0\u202f]/g, " "));
+    }
+    expect(text).toContain("dec. 29.");
+    expect(text).toContain("2000 EUR");
+    expect(text).not.toMatch(/Money could|runs out|cautious end/);
+    const kept = await db
+      .select({ detail: watchActivity.detail })
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, b.profile_id));
+    expect(kept.map((r) => r.detail)).toEqual(expect.arrayContaining(lines.map((l) => l.detail)));
+  });
+
+  it("an older line with no figures goes out as it was stored", async () => {
+    const b = await hungarian();
+    const mail = provider();
+    await raiseWarningAlerts(b.profile_id, [await logged(b, "cash_warning", CASH)], {
+      push: fakePushService(),
+      now: MORNING,
+      fetchImpl: mail.fetchImpl,
+    });
+    expect(mail.sent[0]!.text).toContain(CASH);
   });
 });

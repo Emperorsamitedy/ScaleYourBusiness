@@ -16,6 +16,9 @@
 import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { isArgumentElement, isLiteralElement, parse } from "@formatjs/icu-messageformat-parser";
 import en from "../../messages/en.json";
+import { dayMonth, intlMoney } from "./format";
+import type { AppLocale } from "./locales";
+import { intlTag } from "./locales";
 import type { Tr } from "./tr";
 
 type Tree = { [key: string]: string | Tree };
@@ -109,6 +112,44 @@ export function matchStored(
 /** A captured whole number as a number (so a plural can count it); anything else as it was. */
 export const plainValue = (_: string, raw: string): string | number =>
   /^\d{1,15}$/.test(raw) ? Number(raw) : raw;
+
+const SYMBOL_CODE: Readonly<Record<string, string>> = { "€": "EUR", $: "USD", "£": "GBP" };
+const AMOUNT =
+  /^(\u2212|-)?(?:([€$£])|([A-Z]{3}))?(\d{1,3}(?:[, ]\d{3})+|\d+)(?:\.(\d+))?(?: ([A-Z]{3}))?$/;
+
+/**
+ * Pure: an amount as the English sentences print it ("€1,234.50", "9,000 HUF",
+ * "1 234.50 EUR"), said the reader's way at the same decimals. An amount
+ * printed in its home form ("35 413 Ft") or not an amount: as it was.
+ */
+export function moneyAgain(raw: string, locale: AppLocale): string {
+  const m = AMOUNT.exec(raw);
+  if (!m || locale === "en") return raw;
+  const [, minus, symbol, before, whole, fraction, after] = m;
+  const codes = [symbol && SYMBOL_CODE[symbol], before, after].filter((c) => c !== undefined);
+  const code = codes[0];
+  if (codes.length !== 1 || !code) return raw;
+  // The digits go to Intl as written: no float touches the amount.
+  const exact = `${minus ? "-" : ""}${whole!.replace(/[, ]/g, "")}${fraction ? `.${fraction}` : ""}`;
+  return intlMoney(exact as unknown as number, code, fraction?.length ?? 0, locale);
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Pure: "16 Nov" or "23 October", said the reader's way, short or long as it was; not a day: as it was. */
+export function dayAgain(raw: string, locale: AppLocale): string {
+  const m = /^(\d{1,2}) ([A-Z][a-z]{2})([a-z]*)$/.exec(raw);
+  const month = m ? MONTHS.indexOf(m[2]!) : -1;
+  if (!m || month < 0 || locale === "en") return raw;
+  // The year isn't said; a leap year holds every day of the calendar.
+  const day = new Date(Date.UTC(2024, month, Number(m[1])));
+  if (m[3] === "" || m[3] === "t") return dayMonth(day.toISOString(), locale);
+  return new Intl.DateTimeFormat(intlTag(locale), {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(day);
+}
 
 /**
  * Pure: a stored English sentence in the reader's language — the matched

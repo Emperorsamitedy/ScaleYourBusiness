@@ -355,6 +355,18 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
     reason:
       "W-6: “a full review of everything since day zero” is a check of the goal, not a customer review",
   },
+  "watchWords.log.goalEscalated": {
+    terms: ["review"],
+    reason: "“the automatic review” is ScaleX's own check of the goal, not a customer review",
+  },
+  "watchWords.log.alertReview": {
+    terms: ["review"],
+    reason: "“Alert review” is ScaleX's own check of an alert, not a customer review",
+  },
+  "queueWords.title.margin": {
+    terms: ["review"],
+    reason: "“Review your prices” is the verb: look over the prices, not a customer review",
+  },
   "report.panel.legend": {
     terms: ["support"],
     reason: "“a range the data supports”: backs up, not customer support",

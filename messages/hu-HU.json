@@ -7783,7 +7783,59 @@
       "withdrawn": "„{title}” visszavonva innen: {platform}.",
       "goalAlert": "Figyelmeztetés: ez a cél {count} heti ellenőrzés óta egymás után nem halad a terv szerint. A következő lépés mindennek a teljes áttekintése a nulladik nap óta.",
       "seasonBusy": "Forgalmas hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva.",
-      "seasonQuiet": "Csendes hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva."
+      "seasonQuiet": "Csendes hetek jönnek: tavaly ugyanez a(z) {weeks} hét a szokásos hete {index} volt. Idén {date} napján kezdődnek, {lead} hét múlva.",
+      "cashClearBuffer": "Pénz: a következő {weeks} hét egyike sem esik már az Ön {buffer} összegű tartaléka alá az óvatos végen.",
+      "cashClearZero": "Pénz: a következő {weeks} hét egyike sem esik már nulla alá az óvatos végen.",
+      "reviewStars": "Új, {stars} csillagos értékelés érkezett itt: {site}.",
+      "reviewUnrated": "Új értékelés érkezett itt: {site}. A szövegét érdemes elolvasnia.",
+      "goalEscalated": "Ezzel a céllal mostantól egy ScaleX-munkatárs foglalkozik: az automatikus felülvizsgálat megtette, ami tőle telt.",
+      "alertReview": "Riasztás-felülvizsgálat: {text}",
+      "firstRead": "Először olvastam be ezeket az oldalakat: {who}. Amit találtam: {found}.",
+      "hoursNone": "Nyitvatartás: a mért napokon már semmi sem utal változtatásra.",
+      "hoursNoneYet": "Nyitvatartás ellenőrizve: egyik mért napon sincs változtatásra utaló jel.",
+      "hoursFound": "Nyitvatartás: {findings}.",
+      "listingReply": "Közzétettem az Ön által jóváhagyott választ egy Google-értékelésre.",
+      "listingReplyRemoved": "Visszavonva: eltávolítottam a ScaleX által a Google-on közzétett választ.",
+      "listingReplyBack": "Visszavonva: visszaállítottam a Google-on korábban szereplő választ.",
+      "listingOpening": "Módosítottam a nyitás idejét a Google Cégprofilján ({weekdays}): {from} helyett {to}.",
+      "listingClosing": "Módosítottam a zárás idejét a Google Cégprofilján ({weekdays}): {from} helyett {to}.",
+      "listingUndoOpening": "Visszavonva: a nyitás ideje a Google Cégprofilján ({weekdays}) {from} helyett ismét {to}.",
+      "listingUndoClosing": "Visszavonva: a zárás ideje a Google Cégprofilján ({weekdays}) {from} helyett ismét {to}.",
+      "shopPage": "Módosítottam a szöveget ezen az oldalán: {url}.",
+      "shopBundle": "Létrehoztam a(z) „{title}” csomagot a Shopifyban, {price} áron: ez a két termék teljes ára.",
+      "shopMarkdown": "Leáraztam a(z) „{title}” terméket {share}%-kal a Shopifyban; a régi ár összehasonlító árként látszik.",
+      "lapsedPost": "Ezt nem tettem közzé: {day} volt az esedékessége. Ha még aktuális, javasolja újra.",
+      "lapsedChange": "Ezt a módosítást nem hajtottam végre: a jóváhagyás napja {day}, és a mögötte álló számok már több mint {max} naposak. Semmi sem változott; friss számokkal újra kell javasolni."
+    },
+    "found": {
+      "none": "nincsenek rajtuk árak",
+      "price": "{count} ár",
+      "prices": "{count} ár",
+      "rated": "értékelés: {rating} / {best}",
+      "ratedFrom": "értékelés: {rating} / {best}, {count} értékelés alapján"
+    },
+    "hoursFound": {
+      "opening": "valószínűleg már nyitás előtt van kereslet ({weekdays})",
+      "closing": "az utolsó óra nem hozza be a költségét ({weekdays})",
+      "attention": "jóval nyitás előtt keresik Önt az interneten ({weekdays})",
+      "earlyWeek": "még korai megítélni ({weekdays}): nagyjából {count} további hét mért eladás szükséges",
+      "earlyWeeks": "még korai megítélni ({weekdays}): nagyjából {count} további hét mért eladás szükséges"
+    },
+    "clock": {
+      "midnight": "éjfél",
+      "after": "{time} (éjfél után)"
+    },
+    "site": {
+      "other": "egy másik oldal"
+    },
+    "conn": {
+      "paused": "{label}: szüneteltette magát. {why}",
+      "pausedPost": "{label}: szüneteltette magát. {why} {count} bejegyzés vár az újbóli összekapcsolásra.",
+      "resumedPost": "{label}: újra összekapcsolva. {count} bejegyzés visszakerült a sorba, és a következő futáskor megy ki, minden ellenőrzésen újra átesve.",
+      "resumedChange": "{label}: újra összekapcsolva. {count} hirdetésmódosítás megy ki a következő futáskor, minden ellenőrzésen újra átesve.",
+      "pausedPosts": "{label}: szüneteltette magát. {why} {count} bejegyzés vár az újbóli összekapcsolásra.",
+      "resumedPosts": "{label}: újra összekapcsolva. {count} bejegyzés visszakerült a sorba, és a következő futáskor megy ki, minden ellenőrzésen újra átesve.",
+      "resumedChanges": "{label}: újra összekapcsolva. {count} hirdetésmódosítás megy ki a következő futáskor, minden ellenőrzésen újra átesve."
     }
   },
   "queueWords": {
@@ -7864,6 +7916,73 @@
       "stockAdvice": "Csak tanács: senkivel sem veszem fel a kapcsolatot. A jóváhagyás azt rögzíti, hogy Ön meg kívánja tenni.",
       "reorder": "A jóváhagyás csak azt rögzíti, hogy Ön újra kíván rendelni, semmi mást. Nem keresem meg a beszállítót ({supplier}), és soha nem adok le, módosítok vagy mondok le rendelést: ezt Ön teszi.",
       "purchaseOrder": "A jóváhagyással ez a megrendelés e-mailben megy a(z) {email} címre, a ScaleX címéről, a válaszok Önhöz érkeznek. Elküldött e-mail nem hívható vissza, és megrendelést soha nem módosítok, nem mondok le és nem fizetek ki: ezt Ön teszi."
+    },
+    "title": {
+      "adRun": "„{name}” futtatása Meta-hirdetésként: napi {money}, {days} napon át, szüneteltetve létrehozva",
+      "adLive": "„{name}” élesítése a Metán: napi {money}, {days} napon át",
+      "adPauseSpent": "„{name}” szüneteltetése: {days} nap alatt többet költött, mint amennyit a {platform} szerint visszahozott",
+      "adPause": "„{name}” szüneteltetése: {days} nap hirdetési megtérülése {roas}",
+      "adResume": "„{name}” folytatása: az utolsó {days} aktív napján {roas} volt a hirdetési megtérülése, majd {quiet} napja leállt",
+      "adRaise": "„{name}” napi keretének emelése {pct}%-kal: {days} nap hirdetési megtérülése {roas}",
+      "adCut": "„{name}” napi keretének csökkentése {pct}%-kal: {days} nap hirdetési megtérülése {roas}",
+      "bundleShow": "„{first}” és „{second}” együtt bemutatva, mindkettő teljes áron",
+      "bundleOffer": "„{first}” és „{second}” együtt felkínálva egy látogatás során, teljes áron",
+      "shotList": "Felvételi lista ehhez: „{hook}”. {shots} felvétel a kreatív terve alapján, erre a csatornára vágva: {channel}",
+      "shotListOffer": "Felvételi lista ehhez: {offer}. {shots} felvétel, amelyet Ön forgat le, erre a csatornára vágva: {channel}",
+      "clips": "{count} MI-videóváltozat generálása (egyenként {seconds} másodperc) ehhez: „{title}”. Összesen nagyjából {money}; Ön választ egyet, mert nincs hozzá felvétel",
+      "clipsPhoto": "{count} MI-videóváltozat generálása (egyenként {seconds} másodperc) ehhez: „{title}”, az Ön „{photo}” fotójából kiindulva. Összesen nagyjából {money}; Ön választ egyet, mert nincs hozzá felvétel",
+      "genImage": "Kép generálása MI-vel ehhez: „{title}”. Nagyjából {money}, mert nincs hozzá felvétel",
+      "genClip": "{seconds} másodperces klip generálása MI-vel ehhez: „{title}”. Nagyjából {money}, mert nincs hozzá felvétel",
+      "firstPosts": "Az első {pieces} bejegyzése az új oldalán, a jövő héten",
+      "publish": "„{title}” közzététele itt: {platform}, {date}, {time} ({zone})",
+      "itemMove": "„{title}” áthelyezése másik napra: {from} helyett {to}",
+      "itemPlace": "„{title}” beütemezése erre a napra: {to} (eddig nem volt napja)",
+      "itemRename": "„{title}” átnevezése, az új cím: „{name}”",
+      "trialOpen": "Nyitás ekkor: {time} ({weekdays}), {weeks} héten át (próba)",
+      "trialClose": "Zárás ekkor: {time} ({weekdays}), egy órával korábban, {weeks} héten át (próba)",
+      "trialBackOpening": "A nyitás idejének visszaállítása a Google-on ({weekdays}): {time}. A {weeks} hetes próba véget ért",
+      "trialBackClosing": "A zárás idejének visszaállítása a Google-on ({weekdays}): {time}. A {weeks} hetes próba véget ért",
+      "payment": "Fizetés előkészítése az Ön bankjához, kedvezményezett: {who}",
+      "website": "Weboldal a vállalkozásnak: egy oldal, amelyet a válaszaiból fogalmazok meg",
+      "pageSetup": "Facebook-oldal és Instagram létrehozása a vállalkozásnak",
+      "tiktokSetup": "TikTok-fiók létrehozása a vállalkozásnak",
+      "margin": "Az árai és a költségei áttekintése: a működési árrése {points} ponttal elmarad a hasonló vállalkozásokétól",
+      "poCancel": "E-mail ide: {who}, a(z) {number} számú megrendelés lemondásáról (elküldve: {date})",
+      "poReplace": "E-mail ide: {who}, a(z) {number} számú megrendelés lemondásáról (elküldve: {date}), amelyet új megrendelés vált fel",
+      "poSend": "{number} számú megrendelés elküldése e-mailben, címzett: {supplier}. {items}, {cost}",
+      "poCancelUnnamed": "E-mail az Ön beszállítójának a(z) {number} számú megrendelés lemondásáról (elküldve: {date})",
+      "poReplaceUnnamed": "E-mail az Ön beszállítójának a(z) {number} számú megrendelés lemondásáról (elküldve: {date}), amelyet új megrendelés vált fel",
+      "poSendUnnamed": "{number} számú megrendelés elküldése e-mailben az Ön beszállítójának. {items}, {cost}",
+      "replyStars": "Az Ön válaszának közzététele egy {stars} csillagos Google-értékelésre",
+      "reply": "Az Ön válaszának közzététele egy Google-értékelésre",
+      "featureVideo": "„{name}” bemutatása egy rövid videóban, itt: {channel}",
+      "featurePost": "„{name}” bemutatása egy bejegyzésben, itt: {channel}",
+      "pair": "„{name}” párosítása egy sikertermékkel, mindkettő teljes áron",
+      "markdown": "„{name}” leárazása {pct}%-kal",
+      "sellOff": "„{name}” kiárusítása vagy visszaküldése a beszállítónak: csak tanács",
+      "emailAbout": "E-mail a hozzájáruló ügyfeleknek erről: „{name}”",
+      "emailOne": "E-mail {count} hozzájáruló ügyfélnek erről: {names}",
+      "reorderFrom": "Utánrendelés: {quantity} × {name}, beszállító: {supplier}. Emlékeztető Önnek, nem megrendelés",
+      "reorder": "Utánrendelés: {quantity} × {name}. Emlékeztető Önnek, nem megrendelés",
+      "investigate": "Utánajárás: {line}",
+      "emailMany": "E-mail {count} hozzájáruló ügyfélnek erről: {names}",
+      "calendar": "{weeks} hetes tartalomnaptár: {pieces} tartalom {channels} csatornán",
+      "calendars": "{weeks} hetes tartalomnaptár: {pieces} tartalom {channels} csatornán",
+      "calendarAhead": "A(z) {day} napján induló forgalmas hetei előtt: {weeks} hetes tartalomnaptár, {pieces} tartalom {channels} csatornán",
+      "calendarsAhead": "A(z) {day} napján induló forgalmas hetei előtt: {weeks} hetes tartalomnaptár, {pieces} tartalom {channels} csatornán",
+      "quietDay": "Elakadt üzlet utókövetése: {stage}, {days} napja nem beszéltek",
+      "quietDays": "Elakadt üzlet utókövetése: {stage}, {days} napja nem beszéltek",
+      "quietAddedDay": "Elakadt üzlet utókövetése: {stage}, {days} napja vette fel, és azóta nincs rögzített kapcsolatfelvétel",
+      "quietAddedDays": "Elakadt üzlet utókövetése: {stage}, {days} napja vette fel, és azóta nincs rögzített kapcsolatfelvétel"
+    },
+    "titlePart": {
+      "item": "{count} termék",
+      "costOpen": "az árakat a beszállító erősíti meg",
+      "costFile": "{money} a nyilvántartott árakon",
+      "costSplit": "{money} a nyilvántartott árakon ({priced}), a beszállító árazza be: {open}",
+      "line": "{count} tétel",
+      "items": "{count} termék",
+      "lines": "{count} tétel"
     }
   },
   "trackWords": {
@@ -8356,7 +8475,8 @@
       "quietStretch": "egy csendes időszak (tavaly ugyanezen {count, plural, one {# hét} other {# hét}} alatt az érték a szokásos hetéhez képest {spread} volt)",
       "outrun": "az óvatos végen hetente nagyjából {amount} összeggel több megy ki, mint amennyi bejön",
       "startClose": "a vonalhoz közeli kiindulás: a mai pénzkészlete {amount}",
-      "sentence": "{when, select, now {Ezen a héten} other {Azon a héten, amelynek első napja {day},}} szűkös lehet a pénz: az óvatos végen az egyenleg nagyjából {low}, {line, select, buffer {a megtartani kívánt {buffer} alá} other {nulla alá, vagyis a számla mínuszba kerül}}{both, select, yes {; még a bizakodó végen is csak nagyjából {high}} other {}}. Miért: {reasons}."
+      "unnamedCost": "Egy költség",
+      "sentence": "{when, select, now {Ezen a héten} other {Azon a héten, amelynek első napja {day},}} szűkös lehet a pénz: az óvatos végen az egyenleg nagyjából {low}, {line, select, buffer {a megtartani kívánt {buffer} alatt} other {nulla alatt, vagyis a számla mínuszba kerül}}{both, select, yes {; még a bizakodó végen is csak nagyjából {high}} other {}}. Miért: {reasons}."
     },
     "scenario": {
       "slow": {
@@ -8466,6 +8586,7 @@
       "unmatched": "ez a tétel nincs párosítva egyik termékével sem, így nem tudom, ki a beszállítója",
       "assumed": "{days} nap, FELTÉTELEZETT: {reason}",
       "phraseNamed": "{supplier} szállítási ideje {count, plural, one {{days} nap} other {{days} nap}}",
+      "phraseUnnamed": "az Ön beszállítójának szállítási ideje {count, plural, one {{days} nap} other {{days} nap}}",
       "phraseAssumed": "egy szállítás {count, plural, one {{days} napig} other {{days} napig}} tart (FELTÉTELEZETT)",
       "line": "szállítási idő: {why}",
       "yourSupplier": "Az Ön beszállítója"
@@ -10126,7 +10247,9 @@
       "meta_publish": "Meta-közzététel (Facebook-oldal és Instagram)",
       "meta_ads": "Meta-hirdetéskezelés",
       "email_campaign": "Kampány-e-mail",
-      "google_business_reviews": "Google Cégprofil"
+      "google_business_reviews": "Google Cégprofil",
+      "tiktok_publish": "TikTok-közzététel",
+      "instagram_publish": "Instagram-közzététel (Instagram-bejelentkezéssel)"
     },
     "part": {
       "extra": "olyan engedélyt is megadtak, amelyet a hozzájárulás nem nevez meg: {scopes} (egy engedéllyel több elutasítást jelent, nem bónuszt)",
@@ -10294,6 +10417,12 @@
         "metaCantRead": "{provider}: a token nem tudja olvasni ezt a hirdetési fiókot: act_{account}. Rendelje hozzá a hirdetési fiókot a rendszerfelhasználóhoz, és adjon a tokennek ads_read engedélyt",
         "metaNeedsAdsRead": "{provider}: a tokennek ads_read engedély kell",
         "metaPerms": "{provider}: nem sikerült beolvasni a token engedélyeit"
+      },
+      "posting": {
+        "tiktokAuth": "A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
+        "tiktokScope": "A TikTok szerint a fiók már nem engedi, hogy a ScaleX közzétegyen. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
+        "tiktokGrant": "A TikTok-bejelentkezés már nem egyezik azzal, amit Ön jóváhagyott, ezért a ScaleX nem használja tovább. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
+        "instagramLapsed": "Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt fiókok oldalon."
       }
     },
     "bookings": {

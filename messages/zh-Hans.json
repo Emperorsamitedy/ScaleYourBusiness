@@ -7783,7 +7783,59 @@
       "withdrawn": "已从 {platform} 撤下“{title}”。",
       "goalAlert": "提醒：这个目标已连续 {count} 次每周检查偏离进度。接下来会全面复盘从第零天至今的一切。",
       "seasonBusy": "繁忙的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。",
-      "seasonQuiet": "清淡的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。"
+      "seasonQuiet": "清淡的几周即将到来：去年同样的 {weeks} 周达到您平常一周的 {index}。今年它们从 {date} 开始，还有 {lead} 周。",
+      "cashClearBuffer": "现金：在谨慎端，接下来 {weeks} 周中已没有哪一周低于您 {buffer} 的缓冲金额。",
+      "cashClearZero": "现金：在谨慎端，接下来 {weeks} 周中已没有哪一周低于零。",
+      "reviewStars": "{site} 上收到一条 {stars} 星评价。",
+      "reviewUnrated": "{site} 上收到一条评价，内容值得一读。",
+      "goalEscalated": "ScaleX 的一位工作人员正在处理这个目标：自动复查已尽其所能。",
+      "alertReview": "警报复查：{text}",
+      "firstRead": "我首次读取了 {who} 的页面：{found}。",
+      "hoursNone": "营业时间：已测量的日子里不再有任何信号。",
+      "hoursNoneYet": "已检查营业时间：任何已测量的日子都没有信号。",
+      "hoursFound": "营业时间：{findings}。",
+      "listingReply": "已在 Google 上发布您批准的评价回复。",
+      "listingReplyRemoved": "已撤销：移除了 ScaleX 在 Google 上发布的回复。",
+      "listingReplyBack": "已撤销：恢复了 Google 上之前的回复。",
+      "listingOpening": "已更改您 Google 商家资料上的开门时间（{weekdays}）：由 {from} 改为 {to}。",
+      "listingClosing": "已更改您 Google 商家资料上的关门时间（{weekdays}）：由 {from} 改为 {to}。",
+      "listingUndoOpening": "已撤销：您 Google 商家资料上的开门时间（{weekdays}）由 {from} 恢复为 {to}。",
+      "listingUndoClosing": "已撤销：您 Google 商家资料上的关门时间（{weekdays}）由 {from} 恢复为 {to}。",
+      "shopPage": "已更改您页面 {url} 上的文字。",
+      "shopBundle": "已在 Shopify 中创建组合“{title}”，价格为 {price}，即两件商品的全价。",
+      "shopMarkdown": "已在 Shopify 中将“{title}”降价 {share}%；原价显示为对比价。",
+      "lapsedPost": "我没有发布它：原定日期是 {day}。如果仍然合适，请重新提出。",
+      "lapsedChange": "我没有做这项更改：您在 {day} 批准了它，而其依据的数字现在已超过 {max} 天。没有更改任何内容；需要用最新数字重新提出。"
+    },
+    "found": {
+      "none": "上面没有价格",
+      "price": "{count} 个价格",
+      "prices": "{count} 个价格",
+      "rated": "评分 {rating}（满分 {best}）",
+      "ratedFrom": "评分 {rating}（满分 {best}），共 {count} 条评价"
+    },
+    "hoursFound": {
+      "opening": "需求很可能在您开门之前就开始（{weekdays}）",
+      "closing": "最后一小时入不敷出（{weekdays}）",
+      "attention": "早在您开门之前就有人在网上查找您（{weekdays}）",
+      "earlyWeek": "现在判断为时过早（{weekdays}）：还需要约 {count} 周的实测销售",
+      "earlyWeeks": "现在判断为时过早（{weekdays}）：还需要约 {count} 周的实测销售"
+    },
+    "clock": {
+      "midnight": "午夜",
+      "after": "午夜后 {time}"
+    },
+    "site": {
+      "other": "其他网站"
+    },
+    "conn": {
+      "paused": "{label}已自动暂停。{why}",
+      "pausedPost": "{label}已自动暂停。{why}{count} 篇帖子正在等待重新连接。",
+      "resumedPost": "{label}已重新连接。{count} 篇帖子已回到队列，将在下一轮发出，并再次通过所有检查。",
+      "resumedChange": "{label}已重新连接。{count} 项广告更改将在下一轮执行，并再次通过所有检查。",
+      "pausedPosts": "{label}已自动暂停。{why}{count} 篇帖子正在等待重新连接。",
+      "resumedPosts": "{label}已重新连接。{count} 篇帖子已回到队列，将在下一轮发出，并再次通过所有检查。",
+      "resumedChanges": "{label}已重新连接。{count} 项广告更改将在下一轮执行，并再次通过所有检查。"
     }
   },
   "queueWords": {
@@ -7864,6 +7916,73 @@
       "stockAdvice": "仅为建议：我不会联系任何人。批准只是记下您打算这样做。",
       "reorder": "批准只是记下您打算重新订货，别无其他。我不会联系 {supplier}，也绝不会下单、更改或取消订单：这些由您来做。",
       "purchaseOrder": "批准后，此订单将从 ScaleX 的地址通过邮件发送至 {email}，回复会发给您。已发送的邮件无法撤回，而且我从不修改、取消或支付订单：这些由您来做。"
+    },
+    "title": {
+      "adRun": "将“{name}”作为 Meta 广告投放：每天 {money}，持续 {days} 天，创建时为暂停状态",
+      "adLive": "在 Meta 上线“{name}”：每天 {money}，持续 {days} 天",
+      "adPauseSpent": "暂停“{name}”：{days} 天内的花费超过了 {platform} 所报告的带回金额",
+      "adPause": "暂停“{name}”：{days} 天内广告支出回报率为 {roas}",
+      "adResume": "恢复“{name}”：最近 {days} 个活跃日的广告支出回报率为 {roas}，随后在 {quiet} 天前停止",
+      "adRaise": "将“{name}”的每日预算提高 {pct}%：{days} 天内广告支出回报率为 {roas}",
+      "adCut": "将“{name}”的每日预算降低 {pct}%：{days} 天内广告支出回报率为 {roas}",
+      "bundleShow": "将“{first}”和“{second}”放在一起展示，两者均为全价",
+      "bundleOffer": "在一次到店中同时提供“{first}”和“{second}”，均为全价",
+      "shotList": "“{hook}”的拍摄清单：来自您创意简报的 {shots} 个镜头，为 {channel} 剪辑",
+      "shotListOffer": "{offer} 的拍摄清单：{shots} 个镜头，由您拍摄，为 {channel} 剪辑",
+      "clips": "为“{title}”生成 {count} 个 AI 视频候选（每个 {seconds} 秒）：总计约 {money}；由您选一个，因为没有拍摄素材",
+      "clipsPhoto": "以您的照片“{photo}”为起点，为“{title}”生成 {count} 个 AI 视频候选（每个 {seconds} 秒）：总计约 {money}；由您选一个，因为没有拍摄素材",
+      "genImage": "用 AI 为“{title}”生成一张图片：约 {money}，因为没有拍摄素材",
+      "genClip": "用 AI 为“{title}”生成一段 {seconds} 秒的片段：约 {money}，因为没有拍摄素材",
+      "firstPosts": "您新主页上的前 {pieces} 篇帖子，下周发布",
+      "publish": "将“{title}”发布到 {platform}：{date} {time}（{zone}）",
+      "itemMove": "将“{title}”从 {from} 移到 {to}",
+      "itemPlace": "将“{title}”安排在 {to}（此前未定日期）",
+      "itemRename": "将“{title}”改名为“{name}”",
+      "trialOpen": "{time} 开门（{weekdays}），为期 {weeks} 周（试行）",
+      "trialClose": "{time} 关门（{weekdays}），提早一小时，为期 {weeks} 周（试行）",
+      "trialBackOpening": "把 Google 上的开门时间（{weekdays}）恢复为 {time}：{weeks} 周的试行已结束",
+      "trialBackClosing": "把 Google 上的关门时间（{weekdays}）恢复为 {time}：{weeks} 周的试行已结束",
+      "payment": "为您的银行准备一笔付给 {who} 的付款",
+      "website": "为企业建一个网站：根据您的回答起草的一页",
+      "pageSetup": "为企业设置 Facebook 公共主页和 Instagram",
+      "tiktokSetup": "为企业设置 TikTok 账户",
+      "margin": "检查您的价格和成本：您的经营利润率比同类企业低 {points} 个百分点",
+      "poCancel": "发邮件给 {who}，取消 {date} 发出的采购订单 {number}",
+      "poReplace": "发邮件给 {who}，取消 {date} 发出的采购订单 {number}，由新订单取代",
+      "poSend": "将采购订单 {number} 通过邮件发给 {supplier}：{items}，{cost}",
+      "poCancelUnnamed": "发邮件给您的供应商，取消 {date} 发出的采购订单 {number}",
+      "poReplaceUnnamed": "发邮件给您的供应商，取消 {date} 发出的采购订单 {number}，由新订单取代",
+      "poSendUnnamed": "将采购订单 {number} 通过邮件发给您的供应商：{items}，{cost}",
+      "replyStars": "在 Google 上发布您对一条 {stars} 星评价的回复",
+      "reply": "在 Google 上发布您对一条评价的回复",
+      "featureVideo": "在 {channel} 的一条短视频中推荐“{name}”",
+      "featurePost": "在 {channel} 的一篇帖子中推荐“{name}”",
+      "pair": "将“{name}”与畅销品搭配，两者均为全价",
+      "markdown": "将“{name}”降价 {pct}%",
+      "sellOff": "清仓“{name}”或退回供应商：仅供建议",
+      "emailAbout": "给同意接收邮件的客户发一封关于“{name}”的邮件",
+      "emailOne": "给 {count} 位同意接收邮件的客户发一封关于 {names} 的邮件",
+      "reorderFrom": "向 {supplier} 补货 {quantity} × {name}：这是给您的提醒，不是订单",
+      "reorder": "补货 {quantity} × {name}：这是给您的提醒，不是订单",
+      "investigate": "调查：{line}",
+      "emailMany": "给 {count} 位同意接收邮件的客户发一封关于 {names} 的邮件",
+      "calendar": "{weeks} 周的内容日历，{channels} 个渠道共 {pieces} 篇",
+      "calendars": "{weeks} 周的内容日历，{channels} 个渠道共 {pieces} 篇",
+      "calendarAhead": "在您从 {day} 开始的繁忙几周之前：{weeks} 周的内容日历，{channels} 个渠道共 {pieces} 篇",
+      "calendarsAhead": "在您从 {day} 开始的繁忙几周之前：{weeks} 周的内容日历，{channels} 个渠道共 {pieces} 篇",
+      "quietDay": "跟进停滞的交易：{stage}，距上次沟通 {days} 天",
+      "quietDays": "跟进停滞的交易：{stage}，距上次沟通 {days} 天",
+      "quietAddedDay": "跟进停滞的交易：{stage}，添加已 {days} 天，没有沟通记录",
+      "quietAddedDays": "跟进停滞的交易：{stage}，添加已 {days} 天，没有沟通记录"
+    },
+    "titlePart": {
+      "item": "{count} 件商品",
+      "costOpen": "价格待供应商确认",
+      "costFile": "按记录的价格为 {money}",
+      "costSplit": "按记录的价格为 {money}（{priced}），由供应商报价：{open}",
+      "line": "{count} 行",
+      "items": "{count} 件商品",
+      "lines": "{count} 行"
     }
   },
   "trackWords": {
@@ -8356,6 +8475,7 @@
       "quietStretch": "一段清淡时期（去年同期的{count, plural, other { # 周}}为您常态周的 {spread}）",
       "outrun": "在谨慎端，每周出账比进账多约 {amount}",
       "startClose": "起点接近这条线：您今天的现金为 {amount}",
+      "unnamedCost": "一项成本",
       "sentence": "{when, select, now {本周} other {{day} 当周}}资金可能吃紧：在谨慎端，余额约为 {low}，{line, select, buffer {低于您希望保留的 {buffer}} other {低于零，即账户透支}}{both, select, yes {；即使在乐观端也只有约 {high}} other {}}。原因：{reasons}。"
     },
     "scenario": {
@@ -8466,6 +8586,7 @@
       "unmatched": "这件商品没有与您的某个产品对应上，所以我无法知道它的供应商",
       "assumed": "{days} 天，假设：{reason}",
       "phraseNamed": "{supplier} 需要{count, plural, other { {days} 天}}",
+      "phraseUnnamed": "您的供应商需要{count, plural, other { {days} 天}}",
       "phraseAssumed": "一次交货需要{count, plural, other { {days} 天}}（假设）",
       "line": "交货时间：{why}",
       "yourSupplier": "您的供应商"
@@ -10126,7 +10247,9 @@
       "meta_publish": "Meta 发布（Facebook 公共主页和 Instagram）",
       "meta_ads": "Meta 广告管理",
       "email_campaign": "营销活动邮件",
-      "google_business_reviews": "Google 商家资料"
+      "google_business_reviews": "Google 商家资料",
+      "tiktok_publish": "TikTok 发布",
+      "instagram_publish": "Instagram 发布（已用 Instagram 登录）"
     },
     "part": {
       "extra": "授予了同意中未列出的 {scopes}（多一项权限就是拒绝，而不是额外收获）",
@@ -10294,6 +10417,12 @@
         "metaCantRead": "{provider}：该令牌无法读取广告账户 act_{account}。请把该广告账户分配给系统用户，并给令牌 ads_read 权限",
         "metaNeedsAdsRead": "{provider}：该令牌需要 ads_read 权限",
         "metaPerms": "{provider}：无法读取该令牌的权限"
+      },
+      "posting": {
+        "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“连接”中重新连接 TikTok。",
+        "tiktokScope": "TikTok 表示该账户不再允许 ScaleX 发布。请在“连接”中重新连接 TikTok。",
+        "tiktokGrant": "TikTok 的登录不再符合您同意的内容，因此 ScaleX 已停止使用它。请在“连接”中重新连接 TikTok。",
+        "instagramLapsed": "Instagram 的登录已过期或被撤回，因此没有发布任何内容。请在“连接”中重新用 Instagram 登录。"
       }
     },
     "bookings": {

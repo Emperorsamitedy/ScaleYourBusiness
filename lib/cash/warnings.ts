@@ -16,7 +16,10 @@
 // L-4b: the sentence and reasons come from the "cashWords" catalogue through
 // optional words, English by default — the watch log is written with the
 // default, so what is stored stays English (rule 7); the screen's copy is in
-// the reader's language. clearedSentence is only ever logged, so it is English.
+// the reader's language. The log keeps the sentence's figures beside it
+// (`facts`), and the owner's emails say it again from them in the owner's
+// language (lib/watch/line). clearedSentence is only ever logged, in English,
+// and read back by its pattern ("watchWords.log", lib/watch/words).
 
 import { shortDate } from "../charts/model";
 import { rangeOf } from "../i18n/range";
@@ -38,6 +41,8 @@ export interface TightWeek {
   both_ends: boolean;
   reasons: string[];
   sentence: string;
+  /** The sentence's figures: `tightSentence(facts)` is `sentence`. */
+  facts: TightFacts;
   /** What the watch log compares, so an unchanged warning is said once. */
   signature: string;
 }
@@ -46,34 +51,60 @@ export interface TightWeek {
 export const PUSH_WORDS =
   /\b(should|must|need to|have to|you'll want|consider|try|recommend|urge|borrow|transfer|move money|chase|act now|urgent|immediately)\b/i;
 
-/** Pure: the reasons a week is tight, in words, most specific first. */
-export function tightReasons(f: CashReady, k: number, words: Words = cashEnglish()): string[] {
-  const { tr, locale } = words;
+/** One reason a week is tight, as figures: what `reasonText` says in any language. */
+export type TightReason =
+  | {
+      kind: "quarterly";
+      label: string;
+      /** Set when the owner gave the cost no name: `label` is ScaleX's English for this category. */
+      unnamed?: { category: string | null };
+      amount_minor: number;
+    }
+  | { kind: "monthly"; amount_minor: number }
+  | { kind: "debt"; count: number; amount_minor: number }
+  | { kind: "quietWeek"; index: number }
+  | { kind: "quietStretch"; count: number; low: number; high: number }
+  | { kind: "outrun"; amount_minor: number }
+  | { kind: "startClose"; amount_minor: number };
+
+/**
+ * The warning's figures, as the watch log keeps them beside its English
+ * sentence, so an email can say it again in its reader's language.
+ */
+export interface TightFacts {
+  /** The tight week is the one running now. */
+  now: boolean;
+  week_start: string;
+  currency: string;
+  low_minor: number;
+  /** The hopeful end, when it is under the line too; null otherwise. */
+  high_minor: number | null;
+  line_kind: "buffer" | "zero";
+  line_minor: number;
+  reasons: TightReason[];
+}
+
+/** Pure: the reasons a week is tight, most specific first. */
+export function tightReasons(f: CashReady, k: number): TightReason[] {
   const week = f.weeks[k]!;
-  const cur = f.currency;
-  const whole = (minor: number) => wholeMoney(minor, cur, locale);
-  const x1 = (v: number) => timesText(v, 1, locale);
-  /** "0.6 to 0.8×", or "0.3×" when both ends round alike. */
-  const spread = (lo: number, hi: number) => {
-    const a = x1(lo);
-    const b = x1(hi);
-    return a === b ? a : rangeOf(a.slice(0, -1), b, locale);
-  };
-  const reasons: string[] = [];
+  const reasons: TightReason[] = [];
+  const total = (due: readonly { amount_minor: number }[]) =>
+    due.reduce((s, d) => s + d.amount_minor, 0);
 
   // Lumps due that week: a quarterly cost by name; the monthly ones together.
   for (const d of week.due.filter((x) => x.cadence === "quarterly" && !x.debt)) {
-    reasons.push(tr("tight.quarterly", { label: d.label, amount: whole(d.amount_minor) }));
+    reasons.push({
+      kind: "quarterly",
+      label: d.label,
+      ...(d.unnamed ? { unnamed: d.unnamed } : {}),
+      amount_minor: d.amount_minor,
+    });
   }
   const monthly = week.due.filter((x) => !x.debt && x.cadence !== "quarterly");
-  if (monthly.length > 0) {
-    const total = monthly.reduce((s, d) => s + d.amount_minor, 0);
-    reasons.push(tr("tight.monthly", { day: 1, amount: whole(total) }));
-  }
+  if (monthly.length > 0) reasons.push({ kind: "monthly", amount_minor: total(monthly) });
   const debt = week.due.filter((x) => x.debt);
   if (debt.length > 0) {
-    const total = debt.reduce((s, d) => s + d.amount_minor, 0);
-    reasons.push(tr("tight.debt", { count: debt.length, amount: whole(total) }));
+    reasons.push({ kind: "debt", count: debt.length, amount_minor: total(debt) });
   }
 
   // A quiet stretch: last year's same weeks under the normal week, up to this one.
@@ -84,48 +115,91 @@ export function tightReasons(f: CashReady, k: number, words: Words = cashEnglish
     quiet.unshift(f.weeks[j]!);
   }
   if (quiet.length === 1) {
-    reasons.push(tr("tight.quietWeek", { index: x1(quiet[0]!.last_year!.index) }));
+    reasons.push({ kind: "quietWeek", index: quiet[0]!.last_year!.index });
   } else if (quiet.length > 1) {
     const idx = quiet.map((w) => w.last_year!.index);
-    reasons.push(
-      tr("tight.quietStretch", {
-        count: quiet.length,
-        spread: spread(Math.min(...idx), Math.max(...idx)),
-      }),
-    );
+    reasons.push({
+      kind: "quietStretch",
+      count: quiet.length,
+      low: Math.min(...idx),
+      high: Math.max(...idx),
+    });
   }
 
   // Nothing lumpy and nothing quiet: the weeks to it take out more than they bring in.
   const nets = f.weeks.slice(0, k + 1).map((w) => w.net.low);
   const avg = nets.reduce((s, v) => s + v, 0) / nets.length;
   if (avg < 0 && reasons.length === 0) {
-    reasons.push(tr("tight.outrun", { amount: whole(-avg) }));
+    reasons.push({ kind: "outrun", amount_minor: Math.round(-avg) });
   }
   if (reasons.length === 0) {
-    reasons.push(tr("tight.startClose", { amount: whole(f.start.amount_minor) }));
+    reasons.push({ kind: "startClose", amount_minor: f.start.amount_minor });
   }
   return reasons;
 }
 
+/** Pure: one reason in words. */
+function reasonText(r: TightReason, currency: string, { tr, locale }: Words): string {
+  const whole = (minor: number) => wholeMoney(minor, currency, locale);
+  const x1 = (v: number) => timesText(v, 1, locale);
+  switch (r.kind) {
+    case "quarterly":
+      return tr("tight.quarterly", { label: r.label, amount: whole(r.amount_minor) });
+    case "monthly":
+      return tr("tight.monthly", { day: 1, amount: whole(r.amount_minor) });
+    case "debt":
+      return tr("tight.debt", { count: r.count, amount: whole(r.amount_minor) });
+    case "quietWeek":
+      return tr("tight.quietWeek", { index: x1(r.index) });
+    case "quietStretch": {
+      // "0.6 to 0.8×", or "0.3×" when both ends round alike.
+      const [a, b] = [x1(r.low), x1(r.high)];
+      const spread = a === b ? a : rangeOf(a.slice(0, -1), b, locale);
+      return tr("tight.quietStretch", { count: r.count, spread });
+    }
+    case "outrun":
+      return tr("tight.outrun", { amount: whole(r.amount_minor) });
+    case "startClose":
+      return tr("tight.startClose", { amount: whole(r.amount_minor) });
+  }
+}
+
+/** Pure: the warning's sentence, from its figures. English by default. */
+export function tightSentence(t: TightFacts, words: Words = cashEnglish()): string {
+  const { tr, locale } = words;
+  const whole = (minor: number) => wholeMoney(minor, t.currency, locale);
+  return tr("tight.sentence", {
+    when: t.now ? "now" : "later",
+    day: shortDate(t.week_start, locale),
+    low: whole(t.low_minor),
+    line: t.line_kind,
+    buffer: t.line_kind === "buffer" ? whole(t.line_minor) : "",
+    both: t.high_minor !== null ? "yes" : "no",
+    high: t.high_minor !== null ? whole(t.high_minor) : "",
+    reasons: andList(
+      t.reasons.map((r) => reasonText(r, t.currency, words)),
+      locale,
+    ),
+  });
+}
+
 /** Pure: the first week whose cautious end dips under the line, or null. */
 export function tightWeek(f: CashReady, words: Words = cashEnglish()): TightWeek | null {
-  const { tr, locale } = words;
   const line = f.line.amount_minor;
   const week = f.weeks.find((w) => w.balance.low < line);
   if (!week) return null;
   const cur = f.currency;
-  const reasons = tightReasons(f, week.index, words);
   const both = week.balance.high < line;
-  const sentence = tr("tight.sentence", {
-    when: week.index === 0 ? "now" : "later",
-    day: shortDate(week.start, locale),
-    low: wholeMoney(week.balance.low, cur, locale),
-    line: f.line.kind,
-    buffer: f.line.kind === "buffer" ? wholeMoney(line, cur, locale) : "",
-    both: both ? "yes" : "no",
-    high: both ? wholeMoney(week.balance.high, cur, locale) : "",
-    reasons: andList(reasons, locale),
-  });
+  const facts: TightFacts = {
+    now: week.index === 0,
+    week_start: week.start,
+    currency: cur,
+    low_minor: week.balance.low,
+    high_minor: both ? week.balance.high : null,
+    line_kind: f.line.kind,
+    line_minor: line,
+    reasons: tightReasons(f, week.index),
+  };
   return {
     index: week.index,
     start: week.start,
@@ -135,8 +209,9 @@ export function tightWeek(f: CashReady, words: Words = cashEnglish()): TightWeek
     line_kind: f.line.kind,
     shortfall: line - week.balance.low,
     both_ends: both,
-    reasons,
-    sentence,
+    reasons: facts.reasons.map((r) => reasonText(r, cur, words)),
+    sentence: tightSentence(facts, words),
+    facts,
     signature: `${week.start}|${f.line.kind}|${line}|${cur}`,
   };
 }

@@ -23,9 +23,14 @@ import { outsideView } from "../lib/signals/view";
 import type { SummaryInput } from "../lib/summary/compose";
 import { composeSummary } from "../lib/summary/compose";
 import { summaryWindow } from "../lib/summary/week";
+import type { TightFacts } from "../lib/cash/warnings";
+import { tightSentence } from "../lib/cash/warnings";
+import type { StockWarningFacts } from "../lib/stock/cover";
+import { warningSentence } from "../lib/stock/cover";
 import { ownerNoticeContent } from "../lib/support/owner-notice";
 import { composeWarningEmail } from "../lib/warnings/email";
-import { logWords } from "../lib/watch/words";
+import type { LoggedLine } from "../lib/watch/line";
+import { lineIn } from "../lib/watch/line";
 
 const ORIGIN = "https://scalex.example.com";
 const TO = "anna@example.com";
@@ -35,6 +40,37 @@ const BUSINESS: Partial<Record<AppLocale, string>> = {
   en: "Fernhill Ceramics",
   "hu-HU": "Zsálya Kerámia",
 };
+
+const stock = (name: string, low: number, high: number): StockWarningFacts => ({
+  name,
+  low,
+  high,
+  supplier: "Midland Clay Supplies",
+  lead_days: 10,
+  stretch: null,
+});
+const MUG = stock("Blue Mug", 6, 7);
+const VASE = stock("Tall Vase", 4, 6);
+const TIGHT: TightFacts = {
+  now: false,
+  week_start: "2026-12-29",
+  currency: "EUR",
+  low_minor: -60000,
+  high_minor: -60000,
+  line_kind: "buffer",
+  line_minor: 200000,
+  reasons: [
+    { kind: "quarterly", label: "VAT return", amount_minor: 900000 },
+    { kind: "monthly", amount_minor: 120000 },
+  ],
+};
+/** A warning as the watch log keeps it: its English sentence, with its figures beside it. */
+const stockLine = (f: StockWarningFacts) => ({
+  kind: "stock_warning",
+  detail: warningSentence(f),
+  meta: { facts: f },
+});
+const cashLine = { kind: "cash_warning", detail: tightSentence(TIGHT), meta: { facts: TIGHT } };
 
 export interface EmailSample {
   /** The file's name without its language. */
@@ -60,25 +96,29 @@ function summaryInput(business: string): SummaryInput {
       {
         at: "2026-12-17 06:00:00+00",
         kind: "anomaly_detected",
-        detail: "Daily revenue is below its usual range for 3 days.",
+        detail:
+          "Revenue (EUR) fell 32% below the expected level for 3 days in a row: 124.00 EUR on 2026-12-16 against an expected 182.00 EUR (28-day average 170.00 EUR × Wednesday factor 1.07; 3.4× the usual variation, threshold 3×).",
         meta: null,
       },
       {
         at: "2026-12-18 06:00:00+00",
-        kind: "stock_warning",
-        detail: "Blue Mug runs out in about 6 to 7 days; Midland Clay Supplies takes 10 days.",
-        meta: { key: "blue-mug" },
+        ...stockLine(MUG),
       },
     ],
-    executed: [{ at: "2026-12-15 10:00:00+00", summary: "Raise the Blue Mug by 5%" }],
+    executed: [
+      { at: "2026-12-15 10:00:00+00", summary: 'Feature "Blue Mug" in a post on Instagram' },
+    ],
     pending: [
-      { summary: "Reorder 40 Blue Mugs from Midland Clay Supplies" },
+      {
+        summary: "Reorder 40 × Blue Mug from Midland Clay Supplies: a note for you, not an order",
+        detail: { note_only: true, stock: { name: "Blue Mug" } },
+      },
       { summary: "Email the customers who bought a vase last winter" },
     ],
     open_tickets: 1,
     readbacks: [
       {
-        summary: "Raise the Tall Vase by 4%",
+        summary: 'Feature "Tall Vase" in a short video on Instagram',
         verdict: "helped",
         judged_on: "revenue",
         currency: "EUR",
@@ -107,8 +147,8 @@ const QUIET: Partial<SummaryInput> = {
 export async function emailSamples(locale: AppLocale): Promise<EmailSample[]> {
   const w = (namespace: string) => wordsFor(locale, namespace);
   const business = BUSINESS[locale] ?? "Fernhill Ceramics";
-  const [signIn, welcome, invite, partner, summary, warning, push, nav, watch, notice] =
-    await Promise.all([
+  const [signIn, welcome, invite, partner, summary, warning, push, nav, notice] = await Promise.all(
+    [
       w("emails.signIn"),
       w("emails.welcome"),
       w("emails.invite"),
@@ -117,14 +157,18 @@ export async function emailSamples(locale: AppLocale): Promise<EmailSample[]> {
       w("emails.warning"),
       w("warningPush"),
       w("nav"),
-      w("watchWords"),
       w("emails.supportNotice"),
-    ]);
-  const warn = (kind: "cash_warning" | "stock_warning", item: string, lines: readonly string[]) =>
+    ],
+  );
+  const warn = (
+    kind: "cash_warning" | "stock_warning",
+    item: string,
+    lines: readonly LoggedLine[],
+  ) =>
     composeWarningEmail(
       {
         kind,
-        sentences: lines.map((l) => logWords(l, { tr: watch.t, locale })),
+        sentences: lines.map((l) => lineIn(l, locale)),
         screen: nav.t(item),
         settings: nav.t("item.alerts"),
         origin: ORIGIN,
@@ -200,17 +244,12 @@ export async function emailSamples(locale: AppLocale): Promise<EmailSample[]> {
     {
       id: "warning-cash",
       about: "Warning, the day money looks tight ahead",
-      content: warn("cash_warning", "item.cash", [
-        "Money could get tight in the week of 29 Dec: at the cautious end the balance is about −€600, under the €2,000 you want to keep; even at the hopeful end it is about −€600. Why: VAT return (€9,000, quarterly) and your monthly costs on the 1st (€1,200).",
-      ]),
+      content: warn("cash_warning", "item.cash", [cashLine]),
     },
     {
       id: "warning-stock",
       about: "Warning, several items of one morning in one email",
-      content: warn("stock_warning", "item.stock", [
-        "Blue Mug runs out in about 6 to 7 days; Midland Clay Supplies takes 10 days.",
-        "Tall Vase runs out in about 4 to 6 days; Midland Clay Supplies takes 10 days.",
-      ]),
+      content: warn("stock_warning", "item.stock", [stockLine(MUG), stockLine(VASE)]),
     },
     {
       id: "support-notice",
@@ -245,7 +284,7 @@ summary{padding:8px 0;cursor:pointer}button{margin-right:8px;padding:8px 14px;fo
 </style></head><body>
 <h1>The emails ScaleX sends its own users</h1>
 <p>English on the left, Hungarian on the right. The business, the people and the links are invented, and nothing here was sent. Written by <code>npm run email:samples</code>.</p>
-<p>In the weekly summary and the warnings, a line of the activity log (a cash or stock warning, for one) and a proposal's own title print as they were recorded, which is in English today.</p>
+<p>In the weekly summary, a title a person wrote (here "Email the customers who bought a vase last winter") prints as they wrote it.</p>
 <p>In a mail program each one follows the reader's own light or dark setting. Choose here which of the two to see.</p>
 <p><button type="button" data-look="light" aria-pressed="true">Light</button><button type="button" data-look="dark" aria-pressed="false">Dark</button></p>
 <p><button type="button" data-w="375px">Phone, 375 px</button><button type="button" data-w="700px">Computer, 700 px</button></p>

@@ -5,6 +5,7 @@
 // English is exactly what it always was. Pure and safe in the browser.
 
 import type { AppLocale } from "./locales";
+import type { Tr } from "./tr";
 
 /** "; " between list items — "；" in Chinese. */
 export function listSep(locale: AppLocale = "en"): string {
@@ -23,4 +24,28 @@ export function fullStop(locale: AppLocale = "en"): string {
  */
 export function oneStop(text: string, locale: AppLocale = "en"): string {
   return locale === "en" ? text : text.replace(/(?<!\.)\.\.(?!\.)/g, ".");
+}
+
+/** Marks where a value that ends in a full stop ended; never left in the text. */
+const ENDED = "\uE002";
+
+/**
+ * A translator that keeps one stop where a value that already ends in one (a
+ * date such as "2026. dec. 20.") meets the message's own. Unlike oneStop it
+ * looks only at that join: two stops inside a value are somebody's words, or
+ * a name, and stay as they are.
+ */
+export function oneStopTr(tr: Tr): Tr {
+  return (key, values) => {
+    if (!values) return tr(key);
+    const marked = Object.fromEntries(
+      Object.entries(values).map(([name, v]) => [
+        name,
+        typeof v === "string" && /(?<!\.)\.$/.test(v) ? v + ENDED : v,
+      ]),
+    );
+    return tr(key, marked)
+      .replace(/\uE002\.(?!\.)/g, "")
+      .replaceAll(ENDED, "");
+  };
 }

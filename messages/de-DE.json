@@ -7783,7 +7783,59 @@
       "withdrawn": "„{title}“ von {platform} zurückgezogen.",
       "goalAlert": "Warnung: Dieses Ziel liegt seit {count} wöchentlichen Prüfungen in Folge nicht im Plan. Als Nächstes folgt eine vollständige Prüfung von allem seit Tag null.",
       "seasonBusy": "Starke Wochen voraus: Im Vorjahr lagen dieselben {weeks} Wochen beim {index} Ihrer normalen Woche. Dieses Jahr beginnen sie am {date}, in {lead} Wochen.",
-      "seasonQuiet": "Ruhige Wochen voraus: Im Vorjahr lagen dieselben {weeks} Wochen beim {index} Ihrer normalen Woche. Dieses Jahr beginnen sie am {date}, in {lead} Wochen."
+      "seasonQuiet": "Ruhige Wochen voraus: Im Vorjahr lagen dieselben {weeks} Wochen beim {index} Ihrer normalen Woche. Dieses Jahr beginnen sie am {date}, in {lead} Wochen.",
+      "cashClearBuffer": "Geld: Keine der nächsten {weeks} Wochen fällt am vorsichtigen Ende noch unter Ihren Puffer von {buffer}.",
+      "cashClearZero": "Geld: Keine der nächsten {weeks} Wochen fällt am vorsichtigen Ende noch unter null.",
+      "reviewStars": "Eine neue Bewertung mit {stars, plural, one {# Stern} other {# Sternen}} ist eingegangen, Quelle: {site}.",
+      "reviewUnrated": "Eine neue Bewertung ist eingegangen, Quelle: {site}. Der Text ist lesenswert.",
+      "goalEscalated": "Eine Person bei ScaleX kümmert sich jetzt um dieses Ziel: Die automatische Prüfung hat getan, was sie kann.",
+      "alertReview": "Prüfung der Warnung: {text}",
+      "firstRead": "Ich habe die Seiten von {who} zum ersten Mal gelesen: {found}.",
+      "hoursNone": "Öffnungszeiten: An den gemessenen Tagen gibt es keinen Hinweis mehr.",
+      "hoursNoneYet": "Öffnungszeiten geprüft: kein Hinweis an einem der gemessenen Tage.",
+      "hoursFound": "Öffnungszeiten: {findings}.",
+      "listingReply": "Ihre freigegebene Antwort auf eine Google-Bewertung wurde veröffentlicht.",
+      "listingReplyRemoved": "Rückgängig gemacht: Die von ScaleX auf Google veröffentlichte Antwort wurde entfernt.",
+      "listingReplyBack": "Rückgängig gemacht: Die frühere Antwort auf Google ist wiederhergestellt.",
+      "listingOpening": "Öffnungszeit in Ihrem Google Unternehmensprofil geändert ({weekdays}): {to} statt {from}.",
+      "listingClosing": "Schließzeit in Ihrem Google Unternehmensprofil geändert ({weekdays}): {to} statt {from}.",
+      "listingUndoOpening": "Rückgängig gemacht: Öffnungszeit in Ihrem Google Unternehmensprofil ({weekdays}) wieder {to} statt {from}.",
+      "listingUndoClosing": "Rückgängig gemacht: Schließzeit in Ihrem Google Unternehmensprofil ({weekdays}) wieder {to} statt {from}.",
+      "shopPage": "Der Text auf Ihrer Seite {url} wurde geändert.",
+      "shopBundle": "Bundle „{title}“ in Shopify angelegt, für {price}: der volle Preis der beiden Artikel.",
+      "shopMarkdown": "„{title}“ in Shopify um {share} % reduziert; der alte Preis steht als Vergleichspreis dabei.",
+      "lapsedPost": "Das habe ich nicht veröffentlicht: Es war am {day} fällig. Schlagen Sie es erneut vor, wenn es noch passt.",
+      "lapsedChange": "Diese Änderung habe ich nicht vorgenommen: Sie haben sie am {day} freigegeben, und die Zahlen dahinter sind inzwischen mehr als {max} Tage alt. Es wurde nichts geändert; sie muss mit frischen Zahlen neu vorgeschlagen werden."
+    },
+    "found": {
+      "none": "keine Preise darauf",
+      "price": "{count, plural, one {# Preis} other {# Preise}}",
+      "prices": "{count, plural, one {# Preis} other {# Preise}}",
+      "rated": "Bewertung {rating} von {best}",
+      "ratedFrom": "Bewertung {rating} von {best} aus {count, plural, one {# Bewertung} other {# Bewertungen}}"
+    },
+    "hoursFound": {
+      "opening": "Die Nachfrage beginnt wahrscheinlich, bevor Sie öffnen ({weekdays})",
+      "closing": "Die letzte Stunde trägt sich nicht ({weekdays})",
+      "attention": "Man sucht online nach Ihnen, lange bevor Sie öffnen ({weekdays})",
+      "earlyWeek": "Für ein Urteil zu früh ({weekdays}): noch etwa {count, plural, one {# Woche} other {# Wochen}} gemessener Verkäufe",
+      "earlyWeeks": "Für ein Urteil zu früh ({weekdays}): noch etwa {count, plural, one {# Woche} other {# Wochen}} gemessener Verkäufe"
+    },
+    "clock": {
+      "midnight": "Mitternacht",
+      "after": "{time} nach Mitternacht"
+    },
+    "site": {
+      "other": "eine andere Website"
+    },
+    "conn": {
+      "paused": "{label}: von selbst pausiert. {why}",
+      "pausedPost": "{label}: von selbst pausiert. {why} {count, plural, one {# Beitrag wartet} other {# Beiträge warten}} auf die erneute Verbindung.",
+      "resumedPost": "{label}: wieder verbunden. {count, plural, one {# Beitrag ist zurück in der Warteschlange und geht} other {# Beiträge sind zurück in der Warteschlange und gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "resumedChange": "{label}: wieder verbunden. {count, plural, one {# Anzeigenänderung geht} other {# Anzeigenänderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "pausedPosts": "{label}: von selbst pausiert. {why} {count, plural, one {# Beitrag wartet} other {# Beiträge warten}} auf die erneute Verbindung.",
+      "resumedPosts": "{label}: wieder verbunden. {count, plural, one {# Beitrag ist zurück in der Warteschlange und geht} other {# Beiträge sind zurück in der Warteschlange und gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "resumedChanges": "{label}: wieder verbunden. {count, plural, one {# Anzeigenänderung geht} other {# Anzeigenänderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung."
     }
   },
   "queueWords": {
@@ -7864,6 +7916,73 @@
       "stockAdvice": "Nur ein Rat: Ich kontaktiere niemanden. Die Freigabe hält fest, dass Sie es vorhaben.",
       "reorder": "Die Freigabe hält fest, dass Sie nachbestellen wollen, und sonst nichts. Ich kontaktiere {supplier} nicht, und ich gebe nie eine Bestellung auf, ändere oder storniere sie: Das tun Sie.",
       "purchaseOrder": "Mit der Freigabe wird diese Bestellung an {email} gemailt, von der Adresse von ScaleX, Antworten gehen an Sie. Eine gesendete E-Mail lässt sich nicht zurückholen, und ich ändere, storniere oder bezahle nie eine Bestellung: Das tun Sie."
+    },
+    "title": {
+      "adRun": "„{name}“ als Meta-Anzeige schalten: {money} pro Tag, {days} Tage lang, pausiert angelegt",
+      "adLive": "„{name}“ auf Meta live schalten: {money} pro Tag, {days} Tage lang",
+      "adPauseSpent": "„{name}“ pausieren: In {days} Tagen wurde mehr ausgegeben, als laut {platform} zurückkam",
+      "adPause": "„{name}“ pausieren: Werberendite (ROAS) {roas} über {days} Tage",
+      "adResume": "„{name}“ fortsetzen: Werberendite (ROAS) {roas} an den letzten {days} aktiven Tagen, dann vor {quiet} Tagen gestoppt",
+      "adRaise": "Tagesbudget von „{name}“ um {pct} % erhöhen: Werberendite (ROAS) {roas} über {days} Tage",
+      "adCut": "Tagesbudget von „{name}“ um {pct} % senken: Werberendite (ROAS) {roas} über {days} Tage",
+      "bundleShow": "„{first}“ und „{second}“ zusammen zeigen, beide zum vollen Preis",
+      "bundleOffer": "„{first}“ und „{second}“ zusammen in einem Besuch anbieten, zum vollen Preis",
+      "shotList": "Eine Drehliste für „{hook}“: {shots} Aufnahmen aus Ihrem Kreativ-Briefing, geschnitten für {channel}",
+      "shotListOffer": "Eine Drehliste für {offer}: {shots} Aufnahmen, von Ihnen gefilmt, geschnitten für {channel}",
+      "clips": "{count} KI-Videovarianten (je {seconds} Sekunden) für „{title}“ generieren: insgesamt etwa {money}; Sie wählen eine aus, weil es kein Filmmaterial dafür gibt",
+      "clipsPhoto": "{count} KI-Videovarianten (je {seconds} Sekunden) für „{title}“ generieren, ausgehend von Ihrem Foto „{photo}“: insgesamt etwa {money}; Sie wählen eine aus, weil es kein Filmmaterial dafür gibt",
+      "genImage": "Ein Bild für „{title}“ mit KI generieren: etwa {money}, weil es kein Filmmaterial dafür gibt",
+      "genClip": "Einen Clip von {seconds} Sekunden für „{title}“ mit KI generieren: etwa {money}, weil es kein Filmmaterial dafür gibt",
+      "firstPosts": "Ihre ersten {pieces} Beiträge auf Ihrer neuen Seite, nächste Woche",
+      "publish": "„{title}“ auf {platform} veröffentlichen, {date}, {time} ({zone})",
+      "itemMove": "„{title}“ vom {from} auf den {to} verschieben",
+      "itemPlace": "„{title}“ auf den {to} legen (bisher ohne Tag)",
+      "itemRename": "„{title}“ umbenennen in „{name}“",
+      "trialOpen": "Um {time} öffnen ({weekdays}), {weeks} Wochen lang (ein Test)",
+      "trialClose": "Um {time} schließen ({weekdays}), eine Stunde früher, {weeks} Wochen lang (ein Test)",
+      "trialBackOpening": "Öffnungszeit auf Google ({weekdays}) wieder auf {time} setzen: Der Test über {weeks} Wochen ist zu Ende",
+      "trialBackClosing": "Schließzeit auf Google ({weekdays}) wieder auf {time} setzen: Der Test über {weeks} Wochen ist zu Ende",
+      "payment": "Eine Zahlung an {who} für Ihre Bank vorbereiten",
+      "website": "Dem Unternehmen eine Website geben: eine Seite, aus Ihren Antworten entworfen",
+      "pageSetup": "Eine Facebook-Seite und Instagram für das Unternehmen einrichten",
+      "tiktokSetup": "Ein TikTok-Konto für das Unternehmen einrichten",
+      "margin": "Ihre Preise und Kosten prüfen: Ihre operative Marge liegt {points} Punkte unter der ähnlicher Unternehmen",
+      "poCancel": "E-Mail an {who}, um die Bestellung {number} vom {date} zu stornieren",
+      "poReplace": "E-Mail an {who}, um die Bestellung {number} vom {date} zu stornieren; eine neue Bestellung ersetzt sie",
+      "poSend": "Bestellung {number} per E-Mail an {supplier} senden: {items}, {cost}",
+      "poCancelUnnamed": "E-Mail an Ihren Lieferanten, um die Bestellung {number} vom {date} zu stornieren",
+      "poReplaceUnnamed": "E-Mail an Ihren Lieferanten, um die Bestellung {number} vom {date} zu stornieren; eine neue Bestellung ersetzt sie",
+      "poSendUnnamed": "Bestellung {number} per E-Mail an Ihren Lieferanten senden: {items}, {cost}",
+      "replyStars": "Ihre Antwort auf eine Google-Bewertung mit {stars, plural, one {# Stern} other {# Sternen}} veröffentlichen",
+      "reply": "Ihre Antwort auf eine Google-Bewertung veröffentlichen",
+      "featureVideo": "„{name}“ in einem kurzen Video auf {channel} zeigen",
+      "featurePost": "„{name}“ in einem Beitrag auf {channel} zeigen",
+      "pair": "„{name}“ mit einem Bestseller kombinieren, beide zum vollen Preis",
+      "markdown": "Den Preis von „{name}“ um {pct} % reduzieren",
+      "sellOff": "„{name}“ abverkaufen oder an den Lieferanten zurückschicken: nur ein Rat",
+      "emailAbout": "E-Mail zu „{name}“ an Kunden, die Ja gesagt haben",
+      "emailOne": "E-Mail zu {names} an {count, plural, one {# Kunden, der Ja gesagt hat} other {# Kunden, die Ja gesagt haben}}",
+      "reorderFrom": "{quantity} × {name} bei {supplier} nachbestellen: eine Notiz für Sie, keine Bestellung",
+      "reorder": "{quantity} × {name} nachbestellen: eine Notiz für Sie, keine Bestellung",
+      "investigate": "Untersuchen: {line}",
+      "emailMany": "E-Mail zu {names} an {count, plural, one {# Kunden, der Ja gesagt hat} other {# Kunden, die Ja gesagt haben}}",
+      "calendar": "Ein Inhaltsplan über {weeks} Wochen, {pieces} Inhalte auf {channels, plural, one {# Kanal} other {# Kanälen}}",
+      "calendars": "Ein Inhaltsplan über {weeks} Wochen, {pieces} Inhalte auf {channels, plural, one {# Kanal} other {# Kanälen}}",
+      "calendarAhead": "Vor Ihren starken Wochen ab {day}: ein Inhaltsplan über {weeks} Wochen, {pieces} Inhalte auf {channels, plural, one {# Kanal} other {# Kanälen}}",
+      "calendarsAhead": "Vor Ihren starken Wochen ab {day}: ein Inhaltsplan über {weeks} Wochen, {pieces} Inhalte auf {channels, plural, one {# Kanal} other {# Kanälen}}",
+      "quietDay": "Bei einem ruhigen Deal nachfassen: {stage}, seit {days, plural, one {# Tag} other {# Tagen}} kein Gespräch",
+      "quietDays": "Bei einem ruhigen Deal nachfassen: {stage}, seit {days, plural, one {# Tag} other {# Tagen}} kein Gespräch",
+      "quietAddedDay": "Bei einem ruhigen Deal nachfassen: {stage}, vor {days, plural, one {# Tag} other {# Tagen}} hinzugefügt, seitdem kein Kontakt vermerkt",
+      "quietAddedDays": "Bei einem ruhigen Deal nachfassen: {stage}, vor {days, plural, one {# Tag} other {# Tagen}} hinzugefügt, seitdem kein Kontakt vermerkt"
+    },
+    "titlePart": {
+      "item": "{count, plural, one {# Artikel} other {# Artikel}}",
+      "costOpen": "Preise vom Lieferanten zu bestätigen",
+      "costFile": "{money} zu den hinterlegten Preisen",
+      "costSplit": "{money} zu den hinterlegten Preisen ({priced}), vom Lieferanten zu bepreisen: {open}",
+      "line": "{count, plural, one {# Position} other {# Positionen}}",
+      "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+      "lines": "{count, plural, one {# Position} other {# Positionen}}"
     }
   },
   "trackWords": {
@@ -8356,7 +8475,8 @@
       "quietStretch": "eine ruhige Phase (im Vorjahr {count, plural, one {lag dieselbe Woche} other {lagen dieselben # Wochen}} bei {spread} Ihrer normalen Woche)",
       "outrun": "am vorsichtigen Ende gehen pro Woche etwa {amount} mehr hinaus als herein",
       "startClose": "ein Start nah an der Linie: Ihre liquiden Mittel heute betragen {amount}",
-      "sentence": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden: Am vorsichtigen Ende liegt der Kontostand bei etwa {low}, {line, select, buffer {unter den Puffer von {buffer}, den Sie halten möchten} other {unter null, ein überzogenes Konto}}{both, select, yes {; selbst am zuversichtlichen Ende sind es etwa {high}} other {}}. Warum: {reasons}."
+      "unnamedCost": "Eine Kostenposition",
+      "sentence": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden: Am vorsichtigen Ende liegt der Kontostand bei etwa {low}, {line, select, buffer {unter dem Puffer von {buffer}, den Sie halten möchten} other {unter null, ein überzogenes Konto}}{both, select, yes {; selbst am zuversichtlichen Ende sind es etwa {high}} other {}}. Warum: {reasons}."
     },
     "scenario": {
       "slow": {
@@ -8466,6 +8586,7 @@
       "unmatched": "dieser Artikel ist keinem Ihrer Produkte zugeordnet, deshalb kenne ich seinen Lieferanten nicht",
       "assumed": "{days} Tage, ANGENOMMEN: {reason}",
       "phraseNamed": "{supplier} braucht {count, plural, one {{days} Tag} other {{days} Tage}}",
+      "phraseUnnamed": "Ihr Lieferant braucht {count, plural, one {{days} Tag} other {{days} Tage}}",
       "phraseAssumed": "eine Lieferung dauert {count, plural, one {{days} Tag} other {{days} Tage}} (ANGENOMMEN)",
       "line": "Lieferzeit: {why}",
       "yourSupplier": "Ihr Lieferant"
@@ -10126,7 +10247,9 @@
       "meta_publish": "Meta-Veröffentlichung (Facebook-Seite und Instagram)",
       "meta_ads": "Meta-Anzeigenverwaltung",
       "email_campaign": "Kampagnen-E-Mail",
-      "google_business_reviews": "Google Unternehmensprofil"
+      "google_business_reviews": "Google Unternehmensprofil",
+      "tiktok_publish": "TikTok-Veröffentlichung",
+      "instagram_publish": "Instagram-Veröffentlichung (mit Instagram angemeldet)"
     },
     "part": {
       "extra": "{scopes} erteilt, die in der Einwilligung nicht genannt sind (eine Berechtigung zu viel ist ein Ablehnungsgrund, kein Bonus)",
@@ -10294,6 +10417,12 @@
         "metaCantRead": "{provider}: das Token kann das Werbekonto act_{account} nicht lesen. Weisen Sie das Werbekonto dem Systemnutzer zu und geben Sie dem Token ads_read",
         "metaNeedsAdsRead": "{provider}: das Token braucht die Berechtigung ads_read",
         "metaPerms": "{provider}: die Berechtigungen des Tokens konnten nicht gelesen werden"
+      },
+      "posting": {
+        "tiktokAuth": "TikTok akzeptiert die Anmeldung von ScaleX nicht mehr. Verbinden Sie TikTok unter „Verbindungen“ neu.",
+        "tiktokScope": "TikTok sagt, dass das Konto ScaleX das Veröffentlichen nicht mehr erlaubt. Verbinden Sie TikTok unter „Verbindungen“ neu.",
+        "tiktokGrant": "Die TikTok-Anmeldung entspricht nicht mehr dem, was Sie freigegeben haben, deshalb nutzt ScaleX sie nicht mehr. Verbinden Sie TikTok unter „Verbindungen“ neu.",
+        "instagramLapsed": "Die Instagram-Anmeldung ist abgelaufen oder wurde zurückgezogen, deshalb wurde nichts veröffentlicht. Melden Sie sich unter „Verbindungen“ erneut mit Instagram an."
       }
     },
     "bookings": {
