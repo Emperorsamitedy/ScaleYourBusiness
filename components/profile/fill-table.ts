@@ -167,6 +167,24 @@ export function fillTracks(columns: readonly FillColumn[]): string {
   ].join(" ");
 }
 
+/**
+ * Pure: the row errors left once the box `id` changed. A new price, currency
+ * or reading of it also answers what a margin in money was refused for
+ * (`ofPrice`); a margin that could not be read at all still can't be.
+ */
+export function errorsAfter<E extends { ofPrice?: boolean }>(
+  errors: Readonly<Record<string, E>>,
+  id: string,
+): Record<string, E> {
+  const next = { ...errors };
+  delete next[id];
+  if (id.endsWith(".price")) {
+    const margin = id.replace(/price$/, MARGIN_FIELD);
+    if (next[margin]?.ofPrice) delete next[margin];
+  }
+  return next;
+}
+
 /** What a typed value goes to the server as, or why it can't yet. */
 export type FillWire =
   | { kind: "send"; value: unknown }

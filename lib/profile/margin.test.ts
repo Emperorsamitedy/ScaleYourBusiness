@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import bank from "../../specs/question-bank-v1.json";
 import { money } from "../core/money";
-import { MARGIN_FIELD, MARGIN_MAX, MARGIN_MIN, marginMethod, marginPercent } from "./margin";
+import { MARGIN_FIELD, marginMethod, marginPercent } from "./margin";
 
 describe("marginPercent", () => {
   it("reads an amount as a percentage of the price, to two decimals", () => {
@@ -46,9 +46,29 @@ describe("marginPercent", () => {
     });
   });
 
+  it("refuses an amount past the price by too little to show in the percentage", () => {
+    const price = money(1000000, "HUF");
+    expect(marginPercent(money(1000002, "HUF"), price)).toEqual({
+      ok: false,
+      problem: "over_price",
+    });
+    expect(marginPercent(money(-1000002, "HUF"), price)).toEqual({
+      ok: false,
+      problem: "under_minimum",
+    });
+    // Just inside, and the loss of exactly all of it, are kept.
+    expect(marginPercent(money(999999, "HUF"), price)).toEqual({ ok: true, percent: 100 });
+    expect(marginPercent(money(-1000000, "HUF"), price)).toEqual({ ok: true, percent: -100 });
+  });
+
   it("holds to the bank's own bounds for the field", () => {
     const field = bank.entity_schemas.offer.fields.find((f) => f.key === MARGIN_FIELD);
-    expect(field?.input).toMatchObject({ min: MARGIN_MIN, max: MARGIN_MAX });
+    const price = money(1000, "EUR");
+    expect(marginPercent(price, price)).toEqual({ ok: true, percent: field?.input.max });
+    expect(marginPercent(money(-1000, "EUR"), price)).toEqual({
+      ok: true,
+      percent: field?.input.min,
+    });
   });
 });
 

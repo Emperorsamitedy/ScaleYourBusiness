@@ -61,6 +61,7 @@ import {
   marginInMoney,
   marginPreview,
   MAX_LEDGER_COLUMNS,
+  errorsAfter,
   fieldId,
   groupFillRows,
   PERCENT,
@@ -336,7 +337,8 @@ function SectionTable({
 
 /** Why a typed value wasn't saved: a line saying so, or a figure that reads two ways. */
 type FillError =
-  { kind: "text"; text: string } | { kind: "which"; grouped: string; decimal: string };
+  | { kind: "text"; text: string; /** A margin refused for its price. */ ofPrice?: boolean }
+  | { kind: "which"; grouped: string; decimal: string; ofPrice?: never };
 
 function without<T>(record: Record<string, T>, id: string): Record<string, T> {
   const next = { ...record };
@@ -451,7 +453,8 @@ function MissingDetails({
             // The refusal in the reader's language, by its code; a general line otherwise.
             const key = `error.${payload.code ?? ""}` as "error.invalid";
             const margin = (payload.code ?? "").replace(/^margin_/, "margin.") as "margin.no_price";
-            const text = margin.startsWith("margin.")
+            const ofPrice = margin.startsWith("margin.");
+            const text = ofPrice
               ? t(margin)
               : say.has(key)
                 ? say("error.field", {
@@ -459,7 +462,7 @@ function MissingDetails({
                     problem: say(key, payload.values ?? {}),
                   })
                 : t("failed");
-            failed[id] = { kind: "text", text };
+            failed[id] = { kind: "text", text, ofPrice };
           }
         } catch {
           failed[id] = { kind: "text", text: t("failed") };
@@ -478,18 +481,18 @@ function MissingDetails({
 
   const type = useCallback((id: string, value: string) => {
     setValues((v) => ({ ...v, [id]: value }));
-    setErrors((r) => without(r, id));
+    setErrors((r) => errorsAfter(r, id));
     setPicks((r) => without(r, id));
   }, []);
 
   const pick = useCallback((id: string, decimal: string) => {
     setPicks((p) => ({ ...p, [id]: decimal }));
-    setErrors((r) => without(r, id));
+    setErrors((r) => errorsAfter(r, id));
   }, []);
 
   const pickUnit = useCallback((id: string, unit: string) => {
     setCurrencies((s) => ({ ...s, [id]: unit }));
-    setErrors((r) => without(r, id));
+    setErrors((r) => errorsAfter(r, id));
   }, []);
 
   const discard = useCallback(() => {

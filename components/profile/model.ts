@@ -19,7 +19,6 @@ import type { Seg, Tone } from "../charts/Viz";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-import { MARGIN_AMOUNT_FIELD } from "../../lib/profile/margin";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
@@ -277,9 +276,7 @@ export function displaySections(sheet: FactSheet, w: FsWords = ENGLISH_FS()): Di
       const label =
         f.key === "name"
           ? w.tr("entityName", { noun })
-          : f.key === MARGIN_AMOUNT_FIELD
-            ? w.tr("plain.marginAmount") // no question writes it, so the bank has no words for it
-            : sentence(f.label ?? keyWords(f.key, false));
+          : sentence(f.label ?? keyWords(f.key, false));
       add(section, { key: `${g.id}.${f.key}`, label, fact: f, group });
     }
   }

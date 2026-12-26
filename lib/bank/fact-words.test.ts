@@ -8,6 +8,8 @@ import { describe, expect, it } from "vitest";
 import { entityTextValue, factWords, labelFactMap } from "./fact-words";
 import type { OverlayWords } from "./words";
 import { ENGLISH_WORDS, bankWords } from "./words";
+import { trFor } from "../i18n/server-tr";
+import { LOCALES } from "../i18n/locales";
 import { factLabel, factValue } from "../../components/intake/record";
 import type { RecordFact } from "../intake/types";
 
@@ -49,6 +51,18 @@ describe("factWords", () => {
       `${de.entity_schemas?.offer?.label} · ${de.entity_schemas?.offer?.fields?.price}`,
     );
     expect(DE.label("connector.only.key")).toBeNull();
+  });
+
+  it("names the margin given in money, which no question writes, in every other language", () => {
+    for (const l of LOCALES.filter((x) => x !== "en")) {
+      const fw = factWords(bankWords(l, overlay(l)));
+      const name = trFor(l, "factsheet.plain")("marginAmount");
+      expect(fw.field("offers", "margin_amount_stated"), l).toBe(name);
+      expect(fw.label(`offers.${ID}.margin_amount_stated`, "Bögre"), l).toBe(`Bögre · ${name}`);
+    }
+    // Only a product has it, and a field nobody named stays unnamed.
+    expect(DE.field("suppliers", "margin_amount_stated")).toBeNull();
+    expect(DE.label(`offers.${ID}.not_a_field`, "Becher")).toBeNull();
   });
 
   it("words a coded value, and never owner text", () => {

@@ -7,13 +7,16 @@ import { and, eq, isNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import { accounts, businessProfiles, costItems, fieldRecords, offers } from "../../db/schema";
+import { factLabel } from "../../components/intake/record";
 import { loadBank } from "../bank/loader";
+import { loadFactWords } from "../bank/words";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
-import { bootstrapIntake, IntakeError } from "../intake/service";
+import { bootstrapIntake, getIntakeState, IntakeError } from "../intake/service";
 import { writeField } from "./field-store";
 import { fillMarginInMoney, MarginError, sheetFillRows } from "./fill-rows";
+import { moneyExportRows } from "./money-export";
 
 let accountId: string;
 let profileId: string;
@@ -124,9 +127,11 @@ describe("a margin in money", () => {
         fillMarginInMoney(profileId, priced, { amount_major: "10", currency: "EUR" }),
       ),
     ).toBe("margin_other_currency");
-    expect(await problemOf(fillMarginInMoney(profileId, priced, { amount_major: "10001" }))).toBe(
-      "margin_over_price",
-    );
+    for (const amount_major of ["10001", "10000.02"]) {
+      expect(await problemOf(fillMarginInMoney(profileId, priced, { amount_major }))).toBe(
+        "margin_over_price",
+      );
+    }
     expect(await current(`${priced}.margin_stated`)).toBeUndefined();
   });
 
@@ -148,6 +153,25 @@ describe("a margin in money", () => {
       method: "margin = 3000.00 HUF margin per sale ÷ 10000.00 HUF price × 100",
     });
     expect(Number(percent?.confidence)).toBeLessThan(0.75);
+  });
+
+  it("is named in the reader's language in the interview's record and the spreadsheet", async () => {
+    const key = `${priced}.margin_amount_stated`;
+    const recorded = async (locale: "hu-HU" | "en") => {
+      const { record } = await getIntakeState(accountId, profileId, undefined, undefined, locale);
+      return factLabel(record.facts.find((f) => f.key === key)!);
+    };
+    const exported = async (locale: "hu-HU" | "en") => {
+      const words = locale === "en" ? {} : { words: await loadFactWords(locale) };
+      const rows = await moneyExportRows({ accountId, profileId, part: "current", ...words });
+      return rows.find((r) => r.field === key)?.label;
+    };
+    const hu = "Bögre · Árrés eladásonként, ahogy megadta";
+    expect(await recorded("hu-HU")).toBe(hu);
+    expect(await exported("hu-HU")).toBe(hu);
+    const en = "Bögre · margin per sale, as you gave it";
+    expect(await recorded("en")).toBe(en);
+    expect(await exported("en")).toBe(en);
   });
 
   it("is refused once the product has a margin", async () => {

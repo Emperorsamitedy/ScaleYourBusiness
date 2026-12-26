@@ -9,6 +9,7 @@ import { coerceParsedValue, type WireValue } from "../../lib/parser/coerce";
 import {
   columnOf,
   editedIds,
+  errorsAfter,
   exampleOf,
   fillTracks,
   fillWire,
@@ -262,6 +263,20 @@ describe("a margin in money", () => {
     expect(marginPreview(unpriced, margin, typed({ [id]: "27" }, {}))).toBeNull();
     expect(marginPreview(unpriced, margin, typed({ [id]: "27" }, { [id]: "%" }))).toBeNull();
     expect(marginPreview(priced, margin, typed({}))).toBeNull();
+  });
+  it("drops a refusal for want of a price once the row's price box changes", () => {
+    const refused = { [id]: { ofPrice: true }, "offers.y.margin_stated": { ofPrice: true } };
+    expect(Object.keys(errorsAfter(refused, priceId))).toEqual(["offers.y.margin_stated"]);
+    // The box's own error goes too, whichever box it is.
+    expect(errorsAfter({ [priceId]: {}, [id]: { ofPrice: true } }, priceId)).toEqual({});
+    expect(errorsAfter({ [id]: { ofPrice: true } }, id)).toEqual({});
+  });
+  it("keeps a margin's refusal that no price answers, and any other box's", () => {
+    const unread = { [id]: {}, "offers.x.cost_to_deliver": {} };
+    expect(errorsAfter(unread, priceId)).toEqual(unread);
+    const refused = { [id]: { ofPrice: true } };
+    expect(errorsAfter(refused, "offers.x.cost_to_deliver")).toEqual(refused);
+    expect(errorsAfter(refused, "suppliers.x.purchase_price")).toEqual(refused);
   });
 });
 

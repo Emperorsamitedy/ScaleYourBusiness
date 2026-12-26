@@ -4,6 +4,8 @@
 import { describe, expect, it } from "vitest";
 import bank from "../../specs/question-bank-v1.json";
 import fieldNames from "../../specs/field-names-en.json";
+import { englishTr } from "../../lib/i18n/tr";
+import { MARGIN_AMOUNT_FIELD } from "../../lib/profile/margin";
 import { keyWords } from "./figures";
 
 const WRITES = new Set(
@@ -39,5 +41,10 @@ describe("English field names", () => {
     expect(keyWords("offers.f8872a88-1607-4a5f-a35d-75fbdea4192b.cost_to_deliver")).toBe(
       "cost to deliver",
     );
+  });
+
+  it("keyWords says the margin given in money as messages/ does, which name it elsewhere", () => {
+    const said = englishTr("factsheet.plain")("marginAmount");
+    expect(keyWords(MARGIN_AMOUNT_FIELD, false)).toBe(said.charAt(0).toLowerCase() + said.slice(1));
   });
 });
