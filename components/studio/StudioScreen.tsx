@@ -317,7 +317,10 @@ function BriefForm({
   onWrite: (campaign: string, goalId: string) => void;
 }) {
   const { tr } = useTr("studio");
-  const [campaign, setCampaign] = useState("");
+  // D110: "Write the next one from this" on /content opens here with its subject.
+  const [campaign, setCampaign] = useState(
+    () => new URLSearchParams(window.location.search).get("about")?.slice(0, 160) ?? "",
+  );
   const [goal, setGoal] = useState("");
   const used = data.brief_allowance.calls_left === 0;
   return (

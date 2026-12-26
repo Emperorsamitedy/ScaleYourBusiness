@@ -148,3 +148,12 @@ The hook is one thing from the brief to the clip:
 - **The clips** are cut in the owner's order. The server takes only an exact reordering of the item's uploaded clips; anything else is refused (409).
 - **AI clips** all open on the brief's first frame, from three cameras: very close and already moving, a step back, and low. Hands at most, no faces.
 - **AI is never asked to stage the product's own proof.** For `silent_demo`, `result_first` and `transformation` the clips stay plain product shots (`aiFirstFrame`, `lib/content/hooks.ts`). From the owner's photo, the photo is the first frame.
+
+## What the business's own videos teach (D110)
+
+The calls are `lib/content/winners.ts`'s, against the business's own earlier videos. They say no more than they know:
+
+- **Build on a pattern** only from two winners, and only while it has more winners than drops. One winner is told to the model as "one result so far, worth another try" and is never enforced.
+- **Leave a pattern out** only when, of its last three videos judged in the past 60 days, at least two were dropped and none won. After that it may return.
+- **Which video:** up to three videos judged in the last 60 days go into the brief by their hook line, their pattern and what was called, without a figure. One hook continues the latest one worth keeping. On `/content` such a video's call also links to `/studio?about=<title>`, with the subject filled in.
+- TikTok's figures are not read, so nothing is said about how a TikTok video did.

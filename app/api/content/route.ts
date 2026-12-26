@@ -173,7 +173,12 @@ export async function GET(): Promise<NextResponse> {
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
       // P3-23b: each published item's own measured figures and verdict.
-      performance: await postOutcomes(profileId),
+      // TikTok's figures aren't read, so a live TikTok video says nothing rather than "not published".
+      performance: Object.fromEntries(
+        Object.entries(await postOutcomes(profileId)).filter(
+          ([id]) => items.find((i) => i.id === id)?.platform !== "tiktok",
+        ),
+      ),
       // HW-5 (D101): each published video's call under the winner rule, once it has been measured.
       video_calls: Object.fromEntries(
         (await videoVerdicts(profileId))

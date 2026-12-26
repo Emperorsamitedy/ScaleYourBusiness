@@ -6095,6 +6095,7 @@
     },
     "call": {
       "label": "与您以往的视频相比，第 {day} 天：",
+      "next": "以此为基础写下一条",
       "word": {
         "winner": "胜出",
         "rework_body": "需改",

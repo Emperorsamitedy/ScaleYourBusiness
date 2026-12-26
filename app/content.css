@@ -407,6 +407,13 @@
   line-height: 1.6;
   color: var(--sheet-ink);
 }
+.ct-screen .ct-next {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ct-screen .ct-actions {
   display: flex;
   flex-wrap: wrap;

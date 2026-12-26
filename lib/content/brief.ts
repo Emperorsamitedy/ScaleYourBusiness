@@ -97,7 +97,14 @@ import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
 import { BEST_SELLER_KEY, offerIdOf } from "./video-prompt";
-import { type HookLessons, lessonsFrom, videoVerdicts } from "./winners";
+import {
+  CALL_WORDS,
+  type HookLessons,
+  lessonsFrom,
+  recentCalls,
+  videoVerdicts,
+  worthContinuing,
+} from "./winners";
 import { WORDS_PER_SECOND, wordCount } from "./word-count";
 
 export { wordCount };
@@ -232,6 +239,8 @@ export interface GatheredSources {
   countries: string[];
   /** D101: which hook patterns the business's own videos showed to build on or leave out. */
   lessons: HookLessons;
+  /** D110: the latest video worth continuing, by its P source; null when none was called one lately. */
+  carry_on: { id: string; hook: string } | null;
   /** D110: what a viewer can really do next; the video's ask is one of these. */
   can_do: string[];
   /** D110: the hooks of the last briefs, newest first. */
@@ -245,6 +254,7 @@ export const NO_LESSONS: HookLessons = { prefer: [], avoid: [], lines: [] };
 
 /** One hook of an earlier brief. A new one may stay close to it only when its video did well. */
 export interface EarlierHook extends HookWords {
+  /** It won, or one half of it worked (./winners worthContinuing). */
   did_well: boolean;
 }
 
@@ -311,7 +321,7 @@ async function refusedVideos(profileId: string): Promise<GatheredSources["refuse
 export async function gatherBriefSources(
   profileId: string,
   campaign: BriefCampaign,
-  opts: { limitLlm?: LimitLlm } = {},
+  opts: { limitLlm?: LimitLlm; now?: Date } = {},
 ): Promise<GatheredSources> {
   const sources: BriefSource[] = [];
   const counters: Record<SourceKind, number> = {
@@ -430,8 +440,16 @@ export async function gatherBriefSources(
   if (evidence) add("post", `performance:${evidence.platform}`, evidence.line);
   // D101: how each hook pattern did, judged by the winner rule.
   const verdicts = await videoVerdicts(profileId);
-  const lessons = lessonsFrom(verdicts);
+  const lessons = lessonsFrom(verdicts, opts.now);
   for (const l of lessons.lines) add("post", `hooks:${l.pattern ?? "split"}`, l.text);
+  // D110: and which videos, by their hook line and what was called, never a figure.
+  let carryOn: GatheredSources["carry_on"] = null;
+  for (const v of recentCalls(verdicts, opts.now)) {
+    const hook = clip(v.made_from!.hook, 160);
+    const opened = v.pattern ? ` (opened with "${VIDEO_PATTERN_NAMES[v.pattern]}")` : "";
+    add("post", `video:${v.item_id}`, `Your video "${hook}"${opened}: ${CALL_WORDS[v.call]}`);
+    if (!carryOn && worthContinuing(v)) carryOn = { id: `${PREFIX.post}${counters.post}`, hook };
+  }
 
   // Listed competitors: what the owner said about them and what their pages showed.
   const competitorFacts = await db
@@ -504,12 +522,13 @@ export async function gatherBriefSources(
     // D108: the countries the business sells to (1.1c), else the one it operates in.
     countries: sellTo.codes.length > 0 ? sellTo.codes : coverage.country ? [coverage.country] : [],
     lessons,
+    carry_on: carryOn,
     can_do: customerActions((key) => current.get(key)),
     earlier: await earlierHooks(
       profileId,
       new Set(
         verdicts
-          .filter((v) => v.made_from && (v.call === "winner" || v.call === "rework_body"))
+          .filter((v) => v.made_from && worthContinuing(v))
           .map((v) => `${v.made_from!.brief_id}:${v.made_from!.hook_index}`),
       ),
     ),
@@ -527,7 +546,7 @@ Start with the idea, not the slogan:
 - First write "ideas": six rough ideas in English, one line each. Then develop the best ${BRIEF_RULES.asked_hooks} into hooks.
 - An idea is an ordinary moment (who, where), then the one thing in it that makes a stranger think "wait, what?". It is seen, not explained, and the product belongs in it.
 - A slogan is not an idea. A benefit is not an idea. "Me before / me after" is not an idea.
-- The hooks are ${BRIEF_RULES.asked_hooks} different ideas: a different moment, a different first frame and a different script each. Never one idea with the words changed, and never one from ALREADY WRITTEN, unless it says that video did well.
+- The hooks are ${BRIEF_RULES.asked_hooks} different ideas: a different moment, a different first frame and a different script each. Never one idea with the words changed, and never one from ALREADY WRITTEN, unless it says it is worth continuing.
 - The owner films alone, with a phone and things they own. Hands, places and objects carry it. Nobody's face appears unless a source says who shows theirs.
 
 Hard rules:
@@ -554,11 +573,14 @@ Reply with ONLY this JSON, nothing around it:
 /** The user turn: the campaign, the boundaries and every source, by id. */
 export function renderBriefPrompt(
   g: Pick<GatheredSources, "sources" | "boundaries" | "campaign"> &
-    Partial<Pick<GatheredSources, "lessons" | "can_do" | "earlier" | "refused">>,
+    Partial<Pick<GatheredSources, "lessons" | "carry_on" | "can_do" | "earlier" | "refused">>,
 ): string {
   const lines = [`CAMPAIGN: ${g.campaign}`, ""];
   const names = (ids: readonly HookPatternId[]) => ids.join(", ");
-  if (g.lessons && (hookPrefer(g.lessons).length > 0 || usableAvoid(g.lessons).length > 0)) {
+  if (
+    g.lessons &&
+    (hookPrefer(g.lessons).length > 0 || usableAvoid(g.lessons).length > 0 || g.carry_on)
+  ) {
     lines.push("WHAT THE BUSINESS'S OWN VIDEOS SHOWED (the P sources say how):");
     if (hookPrefer(g.lessons).length > 0)
       lines.push(
@@ -567,6 +589,10 @@ export function renderBriefPrompt(
     if (usableAvoid(g.lessons).length > 0)
       lines.push(
         `- No hook uses these patterns, which were dropped: ${names(usableAvoid(g.lessons))}`,
+      );
+    if (g.carry_on)
+      lines.push(
+        `- One hook continues "${g.carry_on.hook}" (${g.carry_on.id}): keep what worked, change the rest, and cite it.`,
       );
     lines.push("");
   }
@@ -587,7 +613,7 @@ export function renderBriefPrompt(
     lines.push("ALREADY WRITTEN (never the same idea again):");
     for (const e of g.earlier)
       lines.push(
-        `- "${e.hook}"${e.idea ? ` (${clip(e.idea)})` : ""}${e.did_well ? " — this video did well: a new one may stay close to it" : ""}`,
+        `- "${e.hook}"${e.idea ? ` (${clip(e.idea)})` : ""}${e.did_well ? " — worth continuing: a new one may stay close to it" : ""}`,
       );
     lines.push("");
   }
@@ -595,7 +621,7 @@ export function renderBriefPrompt(
     fact: "F — THE BUSINESS'S OWN FACTS",
     finding: "D — WHAT THE DIAGNOSIS FOUND",
     voice: "V — THE OWNER'S OWN VOICE",
-    post: "P — THE OWNER'S POSTS THAT MEASURABLY DID WELL",
+    post: "P — WHAT THE OWNER'S OWN POSTS AND VIDEOS SHOWED (each line says which way)",
     competitor: "C — COMPETITORS THE OWNER LISTED (other businesses: never copy their words)",
     ad: "A — THE NICHE'S LONGEST-RUNNING ADS (other businesses: learn from them, never copy their words). The Ad Library gives no results figures; running time and versions are the only signal.",
     trend:
@@ -1131,11 +1157,10 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
   const now = args.now ?? new Date();
   const llm = args.llm ?? liveBriefLlm;
   const usage = args.usage ?? briefUsage;
-  const gathered = await gatherBriefSources(
-    args.profileId,
-    args.campaign,
-    args.limitLlm ? { limitLlm: args.limitLlm } : {},
-  );
+  const gathered = await gatherBriefSources(args.profileId, args.campaign, {
+    now,
+    ...(args.limitLlm ? { limitLlm: args.limitLlm } : {}),
+  });
   if (!gathered.sources.some((s) => s.kind === "fact")) {
     throw new BriefError(
       "I know too little about the business to write a brief yet: finish the interview first",

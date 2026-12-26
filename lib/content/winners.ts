@@ -53,8 +53,13 @@ export const WINNER_RULE = {
   baseline_videos: 20,
   /** "Top quarter": at or above this quantile of the earlier videos. */
   strong_quantile: 0.75,
-  /** A pattern is dropped from briefs after this many dropped videos and no winner. */
-  drop_pattern_after: 2,
+  /** D110: a brief must build on a pattern only from this many winners, and more winners than drops. */
+  prefer_after: 2,
+  /** D110: a pattern is left out when, of its last this-many judged videos… */
+  drop_window: 3,
+  /** …judged within this many days, at least drop_after were dropped and none won. */
+  recent_days: 60,
+  drop_after: 2,
 } as const;
 
 export type VideoCall =
@@ -306,9 +311,9 @@ async function hooksOf(
 }
 
 export interface HookLessons {
-  /** Patterns with at least one winner: a brief builds on at least one of them. */
+  /** Patterns that won at least WINNER_RULE.prefer_after times and more often than they were dropped: a brief builds on one. */
   prefer: VideoPattern[];
-  /** Patterns dropped WINNER_RULE.drop_pattern_after times with no winner: briefs leave them out. */
+  /** Patterns whose latest videos were dropped (WINNER_RULE.drop_after): left out until those are WINNER_RULE.recent_days old. */
   avoid: VideoPattern[];
   /**
    * One line per judged pattern, for the brief's sources, and (D102) one
@@ -317,8 +322,35 @@ export interface HookLessons {
   lines: { pattern: VideoPattern | null; text: string }[];
 }
 
+/** Pure: was this video judged within WINNER_RULE.recent_days of `now`? */
+function judgedLately(v: VideoVerdict, now: Date): boolean {
+  if (v.call === "too_early" || v.age_days === null) return false;
+  const judged = shiftDay(v.published_at.slice(0, 10), v.age_days);
+  return judged >= shiftDay(now.toISOString().slice(0, 10), -WINNER_RULE.recent_days);
+}
+
+/** Pure: the videos a brief is told about by name, newest first: the latest few with a call worth acting on. */
+export function recentCalls(
+  verdicts: readonly VideoVerdict[],
+  now: Date = new Date(),
+  limit = 3,
+): VideoVerdict[] {
+  return verdicts
+    .filter((v) => v.made_from?.hook && v.call !== "ordinary" && judgedLately(v, now))
+    .sort((a, b) => b.published_at.localeCompare(a.published_at))
+    .slice(0, limit);
+}
+
+/** Pure: a video worth continuing: it won, or one half of it worked. */
+export function worthContinuing(v: VideoVerdict): boolean {
+  return v.call === "winner" || v.call === "rework_body" || v.call === "rework_hook";
+}
+
 /** Pure: what the calls say about each hook pattern. */
-export function lessonsFrom(verdicts: readonly VideoVerdict[]): HookLessons {
+export function lessonsFrom(
+  verdicts: readonly VideoVerdict[],
+  now: Date = new Date(),
+): HookLessons {
   const by = new Map<VideoPattern, VideoVerdict[]>();
   for (const v of verdicts) {
     if (v.pattern === null || v.call === "too_early") continue;
@@ -331,8 +363,17 @@ export function lessonsFrom(verdicts: readonly VideoVerdict[]): HookLessons {
     const count = (c: VideoCall) => list.filter((v) => v.call === c).length;
     const winners = count("winner");
     const dropped = count("drop");
-    if (winners > 0) prefer.push(pattern);
-    else if (dropped >= WINNER_RULE.drop_pattern_after) avoid.push(pattern);
+    const latest = list
+      .filter((v) => judgedLately(v, now))
+      .sort((a, b) => b.published_at.localeCompare(a.published_at))
+      .slice(0, WINNER_RULE.drop_window);
+    if (winners >= WINNER_RULE.prefer_after && winners > dropped) prefer.push(pattern);
+    else if (
+      latest.filter((v) => v.call === "drop").length >= WINNER_RULE.drop_after &&
+      !latest.some((v) => v.call === "winner")
+    ) {
+      avoid.push(pattern);
+    }
     const tally = [
       `${winners} winner${winners === 1 ? "" : "s"}`,
       count("rework_body") + count("rework_hook") > 0 &&
@@ -341,7 +382,7 @@ export function lessonsFrom(verdicts: readonly VideoVerdict[]): HookLessons {
     ].filter((p): p is string => typeof p === "string");
     lines.push({
       pattern,
-      text: `Your videos that opened with a "${VIDEO_PATTERN_NAMES[pattern]}" hook: ${list.length} judged, ${tally.join(", ")} (each against your own earlier videos at the same age, on reach and on interactions per person reached)`,
+      text: `Your videos that opened with a "${VIDEO_PATTERN_NAMES[pattern]}" hook: ${list.length} judged, ${tally.join(", ")} (each against your own earlier videos at the same age, on how far it travelled and how people reacted)${winners === 1 ? ". One result so far, worth another try" : ""}`,
     });
   }
   // D102: the 50/50 split, trend-bridge videos against every other judged video.
@@ -356,9 +397,4 @@ export function lessonsFrom(verdicts: readonly VideoVerdict[]): HookLessons {
     });
   }
   return { prefer, avoid, lines };
-}
-
-/** The lessons for a business's next brief. */
-export async function hookLessons(profileId: string): Promise<HookLessons> {
-  return lessonsFrom(await videoVerdicts(profileId));
 }

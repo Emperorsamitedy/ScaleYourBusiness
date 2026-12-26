@@ -6095,6 +6095,7 @@
     },
     "call": {
       "label": "Frente a sus vídeos anteriores, día {day}:",
+      "next": "Escribir el siguiente a partir de este",
       "word": {
         "winner": "GANADOR",
         "rework_body": "REHACER",

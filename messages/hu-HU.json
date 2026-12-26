@@ -6095,6 +6095,7 @@
     },
     "call": {
       "label": "A korábbi videóihoz képest, {day}. nap:",
+      "next": "A következő megírása ebből",
       "word": {
         "winner": "NYERŐ",
         "rework_body": "ÁTDOLGOZANDÓ",

@@ -6095,6 +6095,7 @@
     },
     "call": {
       "label": "Par rapport à vos vidéos précédentes, jour {day} :",
+      "next": "Écrire la suivante à partir de celle-ci",
       "word": {
         "winner": "GAGNANTE",
         "rework_body": "À RETRAVAILLER",

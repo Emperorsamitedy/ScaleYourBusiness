@@ -76,6 +76,7 @@ import {
   shortId,
   stateWord,
   tileMedia,
+  CALL_CONTINUES,
   CALL_TONE,
   WINNER_MIN_BASELINE,
 } from "./content-view";
@@ -1004,6 +1005,14 @@ export function ContentScreen() {
                     </span>{" "}
                     {tr(`call.means.${vc.call}`, { count: WINNER_MIN_BASELINE })}
                     <span className="src ct-sub">{vc.arithmetic}</span>
+                    {CALL_CONTINUES.has(vc.call) && (
+                      <Link
+                        className="ct-next"
+                        href={`/studio?about=${encodeURIComponent(open.title)}`}
+                      >
+                        {tr("call.next")} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </p>
                 );
               })()}

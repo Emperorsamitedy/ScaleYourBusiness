@@ -630,6 +630,13 @@ export function mediaWord(provenance: unknown, tr: Tr = EN()): string {
   return tr("origin.footage");
 }
 
+/** D110: the calls worth writing the next video from: it won, or one half of it worked. */
+export const CALL_CONTINUES: ReadonlySet<string> = new Set([
+  "winner",
+  "rework_body",
+  "rework_hook",
+]);
+
 /** Each call's tone, in the screen's existing word colours. */
 export const CALL_TONE: Readonly<Record<string, string>> = {
   winner: "ok",

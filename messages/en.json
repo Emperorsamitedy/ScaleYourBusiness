@@ -6095,6 +6095,7 @@
     },
     "call": {
       "label": "Against your earlier videos, day {day}:",
+      "next": "Write the next one from this",
       "word": {
         "winner": "WINNER",
         "rework_body": "REWORK",
