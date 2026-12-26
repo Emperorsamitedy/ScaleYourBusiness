@@ -47,7 +47,7 @@
       "prompt": "Arbeitet das Unternehmen online, an einem festen Ort oder beides?",
       "help_text": "Ein fester Ort ist ein Laden, ein Büro, eine Werkstatt oder jeder andere Ort, an dem Sie arbeiten."
     },
-    "2.1.1.1": { "prompt": "Wie viele Standorte vor Ort gibt es?" },
+    "2.1.1.1": { "prompt": "Wie viele Standorte vor Ort hat das Unternehmen?" },
     "2.1.1.2": { "prompt": "Was für ein Ort ist Ihr Hauptstandort?" },
     "2.1.1.3": { "prompt": "Kommen Kunden persönlich an Ihren Standort?" },
     "2.1.1.7": {
@@ -104,7 +104,7 @@
     "1.4.1.3": {
       "prompt": "Wer liefert Ihnen Ihre Produkte oder das Material, aus dem Sie sie herstellen?"
     },
-    "1.4.1.4": { "prompt": "Stellen Sie die Produkte selbst her oder passen Sie sie selbst an?" },
+    "1.4.1.4": { "prompt": "Stellt das Unternehmen Produkte selbst her oder passt es sie selbst an?" },
     "1.4.1.4a": { "prompt": "Wie viel können Sie pro Woche produzieren?" },
     "1.4.1.4b": { "prompt": "Was bremst die Produktion am meisten?" },
     "1.4.1.5y": {
@@ -164,7 +164,7 @@
     "4.1a": {
       "prompt": "Wie viel Geld bringen Ihre Verkäufe ungefähr pro Monat ein, vor Abzug aller Kosten?"
     },
-    "4.1b": { "prompt": "Wie viele Verkäufe oder Bestellungen haben Sie pro Monat?" },
+    "4.1b": { "prompt": "Wie viele einzelne Verkäufe oder Bestellungen haben Sie pro Monat?" },
     "4.1c": { "prompt": "Wächst Ihr Umsatz, ist er stabil oder geht er zurück?" },
     "4.1d": { "prompt": "Wie viel Prozent Ihrer Kunden kaufen ungefähr noch einmal bei Ihnen?" },
     "4.1e": {

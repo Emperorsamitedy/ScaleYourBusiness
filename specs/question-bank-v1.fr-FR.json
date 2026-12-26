@@ -58,7 +58,7 @@
       "help_text": "Un lieu physique est une boutique, un bureau, un atelier ou tout autre endroit où vous travaillez."
     },
     "2.1.1.1": {
-      "prompt": "Combien d’établissements physiques y a-t-il ?"
+      "prompt": "Combien d’établissements physiques l’entreprise a-t-elle ?"
     },
     "2.1.1.2": { "prompt": "De quel type de lieu s’agit-il pour votre site principal ?" },
     "2.1.1.3": { "prompt": "Vos clients viennent-ils en personne dans vos locaux ?" },
@@ -127,7 +127,7 @@
       "prompt": "Qui vous fournit vos produits, ou les matériaux avec lesquels vous les fabriquez ?"
     },
     "1.4.1.4": {
-      "prompt": "Fabriquez-vous ou personnalisez-vous vous-même les produits ?"
+      "prompt": "L’entreprise fabrique-t-elle ou personnalise-t-elle elle-même certains de ses produits ?"
     },
     "1.4.1.4a": {
       "prompt": "Combien pouvez-vous produire par semaine ?"
@@ -209,7 +209,7 @@
       "prompt": "Combien vos ventes rapportent-elles environ par mois, avant déduction des coûts ?"
     },
     "4.1b": {
-      "prompt": "Combien de ventes ou de commandes par mois ?"
+      "prompt": "Combien de ventes ou de commandes distinctes recevez-vous par mois ?"
     },
     "4.1c": {
       "prompt": "Votre chiffre d’affaires est-il en hausse, stable ou en baisse ?"

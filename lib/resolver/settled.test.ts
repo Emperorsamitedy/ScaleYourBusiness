@@ -148,6 +148,7 @@ describe("36 — other answers that settle a later question", () => {
     ["9.2b", "identity.team_size", 1, 4],
     ["1.1c", "presence.market_scope", { code: "local" }, { code: "international" }],
     ["1.1c", "presence.market_scope", { code: "national" }, { code: "mixed" }],
+    ["2.1.1.2", "presence.location_count", 0, 1],
     ["11.1d", "presence.website_url", "none", "shop.example"],
     ["11.1b", "legal.entity_type", { code: "not_registered" }, { code: "sole_trader" }],
     ["12.2b", "positioning.differentiator", UNKNOWN, "We answer within the hour"],

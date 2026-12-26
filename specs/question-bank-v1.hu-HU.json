@@ -47,7 +47,7 @@
       "prompt": "Online, fizikai helyszínen vagy mindkét módon működik a vállalkozás?",
       "help_text": "Fizikai helyszín az üzlet, az iroda, a műhely vagy bármely más hely, ahol dolgozik."
     },
-    "2.1.1.1": { "prompt": "Hány fizikai helyszín van?" },
+    "2.1.1.1": { "prompt": "Hány fizikai helyszíne van a vállalkozásnak?" },
     "2.1.1.2": { "prompt": "Milyen jellegű hely a fő helyszíne?" },
     "2.1.1.3": { "prompt": "Eljönnek az ügyfelek személyesen a helyszínére?" },
     "2.1.1.7": {
@@ -102,7 +102,7 @@
     "1.4.1.3": {
       "prompt": "Kiktől szerzi be a termékeit vagy az alapanyagokat, amelyekből készülnek?"
     },
-    "1.4.1.4": { "prompt": "Ön maga készíti vagy szabja személyre a termékeket?" },
+    "1.4.1.4": { "prompt": "A vállalkozás maga készíti vagy szabja személyre bármelyik termékét?" },
     "1.4.1.4a": { "prompt": "Mennyit tud hetente előállítani?" },
     "1.4.1.4b": { "prompt": "Mi lassítja leginkább a termelést?" },
     "1.4.1.5y": {
@@ -160,7 +160,7 @@
     "4.1a": {
       "prompt": "Nagyjából mennyi pénzt hoznak havonta az eladásai, a költségek levonása előtt?"
     },
-    "4.1b": { "prompt": "Havonta hány eladás vagy rendelés van?" },
+    "4.1b": { "prompt": "Havonta hány alkalommal vásárolnak vagy rendelnek Öntől?" },
     "4.1c": { "prompt": "Az árbevétel nő, stabil vagy csökken?" },
     "4.1d": { "prompt": "Az ügyfelek nagyjából hány százaléka vásárol Öntől újra?" },
     "4.1e": {

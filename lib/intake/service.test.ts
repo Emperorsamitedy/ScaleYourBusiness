@@ -51,6 +51,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, profileId));
   await db.delete(offers).where(eq(offers.profile_id, profileId));
+  await db.delete(costItems).where(eq(costItems.profile_id, profileId));
   await db.delete(businessProfiles).where(eq(businessProfiles.id, profileId));
   await db.delete(accounts).where(eq(accounts.id, accountId));
 });

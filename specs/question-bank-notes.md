@@ -135,6 +135,7 @@ Every question was read against the answers that can come before it. One rule fo
 |---|---|
 | 1.6a size, 9.2b the owner's own time | 1.6 says one person (the size is "Just me", and 9.1b already asks what takes the time) |
 | 1.1c countries sold to | 2.2.1 says only in the area or the country |
+| 2.1.1.2 kind of place | 2.1.1.1 says 0 locations (2.1.1.3 is still asked: a "no" there is what makes a business one that goes to its customers) |
 | 2.1.2.2, 2.2.3 about the website | 2.1.2.1 holds no web address ("none") |
 | 11.1d terms published online | 2.1.2.1 is answered and holds no web address |
 | 1.4.1.4 making products, 1.4.1.6 delivering locally | the supplier sends them (1.4.1.2.2 dropshipping or supplier shipped) |

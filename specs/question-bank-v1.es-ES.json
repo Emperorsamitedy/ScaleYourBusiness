@@ -47,7 +47,7 @@
       "prompt": "¿El negocio trabaja por internet, en un lugar físico o de ambas formas?",
       "help_text": "Un lugar físico es una tienda, una oficina, un taller o cualquier otro sitio donde trabaje."
     },
-    "2.1.1.1": { "prompt": "¿Cuántos locales físicos tiene?" },
+    "2.1.1.1": { "prompt": "¿Cuántos locales físicos tiene el negocio?" },
     "2.1.1.2": { "prompt": "¿Qué tipo de lugar es su local principal?" },
     "2.1.1.3": { "prompt": "¿Los clientes van en persona a su local?" },
     "2.1.1.7": {
@@ -98,7 +98,7 @@
     "1.4.1.3": {
       "prompt": "¿Quién le vende los productos, o los materiales con los que los fabrica?"
     },
-    "1.4.1.4": { "prompt": "¿Los productos los fabrica o personaliza usted?" },
+    "1.4.1.4": { "prompt": "¿El negocio fabrica o personaliza él mismo alguno de sus productos?" },
     "1.4.1.4a": { "prompt": "¿Cuánto puede producir a la semana?" },
     "1.4.1.4b": { "prompt": "¿Qué es lo que más frena la producción?" },
     "1.4.1.5y": {
@@ -158,7 +158,7 @@
     "4.1a": {
       "prompt": "Aproximadamente, ¿cuánto dinero le aportan las ventas al mes, antes de descontar los costes?"
     },
-    "4.1b": { "prompt": "¿Cuántas ventas o pedidos tiene al mes?" },
+    "4.1b": { "prompt": "¿Cuántas veces al mes le compran o le hacen un pedido?" },
     "4.1c": { "prompt": "¿Sus ingresos crecen, se mantienen o bajan?" },
     "4.1d": { "prompt": "Aproximadamente, ¿qué porcentaje de los clientes le vuelve a comprar?" },
     "4.1e": {

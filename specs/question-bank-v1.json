@@ -1786,11 +1786,11 @@
     },
     {
       "id": "2.1.1.1",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.location_count",
       "prompt": {
-        "en": "How many physical locations are there?"
+        "en": "How many physical locations does the business have?"
       },
       "input": {
         "type": "number",
@@ -1817,9 +1817,22 @@
         "vocabulary_id": "location_type"
       },
       "condition": {
-        "op": "neq",
-        "field": "presence.type",
-        "value": "online_only"
+        "op": "and",
+        "terms": [
+          {
+            "op": "neq",
+            "field": "presence.type",
+            "value": "online_only"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "presence.location_count",
+              "value": 0
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -2569,11 +2582,11 @@
     },
     {
       "id": "1.4.1.4",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.manufactures_in_house",
       "prompt": {
-        "en": "Do you make or customise the products yourself?"
+        "en": "Does the business make or customise any of its products itself?"
       },
       "input": {
         "type": "boolean"
@@ -3681,11 +3694,11 @@
     },
     {
       "id": "4.1b",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.order_count_monthly",
       "prompt": {
-        "en": "How many sales or orders per month?"
+        "en": "How many separate sales or orders do you get per month?"
       },
       "input": {
         "type": "number",

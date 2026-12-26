@@ -229,3 +229,53 @@ describe("a confirmation and Not registered store what the question stores", () 
     expect(await vat()).toBe(false);
   });
 });
+
+// The deploy reseeds the bank over profiles already part way through: an
+// answer 4.1 took at "preparing to launch", before 4.1y existed, answers 4.1y.
+describe("an answer given before its question had a confirmation", () => {
+  it("counts as answered, and what a new condition hides keeps its record", async () => {
+    const account = await db
+      .insert(accounts)
+      .values({ reporting_currency: "EUR", locale: "en" })
+      .returning();
+    const profile = await db
+      .insert(businessProfiles)
+      .values({ account_id: account[0]!.id, schema_version: "1.0.0" })
+      .returning();
+    const id = profile[0]!.id;
+    const put = (key: string, code: string) => {
+      const at = isoDateTime("2026-12-01T10:00:00.000Z");
+      return writeField(
+        id,
+        createField<EnumValue>({
+          id: fieldId(key),
+          value: enumValue(code),
+          status: "answered",
+          confidence: 0.75,
+          source: { kind: "owner_input" },
+          observed_at: at,
+          recorded_at: at,
+          note: null,
+        }),
+      );
+    };
+    const confirmation = async () =>
+      (await applicableQuestions(id)).find((q) => q.id === "4.1y")?.already_answered;
+    try {
+      await put("identity.stage", "preparing_to_launch");
+      expect(await confirmation()).toBe(false);
+      await put("revenue.generates_revenue", "not_launched");
+      expect(await confirmation()).toBe(true);
+      // 1.4.4 no longer applies before launch; its answer stays on file.
+      await put("identity.primary_revenue_driver", "services");
+      expect((await applicableQuestions(id)).some((q) => q.id === "1.4.4")).toBe(false);
+      expect(
+        (await readCurrentField<EnumValue>(id, "identity.primary_revenue_driver"))?.value,
+      ).toEqual({ code: "services" });
+    } finally {
+      await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, id));
+      await db.delete(businessProfiles).where(eq(businessProfiles.id, id));
+      await db.delete(accounts).where(eq(accounts.id, account[0]!.id));
+    }
+  });
+});

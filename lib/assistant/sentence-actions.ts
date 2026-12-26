@@ -233,7 +233,11 @@ const siteChange: RunAction = async (ctx) => {
   if (!url) {
     const { readCurrentField } = await import("../profile/field-store");
     const f = await readCurrentField<unknown>(ctx.profileId, "presence.website_url");
-    url = f?.status === "answered" && typeof f.value === "string" ? f.value : null;
+    // "none" (2.1.2.1) is no address: a web address has a dot in it.
+    url =
+      f?.status === "answered" && typeof f.value === "string" && f.value.includes(".")
+        ? f.value
+        : null;
   }
   if (!url) return nothing({ key: "lex.do.siteNoUrl" });
   const { proposeSiteChange } = await import("../site/changes");
