@@ -696,6 +696,7 @@
    one line that fills as answers come in. */
 .fs .ph-main {
   flex: 1 1 100%;
+  min-width: 0; /* never wider than the page: the figures below wrap instead */
 }
 .fs-prog {
   max-width: 640px;
@@ -732,7 +733,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 14px 12px;
-  /* six to a line at most, close enough to read as one row */
+  /* close enough to read as one row on a wide screen */
   max-width: 852px;
   margin: 18px 0 0;
 }
