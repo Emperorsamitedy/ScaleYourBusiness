@@ -5,67 +5,67 @@
   "questions": {
     "1.1": {
       "prompt": "¿Cómo se llama el negocio?",
-      "help_text": "El nombre de su rótulo, su web o sus facturas. Si no coinciden, ponga el que conocen sus clientes. Si aún no tiene nombre, sirve uno provisional."
+      "help_text": "El nombre que figura en su rótulo, su web o sus facturas. Si no es el mismo en todas partes, ponga el que conocen sus clientes. Si todavía no tiene nombre, vale uno provisional."
     },
     "1.1b": {
       "prompt": "¿En qué país tiene su sede el negocio?",
-      "help_text": "El país donde está registrado el negocio, o desde donde lo lleva si aún no está registrado. Tener clientes en otros países no lo cambia. De él dependen las normas de impuestos, publicidad y protección de datos."
+      "help_text": "El país donde está registrado el negocio o, si aún no lo está, desde donde lo lleva. Que tenga clientes en otros países no cambia la respuesta. De ella dependen las normas de impuestos, publicidad y protección de datos."
     },
     "1.1c": {
       "prompt": "¿A qué países vende o piensa vender?",
-      "help_text": "Los países donde están sus clientes, no solo aquel desde el que trabaja. Nombre cada uno, separado por comas. Los anuncios se muestran allí y las publicaciones salen a su hora local."
+      "help_text": "Los países donde están sus clientes, no solo el país desde el que trabaja. Escriba todos, separados por comas. Allí se mostrarán los anuncios, y las publicaciones saldrán según la hora de cada lugar."
     },
     "1.2": {
       "prompt": "¿Qué tipo de negocio es?",
-      "help_text": "Elija el que le da la mayor parte del trabajo, aunque haga varias cosas. Una panadería con dos mesas sigue siendo «Producción de alimentos» si vende sobre todo pan. Si nada encaja, elija «Otro» y dígalo con sus palabras."
+      "help_text": "Elija su actividad principal, aunque haga varias cosas. Una panadería con dos mesas sigue siendo «Producción de alimentos» si lo que más vende es pan. Si nada encaja, elija «Otro» y descríbalo con sus palabras."
     },
     "1.2a": {
       "prompt": "En pocas palabras, ¿qué tipo de negocio es?",
-      "help_text": "Dígalo como se lo diría a alguien que acaba de conocer, por ejemplo «un hotel para perros» o «un taller de pianos». Qué vende y a quién viene después."
+      "help_text": "Dígalo como se lo diría a alguien que acaba de conocer, por ejemplo «un hotel para perros» o «un taller de reparación de pianos». Más adelante le pregunto qué vende y a quién."
     },
     "1.3": {
       "prompt": "En pocas frases, ¿a qué se dedica el negocio?",
-      "help_text": "Diga qué hace, para quién y cómo, como se lo contaría a un vecino nuevo. Por ejemplo: «Reparamos bicicletas para quien va a trabajar en bici, casi siempre en el mismo día». No tiene que sonar a anuncio."
+      "help_text": "Cuente qué hace, para quién y cómo, como se lo contaría a un vecino nuevo. Por ejemplo: «Reparamos bicicletas de gente que va en bici al trabajo, casi siempre en el mismo día». No hace falta que suene a anuncio."
     },
     "1.4": {
       "prompt": "¿Qué vende el negocio?",
-      "help_text": "Marque todo aquello por lo que le pagan sus clientes, aunque dé poco. «Suscripciones» significa que pagan una y otra vez, y «Acceso a marketplaces», que otros pagan por vender en su plataforma. Si aún no ha abierto, marque lo que piensa vender."
+      "help_text": "Marque todo aquello por lo que le pagan los clientes, aunque le aporte poco. «Suscripciones» significa que pagan cada cierto tiempo, y «Acceso a marketplaces», que otros le pagan por vender o anunciarse en una plataforma que es de usted. Si aún no ha abierto, marque lo que piensa vender."
     },
     "1.4a": {
       "prompt": "¿Qué más vende el negocio?",
-      "help_text": "Nombre lo que faltaba en la lista, por ejemplo tarjetas regalo, alquiler de equipos o comisiones de socios. No hace falta repetir lo que ya ha marcado."
+      "help_text": "Escriba lo que no estaba en la lista, por ejemplo tarjetas regalo, alquiler de equipos o comisiones de otras empresas. No hace falta repetir lo que ya ha marcado."
     },
     "1.4.4": {
       "prompt": "De lo que vende, ¿qué aporta más dinero?",
-      "help_text": "Lo que trae más dinero en total, no lo que tiene el precio más alto o el mejor beneficio. Si dos están muy cerca, elija lo que ha ido mejor en los últimos meses."
+      "help_text": "Lo que más dinero trae en total, no lo más caro ni lo que deja más beneficio. Si dos cosas están muy igualadas, elija la que mejor ha ido en los últimos meses."
     },
     "1.5": {
       "prompt": "¿En qué fase se encuentra el negocio ahora mismo?",
-      "help_text": "Elija lo que es cierto hoy, no lo que espera. «Estable» significa más o menos como antes, y «En reconstrucción», que está cambiando cómo funciona el negocio tras una mala época. Si aún no ha abierto, es una de las dos primeras."
+      "help_text": "Elija lo que es cierto hoy, no lo que espera que pase. «Estable» significa que va más o menos como antes, y «En reconstrucción», que está cambiando la forma en que funciona el negocio tras una mala época. Si aún no ha abierto, será una de las dos primeras opciones."
     },
     "1.5b": {
       "prompt": "¿Cuándo empezó a operar el negocio?",
-      "help_text": "El mes en que atendió a los primeros clientes o recibió pedidos, no el día en que registró el negocio. Vale un mes aproximado, por ejemplo marzo de 2019."
+      "help_text": "El mes en que atendió a los primeros clientes o recibió los primeros pedidos, no la fecha en que registró el negocio. Vale un mes aproximado, por ejemplo marzo de 2019."
     },
     "1.5c": {
       "prompt": "¿Qué día abrió el negocio a los clientes por primera vez?",
-      "help_text": "El primer día en que un cliente podía comprarle, aunque nadie lo hiciera. Los días anteriores, como una tienda todavía con contraseña, no contarán como días sin ventas."
+      "help_text": "El primer día en que un cliente podía comprarle algo, aunque nadie lo hiciera. Los días anteriores, por ejemplo con la tienda online aún protegida con contraseña, no contarán como días sin ventas."
     },
     "1.5.1": {
       "prompt": "¿En qué se está centrando ahora mismo en el negocio?",
-      "help_text": "Lo que ocupa su atención estos días, no todo lo que le gustaría hacer algún día. Puede marcar más de una, pero dos o tres dicen más que todas."
+      "help_text": "Lo que ocupa su atención estos días, no todo lo que le gustaría hacer algún día. Puede marcar varias opciones, pero dos o tres dicen más que todas."
     },
     "1.5.1a": {
       "prompt": "¿Qué otra prioridad tiene ahora mismo?",
-      "help_text": "Una línea corta sobre lo que tiene entre manos y no estaba en la lista, por ejemplo «mudanza a otro taller». No hace falta repetir lo que ya ha marcado."
+      "help_text": "Una línea breve sobre algo en lo que está trabajando y que no salía en la lista, por ejemplo «mudarnos a otro taller». No hace falta repetir lo que ya ha marcado."
     },
     "1.6": {
       "prompt": "¿Cuántas personas trabajan en el negocio, contándole a usted?",
-      "help_text": "Cuéntese a usted, a los socios y a todos los que trabajan habitualmente en el negocio, también a tiempo parcial. No cuente proveedores ni una agencia contratada. Si está solo, la respuesta es 1."
+      "help_text": "Cuéntese usted, y cuente a los socios y a todas las personas que trabajan habitualmente en el negocio, también a tiempo parcial. No cuente a los proveedores ni a una agencia que haya contratado. Si trabaja usted sin nadie más, ponga 1."
     },
     "1.6a": {
       "prompt": "¿Cómo describiría el tamaño del negocio?",
-      "help_text": "Es su propia impresión, no hay una regla de número de empleados. La uso para decidir cuánto detalle merece la pena mostrarle.",
+      "help_text": "Cuenta su propia impresión: no hay un número de empleados que lo decida. Me sirve para saber cuánto detalle merece la pena mostrarle.",
       "option_labels": {
         "solo": "Solo yo",
         "small": "Un equipo pequeño",
@@ -75,207 +75,207 @@
     },
     "2.1": {
       "prompt": "¿El negocio trabaja por internet, en un lugar físico o de ambas formas?",
-      "help_text": "Se trata de dónde trabaja y atiende a los clientes, no de si tiene web. Un lugar físico es una tienda, una oficina, un taller o cualquier otro sitio donde trabaje. Elija «Ambos» si tiene un lugar así y además vende por internet."
+      "help_text": "Se trata de dónde trabaja y atiende a los clientes, no de si tiene web. Un lugar físico es una tienda, una oficina, un taller o cualquier otro sitio desde el que trabaje. Elija «Ambos» si tiene un lugar así y además vende por internet."
     },
     "2.1.1.1": {
       "prompt": "¿Cuántos locales físicos tiene el negocio?",
-      "help_text": "Cuente cada dirección que usa el negocio: tiendas, oficinas, talleres y almacenes. Una dirección cuenta una vez, aunque allí se hagan varias cosas."
+      "help_text": "Cuente todas las direcciones que usa el negocio: tiendas, oficinas, talleres y almacenes. Cada dirección cuenta una sola vez, aunque allí se hagan varias cosas."
     },
     "2.1.1.2": {
       "prompt": "¿Qué tipo de lugar es su local principal?",
-      "help_text": "Si tiene varios, responda por aquel donde se hace la mayor parte del trabajo. Elija para qué se usa sobre todo: un taller con un pequeño mostrador para clientes sigue siendo un taller, así que encaja «Otro»."
+      "help_text": "Si tiene varios, responda por el local donde se hace la mayor parte del trabajo. Fíjese en el uso principal: un taller con un pequeño mostrador para clientes es sobre todo un taller, así que le corresponde «Otro»."
     },
     "2.1.1.3": {
       "prompt": "¿Los clientes van en persona a su local?",
-      "help_text": "Sí, si la gente viene a comprar, a ser atendida o a recoger algo, aunque sea solo con cita. No, si siempre va usted, o si todo se envía o se hace por internet."
+      "help_text": "Elija «Sí» si la gente viene a comprar, a que la atiendan o a recoger algo, aunque sea solo con cita. Elija «No» si siempre se desplaza usted, o si todo se envía o se hace por internet."
     },
     "2.1.1.7": {
       "prompt": "¿Cuál es el horario de apertura?",
-      "help_text": "Las horas en que los clientes pueden venir, día por día, como las pondría en la puerta. Por ejemplo: lun.–jue. 20:00–01:00, vie.–sáb. 18:00–02:00, dom. cerrado."
+      "help_text": "Las horas en que los clientes pueden entrar, día por día, tal como las pondría en la puerta. Por ejemplo: lun.–jue. 20:00–01:00, vie.–sáb. 18:00–02:00, dom. cerrado."
     },
     "2.1.1.7a": {
       "prompt": "Aproximadamente, ¿cuánto le cuesta cada hora que tiene abierto, sumando el personal de turno y la energía?",
-      "help_text": "Sume lo que cobran en una hora todas las personas de turno y la energía de esa hora. No incluya el alquiler, que paga esté abierto o no. Vale una cifra aproximada: muestra si la primera y la última hora compensan."
+      "help_text": "Sume lo que cuesta una hora de todo el personal de turno y la energía que se gasta en esa hora. No incluya el alquiler, que se paga esté abierto o no. Basta una cifra aproximada: así se ve si las primeras y las últimas horas salen a cuenta."
     },
     "2.1.1.8": {
       "prompt": "¿Qué limita cuánto puede atender? Por ejemplo, plazas, citas al día o espacio de almacenamiento.",
-      "help_text": "Piense en su día más lleno: ¿qué se le acaba primero? Pueden ser asientos, citas, manos, máquinas o espacio. Ponga también el número si lo sabe, por ejemplo «12 asientos»."
+      "help_text": "Piense en su día de más trabajo: ¿qué es lo primero que se le queda corto? Pueden ser plazas, citas, manos, máquinas o espacio. Si sabe la cifra, póngala también, por ejemplo «12 plazas»."
     },
     "2.1.2.1": {
       "prompt": "¿Cuál es la dirección de su sitio web, si tiene uno?",
-      "help_text": "La dirección que se escribe para llegar a su propia web, por ejemplo minegocio.es. Una página en redes sociales o un anuncio en un marketplace no cuenta aquí. Si no tiene, escriba «ninguna»."
+      "help_text": "La dirección que hay que escribir para llegar a su propia web, por ejemplo minegocio.es. Un perfil en redes sociales o un anuncio en un marketplace no cuenta como web. Si no tiene, escriba «ninguna»."
     },
     "2.1.2.2": {
       "prompt": "¿Pueden los clientes comprar directamente en el sitio web?",
-      "help_text": "Sí, si alguien puede elegir algo y pagarlo en la web sin hablar con usted. No, si allí solo se puede mirar, escribir, llamar o pedir presupuesto."
+      "help_text": "Elija «Sí» si alguien puede escoger algo y pagarlo en la web sin hablar con usted. Elija «No» si allí solo se puede mirar, escribir, llamar o pedir presupuesto."
     },
     "2.1.2.4": {
       "prompt": "¿Cuáles de estas opciones usa para su sitio web o para vender por internet?",
-      "help_text": "Marque con qué está hecha su web y todos los sitios donde vende por internet. «A medida» significa que la hizo un programador sin usar ninguno de estos. Si aún no usa nada, elija «Ninguna»."
+      "help_text": "Marque la herramienta con la que está hecha su web y todos los sitios donde vende por internet. «A medida» significa que se la hizo un programador sin usar ninguna de estas. Si todavía no usa nada, elija «Ninguna»."
     },
     "2.2.1": {
       "prompt": "¿Vende solo en su zona, en todo el país o también en otros países?",
-      "help_text": "Se trata de dónde están sus clientes, no de dónde está usted. «Local» es su ciudad y alrededores. Elija «Mixto» si cambia mucho según lo que vende."
+      "help_text": "Se trata de dónde están sus clientes, no de dónde está usted. «Local» es su localidad y los alrededores. Elija «Mixto» si cambia mucho de un producto o servicio a otro."
     },
     "2.2.3": {
       "prompt": "¿Para qué sirve principalmente el sitio web?",
-      "help_text": "Lo único que más quiere que haga allí un visitante. «Captación de clientes potenciales» significa que deja su nombre y su correo, e «Imagen de marca», que le conoce y confía en usted. Elija «Mixto» solo si ninguna destaca."
+      "help_text": "Lo que más le interesa que haga allí un visitante. «Captación de clientes potenciales» significa que deja su nombre y su correo, e «Imagen de marca», que le conoce y empieza a confiar en usted. Elija «Mixto» solo si ninguna opción destaca."
     },
     "3.1": {
       "prompt": "Enumere lo que vende el negocio.",
-      "help_text": "Una fila por cada producto o servicio que los clientes pueden comprar, con su precio. Si son muchos, empiece por los pocos que más ingresan y añada el resto más tarde. Si aún no ha abierto, ponga lo que piensa vender."
+      "help_text": "Una fila por cada producto o servicio que pueden comprar los clientes, con su precio. Si son muchos, empiece por los pocos que más dinero le traen y añada los demás después. Si aún no ha abierto, ponga lo que piensa vender."
     },
     "3.2": {
       "prompt": "¿Cuál de sus productos o servicios se vende más?",
-      "help_text": "El que vende más veces: cuente unidades o reservas, no dinero. Si cambia con la temporada, mire los últimos meses."
+      "help_text": "El que vende más veces: cuente unidades o reservas, no dinero. Si cambia según la temporada, fíjese en los últimos meses."
     },
     "3.3": {
       "prompt": "¿Cuál de sus productos o servicios tiene el mejor margen de beneficio?",
-      "help_text": "El margen es la parte del precio que queda después de lo que le cuesta. Algo que vende por 100 y le cuesta 40 deja más que algo que vende por 200 y le cuesta 150. No es el más caro ni el que más se vende."
+      "help_text": "El margen es la parte del precio que le queda después de restar lo que le cuesta. Algo que vende por 100 y le cuesta 40 deja más que algo que vende por 200 y le cuesta 150. No tiene por qué ser el más caro ni el más vendido."
     },
     "3.4": {
       "prompt": "¿Cuál de sus productos o servicios es el que más quiere hacer crecer?",
-      "help_text": "Aquel en el que pondría su tiempo y su dinero si solo pudiera elegir uno. Puede ser nuevo o todavía pequeño. No tiene que ser el más vendido."
+      "help_text": "Aquel al que dedicaría su tiempo y su dinero si solo pudiera elegir uno. Puede ser nuevo o todavía pequeño. No tiene por qué ser el más vendido."
     },
     "1.4.1.2": {
       "prompt": "¿Guarda existencias de sus productos físicos?",
-      "help_text": "Sí, si compra o fabrica antes la mercancía y espera el pedido en su local o en un almacén que usted paga. No, si se fabrica o se pide solo después de la venta. «En parte» significa que de algunos tiene existencias y de otros no."
+      "help_text": "Elija «Sí» si compra o fabrica los productos antes y los guarda, en su local o en un almacén que paga, hasta que alguien los pide. Elija «No» si se fabrican o se piden solo después de cada venta. «En parte» significa que de unos tiene existencias y de otros no."
     },
     "1.4.1.2.1a": {
       "prompt": "¿Cómo controla el nivel de existencias?",
-      "help_text": "Lo que le dice cuántas unidades quedan. Si mira la estantería y cuenta, elija «Ninguno». Si usa varios, elija el que más confianza le da."
+      "help_text": "Lo que le dice cuántas unidades le quedan. Si mira la estantería y cuenta, elija «Ninguno». Si usa varios sistemas, elija el que le dé más confianza."
     },
     "1.4.1.2.1b": {
       "prompt": "¿Con qué frecuencia repone existencias?",
-      "help_text": "Cada cuánto pide o fabrica mercancía nueva, de media. Si cada producto es distinto, responda por los que más vende. «Irregular» significa que pide cuando algo se acaba, sin ritmo fijo."
+      "help_text": "Cada cuánto pide o fabrica producto nuevo, de media. Si varía de un producto a otro, responda por los que más vende. «Irregular» significa que repone cuando algo se está acabando, sin un ritmo fijo."
     },
     "1.4.1.2.1c": {
       "prompt": "¿Qué productos se agotan con más frecuencia?",
-      "help_text": "Los que un cliente ha pedido y usted tuvo que decir que no, o hacerle esperar. Puede marcar varios. Si nunca se agota nada, omita esta pregunta."
+      "help_text": "Los que algún cliente le ha pedido y usted no tenía, así que tuvo que decirle que no o hacerle esperar. Puede marcar varios. Si nunca se le agota nada, omita esta pregunta."
     },
     "1.4.1.2.1d": {
       "prompt": "¿Qué productos se venden despacio o siguen sin venderse?",
-      "help_text": "Los que llevan en la estantería mucho más tiempo que los demás, aunque se vendan de vez en cuando. El dinero parado en existencias lentas es uno de los problemas ocultos más comunes. Si todo se vende bien, omita esta pregunta."
+      "help_text": "Los que llevan en la estantería mucho más tiempo que los demás, aunque se venda alguno de vez en cuando. El dinero parado en existencias que no salen es uno de los problemas ocultos más frecuentes. Si todo se vende bien, omita esta pregunta."
     },
     "1.4.1.2.1e": {
       "prompt": "¿Cuánto le cuesta el almacenamiento al mes?",
-      "help_text": "Lo que paga solo por guardar la mercancía: alquiler de almacén, un trastero o las tarifas de almacenaje de una empresa logística. Si está en su tienda sin coste extra, ponga 0. No incluya el envío."
+      "help_text": "Solo lo que paga por guardar los productos: el alquiler de un almacén o de un trastero, o lo que le cobra por almacenarlos una empresa de logística. Si los tiene en su tienda sin coste adicional, ponga 0. No incluya los envíos."
     },
     "1.4.1.2.1f": {
       "prompt": "Aproximadamente, ¿cuánto valen sus existencias dañadas, caducadas u obsoletas?",
-      "help_text": "Mercancía que ya no puede vender, o solo muy por debajo de su precio. Cuente lo que pagó por ella, no por cuánto esperaba venderla. Ponga 0 si no hay."
+      "help_text": "Productos que ya no puede vender, o solo muy por debajo de su precio. Cuente lo que pagó por ellos, no lo que esperaba sacar al venderlos. Si no tiene ninguno, ponga 0."
     },
     "1.4.1.2.2": {
       "prompt": "Si no tiene existencias, ¿cómo llegan los productos al cliente?",
-      "help_text": "Elija quién tiene la mercancía y cuándo. «Dropshipping» significa que vende en su tienda y el proveedor envía cada pedido directamente al cliente. «Por encargo» es que se hace tras la venta, y «Preventa», que los clientes pagan antes de que haya existencias."
+      "help_text": "Fíjese en quién tiene los productos y en qué momento. «Dropshipping» significa que vende en su propia tienda y el proveedor envía cada pedido directamente al cliente. «Por encargo» es que se fabrica después de la venta, y «Preventa», que el cliente paga antes de que haya existencias."
     },
     "1.4.1.3": {
       "prompt": "¿Quién le vende los productos, o los materiales con los que los fabrica?",
-      "help_text": "Las empresas o personas a las que compra mercancía o materiales, una fila cada una. Empiece por aquellas sin las que no podría trabajar. Su internet, su gestoría o su casero no van aquí."
+      "help_text": "Las empresas o personas a las que compra productos o materiales, una fila por cada una. Empiece por aquellas sin las que no podría trabajar. La compañía de internet, la gestoría o el casero no van aquí."
     },
     "1.4.1.4": {
       "prompt": "¿El negocio fabrica o personaliza él mismo alguno de sus productos?",
-      "help_text": "Sí, si usted o su personal fabrican, cocinan, cosen, montan, imprimen o personalizan alguno de los productos. No, si los vende tal como los recibe; cambiar el embalaje no cuenta."
+      "help_text": "Elija «Sí» si usted o su personal fabrican, cocinan, cosen, montan, imprimen o personalizan alguno de los productos. Elija «No» si los vende tal como le llegan; cambiarles el embalaje no cuenta."
     },
     "1.4.1.4a": {
       "prompt": "¿Cuánto puede producir a la semana?",
-      "help_text": "Cuántas piezas acabadas puede dar una semana normal con la gente y las máquinas de hoy. Es lo máximo que podría hacer, no lo que ha vendido. Ponga la unidad, por ejemplo «80 panes» o «5 mesas»."
+      "help_text": "Cuántas unidades terminadas puede sacar en una semana normal con las personas y las máquinas que tiene ahora. Es lo máximo que podría hacer, no lo que ha vendido. Indique la unidad, por ejemplo «80 panes» o «5 mesas»."
     },
     "1.4.1.4b": {
       "prompt": "¿Qué es lo que más frena la producción?",
-      "help_text": "El paso donde el trabajo se queda esperando: una máquina lenta, el secado, material que llega tarde o una persona que lo hace todo. Si solo pudiera acelerar una cosa, ¿cuál sería?"
+      "help_text": "El paso en el que el trabajo se queda esperando: una máquina lenta, el tiempo de secado, materiales que llegan tarde o una sola persona que lo hace todo. Si solo pudiera acelerar una cosa, ¿cuál sería?"
     },
     "1.4.1.5y": {
       "prompt": "Sus clientes reciben sus productos por correo o mensajería, ¿correcto?",
-      "help_text": "Sí, si correos o un mensajero lleva sus productos a los clientes, aunque los envíe su proveedor. No, si los clientes los recogen o los reciben de otra forma."
+      "help_text": "Elija «Sí» si el servicio postal o una empresa de mensajería lleva sus productos a los clientes, aunque los envíe su proveedor. Elija «No» si los clientes los recogen o los reciben de otra manera."
     },
     "1.4.1.5": {
       "prompt": "¿Los clientes reciben sus productos por correo o mensajería, los envíe quien los envíe?",
-      "help_text": "Sí, si correos o un mensajero los lleva al cliente, los embale y envíe quien sea. No, si los clientes solo los recogen, o si solo los entrega usted."
+      "help_text": "Elija «Sí» si los lleva hasta el cliente el servicio postal o una empresa de mensajería, da igual quién los prepare y los envíe. Elija «No» si los clientes solo los recogen o si siempre los entrega usted."
     },
     "1.4.1.5a": {
       "prompt": "¿Qué empresas de transporte llevan sus paquetes?",
-      "help_text": "Los nombres de las empresas que llevan los paquetes a sus clientes, por ejemplo DHL, GLS o correos. Si las elige su proveedor y no sabe cuáles son, elija «No lo tengo claro»."
+      "help_text": "Los nombres de las empresas que llevan los paquetes a sus clientes, por ejemplo DHL, GLS o el servicio postal de su país. Si las elige su proveedor y no sabe cuáles son, elija «No lo tengo claro»."
     },
     "1.4.1.5b": {
       "prompt": "¿Quién paga el envío?",
-      "help_text": "Quién paga el transporte al final. Si el envío es «gratis» para el cliente, lo paga el negocio. «Gratis a partir de un importe» significa que los clientes pagan solo en pedidos pequeños."
+      "help_text": "Quién acaba pagando el transporte. Si el envío es «gratis» para el cliente, lo paga el negocio. «Gratis a partir de un importe» significa que los clientes solo lo pagan en los pedidos pequeños."
     },
     "1.4.1.5c": {
       "prompt": "¿Qué problemas tiene con las devoluciones o con los paquetes perdidos o dañados, si los hay?",
-      "help_text": "Por ejemplo paquetes que llegan rotos o no llegan, tallas que no valen o devoluciones que cuestan más que la venta. Diga más o menos cada cuánto pasa. Si no hay problemas, dígalo."
+      "help_text": "Por ejemplo, paquetes que llegan rotos o no llegan, tallas que no quedan bien o devoluciones que le cuestan más que la propia venta. Diga más o menos cada cuánto ocurre. Si no tiene problemas, dígalo."
     },
     "1.4.1.6": {
       "prompt": "¿Usted o su personal llevan productos directamente a clientes de la zona?",
-      "help_text": "Sí, si usted o alguien de su plantilla lleva productos a los clientes en coche, en bici o a pie. Un mensajero o una app de reparto no cuenta aquí."
+      "help_text": "Elija «Sí» si usted, o alguien de su plantilla, lleva productos a los clientes en coche, en bici o a pie. Una empresa de mensajería o una app de reparto no cuenta aquí."
     },
     "1.4.1.6a": {
       "prompt": "¿Cuáles son los principales problemas de las entregas locales?",
-      "help_text": "Por ejemplo rutas largas, nadie en casa, gasolina o pedidos que llegan todos a la vez. Si va bien, dígalo."
+      "help_text": "Por ejemplo, rutas largas, clientes que no están en casa, el gasto en gasolina o pedidos que llegan todos a la vez. Si va todo bien, dígalo."
     },
     "1.4.2.2": {
       "prompt": "Explíqueme cómo se presta un servicio, desde el primer contacto hasta el final.",
-      "help_text": "Cuéntelo paso a paso, como fue con su último cliente: cómo llegó a usted, qué acordaron, qué hizo, cómo pagó. Bastan cinco o seis pasos cortos. Si hace trabajos distintos, cuente el más habitual."
+      "help_text": "Cuéntelo paso a paso, como fue con su último cliente: cómo contactó con usted, qué acordaron, qué hizo usted y cómo le pagó. Bastan cinco o seis pasos cortos. Si hace trabajos distintos, cuente el más habitual."
     },
     "1.4.2.3": {
       "prompt": "¿Los clientes reservan cita?",
-      "help_text": "Sí, si los clientes acuerdan con usted día y hora antes, por teléfono, mensaje o internet. No, si entran sin más, o si empieza cuando tiene un hueco."
+      "help_text": "Elija «Sí» si los clientes acuerdan con usted un día y una hora antes de venir o de que vaya usted, sea por teléfono, por mensaje o por internet. Elija «No» si entran sin cita o si usted empieza cuando tiene un hueco."
     },
     "1.4.2.3a": {
       "prompt": "¿Cómo reservan los clientes y con qué herramienta?",
-      "help_text": "Diga cómo le llega la reserva y dónde la apunta. Por ejemplo «llaman y lo apunto en una agenda» o «por internet, con Booksy»."
+      "help_text": "Diga cómo le llega la reserva y dónde la apunta. Por ejemplo, «llaman y lo apunto en una agenda de papel» o «por internet, con Booksy»."
     },
     "1.4.2.3b": {
       "prompt": "¿Cuántas citas puede atender a la semana?",
-      "help_text": "Lo máximo que podría aceptar en una semana normal con la gente que tiene hoy, no las que suele tener. Por ejemplo, 6 al día durante 5 días son 30."
+      "help_text": "El máximo de citas que podría atender en una semana normal con las personas que tiene ahora, no las que recibe habitualmente. Por ejemplo, 6 al día durante 5 días son 30."
     },
     "1.4.2.3c": {
       "prompt": "¿Hasta qué punto le suponen un problema las ausencias sin aviso y las cancelaciones de última hora, si es que lo son?",
-      "help_text": "Se trata de clientes que reservan y no vienen, o avisan tan tarde que ya no puede dar la hora a otro. Ayuda un número aproximado, por ejemplo «unos 2 por semana». Si casi nunca pasa, dígalo."
+      "help_text": "Cuentan los clientes que reservan y no vienen, o que avisan tan tarde que ya no puede dar esa hora a otra persona. Ayuda una cifra aproximada, por ejemplo «unas 2 por semana». Si casi nunca pasa, dígalo."
     },
     "1.4.2.4": {
       "prompt": "Si usted no estuviera, ¿con qué facilidad podría otra persona hacer el trabajo para sus clientes?",
-      "help_text": "Imagine dos semanas en las que usted, o quien hace el trabajo, no puede venir. ¿Se seguiría atendiendo a los clientes? Si el trabajo se pararía, elija «Nadie más podría»: es uno de los mayores riesgos en un negocio de servicios."
+      "help_text": "Imagine dos semanas en las que usted, o quien hace el trabajo, no puede venir: ¿se seguiría atendiendo a los clientes? Si el trabajo se quedase parado, elija «Nadie más podría»: es uno de los mayores riesgos de un negocio de servicios."
     },
     "1.4.2.5": {
       "prompt": "¿Cómo mantiene una calidad de servicio constante?",
-      "help_text": "Lo que hace hoy de verdad para que cada cliente reciba el mismo buen trabajo, le atienda quien le atienda. «Gestión de quejas» significa que está acordado cómo se arregla un error. Si no hay nada fijo, elija «Ninguno»."
+      "help_text": "Lo que hace hoy de verdad para que todos los clientes reciban el mismo buen trabajo, los atienda quien los atienda. «Gestión de quejas» significa que está acordado cómo se arreglan los errores. Si no hay nada fijo, elija «Ninguno»."
     },
     "1.4.3.1": {
       "prompt": "¿Qué tipo de producto digital es?",
-      "help_text": "Lo que recibe la gente cuando paga o se registra. «SaaS» es un programa que se usa por internet con una cuota regular, y «Archivo digital» es algo que se descarga una vez, como un libro electrónico. Si tiene varios, elija el principal, y si no es digital, elija eso."
+      "help_text": "Lo que recibe la gente al pagar o registrarse. «SaaS» es un programa que se usa por internet a cambio de una cuota periódica, y «Archivo digital» es algo que se descarga una vez, como un libro electrónico. Si tiene varios, elija el principal; si el suyo no es digital, elija «No es un producto digital»."
     },
     "1.4.3.2": {
       "prompt": "¿En qué fase está su producto digital?",
-      "help_text": "En qué punto está el producto, no todo el negocio. Un «Prototipo» solo enseña cómo funcionaría, un «MVP» es una primera versión sencilla que ya se usa, y en «Beta» lo prueban usuarios invitados. «Consolidado» significa que cambia poco y se vende con regularidad."
+      "help_text": "En qué punto está el producto en sí, no todo el negocio. Un «Prototipo» solo enseña cómo funcionaría, un «MVP» es una primera versión sencilla que ya se puede usar, y «Beta» significa que la están probando usuarios invitados. «Consolidado» quiere decir que cambia poco y se vende de forma constante."
     },
     "1.4.3.4a": {
       "prompt": "¿Cuántas personas se han registrado en su producto digital?",
-      "help_text": "Todos los que han creado una cuenta desde el principio, gratis o de pago. Los visitantes y los lectores del boletín no cuentan. Si se compra sin cuenta, cuente a los compradores."
+      "help_text": "Todas las personas que han creado una cuenta desde el principio, gratis o de pago. No cuentan los visitantes ni los lectores del boletín. Si se puede comprar sin cuenta, cuente a los compradores."
     },
     "1.4.3.4b": {
       "prompt": "¿Cuántas personas pagan por su producto digital?",
-      "help_text": "Solo los que pagan ahora, o lo han comprado si se paga una vez. No incluya cuentas gratis ni pruebas. Una empresa que paga por diez personas cuenta como una."
+      "help_text": "Solo quienes pagan ahora o, si se paga una sola vez, quienes ya lo han comprado. No incluya las cuentas gratuitas ni las pruebas gratis. Una empresa que paga por diez personas cuenta como una."
     },
     "1.4.3.4c": {
       "prompt": "Aproximadamente, ¿qué porcentaje de los usuarios de pago cancela cada mes?",
-      "help_text": "De cada 100 que pagaban a principios de mes, cuántos lo habían dejado al final. Por ejemplo, si cancelaron 4 de 80, ponga 5. Vale una cifra aproximada."
+      "help_text": "De cada 100 usuarios que pagaban a principios de mes, cuántos habían cancelado al final. Por ejemplo, si cancelaron 4 de 80, ponga 5. Basta una cifra aproximada."
     },
     "1.4.3.4d": {
       "prompt": "¿Por qué suelen darse de baja los usuarios?",
-      "help_text": "Lo que dice la gente al irse, no lo que usted sospecha, si ha podido preguntar. Por ejemplo el precio, una función que falta, o que solo lo necesitaban una vez."
+      "help_text": "Lo que dicen ellos al irse, si ha podido preguntarles, no lo que usted sospecha. Por ejemplo, el precio, una función que falta o que solo lo necesitaban una vez."
     },
     "1.4.3.5a": {
       "prompt": "¿Con qué está hecho su producto digital y dónde funciona?",
-      "help_text": "El lenguaje de programación, la plataforma o el creador con que se hizo, y la empresa donde está alojado. Por ejemplo «Next.js en Vercel» o «un curso en Teachable». Si lo hizo otra persona y no lo sabe, elija «No lo tengo claro»."
+      "help_text": "El lenguaje, la plataforma o la herramienta con que se hizo, y la empresa en cuyos servidores funciona. Por ejemplo, «Next.js en Vercel» o «un curso en Teachable». Si lo hizo otra persona y no lo sabe, elija «No lo tengo claro»."
     },
     "1.4.3.5b": {
       "prompt": "¿Qué errores o funciones que faltan están frenando el crecimiento, si los hay?",
-      "help_text": "Fallos o carencias que le cuestan clientes: por ellos la gente se va, no compra o pide que le devuelvan el dinero. No incluya deseos pequeños. Si nada lo frena, dígalo."
+      "help_text": "Fallos o carencias que le cuestan clientes: por su culpa la gente se va, no compra o pide que le devuelvan el dinero. No incluya detalles menores. Si nada le frena, dígalo."
     },
     "4.1y": {
       "prompt": "Todavía no entra dinero en el negocio, ¿correcto?",
-      "help_text": "Ha dicho que el negocio está empezando, así que supongo que aún no hay ventas. Si alguien ya le ha pagado, aunque sea una vez o poco, elija «Ya entra dinero». Sus ahorros, un préstamo o una subvención no cuentan como ventas.",
+      "help_text": "Ha dicho que el negocio está en una fase inicial, así que supongo que aún no hay ventas. Si alguien le ha pagado ya, aunque fuera una sola vez o poco dinero, elija «Ya entra dinero». Sus ahorros, un préstamo o una subvención no cuentan como ventas.",
       "option_labels": {
         "not_launched": "Todavía no hay ventas",
         "yes": "Ya entra dinero",
@@ -284,203 +284,203 @@
     },
     "4.1": {
       "prompt": "¿Está entrando dinero en el negocio en este momento?",
-      "help_text": "Sí, si los clientes le pagan estos días, aunque todavía no tenga beneficio. Préstamos, subvenciones y sus ahorros no cuentan. Elija «Antes sí» si tuvo ventas y se han parado, y «Aún no se ha lanzado» si nunca ha tenido."
+      "help_text": "Elija «Sí» si los clientes le están pagando estos días, aunque todavía no obtenga beneficios. Los préstamos, las subvenciones y sus ahorros no cuentan. Elija «Antes sí» si tuvo ventas y se han parado, y «Aún no se ha lanzado» si nunca las ha tenido."
     },
     "4.1a": {
       "prompt": "Aproximadamente, ¿cuánto dinero le aportan las ventas al mes, antes de descontar los costes?",
-      "help_text": "Todo lo que le pagan los clientes en un mes normal, antes de restar nada. No es su beneficio ni lo que queda en el banco. Si los meses varían mucho, tome uno reciente y corriente."
+      "help_text": "Todo lo que le pagan los clientes en un mes normal, sin restar nada. No es su beneficio ni lo que queda en el banco. Si los meses varían mucho, tome uno reciente que fuera normal."
     },
     "4.1b": {
       "prompt": "¿Cuántas veces al mes le compran o le hacen un pedido?",
-      "help_text": "Cuente cada vez que alguien paga, no cada artículo. Un cliente que compra tres cosas a la vez es un pedido, y uno que compra en dos días distintos son dos."
+      "help_text": "Cuente cada vez que alguien paga, no cada artículo. Un cliente que compra tres cosas a la vez es un pedido; uno que compra en dos días distintos, dos."
     },
     "4.1c": {
       "prompt": "¿Sus ingresos crecen, se mantienen o bajan?",
-      "help_text": "Compare los últimos meses con los mismos del año pasado, o con los anteriores si el negocio es más nuevo. Un solo mes muy bueno o muy malo no es una tendencia. «Estable» significa más o menos igual."
+      "help_text": "Compare los últimos meses con los mismos del año anterior o, si el negocio es más reciente, con los meses previos. Un solo mes muy bueno o muy malo no es una tendencia. «Estable» significa más o menos igual."
     },
     "4.1d": {
       "prompt": "Aproximadamente, ¿qué porcentaje de los clientes le vuelve a comprar?",
-      "help_text": "De cada 100 personas que le compran, cuántas vuelven y compran otra vez. Si es más o menos una de cada tres, ponga 33. Pagar a plazos no es volver a comprar."
+      "help_text": "De cada 100 personas que le compran, cuántas vuelven a comprar otro día. Si es más o menos una de cada tres, ponga 33. Pagar a plazos no es volver a comprar."
     },
     "4.1e": {
       "prompt": "¿En qué mes entró más dinero y en cuál menos, y cuánto fue aproximadamente en cada uno?",
-      "help_text": "Tome los últimos 12 meses y diga el más fuerte y el más flojo, con un importe aproximado. Por ejemplo «diciembre unos 90.000, febrero unos 30.000». Así tengo dos puntos de partida, aunque no haya registros completos."
+      "help_text": "Piense en los últimos 12 meses y diga cuál fue el más fuerte y cuál el más flojo, con un importe aproximado para cada uno. Por ejemplo, «diciembre, unos 90.000; febrero, unos 30.000». Así tengo dos puntos de referencia, aunque no lleve un registro completo."
     },
     "4.1f": {
       "prompt": "¿Qué variación tienen sus ventas según la época del año?",
-      "help_text": "Si hay partes del año que siempre venden más, como el verano, la Navidad o la vuelta al cole. «Leve» significa que lo nota, «Marcada», que tiene que planificarlo, y «Muy estacional», que unos pocos meses traen casi todo el dinero del año."
+      "help_text": "Se trata de si hay épocas en las que siempre vende más, como el verano, la Navidad o la vuelta al cole. «Leve» significa que se nota, «Marcada», que tiene que organizarse para ello, y «Muy estacional», que unos pocos meses traen la mayor parte del dinero del año."
     },
     "4.1n1": {
       "prompt": "¿Qué tiene que ocurrir todavía para que lleguen las primeras ventas?",
-      "help_text": "Lo que falta para que pueda pagarle el primer cliente: un permiso, una web, existencias, una lista de precios o un local. Ponga lo que de verdad le frena, no todo lo que estaría bien tener."
+      "help_text": "Lo que falta para que el primer cliente pueda pagarle: un permiso, una web, existencias, una lista de precios o un local. Ponga lo que de verdad se lo impide, no todo lo que estaría bien tener."
     },
     "4.1n2": {
       "prompt": "¿Cómo piensa conseguir sus primeros clientes?",
-      "help_text": "Cómo sabrán de usted las primeras diez personas y por qué comprarían. Por ejemplo amigos, un grupo local, anuncios o un puesto en el mercado. Si aún no tiene plan, dígalo."
+      "help_text": "Cómo se enterarán de que existe las diez primeras personas y por qué le comprarían. Por ejemplo, a través de amigos, de un grupo del barrio, de anuncios o de un puesto en el mercado. Si aún no tiene un plan, dígalo."
     },
     "4.1p": {
       "prompt": "¿Por qué dejó de entrar dinero en el negocio?",
-      "help_text": "Lo que pasó, con sus palabras: dejaron de venir clientes, los costes eran altos, estuvo enfermo, cerró un proveedor. No hay respuesta mala, y así no le propongo otra vez lo mismo."
+      "help_text": "Cuente con sus palabras lo que pasó: dejaron de venir clientes, los costes eran demasiado altos, una enfermedad, un proveedor que cerró. No hay respuestas malas, y así no le propongo otra vez lo mismo."
     },
     "4.2a": {
       "prompt": "¿Qué formas de pago acepta?",
-      "help_text": "Marque todas las formas en que un cliente puede pagarle hoy. «Anticipos» es una parte del precio por adelantado, y «Factura con pago aplazado», que recibe una factura y paga después. «Pago online» es pagar en una web o con un enlace de pago."
+      "help_text": "Marque todas las formas en que un cliente puede pagarle hoy. «Anticipos» es cobrar una parte del precio por adelantado, y «Factura con pago aplazado», que el cliente recibe una factura y paga más tarde. «Pago online» es pagar en una web o con un enlace de pago."
     },
     "4.2b": {
       "prompt": "¿Qué empresa gestiona sus pagos por internet?",
-      "help_text": "La empresa que recibe el dinero cuando alguien paga por internet y luego se lo envía a su banco. No es el banco. Si usa varias, elija aquella por la que pasa más dinero."
+      "help_text": "La empresa que recibe el dinero cuando alguien paga por internet y después lo ingresa en su banco. No suele ser el propio banco. Si usa varias, elija aquella por la que pasa más dinero."
     },
     "4.2c": {
       "prompt": "¿Cuál es su política de reembolsos?",
-      "help_text": "Lo que hace cuando un cliente quiere que le devuelva el dinero: hasta cuándo, por qué cosas y quién paga la devolución. Si nunca lo ha escrito, diga lo que suele hacer."
+      "help_text": "Lo que hace cuando un cliente quiere que le devuelva el dinero: hasta cuándo, en qué casos y quién paga el envío de vuelta. Si nunca lo ha puesto por escrito, diga lo que hace normalmente."
     },
     "4.3a": {
       "prompt": "¿Ha cambiado sus precios? ¿Qué cambió y por qué?",
-      "help_text": "Solo los precios que cobra a los clientes, no lo que paga a los proveedores. Por ejemplo «el corte de pelo subió de 25 a 30 la primavera pasada porque subió el alquiler». Si nunca los ha cambiado, dígalo."
+      "help_text": "Solo los precios que cobra a los clientes, no lo que paga a los proveedores. Por ejemplo, «el corte de pelo pasó de 25 a 30 la primavera pasada porque subió el alquiler». Si nunca los ha cambiado, dígalo."
     },
     "4.3b": {
       "prompt": "¿Cree que sus precios son demasiado bajos, demasiado altos o adecuados?",
-      "help_text": "Basta con su impresión. Una pista: si casi nadie dice que no, quizá son bajos, y si muchos se van al oír el precio, quizá son altos."
+      "help_text": "Basta con su impresión. Una pista: si casi nadie le dice que no, quizá sean demasiado bajos; si muchos se van al oír el precio, quizá sean demasiado altos."
     },
     "5.1": {
       "prompt": "¿Qué paga el negocio cada mes, independientemente de las ventas?",
-      "help_text": "Lo que tendría que pagar incluso en un mes sin ventas, una fila cada cosa: alquiler, salarios, software, seguros, préstamos, suscripciones. Si paga algo una vez al año, póngalo y elija la frecuencia. No incluya la mercancía que compra para vender."
+      "help_text": "Lo que tendría que pagar incluso en un mes sin ventas, una fila por cada cosa: alquiler, sueldos, software, seguros, préstamos, suscripciones. Si algo se paga una vez al año, póngalo y elija la frecuencia. No incluya los productos que compra para vender."
     },
     "5.2": {
       "prompt": "Aparte de lo que le cuesta cada producto o servicio, ¿qué costes aumentan cuando vende más, como las comisiones de tarjeta o el embalaje?",
-      "help_text": "Costes que vienen con cada venta: la comisión de la tarjeta, la caja, el envío, una comisión comercial. Para una comisión en porcentaje, use el campo de porcentaje. No incluya lo que ya está en el coste que dio por producto."
+      "help_text": "Costes que llegan con cada venta: la comisión de la tarjeta, la caja, el envío, la comisión de un vendedor. Si es un porcentaje, use la casilla de la parte de cada venta. No incluya lo que ya esté en el coste que indicó para cada producto."
     },
     "5.3a": {
       "prompt": "¿Qué porcentaje de cada venta le queda después del coste directo de lo vendido?",
-      "help_text": "Es su margen bruto: lo que queda tras la mercancía o el trabajo en sí, antes del alquiler y otros costes fijos. Si vende por 100 y le costó 60, ponga 40. Si nunca lo ha calculado, elija «No lo tengo claro»."
+      "help_text": "Es su margen bruto: lo que queda después de pagar los productos o el trabajo en sí, antes del alquiler y otros costes fijos. Si vende por 100 y le costó 60, ponga 40. Si nunca lo ha calculado, elija «No lo tengo claro»."
     },
     "5.3b": {
       "prompt": "¿A veces anda justo de dinero, o hay clientes que le pagan tarde?",
-      "help_text": "Sí, si a veces no hay bastante en el banco para pagar una factura a tiempo, o espera a menudo dinero que le deben los clientes. Le pasa también a negocios con beneficios. Una vez en muchos años no cuenta."
+      "help_text": "Elija «Sí» si a veces no hay suficiente en el banco para pagar una factura a tiempo, o si espera a menudo dinero que le deben los clientes. También les pasa a negocios que ganan dinero. Una vez en muchos años no cuenta."
     },
     "5.3c": {
       "prompt": "¿Cuánto debe todavía el negocio en préstamos, créditos o dinero de inversores que haya que devolver?",
-      "help_text": "Todo lo que queda por devolver, no la cuota mensual. Cuente préstamos, líneas de crédito, existencias compradas a crédito y dinero de inversores que deba devolver. Ponga 0 si no hay."
+      "help_text": "El total que queda por devolver, no la cuota mensual. Cuente préstamos, líneas de crédito, existencias compradas a crédito y dinero de inversores que tenga que devolver. Si no debe nada, ponga 0."
     },
     "5.3d": {
       "prompt": "¿En qué cree que se está desperdiciando dinero?",
-      "help_text": "Dinero que sale y trae poco de vuelta: una suscripción que nadie usa, anuncios que no venden, mercancía tirada. Basta con la sospecha, no tiene que demostrarlo."
+      "help_text": "Dinero que sale y trae poco a cambio: una suscripción que nadie usa, anuncios que no venden, productos que acaban en la basura. Basta con que lo sospeche, no tiene que demostrarlo."
     },
     "5.3e": {
       "prompt": "Aproximadamente, ¿cuánto dinero disponible tiene hoy el negocio?",
-      "help_text": "Lo que hay ahora en la cuenta del negocio, sin contar el dinero que un proveedor de pagos aún debe ingresarle. Vale una cifra aproximada: la uso para ver cuándo podría faltar dinero en las próximas 13 semanas."
+      "help_text": "Lo que hay ahora en la cuenta del negocio, sin contar lo que una plataforma de pagos aún tenga que ingresarle. Basta una cifra aproximada: la uso para ver cuándo podría faltarle dinero en las próximas 13 semanas."
     },
     "5.3f": {
       "prompt": "¿Cuál es la cantidad mínima que querría tener en la cuenta en todo momento?",
-      "help_text": "Su margen de seguridad: el importe por debajo del cual empezaría a preocuparse. Le aviso de la primera semana en que la parte prudente de la previsión de 13 semanas baja de ahí. Nunca muevo, pago ni cobro dinero."
+      "help_text": "Su margen de seguridad: el importe por debajo del cual empezaría a preocuparse. Le aviso de la primera semana en que, según la estimación más prudente de la previsión a 13 semanas, el saldo quedaría por debajo. Nunca muevo, pago ni cobro dinero."
     },
     "5.4": {
       "prompt": "¿Puede subir algún documento financiero? Informes de ingresos, una cuenta de pérdidas y ganancias o una lista de precios.",
-      "help_text": "Sirve cualquier archivo con cifras reales, aunque sea antiguo o la foto de una hoja. Una cuenta de resultados es el resumen anual de lo que entró y lo que salió, y su gestoría puede dársela. Si no tiene nada, omita esta pregunta."
+      "help_text": "Sirve cualquier archivo con cifras reales, aunque sea antiguo o la foto de una hoja. La cuenta de pérdidas y ganancias es el resumen anual de lo que entró y lo que salió, y se la puede dar su gestoría. Si no tiene nada, omita esta pregunta."
     },
     "6.1a": {
       "prompt": "¿Vende a consumidores, a otros negocios o a ambos?",
-      "help_text": "Los consumidores compran para sí mismos o su familia. Los negocios son empresas, tiendas, oficinas e instituciones que compran para su trabajo. Elija «Ambos» si cada grupo supone una parte real de sus ventas."
+      "help_text": "Los consumidores son personas que compran para sí o para su familia. Las empresas son los negocios, las oficinas y las instituciones que compran para su trabajo. Elija «Ambos» si cada grupo supone una parte importante de sus ventas."
     },
     "6.1b": {
       "prompt": "¿Qué problema intentan resolver los clientes cuando acuden a usted?",
-      "help_text": "No qué vende, sino por qué lo necesitan. Nadie quiere un taladro, quiere un agujero en la pared. Por ejemplo: «Necesitan el coche listo el lunes» o «No tienen tiempo de cocinar»."
+      "help_text": "No lo que usted vende, sino por qué lo necesitan. La gente no quiere un taladro, quiere un agujero en la pared. Por ejemplo: «El coche tiene que estar listo el lunes» o «No tienen tiempo para cocinar»."
     },
     "6.1c": {
       "prompt": "¿Qué podría hacer dudar a la gente antes de comprarle a usted?",
-      "help_text": "Lo que preguntan o temen justo antes de decidir: el precio, si funciona, si pueden fiarse de usted, cuánto tarda. Piense en alguien que casi compró y no lo hizo."
+      "help_text": "Lo que preguntan o les preocupa justo antes de decidirse: el precio, si funciona, si pueden fiarse de usted, cuánto tarda. Piense en alguien que estuvo a punto de comprar y no lo hizo."
     },
     "6.1d": {
       "prompt": "Describa a su cliente típico: edad, ubicación, cualquier dato relevante.",
-      "help_text": "Imagine a la persona que ve más a menudo, no a todos los que han comprado alguna vez. Por ejemplo: «Mujeres de 30 a 45 años con hijos pequeños que viven a pocos kilómetros». No ponga nombres."
+      "help_text": "Imagine a la persona que ve más a menudo, no a todas las que le han comprado alguna vez. Por ejemplo: «Mujeres de 30 a 45 años con hijos pequeños que viven a pocos kilómetros». No ponga nombres."
     },
     "6.1e": {
       "prompt": "¿A qué tipo de empresas vende y quién decide allí la compra?",
-      "help_text": "Diga qué tipo de empresa, de qué tamaño y de quién necesita el sí. Por ejemplo: «Restaurantes pequeños con uno o dos locales, y decide el propietario». Quien le escribe no siempre es quien decide."
+      "help_text": "Diga qué tipo de empresa es, qué tamaño tiene y quién tiene que dar el sí. Por ejemplo: «Restaurantes pequeños, con uno o dos locales, donde decide el propietario». Quien le escribe no siempre es quien decide."
     },
     "6.1f": {
       "prompt": "De las oportunidades que persigue con otros negocios, ¿qué porcentaje gana aproximadamente?",
-      "help_text": "Una oportunidad es una posible venta a una empresa: una oferta enviada o una conversación empezada. Si gana más o menos una de cada cuatro, son 25. Vale una cifra aproximada: su embudo la usa hasta que haya oportunidades cerradas suficientes para medirla."
+      "help_text": "Una oportunidad es una posible venta a una empresa: un presupuesto enviado o una conversación empezada. Si gana más o menos una de cada cuatro, ponga 25. Basta una cifra aproximada: su embudo de ventas la usa hasta tener suficientes oportunidades cerradas para calcularla."
     },
     "6.2": {
       "prompt": "¿A qué tipos de clientes claramente diferentes atiende o piensa atender, si los hay?",
-      "help_text": "Grupos que compran cosas distintas o por motivos distintos, una fila cada uno. Por ejemplo «novias» y «clientas de cada semana» en una peluquería. Si todos sus clientes se parecen, basta una fila."
+      "help_text": "Grupos que compran cosas distintas o por motivos distintos, una fila por cada uno. Por ejemplo, «novias» y «clientas de todas las semanas» en una peluquería. Si todos sus clientes se parecen mucho, basta con una fila."
     },
     "6.3a": {
       "prompt": "¿Cómo suelen encontrarle los clientes?",
-      "help_text": "Dónde oyen hablar de usted por primera vez: un amigo, Google, Instagram, un cartel en la calle. Si no lo sabe, piense en sus últimos cinco clientes. No se trata de dónde pagan."
+      "help_text": "Dónde oyen hablar de usted por primera vez: un amigo, Google, Instagram, un cartel en la calle. Si no lo sabe, piense en sus cinco últimos clientes. No se trata de dónde pagan."
     },
     "6.3b": {
       "prompt": "¿Cuánto suelen tardar los clientes en decidirse a comprar?",
-      "help_text": "El tiempo desde la primera pregunta hasta el pago. Por ejemplo «unos minutos», «una semana más o menos» o «dos o tres meses»."
+      "help_text": "El tiempo que pasa desde que preguntan por primera vez hasta que pagan. Por ejemplo, «unos minutos», «alrededor de una semana» o «dos o tres meses»."
     },
     "6.3c": {
       "prompt": "¿Los clientes le recomiendan a otras personas?",
-      "help_text": "Sí, si los clientes nuevos le dicen que alguien los envió, aunque sea de vez en cuando. No hace falta un descuento por traer a un amigo. Si nunca ha preguntado, elija «No lo tengo claro»."
+      "help_text": "Elija «Sí» si hay clientes nuevos que le dicen que vienen de parte de alguien, aunque sea de vez en cuando. No hace falta que ofrezca un descuento por traer a un amigo. Si nunca lo ha preguntado, elija «No lo tengo claro»."
     },
     "6.4": {
       "prompt": "¿Tiene en algún sitio una lista de contactos de clientes?",
-      "help_text": "Sí, si guarda en un solo sitio nombres con correo o teléfono: una hoja de cálculo, un programa de reservas, su tienda online o un cuaderno. Los seguidores en redes no cuentan, porque no puede escribirles a todos usted mismo."
+      "help_text": "Elija «Sí» si guarda en un mismo sitio nombres con su correo o su teléfono: una hoja de cálculo, un programa de reservas, el sistema de su tienda o un cuaderno. Los seguidores en redes sociales no cuentan, porque no puede escribirles a todos por su cuenta."
     },
     "6.4a": {
       "prompt": "Aproximadamente, ¿cuántas personas hay en su lista de contactos?",
-      "help_text": "Cuente a las personas a las que podría escribir o llamar, una vez cada una. Si tiene varias listas, súmelas más o menos."
+      "help_text": "Cuente a las personas a las que podría escribir o llamar, sin repetir ninguna. Si tiene varias listas, súmelas de forma aproximada."
     },
     "6.4b": {
       "prompt": "¿Las personas de su lista de contactos han aceptado recibir correos de marketing suyos?",
-      "help_text": "Esto importa legalmente antes de enviar nada. Un sí claro es que aceptaron recibir correos comerciales, por ejemplo marcando una casilla. Comprarle o darle su dirección no es lo mismo: eso solo es implícito."
+      "help_text": "Esto es importante por ley antes de enviar nada. «Consentimiento claro» significa que dijeron que sí a recibir correos de marketing, por ejemplo marcando una casilla. Comprarle algo o darle su dirección no es lo mismo: eso es solo un consentimiento supuesto."
     },
     "7.1": {
       "prompt": "¿Por qué canales vende, como su sitio web, una tienda o las redes sociales?",
-      "help_text": "Cada lugar o forma en que le compran, una fila cada uno: su web, la tienda, un marketplace, el teléfono. Una página donde solo publica y nadie pide no cuenta, salvo que de ella le lleguen compradores."
+      "help_text": "Cada sitio o forma en que le compran, una fila por cada uno: su web, la tienda, un marketplace, el teléfono. Una página donde solo publica y nadie pide nada no cuenta, salvo que de ahí le lleguen compradores."
     },
     "7.3a": {
       "prompt": "¿Cuál de sus canales de venta le trae más ventas?",
-      "help_text": "El que más ingresa, cueste el esfuerzo o los anuncios que cueste. Si uno tiene más pedidos y otro más dinero, elija el de más dinero."
+      "help_text": "El que más ventas trae, sin importar el esfuerzo o los anuncios que requiera. Si uno tiene más pedidos y otro trae más dinero, elija el que trae más dinero."
     },
     "7.3b": {
       "prompt": "¿En cuál de sus canales de venta vende menos de lo que debería?",
-      "help_text": "El que debería ir mejor para el tiempo o el dinero que le dedica. Por ejemplo una web con muchas visitas y pocos pedidos. Si cada uno hace lo que espera, omita esta pregunta."
+      "help_text": "El que debería dar más por el tiempo o el dinero que le dedica. Por ejemplo, una web con muchas visitas y pocos pedidos. Si todos rinden como espera, omita esta pregunta."
     },
     "7.4": {
       "prompt": "¿Qué ocurre desde que alguien oye hablar de usted por primera vez hasta que paga?",
-      "help_text": "El camino de un cliente habitual, paso a paso. Por ejemplo: «Ve una publicación, me escribe, le mando un precio, paga una señal». Diga también dónde suele abandonar la gente, si lo sabe."
+      "help_text": "El recorrido de un cliente habitual, paso a paso. Por ejemplo: «Ve una publicación, me escribe, le paso un precio y paga una señal». Diga también en qué punto suele echarse atrás la gente, si lo sabe."
     },
     "7.5": {
       "prompt": "¿Utiliza algún material de ventas? Guiones, propuestas, listas de precios, páginas de aterrizaje, testimonios.",
-      "help_text": "Cualquier material ya hecho que le ayude a vender, o «Ninguno». «Guiones» son frases preparadas para una llamada o un mensaje, y «Páginas de aterrizaje», páginas web hechas para una sola oferta. «Testimonios» son palabras de clientes contentos."
+      "help_text": "Cualquier material ya preparado que le ayude a vender; si no tiene, elija «Ninguno». «Guiones» son frases preparadas para una llamada o un mensaje, y «Páginas de aterrizaje», páginas web hechas para una sola oferta. «Testimonios» son palabras de clientes contentos."
     },
     "8.1": {
       "prompt": "¿Hace publicidad de pago?",
-      "help_text": "Anuncios que paga: en Facebook, Google o TikTok, en un periódico o en un cartel. Sus publicaciones gratis no cuentan. Elija «Antes sí» si lo ha dejado."
+      "help_text": "Anuncios por los que paga: en Facebook, Google o TikTok, en un periódico o en un cartel. Sus publicaciones gratuitas no cuentan. Elija «Antes sí» si los hizo y ya lo ha dejado."
     },
     "8.1a": {
       "prompt": "¿Cuánto gasta en anuncios al mes?",
-      "help_text": "Lo que paga a las plataformas en un mes normal, todas juntas. No incluya lo que paga a una persona o agencia por hacer o llevar los anuncios. Si varía, tome el último mes."
+      "help_text": "Lo que paga a las plataformas en un mes normal, sumándolas todas. No incluya lo que paga a una persona o agencia por crear o gestionar los anuncios. Si varía, ponga lo del último mes."
     },
     "8.1i": {
       "prompt": "¿Cuánto es lo máximo que querría gastar en anuncios en un mes?",
-      "help_text": "Un tope, no un objetivo: no significa que vaya a gastarlo. ScaleX nunca propone subir un presupuesto de anuncios por encima."
+      "help_text": "Es un tope, no un objetivo: no significa que vaya a gastarlo. ScaleX nunca le propondrá subir el presupuesto de anuncios por encima de esa cifra."
     },
     "8.1b": {
       "prompt": "¿En qué plataformas se anuncia, o se anunció antes?",
-      "help_text": "Marque todos los sitios donde ha pagado anuncios, ahora o antes. Lo gratuito de la lista, como «SEO» (que le encuentren en Google sin pagar) o «Redes sociales orgánicas» (sus publicaciones), cuenta si lo ha trabajado."
+      "help_text": "Marque todos los sitios donde ha pagado anuncios, ahora o antes. Las opciones gratuitas de la lista, como «SEO» (aparecer en Google sin pagar) o «Redes sociales orgánicas» (sus propias publicaciones), cuentan si las ha trabajado."
     },
     "8.1c": {
       "prompt": "Aproximadamente, ¿cuánto le cuesta conseguir una venta con anuncios?",
-      "help_text": "Lo que gastó en anuncios, dividido por las ventas que salieron de ellos. Si gastó 300 y tuvo 10 ventas, son 30. No sume lo que le cuesta el producto."
+      "help_text": "Lo que gastó en anuncios dividido entre las ventas que le trajeron. Si gastó 300 y consiguió 10 ventas, son 30. No sume lo que le cuesta el producto."
     },
     "8.1d": {
       "prompt": "¿Qué pasó cuando hizo publicidad antes y por qué lo dejó?",
-      "help_text": "Diga dónde se anunció, cuánto gastó más o menos y qué salió de ello. «No sé si funcionó» también es una respuesta útil. Luego diga por qué lo dejó: el dinero, el tiempo o los resultados."
+      "help_text": "Diga dónde se anunció, cuánto gastó más o menos y qué resultado tuvo. «No sé si funcionó» también es una respuesta útil. Después cuente por qué lo dejó: por el dinero, por el tiempo o por los resultados."
     },
     "8.1e": {
       "prompt": "¿Publica algo en internet para el negocio, como fotos, vídeos o artículos?",
-      "help_text": "Sí, si usted o alguien por usted publica algo: en redes, en vídeo, en un blog o en un boletín. Cada cuánto no importa aquí. Los anuncios pagados y sus fichas de producto no cuentan."
+      "help_text": "Elija «Sí» si usted, o alguien en su nombre, publica lo que sea: en redes sociales, en vídeo, en un blog o en un boletín. Aquí da igual la frecuencia. Los anuncios de pago y las páginas de sus productos no cuentan."
     },
     "8.1f": {
       "prompt": "¿Con qué frecuencia publica?",
-      "help_text": "Su ritmo real de los últimos dos o tres meses, no el plan. Cuente todas sus páginas juntas. «Irregular» significa varias publicaciones de golpe y luego nada durante un tiempo."
+      "help_text": "Su ritmo real de los últimos dos o tres meses, no el que se ha propuesto. Cuente todas sus páginas juntas. «Irregular» significa varias publicaciones seguidas y luego nada durante un tiempo."
     },
     "8.1g": {
       "prompt": "¿Cuál de sus publicaciones ha tenido mejor respuesta hasta ahora?",
@@ -488,35 +488,35 @@
     },
     "8.1h": {
       "prompt": "¿Qué cuentas en redes sociales tiene el negocio, si tiene alguna? Incluya sus nombres, por favor.",
-      "help_text": "Escriba la plataforma y el nombre de cada una, por ejemplo «Instagram @panaderiaana, Facebook Panadería Ana». Solo las páginas del negocio, no las personales. Si no hay, escriba «ninguna»."
+      "help_text": "Escriba la plataforma y el nombre de cada cuenta, por ejemplo «Instagram @panaderiaana, Facebook Panadería Ana». Solo las del negocio, no las personales. Si no hay ninguna, escriba «ninguna»."
     },
     "8.2a": {
       "prompt": "¿Tiene tanto logotipo como colores de marca?",
-      "help_text": "Sí, solo si tiene las dos cosas: un logo en archivo y uno o dos colores que usa siempre. Si tiene solo una, elija no."
+      "help_text": "Elija «Sí» solo si tiene las dos cosas: un logotipo en un archivo y uno o dos colores que usa siempre. Si solo tiene una de ellas, elija «No»."
     },
     "8.2b": {
       "prompt": "Si tuviera una sola frase para decirle a alguien por qué elegirle, ¿cuál sería?",
-      "help_text": "Lo que le diría a un cliente que también está mirando a otro. Algo cierto que pueda cumplir, por ejemplo «Vamos el mismo día o no paga». No tiene que ser un eslogan."
+      "help_text": "Lo que le diría a un cliente que también está mirando en otro sitio. Algo cierto y que pueda cumplir, por ejemplo «Vamos el mismo día o no paga». No hace falta que sea un eslogan."
     },
     "8.2c": {
       "prompt": "¿Qué deberían sentir los clientes por la marca?",
-      "help_text": "La sensación con la que quiere que se quede la gente, en pocas palabras. Por ejemplo «calma y seguridad» o «divertido, nada serio». Decide cómo deben sonar y verse sus textos e imágenes."
+      "help_text": "La sensación que quiere dejar en la gente, en pocas palabras. Por ejemplo, «tranquilidad y confianza» o «algo divertido, nada serio». De ella depende cómo deben sonar sus textos y cómo deben ser sus imágenes."
     },
     "8.2d": {
       "prompt": "¿Quién aparece como la cara del negocio en las fotos y los vídeos, si hay alguien?",
-      "help_text": "La persona a la que la gente ve y llega a conocer: usted, un compañero o un presentador contratado. Si solo salen productos, escriba «nadie»."
+      "help_text": "La persona a la que la gente ve y acaba conociendo: usted, alguien del equipo o un presentador contratado. Si solo salen productos, escriba «nadie»."
     },
     "8.3a": {
       "prompt": "¿Recoge los datos de contacto de personas interesadas que todavía no han comprado?",
-      "help_text": "Sí, si apunta quién ha preguntado, o tiene un formulario, un registro o una lista de «avíseme cuando vuelva». No, si les responde y después se pierden sus datos."
+      "help_text": "Elija «Sí» si apunta quién ha preguntado, o si tiene un formulario, un registro o una lista del tipo «avíseme cuando vuelva a estar disponible». Elija «No» si les responde y después sus datos se pierden."
     },
     "8.3b": {
       "prompt": "¿Dónde se pueden leer reseñas o testimonios sobre usted, si es que hay alguno?",
-      "help_text": "Nombre todos los sitios, por ejemplo Google, Facebook, Booking o su propia web. También cuentan las reseñas del marketplace donde vende. Si aún no hay, escriba «ninguna»."
+      "help_text": "Nombre todos los sitios, por ejemplo Google, Facebook, Booking o su propia web. También cuentan las reseñas del marketplace donde vende. Si todavía no hay ninguna, escriba «ninguna»."
     },
     "9.1y": {
       "prompt": "El negocio todavía no ha abierto, ¿correcto?",
-      "help_text": "Ha dicho que el negocio está empezando, así que supongo que aún no está abierto. Abierto significa que un cliente podría comprar o reservar hoy. Si ya es así, elija «Está abierto».",
+      "help_text": "Ha dicho que el negocio está en una fase inicial, así que supongo que todavía no ha abierto. Abierto quiere decir que hoy un cliente podría comprar o reservar. Si ya es así, elija «Está abierto».",
       "option_labels": {
         "being_set_up": "Todavía se está preparando",
         "operating": "Está abierto",
@@ -525,7 +525,7 @@
     },
     "9.1z": {
       "prompt": "El negocio está en pausa en este momento, ¿correcto?",
-      "help_text": "Ha dicho que el negocio está en pausa, así que compruebo que ahora no se vende nada. Si los clientes pueden comprar otra vez, elija «Está abierto». Si cierra cada año una parte del año, elija «Solo abre en temporada».",
+      "help_text": "Ha dicho que el negocio está en pausa, así que compruebo que ahora no se vende nada. Si los clientes ya pueden volver a comprar, elija «Está abierto». Si cierra una parte de cada año, elija «Solo abre en temporada».",
       "option_labels": {
         "paused": "En pausa",
         "operating": "Está abierto",
@@ -534,87 +534,87 @@
     },
     "9.1": {
       "prompt": "¿El negocio funciona con normalidad ahora mismo?",
-      "help_text": "Con normalidad significa que los clientes pueden comprar o reservar hoy como siempre. «De temporada» es que cierra cada año una parte del año. «Cerrado temporalmente» es una pausa corta con vuelta prevista, y «En pausa», que aún no sabe cuándo volverá a abrir."
+      "help_text": "«En funcionamiento» significa que hoy los clientes pueden comprar o reservar como siempre, y «De temporada», que cierra una parte de cada año. «Cerrado temporalmente» es una pausa corta con vuelta prevista. «En pausa» es cuando aún no sabe cuándo volverá a abrir."
     },
     "9.1a": {
       "prompt": "Describa un día de trabajo normal en el negocio.",
-      "help_text": "Tome un día corriente, ni el mejor ni el peor, y cuéntelo desde que abre hasta que cierra. ¿Quién hace qué, y cuándo hay más trabajo? Bastan cinco o seis frases cortas."
+      "help_text": "Elija un día corriente, ni el mejor ni el peor, y cuéntelo desde que abre hasta que cierra. ¿Quién hace qué y cuándo hay más trabajo? Bastan cinco o seis frases cortas."
     },
     "9.1b": {
       "prompt": "¿Qué trabajo ocupa más tiempo cada semana en el negocio?",
-      "help_text": "La tarea que se lleva más horas si suma la semana, el tiempo de todos junto. Por ejemplo contestar mensajes, conducir, limpiar o el papeleo. No se trata de cuál es la más importante."
+      "help_text": "La tarea que más horas se lleva si suma toda la semana y el tiempo de todos. Por ejemplo, contestar mensajes, conducir, limpiar o hacer papeleo. No se trata de cuál es la más importante."
     },
     "9.1c": {
       "prompt": "¿Qué es lo que falla con más frecuencia?",
-      "help_text": "Lo que falla una y otra vez, no lo peor que ha pasado nunca. Por ejemplo entregas tarde, reservas dobles o una máquina que se para. Si no se le ocurre nada, elija «No lo tengo claro»."
+      "help_text": "Lo que falla una y otra vez, no lo más grave que haya pasado alguna vez. Por ejemplo, entregas con retraso, reservas duplicadas o una máquina que se para. Si no se le ocurre nada, elija «No lo tengo claro»."
     },
     "9.2": {
       "prompt": "¿Quién trabaja en el negocio y qué hace cada persona?",
-      "help_text": "Una fila por persona, o por puesto si varias hacen lo mismo. Inclúyase a usted y a los autónomos que trabajan habitualmente con usted. Puede poner el puesto en lugar del nombre."
+      "help_text": "Una fila por persona, o por puesto si varias personas hacen lo mismo. Inclúyase usted, y también a los autónomos que trabajan con usted de forma habitual. Basta con el puesto, no hace falta el nombre."
     },
     "9.2b": {
       "prompt": "¿A qué dedica usted la mayor parte de su tiempo?",
-      "help_text": "En qué se le va la mayor parte de su semana, aunque no sea lo que debería hacer. Por ejemplo atender a clientes, dirigir a la gente o llevar los números."
+      "help_text": "En qué se le va a usted la mayor parte de la semana, aunque no sea lo que debería estar haciendo. Por ejemplo, atender a los clientes, dirigir al equipo o llevar las cuentas."
     },
     "9.3a": {
       "prompt": "¿Cómo se ponen en contacto con usted los clientes cuando tienen un problema?",
-      "help_text": "Marque todas las formas en que los clientes le contactan de verdad, no solo la que prefiere. «Formulario de contacto» es el de su web. Si aún no hay ninguna, elija «Ninguno»."
+      "help_text": "Marque todas las vías que los clientes usan de verdad para hablar con usted, no solo la que usted prefiere. «Formulario de contacto» es el de su web. Si todavía no hay ninguna, elija «Ninguno»."
     },
     "9.3b": {
       "prompt": "¿Tiene una forma fija de responder a las preguntas de los clientes?",
-      "help_text": "Sí, si está acordado quién contesta, dónde y en cuánto tiempo, o si tiene respuestas preparadas para lo habitual. No, si contesta quien ve el mensaje, como mejor le parece."
+      "help_text": "Elija «Sí» si está acordado quién contesta, dónde y en cuánto tiempo, o si tiene respuestas preparadas para las preguntas más comunes. Elija «No» si quien ve el mensaje contesta como mejor le parece."
     },
     "9.3c": {
       "prompt": "¿Sobre qué preguntan más los clientes?",
-      "help_text": "Las preguntas que ha contestado tantas veces que se sabe la respuesta de memoria. Por ejemplo «¿Abren el domingo?» o «¿Cuánto tarda el envío?». Bastan dos o tres."
+      "help_text": "Las preguntas que ha contestado tantas veces que ya se sabe la respuesta de memoria. Por ejemplo, «¿Abren los domingos?» o «¿Cuánto tarda el envío?». Bastan dos o tres."
     },
     "9.3d": {
       "prompt": "¿De qué se quejan más los clientes?",
-      "help_text": "Lo que les disgusta, aunque crea que no tienen razón. Por ejemplo la espera, la calidad, el precio o que no se les contesta. Si casi no hay quejas, dígalo."
+      "help_text": "Lo que no les gusta, aunque usted crea que no tienen razón. Por ejemplo, la espera, la calidad, el precio o que no se les contesta. Si casi no recibe quejas, dígalo."
     },
     "9.4a": {
       "prompt": "¿Tiene algún proceso por escrito, como instrucciones o listas de comprobación?",
-      "help_text": "Sí, si al menos una tarea está escrita de modo que una persona nueva pueda seguirla, en papel o en pantalla. No, si todo está en su cabeza o lo explica cada vez."
+      "help_text": "Elija «Sí» si al menos una tarea está escrita, en papel o en pantalla, de manera que una persona nueva pueda seguirla. Elija «No» si todo está en su cabeza o si lo explica cada vez."
     },
     "9.4b": {
       "prompt": "¿Qué parte de la gestión del negocio le genera más estrés?",
-      "help_text": "La que deja para después o la que le quita el sueño. Puede ser pequeña, por ejemplo facturas, turnos o clientes enfadados. No tiene que ser la que más tiempo lleva."
+      "help_text": "La que siempre deja para después o la que le quita el sueño. Puede ser algo pequeño, como las facturas, los turnos del personal o los clientes enfadados. No tiene por qué ser la que más tiempo le lleva."
     },
     "10.1": {
       "prompt": "¿Qué herramientas y programas utiliza para gestionar el negocio?",
-      "help_text": "Nombre todos los programas, apps y webs que usa para trabajar, también los gratuitos. Cuentan la web, los pagos, la contabilidad, las reservas, el correo y las hojas de cálculo. Los nombres son lo que más ayuda, por ejemplo «Shopify, Excel, Gmail»."
+      "help_text": "Nombre todos los programas, apps y webs que usa para trabajar, también los gratuitos. Cuentan los de la web, los pagos, la contabilidad, las reservas, el correo y las hojas de cálculo. Lo que más ayuda es la marca, por ejemplo «Shopify, Excel, Gmail»."
     },
     "10.1b": {
       "prompt": "¿Para cuáles de estas áreas ya tiene una herramienta?",
-      "help_text": "Marque un área si hoy algo hace ese trabajo, aunque sea una herramienta sencilla o gratuita. «CRM» es donde guarda a sus clientes y lo que ha hablado con ellos. «Analítica» muestra quién visita su web."
+      "help_text": "Marque un área si hoy ya hay algo que hace ese trabajo, aunque sea una herramienta sencilla o gratuita. «CRM» es donde guarda sus clientes y lo que ha hablado con ellos. «Analítica» es lo que muestra quién visita su web."
     },
     "10.1c": {
       "prompt": "¿Hay algo en el negocio que ya funcione solo, de forma automática?",
-      "help_text": "Sí, si algo ocurre sin que nadie pulse un botón. Por ejemplo un recordatorio de cita, un correo de «gracias por su pedido» o publicaciones a una hora fija. Con una basta."
+      "help_text": "Elija «Sí» si algo ocurre sin que nadie tenga que pulsar un botón. Por ejemplo, un recordatorio de cita, un correo de «gracias por su pedido» o publicaciones que salen a una hora fijada. Con una sola cosa basta."
     },
     "10.2": {
       "prompt": "¿Cuáles de estas tareas sigue haciendo a mano?",
-      "help_text": "Marque lo que una persona tiene que hacer cada vez, aunque lleve un minuto. «Introducción de datos» es copiar lo mismo de un sitio a otro. No incluya lo que ya le hace una herramienta."
+      "help_text": "Marque lo que una persona tiene que hacer cada vez, aunque solo lleve un minuto. «Introducción de datos» es copiar a mano lo mismo de un sitio a otro. No incluya lo que ya hace una herramienta por usted."
     },
     "10.3": {
       "prompt": "Si una tarea pudiera desaparecer mañana, ¿cuál sería?",
-      "help_text": "La tarea que más le alegraría no volver a hacer. Nombre una y diga cada cuánto la hace. Puede ser aburrida, lenta o simplemente molesta."
+      "help_text": "La tarea que más le alegraría no tener que volver a hacer. Nombre una sola y diga cada cuánto la hace. Puede ser aburrida, lenta o simplemente pesada."
     },
     "10.4a": {
       "prompt": "¿Qué cifras lleva al día, como las ventas o los costes, y dónde las guarda?",
-      "help_text": "Lo que apunta o mira con regularidad, y dónde. Por ejemplo «la caja del día en un cuaderno, los costes en Excel». También cuentan las cifras que solo lleva su gestoría: dígalo sin más."
+      "help_text": "Lo que apunta o consulta con regularidad, y dónde. Por ejemplo, «la caja del día en un cuaderno, los costes en Excel». También cuentan las cifras que solo lleva su gestoría: basta con que lo diga."
     },
     "10.4b": {
       "prompt": "¿Podría guardar las cifras que lleva en un archivo, como una hoja de cálculo, y subirlo a ScaleX?",
-      "help_text": "Sí, si están en un programa que puede guardarlas como archivo, o si podría pasarlas a una hoja de cálculo. No, si solo existen en papel. Solo pregunto si es posible: ahora no hay que subir nada."
+      "help_text": "Elija «Sí» si están en un programa que permite guardarlas o descargarlas en un archivo, o si podría pasarlas a una hoja de cálculo. Elija «No» si solo están en papel y no podría pasarlas. Solo pregunto si es posible: ahora no tiene que subir nada."
     },
     "11.1a": {
       "prompt": "¿Con qué forma jurídica está registrado el negocio?",
-      "help_text": "Cómo figura el negocio en el registro oficial. Un «Autónomo» es una persona que trabaja en su propio nombre, y una «Sociedad limitada (S.L.)» es una empresa separada de sus propietarios. Los nombres cambian según el país: elija el más parecido, o «No lo tengo claro» si tendría que mirarlo."
+      "help_text": "Cómo figura el negocio en el registro oficial. «Autónomo» es una persona que trabaja por su cuenta y en su propio nombre, y «Sociedad limitada (S.L.)» es una empresa separada de sus propietarios. Los nombres cambian según el país: elija el más parecido, o «No lo tengo claro» si tiene que mirarlo."
     },
     "11.1b": {
       "prompt": "¿El negocio está dado de alta en el IVA?",
-      "help_text": "El IVA es el impuesto que se suma al precio y que un negocio registrado entrega al Estado. Exento significa que su actividad no lo lleva, y por debajo del límite, que sus ventas son pequeñas para tener que registrarse. Se lo dirán sus facturas o su gestoría.",
+      "help_text": "El IVA es el impuesto que se suma al precio y que un negocio dado de alta entrega después al Estado. Exento significa que su actividad no lo lleva, y por debajo del límite, que sus ventas son demasiado pequeñas para tener que darse de alta. Lo verá en sus facturas o se lo dirá su gestoría.",
       "option_labels": {
         "registered": "Dado de alta en el IVA",
         "not_registered": "No está dado de alta",
@@ -626,91 +626,91 @@
     },
     "11.1c": {
       "prompt": "¿Qué licencias, permisos o seguros necesita el negocio para operar, si necesita alguno?",
-      "help_text": "Papeles sin los que no le dejan trabajar, o seguros que está obligado a tener. Por ejemplo un permiso sanitario, una licencia de actividad o un seguro de responsabilidad civil. Ponga los que tiene y los que aún faltan."
+      "help_text": "Documentos sin los que no puede trabajar legalmente, o seguros que le exigen tener. Por ejemplo, un permiso sanitario, una licencia de actividad o un seguro de responsabilidad civil. Ponga los que ya tiene y los que le faltan."
     },
     "11.1d": {
       "prompt": "¿Están publicadas en internet tanto sus condiciones generales como su política de privacidad?",
-      "help_text": "Los términos y condiciones dicen cómo funciona comprarle. La política de privacidad dice qué hace con los datos de la gente. Elija sí solo si ambos se pueden leer en su web."
+      "help_text": "Las condiciones generales explican cómo funciona comprarle a usted. La política de privacidad explica qué hace con los datos de las personas. Elija «Sí» solo si las dos se pueden leer en su web."
     },
     "11.1e": {
       "prompt": "¿Qué dirección postal debe aparecer al pie de sus correos de marketing?",
-      "help_text": "Una dirección donde una carta llegaría al negocio. En Estados Unidos y Canadá es obligatoria en todo correo comercial, y en otros sitios es buena práctica. Vale un apartado postal que revise, así que no tiene que ser su casa."
+      "help_text": "Una dirección en la que el negocio recibiría una carta. En Estados Unidos y Canadá es obligatoria en todos los correos de marketing, y en los demás países es una buena práctica. Vale un apartado postal que revise, así que no tiene por qué ser la de su casa."
     },
     "11.2a": {
       "prompt": "¿Qué plataforma o cuenta concreta no podría perder el negocio sin hundirse, si hay alguna?",
-      "help_text": "Imagine que le cierran una cuenta de un día para otro: ¿cuál pararía la mayor parte de sus ventas? Por ejemplo Amazon, Instagram o una app de reparto. Si se las arreglaría sin cualquiera, escriba «ninguna»."
+      "help_text": "Imagine que le cierran una cuenta de un día para otro: ¿cuál le dejaría sin la mayor parte de las ventas? Por ejemplo, Amazon, Instagram o una app de reparto. Si puede permitirse perder cualquiera de ellas, escriba «ninguna»."
     },
     "11.2b": {
       "prompt": "¿Qué es lo que con más probabilidad podría parar el negocio?",
-      "help_text": "Lo único que de verdad podría hacerle cerrar, no los problemas del día a día. Por ejemplo perder el local, que se vaya un gran cliente o que usted enferme."
+      "help_text": "Lo que de verdad podría obligarle a cerrar, no los problemas del día a día. Por ejemplo, quedarse sin el local, que se vaya un cliente grande o que usted enferme."
     },
     "11.3": {
       "prompt": "¿Qué normas limitan lo que puede vender o cómo puede anunciarse, si hay alguna?",
-      "help_text": "Leyes, o normas de una plataforma, que prohíben o limitan algo que vende o dice. Por ejemplo límites de edad, afirmaciones sobre la salud o productos regulados. Si no conoce ninguna, elija «No lo tengo claro»."
+      "help_text": "Leyes, o normas de una plataforma, que prohíben o limitan algo de lo que vende o dice. Por ejemplo, límites de edad, afirmaciones sobre la salud o productos regulados. Si no conoce ninguna, elija «No lo tengo claro»."
     },
     "12.1": {
       "prompt": "¿Quiénes son sus principales competidores?",
-      "help_text": "A quién irían sus clientes si usted no existiera, una fila cada uno. Puede ser una tienda grande, una persona sola o una web. Para empezar bastan nombres y enlaces, y el resto lo investigo yo."
+      "help_text": "Aquellos a quienes acudirían sus clientes si usted no existiera, una fila por cada uno. Puede ser una tienda grande, una persona que trabaja sola o una web. Para empezar bastan los nombres y los enlaces; el resto lo investigo yo."
     },
     "12.2a": {
       "prompt": "¿Qué le diferencia de sus competidores?",
-      "help_text": "Lo que un cliente recibe de usted y no de los demás. Tiene que ser algo que note, por ejemplo «abierto hasta medianoche» o «también lo instalamos». «Buena calidad» lo dice todo el mundo, así que diga qué la hace buena."
+      "help_text": "Lo que un cliente encuentra en usted y no en los demás. Tiene que ser algo que se note, por ejemplo «abierto hasta medianoche» o «también lo instalamos». «Buena calidad» lo dice todo el mundo: explique qué la hace buena."
     },
     "12.2b": {
       "prompt": "¿Con qué puede demostrar lo que le diferencia, por ejemplo reseñas, resultados o cifras?",
-      "help_text": "Algo que un desconocido pueda ver y creer: reseñas, fotos de antes y después, un certificado, un número como «300 trabajos hechos». Si aún no tiene nada que enseñar, dígalo."
+      "help_text": "Algo que alguien que no le conoce pueda ver y creer: reseñas, fotos del antes y el después, un certificado o una cifra como «300 trabajos hechos». Si todavía no tiene nada que enseñar, dígalo."
     },
     "12.2c": {
       "prompt": "¿Qué hacen sus competidores claramente mejor que usted?",
-      "help_text": "Sea sincero, solo lo ve usted. Piense en qué encontró allí un cliente que se fue: un precio más bajo, una entrega más rápida, una web mejor. Si no se le ocurre nada, elija «No lo tengo claro»."
+      "help_text": "Responda con sinceridad: sus clientes no lo ven. Piense en qué encontró allí un cliente que le dejó: un precio más bajo, una entrega más rápida, una web mejor. Si no se le ocurre nada, elija «No lo tengo claro»."
     },
     "12.3a": {
       "prompt": "¿La demanda en su mercado crece, se mantiene o disminuye?",
-      "help_text": "Se trata de todos los compradores de su sector, no solo de los suyos: ¿busca más gente lo que usted vende que hace uno o dos años, o menos? Basta con su impresión."
+      "help_text": "Se trata de todos los compradores de su sector, no solo de los suyos: ¿busca lo que usted vende más gente que hace uno o dos años, o menos? Basta con su impresión."
     },
     "12.3b": {
       "prompt": "¿Los clientes de su mercado eligen sobre todo por el precio?",
-      "help_text": "Sí, si la mayoría compara precios y se queda con lo más barato. No, si suelen pagar más por calidad, rapidez, confianza o cercanía."
+      "help_text": "Elija «Sí» si la mayoría compara precios y se queda con lo más barato. Elija «No» si suelen pagar más por la calidad, la rapidez, la confianza o la cercanía."
     },
     "13.1": {
       "prompt": "¿Qué quiere conseguir en los próximos 3, 6 y 12 meses?",
-      "help_text": "Una fila por objetivo, con el plazo que se da. Lo mejor es algo que se pueda comprobar después, por ejemplo «20 clientes nuevos al mes» en vez de «crecer». Bastan dos o tres objetivos, y puede cambiarlos."
+      "help_text": "Una fila por cada objetivo, con el plazo que le da. Lo mejor es algo que luego se pueda comprobar, por ejemplo «20 clientes nuevos al mes» en lugar de «crecer». Bastan dos o tres objetivos, y puede cambiarlos."
     },
     "13.2": {
       "prompt": "¿Qué es lo que más está frenando el negocio ahora mismo?",
-      "help_text": "Si solo pudiera arreglar una cosa, elija la que más ayudaría. «Baja conversión» significa que muchos preguntan y pocos compran, y «Poca retención de clientes», que compran una vez y no vuelven. «Pocos clientes potenciales» es que casi nadie pregunta."
+      "help_text": "Si solo pudiera arreglar una cosa, elija la que más ayudaría. «Baja conversión» significa que muchos preguntan pero pocos compran, y «Poca retención de clientes», que compran una vez y no vuelven. «Pocos clientes potenciales» quiere decir que pregunta muy poca gente."
     },
     "13.2a": {
       "prompt": "Con sus propias palabras, ¿qué está frenando el negocio?",
-      "help_text": "Diga qué le frena, y desde cuándo, si lo sabe. Por ejemplo «La calle está cortada desde mayo». Bastan una o dos frases."
+      "help_text": "Diga qué le frena y, si lo sabe, desde cuándo. Por ejemplo, «La calle está cortada desde mayo». Basta con una o dos frases."
     },
     "13.3a": {
       "prompt": "¿Qué ha probado ya para hacer crecer el negocio?",
-      "help_text": "Cualquier cosa que hizo para tener más clientes o ganar más, funcionara o no. Por ejemplo anuncios, descuentos, un producto nuevo o un horario más largo. Si aún no ha probado nada, dígalo."
+      "help_text": "Todo lo que hizo para conseguir más clientes o ganar más, funcionara o no. Por ejemplo, anuncios, descuentos, un producto nuevo o un horario más amplio. Si todavía no ha probado nada, dígalo."
     },
     "13.3b": {
       "prompt": "De lo que ha probado, ¿qué no funcionó y por qué cree que fue?",
-      "help_text": "Nombre lo que dejó de hacer o no repetiría, y por qué cree que fue. Por ejemplo «Folletos: no llamó nadie, creo que era mala zona». Si todo funcionó, dígalo."
+      "help_text": "Nombre lo que dejó de hacer o no volvería a hacer, y cuál cree que fue el motivo. Por ejemplo: «Folletos: no llamó nadie, creo que no era la zona adecuada». Si todo funcionó, dígalo."
     },
     "13.3c": {
       "prompt": "¿Qué no debería volver a intentarse en ningún caso, si hay algo?",
-      "help_text": "Algo que seguro que no quiere que le vuelvan a proponer, por ejemplo «no más días de descuento». Basta con que no le gustara. Si no hay nada, dígalo."
+      "help_text": "Algo que no quiere que se le vuelva a proponer, por ejemplo «no más días de descuento». Basta con que no le gustara. Si no hay nada, dígalo."
     },
     "13.4": {
       "prompt": "¿Cuáles de estas cosas tiene previstas, si hay alguna?",
-      "help_text": "Lo que de verdad piensa hacer en el próximo año, no todas las ideas. «Nuevos mercados» son otros tipos de clientes, e «Internacionalización», otros países. «Franquicias» significa que otros llevan el mismo negocio con su nombre."
+      "help_text": "Lo que de verdad piensa hacer en el próximo año, más o menos, no todas las ideas que tenga. «Nuevos mercados» son otros tipos de clientes, e «Internacionalización», otros países. «Franquicias» significa que otros abren un negocio igual que el suyo y con su mismo nombre."
     },
     "13.5": {
       "prompt": "¿Qué no querría nunca que hiciera el negocio, sean cuales sean los resultados?",
-      "help_text": "Los trataré como límites firmes. Pueden ser sobre el tono, los métodos, las plataformas o los descuentos, por ejemplo «nunca vender con miedo» o «nunca bajar de 20». Si no tiene, omita esta pregunta."
+      "help_text": "Lo que escriba aquí será para mí un límite firme. Puede tratarse del tono, los métodos, las plataformas o los descuentos, por ejemplo «nunca usar el miedo para vender» o «nunca bajar de 20». Si no tiene ninguno, omita esta pregunta."
     },
     "14.1": {
       "prompt": "Suba cualquier material que ya tenga y que pueda ser útil.",
-      "help_text": "Fotos, un logo, vídeos, listas de precios, reseñas o informes: lo que tenga, acabado o no. Más material significa mejor trabajo después. Puede añadir más cuando quiera, así que si ahora no hay nada, siga adelante."
+      "help_text": "Fotos, un logotipo, vídeos, listas de precios, reseñas o informes: lo que tenga, esté terminado o no. Cuanto más material haya, mejor será el trabajo después. Puede añadir más en cualquier momento, así que, si ahora no tiene nada, siga adelante."
     },
     "14.1b": {
       "prompt": "¿Cuáles de estos tiene disponibles, aunque todavía no los haya subido?",
-      "help_text": "Marque lo que existe, aunque esté en un móvil viejo o en su gestoría. No hace falta tenerlo a mano ahora. «Guía de marca» es un documento con sus colores y letras, y «Exportación del CRM», su lista de clientes en un archivo."
+      "help_text": "Marque lo que exista, aunque esté en un móvil viejo o lo tenga su gestoría. No hace falta que lo tenga a mano ahora. «Guía de marca» es un documento con sus colores y tipos de letra, y «Exportación del CRM», su lista de clientes guardada en un archivo."
     }
   },
   "entity_schemas": {
@@ -731,13 +731,13 @@
         "problems": "¿Qué problemas tiene, si tiene alguno?"
       },
       "field_help": {
-        "price": "Lo que paga un cliente por uno, como en su lista de precios. Si varía, ponga el precio más habitual.",
-        "price_model": "«Pago único» significa que pagan una vez. «Suscripción» es una cuota regular, «Según el uso» depende de cuánto lo usan, y «Freemium» es gratis con una versión de pago.",
-        "cost_to_deliver": "Solo lo que le cuesta este: la mercancía o los materiales, el trabajo pagado, el embalaje y el envío que pague usted. No incluya el alquiler ni otros costes fijos.",
-        "margin_stated": "La parte del precio que queda después de ese coste. Si vende por 100 y le cuesta 60, ponga 40. Déjelo vacío si no lo sabe: lo calculo con el precio y el coste.",
+        "price": "Lo que paga un cliente por una unidad o un servicio, como figura en su lista de precios. Si varía, ponga el precio más habitual.",
+        "price_model": "«Pago único» significa que pagan una sola vez. «Suscripción» es una cuota periódica, «Según el uso» depende de cuánto lo usen, y «Freemium» es gratis con una versión de pago.",
+        "cost_to_deliver": "Solo lo que le cuesta este en concreto: los productos o materiales, el trabajo que paga por hacerlo, el embalaje y el envío que pague usted. No incluya el alquiler ni otros costes fijos.",
+        "margin_stated": "La parte del precio que le queda después de ese coste. Si vende por 100 y le cuesta 60, ponga 40. Si no lo sabe, déjelo vacío: lo calculo yo con el precio y el coste.",
         "volume_period": "La cantidad que vende en un mes normal, no el dinero. Cuente unidades, reservas o suscriptores.",
-        "purchase_type": "Piense en un cliente habitual: ¿le basta una compra, vuelve cuando necesita más o se renueva solo?",
-        "main_customer_segment": "El tipo de persona o empresa que más lo compra, por ejemplo «padres de niños pequeños»."
+        "purchase_type": "Piense en un cliente habitual: ¿le basta con una compra, vuelve cuando necesita más o la compra se renueva sola?",
+        "main_customer_segment": "El tipo de persona o empresa que más lo compra, por ejemplo «familias con niños pequeños»."
       }
     },
     "supplier": {
@@ -755,12 +755,12 @@
         "import_duties_apply": "¿Se aplican aranceles o trámites aduaneros?"
       },
       "field_help": {
-        "purchase_price": "Lo que suele pagarle por una pieza o unidad. Si le compra muchas cosas, tome la que más compra.",
+        "purchase_price": "Lo que le paga normalmente por una pieza o unidad. Si le compra muchas cosas, ponga el precio de la que más compra.",
         "moq": "Lo mínimo que puede comprar en un pedido, en unidades. Si le venden una sola, ponga 1.",
-        "lead_time_days": "Cuente todos los días desde el pedido hasta tener la mercancía, también los fines de semana. Si varía, ponga lo habitual.",
-        "payment_terms": "Por ejemplo «por adelantado», «a la entrega» o «30 días después de la factura».",
-        "has_alternative": "Sí, si conoce a alguien a quien pedir lo mismo en pocas semanas, aunque sea más caro.",
-        "import_duties_apply": "Sí, si la mercancía viene del extranjero y paga aduana o impuestos de importación. Si nunca ha recibido ese cobro, elija no."
+        "lead_time_days": "Cuente todos los días desde que hace el pedido hasta que tiene los productos, fines de semana incluidos. Si varía, ponga lo habitual.",
+        "payment_terms": "Por ejemplo, «por adelantado», «a la entrega» o «30 días después de la factura».",
+        "has_alternative": "Elija «Sí» si conoce a alguien a quien podría pedirle lo mismo en unas semanas, aunque sea más caro.",
+        "import_duties_apply": "Elija «Sí» si los productos vienen del extranjero y paga aduanas o impuestos de importación por ellos. Si nunca le han cobrado algo así, elija «No»."
       }
     },
     "channel": {
@@ -778,14 +778,14 @@
         "trend": "¿Crece o decae?"
       },
       "field_help": {
-        "type": "La forma en que le compran aquí. «Redes sociales (orgánico)» son sus propias publicaciones, «Anuncios de pago» es lo que paga por mostrar, y «Revendedores» son otros que venden sus productos.",
-        "platform": "La web o app exacta donde ocurre. Para su tienda o puesto, elija «En persona».",
-        "monthly_sales": "El número de pedidos o ventas que llegan de aquí en un mes normal, no el dinero.",
-        "revenue_monthly": "El dinero que pagan los clientes por este canal en un mes normal, antes de cualquier coste.",
-        "cost_monthly": "Lo que paga por vender aquí: comisiones, anuncios, alquiler de un puesto. No incluya el coste de la mercancía.",
-        "monthly_leads": "Personas que aquí preguntan, escriben, llaman o se apuntan en un mes, compren o no. Quien solo mira no cuenta.",
-        "conversion_rate": "De cada 100 que preguntan aquí, cuántos compran. Si son 5 de 20, ponga 25.",
-        "customer_quality": "«Buena» significa que pagan sin problemas, quedan contentos y vuelven. «Mala», muchas quejas, reembolsos o gente que solo quiere lo más barato."
+        "type": "La forma en que le compran por este canal. «Redes sociales (orgánico)» son sus propias publicaciones, «Anuncios de pago», los que paga para que se muestren, y «Revendedores», otros que venden sus productos.",
+        "platform": "La web o app concreta donde ocurre. Si es su tienda física o un puesto, elija «En persona».",
+        "monthly_sales": "El número de pedidos o ventas que llegan por aquí en un mes normal, no el dinero.",
+        "revenue_monthly": "Lo que los clientes le pagan a través de este canal en un mes normal, sin descontar ningún coste.",
+        "cost_monthly": "Lo que paga por vender aquí: comisiones, anuncios, el alquiler de un puesto. No incluya lo que cuestan los propios productos.",
+        "monthly_leads": "Personas que en un mes preguntan, escriben, llaman o se apuntan por aquí, compren o no. Quienes solo miran no cuentan.",
+        "conversion_rate": "De cada 100 personas que preguntan por aquí, cuántas compran. Si son 5 de 20, ponga 25.",
+        "customer_quality": "«Buena» significa que pagan sin problemas, quedan contentos y vuelven. «Mala» significa muchas quejas, reembolsos o gente que solo busca lo más barato."
       }
     },
     "competitor": {
@@ -805,8 +805,8 @@
         "why_customers_choose_us": "¿Por qué le eligen a usted los clientes en su lugar?"
       },
       "field_help": {
-        "price_points": "Lo que piden por las cosas que usted también vende. Por ejemplo «corte 25, color desde 60».",
-        "delivery_promise": "Lo que dice su web sobre plazo y precio, por ejemplo «al día siguiente, gratis desde 50»."
+        "price_points": "Lo que cobran por lo mismo que vende usted. Por ejemplo, «corte 25, color desde 60».",
+        "delivery_promise": "Lo que dicen en su web sobre el plazo y el precio, por ejemplo «al día siguiente, gratis a partir de 50»."
       }
     },
     "staff_role": {
@@ -820,9 +820,9 @@
         "replaceability": "¿Con qué facilidad podría otra persona hacerse cargo de este trabajo?"
       },
       "field_help": {
-        "engagement": "«Empleado» está en su nómina. «Colaborador externo» y «Autónomo» le envían una factura, «Agencia» es una empresa contratada, y «Socio» es dueño de parte del negocio.",
-        "cost_monthly": "El coste completo para el negocio: el sueldo más los impuestos y cotizaciones que usted paga, no solo lo que recibe la persona.",
-        "replaceability": "Piense en dos semanas sin esta persona. «Nadie más podría» significa que su trabajo se pararía."
+        "engagement": "«Empleado» es quien está en su nómina. «Colaborador externo» y «Autónomo» le envían una factura, «Agencia» es una empresa que contrata, y «Socio» es quien tiene una parte del negocio.",
+        "cost_monthly": "Todo lo que le cuesta al negocio: el sueldo más los impuestos y cotizaciones que usted paga por esta persona, no solo lo que ella recibe.",
+        "replaceability": "Imagine dos semanas sin esta persona. «Nadie más podría» significa que su trabajo se quedaría parado."
       }
     },
     "cost_item": {
@@ -835,9 +835,9 @@
         "share_of_sale": "O una parte de cada venta (%)"
       },
       "field_help": {
-        "amount": "Lo que paga cada vez, para el periodo que elija en «¿Con qué frecuencia?». Si la factura es anual, ponga la factura entera.",
+        "amount": "Lo que paga cada vez, según lo que elija en «¿Con qué frecuencia?». Si es una factura anual, ponga el importe completo.",
         "cadence": "«Por unidad» es por cada pieza vendida, y «Por trabajo», por cada pedido o encargo.",
-        "share_of_sale": "Para una comisión que es un porcentaje del precio, como la de la tarjeta. Si se quedan el 2% de cada venta, ponga 2 y deje el importe vacío."
+        "share_of_sale": "Para comisiones que son un porcentaje del precio, como la de la tarjeta. Si se quedan con el 2 % de cada venta, ponga 2 y deje vacío el importe."
       }
     },
     "customer_segment": {
@@ -851,7 +851,7 @@
         "acquisition_source": "¿De dónde vienen?"
       },
       "field_help": {
-        "average_spend": "Lo que suele pagar un cliente así en una compra."
+        "average_spend": "Lo que suele pagar un cliente de este tipo en una compra."
       }
     },
     "goal": {
@@ -863,7 +863,7 @@
         "target_value": "Cifra objetivo, si la hay"
       },
       "field_help": {
-        "target_value": "La cifra que le diría que está hecho, por ejemplo «20 pedidos a la semana». Déjelo vacío si no hay ninguna."
+        "target_value": "La cifra que le diría que lo ha conseguido, por ejemplo «20 pedidos a la semana». Si no hay ninguna, déjelo vacío."
       }
     }
   },
