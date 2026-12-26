@@ -6456,7 +6456,7 @@
       "noGoal": "没有特定目标",
       "writing": "正在撰写…",
       "write": "写视频创意",
-      "used": "本月的创意已用完。下月 1 日会有新的。",
+      "used": "本月的创意已用完。下个月会有新的。",
       "cardLabel": "创意简报 · {day}",
       "attempts": "{count, plural, other {# 次尝试}}",
       "sources": "撰写这份简报所依据的全部内容（{count, plural, other {# 个来源}}）",

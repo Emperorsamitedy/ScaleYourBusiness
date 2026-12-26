@@ -6456,7 +6456,7 @@
       "noGoal": "Ningún objetivo concreto",
       "writing": "Redactando…",
       "write": "Escribir ideas de vídeo",
-      "used": "Las ideas de este mes ya están usadas. Las nuevas se abren el día 1.",
+      "used": "Las ideas de este mes ya están usadas. Las nuevas se abren el mes que viene.",
       "cardLabel": "Brief creativo · {day}",
       "attempts": "{count, plural, one {# intento} many {# intentos} other {# intentos}}",
       "sources": "Todo aquello a partir de lo que se redactó este brief ({count, plural, one {# fuente} many {# fuentes} other {# fuentes}})",

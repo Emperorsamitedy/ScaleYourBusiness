@@ -260,7 +260,8 @@ async function fillSlot(
   slotId: string,
   row: typeof contentItems.$inferInsert,
 ): Promise<ContentItemRow | null> {
-  const { item: _channel, ...provenance } = row.provenance as Record<string, unknown>;
+  const provenance = { ...(row.provenance as Record<string, unknown>) };
+  delete provenance.item;
   const [filled] = await db
     .update(contentItems)
     .set({

@@ -6456,7 +6456,7 @@
       "noGoal": "Kein bestimmtes Ziel",
       "writing": "Wird geschrieben…",
       "write": "Videoideen schreiben",
-      "used": "Die Ideen für diesen Monat sind aufgebraucht. Neue gibt es ab dem 1.",
+      "used": "Die Ideen für diesen Monat sind aufgebraucht. Neue gibt es nächsten Monat.",
       "cardLabel": "Kreativ-Briefing · {day}",
       "attempts": "{count, plural, one {# Versuch} other {# Versuche}}",
       "sources": "Alles, woraus dieses Briefing geschrieben wurde ({count, plural, one {# Quelle} other {# Quellen}})",

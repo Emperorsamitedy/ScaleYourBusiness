@@ -6456,7 +6456,7 @@
       "noGoal": "No particular goal",
       "writing": "Writing…",
       "write": "Write video ideas",
-      "used": "This month’s ideas are used. New ones open on the 1st.",
+      "used": "This month’s ideas are used. New ones open next month.",
       "cardLabel": "Creative brief · {day}",
       "attempts": "{count, plural, one {# attempt} other {# attempts}}",
       "sources": "Everything this brief was written from ({count, plural, one {# source} other {# sources}})",

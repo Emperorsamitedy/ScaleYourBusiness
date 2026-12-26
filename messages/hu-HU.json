@@ -6456,7 +6456,7 @@
       "noGoal": "Nincs konkrét cél",
       "writing": "Írás…",
       "write": "Videóötletek írása",
-      "used": "Az e havi ötletek elfogytak. Újak 1-jén nyílnak meg.",
+      "used": "Az e havi ötletek elfogytak. A jövő hónapban újak nyílnak meg.",
       "cardLabel": "Kreatív terv · {day}",
       "attempts": "{count, plural, one {# próbálkozás} other {# próbálkozás}}",
       "sources": "Minden, amiből ez a kreatív terv készült ({count, plural, one {# forrás} other {# forrás}})",
