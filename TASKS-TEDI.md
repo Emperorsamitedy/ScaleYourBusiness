@@ -29,6 +29,8 @@ and folder in `SYB-worktrees/` (`tedi-<stream>`); a piece is merged when it pass
 | `fill`      | 49, 50: file upload, and products read from the website       | being built |
 | `check`     | 7: a better version of the free check                         | being built |
 | `marketing` | 68: starts from the hook work of 16 December (`_tedi-tools/`) | being built |
+| `polish`    | 72, 77-81, 83-85: what the friend found on the live version   | being built |
+| `demo`      | 71: the landing demo's fourth tab                             | being built |
 
 13 and 24 wait for the friend's grouping of the menu. 70 is an answer: `/simulate`.
 
@@ -140,6 +142,35 @@ To know when picking this up:
 - [~] 68. The marketing part high quality and smart
 - [x] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
 - [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
+
+## New on 26 December
+
+Sent between 00:57 and 15:23 on 26 December, most after trying the live version. The friend wrote
+first "let me know when the ones above are done and then only start working on these": the pages they
+are about are live, so 71, 72, 77 to 81 and 83 to 85 start now; 73 to 76 start once the streams
+`guide` and `screen` are merged, because they change the same files.
+
+- [~] 71. Landing demo card: the 4th tab shows ScaleX's own solution (today it is the 3rd again, a bit changed), the 5th only needs Approve
+- [~] 72. The same words never shown twice next to each other ("Grow" above the left menu, and elsewhere)
+- [ ] 73. The strip of known facts in the interview: each in a small box, pressing it opens its question with the answer in it, to change
+- [ ] 74. Q5.2 (costs that go up with sales) has no "Nothing": add it, there and on every list question where none is a real answer; clearer questions and choices
+- [ ] 75. Q8.2b ("If you had one sentence to tell someone why to choose you") is too situational: ask it plainly, only where it matters, or not at all
+- [ ] 76. The pause card's sentence ("Everything so far is kept in your account…") on one line where there is room
+- [~] 77. A Connect button in the bell, between the platform's name and the X
+- [~] 78. "Orders older than 60 days" out of the Shopify row
+- [~] 79. "Send a test" becomes "Send a test notification"
+- [~] 80. The hours without notifications (21:00 and 08:00) can be set
+- [~] 81. "Email me a warning when:" with the list straight under it; "You get one when:" goes
+- [ ] 82. SMS instead of WhatsApp? Costs looked up (below); their decision
+- [~] 83. Partner console above Plan and billing in the left menu
+- [~] 84. No "Don't remind me" on the fact sheet
+- [~] 85. The "not sure" answers listed on the fact sheet, between "Connect what you use" and "Everything Lex knows"
+
+82, read on Twilio's own pages on 26 December 2026: an SMS to Hungary is $0.091 a part, to Germany
+$0.112, to the US $0.0083 plus a carrier fee of about half a cent. A part is 160 characters, but only 70
+(67 in a longer text) once it holds a letter outside the basic set, as Hungarian ő and ű are. A sender
+name is free, but Hungarian networks replace it with a number. WhatsApp is $0.005 to Twilio plus Meta's
+fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notifications cost nothing.
 
 ## Waiting on them
 
