@@ -21,6 +21,7 @@ import {
   RESTRICTIONS_FOUND_KEY,
   RULES_FRESH_MS,
   RULES_RETRY_MS,
+  RULES_TIME,
   checkQuotes,
   checkTopics,
   confirmRestrictions,
@@ -239,6 +240,59 @@ describe("a country with no law in the table", () => {
   });
 });
 
+describe("the countries it is for", () => {
+  const sellingTo = async (countries: string) => {
+    const s = await business({
+      ...HU_SHOP,
+      "legal.country": "Magyarország",
+      "customers.countries": countries,
+    });
+    const f = seams();
+    const found = await run(s, f.args);
+    return { found, f, s };
+  };
+
+  it("reads the names in the owner's language, and none is dropped", async () => {
+    const { found } = await sellingTo("Magyarország, Ausztria és Németország");
+    expect(found.countries_from).toBe("stated");
+    expect(found.countries.map((c) => c.code)).toEqual(["HU", "AT", "DE"]);
+    expect(found.unread).toEqual([]);
+  });
+
+  it("names what it couldn't read, and doesn't say that nothing was answered", async () => {
+    const some = (await sellingTo("Hungary, Narnia")).found;
+    expect([some.countries_from, some.unread]).toEqual(["stated", ["Narnia"]]);
+    const none = (await sellingTo("mindenhova")).found;
+    expect(none.countries_from).toBe("unread");
+    expect(none.unread).toEqual(["mindenhova"]);
+    expect(none.countries).toEqual([{ code: "HU", how: "table" }]);
+  });
+
+  it("takes the EU as a whole for its common rules, with no search", async () => {
+    const { found, f } = await sellingTo("EU");
+    expect(found.countries).toEqual([{ code: "EU", how: "union" }]);
+    expect(found.rules.map((r) => r.id)).toContain("eu_sale_price");
+    expect(f.searches).toEqual([]);
+  });
+
+  it("reads no other government's page about a country", async () => {
+    const quote = "An advertisement must not mislead consumers in the United Kingdom.";
+    const s = await business({ ...HU_SHOP, "customers.countries": "Romania" });
+    const f = seams({ hits: ["https://www.gov.uk/alcohol"], text: quote });
+    const found = await run(s, f.args);
+    expect(f.fetched).toEqual([]);
+    expect(found.countries).toEqual([{ code: "RO", how: "nothing" }]);
+    const pages = [{ url: "https://www.gov.uk/alcohol", title: "A", text: quote }];
+    const of = (country: string) =>
+      checkQuotes(
+        { rules: [{ topic: "everyone", page: 0, quote }] },
+        { country, topics: [], pages, at: NOW.toISOString() },
+      );
+    expect(of("RO")).toEqual([]);
+    expect(of("GB")).toHaveLength(1);
+  });
+});
+
 describe("holding the model to the text", () => {
   it("drops a topic nobody wrote, one it made up, and a second of the same", () => {
     const words = "We sell craft beer and mugs.";
@@ -338,16 +392,34 @@ describe("the person's own answer", () => {
 });
 
 describe("the weekly pass", () => {
-  it("lists what is due, once, and starts nothing past its deadline", async () => {
+  it("starts no country that can't be finished in time, and finishes the list the next day", async () => {
+    const s = await business({
+      ...HU_SHOP,
+      "customers.countries": "Austria, Germany, Slovakia",
+    });
+    const f = seams();
+    const tight = { ...f.args, clock: () => 0, finishBy: RULES_TIME.country_ms - 1 };
+    const found = await run(s, tight);
+    expect(f.searches).toEqual([]);
+    expect(found.countries.map((c) => c.how)).toEqual(["not_looked", "not_looked", "not_looked"]);
+    expect(await rulesDue(s.profile_id, later(RULES_RETRY_MS - 1))).toBe(false);
+    expect(await rulesDue(s.profile_id, later(RULES_RETRY_MS))).toBe(true);
+    const roomy = { ...tight, finishBy: RULES_TIME.country_ms };
+    await run(s, roomy, later(RULES_RETRY_MS));
+    expect(f.searches).toHaveLength(2);
+  });
+
+  it("lists what is due, once, and starts nothing past its end", async () => {
     const a = await business(HU_SHOP);
     const b = await business(HU_SHOP);
     const f = seams();
     const only = [a.profile_id, b.profile_id];
-    const pass = (deadline: number) =>
-      findRestrictionsForAll({ ...f.args, only, deadline, clock: () => 100, now: () => NOW });
-    expect(await pass(100)).toEqual({ found: 0, failed: 0 });
-    expect(await pass(200)).toEqual({ found: 2, failed: 0 });
-    expect(await pass(200)).toEqual({ found: 0, failed: 0 });
+    const pass = (finishBy: number) =>
+      findRestrictionsForAll({ ...f.args, only, finishBy, clock: () => 100, now: () => NOW });
+    const enough = 100 + RULES_TIME.words_ms;
+    expect(await pass(enough - 1)).toEqual({ found: 0, failed: 0 });
+    expect(await pass(enough)).toEqual({ found: 2, failed: 0 });
+    expect(await pass(enough)).toEqual({ found: 0, failed: 0 });
     expect(f.asks).toHaveLength(2);
     // Each business is asked about with its own words and metered as itself.
     expect(f.asks.map((x) => x.accountId).sort()).toEqual([a.account_id, b.account_id].sort());

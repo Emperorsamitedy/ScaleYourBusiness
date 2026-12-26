@@ -32,20 +32,26 @@ be read is not in the table.
 2. One Haiku call reads the business's own words for further topics. A topic
    is kept only with words that stand in those answers.
 3. The table gives the rules for those topics in the countries sold to
-   (question 1.1c; the country it operates in when that is unanswered).
+   (question 1.1c; the country it operates in when that is unanswered or no
+   country in it could be read). Country names are read in the app's seven
+   languages (`lib/research/sell-to.ts`); a part that isn't one is kept as
+   written and shown. "EU" gives the rules common to all member states.
 4. A country with no law of its own in the table is searched once, two
    countries a run at most. Only pages on a government's, the EU's or a listed
-   regulator's host are read (`official_hosts`), and the model may only copy
-   sentences from them. A sentence that is not on the page is dropped. They are
-   shown in the page's language, unedited.
+   regulator's host are read (`official_hosts` gives each host's country, and it
+   must be the country looked up, or the EU for a member state), and the model
+   may only copy sentences from them. A sentence that is not on the page is
+   dropped. They are shown in the page's language, unedited.
 
 Each paid step runs under the research allowance (`withResearchAllowance`).
 When it is refused, the list is made without that step and says what is missing.
 
 The list is made by the weekly job (`/api/cron/competitor-read`) or by the
-button on `/site/outside`, never by opening a page. It stands for ninety days,
-or until the answers behind it or the table's version change; a list with a
-part missing may be finished after a day.
+button on `/site/outside`, never by opening a page. The weekly job starts a
+business or a country only if it fits before the run's end; a country left out
+is stored as not looked at. The list stands for ninety days, or until the
+answers behind it or the table's version change; a list with a part missing may
+be finished after a day.
 
 ## What is stored
 

@@ -19,6 +19,8 @@ import { lookUpForAll } from "../../../../lib/research/pending";
 
 /** No new look-up starts after this; one takes up to about forty seconds. */
 const LOOKUP_DEADLINE_MS = 250_000;
+/** The rules' lists are finished by this: each step is started only if it fits. */
+const RULES_FINISH_MS = 290_000;
 
 export const maxDuration = 300;
 
@@ -38,7 +40,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       deadline: started + LOOKUP_DEADLINE_MS,
     });
     console.log(JSON.stringify({ event: "competitor_lookup_run", ...lookups }));
-    const rules = await findRestrictionsForAll({ deadline: started + LOOKUP_DEADLINE_MS });
+    const rules = await findRestrictionsForAll({ finishBy: started + RULES_FINISH_MS });
     console.log(JSON.stringify({ event: "ad_rules_run", ...rules }));
     return NextResponse.json({ ...result, lookups, rules });
   } catch (error) {

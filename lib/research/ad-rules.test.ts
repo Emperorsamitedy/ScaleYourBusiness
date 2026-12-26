@@ -108,6 +108,17 @@ describe("which rules a business gets", () => {
     );
   });
 
+  it("an ad for credit in Hungary carries both the rate and the warning", () => {
+    const got = ids({ topics: ["credit"] });
+    expect(got).toEqual(expect.arrayContaining(["hu_credit", "hu_credit_warning"]));
+    expect(got).not.toContain("eu_credit");
+  });
+
+  it("the EU named as a whole gets its common rules and no member state's own", () => {
+    const got = ids({ products: true, countries: ["EU"] });
+    expect(got).toEqual(["eu_misleading", "eu_green", "eu_sale_price"]);
+  });
+
   it("outside the EU no European law is claimed", () => {
     for (const r of rulesFor({ topics: AD_TOPICS, products: true, countries: ["US"] })) {
       expect(["google", "tiktok"], r.id).toContain(r.where);
@@ -125,17 +136,27 @@ describe("the sources", () => {
     expect(ruleUrl({ url: "https://net.jogtar.hu/x" }, "hu-HU")).toBe("https://net.jogtar.hu/x");
   });
 
-  it("takes a government's or regulator's page, not one that looks like it", () => {
-    for (const u of [
-      "https://www.gov.uk/marketing-advertising-law",
-      "https://www.ftc.gov/business-guidance",
-      "https://www.gesetze-im-internet.de/uwg_2004/",
-      "https://www.economie.gouv.fr/dgccrf",
-      "https://www.ris.bka.gv.at/x",
-      "https://eur-lex.europa.eu/x",
-      "https://www.asa.org.uk/codes",
-    ]) {
-      expect(officialPage(u), u).toBe(true);
+  it("takes a country's own government or regulator, not one that looks like it", () => {
+    for (const [u, country] of [
+      ["https://www.gov.uk/marketing-advertising-law", "GB"],
+      ["https://www.ftc.gov/business-guidance", "US"],
+      ["https://www.gesetze-im-internet.de/uwg_2004/", "DE"],
+      ["https://www.economie.gouv.fr/dgccrf", "FR"],
+      ["https://www.ris.bka.gv.at/x", "AT"],
+      ["https://www.anpc.gov.ro/x", "RO"],
+      ["https://eur-lex.europa.eu/x", "RO"],
+      ["https://www.asa.org.uk/codes", "GB"],
+    ] as const) {
+      expect(officialPage(u, country), u).toBe(true);
+    }
+    // Another country's page says nothing about this one's law, and the EU's nothing about Britain's.
+    for (const [u, country] of [
+      ["https://www.gov.uk/alcohol", "RO"],
+      ["https://www.ftc.gov/x", "GB"],
+      ["https://www.gesetze-im-internet.de/x", "AT"],
+      ["https://eur-lex.europa.eu/x", "GB"],
+    ] as const) {
+      expect(officialPage(u, country), `${u} ${country}`).toBe(false);
     }
     for (const u of [
       "https://www.gov.uk.example.com/",
@@ -144,7 +165,7 @@ describe("the sources", () => {
       "https://go.com/",
       "not a page",
     ]) {
-      expect(officialPage(u), u).toBe(false);
+      expect(officialPage(u, "GB") || officialPage(u, "US"), u).toBe(false);
     }
   });
 

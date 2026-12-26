@@ -10,7 +10,13 @@ import { users } from "../../../db/schema";
 import { AUTH_COOKIE, INTAKE_COOKIE, signProfileCookie } from "../../../lib/auth/access";
 import type { Role } from "../../../lib/auth/roles";
 import { openSession } from "../../../lib/auth/service";
-import { bootstrapIntake } from "../../../lib/intake/service";
+import { reopenAnswer } from "../../../components/site/OutsideScreen";
+import { confidence } from "../../../lib/core/confidence";
+import { createField } from "../../../lib/core/field";
+import { fieldId } from "../../../lib/core/ids";
+import { isoDateTime } from "../../../lib/core/iso";
+import { bootstrapIntake, getIntakeState } from "../../../lib/intake/service";
+import { writeField } from "../../../lib/profile/field-store";
 import type * as RulesCheck from "../../../lib/research/ad-rules-check";
 import type * as SocialCheckModule from "../../../lib/research/social-check";
 
@@ -36,6 +42,7 @@ vi.mock("../../../lib/research/ad-rules-check", async (original) => ({
 }));
 
 const { GET, POST } = await import("./route");
+const { PUT } = await import("../intake/route");
 
 async function signIn(role: Role | null) {
   const s = await bootstrapIntake();
@@ -94,6 +101,40 @@ describe("/api/outside", () => {
 
     await signIn("owner");
     expect((await (await GET()).json()).answer.text).toBeNull();
+  });
+
+  it("leads to the question about the addresses once it is answered, by reopening it", async () => {
+    const s = await signIn("owner");
+    const answered = async () => (await (await GET()).json()).questions;
+    const ask = async (id: string) =>
+      (await getIntakeState(s.account_id, s.profile_id, id)).question?.id;
+    for (const [key, id] of [
+      ["marketing.social_accounts", "8.1h"],
+      ["customers.countries", "1.1c"],
+    ] as const) {
+      const which = key === "customers.countries" ? "countries" : "social";
+      expect((await answered())[which]).toEqual({ id, answered: false });
+      expect(await ask(id)).toBe(id);
+      const at = isoDateTime(new Date().toISOString());
+      await writeField(
+        s.profile_id,
+        createField<unknown>({
+          id: fieldId(key),
+          value: "Instagram @bodza",
+          status: "answered",
+          confidence: confidence(0.75),
+          source: { kind: "owner_input" },
+          observed_at: at,
+          recorded_at: at,
+        }),
+      );
+      expect((await answered())[which].answered).toBe(true);
+      expect(await ask(id)).not.toBe(id);
+      const through = ((url: string, init: RequestInit) =>
+        PUT(new NextRequest(`http://localhost:3000${url}`, init as never))) as typeof fetch;
+      expect(await reopenAnswer(id, through)).toBe(true);
+      expect(await ask(id)).toBe(id);
+    }
   });
 
   it("refuses another site, nobody signed in, a role that may not, and an unknown action", async () => {

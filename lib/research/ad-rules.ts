@@ -11,6 +11,7 @@
 
 import spec from "../../specs/ad-restrictions-v1.json";
 import { EU_COUNTRIES } from "./ad-library";
+import { WHOLE_EU } from "./sell-to";
 
 export const AD_RULES_VERSION = spec.version;
 
@@ -79,7 +80,9 @@ export function rulesFor(args: {
   const reaches = (rule: AdRule): boolean => {
     if ((AD_PLATFORMS as readonly string[]).includes(rule.where)) return true;
     if (rule.where !== "EU") return args.countries.includes(rule.where);
-    return args.countries.some((c) => EU_COUNTRIES.has(c) && !rule.not_in?.includes(c));
+    return args.countries.some(
+      (c) => c === WHOLE_EU || (EU_COUNTRIES.has(c) && !rule.not_in?.includes(c)),
+    );
   };
   const isPlatform = (r: AdRule) => (AD_PLATFORMS as readonly string[]).includes(r.where);
   const fits = AD_RULES.filter((r) => topics.has(r.topic) && reaches(r));
@@ -110,15 +113,28 @@ export function quoteStands(quote: string, text: string): boolean {
 
 /** Government domains as countries name them: gov.uk, gob.es, gouv.fr, govt.nz, go.jp, gv.at. */
 const GOVERNMENT =
-  /(^|\.)(gov|gov\.[a-z]{2}|gob\.[a-z]{2}|gouv\.[a-z]{2}|gub\.uy|govt\.nz|gv\.at|go\.(jp|kr|id|th|ke|tz|ug|cr))$/i;
+  /(?:^|\.)(?:gov|gob|gouv)\.([a-z]{2})$|(?:^|\.)(?:gub\.(uy)|govt\.(nz)|gv\.(at)|go\.(jp|kr|id|th|ke|tz|ug|cr))$/i;
 
-/** Pure: whether a page belongs to a government, the EU or a listed regulator. */
-export function officialPage(url: string): boolean {
+/** Pure: the country whose government or listed regulator a host belongs to, "EU" for the Union's. */
+function officialOf(host: string): string | null {
+  const listed = Object.entries(spec.official_hosts).find(
+    ([h]) => host === h || host.endsWith(`.${h}`),
+  );
+  if (listed) return listed[1];
+  // .gov alone is the United States'.
+  if (/(^|\.)gov$/i.test(host)) return "US";
+  const ending = GOVERNMENT.exec(host)?.slice(1).find(Boolean)?.toUpperCase() ?? null;
+  return ending === "UK" ? "GB" : ending;
+}
+
+/**
+ * Pure: whether a page is this country's own official one, or the EU's for a
+ * member state. Another government's page says nothing about its law.
+ */
+export function officialPage(url: string, country: string): boolean {
   try {
-    const host = new URL(url).hostname.toLowerCase();
-    return (
-      GOVERNMENT.test(host) || spec.official_hosts.some((h) => host === h || host.endsWith(`.${h}`))
-    );
+    const of = officialOf(new URL(url).hostname.toLowerCase());
+    return of === country || (of === "EU" && EU_COUNTRIES.has(country));
   } catch {
     return false;
   }

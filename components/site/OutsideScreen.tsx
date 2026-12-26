@@ -8,13 +8,14 @@
 // to check: the answer kept is the one the person saves, in their words.
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import "../../app/site.css";
 import { dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
-import type { OutsideView, RulesView } from "../../lib/research/outside-view";
-import type { SocialFinding, SocialProfile } from "../../lib/research/social-profiles";
+import type { AskedQuestion, OutsideView, RulesView } from "../../lib/research/outside-view";
+import type { SiteSeen, SocialFinding, SocialProfile } from "../../lib/research/social-profiles";
 import { CONNECTABLE, PLATFORM_NAME } from "../../lib/research/social-profiles";
 import { PageHead } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
@@ -96,6 +97,68 @@ function Out({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
+/**
+ * Reopen an answered question, as the interview's own Back does: the old
+ * answer stays in the record. True when the question is open to answer,
+ * also when it already was (409).
+ */
+export async function reopenAnswer(id: string, ask: typeof fetch = fetch): Promise<boolean> {
+  try {
+    const res = await ask("/api/intake", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        question_id: id,
+        action: { kind: "reopen", reason: "changed from the profiles and advertising rules page" },
+      }),
+    });
+    return res.ok || res.status === 409;
+  } catch {
+    return false;
+  }
+}
+
+/** To a question of the interview: straight to it when it is open, reopened first when it is answered. */
+export function ToQuestion({
+  q,
+  can,
+  answer,
+  change,
+  failed,
+}: {
+  q: AskedQuestion;
+  can: boolean;
+  /** What the link says while there is no answer, and once there is one. */
+  answer: string;
+  change: string;
+  failed: string;
+}) {
+  const router = useRouter();
+  const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  const href = `/intake?ask=${encodeURIComponent(q.id)}`;
+  if (!q.answered) return <Link href={href}>{answer}</Link>;
+  if (!can) return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="ou-link"
+        disabled={state === "busy"}
+        onClick={() => {
+          setState("busy");
+          void reopenAnswer(q.id).then((open) => {
+            if (open) router.push(href);
+            else setState("failed");
+          });
+        }}
+      >
+        {change}
+      </button>
+      <span role="status">{state === "failed" ? failed : ""}</span>
+    </>
+  );
+}
+
 /* ── the profiles ── */
 
 /** Pure: a finding's sentence. */
@@ -128,6 +191,12 @@ export function howText(
   return tr(`how.${p.how}`);
 }
 
+/** Pure: what was read on the business's own site, or why it wasn't. */
+export function siteText(site: Pick<SiteSeen, "outcome" | "whole">, tr: Tr): string {
+  const said = tr(`site.${site.outcome}`);
+  return site.outcome === "read" && !site.whole ? `${said} ${tr("site.part")}` : said;
+}
+
 function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
   const s = view.social;
   const day = (iso: string) => wholeDay(iso, locale);
@@ -153,7 +222,12 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
                 <p className="ou-says">{findingText(f, tr)}</p>
                 <p className="ou-source">
                   {seen && <span>{seen} </span>}
-                  <Out href={f.where}>{bareUrl(f.where)}</Out>, {day(f.seen_at)}
+                  {f.where === null ? (
+                    f.platforms.map((p) => PLATFORM_NAME[p]).join(", ")
+                  ) : (
+                    <Out href={f.where}>{bareUrl(f.where)}</Out>
+                  )}
+                  , {day(f.seen_at)}
                 </p>
               </li>
             );
@@ -168,21 +242,23 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
             {s.site && (
               <li>
                 <p className="ou-source">
-                  <Out href={s.site.url}>{bareUrl(s.site.url)}</Out>. {tr(`site.${s.site.outcome}`)}
+                  <Out href={s.site.url}>{bareUrl(s.site.url)}</Out>. {siteText(s.site, tr)}
                 </p>
               </li>
             )}
-            {s.profiles.map((p) => (
-              <li key={`${p.platform}-${p.handle}`}>
-                <p className="ou-source">
-                  <Out href={p.url}>{`${PLATFORM_NAME[p.platform]} ${p.handle}`}</Out>.{" "}
-                  {howText(p, tr)}{" "}
-                  {p.how === "closed" && CONNECTABLE.has(p.platform) && (
-                    <Link href="/connections">{tr("social.connect")}</Link>
-                  )}
-                </p>
-              </li>
-            ))}
+            {s.profiles.map((p) => {
+              const name = `${PLATFORM_NAME[p.platform]} ${p.handle}`.trim();
+              return (
+                <li key={`${p.platform}-${p.url ?? "connected"}`}>
+                  <p className="ou-source">
+                    {p.url === null ? name : <Out href={p.url}>{name}</Out>}. {howText(p, tr)}{" "}
+                    {p.how === "closed" && CONNECTABLE.has(p.platform) && (
+                      <Link href="/connections">{tr("social.connect")}</Link>
+                    )}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         </>
       )}
@@ -199,9 +275,13 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
         ) : (
           !s && <p className="ou-source">{tr("social.never")}</p>
         )}
-        <Link href={`/intake?ask=${encodeURIComponent(view.social_question)}`}>
-          {tr("social.addresses")}
-        </Link>
+        <ToQuestion
+          q={view.questions.social}
+          can={view.can.save}
+          answer={tr("social.addresses")}
+          change={tr("social.addresses")}
+          failed={tr("error.failed")}
+        />
       </div>
       {said("look")}
     </section>
@@ -246,7 +326,30 @@ export function sameLine<R extends { id: string }>(
   return out;
 }
 
+/**
+ * Pure: which countries the list is for, when that isn't simply the answer.
+ * "You haven't said" is only for a question without an answer.
+ */
+export function countriesText(
+  r: Pick<RulesView, "countries_from" | "countries">,
+  answered: boolean,
+  tr: Tr,
+): string | null {
+  const country = r.countries.map((c) => c.name).join(", ");
+  if (r.countries_from === "unread") {
+    return country === "" ? tr("rules.unreadNone") : tr("rules.unreadOperates", { country });
+  }
+  if (r.countries_from === "stated" || answered) return null;
+  return country === "" ? tr("rules.noCountry") : tr("rules.operates", { country });
+}
+
 const PLATFORM_RULES = new Set(["google", "tiktok"]);
+
+const OPEN_COUNTRY = {
+  nothing: "countryNothing",
+  not_looked: "countryNotLooked",
+  union: "countryUnion",
+} as const;
 
 function Rules({ view, busy, post, said, tr, locale }: PartProps) {
   const r = view.rules;
@@ -298,7 +401,8 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
   );
   const laws = r?.rules.filter((x) => !PLATFORM_RULES.has(x.where)) ?? [];
   const platforms = r?.rules.filter((x) => PLATFORM_RULES.has(x.where)) ?? [];
-  const open = r?.countries.filter((c) => c.how === "nothing" || c.how === "not_looked") ?? [];
+  const open = r?.countries.filter((c) => c.how !== "table" && c.how !== "looked") ?? [];
+  const forCountries = r && countriesText(r, view.questions.countries.answered, tr);
 
   return (
     <section className="pr-card" aria-labelledby="ou-rules">
@@ -319,12 +423,21 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
               }`;
             })}
           </p>
-          {r.countries_from !== "stated" && (
+          {r.unread.map((name) => (
+            <p key={name} className="ou-source">
+              {tr("rules.countryUnread", { name })}
+            </p>
+          ))}
+          {(forCountries || r.unread.length > 0) && (
             <p className="ou-source">
-              {r.countries_from === "operates"
-                ? tr("rules.operates", { country: r.countries.map((c) => c.name).join(", ") })
-                : tr("rules.noCountry")}{" "}
-              <Link href="/intake?ask=1.1c">{tr("rules.sayCountries")}</Link>
+              {forCountries}{" "}
+              <ToQuestion
+                q={view.questions.countries}
+                can={view.can.save}
+                answer={tr("rules.sayCountries")}
+                change={tr("rules.changeCountries")}
+                failed={tr("error.failed")}
+              />
             </p>
           )}
           {!r.words_read && <p className="ou-source">{tr("rules.wordsNotRead")}</p>}
@@ -352,9 +465,7 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
           )}
           {open.map((c) => (
             <p key={c.code} className="ou-source">
-              {tr(c.how === "nothing" ? "rules.countryNothing" : "rules.countryNotLooked", {
-                country: c.name,
-              })}
+              {tr(`rules.${OPEN_COUNTRY[c.how as keyof typeof OPEN_COUNTRY]}`, { country: c.name })}
             </p>
           ))}
           {platforms.length > 0 && <h3 className="ou-sub">{tr("rules.platforms")}</h3>}

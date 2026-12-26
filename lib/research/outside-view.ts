@@ -7,6 +7,7 @@ import type { Access } from "../auth/access";
 import { roleAllows, roleOf } from "../auth/roles";
 import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
+import { SELL_TO_KEY } from "../market/buyers";
 import { PRESENCE_FIELDS } from "../presence/detect";
 import { readCurrentField } from "../profile/field-store";
 import { AD_RULES, UNREAD_PLATFORMS, ruleUrl } from "./ad-rules";
@@ -32,10 +33,17 @@ export interface RulesView {
   found_at: string;
   countries: (FoundCountry & { name: string })[];
   countries_from: RestrictionsFound["countries_from"];
+  unread: string[];
   topics: FoundTopic[];
   words_read: boolean;
   rules: FoundRule[];
   quotes: (FoundQuote & { id: string; country_name: string })[];
+}
+
+/** A question of the interview, and whether it holds an answer: an answered one is reopened to change it. */
+export interface AskedQuestion {
+  id: string;
+  answered: boolean;
 }
 
 export interface OutsideView {
@@ -46,8 +54,8 @@ export interface OutsideView {
   answer: { text: string | null; recorded_at: string | null };
   applies: string[];
   unread: readonly { where: string; url: string }[];
-  /** The question about the profiles' addresses, to answer it. */
-  social_question: string;
+  /** Where the profiles' addresses and the countries sold to are asked. */
+  questions: { social: AskedQuestion; countries: AskedQuestion };
   can: { look: boolean; save: boolean };
 }
 
@@ -55,12 +63,14 @@ const KNOWN = new Set(AD_RULES.map((r) => r.id));
 
 export async function outsideView(access: Access, locale: AppLocale): Promise<OutsideView> {
   const profileId = access.profile_id;
-  const [social, found, due, answer, checked] = await Promise.all([
+  const [social, found, due, answer, checked, addresses, sellTo] = await Promise.all([
     latestSocialCheck(profileId),
     latestRestrictions(profileId),
     rulesDue(profileId),
     readCurrentField<unknown>(profileId, RESTRICTIONS_ANSWER_KEY),
     readCurrentField<RestrictionsChecked>(profileId, RESTRICTIONS_CHECKED_KEY),
+    readCurrentField<unknown>(profileId, PRESENCE_FIELDS.social.field),
+    readCurrentField<unknown>(profileId, SELL_TO_KEY),
   ]);
   const regions = new Intl.DisplayNames([intlTag(locale)], { type: "region" });
   const name = (code: string) => regions.of(code) ?? code;
@@ -74,6 +84,7 @@ export async function outsideView(access: Access, locale: AppLocale): Promise<Ou
       found_at: found.found_at,
       countries: found.countries.map((c) => ({ ...c, name: name(c.code) })),
       countries_from: found.countries_from,
+      unread: found.unread,
       topics: found.topics,
       words_read: found.words_read,
       // A rule taken out of the table since has no words to show it with.
@@ -92,7 +103,13 @@ export async function outsideView(access: Access, locale: AppLocale): Promise<Ou
     },
     applies: checked?.status === "answered" ? (checked.value?.applies ?? []) : [],
     unread: UNREAD_PLATFORMS.map((u) => ({ where: u.where, url: u.url })),
-    social_question: PRESENCE_FIELDS.social.question,
+    questions: {
+      social: {
+        id: PRESENCE_FIELDS.social.question,
+        answered: addresses?.status === "answered",
+      },
+      countries: { id: "1.1c", answered: sellTo?.status === "answered" },
+    },
     can: { look: may("site.audit"), save: may("profile.edit") },
   };
 }

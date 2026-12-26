@@ -12319,8 +12319,13 @@
     },
     "site": {
       "read": "Se buscaron enlaces a sus perfiles.",
-      "refused": "Pide a los programas que no la lean, así que ScaleX no la leyó.",
-      "failed": "Esta vez no se pudo leer ningún enlace."
+      "part": "Es muy larga o tiene enlaces acortados, así que puede haber algún enlace que no se vio.",
+      "no_links": "Esta vez no se pudo leer ningún enlace.",
+      "robots": "Pide a los programas que no la lean, así que ScaleX no la leyó.",
+      "closed": "Pide iniciar sesión o no dejó entrar a ScaleX, así que no se leyó.",
+      "platform": "Lleva a una plataforma social, así que ScaleX no la abrió.",
+      "address": "No se pudo abrir esta dirección. Compruebe que es correcta.",
+      "failed": "Esta vez no respondió bien, así que no se leyó."
     },
     "finding": {
       "not_found": "{platform}: no hay un perfil público en esta dirección. Es privado o la dirección es incorrecta.",
@@ -12355,7 +12360,10 @@
       "byWords": "Incluye: {topic}, porque escribió «{quote}».",
       "operates": "No ha dicho dónde vende, así que esto es para: {country}.",
       "noCountry": "No ha dicho en qué países vende, así que no figura la ley de ningún país.",
+      "unreadOperates": "En su respuesta no se reconoció ningún país, así que esto es para el país donde opera su negocio: {country}.",
+      "unreadNone": "En su respuesta no se reconoció ningún país, así que no figura la ley de ninguno.",
       "sayCountries": "Indicar los países",
+      "changeCountries": "Cambiar los países",
       "wordsNotRead": "Esta vez no se leyeron sus descripciones, así que puede faltar alguna norma.",
       "laws": "Lo que dice la ley",
       "platforms": "Lo que dicen las plataformas de publicidad",
@@ -12364,6 +12372,8 @@
       "appliesFrom": "Se aplica desde: {day}.",
       "countryNothing": "{country}: ScaleX no encontró nada en una página oficial. Eso no significa que no haya normas.",
       "countryNotLooked": "{country}: todavía no se ha consultado su propia ley.",
+      "countryUnread": "«{name}»: ScaleX no pudo saber qué país es, así que no buscó nada para él.",
+      "countryUnion": "{country}: solo figuran las normas comunes a todos los Estados miembros, no las propias de cada país.",
       "unread": "No se pudieron leer las normas de anuncios de Meta. Ábralas aquí:",
       "answer": "Su respuesta",
       "answerHint": "Marque arriba lo que le corresponda y se añadirá aquí. Cámbielo como quiera; solo cuenta lo que guarde.",
@@ -12392,7 +12402,7 @@
     "rule": {
       "hu_misleading": "Lo que un anuncio dice de un producto debe ser verdad.",
       "eu_misleading": "Lo que un anuncio dice de un producto debe ser verdad.",
-      "eu_green": "No llame a un producto «verde» o «ecológico» en general si no puede demostrarlo.",
+      "eu_green": "No llame a un producto «verde» o «ecológico» en general sin una prueba reconocida oficialmente, como la etiqueta ecológica de la UE. Sus propias pruebas no bastan.",
       "hu_sale_price": "Si anuncia una rebaja, muestre también el precio anterior: el más bajo de al menos los treinta días previos.",
       "eu_sale_price": "Si anuncia una rebaja, muestre también el precio anterior: el más bajo de al menos los treinta días previos.",
       "hu_alcohol": "La publicidad de alcohol no puede dirigirse a menores de dieciocho años ni mostrarlos.",
@@ -12414,6 +12424,7 @@
       "google_medicines": "Google: no se pueden ofrecer sin receta medicamentos que la exigen.",
       "eu_cosmetics": "Lo que diga de un cosmético debe apoyarse en pruebas verificables.",
       "hu_credit": "Un anuncio de crédito debe mostrar con claridad la tasa anual de coste (THM).",
+      "hu_credit_warning": "Un anuncio de crédito debe advertir con claridad de que pedir dinero prestado cuesta dinero.",
       "eu_credit": "Un anuncio de crédito debe advertir con claridad de que pedir dinero prestado cuesta dinero.",
       "tiktok_credit": "TikTok: los anuncios de servicios financieros solo se pueden mostrar a mayores de dieciocho años.",
       "hu_children": "Un anuncio no puede perjudicar el desarrollo de los menores.",

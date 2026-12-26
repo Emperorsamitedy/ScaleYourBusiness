@@ -12319,8 +12319,13 @@
     },
     "site": {
       "read": "Lu pour y trouver les liens vers vos profils.",
-      "refused": "La page demande aux programmes de ne pas la lire : ScaleX ne l’a pas lue.",
-      "failed": "Aucun lien n’a pu y être lu cette fois."
+      "part": "Elle est très longue ou contient des liens raccourcis : un lien qui n’a pas été vu peut donc s’y trouver.",
+      "no_links": "Aucun lien n’a pu y être lu cette fois.",
+      "robots": "La page demande aux programmes de ne pas la lire : ScaleX ne l’a pas lue.",
+      "closed": "Elle demande de se connecter ou a refusé l’accès à ScaleX : elle n’a pas été lue.",
+      "platform": "L’adresse mène à une plateforme sociale : ScaleX ne l’a pas ouverte.",
+      "address": "Cette adresse n’a pas pu être ouverte. Vérifiez qu’elle est juste.",
+      "failed": "La page n’a pas répondu correctement cette fois : elle n’a pas été lue."
     },
     "finding": {
       "not_found": "{platform} : aucun profil public à cette adresse. Il est privé, ou l’adresse est fausse.",
@@ -12355,7 +12360,10 @@
       "byWords": "Comprend : {topic}, car vous avez écrit « {quote} ».",
       "operates": "Vous n’avez pas dit où vous vendez : la liste vaut donc pour {country}.",
       "noCountry": "Vous n’avez pas dit dans quels pays vous vendez : aucune loi nationale n’est donc citée.",
+      "unreadOperates": "Aucun pays n’a été reconnu dans votre réponse : la liste vaut donc pour le pays où votre entreprise exerce, {country}.",
+      "unreadNone": "Aucun pays n’a été reconnu dans votre réponse : aucune loi nationale n’est donc citée.",
       "sayCountries": "Indiquer les pays",
+      "changeCountries": "Modifier les pays",
       "wordsNotRead": "Vos descriptions n’ont pas été lues cette fois : une règle peut manquer.",
       "laws": "Ce que dit la loi",
       "platforms": "Ce que disent les plateformes publicitaires",
@@ -12364,6 +12372,8 @@
       "appliesFrom": "S’applique à partir du : {day}.",
       "countryNothing": "{country} : ScaleX n’a rien trouvé sur une page officielle. Cela ne veut pas dire qu’il n’y a pas de règles.",
       "countryNotLooked": "{country} : sa propre loi n’a pas été consultée.",
+      "countryUnread": "« {name} » : ScaleX n’a pas pu reconnaître ce pays et n’a donc rien cherché pour lui.",
+      "countryUnion": "{country} : seules les règles communes à tous les États membres sont citées, pas celles propres à chaque pays.",
       "unread": "Les règles publicitaires de Meta n’ont pas pu être lues. Ouvrez-les ici :",
       "answer": "Votre réponse",
       "answerHint": "Cochez plus haut ce qui vous concerne : cela s’ajoute ici. Modifiez à votre guise ; seul compte ce que vous enregistrez.",
@@ -12392,7 +12402,7 @@
     "rule": {
       "hu_misleading": "Ce qu’une publicité dit d’un produit doit être vrai.",
       "eu_misleading": "Ce qu’une publicité dit d’un produit doit être vrai.",
-      "eu_green": "Ne dites pas d’un produit qu’il est « vert » ou « écologique » en général si vous ne pouvez pas le prouver.",
+      "eu_green": "Ne dites pas d’un produit qu’il est « vert » ou « écologique » en général sans une preuve officiellement reconnue, comme l’Écolabel européen. Vos propres preuves ne suffisent pas.",
       "hu_sale_price": "Si vous annoncez une baisse de prix, indiquez aussi l’ancien prix : le plus bas d’au moins les trente jours précédents.",
       "eu_sale_price": "Si vous annoncez une baisse de prix, indiquez aussi l’ancien prix : le plus bas d’au moins les trente jours précédents.",
       "hu_alcohol": "La publicité pour l’alcool ne peut ni viser ni montrer des personnes de moins de dix-huit ans.",
@@ -12414,6 +12424,7 @@
       "google_medicines": "Google : il est interdit de proposer sans ordonnance des médicaments qui en exigent une.",
       "eu_cosmetics": "Ce que vous dites d’un cosmétique doit reposer sur des preuves vérifiables.",
       "hu_credit": "Une publicité pour un crédit doit montrer clairement le taux annuel (THM).",
+      "hu_credit_warning": "Une publicité pour un crédit doit avertir clairement qu’emprunter coûte de l’argent.",
       "eu_credit": "Une publicité pour un crédit doit avertir clairement qu’emprunter coûte de l’argent.",
       "tiktok_credit": "TikTok : la publicité pour des services financiers n’est montrée qu’aux personnes de dix-huit ans ou plus.",
       "hu_children": "Une publicité ne peut pas nuire au développement des enfants et des adolescents.",

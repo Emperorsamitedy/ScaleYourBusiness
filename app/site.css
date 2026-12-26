@@ -652,10 +652,18 @@
   margin: 0 0 8px;
 }
 .pr-card .ou-source a,
-.ou-act a {
+.ou-act a,
+.ou-link {
   color: var(--sheet-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.ou-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 .ou-tick {
   display: grid;

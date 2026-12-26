@@ -12319,8 +12319,13 @@
     },
     "site": {
       "read": "Nach Links zu Ihren Profilen durchgesehen.",
-      "refused": "Die Seite bittet Programme, sie nicht zu lesen. ScaleX hat sie daher nicht gelesen.",
-      "failed": "Diesmal ließen sich dort keine Links lesen."
+      "part": "Die Seite ist sehr lang oder enthält gekürzte Links. Ein Link, der nicht gesehen wurde, kann also trotzdem da sein.",
+      "no_links": "Diesmal ließen sich dort keine Links lesen.",
+      "robots": "Die Seite bittet Programme, sie nicht zu lesen. ScaleX hat sie daher nicht gelesen.",
+      "closed": "Die Seite verlangt eine Anmeldung oder hat ScaleX abgewiesen. Sie wurde daher nicht gelesen.",
+      "platform": "Die Adresse führt zu einer Social-Media-Plattform. ScaleX hat sie daher nicht geöffnet.",
+      "address": "Diese Adresse ließ sich nicht öffnen. Prüfen Sie, ob sie stimmt.",
+      "failed": "Die Seite hat diesmal nicht richtig geantwortet und wurde daher nicht gelesen."
     },
     "finding": {
       "not_found": "{platform}: Unter dieser Adresse gibt es kein öffentliches Profil. Es ist privat oder die Adresse stimmt nicht.",
@@ -12355,7 +12360,10 @@
       "byWords": "Enthalten: {topic}, weil Sie „{quote}“ geschrieben haben.",
       "operates": "Sie haben nicht angegeben, wohin Sie verkaufen. Die Liste gilt daher für: {country}.",
       "noCountry": "Sie haben nicht angegeben, in welche Länder Sie verkaufen. Daher ist kein Landesrecht aufgeführt.",
+      "unreadOperates": "In Ihrer Antwort war kein Land zu erkennen. Die Liste gilt daher für das Land, in dem Ihr Unternehmen tätig ist: {country}.",
+      "unreadNone": "In Ihrer Antwort war kein Land zu erkennen. Daher ist kein Landesrecht aufgeführt.",
       "sayCountries": "Länder angeben",
+      "changeCountries": "Länder ändern",
       "wordsNotRead": "Ihre Beschreibungen wurden diesmal nicht gelesen. Es kann also eine Regel fehlen.",
       "laws": "Was das Gesetz sagt",
       "platforms": "Was die Werbeplattformen sagen",
@@ -12364,6 +12372,8 @@
       "appliesFrom": "Gilt ab: {day}.",
       "countryNothing": "{country}: ScaleX hat auf amtlichen Seiten nichts gefunden. Das heißt nicht, dass es keine Regeln gibt.",
       "countryNotLooked": "{country}: Das eigene Recht wurde noch nicht nachgesehen.",
+      "countryUnread": "„{name}“: ScaleX konnte nicht erkennen, welches Land das ist, und hat dafür nichts nachgesehen.",
+      "countryUnion": "{country}: Aufgeführt sind nur die Regeln, die in allen Mitgliedstaaten gelten, nicht die eigenen der einzelnen Länder.",
       "unread": "Die eigenen Werberegeln von Meta ließen sich nicht lesen. Hier können Sie sie öffnen:",
       "answer": "Ihre Antwort",
       "answerHint": "Haken Sie oben an, was auf Sie zutrifft, dann steht es hier. Ändern Sie es nach Belieben; nur was Sie speichern, zählt.",
@@ -12392,7 +12402,7 @@
     "rule": {
       "hu_misleading": "Was Werbung über ein Produkt sagt, muss stimmen.",
       "eu_misleading": "Was Werbung über ein Produkt sagt, muss stimmen.",
-      "eu_green": "Nennen Sie ein Produkt nicht allgemein „grün“ oder „umweltfreundlich“, wenn Sie es nicht belegen können.",
+      "eu_green": "Nennen Sie ein Produkt nicht allgemein „grün“ oder „umweltfreundlich“ ohne einen amtlich anerkannten Nachweis wie das EU-Umweltzeichen. Eigene Belege reichen nicht.",
       "hu_sale_price": "Wenn Sie eine Preissenkung bewerben, nennen Sie auch den früheren Preis: den niedrigsten der mindestens dreißig Tage davor.",
       "eu_sale_price": "Wenn Sie eine Preissenkung bewerben, nennen Sie auch den früheren Preis: den niedrigsten der mindestens dreißig Tage davor.",
       "hu_alcohol": "Werbung für Alkohol darf sich nicht an Personen unter achtzehn richten und sie nicht zeigen.",
@@ -12414,6 +12424,7 @@
       "google_medicines": "Google: Verschreibungspflichtige Arzneimittel dürfen nicht ohne Rezept angeboten werden.",
       "eu_cosmetics": "Was Sie über ein Kosmetikprodukt sagen, muss überprüfbar belegt sein.",
       "hu_credit": "Kreditwerbung muss den effektiven Jahreszins (THM) deutlich zeigen.",
+      "hu_credit_warning": "Kreditwerbung muss deutlich darauf hinweisen, dass Kredite Geld kosten.",
       "eu_credit": "Kreditwerbung muss deutlich darauf hinweisen, dass Kredite Geld kosten.",
       "tiktok_credit": "TikTok: Werbung für Finanzdienste darf nur Personen ab achtzehn gezeigt werden.",
       "hu_children": "Werbung darf die Entwicklung von Kindern und Jugendlichen nicht schädigen.",

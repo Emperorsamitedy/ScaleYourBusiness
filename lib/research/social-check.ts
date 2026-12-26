@@ -7,18 +7,22 @@
 //     offers for exactly this and which gives the name only;
 //   · the business's own profile through a posting connection it already
 //     made (./social-connected);
-//   · the links in the bios, to see whether they open.
-// No platform's profile page is ever opened: their robots.txt or their terms
-// say no, and a no is respected. Every page goes through the competitor
-// reader (robots.txt first, the hardened fetcher, an honest name).
+//   · the links in the bios, to see whether they open and where they lead.
+// No platform's profile page is ever opened, wherever its address turns up
+// (an answer, a bio, a redirect): their robots.txt or their terms say no, and
+// a no is respected (notOpened, asked before every hop). Every page goes
+// through the competitor reader (robots.txt first, the hardened fetcher, an
+// honest name).
 //
 // It runs when a person asks for it, never on a page view. The result is one
 // fact, presence.social_check, superseded by the next run (rule 3). Nothing
 // is written to any platform.
 
 import { withAdvisoryLock } from "../../db/advisory-lock";
-import { readListedPages } from "../competitors/read";
+import type { PageOutcome } from "../competitors/read";
+import { LOGIN_REASON, normalizePageUrl, readListedPages } from "../competitors/read";
 import type { RobotsRules } from "../competitors/robots";
+import { robotsAllows } from "../competitors/robots";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
@@ -26,8 +30,8 @@ import { logSafeError } from "../core/log-safe";
 import { PRESENCE_FIELDS } from "../presence/detect";
 import { SITE_FIELDS } from "../presence/site";
 import { readCurrentField, writeField } from "../profile/field-store";
-import type { PageFetcher } from "../site/fetch";
-import { createGuardedFetcher } from "../site/fetch";
+import type { FetchedPage, PageFetcher } from "../site/fetch";
+import { createGuardedFetcher, SiteFetchError } from "../site/fetch";
 import type { ResearchUsage } from "./competitor";
 import { RESEARCH_CONFIDENCE, ResearchError, withResearchAllowance } from "./competitor";
 import type { JsonLlm } from "./json-call";
@@ -40,6 +44,8 @@ import { liveConnectedReader } from "./social-connected";
 import type {
   BioJudgement,
   GivenProfile,
+  Opened,
+  PageState,
   SiteSeen,
   SocialFinding,
   SocialProfile,
@@ -47,7 +53,9 @@ import type {
 import {
   PLATFORM_NAME,
   SOCIAL_PLATFORMS,
+  hasShortenedLink,
   hostOf,
+  onPlatform,
   profilesInAnswer,
   socialFindings,
   socialLinksOnPage,
@@ -72,50 +80,104 @@ export interface SocialCheck {
   bios_judged: boolean;
 }
 
+const NOT_OPENED = "it leads to a social platform, and no page is opened there";
+
+/** Pure: why this check won't open an address, or null. TikTok's own lookup is the one exception. */
+export function notOpened(url: URL): string | null {
+  if (!onPlatform(url.hostname)) return null;
+  const lookup =
+    url.hostname === "www.tiktok.com" &&
+    (url.pathname === "/oembed" || url.pathname === "/robots.txt");
+  return lookup ? null : NOT_OPENED;
+}
+
 const liveFetcher = createGuardedFetcher({
   userAgent: SOCIAL_USER_AGENT,
   timeoutMs: 8_000,
   maxBytes: 1_500_000,
+  refuse: notOpened,
 });
 
 interface Look {
-  outcome: "read" | "refused" | "failed";
+  outcome: PageState;
   /** The page's own answer, when it gave one. */
   status: number | null;
   html: string;
-  /** Where the address led in the end. */
+  /** The page was longer than what is read. */
+  cut: boolean;
+  /** Where the address led in the end, or the address itself in full when nothing answered. */
   url: string;
   at: string;
 }
 
+type RobotsCache = Map<string, RobotsRules | { refused: string }>;
+
+/** Pure: the reader's outcome as what a person is told: only a robots.txt that says no is a no. */
+function pageState(
+  outcome: PageOutcome | undefined,
+  led: readonly string[],
+  robots: RobotsCache,
+): PageState {
+  if (outcome?.outcome === "read") return "read";
+  if (outcome?.reason === NOT_OPENED) return "platform";
+  if (outcome?.outcome !== "refused") return "failed";
+  if (outcome.reason === LOGIN_REASON) return "closed";
+  for (const address of led) {
+    const url = new URL(address);
+    const rules = robots.get(url.origin);
+    if (!rules) continue;
+    if ("refused" in rules) return "address";
+    if (rules.blanket === "none") return "failed";
+    if (!robotsAllows(rules, url)) return "robots";
+  }
+  return "address";
+}
+
+const PASSWORD_BOX = /(<input\b[^>]*\btype\s*=\s*["']?)password\b/gi;
+
 /** One address through the competitor reader, with the page's status and markup kept. */
 function looker(fetcher: PageFetcher, now: () => Date) {
-  const robotsCache = new Map<string, RobotsRules | { refused: string }>();
-  return async (url: string): Promise<Look> => {
-    let page: { url: string; status: number; html: string; type: string } | null = null;
+  const robotsCache: RobotsCache = new Map();
+  return async (raw: string): Promise<Look> => {
+    const url = normalizePageUrl(raw);
+    if (url !== null && notOpened(new URL(url)) !== null) {
+      const at = now().toISOString();
+      return { outcome: "platform", status: null, html: "", cut: false, url, at };
+    }
+    let page: FetchedPage | null = null;
     const [outcome] = await readListedPages({
-      urls: [url],
+      urls: [raw],
       now,
       robotsCache,
       fetcher: async (u) => {
+        const before = notOpened(new URL(u));
+        if (before !== null) throw new SiteFetchError(before);
         const res = await fetcher(u);
-        if (!new URL(u).pathname.endsWith("/robots.txt")) {
-          page = { ...res, type: res.headers["content-type"] ?? "" };
-        }
-        return res;
+        const after = notOpened(new URL(res.url));
+        if (after !== null) throw new SiteFetchError(after);
+        if (new URL(u).pathname.endsWith("/robots.txt")) return res;
+        page = res;
+        // The reader takes any password box for a page behind a sign-in. These
+        // pages are served to everyone and nothing is signed in to: a shop's
+        // sign-in box in its header doesn't make its front page private.
+        return { ...res, html: res.html.replace(PASSWORD_BOX, "$1text") };
       },
     });
-    const got = page as { url: string; status: number; html: string; type: string } | null;
+    const got = page as FetchedPage | null;
     // The reader is for web pages and turns a lookup's JSON away as its last
     // step, after robots.txt, the sign-in check and the status all agreed.
     const json =
-      outcome?.outcome === "failed" && got?.status === 200 && /application\/json/i.test(got.type);
-    const read = json || outcome?.outcome === "read";
+      outcome?.outcome === "failed" &&
+      got?.status === 200 &&
+      /application\/json/i.test(got.headers["content-type"] ?? "");
+    const led = [url, got?.url].filter((u) => typeof u === "string");
+    const state = json ? "read" : pageState(outcome, led, robotsCache);
     return {
-      outcome: read ? "read" : (outcome?.outcome ?? "failed"),
+      outcome: state,
       status: got?.status ?? null,
-      html: read ? (got?.html ?? "") : "",
-      url: got?.url ?? url,
+      html: state === "read" ? (got?.html ?? "") : "",
+      cut: got?.cut === true,
+      url: got?.url ?? url ?? `https://${hostOf(raw)}/`,
       at: outcome?.fetched_at ?? now().toISOString(),
     };
   };
@@ -151,12 +213,13 @@ export async function socialInputs(
     answeredText(profileId, SITE_FIELDS.name.field),
   ]);
   const given = profilesInAnswer([social, website].filter((t) => t !== null).join("\n"));
-  // A business whose "website" is its Facebook page has no site to read.
+  // A business whose "website" is its Facebook page or a video has no site to read.
   const host = website ? hostOf(website) : null;
   const isProfile = website !== null && profilesInAnswer(website).length > 0;
   return {
     given,
-    website: host !== null && host.includes(".") && !isProfile ? website : null,
+    website:
+      host !== null && host.includes(".") && !isProfile && !onPlatform(host) ? website : null,
     name,
   };
 }
@@ -204,21 +267,30 @@ async function look(
   const open = looker(args.fetcher ?? liveFetcher, now);
 
   let site: SiteSeen | null = null;
+  let siteHosts: string[] = [];
   if (website) {
     const page = await open(website);
     // A page that builds its links in the browser shows none here: not seen, not absent.
     const noLinks = page.outcome === "read" && !/<a\b[^>]*\bhref/i.test(page.html);
     site = {
       url: page.url,
-      outcome: noLinks ? "failed" : page.outcome,
+      outcome: noLinks ? "no_links" : page.outcome,
       at: page.at,
       links: page.outcome === "read" ? socialLinksOnPage(page.html) : [],
+      whole: page.outcome === "read" && !page.cut && !hasShortenedLink(page.html),
     };
+    // A site that gave no page may lead anywhere: no link is compared with it.
+    if (page.status !== null) {
+      siteHosts = [website, page.url].map(hostOf).filter((h) => h !== null);
+    }
   }
 
   const at = now().toISOString();
   const profiles: SocialProfile[] = [];
-  const put = (p: GivenProfile, from: SocialProfile["from"][number]) => {
+  const put = (
+    p: Pick<SocialProfile, "platform" | "handle" | "url">,
+    from: SocialProfile["from"][number],
+  ) => {
     const held = profiles.find((o) => same(o, p));
     if (held) {
       if (!held.from.includes(from)) held.from.push(from);
@@ -240,6 +312,7 @@ async function look(
 
   const tiktoks = profiles.filter((p) => p.platform === "tiktok" && p.how !== "connection");
   for (const p of tiktoks) {
+    if (p.url === null) continue;
     // The connected account gave no @name: it is this one when the business gave only one.
     if (read.tiktok && tiktoks.length === 1) {
       p.how = "connection";
@@ -257,17 +330,31 @@ async function look(
       p.seen = { not_found: true };
     } else p.how = "failed";
   }
+  // Which address is the connected account's isn't known: it stands by itself, under its shown name.
+  if (read.tiktok && tiktoks.length !== 1) {
+    profiles.push({
+      platform: "tiktok",
+      handle: read.tiktok.name ?? "",
+      url: null,
+      from: ["connection"],
+      how: "connection",
+      at,
+      seen: read.tiktok,
+    });
+  }
 
   if (profiles.length === 0 && site === null) {
     throw new NothingToLookAt("no profile address, no website and no connection");
   }
 
-  const opened: Record<string, boolean> = {};
+  const opened: Record<string, Opened> = {};
   for (const link of new Set(profiles.map((p) => p.seen.link).filter((l) => l != null))) {
     const page = await open(link);
     // Only the page's own "not here" counts; a slow or guarded page is not called broken.
-    if (page.outcome === "read") opened[link] = true;
-    else if (page.status === 404 || page.status === 410) opened[link] = false;
+    if (page.outcome === "read") opened[link] = { ok: true, url: page.url };
+    else if (page.status === 404 || page.status === 410) {
+      opened[link] = { ok: false, url: page.url };
+    }
   }
 
   const order = (p: SocialProfile) => SOCIAL_PLATFORMS.indexOf(p.platform);
@@ -286,7 +373,7 @@ async function look(
     findings: socialFindings({
       profiles,
       site,
-      siteHost: website ? hostOf(website) : null,
+      siteHosts,
       nameFits: name === null ? null : (n) => sameBusiness(n, name),
       opened,
       judged,
@@ -296,7 +383,8 @@ async function look(
     bios_judged: all,
   };
   check.label_raw = labelOf(check);
-  await store(args.profileId, check, website ?? profiles[0]!.url);
+  const from = site?.url ?? profiles.find((p) => p.url !== null)?.url ?? "https://www.tiktok.com/";
+  await store(args.profileId, check, from);
   return check;
 }
 
@@ -352,7 +440,6 @@ async function judgeBios(
 }
 
 async function store(profileId: string, check: SocialCheck, from: string): Promise<void> {
-  const host = hostOf(from);
   await writeField(
     profileId,
     createField<SocialCheck>({
@@ -362,7 +449,7 @@ async function store(profileId: string, check: SocialCheck, from: string): Promi
       confidence: RESEARCH_CONFIDENCE,
       source: {
         kind: "web_research",
-        researched_url: /^https?:/i.test(from) ? from : `https://${host}`,
+        researched_url: from,
       },
       observed_at: isoDateTime(check.checked_at),
       recorded_at: isoDateTime(check.checked_at),

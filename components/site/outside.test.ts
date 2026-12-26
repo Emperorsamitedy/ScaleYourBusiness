@@ -1,13 +1,28 @@
 // /site/outside in words: every finding, state and source has its sentence
 // in every language, and the answer keeps the person's own lines.
 
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 import { LOCALES } from "../../lib/i18n/locales";
 import { localeTr } from "../../lib/i18n/request-tr";
 import { AD_RULES } from "../../lib/research/ad-rules";
 import type { SocialFinding } from "../../lib/research/social-profiles";
 import { FINDING_CODES, SOCIAL_PLATFORMS } from "../../lib/research/social-profiles";
-import { findingText, howText, lawText, sameLine, seenText, withLine } from "./OutsideScreen";
+import {
+  ToQuestion,
+  countriesText,
+  findingText,
+  howText,
+  lawText,
+  reopenAnswer,
+  sameLine,
+  seenText,
+  siteText,
+  withLine,
+} from "./OutsideScreen";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => undefined }) }));
 
 const finding = (over: Partial<SocialFinding>): SocialFinding => ({
   code: "quiet",
@@ -17,6 +32,16 @@ const finding = (over: Partial<SocialFinding>): SocialFinding => ({
   seen_at: "2026-12-26T10:00:00.000Z",
   ...over,
 });
+
+const SITE_STATES = [
+  "read",
+  "no_links",
+  "robots",
+  "closed",
+  "platform",
+  "address",
+  "failed",
+] as const;
 
 describe("the page's sentences", () => {
   it("has one for every finding, way of looking and source, in all seven languages", async () => {
@@ -30,6 +55,17 @@ describe("the page's sentences", () => {
           ),
         ),
         ...AD_RULES.map((r) => lawText({ ...r, celex: r.celex ?? null }, tr)),
+        ...SITE_STATES.map((outcome) => siteText({ outcome, whole: false }, tr)),
+        ...(["unread", "operates", "unknown"] as const).flatMap((countries_from) =>
+          [[], [{ code: "HU", how: "table" as const, name: "Hungary" }]].map(
+            (countries) => countriesText({ countries_from, countries }, false, tr) ?? "",
+          ),
+        ),
+        ...["countryNothing", "countryNotLooked", "countryUnion"].map((k) =>
+          tr(`rules.${k}`, { country: "Hungary" }),
+        ),
+        tr("rules.countryUnread", { name: "Narnia" }),
+        tr("rules.changeCountries"),
       ];
       for (const t of texts) expect(t, locale).not.toMatch(/outside\.[a-z]|\{|^$/);
     }
@@ -68,6 +104,25 @@ describe("the page's sentences", () => {
     expect(howText({ ...p, seen: { name: "Bodza" } }, tr)).toContain("Only the name");
   });
 
+  it("says a site asked not to be read only when it did", async () => {
+    const tr = await localeTr("en", "outside");
+    const asks = SITE_STATES.filter((outcome) =>
+      siteText({ outcome, whole: true }, tr).includes("asks programs not to read"),
+    );
+    expect(asks).toEqual(["robots"]);
+  });
+
+  it("says that nobody told it the countries only when nobody did", async () => {
+    const tr = await localeTr("en", "outside");
+    const countries = [{ code: "HU", how: "table" as const, name: "Hungary" }];
+    const text = (countries_from: "unread" | "operates" | "stated", answered: boolean) =>
+      countriesText({ countries_from, countries }, answered, tr);
+    expect(text("operates", false)).toContain("haven’t said");
+    expect(text("operates", true)).toBeNull();
+    expect(text("unread", true)).not.toContain("haven’t said");
+    expect(text("stated", true)).toBeNull();
+  });
+
   it("shows what was seen, and nothing for an absence", async () => {
     const tr = await localeTr("en", "outside");
     expect(seenText(finding({ seen: "2026-10-01T09:00:00.000Z" }), tr, "en")).toBe(
@@ -77,6 +132,39 @@ describe("the page's sentences", () => {
     expect(seenText(finding({ code: "names_differ", seen: "A, B" }), tr, "en")).toBe(
       "Seen: “A, B”.",
     );
+  });
+});
+
+describe("the way to a question", () => {
+  const draw = (answered: boolean, can = true) =>
+    renderToStaticMarkup(
+      createElement(ToQuestion, {
+        q: { id: "8.1h", answered },
+        can,
+        answer: "Give",
+        change: "Change",
+        failed: "Failed",
+      }),
+    );
+
+  it("links to an open question, and reopens an answered one first", async () => {
+    expect(draw(false)).toContain('href="/intake?ask=8.1h"');
+    expect(draw(true)).toContain("<button");
+    expect(draw(true)).not.toContain("href");
+    expect(draw(true, false)).toBe("");
+  });
+
+  it("goes on when the question is open, also when it already was, and stays when it isn't", async () => {
+    const sent: unknown[] = [];
+    const answering = (status: number) =>
+      (async (url: string, init: RequestInit) => {
+        sent.push([url, init.method, JSON.parse(String(init.body)).action.kind]);
+        return new Response("{}", { status });
+      }) as unknown as typeof fetch;
+    expect(await reopenAnswer("8.1h", answering(200))).toBe(true);
+    expect(sent).toEqual([["/api/intake", "PUT", "reopen"]]);
+    expect(await reopenAnswer("8.1h", answering(409))).toBe(true);
+    expect(await reopenAnswer("8.1h", answering(403))).toBe(false);
   });
 });
 

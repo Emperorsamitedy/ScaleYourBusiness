@@ -12319,8 +12319,13 @@
     },
     "site": {
       "read": "Read for links to your profiles.",
-      "refused": "It asks programs not to read it, so ScaleX didn’t.",
-      "failed": "No links could be read on it this time."
+      "part": "It is very long or uses shortened links, so a link that wasn’t seen may still be there.",
+      "no_links": "No links could be read on it this time.",
+      "robots": "It asks programs not to read it, so ScaleX didn’t.",
+      "closed": "It asks for a sign-in or turned ScaleX away, so it wasn’t read.",
+      "platform": "It ends at a social platform, so ScaleX didn’t open it.",
+      "address": "This address couldn’t be opened. Check that it’s right.",
+      "failed": "It didn’t answer properly this time, so it wasn’t read."
     },
     "finding": {
       "not_found": "{platform}: no public profile at this address. It is private, or the address is wrong.",
@@ -12355,7 +12360,10 @@
       "byWords": "Includes {topic}, because you wrote “{quote}”.",
       "operates": "You haven’t said where you sell, so this is for {country}.",
       "noCountry": "You haven’t said which countries you sell to, so no country’s law is listed.",
+      "unreadOperates": "No country could be read from your answer, so this is for {country}, where your business operates.",
+      "unreadNone": "No country could be read from your answer, so no country’s law is listed.",
       "sayCountries": "Say where you sell",
+      "changeCountries": "Change the countries",
       "wordsNotRead": "Your descriptions weren’t read this time, so a rule may be missing.",
       "laws": "What the law says",
       "platforms": "What the advertising platforms say",
@@ -12364,6 +12372,8 @@
       "appliesFrom": "Applies from {day}.",
       "countryNothing": "{country}: ScaleX found nothing on an official page. That doesn’t mean there are no rules.",
       "countryNotLooked": "{country}: its own law hasn’t been looked up.",
+      "countryUnread": "“{name}”: ScaleX couldn’t tell which country this is, so nothing was looked up for it.",
+      "countryUnion": "{country}: only the rules common to every member state are listed, not each country’s own.",
       "unread": "Meta’s own rules for ads couldn’t be read. Open them here:",
       "answer": "Your answer",
       "answerHint": "Tick what applies to you above and it is added here. Change it as you like; only what you save counts.",
@@ -12392,7 +12402,7 @@
     "rule": {
       "hu_misleading": "What an ad says about a product must be true.",
       "eu_misleading": "What an ad says about a product must be true.",
-      "eu_green": "Don’t call a product “green” or “eco-friendly” in general terms unless you can prove it.",
+      "eu_green": "Don’t call a product “green” or “eco-friendly” in general terms without officially recognised proof, such as the EU Ecolabel. Your own evidence isn’t enough.",
       "hu_sale_price": "If you announce a price cut, also show the earlier price: the lowest of at least the last thirty days before it.",
       "eu_sale_price": "If you announce a price cut, also show the earlier price: the lowest of at least the last thirty days before it.",
       "hu_alcohol": "Ads for alcohol may not be aimed at anyone under eighteen or show them.",
@@ -12414,6 +12424,7 @@
       "google_medicines": "Google: prescription medicines may not be offered without a prescription.",
       "eu_cosmetics": "What you say about a cosmetic must rest on evidence that can be checked.",
       "hu_credit": "An ad for credit must show the yearly cost rate (THM) clearly.",
+      "hu_credit_warning": "An ad for credit must warn clearly that borrowing costs money.",
       "eu_credit": "An ad for credit must warn clearly that borrowing costs money.",
       "tiktok_credit": "TikTok: ads for financial services may be shown only to people aged eighteen or over.",
       "hu_children": "An ad may not harm children’s development.",
