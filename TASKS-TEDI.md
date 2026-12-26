@@ -35,19 +35,19 @@ To know when picking this up:
 
 ## Landing page
 
-- [~] 1. The hero says ScaleX also finds ways to bring more money in, not only where it is lost
-- [~] 2. "See how it works" stays readable on hover (it turns black)
-- [~] 3. The dashboard's green on the landing page
-- [~] 4. The scan animation: the box fixes its position first, then the 5 risks load as you scroll; no sticking between 40% and 90%, on any screen
-- [~] 5. The demo card's tabs play about 3 s each; every further press on the same tab plays longer (3, 4, 5 s)
-- [~] 6. "Nothing happens until you say yes": pressing Approve on the left must not move the text on the right
+- [x] 1. The hero says ScaleX also finds ways to bring more money in, not only where it is lost
+- [x] 2. "See how it works" stays readable on hover (it turns black)
+- [x] 3. The dashboard's green on the landing page
+- [x] 4. The scan animation: the box fixes its position first, then the 5 risks load as you scroll; no sticking between 40% and 90%, on any screen
+- [x] 5. The demo card's tabs play about 3 s each; every further press on the same tab plays longer (3, 4, 5 s)
+- [x] 6. "Nothing happens until you say yes": pressing Approve on the left must not move the text on the right
 
 ## Free check (/check)
 
 - [ ] 7. A better version of the free check, or something in its place
-- [~] 8. A way back from /check to /
-- [~] 9. The EN/HU switch stays put; only the left part scrolls
-- [~] 10. In Hungarian, amounts also in forints at last midnight's rate, stored once a day, not fetched on each language change
+- [x] 8. A way back from /check to /
+- [x] 9. The EN/HU switch stays put; only the left part scrolls
+- [x] 10. In Hungarian, amounts also in forints at last midnight's rate, stored once a day, not fetched on each language change
 
 ## Sidebar and navigation
 

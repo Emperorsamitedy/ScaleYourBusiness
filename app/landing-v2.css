@@ -2332,3 +2332,12 @@
 .lx .chart .down {
   fill: var(--p-ink);
 }
+
+/* The scan's bar carries a counting label ("84% scanned") that must be read
+   whole: on a phone it takes the business name's room in this window. */
+@media (max-width: 480px) {
+  .lx #s2 .bar .biz,
+  .lx #s2 .bar .sep {
+    display: none;
+  }
+}
