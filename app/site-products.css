@@ -1,0 +1,178 @@
+/* "Check on my website" on the product list (components/intake/SiteProducts.tsx),
+   on the form and with Lex: an address and a button, then one ruled list that
+   scrolls inside itself. */
+
+.sp {
+  container-type: inline-size;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.sp-line {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.sp-line:empty {
+  display: none;
+}
+.sp-line.bad {
+  color: var(--alarm);
+}
+.sp-ask {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+}
+.sp-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sp-site,
+.sp-name,
+.sp-price input {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: color-mix(in srgb, var(--paper) 55%, #fff);
+  color: var(--sheet-ink);
+  font: inherit;
+  font-size: 15px;
+}
+.sp-site {
+  flex: 1 1 220px;
+  max-width: 380px;
+  min-height: 42px;
+  padding: 0 14px;
+}
+.sp-head {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sp-head:focus {
+  outline: none;
+}
+.sp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+}
+.sp-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sp-link:hover:not(:disabled) {
+  color: var(--sheet-ink);
+}
+.sp-link:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.sp-list {
+  max-height: min(440px, 60vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.sp-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 150px 128px;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 7px 10px 7px 2px;
+  /* five hundred lines: only those in sight are laid out */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 52px;
+}
+.sp-list li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+.sp-list input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sheet-ink);
+}
+.sp-name,
+.sp-price input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+}
+.sp-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+}
+.sp-price input {
+  text-align: right;
+  font-family: var(--f-fig);
+  font-variant-numeric: tabular-nums;
+}
+.sp-code,
+.sp-where {
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.sp-where a {
+  color: inherit;
+}
+.sp-meant {
+  grid-column: 2 / -1;
+}
+.sp-meant:empty {
+  display: none;
+}
+.sp-list li.off .sp-name,
+.sp-list li.off .sp-price input {
+  border-color: var(--rule-soft);
+  background: none;
+  color: var(--sheet-ink-2);
+}
+.sp input:focus-visible,
+.sp-link:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 1px;
+}
+/* The list stands in the form's column and in Lex's narrower one. */
+@container (max-width: 560px) {
+  .sp-list li {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, auto);
+  }
+  .sp-name {
+    grid-column: 2 / -1;
+  }
+  .sp-price {
+    grid-column: 2;
+    max-width: 170px;
+  }
+  .sp-where {
+    text-align: right;
+  }
+}

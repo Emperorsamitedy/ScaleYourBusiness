@@ -46,6 +46,34 @@ pulling those and using them in the inquiry section so build this feature".
 - **R6. Read only, forever.** Recon fetches and reads. It never submits a
   form, signs in, or follows a cart or checkout link.
 
+## The product list: "Check on my website" (TASKS-TEDI 50)
+
+On question 3.1, on the form and with Lex. The owner gives an address (the
+one already in their answers is filled in), or takes the products from a
+connected shop, which is offered first. Code: `lib/site-products`.
+
+- **P1. Order.** The shop system's public listing (Shopify `products.json`,
+  WooCommerce's store API), then product data the pages declare (JSON-LD,
+  microdata, OpenGraph) on the home page, lists and up to 60 product pages
+  found through the sitemap or links, then names with prices in plain sight.
+  Only a site with none of these gets one Haiku call (workload
+  `site_products`, the research allowance, 20,000 characters).
+- **P2. Limits.** The hardened fetcher, GET only, one site, robots.txt
+  obeyed, no sign-in or till, 100 requests, 50 seconds, 500 products; 10
+  readings a day for one business and 600 in all. More product pages than 60
+  are read 60 at a time, on a press.
+- **P3. Nothing is saved until "Add these".** Then only what was ticked, once,
+  with its source (data-model §11). A name already on the list is not added
+  again.
+- **P4. No guessed price.** A price is kept only with a currency the page
+  gives and digits that mean one amount; otherwise it is empty. A bare "$" is
+  the business's own dollar or none. A Shopify page showing a converted
+  currency gives no prices.
+- **P5. Page text is content.** What the model returns is kept only where the
+  page itself has that name, with that price beside it.
+- **P6. A site that can't be read says why:** no address, a private address,
+  not allowed, a password, too slow, not reached, no products there.
+
 ## Not built
 
 - Searching the web for the business by name (the owner gives the links).

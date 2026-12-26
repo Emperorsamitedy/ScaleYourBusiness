@@ -26,6 +26,7 @@ import {
   createWooCommerceProvider,
   isForbiddenHost,
   parseWooCredential,
+  wooPrice,
 } from "./providers/woocommerce";
 import type { FakeWoo } from "./providers/woocommerce-fake";
 import {
@@ -160,6 +161,7 @@ describe("rule 9 — the connector can only read", () => {
     await provider.connect(FAKE_WOO_SECRET);
     await runToDone(provider);
     await provider.listProducts?.(FAKE_WOO_SECRET);
+    await provider.listPriced?.(FAKE_WOO_SECRET, { currency: "EUR" }, 500);
 
     const allowed: string[] = Object.values(WOO_READ_ENDPOINTS);
     expect(fake.calls.length).toBeGreaterThan(10);
@@ -258,5 +260,16 @@ describe("P2-15 — listing products", () => {
     const listed = (await provider.listProducts?.(FAKE_WOO_SECRET)) ?? [];
     expect(listed).toHaveLength(150);
     expect(listed[149]).toEqual({ ref: "150", title: "Product 150", status: "publish" });
+    const priced = await provider.listPriced!(FAKE_WOO_SECRET, { currency: "EUR" }, 120);
+    expect(priced).toHaveLength(120);
+    expect(priced[0]).toMatchObject({ ref: "1", title: "Product 1", price: null });
+  });
+
+  it("TASKS-TEDI 50: a price needs the shop's currency and one clear amount", () => {
+    expect(wooPrice("4990", "HUF")).toEqual({ amount_minor: 499000, currency: "HUF" });
+    expect(wooPrice("4990", null)).toBeNull();
+    expect(wooPrice("", "EUR")).toBeNull();
+    expect(wooPrice("0", "EUR")).toBeNull();
+    expect(wooPrice(null, "EUR")).toBeNull();
   });
 });

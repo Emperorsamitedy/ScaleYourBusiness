@@ -29,6 +29,7 @@ import { questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
 import type { ProfileSection } from "./sections";
 import { sectionOfFieldKey } from "./sections";
+import { fileCountWords } from "../uploads/kinds";
 
 function sectionFor(key: string): ProfileSection | null {
   try {
@@ -319,7 +320,11 @@ function named(value: unknown, names: EntityNames): unknown {
 export function displayValue(value: unknown, names: EntityNames = NO_NAMES): string | null {
   if (typeof value === "boolean") return value ? "yes" : "no";
   return (
-    scheduleWords(value) ?? goalWords(value) ?? siteCheckWords(value) ?? repr(named(value, names))
+    scheduleWords(value) ??
+    goalWords(value) ??
+    siteCheckWords(value) ??
+    fileCountWords(value) ??
+    repr(named(value, names))
   );
 }
 

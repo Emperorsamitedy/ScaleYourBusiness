@@ -50,6 +50,7 @@ import type {
   BasketWindow,
   ExternalProduct,
   Observation,
+  PricedItem,
   Provider,
   PullPage,
   StockRead,
@@ -466,6 +467,18 @@ export function parseWooStockProduct(value: unknown): WooStockProduct {
   };
 }
 
+/** Pure: a product's price in the shop's currency; null when either isn't clear (TASKS-TEDI 50). */
+export function wooPrice(price: string | null, currency: string | null): PricedItem["price"] {
+  if (price === null || currency === null) return null;
+  try {
+    const minor = decimalToMinor(price, currency);
+    return minor > 0 ? { amount_minor: minor, currency } : null;
+  } catch (error) {
+    if (error instanceof DecimalError) return null;
+    throw error;
+  }
+}
+
 /** Pure: one snapshot day's observations from the store's products. */
 export function aggregateWooStock(
   products: readonly WooStockProduct[],
@@ -642,6 +655,38 @@ export function createWooCommerceProvider(options: WooProviderOptions = {}): Pro
         if (lastPage || body.length === 0) return out;
       }
       throw new ProviderError("woocommerce: more products than one listing reads");
+    },
+
+    async listPriced(secret, hint, max): Promise<PricedItem[]> {
+      const cred = parseWooCredential(secret);
+      const out: PricedItem[] = [];
+      for (let page = 1; out.length < max; page += 1) {
+        const { body, totalPages } = await wooGet(ctx, cred, WOO_READ_ENDPOINTS.read_products, {
+          per_page: String(WOO_PAGE_SIZE),
+          page: String(page),
+        });
+        if (!Array.isArray(body)) {
+          throw new ProviderError("woocommerce: unexpected products response shape");
+        }
+        for (const item of body) {
+          const p = parseWooStockProduct(item);
+          const { status, type } = item as { status?: unknown; type?: unknown };
+          out.push({
+            ref: String(p.id),
+            title: p.name,
+            status: typeof status === "string" ? status : null,
+            price: wooPrice(p.price, hint.currency),
+            // WooCommerce gives a variable product its lowest variation's price.
+            from: type === "variable",
+          });
+        }
+        if (
+          body.length === 0 ||
+          (totalPages === null ? body.length < WOO_PAGE_SIZE : page >= totalPages)
+        )
+          break;
+      }
+      return out.slice(0, max);
     },
 
     async readStock(secret, now, hint): Promise<StockRead> {

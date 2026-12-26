@@ -101,8 +101,8 @@ To know when picking this up:
 - [ ] 46. "Leave this out" is kept like Skip and can be changed later
 - [x] 47. A way back out of "one more row", keeping the finished rows
 - [x] 48. Number keys on all options or on none
-- [ ] 49. File upload: drag and drop, and a button (Q14.1)
-- [ ] 50. "Check on my website" fills the product list
+- [x] 49. File upload: drag and drop, and a button (Q14.1)
+- [x] 50. "Check on my website" fills the product list
 - [~] 51. ScaleX researches advertising and industry restrictions itself
 - [ ] 52. The question stays while the right side scrolls
 - [x] 53. "Blended margin" in plain words, the gauge kept

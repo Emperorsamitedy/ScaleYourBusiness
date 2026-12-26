@@ -6143,3 +6143,76 @@ export const presenceSites = pgTable(
       .where(sql`taken_down_at IS NULL`),
   ],
 );
+
+// ── The person's own files, question 14.1 (TASKS-TEDI 49) ──
+//
+// One row per file kept in PRIVATE storage (lib/uploads). The row is written
+// before the upload may start (saved_at null) and settled once the store has
+// answered for what arrived. A row is the only way to a file: it names one
+// business, and every read and delete goes through it. When a row goes, by
+// hand or with its business, a trigger (migration 0135) puts its path in
+// uploaded_file_removals, and the bytes are deleted from there: a cascade
+// can't reach storage, and a file must never outlive its business.
+export const uploadedFiles = pgTable(
+  "uploaded_files",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** Server-chosen: uploads/<profile>/<32 hex>.<ext>. */
+    pathname: text("pathname").notNull(),
+    /** The file's own name, cleaned, for the person's list. */
+    name: text("name").notNull(),
+    content_type: text("content_type").notNull(),
+    /** What the browser declared; what the store holds, once saved. */
+    bytes: integer("bytes").notNull(),
+    /** The screen that already reads this kind of file ("stock", "bank_statement"), when one does. */
+    reader: text("reader"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    saved_at: timestamp("saved_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("uploaded_files_profile_idx").on(t.profile_id, t.created_at),
+    uniqueIndex("uploaded_files_pathname_uq").on(t.pathname),
+    check("uploaded_files_bytes_positive", sql`${t.bytes} > 0`),
+  ],
+);
+
+/** Paths whose bytes still have to leave storage. No business, no name: only the path. */
+export const uploadedFileRemovals = pgTable("uploaded_file_removals", {
+  pathname: text("pathname").primaryKey(),
+  queued_at: timestamp("queued_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+});
+
+// ── "Check on my website", question 3.1 (TASKS-TEDI 50) ──
+//
+// One row per reading of a business's products from its own site or its
+// connected shop. `products` is what was read, held only until the person
+// adds some of them or reads again: nothing in it is a fact about the
+// business. Adding takes the row once (used_at), so a second press can't
+// write the same products twice, and the facts' source address and time come
+// from here and never from the browser. The rows also count the day's reads.
+export const productReads = pgTable(
+  "product_reads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** "site", or the connected shop's provider id. */
+    source: text("source").notNull(),
+    /** The address that was read; null for a connected shop. */
+    url: text("url"),
+    /** { items, beyond, rest } (lib/site-products HeldRead). */
+    products: jsonb("products").$type<object>(),
+    read_at: timestamp("read_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    used_at: timestamp("used_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("product_reads_profile_idx").on(t.profile_id, t.read_at),
+    index("product_reads_at_idx").on(t.read_at),
+  ],
+);

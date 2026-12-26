@@ -215,6 +215,12 @@ export async function writeEntityRows(args: {
   currency: string;
   /** Where the rows were read from, for recon's confirmed rows (specs/recon-v1.md R1). */
   note?: string | null;
+  /**
+   * Products read from the business's site and ticked (TASKS-TEDI 50): written
+   * once every typed row is known to be good, ahead of them, with their own
+   * answer to the question. Returns the whole list so far.
+   */
+  read?: (typed: string[]) => Promise<{ entity_ids: string[]; added: number; detail: string[] }>;
 }): Promise<EntityWriteResult> {
   const prefix = args.question.writes_to.split(".")[0] ?? args.question.writes_to;
   const at = isoDateTime(new Date().toISOString());
@@ -279,6 +285,23 @@ export async function writeEntityRows(args: {
       if (estimate) estimated.add(key);
     }
     prepared.push({ row, values, estimated });
+  }
+
+  if (args.read) {
+    const typed = prepared.flatMap((p) =>
+      p.values.flatMap(([k, v]) => (NAME_KEYS.includes(k) && typeof v === "string" ? [v] : [])),
+    );
+    const read = await args.read(typed);
+    entityIds.push(...read.entity_ids);
+    detail.push(...read.detail);
+    if (prepared.length === 0) {
+      return {
+        entity_ids: entityIds,
+        rows_with_costs: 0,
+        detail,
+        noun: NOUNS[args.schemaKey] ?? "items",
+      };
+    }
   }
 
   for (const { row, values, estimated } of prepared) {

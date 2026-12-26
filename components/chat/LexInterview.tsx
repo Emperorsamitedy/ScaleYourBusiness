@@ -15,8 +15,8 @@
 //
 // Since 2026-11-20 nothing is sent to the form (the owner: "work on the
 // three things you said it doesn't do"): a date is typed here, a table is
-// built one row and one field at a time, and a file says what the form says,
-// since uploads are not open on either. The owner can ask from another part,
+// built one row and one field at a time, and files are given in the same
+// place as on the form (components/intake/FileUpload). The owner can ask from another part,
 // change an answer given in this sitting, and settle two answers that
 // disagree, all in the conversation.
 
@@ -42,6 +42,9 @@ import {
   leftInArea,
   openCount,
 } from "../intake/record";
+import { FileUpload } from "../intake/FileUpload";
+import type { PickedProducts } from "../intake/SiteProducts";
+import { SiteProducts } from "../intake/SiteProducts";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
@@ -341,6 +344,29 @@ function Answerer({
   );
 }
 
+/** Files, the form's own way of giving them; Next once at least one is saved. */
+function FilesAnswer({ busy, onDone }: { busy: boolean; onDone: (said: string) => void }) {
+  const { tr: it } = useTr("intake");
+  const [files, setFiles] = useState({ saved: 0, busy: false });
+  return (
+    <>
+      <FileUpload onFiles={setFiles} />
+      {files.saved > 0 && (
+        <p className="lxi-row">
+          <button
+            type="button"
+            className="act solid"
+            disabled={busy || files.busy}
+            onClick={() => onDone(it("files.count", { count: files.saved }))}
+          >
+            {it("question.next")}
+          </button>
+        </p>
+      )}
+    </>
+  );
+}
+
 /**
  * A table (what the business sells, its suppliers), built in the
  * conversation: Lex asks one row's fields one at a time, then whether there
@@ -356,7 +382,7 @@ function RowsAnswer({
   question: IntakeQuestion;
   busy: boolean;
   /** The finished rows as the endpoint takes them, and their names for the conversation. */
-  onRows: (rows: Record<string, unknown>[], said: string) => void;
+  onRows: (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => void;
 }) {
   const { tr, locale } = useTr("chat");
   const { tr: it } = useTr("intake");
@@ -401,9 +427,25 @@ function RowsAnswer({
   const between = draft.current === null;
   const isAnchor = asked?.key === plan.anchor.key && draft.editing === null;
   const leave = () => setDraft((d) => (d ? fieldAnswered(d, plan, undefined) : d));
+  const rowNames = draft.rows
+    .map((row) => rowWords([plan.anchor], row, say)[0] ?? "")
+    .filter((name) => name !== "");
 
   return (
     <div className="lxi-table">
+      {question.entity_schema === "offer" && (
+        // Out of the way while a row is half told: adding then would drop it.
+        <div hidden={Object.keys(draft.current ?? {}).length > 0}>
+          <SiteProducts
+            currency={question.currency}
+            typed={rowNames}
+            busy={busy}
+            onAdd={(products, count) =>
+              onRows(draft.rows, [...rowNames, it("site.added", { count })].join(", "), products)
+            }
+          />
+        </div>
+      )}
       {draft.rows.length > 0 && (
         <ol className="lxi-rows">
           {draft.rows.map((row, i) => (
@@ -495,15 +537,7 @@ function RowsAnswer({
             type="button"
             className="act solid"
             disabled={busy || draft.rows.length === 0}
-            onClick={() =>
-              onRows(
-                draft.rows,
-                draft.rows
-                  .map((row) => rowWords([plan.anchor], row, say)[0] ?? "")
-                  .filter((name) => name !== "")
-                  .join(", "),
-              )
-            }
+            onClick={() => onRows(draft.rows, rowNames.join(", "))}
           >
             {tr("interview.rowsDone")}
           </button>
@@ -733,12 +767,12 @@ export function LexInterview({
     );
   };
 
-  const answerRows = (rows: Record<string, unknown>[], said: string) => {
+  const answerRows = (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => {
     if (!question) return;
     const q = question;
     void call<AnswerResponse>(
       "/api/intake",
-      json("PATCH", { question_id: q.id, rows }),
+      json("PATCH", { question_id: q.id, rows, products }),
       "error.record",
       (next) => {
         keep(q, said, true);
@@ -882,13 +916,11 @@ export function LexInterview({
           {kind === "rows" ? (
             <RowsAnswer key={question.id} question={question} busy={busy} onRows={answerRows} />
           ) : kind === "file" ? (
-            // Uploads are not open on the form either: the same words, and the two answers below.
-            <>
-              <p className="lxi-meta">{it("question.fileStub")}</p>
-              <p className="lxi-meta cap1">
-                {question.allow_unknown ? it("question.fileUnknown") : it("question.fileSkip")}
-              </p>
-            </>
+            <FilesAnswer
+              key={question.id}
+              busy={busy}
+              onDone={(said) => answer({ kind: "value", wire: null }, said)}
+            />
           ) : kind === "form" ? (
             <p className="lxi-row">
               <span className="lxi-meta">{tr("interview.onForm")}</span>

@@ -61,6 +61,7 @@ const GOOD: ReadinessEnv = {
   META_OAUTH_REDIRECT_URI: "https://app.syb.example/api/connections/meta/callback",
   META_ACCESS_LEVEL: "standard",
   BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_x",
+  PRIVATE_BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_y",
   STRIPE_SECRET_KEY: "sk_test_abc",
   STRIPE_WEBHOOK_SECRET: "whsec_stripe",
 };
@@ -869,6 +870,12 @@ describe("Meta", () => {
   it("BLOB_READ_WRITE_TOKEN: present is READY, absent is MISSING", () => {
     expect(status(GOOD, "BLOB_READ_WRITE_TOKEN")).toBe("ready");
     expect(status({ ...GOOD, BLOB_READ_WRITE_TOKEN: "" }, "BLOB_READ_WRITE_TOKEN")).toBe("missing");
+  });
+
+  it("PRIVATE_BLOB_READ_WRITE_TOKEN: the interview's files need their own store", () => {
+    const key = "PRIVATE_BLOB_READ_WRITE_TOKEN";
+    expect(status(GOOD, key)).toBe("ready");
+    expect(status({ ...GOOD, [key]: "" }, key)).toBe("missing");
   });
 });
 

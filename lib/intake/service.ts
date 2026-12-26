@@ -81,6 +81,9 @@ import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldRecordRow } from "../profile/field-codec";
 import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
+import { addReadProducts } from "../site-products/products";
+import { filesAnswer } from "../uploads/files";
+import { fileCountWords } from "../uploads/kinds";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
 import {
@@ -130,6 +133,7 @@ export type IntakeErrorCode =
   | "no_answer_to_reopen"
   | "rows_range"
   | "not_entity"
+  | "read_gone"
   | "unknown_field"
   | "finding_not_open"
   | "invalid";
@@ -1121,6 +1125,16 @@ export async function submitAnswer(
   } else if (action.kind === "skip") {
     status = "skipped";
     display = "Skipped for now";
+  } else if (spec.type === "file") {
+    // The answer is the files this business has saved, never a list the
+    // browser sends (TASKS-TEDI 49). None saved is not an answer.
+    const files = await filesAnswer(profileId);
+    if (files === null) {
+      throw new IntakeError("no file has been saved yet", 422, "needs_answer");
+    }
+    status = "answered";
+    value = files;
+    display = fileCountWords(files) ?? "";
   } else {
     const coerced = coerceParsedValue(
       spec,
@@ -1229,9 +1243,15 @@ export async function submitEntities(
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
   /** note is server-only (recon R1), never from the wire; since: as in submitAnswer. */
-  opts: { note?: string; since?: string | undefined } = {},
+  opts: {
+    note?: string;
+    since?: string | undefined;
+    /** Ticked from a reading of the business's site (TASKS-TEDI 50), with or without typed rows. */
+    products?: { read_id?: unknown; picks?: unknown } | undefined;
+  } = {},
 ): Promise<AnswerResponse> {
-  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
+  const fromSite = opts.products;
+  if (!Array.isArray(rows) || rows.length < (fromSite ? 0 : 1) || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
       min: 1,
       max: 20,
@@ -1256,6 +1276,9 @@ export async function submitEntities(
   if (spec.type !== "entity_list" || !spec.entity_schema) {
     throw new IntakeError("not an entity question", 422, "not_entity");
   }
+  if (fromSite && spec.entity_schema !== "offer") {
+    throw new IntakeError("only products are read from a site", 422, "not_entity");
+  }
   const currency = await reportingCurrency(profileId);
   const fields = await loadEntityFields(
     spec.entity_schema,
@@ -1272,6 +1295,20 @@ export async function submitEntities(
       rows,
       currency,
       note: opts.note ?? null,
+      ...(fromSite
+        ? {
+            read: (typed: string[]) =>
+              addReadProducts({
+                profileId,
+                writesTo: question.writes_to,
+                readId: fromSite.read_id,
+                picks: fromSite.picks,
+                typed,
+                price: fields.find((f) => f.key === "price")?.input ?? null,
+                currency,
+              }),
+          }
+        : {}),
     });
     const chip: IntakeChip = {
       question_id: question.id,

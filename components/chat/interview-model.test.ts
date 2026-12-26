@@ -40,7 +40,7 @@ describe("how a question is answered in the conversation", () => {
     expect(answerKind(q("money"))).toBe("amount");
   });
 
-  it("types a date, builds a table row by row, and says a file cannot be given yet", () => {
+  it("types a date, builds a table row by row, and takes files", () => {
     expect(answerKind(q("date"))).toBe("date");
     expect(answerKind(q("entity_list"))).toBe("rows");
     expect(answerKind(q("file"))).toBe("file");

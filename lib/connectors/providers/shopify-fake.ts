@@ -467,6 +467,32 @@ export function fakeShopify(options: FakeShopifyOptions = {}): FakeShopify {
       });
     }
 
+    if (query?.startsWith("query PricedProducts")) {
+      const after = variables["after"];
+      const from = typeof after === "string" ? Number(after) : 0;
+      const page = products.slice(from, from + 50);
+      const next = from + page.length;
+      return shopifyJson(200, {
+        data: {
+          products: {
+            nodes: page.map((p, i) => ({
+              id: p.id,
+              title: p.title,
+              status: p.status,
+              priceRangeV2: {
+                minVariantPrice: { amount: `${10 + from + i}.5`, currencyCode: "EUR" },
+                maxVariantPrice: { amount: `${10 + from + i}.${i === 0 ? "9" : "5"}` },
+              },
+            })),
+            pageInfo: {
+              hasNextPage: next < products.length,
+              endCursor: next < products.length ? String(next) : null,
+            },
+          },
+        },
+      });
+    }
+
     if (query?.startsWith("query Products")) {
       const after = variables["after"];
       const from = typeof after === "string" ? Number(after) : 0;

@@ -23,6 +23,7 @@ import { toDecimalString } from "@/lib/core/money";
 import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
+import { fileIdsOf } from "@/lib/uploads/kinds";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
 import type { Tr } from "./words";
@@ -237,6 +238,11 @@ export function factValue(
     typeof v === "object" && v !== null ? (v as { entity_ids?: unknown }).entity_ids : null;
   if (Array.isArray(ids)) {
     const w = tr("fact.entityCount", { count: ids.length });
+    return { text: w, full: w, figure: false };
+  }
+  const fileIds = fileIdsOf(v);
+  if (fileIds !== null) {
+    const w = tr("files.count", { count: fileIds.length });
     return { text: w, full: w, figure: false };
   }
   // A date in the person's own writing, as precise as it is ("1 Mar 2019", "Mar 2019").

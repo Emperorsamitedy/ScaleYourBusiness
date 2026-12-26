@@ -67,6 +67,8 @@ export const RESEARCH_WORKLOADS = {
   discovery: "research_discovery",
   /** Recon: reading the owner's own pages into proposed answers (specs/recon-v1.md R5). */
   recon: "intake_recon",
+  /** "Check on my website": one call, only for a site that declares no products (lib/site-products). */
+  products: "site_products",
 } as const;
 
 /**

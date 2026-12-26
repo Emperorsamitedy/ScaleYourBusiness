@@ -2,7 +2,12 @@
 // read process.env directly outside this file. Missing required variables
 // throw at first access, not at the point of use three modules later.
 
-type RequiredKey = "DATABASE_URL" | "ANTHROPIC_API_KEY" | "CONNECTOR_KEY" | "BLOB_READ_WRITE_TOKEN";
+type RequiredKey =
+  | "DATABASE_URL"
+  | "ANTHROPIC_API_KEY"
+  | "CONNECTOR_KEY"
+  | "BLOB_READ_WRITE_TOKEN"
+  | "PRIVATE_BLOB_READ_WRITE_TOKEN";
 
 /**
  * Thrown by a required `env.*` getter. Named so a route can tell "this
@@ -54,6 +59,12 @@ export const env: Record<RequiredKey, string> = {
   get BLOB_READ_WRITE_TOKEN() {
     return read("BLOB_READ_WRITE_TOKEN");
   },
+  // TASKS-TEDI 49: a second Blob store, made PRIVATE, for the files people
+  // give on question 14.1. A store is public or private as a whole, so the
+  // public one above can never hold them.
+  get PRIVATE_BLOB_READ_WRITE_TOKEN() {
+    return read("PRIVATE_BLOB_READ_WRITE_TOKEN");
+  },
 };
 
 /**
@@ -70,6 +81,11 @@ export type EnvSource = Readonly<Record<string, string | undefined>>;
  */
 export function blobTokenSet(source: EnvSource = process.env): boolean {
   return (source.BLOB_READ_WRITE_TOKEN?.trim() ?? "") !== "";
+}
+
+/** TASKS-TEDI 49: is the private Blob store for people's own files set up? */
+export function privateBlobTokenSet(source: EnvSource = process.env): boolean {
+  return (source.PRIVATE_BLOB_READ_WRITE_TOKEN?.trim() ?? "") !== "";
 }
 
 /**
