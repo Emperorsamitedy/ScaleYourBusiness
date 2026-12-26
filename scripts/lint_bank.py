@@ -55,15 +55,25 @@ HELP_MAX = 270
 HELP_MAX_OVERLAY = 360
 
 
+# A dot after one of these ends nothing, unless a capital follows it ("etc. Then").
+ABBREVIATION = re.compile(
+    r"(?:^|\W)(?:approx|etc|incl|vs|bzw|ca|evtl|ggf|inkl|usw|aprox|ej|máx|mín|núm|env|kb|ill|pl|"
+    r"stb|др|пр|руб|тыс|lun|mar|mié|jue|vie|sáb|dom|mer|jeu|ven|sam|dim|\d+)$",
+    re.IGNORECASE,
+)
+
+
 def sentence_count(text):
     """How many sentences a text has, in any of the seven languages.
 
-    One ends at . ! ? before a capital or the end of the text, or at 。！？
-    anywhere. A single letter before the dot is an abbreviation ("z. B."), and
-    a dot before a small letter or a figure ends nothing ("e.g. a", "kb. 40").
+    One ends at . ! ? before a space or the end of the text, or at 。！？
+    anywhere. What follows may be a capital, a figure or a small letter
+    ("eBay …"). Not ends: a single letter before the dot ("z. B."), a known
+    abbreviation or an ordinal before a small letter or a figure ("kb. 40",
+    "2. day"), and a mark closing a quotation inside a sentence that goes on.
     """
     count = 0
-    for m in re.finditer(r"[.!?…。！？]+[\"'”’»“)）]*", text):
+    for m in re.finditer(r"[.!?…。！？]+(?:[\u00a0\u202f]?[\"'”’»“)）])*", text):
         rest = text[m.end() :]
         if not rest.strip():
             count += 1
@@ -77,8 +87,21 @@ def sentence_count(text):
         if m.group()[0] == "." and re.search(r"(?:^|\W)[^\W\d_]$", text[: m.start()]):
             continue
         following = rest.lstrip().lstrip("\"'“„«‘¿¡(\u00a0\u202f")
-        count += rest[0].isspace() and following[:1].isupper()
+        if not rest[0].isspace():
+            continue
+        if not following[:1].isupper():
+            quoted = m.group()[-1] not in ".!?…"
+            if quoted or m.group()[0] == "…" or ABBREVIATION.search(text[: m.start()]):
+                continue
+        count += 1
     return count
+
+
+def english_help(spec):
+    """The English words behind an "i", or None when there are none or they aren't {"en": text}."""
+    help_text = spec.get("help_text")
+    text = help_text.get("en") if isinstance(help_text, dict) else None
+    return text if isinstance(text, str) and text.strip() else None
 
 
 def help_problems(text, prompt, sentences, longest):
@@ -309,8 +332,8 @@ def lint(bank):
         else:
             check_prompt_matches_input(prompt["en"], q["input"], label)
 
-        text = (q.get("help_text") or {}).get("en")
-        if not isinstance(text, str) or not text.strip():
+        text = english_help(q)
+        if text is None:
             issues["missing_help_text"].append(label)
         else:
             asked = prompt.get("en") if isinstance(prompt, dict) else None
@@ -321,8 +344,10 @@ def lint(bank):
     for name, schema in schemas.items():
         for f in schema["fields"]:
             check_input(f["input"], f"{name}.{f['key']}")
-            text = (f.get("help_text") or {}).get("en")
-            if text:
+            text = english_help(f)
+            if text is None and f.get("help_text") is not None:
+                issues["missing_help_text"].append(f"{name}.{f['key']}")
+            if text is not None:
                 for kind, detail in help_problems(text, None, FIELD_HELP_SENTENCES, HELP_MAX):
                     issues[kind].append(f"{name}.{f['key']}: {detail}")
 
@@ -388,16 +413,16 @@ def translatable(bank):
     for q in bank["questions"]:
         qid = q["id"]
         out[f"questions/{qid}/prompt"] = q["prompt"]["en"]
-        if isinstance(q.get("help_text"), dict) and q["help_text"].get("en"):
-            out[f"questions/{qid}/help_text"] = q["help_text"]["en"]
+        if english_help(q):
+            out[f"questions/{qid}/help_text"] = english_help(q)
         for code, text in (q["input"].get("option_labels") or {}).items():
             out[f"questions/{qid}/option_labels/{code}"] = text["en"]
     for name, schema in bank["entity_schemas"].items():
         out[f"entity_schemas/{name}/label"] = schema["label"]["en"]
         for f in schema["fields"]:
             out[f"entity_schemas/{name}/fields/{f['key']}"] = f["prompt"]["en"]
-            if (f.get("help_text") or {}).get("en"):
-                out[f"entity_schemas/{name}/field_help/{f['key']}"] = f["help_text"]["en"]
+            if english_help(f):
+                out[f"entity_schemas/{name}/field_help/{f['key']}"] = english_help(f)
     for vid, codes in bank["vocabularies"].items():
         for code in codes:
             out[f"vocabularies/{vid}/{code}"] = humanize(code)

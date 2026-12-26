@@ -284,7 +284,7 @@
     },
     "4.1": {
       "prompt": "Kommt derzeit Geld in das Unternehmen?",
-      "help_text": "Ja, wenn Ihnen Kunden zurzeit Geld zahlen, auch wenn noch kein Gewinn übrig bleibt. Kredite, Fördergelder und eigenes Erspartes zählen nicht. „Früher ja“ heißt, es gab Verkäufe, aber jetzt keine mehr, „Noch nicht gestartet“ heißt, es gab noch nie welche."
+      "help_text": "Ja, wenn Ihnen Kunden zurzeit Geld zahlen, auch wenn noch kein Gewinn übrig bleibt. Kredite, Fördergelder und eigenes Erspartes zählen nicht. Wählen Sie „Nein“, wenn Sie schon eröffnet haben, aber noch niemand bezahlt hat, „Früher ja“, wenn es keine Verkäufe mehr gibt, und „Noch nicht gestartet“ nur, wenn Sie noch nicht eröffnet haben."
     },
     "4.1a": {
       "prompt": "Wie viel Geld bringen Ihre Verkäufe ungefähr pro Monat ein, vor Abzug aller Kosten?",
@@ -328,7 +328,7 @@
     },
     "4.2b": {
       "prompt": "Welche Firma wickelt Ihre Onlinezahlungen ab?",
-      "help_text": "Die Firma, die das Geld annimmt, wenn jemand online bezahlt, und es dann an Ihre Bank weiterleitet. Die Bank selbst ist nicht gemeint. Nutzen Sie mehrere, wählen Sie die, über die das meiste Geld läuft."
+      "help_text": "Die Firma, die das Geld annimmt, wenn jemand online bezahlt, und es dann an Ihre Bank weiterleitet. Geht das Geld ohne eine solche Firma direkt auf Ihr Bankkonto, wählen Sie „Nur über die Bank“. Nutzen Sie mehrere, wählen Sie die, über die das meiste Geld läuft."
     },
     "4.2c": {
       "prompt": "Wie sieht Ihre Regelung für Rückerstattungen aus?",
@@ -376,7 +376,7 @@
     },
     "5.4": {
       "prompt": "Können Sie Finanzunterlagen hochladen? Umsatzberichte, eine Gewinn- und Verlustrechnung oder eine Preisliste.",
-      "help_text": "Jede Datei mit echten Zahlen hilft, auch eine ältere oder das Foto einer Seite. Eine Gewinn- und Verlustrechnung zeigt, was in einem Jahr eingenommen und ausgegeben wurde; Sie bekommen sie von Ihrem Steuerberater. Haben Sie nichts dergleichen, überspringen Sie die Frage."
+      "help_text": "Jede Datei mit echten Zahlen hilft, auch eine ältere oder das Foto einer Seite. Eine Gewinn- und Verlustrechnung zeigt, was in einem Jahr eingenommen und ausgegeben wurde; Sie bekommen sie von Ihrem Steuerberater. Haben Sie nichts dergleichen, gehen Sie einfach weiter."
     },
     "6.1a": {
       "prompt": "Verkaufen Sie an Privatpersonen, an Unternehmen oder an beide?",
@@ -546,11 +546,11 @@
     },
     "9.1c": {
       "prompt": "Was geht am häufigsten schief?",
-      "help_text": "Gemeint ist, was immer wieder schiefgeht, nicht das Schlimmste, das je passiert ist. Zum Beispiel verspätete Lieferungen, doppelt vergebene Termine oder eine Maschine, die ständig stehen bleibt. Fällt Ihnen nichts ein, wählen Sie „Nicht sicher“."
+      "help_text": "Gemeint ist, was immer wieder schiefgeht, nicht das Schlimmste, das je passiert ist. Zum Beispiel verspätete Lieferungen, doppelt vergebene Termine oder eine Maschine, die ständig stehen bleibt. Geht nichts regelmäßig schief, schreiben Sie das."
     },
     "9.2": {
       "prompt": "Wer arbeitet im Unternehmen, und mit welchen Aufgaben?",
-      "help_text": "Eine Zeile pro Person, oder pro Tätigkeit, wenn mehrere dasselbe machen. Tragen Sie auch sich selbst ein und Freiberufler, die regelmäßig für Sie arbeiten. Statt des Namens können Sie die Tätigkeit angeben."
+      "help_text": "Eine Zeile pro Person, auch wenn mehrere dasselbe machen. Tragen Sie auch sich selbst ein und Freiberufler, die regelmäßig für Sie arbeiten. Die Tätigkeit genügt, ein Name ist nicht nötig."
     },
     "9.2b": {
       "prompt": "Womit verbringen Sie persönlich die meiste Zeit?",
@@ -606,7 +606,7 @@
     },
     "10.4b": {
       "prompt": "Könnten Sie die Zahlen, die Sie festhalten, als Datei speichern, zum Beispiel als Tabelle, und bei ScaleX hochladen?",
-      "help_text": "Ja, wenn die Zahlen in einem Programm stehen, das sie als Datei speichern kann, oder wenn Sie sie in eine Tabelle abtippen könnten. Nein, wenn es sie nur auf Papier gibt. Ich frage nur, ob es möglich wäre: Hochladen müssen Sie jetzt nichts."
+      "help_text": "Ja, wenn die Zahlen in einem Programm stehen, das sie als Datei speichern kann, oder wenn Sie sie in eine Tabelle abtippen könnten. Nein, wenn es sie nur auf Papier gibt und Sie sie nicht abtippen könnten. Ich frage nur, ob es möglich wäre: Hochladen müssen Sie jetzt nichts."
     },
     "11.1a": {
       "prompt": "In welcher Rechtsform ist das Unternehmen angemeldet?",
@@ -646,7 +646,7 @@
     },
     "11.3": {
       "prompt": "Welche Regeln schränken ein, was Sie verkaufen oder wie Sie werben dürfen, falls es welche gibt?",
-      "help_text": "Gesetze oder Regeln einer Plattform, die Ihnen beim Verkauf oder in der Werbung etwas verbieten oder einschränken. Zum Beispiel Altersgrenzen, Aussagen zur Gesundheit oder Produkte mit besonderen Vorschriften. Sind Ihnen keine bekannt, wählen Sie „Nicht sicher“."
+      "help_text": "Gesetze oder Regeln einer Plattform, die Ihnen beim Verkauf oder in der Werbung etwas verbieten oder einschränken. Zum Beispiel Altersgrenzen, Aussagen zur Gesundheit oder Produkte mit besonderen Vorschriften. Gibt es keine, schreiben Sie das; „Nicht sicher“ wählen Sie nur, wenn Sie es nicht wissen."
     },
     "12.1": {
       "prompt": "Wer sind Ihre wichtigsten Wettbewerber?",
@@ -662,7 +662,7 @@
     },
     "12.2c": {
       "prompt": "Was machen Ihre Wettbewerber eindeutig besser als Sie?",
-      "help_text": "Seien Sie ehrlich, das sehen nur Sie. Denken Sie an einen Kunden, der gewechselt hat: Was hat er dort bekommen, einen niedrigeren Preis, eine schnellere Lieferung, eine schönere Website? Fällt Ihnen nichts ein, wählen Sie „Nicht sicher“."
+      "help_text": "Eine ehrliche Antwort hilft hier am meisten. Denken Sie an einen Kunden, der gewechselt hat: Was hat er dort bekommen, einen niedrigeren Preis, eine schnellere Lieferung, eine schönere Website? Gibt es nichts, schreiben Sie das."
     },
     "12.3a": {
       "prompt": "Wächst die Nachfrage in Ihrem Markt, ist sie stabil oder schrumpft sie?",
@@ -702,11 +702,11 @@
     },
     "13.5": {
       "prompt": "Was sollte das Unternehmen niemals tun, unabhängig von den Ergebnissen?",
-      "help_text": "Daran halte ich mich als feste Grenze. Es kann um Ton, Methoden, Plattformen oder Rabatte gehen, zum Beispiel „nie mit Angst verkaufen“ oder „nie unter 20 gehen“. Gibt es nichts, überspringen Sie die Frage."
+      "help_text": "Daran halte ich mich als feste Grenze. Es kann um Ton, Methoden, Plattformen oder Rabatte gehen, zum Beispiel „nie mit Angst verkaufen“ oder „nie unter 20 gehen“. Gibt es nichts, schreiben Sie das."
     },
     "14.1": {
       "prompt": "Laden Sie alles hoch, was Sie bereits haben und was nützlich sein könnte.",
-      "help_text": "Fotos, ein Logo, Videos, Preislisten, Bewertungen oder Berichte: alles, was Sie haben, ob fertig oder nicht. Je mehr Material da ist, desto besser wird später die Arbeit. Sie können jederzeit etwas nachreichen; haben Sie jetzt nichts, gehen Sie einfach weiter."
+      "help_text": "Fotos, ein Logo, Videos, Preislisten, Bewertungen oder Berichte: alles, was Sie haben, ob fertig oder nicht. Je mehr Material da ist, desto besser wird später die Arbeit. Haben Sie jetzt nichts, gehen Sie einfach weiter."
     },
     "14.1b": {
       "prompt": "Was davon haben Sie zur Verfügung, auch wenn es noch nicht hochgeladen ist?",
@@ -820,7 +820,7 @@
         "replaceability": "Wie leicht könnte jemand anderes diese Arbeit übernehmen?"
       },
       "field_help": {
-        "engagement": "„Angestellt“ heißt, die Person bekommt von Ihnen Gehalt. Wer „Auf Auftragsbasis“ oder „Freiberuflich“ arbeitet, schreibt Ihnen Rechnungen, eine „Agentur“ ist eine beauftragte Firma, und „Partner/in“ heißt, der Person gehört ein Teil des Unternehmens.",
+        "engagement": "„Inhaber/in“ sind Sie selbst, „Partner/in“ heißt, der Person gehört ein Teil des Unternehmens. „Angestellt“ heißt, die Person bekommt von Ihnen Gehalt. Wer „Auf Auftragsbasis“ oder „Freiberuflich“ arbeitet, schreibt Ihnen Rechnungen, und eine „Agentur“ ist eine beauftragte Firma.",
         "cost_monthly": "Die gesamten Kosten für das Unternehmen: der Lohn plus die Steuern und Abgaben, die Sie darauf zahlen, nicht nur, was bei der Person ankommt.",
         "replaceability": "Stellen Sie sich vor, die Person fällt zwei Wochen aus. „Niemand sonst könnte es“ heißt, ihre Arbeit bliebe liegen."
       }

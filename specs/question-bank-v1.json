@@ -1183,7 +1183,7 @@
             "en": "Employee, contractor or something else?"
           },
           "help_text": {
-            "en": "\"Employee\" is on your payroll. \"Contractor\" and \"Freelancer\" send you an invoice, \"Agency\" is a company you hire, and \"Partner\" owns part of the business."
+            "en": "\"Owner\" is you, and \"Partner\" owns part of the business with you. \"Employee\" is on your payroll. \"Contractor\" and \"Freelancer\" send you an invoice, and \"Agency\" is a company you hire."
           },
           "input": {
             "type": "single_select",
@@ -4034,7 +4034,7 @@
         "en": "Is money coming into the business at the moment?"
       },
       "help_text": {
-        "en": "Yes if customers are paying you these days, even if you're not making a profit yet. Loans, grants and your own savings don't count. Choose \"Previously\" if you used to have sales and they've stopped, and \"Not launched\" if you've never had any."
+        "en": "Yes if customers are paying you these days, even with no profit yet. Loans, grants and your own savings don't count. Choose \"No\" if you're open but nobody has paid you yet, \"Previously\" if sales have stopped, and \"Not launched\" only if you haven't opened yet."
       },
       "input": {
         "type": "single_select",
@@ -4381,7 +4381,7 @@
         "en": "Which company processes your online payments?"
       },
       "help_text": {
-        "en": "The company that takes the money when someone pays online and then sends it to your bank. It isn't the bank itself. If you use several, choose the one most of the money goes through."
+        "en": "The company that takes the money when someone pays online and then sends it to your bank. If the money goes straight to your bank with no company in between, choose \"Bank transfer only\". If you use several, choose the one most of the money goes through."
       },
       "input": {
         "type": "single_select",
@@ -4708,7 +4708,7 @@
         "en": "Can you upload any financial records? Revenue reports, a profit and loss statement, or a pricing sheet."
       },
       "help_text": {
-        "en": "Any file with real figures helps, even an old one or a photo of a page. A profit and loss statement is the yearly summary of what came in and what went out, and your accountant can give you one. If you have nothing, skip this one."
+        "en": "Any file with real figures helps, even an old one or a photo of a page. A profit and loss statement is the yearly summary of what came in and what went out, and your accountant can give you one. If you have nothing, just move on."
       },
       "input": {
         "type": "file",
@@ -5979,7 +5979,7 @@
         "en": "What goes wrong most often?"
       },
       "help_text": {
-        "en": "The thing that keeps going wrong, not the biggest thing that ever did. For example late deliveries, double bookings or a machine that stops. If nothing comes to mind, choose \"Not sure\"."
+        "en": "The thing that keeps going wrong, not the biggest thing that ever did. For example late deliveries, double bookings or a machine that stops. If nothing keeps going wrong, say so."
       },
       "input": {
         "type": "long_text",
@@ -6055,7 +6055,7 @@
         "en": "Who works in the business and what do they do?"
       },
       "help_text": {
-        "en": "One row for each person, or for each job if several people do the same one. Include yourself, and freelancers who work with you regularly. You can write the job instead of the name."
+        "en": "One row for each person, even if several do the same job. Include yourself, and freelancers who work with you regularly. The job is enough, no name is needed."
       },
       "input": {
         "type": "entity_list",
@@ -6639,7 +6639,7 @@
         "en": "Could you save the numbers you track as a file, such as a spreadsheet, and upload it to ScaleX?"
       },
       "help_text": {
-        "en": "Yes if they are in a program that can save or download them as a file, or you could type them into a spreadsheet. No if they exist only on paper. I'm only asking if it's possible: nothing has to be uploaded now."
+        "en": "Yes if they are in a program that can save or download them as a file, or you could type them into a spreadsheet. No if they're only on paper and you couldn't type them in. I'm only asking if it's possible: nothing has to be uploaded now."
       },
       "input": {
         "type": "boolean",
@@ -6867,7 +6867,7 @@
         "en": "Which rules limit what you can sell or how you can advertise, if any?"
       },
       "help_text": {
-        "en": "Laws, or the rules of a platform, that forbid or limit something you sell or say. For example age limits, health claims or regulated products. If you know of none, choose \"Not sure\"."
+        "en": "Laws, or the rules of a platform, that forbid or limit something you sell or say. For example age limits, health claims or regulated products. If there are none, say so; choose \"Not sure\" only if you don't know."
       },
       "input": {
         "type": "long_text",
@@ -6949,7 +6949,7 @@
         "en": "What do your competitors clearly do better than you?"
       },
       "help_text": {
-        "en": "Be honest, only you see it. Think of what a customer who left you got there: a lower price, faster delivery, a nicer website. If you can't name anything, choose \"Not sure\"."
+        "en": "An honest answer helps most here. Think of what a customer who left you got there: a lower price, faster delivery, a nicer website. If there's nothing, say so."
       },
       "input": {
         "type": "long_text",
@@ -7279,7 +7279,7 @@
         "en": "What would you never want the business to do, regardless of results?"
       },
       "help_text": {
-        "en": "I'll treat these as hard limits. They can be about tone, tactics, platforms or discounts, for example \"never use fear to sell\" or \"never go below 20\". If you have none, skip this one."
+        "en": "I'll treat these as hard limits. They can be about tone, tactics, platforms or discounts, for example \"never use fear to sell\" or \"never go below 20\". If you have none, say so."
       },
       "input": {
         "type": "long_text",
@@ -7298,7 +7298,7 @@
         "en": "Upload anything you already have that could be useful."
       },
       "help_text": {
-        "en": "Photos, a logo, videos, price lists, reviews or reports: anything you have, finished or not. More material means better work later. You can add more at any time, so if there's nothing now, just move on."
+        "en": "Photos, a logo, videos, price lists, reviews or reports: anything you have, finished or not. More material means better work later. If there's nothing now, just move on."
       },
       "input": {
         "type": "file",

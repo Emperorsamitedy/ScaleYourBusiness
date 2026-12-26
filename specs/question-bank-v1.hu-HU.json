@@ -284,7 +284,7 @@
     },
     "4.1": {
       "prompt": "Jelenleg érkezik pénz a vállalkozásba?",
-      "help_text": "Igen, ha mostanában fizetnek Önnek az ügyfelek, akkor is, ha még nincs nyeresége. A hitel, a pályázati pénz és a saját megtakarítás nem számít. A „Korábban igen” akkor jó válasz, ha voltak eladásai, de megszűntek, a „Még nem indult el” pedig akkor, ha még soha nem voltak."
+      "help_text": "Igen, ha mostanában fizetnek Önnek az ügyfelek, akkor is, ha még nincs nyeresége. A hitel, a pályázati pénz és a saját megtakarítás nem számít. Ha már megnyitott, de még senki sem fizetett, a „Nem” a jó válasz; ha voltak eladásai, de megszűntek, a „Korábban igen”; a „Még nem indult el” csak akkor, ha még nem nyitott meg."
     },
     "4.1a": {
       "prompt": "Nagyjából mennyi pénzt hoznak havonta az eladásai, a költségek levonása előtt?",
@@ -328,7 +328,7 @@
     },
     "4.2b": {
       "prompt": "Melyik cég kezeli az online fizetéseit?",
-      "help_text": "Az a cég, amely átveszi a pénzt, amikor valaki online fizet, majd továbbküldi az Ön bankszámlájára. Nem maga a bank. Ha többet is használ, azt válassza, amelyiken a legtöbb pénz megy át."
+      "help_text": "Az a cég, amely átveszi a pénzt, amikor valaki online fizet, majd továbbküldi az Ön bankszámlájára. Ha nincs ilyen cég, és a pénz egyenesen a bankszámlájára érkezik, válassza a „Csak bankon keresztül” lehetőséget. Ha többet is használ, azt válassza, amelyiken a legtöbb pénz megy át."
     },
     "4.2c": {
       "prompt": "Mi a visszatérítési szabályzata?",
@@ -376,7 +376,7 @@
     },
     "5.4": {
       "prompt": "Fel tud tölteni pénzügyi kimutatásokat? Árbevételi jelentéseket, eredménykimutatást vagy árlistát.",
-      "help_text": "Bármilyen fájl segít, amelyben valódi számok vannak, akár egy régi, akár egy lap fotója is. Az eredménykimutatás az éves bevételek és kiadások összesítése, a könyvelőjétől el tudja kérni. Ha nincs semmije, hagyja ki ezt a kérdést."
+      "help_text": "Bármilyen fájl segít, amelyben valódi számok vannak, akár egy régi, akár egy lap fotója is. Az eredménykimutatás az éves bevételek és kiadások összesítése, a könyvelőjétől el tudja kérni. Ha nincs semmije, lépjen tovább."
     },
     "6.1a": {
       "prompt": "Magánszemélyeknek, vállalkozásoknak, vagy mindkettőnek értékesít?",
@@ -546,11 +546,11 @@
     },
     "9.1c": {
       "prompt": "Mi szokott a leggyakrabban félremenni?",
-      "help_text": "Ami újra meg újra gondot okoz, nem a valaha volt legnagyobb baj. Például késő szállítás, dupla foglalás vagy egy leálló gép. Ha semmi sem jut eszébe, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Ami újra meg újra gondot okoz, nem a valaha volt legnagyobb baj. Például késő szállítás, dupla foglalás vagy egy leálló gép. Ha nincs ilyen, írja azt."
     },
     "9.2": {
       "prompt": "Kik dolgoznak a vállalkozásban, és mi a feladatuk?",
-      "help_text": "Minden embernek külön sor, vagy minden munkakörnek egy, ha többen végzik ugyanazt. Önmagát is írja be, és azokat a szabadúszókat is, akik rendszeresen Önnel dolgoznak. Név helyett a munkakört is megadhatja."
+      "help_text": "Minden embernek külön sor, akkor is, ha többen végzik ugyanazt. Önmagát is írja be, és azokat a szabadúszókat is, akik rendszeresen Önnel dolgoznak. Elég a munkakör, nevet nem kell megadnia."
     },
     "9.2b": {
       "prompt": "Ön személyesen mivel tölti az ideje legnagyobb részét?",
@@ -606,7 +606,7 @@
     },
     "10.4b": {
       "prompt": "El tudná menteni a követett számait egy fájlba, például táblázatba, és feltölteni a ScaleX-be?",
-      "help_text": "Igen, ha a számok olyan programban vannak, amelyből fájlként lementhetők, vagy be tudná gépelni őket egy táblázatba. Nem, ha csak papíron vannak meg. Csak azt kérdezem, lehetséges-e: most semmit sem kell feltöltenie."
+      "help_text": "Igen, ha a számok olyan programban vannak, amelyből fájlként lementhetők, vagy be tudná gépelni őket egy táblázatba. Nem, ha csak papíron vannak meg, és nem tudná begépelni őket. Csak azt kérdezem, lehetséges-e: most semmit sem kell feltöltenie."
     },
     "11.1a": {
       "prompt": "Milyen jogi formában van bejegyezve a vállalkozás?",
@@ -646,7 +646,7 @@
     },
     "11.3": {
       "prompt": "Milyen szabályok korlátozzák, hogy mit adhat el vagy hogyan hirdethet, ha vannak ilyenek?",
-      "help_text": "Olyan törvények vagy platformszabályok, amelyek tiltják vagy korlátozzák, amit elad vagy állít. Például korhatár, egészségre vonatkozó állítások vagy szabályozott termékek. Ha nem tud ilyenről, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Olyan törvények vagy platformszabályok, amelyek tiltják vagy korlátozzák, amit elad vagy állít. Például korhatár, egészségre vonatkozó állítások vagy szabályozott termékek. Ha nincs ilyen, írja azt; a „Nem vagyok biztos benne” lehetőséget csak akkor válassza, ha nem tudja."
     },
     "12.1": {
       "prompt": "Kik a fő versenytársai?",
@@ -662,7 +662,7 @@
     },
     "12.2c": {
       "prompt": "Mit csinálnak a versenytársai egyértelműen jobban, mint Ön?",
-      "help_text": "Nyugodtan legyen őszinte, a versenytársai ezt nem látják. Gondoljon arra, mit kapott náluk az az ügyfél, aki elment Öntől: alacsonyabb árat, gyorsabb szállítást, szebb weboldalt. Ha semmit sem tud megnevezni, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Itt az őszinte válasz segít a legtöbbet. Gondoljon arra, mit kapott náluk az az ügyfél, aki elment Öntől: alacsonyabb árat, gyorsabb szállítást, szebb weboldalt. Ha nincs ilyen, írja azt."
     },
     "12.3a": {
       "prompt": "A piacán a kereslet nő, stabil vagy csökken?",
@@ -702,11 +702,11 @@
     },
     "13.5": {
       "prompt": "Mit ne tegyen soha a vállalkozás, az eredményektől függetlenül?",
-      "help_text": "Ezeket szigorú határoknak veszem. Vonatkozhatnak a hangnemre, a módszerekre, a platformokra vagy a kedvezményekre, például „soha ne adjunk el félelemkeltéssel” vagy „soha ne menjünk 20 alá”. Ha nincs ilyen, hagyja ki ezt a kérdést."
+      "help_text": "Ezeket szigorú határoknak veszem. Vonatkozhatnak a hangnemre, a módszerekre, a platformokra vagy a kedvezményekre, például „soha ne adjunk el félelemkeltéssel” vagy „soha ne menjünk 20 alá”. Ha nincs ilyen, írja azt."
     },
     "14.1": {
       "prompt": "Töltsön fel bármit, ami már megvan, és hasznos lehet.",
-      "help_text": "Fotók, logó, videók, árlisták, értékelések vagy jelentések: bármi, ami megvan, akár kész, akár nem. Minél több az anyag, annál jobb lesz később a munka. Később is bármikor feltölthet újakat, ezért ha most nincs semmi, lépjen tovább."
+      "help_text": "Fotók, logó, videók, árlisták, értékelések vagy jelentések: bármi, ami megvan, akár kész, akár nem. Minél több az anyag, annál jobb lesz később a munka. Ha most nincs semmi, lépjen tovább."
     },
     "14.1b": {
       "prompt": "Ezek közül mi áll rendelkezésére, akkor is, ha még nem töltötte fel?",
@@ -820,7 +820,7 @@
         "replaceability": "Mennyire könnyen venné át más ezt a munkát?"
       },
       "field_help": {
-        "engagement": "Az „Alkalmazott” az Ön bérlistáján van. Az „Alvállalkozó” és a „Szabadúszó” számlát ad Önnek, az „Ügynökség” egy megbízott cég, a „Partner” pedig a vállalkozás egy részének a tulajdonosa.",
+        "engagement": "A „Tulajdonos” Ön, a „Partner” pedig a vállalkozás egy részének a tulajdonosa. Az „Alkalmazott” az Ön bérlistáján van. Az „Alvállalkozó” és a „Szabadúszó” számlát ad Önnek, az „Ügynökség” pedig egy megbízott cég.",
         "cost_monthly": "A vállalkozás teljes költsége: a bér és az utána fizetett adók és járulékok együtt, nem csak az, amit az illető kézhez kap.",
         "replaceability": "Képzeljen el két hetet e nélkül az ember nélkül. A „Senki más nem tudná” azt jelenti, hogy a munkája leállna."
       }

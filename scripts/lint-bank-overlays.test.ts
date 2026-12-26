@@ -394,6 +394,36 @@ describe('the words behind the "i": help_text (TASKS-TEDI 40)', () => {
   const germanSays = (text: string) =>
     lint({ "de-DE": edit(german(), (x) => (qs(x)["3.1"]!.help_text = text)) });
 
+  it("counts a sentence that begins with a figure or a small letter", () => {
+    fails(says("Count yourself. Count partners. Count staff. 1 is fine."), "help_text_sentences");
+    fails(
+      says("Count yourself. Count partners. Count staff. eBay helpers count."),
+      "help_text_sentences",
+    );
+    fails(says("Count yourself. Count staff. Is it only you? 1 is fine."), "help_text_sentences");
+    // An abbreviation or an ordinal still ends nothing, before a figure or a word.
+    expect(says("On the 1. or 2. day, approx. 40 minutes, i.e. at noon. That is all.").ok).toBe(
+      true,
+    );
+    expect(
+      germanSays("Etwa ca. zwei Zeilen, z. B. Brot usw. und mehr. Die besten zuerst.").ok,
+    ).toBe(true);
+  });
+
+  it("missing_help_text: plain text where the languages belong is reported, not a crash", () => {
+    const bank = (at: "question" | "field") =>
+      edit(BANK, (b) => {
+        const q = (b.questions as Json[])[0]!;
+        const f = (b.entity_schemas as { offer: { fields: Json[] } }).offer.fields[1]!;
+        (at === "question" ? q : f).help_text = "The one on your sign. Not the registered one.";
+      });
+    for (const at of ["question", "field"] as const) {
+      const r = lint({ "de-DE": german() }, { bank: bank(at) });
+      fails(r, "missing_help_text");
+      expect(r.out).not.toContain("Traceback");
+    }
+  });
+
   it("missing_help_text: every question has one, a table's field may do without", () => {
     fails(says(null), "missing_help_text");
     fails(says(" "), "missing_help_text");

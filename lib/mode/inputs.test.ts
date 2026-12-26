@@ -8,6 +8,13 @@ describe("S7 — employee_count leaves out every owner", () => {
     expect(employeeCount(3, ["owner", "owner", "owner"])).toBe(0);
   });
 
+  it("a row marked Partner is a co-owner too, as the question says", () => {
+    expect(employeeCount(3, ["owner", "partner", "partner"])).toBe(0);
+    expect(employeeCount(4, ["owner", "partner", "employee"])).toBe(2);
+    // Someone who only works for the business is not.
+    expect(employeeCount(3, ["owner", "contractor", "employee"])).toBe(2);
+  });
+
   it("the old reading (team size − 1) would have counted two", () => {
     expect(employeeCount(3, ["owner", "owner", "owner"])).not.toBe(2);
   });

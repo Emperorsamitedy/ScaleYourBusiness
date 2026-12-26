@@ -284,7 +284,7 @@
     },
     "4.1": {
       "prompt": "¿Está entrando dinero en el negocio en este momento?",
-      "help_text": "Elija «Sí» si los clientes le están pagando estos días, aunque todavía no obtenga beneficios. Los préstamos, las subvenciones y sus ahorros no cuentan. Elija «Antes sí» si tuvo ventas y se han parado, y «Aún no se ha lanzado» si nunca las ha tenido."
+      "help_text": "Elija «Sí» si los clientes le están pagando estos días, aunque todavía no obtenga beneficios. Los préstamos, las subvenciones y sus ahorros no cuentan. Elija «No» si ya ha abierto pero nadie le ha pagado todavía, «Antes sí» si las ventas se han parado y «Aún no se ha lanzado» solo si todavía no ha abierto."
     },
     "4.1a": {
       "prompt": "Aproximadamente, ¿cuánto dinero le aportan las ventas al mes, antes de descontar los costes?",
@@ -328,7 +328,7 @@
     },
     "4.2b": {
       "prompt": "¿Qué empresa gestiona sus pagos por internet?",
-      "help_text": "La empresa que recibe el dinero cuando alguien paga por internet y después lo ingresa en su banco. No suele ser el propio banco. Si usa varias, elija aquella por la que pasa más dinero."
+      "help_text": "La empresa que recibe el dinero cuando alguien paga por internet y después lo ingresa en su banco. Si el dinero llega directamente a su banco, sin ninguna empresa de por medio, elija «Solo el banco». Si usa varias, elija aquella por la que pasa más dinero."
     },
     "4.2c": {
       "prompt": "¿Cuál es su política de reembolsos?",
@@ -376,7 +376,7 @@
     },
     "5.4": {
       "prompt": "¿Puede subir algún documento financiero? Informes de ingresos, una cuenta de pérdidas y ganancias o una lista de precios.",
-      "help_text": "Sirve cualquier archivo con cifras reales, aunque sea antiguo o la foto de una hoja. La cuenta de pérdidas y ganancias es el resumen anual de lo que entró y lo que salió, y se la puede dar su gestoría. Si no tiene nada, omita esta pregunta."
+      "help_text": "Sirve cualquier archivo con cifras reales, aunque sea antiguo o la foto de una hoja. La cuenta de pérdidas y ganancias es el resumen anual de lo que entró y lo que salió, y se la puede dar su gestoría. Si no tiene nada, siga adelante."
     },
     "6.1a": {
       "prompt": "¿Vende a consumidores, a otros negocios o a ambos?",
@@ -546,11 +546,11 @@
     },
     "9.1c": {
       "prompt": "¿Qué es lo que falla con más frecuencia?",
-      "help_text": "Lo que falla una y otra vez, no lo más grave que haya pasado alguna vez. Por ejemplo, entregas con retraso, reservas duplicadas o una máquina que se para. Si no se le ocurre nada, elija «No lo tengo claro»."
+      "help_text": "Lo que falla una y otra vez, no lo más grave que haya pasado alguna vez. Por ejemplo, entregas con retraso, reservas duplicadas o una máquina que se para. Si nada falla a menudo, dígalo."
     },
     "9.2": {
       "prompt": "¿Quién trabaja en el negocio y qué hace cada persona?",
-      "help_text": "Una fila por persona, o por puesto si varias personas hacen lo mismo. Inclúyase usted, y también a los autónomos que trabajan con usted de forma habitual. Basta con el puesto, no hace falta el nombre."
+      "help_text": "Una fila por persona, aunque varias hagan lo mismo. Inclúyase usted, y también a los autónomos que trabajan con usted de forma habitual. Basta con el puesto, no hace falta el nombre."
     },
     "9.2b": {
       "prompt": "¿A qué dedica usted la mayor parte de su tiempo?",
@@ -646,7 +646,7 @@
     },
     "11.3": {
       "prompt": "¿Qué normas limitan lo que puede vender o cómo puede anunciarse, si hay alguna?",
-      "help_text": "Leyes, o normas de una plataforma, que prohíben o limitan algo de lo que vende o dice. Por ejemplo, límites de edad, afirmaciones sobre la salud o productos regulados. Si no conoce ninguna, elija «No lo tengo claro»."
+      "help_text": "Leyes, o normas de una plataforma, que prohíben o limitan algo de lo que vende o dice. Por ejemplo, límites de edad, afirmaciones sobre la salud o productos regulados. Si no hay ninguna, dígalo; elija «No lo tengo claro» solo si no lo sabe."
     },
     "12.1": {
       "prompt": "¿Quiénes son sus principales competidores?",
@@ -662,7 +662,7 @@
     },
     "12.2c": {
       "prompt": "¿Qué hacen sus competidores claramente mejor que usted?",
-      "help_text": "Responda con sinceridad: sus clientes no lo ven. Piense en qué encontró allí un cliente que le dejó: un precio más bajo, una entrega más rápida, una web mejor. Si no se le ocurre nada, elija «No lo tengo claro»."
+      "help_text": "Aquí lo que más ayuda es una respuesta sincera. Piense en qué encontró allí un cliente que le dejó: un precio más bajo, una entrega más rápida, una web mejor. Si no hay nada, dígalo."
     },
     "12.3a": {
       "prompt": "¿La demanda en su mercado crece, se mantiene o disminuye?",
@@ -702,11 +702,11 @@
     },
     "13.5": {
       "prompt": "¿Qué no querría nunca que hiciera el negocio, sean cuales sean los resultados?",
-      "help_text": "Lo que escriba aquí será para mí un límite firme. Puede tratarse del tono, los métodos, las plataformas o los descuentos, por ejemplo «nunca usar el miedo para vender» o «nunca bajar de 20». Si no tiene ninguno, omita esta pregunta."
+      "help_text": "Lo que escriba aquí será para mí un límite firme. Puede tratarse del tono, los métodos, las plataformas o los descuentos, por ejemplo «nunca usar el miedo para vender» o «nunca bajar de 20». Si no tiene ninguno, dígalo."
     },
     "14.1": {
       "prompt": "Suba cualquier material que ya tenga y que pueda ser útil.",
-      "help_text": "Fotos, un logotipo, vídeos, listas de precios, reseñas o informes: lo que tenga, esté terminado o no. Cuanto más material haya, mejor será el trabajo después. Puede añadir más en cualquier momento, así que, si ahora no tiene nada, siga adelante."
+      "help_text": "Fotos, un logotipo, vídeos, listas de precios, reseñas o informes: lo que tenga, esté terminado o no. Cuanto más material haya, mejor será el trabajo después. Si ahora no tiene nada, siga adelante."
     },
     "14.1b": {
       "prompt": "¿Cuáles de estos tiene disponibles, aunque todavía no los haya subido?",
@@ -820,7 +820,7 @@
         "replaceability": "¿Con qué facilidad podría otra persona hacerse cargo de este trabajo?"
       },
       "field_help": {
-        "engagement": "«Empleado» es quien está en su nómina. «Colaborador externo» y «Autónomo» le envían una factura, «Agencia» es una empresa que contrata, y «Socio» es quien tiene una parte del negocio.",
+        "engagement": "«Propietario» es usted, y «Socio» es quien tiene una parte del negocio. «Empleado» es quien está en su nómina. «Colaborador externo» y «Autónomo» le envían una factura, y «Agencia» es una empresa que contrata.",
         "cost_monthly": "Todo lo que le cuesta al negocio: el sueldo más los impuestos y cotizaciones que usted paga por esta persona, no solo lo que ella recibe.",
         "replaceability": "Imagine dos semanas sin esta persona. «Nadie más podría» significa que su trabajo se quedaría parado."
       }

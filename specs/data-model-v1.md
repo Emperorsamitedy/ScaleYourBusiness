@@ -405,7 +405,7 @@ interface Supplier {
 interface StaffRole {
   id: StaffRoleId;
   role_title: Field<string>;
-  engagement: Field<EnumValue>;             // employee | contractor | agency | freelancer | partner
+  engagement: Field<EnumValue>;             // owner | partner (owns part of the business) | employee | contractor | agency | freelancer | external_service
   main_tasks: Field<string[]>;
   hours_per_week: Field<number>;
   cost_monthly: Field<Money>;
@@ -843,7 +843,7 @@ interface ModeDecisionInputs {
   has_revenue: boolean;
   monthly_order_count: number | null;
   months_operating: number | null;
-  employee_count: number;               // 1.6 team size minus every owner: 9.2 rows engaged as "owner", at least one (S7)
+  employee_count: number;               // 1.6 team size minus every owner: 9.2 rows engaged as "owner" or "partner", at least one (S7)
   has_active_ad_spend: boolean;
   has_customer_support_process: boolean;
   has_existing_automations: boolean;

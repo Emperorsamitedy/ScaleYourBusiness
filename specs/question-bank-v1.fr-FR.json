@@ -284,7 +284,7 @@
     },
     "4.1": {
       "prompt": "L’entreprise encaisse-t-elle de l’argent en ce moment ?",
-      "help_text": "Oui si des clients vous paient en ce moment, même si vous ne faites pas encore de bénéfice. Les prêts, les subventions et vos économies ne comptent pas. Choisissez « Auparavant, plus maintenant » si vous aviez des ventes et qu’elles se sont arrêtées, et « Pas encore lancé » si vous n’en avez jamais eu."
+      "help_text": "Oui si des clients vous paient en ce moment, même sans bénéfice pour l’instant. Les prêts, les subventions et vos économies ne comptent pas. Choisissez « Non » si vous avez ouvert mais que personne ne vous a encore payé, « Auparavant, plus maintenant » si les ventes se sont arrêtées, et « Pas encore lancé » seulement si vous n’avez pas encore ouvert."
     },
     "4.1a": {
       "prompt": "Combien vos ventes rapportent-elles environ par mois, avant déduction des coûts ?",
@@ -328,7 +328,7 @@
     },
     "4.2b": {
       "prompt": "Quelle société traite vos paiements en ligne ?",
-      "help_text": "La société qui encaisse l’argent quand quelqu’un paie en ligne, puis vous le verse à la banque. Ce n’est pas votre banque. Si vous en utilisez plusieurs, choisissez celle par laquelle passe le plus d’argent."
+      "help_text": "La société qui encaisse l’argent quand quelqu’un paie en ligne, puis vous le verse à la banque. Si l’argent arrive directement à votre banque, sans passer par une société, choisissez « Banque uniquement ». Si vous en utilisez plusieurs, choisissez celle par laquelle passe le plus d’argent."
     },
     "4.2c": {
       "prompt": "Quelle est votre politique de remboursement ?",
@@ -376,7 +376,7 @@
     },
     "5.4": {
       "prompt": "Pouvez-vous importer des documents financiers ? Rapports de chiffre d’affaires, compte de résultat ou grille tarifaire.",
-      "help_text": "Tout fichier avec de vrais chiffres est utile, même ancien, même la photo d’une page. Le compte de résultat est le résumé annuel de ce qui est entré et de ce qui est sorti ; votre comptable peut vous le fournir. Si vous n’avez rien, passez cette question."
+      "help_text": "Tout fichier avec de vrais chiffres est utile, même ancien, même la photo d’une page. Le compte de résultat est le résumé annuel de ce qui est entré et de ce qui est sorti ; votre comptable peut vous le fournir. Si vous n’avez rien, passez à la suite."
     },
     "6.1a": {
       "prompt": "Vendez-vous à des particuliers, à des entreprises, ou aux deux ?",
@@ -546,11 +546,11 @@
     },
     "9.1c": {
       "prompt": "Qu’est-ce qui pose problème le plus souvent ?",
-      "help_text": "Ce qui se répète sans cesse, pas le plus gros problème que vous ayez connu. Par exemple des livraisons en retard, des doubles réservations ou une machine qui s’arrête. Si rien ne vous vient à l’esprit, choisissez « Pas sûr »."
+      "help_text": "Ce qui se répète sans cesse, pas le plus gros problème que vous ayez connu. Par exemple des livraisons en retard, des doubles réservations ou une machine qui s’arrête. Si rien ne se répète, dites-le."
     },
     "9.2": {
       "prompt": "Qui travaille dans l’entreprise et que fait chacun ?",
-      "help_text": "Une ligne par personne, ou par poste si plusieurs personnes font le même travail. Comptez-vous aussi, ainsi que les indépendants qui travaillent régulièrement avec vous. Vous pouvez écrire le poste à la place du nom."
+      "help_text": "Une ligne par personne, même si plusieurs font le même travail. Comptez-vous aussi, ainsi que les indépendants qui travaillent régulièrement avec vous. Le poste suffit, le nom n’est pas nécessaire."
     },
     "9.2b": {
       "prompt": "À quoi consacrez-vous personnellement la plus grande partie de votre temps ?",
@@ -606,7 +606,7 @@
     },
     "10.4b": {
       "prompt": "Pourriez-vous enregistrer les chiffres que vous suivez dans un fichier, comme un tableur, et l’importer dans ScaleX ?",
-      "help_text": "Oui s’ils sont dans un programme qui permet de les enregistrer ou de les télécharger dans un fichier, ou si vous pourriez les saisir dans un tableur. Non s’ils n’existent que sur papier. Je demande seulement si c’est possible : vous n’avez rien à importer maintenant."
+      "help_text": "Oui s’ils sont dans un programme qui permet de les enregistrer ou de les télécharger dans un fichier, ou si vous pourriez les saisir dans un tableur. Non s’ils n’existent que sur papier et que vous ne pourriez pas les saisir. Je demande seulement si c’est possible : vous n’avez rien à importer maintenant."
     },
     "11.1a": {
       "prompt": "Sous quelle forme juridique l’entreprise est-elle immatriculée ?",
@@ -646,7 +646,7 @@
     },
     "11.3": {
       "prompt": "Quelles règles limitent ce que vous pouvez vendre ou votre façon de faire de la publicité, s’il y en a ?",
-      "help_text": "Les lois, ou les règles d’une plateforme, qui interdisent ou limitent quelque chose que vous vendez ou dites. Par exemple un âge minimum, les promesses sur la santé ou les produits réglementés. Si vous n’en connaissez aucune, choisissez « Pas sûr »."
+      "help_text": "Les lois, ou les règles d’une plateforme, qui interdisent ou limitent quelque chose que vous vendez ou dites. Par exemple un âge minimum, les promesses sur la santé ou les produits réglementés. S’il n’y en a pas, dites-le ; choisissez « Pas sûr » seulement si vous ne savez pas."
     },
     "12.1": {
       "prompt": "Qui sont vos principaux concurrents ?",
@@ -662,7 +662,7 @@
     },
     "12.2c": {
       "prompt": "Que font vos concurrents nettement mieux que vous ?",
-      "help_text": "Répondez franchement : c’est là que la réponse est la plus utile. Pensez à ce qu’un client qui vous a quitté a trouvé là-bas : un prix plus bas, une livraison plus rapide, un site web plus agréable. Si rien ne vous vient à l’esprit, choisissez « Pas sûr »."
+      "help_text": "Répondez franchement : c’est là que la réponse est la plus utile. Pensez à ce qu’un client qui vous a quitté a trouvé là-bas : un prix plus bas, une livraison plus rapide, un site web plus agréable. S’il n’y a rien, dites-le."
     },
     "12.3a": {
       "prompt": "La demande sur votre marché est-elle en hausse, stable ou en baisse ?",
@@ -702,11 +702,11 @@
     },
     "13.5": {
       "prompt": "Qu’est-ce que vous ne voudriez jamais que l’entreprise fasse, quels que soient les résultats ?",
-      "help_text": "Je les traiterai comme des limites à ne jamais franchir. Elles peuvent concerner le ton, les méthodes, les plateformes ou les remises, par exemple « ne jamais jouer sur la peur pour vendre » ou « ne jamais descendre sous 20 ». Si vous n’en avez pas, passez cette question."
+      "help_text": "Je les traiterai comme des limites à ne jamais franchir. Elles peuvent concerner le ton, les méthodes, les plateformes ou les remises, par exemple « ne jamais jouer sur la peur pour vendre » ou « ne jamais descendre sous 20 ». Si vous n’en avez pas, dites-le."
     },
     "14.1": {
       "prompt": "Importez tout ce que vous avez déjà et qui pourrait être utile.",
-      "help_text": "Des photos, un logo, des vidéos, des listes de prix, des avis ou des rapports : tout ce que vous avez, terminé ou non. Plus vous en donnez, meilleur sera le travail ensuite. Vous pourrez en ajouter à tout moment, donc si vous n’avez rien pour l’instant, passez à la suite."
+      "help_text": "Des photos, un logo, des vidéos, des listes de prix, des avis ou des rapports : tout ce que vous avez, terminé ou non. Plus vous en donnez, meilleur sera le travail ensuite. Si vous n’avez rien pour l’instant, passez à la suite."
     },
     "14.1b": {
       "prompt": "Lesquels de ces éléments avez-vous à disposition, même s’ils ne sont pas encore importés ?",
@@ -820,7 +820,7 @@
         "replaceability": "Serait-il facile pour quelqu’un d’autre de reprendre ce travail ?"
       },
       "field_help": {
-        "engagement": "« Salarié » : vous lui versez un salaire. « Prestataire » et « Freelance » vous envoient une facture, « Agence » est une société que vous payez, et « Associé » possède une part de l’entreprise.",
+        "engagement": "« Propriétaire », c’est vous, et « Associé » possède une part de l’entreprise. « Salarié » : vous lui versez un salaire. « Prestataire » et « Freelance » vous envoient une facture, et « Agence » est une société que vous payez.",
         "cost_monthly": "Le coût complet pour l’entreprise : la rémunération plus les cotisations et les taxes que vous payez dessus, pas seulement ce que la personne touche.",
         "replaceability": "Imaginez deux semaines sans cette personne. « Personne d’autre ne pourrait » veut dire que son travail s’arrêterait."
       }
