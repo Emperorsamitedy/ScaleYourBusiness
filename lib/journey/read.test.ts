@@ -123,7 +123,9 @@ describe("a new business that answers nothing it does not know", () => {
 
     // What each address on Getting started reads as it opens.
     const ways = interviewWays(journey);
-    const lex = openingRead(interviewAsked(ways.withLex.split("?")[1] ?? "")!);
+    const lex = openingRead(
+      interviewAsked(Object.fromEntries(new URLSearchParams(ways.withLex.split("?")[1])))!,
+    );
     for (const read of [lex, ways.withForm]) {
       const again = new URLSearchParams((read ?? "").split("?")[1]).get("again");
       const state = await getIntakeState(accountId, profileId, undefined, undefined, "en", {

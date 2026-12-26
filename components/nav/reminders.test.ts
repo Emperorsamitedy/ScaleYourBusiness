@@ -13,6 +13,11 @@ import { type ConnectReminders, ConnectRemindersProvider } from "./NavContext";
 import { Notifications } from "./Notifications";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/profile" }));
+// A link followed inside the app is marked, so it can be told from one that loads the page.
+vi.mock("next/link", () => ({
+  default: ({ children, ...props }: { children?: ReactNode }) =>
+    createElement("a", { ...props, "data-inside": "" } as never, children),
+}));
 
 const reminder = (platform: ConnectReminder["platform"], name: string): ConnectReminder => ({
   platform,
@@ -58,6 +63,13 @@ describe("what to connect, in the bell and on the fact sheet", () => {
     expect(bell).toContain("1 account to connect");
     expect(sheet).not.toContain("Shopify");
     expect(sheet).toContain("Stripe");
+  });
+
+  // Connections reads its tab from the address as it opens, before a link inside the app has changed it.
+  it("loads Connections afresh, on the tab that holds the card", () => {
+    const { sheet } = drawn([reminder("shopify", "Shopify")]);
+    expect(sheet).toContain('href="/connections?tab=read&amp;focus=cn-src-shopify"');
+    expect(sheet).not.toContain("data-inside");
   });
 
   it("draws nothing on the fact sheet with nothing to connect", () => {

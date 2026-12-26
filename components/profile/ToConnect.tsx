@@ -5,8 +5,8 @@
 // list as the bell's, the one the frame holds, so putting one away in either
 // place puts it away in both. Nothing to connect draws nothing.
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { ConnectLink } from "../nav/ConnectLink";
 import { useConnectReminders } from "../nav/NavContext";
 
 export function ToConnect() {
@@ -30,13 +30,13 @@ export function ToConnect() {
               >
                 {t("putAway")}
               </button>
-              <Link
+              <ConnectLink
                 className="fs-btn"
                 href={c.href}
                 aria-label={t("connectNamed", { name: c.name })}
               >
                 {t("connect")}
-              </Link>
+              </ConnectLink>
             </span>
           </li>
         ))}
