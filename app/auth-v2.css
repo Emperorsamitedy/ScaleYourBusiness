@@ -734,11 +734,11 @@
   line-height: 1.45;
   color: var(--ax-muted);
 }
-.ax-check .ax-col {
+.ax-col:has(.ax-back) {
   padding-top: 24px;
 }
 @media (max-width: 920px) {
-  .ax-check .ax-col {
+  .ax-col:has(.ax-back) {
     padding-top: 0;
   }
   .ax-check .ax-back {

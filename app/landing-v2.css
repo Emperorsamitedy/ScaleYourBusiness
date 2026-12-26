@@ -627,6 +627,7 @@
   min-width: 0;
   padding: 14px 18px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   align-content: start;
   opacity: 0;
@@ -1050,7 +1051,7 @@
 }
 .lx .bk {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 62px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 76px;
   gap: 12px;
   align-items: center;
   padding: 10px 18px;
@@ -1317,12 +1318,6 @@
   }
   .lx .proofs {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .lx .leak {
-    grid-template-columns: 66px minmax(0, 1fr);
-  }
-  .lx .leak .e {
-    grid-column: 2;
   }
   .lx .ladder {
     gap: 4px;
@@ -1755,9 +1750,6 @@
   }
 }
 @media (max-width: 480px) {
-  .lx .stake-v {
-    font-size: clamp(24px, 8vw, 32px);
-  }
   /* a finding's amount goes under its name, never over it */
   .lx .fnd {
     grid-template-columns: 4px minmax(0, 1fr);
@@ -1797,7 +1789,7 @@
     display: none;
   }
   .lx .stake-v {
-    font-size: 27px;
+    font-size: clamp(20px, 7vw, 27px);
   }
   .lx .hero .tabs button {
     font-size: 10.5px;
@@ -2003,6 +1995,7 @@
 .lx .win .lb,
 .lx .win .fnd-h,
 .lx .win .bk.hdr,
+.lx .win .bk.hdr .n,
 .lx .win .ck label,
 .lx .win .plan h3 span {
   font-family: var(--w-sans);
@@ -2168,6 +2161,82 @@
   }
   .lx .win .bar .scr {
     padding: 4px 10px;
+  }
+  /* words beside a label go onto a second line, never out of the card */
+  .lx .win .rw .v {
+    flex-shrink: 0;
+    max-width: 65%;
+    white-space: normal;
+    text-align: right;
+  }
+  /* a leak: its name across the card, then its flag and its price on one line,
+     so all five are on a phone's screen while the check is held there */
+  .lx .win .leak {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 10px;
+    padding: 6px 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .lx .win .leak .t {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .lx .win .leak .t small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .lx .win .leak .flag {
+    grid-area: 2 / 1;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .lx .win .leak .e {
+    grid-area: 2 / 2;
+    justify-self: end;
+  }
+  .lx .win .sb.rows .total {
+    display: grid;
+    gap: 2px;
+    margin-top: 0;
+    padding-top: 8px;
+    border-top: 0;
+    font-size: 13.5px;
+  }
+  .lx .win .total > .hold:last-child {
+    text-align: left;
+  }
+}
+@media (max-width: 360px) {
+  /* no room for both: what the bar counts stays whole, the screen's name goes */
+  .lx .win .bar .scr {
+    display: none;
+  }
+  .lx .win .conn .flag {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+  .lx .bk {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 62px;
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 13.5px;
+  }
+  .lx .win .bk.hdr,
+  .lx .win .bk.hdr .n {
+    font-size: 11px;
+  }
+}
+/* A screen too short to hold the box (a phone on its side) holds nothing: the
+   page scrolls as usual and every leak is there. */
+@media (max-height: 500px) {
+  .lx.js .stickyin,
+  .lx.js .s.tall .win {
+    position: relative;
+    top: auto;
+  }
+  .lx.js .s.tall::after,
+  .lx.js .s.tall .demo::after {
+    content: none;
   }
 }
 

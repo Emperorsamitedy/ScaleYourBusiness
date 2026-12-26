@@ -315,7 +315,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       let frame = 0;
       let last = 0;
       const tick = (now: number) => {
-        played += Math.min(100, now - last);
+        played += Math.min(1000, now - last); // real time, even on a machine that draws slowly
         last = now;
         if (played >= lasts) open((step + 1) % scenes.length, stepMs(0));
         else draw(step, played / lasts);
@@ -649,7 +649,8 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
 
     const step = (now: number) => {
       if (!alive) return;
-      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      const since = Math.max(0, (now - last) / 1000);
+      const dt = Math.min(0.05, since);
       last = now;
       if (!reduced) t += dt;
       const ws = weights();
@@ -736,7 +737,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
 
       const doc = document.documentElement;
       prog.style.width = `${(window.scrollY / Math.max(1, doc.scrollHeight - vh)) * 100}%`;
-      holds(dt);
+      holds(since);
       first = false;
       if (!reduced) frame = requestAnimationFrame(step);
     };
