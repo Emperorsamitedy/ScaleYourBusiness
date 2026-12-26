@@ -157,6 +157,50 @@ async function topOffer(
   return best ? { offer_id: best.offer_id, name: best.name, evidence: best.evidence } : null;
 }
 
+/** One thing a post or an email can be about, resting on a fact the owner stated. */
+interface SlotTheme {
+  /** What the slot's brief says, after "A post" or "One useful email". */
+  about: string;
+  /** The fact it rests on; null for the offer itself, whose evidence every slot carries. */
+  key: string | null;
+}
+
+/** D110: the facts a calendar's posts and emails take turns on, in order. */
+const THEME_FACTS: readonly { key: string; about: (words: string, what: string) => string }[] = [
+  {
+    key: "customers.main_problem_solved",
+    about: (w, what) =>
+      `on the problem people come with: "${w}". Show it, and how ${what} solves it`,
+  },
+  {
+    key: "customers.objections",
+    about: (w) =>
+      `that answers what makes people hesitate: "${w}". Answer it plainly, and only with what you know`,
+  },
+  {
+    key: "operations.common_questions",
+    about: (w) =>
+      `on what customers ask most: "${w}". Answer it only with what you know, else invite them to ask`,
+  },
+  {
+    key: "positioning.differentiator",
+    about: (w) => `on what makes the business different: "${w}". Show it in one real detail`,
+  },
+];
+const THEME_WORDS_MAX = 300;
+
+/** What the business's own answers support; a theme without one is skipped, and the offer comes last. */
+async function slotThemes(profileId: string, what: string): Promise<SlotTheme[]> {
+  const themes: SlotTheme[] = [];
+  for (const t of THEME_FACTS) {
+    const field = await readCurrentField<unknown>(profileId, t.key);
+    const said = field?.status === "answered" && typeof field.value === "string" ? field.value : "";
+    const words = said.replace(/\s+/g, " ").trim().slice(0, THEME_WORDS_MAX);
+    if (words !== "") themes.push({ key: t.key, about: t.about(words, what) });
+  }
+  return [...themes, { key: null, about: `about ${what}` }];
+}
+
 export interface PlanArgs {
   weeks?: number;
   now?: Date;
@@ -276,6 +320,9 @@ export async function proposeContentPlan(
     });
   }
   const videoSlots = new Map<string, number>();
+  // D110: posts and emails each take their themes in turn, so a plan doesn't repeat itself.
+  const themes = args.firstPosts ? [] : await slotThemes(profileId, focus?.name ?? "the business");
+  const themed = { post: 0, email: 0 };
   for (let week = 0; !args.firstPosts && week < weeks; week++) {
     for (const channel of plannable) {
       const cadence = CADENCE[channel.type as keyof typeof CADENCE];
@@ -291,6 +338,10 @@ export async function proposeContentPlan(
           videoSlots.set(channel.channel_id, n + 1);
           angle = videoAngle(n);
         }
+        const theme =
+          cadence.format === "short_video"
+            ? null
+            : (themes[themed[cadence.format]++ % themes.length] ?? null);
         items.push({
           date: day.toISOString().slice(0, 10),
           channel_id: channel.channel_id,
@@ -300,16 +351,17 @@ export async function proposeContentPlan(
           focus: focus?.name ?? "the business itself",
           brief:
             cadence.format === "email"
-              ? `One useful email about ${focus?.name ?? "the business"}, serving: ${goal?.statement ?? "the owner's stated direction"}.`
+              ? `One useful email ${theme?.about ?? `about ${what}`}, serving: ${goal?.statement ?? "the owner's stated direction"}.`
               : angle === "trend_bridge"
                 ? `A trend-bridge video about ${what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into ${what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.`
                 : angle === "demo"
                   ? `A problem-and-demo video about ${what}: the problem in the first 2 seconds, then ${what} solving it, filmed for real, in the owner's voice.`
-                  : `A post about ${what}, in the owner's voice.`,
+                  : `A post ${theme?.about ?? `about ${what}`}, in the owner's voice.`,
           ...(angle ? { angle } : {}),
           evidence: [
             `channels.${channel.channel_id}.type`,
             ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
+            ...(theme?.key ? [theme.key] : []),
             ...(focus?.evidence ?? []),
           ],
         });

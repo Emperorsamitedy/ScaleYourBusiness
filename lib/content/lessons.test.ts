@@ -5,7 +5,8 @@
 import "dotenv/config";
 import { describe, expect, it } from "vitest";
 import type { DraftLlm } from "./draft";
-import { draftItem } from "./draft";
+import { draftItem, openingLine } from "./draft";
+import { customerLanguageLine, withLanguage } from "../llm/language";
 import { disclosureLabel, mediaDisclosureLabel, withDisclosure } from "./disclosure";
 import type { DraftLessons, JudgedPost } from "./lessons";
 import { LESSONS, exampleText, lessonsRecord, pickLessons, renderLessons } from "./lessons";
@@ -207,5 +208,76 @@ describe("the draft with lessons in view", () => {
       before.seen[0]?.system,
     );
     expect(withThem.seen[0]?.user).toBe(before.seen[0]?.user);
+  });
+});
+
+describe("D110 — posts that don't repeat themselves, and follow-ups untouched", () => {
+  /** What every draft was told before D110, word for word. */
+  const BEFORE = `You draft ONE piece of content for a small business, in the owner's own voice.
+
+Hard rules:
+- Use ONLY facts present in the brief and the voice card. Never invent numbers, prices, claims, testimonials, discounts or urgency.
+- Match the owner's register from their example sentences — their rhythm, their plainness or their color. Do not sand it into marketing-speak.
+- Respect every stated boundary absolutely.
+- No hashtag walls; at most two hashtags if the platform warrants any.
+- Plain text only. No markdown headers, no emoji unless the owner's own sentences use them.
+- Output the content only — no preamble, no explanation.`;
+  const card: VoiceCard = { traits: [], exemplars: [], boundaries: [] };
+  const item: PlannedItem = {
+    date: "2026-12-07",
+    channel_id: "",
+    channel_label: "email",
+    format: "email",
+    goal_id: null,
+    focus: "a quiet deal",
+    brief: "One short email.",
+    evidence: [],
+  };
+  const systemOf = async (kind: "post" | "email", openings?: string[]) => {
+    let seen = "";
+    await draftItem({
+      card,
+      item,
+      kind,
+      accountId: "acct",
+      language: "en",
+      llm: async ({ system }) => {
+        seen = system;
+        return { text: "Hello." };
+      },
+      ...(openings ? { openings } : {}),
+    });
+    return seen;
+  };
+
+  it("sends a follow-up's prompt exactly as it was", async () => {
+    expect(await systemOf("email")).toBe(
+      withLanguage([BEFORE, renderVoiceCard(card)].join("\n\n"), customerLanguageLine("en")),
+    );
+  });
+
+  it("tells a post, and only a post, to open on a concrete thing", async () => {
+    const post = await systemOf("post");
+    expect(post).toContain("The first line is a concrete thing");
+    expect(post).toContain("at most 120 words");
+    expect(await systemOf("email")).not.toContain("concrete thing");
+  });
+
+  it("shows a draft how the plan's other pieces open", async () => {
+    expect(await systemOf("post", ["A thumbprint in the clay."])).toContain(
+      "Do not open the same way as any of them:\n- A thumbprint in the clay.",
+    );
+    expect(await systemOf("post", [])).not.toContain("ALREADY WRITTEN");
+  });
+
+  it("takes the first real line as the opening, not a greeting", () => {
+    expect(openingLine("A thumbprint sits in the clay.\n\nMore.")).toBe(
+      "A thumbprint sits in the clay.",
+    );
+    expect(openingLine("Hi there,\n\nThe kiln is full again this week.")).toBe(
+      "The kiln is full again this week.",
+    );
+    expect(openingLine("Hello.")).toBe("Hello.");
+    expect(openingLine("")).toBe("");
   });
 });

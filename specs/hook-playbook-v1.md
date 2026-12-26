@@ -157,3 +157,9 @@ The calls are `lib/content/winners.ts`'s, against the business's own earlier vid
 - **Leave a pattern out** only when, of its last three videos judged in the past 60 days, at least two were dropped and none won. After that it may return.
 - **Which video:** up to three videos judged in the last 60 days go into the brief by their hook line, their pattern and what was called, without a figure. One hook continues the latest one worth keeping. On `/content` such a video's call also links to `/studio?about=<title>`, with the subject filled in.
 - TikTok's figures are not read, so nothing is said about how a TikTok video did.
+
+## Posts and emails (D110)
+
+- A calendar's posts and emails take turns on what the owner's own answers support: the problem solved, a worry answered, a common question, what makes the business different, and the offer itself. The slot carries the answer's own words and its key as evidence. A theme without an answer is skipped.
+- A post's first line is a concrete thing, never a greeting or an announcement; one ask at most; at most 120 words on social media. An email keeps its greeting, and a follow-up's prompt is not changed.
+- Each draft sees how the plan's earlier posts, or emails, open, and is told not to open the same way.

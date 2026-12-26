@@ -23,7 +23,7 @@ import { businessProfiles, contentItems, proposals } from "../../db/schema";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { recordExecution } from "../proposals/service";
 import type { DraftLlm } from "./draft";
-import { draftItem } from "./draft";
+import { draftItem, openingLine } from "./draft";
 import { withDisclosure } from "./disclosure";
 import type { DraftLessons } from "./lessons";
 import { lessonsForChannel } from "./lessons-load";
@@ -127,6 +127,8 @@ export async function produceFromProposal(
     return lessonsByChannel.get(channelId) ?? null;
   };
 
+  // D110: each draft sees how the plan's earlier posts, or emails, open.
+  const openings: Record<"post" | "email", string[]> = { post: [], email: [] };
   for (const item of action.detail?.items ?? []) {
     if (item.format === "short_video") {
       // The slot exists; the footage does not. What the queue holds is
@@ -157,8 +159,10 @@ export async function produceFromProposal(
       accountId,
       language,
       ...(lessons ? { lessons } : {}),
+      openings: openings[kind],
       ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
     });
+    openings[kind].push(openingLine(draft.body));
     rows.push({
       profile_id: proposal.profile_id,
       proposal_id: proposal.id,

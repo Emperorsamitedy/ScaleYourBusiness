@@ -92,7 +92,7 @@ export async function proposeShotList(
     {
       order: 2,
       shot: "You, to camera, one sentence: the problem this solves, in the words you used in your intake.",
-      why: "Your own phrasing tested well enough to build a business on: it goes in front of the camera unchanged.",
+      why: "It says who this is for in your own words, not a script's.",
       evidence: [...offerEvidence, ...goalEvidence],
     },
     {
@@ -147,7 +147,7 @@ export async function proposeShotList(
         channel_id: videoChannel?.channel_id ?? null,
         manual_limits: verdict.manual.map((l) => l.quote),
         rationale:
-          "Real footage only. You film these on a phone; the cutting room trims, captions and crops per platform. No generated video, ever.",
+          "Real footage first. You film these on a phone; the cutting room trims, captions and crops per platform.",
         ...(performed ? { performance: performed } : {}),
       },
     },
