@@ -31,6 +31,10 @@
   gap: 8px 14px;
   margin: 0;
 }
+/* the box beside it is this tall, on the form and in the chat */
+.sp-ask .act {
+  min-height: 42px;
+}
 .sp-label {
   position: absolute;
   width: 1px;
@@ -54,6 +58,11 @@
   max-width: 380px;
   min-height: 42px;
   padding: 0 14px;
+}
+.sp-site::placeholder,
+.sp-price input::placeholder {
+  color: var(--sheet-ink-2);
+  opacity: 0.75;
 }
 .sp-head {
   margin: 0;
@@ -140,6 +149,9 @@
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
+.sp-where {
+  text-align: right;
+}
 .sp-where a {
   color: inherit;
 }
@@ -172,7 +184,13 @@
     grid-column: 2;
     max-width: 170px;
   }
+}
+@container (max-width: 330px) {
+  .sp-price,
   .sp-where {
-    text-align: right;
+    grid-column: 2 / -1;
+  }
+  .sp-where {
+    text-align: left;
   }
 }
