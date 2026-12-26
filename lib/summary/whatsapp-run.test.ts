@@ -23,7 +23,7 @@ import {
 import type { OwnerEmail, OwnerEmailOutcome } from "../auth/email";
 import { removeMember } from "../auth/members";
 import { bootstrapIntake } from "../intake/service";
-import { setSummaryChannel } from "./prefs";
+import { setSummaryChannel, setSummaryPref } from "./prefs";
 import type { SummaryChannel } from "./switch";
 import { SUMMARY_SENT_KIND, runWeeklySummaries } from "./run";
 import { isoWeek } from "./week";
@@ -219,6 +219,51 @@ describe("P6-07 — rule 19: no send without a live yes", () => {
       whatsapp_optin_id: optin.id,
     });
     expect(row?.whatsapp_sid).toMatch(/^SM[0-9a-f]{32}$/);
+  });
+
+  it("a number added on the default channel: WhatsApp as well as the email", async () => {
+    const b = await business();
+    await yes(b);
+    const twilio = fakeTwilio();
+    const email = fakeSender();
+    const scope = {
+      accountIds: [b.account_id],
+      origin: ORIGIN,
+      send: email.send,
+      twilioFetch: twilio.fetch,
+    };
+    expect(await runWeeklySummaries(NOW, scope)).toMatchObject({ sent: 1 });
+    expect(twilio.calls).toHaveLength(1);
+    expect(email.sent).toHaveLength(1);
+  });
+
+  it("a yes adds WhatsApp to email only: another choice, a refused yes and the other preferences stay", async () => {
+    const prefs = async (id: string) =>
+      (await db.select({ p: users.notification_prefs }).from(users).where(eq(users.id, id)))[0]!.p;
+
+    const only = await business({ channel: "whatsapp" });
+    await yes(only);
+    expect(await prefs(only.user_id)).toMatchObject({ weekly_summary_channel: "whatsapp" });
+
+    const b = await business({ channel: "email" });
+    await setSummaryPref(b.user_id, false);
+    const refused = await optIn({
+      accountId: b.account_id,
+      userId: b.user_id,
+      number: number(),
+      locale: "en",
+      shown: "Yes.",
+    });
+    expect(refused.ok).toBe(false);
+    expect(await prefs(b.user_id)).toMatchObject({ weekly_summary_channel: "email" });
+    await yes(b);
+    expect(await prefs(b.user_id)).toMatchObject({
+      weekly_summary_channel: "both",
+      weekly_summary: false,
+    });
+    // Email alone, chosen afterwards, is the owner's word again.
+    await setSummaryChannel(b.user_id, "email");
+    expect(await prefs(b.user_id)).toMatchObject({ weekly_summary_channel: "email" });
   });
 
   it("a withdrawn yes stops the next week's message", async () => {

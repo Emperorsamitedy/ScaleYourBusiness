@@ -1368,7 +1368,7 @@
       "noEmail": "E-Mail ist noch nicht verfügbar, daher wird nichts gesendet.",
       "lastSent": "Zuletzt gesendet {date}.",
       "warningsSwitch": "Mir eine Warnung am selben Tag per E-Mail senden",
-      "warningsOff": "Aus. Warnungen erscheinen nur in der App und in der wöchentlichen Zusammenfassung.",
+      "warningsOff": "Aus. Warnungen erscheinen weiterhin in der App, in der wöchentlichen Zusammenfassung und, falls eingeschaltet, als Benachrichtigung auf dem Handy.",
       "channel": {
         "legend": "Senden per",
         "email": "E-Mail",
@@ -1381,6 +1381,8 @@
         "consent": "Meine wöchentliche ScaleX-Zusammenfassung per WhatsApp an diese Nummer senden. Ich kann das hier jederzeit beenden, und ScaleX nutzt die Nummer für nichts anderes.",
         "agree": "Ja, per WhatsApp senden",
         "on": "WhatsApp geht seit {date} an {number}.",
+        "saved": "Ihre WhatsApp-Nummer ist {number}.",
+        "notChosen": "Dorthin wird nichts gesendet, solange oben nur „E-Mail“ gewählt ist.",
         "withdraw": "WhatsApp beenden",
         "forget": "Beenden und meine Nummer löschen",
         "none": "Geben Sie eine Telefonnummer an, um Benachrichtigungen auch auf WhatsApp zu bekommen.",
@@ -2500,6 +2502,7 @@
       "sectionLabel": "Schreibzugriff · eine eigene Einwilligung",
       "title": {
         "off": "Aus. Nichts kann veröffentlicht werden.",
+        "offShop": "Aus. ScaleX kann in Ihrem Shop nichts ändern.",
         "paused": "Pausiert. Verbinden Sie neu, um fortzufahren.",
         "on": "An, nur für das, was Sie freigeben"
       },
@@ -2691,6 +2694,7 @@
         "generic": "Die Facebook-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
       },
       "nothingSent": "Das Verbinden prüft das Token und erfasst Ihre Einwilligung. Nichts wird veröffentlicht oder geändert, bevor Sie jedes einzelne Element freigeben, und das Veröffentlichen über ScaleX ist noch nicht eingeschaltet.",
+      "nothingSentShop": "Das Verbinden prüft das Token und erfasst Ihre Einwilligung. In Ihrem Shop ändert sich nichts, bevor Sie jede einzelne Änderung freigeben.",
       "disconnectNote": "Das Trennen löscht das Token hier sofort. Bei Meta wird dadurch nichts widerrufen: Um die Berechtigungen dort zu entziehen, entfernen Sie die App aus Ihren Unternehmenseinstellungen.",
       "access": {
         "label": "Meta-Zugriffsstufe · {level}",
@@ -7490,7 +7494,7 @@
       "payments_read": "Nur ein Inhaber kann Zahlungen und ihre Bankdateien sehen.",
       "peers_consent": "Nur ein Inhaber kann entscheiden, ob die Zahlen dieses Unternehmens in den Vergleich mit ähnlichen Unternehmen einfließen.",
       "ladder_manage": "Nur ein Inhaber kann ändern, was ScaleX selbstständig tun darf.",
-      "mandates_manage": "Nur ein Inhaber kann einer Firma Zugriff auf dieses Unternehmen geben oder entziehen.",
+      "mandates_manage": "Nur ein Inhaber kann Steuerberatern und Agenturen Zugriff auf dieses Unternehmen geben oder entziehen.",
       "growth_manage": "Nur ein Inhaber oder ein Manager kann Medien hinzufügen und kreative Briefings anlegen.",
       "growth_voice": "Nur ein Inhaber kann die Markenstimme bestätigen und Einwilligungen zur Abbildung erfassen.",
       "business_erase": "Nur ein Inhaber kann die Löschung dieses Unternehmens beantragen."

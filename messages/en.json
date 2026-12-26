@@ -1368,7 +1368,7 @@
       "noEmail": "Email isn't available yet, so nothing is sent.",
       "lastSent": "Last sent {date}.",
       "warningsSwitch": "Email me a warning the day it appears",
-      "warningsOff": "Off. Warnings show only in the app and in the weekly summary.",
+      "warningsOff": "Off. Warnings still show in the app, in the weekly summary and, if you switched them on, as phone notifications.",
       "channel": {
         "legend": "Send it by",
         "email": "Email",
@@ -1381,6 +1381,8 @@
         "consent": "Send my weekly ScaleX summary to this number on WhatsApp. I can stop it here at any time, and ScaleX keeps the number for nothing else.",
         "agree": "Yes, send it on WhatsApp",
         "on": "WhatsApp goes to {number}, since {date}.",
+        "saved": "Your WhatsApp number is {number}.",
+        "notChosen": "Nothing goes there while only Email is chosen above.",
         "withdraw": "Stop WhatsApp",
         "forget": "Stop and forget my number",
         "none": "Add a phone number to get notifications on WhatsApp as well.",
@@ -2500,6 +2502,7 @@
       "sectionLabel": "Write access · a separate consent",
       "title": {
         "off": "Off. Nothing can publish.",
+        "offShop": "Off. ScaleX can't change your shop.",
         "paused": "Paused. Reconnect to carry on.",
         "on": "On, only for what you approve"
       },
@@ -2691,6 +2694,7 @@
         "generic": "Facebook sign-in didn't finish. Nothing was connected."
       },
       "nothingSent": "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item, and publishing through ScaleX isn't switched on yet.",
+      "nothingSentShop": "Connecting proves the token and records your consent. Nothing in your shop changes until you approve each item.",
       "disconnectNote": "Disconnecting deletes the token here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.",
       "access": {
         "label": "Meta access level · {level}",
@@ -7490,10 +7494,10 @@
       "payments_read": "Only an owner can see payments and their bank files.",
       "peers_consent": "Only an owner can decide whether this business's figures join the comparison with similar businesses.",
       "ladder_manage": "Only an owner can change what ScaleX may do on its own.",
-      "mandates_manage": "Only an owner can give or take back a firm's access to this business.",
+      "mandates_manage": "Only an owner can give or take back an accountant's or agency's access to this business.",
       "growth_manage": "Only an owner or a manager can add assets and open creative briefs.",
       "growth_voice": "Only an owner can confirm the brand voice and record identity releases.",
-      "business_erase": "Only an owner can ask for this business to be erased."
+      "business_erase": "Only an owner can ask for this business to be deleted."
     }
   },
   "authWords": {

@@ -1368,7 +1368,7 @@
       "noEmail": "邮件功能暂不可用，因此不会发送任何内容。",
       "lastSent": "上次发送于 {date}。",
       "warningsSwitch": "提醒出现当天发邮件给我",
-      "warningsOff": "已关闭。提醒只显示在应用内和每周摘要中。",
+      "warningsOff": "已关闭。提醒仍会显示在应用内和每周摘要中；如果您开启了手机通知，也会发送到手机。",
       "channel": {
         "legend": "发送方式",
         "email": "邮件",
@@ -1381,6 +1381,8 @@
         "consent": "通过 WhatsApp 将我的 ScaleX 每周摘要发送到此号码。我可以随时在这里停止，ScaleX 不会将此号码用于其他任何用途。",
         "agree": "是的，通过 WhatsApp 发送",
         "on": "自 {date} 起，WhatsApp 消息发送到 {number}。",
+        "saved": "您的 WhatsApp 号码是 {number}。",
+        "notChosen": "上方只选择“邮件”时，不会向其发送任何内容。",
         "withdraw": "停止 WhatsApp",
         "forget": "停止并删除我的号码",
         "none": "添加手机号码，也可以在 WhatsApp 上接收通知。",
@@ -2500,6 +2502,7 @@
       "sectionLabel": "写入权限 · 一项单独的同意",
       "title": {
         "off": "关闭。任何内容都无法发布。",
+        "offShop": "关闭。ScaleX 无法更改您的店铺。",
         "paused": "已暂停。重新连接即可继续。",
         "on": "已开启，仅限您批准的内容"
       },
@@ -2691,6 +2694,7 @@
         "generic": "Facebook 登录没有完成。没有连接任何内容。"
       },
       "nothingSent": "连接会验证令牌并记录您的同意。在您逐项批准之前，不会发布或更改任何内容，而且通过 ScaleX 发布的功能尚未开启。",
+      "nothingSentShop": "连接会验证令牌并记录您的同意。在您逐项批准之前，您店铺中的任何内容都不会更改。",
       "disconnectNote": "断开连接会立即删除这里的令牌。它不会撤销 Meta 那边的任何权限：如需在那边收回权限，请从您的业务设置中移除该应用。",
       "access": {
         "label": "Meta 访问级别 · {level}",
@@ -7490,7 +7494,7 @@
       "payments_read": "只有所有者可以查看付款及其银行文件。",
       "peers_consent": "只有所有者可以决定这家企业的数据是否加入同类企业对比。",
       "ladder_manage": "只有所有者可以更改 ScaleX 可自行执行的操作。",
-      "mandates_manage": "只有所有者可以授予或收回事务所对这家企业的访问权限。",
+      "mandates_manage": "只有所有者可以授予或收回会计或代理机构对这家企业的访问权限。",
       "growth_manage": "只有所有者或经理可以添加素材并创建创意简报。",
       "growth_voice": "只有所有者可以确认品牌语气并记录肖像授权。",
       "business_erase": "只有所有者可以申请删除这家企业。"

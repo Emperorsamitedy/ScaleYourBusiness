@@ -659,6 +659,8 @@ export function ExecutionSection({
   const { t, locale } = useCn("connections.write");
   const view = { ...whole, providers: inGroup(whole.providers, group) };
   const titleId = `cn-write-title-${group}`;
+  // Each card speaks of its own platforms: a shop is changed, nothing is published there.
+  const shop = group === "other";
   const [notice, setNotice] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -705,7 +707,11 @@ export function ExecutionSection({
           <div>
             <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id={titleId}>
-              {live.length === 0 ? t("title.off") : anyPaused ? t("title.paused") : t("title.on")}
+              {live.length === 0
+                ? t(shop ? "title.offShop" : "title.off")
+                : anyPaused
+                  ? t("title.paused")
+                  : t("title.on")}
             </h2>
           </div>
         </header>
@@ -785,7 +791,7 @@ export function ExecutionSection({
             </p>
           )}
         </div>
-        <footer className="cs-foot">{t("nothingSent")}</footer>
+        <footer className="cs-foot">{t(shop ? "nothingSentShop" : "nothingSent")}</footer>
       </section>
 
       {/* Meta's own access level: nothing to do with a shop. */}
