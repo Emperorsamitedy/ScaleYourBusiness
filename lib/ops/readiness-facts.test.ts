@@ -24,6 +24,26 @@ describe("readReadinessFacts — what the database says", () => {
     expect(() => bundledMigrations([])).toThrow(/empty/);
   });
 
+  // Drizzle applies a migration only when its `when` is later than the last one
+  // applied. Two branches merged out of that order leave one never applied, and
+  // say nothing: the later one has to be generated again on the merged journal.
+  it("every migration is later than the one before it, or it would be skipped in silence", () => {
+    const skipped = (entries: readonly { idx: number; when: number; tag: string }[]) =>
+      entries
+        .filter((e, i) => {
+          const last = entries[i - 1];
+          return last !== undefined && (e.when <= last.when || e.idx <= last.idx);
+        })
+        .map((e) => e.tag);
+    expect(skipped(journal.entries)).toEqual([]);
+    expect(
+      skipped([
+        { idx: 135, when: 1798277517076, tag: "0135_first_live" },
+        { idx: 136, when: 1798277481386, tag: "0136_only_renamed" },
+      ]),
+    ).toEqual(["0136_only_renamed"]);
+  });
+
   it("a migrated, seeded database reads as all migrations applied and the bundled bank current", async () => {
     const facts = await readReadinessFacts(known);
     expect(facts.migrations).not.toBeNull();
