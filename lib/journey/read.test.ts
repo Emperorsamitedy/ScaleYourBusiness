@@ -17,7 +17,7 @@ import {
 import { loadBank } from "../bank/loader";
 import { interviewAsked, openingRead } from "../../components/chat/interview-model";
 import { getIntakeState, parseAgain } from "../intake/service";
-import { FIRST_INTERVIEW_SECONDS, secondsOf } from "../interviewer/budget";
+import { FIRST_INTERVIEW_SECONDS, secondsOf, spentSeconds } from "../interviewer/budget";
 import { sectionOfFieldKey } from "../profile/sections";
 import { applicableQuestions } from "../resolver/applicability";
 import { journeyFor } from "./read";
@@ -100,19 +100,26 @@ describe("a new business that answers nothing it does not know", () => {
     ["with the core finished", true],
   ])("leads to a question when the first interview's time is spent %s", async (_when, core) => {
     const { accountId, profileId } = await business();
-    const questions = await applicableQuestions(profileId);
-    const order = [
-      ...questions.filter((q) => (q.priority === "core") === core),
-      ...questions.filter((q) => (q.priority === "core") !== core),
-    ];
-    const answered: string[] = [];
-    let spent = 0;
-    for (const q of order) {
-      if (spent >= FIRST_INTERVIEW_SECONDS && !(core && q.priority === "core")) break;
-      answered.push(q.writes_to);
-      spent += secondsOf(q.cost);
+    // Answered as a person does: an answer can take later questions away, and
+    // the time counts only the questions that still apply.
+    const answered = new Set<string>();
+    for (;;) {
+      const questions = await applicableQuestions(profileId);
+      let spent = spentSeconds(questions, answered);
+      const now: string[] = [];
+      for (const q of [
+        ...questions.filter((q) => (q.priority === "core") === core),
+        ...questions.filter((q) => (q.priority === "core") !== core),
+      ]) {
+        if (answered.has(q.writes_to)) continue;
+        if (spent >= FIRST_INTERVIEW_SECONDS && !(core && q.priority === "core")) break;
+        answered.add(q.writes_to);
+        now.push(q.writes_to);
+        spent += secondsOf(q.cost);
+      }
+      if (now.length === 0) break;
+      await db.insert(fieldRecords).values(now.map((k) => left(profileId, k, "unknown")));
     }
-    await db.insert(fieldRecords).values(answered.map((k) => left(profileId, k, "unknown")));
 
     const plain = await getIntakeState(accountId, profileId);
     expect(plain.done).toBe(true);
