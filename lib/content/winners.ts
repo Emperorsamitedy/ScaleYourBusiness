@@ -382,7 +382,7 @@ export function lessonsFrom(
     ].filter((p): p is string => typeof p === "string");
     lines.push({
       pattern,
-      text: `Your videos that opened with a "${VIDEO_PATTERN_NAMES[pattern]}" hook: ${list.length} judged, ${tally.join(", ")} (each against your own earlier videos at the same age, on how far it travelled and how people reacted)${winners === 1 ? ". One result so far, worth another try" : ""}`,
+      text: `Your videos that opened with a "${VIDEO_PATTERN_NAMES[pattern]}" hook: ${list.length} judged, ${tally.join(", ")} (each against your own earlier videos at the same age, on how far it travelled and how people reacted)${winners === 1 && dropped === 0 ? ". One result so far, worth another try" : ""}`,
     });
   }
   // D102: the 50/50 split, trend-bridge videos against every other judged video.

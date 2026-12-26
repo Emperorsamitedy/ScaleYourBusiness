@@ -61,15 +61,16 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
     expect(tags.format?.tags?.comment).toContain("No AI-generated imagery");
   }, 120_000);
 
-  it("D110: burns the line into the top third, clear of the platform's buttons", async () => {
-    const input = path.join(TMP, "plain.mp4");
-    const output = path.join(TMP, "lined.mp4");
+  /** The first frame of a flat blue clip with this line burned in, at a tenth of its size. */
+  async function lined(name: string, caption: string): Promise<Buffer> {
+    const input = path.join(TMP, `plain-${name}.mp4`);
+    const output = path.join(TMP, `lined-${name}.mp4`);
     await makeTestClip(input, 2, "0x336699");
     await editClip({
       input,
       output,
       segments: [[0, 1]],
-      caption: "Somebody was here before you",
+      caption,
       aspect: "vertical",
       account_id: "test-account",
     });
@@ -95,6 +96,20 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
     );
     const frame = stdout as unknown as Buffer;
     expect(frame.length).toBe(108 * 192);
+    return frame;
+  }
+  /** Rows and columns with white letters in them. */
+  function letters(frame: Buffer): { rows: number[]; columns: number[] } {
+    const at = [...frame].flatMap((v, i) => (v > 190 ? [i] : []));
+    const sorted = (of: number[]) => [...new Set(of)].sort((a, b) => a - b);
+    return {
+      rows: sorted(at.map((i) => Math.floor(i / 108))),
+      columns: sorted(at.map((i) => i % 108)),
+    };
+  }
+
+  it("D110: burns the line into the top third, clear of the platform's buttons", async () => {
+    const frame = await lined("en", "Somebody was here before you");
     // The clip is one flat colour, so a row that isn't flat has the line in it.
     const rows = Array.from({ length: 192 }, (_, y) => {
       const row = [...frame.subarray(y * 108, (y + 1) * 108)];
@@ -105,6 +120,24 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
     expect(written[0]!).toBeGreaterThan(192 * 0.08); // below the platform's top bar
     expect(written.at(-1)!).toBeLessThan(192 / 3);
     expect(rows.slice(64).every((spread) => spread < 12)).toBe(true);
+  }, 120_000);
+
+  it("D110: keeps eight long Hungarian words in the top third", async () => {
+    const frame = await lined(
+      "hu",
+      "Megint elfelejtettem megkérdezni, melyik kenyérre gondolt tegnap este",
+    );
+    const { rows } = letters(frame);
+    expect(rows.length).toBeGreaterThan(5);
+    expect(rows.at(-1)!).toBeLessThan(192 / 3);
+  }, 120_000);
+
+  it("D110: breaks a Chinese line, which has no spaces, instead of cutting its ends off", async () => {
+    const { rows, columns } = letters(await lined("zh", "有人比你先来过这里，猜猜是谁？"));
+    expect(columns.length).toBeGreaterThan(20);
+    expect(columns[0]!).toBeGreaterThan(4);
+    expect(columns.at(-1)!).toBeLessThan(108 - 5);
+    expect(rows.at(-1)!).toBeLessThan(192 / 3);
   }, 120_000);
 
   it("square crop frames 1080×1080", async () => {

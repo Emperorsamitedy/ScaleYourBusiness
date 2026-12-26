@@ -70,6 +70,9 @@ export interface MediaStore {
   get?(url: string, maxBytes: number): Promise<Uint8Array>;
 }
 
+/** How long a clip's upload grant (client token) lives: ./footage gives it, ./slot reads it. */
+export const UPLOAD_GRANT_MS = 30 * 60_000;
+
 /** The prefix every render is stored under (renderPath). */
 export const RENDER_PREFIX = "renders/";
 /** A hard cap on listing pages (1 000 objects each) for one usage read. */

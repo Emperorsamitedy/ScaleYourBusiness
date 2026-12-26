@@ -63,6 +63,11 @@ describe("D110 — the opening of a hook", () => {
       "Écran noir, puis la pochette.",
       "Pantalla en negro y luego el bolso.",
       "Чёрный экран, затем сумка.",
+      "Black screen fades to the pouch.",
+      "Black screen.",
+      "Fekete képernyő, majd a táska.",
+      "Un générique de début défile.",
+      "黑屏，然后是包。",
       "我们的标志出现在米色背景上。",
     ]) {
       const out = checkOpening({ ...good, first_frame }, "hook 1");
@@ -76,6 +81,10 @@ describe("D110 — the opening of a hook", () => {
       "A thumb peels the backing off a sticker with our logo on it.",
       "Egy kéz lerántja a ponyvát a logónkról.",
       "一只手把茶倒进杯子，杯上有标志。",
+      "A fekete képernyő felvillan, és a telefon leesik.",
+      "Black screen protector peels off with a snap",
+      "Un flacon générique bascule du comptoir.",
+      "黑屏手机从桌上掉下来。",
     ]) {
       expect(checkOpening({ ...good, first_frame }, "hook 1").ok, first_frame).toBe(true);
     }

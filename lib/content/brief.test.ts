@@ -15,7 +15,7 @@
 
 import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -59,6 +59,7 @@ import {
 } from "./brief-fixture";
 import {
   BRIEF_CAPS,
+  BRIEF_TIME,
   BriefError,
   briefCapRefusal,
   briefReadOf,
@@ -73,6 +74,7 @@ import {
 } from "./brief";
 import { borrowedIndex } from "./overlap";
 import { produceFromProposal } from "./produce";
+import { openSlot } from "./slot";
 
 const created: { account_id: string; profile_id: string }[] = [];
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -323,6 +325,52 @@ describe("D110 — a real idea, and hooks that differ", () => {
       `hook 1 has the same idea as "${h.hook}", already written: find a new idea`,
     ]);
     expect(check(true).ok).toBe(true);
+  });
+
+  it("continues a winner again, though a variant of it is already written and unjudged", () => {
+    const h = POTTERY_HOOKS[0]!;
+    const words = { script: h.script, idea: h.idea, first_frame: h.opening.first_frame };
+    const winner = { ...words, hook: h.hook, did_well: true };
+    const variant = { ...words, hook: "The same mug, a second time", did_well: false };
+    const post: BriefSource = { id: "P1", kind: "post", ref: "video:1", text: "Your video" };
+    const from = [...SOURCES, post];
+    const check = (b: ReturnType<typeof valid>, earlier: (typeof winner)[]) =>
+      reasonsOf(checkBrief(b, from, BORROWED, [], undefined, earlier, "P1"));
+    // Close to the winner itself, or citing it when the winner is no longer among the latest.
+    expect(check(valid(), [variant, winner])).toEqual([]);
+    const citing = valid();
+    citing.hooks[0] = { ...citing.hooks[0]!, cites: ["P1", "F1"] };
+    expect(check(citing, [variant])).toEqual([]);
+    // Without that, and for a second hook citing it, it is still a repeat.
+    expect(check(valid(), [variant])[0]).toContain("already written: find a new idea");
+    const second = valid();
+    second.hooks[0] = { ...cited(POTTERY_HOOKS[1]!, ["P1", "F1"]) };
+    second.hooks[1] = { ...cited(h, ["P1", "F1"]) };
+    expect(check(second, [variant])[0]).toContain("hook 2 has the same");
+  });
+
+  it("refuses a discount, a price or a stock count no cited source states", () => {
+    const price: BriefSource[] = [
+      { id: "F3", kind: "fact", ref: "offers.x.price", text: "offers.x.price = 4 900 HUF" },
+      { id: "F4", kind: "fact", ref: "o.d", text: "o.d (estimate) = 20% off in January" },
+    ];
+    const check = (over: Partial<FixtureHook>, cites = ["F1"]) => {
+      const b = valid();
+      b.hooks[0] = { ...cited({ ...POTTERY_HOOKS[0]!, ...over }, cites) };
+      return reasonsOf(checkBrief(b, [...SOURCES, ...price], BORROWED, []));
+    };
+    expect(check({ hook: "This mug is 50% off, and it knows" })).toEqual([
+      'hook 1 says "50%", which no source it cites states: leave it out',
+    ]);
+    expect(check({ caption: "Only 3 left. Yours for €49." })).toEqual([
+      'the caption of hook 1 says "€49", which no source it cites states: leave it out',
+      'the caption of hook 1 says "Only 3 left", which no source it cites states: leave it out',
+    ]);
+    // The real price passes when it is cited, and not when it isn't.
+    expect(check({ caption: "4,900 Ft, thumbprint included." }, ["F3"])).toEqual([]);
+    expect(check({ caption: "4,900 Ft, thumbprint included." })).toHaveLength(1);
+    // An estimate is not a figure to promise.
+    expect(check({ caption: "20% off in January." }, ["F1", "F4"])).toHaveLength(1);
   });
 
   it("offers only what a customer can really do", () => {
@@ -668,6 +716,58 @@ describe("P3-51 — writing, refusing, capping", () => {
     });
     expect((await produce(filming.id))[0]!.id).not.toBe(filming.id);
 
+    // A clip taken away again, or an upload that never came, leaves the slot open.
+    const clip = (item_id: string, over: Partial<typeof footageClips.$inferInsert>) => ({
+      profile_id: s.profile_id,
+      item_id,
+      store: "memory" as const,
+      pathname: `renders/${crypto.randomUUID()}.mp4`,
+      content_type: "video/mp4",
+      declared_bytes: 10,
+      label: "a.mp4",
+      ...over,
+    });
+    const emptied = await slotOf(s.profile_id);
+    await db
+      .insert(footageClips)
+      .values([
+        clip(emptied.id, { status: "released", url: "memory://gone", bytes: 10 }),
+        clip(emptied.id, { created_at: new Date(Date.now() - 31 * 60_000).toISOString() }),
+      ]);
+    expect((await openSlot(s.profile_id, emptied.id, new Date()))?.date).toBe("2027-01-06");
+    expect((await produce(emptied.id))[0]!.id).toBe(emptied.id);
+
+    // One already cut into a video is not open, though its clips are gone.
+    const cut = await slotOf(s.profile_id);
+    await db.insert(contentItems).values({
+      profile_id: s.profile_id,
+      proposal_id: cut.proposal_id,
+      kind: "video",
+      channel_label: "instagram",
+      title: "Mug: video",
+      body: "b",
+      disclosure: "d",
+      provenance: { made_from: cut.id },
+    });
+    expect(await openSlot(s.profile_id, cut.id, new Date())).toBeNull();
+    expect((await produce(cut.id))[0]!.id).not.toBe(cut.id);
+
+    // The proposal names the day it takes, only while it can; filmed in between, the slot is kept.
+    const words = (p: { action: unknown }) =>
+      p.action as { summary: string; detail: { rationale: string; slot_item_id?: string } };
+    const later = await slotOf(s.profile_id);
+    const asked = await makeFrom(later.id);
+    expect(words(asked).summary).toMatch(/, for 6 January in your calendar$/);
+    expect(words(asked).detail.rationale).toContain("takes the 6 January video slot");
+    expect(words(await makeFrom(cut.id)).summary).not.toContain("calendar");
+    expect(words(await makeFrom(cut.id)).detail.slot_item_id).toBeUndefined();
+    await db.insert(footageClips).values(clip(later.id, {}));
+    await approveProposal({ proposalId: asked.id, userId: s.user_id, profileId: s.profile_id });
+    const { items: apart } = await produceFromProposal(asked.id, { limitLlm: noLimits });
+    expect(apart[0]!.id).not.toBe(later.id);
+    expect(apart[0]!.scheduled_for).toBeNull();
+    expect(apart[0]!.title).not.toContain("calendar");
+
     // Another business's slot is refused before anything is proposed.
     const other = await studio();
     const theirs = await slotOf(other.profile_id);
@@ -694,13 +794,19 @@ describe("P3-51 — writing, refusing, capping", () => {
       "Gifts that look bought",
       "inferred",
     );
+    await owner(s.profile_id, "customers.demographics", "Home cooks. ".repeat(60), "inferred");
     const g = await gatherBriefSources(s.profile_id, {}, { limitLlm: noLimits });
     const at = (needle: string) => g.sources.findIndex((x) => x.text.includes(needle));
     expect(at("Speckled Everyday Mug")).toBeGreaterThan(-1);
     expect(at("Speckled Everyday Mug")).toBeLessThan(at("Plain Saucer"));
     expect(at("A mug that knows it was made")).toBeGreaterThan(-1);
-    expect(g.sources[at("Gifts that look bought")]!.text).toMatch(/ \(estimate\)$/);
+    expect(g.sources[at("Gifts that look bought")]!.text).toBe(
+      "customers.main_problem_solved (estimate) = Gifts that look bought",
+    );
     expect(g.sources[at("Plain Saucer")]!.text).not.toContain("(estimate)");
+    // One too long to give whole is still marked.
+    const long = g.sources[at("Home cooks. Home")]!.text;
+    expect(long).toMatch(/^customers\.demographics \(estimate\) = .*…$/);
   });
 
   it("D110: tells a cut-off answer apart from one that wasn't JSON", async () => {
@@ -724,6 +830,34 @@ describe("P3-51 — writing, refusing, capping", () => {
       ["the answer was cut off before the end: write shorter shots and reasons"],
     ]);
     expect(seen[1]).not.toContain("not the JSON asked for");
+  });
+
+  it("D110: gives each attempt the time that is left, and starts none without enough", async () => {
+    const s = await studio();
+    const clock = vi.spyOn(performance, "now");
+    let now = 1_000;
+    clock.mockImplementation(() => now);
+    const given: (number | undefined)[] = [];
+    const slow: BriefLlm = async ({ timeout_ms }) => {
+      given.push(timeout_ms);
+      now += 110_000;
+      return { text: "no", cost_eur: 0.02, model: "claude-sonnet-5" };
+    };
+    try {
+      await expect(
+        writeBrief({
+          profileId: s.profile_id,
+          accountId: s.account_id,
+          campaign: {},
+          llm: slow,
+          usage: freeUsage,
+          limitLlm: noLimits,
+        }),
+      ).rejects.toMatchObject({ status: 504, message: expect.stringContaining("none was kept") });
+    } finally {
+      clock.mockRestore();
+    }
+    expect(given).toEqual([BRIEF_TIME.total_ms, BRIEF_TIME.total_ms - 110_000]);
   });
 
   it("keeps nothing after max_attempts refused attempts", async () => {

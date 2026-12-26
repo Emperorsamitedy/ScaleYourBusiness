@@ -56,7 +56,8 @@ pouch by about 2.5 s, and end on an action, not a card.
   and the closing action. `checkBrief` refuses an opening that starts still
   (a logo, a title, an intro, in any of the seven languages, within its first
   three words), whose payoff comes after 3 s, whose question is not a question,
-  or whose on-screen line runs past 8 words.
+  or whose on-screen line runs past 8 words. A black screen counts as still
+  only when nothing, a cut or a fade follows it: one that flashes on is moving.
 - Every shot says how many seconds it lasts. The first lasts at most 3 s and
   all of them together 12 to 35 s.
 - An AI clip of 5 s is asked for the first frame and the hook, never the whole
@@ -77,15 +78,24 @@ bolted on. So a brief is written in this order, and checked for it:
 - **No two alike.** Two hooks are the same when their idea, first frame or
   script share 60% of their words, or their hook line 70%
   (`lib/content/overlap.ts`). A hook that repeats one from the last three briefs
-  fails too, unless that video travelled well.
+  fails too, unless it is close to a video that travelled well. The one hook that
+  continues a named video may stay close to an earlier variant of it, so a winner
+  can be continued more than once.
+- **No invented figures.** A percentage, an amount of money or a count of what is
+  left, in the hook, script, caption, on-screen line or closing action, is in a
+  source that hook cites, or the hook is dropped (`lib/content/claims.ts`, in all
+  seven languages). An estimate is not such a source.
 - **What is good is kept.** A fault inside one hook drops that hook; three that
   pass make a brief. A fault in the audience or the offer refuses the answer.
 - **The ask is one a customer can do**, from the business's own facts: no
   website, no "tap the link".
 - **A caption for the post**, at most 90 words, that starts on its own and ends
   on the same ask.
-- A fact worked out rather than stated goes to the model marked (estimate) and
-  is never said as a fact.
+- A fact worked out rather than stated goes to the model marked (estimate),
+  before the value so a long one keeps the mark, and is never said as a fact.
+- **One time limit for the whole brief**: 270 s, inside the route's 300 s. Each
+  attempt gets what is left, none starts with under 60 s, and a slow answer is
+  ended rather than sent (and paid for) again.
 
 The checks prove that hooks differ, move at once, pay off early and rest on
 facts. Whether an idea is good is read by a person: agree one on paper before
@@ -144,7 +154,7 @@ the first frame.
 
 The hook is one thing from the brief to the clip:
 
-- **The cutting room** starts with the brief's on-screen line and caption (`lib/content/film.ts`). Nothing typed means the brief's own words are used. The line is burned into the top third.
+- **The cutting room** starts with the brief's on-screen line and caption (`lib/content/film.ts`). Nothing typed means the brief's own words are used. The line is burned into the top third. A long line gets smaller letters so it ends there too, and Chinese, which has no spaces, is broken between words (`lib/content/caption.ts`).
 - **The clips** are cut in the owner's order. The server takes only an exact reordering of the item's uploaded clips; anything else is refused (409).
 - **AI clips** all open on the brief's first frame, from three cameras: very close and already moving, a step back, and low. Hands at most, no faces.
 - **AI is never asked to stage the product's own proof.** For `silent_demo`, `result_first` and `transformation` the clips stay plain product shots (`aiFirstFrame`, `lib/content/hooks.ts`). From the owner's photo, the photo is the first frame.
@@ -153,9 +163,9 @@ The hook is one thing from the brief to the clip:
 
 The calls are `lib/content/winners.ts`'s, against the business's own earlier videos. They say no more than they know:
 
-- **Build on a pattern** only from two winners, and only while it has more winners than drops. One winner is told to the model as "one result so far, worth another try" and is never enforced.
+- **Build on a pattern** only from two winners, and only while it has more winners than drops. One winner is told to the model as "one result so far, worth another try" and is never enforced; with a drop beside it, that sentence is left out.
 - **Leave a pattern out** only when, of its last three videos judged in the past 60 days, at least two were dropped and none won. After that it may return.
-- **Which video:** up to three videos judged in the last 60 days go into the brief by their hook line, their pattern and what was called, without a figure. One hook continues the latest one worth keeping. On `/content` such a video's call also links to `/studio?about=<title>`, with the subject filled in.
+- **Which video:** up to three videos judged in the last 60 days go into the brief by their hook line, their pattern and what was called, without a figure. One hook continues the latest one worth keeping whose pattern a new hook may use (not a trend bridge, not one left out). On `/content` such a video's call also links to `/studio?about=<hook line>` (the video's own title when it has none), with the subject filled in.
 - TikTok's figures are not read, so nothing is said about how a TikTok video did.
 
 ## Posts and emails (D110)

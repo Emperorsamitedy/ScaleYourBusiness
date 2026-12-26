@@ -20,12 +20,14 @@ const fake = vi.hoisted(() => ({
   sent: [] as Record<string, unknown>[],
   replies: [] as unknown[],
   logged: [] as { model: string; workload: string }[],
+  options: undefined as { signal?: AbortSignal; timeout?: number; maxRetries?: number } | undefined,
 }));
 vi.mock("./client", () => ({
   anthropicClient: () => ({
     messages: {
-      create: async (params: Record<string, unknown>) => {
+      create: async (params: Record<string, unknown>, options?: typeof fake.options) => {
         fake.sent.push(params);
+        fake.options = options;
         const next = fake.replies.shift();
         if (!next) throw new Error("no fake reply queued");
         return typeof next === "function" ? (next as (p: unknown) => unknown)(params) : next;
@@ -164,6 +166,24 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     // D110: an answer that ran out of room says so.
     fake.replies.push({ ...thinksThen(text("{")), stop_reason: "max_tokens" });
     expect((await liveBriefLlm(args)).cut_off).toBe(true);
+  });
+
+  it("D110: a creative brief ends within its own time, and a slow one is never sent again", async () => {
+    fake.replies.push(thinksThen(text("{}")));
+    await liveBriefLlm({ ...args, timeout_ms: 90_000 });
+    expect(fake.options).toMatchObject({ timeout: 100_000, maxRetries: 1 });
+    expect(fake.options!.signal!.aborted).toBe(false);
+    // The signal ends it, before the SDK's own timeout, which would retry.
+    fake.replies.push(
+      () =>
+        new Promise((_, refuse) => {
+          fake.options!.signal!.addEventListener("abort", () => refuse(new Error("aborted")));
+        }),
+    );
+    await expect(liveBriefLlm({ ...args, timeout_ms: 20 })).rejects.toMatchObject({ status: 504 });
+    // Any other failure is passed on as it is.
+    fake.replies.push(() => Promise.reject(new Error("overloaded")));
+    await expect(liveBriefLlm(args)).rejects.toThrow("overloaded");
   });
 
   it("support reply draft", async () => {

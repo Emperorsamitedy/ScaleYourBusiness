@@ -114,31 +114,41 @@ const STILL_WORDS = 3;
 const STILL_OPENINGS: readonly string[] = [
   // English
   ...["logo", "title card", "title screen", "brand card", "brand intro", "intro"],
-  ...["static shot", "still shot", "still frame", "black screen", "fade in", "fades in"],
+  ...["static shot", "still shot", "still frame", "fade in", "fades in"],
   // Hungarian
   ...["logónk", "logója", "logót", "logónkkal", "címkártya", "címkép", "főcím", "márkaintró"],
-  ...["intró", "állókép", "statikus felvétel", "statikus kép", "fekete képernyő", "felúsztatás"],
+  ...["intró", "állókép", "statikus felvétel", "statikus kép", "felúsztatás"],
   // German
   ...["firmenlogo", "titelkarte", "titelbild", "titeltafel", "markenintro", "standbild"],
-  ...["statische aufnahme", "statische einstellung", "schwarzbild", "schwarzer bildschirm"],
-  ...["einblendung", "aufblende"],
+  ...["statische aufnahme", "statische einstellung", "einblendung", "aufblende"],
   // Spanish
   ...["logotipo", "tarjeta de título", "pantalla de título", "cortinilla", "plano fijo"],
-  ...[
-    "plano estático",
-    "imagen fija",
-    "pantalla negra",
-    "pantalla en negro",
-    "fundido desde negro",
-  ],
-  ...["fundido de entrada"],
+  ...["plano estático", "imagen fija", "fundido desde negro", "fundido de entrada"],
   // French
-  ...["carton titre", "carton de titre", "écran titre", "écran de titre", "générique", "plan fixe"],
-  ...["image fixe", "écran noir", "fondu d'ouverture", "ouverture en fondu"],
+  ...["carton titre", "carton de titre", "écran titre", "écran de titre", "générique de début"],
+  ...["générique d'ouverture", "plan fixe", "image fixe", "fondu d'ouverture"],
+  ...["ouverture en fondu"],
   // Russian
   ...["логотип", "лого", "титр", "титры", "заставка", "интро", "статичный кадр", "статичный план"],
-  ...["неподвижный кадр", "стоп-кадр", "чёрный экран", "плавное появление", "из затемнения"],
+  ...["неподвижный кадр", "стоп-кадр", "плавное появление", "из затемнения"],
 ].map((p) => overlapWords(p).join(" "));
+
+/**
+ * A black screen is only sometimes a still opening: it can flash on as a phone
+ * falls, and a "black screen protector" is an object. It counts when the phrase
+ * stands alone in its clause, or a cut or a fade follows it.
+ */
+const BLACK_SCREENS: readonly string[] = [
+  ...["black screen", "fekete képernyő", "schwarzbild", "schwarzer bildschirm"],
+  ...["pantalla negra", "pantalla en negro", "écran noir", "чёрный экран"],
+].map((p) => overlapWords(p).join(" "));
+const AFTER_BLACK: ReadonlySet<string> = new Set(
+  overlapWords(
+    "then and fade fades fading majd aztán utána és felúsztatás dann und blendet einblendung " +
+      "y luego después fundido puis et ensuite fondu затем потом и плавно",
+  ),
+);
+const CLAUSE_END = /[,.;:!?…–—]/;
 
 /** Chinese has no spaces, so its phrases are looked for in the first characters. */
 const STILL_CHARS = 6;
@@ -154,11 +164,31 @@ const STILL_OPENINGS_ZH: readonly string[] = [
     "标题卡",
     "标题画面",
   ],
-  ...["片头", "品牌介绍", "静态镜头", "静态画面", "静止画面", "定格画面", "黑屏", "黑场", "淡入"],
+  ...["片头", "品牌介绍", "静态镜头", "静态画面", "静止画面", "定格画面", "淡入"],
 ];
+const BLACK_ZH = /^.{0,4}(黑屏|黑场)(?=$|[\s，。、；：！？,.;:!?…]|[然接再后之渐淡])/u;
+
+/** Pure: the black screen a first frame really opens on, or null. */
+function blackOpening(first_frame: string): string | null {
+  const zh = BLACK_ZH.exec(first_frame.trim());
+  if (zh) return zh[1]!;
+  let before = 0;
+  for (const clause of first_frame.split(CLAUSE_END)) {
+    const words = overlapWords(clause);
+    for (let i = 0; i < words.length && before + i < STILL_WORDS; i += 1) {
+      const phrase = BLACK_SCREENS.find((p) => `${words.slice(i).join(" ")} `.startsWith(`${p} `));
+      const next = phrase && words[i + phrase.split(" ").length];
+      if (phrase && (next === undefined || AFTER_BLACK.has(next))) return phrase;
+    }
+    before += words.length;
+  }
+  return null;
+}
 
 /** Pure: the still phrase a first frame opens on, or null when it moves. */
 function stillOpening(first_frame: string): string | null {
+  const black = blackOpening(first_frame);
+  if (black) return black;
   const words = overlapWords(first_frame);
   if (/\p{Script=Han}/u.test(first_frame)) {
     const start = words.join("").slice(0, STILL_CHARS);

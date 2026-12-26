@@ -89,10 +89,12 @@ import {
   openingRuleLines,
   isVideoPattern,
 } from "./hooks";
+import { unsupportedClaims } from "./claims";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
 import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
 import type { Shot } from "./shotlist";
+import { type OpenSlot, openSlot } from "./slot";
 import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
@@ -121,6 +123,13 @@ export const BRIEF_CAPS = {
   /** Across every account: the Phase 0 budget is €50 a month for everything. */
   max_eur_all_per_month: 10,
 } as const;
+
+/**
+ * One brief has to be written while its request is still open: the studio
+ * route's 300 s, less what comes before and after. Every call gets what is
+ * left of it, and none starts with less than an answer needs.
+ */
+export const BRIEF_TIME = { total_ms: 270_000, least_ms: 60_000 } as const;
 
 /** What a brief's parts may be, checked in code. */
 export const BRIEF_RULES = {
@@ -162,6 +171,9 @@ const PREFIX: Readonly<Record<SourceKind, string>> = {
   trend: "T",
 };
 
+/** The business's own: what a hook may rest on and take a figure from. */
+const OWN_KINDS: readonly SourceKind[] = ["fact", "finding", "voice", "post"];
+
 export interface BriefSource {
   /** The id the model cites: F1, D2, A3… */
   id: string;
@@ -170,6 +182,9 @@ export interface BriefSource {
   ref: string;
   text: string;
 }
+
+/** Before the value, so a long one that is cut short keeps it. */
+const ESTIMATE = " (estimate)";
 
 /** Profile facts a brief may rest on — exact keys, then entity attributes by suffix. */
 const FACT_KEYS: readonly string[] = [
@@ -219,6 +234,8 @@ const MAX_REFUSED = 3;
 
 const clip = (t: string, max = MAX_SOURCE_CHARS) =>
   t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+
+const isEstimate = (s: BriefSource) => s.text.startsWith(`${s.ref}${ESTIMATE} = `);
 
 export interface BriefCampaign {
   /** The owner's name for the campaign; the goal's statement when absent. */
@@ -380,7 +397,7 @@ export async function gatherBriefSources(
     const value = repr(f.value);
     if (value === null || value.trim() === "") continue;
     if (f.key === "legal.country") country = countryCode(f.value);
-    add("fact", f.key, `${f.key} = ${value}${f.status === "inferred" ? " (estimate)" : ""}`);
+    add("fact", f.key, `${f.key}${f.status === "inferred" ? ESTIMATE : ""} = ${value}`);
   }
 
   // The diagnosis: its strongest findings, in its own order.
@@ -448,7 +465,9 @@ export async function gatherBriefSources(
     const hook = clip(v.made_from!.hook, 160);
     const opened = v.pattern ? ` (opened with "${VIDEO_PATTERN_NAMES[v.pattern]}")` : "";
     add("post", `video:${v.item_id}`, `Your video "${hook}"${opened}: ${CALL_WORDS[v.call]}`);
-    if (!carryOn && worthContinuing(v)) carryOn = { id: `${PREFIX.post}${counters.post}`, hook };
+    if (!carryOn && worthContinuing(v) && canOpen(v.pattern, lessons)) {
+      carryOn = { id: `${PREFIX.post}${counters.post}`, hook };
+    }
   }
 
   // Listed competitors: what the owner said about them and what their pages showed.
@@ -551,7 +570,8 @@ Start with the idea, not the slogan:
 
 Hard rules:
 - Use ONLY what the sources say. Never invent numbers, prices, discounts, claims, testimonials, awards or urgency. If no F source states a price or a discount, there is none. A made-up moment may be funny or odd; what it says about the product may not be made up.
-- A fact marked (estimate) was worked out, not stated: never say it as a fact.
+- A fact marked (estimate), before its "=", was worked out, not stated: never say it as a fact.
+- A percentage, a price or how many are left goes into a hook, script, caption or closing action only when a source that hook cites states it. Code checks this.
 - Every part cites the sources it rests on, by id (F3, D1, A2…). A part with no source is not allowed, and only the ids listed may be cited. Each hook rests on at least one F, D, V or P source, never only on another business.
 - The offer is the business's OWN offer, resting on at least one F source. Never a competitor's offer.
 - The audience rests on at least one F, D or P source: the business's own facts, findings or posts.
@@ -592,7 +612,7 @@ export function renderBriefPrompt(
       );
     if (g.carry_on)
       lines.push(
-        `- One hook continues "${g.carry_on.hook}" (${g.carry_on.id}): keep what worked, change the rest, and cite it.`,
+        `- One hook continues "${g.carry_on.hook}" (${g.carry_on.id}): keep what worked, change the rest, and cite it. It may stay close to one already written.`,
       );
     lines.push("");
   }
@@ -640,7 +660,13 @@ export function renderBriefPrompt(
 
 /* ── the model seam ── */
 
-export type BriefLlm = (args: { system: string; user: string; accountId: string }) => Promise<{
+export type BriefLlm = (args: {
+  system: string;
+  user: string;
+  accountId: string;
+  /** How long the answer may take; BRIEF_TIME.total_ms when left out. */
+  timeout_ms?: number;
+}) => Promise<{
   text: string;
   cost_eur: number;
   model: string;
@@ -648,16 +674,42 @@ export type BriefLlm = (args: { system: string; user: string; accountId: string 
   cut_off?: boolean;
 }>;
 
-export const liveBriefLlm: BriefLlm = async ({ system, user, accountId }) => {
+export const TOO_SLOW =
+  "writing the brief took too long this time, so none was kept: try again in a minute";
+
+/**
+ * A long answer is slow, and one sent again is paid for twice while only the
+ * last is logged. So a slow call ends by its signal, which the SDK never
+ * retries; its own timeout stays out of the way, and its one retry is left for
+ * a connection that failed.
+ */
+export const liveBriefLlm: BriefLlm = async ({ system, user, accountId, timeout_ms }) => {
   const started = Date.now();
   const shape = sonnetAnswerShape("creative_brief", 6_000);
-  const response = await anthropicClient().messages.create({
-    model: shape.model,
-    max_tokens: shape.max_tokens,
-    system,
-    ...(shape.effort.effort ? { output_config: shape.effort } : {}),
-    messages: [{ role: "user", content: user }],
-  });
+  const limit = timeout_ms ?? BRIEF_TIME.total_ms;
+  const signal = AbortSignal.timeout(limit);
+  const response = await anthropicClient()
+    .messages.create(
+      {
+        model: shape.model,
+        max_tokens: shape.max_tokens,
+        system,
+        ...(shape.effort.effort ? { output_config: shape.effort } : {}),
+        messages: [{ role: "user", content: user }],
+      },
+      { signal, timeout: limit + 10_000, maxRetries: 1 },
+    )
+    .catch((error: unknown) => {
+      if (!signal.aborted) throw error;
+      console.warn(
+        JSON.stringify({
+          event: "creative_brief_too_slow",
+          account_id: accountId,
+          duration_ms: Date.now() - started,
+        }),
+      );
+      throw new BriefError(TOO_SLOW, 504);
+    });
   const record = buildCallRecord({
     workload: BRIEF_WORKLOAD,
     account_id: accountId,
@@ -828,6 +880,11 @@ export function usableAvoid(lessons: HookLessons): HookPatternId[] {
   return HOOK_PATTERN_IDS.length - avoid.length >= BRIEF_RULES.min_hooks ? avoid : [];
 }
 
+/** Pure: may a new hook open with this video's pattern? A trend bridge and one left out may not. */
+function canOpen(pattern: VideoPattern | null, lessons: HookLessons): boolean {
+  return pattern === null || (isHookPattern(pattern) && !usableAvoid(lessons).includes(pattern));
+}
+
 /** D101/D102: the winning patterns an ordinary brief can build on (a trend bridge is not one). */
 export function hookPrefer(lessons: HookLessons): HookPatternId[] {
   return lessons.prefer.filter(isHookPattern);
@@ -852,6 +909,8 @@ export function checkBrief(
   countries: readonly string[],
   lessons: HookLessons = NO_LESSONS,
   earlier: readonly EarlierHook[] = [],
+  /** The P source of the video one hook continues (GatheredSources.carry_on). */
+  carryOn: string | null = null,
 ): BriefCheck {
   // What is wrong with the part being read: the whole answer's, or one hook's.
   let reasons: string[] = [];
@@ -959,16 +1018,14 @@ export function checkBrief(
       );
     copied(caption, `the caption of ${where}`);
     const hookCites = cites(o["cites"], where);
-    if (
-      hookCites.length > 0 &&
-      !hookCites.some((c) => ["fact", "finding", "voice", "post"].includes(c.kind))
-    ) {
+    if (hookCites.length > 0 && !hookCites.some((c) => OWN_KINDS.includes(c.kind))) {
       reasons.push(
         `${where} rests only on another business: cite at least one F, D, V or P source`,
       );
     }
     copied(hook, where);
     copied(script, `the script of ${where}`);
+    const rests = new Set(hookCites.map((c) => c.id));
     const rawShots = Array.isArray(o["shots"]) ? o["shots"] : [];
     if (rawShots.length < BRIEF_RULES.min_shots || rawShots.length > BRIEF_RULES.max_shots) {
       reasons.push(
@@ -981,6 +1038,7 @@ export function checkBrief(
       const shot = str(so["shot"], sw);
       const why = str(so["why"], `why ${sw}`);
       const sc = cites(so["cites"], sw);
+      for (const c of sc) rests.add(c.id);
       copied(shot, sw);
       copied(why, `why ${sw}`);
       const secs = typeof so["seconds"] === "number" ? so["seconds"] : NaN;
@@ -1019,6 +1077,19 @@ export function checkBrief(
     else
       for (const [k, v] of Object.entries(opened.opening))
         if (typeof v === "string") copied(v, `the opening of ${where} (${k})`);
+    // D110: a figure in what the public reads or hears is one of its sources' own.
+    const stated = sources
+      .filter((s) => rests.has(s.id) && OWN_KINDS.includes(s.kind) && !isEstimate(s))
+      .map((s) => s.text);
+    for (const [text, part] of [
+      [hook, where],
+      [script, `the script of ${where}`],
+      [caption, `the caption of ${where}`],
+      [opened.ok ? opened.opening.on_screen_text : "", `the on-screen line of ${where}`],
+      [opened.ok ? opened.opening.cta : "", `the closing action of ${where}`],
+    ] as const)
+      for (const c of unsupportedClaims(text, stated))
+        reasons.push(`${part} says "${c}", which no source it cites states: leave it out`);
     return {
       pattern,
       idea,
@@ -1063,8 +1134,14 @@ export function checkBrief(
           );
         }
       }
-      for (const e of earlier) {
-        const same = e.did_well ? null : alikeIn(e, words);
+      // A video worth continuing is continued as often as it takes: a hook close to it, or the
+      // one that cites it, may also be close to a variant of it that nobody has judged yet.
+      const citesIt = (h: BriefHook) => h.cites.some((c) => c.id === carryOn);
+      const continues =
+        earlier.some((e) => e.did_well && alikeIn(e, words) !== null) ||
+        (citesIt(hook) && !kept.some((k) => citesIt(k.hook)));
+      for (const e of continues ? [] : earlier) {
+        const same = alikeIn(e, words);
         if (same) {
           reasons.push(
             `${where} has the same ${same} as "${e.hook}", already written: find a new idea`,
@@ -1181,6 +1258,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
         gathered.countries,
         gathered.lessons,
         gathered.earlier,
+        gathered.carry_on?.id ?? null,
       ),
     llm,
     usage,
@@ -1215,6 +1293,7 @@ export async function writeCheckedBrief(args: {
     async () => {
       const rejections: string[][] = [];
       let cost = 0;
+      const until = performance.now() + BRIEF_TIME.total_ms;
       for (let attempt = 1; attempt <= BRIEF_CAPS.max_attempts; attempt += 1) {
         const refusal = briefCapRefusal(await usage(args.accountId, now));
         if (refusal !== null) {
@@ -1225,11 +1304,13 @@ export async function writeCheckedBrief(args: {
             429,
           );
         }
+        const timeout_ms = Math.floor(until - performance.now());
+        if (timeout_ms < BRIEF_TIME.least_ms) throw new BriefError(TOO_SLOW, 504);
         const last = rejections.at(-1);
         const user = last
           ? `${base}\n\nYOUR PREVIOUS ANSWER WAS REFUSED, for these reasons:\n${last.map((r) => `- ${r}`).join("\n")}\nWrite the whole brief again, fixing every one.`
           : base;
-        const answer = await llm({ system, user, accountId: args.accountId });
+        const answer = await llm({ system, user, accountId: args.accountId, timeout_ms });
         cost += answer.cost_eur;
         // An answer cut off at max_tokens has no end to read: say that, not "not JSON".
         const checked: BriefCheck = answer.cut_off
@@ -1402,11 +1483,15 @@ export async function listBriefs(
 
 /* ── "make this": a hook into the existing shot-list path ── */
 
-/** The channel of one of this business's own video slots; anybody else's, or anything else, is a 404. */
+/**
+ * The channel of one of this business's own video slots, and the slot while it
+ * is still open; anybody else's, or anything else, is a 404.
+ */
 async function calendarSlot(
   profileId: string,
   itemId: string,
-): Promise<{ channel_id: string | null; label: string }> {
+  now: Date,
+): Promise<{ channel_id: string | null; label: string; open: OpenSlot | null }> {
   const [item] = /^[0-9a-f-]{36}$/i.test(itemId)
     ? await db
         .select({ label: contentItems.channel_label, provenance: contentItems.provenance })
@@ -1421,7 +1506,11 @@ async function calendarSlot(
     : [];
   if (!item) throw new ContentError("no such video slot", 404);
   const channel = (item.provenance as { item?: { channel_id?: unknown } } | null)?.item?.channel_id;
-  return { channel_id: typeof channel === "string" ? channel : null, label: item.label };
+  return {
+    channel_id: typeof channel === "string" ? channel : null,
+    label: item.label,
+    open: await openSlot(profileId, itemId, now),
+  };
 }
 
 /**
@@ -1454,7 +1543,15 @@ export async function proposeShotListFromBrief(
   const hook = brief.hooks[hookIndex];
   if (!hook) throw new ContentError("no such hook in this brief", 404);
 
-  const slot = args.slotItemId ? await calendarSlot(profileId, args.slotItemId) : null;
+  const slot = args.slotItemId ? await calendarSlot(profileId, args.slotItemId, now) : null;
+  // The day it goes into, so the yes is given knowing it. A slot no longer open has none.
+  const day = slot?.open
+    ? new Date(`${slot.open.date}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC",
+      })
+    : null;
   const videoChannel = slot ?? videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
@@ -1466,20 +1563,23 @@ export async function proposeShotListFromBrief(
     module: "content",
     action: {
       kind: "content_publishing",
-      summary: `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`,
+      summary: `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}${day ? `, for ${day} in your calendar` : ""}`,
       detail: {
         shots,
         channel_label: channelLabel,
         // The video made from this list is offered for publishing on this channel.
         channel_id: videoChannel?.channel_id ?? null,
-        ...(args.slotItemId ? { slot_item_id: args.slotItemId } : {}),
+        ...(slot?.open ? { slot_item_id: slot.open.id } : {}),
         brief_id: brief.id,
         hook_index: hookIndex,
         hook: hook.hook,
         script: hook.script,
         manual_limits: verdict.manual.map((l) => l.quote),
         rationale:
-          "Real footage first. You film these on a phone; the cutting room trims, captions and crops per platform. The script is yours to say in your own way.",
+          "Real footage first. You film these on a phone; the cutting room trims, captions and crops per platform. The script is yours to say in your own way." +
+          (day
+            ? ` This takes the ${day} video slot in your calendar and replaces its text. If that slot is filled or filmed first, it becomes a new item with no date.`
+            : ""),
       },
     },
     scenario: {

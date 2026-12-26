@@ -40,7 +40,7 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import { EditError, editClips, ffmpegAvailable, probe } from "./edit";
 import type { ClipCut, ProbeResult } from "./edit";
 import type { MediaStore } from "./media";
-import { MediaError, configuredMediaStore } from "./media";
+import { MediaError, UPLOAD_GRANT_MS, configuredMediaStore } from "./media";
 import type { ContentItemRow } from "./media-item";
 import { mediaTargetRefusal, placeMedia } from "./media-item";
 import { ContentError } from "./plan";
@@ -60,8 +60,6 @@ export const MAX_DIRECT_CLIP_BYTES = 100 * MB;
 /** Everything under one item — a function's /tmp is 512 MB, and the render needs room too. */
 export const MAX_ITEM_FOOTAGE_BYTES = 400 * MB;
 export const MAX_CLIPS_PER_ITEM = 8;
-/** How long an upload grant (client token) lives. */
-export const UPLOAD_GRANT_MS = 30 * 60_000;
 /** Hard attempt cap (CLAUDE.md: every retry loop has one) — the database checks it too. */
 export const MAX_RENDER_ATTEMPTS = 3;
 /** A run "rendering" this long died with its function; the sweep may take it again. */

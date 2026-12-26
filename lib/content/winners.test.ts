@@ -3,7 +3,7 @@
 // measured videos → their calls → what the next brief must build on.
 
 import "dotenv/config";
-import { inArray } from "drizzle-orm";
+import { inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import { contentItems, creativeBriefs } from "../../db/schema";
@@ -215,13 +215,17 @@ describe("D101 — the winner rule, against the business's own earlier videos", 
   });
 
   it("D110: says one winner is one result, and names no figure as interactions", () => {
-    const lines = lessonsFrom([v("pov", "winner"), v("pov", "drop")], NOW).lines;
+    const lines = lessonsFrom([v("pov", "winner"), v("pov", "ordinary")], NOW).lines;
     expect(lines.map((l) => l.text)).toEqual([
-      'Your videos that opened with a "POV" hook: 2 judged, 1 winner, 1 dropped (each against your own earlier videos at the same age, on how far it travelled and how people reacted). One result so far, worth another try',
+      'Your videos that opened with a "POV" hook: 2 judged, 1 winner (each against your own earlier videos at the same age, on how far it travelled and how people reacted). One result so far, worth another try',
     ]);
     expect(lessonsFrom([v("pov", "winner"), v("pov", "winner")], NOW).lines[0]!.text).not.toMatch(
       /worth another try/,
     );
+    // Beside a drop it would argue against the rule that leaves the pattern out.
+    expect(
+      lessonsFrom([v("pov", "winner"), v("pov", "drop"), v("pov", "drop")], NOW).lines[0]!.text,
+    ).toMatch(/1 winner, 2 dropped .*reacted\)$/);
   });
 
   it("D110: leaves a pattern out while two of its last three were dropped, and lets it back after 60 days", () => {
@@ -386,5 +390,16 @@ describe("D101 — measured videos reach the next brief", () => {
     // Its own line carries the call, never a figure.
     expect(soon.split("\n").find((l) => l.includes("Your video"))).not.toMatch(/950|0\.5%/);
     expect(await asked("2027-03-01T00:00:00.000Z")).not.toContain('The handle comes off first" (');
+
+    // A video that bridged a trend can't be continued by an ordinary hook: the next one down is.
+    await db
+      .update(creativeBriefs)
+      .set({
+        brief: sql`jsonb_set(${creativeBriefs.brief}, '{hooks,0,pattern}', '"trend_bridge"')`,
+      })
+      .where(eq(creativeBriefs.id, row!.id));
+    expect(await asked("2026-11-28T00:00:00.000Z")).toMatch(
+      /One hook continues "You are the mug" \(P\d+\)/,
+    );
   });
 });
