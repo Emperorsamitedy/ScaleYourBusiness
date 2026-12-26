@@ -38,8 +38,11 @@ export function parseRobots(body: string, token: string = ROBOTS_TOKEN): RobotsR
   let current: { agents: string[]; rules: Rule[] } | null = null;
   let lastWasAgent = false;
 
-  for (const rawLine of body.split(/\r?\n/)) {
-    const line = rawLine.replace(/#.*$/, "").trim();
+  // A line ends at CR, LF or both (RFC 9309 §2.2). The comment is cut by its
+  // index, not by a pattern: /#.*$/ takes minutes on a long run of "#".
+  for (const rawLine of body.split(/\r\n?|\n/)) {
+    const hash = rawLine.indexOf("#");
+    const line = (hash === -1 ? rawLine : rawLine.slice(0, hash)).trim();
     if (line === "") continue;
     const colon = line.indexOf(":");
     if (colon === -1) continue;

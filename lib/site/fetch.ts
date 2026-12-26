@@ -267,6 +267,8 @@ export interface GuardedFetchOptions {
   maxBytes?: number;
   /** Judges every hop before it is asked: why the reader won't open it, or null. */
   refuse?: (url: URL) => string | null;
+  /** Told each address a redirect leads to before it is opened; throwing stops there. */
+  onRedirect?: (next: URL) => void;
 }
 
 export const SITE_USER_AGENT = "SYB-SiteRead/1.0 (owner-requested)";
@@ -280,7 +282,8 @@ export function createGuardedFetcher(opts: GuardedFetchOptions = {}): PageFetche
   const userAgent = opts.userAgent ?? SITE_USER_AGENT;
   const timeoutMs = opts.timeoutMs ?? FETCH_TIMEOUT_MS;
   const maxBytes = Math.min(opts.maxBytes ?? MAX_BYTES, MAX_BYTES);
-  return (rawUrl) => guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes, opts.refuse);
+  return (rawUrl) =>
+    guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes, opts.refuse, opts.onRedirect);
 }
 
 async function guardedFetch(
@@ -289,6 +292,7 @@ async function guardedFetch(
   timeoutMs: number,
   maxBytes: number,
   refuse: GuardedFetchOptions["refuse"],
+  onRedirect?: (next: URL) => void,
 ): Promise<FetchedPage> {
   let url: URL;
   try {
@@ -325,6 +329,7 @@ async function guardedFetch(
           throw new SiteFetchError("too many redirects: the site never settled");
         }
         current = new URL(location, current);
+        onRedirect?.(current);
         continue; // the next hop gets its own resolve-vet-pin
       }
 

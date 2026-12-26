@@ -27,7 +27,7 @@ import {
   adReturnPerEuro_minor,
   adSplitPct,
   chartSeries,
-  checkRange,
+  checkBeside,
   mugAfter_minor,
   mugLeaves_minor,
   salesToCover,
@@ -269,14 +269,23 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
     sales: (count) => num(count, 0, locale),
     range: (low, high) => (high > low ? range(low, high) : eur(low)),
     margin: (n) => pct(n, 1),
-    checkRange: (kind, sales) => {
-      const r = checkRange(kind, sales);
-      return range(r.low_minor, r.high_minor);
+    checkBeside: (kind, sales) => {
+      const r = checkBeside(kind, sales);
+      return {
+        own: eur(r.own_minor),
+        average: tr("s8.average", {
+          people: num(V2.check.eurostat.up_to, 0, locale),
+          amount: eur(r.average_minor),
+          year: String(V2.check.eurostat.year),
+          estimated: r.estimated ? "yes" : "no",
+        }),
+      };
     },
     sorted: tr("s7.leaking"),
     clock: () =>
       new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(new Date()),
   };
+  const demo = words.checkBeside("shop", V2.check.start_minor);
   const wordsRef = useRef(words);
   wordsRef.current = words;
 
@@ -1185,10 +1194,12 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                   />
                   <div className="result st2" style={at(4)}>
                     <p className="big">
-                      <span data-m="ckOut">{words.checkRange("shop", V2.check.start_minor)}</span>
-                      <small>{tr("s8.likely")}</small>
+                      <span data-m="ckOut">{demo.own}</span>
+                      <small>{tr("s8.perPerson", { team: num(V2.check.team, 0, locale) })}</small>
                     </p>
-                    <p className="foot">{tr("s8.rule")}</p>
+                    <p className="foot" data-m="ckAvg">
+                      {demo.average}
+                    </p>
                   </div>
                 </div>
               </div>

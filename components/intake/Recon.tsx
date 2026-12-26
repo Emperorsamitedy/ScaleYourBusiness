@@ -60,9 +60,9 @@ function shown(p: Proposal, yes: string, no: string): string {
   return String(p.wire);
 }
 
-export function ReconScreen() {
+export function ReconScreen({ website = "" }: { website?: string }) {
   const t = useTranslations("recon");
-  const [links, setLinks] = useState<string[]>(["", ""]);
+  const [links, setLinks] = useState<string[]>([website, ""]);
   const [busy, setBusy] = useState<"read" | "record" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);

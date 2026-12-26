@@ -84,8 +84,6 @@ while it is empty. The comments in `.env.example` have the exact formats.
       A firm's own sender domain is stored but used only once it is verified
       with Resend. One person should time a 40-client onboarding (§7.7: under
       30 minutes).
-- [ ] **The free check's leak rates** (`specs/entry-v1.json`) are SYB's
-      rules of thumb, shown as grade-D estimates. Correct any you know better.
 
 ### A 100% discount code
 

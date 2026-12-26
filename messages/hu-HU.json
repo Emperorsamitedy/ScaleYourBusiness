@@ -11106,105 +11106,195 @@
       "title": "Ingyenes ellenőrzés"
     },
     "back": "Vissza a főoldalra",
-    "rateNote": "Forintra váltva az Európai Központi Bank árfolyamán ({day}), kerekítve.",
-    "kicker": "Ingyenes ellenőrzés · fiók nélkül",
-    "title": "Egy szám a vállalkozásodról, három perc alatt",
-    "intro": "Hat kérdés. Nincs fiók, nincs mit bekötni, nincs mit telepíteni. Kapsz egy szivárgást a valószínű méretével, és látod, hol állsz a hasonló vállalkozásokhoz képest.",
+    "title": "Nézze meg, hol áll a vállalkozása",
+    "intro": "Néhány saját adat, fiók nélkül. Látja az árbevételét a hasonló vállalkozások Eurostat-adata mellett, és egy számítást, amely az Ön szakmájában számít. Ha van weboldala, azt is elolvassuk.",
+    "step": {
+      "of": "{n}. lépés, összesen {total}",
+      "business": "Az Ön vállalkozása",
+      "figures": "Az Ön adatai"
+    },
     "q": {
       "sector": "Milyen vállalkozás ez?",
       "country": "Melyik országban működik?",
-      "revenue_band": "Nagyjából mennyi jön be egy hónapban?",
-      "employees": "Hányan dolgoznak ott, veled együtt?",
-      "channel": "Hol talál rád a legtöbb új ügyfél?"
+      "site": "Az Ön weboldala",
+      "siteNote": "Legfeljebb {pages} nyilvános oldalt olvasunk el, egyszer, és kipróbálunk néhány linket.",
+      "noSite": "Nincs weboldalam",
+      "employees": "Hányan dolgoznak ott, Önnel együtt?",
+      "takings": "Mennyi árbevétele volt a múlt hónapban? Áfa nélkül, ha áfás.",
+      "missed": "Hány időpontra nem jöttek el a múlt héten, amelyet más sem töltött be?",
+      "price": "Mennyibe kerül általában egy alkalom?",
+      "food_bought": "Mennyiért vett ételt és italt a múlt hónapban? Áfa nélkül.",
+      "stock": "Mennyibe került Önnek a most meglévő készlete? Áfa nélkül.",
+      "goods_bought": "Mennyit költött árura és anyagra a múlt hónapban? Áfa nélkül.",
+      "unpaid": "Mennyi a kiszámlázott, de még ki nem fizetett összeg? Áfa nélkül."
     },
-    "pick": "Válassz…",
-    "band": {
-      "under_4k": "{to} alatt",
-      "4k_12k": "{from} és {to} között",
-      "12k_42k": "{from} és {to} között",
-      "42k_125k": "{from} és {to} között",
-      "125k_417k": "{from} és {to} között",
-      "over_417k": "{from} fölött"
+    "dontKnow": "Nem tudom",
+    "pick": "Válasszon…",
+    "next": "Tovább",
+    "previous": "Vissza",
+    "submit": "Mutassa az eredményt",
+    "working": "Számolunk…",
+    "failed": "Ez nem sikerült. Próbálja újra egy kicsit később.",
+    "tooMany": "Az elmúlt órában túl sok ellenőrzés érkezett innen. Próbálja később.",
+    "fault": {
+      "choose": "Válasszon egyet.",
+      "figure": "Írjon be egy összeget, vagy jelölje be, hogy „Nem tudom”.",
+      "people": "Írjon be egy egész számot {min} és {max} között.",
+      "amount": "Csak az összeget írja be, például így: {example}.",
+      "count": "Írjon be egy egész számot, vagy jelölje be, hogy „Nem tudom”.",
+      "site": "Ez nem webcím. Írja be így: {example}, vagy hagyja üresen."
     },
-    "channel": {
-      "word_of_mouth": "Szájhagyomány és betérők",
-      "search_maps": "Google-keresés és térkép",
-      "social": "Közösségi média",
-      "paid_ads": "Fizetett hirdetések",
-      "marketplace": "Piactér vagy foglalási platform"
+    "result": {
+      "title": "Az eredménye",
+      "label": "Az Ön száma",
+      "range": "havi {low} és {high} között",
+      "grade": "D szint · az Ön becslése",
+      "basis": "Ökölszabály: egy havi árbevétel {low}-{high} része, a választott sávra. Itt még semmi sincs megmérve."
     },
-    "ops": {
-      "buying": {
-        "question": "Hogyan döntöd el, mennyi ételt és italt vásárolsz?",
-        "from_records": "Az eladások nyilvántartása alapján",
-        "by_feel": "Érzésre, tapasztalatból"
-      },
-      "reminders": {
-        "question": "Kapnak az emberek emlékeztetőt az időpontjuk előtt?",
-        "automatic": "Igen, automatikusan",
-        "sometimes": "Néha, kézzel",
-        "never": "Nem"
-      },
-      "slow_stock": {
-        "question": "Tudod, mely termékek nem keltek el az elmúlt három hónapban?",
-        "know_exactly": "Igen, pontosan",
-        "roughly": "Nagyjából",
-        "no_idea": "Nem"
-      },
-      "invoicing": {
-        "question": "Egy munka után mennyi idő múlva küldöd el a számlát?",
-        "same_day": "Még aznap",
-        "within_week": "Egy héten belül",
-        "later": "Később"
+    "person": {
+      "title": "Egy főre jutó havi árbevétel",
+      "you": "Ön",
+      "shared": "Ez a vállalkozás",
+      "lower": "{pct}-kal alacsonyabb az Eurostat adatánál.",
+      "higher": "{pct}-kal magasabb az Eurostat adatánál.",
+      "same": "Nagyjából annyi, mint az Eurostat adata.",
+      "unknown": "A múlt havi árbevétel nincs megadva, ezért itt csak az Eurostat adata látható.",
+      "caveat": "Az Öné egyetlen hónap, elosztva {count, plural, one {# fővel} other {# fővel}}: egy gyengébb hónap lejjebb viszi, és a részmunkaidős is egész főnek számít. Az Eurostat adata a teljes csoport átlaga, nem elvárás.",
+      "caveatShared": "Az első szám egyetlen hónap, elosztva {count, plural, one {# fővel} other {# fővel}}: egy gyengébb hónap lejjebb viszi, és a részmunkaidős is egész főnek számít. Az Eurostat adata a teljes csoport átlaga, nem elvárás.",
+      "average": "Ez a teljes csoport átlaga, nem elvárás.",
+      "estimated": "Az Eurostat ezt az adatot becsültként jelöli.",
+      "none": {
+        "outsideEu": "Az Eurostat adatai csak az Európai Unió országaira vonatkoznak, ezért itt nincs mivel összehasonlítani.",
+        "unpublished": "Az Eurostat ebben az országban nem közöl adatot erre a csoportra, más országét pedig nem vesszük kölcsön."
       }
     },
-    "submit": "Mutasd a számomat",
-    "working": "Számolom…",
-    "failed": "Ez nem sikerült. Nézd át a válaszokat, és próbáld újra.",
-    "tooMany": "Az elmúlt órában túl sok ellenőrzés érkezett innen. Próbáld később.",
+    "sum": {
+      "label": "Az Ön adataiból",
+      "shared": "A megadott adatokból",
+      "missed_value": {
+        "title": "Elmaradt időpontok",
+        "figure": "{week} a múlt héten",
+        "working": "{missed} elmaradt × {price} = {week}",
+        "more": "Ha minden hét ilyen lenne: {week} × {weeks} ÷ {months} = havi {month}."
+      },
+      "share_of_sales": {
+        "title": "Étel és ital az árbevétel arányában",
+        "figure": "{share}",
+        "working": "{bought} beszerzés ÷ {sales} árbevétel = {share}",
+        "more": "A múlt havi árbevétel egy százaléka {point}."
+      },
+      "weeks_of_stock": {
+        "title": "Meddig elég a készlete",
+        "figure": "{count, plural, one {{n} hétre} other {{n} hétre}}",
+        "working": "{stock} készlet ÷ {bought} múlt havi beszerzés × {weeks} ÷ {months} = {n}",
+        "more": "Ez akkor igaz, ha az áru olyan gyorsan fogy, ahogyan a múlt hónapban beszerezte."
+      },
+      "days_waiting": {
+        "title": "Kifizetésre váró árbevétel",
+        "figure": "{count, plural, one {{n} napi árbevétel} other {{n} napi árbevétel}}",
+        "working": "{unpaid} kifizetetlen ÷ {sales} múlt havi árbevétel × {days} = {n}",
+        "more": "Minél régebbi egy kifizetetlen számla, annál előbb érdemes rákérdezni."
+      },
+      "none": {
+        "missed": "Egy sem a múlt héten, az Ön számai szerint.",
+        "food_bought": "Semmit sem vett a múlt hónapban, az Ön számai szerint.",
+        "stock": "Nincs készlete, az Ön számai szerint.",
+        "unpaid": "Nincs kifizetetlen számla, az Ön számai szerint."
+      },
+      "noFigure": "{count, plural, one {# adat hiányzik, ezért még nincs számítás.} other {# adat hiányzik, ezért még nincs számítás.}}",
+      "zero": {
+        "takings": "A múlt havi árbevétel nulla, ezért nincs mivel osztani.",
+        "goods_bought": "A múlt hónapban nem vett árut, ezért a készlet nem számítható át hetekre."
+      },
+      "record": {
+        "missed": "Az időpontnaptárából látszik, ki nem jött el a múlt héten.",
+        "price": "Az árlistájából látszik, mennyibe kerül egy alkalom.",
+        "food_bought": "A beszállítói számlákból látszik, mit vett a múlt hónapban.",
+        "stock": "A legutóbbi leltárból látszik, mekkora a készlete és mennyibe került.",
+        "goods_bought": "A beszállítói számlákból látszik, mit vett a múlt hónapban.",
+        "unpaid": "A számlázóprogramjában látszik, mi nincs még kifizetve.",
+        "takings": "A pénztárgépéből vagy a számlázóprogramjából látszik a múlt havi árbevétel."
+      }
+    },
+    "measure": {
+      "bookings": "A méréshez: kösse be a foglalási rendszerét, és a ScaleX megszámolja az elmaradt időpontokat ahelyett, hogy becsülné.",
+      "sales_and_purchases": "A méréshez: kösse be a kasszáját és a beszerzéseit, és a ScaleX összeveti, mit vett és mit adott el.",
+      "stock": "A méréshez: kösse be a boltját, és a ScaleX megkeresi a nem fogyó termékeket.",
+      "invoices": "A méréshez: kösse be a számlázását, és a ScaleX megméri, mennyi idő alatt érkezik meg a pénz.",
+      "ads_and_sales": "A méréshez: kösse be a hirdetéseit és az eladásait, és a ScaleX a költést az eladásokhoz köti.",
+      "sales": "A méréshez: kösse be az értékesítési rendszerét, és a ScaleX megméri becslés helyett."
+    },
+    "site": {
+      "title": "Az Ön weboldala",
+      "reading": "Olvassuk: {host}…",
+      "none": "Nincs saját weboldala. A ScaleX a válaszaiból elő tud készíteni egyet; csak akkor kerül fel az internetre, ha Ön igent mond.",
+      "social": "Ez egy {platform}-oldal. Az ilyeneket nem olvassuk.",
+      "found": "{count, plural, one {# oldalt olvastunk el itt: {host}. Amit láttunk:} other {# oldalt olvastunk el itt: {host}. Amit láttunk:}}",
+      "clean": "{count, plural, one {# oldalt olvastunk el itt: {host}. Egyiket sem találtuk azok közül a hibák közül, amelyeket keresünk: {list}.} other {# oldalt olvastunk el itt: {host}. Egyiket sem találtuk azok közül a hibák közül, amelyeket keresünk: {list}.}}",
+      "looked": {
+        "noindex": "a keresők elől elrejtett oldal",
+        "insecure": "https nélküli megnyitás",
+        "dead_link": "sehová sem vezető link",
+        "no_viewport": "hiányzó telefonos beállítás",
+        "hours": "hiányzó nyitvatartás",
+        "prices": "hiányzó árak"
+      },
+      "fact": {
+        "noindex": "A kezdőlap azt kéri a keresőktől, hogy ne vegyék fel a találatok közé.",
+        "insecure": "Https nélkül nyílik meg, ezért a böngészők „Nem biztonságos” jelzést tesznek mellé.",
+        "dead_link": "Ez a link olyan oldalra vezet, amely már nem létezik: „{text}”.",
+        "no_viewport": "A kezdőlapon nincs beállítás a telefonok képernyőjéhez, ezért telefonon összezsugorítva jelenik meg.",
+        "hours": "Nem láttunk nyitvatartást {count, plural, one {az elolvasott # oldalon} other {az elolvasott # oldalon}}. Lehet, hogy képen van; azt nem tudjuk elolvasni.",
+        "prices": "Nem láttunk árakat {count, plural, one {az elolvasott # oldalon} other {az elolvasott # oldalon}}. Lehet, hogy képen vannak; azt nem tudjuk elolvasni."
+      },
+      "prices": "Az ott olvasott árak",
+      "from": "ettől: {price}",
+      "fail": {
+        "slow": "{host} nem válaszolt időben, ezért nem tudtuk elolvasni.",
+        "refused": "{host} nem engedi, hogy a miénkhez hasonló programok olvassák.",
+        "built": "{host} úgy készült, hogy nem tudjuk elolvasni.",
+        "unreachable": "Nem tudtuk megnyitni: {host}. Biztosan jó a cím?"
+      }
+    },
+    "start": "Kezdés ezekkel az adatokkal",
+    "comes": "Önnel jön: {list}.",
+    "carried": {
+      "sector": "a vállalkozás típusa",
+      "country": "az ország",
+      "people": "a létszám",
+      "takings": "a múlt havi árbevétel",
+      "site": "a weboldala, hogy beolvassuk"
+    },
+    "share": "Eredmény megosztása",
+    "copied": "Link másolva",
+    "shareNote": "A linken ezek az adatok látszanak, a weboldala nem.",
+    "change": "Válaszok módosítása",
+    "peer": {
+      "label": "Hasonló vállalkozások",
+      "served": "Egy főre jutó árbevétel {count} hasonló vállalkozásnál: jellemzően {p50}, a középső fele {p25} és {p75} között. Az Ön becslése: {own}.",
+      "rough": "Csak durva iránymutatás: {list}.",
+      "roughWhy": {
+        "few_businesses": "csak {count} vállalkozás",
+        "wide_industry": "az Önénél tágabb ágazat",
+        "wide_area": "a szomszédos országokkal együtt",
+        "any_size": "minden méretű vállalkozás"
+      },
+      "notEnough": "Még nincs elég összehasonlítható vállalkozás. Amint lesz, megmutatjuk."
+    },
     "leak": {
       "no_shows": "Elmaradt időpontok",
       "food_waste": "Megvett, majd kidobott étel és ital",
       "slow_stock": "Nem fogyó termékekben álló pénz",
       "late_invoicing": "Későn érkező pénz, mert későn megy ki a számla",
       "untracked_ads": "Eladáshoz nem köthető hirdetési költés",
-      "one_channel": "Egyetlen módon találnak rád",
+      "one_channel": "Egyetlen módon találnak Önre",
       "price_drift": "A költségekkel lépést nem tartó árak"
     },
-    "result": {
-      "label": "A számod",
-      "range": "havi {low} és {high} között",
-      "grade": "D szint · a te becslésed",
-      "basis": "Ökölszabály: egy havi árbevétel {low}-{high} része, a választott sávra. Itt még semmi sincs megmérve."
-    },
-    "measure": {
-      "bookings": "A méréshez: kösd be a foglalási rendszered, és a ScaleX megszámolja az elmaradt időpontokat ahelyett, hogy becsülné.",
-      "sales_and_purchases": "A méréshez: kösd be a kasszád és a beszerzéseid, és a ScaleX összeveti, mit vettél és mit adtál el.",
-      "stock": "A méréshez: kösd be a boltodat, és a ScaleX megkeresi a nem fogyó termékeket.",
-      "invoices": "A méréshez: kösd be a számlázásod, és a ScaleX megméri, mennyi idő alatt érkezik meg a pénz.",
-      "ads_and_sales": "A méréshez: kösd be a hirdetéseidet és az eladásaidat, és a ScaleX a költést az eladásokhoz köti.",
-      "sales": "A méréshez: kösd be az értékesítési rendszered, és a ScaleX megméri becslés helyett."
-    },
-    "peer": {
-      "label": "Hasonló vállalkozások",
-      "served": "Egy főre jutó árbevétel {count} hasonló vállalkozásnál: jellemzően {p50}, a középső fele {p25} és {p75} között. A te becslésed: {own}.",
-      "rough": "Csak durva iránymutatás: {list}.",
-      "roughWhy": {
-        "few_businesses": "csak {count} vállalkozás",
-        "wide_industry": "a tiédnél tágabb ágazat",
-        "wide_area": "a szomszédos országokkal együtt",
-        "any_size": "minden méretű vállalkozás"
-      },
-      "notEnough": "Még nincs elég összehasonlítható vállalkozás. Amint lesz, megmutatjuk."
-    },
-    "share": "Eredmény megosztása",
-    "copied": "Link másolva",
-    "again": "Másik vállalkozás ellenőrzése",
-    "invite": "Ellenőrizd a saját vállalkozásodat: hat kérdés, ingyen, fiók nélkül.",
-    "next": "Megmérnéd? A teljes diagnózis beköt egy rendszert, és sorba állít minden talált szivárgást.",
+    "rateNote": "Forintra váltva az Európai Központi Bank árfolyamán ({day}), kerekítve.",
+    "invite": "Nézze meg, hol áll az Ön vállalkozása: néhány saját adat, ingyen, fiók nélkül.",
+    "inviteButton": "Az ingyenes ellenőrzés megnyitása",
     "sharedLabel": "Megosztott eredmény",
-    "missing": "Ez az eredmény nincs itt.",
-    "nextLink": "A teljes diagnózis indítása"
+    "missing": "Ez az eredmény nincs itt."
   },
   "ideas": {
     "meta": {
@@ -11213,7 +11303,7 @@
     "kicker": "Ötletellenőrzés · ingyenes · fiók nélkül",
     "title": "Számold végig egy vállalkozási ötletet, mielőtt pénzt költesz rá",
     "intro": "Nagyjából két perc. A saját számaid, végigszámolva: hány ügyfél kell a költségeid fedezéséhez, mikor fogyna el a pénz, melyik számon múlik leginkább a terv, és mi a legolcsóbb módja a kipróbálásának. Mellette az Eurostat adatai a hasonló vállalkozásokról. Soha nem ítélet az ötletedről.",
-    "fromCheck": "Még nem működsz? Számolj végig inkább egy ötletet.",
+    "fromCheck": "Még nem indult el? Számoljon végig inkább egy ötletet.",
     "pick": "Válassz…",
     "dontKnow": "Még nem vagyok biztos benne",
     "submit": "Számold végig",
@@ -11541,7 +11631,7 @@
     "signIn": "Csomag választásához bejelentkezés szükséges.",
     "notArmed": "A fizetés még nincs bekapcsolva. Addig semmit sem lehet felszámolni.",
     "failed": "Ez nem indult el. Próbáld újra egy pillanat múlva.",
-    "free": "Még bizonytalan vagy? Próbáld ki az ingyenes ellenőrzést: egy szám, fiók nélkül."
+    "free": "Az ingyenes ellenőrzéshez elég néhány saját adat, fiók sem kell."
   },
   "billing": {
     "meta": {
@@ -12317,16 +12407,16 @@
     },
     "s8": {
       "kicker": "Az ingyenes ellenőrzés",
-      "title": "Egy szám a vállalkozásáról, <em>{minutes} perc alatt.</em>",
-      "lede": "Hat kérdés, fiók nélkül. Megkapja a valószínű szivárgást, a méretét, és hogy hol áll a magához hasonló vállalkozásokhoz képest.",
+      "title": "Hol áll a vállalkozása, <em>{minutes} perc alatt.</em>",
+      "lede": "Néhány saját adat, fiók nélkül. Látja az árbevételét a hasonló vállalkozások Eurostat-adata mellett, és egy számítást, amely az Ön szakmájában számít.",
       "try": "próbálja ki, bemutató adatok",
       "yourBusiness": "Az Ön vállalkozása",
       "shop": "Egy webáruház",
       "salon": "Egy szalon",
       "cafe": "Egy kávézó",
       "sales": "Havi eladások",
-      "likely": "havonta, valószínűleg elszivárog",
-      "rule": "Az igazi ellenőrzés az Ön válaszait olvassa. Ez a bemutató egy egyszerű ökölszabályt használ."
+      "perPerson": "egy főre jutó havi árbevétel, {team} fős csapatnál",
+      "average": "EU-átlag, legfeljebb {people} fővel: {amount} (Eurostat, {year}{estimated, select, yes {, becsült} other {}})"
     },
     "s9": {
       "sizeA": "A ScaleX olyan kisvállalkozásoknak készült, ahol minden héten van eladás. Ha az Öné túl kicsi az olvasáshoz, ezt még a fizetés előtt megmondja.",

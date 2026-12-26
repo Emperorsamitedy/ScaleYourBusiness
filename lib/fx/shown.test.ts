@@ -5,9 +5,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { EntryResultView } from "../../components/entry/EntryResultView";
-import entryFile from "../../specs/entry-v1.json";
-import { entryOptions } from "../entry/options";
-import { oneLeak } from "../entry/one-number";
 import { trFor } from "../i18n/server-tr";
 import { shownRate } from "./ecb";
 import { eurShownAs, eurText, type ShownRate } from "./shown";
@@ -71,33 +68,17 @@ describe("the rate the page is given", () => {
   });
 });
 
-describe("the free check in Hungarian", () => {
-  it("shows its bands in forints, meeting edge to edge, and sends the same band ids", async () => {
-    const tr = trFor("hu-HU", "entry");
-    const ft = (await entryOptions("hu-HU", tr, RATE)).bands;
-    const eur = (await entryOptions("hu-HU", tr, null)).bands;
-    expect(ft.map((b) => plain(b.label))).toEqual([
-      "1 600 000 Ft alatt",
-      "1 600 000 Ft és 4 800 000 Ft között",
-      "4 800 000 Ft és 16 000 000 Ft között",
-      "16 000 000 Ft és 48 000 000 Ft között",
-      "48 000 000 Ft és 160 000 000 Ft között",
-      "160 000 000 Ft fölött",
-    ]);
-    expect(ft.map((b) => b.value)).toEqual(eur.map((b) => b.value));
-    expect(eur.map((b) => b.label).join()).not.toMatch(/Ft/);
-    expect(entryFile.monthly_revenue_bands.under_4k.to).toBe(416_700);
-  });
-
+describe("a free-check result from before 2026-12-26, in Hungarian", () => {
   it("shows the result in forints with the rate's day, and leaves the result in euro cents", () => {
-    const leak = oneLeak({
-      sector: "cafe",
-      country: "HU",
-      revenue_band: "4k_12k",
-      employees: 3,
-      channel: "social",
-      operations: "by_feel",
-    });
+    const leak = {
+      id: "food_waste",
+      low_minor: 25_000,
+      high_minor: 67_000,
+      currency: "EUR" as const,
+      grade: "D" as const,
+      basis: { low_bp: 300, high_bp: 800, band: "4k_12k" },
+      measure: "sales_and_purchases",
+    };
     const result = {
       leak,
       comparison: {

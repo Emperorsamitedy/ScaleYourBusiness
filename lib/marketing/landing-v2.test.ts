@@ -4,6 +4,7 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { SNAPSHOT, cellIndex, isValue } from "../benchmarks/snapshot";
 import { BUNDLES, pairMargin } from "../bundles/pairs";
 import { LOCALES } from "../i18n/locales";
 import {
@@ -14,7 +15,7 @@ import {
   adReturnPerEuro_minor,
   adSplitPct,
   chartSeries,
-  checkRange,
+  checkBeside,
   firmRowsSorted,
   mugAfter_minor,
   mugLeaves_minor,
@@ -183,22 +184,29 @@ describe("the sixty-day chart", () => {
   });
 });
 
-describe("the free-check demo's rule of thumb", () => {
-  it("gives the page's opening figure for an online shop", () => {
-    expect(checkRange("shop", V2.check.start_minor)).toEqual({
-      low_minor: 50_000,
-      high_minor: 125_000,
+describe("the free-check demo beside Eurostat's average", () => {
+  it("shares the month's sales between the team and takes a twelfth of the year's average", () => {
+    // 25 000 € ÷ 3 = 8 333 €; 158 600 € ÷ 12 = 13 217 €
+    expect(checkBeside("shop", V2.check.start_minor)).toEqual({
+      own_minor: 833_300,
+      average_minor: 1_321_700,
+      estimated: false,
     });
+    expect(checkBeside("salon", V2.check.min_minor)).toMatchObject({ estimated: true });
   });
 
-  it("rounds each end to ten euros and keeps low under high for every kind", () => {
-    for (const kind of ["shop", "salon", "cafe"] as const) {
-      for (const sales of [V2.check.min_minor, 3_300_000, V2.check.max_minor]) {
-        const r = checkRange(kind, sales);
-        expect(r.low_minor % 1_000).toBe(0);
-        expect(r.high_minor % 1_000).toBe(0);
-        expect(r.low_minor).toBeLessThan(r.high_minor);
-      }
+  it("types Eurostat's figures as the dated snapshot has them", () => {
+    const at = cellIndex(SNAPSHOT);
+    for (const [kind, nace] of [
+      ["shop", "G479"],
+      ["salon", "S96"],
+      ["cafe", "I56"],
+    ] as const) {
+      const v = at("EU27_2020", nace, "0-9")?.values.NETTUR_EMP_TEUR;
+      if (!isValue(v)) throw new Error(`${nace}: no value in the snapshot`);
+      expect(Math.round(v.value * 100_000), kind).toBe(V2.check.eurostat.year_minor[kind]);
+      expect(v.year, kind).toBe(V2.check.eurostat.year);
+      expect(v.flag === "e", kind).toBe(checkBeside(kind, 1).estimated);
     }
   });
 });

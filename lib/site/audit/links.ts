@@ -17,6 +17,7 @@
 // entry and are never fetched either: that page is not the owner's.
 
 import { stripHtml } from "../html-text";
+import { codePoint, tagEnds } from "../tidy";
 
 export type PageRole =
   | "home"
@@ -73,10 +74,21 @@ export function fold(s: string): string {
   return s.normalize("NFD").replace(/\p{M}/gu, "");
 }
 
+/** Pure: an address with its codes decoded; those that aren't UTF-8 ("/%E1rlista", "50%") stay as written. */
+export function safeDecode(path: string): string {
+  return path.replace(/(?:%[0-9a-f]{2})+/gi, (codes) => {
+    try {
+      return decodeURIComponent(codes);
+    } catch {
+      return codes;
+    }
+  });
+}
+
 /** Pure: what a link is, and whether the audit may follow it. */
 export function classifyLink(url: URL, text: string, base: URL): Omit<PageLink, "url" | "text"> {
   const sameOrigin = url.origin === base.origin;
-  const path = fold(decodeURIComponent(url.pathname + url.search).toLowerCase());
+  const path = fold(safeDecode(url.pathname + url.search).toLowerCase());
   const words = fold(text).trim();
   if (!sameOrigin) {
     if (BOOKING_HOSTS.test(url.hostname)) {
@@ -112,13 +124,28 @@ export function pageKey(url: URL): string {
   return u.href;
 }
 
+/** A link's address, in double quotes, in single ones or in none. */
+const HREF = /[\s"'/]href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+/** A link around a whole card, drawings included; past this its words are not a label. */
+const MAX_LINK_HTML = 20_000;
+
 /** Pure: every http(s) link on a page, classified, each address once, in page order. */
 export function pageLinks(html: string, pageUrl: string): PageLink[] {
   const base = new URL(pageUrl);
   const seen = new Set<string>();
   const out: PageLink[] = [];
-  for (const m of html.matchAll(/<a\b[^>]*?href\s*=\s*["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = (m[1] ?? "").trim();
+  const endOf = tagEnds(html);
+  const opens = /<a(?=\s)/gi;
+  // A link's words end at its closing tag, or where the next link opens.
+  const ends = /<\/a(?=[\s>])|<a(?=\s)/gi;
+  for (let m = opens.exec(html); m; m = opens.exec(html)) {
+    const end = endOf(m.index);
+    if (end === -1) break;
+    opens.lastIndex = ends.lastIndex = end + 1;
+    const at = HREF.exec(html.slice(m.index, end));
+    if (!at) continue;
+    const inside = html.slice(end + 1, ends.exec(html)?.index).slice(0, MAX_LINK_HTML);
+    const href = (at[1] ?? at[2] ?? at[3] ?? "").trim();
     if (href === "" || href.startsWith("#") || /^(mailto|tel|javascript|data|sms):/i.test(href))
       continue;
     let url: URL;
@@ -131,10 +158,7 @@ export function pageLinks(html: string, pageUrl: string): PageLink[] {
     const key = pageKey(url);
     if (seen.has(key)) continue;
     seen.add(key);
-    const text = stripHtml(m[2] ?? "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 80);
+    const text = stripHtml(inside).replace(/\s+/g, " ").trim().slice(0, 80);
     out.push({ url: key, text, ...classifyLink(url, text, base) });
   }
   return out;
@@ -152,8 +176,8 @@ const ENTITIES: Readonly<Record<string, string>> = {
 export function visibleText(html: string): string {
   return stripHtml(html)
     .replace(/&(euro|pound|yen|dollar|cent);/gi, (_, n: string) => ENTITIES[n.toLowerCase()] ?? "")
-    .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(Number.parseInt(h, 16)));
+    .replace(/&#(\d+);/g, (_, d: string) => codePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => codePoint(Number.parseInt(h, 16)));
 }
 
 /**

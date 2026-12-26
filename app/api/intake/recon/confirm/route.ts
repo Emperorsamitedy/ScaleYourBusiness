@@ -8,6 +8,7 @@ import { logSafeError } from "../../../../../lib/core/log-safe";
 import { requestLocale } from "../../../../../lib/i18n/server";
 import type { ConfirmedAnswer, ConfirmedOffer } from "../../../../../lib/intake/recon";
 import { confirmRecon } from "../../../../../lib/intake/recon";
+import { ENTRY_SITE_COOKIE } from "../../../../../lib/journey/entry-wires";
 
 const str = (v: unknown) => (typeof v === "string" ? v : null);
 
@@ -57,7 +58,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         not_recorded: Object.keys(result.not_recorded).length,
       }),
     );
-    return NextResponse.json(result);
+    const response = NextResponse.json(result);
+    // The free check's website has done its work: the next business starts without it.
+    response.cookies.delete(ENTRY_SITE_COOKIE);
+    return response;
   } catch (error) {
     console.error(
       JSON.stringify({

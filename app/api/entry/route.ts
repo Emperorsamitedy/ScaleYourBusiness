@@ -1,61 +1,44 @@
-// POST /api/entry — the free one-number entry (v1 spec §8.2, P7-70).
+// POST /api/entry — the free check's result (TASKS-TEDI 7; ux-spec §7.0).
 //
-// Public: no account, no session, no connector. The six answers in, the
-// result and its share token out, in milliseconds (no model is called).
+// Public: no account, no session. The answers in, the result out, in
+// milliseconds; no model is called and NOTHING IS STORED: a row is made
+// only by /api/entry/save, when the visitor presses a button for it.
 // Same-origin only, and capped per address per hour; the address is used
-// for the cap only, hashed, and never stored with the lead.
+// for the cap only, hashed. Eurostat's side comes back already worded in
+// the reader's language, so the snapshot never reaches the browser.
 
-import { createHash } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
-import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
-import { logSafeError } from "../../../lib/core/log-safe";
-import { withinRateLimit } from "../../../lib/core/rate-limit";
-import { EntryError, runEntry } from "../../../lib/entry/one-number";
+import { CheckError, checkAnswers, groupOf, workOut } from "../../../lib/entry/check";
+import { benchWords } from "../../../lib/entry/options";
+import { entryPost, failedEntry } from "../../../lib/entry/post";
+import { requestLocale } from "../../../lib/i18n/server";
+import { carriesSales } from "../../../lib/journey/entry-wires";
 
 const PER_HOUR = 30;
-const MAX_BODY_BYTES = 4 * 1024;
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  if (!isSameOriginPost(request.headers, appOriginOf(request.url))) {
-    return NextResponse.json({ error: "use the form on our page" }, { status: 403 });
-  }
-  const ip =
-    request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "";
-  const who = createHash("sha256").update(`entry:${ip.trim()}`).digest("hex").slice(0, 32);
-  if (!(await withinRateLimit(`entry:${who}`, PER_HOUR, 3_600_000))) {
-    return NextResponse.json({ error: "too_many" }, { status: 429 });
-  }
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES)
-    return NextResponse.json({ error: "too large" }, { status: 413 });
-  let body: { answers?: unknown; locale?: unknown; ref?: unknown };
+  const post = await entryPost<{ answers?: unknown }>(request, "entry", PER_HOUR);
+  if (!post.ok) return post.response;
   try {
-    body = JSON.parse(raw) as typeof body;
-  } catch {
-    return NextResponse.json({ error: "bad request" }, { status: 400 });
-  }
-  try {
-    const out = await runEntry({
-      answers: body.answers,
-      locale: typeof body.locale === "string" ? body.locale : "en",
-      ref: typeof body.ref === "string" ? body.ref : null,
-    });
+    const answers = checkAnswers(post.body.answers);
+    const result = workOut(answers);
     console.log(
       JSON.stringify({
         event: "entry_result",
         account_id: null,
-        leak: out.result.leak.id,
-        peer: out.result.comparison.status,
+        version: 2,
+        group: groupOf(answers.sector).id,
       }),
     );
-    return NextResponse.json(out);
+    return NextResponse.json({
+      result,
+      bench: benchWords(answers.sector, result, await requestLocale()),
+      carries_sales: carriesSales({ v: 2, answers }),
+    });
   } catch (error) {
-    if (error instanceof EntryError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+    if (error instanceof CheckError) {
+      return NextResponse.json({ error: "answers", fields: error.fields }, { status: 422 });
     }
-    console.error(
-      JSON.stringify({ event: "entry_failed", account_id: null, ...logSafeError(error) }),
-    );
-    return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
+    return failedEntry("entry_failed", error);
   }
 }

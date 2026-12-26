@@ -162,6 +162,12 @@ export async function readListedPages(args: {
   deadline?: number;
   /** The clock the deadline is read against; real time unless a test says otherwise. */
   clock?: () => number;
+  /**
+   * Read a page that merely has a password box on it (a shop with a sign-in
+   * in its header). Only the free check sets it, on the visitor's own site;
+   * a 401, a 403 and a sign-in address are refused either way.
+   */
+  allowLoginBox?: boolean;
 }): Promise<PageOutcome[]> {
   const cache = args.robotsCache ?? new Map();
   const clock = args.clock ?? Date.now;
@@ -262,7 +268,7 @@ export async function readListedPages(args: {
         page.status === 401 ||
         page.status === 403 ||
         looksBehindLogin(landed) ||
-        pageAsksForLogin(page.html)
+        (args.allowLoginBox !== true && pageAsksForLogin(page.html))
       ) {
         out.push({
           url: normal,

@@ -1,8 +1,8 @@
-// GET /api/entry/keep?token= — "Save this and get your full diagnosis" on
-// the free check's result (ux-spec §7.0). Remembers which result for an
-// hour, then opens Create account; Getting started writes its answers into
-// the new business (lib/journey/carry-entry). The token is the result's
-// own share token: unguessable, and naming nothing but six answers.
+// GET /api/entry/keep?token= — "Start with this filled in" on the free
+// check's result (ux-spec §7.0). Remembers which result for an hour, then
+// opens Create account; Getting started writes its answers into the new
+// business (lib/journey/carry-entry). The token is the result's own share
+// token: unguessable, and naming nothing but the check's answers.
 
 import { type NextRequest, NextResponse } from "next/server";
 import {

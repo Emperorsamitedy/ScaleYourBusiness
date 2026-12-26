@@ -61,7 +61,8 @@ export interface MotionWords {
   range: (low_minor: number, high_minor: number) => string;
   /** The margin, a percent with one decimal. */
   margin: (pct: number) => string;
-  checkRange: (kind: CheckKind, sales_minor: number) => string;
+  /** The free-check demo: sales per person a month, and the EU average's line. */
+  checkBeside: (kind: CheckKind, sales_minor: number) => { own: string; average: string };
   sorted: string;
   clock: () => string;
 }
@@ -579,10 +580,13 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     const sales = one<HTMLInputElement>("ckRev");
     const salesOut = one("ckRevOut");
     const out = one("ckOut");
+    const average = one("ckAvg");
     const update = () => {
       const minor = Number(sales.value);
       salesOut.textContent = w.money(minor);
-      out.textContent = w.checkRange(kind.value as CheckKind, minor);
+      const beside = w.checkBeside(kind.value as CheckKind, minor);
+      out.textContent = beside.own;
+      average.textContent = beside.average;
     };
     on(kind, "change", update);
     on(sales, "input", update);

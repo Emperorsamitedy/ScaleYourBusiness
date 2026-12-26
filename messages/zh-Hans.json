@@ -11106,62 +11106,181 @@
       "title": "免费检查"
     },
     "back": "返回首页",
-    "rateNote": "按欧洲中央银行 {day} 的汇率换算，并取整。",
-    "kicker": "免费检查 · 无需账户",
-    "title": "三分钟，得到关于你企业的一个数字",
-    "intro": "六个问题。无需账户，无需连接，无需安装。你会得到一个漏洞及其可能的规模，以及与同类企业相比的位置。",
+    "title": "看看您的企业处在什么位置",
+    "intro": "只需几个您自己的数字，无需账户。您会看到自己的销售额与 Eurostat 同类企业数据的对照，以及一项对您这一行很重要的计算。如果您有网站，我们也会读一读。",
+    "step": {
+      "of": "第 {n} 步，共 {total} 步",
+      "business": "您的企业",
+      "figures": "您的数字"
+    },
     "q": {
       "sector": "这是什么类型的企业？",
       "country": "它在哪个国家？",
-      "revenue_band": "每月大约收入多少？",
-      "employees": "包括你在内，有多少人在那里工作？",
-      "channel": "大多数新客户是在哪里找到你的？"
+      "site": "您的网站",
+      "siteNote": "我们最多读取 {pages} 个公开页面，只读一次，并试几个链接。",
+      "noSite": "我没有网站",
+      "employees": "包括您在内，有多少人在那里工作？",
+      "takings": "上个月的销售额是多少？如果您收取增值税，请填不含增值税的金额。",
+      "missed": "上周有多少个预约没有来，空档也没有补上？",
+      "price": "一次预约通常收多少钱？",
+      "food_bought": "上个月买食品和饮料花了多少钱？不含增值税。",
+      "stock": "您现在的库存当初花了多少钱？不含增值税。",
+      "goods_bought": "上个月买货物和材料花了多少钱？不含增值税。",
+      "unpaid": "已经开出发票但还没收到的款项有多少？不含增值税。"
     },
+    "dontKnow": "我不知道",
     "pick": "请选择…",
-    "band": {
-      "under_4k": "低于 {to}",
-      "4k_12k": "{from} 至 {to}",
-      "12k_42k": "{from} 至 {to}",
-      "42k_125k": "{from} 至 {to}",
-      "125k_417k": "{from} 至 {to}",
-      "over_417k": "高于 {from}"
+    "next": "下一步",
+    "previous": "返回",
+    "submit": "显示我的结果",
+    "working": "正在计算…",
+    "failed": "没有成功。请稍后再试。",
+    "tooMany": "过去一小时内从这里发起的检查太多。请稍后再试。",
+    "fault": {
+      "choose": "请选择一项。",
+      "figure": "请填写金额，或勾选“我不知道”。",
+      "people": "请填写 {min} 到 {max} 之间的整数。",
+      "amount": "请只填写金额，例如 {example}。",
+      "count": "请填写整数，或勾选“我不知道”。",
+      "site": "这不是网址。请写成 {example} 这样，或留空。"
     },
-    "channel": {
-      "word_of_mouth": "口碑和路过的人",
-      "search_maps": "Google 搜索和地图",
-      "social": "社交媒体",
-      "paid_ads": "付费广告",
-      "marketplace": "电商平台或预订平台"
+    "result": {
+      "title": "您的结果",
+      "label": "您的数字",
+      "range": "每月 {low} 至 {high}",
+      "grade": "等级 D · 您的估算",
+      "basis": "经验法则：按您选择的区间，一个月营收的 {low} 至 {high}。这里还没有任何测量。"
     },
-    "ops": {
-      "buying": {
-        "question": "你如何决定采购多少食物和饮料？",
-        "from_records": "根据销售记录",
-        "by_feel": "凭感觉和经验"
-      },
-      "reminders": {
-        "question": "人们在预约前会收到提醒吗？",
-        "automatic": "会，自动发送",
-        "sometimes": "有时，手动发送",
-        "never": "不会"
-      },
-      "slow_stock": {
-        "question": "你知道哪些产品在过去三个月里没有卖出吗？",
-        "know_exactly": "知道，很清楚",
-        "roughly": "大致知道",
-        "no_idea": "不知道"
-      },
-      "invoicing": {
-        "question": "完成一项工作后，你多久寄出发票？",
-        "same_day": "当天",
-        "within_week": "一周内",
-        "later": "更晚"
+    "person": {
+      "title": "每人每月销售额",
+      "you": "您",
+      "shared": "这家企业",
+      "lower": "比 Eurostat 的数字低 {pct}。",
+      "higher": "比 Eurostat 的数字高 {pct}。",
+      "same": "与 Eurostat 的数字大致相同。",
+      "unknown": "没有填写上个月的销售额，所以这里只显示 Eurostat 的数字。",
+      "caveat": "您的数字是一个月的销售额除以 {count, plural, other {# 人}}：淡季的月份会拉低它，兼职也按一整个人计算。Eurostat 的数字是整个组别的平均值，不是目标。",
+      "caveatShared": "第一个数字是一个月的销售额除以 {count, plural, other {# 人}}：淡季的月份会拉低它，兼职也按一整个人计算。Eurostat 的数字是整个组别的平均值，不是目标。",
+      "average": "这是整个组别的平均值，不是目标。",
+      "estimated": "Eurostat 把这个数字标为估计值。",
+      "none": {
+        "outsideEu": "Eurostat 的数据只涵盖欧盟国家，所以这里没有可以对照的数字。",
+        "unpublished": "Eurostat 没有公布这个国家这一组别的数字，我们也不会借用其他国家的。"
       }
     },
-    "submit": "显示我的数字",
-    "working": "正在计算…",
-    "failed": "没有成功。请检查答案后重试。",
-    "tooMany": "过去一小时内从这里发起的检查太多。请稍后再试。",
+    "sum": {
+      "label": "根据您自己的数字",
+      "shared": "根据所填的数字",
+      "missed_value": {
+        "title": "错过的预约",
+        "figure": "上周 {week}",
+        "working": "{missed} 个错过 × {price} = {week}",
+        "more": "如果每周都这样：{week} × {weeks} ÷ {months} = 每月 {month}。"
+      },
+      "share_of_sales": {
+        "title": "食品和饮料占销售额的比例",
+        "figure": "{share}",
+        "working": "采购 {bought} ÷ 销售 {sales} = {share}",
+        "more": "上个月销售额的一个百分点是 {point}。"
+      },
+      "weeks_of_stock": {
+        "title": "您的库存能用多久",
+        "figure": "{count, plural, other {{n} 周}}",
+        "working": "库存 {stock} ÷ 上月采购 {bought} × {weeks} ÷ {months} = {n}",
+        "more": "前提是货物的消耗速度与上个月的采购速度相同。"
+      },
+      "days_waiting": {
+        "title": "还没收到款的销售额",
+        "figure": "{count, plural, other {{n} 天的销售额}}",
+        "working": "未付 {unpaid} ÷ 上月销售 {sales} × {days} = {n}",
+        "more": "未付的发票拖得越久，越值得早点去问。"
+      },
+      "none": {
+        "missed": "按您的统计，上周一个也没有。",
+        "food_bought": "按您的统计，上个月没有采购。",
+        "stock": "按您的统计，没有库存。",
+        "unpaid": "按您的统计，没有未付款项。"
+      },
+      "noFigure": "{count, plural, other {还缺 # 个数字，所以暂时算不出来。}}",
+      "zero": {
+        "takings": "上个月的销售额为零，所以无法相除。",
+        "goods_bought": "您上个月没有采购货物，所以库存无法换算成周数。"
+      },
+      "record": {
+        "missed": "您的预约簿上可以看到上周谁没有来。",
+        "price": "您的价目表上可以看到一次预约的价格。",
+        "food_bought": "供应商的发票上可以看到您上个月买了什么。",
+        "stock": "最近一次盘点可以看到有多少库存、花了多少钱。",
+        "goods_bought": "供应商的发票上可以看到您上个月买了什么。",
+        "unpaid": "您的开票软件里可以看到还有哪些没付。",
+        "takings": "您的收银机或开票软件里可以看到上个月的销售额。"
+      }
+    },
+    "measure": {
+      "bookings": "要测量它：连接您的预约系统，ScaleX 会清点错过的预约，而不是估算。",
+      "sales_and_purchases": "要测量它：连接您的收银和采购，ScaleX 会把买进的和卖出的进行对比。",
+      "stock": "要测量它：连接您的店铺，ScaleX 会找出没有卖出的产品。",
+      "invoices": "要测量它：连接您的开票系统，ScaleX 会测量钱多久才到账。",
+      "ads_and_sales": "要测量它：连接您的广告和销售，ScaleX 会把支出对应到卖出的东西上。",
+      "sales": "要测量它：连接您的销售系统，ScaleX 会进行测量，而不是估算。"
+    },
+    "site": {
+      "title": "您的网站",
+      "reading": "正在读取 {host}…",
+      "none": "您还没有自己的网站。ScaleX 可以根据您的回答准备一个；只有您同意，它才会上线。",
+      "social": "这是 {platform} 上的页面，我们不读取这类页面。",
+      "found": "{count, plural, other {我们读了 {host} 的 # 个页面，看到：}}",
+      "clean": "{count, plural, other {我们读了 {host} 的 # 个页面，没有发现我们要找的问题：{list}。}}",
+      "looked": {
+        "noindex": "对搜索引擎隐藏",
+        "insecure": "打开时没有 https",
+        "dead_link": "失效的链接",
+        "no_viewport": "没有手机屏幕设置",
+        "hours": "没有营业时间",
+        "prices": "没有价格"
+      },
+      "fact": {
+        "noindex": "首页要求搜索引擎不要收录它。",
+        "insecure": "它打开时没有 https，所以浏览器会标为“不安全”。",
+        "dead_link": "链接“{text}”指向一个已经不存在的页面。",
+        "no_viewport": "首页没有针对手机屏幕的设置，所以在手机上会缩得很小。",
+        "hours": "我们在读过的 {count, plural, other {# 个页面}}上没有看到营业时间。它可能在图片里，图片我们读不了。",
+        "prices": "我们在读过的 {count, plural, other {# 个页面}}上没有看到价格。它可能在图片里，图片我们读不了。"
+      },
+      "prices": "我们在那里读到的价格",
+      "from": "{price} 起",
+      "fail": {
+        "slow": "{host} 没有及时响应，所以我们没能读取。",
+        "refused": "{host} 不允许我们这样的程序读取。",
+        "built": "{host} 的制作方式让我们无法读取。",
+        "unreachable": "我们打不开 {host}。网址对吗？"
+      }
+    },
+    "start": "带着这些数据开始",
+    "comes": "会一并带上：{list}。",
+    "carried": {
+      "sector": "企业类型",
+      "country": "国家",
+      "people": "人数",
+      "takings": "上个月的销售额",
+      "site": "待读取的网站"
+    },
+    "share": "分享这个结果",
+    "copied": "链接已复制",
+    "shareNote": "链接里显示这些数字，不显示您的网站。",
+    "change": "修改答案",
+    "peer": {
+      "label": "同类企业",
+      "served": "{count} 家同类企业的人均营收：典型值 {p50}，中间一半为 {p25} 至 {p75}。您的估算：{own}。",
+      "rough": "仅供粗略参考：{list}。",
+      "roughWhy": {
+        "few_businesses": "仅 {count} 家企业",
+        "wide_industry": "比您所在行业更宽泛的行业",
+        "wide_area": "包含邻近国家",
+        "any_size": "各种规模的企业"
+      },
+      "notEnough": "可比较的企业还不够。一旦足够，我们就会显示。"
+    },
     "leak": {
       "no_shows": "错过的预约",
       "food_waste": "买来又扔掉的食物和饮料",
@@ -11171,40 +11290,11 @@
       "one_channel": "只靠一种方式被找到",
       "price_drift": "没有跟上成本的价格"
     },
-    "result": {
-      "label": "你的数字",
-      "range": "每月 {low} 至 {high}",
-      "grade": "等级 D · 你的估算",
-      "basis": "经验法则：按你选择的区间，一个月营收的 {low} 至 {high}。这里还没有任何测量。"
-    },
-    "measure": {
-      "bookings": "要测量它：连接你的预约系统，ScaleX 会清点错过的预约，而不是估算。",
-      "sales_and_purchases": "要测量它：连接你的收银和采购，ScaleX 会把买进的和卖出的进行对比。",
-      "stock": "要测量它：连接你的店铺，ScaleX 会找出没有卖出的产品。",
-      "invoices": "要测量它：连接你的开票系统，ScaleX 会测量钱多久才到账。",
-      "ads_and_sales": "要测量它：连接你的广告和销售，ScaleX 会把支出对应到卖出的东西上。",
-      "sales": "要测量它：连接你的销售系统，ScaleX 会进行测量，而不是估算。"
-    },
-    "peer": {
-      "label": "同类企业",
-      "served": "{count} 家同类企业的人均营收：典型值 {p50}，中间一半为 {p25} 至 {p75}。你的估算：{own}。",
-      "rough": "仅供粗略参考：{list}。",
-      "roughWhy": {
-        "few_businesses": "仅 {count} 家企业",
-        "wide_industry": "比你所在行业更宽泛的行业",
-        "wide_area": "包含邻近国家",
-        "any_size": "各种规模的企业"
-      },
-      "notEnough": "可比较的企业还不够。一旦足够，我们就会显示。"
-    },
-    "share": "分享这个结果",
-    "copied": "链接已复制",
-    "again": "检查另一家企业",
-    "invite": "检查你自己的企业：六个问题，免费，无需账户。",
-    "next": "想要测量吗？完整诊断会连接一个系统，并对发现的每个漏洞进行排序。",
+    "rateNote": "按欧洲中央银行 {day} 的汇率换算，并取整。",
+    "invite": "看看您自己的企业处在什么位置：几个自己的数字，免费，无需账户。",
+    "inviteButton": "打开免费检查",
     "sharedLabel": "分享的结果",
-    "missing": "这里没有这个结果。",
-    "nextLink": "开始完整诊断"
+    "missing": "这里没有这个结果。"
   },
   "ideas": {
     "meta": {
@@ -11213,7 +11303,7 @@
     "kicker": "想法检查 · 免费 · 无需账户",
     "title": "在花钱之前，先把一个企业想法算清楚",
     "intro": "大约两分钟。用你自己的数字算一遍：需要多少客户才能覆盖成本，钱会在什么时候用完，计划最依赖哪个数字，以及最便宜的验证方法。旁边列出 Eurostat 关于同类企业的数据。绝不是对你想法的评判。",
-    "fromCheck": "还没开始经营？那就先把一个想法算一遍。",
+    "fromCheck": "还没开始经营？那就请先把一个想法算一遍。",
     "pick": "请选择…",
     "dontKnow": "我还不确定",
     "submit": "算一遍",
@@ -11541,7 +11631,7 @@
     "signIn": "登录后即可选择方案。",
     "notArmed": "付款尚未开启。在此之前不会收取任何费用。",
     "failed": "没有开始。请稍后再试。",
-    "free": "还没想好？试试免费检查：一个数字，无需账户。"
+    "free": "还没想好？试试免费检查：只需几个自己的数字，无需账户。"
   },
   "billing": {
     "meta": {
@@ -12317,16 +12407,16 @@
     },
     "s8": {
       "kicker": "免费检查",
-      "title": "一个关于您企业的数字，<em>{minutes} 分钟内。</em>",
-      "lede": "六个问题，无需账户。您会得到最可能的流失、它的规模，以及与同类企业的比较。",
+      "title": "您的企业处在什么位置，<em>{minutes} 分钟内看清。</em>",
+      "lede": "只需几个您自己的数字，无需账户。您会看到自己的销售额与 Eurostat 同类企业数据的对照，以及一项对您这一行很重要的计算。",
       "try": "试一试，演示数据",
       "yourBusiness": "您的企业",
       "shop": "一家网店",
       "salon": "一家美容美发店",
       "cafe": "一家咖啡馆",
       "sales": "每月销售额",
-      "likely": "每月可能流失",
-      "rule": "真正的检查会读取您的答案。此演示只用一个简单的经验法则。"
+      "perPerson": "每人每月销售额，按 {team} 人团队计算",
+      "average": "欧盟平均，不超过 {people} 人的企业：{amount}（Eurostat，{year}{estimated, select, yes {，估计值} other {}}）"
     },
     "s9": {
       "sizeA": "ScaleX 面向每周都有销售的小企业。如果您的企业太小而无法读取，它会在您付费前告诉您。",

@@ -11106,76 +11106,115 @@
       "title": "Free check"
     },
     "back": "Back to the front page",
-    "rateNote": "Converted at the European Central Bank’s rate of {day}, rounded.",
-    "kicker": "Free check · no account",
-    "title": "One number about your business, in three minutes",
-    "intro": "Six questions. No account, nothing to connect, nothing to install. You get one leak with its likely size, and how you compare with similar businesses.",
+    "title": "See where your business stands",
+    "intro": "A few of your own figures, no account. You see your sales beside Eurostat's figure for businesses like yours, and one sum that matters in your trade. If you have a website, we read that too.",
+    "step": {
+      "of": "Step {n} of {total}",
+      "business": "Your business",
+      "figures": "Your figures"
+    },
     "q": {
       "sector": "What kind of business is it?",
       "country": "Which country is it in?",
-      "revenue_band": "Roughly how much comes in a month?",
+      "site": "Your website",
+      "siteNote": "We read up to {pages} public pages, once, and try a few of its links.",
+      "noSite": "I don't have a website",
       "employees": "How many people work there, you included?",
-      "channel": "Where do most new customers find you?"
+      "takings": "What came in last month? Without VAT, if you charge it.",
+      "missed": "How many appointments were missed last week and not filled again?",
+      "price": "What does one appointment usually cost?",
+      "food_bought": "How much food and drink did you buy last month? Without VAT.",
+      "stock": "What did the goods you have in stock now cost you? Without VAT.",
+      "goods_bought": "How much did you spend on goods and materials last month? Without VAT.",
+      "unpaid": "How much have you invoiced that is still unpaid? Without VAT."
     },
+    "dontKnow": "I don't know",
     "pick": "Choose…",
-    "band": {
-      "under_4k": "under {to}",
-      "4k_12k": "{from} to {to}",
-      "12k_42k": "{from} to {to}",
-      "42k_125k": "{from} to {to}",
-      "125k_417k": "{from} to {to}",
-      "over_417k": "over {from}"
-    },
-    "channel": {
-      "word_of_mouth": "Word of mouth and passers-by",
-      "search_maps": "Google search and maps",
-      "social": "Social media",
-      "paid_ads": "Paid ads",
-      "marketplace": "A marketplace or booking platform"
-    },
-    "ops": {
-      "buying": {
-        "question": "How do you decide how much food and drink to buy?",
-        "from_records": "From records of what sold",
-        "by_feel": "By feel and experience"
-      },
-      "reminders": {
-        "question": "Do people get a reminder before their appointment?",
-        "automatic": "Yes, automatically",
-        "sometimes": "Sometimes, by hand",
-        "never": "No"
-      },
-      "slow_stock": {
-        "question": "Do you know which products haven't sold in the last three months?",
-        "know_exactly": "Yes, exactly",
-        "roughly": "Roughly",
-        "no_idea": "No"
-      },
-      "invoicing": {
-        "question": "How soon after a job do you send the invoice?",
-        "same_day": "The same day",
-        "within_week": "Within a week",
-        "later": "Later than that"
-      }
-    },
-    "submit": "Show my number",
+    "next": "Next",
+    "previous": "Back",
+    "submit": "Show my result",
     "working": "Working it out…",
-    "failed": "That didn't work. Check the answers and try again.",
+    "failed": "That didn't work. Try again in a moment.",
     "tooMany": "Too many checks from here in the last hour. Try again later.",
-    "leak": {
-      "no_shows": "Missed appointments",
-      "food_waste": "Food and drink bought and thrown away",
-      "slow_stock": "Money tied up in products that don't sell",
-      "late_invoicing": "Money arriving late because the invoice goes out late",
-      "untracked_ads": "Ad spend that can't be traced to sales",
-      "one_channel": "Relying on one way of being found",
-      "price_drift": "Prices that haven't kept up with costs"
+    "fault": {
+      "choose": "Choose one.",
+      "figure": "Write a figure, or tick “I don't know”.",
+      "people": "Write a whole number from {min} to {max}.",
+      "amount": "Write a plain amount, for example {example}.",
+      "count": "Write a whole number, or tick “I don't know”.",
+      "site": "That isn't a web address. Write it like {example}, or leave it empty."
     },
     "result": {
+      "title": "Your result",
       "label": "Your number",
       "range": "{low} to {high} a month",
       "grade": "Grade D · your estimate",
       "basis": "A rule of thumb: {low} to {high} of a month's revenue, for the band you chose. Nothing here is measured yet."
+    },
+    "person": {
+      "title": "Sales per person, a month",
+      "you": "You",
+      "shared": "This business",
+      "lower": "{pct} lower than Eurostat's figure.",
+      "higher": "{pct} higher than Eurostat's figure.",
+      "same": "About the same as Eurostat's figure.",
+      "unknown": "Last month's sales weren't given, so this is Eurostat's figure on its own.",
+      "caveat": "Yours is one month divided by {count, plural, one {# person} other {# people}}: a quiet month lowers it, and a part-timer counts as a whole person. Eurostat's is an average across the whole group, not a target.",
+      "caveatShared": "The first figure is one month divided by {count, plural, one {# person} other {# people}}: a quiet month lowers it, and a part-timer counts as a whole person. Eurostat's is an average across the whole group, not a target.",
+      "average": "This is an average across the whole group, not a target.",
+      "estimated": "Eurostat marks this figure as an estimate.",
+      "none": {
+        "outsideEu": "Eurostat's figures cover the countries of the European Union only, so there is nothing to compare with here.",
+        "unpublished": "Eurostat publishes no figure for this group in this country, and we don't borrow another country's."
+      }
+    },
+    "sum": {
+      "label": "From your own figures",
+      "shared": "From the figures given",
+      "missed_value": {
+        "title": "Missed appointments",
+        "figure": "{week} last week",
+        "working": "{missed} missed × {price} = {week}",
+        "more": "If every week were like that: {week} × {weeks} ÷ {months} = {month} a month."
+      },
+      "share_of_sales": {
+        "title": "Food and drink, as a share of sales",
+        "figure": "{share}",
+        "working": "{bought} bought ÷ {sales} sold = {share}",
+        "more": "One percentage point of last month's sales is {point}."
+      },
+      "weeks_of_stock": {
+        "title": "How long your stock lasts",
+        "figure": "{count, plural, one {{n} week} other {{n} weeks}}",
+        "working": "{stock} in stock ÷ {bought} bought last month × {weeks} ÷ {months} = {n}",
+        "more": "This holds if goods leave as fast as you bought them last month."
+      },
+      "days_waiting": {
+        "title": "Sales still waiting to be paid",
+        "figure": "{count, plural, one {{n} day of sales} other {{n} days of sales}}",
+        "working": "{unpaid} unpaid ÷ {sales} sold last month × {days} = {n}",
+        "more": "The older an unpaid invoice is, the sooner it is worth asking about."
+      },
+      "none": {
+        "missed": "None last week, by your count.",
+        "food_bought": "None bought last month, by your count.",
+        "stock": "No stock, by your count.",
+        "unpaid": "Nothing unpaid, by your count."
+      },
+      "noFigure": "{count, plural, one {# figure is missing, so there is no sum yet.} other {# figures are missing, so there is no sum yet.}}",
+      "zero": {
+        "takings": "Last month's sales are zero, so there is nothing to divide by.",
+        "goods_bought": "You bought no goods last month, so the stock can't be turned into weeks."
+      },
+      "record": {
+        "missed": "Your appointment book shows who didn't come last week.",
+        "price": "Your price list shows what an appointment costs.",
+        "food_bought": "Your suppliers' invoices show what you bought last month.",
+        "stock": "Your last stock count shows what is there and what it cost.",
+        "goods_bought": "Your suppliers' invoices show what you bought last month.",
+        "unpaid": "Your invoicing program shows what is still unpaid.",
+        "takings": "Your till or your invoicing program shows last month's sales."
+      }
     },
     "measure": {
       "bookings": "To measure it: connect your booking system, and ScaleX counts the missed appointments instead of estimating them.",
@@ -11185,6 +11224,51 @@
       "ads_and_sales": "To measure it: connect your ads and your sales, and ScaleX traces the spend to what it sold.",
       "sales": "To measure it: connect your sales system, and ScaleX measures it instead of estimating."
     },
+    "site": {
+      "title": "Your website",
+      "reading": "Reading {host}…",
+      "none": "You have no website of your own. ScaleX can prepare one from your answers; it goes online only when you say yes.",
+      "social": "That's a page on {platform}. We don't read those.",
+      "found": "{count, plural, one {We read # page of {host}. On it:} other {We read # pages of {host}. On them:}}",
+      "clean": "{count, plural, one {We read # page of {host} and found none of the problems we look for: {list}.} other {We read # pages of {host} and found none of the problems we look for: {list}.}}",
+      "looked": {
+        "noindex": "hidden from search engines",
+        "insecure": "opening without https",
+        "dead_link": "links to pages that are gone",
+        "no_viewport": "no setting for phone screens",
+        "hours": "no opening hours",
+        "prices": "no prices"
+      },
+      "fact": {
+        "noindex": "The front page tells search engines not to list it.",
+        "insecure": "It opens without https, so browsers mark it “Not secure”.",
+        "dead_link": "The link “{text}” goes to a page that no longer exists.",
+        "no_viewport": "The front page has no setting for phone screens, so phones show it shrunk.",
+        "hours": "We didn't see opening hours on {count, plural, one {the # page} other {the # pages}} we read. They may be in a picture, which we can't read.",
+        "prices": "We didn't see prices on {count, plural, one {the # page} other {the # pages}} we read. They may be in a picture, which we can't read."
+      },
+      "prices": "Prices we read there",
+      "from": "from {price}",
+      "fail": {
+        "slow": "{host} didn't answer in time, so we couldn't read it.",
+        "refused": "{host} doesn't let programs like ours read it.",
+        "built": "{host} is built in a way we can't read.",
+        "unreachable": "We couldn't open {host}. Is the address right?"
+      }
+    },
+    "start": "Start with this filled in",
+    "comes": "Comes with you: {list}.",
+    "carried": {
+      "sector": "kind of business",
+      "country": "country",
+      "people": "people",
+      "takings": "last month's sales",
+      "site": "your website to read"
+    },
+    "share": "Share this result",
+    "copied": "Link copied",
+    "shareNote": "The link shows these figures, not your website.",
+    "change": "Change the answers",
     "peer": {
       "label": "Similar businesses",
       "served": "Revenue per person at {count} similar businesses: typically {p50}, the middle half {p25} to {p75}. Your estimate: {own}.",
@@ -11197,14 +11281,20 @@
       },
       "notEnough": "Not enough comparable businesses yet. We'll show this as soon as there are."
     },
-    "share": "Share this result",
-    "copied": "Link copied",
-    "again": "Check another business",
-    "invite": "Check your own business: six questions, free, no account.",
-    "next": "Want it measured? The full diagnosis connects one system and ranks every leak it finds.",
+    "leak": {
+      "no_shows": "Missed appointments",
+      "food_waste": "Food and drink bought and thrown away",
+      "slow_stock": "Money tied up in products that don't sell",
+      "late_invoicing": "Money arriving late because the invoice goes out late",
+      "untracked_ads": "Ad spend that can't be traced to sales",
+      "one_channel": "Relying on one way of being found",
+      "price_drift": "Prices that haven't kept up with costs"
+    },
+    "rateNote": "Converted at the European Central Bank’s rate of {day}, rounded.",
+    "invite": "See where your own business stands: a few of your own figures, free, no account.",
+    "inviteButton": "Open the free check",
     "sharedLabel": "A shared result",
-    "missing": "That result isn't here.",
-    "nextLink": "Start the full diagnosis"
+    "missing": "That result isn't here."
   },
   "ideas": {
     "meta": {
@@ -11541,7 +11631,7 @@
     "signIn": "Sign in to choose a plan.",
     "notArmed": "Payments aren't switched on yet. Nothing can be charged until they are.",
     "failed": "That didn't start. Try again in a moment.",
-    "free": "Not sure yet? Try the free check: one number, no account."
+    "free": "Not sure yet? Try the free check: a few of your own figures, no account."
   },
   "billing": {
     "meta": {
@@ -12317,16 +12407,16 @@
     },
     "s8": {
       "kicker": "The free check",
-      "title": "One number about your business, <em>in {minutes} minutes.</em>",
-      "lede": "Six questions, no account. You get the likely leak, its size, and how you compare with businesses like yours.",
+      "title": "Where your business stands, <em>in {minutes} minutes.</em>",
+      "lede": "A few of your own figures, no account. You see your sales beside Eurostat's figure for businesses like yours, and one sum that matters in your trade.",
       "try": "try it, demo data",
       "yourBusiness": "Your business",
       "shop": "An online shop",
       "salon": "A salon",
       "cafe": "A café",
       "sales": "Sales a month",
-      "likely": "a month, likely leaking",
-      "rule": "The real check reads your answers. This demo uses a simple rule of thumb."
+      "perPerson": "sales per person a month, for a team of {team}",
+      "average": "EU average, up to {people} people: {amount} (Eurostat, {year}{estimated, select, yes {, estimated} other {}})"
     },
     "s9": {
       "sizeA": "ScaleX is built for small businesses with sales every week. If yours is too small to read, it tells you before you pay.",
