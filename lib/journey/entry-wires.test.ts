@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CheckAnswers } from "../entry/check";
 import type { EntryAnswers } from "../entry/one-number";
-import { TAKINGS_NOTE, entryWires, isEntryToken } from "./entry-wires";
+import { TAKINGS_NOTE, carriesSales, entryWires, isEntryToken } from "./entry-wires";
 
 const A: EntryAnswers = {
   sector: "cafe",
@@ -50,6 +50,13 @@ describe("entryWires: today's check", () => {
       ]);
     }
     expect(JSON.stringify(v2(NOW))).not.toContain("1050000");
+  });
+
+  it("says the sales come along only when they do", () => {
+    expect(carriesSales({ v: 2, answers: NOW })).toBe(true);
+    for (const takings_minor of [0, null]) {
+      expect(carriesSales({ v: 2, answers: { ...NOW, takings_minor } })).toBe(false);
+    }
   });
 });
 

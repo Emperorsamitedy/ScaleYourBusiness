@@ -65,3 +65,7 @@ export function entryWires(entry: Pick<SavedEntry, "v" | "answers">): EntryWire[
   }
   return out;
 }
+
+/** Pure: whether last month's sales come along: given, and not zero. */
+export const carriesSales = (entry: Pick<SavedEntry, "v" | "answers">): boolean =>
+  entryWires(entry).some((w) => w.questionId === "4.1a");

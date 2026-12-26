@@ -422,9 +422,16 @@ screenshot slots for the NAV guide.
      record that holds the answer; zero is "none, by your count".
   3. *What the website says* (`lib/entry/read-site.ts`), when one is given:
      at most four pages, once, robots.txt obeyed, private addresses refused,
-     never a cart, checkout or sign-in (rule 30), 12 seconds in all. Certain
-     facts first; "we didn't see" only when every page that could hold it
-     was read whole. Capped per visitor, per site and per day; when it fails
+     never a cart, checkout, sign-in (rule 30) or social page, 12 seconds in
+     all. Anyone can type any address, so a page is first rewritten in one
+     pass (`lib/site/tidy.ts`) into one no pattern can stall on. Nothing is
+     said of a robot check, a forward or an empty shell: that is not the page
+     people see. Certain facts first ("without https" only when nothing
+     answers over https, or https itself leads to http); "we didn't see" only
+     when every page that could hold it was read whole and nothing even like
+     it is there, and the all-clear names hours and prices only when they
+     were plainly seen. An address that leads to another site is named as
+     that site. Capped per visitor, per site and per day; when it fails
      only this block is missing.
   No score, no grade, no leak, no promised gain. Nothing is stored until
   "Start with this filled in" or "Share" is pressed, and then never the

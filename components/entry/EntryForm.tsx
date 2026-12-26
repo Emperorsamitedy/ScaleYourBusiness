@@ -32,6 +32,12 @@ export interface EntryFormProps {
   referredBy: string | null;
 }
 
+/** What /api/entry sends back. */
+interface Done {
+  result: CheckResult;
+  bench: BenchWords;
+  carries_sales: boolean;
+}
 type Step = "business" | "figures" | "result";
 type Fault = FieldFault | "site";
 
@@ -60,7 +66,7 @@ export function EntryForm(p: EntryFormProps) {
   const [faults, setFaults] = useState<Record<string, Fault>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ result: CheckResult; bench: BenchWords } | null>(null);
+  const [done, setDone] = useState<Done | null>(null);
   const [reading, setReading] = useState<{ key: string; site: SiteReading | null } | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
@@ -159,7 +165,7 @@ export function EntryForm(p: EntryFormProps) {
         return setFaults(fields ?? {});
       }
       if (!res.ok) return setError(tr(res.status === 429 ? "tooMany" : "failed"));
-      setDone((await res.json()) as { result: CheckResult; bench: BenchWords });
+      setDone((await res.json()) as Done);
       setLink(null);
       setCopied(false);
       setStep("result");
@@ -232,7 +238,7 @@ export function EntryForm(p: EntryFormProps) {
       "sector",
       "country",
       "people",
-      ...(!unknown.takings ? ["takings"] : []),
+      ...(done.carries_sales ? ["takings"] : []),
       ...(carriesSite ? ["site"] : []),
     ].map((k) => tr(`carried.${k}`));
     return (
@@ -240,7 +246,7 @@ export function EntryForm(p: EntryFormProps) {
         <h2 className="ck-title" ref={heading} tabIndex={-1}>
           {tr("result.title")}
         </h2>
-        <CheckResultView {...done} tr={tr} locale={locale}>
+        <CheckResultView result={done.result} bench={done.bench} tr={tr} locale={locale}>
           <SiteBlock
             site={noSite ? "none" : siteFound}
             reading={reading && !siteFound ? address.slice(0, 60) : null}

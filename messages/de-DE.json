@@ -11179,7 +11179,7 @@
         "stock": "Kein Bestand, nach Ihrer Zählung.",
         "unpaid": "Nichts unbezahlt, nach Ihrer Zählung."
       },
-      "noFigure": "Eine Zahl fehlt, deshalb gibt es noch keine Rechnung.",
+      "noFigure": "{count, plural, one {Eine Zahl fehlt, deshalb gibt es noch keine Rechnung.} other {# Zahlen fehlen, deshalb gibt es noch keine Rechnung.}}",
       "zero": {
         "takings": "Der Umsatz des letzten Monats ist null, deshalb gibt es nichts, wodurch sich teilen lässt.",
         "goods_bought": "Sie haben letzten Monat keine Ware gekauft, deshalb lässt sich der Bestand nicht in Wochen umrechnen."
@@ -11609,7 +11609,7 @@
     "signIn": "Bitte anmelden, um einen Plan zu wählen.",
     "notArmed": "Zahlungen sind noch nicht eingeschaltet. Bis dahin kann nichts berechnet werden.",
     "failed": "Das hat nicht begonnen. Versuch es gleich noch einmal.",
-    "free": "Noch unsicher? Probier den kostenlosen Check: eine Zahl, ohne Konto."
+    "free": "Noch unsicher? Für den kostenlosen Check reichen ein paar eigene Zahlen, ganz ohne Konto."
   },
   "billing": {
     "meta": {

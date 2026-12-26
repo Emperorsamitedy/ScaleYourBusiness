@@ -11179,7 +11179,7 @@
         "stock": "Nincs készlete, az Ön számai szerint.",
         "unpaid": "Nincs kifizetetlen számla, az Ön számai szerint."
       },
-      "noFigure": "Egy adat hiányzik, ezért még nincs számítás.",
+      "noFigure": "{count, plural, one {# adat hiányzik, ezért még nincs számítás.} other {# adat hiányzik, ezért még nincs számítás.}}",
       "zero": {
         "takings": "A múlt havi árbevétel nulla, ezért nincs mivel osztani.",
         "goods_bought": "A múlt hónapban nem vett árut, ezért a készlet nem számítható át hetekre."
@@ -11609,7 +11609,7 @@
     "signIn": "Csomag választásához bejelentkezés szükséges.",
     "notArmed": "A fizetés még nincs bekapcsolva. Addig semmit sem lehet felszámolni.",
     "failed": "Ez nem indult el. Próbáld újra egy pillanat múlva.",
-    "free": "Még bizonytalan vagy? Próbáld ki az ingyenes ellenőrzést: egy szám, fiók nélkül."
+    "free": "Az ingyenes ellenőrzéshez elég néhány saját adat, fiók sem kell."
   },
   "billing": {
     "meta": {

@@ -11179,7 +11179,7 @@
         "stock": "Sin existencias, según sus cuentas.",
         "unpaid": "Nada pendiente de pago, según sus cuentas."
       },
-      "noFigure": "Falta una cifra, así que todavía no hay cálculo.",
+      "noFigure": "{count, plural, one {Falta una cifra, así que todavía no hay cálculo.} many {Faltan # cifras, así que todavía no hay cálculo.} other {Faltan # cifras, así que todavía no hay cálculo.}}",
       "zero": {
         "takings": "Las ventas del mes pasado son cero, así que no hay entre qué dividir.",
         "goods_bought": "No compró mercancía el mes pasado, así que las existencias no se pueden pasar a semanas."
@@ -11609,7 +11609,7 @@
     "signIn": "Inicia sesión para elegir un plan.",
     "notArmed": "Los pagos aún no están activados. No se puede cobrar nada hasta entonces.",
     "failed": "No se ha iniciado. Inténtalo de nuevo en un momento.",
-    "free": "¿Aún no lo tienes claro? Prueba la revisión gratuita: una cifra, sin cuenta."
+    "free": "¿Aún hay dudas? Para la revisión gratuita bastan unas pocas cifras propias, sin cuenta."
   },
   "billing": {
     "meta": {

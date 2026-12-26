@@ -11,8 +11,12 @@
 // What is said is of two kinds. A certain fact is on the page or in its
 // answer: "noindex", no https, a link to a page that is gone, no phone
 // setting. A "we didn't see" is said only when everything that could hold
-// it was read whole and nothing even like it is there; the keyword lists
-// know two languages, so they decide nothing here. In doubt, nothing is said.
+// it was read whole and nothing even like it is there. In doubt, nothing is
+// said: a page that is only a robot check, a forward or a script's empty
+// shell is not the page people see, so nothing is said of it at all.
+//
+// The address is anyone's, so the page may be made to hurt: every page goes
+// through tidyHtml (lib/site/tidy) before any pattern reads it.
 //
 // Nothing is kept: no address, no page, no name reaches a row or a log. An
 // address that is private, unknown or mistyped gets one and the same answer,
@@ -26,9 +30,17 @@ import type { PageOutcome } from "../competitors/read";
 import { READ_CAPS, normalizePageUrl, readListedPages } from "../competitors/read";
 import type { RobotsRules } from "../competitors/robots";
 import { addressIn, socialOf } from "../presence/detect";
-import { fold, pageLinks, showsPrice, visibleText, type PageLink } from "../site/audit/links";
+import {
+  fold,
+  pageKey,
+  pageLinks,
+  safeDecode,
+  visibleText,
+  type PageLink,
+} from "../site/audit/links";
 import type { FetchedPage, PageFetcher } from "../site/fetch";
 import { SiteFetchError, createGuardedFetcher } from "../site/fetch";
+import { tidyHtml } from "../site/tidy";
 
 export const SITE_SPEC = entryFile.site;
 
@@ -36,10 +48,33 @@ export const SITE_SPEC = entryFile.site;
 export const CHECK_USER_AGENT =
   "SYB-Check/1.0 (reads a website once, when it is typed into our free check; honours robots.txt)";
 
+type Platform = "Facebook" | "Instagram" | "TikTok";
+const PLATFORM = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok" } as const;
+
+function platformOf(url: URL): Platform | null {
+  const kind = socialOf(url.hostname);
+  return kind && PLATFORM[kind];
+}
+
+/** The site forwards to its page on a social platform, which is not opened. */
+export class LeadsToSocial extends Error {
+  constructor(readonly platform: Platform) {
+    super("it leads to a social page");
+    this.name = "LeadsToSocial";
+  }
+}
+
+/** Stops a redirect before a social page is opened. */
+export function refuseSocial(next: URL): void {
+  const platform = platformOf(next);
+  if (platform) throw new LeadsToSocial(platform);
+}
+
 const liveFetcher: PageFetcher = createGuardedFetcher({
   userAgent: CHECK_USER_AGENT,
   timeoutMs: SITE_SPEC.hop_timeout_ms,
   maxBytes: READ_CAPS.max_bytes,
+  onRedirect: refuseSocial,
 });
 
 export type SiteFactCode =
@@ -70,10 +105,11 @@ export type SiteReading =
       looked: SiteFactCode[];
       prices: SitePrice[];
     }
-  | { status: "social"; platform: "Facebook" | "Instagram" | "TikTok" }
+  | { status: "social"; platform: Platform }
   | { status: "failed"; host: string; why: "slow" | "refused" | "built" | "unreachable" };
 
-const PLATFORM = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok" } as const;
+/** Pure: the name an address is said by: no www, its own letters. */
+const hostOf = (url: URL): string | null => addressIn(domainToUnicode(url.hostname));
 
 /** Pure: a typed address as the one to open and the name to say, or null when it is no web address. */
 export function siteAddress(raw: string): { url: string; host: string } | null {
@@ -81,23 +117,36 @@ export function siteAddress(raw: string): { url: string; host: string } | null {
   const normal = normalizePageUrl(raw);
   if (normal === null) return null;
   const url = new URL(normal);
-  const host = addressIn(domainToUnicode(url.hostname));
+  const host = hostOf(url);
   if (host === null) return null;
   url.protocol = "https:";
   return { url: url.href, host };
 }
 
 /* ── what a page says ── */
+// Everything here takes a page as tidyHtml leaves it.
 
-const noComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, " ");
+const GARBLED = "\uFFFD";
+/** Letters lost in decoding, or a code nobody would write on a page. */
+const UNREADABLE = /\uFFFD|&#?\w+;/;
+
+const folded = (s: string): string => fold(s).toLowerCase();
+
+/** One attribute of one tag. */
+function attr(tag: string, name: string): string | null {
+  const m = new RegExp(`[\\s"'/]${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
+  return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null;
+}
+
+const metas = (html: string): string[] => html.match(/<meta\b[^>]*>/gi) ?? [];
 
 /** Pure: whether the front page, or its answer's headers, asks search engines to leave it out. */
 export function asksNotToBeListed(html: string, headers: Record<string, string>): boolean {
-  const hides = (v: string) => /(^|[\s,])(noindex|none)(?=$|[\s,])/i.test(v);
-  for (const m of noComments(html).matchAll(/<meta\b[^>]*>/gi)) {
-    if (!/\bname\s*=\s*["']?(robots|googlebot)["'\s/>]/i.test(m[0])) continue;
-    const content = /\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(m[0]);
-    if (content && hides(content[1] ?? content[2] ?? content[3] ?? "")) return true;
+  // Rule by rule: "max-image-preview: none" is about pictures, not about being listed.
+  const hides = (rule: string) => /^\s*(?:noindex|none)\s*$/i.test(rule);
+  for (const tag of metas(html)) {
+    if (!/^(?:robots|googlebot)$/i.test(attr(tag, "name")?.trim() ?? "")) continue;
+    if ((attr(tag, "content") ?? "").split(",").some(hides)) return true;
   }
   // "X-Robots-Tag: otherbot: noindex" speaks to that robot alone.
   let agent: string | null = null;
@@ -112,48 +161,136 @@ export function asksNotToBeListed(html: string, headers: Record<string, string>)
 
 /** Pure: whether the page's head was read whole and sets no width for phones. */
 export function lacksPhoneSetting(html: string): boolean {
-  const h = noComments(html);
-  return /<\/head\s*>|<body\b/i.test(h) && !/<meta\b[^>]*\bname\s*=\s*["']?viewport\b/i.test(h);
+  return (
+    /<\/head\s*>|<body\b/i.test(html) &&
+    !metas(html).some((tag) => attr(tag, "name")?.trim().toLowerCase() === "viewport")
+  );
 }
 
-const GARBLED = "\uFFFD";
+/** A longer wait is a page that reloads or a slide show, not a forward. */
+const FORWARD_SECONDS = 10;
+
+/** Pure: the other page this one sends its visitors to by itself (a meta refresh), or null. */
+export function forwardsTo(html: string, pageUrl: string): URL | null {
+  for (const tag of metas(html)) {
+    if (attr(tag, "http-equiv")?.trim().toLowerCase() !== "refresh") continue;
+    const m = /^\s*([\d.]+)\s*[;,]\s*(?:url\s*=)?\s*["']?([^"']+)/i.exec(
+      (attr(tag, "content") ?? "").replace(/&amp;/g, "&").replace(/&#39;|&quot;/g, "'"),
+    );
+    if (!m || Number(m[1]) > FORWARD_SECONDS || !URL.canParse(m[2]!.trim(), pageUrl)) continue;
+    const to = new URL(m[2]!.trim(), pageUrl);
+    if (/^https?:$/.test(to.protocol) && pageKey(to) !== pageKey(new URL(pageUrl))) return to;
+  }
+  return null;
+}
 
 /** What a visitor could read on a page, pictures' own descriptions included. */
 function readable(html: string): string {
-  const alts = [...html.matchAll(/\b(?:alt|title)\s*=\s*"([^"]*)"/gi)].map((m) => m[1]);
-  return `${visibleText(html.replace(/\s+/g, " "))}\n${alts.join("\n")}`;
+  const said = html.matchAll(/\b(?:alt|title)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi);
+  const alts = [...said].map((m) => m[1] ?? m[2]);
+  return `${visibleText(html)}\n${alts.join("\n")}`.replace(/[^\S\n]+/g, " ");
 }
 
 /** Pure: whether everything on the page could be read: long enough, whole, in letters we know, nothing framed in. */
 export function wholePage(html: string): boolean {
-  const framed = [...noComments(html).matchAll(/<iframe\b[^>]*>/gi)].some(
-    (m) => !/google\.[a-z.]+\/maps|maps\.google|youtube|vimeo/i.test(m[0]),
+  const framed = (html.match(/<iframe\b[^>]*>/gi) ?? []).some(
+    (tag) => !/google\.[a-z.]+\/maps|maps\.google|youtube|vimeo/i.test(tag),
   );
   return (
     !framed &&
     !html.includes(GARBLED) &&
-    /<\/html\s*>\s*(?:<!--[\s\S]*?-->\s*)*$/i.test(html) &&
+    /<\/html\s*>\s*$/i.test(html) &&
     visibleText(html).length >= SITE_SPEC.min_page_chars
   );
 }
 
-const HOUR = String.raw`(?:[01]?\d|2[0-4])(?:[:.]\d{2})?`;
-const HOURS_LIKE = [
-  // "9-18", "9:00 – 18.00", "9 to 5", "8 órától 16-ig", "von 9 bis 18", "с 9 до 18"
-  new RegExp(
-    String.raw`(?<![\d.,/+-])${HOUR}\s*(?:h|uhr|óra|órá|час\p{L}*|am|pm|点|時)?\s*-?\s*(?:[-–—]|to|till?|until|bis|à|al?|hasta|jusqu'à|tól|től|órától|до|至|到)\s*${HOUR}(?!\d|[-/ ]\d{2})`,
-    "iu",
-  ),
+/**
+ * How sure it is that a page shows something. "there" is enough to say so;
+ * "maybe" is enough to say nothing; only "none" lets "we didn't see" be said.
+ */
+export type Evidence = "there" | "maybe" | "none";
+
+/** Any of these words, each whole; "word*" is the start of one. All matched on folded text. */
+const words = (list: string): string =>
+  `(?<!\\p{L})(?:${folded(list)
+    .trim()
+    .split(/\s*\|\s*/)
+    .map((w) => (w.endsWith("*") ? w.slice(0, -1) : `${w}(?!\\p{L})`))
+    .join("|")})`;
+
+const TIME = String.raw`(?<![\d.,/+])(?:[01]?\d|2[0-4])(?:\s?[:.h]?\s?[0-5]\d)?(?!\d)`;
+const TIME_UNIT = String.raw`(?:h|uhr|ora\p{L}*|am|pm|a\.\s?m\.?|p\.\s?m\.?|heures?|horas?|час\p{L}*|утра|вечера)(?!\p{L})`;
+const RANGE = `(?:${TIME}\\s?oratol|${TIME}\\s?(?:-?${TIME_UNIT}|[点點时時])?\\s?-?\\s?(?:[-–—−‐‑―]|(?:to|till?|until|bis|a|al|hasta|jusqu.?a|tol|до)(?!\\p{L})|[至到]))\\s?(?:下午|晚上)?${TIME}`;
+const HOURS_WORD = words(
+  "nyitva* | nyitunk | zarva* | open | opens | opening | openings | hours | closed | geoffnet | offnungs* | oeffnungs* | geschlossen | abierto | abrimos | cerrado | horario* | ouvert* | ferme | horaire* | открыт* | закрыт* | работаем | часы работы | режим | график",
+);
+const DAY_WORD = words(
+  [
+    "hetf* | kedd* | szerda* | szerdan | csutort* | pentek* | szombat* | vasarnap* | naponta | minden nap | hetkoznap*",
+    "montag* | dienstag* | mittwoch* | donnerstag* | freitag* | samstag* | sonntag* | taglich | werktag*",
+    "monday* | tuesday* | wednesday* | thursday* | friday* | saturday* | sunday* | daily | every day | weekday*",
+    "lunes | martes | miercoles | jueves | viernes | sabado* | domingo* | todos los dias | a diario",
+    "lundi* | mardi* | mercredi* | jeudi* | vendredi* | samedi* | dimanche* | tous les jours",
+    "понедельник* | вторник* | сред* | четверг* | пятниц* | суббот* | воскресен* | ежедневно | будн*",
+  ].join(" | "),
+);
+/** Short days are words of their own too ("mi" is "we"), so they count in pairs: "H-P", "Mo bis Fr". */
+const DAY_PAIR = (() => {
+  const day =
+    "(?:mo|di|mi|do|fr|sa|so|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun|h|k|sze|cs|p|szo?|v|l|m|x|j|s|d|lun|mar|mie|mer|jue|jeu|vie|ven|sab|sam|dom|dim|пн|вт|ср|чт|пт|сб|вс)";
+  return `(?<!\\p{L})${day}\\.?\\s?(?:[-–—+,/&]|bis|und|to|and|a|au|y|et|до|и)\\s?${day}(?!\\p{L})`;
+})();
+const DAY_HAN = "周[一二三四五六日天]|星期|每天|每日|工作日|营业";
+const DAYPART = words(
+  "reggel* | este* | delig | delutan* | ejfel* | hajnal* | morgens | abends | mittags | noon | midnight | morning | evening | mediodia | manana | tarde | noche | midi | soir | matin | minuit | утра | вечера | полуноч* | полудня",
+);
+/** For folded text only: small letters, no accents. */
+const re = (source: string) => new RegExp(source, "u");
+
+/** Hours, said as hours: a range beside a day or an opening word. */
+const HOURS_THERE = re(`(?:${HOURS_WORD}|${DAY_WORD}|${DAY_PAIR}|${DAY_HAN})[^]{0,60}?${RANGE}`);
+const HOURS_MAYBE = [
   /(?<!\d)\d{1,2}:\d{2}(?!\d)/, // any clock time
-  /(?<![\d.,])\d{1,2}\s*(?:h(?:\d{2})?|uhr|óra|órá|am|pm|a\.m|p\.m|点)(?!\p{L})/iu,
-  /non-?\s?stop|24\s*\/\s*7|24 hours|24 óra/i,
-  /openingHours/i,
+  re(`(?<![\\d.,])\\d{1,2}(?:\\s?h\\s?\\d{2}(?!\\d)|\\s?-?${TIME_UNIT}|\\s?[点點时時])`),
+  /non-?\s?stop|24\s?\/\s?7|\b0\s?[-–]\s?24|24 hours|круглосуточно|rund um die uhr|24小时/i,
+  re(`(?:${HOURS_WORD}|营业)(?:[^]{0,60}?\\d|[^\\n]{0,25}?${DAYPART})`),
+  re(`(?:\\d[^]{0,60}?|${DAYPART}[^\\n]{0,25}?)(?:${HOURS_WORD}|营业)`),
+  re(`${TIME}[^\\d\\n]{1,25}${TIME}`), // two that could be hours, close together
 ];
 
-/** Pure: whether anything on the page even resembles opening hours. */
-export function hintsAtHours(html: string): boolean {
-  const text = readable(html);
-  return HOURS_LIKE.some((re) => re.test(text)) || /openingHours/i.test(html);
+const MONEY = String.raw`(?:[€£$₽¥元]|(?:ft|forint\p{L}*|huf|eur|euros?|gbp|usd|chf|franken|zł|pln|kč|kc|czk|руб\p{L}*|lei|kr)(?!\p{L}))`;
+const OTHER_MONEY = words(
+  "euro* | pounds* | font | dollar* | sfr | fr | franc* | frank | zl | zlot* | koron* | korun* | ron | sek | dkk | nok | rub* | р | rmb | лв | лев* | lv | bgn | lev* | kn | hrk | rsd | din | грн | tl",
+);
+/** An amount with its money: "1 800 Ft", "3500,- Ft", "€ 4.50". */
+const AMOUNT = re(
+  `\\d[.,]?[-–—]{0,2}\\s?${MONEY}|(?:[€£$¥]|(?<!\\p{L})(?:eur|huf|chf|gbp|usd))\\s?\\d`,
+);
+const PRICES_MAYBE = [
+  re(`\\d[^\\d\\n]{0,10}?(?:${MONEY}|${OTHER_MONEY}|[块₴₺円])`),
+  re(`(?:${MONEY}|${OTHER_MONEY})\\s?\\d`),
+  /\d[.,]\s?[-–—](?!\d)/, // "1800,-"
+];
+
+/** A phone number or a date is neither hours nor a price. */
+const NEITHER = new RegExp(
+  [
+    String.raw`\+\d{1,3}(?:[ /().-]{0,2}\d){7,9}`,
+    String.raw`(?<!\d)0\d([ .-])\d{2}(?:\1\d{2}){3}(?!\d)`,
+    String.raw`(?<!\d)06[ /-]?\(?\d{1,2}\)?[ /-]\d{3}[ -]?\d{3,4}`,
+    String.raw`(?<!\d)(?:19|20)\d{2}[./-]\s?\d{1,2}[./-]\s?\d{1,2}`,
+    String.raw`(?<!\d)\d{1,2}[./-]\s?\d{1,2}[./-]\s?(?:19|20)\d{2}(?!\d)`,
+  ].join("|"),
+  "g",
+);
+const AMOUNTS = new RegExp(`\\d[\\d\\s.,]{0,12}[-–—]?\\s?${MONEY}|\\d+\\s?%`, "gu");
+
+/** Pure: how sure it is that the page shows opening hours. */
+export function hoursOn(html: string): Evidence {
+  const text = folded(readable(html)).replace(NEITHER, " ");
+  if (/openingHours/i.test(html) || HOURS_THERE.test(text)) return "there";
+  const rest = text.replace(AMOUNTS, " ");
+  return HOURS_MAYBE.some((p) => p.test(rest)) ? "maybe" : "none";
 }
 
 /**
@@ -163,9 +300,8 @@ export function hintsAtHours(html: string): boolean {
  */
 function bareFigures(text: string): boolean {
   let small = 0;
-  for (const line of text.split("\n").map((l) => l.trim())) {
-    if (/(?:\+|\b0)\d[\d\s/()-]{6,}$/.test(line)) continue; // a phone number
-    const m = /(?:^|\s)(\d{1,3}(?:[ .,]\d{1,3})?|\d{4,5})$/.exec(line);
+  for (const line of text.split("\n")) {
+    const m = /(?:^|\s)(\d{1,3}(?:[ .,]\d{1,3})?|\d{4,5})$/.exec(line.trim().slice(-40));
     if (!m || /^(?:19|20)\d{2}$/.test(m[1]!)) continue;
     if (m[1]!.length > 2) return true;
     small += 1;
@@ -173,61 +309,71 @@ function bareFigures(text: string): boolean {
   return small > 1;
 }
 
-/** Pure: whether anything on the page even resembles a price, or could hold one. */
-export function hintsAtPrices(html: string): boolean {
-  const text = readable(html);
-  return (
-    showsPrice(text) ||
-    /\d\s*(?:Ft|HUF|EUR|€|₽|руб|р\.|元|¥|lei|zł|Kč|kr)/iu.test(text) ||
-    /[¥₽]\s*\d/.test(text) ||
-    /\d[.,]\s?[-–—](?!\d)/.test(text) ||
+/** Pure: how sure it is that the page shows prices, or could hold one. */
+export function pricesOn(html: string): Evidence {
+  const text = folded(readable(html)).replace(NEITHER, " ");
+  // What delivery costs is an amount, not a price of something sold.
+  if (text.split("\n").some((l) => AMOUNT.test(l) && !NOT_FOR_SALE.test(l))) return "there";
+  const maybe =
+    PRICES_MAYBE.some((p) => p.test(text)) ||
     bareFigures(text) ||
-    /itemprop\s*=\s*["']?(?:low)?price|"(?:low|high)?price"\s*:/i.test(html) ||
-    /href\s*=\s*["'][^"']*\.pdf\b/i.test(html)
-  );
+    PRICE_WORD_NEAR.test(text) ||
+    /itemprop\s*=\s*["']?(?:low)?price/i.test(html) ||
+    PRICE_IN_DATA.test(html) ||
+    /\bhref\s*=\s*(?:"[^"]*|'[^']*|[^\s"'>]*)\.pdf\b/i.test(html);
+  return maybe ? "maybe" : "none";
 }
+
+const PRICE_IN_DATA = /"(?:low|high)?price"\s*:/i;
 
 /* ── which links ── */
 
-type WordKey = "prices" | "menu" | "hours" | "contact";
-const WORD_ORDER: readonly WordKey[] = ["prices", "menu", "hours", "contact"];
+type WordKey = "prices" | "menu" | "hours" | "contact" | "offer";
+const WORD_ORDER: readonly WordKey[] = ["prices", "menu", "hours", "contact", "offer"];
 
-const WORDS = Object.fromEntries(
-  WORD_ORDER.map((k) => [
-    k,
-    new RegExp(
-      SITE_SPEC.page_words[k]
-        .map((w) =>
-          /\p{Script=Han}/u.test(w)
-            ? w
-            : `(?<![\\p{L}\\p{N}])${w}${w.length <= 3 ? "(?![\\p{L}\\p{N}])" : ""}`,
-        )
-        .join("|"),
-      "iu",
-    ),
-  ]),
-) as Record<WordKey, RegExp>;
+/** A kind of page's words: at the start of a word, or, `anywhere`, inside one too. */
+const pageWords = (key: WordKey, anywhere = false): string =>
+  SITE_SPEC.page_words[key]
+    .map(folded)
+    .map((w) =>
+      /\p{Script=Han}/u.test(w) || (anywhere && w.length > 4)
+        ? w
+        : `(?<![\\p{L}\\p{N}])${w}${w.length <= 3 ? "(?![\\p{L}\\p{N}])" : ""}`,
+    )
+    .join("|");
 
-function decoded(path: string): string {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return path;
-  }
-}
+const byKey = (anywhere: boolean) =>
+  Object.fromEntries(WORD_ORDER.map((k) => [k, re(pageWords(k, anywhere))])) as Record<
+    WordKey,
+    RegExp
+  >;
+const WORDS = byKey(false);
+const WORDS_ANYWHERE = byKey(true);
+const PRICE_WORD_NEAR = re(`(?:${pageWords("prices")})[^]{0,60}?\\d`);
 
 /** Pure: whether a link's address or words name this kind of page. */
-export function linkSays(link: Pick<PageLink, "url" | "text">, key: WordKey): boolean {
-  const label = fold(`${decoded(new URL(link.url).pathname)} ${link.text}`).toLowerCase();
-  return WORDS[key].test(label);
+export function linkSays(
+  link: Pick<PageLink, "url" | "text">,
+  key: WordKey,
+  anywhere = false,
+): boolean {
+  const label = folded(`${safeDecode(new URL(link.url).pathname)} ${link.text}`);
+  return (anywhere ? WORDS_ANYWHERE : WORDS)[key].test(label);
 }
 
 const NOT_A_PAGE = /\.(pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|pptx?|mp[34]|ics|xml)$/i;
-const openable = (l: PageLink): boolean =>
-  l.same_origin &&
-  l.never_follow === null &&
-  l.role !== "cart" &&
-  !NOT_A_PAGE.test(new URL(l.url).pathname);
+/** Cloudflare's own addresses: a hidden email's link works in a browser and is a 404 to a program. */
+const NOT_THEIRS = /^\/cdn-cgi\//i;
+const openable = (l: PageLink): boolean => {
+  const { pathname } = new URL(l.url);
+  return (
+    l.same_origin &&
+    l.never_follow === null &&
+    l.role !== "cart" &&
+    !NOT_A_PAGE.test(pathname) &&
+    !NOT_THEIRS.test(pathname)
+  );
+};
 
 /** Pure: up to `max` of the front page's own links worth reading, one of each kind first. */
 export function pagesToRead(links: readonly PageLink[], front: string, max: number): PageLink[] {
@@ -249,13 +395,13 @@ export function pagesToRead(links: readonly PageLink[], front: string, max: numb
  */
 const NOT_FOR_SALE = new RegExp(
   [
-    "deliver|shipping|postage|voucher|gift|discount|coupon|deposit|minimum|\\b(?:over|above|total|basket|cart|save|fee)\\b",
-    "szallit|\\bposta|utalvany|ajandek|kedvezmeny|akcio|kupon|eloleg|kaucio|felett|folott|alatt|ingyen|osszesen|kosar|megtakarit",
-    "versand|liefer|gutschein|rabatt|kaution|anzahlung|mindest|\\buber\\b|kostenlos|gratis|gesamt|\\bsumme|warenkorb|\\bsparen",
-    "envio|entrega|cheque|tarjeta regalo|\\bvale\\b|descuento|minimo|mas de|superior|fianza|deposito|ahorr|cesta|carrito",
-    "livraison|expedition|carte cadeau|bon cadeau|remise|reduction|plus de|achat|caution|acompte|gratuit|offert|panier|economis",
-    "доставк|сертификат|скидк|купон|минимальн|свыше|залог|предоплат|бесплатн|итого|корзин|подар",
-    "运费|配送|送货|快递|礼品卡|代金券|优惠|折扣|满|起送|押金|定金|免费|合计|购物车",
+    "deliver|shipping|postage|voucher|gift|discount|coupon|deposit|minimum|courier|handling|surcharge|share capital|\\b(?:over|above|total|basket|cart|save|fee|dhl|dpd|gls|ups|fedex)\\b",
+    "szallit|\\bposta|utalvany|ajandek|kedvezmeny|akcio|kupon|eloleg|kaucio|felett|folott|alatt|ingyen|osszesen|kosar|megtakarit|futar|hazhoz|csomag(?:automata|pont|olas)|foxpost|packeta|\\bmpl\\b|utanvet|minimal|\\bmin\\.? rendeles|rendelesi (?:dij|ertek)|torzstoke|jegyzett toke",
+    "versand|liefer|gutschein|rabatt|kaution|anzahlung|mindest|\\buber\\b|kostenlos|gratis|gesamt|\\bsumme|warenkorb|\\bsparen|\\bporto\\b|nachnahme|bestellwert|stammkapital",
+    "envio|entrega|cheque|tarjeta regalo|\\bvale\\b|descuento|minimo|mas de|superior|fianza|deposito|ahorr|cesta|carrito|gastos de|contra ?reembolso|mensajeria|\\bcorreos\\b|pedido|capital social",
+    "livraison|expedition|carte cadeau|bon cadeau|remise|reduction|plus de|achat|caution|acompte|gratuit|offert|panier|economis|frais de|colissimo|chronopost|mondial relay|point relais|contre.remboursement|commande",
+    "доставк|сертификат|скидк|купон|минимальн|свыше|залог|предоплат|бесплатн|итого|корзин|подар|курьер|почт|самовывоз|пункт выдачи|наложенн|заказ от|уставн",
+    "运费|配送|送货|快递|礼品卡|代金券|优惠|折扣|满|起送|押金|定金|免费|合计|购物车|邮费|包邮|货到付款|最低消费|注册资本",
   ].join("|"),
   "iu",
 );
@@ -265,8 +411,8 @@ export function pricesToShow(offers: readonly SeenOffer[]): SitePrice[] {
   const seen = new Set<string>();
   const out: SitePrice[] = [];
   for (const o of offers) {
-    if (seen.has(o.key) || o.name.length > 60 || o.name.includes(GARBLED)) continue;
-    if (NOT_FOR_SALE.test(fold(o.name).toLowerCase())) continue;
+    if (seen.has(o.key) || o.name.length > 60 || UNREADABLE.test(o.name)) continue;
+    if (NOT_FOR_SALE.test(folded(o.name))) continue;
     seen.add(o.key);
     out.push({
       name: o.name,
@@ -288,43 +434,83 @@ const isTimeout = (e: unknown): boolean => {
   );
 };
 
+/**
+ * Whether nothing answers there at all: the connection was refused or cut
+ * off. A slow answer, or a certificate only programs refuse, is not that.
+ */
+function nothingThere(e: unknown): boolean {
+  const cause = (e as { cause?: { code?: string; errors?: { code?: string }[] } })?.cause;
+  const tries = cause?.errors?.length ? cause.errors : [cause];
+  return tries.every((t) => /^(?:ECONNREFUSED|ECONNRESET|UND_ERR_SOCKET)$/.test(t?.code ?? ""));
+}
+
+/** A robot check's own marks, in the page's source. */
+const ROBOT_CHECK =
+  /_incapsula_|sgcaptcha|cf[-_]chl[-_]|captcha-delivery|ddos-guard|checking your browser/i;
+
 /** Does this kind of business's customer look for it on the site (specs/customer-checks-v1.json)? */
 function matters(sector: string, check: "opening_hours" | "prices"): boolean {
   const spec = checksSpec as unknown as { by_business_type: Record<string, string[]> };
   return spec.by_business_type[sector]?.includes(check) === true;
 }
 
-/** Read the site once. Never throws: every way it can end is a reading. */
-export async function readSite(args: {
+interface ReadArgs {
   address: string;
   sector: string;
   fetcher?: PageFetcher;
   now?: () => number;
-}): Promise<SiteReading | null> {
+}
+
+/** Read the site once. Never throws: every way it can end is a reading. */
+export async function readSite(args: ReadArgs): Promise<SiteReading | null> {
   const at = siteAddress(args.address);
   if (at === null) return null;
-  const { host } = at;
-  const social = socialOf(host);
-  if (social) return { status: "social", platform: PLATFORM[social] };
+  const social = platformOf(new URL(at.url));
+  if (social) return { status: "social", platform: social };
+  try {
+    return await readAt(at, args);
+  } catch (error) {
+    // A page no rule here foresaw: said plainly, not left out. The log names no address.
+    const { name } = error as Error;
+    console.error(JSON.stringify({ event: "entry_site_unread", account_id: null, error: name }));
+    return { status: "failed", host: at.host, why: "built" };
+  }
+}
 
+async function readAt(at: { url: string; host: string }, args: ReadArgs): Promise<SiteReading> {
   const clock = args.now ?? Date.now;
   const deadline = clock() + SITE_SPEC.total_ms;
   const base = args.fetcher ?? liveFetcher;
-  // The reader returns only text: what each address answered is kept here.
+  // The reader returns only text: what each address answered is kept here, tidied.
   const answers = new Map<string, FetchedPage>();
   const errors = new Map<string, unknown>();
-  const fetcher: PageFetcher = async (url) => {
-    try {
-      const page = await base(url);
-      answers.set(url, page);
-      return page;
-    } catch (error) {
-      errors.set(url, error);
-      throw error;
-    }
-  };
+  /** What a page's own source gives away and its tidied form no longer holds. */
+  const robotChecks = new Set<string>();
+  const inScripts = { hours: false, prices: false };
+  const via =
+    (keep: boolean): PageFetcher =>
+    async (url) => {
+      try {
+        const page = await base(url);
+        if (new URL(url).pathname === "/robots.txt") return page;
+        const html = keep ? tidyHtml(page.html, SITE_SPEC.max_page_chars) : "";
+        if (keep) {
+          if (ROBOT_CHECK.test(page.html) && visibleText(html).length < SITE_SPEC.min_page_chars) {
+            robotChecks.add(url);
+          }
+          inScripts.hours ||= /openingHours/i.test(page.html);
+          inScripts.prices ||= PRICE_IN_DATA.test(page.html);
+        }
+        const tidied = { ...page, html };
+        answers.set(url, tidied);
+        return tidied;
+      } catch (error) {
+        errors.set(url, error);
+        throw error;
+      }
+    };
   const robotsCache = new Map<string, RobotsRules | { refused: string }>();
-  const open = async (url: string): Promise<PageOutcome> =>
+  const opener = (fetcher: PageFetcher) => async (url: string) =>
     (
       await readListedPages({
         urls: [url],
@@ -336,20 +522,42 @@ export async function readSite(args: {
         allowLoginBox: true,
       })
     )[0]!;
+  const open = opener(via(true));
+  /** Only whether it is there: what the page says is not read. */
+  const tryLink = opener(via(false));
   const answerOf = (o: PageOutcome): FetchedPage | null => answers.get(o.url) ?? null;
   /** What stopped an address: its own error, or robots.txt's. */
-  const errorOf = (url: string): unknown =>
-    errors.get(url) ?? errors.get(`${new URL(url).origin}/robots.txt`);
+  const errorOf = (o: PageOutcome): unknown =>
+    o.outcome === "read"
+      ? null
+      : (errors.get(o.url) ?? errors.get(`${new URL(o.url).origin}/robots.txt`) ?? null);
+  /** The page people see: a 200 that isn't a robot check. */
+  const real = (o: PageOutcome): boolean =>
+    o.outcome === "read" && answerOf(o)?.status === 200 && !robotChecks.has(o.url);
+  /** The social platform a page is on, or was about to forward to. */
+  const socialAt = (o: PageOutcome): Platform | null => {
+    const stop = errorOf(o);
+    if (stop instanceof LeadsToSocial) return stop.platform;
+    const page = answerOf(o);
+    return page && platformOf(new URL(page.url));
+  };
 
   let front = await open(at.url);
-  let failed = front.outcome === "read" ? null : errorOf(front.url);
-  if (failed && !(failed instanceof SiteFetchError)) {
+  let failed = errorOf(front);
+  // Whether "it opens without https" can be known: https answered, or nothing is there.
+  let httpsKnown = true;
+  if (failed && !(failed instanceof SiteFetchError) && !(failed instanceof LeadsToSocial)) {
     // https didn't answer: a site without it still opens the old way.
+    httpsKnown = nothingThere(failed);
     front = await open(at.url.replace(/^https:/, "http:"));
-    if (front.outcome === "read") failed = null;
-    else failed = errorOf(front.url) ?? null;
+    failed = errorOf(front);
   }
-  const page = answerOf(front);
+  let platform = socialAt(front);
+  if (platform) return { status: "social", platform };
+
+  let page = answerOf(front);
+  // It may have led to another site: what is said is said of that one.
+  let host = (page && hostOf(new URL(page.url))) ?? at.host;
   if (front.outcome !== "read" || !page) {
     const status = page?.status ?? 0;
     const why =
@@ -366,17 +574,39 @@ export async function readSite(args: {
               : status >= 200 && status < 300
                 ? "built"
                 : "unreachable";
-    return { status: "failed", host, why };
+    return { status: "failed", host: why === "unreachable" ? at.host : host, why };
   }
 
-  const links = pageLinks(page.html, page.url);
-  const chosen = pagesToRead(links, page.url, SITE_SPEC.max_pages - 1);
+  // A front page that only forwards to another one: that one is judged, once.
+  const onward = real(front) ? forwardsTo(page.html, page.url) : null;
+  if (onward) {
+    platform = platformOf(onward);
+    if (!platform) {
+      front = await open(onward.href);
+      platform = socialAt(front);
+      page = answerOf(front) ?? page;
+      host = hostOf(new URL(page.url)) ?? host;
+    }
+    if (platform) return { status: "social", platform };
+  }
+  // A robot check, a page still forwarding or one its scripts draw is not what people see.
+  if (
+    !real(front) ||
+    (onward && forwardsTo(page.html, page.url)) ||
+    visibleText(page.html).length < SITE_SPEC.built_below_chars
+  ) {
+    return { status: "failed", host, why: "built" };
+  }
+
+  const shown = page;
+  const links = pageLinks(shown.html, shown.url);
+  const chosen = pagesToRead(links, shown.url, SITE_SPEC.max_pages - 1);
   const others = links
-    .filter((l) => openable(l) && l.url !== page.url && !chosen.includes(l) && l.text !== "")
+    .filter((l) => openable(l) && l.url !== shown.url && !chosen.includes(l) && l.text !== "")
     .slice(0, SITE_SPEC.max_links_tried);
   const [more, tried] = await Promise.all([
     Promise.all(chosen.map((l) => open(l.url))),
-    Promise.all(others.map((l) => open(l.url))),
+    Promise.all(others.map((l) => tryLink(l.url))),
   ]);
 
   // A page counts as gone only when it says so twice.
@@ -385,55 +615,52 @@ export async function readSite(args: {
   for (const [i, o] of [...more, ...tried].entries()) {
     if (!gone(o)) continue;
     answers.delete(o.url);
-    if (!gone(await open(o.url))) continue;
+    if (!gone(await tryLink(o.url))) continue;
     dead = [...chosen, ...others][i]!;
     break;
   }
 
-  const read = [front, ...more].filter((o) => o.outcome === "read");
+  const read = [front, ...more].filter(real);
   const htmls = read.map((o) => answerOf(o)!.html);
   const facts: SiteFact[] = [];
-  const looked: SiteFactCode[] = ["noindex", "insecure"];
-  if (asksNotToBeListed(page.html, page.headers)) facts.push({ code: "noindex", url: page.url });
-  if (new URL(page.url).protocol === "http:") facts.push({ code: "insecure", url: page.url });
+  const looked: SiteFactCode[] = ["noindex"];
+  if (asksNotToBeListed(shown.html, shown.headers)) facts.push({ code: "noindex", url: shown.url });
+  const plain = new URL(shown.url).protocol === "http:";
+  if (!plain || httpsKnown) looked.push("insecure");
+  if (plain && httpsKnown) facts.push({ code: "insecure", url: shown.url });
   if ([...more, ...tried].some((o) => answerOf(o) !== null)) looked.push("dead_link");
   if (dead) {
     const text =
-      dead.text.includes(GARBLED) || dead.text === ""
-        ? decoded(new URL(dead.url).pathname)
+      UNREADABLE.test(dead.text) || dead.text === ""
+        ? safeDecode(new URL(dead.url).pathname)
         : dead.text;
     facts.push({ code: "dead_link", url: dead.url, text });
   }
-  if (/<\/head\s*>|<body\b/i.test(page.html)) looked.push("no_viewport");
-  if (lacksPhoneSetting(page.html)) facts.push({ code: "no_viewport", url: page.url });
+  if (/<\/head\s*>|<body\b/i.test(shown.html)) looked.push("no_viewport");
+  if (lacksPhoneSetting(shown.html)) facts.push({ code: "no_viewport", url: shown.url });
 
   // "We didn't see": only when every page that could hold it was read whole.
   const whole = read.length === 1 + chosen.length && htmls.every(wholePage);
   const unread = (keys: readonly WordKey[]) =>
     links.some(
-      (l) => keys.some((k) => linkSays(l, k)) && l.url !== page.url && !chosen.includes(l),
+      (l) => keys.some((k) => linkSays(l, k, true)) && l.url !== shown.url && !chosen.includes(l),
     );
   const didntSee = (
     code: "hours" | "prices",
     check: "opening_hours" | "prices",
-    hints: (html: string) => boolean,
+    on: (html: string) => Evidence,
     keys: readonly WordKey[],
   ) => {
     if (!matters(args.sector, check)) return;
-    if (htmls.some(hints)) looked.push(code);
-    else if (whole && !unread(keys)) facts.push({ code, url: page.url });
+    const seen = htmls.map(on);
+    if (seen.includes("there")) looked.push(code);
+    else if (whole && !unread(keys) && !inScripts[code] && !seen.includes("maybe")) {
+      facts.push({ code, url: shown.url });
+    }
   };
-  didntSee("hours", "opening_hours", hintsAtHours, ["hours", "contact"]);
-  didntSee("prices", "prices", hintsAtPrices, ["prices", "menu"]);
+  didntSee("hours", "opening_hours", hoursOn, ["hours", "contact"]);
+  didntSee("prices", "prices", pricesOn, ["prices", "menu", "offer"]);
 
-  // A page that is drawn by its scripts has next to no words of its own.
-  if (
-    facts.length === 0 &&
-    visibleText(page.html).length < SITE_SPEC.built_below_chars &&
-    /<script\b/i.test(page.html)
-  ) {
-    return { status: "failed", host, why: "built" };
-  }
   return {
     status: "read",
     host,

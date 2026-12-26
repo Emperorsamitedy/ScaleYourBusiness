@@ -11179,7 +11179,7 @@
         "stock": "No stock, by your count.",
         "unpaid": "Nothing unpaid, by your count."
       },
-      "noFigure": "One figure is missing, so there is no sum yet.",
+      "noFigure": "{count, plural, one {# figure is missing, so there is no sum yet.} other {# figures are missing, so there is no sum yet.}}",
       "zero": {
         "takings": "Last month's sales are zero, so there is nothing to divide by.",
         "goods_bought": "You bought no goods last month, so the stock can't be turned into weeks."
@@ -11609,7 +11609,7 @@
     "signIn": "Sign in to choose a plan.",
     "notArmed": "Payments aren't switched on yet. Nothing can be charged until they are.",
     "failed": "That didn't start. Try again in a moment.",
-    "free": "Not sure yet? Try the free check: one number, no account."
+    "free": "Not sure yet? Try the free check: a few of your own figures, no account."
   },
   "billing": {
     "meta": {

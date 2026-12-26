@@ -12,6 +12,7 @@ import { CheckError, checkAnswers, groupOf, workOut } from "../../../lib/entry/c
 import { benchWords } from "../../../lib/entry/options";
 import { entryPost, failedEntry } from "../../../lib/entry/post";
 import { requestLocale } from "../../../lib/i18n/server";
+import { carriesSales } from "../../../lib/journey/entry-wires";
 
 const PER_HOUR = 30;
 
@@ -32,6 +33,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({
       result,
       bench: benchWords(answers.sector, result, await requestLocale()),
+      carries_sales: carriesSales({ v: 2, answers }),
     });
   } catch (error) {
     if (error instanceof CheckError) {

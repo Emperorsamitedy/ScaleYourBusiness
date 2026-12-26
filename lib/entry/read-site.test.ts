@@ -6,13 +6,15 @@
 import { describe, expect, it } from "vitest";
 import type { FetchedPage, PageFetcher } from "../site/fetch";
 import { SiteFetchError } from "../site/fetch";
+import { tidyHtml } from "../site/tidy";
 import {
   asksNotToBeListed,
-  hintsAtHours,
-  hintsAtPrices,
+  hoursOn,
   lacksPhoneSetting,
+  pricesOn,
   pricesToShow,
   readSite,
+  refuseSocial,
   siteAddress,
   type SiteReading,
 } from "./read-site";
@@ -125,6 +127,13 @@ describe("a good site", () => {
   });
 });
 
+/** A site whose https ends in this error and that answers over http. */
+const onlyHttp = (error: Error): Record<string, Fake> => ({
+  "https://minta.hu/robots.txt": error,
+  [at]: error,
+  "http://minta.hu/": { html: page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>") },
+});
+
 describe("certain facts", () => {
   it("says what the front page and its answer say", async () => {
     const r = await read({
@@ -162,20 +171,79 @@ describe("certain facts", () => {
   });
 
   it("opens a site without https the old way, and says so", async () => {
-    const down = new TypeError("fetch failed");
+    for (const code of ["ECONNREFUSED", "ECONNRESET"]) {
+      const r = await read(onlyHttp(new TypeError("fetch failed", { cause: { code } })));
+      expect(codes(r), code).toEqual(["insecure"]);
+    }
+    const both = { errors: [{ code: "ECONNREFUSED" }, { code: "ECONNREFUSED" }] };
+    expect(codes(await read(onlyHttp(new TypeError("fetch failed", { cause: both }))))).toEqual([
+      "insecure",
+    ]);
+  });
+
+  it("says it too when https itself sends people on to http", async () => {
     const r = await read({
-      "https://minta.hu/robots.txt": down,
-      [at]: down,
-      "http://minta.hu/": { html: page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>") },
+      [at]: { url: "http://minta.hu/", html: page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>") },
     });
     expect(codes(r)).toEqual(["insecure"]);
+  });
+
+  it("claims nothing about https after a slow answer or a certificate only we refuse", async () => {
+    for (const error of [
+      Object.assign(new Error("The operation was aborted due to timeout"), {
+        name: "TimeoutError",
+      }),
+      new TypeError("fetch failed", { cause: { code: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" } }),
+      new TypeError("fetch failed", {
+        cause: { errors: [{ code: "ECONNREFUSED" }, { code: "ETIMEDOUT" }] },
+      }),
+    ]) {
+      const r = await read(onlyHttp(error));
+      expect(r).toMatchObject({ status: "read", facts: [] });
+      expect(r?.status === "read" && r.looked).not.toContain("insecure");
+    }
+  });
+
+  it("leaves Cloudflare's hidden email links alone: they work for every visitor", async () => {
+    const w = web({
+      [at]: {
+        html: page(
+          `${LINKS}<a href="/cdn-cgi/l/email-protection#a1b2"><span class="__cf_email__">[email&#160;protected]</span></a>`,
+        ),
+      },
+    });
+    const pages = { ...cafe };
+    const r = await readSite({
+      address: "minta.hu",
+      sector: "cafe",
+      fetcher: (url) => {
+        if (url === at || url.includes("cdn-cgi")) return w.fetcher(url);
+        return web(pages).fetcher(url);
+      },
+    });
+    expect(codes(r)).toEqual([]);
+    expect(w.asked.join()).not.toContain("cdn-cgi");
+  });
+
+  it("writes a dead link's words as letters, not as codes", async () => {
+    const r = await read({
+      ...cafe,
+      [at]: { html: page(`${LINKS}<a href="/regi">R&eacute;gi oldal &raquo;</a>`) },
+    });
+    expect(r).toMatchObject({ facts: [{ code: "dead_link", text: "Régi oldal »" }] });
   });
 
   it("reads robots tags for everyone, not another robot's", () => {
     expect(asksNotToBeListed("", { "x-robots-tag": "noindex" })).toBe(true);
     expect(asksNotToBeListed("", { "x-robots-tag": "otherbot: noindex" })).toBe(false);
     expect(asksNotToBeListed("", { "x-robots-tag": "googlebot: noindex" })).toBe(true);
-    expect(asksNotToBeListed('<!-- <meta name="robots" content="noindex"> -->', {})).toBe(false);
+    expect(asksNotToBeListed("", { "x-robots-tag": "max-image-preview: none" })).toBe(false);
+    expect(asksNotToBeListed("", { "x-robots-tag": "nofollow, none" })).toBe(true);
+    const hidden = tidyHtml('<!-- <meta name="robots" content="noindex"> -->');
+    expect(asksNotToBeListed(hidden, {})).toBe(false);
+    const preview = '<meta name="robots" content="index, follow, max-image-preview: none">';
+    expect(asksNotToBeListed(preview, {})).toBe(false);
+    expect(asksNotToBeListed("<meta content=NONE name=robots>", {})).toBe(true);
     expect(asksNotToBeListed('<meta name="robots" content="index, follow">', {})).toBe(false);
   });
 
@@ -200,9 +268,13 @@ describe("we didn't see", () => {
   });
 
   it("is never said of a cut-off page, a garbled one, a short one or an unread one", async () => {
+    const few = "Szia, ez egy rövid oldal. ".repeat(5);
     const cut = plain.replace("</body></html>", "");
     const garbled = plain.replace("kávézó", "k\uFFFDv\uFFFDz\uFFFD");
-    const short = '<html><head><meta name="viewport"></head><body>Minta</body></html>';
+    const short = '<html><head><meta name="viewport"></head><body>FEW</body></html>'.replace(
+      "FEW",
+      few,
+    );
     for (const [name, html] of Object.entries({ cut, garbled, short })) {
       expect(codes(await read({ [at]: { html }, ...about })), name).toEqual([]);
     }
@@ -218,6 +290,8 @@ describe("we didn't see", () => {
     expect(codes(r)).toEqual(["hours"]);
   });
 
+  const on = (f: typeof hoursOn, line: string) => f(tidyHtml(`<p>${line}</p>`));
+
   it("knows hours however they are written, and doesn't take a phone number for them", () => {
     for (const s of [
       "H-P 9-18",
@@ -230,25 +304,122 @@ describe("we didn't see", () => {
       "с 9 до 18",
       "上午9点至下午6点",
       "Nonstop",
+      "Nyitva: 8 és 18 között",
+      "9 órától este 6-ig",
+      "reggel 7-től este 8-ig",
+      "Nyitva reggeltől estig",
+      "Ouvert de 9 heures à 18 heures",
+      "a las 9 hasta las 18",
+      "с 9 утра до 6 вечера",
+      "9.00 17.00",
+      "9&ndash;18",
+      "9 &#8211; 18",
+      "9 &#150; 18",
+      "9<sup>00</sup>-18<sup>00</sup>",
+      "Tel. +36 30 123 4567, H-P 9-18",
     ]) {
-      expect(hintsAtHours(`<p>${s}</p>`), s).toBe(true);
+      expect(on(hoursOn, s), s).not.toBe("none");
     }
-    expect(hintsAtHours("<p>Hívjon minket: +36 30 123 4567</p>")).toBe(false);
+    for (const s of [
+      "Hívjon minket: +36 30 123 4567",
+      "Nyitvatartás | Kapcsolat | +36 1 234 5678",
+      "Appelez le 01 23 45 67 89",
+      "Frissítve: 2026. 10. 12.",
+      "Burger 12 €, pizza 10 €",
+    ]) {
+      expect(on(hoursOn, s), s).toBe("none");
+    }
+  });
+
+  it("is sure of hours only beside a day or an opening word", () => {
+    for (const s of [
+      "H-P 9-18",
+      "Hétfőtől péntekig 8 órától 16 óráig",
+      "Nyitvatartás: 9:00–18:00",
+      "Mo bis Fr von 9 bis 18 Uhr",
+      "Open 9am to 5pm",
+      "Пн-Пт с 9 до 18",
+      '<span itemprop="openingHours">Mo-Fr</span>',
+    ]) {
+      expect(on(hoursOn, s), s).toBe("there");
+    }
+    for (const s of ["2-3 percre a metrótól", "Mi 2-3 percre vagyunk a metrótól", "9-18"]) {
+      expect(on(hoursOn, s), s).toBe("maybe");
+    }
   });
 
   it("knows a price however it is written", () => {
     for (const s of [
       "Lángos 1 800 Ft",
-      "1800,-",
-      "Espresso 590",
+      "Női hajvágás 3500 forint",
       "€ 4.50",
       "4,50 €",
+      "4,50 &euro;",
       "от 300 руб",
-      '<a href="/etlap.pdf">Étlap</a>',
     ]) {
-      expect(hintsAtPrices(`<p>${s}</p>`), s).toBe(true);
+      expect(on(pricesOn, s), s).toBe("there");
     }
-    expect(hintsAtPrices("<p>Alapítva 1998-ban, a főtéren.</p>")).toBe(false);
+    for (const s of [
+      "1800,-",
+      "Espresso 590",
+      "35 Fr.",
+      "35 лв",
+      "35 lv",
+      "50 rubel",
+      "Áraink: hajvágás 9 ezertől",
+      "Budapest, 1051",
+      "Kiszállítás 990 Ft",
+      '<a href="/etlap.pdf">Étlap</a>',
+      "<a href=/etlap.pdf>Étlap</a>",
+    ]) {
+      expect(on(pricesOn, s), s).toBe("maybe");
+    }
+    expect(on(pricesOn, "35 Franken")).toBe("there");
+    expect(on(pricesOn, "Alapítva 1998-ban, a főtéren.")).toBe("none");
+    expect(on(pricesOn, "Áraink | Kapcsolat | +36 1 234 5678")).toBe("none");
+  });
+
+  it("names no all-clear for what it only half saw", async () => {
+    const r = await read({
+      [at]: { html: page("<p>2-3 percre a metrótól</p><p>Budapest, 1051</p>") },
+    });
+    expect(r).toMatchObject({ facts: [], looked: ["noindex", "insecure", "no_viewport"] });
+  });
+
+  it("reads the page behind “Áraink”, and says nothing when that is a picture", async () => {
+    const link = (to: string) => page(`<p>H-P 9-18</p><a href=${to}>Áraink</a>`);
+    const read1 = await read(
+      {
+        [at]: { html: link("/araink") },
+        "https://minta.hu/araink": { html: page("<ul><li>Női hajvágás 9 000 Ft</li></ul>") },
+      },
+      "minta.hu",
+      "salon_beauty",
+    );
+    expect(read1).toMatchObject({ pages: 2, facts: [], prices: [{ name: "Női hajvágás" }] });
+    expect(codes(await read({ [at]: { html: link("/letoltes/arszabaly-2026.png") } }))).toEqual([]);
+    // Inside a longer word it is not chosen, but it is reason enough to say nothing.
+    const zimmer = page('<p>H-P 9-18</p><a href="/x.png">Zimmerpreise</a>');
+    expect(codes(await read({ [at]: { html: zimmer } }))).toEqual([]);
+  });
+
+  it("counts a page of what is sold as one that could hold the prices", async () => {
+    const two = '<a href="/szolgaltatasok">Szolgáltatások</a><a href="/termekek">Termékek</a>';
+    const pages = {
+      [at]: { html: page(`<p>H-P 9-18</p>${two}`) },
+      "https://minta.hu/szolgaltatasok": { html: page("") },
+      "https://minta.hu/termekek": { html: page("") },
+    };
+    expect(codes(await read(pages))).toEqual([]);
+    pages[at] = { html: page('<p>H-P 9-18</p><a href="/szolgaltatasok">Szolgáltatások</a>') };
+    expect(await read(pages)).toMatchObject({ pages: 2, facts: [{ code: "prices" }] });
+  });
+
+  it("says nothing of prices a script holds", async () => {
+    const r = await read({
+      [at]: { html: page('<p>H-P 9-18</p><script>var p=[{"price":900}]</script>') },
+    });
+    expect(codes(r)).toEqual([]);
   });
 });
 
@@ -263,6 +434,117 @@ describe("when it can't be read", () => {
       '<html><head><meta name="viewport"></head><body><div id="root"></div><script src="a.js"></script></body></html>';
     expect(await why({ [at]: { html } })).toBe("built");
   });
+
+  it("a robot check, a forward and an empty front page are not the page people see", async () => {
+    const imperva =
+      '<html><head><META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW"><script src="/_Incapsula_Resource?x=1"></script></head><body><iframe src="/_Incapsula_Resource?y">Request unsuccessful. Incapsula incident ID: 877000220176293443-308439483859</iframe></body></html>';
+    const waiting = `<html><head><meta name="robots" content="noindex"></head><body><h1>Checking your browser before you go on to minta.hu.</h1><p>This takes a few seconds; you are sent on by yourself when it is done.</p></body></html>`;
+    const captcha =
+      '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2F"></head></html>';
+    expect(await why({ [at]: { html: imperva } })).toBe("built");
+    expect(await why({ [at]: { html: waiting } })).toBe("built");
+    expect(await why({ [at]: { status: 202, html: captcha } })).toBe("built");
+    expect(await why({ [at]: { status: 202, html: page("") } })).toBe("built");
+  });
+
+  it("follows a front page that forwards to another one, once", async () => {
+    const to = (url: string) =>
+      `<html><head><meta http-equiv="refresh" content="0;url=${url}"></head><body></body></html>`;
+    const r = await read({
+      [at]: { html: to("/hu/index.html") },
+      "https://minta.hu/hu/index.html": { html: page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>") },
+    });
+    expect(r).toMatchObject({ status: "read", pages: 1, facts: [] });
+    const twice = { [at]: { html: to("/a") }, "https://minta.hu/a": { html: to("/b") } };
+    expect(await why(twice)).toBe("built");
+    expect(await read({ [at]: { html: to("https://www.facebook.com/minta") } })).toEqual({
+      status: "social",
+      platform: "Facebook",
+    });
+    // A page that only reloads itself, or a slide show, is the page.
+    for (const refresh of ["300", "300;url=/kepek"]) {
+      const slow = page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>").replace(
+        "</head>",
+        `<meta http-equiv="refresh" content="${refresh}"></head>`,
+      );
+      expect(await why({ [at]: { html: slow } })).toEqual([]);
+    }
+  });
+
+  it("an address that forwards to a social page is that page, and names no other", async () => {
+    for (const url of ["https://www.instagram.com/minta", "https://www.facebook.com/minta"]) {
+      expect(await read({ [at]: { url, html: page("") } })).toMatchObject({ status: "social" });
+      const robots = { html: "User-agent: *\nDisallow: /" };
+      const closed = { [at]: { url }, [`${new URL(url).origin}/robots.txt`]: robots };
+      expect(await read(closed)).toMatchObject({ status: "social" });
+      expect(() => refuseSocial(new URL(url))).toThrow();
+    }
+    expect(() => refuseSocial(new URL("https://www.minta.hu/"))).not.toThrow();
+    // Stopped before it opened, at robots.txt already.
+    const stop = await Promise.resolve()
+      .then(() => refuseSocial(new URL("https://www.tiktok.com/@minta")))
+      .catch((e: Error) => e);
+    const stopped = { "https://minta.hu/robots.txt": stop as Error, [at]: stop as Error };
+    expect(await read(stopped)).toEqual({ status: "social", platform: "TikTok" });
+  });
+
+  it("an address that forwards to another site names the site it read", async () => {
+    const r = await read({
+      [at]: { url: "https://www.masik.hu/", html: page("<p>H-P 9-18</p><p>Kávé: 900 Ft</p>") },
+    });
+    expect(r).toMatchObject({ status: "read", host: "masik.hu", facts: [] });
+  });
+
+  it("a badly written link or code is read past, and nothing unforeseen is left out", async () => {
+    for (const bad of [
+      '<a href="/%E1rlista.html">Árlista</a>',
+      '<a href="/kupon-20%-akcio">Kupon</a>',
+      '<a href="https://x.hu/?q=100%">X</a>',
+      "<p>&#9999999999; &#xFFFFFFFF; &#0;</p>",
+    ]) {
+      expect(await read({ ...cafe, [at]: { html: page(LINKS + bad) } }), bad).toMatchObject({
+        status: "read",
+      });
+    }
+    const odd = await read({ [at]: { url: "not an address", html: page("") } });
+    expect(odd).toEqual({ status: "failed", host: "minta.hu", why: "built" });
+  });
+
+  it("a page made to hurt is read as fast as any other", async () => {
+    const SIZE = 600_000;
+    for (const piece of [
+      "<!--",
+      "<script ",
+      "<script>",
+      "<a ",
+      "<a href=/x>",
+      '<a href="',
+      "<title>",
+      "<meta name=",
+      '<script type="application/ld+json">',
+      "&#160;",
+      "9 ",
+      "111 ",
+      "+1",
+      "00 ",
+      ".",
+      'alt="',
+      "<",
+      "<p>9 ",
+      "<meta name=a>",
+      "nyitva ",
+      "a&ndash;",
+    ]) {
+      const html = page(LINKS) + piece.repeat(SIZE / piece.length);
+      const before = process.cpuUsage(); // our own work, whatever else the machine does
+      const r = await read({ ...cafe, [at]: { html } });
+      const { user, system } = process.cpuUsage(before);
+      const took = (user + system) / 1_000;
+      // A few hundred ms on a quiet machine; before, minutes. The room is for a busy one.
+      expect(took, piece).toBeLessThan(5_000);
+      expect(r?.status, piece).toBe("read");
+    }
+  }, 60_000);
 
   it("a short page that merely runs a script was read, and isn't called unreadable", async () => {
     const html = `<html><head><meta name="viewport" content="w"></head><body><p>${"Szia, ez egy rövid oldal. ".repeat(5)}</p><script src="s.js"></script></body></html>`;
@@ -334,6 +616,20 @@ describe("the prices shown", () => {
       "Доставка",
       "运费",
       "Free delivery over",
+      "Minimális rendelés",
+      "Futárszolgálat",
+      "GLS házhoz",
+      "Foxpost csomagautomata",
+      "Utánvét",
+      "Törzstőke",
+      "Frais de port",
+      "Porto",
+      "Nachnahme",
+      "Gastos de gestión",
+      "Contra reembolso",
+      "Самовывоз",
+      "Почта России",
+      "邮费",
       "Lángos",
       "Kávé",
       "Tea",
@@ -341,5 +637,19 @@ describe("the prices shown", () => {
     ];
     const shown = pricesToShow(names.map((n) => offer(n)) as never);
     expect(shown.map((p) => p.name)).toEqual(["Lángos", "Kávé", "Tea"]);
+  });
+
+  it("names what is sold in letters, and leaves out a name it can't", async () => {
+    const list =
+      "<ul><li>T&ouml;r&ouml;k k&aacute;v&eacute; 1 200 Ft</li><li>Sajt &amp; sonka &ndash; 900 Ft</li><li>Tea &#8211; 600 Ft</li></ul>";
+    const r = await read({ ...cafe, "https://minta.hu/etlap": { html: page(list) } });
+    expect(r?.status === "read" && r.prices.map((p) => p.name)).toEqual([
+      "Török kávé",
+      "Sajt & sonka",
+      "Tea",
+    ]);
+    expect(pricesToShow([offer("Tea &amp;foo;"), offer("Kávé")] as never)).toMatchObject([
+      { name: "Kávé" },
+    ]);
   });
 });

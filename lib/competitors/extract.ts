@@ -72,6 +72,7 @@ export function offerKey(name: string): string {
 
 function cleanName(raw: string): string {
   return raw
+    .slice(0, 1_000) // a name; the trimming below is slow on endless dots
     .replace(/\s+/g, " ")
     .replace(/^[\s\-–—:|·•.*]+|[\s\-–—:|·•.*,]+$/g, "")
     .replace(/\.{2,}/g, " ")
@@ -326,7 +327,8 @@ export function fromOpenGraph(html: string): SeenOffer[] {
 
 /* ── 3 · visible price patterns ── */
 
-const NUMBER = String.raw`\d{1,3}(?:[.,\u00a0\u202f ]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?(?:[.,][-–])?`;
+// At most five thousands groups: no price has more, and an endless row of them stalls the search.
+const NUMBER = String.raw`\d{1,3}(?:[.,\u00a0\u202f ]\d{3}){1,5}(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?(?:[.,][-–])?`;
 const SYMBOL = String.raw`€|£|\$`;
 const WORD = String.raw`EUR|GBP|USD|HUF|PLN|CZK|RON|CHF|Ft|zł|Kč|lei`;
 

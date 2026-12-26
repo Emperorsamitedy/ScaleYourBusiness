@@ -170,7 +170,9 @@ function SumBlock({
             {tr(`sum.zero.${id}`)}
           </p>
         ))}
-        {s.unknown.length > 0 && <p className="ck-say">{tr("sum.noFigure")}</p>}
+        {s.unknown.length > 0 && (
+          <p className="ck-say">{tr("sum.noFigure", { count: s.unknown.length })}</p>
+        )}
         {!shared && (
           <p className="ax-copy">
             {[...new Set([...s.unknown, ...s.zero].map((id) => tr(`sum.record.${id}`)))].join(" ")}

@@ -78,17 +78,19 @@
     "max_links_tried": 4,
     "hop_timeout_ms": 5000,
     "total_ms": 12000,
+    "max_page_chars": 150000,
     "min_page_chars": 400,
     "built_below_chars": 80,
     "max_facts": 3,
     "max_prices": 3,
     "limits": { "per_visitor_hour": 8, "per_site_hour": 6, "per_day": 1500 },
     "page_words": {
-      "about": "Which of the front page's own links are read: a link is chosen when its address or its text has one of these at the start of a word. Accents are ignored. Order is the order they are chosen in.",
-      "prices": ["price", "pricing", "tariff", "rates", "ar", "arak", "arlista", "arjegyzek", "preis", "precio", "tarifa", "tarif", "prix", "цена", "цены", "прайс", "价格", "价目"],
-      "menu": ["menu", "etlap", "itallap", "speisekarte", "karte", "carta", "carte", "меню", "菜单"],
-      "hours": ["opening", "hours", "nyitvatart", "nyitva", "offnungszeit", "oeffnungszeit", "horario", "horaire", "часы", "режим", "营业时间"],
-      "contact": ["contact", "kapcsolat", "elerhetoseg", "kontakt", "contacto", "контакт", "联系"]
+      "about": "Which of the front page's own links are read: a link is chosen when its address or its text has one of these at the start of a word (one of three letters or fewer must be the whole word). Accents are ignored. Order is the order they are chosen in. A link that was not read and has one anywhere in it (\"Zimmerpreise\") is enough to say nothing about what we didn't see.",
+      "prices": ["price", "pricing", "tariff", "rates", "fees", "ar", "arak", "araink", "arainkat", "arlista", "arjegyzek", "arszabas", "arszabaly", "artabla", "jegyar", "dijak", "dijaink", "dijszabas", "dijtabla", "preis", "precio", "tarifa", "tarif", "prix", "цена", "цены", "прайс", "расценк", "стоимост", "тариф", "价格", "价目", "收费"],
+      "menu": ["menu", "etlap", "itallap", "kinalat", "speisekarte", "speisen", "karte", "carta", "carte", "меню", "菜单"],
+      "hours": ["opening", "hours", "nyitvatart", "nyitva", "offnungszeit", "oeffnungszeit", "horario", "horaire", "часы", "режим", "график", "营业时间"],
+      "contact": ["contact", "kapcsolat", "elerhetoseg", "kontakt", "contacto", "контакт", "联系"],
+      "offer": ["service", "treatment", "product", "shop", "webshop", "szolgaltatas", "kezeles", "termek", "aruhaz", "leistung", "behandlung", "produkt", "servicio", "tratamiento", "tienda", "prestation", "soins", "produit", "boutique", "услуг", "товар", "магазин", "服务", "产品", "商店"]
     }
   }
 }

@@ -11179,7 +11179,7 @@
         "stock": "Aucun stock, selon vos chiffres.",
         "unpaid": "Rien d’impayé, selon vos chiffres."
       },
-      "noFigure": "Il manque un chiffre : il n’y a donc pas encore de calcul.",
+      "noFigure": "{count, plural, one {Il manque un chiffre : il n’y a donc pas encore de calcul.} many {Il manque # chiffres : il n’y a donc pas encore de calcul.} other {Il manque # chiffres : il n’y a donc pas encore de calcul.}}",
       "zero": {
         "takings": "Les ventes du mois dernier sont à zéro : il n’y a rien par quoi diviser.",
         "goods_bought": "Vous n’avez pas acheté de marchandises le mois dernier : le stock ne peut pas être converti en semaines."
@@ -11609,7 +11609,7 @@
     "signIn": "Connectez-vous pour choisir une formule.",
     "notArmed": "Les paiements ne sont pas encore activés. Rien ne peut être facturé d’ici là.",
     "failed": "Cela n’a pas démarré. Réessayez dans un instant.",
-    "free": "Pas encore sûr ? Essayez le bilan gratuit : un chiffre, sans compte."
+    "free": "Pas encore sûr ? Essayez le bilan gratuit : quelques chiffres à vous, sans compte."
   },
   "billing": {
     "meta": {
