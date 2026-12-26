@@ -13,6 +13,7 @@ import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion } from "@/lib/intake/types";
+import { Explain } from "../Explain";
 import type { Filled } from "../understand";
 import { filledFrom, understand } from "../understand";
 import { useIntakeWords } from "../words";
@@ -117,16 +118,7 @@ function wireOf(field: EntityField, raw: string | boolean | string[]): unknown {
   return field.input_type === "boolean" ? raw === true || raw === "yes" : raw;
 }
 
-function SubField({
-  questionId,
-  field,
-  value,
-  onChange,
-  onEnter,
-  currency,
-  onCurrency,
-  onEstimate,
-}: {
+interface SubFieldProps {
   questionId: string;
   field: EntityField;
   value: string | boolean | string[];
@@ -135,7 +127,32 @@ function SubField({
   currency?: string | undefined;
   onCurrency?: ((code: string) => void) | undefined;
   onEstimate: (text: string) => void;
-}) {
+}
+
+/** A field's box, with its "i" where the bank has words for it (TASKS-TEDI 40). */
+function SubField(props: SubFieldProps) {
+  const { tr } = useIntakeWords();
+  return (
+    <Explain
+      text={props.field.help}
+      label={tr("entity.explain", { prompt: props.field.prompt })}
+      className="ix-sub-ask"
+    >
+      <SubFieldBox {...props} />
+    </Explain>
+  );
+}
+
+function SubFieldBox({
+  questionId,
+  field,
+  value,
+  onChange,
+  onEnter,
+  currency,
+  onCurrency,
+  onEstimate,
+}: SubFieldProps) {
   const { tr } = useIntakeWords();
   const enter = (e: React.KeyboardEvent): void => {
     if (e.key === "Enter") {

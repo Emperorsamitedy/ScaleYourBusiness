@@ -365,6 +365,7 @@
       "unknown": "Pas sûr",
       "emptyUnknown": "Répondez, ou choisissez « Pas sûr » pour continuer.",
       "emptySkip": "Répondez, ou choisissez « Passer pour l’instant » pour continuer.",
+      "explain": "Ce que demande cette question",
       "entityEmpty": "Remplissez au moins le premier champ d’une ligne pour enregistrer.",
       "speak": "Dictez votre réponse",
       "spokenAfter": "Relisez et corrigez si besoin, puis appuyez sur Suivant pour l’enregistrer.",
@@ -394,6 +395,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "Ce que veut dire « {prompt} »",
       "addDetail": "Ajouter des détails",
       "hideDetail": "Masquer les détails",
       "remove": "Supprimer",

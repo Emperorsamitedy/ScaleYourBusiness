@@ -26,7 +26,10 @@ export interface OverlayWords {
     string,
     { prompt?: string; help_text?: string; option_labels?: Record<string, string> }
   >;
-  entity_schemas?: Record<string, { label?: string; fields?: Record<string, string> }>;
+  entity_schemas?: Record<
+    string,
+    { label?: string; fields?: Record<string, string>; field_help?: Record<string, string> }
+  >;
   vocabularies?: Record<string, Record<string, string>>;
 }
 
@@ -35,7 +38,7 @@ export interface BankWords {
   locale: AppLocale;
   /** A question's prompt; `en` is the bank's own. */
   prompt(questionId: string, en: string): string;
-  /** A question's help line, or null when the bank has none. */
+  /** What a question's "i" says, or null when the bank has none. */
   help(questionId: string, en: string | null): string | null;
   /**
    * An option's label: the question's own option_labels first, then the
@@ -47,6 +50,8 @@ export interface BankWords {
   entityLabel(schema: string, en: string): string;
   /** An entity sub-field's prompt. */
   entityField(schema: string, key: string, en: string): string;
+  /** What an entity sub-field's "i" says, or null when the bank has none. */
+  entityHelp(schema: string, key: string, en: string | null): string | null;
 }
 
 const present = (s: string | undefined): s is string => typeof s === "string" && s.trim() !== "";
@@ -77,6 +82,11 @@ export function bankWords(locale: AppLocale, overlay: OverlayWords | null): Bank
     },
     entityField: (schema, key, en) => {
       const t = o?.entity_schemas?.[schema]?.fields?.[key];
+      return present(t) ? t : en;
+    },
+    entityHelp: (schema, key, en) => {
+      if (en === null || en.trim() === "") return null;
+      const t = o?.entity_schemas?.[schema]?.field_help?.[key];
       return present(t) ? t : en;
     },
   };

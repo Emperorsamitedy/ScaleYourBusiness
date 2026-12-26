@@ -2,7 +2,9 @@
 // a passing and a failing case each (CLAUDE.md: every rule gets both). A
 // small fixture bank and glossary are written to a temporary directory and
 // the real linter is run on them — one linter, one truth, as the loader
-// runs it (lib/bank/loader.ts lintBank).
+// runs it (lib/bank/loader.ts lintBank). The words behind the "i"
+// (help_text, TASKS-TEDI 40) are held to their rules here too, in the bank
+// and in the overlays.
 
 import "dotenv/config";
 import { execFileSync } from "node:child_process";
@@ -23,6 +25,7 @@ const BANK = {
         {
           key: "kind",
           prompt: { en: "Kind" },
+          help_text: { en: "Pick the main one." },
           input: { type: "single_select", vocabulary_id: "offer_kind" },
           priority: "core",
         },
@@ -36,7 +39,7 @@ const BANK = {
       section: "identity",
       writes_to: "identity.legal_name",
       prompt: { en: "What is the name of the business?" },
-      help_text: { en: "Enter 0 if there is none." },
+      help_text: { en: "The one on your sign. Enter 0 if there is none." },
       input: { type: "text" },
       condition: null,
       priority: "core",
@@ -48,6 +51,7 @@ const BANK = {
       section: "identity",
       writes_to: "identity.main_supplier",
       prompt: { en: "Which supplier matters most?" },
+      help_text: { en: "The one you could not work without. Not the cheapest." },
       input: {
         type: "single_select",
         vocabulary_id: "yes_no",
@@ -63,6 +67,7 @@ const BANK = {
       section: "offers",
       writes_to: "offers",
       prompt: { en: "List what you sell." },
+      help_text: { en: "One row each. Start with the few that sell most." },
       input: { type: "entity_list", entity_schema: "offer" },
       condition: null,
       priority: "core",
@@ -91,12 +96,25 @@ const german = (): Json => ({
   questions: {
     "1.1": {
       prompt: "Wie heißt das Unternehmen?",
-      help_text: "Geben Sie 0 ein, wenn es keine gibt.",
+      help_text: "Der auf Ihrem Schild. Geben Sie 0 ein, wenn es keinen gibt.",
     },
-    "1.2": { prompt: "Welcher Lieferant ist am wichtigsten?", option_labels: { yes: "Ja, bitte" } },
-    "3.1": { prompt: "Was verkaufen Sie?" },
+    "1.2": {
+      prompt: "Welcher Lieferant ist am wichtigsten?",
+      help_text: "Der, ohne den Sie nicht arbeiten könnten. Nicht der billigste.",
+      option_labels: { yes: "Ja, bitte" },
+    },
+    "3.1": {
+      prompt: "Was verkaufen Sie?",
+      help_text: "Je eine Zeile. Beginnen Sie mit dem, was sich am besten verkauft.",
+    },
   },
-  entity_schemas: { offer: { label: "Produkt", fields: { name: "Bezeichnung", kind: "Art" } } },
+  entity_schemas: {
+    offer: {
+      label: "Produkt",
+      fields: { name: "Bezeichnung", kind: "Art" },
+      field_help: { kind: "Wählen Sie die wichtigste." },
+    },
+  },
   vocabularies: {
     yes_no: { yes: "Ja", no: "Nein" },
     offer_kind: { physical: "Physisch", other: "Sonstiges" },
@@ -111,15 +129,25 @@ const french = (): Json => ({
   questions: {
     "1.1": {
       prompt: `Quel est le nom de l’entreprise${NNBSP}?`,
-      help_text: `Indiquez 0${NBSP}: il n’y en a pas.`,
+      help_text: `Celui de votre enseigne. Indiquez 0${NBSP}: il n’y en a pas.`,
     },
     "1.2": {
       prompt: `Quel fournisseur compte le plus${NNBSP}?`,
+      help_text: "Celui dont vous ne pourriez pas vous passer. Pas le moins cher.",
       option_labels: { yes: "Oui, merci" },
     },
-    "3.1": { prompt: "Indiquez ce que vous vendez." },
+    "3.1": {
+      prompt: "Indiquez ce que vous vendez.",
+      help_text: "Une ligne chacun. Commencez par ce qui se vend le plus.",
+    },
   },
-  entity_schemas: { offer: { label: "Produit", fields: { name: "Nom", kind: "Genre" } } },
+  entity_schemas: {
+    offer: {
+      label: "Produit",
+      fields: { name: "Nom", kind: "Genre" },
+      field_help: { kind: "Choisissez le principal." },
+    },
+  },
   vocabularies: {
     yes_no: { yes: "Oui", no: "Non" },
     offer_kind: { physical: "Physique", other: "Autre" },
@@ -130,11 +158,21 @@ const chinese = (): Json => ({
   locale: "zh-Hans",
   bank_version: "0.1.0",
   questions: {
-    "1.1": { prompt: "企业叫什么名字？", help_text: "如果没有，请输入 0。" },
-    "1.2": { prompt: "哪家供应商最重要？", option_labels: { yes: "好的" } },
-    "3.1": { prompt: "列出您销售的产品。" },
+    "1.1": { prompt: "企业叫什么名字？", help_text: "招牌上的名称。如果没有，请输入 0。" },
+    "1.2": {
+      prompt: "哪家供应商最重要？",
+      help_text: "没有他您就无法工作的那家。不是最便宜的。",
+      option_labels: { yes: "好的" },
+    },
+    "3.1": { prompt: "列出您销售的产品。", help_text: "每个一行。先写卖得最多的。" },
   },
-  entity_schemas: { offer: { label: "产品", fields: { name: "名称", kind: "类型" } } },
+  entity_schemas: {
+    offer: {
+      label: "产品",
+      fields: { name: "名称", kind: "类型" },
+      field_help: { kind: "选主要的那个。" },
+    },
+  },
   vocabularies: {
     yes_no: { yes: "是", no: "否" },
     offer_kind: { physical: "实物", other: "其他" },
@@ -149,12 +187,12 @@ afterAll(() => {
 /** Write the fixture bank and the given overlays, run the real linter, return its verdict. */
 function lint(
   overlays: Record<string, Json | string>,
-  opts: { locales?: string; require?: boolean } = {},
+  opts: { locales?: string; require?: boolean; bank?: Json } = {},
 ): { ok: boolean; out: string } {
   const dir = mkdtempSync(join(tmpdir(), "lint-overlay-"));
   dirs.push(dir);
   const bank = join(dir, "bank.json");
-  writeFileSync(bank, JSON.stringify(BANK));
+  writeFileSync(bank, JSON.stringify(opts.bank ?? BANK));
   writeFileSync(join(dir, "glossary.json"), JSON.stringify(GLOSSARY));
   for (const [locale, body] of Object.entries(overlays)) {
     writeFileSync(
@@ -207,7 +245,7 @@ describe("the overlay fixtures themselves are clean", () => {
     );
     expect(r.ok, r.out).toBe(true);
     expect(r.out).toContain("overlays: de-DE, fr-FR, zh-Hans");
-    expect(r.out).toContain("12 strings to translate");
+    expect(r.out).toContain("15 strings to translate");
   });
 
   it("passes a scratch bank with no overlays at all when none is required", () => {
@@ -275,12 +313,13 @@ describe("each rule, failing", () => {
   it("overlay_figure_mismatch: a digit of the English dropped or changed", () => {
     const o = edit(
       german(),
-      (x) => (qs(x)["1.1"]!.help_text = "Geben Sie nichts ein, wenn es keine gibt."),
+      (x) => (qs(x)["1.1"]!.help_text = "Der auf Ihrem Schild. Sonst nichts eingeben."),
     );
     fails(lint({ "de-DE": o }), "overlay_figure_mismatch");
     const p = edit(
       german(),
-      (x) => (qs(x)["1.1"]!.help_text = "Geben Sie 1 ein, wenn es keine gibt."),
+      (x) =>
+        (qs(x)["1.1"]!.help_text = "Der auf Ihrem Schild. Geben Sie 1 ein, wenn es keinen gibt."),
     );
     fails(lint({ "de-DE": p }), "overlay_figure_mismatch");
   });
@@ -313,12 +352,111 @@ describe("each rule, failing", () => {
   it("overlay_typography: French spacing and Chinese punctuation", () => {
     const fr = edit(french(), (x) => (qs(x)["1.1"]!.prompt = "Quel est le nom de l’entreprise ?"));
     fails(lint({ "fr-FR": fr }), "overlay_typography");
-    const colon = edit(french(), (x) => (qs(x)["1.1"]!.help_text = "Indiquez 0: il n’y en a pas."));
+    const colon = edit(
+      french(),
+      (x) => (qs(x)["1.1"]!.help_text = "Le vôtre. Indiquez 0: il n’y en a pas."),
+    );
     fails(lint({ "fr-FR": colon }), "overlay_typography");
     const zh = edit(chinese(), (x) => (qs(x)["1.1"]!.prompt = "企业叫什么名字?"));
     fails(lint({ "zh-Hans": zh }), "overlay_typography");
-    const spacing = edit(chinese(), (x) => (qs(x)["1.1"]!.help_text = "如果没有，请输入0。"));
+    const spacing = edit(
+      chinese(),
+      (x) => (qs(x)["1.1"]!.help_text = "招牌上的名称。如果没有，请输入0。"),
+    );
     fails(lint({ "zh-Hans": spacing }), "overlay_typography");
+  });
+});
+
+describe('the words behind the "i": help_text (TASKS-TEDI 40)', () => {
+  /** The bank with question 1.1 saying this, linted without overlays. */
+  const says = (text: string | null) =>
+    lint(
+      {},
+      {
+        bank: edit(BANK, (b) => {
+          const q = (b.questions as Record<string, unknown>[])[0]!;
+          if (text === null) delete q.help_text;
+          else q.help_text = { en: text };
+        }),
+      },
+    );
+  /** The bank with the field offer.kind saying this. */
+  const fieldSays = (text: string) =>
+    lint(
+      {},
+      {
+        bank: edit(BANK, (b) => {
+          const schema = (b.entity_schemas as { offer: { fields: Json[] } }).offer;
+          schema.fields[1]!.help_text = { en: text };
+        }),
+      },
+    );
+  const germanSays = (text: string) =>
+    lint({ "de-DE": edit(german(), (x) => (qs(x)["3.1"]!.help_text = text)) });
+
+  it("missing_help_text: every question has one, a table's field may do without", () => {
+    fails(says(null), "missing_help_text");
+    fails(says(" "), "missing_help_text");
+    // offer.name has none and the fixture passes.
+    expect(says("The one on your sign. Not the registered one.").ok).toBe(true);
+  });
+
+  it("help_text_sentences: two or three for a question, one to three for a field", () => {
+    fails(says("The one on your sign."), "help_text_sentences");
+    fails(says("One. Two. Three. Four."), "help_text_sentences");
+    expect(says("One. Two. Three.").ok).toBe(true);
+    expect(fieldSays("One.").ok).toBe(true);
+    fails(fieldSays("One. Two. Three. Four."), "help_text_sentences");
+  });
+
+  it("an abbreviation, a figure or a quoted question does not end a sentence", () => {
+    expect(says("About 1.5 hours, e.g. on a Monday. Nothing else.").ok).toBe(true);
+    expect(says("Such as “Are you open?” or “How long?”. Two are enough.").ok).toBe(true);
+    expect(germanSays("Je eine Zeile, z. B. Brot. Die besten zuerst.").ok).toBe(true);
+    const zh = (text: string) =>
+      lint({ "zh-Hans": edit(chinese(), (x) => (qs(x)["3.1"]!.help_text = text)) });
+    expect(zh("例如“星期天开门吗？”或“要多久？”。两三个就够。").ok).toBe(true);
+    fails(zh("例如“星期天开门吗？”或“要多久？”。"), "overlay_help_text_sentences");
+  });
+
+  it("help_text_too_long: 270 characters in English, a third more in an overlay", () => {
+    const text = (n: number) => `Short one. ${"a".repeat(n - 12)}.`.replace(/ a/, " A");
+    expect(says(text(270)).ok).toBe(true);
+    fails(says(text(271)), "help_text_too_long");
+    expect(germanSays(text(360)).ok).toBe(true);
+    fails(germanSays(text(361)), "overlay_help_text_too_long");
+  });
+
+  it("help_text_repeats_prompt: it says more than the question does", () => {
+    fails(
+      says("What is the name of the business? The one on your sign."),
+      "help_text_repeats_prompt",
+    );
+    fails(germanSays("Was verkaufen Sie? Je eine Zeile."), "overlay_help_text_repeats_prompt");
+  });
+
+  it("an overlay without a question's or a field's words is refused", () => {
+    fails(
+      lint({ "de-DE": edit(german(), (x) => delete qs(x)["3.1"]!.help_text) }),
+      "overlay_missing_string",
+    );
+    const offer = (x: Json) => (x.entity_schemas as { offer: Json }).offer;
+    fails(
+      lint({ "de-DE": edit(german(), (x) => delete offer(x).field_help) }),
+      "overlay_missing_string",
+    );
+    // …and so are words for a field English says nothing about.
+    fails(
+      lint({
+        "de-DE": edit(german(), (x) => (offer(x).field_help = { kind: "Die.", name: "Der." })),
+      }),
+      "overlay_unknown_id",
+    );
+  });
+
+  it("an overlay is held to the same number of sentences", () => {
+    fails(germanSays("Je eine Zeile."), "overlay_help_text_sentences");
+    fails(germanSays("Eins. Zwei. Drei. Vier."), "overlay_help_text_sentences");
   });
 });
 
@@ -365,7 +503,7 @@ describe("the real bank", () => {
       encoding: "utf8",
       env: { ...process.env, PYTHONIOENCODING: "utf-8" },
     });
-    expect(out).toContain("756 strings to translate");
+    expect(out).toContain("921 strings to translate");
     expect(out).toContain("overlays: de-DE, es-ES, fr-FR, hu-HU, ru-RU, zh-Hans");
   });
 });

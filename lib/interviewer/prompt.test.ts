@@ -2,6 +2,7 @@
 // warm (rule 8), so it gets its own tests against the real loaded bank.
 
 import "dotenv/config";
+import { readFileSync } from "node:fs";
 import { describe, expect, it, beforeAll } from "vitest";
 import { loadBank } from "../bank/loader";
 import { buildSystemBlocks, buildUserMessage, loadInterviewerBank } from "./prompt";
@@ -31,6 +32,18 @@ describe("system prompt — stable, cached, complete", () => {
     for (const q of bank.questions) expect(text).toContain(`"id":"${q.id}"`);
     // Nothing volatile: no timestamps, no uuids.
     expect(text).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:/);
+  });
+
+  it('leaves out the words behind the "i": they are for the person, and every turn would pay for them', async () => {
+    const raw = JSON.parse(readFileSync("specs/question-bank-v1.json", "utf8")) as {
+      questions: { help_text: { en: string } }[];
+    };
+    const text = buildSystemBlocks(await loadInterviewerBank())
+      .map((b) => b.text)
+      .join("");
+    expect(raw.questions).toHaveLength(170);
+    for (const q of raw.questions) expect(text).not.toContain(JSON.stringify(q.help_text.en));
+    expect(text).not.toContain("help_text");
   });
 });
 

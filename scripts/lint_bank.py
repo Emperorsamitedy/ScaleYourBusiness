@@ -43,6 +43,58 @@ VALUE_ONLY_INPUTS = {"number", "money", "date", "percent"}
 NONE_LIKE = {"none", "none_yet", "no", "nothing", "not_applicable"}
 
 
+# The "i" beside a question (help_text, TASKS-TEDI 40): two or three short
+# sentences that say what is asked, what counts and what doesn't. Every
+# question has one; a table's field only where its prompt can be misread, and
+# there one sentence can do.
+QUESTION_HELP_SENTENCES = (2, 3)
+FIELD_HELP_SENTENCES = (1, 3)
+# The longest text that is still read rather than skipped. English is the
+# shortest of the languages written with letters: the others get a third more.
+HELP_MAX = 270
+HELP_MAX_OVERLAY = 360
+
+
+def sentence_count(text):
+    """How many sentences a text has, in any of the seven languages.
+
+    One ends at . ! ? before a capital or the end of the text, or at 。！？
+    anywhere. A single letter before the dot is an abbreviation ("z. B."), and
+    a dot before a small letter or a figure ends nothing ("e.g. a", "kb. 40").
+    """
+    count = 0
+    for m in re.finditer(r"[.!?…。！？]+[\"'”’»“)）]*", text):
+        rest = text[m.end() :]
+        if not rest.strip():
+            count += 1
+            continue
+        if m.group()[0] in "。！？":
+            # A quoted question ("…吗？") sits inside a sentence that goes on;
+            # a quoted statement ends it, unless a comma follows.
+            quoted = m.group()[-1] not in "。！？"
+            count += not quoted or (m.group()[0] == "。" and rest[0] not in "，、；：。")
+            continue
+        if m.group()[0] == "." and re.search(r"(?:^|\W)[^\W\d_]$", text[: m.start()]):
+            continue
+        following = rest.lstrip().lstrip("\"'“„«‘¿¡(\u00a0\u202f")
+        count += rest[0].isspace() and following[:1].isupper()
+    return count
+
+
+def help_problems(text, prompt, sentences, longest):
+    """What is wrong with the words behind an "i", as (kind, detail); prompt: the one it must not open with."""
+    problems = []
+    low, high = sentences
+    n = sentence_count(text)
+    if not low <= n <= high:
+        problems.append(("help_text_sentences", f"{n} sentences, not {low} to {high}"))
+    if len(text) > longest:
+        problems.append(("help_text_too_long", f"{len(text)} characters, at most {longest}"))
+    if prompt and text.strip().lower().startswith(prompt.strip().lower()):
+        problems.append(("help_text_repeats_prompt", text))
+    return problems
+
+
 def load(path: Path):
     if not path.exists():
         print(f"ERROR: bank not found at {path}", file=sys.stderr)
@@ -257,10 +309,22 @@ def lint(bank):
         else:
             check_prompt_matches_input(prompt["en"], q["input"], label)
 
+        text = (q.get("help_text") or {}).get("en")
+        if not isinstance(text, str) or not text.strip():
+            issues["missing_help_text"].append(label)
+        else:
+            asked = prompt.get("en") if isinstance(prompt, dict) else None
+            for kind, detail in help_problems(text, asked, QUESTION_HELP_SENTENCES, HELP_MAX):
+                issues[kind].append(f"{label}: {detail}")
+
     # entity schema fields get the same input checks
     for name, schema in schemas.items():
         for f in schema["fields"]:
             check_input(f["input"], f"{name}.{f['key']}")
+            text = (f.get("help_text") or {}).get("en")
+            if text:
+                for kind, detail in help_problems(text, None, FIELD_HELP_SENTENCES, HELP_MAX):
+                    issues[kind].append(f"{name}.{f['key']}: {detail}")
 
     return issues, questions, vocabs, schemas
 
@@ -315,7 +379,8 @@ def translatable(bank):
 
     questions/<id>/prompt, questions/<id>/help_text,
     questions/<id>/option_labels/<code>, entity_schemas/<name>/label,
-    entity_schemas/<name>/fields/<key>, vocabularies/<id>/<code>. A
+    entity_schemas/<name>/fields/<key>, entity_schemas/<name>/field_help/<key>,
+    vocabularies/<id>/<code>. A
     vocabulary option's English is its humanised code, as the intake prints
     it; a question's option_labels (its own words) are keyed under it.
     """
@@ -331,6 +396,8 @@ def translatable(bank):
         out[f"entity_schemas/{name}/label"] = schema["label"]["en"]
         for f in schema["fields"]:
             out[f"entity_schemas/{name}/fields/{f['key']}"] = f["prompt"]["en"]
+            if (f.get("help_text") or {}).get("en"):
+                out[f"entity_schemas/{name}/field_help/{f['key']}"] = f["help_text"]["en"]
     for vid, codes in bank["vocabularies"].items():
         for code in codes:
             out[f"vocabularies/{vid}/{code}"] = humanize(code)
@@ -362,9 +429,9 @@ def flatten_overlay(overlay, issues, label):
             issues["overlay_not_words"].append(f"{label}: entity_schemas/{name}")
             continue
         for part, value in entry.items():
-            if part == "fields" and isinstance(value, dict):
+            if part in ("fields", "field_help") and isinstance(value, dict):
                 for key, text in value.items():
-                    put(f"entity_schemas/{name}/fields/{key}", text)
+                    put(f"entity_schemas/{name}/{part}/{key}", text)
             else:
                 put(f"entity_schemas/{name}/{part}", value)
     for vid, entry in (overlay.get("vocabularies") or {}).items():
@@ -421,6 +488,15 @@ def typography(locale, text):
     return problems
 
 
+def help_of(key):
+    """How many sentences the words behind an "i" take, and the prompt they must not open with."""
+    if key.startswith("questions/") and key.endswith("/help_text"):
+        return QUESTION_HELP_SENTENCES, key[: -len("help_text")] + "prompt"
+    if "/field_help/" in key:
+        return FIELD_HELP_SENTENCES, None
+    return None, None
+
+
 def lint_overlay(english, overlay, locale, bank_version, glossary, issues):
     """One overlay against the bank's English: coverage, figures, sameness, the glossary."""
     label = locale
@@ -475,6 +551,11 @@ def lint_overlay(english, overlay, locale, bank_version, glossary, issues):
             continue
         if text != text.strip():
             issues["overlay_untrimmed_string"].append(f"{label}: {key}")
+        sentences, prompt_key = help_of(key)
+        if sentences:
+            asked = words.get(prompt_key)
+            for kind, detail in help_problems(text, asked, sentences, HELP_MAX_OVERLAY):
+                issues[f"overlay_{kind}"].append(f"{label}: {key}: {detail}")
         for problem in typography(locale, text):
             issues["overlay_typography"].append(f"{label}: {key}: {problem}: {text}")
         if sorted(PLACEHOLDER.findall(text)) != sorted(PLACEHOLDER.findall(en)):

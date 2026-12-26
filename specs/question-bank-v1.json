@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.12.0",
+  "bank_version": "1.13.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -626,6 +626,9 @@
           "prompt": {
             "en": "Price"
           },
+          "help_text": {
+            "en": "What a customer pays for one, as on your price list. If it varies, give the most usual price."
+          },
           "input": {
             "type": "money"
           },
@@ -635,6 +638,9 @@
           "key": "price_model",
           "prompt": {
             "en": "Do customers pay once, by subscription, or another way?"
+          },
+          "help_text": {
+            "en": "\"One time\" means they pay once. \"Subscription\" is a regular fee, \"Usage-based\" depends on how much they use, and \"Freemium\" is free with a paid version."
           },
           "input": {
             "type": "single_select",
@@ -647,6 +653,9 @@
           "prompt": {
             "en": "What does one cost you to buy, make or provide, including any shipping you pay?"
           },
+          "help_text": {
+            "en": "Only what this one costs you: the goods or materials, paid work on it, packaging and any shipping you pay. Leave out rent and other fixed costs."
+          },
           "input": {
             "type": "money",
             "allow_unknown": true
@@ -657,6 +666,9 @@
           "key": "margin_stated",
           "prompt": {
             "en": "Profit margin, if you know it (%)"
+          },
+          "help_text": {
+            "en": "The share of the price left after that cost. If you sell for 100 and it costs you 60, enter 40. Leave it empty if you don't know it: I work it out from the price and the cost."
           },
           "input": {
             "type": "number",
@@ -671,6 +683,9 @@
           "prompt": {
             "en": "Roughly how many do you sell per month? Enter 0 if none yet."
           },
+          "help_text": {
+            "en": "The number sold in a normal month, not the money. Count pieces, bookings or subscribers."
+          },
           "input": {
             "type": "number",
             "allow_unknown": true
@@ -681,6 +696,9 @@
           "key": "purchase_type",
           "prompt": {
             "en": "Do customers buy it once or again and again?"
+          },
+          "help_text": {
+            "en": "Think of one usual customer: is one purchase enough, do they come back when they need more, or does it renew by itself?"
           },
           "input": {
             "type": "single_select",
@@ -703,6 +721,9 @@
           "key": "main_customer_segment",
           "prompt": {
             "en": "Who mainly buys this?"
+          },
+          "help_text": {
+            "en": "The kind of person or company that buys it most, for example \"parents of small children\"."
           },
           "input": {
             "type": "text",
@@ -764,6 +785,9 @@
           "prompt": {
             "en": "Typical purchase price"
           },
+          "help_text": {
+            "en": "What you usually pay them for one piece or one unit. If you buy many things, take the one you buy most."
+          },
           "input": {
             "type": "money",
             "allow_unknown": true
@@ -774,6 +798,9 @@
           "key": "moq",
           "prompt": {
             "en": "Smallest quantity they let you order"
+          },
+          "help_text": {
+            "en": "The least you can buy in one order, in pieces. If they'd sell you a single one, enter 1."
           },
           "input": {
             "type": "number",
@@ -786,6 +813,9 @@
           "prompt": {
             "en": "Days from your order until it arrives"
           },
+          "help_text": {
+            "en": "Count all the days from ordering to having the goods, weekends too. If it varies, take a usual one."
+          },
           "input": {
             "type": "number",
             "allow_unknown": true
@@ -796,6 +826,9 @@
           "key": "payment_terms",
           "prompt": {
             "en": "When you have to pay them"
+          },
+          "help_text": {
+            "en": "For example \"in advance\", \"on delivery\" or \"30 days after the invoice\"."
           },
           "input": {
             "type": "text",
@@ -819,6 +852,9 @@
           "prompt": {
             "en": "Do you have another supplier who could replace this one?"
           },
+          "help_text": {
+            "en": "Yes if you know someone you could order the same thing from within a few weeks, even at a higher price."
+          },
           "input": {
             "type": "boolean"
           },
@@ -828,6 +864,9 @@
           "key": "import_duties_apply",
           "prompt": {
             "en": "Do import duties or customs apply?"
+          },
+          "help_text": {
+            "en": "Yes if the goods come from abroad and you pay customs or import tax on them. If you've never had such a bill, choose no."
           },
           "input": {
             "type": "boolean",
@@ -847,6 +886,9 @@
           "prompt": {
             "en": "Channel type"
           },
+          "help_text": {
+            "en": "The way people buy from you here. \"Social media (unpaid)\" is your own posts, \"Paid ads\" is what you pay to show, and \"Resellers\" are others who sell your products."
+          },
           "input": {
             "type": "single_select",
             "vocabulary_id": "channel_type"
@@ -857,6 +899,9 @@
           "key": "platform",
           "prompt": {
             "en": "Platform"
+          },
+          "help_text": {
+            "en": "The exact site or app this happens on. For your own shop or stall, choose \"In person\"."
           },
           "input": {
             "type": "single_select",
@@ -869,6 +914,9 @@
           "prompt": {
             "en": "Sales per month from this channel"
           },
+          "help_text": {
+            "en": "The number of orders or sales that come from here in a normal month, not the money."
+          },
           "input": {
             "type": "number",
             "allow_unknown": true
@@ -879,6 +927,9 @@
           "key": "revenue_monthly",
           "prompt": {
             "en": "Revenue per month from this channel"
+          },
+          "help_text": {
+            "en": "The money customers pay through this channel in a normal month, before any costs."
           },
           "input": {
             "type": "money",
@@ -891,6 +942,9 @@
           "prompt": {
             "en": "What does this channel cost per month?"
           },
+          "help_text": {
+            "en": "What you pay to sell here: fees, ads, rent of a stall. Leave out the cost of the goods themselves."
+          },
           "input": {
             "type": "money",
             "allow_unknown": true
@@ -902,6 +956,9 @@
           "prompt": {
             "en": "People who show interest per month"
           },
+          "help_text": {
+            "en": "People who ask, write, call or sign up here in a month, whether they buy or not. Visitors who only look don't count."
+          },
           "input": {
             "type": "number",
             "allow_unknown": true
@@ -912,6 +969,9 @@
           "key": "conversion_rate",
           "prompt": {
             "en": "Interested people who buy (%)"
+          },
+          "help_text": {
+            "en": "Of every 100 who ask here, how many buy. If 5 of 20 do, enter 25."
           },
           "input": {
             "type": "number",
@@ -936,6 +996,9 @@
           "key": "customer_quality",
           "prompt": {
             "en": "Quality of customers from here"
+          },
+          "help_text": {
+            "en": "\"Good\" means they pay without trouble, are happy and come back. \"Poor\" means many complaints, refunds or people who only want the cheapest."
           },
           "input": {
             "type": "single_select",
@@ -1019,6 +1082,9 @@
           "prompt": {
             "en": "Their typical prices"
           },
+          "help_text": {
+            "en": "What they ask for the things you also sell. For example \"haircut 25, colour from 60\"."
+          },
           "input": {
             "type": "text",
             "allow_unknown": true
@@ -1029,6 +1095,9 @@
           "key": "delivery_promise",
           "prompt": {
             "en": "What do they promise about delivery?"
+          },
+          "help_text": {
+            "en": "What their site says about time and price, for example \"next day, free over 50\"."
           },
           "input": {
             "type": "text",
@@ -1113,6 +1182,9 @@
           "prompt": {
             "en": "Employee, contractor or something else?"
           },
+          "help_text": {
+            "en": "\"Employee\" is on your payroll. \"Contractor\" and \"Freelancer\" send you an invoice, \"Agency\" is a company you hire, and \"Partner\" owns part of the business."
+          },
           "input": {
             "type": "single_select",
             "vocabulary_id": "engagement_type"
@@ -1145,6 +1217,9 @@
           "prompt": {
             "en": "What they cost the business per month"
           },
+          "help_text": {
+            "en": "The full cost to the business: pay plus the taxes and contributions you pay on it, not only what they receive."
+          },
           "input": {
             "type": "money",
             "allow_unknown": true
@@ -1155,6 +1230,9 @@
           "key": "replaceability",
           "prompt": {
             "en": "How easily could someone else take over this work?"
+          },
+          "help_text": {
+            "en": "Think of two weeks without this person. \"Nobody else could\" means their work would stop."
           },
           "input": {
             "type": "single_select",
@@ -1195,6 +1273,9 @@
           "prompt": {
             "en": "Amount"
           },
+          "help_text": {
+            "en": "What you pay each time, for the period you choose under \"How often?\". For a yearly bill, enter the whole bill."
+          },
           "input": {
             "type": "money"
           },
@@ -1204,6 +1285,9 @@
           "key": "cadence",
           "prompt": {
             "en": "How often?"
+          },
+          "help_text": {
+            "en": "\"Per unit\" means for each piece sold, and \"Per job\" means for each order or piece of work."
           },
           "input": {
             "type": "single_select",
@@ -1215,6 +1299,9 @@
           "key": "share_of_sale",
           "prompt": {
             "en": "Or a share of each sale (%)"
+          },
+          "help_text": {
+            "en": "For a fee that is a percentage of the price, such as a card fee. If they keep 2% of each sale, enter 2 and leave the amount empty."
           },
           "input": {
             "type": "number",
@@ -1275,6 +1362,9 @@
           "key": "average_spend",
           "prompt": {
             "en": "Average spend"
+          },
+          "help_text": {
+            "en": "What one such customer usually pays in one purchase."
           },
           "input": {
             "type": "money",
@@ -1337,6 +1427,9 @@
           "prompt": {
             "en": "Target number, if there is one"
           },
+          "help_text": {
+            "en": "The figure that would tell you it's done, for example \"20 orders a week\". Leave it empty if there isn't one."
+          },
           "input": {
             "type": "text",
             "allow_unknown": true
@@ -1349,11 +1442,14 @@
   "questions": [
     {
       "id": "1.1",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.legal_name",
       "prompt": {
         "en": "What is the name of the business?"
+      },
+      "help_text": {
+        "en": "The name on your sign, your website or your invoices. If they differ, use the one customers know. If you have no name yet, a working name is fine."
       },
       "input": {
         "type": "text",
@@ -1365,14 +1461,14 @@
     },
     {
       "id": "1.1b",
-      "version": 2,
+      "version": 3,
       "section": "identity",
       "writes_to": "legal.country",
       "prompt": {
         "en": "Which country is the business based in?"
       },
       "help_text": {
-        "en": "This affects tax, advertising rules and data protection requirements."
+        "en": "The country where the business is registered, or where you run it from if it isn't registered yet. Customers in other countries don't change this. Tax, advertising and data protection rules depend on it."
       },
       "input": {
         "type": "text",
@@ -1384,14 +1480,14 @@
     },
     {
       "id": "1.1c",
-      "version": 2,
+      "version": 3,
       "section": "identity",
       "writes_to": "customers.countries",
       "prompt": {
         "en": "Which countries do you sell to, or plan to sell to?"
       },
       "help_text": {
-        "en": "Where your customers are, if not only where the business operates. Ads are shown there and posts go out at their time of day. Name each country, separated by commas."
+        "en": "The countries your customers are in, not only the one you work from. Name each one, separated by commas. Ads are shown there, and posts go out at their time of day."
       },
       "input": {
         "type": "text",
@@ -1423,11 +1519,14 @@
     },
     {
       "id": "1.2",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.business_type",
       "prompt": {
         "en": "What type of business is this?"
+      },
+      "help_text": {
+        "en": "Pick the one that brings in most of your work, even if you do several things. A bakery with two tables is still food production if most of its sales are bread. If nothing fits, choose \"Other\" and say it in your own words."
       },
       "input": {
         "type": "single_select",
@@ -1440,11 +1539,14 @@
     },
     {
       "id": "1.2a",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.business_type_other",
       "prompt": {
         "en": "In a few words, what kind of business is it?"
+      },
+      "help_text": {
+        "en": "Say it as you would to someone you've just met, for example \"a dog hotel\" or \"a piano repair workshop\". What you sell and to whom comes later."
       },
       "input": {
         "type": "text",
@@ -1460,11 +1562,14 @@
     },
     {
       "id": "1.3",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.description",
       "prompt": {
         "en": "In a few sentences, what does the business do?"
+      },
+      "help_text": {
+        "en": "Say what you do, for whom and how, as you would to a new neighbour. For example: \"We repair bikes for commuters, usually the same day.\" It doesn't have to sound like an advert."
       },
       "input": {
         "type": "long_text",
@@ -1476,14 +1581,14 @@
     },
     {
       "id": "1.4",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.sells",
       "prompt": {
         "en": "What does the business sell?"
       },
       "help_text": {
-        "en": "Select everything that applies."
+        "en": "Choose everything customers pay you for, even if it brings in little. \"Subscriptions\" means they pay again and again, and \"Marketplace access\" means others pay to sell or list on your platform. If you haven't opened yet, choose what you plan to sell."
       },
       "input": {
         "type": "multi_select",
@@ -1502,11 +1607,14 @@
     },
     {
       "id": "1.4a",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.sells_other",
       "prompt": {
         "en": "What else does the business sell?"
+      },
+      "help_text": {
+        "en": "Name whatever the list didn't have, for example gift cards, equipment hire or commission from partners. You don't need to repeat what you already chose."
       },
       "input": {
         "type": "text",
@@ -1522,11 +1630,14 @@
     },
     {
       "id": "1.4.4",
-      "version": 2,
+      "version": 3,
       "section": "identity",
       "writes_to": "identity.primary_revenue_driver",
       "prompt": {
         "en": "Which of the things you sell brings in the most money?"
+      },
+      "help_text": {
+        "en": "The one that brings in the most money in total, not the one with the highest price or the best profit. If two are close, take the one that did better over the last few months."
       },
       "input": {
         "type": "single_select",
@@ -1587,11 +1698,14 @@
     },
     {
       "id": "1.5",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.stage",
       "prompt": {
         "en": "What stage is the business in right now?"
+      },
+      "help_text": {
+        "en": "Choose what is true today, not what you hope for. \"Stable\" means about the same as before, and \"Rebuilding\" means you are changing how the business works after a hard time. If you haven't opened yet, it's one of the first two."
       },
       "input": {
         "type": "single_select",
@@ -1604,14 +1718,14 @@
     },
     {
       "id": "1.5b",
-      "version": 2,
+      "version": 3,
       "section": "identity",
       "writes_to": "identity.founded",
       "prompt": {
         "en": "When did the business start operating?"
       },
       "help_text": {
-        "en": "The month you first served customers or took orders. A rough month is fine."
+        "en": "The month you first served customers or took orders, not the day you registered the business. A rough month is fine, for example March 2019."
       },
       "input": {
         "type": "date",
@@ -1680,14 +1794,14 @@
     },
     {
       "id": "1.5c",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.opened_on",
       "prompt": {
         "en": "On what day did the business first open to customers?"
       },
       "help_text": {
-        "en": "Days before it opened, such as a shop still behind its password, won’t count as days without sales."
+        "en": "The first day a customer could buy from you, even if nobody did. Days before that, such as a shop still behind its password, won't count as days without sales."
       },
       "input": {
         "type": "date",
@@ -1704,11 +1818,14 @@
     },
     {
       "id": "1.5.1",
-      "version": 2,
+      "version": 3,
       "section": "identity",
       "writes_to": "identity.current_focus",
       "prompt": {
         "en": "What are you focusing on in the business right now?"
+      },
+      "help_text": {
+        "en": "What takes your attention these days, not everything you'd like to do one day. You can choose more than one, but two or three say more than all of them."
       },
       "input": {
         "type": "multi_select",
@@ -1721,11 +1838,14 @@
     },
     {
       "id": "1.5.1a",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.current_focus_other",
       "prompt": {
         "en": "What else are you focused on right now?"
+      },
+      "help_text": {
+        "en": "One short line about what you're working on that wasn't on the list, for example \"moving to a new workshop\". You don't need to repeat what you already chose."
       },
       "input": {
         "type": "text",
@@ -1741,11 +1861,14 @@
     },
     {
       "id": "1.6",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.team_size",
       "prompt": {
         "en": "How many people work in the business, including you?"
+      },
+      "help_text": {
+        "en": "Count yourself, any partners and everyone who regularly works in the business, part-time too. Don't count suppliers or an agency you hire. If it's only you, the answer is 1."
       },
       "input": {
         "type": "number",
@@ -1758,14 +1881,14 @@
     },
     {
       "id": "1.6a",
-      "version": 1,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.size_band",
       "prompt": {
         "en": "How would you describe the size of the business?"
       },
       "help_text": {
-        "en": "Your own sense of it, not a headcount rule. I use it to decide how much detail is worth showing you."
+        "en": "This is your own sense of it, and there is no headcount rule. I use it to decide how much detail is worth showing you."
       },
       "input": {
         "type": "single_select",
@@ -1799,14 +1922,14 @@
     },
     {
       "id": "2.1",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.type",
       "prompt": {
         "en": "Does the business work online, from a physical place, or both?"
       },
       "help_text": {
-        "en": "A physical place is a shop, office, workshop or anywhere else you work from."
+        "en": "This is about where you work and serve customers, not whether you have a website. A physical place is a shop, office, workshop or anywhere else you work from. Choose \"Both\" if you have such a place and also sell online."
       },
       "input": {
         "type": "single_select",
@@ -1823,11 +1946,14 @@
     },
     {
       "id": "2.1.1.1",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.location_count",
       "prompt": {
         "en": "How many physical locations does the business have?"
+      },
+      "help_text": {
+        "en": "Count every address the business uses: shops, offices, workshops and warehouses. One address counts once, even if several things happen there."
       },
       "input": {
         "type": "number",
@@ -1843,11 +1969,14 @@
     },
     {
       "id": "2.1.1.2",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.location_type",
       "prompt": {
         "en": "What kind of place is your main location?"
+      },
+      "help_text": {
+        "en": "If you have several, answer for the one where most of the work is done. Choose what the place is mostly used for: a workshop with a small counter for customers is still mainly a workshop, so \"Other\" fits."
       },
       "input": {
         "type": "single_select",
@@ -1876,11 +2005,14 @@
     },
     {
       "id": "2.1.1.3",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.customers_visit",
       "prompt": {
         "en": "Do customers come to your location in person?"
+      },
+      "help_text": {
+        "en": "Yes if people come in to buy, be served or collect, even by appointment only. No if you always go to them, or everything is sent or done online."
       },
       "input": {
         "type": "boolean"
@@ -1895,11 +2027,14 @@
     },
     {
       "id": "2.1.1.7",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.opening_hours",
       "prompt": {
         "en": "What are the opening hours?"
+      },
+      "help_text": {
+        "en": "The hours when customers can come in, day by day, as you'd write them on the door. For example: Mon–Thu 20:00–01:00, Fri–Sat 18:00–02:00, Sun closed."
       },
       "input": {
         "type": "text",
@@ -1911,21 +2046,18 @@
         "value": true
       },
       "priority": "important",
-      "cost": 1,
-      "help_text": {
-        "en": "Per day, as you'd write it on the door — e.g. Mon–Thu 20:00–01:00, Fri–Sat 18:00–02:00, Sun closed."
-      }
+      "cost": 1
     },
     {
       "id": "2.1.1.7a",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.open_hour_cost",
       "prompt": {
         "en": "Roughly what does one hour of being open cost you — staff on shift plus energy?"
       },
       "help_text": {
-        "en": "A rough figure is fine. It tells us whether your first and last hours pay for themselves."
+        "en": "Add up the pay of everyone on shift for one hour and the energy used in that hour. Leave out rent, which you pay whether you're open or not. A rough figure is fine: it shows whether your first and last hours pay for themselves."
       },
       "input": {
         "type": "money",
@@ -2004,11 +2136,14 @@
     },
     {
       "id": "2.1.1.8",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.capacity_limit",
       "prompt": {
         "en": "What limits how much you can serve? For example seats, appointments per day, or storage space."
+      },
+      "help_text": {
+        "en": "Think of your busiest day: what do you run out of first? It could be seats, appointments, hands, machines or space. Give the number too if you know it, for example \"12 seats\"."
       },
       "input": {
         "type": "text",
@@ -2024,14 +2159,14 @@
     },
     {
       "id": "2.1.2.1",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.website_url",
       "prompt": {
         "en": "What is your website address, if you have one?"
       },
       "help_text": {
-        "en": "If you don't have a website, write \"none\"."
+        "en": "The address people type to reach your own site, for example mybusiness.com. A social media page or a marketplace listing isn't a website here. If you don't have one, write \"none\"."
       },
       "input": {
         "type": "text",
@@ -2047,11 +2182,14 @@
     },
     {
       "id": "2.1.2.2",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.sells_on_website",
       "prompt": {
         "en": "Can customers buy directly on the website?"
+      },
+      "help_text": {
+        "en": "Yes if someone can choose something and pay for it on the site without talking to you. No if they can only look, write, call or ask for a quote."
       },
       "input": {
         "type": "boolean"
@@ -2065,11 +2203,14 @@
     },
     {
       "id": "2.1.2.4",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.platforms",
       "prompt": {
         "en": "Which of these do you use for your website or to sell online?"
+      },
+      "help_text": {
+        "en": "Choose what your website is built with and every place where you sell online. \"Custom\" means a developer built the site for you without one of these. If you use nothing yet, choose \"None\"."
       },
       "input": {
         "type": "multi_select",
@@ -2085,11 +2226,14 @@
     },
     {
       "id": "2.2.1",
-      "version": 2,
+      "version": 3,
       "section": "presence",
       "writes_to": "presence.market_scope",
       "prompt": {
         "en": "Do you sell only in your area, across your country, or in other countries too?"
+      },
+      "help_text": {
+        "en": "This is about where your customers are, not where you are. \"Local\" is your town and the area around it. Choose \"Mixed\" if it differs a lot between the things you sell."
       },
       "input": {
         "type": "single_select",
@@ -2102,11 +2246,14 @@
     },
     {
       "id": "2.2.3",
-      "version": 1,
+      "version": 2,
       "section": "presence",
       "writes_to": "presence.website_purpose",
       "prompt": {
         "en": "What is the website mainly for?"
+      },
+      "help_text": {
+        "en": "The one thing you most want a visitor to do there. \"Lead generation\" means they leave their name and email, and \"Branding\" means they get to know you and trust you. Choose \"Mixed\" only if no single one stands out."
       },
       "input": {
         "type": "single_select",
@@ -2121,14 +2268,14 @@
     },
     {
       "id": "3.1",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers",
       "prompt": {
         "en": "List what the business sells."
       },
       "help_text": {
-        "en": "Add each product or service. You can start with the main ones and add more later."
+        "en": "One row for each product or service customers can buy, with its price. If you have a lot, start with the few that bring in the most, and add the rest later. If you haven't opened yet, list what you plan to sell."
       },
       "input": {
         "type": "entity_list",
@@ -2141,11 +2288,14 @@
     },
     {
       "id": "3.2",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.best_seller_id",
       "prompt": {
         "en": "Which of your products or services sells the most?"
+      },
+      "help_text": {
+        "en": "The one you sell most often: count the pieces or the bookings, not the money. If it changes with the season, take the last few months."
       },
       "input": {
         "type": "single_select",
@@ -2206,14 +2356,14 @@
     },
     {
       "id": "3.3",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.most_profitable_id",
       "prompt": {
         "en": "Which of your products or services has the best profit margin?"
       },
       "help_text": {
-        "en": "Profit margin is the share of the price left after what it costs you."
+        "en": "Profit margin is the share of the price left after what it costs you. Something sold for 100 that costs you 40 leaves more than something sold for 200 that costs you 150. It isn't the one with the highest price or the most sales."
       },
       "input": {
         "type": "single_select",
@@ -2230,11 +2380,14 @@
     },
     {
       "id": "3.4",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.strategic_id",
       "prompt": {
         "en": "Which of your products or services do you most want to grow?"
+      },
+      "help_text": {
+        "en": "The one you'd put your time and money behind if you could choose only one. It can be new or still small. It doesn't have to be your best seller."
       },
       "input": {
         "type": "single_select",
@@ -2250,11 +2403,14 @@
     },
     {
       "id": "1.4.1.2",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.physical.holds_inventory",
       "prompt": {
         "en": "Do you keep your physical products in stock?"
+      },
+      "help_text": {
+        "en": "Yes if the goods are bought or made first and wait with you, or in a warehouse you pay for, until someone orders. No if they're made or ordered only after a sale. \"Partly\" means some are kept in stock and some aren't."
       },
       "input": {
         "type": "single_select",
@@ -2274,11 +2430,14 @@
     },
     {
       "id": "1.4.1.2.1a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.inventory.tracking_method",
       "prompt": {
         "en": "How do you track stock levels?"
+      },
+      "help_text": {
+        "en": "What tells you how many pieces are left. If you look at the shelf and count, choose \"None\". If you use several, choose the one you trust most."
       },
       "input": {
         "type": "single_select",
@@ -2294,11 +2453,14 @@
     },
     {
       "id": "1.4.1.2.1b",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.inventory.restock_frequency",
       "prompt": {
         "en": "How often do you restock?"
+      },
+      "help_text": {
+        "en": "How often you order or make new goods, on average. If each product is different, answer for the ones you sell most. \"Irregular\" means you order when something runs low, with no fixed rhythm."
       },
       "input": {
         "type": "single_select",
@@ -2377,11 +2539,14 @@
     },
     {
       "id": "1.4.1.2.1c",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.inventory.stockout_items",
       "prompt": {
         "en": "Which products run out most often?"
+      },
+      "help_text": {
+        "en": "The ones a customer has asked for and you had to say no, or let them wait. Choose more than one if you need to. If nothing ever runs out, skip this one."
       },
       "input": {
         "type": "multi_select",
@@ -2443,14 +2608,14 @@
     },
     {
       "id": "1.4.1.2.1d",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.inventory.slow_moving_items",
       "prompt": {
         "en": "Which products sell slowly or are sitting unsold?"
       },
       "help_text": {
-        "en": "Money tied up in slow stock is one of the most common hidden problems."
+        "en": "The ones that have been on the shelf much longer than the others, even if they sell now and then. Money tied up in slow stock is one of the most common hidden problems. If everything sells well, skip this one."
       },
       "input": {
         "type": "multi_select",
@@ -2512,11 +2677,14 @@
     },
     {
       "id": "1.4.1.2.1e",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.inventory.storage_cost_monthly",
       "prompt": {
         "en": "What does storage cost you per month?"
+      },
+      "help_text": {
+        "en": "What you pay only to keep the goods: warehouse rent, a storage unit or the storage fees of a fulfilment company. If they sit in your shop at no extra cost, enter 0. Leave out delivery."
       },
       "input": {
         "type": "money",
@@ -2532,14 +2700,14 @@
     },
     {
       "id": "1.4.1.2.1f",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.physical.inventory.dead_stock_value",
       "prompt": {
         "en": "Roughly what is your damaged, expired or dead stock worth?"
       },
       "help_text": {
-        "en": "Enter 0 if there is none."
+        "en": "Goods you can't sell any more, or only far below their price. Count what you paid for them, not what you hoped to sell them for. Enter 0 if there are none."
       },
       "input": {
         "type": "money",
@@ -2618,11 +2786,14 @@
     },
     {
       "id": "1.4.1.2.2",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.no_inventory_model",
       "prompt": {
         "en": "How do products reach the customer if you don't hold stock?"
+      },
+      "help_text": {
+        "en": "Choose who holds the goods, and when. \"Dropshipping\" means you sell in your own shop and the supplier sends each order straight to the customer. \"Made to order\" means it's made after the sale, and \"Preorder\" means customers pay before it's in stock."
       },
       "input": {
         "type": "single_select",
@@ -2638,11 +2809,14 @@
     },
     {
       "id": "1.4.1.3",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "suppliers",
       "prompt": {
         "en": "Who supplies your products, or the materials you make them from?"
+      },
+      "help_text": {
+        "en": "The companies or people you buy goods or materials from, one row each. Start with the ones you couldn't work without. Your internet, accountant or landlord don't belong here."
       },
       "input": {
         "type": "entity_list",
@@ -2659,11 +2833,14 @@
     },
     {
       "id": "1.4.1.4",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.physical.manufactures_in_house",
       "prompt": {
         "en": "Does the business make or customise any of its products itself?"
+      },
+      "help_text": {
+        "en": "Yes if you or your staff make, cook, sew, assemble, print or personalise any of the products. No if you sell them just as you get them; repacking doesn't count."
       },
       "input": {
         "type": "boolean"
@@ -2715,11 +2892,14 @@
     },
     {
       "id": "1.4.1.4a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.production.capacity",
       "prompt": {
         "en": "How much can you produce per week?"
+      },
+      "help_text": {
+        "en": "How many finished pieces a normal week can give with the people and machines you have now. It's the most you could make, not what you sold. Name the unit, for example \"80 loaves\" or \"5 tables\"."
       },
       "input": {
         "type": "text",
@@ -2735,11 +2915,14 @@
     },
     {
       "id": "1.4.1.4b",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "offers.physical.production.bottleneck",
       "prompt": {
         "en": "What is the main thing slowing production down?"
+      },
+      "help_text": {
+        "en": "The step where work waits: a slow machine, drying time, late materials or one person who does it all. If you could speed up only one thing, which would it be?"
       },
       "input": {
         "type": "long_text",
@@ -2818,11 +3001,14 @@
     },
     {
       "id": "1.4.1.5y",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
         "en": "Your customers get your products by post or courier, correct?"
+      },
+      "help_text": {
+        "en": "Yes if a postal service or courier brings your products to customers, even when your supplier sends them. No if customers collect them or get them some other way."
       },
       "input": {
         "type": "boolean"
@@ -2872,11 +3058,14 @@
     },
     {
       "id": "1.4.1.5",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
         "en": "Do customers get your products by post or courier, whoever sends them?"
+      },
+      "help_text": {
+        "en": "Yes if a postal service or courier takes them to the customer, whoever packs and sends them. No if customers only collect them, or only you deliver them yourself."
       },
       "input": {
         "type": "boolean"
@@ -2929,11 +3118,14 @@
     },
     {
       "id": "1.4.1.5a",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.shipping_providers",
       "prompt": {
         "en": "Which delivery companies carry your parcels?"
+      },
+      "help_text": {
+        "en": "The names of the companies that take the parcels to your customers, for example DHL, GLS or the national post. If your supplier chooses them and you don't know which, choose \"Not sure\"."
       },
       "input": {
         "type": "text",
@@ -2949,11 +3141,14 @@
     },
     {
       "id": "1.4.1.5b",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.shipping_paid_by",
       "prompt": {
         "en": "Who pays for shipping?"
+      },
+      "help_text": {
+        "en": "Who pays the courier in the end. If delivery is \"free\" for the customer, the business pays. \"Free over a set order value\" means customers pay on small orders only."
       },
       "input": {
         "type": "single_select",
@@ -2969,11 +3164,14 @@
     },
     {
       "id": "1.4.1.5c",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.return_problems",
       "prompt": {
         "en": "What goes wrong with returns, or lost and damaged parcels, if anything?"
+      },
+      "help_text": {
+        "en": "For example parcels that arrive broken or not at all, sizes that don't fit, or returns that cost you more than the sale. Say roughly how often it happens. If there's no trouble, say so."
       },
       "input": {
         "type": "long_text",
@@ -3034,11 +3232,14 @@
     },
     {
       "id": "1.4.1.6",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.local_delivery",
       "prompt": {
         "en": "Do you or your staff deliver products to local customers yourselves?"
+      },
+      "help_text": {
+        "en": "Yes if you, or someone on your payroll, take products to customers by car, by bike or on foot. A courier or delivery app doesn't count here."
       },
       "input": {
         "type": "boolean"
@@ -3086,11 +3287,14 @@
     },
     {
       "id": "1.4.1.6a",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.local_delivery_problems",
       "prompt": {
         "en": "What are the main problems with local delivery?"
+      },
+      "help_text": {
+        "en": "For example long routes, nobody at home, petrol costs or orders that all come at once. If it runs smoothly, say so."
       },
       "input": {
         "type": "long_text",
@@ -3151,11 +3355,14 @@
     },
     {
       "id": "1.4.2.2",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.delivery_steps",
       "prompt": {
         "en": "Walk me through how a service is delivered, from first contact to finish."
+      },
+      "help_text": {
+        "en": "Tell it step by step, as it went with your last customer: how they reached you, what was agreed, what you did, how they paid. Five or six short steps are enough. If you do different kinds of work, take the most common one."
       },
       "input": {
         "type": "long_text"
@@ -3170,11 +3377,14 @@
     },
     {
       "id": "1.4.2.3",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.uses_booking",
       "prompt": {
         "en": "Do customers book appointments?"
+      },
+      "help_text": {
+        "en": "Yes if customers agree a day and time with you before they come or you go, whether by phone, message or online. No if they just walk in, or you start when you're free."
       },
       "input": {
         "type": "boolean"
@@ -3194,11 +3404,14 @@
     },
     {
       "id": "1.4.2.3a",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "service.booking_tool",
       "prompt": {
         "en": "How do customers book, and with which tool?"
+      },
+      "help_text": {
+        "en": "Say how the booking reaches you and where you write it down. For example \"they call and I put it in a paper diary\", or \"online, with Booksy\"."
       },
       "input": {
         "type": "text",
@@ -3214,11 +3427,14 @@
     },
     {
       "id": "1.4.2.3b",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.capacity_per_week",
       "prompt": {
         "en": "How many appointments can you handle per week?"
+      },
+      "help_text": {
+        "en": "The most you could take in a normal week with the people you have now, not how many you usually get. For example, 6 a day on 5 days is 30."
       },
       "input": {
         "type": "number",
@@ -3234,11 +3450,14 @@
     },
     {
       "id": "1.4.2.3c",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "service.no_show_rate",
       "prompt": {
         "en": "How much of a problem are no-shows and late cancellations, if at all?"
+      },
+      "help_text": {
+        "en": "A no-show is a customer who books and doesn't come, or says so too late for you to give the time to someone else. A rough count helps, for example \"about 2 a week\". If it hardly ever happens, say so."
       },
       "input": {
         "type": "long_text",
@@ -3299,14 +3518,14 @@
     },
     {
       "id": "1.4.2.4",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "service.key_person_dependency",
       "prompt": {
         "en": "How easily could someone else do the work for your customers if you were away?"
       },
       "help_text": {
-        "en": "This is one of the biggest risks in a service business."
+        "en": "Think of two weeks when you, or the person who does the work, can't come in. Would the customers still be served? If the work would simply stop, choose \"Nobody else could\": this is one of the biggest risks in a service business."
       },
       "input": {
         "type": "single_select",
@@ -3322,11 +3541,14 @@
     },
     {
       "id": "1.4.2.5",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.quality_process",
       "prompt": {
         "en": "How do you keep service quality consistent?"
+      },
+      "help_text": {
+        "en": "What you really do today so that every customer gets the same good work, whoever serves them. \"Complaint handling\" means there's an agreed way to put mistakes right. If there's nothing fixed, choose \"None\"."
       },
       "input": {
         "type": "multi_select",
@@ -3405,11 +3627,14 @@
     },
     {
       "id": "1.4.3.1",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.product_type",
       "prompt": {
         "en": "What kind of digital product is it?"
+      },
+      "help_text": {
+        "en": "What people get when they pay or sign up. \"SaaS\" is software used online for a regular fee, and \"Digital file\" is something they download once, such as an e-book. If you have several, take the main one, and if yours isn't digital, choose that."
       },
       "input": {
         "type": "single_select",
@@ -3440,11 +3665,14 @@
     },
     {
       "id": "1.4.3.2",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.stage",
       "prompt": {
         "en": "What stage is your digital product in?"
+      },
+      "help_text": {
+        "en": "How far the product itself is, not the whole business. A \"Prototype\" only shows how it would work, an \"MVP\" is a first simple version people can use, and \"Beta\" means invited users are testing it. \"Mature\" means it changes little and sells steadily."
       },
       "input": {
         "type": "single_select",
@@ -3460,11 +3688,14 @@
     },
     {
       "id": "1.4.3.4a",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.registered_users",
       "prompt": {
         "en": "How many people have signed up for your digital product?"
+      },
+      "help_text": {
+        "en": "Everyone who has created an account, free or paid, since the start. Visitors and newsletter readers don't count. If people buy without an account, count the buyers."
       },
       "input": {
         "type": "number",
@@ -3501,11 +3732,14 @@
     },
     {
       "id": "1.4.3.4b",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.paying_users",
       "prompt": {
         "en": "How many people pay for your digital product?"
+      },
+      "help_text": {
+        "en": "Only those who pay now, or have bought it if it's paid once. Leave out free accounts and free trials. A company that pays for ten people counts as one."
       },
       "input": {
         "type": "number",
@@ -3582,11 +3816,14 @@
     },
     {
       "id": "1.4.3.4c",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.churn_rate_monthly",
       "prompt": {
         "en": "Roughly what percentage of paying users cancel each month?"
+      },
+      "help_text": {
+        "en": "Of every 100 who were paying at the start of a month, how many had stopped by the end. For example, if 4 of 80 cancelled, enter 5. A rough figure is fine."
       },
       "input": {
         "type": "number",
@@ -3625,11 +3862,14 @@
     },
     {
       "id": "1.4.3.4d",
-      "version": 1,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.top_cancel_reason",
       "prompt": {
         "en": "Why do users usually cancel?"
+      },
+      "help_text": {
+        "en": "What people say when they leave, not what you suspect, if you've been able to ask. For example the price, a missing feature, or they only needed it once."
       },
       "input": {
         "type": "long_text",
@@ -3666,11 +3906,14 @@
     },
     {
       "id": "1.4.3.5a",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.tech_stack",
       "prompt": {
         "en": "What is your digital product built with, and where does it run?"
+      },
+      "help_text": {
+        "en": "The code, the platform or the builder it was made with, and the company it runs on. For example \"Next.js on Vercel\" or \"a course on Teachable\". If someone else built it and you don't know, choose \"Not sure\"."
       },
       "input": {
         "type": "text",
@@ -3699,11 +3942,14 @@
     },
     {
       "id": "1.4.3.5b",
-      "version": 2,
+      "version": 3,
       "section": "offers",
       "writes_to": "digital.blocking_issues",
       "prompt": {
         "en": "Which bugs or missing features are holding growth back, if any?"
+      },
+      "help_text": {
+        "en": "Faults or gaps that cost you customers: people leave, don't buy or ask for their money back because of them. Leave out small wishes. If nothing is in the way, say so."
       },
       "input": {
         "type": "long_text",
@@ -3732,14 +3978,14 @@
     },
     {
       "id": "4.1y",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.generates_revenue",
       "prompt": {
         "en": "Money is not coming into the business yet, correct?"
       },
       "help_text": {
-        "en": "Any sales at all, even if the business is not making a profit yet."
+        "en": "You said the business is at an early stage, so I expect no sales yet. If anyone has paid you, even once or a small amount, choose \"Money is coming in\". Your own savings, a loan or a grant don't count as sales."
       },
       "input": {
         "type": "single_select",
@@ -3781,14 +4027,14 @@
     },
     {
       "id": "4.1",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.generates_revenue",
       "prompt": {
         "en": "Is money coming into the business at the moment?"
       },
       "help_text": {
-        "en": "Any sales at all, even if the business is not making a profit yet."
+        "en": "Yes if customers are paying you these days, even if you're not making a profit yet. Loans, grants and your own savings don't count. Choose \"Previously\" if you used to have sales and they've stopped, and \"Not launched\" if you've never had any."
       },
       "input": {
         "type": "single_select",
@@ -3825,11 +4071,14 @@
     },
     {
       "id": "4.1a",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.monthly_revenue",
       "prompt": {
         "en": "Roughly how much do your sales bring in per month, before any costs?"
+      },
+      "help_text": {
+        "en": "Everything customers pay you in a normal month, before you take anything off. It's not your profit, and not what is left in the bank. If months differ a lot, take a recent ordinary one."
       },
       "input": {
         "type": "money",
@@ -3845,11 +4094,14 @@
     },
     {
       "id": "4.1b",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.order_count_monthly",
       "prompt": {
         "en": "How many separate sales or orders do you get per month?"
+      },
+      "help_text": {
+        "en": "Count each time someone pays, not each item. A customer who buys three things at once is one order, and one who buys on two different days is two."
       },
       "input": {
         "type": "number",
@@ -3865,11 +4117,14 @@
     },
     {
       "id": "4.1c",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.trend",
       "prompt": {
         "en": "Is revenue growing, stable or declining?"
+      },
+      "help_text": {
+        "en": "Compare the last few months with the same months a year ago, or with the months before if you're newer. One very good or very bad month isn't a trend. \"Stable\" means about the same."
       },
       "input": {
         "type": "single_select",
@@ -3885,11 +4140,14 @@
     },
     {
       "id": "4.1d",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.repeat_customer_rate",
       "prompt": {
         "en": "Roughly what percentage of customers buy from you again?"
+      },
+      "help_text": {
+        "en": "Of every 100 people who buy from you, how many come back and buy another time. If it's about one in three, enter 33. Paying in instalments isn't buying again."
       },
       "input": {
         "type": "number",
@@ -3907,14 +4165,14 @@
     },
     {
       "id": "4.1e",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.best_worst_month",
       "prompt": {
         "en": "Which months brought in the most and the least money, and roughly how much each?"
       },
       "help_text": {
-        "en": "This gives me two points to work from even without full records."
+        "en": "Take the last 12 months and name the strongest and the weakest, with a rough amount for each. For example \"December about 90,000, February about 30,000\". It gives me two points to work from, even without full records."
       },
       "input": {
         "type": "long_text",
@@ -3930,11 +4188,14 @@
     },
     {
       "id": "4.1f",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.seasonality",
       "prompt": {
         "en": "How much do your sales change with the seasons?"
+      },
+      "help_text": {
+        "en": "Whether some parts of the year always sell more, such as summer, Christmas or the start of school. \"Mild\" means you notice it, \"Strong\" means you have to plan for it, and \"Highly seasonal\" means a few months bring in most of the year's money."
       },
       "input": {
         "type": "single_select",
@@ -3950,11 +4211,14 @@
     },
     {
       "id": "4.1n1",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.pre_launch.blocking_items",
       "prompt": {
         "en": "What still has to happen before sales can come in?"
+      },
+      "help_text": {
+        "en": "What is still missing before the first customer can pay you: a permit, a website, stock, a price list or a place. List what really stops you, not everything that would be nice to have."
       },
       "input": {
         "type": "long_text"
@@ -3979,11 +4243,14 @@
     },
     {
       "id": "4.1n2",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.pre_launch.acquisition_plan",
       "prompt": {
         "en": "How do you plan to get your first customers?"
+      },
+      "help_text": {
+        "en": "How the first ten people will hear about you, and why they'd buy. For example friends, a local group, ads or a market stall. If you have no plan yet, say so."
       },
       "input": {
         "type": "long_text",
@@ -4009,11 +4276,14 @@
     },
     {
       "id": "4.1p",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.stopped_reason",
       "prompt": {
         "en": "Why did the business stop making money?"
+      },
+      "help_text": {
+        "en": "What happened, in your own words: customers stopped coming, costs were too high, you were ill, a supplier closed. There's no wrong answer, and it helps me not to suggest the same thing again."
       },
       "input": {
         "type": "long_text"
@@ -4028,11 +4298,14 @@
     },
     {
       "id": "4.2a",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.payment.methods",
       "prompt": {
         "en": "Which ways of paying do you accept?"
+      },
+      "help_text": {
+        "en": "Choose every way a customer can pay you today. \"Deposits\" means part of the price in advance, and \"Invoice terms\" means they get an invoice and pay later. \"Online payment\" means paying on a website or through a payment link."
       },
       "input": {
         "type": "multi_select",
@@ -4101,11 +4374,14 @@
     },
     {
       "id": "4.2b",
-      "version": 2,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.payment.provider",
       "prompt": {
         "en": "Which company processes your online payments?"
+      },
+      "help_text": {
+        "en": "The company that takes the money when someone pays online and then sends it to your bank. It isn't the bank itself. If you use several, choose the one most of the money goes through."
       },
       "input": {
         "type": "single_select",
@@ -4122,11 +4398,14 @@
     },
     {
       "id": "4.2c",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.payment.refund_policy",
       "prompt": {
         "en": "What is your refund policy?"
+      },
+      "help_text": {
+        "en": "What you do when a customer wants their money back: until when, for what, and who pays for the return. If you've never written it down, say what you usually do."
       },
       "input": {
         "type": "long_text",
@@ -4142,11 +4421,14 @@
     },
     {
       "id": "4.3a",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.price_history",
       "prompt": {
         "en": "Have you changed your prices? What changed and why?"
+      },
+      "help_text": {
+        "en": "Only the prices you ask from customers, not what you pay suppliers. For example \"haircuts went up from 25 to 30 last spring because the rent rose\". If you've never changed them, say so."
       },
       "input": {
         "type": "long_text",
@@ -4162,11 +4444,14 @@
     },
     {
       "id": "4.3b",
-      "version": 1,
+      "version": 2,
       "section": "revenue",
       "writes_to": "revenue.price_confidence",
       "prompt": {
         "en": "Do you feel your prices are too low, too high, or about right?"
+      },
+      "help_text": {
+        "en": "Your own feeling is enough. A hint: if almost nobody says no, they may be too low, and if many leave after hearing the price, they may be too high."
       },
       "input": {
         "type": "single_select",
@@ -4205,14 +4490,14 @@
     },
     {
       "id": "5.1",
-      "version": 2,
+      "version": 3,
       "section": "costs",
       "writes_to": "costs.fixed_monthly",
       "prompt": {
         "en": "What does the business pay every month regardless of sales?"
       },
       "help_text": {
-        "en": "Rent, salaries, software, insurance, loans, subscriptions and so on."
+        "en": "What you'd have to pay even in a month with no sales, one row each: rent, salaries, software, insurance, loans, subscriptions. If you pay something once a year, enter it and choose how often. Leave out goods you buy to sell."
       },
       "input": {
         "type": "entity_list",
@@ -4225,14 +4510,14 @@
     },
     {
       "id": "5.2",
-      "version": 2,
+      "version": 3,
       "section": "costs",
       "writes_to": "costs.variable",
       "prompt": {
         "en": "Besides what each product or service costs you, which costs go up when you sell more, such as card fees or packaging?"
       },
       "help_text": {
-        "en": "Leave out anything already in the cost you gave per product."
+        "en": "Costs that come with each sale: the card fee, the box, the postage, a sales commission. For a percentage fee, use the share field. Leave out anything already in the cost you gave per product."
       },
       "input": {
         "type": "entity_list",
@@ -4245,14 +4530,14 @@
     },
     {
       "id": "5.3a",
-      "version": 3,
+      "version": 4,
       "section": "costs",
       "writes_to": "costs.gross_margin",
       "prompt": {
         "en": "What percentage of each sale is left after the direct cost of what you sold?"
       },
       "help_text": {
-        "en": "This is your gross profit margin. Leave out fixed costs such as rent. If you have never worked it out, choose \"Not sure\"."
+        "en": "This is your gross profit margin: what is left after the goods or the work itself, before rent and other fixed costs. If you sell for 100 and it cost you 60, enter 40. If you've never worked it out, choose \"Not sure\"."
       },
       "input": {
         "type": "number",
@@ -4270,11 +4555,14 @@
     },
     {
       "id": "5.3b",
-      "version": 2,
+      "version": 3,
       "section": "costs",
       "writes_to": "costs.cash_flow_problems",
       "prompt": {
         "en": "Do you sometimes run short of money, or do customers pay you late?"
+      },
+      "help_text": {
+        "en": "Yes if at times there isn't enough in the bank to pay a bill on the day, or you often wait for money customers owe you. It can happen to a profitable business too. Once in many years doesn't count."
       },
       "input": {
         "type": "boolean",
@@ -4290,14 +4578,14 @@
     },
     {
       "id": "5.3c",
-      "version": 3,
+      "version": 4,
       "section": "costs",
       "writes_to": "costs.debt",
       "prompt": {
         "en": "How much does the business still owe on loans, credit or investor money to pay back?"
       },
       "help_text": {
-        "en": "Enter 0 if there is none. Loans, credit lines, buy-now-pay-later on stock, investor money to repay."
+        "en": "The whole amount still to be paid back, not the monthly instalment. Count loans, credit lines, stock bought on credit and investor money you have to return. Enter 0 if there is none."
       },
       "input": {
         "type": "money",
@@ -4309,11 +4597,14 @@
     },
     {
       "id": "5.3d",
-      "version": 1,
+      "version": 2,
       "section": "costs",
       "writes_to": "costs.biggest_leak",
       "prompt": {
         "en": "Where do you think money is being wasted?"
+      },
+      "help_text": {
+        "en": "Money that goes out and brings little back: a subscription nobody uses, ads that don't sell, goods thrown away. Your suspicion is enough, you don't have to prove it."
       },
       "input": {
         "type": "long_text",
@@ -4378,14 +4669,14 @@
     },
     {
       "id": "5.3f",
-      "version": 1,
+      "version": 2,
       "section": "costs",
       "writes_to": "costs.cash_buffer",
       "prompt": {
         "en": "What's the least you'd want in the account at any time?"
       },
       "help_text": {
-        "en": "Your safety margin. I flag the first week the cautious end of the 13-week forecast dips under it. It's a planning aid: I never move, pay or collect money."
+        "en": "Your safety margin: the amount below which you'd start to worry. I warn you about the first week the careful end of the 13-week forecast goes under it. I never move, pay or collect money."
       },
       "input": {
         "type": "money",
@@ -4410,11 +4701,14 @@
     },
     {
       "id": "5.4",
-      "version": 1,
+      "version": 2,
       "section": "costs",
       "writes_to": "assets.financial_documents",
       "prompt": {
         "en": "Can you upload any financial records? Revenue reports, a profit and loss statement, or a pricing sheet."
+      },
+      "help_text": {
+        "en": "Any file with real figures helps, even an old one or a photo of a page. A profit and loss statement is the yearly summary of what came in and what went out, and your accountant can give you one. If you have nothing, skip this one."
       },
       "input": {
         "type": "file",
@@ -4430,11 +4724,14 @@
     },
     {
       "id": "6.1a",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.type",
       "prompt": {
         "en": "Do you sell to consumers, to businesses, or both?"
+      },
+      "help_text": {
+        "en": "Consumers are people buying for themselves or their family. Businesses are companies, shops, offices and institutions buying for their work. Choose \"Both\" if each brings in a real part of your sales."
       },
       "input": {
         "type": "single_select",
@@ -4447,11 +4744,14 @@
     },
     {
       "id": "6.1b",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.main_problem_solved",
       "prompt": {
         "en": "What problem are customers trying to solve when they come to you?"
+      },
+      "help_text": {
+        "en": "Not what you sell, but why they need it. People don't want a drill, they want a hole in the wall. For example: \"Their car has to be ready by Monday\" or \"They don't have time to cook\"."
       },
       "input": {
         "type": "long_text"
@@ -4462,11 +4762,14 @@
     },
     {
       "id": "6.1c",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.objections",
       "prompt": {
         "en": "What might make people hesitate before buying from you?"
+      },
+      "help_text": {
+        "en": "What they ask or worry about just before they decide: the price, whether it works, whether they can trust you, how long it takes. Think of someone who nearly bought and didn't."
       },
       "input": {
         "type": "long_text",
@@ -4478,11 +4781,14 @@
     },
     {
       "id": "6.1d",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.demographics",
       "prompt": {
         "en": "Describe your typical customer. Age, location, anything relevant."
+      },
+      "help_text": {
+        "en": "Picture the person you see most often, not everyone who has ever bought. For example: \"Women of 30 to 45 with small children, living within a few kilometres.\" Leave out names."
       },
       "input": {
         "type": "long_text",
@@ -4498,11 +4804,14 @@
     },
     {
       "id": "6.1e",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.b2b_profile",
       "prompt": {
         "en": "What kind of companies do you sell to, and who there decides to buy?"
+      },
+      "help_text": {
+        "en": "Say what kind of company, how big, and whose yes you need. For example: \"Small restaurants with one or two places, and the owner decides.\" The person who writes to you isn't always the one who decides."
       },
       "input": {
         "type": "long_text",
@@ -4518,14 +4827,14 @@
     },
     {
       "id": "6.1f",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.win_rate",
       "prompt": {
         "en": "Of the deals you go after with other businesses, roughly what percentage do you win?"
       },
       "help_text": {
-        "en": "A rough share is fine: if you win about one in four, that's 25. Your pipeline uses it to weigh open deals until it has enough closed ones of its own to measure."
+        "en": "A deal is one possible sale to a company: an offer you sent or a talk you started. If you win about one in four, that's 25. A rough share is fine: your pipeline uses it until it has enough closed deals of its own to measure."
       },
       "input": {
         "type": "number",
@@ -4588,11 +4897,14 @@
     },
     {
       "id": "6.2",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.segments",
       "prompt": {
         "en": "Which clearly different types of customer do you serve, or plan to serve, if any?"
+      },
+      "help_text": {
+        "en": "Groups that buy different things or for different reasons, one row each. For example \"brides\" and \"weekly regulars\" for a hairdresser. If all your customers are much alike, one row is enough."
       },
       "input": {
         "type": "entity_list",
@@ -4605,11 +4917,14 @@
     },
     {
       "id": "6.3a",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.discovery_path",
       "prompt": {
         "en": "How do customers usually find you?"
+      },
+      "help_text": {
+        "en": "Where they first hear about you: a friend, Google, Instagram, a sign on the street. If you don't know, think of your last five customers. It's not about where they pay."
       },
       "input": {
         "type": "long_text"
@@ -4677,11 +4992,14 @@
     },
     {
       "id": "6.3b",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.decision_time",
       "prompt": {
         "en": "How long do customers usually take to decide to buy?"
+      },
+      "help_text": {
+        "en": "The time from first asking about it to paying. For example \"a few minutes\", \"about a week\" or \"two or three months\"."
       },
       "input": {
         "type": "text",
@@ -4697,11 +5015,14 @@
     },
     {
       "id": "6.3c",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.refers_others",
       "prompt": {
         "en": "Do customers recommend you to others?"
+      },
+      "help_text": {
+        "en": "Yes if new customers tell you that someone sent them, even now and then. A discount for bringing a friend isn't needed. If you've never asked, choose \"Not sure\"."
       },
       "input": {
         "type": "boolean",
@@ -4717,14 +5038,14 @@
     },
     {
       "id": "6.4",
-      "version": 1,
+      "version": 2,
       "section": "customers",
       "writes_to": "customers.has_contact_database",
       "prompt": {
         "en": "Do you keep a list of customer contacts anywhere?"
       },
       "help_text": {
-        "en": "Even a spreadsheet counts."
+        "en": "Yes if names with an email or phone number are kept in one place: a spreadsheet, a booking tool, your shop system or a notebook. Followers on social media don't count, because you can't write to them all yourself."
       },
       "input": {
         "type": "boolean"
@@ -4739,11 +5060,14 @@
     },
     {
       "id": "6.4a",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.contact_count",
       "prompt": {
         "en": "Roughly how many people are on your contact list?"
+      },
+      "help_text": {
+        "en": "Count the people you could write to or call, each one once. If you have several lists, add them up roughly."
       },
       "input": {
         "type": "number",
@@ -4759,14 +5083,14 @@
     },
     {
       "id": "6.4b",
-      "version": 2,
+      "version": 3,
       "section": "customers",
       "writes_to": "customers.marketing_consent_status",
       "prompt": {
         "en": "Have the people on your contact list agreed to get marketing emails from you?"
       },
       "help_text": {
-        "en": "This matters legally before anything is sent."
+        "en": "This matters legally before anything is sent. \"They clearly agreed\" means they said yes to marketing emails, for example by ticking a box. Buying from you or giving you their address isn't the same: that is only implied."
       },
       "input": {
         "type": "single_select",
@@ -4782,11 +5106,14 @@
     },
     {
       "id": "7.1",
-      "version": 2,
+      "version": 3,
       "section": "channels",
       "writes_to": "channels",
       "prompt": {
         "en": "Which channels do you sell through, such as your website, a shop or social media?"
+      },
+      "help_text": {
+        "en": "Every place or way people buy from you, one row each: your website, the shop, a marketplace, the phone. A page where you only post and nobody orders isn't one, unless buyers come to you from it."
       },
       "input": {
         "type": "entity_list",
@@ -4856,11 +5183,14 @@
     },
     {
       "id": "7.3a",
-      "version": 2,
+      "version": 3,
       "section": "channels",
       "writes_to": "channels.primary_id",
       "prompt": {
         "en": "Which of your sales channels brings in the most sales?"
+      },
+      "help_text": {
+        "en": "The one that brings in the most, whatever effort or ads it takes. If one has more orders and another more money, take the one with more money."
       },
       "input": {
         "type": "single_select",
@@ -4876,11 +5206,14 @@
     },
     {
       "id": "7.3b",
-      "version": 2,
+      "version": 3,
       "section": "channels",
       "writes_to": "channels.underperforming_id",
       "prompt": {
         "en": "Which of your sales channels sells less than it should?"
+      },
+      "help_text": {
+        "en": "The one that should do better for the time or money you put into it. For example a website with many visitors and few orders. If each does what you expect, skip this one."
       },
       "input": {
         "type": "single_select",
@@ -4897,11 +5230,14 @@
     },
     {
       "id": "7.4",
-      "version": 1,
+      "version": 2,
       "section": "channels",
       "writes_to": "channels.sales_process",
       "prompt": {
         "en": "What happens between someone first hearing about you and actually paying?"
+      },
+      "help_text": {
+        "en": "The path of a usual customer, step by step. For example: \"They see a post, write to me, I send a price, they pay a deposit.\" Say also where people tend to drop out, if you know."
       },
       "input": {
         "type": "long_text"
@@ -4969,11 +5305,14 @@
     },
     {
       "id": "7.5",
-      "version": 1,
+      "version": 2,
       "section": "channels",
       "writes_to": "channels.sales_assets",
       "prompt": {
         "en": "Do you use any sales materials? Scripts, proposals, price lists, landing pages, testimonials."
+      },
+      "help_text": {
+        "en": "Anything ready-made that helps you sell, or \"None\". \"Scripts\" are set sentences for a call or a message, and \"Landing pages\" are web pages made for one offer. \"Testimonials\" are words from happy customers."
       },
       "input": {
         "type": "multi_select",
@@ -4986,11 +5325,14 @@
     },
     {
       "id": "8.1",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.advertising_status",
       "prompt": {
         "en": "Do you run paid advertising?"
+      },
+      "help_text": {
+        "en": "Ads you pay for: on Facebook, Google or TikTok, in a newspaper or on a poster. Your own free posts don't count. Choose \"Previously\" if you've stopped."
       },
       "input": {
         "type": "single_select",
@@ -5008,11 +5350,14 @@
     },
     {
       "id": "8.1a",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.monthly_ad_spend",
       "prompt": {
         "en": "How much do you spend on ads per month?"
+      },
+      "help_text": {
+        "en": "What you pay the platforms in a normal month, all of them together. Leave out what you pay a person or an agency for making or running the ads. If it changes, take the last month."
       },
       "input": {
         "type": "money",
@@ -5028,14 +5373,14 @@
     },
     {
       "id": "8.1i",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.monthly_ad_ceiling",
       "prompt": {
         "en": "What's the most you'd want to spend on ads in a month?"
       },
       "help_text": {
-        "en": "A ceiling, not a target. ScaleX never proposes raising an ad budget past it."
+        "en": "A ceiling, not a target: it doesn't mean you'll spend it. ScaleX never proposes raising an ad budget past it."
       },
       "input": {
         "type": "money",
@@ -5051,11 +5396,14 @@
     },
     {
       "id": "8.1b",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.ad_platforms",
       "prompt": {
         "en": "Which platforms do you advertise on, or did you advertise on before?"
+      },
+      "help_text": {
+        "en": "Choose every place where you have paid for ads, now or earlier. The free things on the list, such as \"SEO\" (being found on Google without paying) or \"Organic social\" (your own posts), count if you've worked on them."
       },
       "input": {
         "type": "multi_select",
@@ -5071,11 +5419,14 @@
     },
     {
       "id": "8.1c",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.cost_per_purchase",
       "prompt": {
         "en": "Roughly what does it cost you to get one sale from ads?"
+      },
+      "help_text": {
+        "en": "What you spent on ads, divided by the sales that came from them. If you spent 300 and got 10 sales, that's 30. Don't add what the product itself costs you."
       },
       "input": {
         "type": "money",
@@ -5136,11 +5487,14 @@
     },
     {
       "id": "8.1d",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.past_ad_result",
       "prompt": {
         "en": "What happened when you advertised before, and why did you stop?"
+      },
+      "help_text": {
+        "en": "Say where you advertised, roughly what you spent and what came of it. \"I don't know if it worked\" is a useful answer too. Then say why you stopped: the money, the time or the results."
       },
       "input": {
         "type": "long_text"
@@ -5155,14 +5509,14 @@
     },
     {
       "id": "8.1e",
-      "version": 3,
+      "version": 4,
       "section": "marketing",
       "writes_to": "marketing.creates_content",
       "prompt": {
         "en": "Do you post anything online for the business, such as photos, videos or articles?"
       },
       "help_text": {
-        "en": "Social media, video, a blog, a newsletter — anything you publish yourself."
+        "en": "Yes if you, or someone for you, publish anything: on social media, in a video, a blog or a newsletter. How often doesn't matter here. Paid ads and your product pages don't count."
       },
       "input": {
         "type": "boolean"
@@ -5177,11 +5531,14 @@
     },
     {
       "id": "8.1f",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.content_frequency",
       "prompt": {
         "en": "How often do you post?"
+      },
+      "help_text": {
+        "en": "Your real rhythm over the last two or three months, not the plan. Count all your pages together. \"Irregular\" means a few posts at once and then nothing for a while."
       },
       "input": {
         "type": "single_select",
@@ -5197,11 +5554,14 @@
     },
     {
       "id": "8.1g",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.best_performing_content",
       "prompt": {
         "en": "Which of your posts got the best response so far?"
+      },
+      "help_text": {
+        "en": "The one that got the most comments, messages or sales, not only likes. Say what it showed and where you posted it. For example: \"A video of us packing an order, on TikTok.\""
       },
       "input": {
         "type": "long_text",
@@ -5230,11 +5590,14 @@
     },
     {
       "id": "8.1h",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.social_accounts",
       "prompt": {
         "en": "Which social media accounts does the business have, if any? Please include their names."
+      },
+      "help_text": {
+        "en": "Write the platform and the name of each, for example \"Instagram @annasbakery, Facebook Anna's Bakery\". Only the pages of the business, not your private ones. If there are none, write \"none\"."
       },
       "input": {
         "type": "text",
@@ -5246,11 +5609,14 @@
     },
     {
       "id": "8.2a",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.brand.has_assets",
       "prompt": {
         "en": "Do you have both a logo and brand colours?"
+      },
+      "help_text": {
+        "en": "Yes only if you have both: a logo as a file, and one or two colours you always use. If you have just one of them, choose no."
       },
       "input": {
         "type": "boolean"
@@ -5261,11 +5627,14 @@
     },
     {
       "id": "8.2b",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.brand.main_promise",
       "prompt": {
         "en": "If you had one sentence to tell someone why to choose you, what would it be?"
+      },
+      "help_text": {
+        "en": "What you'd say to a customer who is also looking at someone else. Something true that you can keep, for example \"We come the same day or you don't pay\". It doesn't need to be a slogan."
       },
       "input": {
         "type": "long_text"
@@ -5276,11 +5645,14 @@
     },
     {
       "id": "8.2c",
-      "version": 1,
+      "version": 2,
       "section": "marketing",
       "writes_to": "marketing.brand.desired_feeling",
       "prompt": {
         "en": "What should customers feel about the brand?"
+      },
+      "help_text": {
+        "en": "The feeling you want people to be left with, in a few words. For example \"calm and safe\" or \"fun, not serious\". It decides how your texts and pictures should sound and look."
       },
       "input": {
         "type": "long_text",
@@ -5292,11 +5664,14 @@
     },
     {
       "id": "8.2d",
-      "version": 3,
+      "version": 4,
       "section": "marketing",
       "writes_to": "marketing.brand.public_face",
       "prompt": {
         "en": "Who appears as the face of the business in photos and videos, if anyone?"
+      },
+      "help_text": {
+        "en": "The person people see and get to know: you, a colleague or a hired presenter. If only products are shown, write \"nobody\"."
       },
       "input": {
         "type": "text",
@@ -5308,11 +5683,14 @@
     },
     {
       "id": "8.3a",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.collects_leads",
       "prompt": {
         "en": "Do you collect contact details from people who are interested but haven't bought yet?"
+      },
+      "help_text": {
+        "en": "Yes if you write down who asked, or have a form, a sign-up or a \"tell me when it's back\" list. No if you answer them and their details are lost afterwards."
       },
       "input": {
         "type": "boolean"
@@ -5323,11 +5701,14 @@
     },
     {
       "id": "8.3b",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.has_reviews",
       "prompt": {
         "en": "Where can people read reviews or testimonials about you, if anywhere?"
+      },
+      "help_text": {
+        "en": "Name every place, for example Google, Facebook, Booking or your own website. Reviews on the marketplace where you sell count too. If there are none yet, write \"none\"."
       },
       "input": {
         "type": "text",
@@ -5396,11 +5777,14 @@
     },
     {
       "id": "9.1y",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.status",
       "prompt": {
         "en": "The business is not open yet, correct?"
+      },
+      "help_text": {
+        "en": "You said the business is at an early stage, so I expect it isn't open yet. \"Open\" means a customer could buy or book today. If that's already so, choose \"It is open\"."
       },
       "input": {
         "type": "single_select",
@@ -5438,11 +5822,14 @@
     },
     {
       "id": "9.1z",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.status",
       "prompt": {
         "en": "The business is paused at the moment, correct?"
+      },
+      "help_text": {
+        "en": "You said the business is paused, so I'm checking that nothing is being sold now. If customers can buy again, choose \"It is open\". If it closes every year for part of the year, choose \"It opens only in season\"."
       },
       "input": {
         "type": "single_select",
@@ -5470,11 +5857,14 @@
     },
     {
       "id": "9.1",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.status",
       "prompt": {
         "en": "Is the business operating normally right now?"
+      },
+      "help_text": {
+        "en": "\"Normally\" means customers can buy or book as usual today. \"Seasonal\" means it closes every year for part of the year. \"Temporarily closed\" is a short break with a planned return, and \"Paused\" is when you don't know yet when you'll open again."
       },
       "input": {
         "type": "single_select",
@@ -5515,11 +5905,14 @@
     },
     {
       "id": "9.1a",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.daily_workflow",
       "prompt": {
         "en": "Describe a normal working day in the business."
+      },
+      "help_text": {
+        "en": "Take an ordinary day, not the best or the worst, and tell it from opening to closing. Who does what, and when is it busy? Five or six short sentences are enough."
       },
       "input": {
         "type": "long_text"
@@ -5534,11 +5927,14 @@
     },
     {
       "id": "9.1b",
-      "version": 2,
+      "version": 3,
       "section": "operations",
       "writes_to": "operations.most_time_consuming",
       "prompt": {
         "en": "What work takes up the most time in the business each week?"
+      },
+      "help_text": {
+        "en": "The task that takes the most hours if you add up the week, everyone's time together. For example answering messages, driving, cleaning up or paperwork. It isn't about which one is the most important."
       },
       "input": {
         "type": "long_text"
@@ -5576,11 +5972,14 @@
     },
     {
       "id": "9.1c",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.breaks_most_often",
       "prompt": {
         "en": "What goes wrong most often?"
+      },
+      "help_text": {
+        "en": "The thing that keeps going wrong, not the biggest thing that ever did. For example late deliveries, double bookings or a machine that stops. If nothing comes to mind, choose \"Not sure\"."
       },
       "input": {
         "type": "long_text",
@@ -5649,11 +6048,14 @@
     },
     {
       "id": "9.2",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.staff",
       "prompt": {
         "en": "Who works in the business and what do they do?"
+      },
+      "help_text": {
+        "en": "One row for each person, or for each job if several people do the same one. Include yourself, and freelancers who work with you regularly. You can write the job instead of the name."
       },
       "input": {
         "type": "entity_list",
@@ -5670,11 +6072,14 @@
     },
     {
       "id": "9.2b",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.owner_role",
       "prompt": {
         "en": "What do you personally spend most of your time on?"
+      },
+      "help_text": {
+        "en": "What your own week is mostly spent on, even if it isn't what you should be doing. For example serving customers, managing people or bookkeeping."
       },
       "input": {
         "type": "long_text"
@@ -5692,11 +6097,14 @@
     },
     {
       "id": "9.3a",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.support_channels",
       "prompt": {
         "en": "How do customers contact you when they have a problem?"
+      },
+      "help_text": {
+        "en": "Choose every way that a customer really uses to reach you, not only the one you prefer. \"Contact form\" is the one on your website. If there's no way yet, choose \"None\"."
       },
       "input": {
         "type": "multi_select",
@@ -5766,11 +6174,14 @@
     },
     {
       "id": "9.3b",
-      "version": 2,
+      "version": 3,
       "section": "operations",
       "writes_to": "operations.has_support_process",
       "prompt": {
         "en": "Do you have a set way of answering customer questions?"
+      },
+      "help_text": {
+        "en": "Yes if it's agreed who answers, where and how fast, or if you have ready answers to common questions. No if whoever sees the message answers as they think best."
       },
       "input": {
         "type": "boolean"
@@ -5838,11 +6249,14 @@
     },
     {
       "id": "9.3c",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.common_questions",
       "prompt": {
         "en": "What do customers ask about most often?"
+      },
+      "help_text": {
+        "en": "The questions you've answered so often that you know the answer by heart. For example \"Are you open on Sunday?\" or \"How long does delivery take?\". Two or three are enough."
       },
       "input": {
         "type": "long_text",
@@ -5911,11 +6325,14 @@
     },
     {
       "id": "9.3d",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.common_complaints",
       "prompt": {
         "en": "What do customers complain about most often?"
+      },
+      "help_text": {
+        "en": "What they're unhappy about, even if you think they're wrong. For example waiting, quality, price or no reply. If you hardly get any, say so."
       },
       "input": {
         "type": "long_text",
@@ -5931,11 +6348,14 @@
     },
     {
       "id": "9.4a",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.has_sops",
       "prompt": {
         "en": "Are any of your processes written down as instructions or checklists?"
+      },
+      "help_text": {
+        "en": "Yes if at least one job is written down so that a new person could follow it, on paper or on a screen. No if everything is in your head or you explain it each time."
       },
       "input": {
         "type": "boolean"
@@ -5973,11 +6393,14 @@
     },
     {
       "id": "9.4b",
-      "version": 1,
+      "version": 2,
       "section": "operations",
       "writes_to": "operations.most_stressful_process",
       "prompt": {
         "en": "Which part of running the business causes you the most stress?"
+      },
+      "help_text": {
+        "en": "The one you put off, or that keeps you awake. It can be small, for example invoices, staff rotas or angry customers. It doesn't have to be the one that takes the most time."
       },
       "input": {
         "type": "long_text",
@@ -6016,14 +6439,14 @@
     },
     {
       "id": "10.1",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.tools",
       "prompt": {
         "en": "Which tools and software do you use to run the business?"
       },
       "help_text": {
-        "en": "Website, payments, accounting, bookings, email, spreadsheets, anything."
+        "en": "Name every program, app and website you use for work, even the free ones. Website, payments, accounting, bookings, email and spreadsheets all count. The brand names help the most, for example \"Shopify, Excel, Gmail\"."
       },
       "input": {
         "type": "long_text",
@@ -6035,11 +6458,14 @@
     },
     {
       "id": "10.1b",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.categories_covered",
       "prompt": {
         "en": "Which of these areas do you already have a tool for?"
+      },
+      "help_text": {
+        "en": "Choose an area if something does that job today, even a simple or free tool. \"CRM\" is where you keep your customers and what you've talked about. \"Analytics\" shows who visits your website."
       },
       "input": {
         "type": "multi_select",
@@ -6051,14 +6477,14 @@
     },
     {
       "id": "10.1c",
-      "version": 2,
+      "version": 3,
       "section": "tooling",
       "writes_to": "tooling.has_automations",
       "prompt": {
         "en": "Does anything in the business already run automatically?"
       },
       "help_text": {
-        "en": "Automatic emails, order syncing, scheduled posts, anything that runs on its own."
+        "en": "Yes if something happens without anyone pressing a button. For example a booking reminder, a \"thank you for your order\" email or posts that go out at a set time. One is enough."
       },
       "input": {
         "type": "boolean"
@@ -6069,11 +6495,14 @@
     },
     {
       "id": "10.2",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.manual_tasks",
       "prompt": {
         "en": "Which of these do you still do by hand?"
+      },
+      "help_text": {
+        "en": "Choose what a person has to do each time, even if it takes only a minute. \"Data entry\" means typing the same thing from one place into another. Leave out what a tool already does for you."
       },
       "input": {
         "type": "multi_select",
@@ -6112,11 +6541,14 @@
     },
     {
       "id": "10.3",
-      "version": 1,
+      "version": 2,
       "section": "tooling",
       "writes_to": "tooling.automate_first",
       "prompt": {
         "en": "If one task could disappear tomorrow, which would it be?"
+      },
+      "help_text": {
+        "en": "The task you'd be happiest never to do again. Name one, and say how often you do it. It can be boring, slow or just annoying."
       },
       "input": {
         "type": "long_text"
@@ -6154,11 +6586,14 @@
     },
     {
       "id": "10.4a",
-      "version": 2,
+      "version": 3,
       "section": "tooling",
       "writes_to": "tooling.data_tracked",
       "prompt": {
         "en": "Which numbers do you keep track of, such as sales or costs, and where do you keep them?"
+      },
+      "help_text": {
+        "en": "What you write down or look at regularly, and in what. For example \"daily takings in a notebook, costs in Excel\". Figures that only your accountant keeps count too: just say so."
       },
       "input": {
         "type": "long_text",
@@ -6197,11 +6632,14 @@
     },
     {
       "id": "10.4b",
-      "version": 2,
+      "version": 3,
       "section": "tooling",
       "writes_to": "tooling.data_exportable",
       "prompt": {
         "en": "Could you save the numbers you track as a file, such as a spreadsheet, and upload it to ScaleX?"
+      },
+      "help_text": {
+        "en": "Yes if they are in a program that can save or download them as a file, or you could type them into a spreadsheet. No if they exist only on paper. I'm only asking if it's possible: nothing has to be uploaded now."
       },
       "input": {
         "type": "boolean",
@@ -6216,11 +6654,14 @@
     },
     {
       "id": "11.1a",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.entity_type",
       "prompt": {
         "en": "Under what legal form is the business registered?"
+      },
+      "help_text": {
+        "en": "How the business stands in the official register. A \"Sole trader\" is one person working in their own name, while an \"LLC or Ltd\" is a company separate from its owners. Names differ by country, so choose the closest, or \"Not sure\" if you'd have to look it up."
       },
       "input": {
         "type": "single_select",
@@ -6233,11 +6674,14 @@
     },
     {
       "id": "11.1b",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.vat_status",
       "prompt": {
         "en": "Is the business registered for VAT?"
+      },
+      "help_text": {
+        "en": "VAT is the tax added to the price that a registered business pays on to the state. Exempt means your kind of work is free of it, and below the limit means your sales are too small to have to register. Your invoices or your accountant can tell you."
       },
       "input": {
         "type": "single_select",
@@ -6277,11 +6721,14 @@
     },
     {
       "id": "11.1c",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.required_licences",
       "prompt": {
         "en": "Which licences, permits or insurance does the business need to operate, if any?"
+      },
+      "help_text": {
+        "en": "Papers without which you're not allowed to work, or insurance you're required to have. For example a food permit, a trade licence or liability insurance. List those you have and those still missing."
       },
       "input": {
         "type": "long_text",
@@ -6293,11 +6740,14 @@
     },
     {
       "id": "11.1d",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.has_privacy_policy",
       "prompt": {
         "en": "Are your terms and conditions and your privacy policy both published online?"
+      },
+      "help_text": {
+        "en": "Terms and conditions say how buying from you works. A privacy policy says what you do with people's data. Choose yes only if both can be read on your website."
       },
       "input": {
         "type": "boolean",
@@ -6331,14 +6781,14 @@
     },
     {
       "id": "11.1e",
-      "version": 1,
+      "version": 2,
       "section": "legal",
       "writes_to": "legal.postal_address",
       "prompt": {
         "en": "What postal address should appear at the foot of your marketing emails?"
       },
       "help_text": {
-        "en": "The US and Canada require a real postal address in every marketing email; elsewhere it's good practice. A PO box you check is fine."
+        "en": "An address where a letter would reach the business. The US and Canada require one in every marketing email, and elsewhere it's good practice. A PO box you check is fine, so it doesn't have to be your home."
       },
       "input": {
         "type": "text",
@@ -6373,11 +6823,14 @@
     },
     {
       "id": "11.2a",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.platform_dependency",
       "prompt": {
         "en": "Which single platform or account could the business not survive losing, if any?"
+      },
+      "help_text": {
+        "en": "Imagine one account is closed overnight: which one would stop most of your sales? For example Amazon, Instagram or a delivery app. If you'd manage without any of them, write \"none\"."
       },
       "input": {
         "type": "text",
@@ -6389,11 +6842,14 @@
     },
     {
       "id": "11.2b",
-      "version": 2,
+      "version": 3,
       "section": "legal",
       "writes_to": "legal.biggest_risk",
       "prompt": {
         "en": "What is the one thing most likely to stop the business?"
+      },
+      "help_text": {
+        "en": "The one thing that could really close you down, not everyday trouble. For example losing the lease, one big customer leaving, or you falling ill."
       },
       "input": {
         "type": "long_text"
@@ -6404,14 +6860,14 @@
     },
     {
       "id": "11.3",
-      "version": 3,
+      "version": 4,
       "section": "legal",
       "writes_to": "legal.advertising_restrictions",
       "prompt": {
         "en": "Which rules limit what you can sell or how you can advertise, if any?"
       },
       "help_text": {
-        "en": "For example age limits, health claims, or regulated products."
+        "en": "Laws, or the rules of a platform, that forbid or limit something you sell or say. For example age limits, health claims or regulated products. If you know of none, choose \"Not sure\"."
       },
       "input": {
         "type": "long_text",
@@ -6423,14 +6879,14 @@
     },
     {
       "id": "12.1",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "competitors",
       "prompt": {
         "en": "Who are your main competitors?"
       },
       "help_text": {
-        "en": "Names and links are enough to start. I'll research the rest."
+        "en": "Whoever your customers would go to if you didn't exist, one row each. That can be a big shop, a person working alone or a website. Names and links are enough to start, and I'll research the rest."
       },
       "input": {
         "type": "entity_list",
@@ -6443,11 +6899,14 @@
     },
     {
       "id": "12.2a",
-      "version": 2,
+      "version": 3,
       "section": "competition",
       "writes_to": "positioning.differentiator",
       "prompt": {
         "en": "What makes you different from your competitors?"
+      },
+      "help_text": {
+        "en": "What a customer gets from you and not from the others. It has to be something they'd notice, for example \"open until midnight\" or \"we also install it\". \"Good quality\" is what everyone says, so say what makes it good."
       },
       "input": {
         "type": "long_text"
@@ -6458,11 +6917,14 @@
     },
     {
       "id": "12.2b",
-      "version": 2,
+      "version": 3,
       "section": "competition",
       "writes_to": "positioning.proof",
       "prompt": {
         "en": "What can you show to prove what makes you different, such as reviews, results or numbers?"
+      },
+      "help_text": {
+        "en": "Something a stranger could look at and believe: reviews, before-and-after photos, a certificate, a number such as \"300 jobs done\". If you have nothing to show yet, say so."
       },
       "input": {
         "type": "long_text",
@@ -6480,11 +6942,14 @@
     },
     {
       "id": "12.2c",
-      "version": 2,
+      "version": 3,
       "section": "competition",
       "writes_to": "positioning.weakest_point",
       "prompt": {
         "en": "What do your competitors clearly do better than you?"
+      },
+      "help_text": {
+        "en": "Be honest, only you see it. Think of what a customer who left you got there: a lower price, faster delivery, a nicer website. If you can't name anything, choose \"Not sure\"."
       },
       "input": {
         "type": "long_text",
@@ -6502,11 +6967,14 @@
     },
     {
       "id": "12.3a",
-      "version": 1,
+      "version": 2,
       "section": "competition",
       "writes_to": "market.demand_trend",
       "prompt": {
         "en": "Is demand in your market growing, stable or shrinking?"
+      },
+      "help_text": {
+        "en": "This is about all the buyers in your field, not only yours: are more people looking for what you sell than a year or two ago, or fewer? Your own impression is enough."
       },
       "input": {
         "type": "single_select",
@@ -6518,11 +6986,14 @@
     },
     {
       "id": "12.3b",
-      "version": 2,
+      "version": 3,
       "section": "competition",
       "writes_to": "market.price_sensitivity",
       "prompt": {
         "en": "Do customers in your market mostly choose by price?"
+      },
+      "help_text": {
+        "en": "Yes if most people compare prices and take the cheapest. No if they usually pay more for quality, speed, trust or being close by."
       },
       "input": {
         "type": "boolean",
@@ -6534,11 +7005,14 @@
     },
     {
       "id": "13.1",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.list",
       "prompt": {
         "en": "What do you want to achieve in the next 3, 6 and 12 months?"
+      },
+      "help_text": {
+        "en": "One row for each goal, with the time you give it. Something you can check later is best, for example \"20 new customers a month\" rather than \"grow\". Two or three goals are enough, and you can change them."
       },
       "input": {
         "type": "entity_list",
@@ -6551,11 +7025,14 @@
     },
     {
       "id": "13.2",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.growth_blocker",
       "prompt": {
         "en": "What is holding the business back the most right now?"
+      },
+      "help_text": {
+        "en": "If you could fix only one thing, choose the one that would help the most. \"Low conversion\" means many people ask but few buy, and \"Poor retention\" means they buy once and don't come back. \"Not enough leads\" means too few people ask at all."
       },
       "input": {
         "type": "single_select",
@@ -6568,11 +7045,14 @@
     },
     {
       "id": "13.2a",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.growth_blocker_other",
       "prompt": {
         "en": "In your own words, what is holding the business back?"
+      },
+      "help_text": {
+        "en": "Say what stops you, and since when, if you know. For example \"The street has been closed since May\". One or two sentences are enough."
       },
       "input": {
         "type": "long_text",
@@ -6588,11 +7068,14 @@
     },
     {
       "id": "13.3a",
-      "version": 1,
+      "version": 2,
       "section": "goals",
       "writes_to": "goals.previous_attempts",
       "prompt": {
         "en": "What have you already tried to grow the business?"
+      },
+      "help_text": {
+        "en": "Anything you did to get more customers or earn more, whether it worked or not. For example ads, discounts, a new product or longer opening hours. If you haven't tried anything yet, say so."
       },
       "input": {
         "type": "long_text"
@@ -6660,11 +7143,14 @@
     },
     {
       "id": "13.3b",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.what_failed",
       "prompt": {
         "en": "Which of the things you tried didn't work, and why do you think that is?"
+      },
+      "help_text": {
+        "en": "Name what you stopped or wouldn't do again, and your best guess at the reason. For example \"Leaflets: nobody called, I think it was the wrong area.\" If everything worked, say so."
       },
       "input": {
         "type": "long_text",
@@ -6679,11 +7165,14 @@
     },
     {
       "id": "13.3c",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.do_not_repeat",
       "prompt": {
         "en": "What should definitely not be tried again, if anything?"
+      },
+      "help_text": {
+        "en": "Something you're sure you don't want to be offered again, for example \"no more discount days\". It's fine if you just didn't like it. If there's nothing, say so."
       },
       "input": {
         "type": "long_text",
@@ -6764,11 +7253,14 @@
     },
     {
       "id": "13.4",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.expansion_plans",
       "prompt": {
         "en": "Which of these are you planning, if any?"
+      },
+      "help_text": {
+        "en": "What you really intend to do in the next year or so, not every idea. \"New markets\" means new kinds of customers, and \"International\" means other countries. \"Franchising\" means others run the same business under your name."
       },
       "input": {
         "type": "multi_select",
@@ -6780,14 +7272,14 @@
     },
     {
       "id": "13.5",
-      "version": 2,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.owner_boundaries",
       "prompt": {
         "en": "What would you never want the business to do, regardless of results?"
       },
       "help_text": {
-        "en": "Tone, tactics, platforms, discounting. I will treat these as hard limits."
+        "en": "I'll treat these as hard limits. They can be about tone, tactics, platforms or discounts, for example \"never use fear to sell\" or \"never go below 20\". If you have none, skip this one."
       },
       "input": {
         "type": "long_text",
@@ -6799,14 +7291,14 @@
     },
     {
       "id": "14.1",
-      "version": 1,
+      "version": 2,
       "section": "assets",
       "writes_to": "assets.uploads",
       "prompt": {
         "en": "Upload anything you already have that could be useful."
       },
       "help_text": {
-        "en": "Photos, logo, videos, price lists, reviews, reports. More material means better output later."
+        "en": "Photos, a logo, videos, price lists, reviews or reports: anything you have, finished or not. More material means better work later. You can add more at any time, so if there's nothing now, just move on."
       },
       "input": {
         "type": "file",
@@ -6818,11 +7310,14 @@
     },
     {
       "id": "14.1b",
-      "version": 1,
+      "version": 2,
       "section": "assets",
       "writes_to": "assets.available_types",
       "prompt": {
         "en": "Which of these do you have available, even if not uploaded yet?"
+      },
+      "help_text": {
+        "en": "Choose what exists, even on an old phone or with your accountant. You don't need to have it at hand now. \"Brand guide\" is a document with your colours and fonts, and \"CRM export\" is your customer list saved as a file."
       },
       "input": {
         "type": "multi_select",

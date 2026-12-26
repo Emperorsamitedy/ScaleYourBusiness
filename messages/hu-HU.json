@@ -365,6 +365,7 @@
       "unknown": "Nem vagyok biztos benne",
       "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget.",
       "emptySkip": "Válaszoljon, vagy a továbblépéshez válassza a „Most kihagyom” lehetőséget.",
+      "explain": "Mit jelent ez a kérdés?",
       "entityEmpty": "A rögzítéshez töltse ki legalább egy sor első mezőjét.",
       "speak": "Mondja el a válaszát",
       "spokenAfter": "Olvassa át, javítson, amit kell, majd a rögzítéshez nyomja meg a Tovább gombot.",
@@ -394,6 +395,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "Mit jelent ez: „{prompt}”",
       "addDetail": "Részletek hozzáadása",
       "hideDetail": "Részletek elrejtése",
       "remove": "Eltávolítás",
