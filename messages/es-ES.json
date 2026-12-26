@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "Conectar",
           "caption": "Conecte sus cuentas: solo lectura, dos minutos.",
-          "crumb": "Conexiones",
+          "crumb": "Plataformas conectadas",
           "state": "conectando"
         },
         "c02": {
@@ -10435,10 +10435,10 @@
         "metaPerms": "{provider}: no se han podido leer los permisos del token"
       },
       "posting": {
-        "tiktokAuth": "TikTok ya no acepta el inicio de sesión de ScaleX. Vuelva a conectar TikTok en Conexiones.",
-        "tiktokScope": "TikTok dice que la cuenta ya no permite que ScaleX publique. Vuelva a conectar TikTok en Conexiones.",
-        "tiktokGrant": "El inicio de sesión de TikTok ya no coincide con lo que usted aceptó, así que ScaleX ha dejado de usarlo. Vuelva a conectar TikTok en Conexiones.",
-        "instagramLapsed": "El inicio de sesión de Instagram ha caducado o se ha retirado, así que no se ha publicado nada. Inicie sesión de nuevo con Instagram en Conexiones."
+        "tiktokAuth": "TikTok ya no acepta el inicio de sesión de ScaleX. Vuelva a conectar TikTok en Plataformas conectadas.",
+        "tiktokScope": "TikTok dice que la cuenta ya no permite que ScaleX publique. Vuelva a conectar TikTok en Plataformas conectadas.",
+        "tiktokGrant": "El inicio de sesión de TikTok ya no coincide con lo que usted aceptó, así que ScaleX ha dejado de usarlo. Vuelva a conectar TikTok en Plataformas conectadas.",
+        "instagramLapsed": "El inicio de sesión de Instagram ha caducado o se ha retirado, así que no se ha publicado nada. Inicie sesión de nuevo con Instagram en Plataformas conectadas."
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "Recorrido del producto: ScaleX se conecta a una tienda, crea su ficha de datos, encuentra una fuga y la arregla cuando el propietario dice que sí",
       "demo": "Datos de demostración",
-      "connections": "Conexiones",
+      "connections": "Plataformas conectadas",
       "readsOnly": "ScaleX solo lee",
       "reads": {
         "shopify": "pedidos y productos",

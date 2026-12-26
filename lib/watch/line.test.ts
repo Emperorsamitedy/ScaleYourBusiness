@@ -227,6 +227,13 @@ describe("a goal's check and a competitor's change", () => {
 describe("a connection that paused itself, or is back", () => {
   const label = EXECUTION_SCOPE_REGISTRY.tiktok_publish.label;
   const why = classifyTikTokError(401, "access_token_invalid").owner_sentence;
+  it("a line stored under the page's old name reads the same", () => {
+    const now = `${label} paused itself. ${why} 2 posts are waiting for the reconnect.`;
+    const then = now.replace("Connected platforms", "Connections");
+    expect(then).not.toBe(now);
+    expect(hu("connection_paused", then)).toBe(hu("connection_paused", now));
+  });
+
   it("its label, reason and count are the reader's", () => {
     expect(
       hu(
@@ -234,11 +241,11 @@ describe("a connection that paused itself, or is back", () => {
         `${label} paused itself. ${why} 2 posts are waiting for the reconnect.`,
       ),
     ).toBe(
-      "TikTok-közzététel: szüneteltette magát. A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon. 2 bejegyzés vár az újbóli összekapcsolásra.",
+      "TikTok-közzététel: szüneteltette magát. A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon. 2 bejegyzés vár az újbóli összekapcsolásra.",
     );
     const ig = EXECUTION_SCOPE_REGISTRY.instagram_publish.label;
     expect(hu("connection_paused", `${ig} paused itself. ${INSTAGRAM_SIGN_IN_LAPSED}`)).toBe(
-      "Instagram-közzététel (Instagram-bejelentkezéssel): szüneteltette magát. Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt fiókok oldalon.",
+      "Instagram-közzététel (Instagram-bejelentkezéssel): szüneteltette magát. Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon.",
     );
   });
   it("back again, in every language", () => {

@@ -25,7 +25,7 @@ export const CHAPTERS: readonly Chapter[] = [
     n: "01",
     title: "Connect",
     caption: "Connect your accounts — read-only, two minutes.",
-    crumb: "Connections",
+    crumb: "Connected platforms",
     state: "connecting",
   },
   {

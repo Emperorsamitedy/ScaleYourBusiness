@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "Connect",
           "caption": "Connect your accounts — read-only, two minutes.",
-          "crumb": "Connections",
+          "crumb": "Connected platforms",
           "state": "connecting"
         },
         "c02": {
@@ -10216,10 +10216,10 @@
         "metaPerms": "{provider}: could not read the token's permissions"
       },
       "posting": {
-        "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connections.",
-        "tiktokScope": "TikTok says the account no longer allows ScaleX to post. Reconnect TikTok on Connections.",
-        "tiktokGrant": "TikTok''s sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connections.",
-        "instagramLapsed": "Instagram''s sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connections."
+        "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connected platforms.",
+        "tiktokScope": "TikTok says the account no longer allows ScaleX to post. Reconnect TikTok on Connected platforms.",
+        "tiktokGrant": "TikTok''s sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connected platforms.",
+        "instagramLapsed": "Instagram''s sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connected platforms."
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "Product tour: ScaleX connects to a shop, builds its fact sheet, finds a leak, and fixes it after the owner says yes",
       "demo": "Demo data",
-      "connections": "Connections",
+      "connections": "Connected platforms",
       "readsOnly": "ScaleX only reads",
       "reads": {
         "shopify": "orders and products",

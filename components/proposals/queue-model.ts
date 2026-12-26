@@ -950,7 +950,7 @@ export function approvalNote(args: {
   // The proposal's own statement of what approval sends: its writer's words,
   // stored as written and read back in the reader's language (L-4a).
   const sending = str(args.sending);
-  if (sending) parts.push(args.qw ? sendingWords(sending, args.qw) : sending);
+  if (sending) parts.push(sendingWords(sending, args.qw));
   return parts.join(" ");
 }
 

@@ -75,8 +75,9 @@ describe("the table", () => {
       if (place.startsWith("cn-src-")) {
         expect(PLATFORMS[p].providers as readonly string[]).toContain(place.slice(7));
       } else {
-        // Once: the page goes to the first one it finds.
-        expect(drawn.split(`id="${place}"`).length - 1, `${p}: ${place}`).toBe(1);
+        // Once: the page goes to the first one it finds. A card drawn per group names its id in code.
+        const ids = drawn.match(new RegExp(`(?<!labelledby=)"${place}"`, "g")) ?? [];
+        expect(ids, `${p}: ${place}`).toHaveLength(1);
       }
     }
   });

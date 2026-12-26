@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "Összekapcsolás",
           "caption": "Kapcsolja össze a fiókjait — csak olvasási joggal, két perc alatt.",
-          "crumb": "Összekapcsolt fiókok",
+          "crumb": "Összekapcsolt platformok",
           "state": "összekapcsolás"
         },
         "c02": {
@@ -10435,10 +10435,10 @@
         "metaPerms": "{provider}: nem sikerült beolvasni a token engedélyeit"
       },
       "posting": {
-        "tiktokAuth": "A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
-        "tiktokScope": "A TikTok szerint a fiók már nem engedi, hogy a ScaleX közzétegyen. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
-        "tiktokGrant": "A TikTok-bejelentkezés már nem egyezik azzal, amit Ön jóváhagyott, ezért a ScaleX nem használja tovább. Kapcsolja össze újra a TikTokot az Összekapcsolt fiókok oldalon.",
-        "instagramLapsed": "Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt fiókok oldalon."
+        "tiktokAuth": "A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
+        "tiktokScope": "A TikTok szerint a fiók már nem engedi, hogy a ScaleX közzétegyen. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
+        "tiktokGrant": "A TikTok-bejelentkezés már nem egyezik azzal, amit Ön jóváhagyott, ezért a ScaleX nem használja tovább. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
+        "instagramLapsed": "Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon."
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "Termékbemutató: a ScaleX összekapcsolódik egy bolttal, elkészíti a ténylapját, talál egy szivárgást, és kijavítja, amint a tulajdonos igent mond",
       "demo": "Bemutató adatok",
-      "connections": "Összekapcsolt fiókok",
+      "connections": "Összekapcsolt platformok",
       "readsOnly": "A ScaleX csak olvas",
       "reads": {
         "shopify": "rendelések és termékek",

@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "Connexion",
           "caption": "Connectez vos comptes — en lecture seule, en deux minutes.",
-          "crumb": "Connexions",
+          "crumb": "Plateformes connectées",
           "state": "connexion en cours"
         },
         "c02": {
@@ -10435,10 +10435,10 @@
         "metaPerms": "{provider} : impossible de lire les autorisations du jeton"
       },
       "posting": {
-        "tiktokAuth": "TikTok n’accepte plus la connexion de ScaleX. Reconnectez TikTok depuis Connexions.",
-        "tiktokScope": "TikTok indique que le compte n’autorise plus ScaleX à publier. Reconnectez TikTok depuis Connexions.",
-        "tiktokGrant": "La connexion TikTok ne correspond plus à ce que vous avez accepté, ScaleX a donc cessé de l’utiliser. Reconnectez TikTok depuis Connexions.",
-        "instagramLapsed": "La connexion Instagram a expiré ou a été retirée, rien n’a donc été publié. Reconnectez-vous avec Instagram depuis Connexions."
+        "tiktokAuth": "TikTok n’accepte plus la connexion de ScaleX. Reconnectez TikTok depuis Plateformes connectées.",
+        "tiktokScope": "TikTok indique que le compte n’autorise plus ScaleX à publier. Reconnectez TikTok depuis Plateformes connectées.",
+        "tiktokGrant": "La connexion TikTok ne correspond plus à ce que vous avez accepté, ScaleX a donc cessé de l’utiliser. Reconnectez TikTok depuis Plateformes connectées.",
+        "instagramLapsed": "La connexion Instagram a expiré ou a été retirée, rien n’a donc été publié. Reconnectez-vous avec Instagram depuis Plateformes connectées."
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "Visite du produit : ScaleX se connecte à une boutique, construit sa fiche des faits, trouve une fuite et la corrige quand le propriétaire dit oui",
       "demo": "Données de démonstration",
-      "connections": "Connexions",
+      "connections": "Plateformes connectées",
       "readsOnly": "ScaleX ne fait que lire",
       "reads": {
         "shopify": "commandes et produits",

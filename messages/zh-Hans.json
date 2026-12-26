@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "连接",
           "caption": "连接您的账户——只读，两分钟。",
-          "crumb": "连接",
+          "crumb": "已连接的平台",
           "state": "正在连接"
         },
         "c02": {
@@ -10435,10 +10435,10 @@
         "metaPerms": "{provider}：无法读取该令牌的权限"
       },
       "posting": {
-        "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“连接”中重新连接 TikTok。",
-        "tiktokScope": "TikTok 表示该账户不再允许 ScaleX 发布。请在“连接”中重新连接 TikTok。",
-        "tiktokGrant": "TikTok 的登录不再符合您同意的内容，因此 ScaleX 已停止使用它。请在“连接”中重新连接 TikTok。",
-        "instagramLapsed": "Instagram 的登录已过期或被撤回，因此没有发布任何内容。请在“连接”中重新用 Instagram 登录。"
+        "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“已连接的平台”中重新连接 TikTok。",
+        "tiktokScope": "TikTok 表示该账户不再允许 ScaleX 发布。请在“已连接的平台”中重新连接 TikTok。",
+        "tiktokGrant": "TikTok 的登录不再符合您同意的内容，因此 ScaleX 已停止使用它。请在“已连接的平台”中重新连接 TikTok。",
+        "instagramLapsed": "Instagram 的登录已过期或被撤回，因此没有发布任何内容。请在“已连接的平台”中重新用 Instagram 登录。"
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "产品导览：ScaleX 连接一家店铺，建立它的事实表，发现一处流失，并在所有者同意后修正它",
       "demo": "演示数据",
-      "connections": "连接",
+      "connections": "已连接的平台",
       "readsOnly": "ScaleX 只读取",
       "reads": {
         "shopify": "订单和商品",

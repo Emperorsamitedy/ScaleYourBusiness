@@ -81,13 +81,13 @@ export const PLATFORMS: Readonly<Record<NamedPlatform, PlatformRow>> = {
     name: "Instagram",
     providers: ["instagram_publish", "meta_publish"],
     offered: always,
-    href: () => write(instagramLoginEnv() ? "cn-instagram-title" : "cn-write-title")(),
+    href: () => write(instagramLoginEnv() ? "cn-instagram-title" : "cn-write-title-social")(),
   },
   facebook: {
     name: "Facebook",
     providers: ["meta_publish"],
     offered: always,
-    href: write("cn-write-title"),
+    href: write("cn-write-title-social"),
   },
   tiktok: {
     name: "TikTok",

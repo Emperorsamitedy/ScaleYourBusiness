@@ -3456,7 +3456,7 @@
         "c01": {
           "title": "Verbinden",
           "caption": "Verbinden Sie Ihre Konten – nur Lesezugriff, zwei Minuten.",
-          "crumb": "Verbindungen",
+          "crumb": "Verbundene Plattformen",
           "state": "verbindet"
         },
         "c02": {
@@ -10435,10 +10435,10 @@
         "metaPerms": "{provider}: die Berechtigungen des Tokens konnten nicht gelesen werden"
       },
       "posting": {
-        "tiktokAuth": "TikTok akzeptiert die Anmeldung von ScaleX nicht mehr. Verbinden Sie TikTok unter „Verbindungen“ neu.",
-        "tiktokScope": "TikTok sagt, dass das Konto ScaleX das Veröffentlichen nicht mehr erlaubt. Verbinden Sie TikTok unter „Verbindungen“ neu.",
-        "tiktokGrant": "Die TikTok-Anmeldung entspricht nicht mehr dem, was Sie freigegeben haben, deshalb nutzt ScaleX sie nicht mehr. Verbinden Sie TikTok unter „Verbindungen“ neu.",
-        "instagramLapsed": "Die Instagram-Anmeldung ist abgelaufen oder wurde zurückgezogen, deshalb wurde nichts veröffentlicht. Melden Sie sich unter „Verbindungen“ erneut mit Instagram an."
+        "tiktokAuth": "TikTok akzeptiert die Anmeldung von ScaleX nicht mehr. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
+        "tiktokScope": "TikTok sagt, dass das Konto ScaleX das Veröffentlichen nicht mehr erlaubt. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
+        "tiktokGrant": "Die TikTok-Anmeldung entspricht nicht mehr dem, was Sie freigegeben haben, deshalb nutzt ScaleX sie nicht mehr. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
+        "instagramLapsed": "Die Instagram-Anmeldung ist abgelaufen oder wurde zurückgezogen, deshalb wurde nichts veröffentlicht. Melden Sie sich unter „Verbundene Plattformen“ erneut mit Instagram an."
       }
     },
     "bookings": {
@@ -12098,7 +12098,7 @@
     "tour": {
       "aria": "Produkttour: ScaleX verbindet sich mit einem Shop, erstellt das Faktenblatt, findet ein Leck und behebt es, sobald der Inhaber Ja sagt",
       "demo": "Demodaten",
-      "connections": "Verbindungen",
+      "connections": "Verbundene Plattformen",
       "readsOnly": "ScaleX liest nur",
       "reads": {
         "shopify": "Bestellungen und Produkte",

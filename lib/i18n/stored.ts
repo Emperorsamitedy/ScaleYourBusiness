@@ -164,7 +164,9 @@ export function readStored(
   value: (name: string, raw: string) => string | number = plainValue,
   shapes: Shapes = {},
 ): string {
-  const m = matchStored(text, namespace, shapes);
+  // The page was "Connections" until 2026-12-25; what was stored then still says so.
+  const now = text.replace(/\bon Connections\b/g, "on Connected platforms");
+  const m = matchStored(now, namespace, shapes);
   if (!m) return text;
   const values: Record<string, string | number> = {};
   for (const [name, raw] of Object.entries(m.values)) values[name] = value(name, raw);

@@ -658,7 +658,7 @@ export function ExecutionSection({
 }) {
   const { t, locale } = useCn("connections.write");
   const view = { ...whole, providers: inGroup(whole.providers, group) };
-  const titleId = `cn-write-title-${group}`;
+  const titleId = group === "social" ? "cn-write-title-social" : "cn-write-title-other";
   // Each card speaks of its own platforms: a shop is changed, nothing is published there.
   const shop = group === "other";
   const [notice, setNotice] = useState<string | null>(null);
