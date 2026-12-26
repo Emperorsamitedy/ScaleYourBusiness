@@ -50,9 +50,11 @@ import {
   NO_LESSONS,
   liveBriefLlm,
   renderBriefPrompt,
+  statedIn,
   wordCount,
   writeCheckedBrief,
 } from "./brief";
+import { unsupportedClaims } from "./claims";
 import { borrowedIndex, findBorrowings } from "./overlap";
 import type { Shot } from "./shotlist";
 import { TREND_RULES, TREND_SOUNDS, type TrendSound } from "./trend-rules";
@@ -423,6 +425,16 @@ export function checkTrendBrief(
         );
       }
     }
+
+    // D110: a figure in what the public reads or hears is one of its sources' own.
+    const cited = [...hookCites, ...bridgeCites, ...beats.flatMap((b) => b.cites)];
+    const stated = statedIn(sources, new Set(cited.map((c) => c.id)));
+    for (const [text, part] of [
+      [hook, `the hook of ${where}`],
+      [script, `the script of ${where}`],
+    ] as const)
+      for (const c of unsupportedClaims(text, stated))
+        reasons.push(`${part} says "${c}", which no source it cites states: leave it out`);
 
     const total = beats.at(-1)?.to ?? 0;
     const shots: Shot[] = beats.map((b, j) => ({

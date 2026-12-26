@@ -57,7 +57,8 @@ pouch by about 2.5 s, and end on an action, not a card.
   (a logo, a title, an intro, in any of the seven languages, within its first
   three words), whose payoff comes after 3 s, whose question is not a question,
   or whose on-screen line runs past 8 words. A black screen counts as still
-  only when nothing, a cut or a fade follows it: one that flashes on is moving.
+  only when nothing, a cut, a fade, text or a logo follows it: one that flashes on
+  is moving.
 - Every shot says how many seconds it lasts. The first lasts at most 3 s and
   all of them together 12 to 35 s.
 - An AI clip of 5 s is asked for the first frame and the hook, never the whole
@@ -84,7 +85,9 @@ bolted on. So a brief is written in this order, and checked for it:
 - **No invented figures.** A percentage, an amount of money or a count of what is
   left, in the hook, script, caption, on-screen line or closing action, is in a
   source that hook cites, or the hook is dropped (`lib/content/claims.ts`, in all
-  seven languages). An estimate is not such a source.
+  seven languages, "1990,- Ft", "10 ezer Ft" and "3 left!" included). An estimate
+  is not such a source. A trend's brief is held to the same for its hooks and
+  scripts, where the trend as the team described it counts as a source too.
 - **What is good is kept.** A fault inside one hook drops that hook; three that
   pass make a brief. A fault in the audience or the offer refuses the answer.
 - **The ask is one a customer can do**, from the business's own facts: no

@@ -136,18 +136,25 @@ const STILL_OPENINGS: readonly string[] = [
 /**
  * A black screen is only sometimes a still opening: it can flash on as a phone
  * falls, and a "black screen protector" is an object. It counts when the phrase
- * stands alone in its clause, or a cut or a fade follows it.
+ * stands alone in its clause, when a cut, a fade or what is on it comes next
+ * ("with white text"), or when text or a logo is within the next three words,
+ * for the languages that join them without a word ("fehér szöveggel").
  */
 const BLACK_SCREENS: readonly string[] = [
   ...["black screen", "fekete képernyő", "schwarzbild", "schwarzer bildschirm"],
-  ...["pantalla negra", "pantalla en negro", "écran noir", "чёрный экран"],
+  ...["fekete képernyőn", "schwarzem bildschirm", "schwarzen bildschirm"],
+  ...["pantalla negra", "pantalla en negro", "écran noir", "чёрный экран", "чёрном экране"],
 ].map((p) => overlapWords(p).join(" "));
 const AFTER_BLACK: ReadonlySet<string> = new Set(
   overlapWords(
     "then and fade fades fading majd aztán utána és felúsztatás dann und blendet einblendung " +
-      "y luego después fundido puis et ensuite fondu затем потом и плавно",
+      "y luego después fundido puis et ensuite fondu затем потом и плавно " +
+      "with mit con avec с",
   ),
 );
+/** What a black screen is there to carry. */
+const ON_BLACK =
+  /^(?:text|texts|title|titles|logo|logos|lettering|words|szoveg|szoveggel|felirat|felirattal|logoval|logonkkal|cim|cimmel|schrift|schriftzug|titel|texto|textos|letras|titulo|logotipo|texte|lettres|titre|текст|текстом|надпись|надписью|буквы|логотип|логотипом)$/u;
 const CLAUSE_END = /[,.;:!?…–—]/;
 
 /** Chinese has no spaces, so its phrases are looked for in the first characters. */
@@ -166,7 +173,8 @@ const STILL_OPENINGS_ZH: readonly string[] = [
   ],
   ...["片头", "品牌介绍", "静态镜头", "静态画面", "静止画面", "定格画面", "淡入"],
 ];
-const BLACK_ZH = /^.{0,4}(黑屏|黑场)(?=$|[\s，。、；：！？,.;:!?…]|[然接再后之渐淡])/u;
+const BLACK_ZH =
+  /^.{0,4}(黑屏|黑场)(?=$|[\s，。、；：！？,.;:!?…]|[然接再后之渐淡上中配带白字文])/u;
 
 /** Pure: the black screen a first frame really opens on, or null. */
 function blackOpening(first_frame: string): string | null {
@@ -177,8 +185,10 @@ function blackOpening(first_frame: string): string | null {
     const words = overlapWords(clause);
     for (let i = 0; i < words.length && before + i < STILL_WORDS; i += 1) {
       const phrase = BLACK_SCREENS.find((p) => `${words.slice(i).join(" ")} `.startsWith(`${p} `));
-      const next = phrase && words[i + phrase.split(" ").length];
-      if (phrase && (next === undefined || AFTER_BLACK.has(next))) return phrase;
+      if (!phrase) continue;
+      const after = words.slice(i + phrase.split(" ").length);
+      if (after.length === 0 || AFTER_BLACK.has(after[0]!)) return phrase;
+      if (after.slice(0, 3).some((w) => ON_BLACK.test(w))) return phrase;
     }
     before += words.length;
   }

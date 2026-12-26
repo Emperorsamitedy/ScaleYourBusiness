@@ -225,6 +225,34 @@ describe("D102 — the trend-bridge answer, checked in code", () => {
   });
 });
 
+describe("D110 — a trend bridge invents no figures either", () => {
+  const priced = (hook: string, script = "Three presses, done.") => ({
+    ...variant("whip_pan"),
+    hook,
+    script,
+  });
+  const other = variant("palm_cover");
+
+  it("refuses a price or a stock count none of its sources states", () => {
+    const r = reasons(answer([priced("Hurry, 3 left!", "It is 1990,- Ft today."), other]));
+    expect(r).toEqual([
+      'the hook of variant 1 says "3 left", which no source it cites states: leave it out',
+      'the script of variant 1 says "1990,- Ft", which no source it cites states: leave it out',
+    ]);
+  });
+
+  it("lets through the business's own price, and the figures of the trend itself", () => {
+    const trend = { ...TREND, format: "A $50 dish, then the $5 version made at home beside it." };
+    const sources: BriefSource[] = [
+      { ...SOURCES[0]!, text: "offers.x.price = 1 990 HUF" },
+      SOURCES[1]!,
+      trendSource(trend),
+    ];
+    const raw = answer([priced("$50 salad vs my $5 one", "It is 1990,- Ft."), other]);
+    expect(checkTrendBrief(raw, sources, NONE, ["HU"], trend).ok).toBe(true);
+  });
+});
+
 /* ── the calendar ── */
 
 describe("D102 — the 50/50 split in the calendar", () => {

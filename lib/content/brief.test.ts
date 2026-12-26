@@ -42,6 +42,7 @@ import { bootstrapIntake } from "../intake/service";
 import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { approveProposal, rejectProposal } from "../proposals/service";
+import { titleIn } from "../proposals/title-words";
 import { FAKE_AD_LIBRARY_TOKEN, ceramicsNiche, fakeAdLibrary } from "../research/ad-library-fake";
 import { readNicheAds } from "../research/niche";
 import type { BriefLlm, BriefRow, BriefSource, BriefSpend } from "./brief";
@@ -757,9 +758,12 @@ describe("P3-51 — writing, refusing, capping", () => {
       p.action as { summary: string; detail: { rationale: string; slot_item_id?: string } };
     const later = await slotOf(s.profile_id);
     const asked = await makeFrom(later.id);
-    expect(words(asked).summary).toMatch(/, for 6 January in your calendar$/);
+    // The title stays the catalogue's own, so nobody reads a tail of it in English.
+    expect(titleIn({ summary: words(asked).summary }, "hu-HU")).toMatch(
+      /erre a csatornára vágva: instagram$/,
+    );
     expect(words(asked).detail.rationale).toContain("takes the 6 January video slot");
-    expect(words(await makeFrom(cut.id)).summary).not.toContain("calendar");
+    expect(words(await makeFrom(cut.id)).detail.rationale).not.toContain("calendar");
     expect(words(await makeFrom(cut.id)).detail.slot_item_id).toBeUndefined();
     await db.insert(footageClips).values(clip(later.id, {}));
     await approveProposal({ proposalId: asked.id, userId: s.user_id, profileId: s.profile_id });

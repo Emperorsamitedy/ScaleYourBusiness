@@ -17,6 +17,41 @@ describe("D110 — a percentage, a price or a stock count comes from a source", 
       ["现价99元起", ["99元"]],
       ["Just $12.", ["$12"]],
       ["-50% today only", ["50%"]],
+      // The price written with a dash, or in thousands.
+      ["Csak ma 1990,- Ft", ["1990,- Ft"]],
+      ["1 990.- Ft", ["1 990.- Ft"]],
+      ["4.900,- Ft", ["4.900,- Ft"]],
+      ["10 ezer Ft", ["10 ezer Ft"]],
+      ["10 ezer forint", ["10 ezer forint"]],
+      ["5k Ft", ["5k Ft"]],
+      ["$5k off", ["$5k"]],
+      ["2 тыс. руб", ["2 тыс. руб"]],
+      ["2 millones de euros", ["2 millones de euros"]],
+      ["一套3万元", ["3万元"]],
+      ["99块", ["99块"]],
+      ["9块钱一杯", ["9块钱"]],
+      ["5折", ["5折"]],
+      ["Yours for 20 pounds", ["for 20 pounds"]],
+      ["20 pounds off", ["20 pounds off"]],
+      ["Now US$15", ["US$15"]],
+      ["5 euróért a tiéd", ["5 euróért"]],
+      ["5 рублей", ["5 рублей"]],
+      ["12 € 3 mugs", ["12 €"]],
+      ["3 $5 mugs", ["$5"]],
+      // What is left, without an "only".
+      ["Hurry, 3 left!", ["3 left"]],
+      ["Hurry, 3 left! Minutes to go.", ["3 left"]],
+      ["3 pieces left", ["3 pieces left"]],
+      ["3 in stock", ["3 in stock"]],
+      ["¡Quedan 3 unidades!", ["Quedan 3 unidades"]],
+      ["Quedan 3 mesas", ["Quedan 3 mesas"]],
+      ["Il reste 3 pièces", ["Il reste 3 pièces"]],
+      ["Nur 3 Stück übrig", ["Nur 3 Stück übrig"]],
+      ["Már csak 3 darab van", ["csak 3 darab van"]],
+      ["Csak 3 bögre van belőle", ["Csak 3 bögre van"]],
+      ["Még 3 darab maradt", ["Még 3 darab maradt"]],
+      ["3 штуки осталось", ["3 штуки осталось"]],
+      ["还剩3件", ["还剩3件"]],
     ] as const) {
       expect([...unsupportedClaims(text, [])].sort(), text).toEqual([...found].sort());
     }
@@ -29,6 +64,12 @@ describe("D110 — a percentage, a price or a stock count comes from a source", 
     expect(unsupportedClaims("€12.50 a mug", ["offers.x.price = 12.5 EUR"])).toEqual([]);
     expect(unsupportedClaims("$12", ["offers.x.price = 12 CAD"])).toEqual([]);
     expect(unsupportedClaims("10% off", ['"We take 10 percent off for students."'])).toEqual([]);
+    expect(unsupportedClaims("4,9 ezer Ft", [price])).toEqual([]);
+    expect(unsupportedClaims("4900,- Ft", [price])).toEqual([]);
+    expect(unsupportedClaims("49 ezer Ft", [price])).toEqual(["49 ezer Ft"]);
+    expect(unsupportedClaims("3万元", ["offers.x.price = 30 000 CNY"])).toEqual([]);
+    expect(unsupportedClaims("8折", ['"We take 20 percent off for students."'])).toEqual([]);
+    expect(unsupportedClaims("3 left!", ['"There are only 3 left in stock."'])).toEqual([]);
     // The figure alone is not enough: it has to be the same kind of figure.
     expect(unsupportedClaims("50% off", ["offers.x.volume_period = 50"])).toEqual(["50%"]);
     expect(unsupportedClaims("€4900", [price])).toEqual(["€4900"]);
@@ -48,6 +89,28 @@ describe("D110 — a percentage, a price or a stock count comes from a source", 
       "Egy maradt. Ketten vagyunk.",
       "48 óra, egyetlen rozskenyér",
       "On platform 9, since 1998",
+      // Words that only start like a currency, or mean something else too.
+      "5 рубашек, одна погода",
+      "2 рубашки на выбор",
+      "3 European cities, one bag",
+      "Europe 2026",
+      "Euro 2026",
+      "3 európai város",
+      "单元3",
+      "3元素",
+      "3块蛋糕",
+      "切成12块。",
+      "三折就能放进口袋",
+      "A 20 pound bag, one handle",
+      "For 20 pounds of clay you need two hands",
+      "Take 3 left turns",
+      "3 left-handed mugs",
+      "At 5 she left.",
+      "Only 2 of us left",
+      "3 km left.",
+      "Csak 2 kezem van",
+      "Quedan 3 meses",
+      "只剩3个小时",
     ]) {
       expect(unsupportedClaims(text, []), text).toEqual([]);
     }

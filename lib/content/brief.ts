@@ -236,6 +236,17 @@ const clip = (t: string, max = MAX_SOURCE_CHARS) =>
   t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 
 const isEstimate = (s: BriefSource) => s.text.startsWith(`${s.ref}${ESTIMATE} = `);
+/**
+ * Pure: the cited texts a figure may come from: the business's own, never an
+ * estimate, and the trend as the team described it ("$5 against $50").
+ */
+export const statedIn = (sources: readonly BriefSource[], cited: ReadonlySet<string>): string[] =>
+  sources
+    .filter(
+      (s) =>
+        cited.has(s.id) && (OWN_KINDS.includes(s.kind) || s.kind === "trend") && !isEstimate(s),
+    )
+    .map((s) => s.text);
 
 export interface BriefCampaign {
   /** The owner's name for the campaign; the goal's statement when absent. */
@@ -1078,9 +1089,7 @@ export function checkBrief(
       for (const [k, v] of Object.entries(opened.opening))
         if (typeof v === "string") copied(v, `the opening of ${where} (${k})`);
     // D110: a figure in what the public reads or hears is one of its sources' own.
-    const stated = sources
-      .filter((s) => rests.has(s.id) && OWN_KINDS.includes(s.kind) && !isEstimate(s))
-      .map((s) => s.text);
+    const stated = statedIn(sources, rests);
     for (const [text, part] of [
       [hook, where],
       [script, `the script of ${where}`],
@@ -1544,7 +1553,8 @@ export async function proposeShotListFromBrief(
   if (!hook) throw new ContentError("no such hook in this brief", 404);
 
   const slot = args.slotItemId ? await calendarSlot(profileId, args.slotItemId, now) : null;
-  // The day it goes into, so the yes is given knowing it. A slot no longer open has none.
+  // The day it goes into, so the yes is given knowing it: said in the rationale, because the
+  // title is one the catalogue translates whole. A slot no longer open has none.
   const day = slot?.open
     ? new Date(`${slot.open.date}T00:00:00Z`).toLocaleDateString("en-GB", {
         day: "numeric",
@@ -1563,7 +1573,7 @@ export async function proposeShotListFromBrief(
     module: "content",
     action: {
       kind: "content_publishing",
-      summary: `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}${day ? `, for ${day} in your calendar` : ""}`,
+      summary: `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`,
       detail: {
         shots,
         channel_label: channelLabel,
