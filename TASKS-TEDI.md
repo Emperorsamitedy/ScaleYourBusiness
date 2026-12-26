@@ -77,7 +77,7 @@ Status: `[ ]` to do, `[~]` being built, `[x]` live and checked.
 - [~] 48. Number keys on all options or on none
 - [ ] 49. File upload: drag and drop, and a button (Q14.1)
 - [ ] 50. "Check on my website" fills the product list
-- [ ] 51. ScaleX researches advertising and industry restrictions itself
+- [~] 51. ScaleX researches advertising and industry restrictions itself
 - [ ] 52. The question stays while the right side scrolls
 - [~] 53. "Blended margin" in plain words, the gauge kept
 - [ ] 54. The finished screen's first button is the next open question
@@ -104,7 +104,7 @@ Status: `[ ]` to do, `[~]` being built, `[x]` live and checked.
 ## Marketing
 
 - [ ] 68. The marketing part high quality and smart
-- [ ] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
+- [~] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
 - [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
 
 ## Waiting on them

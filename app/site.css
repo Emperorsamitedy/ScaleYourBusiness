@@ -604,3 +604,110 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* ── the business from outside (/site/outside) ── */
+
+.st-screen .ph-kicker a,
+.st-screen .st-outside a {
+  color: var(--desk-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.st-screen .st-outside {
+  margin: 0 0 22px;
+}
+.st-screen .st-outside a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ou-sub {
+  display: block;
+  margin: 18px 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.ou-rows {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.ou-rows li {
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.ou-says,
+.ou-none {
+  margin: 0;
+  max-width: 72ch;
+}
+.ou-source {
+  margin: 2px 0 0;
+  max-width: 80ch;
+  color: var(--sheet-ink-2);
+  overflow-wrap: anywhere;
+}
+.pr-card > .ou-source {
+  margin: 0 0 8px;
+}
+.pr-card .ou-source a,
+.ou-act a {
+  color: var(--sheet-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ou-tick {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  cursor: pointer;
+}
+.ou-tick input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--sheet-ink);
+}
+.ou-under {
+  padding-left: 30px;
+}
+.ou-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px 0 0;
+}
+/* On paper the one advancing action is ink, not the desk's pale. */
+.ou-act .next,
+.ou-act .prop-btn {
+  border: 1px solid var(--sheet-ink);
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+.ou-act .prop-btn,
+.ou-act .next:hover:not(:disabled),
+.ou-act .next:active:not(:disabled) {
+  background: transparent;
+  color: var(--sheet-ink);
+}
+.ou-answer textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--sheet-ink-2);
+  border-radius: var(--r-ctl, 0);
+  background: transparent;
+  color: var(--sheet-ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.ou-notice {
+  margin: 10px 0 0;
+}
+.ou-notice:empty {
+  display: none;
+}
