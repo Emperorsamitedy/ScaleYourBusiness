@@ -1363,7 +1363,7 @@
     },
     "value": {
       "pagesSilent": "sus páginas no lo decían",
-      "unknown": "no lo sabía: queda registrado",
+      "unknown": "no lo tenía claro: queda registrado",
       "skipped": "omitido por ahora",
       "notApplicable": "no aplica",
       "unasked": "aún no preguntado"
@@ -1388,7 +1388,7 @@
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "aún no los sabe",
+        "unknown": "aún no los tiene claros",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
         "notApplicable": "no aplican"
@@ -8187,7 +8187,7 @@
       "stale": "Solo {count, plural, one {se midió # semana completa} many {se midieron # semanas completas} other {se midieron # semanas completas}} de las últimas {recent} (el último día medido es el {day}): una previsión de caja necesita {needed}.",
       "tooLittle": "Tengo {count, plural, one {# semana completa} many {# semanas completas} other {# semanas completas}} de sus {noun}; una previsión de caja a {weeks} semanas necesita {needed}.",
       "tooLittleCannot": "Decir qué entrará {weeks, plural, one {la próxima semana} many {en las próximas # semanas} other {en las próximas # semanas}}: {count, plural, one {# semana es muy poco} many {# semanas son muy pocas} other {# semanas son muy pocas}} para saber cómo es una semana normal.",
-      "cashUnknown": "Me dijo que no sabe cuánto efectivo tiene hoy el negocio, así que todavía no hay un punto de partida para la previsión.",
+      "cashUnknown": "Me dijo que no tiene claro cuánto efectivo tiene hoy el negocio, así que todavía no hay un punto de partida para la previsión.",
       "cashMissing": "Necesito saber, aproximadamente, cuánto efectivo tiene hoy el negocio para empezar la previsión.",
       "cashCan": "Leer sus {noun}: {count, plural, one {# semana completa} many {# semanas completas} other {# semanas completas}} de las últimas {recent}, lo suficiente para hacer una previsión de las entradas.",
       "cashCannot": "Decir cuándo se aprieta el dinero sin saber de dónde parte.",
@@ -8233,7 +8233,7 @@
       "debtStated": "deuda indicada: {amount}, sin ningún pago en la lista",
       "debtNoRepayment": "ningún pago en la lista",
       "lineBuffer": "lo mínimo que quiere tener en la cuenta, tal como me indicó",
-      "lineUnknown": "no sabe cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
+      "lineUnknown": "no tiene claro cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
       "lineNone": "no ha indicado ningún colchón, así que la línea es una cuenta vacía"
     },
     "payout": {

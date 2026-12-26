@@ -1200,7 +1200,7 @@
     },
     "value": {
       "pagesSilent": "their pages didn't say",
-      "unknown": "you didn't know, recorded",
+      "unknown": "you weren't sure, recorded",
       "skipped": "skipped for now",
       "notApplicable": "doesn't apply",
       "unasked": "not asked yet"
@@ -1225,7 +1225,7 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "you don’t know yet",
+        "unknown": "you’re not sure yet",
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply"
@@ -8187,7 +8187,7 @@
       "stale": "Only {count, plural, one {# complete week} other {# complete weeks}} of the last {recent} were measured (the last measured day is {day}): a cash forecast needs {needed}.",
       "tooLittle": "I have {count, plural, one {# complete week} other {# complete weeks}} of your {noun}; a {weeks}-week cash forecast needs {needed}.",
       "tooLittleCannot": "Say what comes in over the next {weeks, plural, one {# week} other {# weeks}}: {count, plural, one {# week} other {# weeks}} is too few to know what a normal week is.",
-      "cashUnknown": "You told me you don't know how much cash the business has today, so there's no starting point for a forecast yet.",
+      "cashUnknown": "You told me you're not sure how much cash the business has today, so there's no starting point for a forecast yet.",
       "cashMissing": "I need roughly how much cash the business has today to start the forecast from.",
       "cashCan": "Read your {noun}: {count, plural, one {# complete week} other {# complete weeks}} of the last {recent}, enough to forecast money in.",
       "cashCannot": "Say when money gets tight without knowing where it starts.",
@@ -8233,7 +8233,7 @@
       "debtStated": "debt stated: {amount}, no repayment listed",
       "debtNoRepayment": "no repayment listed",
       "lineBuffer": "the least you want in the account, as you told me",
-      "lineUnknown": "you don't know the least you'd want in the account, so the line is an empty account",
+      "lineUnknown": "you're not sure of the least you'd want in the account, so the line is an empty account",
       "lineNone": "no buffer stated, so the line is an empty account"
     },
     "payout": {

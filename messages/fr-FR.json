@@ -1200,7 +1200,7 @@
     },
     "value": {
       "pagesSilent": "leurs pages n’en disaient rien",
-      "unknown": "vous ne saviez pas, enregistré",
+      "unknown": "vous n’étiez pas sûr, enregistré",
       "skipped": "passé pour l’instant",
       "notApplicable": "sans objet",
       "unasked": "pas encore posée"
@@ -8187,7 +8187,7 @@
       "stale": "Seulement {count, plural, one {# semaine complète a été mesurée} many {# semaines complètes ont été mesurées} other {# semaines complètes ont été mesurées}} sur les {recent} dernières (le dernier jour mesuré est le {day}) : une prévision de trésorerie en demande {needed}.",
       "tooLittle": "J’ai {count, plural, one {# semaine complète} many {# semaines complètes} other {# semaines complètes}} de votre {noun} ; une prévision de trésorerie sur {weeks} semaines en demande {needed}.",
       "tooLittleCannot": "Dire ce qui entrera {weeks, plural, one {la semaine prochaine} many {au cours des # prochaines semaines} other {au cours des # prochaines semaines}} : {count, plural, one {# semaine, c’est trop peu} many {# semaines, c’est trop peu} other {# semaines, c’est trop peu}} pour savoir ce qu’est une semaine normale.",
-      "cashUnknown": "Vous m’avez dit ne pas savoir combien de trésorerie l’entreprise a aujourd’hui : il n’y a donc pas encore de point de départ pour une prévision.",
+      "cashUnknown": "Vous m’avez dit ne pas être sûr de la trésorerie de l’entreprise aujourd’hui : il n’y a donc pas encore de point de départ pour une prévision.",
       "cashMissing": "Il me faut savoir combien de trésorerie l’entreprise a environ aujourd’hui pour faire partir la prévision.",
       "cashCan": "Lire votre {noun} : {count, plural, one {# semaine complète} many {# semaines complètes} other {# semaines complètes}} sur les {recent} dernières, de quoi établir une prévision des entrées.",
       "cashCannot": "Dire quand l’argent se fera rare sans savoir d’où il part.",
@@ -8233,7 +8233,7 @@
       "debtStated": "dette déclarée : {amount}, aucun remboursement listé",
       "debtNoRepayment": "aucun remboursement listé",
       "lineBuffer": "le minimum que vous voulez garder sur le compte, comme vous me l’avez dit",
-      "lineUnknown": "vous ne savez pas quel minimum vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
+      "lineUnknown": "vous n’êtes pas sûr du minimum que vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
       "lineNone": "aucune réserve déclarée : la ligne est donc un compte à zéro"
     },
     "payout": {

@@ -25,7 +25,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ASSISTANT } from "../../lib/core/assistant";
 import { intlTag } from "../../lib/i18n/locales";
-import type { AppLocale } from "../../lib/i18n/locales";
 import type {
   AnswerAction,
   AnswerResponse,

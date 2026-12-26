@@ -1200,7 +1200,7 @@
     },
     "value": {
       "pagesSilent": "die Seiten sagten nichts dazu",
-      "unknown": "Sie wussten es nicht, erfasst",
+      "unknown": "Sie waren nicht sicher, erfasst",
       "skipped": "vorerst übersprungen",
       "notApplicable": "trifft nicht zu",
       "unasked": "noch nicht gefragt"
@@ -1225,7 +1225,7 @@
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "wissen Sie noch nicht",
+        "unknown": "noch nicht sicher",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
         "notApplicable": "trifft nicht zu"
@@ -8187,7 +8187,7 @@
       "stale": "Von den letzten {recent} Wochen {count, plural, one {wurde nur # vollständige Woche} other {wurden nur # vollständige Wochen}} gemessen (der letzte gemessene Tag ist der {day}): Eine Cashflow-Prognose braucht {needed}.",
       "tooLittle": "Ich habe {count, plural, one {# vollständige Woche} other {# vollständige Wochen}} Daten zu Ihrem {noun}; eine Cashflow-Prognose über {weeks} Wochen braucht {needed}.",
       "tooLittleCannot": "Sagen, was in {weeks, plural, one {der nächsten # Woche} other {den nächsten # Wochen}} hereinkommt: {count, plural, one {# Woche ist} other {# Wochen sind}} zu wenig, um zu wissen, wie eine normale Woche aussieht.",
-      "cashUnknown": "Sie haben mir gesagt, dass Sie nicht wissen, wie viel Geld das Unternehmen heute hat, deshalb gibt es noch keinen Ausgangspunkt für eine Prognose.",
+      "cashUnknown": "Sie haben mir gesagt, dass Sie nicht sicher sind, wie viel Geld das Unternehmen heute hat, deshalb gibt es noch keinen Ausgangspunkt für eine Prognose.",
       "cashMissing": "Um die Prognose zu beginnen, brauche ich ungefähr, wie viel Geld das Unternehmen heute hat.",
       "cashCan": "Ihren {noun} lesen: {count, plural, one {# vollständige Woche} other {# vollständige Wochen}} der letzten {recent}, genug für eine Prognose der Eingänge.",
       "cashCannot": "Sagen, wann das Geld knapp wird, ohne zu wissen, wo es beginnt.",
@@ -8233,7 +8233,7 @@
       "debtStated": "angegebene Schulden: {amount}, keine Rückzahlung aufgeführt",
       "debtNoRepayment": "keine Rückzahlung aufgeführt",
       "lineBuffer": "der Mindestbetrag, den Sie auf dem Konto haben möchten, wie von Ihnen angegeben",
-      "lineUnknown": "Sie kennen den Mindestbetrag nicht, den Sie auf dem Konto haben möchten, deshalb ist die Linie ein leeres Konto",
+      "lineUnknown": "Sie sind nicht sicher, wie viel mindestens auf dem Konto bleiben soll, deshalb ist die Linie ein leeres Konto",
       "lineNone": "kein Puffer angegeben, deshalb ist die Linie ein leeres Konto"
     },
     "payout": {

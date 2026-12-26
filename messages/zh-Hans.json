@@ -1200,7 +1200,7 @@
     },
     "value": {
       "pagesSilent": "他们的网页没有提及",
-      "unknown": "您不知道，已记录",
+      "unknown": "您不确定，已记录",
       "skipped": "暂时跳过",
       "notApplicable": "不适用",
       "unasked": "尚未提问"
@@ -1225,7 +1225,7 @@
         "observed": "实测",
         "derived": "由 Lex 计算",
         "assumed": "在您确认前为假设",
-        "unknown": "您尚不知道",
+        "unknown": "您还不确定",
         "skipped": "您已跳过",
         "unasked": "尚未询问",
         "notApplicable": "不适用"
@@ -8187,7 +8187,7 @@
       "stale": "最近 {recent} 周中只有{count, plural, other { # 个完整周}}被测量（最后一个测量日是 {day}）：现金预测需要 {needed} 个。",
       "tooLittle": "您的{noun}目前只有{count, plural, other { # 个完整周}}的数据；{weeks} 周的现金预测需要 {needed} 个。",
       "tooLittleCannot": "说出未来{weeks, plural, other { # 周}}的进账：{count, plural, other {# 周}}太少，无法知道正常的一周是什么样子。",
-      "cashUnknown": "您告诉我您不知道企业今天有多少现金，所以预测暂时还没有起点。",
+      "cashUnknown": "您告诉我您不确定企业今天有多少现金，所以预测暂时还没有起点。",
       "cashMissing": "我需要知道企业今天大约有多少现金，作为预测的起点。",
       "cashCan": "读取您的{noun}：最近 {recent} 周中有{count, plural, other { # 个完整周}}，足以预测进账。",
       "cashCannot": "在不知道起点的情况下，说出资金何时吃紧。",
@@ -8233,7 +8233,7 @@
       "debtStated": "已陈述的债务：{amount}，未列出还款",
       "debtNoRepayment": "未列出还款",
       "lineBuffer": "按您告诉我的，您希望账户里至少保留的金额",
-      "lineUnknown": "您不知道希望账户里至少保留多少，所以这条线是账户余额为零",
+      "lineUnknown": "您不确定希望账户里至少保留多少，所以这条线是账户余额为零",
       "lineNone": "未说明缓冲金额，所以这条线是账户余额为零"
     },
     "payout": {

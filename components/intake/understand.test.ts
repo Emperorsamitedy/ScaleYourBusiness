@@ -4,7 +4,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFormFigure } from "@/lib/intake/amount-input";
 import { readTypedDate } from "@/lib/intake/typed-date";
+import { partialDate } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/locales";
+import { trFor } from "@/lib/i18n/server-tr";
 import { cellDecimal } from "./controls/EntityList";
 import { filledFrom, understand } from "./understand";
 
@@ -40,6 +42,19 @@ describe("a reading as the box's own text", () => {
       filledFrom({ kind: "amount", decimal: "2500", currency, estimate: true }, "x", EUR);
     expect(said(null)).toMatchObject({ value: "€2,500", currency: null, estimate: true });
     expect(said("HUF")).toMatchObject({ value: "2,500 HUF", currency: "HUF" });
+  });
+
+  it("is said in a sentence that ends once, though a Hungarian or Russian date ends in a point", () => {
+    const sentences = ["readBack", "readBackRow", "readBackSave", "readAs", "needsDay", "notDate"];
+    for (const locale of LOCALES) {
+      const tr = trFor(locale, "intake");
+      const value = partialDate("2026-12-23", locale);
+      for (const key of sentences) {
+        const words = tr(`typed.${key}`, { said: "dec 23", value, example: value });
+        expect(words, `${locale} ${key}`).toContain(value);
+        expect(words, `${locale} ${key}`).not.toContain("..");
+      }
+    }
   });
 
   it("puts nothing in the box for 'not clear' or 'not sure'", () => {

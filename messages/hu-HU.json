@@ -375,13 +375,13 @@
     },
     "typed": {
       "reading": "Olvasom a válaszát…",
-      "readBack": "Ezt írta: „{said}”. Így értettem: {value}. Ha jó, nyomja meg a Tovább gombot; ha nem, javítsa ki.",
-      "readBackRow": "Ezt írta: „{said}”. Így értettem: {value}. Ha nem jó, javítsa ki.",
-      "readBackSave": "Ezt írta: „{said}”. Így értettem: {value}. Ha jó, mentse el még egyszer; ha nem, javítsa ki.",
-      "readAs": "Így értettem: {value}.",
+      "readBack": "Ezt írta: „{said}”. Így értettem: „{value}”. Ha jó, nyomja meg a Tovább gombot; ha nem, javítsa ki.",
+      "readBackRow": "Ezt írta: „{said}”. Így értettem: „{value}”. Ha nem jó, javítsa ki.",
+      "readBackSave": "Ezt írta: „{said}”. Így értettem: „{value}”. Ha jó, mentse el még egyszer; ha nem, javítsa ki.",
+      "readAs": "Így értettem: „{value}”.",
       "meant": "Erre gondoltam: {value}",
-      "needsDay": "Írja be a napot is, például így: {example}.",
-      "notDate": "Nem tudom megállapítani, melyik dátum ez. Írja be például így: {example}.",
+      "needsDay": "Írja be a napot is, például így: „{example}”.",
+      "notDate": "Nem tudom megállapítani, melyik dátum ez. Írja be például így: „{example}”.",
       "unread": "Az egyik sorban van valami, amit még nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Tovább gombot.",
       "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán."
     },
@@ -1200,7 +1200,7 @@
     },
     "value": {
       "pagesSilent": "az oldalaik nem említették",
-      "unknown": "nem tudta, rögzítve",
+      "unknown": "nem volt biztos benne, rögzítve",
       "skipped": "egyelőre kihagyva",
       "notApplicable": "nem vonatkozik rá",
       "unasked": "még nem kérdeztem"
@@ -1225,7 +1225,7 @@
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "még nem tudja",
+        "unknown": "még nem biztos benne",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
         "notApplicable": "nem vonatkozik"
@@ -8187,7 +8187,7 @@
       "stale": "Az utolsó {recent} hétből csak {count, plural, one {# teljes hét} other {# teljes hét}} volt mérve (az utolsó mért nap: {day}): a pénzügyi előrejelzéshez {needed} teljes hét kell.",
       "tooLittle": "{count, plural, one {# teljes hétnyi adatom van} other {# teljes hétnyi adatom van}} ({noun}); egy {weeks} hetes pénzügyi előrejelzéshez {needed} teljes hét kell.",
       "tooLittleCannot": "Nem tudom megmondani, mennyi jön be a következő {weeks, plural, one {# hétben} other {# hétben}}: {count, plural, one {# hét} other {# hét}} túl kevés ahhoz, hogy tudjam, milyen egy szokásos hét.",
-      "cashUnknown": "Azt mondta, nem tudja, mennyi pénze van ma a vállalkozásnak, így még nincs kiindulópont az előrejelzéshez.",
+      "cashUnknown": "Azt mondta, nem biztos benne, mennyi pénze van ma a vállalkozásnak, így még nincs kiindulópont az előrejelzéshez.",
       "cashMissing": "Az előrejelzés kiindulópontjához tudnom kell, nagyjából mennyi pénze van ma a vállalkozásnak.",
       "cashCan": "Beolvasom a mért adatait ({noun}): az utolsó {recent} hétből {count, plural, one {# teljes hét} other {# teljes hét}}, ami elég a befolyó pénz előrejelzéséhez.",
       "cashCannot": "Nem tudom megmondani, mikor lesz szűkös a pénz, ha nem tudom, honnan indul.",
@@ -8233,7 +8233,7 @@
       "debtStated": "megadott tartozás: {amount}, törlesztés nincs felvéve",
       "debtNoRepayment": "nincs felvett törlesztés",
       "lineBuffer": "a legkevesebb, amit a számláján szeretne tudni, ahogy Ön elmondta",
-      "lineUnknown": "nem tudja, legalább mennyit szeretne a számláján tartani, így a vonal az üres számla",
+      "lineUnknown": "nem biztos benne, legalább mennyit szeretne a számláján tartani, így a vonal az üres számla",
       "lineNone": "nincs megadott tartalék, így a vonal az üres számla"
     },
     "payout": {
