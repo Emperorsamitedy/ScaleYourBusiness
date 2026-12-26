@@ -1,16 +1,17 @@
 "use client";
 
-// Grow · Creative studio — Phase 3 Session K (P3-50, P3-51), on the sheet
-// system. Top to bottom: the niche's longest-running ads from Meta's Ad
-// Library, with the honesty printed beside them every time (no results
-// figures exist; running time and versions are a proxy; EU/UK only); then
-// the creative brief — audience, the business's own offer, hooks with a
-// script and shots, every part showing what it cites — and "Make this",
-// which puts a shot-list PROPOSAL in the approval queue. Nothing here
-// publishes, films or spends on ads.
+// Grow · Creative studio — Phase 3 Session K (P3-50, P3-51), in the owner's
+// order (D110). Top to bottom: what the next video is about (a trend's form is
+// folded under it); then the creative brief, each hook led by the moment the
+// video shows, with its script, shots and citations folded, and "Make this",
+// which puts a shot-list PROPOSAL in the approval queue; then AI video; and
+// last the trade's longest-running ads from Meta's Ad Library, with the honesty
+// printed beside them every time (no results figures exist; running time and
+// versions are a proxy; EU/UK only). Nothing here publishes, films or spends
+// on ads.
 //
-// P6-03: under the brief, AI video — for a shot list made from it that has
-// no footage, three candidates proposed (a proposal with its cost, decided
+// P6-03: under the brief, once it has a shot list or clips, AI video — for
+// a shot list with no footage, three candidates proposed (a proposal with its cost, decided
 // in the queue), generated once approved, and picked here. Every clip shows
 // its AI label; the pick is offered for publishing, another yes.
 
@@ -23,8 +24,8 @@ import type { BriefCitation, BriefRead, BriefSource } from "../../lib/content/br
 import type { StudioVideoView } from "../../lib/content/candidates";
 import type { NicheView } from "../../lib/research/niche";
 import { TREND_RULES, TREND_SOUNDS } from "../../lib/content/trend-rules";
-import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { formatMinor } from "../content/content-view";
+import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { AdsTabs } from "../grow/AdsTabs";
 import { ToolIntro } from "../grow/ToolIntro";
@@ -109,14 +110,17 @@ function NicheAds({
   if (niche.blocked && niche.groups.length === 0) {
     return (
       <SheetCard label={tr("niche.label")} title={tr("niche.nothingYet")}>
-        <p className="st-copy">{niche.blocked}</p>
-        {!niche.set_up && <p className="st-note">{tr("niche.notSetUpNote")}</p>}
+        <p className="st-copy">{niche.set_up ? niche.blocked : tr("niche.notSetUpNote")}</p>
       </SheetCard>
     );
   }
 
   const searched = niche.blocked ? (
-    <p className="st-note">{tr("niche.blockedNote", { why: niche.blocked })}</p>
+    <p className="st-note">
+      {tr("niche.blockedNote", {
+        why: niche.set_up ? niche.blocked : tr("niche.notSetUpNote"),
+      })}
+    </p>
   ) : (
     <form className="st-terms" onSubmit={submit}>
       <label>
@@ -312,10 +316,10 @@ function BriefForm({
   busy: boolean;
   onWrite: (campaign: string, goalId: string) => void;
 }) {
-  const { tr, locale } = useTr("studio");
+  const { tr } = useTr("studio");
   const [campaign, setCampaign] = useState("");
   const [goal, setGoal] = useState("");
-  const left = data.brief_allowance.calls_left;
+  const used = data.brief_allowance.calls_left === 0;
   return (
     <form
       className="st-brief-form"
@@ -347,16 +351,10 @@ function BriefForm({
           </select>
         </label>
       )}
-      <button type="submit" className="act solid" disabled={busy || left === 0}>
+      <button type="submit" className="act solid" disabled={busy || used}>
         {busy ? tr("brief.writing") : tr("brief.write")}
       </button>
-      <p className="st-note st-wide">
-        {tr("brief.allowance", {
-          left: countText(left, locale),
-          perMonth: countText(data.brief_allowance.calls_per_month, locale),
-          attempts: countText(data.brief_allowance.attempts_per_brief, locale),
-        })}
-      </p>
+      {used && <p className="st-note st-wide">{tr("brief.used")}</p>}
     </form>
   );
 }
@@ -420,44 +418,44 @@ function BriefCard({
       <ol className="st-hooks">
         {brief.hooks.map((h) => (
           <li key={h.index} className="st-hook">
-            {h.pattern && h.pattern !== "trend_bridge" && (
-              <span className="st-src">
-                {tr("brief.opening", { name: tr(`patterns.${h.pattern}`) })}
-              </span>
-            )}
-            {h.transition && (
-              <span className="st-src">
-                {tr("trend.transition", { name: tr(`trend.transitions.${h.transition}`) })}
-              </span>
-            )}
-            <p className="st-hook-line">{h.hook}</p>
-            <Cites cites={h.cites} sources={brief.sources} />
+            {/* D110: the moment the video shows comes first; a brief from before leads with its hook. */}
+            <p className="st-hook-line">{h.idea ?? h.hook}</p>
             {h.opening && (
               <ul className="st-shots">
-                <li>
-                  {tr("brief.first_second", { frame: h.opening.first_frame })}
-                  <span className="st-src">
-                    {tr("brief.question", { question: h.opening.question })} ·{" "}
-                    {tr("brief.payoff", { seconds: h.opening.payoff_at })}
-                  </span>
-                </li>
+                <li>{tr("brief.first_second", { frame: h.opening.first_frame })}</li>
                 <li>{tr("brief.on_screen", { text: h.opening.on_screen_text })}</li>
                 <li>{tr("brief.cta", { cta: h.opening.cta })}</li>
               </ul>
             )}
             {h.bridge && <p className="st-script">{tr("trend.bridge", { bridge: h.bridge })}</p>}
-            <p className="st-script">
-              <span className="st-src">{tr("brief.script", { seconds: h.seconds })}</span>
-              {h.script}
-            </p>
-            <ol className="st-shots">
-              {h.shots.map((s) => (
-                <li key={s.order}>
-                  {s.shot}
-                  <span className="st-src">{tr("brief.why", { why: s.why })}</span>
-                </li>
-              ))}
-            </ol>
+            <Fold label={tr("brief.details")} className="st-details">
+              {h.idea && <p className="st-spoken">{h.hook}</p>}
+              <p>
+                <span className="st-src">{tr("brief.script", { seconds: h.seconds })}</span>
+                {h.script}
+              </p>
+              <ol className="st-shots">
+                {h.shots.map((s) => (
+                  <li key={s.order}>
+                    {s.shot}
+                    <span className="st-src">{tr("brief.why", { why: s.why })}</span>
+                  </li>
+                ))}
+              </ol>
+              {h.pattern && h.pattern !== "trend_bridge" && (
+                <p>{tr("brief.opening", { name: tr(`patterns.${h.pattern}`) })}</p>
+              )}
+              {h.transition && (
+                <p>{tr("trend.transition", { name: tr(`trend.transitions.${h.transition}`) })}</p>
+              )}
+              {h.opening && (
+                <p>
+                  {tr("brief.question", { question: h.opening.question })} ·{" "}
+                  {tr("brief.payoff", { seconds: h.opening.payoff_at })}
+                </p>
+              )}
+              <Cites cites={h.cites} sources={brief.sources} />
+            </Fold>
             <div className="st-make">
               <button
                 type="button"
@@ -531,9 +529,7 @@ function TrendForm({
         onWrite({ name, format, first_seen: firstSeen, sound });
       }}
     >
-      <p className="st-note st-wide">
-        <b>{tr("trend.title")}</b> {tr("trend.lede")}
-      </p>
+      <p className="st-note st-wide">{tr("trend.lede")}</p>
       <label>
         <span>{tr("trend.name")}</span>
         <input
@@ -663,6 +659,8 @@ function VideoCard({
   const sets = forBrief(video.sets, briefId);
   const cash = (m: { amount_minor: number; currency: string }) => formatMinor(m, locale);
   const queue = (chunks: ReactNode) => <Link href="/proposals">{chunks}</Link>;
+  // Nothing from this brief to make a clip for yet: the card would only explain itself.
+  if (targets.length === 0 && sets.length === 0) return null;
   const progressWords = (p: { ready: number; total: number }) => ({
     ready: countText(p.ready, locale),
     total: countText(p.total, locale),
@@ -679,9 +677,7 @@ function VideoCard({
     >
       <p className="st-copy">{tr("video.realFirst")}</p>
       {line && <p className="st-note">{line}</p>}
-      {targets.length === 0 ? (
-        <p className="st-note">{tr("video.none")}</p>
-      ) : (
+      {targets.length > 0 && (
         <ul className="st-targets">
           {targets.map((t) => {
             const making = t.making_generation_id
@@ -782,19 +778,11 @@ function VideoCard({
 
 /* ── the screen ── */
 
-function Frame({
-  title,
-  aside,
-  children,
-}: {
-  title: ReactNode;
-  aside?: ReactNode;
-  children?: ReactNode;
-}) {
+function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
   const { tr } = useTr("studio");
   return (
     <main className="screen st-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead kicker={tr("kicker")} title={title} />
       <AdsTabs at="ideas" />
       <ToolIntro tool="ads" />
       {children}
@@ -805,7 +793,6 @@ function Frame({
 export function StudioScreen() {
   const { tr, locale } = useTr("studio");
   const rich = useTranslations("studio");
-  const noun = useBusinessNoun();
   const [data, setData] = useState<StudioData | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [reading, setReading] = useState(false);
@@ -991,12 +978,11 @@ export function StudioScreen() {
   if (!data) return <Frame title={tr("loading")} />;
 
   const brief = data.briefs.find((b) => b.id === shown) ?? data.briefs[0] ?? null;
+  const headline = studioHeadline(data.niche, tr);
+  const question = tr("headline.next");
 
   return (
-    <Frame
-      title={studioHeadline(data.niche, data.briefs.length, noun, tr, locale)}
-      aside={<>{tr("aside")}</>}
-    >
+    <Frame title={headline}>
       {notice && (
         <p className="st-notice" role="status">
           {notice}
@@ -1007,14 +993,11 @@ export function StudioScreen() {
           {tr("notice.videoStillMaking")}
         </p>
       )}
-      <NicheAds niche={data.niche} busy={reading} onRead={research} />
-      <SheetCard
-        label={tr("brief.label")}
-        title={brief ? tr("brief.another") : tr("brief.first")}
-        meta={tr("brief.meta")}
-      >
+      <SheetCard {...(headline === question ? {} : { title: question })}>
         <BriefForm data={data} busy={writing} onWrite={write} />
-        <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
+        <Fold label={tr("trend.title")} className="st-trend">
+          <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
+        </Fold>
         {data.briefs.length > 1 && (
           <p className="st-note">
             {tr("brief.earlier")}{" "}
@@ -1052,6 +1035,7 @@ export function StudioScreen() {
           onPick={(id) => void pickVideo(id)}
         />
       )}
+      <NicheAds niche={data.niche} busy={reading} onRead={research} />
     </Frame>
   );
 }

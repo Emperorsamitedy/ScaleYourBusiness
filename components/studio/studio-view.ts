@@ -17,30 +17,12 @@ import { num } from "../sheet/num";
 
 const EN = (): Tr => englishTr("studio");
 
-export type StudioNiche = Pick<NicheView, "set_up" | "blocked" | "last_read" | "groups">;
+export type StudioNiche = Pick<NicheView, "last_read" | "groups">;
 
-/**
- * The screen's one display line: its main fact, from real data.
- * `businessWord` is English's noun ("salon"); another language says "your business".
- */
-export function studioHeadline(
-  niche: StudioNiche,
-  briefs: number,
-  businessWord: string,
-  tr: Tr = EN(),
-  locale: AppLocale = "en",
-): string {
+/** The screen's one display line: the longest-running ad once there is a read, else the question. */
+export function studioHeadline(niche: StudioNiche, tr: Tr = EN()): string {
   const top = niche.groups[0];
-  if (!top || !niche.last_read) {
-    if (!niche.set_up) return tr("headline.notSetUp");
-    if (niche.blocked) return tr("headline.blocked");
-  }
-  if (!niche.last_read || !top) {
-    if (briefs > 0) return tr("headline.briefsNotRead", { count: briefs });
-    return locale === "en"
-      ? tr("headline.notRead", { noun: businessWord })
-      : tr("headline.notReadBusiness");
-  }
+  if (!niche.last_read || !top) return tr("headline.next");
   return tr("headline.longest", {
     page: top.page_name,
     format: top.format === "video" ? "video" : "ad",
@@ -99,7 +81,7 @@ export function countryText(code: string, locale: AppLocale = "en"): string {
   }
 }
 
-/** A count in the reader's figures (the studio's allowance and request counts). */
+/** A count in the reader's figures (the studio's versions and candidates). */
 export function countText(n: number, locale: AppLocale = "en"): string {
   return locale === "en" ? String(n) : num(n, 0, locale);
 }
@@ -157,20 +139,11 @@ export function researchNotice(
 /** What the studio is told about AI video's setup (lib/content/generation GenerationSetupView). */
 export interface StudioVideoSetup {
   available: boolean;
-  reason: string | null;
-  state: "ready" | "off" | "needs_key" | "unavailable";
 }
 
-/**
- * The line that says why AI video can't run here, or null when it can. A
- * missing key names exactly what the owner must set; another reason is the
- * server's own sentence.
- */
+/** The line that says AI video can't run here, or null when it can. What is missing is ours to fix, so it isn't named. */
 export function videoSetupLine(setup: StudioVideoSetup, tr: Tr = EN()): string | null {
-  if (setup.available) return null;
-  if (setup.state === "needs_key") return tr("video.noKey");
-  if (setup.state === "off") return tr("video.off");
-  return tr("video.unavailable", { reason: setup.reason ?? tr("error.generic") });
+  return setup.available ? null : tr("video.off");
 }
 
 /** The candidate states the screen has words for (the catalogue's `video.state.<code>`). */

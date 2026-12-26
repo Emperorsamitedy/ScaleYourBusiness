@@ -1,4 +1,11 @@
 import { describe, expect, it } from "vitest";
+import de from "../../messages/de-DE.json";
+import en from "../../messages/en.json";
+import es from "../../messages/es-ES.json";
+import fr from "../../messages/fr-FR.json";
+import hu from "../../messages/hu-HU.json";
+import ru from "../../messages/ru-RU.json";
+import zh from "../../messages/zh-Hans.json";
 import {
   CANDIDATE_STATES,
   VIDEO_POLL,
@@ -23,20 +30,10 @@ const group = {
 };
 
 describe("the creative studio's words", () => {
-  it("says when research isn't set up, or the Library can't show the niche", () => {
-    expect(
-      studioHeadline({ set_up: false, blocked: "x", last_read: null, groups: [] }, 0, "business"),
-    ).toBe("Niche research isn't set up yet.");
-    expect(
-      studioHeadline(
-        { set_up: true, blocked: "outside", last_read: null, groups: [] },
-        0,
-        "business",
-      ),
-    ).toBe("Meta's Ad Library can't show your niche's ads.");
-  });
-
-  it("states the longest-running concept once there is a read", () => {
+  it("asks what the next video is about until there are ads to name", () => {
+    expect(studioHeadline({ last_read: null, groups: [] })).toBe(
+      "What should your next video be about?",
+    );
     const last_read = {
       id: "r",
       read_at: "2026-10-26T10:00:00.000Z",
@@ -47,16 +44,20 @@ describe("the creative studio's words", () => {
       refresh_from: "2026-10-27T10:00:00.000Z",
       refresh_allowed: false,
     };
-    expect(
-      studioHeadline(
-        { set_up: true, blocked: null, last_read, groups: [group as never] },
-        0,
-        "studio",
-      ),
-    ).toBe("Saltmarsh Pottery's video has run 143 days: the longest-running concept I found.");
-    expect(
-      studioHeadline({ set_up: true, blocked: null, last_read: null, groups: [] }, 2, "studio"),
-    ).toBe("2 briefs written; I haven't read your niche's ads yet.");
+    expect(studioHeadline({ last_read, groups: [] })).toBe("What should your next video be about?");
+    expect(studioHeadline({ last_read, groups: [group as never] })).toBe(
+      "Saltmarsh Pottery's video has run 143 days: the longest-running concept I found.",
+    );
+  });
+
+  it("D110: names no model, key or token in any language, and Hungarian says szakma", () => {
+    // The names a developer knows and an owner doesn't, in each language's own word.
+    const inside = /sonnet|higgsfield_|media_provider|token|jeton\b|токен|令牌/i;
+    expect(inside.test("Once ScaleX's token is set")).toBe(true);
+    for (const [locale, messages] of Object.entries({ en, hu, de, es, fr, ru, zh })) {
+      expect(JSON.stringify(messages.studio), locale).not.toMatch(inside);
+    }
+    expect(JSON.stringify(hu.studio)).not.toMatch(/piaci r[ée]s/i);
   });
 
   it("words running time and state", () => {
@@ -85,17 +86,11 @@ describe("the creative studio's words", () => {
 });
 
 describe("P6-03 — the studio's AI video words", () => {
-  it("says exactly what's needed when Higgsfield has no key, and nothing when it's ready", () => {
-    expect(videoSetupLine({ available: true, reason: null, state: "ready" })).toBeNull();
-    const line = videoSetupLine({ available: false, reason: "x", state: "needs_key" });
-    expect(line).toMatch(/HIGGSFIELD_API_KEY/);
-    expect(line).toMatch(/separate from a Higgsfield web plan/);
-    expect(videoSetupLine({ available: false, reason: null, state: "off" })).toMatch(
-      /real footage always comes first/,
+  it("says only that AI video isn't on yet, and nothing when it is", () => {
+    expect(videoSetupLine({ available: true })).toBeNull();
+    expect(videoSetupLine({ available: false })).toBe(
+      "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
     );
-    expect(
-      videoSetupLine({ available: false, reason: "the vendor isn't chosen", state: "unavailable" }),
-    ).toBe("Not available: the vendor isn't chosen");
   });
 
   it("names every candidate state, and lets only a ready one in an unpicked set be picked", () => {
