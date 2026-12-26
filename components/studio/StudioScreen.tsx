@@ -432,6 +432,19 @@ function BriefCard({
             )}
             <p className="st-hook-line">{h.hook}</p>
             <Cites cites={h.cites} sources={brief.sources} />
+            {h.opening && (
+              <ul className="st-shots">
+                <li>
+                  {tr("brief.first_second", { frame: h.opening.first_frame })}
+                  <span className="st-src">
+                    {tr("brief.question", { question: h.opening.question })} ·{" "}
+                    {tr("brief.payoff", { seconds: h.opening.payoff_at })}
+                  </span>
+                </li>
+                <li>{tr("brief.on_screen", { text: h.opening.on_screen_text })}</li>
+                <li>{tr("brief.cta", { cta: h.opening.cta })}</li>
+              </ul>
+            )}
             {h.bridge && <p className="st-script">{tr("trend.bridge", { bridge: h.bridge })}</p>}
             <p className="st-script">
               <span className="st-src">{tr("brief.script", { seconds: h.seconds })}</span>

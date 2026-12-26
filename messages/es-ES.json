@@ -6454,7 +6454,12 @@
       "make": "Hacerlo",
       "watching": "Sigo observando hasta el {day}; hasta entonces no se propone nada.",
       "makeNote": "Pone esta lista de tomas en Pendiente de usted. Una vez aprobada, se convierte en un elemento «para grabar»; sus grabaciones van a la sala de montaje.",
-      "opening": "Apertura: {name}"
+      "opening": "Apertura: {name}",
+      "first_second": "Primer segundo: {frame}",
+      "question": "Pregunta: {question}",
+      "payoff": "Se resuelve a los {seconds} s",
+      "on_screen": "En pantalla: «{text}»",
+      "cta": "Termina con: {cta}"
     },
     "trend": {
       "title": "O parta de una tendencia",
@@ -6505,6 +6510,9 @@
       "contrarian": "Contracorriente",
       "pov": "POV",
       "silent_demo": "Demostración muda",
+      "transformation": "Transformación",
+      "tension": "Tensión",
+      "cold_open": "Arranque en frío",
       "trend_bridge": "Puente de tendencia"
     },
     "video": {

@@ -43,11 +43,12 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import { approveProposal } from "../proposals/service";
 import { FAKE_AD_LIBRARY_TOKEN, ceramicsNiche, fakeAdLibrary } from "../research/ad-library-fake";
 import { readNicheAds } from "../research/niche";
-import type { BriefLlm, BriefSource, BriefSpend } from "./brief";
+import type { BriefLlm, BriefRow, BriefSource, BriefSpend } from "./brief";
 import {
   BRIEF_CAPS,
   BriefError,
   briefCapRefusal,
+  briefReadOf,
   checkBrief,
   extractJson,
   getBrief,
@@ -138,6 +139,15 @@ function idsIn(user: string): Record<string, { id: string; text: string }[]> {
   return out;
 }
 
+/** D110: a first second that passes the playbook. */
+const OPENING = {
+  first_frame: "A thumb presses into wet clay as the wheel spins.",
+  question: "What is she making?",
+  payoff_at: 2,
+  on_screen_text: "Every mug has my thumbprint",
+  cta: "Tap the link to pick yours",
+};
+
 const SCRIPT =
   "This is the mug I reach for every morning, and I made it. Watch the handle go on by thumb, the glaze go in, the kiln door open. Each one comes out a little different, which is the point. Pick yours from the studio this week.";
 
@@ -151,21 +161,25 @@ function goodBrief(user: string, overrides: { script?: string } = {}) {
   const hook = (n: number) => ({
     pattern: ["problem", "result_first", "pov"][n - 1],
     hook: `A mug with a thumbprint, number ${n}`,
+    opening: OPENING,
     script: overrides.script ?? SCRIPT,
     cites: [ad, offerFact, voice],
     shots: [
       {
         shot: "Your hands pulling a handle onto a mug, close.",
+        seconds: 3,
         why: "Process reads as honest.",
         cites: [voice],
       },
       {
         shot: "The kiln door opening on a full shelf.",
+        seconds: 6,
         why: "The reveal is the hook paying off.",
         cites: [ad],
       },
       {
         shot: "The finished mug on a breakfast table, steam rising.",
+        seconds: 9,
         why: "Shows the offer in use.",
         cites: [offerFact],
       },
@@ -222,9 +236,9 @@ const BORROWED = borrowedIndex([
   { ref: "ad:1", text: "Every mug starts as a lump of clay on our wheel by the sea." },
 ]);
 const shots = [
-  { shot: "Hands on clay.", why: "Process.", cites: ["F1"] },
-  { shot: "Kiln door.", why: "Reveal.", cites: ["A1"] },
-  { shot: "Mug on a table.", why: "Use.", cites: ["F1"] },
+  { shot: "Hands on clay.", seconds: 3, why: "Process.", cites: ["F1"] },
+  { shot: "Kiln door.", seconds: 6, why: "Reveal.", cites: ["A1"] },
+  { shot: "Mug on a table.", seconds: 9, why: "Use.", cites: ["F1"] },
 ];
 const valid = () => ({
   audience: { text: "Cooks.", cites: ["F2"] },
@@ -232,6 +246,7 @@ const valid = () => ({
   hooks: [1, 2, 3].map((n) => ({
     pattern: ["problem", "result_first", "pov"][n - 1],
     hook: `Hook ${n}`,
+    opening: OPENING,
     script: SCRIPT,
     cites: ["A1", "F1"],
     shots,
@@ -239,6 +254,60 @@ const valid = () => ({
 });
 
 describe("P3-51 — the checks, in code", () => {
+  it("D110: refuses a hook whose first second stands still or pays off late", () => {
+    const v = valid();
+    v.hooks[1] = { ...v.hooks[1]!, opening: { ...OPENING, first_frame: "Logo on cream." } };
+    v.hooks[2] = { ...v.hooks[2]!, opening: { ...OPENING, payoff_at: 6 } };
+    const out = checkBrief(v, SOURCES, BORROWED, ["IE"]);
+    expect(out.ok).toBe(false);
+    if (out.ok) return;
+    expect(out.reasons).toContain(
+      'hook 2 opens on "logo": frame one must already be moving (a hand mid-action, something falling, text typing in)',
+    );
+    expect(out.reasons).toContain(
+      "hook 3 pays off at 6 s: show the product, change or result by second 3",
+    );
+  });
+
+  it("D110: refuses a first shot over 3 s, shots that run too long, and a shot with no time", () => {
+    const v = valid();
+    v.hooks[0] = { ...v.hooks[0]!, shots: [{ ...shots[0]!, seconds: 5 }, shots[1]!, shots[2]!] };
+    v.hooks[1] = { ...v.hooks[1]!, shots: [shots[0]!, { ...shots[1]!, seconds: 30 }, shots[2]!] };
+    v.hooks[2] = {
+      ...v.hooks[2]!,
+      shots: [shots[0]!, shots[1]!, { shot: "Mug.", why: "Use.", cites: ["F1"] } as never],
+    };
+    const out = checkBrief(v, SOURCES, BORROWED, ["IE"]);
+    expect(out.ok).toBe(false);
+    if (out.ok) return;
+    expect(out.reasons).toEqual([
+      "the first shot of hook 1 lasts 5 seconds: at most 3, then cut",
+      "the shots of hook 2 add up to 42 seconds; the video runs 12 to 35",
+      "shot 3 of hook 3 doesn't say how many seconds it lasts",
+    ]);
+  });
+
+  it("D110: a cold open passes with its bridge at half way, and is refused without one", () => {
+    const v = valid();
+    const cold = { ...OPENING, payoff_at: 9, bridge: "The drone's lens closes on the mug's rim." };
+    v.hooks[2] = { ...v.hooks[2]!, pattern: "cold_open", opening: cold };
+    const out = checkBrief(v, SOURCES, BORROWED, ["IE"]);
+    expect(out.ok).toBe(true);
+    if (out.ok) expect(out.brief.hooks[2]!.opening).toEqual(cold);
+    v.hooks[2] = { ...v.hooks[2]!, opening: { ...cold, bridge: null } as never };
+    const bare = checkBrief(v, SOURCES, BORROWED, ["IE"]);
+    expect(bare).toEqual({
+      ok: false,
+      reasons: ["hook 3: the opening's bridge into the product is missing"],
+    });
+  });
+
+  it("D110: keeps the opening on a brief that passes", () => {
+    const out = checkBrief(valid(), SOURCES, BORROWED, ["IE"]);
+    expect(out.ok).toBe(true);
+    if (out.ok) expect(out.brief.hooks[0]!.opening).toEqual(OPENING);
+  });
+
   it("passes a brief that cites real sources and fits a Reel, resolving each citation", () => {
     const out = checkBrief(valid(), SOURCES, BORROWED, ["IE"]);
     expect(out.ok).toBe(true);
@@ -249,6 +318,7 @@ describe("P3-51 — the checks, in code", () => {
       order: 2,
       shot: "Kiln door.",
       why: "Reveal.",
+      seconds: 6,
       evidence: ["ad:1"],
     });
     expect(out.brief.hooks[0]!.seconds).toBeGreaterThanOrEqual(15);
@@ -444,6 +514,30 @@ describe("P3-51 — writing, refusing, capping", () => {
 });
 
 describe("P3-51 — reading a brief, and making it", () => {
+  it("D110: a brief stored before openings still reads, and a cold open's bridge is read back", () => {
+    const old = {
+      audience: { text: "Cooks.", cites: [], countries: ["IE"] },
+      offer: { text: "The mug.", cites: [] },
+      hooks: [{ hook: "A mug", script: SCRIPT, seconds: 18, cites: [], shots: [] }],
+    };
+    const row = (brief: unknown) =>
+      ({
+        id: "b",
+        campaign: "c",
+        created_at: "2026-12-01T10:00:00Z",
+        brief,
+      }) as unknown as BriefRow;
+    expect(briefReadOf(row(old)).hooks[0]).toMatchObject({
+      pattern: null,
+      opening: null,
+      bridge: null,
+      hook: "A mug",
+    });
+    const opening = { ...OPENING, bridge: "The wheel becomes the mug's rim." };
+    const cold = { ...old, hooks: [{ ...old.hooks[0]!, pattern: "cold_open", opening }] };
+    expect(briefReadOf(row(cold)).hooks[0]!.bridge).toBe("The wheel becomes the mug's rim.");
+  });
+
   it("getBrief returns the typed shape for the owning account only", async () => {
     const s = await studio();
     const row = await writeBrief({

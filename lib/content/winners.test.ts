@@ -46,9 +46,9 @@ const SOURCES: BriefSource[] = [
 ];
 const NONE = borrowedIndex([]);
 const shots = [
-  { shot: "Hands on clay.", why: "Process.", cites: ["F1"] },
-  { shot: "Kiln door.", why: "Reveal.", cites: ["F1"] },
-  { shot: "Mug on a table.", why: "Use.", cites: ["F1"] },
+  { shot: "Hands on clay.", seconds: 3, why: "Process.", cites: ["F1"] },
+  { shot: "Kiln door.", seconds: 6, why: "Reveal.", cites: ["F1"] },
+  { shot: "Mug on a table.", seconds: 9, why: "Use.", cites: ["F1"] },
 ];
 const brief = (patterns: (string | undefined)[]) => ({
   audience: { text: "Cooks.", cites: ["F2"] },
@@ -56,6 +56,13 @@ const brief = (patterns: (string | undefined)[]) => ({
   hooks: patterns.map((pattern, n) => ({
     ...(pattern === undefined ? {} : { pattern }),
     hook: `Hook ${n + 1}`,
+    opening: {
+      first_frame: "A thumb presses into wet clay as the wheel spins.",
+      question: "What is she making?",
+      payoff_at: 2,
+      on_screen_text: "Every mug has my thumbprint",
+      cta: "Tap the link to pick yours",
+    },
     script: SCRIPT,
     cites: ["F1"],
     shots,
@@ -101,7 +108,12 @@ describe("D101 — every hook names a different opening", () => {
   });
 
   it("never drops so many patterns that a brief can't be written", () => {
-    const lessons = { prefer: [], avoid: ["problem", "pov", "contrarian"] as const, lines: [] };
+    // D110: eight openings now; dropping six would leave two, fewer than a brief's three hooks.
+    const lessons = {
+      prefer: [],
+      avoid: ["problem", "pov", "contrarian", "silent_demo", "tension", "cold_open"] as const,
+      lines: [],
+    };
     expect(usableAvoid({ ...lessons, avoid: [...lessons.avoid] })).toEqual([]);
     expect(usableAvoid({ prefer: [], avoid: ["pov"], lines: [] })).toEqual(["pov"]);
   });

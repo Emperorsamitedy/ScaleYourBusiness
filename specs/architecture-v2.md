@@ -837,3 +837,15 @@ the defaults to its five open questions; the defaults are taken as D91.
   finds nothing writes one attempt fact (`competitors.<id>.lookup`) and waits a
   week. Discovery is unchanged: a competitor ScaleX finds by itself still needs
   the owner's "That's one" before it is added.
+
+- **D110. The first second of every hook is written down and checked.** The
+  owner on 2026-12-16, about ScaleX's own first ads: "doesnt really have any
+  hook in it so any normal user will just scroll past". From the reels they
+  sent, `specs/hook-playbook-v1.md` holds the rules and `lib/content/hooks.ts`
+  enforces them: each hook in a brief names what already moves in frame one,
+  the question it raises, the second it pays off (3 at most), the one line on
+  screen and the closing action, and each shot says its seconds. The format the
+  owner picked on 2026-12-18, an unrelated scene that turns into the product, is
+  `cold_open`: it may turn up to 60% of the way through and must name its
+  bridge. The new parts are optional on a stored brief, so one written before
+  still opens, is made and is cut as it was.

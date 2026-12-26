@@ -6454,7 +6454,12 @@
       "make": "制作这个",
       "watching": "观察将持续到 {day}；在此之前不会提议任何内容。",
       "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。",
-      "opening": "开场：{name}"
+      "opening": "开场：{name}",
+      "first_second": "第一秒：{frame}",
+      "question": "提出的问题：{question}",
+      "payoff": "{seconds} 秒内揭晓",
+      "on_screen": "屏幕文字：“{text}”",
+      "cta": "结尾行动：{cta}"
     },
     "trend": {
       "title": "或者从一个趋势开始",
@@ -6505,6 +6510,9 @@
       "contrarian": "唱反调",
       "pov": "第一视角",
       "silent_demo": "无声演示",
+      "transformation": "转变",
+      "tension": "悬念",
+      "cold_open": "冷开场",
       "trend_bridge": "趋势桥接"
     },
     "video": {

@@ -6454,7 +6454,12 @@
       "make": "Elkészítés",
       "watching": "A figyelés még tart, vége: {day}; addig semmit sem javaslok.",
       "makeNote": "Ezt a felvételi listát az Önre vár részbe teszi. Jóváhagyás után „ezt vegye fel” elem lesz belőle; a felvételei a vágószobába kerülnek.",
-      "opening": "Nyitás: {name}"
+      "opening": "Nyitás: {name}",
+      "first_second": "Első másodperc: {frame}",
+      "question": "Kérdés: {question}",
+      "payoff": "Feloldás: {seconds} mp",
+      "on_screen": "A képen: „{text}”",
+      "cta": "Zárás: {cta}"
     },
     "trend": {
       "title": "Vagy induljon egy trendből",
@@ -6505,6 +6510,9 @@
       "contrarian": "Ellenvélemény",
       "pov": "POV",
       "silent_demo": "Néma bemutató",
+      "transformation": "Átalakulás",
+      "tension": "Feszültség",
+      "cold_open": "Váratlan nyitás",
       "trend_bridge": "Trendhíd"
     },
     "video": {

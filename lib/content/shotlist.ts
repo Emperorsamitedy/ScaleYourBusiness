@@ -29,6 +29,8 @@ export interface Shot {
   order: number;
   shot: string;
   why: string;
+  /** D110: how long it lasts in the finished video; absent on lists written before. */
+  seconds?: number;
   /** Field keys this shot's reasoning rests on. */
   evidence: string[];
 }

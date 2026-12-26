@@ -6454,7 +6454,12 @@
       "make": "Umsetzen",
       "watching": "Beobachtung läuft noch bis {day}; bis dahin wird nichts vorgeschlagen.",
       "makeNote": "Legt diese Drehliste unter „Wartet auf Sie“ ab. Nach der Freigabe wird daraus ein Eintrag „zum Drehen“; Ihr Filmmaterial geht in den Schneideraum.",
-      "opening": "Einstieg: {name}"
+      "opening": "Einstieg: {name}",
+      "first_second": "Erste Sekunde: {frame}",
+      "question": "Fragt: {question}",
+      "payoff": "Auflösung nach {seconds} s",
+      "on_screen": "Auf dem Bild: „{text}“",
+      "cta": "Endet mit: {cta}"
     },
     "trend": {
       "title": "Oder mit einem Trend beginnen",
@@ -6505,6 +6510,9 @@
       "contrarian": "Gegenthese",
       "pov": "POV",
       "silent_demo": "Stumme Vorführung",
+      "transformation": "Verwandlung",
+      "tension": "Spannung",
+      "cold_open": "Kalter Einstieg",
       "trend_bridge": "Trend-Brücke"
     },
     "video": {

@@ -6454,7 +6454,12 @@
       "make": "Le réaliser",
       "watching": "Observation en cours jusqu’au {day} ; rien n’est proposé avant.",
       "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle devient un élément « à filmer » ; vos images partent en salle de montage.",
-      "opening": "Ouverture : {name}"
+      "opening": "Ouverture : {name}",
+      "first_second": "Première seconde : {frame}",
+      "question": "Question : {question}",
+      "payoff": "Résolu à {seconds} s",
+      "on_screen": "À l’écran : « {text} »",
+      "cta": "Se termine sur : {cta}"
     },
     "trend": {
       "title": "Ou partir d’une tendance",
@@ -6505,6 +6510,9 @@
       "contrarian": "À contre-courant",
       "pov": "POV",
       "silent_demo": "Démo muette",
+      "transformation": "Transformation",
+      "tension": "Suspense",
+      "cold_open": "Ouverture à froid",
       "trend_bridge": "Pont de tendance"
     },
     "video": {

@@ -73,8 +73,11 @@ import {
   type HookPatternId,
   VIDEO_PATTERN_NAMES,
   type VideoPattern,
+  type HookOpening,
+  checkOpening,
   hookPatternLines,
   isHookPattern,
+  openingRuleLines,
   isVideoPattern,
 } from "./hooks";
 import { borrowedIndex, findBorrowings } from "./overlap";
@@ -85,6 +88,9 @@ import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
 import { type HookLessons, hookLessons } from "./winners";
+import { WORDS_PER_SECOND, wordCount } from "./word-count";
+
+export { wordCount };
 
 export const BRIEF_WORKLOAD = "creative_brief";
 
@@ -110,7 +116,11 @@ export const BRIEF_RULES = {
   min_shots: 3,
   max_shots: 7,
   max_text_chars: 600,
-  words_per_second: 2.5,
+  words_per_second: WORDS_PER_SECOND,
+  /** What the shots add up to, and the longest the first one may hold. */
+  min_video_seconds: 12,
+  max_video_seconds: 35,
+  max_first_shot_seconds: 3,
 } as const;
 
 export const BRIEF_DISCLOSURE = "Brief prepared with AI assistance.";
@@ -410,12 +420,14 @@ Hard rules:
 - Each hook is one line of at most 15 words, and opens the Reel.
 - Each hook names its opening pattern, one of these, and no two hooks in the brief use the same one:
 ${hookPatternLines().join("\n")}
-- Whatever the pattern, the first shot shows the product or the problem within the first 2 seconds: no logo intro, no slow build.
+- Whatever the pattern except cold_open, the first shot shows the product or the problem within the first 2 seconds: no logo intro, no slow build. A cold_open starts on a scene that seems to have nothing to do with the business, and its bridge carries the viewer into the product.
+- Each hook spells out its first second as an "opening" (specs/hook-playbook-v1.md). A viewer decides in one second whether to scroll past:
+${openingRuleLines().join("\n")}
 - Each script is spoken in 15–30 seconds: 30 to 75 words. Plain words, no stage directions.
-- ${BRIEF_RULES.min_shots} to 6 shots per hook, in filming order. Each says what to film and why it earns its place. Real footage the owner can film themselves: no actors, no stock footage, no other business's product or brand.
+- ${BRIEF_RULES.min_shots} to 6 shots per hook, in filming order. Each says what to film, for how many seconds, and why it earns its place. The first shot lasts at most ${BRIEF_RULES.max_first_shot_seconds} seconds, and all of them together ${BRIEF_RULES.min_video_seconds} to ${BRIEF_RULES.max_video_seconds}. Real footage the owner can film themselves: no actors, no stock footage, no other business's product or brand.
 
 Reply with ONLY this JSON, nothing around it:
-{"audience":{"text":"...","cites":["F1"]},"offer":{"text":"...","cites":["F2"]},"hooks":[{"pattern":"problem","hook":"...","script":"...","cites":["A1","F2"],"shots":[{"shot":"...","why":"...","cites":["F2"]}]}]}`;
+{"audience":{"text":"...","cites":["F1"]},"offer":{"text":"...","cites":["F2"]},"hooks":[{"pattern":"problem","hook":"...","opening":{"first_frame":"...","question":"...?","payoff_at":2,"on_screen_text":"...","cta":"...","bridge":null},"script":"...","cites":["A1","F2"],"shots":[{"shot":"...","seconds":2,"why":"...","cites":["F2"]}]}]}`;
 
 /** The user turn: the campaign, the boundaries and every source, by id. */
 export function renderBriefPrompt(
@@ -569,6 +581,8 @@ export interface BriefHook {
    */
   pattern: VideoPattern | null;
   hook: string;
+  /** D110: the first second (./hooks.ts). Null on briefs written before it. */
+  opening?: HookOpening | null;
   script: string;
   /** Spoken length at BRIEF_RULES.words_per_second, rounded. */
   seconds: number;
@@ -616,27 +630,6 @@ export interface BriefContent {
   trend?: TrendMeta;
   variants?: TrendVariant[];
 }
-
-/**
- * L-5: Chinese is written without spaces between words, so a script in
- * the business's Chinese would count as one "word" and be refused. Each
- * Han, kana or Hangul character counts as the share of a word it takes to
- * say: Mandarin is spoken at about CJK_CHARS_PER_SECOND characters a
- * second against BRIEF_RULES.words_per_second words. Text with none of
- * them is counted exactly as before.
- */
-const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
-const CJK_CHARS_PER_SECOND = 4;
-
-export const wordCount = (t: string): number => {
-  const cjk = t.match(CJK)?.length ?? 0;
-  if (cjk === 0) return t.split(/\s+/).filter((w) => w !== "").length;
-  const others = t
-    .replace(CJK, " ")
-    .split(/\s+/)
-    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-  return Math.round((cjk * BRIEF_RULES.words_per_second) / CJK_CHARS_PER_SECOND) + others;
-};
 
 /** Pure: the answer's JSON, from the first { to the last }. Null when there is none. */
 export function extractJson(text: string): unknown {
@@ -785,11 +778,46 @@ export function checkBrief(
       const sc = cites(so["cites"], sw);
       copied(shot, sw);
       copied(why, `why ${sw}`);
-      return { order: j + 1, shot, why, evidence: sc.map((c) => c.ref) };
+      const secs = typeof so["seconds"] === "number" ? so["seconds"] : NaN;
+      const timed = Number.isFinite(secs) && secs > 0;
+      if (!timed) reasons.push(`${sw} doesn't say how many seconds it lasts`);
+      return {
+        order: j + 1,
+        shot,
+        why,
+        evidence: sc.map((c) => c.ref),
+        ...(timed ? { seconds: secs } : {}),
+      };
     });
+    // D110: how long the video runs, from its shots; null when one gives no time.
+    const total = shots.every((s) => s.seconds !== undefined)
+      ? Math.round(shots.reduce((sum, s) => sum + s.seconds!, 0) * 10) / 10
+      : null;
+    const first = shots[0]?.seconds;
+    if (first !== undefined && first > BRIEF_RULES.max_first_shot_seconds) {
+      reasons.push(
+        `the first shot of ${where} lasts ${first} seconds: at most ${BRIEF_RULES.max_first_shot_seconds}, then cut`,
+      );
+    }
+    if (
+      total !== null &&
+      shots.length > 0 &&
+      (total < BRIEF_RULES.min_video_seconds || total > BRIEF_RULES.max_video_seconds)
+    ) {
+      reasons.push(
+        `the shots of ${where} add up to ${total} seconds; the video runs ${BRIEF_RULES.min_video_seconds} to ${BRIEF_RULES.max_video_seconds}`,
+      );
+    }
+    // D110: the first second, against the playbook.
+    const opened = checkOpening(o["opening"], where, { pattern, total_seconds: total });
+    if (!opened.ok) reasons.push(...opened.reasons);
+    else
+      for (const [k, v] of Object.entries(opened.opening))
+        if (typeof v === "string") copied(v, `the opening of ${where} (${k})`);
     return {
       pattern,
       hook,
+      opening: opened.ok ? opened.opening : null,
       script,
       seconds: Math.round(words / BRIEF_RULES.words_per_second),
       cites: hookCites,
@@ -874,8 +902,8 @@ export function briefSystem(owner: AppLocale, customers: AppLocale): string {
     splitLanguageLine(
       owner,
       customers,
-      'the audience, the offer, and each shot and its "why"',
-      "each hook and script",
+      'the audience, the offer, each shot and its "why", and each opening\'s first_frame, question and bridge',
+      "each opening's on_screen_text and cta, and each hook and script",
     ),
   );
 }
@@ -1034,10 +1062,13 @@ export interface BriefRead {
     pattern: VideoPattern | null;
     /** The pattern's name for the owner ("POV"), or null. */
     pattern_name: string | null;
-    /** D102: a trend-bridge variant's transition id and the beat that turns it; null otherwise. */
+    /** D102: a trend-bridge variant's transition id; null otherwise. */
     transition: string | null;
+    /** What turns the opening scene into the product: a trend's beat (D102) or a cold open's (D110). */
     bridge: string | null;
     hook: string;
+    /** D110: the first second; null on briefs written before it. */
+    opening: HookOpening | null;
     script: string;
     seconds: number;
     cites: BriefCitation[];
@@ -1068,8 +1099,9 @@ export function briefReadOf(row: BriefRow): BriefRead {
         pattern,
         pattern_name: pattern ? VIDEO_PATTERN_NAMES[pattern] : null,
         transition: variant?.transition ?? null,
-        bridge: variant?.bridge ?? null,
+        bridge: variant?.bridge ?? h.opening?.bridge ?? null,
         hook: h.hook,
+        opening: h.opening ?? null,
         script: h.script,
         seconds: h.seconds,
         cites: h.cites,

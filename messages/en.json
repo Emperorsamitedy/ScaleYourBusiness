@@ -6454,7 +6454,12 @@
       "make": "Make this",
       "watching": "Still watching until {day}; nothing is proposed before then.",
       "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room.",
-      "opening": "Opening: {name}"
+      "opening": "Opening: {name}",
+      "first_second": "First second: {frame}",
+      "question": "Asks: {question}",
+      "payoff": "Pays off at {seconds} s",
+      "on_screen": "On screen: “{text}”",
+      "cta": "Ends on: {cta}"
     },
     "trend": {
       "title": "Or start from a trend",
@@ -6505,6 +6510,9 @@
       "contrarian": "Contrarian",
       "pov": "POV",
       "silent_demo": "Silent demo",
+      "transformation": "Transformation",
+      "tension": "Tension",
+      "cold_open": "Cold open",
       "trend_bridge": "Trend bridge"
     },
     "video": {
