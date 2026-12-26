@@ -7,10 +7,19 @@ import "dotenv/config";
 import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
-import { businessProfiles, executionHalts, proposals, pushOutbox } from "../../db/schema";
+import { accounts, businessProfiles, executionHalts, proposals, pushOutbox } from "../../db/schema";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import { createProposal } from "../proposals/service";
-import { enqueuePush, flushHeldPushes, flushPushes, queuedFor, sendTestPush } from "./flush";
+import {
+  enqueuePush,
+  flushHeldPushes,
+  flushPushes,
+  queuedFor,
+  quietView,
+  readQuietHours,
+  saveQuietHours,
+  sendTestPush,
+} from "./flush";
 import { fakePushService } from "./send";
 import { listDevices } from "./subscriptions";
 import { business, cleanup, device } from "./test-fixtures";
@@ -218,6 +227,65 @@ describe("the flush", () => {
     ]);
     expect([x.plan, y.plan].sort()).toEqual(["nothing", "send"]);
     expect(fake.sent).toHaveLength(1);
+  });
+});
+
+describe("quiet hours a business set (TASKS-TEDI 80)", () => {
+  it("reads 21 to 8 until they are set, then what was set, for that business alone", async () => {
+    const [b, other] = [await business(), await business()];
+    expect(await readQuietHours(b.account_id)).toEqual({ from: 21, until: 8 });
+    await saveQuietHours(b.account_id, { from: 0, until: 6 });
+    expect(await readQuietHours(b.account_id)).toEqual({ from: 0, until: 6 });
+    expect(await readQuietHours(other.account_id)).toEqual({ from: 21, until: 8 });
+  });
+
+  it("holds until the set hour, and the hourly beat sends it then and not before", async () => {
+    const b = await business();
+    await device(b);
+    await saveQuietHours(b.account_id, { from: 22, until: 6 });
+    const p = await createProposal(draft(b.profile_id));
+    const fake = fakePushService();
+    expect(await flushPushes(b.profile_id, { service: fake, now: EVENING })).toMatchObject({
+      plan: "hold",
+      until: "2026-11-11T05:00:00.000Z",
+    });
+    const mine = () => fake.sent.filter((s) => s.payload.url === `/proposals/${p.id}`);
+    await flushHeldPushes({ service: fake, now: new Date("2026-11-11T04:20:00Z") });
+    expect(mine()).toHaveLength(0);
+    await flushHeldPushes({ service: fake, now: new Date("2026-11-11T05:20:00Z") }); // 06:20
+    expect(mine()).toHaveLength(1);
+  });
+
+  it("with none, an evening alert goes at once", async () => {
+    const b = await business();
+    await device(b);
+    await saveQuietHours(b.account_id, { from: 8, until: 8 });
+    await createProposal(draft(b.profile_id));
+    const out = await flushPushes(b.profile_id, { service: fakePushService(), now: EVENING });
+    expect(out.plan).toBe("send");
+  });
+
+  it("the card's clock is the flush's: the business's zone, else the phone's", async () => {
+    const b = await business();
+    await device(b);
+    expect(await quietView(b.account_id, b.profile_id)).toEqual({
+      from: 21,
+      until: 8,
+      zone: "Europe/Budapest",
+    });
+  });
+
+  it("the database refuses half a setting and an hour no clock shows", async () => {
+    const b = await business();
+    const set = (from: number | null, until: number | null) =>
+      db
+        .update(accounts)
+        .set({ push_quiet_from: from, push_quiet_until: until })
+        .where(eq(accounts.id, b.account_id));
+    await expect(set(21, null)).rejects.toThrow();
+    await expect(set(21, 24)).rejects.toThrow();
+    await set(null, null);
+    expect(await readQuietHours(b.account_id)).toEqual({ from: 21, until: 8 });
   });
 });
 

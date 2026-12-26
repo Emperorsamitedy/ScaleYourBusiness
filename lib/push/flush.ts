@@ -10,7 +10,7 @@
 //                     three proposals sends one alert for all three.
 //   flushPushes       one account: read its outbox, let pushPlan decide,
 //                     send once to each device, delete a dead subscription.
-//   flushHeldPushes   every account with something held, for the daily beat
+//   flushHeldPushes   every account with something held, for the hourly beat
 //                     (app/api/cron/push-held) that sends what quiet hours
 //                     and the daily cap kept back.
 //
@@ -18,7 +18,7 @@
 // reach this file (rule 21), so a review's row is its own queue: one whose
 // alert was claimed (alerted_at) and whose phone alert isn't settled
 // (push_settled_at null) is picked up here, by the account's next flush
-// (after a proposal is made) or the morning beat, and settled when sent or
+// (after a proposal is made) or the hourly beat, and settled when sent or
 // dropped. pushPlan decides for both together.
 //
 // Warnings sent at once (2026-11-20): a warning that looks ahead waits in
@@ -35,6 +35,7 @@ import { after } from "next/server";
 import { db } from "../../db";
 import type { DbOrTx } from "../../db";
 import {
+  accounts,
   businessProfiles,
   executionHalts,
   proposals,
@@ -48,6 +49,8 @@ import { COUNTRY_KEY, TIMEZONE_KEY, isValidZone, zoneForCountry } from "../hours
 import { readCurrentField } from "../profile/field-store";
 import type { PushPlan, QueuedReview, QueuedWarning } from "./plan";
 import { pushPlan, pushWords } from "./plan";
+import type { QuietHours } from "./quiet-hours";
+import { DEFAULT_QUIET, parseQuiet } from "./quiet-hours";
 import { deliverAll, wordsByLocale } from "./deliver";
 import type { PushService } from "./send";
 import { pushConfig } from "./send";
@@ -94,7 +97,7 @@ export async function enqueuePush(
   }
 }
 
-/** Flush this account after the response. Outside a request (a script, a test) the daily beat sends it. */
+/** Flush this account after the response. Outside a request (a script, a test) the hourly beat sends it. */
 export function schedulePushFlush(profileId: string): void {
   try {
     after(async () => {
@@ -136,6 +139,34 @@ export function quietZone(business: string | null, devices: readonly SealedDevic
   if (business) return business;
   const reported = [...devices].reverse().find((d) => d.time_zone && isValidZone(d.time_zone));
   return reported?.time_zone ?? "UTC";
+}
+
+/** The business's quiet hours (TASKS-TEDI 80): the usual ones until an owner sets others. */
+export async function readQuietHours(accountId: string, tx: DbOrTx = db): Promise<QuietHours> {
+  const [row] = await tx
+    .select({ from: accounts.push_quiet_from, until: accounts.push_quiet_until })
+    .from(accounts)
+    .where(eq(accounts.id, accountId));
+  return parseQuiet(row?.from, row?.until) ?? DEFAULT_QUIET;
+}
+
+export async function saveQuietHours(accountId: string, quiet: QuietHours): Promise<void> {
+  await db
+    .update(accounts)
+    .set({ push_quiet_from: quiet.from, push_quiet_until: quiet.until })
+    .where(eq(accounts.id, accountId));
+}
+
+/** What the card shows: the two hours, and the clock they are read on (the flush's own). */
+export async function quietView(
+  accountId: string,
+  profileId: string,
+): Promise<QuietHours & { zone: string }> {
+  const business = await businessZone(profileId);
+  return {
+    ...(await readQuietHours(accountId)),
+    zone: business ?? quietZone(null, await openDevices(accountId)),
+  };
 }
 
 export interface FlushResult {
@@ -220,6 +251,7 @@ export async function flushPushes(
     const plan = pushPlan({
       now,
       zone: quietZone(await businessZone(profileId), devices),
+      quiet: await readQuietHours(accountId, tx),
       halted: halt !== undefined,
       devices: devices.length,
       lastSentAt,
@@ -314,7 +346,7 @@ function warningPushPending(profileId?: string) {
   );
 }
 
-/** Every account holding something: the daily beat. One account's failure doesn't stop the rest. */
+/** Every account holding something: the hourly beat. One account's failure doesn't stop the rest. */
 export async function flushHeldPushes(
   opts: { service?: PushService; now?: Date } = {},
 ): Promise<{ accounts: number; sent: number; held: number; failed: number }> {

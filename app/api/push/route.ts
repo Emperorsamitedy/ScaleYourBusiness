@@ -1,9 +1,10 @@
 // Phone alerts — idea 53 (I-53.2, I-53.3).
 //
-//   GET  /api/push   { signed_in, configured, public_key, devices }
+//   GET  /api/push   { signed_in, configured, public_key, devices, quiet }
 //   POST /api/push   { action: "subscribe", subscription, time_zone }
 //                    { action: "remove", id }
 //                    { action: "test" }
+//                    { action: "quiet_hours", from, until }   an owner only
 //
 // Signed-in owner only, behind the one door (lib/auth/access): a device is
 // tied to the sign-in that switched it on, and the yes an alert leads to is
@@ -17,6 +18,8 @@ import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { pushServiceSetting } from "../../../lib/env";
 import { sendTestPush } from "../../../lib/push/deliver";
+import { quietView, saveQuietHours } from "../../../lib/push/flush";
+import { parseQuiet } from "../../../lib/push/quiet-hours";
 import { pushConfig } from "../../../lib/push/send";
 import {
   listDevices,
@@ -54,6 +57,8 @@ export async function GET(): Promise<NextResponse> {
         who.session.session_id ?? null,
         who.session.user_id,
       ),
+      // The whole business's, on its own clock (TASKS-TEDI 80).
+      quiet: await quietView(who.session.account_id, who.access.profile_id),
     });
   } catch (error) {
     console.error(
@@ -72,6 +77,8 @@ interface PushBody {
   subscription?: unknown;
   time_zone?: unknown;
   id?: unknown;
+  from?: unknown;
+  until?: unknown;
 }
 
 const TEST_WORDS: Record<string, string> = {
@@ -96,7 +103,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   // Idea 52: alerts are for people who may decide; removing your own phone is always allowed.
   const denied = requireRole(
     who.session,
-    body.action === "remove" ? "alerts.remove_device" : "alerts.subscribe",
+    body.action === "remove"
+      ? "alerts.remove_device"
+      : body.action === "quiet_hours"
+        ? "alerts.quiet_hours"
+        : "alerts.subscribe",
   );
   if (denied) return denied;
   try {
@@ -149,6 +160,19 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ removed: true });
     }
 
+    if (body.action === "quiet_hours") {
+      const quiet = parseQuiet(body.from, body.until);
+      if (!quiet) {
+        return NextResponse.json(
+          { error: "each time has to be a whole hour, 0 to 23" },
+          { status: 422 },
+        );
+      }
+      await saveQuietHours(accountId, quiet);
+      console.log(JSON.stringify({ event: "push_quiet_hours", account_id: accountId, ...quiet }));
+      return NextResponse.json({ quiet });
+    }
+
     if (body.action === "test") {
       const cfg = pushConfig();
       if (!cfg.ok) {
@@ -174,7 +198,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     return NextResponse.json(
-      { error: 'action must be "subscribe", "remove" or "test"' },
+      { error: 'action must be "subscribe", "remove", "test" or "quiet_hours"' },
       { status: 422 },
     );
   } catch (error) {

@@ -91,6 +91,8 @@ export interface FactSheet {
   sections: { section: string; facts: FactRow[] }[];
   entities: EntityGroup[];
   gaps: GapRow[];
+  /** Answered "Not sure", with the field each answers; absent from an older server. */
+  not_sure?: (GapRow & { field_key: string })[];
   /** The questions that apply, counted (lib/profile/open-questions); absent from an older server. */
   questions?: QuestionCounts;
   /** Absent from a server older than the history view. */
@@ -571,6 +573,7 @@ export type FigureKey =
   | "derived"
   | "assumed"
   | "unknown"
+  | "otherUnknown"
   | "skipped"
   | "unasked"
   | "notApplicable"
@@ -579,13 +582,18 @@ export type FigureKey =
 /**
  * The head's quiet figures: how many facts came from the owner, were
  * measured, were worked out or assumed, and each kind of gap on its own
- * (rule 5: not known and skipped are different answers). Last, the questions
- * still open: the menu's number, counted by the server. A zero is left out.
+ * (rule 5: not known and skipped are different answers). "Not sure" is the
+ * questions the person answered so, exactly the list under it (TASKS-TEDI 85);
+ * any other detail not known, such as one a competitor's page did not give, is
+ * nobody's "not sure" and is counted apart. Last, the questions still open: the
+ * menu's number, counted by the server. A zero is left out.
  * With no fact yet there is no row: the line above it says what there is to answer.
  */
 export function factFigures(
-  facts: readonly (BasisInput & { source_kind: string })[],
+  facts: readonly (BasisInput & { source_kind: string; key: string })[],
   open = 0,
+  /** The fields of the questions answered "Not sure", one per question. */
+  unsure: readonly string[] = [],
 ): { key: FigureKey; count: number }[] {
   if (facts.length === 0) return [];
   const order: FigureKey[] = [
@@ -594,12 +602,17 @@ export function factFigures(
     "derived",
     "assumed",
     "unknown",
+    "otherUnknown",
     "skipped",
     "unasked",
     "notApplicable",
     "open",
   ];
-  const n = new Map<FigureKey, number>([["open", open]]);
+  const listed = new Set(unsure);
+  const n = new Map<FigureKey, number>([
+    ["open", open],
+    ["unknown", unsure.length],
+  ]);
   const add = (k: FigureKey) => n.set(k, (n.get(k) ?? 0) + 1);
   for (const f of facts) {
     const b = basisOf(f);
@@ -609,7 +622,8 @@ export function factFigures(
     else if (b === "ASSUMED") add("assumed");
     else {
       const g = gapKey(f);
-      add(g === "pagesSilent" ? "unknown" : (g as FigureKey));
+      if (g !== "unknown" && g !== "pagesSilent") add(g as FigureKey);
+      else if (!listed.has(f.key)) add("otherUnknown");
     }
   }
   return order.flatMap((key) => {

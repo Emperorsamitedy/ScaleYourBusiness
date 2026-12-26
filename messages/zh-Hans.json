@@ -1234,7 +1234,8 @@
         "observed": "实测",
         "derived": "由 Lex 计算",
         "assumed": "在您确认前为假设",
-        "unknown": "{count, plural, other {您还不确定的信息}}",
+        "unknown": "{count, plural, other {您还不确定的问题}}",
+        "otherUnknown": "{count, plural, other {其他未知信息}}",
         "skipped": "您已跳过",
         "unasked": "尚未询问",
         "notApplicable": "不适用",
@@ -1244,6 +1245,10 @@
         "heading": "尚未回答",
         "lede": "回答这些问题会让 Lex 的报告和建议更准确。每个只需一分钟。",
         "answer": "回答"
+      },
+      "notSure": {
+        "heading": "尚不确定",
+        "lede": "这些问题您选择了“不确定”。如果现在知道答案，可以在这里回答。"
       },
       "all": {
         "heading": "Lex 知道的一切",
@@ -1283,7 +1288,7 @@
       "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。",
       "progress": {
         "answered": "{total} 个问题中已回答 <b>{answered}</b> 个",
-        "unknown": "<b>{unknown}</b> 个问题您尚不知道答案",
+        "unknown": "<b>{unknown}</b> 个尚不确定",
         "open": "还需回答 <b>{open}</b> 个"
       },
       "marginAmount": "您填写的每笔销售利润"
@@ -1518,6 +1523,7 @@
     "alerts": {
       "label": "手机通知",
       "lede": "有新事项等待您同意时，您的手机会收到通知。{from} 到 {to} 之间不会发送，每天最多一条。",
+      "ledeAnyHour": "有新事项等待您同意时，您的手机会收到通知。任何时间都可能送达，每天最多一条。",
       "status": {
         "signIn": "请在此设备上登录以开启通知。",
         "noKeys": "手机通知暂不可用。",
@@ -1525,6 +1531,15 @@
         "unsupported": "此浏览器无法接收通知。在 iPhone 上，请先把 ScaleX 添加到主屏幕，然后在那里开启。",
         "denied": "此浏览器的设置中已阻止 ScaleX 的通知。请在那里允许，然后再开启。",
         "on": "此设备已开启。"
+      },
+      "quiet": {
+        "from": "静音开始",
+        "until": "静音结束",
+        "saving": "正在保存",
+        "saved": "已保存",
+        "failed": "未保存：{error}。以上时间仍然有效。",
+        "whose": "这两个时间适用于整个商家：每部已开启通知的手机，按商家当地时间（{zone}）计算。等待中的通知会在静音结束后一小时内送达。",
+        "same": "两个时间选成一样，即不设静音时段。"
       },
       "switchOn": "为此设备开启",
       "thisDevice": "此设备",
@@ -7551,6 +7566,7 @@
       "competitors_manage": "只有所有者可以更改或调研竞争对手列表。",
       "site_audit": "只有所有者可以检查网站。",
       "support_settings": "只有所有者可以更改客户支持的设置方式。",
+      "alerts_quiet_hours": "只有所有者可以设置手机通知的静音时段。",
       "reviews_settings": "只有所有者可以更改评价转发到的地址。",
       "summary_settings": "只有所有者可以开启或关闭每周摘要。",
       "stop_resume": "只有所有者可以在停止后重新启动。",

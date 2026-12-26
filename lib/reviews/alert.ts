@@ -16,7 +16,7 @@
 // lib/profile and lib/hours, which rule 21's structural test forbids here.
 // So the claimed alert (alerted_at) is itself the queue: lib/push/flush picks
 // up every alerted review whose phone alert isn't settled yet
-// (reviews.push_settled_at), on the account's next flush or the morning beat
+// (reviews.push_settled_at), on the account's next flush or the hourly beat
 // (app/api/cron/push-held), and lib/push/plan applies quiet hours, the
 // emergency stop and the one-alert-a-day cap to it as to proposals.
 // `phoneAlertHook` below only logs that one is waiting, with ids.

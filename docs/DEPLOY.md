@@ -97,7 +97,8 @@ npm run db:seed
   `vercel.json` refuse to run: the weekly watch (which also grades
   forecasts, checks goals and stock and sends the weekly summary),
   connector sync, due executions, FAQ clustering, competitor reads,
-  footage rendering and held phone alerts.
+  footage rendering and held phone alerts (listed once for each hour,
+  because each business sets when its quiet hours end).
 
 **The AI (the interview, report, chat and drafts)**
 

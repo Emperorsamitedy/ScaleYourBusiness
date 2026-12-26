@@ -1395,7 +1395,8 @@
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "{count, plural, one {dato que aún no tiene claro} many {datos que aún no tiene claros} other {datos que aún no tiene claros}}",
+        "unknown": "{count, plural, one {pregunta que aún no tiene clara} many {preguntas que aún no tiene claras} other {preguntas que aún no tiene claras}}",
+        "otherUnknown": "{count, plural, one {otro dato que no se sabe} many {otros datos que no se saben} other {otros datos que no se saben}}",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
         "notApplicable": "no aplican",
@@ -1405,6 +1406,10 @@
         "heading": "Preguntas abiertas",
         "lede": "Responderlas afina el informe y las sugerencias de Lex. Cada una lleva un minuto.",
         "answer": "Responder"
+      },
+      "notSure": {
+        "heading": "Aún no lo tiene claro",
+        "lede": "En estas eligió «No lo tengo claro». Si ya lo sabe, responda aquí."
       },
       "all": {
         "heading": "Todo lo que Lex sabe",
@@ -1444,7 +1449,7 @@
       "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> de {total, plural, one {# pregunta respondida} many {# preguntas respondidas} other {# preguntas respondidas}}",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {pregunta} many {preguntas} other {preguntas}} que aún no puede responder",
+        "unknown": "<b>{unknown}</b> sin tener {unknown, plural, one {clara} many {claras} other {claras}}",
         "open": "{open, plural, one {Falta <b>#</b>} many {Faltan <b>#</b>} other {Faltan <b>#</b>}}"
       },
       "marginAmount": "Margen por venta, tal como lo indicó"
@@ -1679,6 +1684,7 @@
     "alerts": {
       "label": "Notificaciones en el móvil",
       "lede": "Cuando algo nuevo espera su sí, su móvil recibe una notificación. Nada entre las {from} y las {to}, y como mucho una al día.",
+      "ledeAnyHour": "Cuando algo nuevo espera su sí, su móvil recibe una notificación. Puede llegar a cualquier hora, y como mucho una al día.",
       "status": {
         "signIn": "Inicie sesión en este dispositivo para activar las notificaciones.",
         "noKeys": "Las notificaciones en el móvil aún no están disponibles.",
@@ -1686,6 +1692,15 @@
         "unsupported": "Este navegador no admite notificaciones. En un iPhone, añada primero ScaleX a su pantalla de inicio y active esto desde allí.",
         "denied": "Las notificaciones de ScaleX están bloqueadas en la configuración de este navegador. Permítalas allí y luego active esto.",
         "on": "Activadas en este dispositivo."
+      },
+      "quiet": {
+        "from": "Silencio desde",
+        "until": "Silencio hasta",
+        "saving": "Guardando",
+        "saved": "Guardado",
+        "failed": "No se ha guardado: {error}. Valen las horas de arriba.",
+        "whose": "Valen para todo el negocio: para cada móvil con notificaciones activadas, según el reloj del negocio ({zone}). Lo que esperaba llega en la hora siguiente.",
+        "same": "Elija dos veces la misma hora si no quiere horas de silencio."
       },
       "switchOn": "Activar en este dispositivo",
       "thisDevice": "este dispositivo",
@@ -7551,6 +7566,7 @@
       "competitors_manage": "Solo un propietario puede cambiar o investigar la lista de competidores.",
       "site_audit": "Solo un propietario puede comprobar el sitio web.",
       "support_settings": "Solo un propietario puede cambiar cómo está configurado el soporte.",
+      "alerts_quiet_hours": "Solo un propietario puede fijar las horas sin notificaciones en el móvil.",
       "reviews_settings": "Solo un propietario puede cambiar la dirección a la que se reenvían las reseñas.",
       "summary_settings": "Solo un propietario puede activar o desactivar el resumen semanal.",
       "stop_resume": "Solo un propietario puede volver a ponerlo todo en marcha después de una parada.",

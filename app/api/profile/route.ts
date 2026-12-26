@@ -65,6 +65,7 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
       })),
     })),
     gaps: sheet.gaps.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),
+    not_sure: sheet.not_sure.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),
   };
 }
 

@@ -12,13 +12,18 @@
 // The card never shows an endpoint or a key (the API never returns one):
 // a device is its label and two dates.
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
+import type { QuietHours } from "../../lib/push/quiet-hours";
+import { DEFAULT_QUIET, hasQuiet, hourText } from "../../lib/push/quiet-hours";
+import { useRole } from "../auth/RoleContext";
 import { SheetCard } from "../sheet/PageHead";
 import { WhyFold } from "../report/WhyFold";
 import { useAppLocale } from "../sheet/useTr";
+import type { QuietSaved } from "./QuietHoursForm";
+import { QuietHoursForm } from "./QuietHoursForm";
 
 interface Device {
   id: string;
@@ -32,6 +37,8 @@ interface PushView {
   configured: boolean;
   public_key: string | null;
   devices: Device[];
+  /** The business's quiet hours and the clock they are on; only when signed in. */
+  quiet?: QuietHours & { zone: string };
 }
 type Where = "checking" | "ok" | "iphone_tab" | "unsupported" | "denied";
 
@@ -43,10 +50,6 @@ function dayText(iso: string, locale: AppLocale): string {
   }
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
-
-/** The quiet hours the alerts keep (lib/push), as the card says them. */
-const QUIET_FROM = "21:00";
-const QUIET_TO = "08:00";
 
 function keyBytes(b64url: string): Uint8Array<ArrayBuffer> {
   const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
@@ -87,6 +90,12 @@ export function PhoneAlertsCard() {
   const [where, setWhere] = useState<Where>("checking");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const role = useRole();
+  /** What was just chosen, until the server's own answer replaces it. */
+  const [chosen, setChosen] = useState<QuietHours | null>(null);
+  const [saved, setSaved] = useState<QuietSaved>("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const saves = useRef({ latest: 0, line: Promise.resolve() });
 
   const load = useCallback(async () => {
     try {
@@ -155,6 +164,31 @@ export function PhoneAlertsCard() {
     }
   };
 
+  /**
+   * Saved at once. Choices made quickly go one after the other, so the last
+   * one is what the server keeps; one already overtaken is not sent. When it
+   * isn't saved, the card goes back to the hours that are really in force.
+   */
+  const saveQuiet = (next: QuietHours) => {
+    const mine = ++saves.current.latest;
+    const overtaken = () => mine !== saves.current.latest;
+    setChosen(next);
+    setSaved("saving");
+    setSaveError(null);
+    saves.current.line = saves.current.line.then(async () => {
+      if (overtaken()) return;
+      const { ok, json } = await post({ action: "quiet_hours", ...next }).catch(() => ({
+        ok: false,
+        json: {} as Record<string, unknown>,
+      }));
+      if (ok) setView((v) => (v?.quiet ? { ...v, quiet: { ...v.quiet, ...next } } : v));
+      if (overtaken()) return;
+      setChosen(null);
+      setSaved(ok ? "saved" : "failed");
+      if (!ok) setSaveError(String(json.error ?? t("ourSide")));
+    });
+  };
+
   const remove = async (d: Device) => {
     setBusy(true);
     setNote(null);
@@ -203,9 +237,15 @@ export function PhoneAlertsCard() {
               : null;
   const canSwitch = view.signed_in && view.configured && where === "ok" && !mine;
 
+  const quiet = chosen ?? view.quiet ?? DEFAULT_QUIET;
+
   return (
     <SheetCard title={t("label")}>
-      <p className="wt-why">{t("lede", { from: QUIET_FROM, to: QUIET_TO })}</p>
+      <p className="wt-why">
+        {hasQuiet(quiet)
+          ? t("lede", { from: hourText(quiet.from), to: hourText(quiet.until) })
+          : t("ledeAnyHour")}
+      </p>
       {status && <p className="wt-why">{status}</p>}
       {canSwitch && (
         <p className="wt-why">
@@ -244,6 +284,17 @@ export function PhoneAlertsCard() {
         <p className="wt-why" role="status">
           {note}
         </p>
+      )}
+      {view.configured && view.quiet && (
+        <QuietHoursForm
+          quiet={quiet}
+          zone={view.quiet.zone}
+          locale={locale}
+          refusal={role.why("alerts.quiet_hours")}
+          saved={saved}
+          error={saveError}
+          onChange={saveQuiet}
+        />
       )}
       <WhyFold className="wt-fold">{t("how")}</WhyFold>
     </SheetCard>

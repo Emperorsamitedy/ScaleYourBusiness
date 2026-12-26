@@ -34,11 +34,25 @@ export function stillOpen<Q extends { writes_to: string }>(
   });
 }
 
+/**
+ * Pure: the applicable questions answered "Not sure" (rule 5: an answer, so
+ * never among those still open, and not a value either). The fact sheet lists
+ * them to be answered once the person knows, and counts exactly this list
+ * (TASKS-TEDI 85). A detail left unknown because a web page did not say is on
+ * a competitor's own record, never in a question's field, so it is not here.
+ */
+export function notSure<Q extends { writes_to: string }>(
+  applicable: readonly Q[],
+  statusOf: (fieldKey: string) => FieldStatus | undefined,
+): Q[] {
+  return applicable.filter((q) => statusOf(q.writes_to) === "unknown");
+}
+
 /** How far the answering has come: the three add up to every question there is for the person. */
 export interface QuestionCounts {
   /** Holding a value, the owner's or a worked-out one. */
   answered: number;
-  /** Answered "I don't know": not open, and not known either (rule 5). */
+  /** Answered "Not sure" (notSure above): not open, and not known either (rule 5). */
   unknown: number;
   /** The menu's number: never asked, or skipped. */
   open: number;
@@ -51,7 +65,7 @@ export function questionCounts(
   measured: ReadonlySet<string>,
 ): QuestionCounts {
   const responded = applicable.filter((q) => isResponse(statusOf(q.writes_to)));
-  const unknown = responded.filter((q) => statusOf(q.writes_to) === "unknown").length;
+  const unknown = notSure(applicable, statusOf).length;
   return {
     answered: responded.length - unknown,
     unknown,

@@ -1234,7 +1234,8 @@
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "{count, plural, one {adatban} other {adatban}} még nem biztos",
+        "unknown": "{count, plural, one {kérdésben} other {kérdésben}} még nem biztos",
+        "otherUnknown": "{count, plural, one {további adat} other {további adat}} nem ismert",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
         "notApplicable": "nem vonatkozik",
@@ -1244,6 +1245,10 @@
         "heading": "Még nyitott",
         "lede": "A válaszai pontosítják Lex jelentését és javaslatait. Mindegyik egy perc.",
         "answer": "Válaszolok"
+      },
+      "notSure": {
+        "heading": "Amiben még nem biztos",
+        "lede": "Ezeknél azt választotta: „Nem vagyok biztos benne”. Ha már tudja a választ, itt megadhatja."
       },
       "all": {
         "heading": "Minden, amit Lex tud",
@@ -1283,7 +1288,7 @@
       "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}.",
       "progress": {
         "answered": "{total} kérdésből <b>{answered}</b> megválaszolva",
-        "unknown": "<b>{unknown}</b> kérdésre még nem tudja a választ",
+        "unknown": "<b>{unknown}</b> még bizonytalan",
         "open": "<b>{open}</b> még hiányzik"
       },
       "marginAmount": "Árrés eladásonként, ahogy megadta"
@@ -1518,6 +1523,7 @@
     "alerts": {
       "label": "Telefonos értesítések",
       "lede": "Ha valami új az Ön igenjére vár, értesítést kap a telefonjára. {from} és {to} között semmit, és naponta legfeljebb egyet.",
+      "ledeAnyHour": "Ha valami új az Ön igenjére vár, értesítést kap a telefonjára. Bármelyik órában jöhet, naponta legfeljebb egy.",
       "status": {
         "signIn": "Az értesítések bekapcsolásához bejelentkezés szükséges ezen az eszközön.",
         "noKeys": "A telefonos értesítések még nem érhetők el.",
@@ -1525,6 +1531,15 @@
         "unsupported": "Ez a böngésző nem tud értesítést fogadni. iPhone-on előbb adja hozzá a ScaleX-et a Főképernyőhöz, majd ott kapcsolja be ezt.",
         "denied": "Az értesítések le vannak tiltva a ScaleX számára a böngésző beállításaiban. Ott engedélyezze őket, majd kapcsolja be ezt.",
         "on": "Ezen az eszközön bekapcsolva."
+      },
+      "quiet": {
+        "from": "Csend kezdete",
+        "until": "Csend vége",
+        "saving": "Mentés",
+        "saved": "Mentve",
+        "failed": "Nincs elmentve: {error}. A fenti időpontok érvényesek.",
+        "whose": "Az egész vállalkozásra érvényes: minden telefonra, amelyen be van kapcsolva az értesítés, a vállalkozás órája szerint ({zone}). Ami addig várt, a csend vége utáni órában érkezik meg.",
+        "same": "Ha kétszer ugyanazt az időpontot választja, nincs csendes időszak."
       },
       "switchOn": "Bekapcsolás ezen az eszközön",
       "thisDevice": "ez az eszköz",
@@ -7551,6 +7566,7 @@
       "competitors_manage": "Csak tulajdonos módosíthatja vagy kutathatja a versenytársak listáját.",
       "site_audit": "Csak tulajdonos ellenőrizheti a weboldalt.",
       "support_settings": "Csak tulajdonos módosíthatja a támogatás beállításait.",
+      "alerts_quiet_hours": "Csak tulajdonos állíthatja be, mikor ne jöjjön telefonos értesítés.",
       "reviews_settings": "Csak tulajdonos módosíthatja azt a címet, ahová az értékeléseket továbbítjuk.",
       "summary_settings": "Csak tulajdonos kapcsolhatja be vagy ki a heti összefoglalót.",
       "stop_resume": "Csak tulajdonos indíthat újra mindent egy leállítás után.",

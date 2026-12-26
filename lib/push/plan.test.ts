@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { QueuedItem } from "./plan";
-import { inQuietHours, kindWords, nextMorning, pushPlan, pushWords } from "./plan";
+import { inQuietHours, kindWords, nextRelease, pushPlan, pushWords } from "./plan";
 
 const ZONE = "Europe/Budapest";
 const A = "11111111-1111-4111-8111-111111111111";
@@ -50,7 +50,7 @@ describe("quiet hours, 21:00 to 08:00 in the business's zone", () => {
   });
 
   it("holds a 03:00 proposal until 08:00 the same morning", () => {
-    expect(nextMorning(at("2026-11-11T02:00:00Z"), ZONE).toISOString()).toBe(
+    expect(nextRelease(at("2026-11-11T02:00:00Z"), ZONE).toISOString()).toBe(
       "2026-11-11T07:00:00.000Z",
     );
   });
@@ -97,6 +97,99 @@ describe("at most one alert a day (ux-spec §9)", () => {
       lastSentAt: "2026-11-10T23:30:00Z",
     });
     expect(plan).toMatchObject({ act: "hold", why: "daily_cap" });
+  });
+});
+
+describe("quiet hours the business set (TASKS-TEDI 80)", () => {
+  const plan = (now: string, quiet: { from: number; until: number }, over: object = {}) =>
+    pushPlan({ ...base, ...over, quiet, now: at(now) });
+  const until = (p: ReturnType<typeof plan>) => (p.act === "hold" ? p.until : p.act);
+
+  it("holds inside one day, 01:00 to 06:00, and nowhere else", () => {
+    const early = { from: 1, until: 6 };
+    // 00:59 goes, 01:00 waits, 05:59 waits, 06:00 goes (Budapest, UTC+1).
+    expect(plan("2026-11-10T23:59:00Z", early).act).toBe("send");
+    expect(until(plan("2026-11-11T00:00:00Z", early))).toBe("2026-11-11T05:00:00.000Z");
+    expect(until(plan("2026-11-11T04:59:00Z", early))).toBe("2026-11-11T05:00:00.000Z");
+    expect(plan("2026-11-11T05:00:00Z", early).act).toBe("send");
+    // The usual hours are gone: 22:00 is not quiet here.
+    expect(plan("2026-11-10T21:00:00Z", early).act).toBe("send");
+  });
+
+  it("holds over midnight, 23:00 to 07:00", () => {
+    const night = { from: 23, until: 7 };
+    expect(plan("2026-11-10T21:59:00Z", night).act).toBe("send");
+    expect(until(plan("2026-11-10T22:00:00Z", night))).toBe("2026-11-11T06:00:00.000Z");
+    expect(plan("2026-11-11T06:00:00Z", night).act).toBe("send");
+  });
+
+  it("the same hour twice is no quiet hours, and the cap still waits for 08:00", () => {
+    const none = { from: 3, until: 3 };
+    for (let h = 0; h < 24; h++) {
+      expect(plan(`2026-11-11T${String(h).padStart(2, "0")}:30:00Z`, none).act).toBe("send");
+    }
+    const capped = { lastSentAt: "2026-11-10T09:00:00Z" };
+    expect(until(plan("2026-11-10T20:00:00Z", none, capped))).toBe("2026-11-11T07:00:00.000Z");
+    // Half past midnight is a new date, not a new day of alerts.
+    expect(until(plan("2026-11-10T23:30:00Z", none, capped))).toBe("2026-11-11T07:00:00.000Z");
+    expect(plan("2026-11-11T07:00:00Z", none, capped).act).toBe("send");
+  });
+
+  it("what the cap held goes when the set quiet hours end, not at midnight", () => {
+    const capped = { lastSentAt: "2026-11-10T09:00:00Z" };
+    const early = { from: 1, until: 6 };
+    expect(until(plan("2026-11-10T19:00:00Z", early, capped))).toBe("2026-11-11T05:00:00.000Z");
+    expect(plan("2026-11-10T23:10:00Z", early, capped)).toMatchObject({ why: "daily_cap" });
+    expect(plan("2026-11-11T05:00:00Z", early, capped).act).toBe("send");
+  });
+
+  it("never sends two on one date: one just after midnight uses that day's", () => {
+    const p = plan(
+      "2026-11-11T09:00:00Z",
+      { from: 1, until: 6 },
+      {
+        lastSentAt: "2026-11-10T23:30:00Z",
+      },
+    );
+    expect(p).toMatchObject({ act: "hold", why: "daily_cap", until: "2026-11-12T05:00:00.000Z" });
+  });
+
+  it("the night an hour is skipped: ending at 02:00, alerts start at 03:00", () => {
+    // 29 March 2026: Budapest goes from 02:00 to 03:00 at 01:00 UTC.
+    const p = plan("2026-03-29T00:30:00Z", { from: 22, until: 2 });
+    expect(until(p)).toBe("2026-03-29T01:00:00.000Z");
+    expect(plan("2026-03-29T01:00:00Z", { from: 22, until: 2 }).act).toBe("send");
+  });
+
+  it("the night an hour comes twice: ending at 03:00, both 02:30s are quiet", () => {
+    // 25 October 2026: 03:00 becomes 02:00 again at 01:00 UTC.
+    const night = { from: 22, until: 3 };
+    expect(plan("2026-10-25T00:30:00Z", night).act).toBe("hold");
+    expect(until(plan("2026-10-25T01:30:00Z", night))).toBe("2026-10-25T02:00:00.000Z");
+  });
+
+  it("is right in New York, and where the offset is half an hour", () => {
+    const set = { from: 22, until: 7 };
+    const ny = plan("2026-11-11T04:00:00Z", set, { zone: "America/New_York" });
+    expect(until(ny)).toBe("2026-11-11T12:00:00.000Z");
+    const delhi = plan("2026-11-10T20:00:00Z", set, { zone: "Asia/Kolkata" });
+    expect(until(delhi)).toBe("2026-11-11T01:30:00.000Z");
+  });
+
+  it("whatever is set, a held alert can go at the time the plan named", () => {
+    for (let from = 0; from < 24; from++) {
+      for (let to = 0; to < 24; to += 3) {
+        const p = plan(
+          "2026-11-10T22:40:00Z",
+          { from, until: to },
+          {
+            lastSentAt: "2026-11-10T09:00:00Z",
+          },
+        );
+        const then = plan(until(p), { from, until: to }, { lastSentAt: "2026-11-10T09:00:00Z" });
+        expect([p.act, then.act], `${from} to ${to}`).toEqual(["hold", "send"]);
+      }
+    }
   });
 });
 

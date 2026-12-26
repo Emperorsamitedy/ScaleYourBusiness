@@ -1234,7 +1234,8 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "{count, plural, one {detail} other {details}} you’re not sure about yet",
+        "unknown": "{count, plural, one {question} other {questions}} you’re not sure about yet",
+        "otherUnknown": "other {count, plural, one {detail} other {details}} not known",
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply",
@@ -1244,6 +1245,10 @@
         "heading": "Still open",
         "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
         "answer": "Answer"
+      },
+      "notSure": {
+        "heading": "Not sure yet",
+        "lede": "You answered these with “Not sure”. If you know now, answer here."
       },
       "all": {
         "heading": "Everything Lex knows",
@@ -1283,7 +1288,7 @@
       "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> of {total, plural, one {# question} other {# questions}} answered",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {question} other {questions}} you can’t answer yet",
+        "unknown": "<b>{unknown}</b> not sure yet",
         "open": "<b>{open}</b> still needed"
       },
       "marginAmount": "Margin per sale, as you gave it"
@@ -1518,6 +1523,7 @@
     "alerts": {
       "label": "Phone notifications",
       "lede": "When something new waits for your yes, your phone gets a notification. Nothing between {from} and {to}, and at most one a day.",
+      "ledeAnyHour": "When something new waits for your yes, your phone gets a notification. It can come at any hour, and at most one a day.",
       "status": {
         "signIn": "Sign in on this device to switch notifications on.",
         "noKeys": "Phone notifications aren't available yet.",
@@ -1525,6 +1531,15 @@
         "unsupported": "This browser can't take notifications. On an iPhone, add ScaleX to your Home Screen first, then switch this on there.",
         "denied": "Notifications are blocked for ScaleX in this browser's settings. Allow them there, then switch this on.",
         "on": "On for this device."
+      },
+      "quiet": {
+        "from": "Quiet from",
+        "until": "Quiet until",
+        "saving": "Saving",
+        "saved": "Saved",
+        "failed": "Not saved: {error}. The times above are the ones in force.",
+        "whose": "They hold for the whole business: every phone with notifications on, on the business’s own clock ({zone}). What waited arrives within the hour after.",
+        "same": "Choose the same time twice for no quiet hours."
       },
       "switchOn": "Switch on for this device",
       "thisDevice": "this device",
@@ -7551,6 +7566,7 @@
       "competitors_manage": "Only an owner can change or research the competitor list.",
       "site_audit": "Only an owner can check the website.",
       "support_settings": "Only an owner can change how support is set up.",
+      "alerts_quiet_hours": "Only an owner can set when phone notifications stay quiet.",
       "reviews_settings": "Only an owner can change the address reviews are forwarded to.",
       "summary_settings": "Only an owner can switch the weekly summary on or off.",
       "stop_resume": "Only an owner can start things up again after a stop.",

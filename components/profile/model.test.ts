@@ -6,7 +6,6 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../../lib/i18n/locales";
 import { trFor } from "../../lib/i18n/server-tr";
-import { questionCounts } from "../../lib/profile/open-questions";
 import type { EntityGroup, FactRow, FactSheet } from "./model";
 import {
   LONG_VALUE,
@@ -410,14 +409,18 @@ describe("said plainly", () => {
   });
 
   it("counts where the facts came from, each gap on its own, and leaves a zero out", () => {
-    const figs = factFigures([
-      fact("a"),
-      fact("b"),
-      fact("c", { source_kind: "connector", status: "inferred" }),
-      fact("d", { source_kind: "inferred", status: "inferred" }),
-      fact("e", { value: null, status: "unknown" }),
-      fact("f", { value: null, status: "skipped" }),
-    ]);
+    const figs = factFigures(
+      [
+        fact("a"),
+        fact("b"),
+        fact("c", { source_kind: "connector", status: "inferred" }),
+        fact("d", { source_kind: "inferred", status: "inferred" }),
+        fact("e", { value: null, status: "unknown" }),
+        fact("f", { value: null, status: "skipped" }),
+      ],
+      0,
+      ["e"],
+    );
     expect(figs).toEqual([
       { key: "fromYou", count: 2 },
       { key: "observed", count: 1 },
@@ -440,17 +443,28 @@ describe("said plainly", () => {
     expect(factFigures([], 96)).toEqual([]);
   });
 
-  it("words the questions not known and the details not known apart: they are two counts", () => {
-    // One question answered "I don't know", and three products whose cost is not known.
+  it("counts as not sure exactly the questions answered so, and any other detail not known apart", () => {
+    // One question answered "Not sure"; a page that did not say, and a row's own "unsure".
     const gap = { value: null, status: "unknown" };
-    const facts = [fact("identity.stage", gap), ...["a", "b", "c"].map((k) => fact(k, gap))];
-    const { unknown } = questionCounts(
-      [{ writes_to: "identity.stage" }],
-      () => "unknown",
-      new Set(),
-    );
-    expect(unknown).toBe(1);
-    expect(factFigures(facts)).toEqual([{ key: "unknown", count: 4 }]);
+    const facts = [
+      fact("identity.stage", gap),
+      fact("founded_year", { ...gap, source_kind: "web_research" }),
+      fact("kind_of", gap),
+    ];
+    expect(factFigures(facts, 0, ["identity.stage"])).toEqual([
+      { key: "unknown", count: 1 },
+      { key: "otherUnknown", count: 2 },
+    ]);
+    // The list is the count, even where the sheet shows a worked-out value in the fact's place.
+    expect(factFigures([fact("a")], 0, ["identity.size_band"])).toEqual([
+      { key: "fromYou", count: 1 },
+      { key: "unknown", count: 1 },
+    ]);
+    // Nothing answered "Not sure": a silent page is nobody's not sure.
+    expect(factFigures(facts.slice(1), 0, []).map((f) => f.key)).toEqual(["otherUnknown"]);
+  });
+
+  it("calls the questions questions, and the other details not, in every language", () => {
     const question: Record<string, RegExp> = {
       en: /question/,
       "de-DE": /Frage/,
@@ -463,10 +477,8 @@ describe("said plainly", () => {
     for (const l of LOCALES) {
       const tr = trFor(l, "factsheet.plain");
       for (const n of [1, 4, 12]) {
-        // As the page prints it: the number in bold, so its tags are part of the message.
-        const b = (c: unknown) => c as string;
-        expect(tr("progress.unknown", { unknown: n, b } as never), l).toMatch(question[l]!);
-        expect(tr("fig.unknown", { count: n }), l).not.toMatch(question[l]!);
+        expect(tr("fig.unknown", { count: n }), l).toMatch(question[l]!);
+        expect(tr("fig.otherUnknown", { count: n }), l).not.toMatch(question[l]!);
       }
     }
   });

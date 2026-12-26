@@ -25,7 +25,7 @@ import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
 import { firstAskedAt } from "./asked-at";
 import type { QuestionCounts } from "./open-questions";
-import { questionCounts, stillOpen } from "./open-questions";
+import { notSure, questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
 import type { ProfileSection } from "./sections";
 import { sectionOfFieldKey } from "./sections";
@@ -100,6 +100,11 @@ export interface GapRow {
   asked_at?: string | null;
 }
 
+/** A question answered "Not sure": its row, and the field that holds the answer. */
+export interface NotSureRow extends GapRow {
+  field_key: string;
+}
+
 export interface FactSheet {
   profile_id: string;
   snapshot_id: string;
@@ -117,6 +122,8 @@ export interface FactSheet {
   /** Entity facts (offers, competitors, …), grouped per entity. */
   entities: EntityGroup[];
   gaps: GapRow[];
+  /** Answered "Not sure" (= `questions.unknown`), to be answered once they know. */
+  not_sure: NotSureRow[];
   /** The questions that apply: answered, "I don't know", still open (= `gaps`). */
   questions: QuestionCounts;
   /** Superseded records for the facts above, by full field_key (rule 3). */
@@ -684,25 +691,27 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   const blocking = new Set(completeness.blocking_gaps);
   const statusOf = (key: string) => view.facts.get(key)?.status;
   const open = stillOpen(applicable, statusOf, measured);
-  const askedAt = await firstAskedAt(profileId, open);
-  const gaps: GapRow[] = open
-    .map((q) => ({
-      question_id: q.id,
-      prompt:
-        typeof (q.prompt as { en?: unknown })?.en === "string"
-          ? (q.prompt as { en: string }).en
-          : q.id,
-      section: q.section,
-      priority: q.priority,
-      buys: gapBuys(q),
-      blocking: blocking.has(q.writes_to),
-      asked_at: askedAt.get(q.id) ?? null,
-    }))
-    .sort(
-      (a, b) =>
-        PRIORITY_WEIGHTS[b.priority] - PRIORITY_WEIGHTS[a.priority] ||
-        a.question_id.localeCompare(b.question_id),
-    );
+  const unsure = notSure(applicable, statusOf);
+  const askedAt = await firstAskedAt(profileId, [...open, ...unsure]);
+  const rowOf = (q: ApplicableQuestion): GapRow => ({
+    question_id: q.id,
+    prompt:
+      typeof (q.prompt as { en?: unknown })?.en === "string"
+        ? (q.prompt as { en: string }).en
+        : q.id,
+    section: q.section,
+    priority: q.priority,
+    buys: gapBuys(q),
+    blocking: blocking.has(q.writes_to),
+    asked_at: askedAt.get(q.id) ?? null,
+  });
+  const usefulFirst = (a: GapRow, b: GapRow) =>
+    PRIORITY_WEIGHTS[b.priority] - PRIORITY_WEIGHTS[a.priority] ||
+    a.question_id.localeCompare(b.question_id);
+  const gaps = open.map(rowOf).sort(usefulFirst);
+  const not_sure = unsure
+    .map((q): NotSureRow => ({ ...rowOf(q), field_key: q.writes_to }))
+    .sort(usefulFirst);
 
   return {
     profile_id: profileId,
@@ -724,6 +733,7 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
       .sort((a, b) => a.section.localeCompare(b.section)),
     entities: [...entities.values()].sort((a, b) => a.spine.localeCompare(b.spine)),
     gaps,
+    not_sure,
     questions: questionCounts(applicable, statusOf, measured),
     history,
     changed_since: since,

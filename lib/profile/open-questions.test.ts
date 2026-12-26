@@ -25,7 +25,7 @@ import { measuredMetricsFor } from "../interviewer/first-interview";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
 import { buildFactSheet } from "./factsheet";
 import { writeField } from "./field-store";
-import { countOpenQuestions, questionCounts, stillOpen } from "./open-questions";
+import { countOpenQuestions, notSure, questionCounts, stillOpen } from "./open-questions";
 
 const q = (writes_to: string) => ({ writes_to });
 const NOTHING: ReadonlySet<string> = new Set();
@@ -86,6 +86,15 @@ describe("answered against still needed", () => {
     const n = questionCounts(five, (k) => status[k], NOTHING);
     expect(n).toEqual({ answered: 2, unknown: 1, open: 2 });
     expect(n.open).toBe(stillOpen(five, (k) => status[k], NOTHING).length);
+  });
+
+  it("lists as not sure the I don't knows alone: never a skip, a value or one never asked", () => {
+    const unsure = notSure(five, (k) => status[k]);
+    expect(unsure).toEqual([q("c")]);
+    expect(unsure).toHaveLength(questionCounts(five, (k) => status[k], NOTHING).unknown);
+    // Answered since, it is off the list; skipped, it is open again and not here.
+    expect(notSure(five, (k) => (k === "c" ? "answered" : status[k]))).toEqual([]);
+    expect(notSure(five, (k) => (k === "c" ? "skipped" : status[k]))).toEqual([]);
   });
 
   it("shows a new business everything there is to answer, and nothing answered", () => {
@@ -187,6 +196,26 @@ describe("the menu's count and the fact sheet's list", () => {
     expect(after.keys).not.toContain(third);
   });
 
+  it("lists the ones answered not sure, each until it is answered", async () => {
+    const listed = async () => {
+      const { not_sure, gaps } = await buildFactSheet(profileId);
+      const open = new Set(gaps.map((g) => g.question_id));
+      expect(not_sure.filter((g) => open.has(g.question_id))).toEqual([]);
+      return not_sure.map((g) => g.field_key);
+    };
+    const before = await listed();
+    expect(before.length).toBeGreaterThan(1); // the two said above
+    // A page that did not say is a competitor's detail, not a question of the person's.
+    await says("competitors.00000000-0000-4000-8000-000000000001.founded_year", "unknown", null);
+    expect(await listed()).toEqual(before);
+
+    await says(before[0]!, "answered", "known now");
+    expect(await listed()).toEqual(before.slice(1));
+    await says(before[1]!, "skipped", null);
+    expect(await listed()).toEqual(before.slice(2)); // a skip is open again
+    await says(before[1]!, "unknown", null);
+  });
+
   /** Answers what opens nothing and skips the rest, until no question is new. */
   async function skipToTheEnd() {
     for (let round = 0; round < 12; round++) {
@@ -210,13 +239,14 @@ describe("the menu's count and the fact sheet's list", () => {
   /** The closing card, the fact sheet and the menu, on the same counts; the open ones' keys. */
   async function allAgree(): Promise<string[]> {
     const readout = (await getIntakeState(accountId, profileId)).readout;
-    const { questions, gaps } = await buildFactSheet(profileId);
+    const { questions, gaps, not_sure } = await buildFactSheet(profileId);
     expect(readout).toBeTruthy();
     expect(questions.answered).toBe(readout!.answered);
     expect(questions.answered).toBeGreaterThan(0);
     expect(questions.unknown).toBe(readout!.unknown);
     expect(questions.open).toBe(readout!.skipped + readout!.not_asked);
     expect(questions.open).toBe(gaps.length);
+    expect(questions.unknown).toBe(not_sure.length);
     const { count, keys } = await both();
     expect(questions.open).toBe(count);
     return keys;

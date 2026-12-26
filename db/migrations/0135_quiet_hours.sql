@@ -1,0 +1,3 @@
+ALTER TABLE "accounts" ADD COLUMN "push_quiet_from" integer;--> statement-breakpoint
+ALTER TABLE "accounts" ADD COLUMN "push_quiet_until" integer;--> statement-breakpoint
+ALTER TABLE "accounts" ADD CONSTRAINT "accounts_push_quiet" CHECK (("accounts"."push_quiet_from" IS NULL AND "accounts"."push_quiet_until" IS NULL) OR ("accounts"."push_quiet_from" IS NOT NULL AND "accounts"."push_quiet_until" IS NOT NULL AND "accounts"."push_quiet_from" BETWEEN 0 AND 23 AND "accounts"."push_quiet_until" BETWEEN 0 AND 23));

@@ -1234,7 +1234,8 @@
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "{count, plural, one {Angabe, bei der Sie noch nicht sicher sind} other {Angaben, bei denen Sie noch nicht sicher sind}}",
+        "unknown": "{count, plural, one {Frage, bei der Sie noch nicht sicher sind} other {Fragen, bei denen Sie noch nicht sicher sind}}",
+        "otherUnknown": "{count, plural, one {weitere Angabe nicht bekannt} other {weitere Angaben nicht bekannt}}",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
         "notApplicable": "trifft nicht zu",
@@ -1244,6 +1245,10 @@
         "heading": "Noch offen",
         "lede": "Ihre Antworten schärfen den Bericht und die Vorschläge von Lex. Jede dauert eine Minute.",
         "answer": "Antworten"
+      },
+      "notSure": {
+        "heading": "Noch nicht sicher",
+        "lede": "Hier haben Sie „Nicht sicher“ gewählt. Wenn Sie es jetzt wissen, antworten Sie hier."
       },
       "all": {
         "heading": "Alles, was Lex weiß",
@@ -1283,7 +1288,7 @@
       "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> von {total, plural, one {# Frage} other {# Fragen}} beantwortet",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {Frage} other {Fragen}} können Sie noch nicht beantworten",
+        "unknown": "<b>{unknown}</b> noch unsicher",
         "open": "{open, plural, one {<b>#</b> fehlt noch} other {<b>#</b> fehlen noch}}"
       },
       "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben"
@@ -1518,6 +1523,7 @@
     "alerts": {
       "label": "Handy-Benachrichtigungen",
       "lede": "Wenn etwas Neues auf Ihr Ja wartet, bekommt Ihr Handy eine Benachrichtigung. Nichts zwischen {from} und {to}, und höchstens eine pro Tag.",
+      "ledeAnyHour": "Wenn etwas Neues auf Ihr Ja wartet, bekommt Ihr Handy eine Benachrichtigung. Sie kann zu jeder Stunde kommen, höchstens eine pro Tag.",
       "status": {
         "signIn": "Für Benachrichtigungen ist eine Anmeldung auf diesem Gerät nötig.",
         "noKeys": "Handy-Benachrichtigungen sind noch nicht verfügbar.",
@@ -1525,6 +1531,15 @@
         "unsupported": "Dieser Browser kann keine Benachrichtigungen empfangen. Fügen Sie ScaleX auf einem iPhone zuerst zum Home-Bildschirm hinzu und schalten Sie es dann dort ein.",
         "denied": "Benachrichtigungen für ScaleX sind in den Einstellungen dieses Browsers blockiert. Erlauben Sie sie dort und schalten Sie es dann ein.",
         "on": "Für dieses Gerät eingeschaltet."
+      },
+      "quiet": {
+        "from": "Ruhe ab",
+        "until": "Ruhe bis",
+        "saving": "Wird gespeichert",
+        "saved": "Gespeichert",
+        "failed": "Nicht gespeichert: {error}. Es gelten die Zeiten oben.",
+        "whose": "Die Zeiten gelten für das ganze Unternehmen: für jedes Handy mit eingeschalteten Benachrichtigungen, nach der Uhr des Unternehmens ({zone}). Was gewartet hat, kommt innerhalb der Stunde danach.",
+        "same": "Zweimal dieselbe Uhrzeit heißt: keine Ruhezeit."
       },
       "switchOn": "Für dieses Gerät einschalten",
       "thisDevice": "dieses Gerät",
@@ -7551,6 +7566,7 @@
       "competitors_manage": "Nur ein Inhaber kann die Wettbewerberliste ändern oder recherchieren.",
       "site_audit": "Nur ein Inhaber kann die Website prüfen.",
       "support_settings": "Nur ein Inhaber kann ändern, wie der Support eingerichtet ist.",
+      "alerts_quiet_hours": "Nur ein Inhaber kann festlegen, wann keine Benachrichtigungen aufs Telefon kommen.",
       "reviews_settings": "Nur ein Inhaber kann die Adresse ändern, an die Bewertungen weitergeleitet werden.",
       "summary_settings": "Nur ein Inhaber kann die wöchentliche Zusammenfassung ein- oder ausschalten.",
       "stop_resume": "Nur ein Inhaber kann nach einem Stopp alles wieder in Gang setzen.",
