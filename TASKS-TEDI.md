@@ -9,20 +9,28 @@ Status: `[ ]` to do, `[~]` being built, `[x]` live and checked.
 
 ## Where we are (26 December 2026)
 
-All nine streams were started again on 26 December. Each has its own branch and folder in
-`SYB-worktrees/` (`tedi-<stream>`); a piece is merged into `tedi-list` when it passes, then goes live.
+The first nine streams are built. Six more took the last tasks on 26 December. Each has its own branch
+and folder in `SYB-worktrees/` (`tedi-<stream>`); a piece is merged when it passes, then goes live.
 
-| Stream      | Tasks                                                |
-| ----------- | ---------------------------------------------------- |
-| `emails`    | 66, 67: done                                         |
-| `facts`     | 57-60: done                                          |
-| `questions` | 36-39                                                |
-| `answers`   | 41, 43, 44, 45, 47, 48, 53                           |
-| `landing`   | 1-6, 8, 9, 10                                        |
-| `settings`  | 19-22, 27, 29-35                                     |
-| `bell`      | 23, 25, 26, 28, 56, 63, 64                           |
-| `outside`   | 69, 51                                               |
-| `mailwords` | warnings and weekly summary in the reader's language |
+| Stream      | Tasks                                                         | State         |
+| ----------- | ------------------------------------------------------------- | ------------- |
+| `emails`    | 66, 67                                                        | done          |
+| `facts`     | 57-60                                                         | done          |
+| `landing`   | 1-6, 8, 9, 10                                                 | done          |
+| `bell`      | 23, 25, 26, 28, 56, 63, 64                                    | done          |
+| `answers`   | 41, 43, 44, 45, 47, 48, 53                                    | done          |
+| `mailwords` | warnings and weekly summary in the reader's language          | done          |
+| `questions` | 36-39 (bank 1.12.0)                                           | done          |
+| `settings`  | 19-22, 27, 29-35                                              | being checked |
+| `outside`   | 69, 51                                                        | being checked |
+| `guide`     | 40: the "i" on every question, in seven languages             | being built   |
+| `screen`    | 46, 52, 54, 55: the interview screen and its closing screen   | being built   |
+| `leftover`  | 42: the check on the last skipped questions                   | being built   |
+| `fill`      | 49, 50: file upload, and products read from the website       | being built   |
+| `check`     | 7: a better version of the free check                         | being built   |
+| `marketing` | 68: starts from the hook work of 16 December (`_tedi-tools/`) | being built   |
+
+13 and 24 wait for the friend's grouping of the menu. 70 is an answer: `/simulate`.
 
 To know when picking this up:
 
@@ -44,7 +52,7 @@ To know when picking this up:
 
 ## Free check (/check)
 
-- [ ] 7. A better version of the free check, or something in its place
+- [~] 7. A better version of the free check, or something in its place
 - [x] 8. A way back from /check to /
 - [x] 9. The EN/HU switch stays put; only the left part scrolls
 - [x] 10. In Hungarian, amounts also in forints at last midnight's rate, stored once a day, not fetched on each language change
@@ -89,25 +97,25 @@ To know when picking this up:
 - [x] 37. An implied answer is confirmed, not asked ("Money is not coming into the business yet, correct?")
 - [x] 38. VAT: "Not registered"; not asked when the business isn't registered
 - [x] 39. Exact wording ("Do you ship products to customers?" had four readings; "Could you export that data if needed?")
-- [ ] 40. An "i" that explains each question in 2 or 3 sentences
+- [~] 40. An "i" that explains each question in 2 or 3 sentences
 - [x] 41. "Not sure" instead of "I don't know"
-- [ ] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere
+- [~] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere
 
 ## Answering
 
 - [x] 43. Dates as people write them: "today", "dec 23", "december 23", "2026.12.23", "2026 december"
 - [x] 44. "free", "zero", "none yet" are zero, on the fill table too
 - [x] 45. Typed answers understood by AI where rules can't
-- [ ] 46. "Leave this out" is kept like Skip and can be changed later
+- [~] 46. "Leave this out" is kept like Skip and can be changed later
 - [x] 47. A way back out of "one more row", keeping the finished rows
 - [x] 48. Number keys on all options or on none
-- [ ] 49. File upload: drag and drop, and a button (Q14.1)
-- [ ] 50. "Check on my website" fills the product list
+- [~] 49. File upload: drag and drop, and a button (Q14.1)
+- [~] 50. "Check on my website" fills the product list
 - [~] 51. ScaleX researches advertising and industry restrictions itself
-- [ ] 52. The question stays while the right side scrolls
+- [~] 52. The question stays while the right side scrolls
 - [x] 53. "Blended margin" in plain words, the gauge kept
-- [ ] 54. The finished screen's first button is the next open question
-- [ ] 55. A clearer name for "Answer what you skipped"
+- [~] 54. The finished screen's first button is the next open question
+- [~] 55. A clearer name for "Answer what you skipped"
 
 ## Fact sheet and first diagnosis
 
@@ -129,7 +137,7 @@ To know when picking this up:
 
 ## Marketing
 
-- [ ] 68. The marketing part high quality and smart
+- [~] 68. The marketing part high quality and smart
 - [~] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
 - [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
 

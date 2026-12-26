@@ -1,19 +1,19 @@
 "use client";
 
-// Putting a "connect this" reminder away for good (TASKS-TEDI item 26), the
-// same from the bell and from the fact sheet. The row goes at once; if it
-// could not be saved it comes back, since it would have come back anyway.
+// Putting a "connect this" reminder away for good (TASKS-TEDI item 26). The
+// frame holds it once, over its own counts, for the bell and the fact sheet
+// alike. The row goes at once; if it could not be saved it comes back, since
+// it would have come back anyway.
 
 import { useState } from "react";
 import type { ConnectReminder } from "../../lib/connectors/named-tools";
-import { useNavRefresh } from "./NavContext";
+import type { ConnectReminders } from "./NavContext";
 
-export function usePutAway(reminders: readonly ConnectReminder[]): {
-  shown: ConnectReminder[];
-  putAway: (platform: ConnectReminder["platform"]) => Promise<void>;
-} {
+export function usePutAway(
+  reminders: readonly ConnectReminder[],
+  refresh: () => void,
+): ConnectReminders {
   const [gone, setGone] = useState<readonly string[]>([]);
-  const refresh = useNavRefresh();
   const putAway = async (platform: ConnectReminder["platform"]): Promise<void> => {
     setGone((g) => [...g, platform]);
     const saved = await fetch("/api/nav/reminders", {

@@ -45,7 +45,8 @@ import { LexInterview } from "./LexInterview";
 import { TryAgain } from "./TryAgain";
 import { earlierQuestions, latestQuestion } from "./chat-view";
 import type { Turn } from "./chat-view";
-import { asksForInterview } from "./interview-model";
+import { asksForInterview, interviewAsked } from "./interview-model";
+import type { InterviewStart } from "./interview-model";
 import { useChat } from "./useChat";
 import "../../app/chat.css";
 
@@ -70,14 +71,14 @@ export function ChatScreen() {
   const [facts, setFacts] = useState<number | null>(null);
   // The interview with Lex (M4), started here, by words that ask for it, or by
   // an address that does ("?interview=1", with "&ask=" naming a question to
-  // begin from). `from` is how many turns the thread held when it began: what
+  // begin from, "&again=start" to go through every question still open). `from` is how many turns the thread held when it began: what
   // is asked of Lex after that is drawn inside the interview, above the
   // question it is about. Null until the thread has been read.
-  const [interview, setInterview] = useState<{ from: number | null; ask: string | null } | null>(
+  const [interview, setInterview] = useState<({ from: number | null } & InterviewStart) | null>(
     () => {
       if (typeof window === "undefined") return null;
-      const asked = new URLSearchParams(window.location.search);
-      return asked.get("interview") === "1" ? { from: null, ask: asked.get("ask") } : null;
+      const asked = interviewAsked(window.location.search);
+      return asked && { from: null, ...asked };
     },
   );
   const interviewing = interview !== null;
@@ -172,7 +173,7 @@ export function ChatScreen() {
     inputRef.current?.focus();
   };
 
-  const startInterview = () => setInterview({ from: s.turns.length, ask: null });
+  const startInterview = () => setInterview({ from: s.turns.length, ask: null, again: null });
   const from = interview ? (interview.from ?? s.turns.length) : s.turns.length;
   /** One turn as this page draws it; `i` is its place in the whole thread. */
   const drawTurn = (turn: Turn, i: number) => (
@@ -243,6 +244,7 @@ export function ChatScreen() {
               <LexInterview
                 onStop={() => setInterview(null)}
                 ask={interview.ask}
+                openAgain={interview.again}
                 aside={
                   <>
                     {s.turns.slice(from).map((turn, i) => drawTurn(turn, from + i))}

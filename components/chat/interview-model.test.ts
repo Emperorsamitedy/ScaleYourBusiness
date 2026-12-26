@@ -12,6 +12,8 @@ import {
   choicesOf,
   fieldAnswered,
   fieldKind,
+  interviewAsked,
+  openingRead,
   pickedAnswer,
   rowDetail,
   rowWords,
@@ -28,6 +30,27 @@ const q = (input_type: IntakeQuestion["input_type"], options: [string, string][]
 });
 const WORDS = { yes: "Yes", no: "No" };
 const SAID = { unknown: "Not sure", skipped: "Skipped for now" };
+
+describe("the interview an address asks for", () => {
+  const opens = (search: string) => {
+    const start = interviewAsked(search);
+    return start && openingRead(start);
+  };
+
+  it("begins at a named question, or goes back through what is open, or carries that on", () => {
+    expect(opens("?interview=1&ask=8.1h")).toBe("/api/intake?ask=8.1h");
+    expect(opens("?interview=1&again=start")).toBe("/api/intake?again=start");
+    expect(opens("?interview=1&again=2026-12-26T08:00:00.000Z")).toBe(
+      "/api/intake?again=2026-12-26T08%3A00%3A00.000Z",
+    );
+  });
+
+  it("asks in the usual order when nothing is named, and not at all without interview=1", () => {
+    expect(interviewAsked("?interview=1&ask=")).toEqual({ ask: null, again: null });
+    expect(opens("?interview=1")).toBeNull();
+    expect(interviewAsked("?again=start")).toBeNull();
+  });
+});
 
 describe("how a question is answered in the conversation", () => {
   it("presses for a choice, picks for several, types for the rest", () => {

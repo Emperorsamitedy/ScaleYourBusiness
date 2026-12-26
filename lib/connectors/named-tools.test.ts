@@ -74,7 +74,10 @@ describe("the table", () => {
       const place = new URLSearchParams(PLATFORMS[p].href().split("?")[1]).get("focus") ?? "";
       if (place.startsWith("cn-src-")) {
         expect(PLATFORMS[p].providers as readonly string[]).toContain(place.slice(7));
-      } else expect(drawn, `${p}: ${place}`).toContain(`id="${place}"`);
+      } else {
+        // Once: the page goes to the first one it finds.
+        expect(drawn.split(`id="${place}"`).length - 1, `${p}: ${place}`).toBe(1);
+      }
     }
   });
 });
@@ -93,6 +96,66 @@ describe("what an answer names", () => {
     expect(namedIn(TOOLS_FIELD, "Stripe, Google Analytics and a spreadsheet")).toEqual([
       "stripe",
       "ga4",
+    ]);
+  });
+
+  it("leaves out what the answer says is not used, no longer used or not used yet", () => {
+    const social = (said: string) => namedIn("marketing.social_accounts", said);
+    const tools = (said: string) => namedIn(TOOLS_FIELD, said);
+    for (const [said, used] of [
+      ["We don't have Instagram, only Facebook", ["facebook"]],
+      ["Nincs Instagramunk, csak Facebook", ["facebook"]],
+      ["nincs instagramunk csak facebook", ["facebook"]],
+      ["none, no tiktok", []],
+      ["We don't have Instagram, Facebook or TikTok", []],
+      ["Sem Instagram, sem Facebook", []],
+      ["Se Instagram, se TikTok", []],
+      ["Facebook van, Instagram nincs", ["facebook"]],
+      ["Instagram nincs, Facebook van", ["facebook"]],
+      ["Instagram: nincs. Facebook: Fernhill Kerámia", ["facebook"]],
+      ["TikTok nélkül, Facebook és Instagram: @fernhill", ["instagram", "facebook"]],
+      ["Volt Instagramunk, de már csak a Facebook él", ["facebook"]],
+      ["Kein Instagram, nur Facebook", ["facebook"]],
+      ["Wir haben Facebook, aber kein TikTok", ["facebook"]],
+      ["No tenemos página de Facebook, solo Instagram", ["instagram"]],
+      ["Nous n’avons pas Instagram, seulement Facebook", ["facebook"]],
+      ["Инстаграма нет, только Фейсбук", ["facebook"]],
+      ["没有Instagram，只有Facebook", ["facebook"]],
+      ["Not on TikTok yet, planning it for spring", []],
+    ] as const) {
+      expect(social(said), said).toEqual(used);
+    }
+    for (const [said, used] of [
+      ["We left Shopify last year", []],
+      ["We moved from Shopify to our own site. Stripe for payments", ["stripe"]],
+      ["Shopify and Stripe, we stopped using both", []],
+      ["Tavaly otthagytuk a Shopifyt, most Stripe", []],
+      ["Már nem használunk Shopifyt", []],
+      ["Wir nutzen Shopify nicht mehr", []],
+    ] as const) {
+      expect(tools(said), said).toEqual(used);
+    }
+  });
+
+  it("still counts a name beside a denial of something else", () => {
+    const social = (said: string) => namedIn("marketing.social_accounts", said);
+    for (const [said, used] of [
+      ["Csak Facebook, más nincs", ["facebook"]],
+      ["Just Facebook, nothing else", ["facebook"]],
+      ["Nem csak Facebook, hanem Instagram is", ["instagram", "facebook"]],
+      ["Not only Facebook but Instagram too", ["instagram", "facebook"]],
+      ["instagram.com/no-waste-shop, facebook @not.a.bakery", ["instagram", "facebook"]],
+      ["No website, Instagram @fernhill", ["instagram"]],
+      ["Nuestra página de Facebook se llama Fernhill", ["facebook"]],
+      ["Van Facebook oldalunk és Instagramunk", ["instagram", "facebook"]],
+      ["Есть инстаграм и фейсбук", ["instagram", "facebook"]],
+      ["我们有Instagram和Facebook", ["instagram", "facebook"]],
+    ] as const) {
+      expect(social(said), said).toEqual(used);
+    }
+    expect(namedIn(TOOLS_FIELD, "Shopify-t és a Stripe-ot használjuk")).toEqual([
+      "shopify",
+      "stripe",
     ]);
   });
 

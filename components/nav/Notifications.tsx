@@ -20,7 +20,7 @@ import { fmtDay } from "../report/figures";
 import { IconButton } from "../ui/IconButton";
 import { Menu } from "../ui/Menu";
 import { attentionCount, bellList } from "./attention";
-import { usePutAway } from "./usePutAway";
+import type { ConnectReminders } from "./NavContext";
 
 /** Every open question, on the fact sheet's own list. */
 const ALL_OPEN = "/profile?focus=fs-open-h";
@@ -48,11 +48,17 @@ function PlaceLink({
   );
 }
 
-export function Notifications({ counts }: { counts: NavCounts | null }) {
+export function Notifications({
+  counts,
+  connect: { shown, putAway },
+}: {
+  counts: NavCounts | null;
+  /** What to connect, as the frame holds it for every place that lists it. */
+  connect: ConnectReminders;
+}) {
   const t = useTranslations("nav.bell");
   const saying = useLocale();
   const locale = isAppLocale(saying) ? saying : DEFAULT_LOCALE;
-  const { shown, putAway } = usePutAway(counts?.to_connect ?? []);
   const list = bellList(counts && { ...counts, to_connect: shown });
   // "Nothing needs you" only when nothing at all is listed, spoken as well as shown.
   const said = [

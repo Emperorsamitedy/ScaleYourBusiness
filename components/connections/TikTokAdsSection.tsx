@@ -122,11 +122,11 @@ export function TikTokAdsSection({
 
   return (
     <div className="cn-write cn-email-wrap" aria-label={view.label}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-tiktok-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby="cn-ttads-title">
         <header className="cs-head">
           <div>
             <p className="cs-label">{t("sectionLabel")}</p>
-            <h2 className="cs-title" id="cn-tiktok-title">
+            <h2 className="cs-title" id="cn-ttads-title">
               {c ? t("title.on") : t("title.off")}
             </h2>
           </div>

@@ -23,6 +23,27 @@ import { localToday, readTypedDate } from "../../lib/intake/typed-date";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { AnswerAction, EntityField, IntakeQuestion } from "../../lib/intake/types";
 
+/** Where the interview is begun from. */
+export interface InterviewStart {
+  /** A question to begin with; the usual order when null. */
+  ask: string | null;
+  /** Going back through every question still open: "start", or when that began. */
+  again: string | null;
+}
+
+/** Pure: the interview an address asks for ("?interview=1"); null when it asks for none. */
+export function interviewAsked(search: string): InterviewStart | null {
+  const q = new URLSearchParams(search);
+  if (q.get("interview") !== "1") return null;
+  return { ask: q.get("ask") || null, again: q.get("again") || null };
+}
+
+/** Pure: the read that begins it there; null when the usual order will do. */
+export function openingRead({ ask, again }: InterviewStart): string | null {
+  const q = new URLSearchParams({ ...(ask ? { ask } : {}), ...(again ? { again } : {}) });
+  return q.toString() === "" ? null : `/api/intake?${q}`;
+}
+
 /**
  * How a question is answered in the conversation:
  *   "choice"  one of its options is pressed (a yes or no among them)

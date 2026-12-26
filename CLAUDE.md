@@ -17,7 +17,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | File                                   | What it defines                                                      |
 | -------------------------------------- | -------------------------------------------------------------------- |
 | `specs/data-model-v1.md`               | Every entity, field, rule and score. The spine.                      |
-| `specs/question-bank-v1.json`          | 161 questions, 57 vocabularies, 8 entity schemas                     |
+| `specs/question-bank-v1.json`          | 170 questions, 60 vocabularies, 8 entity schemas                     |
 | `specs/question-bank-v1.<locale>.json` | The bank's words per language (L-2): words only, keyed by bank ids   |
 | `specs/glossary-v1.json`               | One term, one translation, per language (rule 2 of TASKS-LANGUAGES)  |
 | `specs/field-names-en.json`            | Short English names for the fields the bank's questions write        |

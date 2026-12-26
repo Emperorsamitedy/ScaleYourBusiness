@@ -60,6 +60,7 @@ import {
   choicesOf,
   fieldAnswered,
   fieldKind,
+  openingRead,
   pickedAnswer,
   rowDetail,
   rowWords,
@@ -599,11 +600,14 @@ function Reconcile({
 export function LexInterview({
   onStop,
   ask = null,
+  openAgain = null,
   aside,
 }: {
   onStop: () => void;
   /** A question to begin from (a gap on the fact sheet names one); the usual order otherwise. */
   ask?: string | null;
+  /** To go through every question still open: "start", or when that began. */
+  openAgain?: string | null;
   /** What was asked of Lex while the interview runs: drawn above the question it is about. */
   aside?: ReactNode;
 }) {
@@ -654,8 +658,9 @@ export function LexInterview({
       const res = await fetch("/api/intake", { method: "POST" });
       if (!res.ok) throw new Error("no");
       let next = (await res.json()) as IntakeState;
-      if (ask !== null && ask !== "") {
-        const preferred = await fetch(`/api/intake?ask=${encodeURIComponent(ask)}`);
+      const opening = openingRead({ ask, again: openAgain });
+      if (opening) {
+        const preferred = await fetch(opening);
         if (preferred.ok) next = (await preferred.json()) as IntakeState;
       }
       if (alive) adopt(next, null);
@@ -665,7 +670,7 @@ export function LexInterview({
     return () => {
       alive = false;
     };
-  }, [ask, adopt]);
+  }, [ask, openAgain, adopt]);
 
   const question = state?.question ?? null;
   const id = question?.id ?? null;
@@ -703,6 +708,15 @@ export function LexInterview({
   );
   /** When going back through what is open began; every request carries it. */
   const again = state?.again?.since ?? null;
+  const opened = state !== null;
+  // Kept in the address too, as the form keeps it: a reload carries on from here.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!opened || url.searchParams.get("interview") !== "1") return;
+    if (again) url.searchParams.set("again", again);
+    else url.searchParams.delete("again");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }, [again, opened]);
   const json = (method: string, body: Record<string, unknown>, part = focus): RequestInit => ({
     method,
     headers: { "Content-Type": "application/json" },

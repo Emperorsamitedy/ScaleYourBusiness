@@ -21,11 +21,10 @@ import { ENTRY_COOKIE, isEntryToken } from "../../lib/journey/entry-wires";
 import { journeyFor } from "../../lib/journey/read";
 import {
   CHANGE_HREF,
-  INTERVIEW_WHAT_IS_OPEN,
-  INTERVIEW_WITH_LEX,
   JOURNEY_STEPS,
   QUESTIONS_LEFT,
   STEP_HREF,
+  interviewWays,
   statusOf,
 } from "../../lib/journey/stage";
 import "../auth-v2.css";
@@ -59,19 +58,10 @@ export default async function StartPage() {
   const [t, tNav] = await Promise.all([getTranslations("journey"), getTranslations("nav")]);
   const next = journey.next;
   const total = JOURNEY_STEPS.length;
-  // The core is behind them and many questions are still open: what is left is
-  // walked through on the form, each once, "I don't know" included.
-  const coreDone = journey.core_done;
-  const formHref = coreDone ? INTERVIEW_WHAT_IS_OPEN : STEP_HREF.interview;
+  const ways = interviewWays(journey);
   // The interview's own way in is chosen on its card; Continue takes Lex, the default.
   const continueHref =
-    next === null
-      ? "/home"
-      : next !== "interview"
-        ? STEP_HREF[next]
-        : coreDone
-          ? INTERVIEW_WHAT_IS_OPEN
-          : INTERVIEW_WITH_LEX;
+    next === null ? "/home" : next === "interview" ? ways.withLex : STEP_HREF[next];
 
   return (
     <main className="screen start" aria-labelledby="gs-title">
@@ -140,7 +130,7 @@ export default async function StartPage() {
                 <p className="gs-line">
                   {step !== "interview" || !journey.interview_started
                     ? t(`step.${step}.line`)
-                    : coreDone && journey.keep_answering !== null
+                    : journey.core_done && journey.keep_answering !== null
                       ? t("step.interview.left", {
                           count: journey.keep_answering,
                           limit: QUESTIONS_LEFT,
@@ -160,10 +150,10 @@ export default async function StartPage() {
                 {step === "interview" && open && (
                   <>
                     <p className="gs-acts">
-                      <Link className="gs-btn gs-primary" href={INTERVIEW_WITH_LEX}>
+                      <Link className="gs-btn gs-primary" href={ways.withLex}>
                         {t("step.interview.withLex")}
                       </Link>
-                      <Link className="gs-btn" href={formHref}>
+                      <Link className="gs-btn" href={ways.withForm}>
                         {t("step.interview.withForm")}
                       </Link>{" "}
                       {/* specs/recon-v1.md: an operating business reads its own pages first. */}
