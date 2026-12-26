@@ -91,7 +91,8 @@ function plainText(head: Uint8Array): boolean {
   // Excel saves "Unicode text" as UTF-16, which is half null bytes and opens with its mark.
   if (startsWith(head, [0xff, 0xfe]) || startsWith(head, [0xfe, 0xff])) return true;
   if (head.includes(0)) return false;
-  if (/^(%PDF-|MZ|\x7fELF|#!|GIF8|PK\x03\x04)/.test(ascii(head, 0, 8))) return false;
+  if (startsWith(head, [0x50, 0x4b, 0x03, 0x04])) return false; // a zip
+  if (/^(%PDF-|MZ|.ELF|#!|GIF8)/.test(ascii(head, 0, 8))) return false;
   const start = new TextDecoder("latin1").decode(head.subarray(0, 512)).trimStart().toLowerCase();
   return !/^(<!doctype html|<html|<script|<svg|<\?xml|<\?php)/.test(start);
 }

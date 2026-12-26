@@ -51,7 +51,7 @@ export function exactPrice(raw: unknown, currency: string): number | null {
   const s = (str(raw) ?? "").replace(/[\u00a0\u202f\u2009 '’]/g, "");
   const places = minorUnitExponent(currency);
   let whole: string;
-  let fraction = "";
+  let fraction: string;
   const one = /^(\d+)(?:[.,](\d+))?$/.exec(s);
   const grouped = /^(\d{1,3}(?:([.,])\d{3})+)(?:([.,])(\d{1,2}))?$/.exec(s);
   if (one) {
