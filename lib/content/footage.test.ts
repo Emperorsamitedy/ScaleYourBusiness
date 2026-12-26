@@ -432,6 +432,7 @@ describe("D110 — the hook survives into the cut", () => {
           hooks: [{ ...h, seconds: 20, cites: [], shots: [] }],
         },
         model: "claude-sonnet-5",
+        sources: [],
         attempts: 1,
         cost_eur: "0",
       })
