@@ -70,6 +70,8 @@ import {
   isOpenSlot,
   learnedWords,
   mediaWord,
+  nextSubject,
+  panelKey,
   performanceBars,
   performanceLine,
   platformWord,
@@ -114,6 +116,8 @@ interface ContentItem {
     item?: { focus?: string; angle?: string };
     shots?: unknown[];
     brief_id?: string;
+    /** The shot list or post a video was made from. */
+    made_from?: string;
     media?: { origin?: string; is_ai_generated?: boolean };
     /** Posts that learn: the business's own judged posts the draft had in view, by id. */
     lessons?: { platform?: string; helped?: string[]; backfired?: string[] };
@@ -135,6 +139,8 @@ interface VideoCallLike {
   call: string;
   age_days: number | null;
   arithmetic: string;
+  /** The hook line it was made from, when a brief wrote it. */
+  hook?: string | null;
 }
 
 interface Producible {
@@ -892,7 +898,7 @@ export function ContentScreen() {
                   <>
                     <p className="cs-label">{bodyLabel(open.kind, tr)}</p>
                     <p className="ct-caption">{open.body}</p>
-                    {isOpenSlot(open, s.media?.footage[open.id]?.clips.length ?? 0) && (
+                    {isOpenSlot(open, s.media?.footage[open.id], s.items) && (
                       <Link
                         className="ct-next"
                         href={slotLink({
@@ -934,7 +940,7 @@ export function ContentScreen() {
               )}
               {s.media && s.media.footage[open.id] !== undefined && (
                 <MediaPanel
-                  key={open.id}
+                  key={panelKey(open.id, s.film[open.id])}
                   item={open}
                   media={s.media}
                   film={s.film[open.id] ?? null}
@@ -1025,7 +1031,7 @@ export function ContentScreen() {
                     {CALL_CONTINUES.has(vc.call) && (
                       <Link
                         className="ct-next"
-                        href={`/studio?about=${encodeURIComponent(open.title)}`}
+                        href={`/studio?about=${encodeURIComponent(nextSubject(open.title, vc.hook))}`}
                       >
                         {tr("call.next")} <span aria-hidden="true">→</span>
                       </Link>

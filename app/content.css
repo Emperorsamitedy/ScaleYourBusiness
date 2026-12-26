@@ -406,7 +406,13 @@
   font-family: var(--f-mono);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--sheet-ink);
+  /* The surface's own ink: these lines stand on the desk as well as on a card. */
+  color: var(--ink);
+}
+.ct-screen .ct-why a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ct-screen .ct-next {
   display: inline-block;
@@ -619,6 +625,12 @@
 }
 .ct-screen .ct-clips li .ct-mono {
   word-break: break-all;
+}
+/* A clip's buttons stay together: on the name's line, or on one line under it. */
+.ct-screen .ct-clip-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 .ct-screen .ct-file {
   padding-top: 12px;

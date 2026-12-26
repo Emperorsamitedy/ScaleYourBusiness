@@ -5988,6 +5988,7 @@
         "upOf": "Move {name} up",
         "down": "Move down",
         "downOf": "Move {name} down",
+        "movedTo": "{name} is now number {n}.",
         "fromStart": "Each clip plays from its beginning, so start filming with the action already happening."
       },
       "render": {
@@ -6362,6 +6363,7 @@
       "title": "Ads and videos · ScaleX"
     },
     "kicker": "Grow · Ads and videos",
+    "slot": "For your calendar: {day}, {channel}. Once approved, what you make here takes that slot.",
     "loading": "Reading your niche and your briefs…",
     "signedOut": {
       "title": "There's no business here yet.",
@@ -6533,6 +6535,7 @@
     "video": {
       "label": "AI VIDEO",
       "title": "No footage yet? Three AI candidates",
+      "titleOff": "AI video",
       "realFirst": "Real footage first. This is the fallback for a shot list from this brief that has no footage yet. What is sent is built from your profile facts and the brief, never from anyone’s typed words, and every clip is labelled as AI-generated from the moment it exists.",
       "off": "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
       "month": "This month: {spent} of the {cap} cap spent on AI video.",
@@ -12387,11 +12390,11 @@
         "s3": "Approve each post before it goes out"
       },
       "ads": {
-        "line": "See which ads last longest in your trade, then make your own from your photos, your figures and your voice.",
-        "go": "See what works in my trade",
-        "s1": "Read the ads that last in your trade",
-        "s2": "Give Lex your voice and your photos",
-        "s3": "Approve a brief, then film it or have it made"
+        "line": "Say what your next video is about and get ideas for it, each with a script and a shot list.",
+        "go": "Get video ideas",
+        "s1": "Say what your video is about",
+        "s2": "Approve the idea you like",
+        "s3": "Film it from the filming sheet"
       },
       "site": {
         "line": "Lex checks your website the way a customer sees it and suggests clearer words. You see each change before it goes live.",

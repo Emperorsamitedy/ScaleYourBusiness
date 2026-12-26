@@ -185,7 +185,12 @@ export async function GET(): Promise<NextResponse> {
           .filter((v) => v.age_days !== null)
           .map((v) => [
             v.item_id,
-            { call: v.call, age_days: v.age_days, arithmetic: v.arithmetic },
+            {
+              call: v.call,
+              age_days: v.age_days,
+              arithmetic: v.arithmetic,
+              hook: v.made_from?.hook || null,
+            },
           ]),
       ),
       // P3-54: per item, whether it can run as an ad and where its ad stands.

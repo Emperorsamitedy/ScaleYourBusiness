@@ -18,6 +18,9 @@
   max-width: var(--measure);
   font-size: 13.5px;
 }
+.st-screen .st-slot {
+  margin-bottom: 14px;
+}
 .st-note {
   margin: 10px 0 0;
   max-width: var(--measure);

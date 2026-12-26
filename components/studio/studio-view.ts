@@ -44,6 +44,15 @@ export function studioLink(search: string): {
   };
 }
 
+/** D110: the day of the slot the studio was opened for, in a sentence ("28 December"). */
+export function slotDay(date: string, locale: AppLocale = "en"): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString(intlTag(locale), {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+}
+
 /** The /content side of it: the studio opened for one of the calendar's video slots. */
 export function slotLink(slot: { id: string; focus: string; angle?: string | undefined }): string {
   const q = new URLSearchParams({ slot: slot.id, about: slot.focus });
@@ -160,6 +169,17 @@ export function researchNotice(
 /** What the studio is told about AI video's setup (lib/content/generation GenerationSetupView). */
 export interface StudioVideoSetup {
   available: boolean;
+}
+
+/**
+ * Pure: the shot lists the AI video card lists. While AI video is off nothing
+ * can be asked for, so only one whose clips are already being made is left.
+ */
+export function videoTargets<T extends { making_generation_id: string | null }>(
+  targets: readonly T[],
+  setup: StudioVideoSetup,
+): T[] {
+  return targets.filter((t) => setup.available || t.making_generation_id !== null);
 }
 
 /** The line that says AI video can't run here, or null when it can. What is missing is ours to fix, so it isn't named. */

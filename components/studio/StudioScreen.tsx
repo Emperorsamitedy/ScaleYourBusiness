@@ -24,7 +24,7 @@ import type { BriefCitation, BriefRead, BriefSource } from "../../lib/content/br
 import type { StudioVideoView } from "../../lib/content/candidates";
 import type { NicheView } from "../../lib/research/niche";
 import { TREND_RULES, TREND_SOUNDS } from "../../lib/content/trend-rules";
-import { formatMinor } from "../content/content-view";
+import { formatMinor, platformWord } from "../content/content-view";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { AdsTabs } from "../grow/AdsTabs";
@@ -50,6 +50,8 @@ import {
   VIDEO_POLL,
   anyMaking,
   setProgress,
+  slotDay,
+  videoTargets,
 } from "./studio-view";
 
 /** TB-4: the studio's view of Instagram's trending music (lib/content/trending-audio). */
@@ -73,6 +75,8 @@ interface StudioData {
   goals: { goal_id: string; statement: string }[];
   brief_allowance: { calls_left: number; calls_per_month: number; attempts_per_brief: number };
   watching_until: string | null;
+  /** D110: the calendar's video slot this was opened for, while it is still open. */
+  slot: { id: string; date: string; channel_label: string } | null;
   /** P6-03: AI video for the briefs' shot lists. */
   video: StudioVideoView;
 }
@@ -663,25 +667,25 @@ function VideoCard({
   const queue = (chunks: ReactNode) => <Link href="/proposals">{chunks}</Link>;
   // Nothing from this brief to make a clip for yet: the card would only explain itself.
   if (targets.length === 0 && sets.length === 0) return null;
+  const listed = videoTargets(targets, video.setup);
   const progressWords = (p: { ready: number; total: number }) => ({
     ready: countText(p.ready, locale),
     total: countText(p.total, locale),
   });
   return (
     <SheetCard
-      label={tr("video.label")}
-      title={tr("video.title")}
+      {...(video.setup.available ? { label: tr("video.label") } : {})}
+      title={video.setup.available ? tr("video.title") : tr("video.titleOff")}
       meta={
-        video.month
+        video.setup.available && video.month
           ? tr("video.month", { spent: cash(video.month.spent), cap: cash(video.month.cap) })
           : undefined
       }
     >
-      <p className="st-copy">{tr("video.realFirst")}</p>
-      {line && <p className="st-note">{line}</p>}
-      {targets.length > 0 && (
+      <p className="st-copy">{line ?? tr("video.realFirst")}</p>
+      {listed.length > 0 && (
         <ul className="st-targets">
-          {targets.map((t) => {
+          {listed.map((t) => {
             const making = t.making_generation_id
               ? sets.find((s) => s.generation_id === t.making_generation_id)
               : undefined;
@@ -702,7 +706,7 @@ function VideoCard({
                     <button
                       type="button"
                       className="act solid"
-                      disabled={busy !== null || !video.setup.available}
+                      disabled={busy !== null}
                       onClick={() => onGenerate(t.approved_proposal_id as string)}
                     >
                       {busy === t.approved_proposal_id
@@ -712,9 +716,7 @@ function VideoCard({
                     <span className="st-note">{tr("video.approvedNote")}</span>
                   </div>
                 ) : t.refusal ? (
-                  video.setup.available && (
-                    <p className="st-note">{tr("video.notOffered", { reason: t.refusal })}</p>
-                  )
+                  <p className="st-note">{tr("video.notOffered", { reason: t.refusal })}</p>
                 ) : (
                   <div className="st-make">
                     <button
@@ -806,7 +808,8 @@ export function StudioScreen() {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/studio");
+      const { slot } = studioLink(window.location.search);
+      const res = await fetch(`/api/studio${slot ? `?slot=${encodeURIComponent(slot)}` : ""}`);
       if (res.status === 401) return setFailed("signed_out");
       if (!res.ok) return setFailed("error");
       setData((await res.json()) as StudioData);
@@ -903,12 +906,11 @@ export function StudioScreen() {
   const make = async (briefId: string, hookIndex: number) => {
     setMaking(`${briefId}:${hookIndex}`);
     setNotice(null);
-    const { slot } = studioLink(window.location.search);
     const res = await post({
       action: "make",
       brief_id: briefId,
       hook_index: hookIndex,
-      ...(slot ? { slot_item_id: slot } : {}),
+      ...(data?.slot ? { slot_item_id: data.slot.id } : {}),
     });
     if (res.ok) {
       const { status } = (await res.json()) as { status: string };
@@ -1002,6 +1004,14 @@ export function StudioScreen() {
         </p>
       )}
       <SheetCard {...(headline === question ? {} : { title: question })}>
+        {data.slot && (
+          <p className="st-copy st-slot">
+            {tr("slot", {
+              day: slotDay(data.slot.date, locale),
+              channel: platformWord(data.slot.channel_label),
+            })}
+          </p>
+        )}
         <BriefForm data={data} busy={writing} onWrite={write} />
         <Fold
           label={tr("trend.title")}

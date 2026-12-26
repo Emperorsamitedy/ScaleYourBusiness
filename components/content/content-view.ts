@@ -85,14 +85,20 @@ export function bodyLabel(kind: QueueItem["kind"], tr: Tr = EN()): string {
   return kind === "shot_list" ? tr("detail.film") : tr("detail.caption");
 }
 
-/** D110: a calendar's video slot nobody has written shots for or filmed yet, so the studio can fill it. */
+/**
+ * D110: a calendar's video slot nobody has written shots for or filmed yet, so
+ * the studio can fill it. The server's rule is lib/content/slot.ts: no brief,
+ * no shots, no clip waiting, no cut and no video made from it.
+ */
 export function isOpenSlot(
   item: {
+    id: string;
     kind: QueueItem["kind"];
     status: ContentStatus;
     provenance: { item?: { focus?: string }; shots?: unknown[]; brief_id?: string } | null;
   },
-  clips: number,
+  footage: { clips: readonly unknown[]; render: unknown } | null | undefined,
+  items: readonly { provenance: { made_from?: string } | null }[],
 ): boolean {
   const p = item.provenance;
   return (
@@ -101,8 +107,31 @@ export function isOpenSlot(
     Boolean(p?.item?.focus) &&
     !p?.shots &&
     !p?.brief_id &&
-    clips === 0
+    (footage?.clips.length ?? 0) === 0 &&
+    !footage?.render &&
+    !items.some((i) => i.provenance?.made_from === item.id)
   );
+}
+
+/**
+ * D110: which cutting-room form an open item gets. Its fields start from what
+ * the brief wrote, so when a brief arrives for the slot that is already open,
+ * the form starts again with those words.
+ */
+export function panelKey(
+  itemId: string,
+  film: { caption: string; on_screen: string } | null | undefined,
+): string {
+  return film ? JSON.stringify([itemId, film.caption, film.on_screen]) : itemId;
+}
+
+/** D110: the subject "Write the next one from this" fills in: the hook line, or the video's own title without what ScaleX put round it. */
+export function nextSubject(title: string, hook: string | null | undefined): string {
+  if (hook) return hook;
+  return title
+    .replace(/(?:: video| \(video\))$/, "")
+    .replace(/^“([^“”]*)”$/, "$1")
+    .trim();
 }
 
 export type Tone = "live" | "ok" | "low" | "drift" | "alarm";

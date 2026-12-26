@@ -5988,6 +5988,7 @@
         "upOf": "{name} feljebb",
         "down": "Lejjebb",
         "downOf": "{name} lejjebb",
+        "movedTo": "{name} most a(z) {n}. helyen áll.",
         "fromStart": "Minden klip az elejétől megy, ezért úgy kezdje a felvételt, hogy a mozgás már tart."
       },
       "render": {
@@ -6362,6 +6363,7 @@
       "title": "Hirdetések és videók · ScaleX"
     },
     "kicker": "Növekedés · Hirdetések és videók",
+    "slot": "A naptárába: {day}, {channel}. Amit itt elkészít, jóváhagyás után erre a napra kerül.",
     "loading": "A szakmája hirdetéseinek és a kreatív terveknek a beolvasása…",
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
@@ -6533,6 +6535,7 @@
     "video": {
       "label": "MI-VIDEÓ",
       "title": "Még nincs felvétel? Három MI-jelölt",
+      "titleOff": "MI-videó",
       "realFirst": "Elsőként a valódi felvétel. Ez a tartalékmegoldás egy ebből a tervből készült felvételi listához, amelyhez még nincs felvétel. Amit elküldünk, az a profilja tényeiből és a tervből épül fel, soha nem bárki által begépelt szavakból, és minden klip a megszületése pillanatától MI által generáltként van jelölve.",
       "off": "Az MI-videó még nincs bekapcsolva. Vegye fel saját maga: a valódi felvétel úgyis az első.",
       "month": "Ebben a hónapban: {spent} ment el MI-videóra a(z) {cap} keretből.",
@@ -12387,11 +12390,11 @@
         "s3": "Jóváhagyás minden bejegyzésnél, mielőtt kimegy"
       },
       "ads": {
-        "line": "Nézze meg, mely hirdetések futnak a legtovább a szakmájában, majd készítse el a sajátjait a fotóiból, a számaiból és a hangján.",
-        "go": "Mi működik a szakmámban",
-        "s1": "Olvassa el a szakmájában tartósan futó hirdetéseket",
-        "s2": "Adja meg Lexnek a hangját és a fotóit",
-        "s3": "Jóváhagyás egy forgatókönyvre, aztán forgatás vagy megrendelés"
+        "line": "Mondja el, miről szóljon a következő videója, és ötleteket kap hozzá, mindegyiket szöveggel és felvételi listával.",
+        "go": "Kérek videóötleteket",
+        "s1": "Mondja el, miről szóljon a videó",
+        "s2": "Jóváhagyás arra az ötletre, amelyik tetszik",
+        "s3": "Vegye fel a felvételi lap szerint"
       },
       "site": {
         "line": "Lex úgy nézi át a weboldalát, ahogy egy ügyfél látja, és világosabb szavakat javasol. Minden módosítást lát, mielőtt élesbe kerül.",

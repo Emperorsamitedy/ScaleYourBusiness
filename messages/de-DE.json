@@ -5988,6 +5988,7 @@
         "upOf": "{name} nach oben",
         "down": "Nach unten",
         "downOf": "{name} nach unten",
+        "movedTo": "{name} steht jetzt an Stelle {n}.",
         "fromStart": "Jeder Clip läuft von Anfang an. Drücken Sie also erst auf Aufnahme, wenn schon etwas in Bewegung ist."
       },
       "render": {
@@ -6362,6 +6363,7 @@
       "title": "Anzeigen und Videos · ScaleX"
     },
     "kicker": "Wachstum · Anzeigen und Videos",
+    "slot": "Für Ihren Kalender: {day}, {channel}. Was Sie hier umsetzen, kommt nach der Freigabe auf diesen Tag.",
     "loading": "Ihre Nische und Ihre Briefings werden gelesen…",
     "signedOut": {
       "title": "Hier gibt es noch kein Unternehmen.",
@@ -6533,6 +6535,7 @@
     "video": {
       "label": "KI-VIDEO",
       "title": "Noch kein Filmmaterial? Drei KI-Kandidaten",
+      "titleOff": "KI-Video",
       "realFirst": "Echtes Filmmaterial zuerst. Dies ist die Ausweichlösung für eine Drehliste aus diesem Briefing, für die es noch kein Filmmaterial gibt. Was gesendet wird, entsteht aus den Fakten Ihres Profils und dem Briefing, nie aus getippten Worten von irgendwem, und jeder Clip ist vom ersten Moment an als KI-generiert gekennzeichnet.",
       "off": "KI-Video ist noch nicht eingeschaltet. Drehen Sie selbst: Echtes Filmmaterial kommt ohnehin zuerst.",
       "month": "Diesen Monat: {spent} von der Grenze {cap} für KI-Video ausgegeben.",
@@ -12387,11 +12390,11 @@
         "s3": "Freigabe für jeden Beitrag, bevor er hinausgeht"
       },
       "ads": {
-        "line": "Sehen Sie, welche Anzeigen in Ihrer Branche am längsten laufen, und erstellen Sie Ihre eigenen aus Ihren Fotos, Ihren Zahlen und Ihrer Stimme.",
-        "go": "Sehen, was in meiner Branche wirkt",
-        "s1": "Lesen Sie die Anzeigen, die in Ihrer Branche laufen",
-        "s2": "Geben Sie Lex Ihre Stimme und Ihre Fotos",
-        "s3": "Freigabe für ein Briefing, dann selbst drehen oder drehen lassen"
+        "line": "Sagen Sie, worum es in Ihrem nächsten Video geht, und Sie bekommen Ideen dafür, jede mit Text und Drehliste.",
+        "go": "Videoideen holen",
+        "s1": "Sagen Sie, worum es im Video geht",
+        "s2": "Freigabe für die Idee, die Ihnen gefällt",
+        "s3": "Drehen Sie nach dem Drehblatt"
       },
       "site": {
         "line": "Lex prüft Ihre Website so, wie ein Kunde sie sieht, und schlägt klarere Worte vor. Sie sehen jede Änderung, bevor sie live geht.",

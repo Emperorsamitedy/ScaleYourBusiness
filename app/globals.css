@@ -1033,6 +1033,13 @@ a.auth-cta {
   color: var(--ink);
 }
 
+/* One that can't act now looks it: muted, and no longer underlined. */
+.ghost.quiet:disabled,
+.prop-btn.quiet:disabled {
+  color: var(--mut);
+  text-decoration: none;
+}
+
 .ghost.quiet:hover:not(:disabled),
 .prop-btn.quiet:hover:not(:disabled) {
   background: none;

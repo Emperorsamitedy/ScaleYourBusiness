@@ -5988,6 +5988,7 @@
         "upOf": "Subir {name}",
         "down": "Bajar",
         "downOf": "Bajar {name}",
+        "movedTo": "{name} está ahora en el puesto {n}.",
         "fromStart": "Cada clip se ve desde el principio, así que empiece a grabar cuando la acción ya esté en marcha."
       },
       "render": {
@@ -6362,6 +6363,7 @@
       "title": "Anuncios y vídeos · ScaleX"
     },
     "kicker": "Crecer · Anuncios y vídeos",
+    "slot": "Para su calendario: {day}, {channel}. Lo que haga aquí ocupará ese día una vez aprobado.",
     "loading": "Leyendo su nicho y sus briefs…",
     "signedOut": {
       "title": "Todavía no hay ningún negocio aquí.",
@@ -6533,6 +6535,7 @@
     "video": {
       "label": "VÍDEO CON IA",
       "title": "¿Aún sin grabaciones? Tres candidatos de IA",
+      "titleOff": "Vídeo con IA",
       "realFirst": "Primero, las grabaciones reales. Esta es la alternativa para una lista de tomas de este brief que aún no tiene grabaciones. Lo que se envía se construye con los datos de su perfil y el brief, nunca con palabras escritas por alguien, y cada clip lleva la etiqueta de generado por IA desde el momento en que existe.",
       "off": "El vídeo con IA todavía no está activado. Grábelo usted: las grabaciones reales van primero de todos modos.",
       "month": "Este mes: {spent} gastados en vídeo con IA de un límite de {cap}.",
@@ -12387,11 +12390,11 @@
         "s3": "Cada publicación espera su aprobación antes de salir"
       },
       "ads": {
-        "line": "Vea qué anuncios duran más en su sector y cree los suyos con sus fotos, sus cifras y su voz.",
-        "go": "Ver qué funciona en mi sector",
-        "s1": "Lea los anuncios que duran en su sector",
-        "s2": "Dé a Lex su voz y sus fotos",
-        "s3": "Dé su aprobación a un guion y grábelo o encárguelo"
+        "line": "Diga de qué trata su próximo vídeo y reciba ideas, cada una con guion y lista de tomas.",
+        "go": "Quiero ideas de vídeo",
+        "s1": "Diga de qué trata el vídeo",
+        "s2": "Dé su aprobación a la idea que le guste",
+        "s3": "Grábelo con la hoja de grabación"
       },
       "site": {
         "line": "Lex revisa su web como la ve un cliente y sugiere palabras más claras. Usted ve cada cambio antes de que se publique.",

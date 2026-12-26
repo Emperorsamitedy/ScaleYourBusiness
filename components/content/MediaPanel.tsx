@@ -20,7 +20,7 @@
 // sentence the server sends (refusals, setup reasons, errors) are shown as
 // they are.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -110,6 +110,18 @@ export function MediaPanel(props: {
   );
   const [onScreen, setOnScreen] = useState(props.film?.on_screen ?? "");
   const [order, setOrder] = useState<readonly string[]>([]);
+  /** The clip just moved: its button keeps the keyboard, and its new place is read out. */
+  const [moved, setMoved] = useState<{ id: string; name: string; to: number; up: boolean } | null>(
+    null,
+  );
+  useEffect(() => {
+    if (!moved) return;
+    const button = (way: "up" | "down") =>
+      document.getElementById(`ct-${way}-${moved.id}`) as HTMLButtonElement | null;
+    const same = button(moved.up ? "up" : "down");
+    // At the end of the list that way is closed, so the other one takes over.
+    (same && !same.disabled ? same : button(moved.up ? "down" : "up"))?.focus();
+  }, [moved]);
   const [date, setDate] = useState(item.scheduled_for ?? "");
   const [direction, setDirection] = useState("");
   const [progress, setProgress] = useState<string | null>(null);
@@ -156,6 +168,7 @@ export function MediaPanel(props: {
     const ids = clips.map((c) => c.id);
     ids.splice(to, 0, ...ids.splice(from, 1));
     setOrder(ids);
+    setMoved({ id: clips[from]!.id, name: clips[from]!.label, to, up: to < from });
   };
 
   return (
@@ -171,46 +184,54 @@ export function MediaPanel(props: {
                 {i === 0 && <span className="src ct-sub">{tr("mediaPanel.clips.opens")}</span>}
               </span>
               <span className="src">{mb(c.bytes, tr, locale)}</span>
-              {clips.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    className="prop-btn quiet"
-                    aria-label={tr("mediaPanel.clips.upOf", { name: c.label })}
-                    disabled={props.busy || Boolean(live) || i === 0}
-                    onClick={() => move(i, i - 1)}
-                  >
-                    {tr("mediaPanel.clips.up")}
-                  </button>
-                  <button
-                    type="button"
-                    className="prop-btn quiet"
-                    aria-label={tr("mediaPanel.clips.downOf", { name: c.label })}
-                    disabled={props.busy || Boolean(live) || i === clips.length - 1}
-                    onClick={() => move(i, i + 1)}
-                  >
-                    {tr("mediaPanel.clips.down")}
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className="prop-btn quiet"
-                disabled={props.busy || Boolean(live)}
-                onClick={() =>
-                  void run(async () => {
-                    await send({ action: "remove_clip", clip_id: c.id });
-                    return tr("mediaPanel.removed");
-                  })
-                }
-              >
-                {tr("mediaPanel.remove")}
-              </button>
+              <span className="ct-clip-acts">
+                {clips.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      id={`ct-up-${c.id}`}
+                      className="prop-btn quiet"
+                      aria-label={tr("mediaPanel.clips.upOf", { name: c.label })}
+                      disabled={props.busy || Boolean(live) || i === 0}
+                      onClick={() => move(i, i - 1)}
+                    >
+                      {tr("mediaPanel.clips.up")}
+                    </button>
+                    <button
+                      type="button"
+                      id={`ct-down-${c.id}`}
+                      className="prop-btn quiet"
+                      aria-label={tr("mediaPanel.clips.downOf", { name: c.label })}
+                      disabled={props.busy || Boolean(live) || i === clips.length - 1}
+                      onClick={() => move(i, i + 1)}
+                    >
+                      {tr("mediaPanel.clips.down")}
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="prop-btn quiet"
+                  disabled={props.busy || Boolean(live)}
+                  onClick={() =>
+                    void run(async () => {
+                      await send({ action: "remove_clip", clip_id: c.id });
+                      return tr("mediaPanel.removed");
+                    })
+                  }
+                >
+                  {tr("mediaPanel.remove")}
+                </button>
+              </span>
             </li>
           ))}
         </ol>
       )}
       {hasClips && <p className="ct-fine">{tr("mediaPanel.clips.fromStart")}</p>}
+      <p className="sr-only" aria-live="polite">
+        {moved &&
+          tr("mediaPanel.clips.movedTo", { name: moved.name, n: num(moved.to + 1, 0, locale) })}
+      </p>
       {footage.render && (
         <p className="ct-why">
           <span

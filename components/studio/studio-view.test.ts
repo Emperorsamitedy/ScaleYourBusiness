@@ -19,9 +19,11 @@ import {
   studioHeadline,
   timeText,
   setProgress,
+  slotDay,
   slotLink,
   studioLink,
   videoSetupLine,
+  videoTargets,
 } from "./studio-view";
 
 const group = {
@@ -72,6 +74,9 @@ describe("the creative studio's words", () => {
     const trend = slotLink({ id: "s-2", focus: "Mugs", angle: "trend_bridge" });
     expect(studioLink(trend.split("?")[1]!).trend).toBe(true);
     expect(studioLink("")).toEqual({ about: "", slot: null, trend: false });
+    // The line above the form names the day.
+    expect(slotDay("2026-12-28")).toBe("28 December");
+    expect(slotDay("2026-12-28", "hu-HU")).toBe("december 28.");
   });
 
   it("words running time and state", () => {
@@ -105,6 +110,15 @@ describe("P6-03 — the studio's AI video words", () => {
     expect(videoSetupLine({ available: false })).toBe(
       "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
     );
+  });
+
+  it("offers no shot list for AI video while it is off, only one already being made", () => {
+    const targets = [
+      { item_id: "a", making_generation_id: null },
+      { item_id: "b", making_generation_id: "g-1" },
+    ];
+    expect(videoTargets(targets, { available: true })).toEqual(targets);
+    expect(videoTargets(targets, { available: false }).map((t) => t.item_id)).toEqual(["b"]);
   });
 
   it("names every candidate state, and lets only a ready one in an unpicked set be picked", () => {

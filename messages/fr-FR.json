@@ -5988,6 +5988,7 @@
         "upOf": "Monter {name}",
         "down": "Descendre",
         "downOf": "Descendre {name}",
+        "movedTo": "{name} est maintenant en position {n}.",
         "fromStart": "Chaque clip est lu depuis son début : commencez à filmer quand l’action est déjà lancée."
       },
       "render": {
@@ -6362,6 +6363,7 @@
       "title": "Publicités et vidéos · ScaleX"
     },
     "kicker": "Croissance · Publicités et vidéos",
+    "slot": "Pour votre calendrier : {day}, {channel}. Ce que vous réalisez ici prendra ce jour-là une fois validé.",
     "loading": "Lecture de votre niche et de vos briefs…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
@@ -6452,7 +6454,7 @@
       "earlier": "Briefs précédents :",
       "campaignLabel": "Le sujet, avec vos mots",
       "campaignPlaceholder": "p. ex. Mugs d’automne à offrir",
-      "goalLabel": "Ou l’objectif qu’elle sert",
+      "goalLabel": "Ou l’objectif visé",
       "noGoal": "Aucun objectif particulier",
       "writing": "Rédaction…",
       "write": "Écrire des idées de vidéo",
@@ -6533,6 +6535,7 @@
     "video": {
       "label": "VIDÉO IA",
       "title": "Pas encore d’images ? Trois candidates IA",
+      "titleOff": "Vidéo IA",
       "realFirst": "Les vraies images d’abord. Ceci est la solution de repli pour une liste de plans de ce brief qui n’a pas encore d’images. Ce qui est envoyé est construit à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et chaque clip porte la mention générée par IA dès qu’il existe.",
       "off": "La vidéo IA n’est pas encore activée. Filmez vous-même : les vraies images passent de toute façon en premier.",
       "month": "Ce mois-ci : {spent} dépensés en vidéo IA sur un plafond de {cap}.",
@@ -12387,11 +12390,11 @@
         "s3": "Validez chaque publication avant qu’elle parte"
       },
       "ads": {
-        "line": "Voyez quelles publicités durent le plus dans votre métier, puis créez les vôtres avec vos photos, vos chiffres et votre ton.",
-        "go": "Voir ce qui marche dans mon métier",
-        "s1": "Lisez les publicités qui durent dans votre métier",
-        "s2": "Donnez à Lex votre ton et vos photos",
-        "s3": "Validez un brief, puis filmez ou faites filmer"
+        "line": "Dites de quoi parle votre prochaine vidéo et recevez des idées, chacune avec un script et une liste de plans.",
+        "go": "Obtenir des idées de vidéo",
+        "s1": "Dites de quoi parle la vidéo",
+        "s2": "Validez l’idée qui vous plaît",
+        "s3": "Filmez avec la fiche de tournage"
       },
       "site": {
         "line": "Lex vérifie votre site comme un client le voit et propose des mots plus clairs. Vous voyez chaque changement avant sa mise en ligne.",
