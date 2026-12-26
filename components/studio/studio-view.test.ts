@@ -19,6 +19,8 @@ import {
   studioHeadline,
   timeText,
   setProgress,
+  slotLink,
+  studioLink,
   videoSetupLine,
 } from "./studio-view";
 
@@ -58,6 +60,18 @@ describe("the creative studio's words", () => {
       expect(JSON.stringify(messages.studio), locale).not.toMatch(inside);
     }
     expect(JSON.stringify(hu.studio)).not.toMatch(/piaci r[ée]s/i);
+  });
+
+  it("D110: opens on what /content linked: a subject, its slot, and a trend slot's own form", () => {
+    const demo = slotLink({ id: "s-1", focus: "Mugs & bowls", angle: "demo" });
+    expect(studioLink(demo.split("?")[1]!)).toEqual({
+      about: "Mugs & bowls",
+      slot: "s-1",
+      trend: false,
+    });
+    const trend = slotLink({ id: "s-2", focus: "Mugs", angle: "trend_bridge" });
+    expect(studioLink(trend.split("?")[1]!).trend).toBe(true);
+    expect(studioLink("")).toEqual({ about: "", slot: null, trend: false });
   });
 
   it("words running time and state", () => {

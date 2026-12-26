@@ -7,7 +7,9 @@
 //                                                            D102: a trend-bridge brief (capped, the same way)
 //   POST /api/studio {action:"trending_audio"}             TB-4: what's trending on Instagram now,
 //                                                            read on demand, never stored
-//   POST /api/studio {action:"make", brief_id, hook_index}  a shot-list PROPOSAL from one hook
+//   POST /api/studio {action:"make", brief_id, hook_index, slot_item_id?}  a shot-list PROPOSAL
+//                                                            from one hook, for a calendar's
+//                                                            video slot when one is named
 //   POST /api/studio {action:"propose_video", item_id}       P6-03: a PROPOSAL for three AI video
 //                                                            candidates for a brief's shot list
 //   POST /api/studio {action:"generate_video", proposal_id}  an APPROVED one → three requests
@@ -284,6 +286,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         access.profile_id,
         body.brief_id,
         body.hook_index,
+        typeof body.slot_item_id === "string" ? { slotItemId: body.slot_item_id } : {},
       );
       return NextResponse.json({ proposal_id: proposal.id, status: proposal.status });
     }

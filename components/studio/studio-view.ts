@@ -30,6 +30,27 @@ export function studioHeadline(niche: StudioNiche, tr: Tr = EN()): string {
   });
 }
 
+/** D110: what a link from /content opens the studio with: a subject, the calendar slot it is for, a trend. */
+export function studioLink(search: string): {
+  about: string;
+  slot: string | null;
+  trend: boolean;
+} {
+  const q = new URLSearchParams(search);
+  return {
+    about: q.get("about")?.slice(0, 160) ?? "",
+    slot: q.get("slot"),
+    trend: q.get("trend") === "1",
+  };
+}
+
+/** The /content side of it: the studio opened for one of the calendar's video slots. */
+export function slotLink(slot: { id: string; focus: string; angle?: string | undefined }): string {
+  const q = new URLSearchParams({ slot: slot.id, about: slot.focus });
+  if (slot.angle === "trend_bridge") q.set("trend", "1");
+  return `/studio?${q}`;
+}
+
 /** "142 days · LIVE" / "8 days · STOPPED". `word` is the state; its words are `running.live`/`running.stopped`. */
 export function runningWords(
   g: { running_days: number; active: boolean },

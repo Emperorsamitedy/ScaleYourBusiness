@@ -25,6 +25,7 @@ import {
   contentItems,
   creativeBriefs,
   fieldRecords,
+  footageClips,
   intakeEvents,
   nicheAdReads,
   offers,
@@ -589,6 +590,89 @@ describe("P3-51 — writing, refusing, capping", () => {
     expect(second.seen[0]).toContain(`- "${POTTERY_HOOKS[2]!.hook}"`);
     expect(second.seen[0]).toContain(`- "${POTTERY_HOOKS[0]!.hook}": I won't film my hands`);
     expect(second.seen[1]).toContain("already written: find a new idea");
+  });
+
+  it("D110: fills the calendar slot it was made for, once, and only this business's own empty one", async () => {
+    const s = await studio();
+    const row = await writeBrief({
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      campaign: { label: "Mugs" },
+      llm: scriptedLlm([(u) => goodBrief(u)]),
+      usage: freeUsage,
+      limitLlm: noLimits,
+    });
+    const slotOf = async (profileId: string) => {
+      const [item] = await db
+        .insert(contentItems)
+        .values({
+          profile_id: profileId,
+          proposal_id: (await makeFrom()).id,
+          kind: "shot_list",
+          channel_label: "instagram",
+          scheduled_for: "2027-01-06",
+          title: "Film for instagram: Mug",
+          body: "A problem-and-demo video.",
+          disclosure: "Shot list prepared with AI assistance.",
+          provenance: {
+            item: { channel_id: "ch-1", focus: "Mug", angle: "demo" },
+            evidence: ["e"],
+          },
+        })
+        .returning();
+      return item!;
+    };
+    async function makeFrom(slotItemId?: string) {
+      return proposeShotListFromBrief(s.profile_id, row.id, 0, {
+        limitLlm: noLimits,
+        ...(slotItemId ? { slotItemId } : {}),
+      });
+    }
+    const produce = async (slotItemId: string) => {
+      const p = await makeFrom(slotItemId);
+      await approveProposal({ proposalId: p.id, userId: s.user_id, profileId: s.profile_id });
+      return (await produceFromProposal(p.id, { limitLlm: noLimits })).items;
+    };
+
+    const slot = await slotOf(s.profile_id);
+    const [filled] = await produce(slot.id);
+    expect(filled).toMatchObject({
+      id: slot.id,
+      scheduled_for: "2027-01-06",
+      channel_label: "instagram",
+      status: "drafted",
+      provenance: {
+        brief_id: row.id,
+        hook_index: 0,
+        evidence: ["e"],
+        item: { channel_id: "ch-1", focus: "Mug", angle: "demo" },
+      },
+    });
+    expect((filled!.provenance as { shots: unknown[] }).shots.length).toBeGreaterThan(2);
+
+    // A second one for the same slot is a new item: the first stays as it is.
+    const [second] = await produce(slot.id);
+    expect(second!.id).not.toBe(slot.id);
+    expect(second!.scheduled_for).toBeNull();
+
+    // A slot being filmed is left alone too.
+    const filming = await slotOf(s.profile_id);
+    await db.insert(footageClips).values({
+      profile_id: s.profile_id,
+      item_id: filming.id,
+      store: "memory",
+      pathname: `renders/${crypto.randomUUID()}.mp4`,
+      content_type: "video/mp4",
+      declared_bytes: 10,
+      label: "a.mp4",
+    });
+    expect((await produce(filming.id))[0]!.id).not.toBe(filming.id);
+
+    // Another business's slot is refused before anything is proposed.
+    const other = await studio();
+    const theirs = await slotOf(other.profile_id);
+    await expect(makeFrom(theirs.id)).rejects.toMatchObject({ status: 404 });
+    await expect(makeFrom("not-an-id")).rejects.toMatchObject({ status: 404 });
   });
 
   it("D110: puts the best seller first and marks an estimate as one", async () => {

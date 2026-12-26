@@ -44,6 +44,7 @@ import {
   runningWords,
   sourceWord,
   studioHeadline,
+  studioLink,
   timeText,
   videoSetupLine,
   VIDEO_POLL,
@@ -318,9 +319,7 @@ function BriefForm({
 }) {
   const { tr } = useTr("studio");
   // D110: "Write the next one from this" on /content opens here with its subject.
-  const [campaign, setCampaign] = useState(
-    () => new URLSearchParams(window.location.search).get("about")?.slice(0, 160) ?? "",
-  );
+  const [campaign, setCampaign] = useState(() => studioLink(window.location.search).about);
   const [goal, setGoal] = useState("");
   const used = data.brief_allowance.calls_left === 0;
   return (
@@ -904,7 +903,13 @@ export function StudioScreen() {
   const make = async (briefId: string, hookIndex: number) => {
     setMaking(`${briefId}:${hookIndex}`);
     setNotice(null);
-    const res = await post({ action: "make", brief_id: briefId, hook_index: hookIndex });
+    const { slot } = studioLink(window.location.search);
+    const res = await post({
+      action: "make",
+      brief_id: briefId,
+      hook_index: hookIndex,
+      ...(slot ? { slot_item_id: slot } : {}),
+    });
     if (res.ok) {
       const { status } = (await res.json()) as { status: string };
       setNotice(
@@ -998,7 +1003,11 @@ export function StudioScreen() {
       )}
       <SheetCard {...(headline === question ? {} : { title: question })}>
         <BriefForm data={data} busy={writing} onWrite={write} />
-        <Fold label={tr("trend.title")} className="st-trend">
+        <Fold
+          label={tr("trend.title")}
+          className="st-trend"
+          open={studioLink(window.location.search).trend}
+        >
           <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
         </Fold>
         {data.briefs.length > 1 && (

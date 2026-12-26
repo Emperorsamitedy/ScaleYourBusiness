@@ -1402,6 +1402,28 @@ export async function listBriefs(
 
 /* ── "make this": a hook into the existing shot-list path ── */
 
+/** The channel of one of this business's own video slots; anybody else's, or anything else, is a 404. */
+async function calendarSlot(
+  profileId: string,
+  itemId: string,
+): Promise<{ channel_id: string | null; label: string }> {
+  const [item] = /^[0-9a-f-]{36}$/i.test(itemId)
+    ? await db
+        .select({ label: contentItems.channel_label, provenance: contentItems.provenance })
+        .from(contentItems)
+        .where(
+          and(
+            eq(contentItems.id, itemId),
+            eq(contentItems.profile_id, profileId),
+            eq(contentItems.kind, "shot_list"),
+          ),
+        )
+    : [];
+  if (!item) throw new ContentError("no such video slot", 404);
+  const channel = (item.provenance as { item?: { channel_id?: unknown } } | null)?.item?.channel_id;
+  return { channel_id: typeof channel === "string" ? channel : null, label: item.label };
+}
+
 /**
  * One hook of a brief, as a shot-list PROPOSAL (P3-17's shape): approved
  * in the queue, it produces the "film this" item through the same
@@ -1413,7 +1435,12 @@ export async function proposeShotListFromBrief(
   profileId: string,
   briefId: string,
   hookIndex: number,
-  args: { now?: Date; limitLlm?: LimitLlm } = {},
+  args: {
+    now?: Date;
+    limitLlm?: LimitLlm;
+    /** D110: the calendar's video slot this is written for; approved, it fills that slot. */
+    slotItemId?: string;
+  } = {},
 ): Promise<ProposalRow> {
   const now = args.now ?? new Date();
   await assertNotWatching(profileId, now);
@@ -1427,7 +1454,8 @@ export async function proposeShotListFromBrief(
   const hook = brief.hooks[hookIndex];
   if (!hook) throw new ContentError("no such hook in this brief", 404);
 
-  const videoChannel = videoChannelOf(await listChannels(profileId));
+  const slot = args.slotItemId ? await calendarSlot(profileId, args.slotItemId) : null;
+  const videoChannel = slot ?? videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, "content_publishing");
@@ -1444,6 +1472,7 @@ export async function proposeShotListFromBrief(
         channel_label: channelLabel,
         // The video made from this list is offered for publishing on this channel.
         channel_id: videoChannel?.channel_id ?? null,
+        ...(args.slotItemId ? { slot_item_id: args.slotItemId } : {}),
         brief_id: brief.id,
         hook_index: hookIndex,
         hook: hook.hook,

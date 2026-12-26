@@ -85,6 +85,26 @@ export function bodyLabel(kind: QueueItem["kind"], tr: Tr = EN()): string {
   return kind === "shot_list" ? tr("detail.film") : tr("detail.caption");
 }
 
+/** D110: a calendar's video slot nobody has written shots for or filmed yet, so the studio can fill it. */
+export function isOpenSlot(
+  item: {
+    kind: QueueItem["kind"];
+    status: ContentStatus;
+    provenance: { item?: { focus?: string }; shots?: unknown[]; brief_id?: string } | null;
+  },
+  clips: number,
+): boolean {
+  const p = item.provenance;
+  return (
+    item.kind === "shot_list" &&
+    item.status === "drafted" &&
+    Boolean(p?.item?.focus) &&
+    !p?.shots &&
+    !p?.brief_id &&
+    clips === 0
+  );
+}
+
 export type Tone = "live" | "ok" | "low" | "drift" | "alarm";
 
 /** The state word a row wears, and the tone that tints it. */

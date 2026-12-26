@@ -10,6 +10,7 @@ import {
   adLine,
   aiMediaWord,
   bodyLabel,
+  isOpenSlot,
   calendarStrip,
   channelStrips,
   contentHeadline,
@@ -419,5 +420,21 @@ describe("D110 — what the open item's own text is called", () => {
     expect(bodyLabel("post")).toBe("Caption");
     expect(bodyLabel("video")).toBe("Caption");
     expect(bodyLabel("email")).toBe("Email");
+  });
+
+  it("offers video ideas only for a calendar slot that is still empty", () => {
+    const slot = {
+      kind: "shot_list" as const,
+      status: "drafted" as const,
+      provenance: { item: { focus: "Mugs" } },
+    };
+    expect(isOpenSlot(slot, 0)).toBe(true);
+    expect(isOpenSlot(slot, 1)).toBe(false);
+    expect(isOpenSlot({ ...slot, provenance: { ...slot.provenance, brief_id: "b" } }, 0)).toBe(
+      false,
+    );
+    expect(isOpenSlot({ ...slot, provenance: { ...slot.provenance, shots: [{}] } }, 0)).toBe(false);
+    expect(isOpenSlot({ ...slot, kind: "post" }, 0)).toBe(false);
+    expect(isOpenSlot({ ...slot, provenance: null }, 0)).toBe(false);
   });
 });

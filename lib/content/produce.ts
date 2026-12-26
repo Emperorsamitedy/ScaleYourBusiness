@@ -17,9 +17,9 @@
 // owner approves the finished item, not just the plan.
 
 import { logSafeError } from "../core/log-safe";
-import { eq } from "drizzle-orm";
+import { and, eq, notExists, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { businessProfiles, contentItems, proposals } from "../../db/schema";
+import { businessProfiles, contentItems, footageClips, proposals } from "../../db/schema";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { recordExecution } from "../proposals/service";
 import type { DraftLlm } from "./draft";
@@ -79,6 +79,8 @@ export async function produceFromProposal(
       script?: string;
       brief_id?: string;
       hook_index?: number;
+      /** D110: the calendar's video slot this list was written for. */
+      slot_item_id?: string;
     };
   };
   if (action.kind !== "content_publishing") {
@@ -217,7 +219,10 @@ export async function produceFromProposal(
     throw new ContentError("the proposal carried nothing to produce", 422);
   }
 
-  const inserted = await db.insert(contentItems).values(rows).returning();
+  // D110: a list written for a calendar slot fills it, once; otherwise it is a new item.
+  const slotId = action.detail?.slot_item_id;
+  const filled = slotId && rows.length === 1 ? await fillSlot(slotId, rows[0]!) : null;
+  const inserted = filled ? [filled] : await db.insert(contentItems).values(rows).returning();
   await recordExecution({
     proposalId: proposal.id,
     result: { produced: inserted.length, kinds: inserted.map((r) => r.kind) },
@@ -243,6 +248,46 @@ export async function produceFromProposal(
     );
   }
   return { items: inserted, publishing };
+}
+
+/**
+ * Put a shot list into the calendar slot it was written for, in one
+ * conditional update: the same business's, still a drafted shot list, with no
+ * brief, no shots and no clips. The slot keeps its date, goal and channel.
+ * Null when it can't be filled (any more).
+ */
+async function fillSlot(
+  slotId: string,
+  row: typeof contentItems.$inferInsert,
+): Promise<ContentItemRow | null> {
+  const { item: _channel, ...provenance } = row.provenance as Record<string, unknown>;
+  const [filled] = await db
+    .update(contentItems)
+    .set({
+      proposal_id: row.proposal_id,
+      title: row.title,
+      body: row.body,
+      disclosure: row.disclosure,
+      provenance: sql`coalesce(${contentItems.provenance}, '{}'::jsonb) || ${JSON.stringify(provenance)}::jsonb`,
+    })
+    .where(
+      and(
+        eq(contentItems.id, slotId),
+        eq(contentItems.profile_id, row.profile_id),
+        eq(contentItems.kind, "shot_list"),
+        eq(contentItems.status, "drafted"),
+        sql`${contentItems.provenance}->>'brief_id' IS NULL`,
+        sql`${contentItems.provenance}->'shots' IS NULL`,
+        notExists(
+          db
+            .select({ id: footageClips.id })
+            .from(footageClips)
+            .where(eq(footageClips.item_id, slotId)),
+        ),
+      ),
+    )
+    .returning();
+  return filled ?? null;
 }
 
 /** The queue, soonest first — the /content screen's one read. */

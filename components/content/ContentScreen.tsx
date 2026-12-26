@@ -67,6 +67,7 @@ import {
   calendarStrip,
   channelStrips,
   contentHeadline,
+  isOpenSlot,
   learnedWords,
   mediaWord,
   performanceBars,
@@ -80,6 +81,7 @@ import {
   CALL_TONE,
   WINNER_MIN_BASELINE,
 } from "./content-view";
+import { slotLink } from "../studio/studio-view";
 import { Logo } from "../brand/Mark";
 import type { MarketView } from "./MarketBar";
 import { AdCountryPick, PostingClockLine, SellToLine } from "./MarketBar";
@@ -108,7 +110,10 @@ interface ContentItem {
   media_path: string | null;
   provenance: {
     evidence?: string[];
-    item?: { focus?: string };
+    /** The calendar slot it was made for; `angle` on a video slot (lib/content/plan). */
+    item?: { focus?: string; angle?: string };
+    shots?: unknown[];
+    brief_id?: string;
     media?: { origin?: string; is_ai_generated?: boolean };
     /** Posts that learn: the business's own judged posts the draft had in view, by id. */
     lessons?: { platform?: string; helped?: string[]; backfired?: string[] };
@@ -887,6 +892,18 @@ export function ContentScreen() {
                   <>
                     <p className="cs-label">{bodyLabel(open.kind, tr)}</p>
                     <p className="ct-caption">{open.body}</p>
+                    {isOpenSlot(open, s.media?.footage[open.id]?.clips.length ?? 0) && (
+                      <Link
+                        className="ct-next"
+                        href={slotLink({
+                          id: open.id,
+                          focus: open.provenance?.item?.focus ?? "",
+                          angle: open.provenance?.item?.angle,
+                        })}
+                      >
+                        {tr("detail.ideas")} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </>
                 )}
                 <p className="cs-label ct-gap">{tr("detail.writtenFrom")}</p>
