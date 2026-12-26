@@ -23,6 +23,7 @@
 // an answer (rule 5).
 
 import type { FieldStatus } from "../core/field-status";
+import { saysUnknown } from "./said-words";
 
 export const OWNER_PRECISE = 0.75;
 export const OWNER_ESTIMATE = 0.55;
@@ -101,6 +102,16 @@ export function choiceSaysUnknown(value: unknown): boolean {
 }
 
 /**
+ * The person saying they don't know, as an answer of this type: the choice
+ * that says so, or "not sure" typed in a text box (TASKS-TEDI 41).
+ */
+export function valueSaysUnknown(inputType: string, value: unknown): boolean {
+  if (inputType === "single_select") return choiceSaysUnknown(value);
+  if (inputType !== "text" && inputType !== "long_text") return false;
+  return typeof value === "string" && saysUnknown(value);
+}
+
+/**
  * One cell of a table's row, with the "about" its words carried: a hedged
  * figure ("about 40", read by lib/parser/read-typed) travels as
  * { cell, estimate: true }, and any other cell as its value alone.
@@ -116,4 +127,16 @@ export function readCell(raw: unknown): { wire: unknown; estimate: boolean } {
     return { wire: marked.cell, estimate: marked.estimate === true };
   }
   return { wire: raw, estimate: false };
+}
+
+/** Why a cell holds no value: left out like a skip, or "not sure" (rule 5 keeps them apart). */
+export type CellGap = "skipped" | "unknown";
+
+/** One cell of a table's row the person was asked for and gave no value (TASKS-TEDI 46). */
+export const gapCell = (gap: CellGap): unknown => ({ cell: null, gap });
+
+/** The gap a cell was given; null for a value, and for a cell nobody was asked for. */
+export function gapOfCell(raw: unknown): CellGap | null {
+  const gap = typeof raw === "object" && raw !== null ? (raw as { gap?: unknown }).gap : null;
+  return gap === "skipped" || gap === "unknown" ? gap : null;
 }

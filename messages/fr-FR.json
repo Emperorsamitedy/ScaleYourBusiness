@@ -334,19 +334,21 @@
     },
     "done": {
       "title": "L’entretien est terminé.",
+      "titleOpen": "Les premières questions sont terminées.",
       "lede": "J’ai ce qu’il me faut pour une première lecture de l’entreprise. Les questions plus approfondies viendront plus tard, une fois que vous aurez vu le premier rapport.",
       "answers": "Réponses enregistrées",
       "skipped": "Passées",
-      "unknown": "Répondues « je ne sais pas »",
+      "unknown": "Répondues « Pas sûr »",
       "notAsked": "Pas encore posées",
+      "details": "Passées ou « Pas sûr » dans vos listes",
+      "coreOpen": "{count, plural, one {Il manque encore la réponse à # question pour votre diagnostic.} many {Il manque encore les réponses à # questions pour votre diagnostic.} other {Il manque encore les réponses à # questions pour votre diagnostic.}}",
       "completeness": "Complétude du profil",
       "good": "bonne",
       "moderate": "moyenne",
       "next": "Ensuite",
-      "nextValue": "décider avec quelle prudence avancer",
       "keep": "Laissez une adresse e-mail et je vous donnerai un lien pour revenir à ce profil. Pas de mot de passe, pas de compte.",
       "home": "Aller à l’accueil",
-      "revisit": "Répondre aux questions restées ouvertes",
+      "answer": "{kind, select, skipped {{count, plural, one {Répondre à la question que vous avez passée} many {Répondre aux # questions que vous avez passées} other {Répondre aux # questions que vous avez passées}}} unsure {{count, plural, one {Répondre à la question sur laquelle vous hésitiez} many {Répondre aux # questions sur lesquelles vous hésitiez} other {Répondre aux # questions sur lesquelles vous hésitiez}}} skippedUnsure {{count, plural, one {Répondre à la question que vous avez passée ou sur laquelle vous hésitiez} many {Répondre aux # questions que vous avez passées ou sur lesquelles vous hésitiez} other {Répondre aux # questions que vous avez passées ou sur lesquelles vous hésitiez}}} open {{count, plural, one {Répondre à la question ouverte} many {Répondre aux # questions ouvertes} other {Répondre aux # questions ouvertes}}} other {{count, plural, one {Répondre à la question ouverte ou sur laquelle vous hésitiez} many {Répondre aux # questions ouvertes ou sur lesquelles vous hésitiez} other {Répondre aux # questions ouvertes ou sur lesquelles vous hésitiez}}}}",
       "kept": "Tout ce que vous avez répondu est conservé dans votre compte. Vous pouvez le modifier sur la fiche des faits."
     },
     "question": {
@@ -416,6 +418,7 @@
       "open": "Ouverte",
       "locked": "Verrouillée",
       "skippedEarlier": "Passée plus tôt. Vous pouvez y répondre maintenant.",
+      "notSureEarlier": "Vous n’en étiez pas sûr. Vous pouvez y répondre maintenant.",
       "answerNow": "Y répondre maintenant",
       "keepSkipped": "La laisser de côté",
       "whatChanged": "Qu’est-ce qui a changé ?",
@@ -5648,6 +5651,7 @@
       "openForm": "L’ouvrir là-bas",
       "rowsDone": "C’est tout",
       "fieldSkip": "Laisser de côté",
+      "skipped": "Passé pour l’instant",
       "rowBack": "Ne pas ajouter de ligne",
       "stop": "Arrêter ici"
     },
@@ -12481,7 +12485,7 @@
         "withForm": "Remplir le formulaire",
         "both": "Lex pose les mêmes questions dans une conversation. Les deux remplissent la même fiche des faits : vous pouvez changer à tout moment.",
         "withRecon": "Le lire sur mon site",
-        "left": "{count, plural, one {# question est encore ouverte.} many {# questions sont encore ouvertes.} other {# questions sont encore ouvertes.}} Votre diagnostic vient ensuite, dès qu’il en reste moins de {limit}. « Je ne sais pas » compte comme une réponse.",
+        "left": "{count, plural, one {# question est encore ouverte.} many {# questions sont encore ouvertes.} other {# questions sont encore ouvertes.}} Votre diagnostic vient ensuite, dès qu’il en reste moins de {limit}. « Pas sûr » compte comme une réponse.",
         "leave": "Ouvrir mon diagnostic avec mes réponses actuelles"
       },
       "diagnosis": {

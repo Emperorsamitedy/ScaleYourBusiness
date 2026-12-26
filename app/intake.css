@@ -446,6 +446,15 @@ button.ix-tile:disabled {
   min-width: 0;
 }
 
+/* Beside the cards the question stays while they scroll; IntakeStage sets
+   where (useStayingQuestion), this is where before it has. One column below. */
+@media (min-width: 981px) {
+  .ix-left {
+    position: sticky;
+    top: var(--ix-stay, 80px);
+  }
+}
+
 /* ── the question panel ── */
 
 .ix-q {
@@ -1353,7 +1362,8 @@ button.ix-tile:disabled {
 
 .ix-readout {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* a long label wraps on a phone, so its value stays inside the card */
+  grid-template-columns: fit-content(65%) minmax(min-content, 1fr);
   gap: 10px 17px;
   align-items: baseline;
   margin: 0 0 17px;
@@ -1933,6 +1943,14 @@ button.ix-tile:disabled {
 .ix-done-acts .act,
 .ix-pause-panel a.act {
   text-decoration: none;
+}
+/* a button that names its questions can take two lines on a phone */
+.ix-done-acts .act {
+  max-width: 100%;
+  padding-block: 10px;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
 }
 .ix-keep-block {
   margin: 0 0 14px;

@@ -334,19 +334,21 @@
     },
     "done": {
       "title": "Das Interview ist abgeschlossen.",
+      "titleOpen": "Die ersten Fragen sind geschafft.",
       "lede": "Ich habe die Akte, die ich für eine erste Einschätzung des Unternehmens brauche. Tiefere Fragen kommen später, wenn Sie den ersten Bericht gesehen haben.",
       "answers": "Erfasste Antworten",
       "skipped": "Übersprungen",
-      "unknown": "Mit „weiß ich nicht“ beantwortet",
+      "unknown": "Mit „Nicht sicher“ beantwortet",
       "notAsked": "Noch nicht gefragt",
+      "details": "In Ihren Listen übersprungen oder „Nicht sicher“",
+      "coreOpen": "{count, plural, one {Für Ihre Diagnose fehlt noch die Antwort auf # Frage.} other {Für Ihre Diagnose fehlen noch die Antworten auf # Fragen.}}",
       "completeness": "Vollständigkeit des Profils",
       "good": "gut",
       "moderate": "mittel",
       "next": "Als Nächstes",
-      "nextValue": "entscheiden, wie vorsichtig wir vorgehen",
       "keep": "Hinterlassen Sie eine E-Mail-Adresse, und ich gebe Ihnen einen Link zurück zu diesem Profil. Kein Passwort, kein Konto.",
       "home": "Zur Startseite",
-      "revisit": "Offene Fragen beantworten",
+      "answer": "{kind, select, skipped {{count, plural, one {Die übersprungene Frage beantworten} other {Die # übersprungenen Fragen beantworten}}} unsure {{count, plural, one {Die Frage beantworten, bei der Sie nicht sicher waren} other {Die # Fragen beantworten, bei denen Sie nicht sicher waren}}} skippedUnsure {{count, plural, one {Die Frage beantworten, die Sie übersprungen haben oder bei der Sie nicht sicher waren} other {Die # Fragen beantworten, die Sie übersprungen haben oder bei denen Sie nicht sicher waren}}} open {{count, plural, one {Die offene Frage beantworten} other {Die # offenen Fragen beantworten}}} other {{count, plural, one {Die Frage beantworten, die offen ist oder bei der Sie nicht sicher waren} other {Die # Fragen beantworten, die offen sind oder bei denen Sie nicht sicher waren}}}}",
       "kept": "Alles, was Sie beantwortet haben, ist in Ihrem Konto gespeichert. Auf dem Faktenblatt können Sie alles ändern."
     },
     "question": {
@@ -416,6 +418,7 @@
       "open": "Offen",
       "locked": "Gesperrt",
       "skippedEarlier": "Früher übersprungen. Kann jetzt beantwortet werden.",
+      "notSureEarlier": "Hier waren Sie nicht sicher. Sie können die Frage jetzt beantworten.",
       "answerNow": "Jetzt beantworten",
       "keepSkipped": "Übersprungen lassen",
       "whatChanged": "Was hat sich geändert?",
@@ -5648,6 +5651,7 @@
       "openForm": "Dort öffnen",
       "rowsDone": "Das ist alles",
       "fieldSkip": "Auslassen",
+      "skipped": "Vorerst übersprungen",
       "rowBack": "Doch keine weitere Zeile",
       "stop": "Hier aufhören"
     },
@@ -12481,7 +12485,7 @@
         "withForm": "Formular ausfüllen",
         "both": "Lex stellt dieselben Fragen im Gespräch. Beide füllen dasselbe Faktenblatt, Sie können also jederzeit wechseln.",
         "withRecon": "Von meiner Website lesen",
-        "left": "{count, plural, one {# Frage ist noch offen.} other {# Fragen sind noch offen.}} Ihre Diagnose folgt, sobald weniger als {limit} übrig sind. Auch „weiß ich nicht“ ist eine Antwort.",
+        "left": "{count, plural, one {# Frage ist noch offen.} other {# Fragen sind noch offen.}} Ihre Diagnose folgt, sobald weniger als {limit} übrig sind. Auch „Nicht sicher“ ist eine Antwort.",
         "leave": "Meine Diagnose mit den bisherigen Antworten öffnen"
       },
       "diagnosis": {

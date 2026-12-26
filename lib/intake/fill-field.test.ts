@@ -26,7 +26,7 @@ describe("missingEntityFields", () => {
   });
 
   it("leaves a recorded field alone, whatever its value (rule 5: unknown is an answer)", () => {
-    // The caller passes every key with a current record: answered, unknown or skipped.
+    // The caller passes every key that was answered, "I don't know" included; a skip is not one.
     const missing = missingEntityFields(
       "offer",
       OFFER,

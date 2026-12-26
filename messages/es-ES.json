@@ -334,19 +334,21 @@
     },
     "done": {
       "title": "La entrevista ha terminado.",
+      "titleOpen": "Las primeras preguntas están listas.",
       "lede": "Tengo el registro que necesito para una primera lectura del negocio. Las preguntas más a fondo llegarán después, cuando haya visto el primer informe.",
       "answers": "Respuestas registradas",
       "skipped": "Omitidas",
-      "unknown": "Respondidas con «no lo sé»",
+      "unknown": "Respondidas con «No lo tengo claro»",
       "notAsked": "Aún sin preguntar",
+      "details": "Omitidas o «No lo tengo claro» en sus listas",
+      "coreOpen": "{count, plural, one {Para su diagnóstico falta la respuesta a # pregunta.} many {Para su diagnóstico faltan las respuestas a # preguntas.} other {Para su diagnóstico faltan las respuestas a # preguntas.}}",
       "completeness": "Perfil completado",
       "good": "bueno",
       "moderate": "moderado",
       "next": "Siguiente paso",
-      "nextValue": "decidir con cuánta cautela avanzar",
       "keep": "Deje un correo electrónico y le daré un enlace para volver a este perfil. Sin contraseña ni cuenta.",
       "home": "Ir a Inicio",
-      "revisit": "Responder lo que quedó pendiente",
+      "answer": "{kind, select, skipped {{count, plural, one {Responder la pregunta que se saltó} many {Responder las # preguntas que se saltó} other {Responder las # preguntas que se saltó}}} unsure {{count, plural, one {Responder la pregunta que no tenía clara} many {Responder las # preguntas que no tenía claras} other {Responder las # preguntas que no tenía claras}}} skippedUnsure {{count, plural, one {Responder la pregunta que se saltó o no tenía clara} many {Responder las # preguntas que se saltó o no tenía claras} other {Responder las # preguntas que se saltó o no tenía claras}}} open {{count, plural, one {Responder la pregunta abierta} many {Responder las # preguntas abiertas} other {Responder las # preguntas abiertas}}} other {{count, plural, one {Responder la pregunta abierta o que no tenía clara} many {Responder las # preguntas abiertas o que no tenía claras} other {Responder las # preguntas abiertas o que no tenía claras}}}}",
       "kept": "Todo lo que ha respondido queda guardado en su cuenta. Puede cambiarlo en la ficha de datos."
     },
     "question": {
@@ -416,6 +418,7 @@
       "open": "Abierta",
       "locked": "Bloqueada",
       "skippedEarlier": "Omitida antes: ahora se puede responder.",
+      "notSureEarlier": "No lo tenía claro. Ahora puede responderla.",
       "answerNow": "Responderla ahora",
       "keepSkipped": "Dejarla omitida",
       "whatChanged": "¿Qué ha cambiado?",
@@ -5648,6 +5651,7 @@
       "openForm": "Abrirla allí",
       "rowsDone": "Eso es todo",
       "fieldSkip": "Dejarlo sin rellenar",
+      "skipped": "Saltado por ahora",
       "rowBack": "No añadir otra fila",
       "stop": "Parar aquí"
     },
@@ -12481,7 +12485,7 @@
         "withForm": "Rellenar el formulario",
         "both": "Lex hace las mismas preguntas en una conversación. Ambos rellenan la misma ficha de datos, así que puede cambiar cuando quiera.",
         "withRecon": "Leerlo de mi web",
-        "left": "{count, plural, one {Queda # pregunta abierta.} many {Quedan # preguntas abiertas.} other {Quedan # preguntas abiertas.}} Su diagnóstico viene después, cuando queden menos de {limit}. «No lo sé» también es una respuesta.",
+        "left": "{count, plural, one {Queda # pregunta abierta.} many {Quedan # preguntas abiertas.} other {Quedan # preguntas abiertas.}} Su diagnóstico viene después, cuando queden menos de {limit}. «No lo tengo claro» también es una respuesta.",
         "leave": "Abrir mi diagnóstico con lo que ya he respondido"
       },
       "diagnosis": {

@@ -33,6 +33,8 @@ import { delta, moneyFig, moneyText, num } from "../sheet/num";
 import { Fold } from "../sheet/Fold";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
+import type { LeftOpen } from "../../lib/intake/types";
+import { answerName } from "../intake/record";
 import { ShareCard } from "./ShareCard";
 import { WhyFold } from "./WhyFold";
 import type { Basis } from "./basis";
@@ -1461,6 +1463,7 @@ const backFromStripe = () =>
 
 export function ReportScreen() {
   const nav = useNav();
+  const { tr: intake } = useTr("intake");
   const { t } = useWords();
   const [report, setReport] = useState<ReportView | null>(null);
   const [state, setState] = useState<
@@ -1472,6 +1475,8 @@ export function ReportScreen() {
   const [options, setOptions] = useState<CheckoutOptions | null>(null);
   const [also, setAlso] = useState<string[]>([]);
   /** The report has to be paid for first, so the discount code is worth a line. */
+  /** What going back through the interview would ask, as its closing card counts it. */
+  const [open, setOpen] = useState<LeftOpen | null>(null);
   const [toPay, setToPay] = useState(false);
 
   const load = useCallback(async (): Promise<boolean> => {
@@ -1481,8 +1486,12 @@ export function ReportScreen() {
       setState("ready");
       return true;
     }
-    const none = (await res.json().catch(() => null)) as { payment_required?: boolean } | null;
+    const none = (await res.json().catch(() => null)) as {
+      payment_required?: boolean;
+      open?: LeftOpen | null;
+    } | null;
     setToPay(none?.payment_required === true);
+    setOpen(none?.open ?? null);
     return false;
   }, []);
 
@@ -1604,6 +1613,7 @@ export function ReportScreen() {
 
   /* ── P1-41: the three non-report states ── */
   if (state !== "ready" || report === null) {
+    const answer = open && answerName(open);
     return (
       <Shell map={null} currency={null} nav={nav} findings={null}>
         <SheetCard
@@ -1658,7 +1668,10 @@ export function ReportScreen() {
                   {t("state.readNow")}
                 </button>
                 <Link className="rp-act" href="/intake?again=start">
-                  {t("state.answerMore")}
+                  {/* The name and number this has on the interview's closing card. */}
+                  {answer && answer.count > 0
+                    ? intake("done.answer", { count: answer.count, kind: answer.kind })
+                    : t("state.answerMore")}
                 </Link>
               </div>
             </>

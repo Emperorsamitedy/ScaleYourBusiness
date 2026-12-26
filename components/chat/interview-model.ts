@@ -17,7 +17,8 @@
 // interview start it, with no model.
 
 import { readBoxFigure } from "../../lib/intake/amount-input";
-import { readCell } from "../../lib/intake/basis";
+import type { CellGap } from "../../lib/intake/basis";
+import { gapOfCell, readCell } from "../../lib/intake/basis";
 import { saysUnknown } from "../../lib/intake/said-words";
 import { localToday, readTypedDate } from "../../lib/intake/typed-date";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -132,6 +133,8 @@ export interface BoxContext {
   currency: string | null;
   locale: AppLocale;
   precision?: "month" | "day" | undefined;
+  /** "Not sure" in a text box is that answer here. A row's first field takes its words as they are. */
+  takesUnknown?: boolean;
   /** The person's own day; this device's when left out. */
   today?: string;
 }
@@ -150,7 +153,11 @@ export function typedAnswer(
 ): Typed {
   const text = raw.trim();
   if (text === "") return { ok: false, reason: "empty" };
-  if (kind === "words") return { ok: true, action: { kind: "value", wire: text } };
+  if (kind === "words") {
+    return box.takesUnknown && saysUnknown(text)
+      ? { ok: false, reason: "unknown" }
+      : { ok: true, action: { kind: "value", wire: text } };
+  }
   if (kind !== "figure" && kind !== "amount" && kind !== "date") {
     return { ok: false, reason: "unreadable" };
   }
@@ -189,9 +196,32 @@ export interface Exchange {
   prompt: string;
   /** The answer in words: the option's label, what was typed, or that it was skipped. */
   answer: string;
-  /** Whether it holds an answer that can be changed (a skip has none to reopen). */
+  /** Whether it holds an answer to change. A skip has none: it is answered now (TASKS-TEDI 46). */
   answered: boolean;
 }
+
+/** An exchange as the conversation keeps it. */
+export interface Kept extends Exchange {
+  n: number;
+  /** The table a row's field belongs to. */
+  of?: string;
+  /** A list whose rows stay: its fields are answered one by one, the list is not taken back. */
+  stays?: boolean;
+}
+
+/** Pure: a question and what was said to it. One field of a saved row stays tied to its table. */
+export function exchangeOf(
+  question: Pick<IntakeQuestion, "id" | "prompt" | "row_field">,
+  answer: string,
+  answered: boolean,
+): Exchange & { of?: string } {
+  const { id, prompt, row_field } = question;
+  return { id, prompt, answer, answered, ...(row_field ? { of: row_field.question_id } : {}) };
+}
+
+/** Pure: an answer taken back leaves the list, and so does what was left out of a table built anew. */
+export const withoutTakenBack = (past: readonly Kept[], x: Kept): Kept[] =>
+  past.filter((e) => e.n !== x.n && e.of !== x.id);
 
 /** Pure: an answer in the words the conversation keeps beside its question. */
 export function answerWords(
@@ -269,6 +299,8 @@ export interface RowsDraft {
   editing: number | null;
   /** Whether the last row has been given its detail already. */
   detailed: boolean;
+  /** Only the field being asked is asked, then the row is finished again. */
+  once?: boolean;
 }
 
 /** Pure: a table before anything is said: the first row's first field is asked. */
@@ -277,16 +309,17 @@ export function startRows(plan: RowsPlan): RowsDraft {
 }
 
 /**
- * Pure: the draft after the field being asked was answered (`wire`) or left
- * out (undefined). The next field of the same pass is asked; after the last
- * one the row is finished and nothing is asked until the owner says what
- * next (another row, detail for this one, or that is all).
+ * Pure: the draft after the field being asked was answered or left without a
+ * value (`wire` is then its gap, lib/intake/basis gapCell, and goes with the
+ * row: TASKS-TEDI 46). The next field of the same pass is asked; after the
+ * last one the row is finished and nothing is asked until the owner says
+ * what next (another row, detail for this one, or that is all).
  */
 export function fieldAnswered(draft: RowsDraft, plan: RowsPlan, wire: unknown): RowsDraft {
   if (draft.current === null || draft.asking === null) return draft;
-  const current = wire === undefined ? draft.current : { ...draft.current, [draft.asking]: wire };
+  const current = { ...draft.current, [draft.asking]: wire };
   const pass = draft.editing === null ? plan.core : plan.rest;
-  const next = pass[pass.findIndex((f) => f.key === draft.asking) + 1];
+  const next = draft.once ? undefined : pass[pass.findIndex((f) => f.key === draft.asking) + 1];
   if (next) return { ...draft, current, asking: next.key };
   if (draft.editing !== null) {
     const at = draft.editing;
@@ -295,11 +328,12 @@ export function fieldAnswered(draft: RowsDraft, plan: RowsPlan, wire: unknown): 
       current: null,
       asking: null,
       editing: null,
-      detailed: true,
+      detailed: draft.once ? draft.detailed : true,
     };
   }
   // A row with no first field is no row: the form does not send one either.
-  const named = current[plan.anchor.key] !== undefined;
+  const first = current[plan.anchor.key];
+  const named = first !== undefined && gapOfCell(first) === null;
   return {
     rows: named ? [...draft.rows, current] : draft.rows,
     current: null,
@@ -332,6 +366,24 @@ export function rowDetail(draft: RowsDraft, plan: RowsPlan): RowsDraft {
   const row = draft.rows[at];
   if (draft.current !== null || !row || !first) return draft;
   return { ...draft, current: { ...row }, asking: first.key, editing: at };
+}
+
+/** Pure: one field of a finished row is asked again, whatever it holds. */
+export function askAgain(draft: RowsDraft, index: number, key: string): RowsDraft {
+  const row = draft.rows[index];
+  if (draft.current !== null || !row) return draft;
+  return { ...draft, current: { ...row }, asking: key, editing: index, once: true };
+}
+
+/** Pure: the fields of a row the person gave no value, in the table's own order. */
+export function rowGaps(
+  fields: readonly EntityField[],
+  row: Readonly<Record<string, unknown>>,
+): { field: EntityField; gap: CellGap }[] {
+  return fields.flatMap((field) => {
+    const gap = gapOfCell(row[field.key]);
+    return gap === null ? [] : [{ field, gap }];
+  });
 }
 
 /** Pure: a finished row taken out again. With none left, the first row is asked for anew. */

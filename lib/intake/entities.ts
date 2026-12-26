@@ -31,8 +31,17 @@ import { writeField } from "../profile/field-store";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS } from "../bank/words";
-import type { EntityField, IntakeOption } from "./types";
-import { basisNote, basisOfRow, choiceSaysUnknown, ownerConfidence, readCell } from "./basis";
+import type { EntityField, IntakeOption, LeftOutField } from "./types";
+import type { CellGap } from "./basis";
+import {
+  basisNote,
+  basisOfRow,
+  gapOfCell,
+  ownerConfidence,
+  readCell,
+  valueSaysUnknown,
+} from "./basis";
+import { fillRowName } from "./fill-fields";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
@@ -98,6 +107,16 @@ export async function loadEntityFields(
   );
 }
 
+/** Every table's field keys in the bank's order, by schema. */
+export async function loadTableKeys(): Promise<Map<string, string[]>> {
+  const rows = await db
+    .select({ key: bankEntitySchemas.key, fields: bankEntitySchemas.fields })
+    .from(bankEntitySchemas)
+    .innerJoin(bankVersions, eq(bankEntitySchemas.bank_version, bankVersions.version))
+    .where(eq(bankVersions.is_current, true));
+  return new Map(rows.map((r) => [r.key, (r.fields as RawSchemaField[]).map((f) => f.key)]));
+}
+
 /**
  * Which cost list a row was entered on is its question's target, so the
  * spine's bucket follows it: 5.1 (costs.fixed_monthly) files fixed, 5.2
@@ -113,6 +132,12 @@ export const COST_BUCKET_BY_TARGET: Readonly<Record<string, "fixed" | "variable"
 /** The bucket a cost row entered on this question belongs in; fixed when the target isn't a cost list. */
 export function costBucketFor(writesTo: string): "fixed" | "variable" {
   return COST_BUCKET_BY_TARGET[writesTo] ?? "fixed";
+}
+
+/** An offer's kind lives on its spine row, which the economics reads. */
+export async function setOfferKind(offerId: string, code: string): Promise<void> {
+  const kind = OFFER_KIND_BY_CODE[code];
+  if (kind) await db.update(offers).set({ kind }).where(eq(offers.id, offerId));
 }
 
 async function createSpineRow(
@@ -198,6 +223,8 @@ export interface EntityWriteResult {
   rows_with_costs: number;
   detail: string[];
   noun: string;
+  /** The fields the person was asked for and gave no value (TASKS-TEDI 46). */
+  left_out: LeftOutField[];
 }
 
 const COST_KEYS = new Set(["cost_to_deliver", "amount", "purchase_price", "cost_monthly"]);
@@ -206,7 +233,9 @@ const NAME_KEYS = ["name", "label", "role_title", "category"];
 /**
  * Write entity rows: spine record per row, per-entity field records for
  * every provided sub-field, marker record at the question's writes_to.
- * Rows arrive as { fieldKey: wireValue } with only filled fields present.
+ * Rows arrive as { fieldKey: wireValue }: a field left out on purpose, or
+ * answered "not sure", arrives as its gap and is recorded as one (rule 5);
+ * one nobody was asked for is absent.
  */
 export async function writeEntityRows(args: {
   profileId: string;
@@ -223,6 +252,7 @@ export async function writeEntityRows(args: {
   const byKey = new Map(args.fields.map((f) => [f.key, f]));
   const entityIds: string[] = [];
   const detail: string[] = [];
+  const leftOut: LeftOutField[] = [];
   let rowsWithCosts = 0;
 
   // VALIDATE EVERY ROW BEFORE WRITING ANYTHING.
@@ -239,14 +269,17 @@ export async function writeEntityRows(args: {
     values: [string, unknown][];
     /** The cells whose own words hedged ("about 40"): those facts alone are estimates. */
     estimated: Set<string>;
+    gaps: [string, CellGap][];
   }[] = [];
   for (const row of args.rows) {
     const values: [string, unknown][] = [];
     const estimated = new Set<string>();
+    const gaps: [string, CellGap][] = [];
     for (const [key, raw] of Object.entries(row)) {
       const { wire, estimate } = readCell(raw);
-      if (wire === null || wire === undefined || wire === "") continue;
-      if (args.schemaKey === "offer" && key === "kind") continue; // spine column
+      const gap = gapOfCell(raw);
+      if (gap === null && (wire === null || wire === undefined || wire === "")) continue;
+      if (args.schemaKey === "offer" && key === "kind" && gap === null) continue; // spine column
       const field = byKey.get(key);
       if (!field) {
         // An unknown key used to be skipped silently, which turned a
@@ -261,6 +294,10 @@ export async function writeEntityRows(args: {
           ),
           { status: 422, code: "unknown_field", values: { field: key } },
         );
+      }
+      if (gap !== null) {
+        gaps.push([key, gap]);
+        continue;
       }
       const coerced = coerceParsedValue(
         field.input,
@@ -280,10 +317,10 @@ export async function writeEntityRows(args: {
       values.push([key, coerced.value]);
       if (estimate) estimated.add(key);
     }
-    prepared.push({ row, values, estimated });
+    prepared.push({ row, values, estimated, gaps });
   }
 
-  for (const { row, values, estimated } of prepared) {
+  for (const { row, values, estimated, gaps } of prepared) {
     const kindWire = typeof row.kind === "string" ? row.kind : null;
     const entityId = await createSpineRow(
       args.profileId,
@@ -300,9 +337,11 @@ export async function writeEntityRows(args: {
     const rowBasis = basisOfRow(values.map(([, v]) => v));
     for (const [key, value] of values) {
       const basis = rowBasis === "stated" && estimated.has(key) ? "estimate" : rowBasis;
-      // Rule 5 (S2): a cell that picked "Unsure" is a gap, never an answer.
+      // Rule 5 (S2): a cell that picked "Unsure", or says "not sure", is a gap,
+      // never an answer. The row's first field names it, so its words stand.
+      const type = byKey.get(key)?.input.type ?? "";
       const saysUnknown =
-        byKey.get(key)?.input.type === "single_select" && choiceSaysUnknown(value);
+        (type === "single_select" || key !== args.fields[0]?.key) && valueSaysUnknown(type, value);
       const status = saysUnknown ? "unknown" : "answered";
       await writeField(
         args.profileId,
@@ -330,6 +369,25 @@ export async function writeEntityRows(args: {
         labelParts.push(`${presentAmount(m, "en")} ${m.currency}`);
       }
     }
+    const held = new Map(values);
+    const name = fillRowName(args.fields, (key) => held.get(key));
+    for (const [key, gap] of gaps) {
+      const id = `${prefix}.${entityId}.${key}`;
+      await writeField(
+        args.profileId,
+        createField<unknown>({
+          id: fieldId(id),
+          value: null,
+          status: gap,
+          confidence: ownerConfidence(gap),
+          source: { kind: "owner_input" },
+          observed_at: at,
+          recorded_at: at,
+          note: null,
+        }),
+      );
+      leftOut.push({ id, prompt: rowFieldPrompt(name, byKey.get(key)!), status: gap });
+    }
     if (rowHasCost) rowsWithCosts++;
     detail.push(labelParts.join(" · ") || `Row ${entityIds.length}`);
   }
@@ -353,8 +411,13 @@ export async function writeEntityRows(args: {
     rows_with_costs: rowsWithCosts,
     detail,
     noun: NOUNS[args.schemaKey] ?? "items",
+    left_out: leftOut,
   };
 }
+
+/** One field of a saved row, asked on its own: "Mug · What does one cost you?" */
+export const rowFieldPrompt = (name: string | null, field: Pick<EntityField, "prompt">): string =>
+  name === null ? field.prompt : `${name} · ${field.prompt}`;
 
 /** "4 products · 3 with costs" — the collapsed chip line (P0-70). */
 export function entityChipDisplay(result: EntityWriteResult): string {

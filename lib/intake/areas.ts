@@ -148,6 +148,8 @@ export interface AreaInput {
    * entity spine with rows) counts as the owner's.
    */
   responseKinds?: ReadonlyMap<string, ResponseKind>;
+  /** Fields of saved rows still to be given (TASKS-TEDI 46): each counts as a question of its part. */
+  rowFields?: readonly { section: string; key: string; skipped: boolean }[];
 }
 
 /**
@@ -182,6 +184,7 @@ export function computeAreas(input: AreaInput): IntakeArea[] {
     activeSection = null,
     activeQuestionId = null,
     responseKinds = new Map<string, ResponseKind>(),
+    rowFields = [],
   } = input;
   const areas: IntakeArea[] = [];
   for (const section of PROFILE_SECTIONS) {
@@ -189,11 +192,19 @@ export function computeAreas(input: AreaInput): IntakeArea[] {
     if (inSection.length === 0) continue;
     const applicable = inSection.filter((q) => q.condition === null || evaluate(q.condition, ctx));
     const answered = applicable.filter((q) => responded.has(q.writes_to)).length;
-    const skipped = applicable.filter(
+    const skippedQuestions = applicable.filter(
       (q) => !responded.has(q.writes_to) && skippedKeys.has(q.writes_to),
     ).length;
-    const open = applicable.length - answered - skipped;
-    const bars = areaBars(applicable, responded, skippedKeys, activeQuestionId, responseKinds);
+    const ofRows = rowFields.filter((f) => f.section === section);
+    const skippedOfRows = ofRows.filter((f) => f.skipped).length;
+    const skipped = skippedQuestions + skippedOfRows;
+    const open = applicable.length - answered - skippedQuestions + (ofRows.length - skippedOfRows);
+    const bars = [
+      ...areaBars(applicable, responded, skippedKeys, activeQuestionId, responseKinds),
+      ...ofRows.map((f): AreaBar =>
+        f.key === activeQuestionId ? "current" : f.skipped ? "skipped" : "open",
+      ),
+    ];
 
     if (open > 0) {
       const started = answered > 0 || skipped > 0 || section === activeSection;

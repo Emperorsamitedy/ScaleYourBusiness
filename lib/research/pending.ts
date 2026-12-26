@@ -70,7 +70,7 @@ export interface CompetitorLookUpState {
   tracked: boolean;
   /** Set when a look-up succeeded (competitors.researched_at). */
   researched_at: string | null;
-  /** The row's fields that hold anything, "unknown" included. */
+  /** The row's fields that hold anything, "unknown" included; one the owner left out holds nothing. */
   recorded: ReadonlySet<string>;
   attempt: LookUpAttempt | null;
 }
@@ -133,7 +133,7 @@ export async function competitorLookUpStates(profileId: string): Promise<Competi
           : null,
       tracked: !(tracked?.status === "answered" && tracked.value === false),
       researched_at: r.researched_at,
-      recorded: new Set(own.keys()),
+      recorded: new Set([...own].filter(([, f]) => f.status !== "skipped").map(([k]) => k)),
       attempt: attempt?.status === "answered" ? (attempt.value as LookUpAttempt) : null,
     };
   });

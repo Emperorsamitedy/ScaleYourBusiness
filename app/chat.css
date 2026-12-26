@@ -823,6 +823,13 @@
   gap: 8px 14px;
   margin: 0;
 }
+/* the closing card's buttons name their questions, and can take two lines */
+.lxi-card .lxi-row .act {
+  max-width: 100%;
+  padding-block: 8px;
+  line-height: 1.3;
+  text-align: center;
+}
 .lxi-typed {
   display: flex;
   align-items: flex-end;
@@ -911,6 +918,19 @@
 .lxi-rows-words {
   margin-right: 12px;
   overflow-wrap: anywhere;
+}
+/* a field left out of a row, or not known: kept under it, to be answered later */
+.lxi-rows-gap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--sheet-ink-2);
+}
+.lxi-rows-gap b {
+  font-weight: 600;
 }
 .lxi-sub {
   display: grid;

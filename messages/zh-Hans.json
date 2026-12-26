@@ -334,19 +334,21 @@
     },
     "done": {
       "title": "访谈已完成。",
+      "titleOpen": "第一批问题已完成。",
       "lede": "我已经有足够的记录，可以对您的企业做初步解读。更深入的问题会在您看过第一份报告之后再问。",
       "answers": "已记录的回答",
       "skipped": "已跳过",
-      "unknown": "回答“不知道”",
+      "unknown": "回答“不确定”",
       "notAsked": "尚未提问",
+      "details": "列表中跳过或“不确定”的内容",
+      "coreOpen": "{count, plural, other {您的诊断还需要您回答 # 个问题。}}",
       "completeness": "档案完整度",
       "good": "良好",
       "moderate": "一般",
       "next": "下一步",
-      "nextValue": "决定推进的谨慎程度",
       "keep": "留下邮箱，我会给您一个返回这份档案的链接。无需密码，无需账户。",
       "home": "前往首页",
-      "revisit": "回答未完成的问题",
+      "answer": "{kind, select, skipped {{count, plural, other {回答您跳过的 # 个问题}}} unsure {{count, plural, other {回答您不确定的 # 个问题}}} skippedUnsure {{count, plural, other {回答您跳过或不确定的 # 个问题}}} open {{count, plural, other {回答 # 个未回答的问题}}} other {{count, plural, other {回答 # 个未回答或不确定的问题}}}}",
       "kept": "您回答的内容都保存在您的账户中，可在事实表中随时修改。"
     },
     "question": {
@@ -416,6 +418,7 @@
       "open": "已开放",
       "locked": "未解锁",
       "skippedEarlier": "之前已跳过。现在可以回答。",
+      "notSureEarlier": "您当时不确定。现在可以回答。",
       "answerNow": "现在回答",
       "keepSkipped": "保持跳过",
       "whatChanged": "有什么变化？",
@@ -5648,6 +5651,7 @@
       "openForm": "在那里打开",
       "rowsDone": "就这些",
       "fieldSkip": "这项不填",
+      "skipped": "暂时跳过",
       "rowBack": "不再添加一行",
       "stop": "先到这里"
     },
@@ -12481,7 +12485,7 @@
         "withForm": "填写表单",
         "both": "Lex 会在对话中问同样的问题。两种方式填写的是同一张事实表，您可以随时切换。",
         "withRecon": "从我的网站读取",
-        "left": "{count, plural, other {还有 # 个问题未回答。}}少于 {limit} 个时，就轮到您的诊断。“我不知道”也算回答。",
+        "left": "{count, plural, other {还有 # 个问题未回答。}}少于 {limit} 个时，就轮到您的诊断。“不确定”也算回答。",
         "leave": "用现有的回答打开我的诊断"
       },
       "diagnosis": {
