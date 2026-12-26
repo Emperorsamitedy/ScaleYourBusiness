@@ -190,6 +190,36 @@ describe("a finished interview with details left out of its lists", () => {
     expect(offersOf(await read(s))).toMatchObject({ status: "completed", skipped: 0 });
   });
 
+  it("in a part the person chose, one just left out is passed over, as a skipped question is", async () => {
+    const s = await bootstrapIntake({ currency: "EUR" });
+    created.push(s);
+    expect((await read(s, undefined, "offers")).question?.id).toBe("3.1");
+    const send = (
+      s: Session,
+      list: string,
+      row: Record<string, unknown>,
+      part: "offers" | "costs",
+    ) => submitEntities(s.account_id, s.profile_id, list, [row], part);
+    const mug = { name: "Mug", cost_to_deliver: gapCell("skipped") };
+    const saved = await send(s, "3.1", mug, "offers");
+    const cost = saved.left_out![0]!.id;
+    expect(cost).toMatch(/\.cost_to_deliver$/);
+    expect(saved.state.question?.id).toBeTruthy();
+    expect(saved.state.question?.id).not.toBe(cost);
+    // Choosing the part again later asks it.
+    expect((await read(s, undefined, "offers")).question?.id).toBe(cost);
+
+    // With everything else answered the interview is done, not back at the field.
+    const other = "5.3c";
+    const f = await finished(["5.2", other]);
+    const pots = { category: "packaging", cadence: gapCell("skipped") };
+    expect((await send(f, "5.2", pots, "costs")).state.done).toBe(true);
+    // Fails: "not sure" is an answer, so the part goes on to what was skipped in it earlier.
+    const g = await finished(["5.2", other]);
+    const unsure = { category: "packaging", cadence: gapCell("unknown") };
+    expect((await send(g, "5.2", unsure, "costs")).state.question?.id).toBe(other);
+  });
+
   it("an answer taken back and not given again is asked next, not lost", async () => {
     const s = await finished();
     const cost = s.fields.cost_to_deliver!;

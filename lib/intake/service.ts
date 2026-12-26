@@ -1483,6 +1483,8 @@ export async function submitEntities(
       kept_list: SPINES.some(([spine]) => spine === question.writes_to),
       state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
         since: opts.since,
+        // A field left out of a row is a skip too: the interview moves on from it.
+        justSkipped: result.left_out.some((f) => f.status === "skipped"),
       }),
     };
   } catch (error) {
