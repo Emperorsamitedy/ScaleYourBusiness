@@ -339,6 +339,8 @@
       "skipped": "Übersprungen",
       "unknown": "Mit „Nicht sicher“ beantwortet",
       "notAsked": "Noch nicht gefragt",
+      "details": "In Ihren Listen übersprungen oder „Nicht sicher“",
+      "coreOpen": "{count, plural, one {Für Ihre Diagnose fehlt noch die Antwort auf # Frage.} other {Für Ihre Diagnose fehlen noch die Antworten auf # Fragen.}}",
       "completeness": "Vollständigkeit des Profils",
       "good": "gut",
       "moderate": "mittel",

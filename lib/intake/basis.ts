@@ -23,6 +23,7 @@
 // an answer (rule 5).
 
 import type { FieldStatus } from "../core/field-status";
+import { saysUnknown } from "./said-words";
 
 export const OWNER_PRECISE = 0.75;
 export const OWNER_ESTIMATE = 0.55;
@@ -98,6 +99,16 @@ export function choiceSaysUnknown(value: unknown): boolean {
   if (value === null || typeof value !== "object") return false;
   const code = (value as { code?: unknown }).code;
   return typeof code === "string" && OWN_UNKNOWN_CODES.has(code);
+}
+
+/**
+ * The person saying they don't know, as an answer of this type: the choice
+ * that says so, or "not sure" typed in a text box (TASKS-TEDI 41).
+ */
+export function valueSaysUnknown(inputType: string, value: unknown): boolean {
+  if (inputType === "single_select") return choiceSaysUnknown(value);
+  if (inputType !== "text" && inputType !== "long_text") return false;
+  return typeof value === "string" && saysUnknown(value);
 }
 
 /**

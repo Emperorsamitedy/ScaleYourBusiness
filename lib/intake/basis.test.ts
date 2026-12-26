@@ -16,6 +16,7 @@ import {
   basisOfText,
   choiceSaysUnknown,
   ownerConfidence,
+  valueSaysUnknown,
 } from "./basis";
 
 describe("S1 — an owner answer's confidence follows what it rests on (§8.1)", () => {
@@ -76,6 +77,19 @@ describe('S2 — a choice of "Unsure" is the owner saying they don\'t know (rule
     expect(choiceSaysUnknown({ code: "growing" })).toBe(false);
     expect(choiceSaysUnknown("unsure")).toBe(false); // a free text, not a choice
     expect(choiceSaysUnknown(null)).toBe(false);
+  });
+});
+
+describe("not sure, said as an answer (TASKS-TEDI 41, 46)", () => {
+  it("is the choice that says it, or the words typed in a text box", () => {
+    expect(valueSaysUnknown("single_select", { code: "unsure" })).toBe(true);
+    expect(valueSaysUnknown("text", "Not sure")).toBe(true);
+    expect(valueSaysUnknown("long_text", "nem tudom")).toBe(true);
+  });
+  it("is not a sentence that has the words in it, nor any other type", () => {
+    expect(valueSaysUnknown("text", "Not sure, about 30 days")).toBe(false);
+    expect(valueSaysUnknown("single_select", { code: "growing" })).toBe(false);
+    expect(valueSaysUnknown("number", 0)).toBe(false);
   });
 });
 

@@ -97,6 +97,35 @@ describe("completed", () => {
   });
 });
 
+describe("fields of saved rows still to be given (TASKS-TEDI 46)", () => {
+  const goals = (rowFields: { section: string; key: string; skipped: boolean }[]) =>
+    area(
+      computeAreas({
+        questions: BANK,
+        ctx: ctxOf({}),
+        responded: new Set(["goals.primary", "goals.horizon"]),
+        skippedKeys: new Set(),
+        activeQuestionId: "goals.b.area",
+        rowFields,
+      }),
+      "goals",
+    );
+  it("count as questions of their part, skipped or open, each with a bar", () => {
+    const a = goals([
+      { section: "goals", key: "goals.a.area", skipped: true },
+      { section: "goals", key: "goals.b.area", skipped: false },
+    ]);
+    expect(a).toMatchObject({ status: "in_progress", answered: 2, skipped: 1, open: 1 });
+    expect(a?.bars).toEqual(["owner", "owner", "skipped", "current"]);
+  });
+  it("leave a part done when there are none, or they are another part's", () => {
+    expect(goals([])?.status).toBe("completed");
+    expect(goals([{ section: "offers", key: "offers.a.kind", skipped: true }])?.status).toBe(
+      "completed",
+    );
+  });
+});
+
 describe("in progress", () => {
   it("passes when some, not all, applicable questions have a response", () => {
     const a = area(areas(ctxOf({}), ["goals.primary"]), "goals");

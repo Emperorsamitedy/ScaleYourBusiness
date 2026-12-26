@@ -12,6 +12,7 @@ import {
   answerWords,
   asksForInterview,
   choicesOf,
+  exchangeOf,
   fieldAnswered,
   fieldKind,
   pickedAnswer,
@@ -23,6 +24,7 @@ import {
   typedAnswer,
   withoutNewRow,
   withoutRow,
+  withoutTakenBack,
 } from "./interview-model";
 
 const q = (input_type: IntakeQuestion["input_type"], options: [string, string][] = []) => ({
@@ -215,6 +217,34 @@ describe("the answer the conversation keeps beside its question", () => {
     expect(answerWords({ kind: "value", wire: 34 }, [], " 34 ", SAID)).toBe("34");
     expect(answerWords({ kind: "unknown" }, choices, "", SAID)).toBe("Not sure");
     expect(answerWords({ kind: "skip" }, choices, "", SAID)).toBe("Skipped for now");
+  });
+});
+
+describe("what was asked and answered, kept beside the interview (TASKS-TEDI 46)", () => {
+  const table = { id: "5.1", prompt: "Costs", answer: "Rent", answered: true, n: 1 };
+  const row_field = { question_id: "5.1", field: "amount" };
+  const amount = { id: "costs.x.amount", prompt: "Rent · Amount", row_field };
+  it("a row's field stays tied to its table once answered, and goes with it", () => {
+    const field = { ...exchangeOf(amount, "500", true), n: 2 };
+    expect(field.of).toBe("5.1");
+    const other = { ...exchangeOf({ id: "1.1", prompt: "Name" }, "Kiln", true), n: 3 };
+    expect(withoutTakenBack([table, field, other], table)).toEqual([other]);
+  });
+  it("taking back one field leaves its table", () => {
+    const field = { ...exchangeOf(amount, "500", true), n: 2 };
+    expect(withoutTakenBack([table, field], field)).toEqual([table]);
+  });
+});
+
+describe("“not sure” typed in a text box", () => {
+  const box = { currency: null, locale: "en" as const, takesUnknown: true };
+  it("is that answer where the box takes it", () => {
+    expect(typedAnswer("words", "not sure", box)).toEqual({ ok: false, reason: "unknown" });
+  });
+  it("is plain words for a row's first field, and in a longer sentence", () => {
+    const said = (wire: string) => ({ ok: true, action: { kind: "value", wire } });
+    expect(typedAnswer("words", "Unknown")).toEqual(said("Unknown"));
+    expect(typedAnswer("words", "Not sure, 30 days", box)).toEqual(said("Not sure, 30 days"));
   });
 });
 

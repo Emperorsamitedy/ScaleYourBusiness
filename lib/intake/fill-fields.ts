@@ -34,9 +34,17 @@ export function missingEntityFields<F extends { key: string; input: InputSpec }>
       !recordedKeys.has(f.key) &&
       FILLABLE_INPUTS.has(f.input.type) &&
       !(schemaKey === "offer" && f.key === "kind") &&
-      !(schemaKey === "cost_item" && costHasOther(f.key, recordedKeys, zeroShare)),
+      !givenAnotherWay(schemaKey, f.key, recordedKeys, zeroShare),
   );
 }
+
+/** Pure: a cost's field the row's other fields already stand in for. */
+export const givenAnotherWay = (
+  schemaKey: string,
+  key: string,
+  recorded: ReadonlySet<string>,
+  zeroShare: boolean,
+): boolean => schemaKey === "cost_item" && costHasOther(key, recorded, zeroShare);
 
 function costHasOther(key: string, recorded: ReadonlySet<string>, zeroShare: boolean): boolean {
   const share = recorded.has("share_of_sale") && !zeroShare;

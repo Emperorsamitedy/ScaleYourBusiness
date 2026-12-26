@@ -339,6 +339,8 @@
       "skipped": "已跳过",
       "unknown": "回答“不确定”",
       "notAsked": "尚未提问",
+      "details": "列表中跳过或“不确定”的内容",
+      "coreOpen": "{count, plural, other {您的诊断还需要您回答 # 个问题。}}",
       "completeness": "档案完整度",
       "good": "良好",
       "moderate": "一般",

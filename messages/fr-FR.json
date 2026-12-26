@@ -339,6 +339,8 @@
       "skipped": "Passées",
       "unknown": "Répondues « Pas sûr »",
       "notAsked": "Pas encore posées",
+      "details": "Passées ou « Pas sûr » dans vos listes",
+      "coreOpen": "{count, plural, one {Il manque encore la réponse à # question pour votre diagnostic.} many {Il manque encore les réponses à # questions pour votre diagnostic.} other {Il manque encore les réponses à # questions pour votre diagnostic.}}",
       "completeness": "Complétude du profil",
       "good": "bonne",
       "moderate": "moyenne",

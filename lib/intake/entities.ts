@@ -36,10 +36,10 @@ import type { CellGap } from "./basis";
 import {
   basisNote,
   basisOfRow,
-  choiceSaysUnknown,
   gapOfCell,
   ownerConfidence,
   readCell,
+  valueSaysUnknown,
 } from "./basis";
 import { fillRowName } from "./fill-fields";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
@@ -103,6 +103,16 @@ export async function loadEntityFields(
       input: f.input,
     })),
   );
+}
+
+/** Every table's field keys in the bank's order, by schema. */
+export async function loadTableKeys(): Promise<Map<string, string[]>> {
+  const rows = await db
+    .select({ key: bankEntitySchemas.key, fields: bankEntitySchemas.fields })
+    .from(bankEntitySchemas)
+    .innerJoin(bankVersions, eq(bankEntitySchemas.bank_version, bankVersions.version))
+    .where(eq(bankVersions.is_current, true));
+  return new Map(rows.map((r) => [r.key, (r.fields as RawSchemaField[]).map((f) => f.key)]));
 }
 
 /**
@@ -325,9 +335,11 @@ export async function writeEntityRows(args: {
     const rowBasis = basisOfRow(values.map(([, v]) => v));
     for (const [key, value] of values) {
       const basis = rowBasis === "stated" && estimated.has(key) ? "estimate" : rowBasis;
-      // Rule 5 (S2): a cell that picked "Unsure" is a gap, never an answer.
+      // Rule 5 (S2): a cell that picked "Unsure", or says "not sure", is a gap,
+      // never an answer. The row's first field names it, so its words stand.
+      const type = byKey.get(key)?.input.type ?? "";
       const saysUnknown =
-        byKey.get(key)?.input.type === "single_select" && choiceSaysUnknown(value);
+        (type === "single_select" || key !== args.fields[0]?.key) && valueSaysUnknown(type, value);
       const status = saysUnknown ? "unknown" : "answered";
       await writeField(
         args.profileId,

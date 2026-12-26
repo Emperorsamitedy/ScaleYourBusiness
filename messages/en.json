@@ -339,6 +339,8 @@
       "skipped": "Skipped",
       "unknown": "Answered “Not sure”",
       "notAsked": "Not asked yet",
+      "details": "Skipped or “Not sure” in your lists",
+      "coreOpen": "{count, plural, one {Your diagnosis still needs an answer to # question.} other {Your diagnosis still needs answers to # questions.}}",
       "completeness": "Profile completeness",
       "good": "good",
       "moderate": "moderate",

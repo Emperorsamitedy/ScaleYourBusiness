@@ -3,8 +3,8 @@
 // The closing card: what the interview holds, then the way onward. While a
 // question has no answer (skipped, "not sure", or never asked) the first
 // button goes through those, each once, and says how many there are; Home is
-// the second (TASKS-TEDI 54, 55). With none left, the first is the diagnosis
-// when that is the next step, else Home. What comes first and what the card
+// the second (TASKS-TEDI 54, 55). With none left, or only a file nobody had to
+// add, the first is the diagnosis when that is the next step, else Home. What comes first and what the card
 // says about the diagnosis is ./record closingOf, from the same journey as
 // Getting started.
 //
@@ -43,6 +43,7 @@ export function DoneCard({
   const tJourney = useTranslations("journey");
   const { locale } = useIntakeWords();
   const closing = closingOf(readout);
+  const details = readout.details.skipped + readout.details.unknown;
   // A visitor has no Home yet: only the questions, and the link back below.
   const acts = signedIn ? closing.acts : closing.acts.filter((a) => a === "questions");
   const showNext = signedIn && readout.next !== null && readout.next !== "interview";
@@ -64,6 +65,12 @@ export function DoneCard({
             <dd className="fig">{num(readout.not_asked, 0, locale)}</dd>
           </>
         )}
+        {details > 0 && (
+          <>
+            <dt className="ix-cap">{t("details")}</dt>
+            <dd className="fig">{num(details, 0, locale)}</dd>
+          </>
+        )}
         <dt className="ix-cap">{t("completeness")}</dt>
         <dd>{t(completenessWord(readout.completeness))}</dd>
         {showNext && (
@@ -75,12 +82,14 @@ export function DoneCard({
       </dl>
       {signedIn && (
         <p className="ix-done-kept">
-          {closing.toDiagnosis === null
-            ? t("kept")
-            : tJourney("step.interview.left", {
-                count: closing.toDiagnosis,
-                limit: QUESTIONS_LEFT,
-              })}
+          {closing.coreOpen !== null
+            ? t("coreOpen", { count: closing.coreOpen })
+            : closing.toDiagnosis === null
+              ? t("kept")
+              : tJourney("step.interview.left", {
+                  count: closing.toDiagnosis,
+                  limit: QUESTIONS_LEFT,
+                })}
         </p>
       )}
       {acts.length > 0 && (

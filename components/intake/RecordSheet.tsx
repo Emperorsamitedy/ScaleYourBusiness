@@ -9,7 +9,8 @@
 //
 // The newest row carries the marker when it was just laid down. A row
 // that came from a question can be changed (P0-75): a reason is asked and
-// the question returns to the left; the old value stays in history.
+// the question returns to the left; the old value stays in history. A list
+// whose rows stay (RecordFact.kept_list) can't be, only its fields.
 //
 // Below, WHAT THIS ANSWER UNLOCKS lists the bank's own `unlocks` for the
 // question being asked, each OPEN when it already applies to this
@@ -25,7 +26,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { AreaRecord, IntakeUnlock, RecordFact } from "@/lib/intake/types";
-import { areaName, basisWord, factLabel, factValue, sourceWord } from "./record";
+import { areaName, basisWord, changeable, factLabel, factValue, sourceWord } from "./record";
 import { useIntakeWords } from "./words";
 
 function ChangeRow({
@@ -138,12 +139,7 @@ export function RecordSheet({
           {area.facts.map((fact) => {
             const value = factValue(fact, tr, locale);
             const label = factLabel(fact);
-            const changeable =
-              fact.ask !== undefined ||
-              (fact.question_id !== null &&
-                (fact.status === "answered" ||
-                  fact.status === "unknown" ||
-                  fact.status === "skipped"));
+            const canChange = changeable(fact);
             const rowKey = `${fact.key}@${fact.recorded_at}`;
             const isOpen = open === rowKey;
             const isFlagged = fact.question_id !== null && flagged.has(fact.question_id);
@@ -156,7 +152,7 @@ export function RecordSheet({
                     .join(" ")}
                 >
                   <span className="ix-rec-name">
-                    {changeable ? (
+                    {canChange ? (
                       <button
                         type="button"
                         className="ix-fact-btn"
@@ -185,7 +181,7 @@ export function RecordSheet({
                     {isFlagged && <span className="flag drift">{t("toReconcile")}</span>}
                   </span>
                 </div>
-                {isOpen && changeable && (
+                {isOpen && canChange && (
                   <ul className="ix-change-wrap">
                     <ChangeRow
                       fact={fact}

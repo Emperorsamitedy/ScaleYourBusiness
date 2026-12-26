@@ -20,6 +20,8 @@ import {
   optionColumns,
   parseRecordedAt,
   previousQuestion,
+  changeable,
+  showFromStart,
   readinessCells,
   rulerScale,
   tapeEntries,
@@ -361,6 +363,27 @@ describe("going back", () => {
     // An explicit unknown can be reopened: it is a response (rule 5).
     expect(previousQuestion([fact({ question_id: "3.2", status: "unknown" })], null)).toBe("3.2");
   });
+
+  it("never a list whose rows stay, nor the answer before it; the record offers it no change", () => {
+    const list = fact({ key: "offers", question_id: "3.1", kept_list: true });
+    const before = fact({ question_id: "1.2" });
+    expect(previousQuestion([list, before], null)).toBeNull();
+    expect(previousQuestion([before, list], null)).toBe("1.2");
+    expect(changeable(list)).toBe(false);
+    expect(changeable(before)).toBe(true);
+    expect(changeable(fact({ question_id: null }))).toBe(false);
+    expect(changeable(fact({ status: "skipped", ask: "offers.x.kind" }))).toBe(true);
+  });
+});
+
+describe("a question that opens above the window", () => {
+  it("is shown from its start where it stays, and on a phone when it was asked from the record", () => {
+    expect(showFromStart({ above: true, stays: true, asked: false })).toBe(true);
+    expect(showFromStart({ above: true, stays: false, asked: true })).toBe(true);
+    // Fails: a phone's ordinary next question, and one already in view.
+    expect(showFromStart({ above: true, stays: false, asked: false })).toBe(false);
+    expect(showFromStart({ above: false, stays: false, asked: true })).toBe(false);
+  });
 });
 
 describe("the tape", () => {
@@ -494,7 +517,11 @@ describe("the closing card (TASKS-TEDI 54, 55)", () => {
       skipped: 0,
       unknown: 0,
       not_asked: 0,
+      details: { skipped: 0, unknown: 0 },
+      files: 0,
       completeness: 0.8,
+      interview_done: over.next !== "interview",
+      core_open: 0,
       keep_answering: null,
       next: "diagnosis",
       ...over,
@@ -525,6 +552,36 @@ describe("the closing card (TASKS-TEDI 54, 55)", () => {
     // Fails: few enough are open, or the diagnosis exists already.
     expect(of({ skipped: 9 }).toDiagnosis).toBeNull();
     expect(of({ skipped: 12, keep_answering: 12, next: "connect" }).toDiagnosis).toBeNull();
+  });
+
+  it("is complete only when Getting started's interview step is: a skipped core question holds it", () => {
+    const core = of({ skipped: 1, next: "interview", core_open: 1 });
+    expect([core.enough, core.toDiagnosis, core.coreOpen]).toEqual([false, null, 1]);
+    expect(core.acts).toEqual(["questions", "home", "factsheet"]);
+    expect([of({ skipped: 1 }).enough, of({ skipped: 1 }).coreOpen]).toEqual([true, null]);
+    // With too many open that line speaks, not this one.
+    expect(of({ skipped: 12, keep_answering: 12, next: "interview" }).coreOpen).toBeNull();
+  });
+
+  it("a file passed over doesn't keep the diagnosis second: with nothing to add, it stays open for good", () => {
+    expect(of({ unknown: 1, files: 1 }).acts).toEqual([
+      "diagnosis",
+      "home",
+      "questions",
+      "factsheet",
+    ]);
+    expect(of({ unknown: 2, files: 1 }).acts[0]).toBe("questions");
+    expect(of({ not_asked: 1 }).acts[0]).toBe("questions");
+  });
+
+  it("counts a field left out of a list as the question it is asked as", () => {
+    expect(of({ details: { skipped: 1, unknown: 0 } }).acts[0]).toBe("questions");
+    expect(name({ details: { skipped: 2, unknown: 0 } })).toBe(
+      "Answer the 2 questions you skipped",
+    );
+    expect(name({ skipped: 1, details: { skipped: 2, unknown: 1 } })).toBe(
+      "Answer the 4 questions you skipped or weren’t sure about",
+    );
   });
 
   it("names exactly the questions the button goes through, with their number", () => {

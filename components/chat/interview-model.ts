@@ -110,6 +110,8 @@ export interface BoxContext {
   currency: string | null;
   locale: AppLocale;
   precision?: "month" | "day" | undefined;
+  /** "Not sure" in a text box is that answer here. A row's first field takes its words as they are. */
+  takesUnknown?: boolean;
   /** The person's own day; this device's when left out. */
   today?: string;
 }
@@ -128,7 +130,11 @@ export function typedAnswer(
 ): Typed {
   const text = raw.trim();
   if (text === "") return { ok: false, reason: "empty" };
-  if (kind === "words") return { ok: true, action: { kind: "value", wire: text } };
+  if (kind === "words") {
+    return box.takesUnknown && saysUnknown(text)
+      ? { ok: false, reason: "unknown" }
+      : { ok: true, action: { kind: "value", wire: text } };
+  }
   if (kind !== "figure" && kind !== "amount" && kind !== "date") {
     return { ok: false, reason: "unreadable" };
   }
@@ -170,6 +176,29 @@ export interface Exchange {
   /** Whether it holds an answer to change. A skip has none: it is answered now (TASKS-TEDI 46). */
   answered: boolean;
 }
+
+/** An exchange as the conversation keeps it. */
+export interface Kept extends Exchange {
+  n: number;
+  /** The table a row's field belongs to. */
+  of?: string;
+  /** A list whose rows stay: its fields are answered one by one, the list is not taken back. */
+  stays?: boolean;
+}
+
+/** Pure: a question and what was said to it. One field of a saved row stays tied to its table. */
+export function exchangeOf(
+  question: Pick<IntakeQuestion, "id" | "prompt" | "row_field">,
+  answer: string,
+  answered: boolean,
+): Exchange & { of?: string } {
+  const { id, prompt, row_field } = question;
+  return { id, prompt, answer, answered, ...(row_field ? { of: row_field.question_id } : {}) };
+}
+
+/** Pure: an answer taken back leaves the list, and so does what was left out of a table built anew. */
+export const withoutTakenBack = (past: readonly Kept[], x: Kept): Kept[] =>
+  past.filter((e) => e.n !== x.n && e.of !== x.id);
 
 /** Pure: an answer in the words the conversation keeps beside its question. */
 export function answerWords(

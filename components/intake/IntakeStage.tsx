@@ -53,6 +53,7 @@ import {
   factValue,
   leftInArea,
   previousQuestion,
+  showFromStart,
 } from "./record";
 import { INTAKE_ERROR_CODES, useIntakeWords } from "./words";
 
@@ -64,10 +65,13 @@ const STAY_GAP = 20;
  * `top` is under the masthead, with clear space; a question taller than the
  * window gets a higher one, so it scrolls until its last button is in view
  * and stays from there. A new question that would begin above the window is
- * shown from its start. One column (phones) has none of this.
+ * shown from its start. One column (phones) has none of this, except that a
+ * question asked from the record below it (`asked` counts those) is brought
+ * into view: it would open out of sight.
  */
-function useStayingQuestion(shown: string | null) {
+function useStayingQuestion(shown: string | null, asked: number) {
   const left = useRef<HTMLDivElement | null>(null);
+  const lastAsked = useRef(asked);
   useEffect(() => {
     const el = left.current;
     const stage = el?.closest<HTMLElement>(".ix");
@@ -80,8 +84,11 @@ function useStayingQuestion(shown: string | null) {
     };
     place();
     const main = el.parentElement;
-    const hidden = el.getBoundingClientRect().top < bar(".ix-mast");
-    if (main && hidden && getComputedStyle(el).position === "sticky") {
+    const above = el.getBoundingClientRect().top < bar(".ix-mast");
+    const stays = getComputedStyle(el).position === "sticky";
+    const fromRecord = lastAsked.current !== asked;
+    lastAsked.current = asked;
+    if (main && showFromStart({ above, stays, asked: fromRecord })) {
       window.scrollBy({ top: main.getBoundingClientRect().top - bar(".ix-mast") });
     }
     const watch = new ResizeObserver(place);
@@ -92,7 +99,7 @@ function useStayingQuestion(shown: string | null) {
       watch.disconnect();
       window.removeEventListener("resize", place);
     };
-  }, [shown]);
+  }, [shown, asked]);
   return left;
 }
 
@@ -130,7 +137,8 @@ export function IntakeStage({
   // What a screen reader hears after a record.
   const [announce, setAnnounce] = useState("");
   const booted = useRef(false);
-  const left = useStayingQuestion(state === null ? null : (state.question?.id ?? "done"));
+  const [asked, setAsked] = useState(0);
+  const left = useStayingQuestion(state === null ? null : (state.question?.id ?? "done"), asked);
   // Requests in flight — the masthead says "Saving…" only while one is.
   const [inFlight, setInFlight] = useState(0);
   const begin = useCallback(() => setInFlight((n) => n + 1), []);
@@ -323,6 +331,7 @@ export function IntakeStage({
           return;
         }
         adopt((await res.json()) as IntakeState, focus);
+        if (wanted.ask) setAsked((n) => n + 1);
         setPhase("answering");
       } catch {
         setServerError(words.current.tr("error.unreachable"));
@@ -428,6 +437,7 @@ export function IntakeStage({
         setFreshKey(null);
         setAnnounce(words.current.tr("stage.reopened"));
         adopt(next, null);
+        setAsked((n) => n + 1);
         setPhase("answering");
       } catch {
         setServerError(words.current.tr("error.unreachable"));

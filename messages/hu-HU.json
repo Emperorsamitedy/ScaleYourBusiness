@@ -339,6 +339,8 @@
       "skipped": "Kihagyva",
       "unknown": "„Nem vagyok biztos benne” válasz",
       "notAsked": "Még nem kérdeztem",
+      "details": "Kihagyva vagy „Nem vagyok biztos benne” a listáiban",
+      "coreOpen": "{count, plural, one {A diagnózisához még # kérdésre kell válaszolnia.} other {A diagnózisához még # kérdésre kell válaszolnia.}}",
       "completeness": "A profil teljessége",
       "good": "jó",
       "moderate": "közepes",

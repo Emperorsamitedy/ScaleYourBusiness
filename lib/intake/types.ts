@@ -225,6 +225,8 @@ export interface RecordFact {
   question_id: string | null;
   /** A field of a saved row the owner left without a value: asked for again by its own key. */
   ask?: string;
+  /** A list whose rows stay: it can't be taken back whole, so no change is offered. */
+  kept_list?: true;
   /**
    * L-3a: the fact's label in the person's language, from the bank's
    * overlay (lib/bank/fact-words) — absent or null in English, where the
@@ -250,6 +252,23 @@ export interface IntakeRecord {
   more: number;
   /** Facts computed from other facts (not measurements), newest first. */
   derived: RecordFact[];
+}
+
+/**
+ * Everything without an answer, as going back through the interview asks it:
+ * each once. The kinds stay apart (rule 5).
+ */
+export interface LeftOpen {
+  /** Questions skipped. */
+  skipped: number;
+  /** Questions answered "I don't know". */
+  unknown: number;
+  /** Never asked, or taken back to be asked again. */
+  not_asked: number;
+  /** Fields of the lists' rows left without a value (TASKS-TEDI 46). */
+  details: { skipped: number; unknown: number };
+  /** Of the questions passed over, those that ask for a file: someone can have none. */
+  files: number;
 }
 
 export interface IntakeState {
@@ -278,20 +297,23 @@ export interface IntakeState {
    */
   again: { since: string; left: number } | null;
   /**
-   * Populated when done: the closing readout, in questions. The three kinds
-   * without an answer stay apart (rule 5), and all three can be gone through.
+   * Populated when done: the closing readout. What has no answer is counted
+   * by kind (LeftOpen), and all of it can be gone through.
    */
-  readout: {
-    answered: number;
-    skipped: number;
-    unknown: number;
-    not_asked: number;
-    completeness: number;
-    /** How many are open while that is still too many (lib/journey/stage); null when it isn't. */
-    keep_answering: number | null;
-    /** The next step of getting started, as Getting started has it. */
-    next: JourneyStep | null;
-  } | null;
+  readout:
+    | (LeftOpen & {
+        answered: number;
+        completeness: number;
+        /** Getting started's own interview step is done (lib/journey/stage). */
+        interview_done: boolean;
+        /** Core questions with no answer; "I don't know" is one. */
+        core_open: number;
+        /** How many are open while that is still too many (lib/journey/stage); null when it isn't. */
+        keep_answering: number | null;
+        /** The next step of getting started, as Getting started has it. */
+        next: JourneyStep | null;
+      })
+    | null;
 }
 
 /** Response of the reconcile endpoint (P0-83). */
@@ -312,5 +334,7 @@ export interface AnswerResponse {
   chip: IntakeChip;
   /** For a table: the fields of its rows left without a value. */
   left_out?: LeftOutField[];
+  /** For a table: its rows stay, so it can't be taken back whole (RecordFact.kept_list). */
+  kept_list?: boolean;
   state: IntakeState;
 }

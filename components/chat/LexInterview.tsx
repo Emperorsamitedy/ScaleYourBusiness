@@ -55,7 +55,7 @@ import { amountWire } from "../../lib/intake/row-currency";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import { Speaker } from "./ChatTurn";
-import type { AnswerKind, Choice, Exchange, RowSay, RowsDraft } from "./interview-model";
+import type { AnswerKind, Choice, Kept, RowSay, RowsDraft } from "./interview-model";
 import {
   ROWS_MAX,
   anotherRow,
@@ -63,6 +63,7 @@ import {
   answerWords,
   askAgain,
   choicesOf,
+  exchangeOf,
   fieldAnswered,
   fieldKind,
   pickedAnswer,
@@ -74,6 +75,7 @@ import {
   typedAnswer,
   withoutNewRow,
   withoutRow,
+  withoutTakenBack,
 } from "./interview-model";
 
 /** A refusal from the interview's routes: its code, worded in the reader's language. */
@@ -169,7 +171,12 @@ function Answerer({
 
   const submit = () => {
     if (reading) return;
-    const read = typedAnswer(kind, typed, { currency, locale, precision: asks.precision });
+    const read = typedAnswer(kind, typed, {
+      currency,
+      locale,
+      precision: asks.precision,
+      takesUnknown: onUnknown !== undefined,
+    });
     if (read.ok && read.action.kind === "value") {
       const { wire } = read.action;
       const estimate = mine?.estimate === true;
@@ -354,13 +361,18 @@ function Answerer({
  * own marking (interview-model rowsPlan); the rows go back whole, through
  * the endpoint the form's table uses.
  */
-function RowsAnswer({
+export function RowsAnswer({
   question,
   busy,
+  kept,
+  onDraft,
   onRows,
 }: {
   question: IntakeQuestion;
   busy: boolean;
+  /** The table as it was left, when the owner went to another question before sending it. */
+  kept?: RowsDraft | undefined;
+  onDraft: (draft: RowsDraft) => void;
   /** The finished rows as the endpoint takes them, and their names for the conversation. */
   onRows: (rows: Record<string, unknown>[], said: string) => void;
 }) {
@@ -368,7 +380,14 @@ function RowsAnswer({
   const { tr: it } = useTr("intake");
   const fields = useMemo(() => question.entity_fields ?? [], [question.entity_fields]);
   const plan = useMemo(() => rowsPlan(fields), [fields]);
-  const [draft, setDraft] = useState<RowsDraft | null>(() => (plan ? startRows(plan) : null));
+  const [draft, setDraft] = useState<RowsDraft | null>(
+    () => kept ?? (plan ? startRows(plan) : null),
+  );
+  const keepDraft = useRef(onDraft);
+  keepDraft.current = onDraft;
+  useEffect(() => {
+    if (draft) keepDraft.current(draft);
+  }, [draft]);
 
   const say: RowSay = useMemo(
     () => ({
@@ -642,8 +661,9 @@ export function LexInterview({
   const [state, setState] = useState<IntakeState | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  /** `of`: the table a field left out belongs to. */
-  const [past, setPast] = useState<(Exchange & { n: number; of?: string })[]>([]);
+  const [past, setPast] = useState<Kept[]>([]);
+  /** Tables begun and not sent, by question: going to another question and back loses no row. */
+  const drafts = useRef(new Map<string, RowsDraft>());
   /** The part the owner chose to be asked from; null in the usual order. */
   const [focus, setFocus] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -744,13 +764,14 @@ export function LexInterview({
   });
 
   const keep = (
-    q: Pick<IntakeQuestion, "id" | "prompt">,
+    q: IntakeQuestion,
     answer: string,
     answered: boolean,
     leftOut: readonly LeftOutField[] = [],
+    stays = false,
   ) => {
     const next = [
-      { id: q.id, prompt: q.prompt, answer, answered },
+      { ...exchangeOf(q, answer, answered), stays },
       // Each field left out of the rows is kept as a skipped question is (TASKS-TEDI 46).
       ...leftOut.map((f) => ({
         id: f.id,
@@ -786,7 +807,8 @@ export function LexInterview({
       json("PATCH", { question_id: q.id, rows }),
       "error.record",
       (next) => {
-        keep(q, said, true, next.left_out);
+        drafts.current.delete(q.id);
+        keep(q, said, true, next.left_out, next.kept_list);
         adopt(next.state, focus);
       },
     );
@@ -811,7 +833,7 @@ export function LexInterview({
   };
 
   /** Something skipped in this sitting, or a field left out of a row, asked again now. */
-  const askNow = (x: Exchange) => {
+  const askNow = (x: Kept) => {
     void call<IntakeState>(
       `/api/intake?${new URLSearchParams({ ask: x.id, ...(again ? { again } : {}) })}`,
       undefined,
@@ -821,7 +843,7 @@ export function LexInterview({
   };
 
   /** An answer given in this sitting goes back to be asked again; the old one stays in history. */
-  const change = (x: Exchange & { n: number }) => {
+  const change = (x: Kept) => {
     void call<AnswerResponse>(
       "/api/intake",
       json(
@@ -834,8 +856,7 @@ export function LexInterview({
       ),
       "error.reopen",
       (next) => {
-        // A table asked again is built anew: what was left out of its old rows goes with it.
-        setPast((p) => p.filter((e) => e.n !== x.n && e.of !== x.id));
+        setPast((p) => withoutTakenBack(p, x));
         adopt(next.state, null);
       },
     );
@@ -871,7 +892,7 @@ export function LexInterview({
           <p className="lxi-past-q">{x.prompt}</p>
           <p className="lxi-past-a">
             <span>{x.answer}</span>
-            {x.id !== id && (
+            {x.id !== id && !x.stays && (
               <button
                 type="button"
                 className="lxi-link"
@@ -896,12 +917,14 @@ export function LexInterview({
           </p>
           <p className="lxi-prompt">{it(closing.enough ? "done.title" : "done.titleOpen")}</p>
           <p className="lxi-meta">
-            {closing.toDiagnosis === null
-              ? it("done.lede")
-              : journey("step.interview.left", {
-                  count: closing.toDiagnosis,
-                  limit: QUESTIONS_LEFT,
-                })}
+            {closing.coreOpen !== null
+              ? it("done.coreOpen", { count: closing.coreOpen })
+              : closing.toDiagnosis === null
+                ? it("done.lede")
+                : journey("step.interview.left", {
+                    count: closing.toDiagnosis,
+                    limit: QUESTIONS_LEFT,
+                  })}
           </p>
           <p className="lxi-row">
             {closing.acts.map((act, i) => {
@@ -963,7 +986,14 @@ export function LexInterview({
           )}
 
           {kind === "rows" ? (
-            <RowsAnswer key={question.id} question={question} busy={busy} onRows={answerRows} />
+            <RowsAnswer
+              key={question.id}
+              question={question}
+              busy={busy}
+              kept={drafts.current.get(question.id)}
+              onDraft={(draft) => drafts.current.set(question.id, draft)}
+              onRows={answerRows}
+            />
           ) : kind === "file" ? (
             // Uploads are not open on the form either: the same words, and the two answers below.
             <>

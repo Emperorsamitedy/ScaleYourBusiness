@@ -64,6 +64,8 @@ export interface RecordInput {
   questionIdByKey: ReadonlyMap<string, string>;
   /** "offers.<id>" for every row the current answers name: a replaced row is history. */
   liveRows?: ReadonlySet<string>;
+  /** Keys of the lists that can't be taken back whole (RecordFact.kept_list). */
+  keptLists?: ReadonlySet<string>;
   /** Provider id → owner-facing name ("shopify" → "Shopify"). */
   providerLabel: (id: string) => string;
   /** L-3a: labels and coded values in the person's language; English names nothing. */
@@ -102,6 +104,7 @@ export function toRecordFact(
     method: methodOf(row.source),
     question_id: input.questionIdByKey.get(row.field_key) ?? null,
     ...(ask ? { ask: row.field_key } : {}),
+    ...(input.keptLists?.has(row.field_key) ? { kept_list: true as const } : {}),
     ...(words
       ? {
           label: words.label(row.field_key, entityName),

@@ -17,6 +17,7 @@ import type {
   IntakeQuestion,
   IntakeRecord,
   IntakeState,
+  LeftOpen,
   RecordFact,
 } from "@/lib/intake/types";
 import { toDecimalString } from "@/lib/core/money";
@@ -159,34 +160,27 @@ export const CLOSING_HREF: Readonly<Record<Exclude<ClosingAct, "questions">, str
   factsheet: "/profile",
 };
 
-export interface Closing {
-  /** How many questions "Answer the 12 questions …" goes through, each once. */
+/** "Answer the 12 questions …" (intake.done.answer): how many, and which. */
+export interface AnswerName {
+  /** How many questions the button goes through, each once. */
   count: number;
   /**
    * Which ones those are, as the button names them (intake.done.answer).
    * "open" is the menu's word: never asked, or skipped.
    */
   kind: "skipped" | "unsure" | "skippedUnsure" | "open" | "openUnsure";
-  /** Fewer than QUESTIONS_LEFT are open. */
-  enough: boolean;
-  /** The open questions the first diagnosis still waits for; null when it doesn't. */
-  toDiagnosis: number | null;
-  /** The ways onward, the first one first (TASKS-TEDI 54). */
-  acts: ClosingAct[];
 }
 
 /**
- * Pure: what the closing card says and where it leads. Questions without an
- * answer come first, then Home; with none left, the next step of getting
- * started when that is the diagnosis. Whether it is comes from the journey
- * (lib/journey/stage), so this and Getting started cannot disagree.
+ * Pure: the button's name, the same wherever it stands. A field left out of a
+ * list is asked as a question of its own, so it counts as one.
  */
-export function closingOf(readout: NonNullable<IntakeState["readout"]>): Closing {
-  const { skipped, unknown, not_asked: notAsked, keep_answering: keep, next } = readout;
-  const count = skipped + unknown + notAsked;
-  const onward: ClosingAct[] = next === "diagnosis" ? ["diagnosis"] : [];
+export function answerName(left: LeftOpen): AnswerName {
+  const { not_asked: notAsked, details } = left;
+  const skipped = left.skipped + details.skipped;
+  const unknown = left.unknown + details.unknown;
   return {
-    count,
+    count: skipped + unknown + notAsked,
     kind:
       notAsked > 0
         ? unknown > 0
@@ -197,10 +191,42 @@ export function closingOf(readout: NonNullable<IntakeState["readout"]>): Closing
           : unknown === 0
             ? "skipped"
             : "skippedUnsure",
-    enough: keep === null,
+  };
+}
+
+export interface Closing extends AnswerName {
+  /** The interview step is done and fewer than QUESTIONS_LEFT are open. */
+  enough: boolean;
+  /** The open questions the first diagnosis still waits for; null when it doesn't. */
+  toDiagnosis: number | null;
+  /** With few enough open: the core ones it still waits for; null when it doesn't. */
+  coreOpen: number | null;
+  /** The ways onward, the first one first (TASKS-TEDI 54). */
+  acts: ClosingAct[];
+}
+
+/**
+ * Pure: what the closing card says and where it leads. Questions without an
+ * answer come first, then Home; with none left, the next step of getting
+ * started when that is the diagnosis. Whether it is, and whether the interview
+ * is done, comes from the journey (lib/journey/stage), so this and Getting
+ * started cannot disagree. A file passed over keeps its place in the button
+ * but not the first one: someone with nothing to add would never get past it.
+ */
+export function closingOf(readout: NonNullable<IntakeState["readout"]>): Closing {
+  const { keep_answering: keep, next } = readout;
+  const name = answerName(readout);
+  const onward: ClosingAct[] = next === "diagnosis" ? ["diagnosis"] : [];
+  const questions: ClosingAct[] = name.count > 0 ? ["questions"] : [];
+  return {
+    ...name,
+    enough: keep === null && readout.interview_done,
     toDiagnosis: next === "language" || next === "interview" ? keep : null,
+    coreOpen: keep === null && !readout.interview_done ? readout.core_open : null,
     acts:
-      count > 0 ? ["questions", "home", ...onward, "factsheet"] : [...onward, "home", "factsheet"],
+      name.count > readout.files
+        ? [...questions, "home", ...onward, "factsheet"]
+        : [...onward, "home", ...questions, "factsheet"],
   };
 }
 
@@ -450,7 +476,8 @@ const OWNER_SOURCES = new Set(["owner_input", "conversation"]);
  * the owner gave through a question other than the current one. Going
  * back runs through the reopen path, which needs a response to reopen —
  * so a skip, a measurement or a derivation is never offered. Null when
- * there is none.
+ * there is none, and right after a list that can't be taken back (its rows
+ * stay): going past it would take back an answer nobody meant.
  */
 export function previousQuestion(
   facts: readonly RecordFact[],
@@ -463,8 +490,23 @@ export function previousQuestion(
       (f.status === "answered" || f.status === "unknown") &&
       OWNER_SOURCES.has(f.source_kind),
   );
-  return hit?.question_id ?? null;
+  return hit && !hit.kept_list ? hit.question_id : null;
 }
+
+/** Whether a record row can be changed or answered from the record (components/intake/RecordSheet). */
+export const changeable = (fact: RecordFact): boolean =>
+  fact.ask !== undefined ||
+  (fact.question_id !== null &&
+    !fact.kept_list &&
+    (fact.status === "answered" || fact.status === "unknown" || fact.status === "skipped"));
+
+/**
+ * Whether a question that begins above the window is brought into view from
+ * its start: always where it stays beside the cards, and on one column only
+ * when it was asked from the record below it, out of sight.
+ */
+export const showFromStart = (at: { above: boolean; stays: boolean; asked: boolean }): boolean =>
+  at.above && (at.stays || at.asked);
 
 /* ── the tape ── */
 

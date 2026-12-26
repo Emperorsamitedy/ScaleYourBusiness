@@ -339,6 +339,8 @@
       "skipped": "Omitidas",
       "unknown": "Respondidas con «No lo tengo claro»",
       "notAsked": "Aún sin preguntar",
+      "details": "Omitidas o «No lo tengo claro» en sus listas",
+      "coreOpen": "{count, plural, one {Para su diagnóstico falta la respuesta a # pregunta.} many {Para su diagnóstico faltan las respuestas a # preguntas.} other {Para su diagnóstico faltan las respuestas a # preguntas.}}",
       "completeness": "Perfil completado",
       "good": "bueno",
       "moderate": "moderado",

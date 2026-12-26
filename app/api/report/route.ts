@@ -14,6 +14,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { DiagnosisError } from "../../../lib/diagnosis/findings";
 import { reportAccess } from "../../../lib/billing/report-gate";
 import { paymentsConfigured } from "../../../lib/billing/stripe";
+import { leftOpenOf } from "../../../lib/intake/service";
 import { ReportError, generateReport, latestReport } from "../../../lib/report/service";
 import { requireRole } from "../../../lib/auth/roles";
 import type { Access } from "../../../lib/auth/access";
@@ -61,7 +62,10 @@ export async function GET(): Promise<NextResponse> {
     if (!report) {
       const payment_required =
         paymentsConfigured() && (await reportAccess(session.profile_id)) === "payment_required";
-      return NextResponse.json({ error: "no report yet", payment_required }, { status: 404 });
+      // What "answer the 12 questions …" goes through, counted as the interview's
+      // closing card counts it. Not known (no question bank): the button has no number.
+      const open = await leftOpenOf(session.account_id, session.profile_id).catch(() => null);
+      return NextResponse.json({ error: "no report yet", payment_required, open }, { status: 404 });
     }
     return NextResponse.json(await inLanguage(report));
   } catch (error) {
