@@ -32,10 +32,12 @@ export interface InterviewStart {
 }
 
 /** Pure: the interview an address asks for ("?interview=1"); null when it asks for none. */
-export function interviewAsked(search: string): InterviewStart | null {
-  const q = new URLSearchParams(search);
-  if (q.get("interview") !== "1") return null;
-  return { ask: q.get("ask") || null, again: q.get("again") || null };
+export function interviewAsked(
+  query: Readonly<Record<string, string | string[] | undefined>>,
+): InterviewStart | null {
+  const one = (key: string) => [query[key]].flat()[0] || null;
+  if (one("interview") !== "1") return null;
+  return { ask: one("ask"), again: one("again") };
 }
 
 /** Pure: the read that begins it there; null when the usual order will do. */

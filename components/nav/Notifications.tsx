@@ -21,6 +21,7 @@ import { DEFAULT_LOCALE, isAppLocale } from "../../lib/i18n/locales";
 import { fmtDay } from "../report/figures";
 import { IconButton } from "../ui/IconButton";
 import { Menu } from "../ui/Menu";
+import { ConnectLink } from "./ConnectLink";
 import { attentionCount, bellList } from "./attention";
 import type { ConnectReminders } from "./NavContext";
 
@@ -166,9 +167,9 @@ export function Notifications({
           <p className="ui-menu-label">{t("connect")}</p>
           {list.connect.map((c) => (
             <div key={c.platform} className="bl-connect">
-              <PlaceLink href={c.href} className="ui-menu-item">
+              <ConnectLink href={c.href} role="menuitem" className="ui-menu-item">
                 {c.name}
-              </PlaceLink>
+              </ConnectLink>
               <button
                 type="button"
                 role="menuitem"

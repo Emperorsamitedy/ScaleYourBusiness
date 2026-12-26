@@ -45,7 +45,7 @@ import { LexInterview } from "./LexInterview";
 import { TryAgain } from "./TryAgain";
 import { earlierQuestions, latestQuestion } from "./chat-view";
 import type { Turn } from "./chat-view";
-import { asksForInterview, interviewAsked } from "./interview-model";
+import { asksForInterview } from "./interview-model";
 import type { InterviewStart } from "./interview-model";
 import { useChat } from "./useChat";
 import "../../app/chat.css";
@@ -61,7 +61,7 @@ export function chipQuestions(messages: unknown): string[] {
   return CHIPS.map((k) => chip[k]).filter((q): q is string => typeof q === "string" && q !== "");
 }
 
-export function ChatScreen() {
+export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
   const chat = useChat();
   const { state } = chat;
   const [business, setBusiness] = useState<string | null>(null);
@@ -71,15 +71,12 @@ export function ChatScreen() {
   const [facts, setFacts] = useState<number | null>(null);
   // The interview with Lex (M4), started here, by words that ask for it, or by
   // an address that does ("?interview=1", with "&ask=" naming a question to
-  // begin from, "&again=start" to go through every question still open). `from` is how many turns the thread held when it began: what
-  // is asked of Lex after that is drawn inside the interview, above the
-  // question it is about. Null until the thread has been read.
+  // begin from, "&again=start" to go through every question still open).
+  // `from` is how many turns the thread held when it began: what is asked of
+  // Lex after that is drawn inside the interview, above the question it is
+  // about. Null until the thread has been read.
   const [interview, setInterview] = useState<({ from: number | null } & InterviewStart) | null>(
-    () => {
-      if (typeof window === "undefined") return null;
-      const asked = interviewAsked(window.location.search);
-      return asked && { from: null, ...asked };
-    },
+    asked && { from: null, ...asked },
   );
   const interviewing = interview !== null;
   const { tr, locale } = useTr("chat");

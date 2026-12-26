@@ -32,8 +32,9 @@ const WORDS = { yes: "Yes", no: "No" };
 const SAID = { unknown: "Not sure", skipped: "Skipped for now" };
 
 describe("the interview an address asks for", () => {
+  const asked = (search: string) => interviewAsked(Object.fromEntries(new URLSearchParams(search)));
   const opens = (search: string) => {
-    const start = interviewAsked(search);
+    const start = asked(search);
     return start && openingRead(start);
   };
 
@@ -46,9 +47,13 @@ describe("the interview an address asks for", () => {
   });
 
   it("asks in the usual order when nothing is named, and not at all without interview=1", () => {
-    expect(interviewAsked("?interview=1&ask=")).toEqual({ ask: null, again: null });
+    expect(asked("?interview=1&ask=")).toEqual({ ask: null, again: null });
     expect(opens("?interview=1")).toBeNull();
-    expect(interviewAsked("?again=start")).toBeNull();
+    expect(asked("?again=start")).toBeNull();
+    expect(interviewAsked({ interview: ["1", "2"], ask: undefined })).toEqual({
+      ask: null,
+      again: null,
+    });
   });
 });
 
