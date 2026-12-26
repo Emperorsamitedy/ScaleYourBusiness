@@ -133,12 +133,15 @@ export async function businessZone(profileId: string): Promise<string | null> {
 /**
  * Quiet hours are kept in the business's timezone. When it isn't known,
  * the zone the owner's own phone reported when it was switched on, the
- * newest first; failing that, UTC.
+ * newest first; failing that, null: nobody has said yet.
  */
-export function quietZone(business: string | null, devices: readonly SealedDevice[]): string {
+export function quietZone(
+  business: string | null,
+  devices: readonly SealedDevice[],
+): string | null {
   if (business) return business;
   const reported = [...devices].reverse().find((d) => d.time_zone && isValidZone(d.time_zone));
-  return reported?.time_zone ?? "UTC";
+  return reported?.time_zone ?? null;
 }
 
 /** The business's quiet hours (TASKS-TEDI 80): the usual ones until an owner sets others. */
@@ -157,11 +160,14 @@ export async function saveQuietHours(accountId: string, quiet: QuietHours): Prom
     .where(eq(accounts.id, accountId));
 }
 
-/** What the card shows: the two hours, and the clock they are read on (the flush's own). */
+/**
+ * What the card shows: the two hours, and the clock they are read on (the
+ * flush's own). Null while no country, zone or phone has said which.
+ */
 export async function quietView(
   accountId: string,
   profileId: string,
-): Promise<QuietHours & { zone: string }> {
+): Promise<QuietHours & { zone: string | null }> {
   const business = await businessZone(profileId);
   return {
     ...(await readQuietHours(accountId)),
@@ -250,7 +256,7 @@ export async function flushPushes(
         .at(-1) ?? null;
     const plan = pushPlan({
       now,
-      zone: quietZone(await businessZone(profileId), devices),
+      zone: quietZone(await businessZone(profileId), devices) ?? "UTC",
       quiet: await readQuietHours(accountId, tx),
       halted: halt !== undefined,
       devices: devices.length,

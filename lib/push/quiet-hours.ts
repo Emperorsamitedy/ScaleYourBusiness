@@ -11,6 +11,10 @@
 //   1 to 6   inside one day: from 01:00 until 06:00.
 //   the same hour twice: no quiet hours, an alert may come at any hour. One
 //   still waits for the day's cap, until DEFAULT_QUIET's 08:00.
+//   One hour open and no more (7 to 6) can't be set: what waited goes on a
+//   beat that runs once in each hour of UTC (app/api/cron/push-held), and where
+//   the clock is half an hour off UTC it could miss that hour day after day.
+//   Two open hours always hold a whole one of UTC's.
 
 export interface QuietHours {
   /** The first quiet hour, 0 to 23. */
@@ -33,6 +37,9 @@ export function parseQuiet(from: unknown, until: unknown): QuietHours | null {
 }
 
 export const hasQuiet = (q: QuietHours): boolean => q.from !== q.until;
+
+/** Whether at least two hours of the day stay open (above). */
+export const leavesRoom = (q: QuietHours): boolean => (q.until + 1) % 24 !== q.from;
 
 export function isQuietHour(hour: number, q: QuietHours): boolean {
   return q.from < q.until

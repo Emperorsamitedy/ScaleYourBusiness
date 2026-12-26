@@ -24,6 +24,7 @@ import { WhyFold } from "../report/WhyFold";
 import { useAppLocale } from "../sheet/useTr";
 import type { QuietSaved } from "./QuietHoursForm";
 import { QuietHoursForm } from "./QuietHoursForm";
+import { saveQuietHours } from "./quiet-save";
 
 interface Device {
   id: string;
@@ -38,7 +39,7 @@ interface PushView {
   public_key: string | null;
   devices: Device[];
   /** The business's quiet hours and the clock they are on; only when signed in. */
-  quiet?: QuietHours & { zone: string };
+  quiet?: QuietHours & { zone: string | null };
 }
 type Where = "checking" | "ok" | "iphone_tab" | "unsupported" | "denied";
 
@@ -125,7 +126,7 @@ export function PhoneAlertsCard() {
       body: JSON.stringify(body),
     });
     const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    return { ok: res.ok, json };
+    return { ok: res.ok, status: res.status, json };
   };
 
   const switchOn = async () => {
@@ -167,7 +168,8 @@ export function PhoneAlertsCard() {
   /**
    * Saved at once. Choices made quickly go one after the other, so the last
    * one is what the server keeps; one already overtaken is not sent. When it
-   * isn't saved, the card goes back to the hours that are really in force.
+   * isn't saved, the card goes back to the hours that are really in force;
+   * when nobody can say (./quiet-save), it keeps the choice and says so.
    */
   const saveQuiet = (next: QuietHours) => {
     const mine = ++saves.current.latest;
@@ -177,15 +179,25 @@ export function PhoneAlertsCard() {
     setSaveError(null);
     saves.current.line = saves.current.line.then(async () => {
       if (overtaken()) return;
-      const { ok, json } = await post({ action: "quiet_hours", ...next }).catch(() => ({
-        ok: false,
-        json: {} as Record<string, unknown>,
-      }));
-      if (ok) setView((v) => (v?.quiet ? { ...v, quiet: { ...v.quiet, ...next } } : v));
+      const answer = await saveQuietHours(
+        next,
+        async (hours) => (await post({ action: "quiet_hours", ...hours })).status,
+        async () => {
+          const res = await fetch("/api/push");
+          return res.ok ? (((await res.json()) as PushView).quiet ?? null) : null;
+        },
+      );
+      const now = answer.state === "saved" ? next : answer.state === "failed" ? answer.quiet : null;
+      if (now) {
+        const { from, until } = now;
+        setView((v) => (v?.quiet ? { ...v, quiet: { ...v.quiet, from, until } } : v));
+      }
       if (overtaken()) return;
-      setChosen(null);
-      setSaved(ok ? "saved" : "failed");
-      if (!ok) setSaveError(String(json.error ?? t("ourSide")));
+      if (answer.state !== "unclear") setChosen(null);
+      setSaved(answer.state);
+      if (answer.state === "failed") {
+        setSaveError(answer.why === "ourSide" ? t("ourSide") : t(`quiet.why.${answer.why}`));
+      }
     });
   };
 

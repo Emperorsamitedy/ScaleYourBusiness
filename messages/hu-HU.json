@@ -1234,12 +1234,10 @@
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "{count, plural, one {kérdésben} other {kérdésben}} még nem biztos",
         "otherUnknown": "{count, plural, one {további adat} other {további adat}} nem ismert",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
-        "notApplicable": "nem vonatkozik",
-        "open": "{count, plural, one {nyitott kérdés} other {nyitott kérdés}}"
+        "notApplicable": "nem vonatkozik"
       },
       "open": {
         "heading": "Még nyitott",
@@ -1538,6 +1536,13 @@
         "saving": "Mentés",
         "saved": "Mentve",
         "failed": "Nincs elmentve: {error}. A fenti időpontok érvényesek.",
+        "unclear": "Nem érkezett válasz, ezért nem tudni, hogy a módosítás el van-e mentve. Töltse be újra az oldalt, hogy lássa, melyik időpontok érvényesek.",
+        "why": {
+          "signIn": "a bejelentkezése lejárt, lépjen be újra",
+          "owner": "ezeket az időpontokat csak tulajdonos módosíthatja",
+          "room": "hagyjon legalább két órát, amikor jöhet értesítés",
+          "noAnswer": "nem érkezett válasz"
+        },
         "whose": "Az egész vállalkozásra érvényes: minden telefonra, amelyen be van kapcsolva az értesítés, a vállalkozás órája szerint ({zone}). Ami addig várt, a csend vége utáni órában érkezik meg.",
         "same": "Ha kétszer ugyanazt az időpontot választja, nincs csendes időszak."
       },

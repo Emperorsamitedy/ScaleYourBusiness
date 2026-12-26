@@ -8,7 +8,9 @@
 // refuses to deploy "0 * * * *", so vercel.json lists this path 24 times,
 // once for each hour. Hobby runs each at some minute of its hour, so a held
 // alert goes within the hour after quiet hours end; never before, whatever
-// the beat: pushPlan sends nothing inside them.
+// the beat: pushPlan sends nothing inside them. In a zone half an hour off UTC
+// one open hour could fall between two runs, so quiet hours always leave two
+// (lib/push/quiet-hours, leavesRoom).
 //
 // I-45d: it also sends the phone alerts of new review alerts. The inbound
 // path that files a review may not reach lib/push (rule 21), so a review

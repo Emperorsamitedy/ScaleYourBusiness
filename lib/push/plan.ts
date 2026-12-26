@@ -13,7 +13,8 @@
 //      owner set others (TASKS-TEDI 80; ./quiet-hours). Held until they end.
 //   5. At most one alert a day per account (ux-spec §9, "Hard-capped at one
 //      push per day; further items batch into the same thread"): a second
-//      one the same local day is held until quiet hours next end. The plan said
+//      one the same local day is held until the next day of alerts starts (when
+//      the night's quiet hours end, else 08:00). The plan said
 //      one an hour; the spec is stricter and wins (TASKS-FEEDBACK I-53.4).
 //   6. Otherwise everything waiting goes as ONE alert: "1 thing waits for
 //      your yes: a price change", or "3 things wait for your yes".
@@ -191,7 +192,7 @@ export type PushPlan = ReviewsSettled &
     | {
         act: "hold";
         why: "quiet_hours" | "daily_cap";
-        /** When the next try can send: the end of quiet hours. */
+        /** When the next try can send: outside quiet hours, with the day's alert not spent. */
         until: string;
         keep: string[];
         drop: string[];
@@ -226,33 +227,22 @@ function dayBefore(date: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** The hour held alerts go: when quiet hours end; without any, the usual 08:00. */
-const releaseHour = (quiet: QuietHours): number =>
-  hasQuiet(quiet) ? quiet.until : DEFAULT_QUIET.until;
-
-/** The day an alert counts for: it starts when quiet hours end, not at midnight. */
-function alertDay(at: Date, zone: string, quiet: QuietHours): string {
-  const { date, hour } = localParts(at, zone);
-  return hour < releaseHour(quiet) ? dayBefore(date) : date;
+/**
+ * The hour a new day of alerts starts: when the night's quiet hours end, or
+ * the usual 08:00 when none are set. Quiet hours that begin after 08:00 and end
+ * the same day (13 to 15) are a pause in the day, not its start: yesterday's
+ * alert must not hold back this morning's.
+ */
+function dayStart(quiet: QuietHours): number {
+  const usual = DEFAULT_QUIET.until;
+  const pauseInTheDay = quiet.from > usual && quiet.from < quiet.until;
+  return hasQuiet(quiet) && !pauseInTheDay ? quiet.until : usual;
 }
 
-const QUARTER_MS = 15 * 60_000;
-
-/**
- * The next time held alerts may go: the first quarter of an hour after `now`
- * that belongs to a new alert day. Found by walking the zone's own clock, so
- * it is right where the offset is not a whole hour (India), and on the night
- * the hour itself is skipped: with quiet hours ending at 02:00, alerts start
- * at 03:00 that night, the first moment past it.
- */
-export function nextRelease(now: Date, zone: string, quiet: QuietHours = DEFAULT_QUIET): Date {
-  const today = alertDay(now, zone, quiet);
-  let at = Math.floor(now.getTime() / QUARTER_MS) * QUARTER_MS + QUARTER_MS;
-  // A day is 25 hours at the longest.
-  for (let i = 0; i < 4 * 26 && alertDay(new Date(at), zone, quiet) === today; i++) {
-    at += QUARTER_MS;
-  }
-  return new Date(at);
+/** The day an alert counts for: it starts when the night's quiet hours end, not at midnight. */
+function alertDay(at: Date, zone: string, quiet: QuietHours): string {
+  const { date, hour } = localParts(at, zone);
+  return hour < dayStart(quiet) ? dayBefore(date) : date;
 }
 
 export function inQuietHours(now: Date, zone: string, quiet: QuietHours = DEFAULT_QUIET): boolean {
@@ -260,22 +250,36 @@ export function inQuietHours(now: Date, zone: string, quiet: QuietHours = DEFAUL
 }
 
 /**
- * Whether the day's one alert is spent. By the calendar day, and by the alert
- * day too: with quiet hours from 01:00 to 06:00, what the day's one alert held
- * back in the evening waits for 06:00, not for a minute past midnight.
+ * Whether the day's one alert is spent. An alert uses up the date it went on,
+ * and that day of alerts lasts until the next one starts: with quiet hours from
+ * 01:00 to 06:00, what the cap held back in the evening waits for 06:00, not
+ * for a minute past midnight, and one sent at 00:30 is that date's.
  */
 function capSpent(lastSentAt: string, now: Date, zone: string, quiet: QuietHours): boolean {
-  const last = new Date(lastSentAt);
-  return (
-    localParts(last, zone).date === localParts(now, zone).date ||
-    alertDay(last, zone, quiet) === alertDay(now, zone, quiet)
-  );
+  return alertDay(now, zone, quiet) <= localParts(new Date(lastSentAt), zone).date;
 }
 
-/** When the cap lets the next alert go: a release that is no longer the last alert's day. */
-function capUntil(lastSentAt: string, now: Date, zone: string, quiet: QuietHours): Date {
-  const next = nextRelease(now, zone, quiet);
-  return capSpent(lastSentAt, next, zone, quiet) ? nextRelease(next, zone, quiet) : next;
+const QUARTER_MS = 15 * 60_000;
+
+/**
+ * The next time held alerts may go: the first quarter of an hour after `now`
+ * outside quiet hours and with the day's one alert not spent. Found by walking
+ * the zone's own clock, so it is right where the offset is not a whole hour
+ * (India), and on the night the hour itself is skipped: with quiet hours ending
+ * at 02:00, alerts start at 03:00 that night, the first moment past it.
+ */
+export function nextRelease(
+  now: Date,
+  zone: string,
+  quiet: QuietHours = DEFAULT_QUIET,
+  lastSentAt: string | null = null,
+): Date {
+  const held = (at: Date) =>
+    inQuietHours(at, zone, quiet) || (lastSentAt !== null && capSpent(lastSentAt, at, zone, quiet));
+  let at = Math.floor(now.getTime() / QUARTER_MS) * QUARTER_MS + QUARTER_MS;
+  // Two days, of 25 hours at the longest, always hold a free quarter.
+  for (let i = 0; i < 4 * 50 && held(new Date(at)); i++) at += QUARTER_MS;
+  return new Date(at);
 }
 
 const REVIEW_ENGLISH = (): Words => englishWords("reviewPush");
@@ -413,7 +417,7 @@ export function pushPlan(input: PushPlanInput): PushPlan {
     return {
       act: "hold",
       why: "quiet_hours",
-      until: nextRelease(input.now, input.zone, quiet).toISOString(),
+      until: nextRelease(input.now, input.zone, quiet, input.lastSentAt).toISOString(),
       keep,
       drop: stale,
       ...staleReviews,
@@ -423,7 +427,7 @@ export function pushPlan(input: PushPlanInput): PushPlan {
     return {
       act: "hold",
       why: "daily_cap",
-      until: capUntil(input.lastSentAt, input.now, input.zone, quiet).toISOString(),
+      until: nextRelease(input.now, input.zone, quiet, input.lastSentAt).toISOString(),
       keep,
       drop: stale,
       ...staleReviews,

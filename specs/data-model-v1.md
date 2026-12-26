@@ -120,7 +120,8 @@ interface Account {
   business_profile_id: BusinessProfileId;
   internal: boolean;           // P3-40b: SYB's own business — excluded from every cross-customer figure
   // 0135 (TASKS-TEDI 80): when this business's phones get no alert — whole hours, 0 to 23, on its own
-  // clock. Both null = never set, 21 to 8. The same hour twice = no quiet hours. An owner sets them.
+  // clock. Both null = never set, 21 to 8. The same hour twice = no quiet hours. At least two hours
+  // stay open. An owner sets them.
   push_quiet_from: number | null;
   push_quiet_until: number | null;
 }

@@ -19,7 +19,7 @@ import { logSafeError } from "../../../lib/core/log-safe";
 import { pushServiceSetting } from "../../../lib/env";
 import { sendTestPush } from "../../../lib/push/deliver";
 import { quietView, saveQuietHours } from "../../../lib/push/flush";
-import { parseQuiet } from "../../../lib/push/quiet-hours";
+import { leavesRoom, parseQuiet } from "../../../lib/push/quiet-hours";
 import { pushConfig } from "../../../lib/push/send";
 import {
   listDevices,
@@ -165,6 +165,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       if (!quiet) {
         return NextResponse.json(
           { error: "each time has to be a whole hour, 0 to 23" },
+          { status: 422 },
+        );
+      }
+      if (!leavesRoom(quiet)) {
+        return NextResponse.json(
+          { error: "at least two hours of the day have to stay open" },
           { status: 422 },
         );
       }

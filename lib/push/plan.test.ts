@@ -143,6 +143,20 @@ describe("quiet hours the business set (TASKS-TEDI 80)", () => {
     expect(plan("2026-11-11T05:00:00Z", early, capped).act).toBe("send");
   });
 
+  it("a pause in the day is not the day's start: yesterday's alert leaves the morning free", () => {
+    const lunch = { from: 13, until: 15 };
+    const yesterday = { lastSentAt: "2026-11-10T15:00:00Z" }; // 16:00
+    expect(plan("2026-11-11T08:00:00Z", lunch, yesterday).act).toBe("send");
+    // Before 08:00 it is still yesterday's day of alerts, as with no quiet hours.
+    expect(until(plan("2026-11-11T05:00:00Z", lunch, yesterday))).toBe("2026-11-11T07:00:00.000Z");
+    // The pause itself holds, and ends when it says.
+    expect(until(plan("2026-11-11T12:10:00Z", lunch, yesterday))).toBe("2026-11-11T14:00:00.000Z");
+    // One went this morning: the next waits for tomorrow, not for the pause's end.
+    const today = { lastSentAt: "2026-11-11T08:00:00Z" };
+    expect(until(plan("2026-11-11T11:00:00Z", lunch, today))).toBe("2026-11-12T07:00:00.000Z");
+    expect(until(plan("2026-11-11T12:10:00Z", lunch, today))).toBe("2026-11-12T07:00:00.000Z");
+  });
+
   it("never sends two on one date: one just after midnight uses that day's", () => {
     const p = plan(
       "2026-11-11T09:00:00Z",
@@ -152,6 +166,13 @@ describe("quiet hours the business set (TASKS-TEDI 80)", () => {
       },
     );
     expect(p).toMatchObject({ act: "hold", why: "daily_cap", until: "2026-11-12T05:00:00.000Z" });
+    // And not at the next midnight either.
+    const past = plan(
+      "2026-11-11T23:10:00Z",
+      { from: 1, until: 6 },
+      { lastSentAt: "2026-11-10T23:30:00Z" },
+    );
+    expect(past).toMatchObject({ act: "hold", until: "2026-11-12T05:00:00.000Z" });
   });
 
   it("the night an hour is skipped: ending at 02:00, alerts start at 03:00", () => {

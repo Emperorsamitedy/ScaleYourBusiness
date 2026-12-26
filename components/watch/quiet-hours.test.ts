@@ -3,7 +3,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import en from "../../messages/en.json";
 import hu from "../../messages/hu-HU.json";
 import { QuietHoursForm, zoneText } from "./QuietHoursForm";
@@ -46,6 +46,19 @@ describe("the quiet hours form", () => {
     expect(zoneText("Not/AZone", "en")).toBe("Not/AZone");
   });
 
+  it("names this browser's clock while the business has none, never GMT for want of one", () => {
+    const real = Intl.DateTimeFormat.prototype.resolvedOptions;
+    const spy = vi
+      .spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions")
+      .mockImplementation(function (this: Intl.DateTimeFormat) {
+        return { ...real.call(this), timeZone: "America/New_York" };
+      });
+    const html = draw({ zone: null });
+    spy.mockRestore();
+    expect(html).toContain("(Eastern Time)");
+    expect(html).not.toContain("GMT");
+  });
+
   it("lets nobody but an owner change them, and says why", () => {
     const html = draw({ refusal: "Only an owner can." });
     expect(html.match(/disabled=""/g)).toHaveLength(2);
@@ -58,5 +71,9 @@ describe("the quiet hours form", () => {
     const failed = draw({ saved: "failed", error: "no connection" });
     expect(failed).toContain('role="alert"');
     expect(failed).toContain("Not saved: no connection.");
+    const unclear = draw({ saved: "unclear" });
+    expect(unclear).toContain('role="alert"');
+    expect(unclear).toContain("may or may not be saved");
+    expect(unclear).not.toContain("The times above are the ones in force");
   });
 });

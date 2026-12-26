@@ -146,6 +146,14 @@ describe("POST /api/push, quiet hours", () => {
     expect(saveQuietHours).not.toHaveBeenCalled();
   });
 
+  it("refuses hours that leave less than two open: what waited could miss the one left", async () => {
+    const { POST } = await import("./route");
+    const one = await POST(post({ action: "quiet_hours", from: 7, until: 6 }));
+    expect(one.status).toBe(422);
+    expect(saveQuietHours).not.toHaveBeenCalled();
+    expect((await POST(post({ action: "quiet_hours", from: 8, until: 6 }))).status).toBe(200);
+  });
+
   it("is an owner's to change: a manager and a viewer are refused in plain words", async () => {
     const { POST } = await import("./route");
     for (const role of ["manager", "viewer"] as const) {

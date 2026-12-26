@@ -1234,12 +1234,10 @@
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "{count, plural, one {Frage, bei der Sie noch nicht sicher sind} other {Fragen, bei denen Sie noch nicht sicher sind}}",
         "otherUnknown": "{count, plural, one {weitere Angabe nicht bekannt} other {weitere Angaben nicht bekannt}}",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
-        "notApplicable": "trifft nicht zu",
-        "open": "{count, plural, one {Frage} other {Fragen}} noch offen"
+        "notApplicable": "trifft nicht zu"
       },
       "open": {
         "heading": "Noch offen",
@@ -1538,6 +1536,13 @@
         "saving": "Wird gespeichert",
         "saved": "Gespeichert",
         "failed": "Nicht gespeichert: {error}. Es gelten die Zeiten oben.",
+        "unclear": "Es kam keine Antwort, die Änderung ist vielleicht gespeichert, vielleicht nicht. Laden Sie die Seite neu, um die geltenden Zeiten zu sehen.",
+        "why": {
+          "signIn": "Ihre Anmeldung ist abgelaufen, bitte melden Sie sich wieder an",
+          "owner": "nur ein Inhaber kann diese Zeiten ändern",
+          "room": "lassen Sie mindestens zwei Stunden, in denen Benachrichtigungen kommen dürfen",
+          "noAnswer": "es kam keine Antwort"
+        },
         "whose": "Die Zeiten gelten für das ganze Unternehmen: für jedes Handy mit eingeschalteten Benachrichtigungen, nach der Uhr des Unternehmens ({zone}). Was gewartet hat, kommt innerhalb der Stunde danach.",
         "same": "Zweimal dieselbe Uhrzeit heißt: keine Ruhezeit."
       },

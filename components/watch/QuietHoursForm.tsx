@@ -25,7 +25,8 @@ export function zoneText(zone: string, locale: AppLocale): string {
   }
 }
 
-export type QuietSaved = "idle" | "saving" | "saved" | "failed";
+/** `unclear`: no answer came back, and the hours could not be read again. */
+export type QuietSaved = "idle" | "saving" | "saved" | "failed" | "unclear";
 
 export function QuietHoursForm({
   quiet,
@@ -37,7 +38,8 @@ export function QuietHoursForm({
   onChange,
 }: {
   quiet: QuietHours;
-  zone: string;
+  /** Null while the business has none: the first phone will bring this browser's. */
+  zone: string | null;
   locale: AppLocale;
   /** Why this person can't change them; null when they can. */
   refusal: string | null;
@@ -75,13 +77,16 @@ export function QuietHoursForm({
           {saved === "saved" && t("saved")}
         </span>
       </div>
-      {saved === "failed" && (
+      {(saved === "failed" || saved === "unclear") && (
         <p className="wt-why wt-quiet-failed" role="alert">
-          {t("failed", { error: error ?? "" })}
+          {saved === "failed" ? t("failed", { error: error ?? "" }) : t("unclear")}
         </p>
       )}
       <p className="wt-why" id={about}>
-        {t("whose", { zone: zoneText(zone, locale) })} {t("same")}
+        {t("whose", {
+          zone: zoneText(zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone, locale),
+        })}{" "}
+        {t("same")}
       </p>
       {refusal && <p className="wt-why">{refusal}</p>}
     </div>

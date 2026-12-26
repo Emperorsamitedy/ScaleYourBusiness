@@ -1234,12 +1234,10 @@
         "observed": "实测",
         "derived": "由 Lex 计算",
         "assumed": "在您确认前为假设",
-        "unknown": "{count, plural, other {您还不确定的问题}}",
         "otherUnknown": "{count, plural, other {其他未知信息}}",
         "skipped": "您已跳过",
         "unasked": "尚未询问",
-        "notApplicable": "不适用",
-        "open": "{count, plural, other {未回答的问题}}"
+        "notApplicable": "不适用"
       },
       "open": {
         "heading": "尚未回答",
@@ -1538,6 +1536,13 @@
         "saving": "正在保存",
         "saved": "已保存",
         "failed": "未保存：{error}。以上时间仍然有效。",
+        "unclear": "没有收到回复，因此无法确定是否已保存。请重新加载页面，查看当前生效的时间。",
+        "why": {
+          "signIn": "您已退出登录，请重新登录",
+          "owner": "只有所有者可以更改这些时间",
+          "room": "请至少留出两个小时可以接收通知",
+          "noAnswer": "没有收到回复"
+        },
         "whose": "这两个时间适用于整个企业：每部已开启通知的手机，按企业当地时间（{zone}）计算。等待中的通知会在静音结束后一小时内送达。",
         "same": "两个时间选成一样，即不设静音时段。"
       },

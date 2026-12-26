@@ -3,7 +3,15 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_QUIET, HOURS, hasQuiet, hourText, isQuietHour, parseQuiet } from "./quiet-hours";
+import {
+  DEFAULT_QUIET,
+  HOURS,
+  hasQuiet,
+  hourText,
+  isQuietHour,
+  leavesRoom,
+  parseQuiet,
+} from "./quiet-hours";
 
 const quietOf = (from: number, until: number) =>
   HOURS.filter((h) => isQuietHour(h, { from, until }));
@@ -24,6 +32,18 @@ describe("the quiet hours", () => {
       expect(parseQuiet(bad, 8), String(bad)).toBeNull();
       expect(parseQuiet(21, bad), String(bad)).toBeNull();
     }
+  });
+
+  it("leave at least two hours open, or none is quiet", () => {
+    for (const from of HOURS) {
+      for (const until of HOURS) {
+        const open = 24 - quietOf(from, until).length;
+        expect(leavesRoom({ from, until }), `${from} to ${until}`).toBe(open >= 2);
+      }
+    }
+    expect(leavesRoom({ from: 7, until: 6 })).toBe(false);
+    expect(leavesRoom({ from: 0, until: 23 })).toBe(false);
+    expect(leavesRoom({ from: 8, until: 6 })).toBe(true);
   });
 
   it("are written as a clock shows them", () => {

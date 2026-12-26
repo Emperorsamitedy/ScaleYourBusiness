@@ -1009,16 +1009,14 @@ export function FactSheetScreen() {
   );
   const allFacts = useMemo(() => sections.flatMap((s) => s.facts.map((d) => d.fact)), [sections]);
   const counts = useMemo(() => basisCounts(allFacts), [allFacts]);
-  const openCount = sheet?.gaps.length ?? 0;
   const notSure = useMemo(() => sheet?.not_sure ?? [], [sheet]);
   const figures = useMemo(
     () =>
       factFigures(
         allFacts,
-        openCount,
         notSure.map((g) => g.field_key),
       ),
-    [allFacts, openCount, notSure],
+    [allFacts, notSure],
   );
   const supersededCount = useMemo(
     () => Object.values(history).reduce((x, l) => x + l.length, 0),

@@ -267,6 +267,8 @@ describe("quiet hours a business set (TASKS-TEDI 80)", () => {
 
   it("the card's clock is the flush's: the business's zone, else the phone's", async () => {
     const b = await business();
+    // Nobody has said which clock yet: the card is told so, not "UTC".
+    expect((await quietView(b.account_id, b.profile_id)).zone).toBeNull();
     await device(b);
     expect(await quietView(b.account_id, b.profile_id)).toEqual({
       from: 21,

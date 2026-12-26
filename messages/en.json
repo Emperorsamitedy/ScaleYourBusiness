@@ -1234,12 +1234,10 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "{count, plural, one {question} other {questions}} you’re not sure about yet",
         "otherUnknown": "other {count, plural, one {detail} other {details}} not known",
         "skipped": "you skipped",
         "unasked": "not asked yet",
-        "notApplicable": "don’t apply",
-        "open": "{count, plural, one {question} other {questions}} still open"
+        "notApplicable": "don’t apply"
       },
       "open": {
         "heading": "Still open",
@@ -1538,6 +1536,13 @@
         "saving": "Saving",
         "saved": "Saved",
         "failed": "Not saved: {error}. The times above are the ones in force.",
+        "unclear": "No answer came back, so this may or may not be saved. Reload the page to see the times in force.",
+        "why": {
+          "signIn": "you’re signed out, so sign in again",
+          "owner": "only an owner can change these times",
+          "room": "leave at least two hours when notifications can come",
+          "noAnswer": "there was no answer"
+        },
         "whose": "They hold for the whole business: every phone with notifications on, on the business’s own clock ({zone}). What waited arrives within the hour after.",
         "same": "Choose the same time twice for no quiet hours."
       },

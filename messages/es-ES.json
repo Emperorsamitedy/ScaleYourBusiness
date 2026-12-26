@@ -1395,12 +1395,10 @@
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "{count, plural, one {pregunta que aún no tiene clara} many {preguntas que aún no tiene claras} other {preguntas que aún no tiene claras}}",
         "otherUnknown": "{count, plural, one {otro dato que no se sabe} many {otros datos que no se saben} other {otros datos que no se saben}}",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
-        "notApplicable": "no aplican",
-        "open": "{count, plural, one {pregunta abierta} many {preguntas abiertas} other {preguntas abiertas}}"
+        "notApplicable": "no aplican"
       },
       "open": {
         "heading": "Preguntas abiertas",
@@ -1699,6 +1697,13 @@
         "saving": "Guardando",
         "saved": "Guardado",
         "failed": "No se ha guardado: {error}. Valen las horas de arriba.",
+        "unclear": "No ha llegado respuesta, así que puede que se haya guardado o puede que no. Vuelva a cargar la página para ver las horas que valen.",
+        "why": {
+          "signIn": "se ha cerrado la sesión, inicie sesión de nuevo",
+          "owner": "solo un propietario puede cambiar estas horas",
+          "room": "deje al menos dos horas en las que puedan llegar notificaciones",
+          "noAnswer": "no ha llegado respuesta"
+        },
         "whose": "Valen para todo el negocio: para cada móvil con notificaciones activadas, según el reloj del negocio ({zone}). Lo que esperaba llega en la hora siguiente.",
         "same": "Elija dos veces la misma hora si no quiere horas de silencio."
       },
