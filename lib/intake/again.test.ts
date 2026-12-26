@@ -145,10 +145,15 @@ describe("going back through what is open", () => {
       }
       expect(state.done).toBe(true);
       expect(new Set(met).size).toBe(met.length);
-      expect([...met].sort()).toEqual(s.gaps.map((g) => g.id).sort());
+      // An "I don't know" on the way can close a question that hung on it: that one need not be met.
+      const open = new Set((await applicableQuestions(s.profile_id)).map((q) => q.id));
+      const stillOpen = s.gaps.filter((g) => open.has(g.id));
+      expect(s.gaps.length - stillOpen.length).toBeLessThan(5);
+      expect(stillOpen.map((g) => g.id).filter((id) => !met.includes(id))).toEqual([]);
+      expect(met.filter((id) => !s.gaps.some((g) => g.id === id))).toEqual([]);
       // No model was asked, and the two kinds of gap are still two kinds (rule 5).
       expect(pickNextQuestion).not.toHaveBeenCalled();
-      expect(state.readout!.skipped + state.readout!.unknown).toBe(s.gaps.length);
+      expect(state.readout!.skipped + state.readout!.unknown).toBe(stillOpen.length);
       expect(state.readout!.skipped).toBeGreaterThan(0);
       expect(state.readout!.unknown).toBeGreaterThan(0);
       // The same moment again finds nothing: it does not start over by itself.
