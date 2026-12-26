@@ -6164,9 +6164,9 @@ export const leftoverChecks = pgTable("leftover_checks", {
   claimed_at: timestamp("claimed_at", { withTimezone: true, mode: "string" })
     .notNull()
     .defaultNow(),
-  /** What the findings below were read from; null until a check has finished. */
+  /** What was read; null from when a check is claimed until it has finished. */
   answers_hash: text("answers_hash"),
-  /** Every question that was there when it started; a new one is a reason for another check. */
+  /** Every question there when it started, the ones it asks about first; a new one is a reason for another check. */
   question_ids: jsonb("question_ids").$type<string[]>().notNull().default([]),
   /** The language the reasons are written in. */
   locale: text("locale"),

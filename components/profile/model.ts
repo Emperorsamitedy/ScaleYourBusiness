@@ -47,6 +47,8 @@ export interface FactRow extends BasisInput {
   source_detail: string | null;
   observed_at: string;
   recorded_at?: string;
+  /** Its question was left out: a gap that is no longer one to fill. */
+  left_out?: true;
   note: string | null;
   /** L-3a: the fact's (or entity field's) label in the reader's language; absent in English. */
   label?: string | null;
@@ -580,12 +582,13 @@ export type FigureKey =
 /**
  * The head's quiet figures: how many facts came from the owner, were
  * measured, were worked out or assumed, and each kind of gap on its own
- * (rule 5: not known and skipped are different answers). Last, the questions
+ * (rule 5: not known and skipped are different answers), without the ones
+ * whose question was left out, as in the line above it. Last, the questions
  * still open: the menu's number, counted by the server. A zero is left out.
  * With no fact yet there is no row: the line above it says what there is to answer.
  */
 export function factFigures(
-  facts: readonly (BasisInput & { source_kind: string })[],
+  facts: readonly (BasisInput & { source_kind: string; left_out?: true })[],
   open = 0,
 ): { key: FigureKey; count: number }[] {
   if (facts.length === 0) return [];
@@ -608,7 +611,7 @@ export function factFigures(
     else if (b === "OBSERVED") add("observed");
     else if (b === "DERIVED") add("derived");
     else if (b === "ASSUMED") add("assumed");
-    else {
+    else if (!f.left_out) {
       const g = gapKey(f);
       add(g === "pagesSilent" ? "unknown" : (g as FigureKey));
     }

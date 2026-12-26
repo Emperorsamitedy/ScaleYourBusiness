@@ -40,6 +40,12 @@ export type SourceRef =
       derived_from: readonly FieldId[];
       /** The formula, e.g. "gross_margin = (price - cogs) / price". */
       method: string;
+      /**
+       * The owner was shown this value and said yes to it (data-model §6.4).
+       * It is then their answer: it stays as it is when its inputs change, and
+       * is changed the way a typed answer is.
+       */
+      confirmed?: true;
     }
   | { kind: "web_research"; researched_url: string }
   | { kind: "system_default" };
@@ -49,6 +55,12 @@ export class InvalidSourceRefError extends Error {
     super(message);
     this.name = "InvalidSourceRefError";
   }
+}
+
+/** Pure: whether a stored source is a worked-out value the owner said yes to. */
+export function isConfirmed(source: unknown): boolean {
+  const s = source as { kind?: unknown; confirmed?: unknown } | null | undefined;
+  return s?.kind === "inferred" && s.confirmed === true;
 }
 
 export function isSourceKind(value: string): value is SourceKind {

@@ -1192,7 +1192,12 @@ export async function recordAnswer(
       status,
       confidence: derived?.confidence ?? ownerConfidence(status, basis),
       source: derived
-        ? { kind: "inferred", derived_from: derived.from.map(fieldId), method: derived.method }
+        ? {
+            kind: "inferred",
+            derived_from: derived.from.map(fieldId),
+            method: derived.method,
+            confirmed: true,
+          }
         : { kind: "owner_input" },
       observed_at: at,
       recorded_at: at,

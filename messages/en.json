@@ -12548,12 +12548,14 @@
   "leftover": {
     "heading": "Questions you skipped or weren’t sure about",
     "lede": "I compared them with what you already told me. Nothing is recorded until you say so.",
+    "ledeSome": "I compared {count} of them with what you already told me. Nothing is recorded until you say so.",
     "ledeOpen": "You can still answer any of them.",
     "checking": "Comparing them with your other answers",
     "told": "You already told me:",
     "settled": "This no longer applies, because you said:",
     "soAnswer": "So the answer here is <b>{answer}</b>?",
     "more": "{count, plural, one {and # more answer} other {and # more answers}}",
+    "fromProducts": "The price, cost and monthly sales of {count, plural, one {the # thing} other {all # things}} you sell, taken together",
     "skipped": "Skipped",
     "unknown": "You said you don’t know",
     "yes": "Yes",
@@ -12568,6 +12570,7 @@
     "showFewer": "Show fewer",
     "doneYes": "Recorded.",
     "doneLeftOut": "Left out. It no longer counts as open.",
+    "doneLeftOutUnknown": "Left out. You can put it back at any time.",
     "donePutBack": "The question is back.",
     "moved": "Your answers changed in the meantime. This is how it stands now.",
     "failed": "That didn’t go through. Please try again."

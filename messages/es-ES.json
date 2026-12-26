@@ -12548,12 +12548,14 @@
   "leftover": {
     "heading": "Preguntas que omitió o de las que no estaba seguro",
     "lede": "Las he comparado con lo que ya me contó. No se registra nada hasta que usted lo confirme.",
+    "ledeSome": "He comparado {count} de ellas con lo que ya me contó. No se registra nada hasta que usted lo confirme.",
     "ledeOpen": "Todavía puede responder a cualquiera de ellas.",
     "checking": "Las estoy comparando con sus otras respuestas",
     "told": "Ya me dijo:",
     "settled": "Esto ya no se aplica, porque usted dijo:",
     "soAnswer": "Entonces, ¿la respuesta aquí es <b>{answer}</b>?",
     "more": "{count, plural, one {y # respuesta más} many {y # respuestas más} other {y # respuestas más}}",
+    "fromProducts": "El precio, el coste y las ventas mensuales de {count, plural, one {# producto o servicio} many {sus # productos y servicios} other {sus # productos y servicios}}, en conjunto",
     "skipped": "Omitida",
     "unknown": "Dijo que no lo sabe",
     "yes": "Sí",
@@ -12568,6 +12570,7 @@
     "showFewer": "Mostrar menos",
     "doneYes": "Registrado.",
     "doneLeftOut": "Queda fuera. Ya no cuenta como abierta.",
+    "doneLeftOutUnknown": "Queda fuera. Puede recuperarla cuando quiera.",
     "donePutBack": "La pregunta ha vuelto.",
     "moved": "Sus respuestas han cambiado mientras tanto. Así están las cosas ahora.",
     "failed": "No se ha podido completar. Inténtelo de nuevo."

@@ -6,7 +6,8 @@
 import "dotenv/config";
 import { describe, expect, it } from "vitest";
 import type { InputSpec } from "../interviewer/harness/answers";
-import { isAskBack, isPercentSpec, wireFor } from "./changes";
+import { isPercentSpec } from "../interviewer/harness/answers";
+import { isAskBack, wireFor } from "./changes";
 
 const money: InputSpec = { type: "money" };
 const number: InputSpec = { type: "number" };

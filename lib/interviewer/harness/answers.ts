@@ -54,6 +54,11 @@ export interface InputSpec {
   precision?: "month" | "day";
 }
 
+/** A bank question that asks a percent: a number bounded by 100 (0–100, or −100–100 for a change). */
+export function isPercentSpec(spec: InputSpec): boolean {
+  return spec.type === "number" && spec.max === 100 && (spec.min === 0 || spec.min === -100);
+}
+
 export class HarnessAnswerError extends Error {
   constructor(message: string) {
     super(message);

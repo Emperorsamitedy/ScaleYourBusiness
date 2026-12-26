@@ -15,7 +15,7 @@ import { db } from "../../db";
 import { businessProfiles, fieldRecords } from "../../db/schema";
 import { PRIORITY_WEIGHTS, computeCompleteness } from "../scorer/completeness";
 import type { ApplicableQuestion } from "../resolver/applicability";
-import { applicableQuestions } from "../resolver/applicability";
+import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
 import { englishLabels } from "../bank/english-labels";
 import { displaySourceKind } from "../connectors/measured";
 import type { Field } from "../core/field";
@@ -53,6 +53,8 @@ export interface FactRow {
   /** When the record was written — what "changed this month" is measured on. */
   recorded_at: string;
   note: string | null;
+  /** Its question was left out (data-model §6.4): the gap stays recorded and is not one to fill. */
+  left_out?: true;
 }
 
 /**
@@ -614,10 +616,11 @@ export function gapBuys(q: Pick<ApplicableQuestion, "priority" | "unlocks">): st
 
 export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   const summary = await ensureSnapshot(profileId, "manual");
-  const [view, completeness, applicable, history, measured] = await Promise.all([
+  const [view, completeness, applicable, ctx, history, measured] = await Promise.all([
     readSnapshot(summary.id),
     computeCompleteness(profileId),
     applicableQuestions(profileId),
+    buildConditionContext(profileId),
     readSupersededFacts(profileId),
     db
       .select({ account_id: businessProfiles.account_id })
@@ -653,6 +656,7 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   const names = entityNamesOf(facts);
   for (const [key, field] of facts) {
     const row = toRow(key, field, labels, names);
+    if (ctx.left_out?.has(key)) row.left_out = true;
     provenance.set(row.source_kind, (provenance.get(row.source_kind) ?? 0) + 1);
 
     const entity = ENTITY_KEY.exec(key);

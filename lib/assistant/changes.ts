@@ -50,6 +50,7 @@ import type { Field } from "../core/field";
 import { fieldId, utteranceId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { isIsoCurrency, readAmount } from "../core/money";
+import { isConfirmed } from "../core/source-ref";
 import type { SizeBand } from "../core/size-features";
 import { addGoal, listGoals, setGoalAttr } from "../content/goals";
 import type { CalendarBasis, CalendarEdit } from "../content/calendar";
@@ -76,6 +77,7 @@ import { TIMEZONE_KEY } from "../hours/timezone";
 import { saysZero } from "../intake/said-words";
 import { readTypedDate, todayInZone } from "../intake/typed-date";
 import type { InputSpec } from "../interviewer/harness/answers";
+import { isPercentSpec } from "../interviewer/harness/answers";
 import { modeInForce } from "../mode/service";
 import { coerceParsedValue } from "../parser/coerce";
 import { isDynamicVocabulary } from "../profile/dynamic-vocab";
@@ -565,11 +567,6 @@ export function wireFor(
   }
 }
 
-/** A bank question that asks a percent: a number bounded by 100 (0–100, or −100–100 for a change). */
-export function isPercentSpec(spec: InputSpec): boolean {
-  return spec.type === "number" && spec.max === 100 && (spec.min === 0 || spec.min === -100);
-}
-
 const TYPE_WORD: Partial<Record<InputSpec["type"], string>> = {
   number: "a number",
   money: "an amount",
@@ -620,7 +617,9 @@ async function prepareFact(
       slot,
     );
   }
-  if (rec && rec.field.status === "inferred") {
+  // A worked-out value the owner said yes to is their answer, and is changed as one.
+  const confirmed = isConfirmed(rec?.field.source);
+  if (rec && rec.field.status === "inferred" && !confirmed) {
     return linkOnly(
       entry,
       `Your ${label} is ${now}, which I worked out from other answers. Change those, and it follows.`,
@@ -684,7 +683,11 @@ async function prepareFact(
     rec && spec.type === "single_select" && typeof rec.field.value === "object" && rec.field.value
       ? optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now))
       : now;
-  if (rec && rec.field.status === "answered" && isEqualValue(rec.field.value, value)) {
+  if (
+    rec &&
+    (rec.field.status === "answered" || confirmed) &&
+    isEqualValue(rec.field.value, value)
+  ) {
     return already(entry, `Your ${label} is already ${current}`, current, slot);
   }
   return prepared(entry, {

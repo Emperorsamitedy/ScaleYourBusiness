@@ -20,6 +20,7 @@ import type { EnumValue } from "../../core/enum-value";
 import type { FieldStatus } from "../../core/field-status";
 import { toDecimalString } from "../../core/money";
 import type { InputSpec } from "../../interviewer/harness/answers";
+import { isIsoCurrency } from "../../core/currencies";
 import { QUESTIONS_LEFT } from "../../journey/stage";
 import { coerceParsedValue } from "../../parser/coerce";
 import {
@@ -45,9 +46,10 @@ import { FROM_EARLIER_METHOD } from "./types";
 export const SHORT_LIST = QUESTIONS_LEFT;
 
 /**
- * At most this many questions are looked at. The open ones are always fewer
+ * At most this many questions go to the model. The open ones are always fewer
  * than SHORT_LIST; what can be long is the "not sure" answers, which close a
- * question. Skipped ones come first, then the most useful.
+ * question. Skipped ones come first, then the most useful. The rest are
+ * listed all the same, and the panel says they were not compared.
  */
 export const MAX_CHECKED = 20;
 
@@ -78,13 +80,19 @@ export interface ToldFact {
   value: unknown;
 }
 
-/** Pure: every question the check could look at, in the order they are shown; the first MAX_CHECKED are. */
+/**
+ * Pure: every skipped and "not sure" question, in the order they are shown,
+ * once few are open. `begun`: the list has been shown before, so it stays: an
+ * answer given on it can open more questions than SHORT_LIST again, and what
+ * it still offers would vanish with them.
+ */
 export function leftoverQuestions<Q extends LeftoverQuestion>(
   applicable: readonly Q[],
   statusOf: (key: string) => FieldStatus | undefined,
   open: number,
+  begun = false,
 ): Q[] {
-  if (open >= SHORT_LIST) return [];
+  if (open >= SHORT_LIST && !begun) return [];
   const rank = (q: Q) => (statusOf(q.writes_to) === "skipped" ? 0 : 1);
   return applicable
     .filter((q) => ["skipped", "unknown"].includes(statusOf(q.writes_to) ?? ""))
@@ -103,9 +111,11 @@ export interface WorkedOutMargin {
   value_pct: number;
   formula: string;
   keys: readonly string[];
+  /** How many products it is worked out over: all of them. */
+  products: number;
 }
 
-const GROSS_MARGIN_KEY = "costs.gross_margin";
+export const GROSS_MARGIN_KEY = "costs.gross_margin";
 
 /**
  * Pure: the answers existing arithmetic already gives, so no model is asked
@@ -183,6 +193,44 @@ const isMoney = (v: unknown): v is { amount_minor: number; currency: string } =>
 const plain = (s: string): string => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
+ * What names a currency in a sentence, in the app's languages, and every
+ * currency it can stand for: "$" is any dollar. A code is read by itself
+ * (currenciesIn).
+ */
+const CURRENCY_NAMES: readonly [RegExp, readonly string[]][] = [
+  [/€|(?<!\p{L})eur(?!\p{L})|(?<!\p{L})eur[oó](?!p)|евро|欧元/iu, ["EUR"]],
+  [
+    /\$|(?<!\p{L})us(?:d|\$)(?!\p{L})|(?<!\p{L})d[oó]l+[aá]r|доллар|美元/iu,
+    ["USD", "CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "TWD"],
+  ],
+  [/£|(?<!\p{L})(?:gbp|pounds?|pfund|sterling|libras?)(?!\p{L})|фунт|英镑/iu, ["GBP"]],
+  [/(?<!\p{L})(?:ft|huf)(?!\p{L})|(?<!\p{L})forint|форинт|福林/iu, ["HUF"]],
+  [/₽|(?<=\d\s?)rub(?!\p{L})|(?<!\p{L})(?:rubel|rublo|rouble)|(?<!\p{L})руб|卢布/iu, ["RUB"]],
+  [/¥|￥/u, ["CNY", "JPY"]],
+  [/(?<!\p{L})(?:cny|rmb|yuan)(?!\p{L})|юан|人民币|(?<![美欧日港])元/iu, ["CNY"]],
+  [/(?<!\p{L})(?:chf|franken|francs?|francos)(?!\p{L})|(?<=\d\s?)frank|франк|法郎/iu, ["CHF"]],
+  [/(?<!\p{L})(?:zł|pln)(?!\p{L})|(?<!\p{L})zlot|злот/iu, ["PLN"]],
+  [/(?<!\p{L})(?:kč|czk)(?!\p{L})/iu, ["CZK"]],
+  [/(?<=\d\s?)(?:lei|ron)(?!\p{L})/iu, ["RON"]],
+  [/(?<!\p{L})kr(?!\p{L})/iu, ["SEK", "NOK", "DKK", "ISK"]],
+];
+
+/** Pure: each currency a sentence names, as every one it could be. */
+function currenciesIn(text: string): (readonly string[])[] {
+  const codes = [...text.matchAll(/\b[A-Z]{3}\b/g)].map(([code]) => code).filter(isIsoCurrency);
+  return [
+    ...CURRENCY_NAMES.flatMap(([re, means]) => (re.test(text) ? [means] : [])),
+    ...codes.map((code) => [code]),
+  ];
+}
+
+/** Pure: a sentence naming no currency means the business's own; one that does means only what it names. */
+function inCurrency(text: unknown, currency: string, own: string): boolean {
+  const named = typeof text === "string" ? currenciesIn(text) : [];
+  return named.length === 0 ? currency === own : named.every((means) => means.includes(currency));
+}
+
+/**
  * Pure: whether the facts themselves say this value. A figure, an amount, a
  * date or a text has to stand in one of them; arithmetic is plain code's
  * (derivedFindings), never a model's. A choice or a yes/no is one of the
@@ -212,18 +260,17 @@ export function saidIn(
       return facts.some((f) =>
         isMoney(f)
           ? f.amount_minor === value.amount_minor && f.currency === value.currency
-          : // In a sentence the currency is the business's own, or one it names.
-            figuresIn(f).has(figure) &&
-            (value.currency === currency ||
-              (typeof f === "string" && f.toUpperCase().includes(value.currency))),
+          : figuresIn(f).has(figure) && inCurrency(f, value.currency, currency),
       );
     }
     case "date":
       return facts.some(
         (f) =>
-          typeof f === "string" &&
-          typeof value === "string" &&
-          (f.startsWith(value) || (/^\d{4}$/.test(value) && figuresIn(f).has(value))),
+          // A year alone comes back from the database as a number.
+          (typeof f === "number" && String(f) === value) ||
+          (typeof f === "string" &&
+            typeof value === "string" &&
+            (f.startsWith(value) || (/^\d{4}$/.test(value) && figuresIn(f).has(value)))),
       );
     case "text":
     case "long_text":

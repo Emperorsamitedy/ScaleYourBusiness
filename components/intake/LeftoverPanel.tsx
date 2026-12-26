@@ -19,7 +19,11 @@ import "../../app/leftover.css";
 const URL = "/api/intake/leftover";
 const SHOWN = 5;
 
-type Notice = "doneYes" | "doneLeftOut" | "donePutBack" | "moved" | "failed";
+type Notice = "doneYes" | "doneLeftOut" | "doneLeftOutUnknown" | "donePutBack" | "moved" | "failed";
+
+/** Pure: only a skipped question counted as open; a "not sure" one was an answer already. */
+export const leftOutNotice = (status: LeftoverItem["status"]): Notice =>
+  status === "unknown" ? "doneLeftOutUnknown" : "doneLeftOut";
 
 export interface Leftover {
   view: LeftoverView | null;
@@ -141,6 +145,14 @@ export function LeftoverPanel({
   if (items.length === 0 && leftOut.length === 0 && notice === null) return null;
 
   const compared = items.some((i) => i.finding !== null && i.finding.kind !== "matters");
+  const read = items.filter((i) => i.compared).length;
+  const lede = checking
+    ? t("checking")
+    : !compared
+      ? t("ledeOpen")
+      : read < items.length
+        ? t("ledeSome", { count: num(read, 0, locale) })
+        : t("lede");
   const shown = all ? items : items.slice(0, SHOWN);
 
   // The pressed button leaves with its question, so the reader is put at the top of the list.
@@ -198,6 +210,9 @@ export function LeftoverPanel({
               </li>
             ))}
             {f.more > 0 && <li>{t("more", { count: f.more })}</li>}
+            {f.kind === "answered" && f.products !== undefined && (
+              <li>{t("fromProducts", { count: f.products })}</li>
+            )}
           </ul>
           {f.kind === "answered" && (
             <p className="lo-so">
@@ -214,7 +229,10 @@ export function LeftoverPanel({
             onClick={() =>
               void (f.kind === "answered"
                 ? press({ action: "yes", question_id: id, token: f.token }, "doneYes")
-                : press({ action: "leave_out", question_id: id, token: f.token }, "doneLeftOut"))
+                : press(
+                    { action: "leave_out", question_id: id, token: f.token },
+                    leftOutNotice(item.status),
+                  ))
             }
           >
             {t(f.kind === "answered" ? "yes" : "leaveOut")}
@@ -230,9 +248,7 @@ export function LeftoverPanel({
       <h2 id="lo-h" ref={heading} tabIndex={-1}>
         {t("heading")}
       </h2>
-      {items.length > 0 && (
-        <p className="lo-lede">{t(checking ? "checking" : compared ? "lede" : "ledeOpen")}</p>
-      )}
+      {items.length > 0 && <p className="lo-lede">{lede}</p>}
       <p className="lo-note" role="status">
         {notice && t(notice)}
       </p>

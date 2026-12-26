@@ -12548,12 +12548,14 @@
   "leftover": {
     "heading": "您跳过或不确定的问题",
     "lede": "我把它们和您已经告诉我的内容对照过了。您确认之前，不会记录任何内容。",
+    "ledeSome": "我把其中 {count} 个和您已经告诉我的内容对照过了。您确认之前，不会记录任何内容。",
     "ledeOpen": "这些问题您仍然可以回答。",
     "checking": "正在与您的其他回答对照",
     "told": "您已经告诉过我：",
     "settled": "这个问题不再适用，因为您说过：",
     "soAnswer": "那么这里的答案是<b>{answer}</b>，对吗？",
     "more": "{count, plural, other {还有 # 个回答}}",
+    "fromProducts": "您所售{count, plural, other {全部 # 项}}的价格、成本和每月销量，合在一起计算",
     "skipped": "已跳过",
     "unknown": "您说过不知道",
     "yes": "是",
@@ -12568,6 +12570,7 @@
     "showFewer": "收起",
     "doneYes": "已记录。",
     "doneLeftOut": "已移除，不再算作未回答的问题。",
+    "doneLeftOutUnknown": "已移除。您可以随时放回来。",
     "donePutBack": "问题已放回。",
     "moved": "您的回答在此期间有变动。现在的情况如下。",
     "failed": "没有成功，请重试。"

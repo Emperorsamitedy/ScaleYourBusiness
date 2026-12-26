@@ -27,7 +27,7 @@ import type { ConditionContext, ConditionExpr, FieldView } from "../conditions/e
 import { evaluate } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
-import { leftOutKeys } from "../intake/leftover/left-out";
+import { inForce, leftOutKeys } from "../intake/leftover/left-out";
 import type { ProfileSection } from "../profile/sections";
 
 export class ResolverError extends Error {
@@ -57,16 +57,8 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     views.set(record.field_key, { status: record.status as FieldStatus, value: record.value });
   }
 
-  // Before the entity lists take their keys below: a finding rests on records.
-  const left_out = leftOutKeys(
-    await db
-      .select({ field_key: questionsLeftOut.field_key, rests_on: questionsLeftOut.rests_on })
-      .from(questionsLeftOut)
-      .where(
-        and(eq(questionsLeftOut.profile_id, profileId), isNull(questionsLeftOut.taken_back_at)),
-      ),
-    views,
-  );
+  // As recorded, before the entity lists take their keys below: a finding rests on records.
+  const recorded = new Map(views);
 
   const spines = [
     ["offers", offers],
@@ -93,7 +85,24 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     views.set(key, rows.length > 0 ? { status: "answered", value: rows } : { status, value: null });
   }
 
-  return { get: (fieldKey) => views.get(fieldKey), left_out };
+  const ctx: ConditionContext = { get: (fieldKey) => views.get(fieldKey) };
+  const rows = await db
+    .select({ field_key: questionsLeftOut.field_key, rests_on: questionsLeftOut.rests_on })
+    .from(questionsLeftOut)
+    .where(and(eq(questionsLeftOut.profile_id, profileId), isNull(questionsLeftOut.taken_back_at)));
+  if (rows.length === 0) return ctx;
+  const asked = await db
+    .select({ writes_to: bankQuestions.writes_to, condition: bankQuestions.condition })
+    .from(bankQuestions)
+    .innerJoin(
+      bankVersions,
+      and(eq(bankVersions.version, bankQuestions.bank_version), eq(bankVersions.is_current, true)),
+    );
+  const { facts } = inForce(
+    asked.filter((q) => conditionHolds(q.condition, ctx)),
+    recorded,
+  );
+  return { ...ctx, left_out: leftOutKeys(rows, recorded, facts) };
 }
 
 export interface ApplicableQuestion {

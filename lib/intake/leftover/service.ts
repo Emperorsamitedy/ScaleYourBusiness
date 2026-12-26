@@ -8,7 +8,8 @@
 // shows it, and only when there is something new to read: the list has just
 // become short, a question has joined it, or an answer changed. The daily
 // caps stop a person who answers one question at a time from paying for
-// each of them; past a cap, or with no key, the list is shown as it is.
+// each of them; past a cap, or with no key, the list is shown as it is. Once
+// it has been shown it stays, whatever number of questions a yes opens.
 //
 // Nothing here is recorded without the person's press. Yes goes through the
 // one write every answer takes (service.ts recordAnswer); leaving a question
@@ -31,13 +32,16 @@ import { factWords } from "../../bank/fact-words";
 import type { BankWords } from "../../bank/words";
 import { ENGLISH_WORDS, loadBankWords } from "../../bank/words";
 import type { FieldStatus } from "../../core/field-status";
+import { isConfirmed } from "../../core/source-ref";
 import { withinRateLimit } from "../../core/rate-limit";
+import { percentText } from "../../crm/words";
 import { computeEconomics } from "../../economics/unit-economics";
 import { env } from "../../env";
 import { partialDate, presentMoney } from "../../i18n/format";
 import type { AppLocale } from "../../i18n/locales";
 import { trFor } from "../../i18n/server-tr";
 import type { InputSpec } from "../../interviewer/harness/answers";
+import { isPercentSpec } from "../../interviewer/harness/answers";
 import { measuredMetricsFor } from "../../interviewer/first-interview";
 import { coerceParsedValue } from "../../parser/coerce";
 import { isDynamicVocabulary } from "../../profile/dynamic-vocab";
@@ -62,13 +66,17 @@ import {
   answersHash,
   derivedFindings,
   findingToken,
+  GROSS_MARGIN_KEY,
   leftoverQuestions,
   MAX_CHECKED,
+  SHORT_LIST,
   stands,
 } from "./findings";
+import { ENTITY_ROW, inForce } from "./left-out";
 import type { LeftoverLlm, PromptFact } from "./model";
 import { askAbout } from "./model";
 import type { LeftoverItem, LeftoverItemFinding, LeftoverView, Said } from "./types";
+import { FROM_EARLIER_METHOD } from "./types";
 
 /** Checks one business can start in a day: enough for a list worked through in a few sittings. */
 export const CHECKS_PER_DAY = 6;
@@ -93,8 +101,6 @@ export class LeftoverError extends Error {
 
 /** What the person told ScaleX themselves, typed or said. A measurement or a page read is not theirs. */
 const TOLD: ReadonlySet<string> = new Set(["owner_input", "conversation"]);
-const ENTITY_ROW =
-  /^([a-z_]+)\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(.+)$/;
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/;
 
 interface Told extends ToldFact {
@@ -107,24 +113,21 @@ interface Situation {
   profileId: string;
   applicable: ApplicableQuestion[];
   statusOf: (key: string) => FieldStatus | undefined;
-  /** The skipped and "not sure" questions, while few are open; the first MAX_CHECKED of them. */
+  /** Few questions are open: the check may run. */
+  short: boolean;
+  /** The skipped and "not sure" questions, once few are open. */
   questions: ApplicableQuestion[];
-  /** All of them: one that moves up when another is settled is not new. */
-  candidates: string[];
+  last: CheckRow | undefined;
   told: Map<string, Told>;
   names: EntityNames;
   currency: string;
   margin: WorkedOutMargin | null;
 }
 
-/** A list answer's rows, as the current answer names them: a row a later answer replaced is history. */
-function rowIds(value: unknown): string[] {
-  const ids = (value as { entity_ids?: unknown } | null)?.entity_ids;
-  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
-}
+type CheckRow = typeof leftoverChecks.$inferSelect;
 
 async function readSituation(accountId: string, profileId: string): Promise<Situation> {
-  const [applicable, rows, measured, currency] = await Promise.all([
+  const [applicable, rows, measured, currency, [last]] = await Promise.all([
     applicableQuestions(profileId),
     db
       .select()
@@ -132,49 +135,38 @@ async function readSituation(accountId: string, profileId: string): Promise<Situ
       .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at))),
     measuredMetricsFor(accountId),
     reportingCurrency(profileId),
+    db.select().from(leftoverChecks).where(eq(leftoverChecks.profile_id, profileId)),
   ]);
-  const byKey = new Map(rows.map((r) => [r.field_key, r]));
-  const statusOf = (key: string) => byKey.get(key)?.status as FieldStatus | undefined;
+  const byKey = new Map(
+    rows.map((r) => [r.field_key, { ...r, status: r.status as FieldStatus }] as const),
+  );
+  const statusOf = (key: string) => byKey.get(key)?.status;
   const open = stillOpen(applicable, statusOf, measured).length;
-  const all = leftoverQuestions(applicable, statusOf, open);
-  const questions = all.slice(0, MAX_CHECKED);
+  // Checked once, or said yes to: the person has seen the list.
+  const begun = last !== undefined || rows.some((r) => isConfirmed(r.source));
+  const questions = leftoverQuestions(applicable, statusOf, open, begun);
 
-  // Only answers in force: to a question that applies, or on a row its list still names.
+  const force = inForce(applicable, byKey);
   const told = new Map<string, Told>();
-  const isTold = (r: (typeof rows)[number]) =>
-    r.status === "answered" &&
-    r.value !== null &&
-    TOLD.has(String((r.source as { kind?: unknown } | null)?.kind));
-  const listOf = new Map<string, ApplicableQuestion>();
-  for (const q of applicable) {
-    const row = byKey.get(q.writes_to);
-    if (!row || row.status !== "answered") continue;
-    const add = { key: q.writes_to, value: row.value, confidence: Number(row.confidence) };
-    if (isTold(row)) told.set(q.writes_to, { ...add, question: q });
-    for (const id of rowIds(row.value)) listOf.set(id, q);
-  }
-  for (const row of rows) {
-    const list = listOf.get(ENTITY_ROW.exec(row.field_key)?.[2] ?? "");
-    if (!list || !isTold(row)) continue;
-    told.set(row.field_key, {
-      key: row.field_key,
-      value: row.value,
-      confidence: Number(row.confidence),
-      question: list,
-    });
+  for (const [key, question] of force.facts) {
+    const row = byKey.get(key);
+    if (row?.status !== "answered" || row.value === null) continue;
+    if (!TOLD.has(String((row.source as { kind?: unknown } | null)?.kind))) continue;
+    told.set(key, { key, value: row.value, confidence: Number(row.confidence), question });
   }
 
   return {
     profileId,
     applicable,
     statusOf,
+    short: open < SHORT_LIST,
     questions,
-    candidates: all.map((q) => q.id),
+    last,
     told,
     names: entityNamesOf(rows.map((r) => [r.field_key, { value: r.value }] as const)),
     currency,
-    margin: questions.some((q) => q.writes_to === "costs.gross_margin")
-      ? await workedOutMargin(profileId, rows as unknown as FieldRecordRow[], listOf, currency)
+    margin: questions.some((q) => q.writes_to === GROSS_MARGIN_KEY)
+      ? await workedOutMargin(profileId, rows as unknown as FieldRecordRow[], force.rows, currency)
       : null,
   };
 }
@@ -207,11 +199,18 @@ async function workedOutMargin(
     const economics = computeEconomics(view, currency);
     const reading = liveReadingOf(economics, sold.length);
     if (reading.basis !== "takings" || reading.value_pct === null) return null;
+    // The reading speaks for one currency (rule 1): with a product in another, it is not the whole.
+    if (economics.offers.some((o) => o.price.currency !== reading.currency)) return null;
     const keys = economics.offers.flatMap((o) => [
       ...(o.margin_pct?.derived_from ?? []),
       ...(o.volume !== null && sold.length > 1 ? [`offers.${o.offer_id}.volume_period`] : []),
     ]);
-    return { value_pct: reading.value_pct, formula: reading.formula, keys: [...new Set(keys)] };
+    return {
+      value_pct: reading.value_pct,
+      formula: reading.formula,
+      keys: [...new Set(keys)],
+      products: sold.length,
+    };
   } catch {
     // Figures the engine refuses give no answer to offer.
     return null;
@@ -230,14 +229,23 @@ const promptIn = (q: { id: string; prompt: unknown }, words: BankWords): string 
 function inWords(
   spec: InputSpec,
   key: string,
-  value: unknown,
+  stored: unknown,
   words: BankWords,
   names: EntityNames,
   options: readonly IntakeOption[] = [],
 ): string | null {
   const { locale } = words;
+  // A date or a text that is digits alone ("2018") comes back from the database as a number.
+  const value =
+    typeof stored === "number" && ["date", "text", "long_text"].includes(spec.type)
+      ? String(stored)
+      : stored;
   if (typeof value === "boolean") return trFor(locale, "leftover")(value ? "yes" : "no");
-  if (typeof value === "number") return num(value, decimalsOf(String(value)), locale);
+  if (typeof value === "number") {
+    return isPercentSpec(spec)
+      ? percentText(value, locale, decimalsOf(String(value)))
+      : num(value, decimalsOf(String(value)), locale);
+  }
   if (spec.type === "money") {
     return presentMoney(value as { amount_minor: number; currency: string }, locale);
   }
@@ -294,18 +302,21 @@ async function checked(
   stored: readonly LeftoverFinding[],
   words: BankWords,
 ): Promise<{ list: Checked[]; options: Map<string, IntakeOption[]> }> {
-  const derived = derivedFindings(s.questions, s.told, s.margin);
+  const findings = [...derivedFindings(s.questions, s.told, s.margin), ...stored];
+  const answered = new Set(findings.flatMap((f) => (f.kind === "answered" ? f.question_id : [])));
   const options = new Map(
     await Promise.all(
-      s.questions.map(
-        async (q) =>
-          [q.id, await optionsFor(s.profileId, q.input as InputSpec, words, q.id)] as const,
-      ),
+      s.questions
+        .filter((q) => answered.has(q.id))
+        .map(
+          async (q) =>
+            [q.id, await optionsFor(s.profileId, q.input as InputSpec, words, q.id)] as const,
+        ),
     ),
   );
   const list = s.questions.map((question): Checked => {
     const codes = (options.get(question.id) ?? []).map((o) => o.code);
-    const finding = [...derived, ...stored].find(
+    const finding = findings.find(
       (f) =>
         f.question_id === question.id &&
         stands(f, { question, told: s.told, codes, currency: s.currency }),
@@ -315,21 +326,22 @@ async function checked(
   return { list, options };
 }
 
-type CheckRow = typeof leftoverChecks.$inferSelect;
-
-const lastCheck = async (profileId: string): Promise<CheckRow | undefined> =>
-  (await db.select().from(leftoverChecks).where(eq(leftoverChecks.profile_id, profileId)))[0];
-
 /** The questions only a model can read, and whether they are worth sending now. */
-function dueFor(
-  s: Situation,
-  row: CheckRow | undefined,
-): { ask: ApplicableQuestion[]; answers: string; run_key: string; due: boolean } {
+function dueFor(s: Situation): {
+  ask: ApplicableQuestion[];
+  /** Every question there: the ones asked first. One that moves up later is not new. */
+  there: string[];
+  answers: string;
+  run_key: string;
+  due: boolean;
+} {
+  const row = s.last;
   const settled = new Set(derivedFindings(s.questions, s.told, s.margin).map((f) => f.question_id));
-  const ask = s.questions.filter((q) => !settled.has(q.id));
+  const ask = s.questions.filter((q) => !settled.has(q.id)).slice(0, MAX_CHECKED);
+  const there = [...new Set([...ask, ...s.questions].map((q) => q.id))];
   const answers = answersHash(s.told);
   const list = createHash("sha256")
-    .update([...s.candidates].sort().join("\n"))
+    .update([...there].sort().join("\n"))
     .digest("hex");
   // Read already, or being read (or failed) today, from these answers and with these questions there.
   const known =
@@ -340,9 +352,10 @@ function dueFor(
         Date.parse(row.claimed_at) > Date.now() - RETRY_AFTER_MS));
   return {
     ask,
+    there,
     answers,
     run_key: `${answers}:${list}`,
-    due: ask.length > 0 && s.told.size > 0 && !known,
+    due: s.short && ask.length > 0 && s.told.size > 0 && !known,
   };
 }
 
@@ -377,12 +390,16 @@ export async function leftoverView(
   locale: AppLocale,
 ): Promise<LeftoverView> {
   const words = await loadBankWords(locale);
-  const [s, row, left_out] = await Promise.all([
+  const [s, left_out] = await Promise.all([
     readSituation(accountId, profileId),
-    lastCheck(profileId),
     leftOut(profileId, words),
   ]);
+  const row = s.last;
   if (s.questions.length === 0) return { items: [], left_out, due: false };
+  // Only a finished check has read them.
+  const read = new Set(
+    row && row.answers_hash !== null ? row.question_ids.slice(0, MAX_CHECKED) : [],
+  );
   const { list, options } = await checked(s, row?.findings ?? [], words);
   const tell = await tellerIn(words, s);
 
@@ -397,6 +414,7 @@ export async function leftoverView(
       question_id: q.id,
       prompt: promptIn(q, words),
       status: s.statusOf(q.writes_to) === "skipped" ? ("skipped" as const) : ("unknown" as const),
+      compared: f !== null || read.has(q.id),
     };
     if (f === null) return { ...base, finding: null };
     if (f.kind === "matters") {
@@ -429,9 +447,20 @@ export async function leftoverView(
       s.currency,
     );
     const answer = value.ok ? inWords(spec, q.writes_to, value.value, words, s.names, opts) : null;
+    if (answer === null) return { ...base, finding: null };
+    // Three of many figures would not add up to an average over every product.
+    const products =
+      q.writes_to === GROSS_MARGIN_KEY && f.method !== FROM_EARLIER_METHOD
+        ? (s.margin?.products ?? 0)
+        : 0;
     return {
       ...base,
-      finding: answer === null ? null : { kind: "answered", ...shown, answer },
+      finding: {
+        kind: "answered",
+        ...shown,
+        ...(products > 1 ? { said: [], more: 0, products } : {}),
+        answer,
+      },
     };
   });
   const rank = (i: LeftoverItem) => (i.finding ? ORDER[i.finding.kind] : 3);
@@ -439,7 +468,7 @@ export async function leftoverView(
     // Array sort is stable: within a kind the order stays the list's own.
     items: items.sort((a, b) => rank(a) - rank(b)),
     left_out,
-    due: dueFor(s, row).due && hasKey(),
+    due: dueFor(s).due && hasKey(),
   };
 }
 
@@ -464,7 +493,7 @@ export async function checkLeftover(args: {
   const { accountId, profileId, locale } = args;
   if (!args.llm && !hasKey()) return "not_due";
   const s = await readSituation(accountId, profileId);
-  const { ask, answers, run_key, due } = dueFor(s, await lastCheck(profileId));
+  const { ask, there, answers, run_key, due } = dueFor(s);
   if (!due) return "not_due";
   if (
     !(await withinRateLimit(`leftover:${profileId}`, CHECKS_PER_DAY, 86_400_000)) ||
@@ -473,12 +502,16 @@ export async function checkLeftover(args: {
     return "capped";
   }
   const claimed_at = new Date().toISOString();
+  // Until it has finished, nothing counts as read: a check that fails is tried
+  // again a day later, though the last one read the same answers. What that one
+  // found stays, and is held against the live answers like everything here.
+  const claim = { run_key, claimed_at, question_ids: there, answers_hash: null };
   const [mine] = await db
     .insert(leftoverChecks)
-    .values({ profile_id: profileId, run_key, claimed_at, question_ids: s.candidates })
+    .values({ profile_id: profileId, ...claim })
     .onConflictDoUpdate({
       target: leftoverChecks.profile_id,
-      set: { run_key, claimed_at, question_ids: s.candidates },
+      set: claim,
       setWhere: sql`${leftoverChecks.run_key} <> ${run_key} OR ${leftoverChecks.claimed_at} < ${new Date(Date.now() - RETRY_AFTER_MS).toISOString()}`,
     })
     .returning({ profile_id: leftoverChecks.profile_id });
@@ -532,8 +565,8 @@ async function shownFinding(
   questionId: string,
   token: string,
 ): Promise<{ s: Situation; question: ApplicableQuestion; finding: LeftoverFinding }> {
-  const [s, row] = await Promise.all([readSituation(accountId, profileId), lastCheck(profileId)]);
-  const { list } = await checked(s, row?.findings ?? [], ENGLISH_WORDS);
+  const s = await readSituation(accountId, profileId);
+  const { list } = await checked(s, s.last?.findings ?? [], ENGLISH_WORDS);
   const at = list.find((c) => c.question.id === questionId);
   if (!at?.finding || findingToken(at.finding) !== token) {
     throw new LeftoverError(`what was shown for question ${questionId} no longer stands`, 409);
@@ -609,8 +642,14 @@ export async function leaveOut(
     const [made] = await tx
       .insert(questionsLeftOut)
       .values(row)
+      .onConflictDoNothing({
+        target: [questionsLeftOut.profile_id, questionsLeftOut.field_key],
+        where: isNull(questionsLeftOut.taken_back_at),
+      })
       .returning({ id: questionsLeftOut.id });
-    await tx.insert(decisionLog).values(logged(profileId, made!.id, { left_out: row }));
+    // Another tab or a colleague left it out in the same moment: it is out, and logged once.
+    if (!made) return;
+    await tx.insert(decisionLog).values(logged(profileId, made.id, { left_out: row }));
   });
 }
 

@@ -15,7 +15,7 @@ import {
   SHORT_LIST,
   stands,
 } from "./findings";
-import { factHash, leftOutKeys, stillSays } from "./left-out";
+import { factHash, inForce, leftOutKeys, stillSays } from "./left-out";
 import { FROM_EARLIER_METHOD } from "./types";
 
 const q = (
@@ -48,6 +48,10 @@ describe("which questions are looked at", () => {
     expect(ids(SHORT_LIST - 1)).toHaveLength(3);
     expect(ids(SHORT_LIST)).toEqual([]);
   });
+
+  it("keeps the list it has shown when an answer opens more questions", () => {
+    expect(leftoverQuestions(list, (k) => status[k], SHORT_LIST, true)).toHaveLength(3);
+  });
 });
 
 describe("what plain code already answers", () => {
@@ -62,7 +66,8 @@ describe("what plain code already answers", () => {
 
   it("gives nothing without the fact, or when a figure in it isn't the person's own", () => {
     expect(derivedFindings([size], told({}), null)).toEqual([]);
-    const worked = { value_pct: 62, formula: "f", keys: ["offers.x.price", "offers.x.unit_cost"] };
+    const keys = ["offers.x.price", "offers.x.unit_cost"];
+    const worked = { value_pct: 62, formula: "f", keys, products: 1 };
     expect(derivedFindings([margin], told({ "offers.x.price": 1 }), worked)).toEqual([]);
     expect(
       derivedFindings([margin], told({ "offers.x.price": 1, "offers.x.unit_cost": 1 }), worked),
@@ -91,6 +96,37 @@ describe("a value has to be said in the facts it rests on", () => {
     expect(says({ type: "money" }, { ...huf, currency: "EUR" }, huf)).toBe(false);
     expect(says({ type: "money" }, { ...huf, currency: "EUR" }, "45 000 a month")).toBe(false);
     expect(says({ type: "money" }, { ...huf, currency: "EUR" }, "45 000 EUR a month")).toBe(true);
+  });
+
+  it("an amount in another currency than the sentence names is not what was said", () => {
+    const eur = { amount_minor: 500_00, currency: "EUR" };
+    const inEur = (value: unknown, text: string) => saidIn({ type: "money" }, value, [text], "EUR");
+    for (const text of [
+      "At most $500 a month",
+      "at most 500 usd",
+      "500 dollár havonta",
+      "Legfeljebb 500 Ft",
+      "500 zł miesięcznie",
+      "500 CAD a month",
+      "500 美元",
+      "€500, about $550",
+    ]) {
+      expect(inEur(eur, text), text).toBe(false);
+    }
+    for (const text of ["At most €500 a month", "500 euró", "500 a month", "500欧元", "gift 500"]) {
+      expect(inEur(eur, text), text).toBe(true);
+    }
+    // The currency the sentence names is the one to keep, and "$" is any dollar.
+    expect(inEur({ ...eur, currency: "USD" }, "At most $500 a month")).toBe(true);
+    expect(
+      saidIn({ type: "money" }, { ...eur, currency: "CAD" }, ["At most $500 a month"], "CAD"),
+    ).toBe(true);
+  });
+
+  it("reads a year alone as the date it is, though the database gives it back as a number", () => {
+    expect(says({ type: "date" }, "2018", 2018)).toBe(true);
+    expect(says({ type: "date" }, "2018", 20180)).toBe(false);
+    expect(says({ type: "date" }, "2018-05", 2018)).toBe(false);
   });
 
   it("a text is copied, a date is one that was given", () => {
@@ -162,6 +198,7 @@ describe("what a finding must hold up to", () => {
 
 describe("a question left out", () => {
   const row = { field_key: "a", rests_on: rests({ b: "no post" }) };
+  const all = new Map([["b", null]]);
   const views = (b: unknown, a: FieldStatus = "skipped") =>
     new Map([
       ["a", { status: a, value: a === "answered" ? "x" : null }],
@@ -169,14 +206,35 @@ describe("a question left out", () => {
     ]);
 
   it("stays out while the fact says the same, recorded again or not", () => {
-    expect([...leftOutKeys([row], views("no post"))]).toEqual(["a"]);
+    expect([...leftOutKeys([row], views("no post"), all)]).toEqual(["a"]);
   });
 
   it("is back when the fact changes or is taken away, and gone from here once answered", () => {
-    expect(leftOutKeys([row], views("we post")).size).toBe(0);
-    expect(leftOutKeys([row], new Map()).size).toBe(0);
-    expect(leftOutKeys([row], views("no post", "answered")).size).toBe(0);
-    expect(stillSays([], views("no post"))).toBe(false);
+    expect(leftOutKeys([row], views("we post"), all).size).toBe(0);
+    expect(leftOutKeys([row], new Map(), all).size).toBe(0);
+    expect(leftOutKeys([row], views("no post", "answered"), all).size).toBe(0);
+    expect(stillSays([], views("no post"), all)).toBe(false);
+  });
+
+  it("is back when its fact is no longer in force, though the record still says the same", () => {
+    expect(leftOutKeys([row], views("no post"), new Map()).size).toBe(0);
+  });
+
+  it("counts a fact as in force while its question applies, or its row is on the list", () => {
+    const bread = "11111111-1111-4111-8111-111111111111";
+    const course = "22222222-2222-4222-8222-222222222222";
+    const held = new Map([
+      ["offers", { status: "answered" as const, value: { entity_ids: [bread] } }],
+      [`offers.${bread}.price`, { status: "answered" as const, value: 1 }],
+      [`offers.${course}.price`, { status: "answered" as const, value: 2 }],
+      ["b", { status: "answered" as const, value: "no post" }],
+      ["skipped", { status: "skipped" as const, value: null }],
+    ]);
+    const asks = (...keys: string[]) => keys.map((writes_to) => ({ writes_to }));
+    const { facts, rows } = inForce(asks("offers", "skipped"), held);
+    expect([...facts.keys()].sort()).toEqual(["offers", `offers.${bread}.price`]);
+    expect([...rows.keys()]).toEqual([bread]);
+    expect([...inForce(asks("b"), held).facts.keys()]).toEqual(["b"]);
   });
 });
 
