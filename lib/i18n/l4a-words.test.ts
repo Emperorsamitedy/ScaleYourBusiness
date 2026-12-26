@@ -104,6 +104,28 @@ describe("role refusals (roleWords)", () => {
     for (const a of ROLE_ACTION_KEYS) expect(refusalFor(a), a).toBe(englishRefusal(a));
   });
 
+  it("refuses in the words of the page it stands on: delete, and accountants or agencies", () => {
+    // [the page's own word for deleting, its accountants, its agencies]
+    const words: Record<AppLocale, [RegExp, RegExp, RegExp]> = {
+      en: [/deleted/, /accountant/, /agency/],
+      "de-DE": [/Löschung/, /Steuerberater/, /Agentur/],
+      "es-ES": [/elimin/, /gestoría/, /agencia/],
+      "fr-FR": [/suppression/, /comptable/, /agence/],
+      "hu-HU": [/törlés/, /könyvelő/, /ügynökség/],
+      "ru-RU": [/удаление/, /бухгалтер/, /агентств/],
+      "zh-Hans": [/删除/, /会计/, /代理机构/],
+    };
+    for (const [locale, [deletes, accountant, agency]] of Object.entries(words)) {
+      const tr = trFor(locale as AppLocale, "roleWords");
+      expect(refusalFor("business.erase", tr), locale).toMatch(deletes);
+      expect(refusalFor("mandates.manage", tr), locale).toMatch(accountant);
+      expect(refusalFor("mandates.manage", tr), locale).toMatch(agency);
+    }
+    // The old words are gone.
+    expect(refusalFor("business.erase")).not.toMatch(/eras/);
+    expect(refusalFor("mandates.manage")).not.toMatch(/firm/);
+  });
+
   it("refuses in the person's own language, through the status gate", async () => {
     const session = (language: string | null): AuthedSession => ({
       account_id: "acc-1",

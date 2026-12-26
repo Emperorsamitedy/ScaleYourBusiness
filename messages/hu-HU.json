@@ -1462,7 +1462,7 @@
       "noEmail": "Az e-mail-küldés még nem érhető el, ezért semmi sem megy ki.",
       "lastSent": "Utoljára elküldve: {date}.",
       "warningsSwitch": "Kérem e-mailben a figyelmeztetést aznap, amikor megjelenik",
-      "warningsOff": "Kikapcsolva. A figyelmeztetések csak az alkalmazásban és a heti összefoglalóban láthatók.",
+      "warningsOff": "Kikapcsolva. A figyelmeztetések továbbra is láthatók az alkalmazásban és a heti összefoglalóban, és ha bekapcsolta a telefonos értesítéseket, a telefonjára is megérkeznek.",
       "channel": {
         "legend": "Küldés módja",
         "email": "E-mail",
@@ -1475,6 +1475,8 @@
         "consent": "Küldjék a heti ScaleX-összefoglalómat erre a számra WhatsAppon. Itt bármikor leállíthatom, és a ScaleX a számot semmi másra nem használja.",
         "agree": "Igen, kérem WhatsAppon",
         "on": "A WhatsApp-üzenet {date} óta erre a számra megy: {number}.",
+        "saved": "Az Ön WhatsApp-száma: {number}.",
+        "notChosen": "Oda semmi sem megy, amíg fent csak az „E-mail” van kiválasztva.",
         "withdraw": "WhatsApp leállítása",
         "forget": "Leállítás és a számom törlése",
         "none": "Adjon meg egy telefonszámot, hogy WhatsAppon is kapjon értesítést.",
@@ -2594,6 +2596,7 @@
       "sectionLabel": "Írási hozzáférés · külön hozzájárulás",
       "title": {
         "off": "Kikapcsolva. Semmi sem tehető közzé.",
+        "offShop": "Kikapcsolva. A ScaleX semmit sem módosíthat a boltjában.",
         "paused": "Szüneteltetve. A folytatáshoz kapcsolja össze újra.",
         "on": "Bekapcsolva, csak arra, amit Ön jóváhagy"
       },
@@ -2785,6 +2788,7 @@
         "generic": "A Facebookos bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       },
       "nothingSent": "Az összekapcsolás igazolja a tokent, és rögzíti a hozzájárulását. Az egyes elemek jóváhagyása előtt semmi sem kerül közzétételre és semmi sem változik, a ScaleX-en keresztüli közzététel pedig még nincs bekapcsolva.",
+      "nothingSentShop": "Az összekapcsolás igazolja a tokent, és rögzíti a hozzájárulását. A boltjában csak az változik, amit Ön egyenként jóváhagy.",
       "disconnectNote": "A leválasztás azonnal törli itt a tokent. A Meta oldalán semmit sem von vissza: az ottani engedélyek visszavonásához távolítsa el az alkalmazást az üzleti beállításaiból.",
       "access": {
         "label": "Meta-hozzáférési szint · {level}",
@@ -7586,7 +7590,7 @@
       "payments_read": "Csak tulajdonos láthatja a kifizetéseket és a banki fájljaikat.",
       "peers_consent": "Csak tulajdonos döntheti el, hogy a vállalkozás számai bekerülnek-e a hasonló vállalkozásokkal való összehasonlításba.",
       "ladder_manage": "Csak tulajdonos módosíthatja, mit tehet a ScaleX önállóan.",
-      "mandates_manage": "Csak tulajdonos adhat vagy vonhat vissza egy iroda hozzáférését ehhez a vállalkozáshoz.",
+      "mandates_manage": "Csak tulajdonos adhatja meg vagy vonhatja vissza egy könyvelő vagy ügynökség hozzáférését ehhez a vállalkozáshoz.",
       "growth_manage": "Csak tulajdonos vagy menedzser adhat hozzá anyagokat és nyithat kreatív briefet.",
       "growth_voice": "Csak tulajdonos erősítheti meg a márkahangot és rögzíthet képmás-felhasználási engedélyt.",
       "business_erase": "Csak tulajdonos kérheti a vállalkozás törlését."

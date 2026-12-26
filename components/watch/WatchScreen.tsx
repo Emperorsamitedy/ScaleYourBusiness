@@ -91,7 +91,7 @@ interface ModulesView {
   analytics: { enabled: boolean; fixed: boolean; why: string };
 }
 /** Idea 42: the weekly summary email switch (GET /api/summary). */
-interface SummaryView {
+export interface SummaryView {
   enabled: boolean;
   owner: boolean;
   in_care: boolean;
@@ -687,7 +687,7 @@ function ModulesCard({
   );
 }
 
-function SummaryCard({
+export function SummaryCard({
   summary,
   onToggle,
   onWarnings,
@@ -778,6 +778,8 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const consent = t("whatsapp.consent");
+  const canSend = wa.missing.length === 0;
+  const join = locale === "zh-Hans" ? "" : " ";
 
   const call = async (init: RequestInit, url = "/api/summary/whatsapp") => {
     setBusy(true);
@@ -832,16 +834,23 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
           </label>
         ))}
       </fieldset>
-      {channel !== "email" && wa.missing.length > 0 && (
-        <p className="wt-why">{t("whatsapp.notSetUp")}</p>
-      )}
       {wa.opted_in ? (
         <>
+          {/* "Goes to" only when it does: this server can send, the summary is on, WhatsApp is chosen. */}
           <p className="wt-why">
-            {t("whatsapp.on", {
-              number: wa.number ?? "",
-              date: wa.opted_in_at ? dayText(wa.opted_in_at, false, locale) : "",
-            })}
+            {canSend && summary.enabled && channel !== "email"
+              ? t("whatsapp.on", {
+                  number: wa.number ?? "",
+                  date: wa.opted_in_at ? dayText(wa.opted_in_at, false, locale) : "",
+                })
+              : [
+                  t("whatsapp.saved", { number: wa.number ?? "" }),
+                  !canSend
+                    ? t("whatsapp.notSetUp")
+                    : channel === "email" && t("whatsapp.notChosen"),
+                ]
+                  .filter(Boolean)
+                  .join(join)}
           </p>
           {wa.yours && (
             <p className="wt-actions">
@@ -860,12 +869,14 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
         </>
       ) : (
         <>
-          {wa.yours && (
+          {(wa.yours || !canSend) && (
             <p className="wt-why">
-              {t("whatsapp.none")} {t("whatsapp.only")}
+              {[wa.yours && t("whatsapp.none"), t(canSend ? "whatsapp.only" : "whatsapp.notSetUp")]
+                .filter(Boolean)
+                .join(join)}
             </p>
           )}
-          {channel !== "email" && <p className="wt-why">{t("whatsapp.needsYes")}</p>}
+          {canSend && channel !== "email" && <p className="wt-why">{t("whatsapp.needsYes")}</p>}
           {wa.yours ? (
             <form
               className="wt-whatsapp-form"

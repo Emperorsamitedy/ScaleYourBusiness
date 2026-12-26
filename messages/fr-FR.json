@@ -1462,7 +1462,7 @@
       "noEmail": "L’envoi d’e-mails n’est pas encore disponible : rien n’est envoyé.",
       "lastSent": "Dernier envoi le {date}.",
       "warningsSwitch": "M’envoyer une alerte par e-mail le jour où elle apparaît",
-      "warningsOff": "Désactivé. Les alertes n’apparaissent que dans l’application et dans le résumé hebdomadaire.",
+      "warningsOff": "Désactivé. Les alertes restent visibles dans l’application et dans le résumé hebdomadaire, et arrivent sur votre téléphone si vous y avez activé les notifications.",
       "channel": {
         "legend": "L’envoyer par",
         "email": "E-mail",
@@ -1475,6 +1475,8 @@
         "consent": "Envoyer mon résumé hebdomadaire ScaleX à ce numéro sur WhatsApp. Je peux l’arrêter ici à tout moment, et ScaleX n’utilise le numéro pour rien d’autre.",
         "agree": "Oui, l’envoyer sur WhatsApp",
         "on": "WhatsApp est envoyé au {number} depuis le {date}.",
+        "saved": "Votre numéro WhatsApp est le {number}.",
+        "notChosen": "Rien n’y est envoyé tant que seul « E-mail » est choisi ci-dessus.",
         "withdraw": "Arrêter WhatsApp",
         "forget": "Arrêter et oublier mon numéro",
         "none": "Ajoutez un numéro de téléphone pour recevoir aussi des notifications sur WhatsApp.",
@@ -2594,6 +2596,7 @@
       "sectionLabel": "Accès en écriture · un consentement distinct",
       "title": {
         "off": "Désactivé. Rien ne peut être publié.",
+        "offShop": "Désactivé. ScaleX ne peut rien modifier dans votre boutique.",
         "paused": "En pause. Reconnectez pour continuer.",
         "on": "Activé, uniquement pour ce que vous validez"
       },
@@ -2785,6 +2788,7 @@
         "generic": "La connexion avec Facebook n’a pas abouti. Rien n’a été connecté."
       },
       "nothingSent": "La connexion vérifie le jeton et enregistre votre consentement. Rien n’est publié ni modifié tant que vous n’avez pas validé chaque élément, et la publication via ScaleX n’est pas encore activée.",
+      "nothingSentShop": "La connexion vérifie le jeton et enregistre votre consentement. Rien ne change dans votre boutique tant que vous n’avez pas validé chaque modification.",
       "disconnectNote": "La déconnexion supprime immédiatement le jeton ici. Elle ne révoque rien du côté de Meta : pour y retirer les autorisations, supprimez l’application des paramètres de votre entreprise.",
       "access": {
         "label": "Niveau d’accès Meta · {level}",
@@ -7586,10 +7590,10 @@
       "payments_read": "Seul un propriétaire peut voir les paiements et leurs fichiers bancaires.",
       "peers_consent": "Seul un propriétaire peut décider si les chiffres de cette entreprise entrent dans la comparaison avec des entreprises similaires.",
       "ladder_manage": "Seul un propriétaire peut changer ce que ScaleX peut faire de lui-même.",
-      "mandates_manage": "Seul un propriétaire peut donner ou retirer à un cabinet l’accès à cette entreprise.",
+      "mandates_manage": "Seul un propriétaire peut donner ou retirer à un comptable ou à une agence l’accès à cette entreprise.",
       "growth_manage": "Seul un propriétaire ou un gestionnaire peut ajouter des médias et ouvrir des briefs créatifs.",
       "growth_voice": "Seul un propriétaire peut confirmer la voix de la marque et enregistrer les autorisations d’image.",
-      "business_erase": "Seul un propriétaire peut demander l’effacement de cette entreprise."
+      "business_erase": "Seul un propriétaire peut demander la suppression de cette entreprise."
     }
   },
   "authWords": {

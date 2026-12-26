@@ -49,7 +49,7 @@ export const NAV_SERVICE_WORDS = {
   },
   degraded: {
     en: "NAV stopped accepting the technical user. Figures from NAV are paused; reconnect it in Connected platforms.",
-    hu: "A NAV nem fogadja el többé a technikai felhasználót. A NAV-ból származó adatok szünetelnek; csatlakoztassa újra a Kapcsolatok oldalon.",
+    hu: "A NAV nem fogadja el többé a technikai felhasználót. A NAV-ból származó adatok szünetelnek; csatlakoztassa újra az Összekapcsolt platformok oldalon.",
   },
 } as const;
 

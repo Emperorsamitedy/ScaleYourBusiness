@@ -16,6 +16,8 @@ import {
   intakeEvents,
   metricObservations,
 } from "../../../db/schema";
+import enWords from "../../../messages/en.json";
+import huWords from "../../../messages/hu-HU.json";
 import { bootstrapIntake } from "../../intake/service";
 import type { NavTransport } from "./connector";
 import { NAV_CONNECTOR } from "./connector";
@@ -169,6 +171,9 @@ describe("§E.3 / §E.6 — sync, and degrading without blanking", () => {
     const [row] = await db.select().from(connections).where(eq(connections.id, connection_id));
     expect(row).toMatchObject({ status: "failed", last_error: NAV_SERVICE_WORDS.degraded.hu });
     expect(row!.last_error).not.toMatch(/\b[45]\d\d\b|ERROR|funcCode/);
+    // It sends the owner to the page by the name the menu gives it, in both languages.
+    expect(NAV_SERVICE_WORDS.degraded.hu).toContain(`az ${huWords.nav.item.connections} oldalon`);
+    expect(NAV_SERVICE_WORDS.degraded.en).toContain(enWords.nav.item.connections);
     const kept = await db
       .select()
       .from(metricObservations)

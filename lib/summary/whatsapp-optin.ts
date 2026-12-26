@@ -11,11 +11,12 @@
 // ids only, never the number.
 
 import { createHash } from "node:crypto";
-import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { whatsappOptins } from "../../db/schema";
+import { users, whatsappOptins } from "../../db/schema";
 import type { AppLocale } from "../i18n/locales";
 import { wordsFor } from "../i18n/recipient";
+import { SUMMARY_CHANNEL_KEY, summaryChannel, wantsWhatsApp } from "./switch";
 import { WHATSAPP_CONSENT_VERSION, toE164 } from "./whatsapp";
 
 export interface LiveOptin {
@@ -59,7 +60,9 @@ export type OptInResult =
 /**
  * Record a yes. `shown` is the sentence the screen showed, sent back as is;
  * it must equal the catalogue's for `locale`. A live yes before it is
- * withdrawn in the same transaction, so at most one is ever live.
+ * withdrawn in the same transaction, so at most one is ever live. A yes on
+ * email alone (the default) adds WhatsApp to it there too: "yes, send it on
+ * WhatsApp" is true without a second choice.
  */
 export async function optIn(args: {
   accountId: string;
@@ -90,7 +93,22 @@ export async function optIn(args: {
         opted_in_at: now,
       })
       .returning({ id: whatsappOptins.id, opted_in_at: whatsappOptins.opted_in_at });
-    return inserted!;
+    const [user] = await tx
+      .select({ prefs: users.notification_prefs })
+      .from(users)
+      .where(eq(users.id, args.userId))
+      .for("update");
+    let channel = summaryChannel(user?.prefs);
+    if (!wantsWhatsApp(channel)) {
+      channel = "both";
+      await tx
+        .update(users)
+        .set({
+          notification_prefs: sql`${users.notification_prefs} || jsonb_build_object(${SUMMARY_CHANNEL_KEY}::text, ${channel}::text)`,
+        })
+        .where(eq(users.id, args.userId));
+    }
+    return { ...inserted!, channel };
   });
   console.log(
     JSON.stringify({
@@ -99,6 +117,7 @@ export async function optIn(args: {
       optin_id: row.id,
       consent_version: WHATSAPP_CONSENT_VERSION,
       locale: args.locale,
+      channel: row.channel,
     }),
   );
   return { ok: true, optin: { id: row.id, phone_number: number, opted_in_at: row.opted_in_at } };

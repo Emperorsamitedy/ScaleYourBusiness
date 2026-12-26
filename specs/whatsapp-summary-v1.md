@@ -121,6 +121,14 @@ one message never mixes two languages.
   (`whatsapp-summary-v1`, bumped whenever the sentence changes), the
   language, the sentence's sha256, and `opted_in_at`. At most one live yes
   per user (a partial unique index); a new yes withdraws the old.
+- A yes given while the channel is `email` (the default) sets it to `both`
+  in the same transaction (2026-12-26): pressing "Yes, send it on WhatsApp"
+  is enough. `whatsapp` and `both` stay as they are, and withdrawing leaves
+  the channel alone.
+- The card says "WhatsApp goes to {number}" only when it does: the server
+  can send, the summary is on and the channel holds WhatsApp. Otherwise it
+  shows the saved number and why nothing goes there. A server that can't
+  send WhatsApp says so on every channel.
 - Withdrawing is one click and immediate: `withdrawn_at` is stamped, and the
   runner reads the live yes at send time.
 - The number is erasable PII: "Stop and forget my number" (and removing the
