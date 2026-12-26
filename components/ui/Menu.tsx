@@ -15,6 +15,8 @@ import "../../app/ui.css";
 
 /** The room kept between a menu and the window's edge. */
 const EDGE = 12;
+/** How long after a resize the bar is still rearranging itself. */
+const SETTLE_MS = 250;
 
 export interface MenuTriggerProps {
   ref: Ref<HTMLButtonElement>;
@@ -42,7 +44,8 @@ export function Menu({
 
   // It hangs from the button's right edge; under a button near the left
   // edge (the bell on a phone) that would start off-screen, so it is moved
-  // back inside the window before it is painted, and again on a resize.
+  // back inside the window before it is painted, and again on a resize: at
+  // once, and once more when the bar above has settled into its new width.
   useLayoutEffect(() => {
     if (!open) return;
     const fit = () => {
@@ -53,9 +56,18 @@ export function Menu({
       const by = nudgeInto(r.left, r.right, document.documentElement.clientWidth, EDGE);
       if (by !== 0) menu.style.setProperty("--ui-menu-nudge", `${Math.round(by)}px`);
     };
+    let settled: ReturnType<typeof setTimeout> | undefined;
+    const resized = () => {
+      fit();
+      clearTimeout(settled);
+      settled = setTimeout(fit, SETTLE_MS);
+    };
     fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    window.addEventListener("resize", resized);
+    return () => {
+      clearTimeout(settled);
+      window.removeEventListener("resize", resized);
+    };
   }, [open]);
 
   useEffect(() => {
