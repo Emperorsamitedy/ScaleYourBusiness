@@ -7844,6 +7844,9 @@
       "genClip": "Generar con IA un clip de {seconds} segundos para «{title}»: unos {money}, porque no hay grabaciones",
       "firstPosts": "Sus primeras {pieces} publicaciones en su nueva página, la semana que viene",
       "publish": "Publicar «{title}» en {platform}: {date}, {time} ({zone})",
+      "itemMove": "Mover «{title}» del {from} al {to}",
+      "itemPlace": "Poner «{title}» el {to} (hasta ahora sin día)",
+      "itemRename": "Cambiar el título de «{title}» a «{name}»",
       "trialOpen": "Abrir a las {time} ({weekdays}) durante {weeks} semanas (una prueba)",
       "trialClose": "Cerrar a las {time} ({weekdays}), una hora antes, durante {weeks} semanas (una prueba)",
       "trialBackOpening": "Restablecer en Google la hora de apertura ({weekdays}) a las {time}: la prueba de {weeks} semanas ha terminado",
@@ -7856,6 +7859,9 @@
       "poCancel": "Correo a {who} para cancelar el pedido de compra {number}, enviado el {date}",
       "poReplace": "Correo a {who} para cancelar el pedido de compra {number}, enviado el {date}; lo sustituye un pedido nuevo",
       "poSend": "Enviar por correo el pedido de compra {number} a {supplier}: {items}, {cost}",
+      "poCancelUnnamed": "Correo a su proveedor para cancelar el pedido de compra {number}, enviado el {date}",
+      "poReplaceUnnamed": "Correo a su proveedor para cancelar el pedido de compra {number}, enviado el {date}; lo sustituye un pedido nuevo",
+      "poSendUnnamed": "Enviar por correo el pedido de compra {number} a su proveedor: {items}, {cost}",
       "replyStars": "Publicar en Google su respuesta a una reseña de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}}",
       "reply": "Publicar en Google su respuesta a una reseña",
       "featureVideo": "Destacar «{name}» en un vídeo corto en {channel}",
@@ -8375,6 +8381,7 @@
       "quietStretch": "un periodo tranquilo (el año pasado {count, plural, one {esa misma semana se quedó} many {esas mismas # semanas se quedaron} other {esas mismas # semanas se quedaron}} en {spread} su semana normal)",
       "outrun": "en el extremo prudente, unos {amount} más de salidas que de entradas cada semana",
       "startClose": "un punto de partida cercano a la línea: su efectivo de hoy es {amount}",
+      "unnamedCost": "Un coste",
       "sentence": "El dinero podría apretar {when, select, now {esta semana} other {la semana del {day}}}: en el extremo prudente el saldo queda en unos {low}, {line, select, buffer {por debajo de los {buffer} que quiere conservar} other {por debajo de cero, con la cuenta en descubierto}}{both, select, yes {; incluso en el extremo optimista se queda en unos {high}} other {}}. Por qué: {reasons}."
     },
     "scenario": {
@@ -8485,6 +8492,7 @@
       "unmatched": "este artículo no está asociado a ninguno de sus productos, así que no sé cuál es su proveedor",
       "assumed": "{days} días, SUPUESTO: {reason}",
       "phraseNamed": "{supplier} tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} en entregar",
+      "phraseUnnamed": "su proveedor tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} en entregar",
       "phraseAssumed": "una entrega tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} (SUPUESTO)",
       "line": "plazo de entrega: {why}",
       "yourSupplier": "Su proveedor"

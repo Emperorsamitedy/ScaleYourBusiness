@@ -3,10 +3,11 @@
 // held to the code that writes each title, so a changed sentence fails here
 // instead of quietly arriving in English.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
+import { calendarSummary } from "../content/calendar";
 import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { englishPatterns } from "../i18n/stored";
@@ -126,6 +127,21 @@ const TITLES: readonly [string, string, string][] = [
     "„Autumn mugs” közzététele itt: Instagram, 2026. dec. 28., 18:00 (Europe/Budapest)",
   ],
   [
+    "itemMove",
+    "Move “Autumn mugs” from 2026-12-20 to 2026-12-28",
+    "„Autumn mugs” áthelyezése másik napra: 2026. dec. 20. helyett 2026. dec. 28.",
+  ],
+  [
+    "itemPlace",
+    "Move “Autumn mugs” from no day to 2026-12-28",
+    "„Autumn mugs” beütemezése erre a napra: 2026. dec. 28. (eddig nem volt napja)",
+  ],
+  [
+    "itemRename",
+    "Rename “Autumn mugs” to “Winter mugs”",
+    "„Autumn mugs” átnevezése, az új cím: „Winter mugs”",
+  ],
+  [
     "trialOpen",
     "Open at 08:00 on Mondays for 4 weeks (a trial)",
     "Nyitás ekkor: 08:00 (hétfő), 4 héten át (próba)",
@@ -201,6 +217,21 @@ const TITLES: readonly [string, string, string][] = [
     "E-mail ide: Midland Clay, a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.), amelyet új megrendelés vált fel",
   ],
   [
+    "poCancelUnnamed",
+    "Email Your supplier to cancel purchase order PO-0007, sent on 2026-12-20",
+    "E-mail az Ön beszállítójának a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.)",
+  ],
+  [
+    "poReplaceUnnamed",
+    "Email Your supplier to cancel purchase order PO-0007, sent on 2026-12-20, to be replaced by a new order",
+    "E-mail az Ön beszállítójának a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.), amelyet új megrendelés vált fel",
+  ],
+  [
+    "poSendUnnamed",
+    "Email purchase order PO-0007 to Your supplier: 40 × Blue Mug, prices to be confirmed by the supplier",
+    "PO-0007 számú megrendelés elküldése e-mailben az Ön beszállítójának. 40 × Blue Mug, az árakat a beszállító erősíti meg",
+  ],
+  [
     "poSend",
     "Email purchase order PO-0007 to Midland Clay: 3 items, €1,240.00 at the prices on file for 2 lines, 1 line to be priced by the supplier",
     "PO-0007 számú megrendelés elküldése e-mailben, címzett: Midland Clay. 3 termék, 1240,00 EUR a nyilvántartott árakon (2 tétel), a beszállító árazza be: 1 tétel",
@@ -268,9 +299,14 @@ const TITLES: readonly [string, string, string][] = [
   ],
 ];
 
+/** What a proposal keeps beside its title, for the titles read with it. */
+const DETAILS: Readonly<Record<string, unknown>> = {
+  reorderFrom: { note_only: true, stock: { name: "Blue Mug" } },
+};
+
 describe("a title ScaleX wrote is said in the reader's language", () => {
-  it.each(TITLES)("%s, in Hungarian", (_key, stored, said) => {
-    expect(hu(stored)).toBe(said);
+  it.each(TITLES)("%s, in Hungarian", (key, stored, said) => {
+    expect(hu(stored, DETAILS[key])).toBe(said);
   });
 
   it("covers every title in the catalogue, and none stays in English in any language", () => {
@@ -278,9 +314,11 @@ describe("a title ScaleX wrote is said in the reader's language", () => {
     for (const [key, stored] of TITLES) {
       expect(titleIn({ summary: stored }, "en"), key).toBe(stored);
       for (const l of OTHERS) {
-        const said = titleIn({ summary: stored }, l)!;
+        const said = titleIn({ summary: stored, detail: DETAILS[key] }, l)!;
         expect(said, `${l} ${key}`).not.toBe(stored);
         expect(said, `${l} ${key}`).not.toMatch(/queueWords|undefined|NaN|\{/);
+        // A date that ends in a full stop doesn't double the sentence's own.
+        expect(said, `${l} ${key}`).not.toMatch(/\.\./);
         // The names in the title stay as they are; the words around them don't.
         expect(said, `${l} ${key}`).not.toMatch(
           /\b(the|your|you|with|from|over|says|both|items?|lines?|weeks?|days?|since|back)\b/i,
@@ -310,6 +348,62 @@ describe("a title ScaleX wrote is said in the reader's language", () => {
     );
     // Not kept: the names are not guessed apart.
     expect(hu(summary)).toContain("Salt and Pepper Set and Blue Mug");
+  });
+
+  it("a reorder note's item may have “from” in its name: no supplier is made of it", () => {
+    const note = (from: string) =>
+      `Reorder 40 × Honey from Tihany${from}: a note for you, not an order`;
+    const detail = { note_only: true, stock: { name: "Honey from Tihany" } };
+    expect(hu(note(""), detail)).toBe(
+      "Utánrendelés: 40 × Honey from Tihany. Emlékeztető Önnek, nem megrendelés",
+    );
+    expect(hu(note(" from Midland Clay"), detail)).toBe(
+      "Utánrendelés: 40 × Honey from Tihany, beszállító: Midland Clay. Emlékeztető Önnek, nem megrendelés",
+    );
+    // A supplier with no name on file adds nothing to the note.
+    expect(hu(note(" from Your supplier"), detail)).toBe(
+      "Utánrendelés: 40 × Honey from Tihany. Emlékeztető Önnek, nem megrendelés",
+    );
+    // The item's name isn't kept, or isn't the title's: where to split is not guessed.
+    for (const d of [undefined, { stock: {} }, { stock: { name: "Salt" } }]) {
+      for (const l of OTHERS) {
+        expect(titleIn({ summary: note(""), detail: d }, l)).toBe(note(""));
+      }
+    }
+  });
+
+  it("a calendar item's new day or name is said from what its writer writes", () => {
+    const move = { op: "reschedule", from: "2026-12-20", to: "2026-12-28" } as const;
+    expect(hu(calendarSummary("Autumn mugs", move))).toBe(
+      "„Autumn mugs” áthelyezése másik napra: 2026. dec. 20. helyett 2026. dec. 28.",
+    );
+    expect(hu(calendarSummary("Autumn mugs", { ...move, from: null }))).toBe(
+      "„Autumn mugs” beütemezése erre a napra: 2026. dec. 28. (eddig nem volt napja)",
+    );
+    const rename = { op: "retitle", from: "Autumn mugs", to: "Winter mugs" } as const;
+    expect(hu(calendarSummary("Autumn mugs", rename))).toBe(
+      "„Autumn mugs” átnevezése, az új cím: „Winter mugs”",
+    );
+  });
+
+  it("a rename too long for a title is read from the whole request; an unclear one stays", () => {
+    const long = `Rename “${"Autumn mugs ".repeat(8).trim()}” to “Winter mugs for everyone at home”`;
+    const stored = `${long.slice(0, 117)}…`;
+    expect(hu(stored, { requested_change: long })).toContain("„Winter mugs for everyone at home”");
+    expect(hu(stored, { requested_change: "Something else" })).toBe(stored);
+    expect(hu(stored)).toBe(stored);
+    // The new name could start at either "to".
+    const unclear = "Rename “From “A” to “B”” to “C”";
+    expect(hu(unclear)).toBe(unclear);
+    expect(
+      hu(unclear, { calendar_edit: { op: "retitle", from: "From “A” to “B”", to: "C" } }),
+    ).toBe("„From “A” to “B”” átnevezése, az új cím: „C”");
+  });
+
+  it("two full stops inside a name stay as they are", () => {
+    expect(hu('Pause "Wait.. what": return on ad spend 1.10 over 14 days')).toBe(
+      "„Wait.. what” szüneteltetése: 14 nap hirdetési megtérülése 1,10",
+    );
   });
 
   it("a purchase order's items may hold a comma, and its prices may be open", () => {
@@ -372,6 +466,40 @@ describe("the catalogue's English is what the code writes", () => {
         .join("\\$\\{[^`]+?\\}");
       expect(source, key).toMatch(new RegExp(`["\`]${re}["\`]`));
     }
+  });
+
+  it("no writer of proposals is left out", () => {
+    // Every file that creates one: its titles are in TITLES or said by their
+    // own module's words above, or are a person's or a model's, kept as written.
+    const known = [
+      ...Object.keys(WRITTEN_IN),
+      "lib/assistant/changes.ts", // itemMove, itemPlace, itemRename
+      "lib/content/candidates.ts", // clips, clipsPhoto
+      "lib/content/generation.ts", // genImage, genClip
+      "lib/content/shotlist.ts", // shotListOffer
+      "lib/crm/knowledge.ts", // supportWords
+      "lib/crm/segment-proposals.ts", // customersWords
+      "lib/pipeline/followups.ts", // quiet*
+      "lib/proposals/margin-review.ts", // margin
+      "lib/purchasing/cancel.ts", // poCancel, poReplace
+      "lib/purchasing/propose.ts", // poSend
+      "lib/review-desk/post.ts", // reply, replyStars
+      "lib/site/changes.ts", // siteWords
+      "lib/stock/reorder.ts", // reorder, reorderFrom
+      "lib/care/review.ts", // a model's
+      "lib/chat/service.ts", // the owner's own request
+      "lib/assistant/proposal.ts", // passes on what it is given
+      "lib/proposals/service.ts", // passes on what it is given
+      "lib/content/readback-fixture.ts", // test data
+    ];
+    const lib = join(process.cwd(), "lib");
+    const writers = readdirSync(lib, { recursive: true, encoding: "utf8" })
+      .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"))
+      .filter((f) =>
+        /\b(createProposal|createOnce|proposeFromChat)\(/.test(readFileSync(join(lib, f), "utf8")),
+      )
+      .map((f) => `lib/${f.replace(/\\/g, "/")}`);
+    expect(writers.filter((f) => !known.includes(f))).toEqual([]);
   });
 
   it("a quiet deal's title, from its own writer", () => {

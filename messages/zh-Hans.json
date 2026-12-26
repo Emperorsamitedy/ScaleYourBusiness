@@ -7844,6 +7844,9 @@
       "genClip": "用 AI 为“{title}”生成一段 {seconds} 秒的片段：约 {money}，因为没有拍摄素材",
       "firstPosts": "您新主页上的前 {pieces} 篇帖子，下周发布",
       "publish": "将“{title}”发布到 {platform}：{date} {time}（{zone}）",
+      "itemMove": "将“{title}”从 {from} 移到 {to}",
+      "itemPlace": "将“{title}”安排在 {to}（此前未定日期）",
+      "itemRename": "将“{title}”改名为“{name}”",
       "trialOpen": "{time} 开门（{weekdays}），为期 {weeks} 周（试行）",
       "trialClose": "{time} 关门（{weekdays}），提早一小时，为期 {weeks} 周（试行）",
       "trialBackOpening": "把 Google 上的开门时间（{weekdays}）恢复为 {time}：{weeks} 周的试行已结束",
@@ -7856,6 +7859,9 @@
       "poCancel": "发邮件给 {who}，取消 {date} 发出的采购订单 {number}",
       "poReplace": "发邮件给 {who}，取消 {date} 发出的采购订单 {number}，由新订单取代",
       "poSend": "将采购订单 {number} 通过邮件发给 {supplier}：{items}，{cost}",
+      "poCancelUnnamed": "发邮件给您的供应商，取消 {date} 发出的采购订单 {number}",
+      "poReplaceUnnamed": "发邮件给您的供应商，取消 {date} 发出的采购订单 {number}，由新订单取代",
+      "poSendUnnamed": "将采购订单 {number} 通过邮件发给您的供应商：{items}，{cost}",
       "replyStars": "在 Google 上发布您对一条 {stars} 星评价的回复",
       "reply": "在 Google 上发布您对一条评价的回复",
       "featureVideo": "在 {channel} 的一条短视频中推荐“{name}”",
@@ -8375,6 +8381,7 @@
       "quietStretch": "一段清淡时期（去年同期的{count, plural, other { # 周}}为您常态周的 {spread}）",
       "outrun": "在谨慎端，每周出账比进账多约 {amount}",
       "startClose": "起点接近这条线：您今天的现金为 {amount}",
+      "unnamedCost": "一项成本",
       "sentence": "{when, select, now {本周} other {{day} 当周}}资金可能吃紧：在谨慎端，余额约为 {low}，{line, select, buffer {低于您希望保留的 {buffer}} other {低于零，即账户透支}}{both, select, yes {；即使在乐观端也只有约 {high}} other {}}。原因：{reasons}。"
     },
     "scenario": {
@@ -8485,6 +8492,7 @@
       "unmatched": "这件商品没有与您的某个产品对应上，所以我无法知道它的供应商",
       "assumed": "{days} 天，假设：{reason}",
       "phraseNamed": "{supplier} 需要{count, plural, other { {days} 天}}",
+      "phraseUnnamed": "您的供应商需要{count, plural, other { {days} 天}}",
       "phraseAssumed": "一次交货需要{count, plural, other { {days} 天}}（假设）",
       "line": "交货时间：{why}",
       "yourSupplier": "您的供应商"

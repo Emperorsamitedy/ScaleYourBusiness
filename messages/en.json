@@ -7844,6 +7844,9 @@
       "genClip": "Generate a {seconds}-second clip for \"{title}\" with AI: about {money}, because there's no footage for it",
       "firstPosts": "Your first {pieces} posts on your new Page, next week",
       "publish": "Publish \"{title}\" to {platform} on {date} at {time} ({zone})",
+      "itemMove": "Move “{title}” from {from} to {to}",
+      "itemPlace": "Move “{title}” from no day to {to}",
+      "itemRename": "Rename “{title}” to “{name}”",
       "trialOpen": "Open at {time} on {weekdays} for {weeks} weeks (a trial)",
       "trialClose": "Close at {time} on {weekdays}, one hour sooner, for {weeks} weeks (a trial)",
       "trialBackOpening": "Put your opening time on {weekdays} back to {time} on Google: the {weeks}-week trial has ended",
@@ -7856,6 +7859,9 @@
       "poCancel": "Email {who} to cancel purchase order {number}, sent on {date}",
       "poReplace": "Email {who} to cancel purchase order {number}, sent on {date}, to be replaced by a new order",
       "poSend": "Email purchase order {number} to {supplier}: {items}, {cost}",
+      "poCancelUnnamed": "Email Your supplier to cancel purchase order {number}, sent on {date}",
+      "poReplaceUnnamed": "Email Your supplier to cancel purchase order {number}, sent on {date}, to be replaced by a new order",
+      "poSendUnnamed": "Email purchase order {number} to Your supplier: {items}, {cost}",
       "replyStars": "Post your reply to a {stars}-star review on Google",
       "reply": "Post your reply to a review on Google",
       "featureVideo": "Feature \"{name}\" in a short video on {channel}",
@@ -8375,6 +8381,7 @@
       "quietStretch": "a quiet stretch (last year the same {count, plural, one {# week} other {# weeks}} ran {spread} your normal week)",
       "outrun": "about {amount} a week more going out than coming in at the cautious end",
       "startClose": "a start close to the line: your cash today is {amount}",
+      "unnamedCost": "A cost",
       "sentence": "Money could get tight {when, select, now {this week} other {in the week of {day}}}: at the cautious end the balance is about {low}, {line, select, buffer {under the {buffer} you want to keep} other {below zero, an overdrawn account}}{both, select, yes {; even at the hopeful end it is about {high}} other {}}. Why: {reasons}."
     },
     "scenario": {
@@ -8485,6 +8492,7 @@
       "unmatched": "this item isn't matched to one of your products, so I can't tell its supplier",
       "assumed": "{days} days, ASSUMED: {reason}",
       "phraseNamed": "{supplier} takes {count, plural, one {{days} day} other {{days} days}}",
+      "phraseUnnamed": "your supplier takes {count, plural, one {{days} day} other {{days} days}}",
       "phraseAssumed": "a delivery takes {count, plural, one {{days} day} other {{days} days}} (ASSUMED)",
       "line": "delivery time: {why}",
       "yourSupplier": "Your supplier"

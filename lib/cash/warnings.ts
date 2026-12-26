@@ -53,7 +53,13 @@ export const PUSH_WORDS =
 
 /** One reason a week is tight, as figures: what `reasonText` says in any language. */
 export type TightReason =
-  | { kind: "quarterly"; label: string; amount_minor: number }
+  | {
+      kind: "quarterly";
+      label: string;
+      /** Set when the owner gave the cost no name: `label` is ScaleX's English for this category. */
+      unnamed?: { category: string | null };
+      amount_minor: number;
+    }
   | { kind: "monthly"; amount_minor: number }
   | { kind: "debt"; count: number; amount_minor: number }
   | { kind: "quietWeek"; index: number }
@@ -87,7 +93,12 @@ export function tightReasons(f: CashReady, k: number): TightReason[] {
 
   // Lumps due that week: a quarterly cost by name; the monthly ones together.
   for (const d of week.due.filter((x) => x.cadence === "quarterly" && !x.debt)) {
-    reasons.push({ kind: "quarterly", label: d.label, amount_minor: d.amount_minor });
+    reasons.push({
+      kind: "quarterly",
+      label: d.label,
+      ...(d.unnamed ? { unnamed: d.unnamed } : {}),
+      amount_minor: d.amount_minor,
+    });
   }
   const monthly = week.due.filter((x) => !x.debt && x.cadence !== "quarterly");
   if (monthly.length > 0) reasons.push({ kind: "monthly", amount_minor: total(monthly) });
@@ -118,7 +129,9 @@ export function tightReasons(f: CashReady, k: number): TightReason[] {
   // Nothing lumpy and nothing quiet: the weeks to it take out more than they bring in.
   const nets = f.weeks.slice(0, k + 1).map((w) => w.net.low);
   const avg = nets.reduce((s, v) => s + v, 0) / nets.length;
-  if (avg < 0 && reasons.length === 0) reasons.push({ kind: "outrun", amount_minor: -avg });
+  if (avg < 0 && reasons.length === 0) {
+    reasons.push({ kind: "outrun", amount_minor: Math.round(-avg) });
+  }
   if (reasons.length === 0) {
     reasons.push({ kind: "startClose", amount_minor: f.start.amount_minor });
   }

@@ -333,7 +333,7 @@ Each stage is its own PR, tested and merged before the next.
   - **Seen in the browser** (German, demo business, dev machine): `/u/<token>` before and after pressing the button; `/shared/<token>` anonymous (English) and as a signed-in reviewer (masthead "Geteilter Bericht · nur Lesezugriff", the footer's dates "3. Nov. 2026"); the dead-link page; the accountant export's German header row.
 
   **Still English after L-6, by stage:**
-  - L-4: the watch-log lines the summary prints as recorded (stock warnings, review alerts, goal checks, sync details), and a proposal's own summary. **Done 2026-12-26 for the emails:** the weekly summary and the warning emails say them in the reader's language (`lib/watch/line.ts`, `lib/proposals/title-words.ts`). Cash and stock warnings now log their figures (`meta.facts`); the stored English is unchanged, and an entry with too little to be said again is printed as stored.
+  - L-4: the watch-log lines the summary prints as recorded (stock warnings, review alerts, goal checks, sync details), and a proposal's own summary. **Done 2026-12-26 for the emails:** the weekly summary and the warning emails say them in the reader's language (`lib/watch/line.ts`, `lib/proposals/title-words.ts`). Cash and stock warnings now log their figures (`meta.facts`); the stored English is unchanged (but for an unnamed supplier, now "your supplier takes" inside the sentence), and an entry with too little to be said again is printed as stored.
   - L-5: the AI disclosure on support replies (`lib/support-desk/disclosure.ts`) and campaign emails (`lib/content/disclosure.ts`), and the model-written campaign body.
   - The server's error sentences on the export and invite routes.
 

@@ -16,6 +16,12 @@
 // reads the database or calls a model. Server only: it holds every catalogue.
 
 import { sayServer } from "../../components/connections/server-words";
+import de from "../../specs/question-bank-v1.de-DE.json";
+import es from "../../specs/question-bank-v1.es-ES.json";
+import fr from "../../specs/question-bank-v1.fr-FR.json";
+import hu from "../../specs/question-bank-v1.hu-HU.json";
+import ru from "../../specs/question-bank-v1.ru-RU.json";
+import zh from "../../specs/question-bank-v1.zh-Hans.json";
 import type { ProgressExplain, ProgressVerdict } from "../care/progress-words";
 import { checkDetail } from "../care/progress-words";
 import type { TightFacts, TightReason } from "../cash/warnings";
@@ -23,12 +29,11 @@ import { tightSentence } from "../cash/warnings";
 import type { ChangeFacts, ChangeFlag } from "../competitors/changes";
 import { changeIn } from "../competitors/changes";
 import type { AppLocale } from "../i18n/locales";
-import { oneStop } from "../i18n/punctuation";
+import { oneStopTr } from "../i18n/punctuation";
 import { trFor } from "../i18n/server-tr";
 import { englishPatterns } from "../i18n/stored";
 import type { StockWarningFacts } from "../stock/cover";
 import { warningSentence } from "../stock/cover";
-import { englishStock } from "../stock/words";
 import { connectionLogWords, logWords } from "./words";
 
 export interface LoggedLine {
@@ -38,16 +43,33 @@ export interface LoggedLine {
   meta?: unknown;
 }
 
-const words = (locale: AppLocale, namespace: string) => ({ tr: trFor(locale, namespace), locale });
+const words = (locale: AppLocale, namespace: string) => ({
+  tr: oneStopTr(trFor(locale, namespace)),
+  locale,
+});
 
 const record = (v: unknown): Record<string, unknown> | null =>
   typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
 
-/** A supplier with no name on file is "Your supplier" in the log: said in the reader's words. */
-export function supplierIn(name: string, locale: AppLocale): string {
-  return name === englishStock().tr("lead.yourSupplier")
-    ? trFor(locale, "stockWords")("lead.yourSupplier")
-    : name;
+/** The bank's words for each cost category, per language (its overlays, L-2). */
+const COST_CATEGORY: Readonly<Partial<Record<AppLocale, Readonly<Record<string, string>>>>> = {
+  "de-DE": de.vocabularies.cost_category,
+  "es-ES": es.vocabularies.cost_category,
+  "fr-FR": fr.vocabularies.cost_category,
+  "hu-HU": hu.vocabularies.cost_category,
+  "ru-RU": ru.vocabularies.cost_category,
+  "zh-Hans": zh.vocabularies.cost_category,
+};
+
+/** A reason whose cost the owner gave no name: called by its category, in the reader's words. */
+function reasonIn(r: TightReason, locale: AppLocale): TightReason {
+  if (r.kind !== "quarterly" || !r.unnamed) return r;
+  const { category } = r.unnamed;
+  const label =
+    category === null
+      ? trFor(locale, "cashWords")("tight.unnamedCost")
+      : COST_CATEGORY[locale]?.[category];
+  return label ? { ...r, label } : r;
 }
 
 const isNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -125,13 +147,13 @@ function fromFigures(
   switch (kind) {
     case "cash_warning": {
       const facts = tightFacts(meta.facts);
-      return facts && tightSentence(facts, words(locale, "cashWords"));
+      if (!facts) return null;
+      const reasons = facts.reasons.map((r) => reasonIn(r, locale));
+      return tightSentence({ ...facts, reasons }, words(locale, "cashWords"));
     }
     case "stock_warning": {
       const facts = stockFacts(meta.facts);
-      if (!facts) return null;
-      const supplier = facts.supplier === null ? null : supplierIn(facts.supplier, locale);
-      return warningSentence({ ...facts, supplier }, words(locale, "stockWords"));
+      return facts && warningSentence(facts, words(locale, "stockWords"));
     }
     case "goal_progress":
       return String(record(meta.explain)?.kind) in CHECK_KINDS && typeof meta.verdict === "string"
@@ -168,7 +190,7 @@ export function lineIn(line: LoggedLine, locale: AppLocale): string {
   if (meta) {
     try {
       const said = fromFigures(kind, meta, detail, locale);
-      if (said !== null && said !== detail) return oneStop(said, locale);
+      if (said !== null && said !== detail) return said;
     } catch {
       // Figures in a shape this version doesn't know: read the sentence instead.
     }
@@ -179,9 +201,9 @@ export function lineIn(line: LoggedLine, locale: AppLocale): string {
     w,
     (label) => connectionLabel(label, locale),
     (why) => {
-      const said = sayServer(why, trFor(locale, "connectionsWords"), locale);
+      const said = sayServer(why, words(locale, "connectionsWords").tr, locale);
       return said === why ? null : said;
     },
   );
-  return oneStop(connection ?? logWords(detail, w), locale);
+  return connection ?? logWords(detail, w);
 }

@@ -7844,6 +7844,9 @@
       "genClip": "Einen Clip von {seconds} Sekunden für „{title}“ mit KI generieren: etwa {money}, weil es kein Filmmaterial dafür gibt",
       "firstPosts": "Ihre ersten {pieces} Beiträge auf Ihrer neuen Seite, nächste Woche",
       "publish": "„{title}“ auf {platform} veröffentlichen, {date}, {time} ({zone})",
+      "itemMove": "„{title}“ vom {from} auf den {to} verschieben",
+      "itemPlace": "„{title}“ auf den {to} legen (bisher ohne Tag)",
+      "itemRename": "„{title}“ umbenennen in „{name}“",
       "trialOpen": "Um {time} öffnen ({weekdays}), {weeks} Wochen lang (ein Test)",
       "trialClose": "Um {time} schließen ({weekdays}), eine Stunde früher, {weeks} Wochen lang (ein Test)",
       "trialBackOpening": "Öffnungszeit auf Google ({weekdays}) wieder auf {time} setzen: Der Test über {weeks} Wochen ist zu Ende",
@@ -7856,6 +7859,9 @@
       "poCancel": "E-Mail an {who}, um die Bestellung {number} vom {date} zu stornieren",
       "poReplace": "E-Mail an {who}, um die Bestellung {number} vom {date} zu stornieren; eine neue Bestellung ersetzt sie",
       "poSend": "Bestellung {number} per E-Mail an {supplier} senden: {items}, {cost}",
+      "poCancelUnnamed": "E-Mail an Ihren Lieferanten, um die Bestellung {number} vom {date} zu stornieren",
+      "poReplaceUnnamed": "E-Mail an Ihren Lieferanten, um die Bestellung {number} vom {date} zu stornieren; eine neue Bestellung ersetzt sie",
+      "poSendUnnamed": "Bestellung {number} per E-Mail an Ihren Lieferanten senden: {items}, {cost}",
       "replyStars": "Ihre Antwort auf eine Google-Bewertung mit {stars, plural, one {# Stern} other {# Sternen}} veröffentlichen",
       "reply": "Ihre Antwort auf eine Google-Bewertung veröffentlichen",
       "featureVideo": "„{name}“ in einem kurzen Video auf {channel} zeigen",
@@ -8375,7 +8381,8 @@
       "quietStretch": "eine ruhige Phase (im Vorjahr {count, plural, one {lag dieselbe Woche} other {lagen dieselben # Wochen}} bei {spread} Ihrer normalen Woche)",
       "outrun": "am vorsichtigen Ende gehen pro Woche etwa {amount} mehr hinaus als herein",
       "startClose": "ein Start nah an der Linie: Ihre liquiden Mittel heute betragen {amount}",
-      "sentence": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden: Am vorsichtigen Ende liegt der Kontostand bei etwa {low}, {line, select, buffer {unter den Puffer von {buffer}, den Sie halten möchten} other {unter null, ein überzogenes Konto}}{both, select, yes {; selbst am zuversichtlichen Ende sind es etwa {high}} other {}}. Warum: {reasons}."
+      "unnamedCost": "Eine Kostenposition",
+      "sentence": "Das Geld könnte {when, select, now {diese Woche} other {in der Woche vom {day}}} knapp werden: Am vorsichtigen Ende liegt der Kontostand bei etwa {low}, {line, select, buffer {unter dem Puffer von {buffer}, den Sie halten möchten} other {unter null, ein überzogenes Konto}}{both, select, yes {; selbst am zuversichtlichen Ende sind es etwa {high}} other {}}. Warum: {reasons}."
     },
     "scenario": {
       "slow": {
@@ -8485,6 +8492,7 @@
       "unmatched": "dieser Artikel ist keinem Ihrer Produkte zugeordnet, deshalb kenne ich seinen Lieferanten nicht",
       "assumed": "{days} Tage, ANGENOMMEN: {reason}",
       "phraseNamed": "{supplier} braucht {count, plural, one {{days} Tag} other {{days} Tage}}",
+      "phraseUnnamed": "Ihr Lieferant braucht {count, plural, one {{days} Tag} other {{days} Tage}}",
       "phraseAssumed": "eine Lieferung dauert {count, plural, one {{days} Tag} other {{days} Tage}} (ANGENOMMEN)",
       "line": "Lieferzeit: {why}",
       "yourSupplier": "Ihr Lieferant"

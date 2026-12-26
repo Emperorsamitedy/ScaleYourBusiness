@@ -7844,6 +7844,9 @@
       "genClip": "Сгенерировать клип на {seconds} с для «{title}» с помощью ИИ: около {money}, потому что съёмок для этого нет",
       "firstPosts": "Ваши первые {pieces, plural, one {# публикация} few {# публикации} many {# публикаций} other {# публикации}} на новой странице, на следующей неделе",
       "publish": "Опубликовать «{title}» в {platform}: {date}, {time} ({zone})",
+      "itemMove": "Перенести «{title}» с {from} на {to}",
+      "itemPlace": "Назначить «{title}» на {to} (раньше без даты)",
+      "itemRename": "Переименовать «{title}» в «{name}»",
       "trialOpen": "Открываться в {time} ({weekdays}), {weeks, plural, one {# неделю} few {# недели} many {# недель} other {# недели}} (испытание)",
       "trialClose": "Закрываться в {time} ({weekdays}), на час раньше, {weeks, plural, one {# неделю} few {# недели} many {# недель} other {# недели}} (испытание)",
       "trialBackOpening": "Вернуть в Google время открытия ({weekdays}) на {time}: испытание завершено ({weeks, plural, one {# неделя} few {# недели} many {# недель} other {# недели}})",
@@ -7856,6 +7859,9 @@
       "poCancel": "Письмо для {who} об отмене заказа поставщику {number}, отправленного {date}",
       "poReplace": "Письмо для {who} об отмене заказа поставщику {number}, отправленного {date}; его заменит новый заказ",
       "poSend": "Отправить заказ поставщику {number} по почте, получатель: {supplier}. {items}, {cost}",
+      "poCancelUnnamed": "Письмо вашему поставщику об отмене заказа {number}, отправленного {date}",
+      "poReplaceUnnamed": "Письмо вашему поставщику об отмене заказа {number}, отправленного {date}; его заменит новый заказ",
+      "poSendUnnamed": "Отправить заказ {number} по почте вашему поставщику. {items}, {cost}",
       "replyStars": "Опубликовать ваш ответ на отзыв на {stars, plural, one {# звезду} few {# звезды} many {# звёзд} other {# звезды}} в Google",
       "reply": "Опубликовать ваш ответ на отзыв в Google",
       "featureVideo": "Показать «{name}» в коротком видео, канал: {channel}",
@@ -8375,6 +8381,7 @@
       "quietStretch": "тихий период (в прошлом году {count, plural, one {та же # неделя шла} few {те же # недели шли} many {те же # недель шли} other {те же # недели шли}} на уровне {spread} от вашей обычной недели)",
       "outrun": "при осторожной оценке уходит примерно на {amount} в неделю больше, чем приходит",
       "startClose": "старт близко к линии: сегодня у вас {amount}",
+      "unnamedCost": "Один из расходов",
       "sentence": "Денег может стать мало {when, select, now {на этой неделе} other {на неделе с {day}}}: при осторожной оценке остаток составляет примерно {low} — {line, select, buffer {ниже резерва в {buffer}, который вы хотите сохранять} other {ниже нуля, то есть счёт уходит в минус}}{both, select, yes {; даже при оптимистичной оценке он около {high}} other {}}. Почему: {reasons}."
     },
     "scenario": {
@@ -8485,6 +8492,7 @@
       "unmatched": "эта позиция не сопоставлена ни с одним из ваших товаров, поэтому я не знаю её поставщика",
       "assumed": "{days} дн., ДОПУЩЕНИЕ: {reason}",
       "phraseNamed": "у поставщика {supplier} поставка занимает {count, plural, one {{days} день} few {{days} дня} many {{days} дней} other {{days} дня}}",
+      "phraseUnnamed": "у вашего поставщика поставка занимает {count, plural, one {{days} день} few {{days} дня} many {{days} дней} other {{days} дня}}",
       "phraseAssumed": "поставка занимает {count, plural, one {{days} день} few {{days} дня} many {{days} дней} other {{days} дня}} (ДОПУЩЕНИЕ)",
       "line": "срок поставки: {why}",
       "yourSupplier": "Ваш поставщик"

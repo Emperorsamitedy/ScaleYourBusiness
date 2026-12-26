@@ -8,7 +8,8 @@ import en from "../../messages/en.json";
 import { checkDetail } from "../care/progress-words";
 import { TODAY, baseInputs, cost, daily, eur } from "../cash/fixtures";
 import { forecastCash } from "../cash/model";
-import { clearedSentence, tightWeek } from "../cash/warnings";
+import { costLines } from "../cash/inputs";
+import { clearedSentence, tightReasons, tightWeek } from "../cash/warnings";
 import { changeSentence } from "../competitors/changes";
 import { INSTAGRAM_SIGN_IN_LAPSED } from "../content/publishing";
 import { classifyTikTokError } from "../execution/providers/tiktok";
@@ -69,6 +70,71 @@ describe("a cash warning", () => {
     ).toBe(t.sentence);
   });
 
+  it("stands under the line in Hungarian and German, not moving to it", () => {
+    const { t } = tight({ buffer: { status: "known", fact: eur(2000) } });
+    expect(hu("cash_warning", t.sentence, { facts: t.facts })).toContain(
+      "a megtartani kívánt 2000 EUR alatt",
+    );
+    const de = sp(
+      lineIn({ kind: "cash_warning", detail: t.sentence, meta: { facts: t.facts } }, "de-DE"),
+    );
+    expect(de).toContain("unter dem Puffer von 2.000 €");
+    const zero = tight({ buffer: { status: "missing" } }).t;
+    expect(hu("cash_warning", zero.sentence, { facts: zero.facts })).toContain(
+      "nulla alatt, vagyis a számla mínuszba kerül",
+    );
+  });
+
+  it("a cost with no name of its own is said by its category, in the reader's words", () => {
+    // The lines as the profile gives them: a label, a category only, and neither.
+    const field = (value: unknown) => ({ value, status: "answered", source: "owner" });
+    const facts = new Map(
+      Object.entries({
+        "costs.a.label": field("ÁFA"),
+        "costs.a.category": field("other"),
+        "costs.b.category": field({ code: "insurance" }),
+      }),
+    ) as unknown as Parameters<typeof costLines>[0];
+    const items = ["a", "b", "c"].map((id) => ({ id, bucket: "fixed" as const }));
+    const costs = costLines(facts, items).map((c) => ({
+      ...c,
+      amount: eur(9000),
+      cadence: "quarterly",
+    }));
+    const { t } = tight({ costs });
+    // The stored English is what it was.
+    expect(t.sentence).toContain("ÁFA (€9,000, quarterly), Insurance (€9,000, quarterly)");
+    expect(t.sentence).toContain("A cost (€9,000, quarterly)");
+    const meta = stored({ facts: t.facts });
+    const said = hu("cash_warning", t.sentence, meta);
+    expect(said).toContain("ÁFA (9000 EUR, negyedéves)");
+    expect(said).toContain("Biztosítás (9000 EUR, negyedéves)");
+    expect(said).toContain("Egy költség (9000 EUR, negyedéves)");
+    for (const l of OTHERS) {
+      const line = lineIn({ kind: "cash_warning", detail: t.sentence, meta }, l);
+      expect(line, l).toContain("ÁFA");
+      expect(line, l).not.toMatch(/Insurance|A cost/);
+    }
+  });
+
+  it("every amount kept is a whole number of minor units", () => {
+    const { f } = tight();
+    const week = (low: number) => ({
+      ...f.weeks[0]!,
+      due: [],
+      last_year: null,
+      net: { low, high: low },
+    });
+    const uneven = { ...f, weeks: [week(-100), week(-101), week(-100)] };
+    expect(tightReasons(uneven, 2)).toEqual([{ kind: "outrun", amount_minor: 100 }]);
+    const { t } = tight();
+    const amounts = [t.facts, ...t.facts.reasons].flatMap((x) =>
+      Object.entries(x).filter(([k, v]) => k.endsWith("_minor") && v !== null),
+    );
+    expect(amounts.length).toBeGreaterThan(2);
+    for (const [k, v] of amounts) expect(Number.isSafeInteger(v), k).toBe(true);
+  });
+
   it("an entry from before the figures were kept, or with a figure missing, stays as stored", () => {
     const { t } = tight();
     const partial = { ...t.facts, week_start: undefined };
@@ -117,6 +183,10 @@ describe("a stock warning", () => {
       );
       expect(said, l).not.toContain("Your supplier");
     }
+    const said = (l: "hu-HU" | "ru-RU") =>
+      sp(lineIn({ kind: "stock_warning", detail: warningSentence(f), meta: { facts: f } }, l));
+    expect(said("hu-HU")).toContain("; az Ön beszállítójának szállítási ideje 7 nap.");
+    expect(said("ru-RU")).toContain("; у вашего поставщика поставка занимает 7 дней.");
   });
   it("without its figures it stays as stored", () => {
     const detail = warningSentence(facts);
@@ -265,6 +335,29 @@ describe("the lines read back from their own English", () => {
     expect(hu("alert_review", "Alert review: Bookings fell after the price rise.")).toBe(
       "Riasztás-felülvizsgálat: Bookings fell after the price rise.",
     );
+  });
+
+  it("two full stops in somebody's words stay; a date's own doesn't double the sentence's", () => {
+    for (const l of OTHERS) {
+      expect(lineIn({ kind: "note", detail: "Hm.. ok" }, l)).toBe("Hm.. ok");
+      expect(lineIn({ kind: "alert_review", detail: "Alert review: Hm.. ok" }, l), l).toContain(
+        "Hm.. ok",
+      );
+    }
+    const facts: StockWarningFacts = {
+      name: "Wait.. what",
+      low: 7,
+      high: 10,
+      supplier: "Clay Co.. Ltd",
+      lead_days: 7,
+      stretch: { ends_on: "2026-12-28" },
+    };
+    const line = { kind: "stock_warning", detail: warningSentence(facts), meta: { facts } };
+    const said = hu(line.kind, line.detail, line.meta);
+    expect(said).toContain("Wait.. what");
+    expect(said).toContain("Clay Co.. Ltd");
+    expect(said).toMatch(/dec\. 28\.$/);
+    expect(sp(lineIn(line, "de-DE"))).toMatch(/28\. Dez\.$/);
   });
 
   it("a line nobody's catalogue holds is printed as stored", () => {

@@ -124,6 +124,8 @@ export interface CostLine {
   /** "costs.<id>". */
   key: string;
   label: string;
+  /** The owner gave it no name: `label` is ScaleX's own English, from its category. */
+  unnamed?: true;
   /** Bank cost_category code, e.g. "rent", "loan_payments". */
   category: string | null;
   /** 5.1 (fixed) or 5.2 (rises with sales). */
@@ -226,6 +228,8 @@ export interface Need {
 export interface DueItem {
   key: string;
   label: string;
+  /** Set when the owner gave the cost no name, so its label can be said in another language. */
+  unnamed?: { category: string | null };
   amount_minor: number;
   cadence: "monthly" | "quarterly" | "annual";
   /** A debt repayment (5.1 loan_payments). */
@@ -707,6 +711,7 @@ function datedCosts(
       due.push({
         key: c.key,
         label: c.label,
+        ...(c.unnamed ? { unnamed: { category: c.category } } : {}),
         amount_minor: cadence === "annual" ? perUnit(a, 12) : a,
         cadence: cadence as DueItem["cadence"],
         debt,

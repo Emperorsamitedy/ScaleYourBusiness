@@ -9,6 +9,7 @@ import { displaySourceKind } from "../connectors/measured";
 import { enumCode } from "../core/enum-value";
 import type { Field } from "../core/field";
 import type { Answer, CostLine, CountFact, MoneyFact, OfferLine } from "./model";
+import { cashEnglish } from "./words";
 
 const VALUE_BEARING = new Set(["answered", "inferred"]);
 
@@ -113,15 +114,16 @@ export function costLines(
   return items.map((item) => {
     const fact = (k: string) => facts.get(`costs.${item.id}.${k}`);
     const label = fact("label")?.value;
+    const named = typeof label === "string" && label.trim() !== "";
     const category = codesOf(fact("category"))?.[0] ?? null;
     return {
       key: `costs.${item.id}`,
-      label:
-        typeof label === "string" && label.trim() !== ""
-          ? label.trim()
-          : category
-            ? category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
-            : "A cost",
+      label: named
+        ? label.trim()
+        : category
+          ? category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
+          : cashEnglish().tr("tight.unnamedCost"),
+      ...(named ? {} : { unnamed: true as const }),
       category,
       list: variableIds.has(item.id) ? "variable" : item.bucket,
       amount: moneyFactOf(fact("amount")),

@@ -7844,6 +7844,9 @@
       "genClip": "{seconds} másodperces klip generálása MI-vel ehhez: „{title}”. Nagyjából {money}, mert nincs hozzá felvétel",
       "firstPosts": "Az első {pieces} bejegyzése az új oldalán, a jövő héten",
       "publish": "„{title}” közzététele itt: {platform}, {date}, {time} ({zone})",
+      "itemMove": "„{title}” áthelyezése másik napra: {from} helyett {to}",
+      "itemPlace": "„{title}” beütemezése erre a napra: {to} (eddig nem volt napja)",
+      "itemRename": "„{title}” átnevezése, az új cím: „{name}”",
       "trialOpen": "Nyitás ekkor: {time} ({weekdays}), {weeks} héten át (próba)",
       "trialClose": "Zárás ekkor: {time} ({weekdays}), egy órával korábban, {weeks} héten át (próba)",
       "trialBackOpening": "A nyitás idejének visszaállítása a Google-on ({weekdays}): {time}. A {weeks} hetes próba véget ért",
@@ -7856,6 +7859,9 @@
       "poCancel": "E-mail ide: {who}, a(z) {number} számú megrendelés lemondásáról (elküldve: {date})",
       "poReplace": "E-mail ide: {who}, a(z) {number} számú megrendelés lemondásáról (elküldve: {date}), amelyet új megrendelés vált fel",
       "poSend": "{number} számú megrendelés elküldése e-mailben, címzett: {supplier}. {items}, {cost}",
+      "poCancelUnnamed": "E-mail az Ön beszállítójának a(z) {number} számú megrendelés lemondásáról (elküldve: {date})",
+      "poReplaceUnnamed": "E-mail az Ön beszállítójának a(z) {number} számú megrendelés lemondásáról (elküldve: {date}), amelyet új megrendelés vált fel",
+      "poSendUnnamed": "{number} számú megrendelés elküldése e-mailben az Ön beszállítójának. {items}, {cost}",
       "replyStars": "Az Ön válaszának közzététele egy {stars} csillagos Google-értékelésre",
       "reply": "Az Ön válaszának közzététele egy Google-értékelésre",
       "featureVideo": "„{name}” bemutatása egy rövid videóban, itt: {channel}",
@@ -8375,7 +8381,8 @@
       "quietStretch": "egy csendes időszak (tavaly ugyanezen {count, plural, one {# hét} other {# hét}} alatt az érték a szokásos hetéhez képest {spread} volt)",
       "outrun": "az óvatos végen hetente nagyjából {amount} összeggel több megy ki, mint amennyi bejön",
       "startClose": "a vonalhoz közeli kiindulás: a mai pénzkészlete {amount}",
-      "sentence": "{when, select, now {Ezen a héten} other {Azon a héten, amelynek első napja {day},}} szűkös lehet a pénz: az óvatos végen az egyenleg nagyjából {low}, {line, select, buffer {a megtartani kívánt {buffer} alá} other {nulla alá, vagyis a számla mínuszba kerül}}{both, select, yes {; még a bizakodó végen is csak nagyjából {high}} other {}}. Miért: {reasons}."
+      "unnamedCost": "Egy költség",
+      "sentence": "{when, select, now {Ezen a héten} other {Azon a héten, amelynek első napja {day},}} szűkös lehet a pénz: az óvatos végen az egyenleg nagyjából {low}, {line, select, buffer {a megtartani kívánt {buffer} alatt} other {nulla alatt, vagyis a számla mínuszba kerül}}{both, select, yes {; még a bizakodó végen is csak nagyjából {high}} other {}}. Miért: {reasons}."
     },
     "scenario": {
       "slow": {
@@ -8485,6 +8492,7 @@
       "unmatched": "ez a tétel nincs párosítva egyik termékével sem, így nem tudom, ki a beszállítója",
       "assumed": "{days} nap, FELTÉTELEZETT: {reason}",
       "phraseNamed": "{supplier} szállítási ideje {count, plural, one {{days} nap} other {{days} nap}}",
+      "phraseUnnamed": "az Ön beszállítójának szállítási ideje {count, plural, one {{days} nap} other {{days} nap}}",
       "phraseAssumed": "egy szállítás {count, plural, one {{days} napig} other {{days} napig}} tart (FELTÉTELEZETT)",
       "line": "szállítási idő: {why}",
       "yourSupplier": "Az Ön beszállítója"

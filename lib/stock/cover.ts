@@ -707,9 +707,17 @@ function coverRangeText(c: { low: number; high: number | null }, w: Words): stri
   return tr("warning.rangeClosed", { low: int(lo, locale), high: int(hi, locale) });
 }
 
-/** "Midland Clay Supplies takes 10 days" / "a delivery takes 14 days (ASSUMED)". */
+/**
+ * "Midland Clay Supplies takes 10 days" / "a delivery takes 14 days (ASSUMED)".
+ * A supplier with no name on file is held as "Your supplier" (./cover-load),
+ * which can't stand where a proper name does: it has its own phrase.
+ */
 function leadPhrase(f: StockWarningFacts, w: Words): string {
   const { tr, locale } = w;
+  const unnamed = [tr("lead.yourSupplier"), englishStock().tr("lead.yourSupplier")];
+  if (f.supplier !== null && unnamed.includes(f.supplier)) {
+    return tr("lead.phraseUnnamed", dayCount(f.lead_days, locale));
+  }
   return f.supplier !== null
     ? tr("lead.phraseNamed", { supplier: f.supplier, ...dayCount(f.lead_days, locale) })
     : tr("lead.phraseAssumed", dayCount(f.lead_days, locale));

@@ -24,6 +24,16 @@ export type CalendarEdit =
   | { op: "reschedule"; from: string | null; to: string }
   | { op: "retitle"; from: string; to: string };
 
+/**
+ * Pure: the edit as the change card and its proposal's title say it, in
+ * English. The weekly email reads it back (lib/proposals/title-words).
+ */
+export function calendarSummary(title: string, edit: CalendarEdit): string {
+  return edit.op === "reschedule"
+    ? `Move “${title}” from ${edit.from ?? "no day"} to ${edit.to}`
+    : `Rename “${title}” to “${edit.to}”`;
+}
+
 /** What the card quoted: the item as it was when the change was drafted. */
 export interface CalendarBasis {
   status: string;
