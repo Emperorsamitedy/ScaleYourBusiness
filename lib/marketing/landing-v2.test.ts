@@ -4,9 +4,11 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { BUNDLES, pairMargin } from "../bundles/pairs";
 import { LOCALES } from "../i18n/locales";
 import {
   V2,
+  V2_CURRENCY,
   adLost_minor,
   adMonthly_minor,
   adReturnPerEuro_minor,
@@ -15,8 +17,12 @@ import {
   checkRange,
   firmRowsSorted,
   mugAfter_minor,
+  mugLeaves_minor,
+  salesToCover,
   scanLeaks,
   scanTotal,
+  setLeaves_minor,
+  setPrice_minor,
 } from "./landing-v2";
 
 const isMinor = (n: number) => Number.isInteger(n) && n >= 0;
@@ -47,6 +53,73 @@ describe("the price rise", () => {
   it("is the mug's price plus eight percent, to the cent", () => {
     expect(mugAfter_minor()).toBe(3_672);
     expect(mugAfter_minor()).toBeGreaterThan(V2.mug.now_minor);
+  });
+});
+
+describe("the plan: advertise the gift set, not the mug", () => {
+  const spent = V2.ad.spent_minor;
+
+  it("takes 18 mugs to pay for the ads: 17 do not", () => {
+    expect(mugLeaves_minor()).toBe(2_420);
+    expect(salesToCover(spent, mugLeaves_minor())).toBe(18);
+    expect(18 * mugLeaves_minor()).toBeGreaterThanOrEqual(spent);
+    expect(17 * mugLeaves_minor()).toBeLessThan(spent);
+  });
+
+  it("takes 4 gift sets: 3 do not", () => {
+    expect(setPrice_minor()).toBe(16_600);
+    expect(setLeaves_minor()).toBe(11_700);
+    expect(salesToCover(spent, setLeaves_minor())).toBe(4);
+    expect(4 * setLeaves_minor()).toBeGreaterThanOrEqual(spent);
+    expect(3 * setLeaves_minor()).toBeLessThan(spent);
+  });
+
+  it("keeps the set at 4 once shipping is taken off, but not the mug at 18: 18 is not its break-even", () => {
+    const after = (leaves: number) =>
+      [V2.shippingLow_minor, V2.shippingHigh_minor].map((ship) =>
+        salesToCover(spent, leaves - ship),
+      );
+    expect(after(setLeaves_minor())).toEqual([4, 4]);
+    expect(after(mugLeaves_minor())).toEqual([28, 35]);
+  });
+
+  it("counts an exact cover as covered, and has no answer for a sale that leaves nothing", () => {
+    expect(salesToCover(10_000, 2_500)).toBe(4);
+    expect(salesToCover(10_001, 2_500)).toBe(5);
+    expect(salesToCover(spent, 0)).toBeNull();
+    expect(salesToCover(spent, -100)).toBeNull();
+  });
+
+  it("is the pair and the margin the product itself would work out", () => {
+    const item = (name: string, i: { price_minor: number; cost_minor: number }) => ({
+      name,
+      economics: { ...i, currency: V2_CURRENCY },
+    });
+    expect(
+      pairMargin(item("Coffee set", V2.set.coffee), item("Bud vases", V2.set.vases)),
+    ).toMatchObject({
+      known: true,
+      price_minor: setPrice_minor(),
+      contribution_minor: setLeaves_minor(),
+    });
+    expect(V2.set.both).toBeGreaterThanOrEqual(BUNDLES.min_together);
+    expect(V2.set.both).toBeLessThanOrEqual(V2.set.orders);
+  });
+
+  it("uses the demo shop's own prices and costs", () => {
+    const seed = readFileSync("scripts/seed-demo-data.ts", "utf8");
+    const of = (key: string) => {
+      const m = seed.match(
+        new RegExp(`key: "${key}",[\\s\\S]*?price_minor: (\\d+),\\s*cost_minor: (\\d+),`),
+      );
+      return { price_minor: Number(m?.[1]), cost_minor: Number(m?.[2]) };
+    };
+    expect(of("mug")).toEqual({
+      price_minor: V2.mug.now_minor,
+      cost_minor: V2.mug.cost_minor,
+    });
+    expect(of("pourover")).toEqual(V2.set.coffee);
+    expect(of("vase")).toEqual(V2.set.vases);
   });
 });
 

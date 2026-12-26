@@ -15,6 +15,14 @@ export function stepMs(presses: number): number {
   return Math.min(LONGEST_MS, STEP_MS + Math.max(0, presses - 1) * PRESS_MS);
 }
 
+/** When the demo's own pointer presses Approve, as a share of the step. */
+export const YES_AT = 0.6;
+
+/** Where the step stands once the reader has pressed Approve: at the press, or further on if it had passed it. */
+export function yesBy(played: number, lasts: number): number {
+  return Math.max(played, YES_AT * lasts);
+}
+
 /** How far `at` is between `from` and `to`: 0 before, 1 after. */
 export function part(at: number, from: number, to: number): number {
   return Math.min(1, Math.max(0, (at - from) / (to - from)));

@@ -709,9 +709,6 @@
 .lx .split .lost {
   background: var(--amb);
 }
-.lx .scene .split i {
-  transition: none;
-}
 .lx .shown .split i {
   width: var(--w);
 }
@@ -1369,6 +1366,10 @@
     opacity: 1;
     transform: none;
   }
+  .lx:not(.js) .scene.diag {
+    opacity: 1;
+    visibility: visible;
+  }
   /* nothing is pinned and nothing waits for the scroll */
   .lx.js .stickyin,
   .lx.js .s.tall .win {
@@ -1616,8 +1617,37 @@
 .lx .hero .scene {
   align-content: center;
 }
-.lx .hero .scene.diag {
+.lx .hero .scene.diag,
+.lx .hero .pair .scene {
   align-content: start;
+}
+/* the plan and its approval: the taller of the two is centred, and both start where it does */
+.lx .pair {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+}
+/* the yes is written on the button that was pressed, over none of the plan's words */
+.lx .scene.is-done .lx-act {
+  background: var(--ok);
+}
+.lx .scene .lx-act {
+  text-align: left;
+}
+.lx .lx-act[aria-disabled="true"] {
+  cursor: default;
+}
+/* no scripts, or they never came: the diagnosis stands finished */
+.lx:not(.js) .scene.diag {
+  animation: lx-stand 0s 3s forwards;
+}
+@keyframes lx-stand {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 /* the section rail lives in the left margin; where there is no margin, it goes */
 @media (max-width: 1379px) {
@@ -1721,6 +1751,62 @@
 }
 .lx .fnd-v.tied {
   color: var(--drift);
+}
+
+/* the plan: how many sales pay for the same ads. Both rows stand on one grid, as
+   wide as the longer count, so four marks beside eighteen are the comparison */
+.lx .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 10px;
+}
+.lx .cover + .foot {
+  margin-top: 4px;
+}
+.lx .cover-t {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.lx .cover-t small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--p-ink-2);
+}
+/* two figures wide from the start: the count to 18 never moves the words beside it */
+.lx .cover-n {
+  min-width: calc(2ch + 3px); /* and the marker's edge */
+  text-align: right;
+  font-family: var(--w-fig);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lx .marks {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+}
+.lx .marks i {
+  height: 10px;
+  border-radius: 2px;
+  background: var(--drift);
+}
+.lx .cover.set .marks i {
+  background: var(--ok);
+}
+/* what each approved row becomes, in words */
+.lx .rw .then {
+  flex: none;
+  max-width: 45%;
+  text-align: right;
 }
 
 @media (max-width: 900px) {

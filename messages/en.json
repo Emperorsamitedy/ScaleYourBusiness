@@ -12098,7 +12098,7 @@
       "titleA": "Manage your business's online presence"
     },
     "tour": {
-      "aria": "Product tour: ScaleX connects to a shop, builds its fact sheet, finds a leak, and fixes it after the owner says yes",
+      "aria": "Product tour: ScaleX connects to a shop, builds its fact sheet, finds what loses money, works out a plan, and carries it out after the owner says yes",
       "demo": "Demo data",
       "connections": "Connected platforms",
       "readsOnly": "ScaleX only reads",
@@ -12116,6 +12116,7 @@
         "facts": "Facts",
         "diagnosis": "Diagnosis",
         "finding": "Finding",
+        "plan": "Plan",
         "yes": "Your yes"
       },
       "atStake": "a month at risk",
@@ -12152,18 +12153,33 @@
       "medium": "Medium",
       "low": "Low"
     },
+    "plan": {
+      "source": "From your own figures",
+      "title": "Advertise the gift set, not the mug",
+      "needed": "Sales needed to pay for {days} days of the mug ad, {spent}",
+      "mug": "Everyday mug, {price}",
+      "mugWhy": "What the losing ad sells today",
+      "set": "Gift set: coffee set and bud vases, {price}",
+      "setWhy": "{both} of {orders} coffee set orders already included the vases",
+      "foot": "After making it and before shipping, a mug leaves {mug} and the set {set}. This is not a forecast."
+    },
     "decide": {
-      "waiting": "Decision · waiting for you",
-      "pause": "Pause the ad campaign that loses money",
-      "whatChanges": "What changes",
-      "stops": "That one campaign stops spending",
+      "count": "{count, plural, one {# decision} other {# decisions}}",
+      "ad": "The mug ad",
+      "adHow": "One click switches it back on",
+      "paused": "Paused",
+      "shop": "The gift set, in your Shopify store",
+      "shopHow": "Full price. One click takes it down",
+      "newAd": "A new ad for the set",
+      "newAdHow": "Spends only after one more yes",
+      "built": "Built, switched off",
+      "approveAll": "Approve {count}",
       "ifApprove": "If you approve",
-      "kept": "about {amount} a month kept",
       "undo": "Undo",
       "undoHow": "One click, any time",
       "approve": "Approve",
       "nothing": "Nothing runs until you say yes.",
-      "recorded": "Recorded with your name · easy to undo",
+      "recorded": "Recorded with your name",
       "stamp": "Approved · recorded"
     },
     "s1": {
@@ -12205,7 +12221,6 @@
       "perMonth": "a month",
       "cameBack": "Came back {amount}",
       "lost": "Lost {lost} of {spent} spent",
-      "source": "From Meta's own figures for the last {days} days.",
       "returns": "One ad campaign returns {amount} for every euro spent",
       "aMonthLeaking": "a month, leaking",
       "working": "{lost} lost in {days} days × {month} ÷ {days} = {monthly} a month. From Meta's own figures."

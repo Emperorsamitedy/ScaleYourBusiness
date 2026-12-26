@@ -150,7 +150,7 @@ first "let me know when the ones above are done and then only start working on t
 are about are live, so 71, 72, 77 to 81 and 83 to 85 start now; 73 to 76 start once the streams
 `guide` and `screen` are merged, because they change the same files.
 
-- [~] 71. Landing demo card: the 4th tab shows ScaleX's own solution (today it is the 3rd again, a bit changed), the 5th only needs Approve
+- [x] 71. Landing demo card: the 4th tab shows ScaleX's own solution (today it is the 3rd again, a bit changed), the 5th only needs Approve
 - [~] 72. The same words never shown twice next to each other ("Grow" above the left menu, and elsewhere)
 - [ ] 73. The strip of known facts in the interview: each in a small box, pressing it opens its question with the answer in it, to change
 - [ ] 74. Q5.2 (costs that go up with sales) has no "Nothing": add it, there and on every list question where none is a real answer; clearer questions and choices
