@@ -349,6 +349,10 @@
   width: max-content;
   min-width: min(260px, calc(100vw - 24px));
   max-width: min(360px, calc(100vw - 24px));
+  /* a long list (the bell's) scrolls inside itself, clear of a phone's bar */
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--paper);
   color: var(--sheet-ink);
   border: var(--menu-border, 1px solid var(--sheet-ink));
@@ -405,6 +409,10 @@
 /* the bell's list (components/nav/Notifications.tsx): what needs the person
    first, a red light before its words; then the open questions, each with
    when it was asked under it; then what to connect, each with its way out */
+.sx-top:has(.ui-menu) {
+  /* over Lex's face, which floats in the corner and would cover a row's end */
+  z-index: 46;
+}
 .ui-menu .bl-needs {
   justify-content: flex-start;
   align-items: center;

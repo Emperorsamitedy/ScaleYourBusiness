@@ -115,16 +115,13 @@
 .sx-count {
   padding: 0 7px;
   border-radius: var(--r-pill);
-  background: var(--accent-desk);
-  color: var(--masthead);
+  background: var(--needs);
+  color: #fff;
   font-family: var(--f-fig);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
-}
-.sx-place[aria-current] .sx-count {
-  background: var(--accent);
 }
 .sx-gap {
   flex: 1 1 16px;
@@ -931,8 +928,8 @@
     padding: 0 4px;
     box-sizing: border-box;
     border-radius: var(--r-pill);
-    background: var(--accent-desk);
-    color: var(--masthead);
+    background: var(--needs);
+    color: #fff;
     font-family: var(--f-fig);
     font-size: 10.5px;
     font-weight: 500;

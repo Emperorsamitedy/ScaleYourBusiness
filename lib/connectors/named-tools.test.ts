@@ -4,7 +4,7 @@
 // connection registries, so a code or a connector that goes is noticed.
 
 import "dotenv/config";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
@@ -59,6 +59,22 @@ describe("the table", () => {
         expect(Object.hasOwn(SCOPE_REGISTRY, id) || isExecutionProviderId(id), id).toBe(true);
       }
       expect(PLATFORMS[p].href()).toMatch(/^\/connections\?tab=(read|write)&focus=cn-/);
+    }
+  });
+
+  it("leads to a place Connections really draws", () => {
+    const dir = "components/connections";
+    const drawn = readdirSync(dir)
+      .filter((f) => f.endsWith(".tsx"))
+      .map((f) => readFileSync(`${dir}/${f}`, "utf8"))
+      .join("\n");
+    // The rows of what is read are drawn from a list, one id per provider.
+    expect(drawn).toContain("id={`cn-src-${r.id}`}");
+    for (const p of NAMED_PLATFORMS) {
+      const place = new URLSearchParams(PLATFORMS[p].href().split("?")[1]).get("focus") ?? "";
+      if (place.startsWith("cn-src-")) {
+        expect(PLATFORMS[p].providers as readonly string[]).toContain(place.slice(7));
+      } else expect(drawn, `${p}: ${place}`).toContain(`id="${place}"`);
     }
   });
 });

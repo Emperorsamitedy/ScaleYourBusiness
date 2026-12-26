@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionCount, attentionItems, bellList, needsYou } from "./attention";
+import { attentionCount, attentionItems, bellList, needAt } from "./attention";
 
 describe("what the bell lists", () => {
   it("lists what needs the owner, the most urgent first, each with where it lives", () => {
@@ -63,9 +63,9 @@ describe("the bell's whole list", () => {
 describe("the red light beside a menu item", () => {
   it("is on only where something needs the owner", () => {
     const counts = { ...quiet, needs_reconnect: 1 };
-    expect(needsYou(counts, "/connections")).toBe(true);
-    expect(needsYou(counts, "/proposals")).toBe(false);
-    expect(needsYou(counts, "/profile")).toBe(false); // open questions are not urgent
-    expect(needsYou(null, "/connections")).toBe(false);
+    expect(needAt(counts, "/connections")).toMatchObject({ key: "paused", count: 1 });
+    expect(needAt(counts, "/proposals")).toBeNull();
+    expect(needAt(counts, "/profile")).toBeNull(); // open questions are not urgent
+    expect(needAt(null, "/connections")).toBeNull();
   });
 });

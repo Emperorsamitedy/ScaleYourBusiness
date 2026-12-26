@@ -103,6 +103,7 @@
     "search": "Rechercher",
     "bell": {
       "title": "Vous attend",
+      "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Rien ne vous attend} one {Notifications. # point vous attend} many {Notifications. # points vous attendent} other {Notifications. # points vous attendent}}",
       "decisions": "{count, plural, one {# décision en attente} many {# décisions en attente} other {# décisions en attente}}",
       "paused": "{count, plural, one {# connexion en pause} many {# connexions en pause} other {# connexions en pause}}",

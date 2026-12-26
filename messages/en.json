@@ -103,6 +103,7 @@
     "search": "Search",
     "bell": {
       "title": "Needs you",
+      "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Nothing needs you} one {Notifications. # thing needs you} other {Notifications. # things need you}}",
       "decisions": "{count, plural, one {# decision waiting} other {# decisions waiting}}",
       "paused": "{count, plural, one {# connection paused} other {# connections paused}}",

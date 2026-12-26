@@ -74,7 +74,7 @@ import type { PaletteScreen } from "./CommandPalette";
 import { LexHost, inlineComposer } from "./LexPanel";
 import { Notifications } from "./Notifications";
 import { RouteProgress } from "./RouteProgress";
-import { needsYou } from "./attention";
+import { type AttentionItem, needAt } from "./attention";
 import { Shortcuts } from "./Shortcuts";
 import {
   BusinessNameProvider,
@@ -613,21 +613,23 @@ function SignOut({ className, role }: { className: string; role?: "menuitem" | u
 export function ItemCount({
   item,
   count,
-  needed = false,
+  need = null,
 }: {
   item: Pick<Item, "counts">;
   count: string | null;
   /** Something behind it needs the owner (attention.ts): the small red light. */
-  needed?: boolean;
+  need?: AttentionItem | null;
 }) {
   const t = useTranslations("nav");
   if (count === null) return null;
-  if (!item.counts) {
-    return <span className={needed ? "sx-item-count is-needed" : "sx-item-count"}>{count}</span>;
-  }
-  const said = t(`count.${item.counts}`, { count: Number(count) });
+  const said = need
+    ? t(`bell.${need.key}`, { count: need.count })
+    : item.counts
+      ? t(`count.${item.counts}`, { count: Number(count) })
+      : null;
+  if (said === null) return <span className="sx-item-count">{count}</span>;
   return (
-    <span className="sx-item-count" title={said}>
+    <span className={need ? "sx-item-count is-needed" : "sx-item-count"} title={said}>
       <span aria-hidden="true">{count}</span>
       <span className="sr-only">{said}</span>
     </span>
@@ -690,7 +692,7 @@ function BusinessLinks({
           >
             <ScreenIcon href={i.href} size={17} />
             <span className="sx-item-label">{t(`nav.item.${itemKey(i)}`)}</span>
-            <ItemCount item={i} count={c} needed={needsYou(counts, i.href)} />
+            <ItemCount item={i} count={c} need={needAt(counts, i.href)} />
           </Link>
         );
       })}
@@ -864,7 +866,7 @@ export function Rail({
         <Link href={i.href} className="sx-item" aria-current={active ? "page" : undefined}>
           <ScreenIcon href={i.href} />
           <span className="sx-item-label">{label}</span>
-          <ItemCount item={i} count={c} needed={needsYou(counts, i.href)} />
+          <ItemCount item={i} count={c} need={needAt(counts, i.href)} />
         </Link>
       </li>
     );

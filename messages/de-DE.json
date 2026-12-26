@@ -103,6 +103,7 @@
     "search": "Suchen",
     "bell": {
       "title": "Braucht Sie",
+      "name": "Mitteilungen",
       "count": "{count, plural, =0 {Mitteilungen. Nichts braucht Sie} one {Mitteilungen. # Sache braucht Sie} other {Mitteilungen. # Sachen brauchen Sie}}",
       "decisions": "{count, plural, one {# Entscheidung wartet} other {# Entscheidungen warten}}",
       "paused": "{count, plural, one {# Verbindung pausiert} other {# Verbindungen pausiert}}",

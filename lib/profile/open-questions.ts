@@ -1,9 +1,10 @@
 // Which questions are still open for the person to answer: the one
 // definition behind the fact sheet's "Still open" list (factsheet.ts), the
 // number beside "Fact sheet" in the menu, the bell's list (/api/nav) and the
-// journey's "enough answered" (lib/journey), so they can never disagree. A question is open when it applies to this business and
-// its field holds no response yet (lib/scorer/completeness isResponse): an
-// "I don't know" is an answer, a skipped question is not (rule 5).
+// journey's "enough answered" (lib/journey), so they can never disagree. A
+// question is open when it applies to this business and its field holds no
+// response yet (lib/scorer/completeness isResponse): an "I don't know" is an
+// answer, a skipped question is not (rule 5).
 
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../../db";

@@ -103,6 +103,7 @@
     "search": "Buscar",
     "bell": {
       "title": "Le necesita",
+      "name": "Notificaciones",
       "count": "{count, plural, =0 {Notificaciones. Nada le necesita} one {Notificaciones. # asunto le necesita} many {Notificaciones. # asuntos le necesitan} other {Notificaciones. # asuntos le necesitan}}",
       "decisions": "{count, plural, one {# decisión pendiente} many {# decisiones pendientes} other {# decisiones pendientes}}",
       "paused": "{count, plural, one {# conexión en pausa} many {# conexiones en pausa} other {# conexiones en pausa}}",

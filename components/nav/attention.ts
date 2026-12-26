@@ -30,9 +30,12 @@ export function attentionCount(items: readonly AttentionItem[]): number {
   return items.reduce((sum, i) => sum + i.count, 0);
 }
 
-/** Whether something at this address needs the owner: the small red light beside its menu item. */
-export function needsYou(counts: Parameters<typeof attentionItems>[0], href: string): boolean {
-  return attentionItems(counts).some((i) => i.href === href);
+/** What at this address needs the owner, or null: the small red light beside its menu item. */
+export function needAt(
+  counts: Parameters<typeof attentionItems>[0],
+  href: string,
+): AttentionItem | null {
+  return attentionItems(counts).find((i) => i.href === href) ?? null;
 }
 
 export interface BellList {

@@ -1212,7 +1212,7 @@
 .home.hx {
   max-width: 1376px;
   margin: 0 auto;
-  padding: 34px 32px 64px;
+  padding: 48px 32px 64px;
   box-sizing: border-box;
 }
 
@@ -1856,9 +1856,16 @@
     grid-column: auto;
   }
 }
+/* the left column takes its width from here up: two of these would overlap */
+@media (max-width: 999px) {
+  .hx-cols,
+  .hx-cols.hx-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 759px) {
   .home.hx {
-    padding: 22px 14px 40px;
+    padding: 32px 14px 40px;
   }
   .hx-cols {
     grid-template-columns: minmax(0, 1fr);

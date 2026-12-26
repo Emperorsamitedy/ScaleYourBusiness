@@ -103,6 +103,7 @@
     "search": "搜索",
     "bell": {
       "title": "需要您处理",
+      "name": "通知",
       "count": "{count, plural, =0 {通知。没有需要您处理的事项} other {通知。有 # 项需要您处理}}",
       "decisions": "{count, plural, other {# 项决定待处理}}",
       "paused": "{count, plural, other {# 个连接已暂停}}",
