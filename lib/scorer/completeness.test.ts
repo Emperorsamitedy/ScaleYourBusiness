@@ -167,16 +167,25 @@ describe("end to end against a live profile", () => {
     await db.delete(accounts).where(eq(accounts.id, accountId));
   });
 
-  it("an empty profile: zero score, the 25 always-asked core gaps + one not-gate", async () => {
+  it("an empty profile: zero score, the 21 always-asked core gaps + six nothing has settled", async () => {
     const score = await computeCompleteness(profileId);
     expect(score.overall).toBe(0);
     expect(score.core_complete).toBe(false);
-    // 25 unconditioned core, plus 1.5b (identity.founded): its gate is
-    // not(eq(stage, "idea")), and under missing-value-false semantics an
-    // unknown stage means "not known to be an idea" — the question exists
+    // 21 unconditioned core, plus 1.5b, 4.1, 6.3a, 7.1, 9.1 and 9.3b: their
+    // gates are not(eq(stage, ...)), and under missing-value-false semantics
+    // an unknown stage means "not known to be an idea" — the question exists
     // until the owner says otherwise. Deliberate, not drift.
-    expect(score.blocking_gaps).toHaveLength(26);
-    expect(score.blocking_gaps).toContain("identity.founded");
+    expect(score.blocking_gaps).toHaveLength(27);
+    expect(score.blocking_gaps).toEqual(
+      expect.arrayContaining([
+        "identity.founded",
+        "revenue.generates_revenue",
+        "customers.discovery_path",
+        "channels",
+        "operations.status",
+        "operations.has_support_process",
+      ]),
+    );
   });
 
   it("answers and explicit unknowns both raise the score and shrink the gaps", async () => {

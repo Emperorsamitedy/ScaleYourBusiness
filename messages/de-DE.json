@@ -7704,6 +7704,7 @@
     "channel_without_revenue": "Sie haben einen Hauptvertriebskanal markiert, aber für ihn gibt es noch keine Umsatzzahl.",
     "key_person_undocumented": "Die Leistung hängt stark von einer Person ab, und es gibt noch keine schriftlichen Abläufe.",
     "stage_vs_revenue": "Sie haben das Unternehmen als Idee beschrieben. Sie haben mir aber auch gesagt, dass bereits Umsatz hereinkommt.",
+    "launched_without_sales_answer": "Sie haben mir gesagt, dass das Unternehmen gestartet ist. Ihre Antwort zu den Einnahmen sagt aber noch, dass es nicht gestartet ist.",
     "stale_financials": "Die neueste Umsatzzahl, die ich habe, wurde vor {days, plural, one {# Tag} other {# Tagen}} beobachtet.",
     "single_supplier_top_offer": "Alles hängt an einem einzigen Lieferanten, und es ist keine Alternative erfasst."
   },

@@ -32,6 +32,7 @@ import { format, money } from "../../core/money";
 import { perCount } from "../../economics/unit-economics";
 import type { DiagnosisFinding } from "../../diagnosis/findings";
 import { pagespeedApiKey } from "../../env";
+import { addressIn } from "../../presence/detect";
 import { readCurrentField, writeField } from "../../profile/field-store";
 import type { PageFetcher } from "../fetch";
 import { siteEnglish } from "../say";
@@ -80,7 +81,8 @@ async function ownerSite(profileId: string): Promise<string | null> {
   const field = await readCurrentField<string>(profileId, WEBSITE_KEY);
   if (!field || field.status !== "answered" || typeof field.value !== "string") return null;
   const raw = field.value.trim();
-  if (raw === "") return null;
+  // "none" (2.1.2.1) is no address.
+  if (addressIn(raw) === null) return null;
   try {
     // "shop.example" and "https://shop.example" are the same home page: https://shop.example/
     return new URL(raw.includes("://") ? raw : `https://${raw}`).href;

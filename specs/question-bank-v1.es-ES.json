@@ -1,15 +1,15 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.11.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.12.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.11.0",
+  "bank_version": "1.12.0",
   "questions": {
     "1.1": { "prompt": "¿Cómo se llama el negocio?" },
     "1.1b": {
-      "prompt": "¿En qué país opera el negocio?",
+      "prompt": "¿En qué país tiene su sede el negocio?",
       "help_text": "Esto afecta a los impuestos, a las normas de publicidad y a los requisitos de protección de datos."
     },
     "1.1c": {
-      "prompt": "¿A qué países vende?",
+      "prompt": "¿A qué países vende o piensa vender?",
       "help_text": "Dónde están sus clientes, si no es solo donde opera el negocio. Los anuncios se muestran allí y las publicaciones salen a su hora del día. Nombre cada país, separados por comas."
     },
     "1.2": { "prompt": "¿Qué tipo de negocio es?" },
@@ -20,17 +20,17 @@
       "help_text": "Seleccione todo lo que corresponda."
     },
     "1.4a": { "prompt": "¿Qué más vende el negocio?" },
-    "1.4.4": { "prompt": "¿Cuál de ellos aporta más dinero?" },
+    "1.4.4": { "prompt": "De lo que vende, ¿qué aporta más dinero?" },
     "1.5": { "prompt": "¿En qué fase se encuentra el negocio ahora mismo?" },
     "1.5b": {
       "prompt": "¿Cuándo empezó a operar el negocio?",
-      "help_text": "Basta con el mes aproximado."
+      "help_text": "El mes en que atendió a sus primeros clientes o recibió los primeros pedidos. Basta con el mes aproximado."
     },
     "1.5c": {
       "prompt": "¿Qué día abrió el negocio a los clientes por primera vez?",
       "help_text": "Los días anteriores, como cuando la tienda aún tenía contraseña, no contarán como días sin ventas."
     },
-    "1.5.1": { "prompt": "¿Cuál es su prioridad principal ahora mismo?" },
+    "1.5.1": { "prompt": "¿En qué se está centrando ahora mismo en el negocio?" },
     "1.5.1a": { "prompt": "¿Qué otra prioridad tiene ahora mismo?" },
     "1.6": { "prompt": "¿Cuántas personas trabajan en el negocio, contándole a usted?" },
     "1.6a": {
@@ -43,10 +43,13 @@
         "large": "Un negocio más grande"
       }
     },
-    "2.1": { "prompt": "¿El negocio es online, físico o ambos?" },
-    "2.1.1.1": { "prompt": "¿Cuántos locales físicos tiene?" },
-    "2.1.1.2": { "prompt": "¿Qué tipo de local es?" },
-    "2.1.1.3": { "prompt": "¿Acuden clientes a este local?" },
+    "2.1": {
+      "prompt": "¿El negocio trabaja por internet, en un lugar físico o de ambas formas?",
+      "help_text": "Un lugar físico es una tienda, una oficina, un taller o cualquier otro sitio donde trabaje."
+    },
+    "2.1.1.1": { "prompt": "¿Cuántos locales físicos tiene el negocio?" },
+    "2.1.1.2": { "prompt": "¿Qué tipo de lugar es su local principal?" },
+    "2.1.1.3": { "prompt": "¿Los clientes van en persona a su local?" },
     "2.1.1.7": {
       "prompt": "¿Cuál es el horario de apertura?",
       "help_text": "Por días, tal como lo pondría en la puerta; p. ej., lun.–jue. 20:00–01:00, vie.–sáb. 18:00–02:00, dom. cerrado."
@@ -58,19 +61,27 @@
     "2.1.1.8": {
       "prompt": "¿Qué limita cuánto puede atender? Por ejemplo, plazas, citas al día o espacio de almacenamiento."
     },
-    "2.1.2.1": { "prompt": "¿Cuál es la dirección de su sitio web?" },
+    "2.1.2.1": {
+      "prompt": "¿Cuál es la dirección de su sitio web, si tiene uno?",
+      "help_text": "Si no tiene sitio web, escriba «ninguno»."
+    },
     "2.1.2.2": { "prompt": "¿Pueden los clientes comprar directamente en el sitio web?" },
-    "2.1.2.4": { "prompt": "¿En qué plataformas vende o publica?" },
-    "2.2.1": { "prompt": "¿Vende a nivel local, nacional o internacional?" },
+    "2.1.2.4": {
+      "prompt": "¿Cuáles de estas opciones usa para su sitio web o para vender por internet?"
+    },
+    "2.2.1": { "prompt": "¿Vende solo en su zona, en todo el país o también en otros países?" },
     "2.2.3": { "prompt": "¿Para qué sirve principalmente el sitio web?" },
     "3.1": {
       "prompt": "Enumere lo que vende el negocio.",
       "help_text": "Añada cada producto o servicio. Puede empezar por los principales y añadir más después."
     },
-    "3.2": { "prompt": "¿Cuál se vende más?" },
-    "3.3": { "prompt": "¿Cuál tiene el mejor margen de beneficio?" },
-    "3.4": { "prompt": "¿Cuál es el que más quiere hacer crecer?" },
-    "1.4.1.2": { "prompt": "¿Tiene existencias de sus productos físicos?" },
+    "3.2": { "prompt": "¿Cuál de sus productos o servicios se vende más?" },
+    "3.3": {
+      "prompt": "¿Cuál de sus productos o servicios tiene el mejor margen de beneficio?",
+      "help_text": "El margen de beneficio es la parte del precio que queda después de lo que le cuesta a usted."
+    },
+    "3.4": { "prompt": "¿Cuál de sus productos o servicios es el que más quiere hacer crecer?" },
+    "1.4.1.2": { "prompt": "¿Guarda existencias de sus productos físicos?" },
     "1.4.1.2.1a": { "prompt": "¿Cómo controla el nivel de existencias?" },
     "1.4.1.2.1b": { "prompt": "¿Con qué frecuencia repone existencias?" },
     "1.4.1.2.1c": { "prompt": "¿Qué productos se agotan con más frecuencia?" },
@@ -84,60 +95,82 @@
       "help_text": "Introduzca 0 si no tiene."
     },
     "1.4.1.2.2": { "prompt": "Si no tiene existencias, ¿cómo llegan los productos al cliente?" },
-    "1.4.1.3": { "prompt": "¿Quién le suministra los productos?" },
-    "1.4.1.4": { "prompt": "¿Los productos los fabrica o personaliza usted?" },
+    "1.4.1.3": {
+      "prompt": "¿Quién le vende los productos, o los materiales con los que los fabrica?"
+    },
+    "1.4.1.4": { "prompt": "¿El negocio fabrica o personaliza él mismo alguno de sus productos?" },
     "1.4.1.4a": { "prompt": "¿Cuánto puede producir a la semana?" },
     "1.4.1.4b": { "prompt": "¿Qué es lo que más frena la producción?" },
-    "1.4.1.5": { "prompt": "¿Envía productos a los clientes?" },
-    "1.4.1.5a": { "prompt": "¿Con qué empresas de transporte trabaja?" },
+    "1.4.1.5y": {
+      "prompt": "Sus clientes reciben sus productos por correo o mensajería, ¿correcto?"
+    },
+    "1.4.1.5": {
+      "prompt": "¿Los clientes reciben sus productos por correo o mensajería, los envíe quien los envíe?"
+    },
+    "1.4.1.5a": { "prompt": "¿Qué empresas de transporte llevan sus paquetes?" },
     "1.4.1.5b": { "prompt": "¿Quién paga el envío?" },
     "1.4.1.5c": {
       "prompt": "¿Qué problemas tiene con las devoluciones o con los paquetes perdidos o dañados, si los hay?"
     },
-    "1.4.1.6": { "prompt": "¿Se encarga usted de las entregas locales?" },
+    "1.4.1.6": {
+      "prompt": "¿Usted o su personal llevan productos directamente a clientes de la zona?"
+    },
     "1.4.1.6a": { "prompt": "¿Cuáles son los principales problemas de las entregas locales?" },
     "1.4.2.2": {
       "prompt": "Explíqueme cómo se presta un servicio, desde el primer contacto hasta el final."
     },
     "1.4.2.3": { "prompt": "¿Los clientes reservan cita?" },
-    "1.4.2.3a": { "prompt": "¿Cómo reservan y con qué herramienta?" },
+    "1.4.2.3a": { "prompt": "¿Cómo reservan los clientes y con qué herramienta?" },
     "1.4.2.3b": { "prompt": "¿Cuántas citas puede atender a la semana?" },
     "1.4.2.3c": {
       "prompt": "¿Hasta qué punto le suponen un problema las ausencias sin aviso y las cancelaciones de última hora, si es que lo son?"
     },
     "1.4.2.4": {
-      "prompt": "¿Podría otra persona prestar el servicio si usted no estuviera disponible?",
+      "prompt": "Si usted no estuviera, ¿con qué facilidad podría otra persona hacer el trabajo para sus clientes?",
       "help_text": "Es uno de los mayores riesgos en un negocio de servicios."
     },
     "1.4.2.5": { "prompt": "¿Cómo mantiene una calidad de servicio constante?" },
     "1.4.3.1": { "prompt": "¿Qué tipo de producto digital es?" },
-    "1.4.3.2": { "prompt": "¿En qué fase está el producto?" },
-    "1.4.3.4a": { "prompt": "¿Cuántos usuarios registrados hay?" },
-    "1.4.3.4b": { "prompt": "¿Cuántos pagan?" },
-    "1.4.3.4c": { "prompt": "¿Cuál es su tasa de cancelación mensual, si la conoce?" },
+    "1.4.3.2": { "prompt": "¿En qué fase está su producto digital?" },
+    "1.4.3.4a": { "prompt": "¿Cuántas personas se han registrado en su producto digital?" },
+    "1.4.3.4b": { "prompt": "¿Cuántas personas pagan por su producto digital?" },
+    "1.4.3.4c": {
+      "prompt": "Aproximadamente, ¿qué porcentaje de los usuarios de pago cancela cada mes?"
+    },
     "1.4.3.4d": { "prompt": "¿Por qué suelen darse de baja los usuarios?" },
-    "1.4.3.5a": { "prompt": "¿Con qué tecnología está hecho y dónde está alojado?" },
+    "1.4.3.5a": { "prompt": "¿Con qué está hecho su producto digital y dónde funciona?" },
     "1.4.3.5b": {
       "prompt": "¿Qué errores o funciones que faltan están frenando el crecimiento, si los hay?"
+    },
+    "4.1y": {
+      "prompt": "Todavía no entra dinero en el negocio, ¿correcto?",
+      "help_text": "Cualquier venta cuenta, aunque el negocio todavía no tenga beneficios.",
+      "option_labels": {
+        "not_launched": "Todavía no hay ventas",
+        "yes": "Ya entra dinero",
+        "previously": "Antes entraba, pero ya no"
+      }
     },
     "4.1": {
       "prompt": "¿Está entrando dinero en el negocio en este momento?",
       "help_text": "Cualquier venta cuenta, aunque el negocio todavía no tenga beneficios."
     },
-    "4.1a": { "prompt": "Aproximadamente, ¿cuántos ingresos tiene al mes?" },
-    "4.1b": { "prompt": "¿Cuántas ventas o pedidos tiene al mes?" },
+    "4.1a": {
+      "prompt": "Aproximadamente, ¿cuánto dinero le aportan las ventas al mes, antes de descontar los costes?"
+    },
+    "4.1b": { "prompt": "¿Cuántas veces al mes le compran o le hacen un pedido?" },
     "4.1c": { "prompt": "¿Sus ingresos crecen, se mantienen o bajan?" },
-    "4.1d": { "prompt": "Aproximadamente, ¿qué proporción de clientes vuelve a comprar?" },
+    "4.1d": { "prompt": "Aproximadamente, ¿qué porcentaje de los clientes le vuelve a comprar?" },
     "4.1e": {
-      "prompt": "¿Cuál fue su mejor mes y cuál el peor, y con qué cifras aproximadas?",
+      "prompt": "¿En qué mes entró más dinero y en cuál menos, y cuánto fue aproximadamente en cada uno?",
       "help_text": "Así tengo dos puntos de partida aunque no haya registros completos."
     },
-    "4.1f": { "prompt": "¿El negocio es estacional?" },
-    "4.1n1": { "prompt": "¿Qué le falta para poder empezar a vender?" },
+    "4.1f": { "prompt": "¿Qué variación tienen sus ventas según la época del año?" },
+    "4.1n1": { "prompt": "¿Qué tiene que ocurrir todavía para que lleguen las primeras ventas?" },
     "4.1n2": { "prompt": "¿Cómo piensa conseguir sus primeros clientes?" },
     "4.1p": { "prompt": "¿Por qué dejó de entrar dinero en el negocio?" },
-    "4.2a": { "prompt": "¿Cómo pagan los clientes?" },
-    "4.2b": { "prompt": "¿Qué proveedor de pagos utiliza?" },
+    "4.2a": { "prompt": "¿Qué formas de pago acepta?" },
+    "4.2b": { "prompt": "¿Qué empresa gestiona sus pagos por internet?" },
     "4.2c": { "prompt": "¿Cuál es su política de reembolsos?" },
     "4.3a": { "prompt": "¿Ha cambiado sus precios? ¿Qué cambió y por qué?" },
     "4.3b": {
@@ -148,15 +181,16 @@
       "help_text": "Alquiler, sueldos, software, seguros, préstamos, suscripciones, etc."
     },
     "5.2": {
-      "prompt": "¿Qué costes aumentan cuando vende más, aparte del coste de entrega que ya indicó para cada producto?"
+      "prompt": "Aparte de lo que le cuesta cada producto o servicio, ¿qué costes aumentan cuando vende más, como las comisiones de tarjeta o el embalaje?",
+      "help_text": "No incluya nada que ya esté en el coste que indicó para cada producto."
     },
     "5.3a": {
-      "prompt": "¿Cuál es su margen bruto?",
-      "help_text": "El porcentaje de cada venta que queda tras descontar su coste directo. Si nunca lo ha calculado, diga que no lo sabe."
+      "prompt": "¿Qué porcentaje de cada venta le queda después del coste directo de lo vendido?",
+      "help_text": "Es su margen bruto. No cuente los costes fijos, como el alquiler. Si nunca lo ha calculado, elija «No lo tengo claro»."
     },
-    "5.3b": { "prompt": "¿Tiene problemas de flujo de caja o clientes que pagan tarde?" },
+    "5.3b": { "prompt": "¿A veces anda justo de dinero, o hay clientes que le pagan tarde?" },
     "5.3c": {
-      "prompt": "¿Cuánta deuda o financiación tiene el negocio?",
+      "prompt": "¿Cuánto debe todavía el negocio en préstamos, créditos o dinero de inversores que haya que devolver?",
       "help_text": "Introduzca 0 si no tiene. Préstamos, líneas de crédito, compras de existencias con pago aplazado, dinero de inversores que haya que devolver."
     },
     "5.3d": { "prompt": "¿En qué cree que se está desperdiciando dinero?" },
@@ -175,31 +209,35 @@
     "6.1b": {
       "prompt": "¿Qué problema intentan resolver los clientes cuando acuden a usted?"
     },
-    "6.1c": { "prompt": "¿Qué hace dudar a la gente antes de comprar?" },
+    "6.1c": { "prompt": "¿Qué podría hacer dudar a la gente antes de comprarle a usted?" },
     "6.1d": {
       "prompt": "Describa a su cliente típico: edad, ubicación, cualquier dato relevante."
     },
-    "6.1e": { "prompt": "¿Qué tipo de empresas le compran y quién decide?" },
+    "6.1e": { "prompt": "¿A qué tipo de empresas vende y quién decide allí la compra?" },
     "6.1f": {
       "prompt": "De las oportunidades que persigue con otros negocios, ¿qué porcentaje gana aproximadamente?",
       "help_text": "Basta con una proporción aproximada: si gana una de cada cuatro, es 25. Su embudo de ventas la usa para ponderar las oportunidades abiertas hasta tener suficientes cerradas propias para medirla."
     },
-    "6.2": { "prompt": "¿Hay tipos de clientes claramente diferentes?" },
+    "6.2": {
+      "prompt": "¿A qué tipos de clientes claramente diferentes atiende o piensa atender, si los hay?"
+    },
     "6.3a": { "prompt": "¿Cómo suelen encontrarle los clientes?" },
-    "6.3b": { "prompt": "¿Cuánto tardan en decidirse a comprar?" },
+    "6.3b": { "prompt": "¿Cuánto suelen tardar los clientes en decidirse a comprar?" },
     "6.3c": { "prompt": "¿Los clientes le recomiendan a otras personas?" },
     "6.4": {
       "prompt": "¿Tiene en algún sitio una lista de contactos de clientes?",
       "help_text": "Una hoja de cálculo también vale."
     },
-    "6.4a": { "prompt": "¿Cuántos contactos, aproximadamente?" },
+    "6.4a": { "prompt": "Aproximadamente, ¿cuántas personas hay en su lista de contactos?" },
     "6.4b": {
-      "prompt": "¿Tiene permiso para enviar correos de marketing a esos contactos?",
+      "prompt": "¿Las personas de su lista de contactos han aceptado recibir correos de marketing suyos?",
       "help_text": "Esto tiene importancia legal antes de enviar nada."
     },
-    "7.1": { "prompt": "¿De dónde vienen sus ventas?" },
-    "7.3a": { "prompt": "¿Cuál es su canal de venta principal?" },
-    "7.3b": { "prompt": "¿Qué canal está rindiendo por debajo de lo esperado?" },
+    "7.1": {
+      "prompt": "¿Por qué canales vende, como su sitio web, una tienda o las redes sociales?"
+    },
+    "7.3a": { "prompt": "¿Cuál de sus canales de venta le trae más ventas?" },
+    "7.3b": { "prompt": "¿En cuál de sus canales de venta vende menos de lo que debería?" },
     "7.4": {
       "prompt": "¿Qué ocurre desde que alguien oye hablar de usted por primera vez hasta que paga?"
     },
@@ -212,44 +250,60 @@
       "prompt": "¿Cuánto es lo máximo que querría gastar en anuncios en un mes?",
       "help_text": "Un tope, no un objetivo. ScaleX nunca propone subir el presupuesto publicitario por encima de él."
     },
-    "8.1b": { "prompt": "¿En qué plataformas se anuncia?" },
+    "8.1b": { "prompt": "¿En qué plataformas se anuncia, o se anunció antes?" },
     "8.1c": {
       "prompt": "Aproximadamente, ¿cuánto le cuesta conseguir una venta con anuncios?"
     },
     "8.1d": { "prompt": "¿Qué pasó cuando hizo publicidad antes y por qué lo dejó?" },
     "8.1e": {
-      "prompt": "¿Publica contenido en algún sitio?",
+      "prompt": "¿Publica algo en internet para el negocio, como fotos, vídeos o artículos?",
       "help_text": "Redes sociales, vídeo, un blog, un boletín: cualquier cosa que publique por su cuenta."
     },
     "8.1f": { "prompt": "¿Con qué frecuencia publica?" },
-    "8.1g": { "prompt": "¿Qué contenido le ha funcionado mejor hasta ahora?" },
+    "8.1g": { "prompt": "¿Cuál de sus publicaciones ha tenido mejor respuesta hasta ahora?" },
     "8.1h": {
-      "prompt": "¿Qué cuentas en redes sociales tiene el negocio? Incluya los nombres de usuario, por favor."
+      "prompt": "¿Qué cuentas en redes sociales tiene el negocio, si tiene alguna? Incluya sus nombres, por favor."
     },
-    "8.2a": { "prompt": "¿Tiene logotipo y colores de marca?" },
+    "8.2a": { "prompt": "¿Tiene tanto logotipo como colores de marca?" },
     "8.2b": {
       "prompt": "Si tuviera una sola frase para decirle a alguien por qué elegirle, ¿cuál sería?"
     },
     "8.2c": { "prompt": "¿Qué deberían sentir los clientes por la marca?" },
-    "8.2d": { "prompt": "¿Quién es la cara visible del negocio, si la hay?" },
+    "8.2d": {
+      "prompt": "¿Quién aparece como la cara del negocio en las fotos y los vídeos, si hay alguien?"
+    },
     "8.3a": {
-      "prompt": "¿Recoge direcciones de correo o datos de clientes potenciales de personas que no compran enseguida?"
+      "prompt": "¿Recoge los datos de contacto de personas interesadas que todavía no han comprado?"
     },
     "8.3b": {
       "prompt": "¿Dónde se pueden leer reseñas o testimonios sobre usted, si es que hay alguno?"
     },
+    "9.1y": {
+      "prompt": "El negocio todavía no ha abierto, ¿correcto?",
+      "option_labels": {
+        "being_set_up": "Todavía se está preparando",
+        "operating": "Está abierto",
+        "paused": "Está parado"
+      }
+    },
+    "9.1z": {
+      "prompt": "El negocio está en pausa en este momento, ¿correcto?",
+      "option_labels": {
+        "paused": "En pausa",
+        "operating": "Está abierto",
+        "seasonal": "Solo abre en temporada"
+      }
+    },
     "9.1": { "prompt": "¿El negocio funciona con normalidad ahora mismo?" },
     "9.1a": { "prompt": "Describa un día de trabajo normal en el negocio." },
-    "9.1b": { "prompt": "¿Qué le ocupa más tiempo cada semana?" },
+    "9.1b": { "prompt": "¿Qué trabajo ocupa más tiempo cada semana en el negocio?" },
     "9.1c": { "prompt": "¿Qué es lo que falla con más frecuencia?" },
     "9.2": { "prompt": "¿Quién trabaja en el negocio y qué hace cada persona?" },
     "9.2b": { "prompt": "¿A qué dedica usted la mayor parte de su tiempo?" },
     "9.3a": {
       "prompt": "¿Cómo se ponen en contacto con usted los clientes cuando tienen un problema?"
     },
-    "9.3b": {
-      "prompt": "¿Hay una forma establecida de atender las preguntas de los clientes o se hace sobre la marcha?"
-    },
+    "9.3b": { "prompt": "¿Tiene una forma fija de responder a las preguntas de los clientes?" },
     "9.3c": { "prompt": "¿Sobre qué preguntan más los clientes?" },
     "9.3d": { "prompt": "¿De qué se quejan más los clientes?" },
     "9.4a": {
@@ -262,20 +316,34 @@
     },
     "10.1b": { "prompt": "¿Para cuáles de estas áreas ya tiene una herramienta?" },
     "10.1c": {
-      "prompt": "¿Tiene ya alguna automatización configurada?",
+      "prompt": "¿Hay algo en el negocio que ya funcione solo, de forma automática?",
       "help_text": "Correos automáticos, sincronización de pedidos, publicaciones programadas, cualquier cosa que funcione sola."
     },
     "10.2": { "prompt": "¿Cuáles de estas tareas sigue haciendo a mano?" },
     "10.3": { "prompt": "Si una tarea pudiera desaparecer mañana, ¿cuál sería?" },
-    "10.4a": { "prompt": "¿Qué cifras controla ya y dónde las tiene?" },
-    "10.4b": { "prompt": "¿Podría exportar esos datos si hiciera falta?" },
-    "11.1a": { "prompt": "¿Qué forma jurídica tiene el negocio?" },
-    "11.1b": { "prompt": "¿Cuál es su situación respecto al IVA?" },
+    "10.4a": {
+      "prompt": "¿Qué cifras lleva al día, como las ventas o los costes, y dónde las guarda?"
+    },
+    "10.4b": {
+      "prompt": "¿Podría guardar las cifras que lleva en un archivo, como una hoja de cálculo, y subirlo a ScaleX?"
+    },
+    "11.1a": { "prompt": "¿Con qué forma jurídica está registrado el negocio?" },
+    "11.1b": {
+      "prompt": "¿El negocio está dado de alta en el IVA?",
+      "option_labels": {
+        "registered": "Dado de alta en el IVA",
+        "not_registered": "No está dado de alta",
+        "exempt": "Exento de IVA",
+        "below_threshold": "Por debajo del límite, así que no está dado de alta",
+        "not_applicable": "El IVA no se aplica",
+        "unsure": "No lo tengo claro"
+      }
+    },
     "11.1c": {
       "prompt": "¿Qué licencias, permisos o seguros necesita el negocio para operar, si necesita alguno?"
     },
     "11.1d": {
-      "prompt": "¿Tiene publicadas unas condiciones generales y una política de privacidad?"
+      "prompt": "¿Están publicadas en internet tanto sus condiciones generales como su política de privacidad?"
     },
     "11.1e": {
       "prompt": "¿Qué dirección postal debe aparecer al pie de sus correos de marketing?",
@@ -284,27 +352,29 @@
     "11.2a": {
       "prompt": "¿Qué plataforma o cuenta concreta no podría perder el negocio sin hundirse, si hay alguna?"
     },
-    "11.2b": { "prompt": "¿Qué podría paralizar el negocio mañana?" },
+    "11.2b": { "prompt": "¿Qué es lo que con más probabilidad podría parar el negocio?" },
     "11.3": {
-      "prompt": "¿Qué restricciones publicitarias o del sector se aplican en su ámbito, si hay alguna?",
+      "prompt": "¿Qué normas limitan lo que puede vender o cómo puede anunciarse, si hay alguna?",
       "help_text": "Por ejemplo, límites de edad, declaraciones de salud o productos regulados."
     },
     "12.1": {
       "prompt": "¿Quiénes son sus principales competidores?",
       "help_text": "Para empezar bastan nombres y enlaces. Yo investigaré el resto."
     },
-    "12.2a": { "prompt": "¿Qué le diferencia de ellos?" },
-    "12.2b": { "prompt": "¿Qué pruebas tiene de que es cierto? Reseñas, resultados, cifras." },
-    "12.2c": { "prompt": "¿En qué son claramente mejores que usted sus competidores?" },
+    "12.2a": { "prompt": "¿Qué le diferencia de sus competidores?" },
+    "12.2b": {
+      "prompt": "¿Con qué puede demostrar lo que le diferencia, por ejemplo reseñas, resultados o cifras?"
+    },
+    "12.2c": { "prompt": "¿Qué hacen sus competidores claramente mejor que usted?" },
     "12.3a": { "prompt": "¿La demanda en su mercado crece, se mantiene o disminuye?" },
-    "12.3b": { "prompt": "¿Los clientes de su mercado compran sobre todo por precio?" },
+    "12.3b": { "prompt": "¿Los clientes de su mercado eligen sobre todo por el precio?" },
     "13.1": { "prompt": "¿Qué quiere conseguir en los próximos 3, 6 y 12 meses?" },
-    "13.2": { "prompt": "¿Qué es lo que más está frenando el crecimiento ahora mismo?" },
-    "13.2a": { "prompt": "Con sus propias palabras, ¿qué está frenando el crecimiento?" },
+    "13.2": { "prompt": "¿Qué es lo que más está frenando el negocio ahora mismo?" },
+    "13.2a": { "prompt": "Con sus propias palabras, ¿qué está frenando el negocio?" },
     "13.3a": { "prompt": "¿Qué ha probado ya para hacer crecer el negocio?" },
-    "13.3b": { "prompt": "¿Qué no funcionó y por qué cree que falló?" },
+    "13.3b": { "prompt": "De lo que ha probado, ¿qué no funcionó y por qué cree que fue?" },
     "13.3c": { "prompt": "¿Qué no debería volver a intentarse en ningún caso, si hay algo?" },
-    "13.4": { "prompt": "¿Tiene previsto alguna de estas opciones?" },
+    "13.4": { "prompt": "¿Cuáles de estas cosas tiene previstas, si hay alguna?" },
     "13.5": {
       "prompt": "¿Qué no querría nunca que hiciera el negocio, sean cuales sean los resultados?",
       "help_text": "Tono, tácticas, plataformas, descuentos. Los trataré como límites estrictos."
@@ -325,14 +395,14 @@
         "kind": "¿De qué tipo es?",
         "description": "Descripción breve",
         "price": "Precio",
-        "price_model": "¿Cómo se cobra?",
-        "cost_to_deliver": "¿Cuánto le cuesta entregar una unidad?",
+        "price_model": "¿Los clientes pagan una vez, por suscripción o de otra forma?",
+        "cost_to_deliver": "¿Cuánto le cuesta comprar, fabricar o prestar una unidad, incluido el envío que pague usted?",
         "margin_stated": "Margen de beneficio, si lo conoce (%)",
-        "volume_period": "Aproximadamente, ¿cuántas unidades vende al mes?",
-        "purchase_type": "¿Compra única, recurrente o repetida?",
-        "lifecycle": "Estado",
+        "volume_period": "Aproximadamente, ¿cuántas unidades vende al mes? Ponga 0 si aún no vende ninguna.",
+        "purchase_type": "¿Los clientes lo compran una vez o una y otra vez?",
+        "lifecycle": "¿Lo vende ahora?",
         "main_customer_segment": "¿Quién lo compra principalmente?",
-        "problems": "¿Algún problema con esta oferta?"
+        "problems": "¿Qué problemas tiene, si tiene alguno?"
       }
     },
     "supplier": {
@@ -342,11 +412,11 @@
         "country": "País",
         "supplies_offers": "¿Qué productos le suministra?",
         "purchase_price": "Precio de compra habitual",
-        "moq": "Cantidad mínima de pedido",
-        "lead_time_days": "Plazo de entrega en días",
-        "payment_terms": "Condiciones de pago",
+        "moq": "La cantidad más pequeña que le dejan pedir",
+        "lead_time_days": "Días desde su pedido hasta que llega",
+        "payment_terms": "Cuándo tiene que pagarles",
         "reliability_issues": "¿Algún problema de fiabilidad?",
-        "has_alternative": "¿Tiene un proveedor alternativo para esto?",
+        "has_alternative": "¿Tiene otro proveedor que pudiera sustituir a este?",
         "import_duties_apply": "¿Se aplican aranceles o trámites aduaneros?"
       }
     },
@@ -358,8 +428,8 @@
         "monthly_sales": "Ventas al mes en este canal",
         "revenue_monthly": "Ingresos al mes en este canal",
         "cost_monthly": "¿Cuánto cuesta este canal al mes?",
-        "monthly_leads": "Clientes potenciales al mes",
-        "conversion_rate": "Tasa de conversión (%)",
+        "monthly_leads": "Personas que muestran interés al mes",
+        "conversion_rate": "Interesados que compran (%)",
         "effort_level": "¿Cuánto esfuerzo requiere?",
         "customer_quality": "Calidad de los clientes que llegan por aquí",
         "trend": "¿Crece o decae?"
@@ -374,7 +444,7 @@
         "price_pages": "Otras páginas suyas que muestren precios, un enlace por línea",
         "what_they_sell": "¿Qué venden?",
         "price_points": "Sus precios habituales",
-        "delivery_promise": "¿Qué prometen en cuanto a entrega o servicio?",
+        "delivery_promise": "¿Qué prometen sobre la entrega?",
         "opening_hours": "Su horario de apertura",
         "strengths": "Sus puntos fuertes",
         "weaknesses": "Sus puntos débiles",
@@ -386,11 +456,11 @@
       "label": "Persona o puesto",
       "fields": {
         "role_title": "Puesto",
-        "engagement": "Tipo",
+        "engagement": "¿Empleado, colaborador externo u otra cosa?",
         "main_tasks": "Tareas principales",
         "hours_per_week": "Horas a la semana",
-        "cost_monthly": "Coste mensual",
-        "replaceability": "¿Hasta qué punto es sustituible este puesto?"
+        "cost_monthly": "Lo que le cuesta al negocio al mes",
+        "replaceability": "¿Con qué facilidad podría otra persona hacerse cargo de este trabajo?"
       }
     },
     "cost_item": {
@@ -417,8 +487,8 @@
     "goal": {
       "label": "Objetivo",
       "fields": {
-        "horizon": "Plazo",
-        "area": "Área",
+        "horizon": "¿Para cuándo?",
+        "area": "¿De qué parte del negocio se trata?",
         "statement": "¿Qué quiere conseguir?",
         "target_value": "Cifra objetivo, si la hay"
       }
@@ -528,14 +598,14 @@
       "mixed": "Mixto"
     },
     "purchase_type": {
-      "one_time": "Compra única",
-      "recurring": "Compra recurrente",
-      "repeat": "Compra repetida"
+      "one_time": "Una vez",
+      "recurring": "De forma periódica, por ejemplo con una suscripción",
+      "repeat": "De nuevo, cada vez que lo necesitan"
     },
     "offer_lifecycle": {
-      "active": "Activo",
+      "active": "A la venta",
       "planned": "Previsto",
-      "discontinued": "Descatalogado"
+      "discontinued": "Ya no se vende"
     },
     "offer_problem": {
       "too_cheap": "Demasiado barato",
@@ -603,7 +673,8 @@
       "membership_platform": "Plataforma de membresía",
       "community": "Comunidad",
       "paid_newsletter": "Boletín de pago",
-      "other": "Otro"
+      "other": "Otro",
+      "not_digital": "No es un producto digital"
     },
     "digital_stage": {
       "idea": "Idea",
@@ -619,6 +690,11 @@
       "yes": "Sí",
       "no": "No",
       "not_launched": "Aún no se ha lanzado",
+      "previously": "Antes sí"
+    },
+    "revenue_status_before_launch": {
+      "not_launched": "Aún no se ha lanzado",
+      "yes": "Sí",
       "previously": "Antes sí"
     },
     "revenue_trend": {
@@ -775,6 +851,16 @@
       "seasonal": "De temporada",
       "temporarily_closed": "Cerrado temporalmente"
     },
+    "operating_status_before_launch": {
+      "being_set_up": "En puesta en marcha",
+      "operating": "En funcionamiento",
+      "paused": "En pausa"
+    },
+    "operating_status_paused": {
+      "paused": "En pausa",
+      "operating": "En funcionamiento",
+      "seasonal": "De temporada"
+    },
     "engagement_type": {
       "owner": "Propietario",
       "employee": "Empleado",
@@ -785,9 +871,9 @@
       "external_service": "Servicio externo"
     },
     "replaceability": {
-      "easy": "Fácil",
-      "hard": "Difícil",
-      "single_point_of_failure": "Sin sustituto posible"
+      "easy": "Con facilidad",
+      "hard": "Con dificultad",
+      "single_point_of_failure": "Nadie más podría"
     },
     "tool_category": {
       "website_platform": "Plataforma web",
@@ -832,6 +918,7 @@
     },
     "vat_status": {
       "registered": "Dado de alta en el IVA",
+      "not_registered": "No está dado de alta",
       "exempt": "Exento",
       "below_threshold": "Por debajo del umbral",
       "not_applicable": "No aplicable",
@@ -946,8 +1033,8 @@
       "other": "Otro"
     },
     "consent_status": {
-      "explicit_consent": "Consentimiento explícito",
-      "implied_consent": "Consentimiento implícito",
+      "explicit_consent": "Consentimiento claro",
+      "implied_consent": "Consentimiento solo supuesto, por ejemplo porque le compraron algo",
       "no_consent": "Sin consentimiento",
       "unsure": "No lo tengo claro"
     },

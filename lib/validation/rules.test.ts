@@ -103,9 +103,9 @@ afterAll(async () => {
 });
 
 describe("the rule set is declarative and versioned (P0-78/79)", () => {
-  it("carries nine rules and a version", () => {
-    expect(RULES).toHaveLength(9);
-    expect(RULES_VERSION).toBe("1.0.0");
+  it("carries ten rules and a version", () => {
+    expect(RULES).toHaveLength(10);
+    expect(RULES_VERSION).toBe("1.1.0");
     for (const rule of RULES) {
       expect(rule.triggers.length).toBeGreaterThan(0);
     }
@@ -214,6 +214,25 @@ describe("stage_vs_revenue", () => {
 
     await w(p, "identity.stage", { code: "operating" });
     expect(await open(p, "stage_vs_revenue")).toBeNull();
+  });
+});
+
+describe("launched_without_sales_answer", () => {
+  it("puts the money question again when the stage moved on and its answer did not", async () => {
+    const p = await newProfile();
+    await w(p, "revenue.generates_revenue", { code: "not_launched" });
+    for (const stage of ["preparing_to_launch", "paused"]) {
+      await w(p, "identity.stage", { code: stage });
+      expect(await open(p, "launched_without_sales_answer")).toBeNull();
+    }
+    await w(p, "identity.stage", { code: "recently_launched" });
+    const finding = await open(p, "launched_without_sales_answer");
+    expect(finding?.kind).toBe("contradiction");
+    // The one field named is the one to correct: 4.1.
+    expect(finding?.field_keys).toEqual(["revenue.generates_revenue"]);
+
+    await w(p, "revenue.generates_revenue", { code: "no" });
+    expect(await open(p, "launched_without_sales_answer")).toBeNull();
   });
 });
 

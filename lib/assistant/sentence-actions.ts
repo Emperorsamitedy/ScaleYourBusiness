@@ -15,6 +15,7 @@
 //     word moves it through the ladder's own changeStation / request +
 //     confirm, with every eligibility check the screen runs (D21).
 
+import { addressIn } from "../presence/detect";
 import type { ProposalRow } from "../proposals/service";
 import type { ActionRunOutcome, RunAction, RunContext, Say } from "./run-action";
 import {
@@ -233,7 +234,11 @@ const siteChange: RunAction = async (ctx) => {
   if (!url) {
     const { readCurrentField } = await import("../profile/field-store");
     const f = await readCurrentField<unknown>(ctx.profileId, "presence.website_url");
-    url = f?.status === "answered" && typeof f.value === "string" ? f.value : null;
+    // "none" (2.1.2.1) is no address.
+    url =
+      f?.status === "answered" && typeof f.value === "string" && addressIn(f.value) !== null
+        ? f.value
+        : null;
   }
   if (!url) return nothing({ key: "lex.do.siteNoUrl" });
   const { proposeSiteChange } = await import("../site/changes");

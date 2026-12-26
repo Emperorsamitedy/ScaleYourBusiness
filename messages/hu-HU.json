@@ -7704,6 +7704,7 @@
     "channel_without_revenue": "Megjelölt egy elsődleges értékesítési csatornát, de ahhoz még nincs árbevételi adat.",
     "key_person_undocumented": "A szolgáltatás erősen egyetlen emberen múlik, és még nincsenek írásos eljárásrendek.",
     "stage_vs_revenue": "A vállalkozást ötletként írta le. Azt is mondta, hogy már van árbevétele.",
+    "launched_without_sales_answer": "Azt mondta, hogy a vállalkozás már elindult. A bevételről adott válasza szerint viszont még nem.",
     "stale_financials": "A legfrissebb árbevételi adatot {days, plural, one {# nappal} other {# nappal}} ezelőtt figyeltem meg.",
     "single_supplier_top_offer": "Minden egyetlen beszállítón múlik, és nincs rögzítve alternatíva."
   },

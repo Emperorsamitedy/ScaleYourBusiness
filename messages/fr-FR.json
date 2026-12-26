@@ -7704,6 +7704,7 @@
     "channel_without_revenue": "Vous avez indiqué un canal de vente principal, mais il n’a pas encore de chiffre d’affaires associé.",
     "key_person_undocumented": "Le service repose fortement sur une seule personne, et aucune procédure écrite n’existe encore.",
     "stage_vs_revenue": "Vous avez décrit l’entreprise comme une idée. Vous m’avez aussi dit que du chiffre d’affaires rentre déjà.",
+    "launched_without_sales_answer": "Vous m’avez dit que l’entreprise est lancée. Votre réponse sur l’argent qui rentre indique encore qu’elle ne l’est pas.",
     "stale_financials": "Le chiffre d’affaires le plus récent dont je dispose a été observé il y a {days, plural, one {# jour} many {# jours} other {# jours}}.",
     "single_supplier_top_offer": "Tout repose sur un seul fournisseur, sans solution de rechange enregistrée."
   },

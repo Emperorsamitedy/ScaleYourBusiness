@@ -1,4 +1,4 @@
-// The nine validation rules — data-model-v1.md §7, P0-79 (steps 32-33).
+// The ten validation rules — data-model-v1.md §7, P0-79 (steps 32-33).
 //
 // Declarative and versioned (P0-78): each rule names its kind, severity,
 // and the field-key prefixes that trigger re-evaluation. Everything here
@@ -13,7 +13,7 @@
 import { perUnit, ratioBp, scaleMinor } from "../core/money";
 import { presentAmount } from "../i18n/format";
 
-export const RULES_VERSION = "1.0.0";
+export const RULES_VERSION = "1.1.0";
 
 export type FindingKind = "gap" | "contradiction" | "implausible" | "stale";
 export type FindingSeverity = "blocking" | "high" | "medium" | "low";
@@ -98,6 +98,9 @@ function offerMarginPct(row: Record<string, unknown>): number | null {
   return marginBp / 100; // percentage points, from exact basis points
 }
 
+/** The stages (1.5) that say the business has opened and is running. */
+const LAUNCHED = new Set(["recently_launched", "operating", "growing", "stable", "declining"]);
+
 /** Normalize a cost row to monthly minor units; null when not normalizable. */
 function monthlyCostMinor(row: Record<string, unknown>): number | null {
   const amount = asMoney(row["amount"]);
@@ -114,7 +117,7 @@ function monthlyCostMinor(row: Record<string, unknown>): number | null {
   }
 }
 
-/* ---------- the nine rules ---------- */
+/* ---------- the ten rules ---------- */
 
 export const RULES: readonly ValidationRule[] = [
   {
@@ -263,6 +266,24 @@ export const RULES: readonly ValidationRule[] = [
         field_keys: ["identity.stage", "revenue.generates_revenue"],
         message:
           "You described the business as an idea. You also told me revenue is already coming in.",
+      };
+    },
+  },
+  {
+    // The money answer given before the launch outlives it, and hides every
+    // question about sales. Only 4.1 is named, so correcting it asks 4.1.
+    id: "launched_without_sales_answer",
+    kind: "contradiction",
+    severity: "medium",
+    triggers: ["identity.stage", "revenue.generates_revenue"],
+    async evaluate(ctx) {
+      const stage = asCode(await ctx.scalar("identity.stage"));
+      if (stage === null || !LAUNCHED.has(stage)) return null;
+      if (asCode(await ctx.scalar("revenue.generates_revenue")) !== "not_launched") return null;
+      return {
+        field_keys: ["revenue.generates_revenue"],
+        message:
+          "You told me the business has launched. Your answer about money coming in still says it hasn't.",
       };
     },
   },

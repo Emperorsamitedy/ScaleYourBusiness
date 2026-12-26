@@ -25,6 +25,8 @@ describe("the Google Business Profile kit", () => {
     });
     expect(kit.hours?.source_field).toBe("presence.opening_hours");
     expect(kit.website?.value).toBe("https://fernhill.example");
+    expect(googleKit(facts({ website: "none" })).website).toBeNull();
+    expect(googleKit(facts({ website: "None." })).website).toBeNull();
     expect(kit.service_area).toBeNull();
     expect(kit.phone_on_sheet).toBe(false);
     expect(kit.gaps).toEqual([]);

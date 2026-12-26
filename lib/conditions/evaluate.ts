@@ -10,15 +10,21 @@
 // not "not known to be equal" — a follow-up must not surface before its
 // upstream fact exists; the interviewer reaches it through `unlocks`
 // once the upstream is answered. Only `unanswered` is true for absence.
+//
+// `unknown` is true only when the owner said they don't know. A skipped or
+// never-asked field is not unknown (rule 5), so "ask unless the parent is
+// unknown" is `not unknown(parent)`, and "ask unless it is settled" is
+// `not eq(...)`: both keep asking while the earlier answer is missing.
 
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import { addressIn } from "../presence/detect";
 
 export type ConditionExpr =
   | { op: "eq" | "neq"; field: string; value: unknown }
   | { op: "includes"; field: string; value: string }
   | { op: "gt" | "gte" | "lt" | "lte"; field: string; value: number }
-  | { op: "answered" | "unanswered"; field: string }
+  | { op: "answered" | "unanswered" | "unknown" | "web_address"; field: string }
   | { op: "and" | "or"; terms: ConditionExpr[] }
   | { op: "not"; term: ConditionExpr };
 
@@ -74,6 +80,8 @@ export function evaluate(expr: ConditionExpr, ctx: ConditionContext): boolean {
       const has = view !== undefined && VALUE_BEARING_STATUSES.has(view.status);
       return expr.op === "answered" ? has : !has;
     }
+    case "unknown":
+      return ctx.get(baseKey(expr.field))?.status === "unknown";
     case "eq":
     case "neq": {
       const value = resolve(expr.field, ctx);
@@ -83,8 +91,12 @@ export function evaluate(expr: ConditionExpr, ctx: ConditionContext): boolean {
     }
     case "includes": {
       const value = resolve(expr.field, ctx);
-      if (value === undefined || !Array.isArray(value)) return false;
+      if (!Array.isArray(value)) return false;
       return value.some((entry) => unwrap(entry) === expr.value);
+    }
+    case "web_address": {
+      const value = resolve(expr.field, ctx);
+      return typeof value === "string" && addressIn(value) !== null;
     }
     case "gt":
     case "gte":

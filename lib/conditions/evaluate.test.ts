@@ -64,6 +64,31 @@ describe("P0-39 — every operator, passing and failing", () => {
     expect(evaluate({ op: "unanswered", field: "presence.website" }, c)).toBe(true);
   });
 
+  it("unknown — only the owner's own I-don't-know, never a skip or a question not asked yet", () => {
+    const c = ctx({
+      "positioning.differentiator": { status: "unknown", value: null },
+      "identity.founded": { status: "skipped", value: null },
+      "identity.team_size": answered(3),
+    });
+    expect(evaluate({ op: "unknown", field: "positioning.differentiator" }, c)).toBe(true);
+    expect(evaluate({ op: "unknown", field: "identity.founded" }, c)).toBe(false);
+    expect(evaluate({ op: "unknown", field: "identity.team_size" }, c)).toBe(false);
+    expect(evaluate({ op: "unknown", field: "competitors" }, c)).toBe(false);
+  });
+
+  it("web_address: the text names one, and a full stop is not one", () => {
+    const at = (value: unknown) => ctx({ "presence.website_url": answered(value) });
+    const site: ConditionExpr = { op: "web_address", field: "presence.website_url" };
+    expect(evaluate(site, at("shop.example"))).toBe(true);
+    expect(evaluate(site, at("none"))).toBe(false);
+    expect(evaluate(site, at("nincs."))).toBe(false);
+    expect(evaluate(site, at(3))).toBe(false);
+    expect(evaluate(site, ctx({}))).toBe(false);
+    expect(
+      evaluate(site, ctx({ "presence.website_url": { status: "unknown", value: null } })),
+    ).toBe(false);
+  });
+
   it("and / or / not", () => {
     const c = ctx({ "identity.team_size": answered(3) });
     const yes: ConditionExpr = { op: "gt", field: "identity.team_size", value: 1 };

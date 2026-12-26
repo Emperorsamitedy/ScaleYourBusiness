@@ -18,6 +18,8 @@
 // limit. It keeps what it prepares inside the smallest figure anyone
 // reports, so the text fits whichever is true.
 
+import { addressIn } from "../presence/detect";
+
 /** The short line fits a Page's bio and an Instagram bio by the smallest limit reported for either. */
 export const SHORT_LINE_MAX = 100;
 /** A username idea is at most this long, the limit reported for Instagram. */
@@ -180,7 +182,8 @@ export function pageKit(facts: KitFacts): PageKit {
   const name = clean(facts.name);
   const description = clean(facts.description);
   const type = clean(facts.business_type);
-  const website = clean(facts.website);
+  // "none" (2.1.2.1) is no address.
+  const website = facts.website && addressIn(facts.website) ? clean(facts.website) : null;
 
   const short = description === null ? null : shortLine(description);
   const handle = name === null ? null : usernameIdea(name);

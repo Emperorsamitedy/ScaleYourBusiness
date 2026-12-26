@@ -169,6 +169,11 @@ describe("P2-32 — the site check", () => {
     expect(await runSiteChecks(s.profile_id, { fetcher })).toEqual({
       reason: "no website in the profile",
     });
+    // 2.1.2.1 tells an owner without a site to write "none".
+    await put(s.profile_id, "presence.website_url", "None.");
+    expect(await runSiteChecks(s.profile_id, { fetcher })).toEqual({
+      reason: "no website in the profile",
+    });
     await put(s.profile_id, "presence.website_url", "https://gone.example/");
     expect(await runSiteChecks(s.profile_id, { fetcher })).toMatchObject({
       reason: expect.stringContaining("couldn't be read"),

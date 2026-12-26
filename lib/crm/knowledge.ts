@@ -21,6 +21,7 @@ import { db } from "../../db";
 import type { DbTx } from "../../db";
 import { knowledgeEntries, offers, proposals } from "../../db/schema";
 import type { Field } from "../core/field";
+import { addressIn } from "../presence/detect";
 import { repr } from "../profile/factsheet";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -81,7 +82,8 @@ export const FACT_TEMPLATES: readonly FactTemplate[] = [
   {
     key: "presence.website_url",
     question: () => "Where can I find you online?",
-    answer: (v) => `Our website is ${v}.`,
+    // "none" is how the owner says there is no website (2.1.2.1): nothing to tell a customer.
+    answer: (v) => (addressIn(v) !== null ? `Our website is ${v}.` : null),
   },
   {
     key: "presence.sells_on_website",

@@ -26,6 +26,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { englishTr } from "../i18n/tr";
 import type { Tr } from "../i18n/tr";
+import { addressIn } from "../presence/detect";
 import { readCurrentField, writeField } from "../profile/field-store";
 import type { PageFetcher } from "../site/fetch";
 import { livePageFetcher } from "../site/fetch";
@@ -162,7 +163,8 @@ export async function runSiteChecks(
     !site ||
     site.status !== "answered" ||
     typeof site.value !== "string" ||
-    site.value.trim() === ""
+    // "none" (2.1.2.1) is no address.
+    addressIn(site.value) === null
   ) {
     return { reason: NO_WEBSITE_REASON };
   }

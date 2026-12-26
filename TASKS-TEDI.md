@@ -85,10 +85,10 @@ To know when picking this up:
 
 ## The questions
 
-- [~] 36. No question that earlier answers already settle (not selling yet: no "Which one sells the most?"; free shipping; no proof asked for an unknown difference)
-- [~] 37. An implied answer is confirmed, not asked ("Money is not coming into the business yet, correct?")
-- [~] 38. VAT: "Not registered"; not asked when the business isn't registered
-- [~] 39. Exact wording ("Do you ship products to customers?" had four readings; "Could you export that data if needed?")
+- [x] 36. No question that earlier answers already settle (not selling yet: no "Which one sells the most?"; free shipping; no proof asked for an unknown difference)
+- [x] 37. An implied answer is confirmed, not asked ("Money is not coming into the business yet, correct?")
+- [x] 38. VAT: "Not registered"; not asked when the business isn't registered
+- [x] 39. Exact wording ("Do you ship products to customers?" had four readings; "Could you export that data if needed?")
 - [ ] 40. An "i" that explains each question in 2 or 3 sentences
 - [x] 41. "Not sure" instead of "I don't know"
 - [ ] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere

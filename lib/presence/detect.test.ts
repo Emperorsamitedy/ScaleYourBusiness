@@ -193,5 +193,12 @@ describe("what can be proposed", () => {
     expect(addressIn("see bakery.example.co.uk for prices")).toBe("bakery.example.co.uk");
     expect(addressIn("no site yet.")).toBeNull();
     expect(addressIn("e.g. nothing")).toBeNull();
+    expect(addressIn("Nincs. Csak Facebook oldalunk van.")).toBeNull();
+    // At the end of a sentence, in quotes, and with accented letters.
+    expect(addressIn("A weboldalunk a pékség.hu.")).toBe("pékség.hu");
+    expect(addressIn('"www.shop.example"')).toBe("shop.example");
+    expect(addressIn("我们的网站是shop.example。")).toBe("shop.example");
+    expect(addressIn("https://кофейня.рф/меню")).toBe("кофейня.рф");
+    expect(addressIn("ул. Ленина, д.5")).toBeNull();
   });
 });

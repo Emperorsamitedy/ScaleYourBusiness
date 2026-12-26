@@ -7704,6 +7704,7 @@
     "channel_without_revenue": "You marked a primary sales channel, but it has no revenue figure yet.",
     "key_person_undocumented": "The service depends heavily on one person, and no written procedures exist yet.",
     "stage_vs_revenue": "You described the business as an idea. You also told me revenue is already coming in.",
+    "launched_without_sales_answer": "You told me the business has launched. Your answer about money coming in still says it hasn't.",
     "stale_financials": "The newest revenue figure I have was observed {days, plural, one {# day} other {# days}} ago.",
     "single_supplier_top_offer": "Everything rests on a single supplier, with no alternative recorded."
   },

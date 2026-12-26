@@ -133,6 +133,20 @@ describe("P4-05 — candidates from facts", () => {
     expect(offer?.answer).toMatch(/Ember Candle costs/);
     expect(offer?.source_keys).toEqual([`offers.${b.offer_id}.name`, `offers.${b.offer_id}.price`]);
   });
+
+  it('names the website when there is one, and says nothing for the owner\'s "none"', async () => {
+    const b = await business();
+    const website = async () =>
+      (await knowledgeCandidates(b.profile_id)).filter((c) =>
+        c.source_keys.includes("presence.website_url"),
+      );
+    for (const none of ["none", "Nincs. Csak Facebook oldalunk van."]) {
+      await owner(b.profile_id, "presence.website_url", none);
+      expect(await website()).toEqual([]);
+    }
+    await owner(b.profile_id, "presence.website_url", "ember.example");
+    expect((await website()).map((c) => c.answer)).toEqual(["Our website is ember.example."]);
+  });
 });
 
 describe("P4-05 — proposed, approved, published, retired, superseded", () => {
