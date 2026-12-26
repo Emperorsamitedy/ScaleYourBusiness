@@ -12152,17 +12152,17 @@
       "low": "Baja"
     },
     "plan": {
-      "source": "De sus propios pedidos",
+      "source": "De sus propios datos",
       "title": "Anuncie el set de regalo, no la taza",
-      "needed": "Ventas necesarias para pagar los mismos {spent} de anuncios",
+      "needed": "Ventas necesarias para pagar {days} días del anuncio de la taza: {spent}",
       "mug": "Taza de diario, {price}",
       "mugWhy": "Lo que vende hoy el anuncio que pierde dinero",
       "set": "Set de regalo: set de café y jarrones pequeños, {price}",
       "setWhy": "{both} de {orders} pedidos del set de café ya incluían los jarrones",
-      "foot": "Descontado el coste de fabricación, una taza deja {mug} y el set {set}. Es el punto de equilibrio, no una previsión."
+      "foot": "Descontada la fabricación y antes del envío, una taza deja {mug} y el set {set}. No es una previsión."
     },
     "decide": {
-      "count": "{count, plural, one {# decisión} many {# decisiones} other {# decisiones}} · a la espera de usted",
+      "count": "{count, plural, one {# decisión} many {# decisiones} other {# decisiones}}",
       "ad": "El anuncio de la taza",
       "adHow": "Un clic lo vuelve a activar",
       "paused": "En pausa",

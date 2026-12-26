@@ -74,8 +74,13 @@ describe("the plan: advertise the gift set, not the mug", () => {
     expect(3 * setLeaves_minor()).toBeLessThan(spent);
   });
 
-  it("still takes 4 with the dearest shipping taken off every set", () => {
-    expect(salesToCover(spent, setLeaves_minor() - V2.shippingHigh_minor)).toBe(4);
+  it("keeps the set at 4 once shipping is taken off, but not the mug at 18: 18 is not its break-even", () => {
+    const after = (leaves: number) =>
+      [V2.shippingLow_minor, V2.shippingHigh_minor].map((ship) =>
+        salesToCover(spent, leaves - ship),
+      );
+    expect(after(setLeaves_minor())).toEqual([4, 4]);
+    expect(after(mugLeaves_minor())).toEqual([28, 35]);
   });
 
   it("counts an exact cover as covered, and has no answer for a sale that leaves nothing", () => {

@@ -12152,17 +12152,17 @@
       "low": "Niedrig"
     },
     "plan": {
-      "source": "Aus Ihren eigenen Bestellungen",
+      "source": "Aus Ihren Zahlen",
       "title": "Bewerben Sie das Geschenkset, nicht die Tasse",
-      "needed": "So viele Verkäufe decken dieselben {spent} Werbekosten",
+      "needed": "So viele Verkäufe decken {days} Tage Werbung für die Tasse: {spent}",
       "mug": "Alltagstasse, {price}",
       "mugWhy": "Dafür wirbt die Anzeige, die Geld verliert",
       "set": "Geschenkset: Kaffeeset und kleine Vasen, {price}",
       "setWhy": "Bei {both} von {orders} Kaffeeset-Bestellungen waren die Vasen schon dabei",
-      "foot": "Nach den Herstellungskosten bleiben von einer Tasse {mug}, vom Set {set}. Das ist die Gewinnschwelle, keine Prognose."
+      "foot": "Nach Herstellungs- und vor Versandkosten bleiben von einer Tasse {mug}, vom Set {set}. Das ist keine Prognose."
     },
     "decide": {
-      "count": "{count, plural, one {# Entscheidung wartet} other {# Entscheidungen warten}} auf Sie",
+      "count": "{count, plural, one {# Entscheidung} other {# Entscheidungen}}",
       "ad": "Die Anzeige für die Tasse",
       "adHow": "Ein Klick schaltet sie wieder ein",
       "paused": "Pausiert",

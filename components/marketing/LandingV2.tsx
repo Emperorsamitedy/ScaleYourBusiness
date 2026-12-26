@@ -43,7 +43,7 @@ import { LanguageToggle } from "../locale/LanguageToggle";
 import { ratioBp } from "../../lib/core/money";
 import { moneyExact, moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { chartGeo, mountLandingV2, type MotionWords } from "./landing-v2-motion";
+import { TOUR_START, chartGeo, mountLandingV2, type MotionWords } from "./landing-v2-motion";
 
 export interface Money {
   amount_minor: number;
@@ -412,18 +412,19 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
             <div className="tourwrap">
               <i className="tour-ground" aria-hidden="true" />
               <div className="win fx" data-m="tour">
-                <Bar who={store} screen={<span data-m="tourScr">{tr("tour.connections")}</span>}>
+                <Bar who={store} screen={<span data-m="tourScr">{words.screens[TOUR_START]}</span>}>
                   {tr("tour.demo")}
                 </Bar>
                 <div className="tabs" role="tablist" aria-label={tr("tour.aria")}>
-                  {TABS.map((k) => (
+                  {TABS.map((k, i) => (
                     <button
                       key={k}
+                      className={i === TOUR_START ? "on" : undefined}
                       type="button"
                       role="tab"
                       id={`lx-tab-${k}`}
                       aria-controls={`lx-step-${k}`}
-                      aria-selected="false"
+                      aria-selected={i === TOUR_START}
                     >
                       {tr(`tour.tab.${k}`)}
                       <i />
@@ -569,101 +570,109 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                       {tr("tour.twoMore")}
                     </p>
                   </div>
-                  <div
-                    className="scene"
-                    role="tabpanel"
-                    id="lx-step-plan"
-                    aria-labelledby="lx-tab-plan"
-                  >
-                    <p className="lb st" style={at(0)}>
-                      <span>
-                        {tr("tour.tab.plan")} · {tr("area.marketing")}
-                      </span>
-                      <span>{tr("plan.source")}</span>
-                    </p>
-                    <h3 className="st" style={at(0.4)}>
-                      {tr("plan.title")}
-                    </h3>
-                    <p className="foot st" style={at(0.8)}>
-                      {tr("plan.needed", { spent: eur(V2.ad.spent_minor) })}
-                    </p>
-                    {covers.map((c) => (
-                      <div key={c.key} className={`cover st ${c.key}`} style={at(c.from)}>
-                        <span className="cover-t">
-                          {c.name}
-                          <small>{c.why}</small>
-                        </span>
-                        <span className="cover-n">
-                          <span className="ink" data-m={c.key === "set" ? "tourCover" : undefined}>
-                            {num(c.sales, 0, locale)}
-                          </span>
-                        </span>
-                        <span
-                          className="marks"
-                          style={{ "--n": mugSales } as CSSProperties}
-                          aria-hidden="true"
-                        >
-                          {Array.from({ length: c.sales }, (_, i) => (
-                            <i key={i} />
-                          ))}
-                        </span>
-                      </div>
-                    ))}
-                    <p className="foot st" style={at(10)}>
-                      {tr("plan.foot", {
-                        mug: eur(mugLeaves_minor()),
-                        set: eur(setLeaves_minor()),
-                      })}
-                    </p>
-                  </div>
-                  <div
-                    className="scene"
-                    role="tabpanel"
-                    id="lx-step-yes"
-                    aria-labelledby="lx-tab-yes"
-                  >
-                    <p className="lb st" style={at(0)}>
-                      <span>{tr("decide.count", { count: planRows.length })}</span>
-                    </p>
-                    <h3 className="st" style={at(1)}>
-                      {tr("plan.title")}
-                    </h3>
-                    {planRows.map((r, i) => (
-                      <div key={r.key} className="rw st" style={at(i + 2)}>
+                  {/* One plan on two screens: they start at the same height, so its heading stays put. */}
+                  <div className="pair">
+                    <div
+                      className="scene"
+                      role="tabpanel"
+                      id="lx-step-plan"
+                      aria-labelledby="lx-tab-plan"
+                    >
+                      <p className="lb st" style={at(0)}>
                         <span>
-                          {tr(`decide.${r.key}`)}
-                          <small>{tr(`decide.${r.key}How`)}</small>
+                          {tr("tour.tab.plan")} · {tr("area.marketing")}
                         </span>
-                        {r.then === null ? (
-                          <span className="v">
-                            <span className="ink" data-m="tourSet">
-                              {eur(setPrice_minor())}
+                        <span>{tr("plan.source")}</span>
+                      </p>
+                      <h3 className="st" style={at(0.4)}>
+                        {tr("plan.title")}
+                      </h3>
+                      <p className="foot st" style={at(0.8)}>
+                        {tr("plan.needed", {
+                          days: num(V2.ad.days, 0, locale),
+                          spent: eur(V2.ad.spent_minor),
+                        })}
+                      </p>
+                      {covers.map((c) => (
+                        <div key={c.key} className={`cover st ${c.key}`} style={at(c.from)}>
+                          <span className="cover-t">
+                            {c.name}
+                            <small>{c.why}</small>
+                          </span>
+                          <span className="cover-n">
+                            <span
+                              className="ink"
+                              data-m={c.key === "set" ? "tourCover" : undefined}
+                            >
+                              {num(c.sales, 0, locale)}
                             </span>
                           </span>
-                        ) : (
-                          <span className="then">{r.then}</span>
-                        )}
-                      </div>
-                    ))}
-                    <button
-                      className="lx-act st"
-                      style={at(5)}
-                      type="button"
-                      data-m="tourBtn"
-                      tabIndex={-1}
+                          <span
+                            className="marks"
+                            style={{ "--n": mugSales } as CSSProperties}
+                            aria-hidden="true"
+                          >
+                            {Array.from({ length: c.sales }, (_, i) => (
+                              <i key={i} />
+                            ))}
+                          </span>
+                        </div>
+                      ))}
+                      <p className="foot st" style={at(10)}>
+                        {tr("plan.foot", {
+                          mug: eur(mugLeaves_minor()),
+                          set: eur(setLeaves_minor()),
+                        })}
+                      </p>
+                    </div>
+                    <div
+                      className="scene"
+                      role="tabpanel"
+                      id="lx-step-yes"
+                      aria-labelledby="lx-tab-yes"
                     >
-                      <span>
-                        {tr("decide.approveAll", { count: num(planRows.length, 0, locale) })}
-                      </span>
-                    </button>
-                    <p className="foot st hold" style={at(6)}>
-                      <span data-m="tourWaits">{tr("decide.nothing")}</span>
-                      <span className="off" data-m="tourSaved">
-                        {tr("decide.recorded")}
-                      </span>
-                    </p>
-                    <div className="stamp">
-                      <span>{tr("decide.stamp")}</span>
+                      <p className="lb st" style={at(0)}>
+                        <span>{tr("decide.count", { count: planRows.length })}</span>
+                        <span className="hold">
+                          <span data-m="tourIf">{tr("decide.ifApprove")}</span>
+                        </span>
+                      </p>
+                      <h3 className="st" style={at(1)}>
+                        {tr("plan.title")}
+                      </h3>
+                      {planRows.map((r, i) => (
+                        <div key={r.key} className="rw st" style={at(i + 2)}>
+                          <span>
+                            {tr(`decide.${r.key}`)}
+                            <small>{tr(`decide.${r.key}How`)}</small>
+                          </span>
+                          {r.then === null ? (
+                            <span className="v">
+                              <span className="ink" data-m="tourSet">
+                                {eur(setPrice_minor())}
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="then">{r.then}</span>
+                          )}
+                        </div>
+                      ))}
+                      <button className="lx-act st" style={at(5)} type="button" data-m="tourBtn">
+                        <span className="hold">
+                          <span data-m="tourAsks">
+                            {tr("decide.approveAll", { count: num(planRows.length, 0, locale) })}
+                          </span>
+                          <span className="off" data-m="tourDone">
+                            {tr("decide.stamp")}
+                          </span>
+                        </span>
+                      </button>
+                      <p className="foot st hold" style={at(6)}>
+                        <span data-m="tourWaits">{tr("decide.nothing")}</span>
+                        <span className="off" data-m="tourSaved">
+                          {tr("decide.recorded")}
+                        </span>
+                      </p>
                     </div>
                   </div>
                   <Pointer name="tourCur" />

@@ -12152,17 +12152,17 @@
       "low": "低"
     },
     "plan": {
-      "source": "来自您自己的订单",
+      "source": "来自您自己的数据",
       "title": "推广礼品套装，而不是杯子",
-      "needed": "收回同样 {spent} 广告费所需的销量",
+      "needed": "收回杯子广告 {days} 天花费 {spent} 所需的销量",
       "mug": "日常杯子，{price}",
       "mugWhy": "亏损广告目前在卖的商品",
       "set": "礼品套装：咖啡套装和小花瓶，{price}",
       "setWhy": "{orders} 个咖啡套装订单中，有 {both} 个已同时买了花瓶",
-      "foot": "扣除制作成本后，一只杯子剩 {mug}，一套剩 {set}。这是盈亏平衡点，不是预测。"
+      "foot": "扣除制作成本、未扣运费，一只杯子剩 {mug}，一套剩 {set}。这不是预测。"
     },
     "decide": {
-      "count": "{count, plural, other {# 项决定}} · 等待您处理",
+      "count": "{count, plural, other {# 项决定}}",
       "ad": "杯子的广告",
       "adHow": "一键即可重新开启",
       "paused": "已暂停",

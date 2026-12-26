@@ -12152,17 +12152,17 @@
       "low": "Faible"
     },
     "plan": {
-      "source": "D’après vos propres commandes",
+      "source": "D’après vos chiffres",
       "title": "Faites la publicité du coffret cadeau, pas de la tasse",
-      "needed": "Ventes nécessaires pour payer les mêmes {spent} de publicité",
+      "needed": "Ventes nécessaires pour payer {days} jours de publicité pour la tasse : {spent}",
       "mug": "Tasse de tous les jours, {price}",
       "mugWhy": "Ce que vend aujourd’hui la publicité à perte",
       "set": "Coffret cadeau : service à café et petits vases, {price}",
       "setWhy": "{both} des {orders} commandes du service à café comprenaient déjà les vases",
-      "foot": "Une fois fabriquée, une tasse laisse {mug} et le coffret {set}. C’est le seuil de rentabilité, pas une prévision."
+      "foot": "Après fabrication et avant livraison, une tasse laisse {mug} et le coffret {set}. Ce n’est pas une prévision."
     },
     "decide": {
-      "count": "{count, plural, one {# décision} many {# décisions} other {# décisions}} · en attente de vous",
+      "count": "{count, plural, one {# décision} many {# décisions} other {# décisions}}",
       "ad": "La publicité de la tasse",
       "adHow": "Un clic la relance",
       "paused": "En pause",

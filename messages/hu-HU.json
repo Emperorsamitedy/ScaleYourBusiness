@@ -12152,17 +12152,17 @@
       "low": "Alacsony"
     },
     "plan": {
-      "source": "A saját rendeléseiből",
+      "source": "A saját adataiból",
       "title": "Az ajándékszettet hirdesse, ne a bögrét",
-      "needed": "Ennyi eladás fedezi ugyanazt a {spent} hirdetési költést",
+      "needed": "Ennyi eladás fedezi a bögrehirdetés {days} napi költését: {spent}",
       "mug": "Mindennapi bögre, {price}",
       "mugWhy": "Ma ezt árulja a veszteséges hirdetés",
       "set": "Ajándékszett: kávékészlet és kis vázák, {price}",
       "setWhy": "{orders} kávékészletes rendelésből {both} mellé vázát is vettek",
-      "foot": "Az előállítás után egy bögrén {mug}, a szetten {set} marad. Ez a fedezeti pont, nem előrejelzés."
+      "foot": "Az előállítási költség levonása után, szállítás nélkül egy bögrén {mug}, a szetten {set} marad. Ez nem előrejelzés."
     },
     "decide": {
-      "count": "{count, plural, one {# döntés} other {# döntés}} · Önre vár",
+      "count": "{count, plural, one {# döntés} other {# döntés}}",
       "ad": "A bögre hirdetése",
       "adHow": "Egy kattintással újraindítható",
       "paused": "Szünetel",

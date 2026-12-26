@@ -16,7 +16,16 @@ import {
   type Candle,
   type CheckKind,
 } from "../../lib/marketing/landing-v2";
-import { heldFor, leakShown, part, pinFits, settle, stepMs } from "../../lib/marketing/tour";
+import {
+  YES_AT,
+  heldFor,
+  leakShown,
+  part,
+  pinFits,
+  settle,
+  stepMs,
+  yesBy,
+} from "../../lib/marketing/tour";
 
 export interface MotionQuestion {
   question: string;
@@ -73,7 +82,7 @@ export function chartGeo(series: Candle[]) {
 }
 
 /** The tour opens on the diagnosis: the money at stake is the first thing a visitor reads. */
-const TOUR_START = 2;
+export const TOUR_START = 2;
 
 /** Start the page's motion on a rendered LandingV2; the returned function stops all of it. */
 export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
@@ -241,19 +250,25 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       ink("tourCover", k, 0.5);
     };
 
-    // Your yes: the pointer reaches Approve and presses; the yes is recorded, and the set's price is inked.
+    // Your yes: the pointer reaches Approve and presses, unless the reader does first; the yes is
+    // recorded on the button itself, and the set's price is inked.
     const btn = one("tourBtn");
+    const yesScene = scenes[4];
     const yes = (k: number) => {
       const way = part(k, 0.3, 0.54);
       const e = way * way * (3 - 2 * way);
       const x = btn.offsetLeft + btn.offsetWidth * 0.6;
-      const y = btn.offsetTop + btn.offsetHeight * 0.55;
+      const y = (yesScene?.offsetTop ?? 0) + btn.offsetTop + btn.offsetHeight * 0.55;
       const x0 = btn.offsetLeft + btn.offsetWidth * 0.92;
       cur.style.transform = `translate(${(x0 + (x - x0) * e).toFixed(1)}px,${(40 + (y - 40) * e).toFixed(1)}px)`;
       cur.classList.toggle("show", k > 0.28 && k < 0.8);
       btn.classList.toggle("press", k > 0.55 && k < 0.61);
-      const done = k >= 0.6;
-      scenes[4]?.classList.toggle("is-done", done);
+      const done = k >= YES_AT;
+      yesScene?.classList.toggle("is-done", done);
+      btn.setAttribute("aria-disabled", done ? "true" : "false");
+      show("tourIf", !done);
+      show("tourAsks", !done);
+      show("tourDone", done);
       show("tourWaits", !done);
       show("tourSaved", done);
       ink("tourSet", k, 0.62);
@@ -312,6 +327,11 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
         tabs[to]?.focus();
       });
     });
+    on(btn, "click", () => {
+      if (yesScene?.classList.contains("is-done")) return;
+      played = yesBy(played, lasts);
+      draw(step, played / lasts);
+    });
     open(TOUR_START, stepMs(0));
 
     if (!reduced) {
@@ -322,8 +342,10 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       const tick = (now: number) => {
         played += Math.min(1000, now - last); // real time, even on a machine that draws slowly
         last = now;
-        if (played >= lasts) open((step + 1) % scenes.length, stepMs(0));
-        else draw(step, played / lasts);
+        // The next screen would take the button from under a keyboard's focus: it waits.
+        if (played >= lasts && !btn.matches(":focus-visible"))
+          open((step + 1) % scenes.length, stepMs(0));
+        else draw(step, Math.min(1, played / lasts));
         frame = requestAnimationFrame(tick);
       };
       const run = () => {

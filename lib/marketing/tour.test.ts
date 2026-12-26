@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { scanLeaks, scanTotal } from "./landing-v2";
-import { heldFor, leakShown, part, pinFits, stepMs } from "./tour";
+import { YES_AT, heldFor, leakShown, part, pinFits, stepMs, yesBy } from "./tour";
 
 describe("how long a tour step plays", () => {
   it("is three seconds by itself and on the first press", () => {
@@ -17,6 +17,16 @@ describe("how long a tour step plays", () => {
   it("never goes past eight seconds", () => {
     expect(stepMs(6)).toBe(8_000);
     expect(stepMs(60)).toBe(8_000);
+  });
+});
+
+describe("a reader's own press on Approve", () => {
+  it("brings the step to the yes at once", () => {
+    expect(yesBy(300, 3_000)).toBe(YES_AT * 3_000);
+  });
+
+  it("never takes back a step that is already past it", () => {
+    expect(yesBy(2_700, 3_000)).toBe(2_700);
   });
 });
 

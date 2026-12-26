@@ -12152,17 +12152,17 @@
       "low": "Low"
     },
     "plan": {
-      "source": "From your own orders",
+      "source": "From your own figures",
       "title": "Advertise the gift set, not the mug",
-      "needed": "Sales needed to pay for the same {spent} of ads",
+      "needed": "Sales needed to pay for {days} days of the mug ad, {spent}",
       "mug": "Everyday mug, {price}",
       "mugWhy": "What the losing ad sells today",
       "set": "Gift set: coffee set and bud vases, {price}",
       "setWhy": "{both} of {orders} coffee set orders already included the vases",
-      "foot": "After making it, a mug leaves {mug} and the set {set}. This is break-even, not a forecast."
+      "foot": "After making it and before shipping, a mug leaves {mug} and the set {set}. This is not a forecast."
     },
     "decide": {
-      "count": "{count, plural, one {# decision} other {# decisions}} · waiting for you",
+      "count": "{count, plural, one {# decision} other {# decisions}}",
       "ad": "The mug ad",
       "adHow": "One click switches it back on",
       "paused": "Paused",
