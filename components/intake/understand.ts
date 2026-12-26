@@ -6,7 +6,7 @@
 import { currencyMark } from "./record";
 import { num } from "../sheet/num";
 import { decimalsOf, typedDecimal } from "@/lib/intake/amount-input";
-import { saysUnknown } from "@/lib/intake/said-words";
+import { saysNotApplicable, saysUnknown } from "@/lib/intake/said-words";
 import { localToday } from "@/lib/intake/typed-date";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
@@ -64,6 +64,7 @@ export async function understand(
   text: string,
 ): Promise<TypedReading> {
   if (saysUnknown(text)) return { kind: "unknown" };
+  if (saysNotApplicable(text)) return { kind: "not_clear" };
   const key = JSON.stringify([questionId, field, text]);
   const known = read.get(key);
   if (known) return known;

@@ -39,6 +39,7 @@ import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { partialDate } from "../../lib/i18n/format";
+import { estimatedCell } from "../../lib/intake/basis";
 import { amountWire } from "../../lib/intake/row-currency";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
@@ -74,7 +75,9 @@ interface Refusal {
  * sent with Next. It holds only what is half typed; the caller gives it a
  * key per question, so a new one starts empty. Words the box can't read
  * ("two and a half grand") are read and put back in it to check, as on the
- * form (../intake/understand, TASKS-TEDI 45).
+ * form (../intake/understand, TASKS-TEDI 45). A date that reads more than one
+ * way ("03/21") is shown with its other readings first, and sent on the next
+ * press.
  */
 function Answerer({
   kind,
@@ -117,6 +120,8 @@ function Answerer({
   const [hint, setHint] = useState<string | null>(null);
   const [filled, setFilled] = useState<Filled | null>(null);
   const [reading, setReading] = useState(false);
+  /** A date that reads more than one way, as shown: what was typed, its likeliest reading, the rest. */
+  const [ways, setWays] = useState<{ said: string; date: string; others: string[] } | null>(null);
   /** The reading in the box, until the person changes it. */
   const mine = filled !== null && filled.text === typed ? filled : null;
   const currency = mine?.currency ?? asks.currency;
@@ -155,8 +160,13 @@ function Answerer({
     if (read.ok && read.action.kind === "value") {
       const { wire } = read.action;
       const estimate = mine?.estimate === true;
-      // The date as it was read, so "03/04/2026" is seen as the day it became.
-      if (kind === "date") return onAnswer(wire, partialDate(String(wire), locale), estimate);
+      if (kind === "date") {
+        // "03/04/2026" is shown as the day it became before it is sent.
+        if (read.others !== undefined && ways?.said !== typed) {
+          return setWays({ said: typed, date: String(wire), others: read.others });
+        }
+        return onAnswer(wire, partialDate(String(wire), locale), estimate);
+      }
       if (mine) {
         const picked =
           kind === "amount"
@@ -196,6 +206,23 @@ function Answerer({
       <p className="lxi-meta" role="status">
         {mine ? it("typed.readBack", { said: mine.said, value: mine.value }) : it("typed.reading")}
       </p>
+    ) : ways !== null && ways.said === typed ? (
+      <div className="lxi-row" role="status">
+        <p className="lxi-meta">
+          {it("typed.readBack", { said: typed.trim(), value: partialDate(ways.date, locale) })}
+        </p>
+        {ways.others.map((date) => (
+          <button
+            key={date}
+            type="button"
+            className="lxi-link"
+            disabled={busy}
+            onClick={() => onAnswer(date, partialDate(date, locale), false)}
+          >
+            {it("typed.meant", { value: partialDate(date, locale) })}
+          </button>
+        ))}
+      </div>
     ) : null;
 
   if (kind === "choice") {
@@ -408,7 +435,9 @@ function RowsAnswer({
             emptyHint={isAnchor ? it("question.entityEmpty") : null}
             onEmpty={leave}
             onUnknown={isAnchor ? undefined : leave}
-            onAnswer={(wire) => setDraft((d) => (d ? fieldAnswered(d, plan, wire) : d))}
+            onAnswer={(wire, _said, estimate) =>
+              setDraft((d) => (d ? fieldAnswered(d, plan, estimatedCell(wire, estimate)) : d))
+            }
           />
           {/* A row started and not wanted after all goes; the finished ones stay (TASKS-TEDI 47). */}
           {(!isAnchor || draft.rows.length > 0) && (

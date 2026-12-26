@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "Von je {hundred} Einnahmen bleiben Ihnen nach den direkten Kosten etwa {kept}.",
       "lost": "Bei je {hundred} Einnahmen verlieren Sie etwa {lost}: Die direkten Kosten sind höher als der Preis.",
+      "averageKept": "Im Durchschnitt Ihrer Angebote bleiben von je {hundred} Verkaufspreis nach den direkten Kosten etwa {kept}.",
+      "averageLost": "Im Durchschnitt Ihrer Angebote verlieren Sie bei je {hundred} Verkaufspreis etwa {lost}: Die direkten Kosten sind höher.",
+      "averageNeeds": "Für Ihre gesamten Einnahmen gilt das, sobald zu allem, was Sie verkaufen, Preis, Kosten und monatliche Verkäufe vorliegen.",
       "missingOffers": "Es fehlt noch: was Sie verkaufen, zu welchem Preis und was Sie ein Stück oder ein Auftrag kostet.",
       "missingPrice": "Es fehlt noch: der Preis von mindestens einer Sache, die Sie verkaufen.",
       "missingCost": "Es fehlt noch: was es Sie kostet, eines davon herzustellen oder zu liefern.",
@@ -7600,7 +7603,9 @@
       "roas": "Monatsumsatz ÷ monatliche Werbeausgaben (zusammengefasst: gesamter Umsatz über alle Werbeausgaben, nicht zugeordnet)"
     },
     "live": {
-      "label": "Was Ihnen von jedem Verkauf bleibt"
+      "label": "Was Ihnen von jedem Verkauf bleibt",
+      "takings": "Σ((Preis − Kosten der Leistung) × verkaufte Einheiten) ÷ Σ(Preis × verkaufte Einheiten) × {hundred}",
+      "average": "Mittelwert(Angebotsmargen), jedes Angebot einmal gezählt"
     }
   },
   "reportWords": {

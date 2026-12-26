@@ -26,11 +26,16 @@ const list = (...words: string[]): ReadonlySet<string> => new Set(words.map(plai
 const ZERO = list(
   ...["0", "zero", "none", "nothing", "nil", "free", "for free", "free of charge"],
   ...["no cost", "no charge", "nothing at all", "none at all", "not any", "not a single one"],
+  ...["not yet"],
   ...["null", "keine", "keiner", "keines", "keinen", "kein einziger", "keine einzige", "nichts"],
+  ...["kein", "keins", "noch nicht", "noch gar nicht"],
   ...["gar nichts", "gar keine", "kostenlos", "kostenfrei", "gratis", "umsonst"],
   ...["cero", "ninguno", "ninguna", "ningún", "nada", "gratuito", "gratuita", "sin coste"],
+  ...["todavía no", "aún no"],
   ...["zéro", "aucun", "aucune", "rien", "rien du tout", "gratuit", "gratuite", "néant"],
+  ...["pas encore"],
   ...["nulla", "zéró", "semmi", "semennyi", "nincs", "nincsen", "egy sem", "egyik sem"],
+  ...["egy se", "egyik se", "egy sincs", "nincsenek", "még nem"],
   ...["ingyen", "ingyenes", "ingyenesen", "díjmentes", "térítésmentes"],
   ...["ноль", "нуль", "ноля", "нет", "ничего", "нисколько", "ни одного", "ни одной"],
   ...["бесплатно", "бесплатный", "бесплатная"],
@@ -55,6 +60,17 @@ const UNKNOWN = list(
   ...["не знаю", "я не знаю", "точно не знаю", "не уверен", "не уверена", "затрудняюсь ответить"],
   ...["понятия не имею", "без понятия", "неизвестно"],
   ...["不知道", "我不知道", "不确定", "我不确定", "不清楚", "我不清楚", "不太清楚"],
+);
+
+/** The question doesn't apply: neither a figure nor a "not sure", and never worth a call. */
+const NOT_APPLICABLE = list(
+  ...["n/a", "n.a", "na", "not applicable", "doesn't apply", "does not apply", "not relevant"],
+  ...["entfällt", "nicht zutreffend", "trifft nicht zu", "nicht relevant", "k.a", "k. a"],
+  ...["keine angabe", "no aplica", "no procede", "no corresponde"],
+  ...["sans objet", "non applicable", "s/o", "s.o", "ne s'applique pas", "non concerné"],
+  ...["nem alkalmazható", "nem értelmezhető", "nem vonatkozik rám", "nem vonatkozik ránk"],
+  ...["nem releváns", "nem érvényes", "не применимо", "неприменимо", "не относится"],
+  ...["не касается", "н/п", "н/д", "不适用", "不相关"],
 );
 
 /** "yet", "so far", "for now": said around either, and changing neither. */
@@ -94,3 +110,6 @@ export const saysZero = (raw: string): boolean => says(raw, ZERO);
 
 /** Pure: "not sure", "I don't know", "nem tudom": the person doesn't know. */
 export const saysUnknown = (raw: string): boolean => says(raw, UNKNOWN);
+
+/** Pure: "n/a", "entfällt", "nem értelmezhető": the question doesn't apply, which is no figure. */
+export const saysNotApplicable = (raw: string): boolean => says(raw, NOT_APPLICABLE);

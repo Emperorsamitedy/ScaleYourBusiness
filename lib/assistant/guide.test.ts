@@ -68,6 +68,9 @@ describe("the block Lex's answers are given", () => {
     expect(text).toContain("choose Not sure");
     expect(text).toContain("Skip for now");
     expect(text).toContain("Stop everything");
+    // TASKS-TEDI 48: a list longer than nine shows no numbers and takes no keys.
+    expect(text).toContain("nine or fewer");
+    expect(text).not.toContain("the number keys 1 to 9 pick too");
   });
 
   it("is the same text every time, so it can be read from cache", () => {

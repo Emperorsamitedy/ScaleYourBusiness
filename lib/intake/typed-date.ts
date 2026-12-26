@@ -7,8 +7,10 @@
 //   · Month names, "today" and "ago" are understood in all seven languages,
 //     whatever the screen's language.
 //   · Where the order of the figures is a matter of habit ("03/04/2026"),
-//     the person's language decides, and the other reading is given too, so
-//     the screen can show what was read and offer the other.
+//     the person's language decides, and the other readings are given too, so
+//     the screen can show what was read and offer the others.
+//   · "03/21" can be March 2021 or 21 March: both are given, the month first
+//     when the second figure is no month.
 //   · A date with no year ("dec 23") is the latest one that has happened:
 //     these questions ask when something began.
 //   · "Today" is the day the caller passes: the person's own, never the server's.
@@ -21,8 +23,8 @@ export type DatePrecision = "month" | "day";
 
 export type TypedDate =
   | { kind: "empty" }
-  /** What was read, and the other thing the same figures could mean, when there is one. */
-  | { kind: "value"; date: string; other: string | null }
+  /** What was read, and what else the same figures could mean, likeliest first. */
+  | { kind: "value"; date: string; others: string[] }
   /** A month or a year, for a question that asks for the day. */
   | { kind: "needs_day"; date: string }
   | { kind: "unreadable" };
@@ -329,7 +331,11 @@ function readings(words: string, ctx: DateContext): string[] {
     else if (!long[0] && !long[1]) {
       const dayMonth = latestDay(today, b, a);
       const monthDay = latestDay(today, a, b);
-      out.push(...(MONTH_FIRST.has(locale) ? [monthDay, dayMonth] : [dayMonth, monthDay]));
+      const days = MONTH_FIRST.has(locale) ? [monthDay, dayMonth] : [dayMonth, monthDay];
+      // "03/21": March 2021 as much as the 21st of March.
+      const asMonth = real(fullYear(b, today), a);
+      const month = asMonth && begun(asMonth, today) ? [asMonth] : [];
+      out.push(...(b > 12 ? [...month, ...days] : [...days, ...month]));
     }
   } else if (nums.length === 3) {
     const [a = 0, b = 0, c = 0] = n;
@@ -358,8 +364,8 @@ export function readTypedDate(raw: string, ctx: DateContext): TypedDate {
   if (words === "") return raw.trim() === "" ? { kind: "empty" } : { kind: "unreadable" };
   const found = readings(words, ctx);
   const usable = ctx.precision === "day" ? found.filter((d) => d.length === 10) : found;
-  const [date, other = null] = usable;
-  if (date !== undefined) return { kind: "value", date, other };
+  const [date, ...others] = usable;
+  if (date !== undefined) return { kind: "value", date, others };
   return found[0] === undefined ? { kind: "unreadable" } : { kind: "needs_day", date: found[0] };
 }
 

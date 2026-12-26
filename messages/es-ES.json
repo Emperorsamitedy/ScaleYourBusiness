@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "De cada {hundred} que ingresa, le quedan unos {kept} después de los costes directos.",
       "lost": "Por cada {hundred} que ingresa, pierde unos {lost}: los costes directos superan el precio.",
+      "averageKept": "De media entre lo que vende, de cada {hundred} del precio le quedan unos {kept} después de los costes directos.",
+      "averageLost": "De media entre lo que vende, pierde unos {lost} por cada {hundred} del precio: los costes directos son más altos.",
+      "averageNeeds": "Valdrá para todo lo que ingresa cuando cada cosa que vende tenga precio, coste y ventas mensuales.",
       "missingOffers": "Todavía falta: qué vende, a qué precio y cuánto le cuesta cada unidad.",
       "missingPrice": "Todavía falta: el precio de al menos una de las cosas que vende.",
       "missingCost": "Todavía falta: cuánto le cuesta producir o entregar una unidad.",
@@ -7600,7 +7603,9 @@
       "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)"
     },
     "live": {
-      "label": "Lo que le queda de cada venta"
+      "label": "Lo que le queda de cada venta",
+      "takings": "Σ((precio − coste de entrega) × unidades vendidas) ÷ Σ(precio × unidades vendidas) × {hundred}",
+      "average": "media(margen de cada oferta), cada oferta contada una vez"
     }
   },
   "reportWords": {

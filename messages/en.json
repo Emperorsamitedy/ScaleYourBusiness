@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "Of every {hundred} you take in, about {kept} is left after the direct costs.",
       "lost": "For every {hundred} you take in, you lose about {lost}: the direct costs are higher than the price.",
+      "averageKept": "On average across the things you sell, about {kept} of every {hundred} of the price is left after the direct costs.",
+      "averageLost": "On average across the things you sell, you lose about {lost} on every {hundred} of the price: the direct costs are higher.",
+      "averageNeeds": "It will cover all the money you take in once each thing you sell has a price, a cost and monthly sales.",
       "missingOffers": "Still missing: what you sell, its price, and what one costs you.",
       "missingPrice": "Still missing: the price of at least one thing you sell.",
       "missingCost": "Still missing: what one costs you to make or deliver.",
@@ -7600,7 +7603,9 @@
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)"
     },
     "live": {
-      "label": "What you keep from each sale"
+      "label": "What you keep from each sale",
+      "takings": "Σ((price − cost to deliver) × units sold) ÷ Σ(price × units sold) × {hundred}",
+      "average": "mean(offer margins), each offer counted once"
     }
   },
   "reportWords": {

@@ -7,7 +7,8 @@ import { readTypedDate } from "@/lib/intake/typed-date";
 import { partialDate } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/locales";
 import { trFor } from "@/lib/i18n/server-tr";
-import { cellDecimal } from "./controls/EntityList";
+import type { EntityField } from "@/lib/intake/types";
+import { cellDecimal, figureWire } from "./controls/EntityList";
 import { filledFrom, understand } from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
@@ -32,7 +33,7 @@ describe("a reading as the box's own text", () => {
       expect(readTypedDate(date?.text ?? "", { today: "2026-12-25", locale }), locale).toEqual({
         kind: "value",
         date: "2021-04",
-        other: null,
+        others: [],
       });
     }
   });
@@ -64,7 +65,7 @@ describe("a reading as the box's own text", () => {
 });
 
 describe("asking for a reading", () => {
-  it("asks once for the same words, and never for 'not sure'", async () => {
+  it("asks once for the same words, and never for 'not sure' or 'n/a'", async () => {
     const fetcher = vi.fn(async () =>
       Response.json({ kind: "number", decimal: "12", estimate: false }),
     );
@@ -72,6 +73,7 @@ describe("asking for a reading", () => {
     expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
     expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
     expect(await understand("q1", null, "nem tudom")).toEqual({ kind: "unknown" });
+    expect(await understand("q1", null, "n/a")).toEqual({ kind: "not_clear" });
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
@@ -96,6 +98,18 @@ describe("a figure in a table's row", () => {
     expect(cellDecimal(price, "24.50", undefined, "en")).toBe("24.5");
     expect(cellDecimal(price, "free", undefined, "en")).toBe("0");
     expect(cellDecimal(price, "4 090 Ft", "HUF", "hu-HU")).toBe("4090");
+  });
+  it("goes as an estimate when it was read from hedged words, until the box is changed", () => {
+    const units = { key: "volume_period", input_type: "number", currency: "EUR" } as EntityField;
+    const mark = `volume_period\u0000estimate`;
+    expect(figureWire(units, { volume_period: "40", [mark]: "40" }, "en")).toEqual({
+      cell: 40,
+      estimate: true,
+    });
+    expect(figureWire(units, { volume_period: "45", [mark]: "40" }, "en")).toBe(45);
+    expect(figureWire(units, { volume_period: "40" }, "en")).toBe(40);
+    expect(figureWire(units, { volume_period: "about 40" }, "en")).toBeNull();
+    expect(figureWire(units, {}, "en")).toBeUndefined();
   });
   it("is left out when empty or 'not sure', and unsettled when it can't be read", () => {
     expect(cellDecimal(price, " ", undefined, "en")).toBeUndefined();

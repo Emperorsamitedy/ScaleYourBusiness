@@ -39,6 +39,7 @@ import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { isAppLocale } from "../../lib/i18n/locales";
 import { decimalsOf } from "../../lib/intake/amount-input";
+import { estimatedCell } from "../../lib/intake/basis";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import {
@@ -359,6 +360,8 @@ function MissingDetails({
   const [picks, setPicks] = useState<Record<string, string>>({});
   /** The currency picked for an amount, when it is billed in another (rule 1, S5). */
   const [currencies, setCurrencies] = useState<Record<string, string>>({});
+  /** A box's text when it was read from hedged words ("about 40"): saved as an estimate. */
+  const hedged = useRef<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<FillGroupKey | "all">("all");
 
@@ -419,6 +422,7 @@ function MissingDetails({
           const got = await readFillWords(row, field, raw, currencies[id] ?? null, locale);
           if (got.kind === "filled") {
             setValues((v) => ({ ...v, [id]: got.filled.text }));
+            if (got.filled.estimate) hedged.current[id] = got.filled.text;
             const named = got.filled.currency;
             if (named !== null) setCurrencies((c) => ({ ...c, [id]: named }));
           }
@@ -435,7 +439,11 @@ function MissingDetails({
           const res = await fetch("/api/intake/fill", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ entity: row.entity, field: field.key, value: wire.value }),
+            body: JSON.stringify({
+              entity: row.entity,
+              field: field.key,
+              value: estimatedCell(wire.value, hedged.current[id] === raw),
+            }),
           });
           if (res.ok) done.push(id);
           else {

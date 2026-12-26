@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "每收入 {hundred}，扣除直接成本后您大约还剩 {kept}。",
       "lost": "每收入 {hundred}，您大约亏损 {lost}：直接成本高于价格。",
+      "averageKept": "按您所售各项平均，每 {hundred} 售价在扣除直接成本后大约还剩 {kept}。",
+      "averageLost": "按您所售各项平均，每 {hundred} 售价您大约亏损 {lost}：直接成本更高。",
+      "averageNeeds": "等每项产品或服务都有价格、成本和每月销量后，这里会按全部收入计算。",
       "missingOffers": "还缺少：您卖什么、价格是多少，以及每件的成本。",
       "missingPrice": "还缺少：至少一种所售产品或服务的价格。",
       "missingCost": "还缺少：制作或交付一件需要多少成本。",
@@ -7600,7 +7603,9 @@
       "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）"
     },
     "live": {
-      "label": "每笔销售您能留下多少"
+      "label": "每笔销售您能留下多少",
+      "takings": "Σ((价格 − 交付成本) × 销量) ÷ Σ(价格 × 销量) × {hundred}",
+      "average": "平均值(各产品利润率)，每个产品计一次"
     }
   },
   "reportWords": {

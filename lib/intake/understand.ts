@@ -17,7 +17,7 @@ import type { ReadTypedLlm, TypedQuestion, TypedReading } from "../parser/read-t
 import { readTypedReply } from "../parser/read-typed";
 import { applicableQuestions } from "../resolver/applicability";
 import { loadEntityFields } from "./entities";
-import { saysUnknown } from "./said-words";
+import { saysNotApplicable, saysUnknown } from "./said-words";
 import { reportingCurrency } from "./service";
 
 export const READS_PER_HOUR = 30;
@@ -75,6 +75,7 @@ export async function understandReply(args: {
   llm?: ReadTypedLlm;
 }): Promise<TypedReading> {
   if (saysUnknown(args.text)) return { kind: "unknown" };
+  if (saysNotApplicable(args.text)) return NOT_CLEAR;
   const question = await questionOf(args.profileId, args.questionId, args.field, args.locale);
   if (!question || !["number", "money", "date"].includes(question.spec.type)) return NOT_CLEAR;
   if (

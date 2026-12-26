@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "Sur chaque tranche de {hundred} encaissée, il vous reste environ {kept} après les coûts directs.",
       "lost": "Pour chaque tranche de {hundred} encaissée, vous perdez environ {lost} : les coûts directs dépassent le prix.",
+      "averageKept": "En moyenne sur ce que vous vendez, il vous reste environ {kept} sur chaque tranche de {hundred} du prix après les coûts directs.",
+      "averageLost": "En moyenne sur ce que vous vendez, vous perdez environ {lost} sur chaque tranche de {hundred} du prix : les coûts directs sont plus élevés.",
+      "averageNeeds": "Cela portera sur tout ce que vous encaissez dès que chaque chose vendue aura un prix, un coût et des ventes mensuelles.",
       "missingOffers": "Il manque encore : ce que vous vendez, à quel prix, et ce qu’une unité vous coûte.",
       "missingPrice": "Il manque encore : le prix d’au moins une des choses que vous vendez.",
       "missingCost": "Il manque encore : ce qu’une unité vous coûte à produire ou à livrer.",
@@ -7600,7 +7603,9 @@
       "roas": "chiffre d’affaires mensuel ÷ dépenses publicitaires mensuelles (global : tout le chiffre d’affaires rapporté à toutes les dépenses publicitaires, sans attribution)"
     },
     "live": {
-      "label": "Ce qu’il vous reste sur chaque vente"
+      "label": "Ce qu’il vous reste sur chaque vente",
+      "takings": "Σ((prix − coût de revient) × unités vendues) ÷ Σ(prix × unités vendues) × {hundred}",
+      "average": "moyenne(marges des offres), chaque offre comptée une fois"
     }
   },
   "reportWords": {

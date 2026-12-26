@@ -464,6 +464,9 @@
       "readinessPct": "{pct} %",
       "kept": "Minden {hundred} bevételből körülbelül {kept} marad Önnek a közvetlen költségek után.",
       "lost": "Minden {hundred} bevételen körülbelül {lost} a vesztesége: a közvetlen költségek magasabbak az árnál.",
+      "averageKept": "Átlagosan minden {hundred} eladási árból körülbelül {kept} marad Önnek a közvetlen költségek után.",
+      "averageLost": "Átlagosan minden {hundred} eladási áron körülbelül {lost} a vesztesége: a közvetlen költségek magasabbak az árnál.",
+      "averageNeeds": "A teljes bevételére akkor mutatja, ha minden termékénél és szolgáltatásánál megvan az ár, a költség és a havi eladás.",
       "missingOffers": "Még hiányzik: mit árul, mennyiért, és mennyibe kerül Önnek egy darab vagy egy alkalom.",
       "missingPrice": "Még hiányzik: legalább egy termékének vagy szolgáltatásának az ára.",
       "missingCost": "Még hiányzik: mennyibe kerül Önnek egyet elkészíteni vagy teljesíteni.",
@@ -7600,7 +7603,9 @@
       "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)"
     },
     "live": {
-      "label": "Ennyi marad Önnek az eladásokból"
+      "label": "Ennyi marad Önnek az eladásokból",
+      "takings": "Σ((ár − teljesítési költség) × eladott darab) ÷ Σ(ár × eladott darab) × {hundred}",
+      "average": "átlag(az ajánlatok árrése), minden ajánlat egyszer számít"
     }
   },
   "reportWords": {

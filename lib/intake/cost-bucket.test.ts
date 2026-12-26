@@ -73,6 +73,38 @@ describe("a cost row's bucket follows the list it was entered on", () => {
   });
 });
 
+describe("a hedged figure in a row (TASKS-TEDI 45)", () => {
+  it("is an estimate, and the row's other cells stay stated", async () => {
+    const s = await bootstrapIntake();
+    created.push(s);
+    await submitEntities(s.account_id, s.profile_id, "5.1", [
+      {
+        category: "rent",
+        label: "Studio rent",
+        amount: { cell: money(40), estimate: true },
+        cadence: "monthly",
+      },
+    ]);
+    const facts = await db
+      .select({
+        key: fieldRecords.field_key,
+        value: fieldRecords.value,
+        confidence: fieldRecords.confidence,
+        note: fieldRecords.note,
+      })
+      .from(fieldRecords)
+      .where(eq(fieldRecords.profile_id, s.profile_id));
+    const of = (field: string) => facts.find((f) => f.key.endsWith(`.${field}`));
+    expect(of("amount")).toMatchObject({
+      value: { amount_minor: 4000, currency: "EUR" },
+      note: "owner marked as estimate",
+    });
+    expect(Number(of("amount")?.confidence)).toBe(0.55);
+    expect(Number(of("label")?.confidence)).toBe(0.75);
+    expect(of("label")?.note).toBeNull();
+  });
+});
+
 describe("migration 0065 refiles the rows 5.2's answer names, and only those", () => {
   it("moves a 5.2 row filed fixed to variable, and leaves 5.1's alone", async () => {
     const s = await bootstrapIntake();

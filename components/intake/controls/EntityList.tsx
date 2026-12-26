@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { readFormFigure } from "@/lib/intake/amount-input";
+import { estimatedCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
 import type { AppLocale } from "@/lib/i18n/locales";
@@ -36,6 +37,9 @@ const PICK = "\u0000";
 
 /** Where a row keeps the currency picked for one of its amounts (rule 1, S5). */
 const currencyKey = (fieldKey: string): string => `${fieldKey}\u0000currency`;
+
+/** Where a row keeps the reading of a hedged figure ("about 40"), while the box still holds it. */
+const estimateKey = (fieldKey: string): string => `${fieldKey}\u0000estimate`;
 
 /** The amount's currency, picked beside the box; the reporting currency first. */
 function CurrencyPick({
@@ -86,6 +90,27 @@ export function cellDecimal(
   return settledDecimal(readFormFigure(typed, code, locale), picked);
 }
 
+/**
+ * A figure's cell as the row sends it: undefined when it is left out, null
+ * while it isn't settled. One read from hedged words goes as an estimate,
+ * until the person changes the box (TASKS-TEDI 45).
+ */
+export function figureWire(
+  field: EntityField,
+  row: Readonly<Record<string, unknown>>,
+  locale: AppLocale,
+): unknown {
+  const raw = String(row[field.key] ?? "");
+  const currency = currencyOf(row, field.key);
+  const decimal = cellDecimal(field, raw, currency, locale);
+  if (decimal === null || decimal === undefined) return decimal;
+  const wire =
+    field.input_type === "money"
+      ? amountWire(decimal, currency ?? null, field.currency)
+      : Number(decimal);
+  return estimatedCell(wire, row[estimateKey(field.key)] === raw);
+}
+
 /** Build the wire value for one sub-field from its raw input state (a figure: cellDecimal). */
 function wireOf(field: EntityField, raw: string | boolean | string[]): unknown {
   if (raw === "" || raw === undefined || (Array.isArray(raw) && raw.length === 0)) return undefined;
@@ -100,6 +125,7 @@ function SubField({
   onEnter,
   currency,
   onCurrency,
+  onEstimate,
 }: {
   questionId: string;
   field: EntityField;
@@ -108,6 +134,7 @@ function SubField({
   onEnter: () => void;
   currency?: string | undefined;
   onCurrency?: ((code: string) => void) | undefined;
+  onEstimate: (text: string) => void;
 }) {
   const { tr } = useIntakeWords();
   const enter = (e: React.KeyboardEvent): void => {
@@ -192,6 +219,7 @@ function SubField({
           onEnter={enter}
           currency={currency}
           onCurrency={onCurrency}
+          onEstimate={onEstimate}
         />
       );
     default:
@@ -222,6 +250,7 @@ function FigureField({
   onEnter,
   currency,
   onCurrency,
+  onEstimate,
 }: {
   questionId: string;
   field: EntityField;
@@ -230,6 +259,8 @@ function FigureField({
   onEnter: (e: React.KeyboardEvent) => void;
   currency?: string | undefined;
   onCurrency?: ((code: string) => void) | undefined;
+  /** The words hedged: this text in the box is an estimate. */
+  onEstimate: (text: string) => void;
 }) {
   const { tr, locale } = useIntakeWords();
   const [typed = "", picked = null] = (typeof value === "string" ? value : "").split(PICK);
@@ -254,6 +285,7 @@ function FigureField({
     setWords(null);
     setFilled(next);
     if (next.currency !== null) onCurrency?.(next.currency);
+    if (next.estimate) onEstimate(next.text);
     onChange(next.text);
   };
 
@@ -322,14 +354,9 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
         const raw = r[f.key];
         if (raw === undefined) continue;
         if (isFigure(f)) {
-          const currency = currencyOf(r, f.key);
-          const decimal = cellDecimal(f, String(raw), currency, locale);
-          if (decimal === null) unread = true;
-          if (decimal === null || decimal === undefined) continue;
-          out[f.key] =
-            f.input_type === "money"
-              ? amountWire(decimal, currency ?? null, f.currency)
-              : Number(decimal);
+          const wire = figureWire(f, r, locale);
+          if (wire === null) unread = true;
+          if (wire !== null && wire !== undefined) out[f.key] = wire;
           continue;
         }
         const wire = wireOf(f, raw);
@@ -374,6 +401,7 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
                 onEnter={submit}
                 currency={currencyOf(row, f.key)}
                 onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
+                onEstimate={(t) => setCell(i, estimateKey(f.key), t)}
               />
             ))}
           </div>
@@ -389,6 +417,7 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
                   onEnter={submit}
                   currency={currencyOf(row, f.key)}
                   onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
+                  onEstimate={(t) => setCell(i, estimateKey(f.key), t)}
                 />
               ))}
             </div>

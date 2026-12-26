@@ -17,6 +17,7 @@
 // interview start it, with no model.
 
 import { readBoxFigure } from "../../lib/intake/amount-input";
+import { readCell } from "../../lib/intake/basis";
 import { saysUnknown } from "../../lib/intake/said-words";
 import { localToday, readTypedDate } from "../../lib/intake/typed-date";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -85,7 +86,12 @@ export function choicesOf(
 }
 
 export type Typed =
-  | { ok: true; action: AnswerAction }
+  | {
+      ok: true;
+      action: AnswerAction;
+      /** The other dates the same figures could mean: shown before it is sent. */
+      others?: string[];
+    }
   /** Nothing was typed. */
   | { ok: false; reason: "empty" }
   /** Not a number at all. */
@@ -129,7 +135,12 @@ export function typedAnswer(
   if (kind === "date") {
     const { locale, precision, today = localToday() } = box;
     const date = readTypedDate(text, { today, locale, precision });
-    if (date.kind === "value") return { ok: true, action: { kind: "value", wire: date.date } };
+    if (date.kind === "value") {
+      const action: AnswerAction = { kind: "value", wire: date.date };
+      return date.others.length > 0
+        ? { ok: true, action, others: date.others }
+        : { ok: true, action };
+    }
     return { ok: false, reason: date.kind };
   }
   const read = readBoxFigure(text, kind === "amount" ? box.currency : null, box.locale);
@@ -326,7 +337,7 @@ export function rowWords(
 ): string[] {
   const out: string[] = [];
   for (const f of fields) {
-    const v = row[f.key];
+    const v = readCell(row[f.key]).wire;
     if (v === undefined || v === null || v === "") continue;
     const label = (code: unknown): string =>
       f.options.find((o) => o.code === code)?.label ?? String(code);

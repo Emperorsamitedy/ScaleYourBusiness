@@ -99,3 +99,21 @@ export function choiceSaysUnknown(value: unknown): boolean {
   const code = (value as { code?: unknown }).code;
   return typeof code === "string" && OWN_UNKNOWN_CODES.has(code);
 }
+
+/**
+ * One cell of a table's row, with the "about" its words carried: a hedged
+ * figure ("about 40", read by lib/parser/read-typed) travels as
+ * { cell, estimate: true }, and any other cell as its value alone.
+ */
+export function estimatedCell(wire: unknown, estimate: boolean): unknown {
+  return estimate ? { cell: wire, estimate: true } : wire;
+}
+
+/** The value a cell carries, and whether it was marked an estimate. */
+export function readCell(raw: unknown): { wire: unknown; estimate: boolean } {
+  if (typeof raw === "object" && raw !== null && "cell" in raw) {
+    const marked = raw as { cell: unknown; estimate?: unknown };
+    return { wire: marked.cell, estimate: marked.estimate === true };
+  }
+  return { wire: raw, estimate: false };
+}

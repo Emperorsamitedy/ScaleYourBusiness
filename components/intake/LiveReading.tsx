@@ -10,9 +10,11 @@
 // owner stated a margin of their own, it is marked on the dial as theirs.
 // TASKS-TEDI 53: "Blended margin" said nothing to the people it is for, so
 // the card is named for what the figure is and says it once more in their
-// own money ("of every €100 you take in, about €38 is left"). While it
-// can't be worked out the dial stays, without a needle, and the line says
-// what is still missing.
+// own money ("of every €100 you take in, about €38 is left"). That is said
+// only of the whole takings: while a price, a cost or the monthly sales of
+// something is missing, the line says it is an average and what to add.
+// While it can't be worked out the dial stays, without a needle, and the
+// line says what is still missing.
 // Decluttered 2026-11-09 on the owner's instruction: no caption; how the
 // figure was worked out and the missing range sit under "How this works".
 
@@ -60,12 +62,13 @@ export function LiveReading({ reading }: { reading: Reading }) {
     cost: "missingCost",
     currency: "missingCurrency",
   } as const;
+  const average = reading.basis === "average";
   const meaning =
     pct === null
       ? t(missing[reading.missing ?? "offers"])
       : pct < 0
-        ? t("lost", { hundred: inMoney(100), lost: inMoney(-pct) })
-        : t("kept", { hundred: inMoney(100), kept: inMoney(pct) });
+        ? t(average ? "averageLost" : "lost", { hundred: inMoney(100), lost: inMoney(-pct) })
+        : t(average ? "averageKept" : "kept", { hundred: inMoney(100), kept: inMoney(pct) });
   const dialWords = {
     label: reading.label,
     value: value ?? "",
@@ -136,6 +139,7 @@ export function LiveReading({ reading }: { reading: Reading }) {
             </p>
           )}
           <p className="ix-live-says">{meaning}</p>
+          {average && <p className="ix-note">{t("averageNeeds")}</p>}
           {stated !== null && (
             <p className="ix-note">
               <span className="ix-stated-sw" aria-hidden="true" />{" "}

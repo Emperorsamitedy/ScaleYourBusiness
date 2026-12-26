@@ -32,7 +32,7 @@ import type { ApplicableQuestion } from "../resolver/applicability";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS } from "../bank/words";
 import type { EntityField, IntakeOption } from "./types";
-import { basisNote, basisOfRow, choiceSaysUnknown, ownerConfidence } from "./basis";
+import { basisNote, basisOfRow, choiceSaysUnknown, ownerConfidence, readCell } from "./basis";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
@@ -232,10 +232,17 @@ export async function writeEntityRows(args: {
   // their whole product list with no way to re-enter it. Found on a live
   // run where a bad `purchase_type` code stranded a five-product list as
   // one nameless offer. Coerce first, write only if all of it is good.
-  const prepared: { row: Record<string, unknown>; values: [string, unknown][] }[] = [];
+  const prepared: {
+    row: Record<string, unknown>;
+    values: [string, unknown][];
+    /** The cells whose own words hedged ("about 40"): those facts alone are estimates. */
+    estimated: Set<string>;
+  }[] = [];
   for (const row of args.rows) {
     const values: [string, unknown][] = [];
-    for (const [key, wire] of Object.entries(row)) {
+    const estimated = new Set<string>();
+    for (const [key, raw] of Object.entries(row)) {
+      const { wire, estimate } = readCell(raw);
       if (wire === null || wire === undefined || wire === "") continue;
       if (args.schemaKey === "offer" && key === "kind") continue; // spine column
       const field = byKey.get(key);
@@ -269,11 +276,12 @@ export async function writeEntityRows(args: {
         });
       }
       values.push([key, coerced.value]);
+      if (estimate) estimated.add(key);
     }
-    prepared.push({ row, values });
+    prepared.push({ row, values, estimated });
   }
 
-  for (const { row, values } of prepared) {
+  for (const { row, values, estimated } of prepared) {
     const kindWire = typeof row.kind === "string" ? row.kind : null;
     const entityId = await createSpineRow(
       args.profileId,
@@ -287,8 +295,9 @@ export async function writeEntityRows(args: {
     const labelParts: string[] = [];
     // §8.1 (S1): a row whose own words say "(estimate)" or "(research)"
     // enters every one of its facts at that basis, not at 0.75.
-    const basis = basisOfRow(values.map(([, v]) => v));
+    const rowBasis = basisOfRow(values.map(([, v]) => v));
     for (const [key, value] of values) {
+      const basis = rowBasis === "stated" && estimated.has(key) ? "estimate" : rowBasis;
       // Rule 5 (S2): a cell that picked "Unsure" is a gap, never an answer.
       const saysUnknown =
         byKey.get(key)?.input.type === "single_select" && choiceSaysUnknown(value);

@@ -64,6 +64,24 @@ describe("a date typed in the conversation (TASKS-TEDI 43)", () => {
     expect(wire(" dec 23 ")).toBe("2026-12-23");
   });
 
+  it("names the other dates it could be, so they are shown before it is sent", () => {
+    expect(typedAnswer("date", "12/24", box)).toEqual({
+      ok: true,
+      action: { kind: "value", wire: "2024-12" },
+      others: ["2026-12-24"],
+    });
+    expect(typedAnswer("date", "03/04/2026", box)).toMatchObject({ others: ["2026-03-04"] });
+    // One reading only: sent on the first press.
+    expect(typedAnswer("date", "2021-03", box)).toEqual({
+      ok: true,
+      action: { kind: "value", wire: "2021-03" },
+    });
+    expect(typedAnswer("date", "12/24", { ...box, precision: "day" })).toEqual({
+      ok: true,
+      action: { kind: "value", wire: "2026-12-24" },
+    });
+  });
+
   it("says when it can't be read, needs the day, or is a 'not sure'", () => {
     expect(typedAnswer("date", "a while back", box)).toEqual({ ok: false, reason: "unreadable" });
     expect(typedAnswer("date", "2026 december", { ...box, precision: "day" })).toEqual({

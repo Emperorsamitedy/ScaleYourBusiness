@@ -97,6 +97,7 @@ import {
   basisOfAnswer,
   choiceSaysUnknown,
   ownerConfidence,
+  readCell,
 } from "./basis";
 import { fillRowName } from "./fill-fields";
 import type {
@@ -1434,12 +1435,13 @@ export async function fillEntityField(
   if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
   }
-  if (wire === null || wire === undefined || wire === "") {
+  const cell = readCell(wire);
+  if (cell.wire === null || cell.wire === undefined || cell.wire === "") {
     throw new IntakeError("a value is needed", 422, "needs_answer");
   }
   const coerced = coerceParsedValue(
     field.input,
-    wire,
+    cell.wire,
     field.options.map((o) => o.code),
     currency,
   );
@@ -1451,10 +1453,11 @@ export async function fillEntityField(
   }
   const at = isoDateTime(new Date().toISOString());
   // The same rules as an interview answer: "Unsure" is a gap (rule 5), and
-  // the answer's own "Estimate:" / "Research:" words lower its basis (§8.1).
+  // the answer's own "Estimate:" / "Research:" words, or a hedge in what was
+  // typed ("about 40"), lower its basis (§8.1).
   const saysUnknown = field.input.type === "single_select" && choiceSaysUnknown(coerced.value);
   const status = saysUnknown ? "unknown" : "answered";
-  const basis = basisOfAnswer(coerced.value, false);
+  const basis = basisOfAnswer(coerced.value, cell.estimate);
   await writeField(
     profileId,
     createField<unknown>({

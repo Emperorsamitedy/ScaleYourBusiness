@@ -1,7 +1,7 @@
 // TASKS-TEDI 41 and 44: a zero said in words, and "not sure" said in words.
 
 import { describe, expect, it } from "vitest";
-import { saysUnknown, saysZero } from "./said-words";
+import { saysNotApplicable, saysUnknown, saysZero } from "./said-words";
 
 const ZEROS = [
   ...[
@@ -19,7 +19,15 @@ const ZEROS = [
   ...["zéro", "aucun pour l’instant", "encore rien", "gratuit"],
   ...["nulla", "még nincs", "nincs még", "semmi", "ingyenes", "Egyelőre semmi", "még egy sem"],
   ...["ноль", "пока нет", "ещё ничего", "бесплатно"],
+  // "Not yet", and Hungarian's other ways of saying there is none.
+  ...["not yet", "noch nicht", "kein", "todavía no", "aún no", "pas encore", "Pas encore."],
+  ...["még egy sincs", "egy se", "még egy se", "nincsenek", "még nincsenek", "még nem"],
   ...["零", "还没有", "目前没有", "免费", "暂无"],
+];
+const NOT_FOR_US = [
+  ...["n/a", "N/A", "n.a.", "NA", "Not applicable", "doesn’t apply", "entfällt", "k. A."],
+  ...["trifft nicht zu", "no aplica", "sans objet", "s.o.", "nem értelmezhető", "Nem releváns."],
+  ...["не применимо", "н/п", "不适用"],
 ];
 const UNKNOWNS = [
   ...["Not sure", "I don't know", "I don’t know yet", "dont know", "no idea"],
@@ -35,7 +43,7 @@ describe("a zero said in words", () => {
   });
 
   it("is never a 'not sure', an 'n/a', a bare 'yet' or a sentence about something else", () => {
-    for (const said of [...UNKNOWNS, "n/a", "N/A", "not applicable", "-", "", "yet", "noch"]) {
+    for (const said of [...UNKNOWNS, ...NOT_FOR_US, "-", "", "yet", "noch"]) {
       expect(saysZero(said), said).toBe(false);
     }
     for (const said of ["free shipping over 50", "none of your business", "about ten", "no"]) {
@@ -53,5 +61,18 @@ describe("'not sure' said in words", () => {
     for (const said of [...ZEROS, "n/a", "", "I don't know much about ads, a friend runs them"]) {
       expect(saysUnknown(said), said).toBe(false);
     }
+  });
+});
+
+describe("'n/a' said in words", () => {
+  it("is known for what it is, in every language", () => {
+    for (const said of NOT_FOR_US) expect(saysNotApplicable(said), said).toBe(true);
+  });
+
+  it("is never a zero, a 'not sure' or a figure", () => {
+    for (const said of [...ZEROS, ...UNKNOWNS, "", "12", "nap", "n/a of the 40"]) {
+      expect(saysNotApplicable(said), said).toBe(false);
+    }
+    for (const said of NOT_FOR_US) expect(saysUnknown(said), said).toBe(false);
   });
 });

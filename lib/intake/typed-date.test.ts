@@ -120,37 +120,70 @@ describe("a date that reads two ways", () => {
       expect(read("03/04/2026", locale)).toEqual({
         kind: "value",
         date: "2026-04-03",
-        other: "2026-03-04",
+        others: ["2026-03-04"],
       });
     }
     expect(read("03/04/2026", "zh-Hans")).toMatchObject({
       date: "2026-03-04",
-      other: "2026-04-03",
+      others: ["2026-04-03"],
     });
-    // Without a year, Hungarian says the month first.
-    expect(read("03.04", "hu-HU")).toMatchObject({ date: "2026-03-04", other: "2026-04-03" });
-    expect(read("03.04", "de-DE")).toMatchObject({ date: "2026-04-03", other: "2026-03-04" });
+    // Without a year, Hungarian says the month first. March 2004 is offered too.
+    expect(read("03.04", "hu-HU")).toMatchObject({
+      date: "2026-03-04",
+      others: ["2026-04-03", "2004-03"],
+    });
+    expect(read("03.04", "de-DE")).toMatchObject({
+      date: "2026-04-03",
+      others: ["2026-03-04", "2004-03"],
+    });
     expect(read("23.12.10", "hu-HU")).toMatchObject({ date: "2023-12-10" });
-    expect(read("23.12.10", "de-DE")).toMatchObject({ date: "2010-12-23", other: "2023-12-10" });
+    expect(read("23.12.10", "de-DE")).toMatchObject({ date: "2010-12-23", others: ["2023-12-10"] });
   });
 
   it("says when 'dec 23' could be December 2023, and an apostrophe settles it", () => {
-    expect(read("dec 23")).toEqual({ kind: "value", date: "2026-12-23", other: "2023-12" });
-    expect(read("Dec '23")).toEqual({ kind: "value", date: "2023-12", other: null });
+    expect(read("dec 23")).toEqual({ kind: "value", date: "2026-12-23", others: ["2023-12"] });
+    expect(read("Dec '23")).toEqual({ kind: "value", date: "2023-12", others: [] });
+  });
+
+  it("reads a month and a two-figure year as that month, and offers the day", () => {
+    for (const locale of LOCALES) {
+      for (const said of ["03/21", "03.21", "3-21"]) {
+        expect(read(said, locale), `${locale} ${said}`).toEqual({
+          kind: "value",
+          date: "2021-03",
+          others: ["2026-03-21"],
+        });
+      }
+    }
+    expect(read("12/24")).toEqual({ kind: "value", date: "2024-12", others: ["2026-12-24"] });
+    expect(read("11/19")).toEqual({ kind: "value", date: "2019-11", others: ["2026-11-19"] });
+    expect(read("06/98")).toEqual({ kind: "value", date: "1998-06", others: [] });
+    expect(read("10/10")).toEqual({ kind: "value", date: "2026-10-10", others: ["2010-10"] });
+  });
+
+  it("offers no month that hasn't begun, and none where the first figure is no month", () => {
+    expect(read("12/26", "en", "2026-11-01")).toEqual({
+      kind: "value",
+      date: "2025-12-26",
+      others: [],
+    });
+    expect(read("21/03")).toEqual({ kind: "value", date: "2026-03-21", others: [] });
   });
 
   it("offers nothing else when only one reading is a real date", () => {
-    expect(read("23/12/2026")).toMatchObject({ other: null });
-    expect(read("2026.03.04")).toMatchObject({ date: "2026-03-04", other: null });
+    expect(read("23/12/2026")).toMatchObject({ others: [] });
+    expect(read("2026.03.04")).toMatchObject({ date: "2026-03-04", others: [] });
   });
 });
 
 describe("a question that asks for the day", () => {
   const day = (raw: string) => readTypedDate(raw, { today: TODAY, locale: "en", precision: "day" });
   it("takes a day, and asks which day when only the month was said", () => {
-    expect(day("dec 23")).toEqual({ kind: "value", date: "2026-12-23", other: null });
+    expect(day("dec 23")).toEqual({ kind: "value", date: "2026-12-23", others: [] });
     expect(day("december 2026")).toEqual({ kind: "needs_day", date: "2026-12" });
     expect(day("2026")).toEqual({ kind: "needs_day", date: "2026" });
+    expect(day("03/21")).toEqual({ kind: "value", date: "2026-03-21", others: [] });
+    expect(day("06/98")).toEqual({ kind: "needs_day", date: "1998-06" });
   });
 });
 
@@ -174,7 +207,7 @@ describe("a date written back", () => {
         expect(read(words, locale), `${locale} ${words}`).toEqual({
           kind: "value",
           date,
-          other: null,
+          others: [],
         });
       }
       for (let m = 1; m <= 12; m++) {

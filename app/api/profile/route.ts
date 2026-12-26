@@ -9,7 +9,7 @@ import { NextResponse } from "next/server";
 import { db } from "../../../db";
 import { businessProfiles } from "../../../db/schema";
 import { buildFactSheet } from "../../../lib/profile/factsheet";
-import { entityTextValue, factWords } from "../../../lib/bank/fact-words";
+import { entityTextValue, factWords, labelHistory } from "../../../lib/bank/fact-words";
 import { loadBankWords } from "../../../lib/bank/words";
 import { requestLocale } from "../../../lib/i18n/server";
 
@@ -24,11 +24,14 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
   const locale = await requestLocale();
   const words = await loadBankWords(locale);
   const fw = factWords(words);
+  // An earlier value reads as the current one does ("Was 2019", never "Was 2,019").
+  const history = labelHistory(sheet.history, fw);
   if (locale === "en") {
     // English keeps its own field names; a coded answer reads as the option
     // the owner chose ("Services", not "services").
     return {
       ...sheet,
+      history,
       sections: sheet.sections.map((s) => ({
         ...s,
         facts: s.facts.map((f) => ({ ...f, value_words: fw.textValue(f.key, f.value) })),
@@ -44,6 +47,7 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
   }
   return {
     ...sheet,
+    history,
     sections: sheet.sections.map((s) => ({
       ...s,
       facts: s.facts.map((f) => ({

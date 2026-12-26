@@ -112,6 +112,22 @@ describe("filling a field", () => {
     expect(logged).toHaveLength(1);
   });
 
+  it("keeps a hedged figure an estimate (TASKS-TEDI 45)", async () => {
+    const res = await fillEntityField(profileId, `offers.${liveId}`, "volume_period", {
+      cell: 40,
+      estimate: true,
+    });
+    const [rec] = await current(res.field_key);
+    expect(rec).toMatchObject({ value: 40, status: "answered", note: "owner marked as estimate" });
+    expect(Number(rec?.confidence)).toBe(0.55);
+    await expect(
+      fillEntityField(profileId, `offers.${liveId}`, "cost_to_deliver", {
+        cell: null,
+        estimate: true,
+      }),
+    ).rejects.toMatchObject({ code: "needs_answer" });
+  });
+
   it("refuses a field that already holds an answer, and leaves it as it was", async () => {
     await expect(fillEntityField(profileId, `offers.${liveId}`, "price", "9.99")).rejects.toThrow(
       IntakeError,

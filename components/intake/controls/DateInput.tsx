@@ -73,15 +73,17 @@ export function DateControl({ question, onChange, onCommit, filled }: ControlPro
             {tr("typed.readAs", { value: partialDate(read.date, locale) })}
           </span>
         )}
-        {read.kind === "value" && read.other !== null && (
-          <button
-            type="button"
-            className="ix-link"
-            onClick={() => set(partialDate(read.other ?? "", locale))}
-          >
-            {tr("typed.meant", { value: partialDate(read.other, locale) })}
-          </button>
-        )}
+        {read.kind === "value" &&
+          read.others.map((date) => (
+            <button
+              key={date}
+              type="button"
+              className="ix-link"
+              onClick={() => set(partialDate(date, locale))}
+            >
+              {tr("typed.meant", { value: partialDate(date, locale) })}
+            </button>
+          ))}
         {read.kind === "needs_day" && (
           <span className="ix-note">{tr("typed.needsDay", { example })}</span>
         )}
