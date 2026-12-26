@@ -12,7 +12,9 @@
 //   · It never blocks or slows a sign-in: it runs after the response, and
 //     whatever goes wrong is logged, never thrown.
 //   · A lost answer is tried once more under the same Idempotency-Key, which
-//     the provider answers without sending twice. A refusal is final.
+//     the provider answers without sending twice. So is a rate limit (429),
+//     after a short wait: the limit is a second long and shared with every
+//     other email ScaleX sends. Any other refusal is final.
 //   · With no key to send with, or no address of the app's own for the
 //     button, nothing is claimed and nothing is sent.
 // Logs carry the account's id and the outcome, never the address.
@@ -31,8 +33,13 @@ import type { EmailFetch, OwnerEmailOutcome } from "./email";
 import { ownerEmailConfigured, sendOwnerEmail } from "./email";
 import { welcomeEmailContent, welcomeNext } from "./email-content";
 
-/** The first try, and one more when the provider's answer was lost. */
+/** The first try, and one more when the provider's answer was lost or it was rate-limited. */
 export const WELCOME_MAX_TRIES = 2;
+
+/** Resend counts requests per second, so two seconds is past the burst. Nobody is waiting. */
+export const WELCOME_RATE_LIMIT_WAIT_MS = 2_000;
+
+const rateLimited = (o: OwnerEmailOutcome) => o.kind === "refused" && o.status === 429;
 
 export interface NewPerson {
   /** The address they proved, normalised. */
@@ -57,6 +64,7 @@ export function welcomeHash(email: string): string {
 export async function sendWelcome(
   person: NewPerson,
   fetchImpl: EmailFetch = fetch,
+  pause: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
 ): Promise<WelcomeOutcome | "failed"> {
   const done = <T extends WelcomeOutcome | "failed">(outcome: T, extra: object = {}): T => {
     console.log(
@@ -89,7 +97,9 @@ export async function sendWelcome(
     if (!claimed) return done("already");
 
     let outcome: OwnerEmailOutcome = { kind: "unknown", why: "not tried" };
-    for (let i = 0; i < WELCOME_MAX_TRIES && outcome.kind === "unknown"; i++) {
+    for (let i = 0; i < WELCOME_MAX_TRIES; i++) {
+      if (outcome.kind !== "unknown" && !rateLimited(outcome)) break;
+      if (rateLimited(outcome)) await pause(WELCOME_RATE_LIMIT_WAIT_MS);
       outcome = await sendOwnerEmail(
         { to: person.email, ...content, idempotency_key: `welcome-${hash.slice(3)}` },
         fetchImpl,

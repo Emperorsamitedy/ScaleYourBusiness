@@ -34,7 +34,7 @@ import type { EmailFetch } from "./email";
 import { welcomeEmailContent, welcomeNext } from "./email-content";
 import { requestLogin } from "./service";
 import { redeemLogin, signInWithEmail } from "./sign-in";
-import { sendWelcome, welcomeHash } from "./welcome";
+import { sendWelcome, WELCOME_RATE_LIMIT_WAIT_MS, welcomeHash } from "./welcome";
 
 process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
@@ -152,6 +152,35 @@ describe("the welcome email: once per person", () => {
     const no = provider(422);
     expect(await sendWelcome(person(email()), no.answer)).toBe("refused");
     expect(no.sent).toHaveLength(1);
+  });
+
+  it("waits out a rate limit and tries once more under the same key, and no more than that", async () => {
+    const waits: number[] = [];
+    const pause = async (ms: number) => void waits.push(ms);
+
+    const busy = provider(429, 200);
+    const a = person(email());
+    expect(await sendWelcome(a, busy.answer, pause)).toBe("sent");
+    expect(busy.sent).toHaveLength(2);
+    expect(busy.sent[0]!.key).toBe(busy.sent[1]!.key);
+    expect(waits).toEqual([WELCOME_RATE_LIMIT_WAIT_MS]);
+    expect((await row(a.email))!.outcome).toBe("sent");
+
+    // Still limited: the one retry is spent, and there is no wait after it.
+    waits.length = 0;
+    const full = provider(429);
+    const b = person(email());
+    expect(await sendWelcome(b, full.answer, pause)).toBe("refused");
+    expect(full.sent).toHaveLength(2);
+    expect(waits).toHaveLength(1);
+    expect((await row(b.email))!.outcome).toBe("refused");
+
+    // Any other refusal is neither waited for nor asked again.
+    waits.length = 0;
+    const no = provider(403, 200);
+    expect(await sendWelcome(person(email()), no.answer, pause)).toBe("refused");
+    expect(no.sent).toHaveLength(1);
+    expect(waits).toHaveLength(0);
   });
 
   it("claims nothing when it has no key, or no address for its button", async () => {

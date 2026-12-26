@@ -281,6 +281,13 @@ describe("support inbox", () => {
     expect(status(GOOD, "open and click tracking")).toBe("check");
     expect(status({}, "open and click tracking")).toBe("check");
   });
+
+  it("open and click tracking names the one-time links it would rewrite, not only unsubscribe", () => {
+    const says = find(GOOD, "open and click tracking").says;
+    for (const link of ["sign-in", "team invite", "firm request", "unsubscribe"]) {
+      expect(says).toContain(link);
+    }
+  });
 });
 
 describe("campaigns", () => {
