@@ -19,6 +19,7 @@ import type { Seg, Tone } from "../charts/Viz";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
 export interface FsWords {
@@ -86,6 +87,8 @@ export interface FactSheet {
   sections: { section: string; facts: FactRow[] }[];
   entities: EntityGroup[];
   gaps: GapRow[];
+  /** The questions that apply, counted (lib/profile/open-questions); absent from an older server. */
+  questions?: QuestionCounts;
   /** Absent from a server older than the history view. */
   history?: Record<string, SupersededFact[]>;
   changed_since?: string;
@@ -564,16 +567,21 @@ export type FigureKey =
   | "unknown"
   | "skipped"
   | "unasked"
-  | "notApplicable";
+  | "notApplicable"
+  | "open";
 
 /**
  * The head's quiet figures: how many facts came from the owner, were
  * measured, were worked out or assumed, and each kind of gap on its own
- * (rule 5: not known and skipped are different answers). A zero is left out.
+ * (rule 5: not known and skipped are different answers). Last, the questions
+ * still open: the menu's number, counted by the server. A zero is left out.
+ * With no fact yet there is no row: the line above it says what there is to answer.
  */
 export function factFigures(
   facts: readonly (BasisInput & { source_kind: string })[],
+  open = 0,
 ): { key: FigureKey; count: number }[] {
+  if (facts.length === 0) return [];
   const order: FigureKey[] = [
     "fromYou",
     "observed",
@@ -583,8 +591,9 @@ export function factFigures(
     "skipped",
     "unasked",
     "notApplicable",
+    "open",
   ];
-  const n = new Map<FigureKey, number>();
+  const n = new Map<FigureKey, number>([["open", open]]);
   const add = (k: FigureKey) => n.set(k, (n.get(k) ?? 0) + 1);
   for (const f of facts) {
     const b = basisOf(f);

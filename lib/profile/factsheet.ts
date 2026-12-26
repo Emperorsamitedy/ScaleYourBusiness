@@ -12,7 +12,7 @@
 import { datesInWords, noteWords } from "./note-words";
 import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { fieldRecords } from "../../db/schema";
+import { businessProfiles, fieldRecords } from "../../db/schema";
 import { PRIORITY_WEIGHTS, computeCompleteness } from "../scorer/completeness";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions } from "../resolver/applicability";
@@ -21,8 +21,10 @@ import { displaySourceKind } from "../connectors/measured";
 import type { Field } from "../core/field";
 import { toDecimalString } from "../core/money";
 import { moneyDigits } from "../core/currency-table";
+import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
-import { stillOpen } from "./open-questions";
+import type { QuestionCounts } from "./open-questions";
+import { questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
 import type { ProfileSection } from "./sections";
 import { sectionOfFieldKey } from "./sections";
@@ -109,6 +111,8 @@ export interface FactSheet {
   /** Entity facts (offers, competitors, …), grouped per entity. */
   entities: EntityGroup[];
   gaps: GapRow[];
+  /** The questions that apply: answered, "I don't know", still open (= `gaps`). */
+  questions: QuestionCounts;
   /** Superseded records for the facts above, by full field_key (rule 3). */
   history: FactHistory;
   /** Start of the current calendar month (UTC) — what "changed this month" counts from. */
@@ -604,11 +608,16 @@ export function gapBuys(q: Pick<ApplicableQuestion, "priority" | "unlocks">): st
 
 export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   const summary = await ensureSnapshot(profileId, "manual");
-  const [view, completeness, applicable, history] = await Promise.all([
+  const [view, completeness, applicable, history, measured] = await Promise.all([
     readSnapshot(summary.id),
     computeCompleteness(profileId),
     applicableQuestions(profileId),
     readSupersededFacts(profileId),
+    db
+      .select({ account_id: businessProfiles.account_id })
+      .from(businessProfiles)
+      .where(eq(businessProfiles.id, profileId))
+      .then(([p]) => (p ? measuredMetricsFor(p.account_id) : new Set<string>())),
   ]);
   const since = monthStart(new Date());
   const labels = optionLabelsOf(applicable);
@@ -667,7 +676,8 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   // Gaps: applicable questions the snapshot holds no response for, by the
   // definition the menu's number uses too (open-questions.ts).
   const blocking = new Set(completeness.blocking_gaps);
-  const gaps: GapRow[] = stillOpen(applicable, (key) => view.facts.get(key)?.status)
+  const statusOf = (key: string) => view.facts.get(key)?.status;
+  const gaps: GapRow[] = stillOpen(applicable, statusOf, measured)
     .map((q) => ({
       question_id: q.id,
       prompt:
@@ -705,6 +715,7 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
       .sort((a, b) => a.section.localeCompare(b.section)),
     entities: [...entities.values()].sort((a, b) => a.spine.localeCompare(b.spine)),
     gaps,
+    questions: questionCounts(applicable, statusOf, measured),
     history,
     changed_since: since,
     changed: [...changedSince(history, since)].sort(),

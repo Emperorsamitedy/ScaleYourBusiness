@@ -341,6 +341,15 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   ...L3D_GLOSSARY_EXCEPTIONS,
   // L-4c's (team, site, customers, content, support, connections).
   ...L4C_GLOSSARY_EXCEPTIONS,
+  // TASKS-TEDI 59: the margin as an amount of money, which Chinese calls 利润, not the 利润率 (a rate).
+  "factsheet.plain.marginAmount": {
+    terms: ["margin"],
+    reason: "the margin as an amount per sale, not as a share of the price",
+  },
+  "factsheet.fill.margin.over_price": {
+    terms: ["margin"],
+    reason: "the margin as an amount per sale, not as a share of the price",
+  },
   "watchWords.log.goalAlert": {
     terms: ["review"],
     reason:

@@ -303,7 +303,8 @@ interface Offer {
   price: Field<Money>;
   price_model: Field<EnumValue>;      // one_time | subscription | usage | freemium | ...
   cost_to_deliver: Field<Money>;
-  margin_stated: Field<number>;       // owner's figure, if given
+  margin_stated: Field<number>;       // owner's figure, if given: always % of the price
+  margin_amount_stated?: Field<Money>; // the same margin given in money, per sale (below)
   margin_computed: Field<number>;     // inferred; see §8.3 on conflict handling
 
   volume_period: Field<Quantity>;     // units sold per month
@@ -321,6 +322,8 @@ interface Offer {
   digital?: DigitalOfferDetail;
 }
 ```
+
+**A margin in money or in %** (TASKS-TEDI 59). `margin_stated` has one meaning, a percentage of the price from -100 to 100, however the owner gives it. Typed in %, it is their answer. Typed in money on the fact sheet, two facts are saved together or not at all (`lib/profile/fill-rows.ts`): `margin_amount_stated`, the amount per sale as they stated it (integer minor units and a currency), and `margin_stated`, `inferred` from that amount and the recorded price with the formula and both figures in its method (rule 6), rounded to two decimals. It is worked out only from a recorded price above zero in the same currency. With no price, another currency, or an amount above the price, nothing is saved and the screen says which it is; no price is guessed and no currency converted.
 
 ```ts
 interface PhysicalOfferDetail {

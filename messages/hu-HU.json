@@ -1199,17 +1199,18 @@
     },
     "plain": {
       "title": "Ezt tudja Lex: {name}",
-      "lede": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és {open, plural, one {# kérdés} other {# kérdés}} még nyitott.",
+      "lede": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes.",
       "ledeDone": "Eddig {count, plural, one {# tény} other {# tény}}. A kép {pct}%-ban teljes, és semmi sem maradt nyitva.",
       "fig": {
         "fromYou": "Ön mondta el",
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "még nem tudja",
+        "unknown": "{count, plural, one {adatot} other {adatot}} még nem tud",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
-        "notApplicable": "nem vonatkozik"
+        "notApplicable": "nem vonatkozik",
+        "open": "{count, plural, one {nyitott kérdés} other {nyitott kérdés}}"
       },
       "open": {
         "heading": "Még nyitott",
@@ -1251,7 +1252,13 @@
       },
       "caption": "{section}: minden tény az értékével, az eredetével és a dátummal, amelytől érvényes",
       "fold": "Hogyan vezeti Lex ezt a nyilvántartást",
-      "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}."
+      "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}.",
+      "progress": {
+        "answered": "{total} kérdésből <b>{answered}</b> megválaszolva",
+        "unknown": "<b>{unknown}</b> kérdésre még nem tudja a választ",
+        "open": "<b>{open}</b> még hiányzik"
+      },
+      "marginAmount": "Árrés eladásonként, ahogy megadta"
     },
     "fill": {
       "heading": "Még hiányzó adatok",
@@ -1289,7 +1296,54 @@
         "failed": "Nincs mentve"
       },
       "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad.",
-      "currency": "Pénznem"
+      "currency": "Pénznem",
+      "eg": "pl. {example}",
+      "example": {
+        "offers": {
+          "name": "kék bögre",
+          "description": "kézzel készült bögre",
+          "main_customer_segment": "ajándékot vásárlók"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "Lengyelország",
+          "payment_terms": "egy hónapon belül",
+          "reliability_issues": "ünnepek előtt késik"
+        },
+        "competitors": {
+          "name": "a szemközti bolt",
+          "why_customers_choose_them": "olcsóbb szállítás",
+          "why_customers_choose_us": "gyorsabb válasz"
+        },
+        "costs": {
+          "rent": "bolt bérleti díja",
+          "salaries": "bolti eladó",
+          "contractors": "szabadúszó grafikus",
+          "software": "számlázóprogram",
+          "insurance": "üzletbiztosítás",
+          "utilities": "villany",
+          "loan_payments": "banki hitel",
+          "accounting": "havi könyvelés",
+          "hosting": "webtárhely",
+          "vehicle": "a furgon lízingje",
+          "warehouse": "bérelt raktár",
+          "marketing": "Facebook-hirdetés",
+          "materials": "agyag és máz",
+          "packaging": "doboz és ragasztó",
+          "shipping": "futárszolgálat",
+          "payment_fees": "kártyás fizetés díja",
+          "platform_fees": "az Etsy díja",
+          "other": "takarítás"
+        }
+      },
+      "margin": {
+        "unit": "%-ban vagy pénzben",
+        "reads": "Ez az árrés az ár {percent}%-a.",
+        "no_price": "Ennek a terméknek még nincs ára. Előbb adja meg az árát, vagy írja be az árrést %-ban.",
+        "other_currency": "Az ár más pénznemben van. Adja meg az árrést abban a pénznemben vagy %-ban.",
+        "over_price": "Az árrés nem lehet nagyobb az árnál. Ellenőrizze az összeget.",
+        "under_minimum": "Így minden eladáson többet veszítene a teljes árnál. Ellenőrizze az összeget."
+      }
     }
   },
   "watch": {

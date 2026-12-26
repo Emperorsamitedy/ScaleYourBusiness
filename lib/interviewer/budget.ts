@@ -33,6 +33,12 @@ export const CONNECTOR_ANSWERS: Readonly<Record<string, string>> = {
   "marketing.monthly_ad_spend": "ad_spend.daily",
 };
 
+/** Pure: a live connection measures what this question would write. */
+export function isMeasured(writesTo: string, measuredMetrics: ReadonlySet<string>): boolean {
+  const metric = CONNECTOR_ANSWERS[writesTo];
+  return metric !== undefined && measuredMetrics.has(metric);
+}
+
 export interface Budget {
   /** Seconds of the first interview already spent on answered questions. */
   spent_seconds: number;
@@ -58,10 +64,7 @@ export function withinBudget(
   budget: Budget | null,
   measuredMetrics: ReadonlySet<string>,
 ): ApplicableQuestion[] {
-  const unmeasured = candidates.filter((q) => {
-    const metric = CONNECTOR_ANSWERS[q.writes_to];
-    return metric === undefined || !measuredMetrics.has(metric);
-  });
+  const unmeasured = candidates.filter((q) => !isMeasured(q.writes_to, measuredMetrics));
   if (budget === null) return unmeasured;
   const left = budget.limit_seconds - budget.spent_seconds;
   return unmeasured.filter((q) => secondsOf(q.cost) <= left);

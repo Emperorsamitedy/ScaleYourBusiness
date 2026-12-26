@@ -28,6 +28,7 @@ import {
   businessProfiles,
   fieldRecords,
 } from "../../db/schema";
+import { keyWords } from "../../components/report/figures";
 import type { FactWords } from "../bank/fact-words";
 import { displaySourceKind } from "../connectors/measured";
 import { csvCell } from "../core/csv";
@@ -291,7 +292,7 @@ export async function moneyExportRows(args: {
     if (entity) {
       const prefix = key.slice(0, key.length - (entity[1] ?? "").length - 1);
       const name = names.get(prefix);
-      return name !== undefined ? `${name} · ${(entity[1] ?? "").replace(/_/g, " ")}` : "";
+      return name !== undefined ? `${name} · ${keyWords(entity[1] ?? "", false)}` : "";
     }
     return "";
   };

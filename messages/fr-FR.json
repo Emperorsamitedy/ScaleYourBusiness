@@ -1199,17 +1199,18 @@
     },
     "plain": {
       "title": "Ce que Lex sait de {name}",
-      "lede": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et {open, plural, one {# question reste ouverte} many {# questions restent ouvertes} other {# questions restent ouvertes}}.",
+      "lede": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %.",
       "ledeDone": "{count, plural, one {# fait} many {# faits} other {# faits}} pour l’instant. Le tableau est complet à {pct} %, et rien ne reste ouvert.",
       "fig": {
         "fromYou": "donnés par vous",
         "observed": "mesurés",
         "derived": "calculés par Lex",
         "assumed": "supposés jusqu’à confirmation",
-        "unknown": "pas encore connus",
+        "unknown": "{count, plural, one {information pas encore connue} many {informations pas encore connues} other {informations pas encore connues}}",
         "skipped": "passés",
         "unasked": "pas encore demandés",
-        "notApplicable": "sans objet"
+        "notApplicable": "sans objet",
+        "open": "{count, plural, one {question ouverte} many {questions ouvertes} other {questions ouvertes}}"
       },
       "open": {
         "heading": "Questions ouvertes",
@@ -1251,7 +1252,13 @@
       },
       "caption": "{section} : chaque fait avec sa valeur, sa provenance et la date depuis laquelle il vaut",
       "fold": "Comment Lex tient ce registre",
-      "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}."
+      "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}.",
+      "progress": {
+        "answered": "{answered, plural, one {<b>#</b> réponse} many {<b>#</b> réponses} other {<b>#</b> réponses}} sur {total, plural, one {# question} many {# questions} other {# questions}}",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {question à laquelle} many {questions auxquelles} other {questions auxquelles}} vous ne pouvez pas encore répondre",
+        "open": "<b>{open}</b> encore à donner"
+      },
+      "marginAmount": "Marge par vente, telle que vous l’avez donnée"
     },
     "fill": {
       "heading": "Informations encore manquantes",
@@ -1289,7 +1296,54 @@
         "failed": "Non enregistré"
       },
       "foot": "Chaque valeur entre seule dans la fiche des faits, marquée comme venant de vous. Le reste de la fiche ne change pas.",
-      "currency": "Devise"
+      "currency": "Devise",
+      "eg": "p. ex. {example}",
+      "example": {
+        "offers": {
+          "name": "mug bleu",
+          "description": "mug fait main",
+          "main_customer_segment": "pour offrir"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "Pologne",
+          "payment_terms": "sous un mois",
+          "reliability_issues": "retards fréquents"
+        },
+        "competitors": {
+          "name": "boutique voisine",
+          "why_customers_choose_them": "moins cher",
+          "why_customers_choose_us": "réponse rapide"
+        },
+        "costs": {
+          "rent": "loyer du local",
+          "salaries": "vendeur",
+          "contractors": "graphiste",
+          "software": "appli de factures",
+          "insurance": "assurance du local",
+          "utilities": "électricité",
+          "loan_payments": "prêt bancaire",
+          "accounting": "comptable",
+          "hosting": "hébergement web",
+          "vehicle": "camionnette",
+          "warehouse": "box de stockage",
+          "marketing": "publicité Facebook",
+          "materials": "argile et émail",
+          "packaging": "cartons et scotch",
+          "shipping": "transporteur",
+          "payment_fees": "frais de carte",
+          "platform_fees": "frais Etsy",
+          "other": "ménage"
+        }
+      },
+      "margin": {
+        "unit": "En % ou en argent",
+        "reads": "Cette marge représente {percent} % du prix.",
+        "no_price": "Ce produit n’a pas encore de prix. Ajoutez d’abord son prix, ou donnez la marge en %.",
+        "other_currency": "Le prix est dans une autre devise. Donnez la marge dans cette devise, ou en %.",
+        "over_price": "La marge ne peut pas dépasser le prix. Vérifiez le montant.",
+        "under_minimum": "Cela fait perdre plus que le prix entier à chaque vente. Vérifiez le montant."
+      }
     }
   },
   "watch": {

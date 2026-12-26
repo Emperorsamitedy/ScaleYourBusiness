@@ -29,28 +29,42 @@
 // head. Nothing in the record is removed.
 
 import "../../app/factsheet.css";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { ChartsPanel } from "../charts/ChartsPanel";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { useNavRefresh } from "../nav/NavContext";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
-import { useTr } from "../sheet/useTr";
-import { isAppLocale } from "../../lib/i18n/locales";
+import { useAppLocale, useTr } from "../sheet/useTr";
 import { decimalsOf } from "../../lib/intake/amount-input";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { gapBuysWords } from "../../lib/profile/gap-words";
+import { MARGIN_FIELD } from "../../lib/profile/margin";
 import {
   columnOf,
   editedIds,
+  exampleOf,
   fillTracks,
   fillWire,
+  marginCurrency,
+  marginInMoney,
+  marginPreview,
   MAX_LEDGER_COLUMNS,
+  errorsAfter,
   fieldId,
   groupFillRows,
+  PERCENT,
   missingCount,
   splitRowName,
   type FillableField,
@@ -59,6 +73,7 @@ import {
   type FillGroupKey,
 } from "./fill-table";
 import { fmtDay } from "../report/figures";
+import type { QuestionCounts } from "../../lib/profile/open-questions";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
   basisCounts,
@@ -322,7 +337,8 @@ function SectionTable({
 
 /** Why a typed value wasn't saved: a line saying so, or a figure that reads two ways. */
 type FillError =
-  { kind: "text"; text: string } | { kind: "which"; grouped: string; decimal: string };
+  | { kind: "text"; text: string; /** A margin refused for its price. */ ofPrice?: boolean }
+  | { kind: "which"; grouped: string; decimal: string; ofPrice?: never };
 
 function without<T>(record: Record<string, T>, id: string): Record<string, T> {
   const next = { ...record };
@@ -351,7 +367,7 @@ function MissingDetails({
   const t = useTranslations("factsheet.fill");
   const noun = useTranslations("factsheet.spine");
   const say = useTranslations("intake");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const [rows, setRows] = useState<FillableRow[] | null>(null);
   const [atStart, setAtStart] = useState<number | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
@@ -395,6 +411,7 @@ function MissingDetails({
 
   const groups = useMemo(() => groupFillRows(rows ?? []), [rows]);
   const edited = useMemo(() => editedIds(rows ?? [], values), [rows, values]);
+  const typing = useMemo(() => ({ values, picks, currencies }), [values, picks, currencies]);
 
   const saveAll = useCallback(async () => {
     if (!rows || edited.length === 0) return;
@@ -407,8 +424,10 @@ function MissingDetails({
         const id = fieldId(row, field);
         const raw = (values[id] ?? "").trim();
         if (raw === "") continue;
-        const wire = fillWire(field.input_type, raw, picks[id] ?? null, {
-          picked: currencies[id] ?? null,
+        // A margin typed in money goes as an amount: the server works out the % from the price.
+        const inMoney = field.key === MARGIN_FIELD && marginInMoney(id, typing);
+        const wire = fillWire(inMoney ? "money" : field.input_type, raw, picks[id] ?? null, {
+          picked: inMoney ? marginCurrency(row, field, typing) : (currencies[id] ?? null),
           reporting: field.currency,
         });
         if (wire.kind === "which") {
@@ -433,13 +452,17 @@ function MissingDetails({
             };
             // The refusal in the reader's language, by its code; a general line otherwise.
             const key = `error.${payload.code ?? ""}` as "error.invalid";
-            const text = say.has(key)
-              ? say("error.field", {
-                  field: columnOf(field).label,
-                  problem: say(key, payload.values ?? {}),
-                })
-              : t("failed");
-            failed[id] = { kind: "text", text };
+            const margin = (payload.code ?? "").replace(/^margin_/, "margin.") as "margin.no_price";
+            const ofPrice = margin.startsWith("margin.");
+            const text = ofPrice
+              ? t(margin)
+              : say.has(key)
+                ? say("error.field", {
+                    field: columnOf(field).label,
+                    problem: say(key, payload.values ?? {}),
+                  })
+                : t("failed");
+            failed[id] = { kind: "text", text, ofPrice };
           }
         } catch {
           failed[id] = { kind: "text", text: t("failed") };
@@ -454,17 +477,22 @@ function MissingDetails({
     setErrors(failed);
     if (done.length > 0) await Promise.all([read(), onChanged()]);
     setBusy(false);
-  }, [rows, edited, values, picks, currencies, read, onChanged, t, say]);
+  }, [rows, edited, values, picks, currencies, typing, read, onChanged, t, say]);
 
   const type = useCallback((id: string, value: string) => {
     setValues((v) => ({ ...v, [id]: value }));
-    setErrors((r) => without(r, id));
+    setErrors((r) => errorsAfter(r, id));
     setPicks((r) => without(r, id));
   }, []);
 
   const pick = useCallback((id: string, decimal: string) => {
     setPicks((p) => ({ ...p, [id]: decimal }));
-    setErrors((r) => without(r, id));
+    setErrors((r) => errorsAfter(r, id));
+  }, []);
+
+  const pickUnit = useCallback((id: string, unit: string) => {
+    setCurrencies((s) => ({ ...s, [id]: unit }));
+    setErrors((r) => errorsAfter(r, id));
   }, []);
 
   const discard = useCallback(() => {
@@ -589,6 +617,13 @@ function MissingDetails({
                 );
                 const failed = row.fields.filter((f) => errors[fieldId(row, f)] !== undefined);
                 const typed = row.fields.some((f) => (values[fieldId(row, f)] ?? "").trim() !== "");
+                // A cost with no category yet takes the one being chosen beside it.
+                const category = row.category ?? (values[`${row.entity}.category`] || null);
+                const marginField = row.fields.find((f) => f.key === MARGIN_FIELD);
+                const margin =
+                  marginField && errors[fieldId(row, marginField)] === undefined
+                    ? marginPreview(row, marginField, typing)
+                    : null;
                 return (
                   <div className="fs-fill-rowset" key={row.entity}>
                     <div className="fs-fill-tr" role="row" data-edited={typed || undefined}>
@@ -612,6 +647,24 @@ function MissingDetails({
                             );
                           }
                           const id = fieldId(row, f);
+                          const isMargin = f.key === MARGIN_FIELD;
+                          const inMoney = isMargin && marginInMoney(id, typing);
+                          const currency = isMargin
+                            ? marginCurrency(row, f, typing)
+                            : (currencies[id] ?? f.currency);
+                          const ex = exampleOf(group.key, f, {
+                            category,
+                            currency,
+                            marginInMoney: inMoney,
+                          });
+                          const shown =
+                            ex === null
+                              ? null
+                              : ex.kind === "figure"
+                                ? num(ex.value, decimalsOf(String(ex.value)), locale)
+                                : t.has(`example.${ex.key}` as "eg")
+                                  ? t(`example.${ex.key}` as "eg")
+                                  : null;
                           return (
                             <span role="cell" key={c.key} data-label={c.label}>
                               <FillControl
@@ -626,9 +679,23 @@ function MissingDetails({
                                 yes={t("yes")}
                                 no={t("no")}
                                 onChange={(v) => type(id, v)}
-                                currency={currencies[id] ?? f.currency}
-                                currencyLabel={t("currency")}
-                                onCurrency={(c) => setCurrencies((s) => ({ ...s, [id]: c }))}
+                                example={shown === null ? undefined : t("eg", { example: shown })}
+                                units={
+                                  isMargin
+                                    ? {
+                                        label: t("margin.unit"),
+                                        value: inMoney ? currency : PERCENT,
+                                        choices: [PERCENT, currency],
+                                      }
+                                    : c.unit === "money" && c.currency !== ""
+                                      ? {
+                                          label: t("currency"),
+                                          value: currency,
+                                          choices: rowCurrencyChoices(c.currency),
+                                        }
+                                      : null
+                                }
+                                onUnit={(u) => pickUnit(id, u)}
                               />
                             </span>
                           );
@@ -646,6 +713,19 @@ function MissingDetails({
                             : t("status.missing")}
                       </span>
                     </div>
+                    {margin !== null && (
+                      <p className="fs-fill-note" role="status">
+                        {margin.ok
+                          ? t("margin.reads", {
+                              percent: num(
+                                margin.percent,
+                                decimalsOf(String(margin.percent)),
+                                locale,
+                              ),
+                            })
+                          : t(`margin.${margin.problem}`)}
+                      </p>
+                    )}
                     {failed.length > 0 && (
                       <div className="fs-fill-err" role="alert">
                         {failed.map((f) => {
@@ -663,11 +743,7 @@ function MissingDetails({
                                   className="fs-link"
                                   onClick={() => pick(id, d)}
                                 >
-                                  {num(
-                                    Number(d),
-                                    decimalsOf(d),
-                                    isAppLocale(locale) ? locale : "en",
-                                  )}
+                                  {num(Number(d), decimalsOf(d), locale)}
                                 </button>
                               ))}
                             </p>
@@ -701,9 +777,9 @@ function FillControl({
   yes,
   no,
   onChange,
-  currency,
-  currencyLabel,
-  onCurrency,
+  example,
+  units,
+  onUnit,
 }: {
   id: string;
   field: FillableField;
@@ -716,9 +792,11 @@ function FillControl({
   yes: string;
   no: string;
   onChange: (v: string) => void;
-  currency: string;
-  currencyLabel: string;
-  onCurrency: (code: string) => void;
+  /** What to write, as a short example: "e.g. Facebook ads". */
+  example: string | undefined;
+  /** The unit picked inside the box: an amount's currency, or "%" and money for a margin. */
+  units: { label: string; value: string; choices: readonly string[] } | null;
+  onUnit: (unit: string) => void;
 }) {
   const state = bad ? "bad" : value.trim() !== "" ? "edited" : undefined;
   if (field.input_type === "single_select" || field.input_type === "boolean") {
@@ -750,16 +828,16 @@ function FillControl({
   }
   const numeric = field.input_type === "number" || field.input_type === "money";
   return (
-    <span className="fs-fill-box" data-unit={column.unit ?? undefined}>
-      {column.unit === "money" && column.currency !== "" && (
+    <span className="fs-fill-box" data-unit={units ? "money" : (column.unit ?? undefined)}>
+      {units && (
         <select
           className="fs-fill-unit pre fs-fill-cur"
-          aria-label={`${label} · ${currencyLabel}`}
-          value={currency}
+          aria-label={`${label} · ${units.label}`}
+          value={units.value}
           disabled={disabled}
-          onChange={(e) => onCurrency(e.target.value)}
+          onChange={(e) => onUnit(e.target.value)}
         >
-          {rowCurrencyChoices(column.currency).map((c) => (
+          {units.choices.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
@@ -774,13 +852,34 @@ function FillControl({
         data-num={numeric || undefined}
         type={field.input_type === "date" ? "date" : "text"}
         inputMode={numeric ? "decimal" : undefined}
-        placeholder={numeric ? "\u2014" : undefined}
+        placeholder={example}
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
       />
-      {column.unit === "percent" && <span className="fs-fill-unit post">%</span>}
+      {!units && column.unit === "percent" && <span className="fs-fill-unit post">%</span>}
     </span>
+  );
+}
+
+/** Answered against still needed, in counts, over one line that fills as answers come in. */
+function AnswerProgress({ counts }: { counts: QuestionCounts }) {
+  const t = useTranslations("factsheet.plain.progress");
+  const { answered, unknown, open } = counts;
+  const total = answered + unknown + open;
+  if (total === 0) return null;
+  const b = (c: ReactNode) => <b>{c}</b>;
+  return (
+    <div className="fs-prog">
+      <p>
+        <span>{t.rich("answered", { answered, total, b })}</span>
+        {unknown > 0 && <span>{t.rich("unknown", { unknown, b })}</span>}
+        {open > 0 && <span>{t.rich("open", { open, b })}</span>}
+      </p>
+      <span className="fs-prog-line" aria-hidden="true">
+        <span style={{ width: `${(answered / total) * 100}%` }} />
+      </span>
+    </div>
   );
 }
 
@@ -875,7 +974,8 @@ export function FactSheetScreen() {
   );
   const allFacts = useMemo(() => sections.flatMap((s) => s.facts.map((d) => d.fact)), [sections]);
   const counts = useMemo(() => basisCounts(allFacts), [allFacts]);
-  const figures = useMemo(() => factFigures(allFacts), [allFacts]);
+  const openCount = sheet?.gaps.length ?? 0;
+  const figures = useMemo(() => factFigures(allFacts, openCount), [allFacts, openCount]);
   const supersededCount = useMemo(
     () => Object.values(history).reduce((x, l) => x + l.length, 0),
     [history],
@@ -960,7 +1060,7 @@ export function FactSheetScreen() {
   const pct = n(Math.round(sheet.completeness.overall * 100));
   const lede =
     gaps.length > 0
-      ? p("lede", { count: allFacts.length, pct, open: gaps.length })
+      ? p("lede", { count: allFacts.length, pct })
       : p("ledeDone", { count: allFacts.length, pct });
 
   return (
@@ -970,11 +1070,12 @@ export function FactSheetScreen() {
         title={p("title", { name: name ?? noun })}
       >
         <p className="fs-lede">{lede}</p>
+        {sheet.questions && <AnswerProgress counts={sheet.questions} />}
         {figures.length > 0 && (
           <dl className="fs-figs">
             {figures.map((f) => (
               <div key={f.key}>
-                <dt>{p(`fig.${f.key}`)}</dt>
+                <dt>{p(`fig.${f.key}`, { count: f.count })}</dt>
                 <dd>{n(f.count)}</dd>
               </div>
             ))}

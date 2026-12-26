@@ -12,9 +12,13 @@
 //
 // The structure (which question writes which key, which vocabulary a
 // field uses) is the bank bundled with the build, as lib/ops does; the
-// words are the overlay of the current bank version.
+// words are the overlay of the current bank version. One field no question
+// writes, the margin as the owner gave it in money (data-model §5.3), has
+// its name in messages/ (factsheet.plain.marginAmount).
 
 import bank from "../../specs/question-bank-v1.json";
+import { trFor } from "../i18n/server-tr";
+import { MARGIN_AMOUNT_FIELD } from "../profile/margin";
 import { englishLabel } from "./english-labels";
 import type { BankWords } from "./words";
 
@@ -173,6 +177,14 @@ export function factWords(words: BankWords): FactWords {
     return schemaId && schema && field ? { schemaId, schema, field } : null;
   };
 
+  /** An entity field's own words: the bank's, or this one's from messages/. */
+  const fieldWords = (schemaId: string | undefined, key: string): string | null => {
+    if (schemaId === "offer" && key === MARGIN_AMOUNT_FIELD)
+      return trFor(words.locale, "factsheet.plain")("marginAmount");
+    const f = schemaId ? SCHEMAS[schemaId]?.fields.find((x) => x.key === key) : undefined;
+    return schemaId && f ? words.entityField(schemaId, key, f.prompt.en ?? "") || null : null;
+  };
+
   const optionWords = (
     input: RawInput,
     codes: string[],
@@ -193,13 +205,10 @@ export function factWords(words: BankWords): FactWords {
     label(key, entityName) {
       const q = byKey.get(key);
       if (q) return words.prompt(q.id, q.prompt.en ?? "") || null;
-      const f = fieldOf(key);
-      if (!f) return null;
-      const name =
-        entityName && entityName.trim() !== ""
-          ? entityName
-          : words.entityLabel(f.schemaId, f.schema.label.en ?? "");
-      const field = words.entityField(f.schemaId, f.field.key, f.field.prompt.en ?? "");
+      const m = ENTITY_KEY.exec(key);
+      if (!m) return null;
+      const field = fieldWords(schemaOfCollection.get(m[1] ?? ""), m[3] ?? "");
+      const name = entityName && entityName.trim() !== "" ? entityName : this.entity(m[1] ?? "");
       return name && field ? `${name} · ${field}` : null;
     },
     value(key, value) {
@@ -220,9 +229,7 @@ export function factWords(words: BankWords): FactWords {
       );
     },
     field(spine, field) {
-      const schemaId = schemaOf(spine);
-      const f = schemaId ? SCHEMAS[schemaId]?.fields.find((x) => x.key === field) : undefined;
-      return schemaId && f ? words.entityField(schemaId, field, f.prompt.en ?? "") || null : null;
+      return fieldWords(schemaOf(spine), field);
     },
     entity(spine) {
       const schemaId = schemaOf(spine);

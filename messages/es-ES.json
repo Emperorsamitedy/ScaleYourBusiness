@@ -1361,17 +1361,18 @@
     },
     "plain": {
       "title": "Lo que Lex sabe de {name}",
-      "lede": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y {open, plural, one {queda # pregunta abierta} many {quedan # preguntas abiertas} other {quedan # preguntas abiertas}}.",
+      "lede": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %.",
       "ledeDone": "{count, plural, one {# dato} many {# datos} other {# datos}} por ahora. La imagen está completa al {pct} %, y no queda nada abierto.",
       "fig": {
         "fromYou": "contados por usted",
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "aún no los sabe",
+        "unknown": "{count, plural, one {dato} many {datos} other {datos}} que aún no sabe",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
-        "notApplicable": "no aplican"
+        "notApplicable": "no aplican",
+        "open": "{count, plural, one {pregunta abierta} many {preguntas abiertas} other {preguntas abiertas}}"
       },
       "open": {
         "heading": "Preguntas abiertas",
@@ -1413,7 +1414,13 @@
       },
       "caption": "{section}: cada dato con su valor, de dónde viene y la fecha desde la que vale",
       "fold": "Cómo lleva Lex este registro",
-      "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}."
+      "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}.",
+      "progress": {
+        "answered": "<b>{answered}</b> de {total, plural, one {# pregunta respondida} many {# preguntas respondidas} other {# preguntas respondidas}}",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {pregunta} many {preguntas} other {preguntas}} que aún no puede responder",
+        "open": "{open, plural, one {Falta <b>#</b>} many {Faltan <b>#</b>} other {Faltan <b>#</b>}}"
+      },
+      "marginAmount": "Margen por venta, tal como lo indicó"
     },
     "fill": {
       "heading": "Datos que aún faltan",
@@ -1451,7 +1458,54 @@
         "failed": "No guardado"
       },
       "foot": "Cada valor se guarda por separado en la ficha de datos, marcado como dato tuyo. El resto del registro no cambia.",
-      "currency": "Moneda"
+      "currency": "Moneda",
+      "eg": "p. ej., {example}",
+      "example": {
+        "offers": {
+          "name": "taza azul",
+          "description": "taza artesanal",
+          "main_customer_segment": "para regalar"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "Polonia",
+          "payment_terms": "en un mes",
+          "reliability_issues": "suele retrasarse"
+        },
+        "competitors": {
+          "name": "tienda vecina",
+          "why_customers_choose_them": "envío más barato",
+          "why_customers_choose_us": "respuesta rápida"
+        },
+        "costs": {
+          "rent": "local comercial",
+          "salaries": "dependiente",
+          "contractors": "diseñador",
+          "software": "app de facturas",
+          "insurance": "seguro del local",
+          "utilities": "electricidad",
+          "loan_payments": "crédito bancario",
+          "accounting": "gestoría",
+          "hosting": "alojamiento web",
+          "vehicle": "furgoneta",
+          "warehouse": "trastero",
+          "marketing": "Facebook Ads",
+          "materials": "arcilla y esmalte",
+          "packaging": "cajas y cinta",
+          "shipping": "mensajería",
+          "payment_fees": "pago con tarjeta",
+          "platform_fees": "tarifas de Etsy",
+          "other": "limpieza"
+        }
+      },
+      "margin": {
+        "unit": "En % o en dinero",
+        "reads": "Ese margen es el {percent} % del precio.",
+        "no_price": "Este producto aún no tiene precio. Añada primero su precio o indique el margen en %.",
+        "other_currency": "El precio está en otra moneda. Indique el margen en esa moneda o en %.",
+        "over_price": "El margen no puede ser mayor que el precio. Revise el importe.",
+        "under_minimum": "Eso supone perder más que el precio entero en cada venta. Revise el importe."
+      }
     }
   },
   "watch": {

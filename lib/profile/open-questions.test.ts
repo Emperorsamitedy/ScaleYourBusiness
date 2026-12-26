@@ -10,6 +10,7 @@ import { db } from "../../db";
 import {
   accounts,
   businessProfiles,
+  connections,
   fieldRecords,
   profileSnapshots,
   snapshotRecords,
@@ -19,16 +20,19 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { getIntakeState } from "../intake/service";
+import { measuredMetricsFor } from "../interviewer/first-interview";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
 import { buildFactSheet } from "./factsheet";
 import { writeField } from "./field-store";
-import { countOpenQuestions, stillOpen } from "./open-questions";
+import { countOpenQuestions, questionCounts, stillOpen } from "./open-questions";
 
 const q = (writes_to: string) => ({ writes_to });
+const NOTHING: ReadonlySet<string> = new Set();
 
 describe("which questions are still open", () => {
   const open = (status: FieldStatus | undefined) =>
-    stillOpen([q("identity.legal_name")], () => status).length;
+    stillOpen([q("identity.legal_name")], () => status, NOTHING).length;
 
   it("closes on an answer, a worked-out value and an explicit I don't know", () => {
     expect(open("answered")).toBe(0);
@@ -44,7 +48,52 @@ describe("which questions are still open", () => {
 
   it("keeps the order and the questions it was given", () => {
     const status: Record<string, FieldStatus> = { b: "answered" };
-    expect(stillOpen([q("a"), q("b"), q("c")], (k) => status[k])).toEqual([q("a"), q("c")]);
+    expect(stillOpen([q("a"), q("b"), q("c")], (k) => status[k], NOTHING)).toEqual([
+      q("a"),
+      q("c"),
+    ]);
+  });
+
+  it("leaves out one a connection measures while it was never asked, and only then", () => {
+    const sales = [q("revenue.monthly_revenue"), q("identity.legal_name")];
+    const keys = (status: FieldStatus | undefined, measured: ReadonlySet<string>) =>
+      stillOpen(sales, () => status, measured).map((x) => x.writes_to);
+    const stripe = new Set(["revenue.daily"]);
+    expect(keys(undefined, stripe)).toEqual(["identity.legal_name"]);
+    expect(keys("unasked", stripe)).toEqual(["identity.legal_name"]);
+    // Skipped, it was asked: the gap is the person's own, and stays (rule 5).
+    expect(keys("skipped", stripe)).toHaveLength(2);
+    // A connection that measures something else leaves it open.
+    expect(keys(undefined, new Set(["ad_spend.daily"]))).toHaveLength(2);
+    expect(questionCounts(sales, () => undefined, stripe)).toEqual({
+      answered: 0,
+      unknown: 0,
+      open: 1,
+    });
+  });
+});
+
+describe("answered against still needed", () => {
+  const status: Record<string, FieldStatus> = {
+    a: "answered",
+    b: "inferred",
+    c: "unknown",
+    d: "skipped",
+  };
+  const five = ["a", "b", "c", "d", "e"].map(q);
+
+  it("counts a value, an I don't know and an open question each on its own (rule 5)", () => {
+    const n = questionCounts(five, (k) => status[k], NOTHING);
+    expect(n).toEqual({ answered: 2, unknown: 1, open: 2 });
+    expect(n.open).toBe(stillOpen(five, (k) => status[k], NOTHING).length);
+  });
+
+  it("shows a new business everything there is to answer, and nothing answered", () => {
+    expect(questionCounts(five, () => undefined, NOTHING)).toEqual({
+      answered: 0,
+      unknown: 0,
+      open: 5,
+    });
   });
 });
 
@@ -77,6 +126,7 @@ describe("the menu's count and the fact sheet's list", () => {
     const count = await countOpenQuestions(
       await buildConditionContext(profileId),
       new Map(rows.map((r) => [r.key, r.status as FieldStatus])),
+      await measuredMetricsFor(accountId),
     );
     const sheet = await buildFactSheet(profileId);
     const fieldOf = new Map(
@@ -84,6 +134,11 @@ describe("the menu's count and the fact sheet's list", () => {
     );
     return { count, keys: sheet.gaps.map((g) => fieldOf.get(g.question_id) ?? "") };
   }
+
+  const applies = async (keys: string[]) => {
+    const asked = new Set((await applicableQuestions(profileId)).map((x) => x.writes_to));
+    return keys.every((k) => asked.has(k));
+  };
 
   beforeAll(async () => {
     await loadBank("specs/question-bank-v1.json");
@@ -108,6 +163,7 @@ describe("the menu's count and the fact sheet's list", () => {
       await db.delete(snapshotRecords).where(eq(snapshotRecords.snapshot_id, s.id));
     await db.delete(profileSnapshots).where(eq(profileSnapshots.profile_id, profileId));
     await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, profileId));
+    await db.delete(connections).where(eq(connections.account_id, accountId));
     await db.delete(businessProfiles).where(eq(businessProfiles.id, profileId));
     await db.delete(accounts).where(eq(accounts.id, accountId));
   });
@@ -129,5 +185,65 @@ describe("the menu's count and the fact sheet's list", () => {
     expect(after.count).toBe(after.keys.length);
     expect(after.keys).not.toContain(second); // "I don't know" is an answer
     expect(after.keys).not.toContain(third);
+  });
+
+  /** Answers what opens nothing and skips the rest, until no question is new. */
+  async function skipToTheEnd() {
+    for (let round = 0; round < 12; round++) {
+      const { keys } = await both();
+      const held = new Set(
+        (
+          await db
+            .select({ key: fieldRecords.field_key })
+            .from(fieldRecords)
+            .where(eq(fieldRecords.profile_id, profileId))
+        ).map((r) => r.key),
+      );
+      const fresh = keys.filter((k) => !held.has(k));
+      if (fresh.length === 0) break;
+      for (const [i, key] of fresh.entries()) {
+        await says(key, i % 9 === 0 ? "unknown" : "skipped", null);
+      }
+    }
+  }
+
+  /** The closing card, the fact sheet and the menu, on the same counts; the open ones' keys. */
+  async function allAgree(): Promise<string[]> {
+    const readout = (await getIntakeState(accountId, profileId)).readout;
+    const { questions, gaps } = await buildFactSheet(profileId);
+    expect(readout).toBeTruthy();
+    expect(questions.answered).toBe(readout!.answered);
+    expect(questions.answered).toBeGreaterThan(0);
+    expect(questions.unknown).toBe(readout!.unknown);
+    expect(questions.open).toBe(readout!.skipped + readout!.not_asked);
+    expect(questions.open).toBe(gaps.length);
+    const { count, keys } = await both();
+    expect(questions.open).toBe(count);
+    return keys;
+  }
+
+  it("agree with the interview's own closing count once it has nothing left to ask", async () => {
+    await skipToTheEnd();
+    await says("identity.legal_name", "answered", "Fernhill Ceramics");
+    await allAgree();
+  });
+
+  it("agree while a connection measures questions nobody was asked, and once it is gone", async () => {
+    const measured = ["revenue.monthly_revenue", "revenue.order_count_monthly"];
+    await db.insert(connections).values({ account_id: accountId, provider: "stripe" });
+    // Money coming in is what makes the two apply; neither has a record.
+    await says("revenue.generates_revenue", "answered", { code: "yes" });
+    expect(await applies(measured)).toBe(true);
+    await skipToTheEnd();
+    const during = await allAgree();
+    for (const key of measured) expect(during).not.toContain(key);
+
+    await db
+      .update(connections)
+      .set({ status: "disconnected" })
+      .where(eq(connections.account_id, accountId));
+    const after = await both();
+    expect(after.count).toBe(after.keys.length);
+    for (const key of measured) expect(after.keys).toContain(key);
   });
 });

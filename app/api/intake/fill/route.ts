@@ -11,12 +11,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
 import { scheduleCompetitorLookUp } from "../../../../lib/research/lookup-after";
-import { fillableEntityRows, fillEntityField, IntakeError } from "../../../../lib/intake/service";
+import { fillEntityField, IntakeError } from "../../../../lib/intake/service";
+import { fillMarginInMoney, MarginError, sheetFillRows } from "../../../../lib/profile/fill-rows";
+import { MARGIN_FIELD } from "../../../../lib/profile/margin";
 import { requestLocale } from "../../../../lib/i18n/server";
 import { logSafeError } from "../../../../lib/core/log-safe";
 
 function errorResponse(error: unknown, accountId: string | null): NextResponse {
-  if (error instanceof IntakeError) {
+  if (error instanceof IntakeError || error instanceof MarginError) {
     return NextResponse.json(
       { error: error.message, code: error.code, values: error.values },
       { status: error.status },
@@ -33,7 +35,7 @@ export async function GET(): Promise<NextResponse> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
   if (!session) return NextResponse.json({ error: "no intake session" }, { status: 404 });
   try {
-    const rows = await fillableEntityRows(session.profile_id, await requestLocale());
+    const rows = await sheetFillRows(session.profile_id, await requestLocale());
     // D109: a competitor still to look up is looked up now, after the response.
     if (rows.some((r) => r.looking_up) && requireRole(session, "competitors.manage") === null) {
       scheduleCompetitorLookUp(session.account_id, session.profile_id);
@@ -55,13 +57,18 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (typeof body.entity !== "string" || typeof body.field !== "string") {
       return NextResponse.json({ error: "entity and field required" }, { status: 400 });
     }
-    const result = await fillEntityField(
-      session.profile_id,
-      body.entity,
-      body.field,
-      body.value,
-      await requestLocale(),
-    );
+    // A margin given in money goes in as an amount and is worked out as % of the price.
+    const inMoney =
+      body.field === MARGIN_FIELD && typeof body.value === "object" && body.value !== null;
+    const result = inMoney
+      ? await fillMarginInMoney(session.profile_id, body.entity, body.value)
+      : await fillEntityField(
+          session.profile_id,
+          body.entity,
+          body.field,
+          body.value,
+          await requestLocale(),
+        );
     console.log(
       JSON.stringify({
         event: "intake_field_filled",

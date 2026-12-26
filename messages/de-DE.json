@@ -1199,17 +1199,18 @@
     },
     "plain": {
       "title": "Was Lex über {name} weiß",
-      "lede": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und {open, plural, one {# Frage ist} other {# Fragen sind}} noch offen.",
+      "lede": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig.",
       "ledeDone": "{count, plural, one {# Fakt} other {# Fakten}} bisher. Das Bild ist zu {pct} % vollständig, und nichts ist mehr offen.",
       "fig": {
         "fromYou": "von Ihnen genannt",
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "wissen Sie noch nicht",
+        "unknown": "{count, plural, one {Angabe, die Sie noch nicht kennen} other {Angaben, die Sie noch nicht kennen}}",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
-        "notApplicable": "trifft nicht zu"
+        "notApplicable": "trifft nicht zu",
+        "open": "{count, plural, one {Frage} other {Fragen}} noch offen"
       },
       "open": {
         "heading": "Noch offen",
@@ -1251,7 +1252,13 @@
       },
       "caption": "{section}: jeder Fakt mit Wert, Herkunft und dem Datum, ab dem er gilt",
       "fold": "Wie Lex diese Aufzeichnung führt",
-      "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}."
+      "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}.",
+      "progress": {
+        "answered": "<b>{answered}</b> von {total, plural, one {# Frage} other {# Fragen}} beantwortet",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {Frage} other {Fragen}} können Sie noch nicht beantworten",
+        "open": "{open, plural, one {<b>#</b> fehlt noch} other {<b>#</b> fehlen noch}}"
+      },
+      "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben"
     },
     "fill": {
       "heading": "Noch fehlende Angaben",
@@ -1289,7 +1296,54 @@
         "failed": "Nicht gespeichert"
       },
       "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist.",
-      "currency": "Währung"
+      "currency": "Währung",
+      "eg": "z. B. {example}",
+      "example": {
+        "offers": {
+          "name": "blaue Tasse",
+          "description": "Keramiktasse",
+          "main_customer_segment": "Geschenkkäufer"
+        },
+        "suppliers": {
+          "name": "Nordic Clay",
+          "country": "Polen",
+          "payment_terms": "in einem Monat",
+          "reliability_issues": "oft verspätet"
+        },
+        "competitors": {
+          "name": "Laden nebenan",
+          "why_customers_choose_them": "billiger Versand",
+          "why_customers_choose_us": "schnelle Antwort"
+        },
+        "costs": {
+          "rent": "Ladenmiete",
+          "salaries": "Verkaufskraft",
+          "contractors": "freie Designerin",
+          "software": "Rechnungs-App",
+          "insurance": "Ladenversicherung",
+          "utilities": "Strom",
+          "loan_payments": "Bankkredit",
+          "accounting": "Steuerberater",
+          "hosting": "Webhosting",
+          "vehicle": "Autoleasing",
+          "warehouse": "Lagerraum",
+          "marketing": "Facebook-Werbung",
+          "materials": "Ton und Glasur",
+          "packaging": "Versandkartons",
+          "shipping": "Paketdienst",
+          "payment_fees": "Kartengebühren",
+          "platform_fees": "Etsy-Gebühren",
+          "other": "Reinigung"
+        }
+      },
+      "margin": {
+        "unit": "In % oder als Betrag",
+        "reads": "Diese Marge ist {percent} % des Preises.",
+        "no_price": "Für dieses Produkt fehlt noch der Preis. Tragen Sie zuerst den Preis ein oder geben Sie die Marge in % an.",
+        "other_currency": "Der Preis ist in einer anderen Währung. Geben Sie die Marge in dieser Währung oder in % an.",
+        "over_price": "Die Marge kann nicht höher sein als der Preis. Bitte prüfen Sie den Betrag.",
+        "under_minimum": "Damit verlieren Sie bei jedem Verkauf mehr als den ganzen Preis. Bitte prüfen Sie den Betrag."
+      }
     }
   },
   "watch": {

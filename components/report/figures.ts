@@ -197,7 +197,11 @@ export function severityFlag(s: Severity, tr: Tr = englishTr("sheet")): FlagWord
 
 const UUID_SEG = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /* Keys whose literal words mislead — the bank's phrasing, shortened. */
-const KEY_LABEL: Record<string, string> = { volume_period: "sold per month" };
+const KEY_LABEL: Record<string, string> = {
+  volume_period: "sold per month",
+  // No question writes it: the same words as factsheet.plain.marginAmount.
+  margin_amount_stated: "margin per sale, as you gave it",
+};
 /* A question's field by its short English name (specs/field-names-en.json). */
 const FIELD_NAMES: Readonly<Record<string, string>> = {
   ...(fieldNames as { names: Record<string, string> }).names,

@@ -15,7 +15,7 @@ All nine streams were started again on 26 December. Each has its own branch and 
 | Stream      | Tasks                                                |
 | ----------- | ---------------------------------------------------- |
 | `emails`    | 66, 67: done                                         |
-| `facts`     | 57-60                                                |
+| `facts`     | 57-60: done                                          |
 | `questions` | 36-39                                                |
 | `answers`   | 41, 43, 44, 45, 47, 48, 53                           |
 | `landing`   | 1-6, 8, 9, 10                                        |
@@ -112,10 +112,10 @@ To know when picking this up:
 ## Fact sheet and first diagnosis
 
 - [~] 56. When each open question was first asked
-- [~] 57. The numbers centred over their labels, and a sixth for open questions
-- [~] 58. Answered against still needed, also before starting
-- [~] 59. Margin in money or in %
-- [~] 60. Clear boxes (a Marketing cost asks "What is it?")
+- [x] 57. The numbers centred over their labels, and a sixth for open questions
+- [x] 58. Answered against still needed, also before starting
+- [x] 59. Margin in money or in %
+- [x] 60. Clear boxes (a Marketing cost asks "What is it?")
 - [x] 61. "Read my profile now" readable on hover
 - [x] 62. "Answer more first" reopens the "not sure" questions (a tester was stuck with 32)
 - [~] 63. A new business keeps answering until fewer than 10 are open, before the set-up steps
