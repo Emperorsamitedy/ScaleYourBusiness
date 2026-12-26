@@ -63,7 +63,7 @@ async function finished() {
   created.push(s);
   const at = isoDateTime(new Date(Date.now() - 3_600_000).toISOString());
   const gaps: { id: string; key: string; status: "unknown" | "skipped" }[] = [];
-  // Answering nothing opens no branch, so one pass over the applicable questions is all of them.
+  // Answering nothing opens no branch, so one pass over the applicable questions meets them all.
   for (const [i, q] of (await applicableQuestions(s.profile_id)).entries()) {
     const status = q.id === "1.1" ? "answered" : i % 3 === 0 ? "skipped" : "unknown";
     if (status !== "answered") gaps.push({ id: q.id, key: q.writes_to, status });
@@ -80,7 +80,9 @@ async function finished() {
       }),
     );
   }
-  return { ...s, gaps };
+  // It can close one, though: what sets a business apart left unknown leaves no proof of it to ask for.
+  const open = new Set((await applicableQuestions(s.profile_id)).map((q) => q.id));
+  return { ...s, gaps: gaps.filter((g) => open.has(g.id)) };
 }
 
 describe("the finished card", () => {
