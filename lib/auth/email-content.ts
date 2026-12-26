@@ -50,11 +50,12 @@ type WelcomeNext = "next" | "nextStarted" | "nextDiagnosis" | "nextReady";
 
 /** Pure: the welcome's next-step sentence for where this business stands (lib/journey). */
 export function welcomeNext(
-  journey: Pick<Journey, "steps" | "set_up" | "interview_started">,
+  journey: Pick<Journey, "steps" | "set_up" | "interview_started" | "core_done">,
 ): WelcomeNext {
   if (journey.set_up) return "nextReady";
   if (journey.steps.some((s) => s.step === "interview" && s.done)) return "nextDiagnosis";
-  return journey.interview_started ? "nextStarted" : "next";
+  // The core questions done and more still open (TASKS-TEDI 63) is going on, never starting.
+  return journey.interview_started || journey.core_done ? "nextStarted" : "next";
 }
 
 /**

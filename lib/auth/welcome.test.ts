@@ -300,7 +300,8 @@ describe("who gets one", () => {
     const [before, after] = await run();
     expect(before!.text).toContain("about eight minutes of questions");
     expect(after!.text).not.toContain("eight minutes");
-    expect(after!.text).toContain("The next step is your first diagnosis");
+    // The core questions are done and more are open, so it is going on, not starting (TASKS-TEDI 63).
+    expect(after!.text).toContain("you carry on where you stopped");
     expect(after!.text).toContain("https://app.example/home");
   });
 
@@ -318,6 +319,7 @@ describe("what it says", () => {
       currency_chosen: false,
       facts: 0,
       core_done: false,
+      open_questions: 90,
       has_report: false,
       connections: 0,
       mode_decided: false,
@@ -327,7 +329,9 @@ describe("what it says", () => {
     // The language step alone is not an answer to a question.
     expect(at({ currency_chosen: true })).toBe("next");
     expect(at({ facts: 3 })).toBe("nextStarted");
-    expect(at({ facts: 30, core_done: true })).toBe("nextDiagnosis");
+    expect(at({ facts: 30, core_done: true })).toBe("nextStarted");
+    expect(at({ facts: 0, core_done: true })).toBe("nextStarted");
+    expect(at({ facts: 90, core_done: true, open_questions: 9 })).toBe("nextDiagnosis");
     expect(at({ facts: 30, core_done: true, has_report: true })).toBe("nextReady");
   });
 
