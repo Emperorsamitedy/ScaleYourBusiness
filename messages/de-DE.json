@@ -7937,6 +7937,8 @@
       "footStop": "Sie erhalten diese E-Mail einmal pro Woche. Schalten Sie sie unter „Beobachtung“ ab oder bestellen Sie sie mit einem Klick ab:",
       "footWatchingHtml": "Alles, was ich tue, sehen Sie unter <link>„Beobachtung“</link>. Nichts läuft, bevor Sie es freigeben.",
       "footStopHtml": "Sie erhalten diese E-Mail einmal pro Woche. Schalten Sie sie unter „Beobachtung“ ab oder <link>bestellen Sie diese E-Mails</link> mit einem Klick ab.",
+      "buttonWaiting": "Ansehen, was wartet",
+      "button": "ScaleX öffnen",
       "whatsappBusiness": "Ihr Unternehmen"
     },
     "warning": {
@@ -7949,7 +7951,19 @@
       "subject": "Ihr Anmeldelink · ScaleX",
       "intro": "Klicken Sie hier für die Anmeldung bei ScaleX:",
       "expiry": "Der Link funktioniert einmal und läuft in {minutes, plural, one {# Minute} other {# Minuten}} ab. Falls Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail. Ohne den Link passiert nichts.",
-      "code": "Oder geben Sie diesen Code auf der Anmeldeseite ein: {code}"
+      "code": "Oder geben Sie diesen Code auf der Anmeldeseite ein: {code}",
+      "button": "Anmelden"
+    },
+    "welcome": {
+      "subject": "Willkommen bei ScaleX",
+      "intro": "Ihr Konto ist bereit. ScaleX lernt Ihr Unternehmen kennen, zeigt Ihnen, wo Geld verloren geht und was zuerst zu tun ist, und bereitet die Arbeit für Sie vor. Nichts läuft, bevor Sie es freigeben.",
+      "next": "Als Nächstes erzählen Sie mir von Ihrem Unternehmen: etwa acht Minuten Fragen. Sie können jederzeit pausieren, jede Antwort bleibt gespeichert, und auch „Weiß ich nicht“ ist eine gute Antwort. Danach erhalten Sie Ihre erste Diagnose.",
+      "nextStarted": "Als Nächstes erzählen Sie mir den Rest über Ihr Unternehmen. Ihre bisherigen Antworten sind gespeichert, Sie machen also dort weiter, wo Sie aufgehört haben. Danach erhalten Sie Ihre erste Diagnose.",
+      "nextDiagnosis": "Von Ihrem Unternehmen haben Sie mir schon erzählt, und Ihre Antworten sind in Ihrem Konto gespeichert. Als Nächstes kommt Ihre erste Diagnose, die daraus entsteht.",
+      "nextReady": "Von Ihrem Unternehmen haben Sie mir schon erzählt, und Ihre erste Diagnose ist fertig. Sie finden sie zusammen mit Ihren Antworten in Ihrem Konto.",
+      "nextIdea": "Ihr Ideen-Check wartet dort, wo Sie aufgehört haben. Behalten Sie die Idee in Ihrem Konto und halten Sie fest, was Ihr Test zeigt.",
+      "button": "Weiter in ScaleX",
+      "why": "Sie erhalten diese E-Mail einmal, weil mit dieser Adresse gerade ein ScaleX-Konto erstellt wurde."
     },
     "invite": {
       "subject": "Einladung zu {business} auf ScaleX",
@@ -7957,14 +7971,16 @@
       "intro": "Sie wurden eingeladen, {business} auf ScaleX mit der Rolle {role, select, owner {„Inhaber“} manager {„Manager“} other {„Betrachter“}} beizutreten.",
       "introUnnamed": "Sie wurden eingeladen, einem Unternehmen auf ScaleX mit der Rolle {role, select, owner {„Inhaber“} manager {„Manager“} other {„Betrachter“}} beizutreten.",
       "open": "Öffnen Sie diesen Link, um die Einladung anzunehmen:",
-      "expiry": "Er funktioniert einmal und läuft in {days, plural, one {# Tag} other {# Tagen}} ab. Die Anmeldung erfolgt mit dieser Adresse: {email}. Falls Sie die Einladung nicht erwartet haben, ignorieren Sie diese E-Mail. Ohne Sie passiert nichts."
+      "expiry": "Er funktioniert einmal und läuft in {days, plural, one {# Tag} other {# Tagen}} ab. Die Anmeldung erfolgt mit dieser Adresse: {email}. Falls Sie die Einladung nicht erwartet haben, ignorieren Sie diese E-Mail. Ohne Sie passiert nichts.",
+      "button": "Einladung annehmen"
     },
     "supportNotice": {
       "subject": "Eine Kundennachricht für Sie · ScaleX",
       "waiting": "{business} hat eine E-Mail von Kundenseite erhalten; sie wartet unter Support auf Sie: {url}",
       "waitingNoLink": "{business} hat eine E-Mail von Kundenseite erhalten; sie wartet unter Support auf Sie.",
       "nothingSent": "An die Person wurde nichts gesendet. Eine Antwort geht erst hinaus, wenn Sie sie freigeben.",
-      "atMost": "Sie erhalten höchstens eine solche Nachricht pro Stunde. Unter Support können Sie sie abschalten."
+      "atMost": "Sie erhalten höchstens eine solche Nachricht pro Stunde. Unter Support können Sie sie abschalten.",
+      "button": "Support öffnen"
     },
     "supportReply": {
       "subject": "Ihre Frage an {business}"
@@ -11444,7 +11460,9 @@
       "subject": "{firm} bittet um Zugriff auf dein Unternehmen bei ScaleX",
       "intro": "{firm} möchte mit {business} bei ScaleX arbeiten und bittet darum, Folgendes tun zu dürfen (für dein Unternehmen):",
       "open": "Um Ja zu sagen, öffne diesen Link. Du brauchst vorher kein Konto:",
-      "after": "Du kannst die Erlaubnis jederzeit mit einem Tippen zurücknehmen und siehst alles, was die Kanzlei tut."
+      "after": "Du kannst die Erlaubnis jederzeit mit einem Tippen zurücknehmen und siehst alles, was die Kanzlei tut.",
+      "noAccount": "Du brauchst vorher kein Konto.",
+      "button": "Anfrage ansehen"
     },
     "nav": {
       "link": "NAV für Ihre Mandanten einrichten",

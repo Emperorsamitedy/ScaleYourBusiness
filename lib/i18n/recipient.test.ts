@@ -27,7 +27,8 @@ import {
   weeklySummaries,
 } from "../../db/schema";
 import type { OwnerEmail, OwnerEmailOutcome } from "../auth/email";
-import { inviteEmailContent, loginEmailContent, sendLoginEmail } from "../auth/email";
+import { sendLoginEmail } from "../auth/email";
+import { inviteEmailContent, loginEmailContent } from "../auth/email-content";
 import { complianceFooter } from "../crm/campaign-draft";
 import { bootstrapIntake } from "../intake/service";
 import { toCsv as moneyCsv, CURRENT_COLUMNS } from "../profile/money-export";
@@ -283,7 +284,7 @@ describe("L-6 — sign-in and invite emails", () => {
     expect(de.subject).not.toBe("Your sign-in link · ScaleX");
     expect(de.text).toContain("https://x.test/l");
     expect(de.text).not.toMatch(/expires in/);
-    expect(loginEmailContent("https://x.test/l")).toEqual({
+    expect(loginEmailContent("https://x.test/l")).toMatchObject({
       subject: "Your sign-in link · ScaleX",
       text:
         "Click to sign in to ScaleX:\n\nhttps://x.test/l\n\nThe link works once and expires in 15 minutes. " +
@@ -341,9 +342,13 @@ describe("L-6 — sign-in and invite emails", () => {
       if (key === undefined) delete process.env.RESEND_API_KEY;
       else process.env.RESEND_API_KEY = key;
     }
-    const sent = JSON.parse(calls[0]!.body) as { subject: string; text: string };
+    const sent = JSON.parse(calls[0]!.body) as { subject: string; text: string; html: string };
     const de = await wordsFor("de-DE", "emails.signIn");
     expect(sent.subject).toBe(de.t("subject"));
+    // TASKS-TEDI 67: both parts go out, in the same language.
+    expect(sent.text).toContain(de.t("intro"));
+    expect(sent.html).toContain('<html lang="de-DE">');
+    expect(sent.html).toContain(`>${de.t("button")}</a>`);
   });
 });
 

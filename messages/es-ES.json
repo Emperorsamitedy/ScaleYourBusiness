@@ -7937,6 +7937,8 @@
       "footStop": "Recibe este correo una vez por semana. Desactívelo en la pantalla Observando o deje de recibirlo con un solo clic:",
       "footWatchingHtml": "Todo lo que hago está en su <link>pantalla Observando</link>. Nada se ejecuta sin su aprobación.",
       "footStopHtml": "Recibe este correo una vez por semana. Desactívelo en la pantalla Observando o <link>deje de recibir estos correos</link> con un solo clic.",
+      "buttonWaiting": "Ver lo pendiente",
+      "button": "Abrir ScaleX",
       "whatsappBusiness": "su negocio"
     },
     "warning": {
@@ -7949,7 +7951,19 @@
       "subject": "Su enlace de inicio de sesión · ScaleX",
       "intro": "Haga clic para iniciar sesión en ScaleX:",
       "expiry": "El enlace funciona una sola vez y caduca en {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}. Si no lo ha pedido, ignore este correo: sin el enlace no ocurre nada.",
-      "code": "O escriba este código en la página de inicio de sesión: {code}"
+      "code": "O escriba este código en la página de inicio de sesión: {code}",
+      "button": "Iniciar sesión"
+    },
+    "welcome": {
+      "subject": "Le damos la bienvenida a ScaleX",
+      "intro": "Su cuenta está lista. ScaleX aprende cómo funciona su negocio, le muestra por dónde se escapa el dinero y qué hacer primero, y le prepara el trabajo. Nada se ejecuta sin su aprobación.",
+      "next": "El siguiente paso es hablarme de su negocio: unos ocho minutos de preguntas. Pare cuando quiera, cada respuesta se guarda y «no lo sé» también es una buena respuesta. Después tendrá su primer diagnóstico.",
+      "nextStarted": "El siguiente paso es terminar de hablarme de su negocio. Las respuestas que ya ha dado están guardadas, así que sigue donde lo dejó. Después tendrá su primer diagnóstico.",
+      "nextDiagnosis": "Ya me ha hablado de su negocio y sus respuestas están guardadas en su cuenta. El siguiente paso es su primer diagnóstico, que se hace a partir de ellas.",
+      "nextReady": "Ya me ha hablado de su negocio y su primer diagnóstico está listo. Lo encontrará en su cuenta, junto con sus respuestas.",
+      "nextIdea": "Su revisión de idea sigue donde la dejó. Guarde la idea en su cuenta y anote lo que muestre su prueba.",
+      "button": "Continuar en ScaleX",
+      "why": "Recibe este correo una sola vez, porque se acaba de crear una cuenta de ScaleX con esta dirección."
     },
     "invite": {
       "subject": "Invitación para unirse a {business} en ScaleX",
@@ -7957,14 +7971,16 @@
       "intro": "Ha recibido una invitación para unirse a {business} en ScaleX con el rol de {role, select, owner {propietario} manager {gestor} other {lector}}.",
       "introUnnamed": "Ha recibido una invitación para unirse a un negocio en ScaleX con el rol de {role, select, owner {propietario} manager {gestor} other {lector}}.",
       "open": "Abra este enlace para aceptarla:",
-      "expiry": "El enlace funciona una sola vez y caduca en {days, plural, one {# día} many {# días} other {# días}}. Iniciará sesión con esta dirección: {email}. Si no esperaba esta invitación, ignore este correo: sin usted no ocurre nada."
+      "expiry": "El enlace funciona una sola vez y caduca en {days, plural, one {# día} many {# días} other {# días}}. Iniciará sesión con esta dirección: {email}. Si no esperaba esta invitación, ignore este correo: sin usted no ocurre nada.",
+      "button": "Aceptar la invitación"
     },
     "supportNotice": {
       "subject": "Un cliente le ha escrito · ScaleX",
       "waiting": "Un cliente ha escrito a {business} y su mensaje le espera en Soporte: {url}",
       "waitingNoLink": "Un cliente ha escrito a {business} y su mensaje le espera en Soporte.",
       "nothingSent": "Todavía no se ha enviado nada al cliente. Una respuesta solo sale con su aprobación.",
-      "atMost": "Recibe como máximo uno de estos avisos por hora. Desactívelos en la pantalla Soporte."
+      "atMost": "Recibe como máximo uno de estos avisos por hora. Desactívelos en la pantalla Soporte.",
+      "button": "Abrir Soporte"
     },
     "supportReply": {
       "subject": "Su consulta a {business}"
@@ -11444,7 +11460,9 @@
       "subject": "{firm} pide acceso a tu negocio en ScaleX",
       "intro": "{firm} quiere trabajar con {business} en ScaleX y pide permiso para lo siguiente en tu negocio:",
       "open": "Para decir que sí, abre este enlace. No necesitas una cuenta antes:",
-      "after": "Puedes retirar el permiso cuando quieras, con un toque, y verás todo lo que hace la firma."
+      "after": "Puedes retirar el permiso cuando quieras, con un toque, y verás todo lo que hace la firma.",
+      "noAccount": "No necesitas una cuenta antes.",
+      "button": "Ver la solicitud"
     },
     "nav": {
       "link": "Configurar NAV para sus clientes",

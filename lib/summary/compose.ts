@@ -3,7 +3,7 @@
 // Pure and deterministic: no model, no database, no clock (CLAUDE.md —
 // never call an LLM for something deterministic). Given what is already on
 // record for the week, it writes one email to the OWNER, in a text part and
-// a plain HTML part that say the same thing.
+// an HTML part that say the same thing.
 //
 // The watch's rule holds line by line: every line is a row that exists —
 // a watch-log entry, a change that ran, a proposal that waits, a ticket
@@ -25,6 +25,17 @@ import { format, money } from "../core/money";
 import { intlTag } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import type { OutsideView } from "../signals/view";
+import {
+  emailPage,
+  joined,
+  link,
+  list,
+  muted,
+  paragraph,
+  section,
+  subheading,
+  text,
+} from "../email/layout";
 import type { Words } from "../i18n/recipient";
 import { englishWords } from "../i18n/recipient";
 import type { JudgedOn, OutcomeVerdict } from "../trust/readback";
@@ -402,24 +413,6 @@ function subjectFor(input: SummaryInput, quiet: boolean, w: Words): string {
   return w.t("subjectCalm");
 }
 
-const escapeHtml = (s: string) =>
-  s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-// The sheet system's tokens (specs/ux-spec-v1.md §2), inline because mail
-// clients drop stylesheets: ink on paper, 1px rules, square corners, no
-// images, no colour carrying meaning, nothing below 12px.
-const INK = "#0D1321";
-const INK_2 = "#4A5263";
-const PAPER = "#FFFFFF";
-const RULE = "#7A8494";
-const MONO = "'IBM Plex Mono',Menlo,Consolas,monospace";
-const PROSE = "Archivo,Helvetica,Arial,sans-serif";
-
 /**
  * A line that sits under the one before it (each waiting proposal under the
  * count, and "and N more"): its text starts with "- ". The text email indents
@@ -461,66 +454,48 @@ function renderHtml(
   input: SummaryInput,
   w: Words,
 ): string {
-  const link = (href: string, label: string) =>
-    `<a href="${escapeHtml(href)}" style="color:${INK};text-decoration:underline">${escapeHtml(label)}</a>`;
-  /** A sentence with one <link> in it: its words escaped, the link drawn by `link`. */
-  const sentence = (key: string, href: string) =>
-    escapeHtml(w.markup(key, { link: (chunks) => `${chunks}` })).replace(
-      /([^]*)/,
-      (_, words: string) => link(href, words),
-    );
-  const label = (t: string) =>
-    `<p style="margin:0 0 8px;font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:${INK_2}">${escapeHtml(t)}</p>`;
-  const parts: string[] = [];
-  parts.push(
-    `<h1 style="margin:0 0 4px;font-family:'Zilla Slab',Georgia,serif;font-weight:600;font-size:26px;line-height:1.2;color:${INK}">${escapeHtml(c.heading)}</h1>`,
-    `<p style="margin:0 0 24px;font-family:${MONO};font-size:12px;color:${INK_2}">${escapeHtml(c.period)}</p>`,
-  );
-  if (c.quiet) {
-    parts.push(`<p style="margin:0 0 24px">${escapeHtml(w.t("quiet"))}</p>`);
-  }
-  if (c.holidays) {
-    parts.push(`<p style="margin:0 0 24px">${escapeHtml(c.holidays)}</p>`);
-  }
-  for (const s of c.sections) {
-    const items = s.lines
-      .map((l) =>
+  /** A sentence with one <link> in it: the words around it, and the link drawn. */
+  const sentence = (key: string, href: string) => {
+    const [before = "", label = "", after = ""] = w
+      .markup(key, { link: (chunks) => `\u0000${chunks}\u0000` })
+      .split("\u0000");
+    return joined(text(before), link(href, label), text(after));
+  };
+  // The one button: what waits for the owner, when something does; the app otherwise.
+  const waiting = c.sections.find((s) => s.key === "waiting") ?? null;
+  const drawn = (s: SummarySection) => [
+    subheading(s.title),
+    list([
+      ...s.lines.map((l) =>
         SUB_LINE.test(l.text)
-          ? `<li style="margin:0 0 6px 16px;list-style:circle">${escapeHtml(l.text.replace(SUB_LINE, ""))}</li>`
-          : `<li style="margin:0 0 6px">${
-              l.at
-                ? `<span style="font-family:${MONO};font-size:12px;color:${INK_2}">${escapeHtml(l.at)}</span> `
-                : ""
-            }${escapeHtml(l.text)}</li>`,
-      )
-      .join("");
-    const more =
-      s.more > 0
-        ? `<li style="margin:0 0 6px">${escapeHtml(w.t("more", { count: s.more }))}</li>`
-        : "";
-    parts.push(
-      `<div style="border-top:1px solid ${RULE};padding:16px 0 8px">`,
-      label(s.title),
-      `<ul style="margin:0 0 8px;padding-left:18px">${items}${more}</ul>`,
-      `<p style="margin:0 0 8px">${link(`${input.origin}${s.href}`, `${s.link_text} →`)}</p>`,
-      `</div>`,
-    );
-  }
-  parts.push(
-    `<div style="border-top:1px solid ${RULE};padding:16px 0 0;font-size:14px;color:${INK_2}">`,
-    `<p style="margin:0 0 8px">${sentence("footWatchingHtml", `${input.origin}/watch`)}</p>`,
-    `<p style="margin:0">${sentence("footStopHtml", input.stop_url)}</p>`,
-    `</div>`,
-  );
-  return (
-    `<!doctype html><html lang="${w.locale}"><head><meta charset="utf-8">` +
-    `<meta name="viewport" content="width=device-width,initial-scale=1">` +
-    `<title>${escapeHtml(c.subject)}</title></head>` +
-    `<body style="margin:0;padding:0;background:${PAPER}">` +
-    `<div style="max-width:600px;margin:0 auto;padding:32px 16px;font-family:${PROSE};font-size:16px;line-height:1.5;color:${INK};background:${PAPER}">` +
-    parts.join("") +
-    `</div></body></html>`
-  );
+          ? { line: text(l.text.replace(SUB_LINE, "")), under: true }
+          : { line: l.at ? joined(muted(l.at), text(` ${l.text}`)) : text(l.text) },
+      ),
+      ...(s.more > 0 ? [{ line: text(w.t("more", { count: s.more })) }] : []),
+    ]),
+  ];
+  return emailPage({
+    locale: w.locale,
+    title: c.subject,
+    heading: c.heading,
+    preview: c.quiet ? w.t("quiet") : c.period,
+    body: [
+      paragraph(muted(c.period)),
+      ...(c.quiet ? [paragraph(text(w.t("quiet")))] : []),
+      ...(c.holidays ? [paragraph(text(c.holidays))] : []),
+      ...(waiting ? drawn(waiting) : []),
+    ],
+    button: waiting
+      ? { href: `${input.origin}${waiting.href}`, label: w.t("buttonWaiting") }
+      : { href: `${input.origin}/watch`, label: w.t("button") },
+    after: c.sections
+      .filter((s) => s !== waiting)
+      .map((s) => section(...drawn(s), paragraph(link(`${input.origin}${s.href}`, s.link_text)))),
+    foot: [
+      sentence("footWatchingHtml", `${input.origin}/watch`),
+      sentence("footStopHtml", input.stop_url),
+    ],
+  });
 }
 
 /**

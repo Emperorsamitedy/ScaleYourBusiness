@@ -9,24 +9,11 @@
 // included: it is the owner's own inbox, as the weekly summary's is.
 
 import type { OwnerEmail } from "../auth/email";
+import { emailPage, joined, link, paragraph, text as words } from "../email/layout";
 import type { Words } from "../i18n/recipient";
 import { englishWords } from "../i18n/recipient";
 import type { WarningKind } from "../push/plan";
 import { WARNING_SCREEN } from "../push/plan";
-
-const INK = "#0D1321";
-const INK_2 = "#4A5263";
-const PAPER = "#FFFFFF";
-const RULE = "#7A8494";
-const PROSE = "Archivo,Helvetica,Arial,sans-serif";
-
-const escapeHtml = (s: string) =>
-  s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 
 export interface WarningEmailInput {
   kind: WarningKind;
@@ -84,22 +71,18 @@ export function composeWarningEmail(
     `${stop} ${settingsUrl}`,
     ...(stopPage ? [`${stopLink}: ${stopPage}`] : []),
   ].join("\n");
-  const html =
-    `<!doctype html><html lang="${w.locale}"><head><meta charset="utf-8">` +
-    `<meta name="viewport" content="width=device-width,initial-scale=1">` +
-    `<title>${escapeHtml(subject)}</title></head>` +
-    `<body style="margin:0;padding:0;background:${PAPER}">` +
-    `<div style="max-width:600px;margin:0 auto;padding:32px 16px;font-family:${PROSE};font-size:16px;line-height:1.5;color:${INK};background:${PAPER}">` +
-    `<h1 style="margin:0 0 16px;font-family:${PROSE};font-weight:650;font-size:22px;line-height:1.25;color:${INK}">${escapeHtml(subject)}</h1>` +
-    input.sentences.map((line) => `<p style="margin:0 0 12px">${escapeHtml(line)}</p>`).join("") +
-    `<p style="margin:8px 0 28px"><a href="${escapeHtml(screenUrl)}" style="display:inline-block;padding:10px 16px;border-radius:10px;background:${INK};color:${PAPER};font-weight:600;text-decoration:none">${escapeHtml(open)}</a></p>` +
-    `<div style="border-top:1px solid ${RULE};padding:16px 0 0;font-size:14px;color:${INK_2}">` +
-    `<p style="margin:0 0 8px">${escapeHtml(w.t("why"))}</p>` +
-    `<p style="margin:0">${escapeHtml(stop)} <a href="${escapeHtml(settingsUrl)}" style="color:${INK};text-decoration:underline">${escapeHtml(input.settings)}</a></p>` +
-    (stopPage
-      ? `<p style="margin:8px 0 0"><a href="${escapeHtml(stopPage)}" style="color:${INK};text-decoration:underline">${escapeHtml(stopLink)}</a></p>`
-      : "") +
-    `</div></div></body></html>`;
+  const html = emailPage({
+    locale: w.locale,
+    title: subject,
+    heading: subject,
+    body: input.sentences.map((line) => paragraph(words(line))),
+    button: { href: screenUrl, label: open },
+    foot: [
+      words(w.t("why")),
+      joined(words(`${stop} `), link(settingsUrl, input.settings)),
+      ...(stopPage ? [link(stopPage, stopLink)] : []),
+    ],
+  });
   return {
     to: input.to,
     subject,

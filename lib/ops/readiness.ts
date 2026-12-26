@@ -628,7 +628,7 @@ function supportGroup(env: ReadinessEnv): ReadinessGroup {
       item(
         "open and click tracking",
         "check",
-        "Turn both off on the sending domain in Resend, because click tracking rewrites unsubscribe links. I can't see that setting from here.",
+        "Turn both off on every sending domain in Resend, EMAIL_FROM's first. Click tracking sends every link in an email through a tracking address: the one-time sign-in, team invite and firm request links, and the unsubscribe links. I can't see that setting from here.",
         LINKS.resendDomains,
       ),
     ],

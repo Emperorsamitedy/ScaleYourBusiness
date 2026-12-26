@@ -120,6 +120,9 @@ const LANGUAGE_FILES = [
   "messages/en.json",
 ];
 
+/** The layout of ScaleX's own emails (lib/support/notify-owner draws its notice in it). */
+const EMAIL_LAYOUT = "lib/email/layout.ts";
+
 // Statements only, anchored at a line start, so the word "from" in a
 // comment or a string is not read as an import: `import … from "x"`,
 // `import "x"`, `export … from "x"` (bindings may span lines), and `import("x")`.
@@ -264,7 +267,11 @@ describe("P4-08 — rule 21, held by the module graph", () => {
         // the widget answers in the business's own language, so the tier
         // reads the language files — pure data and next-intl, held below to
         // reading no cookie, session or database.
-        LANGUAGE_FILES.includes(file),
+        LANGUAGE_FILES.includes(file) ||
+        // Added deliberately by TASKS-TEDI 67: the owner's notice is drawn in
+        // ScaleX's one email layout, a pure function held below to importing
+        // nothing but the language table's type.
+        file === EMAIL_LAYOUT,
     );
     expect(allowed, [...graph.files].sort().join("\n")).toBe(true);
   });
@@ -277,6 +284,11 @@ describe("P4-08 — rule 21, held by the module graph", () => {
         else expect(LANGUAGE_FILES, `${f} → ${spec}`).toContain(relOf(target));
       }
     }
+  });
+
+  it("TEDI 67: the email layout the owner's notice uses imports the language table and nothing else", () => {
+    const specs = importsOf(readFileSync(path.resolve(ROOT, EMAIL_LAYOUT), "utf8"));
+    expect([...specs]).toEqual(["../i18n/locales"]);
   });
 
   it("the gate bites: a planted '@/' import of lib/crm, a relative one of lib/support-desk, and a stray package are each caught", () => {

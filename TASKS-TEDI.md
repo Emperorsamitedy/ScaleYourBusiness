@@ -3,41 +3,35 @@
 Everything asked for in the Discord channel #tedi between 22 and 25 December 2026, read top to
 bottom with its screenshots. The owner, 2026-12-25: "all those tasks should get completed".
 Built in streams of a builder, a separate checker and fixes (more at once since 25 December), each piece
-tested and looked at, then live (the owner, 25 December: "Yes, go live"); emails wait for approved samples.
+tested and looked at, then live (the owner, 25 December: "Yes, go live"). The owner approved the email samples on 26 December ("ok yes emails approved").
 
 Status: `[ ]` to do, `[~]` being built, `[x]` live and checked.
 
-## Where we stopped (25 December 2026, night)
+## Where we are (26 December 2026)
 
-The owner stopped the work for the night. Everything `[~]` is unfinished and unchecked. Each stream's
-work is one "WIP" commit on its own branch, on this computer only (not pushed), in `SYB-worktrees/`:
+All nine streams were started again on 26 December. Each has its own branch and folder in
+`SYB-worktrees/` (`tedi-<stream>`); a piece is merged into `tedi-list` when it passes, then goes live.
 
-| Branch and folder | Tasks                                                | State                                                              |
-| ----------------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
-| `tedi-landing`    | 1-6, 8, 9, 10                                        | builder was in its own tests                                       |
-| `tedi-questions`  | 36-39                                                | builder was in its own tests                                       |
-| `tedi-answers`    | 41, 43, 44, 45, 47, 48, 53                           | builder at work                                                    |
-| `tedi-emails`     | 66, 67                                               | built and checked; the checker's 3 small findings were being fixed |
-| `tedi-settings`   | 19-22, 27, 29-35                                     | builder at work                                                    |
-| `tedi-bell`       | 23, 25, 26, 28, 56, 63, 64                           | builder at work                                                    |
-| `tedi-facts`      | 57-60                                                | builder in its own tests                                           |
-| `tedi-outside`    | 69, 51                                               | just begun                                                         |
-| `tedi-mailwords`  | warnings and weekly summary in the reader's language | nothing written yet                                                |
+| Stream      | Tasks                                                |
+| ----------- | ---------------------------------------------------- |
+| `emails`    | 66, 67: done                                         |
+| `facts`     | 57-60                                                |
+| `questions` | 36-39                                                |
+| `answers`   | 41, 43, 44, 45, 47, 48, 53                           |
+| `landing`   | 1-6, 8, 9, 10                                        |
+| `settings`  | 19-22, 27, 29-35                                     |
+| `bell`      | 23, 25, 26, 28, 56, 63, 64                           |
+| `outside`   | 69, 51                                               |
+| `mailwords` | warnings and weekly summary in the reader's language |
 
-To go on:
+To know when picking this up:
 
-1. `SYB-worktrees/_tedi-tools/` holds the briefs (`briefs/<stream>.json`), the workflow script, the
-   queue (`heavy.sh`), `ci-wait.sh` and the test database's start script. Copy them back to the
-   scratchpad if a temp cleanup took them. Start the database first (port 5471; `CREATE DATABASE x TEMPLATE mg1`,
-   and migrate, if its data is gone).
-2. Start each stream again with its brief plus "continue from the WIP commit; read its diff first".
-   Emails need only the fix step (`briefs/emails-findings.json`), then the samples go to the owner.
-3. Then a separate checker, all tests, a look in the running app, `main`, and the #done message.
-   Merge with care: settings, bell, facts and answers all touch `messages/*.json`.
-4. Migration 0134 is taken twice: `tedi-emails` and the unmerged `claude/exciting-chatelet-4292e8`.
-5. Not started: 7, 40, 42, 46, 49, 50, 52, 54, 55, 68, 70; 13 and 24 wait for the friend's exact grouping.
-
-The split CI (5 minutes, was 10) is on `tedi-list` and goes live with the next piece.
+1. `SYB-worktrees/_tedi-tools/` holds the briefs, the workflow script, the queue (`heavy.sh`), `try.sh`,
+   `ci-wait.sh` and the test database's start script (port 5471; `CREATE DATABASE x TEMPLATE mg1`).
+2. Merge with care: settings, bell, facts and answers all touch `messages/*.json`. After `mailwords`, run
+   `npm run email:samples` again and take the "print in English today" sentence out of `scripts/email-samples.ts`.
+3. Migration 0134 is the welcome emails' table. The unmerged `claude/exciting-chatelet-4292e8` also uses 0134.
+4. Not started: 7, 40, 42, 46, 49, 50, 52, 54, 55, 68, 70; 13 and 24 wait for the friend's exact grouping.
 
 ## Landing page
 
@@ -130,8 +124,8 @@ The split CI (5 minutes, was 10) is on `tedi-list` and goes live with the next p
 
 ## Emails
 
-- [~] 66. A welcome email at sign-up. Samples are confirmed first
-- [~] 67. Every email in the dashboard's colours. Samples are confirmed first
+- [x] 66. A welcome email at sign-up. Samples confirmed on 26 December
+- [x] 67. Every email in the dashboard's colours. Samples confirmed on 26 December
 
 ## Marketing
 

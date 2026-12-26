@@ -53,7 +53,7 @@ Everything merged since the 17 October audit, in one list. The older list below 
    - `RESEND_WEBHOOK_SECRET` for `/api/support/inbound`, the event `email.received`;
    - `RESEND_EVENTS_WEBHOOK_SECRET` for `/api/email/events`, the events delivered, bounced, complained and suppressed.
 
-   Also set `SUPPORT_INBOUND_DOMAIN`. Turn off open and click tracking on the sending domain, because click tracking rewrites unsubscribe links.
+   Also set `SUPPORT_INBOUND_DOMAIN`. Turn off open and click tracking on every sending domain, and confirm it for the `EMAIL_FROM` domain before the emails with an HTML part go live (TASKS-TEDI 67). Click tracking sends every link in the HTML part through a tracking address: the one-time sign-in, team invite and firm request links, and the unsubscribe links.
 
 4. **Before any real campaign:**
    - set `CAMPAIGN_EMAIL_FROM` on its own subdomain;

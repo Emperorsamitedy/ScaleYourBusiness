@@ -4119,6 +4119,24 @@ export const warningAlerts = pgTable(
   ],
 );
 
+/**
+ * The welcome email (TASKS-TEDI 66): one row per person, ever. The row is
+ * claimed before the provider is called, so two first sign-ins at once send
+ * one email, and it is never deleted, so nobody is welcomed twice. The person
+ * is their address, held only as a keyed hash (lib/auth/welcome), never the
+ * address itself. A person who had an account before this table existed has no
+ * row and gets no email: only a sign-in that creates somebody's first account
+ * asks for one.
+ */
+export const welcomeEmails = pgTable("welcome_emails", {
+  email_hash: text("email_hash").primaryKey(),
+  claimed_at: timestamp("claimed_at", { withTimezone: true, mode: "string" })
+    .notNull()
+    .defaultNow(),
+  /** "sent", "refused" or "unknown", as the provider answered; null while it is being sent. */
+  outcome: text("outcome"),
+});
+
 /* ---------- Idea 45 — bad-review alerts ---------- */
 
 // Reviews arrive the way the owner already gets them: the notification

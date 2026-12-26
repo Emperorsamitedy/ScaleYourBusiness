@@ -7937,6 +7937,8 @@
       "footStop": "这封邮件每周发送一次。您可以在“观察”页面关闭它，或一键停止：",
       "footWatchingHtml": "我做的每一件事都在您的<link>“观察”页面</link>上。未经您批准，什么都不会执行。",
       "footStopHtml": "这封邮件每周发送一次。您可以在“观察”页面关闭它，或一键<link>停止这些邮件</link>。",
+      "buttonWaiting": "查看待处理事项",
+      "button": "打开 ScaleX",
       "whatsappBusiness": "您的企业"
     },
     "warning": {
@@ -7949,7 +7951,19 @@
       "subject": "您的登录链接 · ScaleX",
       "intro": "点击登录 ScaleX：",
       "expiry": "此链接只能使用一次，将在 {minutes, plural, other {# 分钟后失效}}。如果这不是您请求的，请忽略这封邮件。没有链接，什么都不会发生。",
-      "code": "或在登录页面输入此验证码：{code}"
+      "code": "或在登录页面输入此验证码：{code}",
+      "button": "登录"
+    },
+    "welcome": {
+      "subject": "欢迎使用 ScaleX",
+      "intro": "您的账户已准备就绪。ScaleX 会了解您的企业，告诉您钱从哪里流失、应该先做什么，并为您准备好要做的工作。未经您批准，什么都不会执行。",
+      "next": "下一步是向我介绍您的企业：大约八分钟的问题。随时可以暂停，每个回答都会保存，回答“不知道”也没关系。之后您会看到第一份诊断。",
+      "nextStarted": "下一步是继续向我介绍您的企业。您已经给出的回答都已保存，可以从上次停下的地方接着回答。之后您会看到第一份诊断。",
+      "nextDiagnosis": "您已经向我介绍过您的企业，您的回答保存在您的账户里。下一步是您的第一份诊断，它会根据这些回答生成。",
+      "nextReady": "您已经向我介绍过您的企业，第一份诊断也已经准备好。您可以在账户里看到它和您的回答。",
+      "nextIdea": "您的想法检查还停在您上次离开的地方。把这个想法保存在您的账户里，并记录测试的结果。",
+      "button": "继续使用 ScaleX",
+      "why": "这封邮件只发送一次，因为刚刚用此地址创建了 ScaleX 账户。"
     },
     "invite": {
       "subject": "您受邀加入 ScaleX 上的 {business}",
@@ -7957,14 +7971,16 @@
       "intro": "您受邀{role, select, owner {以所有者身份} manager {以经理身份} other {以查看者身份}}加入 ScaleX 上的 {business}。",
       "introUnnamed": "您受邀{role, select, owner {以所有者身份} manager {以经理身份} other {以查看者身份}}加入 ScaleX 上的一家企业。",
       "open": "打开此链接即可接受邀请：",
-      "expiry": "此链接只能使用一次，将在 {days, plural, other {# 天后失效}}。您将使用此地址登录：{email}。如果您没有预料到这封邀请，请忽略这封邮件。没有您的参与，什么都不会发生。"
+      "expiry": "此链接只能使用一次，将在 {days, plural, other {# 天后失效}}。您将使用此地址登录：{email}。如果您没有预料到这封邀请，请忽略这封邮件。没有您的参与，什么都不会发生。",
+      "button": "接受邀请"
     },
     "supportNotice": {
       "subject": "有客户给您发了邮件 · ScaleX",
       "waiting": "有客户给 {business} 发了邮件，正在“客户支持”中等待您处理：{url}",
       "waitingNoLink": "有客户给 {business} 发了邮件，正在“客户支持”中等待您处理。",
       "nothingSent": "还没有向对方发送任何内容。只有在您批准后才会发出回复。",
-      "atMost": "此类通知每小时最多一封。您可以在“客户支持”页面关闭它们。"
+      "atMost": "此类通知每小时最多一封。您可以在“客户支持”页面关闭它们。",
+      "button": "打开客户支持"
     },
     "supportReply": {
       "subject": "您向 {business} 提出的问题"
@@ -11444,7 +11460,9 @@
       "subject": "{firm} 请求在 ScaleX 上访问你的企业",
       "intro": "{firm} 希望在 ScaleX 上与 {business} 合作，并请求获准为你的企业做以下事情：",
       "open": "如果同意，请打开此链接。你无需事先注册账户：",
-      "after": "你可以随时一键收回授权，并能看到事务所所做的一切。"
+      "after": "你可以随时一键收回授权，并能看到事务所所做的一切。",
+      "noAccount": "你无需事先注册账户。",
+      "button": "查看请求"
     },
     "nav": {
       "link": "为客户设置 NAV",

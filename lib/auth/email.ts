@@ -11,12 +11,14 @@
 // (lib/i18n/people addressLocale); English when none is given, word for
 // word what they said before. Their words are in messages/<locale>.json
 // under `emails.signIn` and `emails.invite`.
+//
+// TASKS-TEDI 67: every one goes out as a text part and an HTML part that say
+// the same thing, the HTML in ScaleX's one email layout (lib/email/layout). What
+// each one says is ./email-content.
 
 import type { AppLocale } from "../i18n/locales";
-import type { Words } from "../i18n/recipient";
-import { englishWords, wordsFor } from "../i18n/recipient";
-import { INVITE_TTL_DAYS } from "./members";
-import { LOGIN_TTL_MINUTES } from "./service";
+import { wordsFor } from "../i18n/recipient";
+import { inviteEmailContent, loginEmailContent, mandateEmailContent } from "./email-content";
 
 export interface LoginEmail {
   to: string;
@@ -25,22 +27,6 @@ export interface LoginEmail {
   code?: string;
   /** The recipient's language, already through the gate. English when absent. */
   locale?: AppLocale;
-}
-
-/** Pure: the sign-in email's subject and text in one language. */
-export function loginEmailContent(
-  link: string,
-  w: Words = englishWords("emails.signIn"),
-  code?: string,
-): { subject: string; text: string } {
-  // Spaced "123 456" so it reads at a glance; the screen accepts it either way.
-  const codeLine = code
-    ? `${w.t("code", { code: `${code.slice(0, 3)} ${code.slice(3)}` })}\n\n`
-    : "";
-  return {
-    subject: w.t("subject"),
-    text: `${w.t("intro")}\n\n${link}\n\n${codeLine}${w.t("expiry", { minutes: LOGIN_TTL_MINUTES })}`,
-  };
 }
 
 export interface SendResult {
@@ -80,6 +66,7 @@ export async function sendLoginEmail(mail: LoginEmail): Promise<SendResult> {
       to: [mail.to],
       subject: content.subject,
       text: content.text,
+      html: content.html,
     }),
   });
   if (!res.ok) {
@@ -192,22 +179,6 @@ export interface InviteEmail {
   locale?: AppLocale;
 }
 
-/** Pure: the invite email's subject and text in one language. */
-export function inviteEmailContent(
-  mail: Pick<InviteEmail, "to" | "link" | "business" | "role">,
-  w: Words = englishWords("emails.invite"),
-): { subject: string; text: string } {
-  const named = mail.business !== null;
-  const business = mail.business ?? "";
-  return {
-    subject: named ? w.t("subject", { business }) : w.t("subjectUnnamed"),
-    text:
-      `${named ? w.t("intro", { business, role: mail.role }) : w.t("introUnnamed", { role: mail.role })}\n\n` +
-      `${w.t("open")}\n\n${mail.link}\n\n` +
-      w.t("expiry", { days: INVITE_TTL_DAYS, email: mail.to }),
-  };
-}
-
 export interface InviteSendResult {
   /** "resend" when emailed; "not_configured" with no key; "failed" when the send didn't happen. */
   delivered_via: "resend" | "not_configured" | "failed";
@@ -229,6 +200,7 @@ export async function sendInviteEmail(
         to: [mail.to],
         subject: content.subject,
         text: content.text,
+        html: content.html,
       }),
       signal: AbortSignal.timeout(OWNER_EMAIL_TIMEOUT_MS),
     });
@@ -248,27 +220,26 @@ export async function sendInviteEmail(
   }
 }
 
+export interface MandateRequestEmail {
+  to: string;
+  locale: AppLocale;
+  firm: string;
+  business: string;
+  link: string;
+  scopes: readonly string[];
+}
+
 /**
  * The v1 spec §7.6: a firm's mandate request, in the client's own language —
- * an account email like the invite, so it leaves from here. The words are
- * the "partner.mail" catalogue; the scopes are listed as the client will
- * grant them.
+ * an account email like the invite, so it leaves from here.
  */
 export async function sendMandateEmail(
-  mail: {
-    to: string;
-    locale: AppLocale;
-    firm: string;
-    business: string;
-    link: string;
-    scopes: readonly string[];
-  },
+  mail: MandateRequestEmail,
   fetchImpl: EmailFetch = fetch,
 ): Promise<"sent" | "not_configured" | "failed"> {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return "not_configured";
-  const w = await wordsFor(mail.locale, "partner");
-  const scopes = mail.scopes.map((s) => `• ${w.t(`scope.${s}`)}`).join("\n");
+  const content = mandateEmailContent(mail, await wordsFor(mail.locale, "partner"));
   try {
     const res = await fetchImpl("https://api.resend.com/emails", {
       method: "POST",
@@ -276,10 +247,9 @@ export async function sendMandateEmail(
       body: JSON.stringify({
         from: FROM(),
         to: [mail.to],
-        subject: w.t("mail.subject", { firm: mail.firm }),
-        text:
-          `${w.t("mail.intro", { firm: mail.firm, business: mail.business })}\n\n${scopes}\n\n` +
-          `${w.t("mail.open")}\n\n${mail.link}\n\n${w.t("mail.after")}`,
+        subject: content.subject,
+        text: content.text,
+        html: content.html,
       }),
       signal: AbortSignal.timeout(OWNER_EMAIL_TIMEOUT_MS),
     });

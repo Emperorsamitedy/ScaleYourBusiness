@@ -18,6 +18,7 @@ import { normaliseEmail } from "../intake/resume";
 import { ensureProfile } from "../intake/service";
 import { startShadowPeriod } from "../ladder/ladder";
 import { joinByInviteId } from "./members";
+import { isIdeaReturn } from "./return-to";
 import type { RedeemedSession, SignInChoices } from "./service";
 import {
   AuthError,
@@ -33,6 +34,7 @@ import {
   normaliseCode,
   openSession,
 } from "./service";
+import { scheduleWelcome } from "./welcome";
 
 /** What a sign-in may do beyond signing the person in. */
 export interface SignInOptions {
@@ -43,6 +45,8 @@ export interface SignInOptions {
    * empty operating business beside it would only be clutter.
    */
   business?: boolean;
+  /** Where the sign-in is going back to (the return cookie), for the welcome email's button. */
+  back?: string | undefined;
 }
 
 /**
@@ -154,6 +158,9 @@ async function spendLogin(
  * (an empty profile, in its shadow month from this moment), so they land in
  * the app and are offered the interview there. An account made before this
  * and left without a business gets one on its next sign-in.
+ *
+ * TASKS-TEDI 66: an address that never had an account before gets one welcome
+ * email, sent after the answer has gone out (./welcome).
  */
 export async function signInWithEmail(
   rawEmail: string,
@@ -174,7 +181,15 @@ export async function signInWithEmail(
       users.created_at,
     );
   let user = rows[0];
+  let firstEver = false;
   if (!user) {
+    // Somebody taken off a team has a row still: known, so not welcomed.
+    const [known] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+    firstEver = known === undefined;
     let accountId: string | null = null;
     if (profileId) {
       const [profile] = await db
@@ -208,15 +223,27 @@ export async function signInWithEmail(
     user = await createOwner(accountId, email);
   }
 
+  let businessId: string | undefined;
   if (options.business !== false) {
     const business = await ensureProfile(user.account_id, { language: chosen.language });
+    businessId = business.profile_id;
     // The v1 spec §4.2 (D35): a new business's first 30 days are shadow.
     if (business.created) await startShadowPeriod(business.profile_id);
   }
 
-  return {
+  const session = {
     ...(await openSession(user)),
     choose: rows.length > 1,
     language: await adoptLanguage(user.id, chosen.language),
   };
+  if (firstEver) {
+    scheduleWelcome({
+      email,
+      account_id: user.account_id,
+      profile_id: businessId,
+      language: session.language,
+      idea_path: isIdeaReturn(options.back) ? options.back : undefined,
+    });
+  }
+  return session;
 }

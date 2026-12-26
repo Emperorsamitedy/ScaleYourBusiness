@@ -22,6 +22,7 @@
     "cost:report": "tsx scripts/cost-report.ts",
     "verify:models": "tsx scripts/verify-models.ts",
     "recalibrate:diagnosis": "tsx scripts/recalibrate-diagnosis.ts",
+    "email:samples": "tsx scripts/email-samples.ts",
     "smoke:email": "tsx scripts/smoke-email.ts",
     "smoke:inbound": "tsx scripts/smoke-inbound.ts",
     "smoke:erasure": "tsx scripts/smoke-erasure.ts",

@@ -42,6 +42,7 @@ import { normaliseEmail } from "../intake/resume";
 import type { AppLocale } from "../i18n/locales";
 import { isAppLocale } from "../i18n/locales";
 import type { Role } from "./role-actions";
+import { LOGIN_TTL_MINUTES } from "./ttl";
 
 export class AuthError extends Error {
   readonly status: number;
@@ -53,7 +54,7 @@ export class AuthError extends Error {
 }
 
 const TOKEN_BYTES = 32;
-export const LOGIN_TTL_MINUTES = 15;
+export { LOGIN_TTL_MINUTES };
 export const SESSION_TTL_DAYS = 90;
 
 // Security review 2026-11-09: an unbounded /api/auth/login is a path to
