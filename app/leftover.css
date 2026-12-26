@@ -2,6 +2,9 @@
    LeftoverPanel): one card on the interview's closing screen and on the fact
    sheet, in that page's own card, buttons and links. */
 
+.lo {
+  container-type: inline-size;
+}
 .lo h2 {
   margin: 0;
   font-size: 17px;
@@ -59,7 +62,14 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.lo b {
+.lo-said {
+  color: var(--sheet-ink-2);
+}
+.lo-said b {
+  font-weight: 500;
+  color: var(--sheet-ink);
+}
+.lo-so b {
   font-weight: 650;
 }
 .lo-so {
@@ -71,6 +81,18 @@
   align-items: center;
   gap: 4px 18px;
   margin-top: 10px;
+}
+/* With room beside the text the buttons stand there, all in one column. */
+@container (min-width: 640px) {
+  .lo-list > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 0 28px;
+    align-items: center;
+  }
+  .lo-list .lo-acts {
+    margin-top: 0;
+  }
 }
 .lo .fs-link,
 .lo .ix-link {

@@ -167,33 +167,44 @@ export function LeftoverPanel({
 
   const body = (item: LeftoverItem) => {
     const { question_id: id, finding: f } = item;
+    const prompt = (
+      <p className="lo-q" id={`lo-${id}`}>
+        {item.prompt}
+      </p>
+    );
     if (f === null || f.kind === "matters") {
       return (
         <>
-          <p className="lo-sub">
-            {t(item.status)}
-            {f && <> · {f.reason}</>}
-          </p>
+          <div>
+            {prompt}
+            <p className="lo-sub">
+              {t(item.status)}
+              {f && <> · {f.reason}</>}
+            </p>
+          </div>
           <div className="lo-acts">{open(id, t("answer"), true)}</div>
         </>
       );
     }
     return (
       <>
-        <p className="lo-sub">{t(f.kind === "answered" ? "told" : "settled")}</p>
-        <ul className="lo-said">
-          {f.said.map((s, i) => (
-            <li key={i}>
-              {s.question} <b>{s.answer}</b>
-            </li>
-          ))}
-          {f.more > 0 && <li>{t("more", { count: f.more })}</li>}
-        </ul>
-        {f.kind === "answered" && (
-          <p className="lo-so">
-            {t.rich("soAnswer", { answer: f.answer, b: (words) => <b>{words}</b> })}
-          </p>
-        )}
+        <div>
+          {prompt}
+          <p className="lo-sub">{t(f.kind === "answered" ? "told" : "settled")}</p>
+          <ul className="lo-said">
+            {f.said.map((s, i) => (
+              <li key={i}>
+                {s.question} <b>{s.answer}</b>
+              </li>
+            ))}
+            {f.more > 0 && <li>{t("more", { count: f.more })}</li>}
+          </ul>
+          {f.kind === "answered" && (
+            <p className="lo-so">
+              {t.rich("soAnswer", { answer: f.answer, b: (words) => <b>{words}</b> })}
+            </p>
+          )}
+        </div>
         <div className="lo-acts">
           <button
             type="button"
@@ -228,12 +239,7 @@ export function LeftoverPanel({
       {items.length > 0 && (
         <ul className="lo-list">
           {shown.map((item) => (
-            <li key={item.question_id}>
-              <p className="lo-q" id={`lo-${item.question_id}`}>
-                {item.prompt}
-              </p>
-              {body(item)}
-            </li>
+            <li key={item.question_id}>{body(item)}</li>
           ))}
         </ul>
       )}

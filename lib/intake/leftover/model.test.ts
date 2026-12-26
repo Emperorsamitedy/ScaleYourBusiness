@@ -98,13 +98,14 @@ describe("how often it is asked", () => {
     askAbout({ accountId: "a", questions, facts, locale: "hu-HU", ...(llm ? { llm } : {}) });
 
   it("once for the whole list, in the reader's language", async () => {
-    const llm = vi.fn(async (_: { system: string; user: string }) => ({
-      text: JSON.stringify({ questions: [item({})] }),
-      calls: [],
-    }));
+    const systems: string[] = [];
+    const llm = async ({ system }: { system: string }) => {
+      systems.push(system);
+      return { text: JSON.stringify({ questions: [item({})] }), calls: [] };
+    };
     expect(await ask(llm)).toHaveLength(1);
-    expect(llm).toHaveBeenCalledTimes(1);
-    expect(llm.mock.calls[0]![0].system).toContain("Hungarian");
+    expect(systems).toHaveLength(1);
+    expect(systems[0]).toContain("Hungarian");
   });
 
   it("again only when the answer broke, up to the cap, and never after a refusal", async () => {
