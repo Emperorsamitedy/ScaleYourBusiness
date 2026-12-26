@@ -29,7 +29,7 @@ export const GOOGLE_REVOKE_NOTE =
 
 /** Said when a connection's consent predates the write lines (I-45a lifted). */
 export const GOOGLE_RECONSENT =
-  "Reconnect Google Business Profile on Connections to allow replies and hours changes: your consent there was given when ScaleX only read reviews. Nothing was sent to Google.";
+  "Reconnect Google Business Profile on Connected platforms to allow replies and hours changes: your consent there was given when ScaleX only read reviews. Nothing was sent to Google.";
 
 /** On /reviews: how the Google reviews got there. */
 export const GOOGLE_READ_NOTE = "Read from your Google Business Profile.";

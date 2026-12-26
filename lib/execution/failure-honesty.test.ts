@@ -541,7 +541,7 @@ describe("P3-24b — an expired token pauses the publishing connection", () => {
     const [conn] = await liveConnection(b.account_id, "meta_publish");
     expect(conn?.status).toBe("paused");
     expect(conn?.last_error).toBe(
-      "I couldn't reach Meta: the connection's sign-in expired. Reconnect it on Connections and I'll pick up where I left off.",
+      "I couldn't reach Meta: the connection's sign-in expired. Reconnect it on Connected platforms and I'll pick up where I left off.",
     );
     expect(conn?.last_error).not.toContain(TOKEN);
     for (const { item_id, proposal_id } of [first, second]) {
@@ -559,7 +559,7 @@ describe("P3-24b — an expired token pauses the publishing connection", () => {
     const lines = (await watchLines(b.profile_id)).filter((l) => l.kind === "connection_paused");
     expect(lines).toHaveLength(1);
     expect(lines[0]?.detail).toBe(
-      "Meta publishing (Facebook Page and Instagram) paused itself. I couldn't reach Meta: the connection's sign-in expired. Reconnect it on Connections and I'll pick up where I left off. 2 posts are waiting for the reconnect.",
+      "Meta publishing (Facebook Page and Instagram) paused itself. I couldn't reach Meta: the connection's sign-in expired. Reconnect it on Connected platforms and I'll pick up where I left off. 2 posts are waiting for the reconnect.",
     );
     // The needs-you count beside Connections.
     expect(await countPausedExecutionConnections(b.account_id)).toBe(1);

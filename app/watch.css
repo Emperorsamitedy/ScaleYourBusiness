@@ -407,6 +407,7 @@
   border-top: 1px solid var(--rule-soft);
 }
 .wt-whatsapp legend {
+  padding: 0;
   margin-bottom: 8px;
   font-family: var(--f-mono);
   font-size: calc(12px + var(--caps-bump, 0px));
@@ -453,7 +454,8 @@
   cursor: pointer;
 }
 .wt-whatsapp button:disabled {
-  opacity: 0.5;
+  border-color: var(--rule);
+  color: var(--sheet-ink-2);
   cursor: default;
 }
 .wt-actions {
@@ -512,12 +514,96 @@
 .wt-moved a {
   color: var(--desk-ink);
 }
-/* /settings/alerts: the three cards side by side, stacking when narrow. */
+/* /settings: its own pages, phone notifications and the modules beside the
+   weekly summary, one column when narrow. */
 .wt-settings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 20px;
   align-items: start;
+}
+.wt-settings-col {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+/* The pages Settings opens: plain ruled lines on one sheet, the whole line a link. */
+.wt-pages {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+.wt-pages li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+@media (max-width: 719px) {
+  .wt-pages {
+    padding: 0 14px;
+  }
+}
+.wt-pages a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 14px 0;
+  color: inherit;
+}
+.wt-screen .wt-pages a {
+  text-decoration: none;
+}
+.wt-pages b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wt-pages span {
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+.wt-pages a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* A switch on Settings is a plain line of its card, not a box inside it, and
+   the modules stand in even columns. */
+.wt-settings .wt-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 4px 16px;
+}
+.wt-settings .wt-module > span {
+  display: inline-block;
+}
+.wt-settings .wt-module > span::first-letter {
+  text-transform: uppercase;
+}
+.wt-settings .wt-module {
+  display: flex;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+}
+.wt-settings .wt-whatsapp-form .wt-module {
+  padding: 4px 0;
+}
+.wt-settings .wt-whatsapp-form .wt-module input {
+  margin-top: 4px;
+}
+.wt-when {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+/* Deleting the business: the page's last line, quiet. */
+.wt-delete {
+  margin: 28px 0 0;
+  font-size: 14px;
+}
+.wt-screen .wt-delete a {
+  color: var(--desk-ink-2);
 }
 
 /* Sentence case: a label the classic look set in capitals starts with one

@@ -148,7 +148,7 @@ export async function releaseMedia(
 
 /** Instagram's own sign-in stopped working: the sentence on the paused connection. */
 export const INSTAGRAM_SIGN_IN_LAPSED =
-  "Instagram's sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connections.";
+  "Instagram's sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connected platforms.";
 
 /**
  * 2026-12-15: the live instagram_publish credential in the shape the publish
@@ -179,12 +179,12 @@ export async function instagramLoginCredential(
     if (!row) {
       return {
         refused:
-          "Instagram isn't signed in. Sign in with Instagram on Connections; nothing was sent.",
+          "Instagram isn't signed in. Sign in with Instagram on Connected platforms; nothing was sent.",
       } as const;
     }
     if (row.status !== "connected") {
       return {
-        refused: `The Instagram sign-in is ${row.status}. Sign in again on Connections; nothing was sent.`,
+        refused: `The Instagram sign-in is ${row.status}. Sign in again on Connected platforms; nothing was sent.`,
       } as const;
     }
     let cred = parseInstagramCredential(executionSecret(row));
@@ -252,12 +252,13 @@ export function dbPublishBackend(
       const row = await activeExecutionConnection(accountId, "meta_publish");
       if (!row) {
         return {
-          refused: "Meta publishing isn't connected. Connect it on Connections; nothing was sent.",
+          refused:
+            "Meta publishing isn't connected. Connect it on Connected platforms; nothing was sent.",
         };
       }
       if (row.status !== "connected") {
         return {
-          refused: `The Meta publishing connection is ${row.status}. Reconnect it on Connections; nothing was sent.`,
+          refused: `The Meta publishing connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
         };
       }
       return parseMetaExecutionCredential(executionSecret(row), "meta_publish");

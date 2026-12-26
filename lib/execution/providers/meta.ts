@@ -1273,7 +1273,7 @@ async function pageAccess(
   const token = stringId(body, "access_token");
   if (token === null) {
     throw new PublishError(
-      `No Page token could be had for Page ${pageId}. Reconnect Meta publishing on Connections. Nothing was published.`,
+      `No Page token could be had for Page ${pageId}. Reconnect Meta publishing on Connected platforms. Nothing was published.`,
     );
   }
   return { token, usage_pct };
@@ -3062,7 +3062,7 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
     if ("refused" in cred) throw new AdChangeError(cred.refused);
     if (cred.ad_account_id === null) {
       throw new AdChangeError(
-        "The Meta ad connection names no ad account. Reconnect it on Connections; nothing was changed.",
+        "The Meta ad connection names no ad account. Reconnect it on Connected platforms; nothing was changed.",
       );
     }
     return { b, cred, account_id: accountId, usage_pct: null, access_tier: null };
@@ -3354,7 +3354,7 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
   async function consentCovers(run: Run): Promise<void> {
     if (!(await run.b.consentCurrent(run.account_id))) {
       throw new AdChangeError(
-        "Your Meta ad connection was agreed before ScaleX could create ads, so it hasn't agreed to this. Reconnect it on Connections to agree to the new wording. Nothing was created.",
+        "Your Meta ad connection was agreed before ScaleX could create ads, so it hasn't agreed to this. Reconnect it on Connected platforms to agree to the new wording. Nothing was created.",
       );
     }
   }

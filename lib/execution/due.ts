@@ -416,7 +416,7 @@ async function runOne(
         return {
           ...base,
           result: "paused",
-          detail: `${PAUSED_DETAIL[plan.provider]}. ${conn.last_error ?? "Reconnect it on Connections."} Nothing was sent.`,
+          detail: `${PAUSED_DETAIL[plan.provider]}. ${conn.last_error ?? "Reconnect it on Connected platforms."} Nothing was sent.`,
         };
       }
     }

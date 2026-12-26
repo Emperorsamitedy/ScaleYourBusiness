@@ -147,7 +147,7 @@ async function emailWarnings(
       kind: first.kind,
       sentences: mine.map((r) => lineIn(r, locale)),
       screen: nav.t(SCREEN_NAME[first.kind]),
-      settings: nav.t("item.alerts"),
+      settings: nav.t("item.settings"),
       origin: origin.replace(/\/+$/, ""),
       to: owner.email,
       alert_id: first.alert_id,

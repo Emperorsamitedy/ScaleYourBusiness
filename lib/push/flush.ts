@@ -116,7 +116,7 @@ export function schedulePushFlush(profileId: string): void {
 }
 
 /** The business's own zone: the owner's, or the one a single-zone country gives. Reads only. */
-async function businessZone(profileId: string): Promise<string | null> {
+export async function businessZone(profileId: string): Promise<string | null> {
   const tz = await readCurrentField<string>(profileId, TIMEZONE_KEY);
   if (tz && typeof tz.value === "string" && isValidZone(tz.value)) return tz.value;
   const country = await readCurrentField<string>(profileId, COUNTRY_KEY);

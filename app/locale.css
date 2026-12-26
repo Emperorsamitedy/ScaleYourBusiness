@@ -8,6 +8,7 @@
   min-width: 0;
 }
 .lp-langs legend {
+  padding: 0;
   margin-bottom: 6px;
 }
 .lp-lang {

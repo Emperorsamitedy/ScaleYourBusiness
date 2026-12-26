@@ -31,6 +31,8 @@
 import { useEffect, useState } from "react";
 import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
 import { ConsentFold } from "./ConsentFold";
+import type { PlatformGroup } from "./patch";
+import { inGroup } from "./patch";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";
@@ -645,13 +647,18 @@ function ConsentForm({
 }
 
 export function ExecutionSection({
-  view,
+  view: whole,
+  group,
   onChanged,
 }: {
   view: ExecView;
+  /** The platforms this card holds: Meta's under Social media, the shop under Everything else. */
+  group: PlatformGroup;
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.write");
+  const view = { ...whole, providers: inGroup(whole.providers, group) };
+  const titleId = `cn-write-title-${group}`;
   const [notice, setNotice] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -659,6 +666,7 @@ export function ExecutionSection({
 
   // The Facebook sign-in comes back to /connections with its outcome in the query.
   useEffect(() => {
+    if (group !== "social") return;
     const back = readLoginReturn();
     if (back === null) return;
     clearLoginReturn();
@@ -689,13 +697,14 @@ export function ExecutionSection({
     await onChanged();
   };
 
+  if (view.providers.length === 0) return null;
   return (
     <div className="cn-write" aria-label={t("aria")}>
-      <section className="cs cn-write-card" aria-labelledby="cn-write-title">
+      <section className="cs cn-write-card" aria-labelledby={titleId}>
         <header className="cs-head">
           <div>
             <p className="cs-label">{t("sectionLabel")}</p>
-            <h2 className="cs-title" id="cn-write-title">
+            <h2 className="cs-title" id={titleId}>
               {live.length === 0 ? t("title.off") : anyPaused ? t("title.paused") : t("title.on")}
             </h2>
           </div>
@@ -779,28 +788,31 @@ export function ExecutionSection({
         <footer className="cs-foot">{t("nothingSent")}</footer>
       </section>
 
-      <section className="cn-access" aria-labelledby="cn-access-title">
-        <p className="cn-access-label">
-          {t("access.label", { level: t(`access.${access.level}.word`) })}
-        </p>
-        <h2 className="cn-access-title" id="cn-access-title">
-          {access.headline}
-        </h2>
-        <p className="cn-access-body">{access.body}</p>
-        <ul className="cn-routes">
-          {access.routes.map((r) => (
-            <li key={r.title}>
-              <span className="cn-route-title">
-                {r.title}
-                <span className={`word ${r.available ? "ok" : "low"}`}>
-                  {r.available ? t("available") : t("unavailable")}
+      {/* Meta's own access level: nothing to do with a shop. */}
+      {group === "social" && (
+        <section className="cn-access" aria-labelledby="cn-access-title">
+          <p className="cn-access-label">
+            {t("access.label", { level: t(`access.${access.level}.word`) })}
+          </p>
+          <h2 className="cn-access-title" id="cn-access-title">
+            {access.headline}
+          </h2>
+          <p className="cn-access-body">{access.body}</p>
+          <ul className="cn-routes">
+            {access.routes.map((r) => (
+              <li key={r.title}>
+                <span className="cn-route-title">
+                  {r.title}
+                  <span className={`word ${r.available ? "ok" : "low"}`}>
+                    {r.available ? t("available") : t("unavailable")}
+                  </span>
                 </span>
-              </span>
-              <span className="cn-route-detail">{r.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+                <span className="cn-route-detail">{r.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

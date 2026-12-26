@@ -159,7 +159,7 @@ export async function adConsentCurrent(accountId: string): Promise<boolean> {
 
 /** The sentence when the ad connection's consent predates ad creation. */
 export const RECONSENT_FOR_ADS =
-  "your Meta ad connection was agreed before ScaleX could create ads: reconnect it on Connections to agree to the new wording";
+  "your Meta ad connection was agreed before ScaleX could create ads: reconnect it on Connected platforms to agree to the new wording";
 
 /** The Page (and Instagram account) an ad runs as: the publish connection's ids, never its token. */
 export async function adIdentityFor(
@@ -169,7 +169,7 @@ export async function adIdentityFor(
   if (!row || row.status !== "connected") {
     return {
       refused:
-        "An ad runs as your Facebook Page, and ScaleX reads which Page from the Meta publishing connection: connect it on Connections. Nothing was created.",
+        "An ad runs as your Facebook Page, and ScaleX reads which Page from the Meta publishing connection: connect it on Connected platforms. Nothing was created.",
     };
   }
   const cred = parseMetaExecutionCredential(executionSecret(row), "meta_publish");
@@ -248,7 +248,7 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   if (!profile) return { skipped: "no such business" };
   const ads = await activeExecutionConnection(profile.account_id, "meta_ads");
   if (!ads || ads.status !== "connected") {
-    return { skipped: "connect Meta ad management on Connections first" };
+    return { skipped: "connect Meta ad management on Connected platforms first" };
   }
   if (!(await adConsentCurrent(profile.account_id))) return { skipped: RECONSENT_FOR_ADS };
   const identity = await adIdentityFor(profile.account_id);

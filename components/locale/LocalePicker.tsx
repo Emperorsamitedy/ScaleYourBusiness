@@ -69,18 +69,21 @@ export function LanguageChoice({
   onChange,
   disabled,
   legend,
+  legendHidden,
 }: {
   languages: LanguageOption[];
   value: AppLocale;
   onChange: (v: AppLocale) => void;
   disabled?: boolean;
   legend: string;
+  /** The card's own title already says it: kept for a screen reader only. */
+  legendHidden?: boolean;
 }) {
   const t = useTranslations("locale");
   const name = useId();
   return (
     <fieldset className="lp-langs" disabled={disabled}>
-      <legend className="au-label">{legend}</legend>
+      <legend className={legendHidden ? "sr-only" : "au-label"}>{legend}</legend>
       {languages.map((l) => (
         <label key={l.code} className="lp-lang">
           <input

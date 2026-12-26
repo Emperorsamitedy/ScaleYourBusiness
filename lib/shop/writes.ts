@@ -39,12 +39,12 @@ export function dbShopifyWriteBackend(): ShopifyWriteBackend {
       if (!row) {
         return {
           refused:
-            "Shopify store changes aren't connected. Connect them on Connections; nothing was changed.",
+            "Shopify store changes aren't connected. Connect them on Connected platforms; nothing was changed.",
         };
       }
       if (row.status !== "connected") {
         return {
-          refused: `The Shopify store-changes connection is ${row.status}. Reconnect it on Connections; nothing was changed.`,
+          refused: `The Shopify store-changes connection is ${row.status}. Reconnect it on Connected platforms; nothing was changed.`,
         };
       }
       try {
@@ -52,7 +52,7 @@ export function dbShopifyWriteBackend(): ShopifyWriteBackend {
       } catch {
         return {
           refused:
-            "The Shopify store-changes credential can't be read. Reconnect it on Connections; nothing was changed.",
+            "The Shopify store-changes credential can't be read. Reconnect it on Connected platforms; nothing was changed.",
         };
       }
     },

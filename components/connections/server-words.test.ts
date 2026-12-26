@@ -49,6 +49,16 @@ describe("connectionsWords in other languages", () => {
     expect(sayServer("connection not found!", de, "de-DE")).toBe("connection not found!");
   });
 
+  it("still says a line stored while the page was called Connections", async () => {
+    const de = await localeTr("de-DE", CONNECTIONS_WORDS);
+    const line = (page: string) =>
+      `I couldn't reach Meta: the connection's sign-in expired. Reconnect it on ${page} and I'll pick up where I left off.`;
+    const now = sayServer(line("Connected platforms"), de, "de-DE");
+    expect(now).toContain("Verbundene Plattformen");
+    expect(sayServer(line("Connections"), de, "de-DE")).toBe(now);
+    expect(sayServer(line("Settings"), de, "de-DE")).toBe(line("Settings"));
+  });
+
   it("gives Russian its forms at 1, 3, 5 and 21", async () => {
     const ru = await localeTr("ru-RU", CONNECTIONS_WORDS);
     const say = (n: number) =>
@@ -62,11 +72,11 @@ describe("connectionsWords in other languages", () => {
   it("joins Chinese sentences with no space after full-width punctuation", async () => {
     const zh = await localeTr("zh-Hans", CONNECTIONS_WORDS);
     const out = sayServer(
-      "That Facebook sign-in expired or was already used. Start again from Connections.",
+      "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
       zh,
       "zh-Hans",
     );
-    expect(out).toBe("这次 Facebook 登录已过期或已被使用。请从“连接”重新开始。");
+    expect(out).toBe("这次 Facebook 登录已过期或已被使用。请从“已连接的平台”重新开始。");
     expect(out).not.toMatch(/[。，：] /);
   });
 });

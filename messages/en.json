@@ -64,7 +64,7 @@
       "pipeline": "Business deals",
       "support": "Messages",
       "factsheet": "Fact sheet",
-      "connections": "Connections",
+      "connections": "Connected platforms",
       "mode": "How Lex works",
       "history": "History",
       "team_access": "Team access",
@@ -73,12 +73,12 @@
       "ladder": "What Lex may do",
       "statement": "Monthly statement",
       "billing": "Plan and billing",
-      "mandates": "Firms with access",
+      "mandates": "Accountants and agencies",
       "partner": "Partner console",
-      "erasure": "Erase this business",
+      "erasure": "Delete this business",
       "home": "Home",
-      "alerts": "Alerts and modules",
-      "grow": "All tools"
+      "grow": "All tools",
+      "settings": "Settings"
     },
     "count": {
       "paused": "{count} paused",
@@ -237,7 +237,7 @@
       "headline": "Choose your language and currency."
     },
     "yourLanguage": "Your language",
-    "businessLanguage": "Your business’s language",
+    "businessLanguage": "Language for your customers",
     "businessLanguageHelp": "What your customers will read: support answers, emails and replies to reviews.",
     "currency": "Currency",
     "currencyHelp": "Every figure for this business is shown in this currency. Nothing is converted: amounts already on record keep the currency they were given in.",
@@ -250,7 +250,6 @@
     "badCurrency": "That isn’t a currency I know.",
     "settings": {
       "title": "Language and currency",
-      "you": "You",
       "business": "This business",
       "saveBusiness": "Save for the business"
     }
@@ -604,7 +603,7 @@
       "shadow": "Shadow ledger",
       "outcomes": "Outcomes",
       "rules": "Standing rules",
-      "connections": "Connections",
+      "connections": "Connected platforms",
       "notBuilt": "Not built yet",
       "print": "Print / PDF"
     },
@@ -980,7 +979,7 @@
       },
       "empty": {
         "nothing": "Nothing to draw yet.",
-        "connections": "Go to Connections",
+        "connections": "Go to Connected platforms",
         "would": "When it’s connected, I’ll price where money slips away:"
       },
       "weekOf": "Week of {day}",
@@ -1411,7 +1410,7 @@
       "nothing": "Nothing to read yet",
       "thinRule": "Too few days to judge: fewer than {min} of the last {of} days are on record, so Lex can’t yet tell what’s usual.",
       "driftRule": "Going up or going down: outside its usual range {days} days or more in a row. Lex notes it, and changes nothing because of it while it watches.",
-      "connect": "Connect your payments, till or online shop, analytics or ads, and every business-wide figure they hold is read here every day. <a>Connections</a>",
+      "connect": "Connect your payments, till or online shop, analytics or ads, and every business-wide figure they hold is read here every day. <a>Connected platforms</a>",
       "noDaily": "Your connections hold no daily figures yet. They arrive with the next sync.",
       "col": {
         "from": "Read from",
@@ -1453,18 +1452,15 @@
       "teamLink": "See the team screen"
     },
     "summary": {
-      "label": "Weekly email",
-      "title": "A summary every Monday",
-      "switch": "email me the week",
+      "title": "Weekly summary",
+      "switch": "Email me the week's summary",
       "signUp": "Sign up, and it goes to the address you sign in with.",
-      "off": "Off. Nothing is emailed; everything stays on this screen.",
-      "notDecided": "It starts once How Lex works is decided.",
-      "noEmail": "Email isn't set up on this server yet, so none is sent.",
+      "off": "Off. No weekly summary is sent.",
+      "notDecided": "It starts once “How Lex works” is decided.",
+      "noEmail": "Email isn't available yet, so nothing is sent.",
       "lastSent": "Last sent {date}.",
-      "first": "The first one goes out on the next Monday check.",
-      "warningsSwitch": "email me a warning the day it appears",
-      "warningsWhy": "One email, the first time money looks tight in the weeks ahead or something you sell may run out before its next delivery.",
-      "warningsOff": "Off. A warning shows in the app and in Monday's email only.",
+      "warningsSwitch": "Email me a warning the day it appears",
+      "warningsOff": "Off. Warnings show only in the app and in the weekly summary.",
       "channel": {
         "legend": "Send it by",
         "email": "Email",
@@ -1479,13 +1475,22 @@
         "on": "WhatsApp goes to {number}, since {date}.",
         "withdraw": "Stop WhatsApp",
         "forget": "Stop and forget my number",
-        "none": "No number yet, so nothing goes to WhatsApp.",
-        "notSetUp": "WhatsApp isn't set up on this server yet. It needs {keys}.",
+        "none": "Add a phone number to get notifications on WhatsApp as well.",
+        "notSetUp": "WhatsApp isn't available yet, so nothing is sent there.",
         "invalid": "That isn't a full international number. Start with a plus sign and the country code.",
         "changed": "These words changed while the page was open. Reload and read them again.",
         "notYours": "Only the person the summary goes to can give a WhatsApp number.",
-        "needsYes": "Nothing goes to WhatsApp until a number is given and agreed to below.",
-        "failed": "That didn't save. Try again."
+        "needsYes": "Nothing goes to WhatsApp until you give a number and agree below.",
+        "failed": "That didn't save. Try again.",
+        "only": "For now, only the weekly summary goes there."
+      },
+      "next": "{day, select, sunday {Every Sunday} other {Every Monday}}, {days, plural, =0 {next one today} =1 {next one tomorrow} one {next in # day} other {next in # days}}.",
+      "warningsWhen": "You get one when:",
+      "warning": {
+        "cash_warning": "money looks tight in the weeks ahead",
+        "stock_warning": "an item may run out before its next delivery",
+        "goal_alert": "a goal is off track three weeks in a row",
+        "season_warning": "a busy or quiet stretch starts in two to three weeks"
       }
     },
     "signedOut": {
@@ -1509,39 +1514,38 @@
       "learned": "Lex has finished learning your business"
     },
     "notes": {
-      "none": "No connection is being read yet, so Lex has nothing to watch. <a>Connections</a>",
+      "none": "No connection is being read yet, so Lex has nothing to watch. <a>Connected platforms</a>",
       "changes": "{count, plural, one {# change made so far, each one with your yes.} other {# changes made so far, each one with your yes.}}"
     },
     "alerts": {
-      "label": "Phone alerts",
-      "title": "A few words when something waits",
-      "lede": "When something new waits for your yes, your phone gets a few words: never a figure, a name or an address, because a lock screen is public. Tapping it opens that proposal, and you decide on its card, never on the alert. Nothing between {from} and {to}, and at most one a day.",
+      "label": "Phone notifications",
+      "lede": "When something new waits for your yes, your phone gets a notification. Nothing between {from} and {to}, and at most one a day.",
       "status": {
-        "signIn": "Sign in on this device to switch alerts on.",
-        "noKeys": "This server can't send phone alerts yet: its keys aren't set.",
+        "signIn": "Sign in on this device to switch notifications on.",
+        "noKeys": "Phone notifications aren't available yet.",
         "iphoneTab": "Add ScaleX to your Home Screen first, then switch this on there. In Safari: Share, then Add to Home Screen (iOS {version} or later).",
-        "unsupported": "This browser can't take alerts. On an iPhone, add ScaleX to your Home Screen first, then switch this on there.",
-        "denied": "Alerts are blocked for ScaleX in this browser's settings. Allow them there, then switch this on.",
+        "unsupported": "This browser can't take notifications. On an iPhone, add ScaleX to your Home Screen first, then switch this on there.",
+        "denied": "Notifications are blocked for ScaleX in this browser's settings. Allow them there, then switch this on.",
         "on": "On for this device."
       },
       "switchOn": "Switch on for this device",
       "thisDevice": "this device",
       "onSince": "on since {date}",
-      "lastAlert": "last alert {date}",
+      "lastAlert": "last notification {date}",
       "remove": "Remove",
       "test": "Send a test",
       "noPermission": "Nothing switched on: the browser didn't give permission.",
-      "switchedOn": "On. This device gets a few words when something new waits for your yes.",
+      "switchedOn": "On. This device gets a notification when something new waits for your yes.",
       "notSwitchedOn": "Not switched on: {error}.",
       "refused": "Not switched on: this browser refused the subscription. Try again in a moment.",
-      "removed": "Removed: {device} gets no more alerts.",
+      "removed": "Removed: {device} gets no more notifications.",
       "notRemoved": "Not removed: {error}.",
       "tested": "Test: {results}.",
       "notTested": "No test sent: {error}.",
-      "ourSide": "something went wrong on our side"
+      "ourSide": "something went wrong on our side",
+      "how": "It never shows a figure, a name or an address, because anyone can see a lock screen. Tapping it opens what is waiting, and you decide there. Warnings and reviews worth knowing arrive the same way and count as the day's one."
     },
-    "moved": "The weekly summary, phone alerts and module switches are in Settings.",
-    "movedLink": "Alerts and modules",
+    "moved": "The weekly summary, phone notifications and modules are in <a>Settings</a>.",
     "lede": "For its first weeks Lex only watches your numbers, so it knows what a normal week looks like before it suggests any change. Nothing on your business changes unless you say yes.",
     "plain": {
       "rose": "{noun} went up: {actual} on {date}, {pct}% more than usual for that day of the week, {days, plural, one {for # day} other {# days in a row}}.",
@@ -2085,7 +2089,7 @@
   },
   "connections": {
     "meta": {
-      "title": "Connections · ScaleX"
+      "title": "Connected platforms · ScaleX"
     },
     "tabs": {
       "label": "The parts of this screen",
@@ -2096,14 +2100,14 @@
     "loading": "Reading your connections…",
     "unreachable": "I couldn't reach the server. Try again.",
     "error": {
-      "title": "Connections didn't load.",
-      "label": "Connections",
+      "title": "Connected platforms didn't load.",
+      "label": "Connected platforms",
       "cardTitle": "Something went wrong.",
       "body": "Something went wrong loading your connections. Refresh to try again."
     },
     "signedOut": {
       "title": "Sign in to connect your numbers.",
-      "cardTitle": "Connections belong to your account.",
+      "cardTitle": "Connected platforms belong to your account.",
       "body": "A payment account, a till or online shop, or an ad account connects to your account, not just to this browser.",
       "signIn": "Sign in"
     },
@@ -2759,20 +2763,20 @@
       "allowConnect": "Allow and connect",
       "youCancelled": "You cancelled the Facebook sign-in. Nothing was connected.",
       "reason": {
-        "start_here": "Start Facebook sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Meta.",
+        "start_here": "Start Facebook sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Meta.",
         "signed_out": "Sign in to ScaleX first, then connect Meta again.",
         "owner_only": "Only an owner can grant or take back write access. Nothing was sent to Meta.",
         "unavailable": "Facebook sign-in isn't available yet. Use your own Meta app instead.",
         "provider": "That isn't a Meta connection ScaleX offers.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
         "already_connected": "That Meta connection is already connected. Disconnect it first.",
-        "start_again": "That Facebook sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Facebook sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "meta_error": "Facebook sign-in didn't finish. Nothing was connected.",
         "no_pages": "Meta showed ScaleX no Pages for that Facebook account. In Meta's dialog, choose the Page (and its Instagram account) you want ScaleX to publish to, then try again. No Page yet? The set-up guide on this screen has what to type.",
         "no_ad_accounts": "Meta showed ScaleX no ad accounts for that Facebook account. In Meta's dialog, choose the ad account you want ScaleX to manage, then try again.",
-        "meta_auth": "Facebook sign-in didn't finish: Meta didn't accept the sign-in. Start again from Connections.",
-        "meta_permission": "Facebook sign-in didn't finish: Meta says ScaleX isn't allowed to do that. Check the permissions listed on Connections and start again.",
+        "meta_auth": "Facebook sign-in didn't finish: Meta didn't accept the sign-in. Start again from Connected platforms.",
+        "meta_permission": "Facebook sign-in didn't finish: Meta says ScaleX isn't allowed to do that. Check the permissions listed on Connected platforms and start again.",
         "meta_busy": "Facebook sign-in didn't finish: Meta was busy or didn't answer. Nothing was connected. Try again in a few minutes.",
         "meta_refused": "Facebook sign-in didn't finish: Meta refused it. Nothing was connected.",
         "internal": "Something went wrong on our side. Nothing was connected.",
@@ -2913,19 +2917,19 @@
       "signIn": "Sign in with Google and allow replies and hours",
       "nothingWritten": "Connecting records your consent and reads your reviews once a day. ScaleX posts a reply or changes your opening hours only after you approve that exact change, and changes nothing else on your listing.",
       "reason": {
-        "start_here": "Start the Google sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Google.",
+        "start_here": "Start the Google sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Google.",
         "signed_out": "Sign in to ScaleX first, then connect Google again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Google.",
         "unavailable": "Reading reviews from Google isn't set up yet.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
         "already_connected": "Google Business Profile is already connected. Revoke it first to connect another.",
-        "start_again": "That Google sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That Google sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "google_error": "Google sign-in didn't finish. Nothing was connected.",
         "scope": "Google didn't grant exactly the one permission ScaleX asks for. On Google's screen, allow the Business Profile permission, then try again.",
         "no_refresh": "Google didn't give ScaleX lasting access. Start again: Google asks once more, and ScaleX needs that answer.",
         "no_locations": "Google showed ScaleX no Business Profile for that Google account. Sign in with the account that manages your profile, then try again.",
-        "google_auth": "Google didn't accept the sign-in. Start again from Connections.",
+        "google_auth": "Google didn't accept the sign-in. Start again from Connected platforms.",
         "google_permission": "Google says ScaleX isn't allowed to read Business Profiles yet. Nothing was connected.",
         "google_busy": "Google was busy or didn't answer. Nothing was connected. Try again in a few minutes.",
         "google_refused": "Google refused the sign-in. Nothing was connected.",
@@ -3101,13 +3105,13 @@
       "signIn": "Sign in with TikTok and allow posting",
       "nothingWritten": "Nothing is posted until you approve the finished video, with who can see it chosen by you. ScaleX reads only your TikTok profile's name and your public videos' counts.",
       "reason": {
-        "start_here": "Start the TikTok sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to TikTok.",
+        "start_here": "Start the TikTok sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to TikTok.",
         "signed_out": "Sign in to ScaleX first, then connect TikTok again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok posting isn't set up yet.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
         "already_connected": "TikTok posting is already connected. Revoke it first to connect another account.",
-        "start_again": "That TikTok sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "tiktok_error": "TikTok sign-in didn't finish. Nothing was connected.",
         "scope": "TikTok didn't grant exactly what ScaleX asks for. On TikTok's screen, allow everything listed, then try again.",
@@ -3175,16 +3179,16 @@
       "yesRevoke": "Yes, revoke",
       "revoke": "Revoke",
       "reason": {
-        "start_here": "Start the TikTok sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to TikTok.",
+        "start_here": "Start the TikTok sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to TikTok.",
         "signed_out": "Sign in to ScaleX first, then connect TikTok again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok Ads isn't set up yet.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
         "already_connected": "TikTok is already connected. Revoke it first to connect again.",
-        "start_again": "That TikTok sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "tiktok_error": "TikTok sign-in didn't finish. Nothing was connected.",
-        "scope": "TikTok didn't grant exactly the permissions ScaleX asks for. Check the app's Scope of permission against the list on Connections, then try again.",
+        "scope": "TikTok didn't grant exactly the permissions ScaleX asks for. Check the app's Scope of permission against the list on Connected platforms, then try again.",
         "no_advertisers": "TikTok showed ScaleX no ad account for that sign-in. Sign in with the TikTok login that runs your ads, then try again.",
         "tiktok_auth": "TikTok didn't accept the sign-in. If TikTok is still checking ScaleX's app, wait until it has passed; otherwise start again.",
         "tiktok_permission": "TikTok says ScaleX's app isn't allowed to read that ad account. Nothing was connected.",
@@ -3232,15 +3236,15 @@
         "managers_only": "That Google account reaches only manager accounts. ScaleX connects the ad account itself: give your Google account access to it, then try again.",
         "access_level": "Google hasn't approved ScaleX's Google Ads access for real ad accounts yet. Nothing was connected.",
         "google_permission": "Google says ScaleX isn't allowed into that Google Ads account. Nothing was connected.",
-        "start_here": "Start the Google sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Google.",
+        "start_here": "Start the Google sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Google.",
         "signed_out": "Sign in to ScaleX first, then connect Google again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Google.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
-        "start_again": "That Google sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That Google sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "google_error": "Google sign-in didn't finish. Nothing was connected.",
         "no_refresh": "Google didn't give ScaleX lasting access. Start again: Google asks once more, and ScaleX needs that answer.",
-        "google_auth": "Google didn't accept the sign-in. Start again from Connections.",
+        "google_auth": "Google didn't accept the sign-in. Start again from Connected platforms.",
         "google_busy": "Google was busy or didn't answer. Nothing was connected. Try again in a few minutes.",
         "google_refused": "Google refused the sign-in. Nothing was connected.",
         "internal": "Something went wrong on our side. Nothing was connected.",
@@ -3297,13 +3301,13 @@
       "nothingWritten": "Nothing is posted until you approve it. ScaleX reads only the account's name and id.",
       "readback": "To name the account and keep the sign-in working, the same sign-in also reads:",
       "reason": {
-        "start_here": "Start the Instagram sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Instagram.",
+        "start_here": "Start the Instagram sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Instagram.",
         "signed_out": "Sign in to ScaleX first, then sign in with Instagram again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Instagram.",
         "unavailable": "Instagram sign-in isn't set up yet.",
         "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
         "already_connected": "Instagram is already signed in. Disconnect it first to use another account.",
-        "start_again": "That Instagram sign-in expired or was already used. Start again from Connections.",
+        "start_again": "That Instagram sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Instagram sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "instagram_error": "Instagram sign-in didn't finish. Nothing was connected.",
         "scope": "Instagram didn't grant exactly what ScaleX asks for. On Instagram's page, allow everything listed, then try again.",
@@ -3312,6 +3316,10 @@
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Instagram sign-in didn't finish. Nothing was connected."
       }
+    },
+    "group": {
+      "social": "Social media",
+      "other": "Everything else"
     }
   },
   "landing": {
@@ -3659,7 +3667,7 @@
     },
     "stopped": {
       "title": "The weekly summary is off.",
-      "body": "I won’t email it again. Everything it reported is still on your <watch>Watching</watch> screen, and you can switch it back on there."
+      "body": "I won’t email it again. Everything it reported is still on your <watch>Watching</watch> screen, and you can switch it back on in <settings>Settings</settings>."
     },
     "ask": {
       "title": "Stop the weekly summary email?",
@@ -3840,7 +3848,7 @@
     "failedBody": "Something went wrong on our side. Refresh to try again.",
     "reading": "Reading your carts…",
     "connect": "Connect your Shopify shop and I read its unfinished checkouts with every sync.",
-    "connections": "Connections",
+    "connections": "Connected platforms",
     "measured": "MEASURED",
     "notYet": "NOT YET",
     "waitingForYou": "Waiting for you",
@@ -4319,7 +4327,7 @@
     },
     "foot": {
       "waiting": "Waiting for you",
-      "connections": "Connections",
+      "connections": "Connected platforms",
       "history": "History",
       "unconnected": "No connection measures {metric} yet. Connect one and its history fills the chart and the starting point.",
       "unchecked": "The weekly check reads every measurable goal on Monday."
@@ -4474,7 +4482,7 @@
       "title": "What this needs",
       "body": "Your opening hours from the interview, your timezone, and hourly card sales from a connected till, payment account or online shop."
     },
-    "connections": "Connections",
+    "connections": "Connected platforms",
     "week": {
       "titleAll": "Your {count, number} weekly open hours, hour by hour.",
       "titlePay": "All {count, number} of your weekly open hours pay for themselves.",
@@ -4565,7 +4573,7 @@
     },
     "seasons": {
       "nothing": "Nothing measured yet",
-      "noData": "{connect}. I read your seasons from your own history only. <link>Connections</link>"
+      "noData": "{connect}. I read your seasons from your own history only. <link>Connected platforms</link>"
     },
     "tooLittle": {
       "label": "How much there is · {source}",
@@ -4655,7 +4663,7 @@
       "emptyBody": "Connect Shopify or WooCommerce and I keep which products each order held, or import your bookings and I group each client's visit.",
       "withoutLines": "{names} records payments, not products, so it can't say what went together."
     },
-    "connections": "Connections",
+    "connections": "Connected platforms",
     "held": "A suggestion is a draft for you: both items at full price, no discount. Lex never changes your shop or your checkout; you set the pair up.",
     "waiting": "Waiting for you",
     "title": {
@@ -4970,7 +4978,7 @@
       "posting": "Posting…",
       "postNote": "ScaleX posts exactly these words under the review, ending with “Written with AI assistance.”, and can take them back off if you change your mind.",
       "notGoogle": "ScaleX can't post on {site}: it has no way to reply there. Copy it and post it yourself.",
-      "reconnect": "To let ScaleX post replies on Google, reconnect Google Business Profile on Connections.",
+      "reconnect": "To let ScaleX post replies on Google, reconnect Google Business Profile on Connected platforms.",
       "postState": {
         "waiting": "Approved. It goes on Google on the first run after real changes are switched on.",
         "posted": "Posted on Google.",
@@ -4996,8 +5004,8 @@
       "readingFor": "Reading your Google reviews for {location}",
       "readDirectly": "Read your Google reviews directly",
       "notSetUpTitle": "Reading from Google isn't set up yet",
-      "manage": "Manage or revoke it on Connections",
-      "connect": "Connect it on Connections",
+      "manage": "Manage or revoke it on Connected platforms",
+      "connect": "Connect it on Connected platforms",
       "connected": "ScaleX reads your reviews once a day and files new ones here, alongside any you forward. The same review arriving both ways is listed once.",
       "lastRead": "Last read {day}.",
       "before": "Before it can work",
@@ -5175,7 +5183,7 @@
       "failed": "What-if pricing didn't load.",
       "empty": {
         "title": "There's nothing priced on your profile yet.",
-        "body": "<ask>List what you sell, with its price</ask>, or import your bookings on <conn>Connections</conn>, and this fills in."
+        "body": "<ask>List what you sell, with its price</ask>, or import your bookings on <conn>Connected platforms</conn>, and this fills in."
       },
       "noPrice": "{name} has no price on your profile yet.",
       "pickItem": "Pick a product or service to reprice.",
@@ -5375,9 +5383,9 @@
       "working": "Working out the options",
       "emptyLabel": "What isn't selling",
       "nothingSlow": "Nothing slow",
-      "connect": "Connect your shop on Connections and I read its stock with every sync, or import a stock file below.",
+      "connect": "Connect your shop on Connected platforms and I read its stock with every sync, or import a stock file below.",
       "allSelling": "Every item I read sold within {stuckDays} days and has under {slowDays} days of cover.",
-      "connections": "Connections",
+      "connections": "Connected platforms",
       "plainTitle": "Not selling: {amount} tied up",
       "plainSrc": "What you paid for stock that isn't moving.",
       "lineSlow": "{onHand, number} on hand, {sold, number} sold in the last three months: about {months, plural, one {# month’s} other {# months’}} worth.",
@@ -5933,7 +5941,7 @@
     "action": {
       "decide": "Decide in the queue",
       "reconnect": "Reconnect",
-      "connections": "Connections"
+      "connections": "Connected platforms"
     },
     "fine": {
       "on": "Nothing is published from this screen. An item goes out only after its own yes in the queue, at its time, through the runner; the emergency stop halts it, and Withdraw deletes it again.",
@@ -7299,14 +7307,14 @@
     "aside": "Roles and hours · never people",
     "limits": {
       "head": "Roles, never people",
-      "switchOff": "The team module is yours to switch off on <link>Watching</link>."
+      "switchOff": "You can switch the team module off in <link>Settings</link>."
     },
     "refused": {
       "readyOn": "Ready around {day}, if the data keeps coming.",
       "title": "Not enough to read yet",
       "can": "I can",
       "cannot": "I can't yet",
-      "history": "{history, plural, one {# day} other {# days}} of history; the least I read is {needed}. <link>Connections</link>"
+      "history": "{history, plural, one {# day} other {# days}} of history; the least I read is {needed}. <link>Connected platforms</link>"
     },
     "roles": {
       "label": "Roles",
@@ -7368,7 +7376,7 @@
     "loading": "Reading the week's cover…",
     "off": {
       "title": "The team module is off.",
-      "body": "It stays off unless you switch it on, under Modules on <link>Watching</link>. Switched on, it reads when the week needs more cover, or has more than it needs, by role and hour, and never anything about a person."
+      "body": "It stays off unless you switch it on, under Modules in <link>Settings</link>. Switched on, it reads when the week needs more cover, or has more than it needs, by role and hour, and never anything about a person."
     },
     "how": "How this works",
     "why": "Why?"
@@ -7384,7 +7392,7 @@
       "import": "your bookings export from {platform}",
       "importPlain": "your bookings export"
     },
-    "noBookings": "No bookings are read yet, so there is nothing to show per person. Import a bookings export on <link>Connections</link>.",
+    "noBookings": "No bookings are read yet, so there is nothing to show per person. Import a bookings export on <link>Connected platforms</link>.",
     "none": "No appointment in these four weeks records a person. When your bookings export has a staff column (team member, stylist, practitioner), each person's own figures appear here.",
     "unattributed": "{count, plural, one {# appointment} other {# appointments}} in these four weeks record nobody, or someone you removed. They count in the business's figures only.",
     "sales": "Sales per person: none of your sales sources records who made a sale, so there are none to show.",
@@ -7445,7 +7453,6 @@
     "title": "{count, plural, =1 {Only you can sign in here.} one {# person can sign in here.} other {# people can sign in here.}}",
     "youAre": "You’re {role, select, owner {an owner} manager {a manager} other {a viewer}}",
     "members": {
-      "label": "The team",
       "title": "Who can sign in",
       "person": "Person",
       "role": "Role",
@@ -7461,7 +7468,6 @@
       "takeOff": "Take off the team"
     },
     "invites": {
-      "label": "Invites",
       "title": "Waiting to join",
       "none": "No invites are waiting.",
       "ranOut": "ran out {day}",
@@ -7485,7 +7491,6 @@
       "copied": "Copied."
     },
     "roles": {
-      "label": "Roles",
       "title": "What each role can do"
     },
     "roleMeans": {
@@ -7494,7 +7499,6 @@
       "viewer": "Reads everything and can press stop. Changes nothing."
     },
     "another": {
-      "label": "Another business",
       "title": "Run more than one business?",
       "body": "Add another business under the same email. Each one has its own interview, its own team and its own bill; you switch between them from the menu.",
       "add": "Add another business"
@@ -7736,8 +7740,8 @@
       "reopen": "You reopen a core answer the diagnosis rests on"
     },
     "module": {
-      "analytics": "The watching mode is blind without measurement: analytics is what it watches with.",
-      "team": "Team: when the week needs more cover, or has more than it needs, by role and hour, and, for the owner only, each person's own figures from your bookings. It never scores or ranks anyone, and never suggests anything about a person. Off unless you switch it on."
+      "analytics": "Analytics stays on: it is how Lex sees your business.",
+      "team": "Team: shows when you need more or fewer people on, by role and hour. Each person's own figures, from your bookings, are shown to the owner only. It never scores or ranks anyone, and never suggests anything about a person. Off unless you switch it on."
     },
     "data": {
       "payments": "payments",
@@ -7806,7 +7810,10 @@
       "shopBundle": "Created the bundle \"{title}\" in Shopify at {price}, the two items'' full price.",
       "shopMarkdown": "Marked \"{title}\" down by {share}% in Shopify; the old price shows as the compare-at price.",
       "lapsedPost": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
-      "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers."
+      "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers.",
+      "summaryEmail": "The week''s summary was sent to you by email.",
+      "summaryWhatsapp": "The week''s summary was sent to you on WhatsApp.",
+      "summaryBoth": "The week''s summary was sent to you by email and on WhatsApp."
     },
     "found": {
       "none": "no prices on them",
@@ -8883,7 +8890,7 @@
       },
       "ads": {
         "thisCampaign": "this campaign",
-        "metaNeeds": "your Meta ad account, connected on Connections",
+        "metaNeeds": "your Meta ad account, connected on Connected platforms",
         "typedSource": "the budget you typed here",
         "typedNeeds": "the daily budget you have in mind",
         "newSpendFormula": "{daily} a day × {days} days",
@@ -10112,7 +10119,7 @@
         "shape": "{provider}: the list came back in a shape ScaleX can't read"
       },
       "metaLogin": {
-        "startAgain": "That Facebook sign-in expired or was already used. Start again from Connections.",
+        "startAgain": "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
         "noPending": "There's no Facebook sign-in waiting, or it expired. Sign in with Facebook again.",
         "foreign": "That Facebook sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "phraseNoMatch": "The confirmation phrase didn't match. Start again.",
@@ -10124,8 +10131,8 @@
         "pickAd": "Pick one of the ad accounts listed."
       },
       "meta": {
-        "auth": "I couldn't reach Meta: {why}. Reconnect it on Connections and I'll pick up where I left off.",
-        "permission": "Meta says ScaleX isn't allowed to do that: a permission was removed, or the Page or account isn't assigned to the connection. Reconnect with the permissions listed on Connections.",
+        "auth": "I couldn't reach Meta: {why}. Reconnect it on Connected platforms and I'll pick up where I left off.",
+        "permission": "Meta says ScaleX isn't allowed to do that: a permission was removed, or the Page or account isn't assigned to the connection. Reconnect with the permissions listed on Connected platforms.",
         "pageLimit": "Meta's limit for this Page is used up for now. Nothing was lost. I'll try again after a pause.",
         "rateLimit": "Meta asked ScaleX to slow down. Nothing was lost. I'll try again after a pause.",
         "unavailablePublished": "Meta didn't answer just now. Nothing was published. I'll try again.",
@@ -10345,7 +10352,7 @@
       "no_mode_decision": "There's no decision yet on how I work with your business, so nothing sends.",
       "watching": "I'm watching your business, not changing it, so nothing sends until the watch ends.",
       "labelled_undoable": "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
-      "not_connected": "Campaign email isn't connected. Grant it on Connections first.",
+      "not_connected": "Campaign email isn't connected. Grant it on Connected platforms first.",
       "outbound_off": "Your own answer on customer consent was \"no consent\", so outbound email is off until your data says otherwise.",
       "email_not_set_up": "Email isn't set up yet: ScaleX's sending key or its public web address is missing, so there's nowhere for an unsubscribe link to point.",
       "no_draft": "There's no email drafted for this campaign yet.",
@@ -10500,7 +10507,7 @@
         "email": "emails aren't sent through ScaleX yet",
         "kind": "a {kind} isn't published",
         "channel": "ScaleX can't publish to {channel}: only to a Facebook Page, an Instagram account or a TikTok account you connect",
-        "connect": "connect Meta publishing on Connections to publish this to {platform}",
+        "connect": "connect Meta publishing on Connected platforms to publish this to {platform}",
         "noInstagram": "the Meta connection has no Instagram account: reconnect with its id to publish there",
         "needsMedia": "{platform} needs an image or a video, and this item has none yet",
         "png": "Instagram takes JPEG images only, and this item's image is a PNG",
@@ -10508,7 +10515,7 @@
         "zone": "the posting time can't be set: {reason}",
         "declined": "{count, plural, one {you've declined publishing # time: I've stopped proposing it} other {you've declined publishing # times: I've stopped proposing it}}",
         "passed": "its date ({date}) has passed",
-        "connectTikTok": "connect TikTok posting on Connections to publish this to TikTok",
+        "connectTikTok": "connect TikTok posting on Connected platforms to publish this to TikTok",
         "tiktokNeedsVideo": "TikTok needs a video, and this item has none yet"
       },
       "zoneReason": {
@@ -11731,11 +11738,11 @@
   },
   "mandates": {
     "meta": {
-      "title": "Firms with access"
+      "title": "Accountants and agencies"
     },
-    "kicker": "Firms with access",
-    "intro": "A firm reaches your business only with your mandate: what it may do, until when, and the engagement letter it rests on. Take it back in one tap. Everything a firm does is listed below.",
-    "none": "No firm has access to your business.",
+    "kicker": "Accountants and agencies",
+    "intro": "An accountant or an agency can help with your business here only after you say yes. You see what each one may do and until when, and you can take access back at any time.",
+    "none": "No accountant or agency has access to your business.",
     "active": "{firm}, until {date}",
     "revoked": "{firm}, taken back on {date}",
     "expired": "{firm}, ended on {date}",
@@ -11743,7 +11750,7 @@
     "revoke": "Take access back",
     "waiting": "Waiting for your answer",
     "grant": "Grant access",
-    "activity": "What firms did",
+    "activity": "What they did",
     "activityNone": "Nothing yet.",
     "activityLine": "{date}: {person} at {firm}, {what}",
     "act": {
@@ -11755,7 +11762,7 @@
     "page": {
       "title": "{firm} asks for access to {business}",
       "intro": "If you say yes, {firm} may:",
-      "until": "For {months} months, resting on the engagement letter {ref}. You can take it back at any time.",
+      "until": "For {months} months, under the engagement letter {ref}. You can take it back at any time.",
       "yes": "Grant access",
       "gone": "This link isn't open any more.",
       "failed": "That didn't work: {why}"
@@ -11836,12 +11843,12 @@
   },
   "erasure": {
     "meta": {
-      "title": "Erase this business"
+      "title": "Delete this business"
     },
-    "kicker": "Erase this business",
-    "body": "You can ask for this business and everything ScaleX holds about it to be erased. From the moment you ask, its figures leave every comparison with similar businesses; the rest is removed by a person at ScaleX, who confirms when it is done.",
-    "ask": "Ask for erasure",
-    "requested": "Erasure asked for on {date}. Its figures are already out of every comparison.",
+    "kicker": "Delete this business",
+    "body": "You can ask for this business and everything ScaleX holds about it to be deleted. From the moment you ask, its figures leave every comparison with similar businesses; the rest is removed by a person at ScaleX, who confirms when it is done.",
+    "ask": "Ask for deletion",
+    "requested": "Deletion asked for on {date}. Its figures are already out of every comparison.",
     "failed": "That didn't work: {why}"
   },
   "home": {
@@ -12036,12 +12043,6 @@
       "weeks": "{count} w",
       "horizon": "How far ahead"
     }
-  },
-  "alerts": {
-    "meta": {
-      "title": "Alerts and modules · ScaleX"
-    },
-    "title": "Where I work, and how I tell you."
   },
   "landingV2": {
     "aMonth": "{amount} a month",
@@ -12506,7 +12507,7 @@
     },
     "stopped": {
       "title": "Warning emails are off.",
-      "body": "I won’t email you warnings again. They still show in the app and on your phone, and you can switch the emails back on under <alerts>Alerts and modules</alerts>."
+      "body": "I won’t email you warnings again. They still show in the app and on your phone, and you can switch the emails back on in <alerts>Settings</alerts>."
     },
     "ask": {
       "title": "Stop warning emails?",
@@ -12543,5 +12544,10 @@
     "addLink": "Add another page",
     "removeLink": "Remove",
     "linksFull": "That's the most pages one read takes."
+  },
+  "settings": {
+    "meta": "Settings · ScaleX",
+    "team": "Who can sign in",
+    "mandates": "Who may help with your business"
   }
 }

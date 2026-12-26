@@ -520,6 +520,12 @@ optgroup {
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
 }
+.ph-kicker a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 /* The business's own name in that line (components/nav/BusinessKicker.tsx): as
    the owner wrote it, and cut when it is long so the screen's name stays. */
 .ph-biz {

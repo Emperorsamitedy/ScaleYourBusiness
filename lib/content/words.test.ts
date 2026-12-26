@@ -40,7 +40,7 @@ describe("contentWords English is what publishReadiness said before L-4c", () =>
       "ScaleX can't publish to youtube: only to a Facebook Page, an Instagram account or a TikTok account you connect",
     );
     expect(say({ code: "connect", values: { platform: "Facebook" } })).toBe(
-      "connect Meta publishing on Connections to publish this to Facebook",
+      "connect Meta publishing on Connected platforms to publish this to Facebook",
     );
     expect(say({ code: "zone", values: { reason: "the business's timezone isn't known" } })).toBe(
       "the posting time can't be set: the business's timezone isn't known",
@@ -59,7 +59,7 @@ describe("contentWords English is what publishReadiness said before L-4c", () =>
     const block = publishBlockOf(a);
     expect(r).toEqual({
       ok: false,
-      reason: "connect Meta publishing on Connections to publish this to Facebook",
+      reason: "connect Meta publishing on Connected platforms to publish this to Facebook",
     });
     expect(block).toEqual({ code: "connect", values: { platform: "Facebook" } });
     expect(block && opensConnections(block)).toBe(true);
@@ -75,7 +75,7 @@ describe("contentWords in other languages", () => {
   it("says a refusal in German, the status and the date its way", async () => {
     const de = await localeTr("de-DE", CONTENT_WORDS);
     expect(blockWords({ code: "connect", values: { platform: "Facebook" } }, de, "de-DE")).toBe(
-      "richten Sie unter Verbindungen das Veröffentlichen über Meta ein, um dies auf Facebook zu veröffentlichen",
+      "richten Sie unter „Verbundene Plattformen“ das Veröffentlichen über Meta ein, um dies auf Facebook zu veröffentlichen",
     );
     expect(blockWords({ code: "notDraft", values: { status: "failed" } }, de, "de-DE")).toBe(
       "der Status ist „fehlgeschlagen“, kein Entwurf",
@@ -107,7 +107,7 @@ describe("contentWords in other languages", () => {
   it("writes Chinese with full-width punctuation and spaces only around Latin text", async () => {
     const zh = await localeTr("zh-Hans", CONTENT_WORDS);
     expect(blockWords({ code: "connect", values: { platform: "Instagram" } }, zh, "zh-Hans")).toBe(
-      "请在“连接”中开通 Meta 发布，才能将此内容发布到 Instagram",
+      "请在“已连接的平台”中开通 Meta 发布，才能将此内容发布到 Instagram",
     );
     expect(
       blockWords({ code: "zone", values: { reason: "no country given" } }, zh, "zh-Hans"),

@@ -128,7 +128,7 @@ function Limits({ limits }: { limits: readonly string[] }) {
         {limits.map((l) => (
           <p key={l}>{l}</p>
         ))}
-        <p>{t.rich("limits.switchOff", { link: (c) => <Link href="/watch">{c}</Link> })}</p>
+        <p>{t.rich("limits.switchOff", { link: (c) => <Link href="/settings">{c}</Link> })}</p>
       </Fold>
     </section>
   );
@@ -446,7 +446,7 @@ export function TeamScreen() {
     return (
       <Frame
         title={tr("off.title")}
-        notes={<p>{t.rich("off.body", { link: (c) => <Link href="/watch">{c}</Link> })}</p>}
+        notes={<p>{t.rich("off.body", { link: (c) => <Link href="/settings">{c}</Link> })}</p>}
       />
     );
   }

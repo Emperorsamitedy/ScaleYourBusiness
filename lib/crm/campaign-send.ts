@@ -180,7 +180,7 @@ export const GATE_WORDS: Readonly<
   watching: "I'm watching your business, not changing it, so nothing sends until the watch ends.",
   labelled_undoable:
     "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
-  not_connected: "Campaign email isn't connected. Grant it on Connections first.",
+  not_connected: "Campaign email isn't connected. Grant it on Connected platforms first.",
   outbound_off:
     'Your own answer on customer consent was "no consent", so outbound email is off until your data says otherwise.',
   email_not_set_up:

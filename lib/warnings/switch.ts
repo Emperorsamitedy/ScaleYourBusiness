@@ -7,7 +7,7 @@
 // ahead, something that may run out before its next delivery) is worth one
 // email the first time it appears, and it reached only the app and the
 // Monday summary before. An explicit false is the owner's word and always
-// wins. The switch is the owner's own, on Alerts and modules.
+// wins. The switch is the owner's own, on Settings.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { stableKey } from "../core/derived-key";

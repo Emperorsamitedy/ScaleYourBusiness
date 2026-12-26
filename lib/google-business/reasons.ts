@@ -10,14 +10,15 @@ import type { Tr } from "../i18n/tr";
 
 export const GOOGLE_REASONS = {
   start_here:
-    "Start the Google sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to Google.",
+    "Start the Google sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Google.",
   signed_out: "Sign in to ScaleX first, then connect Google again.",
   owner_only: "Only an owner can grant or take back this permission. Nothing was sent to Google.",
   unavailable: "Reading reviews from Google isn't set up yet.",
   phrase: "The confirmation phrase didn't match. Type it as shown, then start again.",
   already_connected:
     "Google Business Profile is already connected. Revoke it first to connect another.",
-  start_again: "That Google sign-in expired or was already used. Start again from Connections.",
+  start_again:
+    "That Google sign-in expired or was already used. Start again from Connected platforms.",
   foreign:
     "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
   google_error: "Google sign-in didn't finish. Nothing was connected.",
@@ -27,7 +28,7 @@ export const GOOGLE_REASONS = {
     "Google didn't give ScaleX lasting access. Start again: Google asks once more, and ScaleX needs that answer.",
   no_locations:
     "Google showed ScaleX no Business Profile for that Google account. Sign in with the account that manages your profile, then try again.",
-  google_auth: "Google didn't accept the sign-in. Start again from Connections.",
+  google_auth: "Google didn't accept the sign-in. Start again from Connected platforms.",
   google_permission:
     "Google says ScaleX isn't allowed to read Business Profiles yet. Nothing was connected.",
   google_busy:

@@ -8,18 +8,19 @@
 
 export const TIKTOK_REASONS = {
   start_here:
-    "Start the TikTok sign-in from ScaleX's Connections screen, with the button there. Nothing was sent to TikTok.",
+    "Start the TikTok sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to TikTok.",
   signed_out: "Sign in to ScaleX first, then connect TikTok again.",
   owner_only: "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
   unavailable: "TikTok Ads isn't set up yet.",
   phrase: "The confirmation phrase didn't match. Type it as shown, then start again.",
   already_connected: "TikTok is already connected. Revoke it first to connect again.",
-  start_again: "That TikTok sign-in expired or was already used. Start again from Connections.",
+  start_again:
+    "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
   foreign:
     "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
   tiktok_error: "TikTok sign-in didn't finish. Nothing was connected.",
   scope:
-    "TikTok didn't grant exactly the permissions ScaleX asks for. Check the app's Scope of permission against the list on Connections, then try again.",
+    "TikTok didn't grant exactly the permissions ScaleX asks for. Check the app's Scope of permission against the list on Connected platforms, then try again.",
   no_advertisers:
     "TikTok showed ScaleX no ad account for that sign-in. Sign in with the TikTok login that runs your ads, then try again.",
   tiktok_auth:

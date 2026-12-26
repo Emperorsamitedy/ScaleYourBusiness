@@ -176,7 +176,7 @@ export class InstagramLoginError extends ExecutionConnectionError {
 }
 
 const START_AGAIN =
-  "That Instagram sign-in expired or was already used. Start again from Connections.";
+  "That Instagram sign-in expired or was already used. Start again from Connected platforms.";
 
 /* ── state ─────────────────────────────────────────────────────────── */
 

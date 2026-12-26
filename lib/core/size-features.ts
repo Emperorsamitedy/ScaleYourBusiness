@@ -49,7 +49,7 @@ export const SIZE_FEATURES = {
     bands: EVERY,
     reason: "Home answers what needs you today; every owner has a today.",
   },
-  "nav.alerts": {
+  "nav.settings": {
     bands: EVERY,
     reason: "How ScaleX tells you, and where it works, is a choice at every size.",
   },

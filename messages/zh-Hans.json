@@ -64,7 +64,7 @@
       "pipeline": "企业交易",
       "support": "消息",
       "factsheet": "事实表",
-      "connections": "连接",
+      "connections": "已连接的平台",
       "mode": "Lex 的工作方式",
       "history": "历史记录",
       "team_access": "团队权限",
@@ -73,12 +73,12 @@
       "ladder": "Lex 可以做什么",
       "statement": "月度对账单",
       "billing": "方案与账单",
-      "mandates": "有访问权限的事务所",
+      "mandates": "会计和代理机构",
       "partner": "合作伙伴控制台",
-      "erasure": "删除这家企业",
+      "erasure": "删除此企业",
       "home": "首页",
-      "alerts": "提醒与模块",
-      "grow": "全部工具"
+      "grow": "全部工具",
+      "settings": "设置"
     },
     "count": {
       "paused": "{count} 个已暂停",
@@ -237,7 +237,7 @@
       "headline": "请选择您的语言和货币。"
     },
     "yourLanguage": "您的语言",
-    "businessLanguage": "您企业的语言",
+    "businessLanguage": "面向客户的语言",
     "businessLanguageHelp": "您的客户将阅读的内容：客户支持回复、电子邮件和评价回复。",
     "currency": "货币",
     "currencyHelp": "该企业的所有数字均以这种货币显示。不会进行任何换算：已记录的金额保留其录入时的货币。",
@@ -250,7 +250,6 @@
     "badCurrency": "我不认识这种货币。",
     "settings": {
       "title": "语言和货币",
-      "you": "您",
       "business": "此企业",
       "saveBusiness": "为企业保存"
     }
@@ -604,7 +603,7 @@
       "shadow": "影子账本",
       "outcomes": "结果",
       "rules": "常设规则",
-      "connections": "连接",
+      "connections": "已连接的平台",
       "notBuilt": "尚未构建",
       "print": "打印 / PDF"
     },
@@ -980,7 +979,7 @@
       },
       "empty": {
         "nothing": "暂时没有可绘制的内容。",
-        "connections": "前往“连接”",
+        "connections": "前往“已连接的平台”",
         "would": "连接之后，我会算出钱在哪些地方流失："
       },
       "weekOf": "{day} 当周",
@@ -1411,7 +1410,7 @@
       "nothing": "暂时没有可读取的内容",
       "thinRule": "天数太少，无法判断：最近 {of} 天中记录不足 {min} 天，所以 Lex 还不知道什么是正常水平。",
       "driftRule": "上升或下降：连续 {days} 天或更久超出正常范围。Lex 会记下来，但在观察期间不会因此做任何改动。",
-      "connect": "连接您的收款、收银机或网店、分析工具或广告，它们所含的每个企业整体数字每天都会在这里读取。<a>连接</a>",
+      "connect": "连接您的收款、收银机或网店、分析工具或广告，它们所含的每个企业整体数字每天都会在这里读取。<a>已连接的平台</a>",
       "noDaily": "您的连接中还没有每日数字。它们会在下一次同步时到来。",
       "col": {
         "from": "读取自",
@@ -1453,18 +1452,15 @@
       "teamLink": "查看团队页面"
     },
     "summary": {
-      "label": "每周邮件",
-      "title": "每周一的摘要",
-      "switch": "每周给我发邮件",
+      "title": "每周摘要",
+      "switch": "通过邮件给我发送每周摘要",
       "signUp": "注册后，它会发送到您用于登录的邮箱地址。",
-      "off": "已关闭。不会发送任何邮件；所有内容都保留在此页面上。",
+      "off": "已关闭。不会发送每周摘要。",
       "notDecided": "在决定“Lex 的工作方式”之后开始发送。",
-      "noEmail": "此服务器尚未设置电子邮件，因此不会发送。",
+      "noEmail": "邮件功能暂不可用，因此不会发送任何内容。",
       "lastSent": "上次发送于 {date}。",
-      "first": "第一封会在下一次周一检查时发出。",
       "warningsSwitch": "提醒出现当天发邮件给我",
-      "warningsWhy": "当未来几周资金首次显得吃紧，或您卖的某样东西可能在下次到货前卖完时，发一封邮件。",
-      "warningsOff": "已关闭。提醒只显示在应用内和周一的邮件中。",
+      "warningsOff": "已关闭。提醒只显示在应用内和每周摘要中。",
       "channel": {
         "legend": "发送方式",
         "email": "邮件",
@@ -1479,13 +1475,22 @@
         "on": "自 {date} 起，WhatsApp 消息发送到 {number}。",
         "withdraw": "停止 WhatsApp",
         "forget": "停止并删除我的号码",
-        "none": "尚未提供号码，因此不会向 WhatsApp 发送任何内容。",
-        "notSetUp": "此服务器尚未设置 WhatsApp。需要：{keys}。",
+        "none": "添加手机号码，也可以在 WhatsApp 上接收通知。",
+        "notSetUp": "WhatsApp 暂不可用，因此不会向其发送任何内容。",
         "invalid": "这不是完整的国际号码。请以加号和国家代码开头。",
         "changed": "页面打开期间此文字已更改。请刷新并重新阅读。",
         "notYours": "只有接收摘要的人才能提供 WhatsApp 号码。",
-        "needsYes": "在下方提供号码并同意之前，不会向 WhatsApp 发送任何内容。",
-        "failed": "未能保存。请重试。"
+        "needsYes": "在您于下方提供号码并同意之前，不会向 WhatsApp 发送任何内容。",
+        "failed": "未能保存。请重试。",
+        "only": "目前只会发送每周摘要。"
+      },
+      "next": "{day, select, sunday {每周日} other {每周一}}发送，下一次在{days, plural, =0 {今天} =1 {明天} other { # 天后}}。",
+      "warningsWhen": "出现以下情况时您会收到：",
+      "warning": {
+        "cash_warning": "未来几周资金可能吃紧",
+        "stock_warning": "某件商品可能在下次到货前卖完",
+        "goal_alert": "某个目标连续三周偏离计划",
+        "season_warning": "两到三周后将进入旺季或淡季"
       }
     },
     "signedOut": {
@@ -1509,39 +1514,38 @@
       "learned": "Lex 已经了解了您的企业"
     },
     "notes": {
-      "none": "目前没有读取任何连接，所以 Lex 没有可观察的内容。<a>连接</a>",
+      "none": "目前没有读取任何连接，所以 Lex 没有可观察的内容。<a>已连接的平台</a>",
       "changes": "{count, plural, other {目前已做出 # 项更改，每一项都经过您的同意。}}"
     },
     "alerts": {
-      "label": "手机提醒",
-      "title": "有事项等待时，用几个字提醒您",
-      "lede": "当有新事项等待您同意时，您的手机会收到几个字的提醒：绝不包含数字、姓名或地址，因为锁屏是公开的。点按提醒会打开该提案，您在提案卡片上做决定，而绝不在提醒上决定。{from} 到 {to} 之间不会发送，每天最多一条。",
+      "label": "手机通知",
+      "lede": "有新事项等待您同意时，您的手机会收到通知。{from} 到 {to} 之间不会发送，每天最多一条。",
       "status": {
-        "signIn": "请在此设备上登录以开启提醒。",
-        "noKeys": "此服务器暂时无法发送手机提醒：其密钥尚未设置。",
+        "signIn": "请在此设备上登录以开启通知。",
+        "noKeys": "手机通知暂不可用。",
         "iphoneTab": "请先把 ScaleX 添加到主屏幕，然后在那里开启。在 Safari 中：点按“分享”，再点按“添加到主屏幕”（iOS {version} 或更高版本）。",
-        "unsupported": "此浏览器无法接收提醒。在 iPhone 上，请先把 ScaleX 添加到主屏幕，然后在那里开启。",
-        "denied": "此浏览器的设置中已阻止 ScaleX 的提醒。请在那里允许，然后再开启。",
+        "unsupported": "此浏览器无法接收通知。在 iPhone 上，请先把 ScaleX 添加到主屏幕，然后在那里开启。",
+        "denied": "此浏览器的设置中已阻止 ScaleX 的通知。请在那里允许，然后再开启。",
         "on": "此设备已开启。"
       },
       "switchOn": "为此设备开启",
       "thisDevice": "此设备",
       "onSince": "自 {date} 起开启",
-      "lastAlert": "上次提醒 {date}",
+      "lastAlert": "上次通知 {date}",
       "remove": "移除",
       "test": "发送测试",
       "noPermission": "未开启：浏览器没有授予权限。",
-      "switchedOn": "已开启。有新事项等待您同意时，此设备会收到几个字的提醒。",
+      "switchedOn": "已开启。有新事项等待您同意时，此设备会收到通知。",
       "notSwitchedOn": "未开启：{error}。",
       "refused": "未开启：此浏览器拒绝了推送注册。请稍后重试。",
-      "removed": "已移除：{device} 不会再收到提醒。",
+      "removed": "已移除：{device} 不会再收到通知。",
       "notRemoved": "未移除：{error}。",
       "tested": "测试：{results}。",
       "notTested": "未发送测试：{error}。",
-      "ourSide": "我们这边出了点问题"
+      "ourSide": "我们这边出了点问题",
+      "how": "通知中绝不显示数字、姓名或地址，因为锁屏谁都能看到。点按即可打开等待的事项，由您在那里决定。提醒和值得了解的评价也以同样方式送达，并计入每天的一条。"
     },
-    "moved": "每周摘要、手机提醒和模块开关已移至设置。",
-    "movedLink": "提醒与模块",
+    "moved": "每周摘要、手机通知和模块都在“<a>设置</a>”中。",
     "lede": "在最初几周，Lex 只观察您的数字，先弄清一周的正常情况，再提出任何更改建议。没有您的同意，您的企业不会有任何改动。",
     "plain": {
       "rose": "{noun}上升：{date} 为 {actual}，比每周同一天的通常水平高 {pct}%，{days, plural, other {连续 # 天}}。",
@@ -2085,7 +2089,7 @@
   },
   "connections": {
     "meta": {
-      "title": "连接 · ScaleX"
+      "title": "已连接的平台 · ScaleX"
     },
     "tabs": {
       "label": "本页的各部分",
@@ -2097,13 +2101,13 @@
     "unreachable": "我无法连接服务器。请重试。",
     "error": {
       "title": "连接未能加载。",
-      "label": "连接",
+      "label": "已连接的平台",
       "cardTitle": "出了点问题。",
       "body": "加载您的连接时出了点问题。请刷新页面重试。"
     },
     "signedOut": {
       "title": "登录后即可连接您的数字。",
-      "cardTitle": "连接属于您的账户。",
+      "cardTitle": "已连接的平台属于您的账户。",
       "body": "支付账户、收银机或网店、广告账户都会连接到您的账户，而不只是这个浏览器。",
       "signIn": "登录"
     },
@@ -2759,20 +2763,20 @@
       "allowConnect": "允许并连接",
       "youCancelled": "您取消了 Facebook 登录。没有连接任何内容。",
       "reason": {
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Facebook 登录。没有向 Meta 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 Facebook 登录。没有向 Meta 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 Meta。",
         "owner_only": "只有所有者才能授予或收回写入权限。没有向 Meta 发送任何内容。",
         "unavailable": "Facebook 登录暂不可用。请改用您自己的 Meta 应用。",
         "provider": "ScaleX 不提供这种 Meta 连接。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "这个 Meta 连接已经接通。请先断开它。",
-        "start_again": "这次 Facebook 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 Facebook 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Facebook 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "meta_error": "Facebook 登录没有完成。没有连接任何内容。",
         "no_pages": "对于这个 Facebook 账户，Meta 没有向 ScaleX 显示任何公共主页。请在 Meta 的对话框中，选择您希望 ScaleX 发布到的公共主页（及其 Instagram 账户），然后重试。还没有公共主页？本页面上的设置指南会告诉您要填写什么。",
         "no_ad_accounts": "对于这个 Facebook 账户，Meta 没有向 ScaleX 显示任何广告账户。请在 Meta 的对话框中，选择您希望 ScaleX 管理的广告账户，然后重试。",
-        "meta_auth": "Facebook 登录没有完成：Meta 没有接受这次登录。请从“连接”重新开始。",
-        "meta_permission": "Facebook 登录没有完成：Meta 表示 ScaleX 无权执行该操作。请检查“连接”中列出的权限，然后重新开始。",
+        "meta_auth": "Facebook 登录没有完成：Meta 没有接受这次登录。请从“已连接的平台”重新开始。",
+        "meta_permission": "Facebook 登录没有完成：Meta 表示 ScaleX 无权执行该操作。请检查“已连接的平台”中列出的权限，然后重新开始。",
         "meta_busy": "Facebook 登录没有完成：Meta 繁忙或没有响应。没有连接任何内容。请过几分钟再试。",
         "meta_refused": "Facebook 登录没有完成：Meta 拒绝了它。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
@@ -2913,19 +2917,19 @@
       "signIn": "使用 Google 登录并允许回复和营业时间",
       "nothingWritten": "连接会记录您的同意，并每天读取一次您的评价。只有在您批准了那项具体更改之后，ScaleX 才会发布回复或修改您的营业时间，商家信息的其他内容一概不改。",
       "reason": {
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Google 登录。没有向 Google 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 Google 登录。没有向 Google 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 Google。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Google 发送任何内容。",
         "unavailable": "从 Google 读取评价尚未设置。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "Google 商家资料已经连接。请先撤销它，再连接另一个。",
-        "start_again": "这次 Google 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 Google 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Google 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "google_error": "Google 登录没有完成。没有连接任何内容。",
         "scope": "Google 没有恰好授予 ScaleX 申请的那一项权限。请在 Google 的页面上允许商家资料权限，然后重试。",
         "no_refresh": "Google 没有给 ScaleX 长期访问权限。请重新开始：Google 会再询问一次，ScaleX 需要这个回答。",
         "no_locations": "对于这个 Google 账户，Google 没有向 ScaleX 显示任何商家资料。请使用管理您商家资料的账户登录，然后重试。",
-        "google_auth": "Google 没有接受这次登录。请从“连接”重新开始。",
+        "google_auth": "Google 没有接受这次登录。请从“已连接的平台”重新开始。",
         "google_permission": "Google 表示 ScaleX 尚无权读取商家资料。没有连接任何内容。",
         "google_busy": "Google 繁忙或没有响应。没有连接任何内容。请过几分钟再试。",
         "google_refused": "Google 拒绝了这次登录。没有连接任何内容。",
@@ -3101,13 +3105,13 @@
       "signIn": "使用 TikTok 登录并允许发布",
       "nothingWritten": "在您批准成品视频并选择谁能看到之前，不会发布任何东西。ScaleX 只读取您 TikTok 资料的名称和您公开视频的数据。",
       "reason": {
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 TikTok 登录。没有向 TikTok 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 TikTok 登录。没有向 TikTok 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 TikTok。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "发布到 TikTok 尚未设置。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "发布到 TikTok 已经连接。请先撤销它，再连接另一个账户。",
-        "start_again": "这次 TikTok 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "tiktok_error": "TikTok 登录没有完成。没有连接任何内容。",
         "scope": "TikTok 没有恰好授予 ScaleX 申请的权限。请在 TikTok 的页面上允许列出的所有项目，然后重试。",
@@ -3175,16 +3179,16 @@
       "yesRevoke": "是的，撤销",
       "revoke": "撤销",
       "reason": {
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 TikTok 登录。没有向 TikTok 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 TikTok 登录。没有向 TikTok 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 TikTok。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "TikTok Ads 尚未设置。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "TikTok 已经连接。请先撤销，再重新连接。",
-        "start_again": "这次 TikTok 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "tiktok_error": "TikTok 登录未完成。没有连接任何内容。",
-        "scope": "TikTok 授予的权限与 ScaleX 要求的不完全一致。请将应用的“Scope of permission”与“连接”页面上的清单核对后重试。",
+        "scope": "TikTok 授予的权限与 ScaleX 要求的不完全一致。请将应用的“Scope of permission”与“已连接的平台”页面上的清单核对后重试。",
         "no_advertisers": "TikTok 没有为这次登录向 ScaleX 显示任何广告账户。请用投放您广告的 TikTok 账号登录，然后重试。",
         "tiktok_auth": "TikTok 没有接受这次登录。如果 TikTok 仍在审核 ScaleX 的应用，请等待其通过；否则请重新开始。",
         "tiktok_permission": "TikTok 表示 ScaleX 的应用无权读取该广告账户。没有连接任何内容。",
@@ -3232,15 +3236,15 @@
         "managers_only": "该 Google 账户只能访问经理账户。ScaleX 连接的是广告账户本身：请让您的 Google 账户能够访问它，然后重试。",
         "access_level": "Google 尚未批准 ScaleX 将 Google Ads 访问用于真实广告账户。没有连接任何内容。",
         "google_permission": "Google 表示 ScaleX 无权访问该 Google Ads 账户。没有连接任何内容。",
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Google 登录。没有向 Google 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 Google 登录。没有向 Google 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 Google。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Google 发送任何内容。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
-        "start_again": "这次 Google 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 Google 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Google 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "google_error": "Google 登录没有完成。没有连接任何内容。",
         "no_refresh": "Google 没有给 ScaleX 长期访问权限。请重新开始：Google 会再询问一次，ScaleX 需要这个回答。",
-        "google_auth": "Google 没有接受这次登录。请从“连接”重新开始。",
+        "google_auth": "Google 没有接受这次登录。请从“已连接的平台”重新开始。",
         "google_busy": "Google 繁忙或没有响应。没有连接任何内容。请过几分钟再试。",
         "google_refused": "Google 拒绝了这次登录。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
@@ -3297,13 +3301,13 @@
       "nothingWritten": "在您批准之前不会发布任何内容。ScaleX 只读取该账户的名称和编号。",
       "readback": "为了识别该账户并保持登录有效，同一次登录还会读取：",
       "reason": {
-        "start_here": "请从 ScaleX 的“连接”页面，用那里的按钮开始 Instagram 登录。没有向 Instagram 发送任何内容。",
+        "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 Instagram 登录。没有向 Instagram 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次使用 Instagram 登录。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Instagram 发送任何内容。",
         "unavailable": "Instagram 登录尚未设置。",
         "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "Instagram 已经登录。请先断开它，再使用另一个账户。",
-        "start_again": "这次 Instagram 登录已过期或已被使用。请从“连接”重新开始。",
+        "start_again": "这次 Instagram 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Instagram 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "instagram_error": "Instagram 登录没有完成。没有连接任何内容。",
         "scope": "Instagram 没有恰好授予 ScaleX 申请的权限。请在 Instagram 的页面上允许列出的所有项目，然后重试。",
@@ -3312,6 +3316,10 @@
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Instagram 登录没有完成。没有连接任何内容。"
       }
+    },
+    "group": {
+      "social": "社交媒体",
+      "other": "其他平台"
     }
   },
   "landing": {
@@ -3659,7 +3667,7 @@
     },
     "stopped": {
       "title": "每周摘要已关闭。",
-      "body": "我不会再通过邮件发送它。它报告过的所有内容仍在您的“<watch>观察</watch>”页面上，您也可以在那里重新开启。"
+      "body": "我不会再通过邮件发送它。它报告过的所有内容仍在您的“<watch>观察</watch>”页面上，您可以在“<settings>设置</settings>”中重新开启。"
     },
     "ask": {
       "title": "停止每周摘要邮件？",
@@ -3840,7 +3848,7 @@
     "failedBody": "我们这边出了问题。请刷新页面重试。",
     "reading": "正在读取您的购物车…",
     "connect": "连接您的 Shopify 网店，我每次同步都会读取其中未完成的结账。",
-    "connections": "连接",
+    "connections": "已连接的平台",
     "measured": "已测量",
     "notYet": "尚未",
     "waitingForYou": "等待您处理",
@@ -4319,7 +4327,7 @@
     },
     "foot": {
       "waiting": "等待您处理",
-      "connections": "连接",
+      "connections": "已连接的平台",
       "history": "历史记录",
       "unconnected": "还没有任何连接测量{metric}。连接一个后，它的历史数据会填充图表和起始点。",
       "unchecked": "每周检查会在周一读取每个可测量的目标。"
@@ -4474,7 +4482,7 @@
       "title": "这需要什么",
       "body": "访谈中的营业时间、您的时区，以及来自已连接的收银机、支付账户或网店的每小时刷卡销售数据。"
     },
-    "connections": "连接",
+    "connections": "已连接的平台",
     "week": {
       "titleAll": "您每周的 {count, number} 个营业小时，逐小时展示。",
       "titlePay": "您每周的全部 {count, number} 个营业小时都能覆盖自身成本。",
@@ -4565,7 +4573,7 @@
     },
     "seasons": {
       "nothing": "尚无测量数据",
-      "noData": "{connect}。我只根据您自己的历史数据来读取季节规律。<link>连接</link>"
+      "noData": "{connect}。我只根据您自己的历史数据来读取季节规律。<link>已连接的平台</link>"
     },
     "tooLittle": {
       "label": "现有的数据有多少 · {source}",
@@ -4655,7 +4663,7 @@
       "emptyBody": "连接 Shopify 或 WooCommerce，我会记录每个订单包含哪些产品；或者导入您的预约，我会把每位客户的到访归组。",
       "withoutLines": "{names} 记录的是付款，而不是产品，所以无法说明哪些东西一起出现。"
     },
-    "connections": "连接",
+    "connections": "已连接的平台",
     "held": "建议是给您的一份草稿：两件商品都按原价，没有折扣。Lex 不会改变您的网店或结账流程。组合由您自己设置。",
     "waiting": "等待您处理",
     "title": {
@@ -4970,7 +4978,7 @@
       "posting": "正在发布…",
       "postNote": "ScaleX 会在这条评价下发布与此完全一致的文字，结尾带有“Written with AI assistance.”，如果您改变主意，还可以撤回。",
       "notGoogle": "ScaleX 无法在 {site} 上发布：它在那里没有回复的途径。请复制后自行发布。",
-      "reconnect": "如需让 ScaleX 在 Google 上发布回复，请在“连接”中重新连接 Google 商家资料。",
+      "reconnect": "如需让 ScaleX 在 Google 上发布回复，请在“已连接的平台”中重新连接 Google 商家资料。",
       "postState": {
         "waiting": "已批准。实际更改开启后，首次运行时会发布到 Google。",
         "posted": "已发布到 Google。",
@@ -4996,8 +5004,8 @@
       "readingFor": "正在读取您在 {location} 的 Google 评价",
       "readDirectly": "直接读取您的 Google 评价",
       "notSetUpTitle": "从 Google 读取尚未设置",
-      "manage": "在“连接”中管理或撤销",
-      "connect": "在“连接”中连接",
+      "manage": "在“已连接的平台”中管理或撤销",
+      "connect": "在“已连接的平台”中连接",
       "connected": "ScaleX 每天读取一次您的评价，并把新评价归档到这里，与您转发的评价放在一起。通过两种方式到达的同一条评价只列出一次。",
       "lastRead": "上次读取于 {day}。",
       "before": "开始使用之前",
@@ -5175,7 +5183,7 @@
       "failed": "假设定价未能加载。",
       "empty": {
         "title": "您的资料中还没有任何定价。",
-        "body": "<ask>列出您销售的内容及其价格</ask>，或在<conn>连接</conn>中导入您的预约，这里就会填好。"
+        "body": "<ask>列出您销售的内容及其价格</ask>，或在<conn>已连接的平台</conn>中导入您的预约，这里就会填好。"
       },
       "noPrice": "您的资料中还没有 {name} 的价格。",
       "pickItem": "选择一个要重新定价的产品或服务。",
@@ -5375,9 +5383,9 @@
       "working": "正在整理选项",
       "emptyLabel": "卖不动的商品",
       "nothingSlow": "没有动销慢的商品",
-      "connect": "在“连接”中连接您的网店，我每次同步都会读取它的库存；或者在下方导入库存文件。",
+      "connect": "在“已连接的平台”中连接您的网店，我每次同步都会读取它的库存；或者在下方导入库存文件。",
       "allSelling": "我读取的每件商品都在 {stuckDays} 天内有过销售，且可售天数不足 {slowDays} 天。",
-      "connections": "连接",
+      "connections": "已连接的平台",
       "plainTitle": "卖不动：压着 {amount}",
       "plainSrc": "您为不动的库存付出的钱。",
       "lineSlow": "现有 {onHand, number} 件，最近三个月卖出 {sold, number} 件：大约够卖 {months, plural, other {# 个月}}。",
@@ -5933,7 +5941,7 @@
     "action": {
       "decide": "在队列中决定",
       "reconnect": "重新连接",
-      "connections": "连接"
+      "connections": "已连接的平台"
     },
     "fine": {
       "on": "此页面不会发布任何内容。每一项都只有在队列中得到它自己的同意后，才会在其时间由执行程序发出；紧急停止可以叫停它，“撤回”可以再次删除它。",
@@ -7299,14 +7307,14 @@
     "aside": "岗位与工时 · 绝不针对个人",
     "limits": {
       "head": "按岗位，绝不针对个人",
-      "switchOff": "团队模块由您决定是否关闭，可在<link>观察</link>中关闭。"
+      "switchOff": "您可以在“<link>设置</link>”中关闭团队模块。"
     },
     "refused": {
       "readyOn": "如果数据持续进来，大约在 {day} 前后可以就绪。",
       "title": "目前的数据还不足以解读",
       "can": "我能做到",
       "cannot": "我暂时还做不到",
-      "history": "已有 {history, plural, other {# 天}}的历史数据；我至少需要 {needed}。<link>连接</link>"
+      "history": "已有 {history, plural, other {# 天}}的历史数据；我至少需要 {needed}。<link>已连接的平台</link>"
     },
     "roles": {
       "label": "岗位",
@@ -7368,7 +7376,7 @@
     "loading": "正在读取本周的人手覆盖…",
     "off": {
       "title": "团队模块已关闭。",
-      "body": "除非您开启，否则它会一直保持关闭；开关位于<link>观察</link>中的“模块”下。开启后，它会按岗位和小时，解读本周何时需要更多人手、何时人手多于所需，而绝不涉及任何个人的信息。"
+      "body": "除非您开启，否则它会一直保持关闭；开关位于“<link>设置</link>”中的“模块”下。开启后，它会按岗位和小时，解读本周何时需要更多人手、何时人手多于所需，而绝不涉及任何个人的信息。"
     },
     "how": "运作方式",
     "why": "为什么？"
@@ -7384,7 +7392,7 @@
       "import": "您从 {platform} 导出的预约",
       "importPlain": "您导出的预约"
     },
-    "noBookings": "尚未读取任何预约，因此没有可按人员显示的内容。请在<link>连接</link>中导入预约导出文件。",
+    "noBookings": "尚未读取任何预约，因此没有可按人员显示的内容。请在<link>已连接的平台</link>中导入预约导出文件。",
     "none": "这四周内没有任何预约记有人员。当您的预约导出文件包含员工列（团队成员、发型师、技师）时，每个人自己的数据会显示在这里。",
     "unattributed": "这四周内有 {count, plural, other {# 个预约}}没有记录任何人，或记录的是您已移除的人。它们只计入企业的数据。",
     "sales": "按人员的销售：您的销售来源都没有记录由谁完成销售，因此没有可显示的内容。",
@@ -7445,7 +7453,6 @@
     "title": "{count, plural, =1 {只有您可以在这里登录。} other {有 # 人可以在这里登录。}}",
     "youAre": "您是{role, select, owner {所有者} manager {经理} other {查看者}}",
     "members": {
-      "label": "团队",
       "title": "谁可以登录",
       "person": "成员",
       "role": "角色",
@@ -7461,7 +7468,6 @@
       "takeOff": "移出团队"
     },
     "invites": {
-      "label": "邀请",
       "title": "等待加入",
       "none": "没有待处理的邀请。",
       "ranOut": "已于 {day} 过期",
@@ -7485,7 +7491,6 @@
       "copied": "已复制。"
     },
     "roles": {
-      "label": "角色",
       "title": "每个角色能做什么"
     },
     "roleMeans": {
@@ -7494,7 +7499,6 @@
       "viewer": "可以查看一切，也可以按下停止。不能更改任何东西。"
     },
     "another": {
-      "label": "另一家企业",
       "title": "经营不止一家企业？",
       "body": "用同一个邮箱添加另一家企业。每一家都有自己的访谈、自己的团队和自己的账单；您可以在菜单中切换。",
       "add": "添加另一家企业"
@@ -7736,8 +7740,8 @@
       "reopen": "您重新打开了诊断所依据的某个核心回答"
     },
     "module": {
-      "analytics": "没有测量，观察模式就什么也看不见：分析正是它用来观察的工具。",
-      "team": "团队：当一周需要更多人手，或人手多于所需时，按岗位和时段提示；并且仅向所有者显示每个人在预约中的自身数据。它从不对任何人打分或排名，也从不就某个人提出任何建议。除非您开启，否则保持关闭。"
+      "analytics": "分析始终开启：Lex 通过它了解您的企业。",
+      "team": "团队：按岗位和时段显示何时需要更多或更少人手。每个人在预约中的数据只有所有者能看到。它从不对任何人打分或排名，也从不就某个人提出任何建议。除非您开启，否则保持关闭。"
     },
     "data": {
       "payments": "收款",
@@ -7806,7 +7810,10 @@
       "shopBundle": "已在 Shopify 中创建组合“{title}”，价格为 {price}，即两件商品的全价。",
       "shopMarkdown": "已在 Shopify 中将“{title}”降价 {share}%；原价显示为对比价。",
       "lapsedPost": "我没有发布它：原定日期是 {day}。如果仍然合适，请重新提出。",
-      "lapsedChange": "我没有做这项更改：您在 {day} 批准了它，而其依据的数字现在已超过 {max} 天。没有更改任何内容；需要用最新数字重新提出。"
+      "lapsedChange": "我没有做这项更改：您在 {day} 批准了它，而其依据的数字现在已超过 {max} 天。没有更改任何内容；需要用最新数字重新提出。",
+      "summaryEmail": "本周摘要已通过邮件发送给您。",
+      "summaryWhatsapp": "本周摘要已通过 WhatsApp 发送给您。",
+      "summaryBoth": "本周摘要已通过邮件和 WhatsApp 发送给您。"
     },
     "found": {
       "none": "上面没有价格",
@@ -8883,7 +8890,7 @@
       },
       "ads": {
         "thisCampaign": "这项营销活动",
-        "metaNeeds": "您的 Meta 广告账户，在“连接”中连接",
+        "metaNeeds": "您的 Meta 广告账户，在“已连接的平台”中连接",
         "typedSource": "您在这里输入的预算",
         "typedNeeds": "您设想的每日预算",
         "newSpendFormula": "每天 {daily} × {days} 天",
@@ -10096,7 +10103,7 @@
       "no_mode_decision": "关于我如何与您的企业合作，还没有做出决定，所以什么都不会发送。",
       "watching": "我在观察您的企业，而不是改变它，所以在观察期结束前什么都不会发送。",
       "labelled_undoable": "这个营销活动被批准为可以撤销的操作，但已发送的邮件无法撤回。请在队列中拒绝它，然后重新提议。",
-      "not_connected": "营销活动邮件尚未连接。请先在“连接”页面授权。",
+      "not_connected": "营销活动邮件尚未连接。请先在“已连接的平台”页面授权。",
       "outbound_off": "您自己关于客户同意的回答是“不同意”，所以在您的数据显示不同之前，营销邮件保持关闭。",
       "email_not_set_up": "邮件尚未设置：缺少 ScaleX 的发送密钥或其公开网址，退订链接无处可指。",
       "no_draft": "这个营销活动还没有起草邮件。",
@@ -10331,7 +10338,7 @@
         "shape": "{provider}：列表返回的格式 ScaleX 无法读取"
       },
       "metaLogin": {
-        "startAgain": "这次 Facebook 登录已过期或已被使用。请从“连接”重新开始。",
+        "startAgain": "这次 Facebook 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "noPending": "没有等待中的 Facebook 登录，或者它已过期。请再次使用 Facebook 登录。",
         "foreign": "这次 Facebook 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "phraseNoMatch": "确认短语不匹配。请重新开始。",
@@ -10343,8 +10350,8 @@
         "pickAd": "请从列出的广告账户中选择一个。"
       },
       "meta": {
-        "auth": "我无法连接到 Meta：{why}。请在“连接”中重新连接，我会从中断的地方继续。",
-        "permission": "Meta 表示 ScaleX 无权执行该操作：某项权限已被移除，或者公共主页或账户没有分配给该连接。请按“连接”中列出的权限重新连接。",
+        "auth": "我无法连接到 Meta：{why}。请在“已连接的平台”中重新连接，我会从中断的地方继续。",
+        "permission": "Meta 表示 ScaleX 无权执行该操作：某项权限已被移除，或者公共主页或账户没有分配给该连接。请按“已连接的平台”中列出的权限重新连接。",
         "pageLimit": "Meta 对此公共主页的限额暂时用完了。没有丢失任何内容，我会在暂停后重试。",
         "rateLimit": "Meta 要求 ScaleX 放慢速度。没有丢失任何内容，我会在暂停后重试。",
         "unavailablePublished": "Meta 刚才没有响应。没有发布任何内容，我会重试。",
@@ -10500,7 +10507,7 @@
         "email": "ScaleX 目前还不发送邮件",
         "kind": "此类内容（{kind}）不会发布",
         "channel": "ScaleX 无法发布到 {channel}，只能发布到您连接的 Facebook 主页、Instagram 账户或 TikTok 账户",
-        "connect": "请在“连接”中开通 Meta 发布，才能将此内容发布到 {platform}",
+        "connect": "请在“已连接的平台”中开通 Meta 发布，才能将此内容发布到 {platform}",
         "noInstagram": "此 Meta 连接没有 Instagram 账户，请带上其 ID 重新连接后再在那里发布",
         "needsMedia": "{platform} 需要一张图片或一段视频，而此内容还没有",
         "png": "Instagram 只接受 JPEG 图片，而此内容的图片是 PNG",
@@ -10508,7 +10515,7 @@
         "zone": "无法设定发布时间：{reason}",
         "declined": "{count, plural, other {您已拒绝发布 # 次，我已不再提议}}",
         "passed": "其日期（{date}）已过",
-        "connectTikTok": "请在“连接”中开通发布到 TikTok，才能将此内容发布到 TikTok",
+        "connectTikTok": "请在“已连接的平台”中开通发布到 TikTok，才能将此内容发布到 TikTok",
         "tiktokNeedsVideo": "TikTok 需要一段视频，而此内容还没有"
       },
       "zoneReason": {
@@ -11731,31 +11738,31 @@
   },
   "mandates": {
     "meta": {
-      "title": "有访问权限的事务所"
+      "title": "会计和代理机构"
     },
-    "kicker": "有访问权限的事务所",
-    "intro": "事务所只有在获得你的委托后才能访问你的企业：可以做什么、到何时为止、依据哪份委托协议。一键即可收回。事务所所做的一切都列在下方。",
-    "none": "没有事务所可以访问你的企业。",
+    "kicker": "会计和代理机构",
+    "intro": "只有在您同意之后，会计或代理机构才能在这里协助您的企业。您可以看到每一方能做什么、到何时为止，并可随时收回权限。",
+    "none": "没有会计或代理机构可以访问您的企业。",
     "active": "{firm}，至 {date}",
     "revoked": "{firm}，已于 {date} 收回",
     "expired": "{firm}，已于 {date} 结束",
     "evidence": "委托协议：{ref}",
     "revoke": "收回访问权限",
-    "waiting": "等待你的答复",
+    "waiting": "等待您的答复",
     "grant": "授予访问权限",
-    "activity": "事务所做了什么",
+    "activity": "他们做了什么",
     "activityNone": "暂无。",
     "activityLine": "{date}：{firm} 的 {person}，{what}",
     "act": {
       "approve": "批准了一项建议",
       "commentary": "写了一条评论",
-      "nudge": "请你连接某个系统",
+      "nudge": "请您连接某个系统",
       "report": "打开了带有其名称的报告"
     },
     "page": {
       "title": "{firm} 请求访问企业 {business}",
-      "intro": "如果你同意，{firm} 将可以：",
-      "until": "为期 {months} 个月，依据委托协议 {ref}。你可以随时收回。",
+      "intro": "如果您同意，{firm} 将可以：",
+      "until": "为期 {months} 个月，依据委托协议 {ref}。您可以随时收回。",
       "yes": "授予访问权限",
       "gone": "此链接已失效。",
       "failed": "没有成功：{why}"
@@ -11836,10 +11843,10 @@
   },
   "erasure": {
     "meta": {
-      "title": "删除这家企业"
+      "title": "删除此企业"
     },
-    "kicker": "删除这家企业",
-    "body": "你可以要求删除这家企业以及 ScaleX 保存的关于它的一切。从你提出请求的那一刻起，它的数字就会退出与同类企业的所有比较；其余数据由 ScaleX 的工作人员删除，并在完成后确认。",
+    "kicker": "删除此企业",
+    "body": "您可以要求删除此企业以及 ScaleX 保存的关于它的一切。从您提出请求的那一刻起，它的数字就会退出与同类企业的所有比较；其余数据由 ScaleX 的工作人员删除，并在完成后确认。",
     "ask": "申请删除",
     "requested": "已于 {date} 申请删除。它的数字已退出所有比较。",
     "failed": "没有成功：{why}"
@@ -12036,12 +12043,6 @@
       "weeks": "{count} 周",
       "horizon": "预测范围"
     }
-  },
-  "alerts": {
-    "meta": {
-      "title": "提醒与模块 · ScaleX"
-    },
-    "title": "我在哪里工作，以及如何通知您。"
   },
   "landingV2": {
     "aMonth": "每月 {amount}",
@@ -12506,7 +12507,7 @@
     },
     "stopped": {
       "title": "提醒邮件已关闭。",
-      "body": "我不会再通过邮件发送提醒。它们仍会显示在应用和您的手机上，您可以在“<alerts>提醒与模块</alerts>”中重新开启邮件。"
+      "body": "我不会再通过邮件发送提醒。它们仍会显示在应用和您的手机上，您可以在“<alerts>设置</alerts>”中重新开启邮件。"
     },
     "ask": {
       "title": "停止提醒邮件？",
@@ -12543,5 +12544,10 @@
     "addLink": "再添加一个页面",
     "removeLink": "移除",
     "linksFull": "一次读取最多就是这么多页面。"
+  },
+  "settings": {
+    "meta": "设置 · ScaleX",
+    "team": "谁可以登录",
+    "mandates": "谁可以协助您的企业"
   }
 }

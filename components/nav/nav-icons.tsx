@@ -6,7 +6,6 @@
 
 import {
   Banknote,
-  BellRing,
   Binoculars,
   BookOpen,
   Building2,
@@ -30,6 +29,7 @@ import {
   Plug,
   Radar,
   Receipt,
+  Settings,
   Settings2,
   ShieldCheck,
   ShoppingCart,
@@ -87,7 +87,7 @@ export const SCREEN_ICONS: Readonly<Record<string, LucideIcon>> = {
   "/settings/data": Trash2,
   "/partner": Handshake,
   "/settings/team": UserPlus,
-  "/settings/alerts": BellRing,
+  "/settings": Settings,
   "/settings/language": Languages,
 };
 

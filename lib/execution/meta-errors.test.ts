@@ -18,7 +18,7 @@ describe("P3-24a — the Meta error taxonomy", () => {
       });
     }
     expect(c(190).owner_sentence).toBe(
-      "I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connections and I'll pick up where I left off.",
+      "I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off.",
     );
   });
 

@@ -48,7 +48,7 @@ export const NAV_SERVICE_WORDS = {
     hu: "A ScaleX törölte a NAV technikai felhasználó adatait. Most törölje a technikai felhasználót az Online Számlában is, hogy többé ne lehessen használni.",
   },
   degraded: {
-    en: "NAV stopped accepting the technical user. Figures from NAV are paused; reconnect it in Connections.",
+    en: "NAV stopped accepting the technical user. Figures from NAV are paused; reconnect it in Connected platforms.",
     hu: "A NAV nem fogadja el többé a technikai felhasználót. A NAV-ból származó adatok szünetelnek; csatlakoztassa újra a Kapcsolatok oldalon.",
   },
 } as const;

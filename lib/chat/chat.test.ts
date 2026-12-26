@@ -363,7 +363,7 @@ describe("rule 8 — the answer's context is cached from turn two", () => {
     await ask("What is this?", "/not-a-screen?x=1");
 
     // The guide: every screen with its path, byte-identical turn after turn.
-    expect(seen[0]?.guide).toContain("Connections [/connections]");
+    expect(seen[0]?.guide).toContain("Connected platforms [/connections]");
     expect(seen[0]?.guide).toContain("The interview [/intake]");
     expect(seen[1]?.guide).toBe(seen[0]?.guide);
     // The screen they asked from is said with the question, and only a real one.
@@ -553,7 +553,7 @@ describe("TASKS-LEX LX-1: Lex's answers read every module the asker's role may r
       "Waiting for you [/proposals]:",
       "What Lex may do [/ladder]:",
       "History [/history]:",
-      "Connections [/connections]:",
+      "Connected platforms [/connections]:",
       "Payments [/payments]:",
     ]) {
       expect(system).toContain(part);

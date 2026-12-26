@@ -1,7 +1,7 @@
 // The weekly summary's switch — idea 42, and its channel — P6-07.
 //
 //   GET /api/summary   { enabled, owner, in_care, sending, configured, last_sent_at,
-//                        channel, whatsapp, warnings }
+//                        next, channel, whatsapp, warnings }
 //   PUT /api/summary   { enabled } and/or { channel: "email" | "whatsapp" | "both" }
 //                      and/or { warnings }
 //
@@ -34,6 +34,8 @@ import {
 import { maskNumber } from "../../../lib/summary/whatsapp";
 import { liveOptin } from "../../../lib/summary/whatsapp-optin";
 import { requireRole } from "../../../lib/auth/roles";
+import { businessZone } from "../../../lib/push/flush";
+import { nextSummary } from "../../../lib/summary/next";
 import { setWarningPref } from "../../../lib/warnings/prefs";
 import { warningEmailOn, warningPref } from "../../../lib/warnings/switch";
 
@@ -68,6 +70,8 @@ export async function GET(): Promise<NextResponse> {
     // Whether this server can send email at all — the screen says so rather than promise one.
     configured: ownerEmailConfigured() && appUrl() !== null,
     last_sent_at: last?.at ?? null,
+    // The next run by the schedule itself, counted on the business's own calendar.
+    next: nextSummary(new Date(), (await businessZone(access.profile_id)) ?? "UTC"),
     channel: owner ? summaryChannel(owner.prefs) : "email",
     // A warning's email: on unless the owner turned it off.
     warnings: owner !== null && warningEmailOn(warningPref(owner.prefs)),

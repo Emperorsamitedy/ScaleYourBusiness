@@ -454,7 +454,7 @@ screenshot slots for the NAV guide.
 - **D71 — a client grants from the email with no account beforehand.** The
   emailed link proves the address. With no ScaleX user for it, the grant makes
   the business and its owner and signs them in on the connections page. An
-  address that already uses ScaleX grants from Settings → Firms with access,
+  address that already uses ScaleX grants from Settings → Accountants and agencies,
   signed in, for the business it chooses.
 - **D72 — the book's money and order.** A leak's money shows only at
   Diagnosis Grade A or B, as on the owner's report (§6.2). Money stays per

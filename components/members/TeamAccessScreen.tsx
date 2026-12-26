@@ -24,7 +24,7 @@ import "../../app/team-access.css";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
-import { BusinessKicker } from "../nav/BusinessKicker";
+import { SettingsKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import type { Role } from "../../lib/auth/role-actions";
@@ -144,7 +144,7 @@ export function TeamAccessScreen() {
   if (state === "signed_out") {
     return (
       <main className="screen ta-screen">
-        <PageHead kicker={<BusinessKicker screen="team_access" />} title={tr("signedOut.title")} />
+        <PageHead kicker={<SettingsKicker />} title={tr("signedOut.title")} />
         <p className="ta-copy">{tr("signedOut.body")}</p>
       </main>
     );
@@ -165,7 +165,7 @@ export function TeamAccessScreen() {
   return (
     <main className="screen ta-screen">
       <PageHead
-        kicker={<BusinessKicker screen="team_access" />}
+        kicker={<SettingsKicker />}
         title={title}
         aside={<span>{tr("youAre", { role: view.you.role })}</span>}
       />
@@ -181,7 +181,7 @@ export function TeamAccessScreen() {
         </p>
       )}
 
-      <SheetCard label={tr("members.label")} title={tr("members.title")}>
+      <SheetCard title={tr("members.title")}>
         <div className="ta-table-wrap">
           <table className="rt rt-stack ta-table">
             <thead>
@@ -277,7 +277,7 @@ export function TeamAccessScreen() {
         </div>
       </SheetCard>
 
-      <SheetCard label={tr("invites.label")} title={tr("invites.title")}>
+      <SheetCard title={tr("invites.title")}>
         {view.invites.length === 0 ? (
           <p className="ta-copy">{tr("invites.none")}</p>
         ) : (
@@ -392,7 +392,7 @@ export function TeamAccessScreen() {
         )}
       </SheetCard>
 
-      <SheetCard label={tr("roles.label")} title={tr("roles.title")}>
+      <SheetCard title={tr("roles.title")}>
         <dl className="ta-roles">
           {ROLES.map((r) => (
             <div key={r}>
@@ -403,7 +403,7 @@ export function TeamAccessScreen() {
         </dl>
       </SheetCard>
 
-      <SheetCard label={tr("another.label")} title={tr("another.title")}>
+      <SheetCard title={tr("another.title")}>
         <Fold className="ta-fold">
           <p>{tr("another.body")}</p>
         </Fold>

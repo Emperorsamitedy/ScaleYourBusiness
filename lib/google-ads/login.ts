@@ -74,7 +74,7 @@ export class GoogleAdsLoginError extends ExecutionConnectionError {
 }
 
 const START_AGAIN =
-  "That Google sign-in expired or was already used. Start again from Connections.";
+  "That Google sign-in expired or was already used. Start again from Connected platforms.";
 const NOT_SET_UP = "Google Ads isn't set up yet.";
 
 /* ── configuration ─────────────────────────────────────────────────── */

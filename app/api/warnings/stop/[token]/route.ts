@@ -6,7 +6,7 @@
 // too and is sent back to the page, which then says it's done. GET never
 // stops anything (a scanner following the link changes nothing): it
 // redirects to the page. The signed token alone is the credential; no
-// cookie is read or set. Switching it back on is on Alerts and modules.
+// cookie is read or set. Switching it back on is on Settings.
 
 import { type NextRequest, NextResponse } from "next/server";
 import { isOneClickPost } from "../../../../../lib/unsubscribe/unsubscribe";

@@ -154,6 +154,27 @@
 .cn-table tbody tr.on > * {
   background: var(--inset);
 }
+/* The two groups the platforms are listed under: social media, everything else. */
+.cn-table .cn-group th {
+  padding: 22px 10px 8px;
+  font-family: var(--f-prose);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  color: var(--sheet-ink);
+}
+.cn-group-title {
+  margin: 30px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--desk-ink);
+}
+.cn-group-title + .cn-pairs,
+.cn-group-title + .cn-write {
+  margin-top: 12px;
+}
 .cn-table tbody tr.cn-open > td {
   padding: 0 0 4px;
   background: var(--inset);

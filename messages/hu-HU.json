@@ -64,7 +64,7 @@
       "pipeline": "Üzletek vállalkozásokkal",
       "support": "Üzenetek",
       "factsheet": "Ténylap",
-      "connections": "Összekapcsolt fiókok",
+      "connections": "Összekapcsolt platformok",
       "mode": "Hogyan dolgozik Lex",
       "history": "Előzmények",
       "team_access": "Csapat hozzáférése",
@@ -73,12 +73,12 @@
       "ladder": "Mit tehet Lex",
       "statement": "Havi kivonat",
       "billing": "Csomag és számlázás",
-      "mandates": "Hozzáféréssel rendelkező irodák",
+      "mandates": "Könyvelők és ügynökségek",
       "partner": "Partnerkonzol",
       "erasure": "A vállalkozás törlése",
       "home": "Kezdőlap",
-      "alerts": "Értesítések és modulok",
-      "grow": "Minden eszköz"
+      "grow": "Minden eszköz",
+      "settings": "Beállítások"
     },
     "count": {
       "paused": "{count} szüneteltetve",
@@ -237,7 +237,7 @@
       "headline": "Válassza ki a nyelvet és a pénznemet."
     },
     "yourLanguage": "Az Ön nyelve",
-    "businessLanguage": "Vállalkozása nyelve",
+    "businessLanguage": "Az ügyfelek nyelve",
     "businessLanguageHelp": "Amit az ügyfelei olvasnak: támogatási válaszok, e-mailek és értékelésekre adott válaszok.",
     "currency": "Pénznem",
     "currencyHelp": "Ennek a vállalkozásnak minden számadata ebben a pénznemben jelenik meg. Semmit nem váltunk át: a már rögzített összegek megtartják azt a pénznemet, amelyben megadták őket.",
@@ -250,7 +250,6 @@
     "badCurrency": "Ezt a pénznemet nem ismerem.",
     "settings": {
       "title": "Nyelv és pénznem",
-      "you": "Ön",
       "business": "Ez a vállalkozás",
       "saveBusiness": "Mentés a vállalkozáshoz"
     }
@@ -604,7 +603,7 @@
       "shadow": "Árnyéknapló",
       "outcomes": "Eredmények",
       "rules": "Állandó szabályok",
-      "connections": "Összekapcsolt fiókok",
+      "connections": "Összekapcsolt platformok",
       "notBuilt": "Még nem készült el",
       "print": "Nyomtatás / PDF"
     },
@@ -980,7 +979,7 @@
       },
       "empty": {
         "nothing": "Még nincs mit megrajzolni.",
-        "connections": "Ugrás az Összekapcsolt fiókok oldalra",
+        "connections": "Ugrás az Összekapcsolt platformok oldalra",
         "would": "Ha összekapcsolja, beárazom, hol csúszik el a pénz:"
       },
       "weekOf": "Hét: {day}",
@@ -1411,7 +1410,7 @@
       "nothing": "Még nincs mit olvasni",
       "thinRule": "Túl kevés nap az ítélethez: az utolsó {of} napból kevesebb mint {min} van rögzítve, így Lex még nem tudja, mi a szokásos.",
       "driftRule": "Emelkedik vagy csökken: legalább {days} egymást követő napon a szokásos sávján kívül. Lex feljegyzi, de a figyelés alatt emiatt semmit sem változtat.",
-      "connect": "Kapcsolja össze a fizetési, pénztár- vagy webáruház-, elemzési vagy hirdetési fiókjait, és minden vállalkozásszintű számukat itt olvasom be minden nap. <a>Összekapcsolt fiókok</a>",
+      "connect": "Kapcsolja össze a fizetési, pénztár- vagy webáruház-, elemzési vagy hirdetési fiókjait, és minden vállalkozásszintű számukat itt olvasom be minden nap. <a>Összekapcsolt platformok</a>",
       "noDaily": "Az összekapcsolt fiókjaiban még nincsenek napi számok. A következő szinkronizálással érkeznek.",
       "col": {
         "from": "Forrás",
@@ -1453,18 +1452,15 @@
       "teamLink": "A csapat képernyőjének megnyitása"
     },
     "summary": {
-      "label": "Heti e-mail",
-      "title": "Összefoglaló minden hétfőn",
-      "switch": "kérem e-mailben a heti összefoglalót",
+      "title": "Heti összefoglaló",
+      "switch": "Kérem e-mailben a heti összefoglalót",
       "signUp": "Regisztráljon, és arra a címre küldjük, amellyel bejelentkezik.",
-      "off": "Kikapcsolva. Semmit sem küldünk e-mailben; minden ezen a képernyőn marad.",
-      "notDecided": "Akkor indul, amikor az „Hogyan dolgozik Lex” beállítás eldőlt.",
-      "noEmail": "Ezen a szerveren még nincs beállítva az e-mail-küldés, ezért egy sem megy ki.",
+      "off": "Kikapcsolva. Nem küldünk heti összefoglalót.",
+      "notDecided": "Akkor indul, amikor a „Hogyan dolgozik Lex” beállítás eldőlt.",
+      "noEmail": "Az e-mail-küldés még nem érhető el, ezért semmi sem megy ki.",
       "lastSent": "Utoljára elküldve: {date}.",
-      "first": "Az első a következő hétfői ellenőrzéskor megy ki.",
-      "warningsSwitch": "figyelmeztetés e-mailben aznap, amikor megjelenik",
-      "warningsWhy": "Egy e-mail, amikor a következő hetekben először látszik szűkösnek a pénz, vagy valami, amit árul, elfogyhat a következő szállítás előtt.",
-      "warningsOff": "Kikapcsolva. A figyelmeztetés csak az alkalmazásban és a hétfői e-mailben jelenik meg.",
+      "warningsSwitch": "Kérem e-mailben a figyelmeztetést aznap, amikor megjelenik",
+      "warningsOff": "Kikapcsolva. A figyelmeztetések csak az alkalmazásban és a heti összefoglalóban láthatók.",
       "channel": {
         "legend": "Küldés módja",
         "email": "E-mail",
@@ -1479,13 +1475,22 @@
         "on": "A WhatsApp-üzenet {date} óta erre a számra megy: {number}.",
         "withdraw": "WhatsApp leállítása",
         "forget": "Leállítás és a számom törlése",
-        "none": "Még nincs megadva szám, ezért semmi sem megy WhatsAppra.",
-        "notSetUp": "A WhatsApp még nincs beállítva ezen a szerveren. Ehhez kell: {keys}.",
+        "none": "Adjon meg egy telefonszámot, hogy WhatsAppon is kapjon értesítést.",
+        "notSetUp": "A WhatsApp még nem érhető el, ezért oda semmi sem megy.",
         "invalid": "Ez nem teljes nemzetközi szám. Kezdje pluszjellel és az országhívószámmal.",
         "changed": "Ez a szöveg megváltozott, amíg az oldal nyitva volt. Töltse újra, és olvassa el újra.",
         "notYours": "Csak az adhat meg WhatsApp-számot, aki az összefoglalót kapja.",
-        "needsYes": "WhatsAppra semmi sem megy, amíg lent meg nem ad egy számot, és el nem fogadja.",
-        "failed": "Nem sikerült menteni. Próbálja újra."
+        "needsYes": "WhatsAppra semmi sem megy, amíg lent meg nem ad egy számot, és hozzá nem járul.",
+        "failed": "Nem sikerült menteni. Próbálja újra.",
+        "only": "Egyelőre csak a heti összefoglaló megy oda."
+      },
+      "next": "{day, select, sunday {Minden vasárnap} other {Minden hétfőn}}, legközelebb {days, plural, =0 {ma} =1 {holnap} one {# nap múlva} other {# nap múlva}}.",
+      "warningsWhen": "Akkor kap ilyet, ha:",
+      "warning": {
+        "cash_warning": "a következő hetekben szűkösnek látszik a pénz",
+        "stock_warning": "egy termék elfogyhat a következő szállítás előtt",
+        "goal_alert": "egy cél három egymást követő héten elmarad a tervtől",
+        "season_warning": "két-három hét múlva forgalmas vagy csendes időszak kezdődik"
       }
     },
     "signedOut": {
@@ -1509,16 +1514,15 @@
       "learned": "Lex megismerte az Ön vállalkozását"
     },
     "notes": {
-      "none": "Még egyetlen összekapcsolt fiókot sem olvas Lex, így nincs mit figyelnie. <a>Összekapcsolt fiókok</a>",
+      "none": "Még egyetlen összekapcsolt fiókot sem olvas Lex, így nincs mit figyelnie. <a>Összekapcsolt platformok</a>",
       "changes": "{count, plural, one {Eddig # változtatás történt, mindegyik az Ön igenjével.} other {Eddig # változtatás történt, mindegyik az Ön igenjével.}}"
     },
     "alerts": {
       "label": "Telefonos értesítések",
-      "title": "Néhány szó, ha valami vár",
-      "lede": "Ha valami új az Ön igenjére vár, a telefonja kap néhány szót: soha nem számot, nevet vagy címet, mert a zárolási képernyő nyilvános. Rákoppintva megnyílik az adott javaslat, és a kártyáján dönt, sohasem az értesítésben. {from} és {to} között semmi, és legfeljebb napi egy.",
+      "lede": "Ha valami új az Ön igenjére vár, értesítést kap a telefonjára. {from} és {to} között semmit, és naponta legfeljebb egyet.",
       "status": {
         "signIn": "Az értesítések bekapcsolásához bejelentkezés szükséges ezen az eszközön.",
-        "noKeys": "Ez a szerver még nem tud telefonos értesítést küldeni: a kulcsai nincsenek beállítva.",
+        "noKeys": "A telefonos értesítések még nem érhetők el.",
         "iphoneTab": "Előbb adja hozzá a ScaleX-et a Főképernyőhöz, majd ott kapcsolja be ezt. Safariban: Megosztás, majd Főképernyőhöz adás (iOS {version} vagy újabb).",
         "unsupported": "Ez a böngésző nem tud értesítést fogadni. iPhone-on előbb adja hozzá a ScaleX-et a Főképernyőhöz, majd ott kapcsolja be ezt.",
         "denied": "Az értesítések le vannak tiltva a ScaleX számára a böngésző beállításaiban. Ott engedélyezze őket, majd kapcsolja be ezt.",
@@ -1531,17 +1535,17 @@
       "remove": "Eltávolítás",
       "test": "Teszt küldése",
       "noPermission": "Semmi sem kapcsolt be: a böngésző nem adott engedélyt.",
-      "switchedOn": "Bekapcsolva. Ez az eszköz néhány szót kap, ha valami új az Ön igenjére vár.",
+      "switchedOn": "Bekapcsolva. Ez az eszköz értesítést kap, ha valami új az Ön igenjére vár.",
       "notSwitchedOn": "Nincs bekapcsolva: {error}.",
       "refused": "Nincs bekapcsolva: a böngésző elutasította a feliratkozást. Próbálja újra egy pillanat múlva.",
       "removed": "Eltávolítva: {device} többé nem kap értesítést.",
       "notRemoved": "Nincs eltávolítva: {error}.",
       "tested": "Teszt: {results}.",
       "notTested": "Nem ment ki teszt: {error}.",
-      "ourSide": "valami hiba történt a mi oldalunkon"
+      "ourSide": "valami hiba történt a mi oldalunkon",
+      "how": "Soha nem mutat számot, nevet vagy címet, mert a zárolási képernyőt bárki láthatja. Rákoppintva megnyílik, ami vár, és ott dönt. A figyelmeztetések és a fontos értékelések is így érkeznek, és beleszámítanak a napi egybe."
     },
-    "moved": "A heti összefoglaló, a telefonos értesítések és a modulkapcsolók a Beállításokban vannak.",
-    "movedLink": "Értesítések és modulok",
+    "moved": "A heti összefoglaló, a telefonos értesítések és a modulok itt vannak: <a>Beállítások</a>.",
     "lede": "Az első hetekben Lex csak figyeli a számait, hogy tudja, milyen egy átlagos hét, mielőtt bármilyen változtatást javasolna. Az Ön vállalkozásában semmi sem változik az Ön igenje nélkül.",
     "plain": {
       "rose": "{noun}: emelkedés, {date}: {actual}, {pct}%-kal több a szokásosnál a hét ezen napján, {days, plural, one {# napon át} other {# egymást követő napon}}.",
@@ -2085,7 +2089,7 @@
   },
   "connections": {
     "meta": {
-      "title": "Összekapcsolt fiókok · ScaleX"
+      "title": "Összekapcsolt platformok · ScaleX"
     },
     "tabs": {
       "label": "A képernyő részei",
@@ -2097,13 +2101,13 @@
     "unreachable": "Nem értem el a szervert. Próbálja újra.",
     "error": {
       "title": "Az összekapcsolt fiókok nem töltődtek be.",
-      "label": "Összekapcsolt fiókok",
+      "label": "Összekapcsolt platformok",
       "cardTitle": "Valami hiba történt.",
       "body": "Hiba történt az összekapcsolt fiókjai betöltésekor. Frissítse az oldalt az újrapróbáláshoz."
     },
     "signedOut": {
       "title": "A számai összekapcsolásához bejelentkezés szükséges.",
-      "cardTitle": "Az összekapcsolt fiókok az Ön fiókjához tartoznak.",
+      "cardTitle": "Az összekapcsolt platformok az Ön fiókjához tartoznak.",
       "body": "Egy fizetési fiók, egy pénztárgép vagy webshop, illetve egy hirdetési fiók az Ön fiókjához kapcsolódik, nem csak ehhez a böngészőhöz.",
       "signIn": "Bejelentkezés"
     },
@@ -2367,7 +2371,7 @@
     },
     "guide": {
       "line": "<b>{grant}</b>. {why}",
-      "sep": ",",
+      "sep": ", ",
       "fixture": {
         "s0": {
           "grant": "Árbevétel: olvasás",
@@ -2759,20 +2763,20 @@
       "allowConnect": "Engedélyezés és összekapcsolás",
       "youCancelled": "Megszakította a Facebookos bejelentkezést. Semmi sem lett összekapcsolva.",
       "reason": {
-        "start_here": "Indítsa a Facebookos bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Metának.",
+        "start_here": "Indítsa a Facebookos bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Metának.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a Metát.",
         "owner_only": "Írási hozzáférést csak tulajdonos adhat meg vagy vonhat vissza. Semmi sem lett elküldve a Metának.",
         "unavailable": "A Facebookos bejelentkezés még nem érhető el. Használja helyette a saját Meta-alkalmazását.",
         "provider": "Ez nem olyan Meta-összekapcsolás, amelyet a ScaleX kínál.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "Ez a Meta-összekapcsolás már létezik. Előbb válassza le.",
-        "start_again": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Facebookos bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "meta_error": "A Facebookos bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "no_pages": "A Meta egyetlen oldalt sem mutatott a ScaleX-nek ehhez a Facebook-fiókhoz. A Meta párbeszédablakában válassza ki azt az oldalt (és a hozzá tartozó Instagram-fiókot), amelyre a ScaleX közzétehet, majd próbálja újra. Még nincs oldala? Ezen a képernyőn a beállítási útmutató megadja, mit írjon be.",
         "no_ad_accounts": "A Meta egyetlen hirdetési fiókot sem mutatott a ScaleX-nek ehhez a Facebook-fiókhoz. A Meta párbeszédablakában válassza ki azt a hirdetési fiókot, amelyet a ScaleX kezeljen, majd próbálja újra.",
-        "meta_auth": "A Facebookos bejelentkezés nem fejeződött be: a Meta nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt fiókok oldalról.",
-        "meta_permission": "A Facebookos bejelentkezés nem fejeződött be: a Meta szerint a ScaleX ezt nem teheti meg. Ellenőrizze az Összekapcsolt fiókok oldalon felsorolt engedélyeket, és kezdje újra.",
+        "meta_auth": "A Facebookos bejelentkezés nem fejeződött be: a Meta nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt platformok oldalról.",
+        "meta_permission": "A Facebookos bejelentkezés nem fejeződött be: a Meta szerint a ScaleX ezt nem teheti meg. Ellenőrizze az Összekapcsolt platformok oldalon felsorolt engedélyeket, és kezdje újra.",
         "meta_busy": "A Facebookos bejelentkezés nem fejeződött be: a Meta túlterhelt volt, vagy nem válaszolt. Semmi sem lett összekapcsolva. Próbálja újra néhány perc múlva.",
         "meta_refused": "A Facebookos bejelentkezés nem fejeződött be: a Meta elutasította. Semmi sem lett összekapcsolva.",
         "internal": "Hiba történt a mi oldalunkon. Semmi sem lett összekapcsolva.",
@@ -2913,19 +2917,19 @@
       "signIn": "Bejelentkezés Google-fiókkal, válaszok és nyitvatartás engedélyezése",
       "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és naponta egyszer beolvassa az értékeléseit. A ScaleX csak azután tesz közzé választ vagy módosítja a nyitvatartását, hogy Ön jóváhagyta pontosan azt a változást, és semmi mást nem módosít az adatlapján.",
       "reason": {
-        "start_here": "Indítsa a Google-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Google-nak.",
+        "start_here": "Indítsa a Google-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Google-nak.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a Google-t.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a Google-nak.",
         "unavailable": "Az értékelések Google-ból való olvasása még nincs beállítva.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A Google Cégprofil már össze van kapcsolva. Egy másik összekapcsolásához előbb vonja vissza.",
-        "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Google-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "google_error": "A Google-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "scope": "A Google nem pontosan azt az egy engedélyt adta meg, amelyet a ScaleX kér. A Google képernyőjén engedélyezze a Cégprofil-engedélyt, majd próbálja újra.",
         "no_refresh": "A Google nem adott tartós hozzáférést a ScaleX-nek. Kezdje újra: a Google még egyszer rákérdez, és a ScaleX-nek szüksége van erre a válaszra.",
         "no_locations": "A Google egyetlen Cégprofilt sem mutatott a ScaleX-nek ehhez a Google-fiókhoz. A bejelentkezéshez azt a fiókot használja, amely a profilját kezeli, majd próbálja újra.",
-        "google_auth": "A Google nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "google_auth": "A Google nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt platformok oldalról.",
         "google_permission": "A Google szerint a ScaleX még nem olvashat Cégprofilokat. Semmi sem lett összekapcsolva.",
         "google_busy": "A Google túlterhelt volt, vagy nem válaszolt. Semmi sem lett összekapcsolva. Próbálja újra néhány perc múlva.",
         "google_refused": "A Google elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
@@ -2962,7 +2966,7 @@
         "date": "{count} sor olyan dátummal, amelyet nem tudtam beolvasni",
         "balance": "{count} sor olyan egyenleggel, amelyet nem tudtam beolvasni",
         "day": "{count} sor olyan napról, amelynek sorai ellentmondanak egymásnak",
-        "sep": ",",
+        "sep": ", ",
         "line": "Kihagyva, soha nem találgatva: {parts}."
       }
     },
@@ -3044,7 +3048,7 @@
       },
       "unknownStatuses": "Állapotok, amelyeket nem ismertem: {list}. Nem találgatom, mit jelentenek.",
       "unknownStatus": "„{word}” ({count})",
-      "listSep": ","
+      "listSep": ", "
     },
     "tiktok": {
       "sectionLabel": "Közzététel TikTokon · külön hozzájárulás",
@@ -3101,13 +3105,13 @@
       "signIn": "Bejelentkezés TikTokkal és a közzététel engedélyezése",
       "nothingWritten": "Semmi sem kerül ki a kész videó jóváhagyásáig, és amíg meg nem választotta, ki láthatja. A ScaleX csak a TikTok-profilja nevét és a nyilvános videói számait olvassa.",
       "reason": {
-        "start_here": "Indítsa a TikTok-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve a TikToknak.",
+        "start_here": "Indítsa a TikTok-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a TikToknak.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a TikTokot.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a TikToknak.",
         "unavailable": "A TikTok-közzététel még nincs beállítva.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A TikTok-közzététel már össze van kapcsolva. Egy másik fiók összekapcsolásához előbb vonja vissza.",
-        "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a TikTok-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "tiktok_error": "A TikTok-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "scope": "A TikTok nem pontosan azt adta meg, amit a ScaleX kér. A TikTok képernyőjén engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
@@ -3175,16 +3179,16 @@
       "yesRevoke": "Igen, visszavonom",
       "revoke": "Visszavonás",
       "reason": {
-        "start_here": "Indítsa a TikTok-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve a TikToknak.",
+        "start_here": "Indítsa a TikTok-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a TikToknak.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a TikTokot.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a TikToknak.",
         "unavailable": "A TikTok Ads még nincs beállítva.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A TikTok már össze van kapcsolva. Az újbóli összekapcsoláshoz előbb vonja vissza.",
-        "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a TikTok-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "tiktok_error": "A TikTok-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
-        "scope": "A TikTok nem pontosan azokat az engedélyeket adta meg, amelyeket a ScaleX kér. Vesse össze az alkalmazás „Scope of permission” beállítását az Összekapcsolt fiókok oldalon lévő listával, majd próbálja újra.",
+        "scope": "A TikTok nem pontosan azokat az engedélyeket adta meg, amelyeket a ScaleX kér. Vesse össze az alkalmazás „Scope of permission” beállítását az Összekapcsolt platformok oldalon lévő listával, majd próbálja újra.",
         "no_advertisers": "A TikTok ehhez a bejelentkezéshez nem mutatott hirdetési fiókot a ScaleX-nek. Jelentkezzen be azzal a TikTok-belépéssel, amellyel a hirdetéseit kezeli, majd próbálja újra.",
         "tiktok_auth": "A TikTok nem fogadta el a bejelentkezést. Ha a TikTok még ellenőrzi a ScaleX alkalmazását, várjon, amíg átmegy; különben kezdje újra.",
         "tiktok_permission": "A TikTok szerint a ScaleX alkalmazása nem olvashatja azt a hirdetési fiókot. Semmi sem lett összekapcsolva.",
@@ -3232,15 +3236,15 @@
         "managers_only": "Ez a Google-fiók csak menedzserfiókokat ér el. A ScaleX magát a hirdetési fiókot kapcsolja össze: adjon hozzáférést hozzá a Google-fiókjának, majd próbálja újra.",
         "access_level": "A Google még nem hagyta jóvá a ScaleX Google Ads-hozzáférését valódi hirdetési fiókokhoz. Semmi sem lett összekapcsolva.",
         "google_permission": "A Google szerint a ScaleX nem férhet hozzá ehhez a Google Ads-fiókhoz. Semmi sem lett összekapcsolva.",
-        "start_here": "Indítsa a Google-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Google-nak.",
+        "start_here": "Indítsa a Google-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Google-nak.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a Google-t.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a Google-nak.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
-        "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Google-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "google_error": "A Google-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "no_refresh": "A Google nem adott tartós hozzáférést a ScaleX-nek. Kezdje újra: a Google még egyszer rákérdez, és a ScaleX-nek szüksége van erre a válaszra.",
-        "google_auth": "A Google nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "google_auth": "A Google nem fogadta el a bejelentkezést. Kezdje újra az Összekapcsolt platformok oldalról.",
         "google_busy": "A Google túlterhelt volt, vagy nem válaszolt. Semmi sem lett összekapcsolva. Próbálja újra néhány perc múlva.",
         "google_refused": "A Google elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
         "internal": "Hiba történt a mi oldalunkon. Semmi sem lett összekapcsolva.",
@@ -3297,13 +3301,13 @@
       "nothingWritten": "Semmi sem kerül ki a jóváhagyása előtt. A ScaleX csak a fiók nevét és azonosítóját olvassa.",
       "readback": "Hogy megnevezze a fiókot és érvényben tartsa a bejelentkezést, ugyanez a bejelentkezés ezt is olvassa:",
       "reason": {
-        "start_here": "Indítsa az Instagram-bejelentkezést a ScaleX Összekapcsolt fiókok oldaláról, az ott található gombbal. Semmi sem lett elküldve az Instagramnak.",
+        "start_here": "Indítsa az Instagram-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve az Instagramnak.",
         "signed_out": "Előbb a ScaleX-be kell bejelentkeznie, utána újra az Instagrammal.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve az Instagramnak.",
         "unavailable": "Az Instagram-bejelentkezés még nincs beállítva.",
         "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "Az Instagram-bejelentkezés már megtörtént. Másik fiók használatához előbb válassza le.",
-        "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "instagram_error": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "scope": "Az Instagram nem pontosan azt adta meg, amit a ScaleX kér. Az Instagram oldalán engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
@@ -3312,6 +3316,10 @@
         "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
         "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       }
+    },
+    "group": {
+      "social": "Közösségi média",
+      "other": "Minden más"
     }
   },
   "landing": {
@@ -3659,7 +3667,7 @@
     },
     "stopped": {
       "title": "A heti összefoglaló kikapcsolva.",
-      "body": "Többé nem küldöm el e-mailben. Minden, amiről beszámolt, továbbra is ott van a <watch>Figyelés</watch> képernyőn, és ott vissza is kapcsolhatja."
+      "body": "Többé nem küldöm el e-mailben. Minden, amiről beszámolt, továbbra is ott van a <watch>Figyelés</watch> képernyőn, és itt kapcsolhatja vissza: <settings>Beállítások</settings>."
     },
     "ask": {
       "title": "Leállítja a heti összefoglaló e-mailt?",
@@ -3840,7 +3848,7 @@
     "failedBody": "Hiba történt a mi oldalunkon. Frissítse az oldalt az újrapróbáláshoz.",
     "reading": "A kosarai beolvasása…",
     "connect": "Kapcsolja össze a Shopify-webshopját, és minden szinkronizáláskor beolvasom a befejezetlen fizetéseket.",
-    "connections": "Összekapcsolt fiókok",
+    "connections": "Összekapcsolt platformok",
     "measured": "MÉRT",
     "notYet": "MÉG NEM",
     "waitingForYou": "Önre vár",
@@ -4319,7 +4327,7 @@
     },
     "foot": {
       "waiting": "Önre vár",
-      "connections": "Összekapcsolt fiókok",
+      "connections": "Összekapcsolt platformok",
       "history": "Előzmények",
       "unconnected": "Egyik összekapcsolt fiók sem méri még ezt: {metric}. Kapcsoljon össze egyet, és az előzményei kitöltik a grafikont és a kiindulópontot.",
       "unchecked": "A heti ellenőrzés hétfőnként minden mérhető célt beolvas."
@@ -4474,7 +4482,7 @@
       "title": "Amire ehhez szükség van",
       "body": "Az interjúból a nyitvatartása, az időzónája, valamint óránkénti kártyás eladások egy összekapcsolt pénztárgépből, fizetési fiókból vagy webshopból."
     },
-    "connections": "Összekapcsolt fiókok",
+    "connections": "Összekapcsolt platformok",
     "week": {
       "titleAll": "Az Ön heti {count, number} nyitvatartási órája, óráról órára.",
       "titlePay": "Mind a heti {count, number} nyitvatartási órája megtermeli a saját költségét.",
@@ -4565,7 +4573,7 @@
     },
     "seasons": {
       "nothing": "Még nincs mért adat",
-      "noData": "{connect}. A szezonjait kizárólag a saját előzményeiből olvasom ki. <link>Összekapcsolt fiókok</link>"
+      "noData": "{connect}. A szezonjait kizárólag a saját előzményeiből olvasom ki. <link>Összekapcsolt platformok</link>"
     },
     "tooLittle": {
       "label": "Mennyi adat van · {source}",
@@ -4655,7 +4663,7 @@
       "emptyBody": "Kapcsolja össze a Shopifyt vagy a WooCommerce-t, és megjegyzem, mely termékek voltak az egyes rendelésekben, vagy importálja a foglalásait, és minden ügyfél látogatását csoportosítom.",
       "withoutLines": "{names} fizetéseket rögzít, nem termékeket, így nem tudja megmondani, mi járt együtt."
     },
-    "connections": "Összekapcsolt fiókok",
+    "connections": "Összekapcsolt platformok",
     "held": "A javaslat egy tervezet Önnek: mindkét tétel teljes áron, kedvezmény nélkül. Lex nem változtat a webshopján vagy a fizetési folyamatán. A párt Ön állítja be.",
     "waiting": "Önre vár",
     "title": {
@@ -4970,7 +4978,7 @@
       "posting": "Közzététel…",
       "postNote": "A ScaleX pontosan ezt a szöveget teszi közzé az értékelés alatt, a végén ezzel: „Written with AI assistance.”, és vissza is vonhatja, ha meggondolja magát.",
       "notGoogle": "A ScaleX nem tud közzétenni itt: {site}, mert ott nincs módja válaszolni. Másolja ki, és tegye közzé Ön.",
-      "reconnect": "Ha szeretné, hogy a ScaleX válaszokat tegyen közzé a Google-on, újítsa meg a Google Cégprofil összekapcsolását a Kapcsolatok oldalon.",
+      "reconnect": "Ha szeretné, hogy a ScaleX válaszokat tegyen közzé a Google-on, újítsa meg a Google Cégprofil összekapcsolását az Összekapcsolt platformok oldalon.",
       "postState": {
         "waiting": "Jóváhagyva. Az első futáskor kerül a Google-ra, miután a valódi módosítások be vannak kapcsolva.",
         "posted": "Közzétéve a Google-on.",
@@ -4996,8 +5004,8 @@
       "readingFor": "A Google-értékelései beolvasása ehhez: {location}",
       "readDirectly": "Olvassa közvetlenül a Google-értékeléseit",
       "notSetUpTitle": "A Google-ból való olvasás még nincs beállítva",
-      "manage": "Kezelje vagy vonja vissza az Összekapcsolt fiókok oldalon",
-      "connect": "Kapcsolja össze az Összekapcsolt fiókok oldalon",
+      "manage": "Kezelje vagy vonja vissza az Összekapcsolt platformok oldalon",
+      "connect": "Kapcsolja össze az Összekapcsolt platformok oldalon",
       "connected": "A ScaleX naponta egyszer beolvassa az értékeléseit, és az újakat itt iktatja, a továbbítottak mellett. Ha ugyanaz az értékelés mindkét úton megérkezik, csak egyszer szerepel.",
       "lastRead": "Legutóbb beolvasva: {day}.",
       "before": "Mielőtt működhetne",
@@ -5175,7 +5183,7 @@
       "failed": "Az árazási forgatókönyvek nem töltődtek be.",
       "empty": {
         "title": "A profilján még semmi sincs beárazva.",
-        "body": "<ask>Sorolja fel, mit értékesít, az árával együtt</ask>, vagy importálja a foglalásait az <conn>Összekapcsolt fiókok</conn> oldalon, és ez kitöltődik."
+        "body": "<ask>Sorolja fel, mit értékesít, az árával együtt</ask>, vagy importálja a foglalásait az <conn>Összekapcsolt platformok</conn> oldalon, és ez kitöltődik."
       },
       "noPrice": "{name} még nem rendelkezik árral a profilján.",
       "pickItem": "Válasszon egy terméket vagy szolgáltatást az átárazáshoz.",
@@ -5375,9 +5383,9 @@
       "working": "A lehetőségek kidolgozása",
       "emptyLabel": "Ami nem fogy",
       "nothingSlow": "Semmi sem fogy lassan",
-      "connect": "Kapcsolja össze a webshopját az Összekapcsolt fiókok oldalon, és minden szinkronizáláskor beolvasom a készletét, vagy importáljon lent egy készletfájlt.",
+      "connect": "Kapcsolja össze a webshopját az Összekapcsolt platformok oldalon, és minden szinkronizáláskor beolvasom a készletét, vagy importáljon lent egy készletfájlt.",
       "allSelling": "Minden beolvasott tételből adott el {stuckDays} napon belül, és mindegyik kevesebb mint {slowDays} napra elég.",
-      "connections": "Összekapcsolt fiókok",
+      "connections": "Összekapcsolt platformok",
       "plainTitle": "Nem fogy: {amount} áll benne",
       "plainSrc": "Amit olyan készletért fizetett, ami nem mozdul.",
       "lineSlow": "{onHand, number} raktáron, {sold, number} kelt el az elmúlt három hónapban: körülbelül {months, plural, one {# hónapra} other {# hónapra}} elég.",
@@ -5933,7 +5941,7 @@
     "action": {
       "decide": "Döntés a várólistán",
       "reconnect": "Újbóli összekapcsolás",
-      "connections": "Összekapcsolt fiókok"
+      "connections": "Összekapcsolt platformok"
     },
     "fine": {
       "on": "Erről a képernyőről semmi sem kerül közzétételre. Egy elem csak a saját igenje után megy ki a várólistáról, a maga idejében, az ütemező útján; a vészleállító megállítja, a Visszavonás pedig újra törli.",
@@ -7299,14 +7307,14 @@
     "aside": "Szerepkörök és órák · soha nem személyek",
     "limits": {
       "head": "Szerepkörök, soha nem személyek",
-      "switchOff": "A csapatmodult Ön kapcsolhatja ki a <link>Figyelés</link> oldalon."
+      "switchOff": "A csapatmodult itt kapcsolhatja ki: <link>Beállítások</link>."
     },
     "refused": {
       "readyOn": "Nagyjából ekkorra lesz kész: {day}, ha az adatok továbbra is érkeznek.",
       "title": "Még nincs elég adat",
       "can": "Amit tudok",
       "cannot": "Amit még nem tudok",
-      "history": "{history, plural, one {# nap} other {# nap}} előzmény; legalább ennyit olvasok: {needed}. <link>Összekapcsolt fiókok</link>"
+      "history": "{history, plural, one {# nap} other {# nap}} előzmény; legalább ennyit olvasok: {needed}. <link>Összekapcsolt platformok</link>"
     },
     "roles": {
       "label": "Szerepkörök",
@@ -7368,7 +7376,7 @@
     "loading": "A heti lefedettség beolvasása…",
     "off": {
       "title": "A csapatmodul ki van kapcsolva.",
-      "body": "Kikapcsolva marad, amíg be nem kapcsolja a <link>Figyelés</link> oldal Modulok részében. Bekapcsolva azt olvassa, mikor kell a hétnek több lefedettség, vagy mikor van több a szükségesnél, szerepkör és óra szerint, és soha semmit egy személyről."
+      "body": "Kikapcsolva marad, amíg be nem kapcsolja a <link>Beállítások</link> Modulok részében. Bekapcsolva azt olvassa, mikor kell a hétnek több lefedettség, vagy mikor van több a szükségesnél, szerepkör és óra szerint, és soha semmit egy személyről."
     },
     "how": "Hogyan működik",
     "why": "Miért?"
@@ -7384,7 +7392,7 @@
       "import": "a(z) {platform} foglalási exportja",
       "importPlain": "a foglalási exportja"
     },
-    "noBookings": "Még nincs beolvasott foglalás, így személyenként nincs mit mutatni. Importáljon foglalási exportot az <link>Összekapcsolt fiókok</link> oldalon.",
+    "noBookings": "Még nincs beolvasott foglalás, így személyenként nincs mit mutatni. Importáljon foglalási exportot az <link>Összekapcsolt platformok</link> oldalon.",
     "none": "Ebben a négy hétben egyetlen időpont sem rögzít személyt. Ha a foglalási exportjában van személyzeti oszlop (csapattag, fodrász, szakember), itt jelennek meg az egyes személyek saját számai.",
     "unattributed": "Ebben a négy hétben {count, plural, one {# időpont} other {# időpont}} senkit sem rögzít, vagy olyasvalakit, akit eltávolított. Ezek csak a vállalkozás számaiban szerepelnek.",
     "sales": "Eladások személyenként: egyik értékesítési forrása sem rögzíti, ki adott el, így nincs mit mutatni.",
@@ -7445,7 +7453,6 @@
     "title": "{count, plural, =1 {Csak Ön tud ide bejelentkezni.} one {# személy tud ide bejelentkezni.} other {# személy tud ide bejelentkezni.}}",
     "youAre": "Az Ön szerepköre: {role, select, owner {tulajdonos} manager {menedzser} other {megtekintő}}",
     "members": {
-      "label": "A csapat",
       "title": "Ki tud bejelentkezni",
       "person": "Személy",
       "role": "Szerepkör",
@@ -7461,7 +7468,6 @@
       "takeOff": "Eltávolítás a csapatból"
     },
     "invites": {
-      "label": "Meghívók",
       "title": "Csatlakozásra várnak",
       "none": "Nincs függő meghívó.",
       "ranOut": "lejárt: {day}",
@@ -7485,7 +7491,6 @@
       "copied": "Kimásolva."
     },
     "roles": {
-      "label": "Szerepkörök",
       "title": "Mire jogosult az egyes szerepkör"
     },
     "roleMeans": {
@@ -7494,7 +7499,6 @@
       "viewer": "Mindent olvas, és megnyomhatja a leállítást. Semmit sem változtat."
     },
     "another": {
-      "label": "Másik vállalkozás",
       "title": "Több vállalkozást vezet?",
       "body": "Adjon hozzá egy másik vállalkozást ugyanazzal az e-mail-címmel. Mindegyiknek saját interjúja, saját csapata és saját számlája van; a menüben válthat közöttük.",
       "add": "Másik vállalkozás hozzáadása"
@@ -7736,8 +7740,8 @@
       "reopen": "Újranyit egy alapválaszt, amelyre a diagnózis épül"
     },
     "module": {
-      "analytics": "A figyelő mód mérés nélkül vak: az elemzés az, amivel figyel.",
-      "team": "Csapat: amikor a hétnek több lefedettség kell, vagy több van, mint amennyi kell, szerepkör és óra szerint, és csak a tulajdonosnak minden személy saját számai a foglalásaiból. Soha nem pontoz és nem rangsorol senkit, és soha nem ajánl semmit egy személyről. Ki van kapcsolva, amíg be nem kapcsolja."
+      "analytics": "Az elemzés mindig be van kapcsolva: ebből látja Lex a vállalkozását.",
+      "team": "Csapat: megmutatja, mikor kell több vagy kevesebb ember, szerepkör és óra szerint. Az egyes munkatársak foglalásokból vett számait csak a tulajdonos látja. Soha nem pontoz és nem rangsorol senkit, és soha nem javasol semmit egy személyről. Ki van kapcsolva, amíg be nem kapcsolja."
     },
     "data": {
       "payments": "fizetési adat",
@@ -7806,7 +7810,10 @@
       "shopBundle": "Létrehoztam a(z) „{title}” csomagot a Shopifyban, {price} áron: ez a két termék teljes ára.",
       "shopMarkdown": "Leáraztam a(z) „{title}” terméket {share}%-kal a Shopifyban; a régi ár összehasonlító árként látszik.",
       "lapsedPost": "Ezt nem tettem közzé: {day} volt az esedékessége. Ha még aktuális, javasolja újra.",
-      "lapsedChange": "Ezt a módosítást nem hajtottam végre: a jóváhagyás napja {day}, és a mögötte álló számok már több mint {max} naposak. Semmi sem változott; friss számokkal újra kell javasolni."
+      "lapsedChange": "Ezt a módosítást nem hajtottam végre: a jóváhagyás napja {day}, és a mögötte álló számok már több mint {max} naposak. Semmi sem változott; friss számokkal újra kell javasolni.",
+      "summaryEmail": "A heti összefoglalót elküldtük Önnek e-mailben.",
+      "summaryWhatsapp": "A heti összefoglalót elküldtük Önnek WhatsAppon.",
+      "summaryBoth": "A heti összefoglalót elküldtük Önnek e-mailben és WhatsAppon."
     },
     "found": {
       "none": "nincsenek rajtuk árak",
@@ -8883,7 +8890,7 @@
       },
       "ads": {
         "thisCampaign": "ez a kampány",
-        "metaNeeds": "a Meta-hirdetési fiókja, az Összekapcsolt fiókok oldalon összekapcsolva",
+        "metaNeeds": "a Meta-hirdetési fiókja, az Összekapcsolt platformok oldalon összekapcsolva",
         "typedSource": "az itt megadott költségkeret",
         "typedNeeds": "a napi költségkeret, amelyre gondol",
         "newSpendFormula": "napi {daily} × {days} nap",
@@ -10096,7 +10103,7 @@
       "no_mode_decision": "Még nincs döntés arról, hogyan dolgozom a vállalkozásával, ezért semmi sem megy ki.",
       "watching": "Figyelem a vállalkozását, nem változtatok rajta, ezért semmi sem megy ki, amíg a figyelés véget nem ér.",
       "labelled_undoable": "Ezt a kampányt visszavonható dologként hagyták jóvá, egy elküldött e-mail viszont nem hívható vissza. Utasítsa el a várólistán, és javasolja újra.",
-      "not_connected": "A kampány-e-mail nincs összekapcsolva. Előbb engedélyezze az Összekapcsolások oldalon.",
+      "not_connected": "A kampány-e-mail nincs összekapcsolva. Előbb engedélyezze az Összekapcsolt platformok oldalon.",
       "outbound_off": "Az ügyfelek hozzájárulásáról adott saját válasza „nincs hozzájárulás” volt, ezért a kimenő e-mail ki van kapcsolva, amíg az adatai mást nem mutatnak.",
       "email_not_set_up": "Az e-mail még nincs beállítva: hiányzik ScaleX küldőkulcsa vagy nyilvános webcíme, így nincs hová mutatnia egy leiratkozási linknek.",
       "no_draft": "Ehhez a kampányhoz még nincs megírt e-mail.",
@@ -10331,7 +10338,7 @@
         "shape": "{provider}: a lista olyan formában érkezett, amelyet a ScaleX nem tud beolvasni"
       },
       "metaLogin": {
-        "startAgain": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt fiókok oldalról.",
+        "startAgain": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "noPending": "Nincs függőben lévő Facebookos bejelentkezés, vagy lejárt. Jelentkezzen be újra a Facebookkal.",
         "foreign": "Ezt a Facebookos bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "phraseNoMatch": "A megerősítő kifejezés nem egyezett. Kezdje újra.",
@@ -10343,8 +10350,8 @@
         "pickAd": "Válasszon a felsorolt hirdetési fiókok közül."
       },
       "meta": {
-        "auth": "Nem értem el a Metát: {why}. Kapcsolja össze újra az Összekapcsolt fiókok oldalon, és ott folytatom, ahol abbahagytam.",
-        "permission": "A Meta szerint a ScaleX ezt nem teheti meg: visszavontak egy engedélyt, vagy az oldal, illetve a fiók nincs hozzárendelve az összekapcsoláshoz. Kapcsolja össze újra az Összekapcsolt fiókok oldalon felsorolt engedélyekkel.",
+        "auth": "Nem értem el a Metát: {why}. Kapcsolja össze újra az Összekapcsolt platformok oldalon, és ott folytatom, ahol abbahagytam.",
+        "permission": "A Meta szerint a ScaleX ezt nem teheti meg: visszavontak egy engedélyt, vagy az oldal, illetve a fiók nincs hozzárendelve az összekapcsoláshoz. Kapcsolja össze újra az Összekapcsolt platformok oldalon felsorolt engedélyekkel.",
         "pageLimit": "A Meta korlátja erre az oldalra egyelőre elfogyott. Semmi sem veszett el. Egy szünet után újra megpróbálom.",
         "rateLimit": "A Meta lassításra kérte a ScaleX-et. Semmi sem veszett el. Egy szünet után újra megpróbálom.",
         "unavailablePublished": "A Meta most nem válaszolt. Semmi sem lett közzétéve. Újra megpróbálom.",
@@ -10500,7 +10507,7 @@
         "email": "e-maileket a ScaleX még nem küld",
         "kind": "ez az elemtípus nem kerül közzétételre: {kind}",
         "channel": "a ScaleX nem tud közzétenni ide: {channel}. Csak az Ön által összekapcsolt Facebook-oldalra, Instagram-fiókba vagy TikTok-fiókba",
-        "connect": "kapcsolja össze a Meta közzétételt az Összekapcsolt fiókok oldalon, hogy ezt közzétehesse ide: {platform}",
+        "connect": "kapcsolja össze a Meta közzétételt az Összekapcsolt platformok oldalon, hogy ezt közzétehesse ide: {platform}",
         "noInstagram": "a Meta-összekapcsoláshoz nem tartozik Instagram-fiók: kapcsolja össze újra az azonosítójával, hogy ott is közzétehessen",
         "needsMedia": "képre vagy videóra van szükség ehhez: {platform}, és ennek az elemnek még nincs",
         "png": "az Instagram csak JPEG-képet fogad el, ennek az elemnek a képe pedig PNG",
@@ -10508,7 +10515,7 @@
         "zone": "a közzététel időpontja nem állítható be: {reason}",
         "declined": "{count, plural, one {a közzétételt ennyiszer utasította el: #; már nem javaslom} other {a közzétételt ennyiszer utasította el: #; már nem javaslom}}",
         "passed": "a dátuma már elmúlt: {date}",
-        "connectTikTok": "kapcsolja össze a TikTok-közzétételt az Összekapcsolt fiókok oldalon, hogy ezt közzétehesse TikTokon",
+        "connectTikTok": "kapcsolja össze a TikTok-közzétételt az Összekapcsolt platformok oldalon, hogy ezt közzétehesse TikTokon",
         "tiktokNeedsVideo": "a TikTokhoz videó kell, és ennek az elemnek még nincs"
       },
       "zoneReason": {
@@ -11731,36 +11738,36 @@
   },
   "mandates": {
     "meta": {
-      "title": "Hozzáféréssel rendelkező irodák"
+      "title": "Könyvelők és ügynökségek"
     },
-    "kicker": "Hozzáféréssel rendelkező irodák",
-    "intro": "Egy iroda csak a megbízásoddal fér hozzá a vállalkozásodhoz: mit tehet, meddig, és melyik megbízási szerződésen alapul. Egyetlen koppintással visszavonhatod. Mindent, amit egy iroda tesz, lent látsz.",
-    "none": "Egy iroda sem fér hozzá a vállalkozásodhoz.",
+    "kicker": "Könyvelők és ügynökségek",
+    "intro": "Egy könyvelő vagy ügynökség csak akkor segíthet itt a vállalkozásában, ha Ön igent mond. Látja, melyik mit tehet és meddig, és a hozzáférést bármikor visszavonhatja.",
+    "none": "Egyetlen könyvelő vagy ügynökség sem fér hozzá a vállalkozásához.",
     "active": "{firm}, eddig: {date}",
     "revoked": "{firm}, visszavonva: {date}",
     "expired": "{firm}, lejárt: {date}",
     "evidence": "Megbízási szerződés: {ref}",
     "revoke": "Hozzáférés visszavonása",
-    "waiting": "A válaszodra vár",
+    "waiting": "Az Ön válaszára vár",
     "grant": "Hozzáférés megadása",
-    "activity": "Amit az irodák tettek",
+    "activity": "Amit tettek",
     "activityNone": "Még semmi.",
     "activityLine": "{date}: {person} ({firm}): {what}",
     "act": {
       "approve": "jóváhagyást adott egy javaslatra",
       "commentary": "megjegyzést írt",
-      "nudge": "megkért, hogy köss be valamit",
+      "nudge": "megkérte Önt, hogy kapcsoljon össze valamit",
       "report": "megnyitotta a jelentést a saját nevével"
     },
     "page": {
       "title": "A(z) {firm} hozzáférést kér a(z) {business} vállalkozáshoz",
-      "intro": "Ha igent mondasz, a(z) {firm}:",
-      "until": "{months} hónapra, a(z) {ref} megbízási szerződés alapján. Bármikor visszavonhatod.",
+      "intro": "Ha igent mond, a(z) {firm} ezekre kap jogot:",
+      "until": "{months} hónapra, a(z) {ref} megbízási szerződés alapján. Bármikor visszavonhatja.",
       "yes": "Hozzáférés megadása",
       "gone": "Ez a link már nem érvényes.",
       "failed": "Ez nem sikerült: {why}"
     },
-    "failed": "Ez nem sikerült. Próbáld újra egy pillanat múlva."
+    "failed": "Ez nem sikerült. Próbálja újra egy pillanat múlva."
   },
   "growth": {
     "meta": {
@@ -11839,7 +11846,7 @@
       "title": "A vállalkozás törlése"
     },
     "kicker": "A vállalkozás törlése",
-    "body": "Kérheted, hogy töröljük ezt a vállalkozást és mindent, amit a ScaleX tárol róla. A kérés pillanatától a számai kikerülnek minden összehasonlításból a hasonló vállalkozásokkal; a többit egy ScaleX-munkatárs törli, és megerősíti, ha kész.",
+    "body": "Kérheti, hogy töröljük ezt a vállalkozást és mindent, amit a ScaleX tárol róla. A kérés pillanatától a számai kikerülnek minden összehasonlításból a hasonló vállalkozásokkal; a többit egy ScaleX-munkatárs törli, és megerősíti, ha kész.",
     "ask": "Törlés kérése",
     "requested": "Törlés kérve: {date}. A számai már kikerültek minden összehasonlításból.",
     "failed": "Ez nem sikerült: {why}"
@@ -12036,12 +12043,6 @@
       "weeks": "{count} hét",
       "horizon": "Előretekintés"
     }
-  },
-  "alerts": {
-    "meta": {
-      "title": "Értesítések és modulok · ScaleX"
-    },
-    "title": "Hol dolgozom, és hogyan szólok Önnek."
   },
   "landingV2": {
     "aMonth": "havi {amount}",
@@ -12506,7 +12507,7 @@
     },
     "stopped": {
       "title": "A figyelmeztető e-mailek kikapcsolva.",
-      "body": "Többé nem küldök figyelmeztetést e-mailben. Továbbra is látja őket az alkalmazásban és a telefonján, az e-maileket pedig itt kapcsolhatja vissza: <alerts>Értesítések és modulok</alerts>."
+      "body": "Többé nem küldök figyelmeztetést e-mailben. Továbbra is látja őket az alkalmazásban és a telefonján, az e-maileket pedig itt kapcsolhatja vissza: <alerts>Beállítások</alerts>."
     },
     "ask": {
       "title": "Leállítja a figyelmeztető e-maileket?",
@@ -12543,5 +12544,10 @@
     "addLink": "Újabb oldal hozzáadása",
     "removeLink": "Eltávolítás",
     "linksFull": "Egy beolvasás ennél több oldalt nem olvas."
+  },
+  "settings": {
+    "meta": "Beállítások · ScaleX",
+    "team": "Ki tud bejelentkezni",
+    "mandates": "Ki segíthet a vállalkozásában"
   }
 }

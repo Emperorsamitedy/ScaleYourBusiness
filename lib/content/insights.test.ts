@@ -435,7 +435,7 @@ describe("P3-23a — failures", () => {
     const [row] = await db.select().from(connections).where(eq(connections.id, conn.id));
     expect(out.paused).toBe(true);
     expect(row?.status).toBe("paused");
-    expect(row?.last_error).toMatch(/Reconnect it on Connections/);
+    expect(row?.last_error).toMatch(/Reconnect it on Connected platforms/);
     expect(row?.last_error).not.toContain(FX_TOKEN);
     expect(await rowsOf(conn.id)).toEqual([]);
   });
