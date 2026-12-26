@@ -1368,7 +1368,7 @@
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "aún no los sabe",
+        "unknown": "{count, plural, one {dato} many {datos} other {datos}} que aún no sabe",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
         "notApplicable": "no aplican",
@@ -1417,7 +1417,7 @@
       "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> de {total, plural, one {# pregunta respondida} many {# preguntas respondidas} other {# preguntas respondidas}}",
-        "unknown": "<b>{unknown}</b> que aún no sabe",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {pregunta} many {preguntas} other {preguntas}} que aún no puede responder",
         "open": "{open, plural, one {Falta <b>#</b>} many {Faltan <b>#</b>} other {Faltan <b>#</b>}}"
       },
       "marginAmount": "Margen por venta, tal como lo indicó"

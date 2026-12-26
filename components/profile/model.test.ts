@@ -4,6 +4,9 @@
 // what it is (rule 5), and the filters.
 
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../../lib/i18n/locales";
+import { trFor } from "../../lib/i18n/server-tr";
+import { questionCounts } from "../../lib/profile/open-questions";
 import type { EntityGroup, FactRow, FactSheet } from "./model";
 import {
   LONG_VALUE,
@@ -435,6 +438,37 @@ describe("said plainly", () => {
     expect(factFigures(facts, 0).some((f) => f.key === "open")).toBe(false);
     // A new business has no fact yet: the line above says what there is to answer, once.
     expect(factFigures([], 96)).toEqual([]);
+  });
+
+  it("words the questions not known and the details not known apart: they are two counts", () => {
+    // One question answered "I don't know", and three products whose cost is not known.
+    const gap = { value: null, status: "unknown" };
+    const facts = [fact("identity.stage", gap), ...["a", "b", "c"].map((k) => fact(k, gap))];
+    const { unknown } = questionCounts(
+      [{ writes_to: "identity.stage" }],
+      () => "unknown",
+      new Set(),
+    );
+    expect(unknown).toBe(1);
+    expect(factFigures(facts)).toEqual([{ key: "unknown", count: 4 }]);
+    const question: Record<string, RegExp> = {
+      en: /question/,
+      "de-DE": /Frage/,
+      "es-ES": /pregunta/,
+      "fr-FR": /question/,
+      "hu-HU": /kérdés/,
+      "ru-RU": /вопрос/,
+      "zh-Hans": /问题/,
+    };
+    for (const l of LOCALES) {
+      const tr = trFor(l, "factsheet.plain");
+      for (const n of [1, 4, 12]) {
+        // As the page prints it: the number in bold, so its tags are part of the message.
+        const b = (c: unknown) => c as string;
+        expect(tr("progress.unknown", { unknown: n, b } as never), l).toMatch(question[l]!);
+        expect(tr("fig.unknown", { count: n }), l).not.toMatch(question[l]!);
+      }
+    }
   });
 
   it("names a margin given in money in the screen's own words; other fields keep theirs", () => {

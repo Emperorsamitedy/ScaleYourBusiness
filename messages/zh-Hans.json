@@ -1206,7 +1206,7 @@
         "observed": "实测",
         "derived": "由 Lex 计算",
         "assumed": "在您确认前为假设",
-        "unknown": "您尚不知道",
+        "unknown": "{count, plural, other {您尚不知道的信息}}",
         "skipped": "您已跳过",
         "unasked": "尚未询问",
         "notApplicable": "不适用",
@@ -1255,7 +1255,7 @@
       "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。",
       "progress": {
         "answered": "{total} 个问题中已回答 <b>{answered}</b> 个",
-        "unknown": "<b>{unknown}</b> 个您尚不知道",
+        "unknown": "<b>{unknown}</b> 个问题您尚不知道答案",
         "open": "还需回答 <b>{open}</b> 个"
       },
       "marginAmount": "您填写的每笔销售利润"

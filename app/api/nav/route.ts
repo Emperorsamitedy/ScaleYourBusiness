@@ -23,6 +23,7 @@ import { countStoppedReads } from "../../../lib/connectors/service";
 import { countPausedExecutionConnections } from "../../../lib/execution/connections";
 import type { SizeBand } from "../../../lib/core/size-features";
 import { modeInForce } from "../../../lib/mode/service";
+import { measuredMetricsFor } from "../../../lib/interviewer/first-interview";
 import { countOpenQuestions } from "../../../lib/profile/open-questions";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../../../lib/profile/size-band";
 import { buildConditionContext } from "../../../lib/resolver/applicability";
@@ -156,7 +157,9 @@ export async function GET(): Promise<NextResponse> {
         .groupBy(proposals.module),
       db.select({ n: count() }).from(goals).where(eq(goals.profile_id, profileId)),
       current,
-      Promise.all([conditions, current]).then(([ctx, held]) => countOpenQuestions(ctx, held)),
+      Promise.all([conditions, current, measuredMetricsFor(access.account_id)]).then(
+        ([ctx, held, measured]) => countOpenQuestions(ctx, held, measured),
+      ),
       db
         .select({ n: count() })
         .from(connections)

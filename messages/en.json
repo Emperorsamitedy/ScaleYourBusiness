@@ -1206,7 +1206,7 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "you don’t know yet",
+        "unknown": "{count, plural, one {detail} other {details}} you don’t know yet",
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply",
@@ -1255,7 +1255,7 @@
       "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> of {total, plural, one {# question} other {# questions}} answered",
-        "unknown": "<b>{unknown}</b> you don’t know yet",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {question} other {questions}} you can’t answer yet",
         "open": "<b>{open}</b> still needed"
       },
       "marginAmount": "Margin per sale, as you gave it"

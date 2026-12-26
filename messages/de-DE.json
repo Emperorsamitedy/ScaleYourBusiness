@@ -1206,7 +1206,7 @@
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "wissen Sie noch nicht",
+        "unknown": "{count, plural, one {Angabe, die Sie noch nicht kennen} other {Angaben, die Sie noch nicht kennen}}",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
         "notApplicable": "trifft nicht zu",
@@ -1255,7 +1255,7 @@
       "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> von {total, plural, one {# Frage} other {# Fragen}} beantwortet",
-        "unknown": "<b>{unknown}</b> wissen Sie noch nicht",
+        "unknown": "<b>{unknown}</b> {unknown, plural, one {Frage} other {Fragen}} können Sie noch nicht beantworten",
         "open": "{open, plural, one {<b>#</b> fehlt noch} other {<b>#</b> fehlen noch}}"
       },
       "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben"

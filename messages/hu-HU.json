@@ -1206,7 +1206,7 @@
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "még nem tudja",
+        "unknown": "{count, plural, one {adatot} other {adatot}} még nem tud",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
         "notApplicable": "nem vonatkozik",
