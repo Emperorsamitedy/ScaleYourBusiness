@@ -1,10 +1,11 @@
 // The free check's answers follow the owner into the account they make
-// from its result (ux-spec §7.0). Three of its six questions are the
-// interview's own, so they are answered once, by the owner, and written
-// through the interview's own path (lib/intake submitAnswer): validated,
-// provenance-tracked, superseded never overwritten. The other three (a
-// revenue band, a channel, an operations answer) have no field of the same
-// meaning and are not carried.
+// from its result (ux-spec §7.0). The ones that are the interview's own
+// questions (the kind of business, the country, the people and, since
+// 2026-12-26, last month's sales) are answered once, by the owner, and
+// written through the interview's own path (lib/intake submitAnswer):
+// validated, provenance-tracked, superseded never overwritten. The trade's
+// own figures have no field of the same meaning and are not carried. A
+// result from before that date carries the three it always did.
 
 import { entryByToken } from "../entry/one-number";
 import { submitAnswer } from "../intake/service";
@@ -27,9 +28,17 @@ export async function carryEntryAnswers(
   const entry = await entryByToken(token).catch(() => null);
   if (!entry) return 0;
   let written = 0;
-  for (const { questionId, wire } of entryWires(entry.answers)) {
+  for (const { questionId, wire, note } of entryWires(entry)) {
     try {
-      await submitAnswer(accountId, profileId, questionId, { kind: "value", wire });
+      await submitAnswer(
+        accountId,
+        profileId,
+        questionId,
+        { kind: "value", wire },
+        undefined,
+        "en",
+        note ? { note } : {},
+      );
       written += 1;
     } catch {
       // Already answered, or not applicable to this business: the interview decides.

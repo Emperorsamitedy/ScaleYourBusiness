@@ -791,8 +791,189 @@ select.ax-input {
 .ax-result .entry-peer {
   margin-top: 12px;
 }
-.ax-check-result {
-  gap: 14px;
+/* The free check since 2026-12-26 (TASKS-TEDI 7): two steps, then the
+   result as plain sections with one rule between them. */
+.ck-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.ck-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.ck-title:focus {
+  outline: none;
+}
+.ax-check .ax-form .ax-field {
+  margin-bottom: 4px;
+}
+.ck-money {
+  position: relative;
+  display: block;
+}
+.ax-field .ax-input {
+  width: 100%;
+}
+.ck-money .ax-input {
+  padding-right: 60px;
+  font-variant-numeric: tabular-nums;
+}
+.ck-unit {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  line-height: 48px;
+  font-size: 16px;
+  color: var(--ax-muted);
+  pointer-events: none;
+}
+.ax-input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+.ax-input:disabled {
+  background-color: #f3f5f8;
+}
+.ck-fault {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #b42318;
+}
+.ck-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 32px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.ck-tick input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #006b45;
+}
+.ck-tick input:focus-visible,
+.ax-textbtn:focus-visible {
+  outline: 2px solid var(--ax-ink);
+  outline-offset: 2px;
+}
+.ax-check .ax-textbtn {
+  align-self: center;
+  min-height: 44px;
+  font-size: 15px;
+}
+.ck-result {
+  display: flex;
+  flex-direction: column;
+}
+.ck-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 0;
+  border-top: 1px solid var(--ax-line);
+}
+.ck-title + .ck-block {
+  margin-top: 16px;
+}
+.ax-shared .ck-block:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ax-shared .ck-block:last-child {
+  padding-bottom: 0;
+}
+.ck-h {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ck-bars,
+.ck-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0;
+}
+.ck-bars > div,
+.ck-prices > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  row-gap: 6px;
+  font-size: 15px;
+}
+.ck-bars dt,
+.ck-prices dt {
+  overflow-wrap: anywhere;
+}
+.ck-bars dd,
+.ck-prices dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ck-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 10px;
+  min-width: 2px;
+  background: #9aa5b5;
+}
+.ck-bar.is-own {
+  background: var(--ax-accent);
+}
+.ck-prices {
+  gap: 6px;
+  margin: 0;
+}
+.ck-prices dd {
+  font-weight: 600;
+}
+.ck-say,
+.ck-sub {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ck-figure {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ck-work {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.ck-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ck-facts a {
+  color: var(--ax-muted);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 /* The share button (components/ladder/ShareLink.tsx) keeps its dashboard class;
    inside the entrance it is drawn as the entrance's bordered button. */

@@ -62,12 +62,24 @@ export const V2 = {
     max_minor: 10_000_000,
     step_minor: 100_000,
     start_minor: 2_500_000,
-    /** Likely share of monthly sales leaking, in basis points: low and high. */
-    rates_bp: { shop: [200, 500], salon: [300, 700], cafe: [250, 600] },
+    /** The demo's team: its sales are shared between this many people. */
+    team: 3,
+    /**
+     * Eurostat's net turnover per person employed in a year, EU, businesses
+     * with up to 9 people: online shops (G47.9), other personal services
+     * (S96, estimated by Eurostat) and food service (I56). Typed here so the
+     * snapshot stays out of the page; landing-v2.test.ts holds them to it.
+     */
+    eurostat: {
+      year: 2024,
+      up_to: 9,
+      year_minor: { shop: 15_860_000, salon: 3_256_000, cafe: 5_691_000 },
+      estimated: ["salon"],
+    },
   },
 } as const;
 
-export type CheckKind = keyof typeof V2.check.rates_bp;
+export type CheckKind = keyof typeof V2.check.eurostat.year_minor;
 
 /** What the campaign lost over its window: spent minus what came back. */
 export function adLost_minor(): number {
@@ -211,15 +223,18 @@ export function chartSeries(): Candle[] {
   return out;
 }
 
-/** The free-check demo's likely leak for a month's sales, each end to the nearest ten euros. */
-export function checkRange(
+/** The free-check demo: a month's sales per person beside the EU average's month, to the whole euro. */
+export function checkBeside(
   kind: CheckKind,
   sales_minor: number,
-): { low_minor: number; high_minor: number } {
-  const [lo, hi] = V2.check.rates_bp[kind];
-  const ten = 10 * UNIT;
-  const at = (bp: number) => roundMinorTo(scaleMinorBy(sales_minor, bp, 10_000), ten);
-  return { low_minor: at(lo), high_minor: at(hi) };
+): { own_minor: number; average_minor: number; estimated: boolean } {
+  const { eurostat, team } = V2.check;
+  const estimated: readonly string[] = eurostat.estimated;
+  return {
+    own_minor: roundMinorTo(scaleMinorBy(sales_minor, 1, team), UNIT),
+    average_minor: roundMinorTo(scaleMinorBy(eurostat.year_minor[kind], 1, 12), UNIT),
+    estimated: estimated.includes(kind),
+  };
 }
 
 /** The client book sorted the way the firm reads it: most money leaking first. */

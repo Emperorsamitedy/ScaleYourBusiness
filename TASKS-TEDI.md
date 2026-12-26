@@ -44,7 +44,7 @@ To know when picking this up:
 
 ## Free check (/check)
 
-- [ ] 7. A better version of the free check, or something in its place
+- [~] 7. A better version of the free check, or something in its place. Built 2026-12-26: "See where your business stands", your sales per person beside Eurostat's figure, one sum of your own trade, and what your website says (specs/architecture-v2.md D62); live is still to do
 - [x] 8. A way back from /check to /
 - [x] 9. The EN/HU switch stays put; only the left part scrolls
 - [x] 10. In Hungarian, amounts also in forints at last midnight's rate, stored once a day, not fetched on each language change

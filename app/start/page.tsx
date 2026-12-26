@@ -17,7 +17,7 @@ import { AUTH_COOKIE } from "../../lib/auth/access";
 import { currentSession } from "../../lib/auth/service";
 import { profileKind } from "../../lib/ideas/keep";
 import { pickerContext } from "../../lib/i18n/server";
-import { ENTRY_COOKIE, isEntryToken } from "../../lib/journey/entry-wires";
+import { ENTRY_COOKIE, ENTRY_SITE_COOKIE, isEntryToken } from "../../lib/journey/entry-wires";
 import { journeyFor } from "../../lib/journey/read";
 import {
   CHANGE_HREF,
@@ -48,10 +48,11 @@ export default async function StartPage() {
   }
   if ((await profileKind(access.profile_id)) === "idea") redirect("/idea/mine");
 
-  // Came from the free check's "Save this": the result is carried into this
+  // Came from the free check's "Start with this filled in": it is carried into this
   // business once and then forgotten (app/api/entry/carry), and the owner
   // comes back here. Only a route can clear the cookie, hence the hop.
-  if (access.session && isEntryToken((await cookies()).get(ENTRY_COOKIE)?.value)) {
+  const store = await cookies();
+  if (access.session && isEntryToken(store.get(ENTRY_COOKIE)?.value)) {
     redirect("/api/entry/carry");
   }
   const journey = await journeyFor(access.account_id, access.profile_id);
@@ -63,7 +64,9 @@ export default async function StartPage() {
   // walked through on the form, each once, "I don't know" included.
   const coreDone = journey.core_done;
   const formHref = coreDone ? INTERVIEW_WHAT_IS_OPEN : STEP_HREF.interview;
-  // The interview's own way in is chosen on its card; Continue takes Lex, the default.
+  // They gave the free check their website: reading it comes first for that hour.
+  const siteFirst = !coreDone && store.get(ENTRY_SITE_COOKIE) !== undefined;
+  // The interview's own way in is chosen on its card; Continue takes the first one there.
   const continueHref =
     next === null
       ? "/home"
@@ -71,7 +74,9 @@ export default async function StartPage() {
         ? STEP_HREF[next]
         : coreDone
           ? INTERVIEW_WHAT_IS_OPEN
-          : INTERVIEW_WITH_LEX;
+          : siteFirst
+            ? "/intake/recon"
+            : INTERVIEW_WITH_LEX;
 
   return (
     <main className="screen start" aria-labelledby="gs-title">
@@ -160,16 +165,26 @@ export default async function StartPage() {
                 {step === "interview" && open && (
                   <>
                     <p className="gs-acts">
-                      <Link className="gs-btn gs-primary" href={INTERVIEW_WITH_LEX}>
+                      {siteFirst && (
+                        <Link className="gs-btn gs-primary" href="/intake/recon">
+                          {t("step.interview.withRecon")}
+                        </Link>
+                      )}
+                      <Link
+                        className={siteFirst ? "gs-btn" : "gs-btn gs-primary"}
+                        href={INTERVIEW_WITH_LEX}
+                      >
                         {t("step.interview.withLex")}
                       </Link>
                       <Link className="gs-btn" href={formHref}>
                         {t("step.interview.withForm")}
                       </Link>{" "}
                       {/* specs/recon-v1.md: an operating business reads its own pages first. */}
-                      <Link className="gs-btn" href="/intake/recon">
-                        {t("step.interview.withRecon")}
-                      </Link>
+                      {!siteFirst && (
+                        <Link className="gs-btn" href="/intake/recon">
+                          {t("step.interview.withRecon")}
+                        </Link>
+                      )}
                     </p>
                     <p className="gs-note">{t("step.interview.both")}</p>
                     {/* Nobody is held here: the diagnosis opens on what is known so far. */}

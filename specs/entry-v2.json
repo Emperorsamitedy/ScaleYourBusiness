@@ -1,0 +1,93 @@
+{
+  "version": "entry-v2",
+  "about": "The free check, \"See where your business stands\" (TASKS-TEDI 7, D62 as amended 2026-12-26; ux-spec §7.0). Read by lib/entry/check.ts and lib/entry/read-site.ts. The visitor gives the kind of business, the country, the people, last month's sales and their trade's own figures; ScaleX sets sales per person beside Eurostat's figure and works out one sum from what was typed. There is no rate, score or model call here: every amount in a result is the visitor's own, arithmetic on it, or Eurostat's.",
+  "people": { "min": 1, "max": 500 },
+  "max_amount_major": 10000000000,
+  "groups": {
+    "about": "Which figures a kind of business is asked for, what they make (result) and the entry.measure sentence shown under the sum. The groups are v1's. Tried in order; a kind not listed is 'services'.",
+    "hospitality": {
+      "types": ["restaurant", "cafe", "bar", "tourism_accommodation", "food_production"],
+      "questions": [{ "id": "food_bought", "kind": "money" }],
+      "result": "share_of_sales",
+      "measure": "sales_and_purchases"
+    },
+    "appointments": {
+      "types": [
+        "salon_beauty",
+        "barber",
+        "wellness_spa",
+        "gym_fitness",
+        "clinic_health",
+        "childcare",
+        "education_training",
+        "photography_creative"
+      ],
+      "questions": [
+        { "id": "missed", "kind": "count", "min": 0, "max": 1000 },
+        { "id": "price", "kind": "money" }
+      ],
+      "result": "missed_value",
+      "measure": "bookings"
+    },
+    "retail": {
+      "types": [
+        "retail_shop",
+        "ecommerce_store",
+        "wholesale",
+        "manufacturing",
+        "agriculture",
+        "automotive"
+      ],
+      "questions": [
+        { "id": "stock", "kind": "money" },
+        { "id": "goods_bought", "kind": "money" }
+      ],
+      "result": "weeks_of_stock",
+      "measure": "stock"
+    },
+    "services": {
+      "types": [],
+      "questions": [{ "id": "unpaid", "kind": "money" }],
+      "result": "days_waiting",
+      "measure": "invoices"
+    }
+  },
+  "countries_outside_eu": ["CH", "NO", "IS", "GB"],
+  "currency_by_country": {
+    "about": "The money the amounts are typed in. Any country not listed is EUR. The same as idea-v1.json's table except Bulgaria, which uses the euro.",
+    "CZ": "CZK",
+    "DK": "DKK",
+    "HU": "HUF",
+    "PL": "PLN",
+    "RO": "RON",
+    "SE": "SEK",
+    "GB": "GBP",
+    "CH": "CHF",
+    "NO": "NOK"
+  },
+  "country_by_language": {
+    "about": "The country the form opens on. A language not listed opens on none.",
+    "hu-HU": "HU",
+    "de-DE": "DE",
+    "es-ES": "ES",
+    "fr-FR": "FR"
+  },
+  "site": {
+    "about": "Reading the visitor's website, if they gave one (lib/entry/read-site.ts). GET only, robots.txt obeyed, nothing kept.",
+    "max_pages": 4,
+    "max_links_tried": 4,
+    "hop_timeout_ms": 5000,
+    "total_ms": 12000,
+    "min_page_chars": 400,
+    "max_facts": 3,
+    "max_prices": 3,
+    "limits": { "per_visitor_hour": 8, "per_site_hour": 6, "per_day": 1500 },
+    "page_words": {
+      "about": "Which of the front page's own links are read: a link is chosen when its address or its text has one of these at the start of a word. Accents are ignored. Order is the order they are chosen in.",
+      "prices": ["price", "pricing", "tariff", "rates", "ar", "arak", "arlista", "arjegyzek", "preis", "precio", "tarifa", "tarif", "prix", "цена", "цены", "прайс", "价格", "价目"],
+      "menu": ["menu", "etlap", "itallap", "speisekarte", "karte", "carta", "carte", "меню", "菜单"],
+      "hours": ["opening", "hours", "nyitvatart", "nyitva", "offnungszeit", "oeffnungszeit", "horario", "horaire", "часы", "режим", "营业时间"],
+      "contact": ["contact", "kapcsolat", "elerhetoseg", "kontakt", "contacto", "контакт", "联系"]
+    }
+  }
+}

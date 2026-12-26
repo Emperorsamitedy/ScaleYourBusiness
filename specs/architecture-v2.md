@@ -406,6 +406,30 @@ screenshot slots for the NAV guide.
   is in euro, as §8.1 says. The peer comparison is revenue per person from
   the live cohort, in euro only. The lead keeps the answers and the result,
   never a person; the share token keeps the referral chain (§5.6).
+  **Replaced 2026-12-26 by "See where your business stands"** (TASKS-TEDI 7,
+  a tester's "find another solution, or a higher level version of it"). The
+  leak was a rule of thumb times the middle of a band: two different salons
+  read the same number, and it rested on nothing about either. What replaced
+  it still calls no model, and says only what was typed, published or read:
+  1. *Sales per person a month* beside Eurostat's figure for the kind of
+     business, size and country (`lib/entry/check.ts` over
+     `specs/benchmarks-eurostat-v1.json`; the snapshot's year is named, and
+     where there is no honest figure the reason is given instead).
+  2. *One sum of the trade's own*, with its working in full: missed
+     appointments, food and drink as a share of sales, stock in weeks, or
+     unpaid invoices in days of sales. Which trade is asked what is data
+     (`specs/entry-v2.json`). "I don't know" gives no figure and names the
+     record that holds the answer; zero is "none, by your count".
+  3. *What the website says* (`lib/entry/read-site.ts`), when one is given:
+     at most four pages, once, robots.txt obeyed, private addresses refused,
+     never a cart, checkout or sign-in (rule 30), 12 seconds in all. Certain
+     facts first; "we didn't see" only when every page that could hold it
+     was read whole. Capped per visitor, per site and per day; when it fails
+     only this block is missing.
+  No score, no grade, no leak, no promised gain. Nothing is stored until
+  "Start with this filled in" or "Share" is pressed, and then never the
+  address, the page's text or anything about a person. Rows from the
+  six-question check keep their own view and are never worked out again.
 - **D63 — "rolls forward" means the window grows.** A quarter with fewer
   than 8 closed plans pays nothing out, and the next evaluation covers both
   quarters and both quarters' fees, until a quarter reaches 8. A credit is
@@ -628,7 +652,7 @@ the defaults to its five open questions; the defaults are taken as D91.
   A type's own NACE code, then its parent group, said so; never another
   country. Refreshed by hand (`npm run demography:fetch`).
 - **D93 — the free check is a form from `specs/idea-v1.json`, not the
-  question bank.** Like `/check` (entry-v1.json), it is a fixed set of
+  question bank.** Like `/check` (entry-v2.json), it is a fixed set of
   structured questions with its branching as data (`unless`); the bank's
   idea section (I-11) and free-text extraction (I-12) belong to part 2's
   conversational version. No model is called: every figure is arithmetic.

@@ -11084,62 +11084,181 @@
       "title": "Bilan gratuit"
     },
     "back": "Retour à l’accueil",
-    "rateNote": "Converti au cours de la Banque centrale européenne du {day}, arrondi.",
-    "kicker": "Bilan gratuit · sans compte",
-    "title": "Un chiffre sur votre entreprise, en trois minutes",
-    "intro": "Six questions. Pas de compte, rien à relier, rien à installer. Vous obtenez une fuite avec sa taille probable, et votre position face à des entreprises semblables.",
+    "title": "Voyez où en est votre entreprise",
+    "intro": "Quelques chiffres à vous, sans compte. Vous voyez vos ventes à côté du chiffre d’Eurostat pour les entreprises comme la vôtre, et un calcul qui compte dans votre métier. Si vous avez un site, nous le lisons aussi.",
+    "step": {
+      "of": "Étape {n} sur {total}",
+      "business": "Votre entreprise",
+      "figures": "Vos chiffres"
+    },
     "q": {
-      "sector": "Quel type d’entreprise est-ce ?",
-      "country": "Dans quel pays est-elle ?",
-      "revenue_band": "Combien entre-t-il à peu près par mois ?",
-      "employees": "Combien de personnes y travaillent, vous compris ?",
-      "channel": "Où la plupart des nouveaux clients vous trouvent-ils ?"
+      "sector": "Quel type d’entreprise est-ce ?",
+      "country": "Dans quel pays est-elle ?",
+      "site": "Votre site",
+      "siteNote": "Nous lisons jusqu’à {pages} pages publiques, une seule fois, et essayons quelques liens.",
+      "noSite": "Je n’ai pas de site",
+      "employees": "Combien de personnes y travaillent, vous compris ?",
+      "takings": "Combien avez-vous vendu le mois dernier ? Hors TVA, si vous la facturez.",
+      "missed": "Combien de rendez-vous ont été manqués la semaine dernière, sans être repris par quelqu’un d’autre ?",
+      "price": "Combien coûte habituellement un rendez-vous ?",
+      "food_bought": "Pour combien avez-vous acheté de nourriture et de boissons le mois dernier ? Hors TVA.",
+      "stock": "Combien vous a coûté le stock que vous avez en ce moment ? Hors TVA.",
+      "goods_bought": "Combien avez-vous dépensé en marchandises et en matières le mois dernier ? Hors TVA.",
+      "unpaid": "Combien avez-vous facturé qui n’est pas encore payé ? Hors TVA."
     },
+    "dontKnow": "Je ne sais pas",
     "pick": "Choisir…",
-    "band": {
-      "under_4k": "moins de {to}",
-      "4k_12k": "de {from} à {to}",
-      "12k_42k": "de {from} à {to}",
-      "42k_125k": "de {from} à {to}",
-      "125k_417k": "de {from} à {to}",
-      "over_417k": "plus de {from}"
+    "next": "Suivant",
+    "previous": "Retour",
+    "submit": "Voir mon résultat",
+    "working": "Calcul en cours…",
+    "failed": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+    "tooMany": "Trop de bilans depuis ici au cours de la dernière heure. Réessayez plus tard.",
+    "fault": {
+      "choose": "Choisissez une réponse.",
+      "figure": "Écrivez un montant ou cochez « Je ne sais pas ».",
+      "people": "Écrivez un nombre entier de {min} à {max}.",
+      "amount": "Écrivez seulement le montant, par exemple {example}.",
+      "count": "Écrivez un nombre entier ou cochez « Je ne sais pas ».",
+      "site": "Ce n’est pas une adresse web. Écrivez-la ainsi : {example}, ou laissez le champ vide."
     },
-    "channel": {
-      "word_of_mouth": "Le bouche-à-oreille et les passants",
-      "search_maps": "La recherche et les cartes Google",
-      "social": "Les réseaux sociaux",
-      "paid_ads": "Les publicités payantes",
-      "marketplace": "Une place de marché ou une plateforme de réservation"
+    "result": {
+      "title": "Votre résultat",
+      "label": "Votre chiffre",
+      "range": "de {low} à {high} par mois",
+      "grade": "Niveau D · votre estimation",
+      "basis": "Une règle empirique : de {low} à {high} du chiffre d’affaires d’un mois, pour la tranche choisie. Rien n’est encore mesuré ici."
     },
-    "ops": {
-      "buying": {
-        "question": "Comment décidez-vous de la quantité de nourriture et de boissons à acheter ?",
-        "from_records": "D’après les relevés de ce qui s’est vendu",
-        "by_feel": "Au jugé, par expérience"
-      },
-      "reminders": {
-        "question": "Les gens reçoivent-ils un rappel avant leur rendez-vous ?",
-        "automatic": "Oui, automatiquement",
-        "sometimes": "Parfois, à la main",
-        "never": "Non"
-      },
-      "slow_stock": {
-        "question": "Savez-vous quels produits ne se sont pas vendus ces trois derniers mois ?",
-        "know_exactly": "Oui, exactement",
-        "roughly": "À peu près",
-        "no_idea": "Non"
-      },
-      "invoicing": {
-        "question": "Combien de temps après un travail envoyez-vous la facture ?",
-        "same_day": "Le jour même",
-        "within_week": "Dans la semaine",
-        "later": "Plus tard"
+    "person": {
+      "title": "Ventes par personne et par mois",
+      "you": "Vous",
+      "shared": "Cette entreprise",
+      "lower": "{pct} de moins que le chiffre d’Eurostat.",
+      "higher": "{pct} de plus que le chiffre d’Eurostat.",
+      "same": "À peu près comme le chiffre d’Eurostat.",
+      "unknown": "Les ventes du mois dernier n’ont pas été données : voici donc le chiffre d’Eurostat seul.",
+      "caveat": "Le vôtre porte sur un seul mois divisé par {count, plural, one {# personne} many {# personnes} other {# personnes}} : un mois calme le fait baisser, et une personne à temps partiel compte comme une personne entière. Celui d’Eurostat est une moyenne de tout le groupe, pas un objectif.",
+      "caveatShared": "Le premier chiffre porte sur un seul mois divisé par {count, plural, one {# personne} many {# personnes} other {# personnes}} : un mois calme le fait baisser, et une personne à temps partiel compte comme une personne entière. Celui d’Eurostat est une moyenne de tout le groupe, pas un objectif.",
+      "average": "C’est une moyenne de tout le groupe, pas un objectif.",
+      "estimated": "Eurostat signale ce chiffre comme une estimation.",
+      "none": {
+        "outsideEu": "Les chiffres d’Eurostat ne couvrent que les pays de l’Union européenne : il n’y a donc rien à comparer ici.",
+        "unpublished": "Eurostat ne publie aucun chiffre pour ce groupe dans ce pays, et nous n’empruntons pas celui d’un autre."
       }
     },
-    "submit": "Voir mon chiffre",
-    "working": "Calcul en cours…",
-    "failed": "Cela n’a pas fonctionné. Vérifiez les réponses et réessayez.",
-    "tooMany": "Trop de bilans depuis ici au cours de la dernière heure. Réessayez plus tard.",
+    "sum": {
+      "label": "À partir de vos propres chiffres",
+      "shared": "À partir des chiffres donnés",
+      "missed_value": {
+        "title": "Rendez-vous manqués",
+        "figure": "{week} la semaine dernière",
+        "working": "{missed} manqués × {price} = {week}",
+        "more": "Si chaque semaine était ainsi : {week} × {weeks} ÷ {months} = {month} par mois."
+      },
+      "share_of_sales": {
+        "title": "Nourriture et boissons, en part des ventes",
+        "figure": "{share}",
+        "working": "{bought} achetés ÷ {sales} vendus = {share}",
+        "more": "Un point de pourcentage des ventes du mois dernier représente {point}."
+      },
+      "weeks_of_stock": {
+        "title": "Combien de temps dure votre stock",
+        "figure": "{count, plural, one {{n} semaine} many {{n} semaines} other {{n} semaines}}",
+        "working": "{stock} en stock ÷ {bought} achetés le mois dernier × {weeks} ÷ {months} = {n}",
+        "more": "Cela vaut si la marchandise part aussi vite que vous l’avez achetée le mois dernier."
+      },
+      "days_waiting": {
+        "title": "Ventes encore impayées",
+        "figure": "{count, plural, one {{n} jour de ventes} many {{n} jours de ventes} other {{n} jours de ventes}}",
+        "working": "{unpaid} impayés ÷ {sales} vendus le mois dernier × {days} = {n}",
+        "more": "Plus une facture impayée est ancienne, plus tôt il vaut la peine de relancer."
+      },
+      "none": {
+        "missed": "Aucun la semaine dernière, selon vos chiffres.",
+        "food_bought": "Rien acheté le mois dernier, selon vos chiffres.",
+        "stock": "Aucun stock, selon vos chiffres.",
+        "unpaid": "Rien d’impayé, selon vos chiffres."
+      },
+      "noFigure": "Il manque un chiffre : il n’y a donc pas encore de calcul.",
+      "zero": {
+        "takings": "Les ventes du mois dernier sont à zéro : il n’y a rien par quoi diviser.",
+        "goods_bought": "Vous n’avez pas acheté de marchandises le mois dernier : le stock ne peut pas être converti en semaines."
+      },
+      "record": {
+        "missed": "Votre agenda montre qui n’est pas venu la semaine dernière.",
+        "price": "Votre liste de prix montre ce que coûte un rendez-vous.",
+        "food_bought": "Les factures de vos fournisseurs montrent ce que vous avez acheté le mois dernier.",
+        "stock": "Votre dernier inventaire montre ce qu’il y a en stock et ce que cela a coûté.",
+        "goods_bought": "Les factures de vos fournisseurs montrent ce que vous avez acheté le mois dernier.",
+        "unpaid": "Votre logiciel de facturation montre ce qui reste impayé.",
+        "takings": "Votre caisse ou votre logiciel de facturation montre les ventes du mois dernier."
+      }
+    },
+    "measure": {
+      "bookings": "Pour le mesurer : reliez votre système de réservation, et ScaleX compte les rendez-vous manqués au lieu de les estimer.",
+      "sales_and_purchases": "Pour le mesurer : reliez votre caisse et vos achats, et ScaleX compare ce qui a été acheté à ce qui a été vendu.",
+      "stock": "Pour le mesurer : reliez votre boutique, et ScaleX trouve les produits qui ne se sont pas vendus.",
+      "invoices": "Pour le mesurer : reliez votre facturation, et ScaleX mesure le temps que met l’argent à arriver.",
+      "ads_and_sales": "Pour le mesurer : reliez vos publicités et vos ventes, et ScaleX rattache la dépense à ce qu’elle a vendu.",
+      "sales": "Pour le mesurer : reliez votre système de vente, et ScaleX le mesure au lieu de l’estimer."
+    },
+    "site": {
+      "title": "Votre site",
+      "reading": "Lecture de {host}…",
+      "none": "Vous n’avez pas de site à vous. ScaleX peut en préparer un à partir de vos réponses ; il n’est mis en ligne que si vous dites oui.",
+      "social": "C’est une page sur {platform}. Nous ne lisons pas celles-là.",
+      "found": "{count, plural, one {Nous avons lu # page de {host}. Dessus :} many {Nous avons lu # pages de {host}. Dessus :} other {Nous avons lu # pages de {host}. Dessus :}}",
+      "clean": "{count, plural, one {Nous avons lu # page de {host} et n’avons trouvé aucun des problèmes que nous cherchons : {list}.} many {Nous avons lu # pages de {host} et n’avons trouvé aucun des problèmes que nous cherchons : {list}.} other {Nous avons lu # pages de {host} et n’avons trouvé aucun des problèmes que nous cherchons : {list}.}}",
+      "looked": {
+        "noindex": "page cachée aux moteurs de recherche",
+        "insecure": "ouverture sans https",
+        "dead_link": "liens qui ne mènent nulle part",
+        "no_viewport": "absence de réglage pour téléphones",
+        "hours": "absence d’horaires",
+        "prices": "absence de prix"
+      },
+      "fact": {
+        "noindex": "La page d’accueil demande aux moteurs de recherche de ne pas l’afficher.",
+        "insecure": "Il s’ouvre sans https, et les navigateurs le signalent comme « Non sécurisé ».",
+        "dead_link": "Le lien « {text} » mène à une page qui n’existe plus.",
+        "no_viewport": "La page d’accueil n’a pas de réglage pour les écrans de téléphone : elle y apparaît rétrécie.",
+        "hours": "Nous n’avons pas vu d’horaires d’ouverture sur {count, plural, one {la # page lue} many {les # pages lues} other {les # pages lues}}. Ils sont peut-être dans une image, que nous ne pouvons pas lire.",
+        "prices": "Nous n’avons pas vu de prix sur {count, plural, one {la # page lue} many {les # pages lues} other {les # pages lues}}. Ils sont peut-être dans une image, que nous ne pouvons pas lire."
+      },
+      "prices": "Prix que nous y avons lus",
+      "from": "dès {price}",
+      "fail": {
+        "slow": "{host} n’a pas répondu à temps, nous n’avons donc pas pu le lire.",
+        "refused": "{host} ne se laisse pas lire par des programmes comme le nôtre.",
+        "built": "{host} est construit d’une façon que nous ne pouvons pas lire.",
+        "unreachable": "Nous n’avons pas pu ouvrir {host}. L’adresse est-elle correcte ?"
+      }
+    },
+    "start": "Commencer avec ces données",
+    "comes": "Vous suivent : {list}.",
+    "carried": {
+      "sector": "le type d’entreprise",
+      "country": "le pays",
+      "people": "le nombre de personnes",
+      "takings": "les ventes du mois dernier",
+      "site": "votre site à lire"
+    },
+    "share": "Partager ce résultat",
+    "copied": "Lien copié",
+    "shareNote": "Le lien montre ces chiffres, pas votre site.",
+    "change": "Modifier les réponses",
+    "peer": {
+      "label": "Entreprises semblables",
+      "served": "Chiffre d’affaires par personne dans {count} entreprises semblables : typiquement {p50}, la moitié centrale de {p25} à {p75}. Votre estimation : {own}.",
+      "rough": "Simple ordre de grandeur : {list}.",
+      "roughWhy": {
+        "few_businesses": "seulement {count} entreprises",
+        "wide_industry": "un secteur plus large que le vôtre",
+        "wide_area": "pays voisins inclus",
+        "any_size": "des entreprises de toutes tailles"
+      },
+      "notEnough": "Pas encore assez d’entreprises comparables. Nous l’afficherons dès qu’il y en aura."
+    },
     "leak": {
       "no_shows": "Rendez-vous manqués",
       "food_waste": "Nourriture et boissons achetées puis jetées",
@@ -11149,40 +11268,11 @@
       "one_channel": "Dépendre d’une seule façon d’être trouvé",
       "price_drift": "Des prix qui n’ont pas suivi les coûts"
     },
-    "result": {
-      "label": "Votre chiffre",
-      "range": "de {low} à {high} par mois",
-      "grade": "Niveau D · votre estimation",
-      "basis": "Une règle empirique : de {low} à {high} du chiffre d’affaires d’un mois, pour la tranche choisie. Rien n’est encore mesuré ici."
-    },
-    "measure": {
-      "bookings": "Pour le mesurer : reliez votre système de réservation, et ScaleX compte les rendez-vous manqués au lieu de les estimer.",
-      "sales_and_purchases": "Pour le mesurer : reliez votre caisse et vos achats, et ScaleX compare ce qui a été acheté à ce qui a été vendu.",
-      "stock": "Pour le mesurer : reliez votre boutique, et ScaleX trouve les produits qui ne se sont pas vendus.",
-      "invoices": "Pour le mesurer : reliez votre facturation, et ScaleX mesure le temps que met l’argent à arriver.",
-      "ads_and_sales": "Pour le mesurer : reliez vos publicités et vos ventes, et ScaleX rattache la dépense à ce qu’elle a vendu.",
-      "sales": "Pour le mesurer : reliez votre système de vente, et ScaleX le mesure au lieu de l’estimer."
-    },
-    "peer": {
-      "label": "Entreprises semblables",
-      "served": "Chiffre d’affaires par personne dans {count} entreprises semblables : typiquement {p50}, la moitié centrale de {p25} à {p75}. Votre estimation : {own}.",
-      "rough": "Simple ordre de grandeur : {list}.",
-      "roughWhy": {
-        "few_businesses": "seulement {count} entreprises",
-        "wide_industry": "un secteur plus large que le vôtre",
-        "wide_area": "pays voisins inclus",
-        "any_size": "des entreprises de toutes tailles"
-      },
-      "notEnough": "Pas encore assez d’entreprises comparables. Nous l’afficherons dès qu’il y en aura."
-    },
-    "share": "Partager ce résultat",
-    "copied": "Lien copié",
-    "again": "Vérifier une autre entreprise",
-    "invite": "Vérifiez votre propre entreprise : six questions, gratuit, sans compte.",
-    "next": "Vous voulez le mesurer ? Le diagnostic complet relie un système et classe chaque fuite qu’il trouve.",
+    "rateNote": "Converti au cours de la Banque centrale européenne du {day}, arrondi.",
+    "invite": "Voyez où en est votre propre entreprise : quelques chiffres à vous, gratuit, sans compte.",
+    "inviteButton": "Ouvrir le bilan gratuit",
     "sharedLabel": "Un résultat partagé",
-    "missing": "Ce résultat n’est pas ici.",
-    "nextLink": "Lancer le diagnostic complet"
+    "missing": "Ce résultat n’est pas ici."
   },
   "ideas": {
     "meta": {
@@ -12286,16 +12376,16 @@
     },
     "s8": {
       "kicker": "Le bilan gratuit",
-      "title": "Un chiffre sur votre entreprise, <em>en {minutes} minutes.</em>",
-      "lede": "Six questions, sans compte. Vous obtenez la fuite probable, sa taille, et votre position face aux entreprises comme la vôtre.",
+      "title": "Où en est votre entreprise, <em>en {minutes} minutes.</em>",
+      "lede": "Quelques chiffres à vous, sans compte. Vous voyez vos ventes à côté du chiffre d’Eurostat pour les entreprises comme la vôtre, et un calcul qui compte dans votre métier.",
       "try": "essayez, données de démonstration",
       "yourBusiness": "Votre entreprise",
       "shop": "Une boutique en ligne",
       "salon": "Un salon",
       "cafe": "Un café",
       "sales": "Ventes par mois",
-      "likely": "par mois, fuite probable",
-      "rule": "Le vrai bilan lit vos réponses. Cette démo utilise une règle simple."
+      "perPerson": "de ventes par personne et par mois, pour une équipe de {team}",
+      "average": "Moyenne de l’UE, jusqu’à {people} personnes : {amount} (Eurostat, {year}{estimated, select, yes {, estimation} other {}})"
     },
     "s9": {
       "sizeA": "ScaleX est conçu pour les petites entreprises avec des ventes chaque semaine. Si la vôtre est trop petite pour être lue, il vous le dit avant de payer.",
