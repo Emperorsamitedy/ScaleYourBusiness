@@ -255,9 +255,14 @@ export async function connectReminders(
         and(
           eq(fieldRecords.profile_id, profileId),
           isNull(fieldRecords.superseded_at),
-          eq(fieldRecords.status, "answered"),
-          // What the person said, never what was read on a page or worked out.
-          sql`${fieldRecords.source} ->> 'kind' in ('owner_input', 'conversation')`,
+          // What the person said or said yes to, never what was read on a page or worked out.
+          or(
+            and(
+              eq(fieldRecords.status, "answered"),
+              sql`${fieldRecords.source} ->> 'kind' in ('owner_input', 'conversation')`,
+            ),
+            sql`${fieldRecords.source} ->> 'confirmed' = 'true'`,
+          ),
           or(
             inArray(fieldRecords.field_key, fixed),
             like(fieldRecords.field_key, "channels.%.platform"),

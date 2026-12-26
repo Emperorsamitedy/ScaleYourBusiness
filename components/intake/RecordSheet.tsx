@@ -25,7 +25,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { AreaRecord, IntakeUnlock, RecordFact } from "@/lib/intake/types";
-import { areaName, basisWord, factLabel, factValue, sourceWord } from "./record";
+import { areaName, basisWord, canChange, factLabel, factValue, sourceWord } from "./record";
 import { useIntakeWords } from "./words";
 
 function ChangeRow({
@@ -135,11 +135,7 @@ export function RecordSheet({
           {area.facts.map((fact) => {
             const value = factValue(fact, tr, locale);
             const label = factLabel(fact);
-            const changeable =
-              fact.question_id !== null &&
-              (fact.status === "answered" ||
-                fact.status === "unknown" ||
-                fact.status === "skipped");
+            const changeable = canChange(fact);
             const rowKey = `${fact.key}@${fact.recorded_at}`;
             const isOpen = open === rowKey;
             const isFlagged = fact.question_id !== null && flagged.has(fact.question_id);

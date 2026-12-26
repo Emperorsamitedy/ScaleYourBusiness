@@ -31,6 +31,7 @@ import {
   wordsToSay,
 } from "./sentence-parse";
 import { parseDays } from "./intent";
+import { isOwnersAnswer } from "../core/source-ref";
 
 const nothing = (ask?: Say): ActionRunOutcome => ({
   created: [],
@@ -236,7 +237,7 @@ const siteChange: RunAction = async (ctx) => {
     const f = await readCurrentField<unknown>(ctx.profileId, "presence.website_url");
     // "none" (2.1.2.1) is no address.
     url =
-      f?.status === "answered" && typeof f.value === "string" && addressIn(f.value) !== null
+      isOwnersAnswer(f) && typeof f.value === "string" && addressIn(f.value) !== null
         ? f.value
         : null;
   }

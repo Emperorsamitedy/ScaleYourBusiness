@@ -50,6 +50,15 @@ function input(rows: CurrentRow[]): RecordInput {
 }
 
 describe("the record sheet", () => {
+  it("marks a worked-out value the person said yes to, and no other", () => {
+    const source = { kind: "inferred", derived_from: ["identity.team_size"], method: "m" };
+    const at = { field_key: "identity.size_band", status: "inferred" };
+    const [yes] = listFacts(input([row({ ...at, source: { ...source, confirmed: true } })]));
+    const [no] = listFacts(input([row({ ...at, source })]));
+    expect(yes!.confirmed).toBe(true);
+    expect(no).not.toHaveProperty("confirmed");
+  });
+
   it("lists facts newest first, raw value intact, with the bank question that wrote it", () => {
     const rows = [
       row({ field_key: "identity.legal_name", value: "Fernhill Ceramics" }),

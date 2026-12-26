@@ -110,10 +110,29 @@ describe("a value has to be said in the facts it rests on", () => {
       "500 CAD a month",
       "500 美元",
       "€500, about $550",
+      // A sign or a word for a currency with no list of its own still names another one.
+      "500 ₴ a month",
+      "500 ₺",
+      "₹500",
+      "500 yen",
+      "500日元",
+      "500 livres par mois",
+      "500 livres sterling",
+      "500 лей",
+      "500 lira",
+      "500 гривен",
+      "500 korun",
     ]) {
       expect(inEur(eur, text), text).toBe(false);
     }
-    for (const text of ["At most €500 a month", "500 euró", "500 a month", "500欧元", "gift 500"]) {
+    for (const text of [
+      "At most €500 a month",
+      "500 euró",
+      "500 a month",
+      "500欧元",
+      "gift 500",
+      "500 par mois, pour des livres",
+    ]) {
       expect(inEur(eur, text), text).toBe(true);
     }
     // The currency the sentence names is the one to keep, and "$" is any dollar.

@@ -22,6 +22,7 @@ import { mappingKey } from "../connectors/mapping";
 import { getProvider } from "../connectors/registry";
 import { isProviderId } from "../connectors/scopes";
 import type { Money } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import { readCurrentField } from "../profile/field-store";
 import { buildConditionContext } from "../resolver/applicability";
 import type { RankedItem, StockItem } from "./assess";
@@ -307,7 +308,7 @@ export async function loadStock(
     items: judged,
     slow: rankSlow(judged),
     stated_dead_stock:
-      dead?.status === "answered" && dead.value && Number.isSafeInteger(dead.value.amount_minor)
+      isOwnersAnswer(dead) && dead.value && Number.isSafeInteger(dead.value.amount_minor)
         ? dead.value
         : null,
   };

@@ -19,7 +19,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import type { SizeBand } from "../core/size-features";
 import { isSizeBand } from "../core/size-features";
-import { isConfirmed } from "../core/source-ref";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const SIZE_BAND_KEY = "identity.size_band";
 export const TEAM_SIZE_KEY = "identity.team_size";
@@ -86,12 +86,12 @@ export function resolveSizeBand(
   teamSize: BandInputRecord | null | undefined,
   now: Date = new Date(),
 ): ResolvedSizeBand | null {
-  if (stated && (stated.status === "answered" || isConfirmed(stated.source))) {
+  if (stated?.status === "unknown") return null;
+  if (isOwnersAnswer(stated)) {
     const code = codeOf(stated.value);
     return code !== null && isSizeBand(code) ? { band: code, via: "stated" } : null;
   }
-  if (stated?.status === "unknown") return null;
-  if (teamSize?.status !== "answered" || typeof teamSize.value !== "number") return null;
+  if (!isOwnersAnswer(teamSize) || typeof teamSize.value !== "number") return null;
   const band = bandForTeamSize(teamSize.value);
   if (band === null) return null;
   return {

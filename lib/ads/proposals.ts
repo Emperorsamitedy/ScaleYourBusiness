@@ -69,6 +69,7 @@ import {
 import { careState } from "../care/day-zero";
 import { logSafeError } from "../core/log-safe";
 import { format, money, perUnit, scaleMinor, scaleMinorBy } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { LimitLlm } from "../proposals/hard-limits";
 import {
   checkHardLimits,
@@ -325,7 +326,7 @@ export async function monthlyAdCeiling(
     profileId,
     CEILING_KEY,
   );
-  return field?.status === "answered" && field.value ? field.value : null;
+  return isOwnersAnswer(field) && field.value ? field.value : null;
 }
 
 /**

@@ -77,6 +77,7 @@ import { computeCompleteness, scoreQuestions } from "../scorer/completeness";
 import { computeEconomics } from "../economics/unit-economics";
 import { displaySourceKind } from "../connectors/measured";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldRecordRow } from "../profile/field-codec";
 import type { SnapshotEntity } from "../profile/snapshot";
@@ -183,7 +184,7 @@ const SPINES = [
 interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
-  byKey: Map<string, { status: FieldStatus; value: unknown; recorded_at: string }>;
+  byKey: Map<string, { status: FieldStatus; value: unknown; source: unknown; recorded_at: string }>;
   /** The current records in full, for the record sheet. */
   rows: CurrentRow[];
   /** The same rows as Field codec rows, for the live economics view. */
@@ -215,7 +216,12 @@ async function loadRecords(profileId: string): Promise<RecordsView> {
   const byKey: RecordsView["byKey"] = new Map();
   const responseKinds = new Map<string, ResponseKind>();
   for (const r of rows) {
-    byKey.set(r.field_key, { status: r.status, value: r.value, recorded_at: r.recorded_at });
+    byKey.set(r.field_key, {
+      status: r.status,
+      value: r.value,
+      source: r.source,
+      recorded_at: r.recorded_at,
+    });
     const kind = responseKindOf(r.status, displaySourceKind(r.source));
     if (kind !== null) responseKinds.set(r.field_key, kind);
     if (r.status === "answered" || r.status === "inferred" || r.status === "unknown") {
@@ -566,15 +572,12 @@ async function askedEntries(
   for (const q of applicable) {
     const record = view.byKey.get(q.writes_to);
     if (!record) continue;
-    if (
-      record.status === "answered" ||
-      record.status === "unknown" ||
-      record.status === "skipped"
-    ) {
+    if (isOwnersAnswer(record) || record.status === "unknown" || record.status === "skipped") {
       entries.push({
         question_id: q.id,
-        answer_repr:
-          record.status === "answered" ? JSON.stringify(record.value)?.slice(0, 60) : record.status,
+        answer_repr: isOwnersAnswer(record)
+          ? JSON.stringify(record.value)?.slice(0, 60)
+          : record.status,
       });
     }
   }

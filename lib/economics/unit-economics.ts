@@ -24,6 +24,7 @@ import type { Money } from "../core/money";
 import { money, multiply, perUnit, scaleMinor, scaleMinorBy, subtract } from "../core/money";
 import type { Grade } from "../core/grade";
 import { lowestGrade, provenanceGrade, sourceGrade } from "../core/grade";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { SnapshotEntity, SnapshotView } from "../profile/snapshot";
 
 /** A number nobody has to take on faith. */
@@ -125,14 +126,18 @@ interface FactLike {
   source: unknown;
 }
 
+/**
+ * Owner answers (a worked-out value they said yes to is one), plus connector
+ * measurements (P2-10). Other inferred values stay out: this engine won't
+ * build arithmetic on its own derivations, but a sum of Stripe payments is
+ * an input, not a guess.
+ */
+const usable = (f: { status: string; source: unknown }): boolean =>
+  isOwnersAnswer(f) || (f.status === "inferred" && isMeasuredSource(f.source));
+
 function fact(view: SnapshotView, key: string): FactLike | null {
   const f = view.facts.get(key);
-  if (!f || f.value === null) return null;
-  // Owner answers, plus connector measurements (P2-10). Other inferred
-  // values stay out: this engine won't build arithmetic on its own
-  // derivations, but a sum of Stripe payments is an input, not a guess.
-  const usable = f.status === "answered" || (f.status === "inferred" && isMeasuredSource(f.source));
-  if (!usable) return null;
+  if (!f || f.value === null || !usable(f)) return null;
   return { value: f.value, status: f.status, confidence: Number(f.confidence), source: f.source };
 }
 
@@ -182,9 +187,7 @@ function entityFacts(view: SnapshotView, spine: string, id: string): Map<string,
     if (!key.startsWith(prefix)) continue;
     // Owner answers, plus connector measurements such as a store's units
     // sold per matched product (P2-16), for the same reason as fact().
-    const usable =
-      f.status === "answered" || (f.status === "inferred" && isMeasuredSource(f.source));
-    if (!usable || f.value === null) continue;
+    if (!usable(f) || f.value === null) continue;
     out.set(key.slice(prefix.length), {
       value: f.value,
       status: f.status,

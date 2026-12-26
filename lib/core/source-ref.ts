@@ -63,6 +63,18 @@ export function isConfirmed(source: unknown): boolean {
   return s?.kind === "inferred" && s.confirmed === true;
 }
 
+/**
+ * Whether a fact holds the owner's own answer: one they gave, or a worked-out
+ * value they said yes to (data-model §6.4). What reads an answer asks this, so
+ * a yes is worth what a typed one is; a measurement, or what ScaleX worked out
+ * by itself, is not an answer.
+ */
+export function isOwnersAnswer<F extends { status: string; source?: unknown }>(
+  f: F | null | undefined,
+): f is F & { status: "answered" | "inferred" } {
+  return f != null && (f.status === "answered" || isConfirmed(f.source));
+}
+
 export function isSourceKind(value: string): value is SourceKind {
   return (SOURCE_KINDS as readonly string[]).includes(value);
 }

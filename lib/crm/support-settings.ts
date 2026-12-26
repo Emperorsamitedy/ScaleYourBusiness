@@ -13,6 +13,7 @@ import { businessProfiles, supportSettings } from "../../db/schema";
 import { readCurrentField } from "../profile/field-store";
 import type { SupportSettingsRow } from "../support/settings";
 import { DEFAULT_BUSINESS_NAME, settingsForProfile } from "../support/settings";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export class SupportSettingsError extends Error {
   readonly status: number;
@@ -33,7 +34,7 @@ function newSiteKey(): string {
 
 async function businessName(profileId: string): Promise<string> {
   const field = await readCurrentField<string>(profileId, BUSINESS_NAME_KEY);
-  const value = field && field.status === "answered" ? field.value : null;
+  const value = isOwnersAnswer(field) ? field.value : null;
   return typeof value === "string" && value.trim() !== "" ? value.trim() : DEFAULT_BUSINESS_NAME;
 }
 

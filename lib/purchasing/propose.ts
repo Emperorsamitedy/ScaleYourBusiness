@@ -37,6 +37,7 @@ import {
 } from "../proposals/hard-limits";
 import type { NewProposal, ProposalRow } from "../proposals/service";
 import type { Money } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { SupplierInfo } from "../stock/cover";
 import type { CoverRow, CoverView } from "../stock/cover-load";
 import { loadCover } from "../stock/cover-load";
@@ -156,7 +157,7 @@ export interface PoDrafts {
 
 async function answered(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<unknown>(profileId, key);
-  return f?.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 }

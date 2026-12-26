@@ -39,6 +39,7 @@ import { asc, eq } from "drizzle-orm";
 import { readCurrentField } from "../../../../lib/profile/field-store";
 import { BUSINESS_NAME_KEY } from "../../../../lib/crm/support-settings";
 import { requireRole } from "../../../../lib/auth/roles";
+import { isOwnersAnswer } from "../../../../lib/core/source-ref";
 
 const AUTH_COOKIE = "syb_session";
 
@@ -74,7 +75,7 @@ async function suggestedName(accountId: string): Promise<string> {
     .limit(1);
   if (!profile) return "";
   const f = await readCurrentField<unknown>(profile.id, BUSINESS_NAME_KEY);
-  return f && f.status === "answered" && typeof f.value === "string" ? f.value.trim() : "";
+  return isOwnersAnswer(f) && typeof f.value === "string" ? f.value.trim() : "";
 }
 
 export async function GET(): Promise<NextResponse> {

@@ -45,6 +45,7 @@ import {
 import { careState } from "../care/day-zero";
 import { enumCode } from "../core/enum-value";
 import { format, money, roundMinorTo } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { consentLines, hashConsentPayload } from "../execution/consent";
@@ -114,13 +115,13 @@ const GO_LIVE_SENDING =
 
 async function textField(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<unknown>(profileId, key);
-  if (!f || f.status !== "answered") return null;
+  if (!isOwnersAnswer(f)) return null;
   return typeof f.value === "string" && f.value.trim() !== "" ? f.value.trim() : null;
 }
 
 async function codeField(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<unknown>(profileId, key);
-  if (!f || f.status !== "answered") return null;
+  if (!isOwnersAnswer(f)) return null;
   return enumCode(f.value) ?? null;
 }
 

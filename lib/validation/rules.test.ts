@@ -105,7 +105,7 @@ afterAll(async () => {
 describe("the rule set is declarative and versioned (P0-78/79)", () => {
   it("carries ten rules and a version", () => {
     expect(RULES).toHaveLength(10);
-    expect(RULES_VERSION).toBe("1.1.0");
+    expect(RULES_VERSION).toBe("1.2.0");
     for (const rule of RULES) {
       expect(rule.triggers.length).toBeGreaterThan(0);
     }
@@ -130,6 +130,24 @@ describe("margin_mismatch", () => {
     expect(await open(p, "margin_mismatch")).toBeNull();
     const resolved = await latest(p, "margin_mismatch");
     expect((resolved?.resolution as { method: string }).method).toBe("auto_resolved");
+  });
+
+  it("weighs each offer by what it brings in, when the sales of all of them are known", async () => {
+    const p = await newProfile();
+    const [big, little] = [uuid(), uuid()];
+    // Ten at 1,000 keeping 10% and ten at 10 keeping 90% leave about 11% of the takings, not 50%.
+    await w(p, `offers.${big}.price`, money(100_000));
+    await w(p, `offers.${big}.cost_to_deliver`, money(90_000));
+    await w(p, `offers.${big}.volume_period`, 10);
+    await w(p, `offers.${little}.price`, money(1_000));
+    await w(p, `offers.${little}.cost_to_deliver`, money(100));
+    await w(p, `offers.${little}.volume_period`, 10);
+    await w(p, "costs.gross_margin", 11);
+    expect(await open(p, "margin_mismatch")).toBeNull();
+    await w(p, "costs.gross_margin", 50);
+    expect((await open(p, "margin_mismatch"))?.message).toMatchObject({
+      args: { stated: 50, computed: 11 },
+    });
   });
 });
 

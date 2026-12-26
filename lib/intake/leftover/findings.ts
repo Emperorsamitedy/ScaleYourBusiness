@@ -194,8 +194,9 @@ const plain = (s: string): string => s.normalize("NFKC").toLowerCase().replace(/
 
 /**
  * What names a currency in a sentence, in the app's languages, and every
- * currency it can stand for: "$" is any dollar. A code is read by itself
- * (currenciesIn).
+ * currency it can stand for: "$" is any dollar. A sign or a word with none
+ * names one that is not read here, so no amount beside it can be offered. A
+ * code is read by itself (currenciesIn).
  */
 const CURRENCY_NAMES: readonly [RegExp, readonly string[]][] = [
   [/€|(?<!\p{L})eur(?!\p{L})|(?<!\p{L})eur[oó](?!p)|евро|欧元/iu, ["EUR"]],
@@ -203,16 +204,30 @@ const CURRENCY_NAMES: readonly [RegExp, readonly string[]][] = [
     /\$|(?<!\p{L})us(?:d|\$)(?!\p{L})|(?<!\p{L})d[oó]l+[aá]r|доллар|美元/iu,
     ["USD", "CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "TWD"],
   ],
-  [/£|(?<!\p{L})(?:gbp|pounds?|pfund|sterling|libras?)(?!\p{L})|фунт|英镑/iu, ["GBP"]],
+  [
+    /£|(?<!\p{L})(?:gbp|pounds?|pfund|sterling|libras?)(?!\p{L})|(?<=\d\s?)livres?(?!\p{L})|фунт|英镑/iu,
+    ["GBP"],
+  ],
   [/(?<!\p{L})(?:ft|huf)(?!\p{L})|(?<!\p{L})forint|форинт|福林/iu, ["HUF"]],
   [/₽|(?<=\d\s?)rub(?!\p{L})|(?<!\p{L})(?:rubel|rublo|rouble)|(?<!\p{L})руб|卢布/iu, ["RUB"]],
   [/¥|￥/u, ["CNY", "JPY"]],
+  [/(?<!\p{L})(?:[yj]en(?:es)?(?!\p{L})|[ий]ен)|日元|日圆/iu, ["JPY"]],
   [/(?<!\p{L})(?:cny|rmb|yuan)(?!\p{L})|юан|人民币|(?<![美欧日港])元/iu, ["CNY"]],
   [/(?<!\p{L})(?:chf|franken|francs?|francos)(?!\p{L})|(?<=\d\s?)frank|франк|法郎/iu, ["CHF"]],
   [/(?<!\p{L})(?:zł|pln)(?!\p{L})|(?<!\p{L})zlot|злот/iu, ["PLN"]],
   [/(?<!\p{L})(?:kč|czk)(?!\p{L})/iu, ["CZK"]],
-  [/(?<=\d\s?)(?:lei|ron)(?!\p{L})/iu, ["RON"]],
+  [/(?<=\d\s?)(?:lei|ron|лей|лея|леев)(?!\p{L})/iu, ["RON"]],
   [/(?<!\p{L})kr(?!\p{L})/iu, ["SEK", "NOK", "DKK", "ISK"]],
+  [
+    /(?<=\d\s?)(?:kron|korun|korona|corona|couronne|крон)|克朗/iu,
+    ["SEK", "NOK", "DKK", "ISK", "CZK"],
+  ],
+  [/港[元币]/u, ["HKD"]],
+  [/[^\P{Sc}€$£₽¥￥]/u, []],
+  [
+    /(?<=\d\s?)(?:l[ií]ra|лир|rupee|rupi|rúpi|roupie|рупи|dirham|дирхам|[hg]r[yi][vw]n|гривн|гривен)|里拉|卢比/iu,
+    [],
+  ],
 ];
 
 /** Pure: each currency a sentence names, as every one it could be. */

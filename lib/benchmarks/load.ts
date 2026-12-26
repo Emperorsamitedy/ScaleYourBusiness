@@ -12,6 +12,7 @@ import type { Facts } from "../cash/inputs";
 import { ORDERS_MONTHLY_KEY } from "../cash/keys";
 import type { Field } from "../core/field";
 import { isSizeBand } from "../core/size-features";
+import { isOwnersAnswer } from "../core/source-ref";
 import { COUNTRY_KEY, countryCode } from "../hours/timezone";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
@@ -84,10 +85,10 @@ export function benchInputsOf(
       ? country.value.trim()
       : "";
   const band = codesOf(facts.get(SIZE_BAND_KEY))?.[0] ?? null;
-  const stated = facts.get(SIZE_BAND_KEY)?.status === "answered";
+  const stated = isOwnersAnswer(facts.get(SIZE_BAND_KEY));
   return {
     as_of: asOf,
-    business_type: typeField?.status === "answered" ? typeField.value : null,
+    business_type: isOwnersAnswer(typeField) ? typeField.value : null,
     country: countryRaw === "" ? null : { raw: countryRaw, iso: countryCode(countryRaw) },
     team_size: countFactOf(facts.get(TEAM_SIZE_KEY)),
     size_band: stated && band !== null && isSizeBand(band) ? band : null,

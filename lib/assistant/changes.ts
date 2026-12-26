@@ -50,7 +50,7 @@ import type { Field } from "../core/field";
 import { fieldId, utteranceId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { isIsoCurrency, readAmount } from "../core/money";
-import { isConfirmed } from "../core/source-ref";
+import { isConfirmed, isOwnersAnswer } from "../core/source-ref";
 import type { SizeBand } from "../core/size-features";
 import { addGoal, listGoals, setGoalAttr } from "../content/goals";
 import type { CalendarBasis, CalendarEdit } from "../content/calendar";
@@ -343,7 +343,7 @@ export function scheduleText(schedule: OpeningSchedule): string {
  */
 async function readSchedule(ctx: Ctx): Promise<OpeningSchedule | null> {
   const hours = await readCurrentField<string>(ctx.profileId, HOURS_KEY);
-  if (!hours || hours.status !== "answered" || typeof hours.value !== "string") return null;
+  if (!isOwnersAnswer(hours) || typeof hours.value !== "string") return null;
   const cached = await readCurrentField<OpeningSchedule>(ctx.profileId, SCHEDULE_KEY);
   if (cached && cached.status === "inferred" && cached.recorded_at >= hours.recorded_at) {
     return cached.value;
@@ -618,8 +618,7 @@ async function prepareFact(
     );
   }
   // A worked-out value the owner said yes to is their answer, and is changed as one.
-  const confirmed = isConfirmed(rec?.field.source);
-  if (rec && rec.field.status === "inferred" && !confirmed) {
+  if (rec && rec.field.status === "inferred" && !isConfirmed(rec.field.source)) {
     return linkOnly(
       entry,
       `Your ${label} is ${now}, which I worked out from other answers. Change those, and it follows.`,
@@ -683,11 +682,7 @@ async function prepareFact(
     rec && spec.type === "single_select" && typeof rec.field.value === "object" && rec.field.value
       ? optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now))
       : now;
-  if (
-    rec &&
-    (rec.field.status === "answered" || confirmed) &&
-    isEqualValue(rec.field.value, value)
-  ) {
+  if (rec && isOwnersAnswer(rec.field) && isEqualValue(rec.field.value, value)) {
     return already(entry, `Your ${label} is already ${current}`, current, slot);
   }
   return prepared(entry, {
@@ -816,7 +811,7 @@ const ruleHandler: Handler = {
     if (rule === "") return asked(entry, "What should the rule say, in your words?");
     const rec = await currentRecord(ctx.profileId, BOUNDARIES_KEY);
     const existing =
-      rec && rec.field.status === "answered" && typeof rec.field.value === "string"
+      rec && isOwnersAnswer(rec.field) && typeof rec.field.value === "string"
         ? rec.field.value
         : "";
     if (existing.toLowerCase().includes(rule.toLowerCase())) {
@@ -849,7 +844,7 @@ const ruleRemoveHandler: Handler = {
   async prepare(ctx, _change, entry) {
     const rec = await currentRecord(ctx.profileId, BOUNDARIES_KEY);
     const existing =
-      rec && rec.field.status === "answered" && typeof rec.field.value === "string"
+      rec && isOwnersAnswer(rec.field) && typeof rec.field.value === "string"
         ? rec.field.value
         : "";
     const pick = ruleToRemove(existing === "none" ? "" : existing, ctx.ownerText);

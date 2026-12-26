@@ -24,6 +24,7 @@ import {
   tapeStamp,
   tileColumns,
   basisWord,
+  canChange,
   currencyMark,
   factCountText,
   factLabel,
@@ -357,6 +358,18 @@ describe("going back", () => {
     expect(previousQuestion([fact({ question_id: null })], null)).toBeNull();
     // An explicit unknown can be reopened: it is a response (rule 5).
     expect(previousQuestion([fact({ question_id: "3.2", status: "unknown" })], null)).toBe("3.2");
+  });
+});
+
+describe("what can be changed from the record", () => {
+  it("an answer, a gap, and a worked-out value the person said yes to; never one that follows", () => {
+    const at = { question_id: "5.3a" };
+    for (const status of ["answered", "unknown", "skipped"])
+      expect(canChange(fact({ ...at, status })), status).toBe(true);
+    const inferred = { ...at, status: "inferred", source_kind: "inferred" };
+    expect(canChange(fact({ ...inferred, confirmed: true }))).toBe(true);
+    expect(canChange(fact(inferred))).toBe(false);
+    expect(canChange(fact({ question_id: null }))).toBe(false);
   });
 });
 

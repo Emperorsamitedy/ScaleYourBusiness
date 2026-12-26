@@ -19,18 +19,22 @@ import {
   rateLimits,
   snapshotRecords,
 } from "../../../db/schema";
+import { monthlyAdCeiling } from "../../ads/proposals";
 import { loadBank } from "../../bank/loader";
 import { createField } from "../../core/field";
 import type { FieldStatus } from "../../core/field-status";
 import { fieldId } from "../../core/ids";
 import { prepareChange } from "../../assistant/changes";
 import { isoDateTime } from "../../core/iso";
+import { computeEconomics } from "../../economics/unit-economics";
 import { measuredMetricsFor } from "../../interviewer/first-interview";
 import { journeyFacts } from "../../journey/read";
 import { buildFactSheet } from "../../profile/factsheet";
 import { writeField } from "../../profile/field-store";
 import { countOpenQuestions } from "../../profile/open-questions";
+import { ensureSnapshot, readSnapshot } from "../../profile/snapshot";
 import { applicableQuestions, buildConditionContext } from "../../resolver/applicability";
+import { openFindings } from "../../validation/engine";
 import { getIntakeState, recordAnswer } from "../service";
 import { MAX_CHECKED, SHORT_LIST } from "./findings";
 import type { LeftoverLlm } from "./model";
@@ -529,6 +533,77 @@ describe("the last open questions", () => {
     expect(one).toMatchObject({ kind: "answered", answer: "90%", more: 0 });
     expect(one).not.toHaveProperty("products");
     expect(one?.kind === "answered" && one.said.map((s) => s.answer)).toEqual(["€10.00", "€1.00"]);
+  });
+
+  it("works with an amount said yes to as with one typed", async () => {
+    const said = "We spend 500 euros a month on ads, never above 800 a month.";
+    await says(me.profileId, PROBLEM, "answered", said);
+    const yes = (vocabulary_id: string) => ({ vocabulary_id, code: "yes" });
+    await says(me.profileId, "marketing.advertising_status", "answered", yes("advertising_status"));
+    await says(me.profileId, "revenue.generates_revenue", "answered", yes("revenue_status"));
+    await says(me.profileId, "revenue.monthly_revenue", "answered", money(5000));
+    await says(me.profileId, "marketing.monthly_ad_spend", "skipped");
+    await says(me.profileId, "marketing.monthly_ad_ceiling", "skipped");
+    await restUnknown();
+    const roas = async () =>
+      computeEconomics(await readSnapshot((await ensureSnapshot(me.profileId)).id), "EUR")
+        .return_on_ad_spend;
+    expect(await roas()).toBeNull();
+    expect(await monthlyAdCeiling(me.profileId)).toBeNull();
+
+    await check(async ({ user }) => {
+      const id = (text: string) =>
+        user
+          .split("\n")
+          .find((l) => l.includes(text))
+          ?.split(" | ")[0] ?? "none";
+      const amount = (question: string, number: number) => ({
+        question: id(question),
+        outcome: "already_answered",
+        facts: [id(said)],
+        codes: [],
+        yes_no: null,
+        number,
+        currency: "EUR",
+        text: null,
+        reason: null,
+      });
+      return {
+        text: JSON.stringify({
+          questions: [
+            amount("spend on ads per month", 500),
+            amount("want to spend on ads in a month", 800),
+          ],
+        }),
+        calls: [],
+      };
+    });
+    for (const id of ["8.1a", "8.1i"])
+      await sayYes(me.accountId, me.profileId, id, await token(id), "en");
+    expect((await roas())?.value).toBe(10);
+    expect(await monthlyAdCeiling(me.profileId)).toEqual(money(800));
+  });
+
+  it("holds a margin said yes to against the prices and costs, as it does a typed one", async () => {
+    await says(me.profileId, "revenue.generates_revenue", "answered", {
+      vocabulary_id: "revenue_status",
+      code: "yes",
+    });
+    await restUnknown();
+    // 10.8% of the takings: the plain average of the two margins would be 50%.
+    const [big] = await sells([
+      { name: "Kitchen", price: money(1000), cost: money(900), volume: 10 },
+      { name: "Handle", price: money(10), cost: money(1), volume: 10 },
+    ]);
+    const mismatch = async () =>
+      (await openFindings(me.profileId)).filter((f) => f.rule_id === "margin_mismatch");
+    await sayYes(me.accountId, me.profileId, MARGIN.id, await token(MARGIN.id), "en");
+    expect((await current(me.profileId, MARGIN.key))?.value).toBe(10.8);
+    expect(await mismatch()).toEqual([]);
+
+    await says(me.profileId, `offers.${big}.cost_to_deliver`, "answered", money(500));
+    expect((await current(me.profileId, MARGIN.key))?.value).toBe(10.8);
+    expect(await mismatch()).toMatchObject([{ message: { args: { stated: 11, computed: 50 } } }]);
   });
 
   it("lets Lex change an answer that was said yes to, and not one that follows by itself", async () => {

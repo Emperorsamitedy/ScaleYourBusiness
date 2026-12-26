@@ -13,6 +13,7 @@
 // index allows the same rule to fire again later.
 
 import { logSafeError } from "../core/log-safe";
+import { isOwnersAnswer } from "../core/source-ref";
 import { and, eq, isNull, like, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { fieldRecords, offers, suppliers, validationFindings } from "../../db/schema";
@@ -31,7 +32,11 @@ function contextFor(profileId: string): RuleContext {
   return {
     async scalar(key) {
       const rows = await db
-        .select({ value: fieldRecords.value, status: fieldRecords.status })
+        .select({
+          value: fieldRecords.value,
+          status: fieldRecords.status,
+          source: fieldRecords.source,
+        })
         .from(fieldRecords)
         .where(
           and(
@@ -41,11 +46,15 @@ function contextFor(profileId: string): RuleContext {
           ),
         );
       const row = rows[0];
-      return row && row.status === "answered" ? row.value : null;
+      return isOwnersAnswer(row) ? row.value : null;
     },
     async observedAt(key) {
       const rows = await db
-        .select({ observed_at: fieldRecords.observed_at, status: fieldRecords.status })
+        .select({
+          observed_at: fieldRecords.observed_at,
+          status: fieldRecords.status,
+          source: fieldRecords.source,
+        })
         .from(fieldRecords)
         .where(
           and(
@@ -55,7 +64,7 @@ function contextFor(profileId: string): RuleContext {
           ),
         );
       const row = rows[0];
-      return row && row.status === "answered" ? row.observed_at : null;
+      return isOwnersAnswer(row) ? row.observed_at : null;
     },
     async entities(spine) {
       const rows = await db

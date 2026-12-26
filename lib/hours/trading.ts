@@ -31,6 +31,7 @@ import { competitorLine, competitorOpenings } from "./competitors";
 import { coverageLine } from "./coverage";
 import { ensureTimezone } from "./timezone";
 import { perUnit, ratioBp } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const TRADING = {
   /** The window read, ending yesterday. */
@@ -446,9 +447,7 @@ export async function openHourCost(profileId: string, currency: string): Promise
     profileId,
     OPEN_HOUR_COST_KEY,
   );
-  return costField?.status === "answered" &&
-    costField.value &&
-    costField.value.currency === currency
+  return isOwnersAnswer(costField) && costField.value && costField.value.currency === currency
     ? costField.value.amount_minor
     : null;
 }

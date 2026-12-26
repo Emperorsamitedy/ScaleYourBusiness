@@ -409,6 +409,11 @@ export function previousQuestion(
   return hit?.question_id ?? null;
 }
 
+/** Whether the record offers a change: the person's own answers and gaps, never what follows by itself. */
+export const canChange = (fact: RecordFact): boolean =>
+  fact.question_id !== null &&
+  (["answered", "unknown", "skipped"].includes(fact.status) || fact.confirmed === true);
+
 /* ── the tape ── */
 
 /**

@@ -73,6 +73,7 @@ import type { CampaignReviewVerdict } from "./campaign-review";
 import { accountCampaignReview } from "./campaign-review";
 import { SEGMENT_KIND, SEGMENT_MODULE } from "./segment-proposals";
 import { computeSegments } from "./segments";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export class CampaignSendError extends Error {
   readonly status: number;
@@ -137,7 +138,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 async function answered(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<string>(profileId, key);
-  return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 }
