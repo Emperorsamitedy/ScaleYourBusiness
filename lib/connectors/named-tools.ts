@@ -4,7 +4,8 @@
 // What they said is read from the answers that name a platform: coded
 // answers through ANSWER_CODES, which is data keyed by the bank's own codes
 // (named-tools.test.ts holds every code to the bank), and the two written
-// answers by the platform's own name. A platform is reminded about only when
+// answers by the platform's own name, where the answer says it is used and
+// not that it isn't (in-use.ts). A platform is reminded about only when
 // a connection for it exists and is set up here (`offered`), none is held,
 // and the reminder was not put away. No model is asked.
 
@@ -15,6 +16,7 @@ import { enumCode } from "../core/enum-value";
 import { googleAdsEnv, instagramLoginEnv, tiktokAdsEnv, tiktokPostingEnv } from "../env";
 import type { ExecutionProviderId } from "../execution/scopes";
 import { PRESENCE_FIELDS, namesPlatform } from "../presence/detect";
+import { saidInUse } from "./in-use";
 import type { ProviderId } from "./scopes";
 
 export const NAMED_PLATFORMS = [
@@ -104,7 +106,7 @@ export const PLATFORMS: Readonly<Record<NamedPlatform, PlatformRow>> = {
     name: "TikTok Ads",
     providers: ["tiktok_ads"],
     offered: () => tiktokAdsEnv() !== null,
-    href: write("cn-tiktok-title"),
+    href: write("cn-ttads-title"),
   },
 };
 
@@ -174,15 +176,17 @@ const TOOL_NAMES: Partial<Record<NamedPlatform, RegExp>> = {
 const words = (v: unknown): string =>
   Array.isArray(v) ? v.map(words).join("\n") : typeof v === "string" ? v : "";
 
-/** Pure: the platforms one answer names. */
+/** Pure: the platforms one answer says are used. */
 export function namedIn(fieldKey: string, value: unknown): NamedPlatform[] {
   if (fieldKey === SOCIAL_FIELD) {
-    const said = words(value);
-    return (["instagram", "facebook", "tiktok"] as const).filter((k) => namesPlatform(said, k));
+    return saidInUse(words(value), ["instagram", "facebook", "tiktok"] as const, namesPlatform);
   }
   if (fieldKey === TOOLS_FIELD) {
-    const said = words(value);
-    return NAMED_PLATFORMS.filter((p) => TOOL_NAMES[p]?.test(said) === true);
+    return saidInUse(
+      words(value),
+      NAMED_PLATFORMS,
+      (said, p) => TOOL_NAMES[p]?.test(said) === true,
+    );
   }
   const key = /^channels\.[^.]+\.platform$/.test(fieldKey) ? CHANNEL_PLATFORM : fieldKey;
   const codes = ANSWER_CODES[key]?.codes;

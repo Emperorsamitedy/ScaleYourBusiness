@@ -136,3 +136,22 @@ export const INTERVIEW_WHAT_IS_OPEN = "/intake?again=start";
 
 /** The interview with Lex, in the conversation (components/chat/LexInterview). */
 export const INTERVIEW_WITH_LEX = "/chat?interview=1";
+
+/** Lex, going through every question still open, each once. */
+export const INTERVIEW_WHAT_IS_OPEN_WITH_LEX = `${INTERVIEW_WITH_LEX}&again=start`;
+
+/**
+ * Pure: the interview's two ways in from Getting started. The first interview
+ * stops asking when its eight minutes are spent (lib/interviewer/first-interview),
+ * with many questions still open and sometimes the core unfinished; the plain
+ * address then only says it is complete. So once the interview has begun, both
+ * ways go on through what is open: the usual questions first, then the rest.
+ */
+export function interviewWays(j: Pick<Journey, "interview_started">): {
+  withLex: string;
+  withForm: string;
+} {
+  return j.interview_started
+    ? { withLex: INTERVIEW_WHAT_IS_OPEN_WITH_LEX, withForm: INTERVIEW_WHAT_IS_OPEN }
+    : { withLex: INTERVIEW_WITH_LEX, withForm: STEP_HREF.interview };
+}

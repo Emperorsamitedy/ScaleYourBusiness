@@ -2,29 +2,16 @@
 
 // On the fact sheet, beside what is still open: the socials and tools the
 // person said they use and has not connected (TASKS-TEDI item 26). The same
-// list as the bell's, from the same read (/api/nav), so putting one away in
-// either place puts it away in both. Nothing to connect draws nothing.
+// list as the bell's, the one the frame holds, so putting one away in either
+// place puts it away in both. Nothing to connect draws nothing.
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { NavCounts } from "../../app/api/nav/route";
-import type { ConnectReminder } from "../../lib/connectors/named-tools";
-import { usePutAway } from "../nav/usePutAway";
+import { useConnectReminders } from "../nav/NavContext";
 
 export function ToConnect() {
   const t = useTranslations("factsheet.toConnect");
-  const [reminders, setReminders] = useState<ConnectReminder[]>([]);
-  const load = useCallback(async (): Promise<void> => {
-    try {
-      const res = await fetch("/api/nav");
-      if (res.ok) setReminders(((await res.json()) as NavCounts).to_connect ?? []);
-    } catch {
-      // The reminder is an extra: without it the fact sheet is whole.
-    }
-  }, []);
-  useEffect(() => void load(), [load]);
-  const { shown, putAway } = usePutAway(reminders);
+  const { shown, putAway } = useConnectReminders();
   if (shown.length === 0) return null;
   return (
     <section className="fs-card fs-open" aria-labelledby="fs-connect-h">

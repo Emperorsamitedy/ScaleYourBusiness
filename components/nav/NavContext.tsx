@@ -6,6 +6,7 @@
 // are no-ops outside the frame, so a component never needs to check.
 
 import { createContext, useContext } from "react";
+import type { ConnectReminder } from "../../lib/connectors/named-tools";
 
 const RefreshCtx = createContext<() => void>(() => undefined);
 export const NavRefreshProvider = RefreshCtx.Provider;
@@ -21,6 +22,24 @@ export const BusinessNameProvider = BusinessCtx.Provider;
 /** The business's own name as the menu read it; null while unknown, and outside the frame. */
 export function useBusinessName(): string | null {
   return useContext(BusinessCtx);
+}
+
+/** The "connect what you use" reminders, one list for the bell and the fact sheet. */
+export interface ConnectReminders {
+  shown: ConnectReminder[];
+  /** Puts one away for good: gone from every place that lists it at once. */
+  putAway: (platform: ConnectReminder["platform"]) => Promise<void>;
+}
+
+const RemindersCtx = createContext<ConnectReminders>({
+  shown: [],
+  putAway: async () => undefined,
+});
+export const ConnectRemindersProvider = RemindersCtx.Provider;
+
+/** What is still to connect, as the menu read it; nothing outside the frame. */
+export function useConnectReminders(): ConnectReminders {
+  return useContext(RemindersCtx);
 }
 
 export interface LexApi {

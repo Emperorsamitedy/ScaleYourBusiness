@@ -4,6 +4,7 @@ import {
   JOURNEY_STEPS,
   type JourneyFacts,
   QUESTIONS_LEFT,
+  interviewWays,
   journeyOf,
   statusOf,
 } from "./stage";
@@ -120,6 +121,25 @@ describe("a new business keeps answering until few questions are left", () => {
     expect(j.set_up).toBe(true);
     expect(j.next).toBe("connect");
     expect(j.keep_answering).toBe(25);
+  });
+});
+
+describe("interviewWays: the interview's two ways in", () => {
+  it("go on through what is open once it has begun, the core finished or not", () => {
+    for (const core_done of [false, true]) {
+      const j = journeyOf({ ...NEW, currency_chosen: true, facts: 32, core_done });
+      expect(interviewWays(j)).toEqual({
+        withLex: "/chat?interview=1&again=start",
+        withForm: "/intake?again=start",
+      });
+    }
+  });
+
+  it("start from the beginning when nothing was told yet", () => {
+    expect(interviewWays(journeyOf({ ...NEW, currency_chosen: true }))).toEqual({
+      withLex: "/chat?interview=1",
+      withForm: "/intake",
+    });
   });
 });
 

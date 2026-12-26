@@ -78,6 +78,7 @@ import { type AttentionItem, needAt } from "./attention";
 import { Shortcuts } from "./Shortcuts";
 import {
   BusinessNameProvider,
+  ConnectRemindersProvider,
   NavRefreshProvider,
   ReviewOpenerProvider,
   useLex,
@@ -88,6 +89,7 @@ import {
 import type { ReviewOpener } from "./NavContext";
 import { PlaceIcon, ScreenIcon } from "./nav-icons";
 import { useBarFit } from "./useBarFit";
+import { usePutAway } from "./usePutAway";
 import "../../app/shell.css";
 
 // Fetched when a decision is first opened in place from Lex or the
@@ -981,6 +983,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   const framed = showsNav(path);
   const { counts, refresh } = useCounts(path, framed);
+  const reminders = usePutAway(counts?.to_connect ?? [], refresh);
   const [palette, setPalette] = useState(false);
   const [help, setHelp] = useState(false);
   const [more, setMore] = useState(false);
@@ -1076,7 +1079,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                   </button>
                   {/* The owner, 2026-11-20: a button in the top right corner between Hungarian and English. */}
                   <LanguageToggle className="sx-lang" />
-                  <Notifications counts={counts} />
+                  <Notifications counts={counts} connect={reminders} />
                   {stripStop(path) && <EmergencyStop variant="masthead" />}
                 </header>
                 <RouteProgress path={path} />
@@ -1096,7 +1099,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
                   <div className="app-main">
                     <DeepLinkMark />
                     <BusinessNameProvider value={counts?.business ?? null}>
-                      {children}
+                      <ConnectRemindersProvider value={reminders}>
+                        {children}
+                      </ConnectRemindersProvider>
                     </BusinessNameProvider>
                   </div>
                 </div>
