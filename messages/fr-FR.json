@@ -1267,6 +1267,7 @@
         "readOn": "Lu sur {site}",
         "read": "Lu sur le web",
         "worked": "Calculé par Lex",
+        "confirmed": "Vous, en disant oui à ce qu’indique une réponse précédente",
         "document": "D’un fichier que vous avez envoyé",
         "default": "Hypothèse de départ de Lex jusqu’à confirmation"
       },
@@ -12543,5 +12544,32 @@
     "addLink": "Ajouter une autre page",
     "removeLink": "Retirer",
     "linksFull": "C’est le maximum de pages par lecture."
+  },
+  "leftover": {
+    "heading": "Les questions que vous avez passées ou dont vous n’étiez pas sûr",
+    "lede": "Je les ai comparées à ce que vous m’avez déjà dit. Rien n’est enregistré sans votre accord.",
+    "ledeOpen": "Vous pouvez encore répondre à chacune.",
+    "checking": "Je les compare à vos autres réponses",
+    "told": "Vous m’avez déjà dit :",
+    "settled": "Cette question ne s’applique plus, car vous avez dit :",
+    "soAnswer": "La réponse ici est donc <b>{answer}</b> ?",
+    "more": "{count, plural, one {et # autre réponse} many {et # autres réponses} other {et # autres réponses}}",
+    "skipped": "Passée",
+    "unknown": "Vous avez dit ne pas savoir",
+    "yes": "Oui",
+    "no": "Non",
+    "change": "Modifier",
+    "leaveOut": "La laisser de côté",
+    "answerAnyway": "Répondre quand même",
+    "answer": "Répondre",
+    "leftOut": "Laissées de côté",
+    "putBack": "La remettre",
+    "showAll": "Tout afficher ({count})",
+    "showFewer": "Afficher moins",
+    "doneYes": "Enregistré.",
+    "doneLeftOut": "Laissée de côté. Elle ne compte plus comme ouverte.",
+    "donePutBack": "La question est de retour.",
+    "moved": "Vos réponses ont changé entre-temps. Voici où nous en sommes.",
+    "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
   }
 }

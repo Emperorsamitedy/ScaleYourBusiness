@@ -1267,6 +1267,7 @@
         "readOn": "Gelesen auf {site}",
         "read": "Im Web gelesen",
         "worked": "Von Lex berechnet",
+        "confirmed": "Sie, mit Ihrem Ja zu dem, was eine frühere Antwort ergibt",
         "document": "Aus einer hochgeladenen Datei",
         "default": "Startannahme von Lex, bis Sie bestätigen"
       },
@@ -12543,5 +12544,32 @@
     "addLink": "Weitere Seite hinzufügen",
     "removeLink": "Entfernen",
     "linksFull": "Mehr Seiten liest ein Durchgang nicht."
+  },
+  "leftover": {
+    "heading": "Fragen, die Sie übersprungen haben oder bei denen Sie unsicher waren",
+    "lede": "Ich habe sie mit dem verglichen, was Sie mir schon gesagt haben. Nichts wird erfasst, bevor Sie zustimmen.",
+    "ledeOpen": "Sie können jede davon noch beantworten.",
+    "checking": "Ich vergleiche sie mit Ihren anderen Antworten",
+    "told": "Das haben Sie mir schon gesagt:",
+    "settled": "Das trifft nicht mehr zu, denn Sie haben gesagt:",
+    "soAnswer": "Die Antwort hier ist also <b>{answer}</b>?",
+    "more": "{count, plural, one {und # weitere Antwort} other {und # weitere Antworten}}",
+    "skipped": "Übersprungen",
+    "unknown": "Sie haben gesagt, Sie wissen es nicht",
+    "yes": "Ja",
+    "no": "Nein",
+    "change": "Ändern",
+    "leaveOut": "Weglassen",
+    "answerAnyway": "Trotzdem beantworten",
+    "answer": "Beantworten",
+    "leftOut": "Weggelassen",
+    "putBack": "Zurückholen",
+    "showAll": "Alle {count} anzeigen",
+    "showFewer": "Weniger anzeigen",
+    "doneYes": "Erfasst.",
+    "doneLeftOut": "Weggelassen. Die Frage zählt nicht mehr als offen.",
+    "donePutBack": "Die Frage ist wieder da.",
+    "moved": "Ihre Antworten haben sich inzwischen geändert. So steht es jetzt.",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal."
   }
 }

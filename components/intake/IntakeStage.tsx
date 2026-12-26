@@ -36,6 +36,7 @@ import type {
 import "@/app/intake.css";
 import { AreaTiles } from "./AreaTiles";
 import { KeepAccess } from "./KeepAccess";
+import { ClosingLeftover } from "./LeftoverPanel";
 import { LiveReading, Readiness } from "./LiveReading";
 import { Masthead } from "./Masthead";
 import { departMs } from "./motion";
@@ -637,6 +638,9 @@ export function IntakeStage({
                 openCount(state.readout) > 0 ? () => void steer({ again: "start" }, null) : null
               }
             />
+          )}
+          {state?.done && (
+            <ClosingLeftover onChanged={() => void steer({}, null)} onAsk={askQuestion} />
           )}
           {!state?.done && question && (
             <QuestionCard

@@ -1,0 +1,93 @@
+/* The questions the person skipped or wasn't sure about (components/intake/
+   LeftoverPanel): one card on the interview's closing screen and on the fact
+   sheet, in that page's own card, buttons and links. */
+
+.lo h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.lo h2:focus:not(:focus-visible) {
+  outline: none;
+}
+.lo h3 {
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.lo-lede,
+.lo-note,
+.lo-sub,
+.lo-so {
+  margin: 4px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lo-lede,
+.lo-sub {
+  color: var(--sheet-ink-2);
+}
+.lo-note:empty {
+  display: none;
+}
+.lo-list,
+.lo-said,
+.lo-out {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lo-list {
+  margin-top: 12px;
+}
+.lo-list > li {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.lo-q {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+.lo-said li {
+  margin-top: 2px;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.lo b {
+  font-weight: 650;
+}
+.lo-so {
+  margin-top: 8px;
+}
+.lo-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+.lo .fs-link,
+.lo .ix-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.lo a.fs-link {
+  display: inline-flex;
+  align-items: center;
+}
+.lo-out li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  font-size: 14px;
+}
+.lo-out li button {
+  flex: none;
+}

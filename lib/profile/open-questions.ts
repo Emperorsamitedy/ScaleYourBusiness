@@ -7,7 +7,8 @@
 // answer, a skipped question is not (rule 5). One a live connection measures
 // is never asked for the first time (lib/interviewer/budget), so it is not
 // open either: the interview's closing card, which leaves it out too, then
-// counts the same.
+// counts the same. One the person left out, because an earlier answer settles
+// it (lib/intake/leftover), does not apply, so it is in none of these.
 
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
@@ -15,7 +16,7 @@ import { bankQuestions, bankVersions } from "../../db/schema";
 import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
 import { isMeasured } from "../interviewer/budget";
-import { conditionHolds } from "../resolver/applicability";
+import { applies } from "../resolver/applicability";
 import { PRIORITY_WEIGHTS, isResponse } from "../scorer/completeness";
 
 /**
@@ -94,7 +95,7 @@ export async function openQuestions(
       and(eq(bankVersions.version, bankQuestions.bank_version), eq(bankVersions.is_current, true)),
     );
   if (questions.length === 0) return null;
-  const applicable = questions.filter((q) => conditionHolds(q.condition, ctx));
+  const applicable = questions.filter((q) => applies(q, ctx));
   return stillOpen(applicable, (key) => statuses.get(key), measured)
     .map((q) => ({
       id: q.id,

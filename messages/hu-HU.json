@@ -1267,6 +1267,7 @@
         "readOn": "Olvasva itt: {site}",
         "read": "A weben olvasva",
         "worked": "Lex számolta ki",
+        "confirmed": "Ön, amikor igent mondott arra, ami egy korábbi válaszából következik",
         "document": "Egy feltöltött fájlból",
         "default": "Lex kiinduló feltevése, amíg meg nem erősíti"
       },
@@ -12543,5 +12544,32 @@
     "addLink": "Újabb oldal hozzáadása",
     "removeLink": "Eltávolítás",
     "linksFull": "Egy beolvasás ennél több oldalt nem olvas."
+  },
+  "leftover": {
+    "heading": "Kérdések, amelyeket kihagyott, vagy amelyekben nem volt biztos",
+    "lede": "Összevetettem őket azzal, amit már elmondott. Semmit nem rögzítek, amíg Ön jóvá nem hagyja.",
+    "ledeOpen": "Bármelyikre válaszolhat még.",
+    "checking": "Összevetem őket a többi válaszával",
+    "told": "Ezt már elmondta:",
+    "settled": "Ez már nem vonatkozik Önre, mert ezt mondta:",
+    "soAnswer": "Akkor itt a válasz: <b>{answer}</b>?",
+    "more": "{count, plural, one {és még # válasz} other {és még # válasz}}",
+    "skipped": "Kihagyta",
+    "unknown": "Azt mondta, nem tudja",
+    "yes": "Igen",
+    "no": "Nem",
+    "change": "Módosítom",
+    "leaveOut": "Hagyjuk ki",
+    "answerAnyway": "Mégis válaszolok",
+    "answer": "Válaszolok",
+    "leftOut": "Elhagyott kérdések",
+    "putBack": "Visszateszem",
+    "showAll": "Mind megjelenítése ({count})",
+    "showFewer": "Kevesebb megjelenítése",
+    "doneYes": "Rögzítve.",
+    "doneLeftOut": "Elhagyva. Már nem számít nyitott kérdésnek.",
+    "donePutBack": "A kérdés visszakerült.",
+    "moved": "Közben változtak a válaszai. Most így áll a helyzet.",
+    "failed": "Ez most nem sikerült. Kérem, próbálja újra."
   }
 }

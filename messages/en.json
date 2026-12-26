@@ -1267,6 +1267,7 @@
         "readOn": "Read on {site}",
         "read": "Read on the web",
         "worked": "Worked out by Lex",
+        "confirmed": "You, by saying yes to what an earlier answer gives",
         "document": "From a file you uploaded",
         "default": "Lex’s starting assumption until you confirm"
       },
@@ -12543,5 +12544,32 @@
     "addLink": "Add another page",
     "removeLink": "Remove",
     "linksFull": "That's the most pages one read takes."
+  },
+  "leftover": {
+    "heading": "Questions you skipped or weren’t sure about",
+    "lede": "I compared them with what you already told me. Nothing is recorded until you say so.",
+    "ledeOpen": "You can still answer any of them.",
+    "checking": "Comparing them with your other answers",
+    "told": "You already told me:",
+    "settled": "This no longer applies, because you said:",
+    "soAnswer": "So the answer here is <b>{answer}</b>?",
+    "more": "{count, plural, one {and # more answer} other {and # more answers}}",
+    "skipped": "Skipped",
+    "unknown": "You said you don’t know",
+    "yes": "Yes",
+    "no": "No",
+    "change": "Change",
+    "leaveOut": "Leave it out",
+    "answerAnyway": "Answer anyway",
+    "answer": "Answer",
+    "leftOut": "Left out",
+    "putBack": "Put it back",
+    "showAll": "Show all {count}",
+    "showFewer": "Show fewer",
+    "doneYes": "Recorded.",
+    "doneLeftOut": "Left out. It no longer counts as open.",
+    "donePutBack": "The question is back.",
+    "moved": "Your answers changed in the meantime. This is how it stands now.",
+    "failed": "That didn’t go through. Please try again."
   }
 }

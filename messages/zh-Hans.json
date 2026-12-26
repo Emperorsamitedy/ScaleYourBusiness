@@ -1267,6 +1267,7 @@
         "readOn": "读取自 {site}",
         "read": "读取自网络",
         "worked": "由 Lex 计算",
+        "confirmed": "您，确认了之前的回答所给出的内容",
         "document": "来自您上传的文件",
         "default": "Lex 的初始假设，待您确认"
       },
@@ -12543,5 +12544,32 @@
     "addLink": "再添加一个页面",
     "removeLink": "移除",
     "linksFull": "一次读取最多就是这么多页面。"
+  },
+  "leftover": {
+    "heading": "您跳过或不确定的问题",
+    "lede": "我把它们和您已经告诉我的内容对照过了。您确认之前，不会记录任何内容。",
+    "ledeOpen": "这些问题您仍然可以回答。",
+    "checking": "正在与您的其他回答对照",
+    "told": "您已经告诉过我：",
+    "settled": "这个问题不再适用，因为您说过：",
+    "soAnswer": "那么这里的答案是<b>{answer}</b>，对吗？",
+    "more": "{count, plural, other {还有 # 个回答}}",
+    "skipped": "已跳过",
+    "unknown": "您说过不知道",
+    "yes": "是",
+    "no": "否",
+    "change": "修改",
+    "leaveOut": "不用回答",
+    "answerAnyway": "仍要回答",
+    "answer": "回答",
+    "leftOut": "不用回答的问题",
+    "putBack": "放回来",
+    "showAll": "显示全部 {count} 个",
+    "showFewer": "收起",
+    "doneYes": "已记录。",
+    "doneLeftOut": "已移除，不再算作未回答的问题。",
+    "donePutBack": "问题已放回。",
+    "moved": "您的回答在此期间有变动。现在的情况如下。",
+    "failed": "没有成功，请重试。"
   }
 }

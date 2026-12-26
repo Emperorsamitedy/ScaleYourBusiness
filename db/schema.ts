@@ -25,6 +25,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
+import type { LeftoverFinding } from "../lib/intake/leftover/findings";
+import type { RestsOn } from "../lib/intake/leftover/left-out";
 
 // ---------------------------------------------------------------------------
 // Identity and account structures — data-model-v1.md §4.
@@ -6141,5 +6143,60 @@ export const presenceSites = pgTable(
     uniqueIndex("presence_sites_live_profile_uq")
       .on(t.profile_id)
       .where(sql`taken_down_at IS NULL`),
+  ],
+);
+
+/* ---------- The last open questions, checked against the answers (TASKS-TEDI 42) ---------- */
+
+/**
+ * The last check of a business's skipped and "I don't know" questions against
+ * what it already said (lib/intake/leftover). One row per business, written
+ * over by the next check: it is a reading of the answers, not a fact, and
+ * every finding is held against the live answers again before it is shown.
+ * `run_key` is claimed before the model is called, so two open tabs pay once.
+ */
+export const leftoverChecks = pgTable("leftover_checks", {
+  profile_id: uuid("profile_id")
+    .primaryKey()
+    .references(() => businessProfiles.id, { onDelete: "cascade" }),
+  /** The answers and the questions the last check was started for, as two fingerprints. */
+  run_key: text("run_key").notNull(),
+  claimed_at: timestamp("claimed_at", { withTimezone: true, mode: "string" })
+    .notNull()
+    .defaultNow(),
+  /** What the findings below were read from; null until a check has finished. */
+  answers_hash: text("answers_hash"),
+  /** Every question that was there when it started; a new one is a reason for another check. */
+  question_ids: jsonb("question_ids").$type<string[]>().notNull().default([]),
+  /** The language the reasons are written in. */
+  locale: text("locale"),
+  findings: jsonb("findings").$type<LeftoverFinding[]>().notNull().default([]),
+});
+
+/**
+ * A question the person left out because an earlier answer settles it. The
+ * question's own field is never touched (rule 5: a skip stays a skip), and
+ * the row counts only while every fact in `rests_on` still says the same
+ * (lib/intake/leftover/left-out). Taking it back closes the row and keeps it.
+ */
+export const questionsLeftOut = pgTable(
+  "questions_left_out",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    question_id: text("question_id").notNull(),
+    field_key: text("field_key").notNull(),
+    rests_on: jsonb("rests_on").$type<RestsOn[]>().notNull(),
+    left_out_at: timestamp("left_out_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    taken_back_at: timestamp("taken_back_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("questions_left_out_live_uq")
+      .on(t.profile_id, t.field_key)
+      .where(sql`taken_back_at IS NULL`),
   ],
 );

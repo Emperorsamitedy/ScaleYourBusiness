@@ -187,7 +187,10 @@ export function computeAreas(input: AreaInput): IntakeArea[] {
   for (const section of PROFILE_SECTIONS) {
     const inSection = questions.filter((q) => q.section === section);
     if (inSection.length === 0) continue;
-    const applicable = inSection.filter((q) => q.condition === null || evaluate(q.condition, ctx));
+    const applicable = inSection.filter(
+      (q) =>
+        (q.condition === null || evaluate(q.condition, ctx)) && !ctx.left_out?.has(q.writes_to),
+    );
     const answered = applicable.filter((q) => responded.has(q.writes_to)).length;
     const skipped = applicable.filter(
       (q) => !responded.has(q.writes_to) && skippedKeys.has(q.writes_to),

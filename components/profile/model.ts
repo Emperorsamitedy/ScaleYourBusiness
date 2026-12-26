@@ -19,6 +19,7 @@ import type { Seg, Tone } from "../charts/Viz";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import { FROM_EARLIER_METHOD } from "../../lib/intake/leftover/types";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
@@ -676,6 +677,8 @@ export function whereView(
         noteInHow: f.note !== null,
       };
     case "inferred":
+      // The owner said yes to a value an earlier answer gives (lib/intake/leftover).
+      if (d === FROM_EARLIER_METHOD) return { line: tr("confirmed"), how: null, noteInHow: false };
       return { line: tr("worked"), how: d, noteInHow: false };
     case "document":
       return { line: tr("document"), how: d, noteInHow: false };

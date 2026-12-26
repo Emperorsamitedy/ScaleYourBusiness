@@ -729,6 +729,24 @@ interface IntakeTurn {
 
 ---
 
+### 6.4 The last open questions, held against the answers
+
+Once fewer than 10 questions are open (`QUESTIONS_LEFT` in `lib/journey/stage.ts`, the number at which the interview counts as done, and short enough for one small call), each question that was skipped or answered "not sure" is compared with what the person already said (`lib/intake/leftover`). At most 20 are looked at, skipped ones first. The outcome is one of three:
+
+| Outcome          | Meaning                                            | What the person can do      |
+| ---------------- | -------------------------------------------------- | --------------------------- |
+| already answered | an earlier answer states this one                  | Yes, or Change              |
+| does not apply   | an earlier answer makes the question pointless     | Leave it out, Answer anyway |
+| still matters    | anything else, with one short reason to answer it  | Answer                      |
+
+**Rules.**
+
+- Plain code first: conditions (§6.2) decide what applies, the size follows from the headcount, and the margin from each product's price, cost and sales when nothing sold is missing. Only the rest goes to Haiku, in one call under its own workload (`leftover_check`), at most two attempts, once per set of answers (the last one is kept in `leftover_checks`), six a day per business. No key or a failed call shows the list as it is.
+- The first two outcomes name the facts they rest on. Each fact is the person's own (`owner_input` or `conversation`), `answered`, current, of this business, and in force: its question applies, or its row is still on its list. A figure, amount, date or text has to stand in one of those facts; arithmetic is never the model's. A choice that means "I don't know" is no answer. A finding that fails any of this is dropped, and all of it is checked again on every read and before every write.
+- **Nothing is recorded without a press.** Yes writes the field as `inferred`, with `derived_from` the facts, the weakest input's confidence × 0.9 (§8.1), and the owner as actor in the decision log.
+- **Leaving a question out is not an answer.** `questions_left_out` holds the question, the facts it rested on and a fingerprint of what each said. The question's own field is untouched: `skipped` stays `skipped` and `unknown` stays `unknown`. While the row holds, the question does not apply, exactly as if its condition were false, so every count and the interview drop it together. It is back when the person puts it back, and by itself as soon as one of those facts says something else or is gone.
+- A `core` question is never left out: the diagnosis needs it.
+
 ## 7. Validation
 
 ```ts
