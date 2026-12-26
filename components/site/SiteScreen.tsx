@@ -401,6 +401,10 @@ export function SiteScreen({
 
       <PresenceSection />
 
+      <p className="st-outside">
+        <Link href="/site/outside">{tr("outside")}</Link>
+      </p>
+
       <Glance
         measured={measured.audit}
         audit={audit}

@@ -1,0 +1,423 @@
+{
+  "version": "1.0.0",
+  "about": "The advertising rules ScaleX lists for a business to check (TASKS-TEDI item 51). Data, not code: lib/research/ad-rules.ts matches it, specs/ad-restrictions-v1.md explains it. Each rule was read on the day given and its quote stands on that page word for word. where: a country (ISO alpha-2), EU (every member state), or an advertising platform. not_in: countries whose own law, listed here, says the same. The words a person reads are messages/<locale>.json outside.rule.<id>.",
+  "topics": {
+    "alcohol": "alcoholic drinks",
+    "tobacco": "tobacco, cigarettes, e-cigarettes, nicotine pouches",
+    "gambling": "gambling, betting, lotteries, prize games for money",
+    "food": "food, drinks or food supplements",
+    "medical": "medicines, medical devices, health treatments or claims to treat an illness",
+    "cosmetics": "cosmetics, skin or hair care products or treatments",
+    "credit": "loans, credit, instalment payments or financing for consumers",
+    "children": "products or services aimed at children or teenagers",
+    "weight": "weight loss or muscle gain",
+    "weapons": "weapons, ammunition, explosives, self-defence tools"
+  },
+  "by_business_type": {
+    "restaurant": [
+      "food",
+      "alcohol"
+    ],
+    "cafe": [
+      "food"
+    ],
+    "bar": [
+      "alcohol",
+      "food"
+    ],
+    "food_production": [
+      "food"
+    ],
+    "salon_beauty": [
+      "cosmetics"
+    ],
+    "barber": [
+      "cosmetics"
+    ],
+    "gym_fitness": [
+      "weight"
+    ],
+    "wellness_spa": [
+      "cosmetics",
+      "medical"
+    ],
+    "clinic_health": [
+      "medical"
+    ],
+    "education_training": [
+      "children"
+    ],
+    "childcare": [
+      "children"
+    ]
+  },
+  "products_when_sells": [
+    "physical_products"
+  ],
+  "products_business_types": [
+    "retail_shop",
+    "ecommerce_store"
+  ],
+  "unread": [
+    {
+      "where": "meta",
+      "url": "https://transparency.meta.com/policies/ad-standards/",
+      "why": "the page gives no text without running its scripts, so nothing on it was read (2026-12-25)"
+    }
+  ],
+  "official_hosts": [
+    "europa.eu",
+    "bund.de",
+    "gesetze-im-internet.de",
+    "gv.at",
+    "admin.ch",
+    "gc.ca",
+    "canada.ca",
+    "asa.org.uk",
+    "boe.es",
+    "normattiva.it",
+    "overheid.nl",
+    "rijksoverheid.nl",
+    "belgium.be",
+    "fgov.be",
+    "retsinformation.dk",
+    "finlex.fi",
+    "lovdata.no",
+    "riksdagen.se",
+    "konsumentverket.se",
+    "legilux.public.lu",
+    "isap.sejm.gov.pl",
+    "e-tar.lt",
+    "likumi.lv",
+    "riigiteataja.ee"
+  ],
+  "rules": [
+    {
+      "id": "hu_misleading",
+      "topic": "everyone",
+      "where": "HU",
+      "law": "2008. évi XLVII. törvény",
+      "article": "6. § (1)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800047.tv",
+      "quote": "Megtévesztő az a kereskedelmi gyakorlat, amely valótlan információt tartalmaz",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_misleading",
+      "topic": "everyone",
+      "where": "EU",
+      "not_in": [
+        "HU"
+      ],
+      "law": "Directive 2005/29/EC",
+      "article": "6 (1)",
+      "celex": "02005L0029-20220528",
+      "quote": "A commercial practice shall be regarded as misleading if it contains false information",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "eu_green",
+      "topic": "everyone",
+      "where": "EU",
+      "applies_from": "2026-09-27",
+      "law": "Directive (EU) 2024/825",
+      "article": "Annex I 4a",
+      "celex": "32024L0825",
+      "quote": "Making a generic environmental claim for which the trader is not able to demonstrate recognised excellent environmental performance",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "hu_sale_price",
+      "topic": "products",
+      "where": "HU",
+      "law": "4/2009. (I. 30.) NFGM–SZMM együttes rendelet",
+      "article": "2/A. §",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0900004.nfg",
+      "quote": "amely nem lehet rövidebb, mint az árcsökkentés alkalmazását megelőző harminc nap",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_sale_price",
+      "topic": "products",
+      "where": "EU",
+      "not_in": [
+        "HU"
+      ],
+      "law": "Directive 98/6/EC",
+      "article": "6a",
+      "celex": "01998L0006-20220528",
+      "quote": "the lowest price applied by the trader during a period of time not shorter than 30 days",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "hu_alcohol",
+      "topic": "alcohol",
+      "where": "HU",
+      "law": "2008. évi XLVIII. törvény",
+      "article": "18. § (1)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800048.tv",
+      "quote": "Tilos alkoholtartalmú ital olyan reklámja, amely a) gyermek-, illetve fiatalkorúaknak szól, b) gyermek- vagy fiatalkorút mutat be",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_alcohol_health",
+      "topic": "alcohol",
+      "where": "EU",
+      "law": "Regulation (EC) No 1924/2006",
+      "article": "4 (3)",
+      "celex": "02006R1924-20141213",
+      "quote": "Beverages containing more than 1,2 % by volume of alcohol shall not bear health claims",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "google_alcohol",
+      "topic": "alcohol",
+      "where": "google",
+      "law": "Google Ads",
+      "article": "Alcohol",
+      "url": "https://support.google.com/adspolicy/answer/6012382?hl=en",
+      "quote": "Minors shall never be shown consuming an alcoholic beverage",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "tiktok_alcohol",
+      "topic": "alcohol",
+      "where": "tiktok",
+      "law": "TikTok Ads",
+      "article": "Alcohol",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-alcohol",
+      "quote": "carry a responsible drinking disclaimer on ad content and landing pages",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "hu_tobacco",
+      "topic": "tobacco",
+      "where": "HU",
+      "law": "2008. évi XLVIII. törvény",
+      "article": "19. § (1)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800048.tv",
+      "quote": "Tilos a dohánytermék reklámja",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_tobacco",
+      "topic": "tobacco",
+      "where": "EU",
+      "not_in": [
+        "HU"
+      ],
+      "law": "Directive 2003/33/EC",
+      "article": "3",
+      "celex": "32003L0033",
+      "quote": "Other advertising in the press and other printed publications shall be prohibited",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "google_tobacco",
+      "topic": "tobacco",
+      "where": "google",
+      "law": "Google Ads",
+      "article": "Dangerous products",
+      "url": "https://support.google.com/adspolicy/answer/6014299?hl=en",
+      "quote": "Ads for tobacco or any products containing tobacco are not allowed",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "hu_gambling",
+      "topic": "gambling",
+      "where": "HU",
+      "law": "2008. évi XLVIII. törvény",
+      "article": "21. § (1), (3)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800048.tv",
+      "quote": "engedélye nélkül szervezett szerencsejátékot népszerűsíti",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "google_gambling",
+      "topic": "gambling",
+      "where": "google",
+      "law": "Google Ads",
+      "article": "Gambling and games",
+      "url": "https://support.google.com/adspolicy/answer/15132179?hl=en",
+      "quote": "never target minors",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "tiktok_gambling",
+      "topic": "gambling",
+      "where": "tiktok",
+      "law": "TikTok Ads",
+      "article": "Gambling and Games",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-gambling-and-games",
+      "quote": "To advertise gambling services, you must go through our certification process",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_food_health",
+      "topic": "food",
+      "where": "EU",
+      "law": "Regulation (EC) No 1924/2006",
+      "article": "10 (1)",
+      "celex": "02006R1924-20141213",
+      "quote": "Health claims shall be prohibited unless they comply with the general requirements",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "eu_food_weight",
+      "topic": "food",
+      "where": "EU",
+      "law": "Regulation (EC) No 1924/2006",
+      "article": "12 b)",
+      "celex": "02006R1924-20141213",
+      "quote": "claims which make reference to the rate or amount of weight loss",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "hu_medicines",
+      "topic": "medical",
+      "where": "HU",
+      "law": "2006. évi XCVIII. törvény",
+      "article": "17. § (1)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0600098.tv",
+      "quote": "gyógyszertárból vény nélkül is kiadható és társadalombiztosítási támogatásban nem részesülő gyógyszerek",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_medicines",
+      "topic": "medical",
+      "where": "EU",
+      "not_in": [
+        "HU"
+      ],
+      "law": "Directive 2001/83/EC",
+      "article": "88 (1)",
+      "celex": "02001L0083-20250101",
+      "quote": "Member States shall prohibit the advertising to the general public of medicinal products which: (a) are available on medical prescription only",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "eu_devices",
+      "topic": "medical",
+      "where": "EU",
+      "law": "Regulation (EU) 2017/745",
+      "article": "7",
+      "celex": "02017R0745-20250110",
+      "quote": "that may mislead the user or the patient with regard to the device's intended purpose, safety and performance",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "eu_cures",
+      "topic": "medical",
+      "where": "EU",
+      "law": "Directive 2005/29/EC",
+      "article": "Annex I 17",
+      "celex": "02005L0029-20220528",
+      "quote": "Falsely claiming that a product is able to cure illnesses, dysfunction or malformations",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "google_medicines",
+      "topic": "medical",
+      "where": "google",
+      "law": "Google Ads",
+      "article": "Healthcare and medicines",
+      "url": "https://support.google.com/adspolicy/answer/176031?hl=en",
+      "quote": "Offering prescription drugs without a prescription is not allowed",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_cosmetics",
+      "topic": "cosmetics",
+      "where": "EU",
+      "law": "Regulation (EU) No 655/2013",
+      "article": "Annex 3 (1)",
+      "celex": "32013R0655",
+      "quote": "shall be supported by adequate and verifiable evidence",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "hu_credit",
+      "topic": "credit",
+      "where": "HU",
+      "law": "2009. évi CLXII. törvény",
+      "article": "4. § (1), (1a)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0900162.tv",
+      "quote": "a teljes hiteldíj mutató értékét feltűnően, a rövidítés feltüntetésével, legalább egy tizedesjegy pontossággal minden esetben meg kell adni",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_credit",
+      "topic": "credit",
+      "where": "EU",
+      "applies_from": "2026-11-20",
+      "not_in": [
+        "HU"
+      ],
+      "law": "Directive (EU) 2023/2225",
+      "article": "8 (1)",
+      "celex": "32023L2225",
+      "quote": "a clear and prominent warning to make consumers aware that borrowing costs money",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "tiktok_credit",
+      "topic": "credit",
+      "where": "tiktok",
+      "law": "TikTok Ads",
+      "article": "Financial Services",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-financial-services",
+      "quote": "The ad must be restricted to audiences aged 18 years and older",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "hu_children",
+      "topic": "children",
+      "where": "HU",
+      "law": "2008. évi XLVIII. törvény",
+      "article": "8. § (1), (4)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800048.tv",
+      "quote": "Tilos az olyan reklám, amely a gyermek- és fiatalkorúak fizikai, szellemi, érzelmi vagy erkölcsi fejlődését károsíthatja",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "eu_children",
+      "topic": "children",
+      "where": "EU",
+      "law": "Directive 2005/29/EC",
+      "article": "Annex I 28",
+      "celex": "02005L0029-20220528",
+      "quote": "Including in an advertisement a direct exhortation to children to buy advertised products",
+      "read_on": "2026-12-26"
+    },
+    {
+      "id": "tiktok_weight",
+      "topic": "weight",
+      "where": "tiktok",
+      "law": "TikTok Ads",
+      "article": "Weight Management",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-weight-management",
+      "quote": "Any weight loss or muscle gain claims must be restricted to audiences aged 18 years or older",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "hu_weapons",
+      "topic": "weapons",
+      "where": "HU",
+      "law": "2008. évi XLVIII. törvény",
+      "article": "14. § (1)",
+      "url": "https://net.jogtar.hu/jogszabaly?docid=a0800048.tv",
+      "quote": "Tilos fegyver, lőszer, robbanóanyag és a közbiztonságra különösen veszélyes eszköz reklámja",
+      "read_on": "2026-12-25"
+    },
+    {
+      "id": "tiktok_weapons",
+      "topic": "weapons",
+      "where": "tiktok",
+      "law": "TikTok Ads",
+      "article": "Dangerous Products or Services",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-dangerous-products-or-services",
+      "quote": "We do not allow ad content and landing pages to display or promote the use of dangerous weapons",
+      "read_on": "2026-12-25"
+    }
+  ]
+}

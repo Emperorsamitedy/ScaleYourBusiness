@@ -529,6 +529,19 @@ VAT (bank 1.12.0): `legal.vat_status` is `Field<EnumValue>`, one of registered |
 
 The website (bank 1.12.0): `presence.website_url` is the owner's own words, and 2.1.2.1 tells someone without a site to write "none". A web address is a name, a dot and a domain ending (`addressIn`, `lib/presence/detect.ts`); a full stop alone ("None.") is not one. With no address there is no website, so the questions about the site are not asked, the site audit and site checks have nothing to read, and no public answer names it.
 
+**The business from outside (TASKS-TEDI 69 and 51).** Three keys the bank does
+not ask for, shown on `/site/outside`:
+
+- `presence.social_check` is the last look at the business's own social
+  profiles (web_research, 0.5; `specs/social-profiles-v1.md`): what was seen,
+  where and when, and the findings from it.
+- `legal.restrictions_found` is the list of advertising rules to check
+  (inferred, with `derived_from` and its method; min(inputs) × 0.9, at most
+  0.5; `specs/ad-restrictions-v1.md`). It is never written over question
+  11.3's `legal.advertising_restrictions`, which stays the person's own word.
+- `legal.restrictions_checked` is which of those rules the person said apply
+  (owner_input), written with their answer to 11.3.
+
 Email marketing (Phase 4 Session F, bank 1.4.0): `legal.postal_address` is the owner's own words for the address at the foot of marketing emails (question 11.1e, asked unless the owner's consent posture is `no_consent`). The US and Canada require one in every marketing message (`lib/crm/jurisdiction.ts`); a send under those regimes without it is refused by name.
 
 Ad spend ceiling (Phase 3 Session D, bank 1.5.0): `marketing.monthly_ad_ceiling` is `Field<Money>`, the most the owner wants to spend on ads in a month (question 8.1i, asked when they advertise). An ad budget raise (P3-22a/c) that would take the account's total monthly ad spend past it is refused at generation, naming both figures. A ceiling in a different currency from the campaign is never converted: the raise is refused instead (rule 1). A NEW ad (P3-54, "Run this as an ad") needs a stated ceiling: with none, no new spend is proposed; with one, the account's average day plus the new ad set's daily budget, × 30, must stay under it, and its budget never goes under Meta's floor (`newSpendGuard`, lib/ads/guard.ts). The build's journal is `ad_builds` (migration 0062): per step a `sent_at` written before the create and Meta's id after, so a resumed build never creates twice.

@@ -1,0 +1,422 @@
+"use client";
+
+// The business seen from outside (items 69 and 51 of TASKS-TEDI): what is
+// worth fixing on its own social profiles, and the rules to check for its
+// advertising. Each line says what was seen or where the rule stands, with
+// the link and the day. Nothing is asked of anybody until a button is
+// pressed, and nothing is written to a platform. The rules are information
+// to check: the answer kept is the one the person saves, in their words.
+
+import Link from "next/link";
+import { useState } from "react";
+import "../../app/site.css";
+import { dayMonthYear } from "../../lib/i18n/format";
+import type { AppLocale } from "../../lib/i18n/locales";
+import type { Tr } from "../../lib/i18n/tr";
+import type { OutsideView, RulesView } from "../../lib/research/outside-view";
+import type { SocialFinding, SocialProfile } from "../../lib/research/social-profiles";
+import { CONNECTABLE, PLATFORM_NAME } from "../../lib/research/social-profiles";
+import { PageHead } from "../sheet/PageHead";
+import { useTr } from "../sheet/useTr";
+import { bareUrl } from "./site-view";
+
+type Busy = "look" | "find" | "confirm" | null;
+type Post = (action: NonNullable<Busy>, body?: Record<string, unknown>) => Promise<boolean>;
+
+export function OutsideScreen({ initial }: { initial: OutsideView | null }) {
+  const { tr, locale } = useTr("outside");
+  const [view, setView] = useState(initial);
+  const [busy, setBusy] = useState<Busy>(null);
+  const [notice, setNotice] = useState<{ at: NonNullable<Busy>; text: string } | null>(null);
+
+  const post: Post = async (action, body = {}) => {
+    setBusy(action);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/outside", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, ...body }),
+      });
+      const j = (await res.json().catch(() => null)) as (OutsideView & { error?: string }) | null;
+      if (!res.ok || j === null) {
+        setNotice({ at: action, text: j?.error ?? tr("error.failed") });
+        return false;
+      }
+      setView(j);
+      if (action === "confirm") setNotice({ at: action, text: tr("rules.saved") });
+      return true;
+    } catch {
+      setNotice({ at: action, text: tr("error.failed") });
+      return false;
+    } finally {
+      setBusy(null);
+    }
+  };
+  const said = (at: NonNullable<Busy>) => (
+    <p className="ou-notice" role="status">
+      {notice?.at === at ? notice.text : ""}
+    </p>
+  );
+
+  return (
+    <main className="screen st-screen">
+      <PageHead kicker={<Link href="/site">{tr("kicker")}</Link>} title={tr("title")}>
+        {tr("lede")}
+      </PageHead>
+      {view && (
+        <>
+          <Profiles view={view} busy={busy} post={post} said={said} tr={tr} locale={locale} />
+          <Rules view={view} busy={busy} post={post} said={said} tr={tr} locale={locale} />
+        </>
+      )}
+    </main>
+  );
+}
+
+interface PartProps {
+  view: OutsideView;
+  busy: Busy;
+  post: Post;
+  said: (at: NonNullable<Busy>) => React.ReactNode;
+  tr: Tr;
+  locale: AppLocale;
+}
+
+/** A day that stays on one line. */
+const wholeDay = (iso: string, locale: AppLocale) =>
+  dayMonthYear(iso, locale).replace(/ /g, "\u00a0");
+
+/** A link out of the app, opened beside it. */
+function Out({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+/* ── the profiles ── */
+
+/** Pure: a finding's sentence. */
+export function findingText(f: SocialFinding, tr: Tr): string {
+  const platforms = f.platforms.map((p) => PLATFORM_NAME[p]);
+  return tr(`finding.${f.code}`, { platform: platforms[0] ?? "" });
+}
+
+/** Pure: what was seen, as it stood; null for an absence. */
+export function seenText(f: SocialFinding, tr: Tr, locale: AppLocale): string | null {
+  if (f.code === "pictures_differ") return f.platforms.map((p) => PLATFORM_NAME[p]).join(", ");
+  // The address itself is the link beside it.
+  if (f.seen === null || f.seen === f.where) return null;
+  if (f.code === "quiet") return tr("social.lastPost", { day: dayMonthYear(f.seen, locale) });
+  return tr("social.seen", { seen: f.seen });
+}
+
+/** Pure: how a profile was looked at, or why it wasn't. */
+export function howText(
+  p: Pick<SocialProfile, "platform" | "how"> & { seen?: SocialProfile["seen"] },
+  tr: Tr,
+): string {
+  if (p.seen?.not_found) return tr("how.notFound");
+  if (p.how === "connection") {
+    return tr(p.platform === "tiktok" ? "how.connectionTikTok" : "how.connection");
+  }
+  if (p.how === "closed") {
+    return tr(CONNECTABLE.has(p.platform) ? "how.closedConnect" : "how.closed");
+  }
+  return tr(`how.${p.how}`);
+}
+
+function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
+  const s = view.social;
+  const day = (iso: string) => wholeDay(iso, locale);
+  const looked =
+    s !== null &&
+    (s.site?.outcome === "read" ||
+      s.profiles.some((p) => p.how === "connection" || p.how === "public"));
+  return (
+    <section className="pr-card" aria-labelledby="ou-social">
+      <h2 id="ou-social" className="pr-title">
+        {tr("social.title")}
+      </h2>
+      <p className="pr-lede">{tr("social.lede")}</p>
+      {s && looked && s.findings.length === 0 && (
+        <p className="ou-none">{tr("social.nothing", { day: day(s.checked_at) })}</p>
+      )}
+      {s && s.findings.length > 0 && (
+        <ul className="ou-rows">
+          {s.findings.map((f, i) => {
+            const seen = seenText(f, tr, locale);
+            return (
+              <li key={`${f.code}-${i}`}>
+                <p className="ou-says">{findingText(f, tr)}</p>
+                <p className="ou-source">
+                  {seen && <span>{seen} </span>}
+                  <Out href={f.where}>{bareUrl(f.where)}</Out>, {day(f.seen_at)}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {s && !s.bios_judged && <p className="ou-source">{tr("social.biosNotRead")}</p>}
+      {s && (
+        <>
+          <h3 className="ou-sub">{tr("social.where")}</h3>
+          <ul className="ou-rows">
+            {s.site && (
+              <li>
+                <p className="ou-source">
+                  <Out href={s.site.url}>{bareUrl(s.site.url)}</Out>. {tr(`site.${s.site.outcome}`)}
+                </p>
+              </li>
+            )}
+            {s.profiles.map((p) => (
+              <li key={`${p.platform}-${p.handle}`}>
+                <p className="ou-source">
+                  <Out href={p.url}>{`${PLATFORM_NAME[p.platform]} ${p.handle}`}</Out>.{" "}
+                  {howText(p, tr)}{" "}
+                  {p.how === "closed" && CONNECTABLE.has(p.platform) && (
+                    <Link href="/connections">{tr("social.connect")}</Link>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="ou-act">
+        {view.can.look ? (
+          <button
+            type="button"
+            className="next"
+            disabled={busy !== null}
+            onClick={() => void post("look")}
+          >
+            {tr(busy === "look" ? "social.looking" : s ? "social.again" : "social.look")}
+          </button>
+        ) : (
+          !s && <p className="ou-source">{tr("social.never")}</p>
+        )}
+        <Link href={`/intake?ask=${encodeURIComponent(view.social_question)}`}>
+          {tr("social.addresses")}
+        </Link>
+      </div>
+      {said("look")}
+    </section>
+  );
+}
+
+/* ── the rules ── */
+
+/** Pure: the answer with a line put in or taken out; the person's own words stay as they are. */
+export function withLine(answer: string, line: string, on: boolean): string {
+  const lines = answer.split("\n");
+  if (on) {
+    if (lines.some((l) => l.trim() === line)) return answer;
+    return answer.trim() === "" ? line : `${answer.trimEnd()}\n${line}`;
+  }
+  return lines.filter((l) => l.trim() !== line).join("\n");
+}
+
+/** Pure: a rule's source by name: an EU act in the reader's language, a national law as it is called at home. */
+export function lawText(x: { law: string; article: string; celex: string | null }, tr: Tr): string {
+  const act = x.celex === null ? null : /^(Directive|Regulation)\D*(\d+\/\d+)/.exec(x.law);
+  const law = act ? tr(`law.${act[1]!.toLowerCase()}`, { number: act[2]! }) : x.law;
+  const part = act && /^(\d+[a-z]?)( .*)?$/.exec(x.article);
+  const article = part
+    ? `${tr("law.article", { number: part[1]! })}${part[2] ?? ""}`
+    : x.article.replace("Annex", tr("law.annex"));
+  return `${law}, ${article}`;
+}
+
+/** Pure: rules that say the same (Hungary's own law and the EU's) as one line with each source. */
+export function sameLine<R extends { id: string }>(
+  list: readonly R[],
+  tr: Tr,
+): { line: string; rules: R[] }[] {
+  const out: { line: string; rules: R[] }[] = [];
+  for (const r of list) {
+    const line = tr(`rule.${r.id}`);
+    const held = out.find((o) => o.line === line);
+    if (held) held.rules.push(r);
+    else out.push({ line, rules: [r] });
+  }
+  return out;
+}
+
+const PLATFORM_RULES = new Set(["google", "tiktok"]);
+
+function Rules({ view, busy, post, said, tr, locale }: PartProps) {
+  const r = view.rules;
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set(view.applies));
+  const [answer, setAnswer] = useState(view.answer.text ?? "");
+  const day = (iso: string) => wholeDay(iso, locale);
+  const tick = (ids: readonly string[], line: string, on: boolean) => {
+    const next = new Set(ticked);
+    for (const id of ids) {
+      if (on) next.add(id);
+      else next.delete(id);
+    }
+    setTicked(next);
+    setAnswer((a) => withLine(a, line, on));
+  };
+  const row = (ids: readonly string[], line: string, source: React.ReactNode, lang?: string) => (
+    <li key={ids[0]}>
+      <label className="ou-tick">
+        <input
+          type="checkbox"
+          checked={ids.some((id) => ticked.has(id))}
+          disabled={!view.can.save}
+          onChange={(e) => tick(ids, line, e.target.checked)}
+        />
+        <span className="ou-says" lang={lang}>
+          {line}
+        </span>
+      </label>
+      {source}
+    </li>
+  );
+  const rules = (list: RulesView["rules"]) => (
+    <ul className="ou-rows">
+      {sameLine(list, tr).map((g) =>
+        row(
+          g.rules.map((x) => x.id),
+          g.line,
+          g.rules.map((x) => (
+            <p key={x.id} className="ou-source ou-under">
+              <Out href={x.url}>{lawText(x, tr)}</Out>
+              {". "}
+              {tr("rules.readOn", { day: day(x.read_on) })}
+              {x.applies_from && ` ${tr("rules.appliesFrom", { day: day(x.applies_from) })}`}
+            </p>
+          )),
+        ),
+      )}
+    </ul>
+  );
+  const laws = r?.rules.filter((x) => !PLATFORM_RULES.has(x.where)) ?? [];
+  const platforms = r?.rules.filter((x) => PLATFORM_RULES.has(x.where)) ?? [];
+  const open = r?.countries.filter((c) => c.how === "nothing" || c.how === "not_looked") ?? [];
+
+  return (
+    <section className="pr-card" aria-labelledby="ou-rules">
+      <h2 id="ou-rules" className="pr-title">
+        {tr("rules.title")}
+      </h2>
+      <p className="pr-lede">{tr("rules.lede")}</p>
+      {r && (
+        <>
+          <p className="ou-source">
+            {tr("rules.from", { day: day(r.found_at) })}
+            {r.topics.map((t) => {
+              const topic = tr(`topic.${t.topic}`);
+              return ` ${
+                t.quote === null
+                  ? tr("rules.byKind", { topic })
+                  : tr("rules.byWords", { topic, quote: t.quote })
+              }`;
+            })}
+          </p>
+          {r.countries_from !== "stated" && (
+            <p className="ou-source">
+              {r.countries_from === "operates"
+                ? tr("rules.operates", { country: r.countries.map((c) => c.name).join(", ") })
+                : tr("rules.noCountry")}{" "}
+              <Link href="/intake?ask=1.1c">{tr("rules.sayCountries")}</Link>
+            </p>
+          )}
+          {!r.words_read && <p className="ou-source">{tr("rules.wordsNotRead")}</p>}
+          {laws.length > 0 && <h3 className="ou-sub">{tr("rules.laws")}</h3>}
+          {laws.length > 0 && rules(laws)}
+          {r.quotes.length > 0 && (
+            <>
+              <h3 className="ou-sub">{tr("rules.quotes")}</h3>
+              <ul className="ou-rows">
+                {r.quotes.map((q) =>
+                  row(
+                    [q.id],
+                    q.quote,
+                    <p className="ou-source ou-under">
+                      {q.country_name}. <Out href={q.url}>{q.title || bareUrl(q.url)}</Out>
+                      {". "}
+                      {tr("rules.readOn", { day: day(q.read_at) })}
+                    </p>,
+                    // The page's own language, which nobody has named.
+                    "",
+                  ),
+                )}
+              </ul>
+            </>
+          )}
+          {open.map((c) => (
+            <p key={c.code} className="ou-source">
+              {tr(c.how === "nothing" ? "rules.countryNothing" : "rules.countryNotLooked", {
+                country: c.name,
+              })}
+            </p>
+          ))}
+          {platforms.length > 0 && <h3 className="ou-sub">{tr("rules.platforms")}</h3>}
+          {platforms.length > 0 && rules(platforms)}
+          {view.unread.map((u) => (
+            <p key={u.url} className="ou-source">
+              {tr("rules.unread")} <Out href={u.url}>{bareUrl(u.url)}</Out>
+            </p>
+          ))}
+        </>
+      )}
+      {view.rules_due && (
+        <div className="ou-act">
+          {view.can.save ? (
+            <button
+              type="button"
+              className={r ? "prop-btn" : "next"}
+              disabled={busy !== null}
+              onClick={() => void post("find")}
+            >
+              {tr(busy === "find" ? "rules.finding" : r ? "rules.again" : "rules.find")}
+            </button>
+          ) : (
+            !r && <p className="ou-source">{tr("rules.never")}</p>
+          )}
+        </div>
+      )}
+      {said("find")}
+      {view.can.save && (r || view.answer.text !== null) && (
+        <form
+          className="ou-answer"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void post("confirm", {
+              answer,
+              applies: [...ticked],
+              was: view.answer.recorded_at,
+            });
+          }}
+        >
+          <label htmlFor="ou-answer" className="ou-sub">
+            {tr("rules.answer")}
+          </label>
+          <p id="ou-answer-hint" className="ou-source">
+            {tr("rules.answerHint")}
+          </p>
+          <textarea
+            id="ou-answer"
+            aria-describedby="ou-answer-hint"
+            rows={6}
+            maxLength={4000}
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+          />
+          <div className="ou-act">
+            <button type="submit" className="next" disabled={busy !== null || answer.trim() === ""}>
+              {tr(busy === "confirm" ? "rules.saving" : "rules.save")}
+            </button>
+          </div>
+        </form>
+      )}
+      {said("confirm")}
+    </section>
+  );
+}

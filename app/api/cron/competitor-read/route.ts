@@ -5,12 +5,15 @@
 // re-reads every listed competitor page not read in the last six days,
 // records what changed as superseded facts and watch-log lines, and
 // executes nothing. Then (D109) it looks up named competitors nobody has
-// read yet, one per business, while time remains.
+// read yet, one per business, while time remains; and last, the advertising
+// rules to check for a business whose list is missing or out of date
+// (lib/research/ad-rules-check), each under its own research allowance.
 
 import { bearerMatches } from "../../../../lib/core/secret-compare";
 import { logSafeError } from "../../../../lib/core/log-safe";
 import { type NextRequest, NextResponse } from "next/server";
 import { runCompetitorReads } from "../../../../lib/competitors/service";
+import { findRestrictionsForAll } from "../../../../lib/research/ad-rules-check";
 import { livePageFetcher, liveSearchProvider } from "../../../../lib/research/live";
 import { lookUpForAll } from "../../../../lib/research/pending";
 
@@ -35,7 +38,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       deadline: started + LOOKUP_DEADLINE_MS,
     });
     console.log(JSON.stringify({ event: "competitor_lookup_run", ...lookups }));
-    return NextResponse.json({ ...result, lookups });
+    const rules = await findRestrictionsForAll({ deadline: started + LOOKUP_DEADLINE_MS });
+    console.log(JSON.stringify({ event: "ad_rules_run", ...rules }));
+    return NextResponse.json({ ...result, lookups, rules });
   } catch (error) {
     console.error(JSON.stringify({ event: "competitor_read_run_failed", ...logSafeError(error) }));
     return NextResponse.json({ error: "job failed" }, { status: 500 });
