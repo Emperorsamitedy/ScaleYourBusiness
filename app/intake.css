@@ -1705,7 +1705,8 @@ button.ix-tile:disabled {
   padding: 26px 28px;
 }
 .ix-prompt {
-  max-width: 34ch;
+  /* the card is the only limit: a question is not broken with half the card empty */
+  max-width: none;
   font-size: 30px;
   font-weight: var(--w-display, 650);
   line-height: 1.16;
@@ -1922,17 +1923,22 @@ button.ix-tile:disabled {
    the fact sheet and the questions they skipped; the link back by email is
    for a visitor with no account, with a label a reader can see, what the
    link is for said beside it, and the link, once made, copied with one press. */
+/* One sentence each: on one line wherever the card has room (TASKS-TEDI 76). */
 .ix-done-kept,
 .ix-keep-why,
 .ix-pause-kept {
   margin: 0 0 14px;
-  max-width: 60ch;
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
 .ix-pause-kept {
   margin: 6px 0 0;
+}
+/* the sentence takes the width it needs first; what doesn't fit beside it goes under it */
+.ix-pause-panel > .ix-pause-words {
+  flex: 1 1 auto;
+  max-width: 100%;
 }
 .ix-done-acts {
   display: flex;

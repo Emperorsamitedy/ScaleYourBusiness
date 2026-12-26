@@ -523,7 +523,7 @@ export function IntakeStage({
       />
       {pauseOpen && (
         <section id="ix-pause-panel" className="ix-pause-panel sheet" aria-labelledby="ix-pause-h">
-          <div>
+          <div className={signedIn ? "ix-pause-words" : undefined}>
             <h2 className="ix-cap" id="ix-pause-h">
               {t("pause.title")}
             </h2>
