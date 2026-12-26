@@ -383,7 +383,11 @@ describe("P3-51 — the checks, in code", () => {
 
   it("D110: a cold open passes with its bridge at half way, and is refused without one", () => {
     const v = valid();
-    const cold = { ...OPENING, payoff_at: 9, bridge: "The drone's lens closes on the mug's rim." };
+    const cold = {
+      ...v.hooks[2]!.opening,
+      payoff_at: 9,
+      bridge: "The drone's lens closes on the mug's rim.",
+    };
     v.hooks[2] = { ...v.hooks[2]!, pattern: "cold_open", opening: cold };
     const out = checkBrief(v, SOURCES, BORROWED, ["IE"]);
     expect(out.ok).toBe(true);

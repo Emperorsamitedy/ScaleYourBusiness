@@ -47,6 +47,7 @@ import {
   type TrendVariant,
   briefUsage,
   gatherBriefSources,
+  NO_LESSONS,
   liveBriefLlm,
   renderBriefPrompt,
   wordCount,
@@ -492,7 +493,7 @@ export async function writeTrendBrief(args: WriteTrendBriefArgs): Promise<BriefR
     gathered,
     system: trendSystem(args.locale ?? "en", await businessLanguage(args.profileId)),
     // Without the pattern lessons: a trend bridge's answer has no field for a pattern.
-    user: renderBriefPrompt({ ...gathered, lessons: undefined }).replace(
+    user: renderBriefPrompt({ ...gathered, lessons: NO_LESSONS, carry_on: null }).replace(
       /Write the brief\.$/,
       "Write the trend-bridge brief.",
     ),

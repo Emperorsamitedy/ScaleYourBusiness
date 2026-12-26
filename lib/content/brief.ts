@@ -240,6 +240,9 @@ export interface GatheredSources {
   refused: { hook: string; why: string }[];
 }
 
+/** What a brief is told when the business's videos have taught nothing yet, or a trend's brief can't use it. */
+export const NO_LESSONS: HookLessons = { prefer: [], avoid: [], lines: [] };
+
 /** One hook of an earlier brief. A new one may stay close to it only when its video did well. */
 export interface EarlierHook extends HookWords {
   did_well: boolean;
@@ -821,7 +824,7 @@ export function checkBrief(
   sources: readonly BriefSource[],
   borrowed: ReadonlyMap<string, string>,
   countries: readonly string[],
-  lessons: HookLessons = { prefer: [], avoid: [], lines: [] },
+  lessons: HookLessons = NO_LESSONS,
   earlier: readonly EarlierHook[] = [],
 ): BriefCheck {
   // What is wrong with the part being read: the whole answer's, or one hook's.
