@@ -495,8 +495,8 @@
       "help_text": "Elija «Sí» solo si tiene las dos cosas: un logotipo en un archivo y uno o dos colores que usa siempre. Si solo tiene una de ellas, elija «No»."
     },
     "8.2b": {
-      "prompt": "Si tuviera una sola frase para decirle a alguien por qué elegirle, ¿cuál sería?",
-      "help_text": "Lo que le diría a un cliente que también está mirando en otro sitio. Algo cierto y que pueda cumplir, por ejemplo «Vamos el mismo día o no paga». No hace falta que sea un eslogan."
+      "prompt": "¿Qué le diría a un cliente que pregunta por qué debería comprarle a usted?",
+      "help_text": "Basta con una frase corta y cierta, por ejemplo «Vamos el mismo día o no paga». La uso en los vídeos que hago para usted. Si no se le ocurre nada, elija «No lo tengo claro»."
     },
     "8.2c": {
       "prompt": "¿Qué sensación deben dar sus publicaciones e imágenes?",

@@ -58,6 +58,8 @@ export interface InputSpec {
   allow_unknown?: boolean;
   /** A list where having nothing is a real answer: "None" is offered (TASKS-TEDI 74). */
   allow_none?: boolean;
+  /** ScaleX can suggest an answer from what it knows (lib/intake/suggest). */
+  suggest?: boolean;
   /** How this list asks a field of its rows, where it isn't as the schema has it. */
   row_fields?: Readonly<Record<string, RowFieldOverride>>;
   /** A number question's bounds, from the bank (inclusive). */

@@ -495,8 +495,8 @@
       "help_text": "Répondez oui seulement si vous avez les deux : un logo sous forme de fichier, et une ou deux couleurs que vous utilisez toujours. S’il vous manque l’un des deux, choisissez non."
     },
     "8.2b": {
-      "prompt": "Si vous deviez dire en une phrase pourquoi vous choisir, que diriez-vous ?",
-      "help_text": "Ce que vous diriez à un client qui hésite entre vous et quelqu’un d’autre. Une chose vraie, que vous pouvez tenir, par exemple « Nous venons le jour même, ou vous ne payez pas ». Pas besoin que ce soit un slogan."
+      "prompt": "Que diriez-vous à un client qui demande pourquoi acheter chez vous ?",
+      "help_text": "Une phrase courte et vraie suffit, par exemple « Nous venons le jour même, ou vous ne payez pas ». Je m’en sers dans les vidéos que je fais pour vous. Si rien ne vous vient, choisissez « Pas sûr »."
     },
     "8.2c": {
       "prompt": "Quelle impression vos publications et vos images doivent-elles donner ?",

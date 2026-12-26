@@ -109,6 +109,7 @@ import {
   valueSaysUnknown,
 } from "./basis";
 import { fillRowName, givenAnotherWay } from "./fill-fields";
+import { canSuggest } from "./suggest";
 import type {
   AnswerAction,
   AnswerResponse,
@@ -462,6 +463,7 @@ async function toIntakeQuestion(
     unlocks: area.unlocks,
   };
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
+  if (spec.suggest === true && (await canSuggest(profileId))) base.can_suggest = true;
   if (spec.type === "entity_list" && spec.entity_schema) {
     if (spec.allow_none === true) base.allow_none = true;
     base.entity_fields = fieldsAsAsked(
@@ -1367,7 +1369,10 @@ export async function submitAnswer(
     options,
     currency,
     view.byKey.get(question.writes_to)?.status,
-    opts.note,
+    opts.note ??
+      (spec.suggest === true && action.kind === "value" && action.suggested === true
+        ? "suggested by ScaleX, kept by the owner"
+        : undefined),
   );
   const confidence = ownerConfidence(status, basis);
 

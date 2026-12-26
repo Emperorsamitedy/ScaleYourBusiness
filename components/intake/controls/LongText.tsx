@@ -5,11 +5,15 @@ import { MicButton } from "../../voice/MicButton";
 import { useIntakeWords } from "../words";
 import type { ControlProps } from "./shared";
 
-export function LongTextControl({ question, onChange, onCommit }: ControlProps) {
+export function LongTextControl({ question, onChange, onCommit, initial }: ControlProps) {
   const { tr } = useIntakeWords();
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
+  }, []);
+  // Words already in the box count as typed, so Next works on them as they stand.
+  useEffect(() => {
+    if (initial) onChange({ wire: initial });
   }, []);
 
   const wireOf = (raw: string): unknown => (raw.trim() === "" ? null : raw.trim());
@@ -27,6 +31,7 @@ export function LongTextControl({ question, onChange, onCommit }: ControlProps) 
         aria-labelledby={`q-${question.id}`}
         className="ix-input ix-textarea"
         rows={3}
+        defaultValue={initial ?? undefined}
         onChange={(e) => onChange({ wire: wireOf(e.target.value) })}
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {

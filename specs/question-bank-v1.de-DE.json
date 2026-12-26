@@ -495,8 +495,8 @@
       "help_text": "Ja nur, wenn Sie beides haben: ein Logo als Datei und ein oder zwei Farben, die Sie immer verwenden. Haben Sie nur eines von beiden, wählen Sie Nein."
     },
     "8.2b": {
-      "prompt": "Wenn Sie in einem Satz sagen müssten, warum man Sie wählen sollte – wie würde er lauten?",
-      "help_text": "Was Sie einem Kunden sagen würden, der sich gerade auch woanders umsieht. Es soll stimmen und Sie müssen es halten können, zum Beispiel „Wir kommen noch am selben Tag, sonst zahlen Sie nichts“. Ein Werbespruch muss es nicht sein."
+      "prompt": "Was würden Sie einem Kunden sagen, der fragt, warum er bei Ihnen kaufen soll?",
+      "help_text": "Ein kurzer, wahrer Satz genügt, zum Beispiel „Wir kommen noch am selben Tag, sonst zahlen Sie nichts“. Ich verwende ihn in den Videos, die ich für Sie mache. Fällt Ihnen nichts ein, wählen Sie „Nicht sicher“."
     },
     "8.2c": {
       "prompt": "Welches Gefühl sollen Ihre Beiträge und Bilder vermitteln?",

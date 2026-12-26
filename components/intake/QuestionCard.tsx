@@ -71,7 +71,7 @@ import { TextControl } from "./controls/Text";
 import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import type { Filled } from "./understand";
-import { filledFrom, understand } from "./understand";
+import { filledFrom, suggestAnswer, understand } from "./understand";
 import { partialDate } from "../../lib/i18n/format";
 import { WhereToLook } from "./WhereToLook";
 import { useIntakeWords } from "./words";
@@ -164,6 +164,9 @@ export function QuestionCard({
   // What was read from the person's words, in the box again; `n` re-creates the box with it.
   const [filled, setFilled] = useState<{ n: number; reading: Filled } | null>(null);
   const [reading, setReading] = useState(false);
+  /** "Suggest one": the sentence put in the box, or that none came; `n` re-creates the box with it. */
+  const [suggestion, setSuggestion] = useState<{ n: number; text: string | null } | null>(null);
+  const [suggesting, setSuggesting] = useState(false);
   const typedNow = useRef<string | null>(null);
   const committing = useRef(false);
   const firstRow = useRef<HTMLButtonElement>(null);
@@ -243,6 +246,15 @@ export function QuestionCard({
     setFilled((f) => ({ n: (f?.n ?? 0) + 1, reading: { ...next, estimate } }));
   };
 
+  const suggest = async (): Promise<void> => {
+    touched();
+    setSuggesting(true);
+    const text = await suggestAnswer(question.id);
+    setSuggesting(false);
+    setSuggestion((s) => ({ n: (s?.n ?? 0) + 1, text }));
+  };
+  const kept = suggestion?.text != null && draft.wire === suggestion.text;
+
   const record = (change: ControlChange): void => {
     if (leaving) return;
     if (type === "entity_list") {
@@ -265,11 +277,12 @@ export function QuestionCard({
       setLocalError(emptyMessage);
       return;
     }
-    commit(
-      change.estimate === true
-        ? { kind: "value", wire: change.wire, estimate: true }
-        : { kind: "value", wire: change.wire },
-    );
+    commit({
+      kind: "value",
+      wire: change.wire,
+      ...(change.estimate === true ? { estimate: true } : {}),
+      ...(change.wire === suggestion?.text ? { suggested: true } : {}),
+    });
   };
 
   /** A single choice: ink fills the tile, a confirm beat, then it records (§4.2). */
@@ -391,7 +404,34 @@ export function QuestionCard({
         // Keyed on the draft: storage is read after mount, so a waiting draft re-creates the field with it.
         return <TextControl key={prefill ?? ""} {...props} />;
       case "long_text":
-        return <LongTextControl {...props} />;
+        return (
+          <>
+            <LongTextControl
+              key={suggestion?.text ? suggestion.n : 0}
+              {...props}
+              initial={suggestion?.text ?? prefill}
+            />
+            {question.can_suggest && (
+              <p className="ix-suggest">
+                <button
+                  type="button"
+                  className="ix-link"
+                  disabled={leaving || suggesting}
+                  onClick={() => void suggest()}
+                >
+                  {t("suggest")}
+                </button>
+                <span role="status">
+                  {suggesting
+                    ? t("suggesting")
+                    : kept
+                      ? t("suggested")
+                      : suggestion?.text === null && t("noSuggestion")}
+                </span>
+              </p>
+            )}
+          </>
+        );
       case "number":
         return <NumberControl key={filled?.n ?? 0} {...props} />;
       case "money":

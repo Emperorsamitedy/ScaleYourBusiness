@@ -5699,20 +5699,36 @@
     },
     {
       "id": "8.2b",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.brand.main_promise",
       "prompt": {
-        "en": "If you had one sentence to tell someone why to choose you, what would it be?"
+        "en": "What would you tell a customer who asks why they should buy from you?"
       },
       "help_text": {
-        "en": "What you'd say to a customer who is also looking at someone else. Something true that you can keep, for example \"We come the same day or you don't pay\". It doesn't need to be a slogan."
+        "en": "One short, true sentence is enough, for example \"We come the same day or you don't pay\". I use it in the videos I make for you. If nothing comes to mind, choose \"Not sure\"."
       },
       "input": {
-        "type": "long_text"
+        "type": "long_text",
+        "allow_unknown": true,
+        "suggest": true
       },
-      "condition": null,
-      "priority": "important",
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "marketing.creates_content",
+            "value": true
+          },
+          {
+            "op": "eq",
+            "field": "marketing.advertising_status",
+            "value": "yes"
+          }
+        ]
+      },
+      "priority": "deep",
       "cost": 2
     },
     {

@@ -1,5 +1,5 @@
 // Bank 1.14.0: "None" on a list, and what one question offers of a shared
-// vocabulary or table. Each rule of scripts/lint_bank.py, passing and failing,
+// vocabulary or table; and "Suggest one" on a box (TASKS-TEDI 75). Each rule of scripts/lint_bank.py, passing and failing,
 // on a small bank run through the real linter.
 
 import "dotenv/config";
@@ -60,6 +60,7 @@ describe("the lists of the bank", () => {
     const row_fields = { kind: { options: ["box", "other"] }, share: { asked: false } };
     expect(lint({ ...list, allow_none: true, row_fields })).toMatch(/^OK/);
     expect(lint({ ...select, options: ["other", "rent"] })).toMatch(/^OK/);
+    expect(lint({ type: "long_text", allow_unknown: true, suggest: true })).toMatch(/^OK/);
   });
 
   it.each([
@@ -69,6 +70,8 @@ describe("the lists of the bank", () => {
     ["options_not_in_vocabulary", { ...select, options: ["rent", "rent"] }],
     ["options_without_static_vocabulary", { type: "text", options: ["rent"] }],
     ["options_not_in_vocabulary", { ...list, row_fields: { kind: { options: ["car"] } } }],
+    ["suggest_needs_a_box_to_leave", { type: "long_text", suggest: true }],
+    ["suggest_needs_a_box_to_leave", { type: "number", allow_unknown: true, suggest: true }],
     ["row_field_not_in_schema", { ...list, row_fields: { price: { asked: false } } }],
     ["row_field_hides_the_first", { ...list, row_fields: { kind: { asked: false } } }],
     ["row_field_says_nothing_known", { ...list, row_fields: { share: { hidden: true } } }],

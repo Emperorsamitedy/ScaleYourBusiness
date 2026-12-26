@@ -29,6 +29,8 @@ export interface IntakeQuestion {
   allow_unknown: boolean;
   /** For entity_list: "None" is a real answer here, and is offered (TASKS-TEDI 74). */
   allow_none?: true;
+  /** ScaleX knows enough to suggest an answer, and "Suggest one" is offered (TASKS-TEDI 75). */
+  can_suggest?: true;
   /** For money controls: the account's reporting currency. */
   currency: string;
   /** For entity_list: which entity schema (offer, supplier, …). */
@@ -329,7 +331,8 @@ export interface ReconcileResponse {
 }
 
 export type AnswerAction =
-  | { kind: "value"; wire: unknown; estimate?: boolean }
+  /** suggested: the words are the ones ScaleX suggested, kept as they were. */
+  | { kind: "value"; wire: unknown; estimate?: boolean; suggested?: boolean }
   | { kind: "unknown" }
   /** A list with nothing on it: an answer of its own, never a gap (rule 5). */
   | { kind: "none" }

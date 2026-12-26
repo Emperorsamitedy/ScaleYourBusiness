@@ -495,8 +495,8 @@
       "help_text": "Csak akkor válassza az igent, ha mindkettő megvan: egy logó fájlban, és egy vagy két szín, amelyet mindig használ. Ha csak az egyik van meg, válassza a nemet."
     },
     "8.2b": {
-      "prompt": "Ha egyetlen mondatban kellene elmondania valakinek, miért válassza Önt, mi lenne az?",
-      "help_text": "Amit annak az ügyfélnek mondana, aki más ajánlatát is nézi. Olyasmi legyen, ami igaz, és amit be is tud tartani, például „Még aznap kimegyünk, vagy nem kell fizetnie”. Nem kell szlogennek lennie."
+      "prompt": "Mit mondana annak az ügyfélnek, aki megkérdezi, miért Öntől vegyen?",
+      "help_text": "Elég egy rövid, igaz mondat, például „Még aznap kimegyünk, vagy nem kell fizetnie”. Azokban a videókban használom, amelyeket Önnek készítek. Ha semmi sem jut eszébe, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "8.2c": {
       "prompt": "Milyen érzést keltsenek a posztjai és a képei?",

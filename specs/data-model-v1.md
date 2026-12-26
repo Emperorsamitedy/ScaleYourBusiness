@@ -669,6 +669,7 @@ interface InputSpec {
   max?: number;
   allow_unknown: boolean;           // renders an explicit "Not sure" affordance
   allow_none?: true;                // entity_list only: "None" is a true answer (bank 1.14.0)
+  suggest?: true;                   // long_text only: ScaleX can put a sentence in the box (8.2b)
   options?: string[];               // the codes of the vocabulary this question offers; all without it
   row_fields?: Record<string, {     // how this list asks a field of a shared table
     options?: string[];

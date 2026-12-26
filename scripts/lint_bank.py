@@ -267,6 +267,9 @@ def lint(bank):
         # on any other input there is an option or a zero for it.
         if "allow_none" in spec and (kind != "entity_list" or spec["allow_none"] is not True):
             issues["allow_none_on_non_list"].append(label)
+        # "Suggest one" puts a sentence in a box the person can leave (TASKS-TEDI 75).
+        if "suggest" in spec and (kind != "long_text" or spec["suggest"] is not True or spec.get("allow_unknown") is not True):
+            issues["suggest_needs_a_box_to_leave"].append(label)
         if "options" in spec:
             check_options(spec["options"], spec, label)
         # How one list asks a field its schema shares with another (5.1 and 5.2).
