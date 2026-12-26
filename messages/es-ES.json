@@ -1372,7 +1372,7 @@
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
         "notApplicable": "no aplican",
-        "open": "preguntas abiertas"
+        "open": "{count, plural, one {pregunta abierta} many {preguntas abiertas} other {preguntas abiertas}}"
       },
       "open": {
         "heading": "Preguntas abiertas",

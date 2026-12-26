@@ -578,11 +578,13 @@ export type FigureKey =
  * measured, were worked out or assumed, and each kind of gap on its own
  * (rule 5: not known and skipped are different answers). Last, the questions
  * still open: the menu's number, counted by the server. A zero is left out.
+ * With no fact yet there is no row: the line above it says what there is to answer.
  */
 export function factFigures(
   facts: readonly (BasisInput & { source_kind: string })[],
   open = 0,
 ): { key: FigureKey; count: number }[] {
+  if (facts.length === 0) return [];
   const order: FigureKey[] = [
     "fromYou",
     "observed",

@@ -730,8 +730,10 @@
    one line however many lines a label takes, in any language. */
 .fs-figs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 132px));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 14px 12px;
+  /* six to a line at most, close enough to read as one row */
+  max-width: 852px;
   margin: 18px 0 0;
 }
 .fs-figs div {

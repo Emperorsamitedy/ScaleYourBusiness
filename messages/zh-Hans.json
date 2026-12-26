@@ -1210,7 +1210,7 @@
         "skipped": "您已跳过",
         "unasked": "尚未询问",
         "notApplicable": "不适用",
-        "open": "未回答的问题"
+        "open": "{count, plural, other {未回答的问题}}"
       },
       "open": {
         "heading": "尚未回答",

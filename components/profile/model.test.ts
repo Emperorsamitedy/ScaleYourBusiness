@@ -433,8 +433,8 @@ describe("said plainly", () => {
       { key: "open", count: 7 },
     ]);
     expect(factFigures(facts, 0).some((f) => f.key === "open")).toBe(false);
-    // A new business has no fact yet, and still sees what there is to answer.
-    expect(factFigures([], 96)).toEqual([{ key: "open", count: 96 }]);
+    // A new business has no fact yet: the line above says what there is to answer, once.
+    expect(factFigures([], 96)).toEqual([]);
   });
 
   it("names a margin given in money in the screen's own words; other fields keep theirs", () => {

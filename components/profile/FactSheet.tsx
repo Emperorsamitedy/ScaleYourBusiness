@@ -1072,7 +1072,7 @@ export function FactSheetScreen() {
           <dl className="fs-figs">
             {figures.map((f) => (
               <div key={f.key}>
-                <dt>{p(`fig.${f.key}`)}</dt>
+                <dt>{p(`fig.${f.key}`, { count: f.count })}</dt>
                 <dd>{n(f.count)}</dd>
               </div>
             ))}

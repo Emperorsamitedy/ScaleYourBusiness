@@ -1210,7 +1210,7 @@
         "skipped": "passés",
         "unasked": "pas encore demandés",
         "notApplicable": "sans objet",
-        "open": "questions ouvertes"
+        "open": "{count, plural, one {question ouverte} many {questions ouvertes} other {questions ouvertes}}"
       },
       "open": {
         "heading": "Questions ouvertes",

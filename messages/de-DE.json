@@ -1210,7 +1210,7 @@
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
         "notApplicable": "trifft nicht zu",
-        "open": "Fragen noch offen"
+        "open": "{count, plural, one {Frage} other {Fragen}} noch offen"
       },
       "open": {
         "heading": "Noch offen",

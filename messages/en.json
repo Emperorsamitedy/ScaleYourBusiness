@@ -1210,7 +1210,7 @@
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply",
-        "open": "questions still open"
+        "open": "{count, plural, one {question} other {questions}} still open"
       },
       "open": {
         "heading": "Still open",
@@ -1324,7 +1324,7 @@
           "utilities": "electricity",
           "loan_payments": "bank loan",
           "accounting": "monthly bookkeeping",
-          "hosting": "website hosting",
+          "hosting": "web hosting",
           "vehicle": "van lease",
           "warehouse": "storage unit",
           "marketing": "Facebook ads",

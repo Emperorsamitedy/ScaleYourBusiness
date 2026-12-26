@@ -1210,7 +1210,7 @@
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
         "notApplicable": "nem vonatkozik",
-        "open": "nyitott kérdés"
+        "open": "{count, plural, one {nyitott kérdés} other {nyitott kérdés}}"
       },
       "open": {
         "heading": "Még nyitott",
@@ -1331,7 +1331,7 @@
           "materials": "agyag és máz",
           "packaging": "doboz és ragasztó",
           "shipping": "futárszolgálat",
-          "payment_fees": "bankkártya díja",
+          "payment_fees": "kártyás fizetés díja",
           "platform_fees": "az Etsy díja",
           "other": "takarítás"
         }

@@ -1210,7 +1210,7 @@
         "skipped": "пропущено",
         "unasked": "ещё не спрошено",
         "notApplicable": "не относится",
-        "open": "открытые вопросы"
+        "open": "{count, plural, one {открытый вопрос} few {открытых вопроса} many {открытых вопросов} other {открытых вопроса}}"
       },
       "open": {
         "heading": "Ещё открыто",
@@ -1313,7 +1313,7 @@
         "competitors": {
           "name": "магазин напротив",
           "why_customers_choose_them": "дешевле доставка",
-          "why_customers_choose_us": "быстрее отвечаем"
+          "why_customers_choose_us": "быстрый ответ"
         },
         "costs": {
           "rent": "аренда магазина",
@@ -1327,7 +1327,7 @@
           "hosting": "хостинг сайта",
           "vehicle": "лизинг фургона",
           "warehouse": "аренда склада",
-          "marketing": "реклама Facebook",
+          "marketing": "реклама онлайн",
           "materials": "глина и глазурь",
           "packaging": "коробки и скотч",
           "shipping": "курьер",
