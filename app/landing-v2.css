@@ -1932,6 +1932,31 @@
 .lx .hd-lang {
   color: var(--fg);
 }
+/* One line at every width, in the longest language (French needs 1145px at full
+   size). Below that the links draw closer; below 1050px the first one goes: the
+   button beside the page's first words leads to the same place. */
+.lx .nav a,
+.lx .hd .btn.sm {
+  white-space: nowrap;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .lx .hd .in,
+  .lx .nav {
+    gap: 16px;
+  }
+  .lx .nav {
+    font-size: 14px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .lx .hd .in,
+  .lx .nav {
+    gap: 12px;
+  }
+  .lx .nav a:first-child {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   .lx .hd-lang {
     margin-left: auto;
