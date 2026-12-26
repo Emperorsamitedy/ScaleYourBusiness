@@ -103,12 +103,19 @@
     "search": "Buscar",
     "bell": {
       "title": "Le necesita",
+      "name": "Notificaciones",
       "count": "{count, plural, =0 {Notificaciones. Nada le necesita} one {Notificaciones. # asunto le necesita} many {Notificaciones. # asuntos le necesitan} other {Notificaciones. # asuntos le necesitan}}",
       "decisions": "{count, plural, one {# decisión pendiente} many {# decisiones pendientes} other {# decisiones pendientes}}",
       "paused": "{count, plural, one {# conexión en pausa} many {# conexiones en pausa} other {# conexiones en pausa}}",
       "support": "{count, plural, one {# ticket de soporte abierto} many {# tickets de soporte abiertos} other {# tickets de soporte abiertos}}",
       "empty": "Nada le necesita.",
-      "reading": "Leyendo…"
+      "reading": "Leyendo…",
+      "open": "{count, plural, one {# pregunta abierta} many {# preguntas abiertas} other {# preguntas abiertas}}",
+      "toConnect": "{count, plural, one {# cuenta por conectar} many {# cuentas por conectar} other {# cuentas por conectar}}",
+      "asked": "Preguntada por primera vez: {date}",
+      "all": "{count, plural, one {Ver la pregunta abierta} many {Ver las # preguntas abiertas} other {Ver las # preguntas abiertas}}",
+      "connect": "Usted usa esto. Conéctelo",
+      "putAway": "No recordarme más {name}"
     },
     "place": {
       "decisions": "Decisiones"
@@ -1506,6 +1513,15 @@
         "over_price": "El margen no puede ser mayor que el precio. Revise el importe.",
         "under_minimum": "Eso supone perder más que el precio entero en cada venta. Revise el importe."
       }
+    },
+    "firstAsked": "preguntada por primera vez: {date}",
+    "toConnect": {
+      "heading": "Conecte lo que usa",
+      "lede": "Nos dijo que usa esto. Una vez conectado, sus cifras llegan solas.",
+      "connect": "Conectar",
+      "connectNamed": "Conectar {name}",
+      "putAway": "No recordármelo",
+      "putAwayNamed": "No recordarme {name}"
     }
   },
   "watch": {
@@ -11822,6 +11838,10 @@
       "goal": {
         "text": "Fije un objetivo hacia el que pueda trabajar.",
         "go": "Objetivos"
+      },
+      "questions": {
+        "text": "{count, plural, one {Queda # pregunta abierta. Respóndala primero} many {Quedan # preguntas abiertas. Respóndalas primero} other {Quedan # preguntas abiertas. Respóndalas primero}} para que mis cifras y sugerencias se ajusten a su negocio.",
+        "go": "Responder"
       }
     },
     "made": {
@@ -12279,7 +12299,9 @@
         "withLex": "Hablarlo con Lex",
         "withForm": "Rellenar el formulario",
         "both": "Lex hace las mismas preguntas en una conversación. Ambos rellenan la misma ficha de datos, así que puede cambiar cuando quiera.",
-        "withRecon": "Leerlo de mi web"
+        "withRecon": "Leerlo de mi web",
+        "left": "{count, plural, one {Queda # pregunta abierta.} many {Quedan # preguntas abiertas.} other {Quedan # preguntas abiertas.}} Su diagnóstico viene después, cuando queden menos de {limit}. «No lo sé» también es una respuesta.",
+        "leave": "Abrir mi diagnóstico con lo que ya he respondido"
       },
       "diagnosis": {
         "title": "Su primer diagnóstico",
@@ -12310,7 +12332,15 @@
     },
     "titleDone": "Su negocio está configurado",
     "ledeDone": "Su primer diagnóstico está listo. Lo que queda abajo es opcional: hágalo cuando le venga bien.",
-    "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo."
+    "ledeAll": "Todos los pasos están hechos y su diagnóstico está listo.",
+    "change": {
+      "language": "Cambiar el idioma o la moneda",
+      "interview": "Ver o cambiar mis respuestas",
+      "diagnosis": "Abrir mi diagnóstico",
+      "connect": "Cambiar lo que está conectado",
+      "mode": "Cambiar cómo trabaja Lex"
+    },
+    "steps": "Pasos de configuración"
   },
   "warningStop": {
     "meta": "Correos de aviso · ScaleX",

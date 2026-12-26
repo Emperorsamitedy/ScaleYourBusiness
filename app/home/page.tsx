@@ -58,7 +58,11 @@ export default async function HomePage() {
   }
   // redirect() throws to end the render, so it stays outside the try.
   if (to) redirect(to);
-  // Set up, with the optional steps still open: Home carries a card for them.
-  const setup = journey && journey.next !== null ? { done: journey.done, total: 5 } : null;
+  // Set up, with the optional steps still open: Home carries a card for them,
+  // once few enough questions are left open (until then those come first).
+  const setup =
+    journey && journey.next !== null && journey.keep_answering === null
+      ? { done: journey.done, total: 5 }
+      : null;
   return <HomeScreen setup={setup} />;
 }

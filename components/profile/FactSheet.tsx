@@ -74,6 +74,7 @@ import {
 } from "./fill-table";
 import { fmtDay } from "../report/figures";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
+import { ToConnect } from "./ToConnect";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
   basisCounts,
@@ -902,6 +903,9 @@ function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
               <p className="fs-sub">
                 {gapBuysWords(g.buys, g.priority, rw, locale)}
                 {g.blocking && <> · {t("blocking")}</>}
+                {g.asked_at && (
+                  <> · {t("firstAsked", { date: fmtDay(g.asked_at, undefined, locale) })}</>
+                )}
               </p>
             </div>
             <Link className="fs-btn" href={`/intake?ask=${encodeURIComponent(g.question_id)}`}>
@@ -1098,6 +1102,7 @@ export function FactSheetScreen() {
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
         {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
+        {!filtering && <ToConnect />}
         {!filtering && <MissingDetails details={details} onChanged={answered} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">

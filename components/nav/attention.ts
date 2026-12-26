@@ -2,7 +2,8 @@
 // the owner, read off the menu's own counts (/api/nav) and nothing else.
 // Pure, so the rule is tested: a zero is never listed, and the order is
 // the order of urgency (a decision, a connection that stopped reading, a
-// customer waiting).
+// customer waiting). After them come the questions still open and the
+// accounts to connect, which can wait and so never turn the light red.
 
 import type { NavCounts } from "../../app/api/nav/route";
 
@@ -24,7 +25,50 @@ export function attentionItems(
   return all.filter((i) => Number.isInteger(i.count) && i.count > 0);
 }
 
-/** The number on the bell: everything listed, added up. */
+/** How many things need the owner now: Home's number, and the red light's reason. */
 export function attentionCount(items: readonly AttentionItem[]): number {
   return items.reduce((sum, i) => sum + i.count, 0);
+}
+
+/** What at this address needs the owner, or null: the small red light beside its menu item. */
+export function needAt(
+  counts: Parameters<typeof attentionItems>[0],
+  href: string,
+): AttentionItem | null {
+  return attentionItems(counts).find((i) => i.href === href) ?? null;
+}
+
+export interface BellList {
+  /** What waits for the owner's yes or answer, always first. */
+  needs: AttentionItem[];
+  /** The questions still open: how many, and the first few by name. */
+  open: number;
+  questions: NonNullable<NavCounts["open_first"]>;
+  /** What they said they use and has not connected. */
+  connect: NonNullable<NavCounts["to_connect"]>;
+  /** The number on the closed bell: everything above, added up. */
+  total: number;
+  /** Red only while something needs them now; a question or a reminder can wait. */
+  urgent: boolean;
+}
+
+/** Everything the bell lists. An unknown count of questions (null) lists none. */
+export function bellList(
+  counts:
+    | (Parameters<typeof attentionItems>[0] &
+        Partial<Pick<NavCounts, "open_questions" | "open_first" | "to_connect">>)
+    | null,
+): BellList {
+  const needs = attentionItems(counts);
+  const open = counts?.open_questions ?? 0;
+  const connect = counts?.to_connect ?? [];
+  const waiting = attentionCount(needs);
+  return {
+    needs,
+    open,
+    questions: open > 0 ? (counts?.open_first ?? []) : [],
+    connect,
+    total: waiting + open + connect.length,
+    urgent: waiting > 0,
+  };
 }

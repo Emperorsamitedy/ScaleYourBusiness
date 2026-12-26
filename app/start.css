@@ -246,6 +246,27 @@
   gap: 10px;
 }
 
+/* a finished step opened again, and the way past the questions: a quiet link */
+.gs-change {
+  margin: 2px 0 0;
+  font-family: var(--f-prose);
+  font-size: 14px;
+}
+.gs-change a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--sheet-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gs-change a:hover {
+  text-decoration-thickness: 2px;
+}
+.gs-change a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* the language step answered in place, in the entrance's form */
 .gs-lang.ax {
   min-height: 0;

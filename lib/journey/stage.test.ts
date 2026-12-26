@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { type JourneyFacts, journeyOf, statusOf } from "./stage";
+import {
+  CHANGE_HREF,
+  JOURNEY_STEPS,
+  type JourneyFacts,
+  QUESTIONS_LEFT,
+  journeyOf,
+  statusOf,
+} from "./stage";
 
 const NEW: JourneyFacts = {
   currency_chosen: false,
   facts: 0,
   core_done: false,
+  open_questions: 60,
   has_report: false,
   connections: 0,
   mode_decided: false,
@@ -30,7 +38,13 @@ describe("journeyOf: where an owner stands in getting started", () => {
   });
 
   it("a finished core makes the diagnosis next, still not set up", () => {
-    const j = journeyOf({ ...NEW, currency_chosen: true, facts: 30, core_done: true });
+    const j = journeyOf({
+      ...NEW,
+      currency_chosen: true,
+      facts: 30,
+      core_done: true,
+      open_questions: 9,
+    });
     expect(j.next).toBe("diagnosis");
     expect(j.set_up).toBe(false);
     expect(j.interview_started).toBe(false);
@@ -61,6 +75,7 @@ describe("journeyOf: where an owner stands in getting started", () => {
       currency_chosen: true,
       facts: 50,
       core_done: true,
+      open_questions: 3,
       has_report: true,
       connections: 2,
       mode_decided: true,
@@ -73,6 +88,48 @@ describe("journeyOf: where an owner stands in getting started", () => {
     const j = journeyOf({ ...NEW, connections: 1 });
     expect(j.next).toBe("language");
     expect(j.steps.find((s) => s.step === "connect")?.done).toBe(true);
+  });
+});
+
+// TASKS-TEDI item 63: fewer than ten questions open before the steps after the interview.
+describe("a new business keeps answering until few questions are left", () => {
+  const cored = { ...NEW, currency_chosen: true, facts: 40, core_done: true };
+
+  it("stays at the questions with ten open, and moves on with nine", () => {
+    const ten = journeyOf({ ...cored, open_questions: QUESTIONS_LEFT });
+    expect(ten.next).toBe("interview");
+    expect(ten.interview_started).toBe(true);
+    expect(ten.keep_answering).toBe(QUESTIONS_LEFT);
+    expect(statusOf(ten, "diagnosis")).toBe("afterInterview");
+
+    const nine = journeyOf({ ...cored, open_questions: QUESTIONS_LEFT - 1 });
+    expect(nine.next).toBe("diagnosis");
+    expect(nine.keep_answering).toBeNull();
+  });
+
+  it("never holds anyone back on a count that is not known", () => {
+    expect(journeyOf({ ...cored, open_questions: null }).next).toBe("diagnosis");
+  });
+
+  it("does not take few open questions for a finished core", () => {
+    expect(journeyOf({ ...cored, core_done: false, open_questions: 2 }).next).toBe("interview");
+  });
+
+  it("does not send a business with a report back, but says its questions come first", () => {
+    const j = journeyOf({ ...cored, has_report: true, open_questions: 25 });
+    expect(j.set_up).toBe(true);
+    expect(j.next).toBe("connect");
+    expect(j.keep_answering).toBe(25);
+  });
+});
+
+// TASKS-TEDI item 64: a finished step can still be opened and changed.
+describe("CHANGE_HREF: where a finished step is opened again", () => {
+  it("has a screen for every step, never Getting started itself", () => {
+    for (const step of JOURNEY_STEPS) {
+      expect(CHANGE_HREF[step]).toMatch(/^\//);
+      expect(CHANGE_HREF[step].startsWith("/start")).toBe(false);
+    }
   });
 });
 

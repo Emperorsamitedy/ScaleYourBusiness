@@ -103,12 +103,19 @@
     "search": "Search",
     "bell": {
       "title": "Needs you",
+      "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Nothing needs you} one {Notifications. # thing needs you} other {Notifications. # things need you}}",
       "decisions": "{count, plural, one {# decision waiting} other {# decisions waiting}}",
       "paused": "{count, plural, one {# connection paused} other {# connections paused}}",
       "support": "{count, plural, one {# support ticket open} other {# support tickets open}}",
       "empty": "Nothing needs you.",
-      "reading": "Reading…"
+      "reading": "Reading…",
+      "open": "{count, plural, one {# open question} other {# open questions}}",
+      "toConnect": "{count, plural, one {# account to connect} other {# accounts to connect}}",
+      "asked": "First asked {date}",
+      "all": "{count, plural, one {See the open question} other {See all # open questions}}",
+      "connect": "You use these. Connect them",
+      "putAway": "Stop reminding me about {name}"
     },
     "place": {
       "decisions": "Decisions"
@@ -1344,6 +1351,15 @@
         "over_price": "The margin can’t be more than the price. Check the amount.",
         "under_minimum": "That loses more than the whole price on each sale. Check the amount."
       }
+    },
+    "firstAsked": "first asked {date}",
+    "toConnect": {
+      "heading": "Connect what you use",
+      "lede": "You said you use these. Connected, their figures come in by themselves.",
+      "connect": "Connect",
+      "connectNamed": "Connect {name}",
+      "putAway": "Don’t remind me",
+      "putAwayNamed": "Don’t remind me about {name}"
     }
   },
   "watch": {
@@ -11822,6 +11838,10 @@
       "goal": {
         "text": "Set a goal for me to work toward.",
         "go": "Goals"
+      },
+      "questions": {
+        "text": "{count, plural, one {# question is still open. Answer it first} other {# questions are still open. Answer them first}}, so my figures and suggestions fit your business.",
+        "go": "Answer"
       }
     },
     "made": {
@@ -12279,7 +12299,9 @@
         "withLex": "Talk it through with Lex",
         "withForm": "Fill in the form",
         "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point.",
-        "withRecon": "Read it from my website"
+        "withRecon": "Read it from my website",
+        "left": "{count, plural, one {# question is still open.} other {# questions are still open.}} Your diagnosis comes next once fewer than {limit} are left. “I don’t know” counts as an answer.",
+        "leave": "Open my diagnosis with what I’ve answered"
       },
       "diagnosis": {
         "title": "Your first diagnosis",
@@ -12310,7 +12332,15 @@
     },
     "titleDone": "Your business is set up",
     "ledeDone": "Your first diagnosis is ready. What's still open below is optional: do it whenever suits you.",
-    "ledeAll": "Every step is done, and your diagnosis is ready."
+    "ledeAll": "Every step is done, and your diagnosis is ready.",
+    "change": {
+      "language": "Change language or currency",
+      "interview": "See or change my answers",
+      "diagnosis": "Open my diagnosis",
+      "connect": "Change what’s connected",
+      "mode": "Change how Lex works"
+    },
+    "steps": "Set-up steps"
   },
   "warningStop": {
     "meta": "Warning emails · ScaleX",

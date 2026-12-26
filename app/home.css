@@ -1212,7 +1212,7 @@
 .home.hx {
   max-width: 1376px;
   margin: 0 auto;
-  padding: 34px 32px 64px;
+  padding: 48px 32px 64px;
   box-sizing: border-box;
 }
 
@@ -1422,9 +1422,13 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .hx-arrange {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
   margin: 26px 0 0;
-  text-align: center;
 }
+.hx-arrange a,
 .hx-arrange button {
   padding: 6px 4px;
   border: 0;
@@ -1438,6 +1442,7 @@
   cursor: pointer;
   transition: color 0.16s var(--ease-out);
 }
+.hx-arrange a:hover,
 .hx-arrange button:hover {
   color: var(--desk-ink);
 }
@@ -1535,6 +1540,11 @@
   font-weight: 500;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
+}
+/* the red light of the bell, on Home's own number: decisions, paused connections, open tickets */
+.hx-count.is-needed {
+  background: var(--needs);
+  color: #fff;
 }
 .hx-col-link {
   font-size: 13px;
@@ -1846,9 +1856,16 @@
     grid-column: auto;
   }
 }
+/* the left column takes its width from here up: two of these would overlap */
+@media (max-width: 999px) {
+  .hx-cols,
+  .hx-cols.hx-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 759px) {
   .home.hx {
-    padding: 22px 14px 40px;
+    padding: 32px 14px 40px;
   }
   .hx-cols {
     grid-template-columns: minmax(0, 1fr);

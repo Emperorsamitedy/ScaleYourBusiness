@@ -24,7 +24,8 @@ import { countPausedExecutionConnections } from "../../../lib/execution/connecti
 import type { SizeBand } from "../../../lib/core/size-features";
 import { modeInForce } from "../../../lib/mode/service";
 import { measuredMetricsFor } from "../../../lib/interviewer/first-interview";
-import { countOpenQuestions } from "../../../lib/profile/open-questions";
+import { firstAskedAt, longestWaitingFirst } from "../../../lib/profile/asked-at";
+import { type OpenQuestion, openQuestions } from "../../../lib/profile/open-questions";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../../../lib/profile/size-band";
 import { buildConditionContext } from "../../../lib/resolver/applicability";
 import { watchDays } from "../../../lib/watch/watch-view";
@@ -33,8 +34,11 @@ import { teamModuleOn } from "../../../lib/team/module";
 import { pipelineApplies } from "../../../lib/pipeline/deals";
 import { cartsApply } from "../../../lib/carts/load";
 import { membershipsFor } from "../../../lib/auth/members";
-import type { Role } from "../../../lib/auth/role-actions";
+import { type Role, roleAllows } from "../../../lib/auth/role-actions";
 import { roleOf } from "../../../lib/auth/roles";
+import { loadBankWords } from "../../../lib/bank/words";
+import { type ConnectReminder, connectReminders } from "../../../lib/connectors/named-tools";
+import { requestLocale } from "../../../lib/i18n/server";
 
 /**
  * Idea 52: who is signed in here, quietly — the role on this business, and
@@ -73,6 +77,16 @@ export interface NavCounts {
    * (lib/profile/open-questions). Null when no question bank is loaded.
    */
   open_questions: number | null;
+  /**
+   * The first few of them for the bell, the longest waiting first, worded in
+   * the reader's language: the rest are one press away on the fact sheet.
+   */
+  open_first?: { id: string; prompt: string; asked_at: string | null }[];
+  /**
+   * The socials and tools the person said they use and has not connected
+   * (lib/connectors/named-tools). Only for a signed-in person who may connect.
+   */
+  to_connect?: ConnectReminder[];
   connections: number;
   /**
    * P3-24b, the needs-you flag beside Connections: write connections that
@@ -118,6 +132,27 @@ export interface NavCounts {
   access: NavAccess;
 }
 
+/** Open questions the bell lists by name; forty of them would be a wall. */
+const OPEN_FIRST = 5;
+
+async function firstOpen(
+  profileId: string,
+  open: readonly OpenQuestion[],
+): Promise<NonNullable<NavCounts["open_first"]>> {
+  if (open.length === 0) return [];
+  const [askedAt, words] = await Promise.all([
+    firstAskedAt(profileId, open),
+    requestLocale().then(loadBankWords),
+  ]);
+  return longestWaitingFirst(
+    open.map((q) => ({
+      id: q.id,
+      prompt: words.prompt(q.id, q.prompt),
+      asked_at: askedAt.get(q.id) ?? null,
+    })),
+  ).slice(0, OPEN_FIRST);
+}
+
 const NAME_KEY = "identity.legal_name";
 const TYPE_KEY = "identity.business_type";
 
@@ -128,6 +163,8 @@ export async function GET(): Promise<NextResponse> {
   try {
     // Read once, for every number below that rests on the answers' conditions.
     const conditions = buildConditionContext(profileId);
+    const role = roleOf(access) ?? "viewer";
+    const mayConnect = access.session !== null && roleAllows(role, "connections.manage");
     const current = db
       .select({ key: fieldRecords.field_key, status: fieldRecords.status })
       .from(fieldRecords)
@@ -137,7 +174,8 @@ export async function GET(): Promise<NextResponse> {
       pendingRows,
       goalRows,
       statuses,
-      openQuestions,
+      open,
+      toConnect,
       connRows,
       pausedCount,
       stoppedCount,
@@ -158,8 +196,12 @@ export async function GET(): Promise<NextResponse> {
       db.select({ n: count() }).from(goals).where(eq(goals.profile_id, profileId)),
       current,
       Promise.all([conditions, current, measuredMetricsFor(access.account_id)]).then(
-        ([ctx, held, measured]) => countOpenQuestions(ctx, held, measured),
+        async ([ctx, held, measured]) => {
+          const list = await openQuestions(ctx, held, measured);
+          return list && { count: list.length, first: await firstOpen(profileId, list) };
+        },
       ),
+      mayConnect ? connectReminders(access.account_id, profileId) : [],
       db
         .select({ n: count() })
         .from(connections)
@@ -234,7 +276,9 @@ export async function GET(): Promise<NextResponse> {
       by_module,
       goals: Number(goalRows[0]?.n ?? 0),
       facts: statuses.size,
-      open_questions: openQuestions,
+      open_questions: open?.count ?? null,
+      open_first: open?.first ?? [],
+      to_connect: toConnect,
       connections: Number(connRows[0]?.n ?? 0),
       needs_reconnect: pausedCount + stoppedCount,
       support_open: Number(openRows[0]?.n ?? 0),
@@ -244,7 +288,7 @@ export async function GET(): Promise<NextResponse> {
       pipeline,
       carts,
       access: {
-        role: roleOf(access) ?? "viewer",
+        role,
         signed_in: access.session !== null,
         businesses: memberships.map((m) => ({
           account_id: m.account_id,

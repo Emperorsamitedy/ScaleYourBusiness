@@ -115,16 +115,13 @@
 .sx-count {
   padding: 0 7px;
   border-radius: var(--r-pill);
-  background: var(--accent-desk);
-  color: var(--masthead);
+  background: var(--needs);
+  color: #fff;
   font-family: var(--f-fig);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
-}
-.sx-place[aria-current] .sx-count {
-  background: var(--accent);
 }
 .sx-gap {
   flex: 1 1 16px;
@@ -252,7 +249,7 @@
   font-size: 11px;
   font-weight: 500;
 }
-/* the emergency stop: the same place on every screen, and the only red */
+/* the emergency stop: the same place on every screen, and the only red control */
 .sx-top .es-mast {
   flex: none;
 }
@@ -523,6 +520,21 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--desk-ink-2);
+}
+/* the red light: something behind this item needs the owner. Never alone, its count is beside it. */
+.sx-item-count.is-needed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--desk-ink);
+}
+.sx-item-count.is-needed::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--needs);
 }
 /* The journey (ux-spec §7.0): a screen that waits for the first diagnosis —
    listed so the owner sees what is coming, dimmed, and not a link. */
@@ -916,8 +928,8 @@
     padding: 0 4px;
     box-sizing: border-box;
     border-radius: var(--r-pill);
-    background: var(--accent-desk);
-    color: var(--masthead);
+    background: var(--needs);
+    color: #fff;
     font-family: var(--f-fig);
     font-size: 10.5px;
     font-weight: 500;

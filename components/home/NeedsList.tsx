@@ -30,6 +30,7 @@ export function NeedsList<P extends Waiting>({
   support,
   tightWeek,
   steps,
+  open,
   locale,
   onDecided,
   onReview,
@@ -46,6 +47,8 @@ export function NeedsList<P extends Waiting>({
   /** The first week the cash forecast dips under the line, or null. */
   tightWeek: string | null;
   steps: readonly NextStep[];
+  /** Questions still open, for the step that says how many. */
+  open: number;
   locale: AppLocale;
   onDecided: (id: string, answer: Answer) => void;
   onReview: (id: string) => void;
@@ -110,7 +113,7 @@ export function NeedsList<P extends Waiting>({
           <ul>
             {steps.map((s) => (
               <li key={s}>
-                <p>{t(`next.${s}.text`)}</p>
+                <p>{t(`next.${s}.text`, { count: open })}</p>
                 <Link className="home-btn" href={NEXT_HREF[s]}>
                   {t(`next.${s}.go`)}
                 </Link>

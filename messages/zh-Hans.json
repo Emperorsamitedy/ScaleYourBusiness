@@ -103,12 +103,19 @@
     "search": "搜索",
     "bell": {
       "title": "需要您处理",
+      "name": "通知",
       "count": "{count, plural, =0 {通知。没有需要您处理的事项} other {通知。有 # 项需要您处理}}",
       "decisions": "{count, plural, other {# 项决定待处理}}",
       "paused": "{count, plural, other {# 个连接已暂停}}",
       "support": "{count, plural, other {# 张客户支持工单待处理}}",
       "empty": "没有需要您处理的事项。",
-      "reading": "正在读取…"
+      "reading": "正在读取…",
+      "open": "{count, plural, other {# 个未回答的问题}}",
+      "toConnect": "{count, plural, other {# 个账户可以连接}}",
+      "asked": "首次提问：{date}",
+      "all": "{count, plural, other {查看全部 # 个未回答的问题}}",
+      "connect": "您在使用这些，请连接",
+      "putAway": "不再提醒我 {name}"
     },
     "place": {
       "decisions": "决定"
@@ -1344,6 +1351,15 @@
         "over_price": "利润不能高于价格。请检查金额。",
         "under_minimum": "这样每笔销售的亏损会超过全价。请检查金额。"
       }
+    },
+    "firstAsked": "首次提问：{date}",
+    "toConnect": {
+      "heading": "连接您在用的工具",
+      "lede": "您说过在使用这些。连接后，它们的数字会自动进来。",
+      "connect": "连接",
+      "connectNamed": "连接 {name}",
+      "putAway": "不再提醒",
+      "putAwayNamed": "不再提醒 {name}"
     }
   },
   "watch": {
@@ -11822,6 +11838,10 @@
       "goal": {
         "text": "设定一个目标，让我朝它努力。",
         "go": "目标"
+      },
+      "questions": {
+        "text": "{count, plural, other {还有 # 个问题未回答。请先回答}}，这样我的数字和建议才符合您的企业。",
+        "go": "回答"
       }
     },
     "made": {
@@ -12279,7 +12299,9 @@
         "withLex": "和 Lex 聊一聊",
         "withForm": "填写表单",
         "both": "Lex 会在对话中问同样的问题。两种方式填写的是同一张事实表，您可以随时切换。",
-        "withRecon": "从我的网站读取"
+        "withRecon": "从我的网站读取",
+        "left": "{count, plural, other {还有 # 个问题未回答。}}少于 {limit} 个时，就轮到您的诊断。“我不知道”也算回答。",
+        "leave": "用现有的回答打开我的诊断"
       },
       "diagnosis": {
         "title": "您的第一份诊断",
@@ -12310,7 +12332,15 @@
     },
     "titleDone": "您的企业已设置完成",
     "ledeDone": "您的第一份诊断已就绪。下面尚未完成的步骤是可选的，方便时再做即可。",
-    "ledeAll": "所有步骤都已完成，您的诊断已就绪。"
+    "ledeAll": "所有步骤都已完成，您的诊断已就绪。",
+    "change": {
+      "language": "更改语言或货币",
+      "interview": "查看或更改我的回答",
+      "diagnosis": "打开我的诊断",
+      "connect": "更改已连接的内容",
+      "mode": "更改 Lex 的工作方式"
+    },
+    "steps": "设置步骤"
   },
   "warningStop": {
     "meta": "提醒邮件 · ScaleX",

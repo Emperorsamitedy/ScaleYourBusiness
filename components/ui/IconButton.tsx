@@ -9,6 +9,7 @@ import "../../app/ui.css";
 export function IconButton({
   label,
   badge,
+  badgeUrgent = false,
   className,
   children,
   ref,
@@ -18,6 +19,8 @@ export function IconButton({
   label: string;
   /** A small count on the corner; say it in `label` too. */
   badge?: string | number | null;
+  /** The count in red: something needs the person now. `label` says what. */
+  badgeUrgent?: boolean;
   children: ReactNode;
   ref?: Ref<HTMLButtonElement>;
 }) {
@@ -32,7 +35,7 @@ export function IconButton({
     >
       {children}
       {badge !== null && badge !== undefined && badge !== "" && (
-        <span className="ui-badge" aria-hidden="true">
+        <span className={badgeUrgent ? "ui-badge is-urgent" : "ui-badge"} aria-hidden="true">
           {badge}
         </span>
       )}

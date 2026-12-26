@@ -1,12 +1,13 @@
 // Where an owner stands in getting started (ux-spec §7.0, "The journey",
 // owner, 2026-11-28: "the flow and everything kind of looks like broken
-// to me… plan that"). Pure: every caller reads the same five facts and
+// to me… plan that"). Pure: every caller reads the same facts and
 // gets the same answer, so sign-in, Getting started, Home and the menu can
 // never disagree about what comes next.
 //
 // The five steps, in order:
 //   language  – the business's language and currency (the first step)
-//   interview – the core questions, with Lex or on the form
+//   interview – the core questions, then on until fewer than
+//               QUESTIONS_LEFT are open, with Lex or on the form
 //   diagnosis – the first report
 //   connect   – a read-only data connection (optional)
 //   mode      – how Lex works for this business
@@ -14,9 +15,18 @@
 // An owner is SET UP once the first diagnosis exists. Before that, Home
 // is Getting started; after it, the two remaining steps are a card on
 // Home until they are done.
+//
+// A new business keeps answering until fewer than QUESTIONS_LEFT questions
+// are open (TASKS-TEDI item 63); the steps after the interview wait for
+// that. "I don't know" closes a question like any answer, so nobody has to
+// know everything to get through, and the diagnosis can always be opened
+// with what has been answered so far.
 
 export const JOURNEY_STEPS = ["language", "interview", "diagnosis", "connect", "mode"] as const;
 export type JourneyStep = (typeof JOURNEY_STEPS)[number];
+
+/** The interview is enough once fewer questions than this are open. */
+export const QUESTIONS_LEFT = 10;
 
 /** What the database says about one business, read by lib/journey/read.ts. */
 export interface JourneyFacts {
@@ -26,6 +36,11 @@ export interface JourneyFacts {
   facts: number;
   /** The interview's core questions were all answered at least once. */
   core_done: boolean;
+  /**
+   * Questions still open (lib/profile/open-questions, the one definition);
+   * null when no question bank is loaded, which holds nobody back.
+   */
+  open_questions: number | null;
   /** A diagnosis report exists. */
   has_report: boolean;
   /** Connections that are connected now. */
@@ -41,19 +56,28 @@ export interface Journey {
   next: JourneyStep | null;
   /** The first diagnosis exists: Home opens, and the rest is optional. */
   set_up: boolean;
-  /** The interview has begun but its core is not done. */
+  /** The interview has begun but is not done. */
   interview_started: boolean;
+  /** The core questions have all been answered at least once. */
+  core_done: boolean;
+  /**
+   * How many questions are open while that is still too many: the questions
+   * come before the set-up steps. Null when few enough are left, or unknown.
+   */
+  keep_answering: number | null;
   /** Steps done, of five. */
   done: number;
 }
 
 /** Pure: where this business stands. */
 export function journeyOf(f: JourneyFacts): Journey {
+  const keepAnswering =
+    f.open_questions !== null && f.open_questions >= QUESTIONS_LEFT ? f.open_questions : null;
   const doneBy: Record<JourneyStep, boolean> = {
     // A business that already has a report was set up before this screen
     // existed: its language step is not asked again.
     language: f.currency_chosen || f.has_report,
-    interview: f.core_done || f.has_report,
+    interview: (f.core_done && keepAnswering === null) || f.has_report,
     diagnosis: f.has_report,
     connect: f.connections > 0,
     mode: f.mode_decided,
@@ -65,6 +89,8 @@ export function journeyOf(f: JourneyFacts): Journey {
     next,
     set_up: f.has_report,
     interview_started: !doneBy.interview && f.facts > 0,
+    core_done: f.core_done,
+    keep_answering: keepAnswering,
     done: steps.filter((s) => s.done).length,
   };
 }
@@ -93,6 +119,20 @@ export const STEP_HREF: Record<JourneyStep, string> = {
   connect: "/connections",
   mode: "/mode",
 };
+
+/**
+ * Where a finished step is opened again to be seen or changed (TASKS-TEDI
+ * item 64). The answers are changed on the fact sheet, where every one of
+ * them stands; the language and currency on their own settings page.
+ */
+export const CHANGE_HREF: Record<JourneyStep, string> = {
+  ...STEP_HREF,
+  language: "/settings/language",
+  interview: "/profile",
+};
+
+/** The form, going through every question still open, each once. */
+export const INTERVIEW_WHAT_IS_OPEN = "/intake?again=start";
 
 /** The interview with Lex, in the conversation (components/chat/LexInterview). */
 export const INTERVIEW_WITH_LEX = "/chat?interview=1";

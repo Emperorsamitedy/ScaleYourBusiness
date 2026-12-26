@@ -23,6 +23,7 @@ import { toDecimalString } from "../core/money";
 import { moneyDigits } from "../core/currency-table";
 import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
+import { firstAskedAt } from "./asked-at";
 import type { QuestionCounts } from "./open-questions";
 import { questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
@@ -92,6 +93,11 @@ export interface GapRow {
   buys: string;
   /** True when this gap alone holds the diagnosis back. */
   blocking: boolean;
+  /**
+   * When the question was first asked (asked-at.ts); null when it never was.
+   * Absent from the gaps a report keeps: those are the day it was written.
+   */
+  asked_at?: string | null;
 }
 
 export interface FactSheet {
@@ -677,7 +683,9 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   // definition the menu's number uses too (open-questions.ts).
   const blocking = new Set(completeness.blocking_gaps);
   const statusOf = (key: string) => view.facts.get(key)?.status;
-  const gaps: GapRow[] = stillOpen(applicable, statusOf, measured)
+  const open = stillOpen(applicable, statusOf, measured);
+  const askedAt = await firstAskedAt(profileId, open);
+  const gaps: GapRow[] = open
     .map((q) => ({
       question_id: q.id,
       prompt:
@@ -688,6 +696,7 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
       priority: q.priority,
       buys: gapBuys(q),
       blocking: blocking.has(q.writes_to),
+      asked_at: askedAt.get(q.id) ?? null,
     }))
     .sort(
       (a, b) =>

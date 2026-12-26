@@ -65,6 +65,8 @@ export interface GapRow {
   priority: "core" | "important" | "deep" | "optional";
   buys: string;
   blocking: boolean;
+  /** When it was first asked; null (or absent, from an older server) when it never was. */
+  asked_at?: string | null;
 }
 export interface SupersededFact {
   key: string;
