@@ -324,3 +324,18 @@ export function briefRefOf(
     hook_index: Number.isInteger(p.hook_index) ? (p.hook_index as number) : null,
   };
 }
+
+/**
+ * D110: the first frame an AI clip may be asked to open on, or null. A demo,
+ * a result and a before-and-after are the product's own proof, so AI is never
+ * asked to stage them: those keep the plain product shots.
+ */
+const PROOF_PATTERNS: readonly VideoPattern[] = ["silent_demo", "result_first", "transformation"];
+
+export function aiFirstFrame(
+  hook: { pattern?: VideoPattern | null; opening?: HookOpening | null } | null | undefined,
+): string | null {
+  if (!hook?.opening) return null;
+  if (hook.pattern && PROOF_PATTERNS.includes(hook.pattern)) return null;
+  return hook.opening.first_frame;
+}

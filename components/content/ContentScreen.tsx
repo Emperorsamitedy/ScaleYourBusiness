@@ -44,6 +44,7 @@ import { HBars } from "../charts/Viz";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { PostsContext } from "../../lib/content/context";
+import type { FilmSheetData } from "../../lib/content/film";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -162,6 +163,8 @@ type State =
       tiktok: Record<string, TikTokItemStateLike>;
       /** P3-52/53: footage, renders and the AI fallback, for the items that can take media. */
       media: MediaState | null;
+      /** D110: shot list id → what to film, and what the cutting room's fields start with. */
+      film: Record<string, FilmSheetData>;
       /** 2026-11-30: before any post exists, what Lex would plan them around. */
       context: PostsContext | null;
       /** The item whose Withdraw is waiting on a second click. */
@@ -324,6 +327,9 @@ function PostsContextCard({ c, locale }: { c: PostsContext; locale: AppLocale })
   );
 }
 
+/** After a cut starts, for about five minutes. */
+const CUT_POLL = { every_ms: 10_000, max_polls: 30 } as const;
+
 export function ContentScreen() {
   const [state, setState] = useState<State>({ phase: "loading" });
   /** Tile sources that didn't load: such an item gets no tile rather than an empty one. */
@@ -353,6 +359,7 @@ export function ContentScreen() {
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
+      film?: Record<string, FilmSheetData>;
       context?: PostsContext | null;
     };
     const goals = (await goalsRes.json()) as { goals: Goal[]; suggestions: Suggestion[] };
@@ -373,6 +380,7 @@ export function ContentScreen() {
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
       media: content.media ?? null,
+      film: content.film ?? {},
       context: content.context ?? null,
       confirmWithdraw: null,
       busy: false,
@@ -385,6 +393,34 @@ export function ContentScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // After "Cut it": look again every few seconds until the video is there. Only
+  // the items and their media are renewed, so nothing half-typed is lost.
+  const cutting =
+    state.phase === "ready" &&
+    Object.values(state.media?.footage ?? {}).some(
+      (f) => f.render?.status === "queued" || f.render?.status === "rendering",
+    );
+  useEffect(() => {
+    if (!cutting) return;
+    let left = CUT_POLL.max_polls;
+    const timer = setInterval(() => {
+      if (left <= 0) return clearInterval(timer);
+      left -= 1;
+      void fetch("/api/content")
+        .then(async (res) => {
+          if (!res.ok) return;
+          const fresh = (await res.json()) as { items: ContentItem[]; media?: MediaState };
+          setState((cur) =>
+            cur.phase === "ready" && !cur.busy
+              ? { ...cur, items: fresh.items, media: fresh.media ?? cur.media }
+              : cur,
+          );
+        })
+        .catch(() => undefined);
+    }, CUT_POLL.every_ms);
+    return () => clearInterval(timer);
+  }, [cutting]);
 
   if (state.phase === "loading") {
     return (
@@ -840,6 +876,7 @@ export function ContentScreen() {
                   key={open.id}
                   item={open}
                   media={s.media}
+                  film={s.film[open.id] ?? null}
                   busy={s.busy}
                   setBusy={(busy) =>
                     setState((cur) => (cur.phase === "ready" ? { ...cur, busy } : cur))

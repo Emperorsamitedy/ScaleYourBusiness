@@ -5969,6 +5969,14 @@
       "footage": "拍摄素材",
       "remove": "移除",
       "removed": "片段已移除。",
+      "clips": {
+        "opens": "视频从这段开始",
+        "up": "上移",
+        "upOf": "上移 {name}",
+        "down": "下移",
+        "downOf": "下移 {name}",
+        "fromStart": "每段都会从头播放，所以请在动作已经开始时再按下录制。"
+      },
       "render": {
         "queued": "排队中",
         "rendering": "剪辑中",

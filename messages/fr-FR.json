@@ -5969,6 +5969,14 @@
       "footage": "Images",
       "remove": "Supprimer",
       "removed": "Clip supprimé.",
+      "clips": {
+        "opens": "La vidéo commence par celui-ci",
+        "up": "Monter",
+        "upOf": "Monter {name}",
+        "down": "Descendre",
+        "downOf": "Descendre {name}",
+        "fromStart": "Chaque clip est lu depuis son début : commencez à filmer quand l’action est déjà lancée."
+      },
       "render": {
         "queued": "en attente",
         "rendering": "montage",

@@ -541,9 +541,11 @@
   gap: 4px 12px;
   padding: 4px 0;
 }
-.ct-screen .ct-clips li .ct-mono {
+.ct-screen .ct-clips li .ct-clip-name {
   flex: 1 1 160px;
   min-width: 0;
+}
+.ct-screen .ct-clips li .ct-mono {
   word-break: break-all;
 }
 .ct-screen .ct-file {

@@ -5969,6 +5969,14 @@
       "footage": "Filmmaterial",
       "remove": "Entfernen",
       "removed": "Clip entfernt.",
+      "clips": {
+        "opens": "Damit beginnt das Video",
+        "up": "Nach oben",
+        "upOf": "{name} nach oben",
+        "down": "Nach unten",
+        "downOf": "{name} nach unten",
+        "fromStart": "Jeder Clip läuft von Anfang an. Drücken Sie also erst auf Aufnahme, wenn schon etwas in Bewegung ist."
+      },
       "render": {
         "queued": "in der Warteschlange",
         "rendering": "wird geschnitten",

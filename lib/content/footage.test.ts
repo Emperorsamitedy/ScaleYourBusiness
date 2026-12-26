@@ -22,6 +22,7 @@ import {
   channels,
   connections,
   contentItems,
+  creativeBriefs,
   fieldRecords,
   footageClips,
   footageRenders,
@@ -39,6 +40,8 @@ import { evidenceBrief, labelledForTest } from "../growth/test-support";
 import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { createProposal } from "../proposals/service";
+import { POTTERY_HOOKS } from "./brief-fixture";
+import { briefForItem, briefInputOf } from "./brief-links";
 import { disclosureLabel, mediaDisclosureLabel } from "./disclosure";
 import { ffmpegAvailable, makeTestClip } from "./edit";
 import {
@@ -46,6 +49,7 @@ import {
   MAX_CLIPS_PER_ITEM,
   WAITING_FOR_FFMPEG,
   clipLabel,
+  clipOrder,
   confirmClipUpload,
   cutPlan,
   issueClipUpload,
@@ -55,6 +59,8 @@ import {
   storeClipDirect,
   sweepRenders,
 } from "./footage";
+import { filmSheetOf, filmSheets } from "./film";
+import { buildPrompt } from "./generation";
 import { memoryMediaStore } from "./media";
 import { mediaOf, placeMedia, supersededByFootage } from "./media-item";
 import { publishPlan } from "./publishing";
@@ -363,6 +369,16 @@ describe("P3-52 — through the route, to the local store (development)", () => 
     await expect(
       requestRender({ profileId: b.profile_id, itemId: sl.id, userId: b.user_id }),
     ).rejects.toThrow(/needs a caption/);
+    // D110: a clip this item doesn't have, or one left out, is refused before anything runs.
+    await expect(
+      requestRender({
+        profileId: b.profile_id,
+        itemId: sl.id,
+        userId: b.user_id,
+        caption: "Soup.",
+        clipIds: [crypto.randomUUID()],
+      }),
+    ).rejects.toMatchObject({ status: 409 });
     const first = await ask();
     expect(first.status).toBe("queued");
     await expect(ask()).rejects.toMatchObject({ status: 409 });
@@ -389,6 +405,101 @@ describe("P3-52 — through the route, to the local store (development)", () => 
     expect(out).toMatchObject({ status: "waiting", note: WAITING_FOR_FFMPEG });
     const [row] = await db.select().from(footageRenders).where(eq(footageRenders.id, r.id));
     expect(row).toMatchObject({ status: "queued", attempts: 0, note: WAITING_FOR_FFMPEG });
+  });
+});
+
+describe("D110 — the hook survives into the cut", () => {
+  it("cuts in the owner's order, and only in an exact reordering of the uploaded clips", () => {
+    expect(clipOrder(["a", "b", "c"], undefined)).toEqual(["a", "b", "c"]);
+    expect(clipOrder(["a", "b", "c"], ["c", "a", "b"])).toEqual(["c", "a", "b"]);
+    expect(clipOrder(["a", "b"], ["a", "x"])).toBeNull(); // foreign
+    expect(clipOrder(["a", "b"], ["a"])).toBeNull(); // missing
+    expect(clipOrder(["a", "b"], ["a", "a"])).toBeNull(); // repeated
+    expect(clipOrder(["a", "b"], "a,b")).toBeNull();
+  });
+
+  it("with nothing typed, the brief's own line is what gets burned in and its caption goes under it", async () => {
+    const b = await business();
+    const h = POTTERY_HOOKS[0]!;
+    const [brief] = await db
+      .insert(creativeBriefs)
+      .values({
+        profile_id: b.profile_id,
+        campaign: "Mugs",
+        brief: {
+          audience: { text: "Cooks", cites: [], countries: [] },
+          offer: { text: "Mug", cites: [] },
+          hooks: [{ ...h, seconds: 20, cites: [], shots: [] }],
+        },
+        model: "claude-sonnet-5",
+        attempts: 1,
+        cost_eur: "0",
+      })
+      .returning({ id: creativeBriefs.id });
+    const sl = await b.shotList();
+    const shots = h.shots.map((s, i) => ({ ...s, order: i + 1, evidence: [] }));
+    const provenance = { shots, brief_id: brief!.id, hook_index: 0 };
+    await db.update(contentItems).set({ provenance }).where(eq(contentItems.id, sl.id));
+    const film = (await filmSheets(b.profile_id, [{ ...sl, provenance }]))[sl.id]!;
+    expect(film.opening?.first_frame).toBe(h.opening.first_frame);
+    expect(film).toMatchObject({ caption: h.caption, on_screen: h.opening.on_screen_text });
+    expect(film.shots.map((s) => s.seconds)).toEqual(h.shots.map((s) => s.seconds));
+    // The AI fallback is asked for the same first frame.
+    const input = briefInputOf(await briefForItem(b.profile_id, provenance));
+    expect(buildPrompt({ item: sl, media: "video", brief: input })).toContain(
+      h.opening.first_frame.replace(/\.$/, ""),
+    );
+
+    await storeClipDirect({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      name: "a.mp4",
+      contentType: "video/mp4",
+      body: new Uint8Array([...MP4_HEAD, 9]),
+      store: memoryMediaStore(),
+    });
+    // What the panel sends when the owner types nothing.
+    const r = await requestRender({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      userId: b.user_id,
+      caption: film.caption,
+      onScreen: film.on_screen,
+    });
+    expect(r.on_screen).toBe(h.opening.on_screen_text);
+    expect(r.caption).toBe(h.caption);
+    // An AI clip nobody wrote a caption for is posted with the brief's, not its title.
+    const file = path.join(TMP, "clip.mp4");
+    await fs.mkdir(TMP, { recursive: true });
+    await fs.writeFile(file, new Uint8Array([...MP4_HEAD, 3]));
+    const placed = await placeMedia({
+      target: { ...sl, provenance },
+      file,
+      source: {
+        kind: "generated",
+        media: "video",
+        generation_id: crypto.randomUUID(),
+        proposal_id: crypto.randomUUID(),
+        provider: "fake",
+        model: "m",
+        cost: { amount_minor: 4, currency: "EUR" },
+        prompt_sha256: "x",
+      },
+      store: memoryMediaStore(),
+      limitLlm: limitsLlm,
+    });
+    expect(placed.item.body.startsWith(h.caption)).toBe(true);
+    // Another business reads nothing of this brief.
+    const other = await business();
+    expect((await filmSheets(other.profile_id, [{ ...sl, provenance }]))[sl.id]!.hook).toBeNull();
+  });
+
+  it("a brief from before captions gives its hook line, and a list with no shots has no sheet", async () => {
+    const old = { hook: "A mug", script: "s", seconds: 18, caption: null, opening: null };
+    expect(filmSheetOf([], old as never)).toMatchObject({ caption: "A mug", on_screen: "" });
+    expect(filmSheetOf([], null)).toMatchObject({ caption: "", on_screen: "", script: null });
+    const bare = { id: "x", kind: "shot_list", status: "drafted", provenance: {} };
+    expect(await filmSheets(crypto.randomUUID(), [bare])).toEqual({});
   });
 });
 

@@ -50,7 +50,8 @@ export async function briefForItem(
 /** P3-53's prompt input: the hook and its script, or null without one. */
 export function briefInputOf(found: ItemBrief | null): BriefInput | null {
   if (!found?.hook) return null;
-  return { hook: found.hook.hook, script: found.hook.script, opening: found.hook.opening };
+  const { hook, script, opening, pattern } = found.hook;
+  return { hook, script, opening, pattern };
 }
 
 /** P3-54's audience input: the brief's country and its audience in words. */

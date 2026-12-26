@@ -41,6 +41,7 @@ import {
   footageView,
   uploadMode,
 } from "../../../lib/content/footage";
+import { filmSheets } from "../../../lib/content/film";
 import { generationView, isGenerationProposal } from "../../../lib/content/generation";
 import { mediaTargetRefusal, supersededByFootage } from "../../../lib/content/media-item";
 import { isPublishProposal, publishBlocks } from "../../../lib/content/publish";
@@ -116,6 +117,8 @@ export async function GET(): Promise<NextResponse> {
     }
     return NextResponse.json({
       items,
+      // D110: per drafted shot list, what to film and what the cutting room starts with.
+      film: await filmSheets(profileId, items),
       // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
       context: items.length === 0 ? await postsContext(access.account_id, profileId) : null,
       media: {

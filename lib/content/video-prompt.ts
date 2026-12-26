@@ -11,8 +11,8 @@
 //      behind (the interview, the conversation with SYB, a document, a
 //      connector, or an inference that names what it came from). Each one
 //      used is recorded with its field record id, status, source and date.
-//   2. the creative brief's hook the item was made from — the brief
-//      pipeline's own output, where every claim cites its sources (P3-51).
+//   2. the creative brief's hook the item was made from, and the first
+//      frame it opens on (D110) — the brief pipeline's own output, where every claim cites its sources (P3-51).
 //
 // There is no free-text parameter. A customer's message, a review, a
 // support thread or a typed "direction" cannot reach these prompts: the
@@ -32,6 +32,7 @@ import { factWords } from "../bank/fact-words";
 import { ENGLISH_WORDS } from "../bank/words";
 import { repr } from "../profile/factsheet";
 import { GENERATED_CLIP_SECONDS } from "./generate/provider";
+import { type HookOpening, type VideoPattern, aiFirstFrame } from "./hooks";
 
 /** The profile facts an AI video may rest on, in the order the prompt uses them. */
 export const VIDEO_FACT_KEYS: readonly string[] = [
@@ -96,12 +97,24 @@ export const SHOT_ANGLES: readonly string[] = [
  * what is already there, never a new object.
  */
 export const PHOTO_ANGLES: readonly string[] = [
-  "a slow push-in towards the product in the photo, the light shifting gently across its surface",
+  "the camera already moving in towards the product in the photo at the first frame, quick, then settling, the light shifting gently across its surface",
   "a slow sideways drift past the product in the photo, as if the phone were moved by hand",
   "the camera held almost still on the photo's scene, with only small natural movement in the light and the background",
 ];
 
+/**
+ * D110: when the hook says what its first frame is, all three clips open on it,
+ * and the choice is where the camera stands.
+ */
+export const OPENING_ANGLES: readonly string[] = [
+  "seen from very close, the camera already moving with it",
+  "seen from a step back, so the place around it is clear",
+  "seen from low down, with the action coming at the lens",
+];
+
 const FACT_MAX = 220;
+/** A first frame is one sentence, and none of it may be lost. */
+const FIRST_FRAME_MAX = 300;
 /** The words before the fixed instruction; Kling takes 2,500 characters in all. */
 export const VIDEO_PROMPT_MAX = 1_800;
 
@@ -134,7 +147,9 @@ const LINES: Readonly<Record<string, string>> = {
  */
 export function buildVideoPrompts(args: {
   facts: readonly VideoFact[];
-  hook: Pick<VideoHook, "hook"> | null;
+  hook:
+    | (Pick<VideoHook, "hook"> & { pattern?: VideoPattern | null; opening?: HookOpening | null })
+    | null;
   seconds?: number;
   /** P6-03b: the clip starts from the owner's photo, described in their words. */
   photo?: { description: string } | null;
@@ -172,7 +187,16 @@ export function buildVideoPrompts(args: {
   if (hook) lines.push(`The idea, from the business's creative brief: ${hook}.`);
 
   const photo = args.photo ? cleanFact(args.photo.description, 200) : "";
-  return (args.photo ? PHOTO_ANGLES : SHOT_ANGLES).map((angle) => {
+  // A clip from the owner's photo starts on that photo, so it takes no other first frame.
+  const frame = args.photo ? "" : cleanFact(aiFirstFrame(args.hook) ?? "", FIRST_FRAME_MAX);
+  const shots = args.photo
+    ? PHOTO_ANGLES
+    : frame
+      ? OPENING_ANGLES.map(
+          (a) => `it opens on this, already moving: ${frame}; ${a}. Hands at most, no faces`,
+        )
+      : SHOT_ANGLES;
+  return shots.map((angle) => {
     const prompt = [
       args.photo
         ? `Start from the supplied photo, which is the business's own${photo ? ` and shows: ${photo}` : ""}. Keep what is in it exactly as it is: the same object, shape, colour, surface and setting; add nothing and remove nothing. Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, one continuous shot, ${seconds} seconds. No on-screen text or captions. No people. Not animated, not illustrated.`

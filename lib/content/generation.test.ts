@@ -195,6 +195,24 @@ describe("P3-53 — the prompt and the label, pure", () => {
     expect(opened).toContain(
       "First frame, already moving: A ladle drops into a pot and soup splashes up. Show the payoff by second 2. Hook: Three soups, one week.",
     );
+    // A demo is the product's own proof: AI isn't asked to stage it.
+    expect(
+      buildPrompt({
+        item: shot,
+        media: "video",
+        brief: {
+          hook: "Watch it pour",
+          pattern: "silent_demo",
+          opening: {
+            first_frame: "Soup pours in one turn",
+            question: "Does it spill?",
+            payoff_at: 1,
+            on_screen_text: "Watch the lip",
+            cta: "Tap to book",
+          },
+        },
+      }),
+    ).not.toContain("First frame");
     // A five-second clip is not handed the script of the whole video.
     expect(opened).not.toContain("Script:");
     expect(v).not.toContain("First frame");

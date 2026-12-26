@@ -5969,6 +5969,14 @@
       "footage": "Grabaciones",
       "remove": "Quitar",
       "removed": "Clip quitado.",
+      "clips": {
+        "opens": "Con este empieza el vídeo",
+        "up": "Subir",
+        "upOf": "Subir {name}",
+        "down": "Bajar",
+        "downOf": "Bajar {name}",
+        "fromStart": "Cada clip se ve desde el principio, así que empiece a grabar cuando la acción ya esté en marcha."
+      },
       "render": {
         "queued": "en cola",
         "rendering": "montando",

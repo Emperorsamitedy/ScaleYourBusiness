@@ -61,6 +61,52 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
     expect(tags.format?.tags?.comment).toContain("No AI-generated imagery");
   }, 120_000);
 
+  it("D110: burns the line into the top third, clear of the platform's buttons", async () => {
+    const input = path.join(TMP, "plain.mp4");
+    const output = path.join(TMP, "lined.mp4");
+    await makeTestClip(input, 2, "0x336699");
+    await editClip({
+      input,
+      output,
+      segments: [[0, 1]],
+      caption: "Somebody was here before you",
+      aspect: "vertical",
+      account_id: "test-account",
+    });
+    const { path: ffmpeg } = { path: (await import("ffmpeg-static")).default as unknown as string };
+    const { stdout } = await run(
+      ffmpeg,
+      [
+        "-v",
+        "error",
+        "-i",
+        output,
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=108:192",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "gray",
+        "-",
+      ],
+      { encoding: "buffer", maxBuffer: 1024 * 1024 },
+    );
+    const frame = stdout as unknown as Buffer;
+    expect(frame.length).toBe(108 * 192);
+    // The clip is one flat colour, so a row that isn't flat has the line in it.
+    const rows = Array.from({ length: 192 }, (_, y) => {
+      const row = [...frame.subarray(y * 108, (y + 1) * 108)];
+      return Math.max(...row) - Math.min(...row);
+    });
+    const written = rows.flatMap((spread, y) => (spread > 40 ? [y] : []));
+    expect(written.length).toBeGreaterThan(5);
+    expect(written[0]!).toBeGreaterThan(192 * 0.08); // below the platform's top bar
+    expect(written.at(-1)!).toBeLessThan(192 / 3);
+    expect(rows.slice(64).every((spread) => spread < 12)).toBe(true);
+  }, 120_000);
+
   it("square crop frames 1080×1080", async () => {
     const input = path.join(TMP, "input2.mp4");
     const output = path.join(TMP, "square.mp4");

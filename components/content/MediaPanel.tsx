@@ -3,8 +3,9 @@
 // Footage in (P3-52) and the AI fallback (P3-53), under an item on /content
 // that can take media — a shot list, or a post that needs a picture.
 //
-// Top to bottom: the clips the owner has uploaded, the upload control, the
-// cut (caption, on-screen line, date) and where the last cut stands; then,
+// Top to bottom: the clips the owner has uploaded, in the order they are cut,
+// the upload control, the cut (caption and on-screen line, both started from
+// the brief when there is one, and the date) and where the last cut stands; then,
 // only when there is no footage, the fallback: what generating would cost
 // and that it is labelled as AI-generated — a PROPOSAL, decided in the
 // queue, then "Generate it" once approved. Real footage first, always.
@@ -92,6 +93,8 @@ const CLIP_SECONDS = 5;
 export function MediaPanel(props: {
   item: Item;
   media: MediaState;
+  /** D110: what the brief wrote for this video, so the owner starts from it, not from nothing. */
+  film: { caption: string; on_screen: string } | null;
   busy: boolean;
   setBusy: (busy: boolean) => void;
   onDone: (notice: string) => Promise<void>;
@@ -102,8 +105,11 @@ export function MediaPanel(props: {
   const send = (payload: Record<string, unknown>) => post(payload, tr("failed"));
   const footage = media.footage[item.id] ?? { clips: [], render: null };
   const gen = media.generation.items[item.id];
-  const [caption, setCaption] = useState(item.provenance?.item?.focus ?? "");
-  const [onScreen, setOnScreen] = useState("");
+  const [caption, setCaption] = useState(
+    props.film?.caption || (item.provenance?.item?.focus ?? ""),
+  );
+  const [onScreen, setOnScreen] = useState(props.film?.on_screen ?? "");
+  const [order, setOrder] = useState<readonly string[]>([]);
   const [date, setDate] = useState(item.scheduled_for ?? "");
   const [direction, setDirection] = useState("");
   const [progress, setProgress] = useState<string | null>(null);
@@ -141,16 +147,52 @@ export function MediaPanel(props: {
   const live =
     footage.render && (footage.render.status === "queued" || footage.render.status === "rendering");
   const hasClips = footage.clips.length > 0;
+  // The owner's order; a clip uploaded since goes last, and a removed one is gone.
+  const clips = [
+    ...order.flatMap((id) => footage.clips.filter((c) => c.id === id)),
+    ...footage.clips.filter((c) => !order.includes(c.id)),
+  ];
+  const move = (from: number, to: number) => {
+    const ids = clips.map((c) => c.id);
+    ids.splice(to, 0, ...ids.splice(from, 1));
+    setOrder(ids);
+  };
 
   return (
     <div className="ct-mediapanel">
       <p className="cs-label ct-gap">{tr("mediaPanel.footage")}</p>
       {hasClips && (
-        <ul className="ct-clips">
-          {footage.clips.map((c) => (
+        <ol className="ct-clips">
+          {clips.map((c, i) => (
             <li key={c.id}>
-              <span className="ct-mono">{c.label}</span>
+              <span className="ct-clip-name">
+                <span className="ct-clip-n">{num(i + 1, 0, locale)}.</span>{" "}
+                <span className="ct-mono">{c.label}</span>
+                {i === 0 && <span className="src ct-sub">{tr("mediaPanel.clips.opens")}</span>}
+              </span>
               <span className="src">{mb(c.bytes, tr, locale)}</span>
+              {clips.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="prop-btn quiet"
+                    aria-label={tr("mediaPanel.clips.upOf", { name: c.label })}
+                    disabled={props.busy || Boolean(live) || i === 0}
+                    onClick={() => move(i, i - 1)}
+                  >
+                    {tr("mediaPanel.clips.up")}
+                  </button>
+                  <button
+                    type="button"
+                    className="prop-btn quiet"
+                    aria-label={tr("mediaPanel.clips.downOf", { name: c.label })}
+                    disabled={props.busy || Boolean(live) || i === clips.length - 1}
+                    onClick={() => move(i, i + 1)}
+                  >
+                    {tr("mediaPanel.clips.down")}
+                  </button>
+                </>
+              )}
               <button
                 type="button"
                 className="prop-btn quiet"
@@ -166,8 +208,9 @@ export function MediaPanel(props: {
               </button>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
+      {hasClips && <p className="ct-fine">{tr("mediaPanel.clips.fromStart")}</p>}
       {footage.render && (
         <p className="ct-why">
           <span
@@ -236,6 +279,7 @@ export function MediaPanel(props: {
                 caption,
                 on_screen: onScreen,
                 date,
+                clip_ids: clips.map((c) => c.id),
               });
               return tr("mediaPanel.cut.done");
             });

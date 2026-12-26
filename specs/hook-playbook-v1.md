@@ -139,3 +139,12 @@ What it adds to the bridge format: a hard switch of look (dark story, light
 product) sells the bridge; one emphasised word per line; numbers that count
 up rather than sit still; a comment-a-word action; and a last frame that is
 the first frame.
+
+## Into the finished video (D110)
+
+The hook is one thing from the brief to the clip:
+
+- **The cutting room** starts with the brief's on-screen line and caption (`lib/content/film.ts`). Nothing typed means the brief's own words are used. The line is burned into the top third.
+- **The clips** are cut in the owner's order. The server takes only an exact reordering of the item's uploaded clips; anything else is refused (409).
+- **AI clips** all open on the brief's first frame, from three cameras: very close and already moving, a step back, and low. Hands at most, no faces.
+- **AI is never asked to stage the product's own proof.** For `silent_demo`, `result_first` and `transformation` the clips stay plain product shots (`aiFirstFrame`, `lib/content/hooks.ts`). From the owner's photo, the photo is the first frame.

@@ -5969,6 +5969,14 @@
       "footage": "Felvételek",
       "remove": "Eltávolítás",
       "removed": "Klip eltávolítva.",
+      "clips": {
+        "opens": "Ezzel nyit a videó",
+        "up": "Feljebb",
+        "upOf": "{name} feljebb",
+        "down": "Lejjebb",
+        "downOf": "{name} lejjebb",
+        "fromStart": "Minden klip az elejétől megy, ezért úgy kezdje a felvételt, hogy a mozgás már tart."
+      },
       "render": {
         "queued": "sorban áll",
         "rendering": "vágás alatt",

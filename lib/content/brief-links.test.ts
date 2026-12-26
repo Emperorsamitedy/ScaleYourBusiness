@@ -71,6 +71,7 @@ describe("Session K — an item's creative brief reaches the fallback and the ad
     expect(briefInputOf(withHook)).toEqual({
       hook: "Date night, but muddy",
       opening: null,
+      pattern: null,
       script: "Script two.",
     });
     expect(briefInputOf({ brief: b, hook: null })).toBeNull();
