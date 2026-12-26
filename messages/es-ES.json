@@ -7360,7 +7360,6 @@
     "title": "{count, plural, =1 {Solo usted puede iniciar sesión aquí.} one {# persona puede iniciar sesión aquí.} many {# personas pueden iniciar sesión aquí.} other {# personas pueden iniciar sesión aquí.}}",
     "youAre": "Su rol: {role, select, owner {propietario} manager {gestor} other {lector}}",
     "members": {
-      "label": "El equipo",
       "title": "Quién puede iniciar sesión",
       "person": "Persona",
       "role": "Rol",
@@ -7376,7 +7375,6 @@
       "takeOff": "Quitar del equipo"
     },
     "invites": {
-      "label": "Invitaciones",
       "title": "Pendientes de unirse",
       "none": "No hay invitaciones pendientes.",
       "ranOut": "caducó el {day}",
@@ -7400,7 +7398,6 @@
       "copied": "Copiado."
     },
     "roles": {
-      "label": "Roles",
       "title": "Qué puede hacer cada rol"
     },
     "roleMeans": {
@@ -7409,7 +7406,6 @@
       "viewer": "Lo lee todo y puede pulsar la parada. No cambia nada."
     },
     "another": {
-      "label": "Otro negocio",
       "title": "¿Lleva más de un negocio?",
       "body": "Añada otro negocio con el mismo correo. Cada uno tiene su propia entrevista, su propio equipo y su propia factura; puede pasar de uno a otro desde el menú.",
       "add": "Añadir otro negocio"
@@ -7649,7 +7645,7 @@
     },
     "module": {
       "analytics": "La analítica siempre está activa: es como Lex ve su negocio.",
-      "team": "Equipo: cuándo la semana necesita más cobertura, o tiene más de la que necesita, por rol y por hora, y, solo para el propietario, las cifras propias de cada persona según sus reservas. Nunca puntúa ni clasifica a nadie, y nunca sugiere nada sobre una persona. Desactivado salvo que usted lo active."
+      "team": "Equipo: muestra cuándo necesita más o menos personal, por rol y por hora. Las cifras de cada persona, según sus reservas, solo las ve el propietario. Nunca puntúa ni clasifica a nadie, y nunca sugiere nada sobre una persona. Desactivado salvo que usted lo active."
     },
     "data": {
       "payments": "pagos",

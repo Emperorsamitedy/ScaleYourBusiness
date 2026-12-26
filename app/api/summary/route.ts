@@ -35,7 +35,7 @@ import { maskNumber } from "../../../lib/summary/whatsapp";
 import { liveOptin } from "../../../lib/summary/whatsapp-optin";
 import { requireRole } from "../../../lib/auth/roles";
 import { businessZone } from "../../../lib/push/flush";
-import { nextSummary } from "../../../lib/summary/week";
+import { nextSummary } from "../../../lib/summary/next";
 import { setWarningPref } from "../../../lib/warnings/prefs";
 import { warningEmailOn, warningPref } from "../../../lib/warnings/switch";
 

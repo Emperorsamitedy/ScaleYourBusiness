@@ -8,7 +8,7 @@
 // every note and log line is a watch_activity row for work performed.
 // Module selection (P1-48), the weekly summary's switch (idea 42) and
 // phone alerts (idea 53) moved to their own settings screen on 2026-11-15
-// (/settings/alerts, WatchSettingsScreen below): this screen says what is
+// (/settings, WatchSettingsScreen below): this screen says what is
 // being watched, and one line at its foot points to where they now live.
 //
 // L-3a: the screen's words are the "watch" catalogue in the reader's
@@ -98,7 +98,7 @@ interface SummaryView {
   sending: boolean;
   configured: boolean;
   last_sent_at: string | null;
-  /** The next run by the real schedule, on the business's own calendar (lib/summary/week nextSummary). */
+  /** The next run by the real schedule, on the business's own calendar (lib/summary/next). */
   next?: { weekday: "monday" | "sunday"; in_days: number };
   /** P6-07: email (the default), WhatsApp, or both. */
   channel?: "email" | "whatsapp" | "both";
@@ -960,20 +960,19 @@ export function WatchSettingsScreen({
   const [failed, setFailed] = useState(false);
 
   const load = useCallback(async () => {
-    try {
-      const m = await fetch("/api/modules");
-      if (!m.ok) return setFailed(true);
-      setModules((await m.json()) as ModulesView);
-    } catch {
-      setFailed(true);
-    }
-    // The summary switch is optional: the screen stands without it.
-    try {
-      const s = await fetch("/api/summary");
-      setSummary(s.ok ? ((await s.json()) as SummaryView) : null);
-    } catch {
-      setSummary(null);
-    }
+    const read = async (path: string): Promise<unknown> => {
+      try {
+        const r = await fetch(path);
+        return r.ok ? await r.json() : null;
+      } catch {
+        return null;
+      }
+    };
+    // Read together, so the cards appear once. The summary is optional: the screen stands without it.
+    const [m, s] = await Promise.all([read("/api/modules"), read("/api/summary")]);
+    setFailed(m === null);
+    if (m !== null) setModules(m as ModulesView);
+    setSummary(s as SummaryView | null);
   }, []);
 
   useEffect(() => {

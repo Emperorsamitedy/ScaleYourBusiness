@@ -7360,7 +7360,6 @@
     "title": "{count, plural, =1 {Personne d’autre que vous ne peut se connecter ici.} one {# personne peut se connecter ici.} many {# personnes peuvent se connecter ici.} other {# personnes peuvent se connecter ici.}}",
     "youAre": "Votre rôle : {role, select, owner {propriétaire} manager {gestionnaire} other {lecteur}}",
     "members": {
-      "label": "L’équipe",
       "title": "Qui peut se connecter",
       "person": "Personne",
       "role": "Rôle",
@@ -7376,7 +7375,6 @@
       "takeOff": "Retirer de l’équipe"
     },
     "invites": {
-      "label": "Invitations",
       "title": "En attente d’adhésion",
       "none": "Aucune invitation en attente.",
       "ranOut": "expirée le {day}",
@@ -7400,7 +7398,6 @@
       "copied": "Copié."
     },
     "roles": {
-      "label": "Rôles",
       "title": "Ce que chaque rôle peut faire"
     },
     "roleMeans": {
@@ -7409,7 +7406,6 @@
       "viewer": "Consulte tout et peut appuyer sur l’arrêt. Ne modifie rien."
     },
     "another": {
-      "label": "Une autre entreprise",
       "title": "Vous gérez plusieurs entreprises ?",
       "body": "Ajoutez une autre entreprise avec le même e-mail. Chacune a son propre entretien, sa propre équipe et sa propre facture ; vous passez de l’une à l’autre depuis le menu.",
       "add": "Ajouter une autre entreprise"
@@ -7649,7 +7645,7 @@
     },
     "module": {
       "analytics": "L’analyse reste active : c’est par elle que Lex voit votre entreprise.",
-      "team": "Équipe : quand la semaine demande plus de présence, ou en a plus que nécessaire, par rôle et par heure, et, pour le propriétaire seulement, les chiffres propres à chaque personne d’après vos réservations. Il ne note ni ne classe personne, et ne suggère jamais rien sur une personne. Désactivé tant que vous ne l’activez pas."
+      "team": "Équipe : montre quand il vous faut plus ou moins de monde, par rôle et par heure. Les chiffres de chaque personne, tirés de vos réservations, ne sont visibles que par le propriétaire. Il ne note ni ne classe personne, et ne suggère jamais rien sur une personne. Désactivé tant que vous ne l’activez pas."
     },
     "data": {
       "payments": "paiements",

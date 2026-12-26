@@ -407,6 +407,7 @@
   border-top: 1px solid var(--rule-soft);
 }
 .wt-whatsapp legend {
+  padding: 0;
   margin-bottom: 8px;
   font-family: var(--f-mono);
   font-size: calc(12px + var(--caps-bump, 0px));
@@ -453,7 +454,8 @@
   cursor: pointer;
 }
 .wt-whatsapp button:disabled {
-  opacity: 0.5;
+  border-color: var(--rule);
+  color: var(--sheet-ink-2);
   cursor: default;
 }
 .wt-actions {
@@ -534,6 +536,11 @@
 .wt-pages li + li {
   border-top: 1px solid var(--rule-soft);
 }
+@media (max-width: 719px) {
+  .wt-pages {
+    padding: 0 14px;
+  }
+}
 .wt-pages a {
   display: flex;
   flex-wrap: wrap;
@@ -542,6 +549,8 @@
   gap: 2px 16px;
   padding: 14px 0;
   color: inherit;
+}
+.wt-screen .wt-pages a {
   text-decoration: none;
 }
 .wt-pages b {
@@ -556,7 +565,19 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* A switch on Settings is a plain line of its card, not a box inside it. */
+/* A switch on Settings is a plain line of its card, not a box inside it, and
+   the modules stand in even columns. */
+.wt-settings .wt-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 4px 16px;
+}
+.wt-settings .wt-module > span {
+  display: inline-block;
+}
+.wt-settings .wt-module > span::first-letter {
+  text-transform: uppercase;
+}
 .wt-settings .wt-module {
   display: flex;
   min-height: 36px;
@@ -578,10 +599,10 @@
 }
 /* Deleting the business: the page's last line, quiet. */
 .wt-delete {
-  margin: 0;
+  margin: 28px 0 0;
   font-size: 14px;
 }
-.wt-delete a {
+.wt-screen .wt-delete a {
   color: var(--desk-ink-2);
 }
 

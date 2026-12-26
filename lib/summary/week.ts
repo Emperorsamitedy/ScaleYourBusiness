@@ -9,7 +9,6 @@
 import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
 import { rangeOf } from "../i18n/range";
-import { localParts } from "../push/plan";
 import { parseInstant } from "../watch/watch-view";
 
 const DAY_MS = 86_400_000;
@@ -23,30 +22,6 @@ export function isoWeek(at: Date): string {
   const yearStart = Date.UTC(day.getUTCFullYear(), 0, 1);
   const week = Math.ceil(((day.getTime() - yearStart) / DAY_MS + 1) / 7);
   return `${day.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
-}
-
-/** When the weekly beat runs, in UTC: vercel.json's "0 6 * * 1" for /api/cron/weekly-watch. */
-export const SUMMARY_RUN = { weekday: 1, hour: 6 } as const;
-
-export interface NextSummary {
-  /** The weekday it is there: far enough west of UTC, Monday 06:00 is still Sunday evening. */
-  weekday: "monday" | "sunday";
-  /** Whole calendar days from today in that zone: 0 is today. */
-  in_days: number;
-}
-
-/** The next weekly run after `now`, as a calendar in `zone` counts it. */
-export function nextSummary(now: Date, zone: string): NextSummary {
-  const run = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), SUMMARY_RUN.hour),
-  );
-  run.setUTCDate(run.getUTCDate() + ((SUMMARY_RUN.weekday - run.getUTCDay() + 7) % 7));
-  if (run.getTime() <= now.getTime()) run.setUTCDate(run.getUTCDate() + 7);
-  const there = Date.parse(localParts(run, zone).date);
-  return {
-    weekday: new Date(there).getUTCDay() === 0 ? "sunday" : "monday",
-    in_days: Math.round((there - Date.parse(localParts(now, zone).date)) / DAY_MS),
-  };
 }
 
 export interface SummaryWindow {

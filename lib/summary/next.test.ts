@@ -8,7 +8,7 @@ import { WARNING_LINES } from "../../components/watch/WatchScreen";
 import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { WARNING_KINDS } from "../push/plan";
-import { SUMMARY_RUN, nextSummary } from "./week";
+import { SUMMARY_RUN, nextSummary } from "./next";
 
 const at = (iso: string) => new Date(iso);
 

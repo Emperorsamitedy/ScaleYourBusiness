@@ -31,6 +31,8 @@
 import { useEffect, useState } from "react";
 import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
 import { ConsentFold } from "./ConsentFold";
+import type { PlatformGroup } from "./patch";
+import { inGroup } from "./patch";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";

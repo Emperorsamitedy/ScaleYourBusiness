@@ -2279,7 +2279,7 @@
     },
     "guide": {
       "line": "<b>{grant}</b>. {why}",
-      "sep": ",",
+      "sep": ", ",
       "fixture": {
         "s0": {
           "grant": "Árbevétel: olvasás",
@@ -2874,7 +2874,7 @@
         "date": "{count} sor olyan dátummal, amelyet nem tudtam beolvasni",
         "balance": "{count} sor olyan egyenleggel, amelyet nem tudtam beolvasni",
         "day": "{count} sor olyan napról, amelynek sorai ellentmondanak egymásnak",
-        "sep": ",",
+        "sep": ", ",
         "line": "Kihagyva, soha nem találgatva: {parts}."
       }
     },
@@ -2956,7 +2956,7 @@
       },
       "unknownStatuses": "Állapotok, amelyeket nem ismertem: {list}. Nem találgatom, mit jelentenek.",
       "unknownStatus": "„{word}” ({count})",
-      "listSep": ","
+      "listSep": ", "
     },
     "tiktok": {
       "sectionLabel": "Közzététel TikTokon · külön hozzájárulás",
@@ -7360,7 +7360,6 @@
     "title": "{count, plural, =1 {Csak Ön tud ide bejelentkezni.} one {# személy tud ide bejelentkezni.} other {# személy tud ide bejelentkezni.}}",
     "youAre": "Az Ön szerepköre: {role, select, owner {tulajdonos} manager {menedzser} other {megtekintő}}",
     "members": {
-      "label": "A csapat",
       "title": "Ki tud bejelentkezni",
       "person": "Személy",
       "role": "Szerepkör",
@@ -7376,7 +7375,6 @@
       "takeOff": "Eltávolítás a csapatból"
     },
     "invites": {
-      "label": "Meghívók",
       "title": "Csatlakozásra várnak",
       "none": "Nincs függő meghívó.",
       "ranOut": "lejárt: {day}",
@@ -7400,7 +7398,6 @@
       "copied": "Kimásolva."
     },
     "roles": {
-      "label": "Szerepkörök",
       "title": "Mire jogosult az egyes szerepkör"
     },
     "roleMeans": {
@@ -7409,7 +7406,6 @@
       "viewer": "Mindent olvas, és megnyomhatja a leállítást. Semmit sem változtat."
     },
     "another": {
-      "label": "Másik vállalkozás",
       "title": "Több vállalkozást vezet?",
       "body": "Adjon hozzá egy másik vállalkozást ugyanazzal az e-mail-címmel. Mindegyiknek saját interjúja, saját csapata és saját számlája van; a menüben válthat közöttük.",
       "add": "Másik vállalkozás hozzáadása"
@@ -7649,7 +7645,7 @@
     },
     "module": {
       "analytics": "Az elemzés mindig be van kapcsolva: ebből látja Lex a vállalkozását.",
-      "team": "Csapat: amikor a hétnek több lefedettség kell, vagy több van, mint amennyi kell, szerepkör és óra szerint, és csak a tulajdonosnak minden személy saját számai a foglalásaiból. Soha nem pontoz és nem rangsorol senkit, és soha nem ajánl semmit egy személyről. Ki van kapcsolva, amíg be nem kapcsolja."
+      "team": "Csapat: megmutatja, mikor kell több vagy kevesebb ember, szerepkör és óra szerint. Az egyes munkatársak foglalásokból vett számait csak a tulajdonos látja. Soha nem pontoz és nem rangsorol senkit, és soha nem javasol semmit egy személyről. Ki van kapcsolva, amíg be nem kapcsolja."
     },
     "data": {
       "payments": "fizetési adat",
@@ -11520,7 +11516,7 @@
     },
     "page": {
       "title": "A(z) {firm} hozzáférést kér a(z) {business} vállalkozáshoz",
-      "intro": "Ha igent mond, a(z) {firm}:",
+      "intro": "Ha igent mond, a(z) {firm} ezekre kap jogot:",
       "until": "{months} hónapra, a(z) {ref} megbízási szerződés alapján. Bármikor visszavonhatja.",
       "yes": "Hozzáférés megadása",
       "gone": "Ez a link már nem érvényes.",

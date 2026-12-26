@@ -7360,7 +7360,6 @@
     "title": "{count, plural, =1 {Only you can sign in here.} one {# person can sign in here.} other {# people can sign in here.}}",
     "youAre": "You’re {role, select, owner {an owner} manager {a manager} other {a viewer}}",
     "members": {
-      "label": "The team",
       "title": "Who can sign in",
       "person": "Person",
       "role": "Role",
@@ -7376,7 +7375,6 @@
       "takeOff": "Take off the team"
     },
     "invites": {
-      "label": "Invites",
       "title": "Waiting to join",
       "none": "No invites are waiting.",
       "ranOut": "ran out {day}",
@@ -7400,7 +7398,6 @@
       "copied": "Copied."
     },
     "roles": {
-      "label": "Roles",
       "title": "What each role can do"
     },
     "roleMeans": {
@@ -7409,7 +7406,6 @@
       "viewer": "Reads everything and can press stop. Changes nothing."
     },
     "another": {
-      "label": "Another business",
       "title": "Run more than one business?",
       "body": "Add another business under the same email. Each one has its own interview, its own team and its own bill; you switch between them from the menu.",
       "add": "Add another business"
@@ -7649,7 +7645,7 @@
     },
     "module": {
       "analytics": "Analytics stays on: it is how Lex sees your business.",
-      "team": "Team: when the week needs more cover, or has more than it needs, by role and hour, and, for the owner only, each person's own figures from your bookings. It never scores or ranks anyone, and never suggests anything about a person. Off unless you switch it on."
+      "team": "Team: shows when you need more or fewer people on, by role and hour. Each person's own figures, from your bookings, are shown to the owner only. It never scores or ranks anyone, and never suggests anything about a person. Off unless you switch it on."
     },
     "data": {
       "payments": "payments",
@@ -11521,7 +11517,7 @@
     "page": {
       "title": "{firm} asks for access to {business}",
       "intro": "If you say yes, {firm} may:",
-      "until": "For {months} months, resting on the engagement letter {ref}. You can take it back at any time.",
+      "until": "For {months} months, under the engagement letter {ref}. You can take it back at any time.",
       "yes": "Grant access",
       "gone": "This link isn't open any more.",
       "failed": "That didn't work: {why}"
