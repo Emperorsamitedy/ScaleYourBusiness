@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { scanLeaks, scanTotal } from "./landing-v2";
-import { heldFor, leakShown, part, stepMs } from "./tour";
+import { heldFor, leakShown, part, pinFits, stepMs } from "./tour";
 
 describe("how long a tour step plays", () => {
   it("is three seconds by itself and on the first press", () => {
@@ -26,6 +26,15 @@ describe("the pinned check", () => {
     expect(heldFor(0, 900)).toBe(0);
     expect(heldFor(900, 900)).toBe(1);
     expect(heldFor(1_400, 900)).toBe(1);
+  });
+
+  it("is held only where its first words stand clear of the header", () => {
+    // 1280 × 720, and a phone where only the bar's empty edge passes under
+    expect(pinFits(122, 77)).toBe(true);
+    expect(pinFits(61, 66)).toBe(true);
+    // Hungarian at 905 × 600 and 960 × 600: the card is taller than the room
+    expect(pinFits(-59, 77)).toBe(false);
+    expect(pinFits(4, 77)).toBe(false);
   });
 
   it("is simply done where there is nothing to hold", () => {

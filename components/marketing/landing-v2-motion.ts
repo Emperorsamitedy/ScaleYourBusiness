@@ -16,7 +16,7 @@ import {
   type Candle,
   type CheckKind,
 } from "../../lib/marketing/landing-v2";
-import { heldFor, leakShown, part, settle, stepMs } from "../../lib/marketing/tour";
+import { heldFor, leakShown, part, pinFits, settle, stepMs } from "../../lib/marketing/tour";
 
 export interface MotionQuestion {
   question: string;
@@ -596,10 +596,18 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       q: -1,
     }));
     const held = (p: (typeof pins)[number]) => (narrow() ? p.win : p.inner);
+    const header = root.querySelector<HTMLElement>(".hd");
     const measure = () =>
-      pins.forEach((p) =>
-        p.section.style.setProperty("--pin-h", `${held(p)?.offsetHeight ?? 0}px`),
-      );
+      pins.forEach((p) => {
+        const box = held(p);
+        if (!box) return;
+        // Asked of the stylesheet as pinned: where would the box be held?
+        p.section.classList.remove("loose");
+        p.section.style.setProperty("--pin-h", `${box.offsetHeight}px`);
+        const top = parseFloat(getComputedStyle(box).top);
+        const under = header?.getBoundingClientRect().bottom ?? 0;
+        p.section.classList.toggle("loose", !pinFits(top, under));
+      });
     if (!reduced) {
       const size = new ResizeObserver(measure);
       pins.forEach((p) => {
@@ -607,6 +615,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
         if (p.win) size.observe(p.win);
       });
       offs.push(() => size.disconnect());
+      on(window, "resize", measure);
       measure();
     }
     const holds = (dt: number) =>

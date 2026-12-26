@@ -11988,7 +11988,7 @@
       "kicker": "{n}. lépés: eredmények",
       "lede": "Minden gyertya egy nap eladása. A fölötte lévő sáv az, ami elfolyt. Görgessen végig az elmúlt {days} napon. Utána minden előrejelzést ellenőrzünk azzal, ami valóban történt.",
       "marketView": "Az Ön eladásai",
-      "dayOf": "{day}. nap, összesen {days}",
+      "dayOf": "{day}. nap / {days}",
       "salesADay": "Napi eladások · elmúlt {days} nap",
       "slipped": "elszivárgott",
       "chartAria": "Gyertyadiagram az elmúlt {days} nap napi eladásairól, fölötte sávként az elszivárgott pénz",

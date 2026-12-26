@@ -32,6 +32,17 @@ export function heldFor(moved: number, room: number): number {
   return room <= 0 ? 1 : part(moved, 0, room);
 }
 
+/** The empty edge above the words in a screen's bar: this much may pass under the header. */
+const BAR_EDGE_PX = 10;
+
+/**
+ * Whether a box may be pinned: held at `top`, its first words must stand clear
+ * of the fixed header. One too tall for the window would start behind it.
+ */
+export function pinFits(top: number, headerBottom: number): boolean {
+  return top + BAR_EDGE_PX >= headerBottom;
+}
+
 /** How far leak `i` of `count` has loaded when the scan is at `q`: each takes its own equal share. */
 export function leakShown(q: number, i: number, count: number): number {
   return part(q * count, i, i + 1);

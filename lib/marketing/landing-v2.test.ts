@@ -4,6 +4,7 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../i18n/locales";
 import {
   V2,
   adLost_minor,
@@ -160,5 +161,33 @@ describe("a button's fill and words change together", () => {
     expect(strayButtonColours(".lx .hero .btn.lx-ghost { background: #070b14; }")).toEqual([
       ".lx .hero .btn.lx-ghost",
     ]);
+  });
+});
+
+/** The widest window, in px, at which the pinned cards' bar gives the screen's name up for its count. */
+const nameGoesAt = (css: string): number =>
+  Math.max(
+    0,
+    ...[...css.matchAll(/@media \(max-width: (\d+)px\) \{([\s\S]*?)\n\}/g)]
+      .filter(([, , body = ""]) => /\.win \.bar \.scr \{\s*display: none;/.test(body))
+      .map(([, px]) => Number(px)),
+  );
+
+describe("the count in a pinned card's bar", () => {
+  const file = (l: string) => JSON.parse(readFileSync(`messages/${l}.json`, "utf8"));
+
+  it("has the bar to itself on every phone", () => {
+    expect(nameGoesAt(readFileSync("app/landing-v2.css", "utf8"))).toBeGreaterThanOrEqual(430);
+  });
+
+  it("catches the rule that stopped at 360px", () => {
+    const css = "@media (max-width: 360px) {\n  .lx .win .bar .scr {\n    display: none;\n  }\n}\n";
+    expect(nameGoesAt(css)).toBe(360);
+  });
+
+  it.each(LOCALES)("is short enough to be whole at 320px in %s", (l) => {
+    const { s2, s5 } = file(l).landingV2;
+    expect(s2.scanned.replace("{pct}", "100%").length).toBeLessThanOrEqual(16);
+    expect(s5.dayOf.replace("{day}", "60").replace("{days}", "60").length).toBeLessThanOrEqual(16);
   });
 });

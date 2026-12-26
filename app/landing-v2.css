@@ -2206,6 +2206,12 @@
     text-align: left;
   }
 }
+@media (max-width: 430px) {
+  /* the pinned cards count as the page scrolls: the count stays whole, the screen's name goes */
+  .lx .s.tall .win .bar .scr {
+    display: none;
+  }
+}
 @media (max-width: 360px) {
   /* no room for both: what the bar counts stays whole, the screen's name goes */
   .lx .win .bar .scr {
@@ -2238,6 +2244,18 @@
   .lx.js .s.tall .demo::after {
     content: none;
   }
+}
+
+/* The same where the box is taller than the room under the header (the motion
+   code measures it): held, its first lines would sit behind the header. */
+.lx.js .s.tall.loose .stickyin,
+.lx.js .s.tall.loose .win {
+  position: relative;
+  top: auto;
+}
+.lx.js .s.tall.loose::after,
+.lx.js .s.tall.loose .demo::after {
+  content: none;
 }
 
 /* hairlines are soft; a sheet's head no longer carries an ink rule */

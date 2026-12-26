@@ -71,9 +71,13 @@ export async function rateOn(currency: string, date: string): Promise<FxRate | n
     : null;
 }
 
+/** Days a stored rate may still be shown: past the ECB's longest closure (Easter, Christmas). */
+const SHOWN_FOR_DAYS = 10;
+
 /**
  * The rate a reader's euro amounts are shown at, or null for euros: the last
- * one stored. Only ever read from fx_rates, never fetched, so changing the
+ * one stored, unless the daily job has stopped and it is too old to stand for
+ * today. Only ever read from fx_rates, never fetched, so changing the
  * language costs one read. A database that can't answer shows euros.
  */
 export async function shownRate(
@@ -85,7 +89,10 @@ export async function shownRate(
   if (!currency) return null;
   try {
     const rate = await read(currency, today);
-    return rate && { currency: rate.currency, date: rate.date, per_eur: rate.per_eur };
+    if (!rate) return null;
+    const days = (Date.parse(today) - Date.parse(rate.date)) / 86_400_000;
+    if (days > SHOWN_FOR_DAYS) return null;
+    return { currency: rate.currency, date: rate.date, per_eur: rate.per_eur };
   } catch (error) {
     console.error(
       JSON.stringify({ event: "shown_rate_failed", account_id: null, ...logSafeError(error) }),

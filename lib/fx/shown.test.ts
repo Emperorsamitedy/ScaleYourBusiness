@@ -54,6 +54,13 @@ describe("the rate the page is given", () => {
     net.mockRestore();
   });
 
+  it("is euros once the last stored one is more than ten days old", async () => {
+    const read = vi.fn(async () => ({ ...RATE, source: "ECB daily reference" }));
+    expect(await shownRate("hu-HU", "2027-01-02", read)).toEqual(RATE);
+    expect(await shownRate("hu-HU", "2027-01-03", read)).toBeNull();
+    expect(await shownRate("hu-HU", "2027-06-01", read)).toBeNull();
+  });
+
   it("is euros when the table can't be read", async () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
     const read = vi.fn(async () => {
