@@ -12,23 +12,23 @@ Status: `[ ]` to do, `[~]` being built, `[x]` live and checked.
 The first nine streams are built. Six more took the last tasks on 26 December. Each has its own branch
 and folder in `SYB-worktrees/` (`tedi-<stream>`); a piece is merged when it passes, then goes live.
 
-| Stream      | Tasks                                                         | State         |
-| ----------- | ------------------------------------------------------------- | ------------- |
-| `emails`    | 66, 67                                                        | done          |
-| `facts`     | 57-60                                                         | done          |
-| `landing`   | 1-6, 8, 9, 10                                                 | done          |
-| `bell`      | 23, 25, 26, 28, 56, 63, 64                                    | done          |
-| `answers`   | 41, 43, 44, 45, 47, 48, 53                                    | done          |
-| `mailwords` | warnings and weekly summary in the reader's language          | done          |
-| `questions` | 36-39 (bank 1.12.0)                                           | done          |
-| `settings`  | 19-22, 27, 29-35                                              | being checked |
-| `outside`   | 69, 51                                                        | being checked |
-| `guide`     | 40: the "i" on every question, in seven languages             | being built   |
-| `screen`    | 46, 52, 54, 55: the interview screen and its closing screen   | being built   |
-| `leftover`  | 42: the check on the last skipped questions                   | being built   |
-| `fill`      | 49, 50: file upload, and products read from the website       | being built   |
-| `check`     | 7: a better version of the free check                         | being built   |
-| `marketing` | 68: starts from the hook work of 16 December (`_tedi-tools/`) | being built   |
+| Stream      | Tasks                                                         | State       |
+| ----------- | ------------------------------------------------------------- | ----------- |
+| `emails`    | 66, 67                                                        | done        |
+| `facts`     | 57-60                                                         | done        |
+| `landing`   | 1-6, 8, 9, 10                                                 | done        |
+| `bell`      | 23, 25, 26, 28, 56, 63, 64                                    | done        |
+| `answers`   | 41, 43, 44, 45, 47, 48, 53                                    | done        |
+| `mailwords` | warnings and weekly summary in the reader's language          | done        |
+| `questions` | 36-39 (bank 1.12.0)                                           | done        |
+| `settings`  | 19-22, 27, 29-35                                              | done        |
+| `outside`   | 69, 51                                                        | done        |
+| `guide`     | 40: the "i" on every question, in seven languages             | being built |
+| `screen`    | 46, 52, 54, 55: the interview screen and its closing screen   | being built |
+| `leftover`  | 42: the check on the last skipped questions                   | being built |
+| `fill`      | 49, 50: file upload, and products read from the website       | being built |
+| `check`     | 7: a better version of the free check                         | being built |
+| `marketing` | 68: starts from the hook work of 16 December (`_tedi-tools/`) | being built |
 
 13 and 24 wait for the friend's grouping of the menu. 70 is an answer: `/simulate`.
 
@@ -67,10 +67,10 @@ To know when picking this up:
 - [x] 16. Sign out closer to the bottom of the screen
 - [x] 17. The business's own name wherever "Your business" is shown
 - [x] 18. The number beside Fact sheet counts open questions, not answers
-- [~] 19. "Alerts and modules" becomes "Settings", with language, currency and the other settings inside
-- [~] 20. "Erase" becomes "Delete", at the very bottom, not constantly in view
-- [~] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
-- [~] 22. No page scrolls through empty space (Firms, How Lex works)
+- [x] 19. "Alerts and modules" becomes "Settings", with language, currency and the other settings inside
+- [x] 20. "Erase" becomes "Delete", at the very bottom, not constantly in view
+- [x] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
+- [x] 22. No page scrolls through empty space (Firms, How Lex works)
 - [x] 23. Space between the top bar and Home's question box
 - [ ] 24. Things reachable from more than one place, pages still spacious
 
@@ -78,18 +78,18 @@ To know when picking this up:
 
 - [x] 25. Open questions in the bell, with when each was asked; a count on the closed bell
 - [x] 26. Reminders to connect the socials and tools they said they use, on the fact sheet too
-- [~] 27. A notification when the week's summary was sent
+- [x] 27. A notification when the week's summary was sent
 - [x] 28. A small red light where something is needed (quiet with reduced motion)
 
 ## Settings wording
 
-- [~] 29. "Email me the week's summary"
-- [~] 30. "Every Monday, next in X days"
-- [~] 31. The warning email says what it warns about (money tight, stock running out)
-- [~] 32. "Add a phone number to get notifications on WhatsApp as well."
-- [~] 33. "When something new waits for your yes, your phone gets a notification. Nothing between 21:00 and 08:00, and at most one a day."
-- [~] 34. Short, exact, direct words everywhere
-- [~] 35. Language page: no doubled headings; "This business" is the business's name
+- [x] 29. "Email me the week's summary"
+- [x] 30. "Every Monday, next in X days"
+- [x] 31. The warning email says what it warns about (money tight, stock running out)
+- [x] 32. "Add a phone number to get notifications on WhatsApp as well."
+- [x] 33. "When something new waits for your yes, your phone gets a notification. Nothing between 21:00 and 08:00, and at most one a day."
+- [x] 34. Short, exact, direct words everywhere
+- [x] 35. Language page: no doubled headings; "This business" is the business's name
 
 ## The questions
 
@@ -111,7 +111,7 @@ To know when picking this up:
 - [x] 48. Number keys on all options or on none
 - [~] 49. File upload: drag and drop, and a button (Q14.1)
 - [~] 50. "Check on my website" fills the product list
-- [~] 51. ScaleX researches advertising and industry restrictions itself
+- [x] 51. ScaleX researches advertising and industry restrictions itself
 - [~] 52. The question stays while the right side scrolls
 - [x] 53. "Blended margin" in plain words, the gauge kept
 - [~] 54. The finished screen's first button is the next open question
@@ -138,7 +138,7 @@ To know when picking this up:
 ## Marketing
 
 - [~] 68. The marketing part high quality and smart
-- [~] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
+- [x] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
 - [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
 
 ## Waiting on them

@@ -43,8 +43,9 @@ const ONCE_OFF =
 
 /** Pure: a proposal's stored sending sentence in the reader's language; as stored otherwise. */
 export function sendingWords(text: string, w: QueueWords = QW()): string {
-  if (w.locale === "en") return text;
-  return readStored(text.replace(ONCE_OFF, ""), "queueWords.sending", (k, v) => w.tr(`sending.${k}`, v));
+  const now = text.replace(ONCE_OFF, "");
+  if (w.locale === "en") return now;
+  return readStored(now, "queueWords.sending", (k, v) => w.tr(`sending.${k}`, v));
 }
 
 /** The English words an ad proposal lists in detail.creates, by their key. */

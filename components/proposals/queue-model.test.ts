@@ -436,6 +436,14 @@ describe("approvalNote — never promises an undo window that doesn't exist", ()
     expect(note).not.toMatch(/undo until/i);
   });
 
+  it("no longer says ad changes are switched off, on a proposal from when they were", () => {
+    const old =
+      "Approved, it goes to Meta on the next scheduled run: a dry run first, then the change, re-checked against your limits. Meta ad changes stay switched off until the two-week unattended test completes; until then it waits, approved.";
+    const note = approvalNote({ runAt: null, sending: old });
+    expect(note).toContain("re-checked against your limits.");
+    expect(note).not.toContain("switched off");
+  });
+
   it("unscheduled: says it won't be carried out by itself, and carries the proposal's own sending note", () => {
     const note = approvalNote({ runAt: null, sending: "Nothing sends on approval." });
     expect(note).toContain("No time is set for it, so I won't carry it out on my own.");
