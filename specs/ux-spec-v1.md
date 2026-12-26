@@ -461,7 +461,7 @@ The intake now follows the owner's "calibrating the record" design (`components/
 - "Already measured" and "The missing piece" boxes, shown only when connector data exists for the question
 - option tiles, numbered and answered with keys 1–9 when the question has nine tiles or fewer, "Not sure" counted; a longer question shows no numbers and takes no keys (TASKS-TEDI 48)
 - the exact-amount input, with a ruler only when a measured value exists
-- a small "i" beside the question (2026-12-26, TASKS-TEDI 40): pressed, it opens two or three plain sentences under the question saying what is asked, what counts and what doesn't (the bank's help text). It is a named button with its state said; a second press or Escape closes it, the focus stays on it and it never opens on hover. A table's field has one where its prompt can be misread, and so do Lex's questions. It took the place of the closed "Why?" at the foot of the card
+- a small "i" beside the question (2026-12-26, TASKS-TEDI 40): pressed, it opens two or three plain sentences under the question saying what is asked, what counts and what doesn't (the bank's help text). It is a named button with its state said; a second press or Escape closes it, the focus stays on it and it never opens on hover. A table's field has one where its prompt can be misread, and so do Lex's questions. In a sheet the first Escape closes only the words. At 760px and under, a table field's name stands above its box with the "i" beside it, so it reads whole; wider, the box carries the name as its hint. It took the place of the closed "Why?" at the foot of the card
 - Back / Skip / Next
 
 **Right column:**

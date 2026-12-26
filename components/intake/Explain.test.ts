@@ -5,6 +5,9 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/messages/en.json";
+import { SubField } from "./controls/EntityList";
 import { Explain, ExplainView, escapeCloses } from "./Explain";
 
 const view = (open: boolean) =>
@@ -43,6 +46,44 @@ describe('the "i" as drawn', () => {
       );
     expect(bare(null)).toBe("<h2>Name</h2>");
     expect(bare("Two words.")).toContain("<button");
+  });
+});
+
+describe("a table's field on the form", () => {
+  const field = (help: string | null) =>
+    renderToStaticMarkup(
+      createElement(
+        NextIntlClientProvider,
+        { locale: "en", messages: en, timeZone: "UTC" } as never,
+        createElement(SubField, {
+          questionId: "7.1",
+          field: {
+            key: "orders",
+            prompt: "Sales per month from this channel",
+            help,
+            input_type: "text",
+            options: [],
+            priority: "core",
+            currency: "EUR",
+          },
+          value: "",
+          onChange: () => {},
+          onEnter: () => {},
+          onEstimate: () => {},
+        }),
+      ),
+    );
+
+  it("has its name before its box, for a phone, with or without an i", () => {
+    for (const help of ["How many people bought.", null]) {
+      const out = field(help);
+      expect(out).toMatch(
+        /<span class="ix-sub-name" aria-hidden="true">Sales per month from this channel<\/span><input/,
+      );
+      // A screen reader hears the name once, from the box.
+      expect(out).toContain('aria-label="Sales per month from this channel"');
+      expect(out.includes("<button")).toBe(help !== null);
+    }
   });
 });
 

@@ -9,7 +9,7 @@
 // and go away on a second press or Escape. The focus never moves.
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import "../../app/explain.css";
 
 /** Escape closes the words, unless it was pressed in a dialog they are not part of (Lex, open over the form). */
@@ -21,6 +21,30 @@ export function escapeCloses(
   const at = e.target as { closest?: (selector: string) => Element | null } | null;
   const dialog = at?.closest?.('[role="dialog"]') ?? null;
   return dialog === null || dialog.contains(root);
+}
+
+/**
+ * While `open`, the first Escape calls `close` and no dialog around the words
+ * hears it. It listens on the window: a sheet's own listener is on the
+ * document and older (components/ui/overlay.ts), so there it would run first.
+ */
+export function useEscape(
+  open: boolean,
+  close: () => void,
+  root: RefObject<HTMLElement | null>,
+): void {
+  const latest = useRef(close);
+  latest.current = close;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (!escapeCloses(e, root.current)) return;
+      e.stopPropagation();
+      latest.current();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [open, root]);
 }
 
 /** As drawn: the question, its "i", and the words when they are open. */
@@ -85,17 +109,7 @@ export function Explain({
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    // Before the screen's own Escape (Lex closes on it): the first press closes only the words.
-    const onKey = (e: KeyboardEvent): void => {
-      if (!escapeCloses(e, root.current)) return;
-      e.stopPropagation();
-      setOpen(false);
-    };
-    document.addEventListener("keydown", onKey, true);
-    return () => document.removeEventListener("keydown", onKey, true);
-  }, [open]);
+  useEscape(open, () => setOpen(false), root);
 
   if (!text) return <>{children}</>;
   return (

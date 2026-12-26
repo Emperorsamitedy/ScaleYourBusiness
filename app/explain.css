@@ -81,12 +81,46 @@
 .ix-sub-ask {
   --ask-line: 42px;
 }
-.ix-sub-ask .ask-row > :first-child {
+.ix-sub-ask .ask-row > :nth-child(2) {
   flex: 1;
+  min-width: 0;
+}
+.ix-sub-name {
+  display: none;
 }
 .ix-sub-ask .ask-text {
   margin-top: 6px;
   font-size: 13.5px;
+}
+
+/* On a phone the box is too short for its field's name: the name stands
+   above it with the mark beside it, and the box is left empty. */
+@media (max-width: 760px) {
+  .ix-sub-ask {
+    --ask-line: 20px;
+  }
+  .ix-sub-ask .ask-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .ix-sub-name {
+    display: block;
+    flex: 1;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--sheet-ink);
+    overflow-wrap: anywhere;
+  }
+  .ix-sub-ask .ask-row > :nth-child(2) {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  .ix .ix-sub-ask .ix-input::placeholder {
+    color: transparent;
+  }
+  .ix-sub-ask select:has(option[value=""]:checked) {
+    text-indent: -999px;
+  }
 }
 
 /* in the conversation */

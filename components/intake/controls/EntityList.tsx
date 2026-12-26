@@ -129,16 +129,31 @@ interface SubFieldProps {
   onEstimate: (text: string) => void;
 }
 
-/** A field's box, with its "i" where the bank has words for it (TASKS-TEDI 40). */
-function SubField(props: SubFieldProps) {
+/**
+ * A field's box, with its "i" where the bank has words for it (TASKS-TEDI 40).
+ * The name is drawn on a phone only, above the box, where it reads whole
+ * (app/explain.css); on a wider screen the box carries it as its hint.
+ */
+export function SubField(props: SubFieldProps) {
   const { tr } = useIntakeWords();
-  return (
-    <Explain
-      text={props.field.help}
-      label={tr("entity.explain", { prompt: props.field.prompt })}
-      className="ix-sub-ask"
-    >
+  const { help, prompt } = props.field;
+  const box = (
+    <>
+      <span className="ix-sub-name" aria-hidden="true">
+        {prompt}
+      </span>
       <SubFieldBox {...props} />
+    </>
+  );
+  if (!help)
+    return (
+      <div className="ix-sub-ask">
+        <div className="ask-row">{box}</div>
+      </div>
+    );
+  return (
+    <Explain text={help} label={tr("entity.explain", { prompt })} className="ix-sub-ask">
+      {box}
     </Explain>
   );
 }
