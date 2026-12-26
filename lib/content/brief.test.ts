@@ -40,16 +40,29 @@ import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
 import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
-import { approveProposal } from "../proposals/service";
+import { approveProposal, rejectProposal } from "../proposals/service";
 import { FAKE_AD_LIBRARY_TOKEN, ceramicsNiche, fakeAdLibrary } from "../research/ad-library-fake";
 import { readNicheAds } from "../research/niche";
 import type { BriefLlm, BriefRow, BriefSource, BriefSpend } from "./brief";
+import {
+  BAKERY_HU,
+  BAKERY_HU_HOOKS,
+  COLD_OPEN_HOOK,
+  type FixtureHook,
+  POTTERY,
+  POTTERY_HOOKS,
+  POUCH,
+  POUCH_HOOKS,
+  answerFrom,
+  cited,
+} from "./brief-fixture";
 import {
   BRIEF_CAPS,
   BriefError,
   briefCapRefusal,
   briefReadOf,
   checkBrief,
+  customerActions,
   extractJson,
   getBrief,
   gatherBriefSources,
@@ -63,16 +76,24 @@ import { produceFromProposal } from "./produce";
 const created: { account_id: string; profile_id: string }[] = [];
 const TODAY = new Date().toISOString().slice(0, 10);
 
-async function owner(profileId: string, key: string, value: unknown) {
+async function owner(
+  profileId: string,
+  key: string,
+  value: unknown,
+  status: "answered" | "inferred" = "answered",
+) {
   const at = isoDateTime(new Date().toISOString());
   await writeField(
     profileId,
     createField<unknown>({
       id: fieldId(key),
       value,
-      status: "answered",
+      status,
       confidence: confidence(0.75),
-      source: { kind: "owner_input" },
+      source:
+        status === "inferred"
+          ? { kind: "inferred", derived_from: [fieldId("identity.sells")], method: "worked out" }
+          : { kind: "owner_input" },
       observed_at: at,
       recorded_at: at,
     }),
@@ -139,60 +160,29 @@ function idsIn(user: string): Record<string, { id: string; text: string }[]> {
   return out;
 }
 
-/** D110: a first second that passes the playbook. */
-const OPENING = {
-  first_frame: "A thumb presses into wet clay as the wheel spins.",
-  question: "What is she making?",
-  payoff_at: 2,
-  on_screen_text: "Every mug has my thumbprint",
-  cta: "Tap the link to pick yours",
-};
-
-const SCRIPT =
-  "This is the mug I reach for every morning, and I made it. Watch the handle go on by thumb, the glaze go in, the kiln door open. Each one comes out a little different, which is the point. Pick yours from the studio this week.";
+const OPENING = POTTERY_HOOKS[0]!.opening;
+const SCRIPT = POTTERY_HOOKS[0]!.script;
 
 /** A brief that passes every check, citing what the prompt actually offers. */
-function goodBrief(user: string, overrides: { script?: string } = {}) {
+function goodBrief(
+  user: string,
+  overrides: { script?: string; hooks?: readonly FixtureHook[] } = {},
+) {
   const ids = idsIn(user);
   const offerFact = ids["F"]!.find((f) => f.text.includes(".name ="))!.id;
   const anyFact = ids["F"]![0]!.id;
   const ad = ids["A"]?.[0]?.id ?? anyFact;
   const voice = ids["V"]?.[0]?.id ?? anyFact;
-  const hook = (n: number) => ({
-    pattern: ["problem", "result_first", "pov"][n - 1],
-    hook: `A mug with a thumbprint, number ${n}`,
-    opening: OPENING,
-    script: overrides.script ?? SCRIPT,
-    cites: [ad, offerFact, voice],
-    shots: [
-      {
-        shot: "Your hands pulling a handle onto a mug, close.",
-        seconds: 3,
-        why: "Process reads as honest.",
-        cites: [voice],
-      },
-      {
-        shot: "The kiln door opening on a full shelf.",
-        seconds: 6,
-        why: "The reveal is the hook paying off.",
-        cites: [ad],
-      },
-      {
-        shot: "The finished mug on a breakfast table, steam rising.",
-        seconds: 9,
-        why: "Shows the offer in use.",
-        cites: [offerFact],
-      },
-    ],
-  });
-  return JSON.stringify({
-    audience: {
-      text: "Home cooks in their thirties buying a gift that feels made by a person.",
-      cites: [anyFact],
-    },
-    offer: { text: "The Speckled Everyday Mug, made in the studio.", cites: [offerFact] },
-    hooks: [hook(1), hook(2), hook(3)],
-  });
+  const hooks = (overrides.hooks ?? POTTERY_HOOKS.slice(0, 3)).map((h) =>
+    overrides.script ? { ...h, script: overrides.script } : h,
+  );
+  return JSON.stringify(
+    answerFrom(hooks, POTTERY, {
+      audience: anyFact,
+      offer: offerFact,
+      hook: [ad, offerFact, voice],
+    }),
+  );
 }
 
 function scriptedLlm(answers: ((user: string) => string)[]): BriefLlm & { seen: string[] } {
@@ -235,22 +225,126 @@ const SOURCES: BriefSource[] = [
 const BORROWED = borrowedIndex([
   { ref: "ad:1", text: "Every mug starts as a lump of clay on our wheel by the sea." },
 ]);
-const shots = [
-  { shot: "Hands on clay.", seconds: 3, why: "Process.", cites: ["F1"] },
-  { shot: "Kiln door.", seconds: 6, why: "Reveal.", cites: ["A1"] },
-  { shot: "Mug on a table.", seconds: 9, why: "Use.", cites: ["F1"] },
-];
-const valid = () => ({
-  audience: { text: "Cooks.", cites: ["F2"] },
-  offer: { text: "The mug.", cites: ["F1"] },
-  hooks: [1, 2, 3].map((n) => ({
-    pattern: ["problem", "result_first", "pov"][n - 1],
-    hook: `Hook ${n}`,
-    opening: OPENING,
-    script: SCRIPT,
-    cites: ["A1", "F1"],
-    shots,
-  })),
+const IDS = { audience: "F2", offer: "F1", hook: ["A1", "F1"] };
+const valid = () => answerFrom(POTTERY_HOOKS.slice(0, 3), POTTERY, IDS);
+const shots = valid().hooks[0]!.shots;
+
+describe("D110 — a real idea, and hooks that differ", () => {
+  const reasonsOf = (out: ReturnType<typeof checkBrief>) => (out.ok ? [] : out.reasons);
+
+  it("passes a pottery brief, a travel pouch, a Hungarian bakery and one with a cold open", () => {
+    for (const [words, hooks] of [
+      [POTTERY, POTTERY_HOOKS],
+      [POUCH, POUCH_HOOKS],
+      [BAKERY_HU, BAKERY_HU_HOOKS],
+      [POUCH, [...POUCH_HOOKS.slice(0, 2), COLD_OPEN_HOOK]],
+    ] as const) {
+      const out = checkBrief(answerFrom(hooks, words, IDS), SOURCES, BORROWED, []);
+      expect(reasonsOf(out), hooks[0]!.hook).toEqual([]);
+      if (out.ok) expect(out.brief.hooks).toHaveLength(hooks.length);
+    }
+  });
+
+  it("refuses the brief this file used to call good: one idea, written three times", () => {
+    const same = valid();
+    same.hooks = [1, 2, 3].map((n) => ({
+      ...same.hooks[0]!,
+      pattern: (["problem", "result_first", "pov"] as const)[n - 1]!,
+      hook: `A mug with a thumbprint, number ${n}`,
+    }));
+    const reasons = reasonsOf(checkBrief(same, SOURCES, BORROWED, []));
+    expect(reasons).toEqual([
+      "hooks 1 and 2 have the same idea: each hook is a different idea",
+      "hooks 1 and 3 have the same idea: each hook is a different idea",
+    ]);
+    // Even with the idea and frame reworded, the same script is the same hook.
+    same.hooks[1] = { ...cited(POTTERY_HOOKS[1]!, ["F1"]), script: same.hooks[0]!.script };
+    expect(reasonsOf(checkBrief(same, SOURCES, BORROWED, []))[0]).toBe(
+      "hooks 1 and 2 have the same script: each hook is a different idea",
+    );
+  });
+
+  it("keeps the three that pass when one of four is bad, and refuses when one of three is", () => {
+    const four = answerFrom(POTTERY_HOOKS, POTTERY, IDS);
+    four.hooks[1] = { ...four.hooks[1]!, cites: ["F99"] };
+    const out = checkBrief(four, SOURCES, BORROWED, []);
+    expect(out.ok).toBe(true);
+    if (out.ok) {
+      expect(out.dropped).toBe(1);
+      expect(out.brief.hooks.map((h) => h.hook)).toEqual(
+        [0, 2, 3].map((i) => POTTERY_HOOKS[i]!.hook),
+      );
+      // Nothing of the dropped hook is stored.
+      expect(JSON.stringify(out.brief)).not.toContain(POTTERY_HOOKS[1]!.script.slice(0, 40));
+    }
+    const three = valid();
+    three.hooks[1] = { ...three.hooks[1]!, cites: ["F99"] };
+    expect(reasonsOf(checkBrief(three, SOURCES, BORROWED, []))).toEqual([
+      "hook 2 cites F99, which is not a source",
+    ]);
+    // A fault in the offer still refuses the whole answer.
+    const offer = answerFrom(POTTERY_HOOKS, POTTERY, { ...IDS, offer: "A1" });
+    expect(checkBrief(offer, SOURCES, BORROWED, []).ok).toBe(false);
+  });
+
+  it("refuses a hook that rests only on another business's ad", () => {
+    const b = valid();
+    b.hooks[0] = { ...b.hooks[0]!, cites: ["A1"] };
+    expect(reasonsOf(checkBrief(b, SOURCES, BORROWED, []))).toEqual([
+      "hook 1 rests only on another business: cite at least one F, D, V or P source",
+    ]);
+  });
+
+  it("checks the idea and the caption: there, short, and in the owner's own words", () => {
+    const b = answerFrom(POTTERY_HOOKS, POTTERY, IDS);
+    b.hooks[0] = { ...b.hooks[0]!, idea: "" };
+    b.hooks[1] = { ...b.hooks[1]!, caption: "word ".repeat(91) };
+    b.hooks[2] = { ...b.hooks[2]!, caption: "Every mug starts as a lump of clay. Come and see." };
+    expect(reasonsOf(checkBrief(b, SOURCES, BORROWED, []))).toEqual([
+      "the idea of hook 1 is missing",
+      "the caption of hook 2 is 91 words; at most 90",
+      `the caption of hook 3 repeats "every mug starts as a lump of clay" from another business's ad (A1): say it in the owner's own words`,
+    ]);
+  });
+
+  it("refuses a hook an earlier brief already had, unless that video did well", () => {
+    const h = POTTERY_HOOKS[0]!;
+    const earlier = {
+      hook: h.hook,
+      script: h.script,
+      idea: h.idea,
+      first_frame: h.opening.first_frame,
+      did_well: false,
+    };
+    const check = (did_well: boolean) =>
+      checkBrief(valid(), SOURCES, BORROWED, [], undefined, [{ ...earlier, did_well }]);
+    expect(reasonsOf(check(false))).toEqual([
+      `hook 1 has the same idea as "${h.hook}", already written: find a new idea`,
+    ]);
+    expect(check(true).ok).toBe(true);
+  });
+
+  it("offers only what a customer can really do", () => {
+    const from = (facts: Record<string, unknown>) => customerActions((k) => facts[k]);
+    expect(from({})).toEqual(["send a message", "comment"]);
+    expect(from({ "presence.website_url": "none", "presence.sells_on_website": true })).toEqual([
+      "send a message",
+      "comment",
+    ]);
+    expect(
+      from({
+        "presence.website_url": "fernbrook.example",
+        "presence.sells_on_website": true,
+        "presence.customers_visit": true,
+      }),
+    ).toEqual([
+      "order on the website",
+      "visit the website",
+      "come to the place",
+      "send a message",
+      "comment",
+    ]);
+  });
 });
 
 describe("P3-51 — the checks, in code", () => {
@@ -282,7 +376,7 @@ describe("P3-51 — the checks, in code", () => {
     if (out.ok) return;
     expect(out.reasons).toEqual([
       "the first shot of hook 1 lasts 5 seconds: at most 3, then cut",
-      "the shots of hook 2 add up to 42 seconds; the video runs 12 to 35",
+      "the shots of hook 2 add up to 37 seconds; the video runs 12 to 35",
       "shot 3 of hook 3 doesn't say how many seconds it lasts",
     ]);
   });
@@ -316,11 +410,14 @@ describe("P3-51 — the checks, in code", () => {
     expect(out.brief.offer.cites).toEqual([{ id: "F1", kind: "fact", ref: "offers.x.name" }]);
     expect(out.brief.hooks[0]!.shots[1]).toEqual({
       order: 2,
-      shot: "Kiln door.",
-      why: "Reveal.",
+      shot: POTTERY_HOOKS[0]!.shots[1]!.shot,
+      why: POTTERY_HOOKS[0]!.shots[1]!.why,
       seconds: 6,
-      evidence: ["ad:1"],
+      evidence: ["ad:1", "offers.x.name"],
     });
+    expect(out.brief.hooks[0]!.idea).toBe(POTTERY_HOOKS[0]!.idea);
+    expect(out.brief.hooks[0]!.caption).toBe(POTTERY_HOOKS[0]!.caption);
+    expect(out.dropped).toBeUndefined();
     expect(out.brief.hooks[0]!.seconds).toBeGreaterThanOrEqual(15);
     expect(out.brief.hooks[0]!.seconds).toBeLessThanOrEqual(30);
   });
@@ -452,6 +549,95 @@ describe("P3-51 — writing, refusing, capping", () => {
     expect(stored.every((x) => /^[FDVPCA]\d+$/.test(x.id) && x.ref !== "")).toBe(true);
   });
 
+  it("D110: three good hooks of four are a brief in one call, and the next one can't repeat them", async () => {
+    const s = await studio();
+    const args = {
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      campaign: {},
+      usage: freeUsage,
+      limitLlm: noLimits,
+    };
+    const broken = POTTERY_HOOKS.map((h, i) => (i === 1 ? { ...h, caption: "" } : h));
+    const first = scriptedLlm([(u) => goodBrief(u, { hooks: broken })]);
+    const row = await writeBrief({ ...args, llm: first });
+    expect(first.seen).toHaveLength(1);
+    expect(row.attempts).toBe(1);
+    expect(briefReadOf(row).hooks).toHaveLength(3);
+    expect(first.seen[0]).toContain("WHAT A CUSTOMER CAN DO: send a message; comment.");
+    expect(first.seen[0]).not.toContain("ALREADY WRITTEN");
+
+    // The owner turned one down, in their own words.
+    const no = await proposeShotListFromBrief(s.profile_id, row.id, 0, { limitLlm: noLimits });
+    await rejectProposal({
+      proposalId: no.id,
+      userId: s.user_id,
+      profileId: s.profile_id,
+      reason: "I won't film my hands",
+    });
+    const second = scriptedLlm([
+      (u) => goodBrief(u, { hooks: broken }),
+      (u) => goodBrief(u, { hooks: POUCH_HOOKS }),
+    ]);
+    await writeBrief({ ...args, llm: second });
+    expect(second.seen).toHaveLength(2);
+    expect(second.seen[0]).toContain("ALREADY WRITTEN");
+    expect(second.seen[0]).toContain(`- "${POTTERY_HOOKS[2]!.hook}"`);
+    expect(second.seen[0]).toContain(`- "${POTTERY_HOOKS[0]!.hook}": I won't film my hands`);
+    expect(second.seen[1]).toContain("already written: find a new idea");
+  });
+
+  it("D110: puts the best seller first and marks an estimate as one", async () => {
+    const s = await studio();
+    const [other] = await db
+      .insert(offers)
+      .values({
+        profile_id: s.profile_id,
+        kind: "physical",
+        id: "00000000-0000-4000-8000-" + s.offer_id.slice(-12),
+      })
+      .returning({ id: offers.id });
+    await owner(s.profile_id, `offers.${other!.id}.name`, "Plain Saucer");
+    await owner(s.profile_id, "offers.best_seller_id", s.offer_id);
+    await owner(s.profile_id, "marketing.brand.main_promise", "A mug that knows it was made");
+    await owner(
+      s.profile_id,
+      "customers.main_problem_solved",
+      "Gifts that look bought",
+      "inferred",
+    );
+    const g = await gatherBriefSources(s.profile_id, {}, { limitLlm: noLimits });
+    const at = (needle: string) => g.sources.findIndex((x) => x.text.includes(needle));
+    expect(at("Speckled Everyday Mug")).toBeGreaterThan(-1);
+    expect(at("Speckled Everyday Mug")).toBeLessThan(at("Plain Saucer"));
+    expect(at("A mug that knows it was made")).toBeGreaterThan(-1);
+    expect(g.sources[at("Gifts that look bought")]!.text).toMatch(/ \(estimate\)$/);
+    expect(g.sources[at("Plain Saucer")]!.text).not.toContain("(estimate)");
+  });
+
+  it("D110: tells a cut-off answer apart from one that wasn't JSON", async () => {
+    const s = await studio();
+    const seen: string[] = [];
+    const llm: BriefLlm = async ({ user }) => {
+      seen.push(user);
+      return seen.length === 1
+        ? { text: '{"ideas":["a', cost_eur: 0.06, model: "claude-sonnet-5", cut_off: true }
+        : { text: goodBrief(user), cost_eur: 0.02, model: "claude-sonnet-5" };
+    };
+    const row = await writeBrief({
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      campaign: {},
+      llm,
+      usage: freeUsage,
+      limitLlm: noLimits,
+    });
+    expect(row.rejections).toEqual([
+      ["the answer was cut off before the end: write shorter shots and reasons"],
+    ]);
+    expect(seen[1]).not.toContain("not the JSON asked for");
+  });
+
   it("keeps nothing after max_attempts refused attempts", async () => {
     const s = await studio();
     const llm = scriptedLlm([() => "I would rather not."]);
@@ -555,7 +741,9 @@ describe("P3-51 — reading a brief, and making it", () => {
     expect(brief!.hooks).toHaveLength(3);
     expect(brief!.hooks[0]).toMatchObject({
       index: 0,
-      hook: "A mug with a thumbprint, number 1",
+      hook: POTTERY_HOOKS[0]!.hook,
+      idea: POTTERY_HOOKS[0]!.idea,
+      caption: POTTERY_HOOKS[0]!.caption,
       script: SCRIPT,
     });
     expect(brief!.hooks[0]!.shots[0]).toMatchObject({
@@ -610,7 +798,7 @@ describe("P3-51 — reading a brief, and making it", () => {
       }
     ).detail;
     expect(detail.channel_id).toBe(made[1]);
-    expect(detail.shots).toHaveLength(3);
+    expect(detail.shots).toHaveLength(4);
     expect(detail.brief_id).toBe(row.id);
     expect(detail.hook_index).toBe(1);
 
@@ -622,9 +810,9 @@ describe("P3-51 — reading a brief, and making it", () => {
     const { items } = await produceFromProposal(proposal.id, { limitLlm: noLimits });
     expect(items).toHaveLength(1);
     expect(items[0]!.kind).toBe("shot_list");
-    expect(items[0]!.title).toContain("A mug with a thumbprint, number 2");
+    expect(items[0]!.title).toContain(POTTERY_HOOKS[1]!.hook);
     expect(items[0]!.body).toContain("What to say (in your own way):");
-    expect(items[0]!.body).toContain(SCRIPT);
+    expect(items[0]!.body).toContain(POTTERY_HOOKS[1]!.script);
     expect((items[0]!.provenance as { brief_id?: string }).brief_id).toBe(row.id);
     // The channel travels with the list, so the video made from it can be offered for publishing.
     expect((items[0]!.provenance as { item?: { channel_id?: string } }).item?.channel_id).toBe(

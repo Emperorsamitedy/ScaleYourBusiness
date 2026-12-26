@@ -156,11 +156,14 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveBriefLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 2_500,
+      max_tokens: 6_000,
       system: "s",
       messages: [{ role: "user", content: "u" }],
     });
     expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5", workload: "creative_brief" });
+    // D110: an answer that ran out of room says so.
+    fake.replies.push({ ...thinksThen(text("{")), stop_reason: "max_tokens" });
+    expect((await liveBriefLlm(args)).cut_off).toBe(true);
   });
 
   it("support reply draft", async () => {

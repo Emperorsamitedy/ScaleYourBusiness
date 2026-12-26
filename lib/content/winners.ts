@@ -160,6 +160,8 @@ export interface VideoVerdict {
   call: VideoCall;
   arithmetic: string;
   pattern: VideoPattern | null;
+  /** The brief's hook it was made from; null when it was made without one. */
+  made_from?: { brief_id: string; hook_index: number; hook: string } | null;
 }
 
 interface PublishedVideo {
@@ -217,7 +219,7 @@ export async function videoVerdicts(profileId: string): Promise<VideoVerdict[]> 
       provenance: r.provenance,
     }))
     .sort((a, b) => a.published_at.localeCompare(b.published_at));
-  const patterns = await patternsOf(profileId, videos);
+  const madeFrom = await hooksOf(profileId, videos);
 
   const out: VideoVerdict[] = [];
   for (const platform of ["instagram", "facebook"] as const) {
@@ -254,18 +256,19 @@ export async function videoVerdicts(profileId: string): Promise<VideoVerdict[]> 
         age_days: age,
         call: verdict?.call ?? "too_early",
         arithmetic: verdict?.arithmetic ?? "not measured on day 2 or day 7 yet",
-        pattern: patterns.get(v.id) ?? null,
+        pattern: madeFrom.get(v.id)?.pattern ?? null,
+        made_from: madeFrom.get(v.id)?.made_from ?? null,
       });
     });
   }
   return out.sort((a, b) => a.published_at.localeCompare(b.published_at));
 }
 
-/** The hook pattern each video opened with, from the brief its provenance names. */
-async function patternsOf(
+/** The hook each video was made from, and its pattern, from the brief its provenance names. */
+async function hooksOf(
   profileId: string,
   videos: readonly PublishedVideo[],
-): Promise<Map<string, VideoPattern>> {
+): Promise<Map<string, Pick<VideoVerdict, "pattern" | "made_from">>> {
   const refs = new Map(
     videos
       .map((v) => [v.id, briefRefOf(v.provenance)] as const)
@@ -274,7 +277,7 @@ async function patternsOf(
           e[1] !== null && e[1].hook_index !== null,
       ),
   );
-  const out = new Map<string, VideoPattern>();
+  const out = new Map<string, Pick<VideoVerdict, "pattern" | "made_from">>();
   if (refs.size === 0) return out;
   const briefs = await db
     .select({ id: creativeBriefs.id, brief: creativeBriefs.brief })
@@ -288,10 +291,16 @@ async function patternsOf(
         ),
       ),
     );
-  const byId = new Map(briefs.map((b) => [b.id, b.brief as { hooks?: { pattern?: unknown }[] }]));
+  const byId = new Map(
+    briefs.map((b) => [b.id, b.brief as { hooks?: { pattern?: unknown; hook?: unknown }[] }]),
+  );
   for (const [item, ref] of refs) {
-    const p = byId.get(ref.brief_id)?.hooks?.[ref.hook_index]?.pattern;
-    if (isVideoPattern(p)) out.set(item, p);
+    const h = byId.get(ref.brief_id)?.hooks?.[ref.hook_index];
+    if (!h) continue;
+    out.set(item, {
+      pattern: isVideoPattern(h.pattern) ? h.pattern : null,
+      made_from: { ...ref, hook: typeof h.hook === "string" ? h.hook : "" },
+    });
   }
   return out;
 }

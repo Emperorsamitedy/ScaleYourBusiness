@@ -10,6 +10,7 @@ import { contentItems, creativeBriefs } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import type { BriefSource } from "./brief";
 import { checkBrief, renderBriefPrompt, usableAvoid } from "./brief";
+import { POTTERY, POTTERY_HOOKS, answerFrom } from "./brief-fixture";
 import { HOOK_PATTERN_IDS } from "./hooks";
 import { borrowedIndex } from "./overlap";
 import {
@@ -38,36 +39,19 @@ afterAll(async () => {
 
 /* ── the brief's patterns ── */
 
-const SCRIPT =
-  "This is the mug I reach for every morning, and I made it. Watch the handle go on by thumb, the glaze go in, the kiln door open. Each one comes out a little different, which is the point. Pick yours from the studio this week.";
 const SOURCES: BriefSource[] = [
   { id: "F1", kind: "fact", ref: "offers.x.name", text: "offers.x.name = Mug" },
   { id: "F2", kind: "fact", ref: "customers.demographics", text: "customers.demographics = cooks" },
 ];
 const NONE = borrowedIndex([]);
-const shots = [
-  { shot: "Hands on clay.", seconds: 3, why: "Process.", cites: ["F1"] },
-  { shot: "Kiln door.", seconds: 6, why: "Reveal.", cites: ["F1"] },
-  { shot: "Mug on a table.", seconds: 9, why: "Use.", cites: ["F1"] },
-];
-const brief = (patterns: (string | undefined)[]) => ({
-  audience: { text: "Cooks.", cites: ["F2"] },
-  offer: { text: "The mug.", cites: ["F1"] },
-  hooks: patterns.map((pattern, n) => ({
-    ...(pattern === undefined ? {} : { pattern }),
-    hook: `Hook ${n + 1}`,
-    opening: {
-      first_frame: "A thumb presses into wet clay as the wheel spins.",
-      question: "What is she making?",
-      payoff_at: 2,
-      on_screen_text: "Every mug has my thumbprint",
-      cta: "Tap the link to pick yours",
-    },
-    script: SCRIPT,
-    cites: ["F1"],
-    shots,
-  })),
-});
+const brief = (patterns: (string | undefined)[]) => {
+  const answer = answerFrom(POTTERY_HOOKS.slice(0, patterns.length), POTTERY, {
+    audience: "F2",
+    offer: "F1",
+    hook: ["F1"],
+  });
+  return { ...answer, hooks: answer.hooks.map((h, i) => ({ ...h, pattern: patterns[i] })) };
+};
 const reasonsOf = (out: ReturnType<typeof checkBrief>) => (out.ok ? [] : out.reasons);
 
 describe("D101 — every hook names a different opening", () => {
@@ -99,8 +83,8 @@ describe("D101 — every hook names a different opening", () => {
         checkBrief(brief(["problem", "contrarian", "silent_demo"]), SOURCES, NONE, [], lessons),
       ),
     ).toEqual([
-      'hook 2 opens with "contrarian", which your own videos dropped: use another pattern',
       'no hook builds on what won before: at least one opens with "pov"',
+      'hook 2 opens with "contrarian", which your own videos dropped: use another pattern',
     ]);
     expect(
       checkBrief(brief(["problem", "pov", "silent_demo"]), SOURCES, NONE, [], lessons).ok,

@@ -274,7 +274,7 @@ export function openingRuleLines(): string[] {
     `- question: the question that frame puts in the viewer's head, ending with "?".`,
     `- payoff_at: the second (0 to ${OPENING_RULES.max_payoff_seconds}) the product, the change or the result is on screen. A cold_open may turn into the product later, up to ${Math.round(OPENING_RULES.cold_open_payoff_share * 100)}% of the way through.`,
     `- on_screen_text: the one line on screen, at most ${OPENING_RULES.max_on_screen_words} words, in a person's voice, not a slogan.`,
-    `- cta: the one action the video ends on (comment a word, tap the link, DM a word). Never a silent brand card.`,
+    `- cta: the one action the video ends on, one of those under WHAT A CUSTOMER CAN DO. The last shot carries it. Never a silent brand card, and never a promise that a reply or a message comes by itself.`,
     `- bridge: for cold_open only, the shape, object or motion carried from the opening scene into the product, so the cut is one movement (a drone's lens closing on the code it scans). null for every other pattern.`,
     `- After the payoff, something new every 1 to 2 seconds: a cut, a reveal or a new caption.`,
   ];

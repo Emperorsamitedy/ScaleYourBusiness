@@ -62,6 +62,35 @@ pouch by about 2.5 s, and end on an action, not a card.
 - An AI clip of 5 s is asked for the first frame and the hook, never the whole
   script.
 
+## The idea comes first (D110)
+
+What the owner liked in the reels was a real idea, not a template with a hook
+bolted on. So a brief is written in this order, and checked for it:
+
+- **Six rough ideas first.** The model jots down six one-line ideas in English
+  before it writes anything. They are never checked or stored.
+- **Then four hooks from the best of them.** Each carries its `idea` in one
+  sentence of at most 40 words: an ordinary moment, then the one thing in it
+  that makes a stranger think "wait, what?". A slogan, a benefit and "me before
+  / me after" are not ideas. The owner films alone with a phone, and nobody's
+  face appears unless a fact says whose may.
+- **No two alike.** Two hooks are the same when their idea, first frame or
+  script share 60% of their words, or their hook line 70%
+  (`lib/content/overlap.ts`). A hook that repeats one from the last three briefs
+  fails too, unless that video travelled well.
+- **What is good is kept.** A fault inside one hook drops that hook; three that
+  pass make a brief. A fault in the audience or the offer refuses the answer.
+- **The ask is one a customer can do**, from the business's own facts: no
+  website, no "tap the link".
+- **A caption for the post**, at most 90 words, that starts on its own and ends
+  on the same ask.
+- A fact worked out rather than stated goes to the model marked (estimate) and
+  is never said as a fact.
+
+The checks prove that hooks differ, move at once, pay off early and rest on
+facts. Whether an idea is good is read by a person: agree one on paper before
+any video credit is spent.
+
 ## The bridge format (owner's pick, 2026-12-18)
 
 The owner sent a screen recording of the trytaskless.ai reel (38.7 s, loops)

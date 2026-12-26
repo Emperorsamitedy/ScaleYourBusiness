@@ -199,7 +199,7 @@ function wordsFor(key: string, value: unknown): string | null {
 }
 
 /** The offer id the best-seller fact points at, or null. */
-function offerIdOf(value: unknown): string | null {
+export function offerIdOf(value: unknown): string | null {
   const v =
     typeof value === "string"
       ? value

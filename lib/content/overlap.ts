@@ -71,3 +71,47 @@ export function findBorrowings(
   }
   return hits;
 }
+
+/* ── two of ScaleX's own ideas being the same one ── */
+
+/** From this share of shared words up, two hooks are the same hook (D110). */
+export const ALIKE_RULES = { idea: 0.6, first_frame: 0.6, script: 0.6, hook: 0.7 } as const;
+
+/** The parts of a hook that are compared. */
+export interface HookWords {
+  hook: string;
+  script: string;
+  idea?: string | null;
+  first_frame?: string | null;
+}
+
+/** Pure: a text's words of three letters or more; Chinese as pairs of characters. */
+function wordSet(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const w of overlapWords(text)) {
+    if (/\p{Script=Han}/u.test(w)) {
+      const chars = [...w];
+      for (let i = 0; i + 1 < chars.length; i += 1) out.add(chars[i]! + chars[i + 1]!);
+    } else if (w.length >= 3) out.add(w);
+  }
+  return out;
+}
+
+/** Pure: the words two texts share, as a part of all their words (0 to 1). */
+export function likeness(a: string, b: string): number {
+  const x = wordSet(a);
+  const y = wordSet(b);
+  const shared = [...x].filter((w) => y.has(w)).length;
+  const all = x.size + y.size - shared;
+  return all === 0 ? 0 : shared / all;
+}
+
+/** Pure: the part in which two hooks are the same, or null when they differ. */
+export function alikeIn(a: HookWords, b: HookWords): string | null {
+  if (likeness(a.idea ?? "", b.idea ?? "") >= ALIKE_RULES.idea) return "idea";
+  if (likeness(a.first_frame ?? "", b.first_frame ?? "") >= ALIKE_RULES.first_frame)
+    return "first frame";
+  if (likeness(a.script, b.script) >= ALIKE_RULES.script) return "script";
+  if (likeness(a.hook, b.hook) >= ALIKE_RULES.hook) return "hook line";
+  return null;
+}

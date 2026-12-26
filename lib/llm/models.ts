@@ -103,9 +103,10 @@ export const SONNET_5_5_ANSWER: Readonly<
   content: { effort: "low", max_tokens: 2_000 },
   support_answer: { effort: "low", max_tokens: 1_200 },
   support_draft: { effort: "low", max_tokens: 1_600 },
-  // P3-51: one JSON brief of three to five hooks, each with a script and
-  // shots — today's cap is 2,500 for the answer; thinking gets room on top.
-  creative_brief: { effort: "low", max_tokens: 4_000 },
+  // P3-51: one JSON brief of three to five hooks, each with an idea, an
+  // opening, a script, a caption and shots — today's cap is 6,000 for the
+  // answer (D110); thinking gets room on top.
+  creative_brief: { effort: "low", max_tokens: 8_000 },
   // Idea 45: one short public reply to a review — today's cap is 600.
   review_reply: { effort: "low", max_tokens: 1_600 },
 };
