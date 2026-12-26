@@ -656,7 +656,6 @@ function Frame({
   lede?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("competitors");
   return (
     <main className="screen cp-screen">
       <PageHead title={title} aside={aside}>

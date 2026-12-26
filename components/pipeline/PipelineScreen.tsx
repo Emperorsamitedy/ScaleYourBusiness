@@ -74,7 +74,6 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("pipeline");
   return (
     <main className="screen pl-screen">
       <PageHead title={title} aside={aside} />

@@ -422,7 +422,6 @@ function Frame({
   notes?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("hours");
   return (
     <main className="screen hr-screen">
       <PageHead title={title}>{notes}</PageHead>

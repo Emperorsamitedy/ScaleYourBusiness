@@ -936,7 +936,6 @@ function Frame({
   notes?: ReactNode;
   children?: ReactNode;
 }) {
-  const t = useTranslations("watch");
   return (
     <main className="screen wt-screen">
       <PageHead title={title}>{notes}</PageHead>

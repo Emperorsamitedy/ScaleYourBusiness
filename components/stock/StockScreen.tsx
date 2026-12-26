@@ -83,7 +83,6 @@ function Frame({
   lede?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useStockWords();
   return (
     <main className="screen st-screen">
       <PageHead title={title}>{lede && <p className="st-lede">{lede}</p>}</PageHead>

@@ -96,7 +96,6 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useSimWords();
   return (
     <main className="screen sim-screen">
       <PageHead title={title} aside={aside} />

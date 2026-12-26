@@ -490,7 +490,6 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("goals");
   return (
     <main className="screen gl-screen">
       <PageHead title={title} aside={aside}>

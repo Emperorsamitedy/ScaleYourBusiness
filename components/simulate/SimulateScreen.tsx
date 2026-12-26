@@ -168,7 +168,6 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("simulate");
   return (
     <main className="screen sim-screen">
       <PageHead title={title} aside={aside} />

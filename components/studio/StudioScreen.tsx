@@ -778,7 +778,6 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("studio");
   return (
     <main className="screen st-screen">
       <PageHead title={title} aside={aside} />

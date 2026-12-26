@@ -69,7 +69,6 @@ function Frame({
   notes?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useWords();
   return (
     <main className="screen bm-screen">
       <PageHead title={title} aside={aside}>
