@@ -112,7 +112,7 @@ function Frame({
   const { tr } = useTr("team");
   return (
     <main className="screen tm-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={tr("aside")}>
+      <PageHead title={title} aside={tr("aside")}>
         {notes}
       </PageHead>
       {children}

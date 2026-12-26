@@ -41,6 +41,7 @@ import {
   GOOGLE_REVOKE_NOTE,
 } from "../../lib/google-business/words";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { LOCALES } from "../../lib/i18n/locales";
 import { englishTr } from "../../lib/i18n/tr";
 import type { Tr } from "../../lib/i18n/tr";
 import { outcomeWords, skippedWords } from "./BankStatementSection";
@@ -80,7 +81,9 @@ describe("the scope guide, said from the catalogue", () => {
         expect(guideLine(en, id, i, g), key).toEqual({ grant: g.grant, why: g.why });
         // A grant that is the scope's own code has no words to translate.
         expect(en.has(`${key}.grant`), `${key}.grant`).toBe(g.grant !== g.scope);
-        expect(en(`${key}.gives`, { days: SHOPIFY_DEFAULT_DAYS }), key).toBe(gives([g]));
+        // One said only here has no words for the row's sentence.
+        expect(en.has(`${key}.gives`), `${key}.gives`).toBe(!g.only_in_guide);
+        if (!g.only_in_guide) expect(en(`${key}.gives`), key).toBe(gives([g]));
       });
       // …and no line the registry doesn't have.
       expect(en.has(guideKey(id, SCOPE_GUIDE[id].length)), id).toBe(false);
@@ -93,8 +96,16 @@ describe("the scope guide, said from the catalogue", () => {
     }
     const de = givesText(cn("de-DE"), "shopify", SCOPE_GUIDE.shopify, "de-DE");
     expect(de).not.toBe(gives(SCOPE_GUIDE.shopify));
-    expect(de).toContain("60");
     expect(de).not.toMatch(/Your orders/);
+  });
+
+  it("never names the 60 days in the Shopify row, in any language, and keeps them where consent is given", () => {
+    const i = SCOPE_GUIDE.shopify.findIndex((g) => g.scope === "read_all_orders");
+    for (const l of LOCALES) {
+      const say = cn(l);
+      expect(givesText(say, "shopify", SCOPE_GUIDE.shopify, l), l).not.toContain("60");
+      expect(guideLine(say, "shopify", i, SCOPE_GUIDE.shopify[i]!).why, l).toContain("60");
+    }
   });
 
   it("labels every connect form's field as the registry does, placeholders where they are words", () => {

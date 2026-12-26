@@ -590,9 +590,10 @@
 .wt-settings .wt-whatsapp-form .wt-module input {
   margin-top: 4px;
 }
+/* The switch's sentence ends in this list: its marks stand under the sentence's first letter. */
 .wt-when {
-  margin: 4px 0 0;
-  padding-left: 18px;
+  margin: 0 0 0 21px;
+  padding-left: 16px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--sheet-ink-2);

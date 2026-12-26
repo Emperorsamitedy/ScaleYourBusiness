@@ -852,7 +852,6 @@
     },
     "title": "El libro de registro.",
     "reading": "Leyendo el registro…",
-    "label": "Historial",
     "signedOut": {
       "title": "No hay nada registrado para este navegador.",
       "start": "Empezar"
@@ -1123,7 +1122,6 @@
       "read": "leído el {date}",
       "yours": "suyo: {basis} · {source} · {date}",
       "notKnown": "no se sabe",
-      "label": "Declarado frente a medido",
       "titleHeld": "Lo que usted dijo se ha confirmado frente a lo que se midió.",
       "title": "Lo que usted dijo, frente a lo que se midió.",
       "foot": "El análisis usa la cifra medida. Lo que usted dijo se queda en su historial.",
@@ -1255,7 +1253,6 @@
       "unreachable": "No he podido conectar con el servidor; inténtelo de nuevo."
     },
     "viz": {
-      "marginsLabel": "Margen por producto",
       "marginsTitle": "Lo que deja cada venta, producto a producto.",
       "priceCost": "precio {price} · coste {cost}"
     }
@@ -1542,16 +1539,13 @@
       "heading": "Conecte lo que usa",
       "lede": "Nos dijo que usa esto. Una vez conectado, sus cifras llegan solas.",
       "connect": "Conectar",
-      "connectNamed": "Conectar {name}",
-      "putAway": "No recordármelo",
-      "putAwayNamed": "No recordarme {name}"
+      "connectNamed": "Conectar {name}"
     }
   },
   "watch": {
     "meta": {
       "title": "Observando · ScaleX"
     },
-    "kicker": "Análisis · Observando",
     "days": {
       "label": "Día de observación {day} de {of}",
       "span": "Empezó el {start} · termina el {end}",
@@ -1623,7 +1617,7 @@
       "notDecided": "Empieza en cuanto se decida «Cómo trabaja Lex».",
       "noEmail": "El correo aún no está disponible, así que no se envía nada.",
       "lastSent": "Último envío: {date}.",
-      "warningsSwitch": "Enviarme un aviso por correo el día que aparece",
+      "warningsSwitch": "Enviarme un aviso por correo cuando:",
       "warningsOff": "Desactivado. Los avisos siguen apareciendo en la aplicación, en el resumen semanal y, si las activó, como notificaciones en el móvil.",
       "channel": {
         "legend": "Enviarlo por",
@@ -1651,7 +1645,6 @@
         "only": "De momento, allí solo llega el resumen semanal."
       },
       "next": "{day, select, sunday {Cada domingo} other {Cada lunes}}, el próximo {days, plural, =0 {hoy} =1 {mañana} one {dentro de # día} many {dentro de # días} other {dentro de # días}}.",
-      "warningsWhen": "Recibe uno cuando:",
       "warning": {
         "cash_warning": "el dinero parece justo en las próximas semanas",
         "stock_warning": "un artículo podría agotarse antes de la próxima entrega",
@@ -1699,7 +1692,7 @@
       "onSince": "activadas desde el {date}",
       "lastAlert": "última notificación: {date}",
       "remove": "Quitar",
-      "test": "Enviar una prueba",
+      "test": "Enviar una notificación de prueba",
       "noPermission": "No se ha activado nada: el navegador no ha dado permiso.",
       "switchedOn": "Activadas. Este dispositivo recibe una notificación cuando algo nuevo espera su sí.",
       "notSwitchedOn": "No se han activado: {error}.",
@@ -2105,7 +2098,6 @@
     "unreachable": "No he podido conectar con el servidor. Inténtelo de nuevo.",
     "error": {
       "title": "Las conexiones no se han cargado.",
-      "label": "Plataformas conectadas",
       "cardTitle": "Algo ha salido mal.",
       "body": "Algo ha salido mal al cargar sus conexiones. Actualice la página para volver a intentarlo."
     },
@@ -2411,8 +2403,7 @@
         },
         "s2": {
           "grant": "read_all_orders (opcional; Shopify debe aprobarlo)",
-          "why": "Pedidos de hace más de {days, plural, one {# día} many {# días} other {# días}}, para tener un año completo de historial. Sin él leo {days, plural, one {el último día} many {los últimos # días} other {los últimos # días}}.",
-          "gives": "pedidos de hace más de {days, plural, one {# día} many {# días} other {# días}}"
+          "why": "También sus pedidos más antiguos: con este permiso leo un año completo hacia atrás. Sin él, Shopify solo me muestra {days, plural, one {el último día} many {los últimos # días} other {los últimos # días}}."
         },
         "s3": {
           "grant": "read_customers (opcional)",
@@ -3686,7 +3677,6 @@
     "meta": {
       "title": "Comparado con negocios similares · ScaleX"
     },
-    "kicker": "Análisis · Comparado con negocios similares",
     "aside": "Eurostat · solo lectura",
     "add": "Añadir {what}",
     "addPeople": "Añadir cuántas personas trabajan aquí",
@@ -3764,7 +3754,6 @@
     "meta": {
       "title": "Lo que falta en su web · ScaleX"
     },
-    "kicker": "Análisis · Lo que falta en su web",
     "quoted": "«{text}»",
     "head": {
       "noSite": "Todavía no hay ningún sitio web en su perfil.",
@@ -3847,7 +3836,6 @@
     "meta": {
       "title": "Carritos abandonados · ScaleX"
     },
-    "kicker": "Crecer · Carritos abandonados",
     "foot": "ScaleX nunca envía un correo a un comprador que no haya dicho que sí. El correo de pago abandonado propio de Shopify, si lo usa, es aparte.",
     "signedOut": "Aquí todavía no hay ningún negocio.",
     "startInterview": "<link>Empiece por la entrevista</link>.",
@@ -3961,7 +3949,6 @@
     "meta": {
       "title": "Flujo de caja · ScaleX"
     },
-    "kicker": "Análisis · Flujo de caja",
     "aside": "Ayuda para planificar · solo lectura",
     "planningNote": "Una ayuda para planificar a partir de sus propias cifras, no asesoramiento financiero. ScaleX nunca mueve, paga ni cobra dinero.",
     "sourcesNone": "Fuentes: el efectivo y los costes que usted indicó y las ventas medidas.",
@@ -4146,7 +4133,6 @@
     "meta": {
       "title": "Competidores · ScaleX"
     },
-    "kicker": "Análisis · Competidores",
     "aside": "Solo páginas públicas · lectura semanal · OBSERVADO",
     "headline": {
       "none": "Todavía no ha indicado ningún competidor.",
@@ -4279,7 +4265,6 @@
     "meta": {
       "title": "Objetivos · ScaleX"
     },
-    "kicker": "Análisis · Objetivos",
     "metric": {
       "revenue": "ingresos",
       "orders": "número de ventas",
@@ -4408,7 +4393,6 @@
     "meta": {
       "title": "Horario comercial · ScaleX"
     },
-    "kicker": "Análisis · Horario comercial",
     "weekdays": {
       "mon": "los lunes",
       "tue": "los martes",
@@ -4573,7 +4557,6 @@
     "meta": {
       "title": "Temporadas y packs · ScaleX"
     },
-    "kicker": "Análisis · Temporadas y packs",
     "head": {
       "pair": "{a} y {b} van juntos {lift}× lo que cabría esperar por azar.",
       "nothing": "Todavía no hay nada medido en lo que encontrar sus temporadas."
@@ -4723,7 +4706,6 @@
     "meta": {
       "title": "Oportunidades de negocio · ScaleX"
     },
-    "kicker": "Crecer · Oportunidades de negocio",
     "loading": "Leyendo su embudo de ventas…",
     "signedOut": {
       "title": "Aquí todavía no hay ningún negocio.",
@@ -4920,7 +4902,6 @@
     "meta": {
       "title": "Reseñas · ScaleX"
     },
-    "kicker": "Crecer · Reseñas",
     "foot": "ScaleX nunca publica una respuesta y nunca inicia sesión en sus sitios de reseñas. Solo lee sus reseñas de Google si conecta su Perfil de Empresa de Google, y solo las lee. El nombre de quien escribe una reseña se conserva un año, y puede quitar cualquier reseña al instante.",
     "stars": {
       "none": "Sin puntuación",
@@ -4994,7 +4975,6 @@
       }
     },
     "forwarding": {
-      "label": "Reenvío",
       "offTitle": "El reenvío todavía no está configurado",
       "offCopy": "En cuanto se active el correo entrante de ScaleX, recibirá aquí una dirección a la que reenviar sus correos de reseñas, y archivaré cada uno según llegue. Hasta entonces, pegue una reseña abajo y la archivaré de la misma forma.",
       "title": "Reenvíe aquí los correos de reseñas",
@@ -5066,7 +5046,6 @@
       "campaigns": "Campañas",
       "pricing": "Precios: ¿y si…?"
     },
-    "kicker": "Crecer · Probar una idea",
     "loading": "Leyendo sus cifras…",
     "signedOut": {
       "title": "Aquí todavía no hay ningún negocio.",
@@ -5185,7 +5164,6 @@
       "nothing": "nada que proponer"
     },
     "pricing": {
-      "kicker": "Crecer · Probar una idea",
       "loading": "Leyendo sus precios…",
       "failed": "La simulación de precios no se ha cargado.",
       "empty": {
@@ -5284,7 +5262,6 @@
     "meta": {
       "title": "Existencias · ScaleX"
     },
-    "kicker": "Análisis · Existencias",
     "signedOut": "Aquí todavía no hay ningún negocio.",
     "startInterview": "<link>Empiece por la entrevista</link>.",
     "failedTitle": "Las existencias no se han cargado.",
@@ -5704,12 +5681,10 @@
     },
     "signedOut": {
       "title": "Inicie sesión primero.",
-      "label": "Cómo trabaja Lex",
       "signIn": "Iniciar sesión"
     },
     "none": {
       "title": "Aún sin decidir.",
-      "label": "Cómo trabaja Lex",
       "sheetTitle": "Listo para decidir.",
       "copy": "Una regla fija lee sus respuestas y elige: actuar ya u observar primero. Usted ve exactamente qué lo ha determinado.",
       "decide": "Decidir ahora"
@@ -5782,7 +5757,6 @@
     "meta": {
       "title": "Publicaciones · ScaleX"
     },
-    "kicker": "Crecer · Publicaciones",
     "loading": "Leyendo la cola de contenido…",
     "failed": "eso no ha funcionado",
     "signedOut": {
@@ -6135,7 +6109,6 @@
     "meta": {
       "title": "Lista de clientes · ScaleX"
     },
-    "kicker": "Crecer · Lista de clientes",
     "tabs": "Las partes de esta pantalla",
     "opening": "Abriendo los clientes…",
     "signedOut": {
@@ -6354,7 +6327,6 @@
     "meta": {
       "title": "Anuncios y vídeos · ScaleX"
     },
-    "kicker": "Crecer · Anuncios y vídeos",
     "aside": "Biblioteca de anuncios de Meta · solo lectura · OBSERVADO",
     "loading": "Leyendo su nicho y sus briefs…",
     "signedOut": {
@@ -6565,7 +6537,6 @@
     "meta": {
       "title": "Su sitio web · ScaleX"
     },
-    "kicker": "Crecer · Sitio web",
     "loading": "Leyendo los cambios de su sitio…",
     "failed": "eso no ha funcionado",
     "homePage": "página de inicio",
@@ -6963,7 +6934,6 @@
     "meta": {
       "title": "Mensajes · ScaleX"
     },
-    "kicker": "Crecer · Mensajes",
     "loading": "Abriendo el soporte…",
     "signedOut": {
       "eyebrow": "soporte",
@@ -7311,7 +7281,6 @@
     "meta": {
       "title": "Cobertura del equipo · ScaleX"
     },
-    "kicker": "Análisis · Cobertura del equipo",
     "aside": "Roles y horas · nunca personas",
     "limits": {
       "head": "Roles, nunca personas",
@@ -9633,7 +9602,6 @@
     }
   },
   "watchNoticed": {
-    "label": "Observado",
     "title": "Lo que he observado"
   },
   "reportBenchmark": {
@@ -10603,7 +10571,6 @@
     "meta": {
       "title": "Pagos · ScaleX"
     },
-    "kicker": "Análisis · Pagos",
     "never": "ScaleX prepara los pagos y usted los paga en su propio banco. ScaleX no puede mover dinero.",
     "title": {
       "ready": "{count, plural, one {# pago está listo para su banco} many {# pagos están listos para su banco} other {# pagos están listos para su banco}}",
@@ -10704,7 +10671,6 @@
       "copy": "COPIA de un archivo descargado por primera vez el {date}. Si ya hizo estos pagos, no los repita: revise primero su banco."
     },
     "waiting": {
-      "label": "Esperando aprobación",
       "title": "{count, plural, one {# pago espera su aprobación} many {# pagos esperan su aprobación} other {# pagos esperan su aprobación}}",
       "open": "Abrirlo en la cola"
     },
@@ -10736,7 +10702,6 @@
       "done": "Guardado. Los datos anteriores se conservan."
     },
     "form": {
-      "label": "Pago nuevo",
       "title": "Preparar un pago",
       "foot": "Primero va a la cola de aprobación. Una vez aprobado, está listo para su banco: no se paga nada hasta que lo pague allí.",
       "pays": "Qué paga",
@@ -10898,7 +10863,6 @@
       "shopify_write": "Cambios en tu tienda Shopify",
       "presence_site": "Su sitio web de una página"
     },
-    "kicker": "Decisiones · Lo que Lex puede hacer",
     "col": {
       "action": "Tipo de trabajo",
       "record": "Resultados hasta ahora"
@@ -11042,7 +11006,6 @@
     }
   },
   "peers": {
-    "label": "Otros negocios de ScaleX",
     "title": "Frente a otros negocios de ScaleX como el suyo",
     "metric": {
       "average_order_value": "Valor medio del pedido",
@@ -12357,7 +12320,6 @@
     "meta": {
       "title": "Crecer · ScaleX"
     },
-    "kicker": "Crecer",
     "title": "Atraiga clientes y conserve los que ya tiene.",
     "lede": "Cada herramienta le prepara el trabajo. Nada se publica, se envía ni se cambia sin su aprobación.",
     "how": "Cómo funciona",

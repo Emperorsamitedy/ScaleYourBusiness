@@ -32,14 +32,13 @@ export default async function GrowthPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "growth");
   const nav = trFor(locale, "nav");
-  // Where this screen sits, in the menu's own words: a tab of "Ads and videos", in Grow.
-  const kicker = `${nav("group.grow")} · ${nav("item.studio")}`;
+  // Named in the menu's own words: a tab of "Ads and videos".
   const title = nav("item.studio");
   const access = await resolveAccess();
   if (!access) {
     return (
       <main className="screen pg">
-        <PageHead kicker={kicker} title={title}>
+        <PageHead title={title}>
           <p className="ph-lede">{tr("intro")}</p>
         </PageHead>
         <AdsTabs at="yours" />
@@ -78,7 +77,7 @@ export default async function GrowthPage() {
   const live = releases.filter((r) => r.revoked_at === null);
   return (
     <main className="screen pg">
-      <PageHead kicker={kicker} title={title}>
+      <PageHead title={title}>
         <p className="ph-lede">{tr("intro")}</p>
       </PageHead>
       <AdsTabs at="yours" />

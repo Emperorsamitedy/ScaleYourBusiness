@@ -1,7 +1,9 @@
 // The page head every owner screen opens with — the owner's instrument
-// designs (2026-10-17): a mono kicker ("INSIGHTS · WATCHING"), one Zilla
-// Slab headline that states the screen's main fact as a sentence, an
-// optional mono line or action on the right, and a rule beneath.
+// designs (2026-10-17): one Zilla Slab headline that states the screen's main
+// fact as a sentence, an optional mono line or action on the right, and a rule
+// beneath. The small line above it ("INSIGHTS · WATCHING") said what the lit
+// tab and menu entry already say, so it is gone (TASKS-TEDI item 72): a kicker
+// is only for what neither says, such as the way back from a page of Settings.
 
 import type { ReactNode } from "react";
 
@@ -11,8 +13,8 @@ export function PageHead({
   aside,
   children,
 }: {
-  /** e.g. "Insights · Watching" — set in mono caps. A business's own screens pass BusinessKicker. */
-  kicker: ReactNode;
+  /** Only what the lit tab and menu entry do not say. A business's own screens pass BusinessKicker. */
+  kicker?: ReactNode;
   /** The screen's one display line. */
   title: ReactNode;
   /** Right-aligned mono context or a single action. */
@@ -23,7 +25,7 @@ export function PageHead({
   return (
     <header className="ph">
       <div className="ph-main">
-        <p className="ph-kicker">{kicker}</p>
+        {kicker && <p className="ph-kicker">{kicker}</p>}
         <h1 className="ph-title">{title}</h1>
         {children && <div className="ph-notes">{children}</div>}
       </div>

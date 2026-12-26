@@ -725,7 +725,6 @@
       "read": "读取于 {date}",
       "yours": "您的：{basis} · {source} · {date}",
       "notKnown": "不知道",
-      "label": "陈述与测量对比",
       "titleHeld": "您所说的与测量结果相符。",
       "title": "您所说的，与测量到的结果对比。",
       "foot": "分析采用测量到的数字。您所说的会保留在您的历史记录中。",
@@ -857,7 +856,6 @@
       "unreachable": "我无法连接服务器。请重试。"
     },
     "viz": {
-      "marginsLabel": "各产品毛利率",
       "marginsTitle": "每笔销售留下多少，按产品看。",
       "priceCost": "售价 {price} · 成本 {cost}"
     }
@@ -1380,16 +1378,13 @@
       "heading": "连接您在用的工具",
       "lede": "您说过在使用这些。连接后，它们的数字会自动进来。",
       "connect": "连接",
-      "connectNamed": "连接 {name}",
-      "putAway": "不再提醒",
-      "putAwayNamed": "不再提醒 {name}"
+      "connectNamed": "连接 {name}"
     }
   },
   "watch": {
     "meta": {
       "title": "观察 · ScaleX"
     },
-    "kicker": "洞察 · 观察",
     "days": {
       "label": "观察第 {day} 天，共 {of} 天",
       "span": "开始于 {start} · 结束于 {end}",
@@ -1461,7 +1456,7 @@
       "notDecided": "在决定“Lex 的工作方式”之后开始发送。",
       "noEmail": "邮件功能暂不可用，因此不会发送任何内容。",
       "lastSent": "上次发送于 {date}。",
-      "warningsSwitch": "提醒出现当天发邮件给我",
+      "warningsSwitch": "出现以下情况时，发邮件提醒我：",
       "warningsOff": "已关闭。提醒仍会显示在应用内和每周摘要中；如果您开启了手机通知，也会发送到手机。",
       "channel": {
         "legend": "发送方式",
@@ -1489,7 +1484,6 @@
         "only": "目前只会发送每周摘要。"
       },
       "next": "{day, select, sunday {每周日} other {每周一}}发送，下一次在{days, plural, =0 {今天} =1 {明天} other { # 天后}}。",
-      "warningsWhen": "出现以下情况时您会收到：",
       "warning": {
         "cash_warning": "未来几周资金可能吃紧",
         "stock_warning": "某件商品可能在下次到货前卖完",
@@ -1537,7 +1531,7 @@
       "onSince": "自 {date} 起开启",
       "lastAlert": "上次通知 {date}",
       "remove": "移除",
-      "test": "发送测试",
+      "test": "发送测试通知",
       "noPermission": "未开启：浏览器没有授予权限。",
       "switchedOn": "已开启。有新事项等待您同意时，此设备会收到通知。",
       "notSwitchedOn": "未开启：{error}。",
@@ -1955,7 +1949,6 @@
     },
     "title": "账本。",
     "reading": "正在读取记录…",
-    "label": "历史记录",
     "signedOut": {
       "title": "此浏览器没有任何存档。",
       "start": "开始"
@@ -2105,7 +2098,6 @@
     "unreachable": "我无法连接服务器。请重试。",
     "error": {
       "title": "连接未能加载。",
-      "label": "已连接的平台",
       "cardTitle": "出了点问题。",
       "body": "加载您的连接时出了点问题。请刷新页面重试。"
     },
@@ -2411,8 +2403,7 @@
         },
         "s2": {
           "grant": "read_all_orders（可选，需经 Shopify 审核通过）",
-          "why": "超过 {days, plural, other {# 天}}的订单，用于获取完整一年的历史。没有它，我只读取最近 {days, plural, other {# 天}}。",
-          "gives": "超过 {days, plural, other {# 天}}的订单"
+          "why": "也包括您更早的订单：有了它，我可以读取过去一整年的订单。没有它，Shopify 只让我看到最近 {days, plural, other {# 天}}。"
         },
         "s3": {
           "grant": "read_customers（可选）",
@@ -3686,7 +3677,6 @@
     "meta": {
       "title": "与同类企业比较 · ScaleX"
     },
-    "kicker": "洞察 · 与同类企业比较",
     "aside": "Eurostat · 只读",
     "add": "添加{what}",
     "addPeople": "添加这里有多少人工作",
@@ -3764,7 +3754,6 @@
     "meta": {
       "title": "网站上缺少的内容 · ScaleX"
     },
-    "kicker": "洞察 · 网站上缺少的内容",
     "quoted": "“{text}”",
     "head": {
       "noSite": "您的资料中还没有网站。",
@@ -3847,7 +3836,6 @@
     "meta": {
       "title": "弃购购物车 · ScaleX"
     },
-    "kicker": "增长 · 弃购购物车",
     "foot": "ScaleX 从不给没有同意的购物者发邮件。如果您使用 Shopify 自带的结账放弃提醒邮件，那是另一回事。",
     "signedOut": "这里还没有企业。",
     "startInterview": "<link>从访谈开始</link>。",
@@ -3961,7 +3949,6 @@
     "meta": {
       "title": "现金流 · ScaleX"
     },
-    "kicker": "洞察 · 现金流",
     "aside": "规划辅助 · 只读",
     "planningNote": "根据您自己的数字所做的规划辅助，不是财务建议。ScaleX 从不转移、支付或收取任何款项。",
     "sourcesNone": "来源：您陈述的现金和成本，以及已测量的销售。",
@@ -4146,7 +4133,6 @@
     "meta": {
       "title": "竞争对手 · ScaleX"
     },
-    "kicker": "洞察 · 竞争对手",
     "aside": "仅限公开页面 · 每周读取 · 已观测",
     "headline": {
       "none": "您还没有列出任何竞争对手。",
@@ -4279,7 +4265,6 @@
     "meta": {
       "title": "目标 · ScaleX"
     },
-    "kicker": "洞察 · 目标",
     "metric": {
       "revenue": "营收",
       "orders": "销售笔数",
@@ -4408,7 +4393,6 @@
     "meta": {
       "title": "营业时间 · ScaleX"
     },
-    "kicker": "洞察 · 营业时间",
     "weekdays": {
       "mon": "周一",
       "tue": "周二",
@@ -4573,7 +4557,6 @@
     "meta": {
       "title": "季节与组合 · ScaleX"
     },
-    "kicker": "洞察 · 季节与组合",
     "head": {
       "pair": "{a} 和 {b} 一起出现的频率是随机情况的 {lift} 倍。",
       "nothing": "还没有可用于找出您季节规律的测量数据。"
@@ -4723,7 +4706,6 @@
     "meta": {
       "title": "企业交易 · ScaleX"
     },
-    "kicker": "增长 · 企业交易",
     "loading": "正在读取您的销售管道…",
     "signedOut": {
       "title": "这里还没有企业。",
@@ -4920,7 +4902,6 @@
     "meta": {
       "title": "评价 · ScaleX"
     },
-    "kicker": "增长 · 评价",
     "foot": "ScaleX 从不发布回复，也从不登录您的评价网站。只有在您连接了 Google 商家资料后，它才会读取您的 Google 评价，而且只读取。评价者的名字保留一年，您可以随时移除任何一条评价。",
     "stars": {
       "none": "无评分",
@@ -4994,7 +4975,6 @@
       }
     },
     "forwarding": {
-      "label": "转发",
       "offTitle": "转发尚未设置",
       "offCopy": "一旦 ScaleX 的收件功能开启，您会在这里获得一个地址，用来转发您的评价邮件，我会在每封邮件到达时将其归档。在此之前，请在下方粘贴评价，我会以同样的方式归档。",
       "title": "把评价邮件转发到这里",
@@ -5066,7 +5046,6 @@
       "campaigns": "营销活动",
       "pricing": "假设定价"
     },
-    "kicker": "增长 · 测试想法",
     "loading": "正在读取您的数字…",
     "signedOut": {
       "title": "这里还没有企业。",
@@ -5185,7 +5164,6 @@
       "nothing": "没有可提出的方案"
     },
     "pricing": {
-      "kicker": "增长 · 测试想法",
       "loading": "正在读取您的价格…",
       "failed": "假设定价未能加载。",
       "empty": {
@@ -5284,7 +5262,6 @@
     "meta": {
       "title": "库存 · ScaleX"
     },
-    "kicker": "洞察 · 库存",
     "signedOut": "这里还没有企业。",
     "startInterview": "<link>从访谈开始</link>。",
     "failedTitle": "库存未能加载。",
@@ -5704,12 +5681,10 @@
     },
     "signedOut": {
       "title": "请先登录。",
-      "label": "Lex 的工作方式",
       "signIn": "登录"
     },
     "none": {
       "title": "尚未决定。",
-      "label": "Lex 的工作方式",
       "sheetTitle": "可以做决定了。",
       "copy": "一条固定规则会读取您的回答并做出选择：立即行动，或先观察。您能清楚看到是什么触发了这一选择。",
       "decide": "立即决定"
@@ -5782,7 +5757,6 @@
     "meta": {
       "title": "帖子 · ScaleX"
     },
-    "kicker": "增长 · 帖子",
     "loading": "正在读取内容队列…",
     "failed": "没有成功",
     "signedOut": {
@@ -6135,7 +6109,6 @@
     "meta": {
       "title": "客户名单 · ScaleX"
     },
-    "kicker": "增长 · 客户名单",
     "tabs": "本页的各部分",
     "opening": "正在打开客户…",
     "signedOut": {
@@ -6354,7 +6327,6 @@
     "meta": {
       "title": "广告与视频 · ScaleX"
     },
-    "kicker": "增长 · 广告与视频",
     "aside": "Meta 广告资料库 · 只读 · 已观测",
     "loading": "正在读取您的细分市场和创意简报…",
     "signedOut": {
@@ -6565,7 +6537,6 @@
     "meta": {
       "title": "您的网站 · ScaleX"
     },
-    "kicker": "增长 · 网站",
     "loading": "正在读取您的网站更改…",
     "failed": "没有成功",
     "homePage": "首页",
@@ -6963,7 +6934,6 @@
     "meta": {
       "title": "消息 · ScaleX"
     },
-    "kicker": "增长 · 消息",
     "loading": "正在打开客户支持…",
     "signedOut": {
       "eyebrow": "客户支持",
@@ -7311,7 +7281,6 @@
     "meta": {
       "title": "团队排班 · ScaleX"
     },
-    "kicker": "洞察 · 团队排班",
     "aside": "岗位与工时 · 绝不针对个人",
     "limits": {
       "head": "按岗位，绝不针对个人",
@@ -9633,7 +9602,6 @@
     }
   },
   "watchNoticed": {
-    "label": "已注意到",
     "title": "我注意到的情况"
   },
   "reportBenchmark": {
@@ -10603,7 +10571,6 @@
     "meta": {
       "title": "付款 · ScaleX"
     },
-    "kicker": "洞察 · 付款",
     "never": "ScaleX 准备付款，由您在自己的银行付款。ScaleX 无法转移资金。",
     "title": {
       "ready": "{count, plural, other {# 笔付款已可交给您的银行}}",
@@ -10704,7 +10671,6 @@
       "copy": "副本：此文件首次下载于 {date}。如果您已完成这些付款，请不要再付：请先查看您的银行。"
     },
     "waiting": {
-      "label": "等待批准",
       "title": "{count, plural, other {# 笔付款等待您的批准}}",
       "open": "在队列中打开"
     },
@@ -10736,7 +10702,6 @@
       "done": "已保存。之前的信息仍保留在记录中。"
     },
     "form": {
-      "label": "新付款",
       "title": "准备一笔付款",
       "foot": "它会先进入批准队列。批准后即可交给您的银行：在您于银行付款之前，不会付款。",
       "pays": "付款用途",
@@ -10898,7 +10863,6 @@
       "shopify_write": "Shopify 店铺的修改",
       "presence_site": "您的单页网站"
     },
-    "kicker": "决定 · Lex 可以做什么",
     "col": {
       "action": "工作类型",
       "record": "目前结果"
@@ -11042,7 +11006,6 @@
     }
   },
   "peers": {
-    "label": "ScaleX 上的其他企业",
     "title": "与 ScaleX 上和您类似的其他企业相比",
     "metric": {
       "average_order_value": "客单价",
@@ -12357,7 +12320,6 @@
     "meta": {
       "title": "增长 · ScaleX"
     },
-    "kicker": "增长",
     "title": "吸引客户，留住现有客户。",
     "lede": "这里的每个工具都会为您准备好工作。未经您批准，不会发布、发送或更改任何东西。",
     "how": "如何运作",

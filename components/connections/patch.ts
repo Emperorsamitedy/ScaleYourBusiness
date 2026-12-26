@@ -15,12 +15,14 @@ import { englishTr } from "../../lib/i18n/tr";
 
 export interface GuideLine {
   why: string;
+  only_in_guide?: true;
 }
 
 /** "Your orders, which is where…" → "your orders"; joined for the row. */
 export function gives(guide: readonly GuideLine[]): string {
   const parts: string[] = [];
   for (const g of guide) {
+    if (g.only_in_guide) continue;
     const head = (g.why.split(/[,.]/)[0] ?? "").trim();
     if (head === "") continue;
     const word = parts.length === 0 ? head : head.charAt(0).toLowerCase() + head.slice(1);

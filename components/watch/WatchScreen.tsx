@@ -18,7 +18,7 @@
 // reader's language through lib/watch/words ("watchWords").
 
 import "../../app/watch.css";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -605,7 +605,7 @@ function NoticedCard({ log }: { log: LogEntry[] }) {
   if (!newest) return null;
   const fresh = Date.now() - parseInstant(newest.at) < 2 * DAY_MS;
   return (
-    <SheetCard label={t("label")} title={t("title")}>
+    <SheetCard title={t("title")}>
       <ul className="wt-notes">
         {noted.map((e, i) => (
           <li key={`${e.at}-${e.kind}`}>
@@ -717,6 +717,7 @@ export function SummaryCard({
               .filter(Boolean)
               .join(locale === "zh-Hans" ? "" : " ");
   const warningsOn = summary.owner && summary.warnings !== false;
+  const list = useId();
   return (
     <SheetCard title={t("title")}>
       <label className="wt-module">
@@ -735,24 +736,23 @@ export function SummaryCard({
           type="checkbox"
           checked={warningsOn}
           disabled={!summary.owner}
+          aria-describedby={list}
           onChange={(e) => onWarnings(e.target.checked)}
         />
         <span>{t("warningsSwitch")}</span>
       </label>
+      {/* The list ends the switch's own sentence, so it stays there switched off too. */}
+      <ul className="wt-when" id={list}>
+        {WARNING_LINES.map((kind) => (
+          <li key={kind}>{t(`warning.${kind}`)}</li>
+        ))}
+      </ul>
       {summary.owner && !warningsOn ? (
         <p className="wt-why">{t("warningsOff")}</p>
       ) : (
-        <>
-          <p className="wt-why">{t("warningsWhen")}</p>
-          <ul className="wt-when">
-            {WARNING_LINES.map((kind) => (
-              <li key={kind}>{t(`warning.${kind}`)}</li>
-            ))}
-          </ul>
-          {summary.owner && !summary.configured && status !== t("noEmail") && (
-            <p className="wt-why">{t("noEmail")}</p>
-          )}
-        </>
+        summary.owner &&
+        !summary.configured &&
+        status !== t("noEmail") && <p className="wt-why">{t("noEmail")}</p>
       )}
       {summary.owner && summary.whatsapp && (
         <WhatsAppSettings summary={summary} onChanged={onChanged} />
@@ -939,9 +939,7 @@ function Frame({
   const t = useTranslations("watch");
   return (
     <main className="screen wt-screen">
-      <PageHead kicker={t("kicker")} title={title}>
-        {notes}
-      </PageHead>
+      <PageHead title={title}>{notes}</PageHead>
       {children}
     </main>
   );

@@ -425,9 +425,7 @@ function Frame({
   const { tr } = useTr("hours");
   return (
     <main className="screen hr-screen">
-      <PageHead kicker={tr("kicker")} title={title}>
-        {notes}
-      </PageHead>
+      <PageHead title={title}>{notes}</PageHead>
       {children}
     </main>
   );

@@ -99,7 +99,7 @@ function Frame({
   const { tr } = useSimWords();
   return (
     <main className="screen sim-screen">
-      <PageHead kicker={tr("pricing.kicker")} title={title} aside={aside} />
+      <PageHead title={title} aside={aside} />
       <SimTabs current="pricing" />
       {children}
     </main>

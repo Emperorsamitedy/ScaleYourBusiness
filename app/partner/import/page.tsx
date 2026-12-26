@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MANDATE_SCOPES } from "../../../db/schema";
+import { BusinessKicker } from "../../../components/nav/BusinessKicker";
 import { PostForm } from "../../../components/partner/PostForm";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { requestLocale } from "../../../lib/i18n/server";
@@ -22,7 +23,7 @@ export default async function ImportPage() {
   const tr = trFor(locale, "partner");
   return (
     <main className="screen pg">
-      <PageHead kicker={tr("kicker")} title={tr("import.title")}>
+      <PageHead kicker={<BusinessKicker screen="partner" />} title={tr("import.title")}>
         <p className="ph-lede">{tr("import.intro")}</p>
         <p className="pg-acts on-desk">
           <Link className="act" href="/partner">

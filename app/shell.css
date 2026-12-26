@@ -387,22 +387,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
-.sx-rail-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 30px;
-  padding: 0 0 10px 10px;
-}
-.sx-rail-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--desk-ink-2);
-}
 /* Under the business's own screens: switching business, who you are here, and
    the way out, one small gap above the bottom of the screen. */
 .sx-rail-foot {
@@ -832,7 +816,6 @@
   .sx-rail:not(:has(.sx-rail-group:not([data-group="business"]))) {
     display: none;
   }
-  .sx-rail-head,
   .sx-rail-sec,
   .sx-more-row {
     display: none;

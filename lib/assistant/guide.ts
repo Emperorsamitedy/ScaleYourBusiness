@@ -329,7 +329,7 @@ export const GUIDE: readonly GuideScreen[] = [
     place: "Your business (the left bar, under the business's own name)",
     what: "The weekly summary, warnings by email, phone notifications and the modules, and the way to language and currency, team access, accountants and agencies, and deleting the business.",
     how: [
-      'To get, or stop, an email the day a warning appears (money, stock, a goal, a season): Settings, Weekly summary, "Email me a warning the day it appears".',
+      'To get, or stop, an email the day a warning appears (money, stock, a goal, a season): Settings, Weekly summary, "Email me a warning when:".',
       "To get notifications on a phone: open Settings on that phone, Phone notifications, Switch on for this device.",
     ],
   },

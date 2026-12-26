@@ -781,7 +781,7 @@ function Frame({
   const { tr } = useTr("studio");
   return (
     <main className="screen st-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead title={title} aside={aside} />
       <AdsTabs at="ideas" />
       <ToolIntro tool="ads" />
       {children}

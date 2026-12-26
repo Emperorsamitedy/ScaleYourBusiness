@@ -337,8 +337,8 @@ export const GROUPS: readonly Group[] = [
       { href: "/statement", label: "Monthly statement", feature: "nav.statement", rail: true },
       { href: "/history", label: "History", feature: "nav.history", rail: true },
       { href: "/mode", label: "How Lex works", feature: "nav.mode" },
-      { href: "/billing", label: "Plan and billing", feature: "nav.billing" },
       { href: "/partner", label: "Partner console", feature: "nav.partner" },
+      { href: "/billing", label: "Plan and billing", feature: "nav.billing" },
       // 2026-12-25: one entry for every setting (it was five): the weekly
       // summary, warnings, phone notifications and areas on the page itself,
       // the rest as its pages below.
@@ -852,7 +852,7 @@ export function Rail({
   words,
   access,
 }: {
-  /** The rail's name: the place's, or the business's on Home and its own screens. */
+  /** The rail's name, spoken and never drawn: the bar above it shows the same words, lit (TASKS-TEDI 72). */
   title: string;
   /** What the business's section is called: its own name, or "Your business" until one is known. */
   business: string;
@@ -910,11 +910,6 @@ export function Rail({
   return (
     <nav className="sx-rail" aria-label={title} ref={rail}>
       <div className="sx-rail-list">
-        <div className="sx-rail-head">
-          <span className="sx-rail-title" title={title}>
-            {title}
-          </span>
-        </div>
         {groups.map((g, i) => {
           const listed = full.includes(g.key) ? menuItems(g) : railItems(g, path);
           const more = full.includes(g.key) ? [] : railMore(g, path);

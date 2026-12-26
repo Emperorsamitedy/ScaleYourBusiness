@@ -777,7 +777,6 @@ function StatedVsMeasuredCard({ rows, map }: { rows: StatedVsMeasuredRow[]; map:
   return (
     <SheetCard
       className="rq-card"
-      label={t("svm.label")}
       title={split.material.length === 0 ? t("svm.titleHeld") : t("svm.title")}
       foot={
         <WhyFold className="rq-proof">
@@ -1137,7 +1136,7 @@ export function ReportBody({
       </div>
 
       {margins.length > 1 && (
-        <SheetCard className="rq-card" label={t("viz.marginsLabel")} title={t("viz.marginsTitle")}>
+        <SheetCard className="rq-card" title={t("viz.marginsTitle")}>
           <HBars
             label={t("viz.marginsTitle")}
             max={100}

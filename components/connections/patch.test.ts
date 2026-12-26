@@ -16,9 +16,14 @@ describe("gives", () => {
       gives([
         { why: "Your orders, which is where daily revenue, order count and units sold come from." },
         { why: "Your product list, so each product can be matched to what you sell." },
-        { why: "Orders older than 60 days, for a full year of history. Without it I read 60." },
+        { why: "Your payment history, meaning every charge." },
       ]),
-    ).toBe("Your orders, your product list, orders older than 60 days");
+    ).toBe("Your orders, your product list, your payment history");
+  });
+  it("leaves out a line said only where the permission is given (TASKS-TEDI 78)", () => {
+    const older = { why: "Your older orders too: a full year back." };
+    expect(gives([{ why: "Your orders." }, { ...older, only_in_guide: true }])).toBe("Your orders");
+    expect(gives([{ why: "Your orders." }, older])).toContain("older orders");
   });
   it("drops repeats and empty lines", () => {
     expect(gives([{ why: "Your orders." }, { why: "your orders, again" }, { why: "" }])).toBe(

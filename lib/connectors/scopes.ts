@@ -126,6 +126,12 @@ export interface ScopeGuideEntry {
   grant: string;
   /** Why it is needed, in one plain sentence. */
   why: string;
+  /**
+   * Said only here, where a permission is given, never in the platform's one
+   * sentence of what it gives: it reaches further into something the sentence
+   * already names, and named beside it, it read as a riddle (TASKS-TEDI 78).
+   */
+  only_in_guide?: true;
 }
 
 /**
@@ -182,7 +188,8 @@ export const SCOPE_GUIDE: Readonly<
     {
       scope: "read_all_orders",
       grant: "read_all_orders (optional, Shopify must approve it)",
-      why: "Orders older than 60 days, for a full year of history. Without it I read the last 60 days.",
+      why: "Your older orders too: with it I read a full year back. Without it Shopify shows me only the last 60 days.",
+      only_in_guide: true,
     },
     {
       scope: "read_customers",

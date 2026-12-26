@@ -62,7 +62,7 @@ function Frame({
   const { tr } = useTr("payments");
   return (
     <main className="screen py-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={lede ? undefined : tr("never")}>
+      <PageHead title={title} aside={lede ? undefined : tr("never")}>
         {lede && <p className="ph-lede">{lede}</p>}
       </PageHead>
       {children}
@@ -335,7 +335,7 @@ function WaitingCard({ rows }: { rows: PaymentRow[] }) {
   const { tr, locale } = useTr("payments");
   if (rows.length === 0) return null;
   return (
-    <SheetCard label={tr("waiting.label")} title={tr("waiting.title", { count: rows.length })}>
+    <SheetCard title={tr("waiting.title", { count: rows.length })}>
       <ul className="py-list">
         {rows.map((r) => (
           <li key={r.id}>
@@ -501,7 +501,7 @@ function NewPaymentCard({
     });
   };
   return (
-    <SheetCard label={tr("form.label")} title={tr("form.title")} foot={tr("form.foot")}>
+    <SheetCard title={tr("form.title")} foot={tr("form.foot")}>
       <form
         className="py-form"
         onSubmit={(e) => {

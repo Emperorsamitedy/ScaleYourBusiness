@@ -88,7 +88,7 @@ export function LadderScreen() {
 
   return (
     <main className="screen ladder">
-      <PageHead kicker={tr("kicker")} title={tr("title")}>
+      <PageHead title={tr("title")}>
         <p className="tl-intro">{tr("intro")}</p>
       </PageHead>
 
@@ -130,7 +130,7 @@ export function LadderScreen() {
         </p>
       )}
 
-      <section className="cs tl" aria-label={tr("kicker")}>
+      <section className="cs tl" aria-label={tr("title")}>
         <div className="tl-steps tl-grid">
           <span className="tl-hdr">{tr("col.action")}</span>
           <ol className="tl-cols">

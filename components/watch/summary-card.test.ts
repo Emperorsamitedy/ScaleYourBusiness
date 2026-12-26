@@ -99,6 +99,23 @@ describe("the WhatsApp part of the summary card (TASKS-TEDI 32)", () => {
   });
 });
 
+describe("the warning switch and what it warns about (TASKS-TEDI 81)", () => {
+  const LIST = Object.values(en.watch.summary.warning);
+  it("is one sentence: the label, then the list right under it, which describes the switch", () => {
+    const html = card();
+    const id = /aria-describedby="([^"]+)"/.exec(html)?.[1];
+    expect(id).toBeTruthy();
+    expect(html).toContain(
+      `${en.watch.summary.warningsSwitch}</span></label><ul class="wt-when" id="${id}">`,
+    );
+    for (const line of LIST) expect(html).toContain(`<li>${line}</li>`);
+  });
+
+  it("keeps the list when it is off: the label would end in nothing without it", () => {
+    for (const line of LIST) expect(card({ warnings: false })).toContain(`<li>${line}</li>`);
+  });
+});
+
 describe("the warning switch when it is off (TASKS-TEDI 31)", () => {
   it("names everywhere a warning still shows, the phone included", () => {
     const html = card({ warnings: false });

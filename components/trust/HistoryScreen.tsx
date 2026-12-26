@@ -169,7 +169,7 @@ export function HistoryScreen({
   if (state.phase === "loading") {
     return (
       <main className="screen hi-screen">
-        <PageHead kicker={<BusinessKicker screen="history" />} title={t("title")} />
+        <PageHead kicker={<BusinessKicker />} title={t("title")} />
         <p className="hi-wait">{t("reading")}</p>
       </main>
     );
@@ -177,11 +177,8 @@ export function HistoryScreen({
   if (state.phase === "signedout" || state.phase === "error") {
     return (
       <main className="screen hi-screen">
-        <PageHead kicker={<BusinessKicker screen="history" />} title={t("title")} />
-        <SheetCard
-          label={t("label")}
-          title={state.phase === "signedout" ? t("signedOut.title") : t("failed.title")}
-        >
+        <PageHead kicker={<BusinessKicker />} title={t("title")} />
+        <SheetCard title={state.phase === "signedout" ? t("signedOut.title") : t("failed.title")}>
           {state.phase === "error" && <p className="hi-copy">{t("failed.lede")}</p>}
           {state.phase === "signedout" && (
             <Link className="next" href="/start">

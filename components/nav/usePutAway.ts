@@ -1,8 +1,8 @@
 "use client";
 
 // Putting a "connect this" reminder away for good (TASKS-TEDI item 26). The
-// frame holds it once, over its own counts, for the bell and the fact sheet
-// alike. The row goes at once; if it could not be saved it comes back, since
+// frame holds it once, over its own counts, so what the bell's X puts away is
+// gone from the fact sheet's list too. The row goes at once; if it could not be saved it comes back, since
 // it would have come back anyway.
 
 import { useState } from "react";

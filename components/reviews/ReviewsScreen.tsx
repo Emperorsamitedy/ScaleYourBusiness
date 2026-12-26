@@ -59,7 +59,7 @@ function Frame({
   const { tr } = useTr("reviews");
   return (
     <main className="screen rv-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead title={title} aside={aside} />
       <ToolIntro tool="reviews" />
       {children}
       <Fold className="rv-foot on-desk">
@@ -260,14 +260,13 @@ function ForwardingCard({ view, post }: { view: ReviewsView; post: Post }) {
   const gmail = view.forwarding.gmail;
   if (!view.forwarding.configured || !address) {
     return (
-      <SheetCard label={tr("forwarding.label")} title={tr("forwarding.offTitle")}>
+      <SheetCard title={tr("forwarding.offTitle")}>
         <p className="rv-copy">{tr("forwarding.offCopy")}</p>
       </SheetCard>
     );
   }
   return (
     <SheetCard
-      label={tr("forwarding.label")}
       title={tr("forwarding.title")}
       foot={
         <span className="rv-foot-row">

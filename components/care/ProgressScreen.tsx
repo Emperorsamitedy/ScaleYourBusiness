@@ -493,7 +493,7 @@ function Frame({
   const { tr } = useTr("goals");
   return (
     <main className="screen gl-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+      <PageHead title={title} aside={aside}>
         {lede && <p className="gl-lede">{lede}</p>}
       </PageHead>
       {children}

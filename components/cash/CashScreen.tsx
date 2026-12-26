@@ -127,7 +127,7 @@ function Frame({
   const sentences = useSentenceWords();
   return (
     <main className="screen cf-screen">
-      <PageHead kicker={tr("kicker")} title={title}>
+      <PageHead title={title}>
         {lede && <p className="ph-lede">{lede}</p>}
         {notes}
       </PageHead>

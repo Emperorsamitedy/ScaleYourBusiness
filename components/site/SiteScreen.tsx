@@ -292,7 +292,7 @@ export function SiteScreen({
   if (state.phase === "loading") {
     return (
       <main className="screen st-screen">
-        <PageHead kicker={tr("kicker")} title={tr("loading")} />
+        <PageHead title={tr("loading")} />
       </main>
     );
   }
@@ -384,7 +384,7 @@ export function SiteScreen({
 
   return (
     <main className="screen st-screen">
-      <PageHead kicker={tr("kicker")} title={tr("title")}>
+      <PageHead title={tr("title")}>
         {measured.audit
           ? tr("head.checkedPlain", {
               day: dayWord(measured.audit.ran_at, locale),

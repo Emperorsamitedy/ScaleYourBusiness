@@ -58,6 +58,10 @@ describe("what to connect, in the bell and on the fact sheet", () => {
     expect(sheet).toContain("Stripe");
   });
 
+  it("puts one away with the bell's X alone: the fact sheet only connects (TASKS-TEDI 84)", () => {
+    expect(drawn(BOTH).sheet).not.toContain("<button");
+  });
+
   it("loses a reminder in both once it is put away", () => {
     const { bell, sheet } = drawn(BOTH.slice(1));
     expect(bell).toContain("1 account to connect");

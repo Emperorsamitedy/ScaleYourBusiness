@@ -83,7 +83,7 @@ function Frame({
   const { tr } = useCartsWords();
   return (
     <main className="screen ct-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+      <PageHead title={title} aside={aside}>
         {lede && <p className="ph-lede">{lede}</p>}
       </PageHead>
       <ToolIntro tool="carts" />

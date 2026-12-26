@@ -97,7 +97,7 @@ export function ModeScreen() {
     return (
       <main className="screen md-screen">
         <PageHead kicker={KICKER} title={tr("signedOut.title")} />
-        <SheetCard label={tr("signedOut.label")}>
+        <SheetCard>
           <Link className="next" href="/login">
             {tr("signedOut.signIn")} <span aria-hidden="true">→</span>
           </Link>
@@ -110,7 +110,7 @@ export function ModeScreen() {
     return (
       <main className="screen md-screen">
         <PageHead kicker={KICKER} title={tr("none.title")} />
-        <SheetCard label={tr("none.label")} title={tr("none.sheetTitle")}>
+        <SheetCard title={tr("none.sheetTitle")}>
           <WhyFold className="md-fold">{tr("none.copy")}</WhyFold>
           <button type="button" className="next" onClick={() => void decide()}>
             {tr("none.decide")} <span aria-hidden="true">→</span>
