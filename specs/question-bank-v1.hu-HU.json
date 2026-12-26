@@ -5,67 +5,67 @@
   "questions": {
     "1.1": {
       "prompt": "Mi a vállalkozás neve?",
-      "help_text": "Az a név, amely a cégtáblán, a weboldalon vagy a számlákon áll. Ha ezek eltérnek, azt írja, amelyet az ügyfelei ismernek. Ha még nincs neve, egy munkacím is megfelel."
+      "help_text": "Az a név, amely a cégtáblán, a weboldalon vagy a számláin szerepel. Ha ezek eltérnek, azt írja be, amelyiken az ügyfelei ismerik. Ha még nincs neve, egy ideiglenes név is megteszi."
     },
     "1.1b": {
       "prompt": "Melyik országban van a vállalkozás székhelye?",
-      "help_text": "Az az ország, ahol a vállalkozást bejegyezték, vagy ahonnan vezeti, ha még nincs bejegyezve. A más országokban élő ügyfelek ezen nem változtatnak. Ettől függnek az adózási, reklám- és adatvédelmi szabályok."
+      "help_text": "Az az ország, ahol a vállalkozás be van jegyezve, vagy ahonnan vezeti, ha még nincs bejegyezve. Ezen az sem változtat, ha külföldi ügyfelei is vannak. Ettől függ, milyen adózási, reklám- és adatvédelmi szabályok vonatkoznak Önre."
     },
     "1.1c": {
       "prompt": "Mely országokba ad el, vagy tervez eladni?",
-      "help_text": "Azok az országok, ahol az ügyfelei vannak, nem csak az, ahonnan Ön dolgozik. Sorolja fel mindet, vesszővel elválasztva. A hirdetések ott jelennek meg, és a bejegyzések az ottani napszakhoz igazodnak."
+      "help_text": "Azokat az országokat sorolja fel, ahol az ügyfelei vannak, ne csak azt, ahonnan Ön dolgozik. Az országokat vesszővel válassza el egymástól. Ezekben jelennek meg a hirdetések, és az ottani idő szerint mennek ki a bejegyzések."
     },
     "1.2": {
       "prompt": "Milyen típusú vállalkozásról van szó?",
-      "help_text": "Azt válassza, amelyik a munkája legnagyobb részét adja, akkor is, ha többfélével foglalkozik. Egy két asztalos pékség is „Élelmiszer-előállítás”, ha főleg kenyeret ad el. Ha egyik sem illik rá, válassza az „Egyéb” lehetőséget, és írja le a saját szavaival."
+      "help_text": "Azt válassza, amelyikből a legtöbb munkája van, akkor is, ha többfélével foglalkozik. Egy pékség két asztallal is „Élelmiszer-előállítás”, ha főleg kenyeret ad el. Ha egyik sem illik a vállalkozására, válassza az „Egyéb” lehetőséget, és írja le a saját szavaival."
     },
     "1.2a": {
       "prompt": "Néhány szóban: milyen vállalkozásról van szó?",
-      "help_text": "Úgy írja le, ahogyan egy új ismerősnek mondaná, például „kutyapanzió” vagy „zongorajavító műhely”. Az, hogy mit ad el és kinek, később következik."
+      "help_text": "Úgy írja le, ahogyan egy új ismerősének mondaná, például „kutyapanzió” vagy „zongorajavító műhely”. Arra, hogy mit ad el és kinek, később kérdezek rá."
     },
     "1.3": {
       "prompt": "Néhány mondatban: mivel foglalkozik a vállalkozás?",
-      "help_text": "Írja le, mit csinál, kinek és hogyan, ahogyan egy új szomszédnak elmondaná. Például: „Ingázók kerékpárjait javítjuk, többnyire aznap.” Nem kell úgy hangzania, mint egy reklámnak."
+      "help_text": "Írja le, mit csinál, kinek és hogyan, ahogyan egy új szomszédnak elmesélné. Például: „Ingázók kerékpárját javítjuk, általában még aznap.” Nem kell reklámszövegnek lennie."
     },
     "1.4": {
       "prompt": "Mit értékesít a vállalkozás?",
-      "help_text": "Jelöljön meg mindent, amiért az ügyfelek fizetnek, akkor is, ha keveset hoz. Az „Előfizetések” azt jelenti, hogy újra és újra fizetnek, a „Piactéri hozzáférés” pedig azt, hogy mások fizetnek azért, hogy az Ön felületén árulhassanak. Ha még nem nyitott meg, azt jelölje, amit árulni tervez."
+      "help_text": "Jelöljön be mindent, amiért az ügyfelek fizetnek, akkor is, ha kevés pénzt hoz. Az „Előfizetések” azt jelenti, hogy rendszeresen újra fizetnek, a „Piactéri hozzáférés” pedig azt, hogy mások fizetnek azért, hogy az Ön felületén árulhassanak vagy megjelenhessenek. Ha még nem nyitott meg, azt jelölje be, amit értékesíteni tervez."
     },
     "1.4a": {
       "prompt": "Mit árul még a vállalkozás?",
-      "help_text": "Írja be, ami a listából hiányzott, például ajándékutalvány, eszközbérlés vagy partnerektől kapott jutalék. Amit már megjelölt, azt nem kell megismételnie."
+      "help_text": "Írja be, ami a listából hiányzott, például ajándékutalvány, eszközbérlés vagy partnerektől kapott jutalék. Amit az előbb már bejelölt, azt nem kell még egyszer leírnia."
     },
     "1.4.4": {
       "prompt": "Abból, amit értékesít, mi hozza a legtöbb pénzt?",
-      "help_text": "Az, amelyik összesen a legtöbb pénzt hozza, nem a legdrágább vagy a legnagyobb hasznú. Ha kettő közel van egymáshoz, azt válassza, amelyik az elmúlt hónapokban jobban ment."
+      "help_text": "Az, amelyik összesen a legtöbb pénzt hozza, nem az, amelyik a legdrágább, vagy amelyiken a legnagyobb a haszna. Ha kettő között kicsi a különbség, azt válassza, amelyik az elmúlt hónapokban jobban ment."
     },
     "1.5": {
       "prompt": "Jelenleg milyen szakaszban tart a vállalkozás?",
-      "help_text": "Azt válassza, ami ma igaz, ne azt, amit remél. A „Stabil” azt jelenti, hogy nagyjából minden olyan, mint eddig, az „Újjáépítés alatt” pedig azt, hogy egy nehéz időszak után átalakítja a vállalkozás működését. Ha még nem nyitott meg, az első kettő közül válasszon."
+      "help_text": "Azt válassza, ami ma igaz, ne azt, amit remél. A „Stabil” azt jelenti, hogy nagyjából minden úgy megy, mint eddig, az „Újjáépítés alatt” pedig azt, hogy egy nehéz időszak után átalakítja a vállalkozás működését. Ha még nem nyitott meg, az első kettő közül válasszon."
     },
     "1.5b": {
       "prompt": "Mikor kezdte meg működését a vállalkozás?",
-      "help_text": "Az a hónap, amikor először szolgált ki ügyfelet vagy vett fel rendelést, nem az, amikor bejegyezték a vállalkozást. Elég nagyjából, például 2019. március."
+      "help_text": "Az a hónap, amikor az első ügyfeleit kiszolgálta, vagy az első rendelést felvette, nem az, amikor a vállalkozást bejegyezték. Elég nagyjából, például 2019. március."
     },
     "1.5c": {
       "prompt": "Melyik napon nyitott meg a vállalkozás először az ügyfelek előtt?",
-      "help_text": "Az első nap, amikor egy ügyfél vásárolhatott Öntől, akkor is, ha senki sem tette. Az előtte lévő napok, például amíg a webshop még jelszó mögött volt, nem számítanak eladás nélküli napnak."
+      "help_text": "Az első nap, amikor egy ügyfél már vásárolhatott Öntől, akkor is, ha aznap senki sem vett semmit. A korábbi napok, például amíg a webshopot még jelszó védte, nem számítanak eladás nélküli napnak."
     },
     "1.5.1": {
       "prompt": "Mire összpontosít most a vállalkozásban?",
-      "help_text": "Ami mostanában valóban leköti a figyelmét, nem minden, amit egyszer szeretne megtenni. Többet is megjelölhet, de kettő vagy három többet mond, mint az összes."
+      "help_text": "Ami mostanában a leginkább leköti, nem minden, amit egyszer majd szeretne megcsinálni. Többet is bejelölhet, de két-három válaszból több derül ki, mint ha mindet bejelöli."
     },
     "1.5.1a": {
       "prompt": "Jelenleg mire összpontosít még?",
-      "help_text": "Egy rövid sor arról, amin dolgozik, de nem volt a listában, például „új műhelybe költözünk”. Amit már megjelölt, azt nem kell megismételnie."
+      "help_text": "Egy rövid sor arról, amin most dolgozik, de nem volt a listán, például „új műhelybe költözünk”. Amit az előbb már bejelölt, azt nem kell még egyszer leírnia."
     },
     "1.6": {
       "prompt": "Hányan dolgoznak a vállalkozásban, Önt is beleszámítva?",
-      "help_text": "Számolja bele önmagát, az üzlettársakat és mindenkit, aki rendszeresen a vállalkozásban dolgozik, részmunkaidőben is. A beszállítókat és a megbízott ügynökséget ne számolja. Ha egyedül van, a válasz 1."
+      "help_text": "Számolja bele saját magát, az üzlettársait és mindenkit, aki rendszeresen a vállalkozásban dolgozik, a részmunkaidősöket is. A beszállítókat és a megbízott ügynökséget ne számolja. Ha egyedül dolgozik, a válasz 1."
     },
     "1.6a": {
       "prompt": "Hogyan jellemezné a vállalkozás méretét?",
-      "help_text": "Ez az Ön saját megítélése, nincs hozzá létszámszabály. Ez alapján döntöm el, mennyi részletet érdemes megmutatnom Önnek.",
+      "help_text": "Itt az Ön megítélése számít, nincs hozzá létszámhatár. Ebből tudom, mennyi részletet érdemes mutatnom Önnek.",
       "option_labels": {
         "solo": "Csak én",
         "small": "Egy kis csapat",
@@ -75,207 +75,207 @@
     },
     "2.1": {
       "prompt": "Online, fizikai helyszínen vagy mindkét módon működik a vállalkozás?",
-      "help_text": "Arról szól, hol dolgozik és hol szolgálja ki az ügyfeleket, nem arról, hogy van-e weboldala. Fizikai hely az üzlet, az iroda, a műhely vagy bármely más hely, ahol dolgozik. Ha van ilyen helye, és online is árul, válassza azt, hogy „Mindkettő”."
+      "help_text": "Arról van szó, hol dolgozik, és hol szolgálja ki az ügyfeleit, nem arról, hogy van-e weboldala. Fizikai helyszín az üzlet, az iroda, a műhely vagy bármely más hely, ahol dolgozik. Ha van ilyen helye, és online is értékesít, válassza a „Mindkettő” lehetőséget."
     },
     "2.1.1.1": {
       "prompt": "Hány fizikai helyszíne van a vállalkozásnak?",
-      "help_text": "Számoljon bele minden címet, amelyet a vállalkozás használ: üzletet, irodát, műhelyt, raktárt. Egy cím egynek számít, akkor is, ha többféle dolog történik ott."
+      "help_text": "Minden címet számoljon bele, amelyet a vállalkozás használ: üzletet, irodát, műhelyt és raktárt. Egy cím egynek számít, akkor is, ha többféle munka folyik ott."
     },
     "2.1.1.2": {
       "prompt": "Milyen jellegű hely a fő helyszíne?",
-      "help_text": "Ha több is van, arra válaszoljon, ahol a legtöbb munka folyik. Azt válassza, amire a helyet főleg használja: egy műhely, ahol van egy kis ügyfélpult, továbbra is műhely, ezért az „Egyéb” illik rá."
+      "help_text": "Ha több helyszíne van, arról válaszoljon, ahol a legtöbb munka folyik. Az számít, mire használja leginkább: egy műhely kis ügyfélpulttal is elsősorban műhely, ezért ahhoz az „Egyéb” illik."
     },
     "2.1.1.3": {
       "prompt": "Eljönnek az ügyfelek személyesen a helyszínére?",
-      "help_text": "Igen, ha az emberek bejönnek vásárolni, szolgáltatást igénybe venni vagy átvenni valamit, akár csak időpontra. Nem, ha mindig Ön megy hozzájuk, vagy mindent elküld, illetve online intéz."
+      "help_text": "Igen, ha bejönnek vásárolni, szolgáltatást igénybe venni vagy átvenni valamit, akár csak előre egyeztetett időpontban. Nem, ha mindig Ön megy hozzájuk, vagy mindent elküld, illetve online intéz."
     },
     "2.1.1.7": {
       "prompt": "Mi a nyitvatartási idő?",
-      "help_text": "Azok az órák, amikor az ügyfelek bejöhetnek, naponként, ahogyan az ajtóra írná. Például: H–Cs 20:00–01:00, P–Szo 18:00–02:00, V zárva."
+      "help_text": "Az az időszak, amikor az ügyfelek bejöhetnek, napokra bontva, ahogyan az ajtóra is kiírná. Például: H–Cs 20:00–01:00, P–Szo 18:00–02:00, V zárva."
     },
     "2.1.1.7a": {
       "prompt": "Nagyjából mennyibe kerül Önnek egy nyitvatartási óra – a műszakban lévő személyzet és az energia együtt?",
-      "help_text": "Adja össze mindenkinek az egyórás bérét, aki egyszerre dolgozik, és az az alatt elhasznált energiát. A bérleti díjat hagyja ki, azt zárva is fizeti. Elég nagyjából: ebből látszik, megéri-e az első és az utolsó óra."
+      "help_text": "Adja össze a műszakban lévők egyórás bérét és az ugyanennyi idő alatt elhasznált energia árát. A bérleti díjat hagyja ki, azt zárva is fizeti. Elég egy becsült összeg: ebből látszik, megéri-e nyitva tartani az első és az utolsó órában."
     },
     "2.1.1.8": {
       "prompt": "Mi szab határt annak, mennyit tud kiszolgálni? Például az ülőhelyek, a napi időpontok száma vagy a tárolóhely.",
-      "help_text": "Gondoljon a legforgalmasabb napjára: mi fogy el először? Lehet ülőhely, időpont, munkáskéz, gép vagy hely. Ha tudja, a számot is írja be, például „12 ülőhely”."
+      "help_text": "Gondoljon a legforgalmasabb napjára: miből fogy ki először? Lehet ez ülőhely, időpont, munkaerő, gép vagy hely. Ha tudja, a számot is írja be, például „12 ülőhely”."
     },
     "2.1.2.1": {
       "prompt": "Mi a weboldala címe, ha van weboldala?",
-      "help_text": "Az a cím, amelyet beírva a saját oldalára jutnak, például sajatcegem.hu. A közösségi oldal vagy a piactéri hirdetés itt nem számít weboldalnak. Ha nincs, írja azt, hogy „nincs”."
+      "help_text": "Az a cím, amelyet beírva a saját oldalára jutnak, például azencegem.hu. A közösségi oldal vagy a piactéri hirdetés itt nem számít weboldalnak. Ha nincs weboldala, írja be, hogy „nincs”."
     },
     "2.1.2.2": {
       "prompt": "Az ügyfelek közvetlenül a weboldalon is vásárolhatnak?",
-      "help_text": "Igen, ha valaki az oldalon kiválaszthat és ki is fizethet valamit anélkül, hogy Önnel beszélne. Nem, ha ott csak nézelődni, írni, telefonálni vagy ajánlatot kérni lehet."
+      "help_text": "Igen, ha az oldalon ki lehet választani valamit, és rögtön ki is lehet fizetni, anélkül hogy Önnel beszélnének. Nem, ha csak nézelődni, írni, telefonálni vagy árajánlatot kérni lehet."
     },
     "2.1.2.4": {
       "prompt": "Ezek közül melyiket használja a weboldalához vagy az online értékesítéshez?",
-      "help_text": "Jelölje meg, mivel készült a weboldala, és minden helyet, ahol online árul. Az „Egyedi fejlesztés” azt jelenti, hogy fejlesztő készítette, ezek egyike nélkül. Ha még semmit sem használ, válassza azt, hogy „Nincs”."
+      "help_text": "Jelölje be, mivel készült a weboldala, és minden olyan felületet, ahol online értékesít. Az „Egyedi fejlesztés” azt jelenti, hogy fejlesztő készítette az oldalt, és nem ezek valamelyikével. Ha még semmit sem használ, válassza a „Nincs” lehetőséget."
     },
     "2.2.1": {
       "prompt": "Csak a környékén, az egész országban vagy más országokban is értékesít?",
-      "help_text": "Arról szól, hol vannak az ügyfelei, nem arról, hol van Ön. A „Helyi” az Ön települése és környéke. A „Vegyes” akkor jó, ha termékenként vagy szolgáltatásonként nagyon eltér."
+      "help_text": "Az számít, hol vannak az ügyfelei, nem az, hogy Ön hol van. A „Helyi” a saját települését és annak környékét jelenti. A „Vegyes” akkor jó válasz, ha ez termékenként vagy szolgáltatásonként nagyon eltér."
     },
     "2.2.3": {
       "prompt": "Mire szolgál elsősorban a weboldal?",
-      "help_text": "Az az egy dolog, amelyet a látogatónak leginkább meg kellene tennie. Az „Érdeklődők szerzése” azt jelenti, hogy megadja a nevét és az e-mail-címét, a „Márkaépítés” azt, hogy megismeri és megbízik Önben. A „Vegyes” csak akkor jó, ha egyik sem emelkedik ki."
+      "help_text": "Az az egy dolog, amelyet a legjobban szeretne, hogy a látogató ott megtegyen. Az „Érdeklődők szerzése” azt jelenti, hogy megadja a nevét és az e-mail-címét, a „Márkaépítés” azt, hogy megismeri Önt, és megbízik Önben. A „Vegyes” csak akkor jó válasz, ha egyik cél sem emelkedik ki."
     },
     "3.1": {
       "prompt": "Sorolja fel, mit értékesít a vállalkozás.",
-      "help_text": "Minden termék vagy szolgáltatás, amelyet az ügyfelek megvehetnek, külön sorba kerül, az árával. Ha sok van, kezdje azzal a néhánnyal, amelyik a legtöbbet hozza, a többit később is hozzáadhatja. Ha még nem nyitott meg, azt írja be, amit árulni tervez."
+      "help_text": "Minden termék vagy szolgáltatás, amelyet az ügyfelek megvehetnek, külön sorba kerül, az árával együtt. Ha sok van, kezdje azzal a néhánnyal, amelyik a legtöbb pénzt hozza, a többit később is felveheti. Ha még nem nyitott meg, azt írja be, amit értékesíteni tervez."
     },
     "3.2": {
       "prompt": "Melyik termékéből vagy szolgáltatásából ad el a legtöbbet?",
-      "help_text": "Amiből a leggyakrabban ad el: a darabot vagy a foglalást számolja, ne a pénzt. Ha évszakonként változik, az elmúlt néhány hónapot nézze."
+      "help_text": "Az, amelyikből a legtöbbször ad el: a darabokat vagy a foglalásokat számolja, ne a pénzt. Ha évszakonként változik, az elmúlt néhány hónapot vegye alapul."
     },
     "3.3": {
       "prompt": "Melyik termékén vagy szolgáltatásán a legnagyobb az árrése?",
-      "help_text": "Az árrés az ár azon része, amely a ráfordított költség után megmarad. Ami 100-ért megy el és Önnek 40-be kerül, abból több marad, mint abból, amit 200-ért ad el, de 150-be kerül. Nem az, amelyik a legdrágább, vagy amelyikből a legtöbb fogy."
+      "help_text": "Az árrés az árnak az a része, amely a költségek levonása után Önnél marad. Ha valamit 100-ért ad el, és 40-be kerül Önnek, több marad belőle, mint abból, amit 200-ért ad el, de 150-be kerül. Nem az a kérdés, melyik a legdrágább, vagy melyikből fogy a legtöbb."
     },
     "3.4": {
       "prompt": "Melyik termékének vagy szolgáltatásának az eladásait szeretné leginkább növelni?",
-      "help_text": "Amelyikbe az idejét és a pénzét tenné, ha csak egyet választhatna. Lehet új vagy egyelőre kicsi is. Nem kell, hogy ez fogyjon a legjobban."
+      "help_text": "Az, amelyikre az idejét és a pénzét fordítaná, ha csak egyet választhatna. Lehet új is, vagy olyan, amelyikből még kevés fogy. Nem kell, hogy ez legyen a legkelendőbb."
     },
     "1.4.1.2": {
       "prompt": "Készleten tartja a fizikai termékeit?",
-      "help_text": "Igen, ha az árut előre megveszi vagy elkészíti, és Önnél vagy egy Ön által fizetett raktárban vár a rendelésre. Nem, ha csak az eladás után készül el vagy rendeli meg. A „Részben” azt jelenti, hogy van, amit készleten tart, és van, amit nem."
+      "help_text": "Igen, ha az árut előre megveszi vagy elkészíti, és az Önnél vagy egy Ön által fizetett raktárban várja a megrendelést. Nem, ha csak az eladás után készül el, vagy akkor rendeli meg. A „Részben” azt jelenti, hogy van, amit készleten tart, és van, amit nem."
     },
     "1.4.1.2.1a": {
       "prompt": "Hogyan követi a készletszintet?",
-      "help_text": "Miből tudja, hány darab maradt. Ha ránéz a polcra és megszámolja, válassza azt, hogy „Sehogy”. Ha többet is használ, azt válassza, amelyikben a legjobban megbízik."
+      "help_text": "Az a kérdés, miből tudja, hány darab maradt. Ha ránéz a polcra, és megszámolja, válassza a „Sehogy” lehetőséget. Ha többfélét is használ, azt válassza, amelyikben a leginkább megbízik."
     },
     "1.4.1.2.1b": {
       "prompt": "Milyen gyakran tölti fel a készletet?",
-      "help_text": "Átlagosan milyen gyakran rendel vagy készít új árut. Ha termékenként más, a legjobban fogyókra válaszoljon. A „Rendszertelenül” azt jelenti, hogy akkor rendel, amikor valami fogytán van."
+      "help_text": "Az a kérdés, átlagosan milyen gyakran rendel vagy készít új árut. Ha termékenként eltér, a legjobban fogyókról válaszoljon. A „Rendszertelenül” azt jelenti, hogy nincs állandó ritmusa: akkor rendel, amikor valami fogytán van."
     },
     "1.4.1.2.1c": {
       "prompt": "Mely termékek fogynak ki a leggyakrabban?",
-      "help_text": "Azok, amelyeket egy ügyfél keresett, de nemet kellett mondania, vagy várnia kellett rá. Többet is megjelölhet. Ha soha semmi nem fogy el, hagyja ki ezt a kérdést."
+      "help_text": "Azok, amelyeket egy ügyfél keresett, de nemet kellett mondania neki, vagy meg kellett várakoztatnia. Többet is bejelölhet. Ha soha semmi nem fogy el, hagyja ki ezt a kérdést."
     },
     "1.4.1.2.1d": {
       "prompt": "Mely termékek fogynak lassan, vagy állnak eladatlanul?",
-      "help_text": "Azok, amelyek sokkal régebben állnak a polcon, mint a többi, akkor is, ha néha elkel belőlük. A lassan fogyó készletben álló pénz az egyik leggyakoribb rejtett gond. Ha minden jól fogy, hagyja ki ezt a kérdést."
+      "help_text": "Azok, amelyek a többinél sokkal régebben állnak a polcon, akkor is, ha néha elkel belőlük egy-egy. A lassan fogyó készletben álló pénz az egyik leggyakoribb rejtett gond. Ha minden jól fogy, hagyja ki ezt a kérdést."
     },
     "1.4.1.2.1e": {
       "prompt": "Mennyibe kerül Önnek havonta a tárolás?",
-      "help_text": "Amit csak az áru tárolásáért fizet: raktárbérlet, tároló vagy a logisztikai cég tárolási díja. Ha az üzletében áll, külön költség nélkül, írjon 0-t. A szállítást hagyja ki."
+      "help_text": "Csak az, amit az áru tárolásáért fizet: raktárbérlet, bérelt tároló vagy a logisztikai cég tárolási díja. Ha az áru az üzletében áll, és ez nem kerül külön pénzbe, írjon 0-t. A szállítás költségét hagyja ki."
     },
     "1.4.1.2.1f": {
       "prompt": "Nagyjából mennyit ér a sérült, lejárt vagy eladhatatlan készlete?",
-      "help_text": "Az az áru, amelyet már nem tud eladni, vagy csak jóval az ára alatt. Azt számolja, amennyit Ön fizetett érte, ne azt, amennyiért el szerette volna adni. Ha nincs ilyen, írjon 0-t."
+      "help_text": "Az az áru, amelyet már nem lehet eladni, vagy csak jóval az ára alatt. Azt számolja, amennyit Ön fizetett érte, ne azt, amennyiért el szerette volna adni. Ha nincs ilyen, írjon 0-t."
     },
     "1.4.1.2.2": {
       "prompt": "Ha nem tart készletet, hogyan jutnak el a termékek az ügyfélhez?",
-      "help_text": "Azt válassza, kinél van az áru, és mikor. A „Dropshipping” azt jelenti, hogy Ön a saját boltjában árul, de a beszállító küldi közvetlenül az ügyfélnek. A „Rendelésre gyártás” az eladás után készül, az „Előrendelés” esetén az ügyfél még azelőtt fizet, hogy készleten lenne."
+      "help_text": "Az a kérdés, kinél van az áru, és mikor. A „Dropshipping” azt jelenti, hogy Ön a saját boltjában értékesít, és a beszállító minden rendelést közvetlenül az ügyfélnek küld. A „Rendelésre gyártás” azt, hogy a termék az eladás után készül el, az „Előrendelés” pedig azt, hogy az ügyfél már fizet, amikor az áru még nincs készleten."
     },
     "1.4.1.3": {
       "prompt": "Kiktől szerzi be a termékeit vagy az alapanyagokat, amelyekből készülnek?",
-      "help_text": "Azok a cégek vagy emberek, akiktől árut vagy alapanyagot vesz, mindegyik külön sorban. Kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő vagy a bérbeadó nem ide tartozik."
+      "help_text": "Azok a cégek vagy emberek, akiktől az árut vagy az alapanyagot veszi, mindegyik külön sorban. Kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő és a bérbeadó nem tartozik ide."
     },
     "1.4.1.4": {
       "prompt": "A vállalkozás maga készíti vagy szabja személyre bármelyik termékét?",
-      "help_text": "Igen, ha Ön vagy a munkatársai készítik, főzik, varrják, összeszerelik, nyomtatják vagy egyedivé teszik bármelyik terméket. Nem, ha úgy adja tovább, ahogyan kapta; az átcsomagolás nem számít."
+      "help_text": "Igen, ha Ön vagy a munkatársai bármelyik terméket maguk készítik, főzik, varrják, szerelik össze, nyomtatják vagy teszik egyedivé. Nem, ha úgy adja tovább, ahogyan megkapta; az átcsomagolás nem számít."
     },
     "1.4.1.4a": {
       "prompt": "Mennyit tud hetente előállítani?",
-      "help_text": "Hány kész darabot tud adni egy átlagos hét a mostani emberekkel és gépekkel. Ez a legtöbb, amennyit készíthetne, nem az, amennyit eladott. Írja oda az egységet is, például „80 kenyér” vagy „5 asztal”."
+      "help_text": "Az a mennyiség, amennyi a mostani emberekkel és gépekkel egy átlagos héten elkészülhet. A lehetséges legtöbbet írja be, ne azt, amennyit eladott. Az egységet is írja mellé, például „80 kenyér” vagy „5 asztal”."
     },
     "1.4.1.4b": {
       "prompt": "Mi lassítja leginkább a termelést?",
-      "help_text": "Az a lépés, ahol a munka várakozik: egy lassú gép, a száradási idő, a késő alapanyag vagy egy ember, aki mindent csinál. Ha csak egy dolgot gyorsíthatna fel, mi lenne az?"
+      "help_text": "Az a lépés, ahol a munka megakad: egy lassú gép, a száradási idő, a késve érkező alapanyag vagy egyetlen ember, aki mindent csinál. Ha csak egy dolgot gyorsíthatna fel, mi lenne az?"
     },
     "1.4.1.5y": {
       "prompt": "Az ügyfelei postán vagy futárral kapják meg a termékeit, igaz?",
-      "help_text": "Igen, ha posta vagy futár viszi a termékeket az ügyfelekhez, akkor is, ha a beszállító küldi őket. Nem, ha az ügyfelek maguk veszik át, vagy más módon jutnak hozzá."
+      "help_text": "Igen, ha a posta vagy egy futár viszi el a termékeket az ügyfelekhez, akkor is, ha a beszállító adja fel őket. Nem, ha az ügyfelek személyesen veszik át, vagy más módon jutnak hozzájuk."
     },
     "1.4.1.5": {
       "prompt": "Postán vagy futárral jutnak el a termékei az ügyfelekhez, bárki is adja fel őket?",
-      "help_text": "Igen, ha posta vagy futár viszi az ügyfélhez, bárki csomagolja és adja fel. Nem, ha az ügyfelek csak személyesen veszik át, vagy csak Ön szállítja ki."
+      "help_text": "Igen, ha a posta vagy egy futár viszi el őket az ügyfélhez, mindegy, ki csomagolja be és adja fel. Nem, ha az ügyfelek csak személyesen veszik át, vagy kizárólag Ön szállítja ki nekik."
     },
     "1.4.1.5a": {
       "prompt": "Mely futár- vagy postai szolgáltatók viszik a csomagjait?",
-      "help_text": "Azoknak a cégeknek a neve, amelyek a csomagokat az ügyfelekhez viszik, például DHL, GLS vagy a posta. Ha a beszállító választja ki őket, és Ön nem tudja, melyik az, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Azoknak a cégeknek a neve, amelyek a csomagokat az ügyfeleihez viszik, például DHL, GLS vagy a posta. Ha a beszállító választja ki őket, és Ön nem tudja, melyik az, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "1.4.1.5b": {
       "prompt": "Ki fizeti a szállítást?",
-      "help_text": "Ki fizeti végül a futárt. Ha az ügyfélnek „ingyenes” a szállítás, akkor a vállalkozás fizeti. Az „Értékhatár felett ingyenes” azt jelenti, hogy csak a kis rendeléseknél fizet az ügyfél."
+      "help_text": "Az számít, ki fizeti végül a futárt. Ha az ügyfélnek „ingyenes” a szállítás, akkor a vállalkozás fizeti. Az „Értékhatár felett ingyenes” azt jelenti, hogy az ügyfelek csak a kisebb rendeléseknél fizetnek érte."
     },
     "1.4.1.5c": {
       "prompt": "Milyen gondok szoktak lenni a visszaküldésekkel vagy az elveszett, sérült csomagokkal, ha vannak?",
-      "help_text": "Például törötten érkező vagy eltűnt csomag, nem megfelelő méret, vagy olyan visszaküldés, amely többe kerül, mint amennyit az eladás hozott. Írja le, nagyjából milyen gyakori. Ha nincs gond, írja azt."
+      "help_text": "Például törötten érkező vagy meg sem érkező csomag, rossz méret, vagy olyan visszaküldés, amely többe kerül Önnek, mint amennyit az eladás hozott. Írja le azt is, nagyjából milyen gyakran fordul elő. Ha nincs vele gond, írja azt."
     },
     "1.4.1.6": {
       "prompt": "Ön vagy a munkatársai maguk is visznek ki termékeket a környékbeli ügyfeleknek?",
-      "help_text": "Igen, ha Ön vagy egy alkalmazottja viszi a terméket az ügyfélhez autóval, kerékpárral vagy gyalog. A futár vagy a kiszállító alkalmazás itt nem számít."
+      "help_text": "Igen, ha Ön vagy egy alkalmazottja viszi el a terméket az ügyfélhez, autóval, kerékpárral vagy gyalog. A futárcég vagy a házhozszállító alkalmazás itt nem számít."
     },
     "1.4.1.6a": {
       "prompt": "Mik a helyi kiszállítás fő problémái?",
-      "help_text": "Például hosszú utak, senki sincs otthon, magas üzemanyagköltség, vagy egyszerre jön minden rendelés. Ha simán megy, írja azt."
+      "help_text": "Például hosszú útvonalak, senki sincs otthon, drága az üzemanyag, vagy egyszerre fut be minden rendelés. Ha gördülékenyen megy, írja azt."
     },
     "1.4.2.2": {
       "prompt": "Mondja el lépésről lépésre, hogyan zajlik egy szolgáltatás az első kapcsolatfelvételtől a befejezésig.",
-      "help_text": "Lépésről lépésre írja le, ahogyan a legutóbbi ügyfélnél történt: hogyan kereste meg, miben egyeztek meg, mit csinált, hogyan fizetett. Öt-hat rövid lépés elég. Ha többféle munkát végez, a leggyakoribbat írja le."
+      "help_text": "Úgy írja le, ahogyan a legutóbbi ügyfelénél történt: hogyan kereste meg Önt, miben állapodtak meg, mit csinált, és hogyan fizetett az ügyfél. Öt-hat rövid lépés elég. Ha többféle munkát végez, a leggyakoribbat írja le."
     },
     "1.4.2.3": {
       "prompt": "Foglalnak időpontot az ügyfelek?",
-      "help_text": "Igen, ha az ügyfelek előre egyeztetnek napot és órát, telefonon, üzenetben vagy online. Nem, ha csak úgy betérnek, vagy akkor kezd hozzá, amikor ráér."
+      "help_text": "Igen, ha az ügyfelek előre egyeztetnek Önnel napot és órát, akár telefonon, üzenetben vagy online. Nem, ha csak úgy betérnek, vagy Ön akkor kezd a munkához, amikor ráér."
     },
     "1.4.2.3a": {
       "prompt": "Hogyan foglalnak az ügyfelek, és milyen eszközzel?",
-      "help_text": "Írja le, hogyan jut el Önhöz a foglalás, és hová jegyzi fel. Például „telefonálnak, és beírom a papírnaptárba” vagy „online, a Booksyval”."
+      "help_text": "Írja le, hogyan jut el Önhöz a foglalás, és hová jegyzi fel. Például „telefonálnak, és beírom a papírnaptárba” vagy „online, a Booksyn keresztül”."
     },
     "1.4.2.3b": {
       "prompt": "Hetente hány időpontot tud vállalni?",
-      "help_text": "Legfeljebb ennyit tudna vállalni egy átlagos héten a mostani emberekkel, nem az, ahány általában van. Például napi 6, heti 5 napon át, az 30."
+      "help_text": "A legtöbb, amennyit a mostani emberekkel egy átlagos héten el tudna vállalni, nem az, amennyi általában összejön. Napi 6 időpont heti 5 napon például 30."
     },
     "1.4.2.3c": {
       "prompt": "Mekkora gondot okoznak a meg nem jelenések és a késői lemondások, ha egyáltalán?",
-      "help_text": "Az az ügyfél számít, aki foglal, de nem jön el, vagy olyan későn szól, hogy az időpontot már nem tudja másnak adni. Egy becsült szám is segít, például „hetente kb. 2”. Ha szinte soha nem fordul elő, írja azt."
+      "help_text": "Az az ügyfél számít ide, aki foglal, de nem jön el, vagy olyan későn mondja le, hogy az időpontot már nem tudja másnak odaadni. Egy becsült szám is segít, például „hetente kb. 2”. Ha szinte soha nem fordul elő, írja azt."
     },
     "1.4.2.4": {
       "prompt": "Ha Ön nem érne rá, mennyire könnyen tudná más elvégezni a munkát az ügyfeleinek?",
-      "help_text": "Képzeljen el két hetet, amikor Ön, vagy aki a munkát végzi, nem tud bejönni. Kiszolgálná valaki az ügyfeleket? Ha a munka egyszerűen megállna, válassza azt, hogy „Senki más nem tudná”: ez az egyik legnagyobb kockázat egy szolgáltató vállalkozásban."
+      "help_text": "Képzeljen el két hetet, amikor Ön, vagy aki a munkát végzi, nem tud dolgozni. Akkor is kiszolgálná valaki az ügyfeleket? Ha a munka egyszerűen leállna, válassza a „Senki más nem tudná” lehetőséget: ez az egyik legnagyobb kockázat egy szolgáltató vállalkozásnál."
     },
     "1.4.2.5": {
       "prompt": "Hogyan biztosítja az egyenletes szolgáltatási minőséget?",
-      "help_text": "Amit ma valóban tesz azért, hogy minden ügyfél ugyanolyan jó munkát kapjon, bárki szolgálja is ki. A „Panaszkezelés” azt jelenti, hogy megbeszélték, hogyan hozzák helyre a hibát. Ha nincs semmi rögzítve, válassza azt, hogy „Nincs”."
+      "help_text": "Amit ma valóban megtesz azért, hogy minden ügyfél ugyanolyan jó munkát kapjon, bárki szolgálja is ki. A „Panaszkezelés” azt jelenti, hogy megbeszélt módja van annak, hogyan teszik jóvá a hibákat. Ha nincs semmi kialakult rend, válassza a „Nincs” lehetőséget."
     },
     "1.4.3.1": {
       "prompt": "Milyen digitális termékről van szó?",
-      "help_text": "Amit az emberek kapnak, amikor fizetnek vagy regisztrálnak. A „SaaS” rendszeres díjért online használt szoftver, a „Digitális fájl” olyasmi, amit egyszer letöltenek, például egy e-könyv. Ha több van, a legfontosabbat válassza, ha pedig nem digitális, azt jelölje meg."
+      "help_text": "Az, amit az emberek kapnak, amikor fizetnek vagy regisztrálnak. A „SaaS” online, rendszeres díjért használt szoftver, a „Digitális fájl” pedig olyasmi, amit egyszer letöltenek, például egy e-könyv. Ha több van, a legfontosabbat válassza, ha pedig nem digitális, akkor a „Nem digitális termék” lehetőséget."
     },
     "1.4.3.2": {
       "prompt": "Milyen szakaszban tart a digitális terméke?",
-      "help_text": "Hol tart maga a termék, nem az egész vállalkozás. A „Prototípus” csak megmutatja, hogyan működne, az „MVP” az első egyszerű, már használható változat, a „Béta” szakaszban meghívott felhasználók próbálják. A „Kiforrott” alig változik, és egyenletesen fogy."
+      "help_text": "Az számít, hol tart maga a termék, nem az egész vállalkozás. A „Prototípus” csak megmutatja, hogyan működne, az „MVP” az első egyszerű változat, amelyet már lehet használni, a „Béta” pedig azt jelenti, hogy meghívott felhasználók próbálják ki. A „Kiforrott” termék már alig változik, és egyenletesen fogy."
     },
     "1.4.3.4a": {
       "prompt": "Hányan regisztráltak a digitális termékére?",
-      "help_text": "Mindenki, aki a kezdetek óta fiókot hozott létre, ingyeneset vagy fizetőset. A látogatók és a hírlevél olvasói nem számítanak. Ha fiók nélkül is lehet vásárolni, a vevőket számolja."
+      "help_text": "Mindenki, aki az indulás óta fiókot hozott létre, akár ingyeneset, akár fizetőset. A látogatók és a hírlevél olvasói nem számítanak. Ha fiók nélkül is lehet vásárolni, a vásárlókat számolja."
     },
     "1.4.3.4b": {
       "prompt": "Hányan fizetnek a digitális termékéért?",
-      "help_text": "Csak azok, akik most fizetnek, vagy megvették, ha egyszer kell érte fizetni. Az ingyenes fiókokat és a próbaidőszakot hagyja ki. Egy cég, amely tíz emberért fizet, egynek számít."
+      "help_text": "Csak azokat számolja, akik most fizetnek, vagy akik megvették, ha egyszer kell érte fizetni. Az ingyenes fiókokat és az ingyenes próbaidőszakot hagyja ki. Ha egy cég tíz emberért fizet, az egynek számít."
     },
     "1.4.3.4c": {
       "prompt": "A fizető felhasználók nagyjából hány százaléka mond le havonta?",
-      "help_text": "Minden 100 fizető felhasználóból, aki a hónap elején megvolt, hányan hagyták abba a végére. Ha például 80-ból 4 lemondta, írjon 5-öt. Elég nagyjából."
+      "help_text": "Minden 100 emberből, aki a hónap elején fizetett, hányan mondták le a hónap végéig. Ha például 80-ból 4 ember lemondta, írjon 5-öt. Elég egy becsült szám."
     },
     "1.4.3.4d": {
       "prompt": "Miért szoktak lemondani a felhasználók?",
-      "help_text": "Amit az emberek mondanak, amikor elmennek, nem amit Ön sejt, ha meg tudta kérdezni őket. Például az ár, egy hiányzó funkció, vagy csak egyszer volt rá szükségük."
+      "help_text": "Azt írja le, amit az emberek mondanak, amikor elmennek, ne azt, amit Ön sejt, ha meg tudta kérdezni őket. Például az ár, egy hiányzó funkció, vagy hogy csak egyszer volt rá szükségük."
     },
     "1.4.3.5a": {
       "prompt": "Mivel készült a digitális terméke, és hol fut?",
-      "help_text": "Az a programnyelv, platform vagy oldalkészítő, amellyel készült, és az a cég, amelynél fut. Például „Next.js a Vercelen” vagy „tanfolyam a Teachable oldalán”. Ha más készítette, és nem tudja, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Írja be a programnyelvet, a platformot vagy az oldalkészítőt, amellyel készült, és a céget, amelynél fut. Például „Next.js a Vercelen” vagy „tanfolyam a Teachable-ön”. Ha más készítette, és nem tudja, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "1.4.3.5b": {
       "prompt": "Mely hibák vagy hiányzó funkciók fogják vissza a növekedést, ha vannak ilyenek?",
-      "help_text": "Olyan hibák vagy hiányok, amelyek miatt ügyfeleket veszít: emiatt mennek el, nem vásárolnak, vagy visszakérik a pénzüket. Az apró kívánságokat hagyja ki. Ha semmi nem akadályozza, írja azt."
+      "help_text": "Olyan hibák vagy hiányosságok, amelyek miatt ügyfeleket veszít: miattuk mennek el, nem vásárolnak, vagy visszakérik a pénzüket. Az apróbb kívánságokat hagyja ki. Ha semmi sem áll az útban, írja azt."
     },
     "4.1y": {
       "prompt": "Még nem érkezik pénz a vállalkozásba, igaz?",
-      "help_text": "Azt mondta, hogy a vállalkozás még az elején tart, ezért arra számítok, hogy még nincs eladás. Ha bárki fizetett már Önnek, akár egyszer vagy keveset, válassza azt, hogy „Már érkezik pénz”. A saját megtakarítás, a hitel vagy a pályázati pénz nem számít eladásnak.",
+      "help_text": "Azt mondta, hogy a vállalkozás még az elején tart, ezért arra számítok, hogy még nincs eladása. Ha bárki fizetett már Önnek, akár csak egyszer vagy keveset, válassza a „Már érkezik pénz” lehetőséget. A saját megtakarítás, a hitel és a pályázati pénz nem számít eladásnak.",
       "option_labels": {
         "not_launched": "Még nincs eladás",
         "yes": "Már érkezik pénz",
@@ -284,239 +284,239 @@
     },
     "4.1": {
       "prompt": "Jelenleg érkezik pénz a vállalkozásba?",
-      "help_text": "Igen, ha mostanában fizetnek Önnek az ügyfelek, akkor is, ha még nincs nyereség. A hitel, a pályázati pénz és a saját megtakarítás nem számít. A „Korábban igen” akkor jó, ha volt eladás, de megszűnt, a „Még nem indult el” akkor, ha még soha nem volt."
+      "help_text": "Igen, ha mostanában fizetnek Önnek az ügyfelek, akkor is, ha még nincs nyeresége. A hitel, a pályázati pénz és a saját megtakarítás nem számít. A „Korábban igen” akkor jó válasz, ha voltak eladásai, de megszűntek, a „Még nem indult el” pedig akkor, ha még soha nem voltak."
     },
     "4.1a": {
       "prompt": "Nagyjából mennyi pénzt hoznak havonta az eladásai, a költségek levonása előtt?",
-      "help_text": "Minden, amit az ügyfelek egy átlagos hónapban fizetnek, mielőtt bármit levonna belőle. Ez nem a nyereség, és nem az, ami a számlán marad. Ha a hónapok nagyon eltérnek, egy közelmúltbeli átlagosat vegyen."
+      "help_text": "Minden, amit az ügyfelek egy átlagos hónapban fizetnek Önnek, mielőtt bármit levonna belőle. Nem a nyereség, és nem az, ami a bankszámlán marad. Ha a hónapok nagyon eltérnek, egy közelmúltbeli átlagos hónapot vegyen alapul."
     },
     "4.1b": {
       "prompt": "Havonta hány alkalommal vásárolnak vagy rendelnek Öntől?",
-      "help_text": "Minden fizetést számoljon, ne minden tételt. Ha egy ügyfél egyszerre három dolgot vesz, az egy rendelés, ha két különböző napon vásárol, az kettő."
+      "help_text": "Minden fizetést számoljon, ne minden megvett terméket. Ha egy ügyfél egyszerre három dolgot vesz, az egy rendelés, ha két különböző napon vásárol, az kettő."
     },
     "4.1c": {
       "prompt": "Az árbevétel nő, stabil vagy csökken?",
-      "help_text": "Az elmúlt néhány hónapot hasonlítsa a tavalyi azonos hónapokhoz, vagy az azokat megelőzőkhöz, ha a vállalkozás újabb. Egyetlen nagyon jó vagy rossz hónap még nem irány. A „Stabil” azt jelenti, hogy nagyjából ugyanannyi."
+      "help_text": "Az elmúlt néhány hónapot hasonlítsa a tavalyi azonos hónapokhoz, vagy ha újabb a vállalkozása, a megelőző hónapokhoz. Egyetlen nagyon jó vagy nagyon rossz hónapból még nem lehet következtetni. A „Stabil” azt jelenti, hogy nagyjából ugyanannyi."
     },
     "4.1d": {
       "prompt": "Az ügyfelek nagyjából hány százaléka vásárol Öntől újra?",
-      "help_text": "Minden 100 vásárlóból hányan jönnek vissza, és vesznek egy másik alkalommal is. Ha nagyjából minden harmadik, írjon 33-at. A részletfizetés nem számít újabb vásárlásnak."
+      "help_text": "Minden 100 vásárlóból hányan jönnek vissza, és vesznek Öntől máskor is. Ha nagyjából minden harmadik, írjon 33-at. A részletfizetés nem számít újabb vásárlásnak."
     },
     "4.1e": {
       "prompt": "Melyik hónapban jött be a legtöbb, melyikben a legkevesebb pénz, és nagyjából mennyi?",
-      "help_text": "Az elmúlt 12 hónapból nevezze meg a legerősebbet és a leggyengébbet, nagyjából összeggel. Például „december kb. 90 000, február kb. 30 000”. Így teljes nyilvántartás nélkül is van két támpontom."
+      "help_text": "Az elmúlt 12 hónapból nevezze meg a legerősebbet és a leggyengébbet, és mindkettőhöz írjon egy becsült összeget. Például „december kb. 90 000, február kb. 30 000”. Így részletes nyilvántartás nélkül is van két támpontom."
     },
     "4.1f": {
       "prompt": "Mekkora szezonális ingadozás van az eladásaiban?",
-      "help_text": "Van-e olyan része az évnek, amikor mindig több fogy, például nyár, karácsony vagy iskolakezdés. Az „Enyhe” azt jelenti, hogy észreveszi, az „Erős” azt, hogy készülnie kell rá, az „Erősen szezonális” pedig azt, hogy néhány hónap hozza az éves pénz nagy részét."
+      "help_text": "Az a kérdés, van-e olyan része az évnek, amikor mindig több fogy, például nyáron, karácsonykor vagy iskolakezdéskor. Az „Enyhe” azt jelenti, hogy észrevehető, az „Erős” azt, hogy készülni kell rá, az „Erősen szezonális” pedig azt, hogy az éves bevétel nagy része néhány hónap alatt jön be."
     },
     "4.1n1": {
       "prompt": "Mi kell még ahhoz, hogy elinduljanak az eladások?",
-      "help_text": "Ami még hiányzik ahhoz, hogy az első ügyfél fizethessen: engedély, weboldal, készlet, árlista vagy helyiség. Azt írja, ami valóban megakadályozza, ne mindent, ami jó lenne."
+      "help_text": "Ami még hiányzik ahhoz, hogy az első ügyfél fizetni tudjon: például engedély, weboldal, készlet, árlista vagy helyiség. Csak azt írja be, ami valóban akadály, ne mindent, ami jó lenne."
     },
     "4.1n2": {
       "prompt": "Hogyan tervezi megszerezni az első ügyfeleit?",
-      "help_text": "Hogyan hall Önről az első tíz ember, és miért venne Öntől. Például barátok, helyi csoport, hirdetés vagy piaci stand. Ha még nincs terve, írja azt."
+      "help_text": "Honnan fog hallani Önről az első tíz ember, és miért vásárolna Öntől. Például barátok, egy helyi csoport, hirdetés vagy egy piaci stand. Ha még nincs terve, írja azt."
     },
     "4.1p": {
       "prompt": "Miért nem hoz már pénzt a vállalkozás?",
-      "help_text": "Ami történt, a saját szavaival: elmaradtak az ügyfelek, túl magasak voltak a költségek, megbetegedett, bezárt egy beszállító. Nincs rossz válasz, és így nem javaslom újra ugyanazt."
+      "help_text": "Írja le a saját szavaival, mi történt: elmaradtak az ügyfelek, túl magasak voltak a költségek, megbetegedett, bezárt egy beszállító. Nincs rossz válasz, és így nem javaslom majd újra ugyanazt."
     },
     "4.2a": {
       "prompt": "Milyen fizetési módokat fogad el?",
-      "help_text": "Jelöljön meg minden módot, ahogyan egy ügyfél ma fizethet. Az „Előleg” az ár egy része előre, a „Számla, halasztott fizetéssel” azt jelenti, hogy számlát kap, és később fizet. Az „Online fizetés” weboldalon vagy fizetési linken keresztül történik."
+      "help_text": "Jelöljön be minden módot, ahogyan az ügyfelek ma fizethetnek Önnek. Az „Előleg” az ár egy része, előre fizetve, a „Számla, halasztott fizetéssel” pedig azt jelenti, hogy számlát kapnak, és később fizetnek. Az „Online fizetés” weboldalon vagy fizetési linken keresztül történik."
     },
     "4.2b": {
       "prompt": "Melyik cég kezeli az online fizetéseit?",
-      "help_text": "Az a cég, amely az online fizetéskor átveszi a pénzt, majd elküldi az Ön bankszámlájára. Ez nem a bankja. Ha többet használ, azt válassza, amelyiken a legtöbb pénz megy át."
+      "help_text": "Az a cég, amely átveszi a pénzt, amikor valaki online fizet, majd továbbküldi az Ön bankszámlájára. Nem maga a bank. Ha többet is használ, azt válassza, amelyiken a legtöbb pénz megy át."
     },
     "4.2c": {
       "prompt": "Mi a visszatérítési szabályzata?",
-      "help_text": "Mit tesz, ha egy ügyfél visszakéri a pénzét: meddig, mire, és ki fizeti a visszaküldést. Ha soha nem írta le, azt írja, ahogyan általában csinálja."
+      "help_text": "Mi történik, ha egy ügyfél visszakéri a pénzét: meddig teheti meg, milyen esetben, és ki fizeti a visszaküldést. Ha ezt még soha nem írta le, azt írja ide, ahogyan általában csinálja."
     },
     "4.3a": {
       "prompt": "Változtatott az árain? Mi változott, és miért?",
-      "help_text": "Csak azok az árak, amelyeket az ügyfelektől kér, nem az, amit a beszállítóknak fizet. Például „a hajvágás tavaly tavasszal 25-ről 30-ra nőtt, mert drágább lett a bérlet”. Ha soha nem változtatott, írja azt."
+      "help_text": "Csak azokról az árakról van szó, amelyeket az ügyfelektől kér, nem arról, amit a beszállítóknak fizet. Például „a hajvágás tavaly tavasszal 25-ről 30-ra nőtt, mert emelkedett a bérleti díj”. Ha még soha nem változtatott rajtuk, írja azt."
     },
     "4.3b": {
       "prompt": "Úgy érzi, az árai túl alacsonyak, túl magasak, vagy nagyjából megfelelők?",
-      "help_text": "Elég a saját megérzése. Egy támpont: ha szinte senki sem mond nemet, talán túl alacsonyak, ha sokan elmennek az ár hallatán, talán túl magasak."
+      "help_text": "Elég, amit Ön érez. Egy támpont: ha szinte senki sem mond nemet, lehet, hogy túl alacsonyak, ha pedig sokan az ár hallatán mennek el, lehet, hogy túl magasak."
     },
     "5.1": {
       "prompt": "Mit fizet a vállalkozás havonta, az eladásoktól függetlenül?",
-      "help_text": "Amit eladás nélküli hónapban is ki kellene fizetnie, mindegyik külön sorban: bérleti díj, bérek, szoftver, biztosítás, hitelek, előfizetések. Ha valamit évente egyszer fizet, írja be, és válassza ki, milyen gyakran. Az eladásra vett árut hagyja ki."
+      "help_text": "Amit egy eladás nélküli hónapban is ki kell fizetnie, mindegyik külön sorban: bérleti díj, bérek, szoftver, biztosítás, hitelek, előfizetések. Ha valamit évente egyszer fizet, azt is írja be, és válassza ki, milyen gyakori. A továbbadásra vett árut hagyja ki."
     },
     "5.2": {
       "prompt": "Azon felül, amibe egy-egy termék vagy szolgáltatás kerül Önnek, mely költségek nőnek, ha többet ad el, például a kártyadíj vagy a csomagolás?",
-      "help_text": "Az eladással együtt járó költségek: kártyadíj, doboz, postaköltség, értékesítési jutalék. A százalékos díjhoz az eladás arányára szolgáló mezőt használja. Hagyja ki, ami már benne van a termékenként megadott költségben."
+      "help_text": "Olyan költségek, amelyek minden eladással együtt járnak: a kártyadíj, a doboz, a postaköltség, az értékesítési jutalék. A százalékos díjat abba a mezőbe írja, amely az eladás hányadát kéri. Hagyja ki, amit a termék költségébe már beleszámolt."
     },
     "5.3a": {
       "prompt": "Az eladásaiból hány százalék marad meg az eladott termék vagy szolgáltatás közvetlen költsége után?",
-      "help_text": "Ez a bruttó árrés: ami az áru vagy maga a munka költsége után marad, a bérleti díj és a többi állandó költség előtt. Ha 100-ért ad el valamit, ami 60-ba került, írjon 40-et. Ha soha nem számolta ki, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Ez a bruttó árrés: ami az áru vagy maga a munka költsége után megmarad, még a bérleti díj és a többi állandó költség előtt. Ha valamit 100-ért ad el, és 60-ba került Önnek, írjon 40-et. Ha még soha nem számolta ki, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "5.3b": {
       "prompt": "Előfordul, hogy kevés a pénze, vagy hogy az ügyfelek késve fizetnek?",
-      "help_text": "Igen, ha néha nincs elég a számlán, hogy időben kifizessen valamit, vagy gyakran vár olyan pénzre, amellyel az ügyfelek tartoznak. Ez nyereséges vállalkozással is előfordul. Sok évente egyszer nem számít."
+      "help_text": "Igen, ha időnként nincs elég pénz a bankszámlán, hogy valamit határidőre kifizessen, vagy gyakran kell várnia arra, amivel az ügyfelek tartoznak. Ez nyereséges vállalkozással is előfordul. Ha sok év alatt egyszer történt meg, az nem számít."
     },
     "5.3c": {
       "prompt": "Mennyit kell még visszafizetnie a vállalkozásnak hitelből, halasztott fizetésből vagy befektetői pénzből?",
-      "help_text": "A teljes összeg, amelyet még vissza kell fizetni, nem a havi részlet. Számolja bele a hitelt, a hitelkeretet, a hitelre vett készletet és a befektetőnek visszajáró pénzt. Ha nincs ilyen, írjon 0-t."
+      "help_text": "A még visszafizetendő teljes összeg, nem a havi törlesztőrészlet. Számolja bele a hiteleket, a hitelkereteket, a hitelbe vett készletet és azt a befektetői pénzt, amelyet vissza kell adnia. Ha nincs ilyen, írjon 0-t."
     },
     "5.3d": {
       "prompt": "Ön szerint hol folyik el feleslegesen pénz?",
-      "help_text": "Pénz, amely kimegy, és keveset hoz vissza: egy előfizetés, amelyet senki sem használ, hirdetés, amely nem ad el, kidobott áru. A gyanú is elég, nem kell bizonyítania."
+      "help_text": "Olyan pénz, amely kimegy, de alig hoz vissza valamit: egy előfizetés, amelyet senki sem használ, hirdetés, amely nem hoz eladást, kidobott áru. Elég, ha sejti, nem kell bizonyítania."
     },
     "5.3e": {
       "prompt": "Nagyjából mennyi pénz áll ma a vállalkozás rendelkezésére?",
-      "help_text": "Ami most a vállalkozás számláján van, a fizetési szolgáltató által még ki nem fizetett pénz nélkül. Elég nagyjából: ebből látom, mikor lehet szűkös a pénz a következő 13 hétben."
+      "help_text": "Amennyi most a vállalkozás bankszámláján van, a fizetési szolgáltatótól még várt pénz nélkül. Elég egy becsült összeg: ebből látom, mikor lehet szűkös a pénz a következő 13 hétben."
     },
     "5.3f": {
       "prompt": "Legalább mennyi pénzt szeretne mindig a bankszámláján tartani?",
-      "help_text": "A biztonsági tartaléka: az az összeg, amely alatt már aggódna. Szólok arról az első hétről, amikor a 13 hetes előrejelzés óvatos széle ez alá megy. Pénzt soha nem mozgatok, nem fizetek ki és nem szedek be."
+      "help_text": "Ez a biztonsági tartaléka: az az összeg, amely alatt már aggódni kezdene. Szólok, melyik az első hét, amikor a 13 hetes előrejelzés óvatos becslése ez alá esik. Pénzt soha nem mozgatok, nem fizetek ki és nem szedek be."
     },
     "5.4": {
       "prompt": "Fel tud tölteni pénzügyi kimutatásokat? Árbevételi jelentéseket, eredménykimutatást vagy árlistát.",
-      "help_text": "Bármilyen fájl segít, amelyben valódi számok vannak, egy régi is, vagy egy lap fotója. Az eredménykimutatás az éves bevételek és kiadások összesítése, a könyvelőjétől kérheti el. Ha nincs semmi, hagyja ki ezt a kérdést."
+      "help_text": "Bármilyen fájl segít, amelyben valódi számok vannak, akár egy régi, akár egy lap fotója is. Az eredménykimutatás az éves bevételek és kiadások összesítése, a könyvelőjétől el tudja kérni. Ha nincs semmije, hagyja ki ezt a kérdést."
     },
     "6.1a": {
       "prompt": "Magánszemélyeknek, vállalkozásoknak, vagy mindkettőnek értékesít?",
-      "help_text": "A magánszemélyek maguknak vagy a családjuknak vásárolnak. A vállalkozások cégek, üzletek, irodák és intézmények, amelyek a munkájukhoz vásárolnak. A „Mindkettő” akkor jó, ha mindegyik érezhető részét adja az eladásainak."
+      "help_text": "A magánszemélyek maguknak vagy a családjuknak vásárolnak. A cégek olyan vállalkozások, üzletek, irodák és intézmények, amelyek a munkájukhoz vásárolnak. A „Mindkettő” akkor jó válasz, ha mindkét csoport az eladásai érezhető részét adja."
     },
     "6.1b": {
       "prompt": "Milyen problémát szeretnének megoldani az ügyfelek, amikor Önhöz fordulnak?",
-      "help_text": "Nem az, amit elad, hanem az, hogy miért van rá szükségük. Senki sem fúrógépet akar, hanem lyukat a falba. Például: „Hétfőre kész kell lennie az autójának” vagy „Nincs idejük főzni”."
+      "help_text": "Nem az a kérdés, mit ad el, hanem az, miért van rá szükségük. Az emberek nem fúrógépet akarnak, hanem lyukat a falba. Például: „Hétfőre kész kell lennie az autójuknak” vagy „Nincs idejük főzni”."
     },
     "6.1c": {
       "prompt": "Mi tarthatja vissza az embereket attól, hogy Öntől vásároljanak?",
-      "help_text": "Amit a döntés előtt kérdeznek, vagy amitől tartanak: az ár, működik-e, megbízhatnak-e Önben, meddig tart. Gondoljon valakire, aki majdnem vett, de végül mégsem."
+      "help_text": "Amit közvetlenül a döntés előtt kérdeznek, vagy ami miatt aggódnak: az ár, hogy beválik-e, megbízhatnak-e Önben, mennyi ideig tart. Gondoljon valakire, aki már majdnem vásárolt, de végül mégsem."
     },
     "6.1d": {
       "prompt": "Írja le a tipikus ügyfelét. Életkor, lakóhely, bármi, ami lényeges.",
-      "help_text": "Azt az embert képzelje el, akit a leggyakrabban lát, ne mindenkit, aki valaha vásárolt. Például: „30 és 45 év közötti, kisgyermekes nők, akik pár kilométerre laknak.” Neveket ne írjon."
+      "help_text": "Arra az emberre gondoljon, akivel a leggyakrabban találkozik, ne mindenkire, aki valaha vásárolt. Például: „30 és 45 év közötti, kisgyermekes nők, akik pár kilométeren belül laknak.” Neveket ne írjon be."
     },
     "6.1e": {
       "prompt": "Milyen cégeknek értékesít, és ki dönt náluk a vásárlásról?",
-      "help_text": "Írja le, milyen cégek, mekkorák, és kinek az igenje kell. Például: „Kis éttermek egy-két hellyel, a tulajdonos dönt.” Nem mindig az dönt, aki Önnek ír."
+      "help_text": "Írja le, milyen jellegűek és mekkorák a cégek, és kinek az igenje kell a vásárláshoz. Például: „Kis éttermek egy-két üzlettel, a tulajdonos dönt.” Nem mindig az dönt, aki ír Önnek."
     },
     "6.1f": {
       "prompt": "A más vállalkozásokkal folytatott üzletek közül, amelyekért elindul, nagyjából hány százalékot nyer meg?",
-      "help_text": "Az üzlet itt egy lehetséges eladás egy cégnek: egy elküldött ajánlat vagy egy megkezdett tárgyalás. Ha nagyjából négyből egyet nyer meg, az 25. Elég nagyjából: az értékesítési tölcsér addig használja, amíg elég lezárt üzletből maga is mérni tudja."
+      "help_text": "Az üzlet itt egy lehetséges eladás egy cégnek: egy elküldött ajánlat vagy egy elkezdett tárgyalás. Ha nagyjából négyből egyet nyer meg, az 25. Elég egy becsült arány: az értékesítési tölcsér addig ezzel számol, amíg össze nem gyűlik elég saját lezárt üzlete a méréshez."
     },
     "6.2": {
       "prompt": "Milyen, egymástól jól elkülönülő ügyféltípusokat szolgál ki vagy tervez kiszolgálni, ha vannak ilyenek?",
-      "help_text": "Olyan csoportok, amelyek mást vesznek, vagy más okból, mindegyik külön sorban. Egy fodrásznál például „menyasszonyok” és „heti törzsvendégek”. Ha minden ügyfele nagyjából egyforma, egy sor elég."
+      "help_text": "Olyan csoportok, amelyek mást vesznek, vagy más okból vásárolnak, mindegyik külön sorban. Egy fodrásznál például „menyasszonyok” és „heti törzsvendégek”. Ha az ügyfelei nagyjából egyformák, elég egy sor."
     },
     "6.3a": {
       "prompt": "Hogyan találnak rá általában az ügyfelek?",
-      "help_text": "Hol hallanak Önről először: baráttól, a Google-ben, az Instagramon, egy utcai tábláról. Ha nem tudja, gondoljon az utolsó öt ügyfelére. Nem arról van szó, hogy hol fizetnek."
+      "help_text": "Az számít, hol hallanak Önről először: egy baráttól, a Google-ben, az Instagramon vagy egy utcai tábláról. Ha nem tudja, gondoljon az utolsó öt ügyfelére. Nem az a kérdés, hol fizetnek."
     },
     "6.3b": {
       "prompt": "Általában mennyi idő alatt döntik el az ügyfelek, hogy vásárolnak?",
-      "help_text": "Az első érdeklődéstől a fizetésig eltelt idő. Például „pár perc”, „nagyjából egy hét” vagy „két-három hónap”."
+      "help_text": "Az az idő, amely az első érdeklődéstől a fizetésig eltelik. Például „pár perc”, „nagyjából egy hét” vagy „két-három hónap”."
     },
     "6.3c": {
       "prompt": "Ajánlják Önt az ügyfelek másoknak?",
-      "help_text": "Igen, ha az új ügyfelek azt mondják, hogy valaki küldte őket, akár csak néha. Ajánlási kedvezmény nem kell hozzá. Ha soha nem kérdezte, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Igen, ha az új ügyfelek azt mondják, hogy valaki ajánlotta Önt, akár csak néha. Nem kell, hogy az ajánlásért kedvezményt adjon. Ha még soha nem kérdezte meg, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "6.4": {
       "prompt": "Vezet valahol listát az ügyfelek elérhetőségeiről?",
-      "help_text": "Igen, ha a nevek e-mail-címmel vagy telefonszámmal egy helyen vannak: táblázatban, foglalási programban, a webshopban vagy egy füzetben. A közösségi média követői nem számítanak, mert nem tud mindegyiküknek saját maga írni."
+      "help_text": "Igen, ha a nevek e-mail-címmel vagy telefonszámmal együtt egy helyen megvannak: táblázatban, foglalási programban, a bolt rendszerében vagy egy füzetben. A közösségi oldalak követői nem számítanak, mert nem tud mindannyiuknak közvetlenül írni."
     },
     "6.4a": {
       "prompt": "Nagyjából hány ember elérhetősége van a listáján?",
-      "help_text": "Azokat számolja, akiknek írhatna vagy akiket felhívhatna, mindenkit egyszer. Ha több listája van, nagyjából adja össze őket."
+      "help_text": "Azokat számolja, akiknek írni tudna, vagy akiket fel tudna hívni, mindenkit csak egyszer. Ha több listája van, nagyjából adja össze őket."
     },
     "6.4b": {
       "prompt": "A listáján szereplő emberek hozzájárultak, hogy marketingcélú e-maileket küldjön nekik?",
-      "help_text": "Ez jogilag fontos, mielőtt bármit elküldünk. A kifejezett beleegyezés azt jelenti, hogy igent mondtak a marketing e-mailekre, például bejelöltek egy négyzetet. Ha csak vásároltak, vagy megadták a címüket, az nem ugyanaz: az csak hallgatólagos."
+      "help_text": "Ez jogi szempontból fontos, mielőtt bármi kimenne. Az „Egyértelmű hozzájárulás” azt jelenti, hogy igent mondtak a marketingcélú e-mailekre, például bejelöltek egy négyzetet. Ha csak vásároltak Öntől, vagy megadták a címüket, az nem ugyanaz: az csak feltételezett hozzájárulás."
     },
     "7.1": {
       "prompt": "Mely csatornákon értékesít, például a weboldalán, egy üzletben vagy a közösségi médiában?",
-      "help_text": "Minden hely vagy mód, ahol az emberek Öntől vásárolnak, külön sorban: a weboldal, az üzlet, egy piactér, a telefon. Az az oldal, ahová csak posztol, és senki sem rendel, nem számít, kivéve, ha onnan jönnek vevők."
+      "help_text": "Minden hely vagy mód, ahol az emberek vásárolnak Öntől, külön sorban: a weboldala, az üzlet, egy piactér, a telefon. Az az oldal, ahol csak posztol, és senki sem rendel, nem számít, kivéve ha onnan jönnek Önhöz a vásárlók."
     },
     "7.3a": {
       "prompt": "Melyik értékesítési csatornája hozza a legtöbb eladást?",
-      "help_text": "Amelyik a legtöbbet hozza, bármennyi munka vagy hirdetés kell hozzá. Ha az egyiken több a rendelés, a másikon több a pénz, azt válassza, amelyik több pénzt hoz."
+      "help_text": "Az, amelyik a legtöbbet hozza, bármennyi munka vagy hirdetés kell is hozzá. Ha az egyik több rendelést hoz, a másik pedig több pénzt, azt válassza, amelyik több pénzt hoz."
     },
     "7.3b": {
       "prompt": "Melyik értékesítési csatornáján ad el kevesebbet, mint kellene?",
-      "help_text": "Amelyiknek jobban kellene mennie ahhoz képest, amennyi időt vagy pénzt tesz bele. Például egy weboldal sok látogatóval és kevés rendeléssel. Ha mindegyik hozza, amit vár, hagyja ki ezt a kérdést."
+      "help_text": "Az, amelyiknek jobban kellene mennie ahhoz képest, amennyi időt vagy pénzt tesz bele. Például egy weboldal, amelynek sok a látogatója, de kevés a rendelése. Ha mindegyik azt hozza, amit vár tőle, hagyja ki ezt a kérdést."
     },
     "7.4": {
       "prompt": "Mi történik attól, hogy valaki először hall Önről, addig, amíg ténylegesen fizet?",
-      "help_text": "Egy átlagos ügyfél útja, lépésről lépésre. Például: „Lát egy posztot, ír nekem, küldök egy árat, előleget fizet.” Ha tudja, írja le azt is, hol szoktak kiesni."
+      "help_text": "Egy átlagos ügyfél útja, lépésről lépésre. Például: „Meglát egy posztot, ír nekem, küldök egy árat, előleget fizet.” Ha tudja, azt is írja le, hol szoktak lemorzsolódni."
     },
     "7.5": {
       "prompt": "Használ értékesítési anyagokat? Forgatókönyveket, ajánlatokat, árlistákat, landing oldalakat, ügyfélvéleményeket.",
-      "help_text": "Bármi kész anyag, ami segít eladni, vagy „Egyik sem”. Az „Értékesítési forgatókönyvek” előre megírt mondatok híváshoz vagy üzenethez, a „Landing oldalak” egyetlen ajánlatnak készült weblapok. Az „Ügyfélvélemények” elégedett ügyfelek szavai."
+      "help_text": "Bármi, ami készen van, és segít eladni, vagy az „Egyik sem”. Az „Értékesítési forgatókönyvek” előre megírt mondatok híváshoz vagy üzenethez, a „Landing oldalak” egyetlen ajánlathoz készült weblapok. Az „Ügyfélvélemények” elégedett ügyfelek szavai."
     },
     "8.1": {
       "prompt": "Futtat fizetett hirdetéseket?",
-      "help_text": "Hirdetések, amelyekért fizet: a Facebookon, a Google-ben, a TikTokon, újságban vagy plakáton. A saját, ingyenes posztjai nem számítanak. Ha már abbahagyta, válassza azt, hogy „Korábban igen”."
+      "help_text": "Azokról a hirdetésekről van szó, amelyekért fizet: a Facebookon, a Google-ben, a TikTokon, újságban vagy plakáton. A saját, ingyenes posztjai nem számítanak. Ha már abbahagyta, válassza a „Korábban igen” lehetőséget."
     },
     "8.1a": {
       "prompt": "Havonta mennyit költ hirdetésekre?",
-      "help_text": "Amit egy átlagos hónapban a platformoknak fizet, összesen. Hagyja ki, amit egy embernek vagy ügynökségnek fizet a hirdetések kezeléséért. Ha változó, az utolsó hónapot vegye."
+      "help_text": "Amennyit egy átlagos hónapban az összes platformnak együtt fizet. Ne számolja bele, amit egy embernek vagy ügynökségnek ad a hirdetések elkészítéséért vagy kezeléséért. Ha változó, az utolsó hónapot vegye alapul."
     },
     "8.1i": {
       "prompt": "Legfeljebb mennyit szeretne egy hónapban hirdetésekre költeni?",
-      "help_text": "Ez felső határ, nem cél: nem kell elköltenie. A ScaleX soha nem javasol ennél nagyobb hirdetési keretet."
+      "help_text": "Ez felső határ, nem cél: nem kell mind elköltenie. A ScaleX soha nem javasol olyan emelést, amellyel a hirdetési keret e fölé menne."
     },
     "8.1b": {
       "prompt": "Mely platformokon hirdet, vagy hirdetett korábban?",
-      "help_text": "Jelöljön meg minden helyet, ahol most vagy korábban fizetett hirdetésért. A lista ingyenes elemei, például a „Keresőoptimalizálás (SEO)” (hogy fizetés nélkül megtalálják a Google-ben) vagy az „Organikus közösségi média” (a saját posztjai), akkor számítanak, ha foglalkozott velük."
+      "help_text": "Jelöljön be minden helyet, ahol fizet vagy korábban fizetett hirdetésért. Az ingyenes lehetőségek, például a „Keresőoptimalizálás (SEO)” (hogy fizetés nélkül megtalálják a Google-ben) vagy az „Organikus közösségi média” (a saját posztjai), akkor számítanak, ha foglalkozott velük."
     },
     "8.1c": {
       "prompt": "Nagyjából mennyibe kerül Önnek egy hirdetésből származó eladás?",
-      "help_text": "Amennyit hirdetésre költött, osztva az abból származó eladásokkal. Ha 300-at költött, és 10 eladás lett belőle, az 30. A termék saját költségét ne adja hozzá."
+      "help_text": "A hirdetésekre költött pénz elosztva az azokból származó eladások számával. Ha 300-at költött, és 10 eladás lett belőle, az 30. Ne adja hozzá azt, amibe maga a termék kerül Önnek."
     },
     "8.1d": {
       "prompt": "Mi történt, amikor korábban hirdetett, és miért hagyta abba?",
-      "help_text": "Írja le, hol hirdetett, nagyjából mennyit költött, és mi lett belőle. A „nem tudom, működött-e” is hasznos válasz. Utána írja le, miért hagyta abba: pénz, idő vagy az eredmény miatt."
+      "help_text": "Írja le, hol hirdetett, nagyjából mennyit költött, és mi lett az eredménye. Az is hasznos válasz, hogy „nem tudom, működött-e”. Írja le azt is, miért hagyta abba: a pénz, az idő vagy az eredmények miatt."
     },
     "8.1e": {
       "prompt": "Közzétesz bármit az interneten a vállalkozásról, például fotókat, videókat vagy cikkeket?",
-      "help_text": "Igen, ha Ön vagy valaki más az Ön nevében bármit közzétesz: közösségi oldalon, videóban, blogon vagy hírlevélben. Hogy milyen gyakran, az itt nem számít. A fizetett hirdetések és a termékoldalak nem tartoznak ide."
+      "help_text": "Igen, ha Ön vagy más az Ön nevében bármit közzétesz: közösségi oldalon, videóban, blogon vagy hírlevélben. Itt nem számít, milyen gyakran. A fizetett hirdetések és a termékoldalak nem tartoznak ide."
     },
     "8.1f": {
       "prompt": "Milyen gyakran posztol?",
-      "help_text": "Az elmúlt két-három hónap valódi ritmusa, nem a terv. Minden oldalát számolja össze. A „Rendszertelenül” azt jelenti, hogy egyszerre több poszt jelenik meg, aztán sokáig semmi."
+      "help_text": "Az elmúlt két-három hónap valódi üteme, nem a terv. Az összes oldalát együtt számolja. A „Rendszertelenül” azt jelenti, hogy egyszerre több poszt is kimegy, aztán egy ideig semmi."
     },
     "8.1g": {
       "prompt": "Eddig melyik bejegyzésének volt a legjobb a fogadtatása?",
-      "help_text": "Amelyik a legtöbb hozzászólást, üzenetet vagy eladást hozta, nem csak a legtöbb kedvelést. Írja le, mi volt rajta, és hol jelent meg. Például: „Egy videó arról, ahogy becsomagolunk egy rendelést, a TikTokon.”"
+      "help_text": "Az, amelyik a legtöbb hozzászólást, üzenetet vagy eladást hozta, nem csak a legtöbb kedvelést. Írja le, mi volt rajta, és hol tette közzé. Például: „Egy videó arról, ahogyan becsomagolunk egy rendelést, a TikTokon.”"
     },
     "8.1h": {
       "prompt": "Milyen közösségimédia-fiókjai vannak a vállalkozásnak, ha vannak? Kérjük, írja be a nevüket is.",
-      "help_text": "Írja be a platformot és a nevet, például „Instagram @annapeksege, Facebook Anna Péksége”. Csak a vállalkozás oldalait, ne a magánoldalait. Ha nincs egy sem, írja azt, hogy „nincs”."
+      "help_text": "Mindegyiknél írja be a platformot és a nevet, például „Instagram @annapeksege, Facebook Anna Péksége”. Csak a vállalkozás oldalait írja be, a magánprofilját ne. Ha nincs egy sem, írja be, hogy „nincs”."
     },
     "8.2a": {
       "prompt": "Van logója, és vannak márkaszínei is?",
-      "help_text": "Csak akkor igen, ha mindkettő megvan: egy logó fájlként, és egy vagy két szín, amelyet mindig használ. Ha csak az egyik van meg, válassza a nemet."
+      "help_text": "Csak akkor válassza az igent, ha mindkettő megvan: egy logó fájlban, és egy vagy két szín, amelyet mindig használ. Ha csak az egyik van meg, válassza a nemet."
     },
     "8.2b": {
       "prompt": "Ha egyetlen mondatban kellene elmondania valakinek, miért válassza Önt, mi lenne az?",
-      "help_text": "Amit annak az ügyfélnek mondana, aki mást is nézeget. Valami igaz, amit be is tud tartani, például „Aznap kimegyünk, vagy nem kell fizetnie”. Nem kell szlogennek lennie."
+      "help_text": "Amit annak az ügyfélnek mondana, aki más ajánlatát is nézi. Olyasmi legyen, ami igaz, és amit be is tud tartani, például „Még aznap kimegyünk, vagy nem kell fizetnie”. Nem kell szlogennek lennie."
     },
     "8.2c": {
       "prompt": "Mit érezzenek az ügyfelek a márkával kapcsolatban?",
-      "help_text": "Az az érzés, amelyet szeretne, hogy megmaradjon az emberekben, néhány szóban. Például „nyugodt és biztonságos” vagy „vidám, nem komolykodó”. Ez dönti el, milyenek legyenek a szövegek és a képek."
+      "help_text": "Az az érzés, amelyet az emberekben hagyni szeretne, néhány szóban. Például „nyugodt és biztonságos” vagy „vidám, nem komolykodó”. Ettől függ, milyen hangon szólnak a szövegei, és hogyan néznek ki a képei."
     },
     "8.2d": {
       "prompt": "Ki szerepel a vállalkozás arcaként a fotókon és a videókon, ha van ilyen személy?",
-      "help_text": "Az a személy, akit az emberek látnak és megismernek: Ön, egy munkatárs vagy egy felkért szereplő. Ha csak a termékek látszanak, írja azt, hogy „senki”."
+      "help_text": "Az a személy, akit az emberek látnak és megismernek: Ön, egy munkatársa vagy egy felkért szereplő. Ha csak a termékek látszanak, írja be, hogy „senki”."
     },
     "8.3a": {
       "prompt": "Elkéri azoknak az elérhetőségét, akik érdeklődnek, de még nem vásároltak?",
-      "help_text": "Igen, ha felírja, ki érdeklődött, vagy van űrlapja, feliratkozása vagy „szóljon, ha újra lesz” listája. Nem, ha válaszol nekik, és utána elvész az elérhetőségük."
+      "help_text": "Igen, ha felírja, ki érdeklődött, vagy van űrlapja, feliratkozási lehetősége vagy „szóljanak, ha újra kapható” listája. Nem, ha válaszol nekik, de utána nem marad meg az elérhetőségük."
     },
     "8.3b": {
       "prompt": "Hol olvashatnak az emberek értékeléseket vagy véleményeket Önről, ha van ilyen hely?",
-      "help_text": "Sorolja fel mindet, például Google, Facebook, Booking vagy a saját weboldala. Az a piactéri értékelés is számít, amelyet az eladási felületén kapott. Ha még nincs, írja azt, hogy „nincs”."
+      "help_text": "Sorolja fel az összes helyet, például Google, Facebook, Booking vagy a saját weboldala. Ha piactéren árul, az ott kapott értékelések is számítanak. Ha még nincs egy sem, írja be, hogy „nincs”."
     },
     "9.1y": {
       "prompt": "A vállalkozás még nem nyitott meg, igaz?",
-      "help_text": "Azt mondta, hogy a vállalkozás még az elején tart, ezért arra számítok, hogy még nincs nyitva. A nyitva azt jelenti, hogy egy ügyfél ma vásárolhatna vagy foglalhatna. Ha ez már így van, válassza azt, hogy „Már működik”.",
+      "help_text": "Azt mondta, hogy a vállalkozás még az elején tart, ezért arra számítok, hogy még nem nyitott meg. Akkor van nyitva, ha egy ügyfél ma már vásárolhatna vagy foglalhatna Önnél. Ha ez már így van, válassza a „Már működik” lehetőséget.",
       "option_labels": {
         "being_set_up": "Még kialakítás alatt áll",
         "operating": "Már működik",
@@ -525,7 +525,7 @@
     },
     "9.1z": {
       "prompt": "A vállalkozás jelenleg szünetel, igaz?",
-      "help_text": "Azt mondta, hogy a vállalkozás szünetel, ezért ellenőrzöm, hogy most tényleg nem ad-e el semmit. Ha az ügyfelek újra vásárolhatnak, válassza azt, hogy „Működik”. Ha minden évben zárva van az év egy részében, válassza azt, hogy „Csak szezonban van nyitva”.",
+      "help_text": "Azt mondta, hogy a vállalkozás szünetel, ezért ellenőrzöm, hogy most valóban nem ad el semmit. Ha az ügyfelek már újra vásárolhatnak, válassza a „Működik” lehetőséget. Ha minden évben zárva van az év egy részében, válassza a „Csak szezonban van nyitva” lehetőséget.",
       "option_labels": {
         "paused": "Szünetel",
         "operating": "Működik",
@@ -534,87 +534,87 @@
     },
     "9.1": {
       "prompt": "Jelenleg rendesen működik a vállalkozás?",
-      "help_text": "A rendes működés azt jelenti, hogy az ügyfelek ma a szokásos módon vásárolhatnak vagy foglalhatnak. A „Szezonálisan működik” minden évben zárva van egy ideig. Az „Ideiglenesen zárva” rövid szünet, tervezett nyitással, a „Szünetel” esetén pedig még nem tudja, mikor nyit újra."
+      "help_text": "A rendes működés azt jelenti, hogy az ügyfelek ma is a megszokott módon vásárolhatnak vagy foglalhatnak. A „Szezonálisan működik” azt, hogy minden évben zárva van az év egy részében. Az „Ideiglenesen zárva” rövid szünet, tervezett újranyitással, a „Szünetel” pedig akkor jó válasz, ha még nem tudja, mikor nyit újra."
     },
     "9.1a": {
       "prompt": "Írjon le egy átlagos munkanapot a vállalkozásban.",
-      "help_text": "Egy átlagos napot vegyen, ne a legjobbat vagy a legrosszabbat, és mesélje el nyitástól zárásig. Ki mit csinál, és mikor van a legtöbb munka? Öt-hat rövid mondat elég."
+      "help_text": "Egy átlagos napot válasszon, ne a legjobbat vagy a legrosszabbat, és mesélje el nyitástól zárásig. Ki mit csinál, és mikor van a legtöbb munka? Öt-hat rövid mondat elég."
     },
     "9.1b": {
       "prompt": "Hetente melyik munka viszi el a legtöbb időt a vállalkozásban?",
-      "help_text": "Az a feladat, amely a héten összesen a legtöbb órát viszi el, mindenki idejét összeadva. Például üzenetek megválaszolása, vezetés, takarítás vagy papírmunka. Nem az a kérdés, melyik a legfontosabb."
+      "help_text": "Az a feladat, amelyik egy héten összesen a legtöbb órát viszi el, ha mindenki idejét összeadja. Például üzenetek megválaszolása, autózás, takarítás vagy papírmunka. Nem az a kérdés, melyik a legfontosabb."
     },
     "9.1c": {
       "prompt": "Mi szokott a leggyakrabban félremenni?",
-      "help_text": "Ami újra és újra elromlik, nem a legnagyobb baj, ami valaha történt. Például késő szállítás, dupla foglalás vagy egy leálló gép. Ha semmi nem jut eszébe, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Ami újra meg újra gondot okoz, nem a valaha volt legnagyobb baj. Például késő szállítás, dupla foglalás vagy egy leálló gép. Ha semmi sem jut eszébe, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "9.2": {
       "prompt": "Kik dolgoznak a vállalkozásban, és mi a feladatuk?",
-      "help_text": "Egy sor minden embernek, vagy minden munkakörnek, ha többen végzik ugyanazt. Írja be önmagát is, és a rendszeresen Önnel dolgozó szabadúszókat. Név helyett a munkakört is írhatja."
+      "help_text": "Minden embernek külön sor, vagy minden munkakörnek egy, ha többen végzik ugyanazt. Önmagát is írja be, és azokat a szabadúszókat is, akik rendszeresen Önnel dolgoznak. Név helyett a munkakört is megadhatja."
     },
     "9.2b": {
       "prompt": "Ön személyesen mivel tölti az ideje legnagyobb részét?",
-      "help_text": "Mivel telik főleg a saját hete, akkor is, ha nem ezzel kellene foglalkoznia. Például ügyfelek kiszolgálása, emberek irányítása vagy könyvelés."
+      "help_text": "Az, amire a saját hetének nagy része rámegy, akkor is, ha nem ezzel kellene foglalkoznia. Például az ügyfelek kiszolgálása, az emberek irányítása vagy a könyvelés."
     },
     "9.3a": {
       "prompt": "Hogyan lépnek kapcsolatba Önnel az ügyfelek, ha problémájuk van?",
-      "help_text": "Jelöljön meg minden módot, ahogyan az ügyfelek valóban elérik Önt, ne csak azt, amelyiket szereti. A „Kapcsolatfelvételi űrlap” a weboldalán lévő űrlap. Ha még nincs semmilyen mód, válassza azt, hogy „Nincs”."
+      "help_text": "Jelöljön be minden módot, ahogyan az ügyfelek valóban elérik Önt, ne csak azt, amelyiknek Ön örülne. A „Kapcsolatfelvételi űrlap” a weboldalán található űrlap. Ha még sehogyan sem tudják elérni, válassza a „Nincs” lehetőséget."
     },
     "9.3b": {
       "prompt": "Van kialakult módja annak, ahogyan az ügyfelek kérdéseire válaszol?",
-      "help_text": "Igen, ha megbeszélték, ki válaszol, hol és milyen gyorsan, vagy vannak kész válaszok a gyakori kérdésekre. Nem, ha az válaszol, aki meglátja az üzenetet, úgy, ahogy jónak látja."
+      "help_text": "Igen, ha megbeszélték, ki válaszol, hol és milyen gyorsan, vagy ha vannak kész válaszaik a gyakori kérdésekre. Nem, ha az válaszol, aki meglátja az üzenetet, úgy, ahogyan jónak látja."
     },
     "9.3c": {
       "prompt": "Mit kérdeznek az ügyfelek a leggyakrabban?",
-      "help_text": "Azok a kérdések, amelyekre már kívülről tudja a választ. Például „Nyitva vannak vasárnap?” vagy „Meddig tart a szállítás?”. Kettő vagy három elég."
+      "help_text": "Azok a kérdések, amelyekre olyan sokszor válaszolt már, hogy fejből tudja a választ. Például „Nyitva vannak vasárnap?” vagy „Meddig tart a kiszállítás?”. Kettő-három elég."
     },
     "9.3d": {
       "prompt": "Mire panaszkodnak az ügyfelek a leggyakrabban?",
-      "help_text": "Amivel elégedetlenek, akkor is, ha Ön szerint nincs igazuk. Például várakozás, minőség, ár vagy elmaradt válasz. Ha alig van panasz, írja azt."
+      "help_text": "Amivel elégedetlenek, akkor is, ha Ön szerint nincs igazuk. Például a várakozás, a minőség, az ár vagy az, hogy nem kaptak választ. Ha alig van panasz, írja azt."
     },
     "9.4a": {
       "prompt": "Le van írva bármelyik folyamata utasításként vagy ellenőrzőlistaként?",
-      "help_text": "Igen, ha legalább egy munka úgy le van írva, hogy egy új ember el tudná végezni, papíron vagy képernyőn. Nem, ha minden a fejében van, vagy minden alkalommal elmagyarázza."
+      "help_text": "Igen, ha legalább egy munka úgy van leírva, papíron vagy képernyőn, hogy egy új ember is el tudná végezni. Nem, ha minden a fejében van, vagy minden alkalommal elmagyarázza."
     },
     "9.4b": {
       "prompt": "A vállalkozás vezetésének melyik része okozza Önnek a legtöbb stresszt?",
-      "help_text": "Az, amelyet halogat, vagy amely miatt nem alszik jól. Lehet apróság is, például számlák, beosztás vagy dühös ügyfelek. Nem kell, hogy ez vigye el a legtöbb időt."
+      "help_text": "Az, amelyiket halogatja, vagy amelyik miatt nem tud aludni. Apróság is lehet, például a számlák, a beosztás vagy a dühös ügyfelek. Nem kell, hogy ez vigye el a legtöbb idejét."
     },
     "10.1": {
       "prompt": "Milyen eszközöket és szoftvereket használ a vállalkozás működtetéséhez?",
-      "help_text": "Sorolja fel az összes programot, alkalmazást és weboldalt, amelyet a munkához használ, az ingyeneseket is. A weboldal, a fizetés, a könyvelés, a foglalás, az e-mail és a táblázatok is számítanak. A nevük segít a legtöbbet, például „Shopify, Excel, Gmail”."
+      "help_text": "Soroljon fel minden programot, alkalmazást és weboldalt, amelyet a munkához használ, az ingyeneseket is. Számít a weboldal, a fizetés, a könyvelés, a foglalás, az e-mail és a táblázat is. A márkanevek segítenek a legtöbbet, például „Shopify, Excel, Gmail”."
     },
     "10.1b": {
       "prompt": "Ezek közül mely területekre van már eszköze?",
-      "help_text": "Jelölje meg a területet, ha ma valami elvégzi ezt a munkát, akár egy egyszerű vagy ingyenes eszköz. A „CRM” az, ahol az ügyfeleit és a velük folytatott beszélgetéseket tartja. Az „Analitika” megmutatja, kik látogatják a weboldalát."
+      "help_text": "Akkor jelöljön be egy területet, ha ma valamilyen eszköz elvégzi ezt a munkát, akár egy egyszerű vagy ingyenes is. A „CRM” az a hely, ahol az ügyfelei adatait és a velük megbeszélteket tartja. Az „Analitika” azt mutatja meg, kik látogatják a weboldalát."
     },
     "10.1c": {
       "prompt": "Működik már bármi magától, automatikusan a vállalkozásban?",
-      "help_text": "Igen, ha valami gombnyomás nélkül megtörténik. Például egy foglalási emlékeztető, egy „köszönjük a rendelését” e-mail vagy időzített posztok. Egy is elég."
+      "help_text": "Igen, ha valami úgy történik meg, hogy senkinek sem kell gombot nyomnia. Például foglalási emlékeztető, „köszönjük a rendelését” e-mail vagy előre időzített posztok. Egy is elég."
     },
     "10.2": {
       "prompt": "Ezek közül mit végez még kézzel?",
-      "help_text": "Jelölje meg, amit minden alkalommal embernek kell elvégeznie, akkor is, ha csak egy perc. Az „Adatrögzítés” azt jelenti, hogy ugyanazt átgépeli egyik helyről a másikra. Hagyja ki, amit már egy eszköz elvégez Ön helyett."
+      "help_text": "Azt jelölje be, amit minden alkalommal embernek kell elvégeznie, akkor is, ha csak egy percig tart. Az „Adatrögzítés” azt jelenti, hogy ugyanazt átgépelik egyik helyről a másikra. Amit egy eszköz már elvégez Ön helyett, azt hagyja ki."
     },
     "10.3": {
       "prompt": "Ha holnap eltűnhetne egy feladat, melyik lenne az?",
-      "help_text": "Az a feladat, amelyet a legszívesebben soha többé nem csinálna. Egyet írjon, és azt is, milyen gyakran végzi. Lehet unalmas, lassú vagy csak bosszantó."
+      "help_text": "Az a feladat, amelytől a legszívesebben örökre megszabadulna. Egyet nevezzen meg, és írja le azt is, milyen gyakran kell csinálnia. Lehet unalmas, lassú vagy egyszerűen csak idegesítő."
     },
     "10.4a": {
       "prompt": "Mely számokat követi, például az eladásokat vagy a költségeket, és hol vezeti őket?",
-      "help_text": "Amit rendszeresen felír vagy megnéz, és hogy miben. Például „napi bevétel füzetben, költségek Excelben”. Az is számít, amit csak a könyvelője vezet: írja oda."
+      "help_text": "Amit rendszeresen felír vagy megnéz, és az, hogy miben. Például „napi bevétel füzetben, költségek Excelben”. Az is számít, amit csak a könyvelője vezet: azt is írja ide."
     },
     "10.4b": {
       "prompt": "El tudná menteni a követett számait egy fájlba, például táblázatba, és feltölteni a ScaleX-be?",
-      "help_text": "Igen, ha olyan programban vannak, amely fájlba tudja menteni őket, vagy be tudná gépelni egy táblázatba. Nem, ha csak papíron léteznek. Csak azt kérdezem, lehetséges-e: most semmit sem kell feltöltenie."
+      "help_text": "Igen, ha a számok olyan programban vannak, amelyből fájlként lementhetők, vagy be tudná gépelni őket egy táblázatba. Nem, ha csak papíron vannak meg. Csak azt kérdezem, lehetséges-e: most semmit sem kell feltöltenie."
     },
     "11.1a": {
       "prompt": "Milyen jogi formában van bejegyezve a vállalkozás?",
-      "help_text": "Hogyan szerepel a vállalkozás a hivatalos nyilvántartásban. Az „Egyéni vállalkozó” a saját nevében dolgozó személy, a „Kft.” a tulajdonosaitól különálló cég. Országonként más a nevük, ezért a legközelebbit válassza, vagy ha utána kellene néznie, a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Az számít, hogyan szerepel a vállalkozás a hivatalos nyilvántartásban. Az „Egyéni vállalkozó” a saját nevében dolgozik, a „Kft.” viszont a tulajdonosaitól különálló cég. Országonként más a nevük, ezért a legközelebbit válassza, vagy ha utána kellene néznie, a „Nem vagyok biztos benne” lehetőséget."
     },
     "11.1b": {
       "prompt": "ÁFA-körös a vállalkozás?",
-      "help_text": "Az áfa az árhoz adott adó, amelyet a bejelentkezett vállalkozás továbbfizet az államnak. A mentes azt jelenti, hogy az Ön tevékenysége nem áfás, a határ alatti pedig azt, hogy az eladásai túl kicsik ahhoz, hogy be kelljen jelentkeznie. A számlái vagy a könyvelője megmondja.",
+      "help_text": "Az ÁFA az árhoz hozzáadott adó, amelyet az ÁFA-körös vállalkozás befizet az államnak. Az „ÁFA-mentes” azt jelenti, hogy a tevékenysége mentes az ÁFA alól, az értékhatár alatti pedig azt, hogy az eladásai túl kicsik ahhoz, hogy ÁFA-körösnek kelljen lennie. Ezt a számláiról vagy a könyvelőjétől tudhatja meg.",
       "option_labels": {
         "registered": "ÁFA-körös",
         "not_registered": "Nem ÁFA-körös",
@@ -626,91 +626,91 @@
     },
     "11.1c": {
       "prompt": "Milyen engedélyek, hatósági engedélyek vagy biztosítások kellenek a vállalkozás működéséhez, ha vannak ilyenek?",
-      "help_text": "Olyan papírok, amelyek nélkül nem dolgozhat, vagy kötelező biztosítások. Például élelmiszer-engedély, iparengedély vagy felelősségbiztosítás. Írja le, ami megvan, és azt is, ami még hiányzik."
+      "help_text": "Olyan papírok, amelyek nélkül nem dolgozhat, vagy olyan biztosítások, amelyek kötelezők. Például élelmiszer-árusítási engedély, működési engedély vagy felelősségbiztosítás. Azt is írja be, ami már megvan, és azt is, ami még hiányzik."
     },
     "11.1d": {
       "prompt": "Az általános szerződési feltételei és az adatvédelmi tájékoztatója is elérhető az interneten?",
-      "help_text": "Az általános szerződési feltételek azt mondják el, hogyan lehet Öntől vásárolni. Az adatkezelési tájékoztató azt, mit tesz az emberek adataival. Csak akkor válassza az igent, ha mindkettő olvasható a weboldalán."
+      "help_text": "Az általános szerződési feltételek (ÁSZF) azt írják le, hogyan lehet Öntől vásárolni. Az adatvédelmi tájékoztató azt, hogy mit tesz az emberek adataival. Csak akkor válassza az igent, ha a weboldalán mindkettő elolvasható."
     },
     "11.1e": {
       "prompt": "Milyen postai cím szerepeljen a marketing-e-mailjei alján?",
-      "help_text": "Olyan cím, ahol egy levél eléri a vállalkozást. Az Egyesült Államokban és Kanadában minden marketing e-mailben kötelező, máshol jó gyakorlat. Egy rendszeresen ürített postafiók is megfelel, tehát nem kell a lakcímének lennie."
+      "help_text": "Olyan cím, amelyre levelet lehet küldeni a vállalkozásnak. Az Egyesült Államokban és Kanadában minden marketing-e-mailben kötelező, és máshol is jó gyakorlat. Egy postafiók is megfelel, ha rendszeresen megnézi, így nem kell az otthoni címét megadnia."
     },
     "11.2a": {
       "prompt": "Melyik az az egy platform vagy fiók, amelynek elvesztését a vállalkozás nem élné túl, ha van ilyen?",
-      "help_text": "Képzelje el, hogy egy fiókot egyik napról a másikra lezárnak: melyik állítaná meg az eladásai nagy részét? Például Amazon, Instagram vagy egy kiszállító alkalmazás. Ha bármelyik nélkül meglenne, írja azt, hogy „nincs”."
+      "help_text": "Képzelje el, hogy az egyik fiókját egyik napról a másikra megszüntetik: melyik nélkül állna le az eladásai nagy része? Például Amazon, Instagram vagy egy házhozszállító alkalmazás. Ha bármelyik nélkül boldogulna, írja be, hogy „nincs”."
     },
     "11.2b": {
       "prompt": "Mi az az egy dolog, amely a legnagyobb eséllyel leállítaná a vállalkozást?",
-      "help_text": "Az az egy dolog, amely miatt tényleg bezárhatna, nem a mindennapi gondok. Például felmondják a bérletet, elmegy egy nagy ügyfél, vagy Ön megbetegszik."
+      "help_text": "Az az egy dolog, ami miatt tényleg be kellene zárnia, nem a mindennapi bosszúságok. Például felmondják a bérletét, elmegy egy nagy ügyfele, vagy Ön megbetegszik."
     },
     "11.3": {
       "prompt": "Milyen szabályok korlátozzák, hogy mit adhat el vagy hogyan hirdethet, ha vannak ilyenek?",
-      "help_text": "Törvény vagy egy platform szabálya, amely tilt vagy korlátoz valamit, amit elad vagy állít. Például korhatár, egészségre vonatkozó állítás vagy szabályozott termék. Ha nem tud ilyenről, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Olyan törvények vagy platformszabályok, amelyek tiltják vagy korlátozzák, amit elad vagy állít. Például korhatár, egészségre vonatkozó állítások vagy szabályozott termékek. Ha nem tud ilyenről, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "12.1": {
       "prompt": "Kik a fő versenytársai?",
-      "help_text": "Akihez az ügyfelei mennének, ha Ön nem létezne, mindegyik külön sorban. Lehet egy nagy üzlet, egy egyedül dolgozó ember vagy egy weboldal. Kezdésnek elég a név és a link, a többinek utánanézek."
+      "help_text": "Akihez az ügyfelei mennének, ha Ön nem létezne, mindegyik külön sorban. Lehet egy nagy üzlet, egy egyedül dolgozó szakember vagy egy weboldal is. Kezdésnek elég a név és a link, a többinek én nézek utána."
     },
     "12.2a": {
       "prompt": "Miben különbözik a versenytársaitól?",
-      "help_text": "Amit egy ügyfél Öntől megkap, a többiektől nem. Olyasmi legyen, amit észrevesz, például „éjfélig nyitva” vagy „be is szereljük”. A „jó minőség” mindenkinél ott van, ezért azt írja le, mitől jó."
+      "help_text": "Amit egy ügyfél Öntől megkap, a többiektől viszont nem. Olyasmi legyen, amit észre is vesz, például „éjfélig nyitva” vagy „be is szereljük”. „Jó minőséget” mindenki ígér, ezért azt írja le, mitől jó."
     },
     "12.2b": {
       "prompt": "Mivel tudja igazolni azt, amiben más, például értékelésekkel, eredményekkel vagy számokkal?",
-      "help_text": "Olyasmi, amit egy idegen megnézhet és elhihet: értékelések, előtte-utána fotók, egy tanúsítvány vagy egy szám, például „300 elvégzett munka”. Ha még nincs mit mutatnia, írja azt."
+      "help_text": "Olyasmi, amit egy idegen is megnézhet és elhihet: értékelések, előtte–utána képek, tanúsítvány vagy egy szám, például „300 elvégzett munka”. Ha még nincs mit megmutatnia, írja azt."
     },
     "12.2c": {
       "prompt": "Mit csinálnak a versenytársai egyértelműen jobban, mint Ön?",
-      "help_text": "Legyen őszinte, ezt csak Ön látja. Gondoljon arra, mit kapott ott az az ügyfél, aki elment Öntől: alacsonyabb árat, gyorsabb szállítást, szebb weboldalt. Ha semmi nem jut eszébe, válassza a „Nem vagyok biztos benne” lehetőséget."
+      "help_text": "Nyugodtan legyen őszinte, a versenytársai ezt nem látják. Gondoljon arra, mit kapott náluk az az ügyfél, aki elment Öntől: alacsonyabb árat, gyorsabb szállítást, szebb weboldalt. Ha semmit sem tud megnevezni, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "12.3a": {
       "prompt": "A piacán a kereslet nő, stabil vagy csökken?",
-      "help_text": "Az Ön területének összes vevőjéről szól, nem csak az Önéiről: többen keresik ma azt, amit elad, mint egy-két éve, vagy kevesebben? Elég a saját benyomása."
+      "help_text": "A szakmája összes vevőjéről van szó, nem csak az Ön ügyfeleiről: többen keresik ma azt, amit elad, mint egy-két éve, vagy kevesebben? Elég a saját benyomása."
     },
     "12.3b": {
       "prompt": "A piacán az ügyfelek többnyire az ár alapján választanak?",
-      "help_text": "Igen, ha a legtöbben összehasonlítják az árakat, és a legolcsóbbat veszik. Nem, ha általában többet is fizetnek a minőségért, a gyorsaságért, a bizalomért vagy a közelségért."
+      "help_text": "Igen, ha a legtöbben összehasonlítják az árakat, és a legolcsóbbat veszik meg. Nem, ha általában többet is megadnak a minőségért, a gyorsaságért, a megbízhatóságért vagy azért, mert közel van."
     },
     "13.1": {
       "prompt": "Mit szeretne elérni a következő 3, 6 és 12 hónapban?",
-      "help_text": "Minden célnak külön sor, azzal az idővel, amennyit ad rá. Az a legjobb, amit később ellenőrizni lehet, például „havi 20 új ügyfél” a „növekedés” helyett. Két-három cél elég, és később is módosíthatja őket."
+      "help_text": "Minden cél külön sorba kerül, azzal az idővel, amennyit ad rá. A legjobb az, amit később ellenőrizni lehet, például „havi 20 új ügyfél” a „növekedés” helyett. Két-három cél elég, és később módosíthatja őket."
     },
     "13.2": {
       "prompt": "Jelenleg mi fogja vissza leginkább a vállalkozást?",
-      "help_text": "Ha csak egy dolgot javíthatna meg, azt válassza, amelyik a legtöbbet segítene. Az „Alacsony konverzió” esetén sokan kérdeznek, de kevesen vesznek, a „Gyenge ügyfélmegtartás” esetén egyszer vesznek, és nem jönnek vissza. A „Kevés érdeklődő” azt jelenti, hogy eleve kevesen kérdeznek."
+      "help_text": "Azt válassza, amelyiknek a megoldása a legtöbbet segítene, ha csak egyet oldhatna meg. Az „Alacsony konverzió” azt jelenti, hogy sokan érdeklődnek, de kevesen vásárolnak, a „Gyenge ügyfélmegtartás” azt, hogy egyszer vásárolnak, és nem jönnek vissza. A „Kevés érdeklődő” azt, hogy eleve túl kevesen keresik meg Önt."
     },
     "13.2a": {
       "prompt": "A saját szavaival: mi fogja vissza a vállalkozást?",
-      "help_text": "Írja le, mi tartja vissza, és ha tudja, mióta. Például „Május óta le van zárva az utca”. Egy-két mondat elég."
+      "help_text": "Írja le, mi akadályozza, és ha tudja, azt is, mióta. Például: „Május óta le van zárva az utca.” Egy-két mondat elég."
     },
     "13.3a": {
       "prompt": "Mivel próbálkozott már a vállalkozás növekedése érdekében?",
-      "help_text": "Bármi, amit azért tett, hogy több ügyfele vagy bevétele legyen, akár bevált, akár nem. Például hirdetés, kedvezmény, új termék vagy hosszabb nyitvatartás. Ha még semmit nem próbált, írja azt."
+      "help_text": "Bármi, amit azért tett, hogy több ügyfele legyen, vagy többet keressen, akár bevált, akár nem. Például hirdetés, kedvezmény, új termék vagy hosszabb nyitvatartás. Ha még semmit sem próbált, írja azt."
     },
     "13.3b": {
       "prompt": "Mi nem vált be abból, amit kipróbált, és Ön szerint miért?",
-      "help_text": "Írja le, mit hagyott abba, vagy mit nem csinálna újra, és Ön szerint miért. Például „Szórólap: senki sem hívott, szerintem rossz környéken osztottuk.” Ha minden bevált, írja azt."
+      "help_text": "Írja le, mit hagyott abba, vagy mit nem csinálna újra, és mi lehetett az oka. Például: „Szórólap: senki sem hívott, szerintem rossz környéken osztottuk ki.” Ha minden bevált, írja azt."
     },
     "13.3c": {
       "prompt": "Mit nem szabad semmiképp újra megpróbálni, ha van ilyen?",
-      "help_text": "Valami, amit biztosan nem szeretne még egyszer javaslatként látni, például „ne legyen több akciós nap”. Az is elég, ha egyszerűen nem tetszett. Ha nincs ilyen, írja azt."
+      "help_text": "Olyasmi, amit biztosan nem szeretne többé javaslatként látni, például „ne legyen több akciós nap”. Az is elég ok, ha egyszerűen nem tetszett. Ha nincs ilyen, írja azt."
     },
     "13.4": {
       "prompt": "Ezek közül melyeket tervezi, ha van ilyen?",
-      "help_text": "Amit a következő évben valóban meg akar tenni, nem minden ötlet. Az „Új piacok” újfajta ügyfeleket jelent, a „Nemzetközi terjeszkedés” más országokat. A „Franchise” azt jelenti, hogy mások az Ön neve alatt viszik ugyanezt a vállalkozást."
+      "help_text": "Amit a következő nagyjából egy évben valóban meg akar valósítani, nem minden ötlet. Az „Új piacok” újfajta ügyfeleket jelent, a „Nemzetközi terjeszkedés” pedig más országokat. A „Franchise” azt jelenti, hogy mások az Ön neve alatt működtetik ugyanezt a vállalkozást."
     },
     "13.5": {
       "prompt": "Mit ne tegyen soha a vállalkozás, az eredményektől függetlenül?",
-      "help_text": "Ezeket szigorú határként kezelem. Lehet hangnem, módszer, platform vagy kedvezmény, például „soha ne ijesztgetéssel adjunk el” vagy „soha ne menjünk 20 alá”. Ha nincs ilyen, hagyja ki ezt a kérdést."
+      "help_text": "Ezeket szigorú határoknak veszem. Vonatkozhatnak a hangnemre, a módszerekre, a platformokra vagy a kedvezményekre, például „soha ne adjunk el félelemkeltéssel” vagy „soha ne menjünk 20 alá”. Ha nincs ilyen, hagyja ki ezt a kérdést."
     },
     "14.1": {
       "prompt": "Töltsön fel bármit, ami már megvan, és hasznos lehet.",
-      "help_text": "Fotók, logó, videók, árlisták, értékelések vagy jelentések: bármi, ami megvan, akár kész, akár nem. Minél több az anyag, annál jobb lesz később a munka. Bármikor adhat hozzá újat, ezért ha most nincs semmi, lépjen tovább."
+      "help_text": "Fotók, logó, videók, árlisták, értékelések vagy jelentések: bármi, ami megvan, akár kész, akár nem. Minél több az anyag, annál jobb lesz később a munka. Később is bármikor feltölthet újakat, ezért ha most nincs semmi, lépjen tovább."
     },
     "14.1b": {
       "prompt": "Ezek közül mi áll rendelkezésére, akkor is, ha még nem töltötte fel?",
-      "help_text": "Jelölje meg, ami létezik, akár egy régi telefonon vagy a könyvelőjénél. Nem kell most kéznél lennie. Az „Arculati kézikönyv” a színeit és betűtípusait tartalmazó dokumentum, a „CRM-export” az ügyféllistája fájlba mentve."
+      "help_text": "Azt jelölje be, ami létezik, akár egy régi telefonon, akár a könyvelőjénél. Most nem kell kéznél lennie. Az „Arculati kézikönyv” a márka színeit és betűtípusait leíró dokumentum, a „CRM-export” pedig a fájlba mentett ügyféllista."
     }
   },
   "entity_schemas": {
@@ -731,13 +731,13 @@
         "problems": "Milyen gondok vannak vele, ha vannak?"
       },
       "field_help": {
-        "price": "Amennyit egy ügyfél egyért fizet, ahogyan az árlistáján áll. Ha változó, a leggyakoribb árat írja be.",
+        "price": "Amennyit egy ügyfél egy darabért vagy alkalomért fizet, ahogyan az árlistáján szerepel. Ha változó, a leggyakoribb árat írja be.",
         "price_model": "Az „Egyszeri díj” azt jelenti, hogy egyszer fizetnek. Az „Előfizetés” rendszeres díj, a „Használatalapú” attól függ, mennyit használják, a „Freemium” pedig ingyenes, fizetős változattal.",
-        "cost_to_deliver": "Csak az, amibe ez az egy kerül: áru vagy anyag, a rá fordított fizetett munka, csomagolás és az Ön által fizetett szállítás. A bérleti díjat és a többi állandó költséget hagyja ki.",
-        "margin_stated": "Az ár azon része, amely e költség után megmarad. Ha 100-ért adja el, és 60-ba kerül, írjon 40-et. Ha nem tudja, hagyja üresen: kiszámolom az árból és a költségből.",
-        "volume_period": "Az egy átlagos hónapban eladott mennyiség, nem a pénz. Darabot, foglalást vagy előfizetőt számoljon.",
-        "purchase_type": "Gondoljon egy átlagos ügyfélre: elég neki egy vásárlás, visszajön, amikor újra kell, vagy magától megújul?",
-        "main_customer_segment": "Az a fajta ember vagy cég, aki a legtöbbet veszi, például „kisgyermekes szülők”."
+        "cost_to_deliver": "Csak az, amibe ez az egy kerül Önnek: az áru vagy az anyag, a ráfordított fizetett munka, a csomagolás és az Ön által fizetett szállítás. A bérleti díjat és a többi állandó költséget hagyja ki.",
+        "margin_stated": "Az árnak az a része, amely e költség után megmarad. Ha 100-ért adja el, és 60-ba kerül Önnek, írjon 40-et. Ha nem tudja, hagyja üresen: kiszámolom az árból és a költségből.",
+        "volume_period": "Az egy átlagos hónapban eladott mennyiség, nem a pénz. Darabokat, foglalásokat vagy előfizetőket számoljon.",
+        "purchase_type": "Gondoljon egy átlagos ügyfélre: elég neki egy vásárlás, visszajön, amikor újra szüksége van rá, vagy magától megújul?",
+        "main_customer_segment": "Az a fajta ember vagy cég, aki a legtöbbet veszi belőle, például „kisgyermekes szülők”."
       }
     },
     "supplier": {
@@ -755,12 +755,12 @@
         "import_duties_apply": "Vonatkozik rá importvám vagy vámeljárás?"
       },
       "field_help": {
-        "purchase_price": "Amennyit általában egy darabért vagy egységért fizet neki. Ha sokfélét vesz, azt nézze, amit a leggyakrabban.",
-        "moq": "A legkevesebb, amennyit egy rendelésben megvehet, darabban. Ha egyetlen darabot is eladnak, írjon 1-et.",
-        "lead_time_days": "Számoljon minden napot a rendeléstől az áru megérkezéséig, a hétvégéket is. Ha változó, egy szokásosat írjon be.",
-        "payment_terms": "Például „előre”, „átvételkor” vagy „a számla után 30 nappal”.",
-        "has_alternative": "Igen, ha ismer valakit, akitől pár héten belül ugyanezt meg tudná rendelni, akár drágábban is.",
-        "import_duties_apply": "Igen, ha az áru külföldről jön, és vámot vagy importadót fizet utána. Ha soha nem kapott ilyen számlát, válassza a nemet."
+        "purchase_price": "Amennyit egy darabért vagy egységért általában fizet nekik. Ha sokfélét vesz tőlük, azt nézze, amelyikből a legtöbbet.",
+        "moq": "A legkevesebb, amennyit egyszerre megrendelhet, darabban. Ha egyetlen darabot is eladnak Önnek, írjon 1-et.",
+        "lead_time_days": "Minden napot számoljon a rendeléstől az áru megérkezéséig, a hétvégéket is. Ha változó, egy szokásos rendelést vegyen alapul.",
+        "payment_terms": "Például „előre”, „átvételkor” vagy „a számla kiállítása után 30 nappal”.",
+        "has_alternative": "Igen, ha ismer valakit, akitől néhány héten belül ugyanezt meg tudná rendelni, akár drágábban is.",
+        "import_duties_apply": "Igen, ha az áru külföldről érkezik, és vámot vagy importadót fizet utána. Ha még soha nem kapott ilyen számlát, válassza a nemet."
       }
     },
     "channel": {
@@ -778,14 +778,14 @@
         "trend": "Nő vagy csökken?"
       },
       "field_help": {
-        "type": "Ahogyan itt vásárolnak Öntől. A „Közösségi média (organikus)” a saját posztjai, a „Fizetett hirdetések” azok, amelyek megjelenéséért fizet, a „Viszonteladók” pedig mások, akik az Ön termékeit árulják.",
-        "platform": "Az a konkrét oldal vagy alkalmazás, ahol ez történik. Saját üzletnél vagy standnál válassza azt, hogy „Személyesen”.",
-        "monthly_sales": "Az innen érkező rendelések vagy eladások száma egy átlagos hónapban, nem a pénz.",
-        "revenue_monthly": "Az a pénz, amelyet az ügyfelek ezen a csatornán egy átlagos hónapban fizetnek, minden költség előtt.",
-        "cost_monthly": "Amit azért fizet, hogy itt árulhasson: díjak, hirdetések, standbérlet. Maguknak a termékeknek a költségét hagyja ki.",
-        "monthly_leads": "Akik itt egy hónapban kérdeznek, írnak, telefonálnak vagy feliratkoznak, akár vásárolnak, akár nem. Aki csak nézelődik, nem számít.",
+        "type": "Az a mód, ahogyan itt vásárolnak Öntől. A „Közösségi média (organikus)” a saját posztjait jelenti, a „Fizetett hirdetések” azokat, amelyek megjelenéséért fizet, a „Viszonteladók” pedig azokat, akik az Ön termékeit árulják.",
+        "platform": "Az a konkrét oldal vagy alkalmazás, ahol ez történik. A saját üzletéhez vagy standjához válassza a „Személyesen” lehetőséget.",
+        "monthly_sales": "Az innen érkező rendelések vagy eladások száma egy átlagos hónapban, nem az összegük.",
+        "revenue_monthly": "Az a pénz, amelyet az ügyfelek egy átlagos hónapban ezen a csatornán keresztül fizetnek, a költségek levonása előtt.",
+        "cost_monthly": "Amit azért fizet, hogy itt értékesíthessen: díjak, hirdetések, standbérlet. Magának az árunak a költségét hagyja ki.",
+        "monthly_leads": "Azok, akik itt egy hónap alatt kérdeznek, írnak, telefonálnak vagy feliratkoznak, akár vásárolnak, akár nem. Aki csak nézelődik, nem számít.",
         "conversion_rate": "Minden 100 itt érdeklődőből hányan vásárolnak. Ha 20-ból 5, írjon 25-öt.",
-        "customer_quality": "A „Jó” azt jelenti, hogy gond nélkül fizetnek, elégedettek, és visszajönnek. A „Gyenge” sok panaszt, visszatérítést vagy csak a legolcsóbbat kereső embereket jelent."
+        "customer_quality": "A „Jó” azt jelenti, hogy gond nélkül fizetnek, elégedettek, és visszajönnek. A „Gyenge” azt, hogy sok a panasz, a visszatérítés vagy az olyan ember, aki csak a legolcsóbbat keresi."
       }
     },
     "competitor": {
@@ -805,8 +805,8 @@
         "why_customers_choose_us": "Miért Önt választják helyettük az ügyfelek?"
       },
       "field_help": {
-        "price_points": "Mennyit kérnek azért, amit Ön is árul. Például „hajvágás 25, festés 60-tól”.",
-        "delivery_promise": "Amit az oldaluk az időről és az árról ír, például „másnapra, 50 felett ingyen”."
+        "price_points": "Amennyit azokért a dolgokért kérnek, amelyeket Ön is árul. Például „hajvágás 25, festés 60-tól”.",
+        "delivery_promise": "Amit az oldalukon az időről és az árról írnak, például „másnapra, 50 felett ingyenes”."
       }
     },
     "staff_role": {
@@ -820,9 +820,9 @@
         "replaceability": "Mennyire könnyen venné át más ezt a munkát?"
       },
       "field_help": {
-        "engagement": "Az „Alkalmazott” az Ön bérlistáján van. Az „Alvállalkozó” és a „Szabadúszó” számlát ad Önnek, az „Ügynökség” egy megbízott cég, a „Partner” pedig a vállalkozás egy részének tulajdonosa.",
+        "engagement": "Az „Alkalmazott” az Ön bérlistáján van. Az „Alvállalkozó” és a „Szabadúszó” számlát ad Önnek, az „Ügynökség” egy megbízott cég, a „Partner” pedig a vállalkozás egy részének a tulajdonosa.",
         "cost_monthly": "A vállalkozás teljes költsége: a bér és az utána fizetett adók és járulékok együtt, nem csak az, amit az illető kézhez kap.",
-        "replaceability": "Képzeljen el két hetet ez az ember nélkül. A „Senki más nem tudná” azt jelenti, hogy a munkája megállna."
+        "replaceability": "Képzeljen el két hetet e nélkül az ember nélkül. A „Senki más nem tudná” azt jelenti, hogy a munkája leállna."
       }
     },
     "cost_item": {
@@ -835,9 +835,9 @@
         "share_of_sale": "Vagy minden eladás hányada (%)"
       },
       "field_help": {
-        "amount": "Amennyit egy alkalommal fizet, a „Milyen gyakran?” mezőben választott időszakra. Éves számlánál a teljes éves összeget írja be.",
-        "cadence": "A „Darabonként” minden eladott darabot jelent, a „Munkánként” minden rendelést vagy elvégzett munkát.",
-        "share_of_sale": "Olyan díjhoz, amely az ár százaléka, például a kártyadíj. Ha minden eladásból 2%-ot vonnak le, írjon 2-t, és hagyja üresen az összeget."
+        "amount": "Amennyit egy alkalommal fizet, a „Milyen gyakran?” alatt választott időszakra. Éves számlánál a teljes összeget írja be.",
+        "cadence": "A „Darabonként” minden eladott darabot jelent, a „Munkánként” pedig minden rendelést vagy elvégzett munkát.",
+        "share_of_sale": "Olyan díjhoz való, amely az ár százaléka, például a kártyadíjhoz. Ha minden eladásból 2%-ot vonnak le, írjon 2-t, és az összeget hagyja üresen."
       }
     },
     "customer_segment": {
@@ -851,7 +851,7 @@
         "acquisition_source": "Honnan érkeznek?"
       },
       "field_help": {
-        "average_spend": "Amennyit egy ilyen ügyfél egy vásárlásnál általában fizet."
+        "average_spend": "Amennyit egy ilyen ügyfél egy vásárlás alkalmával általában fizet."
       }
     },
     "goal": {
@@ -863,7 +863,7 @@
         "target_value": "Célszám, ha van"
       },
       "field_help": {
-        "target_value": "Az a szám, amelyből látja, hogy elérte, például „heti 20 rendelés”. Ha nincs ilyen, hagyja üresen."
+        "target_value": "Az a szám, amelyből látja, hogy elérte a célt, például „heti 20 rendelés”. Ha nincs ilyen, hagyja üresen."
       }
     }
   },
