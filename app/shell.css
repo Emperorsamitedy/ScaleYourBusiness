@@ -660,8 +660,9 @@
    line that says where you are. The queue's own stop stays mounted, unseen,
    because the queue reads from it whether everything is stopped. */
 .app-main .q-app,
-.app-main .rq {
-  min-height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top));
+.app-main .rq,
+.app-main .q-side {
+  min-height: 0; /* the frame alone fills the window (2026-12-25) */
 }
 .app-main .q-wordmark,
 .app-main .rq-mark,
@@ -674,9 +675,6 @@
   min-height: 48px;
   background: transparent;
   border-bottom: 1px solid var(--desk-rule);
-}
-.app-main .q-side {
-  min-height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top) - 49px);
 }
 .app-main .rq-sub,
 .app-main .rq-why-slot {

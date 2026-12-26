@@ -195,7 +195,7 @@ export function accessLevelCopy(level: MetaAccessLevel, facebookLogin = false): 
 
 /** Said beside every consent: connecting proves and records; it publishes nothing. */
 export const NOTHING_SENT_YET =
-  "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item, and publishing through ScaleX isn't switched on yet.";
+  "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item.";
 
 /** Said beside disconnect: SYB's side forgets; Meta's side is the owner's to revoke. */
 export const DISCONNECT_NOTE =

@@ -2787,9 +2787,10 @@
         "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada.",
         "generic": "El inicio de sesión con Facebook no ha terminado. No se ha conectado nada."
       },
-      "nothingSent": "Al conectar se comprueba el token y se registra su consentimiento. No se publica ni se cambia nada sin su aprobación de cada elemento, y la publicación a través de ScaleX todavía no está activada.",
+      "nothingSent": "Al conectar se comprueba el token y se registra su consentimiento. No se publica ni se cambia nada sin su aprobación de cada elemento.",
       "nothingSentShop": "Al conectar se comprueba el token y se registra su consentimiento. No cambia nada en su tienda sin su aprobación de cada cambio.",
       "disconnectNote": "Al desconectar se elimina aquí el token al instante. No revoca nada por parte de Meta: para retirar allí los permisos, quite la aplicación de la configuración de su negocio.",
+      "disconnectNoteShop": "Al desconectar se elimina aquí el token al instante. Para retirar también el permiso en Shopify, desinstale la aplicación en el panel de control de Shopify.",
       "access": {
         "label": "Nivel de acceso de Meta · {level}",
         "standard": {
@@ -3150,7 +3151,7 @@
       "typeToConfirm": "Para confirmar, escriba <b>{phrase}</b>",
       "opening": "Abriendo TikTok…",
       "signIn": "Iniciar sesión con TikTok y permitir estos",
-      "nothingWritten": "Al conectar, se registra su consentimiento y se leen sus campañas una vez al día. Nada cambia en TikTok hasta que usted haya aprobado una propuesta, y los cambios en anuncios de TikTok siguen desactivados hasta que termine la prueba desatendida de dos semanas.",
+      "nothingWritten": "Al conectar, se registra su consentimiento y se leen sus campañas una vez al día. Nada cambia en TikTok hasta que usted haya aprobado una propuesta.",
       "access": {
         "title": "El acceso, con claridad",
         "check": "TikTok revisa cada app de desarrollador antes de que funcione el inicio de sesión con ella, normalmente en dos o tres días laborables. Hasta que la app de ScaleX lo supere, TikTok rechaza el inicio de sesión, y ScaleX lo dice.",
@@ -3233,7 +3234,7 @@
       "managerNote": "una cuenta de gestor: ScaleX conecta la propia cuenta publicitaria",
       "connectAccount": "Conectar esta cuenta publicitaria",
       "signIn": "Iniciar sesión con Google y permitir Google Ads",
-      "nothingWritten": "Al conectar se registra su consentimiento y ScaleX lee su gasto una vez al día. Nada cambia en Google Ads hasta que una propuesta esté aprobada por usted, y los cambios siguen desactivados hasta que termine la prueba de dos semanas de ScaleX con cambios reales.",
+      "nothingWritten": "Al conectar se registra su consentimiento y ScaleX lee su gasto una vez al día. Nada cambia en Google Ads hasta que una propuesta esté aprobada por usted.",
       "reason": {
         "unavailable": "Google Ads aún no está configurado.",
         "already_connected": "Google Ads ya está conectado. Revóquelo primero para conectar otra cuenta.",
@@ -7918,9 +7919,9 @@
       "dh": "{d} d {h} h"
     },
     "sending": {
-      "adRun": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: una ejecución de prueba antes de cada parte y, después, la campaña, el conjunto de anuncios, la creatividad y el anuncio, uno tras otro, todos en pausa y comprobados de nuevo frente a sus límites. La parada de emergencia lo detiene entre dos pasos cualesquiera. Los cambios en anuncios de Meta siguen desactivados hasta que termine la prueba de dos semanas sin supervisión; hasta entonces, espera aprobado.",
-      "goLive": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: se activan el anuncio, después su conjunto de anuncios y después la campaña, cada uno con una ejecución de prueba previa y comprobado de nuevo frente a su tope. Los cambios en anuncios de Meta siguen desactivados hasta que termine la prueba de dos semanas sin supervisión; hasta entonces, espera aprobado.",
-      "adChange": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: primero una ejecución de prueba y después el cambio, comprobado de nuevo frente a sus límites. Los cambios en anuncios de Meta siguen desactivados hasta que termine la prueba de dos semanas sin supervisión; hasta entonces, espera aprobado.",
+      "adRun": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: una ejecución de prueba antes de cada parte y, después, la campaña, el conjunto de anuncios, la creatividad y el anuncio, uno tras otro, todos en pausa y comprobados de nuevo frente a sus límites. La parada de emergencia lo detiene entre dos pasos cualesquiera.",
+      "goLive": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: se activan el anuncio, después su conjunto de anuncios y después la campaña, cada uno con una ejecución de prueba previa y comprobado de nuevo frente a su tope.",
+      "adChange": "Una vez aprobado, pasa a Meta en la próxima ejecución programada: primero una ejecución de prueba y después el cambio, comprobado de nuevo frente a sus límites.",
       "bundleShop": "Al aprobarla, queda registrado su sí. No cambio su tienda, sus precios ni su proceso de pago: es usted quien configura el par de productos.",
       "bundleBookings": "Al aprobarla, queda registrado su sí. No cambio su sistema de reservas ni sus precios: es usted quien ofrece el par.",
       "segment": "No se envía nada al aprobar. Aprobarla me permite redactar el correo; no se envía nada hasta que usted apruebe el correo terminado, y entonces se vuelve a comprobar el consentimiento de cada destinatario en el momento en que sale.",

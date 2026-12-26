@@ -2787,9 +2787,10 @@
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Facebook sign-in didn't finish. Nothing was connected."
       },
-      "nothingSent": "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item, and publishing through ScaleX isn't switched on yet.",
+      "nothingSent": "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item.",
       "nothingSentShop": "Connecting proves the token and records your consent. Nothing in your shop changes until you approve each item.",
       "disconnectNote": "Disconnecting deletes the token here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.",
+      "disconnectNoteShop": "Disconnecting deletes the token here at once. To take the permission back at Shopify too, uninstall the app in your Shopify admin.",
       "access": {
         "label": "Meta access level · {level}",
         "standard": {
@@ -3150,7 +3151,7 @@
       "typeToConfirm": "To confirm, type <b>{phrase}</b>",
       "opening": "Opening TikTok…",
       "signIn": "Sign in with TikTok and allow these",
-      "nothingWritten": "Connecting records your consent and reads your campaigns once a day. Nothing changes on TikTok until you approve a proposal, and TikTok ad changes stay switched off until the two-week unattended test completes.",
+      "nothingWritten": "Connecting records your consent and reads your campaigns once a day. Nothing changes on TikTok until you approve a proposal.",
       "access": {
         "title": "Access, plainly",
         "check": "TikTok checks every developer app before sign-ins with it work, usually within two to three working days. Until ScaleX's app has passed, TikTok refuses the sign-in, and ScaleX says so.",
@@ -3233,7 +3234,7 @@
       "managerNote": "a manager account: ScaleX connects the ad account itself",
       "connectAccount": "Connect this ad account",
       "signIn": "Sign in with Google and allow Google Ads",
-      "nothingWritten": "Connecting records your consent and reads your spend once a day. Nothing changes on Google Ads until you approve a proposal, and changes stay switched off until ScaleX's two-week real-write test is complete.",
+      "nothingWritten": "Connecting records your consent and reads your spend once a day. Nothing changes on Google Ads until you approve a proposal.",
       "reason": {
         "unavailable": "Google Ads isn't set up yet.",
         "already_connected": "Google Ads is already connected. Revoke it first to connect another account.",
@@ -7918,9 +7919,9 @@
       "dh": "{d} d {h} h"
     },
     "sending": {
-      "adRun": "Approved, it goes to Meta on the next scheduled run: a dry run before each part, then the campaign, ad set, creative and ad, one after another, all paused and re-checked against your limits. The emergency stop halts it between any two. Meta ad changes stay switched off until the two-week unattended test completes; until then it waits, approved.",
-      "goLive": "Approved, it goes to Meta on the next scheduled run: the ad, then its ad set, then the campaign are switched on, each with a dry run first, re-checked against your ceiling. Meta ad changes stay switched off until the two-week unattended test completes; until then it waits, approved.",
-      "adChange": "Approved, it goes to Meta on the next scheduled run: a dry run first, then the change, re-checked against your limits. Meta ad changes stay switched off until the two-week unattended test completes; until then it waits, approved.",
+      "adRun": "Approved, it goes to Meta on the next scheduled run: a dry run before each part, then the campaign, ad set, creative and ad, one after another, all paused and re-checked against your limits. The emergency stop halts it between any two.",
+      "goLive": "Approved, it goes to Meta on the next scheduled run: the ad, then its ad set, then the campaign are switched on, each with a dry run first, re-checked against your ceiling.",
+      "adChange": "Approved, it goes to Meta on the next scheduled run: a dry run first, then the change, re-checked against your limits.",
       "bundleShop": "Approving records your yes. I don't change your shop, your prices or your checkout: you set the pair up yourself.",
       "bundleBookings": "Approving records your yes. I don't change your booking system or your prices: you offer the pair yourself.",
       "segment": "Nothing sends on approval. Approving lets me draft the email; nothing sends until you approve the finished email itself, and then every recipient's consent is checked again at the moment it goes.",

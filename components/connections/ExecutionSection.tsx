@@ -753,7 +753,7 @@ export function ExecutionSection({
                 {c !== null && (
                   <ConnectedWrite
                     c={c}
-                    note={t("disconnectNote")}
+                    note={t(shop ? "disconnectNoteShop" : "disconnectNote")}
                     tierNote={
                       view.ads_access_note
                         ? tierNote(t, percent(ADS_TIER_FIGURES.pauseAt, locale))

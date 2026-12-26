@@ -37,10 +37,14 @@ export interface QueueWords {
 }
 const QW = (): QueueWords => ({ tr: englishTr("queueWords"), locale: "en" });
 
+/** What ad proposals added before 2026-12-26: that changes were switched off, which they no longer are. */
+const ONCE_OFF =
+  / (?:TikTok ad|Google Ads|Meta ad) changes stay switched off until the two-week unattended test completes; until then it waits, approved\.$/;
+
 /** Pure: a proposal's stored sending sentence in the reader's language; as stored otherwise. */
 export function sendingWords(text: string, w: QueueWords = QW()): string {
   if (w.locale === "en") return text;
-  return readStored(text, "queueWords.sending", (k, v) => w.tr(`sending.${k}`, v));
+  return readStored(text.replace(ONCE_OFF, ""), "queueWords.sending", (k, v) => w.tr(`sending.${k}`, v));
 }
 
 /** The English words an ad proposal lists in detail.creates, by their key. */

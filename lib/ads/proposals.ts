@@ -743,10 +743,10 @@ async function recordAdChange(
         execute_on_approval: true,
         sending:
           platform === "tiktok"
-            ? "Approved, it goes to TikTok on the next scheduled run: the campaign is read again first, then the change is made, re-checked against your limits. TikTok ad changes stay switched off until the two-week unattended test completes; until then it waits, approved."
+            ? "Approved, it goes to TikTok on the next scheduled run: the campaign is read again first, then the change is made, re-checked against your limits."
             : platform === "google"
-              ? "Approved, it goes to Google Ads on the next scheduled run: a dry run first, then the change, re-checked against your limits. Google Ads changes stay switched off until the two-week unattended test completes; until then it waits, approved."
-              : "Approved, it goes to Meta on the next scheduled run: a dry run first, then the change, re-checked against your limits. Meta ad changes stay switched off until the two-week unattended test completes; until then it waits, approved.",
+              ? "Approved, it goes to Google Ads on the next scheduled run: a dry run first, then the change, re-checked against your limits."
+              : "Approved, it goes to Meta on the next scheduled run: a dry run first, then the change, re-checked against your limits.",
         manual_limits: verdict.manual.map((l) => l.quote),
         ...(simulation ? { requested_from: "simulator" } : {}),
       },

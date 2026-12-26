@@ -2787,9 +2787,10 @@
         "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
         "generic": "Die Facebook-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
       },
-      "nothingSent": "Das Verbinden prüft das Token und erfasst Ihre Einwilligung. Nichts wird veröffentlicht oder geändert, bevor Sie jedes einzelne Element freigeben, und das Veröffentlichen über ScaleX ist noch nicht eingeschaltet.",
+      "nothingSent": "Das Verbinden prüft das Token und erfasst Ihre Einwilligung. Nichts wird veröffentlicht oder geändert, bevor Sie jedes einzelne Element freigeben.",
       "nothingSentShop": "Das Verbinden prüft das Token und erfasst Ihre Einwilligung. In Ihrem Shop ändert sich nichts, bevor Sie jede einzelne Änderung freigeben.",
       "disconnectNote": "Das Trennen löscht das Token hier sofort. Bei Meta wird dadurch nichts widerrufen: Um die Berechtigungen dort zu entziehen, entfernen Sie die App aus Ihren Unternehmenseinstellungen.",
+      "disconnectNoteShop": "Das Trennen löscht das Token hier sofort. Um die Berechtigung auch bei Shopify zurückzunehmen, deinstallieren Sie die App in Ihrem Shopify-Adminbereich.",
       "access": {
         "label": "Meta-Zugriffsstufe · {level}",
         "standard": {
@@ -3150,7 +3151,7 @@
       "typeToConfirm": "Geben Sie zur Bestätigung <b>{phrase}</b> ein",
       "opening": "TikTok wird geöffnet…",
       "signIn": "Bei TikTok anmelden und diese erlauben",
-      "nothingWritten": "Beim Verbinden wird Ihre Einwilligung festgehalten, und Ihre Kampagnen werden einmal täglich gelesen. Bei TikTok ändert sich nichts, bis Sie einen Vorschlag freigeben, und Änderungen an TikTok-Anzeigen bleiben ausgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist.",
+      "nothingWritten": "Beim Verbinden wird Ihre Einwilligung festgehalten, und Ihre Kampagnen werden einmal täglich gelesen. Bei TikTok ändert sich nichts, bis Sie einen Vorschlag freigeben.",
       "access": {
         "title": "Zugang, offen gesagt",
         "check": "TikTok prüft jede Entwickler-App, bevor Anmeldungen damit funktionieren, meist innerhalb von zwei bis drei Werktagen. Bis die App von ScaleX bestanden hat, lehnt TikTok die Anmeldung ab, und ScaleX sagt das.",
@@ -3233,7 +3234,7 @@
       "managerNote": "ein Manager-Konto: ScaleX verbindet das Werbekonto selbst",
       "connectAccount": "Dieses Werbekonto verbinden",
       "signIn": "Bei Google anmelden und Google Ads erlauben",
-      "nothingWritten": "Beim Verbinden wird Ihre Einwilligung erfasst, und ScaleX liest Ihre Ausgaben einmal am Tag. Bei Google Ads ändert sich nichts, bis Sie einen Vorschlag freigeben, und Änderungen bleiben ausgeschaltet, bis ScaleX’ zweiwöchiger Test für echte Änderungen abgeschlossen ist.",
+      "nothingWritten": "Beim Verbinden wird Ihre Einwilligung erfasst, und ScaleX liest Ihre Ausgaben einmal am Tag. Bei Google Ads ändert sich nichts, bis Sie einen Vorschlag freigeben.",
       "reason": {
         "unavailable": "Google Ads ist noch nicht eingerichtet.",
         "already_connected": "Google Ads ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes Konto zu verbinden.",
@@ -7918,9 +7919,9 @@
       "dh": "{d} Tg. {h} h"
     },
     "sending": {
-      "adRun": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: vor jedem Teil ein Probelauf, dann Kampagne, Anzeigengruppe, Creative und Anzeige nacheinander, alle pausiert und erneut gegen Ihre Grenzen geprüft. Der Notstopp kann ihn zwischen zwei beliebigen Schritten anhalten. Änderungen an Meta-Anzeigen bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; bis dahin wartet er, freigegeben.",
-      "goLive": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: die Anzeige, dann ihre Anzeigengruppe, dann die Kampagne werden eingeschaltet, jeweils zuerst mit einem Probelauf und erneut gegen Ihre Obergrenze geprüft. Änderungen an Meta-Anzeigen bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; bis dahin wartet er, freigegeben.",
-      "adChange": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: zuerst ein Probelauf, dann die Änderung, erneut gegen Ihre Grenzen geprüft. Änderungen an Meta-Anzeigen bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; bis dahin wartet er, freigegeben.",
+      "adRun": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: vor jedem Teil ein Probelauf, dann Kampagne, Anzeigengruppe, Creative und Anzeige nacheinander, alle pausiert und erneut gegen Ihre Grenzen geprüft. Der Notstopp kann ihn zwischen zwei beliebigen Schritten anhalten.",
+      "goLive": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: die Anzeige, dann ihre Anzeigengruppe, dann die Kampagne werden eingeschaltet, jeweils zuerst mit einem Probelauf und erneut gegen Ihre Obergrenze geprüft.",
+      "adChange": "Nach der Freigabe geht er beim nächsten geplanten Lauf an Meta: zuerst ein Probelauf, dann die Änderung, erneut gegen Ihre Grenzen geprüft.",
       "bundleShop": "Die Freigabe hält Ihr Ja fest. Ich ändere weder Ihren Shop noch Ihre Preise noch Ihren Checkout: Das Paar richten Sie selbst ein.",
       "bundleBookings": "Die Freigabe hält Ihr Ja fest. Ich ändere weder Ihr Buchungssystem noch Ihre Preise: Das Paar bieten Sie selbst an.",
       "segment": "Bei der Freigabe wird nichts gesendet. Mit der Freigabe darf ich die E-Mail entwerfen; nichts wird gesendet, bis Sie die fertige E-Mail selbst freigeben, und dann wird die Einwilligung jeder Person auf der Empfängerliste im Moment des Versands erneut geprüft.",

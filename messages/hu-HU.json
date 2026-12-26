@@ -2787,9 +2787,10 @@
         "internal": "Hiba történt a mi oldalunkon. Semmi sem lett összekapcsolva.",
         "generic": "A Facebookos bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       },
-      "nothingSent": "Az összekapcsolás igazolja a tokent, és rögzíti a hozzájárulását. Az egyes elemek jóváhagyása előtt semmi sem kerül közzétételre és semmi sem változik, a ScaleX-en keresztüli közzététel pedig még nincs bekapcsolva.",
+      "nothingSent": "Az összekapcsolás igazolja a tokent, és rögzíti a hozzájárulását. Az egyes elemek jóváhagyása előtt semmi sem kerül közzétételre és semmi sem változik.",
       "nothingSentShop": "Az összekapcsolás igazolja a tokent, és rögzíti a hozzájárulását. A boltjában csak az változik, amit Ön egyenként jóváhagy.",
       "disconnectNote": "A leválasztás azonnal törli itt a tokent. A Meta oldalán semmit sem von vissza: az ottani engedélyek visszavonásához távolítsa el az alkalmazást az üzleti beállításaiból.",
+      "disconnectNoteShop": "A leválasztás azonnal törli itt a tokent. Ha a Shopifyban is vissza szeretné vonni az engedélyt, távolítsa el az alkalmazást a Shopify adminfelületén.",
       "access": {
         "label": "Meta-hozzáférési szint · {level}",
         "standard": {
@@ -3150,7 +3151,7 @@
       "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
       "opening": "A TikTok megnyitása…",
       "signIn": "Bejelentkezés a TikTokkal, és ezek engedélyezése",
-      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és naponta egyszer beolvassa a kampányait. A TikTokon semmi sem változik egy javaslat jóváhagyása nélkül, és a TikTok-hirdetések módosítása kikapcsolva marad, amíg a kéthetes felügyelet nélküli teszt be nem fejeződik.",
+      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és naponta egyszer beolvassa a kampányait. A TikTokon semmi sem változik egy javaslat jóváhagyása nélkül.",
       "access": {
         "title": "A hozzáférés, őszintén",
         "check": "A TikTok minden fejlesztői alkalmazást ellenőriz, mielőtt a bejelentkezés működne vele, általában két-három munkanapon belül. Amíg a ScaleX alkalmazása át nem megy rajta, a TikTok elutasítja a bejelentkezést, és a ScaleX ezt meg is mondja.",
@@ -3233,7 +3234,7 @@
       "managerNote": "menedzserfiók: a ScaleX magát a hirdetési fiókot kapcsolja össze",
       "connectAccount": "Ennek a hirdetési fióknak az összekapcsolása",
       "signIn": "Bejelentkezés a Google-lel és a Google Ads engedélyezése",
-      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer olvassa a költését. A Google Ads-ben semmi sem változik egy javaslat jóváhagyása előtt, és a módosítások kikapcsolva maradnak, amíg a ScaleX kéthetes, valódi módosításokra vonatkozó tesztje véget nem ér.",
+      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer olvassa a költését. A Google Ads-ben semmi sem változik egy javaslat jóváhagyása előtt.",
       "reason": {
         "unavailable": "A Google Ads még nincs beállítva.",
         "already_connected": "A Google Ads már össze van kapcsolva. Másik fiók összekapcsolásához előbb vonja vissza.",
@@ -7918,9 +7919,9 @@
       "dh": "{d} nap {h} óra"
     },
     "sending": {
-      "adRun": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: minden rész előtt próbafuttatás, majd egymás után a kampány, a hirdetéssorozat, a kreatív és a hirdetés, mind szüneteltetve, és mindegyiket újra összevetem a korlátaival. A vészleállító bármely kettő között megállítja. A Meta-hirdetések módosítása kikapcsolva marad, amíg a kéthetes, felügyelet nélküli teszt be nem fejeződik; addig jóváhagyva várakozik.",
-      "goLive": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: bekapcsolom a hirdetést, majd a hirdetéssorozatát, végül a kampányt, mindegyiket előbb próbafuttatással, újra összevetve a felső korlátjával. A Meta-hirdetések módosítása kikapcsolva marad, amíg a kéthetes, felügyelet nélküli teszt be nem fejeződik; addig jóváhagyva várakozik.",
-      "adChange": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: először próbafuttatás, aztán a módosítás, újra összevetve a korlátaival. A Meta-hirdetések módosítása kikapcsolva marad, amíg a kéthetes, felügyelet nélküli teszt be nem fejeződik; addig jóváhagyva várakozik.",
+      "adRun": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: minden rész előtt próbafuttatás, majd egymás után a kampány, a hirdetéssorozat, a kreatív és a hirdetés, mind szüneteltetve, és mindegyiket újra összevetem a korlátaival. A vészleállító bármely kettő között megállítja.",
+      "goLive": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: bekapcsolom a hirdetést, majd a hirdetéssorozatát, végül a kampányt, mindegyiket előbb próbafuttatással, újra összevetve a felső korlátjával.",
+      "adChange": "Jóváhagyás után a következő ütemezett futáskor kerül a Metához: először próbafuttatás, aztán a módosítás, újra összevetve a korlátaival.",
       "bundleShop": "A jóváhagyás az Ön igenjét rögzíti. Nem módosítom a webáruházát, az árait vagy a pénztárfolyamatát: a párosítást Ön állítja be.",
       "bundleBookings": "A jóváhagyás az Ön igenjét rögzíti. Nem módosítom a foglalási rendszerét vagy az árait: a párosítást Ön kínálja.",
       "segment": "A jóváhagyással semmi sem megy ki. A jóváhagyás után megírhatom az e-mail tervezetét; semmi sem megy ki a kész e-mail jóváhagyásáig, és akkor is minden címzett hozzájárulását újra ellenőrzöm a küldés pillanatában.",

@@ -2787,9 +2787,10 @@
         "internal": "Une erreur s’est produite de notre côté. Rien n’a été connecté.",
         "generic": "La connexion avec Facebook n’a pas abouti. Rien n’a été connecté."
       },
-      "nothingSent": "La connexion vérifie le jeton et enregistre votre consentement. Rien n’est publié ni modifié tant que vous n’avez pas validé chaque élément, et la publication via ScaleX n’est pas encore activée.",
+      "nothingSent": "La connexion vérifie le jeton et enregistre votre consentement. Rien n’est publié ni modifié tant que vous n’avez pas validé chaque élément.",
       "nothingSentShop": "La connexion vérifie le jeton et enregistre votre consentement. Rien ne change dans votre boutique tant que vous n’avez pas validé chaque modification.",
       "disconnectNote": "La déconnexion supprime immédiatement le jeton ici. Elle ne révoque rien du côté de Meta : pour y retirer les autorisations, supprimez l’application des paramètres de votre entreprise.",
+      "disconnectNoteShop": "La déconnexion supprime immédiatement le jeton ici. Pour retirer aussi l’autorisation chez Shopify, désinstallez l’application dans votre interface administrateur Shopify.",
       "access": {
         "label": "Niveau d’accès Meta · {level}",
         "standard": {
@@ -3150,7 +3151,7 @@
       "typeToConfirm": "Pour confirmer, saisissez <b>{phrase}</b>",
       "opening": "Ouverture de TikTok…",
       "signIn": "Se connecter avec TikTok et autoriser ces accès",
-      "nothingWritten": "Connecter enregistre votre consentement et lit vos campagnes une fois par jour. Rien ne change sur TikTok tant que vous n’avez pas validé une proposition, et les changements de publicités TikTok restent désactivés jusqu’à la fin du test sans surveillance de deux semaines.",
+      "nothingWritten": "Connecter enregistre votre consentement et lit vos campagnes une fois par jour. Rien ne change sur TikTok tant que vous n’avez pas validé une proposition.",
       "access": {
         "title": "L’accès, sans détour",
         "check": "TikTok examine chaque application de développeur avant que la connexion fonctionne avec elle, en général sous deux à trois jours ouvrés. Tant que l’application de ScaleX n’est pas acceptée, TikTok refuse la connexion, et ScaleX le dit.",
@@ -3233,7 +3234,7 @@
       "managerNote": "un compte gestionnaire : ScaleX connecte le compte publicitaire lui-même",
       "connectAccount": "Connecter ce compte publicitaire",
       "signIn": "Se connecter avec Google et autoriser Google Ads",
-      "nothingWritten": "Connecter enregistre votre consentement, et ScaleX lit vos dépenses une fois par jour. Rien ne change sur Google Ads tant que vous ne validez pas une proposition, et les modifications restent désactivées jusqu’à la fin du test de deux semaines de ScaleX sur les vraies modifications.",
+      "nothingWritten": "Connecter enregistre votre consentement, et ScaleX lit vos dépenses une fois par jour. Rien ne change sur Google Ads tant que vous ne validez pas une proposition.",
       "reason": {
         "unavailable": "Google Ads n’est pas encore configuré.",
         "already_connected": "Google Ads est déjà connecté. Révoquez-le d’abord pour connecter un autre compte.",
@@ -7918,9 +7919,9 @@
       "dh": "{d} j {h} h"
     },
     "sending": {
-      "adRun": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : un essai à blanc avant chaque élément, puis la campagne, l’ensemble de publicités, la création et la publicité, l’un après l’autre, tous en pause et revérifiés au regard de vos limites. L’arrêt d’urgence peut l’interrompre entre deux étapes. Les modifications de publicités Meta restent désactivées jusqu’à la fin du test de deux semaines sans surveillance ; d’ici là, elle attend, validée.",
-      "goLive": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : la publicité, puis son ensemble de publicités, puis la campagne sont activés, chacun après un essai à blanc, revérifié au regard de votre plafond. Les modifications de publicités Meta restent désactivées jusqu’à la fin du test de deux semaines sans surveillance ; d’ici là, elle attend, validée.",
-      "adChange": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : d’abord un essai à blanc, puis la modification, revérifiée au regard de vos limites. Les modifications de publicités Meta restent désactivées jusqu’à la fin du test de deux semaines sans surveillance ; d’ici là, elle attend, validée.",
+      "adRun": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : un essai à blanc avant chaque élément, puis la campagne, l’ensemble de publicités, la création et la publicité, l’un après l’autre, tous en pause et revérifiés au regard de vos limites. L’arrêt d’urgence peut l’interrompre entre deux étapes.",
+      "goLive": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : la publicité, puis son ensemble de publicités, puis la campagne sont activés, chacun après un essai à blanc, revérifié au regard de votre plafond.",
+      "adChange": "Une fois validée, elle part chez Meta lors de la prochaine exécution planifiée : d’abord un essai à blanc, puis la modification, revérifiée au regard de vos limites.",
       "bundleShop": "Valider enregistre votre oui. Je ne modifie ni votre boutique, ni vos prix, ni votre page de paiement : c’est vous qui mettez la paire en place.",
       "bundleBookings": "Valider enregistre votre oui. Je ne modifie ni votre système de réservation ni vos prix : c’est vous qui proposez la paire.",
       "segment": "Rien n’est envoyé à la validation. Valider me permet de rédiger l’e-mail ; rien ne part tant que vous n’avez pas validé l’e-mail terminé lui-même, et le consentement de chaque destinataire est alors vérifié de nouveau au moment de l’envoi.",
