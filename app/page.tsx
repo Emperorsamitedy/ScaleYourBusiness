@@ -24,5 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  return <LandingV2 prices={await landingV2Prices()} />;
+  // Keyed by language: the motion code writes the drawn screens' words once, when
+  // the page mounts, so the corner switch has to give it a fresh page.
+  return <LandingV2 key={await requestLocale()} prices={await landingV2Prices()} />;
 }

@@ -10912,6 +10912,8 @@
     "meta": {
       "title": "Kostenloser Check"
     },
+    "back": "Zurück zur Startseite",
+    "rateNote": "Umgerechnet zum Kurs der Europäischen Zentralbank vom {day}, gerundet.",
     "kicker": "Kostenloser Check · ohne Konto",
     "title": "Eine Zahl über dein Unternehmen, in drei Minuten",
     "intro": "Sechs Fragen. Kein Konto, nichts zu verbinden, nichts zu installieren. Du bekommst ein Leck mit seiner wahrscheinlichen Größe und siehst, wo du im Vergleich zu ähnlichen Unternehmen stehst.",
@@ -11898,7 +11900,7 @@
     },
     "hero": {
       "kicker": "Für Unternehmen jeder Größe",
-      "lede": "Ihr Marketing, Ihre Anzeigen und Ihre Website, für Sie erledigt. ScaleX findet, was Sie Geld kostet, sagt wie viel, und behebt es. Nichts ändert sich, bevor Sie auf Freigeben tippen, und jede Änderung lässt sich rückgängig machen.",
+      "lede": "Marketing, Anzeigen und Website, für Sie erledigt. ScaleX findet, was Sie Geld kostet und was mehr einbringen könnte, sagt wie viel, und setzt es um. Nichts ändert sich ohne Ihre Freigabe, und jede Änderung lässt sich rückgängig machen.",
       "run": "Mein Unternehmen kostenlos prüfen",
       "see": "So funktioniert es",
       "trust": "Nur Lesezugriff. Keine Passwörter. Nichts ändert sich ohne Sie.",
@@ -12051,12 +12053,12 @@
     },
     "s5": {
       "kicker": "Schritt {n}: Ergebnisse",
-      "lede": "Jede Kerze ist ein Verkaufstag. Das Bernstein darüber ist, was verloren ging. Scrollen Sie durch die letzten {days} Tage. Danach wird jede Prognose an dem geprüft, was wirklich passiert ist.",
+      "lede": "Jede Kerze ist ein Verkaufstag. Das Band darüber ist, was verloren ging. Scrollen Sie durch die letzten {days} Tage. Danach wird jede Prognose an dem geprüft, was wirklich passiert ist.",
       "marketView": "Ihre Verkäufe",
       "dayOf": "Tag {day} von {days}",
       "salesADay": "Verkäufe pro Tag · letzte {days} Tage",
       "slipped": "versickert",
-      "chartAria": "Kerzenchart der täglichen Verkäufe der letzten {days} Tage; das versickerte Geld ist in Bernstein darüber gezeichnet",
+      "chartAria": "Kerzenchart der täglichen Verkäufe der letzten {days} Tage; das versickerte Geld ist als Band darüber gezeichnet",
       "daysAgo": "vor {days} Tagen",
       "today": "heute",
       "open": "Eröffnung",

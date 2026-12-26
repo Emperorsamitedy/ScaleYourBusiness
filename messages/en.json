@@ -10912,6 +10912,8 @@
     "meta": {
       "title": "Free check"
     },
+    "back": "Back to the front page",
+    "rateNote": "Converted at the European Central Bank’s rate of {day}, rounded.",
     "kicker": "Free check · no account",
     "title": "One number about your business, in three minutes",
     "intro": "Six questions. No account, nothing to connect, nothing to install. You get one leak with its likely size, and how you compare with similar businesses.",
@@ -11898,7 +11900,7 @@
     },
     "hero": {
       "kicker": "For businesses of every size",
-      "lede": "Your marketing, ads and website, run for you. ScaleX finds what loses you money, says how much, and fixes it. Nothing changes until you press Approve, and you can undo any change.",
+      "lede": "Marketing, ads and website, run for you. ScaleX finds where you lose money and where you could earn more, says how much, and acts on it. Nothing changes until you approve, and you can undo it.",
       "run": "Check my business for free",
       "see": "See how it works",
       "trust": "Read-only. No passwords. Nothing changes without you.",
@@ -12051,12 +12053,12 @@
     },
     "s5": {
       "kicker": "Step {n}: results",
-      "lede": "Each candle is one day of sales. The amber above it is what slipped away. Scroll to run through the last {days} days. Then every forecast is checked against what really happened.",
+      "lede": "Each candle is one day of sales. The band above it is what slipped away. Scroll to run through the last {days} days. Then every forecast is checked against what really happened.",
       "marketView": "Your sales",
       "dayOf": "Day {day} of {days}",
       "salesADay": "Sales a day · last {days} days",
       "slipped": "slipped away",
-      "chartAria": "Candlestick chart of daily sales for the last {days} days, with the money that slipped away drawn above it in amber",
+      "chartAria": "Candlestick chart of daily sales for the last {days} days, with the money that slipped away drawn above it as a band",
       "daysAgo": "{days} days ago",
       "today": "today",
       "open": "Open",

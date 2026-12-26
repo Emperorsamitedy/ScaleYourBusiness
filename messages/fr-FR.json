@@ -10912,6 +10912,8 @@
     "meta": {
       "title": "Bilan gratuit"
     },
+    "back": "Retour à l’accueil",
+    "rateNote": "Converti au cours de la Banque centrale européenne du {day}, arrondi.",
     "kicker": "Bilan gratuit · sans compte",
     "title": "Un chiffre sur votre entreprise, en trois minutes",
     "intro": "Six questions. Pas de compte, rien à relier, rien à installer. Vous obtenez une fuite avec sa taille probable, et votre position face à des entreprises semblables.",
@@ -11898,7 +11900,7 @@
     },
     "hero": {
       "kicker": "Pour les entreprises de toute taille",
-      "lede": "Votre marketing, vos publicités et votre site web, pris en charge pour vous. ScaleX trouve ce qui vous fait perdre de l’argent, dit combien, et le corrige. Rien ne change tant que vous n’appuyez pas sur Valider, et chaque changement peut être annulé.",
+      "lede": "Marketing, publicités et site web, pris en charge pour vous. ScaleX trouve ce qui vous coûte de l’argent et ce qui pourrait en rapporter plus, dit combien, et s’en occupe. Rien ne change tant que vous n’avez pas validé, et chaque changement peut être annulé.",
       "run": "Vérifier mon entreprise gratuitement",
       "see": "Voir comment ça marche",
       "trust": "Lecture seule. Aucun mot de passe. Rien ne change sans vous.",
@@ -12051,12 +12053,12 @@
     },
     "s5": {
       "kicker": "Étape {n} : résultats",
-      "lede": "Chaque bougie est un jour de ventes. L’ambre au-dessus est ce qui s’est échappé. Faites défiler pour parcourir les {days} derniers jours. Ensuite, chaque prévision est vérifiée face à ce qui s’est vraiment passé.",
+      "lede": "Chaque bougie est un jour de ventes. La bande au-dessus est ce qui s’est échappé. Faites défiler pour parcourir les {days} derniers jours. Ensuite, chaque prévision est vérifiée face à ce qui s’est vraiment passé.",
       "marketView": "Vos ventes",
       "dayOf": "Jour {day} sur {days}",
       "salesADay": "Ventes par jour · {days} derniers jours",
       "slipped": "échappé",
-      "chartAria": "Graphique en chandeliers des ventes quotidiennes des {days} derniers jours, avec l’argent échappé tracé au-dessus en ambre",
+      "chartAria": "Graphique en chandeliers des ventes quotidiennes des {days} derniers jours, avec l’argent échappé tracé au-dessus en bande",
       "daysAgo": "il y a {days} jours",
       "today": "aujourd’hui",
       "open": "Ouverture",

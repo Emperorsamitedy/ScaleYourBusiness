@@ -7,32 +7,26 @@
    show since 2026-11-20.
    Everything is scoped under .lx, so nothing here reaches another screen. */
 .lx {
-  --ink: #0d1321;
-  --ink-0: #070b14;
-  --ink-2: #111a2b;
-  --line: #22304a;
-  --line-2: #2e3d5a;
-  --fg: #f4f6fa;
-  --fg-2: #aeb6c4;
-  --fg-3: #7d8799;
-  --acc: #00a86b;
-  --hi: #2bd594;
-  --amb: #f5a623;
-  --paper: #ffffff;
-  --inset: #eef1f5;
-  --p-ink: #0d1321;
-  --p-ink-2: #4a5263;
-  --p-line: #d5dae2;
-  --p-rule: #7a8494;
-  --ok: #00754a;
-  --ok-band: #cdeedf;
-  --drift: #683d00;
-  --drift-band: #fbe9c8;
-  --alarm: #8c1713;
-  --alarm-band: #f8dcda;
-  --low: #36495f;
-  --low-band: #e3e9f0;
-  --marker: #f7e26b;
+  /* The dashboard's own colours (app/sheet.css; the owner's team, 2026-12-25:
+     the landing page in the dashboard's green). Paper, inset, ok, drift,
+     alarm, low and marker are read straight from there, so the page and the
+     app cannot drift apart; these are the page's names for the rest. */
+  --ink: var(--desk);
+  --ink-0: var(--masthead);
+  --line: var(--desk-rule);
+  --fg: var(--desk-ink);
+  --fg-2: var(--desk-ink-2);
+  --fg-3: #9fb3a7; /* 8.0:1 on the masthead */
+  --acc: var(--ok); /* on paper */
+  --hi: var(--settled); /* the same green, on the desk */
+  --amb: color-mix(in srgb, var(--drift) 42%, var(--paper));
+  --p-ink: var(--sheet-ink);
+  --p-ink-2: var(--sheet-ink-2);
+  --p-line: var(--rule-soft);
+  --p-rule: var(--rule);
+  --drift-band: color-mix(in srgb, var(--drift) 16%, var(--paper));
+  --alarm-band: color-mix(in srgb, var(--alarm) 13%, var(--paper));
+  --low-band: color-mix(in srgb, var(--low) 13%, var(--paper));
   --f-disp: var(--f-display);
   --f-sans: var(--f-prose);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -127,8 +121,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 50% 45%,
-    rgba(7, 11, 20, 0.2) 30%,
-    rgba(7, 11, 20, 0.82) 100%
+    rgba(14, 26, 19, 0.2) 30%,
+    rgba(14, 26, 19, 0.82) 100%
   );
 }
 .lx .shade::after {
@@ -183,7 +177,7 @@
   transform: none;
 }
 .lx .rail:hover {
-  background: rgba(7, 11, 20, 0.86);
+  background: rgba(14, 26, 19, 0.86);
   padding: 12px 14px 12px 0;
   margin-left: 0;
 }
@@ -203,7 +197,7 @@
   left: 0;
   right: 0;
   z-index: 60;
-  background: linear-gradient(rgba(7, 11, 20, 0.88), rgba(7, 11, 20, 0));
+  background: linear-gradient(rgba(14, 26, 19, 0.88), rgba(14, 26, 19, 0));
 }
 .lx .hd .in {
   display: flex;
@@ -241,29 +235,45 @@
   font-size: 15.5px;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid rgba(244, 246, 250, 0.7);
+  border: 1px solid rgba(234, 242, 237, 0.7);
   color: var(--fg);
-  background: rgba(7, 11, 20, 0.45);
+  background: rgba(14, 26, 19, 0.45);
   border-radius: 4px;
+  text-shadow: none; /* the copy's shadow is for words on the film, not on a button */
   cursor: pointer;
   transition:
     background 0.15s,
     color 0.15s,
     border-color 0.15s;
 }
-.lx .btn:hover {
+/* Fill and ink always change together, here and nowhere else: a more exact
+   rule that sets only one of them at rest (the hero's second button did)
+   outranks the hover and leaves dark words on a dark ground. */
+.lx .btn:hover,
+.lx .btn:active {
   background: var(--fg);
+  border-color: var(--fg);
   color: var(--ink);
 }
+/* the first way in: the dashboard's own first button on the desk, paper and ink */
 .lx .btn.go {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: #03120b;
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--ink);
 }
-.lx .btn.go:hover {
-  background: var(--hi);
-  border-color: var(--hi);
-  color: #03120b;
+.lx .btn.go:hover,
+.lx .btn.go:active {
+  background: var(--ok-band);
+  border-color: var(--ok-band);
+  color: var(--ink);
+}
+.lx :is(a, .btn, summary):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.lx .win :is(button, select, input):focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 2px;
 }
 .lx .btn.sm {
   min-height: 40px;
@@ -284,9 +294,21 @@
   padding-left: max(24px, env(safe-area-inset-left, 0px));
   padding-right: max(24px, env(safe-area-inset-right, 0px));
 }
+/* A pinned section (the check, the chart): what is pinned stops in the
+   middle of the screen, the page scrolls on by --travel, and it leaves.
+   The motion code reads how far it has been held (0 to 1) from the page
+   itself, so the count starts when it stops and ends when it leaves, on
+   every screen. --pin-h is its measured height; svh, so a phone's address
+   bar coming and going moves nothing. */
 .lx .s.tall {
-  min-height: 170vh;
-  align-items: start;
+  --travel: max(640px, 100svh);
+  display: block;
+  min-height: 0;
+}
+.lx.js .s.tall::after {
+  content: "";
+  display: block;
+  height: var(--travel);
 }
 .lx .s .in {
   width: 100%;
@@ -309,14 +331,14 @@
   gap: 22px;
   max-width: 540px;
   position: relative;
-  text-shadow: 0 2px 18px rgba(7, 11, 20, 0.95);
+  text-shadow: 0 2px 18px rgba(14, 26, 19, 0.95);
 }
 .lx .copy::before {
   content: "";
   position: absolute;
   inset: -48px -64px;
   z-index: -1;
-  background: radial-gradient(ellipse at 45% 50%, rgba(7, 11, 20, 0.8), rgba(7, 11, 20, 0) 70%);
+  background: radial-gradient(ellipse at 45% 50%, rgba(14, 26, 19, 0.8), rgba(14, 26, 19, 0) 70%);
   pointer-events: none;
 }
 .lx .copy h2 {
@@ -333,12 +355,15 @@
 }
 .lx .copy p.lede {
   font-size: 18px;
-  color: #c6cdd9;
+  color: var(--fg-2);
   max-width: 46ch;
 }
-.lx .stickyin {
+.lx.js .stickyin {
   position: sticky;
-  top: max(110px, calc(50vh - 290px));
+  top: min(
+    max(88px, calc((100svh - var(--pin-h, 480px)) / 2)),
+    calc(100svh - var(--pin-h, 480px) - 16px)
+  );
 }
 .lx .hero {
   align-items: stretch;
@@ -393,7 +418,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #080c16;
+  background: var(--masthead);
   color: var(--fg);
   padding: 9px 14px;
   border-bottom: 2px solid var(--acc);
@@ -518,7 +543,7 @@
   min-height: 46px;
   padding: 0 16px;
   background: var(--p-ink);
-  color: #fff;
+  color: var(--paper);
   border: 0;
   border-radius: 3px;
   font-size: 14.5px;
@@ -589,30 +614,20 @@
   width: 0;
   background: var(--acc);
 }
-.lx .tabs button.past i {
-  width: 100%;
-}
-.lx .tabs button.on i {
-  animation: lx-fill var(--dur, 4000ms) linear forwards;
-}
-@keyframes lx-fill {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
+/* The five steps lie on one another, so the panel is as tall as its tallest
+   in the reader's language: nothing is cut off, and it never changes height. */
 .lx .scenes {
   position: relative;
-  height: 286px;
+  display: grid;
   overflow: hidden;
 }
 .lx .scene {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
   padding: 14px 18px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   align-content: start;
   opacity: 0;
@@ -626,32 +641,41 @@
   visibility: visible;
   transition: opacity 0.35s;
 }
-.lx .scene .st {
-  opacity: 0;
-  transform: translateY(8px);
-}
-.lx .scene.on .st {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.5s var(--ease),
-    transform 0.5s var(--ease);
-  transition-delay: calc(var(--i, 0) * 170ms + 120ms);
-}
 .lx .scene h3 {
   font-family: var(--f-disp);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.2;
 }
-.lx .conn .b {
-  display: none;
+.lx .conn {
+  position: relative;
 }
-.lx .conn.ok .a {
-  display: none;
+.lx .conn .hold {
+  justify-items: end;
 }
-.lx .conn.ok .b {
-  display: inline-block;
+/* the read-only link being made: the row's own line, drawn from left to right */
+.lx .conn .wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ok);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+/* a figure as it is written down: the marker goes under it, then dries */
+.lx .ink {
+  --s: 0;
+  --m: 0;
+  padding: 0 3px;
+  margin-right: -3px;
+  border-radius: 3px;
+  background: linear-gradient(
+      color-mix(in srgb, var(--marker) calc(var(--m) * 100%), transparent),
+      color-mix(in srgb, var(--marker) calc(var(--m) * 100%), transparent)
+    )
+    0 0 / calc(var(--s) * 100%) 100% no-repeat;
 }
 .lx .big {
   font-family: var(--f-mono);
@@ -685,7 +709,9 @@
 .lx .split .lost {
   background: var(--amb);
 }
-.lx .on .split i,
+.lx .scene .split i {
+  transition: none;
+}
 .lx .shown .split i {
   width: var(--w);
 }
@@ -713,10 +739,6 @@
   inset: 0 auto 0 0;
   background: var(--acc);
   width: 0;
-}
-.lx .scene.on .meter.auto i {
-  width: 100%;
-  transition: width 3s linear 0.2s;
 }
 .lx .stamp {
   position: absolute;
@@ -769,7 +791,7 @@
 }
 .lx .lx-opt.pick {
   background: var(--p-ink);
-  color: #fff;
+  color: var(--paper);
 }
 .lx .facts {
   display: grid;
@@ -796,15 +818,12 @@
   align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid var(--p-line);
-  opacity: 0.16;
-  transform: translateX(-10px);
-  transition:
-    opacity 0.5s,
-    transform 0.6s var(--ease);
 }
-.lx .leak.on {
-  opacity: 1;
-  transform: none;
+/* A row's words arrive with the scroll (--r, 0 to 1, set by the motion code);
+   its line is there from the start, so the card never changes height. */
+.lx .leak > * {
+  opacity: var(--r, 1);
+  transform: translateX(calc((1 - var(--r, 1)) * -12px));
 }
 .lx .leak .t small {
   display: block;
@@ -825,6 +844,19 @@
   padding-top: 10px;
   font-weight: 600;
 }
+/* Texts that take turns in one place: all of them hold the room, one shows. */
+.lx .hold {
+  display: grid;
+}
+.lx .hold > * {
+  grid-area: 1 / 1;
+}
+.lx .hold > .off {
+  visibility: hidden;
+}
+.lx .total > .hold:last-child {
+  text-align: right;
+}
 /* 4 · decision */
 .lx .ledger {
   display: grid;
@@ -832,7 +864,7 @@
   background: var(--inset);
   border-top: 1px solid var(--p-rule);
 }
-.lx .ledger div {
+.lx .ledger div:not(.hold) {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) auto;
   gap: 10px;
@@ -840,6 +872,13 @@
   border-bottom: 1px solid var(--p-line);
   font-size: 12.5px;
   align-items: center;
+}
+/* the waiting words sit where the entry's words will */
+.lx .ledger .next-line p {
+  align-self: center;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  color: var(--p-ink-2);
 }
 .lx .ledger .m {
   color: var(--p-ink-2);
@@ -939,7 +978,7 @@
 .lx .ladder div.at {
   background: var(--ok);
   border-color: var(--ok);
-  color: #fff;
+  color: var(--paper);
 }
 .lx .ladder div.at::before {
   content: attr(data-here);
@@ -968,7 +1007,7 @@
   background: var(--inset);
 }
 .lx .plan.on {
-  background: #fffbe0;
+  background: var(--ok-band);
   box-shadow: inset 3px 0 0 var(--p-ink);
 }
 .lx .plan h3 {
@@ -1012,7 +1051,7 @@
 }
 .lx .bk {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 62px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 76px;
   gap: 12px;
   align-items: center;
   padding: 10px 18px;
@@ -1217,7 +1256,7 @@
     display: none;
   }
   .lx .hd {
-    background: rgba(7, 11, 20, 0.94);
+    background: rgba(14, 26, 19, 0.94);
     border-bottom: 1px solid var(--line);
   }
   .lx .hd .in {
@@ -1230,9 +1269,6 @@
     padding-block: 96px 64px;
     min-height: auto;
   }
-  .lx .s.tall {
-    min-height: auto;
-  }
   .lx .s .in,
   .lx .hero .in {
     grid-template-columns: minmax(0, 1fr);
@@ -1243,8 +1279,24 @@
     grid-column: 1;
     grid-row: auto;
   }
-  .lx .stickyin {
+  /* one column: the words scroll by, and the screen alone is pinned */
+  .lx.js .stickyin {
     position: static;
+  }
+  .lx.js .s.tall::after {
+    content: none;
+  }
+  .lx.js .s.tall .demo::after {
+    content: "";
+    display: block;
+    height: var(--travel);
+  }
+  .lx.js .s.tall .win {
+    position: sticky;
+    top: min(
+      max(76px, calc((100svh - var(--pin-h, 440px)) / 2 + 32px)),
+      calc(100svh - var(--pin-h, 440px) - 12px)
+    );
   }
   .lx .hero {
     min-height: 100svh;
@@ -1266,15 +1318,6 @@
   }
   .lx .proofs {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .lx .leak {
-    grid-template-columns: 66px minmax(0, 1fr);
-  }
-  .lx .leak .e {
-    grid-column: 2;
-  }
-  .lx .scenes {
-    height: 330px;
   }
   .lx .ladder {
     gap: 4px;
@@ -1322,10 +1365,19 @@
     transition: none !important;
   }
   .lx.js .rv,
-  .lx.js .win .st2,
-  .lx .scene .st {
+  .lx.js .win .st2 {
     opacity: 1;
     transform: none;
+  }
+  /* nothing is pinned and nothing waits for the scroll */
+  .lx.js .stickyin,
+  .lx.js .s.tall .win {
+    position: relative;
+    top: auto;
+  }
+  .lx.js .s.tall::after,
+  .lx.js .s.tall .demo::after {
+    content: none;
   }
   .lx.js .win.pre {
     clip-path: none;
@@ -1364,7 +1416,7 @@
   display: inline-block;
   width: 10px;
   height: 10px;
-  background: var(--amb);
+  background: color-mix(in srgb, var(--drift) 30%, var(--paper));
   vertical-align: -1px;
   margin-right: 6px;
 }
@@ -1384,7 +1436,7 @@
 .lx .chart .axis {
   font-family: var(--f-mono);
   font-size: 10px;
-  fill: #4a5263;
+  fill: var(--p-ink-2);
 }
 .lx .plans {
   margin-top: 14px;
@@ -1428,9 +1480,9 @@
   inset: -90px -140px -70px -120px;
   background: radial-gradient(
     ellipse 62% 58% at 38% 50%,
-    rgba(7, 11, 20, 0.86),
-    rgba(7, 11, 20, 0.55) 55%,
-    rgba(7, 11, 20, 0) 100%
+    rgba(14, 26, 19, 0.86),
+    rgba(14, 26, 19, 0.55) 55%,
+    rgba(14, 26, 19, 0) 100%
   );
 }
 .lx .hero .kick {
@@ -1464,7 +1516,7 @@
 .lx .hero .lede {
   font-size: 19px;
   line-height: 1.5;
-  color: #c9d0db;
+  color: var(--fg-2);
   max-width: 33em;
 }
 .lx .hero .ctas {
@@ -1480,18 +1532,13 @@
 }
 .lx .hero .cta-meta {
   padding-left: 14px;
-  border-left: 1px solid rgba(3, 18, 11, 0.35);
+  border-left: 1px solid rgba(14, 26, 19, 0.35);
   font-size: 13.5px;
   font-weight: 500;
   opacity: 0.8;
 }
 .lx .hero .btn.lx-ghost {
   min-height: 58px;
-  border-color: rgba(244, 246, 250, 0.42);
-  background: rgba(7, 11, 20, 0.35);
-}
-.lx .hero .btn.lx-ghost:hover {
-  border-color: var(--fg);
 }
 .lx .hero .trust {
   display: flex;
@@ -1509,7 +1556,7 @@
   width: 1px;
   height: 11px;
   margin: 0 14px;
-  background: rgba(244, 246, 250, 0.3);
+  background: rgba(234, 242, 237, 0.3);
   vertical-align: -1px;
 }
 
@@ -1535,8 +1582,7 @@
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 34px 70px -34px rgba(0, 0, 0, 0.9),
-    -30px 0 80px -50px rgba(43, 213, 148, 0.35);
+    0 34px 70px -34px rgba(0, 0, 0, 0.9);
 }
 
 /* the tour's steps: a quiet rail, not a row of tabs */
@@ -1551,40 +1597,20 @@
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: #8a93a3;
+  color: var(--p-ink-2);
 }
 .lx .hero .tabs button.on {
   color: var(--p-ink);
   font-weight: 700;
 }
-.lx .hero .tabs button.past {
-  color: var(--p-ink-2);
-}
+/* how much of the open step has played (its scale is set by the tour's clock) */
 .lx .hero .tabs button i {
-  left: 10%;
-  right: 10%;
   width: auto;
-  max-width: 0;
-  transition: none;
-}
-.lx .hero .tabs button.past i {
-  max-width: 80%;
-  background: var(--p-line);
-}
-.lx .hero .tabs button.on i {
-  max-width: 80%;
-  animation: lx-fill-max var(--dur, 4000ms) linear forwards;
-}
-@keyframes lx-fill-max {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+  transform: scaleX(0);
+  transform-origin: 0 50%;
 }
 .lx .hero .scenes {
-  height: 356px;
+  min-height: 356px;
 }
 /* a shorter tour screen sits in the middle of the panel, not stranded at the top */
 .lx .hero .scene {
@@ -1616,6 +1642,7 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  white-space: nowrap;
   color: var(--p-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1656,13 +1683,13 @@
 .lx .fnd .sev {
   align-self: stretch;
   width: 4px;
-  background: #8a93a3;
+  background: var(--p-rule);
 }
 .lx .fnd.sev-high .sev {
-  background: #c4321f;
+  background: var(--alarm);
 }
 .lx .fnd.sev-medium .sev {
-  background: #d98b00;
+  background: color-mix(in srgb, var(--drift) 60%, var(--paper));
 }
 .lx .fnd-t {
   display: grid;
@@ -1687,13 +1714,13 @@
   font-variant-numeric: tabular-nums;
 }
 .lx .fnd-v.loss {
-  color: #b42318;
+  color: var(--alarm);
 }
 .lx .fnd-v.gain {
   color: var(--ok);
 }
 .lx .fnd-v.tied {
-  color: #8a5300;
+  color: var(--drift);
 }
 
 @media (max-width: 900px) {
@@ -1721,11 +1748,19 @@
     width: 100%;
     margin-top: 0;
   }
-  .lx .hero .scenes {
-    height: 404px;
-  }
 }
 @media (max-width: 480px) {
+  /* a finding's amount goes under its name, never over it */
+  .lx .fnd {
+    grid-template-columns: 4px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .lx .fnd .sev {
+    grid-row: 1 / 3;
+  }
+  .lx .fnd-v {
+    grid-column: 2;
+  }
   .lx .hero .btn.cta,
   .lx .hero .btn.lx-ghost {
     width: 100%;
@@ -1754,7 +1789,7 @@
     display: none;
   }
   .lx .stake-v {
-    font-size: 27px;
+    font-size: clamp(20px, 7vw, 27px);
   }
   .lx .hero .tabs button {
     font-size: 10.5px;
@@ -1919,7 +1954,7 @@
   --w-ctl: 12px;
   --w-s: 10px;
   --w-pill: 999px;
-  --w-soft: #e6eaf0;
+  --w-soft: var(--rule-soft);
   border-radius: var(--w-card);
   /* A screen's bar and foot are flat blocks: they take the card's curve. */
   overflow: hidden;
@@ -1930,7 +1965,7 @@
 .lx .win .bar {
   gap: 8px;
   padding: 9px 14px;
-  background: #0a0f1a;
+  background: var(--masthead);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .lx .win .bar .biz {
@@ -1960,6 +1995,7 @@
 .lx .win .lb,
 .lx .win .fnd-h,
 .lx .win .bk.hdr,
+.lx .win .bk.hdr .n,
 .lx .win .ck label,
 .lx .win .plan h3 span {
   font-family: var(--w-sans);
@@ -2088,21 +2124,22 @@
   line-height: 1.2;
 }
 .lx .win .tabs button.on {
-  box-shadow: 0 1px 2px rgba(13, 19, 33, 0.14);
+  box-shadow: 0 1px 2px rgba(14, 26, 19, 0.14);
 }
 /* the tour's progress under a tab's word, inside the pill's curve */
 .lx .win .tabs button i {
   left: 14px;
+  right: 14px;
   bottom: 3px;
-  max-width: calc(100% - 28px);
   border-radius: 2px;
 }
 @media (max-width: 560px) {
   /* five words in a phone's width (Hungarian's are long): smaller, and each
-     tab as wide as its own word, so a long one borrows from a short one */
+     tab as wide as its own word; the narrowest phones take a second row */
   .lx .win .tabs {
-    grid-template-columns: repeat(5, auto);
-    justify-content: space-between;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
     gap: 2px;
     padding: 5px;
   }
@@ -2113,7 +2150,7 @@
   }
   .lx .win .tabs button i {
     left: 6px;
-    max-width: calc(100% - 12px);
+    right: 6px;
   }
   .lx .win .bar {
     gap: 6px;
@@ -2124,6 +2161,82 @@
   }
   .lx .win .bar .scr {
     padding: 4px 10px;
+  }
+  /* words beside a label go onto a second line, never out of the card */
+  .lx .win .rw .v {
+    flex-shrink: 0;
+    max-width: 65%;
+    white-space: normal;
+    text-align: right;
+  }
+  /* a leak: its name across the card, then its flag and its price on one line,
+     so all five are on a phone's screen while the check is held there */
+  .lx .win .leak {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 10px;
+    padding: 6px 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .lx .win .leak .t {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .lx .win .leak .t small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .lx .win .leak .flag {
+    grid-area: 2 / 1;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .lx .win .leak .e {
+    grid-area: 2 / 2;
+    justify-self: end;
+  }
+  .lx .win .sb.rows .total {
+    display: grid;
+    gap: 2px;
+    margin-top: 0;
+    padding-top: 8px;
+    border-top: 0;
+    font-size: 13.5px;
+  }
+  .lx .win .total > .hold:last-child {
+    text-align: left;
+  }
+}
+@media (max-width: 360px) {
+  /* no room for both: what the bar counts stays whole, the screen's name goes */
+  .lx .win .bar .scr {
+    display: none;
+  }
+  .lx .win .conn .flag {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+  .lx .bk {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 62px;
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 13.5px;
+  }
+  .lx .win .bk.hdr,
+  .lx .win .bk.hdr .n {
+    font-size: 11px;
+  }
+}
+/* A screen too short to hold the box (a phone on its side) holds nothing: the
+   page scrolls as usual and every leak is there. */
+@media (max-height: 500px) {
+  .lx.js .stickyin,
+  .lx.js .s.tall .win {
+    position: relative;
+    top: auto;
+  }
+  .lx.js .s.tall::after,
+  .lx.js .s.tall .demo::after {
+    content: none;
   }
 }
 
@@ -2158,7 +2271,7 @@
   text-transform: none;
 }
 .lx .win .plan.on {
-  background: #f1f8f4;
+  background: var(--ok-band);
   box-shadow: inset 3px 0 0 var(--acc);
 }
 
@@ -2169,7 +2282,7 @@
   border-radius: var(--w-pill);
   background: var(--ok-band);
   color: var(--ok);
-  box-shadow: 0 10px 30px -10px rgba(13, 19, 33, 0.45);
+  box-shadow: 0 10px 30px -10px rgba(14, 26, 19, 0.45);
   font-family: var(--w-sans);
   font-size: 15px;
   font-weight: 650;
@@ -2192,4 +2305,30 @@
 .lx .win .chart .axis {
   font-family: var(--w-sans);
   font-size: 10.5px;
+}
+
+/* the chart, in the app's chart colours (app/charts.css): a day that rose is
+   green, a day that fell is ink, and what slipped away is the drift tint */
+.lx .chart .slip {
+  fill: color-mix(in srgb, var(--drift) 30%, var(--paper));
+}
+.lx .chart .slip-top {
+  fill: none;
+  stroke: var(--drift);
+  stroke-width: 1.4;
+}
+.lx .chart :is(.wick, .hair, .dot) {
+  stroke: var(--p-ink);
+}
+.lx .chart .dot {
+  fill: var(--paper);
+}
+.lx .chart .grid {
+  stroke: var(--p-line);
+}
+.lx .chart .up {
+  fill: var(--ok);
+}
+.lx .chart .down {
+  fill: var(--p-ink);
 }

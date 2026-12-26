@@ -10912,6 +10912,8 @@
     "meta": {
       "title": "Ingyenes ellenőrzés"
     },
+    "back": "Vissza a főoldalra",
+    "rateNote": "Forintra váltva az Európai Központi Bank árfolyamán ({day}), kerekítve.",
     "kicker": "Ingyenes ellenőrzés · fiók nélkül",
     "title": "Egy szám a vállalkozásodról, három perc alatt",
     "intro": "Hat kérdés. Nincs fiók, nincs mit bekötni, nincs mit telepíteni. Kapsz egy szivárgást a valószínű méretével, és látod, hol állsz a hasonló vállalkozásokhoz képest.",
@@ -11898,7 +11900,7 @@
     },
     "hero": {
       "kicker": "Minden méretű vállalkozásnak",
-      "lede": "A marketingjét, a hirdetéseit és a weboldalát elintézzük Ön helyett. A ScaleX megtalálja, ami pénzt visz el, megmondja, mennyit, és kijavítja. Semmi sem változik, amíg rá nem nyom a Jóváhagyás gombra, és bármelyik változtatás visszavonható.",
+      "lede": "Marketing, hirdetések és weboldal: elvégezzük Ön helyett. A ScaleX megtalálja, hol veszít pénzt és hol kereshetne többet, megmondja, mennyit, és el is intézi. A jóváhagyása nélkül semmi sem változik, és minden változtatás visszavonható.",
       "run": "Vállalkozásom ingyenes ellenőrzése",
       "see": "Így működik",
       "trust": "Csak olvasás. Nincs jelszó. Ön nélkül semmi sem változik.",
@@ -12051,12 +12053,12 @@
     },
     "s5": {
       "kicker": "{n}. lépés: eredmények",
-      "lede": "Minden gyertya egy nap eladása. A fölötte lévő borostyán az, ami elfolyt. Görgessen végig az elmúlt {days} napon. Utána minden előrejelzést ellenőrzünk azzal, ami valóban történt.",
+      "lede": "Minden gyertya egy nap eladása. A fölötte lévő sáv az, ami elfolyt. Görgessen végig az elmúlt {days} napon. Utána minden előrejelzést ellenőrzünk azzal, ami valóban történt.",
       "marketView": "Az Ön eladásai",
       "dayOf": "{day}. nap, összesen {days}",
       "salesADay": "Napi eladások · elmúlt {days} nap",
       "slipped": "elszivárgott",
-      "chartAria": "Gyertyadiagram az elmúlt {days} nap napi eladásairól, fölötte borostyánszínnel az elszivárgott pénz",
+      "chartAria": "Gyertyadiagram az elmúlt {days} nap napi eladásairól, fölötte sávként az elszivárgott pénz",
       "daysAgo": "{days} nappal ezelőtt",
       "today": "ma",
       "open": "Nyitó",

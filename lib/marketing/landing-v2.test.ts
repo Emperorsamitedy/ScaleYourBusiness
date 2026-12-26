@@ -2,6 +2,7 @@
 // is either typed once in landing-v2.ts or worked out from those, and
 // the sums the page shows have to hold.
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   V2,
@@ -64,7 +65,7 @@ describe("the diagnosis scan", () => {
   it("totals only what it has found so far", () => {
     expect(scanTotal(0)).toEqual({ found: 0, unpriced: 0, low_minor: 0, high_minor: 0 });
     expect(scanTotal(0.2)).toEqual({ found: 1, unpriced: 1, low_minor: 0, high_minor: 0 });
-    expect(scanTotal(0.35)).toEqual({
+    expect(scanTotal(0.45)).toEqual({
       found: 2,
       unpriced: 1,
       low_minor: 19_000,
@@ -134,5 +135,30 @@ describe("the client book", () => {
     expect(sorted.map((r) => r.key)).toEqual(["ceramics", "salon", "cafe", "bike"]);
     expect(V2.firm.rows.map((r) => r.key)).toEqual(["bike", "ceramics", "salon", "cafe"]);
     expect(V2.firm.rows.length).toBeLessThan(V2.firm.clients);
+  });
+});
+
+/** Selectors that set a button's fill or words from outside `.lx .btn` and its own states. */
+function strayButtonColours(css: string): string[] {
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g);
+  return [...rules].flatMap(([, selectors = "", body = ""]) =>
+    /(^|[;\s])(background|background-color|color):/.test(body)
+      ? selectors
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => /\.btn[^\s]*$/.test(s) && !/^\.lx \.btn(\.go)?(:hover|:active)?$/.test(s))
+      : [],
+  );
+}
+
+describe("a button's fill and words change together", () => {
+  it('lets nothing outrank the hover, which left "See how it works" dark on dark', () => {
+    expect(strayButtonColours(readFileSync("app/landing-v2.css", "utf8"))).toEqual([]);
+  });
+
+  it("catches the rule that did", () => {
+    expect(strayButtonColours(".lx .hero .btn.lx-ghost { background: #070b14; }")).toEqual([
+      ".lx .hero .btn.lx-ghost",
+    ]);
   });
 });

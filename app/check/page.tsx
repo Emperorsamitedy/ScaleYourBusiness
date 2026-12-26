@@ -12,6 +12,7 @@ import { AuthFooter } from "../../components/auth/Login";
 import { Logo } from "../../components/brand/Mark";
 import { EntryForm } from "../../components/entry/EntryForm";
 import { entryOptions } from "../../lib/entry/options";
+import { shownRate } from "../../lib/fx/ecb";
 import { pickerContext, requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
 import "../auth-v2.css";
@@ -29,11 +30,15 @@ export default async function CheckPage({
   const locale = await requestLocale();
   const tr = trFor(locale, "entry");
   const ref = (await searchParams).ref;
-  const [options, picker] = await Promise.all([entryOptions(locale, tr), pickerContext()]);
+  const rate = await shownRate(locale);
+  const [options, picker] = await Promise.all([entryOptions(locale, tr, rate), pickerContext()]);
   return (
     <div className="ax ax-signup ax-check">
       <section className="ax-col">
         <div className="ax-col-in">
+          <nav className="ax-back">
+            <Link href="/">{tr("back")}</Link>
+          </nav>
           <Link href="/" className="ax-logo">
             <Logo />
           </Link>
@@ -43,13 +48,14 @@ export default async function CheckPage({
             <p className="ax-copy">{tr("intro")}</p>
             <EntryForm
               {...options}
+              rate={rate}
               referredBy={ref && /^[A-Za-z0-9_-]{8,40}$/.test(ref) ? ref : null}
             />
             <p className="ax-switch-light">
               <Link href="/idea">{trFor(locale, "ideas")("fromCheck")}</Link>
             </p>
           </main>
-          <AuthFooter languages={picker.data.languages} language={picker.data.language} />
+          <AuthFooter languages={picker.data.languages} language={picker.data.language} pinned />
         </div>
       </section>
       <AuthReel scene="roof" />

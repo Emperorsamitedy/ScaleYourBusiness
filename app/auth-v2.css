@@ -709,6 +709,47 @@
 .ax-check .ax-col-in {
   max-width: 480px;
 }
+/* The way back to the front page. Where the page is one column it stays on
+   the screen, on paper, level with the language switch in the corner. */
+.ax-back {
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+.ax-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ax-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.ax-back a:focus-visible {
+  outline: 2px solid var(--ax-ink);
+  outline-offset: 2px;
+}
+.ax-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ax-muted);
+}
+.ax-col:has(.ax-back) {
+  padding-top: 24px;
+}
+@media (max-width: 920px) {
+  .ax-col:has(.ax-back) {
+    padding-top: 0;
+  }
+  .ax-check .ax-back {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    margin: 0 -16px 10px;
+    padding: 8px 16px;
+    background: #ffffff;
+  }
+}
 .ax-check .ax-signup-main {
   margin-top: 44px;
   gap: 18px;
