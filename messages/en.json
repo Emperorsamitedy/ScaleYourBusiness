@@ -345,6 +345,7 @@
       "completeness": "Profile completeness",
       "good": "good",
       "moderate": "moderate",
+      "low": "low",
       "next": "Next",
       "keep": "Leave an email and I’ll give you a link back to this profile. No password, no account.",
       "home": "Go to Home",

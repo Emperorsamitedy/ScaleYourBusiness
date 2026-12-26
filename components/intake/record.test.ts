@@ -11,6 +11,7 @@ import {
   bankId,
   channelNo,
   closingOf,
+  completenessWord,
   connectorLegend,
   dialPoint,
   leftInArea,
@@ -594,6 +595,14 @@ describe("the closing card (TASKS-TEDI 54, 55)", () => {
     expect(name({ unknown: 2, not_asked: 10 })).toBe(
       "Answer the 12 questions still open or marked “Not sure”",
     );
+  });
+});
+
+describe("the closing card's word for completeness", () => {
+  it("calls a profile low until 40%, moderate until 70%, then good", () => {
+    expect([0, 0.04, 0.399].map(completenessWord)).toEqual(["low", "low", "low"]);
+    expect([0.4, 0.699].map(completenessWord)).toEqual(["moderate", "moderate"]);
+    expect([0.7, 1].map(completenessWord)).toEqual(["good", "good"]);
   });
 });
 

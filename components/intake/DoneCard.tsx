@@ -19,12 +19,8 @@ import type { IntakeState } from "@/lib/intake/types";
 import { QUESTIONS_LEFT } from "@/lib/journey/stage";
 import { num } from "../sheet/num";
 import { KeepAccess } from "./KeepAccess";
-import { CLOSING_HREF, closingOf } from "./record";
+import { CLOSING_HREF, closingOf, completenessWord } from "./record";
 import { useIntakeWords } from "./words";
-
-/** The closing readout renders completeness as a word, never a percentage. */
-const completenessWord = (overall: number): "good" | "moderate" =>
-  overall >= 0.7 ? "good" : "moderate";
 
 export function DoneCard({
   readout,

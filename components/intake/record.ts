@@ -646,3 +646,7 @@ export function optionColumns(n: number): number {
   if (n % 4 === 0 || n > 9) return 4;
   return 3;
 }
+
+/** The closing card gives completeness as a word, never a percentage. */
+export const completenessWord = (overall: number): "good" | "moderate" | "low" =>
+  overall >= 0.7 ? "good" : overall >= 0.4 ? "moderate" : "low";
