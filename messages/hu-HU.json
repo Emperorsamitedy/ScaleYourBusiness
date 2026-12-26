@@ -115,7 +115,9 @@
       "asked": "Először feltéve: {date}",
       "all": "{count, plural, one {A nyitott kérdés megnyitása} other {Mind a # nyitott kérdés}}",
       "connect": "Ezeket használja, kapcsolja össze őket",
-      "putAway": "Erre ne emlékeztessen többet: {name}"
+      "putAway": "Erre ne emlékeztessen többet: {name}",
+      "summary": "A heti összefoglalóját elküldtük: {date}",
+      "summaryNew": "A heti összefoglalóját elküldtük"
     },
     "place": {
       "decisions": "Döntések"

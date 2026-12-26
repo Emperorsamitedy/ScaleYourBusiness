@@ -42,6 +42,7 @@ import {
   leftInArea,
   openCount,
 } from "../intake/record";
+import { QuestionWhy } from "../intake/QuestionWhy";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
@@ -889,7 +890,7 @@ export function LexInterview({
           <p className="lxi-prompt">{question.prompt}</p>
           {question.help && (
             <Fold label="why" className="lxi-why">
-              <p>{question.help}</p>
+              <QuestionWhy question={question} />
             </Fold>
           )}
 

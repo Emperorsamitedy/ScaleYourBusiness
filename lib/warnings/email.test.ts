@@ -23,7 +23,7 @@ const input = {
     "Money could get tight this week: at the cautious end the balance is about €7,770, under the €9,600 you want to keep.",
   ],
   screen: "Cash flow",
-  settings: "Alerts and modules",
+  settings: "Settings",
   origin: "https://app.example",
   to: "owner@example.com",
   alert_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
@@ -49,9 +49,9 @@ describe("the warning's email", () => {
   it("says why it came and where to stop it", () => {
     expect(mail.text).toContain("I tell you once, the first time a warning like this appears.");
     expect(mail.text).toContain(
-      "To stop these emails, switch them off under Alerts and modules. https://app.example/settings/alerts",
+      "To stop these emails, switch them off under Settings. https://app.example/settings",
     );
-    expect(mail.html).toContain('href="https://app.example/settings/alerts"');
+    expect(mail.html).toContain('href="https://app.example/settings"');
   });
 
   it("is the same bytes for the same warning, and a second send of it is a duplicate", () => {

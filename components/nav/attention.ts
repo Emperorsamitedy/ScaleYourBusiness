@@ -46,29 +46,37 @@ export interface BellList {
   questions: NonNullable<NavCounts["open_first"]>;
   /** What they said they use and has not connected. */
   connect: NonNullable<NavCounts["to_connect"]>;
-  /** The number on the closed bell: everything above, added up. */
+  /** When the week's summary went out, while that is news. */
+  summary: string | null;
+  /** The number on the closed bell: everything above, the summary only until the bell was opened. */
   total: number;
   /** Red only while something needs them now; a question or a reminder can wait. */
   urgent: boolean;
 }
 
-/** Everything the bell lists. An unknown count of questions (null) lists none. */
+/**
+ * Everything the bell lists. An unknown count of questions (null) lists none.
+ * `seen` is the sent summary the person has already been shown.
+ */
 export function bellList(
   counts:
     | (Parameters<typeof attentionItems>[0] &
-        Partial<Pick<NavCounts, "open_questions" | "open_first" | "to_connect">>)
+        Partial<Pick<NavCounts, "open_questions" | "open_first" | "to_connect" | "summary_sent">>)
     | null,
+  seen: string | null = null,
 ): BellList {
   const needs = attentionItems(counts);
   const open = counts?.open_questions ?? 0;
   const connect = counts?.to_connect ?? [];
+  const summary = counts?.summary_sent ?? null;
   const waiting = attentionCount(needs);
   return {
     needs,
     open,
     questions: open > 0 ? (counts?.open_first ?? []) : [],
     connect,
-    total: waiting + open + connect.length,
+    summary,
+    total: waiting + open + connect.length + (summary !== null && summary !== seen ? 1 : 0),
     urgent: waiting > 0,
   };
 }

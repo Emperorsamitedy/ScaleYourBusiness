@@ -144,7 +144,7 @@ describe("every email ScaleX sends its own users", () => {
       'href="https://scalex.example.com/summary/stop/sample"',
     );
     const warning = by.get("warning-cash")!.html;
-    expect(warning).toContain('href="https://scalex.example.com/settings/alerts"');
+    expect(warning).toContain('href="https://scalex.example.com/settings"');
     expect(warning).toContain('href="https://scalex.example.com/warnings/stop/sample"');
     // A sign-in link has nothing to unsubscribe from.
     expect(by.get("sign-in")!.html).not.toContain("/stop/");

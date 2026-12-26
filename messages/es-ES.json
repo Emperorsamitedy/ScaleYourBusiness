@@ -115,7 +115,9 @@
       "asked": "Preguntada por primera vez: {date}",
       "all": "{count, plural, one {Ver la pregunta abierta} many {Ver las # preguntas abiertas} other {Ver las # preguntas abiertas}}",
       "connect": "Usted usa esto. Conéctelo",
-      "putAway": "No recordarme más {name}"
+      "putAway": "No recordarme más {name}",
+      "summary": "Su resumen semanal se envió el {date}",
+      "summaryNew": "Se ha enviado su resumen semanal"
     },
     "place": {
       "decisions": "Decisiones"

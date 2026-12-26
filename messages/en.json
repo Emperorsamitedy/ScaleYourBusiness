@@ -115,7 +115,9 @@
       "asked": "First asked {date}",
       "all": "{count, plural, one {See the open question} other {See all # open questions}}",
       "connect": "You use these. Connect them",
-      "putAway": "Stop reminding me about {name}"
+      "putAway": "Stop reminding me about {name}",
+      "summary": "Your weekly summary was sent on {date}",
+      "summaryNew": "Your weekly summary was sent"
     },
     "place": {
       "decisions": "Decisions"

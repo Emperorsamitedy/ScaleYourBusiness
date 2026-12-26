@@ -70,6 +70,7 @@ import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import type { Filled } from "./understand";
 import { filledFrom, understand } from "./understand";
 import { partialDate } from "../../lib/i18n/format";
+import { QuestionWhy } from "./QuestionWhy";
 import { useIntakeWords } from "./words";
 
 interface QuestionCardProps {
@@ -504,7 +505,7 @@ export function QuestionCard({
           {question.help ? (
             <details className="ix-how ix-purpose">
               <summary>{tr("why")}</summary>
-              <p>{question.help}</p>
+              <QuestionWhy question={question} />
             </details>
           ) : (
             <span />

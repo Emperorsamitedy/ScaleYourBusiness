@@ -115,7 +115,9 @@
       "asked": "首次提问：{date}",
       "all": "{count, plural, other {查看全部 # 个未回答的问题}}",
       "connect": "您在使用这些，请连接",
-      "putAway": "不再提醒我 {name}"
+      "putAway": "不再提醒我 {name}",
+      "summary": "您的每周摘要已于 {date} 发送",
+      "summaryNew": "您的每周摘要已发送"
     },
     "place": {
       "decisions": "决定"

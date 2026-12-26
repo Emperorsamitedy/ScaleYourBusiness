@@ -3,12 +3,14 @@
 // The bell (docs/DASHBOARD-OVERHAUL.md B3; TASKS-TEDI items 25, 26, 28):
 // what needs the owner right now, then the questions still open with when
 // each was first asked, then the accounts they said they use and has not
-// connected, all from the menu's own counts (components/nav/attention.ts).
+// connected, and for three days that the week's summary was sent (item 27),
+// all from the menu's own counts (components/nav/attention.ts).
 // A count on the button, red while something needs them now; a short menu
 // under it, each row a link to where the thing lives. It lists; it never
 // decides anything. Before the counts have been read it says it is reading:
 // "Nothing needs you." is a claim, made only when nothing at all is listed.
 
+import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -48,6 +50,19 @@ function PlaceLink({
   );
 }
 
+/** The sent summary this browser has already shown, by the moment it went. */
+const SEEN_KEY = "bell.summary_seen";
+
+/** The week's summary went out. Drawn only while the bell is open, so drawing it is seeing it. */
+function SummaryRow({ onSeen, children }: { onSeen: () => void; children: ReactNode }) {
+  useEffect(onSeen, [onSeen]);
+  return (
+    <Link href="/watch" role="menuitem" className="ui-menu-item">
+      {children}
+    </Link>
+  );
+}
+
 export function Notifications({
   counts,
   connect: { shown, putAway },
@@ -59,14 +74,34 @@ export function Notifications({
   const t = useTranslations("nav.bell");
   const saying = useLocale();
   const locale = isAppLocale(saying) ? saying : DEFAULT_LOCALE;
-  const list = bellList(counts && { ...counts, to_connect: shown });
+  const [seen, setSeen] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      setSeen(localStorage.getItem(SEEN_KEY));
+    } catch {
+      // No storage in this browser: it is counted again next time.
+    }
+  }, []);
+  const list = bellList(counts && { ...counts, to_connect: shown }, seen);
+  const summary = list.summary;
+  const saw = useCallback(() => {
+    if (summary === null) return;
+    setSeen(summary);
+    try {
+      localStorage.setItem(SEEN_KEY, summary);
+    } catch {
+      // As above.
+    }
+  }, [summary]);
+  const nothing = list.total === 0 && summary === null;
   // "Nothing needs you" only when nothing at all is listed, spoken as well as shown.
   const said = [
-    list.needs.length > 0 || list.total === 0
+    list.needs.length > 0 || nothing
       ? t("count", { count: attentionCount(list.needs) })
       : t("name"),
     ...(list.open > 0 ? [t("open", { count: list.open })] : []),
     ...(list.connect.length > 0 ? [t("toConnect", { count: list.connect.length })] : []),
+    ...(summary !== null && summary !== seen ? [t("summaryNew")] : []),
   ].join(". ");
   return (
     <Menu
@@ -83,19 +118,24 @@ export function Notifications({
         </IconButton>
       )}
     >
-      {(!counts || list.total === 0 || list.needs.length > 0) && (
+      {(!counts || nothing || list.needs.length > 0) && (
         <p className="ui-menu-label">{t("title")}</p>
       )}
       {!counts ? (
         <p className="ui-menu-empty">{t("reading")}</p>
       ) : (
-        list.total === 0 && <p className="ui-menu-empty">{t("empty")}</p>
+        nothing && <p className="ui-menu-empty">{t("empty")}</p>
       )}
       {list.needs.map((i) => (
         <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item bl-needs">
           {t(i.key, { count: i.count })}
         </Link>
       ))}
+      {summary !== null && (
+        <SummaryRow onSeen={saw}>
+          {t("summary", { date: fmtDay(summary, undefined, locale) })}
+        </SummaryRow>
+      )}
       {list.open > 0 && (
         <div role="group" aria-label={t("open", { count: list.open })}>
           <p className="ui-menu-label">{t("open", { count: list.open })}</p>

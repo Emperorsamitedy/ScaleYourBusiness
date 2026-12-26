@@ -67,6 +67,7 @@ import type { TwilioFetch, WhatsAppMessage, WhatsAppOutcome } from "./whatsapp";
 import { sendWhatsApp, templateFor, whatsappVariables } from "./whatsapp";
 import type { LiveOptin } from "./whatsapp-optin";
 import { liveOptin } from "./whatsapp-optin";
+import { SUMMARY_SENT_KIND } from "./sent";
 
 /** Rule 34: the workload a WhatsApp summary's cost line is tagged with. */
 export const WHATSAPP_SUMMARY_WORKLOAD = "weekly_summary_whatsapp";
@@ -433,8 +434,7 @@ export async function summariseAccount(
   return combined(statuses);
 }
 
-/** The log's kind for "your week's summary went out" (TASKS-TEDI 27). */
-export const SUMMARY_SENT_KIND = "summary_sent";
+export { SUMMARY_SENT_KIND };
 
 /**
  * The app says the summary went, once per summary: one line in the

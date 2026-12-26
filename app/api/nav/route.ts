@@ -39,6 +39,7 @@ import { roleOf } from "../../../lib/auth/roles";
 import { loadBankWords } from "../../../lib/bank/words";
 import { type ConnectReminder, connectReminders } from "../../../lib/connectors/named-tools";
 import { requestLocale } from "../../../lib/i18n/server";
+import { summarySentLately } from "../../../lib/summary/sent";
 
 /**
  * Idea 52: who is signed in here, quietly — the role on this business, and
@@ -87,6 +88,8 @@ export interface NavCounts {
    * (lib/connectors/named-tools). Only for a signed-in person who may connect.
    */
   to_connect?: ConnectReminder[];
+  /** When the week's summary last went out, for as long as that is news (lib/summary/sent). */
+  summary_sent?: string | null;
   connections: number;
   /**
    * P3-24b, the needs-you flag beside Connections: write connections that
@@ -187,6 +190,7 @@ export async function GET(): Promise<NextResponse> {
       team,
       pipeline,
       carts,
+      summarySent,
     ] = await Promise.all([
       db
         .select({ module: proposals.module, n: count() })
@@ -245,6 +249,7 @@ export async function GET(): Promise<NextResponse> {
       teamModuleOn(access.account_id),
       conditions.then((ctx) => pipelineApplies(profileId, ctx)),
       cartsApply(access.account_id),
+      access.session !== null ? summarySentLately(profileId) : null,
     ]);
     const memberships = access.session ? await membershipsFor(access.session.email) : [];
     const firstReport = await db
@@ -279,6 +284,7 @@ export async function GET(): Promise<NextResponse> {
       open_questions: open?.count ?? null,
       open_first: open?.first ?? [],
       to_connect: toConnect,
+      summary_sent: summarySent,
       connections: Number(connRows[0]?.n ?? 0),
       needs_reconnect: pausedCount + stoppedCount,
       support_open: Number(openRows[0]?.n ?? 0),

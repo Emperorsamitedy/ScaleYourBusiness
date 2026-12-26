@@ -53,8 +53,25 @@ describe("the bell's whole list", () => {
     expect(list.urgent).toBe(false);
   });
 
+  // TASKS-TEDI item 27.
+  it("says the week's summary was sent, counts it until it was seen, and is never red for it", () => {
+    const at = "2026-12-21T06:00:00.000Z";
+    const news = { ...quiet, summary_sent: at };
+    expect(bellList(news)).toMatchObject({ summary: at, total: 1, urgent: false });
+    expect(bellList(news, at)).toMatchObject({ summary: at, total: 0, urgent: false });
+    expect(bellList(news, "2026-12-14T06:00:00.000Z").total).toBe(1); // next week's is news again
+  });
+
   it("lists nothing for unknown counts, and nothing before they are read", () => {
-    const empty = { needs: [], open: 0, questions: [], connect: [], total: 0, urgent: false };
+    const empty = {
+      needs: [],
+      open: 0,
+      questions: [],
+      connect: [],
+      summary: null,
+      total: 0,
+      urgent: false,
+    };
     expect(bellList({ ...quiet, open_questions: null })).toEqual(empty);
     expect(bellList(null)).toEqual(empty);
   });

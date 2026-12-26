@@ -54,7 +54,7 @@ export function composeWarningEmail(
       ? pw.t(`one.${input.kind}`)
       : pw.t("many", { count: input.sentences.length });
   const screenUrl = `${input.origin}${WARNING_SCREEN[input.kind]}`;
-  const settingsUrl = `${input.origin}/settings/alerts`;
+  const settingsUrl = `${input.origin}/settings`;
   const open = w.t("open", { screen: input.screen });
   const stop = w.t("stop", { settings: input.settings });
   // W-6: GET shows a page with one button; only a POST switches anything off.

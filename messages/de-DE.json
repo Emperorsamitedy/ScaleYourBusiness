@@ -115,7 +115,9 @@
       "asked": "Zuerst gefragt: {date}",
       "all": "{count, plural, one {Die offene Frage ansehen} other {Alle # offenen Fragen ansehen}}",
       "connect": "Das nutzen Sie. Jetzt verbinden",
-      "putAway": "Nicht mehr an {name} erinnern"
+      "putAway": "Nicht mehr an {name} erinnern",
+      "summary": "Ihre wöchentliche Zusammenfassung wurde am {date} gesendet",
+      "summaryNew": "Ihre wöchentliche Zusammenfassung wurde gesendet"
     },
     "place": {
       "decisions": "Entscheidungen"
