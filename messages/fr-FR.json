@@ -5905,6 +5905,7 @@
       "aria": "Brouillon {id}",
       "media": "Média · {what}",
       "email": "E-mail",
+      "film": "Ce qu’il faut filmer",
       "caption": "Légende",
       "writtenFrom": "Rédigé à partir de",
       "serves": "Sert : {goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "Proposer une liste de plans",
       "shotlistDone": "La liste de plans est dans votre file de validation.",
       "ready": "Validé : prêt à être rédigé",
+      "openFilm": "Ouvrir la fiche de tournage",
       "draft": "Le rédiger",
       "drafted": "Rédigé. Chaque élément porte sa mention et ses sources."
+    },
+    "film": {
+      "first": "La première seconde",
+      "onScreen": "À l’écran : « {text} »",
+      "shots": "Plans",
+      "seconds": "{n} s",
+      "turn": "La bascule : {bridge}",
+      "say": "Ce qu’il faut dire",
+      "sayFor": "Ce qu’il faut dire, environ {seconds} s",
+      "ask": "Ce que vous demandez à la fin"
     },
     "mediaPanel": {
       "uploadFailed": "l’envoi n’a pas fonctionné",

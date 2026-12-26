@@ -332,6 +332,61 @@
 .ct-screen .ct-gap {
   margin-top: 14px;
 }
+
+/* ── the filming sheet (D110): rows and rules, no boxes ── */
+.ct-screen .ct-film {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ct-screen .ct-film section + section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.ct-screen .ct-film h3 {
+  margin: 0 0 6px;
+}
+.ct-screen .ct-film p {
+  margin: 0;
+}
+.ct-screen .ct-film-first {
+  font-weight: 500;
+}
+.ct-screen .ct-film .ct-film-line {
+  margin-top: 6px;
+}
+.ct-screen .ct-film ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-screen .ct-film li {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  gap: 0 8px;
+  padding: 8px 0;
+}
+.ct-screen .ct-film li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+.ct-screen .ct-film-n,
+.ct-screen .ct-film-s {
+  font-family: var(--f-fig);
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-ink-2);
+  white-space: nowrap;
+}
+.ct-screen .ct-film .fold {
+  margin-top: 4px;
+}
+.ct-screen .ct-film-say {
+  max-width: var(--measure);
+  font-size: 18px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
 .ct-screen .ct-from {
   margin: 0;
   padding: 0;
@@ -402,6 +457,15 @@
 }
 .ct-screen .ct-producible li {
   align-items: center;
+}
+.ct-screen .ct-ready {
+  margin: 0 0 20px;
+}
+.ct-screen .ct-ready .ct-producible {
+  margin: 0;
+}
+.ct-screen .ct-ready .ct-producible li:last-child {
+  border-bottom: 0;
 }
 .ct-screen .ct-goal-meta {
   font-family: var(--f-mono);

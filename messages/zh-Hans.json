@@ -5905,6 +5905,7 @@
       "aria": "草稿 {id}",
       "media": "媒体 · {what}",
       "email": "邮件",
+      "film": "要拍什么",
       "caption": "配文",
       "writtenFrom": "撰写依据",
       "serves": "服务的目标：{goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "提议一份拍摄清单",
       "shotlistDone": "这份拍摄清单已在您的批准队列中。",
       "ready": "已批准：可以起草",
+      "openFilm": "打开拍摄单",
       "draft": "起草",
       "drafted": "已起草。每一项都附有它的披露说明和来源。"
+    },
+    "film": {
+      "first": "第一秒",
+      "onScreen": "画面文字：“{text}”",
+      "shots": "镜头",
+      "seconds": "{n} 秒",
+      "turn": "转折：{bridge}",
+      "say": "要说的话",
+      "sayFor": "要说的话，约 {seconds} 秒",
+      "ask": "结尾请观众做什么"
     },
     "mediaPanel": {
       "uploadFailed": "上传没有成功",

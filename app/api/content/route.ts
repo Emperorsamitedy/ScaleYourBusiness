@@ -87,6 +87,11 @@ function onError(error: unknown): NextResponse {
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
+function isShotListAction(action: unknown): boolean {
+  const shots = (action as { detail?: { shots?: unknown } } | null)?.detail?.shots;
+  return Array.isArray(shots) && shots.length > 0;
+}
+
 export async function GET(): Promise<NextResponse> {
   const access = await resolveAccess();
   const profileId = access?.profile_id ?? null;
@@ -188,6 +193,8 @@ export async function GET(): Promise<NextResponse> {
         .map((p) => ({
           id: p.id,
           summary: (p.action as { summary?: string }).summary ?? "content proposal",
+          // D110: a shot list opens as the filming sheet; anything else gets drafted.
+          film: isShotListAction(p.action),
         })),
     });
   } catch (error) {
@@ -250,7 +257,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       const { items, publishing } = await produceFromProposal(body.proposal_id, {
         expectedProfileId: profileId,
       });
-      return NextResponse.json({ produced: items.length, publishing: publishing.created.length });
+      return NextResponse.json({
+        produced: items.length,
+        item_ids: items.map((i) => i.id),
+        publishing: publishing.created.length,
+      });
     }
     if (body.action === "withdraw") {
       // A write to Meta: the same signed-in owner who could have approved it.

@@ -5905,6 +5905,7 @@
       "aria": "Borrador {id}",
       "media": "Medios · {what}",
       "email": "Correo",
+      "film": "Qué grabar",
       "caption": "Texto",
       "writtenFrom": "Redactado a partir de",
       "serves": "Sirve a: {goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "Proponer una lista de tomas",
       "shotlistDone": "La lista de tomas está en su cola de aprobación.",
       "ready": "Aprobado: listo para redactar",
+      "openFilm": "Abrir la hoja de grabación",
       "draft": "Redactarlo",
       "drafted": "Redactado. Cada elemento lleva su aviso y sus fuentes."
+    },
+    "film": {
+      "first": "El primer segundo",
+      "onScreen": "En pantalla: «{text}»",
+      "shots": "Planos",
+      "seconds": "{n} s",
+      "turn": "El giro: {bridge}",
+      "say": "Qué decir",
+      "sayFor": "Qué decir, unos {seconds} s",
+      "ask": "Qué pedir al final"
     },
     "mediaPanel": {
       "uploadFailed": "la subida no ha funcionado",

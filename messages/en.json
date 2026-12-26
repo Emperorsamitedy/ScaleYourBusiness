@@ -5905,6 +5905,7 @@
       "aria": "Draft {id}",
       "media": "Media · {what}",
       "email": "Email",
+      "film": "What to film",
       "caption": "Caption",
       "writtenFrom": "Written from",
       "serves": "Serves: {goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "Propose a shot list",
       "shotlistDone": "The shot list is in your approval queue.",
       "ready": "Approved: ready to draft",
+      "openFilm": "Open the filming sheet",
       "draft": "Draft it",
       "drafted": "Drafted. Every item carries its disclosure and its sources."
+    },
+    "film": {
+      "first": "The first second",
+      "onScreen": "On screen: “{text}”",
+      "shots": "Shots",
+      "seconds": "{n} s",
+      "turn": "The turn: {bridge}",
+      "say": "What to say",
+      "sayFor": "What to say, about {seconds} s",
+      "ask": "Ask for this at the end"
     },
     "mediaPanel": {
       "uploadFailed": "the upload didn't work",

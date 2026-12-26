@@ -4,7 +4,9 @@
 // design (2026-10-17). Top to bottom: one sentence counted from the
 // queue; a strip per channel (planned vs posted, from the queue itself —
 // no invented targets); the draft queue as a ruled table beside the open
-// draft's record (caption, what it was written from, its disclosure);
+// draft's record (caption, what it was written from, its disclosure; a shot
+// list opens as the filming sheet, D110), with what is approved and ready to
+// draft just above;
 // then the goals the content serves and the two proposal buttons, which
 // put PROPOSALS in the approval queue rather than doing anything.
 //
@@ -37,6 +39,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { EmergencyStop } from "../execution/EmergencyStop";
+import { FilmSheet } from "./FilmSheet";
 import { MediaPanel } from "./MediaPanel";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
 import { TikTokPostForm } from "./TikTokPostForm";
@@ -60,6 +63,7 @@ import {
   type PerformanceLike,
   adLine,
   aiMediaWord,
+  bodyLabel,
   calendarStrip,
   channelStrips,
   contentHeadline,
@@ -130,6 +134,8 @@ interface VideoCallLike {
 interface Producible {
   id: string;
   summary: string;
+  /** A shot list: running it opens the filming sheet. */
+  film?: boolean;
 }
 
 type State =
@@ -457,13 +463,14 @@ export function ContentScreen() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const j = (await res.json()) as { error?: string };
+    const j = (await res.json()) as { error?: string; item_ids?: string[] };
     if (!res.ok) {
       setState({ ...s, busy: false, notice: j.error ?? tr("failed") });
-      return;
+      return null;
     }
     await load();
     setState((cur) => (cur.phase === "ready" ? { ...cur, notice: doneNotice } : cur));
+    return j;
   };
 
   const addGoal = async (statement: string) => {
@@ -517,11 +524,22 @@ export function ContentScreen() {
     return tr(`strip.${only ?? "piece"}`, { count: planned });
   };
 
-  const pick = (id: string) => {
-    setState({ ...s, open: id });
+  const showDetail = () => {
     if (window.matchMedia("(max-width: 1099px)").matches) {
       requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: "start" }));
     }
+  };
+  const pick = (id: string) => {
+    setState({ ...s, open: id });
+    showDetail();
+  };
+  /** An approved plan becomes items; the first of them opens. */
+  const produce = async (proposalId: string) => {
+    const done = await act({ action: "produce", proposal_id: proposalId }, tr("propose.drafted"));
+    const first = done?.item_ids?.[0];
+    if (!first) return;
+    setState((cur) => (cur.phase === "ready" ? { ...cur, open: first } : cur));
+    showDetail();
   };
 
   const tiles = s.items.flatMap((item) => {
@@ -676,6 +694,27 @@ export function ContentScreen() {
                 </li>
               );
             })}
+          </ul>
+        </SheetCard>
+      )}
+
+      {s.producible.length > 0 && (
+        <SheetCard title={tr("propose.ready")} className="ct-ready">
+          <ul className="ct-producible">
+            {s.producible.map((p) => (
+              <li key={p.id}>
+                <span>{p.summary}</span>
+                <button
+                  type="button"
+                  className="next"
+                  disabled={s.busy}
+                  onClick={() => void produce(p.id)}
+                >
+                  {p.film ? tr("propose.openFilm") : tr("propose.draft")}{" "}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))}
           </ul>
         </SheetCard>
       )}
@@ -841,10 +880,14 @@ export function ContentScreen() {
                 </div>
               )}
               <div className="ct-detail-text">
-                <p className="cs-label">
-                  {open.kind === "email" ? tr("detail.email") : tr("detail.caption")}
-                </p>
-                <p className="ct-caption">{open.body}</p>
+                {open.kind === "shot_list" && s.film[open.id] ? (
+                  <FilmSheet film={s.film[open.id] as FilmSheetData} />
+                ) : (
+                  <>
+                    <p className="cs-label">{bodyLabel(open.kind, tr)}</p>
+                    <p className="ct-caption">{open.body}</p>
+                  </>
+                )}
                 <p className="cs-label ct-gap">{tr("detail.writtenFrom")}</p>
                 <ul className="ct-from">
                   {(open.provenance?.evidence ?? []).map((key) => (
@@ -1240,28 +1283,6 @@ export function ContentScreen() {
               {tr("propose.shotlist")}
             </button>
           </div>
-          {s.producible.length > 0 && (
-            <>
-              <p className="cs-label ct-gap">{tr("propose.ready")}</p>
-              <ul className="ct-producible">
-                {s.producible.map((p) => (
-                  <li key={p.id}>
-                    <span>{p.summary}</span>
-                    <button
-                      type="button"
-                      className="next"
-                      disabled={s.busy}
-                      onClick={() =>
-                        void act({ action: "produce", proposal_id: p.id }, tr("propose.drafted"))
-                      }
-                    >
-                      {tr("propose.draft")} <span aria-hidden="true">→</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </SheetCard>
       </div>
     </main>

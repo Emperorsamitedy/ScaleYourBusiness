@@ -5905,6 +5905,7 @@
       "aria": "Entwurf {id}",
       "media": "Medien · {what}",
       "email": "E-Mail",
+      "film": "Was Sie filmen",
       "caption": "Bildunterschrift",
       "writtenFrom": "Geschrieben aus",
       "serves": "Dient dem Ziel: {goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "Eine Drehliste vorschlagen",
       "shotlistDone": "Die Drehliste liegt in Ihrer Freigabe-Warteschlange.",
       "ready": "Freigegeben: bereit zum Entwerfen",
+      "openFilm": "Drehblatt öffnen",
       "draft": "Entwerfen",
       "drafted": "Entworfen. Jeder Eintrag trägt seine Kennzeichnung und seine Quellen."
+    },
+    "film": {
+      "first": "Die erste Sekunde",
+      "onScreen": "Im Bild: „{text}“",
+      "shots": "Einstellungen",
+      "seconds": "{n} s",
+      "turn": "Die Wendung: {bridge}",
+      "say": "Was Sie sagen",
+      "sayFor": "Was Sie sagen, etwa {seconds} s",
+      "ask": "Darum bitten Sie am Ende"
     },
     "mediaPanel": {
       "uploadFailed": "der Upload hat nicht funktioniert",

@@ -79,6 +79,12 @@ export function channelStrips(items: readonly QueueItem[], today: string): Chann
   });
 }
 
+/** What the open item's own text is called: a shot list is something to film, never a caption. */
+export function bodyLabel(kind: QueueItem["kind"], tr: Tr = EN()): string {
+  if (kind === "email") return tr("detail.email");
+  return kind === "shot_list" ? tr("detail.film") : tr("detail.caption");
+}
+
 export type Tone = "live" | "ok" | "low" | "drift" | "alarm";
 
 /** The state word a row wears, and the tone that tints it. */

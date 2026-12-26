@@ -5905,6 +5905,7 @@
       "aria": "Piszkozat: {id}",
       "media": "Média · {what}",
       "email": "E-mail",
+      "film": "Mit vegyen fel",
       "caption": "Képaláírás",
       "writtenFrom": "Forrásai",
       "serves": "Szolgált cél: {goal}",
@@ -5958,8 +5959,19 @@
       "shotlist": "Felvételi lista javaslata",
       "shotlistDone": "A felvételi lista a jóváhagyási várólistáján van.",
       "ready": "Jóváhagyva: megírásra kész",
+      "openFilm": "A felvételi lap megnyitása",
       "draft": "Megírás",
       "drafted": "Megírva. Minden elem tartalmazza a jelölését és a forrásait."
+    },
+    "film": {
+      "first": "Az első másodperc",
+      "onScreen": "A képen: „{text}”",
+      "shots": "Jelenetek",
+      "seconds": "{n} mp",
+      "turn": "A fordulat: {bridge}",
+      "say": "Mit mondjon",
+      "sayFor": "Mit mondjon, kb. {seconds} mp",
+      "ask": "A végén erre kérje a nézőt"
     },
     "mediaPanel": {
       "uploadFailed": "a feltöltés nem sikerült",

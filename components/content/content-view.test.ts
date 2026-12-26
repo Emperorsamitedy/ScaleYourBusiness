@@ -9,6 +9,7 @@ import {
   type QueueItem,
   adLine,
   aiMediaWord,
+  bodyLabel,
   calendarStrip,
   channelStrips,
   contentHeadline,
@@ -409,5 +410,14 @@ describe("posts that learn — the line that says which of the owner's posts a d
     expect(
       learnedWords({ platform: "instagram", helped: ["a", "b"], backfired: [] }, hungarian),
     ).toBe("Saját Instagram-bejegyzései: 2 a szokásosnál jobban teljesített");
+  });
+});
+
+describe("D110 — what the open item's own text is called", () => {
+  it("a shot list is something to film; a post keeps its caption", () => {
+    expect(bodyLabel("shot_list")).toBe("What to film");
+    expect(bodyLabel("post")).toBe("Caption");
+    expect(bodyLabel("video")).toBe("Caption");
+    expect(bodyLabel("email")).toBe("Email");
   });
 });
