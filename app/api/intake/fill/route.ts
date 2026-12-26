@@ -13,7 +13,7 @@ import { requireRole } from "../../../../lib/auth/roles";
 import { scheduleCompetitorLookUp } from "../../../../lib/research/lookup-after";
 import { fillEntityField, IntakeError } from "../../../../lib/intake/service";
 import { fillMarginInMoney, MarginError, sheetFillRows } from "../../../../lib/profile/fill-rows";
-import { MARGIN_FIELD } from "../../../../lib/profile/margin";
+import { marginIsAmount } from "../../../../lib/profile/margin";
 import { requestLocale } from "../../../../lib/i18n/server";
 import { logSafeError } from "../../../../lib/core/log-safe";
 
@@ -58,9 +58,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: "entity and field required" }, { status: 400 });
     }
     // A margin given in money goes in as an amount and is worked out as % of the price.
-    const inMoney =
-      body.field === MARGIN_FIELD && typeof body.value === "object" && body.value !== null;
-    const result = inMoney
+    const result = marginIsAmount(body.field, body.value)
       ? await fillMarginInMoney(session.profile_id, body.entity, body.value)
       : await fillEntityField(
           session.profile_id,

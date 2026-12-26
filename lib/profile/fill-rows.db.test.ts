@@ -15,6 +15,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { bootstrapIntake, getIntakeState, IntakeError } from "../intake/service";
 import { writeField } from "./field-store";
+import { estimatedCell, OWNER_ESTIMATE } from "../intake/basis";
 import { fillMarginInMoney, MarginError, sheetFillRows } from "./fill-rows";
 import { moneyExportRows } from "./money-export";
 
@@ -179,5 +180,28 @@ describe("a margin in money", () => {
       "not_askable",
     );
     expect((await current(`${priced}.margin_stated`))?.value).toBe(30);
+  });
+});
+
+describe("a rough margin in money", () => {
+  it("is an estimate, and so is the % worked out from it (TASKS-TEDI 45, 59)", async () => {
+    const [o] = await db
+      .insert(offers)
+      .values({ profile_id: profileId, kind: "physical" })
+      .returning({ id: offers.id });
+    const rough = `offers.${o!.id}`;
+    const ids = [priced, unpriced].map((e) => e.slice("offers.".length));
+    await stated("offers", { entity_ids: [...ids, o!.id] });
+    await stated(`${rough}.name`, "Váza");
+    await stated(`${rough}.price`, { amount_minor: 1000000, currency: "HUF" });
+
+    await fillMarginInMoney(profileId, rough, estimatedCell({ amount_major: "4000" }, true));
+    const amount = await current(`${rough}.margin_amount_stated`);
+    expect(amount?.value).toEqual({ amount_minor: 400000, currency: "HUF" });
+    expect(Number(amount?.confidence)).toBe(OWNER_ESTIMATE);
+    expect(amount?.note).toBe("owner marked as estimate");
+    const percent = await current(`${rough}.margin_stated`);
+    expect(percent?.value).toBe(40);
+    expect(Number(percent?.confidence)).toBeLessThan(OWNER_ESTIMATE);
   });
 });

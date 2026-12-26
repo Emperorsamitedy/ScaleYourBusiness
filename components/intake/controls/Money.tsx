@@ -12,20 +12,22 @@
 // measured reference ruler lives in QuestionCard, from already_read.
 //
 // L-2: in English the box groups as it always did. In another language it
-// takes the figure as the person writes it ("1.234,56", "1 234,56") and
-// reads it through lib/intake/amount-input; a figure that reads two ways
-// ("1.200") is asked about, never guessed (AmountChoice).
+// takes the figure as the person writes it ("1.234,56", "1 234,56"); a
+// figure that reads two ways ("1.200") is asked about, never guessed
+// (AmountChoice). Words stay as typed in every language: "free" is 0, and
+// what lib/intake/amount-input can't read goes to Next (TASKS-TEDI 44, 45).
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
-import { readTypedAmount } from "@/lib/intake/amount-input";
+import { readFormFigure } from "@/lib/intake/amount-input";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { num } from "../../sheet/num";
 import { currencyMark } from "../record";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
-import type { ControlProps } from "./shared";
+import { ReadBack } from "./ReadBack";
+import type { ControlChange, ControlProps } from "./shared";
 
 /** "1234567.5" → "1,234,567.5" (integer part grouped, decimals kept). */
 function group(intPart: string, decPart: string | undefined): string {
@@ -44,15 +46,16 @@ export function MoneyControl({
   question,
   onChange,
   onCommit,
+  filled,
   afterRows = false,
 }: ControlProps & { afterRows?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
   const caretRef = useRef<number | null>(null);
-  const [display, setDisplay] = useState("");
-  const [estimate, setEstimate] = useState(false);
+  const [display, setDisplay] = useState(filled?.text ?? "");
+  const [estimate, setEstimate] = useState(filled?.estimate ?? false);
   const [picked, setPicked] = useState<string | null>(null);
   // Rule 1 (audit S5): the amount's own currency, the reporting one first.
-  const [currency, setCurrency] = useState(question.currency);
+  const [currency, setCurrency] = useState(filled?.currency ?? question.currency);
   const { locale } = useIntakeWords();
   const t = useTranslations("intake.amount");
   const local = locale !== "en";
@@ -63,6 +66,12 @@ export function MoneyControl({
     if (!afterRows) ref.current?.focus({ preventScroll: true });
   }, [afterRows]);
 
+  // A reading put back in the box counts as typed, so Next records it as it stands.
+  useEffect(() => {
+    if (filled) onChange(changeOf(filled.text));
+    // Once, on mount: it is a starting point, not a value to keep re-applying.
+  }, []);
+
   // Restore the caret after React re-renders the formatted value.
   useLayoutEffect(() => {
     if (caretRef.current !== null && ref.current) {
@@ -71,28 +80,28 @@ export function MoneyControl({
     }
   }, [display]);
 
-  const wireOf = (
-    formatted: string,
-    choice: string | null = picked,
-    code: string = currency,
-  ): unknown => {
-    if (local) {
-      const decimal = settledDecimal(readTypedAmount(formatted), choice);
-      return decimal === null ? null : amountWire(decimal, code, question.currency);
-    }
-    const { intPart, decPart } = parse(formatted);
-    if (intPart === "" && (decPart === undefined || decPart === "")) return null;
-    const n = Number(`${intPart === "" ? "0" : intPart}.${decPart ?? "0"}`);
-    return Number.isFinite(n) ? amountWire(n, code, question.currency) : null;
+  const changeOf = (
+    typed: string,
+    over: { choice?: string | null; code?: string; estimate?: boolean } = {},
+  ): ControlChange => {
+    const code = over.code ?? currency;
+    const base = { estimate: over.estimate ?? estimate };
+    const read = readFormFigure(typed, code, locale);
+    if (read.kind === "unreadable") return { ...base, wire: null, raw: typed };
+    const decimal = settledDecimal(read, over.choice === undefined ? picked : over.choice);
+    return {
+      ...base,
+      wire: decimal === null ? null : amountWire(decimal, code, question.currency),
+    };
   };
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>): void => {
     const el = e.target;
-    if (local) {
+    if (local || !/^[\d.,\s]*$/.test(el.value)) {
       // As written: no regrouping under the caret, read on every change.
       setPicked(null);
       setDisplay(el.value);
-      onChange({ wire: wireOf(el.value, null), estimate });
+      onChange(changeOf(el.value, { choice: null }));
       return;
     }
     const before = el.value.slice(0, el.selectionStart ?? el.value.length);
@@ -108,28 +117,28 @@ export function MoneyControl({
     }
     caretRef.current = pos;
     setDisplay(next);
-    onChange({ wire: wireOf(next), estimate });
+    onChange(changeOf(next));
   };
 
   const toggleEstimate = (): void => {
     const next = !estimate;
     setEstimate(next);
-    onChange({ wire: wireOf(display), estimate: next });
+    onChange(changeOf(display, { estimate: next }));
   };
 
   const pickCurrency = (code: string): void => {
     setCurrency(code);
-    onChange({ wire: wireOf(display, picked, code), estimate });
+    onChange(changeOf(display, { code }));
   };
 
   const pick = (decimal: string): void => {
     setPicked(decimal);
-    onChange({ wire: wireOf(display, decimal), estimate });
+    onChange(changeOf(display, { choice: decimal }));
   };
 
   const { mark, before } = currencyMark(currency, locale);
   const inputId = `money-${question.id}`;
-  const reading = local ? readTypedAmount(display) : null;
+  const reading = readFormFigure(display, currency, locale);
   return (
     <div className="ix-money">
       <div className="ix-money-box">
@@ -158,13 +167,14 @@ export function MoneyControl({
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault();
-              onCommit({ wire: wireOf(e.currentTarget.value), estimate });
+              onCommit(changeOf(e.currentTarget.value));
             }
           }}
         />
         {!before && <span className="ix-money-mark">{mark}</span>}
       </div>
-      {reading && <AmountChoice reading={reading} picked={picked} onPick={pick} locale={locale} />}
+      <AmountChoice reading={reading} picked={picked} onPick={pick} locale={locale} />
+      <ReadBack filled={filled} text={display} />
       <div className="ix-estimate">
         <button type="button" className="ix-link" aria-pressed={estimate} onClick={toggleEstimate}>
           {estimate ? t("estimated") : t("estimate")}

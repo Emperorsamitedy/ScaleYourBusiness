@@ -4,7 +4,8 @@
 import { describe, expect, it } from "vitest";
 import bank from "../../specs/question-bank-v1.json";
 import { money } from "../core/money";
-import { MARGIN_FIELD, marginMethod, marginPercent } from "./margin";
+import { estimatedCell } from "../intake/basis";
+import { MARGIN_FIELD, marginIsAmount, marginMethod, marginPercent } from "./margin";
 
 describe("marginPercent", () => {
   it("reads an amount as a percentage of the price, to two decimals", () => {
@@ -77,5 +78,17 @@ describe("marginMethod", () => {
     expect(marginMethod(money(2700, "EUR"), money(4500, "EUR"))).toBe(
       "margin = 27.00 EUR margin per sale ÷ 45.00 EUR price × 100",
     );
+  });
+});
+
+describe("marginIsAmount", () => {
+  it("knows an amount from a percentage, rough or not", () => {
+    const amount = { amount_major: "3000", currency: "HUF" };
+    for (const rough of [false, true]) {
+      expect(marginIsAmount(MARGIN_FIELD, estimatedCell(amount, rough))).toBe(true);
+      // "about 40" is 40 %, saved as an estimate: never an amount in money.
+      expect(marginIsAmount(MARGIN_FIELD, estimatedCell(40, rough))).toBe(false);
+    }
+    expect(marginIsAmount("price", amount)).toBe(false);
   });
 });

@@ -362,14 +362,14 @@
       "next": "Suivant",
       "yes": "Oui",
       "no": "Non",
-      "unknown": "Pas de mesure, je ne sais pas",
-      "emptyUnknown": "Répondez, ou choisissez « Pas de mesure, je ne sais pas » pour continuer.",
+      "unknown": "Pas sûr",
+      "emptyUnknown": "Répondez, ou choisissez « Pas sûr » pour continuer.",
       "emptySkip": "Répondez, ou choisissez « Passer pour l’instant » pour continuer.",
       "entityEmpty": "Remplissez au moins le premier champ d’une ligne pour enregistrer.",
       "speak": "Dictez votre réponse",
       "spokenAfter": "Relisez et corrigez si besoin, puis appuyez sur Suivant pour l’enregistrer.",
       "fileStub": "L’envoi de fichiers arrivera dans une prochaine version",
-      "fileUnknown": "choisissez « Pas de mesure, je ne sais pas » pour continuer",
+      "fileUnknown": "choisissez « Pas sûr » pour continuer",
       "fileSkip": "passez pour l’instant pour continuer"
     },
     "amount": {
@@ -379,6 +379,18 @@
       "estimated": "Marqué comme estimation",
       "which": "Que vouliez-vous dire ?",
       "unreadable": "Ce n’est pas lisible comme un chiffre. Utilisez des chiffres, avec une virgule ou un point pour les décimales."
+    },
+    "typed": {
+      "reading": "Lecture de votre réponse…",
+      "readBack": "J’ai lu « {said} » comme {value}. Appuyez sur « Suivant » si c’est juste, ou modifiez-le.",
+      "readBackRow": "J’ai lu « {said} » comme {value}. Modifiez-le si ce n’est pas ça.",
+      "readBackSave": "J’ai lu « {said} » comme {value}. Enregistrez à nouveau si c’est juste, ou modifiez-le.",
+      "readAs": "J’ai lu : {value}.",
+      "meant": "Je voulais dire {value}",
+      "needsDay": "Ajoutez aussi le jour, par exemple {example}.",
+      "notDate": "Je ne vois pas de quelle date il s’agit. Écrivez-la par exemple ainsi : {example}.",
+      "unread": "Une des lignes contient quelque chose que je n’ai pas encore pu lire. Corrigez-le ou effacez-le, puis appuyez sur « Suivant ».",
+      "leaveEmpty": "Pas sûr ? Laissez cette case vide. Elle reste dans cette liste parmi ce qui manque."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -456,7 +468,16 @@
       "stated": "vous avez indiqué <fig>{value} %</fig>",
       "foot": "<strong>Calculé</strong> · {formula} · à partir de {inputs, plural, one {<fig>#</fig> fait enregistré} many {<fig>#</fig> faits enregistrés} other {<fig>#</fig> faits enregistrés}}",
       "readiness": "Préparation du rapport",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "Sur chaque tranche de {hundred} encaissée, il vous reste environ {kept} après les coûts directs.",
+      "lost": "Pour chaque tranche de {hundred} encaissée, vous perdez environ {lost} : les coûts directs dépassent le prix.",
+      "averageKept": "En moyenne sur ce que vous vendez, il vous reste environ {kept} sur chaque tranche de {hundred} du prix après les coûts directs.",
+      "averageLost": "En moyenne sur ce que vous vendez, vous perdez environ {lost} sur chaque tranche de {hundred} du prix : les coûts directs sont plus élevés.",
+      "averageNeeds": "Cela portera sur tout ce que vous encaissez dès que chaque chose vendue aura un prix, un coût et des ventes mensuelles.",
+      "missingOffers": "Il manque encore : ce que vous vendez, à quel prix, et ce qu’une unité vous coûte.",
+      "missingPrice": "Il manque encore : le prix d’au moins une des choses que vous vendez.",
+      "missingCost": "Il manque encore : ce qu’une unité vous coûte à produire ou à livrer.",
+      "missingCurrency": "Il manque encore : un prix et un coût dans la même devise."
     },
     "reconcile": {
       "flag": "À concilier",
@@ -500,6 +521,7 @@
       "too_large": "trop grand pour être conservé exactement",
       "expected_boolean": "oui ou non est attendu",
       "invalid_date": "ce n’est pas une date valide",
+      "needs_day": "il faut aussi le jour",
       "unknown_option": "ce choix ne figure pas dans la liste",
       "not_parseable": "cette réponse a besoin de son propre formulaire",
       "needs_answer": "cette question demande une réponse",
@@ -1188,7 +1210,7 @@
     },
     "value": {
       "pagesSilent": "leurs pages n’en disaient rien",
-      "unknown": "vous ne saviez pas, enregistré",
+      "unknown": "vous n’étiez pas sûr, enregistré",
       "skipped": "passé pour l’instant",
       "notApplicable": "sans objet",
       "unasked": "pas encore posée"
@@ -5609,6 +5631,7 @@
       "openForm": "L’ouvrir là-bas",
       "rowsDone": "C’est tout",
       "fieldSkip": "Laisser de côté",
+      "rowBack": "Ne pas ajouter de ligne",
       "stop": "Arrêter ici"
     },
     "lex": {
@@ -6845,7 +6868,7 @@
       "physicalOnly": "Vous avez dit que l’entreprise est uniquement physique.",
       "socialNames": "Vous l’avez nommé : « {quote} »",
       "socialOther": "Votre réponse sur les comptes de réseaux sociaux ne le nomme pas : « {quote} »",
-      "saidUnknown": "Vous avez dit ne pas savoir.",
+      "saidUnknown": "Vous avez dit ne pas être sûr.",
       "skipped": "Vous avez passé la question.",
       "notAsked": "Pas encore demandé.",
       "hosted": "ScaleX héberge votre page."
@@ -7646,7 +7669,9 @@
       "roas": "chiffre d’affaires mensuel ÷ dépenses publicitaires mensuelles (global : tout le chiffre d’affaires rapporté à toutes les dépenses publicitaires, sans attribution)"
     },
     "live": {
-      "label": "Marge globale"
+      "label": "Ce qu’il vous reste sur chaque vente",
+      "takings": "Σ((prix − coût de revient) × unités vendues) ÷ Σ(prix × unités vendues) × {hundred}",
+      "average": "moyenne(marges des offres), chaque offre comptée une fois"
     }
   },
   "reportWords": {
@@ -8249,7 +8274,7 @@
       "stale": "Seulement {count, plural, one {# semaine complète a été mesurée} many {# semaines complètes ont été mesurées} other {# semaines complètes ont été mesurées}} sur les {recent} dernières (le dernier jour mesuré est le {day}) : une prévision de trésorerie en demande {needed}.",
       "tooLittle": "J’ai {count, plural, one {# semaine complète} many {# semaines complètes} other {# semaines complètes}} de votre {noun} ; une prévision de trésorerie sur {weeks} semaines en demande {needed}.",
       "tooLittleCannot": "Dire ce qui entrera {weeks, plural, one {la semaine prochaine} many {au cours des # prochaines semaines} other {au cours des # prochaines semaines}} : {count, plural, one {# semaine, c’est trop peu} many {# semaines, c’est trop peu} other {# semaines, c’est trop peu}} pour savoir ce qu’est une semaine normale.",
-      "cashUnknown": "Vous m’avez dit ne pas savoir combien de trésorerie l’entreprise a aujourd’hui : il n’y a donc pas encore de point de départ pour une prévision.",
+      "cashUnknown": "Vous m’avez dit ne pas être sûr de la trésorerie de l’entreprise aujourd’hui : il n’y a donc pas encore de point de départ pour une prévision.",
       "cashMissing": "Il me faut savoir combien de trésorerie l’entreprise a environ aujourd’hui pour faire partir la prévision.",
       "cashCan": "Lire votre {noun} : {count, plural, one {# semaine complète} many {# semaines complètes} other {# semaines complètes}} sur les {recent} dernières, de quoi établir une prévision des entrées.",
       "cashCannot": "Dire quand l’argent se fera rare sans savoir d’où il part.",
@@ -8295,7 +8320,7 @@
       "debtStated": "dette déclarée : {amount}, aucun remboursement listé",
       "debtNoRepayment": "aucun remboursement listé",
       "lineBuffer": "le minimum que vous voulez garder sur le compte, comme vous me l’avez dit",
-      "lineUnknown": "vous ne savez pas quel minimum vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
+      "lineUnknown": "vous n’êtes pas sûr du minimum que vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
       "lineNone": "aucune réserve déclarée : la ligne est donc un compte à zéro"
     },
     "payout": {
@@ -11038,7 +11063,7 @@
     "intro": "Environ deux minutes. Vos propres chiffres, déroulés : combien de clients il faut pour couvrir vos coûts, quand l’argent viendrait à manquer, le chiffre sur lequel le plan repose le plus, et la façon la moins chère de le tester. À côté des chiffres d’Eurostat pour des entreprises semblables. Jamais un verdict sur votre idée.",
     "fromCheck": "Pas encore en activité ? Chiffrez plutôt une idée.",
     "pick": "Choisir…",
-    "dontKnow": "Je ne sais pas encore",
+    "dontKnow": "Pas encore sûr",
     "submit": "Faire les calculs",
     "working": "Calculs en cours…",
     "failed": "Cela n’a pas fonctionné. Réessayez dans un instant.",
@@ -12003,7 +12028,7 @@
     "s1": {
       "kicker": "Étape {n} : connecter et répondre",
       "title": "Quelques questions. <em>Chaque réponse</em> est conservée avec sa source.",
-      "lede": "ScaleX pose une question à la fois. « Je ne sais pas » est une réponse valable. Ce que vous dites, ce que ScaleX mesure et ce qu’il calcule vont sur une seule fiche des faits, avec la date et la provenance.",
+      "lede": "ScaleX pose une question à la fois. « Pas sûr » est une réponse valable. Ce que vous dites, ce que ScaleX mesure et ce qu’il calcule vont sur une seule fiche des faits, avec la date et la provenance.",
       "interview": "Entretien",
       "asks": "ScaleX demande",
       "oneAtATime": "une question à la fois",
@@ -12015,7 +12040,7 @@
       },
       "under": "Moins de {amount}",
       "over": "Plus de {amount}",
-      "dontKnow": "Je ne sais pas",
+      "dontKnow": "Pas sûr",
       "srcTold": "vous me l’avez dit",
       "srcGap": "pas encore connu",
       "notKnown": "inconnu",

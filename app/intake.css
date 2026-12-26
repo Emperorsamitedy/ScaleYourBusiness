@@ -832,9 +832,13 @@ button.ix-tile:disabled {
 }
 .ix-estimate {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
   margin-top: 10px;
+}
+.ix-estimate:empty {
+  display: none;
 }
 
 .ix-filestub {
@@ -1071,8 +1075,15 @@ button.ix-tile:disabled {
 }
 .ix-live-fig {
   display: flex;
+  flex: 1 1 200px;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+}
+.ix-live-says {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .ix-big {
   margin: 0;
@@ -1896,6 +1907,10 @@ button.ix-tile:disabled {
   top: 50%;
   bottom: auto;
   transform: translateY(-50%);
+}
+/* no key beside the words when the question's tiles have none */
+.ix-opt.keyless {
+  padding-right: 16px;
 }
 /* a finger has no number keys to press */
 @media (hover: none), (max-width: 640px) {

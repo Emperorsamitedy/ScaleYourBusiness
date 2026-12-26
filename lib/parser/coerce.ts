@@ -9,7 +9,7 @@
 
 import { enumValue } from "../core/enum-value";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
-import { isoDate } from "../core/iso";
+import { isoDate, isoPartialDate } from "../core/iso";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 export type WireValue = unknown;
@@ -30,6 +30,7 @@ export type CoerceCode =
   | "too_large"
   | "expected_boolean"
   | "invalid_date"
+  | "needs_day"
   | "unknown_option"
   | "not_parseable";
 
@@ -121,8 +122,14 @@ export function coerceParsedValue(
     }
     case "date": {
       if (typeof wire !== "string") return fail("expected ISO date string", "invalid_date");
+      // A date is as precise as it was said (TASKS-TEDI 43): a month stays a
+      // month, except where the question asks for the day.
       try {
-        return { ok: true, value: isoDate(wire) };
+        const known = isoPartialDate(wire);
+        if (spec.precision === "day" && known.length < 10) {
+          return fail("the day is needed too", "needs_day");
+        }
+        return { ok: true, value: known.length === 10 ? isoDate(known) : known };
       } catch (error) {
         return fail(error instanceof Error ? error.message : "invalid date", "invalid_date");
       }

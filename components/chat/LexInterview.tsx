@@ -3,7 +3,7 @@
 // The interview with Lex (the owner's fourth round, 2026-11-20): the same
 // questions as the form at /intake, asked one at a time in the conversation.
 // A choice is a button; a name, a figure or an amount is typed in a small
-// box under the question; "I don't know" and "Skip for now" are real
+// box under the question; "Not sure" and "Skip for now" are real
 // answers here as they are there (rule 5).
 //
 // It talks to the interview's own API and to nothing else: POST /api/intake
@@ -14,7 +14,7 @@
 // same service with the same source, and no model is called.
 //
 // Since 2026-11-20 nothing is sent to the form (the owner: "work on the
-// three things you said it doesn't do"): a month is picked here, a table is
+// three things you said it doesn't do"): a date is typed here, a table is
 // built one row and one field at a time, and a file says what the form says,
 // since uploads are not open on either. The owner can ask from another part,
 // change an answer given in this sitting, and settle two answers that
@@ -25,7 +25,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ASSISTANT } from "../../lib/core/assistant";
 import { intlTag } from "../../lib/i18n/locales";
-import type { AppLocale } from "../../lib/i18n/locales";
 import type {
   AnswerAction,
   AnswerResponse,
@@ -43,7 +42,12 @@ import {
   leftInArea,
   openCount,
 } from "../intake/record";
+import { filledFrom, understand } from "../intake/understand";
+import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
+import { partialDate } from "../../lib/i18n/format";
+import { estimatedCell } from "../../lib/intake/basis";
+import { amountWire } from "../../lib/intake/row-currency";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import { Speaker } from "./ChatTurn";
@@ -56,13 +60,13 @@ import {
   choicesOf,
   fieldAnswered,
   fieldKind,
-  monthAnswer,
   pickedAnswer,
   rowDetail,
   rowWords,
   rowsPlan,
   startRows,
   typedAnswer,
+  withoutNewRow,
   withoutRow,
 } from "./interview-model";
 
@@ -72,72 +76,122 @@ interface Refusal {
   values?: Record<string, string | number>;
 }
 
-/** English keeps en-GB, as the app's dates always have. */
-const tagOf = (locale: AppLocale): string => (locale === "en" ? "en-GB" : intlTag(locale));
-
-/** "March 2021" from a picked month; anything else is said as it was typed. */
-function monthWords(raw: string, locale: AppLocale): string {
-  const v = raw.trim();
-  if (!/^\d{4}-\d{2}$/.test(v)) return v;
-  return new Date(`${v}-01T12:00:00Z`).toLocaleDateString(tagOf(locale), {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 /**
  * One thing answered: a question, or one field of a table's row. A choice is
  * pressed, several are picked and then sent, the rest is typed or picked and
  * sent with Next. It holds only what is half typed; the caller gives it a
- * key per question, so a new one starts empty.
+ * key per question, so a new one starts empty. Words the box can't read
+ * ("two and a half grand") are read and put back in it to check, as on the
+ * form (../intake/understand, TASKS-TEDI 45). A date that reads more than one
+ * way ("03/21") is shown with its other readings first, and sent on the next
+ * press.
  */
 function Answerer({
   kind,
   choices,
   long,
-  unit,
+  asks,
   label,
   busy,
   emptyHint,
   onEmpty,
+  onUnknown,
   onAnswer,
 }: {
   kind: AnswerKind;
   choices: readonly Choice[];
   /** A few lines rather than one (the bank's long_text). */
   long: boolean;
-  /** The currency beside an amount's box. */
-  unit: string | null;
+  /** The question the box is for, or the field of its row; an amount's currency; a date's grain. */
+  asks: {
+    questionId: string;
+    field: string | null;
+    currency: string;
+    precision?: "month" | "day" | undefined;
+  };
   /** What the box is for, for a screen reader. */
   label: string;
   busy: boolean;
   /** Said when Next is pressed on nothing. Null: nothing typed is `onEmpty`. */
   emptyHint: string | null;
   onEmpty?: () => void;
+  /** "Not sure", typed. Left out where the question doesn't take it. */
+  onUnknown?: (() => void) | undefined;
   /** The answer as the endpoint takes it, and in the words kept beside the question. */
-  onAnswer: (wire: unknown, said: string) => void;
+  onAnswer: (wire: unknown, said: string, estimate: boolean) => void;
 }) {
   const { tr, locale } = useTr("chat");
   const { tr: it } = useTr("intake");
   const [typed, setTyped] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const [hint, setHint] = useState<string | null>(null);
+  const [filled, setFilled] = useState<Filled | null>(null);
+  const [reading, setReading] = useState(false);
+  /** A date that reads more than one way, as shown: what was typed, its likeliest reading, the rest. */
+  const [ways, setWays] = useState<{ said: string; date: string; others: string[] } | null>(null);
+  /** The reading in the box, until the person changes it. */
+  const mine = filled !== null && filled.text === typed ? filled : null;
+  const currency = mine?.currency ?? asks.currency;
+  const example = partialDate(asks.precision === "day" ? "2019-03-14" : "2019-03", locale);
 
   const nothing = () => {
     if (emptyHint === null) onEmpty?.();
     else setHint(emptyHint);
   };
 
-  const submit = () => {
-    if (kind === "month") {
-      const action = monthAnswer(typed);
-      if (action === null || action.kind !== "value") return nothing();
-      return onAnswer(action.wire, monthWords(typed, locale));
+  const notSure = () => {
+    if (onUnknown) onUnknown();
+    else nothing();
+  };
+
+  /** Words the box couldn't read, read and put back in it; Next then sends them. */
+  const readWords = async () => {
+    const said = typed.trim();
+    setReading(true);
+    setHint(null);
+    const out = await understand(asks.questionId, asks.field, said);
+    setReading(false);
+    if (out.kind === "unknown") return notSure();
+    const next = filledFrom(out, said, { currency: asks.currency, locale });
+    if (next === null) {
+      setHint(kind === "date" ? it("typed.notDate", { example }) : it("amount.unreadable"));
+      return;
     }
-    const read = typedAnswer(kind, typed);
-    if (read.ok && read.action.kind === "value") return onAnswer(read.action.wire, typed.trim());
+    setFilled(next);
+    setTyped(next.text);
+  };
+
+  const submit = () => {
+    if (reading) return;
+    const read = typedAnswer(kind, typed, { currency, locale, precision: asks.precision });
+    if (read.ok && read.action.kind === "value") {
+      const { wire } = read.action;
+      const estimate = mine?.estimate === true;
+      if (kind === "date") {
+        // "03/04/2026" is shown as the day it became before it is sent.
+        if (read.others !== undefined && ways?.said !== typed) {
+          return setWays({ said: typed, date: String(wire), others: read.others });
+        }
+        return onAnswer(wire, partialDate(String(wire), locale), estimate);
+      }
+      if (mine) {
+        const picked =
+          kind === "amount"
+            ? amountWire(
+                (wire as { amount_major: number }).amount_major,
+                mine.currency,
+                asks.currency,
+              )
+            : wire;
+        return onAnswer(picked, mine.value, estimate);
+      }
+      return onAnswer(wire, typed.trim(), false);
+    }
     if (!read.ok && read.reason === "empty") return nothing();
+    if (!read.ok && read.reason === "unknown") return notSure();
+    if (!read.ok && read.reason === "needs_day") {
+      return setHint(it("typed.needsDay", { example }));
+    }
     if (!read.ok && read.reason === "unclear") {
       // An amount written the reader's way with no mark for thousands (rule 3
       // of the catalogue: the figure is formatted here, never typed into a message).
@@ -147,14 +201,36 @@ function Answerer({
       }).format(1200.5);
       return setHint(tr("interview.unclear", { example }));
     }
-    setHint(it("error.unreadable_amount"));
+    void readWords();
   };
 
-  const hintLine = hint !== null && (
-    <p className="lxi-hint" role="alert">
-      {hint}
-    </p>
-  );
+  const hintLine =
+    hint !== null ? (
+      <p className="lxi-hint" role="alert">
+        {hint}
+      </p>
+    ) : reading || mine ? (
+      <p className="lxi-meta" role="status">
+        {mine ? it("typed.readBack", { said: mine.said, value: mine.value }) : it("typed.reading")}
+      </p>
+    ) : ways !== null && ways.said === typed ? (
+      <div className="lxi-row" role="status">
+        <p className="lxi-meta">
+          {it("typed.readBack", { said: typed.trim(), value: partialDate(ways.date, locale) })}
+        </p>
+        {ways.others.map((date) => (
+          <button
+            key={date}
+            type="button"
+            className="lxi-link"
+            disabled={busy}
+            onClick={() => onAnswer(date, partialDate(date, locale), false)}
+          >
+            {it("typed.meant", { value: partialDate(date, locale) })}
+          </button>
+        ))}
+      </div>
+    ) : null;
 
   if (kind === "choice") {
     return (
@@ -165,7 +241,7 @@ function Answerer({
             type="button"
             className="ak-chip"
             disabled={busy}
-            onClick={() => onAnswer(c.wire, c.label)}
+            onClick={() => onAnswer(c.wire, c.label, false)}
           >
             {c.label}
           </button>
@@ -205,7 +281,8 @@ function Answerer({
             onClick={() => {
               const action = pickedAnswer(picked);
               if (action === null || action.kind !== "value") return nothing();
-              onAnswer(action.wire, answerWords(action, choices, "", { unknown: "", skipped: "" }));
+              const said = answerWords(action, choices, "", { unknown: "", skipped: "" });
+              onAnswer(action.wire, said, false);
             }}
           >
             {it("question.next")}
@@ -216,7 +293,7 @@ function Answerer({
     );
   }
 
-  if (kind !== "words" && kind !== "figure" && kind !== "amount" && kind !== "month") return null;
+  if (kind !== "words" && kind !== "figure" && kind !== "amount" && kind !== "date") return null;
   const change = (v: string) => {
     setHint(null);
     setTyped(v);
@@ -244,18 +321,18 @@ function Answerer({
           <input
             className="lxi-field"
             aria-label={label}
-            // A browser with no month picker shows a text box, where a date is typed out.
-            type={kind === "month" ? "month" : "text"}
+            type="text"
+            placeholder={kind === "date" ? example : undefined}
             inputMode={kind === "figure" || kind === "amount" ? "decimal" : undefined}
             autoComplete="off"
             autoFocus
             value={typed}
-            disabled={busy}
+            disabled={busy || reading}
             onChange={(e) => change(e.target.value)}
           />
         )}
-        {unit !== null && <span className="lxi-unit">{unit}</span>}
-        <button type="submit" className="act solid" disabled={busy}>
+        {kind === "amount" && <span className="lxi-unit">{currency}</span>}
+        <button type="submit" className="act solid" disabled={busy || reading}>
           {it("question.next")}
         </button>
       </form>
@@ -358,19 +435,35 @@ function RowsAnswer({
             kind={askedKind}
             choices={choicesOf(asked, { yes: it("question.yes"), no: it("question.no") })}
             long={false}
-            unit={askedKind === "amount" ? asked.currency : null}
+            asks={{ questionId: question.id, field: asked.key, currency: asked.currency }}
             label={asked.prompt}
             busy={busy}
             // A row cannot do without its first field; any other, left empty, is left out.
             emptyHint={isAnchor ? it("question.entityEmpty") : null}
             onEmpty={leave}
-            onAnswer={(wire) => setDraft((d) => (d ? fieldAnswered(d, plan, wire) : d))}
+            onUnknown={isAnchor ? undefined : leave}
+            onAnswer={(wire, _said, estimate) =>
+              setDraft((d) => (d ? fieldAnswered(d, plan, estimatedCell(wire, estimate)) : d))
+            }
           />
-          {!isAnchor && (
+          {/* A row started and not wanted after all goes; the finished ones stay (TASKS-TEDI 47). */}
+          {(!isAnchor || draft.rows.length > 0) && (
             <p className="lxi-row lxi-quiet">
-              <button type="button" className="lxi-link" disabled={busy} onClick={leave}>
-                {tr("interview.fieldSkip")}
-              </button>
+              {!isAnchor && (
+                <button type="button" className="lxi-link" disabled={busy} onClick={leave}>
+                  {tr("interview.fieldSkip")}
+                </button>
+              )}
+              {draft.editing === null && draft.rows.length > 0 && (
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  onClick={() => setDraft((d) => (d ? withoutNewRow(d) : d))}
+                >
+                  {tr("interview.rowBack")}
+                </button>
+              )}
             </p>
           )}
         </div>
@@ -809,13 +902,25 @@ export function LexInterview({
               kind={kind}
               choices={choices}
               long={question.input_type === "long_text"}
-              unit={kind === "amount" ? question.currency : null}
+              asks={{
+                questionId: question.id,
+                field: null,
+                currency: question.currency,
+                precision: question.date_precision,
+              }}
               label={question.prompt}
               busy={busy}
               emptyHint={
                 question.allow_unknown ? it("question.emptyUnknown") : it("question.emptySkip")
               }
-              onAnswer={(wire, said) => answer({ kind: "value", wire }, said)}
+              onUnknown={
+                question.allow_unknown
+                  ? () => answer({ kind: "unknown" }, it("question.unknown"))
+                  : undefined
+              }
+              onAnswer={(wire, said, estimate) =>
+                answer({ kind: "value", wire, ...(estimate ? { estimate } : {}) }, said)
+              }
             />
           )}
 

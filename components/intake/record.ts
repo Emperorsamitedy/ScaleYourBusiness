@@ -24,7 +24,7 @@ import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
 import type { AppLocale } from "@/lib/i18n/locales";
-import { dayMonthYear } from "@/lib/i18n/format";
+import { partialDate } from "@/lib/i18n/format";
 import type { Tr } from "./words";
 import { EN_TR } from "./words";
 
@@ -239,9 +239,9 @@ export function factValue(
     const w = tr("fact.entityCount", { count: ids.length });
     return { text: w, full: w, figure: false };
   }
-  // A date in the person's own writing ("1 Mar 2019").
-  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
-    const w = dayMonthYear(v, locale);
+  // A date in the person's own writing, as precise as it is ("1 Mar 2019", "Mar 2019").
+  if (typeof v === "string" && /^\d{4}-\d{2}(-\d{2})?$/.test(v)) {
+    const w = partialDate(v, locale, true);
     return { text: w, full: w, figure: true };
   }
   // A code's option label, from the bank's overlay (RecordFact.value_words).
@@ -361,6 +361,9 @@ export function currencyMark(
 }
 
 /* ── keys ── */
+
+/** Whether a question's tiles have number keys: all of them, or none when there are more than nine. */
+export const keysShown = (tiles: number): boolean => tiles <= 9;
 
 /**
  * Number keys 1–9 pick a row, but never while the owner is typing: the

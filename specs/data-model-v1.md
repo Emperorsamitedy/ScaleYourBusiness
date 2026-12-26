@@ -270,7 +270,7 @@ interface IdentitySection {
   stage: Field<EnumValue>;                 // 1.5
   current_focus: Field<EnumValue[]>;       // 1.5.1
   current_focus_other: Field<string>;      // 1.5.1a, bank 1.11.0: only when 1.5.1 includes "other"
-  founded: Field<ISODate>;                 // 1.5b, a month (the first of it)
+  founded: Field<PartialDate>;             // 1.5b, as precisely as it was said: "2021-03-14", "2021-03" or "2021"
   opened_on: Field<ISODate>;               // 1.5c, bank 1.11.0: the day it opened to customers; recently launched only
   team_size: Field<number>;
   size_band: Field<EnumValue>;             // 1.6a, business_size: solo | small | medium | large
@@ -280,6 +280,8 @@ interface IdentitySection {
 `size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a. An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
 
 An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
+
+A `PartialDate` (2026-12-25, TASKS-TEDI 43) is a date as precisely as the owner gave it: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. No day is made up: a month is stored and shown as a month, and a year as a year ("2019", never the figure "2,019"). Arithmetic that needs a day counts from the first one it can mean (`earliestDay`, `lib/core/iso.ts`), and that day is never stored or shown as the answer. Months recorded before that date hold the first of the month and stay as they are (rule 3). A date question with `precision: "day"` still takes only a full date.
 
 `opened_on` is the day a recently launched business first opened to customers. Connector sales figures read from that day (or, with no exact day given, from `founded`): a shop's days behind its password are not read as days of zero sales (S3, `lib/connectors/derive.ts`). Only empty days are ever left out: a sale recorded before the stated day (or, for sessions, a visit) means the whole window is read, and a day still to come cuts nothing.
 
@@ -648,7 +650,7 @@ interface InputSpec {
   entity_schema?: "offer" | "supplier" | "competitor" | "channel" | "staff_role";
   min?: number;
   max?: number;
-  allow_unknown: boolean;           // renders an explicit "I don't know" affordance
+  allow_unknown: boolean;           // renders an explicit "Not sure" affordance
 }
 ```
 
@@ -774,7 +776,7 @@ Starting values by source, adjusted by rules:
 | Web research on a competitor | 0.5 |
 | System default | 0.2 |
 
-An owner record enters at its basis (audit 2026-12-20, S1; `lib/intake/basis.ts`): precise 0.75; estimated 0.55 when the owner pressed the estimate button, a text begins "Estimate:", or a table row's own words say "(estimate)"; owner-entered research 0.5 when a text begins "Research:" or a row says "(research)". A gap (`unknown`, `skipped`, `unasked`) carries no value and enters at 0, so it lowers `data_confidence` rather than lifting it. A choice whose code says "I don't know" (`unsure`, `unknown`) is stored as status `unknown`, never `answered` (rule 5, S2).
+An owner record enters at its basis (audit 2026-12-20, S1; `lib/intake/basis.ts`): precise 0.75; estimated 0.55 when the owner pressed the estimate button, a text begins "Estimate:", or a table row's own words say "(estimate)"; one cell of a row, when that figure was read from hedged words ("about 40"), the row's other cells staying as they were (TASKS-TEDI 45); owner-entered research 0.5 when a text begins "Research:" or a row says "(research)". A gap (`unknown`, `skipped`, `unasked`) carries no value and enters at 0, so it lowers `data_confidence` rather than lifting it. A choice whose code says "I don't know" (`unsure`, `unknown`) is stored as status `unknown`, never `answered` (rule 5, S2).
 
 A connector figure summed over a window covering fewer observed days than the window enters at 0.95 × covered ÷ window days, and its note says how many days were read (S3). For the sales-side series (revenue, orders, sessions, units), days before the owner's opening day (`identity.opened_on`, else `identity.founded`) are not read: they count as unread days, never as zero sales, and the note names the day.
 

@@ -105,6 +105,28 @@ export function monthYear(day: string, locale: AppLocale): string {
 }
 
 /**
+ * A date as precisely as it is known: "23 December 2026", "December 2026",
+ * "2026" (TASKS-TEDI 43). A month is never printed with a day. `short`
+ * abbreviates the month as the tables do.
+ */
+export function partialDate(date: string, locale: AppLocale, short = false): string {
+  if (/^\d{4}$/.test(date)) return date;
+  if (/^\d{4}-\d{2}$/.test(date)) {
+    if (!short) return monthYear(`${date}-01`, locale);
+    if (locale === "en") return dayMonthYear(`${date}-01`, locale).replace(/^1 /, "");
+    return dateFormat(`smy|${locale}`, locale, { month: "short", year: "numeric" }).format(
+      dayOf(`${date}-01`),
+    );
+  }
+  if (short || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return dayMonthYear(date, locale);
+  return dateFormat(`ldmy|${locale}`, locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(dayOf(date));
+}
+
+/**
  * Money for a reader — the multi-market spec §A.2, hard rules 1 and 3. The
  * one way an amount becomes words on any surface: rounding and decimals
  * from the currency table (HUF: whole forints), and the presentation the

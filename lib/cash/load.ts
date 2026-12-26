@@ -24,6 +24,7 @@ import { connections, costItems, fieldRecords, metricObservations, offers } from
 import { SELLS_KEY, TYPE_KEY, sourceLabel } from "../charts/load";
 import { CHART_ARCHETYPES, archetypeFor } from "../charts/profiles";
 import type { Field } from "../core/field";
+import { earliestDay } from "../core/iso";
 import { MONEY_METRICS, type MetricKey } from "../connectors/provider";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
@@ -56,8 +57,8 @@ interface Group {
 /** An answered date fact as YYYY-MM-DD, or null. */
 function dateOf(f: Field<unknown> | undefined): string | null {
   if (!f || f.status !== "answered") return null;
-  const v = f.value;
-  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null;
+  // A month or a year (TASKS-TEDI 43) counts from its first day.
+  return earliestDay(f.value);
 }
 
 /** The profile's current facts under the keys the forecast reads. */

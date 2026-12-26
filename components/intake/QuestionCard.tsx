@@ -15,10 +15,11 @@
 //                                  marker highlight: the bank marks no
 //                                  emphasis, and guessing one would put
 //                                  words in its mouth
-//   the choices                    a row of tiles with boxed number keys
+//   the choices                    a row of tiles, with boxed number keys
+//                                  when there are nine tiles or fewer
 //   the ruler                      money only, when a measured reference
 //                                  exists: an axis with its cobalt marker
-//   NO READING — I DON'T KNOW      the dashed tile wherever the bank allows
+//   NOT SURE                       the dashed tile wherever the bank allows
 //                                  an unknown; an explicit unknown stays
 //                                  distinct from a skip (rule 5)
 //   WHY?                           the bank's own help text, folded
@@ -28,6 +29,9 @@
 //
 // The design's WORTH KNOWING box ("every €1 here moves your margin by
 // €134") is not drawn: no sensitivity figure exists in the data.
+//
+// What plain code can't read in a box is read on Next and put back in the
+// box to check: Next again records it (TASKS-TEDI 45, ./understand).
 //
 // Number keys 1–9 press tiles — never while the owner is typing in a
 // field. Validation is inline and specific, and clears on the next input
@@ -45,6 +49,7 @@ import {
   currencyMark,
   factLabel,
   factValue,
+  keysShown,
   minutesFor,
   moneyReference,
   numberKeyIndex,
@@ -62,6 +67,9 @@ import { OptionRow, OptionRows } from "./controls/Rows";
 import type { RowSpec } from "./controls/Rows";
 import { TextControl } from "./controls/Text";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
+import type { Filled } from "./understand";
+import { filledFrom, understand } from "./understand";
+import { partialDate } from "../../lib/i18n/format";
 import { useIntakeWords } from "./words";
 
 interface QuestionCardProps {
@@ -145,8 +153,14 @@ export function QuestionCard({
   const [draft, setDraft] = useState<ControlChange>({ wire: null });
   const [entityRows, setEntityRows] = useState<EntityRow[] | null>(null);
   const [entityValid, setEntityValid] = useState(false);
+  /** A row holds a figure that isn't settled: sending the list would drop it. */
+  const [entityUnread, setEntityUnread] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [picked, setPicked] = useState<readonly string[]>([]);
+  // What was read from the person's words, in the box again; `n` re-creates the box with it.
+  const [filled, setFilled] = useState<{ n: number; reading: Filled } | null>(null);
+  const [reading, setReading] = useState(false);
+  const typedNow = useRef<string | null>(null);
   const committing = useRef(false);
   const firstRow = useRef<HTMLButtonElement>(null);
   const t = useTranslations("intake.question");
@@ -175,6 +189,7 @@ export function QuestionCard({
 
   const handleChange = (change: ControlChange): void => {
     touched();
+    typedNow.current = change.raw ?? null;
     setDraft(change);
   };
 
@@ -195,6 +210,35 @@ export function QuestionCard({
 
   const emptyMessage = question.allow_unknown ? t("emptyUnknown") : t("emptySkip");
 
+  /** Typed words the box couldn't read: "not sure" is that answer; the rest is read and put back. */
+  const readWords = async (change: ControlChange, raw: string): Promise<void> => {
+    if (reading) return;
+    typedNow.current = raw;
+    setReading(true);
+    setLocalError(null);
+    const said = raw.trim();
+    const out = await understand(question.id, null, said);
+    setReading(false);
+    // Typed on meanwhile: what was read is no longer what the box says.
+    if (typedNow.current !== raw) return;
+    if (out.kind === "unknown") {
+      if (question.allow_unknown) commit({ kind: "unknown" });
+      else setLocalError(emptyMessage);
+      return;
+    }
+    const next = filledFrom(out, said, { currency: question.currency, locale });
+    if (next === null) {
+      setLocalError(
+        type === "date"
+          ? tr("typed.notDate", { example: partialDate("2019-03", locale) })
+          : tr("amount.unreadable"),
+      );
+      return;
+    }
+    const estimate = next.estimate || change.estimate === true;
+    setFilled((f) => ({ n: (f?.n ?? 0) + 1, reading: { ...next, estimate } }));
+  };
+
   const record = (change: ControlChange): void => {
     if (leaving) return;
     if (type === "entity_list") {
@@ -202,10 +246,18 @@ export function QuestionCard({
         setLocalError(t("entityEmpty"));
         return;
       }
+      if (entityUnread) {
+        setLocalError(tr("typed.unread"));
+        return;
+      }
       onEntityRows(entityRows);
       return;
     }
     if (change.wire === null || change.wire === undefined) {
+      if (change.raw !== undefined && change.raw.trim() !== "") {
+        void readWords(change, change.raw);
+        return;
+      }
       setLocalError(emptyMessage);
       return;
     }
@@ -282,11 +334,13 @@ export function QuestionCard({
       }
     : null;
   const rows: RowSpec[] = unknownRow ? [...choiceRows, unknownRow] : choiceRows;
+  // Keys on every tile, "Not sure" among them, or on none (TASKS-TEDI 48).
+  const keyed = keysShown(rows.length);
 
   // Number keys press tiles — read from the tiles actually drawn.
-  const rowsRef = useRef(rows);
+  const rowsRef = useRef<readonly RowSpec[]>([]);
   useEffect(() => {
-    rowsRef.current = rows;
+    rowsRef.current = keyed ? rows : [];
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
@@ -306,7 +360,13 @@ export function QuestionCard({
   }, []);
 
   const field = ((): ReactNode => {
-    const props = { question, onChange: handleChange, onCommit: record, initial: prefill };
+    const props = {
+      question,
+      onChange: handleChange,
+      onCommit: record,
+      initial: prefill,
+      filled: filled?.reading ?? null,
+    };
     switch (type) {
       case "text":
         // Keyed on the draft: storage is read after mount, so a waiting draft re-creates the field with it.
@@ -314,17 +374,18 @@ export function QuestionCard({
       case "long_text":
         return <LongTextControl {...props} />;
       case "number":
-        return <NumberControl {...props} />;
+        return <NumberControl key={filled?.n ?? 0} {...props} />;
       case "money":
-        return <MoneyControl {...props} />;
+        return <MoneyControl key={filled?.n ?? 0} {...props} />;
       case "date":
-        return <DateControl {...props} />;
+        return <DateControl key={filled?.n ?? 0} {...props} />;
       case "entity_list":
         return (
           <EntityListControl
             question={question}
-            onRowsChange={(next) => {
+            onRowsChange={(next, unread) => {
               setEntityRows(next);
+              setEntityUnread(unread);
               setEntityValid(next.length > 0);
               setLocalError(null);
               onClearError();
@@ -343,7 +404,10 @@ export function QuestionCard({
   const needsNext = !(type === "single_select" || type === "boolean" || type === "file");
   const nextDisabled =
     leaving ||
-    (type === "entity_list" ? !entityValid : draft.wire === null || draft.wire === undefined);
+    reading ||
+    (type === "entity_list"
+      ? !entityValid
+      : (draft.wire === null || draft.wire === undefined) && (draft.raw ?? "").trim() === "");
   const read = question.already_read;
   const readValue = read ? factValue(read, tr, locale) : null;
   const missingMark = type === "money" ? currencyMark(question.currency, locale) : null;
@@ -403,6 +467,7 @@ export function QuestionCard({
         {choiceRows.length > 0 && (
           <OptionRows
             rows={choiceRows}
+            keyed={keyed}
             labelledBy={labelId}
             disabled={leaving}
             firstRef={firstRow}
@@ -416,6 +481,7 @@ export function QuestionCard({
                 ref={choiceRows.length === 0 && !inLastRow ? firstRow : undefined}
                 row={unknownRow}
                 index={choiceRows.length}
+                keyed={keyed}
                 disabled={leaving}
               />
             )}
@@ -423,6 +489,11 @@ export function QuestionCard({
           </div>
         )}
 
+        {reading && (
+          <p className="ix-note" role="status">
+            {tr("typed.reading")}
+          </p>
+        )}
         {error && (
           <p className="ix-err" role="alert">
             {error}

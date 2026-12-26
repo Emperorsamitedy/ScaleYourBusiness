@@ -302,7 +302,7 @@
         "derived": "{count, plural, one {# calculada} many {# calculadas} other {# calculadas}}",
         "current": "{count, plural, one {# en curso} many {# en curso} other {# en curso}}",
         "open": "{count, plural, one {# abierta} many {# abiertas} other {# abiertas}}",
-        "unknown": "{count, plural, one {# marcada como «no lo sé»} many {# marcadas como «no lo sé»} other {# marcadas como «no lo sé»}}",
+        "unknown": "{count, plural, one {# marcada como «no lo tengo claro»} many {# marcadas como «no lo tengo claro»} other {# marcadas como «no lo tengo claro»}}",
         "skipped": "{count, plural, one {# omitida} many {# omitidas} other {# omitidas}}"
       }
     },
@@ -362,14 +362,14 @@
       "next": "Siguiente",
       "yes": "Sí",
       "no": "No",
-      "unknown": "Sin dato: no lo sé",
-      "emptyUnknown": "Responda a esta pregunta o elija «Sin dato: no lo sé» para continuar.",
+      "unknown": "No lo tengo claro",
+      "emptyUnknown": "Responda a esta pregunta o elija «No lo tengo claro» para continuar.",
       "emptySkip": "Responda a esta pregunta o elija «Omitir por ahora» para continuar.",
       "entityEmpty": "Rellene al menos el primer campo de una fila para registrarla.",
       "speak": "Dicte su respuesta",
       "spokenAfter": "Revísela y corrija lo que haga falta; después pulse Siguiente para registrarla.",
       "fileStub": "La subida de archivos llegará en una sesión posterior",
-      "fileUnknown": "elija «Sin dato: no lo sé» para continuar",
+      "fileUnknown": "elija «No lo tengo claro» para continuar",
       "fileSkip": "omítala por ahora para continuar"
     },
     "amount": {
@@ -379,6 +379,18 @@
       "estimated": "Marcado como estimación",
       "which": "¿Qué quería decir?",
       "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales."
+    },
+    "typed": {
+      "reading": "Leyendo su respuesta…",
+      "readBack": "He leído «{said}» como {value}. Pulse «Siguiente» si es correcto, o cámbielo.",
+      "readBackRow": "He leído «{said}» como {value}. Cámbielo si no es correcto.",
+      "readBackSave": "He leído «{said}» como {value}. Guarde otra vez si es correcto, o cámbielo.",
+      "readAs": "Lo he leído como {value}.",
+      "meant": "Quería decir {value}",
+      "needsDay": "Añada también el día, por ejemplo {example}.",
+      "notDate": "No distingo qué fecha es. Escríbala, por ejemplo, así: {example}.",
+      "unread": "Una de las filas tiene algo que aún no he podido leer. Corríjalo o bórrelo y pulse «Siguiente».",
+      "leaveEmpty": "¿No lo tiene claro? Deje esta casilla vacía. Seguirá en esta lista como dato que falta."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -456,7 +468,16 @@
       "stated": "usted indicó <fig>{value} %</fig>",
       "foot": "<strong>Derivado</strong> · {formula} · a partir de {inputs, plural, one {<fig>#</fig> dato registrado} many {<fig>#</fig> datos registrados} other {<fig>#</fig> datos registrados}}",
       "readiness": "Preparación del informe",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "De cada {hundred} que ingresa, le quedan unos {kept} después de los costes directos.",
+      "lost": "Por cada {hundred} que ingresa, pierde unos {lost}: los costes directos superan el precio.",
+      "averageKept": "De media entre lo que vende, de cada {hundred} del precio le quedan unos {kept} después de los costes directos.",
+      "averageLost": "De media entre lo que vende, pierde unos {lost} por cada {hundred} del precio: los costes directos son más altos.",
+      "averageNeeds": "Valdrá para todo lo que ingresa cuando cada cosa que vende tenga precio, coste y ventas mensuales.",
+      "missingOffers": "Todavía falta: qué vende, a qué precio y cuánto le cuesta cada unidad.",
+      "missingPrice": "Todavía falta: el precio de al menos una de las cosas que vende.",
+      "missingCost": "Todavía falta: cuánto le cuesta producir o entregar una unidad.",
+      "missingCurrency": "Todavía falta: un precio y un coste en la misma moneda."
     },
     "reconcile": {
       "flag": "Por conciliar",
@@ -500,6 +521,7 @@
       "too_large": "demasiado grande para guardarlo con exactitud",
       "expected_boolean": "se esperaba sí o no",
       "invalid_date": "esa fecha no existe",
+      "needs_day": "falta también el día",
       "unknown_option": "esa opción no está en la lista",
       "not_parseable": "esta respuesta necesita su propio formulario",
       "needs_answer": "esta pregunta necesita una respuesta",
@@ -1350,7 +1372,7 @@
     },
     "value": {
       "pagesSilent": "sus páginas no lo decían",
-      "unknown": "no lo sabía: queda registrado",
+      "unknown": "no lo tenía claro: queda registrado",
       "skipped": "omitido por ahora",
       "notApplicable": "no aplica",
       "unasked": "aún no preguntado"
@@ -1375,7 +1397,7 @@
         "observed": "medidos",
         "derived": "calculados por Lex",
         "assumed": "supuestos hasta que confirme",
-        "unknown": "{count, plural, one {dato} many {datos} other {datos}} que aún no sabe",
+        "unknown": "{count, plural, one {dato que aún no tiene claro} many {datos que aún no tiene claros} other {datos que aún no tiene claros}}",
         "skipped": "saltados",
         "unasked": "aún sin preguntar",
         "notApplicable": "no aplican",
@@ -5609,6 +5631,7 @@
       "openForm": "Abrirla allí",
       "rowsDone": "Eso es todo",
       "fieldSkip": "Dejarlo sin rellenar",
+      "rowBack": "No añadir otra fila",
       "stop": "Parar aquí"
     },
     "lex": {
@@ -6845,7 +6868,7 @@
       "physicalOnly": "Dijo que el negocio solo es físico.",
       "socialNames": "Lo nombró: «{quote}»",
       "socialOther": "Su respuesta sobre las cuentas en redes sociales no lo nombra: «{quote}»",
-      "saidUnknown": "Dijo que no lo sabe.",
+      "saidUnknown": "Dijo que no lo tiene claro.",
       "skipped": "Se saltó la pregunta.",
       "notAsked": "Aún no se ha preguntado.",
       "hosted": "ScaleX aloja su página."
@@ -7646,7 +7669,9 @@
       "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)"
     },
     "live": {
-      "label": "Margen combinado"
+      "label": "Lo que le queda de cada venta",
+      "takings": "Σ((precio − coste de entrega) × unidades vendidas) ÷ Σ(precio × unidades vendidas) × {hundred}",
+      "average": "media(margen de cada oferta), cada oferta contada una vez"
     }
   },
   "reportWords": {
@@ -8249,7 +8274,7 @@
       "stale": "Solo {count, plural, one {se midió # semana completa} many {se midieron # semanas completas} other {se midieron # semanas completas}} de las últimas {recent} (el último día medido es el {day}): una previsión de caja necesita {needed}.",
       "tooLittle": "Tengo {count, plural, one {# semana completa} many {# semanas completas} other {# semanas completas}} de sus {noun}; una previsión de caja a {weeks} semanas necesita {needed}.",
       "tooLittleCannot": "Decir qué entrará {weeks, plural, one {la próxima semana} many {en las próximas # semanas} other {en las próximas # semanas}}: {count, plural, one {# semana es muy poco} many {# semanas son muy pocas} other {# semanas son muy pocas}} para saber cómo es una semana normal.",
-      "cashUnknown": "Me dijo que no sabe cuánto efectivo tiene hoy el negocio, así que todavía no hay un punto de partida para la previsión.",
+      "cashUnknown": "Me dijo que no tiene claro cuánto efectivo tiene hoy el negocio, así que todavía no hay un punto de partida para la previsión.",
       "cashMissing": "Necesito saber, aproximadamente, cuánto efectivo tiene hoy el negocio para empezar la previsión.",
       "cashCan": "Leer sus {noun}: {count, plural, one {# semana completa} many {# semanas completas} other {# semanas completas}} de las últimas {recent}, lo suficiente para hacer una previsión de las entradas.",
       "cashCannot": "Decir cuándo se aprieta el dinero sin saber de dónde parte.",
@@ -8295,7 +8320,7 @@
       "debtStated": "deuda indicada: {amount}, sin ningún pago en la lista",
       "debtNoRepayment": "ningún pago en la lista",
       "lineBuffer": "lo mínimo que quiere tener en la cuenta, tal como me indicó",
-      "lineUnknown": "no sabe cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
+      "lineUnknown": "no tiene claro cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
       "lineNone": "no ha indicado ningún colchón, así que la línea es una cuenta vacía"
     },
     "payout": {
@@ -11038,7 +11063,7 @@
     "intro": "Unos dos minutos. Tus propios números, trabajados: cuántos clientes hacen falta para cubrir tus costes, cuándo se acabaría el dinero, el número en el que más se apoya el plan y la forma más barata de ponerlo a prueba. Junto a las cifras de Eurostat para negocios parecidos. Nunca un veredicto sobre tu idea.",
     "fromCheck": "¿Todavía no has empezado? Haz los números de una idea.",
     "pick": "Elige…",
-    "dontKnow": "Aún no lo sé",
+    "dontKnow": "Aún no lo tengo claro",
     "submit": "Hacer los números",
     "working": "Haciendo los números…",
     "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
@@ -12003,7 +12028,7 @@
     "s1": {
       "kicker": "Paso {n}: conectar y responder",
       "title": "Unas pocas preguntas. <em>Cada respuesta</em> se guarda con su fuente.",
-      "lede": "ScaleX hace una pregunta cada vez. «No lo sé» es una respuesta válida. Lo que usted dice, lo que ScaleX mide y lo que calcula va a una misma ficha de datos, con la fecha y el origen.",
+      "lede": "ScaleX hace una pregunta cada vez. «No lo tengo claro» es una respuesta válida. Lo que usted dice, lo que ScaleX mide y lo que calcula va a una misma ficha de datos, con la fecha y el origen.",
       "interview": "Entrevista",
       "asks": "ScaleX pregunta",
       "oneAtATime": "una pregunta cada vez",
@@ -12015,7 +12040,7 @@
       },
       "under": "Menos de {amount}",
       "over": "Más de {amount}",
-      "dontKnow": "No lo sé",
+      "dontKnow": "No lo tengo claro",
       "srcTold": "usted me lo dijo",
       "srcGap": "aún no se sabe",
       "notKnown": "no se sabe",

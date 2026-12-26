@@ -78,6 +78,8 @@ export interface SupersededFact {
   recorded_at: string;
   superseded_at: string;
   note: string | null;
+  /** The value in the reader's words, as FactRow.value_words. */
+  value_words?: string | null;
 }
 export interface FactSheet {
   profile_id: string;
@@ -438,10 +440,12 @@ export function valueView(
   if (f.value === null) {
     return { text: w.tr(`value.${gapKey(f)}`), figure: false, gap: true };
   }
-  if (isFigureText(f.value)) {
+  // Its words first: a founding year is "2019", never the figure "2,019".
+  const words = f.value_words ?? null;
+  if (words === null && isFigureText(f.value)) {
     return { text: refigureNumber(f.value, w.locale), figure: true, gap: false };
   }
-  return { text: f.value_words ?? f.value, figure: false, gap: false };
+  return { text: words ?? f.value, figure: false, gap: false };
 }
 
 /* ── filters ── */

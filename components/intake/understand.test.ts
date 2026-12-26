@@ -1,0 +1,120 @@
+// TASKS-TEDI 45: a reading put back in the box, and the interview's reader
+// asked for it. The server is stood in for; nothing is called.
+
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFormFigure } from "@/lib/intake/amount-input";
+import { readTypedDate } from "@/lib/intake/typed-date";
+import { partialDate } from "@/lib/i18n/format";
+import { LOCALES } from "@/lib/i18n/locales";
+import { trFor } from "@/lib/i18n/server-tr";
+import type { EntityField } from "@/lib/intake/types";
+import { cellDecimal, figureWire } from "./controls/EntityList";
+import { filledFrom, understand } from "./understand";
+
+const EUR = { currency: "EUR", locale: "en" as const };
+afterEach(() => vi.unstubAllGlobals());
+
+describe("a reading as the box's own text", () => {
+  it("is what the box reads back as the same value, in every language", () => {
+    for (const locale of LOCALES) {
+      const money = filledFrom(
+        { kind: "amount", decimal: "2500.5", currency: null, estimate: false },
+        "two and a half grand",
+        { currency: "EUR", locale },
+      );
+      expect(readFormFigure(money?.text ?? "", "EUR", locale), locale).toEqual({
+        kind: "value",
+        decimal: "2500.5",
+      });
+      const date = filledFrom({ kind: "date", date: "2021-04", estimate: false }, "spring", {
+        currency: "EUR",
+        locale,
+      });
+      expect(readTypedDate(date?.text ?? "", { today: "2026-12-25", locale }), locale).toEqual({
+        kind: "value",
+        date: "2021-04",
+        others: [],
+      });
+    }
+  });
+
+  it("says the value in the currency that was named, or the box's", () => {
+    const said = (currency: string | null) =>
+      filledFrom({ kind: "amount", decimal: "2500", currency, estimate: true }, "x", EUR);
+    expect(said(null)).toMatchObject({ value: "€2,500", currency: null, estimate: true });
+    expect(said("HUF")).toMatchObject({ value: "2,500 HUF", currency: "HUF" });
+  });
+
+  it("is said in a sentence that ends once, though a Hungarian or Russian date ends in a point", () => {
+    const sentences = ["readBack", "readBackRow", "readBackSave", "readAs", "needsDay", "notDate"];
+    for (const locale of LOCALES) {
+      const tr = trFor(locale, "intake");
+      const value = partialDate("2026-12-23", locale);
+      for (const key of sentences) {
+        const words = tr(`typed.${key}`, { said: "dec 23", value, example: value });
+        expect(words, `${locale} ${key}`).toContain(value);
+        expect(words, `${locale} ${key}`).not.toContain("..");
+      }
+    }
+  });
+
+  it("puts nothing in the box for 'not clear' or 'not sure'", () => {
+    expect(filledFrom({ kind: "not_clear" }, "x", EUR)).toBeNull();
+    expect(filledFrom({ kind: "unknown" }, "x", EUR)).toBeNull();
+  });
+});
+
+describe("asking for a reading", () => {
+  it("asks once for the same words, and never for 'not sure' or 'n/a'", async () => {
+    const fetcher = vi.fn(async () =>
+      Response.json({ kind: "number", decimal: "12", estimate: false }),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
+    expect(await understand("q1", null, "a dozen")).toMatchObject({ decimal: "12" });
+    expect(await understand("q1", null, "nem tudom")).toEqual({ kind: "unknown" });
+    expect(await understand("q1", null, "n/a")).toEqual({ kind: "not_clear" });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("is not clear when the server refuses, fails or answers something else", async () => {
+    const replies: (() => Promise<Response>)[] = [
+      async () => Response.json({ error: "no" }, { status: 500 }),
+      async () => Response.json({ kind: "surprise" }),
+      async () => {
+        throw new Error("offline");
+      },
+    ];
+    for (const reply of replies) {
+      vi.stubGlobal("fetch", reply);
+      expect(await understand("q2", null, "a few")).toEqual({ kind: "not_clear" });
+    }
+  });
+});
+
+describe("a figure in a table's row", () => {
+  const price = { input_type: "money", currency: "EUR" } as const;
+  it("is its decimal, 0 for free", () => {
+    expect(cellDecimal(price, "24.50", undefined, "en")).toBe("24.5");
+    expect(cellDecimal(price, "free", undefined, "en")).toBe("0");
+    expect(cellDecimal(price, "4 090 Ft", "HUF", "hu-HU")).toBe("4090");
+  });
+  it("goes as an estimate when it was read from hedged words, until the box is changed", () => {
+    const units = { key: "volume_period", input_type: "number", currency: "EUR" } as EntityField;
+    const mark = `volume_period\u0000estimate`;
+    expect(figureWire(units, { volume_period: "40", [mark]: "40" }, "en")).toEqual({
+      cell: 40,
+      estimate: true,
+    });
+    expect(figureWire(units, { volume_period: "45", [mark]: "40" }, "en")).toBe(45);
+    expect(figureWire(units, { volume_period: "40" }, "en")).toBe(40);
+    expect(figureWire(units, { volume_period: "about 40" }, "en")).toBeNull();
+    expect(figureWire(units, {}, "en")).toBeUndefined();
+  });
+  it("is left out when empty or 'not sure', and unsettled when it can't be read", () => {
+    expect(cellDecimal(price, " ", undefined, "en")).toBeUndefined();
+    expect(cellDecimal(price, "not sure", undefined, "en")).toBeUndefined();
+    expect(cellDecimal(price, "about ten", undefined, "en")).toBeNull();
+    expect(cellDecimal(price, "1.200", undefined, "de-DE")).toBeNull();
+  });
+});

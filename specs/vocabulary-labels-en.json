@@ -120,6 +120,21 @@
     "tool_category": {
       "crm": "CRM",
       "ai_tools": "AI tools"
+    },
+    "vat_status": {
+      "unsure": "Not sure"
+    },
+    "demand_trend": {
+      "unsure": "Not sure"
+    },
+    "consent_status": {
+      "unsure": "Not sure"
+    },
+    "price_feeling": {
+      "unsure": "Not sure"
+    },
+    "revenue_trend": {
+      "unknown": "Not sure"
     }
   }
 }

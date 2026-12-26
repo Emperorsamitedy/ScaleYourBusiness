@@ -144,7 +144,7 @@ Three rules held throughout:
 
 **Ask for what the owner knows, not what the analysis needs.** Nobody knows their break-even point offhand, so it is computed from costs and margin rather than asked. Nobody reliably knows average order value, so it is derived from revenue and order count. Asking for derived figures produces confident wrong numbers.
 
-**Make "I don't know" a first-class answer.** `allow_unknown` is true on every question where the answer might legitimately not exist. An owner with no idea of their churn rate should say so in one tap — that gap is itself a finding about the business, and forcing a guess corrupts everything downstream.
+**Make "I don't know" a first-class answer** (shown as "Not sure" since 2026-12-25). `allow_unknown` is true on every question where the answer might legitimately not exist. An owner with no idea of their churn rate should say so in one tap — that gap is itself a finding about the business, and forcing a guess corrupts everything downstream.
 
 **Never imply judgement.** "Is there damaged, expired or dead stock?" is asked alongside a note that this is common, not as an accusation. Owners who feel judged during intake stop being honest, and an intake built on defensive answers is worse than a shorter one.
 

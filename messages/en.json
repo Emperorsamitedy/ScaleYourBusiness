@@ -362,14 +362,14 @@
       "next": "Next",
       "yes": "Yes",
       "no": "No",
-      "unknown": "I don't know",
-      "emptyUnknown": "Answer this, or choose “I don't know” to move on.",
+      "unknown": "Not sure",
+      "emptyUnknown": "Answer this, or choose “Not sure” to move on.",
       "emptySkip": "Answer this, or choose “Skip for now” to move on.",
       "entityEmpty": "Fill in at least the first field of one row to record.",
       "speak": "Speak your answer",
       "spokenAfter": "Read it over and fix anything, then press Next to record it.",
       "fileStub": "File uploads aren’t open yet.",
-      "fileUnknown": "choose “I don’t know” to move on",
+      "fileUnknown": "choose “Not sure” to move on",
       "fileSkip": "skip for now to move on"
     },
     "amount": {
@@ -379,6 +379,18 @@
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
       "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals."
+    },
+    "typed": {
+      "reading": "Reading your answer…",
+      "readBack": "I read “{said}” as {value}. Press Next if that’s right, or change it.",
+      "readBackRow": "I read “{said}” as {value}. Change it if that’s wrong.",
+      "readBackSave": "I read “{said}” as {value}. Save again if that’s right, or change it.",
+      "readAs": "I read that as {value}.",
+      "meant": "I meant {value}",
+      "needsDay": "Add the day too, like {example}.",
+      "notDate": "I can’t tell which date that is. Write it like {example}.",
+      "unread": "One of the rows holds something I couldn’t read yet. Correct it or clear it, then press Next.",
+      "leaveEmpty": "Not sure? Leave this box empty. It stays on this list as missing."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -456,7 +468,16 @@
       "stated": "you stated <fig>{value} %</fig>",
       "foot": "<strong>Derived</strong> · {formula} · from {inputs, plural, one {<fig>#</fig> recorded fact} other {<fig>#</fig> recorded facts}}",
       "readiness": "Report readiness",
-      "readinessPct": "{pct} %"
+      "readinessPct": "{pct} %",
+      "kept": "Of every {hundred} you take in, about {kept} is left after the direct costs.",
+      "lost": "For every {hundred} you take in, you lose about {lost}: the direct costs are higher than the price.",
+      "averageKept": "On average across the things you sell, about {kept} of every {hundred} of the price is left after the direct costs.",
+      "averageLost": "On average across the things you sell, you lose about {lost} on every {hundred} of the price: the direct costs are higher.",
+      "averageNeeds": "It will cover all the money you take in once each thing you sell has a price, a cost and monthly sales.",
+      "missingOffers": "Still missing: what you sell, its price, and what one costs you.",
+      "missingPrice": "Still missing: the price of at least one thing you sell.",
+      "missingCost": "Still missing: what one costs you to make or deliver.",
+      "missingCurrency": "Still missing: a price and a cost in the same currency."
     },
     "reconcile": {
       "flag": "To reconcile",
@@ -500,6 +521,7 @@
       "too_large": "too large to hold exactly",
       "expected_boolean": "expected yes or no",
       "invalid_date": "that isn’t a real date",
+      "needs_day": "that needs the day too",
       "unknown_option": "that choice isn’t on the list",
       "not_parseable": "this answer needs its own form",
       "needs_answer": "this question needs an answer",
@@ -1188,7 +1210,7 @@
     },
     "value": {
       "pagesSilent": "their pages didn't say",
-      "unknown": "you didn't know, recorded",
+      "unknown": "you weren't sure, recorded",
       "skipped": "skipped for now",
       "notApplicable": "doesn't apply",
       "unasked": "not asked yet"
@@ -1213,7 +1235,7 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "{count, plural, one {detail} other {details}} you don’t know yet",
+        "unknown": "{count, plural, one {detail} other {details}} you’re not sure about yet",
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply",
@@ -5609,6 +5631,7 @@
       "openForm": "Open it there",
       "rowsDone": "That's all",
       "fieldSkip": "Leave this out",
+      "rowBack": "Don’t add another row",
       "stop": "Stop here"
     },
     "lex": {
@@ -6845,7 +6868,7 @@
       "physicalOnly": "You said the business is physical only.",
       "socialNames": "You named it: “{quote}”",
       "socialOther": "Your answer about social accounts doesn't name it: “{quote}”",
-      "saidUnknown": "You said you don't know.",
+      "saidUnknown": "You said you’re not sure.",
       "skipped": "You skipped the question.",
       "notAsked": "Not asked yet.",
       "hosted": "ScaleX hosts your page."
@@ -7646,7 +7669,9 @@
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)"
     },
     "live": {
-      "label": "Blended margin"
+      "label": "What you keep from each sale",
+      "takings": "Σ((price − cost to deliver) × units sold) ÷ Σ(price × units sold) × {hundred}",
+      "average": "mean(offer margins), each offer counted once"
     }
   },
   "reportWords": {
@@ -8249,7 +8274,7 @@
       "stale": "Only {count, plural, one {# complete week} other {# complete weeks}} of the last {recent} were measured (the last measured day is {day}): a cash forecast needs {needed}.",
       "tooLittle": "I have {count, plural, one {# complete week} other {# complete weeks}} of your {noun}; a {weeks}-week cash forecast needs {needed}.",
       "tooLittleCannot": "Say what comes in over the next {weeks, plural, one {# week} other {# weeks}}: {count, plural, one {# week} other {# weeks}} is too few to know what a normal week is.",
-      "cashUnknown": "You told me you don't know how much cash the business has today, so there's no starting point for a forecast yet.",
+      "cashUnknown": "You told me you're not sure how much cash the business has today, so there's no starting point for a forecast yet.",
       "cashMissing": "I need roughly how much cash the business has today to start the forecast from.",
       "cashCan": "Read your {noun}: {count, plural, one {# complete week} other {# complete weeks}} of the last {recent}, enough to forecast money in.",
       "cashCannot": "Say when money gets tight without knowing where it starts.",
@@ -8295,7 +8320,7 @@
       "debtStated": "debt stated: {amount}, no repayment listed",
       "debtNoRepayment": "no repayment listed",
       "lineBuffer": "the least you want in the account, as you told me",
-      "lineUnknown": "you don't know the least you'd want in the account, so the line is an empty account",
+      "lineUnknown": "you're not sure of the least you'd want in the account, so the line is an empty account",
       "lineNone": "no buffer stated, so the line is an empty account"
     },
     "payout": {
@@ -11038,7 +11063,7 @@
     "intro": "About two minutes. Your own numbers, worked through: how many customers it takes to cover your costs, when the money would run out, the number the plan leans on most, and the cheapest way to test it. Set beside Eurostat's figures for businesses like it. Never a verdict on your idea.",
     "fromCheck": "Not trading yet? Work an idea through instead.",
     "pick": "Choose…",
-    "dontKnow": "I don't know yet",
+    "dontKnow": "Not sure yet",
     "submit": "Work it through",
     "working": "Working it through…",
     "failed": "That didn't work. Try again in a moment.",
@@ -12003,7 +12028,7 @@
     "s1": {
       "kicker": "Step {n}: connect and answer",
       "title": "A few questions. <em>Every answer</em> is kept with its source.",
-      "lede": "ScaleX asks one question at a time. \"I don't know\" is a fine answer. What you say, what ScaleX measures and what it works out all go on one fact sheet, with the date and where it came from.",
+      "lede": "ScaleX asks one question at a time. \"Not sure\" is a fine answer. What you say, what ScaleX measures and what it works out all go on one fact sheet, with the date and where it came from.",
       "interview": "Interview",
       "asks": "ScaleX asks",
       "oneAtATime": "one question at a time",
@@ -12015,7 +12040,7 @@
       },
       "under": "Under {amount}",
       "over": "Over {amount}",
-      "dontKnow": "I don't know",
+      "dontKnow": "Not sure",
       "srcTold": "you told me",
       "srcGap": "not known yet",
       "notKnown": "not known",

@@ -5,12 +5,14 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { entityTextValue, factWords, labelFactMap } from "./fact-words";
+import { entityTextValue, factWords, labelFactMap, labelHistory } from "./fact-words";
 import type { OverlayWords } from "./words";
 import { ENGLISH_WORDS, bankWords } from "./words";
 import { trFor } from "../i18n/server-tr";
 import { LOCALES } from "../i18n/locales";
 import { factLabel, factValue } from "../../components/intake/record";
+import { ENGLISH_FS, valueView } from "../../components/profile/model";
+import { valueText } from "../../components/report/panel";
 import type { RecordFact } from "../intake/types";
 
 const overlay = (l: string) =>
@@ -75,6 +77,30 @@ describe("factWords", () => {
     // A multi-select is stored as [{ code }, …].
     const sells = overlay("de-DE").vocabularies?.sells_type?.physical_products;
     expect(DE.value("identity.sells", [{ code: "physical_products" }])).toBe(sells);
+  });
+
+  it("reads a date question's answer as a date, never as a figure (TASKS-TEDI 43)", () => {
+    const en = factWords(ENGLISH_WORDS);
+    const sheet = (fw: typeof DE, value: string, locale: "en" | "de-DE") => {
+      const fact = { value, status: "answered", source_kind: "owner_input" };
+      const w = { ...ENGLISH_FS(), locale };
+      return valueView({ ...fact, value_words: fw.textValue("identity.founded", value) }, w);
+    };
+    for (const [fw, locale] of [[en, "en"] as const, [DE, "de-DE"] as const]) {
+      expect(sheet(fw, "2019", locale)).toEqual({ text: "2019", figure: false, gap: false });
+      const map = labelFactMap({ "identity.founded": { value: "2019" } }, fw);
+      expect(valueText(map["identity.founded"] as never, locale)).toBe("2019");
+      const was = labelHistory({ x: [{ key: "identity.founded", value: "2019" }] }, fw).x?.[0];
+      expect(was?.value_words).toBe("2019");
+    }
+    expect(sheet(en, "2019-03", "en").text).toBe("Mar 2019");
+    expect(sheet(DE, "2019-03", "de-DE").text).toBe("März 2019");
+    expect(sheet(DE, "14 Mar 2019", "de-DE").text).toBe("14. März 2019");
+    // A figure is still a figure, and a year in owner text is left alone.
+    expect(en.textValue("revenue.monthly_revenue", "2019")).toBeNull();
+    expect(en.textValue("identity.legal_name", "2019")).toBeNull();
+    const units = { value: "2019", status: "answered", source_kind: "owner_input" };
+    expect(valueView(units)).toMatchObject({ text: "2,019", figure: true });
   });
 
   it("reads a humanised code back to its words, and an entity field by spine", () => {

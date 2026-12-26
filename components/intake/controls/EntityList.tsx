@@ -7,19 +7,27 @@
 // Enter records the whole list.
 
 import { useEffect, useRef, useState } from "react";
-import { readTypedAmount } from "@/lib/intake/amount-input";
+import { readFormFigure } from "@/lib/intake/amount-input";
+import { estimatedCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
+import { saysUnknown } from "@/lib/intake/said-words";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion } from "@/lib/intake/types";
+import type { Filled } from "../understand";
+import { filledFrom, understand } from "../understand";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
+import { ReadBack } from "./ReadBack";
 
 type Row = Record<string, unknown>;
 
 interface EntityListProps {
   question: IntakeQuestion;
-  /** Fires on every edit with the buildable wire rows (empty = invalid). */
-  onRowsChange: (rows: Row[]) => void;
+  /**
+   * Fires on every edit with the buildable wire rows (empty = invalid), and
+   * whether one of them still holds a figure that isn't settled.
+   */
+  onRowsChange: (rows: Row[], unread: boolean) => void;
   /** Enter inside a row asks the card to record the whole list. */
   onRequestSubmit: () => void;
 }
@@ -29,6 +37,9 @@ const PICK = "\u0000";
 
 /** Where a row keeps the currency picked for one of its amounts (rule 1, S5). */
 const currencyKey = (fieldKey: string): string => `${fieldKey}\u0000currency`;
+
+/** Where a row keeps the reading of a hedged figure ("about 40"), while the box still holds it. */
+const estimateKey = (fieldKey: string): string => `${fieldKey}\u0000estimate`;
 
 /** The amount's currency, picked beside the box; the reporting currency first. */
 function CurrencyPick({
@@ -58,48 +69,74 @@ function CurrencyPick({
   );
 }
 
+const isFigure = (field: EntityField): boolean =>
+  field.input_type === "number" || field.input_type === "money";
+
 /**
- * Build the wire value for one sub-field from its raw input state. In
- * English a figure reads as before; in another language through the one
- * reader (lib/intake/amount-input), and an ambiguous one stays unsent
- * until its reading is picked (L-2: never guessed).
+ * A figure's cell, read as the form reads every figure (lib/intake/amount-input):
+ * its decimal; undefined when it is left out, which "not sure" is too; null
+ * while it can't be read or its reading isn't picked, and then the list isn't
+ * sent, since it would go without it.
  */
-function wireOf(field: EntityField, raw: string | boolean | string[], locale: AppLocale): unknown {
+export function cellDecimal(
+  field: Pick<EntityField, "input_type" | "currency">,
+  raw: string,
+  currency: string | undefined,
+  locale: AppLocale,
+): string | null | undefined {
+  const [typed = "", picked = null] = raw.split(PICK);
+  if (typed.trim() === "" || saysUnknown(typed)) return undefined;
+  const code = field.input_type === "money" ? (currency ?? field.currency) : null;
+  return settledDecimal(readFormFigure(typed, code, locale), picked);
+}
+
+/**
+ * A figure's cell as the row sends it: undefined when it is left out, null
+ * while it isn't settled. One read from hedged words goes as an estimate,
+ * until the person changes the box (TASKS-TEDI 45).
+ */
+export function figureWire(
+  field: EntityField,
+  row: Readonly<Record<string, unknown>>,
+  locale: AppLocale,
+): unknown {
+  const raw = String(row[field.key] ?? "");
+  const currency = currencyOf(row, field.key);
+  const decimal = cellDecimal(field, raw, currency, locale);
+  if (decimal === null || decimal === undefined) return decimal;
+  const wire =
+    field.input_type === "money"
+      ? amountWire(decimal, currency ?? null, field.currency)
+      : Number(decimal);
+  return estimatedCell(wire, row[estimateKey(field.key)] === raw);
+}
+
+/** Build the wire value for one sub-field from its raw input state (a figure: cellDecimal). */
+function wireOf(field: EntityField, raw: string | boolean | string[]): unknown {
   if (raw === "" || raw === undefined || (Array.isArray(raw) && raw.length === 0)) return undefined;
-  if (locale !== "en" && (field.input_type === "number" || field.input_type === "money")) {
-    const [typed = "", picked = null] = String(raw).split(PICK);
-    const decimal = settledDecimal(readTypedAmount(typed), picked);
-    if (decimal === null) return undefined;
-    return field.input_type === "money" ? { amount_major: decimal } : Number(decimal);
-  }
-  switch (field.input_type) {
-    case "number":
-      return Number(raw);
-    case "money":
-      return { amount_major: Number(String(raw).replace(/[\s,]/g, "")) };
-    case "boolean":
-      return raw === true || raw === "yes";
-    default:
-      return raw;
-  }
+  return field.input_type === "boolean" ? raw === true || raw === "yes" : raw;
 }
 
 function SubField({
+  questionId,
   field,
   value,
   onChange,
   onEnter,
   currency,
   onCurrency,
+  onEstimate,
 }: {
+  questionId: string;
   field: EntityField;
   value: string | boolean | string[];
   onChange: (v: string | boolean | string[]) => void;
   onEnter: () => void;
   currency?: string | undefined;
   onCurrency?: ((code: string) => void) | undefined;
+  onEstimate: (text: string) => void;
 }) {
-  const { tr, locale } = useIntakeWords();
+  const { tr } = useIntakeWords();
   const enter = (e: React.KeyboardEvent): void => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -172,44 +209,17 @@ function SubField({
         />
       );
     case "money":
-      if (locale !== "en")
-        return (
-          <LocalFigure
-            field={field}
-            value={value}
-            onChange={onChange}
-            onEnter={enter}
-            currency={currency}
-            onCurrency={onCurrency}
-          />
-        );
-      return (
-        <span className="ix-sub-money">
-          <input
-            className="ix-input"
-            type="text"
-            inputMode="numeric"
-            placeholder={field.prompt}
-            aria-label={field.prompt}
-            value={typeof value === "string" ? value : ""}
-            onChange={(e) => onChange(e.target.value.replace(/[^\d.,\s]/g, ""))}
-            onKeyDown={enter}
-          />
-          <CurrencyPick field={field} value={currency} onChange={(c) => onCurrency?.(c)} />
-        </span>
-      );
     case "number":
-      if (locale !== "en")
-        return <LocalFigure field={field} value={value} onChange={onChange} onEnter={enter} />;
       return (
-        <input
-          className="ix-input"
-          type="number"
-          placeholder={field.prompt}
-          aria-label={field.prompt}
-          value={typeof value === "string" ? value : ""}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={enter}
+        <FigureField
+          questionId={questionId}
+          field={field}
+          value={value}
+          onChange={onChange}
+          onEnter={enter}
+          currency={currency}
+          onCurrency={onCurrency}
+          onEstimate={onEstimate}
         />
       );
     default:
@@ -227,24 +237,58 @@ function SubField({
   }
 }
 
-/** L-2: a row figure in the person's writing, with the "which did you mean?" when it reads two ways. */
-function LocalFigure({
+/**
+ * L-2: a row figure in the person's writing, with the "which did you mean?"
+ * when it reads two ways. Words plain code can't read are read when the
+ * person leaves the box, and put back in it to check (TASKS-TEDI 45).
+ */
+function FigureField({
+  questionId,
   field,
   value,
   onChange,
   onEnter,
   currency,
   onCurrency,
+  onEstimate,
 }: {
+  questionId: string;
   field: EntityField;
   value: string | boolean | string[];
   onChange: (v: string) => void;
   onEnter: (e: React.KeyboardEvent) => void;
   currency?: string | undefined;
   onCurrency?: ((code: string) => void) | undefined;
+  /** The words hedged: this text in the box is an estimate. */
+  onEstimate: (text: string) => void;
 }) {
-  const { locale } = useIntakeWords();
+  const { tr, locale } = useIntakeWords();
   const [typed = "", picked = null] = (typeof value === "string" ? value : "").split(PICK);
+  const money = field.input_type === "money";
+  const figure = readFormFigure(typed, money ? (currency ?? field.currency) : null, locale);
+  const [filled, setFilled] = useState<Filled | null>(null);
+  /** The words being read, or the ones that couldn't be. */
+  const [words, setWords] = useState<{ said: string; state: "reading" | "failed" } | null>(null);
+  const now = useRef(typed);
+  now.current = typed;
+
+  const readWords = async (): Promise<void> => {
+    if (figure.kind !== "unreadable" || saysUnknown(typed) || words?.said === typed) return;
+    setWords({ said: typed, state: "reading" });
+    const out = await understand(questionId, field.key, typed.trim());
+    if (now.current !== typed) return;
+    const next = filledFrom(out, typed.trim(), { currency: currency ?? field.currency, locale });
+    if (next === null) {
+      setWords({ said: typed, state: "failed" });
+      return;
+    }
+    setWords(null);
+    setFilled(next);
+    if (next.currency !== null) onCurrency?.(next.currency);
+    if (next.estimate) onEstimate(next.text);
+    onChange(next.text);
+  };
+
   return (
     <span className="ix-sub-money">
       <input
@@ -255,17 +299,25 @@ function LocalFigure({
         aria-label={field.prompt}
         value={typed}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={onEnter}
+        onBlur={() => void readWords()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") void readWords();
+          onEnter(e);
+        }}
       />
-      {field.input_type === "money" && (
-        <CurrencyPick field={field} value={currency} onChange={(c) => onCurrency?.(c)} />
-      )}
+      {money && <CurrencyPick field={field} value={currency} onChange={(c) => onCurrency?.(c)} />}
       <AmountChoice
-        reading={readTypedAmount(typed)}
+        reading={figure}
         picked={picked}
         onPick={(d) => onChange(`${typed}${PICK}${d}`)}
         locale={locale}
       />
+      {words !== null && words.said === typed && (
+        <p className="ix-note" role="status">
+          {words.state === "reading" ? tr("typed.reading") : tr("amount.unreadable")}
+        </p>
+      )}
+      <ReadBack filled={filled} text={typed} row />
     </span>
   );
 }
@@ -295,28 +347,24 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
       const v = anchor ? r[anchor.key] : undefined;
       return typeof v === "string" ? v.trim() !== "" : v !== undefined;
     });
-    onRowsChange(
-      valid.map((r) => {
-        const out: Row = {};
-        for (const f of fields) {
-          const raw = r[f.key];
-          if (raw === undefined) continue;
-          const wire = wireOf(f, raw, locale);
-          if (wire === undefined) continue;
-          if (f.input_type === "money") {
-            const picked = r[currencyKey(f.key)];
-            out[f.key] = amountWire(
-              (wire as { amount_major: number | string }).amount_major,
-              typeof picked === "string" ? picked : null,
-              f.currency,
-            );
-          } else {
-            out[f.key] = wire;
-          }
+    let unread = false;
+    const wires = valid.map((r) => {
+      const out: Row = {};
+      for (const f of fields) {
+        const raw = r[f.key];
+        if (raw === undefined) continue;
+        if (isFigure(f)) {
+          const wire = figureWire(f, r, locale);
+          if (wire === null) unread = true;
+          if (wire !== null && wire !== undefined) out[f.key] = wire;
+          continue;
         }
-        return out;
-      }),
-    );
+        const wire = wireOf(f, raw);
+        if (wire !== undefined) out[f.key] = wire;
+      }
+      return out;
+    });
+    onRowsChange(wires, unread);
   };
 
   const submit = (): void => onRequestSubmit();
@@ -346,12 +394,14 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
             {core.map((f) => (
               <SubField
                 key={f.key}
+                questionId={question.id}
                 field={f}
                 value={row[f.key] ?? (f.input_type === "multi_select" ? [] : "")}
                 onChange={(v) => setCell(i, f.key, v)}
                 onEnter={submit}
                 currency={currencyOf(row, f.key)}
                 onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
+                onEstimate={(t) => setCell(i, estimateKey(f.key), t)}
               />
             ))}
           </div>
@@ -360,12 +410,14 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
               {rest.map((f) => (
                 <SubField
                   key={f.key}
+                  questionId={question.id}
                   field={f}
                   value={row[f.key] ?? (f.input_type === "multi_select" ? [] : "")}
                   onChange={(v) => setCell(i, f.key, v)}
                   onEnter={submit}
                   currency={currencyOf(row, f.key)}
                   onCurrency={(c) => setCell(i, currencyKey(f.key), c)}
+                  onEstimate={(t) => setCell(i, estimateKey(f.key), t)}
                 />
               ))}
             </div>

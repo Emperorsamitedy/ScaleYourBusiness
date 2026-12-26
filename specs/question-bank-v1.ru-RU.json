@@ -816,7 +816,7 @@
       "exempt": "Освобождение от НДС",
       "below_threshold": "Ниже порога",
       "not_applicable": "Не применяется",
-      "unsure": "Не знаю"
+      "unsure": "Затрудняюсь ответить"
     },
     "growth_blocker": {
       "not_enough_leads": "Мало лидов",
@@ -879,7 +879,7 @@
       "growing": "Растёт",
       "stable": "Стабилен",
       "declining": "Сокращается",
-      "unsure": "Не знаю"
+      "unsure": "Затрудняюсь ответить"
     },
     "support_channel": {
       "email": "Электронная почта",
@@ -930,7 +930,7 @@
       "explicit_consent": "Явное согласие",
       "implied_consent": "Подразумеваемое согласие",
       "no_consent": "Нет согласия",
-      "unsure": "Не знаю"
+      "unsure": "Затрудняюсь ответить"
     },
     "goal_horizon": {
       "3_months": "3 месяца",
@@ -941,7 +941,7 @@
       "too_low": "Слишком низкие",
       "about_right": "Примерно правильные",
       "too_high": "Слишком высокие",
-      "unsure": "Не знаю"
+      "unsure": "Затрудняюсь ответить"
     },
     "sales_asset": {
       "scripts": "Скрипты",

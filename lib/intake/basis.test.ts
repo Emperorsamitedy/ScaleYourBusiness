@@ -8,6 +8,8 @@ import {
   OWNER_RESEARCH,
   basisNote,
   basisOfAnswer,
+  estimatedCell,
+  readCell,
   basisOfRow,
   basisOfText,
   choiceSaysUnknown,
@@ -72,5 +74,19 @@ describe('S2 — a choice of "Unsure" is the owner saying they don\'t know (rule
     expect(choiceSaysUnknown({ code: "growing" })).toBe(false);
     expect(choiceSaysUnknown("unsure")).toBe(false); // a free text, not a choice
     expect(choiceSaysUnknown(null)).toBe(false);
+  });
+});
+
+describe("a table cell's own estimate", () => {
+  it("travels with the cell, and reads back", () => {
+    const amount = { amount_major: "40", currency: "HUF" };
+    expect(readCell(estimatedCell(amount, true))).toEqual({ wire: amount, estimate: true });
+    expect(estimatedCell(amount, false)).toBe(amount);
+  });
+  it("is never read into a plain value", () => {
+    for (const wire of [40, "about 40", null, undefined, { amount_major: 40 }, ["a"]]) {
+      expect(readCell(wire)).toEqual({ wire, estimate: false });
+    }
+    expect(readCell({ cell: 40 })).toEqual({ wire: 40, estimate: false });
   });
 });

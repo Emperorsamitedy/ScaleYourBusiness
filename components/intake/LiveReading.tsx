@@ -8,7 +8,13 @@
 // data — no benchmark and no margin target in the owner's goals — so the
 // track is neutral and the card says "no reference range yet". When the
 // owner stated a margin of their own, it is marked on the dial as theirs.
-// The card is not drawn at all when no figure can be computed.
+// TASKS-TEDI 53: "Blended margin" said nothing to the people it is for, so
+// the card is named for what the figure is and says it once more in their
+// own money ("of every €100 you take in, about €38 is left"). That is said
+// only of the whole takings: while a price, a cost or the monthly sales of
+// something is missing, the line says it is an average and what to add.
+// While it can't be worked out the dial stays, without a needle, and the
+// line says what is still missing.
 // Decluttered 2026-11-09 on the owner's instruction: no caption; how the
 // figure was worked out and the missing range sit under "How this works".
 
@@ -17,7 +23,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { LiveReading as Reading } from "@/lib/intake/types";
-import { dialPoint, readinessCells } from "./record";
+import { currencyMark, dialPoint, readinessCells } from "./record";
 import { num } from "../sheet/num";
 import { useIntakeWords } from "./words";
 
@@ -34,7 +40,8 @@ function arc(from: number, to: number, r: number): string {
 }
 
 export function LiveReading({ reading }: { reading: Reading }) {
-  const tip = dialPoint(reading.value_pct, CX, CY, R - 20);
+  const pct = reading.value_pct;
+  const tip = pct === null ? null : dialPoint(pct, CX, CY, R - 20);
   const ticks = Array.from({ length: 21 }, (_, i) => i * 5);
   const stated = reading.stated_pct;
   const statedAt = stated !== null ? dialPoint(stated, CX, CY, R + 9) : null;
@@ -42,10 +49,29 @@ export function LiveReading({ reading }: { reading: Reading }) {
   const tHow = useTranslations("intake");
   const { locale } = useIntakeWords();
   const fig = (chunks: ReactNode) => <span className="fig">{chunks}</span>;
-  const value = num(reading.value_pct, 1, locale);
+  const value = pct === null ? null : num(pct, 1, locale);
+  const { mark, before } = currencyMark(reading.currency, locale);
+  const inMoney = (n: number): string => {
+    const figure = num(n, 0, locale);
+    // A no-break space keeps "100 Ft" on one line.
+    return before ? `${mark}${figure}` : `${figure}\u00a0${mark}`;
+  };
+  const missing = {
+    offers: "missingOffers",
+    price: "missingPrice",
+    cost: "missingCost",
+    currency: "missingCurrency",
+  } as const;
+  const average = reading.basis === "average";
+  const meaning =
+    pct === null
+      ? t(missing[reading.missing ?? "offers"])
+      : pct < 0
+        ? t(average ? "averageLost" : "lost", { hundred: inMoney(100), lost: inMoney(-pct) })
+        : t(average ? "averageKept" : "kept", { hundred: inMoney(100), kept: inMoney(pct) });
   const dialWords = {
     label: reading.label,
-    value,
+    value: value ?? "",
     min: num(0, 0, locale),
     max: num(100, 0, locale),
   };
@@ -61,6 +87,8 @@ export function LiveReading({ reading }: { reading: Reading }) {
           className="ix-dial"
           viewBox="0 0 220 128"
           role="img"
+          // With no figure there is nothing to read off it: the line beside it says why.
+          aria-hidden={value === null}
           aria-label={
             stated !== null
               ? t("dialStated", { ...dialWords, stated: num(stated, 1, locale) })
@@ -97,13 +125,21 @@ export function LiveReading({ reading }: { reading: Reading }) {
             );
           })}
           {statedAt && <circle className="ix-dial-stated" cx={statedAt.x} cy={statedAt.y} r={4} />}
-          <line className="ix-dial-needle" x1={CX} y1={CY} x2={tip.x} y2={tip.y} />
-          <rect className="ix-dial-hub" x={CX - 7} y={CY - 7} width={14} height={14} />
+          {tip && (
+            <>
+              <line className="ix-dial-needle" x1={CX} y1={CY} x2={tip.x} y2={tip.y} />
+              <rect className="ix-dial-hub" x={CX - 7} y={CY - 7} width={14} height={14} />
+            </>
+          )}
         </svg>
         <div className="ix-live-fig">
-          <p className="ix-big fig">
-            {value} <span className="ix-big-unit">%</span>
-          </p>
+          {value !== null && (
+            <p className="ix-big fig">
+              {value} <span className="ix-big-unit">%</span>
+            </p>
+          )}
+          <p className="ix-live-says">{meaning}</p>
+          {average && <p className="ix-note">{t("averageNeeds")}</p>}
           {stated !== null && (
             <p className="ix-note">
               <span className="ix-stated-sw" aria-hidden="true" />{" "}
@@ -113,18 +149,20 @@ export function LiveReading({ reading }: { reading: Reading }) {
         </div>
       </div>
       {/* Provenance (rule 6), folded, never dropped. */}
-      <details className="ix-how ix-card-foot">
-        <summary>{tHow("how")}</summary>
-        <p>
-          {t.rich("foot", {
-            formula: reading.formula,
-            inputs: reading.inputs,
-            fig,
-            strong: (chunks) => <strong>{chunks}</strong>,
-          })}
-        </p>
-        <p>{t("noRange")}</p>
-      </details>
+      {value !== null && (
+        <details className="ix-how ix-card-foot">
+          <summary>{tHow("how")}</summary>
+          <p>
+            {t.rich("foot", {
+              formula: reading.formula,
+              inputs: reading.inputs,
+              fig,
+              strong: (chunks) => <strong>{chunks}</strong>,
+            })}
+          </p>
+          <p>{t("noRange")}</p>
+        </details>
+      )}
     </section>
   );
 }

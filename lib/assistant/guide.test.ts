@@ -65,9 +65,12 @@ describe("the block Lex's answers are given", () => {
   it("holds every screen with its path, and how the interview is answered", () => {
     const text = guideText();
     for (const s of GUIDE) expect(text).toContain(`${s.name} [${s.route}]`);
-    expect(text).toContain("I don't know");
+    expect(text).toContain("choose Not sure");
     expect(text).toContain("Skip for now");
     expect(text).toContain("Stop everything");
+    // TASKS-TEDI 48: a list longer than nine shows no numbers and takes no keys.
+    expect(text).toContain("nine or fewer");
+    expect(text).not.toContain("the number keys 1 to 9 pick too");
   });
 
   it("is the same text every time, so it can be read from cache", () => {

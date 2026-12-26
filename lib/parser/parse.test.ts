@@ -75,6 +75,19 @@ describe("coercion — P0-58's arithmetic, deterministic", () => {
     expect(coerceParsedValue({ type: "single_select" }, "banana", ["a", "b"], HUF).ok).toBe(false);
     expect(coerceParsedValue({ type: "number" }, Number.NaN, [], HUF).ok).toBe(false);
     expect(coerceParsedValue({ type: "date" }, "2026-02-30", [], HUF).ok).toBe(false);
+    // As precise as it was said (TASKS-TEDI 43): no day is added, none is let through missing.
+    expect(coerceParsedValue({ type: "date" }, "2026-12", [], HUF)).toEqual({
+      ok: true,
+      value: "2026-12",
+    });
+    expect(coerceParsedValue({ type: "date" }, "2026", [], HUF)).toEqual({
+      ok: true,
+      value: "2026",
+    });
+    expect(coerceParsedValue({ type: "date" }, "2026-13", [], HUF).ok).toBe(false);
+    expect(coerceParsedValue({ type: "date", precision: "day" }, "2026-12", [], HUF)).toMatchObject(
+      { ok: false, code: "needs_day" },
+    );
   });
 
   it("never fabricates entities or files from text", () => {

@@ -20,6 +20,9 @@ import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
 import { MARGIN_AMOUNT_FIELD } from "../profile/margin";
 import { englishLabel } from "./english-labels";
+import { partialDate } from "../i18n/format";
+import type { AppLocale } from "../i18n/locales";
+import { readTypedDate } from "../intake/typed-date";
 import type { BankWords } from "./words";
 
 interface RawInput {
@@ -68,6 +71,8 @@ export interface FactWords {
    * The same for a value the server already humanised (lib/profile/factsheet
    * repr: "social organic", "a, b"): read back to its codes, and worded only
    * when the overlay knows every one of them — owner text never matches.
+   * A date question's answer reads as a date, as precisely as it was given
+   * ("2019", "Mar 2019"), never as a figure.
    */
   textValue(key: string, text: string | null): string | null;
   /** An entity field's own words, by the entity's spine ("offers") or collection, and field key. */
@@ -125,6 +130,14 @@ function entityInputOf(key: string): RawInput | null {
   return field?.input ?? null;
 }
 
+/** A date question's recorded answer in words, "2019-03" or already "14 Mar 2019"; null for any other. */
+function dateWords(key: string, text: string, locale: AppLocale): string | null {
+  if (byKey.get(key)?.input.type !== "date") return null;
+  // Every stored date carries its year, so which day it is today changes nothing.
+  const read = readTypedDate(text, { today: "2000-01-01", locale: "en" });
+  return read.kind === "value" ? partialDate(read.date, locale, true) : null;
+}
+
 /** A code read as a phrase, capitalised as the interview's options are: "social_organic" → "Social organic". */
 const phraseOf = (code: string): string => {
   const words = code.replace(/_/g, " ").trim();
@@ -155,6 +168,8 @@ const ENGLISH: FactWords = {
   },
   textValue(key, text) {
     if (text === null) return null;
+    const date = dateWords(key, text, "en");
+    if (date !== null) return date;
     const parts = text.split(", ");
     if (!parts.every((p) => CODE_TEXT.test(p))) return null;
     return this.value(
@@ -221,6 +236,8 @@ export function factWords(words: BankWords): FactWords {
     },
     textValue(key, text) {
       if (text === null) return null;
+      const date = dateWords(key, text, words.locale);
+      if (date !== null) return date;
       const parts = text.split(", ");
       if (!parts.every((p) => CODE_TEXT.test(p))) return null;
       return this.value(
@@ -272,6 +289,19 @@ export function labelFactMap<T extends { value: string | null }>(
     };
   }
   return out;
+}
+
+/** Pure: the earlier values of a fact sheet (`history`) worded as its current ones are. */
+export function labelHistory<T extends { key: string; value: string | null }>(
+  history: Record<string, T[]>,
+  fw: FactWords,
+): Record<string, (T & { value_words: string | null })[]> {
+  return Object.fromEntries(
+    Object.entries(history).map(([key, list]) => [
+      key,
+      list.map((f) => ({ ...f, value_words: fw.textValue(f.key, f.value) })),
+    ]),
+  );
 }
 
 /** Pure: an entity field's coded value, by spine and field key, for the fact sheet's entity rows. */

@@ -7,6 +7,7 @@
 
 import type { Money } from "../core/money";
 import { ratioOf, toDecimalString } from "../core/money";
+import { readCell } from "../intake/basis";
 
 export const MARGIN_FIELD = "margin_stated";
 /** The amount as the owner gave it, beside the percentage worked out from it (rules 2 and 6). */
@@ -14,6 +15,16 @@ export const MARGIN_AMOUNT_FIELD = "margin_amount_stated";
 
 export type MarginProblem = "no_price" | "other_currency" | "over_price" | "under_minimum";
 export type MarginReading = { ok: true; percent: number } | { ok: false; problem: MarginProblem };
+
+/**
+ * Pure: whether what a box sent is a margin given as an amount. A rough one
+ * ("about 40") travels in a wrapper that says so (readCell), so what it
+ * carries is looked at, never the wrapper itself.
+ */
+export function marginIsAmount(fieldKey: string, sent: unknown): boolean {
+  const { wire } = readCell(sent);
+  return fieldKey === MARGIN_FIELD && typeof wire === "object" && wire !== null;
+}
 
 /**
  * Pure: a margin per sale as a percentage of the price, to two decimals. Its

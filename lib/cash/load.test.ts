@@ -176,7 +176,7 @@ describe("P5-06/07 — the intake's answers become the forecast's inputs", () =>
     await observe(s.account_id, 70, 50_000, 5);
     const f = forecastCash(await loadCashInputs(s.account_id, s.profile_id, NOW));
     expect(f.status === "refused" && f.reason).toBe("no_cash");
-    expect(f.status === "refused" && f.headline).toMatch(/you don't know/);
+    expect(f.status === "refused" && f.headline).toMatch(/you're not sure/);
   });
 });
 

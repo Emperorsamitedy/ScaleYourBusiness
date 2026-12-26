@@ -11,7 +11,7 @@ import type { AppLocale } from "@/lib/i18n/locales";
 import { num } from "../../sheet/num";
 import { useIntakeWords } from "../words";
 
-/** The two readings of an ambiguous figure, as buttons; the unreadable note otherwise. */
+/** The two readings of an ambiguous figure, as buttons; nothing otherwise. */
 export function AmountChoice({
   reading,
   picked,
@@ -24,7 +24,6 @@ export function AmountChoice({
   locale: AppLocale;
 }) {
   const { tr } = useIntakeWords();
-  if (reading.kind === "unreadable") return <p className="ix-note">{tr("amount.unreadable")}</p>;
   if (reading.kind !== "ambiguous") return null;
   const show = (d: string) => num(Number(d), decimalsOf(d), locale);
   return (

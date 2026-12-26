@@ -48,6 +48,7 @@ import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useAppLocale, useTr } from "../sheet/useTr";
 import { decimalsOf } from "../../lib/intake/amount-input";
+import { estimatedCell } from "../../lib/intake/basis";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
 import { gapBuysWords } from "../../lib/profile/gap-words";
 import { MARGIN_FIELD } from "../../lib/profile/margin";
@@ -72,6 +73,7 @@ import {
   type FillColumn,
   type FillGroupKey,
 } from "./fill-table";
+import { readFillWords } from "./fill-read";
 import { fmtDay } from "../report/figures";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
 import { ToConnect } from "./ToConnect";
@@ -377,6 +379,8 @@ function MissingDetails({
   const [picks, setPicks] = useState<Record<string, string>>({});
   /** The currency picked for an amount, when it is billed in another (rule 1, S5). */
   const [currencies, setCurrencies] = useState<Record<string, string>>({});
+  /** A box's text when it was read from hedged words ("about 40"): saved as an estimate. */
+  const hedged = useRef<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<FillGroupKey | "all">("all");
 
@@ -436,14 +440,32 @@ function MissingDetails({
           continue;
         }
         if (wire.kind === "unreadable") {
-          failed[id] = { kind: "text", text: say("amount.unreadable") };
+          // Words the box can't read are read and put back in it, saved on the next press.
+          const got = await readFillWords(row, field, raw, currencies[id] ?? null, locale);
+          if (got.kind === "filled") {
+            setValues((v) => ({ ...v, [id]: got.filled.text }));
+            if (got.filled.estimate) hedged.current[id] = got.filled.text;
+            const named = got.filled.currency;
+            if (named !== null) setCurrencies((c) => ({ ...c, [id]: named }));
+          }
+          failed[id] = {
+            kind: "text",
+            text:
+              got.kind === "filled"
+                ? say("typed.readBackSave", { said: raw, value: got.filled.value })
+                : say(got.kind === "unknown" ? "typed.leaveEmpty" : "amount.unreadable"),
+          };
           continue;
         }
         try {
           const res = await fetch("/api/intake/fill", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ entity: row.entity, field: field.key, value: wire.value }),
+            body: JSON.stringify({
+              entity: row.entity,
+              field: field.key,
+              value: estimatedCell(wire.value, hedged.current[id] === raw),
+            }),
           });
           if (res.ok) done.push(id);
           else {
@@ -478,7 +500,7 @@ function MissingDetails({
     setErrors(failed);
     if (done.length > 0) await Promise.all([read(), onChanged()]);
     setBusy(false);
-  }, [rows, edited, values, picks, currencies, typing, read, onChanged, t, say]);
+  }, [rows, edited, values, picks, currencies, typing, read, onChanged, t, say, locale]);
 
   const type = useCallback((id: string, value: string) => {
     setValues((v) => ({ ...v, [id]: value }));

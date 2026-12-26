@@ -63,8 +63,8 @@ describe("rule 25 — it refuses below the minimum, saying how much there is", (
     const unknown = refused(forecastCash(baseInputs({ cash: { status: "unknown" } })));
     const missing = refused(forecastCash(baseInputs({ cash: { status: "missing" } })));
     expect(unknown.reason).toBe("no_cash");
-    expect(unknown.headline).toMatch(/you don't know/);
-    expect(missing.headline).not.toMatch(/you don't know/);
+    expect(unknown.headline).toMatch(/you're not sure/);
+    expect(missing.headline).not.toMatch(/you're not sure/);
     expect(missing.needs[0]?.href).toBe("/intake?ask=5.3e");
   });
 

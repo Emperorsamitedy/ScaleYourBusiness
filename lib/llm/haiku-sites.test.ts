@@ -38,6 +38,7 @@ import { liveDraftLlm as liveContentDraftLlm } from "../content/draft";
 import { FaqError, liveFaqLlm } from "../crm/faq";
 import { coerceSchedule, liveScheduleLlm } from "../hours/schedule";
 import { ParserError, liveExtractionLlm } from "../parser/parse";
+import { READ_TYPED_SCHEMA, liveReadTypedLlm } from "../parser/read-typed";
 import { coerceKind, liveClassifyLlm } from "../proposals/generate";
 import { coerceLimits, liveLimitLlm } from "../proposals/hard-limits";
 import { ResearchError, liveResearchLlm } from "../research/competitor";
@@ -198,6 +199,21 @@ describe("answer parser: low effort; a refusal is a ParserError", () => {
     await expect(liveExtractionLlm(args)).rejects.toThrow(ParserError);
     fake.replies.push(refusal("{}"));
     await expect(liveExtractionLlm(args)).rejects.toThrow(/declined/);
+  });
+});
+
+describe("one typed answer: the parser's call with a strict schema (TASKS-TEDI 45)", () => {
+  it("reads behind thinking, asking only for the schema's fields", async () => {
+    fake.replies.push(thinksThen(text('{"outcome":"not_clear"}')));
+    expect((await liveReadTypedLlm(args)).text).toBe('{"outcome":"not_clear"}');
+    expectHaiku("low");
+    expect(lastSent().output_config).toMatchObject({
+      format: { type: "json_schema", schema: READ_TYPED_SCHEMA },
+    });
+  });
+  it("throws a ParserError on a refusal, never reading its text", async () => {
+    fake.replies.push(refusal('{"outcome":"read","number":5}'));
+    await expect(liveReadTypedLlm(args)).rejects.toThrow(ParserError);
   });
 });
 

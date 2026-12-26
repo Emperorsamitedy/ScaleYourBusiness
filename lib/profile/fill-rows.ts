@@ -14,7 +14,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import type { Money } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
-import { OWNER_PRECISE } from "../intake/basis";
+import { basisNote, ownerConfidence, readCell } from "../intake/basis";
 import type { FillableRow } from "../intake/service";
 import { fillableEntityRows, IntakeError, reportingCurrency } from "../intake/service";
 import { coerceParsedValue, type WireValue } from "../parser/coerce";
@@ -101,9 +101,13 @@ export async function fillMarginInMoney(
   if (!row?.fields.some((f) => f.key === MARGIN_FIELD)) {
     throw new IntakeError(`${entity}.${MARGIN_FIELD} can't be filled here`, 409, "not_askable");
   }
+  // A rough amount ("about 3,000") is an estimate, and so is what is worked out from it.
+  const cell = readCell(wire);
+  const basis = cell.estimate ? "estimate" : "stated";
+  const confidence = ownerConfidence("answered", basis);
   const coerced = coerceParsedValue(
     { type: "money" },
-    wire as WireValue,
+    cell.wire as WireValue,
     [],
     await reportingCurrency(profileId),
   );
@@ -128,10 +132,11 @@ export async function fillMarginInMoney(
         id: fieldId(amountKey),
         value: margin,
         status: "answered",
-        confidence: OWNER_PRECISE,
+        confidence,
         source: { kind: "owner_input" },
         observed_at: at,
         recorded_at: at,
+        note: basisNote(basis),
       }),
       { tx },
     );
@@ -143,7 +148,7 @@ export async function fillMarginInMoney(
         status: "inferred",
         // §8.1: min(inputs) × 0.9, as every other worked-out figure.
         confidence:
-          Math.round(Math.min(OWNER_PRECISE, Number(recorded.confidence)) * 0.9 * 1000) / 1000,
+          Math.round(Math.min(confidence, Number(recorded.confidence)) * 0.9 * 1000) / 1000,
         source: {
           kind: "inferred",
           derived_from: [fieldId(amountKey), fieldId(priceKey)],
