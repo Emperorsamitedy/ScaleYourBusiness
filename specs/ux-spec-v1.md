@@ -422,9 +422,11 @@ The card expands in place into a compact repeating row — name, type, price, co
 
 In Lex's interview a row is asked one field at a time. Once one row is done, a row just started can be dropped at any field with "Don't add another row": the finished rows stay (2026-12-25, TASKS-TEDI 47). On the form an empty added row is ignored, and Remove takes any row out.
 
-On the product list, above the first row, "Check on my website" (TASKS-TEDI 50): one address and one button, then one ruled list that scrolls inside itself, a line a product: tick, name, price with its currency, the page it came from. Names and prices are open to change; one already on the list is unticked and says so. The solid button says how many it will add. Rules in `specs/recon-v1.md`.
+On the product list, above the first row, "Check on my website" (TASKS-TEDI 50): one address and one button, then one ruled list that scrolls inside itself, a line a product: tick, name, price with its currency, the page it came from. Names and prices are open to change; one already on the list is unticked and says so. The solid button says how many it will add; while any is ticked, Next asks for them to be added or the list closed first. A product with no price takes the currency most of the others have. Rules in `specs/recon-v1.md`.
 
-A file question (14.1, TASKS-TEDI 49) is one area that takes dropped files and has a "Choose files" button; a phone shows the button only. Under it, one line a file: name, size, its state (sending, checking, saved, or why it was refused) and Remove. Where files can't be kept, the question says so and has only Skip.
+A file question (14.1, TASKS-TEDI 49) is one area that takes dropped files and has a "Choose files" button; a phone shows the button only. Under it, one line a file: name, size, its state (sending, checking, saved, or why it was refused) and Remove. Where files can't be kept, the question says so and has only Skip. Remove takes back a file that is still being sent or checked, too.
+
+A choice with more than 20 options (question 3.2 after a big shop's products were added) has a search box above them, and they scroll inside themselves, so "Not sure" and Skip stay within reach. The same with Lex.
 
 This keeps the metaphor intact while acknowledging that a catalogue is not a question. It also directly serves the completeness score: an owner can add five products with names and prices in ninety seconds and fill in costs later, rather than abandoning at product two.
 

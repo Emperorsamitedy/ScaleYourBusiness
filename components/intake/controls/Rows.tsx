@@ -17,6 +17,7 @@
 
 import { forwardRef } from "react";
 import { optionColumns } from "../record";
+import { FindChoice } from "./Find";
 
 export interface RowSpec {
   id: string;
@@ -71,22 +72,26 @@ export function OptionRows({
   firstRef?: React.Ref<HTMLButtonElement>;
 }) {
   return (
-    <div
-      className="ix-opts"
-      role="group"
-      aria-labelledby={labelledBy}
-      style={{ "--cols": optionColumns(rows.length) } as React.CSSProperties}
-    >
-      {rows.map((row, i) => (
-        <OptionRow
-          key={row.id}
-          ref={i === 0 ? firstRef : undefined}
-          row={row}
-          index={i}
-          keyed={keyed}
-          disabled={disabled}
-        />
-      ))}
-    </div>
+    <FindChoice choices={rows}>
+      {(shown) => (
+        <div
+          className="ix-opts"
+          role="group"
+          aria-labelledby={labelledBy}
+          style={{ "--cols": optionColumns(rows.length) } as React.CSSProperties}
+        >
+          {shown.map((row, i) => (
+            <OptionRow
+              key={row.id}
+              ref={i === 0 ? firstRef : undefined}
+              row={row}
+              index={i}
+              keyed={keyed}
+              disabled={disabled}
+            />
+          ))}
+        </div>
+      )}
+    </FindChoice>
   );
 }

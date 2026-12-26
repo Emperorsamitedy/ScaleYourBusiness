@@ -395,9 +395,14 @@
         "no_room": "a fájlok együtt legfeljebb {limit} MB-ot foglalhatnak; előbb távolítson el egyet",
         "not_arrived": "nem érkezett meg; adja hozzá újra",
         "expired": "túl sokáig tartott a feltöltés; adja hozzá újra",
+        "wait": "ma túl sok fájlt adott hozzá és vett vissza; próbálja újra holnap",
         "off": "ide még nem lehet fájlt feltölteni",
         "failed": "a feltöltés nem sikerült; adja hozzá újra"
       }
+    },
+    "find": {
+      "label": "Keresés a listában",
+      "none": "Nincs ilyen a listában."
     },
     "site": {
       "offer": "Fent vannak már egy weboldalon? A ScaleX be tudja olvasni őket, és Ön választja ki, melyek kerüljenek fel.",
@@ -408,6 +413,9 @@
       "reading": "Beolvasás folyamatban. Akár egy percig is eltarthat.",
       "found": "{count, plural, one {# terméket találtunk itt: {from}.} other {# terméket találtunk itt: {from}.}}",
       "foundMore": "{found, plural, one {# terméket} other {# terméket}} találtunk itt: {from}. Ebből {shown} látszik.",
+      "foundSoFar": "{count, plural, one {Eddig # terméket} other {Eddig # terméket}} találtunk itt: {from}. Van még beolvasatlan oldal.",
+      "morePages": "{count, plural, one {A következő oldal beolvasása} other {A következő # oldal beolvasása}}",
+      "waiting": "{count, plural, one {A weboldalon talált termékek közül # ki van pipálva. Előbb adja hozzá, vagy zárja be azt a listát.} other {A weboldalon talált termékek közül # ki van pipálva. Előbb adja hozzá őket, vagy zárja be azt a listát.}}",
       "look": "Vegye ki a pipát abból, amit nem árul, és javítsa, ami hibás. Még semmi nincs elmentve.",
       "none": "Összes pipa ki",
       "all": "Összes kipipálása",

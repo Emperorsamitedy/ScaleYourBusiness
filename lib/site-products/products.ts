@@ -12,7 +12,6 @@
 import { and, count, desc, eq, gte, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import type { DbTx } from "../../db";
 import { db } from "../../db";
-import { withAdvisoryLock } from "../../db/advisory-lock";
 import {
   connections,
   decisionLog,
@@ -59,7 +58,14 @@ interface HeldRead {
   items: FoundProduct[];
   beyond: number;
   rest: string[];
+  unsure?: boolean;
 }
+
+/**
+ * How long a reading may hold its business's place: the route's own limit
+ * (app/api/intake/products maxDuration). One cut off mid-way frees it then.
+ */
+export const RUN_MS = 120_000;
 
 export class ProductReadError extends Error {
   constructor(readonly why: ReadWhy) {
@@ -217,14 +223,47 @@ const view = (
   from: row.from,
   found: held.items.length + held.beyond + held.rest.length,
   left: held.rest.length,
+  unsure: held.unsure === true,
   products: held.items.map((p) => ({ ...p, listed: listed.has(nameKey(p.name)) })),
 });
 
-/** One reading at a time for a business: it opens up to a hundred pages. */
-const alone = <T>(profileId: string, run: () => Promise<T>): Promise<T> =>
-  withAdvisoryLock(`product-read:${profileId}`, run, () => {
-    throw new ProductReadError("busy");
+/**
+ * One reading at a time for a business: it opens up to a hundred pages. Its
+ * row says it is running (running_until), so nothing of the database is held
+ * while a slow site is read. `start` gives the row's id.
+ */
+async function alone<R extends { id: string }, T>(
+  profileId: string,
+  now: Date,
+  start: (tx: DbTx) => Promise<R>,
+  run: (row: R) => Promise<T>,
+): Promise<T> {
+  const row = await db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`product-read:${profileId}`}))`);
+    const [running] = await tx
+      .select({ id: productReads.id })
+      .from(productReads)
+      .where(
+        and(
+          eq(productReads.profile_id, profileId),
+          gte(productReads.running_until, now.toISOString()),
+        ),
+      )
+      .limit(1);
+    if (running) throw new ProductReadError("busy");
+    const started = await start(tx);
+    await tx
+      .update(productReads)
+      .set({ running_until: new Date(now.getTime() + RUN_MS).toISOString() })
+      .where(eq(productReads.id, started.id));
+    return started;
   });
+  try {
+    return await run(row);
+  } finally {
+    await db.update(productReads).set({ running_until: null }).where(eq(productReads.id, row.id));
+  }
+}
 
 /** Read the products from the website, or from the connected shop. */
 export async function readProducts(args: {
@@ -239,13 +278,14 @@ export async function readProducts(args: {
 }): Promise<ProductsView> {
   const now = args.now ?? new Date();
   const { profileId, accountId } = args;
-  return alone(profileId, async () => {
+  const site = "website" in args.from ? args.from.website.trim().slice(0, 300) : null;
+  const start = async (tx: DbTx): Promise<{ id: string }> => {
     const since = new Date(now.getTime() - 24 * 60 * 60_000).toISOString();
-    const [mine] = await db
+    const [mine] = await tx
       .select({ n: count() })
       .from(productReads)
       .where(and(eq(productReads.profile_id, profileId), gte(productReads.read_at, since)));
-    const [all] = await db
+    const [all] = await tx
       .select({ n: count() })
       .from(productReads)
       .where(gte(productReads.read_at, since));
@@ -257,17 +297,17 @@ export async function readProducts(args: {
     }
     // The row is written first: a reading that finds nothing counts too. The
     // earlier ones are let go of; only the newest can be added from.
-    await db
+    await tx
       .update(productReads)
       .set({ products: null })
       .where(and(eq(productReads.profile_id, profileId), isNotNull(productReads.products)));
-    const site = "website" in args.from ? args.from.website.trim().slice(0, 300) : null;
-    const [row] = await db
+    const [row] = await tx
       .insert(productReads)
       .values({ profile_id: profileId, source: "site", url: site, read_at: now.toISOString() })
       .returning({ id: productReads.id });
-    const id = row!.id;
-
+    return row!;
+  };
+  return alone(profileId, now, start, async ({ id }) => {
     let from: string;
     let read: SiteRead;
     if (site === null) {
@@ -283,7 +323,12 @@ export async function readProducts(args: {
       from = read.why === null ? siteHost(new URL(read.products[0]?.url ?? "")) : site;
     }
     if (read.why !== null) throw new ProductReadError(read.why);
-    const held: HeldRead = { items: read.products, beyond: read.beyond, rest: read.rest };
+    const held: HeldRead = {
+      items: read.products,
+      beyond: read.beyond,
+      rest: read.rest,
+      ...(read.unsure ? { unsure: true } : {}),
+    };
     await db.update(productReads).set({ products: held }).where(eq(productReads.id, id));
     return view({ id, from }, held, (await theList(profileId, LIST_KEY)).names);
   });
@@ -316,20 +361,28 @@ export async function readMoreProducts(args: {
   read?: typeof readNextPages;
   now?: Date;
 }): Promise<ProductsView> {
-  return alone(args.profileId, async () => {
-    const open = await openRead(args.profileId, args.readId, args.now ?? new Date());
+  const now = args.now ?? new Date();
+  const start = async (tx: DbTx) => {
+    const open = await openRead(args.profileId, args.readId, now, tx);
     if (!open) throw new ProductReadError("failed");
-    const { row, held } = open;
+    return { ...open, id: open.row.id };
+  };
+  return alone(args.profileId, now, start, async ({ row, held }) => {
     const next = await (args.read ?? readNextPages)({ rest: held.rest });
     // What is on the screen keeps its place: new ones only ever follow.
     const known = new Set(held.items.map((p) => nameKey(p.name)));
     const items = [...held.items, ...next.products.filter((p) => !known.has(nameKey(p.name)))];
     const grown: HeldRead = {
+      ...held,
       items: items.slice(0, SITE_PRODUCT_LIMITS.products),
       beyond: held.beyond + Math.max(0, items.length - SITE_PRODUCT_LIMITS.products),
       rest: next.rest,
     };
-    await db.update(productReads).set({ products: grown }).where(eq(productReads.id, row.id));
+    // Added from meanwhile, or let go of for a newer reading: nothing is put back.
+    await db
+      .update(productReads)
+      .set({ products: grown })
+      .where(and(eq(productReads.id, row.id), isNotNull(productReads.products)));
     const from = siteHost(new URL(held.items[0]?.url ?? row.url ?? ""));
     return view({ id: row.id, from }, grown, (await theList(args.profileId, LIST_KEY)).names);
   });

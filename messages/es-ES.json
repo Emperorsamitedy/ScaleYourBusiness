@@ -395,9 +395,14 @@
         "no_room": "todos sus archivos juntos pueden ocupar {limit} MB; quite uno primero",
         "not_arrived": "no ha llegado; añádalo de nuevo",
         "expired": "la subida ha tardado demasiado; añádalo de nuevo",
+        "wait": "hoy se han añadido y quitado demasiados archivos; vuelva a intentarlo mañana",
         "off": "aquí todavía no se pueden añadir archivos",
         "failed": "la subida ha fallado; añádalo de nuevo"
       }
+    },
+    "find": {
+      "label": "Buscar en la lista",
+      "none": "No hay nada así en la lista."
     },
     "site": {
       "offer": "¿Ya están en un sitio web? ScaleX puede leerlos y usted elige cuáles añadir.",
@@ -408,6 +413,9 @@
       "reading": "Leyendo. Puede tardar hasta un minuto.",
       "found": "{count, plural, one {Se ha encontrado # producto en {from}.} many {Se han encontrado # productos en {from}.} other {Se han encontrado # productos en {from}.}}",
       "foundMore": "Se han encontrado {found, plural, one {# producto} many {# productos} other {# productos}} en {from}; se muestran {shown}.",
+      "foundSoFar": "Hasta ahora, {count, plural, one {# producto encontrado} many {# productos encontrados} other {# productos encontrados}} en {from}. Quedan páginas por leer.",
+      "morePages": "{count, plural, one {Leer la página siguiente} many {Leer las # páginas siguientes} other {Leer las # páginas siguientes}}",
+      "waiting": "{count, plural, one {Hay un producto de la web marcado. Añádalo primero o cierre esa lista.} many {Hay # productos de la web marcados. Añádalos primero o cierre esa lista.} other {Hay # productos de la web marcados. Añádalos primero o cierre esa lista.}}",
       "look": "Desmarque lo que no vende y corrija lo que esté mal. Todavía no se ha guardado nada.",
       "none": "Desmarcar todo",
       "all": "Marcar todo",

@@ -49,6 +49,8 @@ export interface ProductsView {
   found: number;
   /** Product pages still to read; asking again reads the next ones. */
   left: number;
+  /** The site doesn't say which of its pages are products: `found` is then no number of them. */
+  unsure: boolean;
   products: (FoundProduct & {
     /** A product of this name is already on the list. */
     listed: boolean;
@@ -61,6 +63,18 @@ export interface ProductSources {
   website: string | null;
   /** A connected shop that lists its products. */
   shop: { id: string; label: string } | null;
+}
+
+/**
+ * Pure: the currency for a product found without a price: the one most of the
+ * others have, or the business's own when none has one.
+ */
+export function usualCurrency(products: readonly FoundProduct[], own: string): string {
+  const times = new Map<string, number>();
+  for (const { price } of products) {
+    if (price) times.set(price.currency, (times.get(price.currency) ?? 0) + 1);
+  }
+  return [...times].sort((a, b) => b[1] - a[1])[0]?.[0] ?? own;
 }
 
 /** One ticked product; name and price only where the person changed them. */

@@ -3,18 +3,21 @@ import {
   declaredProducts,
   dollarOf,
   exactPrice,
+  likelyProducts,
   mergeProducts,
   onSite,
   pageLinks,
   plainText,
+  robotsSitemaps,
   shopifyCurrency,
   shopifyProducts,
   shownProducts,
   sitemapUrls,
   wooProducts,
 } from "./parse";
-import { checkedProducts, priceSaid } from "./model";
-import { nameKey } from "./types";
+import { pageAsksForLogin } from "../competitors/read";
+import { checkedProducts, priceSaid, wholePrice } from "./model";
+import { nameKey, usualCurrency } from "./types";
 
 const AT = "https://shop.example/p/mug";
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -229,6 +232,128 @@ describe("prices in plain sight", () => {
   });
 });
 
+describe("what stands beside a price is not always a product", () => {
+  const list = (...lines: string[]) => lines.map((l) => `<li>${l}</li>`).join("");
+  const real = ["Kézműves bögre 4 500 Ft", "Nagy tál 8 900 Ft", "Kis tál 5 200 Ft"];
+  const shown = (...lines: string[]) =>
+    shownProducts(list(...lines), AT, "HUF").map((p) => [p.name, p.price?.amount_minor ?? null]);
+  const kept = real.map((l) => l.replace(/ \d.*/, ""));
+
+  it("a menu's price filters are none, and a page of them is no price list", () => {
+    const filters = ["Ajándékok 1000 Ft-ig", "Ajándékok 1001-2000 Ft-ig", "Készletek 2000 Ft-ig"];
+    expect(shown(...filters)).toEqual([]);
+    expect(shown("Geschenke bis 20 €", "Geschenke unter 50 €", "Regalos hasta 30 €")).toEqual([]);
+    expect(shown(...real, filters[0]!).map(([n]) => n)).toEqual(kept);
+  });
+
+  it("a saving, a unit price and a second price are none", () => {
+    expect(shown("Megtakarítás 39 Ft", "789 Ft / 1 db 750 Ft", "750 Ft / db")).toEqual([]);
+    expect(shown(...real, "Megtakarítás 39 Ft").map(([n]) => n)).toEqual(kept);
+    expect(shown(...real, "750 Ft / db").map(([n]) => n)).toEqual(kept);
+  });
+
+  it('a banner is none: "only", a gift over an amount, delivery', () => {
+    for (const banner of [
+      "Csak 790 Ft",
+      "Válassz ajándékot már 9500 Ft rendelési értéktől",
+      "Ajándék 9500 Ft felett",
+      "Kiszállítás 1 490 Ft",
+      "Versandkosten 4,90 €",
+    ]) {
+      expect(
+        shown(...real, banner).map(([n]) => n),
+        banner,
+      ).toEqual(kept);
+    }
+  });
+
+  it("a label that repeats over different prices is not one product", () => {
+    const cakes = ["8 650 Ft", "7 450 Ft", "4 800 Ft"].map((p) => `Karácsonyi sütemények ${p}`);
+    expect(shown(...cakes)).toEqual([]);
+  });
+
+  it("two figures on a line are a range when both are written as money, and no price when not", () => {
+    expect(shownProducts(list("Balayage 25 000 - 45 000 Ft", ...real), AT, "HUF")[0]).toEqual({
+      name: "Balayage",
+      url: AT,
+      price: { amount_minor: 2_500_000, currency: "HUF" },
+      from: true,
+    });
+    expect(shown("Nike 270 - 1 500 Ft", ...real)[0]).toEqual(["Nike 270", null]);
+    // A number far below the price is part of the name.
+    expect(shown("iPhone 15 - 300 000 Ft", ...real)[0]).toEqual(["iPhone 15", 30_000_000]);
+  });
+});
+
+describe("a page can't hold the server up", () => {
+  const PAGE = 1_500_000;
+  const fill = (piece: string) => piece.repeat(Math.ceil(PAGE / piece.length)).slice(0, PAGE);
+  const hostile = {
+    titles: fill('<a title="xx" '),
+    links: fill("<a "),
+    inputs: fill("<input "),
+    scripts: fill("<script "),
+    data: fill('<script type="application/ld+json">'),
+    comments: fill("<!-- "),
+    metas: fill("<meta "),
+    "tags closed once": `${fill("<a <p <script ")}>`,
+    "a comment at the end": `${fill("<p ")}<!-- -->`,
+    figures: fill("1 111 111 "),
+    dashes: fill("1 - "),
+    products: fill('<div itemscope itemtype="http://schema.org/Product"><b itemprop="name">'),
+    locs: fill("<loc> "),
+    spaces: `<loc>${" ".repeat(PAGE)}`,
+  };
+
+  it.each(Object.entries(hostile))(
+    "1.5 MB of %s is read in a moment",
+    (_, html) => {
+      const at = Date.now();
+      declaredProducts(html, AT);
+      pageLinks(html, AT);
+      shownProducts(html, AT, "EUR");
+      pageAsksForLogin(html);
+      sitemapUrls(html, AT);
+      robotsSitemaps(html);
+      expect(Date.now() - at).toBeLessThan(1_500);
+    },
+    20_000,
+  );
+
+  it("offers inside offers without end are left, not followed", () => {
+    const deep = `${'{"offers":'.repeat(20_000)}1${"}".repeat(20_000)}`;
+    const html = `<script type="application/ld+json">{"@type":"Product","name":"Mug","offers":${deep}}</script>`;
+    expect(declaredProducts(html, AT)).toMatchObject([{ name: "Mug", price: null }]);
+  });
+});
+
+describe("markup as shops really write it", () => {
+  const marked = (
+    name: string,
+    type = "http://schema.org/Product",
+  ) => `<div itemscope itemtype="${type}">
+    <div itemprop="brand" itemscope itemtype="http://schema.org/Brand"><span itemprop="name">Fernhill</span></div>
+    <h1 itemprop="name">${name}</h1>
+    <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+      <meta itemprop="priceCurrency" content="HUF"><span itemprop="price" content="1090">1 090</span></div>
+    <div itemprop="review" itemscope><span itemprop="name">Best ever</span></div></div>`;
+
+  it("the maker's name is not the product's", () => {
+    expect(declaredProducts(marked("Mug") + marked("Bowl"), AT)).toMatchObject([
+      { name: "Mug", price: { amount_minor: 109000, currency: "HUF" } },
+      { name: "Bowl", price: { amount_minor: 109000, currency: "HUF" } },
+    ]);
+  });
+
+  it("an address with no scheme is schema.org's too, another vocabulary's isn't", () => {
+    expect(declaredProducts(marked("Mug", "//schema.org/Product"), AT)[0]?.price).toEqual({
+      amount_minor: 109000,
+      currency: "HUF",
+    });
+    expect(declaredProducts(marked("Mug", "https://other.example/Product"), AT)).toEqual([]);
+  });
+});
+
 describe("the model's words are held to the page", () => {
   const pages = [
     {
@@ -255,6 +380,25 @@ describe("the model's words are held to the page", () => {
     expect(said([{ name: "Gift ideas", price: null }])[0]?.price).toBeNull();
     expect(checkedProducts("not json", pages, "EUR")).toEqual([]);
     expect(checkedProducts('{"products":"x"}', pages, "EUR")).toEqual([]);
+  });
+
+  it("a price cut short is not on the page", () => {
+    const text =
+      "Kézműves bögre 12 500 Ft\nNagy tál €50 000\nKis tál 900 Ft\nFestés 5 000 - 9 000 Ft";
+    const price = (name: string, said: string) =>
+      checkedProducts(
+        JSON.stringify({ products: [{ name, price: said }] }),
+        [{ url: AT, text }],
+        "HUF",
+      )[0]?.price?.amount_minor ?? null;
+    expect(price("Kézműves bögre", "500 Ft")).toBeNull();
+    expect(price("Nagy tál", "€50")).toBeNull();
+    expect(price("Festés", "9 000 Ft")).toBeNull();
+    expect(price("Kézműves bögre", "12 500 Ft")).toBe(1_250_000);
+    expect(price("Nagy tál", "€50 000")).toBe(5_000_000);
+    expect(price("Kis tál", "900 Ft")).toBe(90_000);
+    expect(wholePrice("Facial 60 min - €85.", "€85")).toBe(true);
+    expect(wholePrice("Facial €85.50", "€85")).toBe(false);
   });
 
   it("reads one clear price with one currency", () => {
@@ -300,6 +444,33 @@ describe("one list, and which pages", () => {
       index: true,
       urls: ["https://shop.example/a.xml"],
     });
+  });
+
+  it("where a sitemap names no products, those at the depth most lie at come first, from all along it", () => {
+    const at = (p: string) => `https://shop.example/${p}`;
+    const urls = [
+      at(""),
+      at("info/a/b"),
+      at("forum.php?item=1"),
+      ...Array.from({ length: 40 }, (_, i) => at(`mug-${i}`)),
+      at("cart"),
+    ];
+    const likely = likelyProducts(urls, 4);
+    expect(likely).toHaveLength(40);
+    expect(likely.slice(0, 5)).toEqual([5, 15, 25, 35, 0].map((i) => at(`mug-${i}`)));
+    expect(likelyProducts([at("")], 4)).toEqual([]);
+    expect(likelyProducts([at("one")], 4)).toEqual([at("one")]);
+  });
+
+  it("a product without a price takes the currency most others have, or the business's own", () => {
+    const list = [
+      p("a", null),
+      { ...p("b", 1), price: { amount_minor: 1, currency: "HUF" } },
+      { ...p("c", 1), price: { amount_minor: 1, currency: "HUF" } },
+      p("d", 5),
+    ];
+    expect(usualCurrency(list, "EUR")).toBe("HUF");
+    expect(usualCurrency([p("a", null)], "EUR")).toBe("EUR");
   });
 
   it("a name carries no markup", () => {

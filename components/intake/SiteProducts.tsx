@@ -15,7 +15,7 @@ import { toDecimalString } from "@/lib/core/money";
 import type { Money } from "@/lib/core/money";
 import { readFormFigure, typedDecimal } from "@/lib/intake/amount-input";
 import type { ProductPick, ProductSources, ProductsView, ReadWhy } from "@/lib/site-products/types";
-import { SITE_PRODUCT_LIMITS, nameKey } from "@/lib/site-products/types";
+import { SITE_PRODUCT_LIMITS, nameKey, usualCurrency } from "@/lib/site-products/types";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { AmountChoice, settledDecimal } from "./controls/AmountChoice";
 import { useIntakeWords } from "./words";
@@ -50,13 +50,16 @@ export function SiteProducts({
   typed,
   busy,
   onAdd,
+  onTicked,
 }: {
-  /** The business's own currency, for a price the site didn't give. */
+  /** The business's own currency, for a price when the site gave none at all. */
   currency: string;
   /** Names already typed on this list: not added a second time. */
   typed: readonly string[];
   busy: boolean;
   onAdd: (picked: PickedProducts, count: number) => void;
+  /** How many products are ticked and not added yet: the card's own Next would drop them. */
+  onTicked: (count: number) => void;
 }) {
   const { tr, locale } = useIntakeWords();
   const [sources, setSources] = useState<ProductSources | null>(null);
@@ -69,6 +72,8 @@ export function SiteProducts({
   const field = useId();
   const head = useRef<HTMLParagraphElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const box = useRef<HTMLInputElement>(null);
+  const shopButton = useRef<HTMLButtonElement>(null);
   const gone = useRef(false);
 
   useEffect(() => {
@@ -103,22 +108,35 @@ export function SiteProducts({
     setReading(null);
     if (out === null || isWhy(out) || !Array.isArray((out as ProductsView).products)) {
       setWhy(isWhy(out) ? out.why : "failed");
+      // Back to where it was asked from, to put it right.
+      const from = body.shop === true ? shopButton : box;
+      if (what === "new") requestAnimationFrame(() => from.current?.focus({ preventScroll: true }));
       return;
     }
     if (what === "new") setEdits({});
     setUnread(null);
     setRead(out as ProductsView);
-    if (what === "new") requestAnimationFrame(() => head.current?.focus({ preventScroll: true }));
+    // "Read the next" can be gone with its last page, and the keyboard's place with it.
+    if (what === "new" || (out as ProductsView).left === 0) {
+      requestAnimationFrame(() => head.current?.focus({ preventScroll: true }));
+    }
   };
 
   const typedKeys = useMemo(() => new Set(typed.map(nameKey)), [typed]);
   const products = read?.products ?? [];
+  const priceless = usualCurrency(products, currency);
   const isListed = (i: number) =>
     products[i]!.listed || typedKeys.has(nameKey(edits[i]?.name ?? products[i]!.name));
   const isOn = (i: number) =>
     !isListed(i) && !edits[i]?.off && nameKey(edits[i]?.name ?? products[i]!.name) !== "";
   const ticked = products.flatMap((_, i) => (isOn(i) ? [i] : []));
   const free = products.flatMap((_, i) => (isListed(i) ? [] : [i]));
+
+  const told = useRef(onTicked);
+  useEffect(() => {
+    told.current = onTicked;
+  });
+  useEffect(() => told.current(ticked.length), [ticked.length]);
 
   const edit = (i: number, next: Edit) => {
     setUnread(null);
@@ -140,7 +158,7 @@ export function SiteProducts({
       const pick: ProductPick = { i };
       if (e.name !== undefined && e.name.trim() !== p.name) pick.name = e.name.trim();
       if (e.price !== undefined && e.price !== priceText(p.price, locale)) {
-        const code = p.price?.currency ?? currency;
+        const code = p.price?.currency ?? priceless;
         if (e.price.trim() === "") pick.price = null;
         else {
           const amount = settledDecimal(readFormFigure(e.price, code, locale), e.meant ?? null);
@@ -166,6 +184,7 @@ export function SiteProducts({
         {sources.shop && (
           <p className="sp-ask">
             <button
+              ref={shopButton}
               type="button"
               className="act"
               disabled={busy || reading !== null}
@@ -187,6 +206,7 @@ export function SiteProducts({
           </label>
           <input
             id={field}
+            ref={box}
             className="sp-site"
             type="text"
             inputMode="url"
@@ -195,7 +215,7 @@ export function SiteProducts({
             spellCheck={false}
             placeholder={tr("site.example")}
             value={site}
-            disabled={reading !== null}
+            readOnly={reading !== null}
             onChange={(e) => {
               setWhy(null);
               setSite(e.target.value);
@@ -215,9 +235,11 @@ export function SiteProducts({
   return (
     <div className="sp" role="group" aria-label={tr("site.list")}>
       <p className="sp-head" ref={head} tabIndex={-1}>
-        {read.found > products.length
-          ? tr("site.foundMore", { found: read.found, shown: products.length, from: read.from })
-          : tr("site.found", { count: products.length, from: read.from })}{" "}
+        {read.unsure && read.found > products.length
+          ? tr("site.foundSoFar", { count: products.length, from: read.from })
+          : read.found > products.length
+            ? tr("site.foundMore", { found: read.found, shown: products.length, from: read.from })
+            : tr("site.found", { count: products.length, from: read.from })}{" "}
         {tr("site.look")}
       </p>
       <p className="sp-tools">
@@ -233,12 +255,17 @@ export function SiteProducts({
           <button
             type="button"
             className="sp-link"
-            disabled={busy || reading !== null}
-            onClick={() => void ask({ more: read.read_id }, "more")}
+            disabled={busy}
+            aria-disabled={reading !== null}
+            onClick={() => {
+              if (reading === null) void ask({ more: read.read_id }, "more");
+            }}
           >
             {reading === "more"
               ? tr("site.reading")
-              : tr("site.more", { count: Math.min(read.left, SITE_PRODUCT_LIMITS.pages) })}
+              : tr(read.unsure ? "site.morePages" : "site.more", {
+                  count: Math.min(read.left, SITE_PRODUCT_LIMITS.pages),
+                })}
           </button>
         )}
       </p>
@@ -246,7 +273,7 @@ export function SiteProducts({
         {products.map((p, i) => {
           const listed = isListed(i);
           const e = edits[i] ?? {};
-          const code = p.price?.currency ?? currency;
+          const code = p.price?.currency ?? priceless;
           const text = e.price ?? priceText(p.price, locale);
           const figure = readFormFigure(text, code, locale);
           return (
@@ -333,6 +360,7 @@ export function SiteProducts({
           onClick={() => {
             setRead(null);
             setWhy(null);
+            requestAnimationFrame(() => box.current?.focus({ preventScroll: true }));
           }}
         >
           {tr("site.leave")}

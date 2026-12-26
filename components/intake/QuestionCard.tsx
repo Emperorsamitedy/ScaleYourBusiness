@@ -157,6 +157,8 @@ export function QuestionCard({
   const [entityValid, setEntityValid] = useState(false);
   /** A row holds a figure that isn't settled: sending the list would drop it. */
   const [entityUnread, setEntityUnread] = useState(false);
+  /** Products found on the site, ticked and not added yet: Next would drop them. */
+  const [siteTicked, setSiteTicked] = useState(0);
   /** Question 14.1: the files saved so far, and whether one is still on its way. */
   const [files, setFiles] = useState({ saved: 0, busy: false });
   const [localError, setLocalError] = useState<string | null>(null);
@@ -252,6 +254,10 @@ export function QuestionCard({
       }
       if (entityUnread) {
         setLocalError(tr("typed.unread"));
+        return;
+      }
+      if (siteTicked > 0) {
+        setLocalError(tr("site.waiting", { count: siteTicked }));
         return;
       }
       onEntityRows(entityRows);
@@ -396,6 +402,10 @@ export function QuestionCard({
                 currency={question.currency}
                 typed={(entityRows ?? []).map((r) => String(r.name ?? ""))}
                 busy={leaving}
+                onTicked={(count) => {
+                  setSiteTicked(count);
+                  setLocalError(null);
+                }}
                 onAdd={(products) => {
                   if (entityUnread) setLocalError(tr("typed.unread"));
                   else onEntityRows(entityRows ?? [], products);

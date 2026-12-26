@@ -23,6 +23,7 @@ import {
   isProductUrl,
   isShopify,
   isWooCommerce,
+  likelyProducts,
   mergeProducts,
   pageLinks,
   robotsSitemaps,
@@ -57,6 +58,7 @@ export const READ_LIMITS = {
 export const productFetcher: PageFetcher = createGuardedFetcher({
   userAgent: PRODUCTS_USER_AGENT,
   timeoutMs: READ_LIMITS.page_timeout_ms,
+  gunzip: true, // sitemap.xml.gz
 });
 
 /** Reads the visible text of pages into products; called at most once a reading. */
@@ -69,17 +71,25 @@ export type SiteRead =
   | {
       why: null;
       products: FoundProduct[];
-      /** Products known to exist beyond those (a count the shop itself gives). */
+      /** Products known to exist beyond those: a count the shop gives, or addresses past the limit. */
       beyond: number;
+      /** What is left are pages that may be products: their number is not one of products. */
+      unsure?: boolean;
       /** Product pages not opened yet, for "read the next". */
       rest: string[];
     };
 
 /** One site, politely: every request passes here. */
-function politeReader(fetcher: PageFetcher, clock: () => number, startedAt: number) {
+function politeReader(
+  fetcher: PageFetcher,
+  clock: () => number,
+  startedAt: number,
+  /** The site's name (siteHost) when it is known; else the first page to land gives it. */
+  site: string | null = null,
+) {
   const rules = new Map<string, RobotsRules>();
   let requests = 0;
-  let host: string | null = null;
+  let host = site;
   /** The last reason a page couldn't be had: what the person is told when nothing was read. */
   let why: ReadWhy | null = null;
 
@@ -146,17 +156,21 @@ function politeReader(fetcher: PageFetcher, clock: () => number, startedAt: numb
       const page = await fetchOne(url.toString());
       if (page === null) return null;
       const landed = new URL(page.url);
-      if (host === null) {
-        // Where the address leads is the site: www, https, a new name.
-        host = siteHost(landed);
+      // Where the first address leads is the site: www, https, a new name.
+      host ??= siteHost(landed);
+      if (siteHost(landed) !== host) return null;
+      if (landed.href !== url.href) {
+        // A page is read by the rules of where it landed, not only of what was asked.
+        if (looksBehindLogin(landed)) {
+          why = "password";
+          return null;
+        }
         const there = landed.origin === url.origin ? robots : await rulesFor(landed.origin);
         if (there === null) return null;
         if (!robotsAllows(there, landed)) {
           why = "refused";
           return null;
         }
-      } else if (siteHost(landed) !== host) {
-        return null;
       }
       if (page.status >= 200 && page.status < 300) return page;
       why =
@@ -225,15 +239,18 @@ async function readWoo(reader: Reader, home: FetchedPage) {
   return out.length === 0 ? null : { products: out, total };
 }
 
-/** The product pages a site's sitemaps list. */
-async function fromSitemaps(reader: Reader, home: FetchedPage): Promise<string[]> {
+/** The product pages a site's sitemaps list, and the addresses in them that say nothing of what they are. */
+async function fromSitemaps(
+  reader: Reader,
+  home: FetchedPage,
+): Promise<{ products: string[]; others: string[] }> {
   const origin = new URL(home.url).origin;
   const queue = reader.sitemaps.length > 0 ? [...reader.sitemaps] : [`${origin}/sitemap.xml`];
   const out = new Set<string>();
+  const others: string[] = [];
   for (let n = 0; n < READ_LIMITS.sitemaps && queue.length > 0; n += 1) {
     const at = queue.shift() as string;
-    // Compressed ones are not read; the plain ones are what shops have.
-    if (/\.gz$/i.test(at) || !URL.canParse(at)) continue;
+    if (!URL.canParse(at)) continue;
     const res = await reader.get(at);
     if (res === null) continue;
     const { index, urls } = sitemapUrls(res.html, home.url);
@@ -245,10 +262,11 @@ async function fromSitemaps(reader: Reader, home: FetchedPage): Promise<string[]
       const all = isProductSitemap(at);
       for (const u of urls) {
         if (all ? new URL(u).pathname !== "/" : isProductUrl(u)) out.add(u);
+        else others.push(u);
       }
     }
   }
-  return [...out];
+  return { products: [...out], others };
 }
 
 /** Pages side by side, in order; `each` may end it early. */
@@ -274,14 +292,22 @@ const isRooted = (url: string): boolean =>
     new URL(url).pathname,
   );
 
-const done = (products: readonly FoundProduct[], total: number, rest: string[]): SiteRead => {
+const done = (
+  products: readonly FoundProduct[],
+  total: number,
+  rest: readonly string[] = [],
+  unsure = false,
+): SiteRead => {
   const merged = mergeProducts([products]);
   const kept = merged.slice(0, SITE_PRODUCT_LIMITS.products);
   return {
     why: null,
     products: kept,
-    beyond: Math.max(merged.length - kept.length, total - products.length, 0),
-    rest,
+    beyond:
+      Math.max(merged.length - kept.length, total - products.length, 0) +
+      Math.max(0, rest.length - SITE_PRODUCT_LIMITS.products),
+    rest: rest.slice(0, SITE_PRODUCT_LIMITS.products),
+    ...(unsure ? { unsure } : {}),
   };
 };
 
@@ -308,46 +334,54 @@ export async function readSiteProducts(args: {
     (isShopify(home.html) && (await readShopify(reader, home))) ||
     (isWooCommerce(home.html) && (await readWoo(reader, home))) ||
     null;
-  if (listed) return done(listed.products, listed.total, []);
+  if (listed) return done(listed.products, listed.total);
 
   // What the pages declare. An address deep inside a site (one shop on a
   // marketplace) stays on its own page: that site's map is not this shop's.
   const found: FoundProduct[][] = [declaredProducts(home.html, home.url)];
   const pages = [home];
   const links = pageLinks(home.html, home.url);
-  let candidates = isRooted(home.url) ? await fromSitemaps(reader, home) : [];
+  const mapped = isRooted(home.url)
+    ? await fromSitemaps(reader, home)
+    : { products: [], others: [] };
   await readPages(reader, links.listings.slice(0, READ_LIMITS.listings), (page) => {
     pages.push(page);
     found.push(declaredProducts(page.html, page.url));
     links.products.push(...pageLinks(page.html, page.url).products);
     return true;
   });
-  if (candidates.length === 0) candidates = [...new Set(links.products)];
-  candidates = candidates.slice(0, SITE_PRODUCT_LIMITS.products);
-
-  let declared = 0;
-  const batch = candidates.slice(0, SITE_PRODUCT_LIMITS.pages);
-  const read = await readPages(reader, batch, (page, n) => {
-    const here = declaredProducts(page.html, page.url);
-    declared += here.length;
-    found.push(here);
-    return declared > 0 || n < READ_LIMITS.trial;
-  });
-  const products = mergeProducts(found);
-  if (products.length > 0) {
-    return done(products, 0, declared > 0 ? candidates.slice(read) : []);
+  // Addresses that say they are products; then, when none of those declares
+  // one, the sitemap's others, which many shops keep straight under their name.
+  const named = mapped.products.length > 0 ? mapped.products : [...new Set(links.products)];
+  let rest: string[] = [];
+  let unsure = false;
+  for (const candidates of [named, likelyProducts(mapped.others, READ_LIMITS.trial)]) {
+    let declared = 0;
+    const batch = candidates.slice(0, SITE_PRODUCT_LIMITS.pages);
+    const read = await readPages(reader, batch, (page, n) => {
+      const here = declaredProducts(page.html, page.url);
+      declared += here.length;
+      found.push(here);
+      return declared > 0 || n < READ_LIMITS.trial;
+    });
+    if (declared === 0) continue;
+    rest = candidates.slice(read);
+    unsure = candidates !== named;
+    break;
   }
+  const products = mergeProducts(found);
+  if (products.length > 0) return done(products, 0, rest, unsure);
 
   // Nothing declared: prices in plain sight, then the model on the same text.
   const shown = mergeProducts(pages.map((p) => shownProducts(p.html, p.url, args.currency)));
-  if (shown.length > 0) return done(shown, 0, []);
+  if (shown.length > 0) return done(shown, 0);
   const texts = pages
     .map((p) => ({ url: p.url, text: visibleText(p.html) }))
     .filter((p) => p.text.length >= 120);
   if (args.model && texts.length > 0) {
     try {
       const modelled = await args.model(texts);
-      if (modelled.length > 0) return done(modelled, 0, []);
+      if (modelled.length > 0) return done(modelled, 0);
     } catch (error) {
       // Declined, over the day's allowance or down: the site simply had no list to read.
       console.error(
@@ -365,7 +399,10 @@ export async function readNextPages(args: {
   clock?: () => number;
 }): Promise<{ products: FoundProduct[]; rest: string[] }> {
   const clock = args.clock ?? Date.now;
-  const reader = politeReader(args.fetcher ?? productFetcher, clock, clock());
+  // The addresses are one site's: a page that leads elsewhere can't make that the site.
+  const first = args.rest[0];
+  const host = first === undefined ? null : siteHost(new URL(first));
+  const reader = politeReader(args.fetcher ?? productFetcher, clock, clock(), host);
   const found: FoundProduct[][] = [];
   const read = await readPages(reader, args.rest.slice(0, SITE_PRODUCT_LIMITS.pages), (page) => {
     found.push(declaredProducts(page.html, page.url));

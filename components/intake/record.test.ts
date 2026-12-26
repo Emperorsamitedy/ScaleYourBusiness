@@ -12,6 +12,7 @@ import {
   connectorLegend,
   dialPoint,
   leftInArea,
+  matching,
   measuredOnly,
   minutesFor,
   moneyReference,
@@ -480,5 +481,14 @@ describe("option tiles", () => {
     expect(optionColumns(8)).toBe(4);
     expect(optionColumns(33)).toBe(4);
     expect(optionColumns(0)).toBe(1);
+  });
+
+  it("a long list narrows to what holds every word typed, without case or accents", () => {
+    const all = ["Kézműves bögre", "Nagy tál", "Чашка"].map((label) => ({ label }));
+    const found = (typed: string) => matching(all, typed).map((c) => c.label);
+    expect(found("BOGRE kez")).toEqual(["Kézműves bögre"]);
+    expect(found("чаш")).toEqual(["Чашка"]);
+    expect(found(" ")).toHaveLength(3);
+    expect(found("bögre tál")).toEqual([]);
   });
 });

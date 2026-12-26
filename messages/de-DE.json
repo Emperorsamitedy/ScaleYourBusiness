@@ -395,9 +395,14 @@
         "no_room": "alle Dateien zusammen dürfen {limit} MB groß sein; entfernen Sie zuerst eine",
         "not_arrived": "sie ist nicht angekommen; fügen Sie sie noch einmal hinzu",
         "expired": "das Hochladen hat zu lange gedauert; fügen Sie sie noch einmal hinzu",
+        "wait": "heute wurden zu viele Dateien hinzugefügt und zurückgenommen; versuchen Sie es morgen erneut",
         "off": "hier können noch keine Dateien hinzugefügt werden",
         "failed": "das Hochladen ist fehlgeschlagen; fügen Sie sie noch einmal hinzu"
       }
+    },
+    "find": {
+      "label": "Liste durchsuchen",
+      "none": "Kein Treffer in der Liste."
     },
     "site": {
       "offer": "Stehen sie schon auf einer Website? ScaleX kann sie lesen, und Sie wählen aus, welche hinzukommen.",
@@ -408,6 +413,9 @@
       "reading": "Wird gelesen. Das kann bis zu einer Minute dauern.",
       "found": "{count, plural, one {# Produkt auf {from} gefunden.} other {# Produkte auf {from} gefunden.}}",
       "foundMore": "{found, plural, one {# Produkt} other {# Produkte}} auf {from} gefunden, {shown} werden angezeigt.",
+      "foundSoFar": "Bisher {count, plural, one {# Produkt} other {# Produkte}} auf {from} gefunden. Dort gibt es noch ungelesene Seiten.",
+      "morePages": "{count, plural, one {Nächste Seite lesen} other {Die nächsten # Seiten lesen}}",
+      "waiting": "{count, plural, one {Ein auf der Website gefundenes Produkt ist noch angehakt. Fügen Sie es zuerst hinzu oder schließen Sie die Liste.} other {# auf der Website gefundene Produkte sind noch angehakt. Fügen Sie sie zuerst hinzu oder schließen Sie die Liste.}}",
       "look": "Entfernen Sie das Häkchen bei allem, was Sie nicht verkaufen, und korrigieren Sie Fehler. Noch ist nichts gespeichert.",
       "none": "Alle abwählen",
       "all": "Alle auswählen",

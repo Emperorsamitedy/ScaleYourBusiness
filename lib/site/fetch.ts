@@ -31,6 +31,7 @@
 import { lookup } from "node:dns/promises";
 import { isIP, setDefaultAutoSelectFamily } from "node:net";
 import type { LookupFunction } from "node:net";
+import { constants, createGunzip } from "node:zlib";
 import { Agent, fetch as undiciFetch } from "undici";
 
 try {
@@ -263,6 +264,23 @@ export interface GuardedFetchOptions {
   timeoutMs?: number;
   /** Bytes read before the body is cut off. Defaults to MAX_BYTES; never above it. */
   maxBytes?: number;
+  /** Unpack an address ending in ".gz" ("sitemap.xml.gz"); maxBytes holds for what comes out too. */
+  gunzip?: boolean;
+}
+
+/** A gzip file as text, up to `maxBytes` of it; one cut short is read as far as it goes. */
+export async function gunzipText(packed: Uint8Array, maxBytes: number): Promise<string> {
+  const out = createGunzip({ finishFlush: constants.Z_SYNC_FLUSH });
+  out.end(packed);
+  const decoder = new TextDecoder();
+  let text = "";
+  let bytes = 0;
+  for await (const part of out as AsyncIterable<Uint8Array>) {
+    bytes += part.byteLength;
+    if (bytes > maxBytes) break;
+    text += decoder.decode(part, { stream: true });
+  }
+  return text;
 }
 
 export const SITE_USER_AGENT = "SYB-SiteRead/1.0 (owner-requested)";
@@ -276,7 +294,7 @@ export function createGuardedFetcher(opts: GuardedFetchOptions = {}): PageFetche
   const userAgent = opts.userAgent ?? SITE_USER_AGENT;
   const timeoutMs = opts.timeoutMs ?? FETCH_TIMEOUT_MS;
   const maxBytes = Math.min(opts.maxBytes ?? MAX_BYTES, MAX_BYTES);
-  return (rawUrl) => guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes);
+  return (rawUrl) => guardedFetch(rawUrl, userAgent, timeoutMs, maxBytes, opts.gunzip === true);
 }
 
 async function guardedFetch(
@@ -284,6 +302,7 @@ async function guardedFetch(
   userAgent: string,
   timeoutMs: number,
   maxBytes: number,
+  gunzip: boolean,
 ): Promise<FetchedPage> {
   let url: URL;
   try {
@@ -324,6 +343,7 @@ async function guardedFetch(
       const reader = response.body?.getReader();
       let html = "";
       let bytes = 0;
+      const raw: Uint8Array[] | null = gunzip && /\.gz$/i.test(current.pathname) ? [] : null;
       if (reader) {
         const decoder = new TextDecoder();
         for (;;) {
@@ -334,8 +354,13 @@ async function guardedFetch(
             await reader.cancel();
             break;
           }
+          raw?.push(value);
           html += decoder.decode(value, { stream: true });
         }
+      }
+      // By its first two bytes: a server may have unpacked a ".gz" itself.
+      if (raw?.[0]?.[0] === 0x1f && raw[0][1] === 0x8b) {
+        html = await gunzipText(Buffer.concat(raw), maxBytes);
       }
       const headers: Record<string, string> = {};
       response.headers.forEach((v, k) => {

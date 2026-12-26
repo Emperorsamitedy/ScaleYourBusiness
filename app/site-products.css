@@ -172,21 +172,26 @@
   outline: 2px solid var(--sheet-ink);
   outline-offset: 1px;
 }
-/* The list stands in the form's column and in Lex's narrower one. */
+/* The list stands in the form's column and in Lex's narrower one. The price
+   keeps its width whatever stands beside it: it is there to be checked. */
 @container (max-width: 560px) {
   .sp-list li {
-    grid-template-columns: 20px minmax(0, 1fr) minmax(0, auto);
+    grid-template-columns: 20px 170px minmax(0, 1fr);
   }
   .sp-name {
     grid-column: 2 / -1;
   }
   .sp-price {
     grid-column: 2;
-    max-width: 170px;
   }
 }
-@container (max-width: 330px) {
-  .sp-price,
+@container (max-width: 440px) {
+  .sp-list li {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .sp-price {
+    max-width: 170px;
+  }
   .sp-where {
     grid-column: 2 / -1;
   }

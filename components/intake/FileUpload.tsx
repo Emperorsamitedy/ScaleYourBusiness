@@ -23,10 +23,10 @@ import {
   uploadType,
 } from "@/lib/uploads/kinds";
 import { useTranslations } from "next-intl";
+import { FILES_API, Refused, sendFile, takeBack } from "./send-file";
 import { useIntakeWords } from "./words";
 import "@/app/uploads.css";
 
-const API = "/api/intake/files";
 const MB = 1024 * 1024;
 /** Sent side by side; the rest wait their turn. */
 const AT_ONCE = 3;
@@ -38,6 +38,8 @@ interface Item {
   state: "sending" | "checking" | "saved" | "refused";
   percent: number;
   why: UploadRefusal | null;
+  /** The server's own id for it, from the moment it is let in. */
+  id: string | null;
   saved: SavedFile | null;
 }
 
@@ -47,53 +49,6 @@ const READS: Record<NonNullable<SavedFile["reader"]>, { word: string; href: stri
   stock: { word: "files.stock", href: "/stock" },
 };
 
-class Refused extends Error {
-  constructor(readonly code: UploadRefusal) {
-    super(code);
-  }
-}
-
-async function ask<T>(init: RequestInit): Promise<T> {
-  const res = await fetch(API, { method: "POST", ...init });
-  const body = (await res.json().catch(() => ({}))) as T & { code?: UploadRefusal };
-  if (!res.ok) throw new Refused(body.code ?? "failed");
-  return body;
-}
-
-const jsonOf = (body: Record<string, unknown>, signal: AbortSignal): RequestInit => ({
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify(body),
-  signal,
-});
-
-/** One file on its way: granted, sent, then confirmed by what arrived. */
-async function send(
-  file: File,
-  mode: UploadMode,
-  signal: AbortSignal,
-  on: (state: "sending" | "checking", percent: number) => void,
-): Promise<SavedFile> {
-  if (mode === "direct") {
-    const form = new FormData();
-    form.set("file", file);
-    return ask<SavedFile>({ body: form, signal });
-  }
-  const grant = await ask<{ id: string; pathname: string; content_type: string; token: string }>(
-    jsonOf({ action: "grant", name: file.name, bytes: file.size }, signal),
-  );
-  const { put } = await import("@vercel/blob/client");
-  await put(grant.pathname, file, {
-    access: "private",
-    token: grant.token,
-    contentType: grant.content_type,
-    multipart: file.size > 20 * MB,
-    abortSignal: signal,
-    onUploadProgress: (p) => on("sending", Math.floor(p.percentage)),
-  });
-  on("checking", 100);
-  return ask<SavedFile>(jsonOf({ action: "confirm", id: grant.id }, signal));
-}
-
 const savedItem = (f: SavedFile): Item => ({
   key: f.id,
   name: f.name,
@@ -101,6 +56,7 @@ const savedItem = (f: SavedFile): Item => ({
   state: "saved",
   percent: 100,
   why: null,
+  id: f.id,
   saved: f,
 });
 
@@ -128,7 +84,7 @@ export function FileUpload({
   const load = useCallback(async () => {
     setMode("loading");
     try {
-      const res = await fetch(API, { cache: "no-store" });
+      const res = await fetch(FILES_API, { cache: "no-store" });
       if (!res.ok) throw new Error();
       const view = (await res.json()) as FilesView;
       setItems(view.files.map(savedItem));
@@ -176,7 +132,7 @@ export function FileUpload({
       nth.current += 1;
       const key = `new-${nth.current}`;
       const why = refusalFor(file.name, file.size);
-      const base = { key, name: file.name, bytes: file.size, percent: 0, saved: null };
+      const base = { key, name: file.name, bytes: file.size, percent: 0, id: null, saved: null };
       setItems((all) => [...all, { ...base, why, state: why === null ? "sending" : "refused" }]);
       if (why !== null) continue;
       const stop = new AbortController();
@@ -185,12 +141,16 @@ export function FileUpload({
       line.current[slot] = (line.current[slot] ?? Promise.resolve()).then(async () => {
         try {
           if (stop.signal.aborted) return;
-          const done = await send(file, mode, stop.signal, (state, percent) =>
-            change(key, { state, percent }),
-          );
-          // Taken back while it was being checked: it is saved by now, so it goes again.
-          if (stop.signal.aborted) await fetch(`${API}/${done.id}`, { method: "DELETE" });
-          else change(key, { state: "saved", saved: done, bytes: done.bytes });
+          const done = await sendFile({
+            file,
+            mode,
+            signal: stop.signal,
+            onId: (id) => change(key, { id }),
+            on: (state, percent) => change(key, { state, percent }),
+          });
+          // Null: taken back meanwhile. Its line is gone, unless the server couldn't let go of it.
+          if (done === null) change(key, { state: "refused", why: "failed" });
+          else change(key, { state: "saved", saved: done, id: done.id, bytes: done.bytes });
         } catch (e) {
           change(key, { state: "refused", why: e instanceof Refused ? e.code : "failed" });
         } finally {
@@ -203,13 +163,10 @@ export function FileUpload({
   const remove = async (item: Item) => {
     setError(null);
     going.current.get(item.key)?.abort();
-    if (item.saved) {
-      const res = await fetch(`${API}/${item.saved.id}`, { method: "DELETE" }).catch(() => null);
-      // 404: it is already gone.
-      if (!res || (!res.ok && res.status !== 404)) {
-        setError(tr("files.removeFailed"));
-        return;
-      }
+    // Saved or still on its way: what the server holds goes too, or the line stays.
+    if (item.id !== null && !(await takeBack(item.id))) {
+      setError(tr("files.removeFailed"));
+      return;
     }
     setItems((all) => all.filter((i) => i.key !== item.key));
     button.current?.focus({ preventScroll: true });
@@ -221,7 +178,7 @@ export function FileUpload({
       style: "unit",
       unit: big ? "megabyte" : "kilobyte",
       maximumFractionDigits: big && bytes < 10 * MB ? 1 : 0,
-    }).format(big ? bytes / MB : Math.max(1, bytes / 1024));
+    }).format(big ? bytes / MB : bytes === 0 ? 0 : Math.max(1, bytes / 1024));
   };
 
   const why = (item: Item): string => {
@@ -326,7 +283,7 @@ export function FileUpload({
               <li key={item.key}>
                 <span className="fu-name">
                   {item.saved && open ? (
-                    <a href={`${API}/${item.saved.id}`} download={item.name}>
+                    <a href={`${FILES_API}/${item.saved.id}`} download={item.name}>
                       {item.name}
                     </a>
                   ) : (

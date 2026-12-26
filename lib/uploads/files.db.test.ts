@@ -17,6 +17,7 @@ import { loadBank } from "../bank/loader";
 import { bootstrapIntake, submitAnswer } from "../intake/service";
 import { readCurrentField } from "../profile/field-store";
 import {
+  REMOVED_LIMITS,
   UPLOADS_KEY,
   UPLOAD_GRANT_MS,
   confirmUpload,
@@ -159,6 +160,33 @@ describe("sending a file", () => {
     expect([await one(), await one(), await one()]).toEqual(["taken", "taken", "no_room"]);
   });
 
+  it("a grant taken back gives its place back, and still counts towards the day's own limit", async () => {
+    const b = await business();
+    const video = UPLOAD_LIMITS.video_bytes;
+    const again = async () => {
+      const grant = await grantUpload({
+        profileId: b.profile_id,
+        name: "a.mp4",
+        bytes: video,
+        mint,
+      });
+      expect(await removeFile(b.profile_id, grant.id, store)).toBe(true);
+    };
+    // Three tries at one large video, none of them kept: no "remove one first".
+    for (let i = 0; i < 3; i += 1) await again();
+    let refused: string | undefined;
+    let taken = 3;
+    while (refused === undefined && taken < 60) {
+      refused = await again().then(
+        () => undefined,
+        (e: { code?: string }) => e.code,
+      );
+      if (refused === undefined) taken += 1;
+    }
+    expect(refused).toBe("wait");
+    expect(taken * video).toBeLessThanOrEqual(REMOVED_LIMITS.bytes);
+  });
+
   it("names the screen that reads a statement or a stock list, and none for the rest", () => {
     expect(readerFor("text/csv", text("Date;Description;Balance\n"))).toBe("bank_statement");
     expect(readerFor("text/csv", text("item,on hand\nMug,4"))).toBe("stock");
@@ -207,6 +235,21 @@ describe("the answer", () => {
     expect(store.objects.size).toBe(0);
   });
 
+  it("follows files removed at the same moment, and none of them fails", async () => {
+    for (let round = 0; round < 4; round += 1) {
+      const [a, b, c] = [
+        await save(mine.profile_id),
+        await save(mine.profile_id),
+        await save(mine.profile_id),
+      ];
+      await answer({ kind: "value", wire: null });
+      const both = [a, b].map((f) => removeFile(mine.profile_id, f.id, store));
+      expect(await Promise.all(both)).toEqual([true, true]);
+      expect((await recorded())?.value).toEqual({ file_ids: [c.id] });
+      await removeFile(mine.profile_id, c.id, store);
+    }
+  });
+
   it("a skip stays a skip when a file is removed later", async () => {
     const f = await save(mine.profile_id);
     await answer({ kind: "skip" });
@@ -226,6 +269,26 @@ describe("nothing is left behind", () => {
     expect(await purgeFiles(store)).toEqual({ deleted: 1, left: 0 });
     expect([...store.objects.keys()].every((k) => k.includes(mine.profile_id))).toBe(true);
     expect(await savedFiles(mine.profile_id)).toHaveLength(1);
+  });
+
+  it("bytes that land after their row is gone leave storage too, once their grant has run out", async () => {
+    const gone = await business();
+    const grant = (profileId: string) =>
+      grantUpload({ profileId, name: "a.pdf", bytes: PDF.byteLength, mint });
+    const removed = await grant(mine.profile_id);
+    const orphan = await grant(gone.profile_id);
+    await removeFile(mine.profile_id, removed.id, store);
+    await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, gone.profile_id));
+    await db.delete(businessProfiles).where(eq(businessProfiles.id, gone.profile_id));
+    await purgeFiles(store);
+    for (const { pathname } of [removed, orphan]) {
+      store.objects.set(pathname, { body: PDF, content_type: "application/pdf" });
+    }
+    const after = new Date(Date.now() + 2 * UPLOAD_GRANT_MS + 1000);
+    expect(await purgeFiles(store, after)).toEqual({ deleted: 2, left: 0 });
+    expect(store.objects.size).toBe(0);
+    // Nothing more can come: the lines are gone as well.
+    expect(await db.select().from(uploadedFileRemovals)).toEqual([]);
   });
 
   it("a delete the store refused is tried again, and an abandoned upload is cleared", async () => {

@@ -13,11 +13,21 @@ import {
   fieldRecords,
   offers,
   productReads,
+  profileSnapshots,
 } from "../../db/schema";
 import { loadBank } from "../bank/loader";
 import { bootstrapIntake, submitEntities } from "../intake/service";
 import { readCurrentField } from "../profile/field-store";
-import { ProductReadError, productSources, readMoreProducts, readProducts } from "./products";
+import { businessContext } from "../chat/service";
+import { buildDiagnosisPrompt } from "../diagnosis/findings";
+import { ensureSnapshot } from "../profile/snapshot";
+import {
+  ProductReadError,
+  RUN_MS,
+  productSources,
+  readMoreProducts,
+  readProducts,
+} from "./products";
 import type { SiteRead } from "./read";
 import type { FoundProduct } from "./types";
 import { SITE_PRODUCT_LIMITS } from "./types";
@@ -88,6 +98,7 @@ beforeEach(async () => {
 });
 afterAll(async () => {
   for (const b of made) {
+    await db.delete(profileSnapshots).where(eq(profileSnapshots.profile_id, b.profile_id));
     await db.delete(offers).where(eq(offers.profile_id, b.profile_id));
     await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, b.profile_id));
     await db.delete(businessProfiles).where(eq(businessProfiles.id, b.profile_id));
@@ -141,6 +152,97 @@ describe("reading", () => {
     });
     expect(more.products.map((p) => p.name)).toEqual(["Mug", "Bowl"]);
     expect(more.left).toBe(0);
+  });
+});
+
+describe("many at once", () => {
+  it("holds no connection while sites are read: more businesses than the pool has all finish", async () => {
+    const many = await Promise.all(Array.from({ length: 14 }, business));
+    let here = 0;
+    let open = () => {};
+    const all = new Promise<void>((resolve) => (open = resolve));
+    const read = async (): Promise<SiteRead> => {
+      if ((here += 1) === many.length) open();
+      await all;
+      return { why: null, products: [item("Mug", 1)], beyond: 0, rest: [] };
+    };
+    const views = await Promise.all(
+      many.map((b) =>
+        readProducts({
+          accountId: b.account_id,
+          profileId: b.profile_id,
+          currency: "EUR",
+          from: { website: "shop.example" },
+          read,
+        }),
+      ),
+    );
+    expect(views.map((v) => v.found)).toEqual(many.map(() => 1));
+  });
+
+  it("one business has one reading at a time, and a reading cut off frees its place", async () => {
+    let finish = () => {};
+    const wait = new Promise<void>((resolve) => (finish = resolve));
+    let began = () => {};
+    const started = new Promise<void>((resolve) => (began = resolve));
+    const slow = readProducts({
+      accountId: me.account_id,
+      profileId: me.profile_id,
+      currency: "EUR",
+      from: { website: "shop.example" },
+      read: async () => {
+        began();
+        await wait;
+        return { why: "slow" };
+      },
+    });
+    await started;
+    expect(await code(readFor(me, [item("Mug", 1)]))).toBe("busy");
+    // The process that held it is gone: two minutes on, the next may start.
+    const later = readProducts({
+      accountId: me.account_id,
+      profileId: me.profile_id,
+      currency: "EUR",
+      from: { website: "shop.example" },
+      read: reading([item("Mug", 1)]),
+      now: new Date(Date.now() + RUN_MS + 1000),
+    });
+    expect((await later).found).toBe(1);
+    finish();
+    expect(await code(slow)).toBe("slow");
+    expect(await code(readFor(me, [item("Mug", 1)]))).toBe("taken");
+  });
+});
+
+describe("a long list in a prompt", () => {
+  it("is thirty products and one line for the rest, for the report and for Lex", async () => {
+    const all = [
+      ...Array.from({ length: 480 }, (_, i) => item(`Item ${i}`, 100 + i)),
+      ...Array.from({ length: 19 }, (_, i) => item(`Darab ${i}`, 50_000, "HUF")),
+      item("No price", null),
+    ];
+    const view = await readFor(me, all);
+    await add(
+      me,
+      view.read_id,
+      all.map((_, i) => ({ i })),
+    );
+    const context = await businessContext(me.profile_id);
+    const snapshot = await ensureSnapshot(me.profile_id, "report");
+    const prompt = await buildDiagnosisPrompt(me.profile_id, snapshot.id);
+    for (const text of [context, prompt.user]) {
+      expect(text.length).toBeLessThan(15_000);
+      expect(text).toContain("470 more products of 500");
+      expect(text).toMatch(/from \S+ EUR to 5\.79 EUR/);
+    }
+    expect(context).toContain("- offers: 500 products");
+    // A short list is given whole, with no such line.
+    const small = await business();
+    const few = await readFor(small, [item("Mug", 1250)]);
+    await add(small, few.read_id, [{ i: 0 }]);
+    const whole = await businessContext(small.profile_id);
+    expect(whole).toContain("- name: Mug");
+    expect(whole).not.toContain("more products");
   });
 });
 

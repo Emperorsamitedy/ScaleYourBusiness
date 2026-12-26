@@ -76,7 +76,8 @@ export function looksBehindLogin(url: URL): boolean {
 
 /** Pure: whether a fetched page is a login form rather than content. */
 export function pageAsksForLogin(html: string): boolean {
-  return /<input\b[^>]*\btype\s*=\s*["']?password\b/i.test(html);
+  // Up to the next tag, not the next ">": a page of open "<input" would be read once for each.
+  return /<input\b[^<>]*\btype\s*=\s*["']?password\b/i.test(html);
 }
 
 /** A page the weekly run had no time left for: not read, so not "gone". */

@@ -395,9 +395,14 @@
         "no_room": "vos fichiers peuvent occuper {limit} Mo au total ; supprimez-en un d’abord",
         "not_arrived": "il n’est pas arrivé ; ajoutez-le à nouveau",
         "expired": "l’envoi a pris trop de temps ; ajoutez-le à nouveau",
+        "wait": "trop de fichiers ont été ajoutés puis retirés aujourd’hui ; réessayez demain",
         "off": "on ne peut pas encore ajouter de fichiers ici",
         "failed": "l’envoi a échoué ; ajoutez-le à nouveau"
       }
+    },
+    "find": {
+      "label": "Chercher dans la liste",
+      "none": "Rien de tel dans la liste."
     },
     "site": {
       "offer": "Sont-ils déjà sur un site web ? ScaleX peut les lire, et vous choisissez ceux à ajouter.",
@@ -408,6 +413,9 @@
       "reading": "Lecture en cours. Cela peut prendre jusqu’à une minute.",
       "found": "{count, plural, one {# produit trouvé sur {from}.} many {# produits trouvés sur {from}.} other {# produits trouvés sur {from}.}}",
       "foundMore": "{found, plural, one {# produit trouvé} many {# produits trouvés} other {# produits trouvés}} sur {from}, {shown} affichés.",
+      "foundSoFar": "{count, plural, one {# produit trouvé} many {# produits trouvés} other {# produits trouvés}} sur {from} pour l’instant. Il reste des pages à lire.",
+      "morePages": "{count, plural, one {Lire la page suivante} many {Lire les # pages suivantes} other {Lire les # pages suivantes}}",
+      "waiting": "{count, plural, one {Un produit trouvé sur le site est coché. Ajoutez-le d’abord ou fermez cette liste.} many {# produits trouvés sur le site sont cochés. Ajoutez-les d’abord ou fermez cette liste.} other {# produits trouvés sur le site sont cochés. Ajoutez-les d’abord ou fermez cette liste.}}",
       "look": "Décochez ce que vous ne vendez pas et corrigez ce qui est faux. Rien n’est encore enregistré.",
       "none": "Tout décocher",
       "all": "Tout cocher",

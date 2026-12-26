@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SiteFetchError } from "../site/fetch";
+import { gzipSync } from "node:zlib";
+import { SiteFetchError, gunzipText } from "../site/fetch";
 import type { FetchedPage, PageFetcher } from "../site/fetch";
 import type { SiteRead } from "./read";
 import { READ_LIMITS, productFetcher, readNextPages, readSiteProducts } from "./read";
@@ -96,6 +97,15 @@ describe("product pages", () => {
     expect(more.rest).toHaveLength(30);
   });
 
+  it("says how many there are past the five hundred it keeps", async () => {
+    const r = await run(site(pages(3000, (i) => ld(`Mug ${i}`))));
+    if (r.why !== null) throw new Error("unread");
+    expect(r.unsure).toBeUndefined();
+    // 11 of the first 60 are closed by robots.txt; every other address is counted once.
+    expect(r.products.length + 11 + r.rest.length + r.beyond).toBe(3000);
+    expect(r.rest).toHaveLength(500);
+  });
+
   it("stops after a few when the pages declare nothing", async () => {
     const s = site(pages(400, () => "<p>nothing here</p>"));
     expect(await run(s)).toEqual({ why: "none" });
@@ -114,6 +124,81 @@ describe("product pages", () => {
     );
     await run(s);
     expect(s.asked.length).toBeLessThanOrEqual(READ_LIMITS.requests);
+  });
+});
+
+describe("a sitemap that doesn't say which pages are products", () => {
+  // As ShopRenter and UNAS shops have it: everything straight under the name.
+  const flat = (n: number, body: (i: number) => string) =>
+    site({
+      [HOME]: "<p>Welcome</p>",
+      [`${HOME}sitemap.xml`]: `<urlset>${[HOME, `${HOME}about/us/team`, ...Array.from({ length: n }, (_, i) => `${HOME}mug-${i}`)].map((u) => `<loc>${u}</loc>`).join("")}</urlset>`,
+      ...Object.fromEntries(Array.from({ length: n }, (_, i) => [`${HOME}mug-${i}`, body(i)])),
+    });
+
+  it("has a few opened from all along it, and is read on when they declare products", async () => {
+    const r = await run(flat(700, (i) => ld(`Mug ${i}`)));
+    expect(products(r)).toHaveLength(SITE_PRODUCT_LIMITS.pages);
+    // Which of the rest are products isn't known, so their number is not said to be one of products.
+    expect(r).toMatchObject({ unsure: true, beyond: 140 });
+    expect(r.why === null && r.rest).toHaveLength(500);
+  });
+
+  it("is read when it is a .gz, unpacked no further than the limit", async () => {
+    const map = `<urlset>${[1, 2].map((i) => `<loc>${HOME}product/${i}</loc>`).join("")}</urlset>`;
+    const r = await run(
+      site({
+        [HOME]: "<p>Welcome</p>",
+        [`${HOME}sitemap.xml`]: `<sitemapindex><loc>${HOME}map-1.xml.gz</loc></sitemapindex>`,
+        [`${HOME}map-1.xml.gz`]: map,
+        [`${HOME}product/1`]: ld("Mug"),
+        [`${HOME}product/2`]: ld("Bowl"),
+      }),
+    );
+    expect(products(r).map((p) => p.name)).toEqual(["Mug", "Bowl"]);
+
+    const packed = gzipSync(map);
+    expect(await gunzipText(packed, 10_000)).toBe(map);
+    expect(map.startsWith(await gunzipText(packed.subarray(0, packed.length - 12), 10_000))).toBe(
+      true,
+    );
+    const bomb = gzipSync(Buffer.alloc(50_000_000, "a"));
+    expect((await gunzipText(bomb, 100_000)).length).toBeLessThanOrEqual(100_000);
+  });
+
+  it("is left after those few when they declare none", async () => {
+    const s = flat(700, () => "<p>An article</p>");
+    expect(await run(s)).toEqual({ why: "none" });
+    expect(s.asked.filter((u) => u.includes("mug-")).length).toBeLessThanOrEqual(
+      READ_LIMITS.trial + READ_LIMITS.at_once,
+    );
+  });
+});
+
+describe("where a page lands", () => {
+  const moved = (url: string, name: string) => ({ url, html: ld(name) });
+
+  it("in the next pages, the site stays the addresses' own", async () => {
+    const rest = [1, 2, 3].map((i) => `${HOME}product/${i}`);
+    const s = site({
+      [rest[0]!]: moved("https://other.example/x", "Foreign"),
+      [rest[1]!]: ld("Mug"),
+      [rest[2]!]: ld("Bowl"),
+    });
+    const more = await readNextPages({ rest, fetcher: s.fetcher });
+    expect(more.products.map((p) => p.name)).toEqual(["Mug", "Bowl"]);
+    expect(more.rest).toEqual([]);
+  });
+
+  it("is held to robots.txt and the sign-in paths too", async () => {
+    const s = site({
+      [`${HOME}robots.txt`]: "User-agent: *\nDisallow: /members/",
+      [HOME]: [1, 2, 3].map((i) => `<a href="/product/${i}">p</a>`).join(""),
+      [`${HOME}product/1`]: moved(`${HOME}members/secret-prices`, "Members only"),
+      [`${HOME}product/2`]: moved(`${HOME}account/orders`, "Signed in only"),
+      [`${HOME}product/3`]: moved(`${HOME}product/three`, "Mug"),
+    });
+    expect(products(await run(s)).map((p) => p.name)).toEqual(["Mug"]);
   });
 });
 

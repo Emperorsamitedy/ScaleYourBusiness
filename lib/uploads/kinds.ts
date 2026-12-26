@@ -146,6 +146,7 @@ export type UploadRefusal =
   | "no_room"
   | "not_arrived"
   | "expired"
+  | "wait"
   | "off"
   | "failed";
 

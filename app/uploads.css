@@ -2,6 +2,7 @@
    and with Lex. One dashed area to drop into, then plain ruled lines. */
 
 .fu {
+  container-type: inline-size;
   display: grid;
   gap: 12px;
   min-width: 0;
@@ -107,7 +108,8 @@
 .fu-link:hover {
   color: var(--sheet-ink);
 }
-@media (max-width: 620px) {
+/* By its own width: with Lex it stands in a narrow panel on a wide screen. */
+@container (max-width: 580px) {
   .fu-list li {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }

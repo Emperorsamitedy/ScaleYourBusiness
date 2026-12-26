@@ -18,7 +18,8 @@ import {
   RESEARCH_WORKLOADS,
   ResearchError,
   declined,
-  withResearchAllowance,
+  researchRefusal,
+  researchUsage,
 } from "../research/competitor";
 import { dollarOf } from "./parse";
 import type { ProductModel } from "./read";
@@ -109,6 +110,31 @@ export function priceSaid(said: string, text: string, reporting: string): FoundP
   return minor === null ? null : { amount_minor: money(minor, currency).amount_minor, currency };
 }
 
+const GROUP = String.raw`[ .,'’\u00a0\u202f\u2009]?`;
+const DIGIT_BEFORE = new RegExp(String.raw`\d${GROUP}$`);
+const DIGIT_AFTER = new RegExp(String.raw`^${GROUP}\d`);
+
+/**
+ * Pure: whether `said` stands between two places of a text as a whole price:
+ * "500 Ft" is not in "12 500 Ft", "€50" not in "€50 000", and the high end of
+ * a range is no price of its own.
+ */
+export function wholePrice(text: string, said: string, from = 0, to = text.length): boolean {
+  if (said === "") return false;
+  for (let at = text.indexOf(said, from); at !== -1; at = text.indexOf(said, at + 1)) {
+    const end = at + said.length;
+    if (end > to) return false;
+    const before = text.slice(Math.max(0, at - 12), at);
+    const figureFirst = /^\d/.test(said);
+    if (figureFirst && DIGIT_BEFORE.test(before)) continue;
+    if (/\d$/.test(said) && DIGIT_AFTER.test(text.slice(end, end + 2))) continue;
+    if (/\d\s?(?:\p{Sc}|Ft|zł|Kč|lei|[A-Z]{3})\s?[-–—]\s?$/u.test(before)) continue;
+    if (figureFirst && /\d\s?[-–—]\s?$/.test(before)) continue;
+    return true;
+  }
+  return false;
+}
+
 /** Pure: what the model said, kept only where the page itself says it. */
 export function checkedProducts(
   raw: string,
@@ -136,8 +162,7 @@ export function checkedProducts(
       at !== -1 && !near;
       at = page.text.indexOf(name, at + 1)
     ) {
-      const around = page.text.slice(Math.max(0, at - NEAR), at + name.length + NEAR);
-      near = said !== "" && around.includes(said);
+      near = wholePrice(page.text, said, Math.max(0, at - NEAR), at + name.length + NEAR);
     }
     return [
       {
@@ -167,9 +192,12 @@ export function productModel(
     const user = sent
       .map((p) => `<page>\n${p.text.replace(/<\/?page>/gi, " ")}\n</page>`)
       .join("\n\n");
-    const raw = await withResearchAllowance({ accountId, callsNeeded: 1 }, () =>
-      llm({ system: SYSTEM, user, schema: SCHEMA }),
-    );
-    return checkedProducts(raw, sent, reporting);
+    // The day's allowance, without the lock a search holds (withResearchAllowance):
+    // that lock keeps a database connection for as long as the model takes, and
+    // ten readings at once would keep them all. A business has one reading at a
+    // time already (./products), so at most one call can slip past the count.
+    const refusal = researchRefusal(await researchUsage(accountId, new Date()), 1);
+    if (refusal !== null) throw new ResearchError(refusal);
+    return checkedProducts(await llm({ system: SYSTEM, user, schema: SCHEMA }), sent, reporting);
   };
 }

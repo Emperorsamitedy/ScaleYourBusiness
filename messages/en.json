@@ -395,9 +395,14 @@
         "no_room": "your files together may take {limit} MB; remove one first",
         "not_arrived": "it didn’t arrive; add it again",
         "expired": "the upload took too long; add it again",
+        "wait": "too many files were added and taken back today; try again tomorrow",
         "off": "files can’t be added here yet",
         "failed": "the upload failed; add it again"
       }
+    },
+    "find": {
+      "label": "Search the list",
+      "none": "Nothing in the list matches."
     },
     "site": {
       "offer": "Are they on a website already? ScaleX can read them, and you choose which to add.",
@@ -408,6 +413,9 @@
       "reading": "Reading. This can take up to a minute.",
       "found": "{count, plural, one {Found # product on {from}.} other {Found # products on {from}.}}",
       "foundMore": "Found {found, plural, one {# product} other {# products}} on {from}, showing {shown}.",
+      "foundSoFar": "Found {count, plural, one {# product} other {# products}} on {from} so far. There are more pages there to read.",
+      "morePages": "{count, plural, one {Read the next page} other {Read the next # pages}}",
+      "waiting": "{count, plural, one {One product found on the website is ticked. Add it first, or close that list.} other {# products found on the website are ticked. Add them first, or close that list.}}",
       "look": "Untick what you don’t sell and fix anything that’s wrong. Nothing is saved yet.",
       "none": "Untick all",
       "all": "Tick all",

@@ -395,9 +395,14 @@
         "no_room": "所有文件合计最多 {limit} MB，请先删除一个",
         "not_arrived": "文件没有送达，请重新添加",
         "expired": "上传时间过长，请重新添加",
+        "wait": "今天添加又撤回的文件太多，请明天再试",
         "off": "这里暂时还不能添加文件",
         "failed": "上传失败，请重新添加"
       }
+    },
+    "find": {
+      "label": "在列表中搜索",
+      "none": "列表中没有匹配项。"
     },
     "site": {
       "offer": "它们已经在网站上了吗？ScaleX 可以读取，由您选择添加哪些。",
@@ -408,6 +413,9 @@
       "reading": "正在读取，最多需要一分钟。",
       "found": "{count, plural, other {在 {from} 找到 # 个产品。}}",
       "foundMore": "在 {from} 找到 {found, plural, other {# 个产品}}，显示 {shown} 个。",
+      "foundSoFar": "目前在 {from} 找到 {count, plural, other {# 个产品}}。那里还有页面没有读取。",
+      "morePages": "{count, plural, other {读取接下来的 # 个页面}}",
+      "waiting": "{count, plural, other {从网站找到的 # 个产品已勾选。请先添加它们，或关闭该列表。}}",
       "look": "取消勾选您不卖的，并改正有误之处。现在还没有保存任何内容。",
       "none": "全部取消",
       "all": "全部勾选",

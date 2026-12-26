@@ -45,6 +45,7 @@ import {
 import { FileUpload } from "../intake/FileUpload";
 import type { PickedProducts } from "../intake/SiteProducts";
 import { SiteProducts } from "../intake/SiteProducts";
+import { FindChoice } from "../intake/controls/Find";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
@@ -237,45 +238,53 @@ function Answerer({
 
   if (kind === "choice") {
     return (
-      <div className="lxi-opts">
-        {choices.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className="ak-chip"
-            disabled={busy}
-            onClick={() => onAnswer(c.wire, c.label, false)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <FindChoice choices={choices}>
+        {(shown) => (
+          <div className="lxi-opts">
+            {shown.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className="ak-chip"
+                disabled={busy}
+                onClick={() => onAnswer(c.wire, c.label, false)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </FindChoice>
     );
   }
 
   if (kind === "many") {
     return (
       <>
-        <div className="lxi-opts">
-          {choices.map((c) => {
-            const on = picked.includes(c.id);
-            return (
-              <button
-                key={c.id}
-                type="button"
-                className={on ? "ak-chip on" : "ak-chip"}
-                aria-pressed={on}
-                disabled={busy}
-                onClick={() => {
-                  setHint(null);
-                  setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]));
-                }}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
+        <FindChoice choices={choices}>
+          {(shown) => (
+            <div className="lxi-opts">
+              {shown.map((c) => {
+                const on = picked.includes(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={on ? "ak-chip on" : "ak-chip"}
+                    aria-pressed={on}
+                    disabled={busy}
+                    onClick={() => {
+                      setHint(null);
+                      setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]));
+                    }}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </FindChoice>
         <p className="lxi-row">
           <button
             type="button"
@@ -389,6 +398,9 @@ function RowsAnswer({
   const fields = useMemo(() => question.entity_fields ?? [], [question.entity_fields]);
   const plan = useMemo(() => rowsPlan(fields), [fields]);
   const [draft, setDraft] = useState<RowsDraft | null>(() => (plan ? startRows(plan) : null));
+  /** Products found on the site, ticked and not added yet, and whether that was said. */
+  const [siteTicked, setSiteTicked] = useState(0);
+  const [waiting, setWaiting] = useState(false);
 
   const say: RowSay = useMemo(
     () => ({
@@ -440,6 +452,10 @@ function RowsAnswer({
             currency={question.currency}
             typed={rowNames}
             busy={busy}
+            onTicked={(count) => {
+              setSiteTicked(count);
+              setWaiting(false);
+            }}
             onAdd={(products, count) =>
               onRows(draft.rows, [...rowNames, it("site.added", { count })].join(", "), products)
             }
@@ -537,10 +553,19 @@ function RowsAnswer({
             type="button"
             className="act solid"
             disabled={busy || draft.rows.length === 0}
-            onClick={() => onRows(draft.rows, rowNames.join(", "))}
+            onClick={() => {
+              // Sent now, the ticked products above would be dropped without a word.
+              if (siteTicked > 0) setWaiting(true);
+              else onRows(draft.rows, rowNames.join(", "));
+            }}
           >
             {tr("interview.rowsDone")}
           </button>
+        </p>
+      )}
+      {waiting && (
+        <p className="lxi-hint" role="alert">
+          {it("site.waiting", { count: siteTicked })}
         </p>
       )}
     </div>

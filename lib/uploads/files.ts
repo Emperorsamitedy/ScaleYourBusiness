@@ -16,10 +16,10 @@
 // question is the list of files, recorded like any other answer.
 
 import { randomBytes } from "node:crypto";
-import { and, asc, eq, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull, like, lt, lte, or, sql } from "drizzle-orm";
 import type { DbTx } from "../../db";
 import { db } from "../../db";
-import { uploadedFileRemovals, uploadedFiles } from "../../db/schema";
+import { fieldRecords, uploadedFileRemovals, uploadedFiles } from "../../db/schema";
 import { mapBalanceHeader } from "../balance/import";
 import { parseDelimited } from "../bookings/parse";
 import { createField } from "../core/field";
@@ -28,7 +28,7 @@ import { isoDateTime } from "../core/iso";
 import { logSafeError } from "../core/log-safe";
 import { env } from "../env";
 import { GAP_CONFIDENCE, ownerConfidence } from "../intake/basis";
-import { readCurrentField, writeField } from "../profile/field-store";
+import { runFieldValidation, writeField } from "../profile/field-store";
 import { mapStockHeader } from "../stock/import";
 import type { FileReader, SavedFile, UploadMode, UploadRefusal } from "./kinds";
 import {
@@ -36,6 +36,7 @@ import {
   cleanFileName,
   contentMatches,
   extensionOf,
+  fileIdsOf,
   refusalFor,
   uploadType,
 } from "./kinds";
@@ -48,6 +49,15 @@ export const UPLOADS_KEY = "assets.uploads";
 export const UPLOAD_GRANT_MS = 30 * 60_000;
 /** Paths deleted in one upkeep run. */
 const PURGE_BATCH = 200;
+/**
+ * What one business may send and take back before the day's upkeep has seen
+ * its files gone, over what it may keep: a grant taken back can still be used,
+ * so it has to count somewhere, or there is no limit at all.
+ */
+export const REMOVED_LIMITS = {
+  files: 3 * UPLOAD_LIMITS.files,
+  bytes: 3 * UPLOAD_LIMITS.total_bytes,
+} as const;
 
 const STATUS: Readonly<Record<UploadRefusal, number>> = {
   type: 415,
@@ -58,6 +68,7 @@ const STATUS: Readonly<Record<UploadRefusal, number>> = {
   no_room: 413,
   not_arrived: 409,
   expired: 410,
+  wait: 429,
   off: 503,
   failed: 500,
 };
@@ -111,6 +122,10 @@ async function ownFile(profileId: string, id: unknown): Promise<FileRow | null> 
   return row ?? null;
 }
 
+/** One business's files change one at a time, until the transaction ends. */
+const lockFiles = (tx: DbTx, profileId: string) =>
+  tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`uploads:${profileId}`}))`);
+
 /**
  * A row for a file about to come, once the name, the size and the room are
  * right. Counted under a lock on the business, so ten files sent at once
@@ -123,7 +138,7 @@ async function reserve(profileId: string, name: unknown, bytes: unknown, now: Da
   if (refusal !== null) throw new UploadError(refusal);
   const contentType = uploadType(clean) as string;
   return db.transaction(async (tx: DbTx) => {
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`uploads:${profileId}`}))`);
+    await lockFiles(tx, profileId);
     const since = new Date(now.getTime() - UPLOAD_GRANT_MS).toISOString();
     const held = await tx
       .select({ bytes: uploadedFiles.bytes })
@@ -138,6 +153,19 @@ async function reserve(profileId: string, name: unknown, bytes: unknown, now: Da
     if (held.length >= UPLOAD_LIMITS.files) throw new UploadError("too_many");
     if (held.reduce((n, f) => n + f.bytes, size) > UPLOAD_LIMITS.total_bytes) {
       throw new UploadError("no_room");
+    }
+    const [removed] = await tx
+      .select({
+        files: sql<number>`count(*)::int`,
+        bytes: sql<number>`coalesce(sum(${uploadedFileRemovals.bytes}), 0)::float8`,
+      })
+      .from(uploadedFileRemovals)
+      .where(like(uploadedFileRemovals.pathname, `uploads/${profileId}/%`));
+    if (
+      (removed?.files ?? 0) >= REMOVED_LIMITS.files ||
+      (removed?.bytes ?? 0) + size > REMOVED_LIMITS.bytes
+    ) {
+      throw new UploadError("wait");
     }
     const [row] = await tx
       .insert(uploadedFiles)
@@ -241,7 +269,7 @@ async function settle(row: FileRow, store: PrivateFileStore, now: Date): Promise
     stored.bytes === row.bytes &&
     (stored.content_type === null || stored.content_type === row.content_type);
   if (!asGranted || !contentMatches(row.content_type, head)) {
-    await drop([row.id], store);
+    await removeFile(row.profile_id, row.id, store, now);
     throw new UploadError("content");
   }
   const [saved] = await db
@@ -304,12 +332,30 @@ export async function filesAnswer(profileId: string): Promise<{ file_ids: string
   return files.length === 0 ? null : { file_ids: files.map((f) => f.id) };
 }
 
-/** The recorded answer follows its files: one that is gone leaves it, and the last one reopens the question. */
-async function answerWithout(profileId: string, id: string): Promise<void> {
-  const current = await readCurrentField<{ file_ids?: unknown }>(profileId, UPLOADS_KEY);
-  const ids = current?.status === "answered" ? current.value?.file_ids : null;
-  if (!Array.isArray(ids) || !ids.includes(id)) return;
-  const left = ids.filter((x) => x !== id);
+/**
+ * The recorded answer follows its files: what is no longer saved leaves it,
+ * and with none left the question is open again. True when it was written.
+ */
+async function answerFollows(tx: DbTx, profileId: string): Promise<boolean> {
+  const [current] = await tx
+    .select({ value: fieldRecords.value, status: fieldRecords.status })
+    .from(fieldRecords)
+    .where(
+      and(
+        eq(fieldRecords.profile_id, profileId),
+        eq(fieldRecords.field_key, UPLOADS_KEY),
+        isNull(fieldRecords.superseded_at),
+      ),
+    );
+  const ids = current?.status === "answered" ? fileIdsOf(current.value) : null;
+  if (ids === null) return false;
+  const saved = await tx
+    .select({ id: uploadedFiles.id })
+    .from(uploadedFiles)
+    .where(and(eq(uploadedFiles.profile_id, profileId), isNotNull(uploadedFiles.saved_at)));
+  const there = new Set(saved.map((f) => f.id));
+  const left = ids.filter((id) => typeof id === "string" && there.has(id));
+  if (left.length === ids.length) return false;
   const at = isoDateTime(new Date().toISOString());
   await writeField(
     profileId,
@@ -323,29 +369,35 @@ async function answerWithout(profileId: string, id: string): Promise<void> {
       recorded_at: at,
       note: "a file was removed",
     }),
+    { tx },
   );
+  return true;
 }
 
 /* ── going away ── */
 
-/** Delete rows and their bytes. Bytes that can't be deleted now stay queued for the upkeep. */
-async function drop(ids: readonly string[], store: PrivateFileStore | null): Promise<void> {
-  const gone = await db
-    .delete(uploadedFiles)
-    .where(inArray(uploadedFiles.id, [...ids]))
-    .returning({ pathname: uploadedFiles.pathname });
-  if (store) await purge(gone, store);
-}
-
+/**
+ * Delete these paths' bytes, and the line of each whose grant has run out.
+ * The rest keep theirs: something could still be sent there. Bytes that
+ * can't be deleted now stay queued for the upkeep.
+ */
 async function purge(
   paths: readonly { pathname: string }[],
   store: PrivateFileStore,
+  now: Date,
 ): Promise<{ deleted: number; left: number }> {
   let deleted = 0;
   for (const { pathname } of paths) {
     try {
       await store.del(pathname);
-      await db.delete(uploadedFileRemovals).where(eq(uploadedFileRemovals.pathname, pathname));
+      await db
+        .delete(uploadedFileRemovals)
+        .where(
+          and(
+            eq(uploadedFileRemovals.pathname, pathname),
+            lte(uploadedFileRemovals.purge_after, now.toISOString()),
+          ),
+        );
       deleted += 1;
     } catch (error) {
       console.error(JSON.stringify({ event: "file_delete_failed", ...logSafeError(error) }));
@@ -354,22 +406,35 @@ async function purge(
   return { deleted, left: paths.length - deleted };
 }
 
-/** The person takes a file back: its row, its bytes and its place in the answer. False: not theirs, or none. */
+/**
+ * The person takes a file back, saved or still on its way: its row and its
+ * place in the answer go together, then its bytes. False: not theirs, or none.
+ */
 export async function removeFile(
   profileId: string,
   id: unknown,
   store: PrivateFileStore | null,
+  now = new Date(),
 ): Promise<boolean> {
   const row = await ownFile(profileId, id);
   if (!row) return false;
-  await drop([row.id], store);
-  await answerWithout(profileId, row.id);
-  return true;
+  const gone = await db.transaction(async (tx: DbTx) => {
+    await lockFiles(tx, profileId);
+    const deleted = await tx
+      .delete(uploadedFiles)
+      .where(eq(uploadedFiles.id, row.id))
+      .returning({ pathname: uploadedFiles.pathname });
+    return { deleted, answered: await answerFollows(tx, profileId) };
+  });
+  if (gone.answered) await runFieldValidation(profileId, UPLOADS_KEY);
+  if (store) await purge(gone.deleted, store, now);
+  return gone.deleted.length > 0;
 }
 
 /**
  * The daily upkeep: files granted and never confirmed go, then every path
- * whose row is gone (a removed file, a deleted business) leaves storage.
+ * whose row is gone (a removed file, a deleted business) leaves storage, and
+ * is looked at again the next day when something could still be sent there.
  */
 export async function purgeFiles(
   store = configuredFileStore(),
@@ -387,5 +452,5 @@ export async function purgeFiles(
     .from(uploadedFileRemovals)
     .orderBy(asc(uploadedFileRemovals.queued_at))
     .limit(PURGE_BATCH);
-  return store ? purge(queued, store) : { deleted: 0, left: queued.length };
+  return store ? purge(queued, store, now) : { deleted: 0, left: queued.length };
 }

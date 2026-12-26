@@ -23,6 +23,7 @@ import { toDecimalString } from "@/lib/core/money";
 import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
+import { nameKey } from "@/lib/site-products/types";
 import { fileIdsOf } from "@/lib/uploads/kinds";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
@@ -552,4 +553,16 @@ export function optionColumns(n: number): number {
   if (n <= 4) return Math.max(1, n);
   if (n % 4 === 0 || n > 9) return 4;
   return 3;
+}
+
+/** More choices than this are searched rather than looked over (controls/Find). */
+export const FIND_OVER = 20;
+
+/** Pure: the choices whose words hold every word typed, whatever its case or accents. */
+export function matching<T extends { label: string }>(all: readonly T[], typed: string): T[] {
+  const words = nameKey(typed).split(" ");
+  return all.filter((c) => {
+    const label = nameKey(c.label);
+    return words.every((w) => label.includes(w));
+  });
 }

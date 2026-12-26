@@ -6181,9 +6181,18 @@ export const uploadedFiles = pgTable(
   ],
 );
 
-/** Paths whose bytes still have to leave storage. No business, no name: only the path. */
+/**
+ * Paths whose bytes still have to leave storage, or could still land there: a
+ * grant to send can't be taken back, so the line stays until it has run out
+ * (purge_after). No business, no name: only the path and the size.
+ */
 export const uploadedFileRemovals = pgTable("uploaded_file_removals", {
   pathname: text("pathname").primaryKey(),
+  bytes: integer("bytes").notNull().default(0),
+  /** The bytes go at once; the line only after this, twice the grant's life after it was given. */
+  purge_after: timestamp("purge_after", { withTimezone: true, mode: "string" })
+    .notNull()
+    .defaultNow(),
   queued_at: timestamp("queued_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
 });
 
@@ -6206,10 +6215,12 @@ export const productReads = pgTable(
     source: text("source").notNull(),
     /** The address that was read; null for a connected shop. */
     url: text("url"),
-    /** { items, beyond, rest } (lib/site-products HeldRead). */
+    /** { items, beyond, rest, unsure } (lib/site-products HeldRead). */
     products: jsonb("products").$type<object>(),
     read_at: timestamp("read_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
     used_at: timestamp("used_at", { withTimezone: true, mode: "string" }),
+    /** Set while the site is being read: the business has no second reading until then. */
+    running_until: timestamp("running_until", { withTimezone: true, mode: "string" }),
   },
   (t) => [
     index("product_reads_profile_idx").on(t.profile_id, t.read_at),
