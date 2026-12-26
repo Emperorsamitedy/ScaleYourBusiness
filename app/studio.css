@@ -209,8 +209,8 @@
 .st-trend .fold-body {
   color: var(--sheet-ink);
 }
-.st-details {
-  margin: 0 0 12px;
+.fold.st-details {
+  margin: 10px 0 14px;
 }
 .st-trend {
   max-width: none;

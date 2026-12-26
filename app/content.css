@@ -287,8 +287,9 @@
   color: var(--sheet-ink-2);
 }
 
+/* Clear of the bar that stays at the top: a picked draft opens on its first line. */
 .ct-screen .ct-detail {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 76px;
 }
 .ct-screen .ct-detail .cs-head {
   align-items: flex-start;
