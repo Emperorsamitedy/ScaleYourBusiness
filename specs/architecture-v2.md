@@ -426,11 +426,13 @@ screenshot slots for the NAV guide.
      all. Anyone can type any address, so a page is first rewritten in one
      pass (`lib/site/tidy.ts`) into one no pattern can stall on. Nothing is
      said of a robot check, a forward or an empty shell: that is not the page
-     people see. Certain facts first ("without https" only when nothing
+     people see. robots.txt is read as rules only, never opened as a page. Certain facts first ("without https" only when nothing
      answers over https, or https itself leads to http); "we didn't see" only
      when every page that could hold it was read whole and nothing even like
-     it is there, and the all-clear names hours and prices only when they
-     were plainly seen. An address that leads to another site is named as
+     it is there (a figure with no currency, "open all day" and an empty hours
+     box are all something like it), and the all-clear names hours and prices
+     only when they were plainly seen: a range beside a day counts when it is
+     written as times or nothing follows it. An address that leads to another site is named as
      that site. Capped per visitor, per site and per day; when it fails
      only this block is missing.
   No score, no grade, no leak, no promised gain. Nothing is stored until

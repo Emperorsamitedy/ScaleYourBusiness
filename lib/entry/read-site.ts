@@ -191,6 +191,15 @@ function readable(html: string): string {
   return `${visibleText(html)}\n${alts.join("\n")}`.replace(/[^\S\n]+/g, " ");
 }
 
+/** What the patterns below read: wide letters and digits ("￥３０") made plain, small letters, no accents. */
+const plainText = (html: string): string =>
+  folded(readable(html).normalize("NFKC")).replace(NEITHER, " ");
+
+/** A link and its words, when nothing is inside but words. */
+const LINK = /<a\b[^>]*>[^<]*<\/a>/gi;
+/** The same without the page's links: "Árlista" in a menu is not a price list. */
+const besideLinks = (html: string): string => plainText(html.replace(LINK, " "));
+
 /** Pure: whether everything on the page could be read: long enough, whole, in letters we know, nothing framed in. */
 export function wholePage(html: string): boolean {
   const framed = (html.match(/<iframe\b[^>]*>/gi) ?? []).some(
@@ -220,36 +229,80 @@ const words = (list: string): string =>
 
 const TIME = String.raw`(?<![\d.,/+])(?:[01]?\d|2[0-4])(?:\s?[:.h]?\s?[0-5]\d)?(?!\d)`;
 const TIME_UNIT = String.raw`(?:h|uhr|ora\p{L}*|am|pm|a\.\s?m\.?|p\.\s?m\.?|heures?|horas?|час\p{L}*|утра|вечера)(?!\p{L})`;
-const RANGE = `(?:${TIME}\\s?oratol|${TIME}\\s?(?:-?${TIME_UNIT}|[点點时時])?\\s?-?\\s?(?:[-–—−‐‑―]|(?:to|till?|until|bis|a|al|hasta|jusqu.?a|tol|до)(?!\\p{L})|[至到]))\\s?(?:下午|晚上)?${TIME}`;
+const UNTIL = String.raw`\s?-?\s?(?:[-–—−‐‑―]|(?:to|till?|until|bis|a|al|hasta|jusqu.?a|tol|до)(?!\p{L})|[至到])\s?(?:下午|晚上)?`;
+const RANGE = `(?:${TIME}\\s?oratol\\s?|${TIME}\\s?(?:-?${TIME_UNIT}|[点點时時])?${UNTIL})${TIME}`;
 const HOURS_WORD = words(
-  "nyitva* | nyitunk | zarva* | open | opens | opening | openings | hours | closed | geoffnet | offnungs* | oeffnungs* | geschlossen | abierto | abrimos | cerrado | horario* | ouvert* | ferme | horaire* | открыт* | закрыт* | работаем | часы работы | режим | график",
+  [
+    "nyitva* | nyitunk | nyit | nyitas* | zarva* | zarunk | zar | zaras* | open | opens | opening | openings | hours | closed | closes",
+    "geoffnet | offnen | offnungs* | oeffnungs* | geschlossen | schliess* | abierto | abrimos | abre | cerrado | cerramos | cierra | horario* | apertura*",
+    "ouvert* | ouvr* | ferme* | horaire* | открыт* | открыва* | закрыт* | закрыва* | работаем | работает | часы работы | режим | график",
+  ].join(" | "),
 );
 const DAY_WORD = words(
   [
-    "hetf* | kedd* | szerda* | szerdan | csutort* | pentek* | szombat* | vasarnap* | naponta | minden nap | hetkoznap*",
-    "montag* | dienstag* | mittwoch* | donnerstag* | freitag* | samstag* | sonntag* | taglich | werktag*",
-    "monday* | tuesday* | wednesday* | thursday* | friday* | saturday* | sunday* | daily | every day | weekday*",
-    "lunes | martes | miercoles | jueves | viernes | sabado* | domingo* | todos los dias | a diario",
-    "lundi* | mardi* | mercredi* | jeudi* | vendredi* | samedi* | dimanche* | tous les jours",
-    "понедельник* | вторник* | сред* | четверг* | пятниц* | суббот* | воскресен* | ежедневно | будн*",
+    "hetf* | kedd* | szerda* | szerdan | csutort* | pentek* | szombat* | vasarnap* | hetveg* | naponta | minden nap* | hetkoznap* | munkanap* | egesz evben",
+    "montag* | dienstag* | mittwoch* | donnerstag* | freitag* | samstag* | sonntag* | wochenend* | taglich | jeden tag | werktag* | ganzjahrig",
+    "monday* | tuesday* | wednesday* | thursday* | friday* | saturday* | sunday* | weekend* | daily | every day | 7 days | weekday* | all year",
+    "lunes | martes | miercoles | jueves | viernes | sabado* | domingo* | fin de semana | todos los dias | cada dia | a diario | todo el ano",
+    "lundi* | mardi* | mercredi* | jeudi* | vendredi* | samedi* | dimanche* | week-end* | tous les jours | chaque jour | toute l.annee",
+    "понедельник* | вторник* | сред* | четверг* | пятниц* | суббот* | воскресен* | выходн* | ежедневно | каждый день | будн* | круглый год",
   ].join(" | "),
 );
 /** Short days are words of their own too ("mi" is "we"), so they count in pairs: "H-P", "Mo bis Fr". */
-const DAY_PAIR = (() => {
-  const day =
-    "(?:mo|di|mi|do|fr|sa|so|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun|h|k|sze|cs|p|szo?|v|l|m|x|j|s|d|lun|mar|mie|mer|jue|jeu|vie|ven|sab|sam|dom|dim|пн|вт|ср|чт|пт|сб|вс)";
-  return `(?<!\\p{L})${day}\\.?\\s?(?:[-–—+,/&]|bis|und|to|and|a|au|y|et|до|и)\\s?${day}(?!\\p{L})`;
-})();
-const DAY_HAN = "周[一二三四五六日天]|星期|每天|每日|工作日|营业";
+const SHORT_DAY =
+  "(?:mo|di|mi|do|fr|sa|so|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun|h|k|sze|cs|p|szo?|v|l|m|x|j|s|d|lun|mar|mie|mer|jue|jeu|vie|ven|sab|sam|dom|dim|пн|вт|ср|чт|пт|сб|вс)";
+const DAY_PAIR = `(?<!\\p{L})${SHORT_DAY}\\.?\\s?(?:[-–—+,/&]|bis|und|to|and|a|au|y|et|до|и)\\s?${SHORT_DAY}(?!\\p{L})`;
+const DAY_HAN = "周[一二三四五六日天]|星期[一二三四五六日天]?|每天|每日|工作日|营业(?:时间)?";
 const DAYPART = words(
   "reggel* | este* | delig | delutan* | ejfel* | hajnal* | morgens | abends | mittags | noon | midnight | morning | evening | mediodia | manana | tarde | noche | midi | soir | matin | minuit | утра | вечера | полуноч* | полудня",
 );
 /** For folded text only: small letters, no accents. */
 const re = (source: string) => new RegExp(source, "u");
 
-/** Hours, said as hours: a range beside a day or an opening word. */
-const HOURS_THERE = re(`(?:${HOURS_WORD}|${DAY_WORD}|${DAY_PAIR}|${DAY_HAN})[^]{0,60}?${RANGE}`);
+const MONEY = String.raw`(?:[€£$₽¥元]|(?:ft|forint\p{L}*|huf|eur|euros?|gbp|usd|chf|franken|zł|pln|kč|kc|czk|руб\p{L}*|lei|kr)(?!\p{L}))`;
+
+/** Always open, said without a figure. */
+const ALWAYS = words(
+  [
+    "ejjel-nappal* | ejjel nappal* | egesz nap* | all day | all-day | around the clock | round the clock | day and night",
+    "ganztag* | tag und nacht | durchgehend | todo el dia | dia y noche | toute la journee | jour et nuit | en continu | sans interruption",
+    "весь день | целый день | день и ночь | круглые сутки | круглосуточн*",
+  ].join(" | "),
+);
+const WHEN = `(?:${HOURS_WORD}|${DAY_WORD}|${DAY_PAIR}|${DAY_HAN})`;
+
+/**
+ * Hours, said as hours, in two ways. Right beside a day or an opening word,
+ * any range that nothing follows, so that "szombaton 10-12 évesek" are not
+ * hours; near one, a range written as times ("9:00-18:00", "9 bis 18 Uhr").
+ */
+const HOURS_THERE = (() => {
+  const clock = String.raw`(?<![\d.,/+])(?:[01]?\d|2[0-4])(?:\s?:\s?[0-5]\d|\s?h\s?[0-5]\d|\s00)(?!\d)`;
+  const unit = `\\s?(?:-?${TIME_UNIT}|[点點时時])`;
+  const asTimes = [
+    `${clock}(?:${unit})?${UNTIL}${TIME}`,
+    `${TIME}(?:${unit})?${UNTIL}${clock}`,
+    String.raw`${TIME}(?:${unit})?${UNTIL}${TIME}\s?(?:uhr|am|pm|a\.\s?m\.?|p\.\s?m\.?|утра|вечера)(?!\p{L})`,
+    `${TIME}(?:\\s?oratol\\s?|${unit}${UNTIL})${TIME}${unit}`,
+  ].join("|");
+  const hour = String.raw`(?<![\d.,/+])(?:[01]?\d|2[0-4])(?:\s?[:.h]\s?[0-5]\d|\s[0-5]\d)?(?!\d)`;
+  const range = `${hour}(?:${unit})?${UNTIL}${hour}`;
+  const more = String.raw`(?:[\s,;/]{1,3}(?:(?:es|und|and|y|et|и)\s)?${range})*`;
+  const ends = String.raw`(?!\s?(?:${MONEY}|%))(?=(?:${unit})?\s?(?:-ig|$|\n|[^\p{L}\d\s.%-]|\.(?!\s?[\p{L}\d])|(?=\p{L}{2})${SHORT_DAY}(?!\p{L})|${WHEN}))`;
+  const beside = String.raw`${WHEN}\p{L}*\.?[^\p{L}\d]{0,6}(?:(?:von|from|de|du|с)\s)?`;
+  return [
+    `(${beside})${range}${more}${ends}`,
+    `(${WHEN}[^]{0,60}?)(?:${asTimes})(?!\\s?(?:${MONEY}|%))`,
+  ].map((source) => new RegExp(source, "gu"));
+})();
 const HOURS_MAYBE = [
+  re(`${WHEN}[^]{0,60}?${RANGE}`),
+  re(ALWAYS),
+  /全天|全年无休|昼夜/,
+  re(`${WHEN}[^\\n]{0,40}?(?:${HOURS_WORD}|${DAYPART}|开门|关门|开放)`),
+  re(
+    `(?:${HOURS_WORD}|${DAYPART}|开门|关门|开放)[^\\n]{0,40}?(?:${DAY_WORD}|${DAY_PAIR}|${DAY_HAN})`,
+  ),
   /(?<!\d)\d{1,2}:\d{2}(?!\d)/, // any clock time
   re(`(?<![\\d.,])\\d{1,2}(?:\\s?h\\s?\\d{2}(?!\\d)|\\s?-?${TIME_UNIT}|\\s?[点點时時])`),
   /non-?\s?stop|24\s?\/\s?7|\b0\s?[-–]\s?24|24 hours|круглосуточно|rund um die uhr|24小时/i,
@@ -258,7 +311,6 @@ const HOURS_MAYBE = [
   re(`${TIME}[^\\d\\n]{1,25}${TIME}`), // two that could be hours, close together
 ];
 
-const MONEY = String.raw`(?:[€£$₽¥元]|(?:ft|forint\p{L}*|huf|eur|euros?|gbp|usd|chf|franken|zł|pln|kč|kc|czk|руб\p{L}*|lei|kr)(?!\p{L}))`;
 const OTHER_MONEY = words(
   "euro* | pounds* | font | dollar* | sfr | fr | franc* | frank | zl | zlot* | koron* | korun* | ron | sek | dkk | nok | rub* | р | rmb | лв | лев* | lv | bgn | lev* | kn | hrk | rsd | din | грн | tl",
 );
@@ -270,13 +322,23 @@ const PRICES_MAYBE = [
   re(`\\d[^\\d\\n]{0,10}?(?:${MONEY}|${OTHER_MONEY}|[块₴₺円])`),
   re(`(?:${MONEY}|${OTHER_MONEY})\\s?\\d`),
   /\d[.,]\s?[-–—](?!\d)/, // "1800,-"
+  re(words("forint* | euro | euros | рубл*")), // "ötszáz forint"
 ];
+/** A figure its own words make a price: "ab 45", "45-től", "5 ezer". */
+const FIGURE_PRICED = re(
+  [
+    `${words("ab | from | desde | des | a partir de | от | csak | csupan | mindossze | nur | solo | only | just | seulement | только")}\\s\\d`,
+    "\\d\\s?-?(?:tol|ert)(?!\\p{L})",
+    "\\d\\s?(?:ezer|tausend|tsd|mil(?!\\p{L})|mille(?!\\p{L})|тыс|[千万])",
+  ].join("|"),
+);
 
-/** A phone number or a date is neither hours nor a price. */
+/** A phone number, a date or a registration number is neither hours nor a price. */
 const NEITHER = new RegExp(
   [
     String.raw`\+\d{1,3}(?:[ /().-]{0,2}\d){7,9}`,
     String.raw`(?<!\d)0\d([ .-])\d{2}(?:\1\d{2}){3}(?!\d)`,
+    String.raw`(?<!\d)(?:\d{8}-\d-\d{2}|\d{2}-\d{2}-\d{6})(?!\d)`, // Hungarian tax and company numbers
     String.raw`(?<!\d)06[ /-]?\(?\d{1,2}\)?[ /-]\d{3}[ -]?\d{3,4}`,
     String.raw`(?<!\d)(?:19|20)\d{2}[./-]\s?\d{1,2}[./-]\s?\d{1,2}`,
     String.raw`(?<!\d)\d{1,2}[./-]\s?\d{1,2}[./-]\s?(?:19|20)\d{2}(?!\d)`,
@@ -285,40 +347,88 @@ const NEITHER = new RegExp(
 );
 const AMOUNTS = new RegExp(`\\d[\\d\\s.,]{0,12}[-–—]?\\s?${MONEY}|\\d+\\s?%`, "gu");
 
-/** Pure: how sure it is that the page shows opening hours. */
-export function hoursOn(html: string): Evidence {
-  const text = folded(readable(html)).replace(NEITHER, " ");
-  if (/openingHours/i.test(html) || HOURS_THERE.test(text)) return "there";
-  const rest = text.replace(AMOUNTS, " ");
-  return HOURS_MAYBE.some((p) => p.test(rest)) ? "maybe" : "none";
+const HOURS_WORDS = new RegExp(`${HOURS_WORD}\\p{L}*`, "gu");
+
+/** An opening word inside a sentence ("Nyitva kilenctől hatig"), not alone as a heading or a link. */
+function opensInWords(text: string): boolean {
+  return text.split(/[\n|•·]/).some((part) => {
+    const left = part.replace(HOURS_WORDS, " ");
+    return left !== part && (left.match(/\p{L}{2,}/gu)?.length ?? 0) > 1;
+  });
 }
 
+/** Opening hours for machines, filled in: a mark-up name on an empty box is only a hint. */
+const HOURS_IN_DATA =
+  /\bitemprop\s*=\s*["']?openingHours|"openingHours(?:Specification)?"\s*:\s*(?:"[^"]|\{|\[\s*(?:"[^"]|\{))/i;
+
+/** Pure: how sure it is that the page shows opening hours. */
+export function hoursOn(html: string): Evidence {
+  const text = plainText(html);
+  if (HOURS_IN_DATA.test(html) || HOURS_THERE.some((p) => text.search(p) !== -1)) return "there";
+  const rest = text.replace(AMOUNTS, " ");
+  const maybe =
+    /openingHours/i.test(html) ||
+    HOURS_MAYBE.some((p) => p.test(rest)) ||
+    opensInWords(besideLinks(html));
+  return maybe ? "maybe" : "none";
+}
+
+/** Figures that are no price, beside NEITHER: times, shares, and years that say they are years. */
+const NOT_PRICES = new RegExp(
+  [
+    String.raw`(?<!\d)(?:[01]?\d|2[0-4])(?:\s?:\s?\d{2}|\s?h\s?\d{2}|\s?-?${TIME_UNIT}|\s?[点點时時])(?!\d)`,
+    String.raw`\d+\s?%`,
+    String.raw`(?:©|\(c\)|copyright)\s*(?:19|20)\d{2}(?:\s?[-–]\s?(?:19|20)\d{2})?(?!\d)`,
+    String.raw`(?<!\d)(?:19|20)\d{2}(?:\s?©|-?(?:ban|ben)(?!\p{L})|\s?年)`,
+  ].join("|"),
+  "gu",
+);
+const FIGURE = /(?<!\d)\d{1,3}(?:[ .,]\d{3})+(?!\d)|\d+(?:[.,]\d{1,2}(?!\d))?/g;
+
 /**
- * Pure: lines that end in a figure with no currency, as many menus write
- * their prices ("Espresso 590", "Burger 12"). One is enough when it is
- * three digits or has decimals; a lone small one may be a house number.
+ * Pure: figures with no currency, as many menus write their prices. At the
+ * end of a line ("Espresso 590", "Hajvágás 6000-9000") one is enough when
+ * it is three digits, has decimals or follows a colon, dots or a dash; a
+ * lone small one may be a house number. Within a line it takes two of a
+ * size: a postcode and a house number are one of each.
  */
 function bareFigures(text: string): boolean {
   let small = 0;
+  const short = new Set<string>();
+  const long = new Set<string>();
   for (const line of text.split("\n")) {
-    const m = /(?:^|\s)(\d{1,3}(?:[ .,]\d{1,3})?|\d{4,5})$/.exec(line.trim().slice(-40));
-    if (!m || /^(?:19|20)\d{2}$/.test(m[1]!)) continue;
-    if (m[1]!.length > 2) return true;
-    small += 1;
+    const end = line.slice(-60).replace(/[\s.,;)*!]+$/, "");
+    const m = /(?:^|[^\p{L}\d]|\p{Script=Han})(\d{1,3}(?:[ .,]\d{1,3})?|\d{4,5})$/u.exec(end);
+    if (m) {
+      const led = /(?:[:_·•=]|\.\.|\s[-–—])\s?$/.test(end.slice(0, -m[1]!.length));
+      if (led || m[1]!.length > 2) return true;
+      small += 1;
+    }
+    for (const [figure] of line.matchAll(FIGURE)) {
+      if (/[.,]\d{2}$/.test(figure)) return true;
+      const digits = figure.replace(/\D/g, "").length;
+      if (digits < 3) short.add(figure);
+      else if (digits < 7) long.add(figure);
+    }
   }
-  return small > 1;
+  return small > 1 || short.size > 1 || long.size > 1;
 }
 
 /** Pure: how sure it is that the page shows prices, or could hold one. */
 export function pricesOn(html: string): Evidence {
-  const text = folded(readable(html)).replace(NEITHER, " ");
+  const text = plainText(html);
   // What delivery costs is an amount, not a price of something sold.
   if (text.split("\n").some((l) => AMOUNT.test(l) && !NOT_FOR_SALE.test(l))) return "there";
+  // Opening hours are no prices: a range beside a day is taken out, its day stays.
+  const rest = HOURS_THERE.reduce((t, p) => t.replace(p, "$1 "), text).replace(NOT_PRICES, " ");
   const maybe =
     PRICES_MAYBE.some((p) => p.test(text)) ||
-    bareFigures(text) ||
-    PRICE_WORD_NEAR.test(text) ||
-    /itemprop\s*=\s*["']?(?:low)?price/i.test(html) ||
+    FIGURE_PRICED.test(rest) ||
+    bareFigures(rest) ||
+    PRICE_WORD_NEAR.test(rest) ||
+    // "Árlista" as a heading, not as a link, and any figure at all.
+    (/\d/.test(rest) && PRICE_WORD.test(besideLinks(html))) ||
+    /(?:itemprop\s*=\s*["']?|product:|\bdata-)(?:low)?price/i.test(html) ||
     PRICE_IN_DATA.test(html) ||
     /\bhref\s*=\s*(?:"[^"]*|'[^']*|[^\s"'>]*)\.pdf\b/i.test(html);
   return maybe ? "maybe" : "none";
@@ -349,6 +459,7 @@ const byKey = (anywhere: boolean) =>
   >;
 const WORDS = byKey(false);
 const WORDS_ANYWHERE = byKey(true);
+const PRICE_WORD = re(pageWords("prices"));
 const PRICE_WORD_NEAR = re(`(?:${pageWords("prices")})[^]{0,60}?\\d`);
 
 /** Pure: whether a link's address or words name this kind of page. */
@@ -361,7 +472,7 @@ export function linkSays(
   return (anywhere ? WORDS_ANYWHERE : WORDS)[key].test(label);
 }
 
-const NOT_A_PAGE = /\.(pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|pptx?|mp[34]|ics|xml)$/i;
+const NOT_A_PAGE = /\.(txt|pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|pptx?|mp[34]|ics|xml)$/i;
 /** Cloudflare's own addresses: a hidden email's link works in a browser and is a 404 to a program. */
 const NOT_THEIRS = /^\/cdn-cgi\//i;
 const openable = (l: PageLink): boolean => {
@@ -513,7 +624,8 @@ async function readAt(at: { url: string; host: string }, args: ReadArgs): Promis
   const opener = (fetcher: PageFetcher) => async (url: string) =>
     (
       await readListedPages({
-        urls: [url],
+        // robots.txt is read as rules, untidied, so it is never opened as a page.
+        urls: [new URL(url).pathname === "/robots.txt" ? new URL("/", url).href : url],
         fetcher,
         now: () => new Date(clock()),
         robotsCache,

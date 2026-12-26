@@ -317,6 +317,24 @@ describe("we didn't see", () => {
       "9 &#150; 18",
       "9<sup>00</sup>-18<sup>00</sup>",
       "Tel. +36 30 123 4567, H-P 9-18",
+      "Éjjel-nappal nyitva tartunk.",
+      "Éjjel-nappal várjuk",
+      "A hét minden napján, egész nap nyitva vagyunk.",
+      "Minden nap nyitva",
+      "Nyitva egész nap",
+      "Szombat zárva",
+      "Nyitva kilenctől hatig",
+      "Szombaton reggeltől estig",
+      "Open all day",
+      "Montag geschlossen",
+      "Ganztägig geöffnet",
+      "Abierto todo el día",
+      "Ouvert toute la journée",
+      "Fermé le lundi",
+      "Открыто весь день",
+      "全天营业",
+      "Ｈ-Ｐ ９-１８",
+      '<div id="openingHours"></div>',
     ]) {
       expect(on(hoursOn, s), s).not.toBe("none");
     }
@@ -326,6 +344,9 @@ describe("we didn't see", () => {
       "Appelez le 01 23 45 67 89",
       "Frissítve: 2026. 10. 12.",
       "Burger 12 €, pizza 10 €",
+      "Nyitvatartás",
+      "Unsere Öffnungszeiten",
+      "Naponta friss péksütemény.",
     ]) {
       expect(on(hoursOn, s), s).toBe("none");
     }
@@ -340,10 +361,27 @@ describe("we didn't see", () => {
       "Open 9am to 5pm",
       "Пн-Пт с 9 до 18",
       '<span itemprop="openingHours">Mo-Fr</span>',
+      "Hétfő 9-18 Kedd 9-17 Szombat zárva",
+      "H-P 9-12, 13-18",
+      "Nyitva: 9-től 18-ig",
+      "Mo-Fr 9-18 Sa 9-13",
+      "lunes a viernes de 9 a 18 h",
+      "营业时间 9-18",
     ]) {
       expect(on(hoursOn, s), s).toBe("there");
     }
-    for (const s of ["2-3 percre a metrótól", "Mi 2-3 percre vagyunk a metrótól", "9-18"]) {
+    for (const s of [
+      "2-3 percre a metrótól",
+      "Mi 2-3 percre vagyunk a metrótól",
+      "9-18",
+      "Nyitvatartás Kapcsolat 2-3 percre a metrótól",
+      "Szombaton 10-12 éves gyerekeknek tartunk foglalkozást",
+      "Szombaton 10-12. osztályosoknak",
+      "Szombaton 2-3 órás túra",
+      "Hétfőn 2-3 új étel",
+      "Open positions: 2-3 years of experience",
+      '<div id="openingHours"></div>',
+    ]) {
       expect(on(hoursOn, s), s).toBe("maybe");
     }
   });
@@ -356,6 +394,8 @@ describe("we didn't see", () => {
       "4,50 €",
       "4,50 &euro;",
       "от 300 руб",
+      "炒饭 ￥30",
+      "炒饭 ３０元",
     ]) {
       expect(on(pricesOn, s), s).toBe("there");
     }
@@ -371,12 +411,53 @@ describe("we didn't see", () => {
       "Kiszállítás 990 Ft",
       '<a href="/etlap.pdf">Étlap</a>',
       "<a href=/etlap.pdf>Étlap</a>",
+      "Espresso......590",
+      "Espresso … 4",
+      "Női hajvágás 6000-9000",
+      "Festés 12 000–18 000",
+      "Hajvágás:4500",
+      "Hajvágás: 5 ezer",
+      "Hajvágás ötezer forint",
+      "Damenschnitt ab 45",
+      "Hajvágás 45-től",
+      "Lángos 1990",
+      "Lángos 590.",
+      "炒饭30。面条25",
+      "Espresso 590, cappuccino 790, tejjel is.",
+      "H-P 9-18, espresso 590",
+      "Kaffee 3, Tee 2, Kuchen 4 und mehr",
+      "Árlista</h2><p>A hajvágás 45, mosással együtt.",
+      '<span data-price="590">Espresso</span>',
     ]) {
       expect(on(pricesOn, s), s).toBe("maybe");
     }
     expect(on(pricesOn, "35 Franken")).toBe("there");
     expect(on(pricesOn, "Alapítva 1998-ban, a főtéren.")).toBe("none");
-    expect(on(pricesOn, "Áraink | Kapcsolat | +36 1 234 5678")).toBe("none");
+    for (const s of [
+      "Áraink | Kapcsolat | +36 1 234 5678",
+      "1051 Budapest, Fő utca 12.",
+      '<a href="/araink">Áraink</a> Minden vendéget szívesen látunk, bejelentkezés nélkül is, a főtér sarkán: 1051 Budapest, Fő utca 12.',
+      "H-P 9-12, 13-18, Szo 9:30-14:00",
+      "Nyitva: H-P 9-18, Szo 9:30-14:00",
+      "© 2019-2026 Minta",
+      "Adószám: 12345678-2-42, cégjegyzékszám: 01-09-123456",
+    ]) {
+      expect(on(pricesOn, s), s).toBe("none");
+    }
+  });
+
+  it("says nothing of a menu or a price list with no currency, or of a place that never closes", async () => {
+    const all = async (body: string, sector = "cafe") =>
+      codes(await read({ [at]: { html: page(body) } }, "minta.hu", sector));
+    const hours = "<p>H-P 9-18</p>";
+    expect(await all(`${hours}<p>Espresso......590<br>Cappuccino......790</p>`)).toEqual([]);
+    expect(await all(`${hours}<p>炒饭 ￥30</p>`)).toEqual([]);
+    const list =
+      "<h2>Árlista</h2><p>Minden ár tájékoztató.</p><table><tr><td>Női hajvágás</td><td>6000-9000</td></tr></table>";
+    expect(await all(hours + list, "salon_beauty")).toEqual([]);
+    for (const s of ["Éjjel-nappal nyitva tartunk.", "A hét minden napján, egész nap nyitva."]) {
+      expect(await all(`<p>${s}</p><p>Kávé: 900 Ft</p>`), s).toEqual([]);
+    }
   });
 
   it("names no all-clear for what it only half saw", async () => {
@@ -384,6 +465,10 @@ describe("we didn't see", () => {
       [at]: { html: page("<p>2-3 percre a metrótól</p><p>Budapest, 1051</p>") },
     });
     expect(r).toMatchObject({ facts: [], looked: ["noindex", "insecure", "no_viewport"] });
+    const kids = await read({
+      [at]: { html: page("<p>Szombaton 10-12 éves gyerekeknek tartunk foglalkozást.</p>") },
+    });
+    expect(kids?.status === "read" && kids.looked).not.toContain("hours");
   });
 
   it("reads the page behind “Áraink”, and says nothing when that is a picture", async () => {
@@ -534,6 +619,16 @@ describe("when it can't be read", () => {
       "<meta name=a>",
       "nyitva ",
       "a&ndash;",
+      "hetfo ",
+      "hetfo 9-",
+      "H-P 9-18, ",
+      "nyitva 9-18 a ",
+      "9-18, ",
+      "1,2 ",
+      "111.111",
+      "\uFDFA",
+      "<p>nyitva \uFDFA",
+      "<a href=/x>9",
     ]) {
       const html = page(LINKS) + piece.repeat(SIZE / piece.length);
       const before = process.cpuUsage(); // our own work, whatever else the machine does
@@ -544,7 +639,27 @@ describe("when it can't be read", () => {
       expect(took, piece).toBeLessThan(5_000);
       expect(r?.status, piece).toBe("read");
     }
-  }, 60_000);
+  }, 120_000);
+
+  it("so is a robots.txt made to hurt, and it is never opened as a page", async () => {
+    const SIZE = 600_000;
+    const rules = "https://minta.hu/robots.txt";
+    const timed = async (html: string, address: string) => {
+      const before = process.cpuUsage();
+      const r = await read({ ...cafe, [rules]: { html } }, address);
+      const { user, system } = process.cpuUsage(before);
+      expect((user + system) / 1_000, html.slice(0, 10)).toBeLessThan(5_000);
+      return r;
+    };
+    for (const end of ["\u2028x", "\rx"]) {
+      expect(await timed("#".repeat(SIZE) + end, "minta.hu")).toMatchObject({ status: "read" });
+    }
+    // Typed itself, it is the site's front page that is read.
+    for (const piece of ["<script ", "<a "]) {
+      const r = await timed(piece.repeat(SIZE / piece.length), "minta.hu/robots.txt");
+      expect(r).toMatchObject({ status: "read", pages: 3 });
+    }
+  }, 600_000);
 
   it("a short page that merely runs a script was read, and isn't called unreadable", async () => {
     const html = `<html><head><meta name="viewport" content="w"></head><body><p>${"Szia, ez egy rövid oldal. ".repeat(5)}</p><script src="s.js"></script></body></html>`;

@@ -50,6 +50,26 @@ describe("robots.txt", () => {
     expect(robotsAllows(ALLOW_ALL, u("/anything"))).toBe(true);
   });
 
+  it("cuts comments and ends lines at CR, LF or both", () => {
+    const body = ["# hello", "User-agent: * # all", "Disallow: /prices # not these"];
+    for (const end of ["\n", "\r\n", "\r"]) {
+      const rules = parseRobots(body.join(end));
+      expect(robotsAllows(rules, u("/prices")), JSON.stringify(end)).toBe(false);
+      expect(robotsAllows(rules, u("/about")), JSON.stringify(end)).toBe(true);
+    }
+  });
+
+  it("a file made to hurt is read as fast as any other", () => {
+    const hashes = "#".repeat(600_000);
+    for (const end of ["\u2028x", "\rx", "\nx", ""]) {
+      const before = process.cpuUsage();
+      const rules = parseRobots(`User-agent: *\nDisallow: /a\n${hashes}${end}`);
+      const { user, system } = process.cpuUsage(before);
+      expect((user + system) / 1_000, JSON.stringify(end)).toBeLessThan(1_000);
+      expect(robotsAllows(rules, u("/a"))).toBe(false);
+    }
+  }, 600_000);
+
   it("matches wildcards exactly: pieces in order, $ only at the end", () => {
     expect(robotsPatternMatches("/a*b*c", "/axxbyyc")).toBe(true);
     expect(robotsPatternMatches("/a*b*c", "/axxcyyb")).toBe(false);
