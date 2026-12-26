@@ -714,6 +714,17 @@ describe("when it can't be read", () => {
 });
 
 describe("the prices shown", () => {
+  it("never calls the made-up shop's figures on ScaleX's own page prices", async () => {
+    const body = `${FILL_HU}<p>Revenue, 28 days</p><p>€56,012</p>`;
+    const other = await read({ [at]: { html: page(body) } });
+    expect(other?.status === "read" && other.prices.length).toBe(1);
+    for (const host of ["scalex.hu", "www.scalex.hu"]) {
+      const own = await read({ [`https://${host}/`]: { html: page(body) } }, host);
+      expect(own).toMatchObject({ status: "read", prices: [] });
+      expect(own?.status === "read" && own.looked).not.toContain("prices");
+    }
+  });
+
   const offer = (name: string, key = name) => ({
     name,
     key,

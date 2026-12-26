@@ -751,6 +751,9 @@ async function readAt(at: { url: string; host: string }, args: ReadArgs): Promis
   if (/<\/head\s*>|<body\b/i.test(shown.html)) looked.push("no_viewport");
   if (lacksPhoneSetting(shown.html)) facts.push({ code: "no_viewport", url: shown.url });
 
+  // ScaleX's own front page shows a made-up shop's figures: none of them is a price.
+  const sample = /^(?:www\.)?scalex\.hu$/i.test(new URL(shown.url).hostname);
+
   // "We didn't see": only when every page that could hold it was read whole.
   const whole = read.length === 1 + chosen.length && htmls.every(wholePage);
   const unread = (keys: readonly WordKey[]) =>
@@ -763,7 +766,7 @@ async function readAt(at: { url: string; host: string }, args: ReadArgs): Promis
     on: (html: string) => Evidence,
     keys: readonly WordKey[],
   ) => {
-    if (!matters(args.sector, check)) return;
+    if (!matters(args.sector, check) || (sample && code === "prices")) return;
     const seen = htmls.map(on);
     if (seen.includes("there")) looked.push(code);
     else if (whole && !unread(keys) && !inScripts[code] && !seen.includes("maybe")) {
@@ -779,6 +782,6 @@ async function readAt(at: { url: string; host: string }, args: ReadArgs): Promis
     pages: read.length,
     facts: facts.slice(0, SITE_SPEC.max_facts),
     looked,
-    prices: pricesToShow(read.flatMap((o) => o.extract?.offers ?? [])),
+    prices: sample ? [] : pricesToShow(read.flatMap((o) => o.extract?.offers ?? [])),
   };
 }
