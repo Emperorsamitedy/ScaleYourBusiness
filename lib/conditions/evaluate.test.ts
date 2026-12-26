@@ -76,11 +76,14 @@ describe("P0-39 — every operator, passing and failing", () => {
     expect(evaluate({ op: "unknown", field: "competitors" }, c)).toBe(false);
   });
 
-  it('includes on a text: a web address has a dot, "none" has not', () => {
-    const at = (value: string) => ctx({ "presence.website_url": answered(value) });
-    const site: ConditionExpr = { op: "includes", field: "presence.website_url", value: "." };
+  it("web_address: the text names one, and a full stop is not one", () => {
+    const at = (value: unknown) => ctx({ "presence.website_url": answered(value) });
+    const site: ConditionExpr = { op: "web_address", field: "presence.website_url" };
     expect(evaluate(site, at("shop.example"))).toBe(true);
     expect(evaluate(site, at("none"))).toBe(false);
+    expect(evaluate(site, at("nincs."))).toBe(false);
+    expect(evaluate(site, at(3))).toBe(false);
+    expect(evaluate(site, ctx({}))).toBe(false);
     expect(
       evaluate(site, ctx({ "presence.website_url": { status: "unknown", value: null } })),
     ).toBe(false);

@@ -102,7 +102,7 @@
     "1.4.1.4a": { "prompt": "¿Cuánto puede producir a la semana?" },
     "1.4.1.4b": { "prompt": "¿Qué es lo que más frena la producción?" },
     "1.4.1.5y": {
-      "prompt": "Su proveedor envía los productos a sus clientes por correo o mensajería, ¿correcto?"
+      "prompt": "Sus clientes reciben sus productos por correo o mensajería, ¿correcto?"
     },
     "1.4.1.5": {
       "prompt": "¿Los clientes reciben sus productos por correo o mensajería, los envíe quien los envíe?"
@@ -598,14 +598,14 @@
       "mixed": "Mixto"
     },
     "purchase_type": {
-      "one_time": "Compra única",
-      "recurring": "Compra recurrente",
-      "repeat": "Compra repetida"
+      "one_time": "Una vez",
+      "recurring": "De forma periódica, por ejemplo con una suscripción",
+      "repeat": "De nuevo, cada vez que lo necesitan"
     },
     "offer_lifecycle": {
-      "active": "Activo",
+      "active": "A la venta",
       "planned": "Previsto",
-      "discontinued": "Descatalogado"
+      "discontinued": "Ya no se vende"
     },
     "offer_problem": {
       "too_cheap": "Demasiado barato",
@@ -871,9 +871,9 @@
       "external_service": "Servicio externo"
     },
     "replaceability": {
-      "easy": "Fácil",
-      "hard": "Difícil",
-      "single_point_of_failure": "Sin sustituto posible"
+      "easy": "Con facilidad",
+      "hard": "Con dificultad",
+      "single_point_of_failure": "Nadie más podría"
     },
     "tool_category": {
       "website_platform": "Plataforma web",
@@ -1033,8 +1033,8 @@
       "other": "Otro"
     },
     "consent_status": {
-      "explicit_consent": "Consentimiento explícito",
-      "implied_consent": "Consentimiento implícito",
+      "explicit_consent": "Consentimiento claro",
+      "implied_consent": "Consentimiento solo supuesto, por ejemplo porque le compraron algo",
       "no_consent": "Sin consentimiento",
       "unsure": "No lo tengo claro"
     },

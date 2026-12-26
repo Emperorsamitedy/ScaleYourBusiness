@@ -7613,6 +7613,7 @@
     "channel_without_revenue": "您标记了一个主要销售渠道，但它还没有营收数字。",
     "key_person_undocumented": "这项服务高度依赖某一个人，而且还没有任何书面流程。",
     "stage_vs_revenue": "您把这家企业描述为还处于想法阶段。您也告诉我已经有营收进账。",
+    "launched_without_sales_answer": "您告诉我企业已经开业。但您关于收入进账的回答仍然显示尚未开业。",
     "stale_financials": "我掌握的最新营收数字是在 {days, plural, other {# 天}}前观测到的。",
     "single_supplier_top_offer": "一切都依赖于单一供应商，而且没有记录任何替代方案。"
   },

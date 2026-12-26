@@ -106,7 +106,7 @@
     "1.4.1.4a": { "prompt": "Mennyit tud hetente előállítani?" },
     "1.4.1.4b": { "prompt": "Mi lassítja leginkább a termelést?" },
     "1.4.1.5y": {
-      "prompt": "A beszállítója postán vagy futárral küldi el a termékeket az ügyfeleinek, igaz?"
+      "prompt": "Az ügyfelei postán vagy futárral kapják meg a termékeit, igaz?"
     },
     "1.4.1.5": {
       "prompt": "Postán vagy futárral jutnak el a termékei az ügyfelekhez, bárki is adja fel őket?"
@@ -596,14 +596,14 @@
       "mixed": "Vegyes"
     },
     "purchase_type": {
-      "one_time": "Egyszeri",
-      "recurring": "Rendszeres",
-      "repeat": "Ismétlődő"
+      "one_time": "Egyszer",
+      "recurring": "Rendszeres időközönként, például előfizetéssel",
+      "repeat": "Újra, amikor szükségük van rá"
     },
     "offer_lifecycle": {
-      "active": "Aktív",
+      "active": "Most is kapható",
       "planned": "Tervezett",
-      "discontinued": "Megszűnt"
+      "discontinued": "Már nem kapható"
     },
     "offer_problem": {
       "too_cheap": "Túl olcsó",
@@ -869,9 +869,9 @@
       "external_service": "Külső szolgáltató"
     },
     "replaceability": {
-      "easy": "Könnyen pótolható",
-      "hard": "Nehezen pótolható",
-      "single_point_of_failure": "Pótolhatatlan, minden rajta múlik"
+      "easy": "Könnyen",
+      "hard": "Nehezen",
+      "single_point_of_failure": "Senki más nem tudná"
     },
     "tool_category": {
       "website_platform": "Weboldal-platform",
@@ -1031,8 +1031,8 @@
       "other": "Egyéb"
     },
     "consent_status": {
-      "explicit_consent": "Kifejezett hozzájárulás",
-      "implied_consent": "Vélelmezett hozzájárulás",
+      "explicit_consent": "Egyértelmű hozzájárulás",
+      "implied_consent": "Csak feltételezett hozzájárulás, például mert vásároltak Öntől",
       "no_consent": "Nincs hozzájárulás",
       "unsure": "Nem tudom biztosan"
     },

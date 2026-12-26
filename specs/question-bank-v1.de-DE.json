@@ -108,7 +108,7 @@
     "1.4.1.4a": { "prompt": "Wie viel können Sie pro Woche produzieren?" },
     "1.4.1.4b": { "prompt": "Was bremst die Produktion am meisten?" },
     "1.4.1.5y": {
-      "prompt": "Ihr Lieferant schickt die Produkte per Post oder Paketdienst an Ihre Kunden, richtig?"
+      "prompt": "Ihre Kunden bekommen Ihre Produkte per Post oder Paketdienst, richtig?"
     },
     "1.4.1.5": {
       "prompt": "Kommen Ihre Produkte per Post oder Paketdienst zu den Kunden, egal wer sie verschickt?"
@@ -610,14 +610,14 @@
       "mixed": "Gemischt"
     },
     "purchase_type": {
-      "one_time": "Einmalig",
-      "recurring": "Wiederkehrend",
-      "repeat": "Wiederholungskauf"
+      "one_time": "Einmal",
+      "recurring": "In regelmäßigen Abständen, zum Beispiel im Abo",
+      "repeat": "Immer wieder, wenn sie es brauchen"
     },
     "offer_lifecycle": {
-      "active": "Aktiv",
+      "active": "Wird verkauft",
       "planned": "Geplant",
-      "discontinued": "Eingestellt"
+      "discontinued": "Wird nicht mehr verkauft"
     },
     "offer_problem": {
       "too_cheap": "Zu billig",
@@ -883,9 +883,9 @@
       "external_service": "Externer Dienstleister"
     },
     "replaceability": {
-      "easy": "Leicht ersetzbar",
-      "hard": "Schwer ersetzbar",
-      "single_point_of_failure": "Unersetzbar: alles hängt daran"
+      "easy": "Leicht",
+      "hard": "Schwer",
+      "single_point_of_failure": "Niemand sonst könnte es"
     },
     "tool_category": {
       "website_platform": "Website-Plattform",
@@ -1045,8 +1045,8 @@
       "other": "Sonstiges"
     },
     "consent_status": {
-      "explicit_consent": "Ausdrückliche Einwilligung",
-      "implied_consent": "Stillschweigende Einwilligung",
+      "explicit_consent": "Klare Einwilligung",
+      "implied_consent": "Nur angenommene Einwilligung, zum Beispiel weil sie bei Ihnen gekauft haben",
       "no_consent": "Keine Einwilligung",
       "unsure": "Unsicher"
     },

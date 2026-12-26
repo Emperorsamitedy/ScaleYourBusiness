@@ -119,9 +119,18 @@ const codes = (f: FactRead): string[] => {
     .filter((v): v is string => v !== null);
 };
 
-/** A web address in what the owner typed: a name, a dot and a top-level domain. */
-const ADDRESS =
-  /(?:^|[\s/@(])(?:https?:\/\/)?(?:www\.)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?=$|[\s/?#:),])/iu;
+/** A letter or digit of a host name: owners also have pékség.hu and кофейня.рф. */
+const HOST = "\\p{Script=Latin}\\p{Script=Cyrillic}0-9";
+/**
+ * A web address in what the owner typed: a name, a dot and a top-level
+ * domain, with no host character straight before or after it. A full stop
+ * alone ("None.") is not one.
+ */
+const ADDRESS = new RegExp(
+  `(?:^|[^${HOST}._-])(?:https?:\\/\\/)?(?:www\\.)?` +
+    `([${HOST}](?:[${HOST}-]*[${HOST}])?(?:\\.[${HOST}-]+)*\\.(?:[a-z]{2,}|рф))(?![${HOST}_-])`,
+  "iu",
+);
 
 /** The social platforms' own domains: an address on one of these is a page there, not a website. */
 const SOCIAL_DOMAINS: Readonly<Record<Exclude<PresenceKind, "website">, RegExp>> = {

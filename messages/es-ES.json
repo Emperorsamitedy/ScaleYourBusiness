@@ -7613,6 +7613,7 @@
     "channel_without_revenue": "Marcó un canal de venta principal, pero todavía no tiene ninguna cifra de ingresos.",
     "key_person_undocumented": "El servicio depende mucho de una sola persona y todavía no existen procedimientos por escrito.",
     "stage_vs_revenue": "Describió el negocio como una idea. También me dijo que ya entran ingresos.",
+    "launched_without_sales_answer": "Me dijo que el negocio ya se ha lanzado. Su respuesta sobre los ingresos todavía dice que no se ha lanzado.",
     "stale_financials": "La cifra de ingresos más reciente que tengo se observó hace {days, plural, one {# día} many {# días} other {# días}}.",
     "single_supplier_top_offer": "Todo depende de un único proveedor, sin ninguna alternativa registrada."
   },

@@ -170,7 +170,7 @@ describe("P2-32 — the site check", () => {
       reason: "no website in the profile",
     });
     // 2.1.2.1 tells an owner without a site to write "none".
-    await put(s.profile_id, "presence.website_url", "none");
+    await put(s.profile_id, "presence.website_url", "None.");
     expect(await runSiteChecks(s.profile_id, { fetcher })).toEqual({
       reason: "no website in the profile",
     });

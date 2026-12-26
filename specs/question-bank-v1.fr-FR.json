@@ -136,7 +136,7 @@
       "prompt": "Qu’est-ce qui ralentit le plus la production ?"
     },
     "1.4.1.5y": {
-      "prompt": "Votre fournisseur envoie les produits à vos clients par la poste ou par transporteur, c’est bien ça ?"
+      "prompt": "Vos clients reçoivent vos produits par la poste ou par transporteur, c’est bien ça ?"
     },
     "1.4.1.5": {
       "prompt": "Vos clients reçoivent-ils vos produits par la poste ou par transporteur, peu importe qui les envoie ?"
@@ -525,7 +525,7 @@
         "cost_to_deliver": "Combien vous coûte une unité à acheter, fabriquer ou réaliser, y compris la livraison que vous payez ?",
         "margin_stated": "Marge bénéficiaire, si vous la connaissez (%)",
         "volume_period": "Combien en vendez-vous environ par mois ? Indiquez 0 si vous n’en vendez pas encore.",
-        "purchase_type": "Vos clients l’achètent-ils une seule fois ou régulièrement ?",
+        "purchase_type": "Vos clients l’achètent-ils une seule fois ou plusieurs fois ?",
         "lifecycle": "Le vendez-vous en ce moment ?",
         "main_customer_segment": "Qui l’achète principalement ?",
         "problems": "Quels problèmes pose-t-il, s’il y en a ?"
@@ -724,14 +724,14 @@
       "mixed": "Mixte"
     },
     "purchase_type": {
-      "one_time": "Unique",
-      "recurring": "Récurrent",
-      "repeat": "Renouvelé"
+      "one_time": "Une seule fois",
+      "recurring": "À intervalles réguliers, par exemple par abonnement",
+      "repeat": "De nouveau, chaque fois qu’ils en ont besoin"
     },
     "offer_lifecycle": {
-      "active": "Actif",
+      "active": "En vente",
       "planned": "Prévu",
-      "discontinued": "Arrêté"
+      "discontinued": "N’est plus vendu"
     },
     "offer_problem": {
       "too_cheap": "Trop bon marché",
@@ -999,7 +999,7 @@
     "replaceability": {
       "easy": "Facile",
       "hard": "Difficile",
-      "single_point_of_failure": "Irremplaçable"
+      "single_point_of_failure": "Personne d’autre ne pourrait"
     },
     "tool_category": {
       "website_platform": "Plateforme de site web",
@@ -1159,8 +1159,8 @@
       "other": "Autre"
     },
     "consent_status": {
-      "explicit_consent": "Consentement explicite",
-      "implied_consent": "Consentement implicite",
+      "explicit_consent": "Consentement clair",
+      "implied_consent": "Consentement seulement supposé, par exemple parce qu’elles ont acheté chez vous",
       "no_consent": "Pas de consentement",
       "unsure": "Je ne sais pas"
     },

@@ -271,7 +271,7 @@ describe("P5-11 — a run, stored with its provenance", () => {
     };
     expect(await runSiteAudit({ profileId: s.profile_id, apiKey: null })).toEqual(refused);
     // 2.1.2.1 tells an owner without a site to write "none".
-    await put(s.profile_id, "presence.website_url", "none");
+    await put(s.profile_id, "presence.website_url", "None.");
     expect(await runSiteAudit({ profileId: s.profile_id, apiKey: null })).toEqual(refused);
   });
 });

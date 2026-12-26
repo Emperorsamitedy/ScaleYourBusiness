@@ -53,6 +53,7 @@ it("asks for the page when the profile's website is none, and uses a real addres
     return out.ask?.key;
   };
   expect(await ask("none")).toBe("lex.do.siteNoUrl");
+  expect(await ask("None.")).toBe("lex.do.siteNoUrl");
   // The address is read: this one is refused as a money page, before any network.
   expect(await ask("https://shop.example/checkout")).toBe("lex.do.failed");
 });

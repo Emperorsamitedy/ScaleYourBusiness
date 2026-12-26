@@ -71,7 +71,7 @@ def cond_fields(cond, acc):
 # Every operator lib/conditions/evaluate.ts reads (data-model-v1.md section 6.2).
 CONDITION_OPS = {
     "eq", "neq", "includes", "gt", "gte", "lt", "lte",
-    "answered", "unanswered", "unknown", "and", "or", "not",
+    "answered", "unanswered", "unknown", "web_address", "and", "or", "not",
 }
 
 

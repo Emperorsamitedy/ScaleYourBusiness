@@ -1582,7 +1582,7 @@
           }
         ]
       },
-      "priority": "core",
+      "priority": "important",
       "cost": 1
     },
     {
@@ -1618,23 +1618,60 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "and",
+        "op": "or",
         "terms": [
           {
-            "op": "not",
-            "term": {
-              "op": "eq",
-              "field": "identity.stage",
-              "value": "idea"
-            }
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
           },
           {
-            "op": "not",
-            "term": {
-              "op": "eq",
-              "field": "identity.stage",
-              "value": "preparing_to_launch"
-            }
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "idea"
+                }
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "identity.stage",
+                  "value": "preparing_to_launch"
+                }
+              }
+            ]
           }
         ]
       },
@@ -1916,15 +1953,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",
@@ -2006,9 +2057,8 @@
         "type": "boolean"
       },
       "condition": {
-        "op": "includes",
-        "field": "presence.website_url",
-        "value": "."
+        "op": "web_address",
+        "field": "presence.website_url"
       },
       "priority": "important",
       "cost": 1
@@ -2063,9 +2113,8 @@
         "vocabulary_id": "website_purpose"
       },
       "condition": {
-        "op": "includes",
-        "field": "presence.website_url",
-        "value": "."
+        "op": "web_address",
+        "field": "presence.website_url"
       },
       "priority": "important",
       "cost": 1
@@ -2277,15 +2326,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",
@@ -2504,15 +2567,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",
@@ -2602,17 +2679,29 @@
           {
             "op": "not",
             "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "dropshipping"
-            }
-          },
-          {
-            "op": "not",
-            "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "supplier_shipped"
+              "op": "and",
+              "terms": [
+                {
+                  "op": "eq",
+                  "field": "offers.physical.holds_inventory",
+                  "value": "no"
+                },
+                {
+                  "op": "or",
+                  "terms": [
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "dropshipping"
+                    },
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "supplier_shipped"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -2678,15 +2767,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",
@@ -2719,7 +2822,7 @@
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
-        "en": "Your supplier sends the products to your customers by post or courier, correct?"
+        "en": "Your customers get your products by post or courier, correct?"
       },
       "input": {
         "type": "boolean"
@@ -2733,17 +2836,27 @@
             "value": "physical_products"
           },
           {
-            "op": "or",
+            "op": "and",
             "terms": [
               {
                 "op": "eq",
-                "field": "offers.physical.no_inventory_model",
-                "value": "dropshipping"
+                "field": "offers.physical.holds_inventory",
+                "value": "no"
               },
               {
-                "op": "eq",
-                "field": "offers.physical.no_inventory_model",
-                "value": "supplier_shipped"
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "eq",
+                    "field": "offers.physical.no_inventory_model",
+                    "value": "dropshipping"
+                  },
+                  {
+                    "op": "eq",
+                    "field": "offers.physical.no_inventory_model",
+                    "value": "supplier_shipped"
+                  }
+                ]
               }
             ]
           }
@@ -2779,17 +2892,29 @@
           {
             "op": "not",
             "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "dropshipping"
-            }
-          },
-          {
-            "op": "not",
-            "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "supplier_shipped"
+              "op": "and",
+              "terms": [
+                {
+                  "op": "eq",
+                  "field": "offers.physical.holds_inventory",
+                  "value": "no"
+                },
+                {
+                  "op": "or",
+                  "terms": [
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "dropshipping"
+                    },
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "supplier_shipped"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -2929,17 +3054,29 @@
           {
             "op": "not",
             "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "dropshipping"
-            }
-          },
-          {
-            "op": "not",
-            "term": {
-              "op": "eq",
-              "field": "offers.physical.no_inventory_model",
-              "value": "supplier_shipped"
+              "op": "and",
+              "terms": [
+                {
+                  "op": "eq",
+                  "field": "offers.physical.holds_inventory",
+                  "value": "no"
+                },
+                {
+                  "op": "or",
+                  "terms": [
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "dropshipping"
+                    },
+                    {
+                      "op": "eq",
+                      "field": "offers.physical.no_inventory_model",
+                      "value": "supplier_shipped"
+                    }
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -3217,15 +3354,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",
@@ -3901,15 +4052,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -4008,12 +4173,32 @@
         "vocabulary_id": "price_feeling"
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -4135,12 +4320,32 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -4423,15 +4628,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -4588,15 +4807,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -4687,15 +4920,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5100,15 +5347,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5283,12 +5544,32 @@
         "type": "long_text"
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -5319,15 +5600,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5422,15 +5717,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5480,15 +5789,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5539,15 +5862,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -5604,12 +5941,32 @@
         "type": "boolean"
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -5627,12 +5984,32 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -5703,12 +6080,32 @@
         "vocabulary_id": "manual_task"
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -5725,12 +6122,32 @@
         "type": "long_text"
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 1
@@ -5748,12 +6165,32 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "eq",
-          "field": "identity.stage",
-          "value": "idea"
-        }
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "field": "revenue.generates_revenue",
+            "value": "previously"
+          },
+          {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2
@@ -5878,9 +6315,8 @@
             "op": "or",
             "terms": [
               {
-                "op": "includes",
-                "field": "presence.website_url",
-                "value": "."
+                "op": "web_address",
+                "field": "presence.website_url"
               },
               {
                 "op": "unanswered",
@@ -6175,15 +6611,29 @@
             "value": "previously"
           },
           {
+            "op": "eq",
+            "field": "operations.status",
+            "value": "operating"
+          },
+          {
             "op": "and",
             "terms": [
               {
-                "op": "not",
-                "term": {
-                  "op": "eq",
-                  "field": "revenue.generates_revenue",
-                  "value": "not_launched"
-                }
+                "op": "or",
+                "terms": [
+                  {
+                    "op": "answered",
+                    "field": "identity.stage"
+                  },
+                  {
+                    "op": "not",
+                    "term": {
+                      "op": "eq",
+                      "field": "revenue.generates_revenue",
+                      "value": "not_launched"
+                    }
+                  }
+                ]
               },
               {
                 "op": "not",
@@ -6256,15 +6706,29 @@
                 "value": "previously"
               },
               {
+                "op": "eq",
+                "field": "operations.status",
+                "value": "operating"
+              },
+              {
                 "op": "and",
                 "terms": [
                   {
-                    "op": "not",
-                    "term": {
-                      "op": "eq",
-                      "field": "revenue.generates_revenue",
-                      "value": "not_launched"
-                    }
+                    "op": "or",
+                    "terms": [
+                      {
+                        "op": "answered",
+                        "field": "identity.stage"
+                      },
+                      {
+                        "op": "not",
+                        "term": {
+                          "op": "eq",
+                          "field": "revenue.generates_revenue",
+                          "value": "not_launched"
+                        }
+                      }
+                    ]
                   },
                   {
                     "op": "not",

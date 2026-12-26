@@ -13,7 +13,7 @@ import type { EnumValue } from "../core/enum-value";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
-import { submitAnswer } from "../intake/service";
+import { bootstrapIntake, getIntakeState, reconcileFinding, submitAnswer } from "../intake/service";
 import { readCurrentField, writeField } from "../profile/field-store";
 import { applicableQuestions } from "./applicability";
 
@@ -277,5 +277,62 @@ describe("an answer given before its question had a confirmation", () => {
       await db.delete(businessProfiles).where(eq(businessProfiles.id, id));
       await db.delete(accounts).where(eq(accounts.id, account[0]!.id));
     }
+  });
+});
+
+// Answers given before something changed: the later fact wins, and nothing
+// a changed business needs stays hidden behind the old answer.
+describe("a business that changes after it answered", () => {
+  let id: { account_id: string; profile_id: string };
+  const answer = (question: string, wire: string) =>
+    submitAnswer(id.account_id, id.profile_id, question, { kind: "value", wire });
+  const change = async (question: string, wire: string) => {
+    await submitAnswer(id.account_id, id.profile_id, question, {
+      kind: "reopen",
+      reason: "It changed",
+    });
+    await answer(question, wire);
+  };
+  const open = async (...ids: string[]) => {
+    const now = new Set((await applicableQuestions(id.profile_id)).map((q) => q.id));
+    return ids.filter((q) => now.has(q));
+  };
+
+  beforeAll(async () => {
+    id = await bootstrapIntake();
+  });
+  afterAll(async () => {
+    await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, id.profile_id));
+    await db.delete(businessProfiles).where(eq(businessProfiles.id, id.profile_id));
+    await db.delete(accounts).where(eq(accounts.id, id.account_id));
+  });
+
+  it("gets the customer questions back once it launches, and 4.1 is put again", async () => {
+    await answer("1.5", "preparing_to_launch");
+    await answer("4.1y", "not_launched");
+    await answer("9.1y", "being_set_up");
+    expect(await open("6.3a", "7.1", "9.3b")).toEqual([]);
+
+    await change("1.5", "recently_launched");
+    expect(await open("6.3a", "7.1", "9.3b")).toEqual(["6.3a", "7.1", "9.3b"]);
+    const { findings } = await getIntakeState(id.account_id, id.profile_id);
+    const finding = findings.find((f) => f.rule_id === "launched_without_sales_answer");
+    expect(finding?.question_ids).toEqual(["4.1"]);
+    const fixed = await reconcileFinding(id.account_id, id.profile_id, finding!.id, "fix");
+    expect(fixed.reopened).toEqual(["4.1"]);
+    expect(fixed.state.question?.id).toBe("4.1");
+  });
+
+  it("is asked about making and delivering once it keeps its own stock", async () => {
+    await submitAnswer(id.account_id, id.profile_id, "1.4", {
+      kind: "value",
+      wire: ["physical_products"],
+    });
+    await answer("1.4.1.2", "no");
+    await answer("1.4.1.2.2", "dropshipping");
+    const about = ["1.4.1.4", "1.4.1.5", "1.4.1.5y", "1.4.1.6"];
+    expect(await open(...about)).toEqual(["1.4.1.5y"]);
+    await change("1.4.1.2", "yes");
+    expect(await open(...about)).toEqual(["1.4.1.4", "1.4.1.5", "1.4.1.6"]);
   });
 });

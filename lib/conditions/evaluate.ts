@@ -18,12 +18,13 @@
 
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import { addressIn } from "../presence/detect";
 
 export type ConditionExpr =
   | { op: "eq" | "neq"; field: string; value: unknown }
   | { op: "includes"; field: string; value: string }
   | { op: "gt" | "gte" | "lt" | "lte"; field: string; value: number }
-  | { op: "answered" | "unanswered" | "unknown"; field: string }
+  | { op: "answered" | "unanswered" | "unknown" | "web_address"; field: string }
   | { op: "and" | "or"; terms: ConditionExpr[] }
   | { op: "not"; term: ConditionExpr };
 
@@ -90,10 +91,12 @@ export function evaluate(expr: ConditionExpr, ctx: ConditionContext): boolean {
     }
     case "includes": {
       const value = resolve(expr.field, ctx);
-      // A list holds the code; a text contains the characters (a web address has a dot).
-      if (typeof value === "string") return value.includes(expr.value);
       if (!Array.isArray(value)) return false;
       return value.some((entry) => unwrap(entry) === expr.value);
+    }
+    case "web_address": {
+      const value = resolve(expr.field, ctx);
+      return typeof value === "string" && addressIn(value) !== null;
     }
     case "gt":
     case "gte":

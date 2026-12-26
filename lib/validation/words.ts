@@ -18,6 +18,7 @@ const STATIC = new Set([
   "channel_without_revenue",
   "key_person_undocumented",
   "stage_vs_revenue",
+  "launched_without_sales_answer",
   "single_supplier_top_offer",
 ]);
 

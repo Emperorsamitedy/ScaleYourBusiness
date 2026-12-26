@@ -92,7 +92,7 @@
     "1.4.1.4": { "prompt": "企业是否自己制作或定制任何产品？" },
     "1.4.1.4a": { "prompt": "您每周能生产多少？" },
     "1.4.1.4b": { "prompt": "拖慢生产的主要原因是什么？" },
-    "1.4.1.5y": { "prompt": "您的供应商通过邮政或快递把产品寄给您的客户，对吗？" },
+    "1.4.1.5y": { "prompt": "客户是通过邮政或快递收到您的产品，对吗？" },
     "1.4.1.5": { "prompt": "不论由谁寄出，客户是通过邮政或快递收到您的产品吗？" },
     "1.4.1.5a": { "prompt": "您的包裹由哪些快递公司运送？" },
     "1.4.1.5b": { "prompt": "运费由谁承担？" },
@@ -527,9 +527,9 @@
       "mixed": "混合"
     },
     "purchase_type": {
-      "one_time": "一次性",
-      "recurring": "定期",
-      "repeat": "回头购买"
+      "one_time": "只买一次",
+      "recurring": "按固定周期，例如订阅",
+      "repeat": "需要时再买"
     },
     "offer_lifecycle": {
       "active": "在售",
@@ -802,7 +802,7 @@
     "replaceability": {
       "easy": "容易",
       "hard": "困难",
-      "single_point_of_failure": "不可替代"
+      "single_point_of_failure": "别人都做不了"
     },
     "tool_category": {
       "website_platform": "网站平台",
@@ -962,9 +962,9 @@
       "other": "其他"
     },
     "consent_status": {
-      "explicit_consent": "明确同意",
-      "implied_consent": "默示同意",
-      "no_consent": "未获同意",
+      "explicit_consent": "他们明确同意了",
+      "implied_consent": "只是默认同意，例如因为在您这里买过东西",
+      "no_consent": "他们没有同意",
       "unsure": "不确定"
     },
     "goal_horizon": {

@@ -12,11 +12,11 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 | Controlled vocabularies | 60 |
 | Entity schemas | 8 |
 | Core questions, always asked | 21 |
-| Core questions including conditional branches | 47 |
-| Important | 114 |
+| Core questions including conditional branches | 46 |
+| Important | 115 |
 | Deep | 9 |
 
-Counts as of bank 1.12.0, as `lint_bank.py` prints them (1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.12.0, as `lint_bank.py` prints them (1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -122,12 +122,16 @@ You said the `if`s in MAIN.txt weren't fully correct. Fifteen issues found. Thes
 
 Every question was read against the answers that can come before it. One rule for all of them: a question is left out only when an earlier answer settles it. While that answer is missing or skipped the question is still asked, so the conditions say `not eq(...)`, not `neq`.
 
-**Nothing sold yet.** Two conditions, both reading 4.1 (is money coming in) first and 1.5 (stage) only while 4.1 has no answer:
+**Nothing sold yet.** Two conditions, both reading 4.1 (is money coming in) and 1.5 (stage):
 
 - *Sales have happened* (4.1 is yes or previously; without an answer, any stage but idea and preparing to launch): 1.4.4, 3.2, 1.4.1.2.1c, 1.4.1.2.1d, 1.4.1.5c, 1.4.1.6a, 1.4.2.3c, 1.4.3.4b, 6.1f, 8.1c.
-- *Open to customers* (the same, but 4.1 "no" at a running stage also counts): 2.1.1.7a, 1.4.1.2.1b, 1.4.1.2.1f, 1.4.1.4b, 1.4.2.5, 4.2a, 6.3a, 7.1, 7.4, 8.3b, 9.1c, 9.3a, 9.3b, 9.3c, 13.3a, 13.3c.
+- *Open to customers* (4.1 is yes or previously, 9.1 is "operating", or the stage is any but idea and preparing to launch; 4.1 "not launched" settles it only while there is no stage, so an answer from before the launch doesn't outlive it): 1.5b, 2.1.1.7a, 1.4.1.2.1b, 1.4.1.2.1f, 1.4.1.4b, 1.4.2.5, 4.2a, 6.3a, 7.1, 7.4, 8.3b, 9.1c, 9.3a, 9.3b, 9.3c, 13.3a, 13.3c.
 
-1.5b (when it started) is not asked at preparing to launch either. Only an idea: 4.3b, 5.3d, 9.1b, 9.4a, 9.4b, 10.2, 10.3 and 10.4a are not asked, because nothing runs yet.
+Only an idea: 4.3b, 5.3d, 9.1b, 9.4a, 9.4b, 10.2, 10.3 and 10.4a are not asked, because nothing runs yet, unless 4.1 is yes or previously or 9.1 is "operating".
+
+**The order counts.** A condition can only read what has been said by then. Questions come core first, then by number, so 1.4.4 as a core question came up before the stage (1.5) and was asked of everyone. It is important, not core: it comes once 1.5 and 4.1 have been put to the owner. `lib/resolver/settled.test.ts` walks the interview in its real order before launch and fails on any question a later answer settles.
+
+**After a launch.** 4.1 keeps its "not launched" answer (facts are superseded by the owner, not by a stage), and the sales questions wait for a new one. The rule `launched_without_sales_answer` (`data-model-v1.md` section 7) puts 4.1 to the owner again.
 
 **Other answers.**
 
@@ -138,7 +142,7 @@ Every question was read against the answers that can come before it. One rule fo
 | 2.1.1.2 kind of place | 2.1.1.1 says 0 locations (2.1.1.3 is still asked: a "no" there is what makes a business one that goes to its customers) |
 | 2.1.2.2, 2.2.3 about the website | 2.1.2.1 holds no web address ("none") |
 | 11.1d terms published online | 2.1.2.1 is answered and holds no web address |
-| 1.4.1.4 making products, 1.4.1.6 delivering locally | the supplier sends them (1.4.1.2.2 dropshipping or supplier shipped) |
+| 1.4.1.4 making products, 1.4.1.6 delivering locally | the supplier sends them (1.4.1.2 no stock, and 1.4.1.2.2 dropshipping or supplier shipped) |
 | the rest of the digital branch | 1.4.3.1 says it isn't a digital product: a subscription can be to coffee beans, and 1.4 alone cannot tell |
 | 1.4.3.4a, 1.4.3.4b, 1.4.3.5a, 1.4.3.5b | 1.4.3.2 says idea (or prototype, for the two about users) |
 | 1.4.3.4c, 1.4.3.4d cancelling | the product is a template or a file, bought once |
@@ -148,7 +152,7 @@ Every question was read against the answers that can come before it. One rule fo
 | 12.2c what competitors do better | 12.1 is "I don't know" |
 | 13.3c what not to try again | 13.3a is "I don't know" |
 
-**Confirmations.** 4.1y and 9.1y ("... yet, correct?") before launch, 9.1z after "paused", 1.4.1.5y when the supplier ships. Each writes the field of the question it stands in for, with the same codes; see `data-model-v1.md` section 6.2. Their option labels are statements ("No sales yet"), never "Correct", because the fact sheet shows them as the fact's value.
+**Confirmations.** 4.1y and 9.1y ("... yet, correct?") before launch, 9.1z after "paused", 1.4.1.5y when the supplier ships. Each writes the field of the question it stands in for, with the same codes and the same meaning (1.4.1.5y asks how the products arrive, not who sends them, because that is what the field holds); see `data-model-v1.md` section 6.2. Their option labels are statements ("No sales yet"), never "Correct", because the fact sheet shows them as the fact's value.
 
 **Wording.** Each prompt was read for a second meaning or a word an owner wouldn't use, and the unclear ones say it in one plain sentence. "Do you ship products to customers?" (me, my courier, a delivery company?) is "Do customers get your products by post or courier, whoever sends them?". "Could you export that data if needed?" names the data and where it goes. "Which one ...?" names what is being chosen. No question changed what its field stores, and no id changed. A question's `version` goes up when its words change, not when only its condition does.
 

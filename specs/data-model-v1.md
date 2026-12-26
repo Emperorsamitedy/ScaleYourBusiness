@@ -254,7 +254,7 @@ interface IdentitySection {
   description: Field<string>;              // 1.3, 2–5 sentences
   sells: Field<EnumValue[]>;               // 1.4, multi-select — drives branching
   sells_other: Field<string>;              // 1.4a, bank 1.11.0: only when 1.4 includes "other"
-  primary_revenue_driver: Field<EnumValue>;// 1.4.4, only if sells.length > 1
+  primary_revenue_driver: Field<EnumValue>;// 1.4.4, only if sells.length > 1 and sales have happened
   stage: Field<EnumValue>;                 // 1.5
   current_focus: Field<EnumValue[]>;       // 1.5.1
   current_focus_other: Field<string>;      // 1.5.1a, bank 1.11.0: only when 1.5.1 includes "other"
@@ -510,7 +510,7 @@ Trading hours (Phase 2 Session F, bank 1.3.0):
 
 VAT (bank 1.12.0): `legal.vat_status` is `Field<EnumValue>`, one of registered | not_registered | exempt | below_threshold | not_applicable | unsure (question 11.1b, "Is the business registered for VAT?"). It is not asked when 11.1a says the business itself is not registered; the field then stays unasked and `legal.entity_type` is the fact to read. `unsure` is stored as an unknown, like every "Unsure" (rule 5). `not_registered` says only that there is no registration; `below_threshold` and `exempt` say why.
 
-The website (bank 1.12.0): `presence.website_url` is the owner's own words, and 2.1.2.1 tells someone without a site to write "none". A web address has a dot in it: with no dot there is no website, so the questions about the site are not asked, the site audit and site checks have nothing to read, and no public answer names it.
+The website (bank 1.12.0): `presence.website_url` is the owner's own words, and 2.1.2.1 tells someone without a site to write "none". A web address is a name, a dot and a domain ending (`addressIn`, `lib/presence/detect.ts`); a full stop alone ("None.") is not one. With no address there is no website, so the questions about the site are not asked, the site audit and site checks have nothing to read, and no public answer names it.
 
 Email marketing (Phase 4 Session F, bank 1.4.0): `legal.postal_address` is the owner's own words for the address at the foot of marketing emails (question 11.1e, asked unless the owner's consent posture is `no_consent`). The US and Canada require one in every marketing message (`lib/crm/jurisdiction.ts`); a send under those regimes without it is refused by name.
 
@@ -652,9 +652,10 @@ Branching is expressed in a small, serializable expression language rather than 
 ```ts
 type ConditionExpr =
   | { op: "eq" | "neq"; field: FieldId; value: unknown }
-  | { op: "includes"; field: FieldId; value: string }   // a list holds the code, or a text contains it
+  | { op: "includes"; field: FieldId; value: string }
   | { op: "gt" | "gte" | "lt" | "lte"; field: FieldId; value: number }
   | { op: "answered" | "unanswered" | "unknown"; field: FieldId }
+  | { op: "web_address"; field: FieldId }               // the text names a web address
   | { op: "and" | "or"; terms: ConditionExpr[] }
   | { op: "not"; term: ConditionExpr };
 ```
@@ -744,6 +745,7 @@ Rules are declarative and versioned. A representative starting set:
 | `channel_without_revenue` | gap | channel marked primary has no revenue figure |
 | `key_person_undocumented` | gap | service depends on one person and no SOPs exist |
 | `stage_vs_revenue` | contradiction | stage is "idea" but revenue is non-zero |
+| `launched_without_sales_answer` | contradiction | the stage says the business has launched but 4.1 still says "not launched"; correcting it asks 4.1 again |
 | `stale_financials` | stale | newest revenue point older than 90 days |
 | `single_supplier_top_offer` | gap | best-selling offer has exactly one supplier with no alternative |
 

@@ -140,8 +140,10 @@ describe("P4-05 — candidates from facts", () => {
       (await knowledgeCandidates(b.profile_id)).filter((c) =>
         c.source_keys.includes("presence.website_url"),
       );
-    await owner(b.profile_id, "presence.website_url", "none");
-    expect(await website()).toEqual([]);
+    for (const none of ["none", "Nincs. Csak Facebook oldalunk van."]) {
+      await owner(b.profile_id, "presence.website_url", none);
+      expect(await website()).toEqual([]);
+    }
     await owner(b.profile_id, "presence.website_url", "ember.example");
     expect((await website()).map((c) => c.answer)).toEqual(["Our website is ember.example."]);
   });
