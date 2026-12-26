@@ -25,6 +25,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ASSISTANT } from "../../lib/core/assistant";
 import { intlTag } from "../../lib/i18n/locales";
+import { QUESTIONS_LEFT } from "../../lib/journey/stage";
 import type {
   AnswerAction,
   AnswerResponse,
@@ -32,21 +33,24 @@ import type {
   IntakeFinding,
   IntakeQuestion,
   IntakeState,
+  LeftOutField,
   ReconcileResponse,
 } from "../../lib/intake/types";
 import {
+  CLOSING_HREF,
   areaAskable,
   areaName,
   areaStatusWord,
   channelNo,
+  closingOf,
   leftInArea,
-  openCount,
 } from "../intake/record";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { partialDate } from "../../lib/i18n/format";
-import { estimatedCell } from "../../lib/intake/basis";
+import type { CellGap } from "../../lib/intake/basis";
+import { estimatedCell, gapCell } from "../../lib/intake/basis";
 import { amountWire } from "../../lib/intake/row-currency";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
@@ -57,11 +61,13 @@ import {
   anotherRow,
   answerKind,
   answerWords,
+  askAgain,
   choicesOf,
   fieldAnswered,
   fieldKind,
   pickedAnswer,
   rowDetail,
+  rowGaps,
   rowWords,
   rowsPlan,
   startRows,
@@ -400,7 +406,8 @@ function RowsAnswer({
   const rowNo = (draft.editing ?? draft.rows.length) + 1;
   const between = draft.current === null;
   const isAnchor = asked?.key === plan.anchor.key && draft.editing === null;
-  const leave = () => setDraft((d) => (d ? fieldAnswered(d, plan, undefined) : d));
+  /** Left out is recorded as a skip, "not sure" as itself; both can be answered later. */
+  const leave = (gap: CellGap) => setDraft((d) => (d ? fieldAnswered(d, plan, gapCell(gap)) : d));
 
   return (
     <div className="lxi-table">
@@ -420,6 +427,22 @@ function RowsAnswer({
                   {it("entity.remove")}
                 </button>
               )}
+              {rowGaps(fields, row).map(({ field, gap }) => (
+                <p className="lxi-rows-gap" key={field.key}>
+                  <span>{field.prompt}</span>
+                  <b>{gap === "skipped" ? tr("interview.skipped") : it("question.unknown")}</b>
+                  {between && (
+                    <button
+                      type="button"
+                      className="lxi-link"
+                      disabled={busy}
+                      onClick={() => setDraft((d) => (d ? askAgain(d, i, field.key) : d))}
+                    >
+                      {it("record.answerNow")}
+                    </button>
+                  )}
+                </p>
+              ))}
             </li>
           ))}
         </ol>
@@ -438,10 +461,10 @@ function RowsAnswer({
             asks={{ questionId: question.id, field: asked.key, currency: asked.currency }}
             label={asked.prompt}
             busy={busy}
-            // A row cannot do without its first field; any other, left empty, is left out.
+            // A row cannot do without its first field; any other, sent empty, is left out.
             emptyHint={isAnchor ? it("question.entityEmpty") : null}
-            onEmpty={leave}
-            onUnknown={isAnchor ? undefined : leave}
+            onEmpty={() => leave("skipped")}
+            onUnknown={isAnchor ? undefined : () => leave("unknown")}
             onAnswer={(wire, _said, estimate) =>
               setDraft((d) => (d ? fieldAnswered(d, plan, estimatedCell(wire, estimate)) : d))
             }
@@ -450,7 +473,12 @@ function RowsAnswer({
           {(!isAnchor || draft.rows.length > 0) && (
             <p className="lxi-row lxi-quiet">
               {!isAnchor && (
-                <button type="button" className="lxi-link" disabled={busy} onClick={leave}>
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  onClick={() => leave("skipped")}
+                >
                   {tr("interview.fieldSkip")}
                 </button>
               )}
@@ -610,10 +638,12 @@ export function LexInterview({
   const { tr } = useTr("chat");
   const { tr: it } = useTr("intake");
   const { tr: nav } = useTr("nav");
+  const { tr: journey } = useTr("journey");
   const [state, setState] = useState<IntakeState | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [past, setPast] = useState<(Exchange & { n: number })[]>([]);
+  /** `of`: the table a field left out belongs to. */
+  const [past, setPast] = useState<(Exchange & { n: number; of?: string })[]>([]);
   /** The part the owner chose to be asked from; null in the usual order. */
   const [focus, setFocus] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -713,10 +743,25 @@ export function LexInterview({
     }),
   });
 
-  const keep = (q: IntakeQuestion, answer: string, answered: boolean) => {
-    seq.current += 1;
-    const n = seq.current;
-    setPast((p) => [...p, { id: q.id, prompt: q.prompt, answer, answered, n }]);
+  const keep = (
+    q: Pick<IntakeQuestion, "id" | "prompt">,
+    answer: string,
+    answered: boolean,
+    leftOut: readonly LeftOutField[] = [],
+  ) => {
+    const next = [
+      { id: q.id, prompt: q.prompt, answer, answered },
+      // Each field left out of the rows is kept as a skipped question is (TASKS-TEDI 46).
+      ...leftOut.map((f) => ({
+        id: f.id,
+        prompt: f.prompt,
+        answer: f.status === "skipped" ? tr("interview.skipped") : it("question.unknown"),
+        answered: f.status === "unknown",
+        of: q.id,
+      })),
+    ].map((x) => ({ ...x, n: (seq.current += 1) }));
+    // One asked again after a skip stands once, with its newest answer.
+    setPast((p) => [...p.filter((x) => !next.some((y) => y.id === x.id)), ...next]);
   };
 
   const answer = (action: AnswerAction, said: string) => {
@@ -741,7 +786,7 @@ export function LexInterview({
       json("PATCH", { question_id: q.id, rows }),
       "error.record",
       (next) => {
-        keep(q, said, true);
+        keep(q, said, true, next.left_out);
         adopt(next.state, focus);
       },
     );
@@ -765,6 +810,16 @@ export function LexInterview({
     );
   };
 
+  /** Something skipped in this sitting, or a field left out of a row, asked again now. */
+  const askNow = (x: Exchange) => {
+    void call<IntakeState>(
+      `/api/intake?${new URLSearchParams({ ask: x.id, ...(again ? { again } : {}) })}`,
+      undefined,
+      "error.open",
+      (next) => adopt(next, null),
+    );
+  };
+
   /** An answer given in this sitting goes back to be asked again; the old one stays in history. */
   const change = (x: Exchange & { n: number }) => {
     void call<AnswerResponse>(
@@ -779,7 +834,8 @@ export function LexInterview({
       ),
       "error.reopen",
       (next) => {
-        setPast((p) => p.filter((e) => e.n !== x.n));
+        // A table asked again is built anew: what was left out of its old rows goes with it.
+        setPast((p) => p.filter((e) => e.n !== x.n && e.of !== x.id));
         adopt(next.state, null);
       },
     );
@@ -804,6 +860,7 @@ export function LexInterview({
   const left = state?.again?.left ?? (area ? leftInArea(area) : 0);
   /** More than one part with something to ask: only then is there another to choose. */
   const canChoose = areas.filter(areaAskable).length > 1;
+  const closing = state?.done && state.readout ? closingOf(state.readout) : null;
 
   return (
     <div className="lxi" aria-live="polite">
@@ -814,9 +871,14 @@ export function LexInterview({
           <p className="lxi-past-q">{x.prompt}</p>
           <p className="lxi-past-a">
             <span>{x.answer}</span>
-            {x.answered && (
-              <button type="button" className="lxi-link" disabled={busy} onClick={() => change(x)}>
-                {it("record.change")}
+            {x.id !== id && (
+              <button
+                type="button"
+                className="lxi-link"
+                disabled={busy}
+                onClick={() => (x.answered ? change(x) : askNow(x))}
+              >
+                {x.answered ? it("record.change") : it("record.answerNow")}
               </button>
             )}
           </p>
@@ -827,25 +889,46 @@ export function LexInterview({
 
       {state === null && failed === null && <p className="lx-note">{tr("loading")}</p>}
 
-      {state?.done && (
+      {closing && (
         <div className="lxi-card">
           <p className="ak-who">
             <Speaker />
           </p>
-          <p className="lxi-prompt">{it("done.title")}</p>
-          <p className="lxi-meta">{it("done.lede")}</p>
+          <p className="lxi-prompt">{it(closing.enough ? "done.title" : "done.titleOpen")}</p>
+          <p className="lxi-meta">
+            {closing.toDiagnosis === null
+              ? it("done.lede")
+              : journey("step.interview.left", {
+                  count: closing.toDiagnosis,
+                  limit: QUESTIONS_LEFT,
+                })}
+          </p>
           <p className="lxi-row">
-            <Link className="act solid" href="/home">
-              {it("done.home")}
-            </Link>
-            <Link className="act" href="/profile">
-              {nav("item.factsheet")}
-            </Link>
-            {state.readout && openCount(state.readout) > 0 && (
-              <button type="button" className="act" disabled={busy} onClick={revisit}>
-                {it("done.revisit")}
-              </button>
-            )}
+            {closing.acts.map((act, i) => {
+              const look = i === 0 ? "act solid" : "act";
+              if (act === "questions") {
+                return (
+                  <button
+                    key={act}
+                    type="button"
+                    className={look}
+                    disabled={busy}
+                    onClick={revisit}
+                  >
+                    {it("done.answer", { count: closing.count, kind: closing.kind })}
+                  </button>
+                );
+              }
+              return (
+                <Link key={act} className={look} href={CLOSING_HREF[act]}>
+                  {act === "home"
+                    ? it("done.home")
+                    : act === "diagnosis"
+                      ? journey("step.diagnosis.open")
+                      : nav("item.factsheet")}
+                </Link>
+              );
+            })}
           </p>
         </div>
       )}
@@ -903,8 +986,8 @@ export function LexInterview({
               choices={choices}
               long={question.input_type === "long_text"}
               asks={{
-                questionId: question.id,
-                field: null,
+                questionId: question.row_field?.question_id ?? question.id,
+                field: question.row_field?.field ?? null,
                 currency: question.currency,
                 precision: question.date_precision,
               }}
@@ -945,7 +1028,7 @@ export function LexInterview({
               type="button"
               className="lxi-link"
               disabled={busy}
-              onClick={() => answer({ kind: "skip" }, it("question.skip"))}
+              onClick={() => answer({ kind: "skip" }, tr("interview.skipped"))}
             >
               {it("question.skip")}
             </button>

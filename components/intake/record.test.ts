@@ -8,7 +8,9 @@ import {
   areaPercent,
   areaStatusWord,
   bankSummary,
+  bankId,
   channelNo,
+  closingOf,
   connectorLegend,
   dialPoint,
   leftInArea,
@@ -33,6 +35,7 @@ import {
   provenanceLines,
   sourceWord,
 } from "./record";
+import { EN_TR } from "./words";
 
 const fact = (over: Partial<RecordFact>): RecordFact => ({
   key: "revenue.monthly_revenue",
@@ -480,5 +483,67 @@ describe("option tiles", () => {
     expect(optionColumns(8)).toBe(4);
     expect(optionColumns(33)).toBe(4);
     expect(optionColumns(0)).toBe(1);
+  });
+});
+
+describe("the closing card (TASKS-TEDI 54, 55)", () => {
+  type Readout = Parameters<typeof closingOf>[0];
+  const of = (over: Partial<Readout>) =>
+    closingOf({
+      answered: 20,
+      skipped: 0,
+      unknown: 0,
+      not_asked: 0,
+      completeness: 0.8,
+      keep_answering: null,
+      next: "diagnosis",
+      ...over,
+    });
+  const name = (over: Partial<Readout>) => {
+    const { count, kind } = of(over);
+    return EN_TR("done.answer", { count, kind });
+  };
+
+  it("leads with the questions while any has no answer, whichever kind, then Home", () => {
+    for (const over of [{ skipped: 1 }, { unknown: 1 }, { not_asked: 1 }]) {
+      expect(of(over).acts.slice(0, 2)).toEqual(["questions", "home"]);
+    }
+  });
+
+  it("leads with the next step when nothing is open: the diagnosis, else Home", () => {
+    expect(of({}).acts).toEqual(["diagnosis", "home", "factsheet"]);
+    expect(of({ next: "mode" }).acts).toEqual(["home", "factsheet"]);
+    expect(of({ next: null }).acts[0]).toBe("home");
+  });
+
+  it("never offers the diagnosis while too many are open, and says how many it waits for", () => {
+    const many = of({ not_asked: 32, keep_answering: 32, next: "interview" });
+    expect(many.acts).not.toContain("diagnosis");
+    expect([many.enough, many.toDiagnosis]).toEqual([false, 32]);
+    // Getting started asks the language first; the diagnosis waits all the same.
+    expect(of({ skipped: 12, keep_answering: 12, next: "language" }).toDiagnosis).toBe(12);
+    // Fails: few enough are open, or the diagnosis exists already.
+    expect(of({ skipped: 9 }).toDiagnosis).toBeNull();
+    expect(of({ skipped: 12, keep_answering: 12, next: "connect" }).toDiagnosis).toBeNull();
+  });
+
+  it("names exactly the questions the button goes through, with their number", () => {
+    expect(name({ skipped: 12 })).toBe("Answer the 12 questions you skipped");
+    expect(name({ unknown: 1 })).toBe("Answer the question you weren’t sure about");
+    expect(name({ skipped: 5, unknown: 7 })).toBe(
+      "Answer the 12 questions you skipped or weren’t sure about",
+    );
+    expect(name({ skipped: 2, not_asked: 10 })).toBe("Answer the 12 questions still open");
+    expect(name({ unknown: 2, not_asked: 10 })).toBe(
+      "Answer the 12 questions still open or marked “Not sure”",
+    );
+  });
+});
+
+describe("a question's place in the bank", () => {
+  it("is its own id, or the table's for one field of a saved row", () => {
+    expect(bankId({ id: "2.1" })).toBe("2.1");
+    const row_field = { question_id: "2.1", field: "price" };
+    expect(bankId({ id: "offers.x.price", row_field })).toBe("2.1");
   });
 });

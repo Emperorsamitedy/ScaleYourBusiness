@@ -117,3 +117,15 @@ export function readCell(raw: unknown): { wire: unknown; estimate: boolean } {
   }
   return { wire: raw, estimate: false };
 }
+
+/** Why a cell holds no value: left out like a skip, or "not sure" (rule 5 keeps them apart). */
+export type CellGap = "skipped" | "unknown";
+
+/** One cell of a table's row the person was asked for and gave no value (TASKS-TEDI 46). */
+export const gapCell = (gap: CellGap): unknown => ({ cell: null, gap });
+
+/** The gap a cell was given; null for a value, and for a cell nobody was asked for. */
+export function gapOfCell(raw: unknown): CellGap | null {
+  const gap = typeof raw === "object" && raw !== null ? (raw as { gap?: unknown }).gap : null;
+  return gap === "skipped" || gap === "unknown" ? gap : null;
+}

@@ -15,8 +15,9 @@ export const FILLABLE_INPUTS: ReadonlySet<string> = new Set([
 
 /**
  * Pure: the fields of a saved row that were never recorded and can be
- * filled on their own. A field with any current record (even "I don't
- * know" or a skip) is an answer, not a gap (rule 5), so it is left alone;
+ * filled on their own. A field with a value, or an "I don't know", is an
+ * answer (rule 5), so it is left alone; one left out ("skipped") is still
+ * missing, and the caller does not count it as recorded (TASKS-TEDI 46);
  * an offer's kind lives on its spine row, not in a field record. A cost is
  * an amount and how often, or a share of each sale: the one it has means
  * the other isn't missing. A share of 0 is no cost at all, so it stands in

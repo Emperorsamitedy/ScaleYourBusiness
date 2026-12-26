@@ -31,7 +31,8 @@ export const RECORD_ROWS = 40;
 /** How many derived facts the "already says" block shows. */
 export const DERIVED_ROWS = 3;
 
-const ENTITY_KEY =
+/** "offers.<id>.price": a field of a saved row. */
+export const ENTITY_KEY =
   /^([a-z_]+)\.([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(.+)$/;
 
 /** Statuses the record sheet lists: facts, and the gaps the owner chose (rule 5). */
@@ -61,6 +62,8 @@ export interface RecordInput {
   rows: readonly CurrentRow[];
   /** writes_to → the applicable question that writes it. */
   questionIdByKey: ReadonlyMap<string, string>;
+  /** "offers.<id>" for every row the current answers name: a replaced row is history. */
+  liveRows?: ReadonlySet<string>;
   /** Provider id → owner-facing name ("shopify" → "Shopify"). */
   providerLabel: (id: string) => string;
   /** L-3a: labels and coded values in the person's language; English names nothing. */
@@ -76,6 +79,13 @@ export function toRecordFact(
   const provider = measuredProvider(row.source);
   const entityName = entity ? (names.get(`${entity[1]}.${entity[2]}`) ?? null) : null;
   const words = input.factWords;
+  const sourceKind = displaySourceKind(row.source);
+  // Left out, or "not sure": a gap the owner chose, which they can fill later.
+  const ask =
+    entity !== null &&
+    (row.status === "skipped" || row.status === "unknown") &&
+    sourceKind === "owner_input" &&
+    input.liveRows?.has(`${entity[1]}.${entity[2]}`) === true;
   return {
     key: row.field_key,
     entity: entityName,
@@ -83,7 +93,7 @@ export function toRecordFact(
     value: VALUE_BEARING.has(row.status) ? row.value : null,
     text: VALUE_BEARING.has(row.status) ? textOf(row.value) : null,
     status: row.status,
-    source_kind: displaySourceKind(row.source),
+    source_kind: sourceKind,
     provider: provider === null ? null : input.providerLabel(provider),
     note: row.note,
     confidence: Number(row.confidence),
@@ -91,6 +101,7 @@ export function toRecordFact(
     recorded_at: row.recorded_at,
     method: methodOf(row.source),
     question_id: input.questionIdByKey.get(row.field_key) ?? null,
+    ...(ask ? { ask: row.field_key } : {}),
     ...(words
       ? {
           label: words.label(row.field_key, entityName),
@@ -179,7 +190,8 @@ export const AREA_ROWS = 6;
  * first (capped), and how many value-bearing facts it holds in all. A
  * fact's area is the section of the question that writes it — the area
  * the owner would answer it in — else its key's home section; the caller
- * supplies that mapping.
+ * supplies that mapping. A row's field left out is listed past the cap too
+ * (as many again): this is where it is answered later.
  */
 export function areaRecord(
   listed: readonly RecordFact[],
@@ -190,7 +202,13 @@ export function areaRecord(
   const inArea = listed.filter((f) => sectionOf(f) === section);
   return {
     section,
-    facts: inArea.slice(0, cap),
+    facts: [
+      ...inArea.slice(0, cap),
+      ...inArea
+        .slice(cap)
+        .filter((f) => f.ask)
+        .slice(0, cap),
+    ],
     fact_count: inArea.filter((f) => VALUE_BEARING.has(f.status)).length,
   };
 }

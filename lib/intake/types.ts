@@ -1,5 +1,7 @@
 // Intake wire contract — shared between route handlers and the client.
 
+import type { JourneyStep } from "../journey/stage";
+
 export interface IntakeOption {
   code: string;
   label: string;
@@ -56,6 +58,20 @@ export interface IntakeQuestion {
    * Empty when the bank names none.
    */
   unlocks: IntakeUnlock[];
+  /**
+   * Set when this is one field of a saved row, asked again on its own after
+   * it was left out (TASKS-TEDI 46): the list's question and the field. The
+   * question's `id` is then the field's own key ("offers.<id>.price").
+   */
+  row_field?: { question_id: string; field: string };
+}
+
+/** A row's field the person was asked for and gave no value. Its id can be asked for again. */
+export interface LeftOutField {
+  /** "offers.<id>.price" */
+  id: string;
+  prompt: string;
+  status: "skipped" | "unknown";
 }
 
 /** One follow-up a question unlocks (bank `unlocks`), as the intake shows it. */
@@ -207,6 +223,8 @@ export interface RecordFact {
   method: string | null;
   /** The applicable bank question that writes this key — what a change reopens. */
   question_id: string | null;
+  /** A field of a saved row the owner left without a value: asked for again by its own key. */
+  ask?: string;
   /**
    * L-3a: the fact's label in the person's language, from the bank's
    * overlay (lib/bank/fact-words) — absent or null in English, where the
@@ -269,6 +287,10 @@ export interface IntakeState {
     unknown: number;
     not_asked: number;
     completeness: number;
+    /** How many are open while that is still too many (lib/journey/stage); null when it isn't. */
+    keep_answering: number | null;
+    /** The next step of getting started, as Getting started has it. */
+    next: JourneyStep | null;
   } | null;
 }
 
@@ -288,5 +310,7 @@ export type AnswerAction =
 
 export interface AnswerResponse {
   chip: IntakeChip;
+  /** For a table: the fields of its rows left without a value. */
+  left_out?: LeftOutField[];
   state: IntakeState;
 }

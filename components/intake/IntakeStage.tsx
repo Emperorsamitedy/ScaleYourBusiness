@@ -35,6 +35,7 @@ import type {
 } from "@/lib/intake/types";
 import "@/app/intake.css";
 import { AreaTiles } from "./AreaTiles";
+import { DoneCard } from "./DoneCard";
 import { KeepAccess } from "./KeepAccess";
 import { LiveReading, Readiness } from "./LiveReading";
 import { Masthead } from "./Masthead";
@@ -45,122 +46,63 @@ import { RecordSheet } from "./RecordSheet";
 import { Tape } from "./Tape";
 import {
   areaName,
+  bankId,
   channelNo,
   connectorLegend,
   factLabel,
   factValue,
   leftInArea,
-  openCount,
   previousQuestion,
 } from "./record";
-import { num } from "../sheet/num";
 import { INTAKE_ERROR_CODES, useIntakeWords } from "./words";
 
-type Phase = "boot" | "boot_error" | "answering" | "leaving";
+/** Clear space between the question and the bars above and below it, in px. */
+const STAY_GAP = 20;
 
-/** The closing readout renders completeness as a word, never a percentage. */
-const completenessWord = (overall: number): "good" | "moderate" =>
-  overall >= 0.7 ? "good" : "moderate";
+/**
+ * Beside the cards the question stays while they scroll (TASKS-TEDI 52). Its
+ * `top` is under the masthead, with clear space; a question taller than the
+ * window gets a higher one, so it scrolls until its last button is in view
+ * and stays from there. A new question that would begin above the window is
+ * shown from its start. One column (phones) has none of this.
+ */
+function useStayingQuestion(shown: string | null) {
+  const left = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = left.current;
+    const stage = el?.closest<HTMLElement>(".ix");
+    if (!el || !stage) return;
+    const bar = (name: string) => stage.querySelector<HTMLElement>(name)?.offsetHeight ?? 0;
+    const place = () => {
+      const top = bar(".ix-mast") + STAY_GAP;
+      const fits = window.innerHeight - bar(".ix-tape") - STAY_GAP - el.offsetHeight;
+      el.style.setProperty("--ix-stay", `${Math.min(top, fits)}px`);
+    };
+    place();
+    const main = el.parentElement;
+    const hidden = el.getBoundingClientRect().top < bar(".ix-mast");
+    if (main && hidden && getComputedStyle(el).position === "sticky") {
+      window.scrollBy({ top: main.getBoundingClientRect().top - bar(".ix-mast") });
+    }
+    const watch = new ResizeObserver(place);
+    watch.observe(el);
+    watch.observe(stage);
+    window.addEventListener("resize", place);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [shown]);
+  return left;
+}
+
+type Phase = "boot" | "boot_error" | "answering" | "leaving";
 
 /** A refusal from the intake routes: its code worded in the person's language (L-2). */
 interface ErrorPayload {
   error?: string;
   code?: string;
   values?: Record<string, string | number>;
-}
-
-/**
- * The closing card. For someone signed in it gives the way onward: Home, the
- * fact sheet. Everyone gets the way back through what was skipped, answered
- * "I don't know" or never asked: the readout counts exactly those. The "leave
- * an email for a link back" form
- * is for a visitor with no account, who has no other way back in; a signed-in
- * owner was asked for an address to no purpose (the owner, 2026-11-20:
- * "remove the get my link thing from here if unnecessary").
- */
-function DoneCard({
-  readout,
-  signedIn,
-  onRevisit,
-}: {
-  readout: NonNullable<IntakeState["readout"]>;
-  signedIn: boolean;
-  /** Goes back through every question left open; null when there is none. */
-  onRevisit: (() => void) | null;
-}) {
-  const t = useTranslations("intake.done");
-  const tHow = useTranslations("intake");
-  const tKeep = useTranslations("intake.keep");
-  const tNav = useTranslations("nav");
-  const { locale } = useIntakeWords();
-  return (
-    <article className="ix-q sheet ix-done" aria-labelledby="ix-done-h">
-      <h2 className="ix-prompt" id="ix-done-h">
-        {t("title")}
-      </h2>
-      <dl className="ix-readout">
-        <dt className="ix-cap">{t("answers")}</dt>
-        <dd className="fig">{num(readout.answered, 0, locale)}</dd>
-        <dt className="ix-cap">{t("skipped")}</dt>
-        <dd className="fig">{num(readout.skipped, 0, locale)}</dd>
-        <dt className="ix-cap">{t("unknown")}</dt>
-        <dd className="fig">{num(readout.unknown, 0, locale)}</dd>
-        {readout.not_asked > 0 && (
-          <>
-            <dt className="ix-cap">{t("notAsked")}</dt>
-            <dd className="fig">{num(readout.not_asked, 0, locale)}</dd>
-          </>
-        )}
-        <dt className="ix-cap">{t("completeness")}</dt>
-        <dd>{t(completenessWord(readout.completeness))}</dd>
-        <dt className="ix-cap">{t("next")}</dt>
-        <dd>{t("nextValue")}</dd>
-      </dl>
-      {signedIn ? (
-        <>
-          <p className="ix-done-kept">{t("kept")}</p>
-          <div className="ix-done-acts">
-            <Link className="act solid" href="/home">
-              {t("home")}
-            </Link>
-            <Link className="act" href="/profile">
-              {tNav("item.factsheet")}
-            </Link>
-            {onRevisit && (
-              <button type="button" className="act" onClick={onRevisit}>
-                {t("revisit")}
-              </button>
-            )}
-          </div>
-          <details className="ix-how">
-            <summary>{tHow("how")}</summary>
-            <p>{t("lede")}</p>
-          </details>
-        </>
-      ) : (
-        <>
-          {onRevisit && (
-            <div className="ix-done-acts">
-              <button type="button" className="act" onClick={onRevisit}>
-                {t("revisit")}
-              </button>
-            </div>
-          )}
-          <section className="ix-keep-block" aria-labelledby="ix-keep-h">
-            <h3 className="ix-keep-title" id="ix-keep-h">
-              {tKeep("title")}
-            </h3>
-            <p className="ix-keep-why">{t("keep")}</p>
-            <KeepAccess />
-          </section>
-          <details className="ix-how">
-            <summary>{tHow("how")}</summary>
-            <p>{t("lede")}</p>
-          </details>
-        </>
-      )}
-    </article>
-  );
 }
 
 /** P0-87 telemetry: batched, fire-and-forget, never breaks the intake. */
@@ -188,6 +130,7 @@ export function IntakeStage({
   // What a screen reader hears after a record.
   const [announce, setAnnounce] = useState("");
   const booted = useRef(false);
+  const left = useStayingQuestion(state === null ? null : (state.question?.id ?? "done"));
   // Requests in flight — the masthead says "Saving…" only while one is.
   const [inFlight, setInFlight] = useState(0);
   const begin = useCallback(() => setInFlight((n) => n + 1), []);
@@ -413,7 +356,7 @@ export function IntakeStage({
     if (!question) return;
     shownAt.current = Date.now();
     firstInputSent.current = false;
-    track({ kind: "question_shown", question_id: question.id }, false);
+    track({ kind: "question_shown", question_id: bankId(question) }, false);
   }, [question, track]);
 
   const handleFirstInput = useCallback((): void => {
@@ -421,7 +364,7 @@ export function IntakeStage({
     firstInputSent.current = true;
     track({
       kind: "first_input",
-      question_id: question.id,
+      question_id: bankId(question),
       ms_since_shown: shownAt.current ? Date.now() - shownAt.current : null,
     });
   }, [question, track]);
@@ -437,7 +380,7 @@ export function IntakeStage({
             : "answer_recorded";
       track({
         kind,
-        question_id: question.id,
+        question_id: bankId(question),
         ms_since_shown: shownAt.current ? Date.now() - shownAt.current : null,
       });
       void submit("PUT", { question_id: question.id, action });
@@ -450,7 +393,7 @@ export function IntakeStage({
       if (phase !== "answering" || !question) return;
       track({
         kind: "answer_recorded",
-        question_id: question.id,
+        question_id: bankId(question),
         ms_since_shown: shownAt.current ? Date.now() - shownAt.current : null,
         meta: { rows: rows.length },
       });
@@ -614,7 +557,7 @@ export function IntakeStage({
         </p>
       )}
       <main className="ix-main">
-        <div className="ix-left" aria-live="polite" aria-label={t("stage.current")}>
+        <div className="ix-left" ref={left} aria-live="polite" aria-label={t("stage.current")}>
           {phase === "boot_error" && (
             <article className="ix-q sheet ix-plain">
               <h2 className="ix-prompt">{t("stage.bootTitle")}</h2>
@@ -633,9 +576,7 @@ export function IntakeStage({
             <DoneCard
               readout={state.readout}
               signedIn={signedIn}
-              onRevisit={
-                openCount(state.readout) > 0 ? () => void steer({ again: "start" }, null) : null
-              }
+              onAnswer={() => void steer({ again: "start" }, null)}
             />
           )}
           {!state?.done && question && (

@@ -9,6 +9,8 @@ import {
   basisNote,
   basisOfAnswer,
   estimatedCell,
+  gapCell,
+  gapOfCell,
   readCell,
   basisOfRow,
   basisOfText,
@@ -88,5 +90,20 @@ describe("a table cell's own estimate", () => {
       expect(readCell(wire)).toEqual({ wire, estimate: false });
     }
     expect(readCell({ cell: 40 })).toEqual({ wire: 40, estimate: false });
+  });
+});
+
+describe("a table cell left without a value (TASKS-TEDI 46)", () => {
+  it("says which gap it is, and holds no value", () => {
+    for (const gap of ["skipped", "unknown"] as const) {
+      expect(gapOfCell(gapCell(gap))).toBe(gap);
+      expect(readCell(gapCell(gap)).wire).toBeNull();
+    }
+  });
+  it("is never read into a value, an estimate, or a gap a caller made up", () => {
+    const marked = estimatedCell(40, true);
+    for (const cell of [40, "", null, undefined, marked, { cell: null, gap: "answered" }]) {
+      expect(gapOfCell(cell)).toBeNull();
+    }
   });
 });

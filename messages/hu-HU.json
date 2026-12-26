@@ -333,19 +333,19 @@
     },
     "done": {
       "title": "Az interjú befejeződött.",
+      "titleOpen": "Az első kérdésekkel végeztünk.",
       "lede": "Megvan minden, amire szükségem van a vállalkozás első áttekintéséhez. A mélyebb kérdések később jönnek, miután látta az első jelentést.",
       "answers": "Rögzített válaszok",
       "skipped": "Kihagyva",
-      "unknown": "„Nem tudom” válasz",
+      "unknown": "„Nem vagyok biztos benne” válasz",
       "notAsked": "Még nem kérdeztem",
       "completeness": "A profil teljessége",
       "good": "jó",
       "moderate": "közepes",
       "next": "Következő lépés",
-      "nextValue": "annak eldöntése, milyen óvatosan haladjunk",
       "keep": "Adjon meg egy e-mail-címet, és adok egy linket, amellyel visszatérhet ehhez a profilhoz. Nincs jelszó, nincs fiók.",
       "home": "Tovább a Kezdőlapra",
-      "revisit": "A nyitva maradt kérdések megválaszolása",
+      "answer": "{kind, select, skipped {{count, plural, one {A kihagyott kérdés megválaszolása} other {# kihagyott kérdés megválaszolása}}} unsure {{count, plural, one {# kérdés megválaszolása, amelyben nem volt biztos} other {# kérdés megválaszolása, amelyben nem volt biztos}}} skippedUnsure {{count, plural, one {# kérdés megválaszolása, amelyet kihagyott, vagy amelyben nem volt biztos} other {# kérdés megválaszolása, amelyet kihagyott, vagy amelyben nem volt biztos}}} open {{count, plural, one {A nyitott kérdés megválaszolása} other {# nyitott kérdés megválaszolása}}} other {{count, plural, one {# kérdés megválaszolása, amely nyitott, vagy amelyben nem volt biztos} other {# kérdés megválaszolása, amely nyitott, vagy amelyben nem volt biztos}}}}",
       "kept": "Minden válasza megmarad a fiókjában. A ténylapon bármelyiket módosíthatja."
     },
     "question": {
@@ -413,6 +413,7 @@
       "open": "Nyitott",
       "locked": "Zárolt",
       "skippedEarlier": "Korábban kihagyta. Most megválaszolhatja.",
+      "notSureEarlier": "Ebben nem volt biztos. Most is megválaszolhatja.",
       "answerNow": "Válaszolok most",
       "keepSkipped": "Maradjon kihagyva",
       "whatChanged": "Mi változott?",
@@ -5631,6 +5632,7 @@
       "openForm": "Megnyitás ott",
       "rowsDone": "Ez minden",
       "fieldSkip": "Ezt kihagyom",
+      "skipped": "Egyelőre kihagyva",
       "rowBack": "Mégsem kell újabb sor",
       "stop": "Itt abbahagyom"
     },
@@ -12455,7 +12457,7 @@
         "withForm": "Űrlap kitöltése",
         "both": "Lex ugyanezeket a kérdéseket teszi fel beszélgetésben. Mindkettő ugyanazt a ténylapot tölti ki, így bármikor válthat.",
         "withRecon": "Olvassa be a weboldalamról",
-        "left": "{count, plural, one {Még # kérdés nyitott.} other {Még # kérdés nyitott.}} Ha {limit}-nél kevesebb marad, a diagnózis következik. A „nem tudom” is válasz.",
+        "left": "{count, plural, one {Még # kérdés nyitott.} other {Még # kérdés nyitott.}} Ha {limit}-nél kevesebb marad, a diagnózis következik. A „Nem vagyok biztos benne” is válasz.",
         "leave": "A diagnózisom megnyitása az eddigi válaszaimmal"
       },
       "diagnosis": {

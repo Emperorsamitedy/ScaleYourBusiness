@@ -49,6 +49,25 @@ function input(rows: CurrentRow[]): RecordInput {
   };
 }
 
+describe("a field of a saved row left without a value (TASKS-TEDI 46)", () => {
+  const key = `offers.${OFFER}.price`;
+  const ask = (over: Partial<CurrentRow>, live = true) =>
+    listFacts({
+      ...input([row({ field_key: key, value: null, status: "skipped", ...over })]),
+      liveRows: new Set(live ? [`offers.${OFFER}`] : []),
+    })[0]?.ask;
+
+  it("can be asked for again by its own key, a skip and a not sure alike", () => {
+    expect(ask({})).toBe(key);
+    expect(ask({ status: "unknown" })).toBe(key);
+  });
+  it("fails for an answer, a replaced row, and what a page didn't say", () => {
+    expect(ask({ status: "answered", value: 3 })).toBeUndefined();
+    expect(ask({}, false)).toBeUndefined();
+    expect(ask({ status: "unknown", source: { kind: "web_research" } })).toBeUndefined();
+  });
+});
+
 describe("the record sheet", () => {
   it("lists facts newest first, raw value intact, with the bank question that wrote it", () => {
     const rows = [
@@ -230,6 +249,18 @@ describe("the area's record card", () => {
     expect(card.fact_count).toBe(1);
     expect(areaRecord(listed, "identity", sectionOf).facts.map((f) => f.key)).toEqual([
       "legal.country",
+    ]);
+  });
+
+  it("lists a row's field left out past the cap, where it can be answered later", () => {
+    const listed = [
+      fact("operations.a", "answered"),
+      fact("operations.b", "skipped"),
+      { ...fact("operations.c", "skipped"), ask: "operations.c" },
+    ];
+    expect(areaRecord(listed, "operations", sectionOf, 1).facts.map((f) => f.key)).toEqual([
+      "operations.a",
+      "operations.c",
     ]);
   });
 

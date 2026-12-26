@@ -46,6 +46,7 @@ import type { ControlChange } from "./controls/shared";
 import { CONFIRM_MS, beat } from "./motion";
 import {
   areaName,
+  bankId,
   currencyMark,
   factLabel,
   factValue,
@@ -217,7 +218,7 @@ export function QuestionCard({
     setReading(true);
     setLocalError(null);
     const said = raw.trim();
-    const out = await understand(question.id, null, said);
+    const out = await understand(bankId(question), question.row_field?.field ?? null, said);
     setReading(false);
     // Typed on meanwhile: what was read is no longer what the box says.
     if (typedNow.current !== raw) return;
@@ -418,7 +419,7 @@ export function QuestionCard({
     <article className={leaving ? "ix-q sheet leaving" : "ix-q sheet"} aria-labelledby={labelId}>
       <header className="ix-q-band">
         <span className="ix-cap">
-          {t.rich("ref", { id: question.id, fig })}
+          {t.rich("ref", { id: bankId(question), fig })}
           {channel && <> · {t.rich("channel", { channel, fig })}</>} ·{" "}
           {areaName(question.section, tr)}
         </span>
@@ -431,7 +432,7 @@ export function QuestionCard({
 
       <div className="ix-q-body">
         <span className="ix-watermark" aria-hidden="true">
-          {question.id}
+          {bankId(question)}
         </span>
 
         {read && readValue && (

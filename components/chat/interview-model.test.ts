@@ -2,10 +2,12 @@
 // and what goes back to the interview's own endpoint (interview-model.ts).
 
 import { describe, expect, it } from "vitest";
+import { gapCell } from "../../lib/intake/basis";
 import type { EntityField, IntakeQuestion } from "../../lib/intake/types";
 import {
   ROWS_MAX,
   anotherRow,
+  askAgain,
   answerKind,
   answerWords,
   asksForInterview,
@@ -14,6 +16,7 @@ import {
   fieldKind,
   pickedAnswer,
   rowDetail,
+  rowGaps,
   rowWords,
   rowsPlan,
   startRows,
@@ -26,6 +29,8 @@ const q = (input_type: IntakeQuestion["input_type"], options: [string, string][]
   input_type,
   options: options.map(([code, label]) => ({ code, label })),
 });
+/** A field left out on purpose ("Leave this out"). */
+const LEFT = gapCell("skipped");
 const WORDS = { yes: "Yes", no: "No" };
 const SAID = { unknown: "Not sure", skipped: "Skipped for now" };
 
@@ -264,14 +269,14 @@ describe("a table built in the conversation", () => {
     expect(rowsPlan([field("photo", "file")])).toBeNull();
   });
 
-  it("builds a row field by field, and a field left out is simply not in the row", () => {
+  it("builds a row field by field, and a field left out goes with it as left out (TASKS-TEDI 46)", () => {
     let d = startRows(plan);
     expect(d.asking).toBe("name");
     d = fieldAnswered(d, plan, "Speckled mug");
     expect(d.asking).toBe("price");
-    d = fieldAnswered(d, plan, undefined); // left out
+    d = fieldAnswered(d, plan, LEFT);
     expect(d).toEqual({
-      rows: [{ name: "Speckled mug" }],
+      rows: [{ name: "Speckled mug", price: LEFT }],
       current: null,
       asking: null,
       editing: null,
@@ -291,8 +296,13 @@ describe("a table built in the conversation", () => {
     expect([d.asking, d.editing]).toEqual(["kind", 1]);
     d = fieldAnswered(d, plan, "good");
     expect(d.asking).toBe("since");
-    d = fieldAnswered(d, plan, undefined);
-    expect(d.rows[1]).toEqual({ name: "Plate", price: { amount_major: 31.5 }, kind: "good" });
+    d = fieldAnswered(d, plan, LEFT);
+    expect(d.rows[1]).toEqual({
+      name: "Plate",
+      price: { amount_major: 31.5 },
+      kind: "good",
+      since: LEFT,
+    });
     expect([d.current, d.detailed]).toEqual([null, true]);
 
     d = withoutRow(d, plan, 0);
@@ -302,18 +312,18 @@ describe("a table built in the conversation", () => {
   });
 
   it("drops a row that was started and not wanted, and keeps the finished ones", () => {
-    const done = fieldAnswered(fieldAnswered(startRows(plan), plan, "Mug"), plan, undefined);
+    const done = fieldAnswered(fieldAnswered(startRows(plan), plan, "Mug"), plan, LEFT);
     // Stepped out at its first field, and after its first field was answered.
     expect(withoutNewRow(anotherRow(done, plan))).toEqual(done);
     const named = fieldAnswered(anotherRow(done, plan), plan, "Plate");
-    expect(withoutNewRow(named).rows).toEqual([{ name: "Mug" }]);
+    expect(withoutNewRow(named).rows).toEqual([{ name: "Mug", price: LEFT }]);
     expect(withoutNewRow(named).asking).toBeNull();
   });
 
   it("has no row to drop at the first one, between rows, or while one is given its detail", () => {
     const first = startRows(plan);
     expect(withoutNewRow(first)).toBe(first);
-    const done = fieldAnswered(fieldAnswered(first, plan, "Mug"), plan, undefined);
+    const done = fieldAnswered(fieldAnswered(first, plan, "Mug"), plan, LEFT);
     expect(withoutNewRow(done)).toBe(done);
     const detail = rowDetail(done, plan);
     expect(withoutNewRow(detail)).toBe(detail);
@@ -324,16 +334,38 @@ describe("a table built in the conversation", () => {
     expect(anotherRow(building, plan)).toBe(building);
     expect(rowDetail(building, plan)).toBe(building);
     expect(withoutRow(building, plan, 0)).toBe(building);
-    const done = fieldAnswered(building, plan, undefined);
+    const done = fieldAnswered(building, plan, LEFT);
     expect(fieldAnswered(done, plan, "stray")).toBe(done);
     expect(withoutRow(done, plan, 5)).toBe(done);
+  });
+
+  it("lists what a row left out, and asks one of them again without the rest (TASKS-TEDI 46)", () => {
+    let d = fieldAnswered(fieldAnswered(startRows(plan), plan, "Mug"), plan, LEFT);
+    d = fieldAnswered(fieldAnswered(anotherRow(d, plan), plan, "Plate"), plan, gapCell("unknown"));
+    expect(d.rows.map((r) => rowGaps(FIELDS, r).map((g) => [g.field.key, g.gap]))).toEqual([
+      [["price", "skipped"]],
+      [["price", "unknown"]],
+    ]);
+    const again = askAgain(d, 0, "price");
+    expect([again.asking, again.editing]).toEqual(["price", 0]);
+    const done = fieldAnswered(again, plan, { amount_major: 24 });
+    expect(done.rows[0]).toEqual({ name: "Mug", price: { amount_major: 24 } });
+    expect([done.current, done.asking, done.detailed]).toEqual([null, null, false]);
+    expect(rowGaps(FIELDS, done.rows[0]!)).toEqual([]);
+    // Fails: no such row, or a field is being asked already.
+    expect(askAgain(d, 5, "price")).toBe(d);
+    expect(askAgain(again, 1, "price")).toBe(again);
+  });
+
+  it("is no row when its first field was left out", () => {
+    expect(fieldAnswered(fieldAnswered(startRows(plan), plan, LEFT), plan, 3).rows).toEqual([]);
   });
 
   it("holds no more rows than the form's table", () => {
     let d = startRows(plan);
     for (let i = 0; i < ROWS_MAX; i++) {
       if (i > 0) d = anotherRow(d, plan);
-      d = fieldAnswered(fieldAnswered(d, plan, `Item ${i}`), plan, undefined);
+      d = fieldAnswered(fieldAnswered(d, plan, `Item ${i}`), plan, LEFT);
     }
     expect(d.rows).toHaveLength(ROWS_MAX);
     expect(anotherRow(d, plan)).toBe(d);

@@ -25,6 +25,7 @@ import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
+import { STEP_HREF } from "@/lib/journey/stage";
 import type { Tr } from "./words";
 import { EN_TR } from "./words";
 
@@ -147,9 +148,61 @@ export function connectorLegend(sources: IntakeRecord["sources"], tr: Tr = EN_TR
   return `${names.slice(0, 2).join(", ")} +${names.length - 2}`;
 }
 
-/** Questions the closing card can go back through: skipped, "I don't know" and never asked. */
-export const openCount = (readout: NonNullable<IntakeState["readout"]>): number =>
-  readout.skipped + readout.unknown + readout.not_asked;
+/* ── the closing card ── */
+
+/** Where the closing card can send someone: back through the questions, or on. */
+export type ClosingAct = "questions" | "diagnosis" | "home" | "factsheet";
+
+export const CLOSING_HREF: Readonly<Record<Exclude<ClosingAct, "questions">, string>> = {
+  diagnosis: STEP_HREF.diagnosis,
+  home: "/home",
+  factsheet: "/profile",
+};
+
+export interface Closing {
+  /** How many questions "Answer the 12 questions …" goes through, each once. */
+  count: number;
+  /**
+   * Which ones those are, as the button names them (intake.done.answer).
+   * "open" is the menu's word: never asked, or skipped.
+   */
+  kind: "skipped" | "unsure" | "skippedUnsure" | "open" | "openUnsure";
+  /** Fewer than QUESTIONS_LEFT are open. */
+  enough: boolean;
+  /** The open questions the first diagnosis still waits for; null when it doesn't. */
+  toDiagnosis: number | null;
+  /** The ways onward, the first one first (TASKS-TEDI 54). */
+  acts: ClosingAct[];
+}
+
+/**
+ * Pure: what the closing card says and where it leads. Questions without an
+ * answer come first, then Home; with none left, the next step of getting
+ * started when that is the diagnosis. Whether it is comes from the journey
+ * (lib/journey/stage), so this and Getting started cannot disagree.
+ */
+export function closingOf(readout: NonNullable<IntakeState["readout"]>): Closing {
+  const { skipped, unknown, not_asked: notAsked, keep_answering: keep, next } = readout;
+  const count = skipped + unknown + notAsked;
+  const onward: ClosingAct[] = next === "diagnosis" ? ["diagnosis"] : [];
+  return {
+    count,
+    kind:
+      notAsked > 0
+        ? unknown > 0
+          ? "openUnsure"
+          : "open"
+        : skipped === 0
+          ? "unsure"
+          : unknown === 0
+            ? "skipped"
+            : "skippedUnsure",
+    enough: keep === null,
+    toDiagnosis: next === "language" || next === "interview" ? keep : null,
+    acts:
+      count > 0 ? ["questions", "home", ...onward, "factsheet"] : [...onward, "home", "factsheet"],
+  };
+}
 
 /** A tile can be chosen when its area has something to ask: open questions, or skips. */
 export const areaAskable = (area: IntakeArea): boolean => area.open > 0 || area.skipped > 0;
@@ -171,6 +224,10 @@ export function bankSummary(
     total: areas.length,
   };
 }
+
+/** The bank's own question: for a field of a saved row, the table it belongs to. */
+export const bankId = (q: Pick<IntakeQuestion, "id" | "row_field">): string =>
+  q.row_field?.question_id ?? q.id;
 
 /* ── facts ── */
 

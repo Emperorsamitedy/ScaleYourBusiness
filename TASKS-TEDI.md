@@ -31,7 +31,7 @@ To know when picking this up:
 2. Merge with care: settings, bell, facts and answers all touch `messages/*.json`. After `mailwords`, run
    `npm run email:samples` again and take the "print in English today" sentence out of `scripts/email-samples.ts`.
 3. Migration 0134 is the welcome emails' table. The unmerged `claude/exciting-chatelet-4292e8` also uses 0134.
-4. Not started: 7, 40, 42, 46, 49, 50, 52, 54, 55, 68, 70; 13 and 24 wait for the friend's exact grouping.
+4. Not started: 7, 40, 42, 49, 50, 68, 70; 13 and 24 wait for the friend's exact grouping.
 
 ## Landing page
 
@@ -98,16 +98,16 @@ To know when picking this up:
 - [x] 43. Dates as people write them: "today", "dec 23", "december 23", "2026.12.23", "2026 december"
 - [x] 44. "free", "zero", "none yet" are zero, on the fill table too
 - [x] 45. Typed answers understood by AI where rules can't
-- [ ] 46. "Leave this out" is kept like Skip and can be changed later
+- [x] 46. "Leave this out" is kept like Skip and can be changed later
 - [x] 47. A way back out of "one more row", keeping the finished rows
 - [x] 48. Number keys on all options or on none
 - [ ] 49. File upload: drag and drop, and a button (Q14.1)
 - [ ] 50. "Check on my website" fills the product list
 - [~] 51. ScaleX researches advertising and industry restrictions itself
-- [ ] 52. The question stays while the right side scrolls
+- [x] 52. The question stays while the right side scrolls
 - [x] 53. "Blended margin" in plain words, the gauge kept
-- [ ] 54. The finished screen's first button is the next open question
-- [ ] 55. A clearer name for "Answer what you skipped"
+- [x] 54. The finished screen's first button is the next open question
+- [x] 55. A clearer name for "Answer what you skipped"
 
 ## Fact sheet and first diagnosis
 

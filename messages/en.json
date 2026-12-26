@@ -333,19 +333,19 @@
     },
     "done": {
       "title": "The interview is complete.",
+      "titleOpen": "The first questions are done.",
       "lede": "I have the record I need for a first read on the business. Deeper questions come later, once you have seen the first report.",
       "answers": "Answers on record",
       "skipped": "Skipped",
-      "unknown": "Answered “I don’t know”",
+      "unknown": "Answered “Not sure”",
       "notAsked": "Not asked yet",
       "completeness": "Profile completeness",
       "good": "good",
       "moderate": "moderate",
       "next": "Next",
-      "nextValue": "deciding how carefully to move",
       "keep": "Leave an email and I’ll give you a link back to this profile. No password, no account.",
       "home": "Go to Home",
-      "revisit": "Answer what you left open",
+      "answer": "{kind, select, skipped {{count, plural, one {Answer the question you skipped} other {Answer the # questions you skipped}}} unsure {{count, plural, one {Answer the question you weren’t sure about} other {Answer the # questions you weren’t sure about}}} skippedUnsure {{count, plural, one {Answer the question you skipped or weren’t sure about} other {Answer the # questions you skipped or weren’t sure about}}} open {{count, plural, one {Answer the question still open} other {Answer the # questions still open}}} other {{count, plural, one {Answer the question still open or marked “Not sure”} other {Answer the # questions still open or marked “Not sure”}}}}",
       "kept": "Everything you answered is kept in your account. You can change any of it on the fact sheet."
     },
     "question": {
@@ -413,6 +413,7 @@
       "open": "Open",
       "locked": "Locked",
       "skippedEarlier": "Skipped earlier. It can be answered now.",
+      "notSureEarlier": "You weren’t sure about this one. It can be answered now.",
       "answerNow": "Answer it now",
       "keepSkipped": "Keep it skipped",
       "whatChanged": "What changed?",
@@ -5631,6 +5632,7 @@
       "openForm": "Open it there",
       "rowsDone": "That's all",
       "fieldSkip": "Leave this out",
+      "skipped": "Skipped for now",
       "rowBack": "Don’t add another row",
       "stop": "Stop here"
     },
@@ -12455,7 +12457,7 @@
         "withForm": "Fill in the form",
         "both": "Lex asks the same questions in a conversation. Both fill the same fact sheet, so you can switch at any point.",
         "withRecon": "Read it from my website",
-        "left": "{count, plural, one {# question is still open.} other {# questions are still open.}} Your diagnosis comes next once fewer than {limit} are left. “I don’t know” counts as an answer.",
+        "left": "{count, plural, one {# question is still open.} other {# questions are still open.}} Your diagnosis comes next once fewer than {limit} are left. “Not sure” counts as an answer.",
         "leave": "Open my diagnosis with what I’ve answered"
       },
       "diagnosis": {

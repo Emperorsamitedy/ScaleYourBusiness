@@ -57,6 +57,7 @@ import {
   lookUpPending,
   NOT_ASKED_COMPETITOR_FIELDS,
 } from "../research/pending";
+import { journeyFor } from "../journey/read";
 import { recordFunnelEvent } from "./telemetry";
 import { openFindings, resolveFinding } from "../validation/engine";
 import type { ConditionExpr } from "../conditions/evaluate";
@@ -72,7 +73,7 @@ import { applicableQuestions, buildConditionContext } from "../resolver/applicab
 import type { AreaQuestion, ResponseKind } from "./areas";
 import { computeAreas, naturalIdCompare, responseKindOf } from "./areas";
 import type { CurrentRow } from "./record-view";
-import { alreadyRead, areaRecord, buildRecord, listFacts } from "./record-view";
+import { ENTITY_KEY, alreadyRead, areaRecord, buildRecord, listFacts } from "./record-view";
 import { computeCompleteness, scoreQuestions } from "../scorer/completeness";
 import { computeEconomics } from "../economics/unit-economics";
 import { displaySourceKind } from "../connectors/measured";
@@ -83,11 +84,14 @@ import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
+import type { EntityFieldSpec } from "./entities";
 import {
   costBucketFor,
   entityChipDisplay,
   loadEntityFields,
   missingEntityFields,
+  rowFieldPrompt,
+  setOfferKind,
   writeEntityRows,
 } from "./entities";
 import type { AnswerBasis } from "./basis";
@@ -751,9 +755,17 @@ export async function getIntakeState(
   // exactly where the gaps view matters — it is the only state with a
   // report. Found live: every "Answer now" on a completed profile landed
   // on the done screen with no question.
-  const preferred = preferId
-    ? applicable.find((q) => q.id === preferId && mayAnswer(view, q))
-    : undefined;
+  // A row's field left out is asked for by its own key, as a question of its own.
+  const rowField =
+    preferId && ENTITY_KEY.test(preferId)
+      ? await rowFieldOf(profileId, preferId, applicable, view, currency, words)
+      : null;
+  const preferred =
+    rowField && !hasAnswer(rowField.status)
+      ? rowField.question
+      : preferId
+        ? applicable.find((q) => q.id === preferId && mayAnswer(view, q))
+        : undefined;
 
   // The person going back through what is open. The usual questions still
   // come first; then each of these once, with no model asked which.
@@ -784,6 +796,9 @@ export async function getIntakeState(
   const listed = listFacts({
     rows: view.rows,
     questionIdByKey,
+    liveRows: new Set(
+      rowLists(applicable, view).flatMap((l) => l.ids.map((id) => `${l.prefix}.${id}`)),
+    ),
     providerLabel,
     factWords: factWords(words),
   });
@@ -814,7 +829,10 @@ export async function getIntakeState(
   };
 
   if (selection.tier === null && !preferred && !sectionPick && !walkPick) {
-    const score = await computeCompleteness(profileId);
+    const [score, journey] = await Promise.all([
+      computeCompleteness(profileId),
+      journeyFor(accountId, profileId),
+    ]);
     const gaps = left.map((q) => gapOf(view, q));
     return {
       profile_id: profileId,
@@ -836,6 +854,8 @@ export async function getIntakeState(
         unknown: gaps.filter((g) => g === "unknown").length,
         not_asked: gaps.filter((g) => g === null).length,
         completeness: score.overall,
+        keep_answering: journey.keep_answering,
+        next: journey.next,
       },
     };
   }
@@ -876,7 +896,8 @@ export async function getIntakeState(
     }
   }
   if (!chosen) throw new IntakeError("no candidate despite open tier", 500);
-  if (chosen.id !== profileRow?.next_question_id) {
+  const asksRow = rowField !== null && chosen === preferred;
+  if (!asksRow && chosen.id !== profileRow?.next_question_id) {
     await db
       .update(businessProfiles)
       .set({ next_question_id: chosen.id })
@@ -900,17 +921,19 @@ export async function getIntakeState(
     live_reading: live,
     area_record: areaRecord(listed, chosen.section, sectionOfFact),
     done: false,
-    question: await toIntakeQuestion(
-      profileId,
-      chosen,
-      currency,
-      {
-        position: earlierInArea + 1,
-        alreadyRead: alreadyRead(chosen.writes_to, listed),
-        unlocks: unlocksOf(chosen, bank, applicable),
-      },
-      words,
-    ),
+    question: asksRow
+      ? rowFieldQuestion(rowField, earlierInArea + 1)
+      : await toIntakeQuestion(
+          profileId,
+          chosen,
+          currency,
+          {
+            position: earlierInArea + 1,
+            alreadyRead: alreadyRead(chosen.writes_to, listed),
+            unlocks: unlocksOf(chosen, bank, applicable),
+          },
+          words,
+        ),
     on_deck: onDeck ? promptOf(onDeck, words) || null : null,
     progress,
     findings,
@@ -1011,6 +1034,69 @@ function displayOf(spec: InputSpec, value: unknown, options: readonly IntakeOpti
   }
 }
 
+/** What one answer is recorded as: its status, its value, what it rests on. */
+interface Settled {
+  status: FieldStatus;
+  value: unknown;
+  basis: AnswerBasis;
+  note: string | null;
+  display: string;
+}
+
+/** Pure: a typed value, "I don't know" or a skip, as the record it becomes. */
+function settle(
+  spec: InputSpec,
+  action: Exclude<AnswerAction, { kind: "reopen" }>,
+  options: readonly IntakeOption[],
+  currency: string,
+  /** What the field holds now. */
+  now: FieldStatus | undefined,
+  readFrom?: string,
+): Settled {
+  const gap = (status: FieldStatus, display: string, note: string | null = null): Settled => ({
+    status,
+    value: null,
+    basis: "stated",
+    note,
+    display,
+  });
+  if (action.kind === "unknown") {
+    if (spec.allow_unknown === false) {
+      throw new IntakeError("this question needs an answer", 422, "needs_answer");
+    }
+    return gap("unknown", "Not known");
+  }
+  if (action.kind === "skip") {
+    // Passing over an "I don't know" again takes nothing back: it was an
+    // answer (rule 5), and a skip in its place would empty the profile. The
+    // new record is what tells a walk through the open questions it was met.
+    return now === "unknown"
+      ? gap("unknown", "Not known", "passed over again, still not known")
+      : gap("skipped", "Skipped for now");
+  }
+  const coerced = coerceParsedValue(
+    spec,
+    action.wire,
+    options.map((o) => o.code),
+    currency,
+  );
+  if (!coerced.ok) {
+    throw new IntakeError(coerced.reason, 422, coerced.code, coerced.values ?? {});
+  }
+  const display = displayOf(spec, coerced.value, options);
+  const from = (note: string | null): string | null =>
+    [note, readFrom].filter(Boolean).join("; ") || null;
+  if (spec.type === "single_select" && choiceSaysUnknown(coerced.value)) {
+    // "Unsure" is the owner saying they don't know, in the question's own
+    // words: a gap with its wording kept, never an answer (rule 5, S2).
+    return gap("unknown", display, from(`owner chose "${display}"`));
+  }
+  // §8.1 (S1): the estimate button, or the answer's own "Estimate:" /
+  // "Research:" words, lower the base from 0.75.
+  const basis = basisOfAnswer(coerced.value, action.estimate === true);
+  return { status: "answered", value: coerced.value, basis, note: from(basisNote(basis)), display };
+}
+
 /** Record an answer (typed value, explicit unknown, or skip) and advance. */
 export async function submitAnswer(
   accountId: string,
@@ -1032,6 +1118,17 @@ export async function submitAnswer(
     loadRecords(profileId),
     reportingCurrency(profileId),
   ]);
+  if (ENTITY_KEY.test(questionId)) {
+    return submitRowField(accountId, profileId, questionId, action, {
+      applicable,
+      view,
+      currency,
+      words,
+      locale,
+      preferSection,
+      since: opts.since,
+    });
+  }
   // P0-75: reopen has the inverse gate — the question must already be
   // responded. The old value stays in history (supersession); the new
   // current record is `unasked` carrying the owner's reason, which makes
@@ -1099,54 +1196,14 @@ export async function submitAnswer(
   const options = await optionsFor(profileId, spec, words, question.id);
   const at = isoDateTime(new Date().toISOString());
 
-  let status: FieldStatus;
-  let value: unknown = null;
-  let basis: AnswerBasis = "stated";
-  let note: string | null = null;
-  let display: string;
-
-  if (action.kind === "unknown") {
-    if (spec.allow_unknown === false) {
-      throw new IntakeError("this question needs an answer", 422, "needs_answer");
-    }
-    status = "unknown";
-    display = "Not known";
-  } else if (action.kind === "skip" && view.byKey.get(question.writes_to)?.status === "unknown") {
-    // Passing over an "I don't know" again takes nothing back: it was an
-    // answer (rule 5), and a skip in its place would empty the profile. The
-    // new record is what tells a walk through the open questions it was met.
-    status = "unknown";
-    display = "Not known";
-    note = "passed over again, still not known";
-  } else if (action.kind === "skip") {
-    status = "skipped";
-    display = "Skipped for now";
-  } else {
-    const coerced = coerceParsedValue(
-      spec,
-      action.wire,
-      options.map((o) => o.code),
-      currency,
-    );
-    if (!coerced.ok) {
-      throw new IntakeError(coerced.reason, 422, coerced.code, coerced.values ?? {});
-    }
-    display = displayOf(spec, coerced.value, options);
-    if (spec.type === "single_select" && choiceSaysUnknown(coerced.value)) {
-      // "Unsure" is the owner saying they don't know, in the question's own
-      // words: a gap with its wording kept, never an answer (rule 5, S2).
-      status = "unknown";
-      note = `owner chose "${display}"`;
-    } else {
-      status = "answered";
-      value = coerced.value;
-      // §8.1 (S1): the estimate button, or the answer's own "Estimate:" /
-      // "Research:" words, lower the base from 0.75.
-      basis = basisOfAnswer(value, action.estimate === true);
-      note = basisNote(basis);
-    }
-    if (opts.note) note = note ? `${note}; ${opts.note}` : opts.note;
-  }
+  const { status, value, basis, note, display } = settle(
+    spec,
+    action,
+    options,
+    currency,
+    view.byKey.get(question.writes_to)?.status,
+    opts.note,
+  );
   const confidence = ownerConfidence(status, basis);
 
   await writeField(
@@ -1283,6 +1340,7 @@ export async function submitEntities(
     };
     return {
       chip,
+      left_out: result.left_out,
       state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
         since: opts.since,
       }),
@@ -1391,6 +1449,158 @@ export async function submitEntityCount(
   return { chip, state: await getIntakeState(accountId, profileId) };
 }
 
+/* ── one field of a saved row, asked on its own (TASKS-TEDI 46) ── */
+
+interface RowField {
+  key: string;
+  /** The table the row belongs to. */
+  question: ApplicableQuestion;
+  /** The row's own name, when it has one. */
+  name: string | null;
+  field: EntityFieldSpec;
+  status: FieldStatus | undefined;
+}
+
+const hasAnswer = (status: FieldStatus | undefined): boolean =>
+  status !== undefined && VALUE_BEARING_STATUSES.has(status);
+
+/** "offers.<id>.price" on a row the current answer names; null for anything else. */
+async function rowFieldOf(
+  profileId: string,
+  key: string,
+  applicable: readonly ApplicableQuestion[],
+  view: RecordsView,
+  currency: string,
+  words: BankWords,
+): Promise<RowField | null> {
+  const [, prefix, id, fieldKey] = ENTITY_KEY.exec(key) ?? [];
+  const list = rowLists(applicable, view).find((l) => l.prefix === prefix && l.ids.includes(id!));
+  if (!list) return null;
+  const fields = await loadEntityFields(
+    list.schema,
+    (s) => optionsFor(profileId, s, words),
+    currency,
+    words,
+  );
+  const field = fields.find((f) => f.key === fieldKey);
+  if (!field) return null;
+  return {
+    key,
+    question: list.question,
+    name: fillRowName(fields, (k) => view.byKey.get(`${prefix}.${id}.${k}`)?.value),
+    field,
+    status: view.byKey.get(key)?.status,
+  };
+}
+
+/** The field as a question, so the form and Lex ask it as they ask any other. */
+function rowFieldQuestion(r: RowField, position: number): IntakeQuestion {
+  const { field } = r;
+  return {
+    id: r.key,
+    priority: field.priority,
+    cost: 1,
+    prompt: rowFieldPrompt(r.name, field),
+    help: null,
+    input_type: field.input_type,
+    options: field.options,
+    allow_unknown: !field.options.some((o) => OWN_UNKNOWN_CODES.has(o.code)),
+    currency: field.currency,
+    entity_schema: null,
+    ...(field.input.type === "date" && field.input.precision === "day"
+      ? { date_precision: "day" as const }
+      : {}),
+    writes_to: r.key,
+    section: r.question.section,
+    area_position: position,
+    already_read: null,
+    missing_piece: false,
+    unlocks: [],
+    row_field: { question_id: r.question.id, field: field.key },
+  };
+}
+
+/**
+ * Answer one field of a saved row that was left out, or take its answer back.
+ * The gates are a question's own: a gap is filled as it is (rule 3 keeps it in
+ * history), an answer is changed only through reopen, with a reason.
+ */
+async function submitRowField(
+  accountId: string,
+  profileId: string,
+  key: string,
+  action: AnswerAction,
+  now: {
+    applicable: readonly ApplicableQuestion[];
+    view: RecordsView;
+    currency: string;
+    words: BankWords;
+    locale: AppLocale;
+    preferSection: ProfileSection | undefined;
+    since: string | undefined;
+  },
+): Promise<AnswerResponse> {
+  const { applicable, view, currency, words, since } = now;
+  const row = await rowFieldOf(profileId, key, applicable, view, currency, words);
+  const reopen = action.kind === "reopen";
+  const reason = reopen && typeof action.reason === "string" ? action.reason.trim() : "";
+  if (reopen && reason === "") {
+    throw new IntakeError("a reason is needed to change an answer", 422, "reason_needed");
+  }
+  if (
+    !row ||
+    (reopen ? !hasAnswer(row.status) && row.status !== "unknown" : hasAnswer(row.status))
+  ) {
+    throw reopen
+      ? new IntakeError(`${key} has no answer to reopen`, 409, "no_answer_to_reopen")
+      : new IntakeError(`${key} is not currently askable`, 409, "not_askable");
+  }
+  const settled: Settled =
+    action.kind === "reopen"
+      ? {
+          status: "unasked",
+          value: null,
+          basis: "stated",
+          note: `reopened: ${reason}`,
+          display: "Reopened",
+        }
+      : settle(row.field.input, action, row.field.options, currency, row.status);
+  const at = isoDateTime(new Date().toISOString());
+  await writeField(
+    profileId,
+    createField<unknown>({
+      id: fieldId(key),
+      value: settled.value,
+      status: settled.status,
+      confidence: ownerConfidence(settled.status, settled.basis),
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+      note: settled.note,
+    }),
+  );
+  if (key.startsWith("offers.") && row.field.key === "kind" && settled.status === "answered") {
+    await setOfferKind(key.split(".")[1]!, (settled.value as { code: string }).code);
+  }
+  return {
+    chip: {
+      question_id: key,
+      prompt: rowFieldPrompt(row.name, row.field),
+      display: settled.display,
+      provenance: `${row.question.id} · ${reopen ? "reopened" : `owner · ${settled.status}`}`,
+      dot: settled.status === "answered" ? "solid" : "hollow",
+    },
+    state: await getIntakeState(
+      accountId,
+      profileId,
+      reopen ? key : undefined,
+      reopen ? undefined : now.preferSection,
+      now.locale,
+      { since, justSkipped: action.kind === "skip" },
+    ),
+  };
+}
+
 /* ── filling one empty field on a saved row ── */
 
 /** The lists whose rows the fact sheet shows one by one, and so can fill. */
@@ -1402,13 +1612,40 @@ const FILL_SPINES: ReadonlySet<string> = new Set([
   "costs",
 ]);
 
-/** The fields a saved row holds a record for, by their own keys. */
-function recordedFieldsOf(entity: string, keys: Iterable<string>): Set<string> {
+/**
+ * The fields a saved row was given, by their own keys. One left out, or
+ * taken back to be asked again, is still to be filled.
+ */
+function recordedFieldsOf(entity: string, records: RecordsView["byKey"]): Set<string> {
   const out = new Set<string>();
-  for (const key of keys) {
+  for (const [key, { status }] of records) {
+    if (status === "skipped" || status === "unasked") continue;
     if (key.startsWith(`${entity}.`)) out.add(key.slice(entity.length + 1));
   }
   return out;
+}
+
+interface RowList {
+  question: ApplicableQuestion;
+  schema: string;
+  prefix: string;
+  ids: string[];
+}
+
+/** Pure: every table answered with rows, and the rows its current answer names. */
+function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView): RowList[] {
+  const lists: RowList[] = [];
+  for (const q of applicable) {
+    const spec = q.input as InputSpec;
+    if (spec.type !== "entity_list" || !spec.entity_schema) continue;
+    const marker = view.byKey.get(q.writes_to)?.value as { entity_ids?: unknown } | undefined;
+    const ids = Array.isArray(marker?.entity_ids)
+      ? marker.entity_ids.filter((id): id is string => typeof id === "string")
+      : [];
+    const prefix = q.writes_to.split(".")[0] ?? q.writes_to;
+    if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
+  }
+  return lists;
 }
 
 export interface FillableRow {
@@ -1428,24 +1665,11 @@ async function liveEntityRows(profileId: string) {
     applicableQuestions(profileId),
     loadRecords(profileId),
   ]);
-  const lists: { question: ApplicableQuestion; schema: string; prefix: string; ids: string[] }[] =
-    [];
-  for (const q of applicable) {
-    const spec = q.input as InputSpec;
-    if (spec.type !== "entity_list" || !spec.entity_schema) continue;
-    const prefix = q.writes_to.split(".")[0] ?? q.writes_to;
-    if (!FILL_SPINES.has(prefix)) continue;
-    const marker = view.byKey.get(q.writes_to)?.value as { entity_ids?: unknown } | undefined;
-    const ids = Array.isArray(marker?.entity_ids)
-      ? marker.entity_ids.filter((id): id is string => typeof id === "string")
-      : [];
-    if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
-  }
-  return { lists, view };
+  return { lists: rowLists(applicable, view).filter((l) => FILL_SPINES.has(l.prefix)), view };
 }
 
 /**
- * Every saved row's never-recorded fields, for the fact sheet. Only rows the
+ * Every saved row's fields still to be given, for the fact sheet. Only rows the
  * current answer names count: a row a later answer replaced is history.
  */
 export async function fillableEntityRows(
@@ -1468,7 +1692,7 @@ export async function fillableEntityRows(
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;
-      const recorded = recordedFieldsOf(entity, view.byKey.keys());
+      const recorded = recordedFieldsOf(entity, view.byKey);
       // D109: a competitor's site facts are looked up, never asked of the owner.
       const missing = missingEntityFields(
         list.schema,
@@ -1503,8 +1727,8 @@ export async function fillableEntityRows(
  * Fill one never-recorded field on a saved row, as the owner stated it.
  * The value is coerced exactly as the interview coerces a row's field and
  * written through the field store (rule 3 and the decision log, rule 7).
- * A field that already holds anything, "I don't know" included, is changed
- * by answering its question again, not here.
+ * A field that already holds an answer, "I don't know" included, is changed
+ * by answering its question again, not here; one that was left out is filled.
  */
 export async function fillEntityField(
   profileId: string,
@@ -1534,7 +1758,7 @@ export async function fillEntityField(
     throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
   }
   const key = `${entity}.${fieldKey}`;
-  const recorded = recordedFieldsOf(entity, view.byKey.keys());
+  const recorded = recordedFieldsOf(entity, view.byKey);
   const zeroShare = view.byKey.get(`${entity}.share_of_sale`)?.value === 0;
   if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");

@@ -41,18 +41,21 @@ function ChangeRow({
 }) {
   const [reason, setReason] = useState("");
   const t = useTranslations("intake.record");
-  const qid = fact.question_id;
+  // A field left out of a saved row is asked for by its own key, reason or not.
+  const qid = fact.question_id ?? fact.ask;
   if (!qid) return null;
   const inputId = `ix-reason-${qid}`;
-  if (fact.status === "skipped") {
+  if (fact.status === "skipped" || fact.ask) {
     return (
       <li className="ix-change">
-        <span className="ix-note">{t("skippedEarlier")}</span>
+        <span className="ix-note">
+          {fact.status === "skipped" ? t("skippedEarlier") : t("notSureEarlier")}
+        </span>
         <button type="button" className="act" onClick={() => onAsk(qid)}>
           {t("answerNow")}
         </button>
         <button type="button" className="ix-link" onClick={onClose}>
-          {t("keepSkipped")}
+          {fact.status === "skipped" ? t("keepSkipped") : t("leave")}
         </button>
       </li>
     );
@@ -136,10 +139,11 @@ export function RecordSheet({
             const value = factValue(fact, tr, locale);
             const label = factLabel(fact);
             const changeable =
-              fact.question_id !== null &&
-              (fact.status === "answered" ||
-                fact.status === "unknown" ||
-                fact.status === "skipped");
+              fact.ask !== undefined ||
+              (fact.question_id !== null &&
+                (fact.status === "answered" ||
+                  fact.status === "unknown" ||
+                  fact.status === "skipped"));
             const rowKey = `${fact.key}@${fact.recorded_at}`;
             const isOpen = open === rowKey;
             const isFlagged = fact.question_id !== null && flagged.has(fact.question_id);
@@ -162,7 +166,7 @@ export function RecordSheet({
                         {label}
                         <span className="sr-only">
                           {", "}
-                          {fact.status === "skipped" ? t("srAnswer") : t("srChange")}
+                          {fact.status === "skipped" || fact.ask ? t("srAnswer") : t("srChange")}
                         </span>
                       </button>
                     ) : (

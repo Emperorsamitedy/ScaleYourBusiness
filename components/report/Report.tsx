@@ -74,6 +74,7 @@ interface NavCounts {
   pending: number;
   facts: number;
   connections: number;
+  open_questions: number | null;
 }
 
 /** UX spec §7: reasons pre-filled as chips — a required field produces junk. */
@@ -1461,6 +1462,7 @@ const backFromStripe = () =>
 
 export function ReportScreen() {
   const nav = useNav();
+  const { tr: intake } = useTr("intake");
   const { t } = useWords();
   const [report, setReport] = useState<ReportView | null>(null);
   const [state, setState] = useState<
@@ -1658,7 +1660,10 @@ export function ReportScreen() {
                   {t("state.readNow")}
                 </button>
                 <Link className="rp-act" href="/intake?again=start">
-                  {t("state.answerMore")}
+                  {/* The name this has on the interview's closing card, with the menu's number. */}
+                  {nav?.open_questions
+                    ? intake("done.answer", { count: nav.open_questions, kind: "open" })
+                    : t("state.answerMore")}
                 </Link>
               </div>
             </>
