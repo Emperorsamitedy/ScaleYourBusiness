@@ -209,6 +209,14 @@ describe("prices in plain sight", () => {
     ]);
   });
 
+  it("a name cut short on the page is read whole from its link, when that is the same name", () => {
+    const row = (title: string) =>
+      `<ul><li><a href="/1" title="${title}">A Light in the ...</a> €51.77</li><li>Soumission €50.10</li></ul>`;
+    const first = (title: string) => shownProducts(row(title), AT, "EUR")[0]?.name;
+    expect(first("A Light in the Attic")).toBe("A Light in the Attic");
+    expect(first("See more")).not.toBe("See more");
+  });
+
   it("a bare $ is the business's own dollar, or no currency at all", () => {
     const html = "<ul><li>Flat white $4.50</li><li>Espresso $3.00</li></ul>";
     expect(shownProducts(html, AT, "CAD")[0]?.price).toEqual({

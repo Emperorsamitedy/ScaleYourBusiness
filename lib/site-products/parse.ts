@@ -360,6 +360,12 @@ export const visibleText = (html: string): string =>
   stripHtml(
     html
       .replace(/\s+/g, " ")
+      // "A Light in the ..." on a link whose title says the whole name.
+      .replace(
+        /<a\b[^>]*\stitle="([^"<>]{2,160})"[^>]*>\s*([^<>]*?)\s*(?:\.{3}|…|&hellip;)\s*<\/a>/gi,
+        (all, title: string, cut: string) =>
+          title.toLowerCase().startsWith(cut.toLowerCase()) ? `<a>${title}</a>` : all,
+      )
       .replace(/&euro;|&#0*8364;|&#x0*20ac;/gi, "€")
       .replace(/&pound;|&#0*163;|&#x0*a3;/gi, "£"),
   );
