@@ -1370,7 +1370,8 @@ button.ix-tile:disabled {
 
 .ix-readout {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* a long label wraps on a phone, so its value stays inside the card */
+  grid-template-columns: fit-content(65%) minmax(min-content, 1fr);
   gap: 10px 17px;
   align-items: baseline;
   margin: 0 0 17px;
