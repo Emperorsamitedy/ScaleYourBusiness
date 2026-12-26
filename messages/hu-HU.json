@@ -12096,7 +12096,7 @@
       "titleA": "Kezelje vállalkozása online jelenlétét"
     },
     "tour": {
-      "aria": "Termékbemutató: a ScaleX összekapcsolódik egy bolttal, elkészíti a ténylapját, talál egy szivárgást, és kijavítja, amint a tulajdonos igent mond",
+      "aria": "Termékbemutató: a ScaleX összekapcsolódik egy bolttal, elkészíti a ténylapját, megtalálja, mi viszi a pénzt, tervet dolgoz ki, és végrehajtja, amint a tulajdonos igent mond",
       "demo": "Bemutató adatok",
       "connections": "Összekapcsolt platformok",
       "readsOnly": "A ScaleX csak olvas",
@@ -12114,6 +12114,7 @@
         "facts": "Tények",
         "diagnosis": "Diagnózis",
         "finding": "Megállapítás",
+        "plan": "Terv",
         "yes": "Az Ön igenje"
       },
       "atStake": "havonta forog kockán",
@@ -12150,18 +12151,33 @@
       "medium": "Közepes",
       "low": "Alacsony"
     },
+    "plan": {
+      "source": "A saját rendeléseiből",
+      "title": "Az ajándékszettet hirdesse, ne a bögrét",
+      "needed": "Ennyi eladás fedezi ugyanazt a {spent} hirdetési költést",
+      "mug": "Mindennapi bögre, {price}",
+      "mugWhy": "Ma ezt árulja a veszteséges hirdetés",
+      "set": "Ajándékszett: kávékészlet és kis vázák, {price}",
+      "setWhy": "{orders} kávékészletes rendelésből {both} mellé vázát is vettek",
+      "foot": "Az előállítás után egy bögrén {mug}, a szetten {set} marad. Ez a fedezeti pont, nem előrejelzés."
+    },
     "decide": {
-      "waiting": "Döntés · Önre vár",
-      "pause": "A veszteséges hirdetési kampány szüneteltetése",
-      "whatChanges": "Mi változik",
-      "stops": "Ez az egy kampány nem költ tovább",
+      "count": "{count, plural, one {# döntés} other {# döntés}} · Önre vár",
+      "ad": "A bögre hirdetése",
+      "adHow": "Egy kattintással újraindítható",
+      "paused": "Szünetel",
+      "shop": "Az ajándékszett a Shopify-boltjában",
+      "shopHow": "Teljes áron. Egy kattintással levehető",
+      "newAd": "Új hirdetés a szettről",
+      "newAdHow": "Csak egy újabb igen után költ",
+      "built": "Kész, kikapcsolva",
+      "approveAll": "Jóváhagyás ({count})",
       "ifApprove": "Ha jóváhagyja",
-      "kept": "havonta kb. {amount} megmarad",
       "undo": "Visszavonás",
       "undoHow": "Egy kattintás, bármikor",
       "approve": "Jóváhagyás",
       "nothing": "Semmi sem fut, amíg Ön igent nem mond.",
-      "recorded": "Az Ön nevével rögzítve · könnyen visszavonható",
+      "recorded": "Az Ön nevével rögzítve",
       "stamp": "Jóváhagyva · rögzítve"
     },
     "s1": {
@@ -12203,7 +12219,6 @@
       "perMonth": "havonta",
       "cameBack": "Visszajött {amount}",
       "lost": "{spent} költésből {lost} elveszett",
-      "source": "A Meta saját adatai alapján, az elmúlt {days} napból.",
       "returns": "Egy hirdetési kampány {amount} összeget hoz vissza minden elköltött euróra",
       "aMonthLeaking": "havonta, elszivárog",
       "working": "{days} nap alatt {lost} veszteség × {month} ÷ {days} = havi {monthly}. A Meta saját adatai alapján."

@@ -12096,7 +12096,7 @@
       "titleA": "Gestione la presencia online de su negocio"
     },
     "tour": {
-      "aria": "Recorrido del producto: ScaleX se conecta a una tienda, crea su ficha de datos, encuentra una fuga y la arregla cuando el propietario dice que sí",
+      "aria": "Recorrido del producto: ScaleX se conecta a una tienda, crea su ficha de datos, encuentra lo que pierde dinero, prepara un plan y lo lleva a cabo cuando el propietario dice que sí",
       "demo": "Datos de demostración",
       "connections": "Plataformas conectadas",
       "readsOnly": "ScaleX solo lee",
@@ -12114,6 +12114,7 @@
         "facts": "Datos",
         "diagnosis": "Diagnóstico",
         "finding": "Hallazgo",
+        "plan": "Plan",
         "yes": "Su sí"
       },
       "atStake": "al mes en juego",
@@ -12150,18 +12151,33 @@
       "medium": "Media",
       "low": "Baja"
     },
+    "plan": {
+      "source": "De sus propios pedidos",
+      "title": "Anuncie el set de regalo, no la taza",
+      "needed": "Ventas necesarias para pagar los mismos {spent} de anuncios",
+      "mug": "Taza de diario, {price}",
+      "mugWhy": "Lo que vende hoy el anuncio que pierde dinero",
+      "set": "Set de regalo: set de café y jarrones pequeños, {price}",
+      "setWhy": "{both} de {orders} pedidos del set de café ya incluían los jarrones",
+      "foot": "Descontado el coste de fabricación, una taza deja {mug} y el set {set}. Es el punto de equilibrio, no una previsión."
+    },
     "decide": {
-      "waiting": "Decisión · le espera",
-      "pause": "Pausar la campaña de anuncios que pierde dinero",
-      "whatChanges": "Qué cambia",
-      "stops": "Esa campaña deja de gastar",
+      "count": "{count, plural, one {# decisión} many {# decisiones} other {# decisiones}} · a la espera de usted",
+      "ad": "El anuncio de la taza",
+      "adHow": "Un clic lo vuelve a activar",
+      "paused": "En pausa",
+      "shop": "El set de regalo, en su tienda Shopify",
+      "shopHow": "Precio completo. Un clic lo retira",
+      "newAd": "Un anuncio nuevo para el set",
+      "newAdHow": "Solo gasta después de otro sí",
+      "built": "Listo, desactivado",
+      "approveAll": "Aprobar {count}",
       "ifApprove": "Si da su aprobación",
-      "kept": "unos {amount} al mes conservados",
       "undo": "Deshacer",
       "undoHow": "Un clic, en cualquier momento",
       "approve": "Aprobar",
       "nothing": "Nada se ejecuta hasta que usted diga que sí.",
-      "recorded": "Registrado con su nombre · fácil de deshacer",
+      "recorded": "Registrado con su nombre",
       "stamp": "Aprobado · registrado"
     },
     "s1": {
@@ -12203,7 +12219,6 @@
       "perMonth": "al mes",
       "cameBack": "Volvieron {amount}",
       "lost": "Perdidos {lost} de {spent} gastados",
-      "source": "Según las propias cifras de Meta de los últimos {days} días.",
       "returns": "Una campaña de anuncios devuelve {amount} por cada euro gastado",
       "aMonthLeaking": "al mes, en fuga",
       "working": "{lost} perdidos en {days} días × {month} ÷ {days} = {monthly} al mes. Según las propias cifras de Meta."

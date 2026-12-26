@@ -12096,7 +12096,7 @@
       "titleA": "Führen Sie den Online-Auftritt Ihres Unternehmens"
     },
     "tour": {
-      "aria": "Produkttour: ScaleX verbindet sich mit einem Shop, erstellt das Faktenblatt, findet ein Leck und behebt es, sobald der Inhaber Ja sagt",
+      "aria": "Produkttour: ScaleX verbindet sich mit einem Shop, erstellt das Faktenblatt, findet, was Geld verliert, arbeitet einen Plan aus und führt ihn aus, sobald der Inhaber Ja sagt",
       "demo": "Demodaten",
       "connections": "Verbundene Plattformen",
       "readsOnly": "ScaleX liest nur",
@@ -12114,6 +12114,7 @@
         "facts": "Fakten",
         "diagnosis": "Diagnose",
         "finding": "Befund",
+        "plan": "Plan",
         "yes": "Ihr Ja"
       },
       "atStake": "im Monat auf dem Spiel",
@@ -12150,18 +12151,33 @@
       "medium": "Mittel",
       "low": "Niedrig"
     },
+    "plan": {
+      "source": "Aus Ihren eigenen Bestellungen",
+      "title": "Bewerben Sie das Geschenkset, nicht die Tasse",
+      "needed": "So viele Verkäufe decken dieselben {spent} Werbekosten",
+      "mug": "Alltagstasse, {price}",
+      "mugWhy": "Dafür wirbt die Anzeige, die Geld verliert",
+      "set": "Geschenkset: Kaffeeset und kleine Vasen, {price}",
+      "setWhy": "Bei {both} von {orders} Kaffeeset-Bestellungen waren die Vasen schon dabei",
+      "foot": "Nach den Herstellungskosten bleiben von einer Tasse {mug}, vom Set {set}. Das ist die Gewinnschwelle, keine Prognose."
+    },
     "decide": {
-      "waiting": "Entscheidung · wartet auf Sie",
-      "pause": "Die Werbekampagne pausieren, die Geld verliert",
-      "whatChanges": "Was sich ändert",
-      "stops": "Diese eine Kampagne gibt nichts mehr aus",
+      "count": "{count, plural, one {# Entscheidung wartet} other {# Entscheidungen warten}} auf Sie",
+      "ad": "Die Anzeige für die Tasse",
+      "adHow": "Ein Klick schaltet sie wieder ein",
+      "paused": "Pausiert",
+      "shop": "Das Geschenkset in Ihrem Shopify-Shop",
+      "shopHow": "Voller Preis. Ein Klick nimmt es wieder heraus",
+      "newAd": "Eine neue Anzeige für das Set",
+      "newAdHow": "Gibt erst nach einem weiteren Ja Geld aus",
+      "built": "Fertig, ausgeschaltet",
+      "approveAll": "{count} freigeben",
       "ifApprove": "Wenn Sie freigeben",
-      "kept": "rund {amount} im Monat behalten",
       "undo": "Rückgängig",
       "undoHow": "Ein Klick, jederzeit",
       "approve": "Freigeben",
       "nothing": "Nichts läuft, bevor Sie Ja sagen.",
-      "recorded": "Mit Ihrem Namen festgehalten · leicht rückgängig zu machen",
+      "recorded": "Mit Ihrem Namen festgehalten",
       "stamp": "Freigegeben · festgehalten"
     },
     "s1": {
@@ -12203,7 +12219,6 @@
       "perMonth": "im Monat",
       "cameBack": "Zurückgekommen {amount}",
       "lost": "{lost} von {spent} Ausgaben verloren",
-      "source": "Aus Metas eigenen Zahlen der letzten {days} Tage.",
       "returns": "Eine Werbekampagne bringt {amount} für jeden ausgegebenen Euro zurück",
       "aMonthLeaking": "im Monat, läuft aus",
       "working": "{lost} Verlust in {days} Tagen × {month} ÷ {days} = {monthly} im Monat. Aus Metas eigenen Zahlen."

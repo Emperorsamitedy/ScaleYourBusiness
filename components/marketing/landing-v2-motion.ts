@@ -47,8 +47,8 @@ export interface MotionWords {
   aMonth: (low_minor: number, high_minor: number) => string;
   dayOf: (day: number) => string;
   money: (amount_minor: number) => string;
-  /** An amount lost, with its minus; nothing lost is a plain zero. */
-  loss: (amount_minor: number) => string;
+  /** A count of sales, on the tour's plan. */
+  sales: (count: number) => string;
   range: (low_minor: number, high_minor: number) => string;
   /** The margin, a percent with one decimal. */
   margin: (pct: number) => string;
@@ -220,23 +220,28 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       meter.style.width = `${(part(k, 0.05, 0.62) * 100).toFixed(1)}%`;
     };
 
-    // Finding: the spend fills up with what came back; the rest runs out as the month's loss.
-    const lossNum = one("tourLoss");
-    const backBar = one("tourBack");
-    const lostBar = one("tourLost");
-    const share = (n: HTMLElement) => parseFloat(n.style.getPropertyValue("--w")) || 0;
-    const lossMinor = scanLeaks().find((l) => l.key === "ads")?.high_minor ?? 0;
-    const finding = (k: number) => {
-      const came = settle(part(k, 0.16, 0.42));
-      const gone = settle(part(k, 0.4, 0.68));
-      backBar.style.width = `${(share(backBar) * came).toFixed(2)}%`;
-      lostBar.style.width = `${(share(lostBar) * gone).toFixed(2)}%`;
-      lossNum.textContent = w.loss(Math.round((lossMinor / 100) * gone) * 100); // not money: a figure counting up
-      one("tourCame").style.opacity = String(part(k, 0.3, 0.42));
-      one("tourGone").style.opacity = String(part(k, 0.56, 0.68));
+    // Plan: the sales that pay for the ads land one by one: the losing ad's item first, then the few gift sets.
+    const covers = all(".cover").map((row, i) => ({
+      figure: row.querySelector<HTMLElement>(".ink"),
+      marks: Array.from(row.querySelectorAll<HTMLElement>(".marks i")),
+      from: i === 0 ? 0.14 : 0.42,
+      to: i === 0 ? 0.38 : 0.5,
+    }));
+    const plan = (k: number) => {
+      for (const c of covers) {
+        const q = part(k, c.from, c.to);
+        c.marks.forEach((m, i) => {
+          m.style.opacity = leakShown(q, i, c.marks.length).toFixed(3);
+        });
+        const n = Math.floor(q * c.marks.length);
+        if (!c.figure) continue;
+        c.figure.textContent = w.sales(n);
+        c.figure.style.opacity = n > 0 ? "1" : "0";
+      }
+      ink("tourCover", k, 0.5);
     };
 
-    // Your yes: the pointer reaches Approve and presses; the yes is recorded, and what it keeps is inked.
+    // Your yes: the pointer reaches Approve and presses; the yes is recorded, and the set's price is inked.
     const btn = one("tourBtn");
     const yes = (k: number) => {
       const way = part(k, 0.3, 0.54);
@@ -251,10 +256,10 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       scenes[4]?.classList.toggle("is-done", done);
       show("tourWaits", !done);
       show("tourSaved", done);
-      ink("tourKept", k, 0.62);
+      ink("tourSet", k, 0.62);
     };
 
-    const acts = [connect, facts, diagnosis, finding, yes];
+    const acts = [connect, facts, diagnosis, plan, yes];
     const draw = (i: number, k: number) => {
       landed[i]?.forEach(({ node, from }) => {
         const r = settle(part(k, from, from + 0.14));

@@ -12096,7 +12096,7 @@
       "titleA": "Gérez la présence en ligne de votre entreprise"
     },
     "tour": {
-      "aria": "Visite du produit : ScaleX se connecte à une boutique, construit sa fiche des faits, trouve une fuite et la corrige quand le propriétaire dit oui",
+      "aria": "Visite du produit : ScaleX se connecte à une boutique, construit sa fiche des faits, trouve ce qui perd de l’argent, prépare un plan et l’exécute quand le propriétaire dit oui",
       "demo": "Données de démonstration",
       "connections": "Plateformes connectées",
       "readsOnly": "ScaleX ne fait que lire",
@@ -12114,6 +12114,7 @@
         "facts": "Faits",
         "diagnosis": "Diagnostic",
         "finding": "Constat",
+        "plan": "Plan",
         "yes": "Votre oui"
       },
       "atStake": "par mois en jeu",
@@ -12150,18 +12151,33 @@
       "medium": "Moyenne",
       "low": "Faible"
     },
+    "plan": {
+      "source": "D’après vos propres commandes",
+      "title": "Faites la publicité du coffret cadeau, pas de la tasse",
+      "needed": "Ventes nécessaires pour payer les mêmes {spent} de publicité",
+      "mug": "Tasse de tous les jours, {price}",
+      "mugWhy": "Ce que vend aujourd’hui la publicité à perte",
+      "set": "Coffret cadeau : service à café et petits vases, {price}",
+      "setWhy": "{both} des {orders} commandes du service à café comprenaient déjà les vases",
+      "foot": "Une fois fabriquée, une tasse laisse {mug} et le coffret {set}. C’est le seuil de rentabilité, pas une prévision."
+    },
     "decide": {
-      "waiting": "Décision · en attente de vous",
-      "pause": "Mettre en pause la campagne publicitaire qui perd de l’argent",
-      "whatChanges": "Ce qui change",
-      "stops": "Cette campagne cesse de dépenser",
+      "count": "{count, plural, one {# décision} many {# décisions} other {# décisions}} · en attente de vous",
+      "ad": "La publicité de la tasse",
+      "adHow": "Un clic la relance",
+      "paused": "En pause",
+      "shop": "Le coffret cadeau, dans votre boutique Shopify",
+      "shopHow": "Prix plein. Un clic le retire",
+      "newAd": "Une nouvelle publicité pour le coffret",
+      "newAdHow": "Ne dépense qu’après un autre oui",
+      "built": "Prête, désactivée",
+      "approveAll": "Valider {count}",
       "ifApprove": "Si vous validez",
-      "kept": "environ {amount} par mois conservés",
       "undo": "Annuler",
       "undoHow": "Un clic, à tout moment",
       "approve": "Valider",
       "nothing": "Rien ne s’exécute tant que vous n’avez pas dit oui.",
-      "recorded": "Enregistré à votre nom · facile à annuler",
+      "recorded": "Enregistré à votre nom",
       "stamp": "Validé · enregistré"
     },
     "s1": {
@@ -12203,7 +12219,6 @@
       "perMonth": "par mois",
       "cameBack": "Revenu {amount}",
       "lost": "{lost} perdus sur {spent} dépensés",
-      "source": "D’après les chiffres de Meta sur les {days} derniers jours.",
       "returns": "Une campagne publicitaire rapporte {amount} pour chaque euro dépensé",
       "aMonthLeaking": "par mois, en fuite",
       "working": "{lost} perdus en {days} jours × {month} ÷ {days} = {monthly} par mois. D’après les chiffres de Meta."

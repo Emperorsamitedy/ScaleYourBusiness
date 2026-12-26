@@ -12096,7 +12096,7 @@
       "titleA": "管理您企业的线上形象"
     },
     "tour": {
-      "aria": "产品导览：ScaleX 连接一家店铺，建立它的事实表，发现一处流失，并在所有者同意后修正它",
+      "aria": "产品导览：ScaleX 连接一家店铺，建立它的事实表，找出亏钱的地方，制定方案，并在所有者同意后执行",
       "demo": "演示数据",
       "connections": "已连接的平台",
       "readsOnly": "ScaleX 只读取",
@@ -12114,6 +12114,7 @@
         "facts": "事实",
         "diagnosis": "诊断",
         "finding": "发现",
+        "plan": "方案",
         "yes": "您的同意"
       },
       "atStake": "每月面临风险",
@@ -12150,18 +12151,33 @@
       "medium": "中",
       "low": "低"
     },
+    "plan": {
+      "source": "来自您自己的订单",
+      "title": "推广礼品套装，而不是杯子",
+      "needed": "收回同样 {spent} 广告费所需的销量",
+      "mug": "日常杯子，{price}",
+      "mugWhy": "亏损广告目前在卖的商品",
+      "set": "礼品套装：咖啡套装和小花瓶，{price}",
+      "setWhy": "{orders} 个咖啡套装订单中，有 {both} 个已同时买了花瓶",
+      "foot": "扣除制作成本后，一只杯子剩 {mug}，一套剩 {set}。这是盈亏平衡点，不是预测。"
+    },
     "decide": {
-      "waiting": "决定 · 等待您处理",
-      "pause": "暂停亏损的营销活动",
-      "whatChanges": "会改变什么",
-      "stops": "这项营销活动停止花钱",
+      "count": "{count, plural, other {# 项决定}} · 等待您处理",
+      "ad": "杯子的广告",
+      "adHow": "一键即可重新开启",
+      "paused": "已暂停",
+      "shop": "礼品套装，上架到您的 Shopify 店铺",
+      "shopHow": "全价。一键即可下架",
+      "newAd": "套装的新广告",
+      "newAdHow": "您再次同意后才会花钱",
+      "built": "已做好，未开启",
+      "approveAll": "批准 {count} 项",
       "ifApprove": "如果您批准",
-      "kept": "每月约留住 {amount}",
       "undo": "撤销",
       "undoHow": "一键即可，随时可撤",
       "approve": "批准",
       "nothing": "在您同意之前，什么都不会执行。",
-      "recorded": "已以您的名义记录 · 可轻松撤销",
+      "recorded": "已以您的名义记录",
       "stamp": "已批准 · 已记录"
     },
     "s1": {
@@ -12203,7 +12219,6 @@
       "perMonth": "每月",
       "cameBack": "收回 {amount}",
       "lost": "花费 {spent}，损失 {lost}",
-      "source": "依据 Meta 自己过去 {days} 天的数据。",
       "returns": "一项营销活动每花一欧元只收回 {amount}",
       "aMonthLeaking": "每月流失",
       "working": "{days} 天损失 {lost} × {month} ÷ {days} = 每月 {monthly}。依据 Meta 自己的数据。"

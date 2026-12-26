@@ -33,7 +33,15 @@ export const V2 = {
   ad: { spent_minor: 41_951, back_minor: 33_077, days: 14 },
   /** A month, for turning a 14-day loss into a monthly one. */
   monthDays: 30,
-  mug: { now_minor: 3_400, risePct: 8 },
+  /** What the campaign advertises. Prices and costs here and in `set` are those of scripts/seed-demo-data.ts. */
+  mug: { now_minor: 3_400, cost_minor: 980, risePct: 8 },
+  /** The gift set the plan advertises instead: two items, and how many of the coffee set's orders held both. */
+  set: {
+    coffee: { price_minor: 11_800, cost_minor: 3_800 },
+    vases: { price_minor: 4_800, cost_minor: 1_100 },
+    orders: 480,
+    both: 168,
+  },
   decideBy: "2026-11-28",
   ledger: { onRecord: 5, lastDay: "2026-11-12", waiting: 1 },
   forecast: {
@@ -93,6 +101,27 @@ export function adSplitPct(): { back: number; lost: number } {
 /** The mug's price after the proposed rise, to the cent. */
 export function mugAfter_minor(): number {
   return scaleMinorBy(V2.mug.now_minor, 100 + V2.mug.risePct, 100);
+}
+
+/** What one mug leaves after making it. */
+export function mugLeaves_minor(): number {
+  return V2.mug.now_minor - V2.mug.cost_minor;
+}
+
+/** The gift set's price: its two items' own prices, no discount. */
+export function setPrice_minor(): number {
+  return V2.set.coffee.price_minor + V2.set.vases.price_minor;
+}
+
+/** What one gift set leaves after making both items. */
+export function setLeaves_minor(): number {
+  return setPrice_minor() - V2.set.coffee.cost_minor - V2.set.vases.cost_minor;
+}
+
+/** How many sales pay for `spend_minor`, each leaving `leaves_minor`; null when a sale leaves nothing. */
+export function salesToCover(spend_minor: number, leaves_minor: number): number | null {
+  if (leaves_minor <= 0) return null;
+  return roundMinorTo(spend_minor, leaves_minor, "up") / leaves_minor; // not money: a count of sales, exact
 }
 
 export type Severity = "high" | "medium" | "low";
