@@ -69,6 +69,7 @@ export function EntryForm(p: EntryFormProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const siteKey = useRef("");
+  const shownFaults = useRef(0);
 
   const address = noSite ? "" : site.trim();
   const questions = p.questions[sector] ?? [];
@@ -101,10 +102,18 @@ export function EntryForm(p: EntryFormProps) {
     else heading.current?.focus();
   }, [step]);
   useEffect(() => {
-    if (Object.keys(faults).length > 0) {
+    // Only when they are first shown: one being put right leaves the focus where it is.
+    if (Object.keys(faults).length > shownFaults.current) {
       form.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
     }
+    shownFaults.current = Object.keys(faults).length;
   }, [faults]);
+
+  /** A field that is being put right stops saying it is wrong. */
+  const clear = (k: string) =>
+    setFaults((all) =>
+      k in all ? Object.fromEntries(Object.entries(all).filter(([at]) => at !== k)) : all,
+    );
 
   /** Read the website once for this address and kind of business; the result shows without it. */
   async function readSite() {
@@ -132,6 +141,7 @@ export function EntryForm(p: EntryFormProps) {
     if (sector === "") wrong.sector = "blank";
     if (country === "") wrong.country = "blank";
     if (address !== "" && !looksLikeAddress(address)) wrong.site = "site";
+    shownFaults.current = 0;
     if (Object.keys(wrong).length > 0) return setFaults(wrong);
     void readSite();
     go("figures");
@@ -165,7 +175,6 @@ export function EntryForm(p: EntryFormProps) {
     if (words.current === locale) return;
     words.current = locale;
     if (step === "result") void show();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the language changes
   }, [locale]);
 
   /** Keep this result and return its token; pressed again, the same one. */
@@ -308,7 +317,15 @@ export function EntryForm(p: EntryFormProps) {
         <label className="ax-label" htmlFor={box.id}>
           {tr(`q.${k}`)}
         </label>
-        <select className="ax-input" value={value} onChange={(e) => set(e.target.value)} {...box}>
+        <select
+          className="ax-input"
+          value={value}
+          onChange={(e) => {
+            set(e.target.value);
+            clear(k);
+          }}
+          {...box}
+        >
           <option value="">{tr("pick")}</option>
           {options.map((o) => (
             <option key={o.value} value={o.value}>
@@ -327,7 +344,7 @@ export function EntryForm(p: EntryFormProps) {
         checked={on}
         onChange={(e) => {
           set(e.target.checked);
-          setFaults(({ [k]: _, ...rest }) => rest);
+          clear(k);
         }}
       />
       <span>{label}</span>
@@ -336,7 +353,7 @@ export function EntryForm(p: EntryFormProps) {
   const box = (k: string, kind: "count" | "money") => {
     const thousand = num(unit === "Ft" || unit === "HUF" ? 120_000 : 1_200, 0, locale);
     const { box, line } = faultOf(k, {
-      blank: tr("fault.figure"),
+      blank: tr(kind === "count" ? "fault.count" : "fault.figure"),
       unreadable: kind === "count" ? tr("fault.count") : tr("fault.amount", { example: thousand }),
     });
     return (
@@ -352,7 +369,10 @@ export function EntryForm(p: EntryFormProps) {
             autoComplete="off"
             value={unknown[k] ? "" : (typed[k] ?? "")}
             disabled={unknown[k]}
-            onChange={(e) => setTyped((all) => ({ ...all, [k]: e.target.value }))}
+            onChange={(e) => {
+              setTyped((all) => ({ ...all, [k]: e.target.value }));
+              clear(k);
+            }}
             {...box}
           />
           {kind === "money" && <span className="ck-unit">{unit}</span>}
@@ -399,7 +419,10 @@ export function EntryForm(p: EntryFormProps) {
             maxLength={300}
             value={noSite ? "" : site}
             disabled={noSite}
-            onChange={(e) => setSite(e.target.value)}
+            onChange={(e) => {
+              setSite(e.target.value);
+              clear("site");
+            }}
             {...at.box}
           />
           {at.line}
@@ -434,7 +457,10 @@ export function EntryForm(p: EntryFormProps) {
           inputMode="numeric"
           autoComplete="off"
           value={employees}
-          onChange={(e) => setEmployees(e.target.value)}
+          onChange={(e) => {
+            setEmployees(e.target.value);
+            clear("employees");
+          }}
           {...people.box}
         />
         {people.line}

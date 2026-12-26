@@ -429,7 +429,7 @@ export async function readSite(args: {
   // A page that is drawn by its scripts has next to no words of its own.
   if (
     facts.length === 0 &&
-    visibleText(page.html).length < SITE_SPEC.min_page_chars &&
+    visibleText(page.html).length < SITE_SPEC.built_below_chars &&
     /<script\b/i.test(page.html)
   ) {
     return { status: "failed", host, why: "built" };

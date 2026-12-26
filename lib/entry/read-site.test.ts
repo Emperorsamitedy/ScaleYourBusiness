@@ -264,6 +264,13 @@ describe("when it can't be read", () => {
     expect(await why({ [at]: { html } })).toBe("built");
   });
 
+  it("a short page that merely runs a script was read, and isn't called unreadable", async () => {
+    const html = `<html><head><meta name="viewport" content="w"></head><body><p>${"Szia, ez egy rövid oldal. ".repeat(5)}</p><script src="s.js"></script></body></html>`;
+    const r = await read({ [at]: { html } });
+    expect(codes(r)).toEqual([]);
+    expect(r).toMatchObject({ pages: 1, looked: ["noindex", "insecure", "no_viewport"] });
+  });
+
   it("robots.txt and a refusal are respected", async () => {
     const robots = {
       html: "User-agent: *\nDisallow: /",

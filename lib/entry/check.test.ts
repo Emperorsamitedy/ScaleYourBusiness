@@ -6,9 +6,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import { LOCALES } from "../i18n/locales";
+import type { CheckError } from "./check";
 import {
   BUSINESS_TYPES,
-  CheckError,
   checkAnswers,
   currencyOfCountry,
   groupOf,

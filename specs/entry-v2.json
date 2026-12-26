@@ -79,6 +79,7 @@
     "hop_timeout_ms": 5000,
     "total_ms": 12000,
     "min_page_chars": 400,
+    "built_below_chars": 80,
     "max_facts": 3,
     "max_prices": 3,
     "limits": { "per_visitor_hour": 8, "per_site_hour": 6, "per_day": 1500 },
