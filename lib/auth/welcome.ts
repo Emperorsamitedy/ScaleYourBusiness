@@ -73,7 +73,7 @@ export async function sendWelcome(
     const origin = appUrl()?.replace(/\/+$/, "");
     if (!ownerEmailConfigured() || !origin) return done("not_configured");
     const locale = personLocale(person.language, person);
-    const next = (false as boolean) && person.profile_id
+    const next = person.profile_id
       ? welcomeNext(await journeyFor(person.account_id, person.profile_id))
       : "next";
     const content = welcomeEmailContent(

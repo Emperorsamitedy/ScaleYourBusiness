@@ -16,7 +16,6 @@ import {
   mandateEmailContent,
   welcomeEmailContent,
 } from "../lib/auth/email-content";
-import "../lib/auth/welcome";
 import { escapeHtml } from "../lib/email/layout";
 import type { AppLocale } from "../lib/i18n/locales";
 import { wordsFor } from "../lib/i18n/recipient";
