@@ -161,7 +161,7 @@ are about are live, so 71, 72, 77 to 81 and 83 to 85 start now; 73 to 76 start o
 - [~] 79. "Send a test" becomes "Send a test notification"
 - [~] 80. The hours without notifications (21:00 and 08:00) can be set
 - [~] 81. "Email me a warning when:" with the list straight under it; "You get one when:" goes
-- [ ] 82. SMS instead of WhatsApp? Costs looked up (below); their decision
+- [x] 82. SMS instead of WhatsApp? Costs looked up (below). The owner, 26 December: "Keep WhatsApp". No SMS
 - [~] 83. Partner console above Plan and billing in the left menu
 - [~] 84. No "Don't remind me" on the fact sheet
 - [~] 85. The "not sure" answers listed on the fact sheet, between "Connect what you use" and "Everything Lex knows"
