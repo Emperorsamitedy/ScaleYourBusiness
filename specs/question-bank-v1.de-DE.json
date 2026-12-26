@@ -1,7 +1,7 @@
 {
-  "about": "German words for question bank 1.13.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "German words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.13.0",
+  "bank_version": "1.14.0",
   "questions": {
     "1.1": {
       "prompt": "Wie heißt das Unternehmen?",
@@ -171,7 +171,7 @@
     },
     "1.4.1.3": {
       "prompt": "Wer liefert Ihnen Ihre Produkte oder das Material, aus dem Sie sie herstellen?",
-      "help_text": "Alle Firmen und Personen, bei denen Sie Ware oder Material einkaufen, je eine Zeile. Beginnen Sie mit denen, ohne die bei Ihnen nichts geht. Internetanbieter, Steuerberater und Vermieter gehören nicht hierher."
+      "help_text": "Alle Firmen und Personen, bei denen Sie Ware oder Material einkaufen, je eine Zeile; beginnen Sie mit denen, ohne die nichts geht. Internetanbieter, Steuerberater und Vermieter gehören nicht hierher. Kaufen Sie bei niemandem ein, wählen Sie „Keine“."
     },
     "1.4.1.4": {
       "prompt": "Stellt das Unternehmen Produkte selbst her oder passt es sie selbst an?",
@@ -343,23 +343,23 @@
       "help_text": "Ihr Gefühl genügt. Ein Anhaltspunkt: Sagt fast nie jemand Nein, sind die Preise vielleicht zu niedrig, und springen viele ab, sobald sie den Preis hören, sind sie vielleicht zu hoch."
     },
     "5.1": {
-      "prompt": "Was zahlt das Unternehmen jeden Monat, unabhängig von den Verkäufen?",
-      "help_text": "Alles, was Sie auch in einem Monat ganz ohne Verkäufe zahlen müssten, je eine Zeile: Miete, Gehälter, Software, Versicherungen, Kredite, Abos. Was nur einmal im Jahr fällig ist, tragen Sie auch ein und wählen dazu, wie oft. Ware zum Weiterverkauf gehört nicht hierher."
+      "prompt": "Was zahlt das Unternehmen jeden Monat, auch wenn es nichts verkauft?",
+      "help_text": "Je eine Zeile: Miete, Gehälter, Software, Versicherungen, Kreditraten, Abos. Was nur einmal im Jahr fällig ist, tragen Sie auch ein und wählen dazu, wie oft. Ware zum Weiterverkauf gehört nicht hierher; haben Sie keine solchen Kosten, wählen Sie „Keine“."
     },
     "5.2": {
-      "prompt": "Welche Kosten steigen, wenn Sie mehr verkaufen, abgesehen von dem, was jedes Produkt oder jede Dienstleistung Sie kostet, zum Beispiel Kartengebühren oder Verpackung?",
-      "help_text": "Kosten, die bei jedem Verkauf anfallen: Kartengebühr, Karton, Porto, Verkaufsprovision. Für eine Gebühr in Prozent nutzen Sie das Feld für den Anteil am Verkauf. Was Sie schon bei den Kosten des Produkts angegeben haben, lassen Sie weg."
+      "prompt": "Was zahlen Sie sonst noch bei jedem Verkauf, zum Beispiel Kartengebühren, Verpackung oder Porto?",
+      "help_text": "Nur was mit einem Verkauf anfällt und noch nicht in den Kosten steckt, die Sie beim Produkt oder bei der Dienstleistung angegeben haben. Für eine Gebühr in Prozent nutzen Sie das Feld für den Anteil am Verkauf. Gibt es so etwas nicht, wählen Sie „Keine“."
     },
     "5.3a": {
-      "prompt": "Wie viel Prozent bleiben von jedem Verkauf übrig, nachdem die direkten Kosten des Verkauften abgezogen sind?",
+      "prompt": "Von je 100, die Sie einnehmen: Wie viel bleibt übrig, wenn das Verkaufte bezahlt ist?",
       "help_text": "Das ist Ihre Bruttomarge: was nach Abzug der Ware oder der Arbeit selbst übrig bleibt, noch vor Miete und anderen festen Kosten. Verkaufen Sie etwas für 100 und es hat Sie 60 gekostet, tragen Sie 40 ein. Haben Sie das nie ausgerechnet, wählen Sie „Nicht sicher“."
     },
     "5.3b": {
-      "prompt": "Ist das Geld manchmal knapp, oder zahlen Kunden zu spät?",
-      "help_text": "Ja, wenn manchmal nicht genug auf dem Konto ist, um eine Rechnung pünktlich zu bezahlen, oder wenn Sie oft auf Geld von Kunden warten. Das kommt auch bei Unternehmen vor, die Gewinn machen. Ein einziges Mal in vielen Jahren zählt nicht."
+      "prompt": "Fehlt manchmal das Geld, um Rechnungen zu bezahlen?",
+      "help_text": "Ja, wenn manchmal nicht genug auf dem Konto ist, um eine Rechnung pünktlich zu bezahlen, zum Beispiel weil Kunden zu spät zahlen. Das kommt auch bei Unternehmen vor, die Gewinn machen. Ein einziges Mal in vielen Jahren zählt nicht."
     },
     "5.3c": {
-      "prompt": "Wie viel muss das Unternehmen noch zurückzahlen, zum Beispiel an Darlehen, Krediten oder Investorengeld?",
+      "prompt": "Wie viel muss das Unternehmen noch an Krediten zurückzahlen?",
       "help_text": "Der gesamte Betrag, der noch offen ist, nicht die Monatsrate. Dazu gehören Kredite, ein genutzter Kreditrahmen, auf Kredit gekaufter Warenbestand und Investorengeld, das Sie zurückzahlen müssen. Haben Sie keine Schulden, tragen Sie 0 ein."
     },
     "5.3d": {
@@ -404,7 +404,7 @@
     },
     "6.2": {
       "prompt": "Welche klar unterschiedlichen Arten von Kunden bedienen Sie oder möchten Sie bedienen, falls es solche gibt?",
-      "help_text": "Gruppen, die Unterschiedliches kaufen oder aus unterschiedlichen Gründen, je eine Zeile. Bei einem Friseur zum Beispiel „Bräute“ und „Stammkunden, die jede Woche kommen“. Sind sich Ihre Kunden alle recht ähnlich, genügt eine Zeile."
+      "help_text": "Gruppen, die Unterschiedliches kaufen oder aus unterschiedlichen Gründen, je eine Zeile. Bei einem Friseur zum Beispiel „Bräute“ und „Stammkunden, die jede Woche kommen“. Sind sich Ihre Kunden alle recht ähnlich, wählen Sie „Keine“."
     },
     "6.3a": {
       "prompt": "Wie finden Kunden Sie normalerweise?",
@@ -463,8 +463,8 @@
       "help_text": "Das ist eine Obergrenze, kein Ziel: Sie müssen das Geld nicht ausgeben. ScaleX schlägt nie vor, ein Werbebudget über diesen Betrag hinaus zu erhöhen."
     },
     "8.1b": {
-      "prompt": "Auf welchen Plattformen werben Sie, oder haben Sie früher geworben?",
-      "help_text": "Wählen Sie alles, wofür Sie jetzt oder früher Werbung bezahlt haben. Kostenloses aus der Liste zählt auch, wenn Sie daran gearbeitet haben, zum Beispiel „SEO“ (bei Google gefunden werden, ohne zu bezahlen) oder „Organische Social-Media-Beiträge“ (Ihre eigenen Beiträge)."
+      "prompt": "Wo bezahlen Sie für Werbung, oder haben es früher getan?",
+      "help_text": "Alle Orte, an denen Sie dafür bezahlen oder bezahlt haben, gesehen zu werden. Was Sie selbst kostenlos posten, zählt hier nicht. Betreut jemand Ihre Anzeigen, wählen Sie, wo die Anzeigen erscheinen."
     },
     "8.1c": {
       "prompt": "Was kostet Sie ein Verkauf über Werbung ungefähr?",
@@ -480,7 +480,7 @@
     },
     "8.1f": {
       "prompt": "Wie oft posten Sie?",
-      "help_text": "Wie oft Sie in den letzten zwei oder drei Monaten wirklich etwas gepostet haben, nicht was Sie sich vorgenommen hatten. Zählen Sie alle Ihre Kanäle zusammen. „Unregelmäßig“ heißt, mal mehrere Beiträge kurz hintereinander und dann länger nichts."
+      "help_text": "Wie oft Sie in den letzten zwei oder drei Monaten wirklich etwas gepostet haben, nicht was Sie sich vorgenommen hatten. Zählen Sie alle Ihre Kanäle zusammen. „Ab und zu“ heißt, mal mehrere Beiträge kurz hintereinander und dann länger nichts."
     },
     "8.1g": {
       "prompt": "Welcher Ihrer Beiträge kam bisher am besten an?",
@@ -499,7 +499,7 @@
       "help_text": "Was Sie einem Kunden sagen würden, der sich gerade auch woanders umsieht. Es soll stimmen und Sie müssen es halten können, zum Beispiel „Wir kommen noch am selben Tag, sonst zahlen Sie nichts“. Ein Werbespruch muss es nicht sein."
     },
     "8.2c": {
-      "prompt": "Was sollen Kunden bei Ihrer Marke empfinden?",
+      "prompt": "Welches Gefühl sollen Ihre Beiträge und Bilder vermitteln?",
       "help_text": "Welches Gefühl soll hängen bleiben? Ein paar Worte genügen, zum Beispiel „ruhig und sicher“ oder „locker, nicht so ernst“. Danach richtet sich, wie Ihre Texte klingen und Ihre Bilder aussehen."
     },
     "8.2d": {
@@ -650,11 +650,11 @@
     },
     "12.1": {
       "prompt": "Wer sind Ihre wichtigsten Wettbewerber?",
-      "help_text": "Zu wem würden Ihre Kunden gehen, wenn es Sie nicht gäbe? Das kann ein großes Geschäft, jemand, der allein arbeitet, oder eine Website sein, je eine Zeile. Namen und Links genügen für den Anfang, den Rest recherchiere ich."
+      "help_text": "Zu wem würden Ihre Kunden gehen, wenn es Sie nicht gäbe? Das kann ein großes Geschäft, jemand, der allein arbeitet, oder eine Website sein, je eine Zeile; Namen und Links genügen für den Anfang, den Rest recherchiere ich. Gibt es wirklich niemanden, wählen Sie „Keine“."
     },
     "12.2a": {
-      "prompt": "Was unterscheidet Sie von Ihren Wettbewerbern?",
-      "help_text": "Was bekommt ein Kunde bei Ihnen, das er bei den anderen nicht bekommt? Es sollte etwas sein, das ihm auffällt, zum Beispiel „bis Mitternacht geöffnet“ oder „wir bauen es auch ein“. „Gute Qualität“ sagen alle, also sagen Sie, was genau daran gut ist."
+      "prompt": "Was bekommen Kunden bei Ihnen, das sie anderswo nicht bekommen?",
+      "help_text": "Es sollte etwas sein, das ihnen auffällt, zum Beispiel „bis Mitternacht geöffnet“ oder „wir bauen es auch ein“. „Gute Qualität“ sagen alle, also sagen Sie, was genau daran gut ist."
     },
     "12.2b": {
       "prompt": "Womit können Sie belegen, was Sie anders macht, zum Beispiel mit Bewertungen, Ergebnissen oder Zahlen?",
@@ -828,15 +828,14 @@
     "cost_item": {
       "label": "Kostenposten",
       "fields": {
-        "category": "Kategorie",
-        "label": "Was ist es?",
+        "category": "Wofür?",
+        "label": "Ihr eigener Name dafür",
         "amount": "Betrag",
         "cadence": "Wie oft?",
         "share_of_sale": "Oder ein Anteil an jedem Verkauf (%)"
       },
       "field_help": {
         "amount": "Was Sie jedes Mal zahlen, bezogen auf den Zeitraum, den Sie bei „Wie oft?“ wählen. Kommt die Rechnung einmal im Jahr, tragen Sie den ganzen Betrag ein.",
-        "cadence": "„Pro Stück“ heißt, für jedes verkaufte Stück, „Pro Auftrag“ heißt, für jede Bestellung oder jeden erledigten Auftrag.",
         "share_of_sale": "Für Gebühren, die ein Prozentsatz vom Preis sind, zum Beispiel die Kartengebühr. Werden 2 % von jedem Verkauf einbehalten, tragen Sie 2 ein und lassen den Betrag leer."
       }
     },
@@ -1101,29 +1100,29 @@
     "cost_category": {
       "rent": "Miete",
       "salaries": "Gehälter",
-      "contractors": "Externe Dienstleister",
-      "software": "Software",
+      "contractors": "Freie Mitarbeiter und Subunternehmer",
+      "software": "Software und Apps",
       "insurance": "Versicherungen",
-      "utilities": "Nebenkosten",
+      "utilities": "Strom, Wasser, Heizung, Internet",
       "loan_payments": "Kreditraten",
-      "accounting": "Buchhaltung",
-      "hosting": "Hosting",
-      "vehicle": "Fahrzeug",
+      "accounting": "Buchhaltung und Steuerberater",
+      "hosting": "Website und Domain",
+      "vehicle": "Auto oder Transporter",
       "warehouse": "Lager",
-      "marketing": "Marketing",
-      "materials": "Material",
+      "marketing": "Werbung und Marketing",
+      "materials": "Material oder Ware",
       "packaging": "Verpackung",
-      "shipping": "Versand",
-      "payment_fees": "Zahlungsgebühren",
-      "platform_fees": "Plattformgebühren",
+      "shipping": "Porto und Lieferung",
+      "payment_fees": "Karten- und Zahlungsgebühren",
+      "platform_fees": "Gebühren für Marktplatz oder Onlineshop",
       "other": "Sonstiges"
     },
     "cost_cadence": {
-      "monthly": "Monatlich",
-      "quarterly": "Vierteljährlich",
-      "annual": "Jährlich",
-      "per_unit": "Pro Stück",
-      "per_job": "Pro Auftrag"
+      "monthly": "Jeden Monat",
+      "quarterly": "Alle drei Monate",
+      "annual": "Einmal im Jahr",
+      "per_unit": "Für jedes verkaufte Stück",
+      "per_job": "Für jede Bestellung oder jeden Auftrag"
     },
     "customer_type": {
       "b2c": "Privatkunden (B2C)",
@@ -1197,24 +1196,24 @@
       "instagram_ads": "Instagram-Werbung",
       "tiktok_ads": "TikTok-Werbung",
       "google_ads": "Google Ads",
-      "youtube": "YouTube",
+      "youtube": "YouTube-Werbung",
       "seo": "SEO",
       "email_marketing": "E-Mail-Marketing",
       "influencers": "Influencer",
       "organic_social": "Organische Social-Media-Beiträge",
       "content_marketing": "Content-Marketing",
       "partnerships": "Partnerschaften",
-      "offline_print": "Offline / Print",
-      "events": "Veranstaltungen",
+      "offline_print": "Flyer, Plakate, Zeitungen",
+      "events": "Veranstaltungen und Messen",
       "cold_outreach": "Kaltakquise",
       "other": "Sonstiges"
     },
     "content_frequency": {
-      "daily": "Täglich",
+      "daily": "Jeden Tag",
       "several_weekly": "Mehrmals pro Woche",
-      "weekly": "Wöchentlich",
-      "monthly": "Monatlich",
-      "irregular": "Unregelmäßig",
+      "weekly": "Etwa einmal pro Woche",
+      "monthly": "Etwa einmal im Monat",
+      "irregular": "Ab und zu",
       "never": "Nie"
     },
     "operating_status": {
@@ -1451,9 +1450,6 @@
     "entity_schemas/offer/fields/name": "the same word in German",
     "entity_schemas/competitor/fields/name": "the same word in German",
     "vocabularies/sells_type/software": "the same word in German",
-    "vocabularies/cost_category/software": "the same word in German",
-    "vocabularies/cost_category/hosting": "established loanword",
-    "vocabularies/cost_category/marketing": "established loanword",
     "vocabularies/location_type/restaurant": "the same word in German",
     "vocabularies/location_type/salon": "the same word in German",
     "vocabularies/location_type/studio": "the same word in German",
@@ -1477,7 +1473,9 @@
     "vocabularies/deal_stage/lead": "the glossary's own German term"
   },
   "glossary_exceptions": {
-    "questions/5.3f/help_text": { "margin": "safety margin (a cash cushion), not a profit margin" },
+    "questions/5.3f/help_text": {
+      "margin": "safety margin (a cash cushion), not a profit margin"
+    },
     "questions/7.5/prompt": {
       "proposal": "a sales proposal sent to a client is an Angebot, not an SYB Vorschlag"
     },

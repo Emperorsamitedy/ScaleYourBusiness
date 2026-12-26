@@ -51,6 +51,7 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { writeField } from "../profile/field-store";
+import { rowsStillNamed } from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
   competitorLookUpStates,
@@ -88,9 +89,11 @@ import type { EntityFieldSpec } from "./entities";
 import {
   costBucketFor,
   entityChipDisplay,
+  fieldsAsAsked,
   loadEntityFields,
   loadTableKeys,
   missingEntityFields,
+  optionsOffered,
   rowFieldPrompt,
   setOfferKind,
   writeEntityRows,
@@ -247,8 +250,14 @@ async function loadRecords(profileId: string): Promise<RecordsView> {
           : (
               await db.select({ id: table.id }).from(table).where(eq(table.profile_id, profileId))
             ).map((r) => ({ id: r.id, kind: null }));
-    if (spine.length > 0) responded.add(key);
-    entities.push(...spine.map((r) => ({ spine: key, id: r.id, kind: r.kind ?? null })));
+    const kept = rowsStillNamed(
+      key,
+      spine,
+      (k) => byKey.get(k),
+      (r) => r.kind ?? "",
+    );
+    if (kept.length > 0) responded.add(key);
+    entities.push(...kept.map((r) => ({ spine: key, id: r.id, kind: r.kind ?? null })));
   }
   const fieldRows: FieldRecordRow[] = rows.map((r) => ({
     profile_id: r.profile_id,
@@ -403,7 +412,7 @@ export async function optionsFor(
   const codes = await vocabularyCodes(vocabularyId);
   // The bank's own words for a code when it carries them ("solo" reads "Just me"),
   // in the person's language when an overlay has them (L-2). The code stays the answer.
-  return codes.map((code) => ({
+  const all = codes.map((code) => ({
     code,
     label: words.option(
       vocabularyId,
@@ -414,6 +423,7 @@ export async function optionsFor(
       questionId,
     ),
   }));
+  return optionsOffered(all, spec.options);
 }
 
 async function toIntakeQuestion(
@@ -453,11 +463,15 @@ async function toIntakeQuestion(
   };
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
   if (spec.type === "entity_list" && spec.entity_schema) {
-    base.entity_fields = await loadEntityFields(
-      spec.entity_schema,
-      (s) => optionsFor(profileId, s, words),
-      currency,
-      words,
+    if (spec.allow_none === true) base.allow_none = true;
+    base.entity_fields = fieldsAsAsked(
+      await loadEntityFields(
+        spec.entity_schema,
+        (s) => optionsFor(profileId, s, words),
+        currency,
+        words,
+      ),
+      spec.row_fields,
     );
   }
   return base;
@@ -1202,6 +1216,18 @@ function settle(
     }
     return gap("unknown", "Not known");
   }
+  if (action.kind === "none") {
+    if (spec.type !== "entity_list" || spec.allow_none !== true) {
+      throw new IntakeError('this question has no "None"', 422, "needs_answer");
+    }
+    return {
+      status: "answered",
+      value: { entity_ids: [] },
+      basis: "stated",
+      note: null,
+      display: "None",
+    };
+  }
   if (action.kind === "skip") {
     // Passing over an "I don't know" again takes nothing back: it was an
     // answer (rule 5), and a skip in its place would empty the profile. The
@@ -1624,7 +1650,9 @@ async function rowFieldOf(
     currency,
     words,
   );
-  const field = fields.find((f) => f.key === fieldKey);
+  const field = fieldsAsAsked(fields, (list.question.input as InputSpec).row_fields).find(
+    (f) => f.key === fieldKey,
+  );
   if (!field) return null;
   return {
     key,
@@ -1826,11 +1854,9 @@ export async function fillableEntityRows(
     : new Map<string, CompetitorLookUpState>();
   const out: FillableRow[] = [];
   for (const list of lists) {
-    const fields = await loadEntityFields(
-      list.schema,
-      (s) => optionsFor(profileId, s, words),
-      currency,
-      words,
+    const fields = fieldsAsAsked(
+      await loadEntityFields(list.schema, (s) => optionsFor(profileId, s, words), currency, words),
+      (list.question.input as InputSpec).row_fields,
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;

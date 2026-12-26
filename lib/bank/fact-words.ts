@@ -238,6 +238,8 @@ export function factWords(words: BankWords): FactWords {
       if (text === null) return null;
       const date = dateWords(key, text, words.locale);
       if (date !== null) return date;
+      if (text === "none" && byKey.get(key)?.input.type === "entity_list")
+        return trFor(words.locale, "intake.fact")("none");
       const parts = text.split(", ");
       if (!parts.every((p) => CODE_TEXT.test(p))) return null;
       return this.value(

@@ -366,6 +366,7 @@
       "yes": "Sí",
       "no": "No",
       "unknown": "No lo tengo claro",
+      "none": "Ninguno",
       "emptyUnknown": "Responda a esta pregunta o elija «No lo tengo claro» para continuar.",
       "emptySkip": "Responda a esta pregunta o elija «Omitir por ahora» para continuar.",
       "explain": "Qué se pregunta aquí",
@@ -429,6 +430,7 @@
     "fact": {
       "notKnown": "no se sabe",
       "skipped": "omitido",
+      "none": "ninguno",
       "yes": "sí",
       "no": "no",
       "onFile": "registrado",

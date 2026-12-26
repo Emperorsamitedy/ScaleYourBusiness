@@ -366,6 +366,7 @@
       "yes": "Oui",
       "no": "Non",
       "unknown": "Pas sûr",
+      "none": "Aucun",
       "emptyUnknown": "Répondez, ou choisissez « Pas sûr » pour continuer.",
       "emptySkip": "Répondez, ou choisissez « Passer pour l’instant » pour continuer.",
       "explain": "Ce que demande cette question",
@@ -429,6 +430,7 @@
     "fact": {
       "notKnown": "inconnu",
       "skipped": "passé",
+      "none": "aucun",
       "yes": "oui",
       "no": "non",
       "onFile": "au dossier",

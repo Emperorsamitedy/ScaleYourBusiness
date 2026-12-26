@@ -14,6 +14,7 @@ import { db } from "../../db";
 import { suppliers } from "../../db/schema";
 import type { Money } from "../core/money";
 import { readCurrentField } from "../profile/field-store";
+import { rowsStillNamed } from "../profile/named-rows";
 import type { SeasonWords } from "../seasons/forecast";
 import { loadSeasons, seasonsInWords } from "../seasons/load";
 import type { StockAssessment, StockItem } from "./assess";
@@ -41,8 +42,9 @@ export async function loadSuppliers(
     .from(suppliers)
     .where(eq(suppliers.profile_id, profileId))
     .orderBy(suppliers.created_at);
+  const answer = await readCurrentField<unknown>(profileId, "suppliers");
   const out: SupplierInfo[] = [];
-  for (const { id } of spine) {
+  for (const { id } of rowsStillNamed("suppliers", spine, () => answer)) {
     const read = async (key: string) => {
       const f = await readCurrentField<unknown>(profileId, `suppliers.${id}.${key}`);
       return f?.status === "answered" ? f.value : null;

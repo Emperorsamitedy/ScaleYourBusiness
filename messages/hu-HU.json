@@ -366,6 +366,7 @@
       "yes": "Igen",
       "no": "Nem",
       "unknown": "Nem vagyok biztos benne",
+      "none": "Nincs",
       "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget.",
       "emptySkip": "Válaszoljon, vagy a továbblépéshez válassza a „Most kihagyom” lehetőséget.",
       "explain": "Mit jelent ez a kérdés?",
@@ -429,6 +430,7 @@
     "fact": {
       "notKnown": "nem ismert",
       "skipped": "kihagyva",
+      "none": "nincs",
       "yes": "igen",
       "no": "nem",
       "onFile": "rögzítve",

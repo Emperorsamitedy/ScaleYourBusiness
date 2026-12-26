@@ -33,6 +33,7 @@ import {
 import type { Field } from "../core/field";
 import type { FieldRecordRow } from "./field-codec";
 import { rowToField } from "./field-codec";
+import { rowsStillNamed } from "./named-rows";
 
 export class SnapshotError extends Error {
   constructor(message: string) {
@@ -110,8 +111,16 @@ function contentHash(
     .digest("hex");
 }
 
-/** Every entity row alive on this profile right now. */
-async function liveEntities(profileId: string): Promise<SnapshotEntity[]> {
+/**
+ * Every entity row alive on this profile right now. `current` are its current
+ * facts: a row its list's answer no longer names is history (./named-rows).
+ */
+async function liveEntities(
+  profileId: string,
+  current: readonly { field_key: string; status: string; value: unknown }[],
+): Promise<SnapshotEntity[]> {
+  const facts = new Map(current.map((f) => [f.field_key, f]));
+  const answerOf = (key: string) => facts.get(key);
   const out: SnapshotEntity[] = [];
   for (const [spine, table] of SPINES) {
     if (spine === "offers") {
@@ -129,14 +138,22 @@ async function liveEntities(profileId: string): Promise<SnapshotEntity[]> {
         .select({ id: costItems.id, kind: costItems.bucket })
         .from(costItems)
         .where(eq(costItems.profile_id, profileId));
-      out.push(...rows.map((r) => ({ spine, id: r.id, kind: r.kind as string })));
+      out.push(
+        ...rowsStillNamed(spine, rows, answerOf, (r) => r.kind).map((r) => ({
+          spine,
+          id: r.id,
+          kind: r.kind as string,
+        })),
+      );
       continue;
     }
     const rows = await db
       .select({ id: table.id })
       .from(table)
       .where(eq(table.profile_id, profileId));
-    out.push(...rows.map((r) => ({ spine, id: r.id, kind: null })));
+    out.push(
+      ...rowsStillNamed(spine, rows, answerOf).map((r) => ({ spine, id: r.id, kind: null })),
+    );
   }
   return out;
 }
@@ -155,7 +172,7 @@ export async function ensureSnapshot(
     .select()
     .from(fieldRecords)
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
-  const entities = await liveEntities(profileId);
+  const entities = await liveEntities(profileId, current);
   const hash = contentHash(
     current.map((r) => ({
       field_key: r.field_key,
@@ -186,7 +203,7 @@ export async function takeSnapshot(
     .select()
     .from(fieldRecords)
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
-  const entities = await liveEntities(profileId);
+  const entities = await liveEntities(profileId, current);
   const hash = contentHash(
     current.map((r) => ({
       field_key: r.field_key,

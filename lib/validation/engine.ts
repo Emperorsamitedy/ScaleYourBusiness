@@ -13,9 +13,10 @@
 // index allows the same rule to fire again later.
 
 import { logSafeError } from "../core/log-safe";
-import { and, eq, isNull, like, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, like, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { fieldRecords, offers, suppliers, validationFindings } from "../../db/schema";
+import { costItems, fieldRecords, offers, suppliers, validationFindings } from "../../db/schema";
+import { listKeysOf, rowsStillNamed } from "../profile/named-rows";
 import type { RuleContext } from "./rules";
 import { RULES, RULES_VERSION } from "./rules";
 
@@ -28,6 +29,41 @@ export interface FindingResolution {
 }
 
 function contextFor(profileId: string): RuleContext {
+  /** A row its list's answer no longer names is history (lib/profile/named-rows). */
+  const stillNamed = async (spine: string, rows: readonly { id: string }[]) => {
+    const table = spine === "costs" ? "cost_items" : spine;
+    const keys = listKeysOf(table);
+    if (keys.length === 0 || rows.length === 0) return [...rows];
+    const [answers, buckets] = await Promise.all([
+      db
+        .select({
+          key: fieldRecords.field_key,
+          status: fieldRecords.status,
+          value: fieldRecords.value,
+        })
+        .from(fieldRecords)
+        .where(
+          and(
+            eq(fieldRecords.profile_id, profileId),
+            inArray(fieldRecords.field_key, keys),
+            isNull(fieldRecords.superseded_at),
+          ),
+        ),
+      table === "cost_items"
+        ? db
+            .select({ id: costItems.id, bucket: costItems.bucket })
+            .from(costItems)
+            .where(eq(costItems.profile_id, profileId))
+        : [],
+    ]);
+    const bucketOf = new Map<string, string>(buckets.map((b) => [b.id, b.bucket]));
+    return rowsStillNamed(
+      table,
+      rows,
+      (key) => answers.find((a) => a.key === key),
+      (row) => bucketOf.get(row.id) ?? "",
+    );
+  };
   return {
     async scalar(key) {
       const rows = await db
@@ -83,15 +119,19 @@ function contextFor(profileId: string): RuleContext {
         bucket[subKey] = row.value;
         byEntity.set(entityId, bucket);
       }
-      return byEntity;
+      const kept = await stillNamed(
+        spine,
+        [...byEntity.keys()].map((id) => ({ id })),
+      );
+      return new Map(kept.map(({ id }) => [id, byEntity.get(id)!]));
     },
     async entityCount(spine) {
       const table = spine === "offers" ? offers : suppliers;
       const rows = await db
-        .select({ n: sql<number>`count(*)::int` })
+        .select({ id: table.id })
         .from(table)
         .where(eq(table.profile_id, profileId));
-      return rows[0]?.n ?? 0;
+      return (await stillNamed(spine, rows)).length;
     },
     now: () => new Date(),
   };

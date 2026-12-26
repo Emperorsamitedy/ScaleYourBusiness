@@ -181,13 +181,13 @@ describe("a cost row left without its amount", () => {
     expect((await listed())?.name).toBeTruthy(); // its category, with no label yet
     await stated(`${entity}.label`, "Shopify plan");
     expect((await listed())?.name).toBe("Shopify plan");
-    expect((await listed())?.fields.map((f) => f.key)).toEqual(["amount", "share_of_sale"]);
+    expect((await listed())?.fields.map((f) => f.key)).toEqual(["amount"]);
 
     await fillEntityField(profileId, entity, "amount", { amount_major: "1", currency: "EUR" });
     const [rec] = await current(`${entity}.amount`);
     expect(rec?.value).toEqual({ amount_minor: 100, currency: "EUR" });
     expect(await listed()).toBeUndefined();
-    // With an amount, a share is no longer a gap to fill.
+    // A share of each sale is asked of the costs that come with a sale, not here.
     await expect(fillEntityField(profileId, entity, "share_of_sale", 2)).rejects.toThrow(
       IntakeError,
     );

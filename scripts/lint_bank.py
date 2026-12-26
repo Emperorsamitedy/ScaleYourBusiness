@@ -263,6 +263,34 @@ def lint(bank):
                 issues["entity_list_without_schema"].append(label)
             elif es not in schemas:
                 issues["missing_entity_schema"].append(f"{label} -> {es}")
+        # "None" is an answer only a list can have (bank 1.14.0, TASKS-TEDI 74):
+        # on any other input there is an option or a zero for it.
+        if "allow_none" in spec and (kind != "entity_list" or spec["allow_none"] is not True):
+            issues["allow_none_on_non_list"].append(label)
+        if "options" in spec:
+            check_options(spec["options"], spec, label)
+        # How one list asks a field its schema shares with another (5.1 and 5.2).
+        if "row_fields" in spec:
+            fields = {f["key"]: f for f in schemas.get(spec.get("entity_schema"), {}).get("fields", [])}
+            for key, own in spec["row_fields"].items():
+                where = f"{label} -> {key}"
+                if kind != "entity_list" or key not in fields:
+                    issues["row_field_not_in_schema"].append(where)
+                    continue
+                if not own or set(own) - {"options", "priority", "asked"} or own.get("asked") is True:
+                    issues["row_field_says_nothing_known"].append(where)
+                if own.get("asked") is False and key == next(iter(fields)):
+                    issues["row_field_hides_the_first"].append(where)
+                if "options" in own:
+                    check_options(own["options"], fields[key]["input"], where)
+
+    def check_options(offered, spec, label):
+        """The choices one question offers: codes of its own vocabulary, each once."""
+        codes = vocabs.get(spec.get("vocabulary_id"))
+        if spec.get("type") not in ("single_select", "multi_select") or codes is None:
+            issues["options_without_static_vocabulary"].append(label)
+        elif not offered or len(set(offered)) != len(offered) or set(offered) - set(codes):
+            issues["options_not_in_vocabulary"].append(f"{label} -> {offered}")
 
     def check_prompt_matches_input(prompt_en, spec, label):
         """A question phrased as yes/no must be answerable with "no"."""

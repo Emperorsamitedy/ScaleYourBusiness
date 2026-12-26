@@ -319,7 +319,7 @@ export function factValue(
   const ids =
     typeof v === "object" && v !== null ? (v as { entity_ids?: unknown }).entity_ids : null;
   if (Array.isArray(ids)) {
-    const w = tr("fact.entityCount", { count: ids.length });
+    const w = ids.length === 0 ? tr("fact.none") : tr("fact.entityCount", { count: ids.length });
     return { text: w, full: w, figure: false };
   }
   // A date in the person's own writing, as precise as it is ("1 Mar 2019", "Mar 2019").

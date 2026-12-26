@@ -1,7 +1,7 @@
 {
-  "about": "Hungarian words for question bank 1.13.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Hungarian words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "hu-HU",
-  "bank_version": "1.13.0",
+  "bank_version": "1.14.0",
   "questions": {
     "1.1": {
       "prompt": "Mi a vállalkozás neve?",
@@ -171,7 +171,7 @@
     },
     "1.4.1.3": {
       "prompt": "Kiktől szerzi be a termékeit vagy az alapanyagokat, amelyekből készülnek?",
-      "help_text": "Azok a cégek vagy emberek, akiktől az árut vagy az alapanyagot veszi, mindegyik külön sorban. Kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő és a bérbeadó nem tartozik ide."
+      "help_text": "Azok a cégek vagy emberek, akiktől az árut vagy az alapanyagot veszi, mindegyik külön sorban; kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő és a bérbeadó nem tartozik ide. Ha senkitől sem vásárol, válassza a „Nincs” lehetőséget."
     },
     "1.4.1.4": {
       "prompt": "A vállalkozás maga készíti vagy szabja személyre bármelyik termékét?",
@@ -343,23 +343,23 @@
       "help_text": "Elég, amit Ön érez. Egy támpont: ha szinte senki sem mond nemet, lehet, hogy túl alacsonyak, ha pedig sokan az ár hallatán mennek el, lehet, hogy túl magasak."
     },
     "5.1": {
-      "prompt": "Mit fizet a vállalkozás havonta, az eladásoktól függetlenül?",
-      "help_text": "Amit egy eladás nélküli hónapban is ki kell fizetnie, mindegyik külön sorban: bérleti díj, bérek, szoftver, biztosítás, hitelek, előfizetések. Ha valamit évente egyszer fizet, azt is írja be, és válassza ki, milyen gyakori. A továbbadásra vett árut hagyja ki."
+      "prompt": "Mit fizet a vállalkozás minden hónapban, akkor is, ha semmit sem ad el?",
+      "help_text": "Mindegyik külön sorban: bérleti díj, bérek, szoftver, biztosítás, hiteltörlesztés, előfizetések. Ha valamit évente egyszer fizet, azt is írja be, és válassza ki, milyen gyakori. A továbbadásra vett árut hagyja ki; ha nincs ilyen költsége, válassza a „Nincs” lehetőséget."
     },
     "5.2": {
-      "prompt": "Azon felül, amibe egy-egy termék vagy szolgáltatás kerül Önnek, mely költségek nőnek, ha többet ad el, például a kártyadíj vagy a csomagolás?",
-      "help_text": "Olyan költségek, amelyek minden eladással együtt járnak: a kártyadíj, a doboz, a postaköltség, az értékesítési jutalék. A százalékos díjat abba a mezőbe írja, amely az eladás hányadát kéri. Hagyja ki, amit a termék költségébe már beleszámolt."
+      "prompt": "Mit fizet még ki minden eladásnál, például kártyadíjat, csomagolást vagy postaköltséget?",
+      "help_text": "Csak azt írja ide, ami az eladással együtt jár, és nincs benne abban a költségben, amelyet a terméknél vagy a szolgáltatásnál megadott. A százalékos díjat abba a mezőbe írja, amely az eladás hányadát kéri. Ha nincs ilyen, válassza a „Nincs” lehetőséget."
     },
     "5.3a": {
-      "prompt": "Az eladásaiból hány százalék marad meg az eladott termék vagy szolgáltatás közvetlen költsége után?",
+      "prompt": "Minden 100-ból, ami befolyik, mennyi marad, miután kifizette, amibe az eladott termék vagy szolgáltatás került?",
       "help_text": "Ez a bruttó árrés: ami az áru vagy maga a munka költsége után megmarad, még a bérleti díj és a többi állandó költség előtt. Ha valamit 100-ért ad el, és 60-ba került Önnek, írjon 40-et. Ha még soha nem számolta ki, válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "5.3b": {
-      "prompt": "Előfordul, hogy kevés a pénze, vagy hogy az ügyfelek késve fizetnek?",
-      "help_text": "Igen, ha időnként nincs elég pénz a bankszámlán, hogy valamit határidőre kifizessen, vagy gyakran kell várnia arra, amivel az ügyfelek tartoznak. Ez nyereséges vállalkozással is előfordul. Ha sok év alatt egyszer történt meg, az nem számít."
+      "prompt": "Előfordul, hogy nincs elég pénze a számlák kifizetésére?",
+      "help_text": "Igen, ha időnként nincs elég pénz a bankszámlán, hogy valamit határidőre kifizessen, például mert az ügyfelek késve fizetnek. Ez nyereséges vállalkozással is előfordul. Ha sok év alatt egyszer történt meg, az nem számít."
     },
     "5.3c": {
-      "prompt": "Mennyit kell még visszafizetnie a vállalkozásnak hitelből, halasztott fizetésből vagy befektetői pénzből?",
+      "prompt": "Mennyi hitelt kell még visszafizetnie a vállalkozásnak?",
       "help_text": "A még visszafizetendő teljes összeg, nem a havi törlesztőrészlet. Számolja bele a hiteleket, a hitelkereteket, a hitelbe vett készletet és azt a befektetői pénzt, amelyet vissza kell adnia. Ha nincs ilyen, írjon 0-t."
     },
     "5.3d": {
@@ -404,7 +404,7 @@
     },
     "6.2": {
       "prompt": "Milyen, egymástól jól elkülönülő ügyféltípusokat szolgál ki vagy tervez kiszolgálni, ha vannak ilyenek?",
-      "help_text": "Olyan csoportok, amelyek mást vesznek, vagy más okból vásárolnak, mindegyik külön sorban. Egy fodrásznál például „menyasszonyok” és „heti törzsvendégek”. Ha az ügyfelei nagyjából egyformák, elég egy sor."
+      "help_text": "Olyan csoportok, amelyek mást vesznek, vagy más okból vásárolnak, mindegyik külön sorban. Egy fodrásznál például „menyasszonyok” és „heti törzsvendégek”. Ha az ügyfelei nagyjából egyformák, válassza a „Nincs” lehetőséget."
     },
     "6.3a": {
       "prompt": "Hogyan találnak rá általában az ügyfelek?",
@@ -463,8 +463,8 @@
       "help_text": "Ez felső határ, nem cél: nem kell mind elköltenie. A ScaleX soha nem javasol olyan emelést, amellyel a hirdetési keret e fölé menne."
     },
     "8.1b": {
-      "prompt": "Mely platformokon hirdet, vagy hirdetett korábban?",
-      "help_text": "Jelöljön be minden helyet, ahol fizet vagy korábban fizetett hirdetésért. Az ingyenes lehetőségek, például a „Keresőoptimalizálás (SEO)” (hogy fizetés nélkül megtalálják a Google-ben) vagy az „Organikus közösségi média” (a saját posztjai), akkor számítanak, ha foglalkozott velük."
+      "prompt": "Hol fizet hirdetésért, vagy hol fizetett korábban?",
+      "help_text": "Minden hely, ahol azért fizet vagy fizetett, hogy lássák. Amit ingyen posztol, az itt nem számít. Ha valaki más kezeli a hirdetéseit, azt jelölje be, hol jelennek meg."
     },
     "8.1c": {
       "prompt": "Nagyjából mennyibe kerül Önnek egy hirdetésből származó eladás?",
@@ -480,7 +480,7 @@
     },
     "8.1f": {
       "prompt": "Milyen gyakran posztol?",
-      "help_text": "Az elmúlt két-három hónap valódi üteme, nem a terv. Az összes oldalát együtt számolja. A „Rendszertelenül” azt jelenti, hogy egyszerre több poszt is kimegy, aztán egy ideig semmi."
+      "help_text": "Az elmúlt két-három hónap valódi üteme, nem a terv. Az összes oldalát együtt számolja. Az „Időnként” azt jelenti, hogy egyszerre több poszt is kimegy, aztán egy ideig semmi."
     },
     "8.1g": {
       "prompt": "Eddig melyik bejegyzésének volt a legjobb a fogadtatása?",
@@ -499,7 +499,7 @@
       "help_text": "Amit annak az ügyfélnek mondana, aki más ajánlatát is nézi. Olyasmi legyen, ami igaz, és amit be is tud tartani, például „Még aznap kimegyünk, vagy nem kell fizetnie”. Nem kell szlogennek lennie."
     },
     "8.2c": {
-      "prompt": "Mit érezzenek az ügyfelek a márkával kapcsolatban?",
+      "prompt": "Milyen érzést keltsenek a posztjai és a képei?",
       "help_text": "Az az érzés, amelyet az emberekben hagyni szeretne, néhány szóban. Például „nyugodt és biztonságos” vagy „vidám, nem komolykodó”. Ettől függ, milyen hangon szólnak a szövegei, és hogyan néznek ki a képei."
     },
     "8.2d": {
@@ -650,11 +650,11 @@
     },
     "12.1": {
       "prompt": "Kik a fő versenytársai?",
-      "help_text": "Akihez az ügyfelei mennének, ha Ön nem létezne, mindegyik külön sorban. Lehet egy nagy üzlet, egy egyedül dolgozó szakember vagy egy weboldal is. Kezdésnek elég a név és a link, a többinek én nézek utána."
+      "help_text": "Akihez az ügyfelei mennének, ha Ön nem létezne, mindegyik külön sorban: egy nagy üzlet, egy egyedül dolgozó szakember vagy egy weboldal. Kezdésnek elég a név és a link, a többinek én nézek utána. Ha tényleg nincs senki, válassza a „Nincs” lehetőséget."
     },
     "12.2a": {
-      "prompt": "Miben különbözik a versenytársaitól?",
-      "help_text": "Amit egy ügyfél Öntől megkap, a többiektől viszont nem. Olyasmi legyen, amit észre is vesz, például „éjfélig nyitva” vagy „be is szereljük”. „Jó minőséget” mindenki ígér, ezért azt írja le, mitől jó."
+      "prompt": "Mit kapnak meg az ügyfelek Öntől, amit máshol nem?",
+      "help_text": "Olyasmi legyen, amit észre is vesznek, például „éjfélig nyitva” vagy „be is szereljük”. „Jó minőséget” mindenki ígér, ezért azt írja le, mitől jó."
     },
     "12.2b": {
       "prompt": "Mivel tudja igazolni azt, amiben más, például értékelésekkel, eredményekkel vagy számokkal?",
@@ -828,15 +828,14 @@
     "cost_item": {
       "label": "Költség",
       "fields": {
-        "category": "Kategória",
-        "label": "Mi ez?",
+        "category": "Mire megy?",
+        "label": "A saját elnevezése",
         "amount": "Összeg",
         "cadence": "Milyen gyakran?",
         "share_of_sale": "Vagy minden eladás hányada (%)"
       },
       "field_help": {
         "amount": "Amennyit egy alkalommal fizet, a „Milyen gyakran?” alatt választott időszakra. Éves számlánál a teljes összeget írja be.",
-        "cadence": "A „Darabonként” minden eladott darabot jelent, a „Munkánként” pedig minden rendelést vagy elvégzett munkát.",
         "share_of_sale": "Olyan díjhoz való, amely az ár százaléka, például a kártyadíjhoz. Ha minden eladásból 2%-ot vonnak le, írjon 2-t, és az összeget hagyja üresen."
       }
     },
@@ -1101,29 +1100,29 @@
     "cost_category": {
       "rent": "Bérleti díj",
       "salaries": "Bérek",
-      "contractors": "Alvállalkozók",
-      "software": "Szoftver",
+      "contractors": "Alvállalkozók, szabadúszók",
+      "software": "Szoftverek, alkalmazások",
       "insurance": "Biztosítás",
-      "utilities": "Rezsi",
+      "utilities": "Rezsi: áram, víz, fűtés, internet",
       "loan_payments": "Hiteltörlesztés",
-      "accounting": "Könyvelés",
-      "hosting": "Tárhely",
-      "vehicle": "Jármű",
+      "accounting": "Könyvelő",
+      "hosting": "Weboldal, domain",
+      "vehicle": "Autó, furgon",
       "warehouse": "Raktár",
-      "marketing": "Marketing",
-      "materials": "Alapanyagok",
+      "marketing": "Hirdetés, marketing",
+      "materials": "Alapanyag, áru",
       "packaging": "Csomagolás",
-      "shipping": "Szállítás",
-      "payment_fees": "Fizetési díjak",
-      "platform_fees": "Platformdíjak",
+      "shipping": "Posta, kiszállítás",
+      "payment_fees": "Kártya- és fizetési díjak",
+      "platform_fees": "Piactér vagy webáruház díja",
       "other": "Egyéb"
     },
     "cost_cadence": {
       "monthly": "Havonta",
-      "quarterly": "Negyedévente",
-      "annual": "Évente",
-      "per_unit": "Darabonként",
-      "per_job": "Munkánként"
+      "quarterly": "Háromhavonta",
+      "annual": "Évente egyszer",
+      "per_unit": "Minden eladott darabnál",
+      "per_job": "Minden rendelésnél vagy munkánál"
     },
     "customer_type": {
       "b2c": "Magánszemélyek (B2C)",
@@ -1197,24 +1196,24 @@
       "instagram_ads": "Instagram-hirdetések",
       "tiktok_ads": "TikTok-hirdetések",
       "google_ads": "Google Ads",
-      "youtube": "YouTube",
+      "youtube": "YouTube-hirdetések",
       "seo": "Keresőoptimalizálás (SEO)",
       "email_marketing": "E-mail-marketing",
       "influencers": "Influenszerek",
       "organic_social": "Organikus közösségi média",
       "content_marketing": "Tartalommarketing",
       "partnerships": "Partnerségek",
-      "offline_print": "Nyomtatott offline anyagok",
-      "events": "Rendezvények",
+      "offline_print": "Szórólap, plakát, újság",
+      "events": "Rendezvények, vásárok",
       "cold_outreach": "Hideg megkeresés",
       "other": "Egyéb"
     },
     "content_frequency": {
-      "daily": "Naponta",
+      "daily": "Minden nap",
       "several_weekly": "Hetente többször",
-      "weekly": "Hetente",
-      "monthly": "Havonta",
-      "irregular": "Rendszertelenül",
+      "weekly": "Körülbelül hetente egyszer",
+      "monthly": "Körülbelül havonta egyszer",
+      "irregular": "Időnként",
       "never": "Soha"
     },
     "operating_status": {
@@ -1451,7 +1450,6 @@
     "entity_schemas/channel/fields/platform": "the same word in Hungarian",
     "vocabularies/price_model/freemium": "loanword used as is in Hungarian",
     "vocabularies/no_inventory_model/dropshipping": "loanword used as is in Hungarian",
-    "vocabularies/cost_category/marketing": "the same word in Hungarian",
     "vocabularies/engagement_type/partner": "the same word in Hungarian"
   },
   "glossary_exceptions": {
@@ -1500,6 +1498,8 @@
     "vocabularies/quality_process/review_process": {
       "review": "an internal quality check (ellenőrzés), not a customer review"
     },
-    "questions/9.3a/help_text": { "contact": "a kapcsolatfelvételi űrlap neve, nem egy kapcsolattartó" }
+    "questions/9.3a/help_text": {
+      "contact": "a kapcsolatfelvételi űrlap neve, nem egy kapcsolattartó"
+    }
   }
 }

@@ -30,6 +30,13 @@ import type { ApplicableQuestion } from "../../resolver/applicability";
 import { vocabularyCodes } from "../../vocab/validate";
 import type { Persona } from "./personas";
 
+/** One field of a row as one list asks it: the choices it offers, whether it shows at once, or not at all. */
+export interface RowFieldOverride {
+  options?: readonly string[];
+  priority?: "core" | "important" | "deep" | "optional";
+  asked?: false;
+}
+
 export interface InputSpec {
   type:
     | "text"
@@ -45,8 +52,14 @@ export interface InputSpec {
   vocabulary_id?: string;
   /** The owner's words for a select's codes (data-model §6.1); a code without one is humanised. */
   option_labels?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  /** The codes of the vocabulary this question offers, in this order; absent, all of them. */
+  options?: readonly string[];
   entity_schema?: string;
   allow_unknown?: boolean;
+  /** A list where having nothing is a real answer: "None" is offered (TASKS-TEDI 74). */
+  allow_none?: boolean;
+  /** How this list asks a field of its rows, where it isn't as the schema has it. */
+  row_fields?: Readonly<Record<string, RowFieldOverride>>;
   /** A number question's bounds, from the bank (inclusive). */
   min?: number;
   max?: number;

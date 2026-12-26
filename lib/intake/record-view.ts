@@ -47,7 +47,7 @@ function textOf(value: unknown): string | null {
     Array.isArray((value as { entity_ids?: unknown }).entity_ids)
   ) {
     const n = (value as { entity_ids: unknown[] }).entity_ids.length;
-    return `${n} on file`;
+    return n === 0 ? "none" : `${n} on file`;
   }
   return repr(value);
 }

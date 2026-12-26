@@ -366,6 +366,7 @@
       "yes": "Yes",
       "no": "No",
       "unknown": "Not sure",
+      "none": "None",
       "emptyUnknown": "Answer this, or choose “Not sure” to move on.",
       "emptySkip": "Answer this, or choose “Skip for now” to move on.",
       "explain": "What this question means",
@@ -429,6 +430,7 @@
     "fact": {
       "notKnown": "not known",
       "skipped": "skipped",
+      "none": "none",
       "yes": "yes",
       "no": "no",
       "onFile": "on file",

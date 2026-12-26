@@ -422,6 +422,8 @@ What plain code can't read goes to the parser on Next (in a table, on leaving th
 
 The one place a single centred question doesn't work. "List what the business sells" needs a sub-form, not a text field.
 
+**"None" (2026-12-26, TASKS-TEDI 74).** A list that can truly be empty has a "None" tile beside "Not sure" (in Lex's interview, a link beside it). It is an answer, so the record reads "none", not a gap. It can't be pressed while a row is filled in: the rows say otherwise.
+
 The card expands in place into a compact repeating row — name, type, price, cost, monthly volume — with "Add another" beneath. Only `core` sub-fields show initially; a quiet "Add detail" reveals the rest per row. When submitted, the whole list settles into the column as one chip reading `4 products · 3 with costs`, which expands on click.
 
 In Lex's interview a row is asked one field at a time. Once one row is done, a row just started can be dropped at any field with "Don't add another row": the finished rows stay (2026-12-25, TASKS-TEDI 47). On the form an empty added row is ignored, and Remove takes any row out.

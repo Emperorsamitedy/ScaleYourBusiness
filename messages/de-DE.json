@@ -366,6 +366,7 @@
       "yes": "Ja",
       "no": "Nein",
       "unknown": "Nicht sicher",
+      "none": "Keine",
       "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
       "emptySkip": "Beantworten Sie die Frage, oder wählen Sie „Vorerst überspringen“, um weiterzugehen.",
       "explain": "Was mit dieser Frage gemeint ist",
@@ -429,6 +430,7 @@
     "fact": {
       "notKnown": "unbekannt",
       "skipped": "übersprungen",
+      "none": "keine",
       "yes": "ja",
       "no": "nein",
       "onFile": "hinterlegt",

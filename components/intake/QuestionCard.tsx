@@ -24,6 +24,8 @@
 //   NOT SURE                       the dashed tile wherever the bank allows
 //                                  an unknown; an explicit unknown stays
 //                                  distinct from a skip (rule 5)
+//   NONE                           beside it on a list where having nothing is
+//                                  a real answer (the bank's allow_none)
 //   Back Q <prev> · Skip for now · Next
 //
 // The design's WORTH KNOWING box ("every €1 here moves your margin by
@@ -335,7 +337,22 @@ export function QuestionCard({
         },
       }
     : null;
-  const rows: RowSpec[] = unknownRow ? [...choiceRows, unknownRow] : choiceRows;
+  // "None" is an answer, not a gap; a table with a row begun is not empty.
+  const noneRow: RowSpec | null = question.allow_none
+    ? {
+        id: "__none__",
+        label: t("none"),
+        pressed: picked.includes("__none__"),
+        onPress: () => {
+          if (leaving || committing.current || entityValid) return;
+          touched();
+          setPicked(["__none__"]);
+          window.setTimeout(() => commit({ kind: "none" }), beat(CONFIRM_MS));
+        },
+      }
+    : null;
+  const lastRows = [noneRow, unknownRow].filter((r): r is RowSpec => r !== null);
+  const rows: RowSpec[] = [...choiceRows, ...lastRows];
   // Keys on every tile, "Not sure" among them, or on none (TASKS-TEDI 48).
   const keyed = keysShown(rows.length);
 
@@ -483,17 +500,18 @@ export function QuestionCard({
           />
         )}
         {type === "money" && <MoneyRuler question={question} />}
-        {(unknownRow || inLastRow) && (
-          <div className={inLastRow ? "ix-q-last" : "ix-q-last solo"}>
-            {unknownRow && (
+        {(lastRows.length > 0 || inLastRow) && (
+          <div className={inLastRow || lastRows.length > 1 ? "ix-q-last" : "ix-q-last solo"}>
+            {lastRows.map((row, i) => (
               <OptionRow
-                ref={choiceRows.length === 0 && !inLastRow ? firstRow : undefined}
-                row={unknownRow}
-                index={choiceRows.length}
+                key={row.id}
+                ref={i === 0 && choiceRows.length === 0 && !inLastRow ? firstRow : undefined}
+                row={row}
+                index={choiceRows.length + i}
                 keyed={keyed}
-                disabled={leaving}
+                disabled={leaving || (row === noneRow && entityValid)}
               />
-            )}
+            ))}
             {inLastRow && field}
           </div>
         )}

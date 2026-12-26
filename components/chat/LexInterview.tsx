@@ -1067,6 +1067,16 @@ export function LexInterview({
           )}
 
           <p className="lxi-row lxi-quiet">
+            {question.allow_none && (
+              <button
+                type="button"
+                className="lxi-link"
+                disabled={busy}
+                onClick={() => answer({ kind: "none" }, it("question.none"))}
+              >
+                {it("question.none")}
+              </button>
+            )}
             {question.allow_unknown && (
               <button
                 type="button"

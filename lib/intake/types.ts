@@ -27,6 +27,8 @@ export interface IntakeQuestion {
     | "file";
   options: IntakeOption[];
   allow_unknown: boolean;
+  /** For entity_list: "None" is a real answer here, and is offered (TASKS-TEDI 74). */
+  allow_none?: true;
   /** For money controls: the account's reporting currency. */
   currency: string;
   /** For entity_list: which entity schema (offer, supplier, …). */
@@ -329,6 +331,8 @@ export interface ReconcileResponse {
 export type AnswerAction =
   | { kind: "value"; wire: unknown; estimate?: boolean }
   | { kind: "unknown" }
+  /** A list with nothing on it: an answer of its own, never a gap (rule 5). */
+  | { kind: "none" }
   | { kind: "skip" }
   /** P0-75: return an answered question to the centre; reason is recorded. */
   | { kind: "reopen"; reason: string };

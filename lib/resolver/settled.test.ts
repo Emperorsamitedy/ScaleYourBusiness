@@ -240,6 +240,7 @@ describe("36 — other answers that settle a later question", () => {
     ["11.1b", "legal.entity_type", { code: "not_registered" }, { code: "sole_trader" }],
     ["12.2b", "positioning.differentiator", UNKNOWN, "We answer within the hour"],
     ["12.2c", "competitors", UNKNOWN, [{}]],
+    ["12.2c", "competitors", [], [{}]],
     ["13.3c", "goals.previous_attempts", UNKNOWN, "Flyers"],
     ["1.4.3.4a", "digital.stage", { code: "prototype" }, { code: "beta" }],
     ["1.4.3.5a", "digital.stage", { code: "idea" }, { code: "prototype" }],

@@ -107,6 +107,35 @@ export async function loadEntityFields(
   );
 }
 
+/** Pure: a row's fields as one list asks them (InputSpec.row_fields); what is stored doesn't change. */
+export function fieldsAsAsked<T extends EntityField>(
+  fields: readonly T[],
+  overrides: InputSpec["row_fields"],
+): T[] {
+  if (!overrides) return [...fields];
+  return fields.flatMap((f) => {
+    const own = overrides[f.key];
+    if (!own) return [f];
+    if (own.asked === false) return [];
+    return [
+      {
+        ...f,
+        priority: own.priority ?? f.priority,
+        options: optionsOffered(f.options, own.options),
+      },
+    ];
+  });
+}
+
+/** Pure: the options a question offers, in its own order; all of them when it names none. */
+export function optionsOffered<T extends { code: string }>(
+  options: readonly T[],
+  offered: readonly string[] | undefined,
+): T[] {
+  if (!offered) return [...options];
+  return offered.flatMap((code) => options.filter((o) => o.code === code));
+}
+
 /** Every table's field keys in the bank's order, by schema. */
 export async function loadTableKeys(): Promise<Map<string, string[]>> {
   const rows = await db
