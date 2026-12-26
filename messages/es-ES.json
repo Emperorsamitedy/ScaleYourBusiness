@@ -366,6 +366,7 @@
       "unknown": "No lo tengo claro",
       "emptyUnknown": "Responda a esta pregunta o elija «No lo tengo claro» para continuar.",
       "emptySkip": "Responda a esta pregunta o elija «Omitir por ahora» para continuar.",
+      "explain": "Qué se pregunta aquí",
       "entityEmpty": "Rellene al menos el primer campo de una fila para registrarla.",
       "speak": "Dicte su respuesta",
       "spokenAfter": "Revísela y corrija lo que haga falta; después pulse Siguiente para registrarla.",
@@ -395,6 +396,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "Qué significa «{prompt}»",
       "addDetail": "Añadir detalles",
       "hideDetail": "Ocultar detalles",
       "remove": "Quitar",

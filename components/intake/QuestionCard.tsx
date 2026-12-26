@@ -15,6 +15,8 @@
 //                                  marker highlight: the bank marks no
 //                                  emphasis, and guessing one would put
 //                                  words in its mouth
+//   i                              beside it: the bank's own words for what
+//                                  is asked and what counts (./Explain)
 //   the choices                    a row of tiles, with boxed number keys
 //                                  when there are nine tiles or fewer
 //   the ruler                      money only, when a measured reference
@@ -22,9 +24,6 @@
 //   NOT SURE                       the dashed tile wherever the bank allows
 //                                  an unknown; an explicit unknown stays
 //                                  distinct from a skip (rule 5)
-//   WHY?                           the bank's own help text, folded
-//                                  (decluttered 2026-11-09, owner's
-//                                  instruction; the key hints are gone)
 //   Back Q <prev> · Skip for now · Next
 //
 // The design's WORTH KNOWING box ("every €1 here moves your margin by
@@ -66,11 +65,12 @@ import { NumberControl } from "./controls/Number";
 import { OptionRow, OptionRows } from "./controls/Rows";
 import type { RowSpec } from "./controls/Rows";
 import { TextControl } from "./controls/Text";
+import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import type { Filled } from "./understand";
 import { filledFrom, understand } from "./understand";
 import { partialDate } from "../../lib/i18n/format";
-import { QuestionWhy } from "./QuestionWhy";
+import { WhereToLook } from "./WhereToLook";
 import { useIntakeWords } from "./words";
 
 interface QuestionCardProps {
@@ -460,9 +460,16 @@ export function QuestionCard({
           </div>
         )}
 
-        <h2 className="ix-prompt" id={labelId}>
-          {question.prompt}
-        </h2>
+        <Explain
+          text={question.help}
+          label={t("explain")}
+          more={<WhereToLook question={question} />}
+          className="ix-ask"
+        >
+          <h2 className="ix-prompt" id={labelId}>
+            {question.prompt}
+          </h2>
+        </Explain>
 
         {!inLastRow && field && <div className="ix-field">{field}</div>}
         {choiceRows.length > 0 && (
@@ -502,14 +509,6 @@ export function QuestionCard({
         )}
 
         <footer className="ix-q-foot">
-          {question.help ? (
-            <details className="ix-how ix-purpose">
-              <summary>{tr("why")}</summary>
-              <QuestionWhy question={question} />
-            </details>
-          ) : (
-            <span />
-          )}
           <div className="ix-q-nav">
             {previous && (
               <button

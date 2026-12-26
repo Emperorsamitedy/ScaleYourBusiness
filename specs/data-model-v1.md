@@ -405,7 +405,7 @@ interface Supplier {
 interface StaffRole {
   id: StaffRoleId;
   role_title: Field<string>;
-  engagement: Field<EnumValue>;             // employee | contractor | agency | freelancer | partner
+  engagement: Field<EnumValue>;             // owner | partner (owns part of the business) | employee | contractor | agency | freelancer | external_service
   main_tasks: Field<string[]>;
   hours_per_week: Field<number>;
   cost_monthly: Field<Money>;
@@ -649,7 +649,7 @@ interface Question {
   section: SectionId;
   writes_to: FieldId;              // where the answer lands
   prompt: LocalizedText;
-  help_text: LocalizedText | null;
+  help_text: LocalizedText;        // behind the "i": what is asked, what counts and what doesn't (bank 1.13.0)
   input: InputSpec;
   condition: ConditionExpr | null; // when to show
   priority: QuestionPriority;
@@ -670,6 +670,8 @@ interface InputSpec {
   allow_unknown: boolean;           // renders an explicit "Not sure" affordance
 }
 ```
+
+`help_text` is required since bank 1.13.0: two or three short sentences, read by the person and never sent to the interviewer. An older bank version may lack it, so the stored column stays nullable. A field of an entity schema may carry one too, where its prompt can be misread. The rules are in `question-bank-notes.md` section 4b.
 
 `allow_unknown` defaults to true. An intake that forces a number out of an owner who doesn't have one produces a confident wrong profile, which is worse than an honest gap.
 
@@ -854,7 +856,7 @@ interface ModeDecisionInputs {
   has_revenue: boolean;
   monthly_order_count: number | null;
   months_operating: number | null;
-  employee_count: number;               // 1.6 team size minus every owner: 9.2 rows engaged as "owner", at least one (S7)
+  employee_count: number;               // 1.6 team size minus every owner: 9.2 rows engaged as "owner" or "partner", at least one (S7)
   has_active_ad_spend: boolean;
   has_customer_support_process: boolean;
   has_existing_automations: boolean;

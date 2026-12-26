@@ -10,6 +10,7 @@ export interface IntakeQuestion {
   priority: "core" | "important" | "deep" | "optional";
   cost: number;
   prompt: string;
+  /** What the "i" beside it says: what is asked, what counts and what doesn't. */
   help: string | null;
   input_type:
     | "text"
@@ -84,6 +85,8 @@ export interface IntakeChip {
 export interface EntityField {
   key: string;
   prompt: string;
+  /** What the "i" beside it says, for a field that can be misread. */
+  help?: string | null;
   input_type: IntakeQuestion["input_type"];
   options: IntakeOption[];
   priority: "core" | "important" | "deep" | "optional";

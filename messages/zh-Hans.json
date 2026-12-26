@@ -366,6 +366,7 @@
       "unknown": "不确定",
       "emptyUnknown": "请回答此问题，或选择“不确定”继续。",
       "emptySkip": "请回答此问题，或选择“暂时跳过”继续。",
+      "explain": "这个问题的意思",
       "entityEmpty": "至少填写一行的第一个字段才能记录。",
       "speak": "语音回答",
       "spokenAfter": "请检查一遍并修改，然后按“下一题”记录。",
@@ -395,6 +396,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "“{prompt}”的意思",
       "addDetail": "添加详情",
       "hideDetail": "收起详情",
       "remove": "删除",

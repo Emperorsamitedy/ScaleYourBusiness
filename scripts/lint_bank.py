@@ -43,6 +43,81 @@ VALUE_ONLY_INPUTS = {"number", "money", "date", "percent"}
 NONE_LIKE = {"none", "none_yet", "no", "nothing", "not_applicable"}
 
 
+# The "i" beside a question (help_text, TASKS-TEDI 40): two or three short
+# sentences that say what is asked, what counts and what doesn't. Every
+# question has one; a table's field only where its prompt can be misread, and
+# there one sentence can do.
+QUESTION_HELP_SENTENCES = (2, 3)
+FIELD_HELP_SENTENCES = (1, 3)
+# The longest text that is still read rather than skipped. English is the
+# shortest of the languages written with letters: the others get a third more.
+HELP_MAX = 270
+HELP_MAX_OVERLAY = 360
+
+
+# A dot after one of these ends nothing, unless a capital follows it ("etc. Then").
+ABBREVIATION = re.compile(
+    r"(?:^|\W)(?:approx|etc|incl|vs|bzw|ca|evtl|ggf|inkl|usw|aprox|ej|máx|mín|núm|env|kb|ill|pl|"
+    r"stb|др|пр|руб|тыс|lun|mar|mié|jue|vie|sáb|dom|mer|jeu|ven|sam|dim|\d+)$",
+    re.IGNORECASE,
+)
+
+
+def sentence_count(text):
+    """How many sentences a text has, in any of the seven languages.
+
+    One ends at . ! ? before a space or the end of the text, or at 。！？
+    anywhere. What follows may be a capital, a figure or a small letter
+    ("eBay …"). Not ends: a single letter before the dot ("z. B."), a known
+    abbreviation or an ordinal before a small letter or a figure ("kb. 40",
+    "2. day"), and a mark closing a quotation inside a sentence that goes on.
+    """
+    count = 0
+    for m in re.finditer(r"[.!?…。！？]+(?:[\u00a0\u202f]?[\"'”’»“)）])*", text):
+        rest = text[m.end() :]
+        if not rest.strip():
+            count += 1
+            continue
+        if m.group()[0] in "。！？":
+            # A quoted question ("…吗？") sits inside a sentence that goes on;
+            # a quoted statement ends it, unless a comma follows.
+            quoted = m.group()[-1] not in "。！？"
+            count += not quoted or (m.group()[0] == "。" and rest[0] not in "，、；：。")
+            continue
+        if m.group()[0] == "." and re.search(r"(?:^|\W)[^\W\d_]$", text[: m.start()]):
+            continue
+        following = rest.lstrip().lstrip("\"'“„«‘¿¡(\u00a0\u202f")
+        if not rest[0].isspace():
+            continue
+        if not following[:1].isupper():
+            quoted = m.group()[-1] not in ".!?…"
+            if quoted or m.group()[0] == "…" or ABBREVIATION.search(text[: m.start()]):
+                continue
+        count += 1
+    return count
+
+
+def english_help(spec):
+    """The English words behind an "i", or None when there are none or they aren't {"en": text}."""
+    help_text = spec.get("help_text")
+    text = help_text.get("en") if isinstance(help_text, dict) else None
+    return text if isinstance(text, str) and text.strip() else None
+
+
+def help_problems(text, prompt, sentences, longest):
+    """What is wrong with the words behind an "i", as (kind, detail); prompt: the one it must not open with."""
+    problems = []
+    low, high = sentences
+    n = sentence_count(text)
+    if not low <= n <= high:
+        problems.append(("help_text_sentences", f"{n} sentences, not {low} to {high}"))
+    if len(text) > longest:
+        problems.append(("help_text_too_long", f"{len(text)} characters, at most {longest}"))
+    if prompt and text.strip().lower().startswith(prompt.strip().lower()):
+        problems.append(("help_text_repeats_prompt", text))
+    return problems
+
+
 def load(path: Path):
     if not path.exists():
         print(f"ERROR: bank not found at {path}", file=sys.stderr)
@@ -257,10 +332,24 @@ def lint(bank):
         else:
             check_prompt_matches_input(prompt["en"], q["input"], label)
 
+        text = english_help(q)
+        if text is None:
+            issues["missing_help_text"].append(label)
+        else:
+            asked = prompt.get("en") if isinstance(prompt, dict) else None
+            for kind, detail in help_problems(text, asked, QUESTION_HELP_SENTENCES, HELP_MAX):
+                issues[kind].append(f"{label}: {detail}")
+
     # entity schema fields get the same input checks
     for name, schema in schemas.items():
         for f in schema["fields"]:
             check_input(f["input"], f"{name}.{f['key']}")
+            text = english_help(f)
+            if text is None and f.get("help_text") is not None:
+                issues["missing_help_text"].append(f"{name}.{f['key']}")
+            if text is not None:
+                for kind, detail in help_problems(text, None, FIELD_HELP_SENTENCES, HELP_MAX):
+                    issues[kind].append(f"{name}.{f['key']}: {detail}")
 
     return issues, questions, vocabs, schemas
 
@@ -315,7 +404,8 @@ def translatable(bank):
 
     questions/<id>/prompt, questions/<id>/help_text,
     questions/<id>/option_labels/<code>, entity_schemas/<name>/label,
-    entity_schemas/<name>/fields/<key>, vocabularies/<id>/<code>. A
+    entity_schemas/<name>/fields/<key>, entity_schemas/<name>/field_help/<key>,
+    vocabularies/<id>/<code>. A
     vocabulary option's English is its humanised code, as the intake prints
     it; a question's option_labels (its own words) are keyed under it.
     """
@@ -323,14 +413,16 @@ def translatable(bank):
     for q in bank["questions"]:
         qid = q["id"]
         out[f"questions/{qid}/prompt"] = q["prompt"]["en"]
-        if isinstance(q.get("help_text"), dict) and q["help_text"].get("en"):
-            out[f"questions/{qid}/help_text"] = q["help_text"]["en"]
+        if english_help(q):
+            out[f"questions/{qid}/help_text"] = english_help(q)
         for code, text in (q["input"].get("option_labels") or {}).items():
             out[f"questions/{qid}/option_labels/{code}"] = text["en"]
     for name, schema in bank["entity_schemas"].items():
         out[f"entity_schemas/{name}/label"] = schema["label"]["en"]
         for f in schema["fields"]:
             out[f"entity_schemas/{name}/fields/{f['key']}"] = f["prompt"]["en"]
+            if english_help(f):
+                out[f"entity_schemas/{name}/field_help/{f['key']}"] = english_help(f)
     for vid, codes in bank["vocabularies"].items():
         for code in codes:
             out[f"vocabularies/{vid}/{code}"] = humanize(code)
@@ -362,9 +454,9 @@ def flatten_overlay(overlay, issues, label):
             issues["overlay_not_words"].append(f"{label}: entity_schemas/{name}")
             continue
         for part, value in entry.items():
-            if part == "fields" and isinstance(value, dict):
+            if part in ("fields", "field_help") and isinstance(value, dict):
                 for key, text in value.items():
-                    put(f"entity_schemas/{name}/fields/{key}", text)
+                    put(f"entity_schemas/{name}/{part}/{key}", text)
             else:
                 put(f"entity_schemas/{name}/{part}", value)
     for vid, entry in (overlay.get("vocabularies") or {}).items():
@@ -421,6 +513,15 @@ def typography(locale, text):
     return problems
 
 
+def help_of(key):
+    """How many sentences the words behind an "i" take, and the prompt they must not open with."""
+    if key.startswith("questions/") and key.endswith("/help_text"):
+        return QUESTION_HELP_SENTENCES, key[: -len("help_text")] + "prompt"
+    if "/field_help/" in key:
+        return FIELD_HELP_SENTENCES, None
+    return None, None
+
+
 def lint_overlay(english, overlay, locale, bank_version, glossary, issues):
     """One overlay against the bank's English: coverage, figures, sameness, the glossary."""
     label = locale
@@ -475,6 +576,11 @@ def lint_overlay(english, overlay, locale, bank_version, glossary, issues):
             continue
         if text != text.strip():
             issues["overlay_untrimmed_string"].append(f"{label}: {key}")
+        sentences, prompt_key = help_of(key)
+        if sentences:
+            asked = words.get(prompt_key)
+            for kind, detail in help_problems(text, asked, sentences, HELP_MAX_OVERLAY):
+                issues[f"overlay_{kind}"].append(f"{label}: {key}: {detail}")
         for problem in typography(locale, text):
             issues["overlay_typography"].append(f"{label}: {key}: {problem}: {text}")
         if sorted(PLACEHOLDER.findall(text)) != sorted(PLACEHOLDER.findall(en)):

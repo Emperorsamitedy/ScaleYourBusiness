@@ -42,14 +42,14 @@ import {
   leftInArea,
   openCount,
 } from "../intake/record";
-import { QuestionWhy } from "../intake/QuestionWhy";
+import { Explain } from "../intake/Explain";
+import { WhereToLook } from "../intake/WhereToLook";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { partialDate } from "../../lib/i18n/format";
 import { estimatedCell } from "../../lib/intake/basis";
 import { amountWire } from "../../lib/intake/row-currency";
-import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import { Speaker } from "./ChatTurn";
 import type { AnswerKind, Choice, Exchange, RowSay, RowsDraft } from "./interview-model";
@@ -429,9 +429,15 @@ function RowsAnswer({
 
       {asked && askedKind && (
         <div className="lxi-sub">
-          <p className="lxi-sub-q">
-            <span className="fig">{rowNo}</span> · {asked.prompt}
-          </p>
+          <Explain
+            key={asked.key}
+            text={asked.help}
+            label={it("entity.explain", { prompt: asked.prompt })}
+          >
+            <p className="lxi-sub-q">
+              <span className="fig">{rowNo}</span> · {asked.prompt}
+            </p>
+          </Explain>
           <Answerer
             key={`${rowNo}-${asked.key}-${draft.editing === null ? "new" : "detail"}`}
             kind={askedKind}
@@ -887,12 +893,14 @@ export function LexInterview({
               </span>
             )}
           </p>
-          <p className="lxi-prompt">{question.prompt}</p>
-          {question.help && (
-            <Fold label="why" className="lxi-why">
-              <QuestionWhy question={question} />
-            </Fold>
-          )}
+          <Explain
+            key={`i-${question.id}`}
+            text={question.help}
+            label={it("question.explain")}
+            more={<WhereToLook question={question} />}
+          >
+            <p className="lxi-prompt">{question.prompt}</p>
+          </Explain>
 
           {kind === "rows" ? (
             <RowsAnswer key={question.id} question={question} busy={busy} onRows={answerRows} />

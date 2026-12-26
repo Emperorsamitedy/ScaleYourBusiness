@@ -22,6 +22,7 @@ function question(id: string, writes_to: string, vocabulary_id: string, conditio
     section: "identity",
     writes_to,
     prompt: { en: "Which one?" },
+    help_text: { en: "The one that is true today. Not the one you hope for." },
     input: { type: "single_select", vocabulary_id } as Record<string, unknown>,
     condition,
     priority: "core",

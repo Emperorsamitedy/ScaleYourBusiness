@@ -16,7 +16,7 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 | Important | 115 |
 | Deep | 9 |
 
-Counts as of bank 1.12.0, as `lint_bank.py` prints them (1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.13.0, as `lint_bank.py` prints them (1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -158,6 +158,19 @@ Only an idea: 4.3b, 5.3d, 9.1b, 9.4a, 9.4b, 10.2, 10.3 and 10.4a are not asked, 
 
 ---
 
+## 4b. The words behind the "i" (bank 1.13.0, TASKS-TEDI 40)
+
+Every question has a small "i" beside it. Pressed, it says in two or three short sentences what is being asked, what counts and what doesn't, with an example where one helps. The words are the question's `help_text`. Before 1.13.0 only some questions had one, shown under a "Why?" at the foot of the card; that fold is gone, so one control does the one job, on the form and in Lex's interview.
+
+- **What it says.** It takes away a doubt: money taken, not profit; a warehouse isn't open to customers; what to enter when there is none. It never repeats the question. It names an option by the words on the screen, says "Not sure" only where the question allows it, and tells someone with nothing to report to say so, never to choose "Not sure" (a gap and a "none" are different answers). It says to skip only a question that isn't core and has no way to say "none": a skipped core question is not answered, so the core would never be complete. It promises nothing about who reads the answer, because the whole team can. It gives no legal or tax advice.
+- **Where a wrong word costs a wrong figure.** 4.1 names "No" (open, nobody has paid yet) beside "Not launched" (not open yet). 4.2b names "Bank transfer only". 9.2 asks for a row for each person, because each row marked "Employee" is one employee in the comparison with similar businesses. On its engagement field "Owner" is the person answering and "Partner" owns part of the business with them; both are owners in `employee_count`. `lib/bank/help-texts.test.ts` holds all seven languages to this.
+- **What the linter holds it to.** A question without one is refused (`missing_help_text`). Two or three sentences (`help_text_sentences`), at most 270 characters in English and 360 in the other languages (`help_text_too_long`), and it may not open with the question itself (`help_text_repeats_prompt`). A sentence that begins with a figure or a small letter counts; an abbreviation ends none. Words that aren't `{ "en": … }` are refused as missing. An overlay is held to the same, and to having every one.
+- **A table's fields.** A field of an entity schema has a `help_text` only where its prompt can be misread (31 of them), and one sentence can do.
+- **Not in the interviewer's prompt.** `lib/interviewer/prompt.ts` sends the model no `help_text`, so these words cost nothing per turn and the cached block did not grow. A test holds it to that.
+- **Versions.** Changing one of these is changing the bank: the bank's version goes up, and the version of each question whose words changed.
+
+---
+
 ## 5. Deliberate additions beyond MAIN.txt
 
 Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in bank 1.8.0, and 6.1f in bank 1.9.0. Each exists because a later module cannot function without it.
@@ -213,7 +226,8 @@ Three rules held throughout:
    `question-bank-v1.<locale>.json` — es-ES, de-DE, fr-FR, hu-HU, ru-RU,
    zh-Hans. An overlay holds only words, keyed by the bank's own ids:
    `questions.<id>.prompt`, `.help_text`, `.option_labels.<code>`;
-   `entity_schemas.<name>.label`, `.fields.<key>`; `vocabularies.<id>.<code>`
+   `entity_schemas.<name>.label`, `.fields.<key>`, `.field_help.<key>` (for a
+   field whose English has a `help_text`); `vocabularies.<id>.<code>`
    (a code's English is its humanised code unless a question's
    `option_labels` gives its own words). Codes, conditions, `writes_to` and
    types never appear in one, and answers are stored as codes and values

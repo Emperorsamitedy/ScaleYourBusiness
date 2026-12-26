@@ -63,6 +63,7 @@ const NOUNS: Readonly<Record<string, string>> = {
 interface RawSchemaField {
   key: string;
   prompt?: Record<string, string>;
+  help_text?: Record<string, string>;
   input: InputSpec;
   priority?: EntityField["priority"];
 }
@@ -87,6 +88,7 @@ export async function loadEntityFields(
     fields.map(async (f) => ({
       key: f.key,
       prompt: words.entityField(schemaKey, f.key, (f.prompt?.en ?? f.key).trim()),
+      help: words.entityHelp(schemaKey, f.key, f.help_text?.en ?? null),
       input_type: f.input.type,
       options: await optionsFor(f.input),
       priority: f.priority ?? "important",

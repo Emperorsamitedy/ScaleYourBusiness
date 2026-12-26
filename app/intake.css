@@ -868,6 +868,7 @@ button.ix-tile:disabled {
      ("Roughly how many do you sell per month?"); one column on a phone. */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 10px 12px;
+  align-items: start;
 }
 .ix-entity-grid.detail {
   margin-top: 10px;
@@ -933,15 +934,6 @@ button.ix-tile:disabled {
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid var(--rule-soft);
-}
-.ix-purpose {
-  flex: 1 1 320px;
-  margin: 0;
-  max-width: 62ch;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--sheet-ink-2);
 }
 .ix-q-nav {
   display: flex;
@@ -1510,9 +1502,9 @@ button.ix-tile:disabled {
   }
 }
 
-/* Folded detail (decluttered 2026-11-09, owner's instruction): a question's
-   purpose, how a figure was worked out, a lede or an error's reason sit
-   behind one closed disclosure per card. */
+/* Folded detail (decluttered 2026-11-09, owner's instruction): how a figure
+   was worked out, a lede or an error's reason sit behind one closed
+   disclosure per card. */
 .ix-how {
   margin: 12px 0 0;
   font-size: 14px;
@@ -1538,9 +1530,6 @@ button.ix-tile:disabled {
 .ix-how p {
   margin: 8px 0 0;
   max-width: var(--measure);
-}
-.ix-q-foot .ix-how {
-  margin: 0;
 }
 
 /* ══ The interview in the owner app's look (the owner's fourth round, 2026-11-20:
@@ -1852,9 +1841,6 @@ button.ix-tile:disabled {
   color: var(--sheet-ink-2);
   opacity: 1;
 }
-.ix-purpose {
-  font-size: 13px;
-}
 
 /* the tape: the newest facts in the app's own type */
 .ix-tape-line {
@@ -1866,7 +1852,7 @@ button.ix-tile:disabled {
 
 /* second pass, after the walk in a browser */
 
-/* a part's status and the question's "Why?": sentence case */
+/* a part's status and a fold: sentence case */
 .ix-tile-status {
   font-size: 12px;
   letter-spacing: 0;

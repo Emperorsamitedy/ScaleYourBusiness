@@ -366,6 +366,7 @@
       "unknown": "Not sure",
       "emptyUnknown": "Answer this, or choose “Not sure” to move on.",
       "emptySkip": "Answer this, or choose “Skip for now” to move on.",
+      "explain": "What this question means",
       "entityEmpty": "Fill in at least the first field of one row to record.",
       "speak": "Speak your answer",
       "spokenAfter": "Read it over and fix anything, then press Next to record it.",
@@ -395,6 +396,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "What “{prompt}” means",
       "addDetail": "Add detail",
       "hideDetail": "Hide detail",
       "remove": "Remove",

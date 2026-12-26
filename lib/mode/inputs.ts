@@ -62,7 +62,8 @@ async function coreDataConfidence(profileId: string): Promise<number> {
  * §9 employee_count from 1.6's team size and 9.2's rows (audit S7). The
  * team size counts everyone "including you"; every 9.2 row engaged as
  * "owner" is an owner too, not staff — three co-owners are a team of
- * three with no employees. Those rows are roles, not people (one owner can
+ * three with no employees. So is a "partner": the question says that is
+ * someone who owns part of the business (TASKS-TEDI 40). Those rows are roles, not people (one owner can
  * hold two), so they never cancel out staff the list names: any "employee"
  * row means at least one. With no team size, the rows engaged as
  * "employee" are the count.
@@ -71,7 +72,7 @@ export function employeeCount(
   teamSize: number | null,
   engagements: readonly (string | null)[] | null,
 ): number {
-  const owners = (engagements ?? []).filter((e) => e === "owner").length;
+  const owners = (engagements ?? []).filter((e) => e === "owner" || e === "partner").length;
   const employees = (engagements ?? []).filter((e) => e === "employee").length;
   if (teamSize === null) return employees;
   return Math.max(employees > 0 ? 1 : 0, teamSize - Math.max(1, owners));

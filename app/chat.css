@@ -806,9 +806,6 @@
   font-size: 13.5px;
   color: var(--sheet-ink-2);
 }
-.lxi-why {
-  margin: 0;
-}
 .lxi-opts {
   display: flex;
   flex-wrap: wrap;

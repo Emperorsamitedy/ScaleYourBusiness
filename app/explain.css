@@ -1,0 +1,145 @@
+/* The "i" beside a question and the words it opens
+   (components/intake/Explain.tsx). The mark is level with the question's
+   first line; the area that can be pressed is wider than the mark. The words
+   are plain text under the question: no box, no colour of their own. */
+
+.ask-root {
+  min-width: 0;
+}
+.ask-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ask-row > :first-child {
+  min-width: 0;
+}
+.ask-i {
+  /* --ask-line: the height of the line the mark sits on, set where it is used. */
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: calc((var(--ask-line, 24px) - 44px) / 2) -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink-2);
+  cursor: pointer;
+}
+.ask-i svg {
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.ask-i:hover {
+  color: var(--sheet-ink);
+}
+.ask-i[aria-expanded="true"] {
+  color: var(--sheet-ink);
+}
+.ask-i[aria-expanded="true"] circle {
+  fill: currentColor;
+}
+.ask-i[aria-expanded="true"] path {
+  stroke: var(--paper);
+}
+.ask-i:focus-visible {
+  outline: none;
+}
+.ask-i:focus-visible svg {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.ask-text {
+  margin: 10px 0 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.ask-more {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--sheet-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the form's question */
+.ix-ask {
+  --ask-line: 35px;
+  margin-bottom: 18px;
+}
+.ix-ask .ix-prompt {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .ix-ask {
+    --ask-line: 28px;
+  }
+}
+
+/* a field of a table on the form: the mark beside its box */
+.ix-sub-ask {
+  --ask-line: 42px;
+}
+.ix-sub-ask .ask-row > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.ix-sub-name {
+  display: none;
+}
+.ix-sub-ask .ask-text {
+  margin-top: 6px;
+  font-size: 13.5px;
+}
+
+/* On a phone the box is too short for its field's name: the name stands
+   above it with the mark beside it, and the box is left empty. */
+@media (max-width: 760px) {
+  .ix-sub-ask {
+    --ask-line: 20px;
+  }
+  .ix-sub-ask .ask-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .ix-sub-name {
+    display: block;
+    flex: 1;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--sheet-ink);
+    overflow-wrap: anywhere;
+  }
+  .ix-sub-ask .ask-row > :nth-child(2) {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  .ix .ix-sub-ask .ix-input::placeholder {
+    color: transparent;
+  }
+  .ix-sub-ask select:has(option[value=""]:checked) {
+    text-indent: -999px;
+  }
+}
+
+/* in the conversation */
+.lxi .ask {
+  --ask-line: 23px;
+}
+.lxi-sub .ask {
+  --ask-line: 21px;
+}
+.lxi .ask-text {
+  margin-top: 6px;
+  font-size: 13.5px;
+}

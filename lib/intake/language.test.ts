@@ -19,7 +19,10 @@ const { bootstrapIntake, getIntakeState, IntakeError, submitAnswer } = await imp
 type Overlay = {
   questions: Record<string, { prompt: string; help_text?: string }>;
   vocabularies: Record<string, Record<string, string>>;
-  entity_schemas: Record<string, { label: string; fields: Record<string, string> }>;
+  entity_schemas: Record<
+    string,
+    { label: string; fields: Record<string, string>; field_help?: Record<string, string> }
+  >;
 };
 const overlay = (l: string): Overlay =>
   JSON.parse(readFileSync(`specs/question-bank-v1.${l}.json`, "utf8")) as Overlay;
@@ -123,6 +126,10 @@ describe("the deterministic intake in every language", () => {
     expect(state.question?.id).toBe("3.1");
     const price = state.question?.entity_fields?.find((f) => f.key === "price");
     expect(price?.prompt).toBe(words.entity_schemas.offer?.fields.price);
+    // What its "i" says; a field with nothing to misread has none.
+    expect(price?.help).toBe(words.entity_schemas.offer?.field_help?.price);
+    expect(price?.help).toBeTruthy();
+    expect(state.question?.entity_fields?.find((f) => f.key === "name")?.help).toBeNull();
     const kind = state.question?.entity_fields?.find((f) => f.key === "kind");
     expect(kind?.options.find((o) => o.code === "service")?.label).toBe(
       (words.vocabularies.offer_kind as Record<string, string>).service,

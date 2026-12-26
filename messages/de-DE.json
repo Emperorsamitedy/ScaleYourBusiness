@@ -366,6 +366,7 @@
       "unknown": "Nicht sicher",
       "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
       "emptySkip": "Beantworten Sie die Frage, oder wählen Sie „Vorerst überspringen“, um weiterzugehen.",
+      "explain": "Was mit dieser Frage gemeint ist",
       "entityEmpty": "Füllen Sie mindestens das erste Feld einer Zeile aus, um zu erfassen.",
       "speak": "Antwort einsprechen",
       "spokenAfter": "Lesen Sie den Text durch und korrigieren Sie, was nötig ist; drücken Sie dann „Weiter“, um ihn zu erfassen.",
@@ -395,6 +396,7 @@
     },
     "entity": {
       "choose": "{prompt}…",
+      "explain": "Was mit „{prompt}“ gemeint ist",
       "addDetail": "Details hinzufügen",
       "hideDetail": "Details ausblenden",
       "remove": "Entfernen",
