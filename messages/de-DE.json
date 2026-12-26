@@ -1275,7 +1275,8 @@
         "read": "Im Web gelesen",
         "worked": "Von Lex berechnet",
         "document": "Aus einer hochgeladenen Datei",
-        "default": "Startannahme von Lex, bis Sie bestätigen"
+        "default": "Startannahme von Lex, bis Sie bestätigen",
+        "confirmed": "Sie, mit Ihrem Ja zu dem, was eine frühere Antwort ergibt"
       },
       "was": "War {value} bis {date}",
       "wasGap": "Bis {date}: {value}",
@@ -12827,5 +12828,35 @@
       "changed": "Ihre Antwort wurde inzwischen an anderer Stelle geändert. Laden Sie die Seite neu, um sie zu sehen.",
       "failed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal."
     }
+  },
+  "leftover": {
+    "heading": "Fragen, die Sie übersprungen haben oder bei denen Sie unsicher waren",
+    "lede": "Ich habe sie mit dem verglichen, was Sie mir schon gesagt haben. Nichts wird erfasst, bevor Sie zustimmen.",
+    "ledeSome": "Ich habe {count} davon mit dem verglichen, was Sie mir schon gesagt haben. Nichts wird erfasst, bevor Sie zustimmen.",
+    "ledeOpen": "Sie können jede davon noch beantworten.",
+    "checking": "Ich vergleiche sie mit Ihren anderen Antworten",
+    "told": "Das haben Sie mir schon gesagt:",
+    "settled": "Das trifft nicht mehr zu, denn Sie haben gesagt:",
+    "soAnswer": "Die Antwort hier ist also <b>{answer}</b>?",
+    "more": "{count, plural, one {und # weitere Antwort} other {und # weitere Antworten}}",
+    "fromProducts": "Preis, Kosten und monatliche Verkäufe von {count, plural, one {# Produkt oder Leistung} other {allen # Produkten und Leistungen}} zusammen",
+    "skipped": "Übersprungen",
+    "unknown": "Sie haben gesagt, Sie wissen es nicht",
+    "yes": "Ja",
+    "no": "Nein",
+    "change": "Ändern",
+    "leaveOut": "Weglassen",
+    "answerAnyway": "Trotzdem beantworten",
+    "answer": "Beantworten",
+    "leftOut": "Weggelassen",
+    "putBack": "Zurückholen",
+    "showAll": "Alle {count} anzeigen",
+    "showFewer": "Weniger anzeigen",
+    "doneYes": "Erfasst.",
+    "doneLeftOut": "Weggelassen. Die Frage zählt nicht mehr als offen.",
+    "doneLeftOutUnknown": "Weggelassen. Sie können die Frage jederzeit zurückholen.",
+    "donePutBack": "Die Frage ist wieder da.",
+    "moved": "Ihre Antworten haben sich inzwischen geändert. So steht es jetzt.",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal."
   }
 }

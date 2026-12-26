@@ -23,6 +23,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { matchingSession, resolveAccess } from "../../../lib/auth/access";
 import { logSafeError } from "../../../lib/core/log-safe";
 import type { Money } from "../../../lib/core/money";
+import { isOwnersAnswer } from "../../../lib/core/source-ref";
 import { readCurrentField } from "../../../lib/profile/field-store";
 import type { ConsentStatus } from "../../../lib/crm/contacts";
 import { ContactError } from "../../../lib/crm/contacts";
@@ -141,7 +142,7 @@ function onError(error: unknown, accountId: string | null): NextResponse {
 
 async function statedWinRate(profileId: string): Promise<number | null> {
   const f = await readCurrentField<unknown>(profileId, WIN_RATE_KEY);
-  return f && f.status === "answered" && typeof f.value === "number" ? f.value : null;
+  return isOwnersAnswer(f) && typeof f.value === "number" ? f.value : null;
 }
 
 export async function GET(): Promise<NextResponse> {

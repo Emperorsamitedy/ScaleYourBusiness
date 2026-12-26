@@ -34,6 +34,7 @@ import {
   failedRun,
   toModelRun,
 } from "./recalibrate";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export interface Target {
   profile_id: string;
@@ -207,6 +208,7 @@ async function askedFor(profileId: string): Promise<AskedEntry[]> {
         field_key: fieldRecords.field_key,
         status: fieldRecords.status,
         value: fieldRecords.value,
+        source: fieldRecords.source,
       })
       .from(fieldRecords)
       .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at))),
@@ -215,12 +217,10 @@ async function askedFor(profileId: string): Promise<AskedEntry[]> {
   const out: AskedEntry[] = [];
   for (const q of applicable) {
     const r = byKey.get(q.writes_to);
-    if (!r || (r.status !== "answered" && r.status !== "unknown" && r.status !== "skipped"))
-      continue;
+    if (!r || (!isOwnersAnswer(r) && r.status !== "unknown" && r.status !== "skipped")) continue;
     out.push({
       question_id: q.id,
-      answer_repr:
-        r.status === "answered" ? (JSON.stringify(r.value)?.slice(0, 60) ?? "") : r.status,
+      answer_repr: isOwnersAnswer(r) ? (JSON.stringify(r.value)?.slice(0, 60) ?? "") : r.status,
     });
   }
   return out;

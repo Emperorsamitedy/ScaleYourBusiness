@@ -48,6 +48,7 @@ import {
 } from "../../db/schema";
 import { readCurrentField } from "../profile/field-store";
 import { enumCode } from "../core/enum-value";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export class ContactError extends Error {
   readonly status: number;
@@ -211,7 +212,7 @@ export async function outboundPosture(profileId: string): Promise<OutboundPostur
   const field = await readCurrentField<unknown>(profileId, "customers.marketing_consent_status");
   // "Unsure" is stored as unknown (rule 5): the owner did answer.
   if (field?.status === "unknown") return "caution";
-  const code = field && field.status === "answered" ? enumCode(field.value) : null;
+  const code = isOwnersAnswer(field) ? enumCode(field.value) : null;
   if (code === null) return "unknown";
   if (code === "no_consent") return "disabled";
   if (code === "explicit_consent") return "enabled";

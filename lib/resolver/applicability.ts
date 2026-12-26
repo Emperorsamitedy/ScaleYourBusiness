@@ -19,6 +19,7 @@ import {
   fieldRecords,
   goals,
   offers,
+  questionsLeftOut,
   staffRoles,
   suppliers,
 } from "../../db/schema";
@@ -26,6 +27,7 @@ import type { ConditionContext, ConditionExpr, FieldView } from "../conditions/e
 import { evaluate } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import { inForce, leftOutKeys } from "../intake/leftover/left-out";
 import type { ProfileSection } from "../profile/sections";
 
 export class ResolverError extends Error {
@@ -55,6 +57,9 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     views.set(record.field_key, { status: record.status as FieldStatus, value: record.value });
   }
 
+  // As recorded, before the entity lists take their keys below: a finding rests on records.
+  const recorded = new Map(views);
+
   const spines = [
     ["offers", offers],
     ["suppliers", suppliers],
@@ -80,7 +85,24 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     views.set(key, rows.length > 0 ? { status: "answered", value: rows } : { status, value: null });
   }
 
-  return { get: (fieldKey) => views.get(fieldKey) };
+  const ctx: ConditionContext = { get: (fieldKey) => views.get(fieldKey) };
+  const rows = await db
+    .select({ field_key: questionsLeftOut.field_key, rests_on: questionsLeftOut.rests_on })
+    .from(questionsLeftOut)
+    .where(and(eq(questionsLeftOut.profile_id, profileId), isNull(questionsLeftOut.taken_back_at)));
+  if (rows.length === 0) return ctx;
+  const asked = await db
+    .select({ writes_to: bankQuestions.writes_to, condition: bankQuestions.condition })
+    .from(bankQuestions)
+    .innerJoin(
+      bankVersions,
+      and(eq(bankVersions.version, bankQuestions.bank_version), eq(bankVersions.is_current, true)),
+    );
+  const { facts } = inForce(
+    asked.filter((q) => conditionHolds(q.condition, ctx)),
+    recorded,
+  );
+  return { ...ctx, left_out: leftOutKeys(rows, recorded, facts) };
 }
 
 export interface ApplicableQuestion {
@@ -103,6 +125,14 @@ export function conditionHolds(condition: unknown, ctx: ConditionContext): boole
   return condition === null || evaluate(condition as ConditionExpr, ctx);
 }
 
+/** Pure: whether a question is one for this business: its condition holds and nobody left it out. */
+export function applies(
+  q: { writes_to: string; condition: unknown },
+  ctx: ConditionContext,
+): boolean {
+  return conditionHolds(q.condition, ctx) && !ctx.left_out?.has(q.writes_to);
+}
+
 /**
  * The questions from the CURRENT bank whose condition holds for this
  * profile right now (null condition = always applicable). Applicability
@@ -122,7 +152,7 @@ export async function applicableQuestions(profileId: string): Promise<Applicable
     .where(eq(bankQuestions.bank_version, current.version));
 
   return questions
-    .filter((q) => conditionHolds(q.condition, ctx))
+    .filter((q) => applies(q, ctx))
     .map((q) => {
       const view = ctx.get(q.writes_to);
       return {

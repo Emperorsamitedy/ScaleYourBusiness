@@ -14,6 +14,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { competitors } from "../../db/schema";
 import type { Field } from "../core/field";
+import { isOwnersAnswer } from "../core/source-ref";
 import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -224,7 +225,7 @@ export interface DiscoveryResult {
 }
 
 const asText = (field: Field<unknown> | null): string | null => {
-  if (!field || field.status !== "answered") return null;
+  if (!isOwnersAnswer(field)) return null;
   const v = field.value;
   if (typeof v === "string") return v;
   if (Array.isArray(v)) {

@@ -16,6 +16,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { readCurrentField, writeField } from "../profile/field-store";
 import { MULTI_ZONE, SINGLE_ZONE, countryCode, normCountry as norm } from "../core/country";
+import { isOwnersAnswer } from "../core/source-ref";
 
 // The country maps and countryCode live in lib/core/country (pure, importable
 // by the phone line's fenced tier); re-exported so callers are unchanged.
@@ -88,7 +89,7 @@ export async function ensureTimezone(
     return { zone: current.value, via: current.status === "inferred" ? "reused" : "owner" };
   }
   const country = await readCurrentField<string>(profileId, COUNTRY_KEY);
-  if (!country || country.status !== "answered" || typeof country.value !== "string") {
+  if (!isOwnersAnswer(country) || typeof country.value !== "string") {
     return { zone: null, reason: "the country isn't known" };
   }
   const found = zoneForCountry(country.value);

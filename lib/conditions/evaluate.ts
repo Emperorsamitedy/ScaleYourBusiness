@@ -42,6 +42,8 @@ export interface FieldView {
  */
 export interface ConditionContext {
   get(fieldKey: string): FieldView | undefined;
+  /** Fields whose questions the person left out (lib/intake/leftover/left-out): they don't apply. */
+  left_out?: ReadonlySet<string>;
 }
 
 export class ConditionEvalError extends Error {

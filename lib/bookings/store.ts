@@ -40,6 +40,7 @@ import type { Executor } from "../connectors/service";
 import { upsertObservations } from "../connectors/service";
 import { isoDate, isoDateTime } from "../core/iso";
 import type { DecimalStyle } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import { readCurrentField } from "../profile/field-store";
 import { clientKey } from "./client-key";
 import type { BookingPlatform, ColumnRole } from "./import-map";
@@ -527,7 +528,7 @@ async function latestMeasuredDay(connectionId: string): Promise<string | null> {
 async function statedCapacity(profileId: string): Promise<number | null> {
   const f = await readCurrentField<unknown>(profileId, CAPACITY_KEY);
   // Only the owner's own figure: utilisation is never computed on an assumed capacity.
-  if (!f || f.status !== "answered") return null;
+  if (!isOwnersAnswer(f)) return null;
   return typeof f.value === "number" && Number.isFinite(f.value) && f.value > 0 ? f.value : null;
 }
 

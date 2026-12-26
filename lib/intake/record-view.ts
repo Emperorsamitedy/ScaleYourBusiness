@@ -14,6 +14,7 @@ import { displaySourceKind, measuredProvider } from "../connectors/measured";
 import { repr } from "../profile/factsheet";
 import type { FactWords } from "../bank/fact-words";
 import type { IntakeRecord, RecordFact } from "./types";
+import { isConfirmed } from "../core/source-ref";
 
 export interface CurrentRow {
   field_key: string;
@@ -96,6 +97,7 @@ export function toRecordFact(
     text: VALUE_BEARING.has(row.status) ? textOf(row.value) : null,
     status: row.status,
     source_kind: sourceKind,
+    ...(isConfirmed(row.source) ? { confirmed: true } : {}),
     provider: provider === null ? null : input.providerLabel(provider),
     note: row.note,
     confidence: Number(row.confidence),

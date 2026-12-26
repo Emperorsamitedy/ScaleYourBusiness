@@ -387,6 +387,18 @@ describe("a question that opens above the window", () => {
   });
 });
 
+describe("what can be changed from the record", () => {
+  it("an answer, a gap, and a worked-out value the person said yes to; never one that follows", () => {
+    const at = { question_id: "5.3a" };
+    for (const status of ["answered", "unknown", "skipped"])
+      expect(changeable(fact({ ...at, status })), status).toBe(true);
+    const inferred = { ...at, status: "inferred", source_kind: "inferred" };
+    expect(changeable(fact({ ...inferred, confirmed: true }))).toBe(true);
+    expect(changeable(fact(inferred))).toBe(false);
+    expect(changeable(fact({ question_id: null }))).toBe(false);
+  });
+});
+
 describe("the tape", () => {
   it("reads Postgres and ISO timestamps; rejects garbage", () => {
     expect(parseRecordedAt("2026-10-17 21:00:49.983+00")?.toISOString()).toBe(

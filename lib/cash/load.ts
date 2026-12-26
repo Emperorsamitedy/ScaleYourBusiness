@@ -25,6 +25,7 @@ import { SELLS_KEY, TYPE_KEY, sourceLabel } from "../charts/load";
 import { CHART_ARCHETYPES, archetypeFor } from "../charts/profiles";
 import type { Field } from "../core/field";
 import { earliestDay } from "../core/iso";
+import { isOwnersAnswer } from "../core/source-ref";
 import { MONEY_METRICS, type MetricKey } from "../connectors/provider";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
@@ -56,7 +57,7 @@ interface Group {
 
 /** An answered date fact as YYYY-MM-DD, or null. */
 function dateOf(f: Field<unknown> | undefined): string | null {
-  if (!f || f.status !== "answered") return null;
+  if (!isOwnersAnswer(f)) return null;
   // A month or a year (TASKS-TEDI 43) counts from its first day.
   return earliestDay(f.value);
 }
@@ -160,9 +161,11 @@ export async function loadCashInputs(
     (await latestBalance(accountId, today))?.fact ?? null,
     today,
   );
+  const type = facts.get(TYPE_KEY);
+  const sells = facts.get(SELLS_KEY);
   const archetype = archetypeFor(
-    facts.get(TYPE_KEY)?.status === "answered" ? facts.get(TYPE_KEY)!.value : null,
-    facts.get(SELLS_KEY)?.status === "answered" ? facts.get(SELLS_KEY)!.value : null,
+    isOwnersAnswer(type) ? type.value : null,
+    isOwnersAnswer(sells) ? sells.value : null,
   );
   const row = CHART_ARCHETYPES[archetype];
 

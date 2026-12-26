@@ -66,6 +66,8 @@ export async function writeField<T>(
      * so the caller runs runFieldValidation after its commit.
      */
     tx?: DbTx;
+    /** Who made this change, when the source alone doesn't say: an inferred value the owner confirmed. */
+    actor?: "owner";
   } = {},
 ): Promise<string> {
   const newId = crypto.randomUUID();
@@ -102,9 +104,10 @@ export async function writeField<T>(
     await tx.insert(decisionLog).values({
       profile_id: profileId,
       actor:
-        field.source.kind === "owner_input" || field.source.kind === "conversation"
+        opts.actor ??
+        (field.source.kind === "owner_input" || field.source.kind === "conversation"
           ? "owner"
-          : "system",
+          : "system"),
       kind: "profile_change",
       ref_id: newId,
       payload_hash: hashFieldPayload(profileId, field),

@@ -78,6 +78,7 @@ import { computeCompleteness, scoreQuestions } from "../scorer/completeness";
 import { computeEconomics } from "../economics/unit-economics";
 import { displaySourceKind } from "../connectors/measured";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldRecordRow } from "../profile/field-codec";
 import type { SnapshotEntity } from "../profile/snapshot";
@@ -189,7 +190,7 @@ const SPINES = [
 interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
-  byKey: Map<string, { status: FieldStatus; value: unknown; recorded_at: string }>;
+  byKey: Map<string, { status: FieldStatus; value: unknown; source: unknown; recorded_at: string }>;
   /** The current records in full, for the record sheet. */
   rows: CurrentRow[];
   /** The same rows as Field codec rows, for the live economics view. */
@@ -221,7 +222,12 @@ async function loadRecords(profileId: string): Promise<RecordsView> {
   const byKey: RecordsView["byKey"] = new Map();
   const responseKinds = new Map<string, ResponseKind>();
   for (const r of rows) {
-    byKey.set(r.field_key, { status: r.status, value: r.value, recorded_at: r.recorded_at });
+    byKey.set(r.field_key, {
+      status: r.status,
+      value: r.value,
+      source: r.source,
+      recorded_at: r.recorded_at,
+    });
     const kind = responseKindOf(r.status, displaySourceKind(r.source));
     if (kind !== null) responseKinds.set(r.field_key, kind);
     if (r.status === "answered" || r.status === "inferred" || r.status === "unknown") {
@@ -572,15 +578,12 @@ async function askedEntries(
   for (const q of applicable) {
     const record = view.byKey.get(q.writes_to);
     if (!record) continue;
-    if (
-      record.status === "answered" ||
-      record.status === "unknown" ||
-      record.status === "skipped"
-    ) {
+    if (isOwnersAnswer(record) || record.status === "unknown" || record.status === "skipped") {
       entries.push({
         question_id: q.id,
-        answer_repr:
-          record.status === "answered" ? JSON.stringify(record.value)?.slice(0, 60) : record.status,
+        answer_repr: isOwnersAnswer(record)
+          ? JSON.stringify(record.value)?.slice(0, 60)
+          : record.status,
       });
     }
   }
@@ -1251,13 +1254,13 @@ export async function submitAnswer(
    */
   opts: { note?: string; since?: string | undefined } = {},
 ): Promise<AnswerResponse> {
-  const words = await loadBankWords(locale);
-  const [applicable, view, currency] = await Promise.all([
-    applicableQuestions(profileId),
-    loadRecords(profileId),
-    reportingCurrency(profileId),
-  ]);
   if (ENTITY_KEY.test(questionId)) {
+    const words = await loadBankWords(locale);
+    const [applicable, view, currency] = await Promise.all([
+      applicableQuestions(profileId),
+      loadRecords(profileId),
+      reportingCurrency(profileId),
+    ]);
     return submitRowField(accountId, profileId, questionId, action, {
       applicable,
       view,
@@ -1273,6 +1276,11 @@ export async function submitAnswer(
   // current record is `unasked` carrying the owner's reason, which makes
   // the question a candidate again and returns it to the centre.
   if (action.kind === "reopen") {
+    const words = await loadBankWords(locale);
+    const [applicable, view] = await Promise.all([
+      applicableQuestions(profileId),
+      loadRecords(profileId),
+    ]);
     // The reason arrives from an HTTP body the route only casts, never
     // checks, so a missing one used to reach .trim() and 500 — an input
     // mistake reported as our fault. It is the same 422 as an empty one.
@@ -1316,6 +1324,42 @@ export async function submitAnswer(
     };
   }
 
+  const chip = await recordAnswer(accountId, profileId, questionId, action, locale, opts);
+  return {
+    chip,
+    state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
+      since: opts.since,
+      justSkipped: action.kind === "skip",
+    }),
+  };
+}
+
+/**
+ * Record one answer, unknown or skip, and nothing after it: the write every
+ * answer goes through, without choosing the next question.
+ */
+export async function recordAnswer(
+  accountId: string,
+  profileId: string,
+  questionId: string,
+  action: Exclude<AnswerAction, { kind: "reopen" }>,
+  locale: AppLocale = "en",
+  opts: {
+    note?: string;
+    /**
+     * Server-only (lib/intake/leftover): the person said yes to a value their
+     * earlier answers give. It is written as what it is, inferred from those
+     * facts (rule 6), and the yes is the owner's in the decision log.
+     */
+    derived?: { from: readonly string[]; method: string; confidence: number };
+  } = {},
+): Promise<IntakeChip> {
+  const words = await loadBankWords(locale);
+  const [applicable, view, currency] = await Promise.all([
+    applicableQuestions(profileId),
+    loadRecords(profileId),
+    reportingCurrency(profileId),
+  ]);
   const skippedIds = new Set(
     applicable.filter((q) => view.skippedKeys.has(q.writes_to)).map((q) => q.id),
   );
@@ -1335,7 +1379,7 @@ export async function submitAnswer(
   const options = await optionsFor(profileId, spec, words, question.id);
   const at = isoDateTime(new Date().toISOString());
 
-  const { status, value, basis, note, display } = settle(
+  const settled = settle(
     spec,
     action,
     options,
@@ -1343,20 +1387,30 @@ export async function submitAnswer(
     view.byKey.get(question.writes_to)?.status,
     opts.note,
   );
-  const confidence = ownerConfidence(status, basis);
+  const { value, basis, note, display } = settled;
+  const derived = settled.status === "answered" ? opts.derived : undefined;
+  const status: FieldStatus = derived ? "inferred" : settled.status;
 
   await writeField(
     profileId,
     createField<unknown>({
       id: fieldId(question.writes_to),
-      value: status === "answered" ? value : null,
+      value,
       status,
-      confidence,
-      source: { kind: "owner_input" },
+      confidence: derived?.confidence ?? ownerConfidence(status, basis),
+      source: derived
+        ? {
+            kind: "inferred",
+            derived_from: derived.from.map(fieldId),
+            method: derived.method,
+            confirmed: true,
+          }
+        : { kind: "owner_input" },
       observed_at: at,
       recorded_at: at,
       note,
     }),
+    derived ? { actor: "owner" } : {},
   );
 
   // The reporting currency follows the country, because nothing in the
@@ -1369,7 +1423,7 @@ export async function submitAnswer(
   // keeps its label and the economics layer still refuses to blend.
   // L-1: a currency the owner chose themselves (at sign-up or in settings)
   // is never replaced by the country's.
-  if (question.writes_to === "legal.country" && status === "answered") {
+  if (question.writes_to === "legal.country" && value !== null) {
     const resolved = currencyForCountry(value);
     if (resolved !== null && resolved !== currency) {
       await db
@@ -1379,26 +1433,20 @@ export async function submitAnswer(
     }
   }
 
-  const provenance =
-    status === "answered"
+  const provenance = derived
+    ? `${question.id} · from an earlier answer`
+    : status === "answered"
       ? `${question.id} · owner · ${basis}`
       : status === "unknown"
         ? `${question.id} · gap · will revisit`
         : `${question.id} · skipped · will return`;
 
-  const chip: IntakeChip = {
+  return {
     question_id: question.id,
     prompt: promptOf(question, words),
     display,
     provenance,
-    dot: status === "answered" ? "solid" : "hollow",
-  };
-  return {
-    chip,
-    state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
-      since: opts.since,
-      justSkipped: action.kind === "skip",
-    }),
+    dot: value !== null ? "solid" : "hollow",
   };
 }
 

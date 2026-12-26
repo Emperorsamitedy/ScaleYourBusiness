@@ -62,6 +62,7 @@ import { currentLawReview } from "../crm/law-review";
 import { BUSINESS_NAME_KEY } from "../crm/support-settings";
 import { FOLLOWUP_KIND, PIPELINE_MODULE } from "./followups";
 import { STAGE_LABELS, isOpenStage } from "./stages";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export class FollowUpSendError extends Error {
   readonly status: number;
@@ -129,7 +130,7 @@ async function draftFor(proposalId: string): Promise<DraftRow | null> {
 
 async function answered(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<string>(profileId, key);
-  return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 }

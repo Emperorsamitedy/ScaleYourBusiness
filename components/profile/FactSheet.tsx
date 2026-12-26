@@ -40,6 +40,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { LeftoverPanel, useLeftover } from "../intake/LeftoverPanel";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { ChartsPanel } from "../charts/ChartsPanel";
 import { BusinessKicker } from "../nav/BusinessKicker";
@@ -906,7 +907,14 @@ function AnswerProgress({ counts }: { counts: QuestionCounts }) {
   );
 }
 
-function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
+function OpenQuestions({
+  gaps,
+  reasons,
+}: {
+  gaps: GapRow[];
+  /** Why a skipped one still matters for this business (lib/intake/leftover), by question. */
+  reasons: ReadonlyMap<string, string>;
+}) {
   const t = useTranslations("factsheet");
   const p = useTr("factsheet.plain").tr;
   const { locale } = useFsWords();
@@ -923,7 +931,7 @@ function OpenQuestions({ gaps }: { gaps: GapRow[] }) {
             <div>
               <p className="fs-gap-q">{g.prompt}</p>
               <p className="fs-sub">
-                {gapBuysWords(g.buys, g.priority, rw, locale)}
+                {reasons.get(g.question_id) ?? gapBuysWords(g.buys, g.priority, rw, locale)}
                 {g.blocking && <> · {t("blocking")}</>}
                 {g.asked_at && (
                   <> · {t("firstAsked", { date: fmtDay(g.asked_at, undefined, locale) })}</>
@@ -985,6 +993,7 @@ export function FactSheetScreen() {
     await load();
     refreshNav();
   }, [load, refreshNav]);
+  const leftover = useLeftover(answered);
 
   useEffect(() => {
     void load();
@@ -1123,7 +1132,8 @@ export function FactSheetScreen() {
       {/* Kept in the page while the charts are open: a search, a filter and the
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
-        {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} />}
+        {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} reasons={leftover.reasons} />}
+        {!filtering && <LeftoverPanel leftover={leftover} place="sheet" />}
         {!filtering && <ToConnect />}
         {!filtering && <MissingDetails details={details} onChanged={answered} />}
 

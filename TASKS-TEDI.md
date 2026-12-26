@@ -101,7 +101,7 @@ To know when picking this up:
 - [x] 39. Exact wording ("Do you ship products to customers?" had four readings; "Could you export that data if needed?")
 - [x] 40. An "i" that explains each question in 2 or 3 sentences
 - [x] 41. "Not sure" instead of "I don't know"
-- [~] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere
+- [x] 42. When few skipped questions are left, check whether they still matter or were answered elsewhere, 26 Dec 2026 (lib/intake/leftover; Haiku once per set of answers, nothing recorded without a press)
 
 ## Answering
 

@@ -24,6 +24,7 @@ import { confidence } from "../core/confidence";
 import type { Confidence } from "../core/confidence";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { isOwnersAnswer } from "../core/source-ref";
 import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -310,7 +311,7 @@ export async function ensureHardLimits(
   llm: LimitLlm = liveLimitLlm,
 ): Promise<EnsureOutcome> {
   const boundaries = await readCurrentField<string>(profileId, BOUNDARIES_KEY);
-  if (!boundaries || boundaries.status !== "answered" || typeof boundaries.value !== "string") {
+  if (!isOwnersAnswer(boundaries) || typeof boundaries.value !== "string") {
     return { limits: [], via: "no_boundaries" };
   }
 

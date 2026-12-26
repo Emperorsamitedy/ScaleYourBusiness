@@ -11,6 +11,7 @@ import type { HourCost } from "../../components/hours/HoursScreen";
 import { HoursScreen } from "../../components/hours/HoursScreen";
 import { resolveAccess } from "../../lib/auth/access";
 import { logSafeError } from "../../lib/core/log-safe";
+import { isOwnersAnswer } from "../../lib/core/source-ref";
 import { OPEN_HOUR_COST_KEY } from "../../lib/hours/trading";
 import { readCurrentField } from "../../lib/profile/field-store";
 
@@ -28,7 +29,7 @@ async function hourCost(): Promise<HourCost | null> {
     OPEN_HOUR_COST_KEY,
   );
   // Only an answered cost: the same rule the closing signal uses (openHourCost).
-  if (field?.status !== "answered" || !field.value) return null;
+  if (!isOwnersAnswer(field) || !field.value) return null;
   const { amount_minor, currency } = field.value;
   return Number.isInteger(amount_minor) && typeof currency === "string"
     ? { amount_minor, currency }

@@ -28,6 +28,7 @@ import {
 } from "./ad-rules-check";
 import type { SocialCheck } from "./social-check";
 import { latestSocialCheck } from "./social-check";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export interface RulesView {
   found_at: string;
@@ -98,7 +99,7 @@ export async function outsideView(access: Access, locale: AppLocale): Promise<Ou
     },
     rules_due: due,
     answer: {
-      text: answer?.status === "answered" && typeof answer.value === "string" ? answer.value : null,
+      text: isOwnersAnswer(answer) && typeof answer.value === "string" ? answer.value : null,
       recorded_at: answer?.recorded_at ?? null,
     },
     applies: checked?.status === "answered" ? (checked.value?.applies ?? []) : [],
@@ -106,9 +107,9 @@ export async function outsideView(access: Access, locale: AppLocale): Promise<Ou
     questions: {
       social: {
         id: PRESENCE_FIELDS.social.question,
-        answered: addresses?.status === "answered",
+        answered: isOwnersAnswer(addresses),
       },
-      countries: { id: "1.1c", answered: sellTo?.status === "answered" },
+      countries: { id: "1.1c", answered: isOwnersAnswer(sellTo) },
     },
     can: { look: may("site.audit"), save: may("profile.edit") },
   };

@@ -235,6 +235,7 @@ export async function GET(): Promise<NextResponse> {
           status: fieldRecords.status,
           value: fieldRecords.value,
           confidence: fieldRecords.confidence,
+          source: fieldRecords.source,
           observed_at: fieldRecords.observed_at,
         })
         .from(fieldRecords)

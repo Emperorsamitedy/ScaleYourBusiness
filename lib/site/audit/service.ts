@@ -29,6 +29,7 @@ import { fieldId } from "../../core/ids";
 import { isoDateTime } from "../../core/iso";
 import { logSafeError } from "../../core/log-safe";
 import { format, money } from "../../core/money";
+import { isOwnersAnswer } from "../../core/source-ref";
 import { perCount } from "../../economics/unit-economics";
 import type { DiagnosisFinding } from "../../diagnosis/findings";
 import { pagespeedApiKey } from "../../env";
@@ -79,7 +80,7 @@ type AuditRow = typeof siteAudits.$inferSelect;
 /** The site as the owner gave it, or null. */
 async function ownerSite(profileId: string): Promise<string | null> {
   const field = await readCurrentField<string>(profileId, WEBSITE_KEY);
-  if (!field || field.status !== "answered" || typeof field.value !== "string") return null;
+  if (!isOwnersAnswer(field) || typeof field.value !== "string") return null;
   const raw = field.value.trim();
   // "none" (2.1.2.1) is no address.
   if (addressIn(raw) === null) return null;

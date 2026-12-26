@@ -1275,7 +1275,8 @@
         "read": "A weben olvasva",
         "worked": "Lex számolta ki",
         "document": "Egy feltöltött fájlból",
-        "default": "Lex kiinduló feltevése, amíg meg nem erősíti"
+        "default": "Lex kiinduló feltevése, amíg meg nem erősíti",
+        "confirmed": "Ön, amikor igent mondott arra, ami egy korábbi válaszából következik"
       },
       "was": "Korábbi érték: {value}, eddig: {date}",
       "wasGap": "Korábbi állapot: {value}, eddig: {date}",
@@ -12827,5 +12828,35 @@
       "changed": "A válaszát időközben máshol módosították. Töltse újra az oldalt, hogy lássa.",
       "failed": "Ez nem sikerült. Próbálja újra egy kicsit később."
     }
+  },
+  "leftover": {
+    "heading": "Kérdések, amelyeket kihagyott, vagy amelyekben nem volt biztos",
+    "lede": "Összevetettem őket azzal, amit már elmondott. Semmit nem rögzítek, amíg Ön jóvá nem hagyja.",
+    "ledeSome": "{count} kérdést vetettem össze azzal, amit már elmondott. Semmit nem rögzítek, amíg Ön jóvá nem hagyja.",
+    "ledeOpen": "Bármelyikre válaszolhat még.",
+    "checking": "Összevetem őket a többi válaszával",
+    "told": "Ezt már elmondta:",
+    "settled": "Ez már nem vonatkozik Önre, mert ezt mondta:",
+    "soAnswer": "Akkor itt a válasz: <b>{answer}</b>?",
+    "more": "{count, plural, one {és még # válasz} other {és még # válasz}}",
+    "fromProducts": "{count, plural, one {A # termék vagy szolgáltatás} other {Mind a # termék és szolgáltatás}} ára, költsége és havi eladása együtt",
+    "skipped": "Kihagyta",
+    "unknown": "Azt mondta, nem tudja",
+    "yes": "Igen",
+    "no": "Nem",
+    "change": "Módosítom",
+    "leaveOut": "Leveszem a listáról",
+    "answerAnyway": "Mégis válaszolok",
+    "answer": "Válaszolok",
+    "leftOut": "A listáról levett kérdések",
+    "putBack": "Visszateszem",
+    "showAll": "Mind megjelenítése ({count})",
+    "showFewer": "Kevesebb megjelenítése",
+    "doneYes": "Rögzítve.",
+    "doneLeftOut": "Levettem a listáról. Már nem számít nyitott kérdésnek.",
+    "doneLeftOutUnknown": "Levettem a listáról. Bármikor visszateheti.",
+    "donePutBack": "A kérdés visszakerült.",
+    "moved": "Közben változtak a válaszai. Most így áll a helyzet.",
+    "failed": "Ez most nem sikerült. Kérem, próbálja újra."
   }
 }

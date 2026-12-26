@@ -24,6 +24,7 @@ import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { isOwnersAnswer } from "../core/source-ref";
 import { englishTr } from "../i18n/tr";
 import type { Tr } from "../i18n/tr";
 import { addressIn } from "../presence/detect";
@@ -160,8 +161,7 @@ export async function runSiteChecks(
   const now = opts.now ?? new Date();
   const site = await readCurrentField<string>(profileId, WEBSITE_KEY);
   if (
-    !site ||
-    site.status !== "answered" ||
+    !isOwnersAnswer(site) ||
     typeof site.value !== "string" ||
     // "none" (2.1.2.1) is no address.
     addressIn(site.value) === null

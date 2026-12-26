@@ -428,6 +428,17 @@ describe("said plainly", () => {
     expect(figs.some((f) => f.key === "assumed")).toBe(false);
   });
 
+  it("leaves a question that was left out out of its gaps, and still counts a value it holds", () => {
+    const gap = { value: null, status: "unknown" };
+    const facts = [
+      fact("a", { ...gap, left_out: true }),
+      fact("b", { value: null, status: "skipped", left_out: true }),
+      fact("c", gap),
+    ];
+    expect(factFigures(facts)).toEqual([{ key: "unknown", count: 1 }]);
+    expect(factFigures([fact("a", { left_out: true })])).toEqual([{ key: "fromYou", count: 1 }]);
+  });
+
   it("ends the figures with the questions still open, and leaves a zero out", () => {
     const facts = [fact("a"), fact("b", { value: null, status: "skipped" })];
     expect(factFigures(facts, 7)).toEqual([

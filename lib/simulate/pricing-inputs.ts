@@ -27,6 +27,7 @@ import type { PricingInputs } from "./pricing";
 import { offerItems, perOrderCosts, serviceItems } from "./pricing-items";
 import type { SimText } from "./words";
 import { englishSimText, section } from "./words";
+import { isOwnersAnswer } from "../core/source-ref";
 
 /** The bookings source with the latest measured day, its window and rows. */
 async function bookingRows(accountId: string, w: SimText) {
@@ -105,15 +106,15 @@ export async function gatherPricingInputs(
     readCurrentField<unknown>(profileId, CAPACITY_KEY),
   ]);
   const archetype = archetypeFor(
-    type?.status === "answered" ? type.value : null,
-    sells?.status === "answered" ? sells.value : null,
+    isOwnersAnswer(type) ? type.value : null,
+    isOwnersAnswer(sells) ? sells.value : null,
   );
 
   const offers = offerItems(view, words);
   const bookings = await bookingRows(profile.account_id, words);
   // Only the owner's own capacity: the book's room is never worked out on an assumed one.
   const capacityPerWeek =
-    capacity?.status === "answered" &&
+    isOwnersAnswer(capacity) &&
     typeof capacity.value === "number" &&
     Number.isFinite(capacity.value) &&
     capacity.value > 0

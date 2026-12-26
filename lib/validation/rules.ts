@@ -13,7 +13,7 @@
 import { perUnit, ratioBp, scaleMinor } from "../core/money";
 import { presentAmount } from "../i18n/format";
 
-export const RULES_VERSION = "1.1.0";
+export const RULES_VERSION = "1.2.0";
 
 export type FindingKind = "gap" | "contradiction" | "implausible" | "stale";
 export type FindingSeverity = "blocking" | "high" | "medium" | "low";
@@ -32,9 +32,9 @@ export interface RuleFiring {
 }
 
 export interface RuleContext {
-  /** Value of the current record for a key, only if status "answered". */
+  /** Value of the current record for a key, only when it is the owner's answer (isOwnersAnswer). */
   scalar(key: string): Promise<unknown>;
-  /** observed_at of the current answered record for a key, if any. */
+  /** observed_at of the owner's current answer for a key, if any. */
   observedAt(key: string): Promise<string | null>;
   /** Per-entity sub-values: entityId → subKey → value ("offers", "costs", …). */
   entities(spine: string): Promise<Map<string, Record<string, unknown>>>;
@@ -98,6 +98,28 @@ function offerMarginPct(row: Record<string, unknown>): number | null {
   return marginBp / 100; // percentage points, from exact basis points
 }
 
+/**
+ * The margin the offers work out to, in percentage points: what is left of
+ * the takings when the sales of every costed offer are known, in one currency
+ * (the figure the interview shows and offers for 5.3a), else the plain average.
+ */
+function offersMarginPct(rows: Iterable<Record<string, unknown>>): number | null {
+  const costed = [...rows].flatMap((row) => {
+    const pct = offerMarginPct(row);
+    const price = asMoney(row["price"]);
+    return pct === null || !price ? [] : [{ pct, price, volume: asNumber(row["volume_period"]) }];
+  });
+  if (costed.length === 0) return null;
+  const weighable = costed.every(
+    (o) => o.volume !== null && o.price.currency === costed[0]!.price.currency,
+  );
+  const weights = costed.map((o) => (weighable ? o.price.amount_minor * o.volume! : 0));
+  const taken = weights.reduce((a, b) => a + b, 0);
+  return taken > 0
+    ? costed.reduce((sum, o, i) => sum + o.pct * weights[i]!, 0) / taken
+    : costed.reduce((sum, o) => sum + o.pct, 0) / costed.length;
+}
+
 /** The stages (1.5) that say the business has opened and is running. */
 const LAUNCHED = new Set(["recently_launched", "operating", "growing", "stable", "declining"]);
 
@@ -128,14 +150,8 @@ export const RULES: readonly ValidationRule[] = [
     async evaluate(ctx) {
       const stated = asNumber(await ctx.scalar("costs.gross_margin"));
       if (stated === null) return null;
-      const offers = await ctx.entities("offers");
-      const margins: number[] = [];
-      for (const row of offers.values()) {
-        const m = offerMarginPct(row);
-        if (m !== null) margins.push(m);
-      }
-      if (margins.length === 0) return null;
-      const computed = margins.reduce((a, b) => a + b, 0) / margins.length;
+      const computed = offersMarginPct((await ctx.entities("offers")).values());
+      if (computed === null) return null;
       if (Math.abs(stated - computed) <= 10) return null;
       return {
         field_keys: ["costs.gross_margin", "offers"],

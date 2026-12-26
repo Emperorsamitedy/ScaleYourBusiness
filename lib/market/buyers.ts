@@ -18,6 +18,7 @@ import { MOST_PEOPLE_ZONE, SINGLE_ZONE, countryCode, countryList } from "../core
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { isOwnersAnswer } from "../core/source-ref";
 import { ensureTimezone, isValidZone } from "../hours/timezone";
 import { readCurrentField, writeField } from "../profile/field-store";
 
@@ -40,9 +41,7 @@ export interface SellTo {
 
 const answeredText = async (profileId: string, key: string): Promise<string | null> => {
   const f = await readCurrentField<unknown>(profileId, key);
-  return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
-    ? f.value
-    : null;
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== "" ? f.value : null;
 };
 
 /** The countries a business sells to: 1.1c, else the country it operates in. */

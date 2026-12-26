@@ -216,6 +216,8 @@ export interface RecordFact {
   status: string;
   /** "connector" for a measurement, else the source's own kind. */
   source_kind: string;
+  /** A worked-out value the owner said yes to: theirs to change, like an answer. */
+  confirmed?: boolean;
   /** Owner-facing provider name ("Shopify") for a measurement; null otherwise. */
   provider: string | null;
   note: string | null;

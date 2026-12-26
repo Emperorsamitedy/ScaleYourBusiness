@@ -65,6 +65,7 @@ import { ReviewDeskError } from "./settings";
 import { moneyText } from "../../components/sheet/num";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
+import { isOwnersAnswer } from "../core/source-ref";
 
 /** Model calls per review. A third "try again" is the owner's sign to write it themselves. */
 export const REVIEW_DRAFTS_PER_REVIEW = 3;
@@ -363,7 +364,7 @@ export async function draftReviewReply(args: {
 
   const name = await readCurrentField<string>(args.profileId, BUSINESS_NAME_KEY);
   const businessName =
-    name?.status === "answered" && typeof name.value === "string" && name.value.trim() !== ""
+    isOwnersAnswer(name) && typeof name.value === "string" && name.value.trim() !== ""
       ? name.value.trim()
       : "the business";
   const limitsField = await readCurrentField<HardLimit[]>(args.profileId, HARD_LIMITS_KEY);

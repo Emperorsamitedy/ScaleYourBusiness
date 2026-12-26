@@ -23,6 +23,7 @@ import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { isOwnersAnswer } from "../core/source-ref";
 import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -256,7 +257,7 @@ export async function ensureOpeningSchedule(
   keys: { hours: string; schedule: string } = { hours: HOURS_KEY, schedule: SCHEDULE_KEY },
 ): Promise<ScheduleOutcome> {
   const hours = await readCurrentField<string>(profileId, keys.hours);
-  if (!hours || hours.status !== "answered" || typeof hours.value !== "string") {
+  if (!isOwnersAnswer(hours) || typeof hours.value !== "string") {
     return { schedule: null, via: "no_hours" };
   }
   const existing = await readCurrentField<OpeningSchedule>(profileId, keys.schedule);

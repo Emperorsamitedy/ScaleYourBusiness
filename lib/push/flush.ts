@@ -44,6 +44,7 @@ import {
   warningAlerts,
 } from "../../db/schema";
 import { logSafeError } from "../core/log-safe";
+import { isOwnersAnswer } from "../core/source-ref";
 import { COUNTRY_KEY, TIMEZONE_KEY, isValidZone, zoneForCountry } from "../hours/timezone";
 import { readCurrentField } from "../profile/field-store";
 import type { PushPlan, QueuedReview, QueuedWarning } from "./plan";
@@ -120,7 +121,7 @@ export async function businessZone(profileId: string): Promise<string | null> {
   const tz = await readCurrentField<string>(profileId, TIMEZONE_KEY);
   if (tz && typeof tz.value === "string" && isValidZone(tz.value)) return tz.value;
   const country = await readCurrentField<string>(profileId, COUNTRY_KEY);
-  if (country?.status === "answered" && typeof country.value === "string") {
+  if (isOwnersAnswer(country) && typeof country.value === "string") {
     const found = zoneForCountry(country.value);
     if (found.zone) return found.zone;
   }

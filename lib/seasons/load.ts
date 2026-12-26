@@ -24,6 +24,7 @@ import { readCurrentField } from "../profile/field-store";
 import { STOCK_IMPORT_PROVIDER } from "../stock/import";
 import type { SeasonResult, SeasonWords, SeriesInfo } from "./forecast";
 import { SEASONS, englishSeasonWords, rewordSeason, seasonForecast } from "./forecast";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export interface SeasonsView {
   result: SeasonResult;
@@ -116,8 +117,8 @@ export async function loadSeasons(
   const type = await readCurrentField<unknown>(profileId, TYPE_KEY);
   const sells = await readCurrentField<unknown>(profileId, SELLS_KEY);
   const archetype = archetypeFor(
-    type?.status === "answered" ? type.value : null,
-    sells?.status === "answered" ? sells.value : null,
+    isOwnersAnswer(type) ? type.value : null,
+    isOwnersAnswer(sells) ? sells.value : null,
   );
   const row = CHART_ARCHETYPES[archetype];
   const candidates: Candidate[] = [

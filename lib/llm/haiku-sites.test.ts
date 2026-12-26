@@ -37,6 +37,7 @@ import { livePriceLlm, newRunBudget, readWithModel } from "../competitors/model"
 import { liveDraftLlm as liveContentDraftLlm } from "../content/draft";
 import { FaqError, liveFaqLlm } from "../crm/faq";
 import { coerceSchedule, liveScheduleLlm } from "../hours/schedule";
+import { LEFTOVER_SCHEMA, liveLeftoverLlm } from "../intake/leftover/model";
 import { ParserError, liveExtractionLlm } from "../parser/parse";
 import { READ_TYPED_SCHEMA, liveReadTypedLlm } from "../parser/read-typed";
 import { coerceKind, liveClassifyLlm } from "../proposals/generate";
@@ -215,6 +216,19 @@ describe("one typed answer: the parser's call with a strict schema (TASKS-TEDI 4
   it("throws a ParserError on a refusal, never reading its text", async () => {
     fake.replies.push(refusal('{"outcome":"read","number":5}'));
     await expect(liveReadTypedLlm(args)).rejects.toThrow(ParserError);
+  });
+});
+
+describe("the last open questions: low effort with a strict schema (TASKS-TEDI 42)", () => {
+  it("reads the JSON behind thinking, and a refusal throws rather than being read", async () => {
+    fake.replies.push(thinksThen(text('{"questions":[]}')));
+    expect((await liveLeftoverLlm(args)).text).toBe('{"questions":[]}');
+    expectHaiku("low");
+    const format = (lastSent().output_config as { format?: { schema?: unknown } }).format;
+    expect(format?.schema).toEqual(LEFTOVER_SCHEMA);
+
+    fake.replies.push(refusal('{"questions":[]}'));
+    await expect(liveLeftoverLlm(args)).rejects.toBeInstanceOf(ModelRefusalError);
   });
 });
 

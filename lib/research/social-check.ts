@@ -60,6 +60,7 @@ import {
   socialFindings,
   socialLinksOnPage,
 } from "./social-profiles";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const SOCIAL_CHECK_KEY = "presence.social_check";
 /** Asked again within this, the last look is shown: nothing on a profile changes in a minute. */
@@ -198,7 +199,7 @@ const same = (a: { platform: string; handle: string }, b: { platform: string; ha
 
 const answeredText = async (profileId: string, key: string): Promise<string | null> => {
   const f = await readCurrentField<unknown>(profileId, key);
-  return f?.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 };

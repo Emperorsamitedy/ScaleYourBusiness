@@ -4,6 +4,7 @@
 import { readCurrentField } from "../profile/field-store";
 import type { SegmentResult } from "./segment";
 import { deriveSegment } from "./segment";
+import { isOwnersAnswer } from "../core/source-ref";
 
 function code(v: unknown): string | null {
   if (typeof v === "string") return v;
@@ -28,8 +29,8 @@ export async function segmentOf(profileId: string): Promise<SegmentResult> {
     readCurrentField<unknown>(profileId, "identity.size_band"),
   ]);
   return deriveSegment({
-    legal_form: form?.status === "answered" ? code(form.value) : null,
-    team_size: team?.status === "answered" ? count(team.value) : null,
-    size_band: band?.status === "answered" ? code(band.value) : null,
+    legal_form: isOwnersAnswer(form) ? code(form.value) : null,
+    team_size: isOwnersAnswer(team) ? count(team.value) : null,
+    size_band: isOwnersAnswer(band) ? code(band.value) : null,
   });
 }

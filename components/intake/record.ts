@@ -493,12 +493,16 @@ export function previousQuestion(
   return hit && !hit.kept_list ? hit.question_id : null;
 }
 
-/** Whether a record row can be changed or answered from the record (components/intake/RecordSheet). */
+/**
+ * Whether a record row can be changed or answered from the record
+ * (components/intake/RecordSheet): the person's own answers and gaps, never
+ * what follows by itself.
+ */
 export const changeable = (fact: RecordFact): boolean =>
   fact.ask !== undefined ||
   (fact.question_id !== null &&
     !fact.kept_list &&
-    (fact.status === "answered" || fact.status === "unknown" || fact.status === "skipped"));
+    (["answered", "unknown", "skipped"].includes(fact.status) || fact.confirmed === true));
 
 /**
  * Whether a question that begins above the window is brought into view from

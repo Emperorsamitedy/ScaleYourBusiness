@@ -45,6 +45,7 @@ import { SEGMENT_KIND, SEGMENT_MODULE, SegmentProposalError } from "./segment-pr
 import { BUSINESS_NAME_KEY } from "./support-settings";
 import { customersEnglish, listWords } from "./words";
 import { businessLanguage } from "../llm/language-of";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const POSTAL_ADDRESS_KEY = "legal.postal_address";
 export const POSTAL_ADDRESS_QUESTION = "11.1e";
@@ -74,7 +75,7 @@ export interface CampaignCompliance {
 
 async function answered(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<string>(profileId, key);
-  return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 }

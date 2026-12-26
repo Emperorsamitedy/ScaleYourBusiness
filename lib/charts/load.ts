@@ -21,6 +21,7 @@ import { getProvider } from "../connectors/registry";
 import { EXECUTE_READ_PROVIDERS, executeReadSource } from "../connectors/execute-reads";
 import { isProviderId } from "../connectors/scopes";
 import { businessNoun } from "../core/business-noun";
+import { isConfirmed, isOwnersAnswer } from "../core/source-ref";
 import { readCurrentField } from "../profile/field-store";
 import { loadStock, stockApplies } from "../stock/load";
 import { STOCK_IMPORT_PROVIDER } from "../stock/import";
@@ -174,8 +175,8 @@ export async function loadMarketInputs(
 
   const type = await readCurrentField<unknown>(profileId, TYPE_KEY);
   const sells = await readCurrentField<unknown>(profileId, SELLS_KEY);
-  const typeValue = type?.status === "answered" ? type.value : null;
-  const sellsValue = sells?.status === "answered" ? sells.value : null;
+  const typeValue = isOwnersAnswer(type) ? type.value : null;
+  const sellsValue = isOwnersAnswer(sells) ? sells.value : null;
   const archetype = archetypeFor(typeValue, sellsValue);
   const row = CHART_ARCHETYPES[archetype];
 
@@ -320,16 +321,18 @@ export async function loadMarketInputs(
 
   // The owner's own capacity: only an answer, never an assumption.
   const cap = await readCurrentField<unknown>(profileId, CAPACITY_KEY);
-  const capBasis: Basis | null = cap
-    ? basisOf({
-        status: cap.status,
-        source_kind: cap.source.kind,
-        note: cap.note,
-        confidence: cap.confidence,
-      })
-    : null;
+  const capBasis: Basis | null = isConfirmed(cap?.source)
+    ? "STATED"
+    : cap
+      ? basisOf({
+          status: cap.status,
+          source_kind: cap.source.kind,
+          note: cap.note,
+          confidence: cap.confidence,
+        })
+      : null;
   const capacity =
-    cap?.status === "answered" &&
+    isOwnersAnswer(cap) &&
     typeof cap.value === "number" &&
     Number.isFinite(cap.value) &&
     cap.value > 0 &&

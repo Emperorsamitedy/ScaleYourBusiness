@@ -38,6 +38,7 @@ import type {
 } from "./coverage";
 import { TEAM, TEAM_WEEKDAYS, dayText, englishTeam, teamCoverage } from "./coverage";
 import { teamModuleOn } from "./module";
+import { isOwnersAnswer } from "../core/source-ref";
 
 /** The 9.2 answer (an entity list) and the two sub-fields read from each of its rows. */
 export const STAFF_KEY = "operations.staff";
@@ -88,7 +89,7 @@ export async function loadRoles(profileId: string): Promise<RoleInput[]> {
 /** The owner's own weekly capacity, answered only: never an assumed one. */
 async function statedCapacity(profileId: string): Promise<number | null> {
   const f = await readCurrentField<unknown>(profileId, CAPACITY_KEY);
-  if (!f || f.status !== "answered") return null;
+  if (!isOwnersAnswer(f)) return null;
   return typeof f.value === "number" && Number.isFinite(f.value) && f.value > 0 ? f.value : null;
 }
 

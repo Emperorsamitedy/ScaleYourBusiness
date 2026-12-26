@@ -45,6 +45,7 @@ import type { ISODate, ISODateTime } from "../core/iso";
 import { earliestDay, isoDate, isoDateTime } from "../core/iso";
 import type { Money } from "../core/money";
 import { money, scaleMinorBy } from "../core/money";
+import { isOwnersAnswer } from "../core/source-ref";
 import { readCurrentField, writeField } from "../profile/field-store";
 import type { MappingKind } from "./mapping";
 import { mappingKey } from "./mapping";
@@ -192,7 +193,7 @@ export function openingNote(w: DeriveWindow, openedOn: ISODate | null): string {
 
 async function openingDay(profileId: string): Promise<ISODate | null> {
   const facts = await Promise.all(OPENING_KEYS.map((k) => readCurrentField<unknown>(profileId, k)));
-  return openingDayOf(facts.filter((f) => f?.status === "answered").map((f) => f?.value));
+  return openingDayOf(facts.filter(isOwnersAnswer).map((f) => f.value));
 }
 
 /** What shows a business was already trading, or its site already visited, before its stated day. */

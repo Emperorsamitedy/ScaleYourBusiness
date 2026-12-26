@@ -59,6 +59,7 @@ import {
   liveSearchProvider,
 } from "./live";
 import { WHOLE_EU, countriesNamed, countryNamed } from "./sell-to";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const RESTRICTIONS_FOUND_KEY = "legal.restrictions_found";
 /** The person's own answer to question 11.3. */
@@ -188,11 +189,12 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
       key: fieldRecords.field_key,
       value: fieldRecords.value,
       status: fieldRecords.status,
+      source: fieldRecords.source,
       confidence: fieldRecords.confidence,
     })
     .from(fieldRecords)
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
-  const facts = new Map(rows.filter((r) => r.status === "answered").map((r) => [r.key, r]));
+  const facts = new Map(rows.filter(isOwnersAnswer).map((r) => [r.key, r]));
   const keys: string[] = [];
   const use = (key: string): unknown => {
     const f = facts.get(key);

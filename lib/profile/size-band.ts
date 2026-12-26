@@ -19,6 +19,7 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import type { SizeBand } from "../core/size-features";
 import { isSizeBand } from "../core/size-features";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export const SIZE_BAND_KEY = "identity.size_band";
 export const TEAM_SIZE_KEY = "identity.team_size";
@@ -47,10 +48,12 @@ export interface BandInputRecord {
   value: unknown;
   confidence: number | string;
   observed_at: string;
+  source?: unknown;
 }
 
 /**
- * "stated": the owner answered 1.6a, and their record is the fact.
+ * "stated": the owner answered 1.6a, or said yes to the band their headcount
+ * gives (data-model §6.4), and their record is the fact.
  * "inferred": derived from 1.6, carried as the Field it would be.
  */
 export type ResolvedSizeBand =
@@ -83,12 +86,12 @@ export function resolveSizeBand(
   teamSize: BandInputRecord | null | undefined,
   now: Date = new Date(),
 ): ResolvedSizeBand | null {
-  if (stated?.status === "answered") {
+  if (stated?.status === "unknown") return null;
+  if (isOwnersAnswer(stated)) {
     const code = codeOf(stated.value);
     return code !== null && isSizeBand(code) ? { band: code, via: "stated" } : null;
   }
-  if (stated?.status === "unknown") return null;
-  if (teamSize?.status !== "answered" || typeof teamSize.value !== "number") return null;
+  if (!isOwnersAnswer(teamSize) || typeof teamSize.value !== "number") return null;
   const band = bandForTeamSize(teamSize.value);
   if (band === null) return null;
   return {

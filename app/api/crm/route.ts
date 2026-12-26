@@ -75,6 +75,7 @@ import {
   skipLines,
 } from "../../../lib/crm/localize";
 import { CUSTOMERS_WORDS, listWords, orList } from "../../../lib/crm/words";
+import { isOwnersAnswer } from "../../../lib/core/source-ref";
 
 // Review 2026-10-23 (#24): approving a campaign's email tries the send at once,
 // and a 50-recipient run paced 600 ms apart takes about 40–60 s. 300 s is
@@ -172,7 +173,7 @@ async function campaignsFor(profileId: string, accountId: string, tr: Tr, locale
     );
   const value = async (key: string) => {
     const f = await readCurrentField<string>(profileId, key);
-    return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+    return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
       ? f.value.trim()
       : null;
   };
@@ -243,7 +244,7 @@ async function readbackFor(
 
 async function answeredText(profileId: string, key: string): Promise<string | null> {
   const f = await readCurrentField<string>(profileId, key);
-  return f && f.status === "answered" && typeof f.value === "string" && f.value.trim() !== ""
+  return isOwnersAnswer(f) && typeof f.value === "string" && f.value.trim() !== ""
     ? f.value.trim()
     : null;
 }

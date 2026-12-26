@@ -1275,7 +1275,8 @@
         "read": "Lu sur le web",
         "worked": "Calculé par Lex",
         "document": "D’un fichier que vous avez envoyé",
-        "default": "Hypothèse de départ de Lex jusqu’à confirmation"
+        "default": "Hypothèse de départ de Lex jusqu’à confirmation",
+        "confirmed": "Vous, en disant oui à ce qu’indique une réponse précédente"
       },
       "was": "Valait {value} jusqu’au {date}",
       "wasGap": "Jusqu’au {date} : {value}",
@@ -12827,5 +12828,35 @@
       "changed": "Votre réponse a été modifiée ailleurs entre-temps. Rechargez la page pour la voir.",
       "failed": "Cela n’a pas marché. Réessayez dans un instant."
     }
+  },
+  "leftover": {
+    "heading": "Les questions que vous avez passées ou dont vous n’étiez pas sûr",
+    "lede": "Je les ai comparées à ce que vous m’avez déjà dit. Rien n’est enregistré sans votre accord.",
+    "ledeSome": "J’en ai comparé {count} à ce que vous m’avez déjà dit. Rien n’est enregistré sans votre accord.",
+    "ledeOpen": "Vous pouvez encore répondre à chacune.",
+    "checking": "Je les compare à vos autres réponses",
+    "told": "Vous m’avez déjà dit :",
+    "settled": "Cette question ne s’applique plus, car vous avez dit :",
+    "soAnswer": "La réponse ici est donc <b>{answer}</b> ?",
+    "more": "{count, plural, one {et # autre réponse} many {et # autres réponses} other {et # autres réponses}}",
+    "fromProducts": "Le prix, le coût et les ventes mensuelles de {count, plural, one {# produit ou service} many {vos # produits et services} other {vos # produits et services}}, pris ensemble",
+    "skipped": "Passée",
+    "unknown": "Vous avez dit ne pas savoir",
+    "yes": "Oui",
+    "no": "Non",
+    "change": "Modifier",
+    "leaveOut": "La laisser de côté",
+    "answerAnyway": "Répondre quand même",
+    "answer": "Répondre",
+    "leftOut": "Laissées de côté",
+    "putBack": "La remettre",
+    "showAll": "Tout afficher ({count})",
+    "showFewer": "Afficher moins",
+    "doneYes": "Enregistré.",
+    "doneLeftOut": "Laissée de côté. Elle ne compte plus comme ouverte.",
+    "doneLeftOutUnknown": "Laissée de côté. Vous pouvez la remettre à tout moment.",
+    "donePutBack": "La question est de retour.",
+    "moved": "Vos réponses ont changé entre-temps. Voici où nous en sommes.",
+    "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
   }
 }

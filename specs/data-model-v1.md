@@ -67,6 +67,7 @@ interface SourceRef {
   document_id?: DocumentId;        // uploaded P&L, invoice, screenshot
   derived_from?: FieldId[];        // for inferred values — which fields produced it
   method?: string;                 // "gross_margin = (price - cogs) / price"
+  confirmed?: true;                // for inferred values — the owner was shown it and said yes (§6.4)
   researched_url?: string;         // for web_research, the page it came from
 }
 ```
@@ -277,7 +278,7 @@ interface IdentitySection {
 }
 ```
 
-`size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a, except of someone who works alone (bank 1.12.0), whose headcount already says "Just me". An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
+`size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a, except of someone who works alone (bank 1.12.0), whose headcount already says "Just me". A yes to the band offered from the headcount (§6.4) is the owner's answer and is stored like one. An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
 
 An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
 
@@ -744,6 +745,24 @@ interface IntakeTurn {
 
 ---
 
+### 6.4 The last open questions, held against the answers
+
+Once fewer than 10 questions are open (`QUESTIONS_LEFT` in `lib/journey/stage.ts`, the number at which the interview counts as done, and short enough for one small call), each question that was skipped or answered "not sure" is compared with what the person already said (`lib/intake/leftover`). At most 20 go to the model, skipped ones first; the rest are listed too, and the panel says how many were compared. Once the list has been shown it stays, even when a Yes opens so many follow-up questions that ten or more are open again; only a new check waits until fewer are. The outcome is one of three:
+
+| Outcome          | Meaning                                            | What the person can do      |
+| ---------------- | -------------------------------------------------- | --------------------------- |
+| already answered | an earlier answer states this one                  | Yes, or Change              |
+| does not apply   | an earlier answer makes the question pointless     | Leave it out, Answer anyway |
+| still matters    | anything else, with one short reason to answer it  | Answer                      |
+
+**Rules.**
+
+- Plain code first: conditions (§6.2) decide what applies, the size follows from the headcount, and the margin from each product's price, cost and sales when nothing sold is missing and all of it is in one currency; that margin says it comes from all the products together instead of naming a few of their figures. Only the rest goes to Haiku, in one call under its own workload (`leftover_check`), at most two attempts, once per set of answers (the last one is kept in `leftover_checks`), six a day per business. A check that did not finish has read nothing: it is tried again after a day, and what the last finished one found stays until then. No key or a failed call shows the list as it is.
+- The first two outcomes name the facts they rest on. Each fact is the person's own (`owner_input` or `conversation`), `answered`, current, of this business, and in force: its question applies, or its row is still on its list (`inForce`, the one rule both the findings and the left-out questions use). A figure, amount, date or text has to stand in one of those facts; arithmetic is never the model's, and an amount is never in another currency than the sentence names; a currency sign or word this check does not know drops the amount. A choice that means "I don't know" is no answer. A finding that fails any of this is dropped, and all of it is checked again on every read and before every write.
+- **Nothing is recorded without a press.** Yes writes the field as `inferred`, with `derived_from` the facts, the weakest input's confidence × 0.9 (§8.1), and the owner as actor in the decision log. Its source is marked `confirmed`: it is the owner's answer from then on, so it stays when those facts change, is changed like any answer, in chat too, and is read wherever an answer is: the calculations, the contradiction rules, the ad ceiling, the opening hours (`isOwnersAnswer` in `lib/core/source-ref.ts`, the one test for it). A value ScaleX only worked out, or measured, is not an answer.
+- **Leaving a question out is not an answer.** `questions_left_out` holds the question, the facts it rested on and a fingerprint of what each said. The question's own field is untouched: `skipped` stays `skipped` and `unknown` stays `unknown`. While the row holds, the question does not apply, exactly as if its condition were false, so every count and the interview drop it together. It is back when the person puts it back, and by itself as soon as one of those facts says something else, is gone or is no longer in force.
+- A `core` question is never left out: the diagnosis needs it.
+
 ## 7. Validation
 
 ```ts
@@ -770,7 +789,7 @@ Rules are declarative and versioned. A representative starting set:
 
 | Rule | Kind | Trigger |
 |---|---|---|
-| `margin_mismatch` | contradiction | stated margin differs from computed margin by more than 10 percentage points |
+| `margin_mismatch` | contradiction | stated margin differs from computed margin by more than 10 percentage points; the computed one is the share of the takings kept when every costed offer's sales are known, else the plain average |
 | `revenue_vs_offers` | contradiction | sum of per-offer revenue differs from stated total by more than 20% |
 | `costs_exceed_revenue` | implausible | fixed + variable costs exceed stated revenue while trend is "growing" |
 | `inventory_without_supplier` | gap | physical offer holds inventory but no supplier recorded |

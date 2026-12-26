@@ -25,6 +25,7 @@ import { computeEconomics, perCount } from "../economics/unit-economics";
 import { perUnit } from "../core/money";
 import type { ProposalRow } from "../proposals/service";
 import type { Field } from "../core/field";
+import { isOwnersAnswer } from "../core/source-ref";
 import { readCurrentField } from "../profile/field-store";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { adPlatformOf, campaignOutcome } from "../trust/campaign-readback";
@@ -105,7 +106,7 @@ export async function gatherInputs(
   const snapshot = await readSnapshot((await ensureSnapshot(profileId)).id);
   const economics = computeEconomics(snapshot, currency);
   const statedMargin = await readCurrentField<unknown>(profileId, "costs.gross_margin");
-  const statedPct = statedMargin?.status === "answered" ? asNumber(statedMargin.value) : null;
+  const statedPct = isOwnersAnswer(statedMargin) ? asNumber(statedMargin.value) : null;
 
   /* the site: measured days, then the owner's own monthly figures */
   const [orders, sessions, revenue] = await Promise.all([
