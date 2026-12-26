@@ -24,6 +24,7 @@ import {
   modeDecisions,
   proposals,
   users,
+  watchActivity,
   weeklySummaries,
 } from "../../db/schema";
 import type { OwnerEmail, OwnerEmailOutcome } from "../auth/email";
@@ -36,6 +37,7 @@ import { flushPushes } from "../push/flush";
 import { pushWords } from "../push/plan";
 import { fakePushService } from "../push/send";
 import { business as pushBusiness, cleanup as pushCleanup, device } from "../push/test-fixtures";
+import { warningSentence } from "../stock/cover";
 import { composeSummary, forecastsLine } from "../summary/compose";
 import type { SummaryInput } from "../summary/compose";
 import { runWeeklySummaries } from "../summary/run";
@@ -219,6 +221,66 @@ describe("L-6 — the weekly summary", () => {
     expect(toReviewer.text).toContain(de.t("quiet"));
     expect(toOther.subject).toBe("Your week with ScaleX: a quiet one");
     expect(toOther.html).toContain('<html lang="en">');
+  });
+
+  it("the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were", async () => {
+    const owner = await ownedBusiness("hu-HU");
+    process.env.LANGUAGE_REVIEW_ACCOUNTS = owner.email;
+    const stock = {
+      name: "Blue Mug",
+      low: 7,
+      high: 10,
+      supplier: "Midland Clay",
+      lead_days: 7,
+      stretch: null,
+    };
+    const lines = [
+      {
+        kind: "stock_warning",
+        detail: warningSentence(stock),
+        meta: { key: "c:mug", facts: stock },
+      },
+      {
+        kind: "review_alert",
+        detail: "A 2-star review came in on Trustpilot.",
+        meta: {},
+      },
+      {
+        kind: "competitor_read",
+        detail: "I read Nova's pages for the first time: no prices on them.",
+        meta: {},
+      },
+    ];
+    await db
+      .insert(watchActivity)
+      .values(lines.map((l) => ({ ...l, profile_id: owner.profile_id })));
+    for (const summary of ['Mark "Blue Mug" down by 20%', "Raise the cut price"]) {
+      await createProposal({
+        profile_id: owner.profile_id,
+        module: "stock",
+        action: { kind: "price_change", summary },
+        scenario: {} as never,
+        reversibility: { level: "easy", if_you_change_your_mind: "put the price back" },
+        expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+      });
+    }
+    const fake = fakeSender();
+    await runWeeklySummaries(new Date(), {
+      accountIds: [owner.account_id],
+      send: fake.send,
+      origin: "https://app.example",
+    });
+    const text = fake.sent[0]!.text.replace(/[\u00a0\u202f]/g, " ");
+    expect(text).toContain("„Blue Mug” leárazása 20%-kal");
+    expect(text).toContain("Raise the cut price"); // a person's title, as written
+    expect(text).toContain("Új, 2 csillagos értékelés érkezett itt: Trustpilot.");
+    expect(text).toContain("Először olvastam be ezeket az oldalakat: Nova.");
+    expect(text).not.toMatch(/runs out|came in on|down by|for the first time/);
+    const kept = await db
+      .select({ detail: watchActivity.detail })
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, owner.profile_id));
+    expect(kept.map((r) => r.detail)).toEqual(expect.arrayContaining(lines.map((l) => l.detail)));
   });
 });
 

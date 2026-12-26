@@ -7692,7 +7692,59 @@
       "withdrawn": "Withdrew ''{title}'' from {platform}.",
       "goalAlert": "Alert: this goal has been off track for {count} weekly checks in a row. A full review of everything since day zero comes next.",
       "seasonBusy": "Busy weeks ahead: last year the same {weeks} weeks ran at {index} your normal week. This year they start on {date}, in {lead} weeks.",
-      "seasonQuiet": "Quiet weeks ahead: last year the same {weeks} weeks ran at {index} your normal week. This year they start on {date}, in {lead} weeks."
+      "seasonQuiet": "Quiet weeks ahead: last year the same {weeks} weeks ran at {index} your normal week. This year they start on {date}, in {lead} weeks.",
+      "cashClearBuffer": "Cash: no week of the next {weeks} dips under your {buffer} buffer at the cautious end any more.",
+      "cashClearZero": "Cash: no week of the next {weeks} dips below zero at the cautious end any more.",
+      "reviewStars": "A {stars}-star review came in on {site}.",
+      "reviewUnrated": "A review on {site} came in with words worth reading.",
+      "goalEscalated": "A person at ScaleX is now looking at this goal: the automatic review has done what it can.",
+      "alertReview": "Alert review: {text}",
+      "firstRead": "I read {who}''s pages for the first time: {found}.",
+      "hoursNone": "Trading hours: no signal fires any more on the measured days.",
+      "hoursNoneYet": "Trading hours checked: no signal on any measured day.",
+      "hoursFound": "Trading hours: {findings}.",
+      "listingReply": "Posted your approved reply to a review on Google.",
+      "listingReplyRemoved": "Undid: removed the reply ScaleX posted on Google.",
+      "listingReplyBack": "Undid: put back the reply that was on Google before.",
+      "listingOpening": "Changed your Google listing''s opening time on {weekdays} from {from} to {to}.",
+      "listingClosing": "Changed your Google listing''s closing time on {weekdays} from {from} to {to}.",
+      "listingUndoOpening": "Undid: your Google listing''s opening time on {weekdays} from {from} to {to}.",
+      "listingUndoClosing": "Undid: your Google listing''s closing time on {weekdays} from {from} to {to}.",
+      "shopPage": "Changed the words on your page {url}.",
+      "shopBundle": "Created the bundle \"{title}\" in Shopify at {price}, the two items'' full price.",
+      "shopMarkdown": "Marked \"{title}\" down by {share}% in Shopify; the old price shows as the compare-at price.",
+      "lapsedPost": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
+      "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers."
+    },
+    "found": {
+      "none": "no prices on them",
+      "price": "{count} price",
+      "prices": "{count} prices",
+      "rated": "rated {rating} of {best}",
+      "ratedFrom": "rated {rating} of {best} from {count} reviews"
+    },
+    "hoursFound": {
+      "opening": "Demand probably starts before you open on {weekdays}",
+      "closing": "The last hour doesn''t pay for itself on {weekdays}",
+      "attention": "People look you up online well before you open on {weekdays}",
+      "earlyWeek": "Too early to judge {weekdays}: about {count} more week of measured sales",
+      "earlyWeeks": "Too early to judge {weekdays}: about {count} more weeks of measured sales"
+    },
+    "clock": {
+      "midnight": "midnight",
+      "after": "{time} after midnight"
+    },
+    "site": {
+      "other": "another site"
+    },
+    "conn": {
+      "paused": "{label} paused itself. {why}",
+      "pausedPost": "{label} paused itself. {why} {count} post is waiting for the reconnect.",
+      "resumedPost": "{label} is reconnected. {count} post is back in the queue and go out on the next run, through every check again.",
+      "resumedChange": "{label} is reconnected. {count} ad change goes out on the next run, through every check again.",
+      "pausedPosts": "{label} paused itself. {why} {count} posts are waiting for the reconnect.",
+      "resumedPosts": "{label} is reconnected. {count} posts are back in the queue and go out on the next run, through every check again.",
+      "resumedChanges": "{label} is reconnected. {count} ad changes go out on the next run, through every check again."
     }
   },
   "queueWords": {
@@ -7773,6 +7825,67 @@
       "stockAdvice": "Advice only: I contact nobody. Approving records that you mean to do it.",
       "reorder": "Approving records that you mean to reorder, and nothing else. I don't contact {supplier}, and I never place, change or cancel an order: you do.",
       "purchaseOrder": "Approving emails this order to {email}, from ScaleX's address with replies going to you. A sent email can't be recalled, and I never change, cancel or pay an order: you do."
+    },
+    "title": {
+      "adRun": "Run \"{name}\" as a Meta ad: {money} a day for {days} days, created paused",
+      "adLive": "Put \"{name}\" live on Meta: {money} a day for {days} days",
+      "adPauseSpent": "Pause \"{name}\": it spent more than {platform} says it brought back over {days} days",
+      "adPause": "Pause \"{name}\": return on ad spend {roas} over {days} days",
+      "adResume": "Resume \"{name}\": it returned {roas} on ad spend over its last {days} active days, then stopped {quiet} days ago",
+      "adRaise": "Raise \"{name}\"'s daily budget by {pct}%: return on ad spend {roas} over {days} days",
+      "adCut": "Cut \"{name}\"'s daily budget by {pct}%: return on ad spend {roas} over {days} days",
+      "bundleShow": "Show \"{first}\" and \"{second}\" together, both at full price",
+      "bundleOffer": "Offer \"{first}\" and \"{second}\" together in one visit, at full price",
+      "shotList": "A shot list for “{hook}”: {shots} shots from your creative brief, cut for {channel}",
+      "shotListOffer": "A shot list for {offer}: {shots} shots, filmed by you, cut for {channel}",
+      "clips": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\": about {money} in all; you pick one, because there's no footage for it",
+      "clipsPhoto": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\", starting from your photo \"{photo}\": about {money} in all; you pick one, because there's no footage for it",
+      "genImage": "Generate an image for \"{title}\" with AI: about {money}, because there's no footage for it",
+      "genClip": "Generate a {seconds}-second clip for \"{title}\" with AI: about {money}, because there's no footage for it",
+      "firstPosts": "Your first {pieces} posts on your new Page, next week",
+      "publish": "Publish \"{title}\" to {platform} on {date} at {time} ({zone})",
+      "trialOpen": "Open at {time} on {weekdays} for {weeks} weeks (a trial)",
+      "trialClose": "Close at {time} on {weekdays}, one hour sooner, for {weeks} weeks (a trial)",
+      "trialBackOpening": "Put your opening time on {weekdays} back to {time} on Google: the {weeks}-week trial has ended",
+      "trialBackClosing": "Put your closing time on {weekdays} back to {time} on Google: the {weeks}-week trial has ended",
+      "payment": "Prepare a payment to {who} for your bank",
+      "website": "Give the business a website: one page drafted from your answers",
+      "pageSetup": "Set up a Facebook Page and Instagram for the business",
+      "tiktokSetup": "Set up a TikTok account for the business",
+      "margin": "Review your prices and costs: your operating margin is {points} points under similar businesses'",
+      "poCancel": "Email {who} to cancel purchase order {number}, sent on {date}",
+      "poReplace": "Email {who} to cancel purchase order {number}, sent on {date}, to be replaced by a new order",
+      "poSend": "Email purchase order {number} to {supplier}: {items}, {cost}",
+      "replyStars": "Post your reply to a {stars}-star review on Google",
+      "reply": "Post your reply to a review on Google",
+      "featureVideo": "Feature \"{name}\" in a short video on {channel}",
+      "featurePost": "Feature \"{name}\" in a post on {channel}",
+      "pair": "Pair \"{name}\" with a best seller, both at full price",
+      "markdown": "Mark \"{name}\" down by {pct}%",
+      "sellOff": "Sell off \"{name}\" or send it back to the supplier: advice only",
+      "emailAbout": "Email customers who said yes about \"{name}\"",
+      "emailOne": "Email {count} customer who said yes about {names}",
+      "reorderFrom": "Reorder {quantity} × {name} from {supplier}: a note for you, not an order",
+      "reorder": "Reorder {quantity} × {name}: a note for you, not an order",
+      "investigate": "Investigate: {line}",
+      "emailMany": "Email {count} customers who said yes about {names}",
+      "calendar": "A {weeks}-week content calendar: {pieces} pieces across {channels} channel",
+      "calendars": "A {weeks}-week content calendar: {pieces} pieces across {channels} channels",
+      "calendarAhead": "Ahead of your busy weeks from {day}: a {weeks}-week content calendar: {pieces} pieces across {channels} channel",
+      "calendarsAhead": "Ahead of your busy weeks from {day}: a {weeks}-week content calendar: {pieces} pieces across {channels} channels",
+      "quietDay": "Follow up a quiet deal: {stage}, {days} day since you last spoke",
+      "quietDays": "Follow up a quiet deal: {stage}, {days} days since you last spoke",
+      "quietAddedDay": "Follow up a quiet deal: {stage}, {days} day since you added it, with no word recorded",
+      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded"
+    },
+    "titlePart": {
+      "item": "{count} item",
+      "costOpen": "prices to be confirmed by the supplier",
+      "costFile": "{money} at the prices on file",
+      "costSplit": "{money} at the prices on file for {priced}, {open} to be priced by the supplier",
+      "line": "{count} line",
+      "items": "{count} items",
+      "lines": "{count} lines"
     }
   },
   "trackWords": {
@@ -9813,7 +9926,9 @@
       "meta_publish": "Meta publishing (Facebook Page and Instagram)",
       "meta_ads": "Meta ad management",
       "email_campaign": "Campaign email",
-      "google_business_reviews": "Google Business Profile"
+      "google_business_reviews": "Google Business Profile",
+      "tiktok_publish": "TikTok posting",
+      "instagram_publish": "Instagram posting (signed in with Instagram)"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -9981,6 +10096,12 @@
         "metaCantRead": "{provider}: the token can't read ad account act_{account}. Assign the ad account to the system user and give the token ads_read",
         "metaNeedsAdsRead": "{provider}: the token needs the ads_read permission",
         "metaPerms": "{provider}: could not read the token's permissions"
+      },
+      "posting": {
+        "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connections.",
+        "tiktokScope": "TikTok says the account no longer allows ScaleX to post. Reconnect TikTok on Connections.",
+        "tiktokGrant": "TikTok''s sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connections.",
+        "instagramLapsed": "Instagram''s sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connections."
       }
     },
     "bookings": {

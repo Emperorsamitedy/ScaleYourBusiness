@@ -639,6 +639,24 @@ export interface StockWarning {
   sentence: string;
   /** The sentence's first clause on its own, as a line: "Mug runs out in about 4–6 days." */
   head: string;
+  /** The sentence's figures: `warningSentence(facts)` is `sentence`. */
+  facts: StockWarningFacts;
+}
+
+/**
+ * A warning's figures, as the watch log keeps them beside its English
+ * sentence, so an email can say it again in its reader's language.
+ */
+export interface StockWarningFacts {
+  name: string;
+  /** Days of cover, unrounded; `high` is null when it has no far end. */
+  low: number;
+  high: number | null;
+  /** The supplier's name; null when the delivery time is ScaleX's assumption. */
+  supplier: string | null;
+  lead_days: number;
+  /** The busy stretch counted in: the one running now, or the one ahead; null for none. */
+  stretch: { ends_on: string } | { starts_on: string } | null;
 }
 
 export interface CoverAssessment {
@@ -690,11 +708,21 @@ function coverRangeText(c: { low: number; high: number | null }, w: Words): stri
 }
 
 /** "Midland Clay Supplies takes 10 days" / "a delivery takes 14 days (ASSUMED)". */
-function leadPhrase(lead: LeadTime, w: Words): string {
+function leadPhrase(f: StockWarningFacts, w: Words): string {
   const { tr, locale } = w;
-  return lead.supplier
-    ? tr("lead.phraseNamed", { supplier: lead.supplier.name, ...dayCount(lead.days, locale) })
-    : tr("lead.phraseAssumed", dayCount(lead.days, locale));
+  return f.supplier !== null
+    ? tr("lead.phraseNamed", { supplier: f.supplier, ...dayCount(f.lead_days, locale) })
+    : tr("lead.phraseAssumed", dayCount(f.lead_days, locale));
+}
+
+/** Pure: a stock warning's sentence, from its figures. English by default. */
+export function warningSentence(f: StockWarningFacts, w: Words = englishStock()): string {
+  const { tr, locale } = w;
+  const said = { name: f.name, range: coverRangeText(f, w), lead: leadPhrase(f, w) };
+  if (f.stretch === null) return tr("warning.sentence", said);
+  return "ends_on" in f.stretch
+    ? tr("warning.sentenceInStretch", { ...said, end: shortDay(f.stretch.ends_on, locale) })
+    : tr("warning.sentenceFromStretch", { ...said, start: shortDay(f.stretch.starts_on, locale) });
 }
 
 /**
@@ -797,19 +825,24 @@ export function assessCover(
   let warning: StockWarning | null = null;
   if (item.on_hand > 0 && low < lead.days) {
     const before = high !== null && high < lead.days;
-    const said = { name: item.name, range: coverRangeText(cover, w), lead: leadPhrase(lead, w) };
+    const facts: StockWarningFacts = {
+      name: item.name,
+      low,
+      high,
+      supplier: lead.supplier?.name ?? null,
+      lead_days: lead.days,
+      stretch: !boosted
+        ? null
+        : boost!.from_day === 0
+          ? { ends_on: boost!.ends_on }
+          : { starts_on: boost!.starts_on },
+    };
     warning = {
       level: before ? "before_restock" : "tight",
       flag: before ? "ACT NOW" : "RUNNING LOW",
-      sentence: !boosted
-        ? tr("warning.sentence", said)
-        : boost!.from_day === 0
-          ? tr("warning.sentenceInStretch", { ...said, end: shortDay(boost!.ends_on, locale) })
-          : tr("warning.sentenceFromStretch", {
-              ...said,
-              start: shortDay(boost!.starts_on, locale),
-            }),
-      head: tr("warning.head", { name: said.name, range: said.range }),
+      sentence: warningSentence(facts, w),
+      head: tr("warning.head", { name: item.name, range: coverRangeText(cover, w) }),
+      facts,
     };
   }
   return {

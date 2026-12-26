@@ -13,12 +13,20 @@
 //                       way; any other line prints as stored.
 //
 // The catalogue's English is word for word what the writers write
-// (lib/watch/words.test.ts). Pure and safe in the browser.
+// (lib/i18n/l4a-words.test.ts, lib/watch/line.test.ts). Pure and safe in the browser.
 
 import { intlMoney, intlNumber, dayMonthYear } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
-import { englishPatterns, matchStored, plainValue, readStored } from "../i18n/stored";
+import {
+  dayAgain,
+  englishPatterns,
+  matchStored,
+  moneyAgain,
+  plainValue,
+  readStored,
+} from "../i18n/stored";
+import { listSep } from "../i18n/punctuation";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
 
@@ -78,6 +86,29 @@ export function logWords(text: string, w: WatchWords = ENGLISH_WATCH): string {
  */
 const LOG_SHAPES = { data: "payments|orders|traffic|ad spend|data" } as const;
 
+/**
+ * Pure: an execution connection's line (it paused itself, or is back) in the
+ * reader's language; null when it isn't one of ScaleX's. Its label and its
+ * reason are the Connections screen's words, so the caller hands those in; a
+ * reason they don't know leaves the whole line as stored.
+ */
+export function connectionLogWords(
+  text: string,
+  w: WatchWords,
+  label: (english: string) => string,
+  why: (english: string) => string | null,
+): string | null {
+  const m = matchStored(text, "watchWords.conn", { count: "\\d+" });
+  if (!m) return null;
+  const values: Record<string, string | number> = {};
+  for (const [name, raw] of Object.entries(m.values)) {
+    const said = name === "label" ? label(raw) : name === "why" ? why(raw) : plainValue(name, raw);
+    if (said === null) return null;
+    values[name] = said;
+  }
+  return w.tr(`conn.${m.key}`, values);
+}
+
 /* ── the catalogue's English, for reading stored words back ── */
 
 const englishOf = (group: string, key: string): string | null => {
@@ -91,6 +122,51 @@ const keyOfEnglish = (group: string, english: string): string | null => {
 };
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Mondays, Tuesdays and Fridays" → the reader's weekdays, listed their way. */
+export function weekdayList(raw: string, locale: AppLocale): string {
+  const days = raw.split(/, | and /).map((d) => d.replace(/s$/, ""));
+  if (locale === "en" || !days.every((d) => WEEKDAYS.includes(d))) return raw;
+  return new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(
+    days.map((d) => weekdayWord(d, locale)),
+  );
+}
+
+/** Pure: "09:00", "midnight" or "01:00 after midnight" in the reader's words. */
+export function clockIn(raw: string, w: WatchWords): string {
+  return readStored(raw, "watchWords.clock", (k, v) => w.tr(`clock.${k}`, v));
+}
+
+/** "2 prices, rated 4.5 of 5 from 123 reviews": what a competitor's first read found. */
+function foundWords(raw: string, w: WatchWords): string {
+  const sep = w.locale === "zh-Hans" ? "，" : ", ";
+  return raw
+    .split(", ")
+    .map((part) =>
+      readStored(
+        part,
+        "watchWords.found",
+        (k, v) => w.tr(`found.${k}`, v),
+        (name, v) => (name === "count" ? plainValue(name, v) : decimals(v, w.locale)),
+      ),
+    )
+    .join(sep);
+}
+
+/** The trading-hours findings' titles, each said again; the day names in brackets. */
+function hoursWords(raw: string, w: WatchWords): string {
+  return raw
+    .split("; ")
+    .map((title) =>
+      readStored(
+        title,
+        "watchWords.hoursFound",
+        (k, v) => w.tr(`hoursFound.${k}`, v),
+        (name, v) => (name === "weekdays" ? weekdayList(v, w.locale) : plainValue(name, v)),
+      ),
+    )
+    .join(listSep(w.locale));
+}
 
 function weekdayWord(english: string, locale: AppLocale): string {
   const i = WEEKDAYS.indexOf(english);
@@ -151,7 +227,26 @@ function logValue(name: string, raw: string, w: WatchWords): string | number {
       return figure(raw, locale);
     case "factor":
     case "deviation":
+    case "share":
       return decimals(raw, locale);
+    case "index": // "1.4×", a season's weeks against the normal one
+      return raw.endsWith("×") ? `${decimals(raw.slice(0, -1), locale)}×` : raw;
+    case "buffer":
+    case "price":
+      return moneyAgain(raw, locale);
+    case "day":
+      return dayAgain(raw, locale);
+    case "weekdays":
+      return weekdayList(raw, locale);
+    case "from":
+    case "to":
+      return clockIn(raw, w);
+    case "site":
+      return raw === englishOf("site", "other") ? w.tr("site.other") : raw;
+    case "found":
+      return foundWords(raw, w);
+    case "findings":
+      return hoursWords(raw, w);
     case "data": {
       const key = keyOfEnglish("data", raw);
       return key === null ? raw : w.tr(`data.${key}`);

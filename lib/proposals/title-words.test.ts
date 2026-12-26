@@ -1,0 +1,386 @@
+// A proposal's title in the reader's language: ScaleX's own titles are said
+// again, and a person's or a model's stay exactly as written. English is
+// held to the code that writes each title, so a changed sentence fails here
+// instead of quietly arriving in English.
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import en from "../../messages/en.json";
+import { LOCALES } from "../i18n/locales";
+import { trFor } from "../i18n/server-tr";
+import { englishPatterns } from "../i18n/stored";
+import { followUpSummary } from "../pipeline/followups";
+import { titleIn } from "./title-words";
+
+const OTHERS = LOCALES.filter((l) => l !== "en");
+/** Intl writes no-break spaces; the assertions read plain ones. */
+const sp = (s: string | null) => (s ?? "").replace(/[\u00a0\u202f]/g, " ");
+const hu = (summary: string, detail?: unknown) => sp(titleIn({ summary, detail }, "hu-HU"));
+
+/** Every title ScaleX writes, as it is stored, and what a Hungarian owner reads. */
+const TITLES: readonly [string, string, string][] = [
+  [
+    "adRun",
+    'Run "Autumn mugs" as a Meta ad: €12.50 a day for 7 days, created paused',
+    "„Autumn mugs” futtatása Meta-hirdetésként: napi 12,50 EUR, 7 napon át, szüneteltetve létrehozva",
+  ],
+  [
+    "adLive",
+    'Put "Autumn mugs" live on Meta: 4 500 Ft a day for 7 days'.replace(/ (?=500|Ft)/g, "\u00a0"),
+    "„Autumn mugs” élesítése a Metán: napi 4 500 Ft, 7 napon át",
+  ],
+  [
+    "adPauseSpent",
+    'Pause "Autumn mugs": it spent more than Meta says it brought back over 14 days',
+    "„Autumn mugs” szüneteltetése: 14 nap alatt többet költött, mint amennyit a Meta szerint visszahozott",
+  ],
+  [
+    "adPause",
+    'Pause "Autumn mugs": return on ad spend 1.12 over 14 days',
+    "„Autumn mugs” szüneteltetése: 14 nap hirdetési megtérülése 1,12",
+  ],
+  [
+    "adResume",
+    'Resume "Autumn mugs": it returned 3.40 on ad spend over its last 14 active days, then stopped 9 days ago',
+    "„Autumn mugs” folytatása: az utolsó 14 aktív napján 3,40 volt a hirdetési megtérülése, majd 9 napja leállt",
+  ],
+  [
+    "adRaise",
+    'Raise "Autumn mugs"\'s daily budget by 20%: return on ad spend 4.10 over 14 days',
+    "„Autumn mugs” napi keretének emelése 20%-kal: 14 nap hirdetési megtérülése 4,10",
+  ],
+  [
+    "adCut",
+    'Cut "Autumn mugs"\'s daily budget by 20%: return on ad spend 0.90 over 14 days',
+    "„Autumn mugs” napi keretének csökkentése 20%-kal: 14 nap hirdetési megtérülése 0,90",
+  ],
+  [
+    "bundleShow",
+    'Show "Mug" and "Plate" together, both at full price',
+    "„Mug” és „Plate” együtt bemutatva, mindkettő teljes áron",
+  ],
+  [
+    "bundleOffer",
+    'Offer "Cut" and "Colour" together in one visit, at full price',
+    "„Cut” és „Colour” együtt felkínálva egy látogatás során, teljes áron",
+  ],
+  [
+    "shotList",
+    "A shot list for “Mug secrets”: 6 shots from your creative brief, cut for Instagram",
+    "Felvételi lista ehhez: „Mug secrets”. 6 felvétel a kreatív terve alapján, erre a csatornára vágva: Instagram",
+  ],
+  [
+    "shotListOffer",
+    "A shot list for Blue Mug: 7 shots, filmed by you, cut for TikTok",
+    "Felvételi lista ehhez: Blue Mug. 7 felvétel, amelyet Ön forgat le, erre a csatornára vágva: TikTok",
+  ],
+  [
+    "clips",
+    'Generate 3 AI video candidates (8 seconds each) for "Autumn": about $3.60 in all; you pick one, because there\'s no footage for it',
+    "3 MI-videóváltozat generálása (egyenként 8 másodperc) ehhez: „Autumn”. Összesen nagyjából 3,60 USD; Ön választ egyet, mert nincs hozzá felvétel",
+  ],
+  [
+    "clipsPhoto",
+    'Generate 3 AI video candidates (8 seconds each) for "Autumn", starting from your photo "shelf": about $3.60 in all; you pick one, because there\'s no footage for it',
+    "3 MI-videóváltozat generálása (egyenként 8 másodperc) ehhez: „Autumn”, az Ön „shelf” fotójából kiindulva. Összesen nagyjából 3,60 USD; Ön választ egyet, mert nincs hozzá felvétel",
+  ],
+  [
+    "genImage",
+    'Generate an image for "Autumn" with AI: about $0.04, because there\'s no footage for it',
+    "Kép generálása MI-vel ehhez: „Autumn”. Nagyjából 0,04 USD, mert nincs hozzá felvétel",
+  ],
+  [
+    "genClip",
+    'Generate a 8-second clip for "Autumn" with AI: about $1.20, because there\'s no footage for it',
+    "8 másodperces klip generálása MI-vel ehhez: „Autumn”. Nagyjából 1,20 USD, mert nincs hozzá felvétel",
+  ],
+  [
+    "calendar",
+    "A 2-week content calendar: 6 pieces across 1 channel",
+    "2 hetes tartalomnaptár: 6 tartalom 1 csatornán",
+  ],
+  [
+    "calendars",
+    "A 2-week content calendar: 12 pieces across 2 channels",
+    "2 hetes tartalomnaptár: 12 tartalom 2 csatornán",
+  ],
+  [
+    "calendarAhead",
+    "Ahead of your busy weeks from 16 Nov: a 2-week content calendar: 6 pieces across 1 channel",
+    "A(z) nov. 16. napján induló forgalmas hetei előtt: 2 hetes tartalomnaptár, 6 tartalom 1 csatornán",
+  ],
+  [
+    "calendarsAhead",
+    "Ahead of your busy weeks from 16 Nov: a 2-week content calendar: 12 pieces across 2 channels",
+    "A(z) nov. 16. napján induló forgalmas hetei előtt: 2 hetes tartalomnaptár, 12 tartalom 2 csatornán",
+  ],
+  [
+    "firstPosts",
+    "Your first 3 posts on your new Page, next week",
+    "Az első 3 bejegyzése az új oldalán, a jövő héten",
+  ],
+  [
+    "publish",
+    'Publish "Autumn mugs" to Instagram on 2026-12-28 at 18:00 (Europe/Budapest)',
+    "„Autumn mugs” közzététele itt: Instagram, 2026. dec. 28., 18:00 (Europe/Budapest)",
+  ],
+  [
+    "trialOpen",
+    "Open at 08:00 on Mondays for 4 weeks (a trial)",
+    "Nyitás ekkor: 08:00 (hétfő), 4 héten át (próba)",
+  ],
+  [
+    "trialClose",
+    "Close at 01:00 after midnight on Fridays, one hour sooner, for 4 weeks (a trial)",
+    "Zárás ekkor: 01:00 (éjfél után) (péntek), egy órával korábban, 4 héten át (próba)",
+  ],
+  [
+    "trialBackOpening",
+    "Put your opening time on Mondays back to 09:00 on Google: the 4-week trial has ended",
+    "A nyitás idejének visszaállítása a Google-on (hétfő): 09:00. A 4 hetes próba véget ért",
+  ],
+  [
+    "trialBackClosing",
+    "Put your closing time on Fridays back to midnight on Google: the 4-week trial has ended",
+    "A zárás idejének visszaállítása a Google-on (péntek): éjfél. A 4 hetes próba véget ért",
+  ],
+  [
+    "payment",
+    "Prepare a payment to Midland Clay for your bank",
+    "Fizetés előkészítése az Ön bankjához, kedvezményezett: Midland Clay",
+  ],
+  [
+    "quietDay",
+    "Follow up a quiet deal: qualified, 1 day since you last spoke",
+    "Elakadt üzlet utókövetése: minősített, 1 napja nem beszéltek",
+  ],
+  [
+    "quietDays",
+    "Follow up a quiet deal: proposal sent, 23 days since you last spoke",
+    "Elakadt üzlet utókövetése: ajánlat elküldve, 23 napja nem beszéltek",
+  ],
+  [
+    "quietAddedDay",
+    "Follow up a quiet deal: lead, 1 day since you added it, with no word recorded",
+    "Elakadt üzlet utókövetése: érdeklődő, 1 napja vette fel, és azóta nincs rögzített kapcsolatfelvétel",
+  ],
+  [
+    "quietAddedDays",
+    "Follow up a quiet deal: lead, 15 days since you added it, with no word recorded",
+    "Elakadt üzlet utókövetése: érdeklődő, 15 napja vette fel, és azóta nincs rögzített kapcsolatfelvétel",
+  ],
+  [
+    "website",
+    "Give the business a website: one page drafted from your answers",
+    "Weboldal a vállalkozásnak: egy oldal, amelyet a válaszaiból fogalmazok meg",
+  ],
+  [
+    "pageSetup",
+    "Set up a Facebook Page and Instagram for the business",
+    "Facebook-oldal és Instagram létrehozása a vállalkozásnak",
+  ],
+  [
+    "tiktokSetup",
+    "Set up a TikTok account for the business",
+    "TikTok-fiók létrehozása a vállalkozásnak",
+  ],
+  [
+    "margin",
+    "Review your prices and costs: your operating margin is 6.4 points under similar businesses'",
+    "Az árai és a költségei áttekintése: a működési árrése 6,4 ponttal elmarad a hasonló vállalkozásokétól",
+  ],
+  [
+    "poCancel",
+    "Email Midland Clay to cancel purchase order PO-0007, sent on 2026-12-20",
+    "E-mail ide: Midland Clay, a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.)",
+  ],
+  [
+    "poReplace",
+    "Email Midland Clay to cancel purchase order PO-0007, sent on 2026-12-20, to be replaced by a new order",
+    "E-mail ide: Midland Clay, a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.), amelyet új megrendelés vált fel",
+  ],
+  [
+    "poSend",
+    "Email purchase order PO-0007 to Midland Clay: 3 items, €1,240.00 at the prices on file for 2 lines, 1 line to be priced by the supplier",
+    "PO-0007 számú megrendelés elküldése e-mailben, címzett: Midland Clay. 3 termék, 1240,00 EUR a nyilvántartott árakon (2 tétel), a beszállító árazza be: 1 tétel",
+  ],
+  [
+    "replyStars",
+    "Post your reply to a 2-star review on Google",
+    "Az Ön válaszának közzététele egy 2 csillagos Google-értékelésre",
+  ],
+  [
+    "reply",
+    "Post your reply to a review on Google",
+    "Az Ön válaszának közzététele egy Google-értékelésre",
+  ],
+  [
+    "featureVideo",
+    'Feature "Blue Mug" in a short video on TikTok',
+    "„Blue Mug” bemutatása egy rövid videóban, itt: TikTok",
+  ],
+  [
+    "featurePost",
+    'Feature "Blue Mug" in a post on Instagram',
+    "„Blue Mug” bemutatása egy bejegyzésben, itt: Instagram",
+  ],
+  [
+    "pair",
+    'Pair "Blue Mug" with a best seller, both at full price',
+    "„Blue Mug” párosítása egy sikertermékkel, mindkettő teljes áron",
+  ],
+  ["markdown", 'Mark "Blue Mug" down by 20%', "„Blue Mug” leárazása 20%-kal"],
+  [
+    "sellOff",
+    'Sell off "Blue Mug" or send it back to the supplier: advice only',
+    "„Blue Mug” kiárusítása vagy visszaküldése a beszállítónak: csak tanács",
+  ],
+  [
+    "emailAbout",
+    'Email customers who said yes about "Blue Mug"',
+    "E-mail a hozzájáruló ügyfeleknek erről: „Blue Mug”",
+  ],
+  [
+    "emailOne",
+    "Email 1 customer who said yes about Blue Mug",
+    "E-mail 1 hozzájáruló ügyfélnek erről: Blue Mug",
+  ],
+  [
+    "emailMany",
+    "Email 12 customers who said yes about Blue Mug",
+    "E-mail 12 hozzájáruló ügyfélnek erről: Blue Mug",
+  ],
+  [
+    "reorderFrom",
+    "Reorder 40 × Blue Mug from Midland Clay: a note for you, not an order",
+    "Utánrendelés: 40 × Blue Mug, beszállító: Midland Clay. Emlékeztető Önnek, nem megrendelés",
+  ],
+  [
+    "reorder",
+    "Reorder 40 × Blue Mug: a note for you, not an order",
+    "Utánrendelés: 40 × Blue Mug. Emlékeztető Önnek, nem megrendelés",
+  ],
+  [
+    "investigate",
+    "Investigate: Revenue (EUR) is back within its usual range as of 2026-12-21.",
+    "Utánajárás: Árbevétel (EUR) 2026. dec. 21. óta ismét a szokásos tartományán belül van.",
+  ],
+];
+
+describe("a title ScaleX wrote is said in the reader's language", () => {
+  it.each(TITLES)("%s, in Hungarian", (_key, stored, said) => {
+    expect(hu(stored)).toBe(said);
+  });
+
+  it("covers every title in the catalogue, and none stays in English in any language", () => {
+    expect(new Set(TITLES.map(([k]) => k))).toEqual(new Set(Object.keys(en.queueWords.title)));
+    for (const [key, stored] of TITLES) {
+      expect(titleIn({ summary: stored }, "en"), key).toBe(stored);
+      for (const l of OTHERS) {
+        const said = titleIn({ summary: stored }, l)!;
+        expect(said, `${l} ${key}`).not.toBe(stored);
+        expect(said, `${l} ${key}`).not.toMatch(/queueWords|undefined|NaN|\{/);
+        // The names in the title stay as they are; the words around them don't.
+        expect(said, `${l} ${key}`).not.toMatch(
+          /\b(the|your|you|with|from|over|says|both|items?|lines?|weeks?|days?|since|back)\b/i,
+        );
+      }
+    }
+  });
+
+  it("says a customer email's title from the module's own words", () => {
+    const said = hu("Win back 3 lapsed customers who said yes to email");
+    expect(said).toBe(
+      sp(trFor("hu-HU", "customersWords")("campaign.summary.winback", { count: 3, n: "3" })),
+    );
+  });
+
+  it("says a website change's title, the site's own words as they are", () => {
+    expect(hu("On shop.example: “Free delivery” → “Free delivery over €50”")).toBe(
+      "Oldal: shop.example, „Free delivery” → „Free delivery over €50”",
+    );
+  });
+
+  it("lists the names of a stock email when the proposal keeps them", () => {
+    const summary = "Email 12 customers who said yes about Salt and Pepper Set and Blue Mug";
+    const stock = [{ name: "Salt and Pepper Set" }, { name: "Blue Mug" }];
+    expect(hu(summary, { stock })).toBe(
+      "E-mail 12 hozzájáruló ügyfélnek erről: Salt and Pepper Set és Blue Mug",
+    );
+    // Not kept: the names are not guessed apart.
+    expect(hu(summary)).toContain("Salt and Pepper Set and Blue Mug");
+  });
+
+  it("a purchase order's items may hold a comma, and its prices may be open", () => {
+    expect(
+      hu(
+        "Email purchase order PO-1 to Midland Clay: 40 × Mug, blue, prices to be confirmed by the supplier",
+      ),
+    ).toBe(
+      "PO-1 számú megrendelés elküldése e-mailben, címzett: Midland Clay. 40 × Mug, blue, az árakat a beszállító erősíti meg",
+    );
+  });
+});
+
+describe("anything else stays as written", () => {
+  it.each([
+    "Raise the cut price to €42",
+    "Take a deposit on first bookings",
+    "Pause the weakest ad",
+    "Investigate: a thing a person noticed",
+    'Pause "Autumn mugs" for a while',
+  ])("%s", (summary) => {
+    for (const l of OTHERS) expect(titleIn({ summary }, l)).toBe(summary);
+  });
+
+  it("no title is null, and never made up", () => {
+    for (const l of LOCALES) {
+      expect(titleIn(null, l)).toBeNull();
+      expect(titleIn({ summary: "  " }, l)).toBeNull();
+      expect(titleIn({ summary: 7 }, l)).toBeNull();
+    }
+  });
+});
+
+/* ── English is the writers' own ── */
+
+/** Titles written as one template in one file: the catalogue's English, found there word for word. */
+const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
+  "lib/ads/adcreate.ts": ["adRun", "adLive"],
+  "lib/ads/proposals.ts": ["adPauseSpent", "adPause", "adResume", "adRaise", "adCut"],
+  "lib/bundles/propose.ts": ["bundleShow", "bundleOffer"],
+  "lib/content/brief.ts": ["shotList"],
+  "lib/content/plan.ts": ["firstPosts"],
+  "lib/content/publish.ts": ["publish"],
+  "lib/hours/trials.ts": ["trialOpen", "trialClose"],
+  "lib/payments/store.ts": ["payment"],
+  "lib/presence/propose.ts": ["website", "pageSetup", "tiktokSetup"],
+  "lib/stock/propose.ts": ["pair", "markdown", "sellOff", "emailAbout"],
+  "lib/proposals/generate.ts": ["investigate"],
+};
+
+describe("the catalogue's English is what the code writes", () => {
+  const patterns = new Map(englishPatterns("queueWords.title").map(([k, text]) => [k, text]));
+  it.each(Object.entries(WRITTEN_IN))("%s", (file, keys) => {
+    const source = readFileSync(join(process.cwd(), file), "utf8");
+    for (const key of keys) {
+      const text = patterns.get(key)!.replace(/''/g, "'");
+      const re = text
+        .split(/\{\w+\}/)
+        .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("\\$\\{[^`]+?\\}");
+      expect(source, key).toMatch(new RegExp(`["\`]${re}["\`]`));
+    }
+  });
+
+  it("a quiet deal's title, from its own writer", () => {
+    const age = { days_quiet: 23, quiet_from: "last_contact" } as Parameters<
+      typeof followUpSummary
+    >[1];
+    const stored = followUpSummary("proposal_sent", age);
+    expect(hu(stored)).toBe("Elakadt üzlet utókövetése: ajánlat elküldve, 23 napja nem beszéltek");
+    const added = followUpSummary("lead", { ...age, quiet_from: "added" } as typeof age);
+    expect(titleIn({ summary: added }, "de-DE")).not.toBe(added);
+  });
+});

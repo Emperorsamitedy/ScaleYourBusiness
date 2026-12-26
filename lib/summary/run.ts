@@ -45,7 +45,13 @@ import { readCurrentField } from "../profile/field-store";
 import { loadOutside } from "../signals/outside";
 import type { OutsideView } from "../signals/view";
 import { READBACK, readbackForProposal } from "../trust/readback";
-import type { ComposedSummary, ForecastsGraded, SummaryInput, SummaryReadback } from "./compose";
+import type {
+  ComposedSummary,
+  ForecastsGraded,
+  SummaryInput,
+  SummaryReadback,
+  SummaryTitle,
+} from "./compose";
 import { composeSummary } from "./compose";
 import {
   accountOwner,
@@ -158,7 +164,7 @@ export async function gatherSummary(args: {
     const outcome = await readbackForProposal(proposal, now);
     const revenue = outcome.judged_on === "revenue";
     readbacks.push({
-      summary: summaryOf(proposal.action),
+      ...titleOf(proposal.action),
       verdict: outcome.verdict,
       judged_on: outcome.judged_on,
       currency: outcome.currency,
@@ -205,10 +211,10 @@ export async function gatherSummary(args: {
       .filter((r): r is typeof r & { at: string } => r.at !== null)
       .map((r) => ({
         at: r.at,
-        summary: summaryOf(r.action),
+        ...titleOf(r.action),
         undone: r.status === "undone",
       })),
-    pending: pending.map((p) => ({ summary: summaryOf(p.action) })),
+    pending: pending.map((p) => titleOf(p.action)),
     open_tickets: Number(tickets?.n ?? 0),
     readbacks,
     provider_labels: providerLabels,
@@ -233,10 +239,13 @@ async function holidaysAhead(profileId: string, now: Date): Promise<OutsideView 
   }
 }
 
-/** A proposal's own summary, or null for none (the email says "A proposal" in the owner's words). */
-function summaryOf(action: unknown): string | null {
-  const s = (action as { summary?: unknown } | null)?.summary;
-  return typeof s === "string" && s.trim() !== "" ? s.trim() : null;
+/**
+ * A proposal's own summary as recorded, or null for none (the email says "A
+ * proposal"), with the detail the composer needs to say it in the owner's words.
+ */
+function titleOf(action: unknown): SummaryTitle {
+  const { summary: s, detail } = (action ?? {}) as { summary?: unknown; detail?: unknown };
+  return { summary: typeof s === "string" && s.trim() !== "" ? s.trim() : null, detail };
 }
 
 /** The email as Resend receives it. */

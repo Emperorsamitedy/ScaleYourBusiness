@@ -7692,7 +7692,59 @@
       "withdrawn": "Retrait de « {title} » de {platform}.",
       "goalAlert": "Alerte : cet objectif n’est plus sur la bonne voie depuis {count} vérifications hebdomadaires d’affilée. Un examen complet de tout ce qui s’est passé depuis le jour zéro suit.",
       "seasonBusy": "Semaines chargées à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
-      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines."
+      "seasonQuiet": "Semaines calmes à venir : l’an dernier, les mêmes {weeks} semaines ont atteint {index} votre semaine normale. Cette année, elles commencent le {date}, dans {lead} semaines.",
+      "cashClearBuffer": "Trésorerie : aucune des {weeks} prochaines semaines ne passe plus sous votre réserve de {buffer} dans le cas prudent.",
+      "cashClearZero": "Trésorerie : aucune des {weeks} prochaines semaines ne passe plus sous zéro dans le cas prudent.",
+      "reviewStars": "Un avis à {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} est arrivé sur {site}.",
+      "reviewUnrated": "Un avis est arrivé sur {site}, avec un texte qui mérite d’être lu.",
+      "goalEscalated": "Une personne de ScaleX s’occupe désormais de cet objectif : l’examen automatique a fait ce qu’il pouvait.",
+      "alertReview": "Examen de l’alerte : {text}",
+      "firstRead": "J’ai lu pour la première fois les pages de {who} : {found}.",
+      "hoursNone": "Horaires d’ouverture : plus aucun signal sur les jours mesurés.",
+      "hoursNoneYet": "Horaires d’ouverture vérifiés : aucun signal sur les jours mesurés.",
+      "hoursFound": "Horaires d’ouverture : {findings}.",
+      "listingReply": "La réponse à un avis que vous avez validée est publiée sur Google.",
+      "listingReplyRemoved": "Annulé : la réponse publiée par ScaleX sur Google a été retirée.",
+      "listingReplyBack": "Annulé : la réponse qui figurait auparavant sur Google est rétablie.",
+      "listingOpening": "Heure d’ouverture modifiée sur votre fiche Google ({weekdays}) : {to} au lieu de {from}.",
+      "listingClosing": "Heure de fermeture modifiée sur votre fiche Google ({weekdays}) : {to} au lieu de {from}.",
+      "listingUndoOpening": "Annulé : l’heure d’ouverture sur votre fiche Google ({weekdays}) est de nouveau {to} au lieu de {from}.",
+      "listingUndoClosing": "Annulé : l’heure de fermeture sur votre fiche Google ({weekdays}) est de nouveau {to} au lieu de {from}.",
+      "shopPage": "Le texte de votre page {url} a été modifié.",
+      "shopBundle": "Lot « {title} » créé dans Shopify à {price}, le prix plein des deux articles.",
+      "shopMarkdown": "Prix de « {title} » baissé de {share} % dans Shopify ; l’ancien prix s’affiche comme prix barré.",
+      "lapsedPost": "Je ne l’ai pas publié : c’était prévu pour le {day}. Proposez-le à nouveau s’il convient toujours.",
+      "lapsedChange": "Je n’ai pas fait ce changement : vous l’avez validé le {day}, et les chiffres sur lesquels il repose ont maintenant plus de {max} jours. Rien n’a été modifié ; il faut le proposer à nouveau avec des chiffres récents."
+    },
+    "found": {
+      "none": "aucun prix dessus",
+      "price": "{count, plural, one {# prix} many {# prix} other {# prix}}",
+      "prices": "{count, plural, one {# prix} many {# prix} other {# prix}}",
+      "rated": "note de {rating} sur {best}",
+      "ratedFrom": "note de {rating} sur {best} d’après {count} avis"
+    },
+    "hoursFound": {
+      "opening": "la demande commence probablement avant votre ouverture ({weekdays})",
+      "closing": "la dernière heure ne couvre pas son coût ({weekdays})",
+      "attention": "on vous cherche en ligne bien avant votre ouverture ({weekdays})",
+      "earlyWeek": "trop tôt pour juger ({weekdays}) : encore environ {count, plural, one {# semaine} many {# semaines} other {# semaines}} de ventes mesurées",
+      "earlyWeeks": "trop tôt pour juger ({weekdays}) : encore environ {count, plural, one {# semaine} many {# semaines} other {# semaines}} de ventes mesurées"
+    },
+    "clock": {
+      "midnight": "minuit",
+      "after": "{time} après minuit"
+    },
+    "site": {
+      "other": "un autre site"
+    },
+    "conn": {
+      "paused": "{label} : mise en pause automatique. {why}",
+      "pausedPost": "{label} : mise en pause automatique. {why} {count, plural, one {# publication attend} many {# publications attendent} other {# publications attendent}} la reconnexion.",
+      "resumedPost": "{label} : reconnexion effectuée. {count, plural, one {# publication est de retour dans la file et part} many {# publications sont de retour dans la file et partent} other {# publications sont de retour dans la file et partent}} au prochain passage, après toutes les vérifications.",
+      "resumedChange": "{label} : reconnexion effectuée. {count, plural, one {# modification de publicité part} many {# modifications de publicité partent} other {# modifications de publicité partent}} au prochain passage, après toutes les vérifications.",
+      "pausedPosts": "{label} : mise en pause automatique. {why} {count, plural, one {# publication attend} many {# publications attendent} other {# publications attendent}} la reconnexion.",
+      "resumedPosts": "{label} : reconnexion effectuée. {count, plural, one {# publication est de retour dans la file et part} many {# publications sont de retour dans la file et partent} other {# publications sont de retour dans la file et partent}} au prochain passage, après toutes les vérifications.",
+      "resumedChanges": "{label} : reconnexion effectuée. {count, plural, one {# modification de publicité part} many {# modifications de publicité partent} other {# modifications de publicité partent}} au prochain passage, après toutes les vérifications."
     }
   },
   "queueWords": {
@@ -7773,6 +7825,67 @@
       "stockAdvice": "Simple conseil : je ne contacte personne. Valider enregistre que vous comptez le faire.",
       "reorder": "Valider enregistre que vous comptez recommander, et rien d’autre. Je ne contacte pas {supplier}, et je ne passe, ne modifie ni n’annule jamais une commande : c’est vous qui le faites.",
       "purchaseOrder": "En l'approuvant, cette commande est envoyée par e-mail à {email}, depuis l'adresse de ScaleX, et les réponses vous parviennent. Un e-mail envoyé ne peut pas être rappelé, et je ne modifie, n'annule ni ne paie jamais une commande : c'est vous qui le faites."
+    },
+    "title": {
+      "adRun": "Diffuser « {name} » en publicité Meta : {money} par jour pendant {days} jours, créée en pause",
+      "adLive": "Mettre en ligne « {name} » sur Meta : {money} par jour pendant {days} jours",
+      "adPauseSpent": "Mettre en pause « {name} » : en {days} jours, plus d’argent dépensé que rapporté selon {platform}",
+      "adPause": "Mettre en pause « {name} » : retour sur dépenses publicitaires de {roas} sur {days} jours",
+      "adResume": "Reprendre « {name} » : retour sur dépenses publicitaires de {roas} sur ses {days} derniers jours actifs, puis arrêt il y a {quiet} jours",
+      "adRaise": "Augmenter de {pct} % le budget quotidien de « {name} » : retour sur dépenses publicitaires de {roas} sur {days} jours",
+      "adCut": "Réduire de {pct} % le budget quotidien de « {name} » : retour sur dépenses publicitaires de {roas} sur {days} jours",
+      "bundleShow": "Présenter « {first} » et « {second} » ensemble, tous deux au prix plein",
+      "bundleOffer": "Proposer « {first} » et « {second} » ensemble en une seule visite, au prix plein",
+      "shotList": "Une liste de plans pour « {hook} » : {shots} plans tirés de votre brief créatif, montés pour {channel}",
+      "shotListOffer": "Une liste de plans pour {offer} : {shots} plans filmés par vous, montés pour {channel}",
+      "clips": "Générer {count} propositions de vidéo par IA ({seconds} secondes chacune) pour « {title} » : environ {money} au total ; vous en choisissez une, car il n’y a pas d’images pour ce sujet",
+      "clipsPhoto": "Générer {count} propositions de vidéo par IA ({seconds} secondes chacune) pour « {title} », à partir de votre photo « {photo} » : environ {money} au total ; vous en choisissez une, car il n’y a pas d’images pour ce sujet",
+      "genImage": "Générer une image par IA pour « {title} » : environ {money}, car il n’y a pas d’images pour ce sujet",
+      "genClip": "Générer par IA un clip de {seconds} secondes pour « {title} » : environ {money}, car il n’y a pas d’images pour ce sujet",
+      "firstPosts": "Vos {pieces} premières publications sur votre nouvelle Page, la semaine prochaine",
+      "publish": "Publier « {title} » sur {platform} : {date}, {time} ({zone})",
+      "trialOpen": "Ouvrir à {time} ({weekdays}) pendant {weeks} semaines (un essai)",
+      "trialClose": "Fermer à {time} ({weekdays}), une heure plus tôt, pendant {weeks} semaines (un essai)",
+      "trialBackOpening": "Rétablir l’heure d’ouverture sur Google ({weekdays}) à {time} : l’essai de {weeks} semaines est terminé",
+      "trialBackClosing": "Rétablir l’heure de fermeture sur Google ({weekdays}) à {time} : l’essai de {weeks} semaines est terminé",
+      "payment": "Préparer un paiement à {who} pour votre banque",
+      "website": "Donner un site web à l’entreprise : une page rédigée à partir de vos réponses",
+      "pageSetup": "Créer une Page Facebook et un compte Instagram pour l’entreprise",
+      "tiktokSetup": "Créer un compte TikTok pour l’entreprise",
+      "margin": "Revoir vos prix et vos coûts : votre marge d’exploitation est inférieure de {points} points à celle d’entreprises similaires",
+      "poCancel": "E-mail à {who} pour annuler le bon de commande {number}, envoyé le {date}",
+      "poReplace": "E-mail à {who} pour annuler le bon de commande {number}, envoyé le {date}, remplacé par une nouvelle commande",
+      "poSend": "Envoyer par e-mail le bon de commande {number} à {supplier} : {items}, {cost}",
+      "replyStars": "Publier votre réponse à un avis Google à {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}}",
+      "reply": "Publier votre réponse à un avis Google",
+      "featureVideo": "Mettre en avant « {name} » dans une courte vidéo sur {channel}",
+      "featurePost": "Mettre en avant « {name} » dans une publication sur {channel}",
+      "pair": "Associer « {name} » à une meilleure vente, tous deux au prix plein",
+      "markdown": "Baisser de {pct} % le prix de « {name} »",
+      "sellOff": "Brader « {name} » ou le renvoyer au fournisseur : simple conseil",
+      "emailAbout": "E-mail au sujet de « {name} » aux clients qui ont dit oui",
+      "emailOne": "E-mail au sujet de {names} à {count, plural, one {# client qui a dit oui} many {# clients qui ont dit oui} other {# clients qui ont dit oui}}",
+      "reorderFrom": "Recommander {quantity} × {name} chez {supplier} : une note pour vous, pas une commande",
+      "reorder": "Recommander {quantity} × {name} : une note pour vous, pas une commande",
+      "investigate": "À examiner : {line}",
+      "emailMany": "E-mail au sujet de {names} à {count, plural, one {# client qui a dit oui} many {# clients qui ont dit oui} other {# clients qui ont dit oui}}",
+      "calendar": "Un calendrier de contenus sur {weeks} semaines, {pieces} contenus sur {channels, plural, one {# canal} many {# canaux} other {# canaux}}",
+      "calendars": "Un calendrier de contenus sur {weeks} semaines, {pieces} contenus sur {channels, plural, one {# canal} many {# canaux} other {# canaux}}",
+      "calendarAhead": "Avant vos semaines chargées à partir du {day} : un calendrier de contenus sur {weeks} semaines, {pieces} contenus sur {channels, plural, one {# canal} many {# canaux} other {# canaux}}",
+      "calendarsAhead": "Avant vos semaines chargées à partir du {day} : un calendrier de contenus sur {weeks} semaines, {pieces} contenus sur {channels, plural, one {# canal} many {# canaux} other {# canaux}}",
+      "quietDay": "Relancer une affaire en sommeil : {stage}, {days, plural, one {# jour} many {# jours} other {# jours}} depuis votre dernier échange",
+      "quietDays": "Relancer une affaire en sommeil : {stage}, {days, plural, one {# jour} many {# jours} other {# jours}} depuis votre dernier échange",
+      "quietAddedDay": "Relancer une affaire en sommeil : {stage}, ajoutée il y a {days, plural, one {# jour} many {# jours} other {# jours}}, sans échange enregistré",
+      "quietAddedDays": "Relancer une affaire en sommeil : {stage}, ajoutée il y a {days, plural, one {# jour} many {# jours} other {# jours}}, sans échange enregistré"
+    },
+    "titlePart": {
+      "item": "{count, plural, one {# article} many {# articles} other {# articles}}",
+      "costOpen": "prix à confirmer par le fournisseur",
+      "costFile": "{money} aux prix enregistrés",
+      "costSplit": "{money} aux prix enregistrés ({priced}) ; prix à fixer par le fournisseur : {open}",
+      "line": "{count, plural, one {# ligne} many {# lignes} other {# lignes}}",
+      "items": "{count, plural, one {# article} many {# articles} other {# articles}}",
+      "lines": "{count, plural, one {# ligne} many {# lignes} other {# lignes}}"
     }
   },
   "trackWords": {
@@ -10032,7 +10145,9 @@
       "meta_publish": "Publication Meta (Page Facebook et Instagram)",
       "meta_ads": "Gestion des publicités Meta",
       "email_campaign": "E-mail de campagne",
-      "google_business_reviews": "Fiche d’établissement Google"
+      "google_business_reviews": "Fiche d’établissement Google",
+      "tiktok_publish": "Publication TikTok",
+      "instagram_publish": "Publication Instagram (connecté avec Instagram)"
     },
     "part": {
       "extra": "{scopes} accordé, que le consentement ne mentionne pas (une autorisation de trop est un refus, pas un bonus)",
@@ -10200,6 +10315,12 @@
         "metaCantRead": "{provider} : le jeton ne peut pas lire le compte publicitaire act_{account}. Attribuez le compte publicitaire à l’utilisateur système et donnez au jeton ads_read",
         "metaNeedsAdsRead": "{provider} : le jeton a besoin de l’autorisation ads_read",
         "metaPerms": "{provider} : impossible de lire les autorisations du jeton"
+      },
+      "posting": {
+        "tiktokAuth": "TikTok n’accepte plus la connexion de ScaleX. Reconnectez TikTok depuis Connexions.",
+        "tiktokScope": "TikTok indique que le compte n’autorise plus ScaleX à publier. Reconnectez TikTok depuis Connexions.",
+        "tiktokGrant": "La connexion TikTok ne correspond plus à ce que vous avez accepté, ScaleX a donc cessé de l’utiliser. Reconnectez TikTok depuis Connexions.",
+        "instagramLapsed": "La connexion Instagram a expiré ou a été retirée, rien n’a donc été publié. Reconnectez-vous avec Instagram depuis Connexions."
       }
     },
     "bookings": {

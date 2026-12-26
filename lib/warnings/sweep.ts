@@ -212,7 +212,8 @@ export async function raiseDueWarningAlerts(
       const news: WarningLine[] = [];
       for (const line of lot) {
         if (await isNews(line)) {
-          news.push({ id: line.id, kind: line.kind, detail: line.detail, at: line.at });
+          const { id, kind, detail, meta, at } = line;
+          news.push({ id, kind, detail, meta, at });
         }
       }
       if (news.length === 0) continue;

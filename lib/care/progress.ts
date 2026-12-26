@@ -35,16 +35,19 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { goals, modeDecisions, watchActivity } from "../../db/schema";
-import type { Words } from "../i18n/request-words";
 import { dailySeries, shiftDay, windowStat } from "../trust/series";
 import type { CareState } from "./day-zero";
 import { careState } from "./day-zero";
 import type { GoalBaseline, GoalMeasure } from "./goal-measure";
 import { GOAL_METRICS, ensureBaseline, readGoalMeasure } from "./goal-measure";
-import { countText, dayText, goalEnglish, levelText, metricWords, shareText } from "./goal-words";
+import type { ProgressExplain, ProgressVerdict } from "./progress-words";
+import { checkDetail, progressArithmetic } from "./progress-words";
 import type { LimitLlm } from "../proposals/hard-limits";
 import type { ReviewLlm } from "./review";
 import { escalateIfStuck, runAlertReview } from "./review";
+
+export { checkDetail, progressArithmetic };
+export type { ProgressExplain, ProgressVerdict };
 
 export const PROGRESS = {
   /** No verdict before this long under care (and never inside watching mode). */
@@ -64,36 +67,6 @@ export const PROGRESS = {
   /** A goal is checked at most once in this many days. */
   min_days_between_checks: 6,
 } as const;
-
-export type ProgressVerdict =
-  "achieved" | "on_track" | "lagging" | "off_track" | "too_early" | "unmeasured";
-
-/** Which case the arithmetic states, with the figures it states — stored with the check. */
-export type ProgressExplain =
-  | { kind: "not_in_care" }
-  | { kind: "under_care"; since: string; from: string; weeks: number }
-  | { kind: "watching"; until: string }
-  | { kind: "goal_new"; set_on: string; days: number; ends: string }
-  | { kind: "no_baseline"; metric: string; set_on: string }
-  | { kind: "few_days"; measured: number; window: number; min: number }
-  | { kind: "no_current"; metric: string; window: number }
-  | {
-      kind: "path";
-      /** reached: at the target; away: moving away from it; plain: anything else. */
-      lead: "reached" | "away" | "plain";
-      metric: string;
-      currency: string | null;
-      actual: number;
-      days_measured: number;
-      expected: number;
-      today: string;
-      baseline: number;
-      baseline_to: string;
-      target: number;
-      deadline: string;
-      ratio: number;
-      shortfall: number;
-    };
 
 export interface ProgressAssessment {
   verdict: ProgressVerdict;
@@ -123,87 +96,6 @@ const DAY_MS = 86_400_000;
 const daysBetween = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS);
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
-
-/** Days in one unit of a goal's level: "per 30 days". */
-const UNIT_DAYS = 30;
-
-/** Pure: the arithmetic in words, from what the check found. English by default. */
-export function progressArithmetic(e: ProgressExplain, w: Words = goalEnglish()): string {
-  const { tr } = w;
-  switch (e.kind) {
-    case "not_in_care":
-      return tr("check.notInCare");
-    case "under_care":
-      return tr("check.underCare", {
-        since: dayText(e.since, w),
-        from: dayText(e.from, w),
-        count: e.weeks,
-        n: countText(e.weeks, w),
-      });
-    case "watching":
-      return tr("check.watching", { day: dayText(e.until, w) });
-    case "goal_new":
-      return tr("check.goalNew", {
-        day: dayText(e.set_on, w),
-        days: countText(e.days, w),
-        ends: dayText(e.ends, w),
-      });
-    case "no_baseline":
-      return tr("check.noBaseline", {
-        metric: metricWords(e.metric, w),
-        day: dayText(e.set_on, w),
-      });
-    case "few_days":
-      return tr("check.fewDays", {
-        count: e.measured,
-        n: countText(e.measured, w),
-        window: countText(e.window, w),
-        min: countText(e.min, w),
-      });
-    case "no_current":
-      return tr("check.noCurrent", {
-        metric: metricWords(e.metric, w),
-        days: countText(e.window, w),
-      });
-    case "path": {
-      const amount = (perThirtyDays: number) =>
-        tr("check.amount", {
-          value: levelText(perThirtyDays, e.currency, w),
-          metric: metricWords(e.metric, w),
-          days: countText(UNIT_DAYS, w),
-        });
-      const path = tr("check.path", {
-        actual: amount(e.actual),
-        days: countText(e.days_measured, w),
-        expected: amount(e.expected),
-        today: dayText(e.today, w),
-        baseline: amount(e.baseline),
-        baselineDay: dayText(e.baseline_to, w),
-        target: amount(e.target),
-        deadline: dayText(e.deadline, w),
-      });
-      if (e.lead === "reached") return tr("check.reached", { path });
-      const detail = tr("check.progress", {
-        path,
-        ratio: shareText(e.ratio, w),
-        shortfall: shareText(Math.max(0, e.shortfall), w),
-      });
-      return e.lead === "away" ? tr("check.away", { detail }) : detail;
-    }
-  }
-}
-
-/** Pure: a weekly check's detail line, "On track: …." — what the watch log stores, in `w`'s words. */
-export function checkDetail(
-  verdict: ProgressVerdict,
-  e: ProgressExplain,
-  w: Words = goalEnglish(),
-): string {
-  return w.tr("check.detail", {
-    verdict: w.tr(`check.verdict.${verdict}`),
-    arithmetic: progressArithmetic(e, w),
-  });
-}
 
 /** The pure verdict. Everything the runner does around it is reading and writing. */
 export function assessProgress(input: ProgressInput): ProgressAssessment {

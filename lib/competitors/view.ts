@@ -9,7 +9,7 @@
 
 import type { Money } from "../core/money";
 import type { ChangeFacts, ChangeFlag, CompetitorWords, ObservedRating } from "./changes";
-import { changeSentence, englishCompetitorWords } from "./changes";
+import { changeIn, englishCompetitorWords } from "./changes";
 import type { MatchBasis, OwnOffer, PriceGap } from "./compare";
 import { matchOffer, priceGap } from "./compare";
 import type { ExtractMethod } from "./extract";
@@ -202,18 +202,7 @@ export function priceRows(
   );
 }
 
-/**
- * A stored change in the reader's words: said again from its stored parts
- * when it has them (changes recorded since L-4b), else its stored English.
- */
-export function changeIn(
-  detail: string,
-  meta: { flag?: ChangeFlag; facts?: ChangeFacts },
-  w: CompetitorWords = englishCompetitorWords(),
-): string {
-  if (!meta.flag || !meta.facts || typeof meta.facts.who !== "string") return detail;
-  return changeSentence(meta.flag, meta.facts, w);
-}
+export { changeIn };
 
 export async function buildCompetitorsView(
   profileId: string,

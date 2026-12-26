@@ -165,6 +165,19 @@ const price = (o: { price: Money; from: boolean }): string =>
 const ratingText = (r: { rating: number; best: number }): string =>
   `${Number.isInteger(r.rating) ? r.rating.toFixed(1) : String(r.rating)}${r.best === 5 ? "" : ` of ${r.best}`}`;
 
+/**
+ * A stored change in the reader's words: said again from its stored parts
+ * when it has them (changes recorded since L-4b), else its stored English.
+ */
+export function changeIn(
+  detail: string,
+  meta: { flag?: ChangeFlag; facts?: ChangeFacts },
+  w: CompetitorWords = englishCompetitorWords(),
+): string {
+  if (!meta.flag || !meta.facts || typeof meta.facts.who !== "string") return detail;
+  return changeSentence(meta.flag, meta.facts, w);
+}
+
 /** Pure: the readable line stored beside the offers. */
 export function offersLabel(offers: readonly ObservedOffer[]): string {
   if (offers.length === 0) return "no prices seen on the pages read";
