@@ -330,7 +330,8 @@
       "retry": "Réessayer",
       "recorded": "Enregistré. {label} : {value}.",
       "recordedPlain": "Enregistré.",
-      "reopened": "Rouverte. La question est de retour à gauche."
+      "reopened": "Rouverte. La question est de retour à gauche.",
+      "changed": "Enregistré : {label}"
     },
     "done": {
       "title": "L’entretien est terminé.",
@@ -363,6 +364,8 @@
       "back": "Retour",
       "skip": "Passer pour l’instant",
       "next": "Suivant",
+      "save": "Enregistrer",
+      "keep": "Laisser tel quel",
       "yes": "Oui",
       "no": "Non",
       "unknown": "Pas sûr",
@@ -543,6 +546,7 @@
       "rows_range": "entre {min} et {max} lignes requises",
       "not_entity": "cette question n’attend pas de liste",
       "unknown_field": "cette liste n’a pas de champ « {field} »",
+      "measured": "{provider} tient ce chiffre à jour, il ne peut donc pas être modifié ici",
       "finding_not_open": "ce point est déjà réglé",
       "invalid": "cette réponse n’a pas pu être enregistrée"
     },

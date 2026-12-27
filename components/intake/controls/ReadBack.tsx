@@ -18,7 +18,8 @@ export function ReadBack({
   row?: boolean;
 }) {
   const { tr } = useIntakeWords();
-  if (!filled || filled.text !== text) return null;
+  // An answer on file opened again was read from no words.
+  if (!filled || filled.said === "" || filled.text !== text) return null;
   return (
     <p className="ix-note" role="status">
       {tr(row ? "typed.readBackRow" : "typed.readBack", {

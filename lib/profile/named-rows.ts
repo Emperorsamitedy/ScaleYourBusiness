@@ -26,6 +26,10 @@ const LISTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 /** The keys to read before rowsStillNamed can judge a table's rows. */
 export const listKeysOf = (spine: string): string[] => Object.values(LISTS[spine] ?? {});
 
+/** Whether a row can be taken off this list: only where its answer alone says which rows count. */
+export const rowsComeOff = (writesTo: string): boolean =>
+  Object.values(LISTS).some((l) => Object.values(l).includes(writesTo));
+
 /** The ids a list's answer names; null when it has no answer (never asked, skipped, "I don't know"). */
 export function idsNamed(answer: ListAnswer): string[] | null {
   if (!answer || !VALUE_BEARING_STATUSES.has(answer.status as FieldStatus)) return null;

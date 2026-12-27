@@ -142,6 +142,7 @@ export type IntakeErrorCode =
   | "not_entity"
   | "unknown_field"
   | "finding_not_open"
+  | "measured"
   | "invalid";
 
 export class IntakeError extends Error {
@@ -190,7 +191,7 @@ const SPINES = [
   ["goals", goals],
 ] as const;
 
-interface RecordsView {
+export interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
   byKey: Map<string, { status: FieldStatus; value: unknown; recorded_at: string }>;
@@ -204,7 +205,7 @@ interface RecordsView {
   responseKinds: Map<string, ResponseKind>;
 }
 
-async function loadRecords(profileId: string): Promise<RecordsView> {
+export async function loadRecords(profileId: string): Promise<RecordsView> {
   const rows = await db
     .select({
       profile_id: fieldRecords.profile_id,
@@ -427,7 +428,7 @@ export async function optionsFor(
   return optionsOffered(all, spec.options);
 }
 
-async function toIntakeQuestion(
+export async function toIntakeQuestion(
   profileId: string,
   q: ApplicableQuestion,
   currency: string,
@@ -929,8 +930,10 @@ export async function getIntakeState(
 
   // The record sheet, the masthead name and the area tiles, for every state.
   const questionIdByKey = new Map(applicable.map((q) => [q.writes_to, q.id]));
+  const changes = await changeableKeys(applicable, view);
   const listed = listFacts({
     rows: view.rows,
+    canChange: (key) => changes.has(key),
     questionIdByKey,
     liveRows: new Set(
       rowLists(applicable, view).flatMap((l) => l.ids.map((id) => `${l.prefix}.${id}`)),
@@ -1187,7 +1190,7 @@ function displayOf(spec: InputSpec, value: unknown, options: readonly IntakeOpti
 }
 
 /** What one answer is recorded as: its status, its value, what it rests on. */
-interface Settled {
+export interface Settled {
   status: FieldStatus;
   value: unknown;
   basis: AnswerBasis;
@@ -1196,7 +1199,7 @@ interface Settled {
 }
 
 /** Pure: a typed value, "I don't know" or a skip, as the record it becomes. */
-function settle(
+export function settle(
   spec: InputSpec,
   action: Exclude<AnswerAction, { kind: "reopen" }>,
   options: readonly IntakeOption[],
@@ -1262,6 +1265,31 @@ function settle(
   // "Research:" words, lower the base from 0.75.
   const basis = basisOfAnswer(coerced.value, action.estimate === true);
   return { status: "answered", value: coerced.value, basis, note: from(basisNote(basis)), display };
+}
+
+/**
+ * The reporting currency follows the country, because nothing in the
+ * bank ever asks for it and the account is created with a default.
+ * Without this, an owner outside that default's country gets every
+ * figure in their report labelled in the wrong currency — found live,
+ * where a US candle maker's $18 printed as "18 HUF". Only ever set
+ * from a recognised country; an unrecognised answer leaves it alone.
+ * Money records carry their own currency, so anything already written
+ * keeps its label and the economics layer still refuses to blend.
+ * L-1: a currency the owner chose themselves (at sign-up or in settings)
+ * is never replaced by the country's.
+ */
+export async function followCountry(
+  accountId: string,
+  country: unknown,
+  currency: string,
+): Promise<void> {
+  const resolved = currencyForCountry(country);
+  if (resolved === null || resolved === currency) return;
+  await db
+    .update(accounts)
+    .set({ reporting_currency: resolved })
+    .where(and(eq(accounts.id, accountId), isNull(accounts.reporting_currency_chosen_at)));
 }
 
 /** Record an answer (typed value, explicit unknown, or skip) and advance. */
@@ -1390,24 +1418,8 @@ export async function submitAnswer(
     }),
   );
 
-  // The reporting currency follows the country, because nothing in the
-  // bank ever asks for it and the account is created with a default.
-  // Without this, an owner outside that default's country gets every
-  // figure in their report labelled in the wrong currency — found live,
-  // where a US candle maker's $18 printed as "18 HUF". Only ever set
-  // from a recognised country; an unrecognised answer leaves it alone.
-  // Money records carry their own currency, so anything already written
-  // keeps its label and the economics layer still refuses to blend.
-  // L-1: a currency the owner chose themselves (at sign-up or in settings)
-  // is never replaced by the country's.
   if (question.writes_to === "legal.country" && status === "answered") {
-    const resolved = currencyForCountry(value);
-    if (resolved !== null && resolved !== currency) {
-      await db
-        .update(accounts)
-        .set({ reporting_currency: resolved })
-        .where(and(eq(accounts.id, accountId), isNull(accounts.reporting_currency_chosen_at)));
-    }
+    await followCountry(accountId, value, currency);
   }
 
   const provenance =
@@ -1800,7 +1812,7 @@ function recordedFieldsOf(entity: string, records: RecordsView["byKey"]): Set<st
   return out;
 }
 
-interface RowList {
+export interface RowList {
   question: ApplicableQuestion;
   schema: string;
   prefix: string;
@@ -1808,7 +1820,7 @@ interface RowList {
 }
 
 /** Pure: every table answered with rows, and the rows its current answer names. */
-function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView): RowList[] {
+export function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView): RowList[] {
   const lists: RowList[] = [];
   for (const q of applicable) {
     const spec = q.input as InputSpec;
@@ -1821,6 +1833,29 @@ function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView):
     if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
   }
   return lists;
+}
+
+/**
+ * The keys whose answer can be opened again and changed (TASKS-TEDI 73): each
+ * question's own, a file aside, and every field its table asks, on the rows
+ * its answer names.
+ */
+async function changeableKeys(
+  applicable: readonly ApplicableQuestion[],
+  view: RecordsView,
+): Promise<Set<string>> {
+  const keys = new Set(
+    applicable.filter((q) => (q.input as InputSpec).type !== "file").map((q) => q.writes_to),
+  );
+  const lists = rowLists(applicable, view);
+  const tables = lists.length === 0 ? new Map<string, string[]>() : await loadTableKeys();
+  for (const l of lists) {
+    const own = (l.question.input as InputSpec).row_fields;
+    for (const f of tables.get(l.schema) ?? []) {
+      if (own?.[f]?.asked !== false) for (const id of l.ids) keys.add(`${l.prefix}.${id}.${f}`);
+    }
+  }
+  return keys;
 }
 
 export interface FillableRow {

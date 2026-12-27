@@ -273,6 +273,8 @@ export async function writeEntityRows(args: {
   fields: readonly EntityFieldSpec[];
   rows: readonly Record<string, unknown>[];
   currency: string;
+  /** Rows already on the list, which stay ahead of these. */
+  keep?: readonly string[];
   /** Where the rows were read from, for recon's confirmed rows (specs/recon-v1.md R1). */
   note?: string | null;
 }): Promise<EntityWriteResult> {
@@ -425,7 +427,7 @@ export async function writeEntityRows(args: {
     args.profileId,
     createField<unknown>({
       id: fieldId(args.question.writes_to),
-      value: { entity_ids: entityIds },
+      value: { entity_ids: [...(args.keep ?? []), ...entityIds] },
       status: "answered",
       confidence: 0.75,
       source: { kind: "owner_input" },

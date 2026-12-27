@@ -29,6 +29,7 @@ interface RawInput {
   type: string;
   vocabulary_id?: string;
   entity_schema?: string;
+  max?: number;
   option_labels?: Record<string, { en?: string }>;
 }
 interface RawQuestion {
@@ -77,6 +78,8 @@ export interface FactWords {
   textValue(key: string, text: string | null): string | null;
   /** An entity field's own words, by the entity's spine ("offers") or collection, and field key. */
   field(spine: string, field: string): string | null;
+  /** Whether the fact is a share of a hundred: a figure the bank bounds at 100. */
+  percent(key: string): boolean;
   /** An entity's kind in the language ("Product or service"), by spine or collection. */
   entity(spine: string): string | null;
 }
@@ -86,8 +89,13 @@ const NONE: FactWords = {
   value: () => null,
   textValue: () => null,
   field: () => null,
+  percent: (key) => isPercent(byKey.get(key)?.input ?? entityInputOf(key)),
   entity: () => null,
 };
+
+/** Every figure the bank bounds at 100 is a percentage ("Of every 100 you take in…"). */
+const isPercent = (input: RawInput | null): boolean =>
+  input?.type === "number" && input.max === 100;
 
 /** The fact sheet's entity spines (lib/profile/factsheet) → their schema. */
 const SPINE_SCHEMA: Readonly<Record<string, string>> = {
@@ -247,6 +255,7 @@ export function factWords(words: BankWords): FactWords {
         parts.map((p) => p.replace(/ /g, "_")),
       );
     },
+    percent: NONE.percent,
     field(spine, field) {
       return fieldWords(schemaOf(spine), field);
     },

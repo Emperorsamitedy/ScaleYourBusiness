@@ -330,7 +330,8 @@
       "retry": "Reintentar",
       "recorded": "Registrado. {label}: {value}.",
       "recordedPlain": "Registrado.",
-      "reopened": "Reabierta. La pregunta vuelve a estar a la izquierda."
+      "reopened": "Reabierta. La pregunta vuelve a estar a la izquierda.",
+      "changed": "Guardado: {label}"
     },
     "done": {
       "title": "La entrevista ha terminado.",
@@ -363,6 +364,8 @@
       "back": "Atrás",
       "skip": "Omitir por ahora",
       "next": "Siguiente",
+      "save": "Guardar",
+      "keep": "Dejarlo como está",
       "yes": "Sí",
       "no": "No",
       "unknown": "No lo tengo claro",
@@ -543,6 +546,7 @@
       "rows_range": "se necesitan entre {min} y {max} filas",
       "not_entity": "esa pregunta no admite una lista",
       "unknown_field": "esa lista no tiene ningún campo llamado «{field}»",
+      "measured": "{provider} mantiene al día esta cifra, así que no se puede cambiar aquí",
       "finding_not_open": "eso ya está resuelto",
       "invalid": "no se ha podido registrar esa respuesta"
     },

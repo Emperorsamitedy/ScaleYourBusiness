@@ -330,7 +330,8 @@
       "retry": "重试",
       "recorded": "已记录。{label}：{value}。",
       "recordedPlain": "已记录。",
-      "reopened": "已重新打开。该问题回到了左侧。"
+      "reopened": "已重新打开。该问题回到了左侧。",
+      "changed": "已保存：{label}"
     },
     "done": {
       "title": "访谈已完成。",
@@ -363,6 +364,8 @@
       "back": "返回",
       "skip": "暂时跳过",
       "next": "下一题",
+      "save": "保存",
+      "keep": "保持不变",
       "yes": "是",
       "no": "否",
       "unknown": "不确定",
@@ -543,6 +546,7 @@
       "rows_range": "需要 {min} 到 {max} 行",
       "not_entity": "该问题不接受列表",
       "unknown_field": "该列表中没有名为“{field}”的字段",
+      "measured": "这个数字由 {provider} 更新，不能在这里改",
       "finding_not_open": "这一项已经处理过了",
       "invalid": "该回答无法记录"
     },

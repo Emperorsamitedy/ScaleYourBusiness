@@ -330,7 +330,8 @@
       "retry": "Try again",
       "recorded": "Recorded. {label}: {value}.",
       "recordedPlain": "Recorded.",
-      "reopened": "Reopened. The question is back on the left."
+      "reopened": "Reopened. The question is back on the left.",
+      "changed": "Saved: {label}"
     },
     "done": {
       "title": "The interview is complete.",
@@ -363,6 +364,8 @@
       "back": "Back",
       "skip": "Skip for now",
       "next": "Next",
+      "save": "Save",
+      "keep": "Leave it as it is",
       "yes": "Yes",
       "no": "No",
       "unknown": "Not sure",
@@ -543,6 +546,7 @@
       "rows_range": "between {min} and {max} rows required",
       "not_entity": "that question doesn’t take a list",
       "unknown_field": "that list has no field called “{field}”",
+      "measured": "{provider} keeps this figure up to date, so it can’t be changed here",
       "finding_not_open": "that one is already settled",
       "invalid": "that answer couldn’t be recorded"
     },

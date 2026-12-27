@@ -30,6 +30,7 @@ import { useTranslations } from "next-intl";
 import type {
   AnswerAction,
   AnswerResponse,
+  ChangeCard,
   IntakeState,
   ReconcileResponse,
 } from "@/lib/intake/types";
@@ -138,7 +139,12 @@ export function IntakeStage({
   const [announce, setAnnounce] = useState("");
   const booted = useRef(false);
   const [asked, setAsked] = useState(0);
-  const left = useStayingQuestion(state === null ? null : (state.question?.id ?? "done"), asked);
+  /** An answer opened from the tape to change (TASKS-TEDI 73); the question underneath stays as it is. */
+  const [changing, setChanging] = useState<ChangeCard | null>(null);
+  const left = useStayingQuestion(
+    state === null ? null : (changing?.key ?? state.question?.id ?? "done"),
+    asked,
+  );
   // Requests in flight — the masthead says "Saving…" only while one is.
   const [inFlight, setInFlight] = useState(0);
   const begin = useCallback(() => setInFlight((n) => n + 1), []);
@@ -221,6 +227,7 @@ export function IntakeStage({
   /** Take a new state; an area focus ends once the area has nothing left to ask. */
   const adopt = useCallback((next: IntakeState, focus: string | null): void => {
     setState(next);
+    setChanging(null);
     again.current = next.again?.since ?? null;
     const url = new URL(window.location.href);
     if (again.current) url.searchParams.set("again", again.current);
@@ -340,6 +347,82 @@ export function IntakeStage({
       }
     },
     [adopt, begin, end],
+  );
+
+  /** What opened the change, to give the focus back to. */
+  const opener = useRef<HTMLElement | null>(null);
+  const openFact = useCallback(
+    async (key: string): Promise<void> => {
+      if (phase !== "answering") return;
+      opener.current = document.activeElement as HTMLElement | null;
+      setServerError(null);
+      begin();
+      try {
+        const res = await fetch(`/api/intake?${new URLSearchParams({ change: key })}`);
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => null)) as ErrorPayload | null;
+          setServerError(refusal(payload, "error.open"));
+          return;
+        }
+        setChanging((await res.json()) as ChangeCard);
+        setAsked((n) => n + 1);
+      } catch {
+        setServerError(words.current.tr("error.unreachable"));
+      } finally {
+        end();
+      }
+    },
+    [begin, end, phase, refusal],
+  );
+  const leaveChange = useCallback((): void => {
+    setServerError(null);
+    setChanging(null);
+    const from = opener.current;
+    window.setTimeout(() => {
+      if (from?.isConnected) from.focus({ preventScroll: true });
+    });
+  }, []);
+
+  /** Save the answer opened from the tape, and go on from the question underneath. */
+  const saveChange = useCallback(
+    async (body: { action: AnswerAction } | { rows: Record<string, unknown>[] }): Promise<void> => {
+      if (phase !== "answering" || changing === null) return;
+      setServerError(null);
+      setPhase("leaving");
+      begin();
+      try {
+        const res = await fetch("/api/intake", {
+          method: "rows" in body ? "PATCH" : "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...body,
+            change: changing.key,
+            ...(state?.question ? { back: state.question.id } : {}),
+            ...(focusSection ? { section: focusSection } : {}),
+            ...(again.current ? { again: again.current } : {}),
+          }),
+        });
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => null)) as ErrorPayload | null;
+          setServerError(refusal(payload, "error.server"));
+          return;
+        }
+        const { state: next } = (await res.json()) as { state: IntakeState };
+        const w = words.current;
+        const saved = next.record.facts.find((f) => f.key === changing.key);
+        setFreshKey(null);
+        setAnnounce(
+          saved ? w.tr("stage.changed", { label: factLabel(saved) }) : w.tr("stage.recordedPlain"),
+        );
+        adopt(next, focusSection);
+      } catch {
+        setServerError(words.current.tr("error.unreachable"));
+      } finally {
+        setPhase("answering");
+        end();
+      }
+    },
+    [adopt, begin, changing, end, focusSection, phase, refusal, state?.question],
   );
 
   const chooseArea = useCallback(
@@ -582,7 +665,27 @@ export function IntakeStage({
               </details>
             </article>
           )}
-          {state?.done && state.readout && (
+          {changing && (
+            <QuestionCard
+              key={`change-${changing.key}`}
+              question={changing.question}
+              channel={(() => {
+                const i = areas.findIndex((a) => a.section === changing.question.section);
+                return i >= 0 ? channelNo(i) : null;
+              })()}
+              left={0}
+              previous={null}
+              leaving={phase === "leaving"}
+              serverError={serverError}
+              now={changing.now}
+              onKeep={leaveChange}
+              onAnswer={(action) => void saveChange({ action })}
+              onEntityRows={(rows) => void saveChange({ rows })}
+              onBack={() => undefined}
+              onClearError={clearServerError}
+            />
+          )}
+          {!changing && state?.done && state.readout && (
             <DoneCard
               readout={state.readout}
               signedIn={signedIn}
@@ -597,6 +700,7 @@ export function IntakeStage({
               left={state?.again?.left ?? (activeArea ? leftInArea(activeArea) : 0)}
               previous={previous}
               leaving={phase === "leaving"}
+              idle={changing !== null}
               serverError={serverError}
               onAnswer={handleAnswer}
               onEntityRows={handleEntityRows}
@@ -605,7 +709,7 @@ export function IntakeStage({
               onFirstInput={handleFirstInput}
             />
           )}
-          {(state?.done || !question) && serverError && (
+          {!changing && (state?.done || !question) && serverError && (
             <p className="ix-err ix-err-desk" role="alert">
               {serverError}
             </p>
@@ -636,7 +740,14 @@ export function IntakeStage({
           </aside>
         )}
       </main>
-      {state && <Tape facts={state.record.facts} />}
+      {state && (
+        <Tape
+          facts={state.record.facts}
+          open={changing?.key ?? null}
+          busy={phase !== "answering"}
+          onOpen={(key) => void openFact(key)}
+        />
+      )}
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>

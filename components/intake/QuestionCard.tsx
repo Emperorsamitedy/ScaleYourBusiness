@@ -42,7 +42,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import type { AnswerAction, IntakeQuestion } from "@/lib/intake/types";
+import type { AnswerAction, ChangeCard, IntakeQuestion } from "@/lib/intake/types";
 import type { ControlChange } from "./controls/shared";
 import { CONFIRM_MS, beat } from "./motion";
 import {
@@ -71,7 +71,7 @@ import { TextControl } from "./controls/Text";
 import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import type { Filled } from "./understand";
-import { filledFrom, suggestAnswer, understand } from "./understand";
+import { filledFrom, filledNow, suggestAnswer, understand } from "./understand";
 import { partialDate } from "../../lib/i18n/format";
 import { WhereToLook } from "./WhereToLook";
 import { useIntakeWords } from "./words";
@@ -90,6 +90,12 @@ interface QuestionCardProps {
   onEntityRows: (rows: EntityRow[]) => void;
   onBack: (questionId: string) => void;
   onClearError: () => void;
+  /** An answer on file, opened to change (TASKS-TEDI 73): what it says now, in the card. */
+  now?: ChangeCard["now"] | undefined;
+  /** Leave it as it is, and go back. In place of Back and Skip. */
+  onKeep?: () => void;
+  /** Behind an answer opened to change: it keeps what was typed and takes no keys. */
+  idle?: boolean;
   /** P0-87: first interaction with the control — the hesitation mark. */
   onFirstInput?: () => void;
 }
@@ -152,17 +158,47 @@ export function QuestionCard({
   onEntityRows,
   onBack,
   onClearError,
+  now,
+  onKeep,
+  idle = false,
   onFirstInput,
 }: QuestionCardProps) {
-  const [draft, setDraft] = useState<ControlChange>({ wire: null });
-  const [entityRows, setEntityRows] = useState<EntityRow[] | null>(null);
-  const [entityValid, setEntityValid] = useState(false);
+  const { tr, locale } = useIntakeWords();
+  const start = now?.kind === "rows" ? now : null;
+  const said = now?.kind === "value" ? now : null;
+  const chosen: string[] =
+    question.input_type === "multi_select" && Array.isArray(said?.wire)
+      ? (said.wire as string[])
+      : question.input_type === "single_select" && said
+        ? [String(said.wire)]
+        : question.input_type === "boolean" && said
+          ? [said.wire === true ? "yes" : "no"]
+          : now?.kind === "unknown"
+            ? ["__unknown__"]
+            : start?.rows.length === 0
+              ? ["__none__"]
+              : [];
+  const [draft, setDraft] = useState<ControlChange>({
+    wire: question.input_type === "multi_select" && said ? said.wire : null,
+  });
+  const [entityRows, setEntityRows] = useState<EntityRow[] | null>(
+    start && start.rows.length > 0 ? start.rows.map((r) => ({ id: r.id })) : null,
+  );
+  const [entityValid, setEntityValid] = useState((start?.rows.length ?? 0) > 0);
   /** A row holds a figure that isn't settled: sending the list would drop it. */
   const [entityUnread, setEntityUnread] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
-  const [picked, setPicked] = useState<readonly string[]>([]);
+  const [picked, setPicked] = useState<readonly string[]>(chosen);
   // What was read from the person's words, in the box again; `n` re-creates the box with it.
-  const [filled, setFilled] = useState<{ n: number; reading: Filled } | null>(null);
+  const [filled, setFilled] = useState<{ n: number; reading: Filled } | null>(() => {
+    const reading =
+      said &&
+      filledNow(question.input_type, said.wire, said.estimate, {
+        currency: question.currency,
+        locale,
+      });
+    return reading ? { n: 0, reading } : null;
+  });
   const [reading, setReading] = useState(false);
   /** "Suggest one": the sentence put in the box, or that none came; `n` re-creates the box with it. */
   const [suggestion, setSuggestion] = useState<{ n: number; text: string | null } | null>(null);
@@ -171,7 +207,6 @@ export function QuestionCard({
   const committing = useRef(false);
   const firstRow = useRef<HTMLButtonElement>(null);
   const t = useTranslations("intake.question");
-  const { tr, locale } = useIntakeWords();
   const fig = (chunks: ReactNode) => <span className="fig">{chunks}</span>;
 
   const type = question.input_type;
@@ -185,8 +220,8 @@ export function QuestionCard({
 
   // A choice question starts on the first tile so the number keys work at once.
   useEffect(() => {
-    if (isChoice) firstRow.current?.focus({ preventScroll: true });
-  }, [isChoice]);
+    if (isChoice && !idle) firstRow.current?.focus({ preventScroll: true });
+  }, [isChoice, idle]);
 
   const touched = (): void => {
     onFirstInput?.();
@@ -372,7 +407,7 @@ export function QuestionCard({
   // Number keys press tiles — read from the tiles actually drawn.
   const rowsRef = useRef<readonly RowSpec[]>([]);
   useEffect(() => {
-    rowsRef.current = keyed ? rows : [];
+    rowsRef.current = keyed && !idle ? rows : [];
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
@@ -396,7 +431,7 @@ export function QuestionCard({
       question,
       onChange: handleChange,
       onCommit: record,
-      initial: prefill,
+      initial: typeof said?.wire === "string" ? said.wire : prefill,
       filled: filled?.reading ?? null,
     };
     switch (type) {
@@ -409,7 +444,7 @@ export function QuestionCard({
             <LongTextControl
               key={suggestion?.text ? suggestion.n : 0}
               {...props}
-              initial={suggestion?.text ?? prefill}
+              initial={suggestion?.text ?? props.initial}
             />
             {question.can_suggest && (
               <p className="ix-suggest">
@@ -442,6 +477,11 @@ export function QuestionCard({
         return (
           <EntityListControl
             question={question}
+            start={
+              start
+                ? { rows: start.rows, field: start.field, canRemove: start.can_remove }
+                : undefined
+            }
             onRowsChange={(next, unread) => {
               setEntityRows(next);
               setEntityUnread(unread);
@@ -474,7 +514,11 @@ export function QuestionCard({
   const inLastRow = type === "money" || type === "number" || type === "date" || type === "text";
 
   return (
-    <article className={leaving ? "ix-q sheet leaving" : "ix-q sheet"} aria-labelledby={labelId}>
+    <article
+      className={leaving ? "ix-q sheet leaving" : "ix-q sheet"}
+      aria-labelledby={labelId}
+      hidden={idle}
+    >
       <header className="ix-q-band">
         <span className="ix-cap">
           {t.rich("ref", { id: bankId(question), fig })}
@@ -581,14 +625,20 @@ export function QuestionCard({
                 <span className="ix-nav-ref">{t.rich("ref", { id: previous, fig })}</span>
               </button>
             )}
-            <button
-              type="button"
-              className="ix-navlink"
-              disabled={leaving}
-              onClick={() => commit({ kind: "skip" })}
-            >
-              {t("skip")}
-            </button>
+            {onKeep ? (
+              <button type="button" className="ix-navlink" disabled={leaving} onClick={onKeep}>
+                {t("keep")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="ix-navlink"
+                disabled={leaving}
+                onClick={() => commit({ kind: "skip" })}
+              >
+                {t("skip")}
+              </button>
+            )}
             {needsNext && (
               <button
                 type="button"
@@ -596,7 +646,7 @@ export function QuestionCard({
                 disabled={nextDisabled}
                 onClick={() => record(draft)}
               >
-                {t("next")}
+                {onKeep ? t("save") : t("next")}
               </button>
             )}
           </div>

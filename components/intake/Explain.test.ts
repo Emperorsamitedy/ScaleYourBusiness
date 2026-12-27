@@ -110,7 +110,7 @@ describe("a table's field on the form", () => {
     for (const help of ["How many people bought.", null]) {
       const out = field(help);
       expect(out).toMatch(
-        /<span class="ix-sub-name" aria-hidden="true">Sales per month from this channel<\/span><input/,
+        /<span class="ix-sub-name" aria-hidden="true" data-field="[a-z_]+">Sales per month from this channel<\/span><input/,
       );
       // A screen reader hears the name once, from the box.
       expect(out).toContain('aria-label="Sales per month from this channel"');

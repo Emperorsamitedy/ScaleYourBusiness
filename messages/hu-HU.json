@@ -330,7 +330,8 @@
       "retry": "Újra",
       "recorded": "Rögzítve. {label}: {value}.",
       "recordedPlain": "Rögzítve.",
-      "reopened": "Újranyitva. A kérdés ismét a bal oldalon van."
+      "reopened": "Újranyitva. A kérdés ismét a bal oldalon van.",
+      "changed": "Elmentve: {label}"
     },
     "done": {
       "title": "Az interjú befejeződött.",
@@ -363,6 +364,8 @@
       "back": "Vissza",
       "skip": "Most kihagyom",
       "next": "Tovább",
+      "save": "Mentés",
+      "keep": "Maradjon így",
       "yes": "Igen",
       "no": "Nem",
       "unknown": "Nem vagyok biztos benne",
@@ -543,6 +546,7 @@
       "rows_range": "{min}-{max} sor szükséges",
       "not_entity": "ez a kérdés nem listát vár",
       "unknown_field": "ebben a listában nincs „{field}” nevű mező",
+      "measured": "ezt a számot a(z) {provider} frissíti, ezért itt nem módosítható",
       "finding_not_open": "ez már rendezve van",
       "invalid": "ezt a választ nem sikerült rögzíteni"
     },

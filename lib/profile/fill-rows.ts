@@ -84,6 +84,32 @@ export async function sheetFillRows(
   });
 }
 
+/** The margin as a percentage, worked out from the amount and the price it names (rule 6). */
+export function marginFact(
+  entity: string,
+  margin: Money,
+  price: Money,
+  percent: number,
+  /** The lower confidence of the two. */
+  inputs: number,
+  at: ReturnType<typeof isoDateTime>,
+): Field<number> {
+  return createField<number>({
+    id: fieldId(`${entity}.${MARGIN_FIELD}`),
+    value: percent,
+    status: "inferred",
+    // §8.1: min(inputs) × 0.9, as every other worked-out figure.
+    confidence: Math.round(inputs * 0.9 * 1000) / 1000,
+    source: {
+      kind: "inferred",
+      derived_from: [fieldId(`${entity}.${MARGIN_AMOUNT_FIELD}`), fieldId(`${entity}.price`)],
+      method: marginMethod(margin, price),
+    },
+    observed_at: at,
+    recorded_at: at,
+  });
+}
+
 /**
  * Save a product's margin given in money. Two facts, together or not at
  * all: the amount as the owner stated it, and the percentage worked out
@@ -140,25 +166,10 @@ export async function fillMarginInMoney(
       }),
       { tx },
     );
-    await writeField(
-      profileId,
-      createField<number>({
-        id: fieldId(marginKey),
-        value: reading.percent,
-        status: "inferred",
-        // §8.1: min(inputs) × 0.9, as every other worked-out figure.
-        confidence:
-          Math.round(Math.min(confidence, Number(recorded.confidence)) * 0.9 * 1000) / 1000,
-        source: {
-          kind: "inferred",
-          derived_from: [fieldId(amountKey), fieldId(priceKey)],
-          method: marginMethod(margin, price),
-        },
-        observed_at: at,
-        recorded_at: at,
-      }),
-      { tx },
-    );
+    const inputs = Math.min(confidence, Number(recorded.confidence));
+    await writeField(profileId, marginFact(entity, margin, price, reading.percent, inputs, at), {
+      tx,
+    });
   });
   await runFieldValidation(profileId, amountKey);
   await runFieldValidation(profileId, marginKey);

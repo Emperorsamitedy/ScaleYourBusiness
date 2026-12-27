@@ -68,6 +68,26 @@ export async function suggestAnswer(questionId: string): Promise<string | null> 
   }
 }
 
+/** Pure: a figure or a date on file as its box's own text, to change it (TASKS-TEDI 73). */
+export function filledNow(
+  type: string,
+  wire: unknown,
+  estimate: boolean,
+  box: { currency: string; locale: AppLocale },
+): Filled | null {
+  if (type === "date") return filledFrom({ kind: "date", date: String(wire), estimate }, "", box);
+  if (type === "number") {
+    return filledFrom({ kind: "number", decimal: String(wire), estimate }, "", box);
+  }
+  if (type !== "money") return null;
+  const m = wire as { amount_major: string; currency: string };
+  return filledFrom(
+    { kind: "amount", decimal: m.amount_major, currency: m.currency, estimate },
+    "",
+    box,
+  );
+}
+
 const KINDS: ReadonlySet<string> = new Set(["amount", "number", "date", "unknown", "not_clear"]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();

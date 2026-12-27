@@ -199,6 +199,7 @@ const UUID_SEG = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
 /* Keys whose literal words mislead — the bank's phrasing, shortened. */
 const KEY_LABEL: Record<string, string> = {
   volume_period: "sold per month",
+  margin_stated: "margin",
   // No question writes it: the same words as factsheet.plain.marginAmount.
   margin_amount_stated: "margin per sale, as you gave it",
 };

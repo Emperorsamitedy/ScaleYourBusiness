@@ -481,7 +481,9 @@ The intake now follows the owner's "calibrating the record" design (`components/
 - report readiness: completeness shown as 25 cells
 - the area's record, with "what this answer unlocks" taken from the bank's `unlocks`
 
-**Tape:** a strip along the bottom showing the newest facts with their real timestamps. It scrolls by hand and never moves on its own.
+**Tape:** a strip along the bottom showing the newest facts with their real timestamps. It scrolls by hand and never moves on its own. Each fact stands in its own small box, in a person's words ("Lamp · margin 60%"), its value in ink.
+
+**A fact opens its answer (2026-12-27, TASKS-TEDI 73).** A fact the owner gave is a button. It opens the question that wrote it with today's answer filled in; a fact of a list's row opens that row, at the field pressed. The question underneath waits as it was, with what was typed in it. "Save" supersedes only what differs, so an unchanged answer keeps its date and source; "Leave it as it is" writes nothing. Both go back to where the person was. A whole list opens with its rows: each can be changed and new ones added, and a row can be taken off where the list's own answer says which rows count (costs, suppliers, customer groups). What a removed row said becomes `not_applicable` and stays in history. A fact that was measured, looked up or worked out is a box and no button: its source says where it comes from (`lib/intake/change.ts`).
 
 **Not shown until data exists for them:** highlighted words in the question, range tiles, sensitivity figures and the Confirm action.
 

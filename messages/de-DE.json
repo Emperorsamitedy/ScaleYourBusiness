@@ -330,7 +330,8 @@
       "retry": "Erneut versuchen",
       "recorded": "Erfasst. {label}: {value}.",
       "recordedPlain": "Erfasst.",
-      "reopened": "Wieder geöffnet. Die Frage steht wieder links."
+      "reopened": "Wieder geöffnet. Die Frage steht wieder links.",
+      "changed": "Gespeichert: {label}"
     },
     "done": {
       "title": "Das Interview ist abgeschlossen.",
@@ -363,6 +364,8 @@
       "back": "Zurück",
       "skip": "Vorerst überspringen",
       "next": "Weiter",
+      "save": "Speichern",
+      "keep": "So lassen",
       "yes": "Ja",
       "no": "Nein",
       "unknown": "Nicht sicher",
@@ -543,6 +546,7 @@
       "rows_range": "zwischen {min} und {max} Zeilen erforderlich",
       "not_entity": "diese Frage nimmt keine Liste an",
       "unknown_field": "diese Liste hat kein Feld namens „{field}“",
+      "measured": "{provider} hält diese Zahl aktuell, deshalb lässt sie sich hier nicht ändern",
       "finding_not_open": "das ist bereits geklärt",
       "invalid": "diese Antwort konnte nicht erfasst werden"
     },

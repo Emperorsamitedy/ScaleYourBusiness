@@ -1331,7 +1331,8 @@ button.ix-tile:disabled {
   display: flex;
   min-width: 0;
   margin: 0;
-  padding: 2px 0;
+  gap: 8px;
+  padding: 4px;
   list-style: none;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -1339,10 +1340,38 @@ button.ix-tile:disabled {
   font-size: 13px;
   white-space: nowrap;
 }
-.ix-tape-line li + li::before {
-  content: "▪";
-  margin: 0 14px;
+.ix-tape-line li {
+  flex: none;
+}
+/* One fact in its small box. A button where its answer opens to change. */
+.ix-tape-fact {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s, 0);
+  background: none;
   color: var(--sheet-ink-2);
+  font: inherit;
+}
+.ix-tape-fact b {
+  font-weight: 600;
+  color: var(--sheet-ink);
+}
+button.ix-tape-fact {
+  cursor: pointer;
+}
+button.ix-tape-fact:hover:not(:disabled) {
+  border-color: var(--sheet-ink-2);
+  color: var(--sheet-ink);
+}
+button.ix-tape-fact[aria-pressed="true"] {
+  border-color: var(--sheet-ink);
+  color: var(--sheet-ink);
+}
+@media (pointer: coarse) {
+  button.ix-tape-fact {
+    padding-block: 11px;
+  }
 }
 
 /* ── reconcile, done, keep-access ── */
