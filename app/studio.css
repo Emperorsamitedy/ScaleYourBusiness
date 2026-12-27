@@ -106,6 +106,8 @@
 .st-terms label,
 .st-brief-form label {
   display: grid;
+  /* A long goal in the list never pushes its box past the sheet. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 }
 .st-terms label > span,
@@ -118,7 +120,8 @@
 }
 .st-terms input,
 .st-brief-form input,
-.st-brief-form select {
+.st-brief-form select,
+.st-brief-form textarea {
   min-height: 48px;
   padding: 6px 9px;
   border: 1px solid var(--rule);
@@ -128,9 +131,13 @@
   font-family: var(--f-mono);
   font-size: 13px;
 }
+.st-brief-form textarea {
+  resize: vertical;
+}
 .st-terms input:focus-visible,
 .st-brief-form input:focus-visible,
 .st-brief-form select:focus-visible,
+.st-brief-form textarea:focus-visible,
 .st-link:focus-visible,
 .st-sources summary:focus-visible {
   outline: 2px solid var(--sheet-ink);

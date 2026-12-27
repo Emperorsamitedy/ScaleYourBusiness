@@ -10,6 +10,22 @@ import { useEffect, useRef, useState } from "react";
 
 export const NARROW_BELOW = 560;
 
+/**
+ * About how wide the longest of these texts is drawn, in pixels, so a figure
+ * beside a plot is never cut: `px` is a character's width at the face and size
+ * it is set in, and a Chinese character takes nearly two.
+ */
+export function textWidth(texts: readonly string[], px = 6.9): number {
+  return Math.ceil(
+    Math.max(
+      0,
+      ...texts.map((t) =>
+        [...t].reduce((w, c) => w + ((c.codePointAt(0) ?? 0) > 0x2e80 ? 1.85 : 1), 0),
+      ),
+    ) * px,
+  );
+}
+
 export function useChartWidth<T extends HTMLElement>(initial = 960) {
   const ref = useRef<T | null>(null);
   const [width, setWidth] = useState(initial);

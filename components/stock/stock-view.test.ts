@@ -18,6 +18,7 @@ import {
   leadText,
   moneyLine,
   plainTitle,
+  paceText,
   plainWhy,
   proposalWord,
   quietText,
@@ -286,6 +287,15 @@ describe("the bars beside the figures", () => {
 });
 
 describe("said plainly (2026-11-28)", () => {
+  it("a day's pace: whole from ten up, a decimal below, never nothing for an item that sells", () => {
+    expect(paceText(15.7)).toBe("16");
+    expect(paceText(2)).toBe("2");
+    expect(paceText(1.42)).toBe("1.4");
+    expect(paceText(0.3)).toBe("0.3");
+    expect(paceText(0.03)).toBe("0.03");
+    expect(paceText(0.3, "hu-HU")).toBe("0,3");
+  });
+
   const reorder = {
     quantity: 250,
     lead_demand: 193,

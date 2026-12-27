@@ -30,7 +30,7 @@ import { dayMoney, shortDate } from "../../lib/charts/model";
 import { rangeWhole } from "../../lib/charts/opportunity";
 import type { AdsChartModel, BookingsChartModel } from "../../lib/charts/small";
 import { SheetCard } from "../sheet/PageHead";
-import { useChartWidth } from "./useChartWidth";
+import { textWidth, useChartWidth } from "./useChartWidth";
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -47,20 +47,21 @@ export function BookingsChart({ model }: { model: BookingsChartModel }) {
   const COUNT_H = narrow ? 110 : 130;
   const MONEY_TOP = TOP + COUNT_H + 26;
   const MONEY_H = money ? 60 : 0;
-  const AXIS_W = 62;
   const height = (money ? MONEY_TOP + MONEY_H : TOP + COUNT_H) + 22;
+  const maxCount = Math.max(1, ...weeks.map((w) => w.completed + w.no_show + (w.late ?? 0)));
+  const maxLost = Math.max(1, ...weeks.map((w) => w.lost_high_minor ?? 0));
+  const cur = model.currency ?? "";
+  // The money at the axis gets the width it takes ("1 234 567 Ft"), so it is never cut.
+  const AXIS_W = Math.max(62, 8 + (money ? textWidth([dayMoney(maxLost, cur, locale)]) : 0));
   const plotR = width - AXIS_W;
   const slot = (plotR - 4) / Math.max(1, weeks.length);
   const bw = Math.max(3, Math.min(26, slot * 0.6));
   const x = (i: number) => 4 + slot * (i + 0.5);
-  const maxCount = Math.max(1, ...weeks.map((w) => w.completed + w.no_show + (w.late ?? 0)));
-  const maxLost = Math.max(1, ...weeks.map((w) => w.lost_high_minor ?? 0));
   const yc = (v: number) => TOP + COUNT_H - (v / maxCount) * COUNT_H;
   const ym = (v: number) => MONEY_TOP + MONEY_H - (v / maxLost) * MONEY_H;
   const every = Math.max(1, Math.ceil(weeks.length / (narrow ? 3 : 6)));
   const shown = at ?? weeks.length - 1;
   const w = weeks[shown];
-  const cur = model.currency ?? "";
 
   const onKey = (ev: KeyboardEvent<SVGSVGElement>) => {
     const { next, handled } = stepKey(ev.key, at, weeks.length);

@@ -350,12 +350,21 @@ export function statusTone(s: ItemStatus): "alarm" | "drift" | "ok" | "low" {
   return "low";
 }
 
+/** How many sell a day: whole from ten up, a decimal below, so a slow seller never reads "0 a day". */
+export function paceText(perDay: number, locale: AppLocale = "en"): string {
+  const tenth = Math.round(perDay * 10) / 10;
+  if (perDay > 0 && tenth === 0) return num(Math.max(perDay, 0.01), 2, locale);
+  return perDay < 10 && !Number.isInteger(tenth)
+    ? num(tenth, 1, locale)
+    : num(Math.round(perDay), 0, locale);
+}
+
 /** Why the suggested quantity, in plain sentences, from the parts lib/stock/cover worked out. */
 export function plainWhy(item: CoverItemView, w: StockWords = ENGLISH()): string | null {
   const { tr, locale } = w;
   const r = item.reorder;
   if (!r || item.per_day === null) return null;
-  const perDay = num(Math.round(item.per_day), 0, locale);
+  const perDay = paceText(item.per_day, locale);
   // The busy weeks are said whenever the order counts them: the demand over the delivery
   // time is above the plain pace (the run-out's own `boosted` flag can differ).
   const boosted = item.boosted || r.lead_demand > item.per_day * item.lead.days * 1.02;

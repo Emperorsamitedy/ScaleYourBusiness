@@ -509,6 +509,9 @@
     grid-template-columns: repeat(3, auto);
     justify-content: start;
   }
+}
+/* A range in forints is long: it stays on one line only where all three fit beside it. */
+@media (min-width: 1280px) {
   .cf-figs dd {
     white-space: nowrap;
   }

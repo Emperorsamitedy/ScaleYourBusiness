@@ -9,13 +9,18 @@ import { useState } from "react";
 type State =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "connected"; name: string | null }
+  | { kind: "connected"; name: string | null; error?: string }
   | { kind: "revoked"; message: string }
   | { kind: "error"; message: string };
 
 export function NavConnect({ hu }: { hu: boolean }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const t = (huText: string, en: string) => (hu ? huText : en);
+  const failed = t("Valami hiba történt.", "Something went wrong.");
+  const unreachable = t(
+    "A szerver nem érhető el. Próbálja újra.",
+    "The server couldn't be reached. Try again.",
+  );
 
   async function connect(form: HTMLFormElement) {
     setState({ kind: "sending" });
@@ -31,7 +36,11 @@ export function NavConnect({ hu }: { hu: boolean }) {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
-    });
+    }).catch(() => null);
+    if (res === null) {
+      setState({ kind: "error", message: unreachable });
+      return;
+    }
     const json = (await res.json().catch(() => ({}))) as {
       taxpayer_name?: string | null;
       error?: string;
@@ -41,13 +50,17 @@ export function NavConnect({ hu }: { hu: boolean }) {
     else
       setState({
         kind: "error",
-        message:
-          (hu ? json.error_hu : json.error) ?? t("Valami hiba történt.", "Something went wrong."),
+        message: (hu ? json.error_hu : json.error) ?? failed,
       });
   }
 
-  async function revoke() {
-    const res = await fetch("/api/connections/nav", { method: "DELETE" });
+  async function revoke(name: string | null) {
+    const res = await fetch("/api/connections/nav", { method: "DELETE" }).catch(() => null);
+    if (res === null || !res.ok) {
+      // Still connected: say it didn't work, never that it was revoked.
+      setState({ kind: "connected", name, error: res === null ? unreachable : failed });
+      return;
+    }
     const json = (await res.json().catch(() => ({}))) as {
       message_hu?: string;
       message_en?: string;
@@ -65,9 +78,14 @@ export function NavConnect({ hu }: { hu: boolean }) {
           )}{" "}
           <b>{state.name ?? t("(név nélkül)", "(no name given)")}</b>
         </p>
-        <button type="button" className="next" onClick={revoke}>
+        <button type="button" className="next" onClick={() => void revoke(state.name)}>
           {t("Kapcsolat megszüntetése", "Disconnect")}
         </button>
+        {state.error !== undefined && (
+          <p className="auth-copy" role="alert">
+            {state.error}
+          </p>
+        )}
       </div>
     );
   }

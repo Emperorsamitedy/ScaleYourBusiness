@@ -1731,6 +1731,12 @@
         "whose": "Elles valent pour toute l’entreprise : chaque téléphone où les notifications sont activées, à l’heure de l’entreprise ({zone}). Ce qui attendait arrive dans l’heure qui suit.",
         "same": "Choisissez deux fois la même heure pour ne pas avoir d’heures de silence.",
         "half": "Pas encore enregistré : laissez au moins deux heures où les notifications peuvent arriver. Changez aussi l’autre heure."
+      },
+      "noDevice": "aucun appareil n’a encore les notifications activées",
+      "result": {
+        "sent": "envoyé",
+        "gone": "retiré, car il n’accepte plus les notifications",
+        "failed": "non envoyé"
       }
     },
     "moved": "Le résumé hebdomadaire, les notifications sur téléphone et les modules sont dans <a>Réglages</a>.",
@@ -2111,7 +2117,8 @@
     },
     "review": {
       "retry": "Réessayer"
-    }
+    },
+    "loadFailed": "La file d’attente ne s’est pas chargée."
   },
   "stop": {
     "failed": "cela n’a pas fonctionné",
@@ -6114,7 +6121,8 @@
       "channel": "Canal : {channel} · d’après votre profil",
       "goal": "Objectif : {goal}",
       "goalUnknown": "un objectif que vous avez fixé",
-      "fact": "De votre profil : {fact}"
+      "fact": "De votre profil : {fact}",
+      "unnamed": "un fait"
     },
     "withdraw": {
       "confirm": "Le retirer ? Cela supprime la publication sur {platform}. L’enregistrement reste ici ; la publication ne pourra pas être remise en ligne.",
@@ -6362,7 +6370,8 @@
         "s7": "Vous à nouveau, une phrase de fin : quoi faire ensuite, dit une fois, simplement.",
         "w7": "Une seule demande claire ; plusieurs s’annulent."
       }
-    }
+    },
+    "wholeBusiness": "L’entreprise elle-même"
   },
   "customers": {
     "meta": {
@@ -6579,7 +6588,9 @@
           "comparison": "{group, select, vip {meilleurs clients non contactés par e-mail, ayant racheté} other {clients éloignés non contactés par e-mail, ayant racheté}}",
           "difference": "écart"
         }
-      }
+      },
+      "subjectFrom": "Un message de {business}",
+      "subjectPlain": "Un message de notre part"
     }
   },
   "studio": {
@@ -6663,6 +6674,20 @@
         "proxy": "La Bibliothèque publicitaire de Meta n’affiche aucun résultat pour les publicités ordinaires d’une entreprise : ni dépenses, ni portée, ni ventes. Je classe selon la durée de diffusion et le nombre de versions actives. Peu d’annonceurs continuent de payer une publicité qui ne marche pas, mais c’est un indicateur indirect, pas une mesure.",
         "coverage": "Elle couvre les publicités diffusées dans l’UE ou au Royaume-Uni. Celles qu’une entreprise diffuse ailleurs n’y figurent pas.",
         "format": "Le format vient des champs de la Bibliothèque : vidéo ou image selon la recherche ; plusieurs titres signifient plusieurs cartes ou versions."
+      },
+      "why": {
+        "country": "Je ne sais pas dans quel pays se trouve l’entreprise, et la Bibliothèque publicitaire de Meta ne montre que les publicités ordinaires diffusées dans l’UE ou au Royaume-Uni. Ajoutez votre pays à votre fiche des faits et je pourrai regarder.",
+        "outside": "La Bibliothèque publicitaire de Meta ne montre que les publicités ordinaires d’entreprises diffusées dans l’UE ou au Royaume-Uni. Ailleurs, elle ne montre que les publicités politiques et de société : il n’y a donc rien à lire sur votre niche.",
+        "nothing": "Je n’ai encore rien à chercher : saisissez un mot qu’utiliseraient les publicités de votre niche, ou indiquez un concurrent.",
+        "cooldown": "J’ai lu la Bibliothèque publicitaire pour vous il y a moins d’un jour ; une nouvelle lecture est possible une fois par jour.",
+        "running": "Une lecture de la Bibliothèque publicitaire est déjà en cours pour cette entreprise.",
+        "unreadable": "La Bibliothèque publicitaire de Meta n’a pas pu être lue",
+        "unreachable": "La Bibliothèque publicitaire de Meta n’a pas pu être jointe",
+        "busy": "La Bibliothèque publicitaire de Meta est saturée ou indisponible. Réessayez plus tard",
+        "refused": "La Bibliothèque publicitaire de Meta a refusé la recherche (statut {status})",
+        "tokenOld": "Meta n’a pas accepté la clé d’accès à la Bibliothèque publicitaire. Elle a peut-être expiré : créez-en une nouvelle",
+        "tokenRefused": "Meta a refusé la clé d’accès à la Bibliothèque publicitaire. Le compte associé doit avoir confirmé son identité auprès de Meta",
+        "used": "les {count} requêtes de cette lecture sont épuisées"
       }
     },
     "table": {
@@ -6791,7 +6816,15 @@
       },
       "making": "Génération en cours : {ready} sur {total} prêtes.",
       "makingNote": "Vous pouvez quitter cette page. ScaleX les récupère tant qu’elle est ouverte, et une fois par jour en arrière-plan ; une candidate prête peut déjà être choisie.",
-      "progress": "{ready} sur {total} prêtes"
+      "progress": "{ready} sur {total} prêtes",
+      "refusal": {
+        "footage": "vous avez vos propres images : les vraies images passent toujours en premier",
+        "clips": "vous avez déjà importé des clips : montez plutôt ceux-là",
+        "media": "sa vidéo a déjà des images",
+        "watching": "j’observe encore l’entreprise jusqu’au {day} et je ne propose rien avant",
+        "storage": "Terminé et payé ; il sera conservé dès que le stockage des médias sera configuré ici",
+        "label": "Terminé chez Higgsfield et payé ; un serveur avec FFmpeg doit encore l’étiqueter comme généré par IA avant qu’il soit conservé"
+      }
     },
     "tabs": {
       "label": "Publicités et vidéos",
@@ -7873,7 +7906,12 @@
       "addOnPage": "ajoutez l’entreprise sur notre page",
       "signInFirst": "connectez-vous d’abord",
       "codeWrong": "ce code est incorrect ou a expiré : vérifiez-le ou utilisez le lien de l’e-mail",
-      "codeTooMany": "trop de codes essayés pour cette adresse : utilisez le lien de l’e-mail ou réessayez plus tard"
+      "codeTooMany": "trop de codes essayés pour cette adresse : utilisez le lien de l’e-mail ou réessayez plus tard",
+      "tooManyLinks": "trop de liens de connexion demandés pour cette adresse : réessayez plus tard",
+      "tooManyNetwork": "trop de demandes de connexion depuis ce réseau : réessayez plus tard",
+      "inviteClosed": "cette invitation n’est plus valable : demandez-en une nouvelle",
+      "inviteOther": "Cette invitation est destinée à {invited}, et votre connexion actuelle utilise {signedIn}. Déconnectez-vous d’abord, puis rouvrez l’invitation.",
+      "joinFailed": "impossible de rejoindre l’équipe pour le moment"
     },
     "why": {
       "otherApp": "émis pour une autre application",

@@ -363,6 +363,8 @@
   border: var(--card-border, 1px solid var(--rule));
   border-radius: var(--r-card, 0);
   overflow: clip;
+  /* The sheet clips: a web address wraps inside it instead of being cut off. */
+  overflow-wrap: break-word;
 }
 .q-sheet-head {
   padding: 18px 20px 17px;
@@ -876,10 +878,10 @@
   font-size: 15.5px;
 }
 .q-mast-m .q-mast-meta {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 55%;
+  min-width: 0;
+  max-width: 60%;
+  overflow-wrap: break-word;
+  text-align: right;
 }
 .q-mast-big {
   align-items: flex-start;
@@ -972,7 +974,7 @@
 }
 .q-mline-words dd {
   display: grid;
-  grid-template-columns: 5.5em 1fr;
+  grid-template-columns: 5.5em minmax(0, 1fr);
   gap: 8px;
   margin: 6px 0 0;
   text-align: left;

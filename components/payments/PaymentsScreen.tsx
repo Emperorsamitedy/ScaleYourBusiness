@@ -46,7 +46,8 @@ import {
 import type { DueBill } from "./payments-view";
 import { shortDate } from "../../lib/charts/model";
 
-type Act = (body: Record<string, unknown>, done: string) => void;
+/** Resolves true once it is done, so a form is emptied only then and never on a refusal. */
+type Act = (body: Record<string, unknown>, done: string) => Promise<boolean>;
 type Download = (format: "sepa" | "steps", count: number) => void;
 
 function Frame({
@@ -208,7 +209,7 @@ function ReadyCard({
                         className="act"
                         disabled={busy}
                         onClick={() =>
-                          act({ action: "mark_paid", payment_id: r.id }, tr("paid.done"))
+                          void act({ action: "mark_paid", payment_id: r.id }, tr("paid.done"))
                         }
                       >
                         {tr("paid.button")}
@@ -342,7 +343,9 @@ function WaitingCard({ rows }: { rows: PaymentRow[] }) {
             <span className="py-who">{r.payee_name ?? tr("erased")}</span>{" "}
             <span className="py-mono">{moneyText(r.amount, locale)}</span>{" "}
             <span className="flag">{stageWord(r, tr)}</span>{" "}
-            {r.blocked_by_limit && <span className="py-fine">{r.blocked_by_limit} </span>}
+            {r.blocked_by_limit && (
+              <span className="py-fine">{r.blocked_by_limit.replace(/^13\.5:\s*/, "")} </span>
+            )}
             <Link href={`/proposals/${r.proposal_id}`}>{tr("waiting.open")}</Link>
           </li>
         ))}
@@ -383,7 +386,7 @@ function ClosedCard({
                 type="button"
                 className="py-link"
                 disabled={busy}
-                onClick={() => act({ action: "erase", payment_id: r.id }, tr("erase.done"))}
+                onClick={() => void act({ action: "erase", payment_id: r.id }, tr("erase.done"))}
               >
                 {tr("erase.button")}
               </button>
@@ -418,8 +421,12 @@ function PayerCard({ view, act, busy }: { view: PaymentsView; act: Act; busy: bo
           className="py-form"
           onSubmit={(e) => {
             e.preventDefault();
-            act({ action: "state_payer", holder_name: holder, iban, bic }, tr("payer.done"));
-            setIban("");
+            void act(
+              { action: "state_payer", holder_name: holder, iban, bic },
+              tr("payer.done"),
+            ).then((ok) => {
+              if (ok) setIban("");
+            });
           }}
         >
           <label className="py-field">
@@ -507,7 +514,7 @@ function NewPaymentCard({
         onSubmit={(e) => {
           e.preventDefault();
           if (minor === null) return;
-          act(
+          void act(
             {
               action: "propose",
               payment: {
@@ -526,8 +533,9 @@ function NewPaymentCard({
               },
             },
             tr("form.done"),
-          );
-          setF(blank);
+          ).then((ok) => {
+            if (ok) setF(blank);
+          });
         }}
       >
         <label className="py-field">
@@ -661,28 +669,29 @@ export function PaymentsScreen() {
     void load();
   }, [load]);
 
-  const act: Act = (body, done) => {
+  const act: Act = async (body, done) => {
     setBusy(true);
     setNote(null);
-    void (async () => {
-      try {
-        const res = await fetch("/api/payments", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
-        });
-        const j = (await res.json()) as Record<string, unknown>;
-        if (!res.ok) setNote(refusalWords(j, tr));
-        else {
-          setNote(done);
-          await load();
-        }
-      } catch {
-        setNote(tr("error.ourSide"));
-      } finally {
-        setBusy(false);
+    try {
+      const res = await fetch("/api/payments", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const j = (await res.json()) as Record<string, unknown>;
+      if (!res.ok) {
+        setNote(refusalWords(j, tr));
+        return false;
       }
-    })();
+      setNote(done);
+      await load();
+      return true;
+    } catch {
+      setNote(tr("error.ourSide"));
+      return false;
+    } finally {
+      setBusy(false);
+    }
   };
 
   // A NEW file: the server records it as a batch and puts in it only the

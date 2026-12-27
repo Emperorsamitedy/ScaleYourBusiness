@@ -66,6 +66,7 @@
 }
 .ax-title {
   margin: 0;
+  overflow-wrap: anywhere; /* a business's own name can be one long word */
   font-size: 28px;
   line-height: 1.15;
   font-weight: 800;
@@ -78,6 +79,7 @@
 .ax-sub,
 .ax-copy {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 15px;
   line-height: 1.55;
   color: var(--ax-muted);
@@ -140,7 +142,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 16px;
+  padding: 8px 16px;
+  text-align: center;
+  overflow-wrap: anywhere; /* an email address inside a label */
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -179,9 +183,13 @@
   flex-direction: column;
   gap: 10px;
 }
+/* Beside the label, or under it where both don't fit: laid over the button
+   it covered the longer Hungarian and German labels. */
+.ax-btn:has(.ax-badge) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
 .ax-badge {
-  position: absolute;
-  right: 12px;
   font-size: 11px;
   font-weight: 600;
   color: #006b45;
@@ -226,6 +234,10 @@
   border-radius: 8px;
   padding: 10px 12px;
 }
+/* The server writes its refusals in lower case; standing alone they start with a capital. */
+.ax-error::first-letter {
+  text-transform: uppercase;
+}
 
 /* ── Check your email ── */
 .ax-sent {
@@ -243,12 +255,14 @@
   align-items: center;
   justify-content: center;
 }
+/* The button drops under the code where the two don't fit, so all six digits show. */
 .ax-code-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .ax-code {
-  flex: 1 1 auto;
+  flex: 999 1 170px;
   min-width: 0;
   height: 50px;
   font-size: 20px;
@@ -256,7 +270,7 @@
   font-variant-numeric: tabular-nums;
 }
 .ax-code-row .ax-btn {
-  flex: none;
+  flex: 1 0 auto;
   padding: 0 22px;
 }
 .ax-sent-foot {
@@ -1080,11 +1094,17 @@ select.ax-input {
   border: 1.5px solid var(--ax-line);
   border-radius: 10px;
   box-shadow: none;
-  background: #ffffff;
+  appearance: none;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230d1321' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
   color: var(--ax-ink);
   font-family: inherit;
   font-size: 16px;
   letter-spacing: 0;
+  text-overflow: ellipsis;
 }
 .ax .lp-select:focus {
   outline: none;

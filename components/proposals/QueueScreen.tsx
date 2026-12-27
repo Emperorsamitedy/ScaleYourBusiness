@@ -186,6 +186,7 @@ interface DecideResult {
 type State =
   | { phase: "loading" }
   | { phase: "signedout" }
+  | { phase: "failed" }
   | { phase: "ready"; queue: Queue; busy: boolean; notice: string | null };
 
 type ScheduleKey = "now" | "tomorrow" | "next_week";
@@ -244,10 +245,14 @@ function runAtFor(p: Proposal, key: ScheduleKey, nowMs: number): string | null {
   return p.action.detail?.execute_on_approval === true ? new Date(nowMs).toISOString() : null;
 }
 
-async function fetchQueue(): Promise<Queue | "signedout"> {
-  const res = await fetch("/api/proposals");
-  if (res.status === 401) return "signedout";
-  return (await res.json()) as Queue;
+async function fetchQueue(): Promise<Queue | "signedout" | "failed"> {
+  try {
+    const res = await fetch("/api/proposals");
+    if (res.status === 401) return "signedout";
+    return res.ok ? ((await res.json()) as Queue) : "failed";
+  } catch {
+    return "failed";
+  }
 }
 
 /* ── the phone layout switch: ≤600px, read on the client only ── */
@@ -266,7 +271,13 @@ function useNarrow(): boolean {
   );
 }
 
-const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+/** A title short enough for one line, ended between two words where it has any. */
+const clip = (s: string, n: number) => {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const space = cut.lastIndexOf(" ");
+  return `${cut.slice(0, space > n / 2 ? space : n - 1).trimEnd()}…`;
+};
 
 function historyStamp(p: Proposal, w: QWords): string {
   const word = HISTORY_STATUSES.has(p.status)
@@ -323,8 +334,8 @@ export function QueueScreen() {
     void fetchQueue().then((q) => {
       if (!live) return;
       setState(
-        q === "signedout"
-          ? { phase: "signedout" }
+        q === "signedout" || q === "failed"
+          ? { phase: q }
           : { phase: "ready", queue: q, busy: false, notice: null },
       );
     });
@@ -389,6 +400,7 @@ export function QueueScreen() {
     if (ids.length === 0 || state.phase !== "ready") return;
     const ready = state;
     setState({ ...ready, busy: true, notice: null });
+    // A lost connection reads like any other unrecorded answer: said, and the buttons come back.
     const res = await fetch("/api/proposals", {
       method: "PUT",
       headers: { "content-type": "application/json" },
@@ -401,7 +413,11 @@ export function QueueScreen() {
           ? { execute_not_before: opts.executeNotBefore }
           : {}),
       }),
-    });
+    }).catch(() => null);
+    if (res === null) {
+      setState({ ...ready, busy: false, notice: t("notRecorded") });
+      return;
+    }
     const clientAt = new Date().toISOString();
     const j = (await res.json().catch(() => ({}))) as DecideResult;
     if (res.status === 401 || res.status === 422 || (!res.ok && !j.decided)) {
@@ -412,7 +428,7 @@ export function QueueScreen() {
     const failed = j.failed ?? [];
 
     const fresh = await fetchQueue();
-    if (fresh === "signedout") return setState({ phase: "signedout" });
+    if (fresh === "signedout" || fresh === "failed") return setState({ phase: fresh });
 
     const verdict = DECISION_OF[decision];
     const newStamps: Record<string, Stamp> = {};
@@ -548,6 +564,26 @@ export function QueueScreen() {
     );
   }
 
+  if (state.phase === "failed") {
+    return (
+      <div className="q-app">
+        <main className="q-m-main">
+          <section className="q-sheet q-empty" role="alert">
+            <h1 className="q-title">{t("loadFailed")}</h1>
+            <p className="q-prose">{t("card.failedLede")}</p>
+            <button
+              type="button"
+              className="q-btn q-btn-inline"
+              onClick={() => window.location.reload()}
+            >
+              {t("review.retry")}
+            </button>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
   if (state.phase === "signedout") {
     return (
       <main className="auth-stage">
@@ -603,9 +639,9 @@ export function QueueScreen() {
 
   const generate = async () => {
     setState({ ...state, busy: true });
-    await fetch("/api/proposals", { method: "POST" });
+    await fetch("/api/proposals", { method: "POST" }).catch(() => null);
     const fresh = await fetchQueue();
-    if (fresh === "signedout") return setState({ phase: "signedout" });
+    if (fresh === "signedout" || fresh === "failed") return setState({ phase: fresh });
     setState({ phase: "ready", queue: fresh, busy: false, notice: null });
   };
 

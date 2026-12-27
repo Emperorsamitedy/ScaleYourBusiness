@@ -85,7 +85,8 @@ export default async function StatementPage({
     );
   }
   const asked = (await searchParams).month;
-  const month = asked && /^\d{4}-\d{2}$/.test(asked) ? asked : new Date().toISOString().slice(0, 7);
+  const month =
+    asked && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(asked) ? asked : new Date().toISOString().slice(0, 7);
   const [s, leaks, decision] = await Promise.all([
     monthlyStatement(access.profile_id, month),
     leaksOf(access.profile_id),

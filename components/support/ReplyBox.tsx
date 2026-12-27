@@ -50,7 +50,8 @@ export function ReplyBox({
   replies: Reply[];
   /** False: no address on this ticket — nobody can be replied to. */
   reachable: boolean;
-  businessName: string;
+  /** Null before the widget is switched on: the line that names the business isn't known yet. */
+  businessName: string | null;
   busy: boolean;
   act: Act;
 }) {
@@ -136,7 +137,7 @@ export function ReplyBox({
             after={tr("reply.speakAfter")}
             disabled={busy}
           />
-          {live?.ai_drafted && (
+          {live?.ai_drafted && businessName !== null && (
             <p className="sp-fine sp-disclosure">
               {tr("reply.disclosure", { line: replyDisclosure(businessName) })}
             </p>

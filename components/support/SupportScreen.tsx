@@ -664,7 +664,7 @@ export function SupportScreen() {
                       ticketId={ticket.id}
                       replies={replies}
                       reachable={s.reachable}
-                      businessName={s.settings?.business_name ?? "this business"}
+                      businessName={s.settings?.business_name ?? null}
                       busy={s.busy}
                       act={act}
                     />

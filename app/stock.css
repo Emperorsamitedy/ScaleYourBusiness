@@ -166,6 +166,7 @@
   color: var(--sheet-ink-2);
 }
 .st-field input,
+.st-field select,
 .st-field textarea {
   width: 100%;
   min-height: 40px;
@@ -567,7 +568,7 @@
 /* Not selling */
 .st-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 12px;
 }
 .st-tile {

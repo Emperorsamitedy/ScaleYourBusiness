@@ -53,6 +53,7 @@ const SCREEN: Readonly<Record<string, NavItemKey>> = {
   "/competitors": "competitors",
   "/cash": "cash",
   "/stock": "stock",
+  "/patterns": "patterns",
   "/reviews": "reviews",
   "/history": "history",
   "/content": "content",

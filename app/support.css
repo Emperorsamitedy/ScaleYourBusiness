@@ -40,6 +40,19 @@
   border-radius: var(--r-ctl, 0);
 }
 
+/* The phone line says its notice inside a paper card: paper's inks there. */
+.sp-screen .cs .sp-notice {
+  border-color: var(--rule);
+  color: var(--sheet-ink);
+}
+/* A player is 300px wide on its own, wider than a phone's box. */
+.sp-screen audio {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 10px;
+}
+
 .sp-screen .sp-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);

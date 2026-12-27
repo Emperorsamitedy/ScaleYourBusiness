@@ -270,6 +270,7 @@
 }
 .cn-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   max-width: 560px;
   margin-top: 14px;
@@ -277,8 +278,10 @@
 .cn-form .next {
   justify-self: start;
 }
+/* The column gives way: a long file name or option is cut inside its box, never past the card. */
 .cn-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 .cn-field-label {
@@ -318,8 +321,12 @@
   position: absolute;
   inset: 0;
   width: 100%;
+  height: 100%;
   opacity: 0;
   cursor: pointer;
+}
+.cn-file:has(input:disabled) {
+  border-style: dashed;
 }
 .cn-file input:disabled {
   cursor: not-allowed;
@@ -687,6 +694,10 @@
   .cn-map-pick {
     flex-direction: column;
   }
+  /* A long button goes under the permission's name, not beside a squeezed one. */
+  .cn-wp-head {
+    flex-wrap: wrap;
+  }
 }
 
 /* import bookings (specs/bookings.md §5): its own sheet under the patch panel */
@@ -905,6 +916,9 @@
   font-size: 13px;
 }
 .cn-setup-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin: 12px 0 0;
 }
 .cn-setup-go .ghost {

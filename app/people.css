@@ -100,7 +100,12 @@
 }
 .pp-cap input {
   width: 96px;
-  padding: 5px 7px;
+  min-height: 48px;
+  padding: 0 10px;
+  border: var(--line-ink);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
 }

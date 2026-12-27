@@ -154,7 +154,7 @@ export function TikTokAdsSection({
                   className={view.configured ? "prop-btn" : "ghost"}
                   disabled={!view.configured}
                   aria-expanded={open}
-                  aria-controls="cn-grant-tiktok"
+                  aria-controls="cn-grant-tiktok-ads"
                   onClick={() => setOpen(!open)}
                 >
                   {open ? t("close") : t("connect")}
@@ -259,7 +259,7 @@ export function TikTokAdsSection({
               </div>
             )}
             {c === null && view.configured && open && (
-              <div className="cn-wp-detail" id="cn-grant-tiktok">
+              <div className="cn-wp-detail" id="cn-grant-tiktok-ads">
                 <p className="cn-note">{t("tiktokScreen")}</p>
                 <form
                   className="cn-form"
@@ -279,7 +279,8 @@ export function TikTokAdsSection({
                       spellCheck={false}
                       value={typed}
                       onChange={(e) => setTyped(e.target.value)}
-                      disabled={leaving}
+                      // Locked, not disabled: a disabled field is left out of the form it submits.
+                      readOnly={leaving}
                     />
                   </label>
                   <button className="next" type="submit" disabled={leaving || !confirmed}>

@@ -1731,6 +1731,12 @@
         "whose": "They hold for the whole business: every phone with notifications on, on the business’s own clock ({zone}). What waited arrives within the hour after.",
         "same": "Choose the same time twice for no quiet hours.",
         "half": "Not saved yet: leave at least two hours when notifications can come. Change the other time too."
+      },
+      "noDevice": "no phone or browser has notifications switched on yet",
+      "result": {
+        "sent": "sent",
+        "gone": "removed, because it no longer takes notifications",
+        "failed": "not sent"
       }
     },
     "moved": "The weekly summary, phone notifications and modules are in <a>Settings</a>.",
@@ -2111,7 +2117,8 @@
     },
     "review": {
       "retry": "Try again"
-    }
+    },
+    "loadFailed": "The queue didn't load."
   },
   "stop": {
     "failed": "that didn't work",
@@ -6114,7 +6121,8 @@
       "channel": "Channel: {channel} · from your profile",
       "goal": "Goal: {goal}",
       "goalUnknown": "a goal you set",
-      "fact": "From your profile: {fact}"
+      "fact": "From your profile: {fact}",
+      "unnamed": "a fact"
     },
     "withdraw": {
       "confirm": "Withdraw it? This deletes the post on {platform}. The record stays here; the post can't be put back.",
@@ -6362,7 +6370,8 @@
         "s7": "You again, one closing line: what to do next, said once, plainly.",
         "w7": "A single clear ask; stacked asks cancel each other."
       }
-    }
+    },
+    "wholeBusiness": "The business itself"
   },
   "customers": {
     "meta": {
@@ -6579,7 +6588,9 @@
           "comparison": "{group, select, vip {best customers not emailed, bought again} other {lapsed customers not emailed, bought again}}",
           "difference": "difference"
         }
-      }
+      },
+      "subjectFrom": "A note from {business}",
+      "subjectPlain": "A note from us"
     }
   },
   "studio": {
@@ -6663,6 +6674,20 @@
         "proxy": "Meta's Ad Library shows no results for ordinary business ads: no spend, no reach, no sales. I rank by how long an ad has run and how many versions its business keeps live. Advertisers rarely keep paying for an ad that doesn't work, but it is a proxy, not a measurement.",
         "coverage": "It covers ads that reached the EU or the UK. A business's ads elsewhere are not in it.",
         "format": "Format is as far as the Library's fields tell: video or image from the search, and several headlines meaning several cards or versions."
+      },
+      "why": {
+        "country": "I don't know which country the business is in, and Meta's Ad Library only shows ordinary business ads that reached the EU or the UK. Add your country to your fact sheet and I can look.",
+        "outside": "Meta's Ad Library only shows ordinary business ads that reached the EU or the UK. Outside them it shows political and issue ads only, so there is nothing about your niche for me to read.",
+        "nothing": "I have nothing to search for yet: type a word your niche's ads would use, or list a competitor.",
+        "cooldown": "I read the Ad Library for you within the last day; a fresh read is allowed once a day.",
+        "running": "A read of the Ad Library for this business is already running.",
+        "unreadable": "Meta's Ad Library could not be read",
+        "unreachable": "Meta's Ad Library could not be reached",
+        "busy": "Meta's Ad Library is busy or unavailable. Try again later",
+        "refused": "Meta's Ad Library refused the search (status {status})",
+        "tokenOld": "Meta didn't accept the Ad Library token. It may have expired: make a new one",
+        "tokenRefused": "Meta refused the Ad Library token. The account behind it must have confirmed its identity with Meta",
+        "used": "this read's {count} requests are used"
       }
     },
     "table": {
@@ -6791,7 +6816,15 @@
       },
       "making": "Being made: {ready} of {total} ready.",
       "makingNote": "You can leave this page. ScaleX collects them while it is open, and once a day in the background; a ready one can be picked now.",
-      "progress": "{ready} of {total} ready"
+      "progress": "{ready} of {total} ready",
+      "refusal": {
+        "footage": "it has your own footage: real footage always comes first",
+        "clips": "you've uploaded clips for it: cut those instead",
+        "media": "its video already has media",
+        "watching": "I'm still watching the business until {day}, and propose nothing before then",
+        "storage": "Finished and paid for; it waits for media storage to be set up here",
+        "label": "Finished at Higgsfield and paid for; it waits for a server with FFmpeg to label it as AI-generated before it is kept"
+      }
     },
     "tabs": {
       "label": "Ads and videos",
@@ -7873,7 +7906,12 @@
       "addOnPage": "add the business on our page",
       "signInFirst": "sign in first",
       "codeWrong": "that code isn't right, or it has expired: check it, or use the link in the email",
-      "codeTooMany": "too many codes tried for that address: use the link in the email, or try again later"
+      "codeTooMany": "too many codes tried for that address: use the link in the email, or try again later",
+      "tooManyLinks": "too many sign-in links requested for that address: try again later",
+      "tooManyNetwork": "too many sign-in requests from this network: try again later",
+      "inviteClosed": "that invite is no longer open: ask for a new one",
+      "inviteOther": "This invite is for {invited}, and you're signed in as {signedIn}. Sign out first, then open the invite again.",
+      "joinFailed": "could not join just now"
     },
     "why": {
       "otherApp": "issued for another app",

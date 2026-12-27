@@ -1631,7 +1631,7 @@
       "no": "No",
       "save": "Guardar",
       "saving": "Guardando…",
-      "empty": "Escribe o elige algo primero.",
+      "empty": "Escriba o elija algo primero.",
       "failed": "No se ha guardado. Inténtalo de nuevo en un momento.",
       "summary": "Faltan {fields, plural, one {# campo} many {# campos} other {# campos}} en {rows, plural, one {# registro guardado} many {# registros guardados} other {# registros guardados}}.",
       "filled": "<b>{filled}</b> de {total} completados",
@@ -1656,7 +1656,7 @@
         "edited": "Editado",
         "failed": "No guardado"
       },
-      "foot": "Cada valor se guarda por separado en la ficha de datos, marcado como dato tuyo. El resto del registro no cambia.",
+      "foot": "Cada valor se guarda por separado en la ficha de datos, marcado como dato suyo. El resto del registro no cambia.",
       "currency": "Moneda",
       "eg": "p. ej., {example}",
       "example": {
@@ -1892,6 +1892,12 @@
         "whose": "Valen para todo el negocio: para cada móvil con notificaciones activadas, según el reloj del negocio ({zone}). Lo que esperaba llega en la hora siguiente.",
         "same": "Elija dos veces la misma hora si no quiere horas de silencio.",
         "half": "Aún no se ha guardado: deje al menos dos horas en las que puedan llegar notificaciones. Cambie también la otra hora."
+      },
+      "noDevice": "todavía no hay ningún dispositivo con las notificaciones activadas",
+      "result": {
+        "sent": "enviada",
+        "gone": "quitado, porque ya no admite notificaciones",
+        "failed": "no enviada"
       }
     },
     "moved": "El resumen semanal, las notificaciones en el móvil y los módulos están en <a>Ajustes</a>.",
@@ -2272,7 +2278,8 @@
     },
     "review": {
       "retry": "Reintentar"
-    }
+    },
+    "loadFailed": "La cola no se ha cargado."
   },
   "connections": {
     "meta": {
@@ -2281,7 +2288,7 @@
     "tabs": {
       "label": "Las partes de esta pantalla",
       "read": "Lo que leo",
-      "files": "Tus propios archivos",
+      "files": "Sus propios archivos",
       "write": "Lo que puedo cambiar"
     },
     "loading": "Leyendo sus conexiones…",
@@ -2875,7 +2882,7 @@
         "resume_ad": "Reanudar un anuncio en pausa.",
         "pause_ad": "Pausar un anuncio en curso.",
         "update_page_body": "Sustituir las palabras aprobadas en una de las páginas de su tienda; deshacer devuelve la página mientras siga como ScaleX la dejó.",
-        "create_bundle": "Crear el par aprobado como un único producto en lote al precio completo de los dos artículos; deshacer lo archiva, nunca lo elimina.",
+        "create_bundle": "Crear el par aprobado como un único producto, un pack, al precio completo de los dos artículos; deshacer lo archiva, nunca lo elimina.",
         "set_variant_price": "Rebajar un artículo de venta lenta aprobado en la proporción aprobada, mostrando el precio anterior como precio de comparación; deshacer restablece ambos."
       },
       "readback": "Para ver qué resultado da cada publicación, el mismo token también lee:",
@@ -3057,7 +3064,7 @@
       },
       "realSendsOff": "{label}: desactivado hasta que termine la prueba de dos semanas sin supervisión. No se ha enviado nada y la aprobación se mantiene. Saldrá en la primera ejecución tras su activación.",
       "sharedSender": "Por ahora, las campañas y los correos de inicio de sesión de ScaleX salen de la misma dirección de envío. Si una campaña recibiera muchas quejas por spam, los correos de inicio de sesión también podrían retrasarse.",
-      "senderBelow": "el nombre y la dirección que indique abajo"
+      "senderBelow": "(el nombre y la dirección que indique abajo)"
     },
     "google": {
       "sectionLabel": "Perfil de Empresa de Google · un consentimiento aparte",
@@ -5608,14 +5615,14 @@
     },
     "po": {
       "label": "Pedidos de compra",
-      "title": "Pide lo que se está agotando",
+      "title": "Pida lo que se está agotando",
       "meta": "Los pedidos aprobados se envían por correo al proveedor",
-      "intro": "Crea un pedido con lo que se está agotando. Va a tu cola de aprobación y solo cuando lo apruebas se envía por correo al proveedor. Nunca modifico, cancelo ni pago un pedido.",
+      "intro": "Cree un pedido con lo que se está agotando. Va a su cola de aprobación y solo cuando lo aprueba se envía por correo al proveedor. Nunca modifico, cancelo ni pago un pedido.",
       "email": "Correo del proveedor",
       "emailOnFile": "Registrado para este proveedor.",
       "emailAsk": "Aún no está registrado. En cuanto lo indiques, se guarda con el proveedor.",
       "address": "Entregar en",
-      "addressOnFile": "Tu dirección postal registrada. Cámbiala aquí para este pedido.",
+      "addressOnFile": "Su dirección postal registrada. Cámbiela aquí para este pedido.",
       "toConfirm": "a confirmar por el proveedor",
       "note": "Nota para el proveedor (opcional)",
       "col": {
@@ -5630,32 +5637,32 @@
       },
       "button": "Poner el pedido en mi cola",
       "working": "Creando el pedido…",
-      "made": "El pedido {number} espera tu aprobación.",
+      "made": "El pedido {number} espera su aprobación.",
       "open": "Pedido {number} para este proveedor: {state}.",
-      "unsupplied": "No hay proveedor registrado para {items}, así que ningún pedido puede indicarlo. Añade el proveedor en tu ficha de datos.",
-      "list": "Tus pedidos",
+      "unsupplied": "No hay proveedor registrado para {items}, así que ningún pedido puede indicarlo. Añada el proveedor en su ficha de datos.",
+      "list": "Sus pedidos",
       "items": "{count, plural, one {# artículo} many {# artículos} other {# artículos}}",
       "state": {
-        "pending": "espera tu aprobación",
+        "pending": "espera su aprobación",
         "approved": "aprobado, aún no enviado",
         "rejected": "rechazado, nunca enviado",
         "expired": "caducado, nunca enviado",
-        "blocked": "descartado por tu propia regla",
+        "blocked": "descartado por su propia regla",
         "changes_requested": "cambios pedidos, no enviado",
         "executed": "hecho",
         "sent": "enviado el {day}",
         "notSent": "listo, no enviado",
         "held": "aprobado, retenido hasta que el correo esté configurado",
-        "needsConfirming": "aprobado el {day}, espera de nuevo tu sí",
-        "byHand": "enviado por ti el {day}",
+        "needsConfirming": "aprobado el {day}, espera de nuevo su sí",
+        "byHand": "enviado por usted el {day}",
         "failed": "no salió"
       },
       "why": {
         "email_not_set_up": "El correo aún no está configurado en el dominio de envío de ScaleX.",
         "real_writes_off": "El envío real está desactivado hasta que termine la prueba de dos semanas sin supervisión."
       },
-      "notSentAfter": "Descárgalo y envíalo tú.",
-      "heldAfter": "No se da por hecho: sale solo en cuanto el envío esté activado. Mientras tanto puedes descargarlo, enviarlo tú y marcarlo como enviado a mano.",
+      "notSentAfter": "Descárguelo y envíelo usted.",
+      "heldAfter": "No se da por hecho: sale solo en cuanto el envío esté activado. Mientras tanto puede descargarlo, enviarlo usted y marcarlo como enviado a mano.",
       "confirmAfter": "Dijiste que sí hace más de {days, plural, one {# día} many {# días} other {# días}}, así que no se envía solo. «Enviar ahora» lo envía tal como está, o haz un pedido nuevo.",
       "sendingReal": "Los pedidos aprobados se envían de verdad por correo al proveedor.",
       "sendingFake": "Los pedidos aprobados quedan retenidos, sin enviarse por correo, hasta que se active el envío:",
@@ -6114,7 +6121,8 @@
       "channel": "Canal: {channel} · de su perfil",
       "goal": "Objetivo: {goal}",
       "goalUnknown": "un objetivo que usted fijó",
-      "fact": "De su perfil: {fact}"
+      "fact": "De su perfil: {fact}",
+      "unnamed": "un dato"
     },
     "withdraw": {
       "confirm": "¿Retirarlo? Esto elimina la publicación en {platform}. El registro se conserva aquí; la publicación no se puede recuperar.",
@@ -6281,7 +6289,7 @@
         "after": "<b>Después vienen semanas más tranquilas.</b> El año pasado, del {start} al {end} vendió un {under}% menos que una semana normal."
       },
       "from": {
-        "seasons": "De un año de sus ventas · Temporadas y lotes",
+        "seasons": "De un año de sus ventas · Temporadas y packs",
         "shopify": "Medido por su tienda · Ficha de datos",
         "ads": "De la Biblioteca de anuncios de Meta, leída el {day} · Anuncios y vídeos",
         "adsUndated": "De la Biblioteca de anuncios de Meta · Anuncios y vídeos"
@@ -6362,7 +6370,8 @@
         "s7": "Usted otra vez, una frase final: qué hacer después, dicho una vez y con claridad.",
         "w7": "Una sola petición clara; varias a la vez se anulan."
       }
-    }
+    },
+    "wholeBusiness": "El propio negocio"
   },
   "customers": {
     "meta": {
@@ -6579,7 +6588,9 @@
           "comparison": "{group, select, vip {mejores clientes sin correo que volvieron a comprar} other {clientes inactivos sin correo que volvieron a comprar}}",
           "difference": "diferencia"
         }
-      }
+      },
+      "subjectFrom": "Un mensaje de {business}",
+      "subjectPlain": "Un mensaje nuestro"
     }
   },
   "studio": {
@@ -6663,6 +6674,20 @@
         "proxy": "La Biblioteca de anuncios de Meta no muestra resultados de los anuncios corrientes de un negocio: ni gasto, ni alcance, ni ventas. Los ordeno por el tiempo que llevan en circulación y por las versiones que siguen activas. Pocos anunciantes siguen pagando un anuncio que no funciona, pero es un indicador indirecto, no una medición.",
         "coverage": "Incluye los anuncios que llegaron a la UE o al Reino Unido. Los que un negocio muestra en otros lugares no aparecen.",
         "format": "El formato se deduce de los datos de la Biblioteca: vídeo o imagen según la búsqueda; varios titulares significan varias tarjetas o versiones."
+      },
+      "why": {
+        "country": "No sé en qué país está el negocio, y la Biblioteca de anuncios de Meta solo muestra los anuncios corrientes de un negocio que llegaron a la UE o al Reino Unido. Añada su país a su ficha de datos y podré mirarlo.",
+        "outside": "La Biblioteca de anuncios de Meta solo muestra los anuncios corrientes de un negocio que llegaron a la UE o al Reino Unido. Fuera de ahí solo muestra anuncios políticos y sociales, así que no hay nada de su nicho que pueda leer.",
+        "nothing": "Todavía no tengo nada que buscar: escriba una palabra que usarían los anuncios de su nicho o indique un competidor.",
+        "cooldown": "He leído la Biblioteca de anuncios para usted en el último día; se permite una nueva lectura al día.",
+        "running": "Ya hay una lectura de la Biblioteca de anuncios en curso para este negocio.",
+        "unreadable": "No se pudo leer la Biblioteca de anuncios de Meta",
+        "unreachable": "No se pudo acceder a la Biblioteca de anuncios de Meta",
+        "busy": "La Biblioteca de anuncios de Meta está saturada o no disponible. Inténtelo más tarde",
+        "refused": "La Biblioteca de anuncios de Meta rechazó la búsqueda (estado {status})",
+        "tokenOld": "Meta no aceptó la clave de acceso a la Biblioteca de anuncios. Puede que haya caducado: cree una nueva",
+        "tokenRefused": "Meta rechazó la clave de acceso a la Biblioteca de anuncios. La cuenta a la que pertenece debe haber confirmado su identidad en Meta",
+        "used": "se han agotado las {count} consultas de esta lectura"
       }
     },
     "table": {
@@ -6791,7 +6816,15 @@
       },
       "making": "Generando: {ready} de {total} listos.",
       "makingNote": "Puede salir de esta página. ScaleX los recoge mientras está abierta, y una vez al día en segundo plano; uno listo ya se puede elegir.",
-      "progress": "{ready} de {total} listos"
+      "progress": "{ready} de {total} listos",
+      "refusal": {
+        "footage": "ya tiene grabaciones propias: las grabaciones reales siempre van primero",
+        "clips": "ha subido clips para esto: monte esos",
+        "media": "su vídeo ya tiene imágenes",
+        "watching": "sigo observando el negocio hasta el {day} y no propongo nada antes",
+        "storage": "Terminado y pagado; se guardará en cuanto se configure aquí el almacenamiento de archivos",
+        "label": "Terminado en Higgsfield y pagado; antes de guardarlo, falta que un servidor con FFmpeg lo etiquete como generado con IA"
+      }
     },
     "tabs": {
       "label": "Anuncios y vídeos",
@@ -7873,7 +7906,12 @@
       "addOnPage": "añada el negocio en nuestra página",
       "signInFirst": "inicie sesión primero",
       "codeWrong": "ese código no es correcto o ha caducado: compruébelo o use el enlace del correo",
-      "codeTooMany": "demasiados códigos probados para esa dirección: use el enlace del correo o vuelva a intentarlo más tarde"
+      "codeTooMany": "demasiados códigos probados para esa dirección: use el enlace del correo o vuelva a intentarlo más tarde",
+      "tooManyLinks": "demasiados enlaces de inicio de sesión solicitados para esa dirección: vuelva a intentarlo más tarde",
+      "tooManyNetwork": "demasiadas solicitudes de inicio de sesión desde esta red: vuelva a intentarlo más tarde",
+      "inviteClosed": "esa invitación ya no es válida: pida una nueva",
+      "inviteOther": "Esta invitación es para {invited}, y usted ha iniciado sesión como {signedIn}. Cierre primero la sesión y vuelva a abrir la invitación.",
+      "joinFailed": "no se ha podido completar la incorporación en este momento"
     },
     "why": {
       "otherApp": "emitido para otra aplicación",
@@ -8065,7 +8103,7 @@
       "listingUndoOpening": "Deshecho: la hora de apertura en su Perfil de Empresa de Google ({weekdays}) vuelve a ser {to} en lugar de {from}.",
       "listingUndoClosing": "Deshecho: la hora de cierre en su Perfil de Empresa de Google ({weekdays}) vuelve a ser {to} en lugar de {from}.",
       "shopPage": "Se ha cambiado el texto de su página {url}.",
-      "shopBundle": "Se ha creado el lote «{title}» en Shopify por {price}, el precio completo de los dos artículos.",
+      "shopBundle": "Se ha creado el pack «{title}» en Shopify por {price}, el precio completo de los dos artículos.",
       "shopMarkdown": "Se ha rebajado «{title}» un {share} % en Shopify; el precio anterior aparece como precio de comparación.",
       "lapsedPost": "No lo he publicado: estaba previsto para el {day}. Propóngalo de nuevo si todavía encaja.",
       "lapsedChange": "No he hecho este cambio: usted lo aprobó el {day} y las cifras en que se basa ya tienen más de {max} días. No se ha cambiado nada; hay que proponerlo de nuevo con cifras recientes.",
@@ -8181,7 +8219,7 @@
       "stockPrices": "Al aprobarla, queda registrado su sí. No cambio sus precios: los cambia usted.",
       "stockAdvice": "Solo es un consejo: no me pongo en contacto con nadie. Aprobarla deja registrado que tiene intención de hacerlo.",
       "reorder": "Aprobarla solo registra que tiene intención de volver a hacer un pedido, y nada más. No me pongo en contacto con {supplier} y nunca hago, cambio ni cancelo un pedido: lo hace usted.",
-      "purchaseOrder": "Al aprobarlo, este pedido se envía por correo a {email}, desde la dirección de ScaleX, y las respuestas te llegan a ti. Un correo enviado no se puede recuperar, y nunca modifico, cancelo ni pago un pedido: lo haces tú."
+      "purchaseOrder": "Al aprobarlo, este pedido se envía por correo a {email}, desde la dirección de ScaleX, y las respuestas le llegan a usted. Un correo enviado no se puede recuperar, y nunca modifico, cancelo ni pago un pedido: lo hace usted."
     },
     "title": {
       "adRun": "Publicar «{name}» como anuncio de Meta: {money} al día durante {days} días, creado en pausa",
@@ -10709,7 +10747,7 @@
         "revoke": "Puede revocarlo aquí en cualquier momento, y ScaleX borra al instante el acceso que conserva.",
         "gadsOne": "Google ofrece un único permiso para la API de Google Ads, y con él una aplicación puede, además de leer sus campañas, presupuestos y anuncios, cambiarlos.",
         "gadsReads": "ScaleX lee con él su gasto diario y sus resultados. ScaleX solo cambia algo tras su aprobación de una propuesta: pausar o reanudar una campaña, o cambiar su presupuesto diario como máximo en la mitad. ScaleX nunca toca la facturación ni los métodos de pago.",
-        "shopItems": "ScaleX puede crear un lote que usted haya aprobado y rebajar un artículo que haya aprobado, como máximo a la mitad y nunca por debajo de su coste. Ambas cosas se pueden deshacer desde ScaleX.",
+        "shopItems": "ScaleX puede crear un pack que usted haya aprobado y rebajar un artículo que haya aprobado, como máximo a la mitad y nunca por debajo de su coste. Ambas cosas se pueden deshacer desde ScaleX.",
         "shopPages": "ScaleX puede cambiar el texto de una de las páginas de su tienda tras su aprobación del cambio exacto, y comprueba después que la página sigue cargando.",
         "shopNever": "ScaleX nunca toca el proceso de pago, los cobros, los pedidos, los clientes, los envíos, los impuestos ni los descuentos, y nunca borra nada."
       }
@@ -11121,7 +11159,7 @@
     "notYet": "Todavía no: {why}",
     "askLimits": "Fijar los límites en los que trabaja Lex",
     "confirm": "Confirmar: que actúe dentro de mis límites",
-    "confirmNote": "Desde ahora actuará sin preguntar cada vez, solo dentro de los límites que fijaste. Puedes bajarlo o pararlo todo en cualquier momento.",
+    "confirmNote": "Desde ahora actuará sin preguntar cada vez, solo dentro de los límites que fijó. Puede bajarlo o pararlo todo en cualquier momento.",
     "ceiling": "El paso {station} es lo más alto que esto puede llegar aquí por ahora.",
     "notice": {
       "auto_demotion": "{capability} perdió dinero dos veces seguidas, así que bajó un paso.",
@@ -11150,7 +11188,7 @@
       },
       "executed_actions": "{need} trabajos hechos tras su aprobación: {done} hasta ahora.",
       "caps_set": {
-        "met": "Tus límites están fijados.",
+        "met": "Sus límites están fijados.",
         "unmet": "Fije primero los límites en los que trabaja Lex."
       }
     },
@@ -11165,7 +11203,7 @@
       "followup_email": "Seguimientos de oportunidades paradas",
       "purchase_order": "Pedidos a proveedores",
       "google_business_reviews": "Respuestas a reseñas de Google",
-      "shopify_write": "Cambios en tu tienda Shopify",
+      "shopify_write": "Cambios en su tienda Shopify",
       "presence_site": "Su sitio web de una página"
     },
     "col": {
@@ -11252,7 +11290,7 @@
   },
   "statement": {
     "title": "Extracto mensual",
-    "none": "Inicia sesión para ver tu extracto mensual.",
+    "none": "Inicie sesión para ver su extracto mensual.",
     "nothing": "nada todavía",
     "open": "abrirla",
     "leaks": {
@@ -11325,8 +11363,8 @@
     },
     "middle": "Mitad central: de {p25} a {p75}",
     "typical": "Típico: {p50}",
-    "you": "Tú: {value}, por encima del {pct} de ellos",
-    "youStated": "Tú, según lo que me dijiste: {value}, por encima del {pct} de ellos",
+    "you": "Usted: {value}, por encima del {pct} de ellos",
+    "youStated": "Usted, según lo que me dijo: {value}, por encima del {pct} de ellos",
     "cohort": "Negocios comparados: {count} · {nace} · {place} · {band} · {month}",
     "nace": "NACE {code}",
     "band": {
@@ -11345,21 +11383,21 @@
     "rough": "Solo una referencia aproximada: {list}.",
     "roughWhy": {
       "few_businesses": "solo {count} negocios",
-      "wide_industry": "un sector más amplio que el tuyo",
+      "wide_industry": "un sector más amplio que el suyo",
       "wide_area": "incluye países vecinos",
       "any_size": "negocios de todos los tamaños"
     },
     "notEnough": "aún no hay suficientes. Aparece cuando participan al menos siete.",
     "official": "Las cifras oficiales de arriba son de Eurostat, con su año. Esta comparación aún no está disponible, y las dos nunca se mezclan en una sola cifra.",
     "notMeasured": "Aún sin medir: {list}.",
-    "unplaced": "Dime qué tipo de negocio es y en qué país está, y lo compararé.",
+    "unplaced": "Dígame qué tipo de negocio es y en qué país está, y lo compararé.",
     "source": "De negocios que usan ScaleX, medidos por sus propios sistemas de venta, nunca con lo que un propietario escribió. Mes: {month}.",
     "contribute": {
-      "on": "Tus cifras medidas entran en estas comparaciones de forma anónima. Una cifra solo aparece cuando hay al menos siete negocios y ninguno supone más de una cuarta parte.",
-      "off": "No aportas tus cifras. Sigues viendo todas las comparaciones.",
+      "on": "Sus cifras medidas entran en estas comparaciones de forma anónima. Una cifra solo aparece cuando hay al menos siete negocios y ninguno supone más de una cuarta parte.",
+      "off": "No aporta sus cifras. Sigue viendo todas las comparaciones.",
       "stop": "Dejar de compartir mis cifras",
       "start": "Volver a compartir mis cifras",
-      "failed": "No se ha guardado. Inténtalo de nuevo en un momento."
+      "failed": "No se ha guardado. Inténtelo de nuevo en un momento."
     }
   },
   "entry": {
@@ -11562,15 +11600,15 @@
       "title": "Revisión de idea"
     },
     "kicker": "Revisión de idea · gratis · sin cuenta",
-    "title": "Haz los números de una idea de negocio antes de gastar en ella",
-    "intro": "Unos dos minutos. Tus propios números, trabajados: cuántos clientes hacen falta para cubrir tus costes, cuándo se acabaría el dinero, el número en el que más se apoya el plan y la forma más barata de ponerlo a prueba. Junto a las cifras de Eurostat para negocios parecidos. Nunca un veredicto sobre tu idea.",
+    "title": "Haga los números de una idea de negocio antes de gastar en ella",
+    "intro": "Unos dos minutos. Sus propios números, trabajados: cuántos clientes hacen falta para cubrir sus costes, cuándo se acabaría el dinero, el número en el que más se apoya el plan y la forma más barata de ponerlo a prueba. Junto a las cifras de Eurostat para negocios parecidos. Nunca un veredicto sobre su idea.",
     "fromCheck": "¿Todavía no ha empezado? Haga los números de una idea.",
-    "pick": "Elige…",
+    "pick": "Elija…",
     "dontKnow": "Aún no lo tengo claro",
     "submit": "Hacer los números",
     "working": "Haciendo los números…",
-    "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
-    "tooMany": "Demasiadas revisiones desde aquí en la última hora. Inténtalo más tarde.",
+    "failed": "No ha funcionado. Inténtelo de nuevo en un momento.",
+    "tooMany": "Demasiadas revisiones desde aquí en la última hora. Inténtelo más tarde.",
     "q": {
       "sector": "¿Qué tipo de negocio sería?",
       "country": "¿Dónde estaría?",
@@ -11580,22 +11618,22 @@
       "price": {
         "one_off": "Precio de una venta",
         "subscription": "Precio al mes, por suscriptor",
-        "commission": "Lo que ganarías con una venta"
+        "commission": "Lo que ganaría con una venta"
       },
       "variable_cost": {
-        "one_off": "Lo que te cuesta una venta (materiales, existencias, envío, comisiones de pago)",
-        "subscription": "Lo que te cuesta un suscriptor al mes",
-        "commission": "Lo que te cuesta gestionar una venta"
+        "one_off": "Lo que le cuesta una venta (materiales, existencias, envío, comisiones de pago)",
+        "subscription": "Lo que le cuesta un suscriptor al mes",
+        "commission": "Lo que le cuesta gestionar una venta"
       },
       "customers_month": {
         "one_off": "Ventas al mes, una vez en marcha",
         "subscription": "Suscriptores, una vez en marcha",
         "commission": "Ventas al mes, una vez en marcha"
       },
-      "fixed_month": "Costes de cada mes, vendas lo que vendas (alquiler, sueldos, software)",
+      "fixed_month": "Costes de cada mes, venda lo que venda (alquiler, sueldos, software)",
       "startup": "Costes únicos para empezar (acondicionamiento, equipos, primeras existencias)",
-      "capital": "Dinero con el que empiezas",
-      "team": "Personas que trabajan en él, tú incluido",
+      "capital": "Dinero con el que empieza",
+      "team": "Personas que trabajan en él, usted incluido",
       "ramp_months": "¿Cuánto tardarían las ventas en llegar a ese nivel?",
       "city": "¿Qué ciudad? (opcional)",
       "cityElsewhere": "En otro sitio, o aún sin decidir",
@@ -11619,39 +11657,39 @@
       "months": "Alrededor de {count, plural, one {# mes} many {# meses} other {# meses}}"
     },
     "result": {
-      "label": "Tu idea, con los números hechos",
-      "notVerdict": "Esto no es un veredicto sobre tu idea. Son tus propios números trabajados, junto a lo que consta para negocios parecidos.",
-      "yours": "Tus números · tu estimación",
+      "label": "Su idea, con los números hechos",
+      "notVerdict": "Esto no es un veredicto sobre su idea. Son sus propios números trabajados, junto a lo que consta para negocios parecidos.",
+      "yours": "Sus números · su estimación",
       "market": "Negocios parecidos · lo que consta",
       "recruitment": {
         "title": "Aquí no se calculan los ingresos por captación",
-        "body": "Cuando la mayor parte de los ingresos viene de captar a otros vendedores en lugar de vender a clientes finales, los números solo se sostienen mientras la captación siga creciendo. Los sistemas que pagan sobre todo por captar están prohibidos en toda la UE (Directiva sobre las prácticas comerciales desleales, anexo I). Si vas a vender tú mismo un producto a clientes finales, elige en su lugar ventas sueltas. Para cualquier cosa que pague por captar, consulta antes a un abogado."
+        "body": "Cuando la mayor parte de los ingresos viene de captar a otros vendedores en lugar de vender a clientes finales, los números solo se sostienen mientras la captación siga creciendo. Los sistemas que pagan sobre todo por captar están prohibidos en toda la UE (Directiva sobre las prácticas comerciales desleales, anexo I). Si va a vender usted mismo un producto a clientes finales, elija en su lugar ventas sueltas. Para cualquier cosa que pague por captar, consulte antes a un abogado."
       },
       "losesPerSale": "Cada venta deja {amount} después de su propio coste, así que no queda nada para pagar el resto. El precio o el coste de una venta tiene que cambiar antes de poder calcular nada más.",
       "contribution": "Cada venta deja {amount} después de su propio coste.",
-      "breakEven": "Cubres tus costes mensuales a partir de {count} clientes al mes.",
+      "breakEven": "Cubre sus costes mensuales a partir de {count} clientes al mes.",
       "atPlan": "Con {customers} al mes: {revenue} de entrada y {profit} de sobra cada mes, un margen de {margin}.",
-      "short": "Con {customers} al mes te faltarían {loss} cada mes. Cualquiera de estos cambios cerraría la diferencia por sí solo:",
+      "short": "Con {customers} al mes le faltarían {loss} cada mes. Cualquiera de estos cambios cerraría la diferencia por sí solo:",
       "cash": {
         "start": "{capital} para empezar, menos {startup} de costes de puesta en marcha, deja {left}.",
-        "dayOne": "Los costes de puesta en marcha superan el dinero que tienes en {shortfall}.",
-        "runsOut": "Al ritmo que esperas, el dinero se acaba en el mes {month}. Para salir adelante, necesitarías unos {shortfall} más.",
-        "holds": "Al ritmo que esperas, el dinero llega a su punto más bajo en el mes {month}, con {lowest}, y no se acaba en tres años.",
+        "dayOne": "Los costes de puesta en marcha superan el dinero que tiene en {shortfall}.",
+        "runsOut": "Al ritmo que espera, el dinero se acaba en el mes {month}. Para salir adelante, necesitaría unos {shortfall} más.",
+        "holds": "Al ritmo que espera, el dinero llega a su punto más bajo en el mes {month}, con {lowest}, y no se acaba en tres años.",
         "covers": "El primer mes que cubre sus propios costes es el mes {month}.",
         "neverCovers": "Ningún mes en tres años cubre sus propios costes."
       },
       "riskiest": {
-        "title": "El número en el que más se apoya tu plan",
-        "unknown": "Cuántos clientes tendrás. Aún no lo sabes, y el plan necesita {count} al mes para cubrir sus costes.",
-        "customers": "Tu estimación de clientes. Puede bajar un {room}, hasta {to} al mes, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que hayas estimado.",
-        "variable_cost": "Lo que te cuesta una venta. Solo puede subir un {room}, hasta {to}, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que hayas estimado.",
-        "fixed_month": "Tus costes mensuales. Solo pueden subir un {room}, hasta {to}, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que hayas estimado.",
-        "above_sector": "Tu estimación de clientes. El plan genera {own} al año por persona; en {cell}, son {bench}. Tu plan necesita más por persona de lo que obtiene el sector."
+        "title": "El número en el que más se apoya su plan",
+        "unknown": "Cuántos clientes tendrá. Aún no lo sabe, y el plan necesita {count} al mes para cubrir sus costes.",
+        "customers": "Su estimación de clientes. Puede bajar un {room}, hasta {to} al mes, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que haya estimado.",
+        "variable_cost": "Lo que le cuesta una venta. Solo puede subir un {room}, hasta {to}, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que haya estimado.",
+        "fixed_month": "Sus costes mensuales. Solo pueden subir un {room}, hasta {to}, antes de que un mes deje de cubrir sus costes. Es menos holgura que la de cualquier otro número que haya estimado.",
+        "above_sector": "Su estimación de clientes. El plan genera {own} al año por persona; en {cell}, son {bench}. Su plan necesita más por persona de lo que obtiene el sector."
       },
       "room": {
         "title": "Cuánta holgura tiene cada número",
         "customers": "Clientes al mes: {stated}, el plan aguanta si baja hasta {to}",
-        "price": "Precio, lo decides tú: {stated}, el plan aguanta si baja hasta {to}",
+        "price": "Precio, lo decide usted: {stated}, el plan aguanta si baja hasta {to}",
         "variable_cost": "Coste de una venta: {stated}, el plan aguanta si sube hasta {to}",
         "fixed_month": "Costes mensuales: {stated}, el plan aguanta si suben hasta {to}"
       },
@@ -11663,29 +11701,29 @@
       },
       "test": {
         "title": "La forma más barata de ponerlo a prueba",
-        "presale": "Cobra señales antes de construir nada. En {weeks} semanas, {pass} o más es un aprobado y menos de {fail} es un suspenso. Necesitas {count} clientes al mes para cubrir tus costes.",
-        "pilots": "Habla con {conversations} negocios que comprarían. En {weeks} semanas, si {pass} o más aceptan un piloto de pago a tu precio, es un aprobado; si son {fail} o menos, es un suspenso.",
-        "quotes": "Pide {quotes} presupuestos por escrito para {cost}. Si el presupuesto del medio está en {pass} o por debajo, es un aprobado. En {fail} o por encima, es un suspenso: ahí es donde un mes deja de cubrir sus costes.",
+        "presale": "Cobre señales antes de construir nada. En {weeks} semanas, {pass} o más es un aprobado y menos de {fail} es un suspenso. Necesita {count} clientes al mes para cubrir sus costes.",
+        "pilots": "Hable con {conversations} negocios que comprarían. En {weeks} semanas, si {pass} o más aceptan un piloto de pago a su precio, es un aprobado; si son {fail} o menos, es un suspenso.",
+        "quotes": "Pida {quotes} presupuestos por escrito para {cost}. Si el presupuesto del medio está en {pass} o por debajo, es un aprobado. En {fail} o por encima, es un suspenso: ahí es donde un mes deja de cubrir sus costes.",
         "cost": {
-          "variable_cost": "lo que te cuesta una venta",
-          "fixed_month": "tus costes mensuales"
+          "variable_cost": "lo que le cuesta una venta",
+          "fixed_month": "sus costes mensuales"
         },
         "setNow": "Estos umbrales se fijan ahora, antes de hacer la prueba, para que el resultado no pueda leerse a conveniencia.",
-        "none": "Primero haz que los números cuadren sobre el papel. La prueba viene después."
+        "none": "Primero haga que los números cuadren sobre el papel. La prueba viene después."
       },
       "survival": {
         "shown": "De los negocios nuevos del grupo {group} en {country}, {y1} seguían en activo al cabo de un año, {y3} al cabo de tres y {y5} al cabo de cinco.",
         "source": "Eurostat, {dataset}, {year}.",
-        "parent": "Eurostat no publica esto para tu tipo exacto de negocio, así que este es el grupo más amplio.",
+        "parent": "Eurostat no publica esto para su tipo exacto de negocio, así que este es el grupo más amplio.",
         "break": "Eurostat marca una ruptura en esta serie.",
-        "about": "Esto habla de los negocios de este tipo, no de tu idea.",
+        "about": "Esto habla de los negocios de este tipo, no de su idea.",
         "unmapped": "No hay un único grupo de Eurostat para este tipo de negocio, así que no hay cifras de mercado que poner al lado.",
-        "outside_eu": "Las cifras de Eurostat cubren la UE. Fuera de ella, solo se trabajan tus propios números.",
+        "outside_eu": "Las cifras de Eurostat cubren la UE. Fuera de ella, solo se trabajan sus propios números.",
         "unpublished": "Eurostat no publica tasas de supervivencia para este grupo en este país.",
         "newer": "La tabla más reciente de Eurostat ({dataset}) sitúa la cifra a un año en {pct} para {year}. Se cuenta de otra manera, así que se muestra aquí aparte, sin mezclarla con las cifras de arriba."
       },
-      "margin": "Tu margen previsto: {own}. En {cell}: {bench}, así que el tuyo está {reading}.",
-      "perPerson": "Tu plan, por persona y año: {own}. En {cell}: {bench}, así que el tuyo está {reading}.",
+      "margin": "Su margen previsto: {own}. En {cell}: {bench}, así que el suyo está {reading}.",
+      "perPerson": "Su plan, por persona y año: {own}. En {cell}: {bench}, así que el suyo está {reading}.",
       "reading": {
         "above": "por encima",
         "below": "por debajo",
@@ -11696,26 +11734,26 @@
     "share": "Compartir esta revisión",
     "copied": "Enlace copiado",
     "again": "Revisar otra idea",
-    "next": "¿Ya tienes el negocio en marcha? Mide lo real.",
+    "next": "¿Ya tiene el negocio en marcha? Mida lo real.",
     "sharedLabel": "Una revisión de idea compartida",
     "missing": "Esa revisión de idea no está aquí.",
     "keep": {
-      "why": "Guarda esta idea en tu cuenta: anota lo que muestra tu prueba y, cuando lances el negocio, tus ventas reales se medirán frente a este plan.",
+      "why": "Guarde esta idea en su cuenta: anote lo que muestra su prueba y, cuando lance el negocio, sus ventas reales se medirán frente a este plan.",
       "button": "Guardar esta idea",
-      "signIn": "Primero inicia sesión y luego vuelve a esta página para guardarla.",
+      "signIn": "Primero inicie sesión y luego vuelva a esta página para guardarla.",
       "signInLink": "Iniciar sesión",
       "already": "Esta idea ya está guardada.",
       "label": "Idea: {type} · {place}",
-      "signInBack": "Inicia sesión y volverás aquí para guardarla."
+      "signInBack": "Inicie sesión y volverá aquí para guardarla."
     },
     "mine": {
-      "title": "Tu idea",
-      "kicker": "Tu idea",
-      "titleIdea": "Tu idea, antes del lanzamiento",
-      "titleLaunched": "Tu plan, junto a lo medido",
+      "title": "Su idea",
+      "kicker": "Su idea",
+      "titleIdea": "Su idea, antes del lanzamiento",
+      "titleLaunched": "Su plan, junto a lo medido",
       "launchedOn": "Lanzado el {date}.",
       "notIdea": "Este negocio no empezó como una idea, así que aquí no hay ningún plan que mostrar.",
-      "signedOut": "Inicia sesión para ver la idea que guardaste."
+      "signedOut": "Inicie sesión para ver la idea que guardó."
     },
     "record": {
       "title": "¿Qué mostró la prueba?",
@@ -11732,28 +11770,28 @@
     },
     "launch": {
       "title": "¿Lanzado?",
-      "body": "Cuando esté en marcha, dilo aquí. Tu plan se queda exactamente como estaba y, en cuanto se midan tus ventas, se pondrán a su lado.",
+      "body": "Cuando esté en marcha, dígalo aquí. Su plan se queda exactamente como estaba y, en cuanto se midan sus ventas, se pondrán a su lado.",
       "button": "Ya está lanzado",
-      "sure": "Esto no se puede deshacer: la idea pasa a ser tu negocio y su plan se conserva tal como estaba.",
+      "sure": "Esto no se puede deshacer: la idea pasa a ser su negocio y su plan se conserva tal como estaba.",
       "confirm": "Sí, ya está en marcha",
       "notYet": "Todavía no",
-      "connect": "Empieza conectando {provider}: es por donde pasan las ventas de tu plan.",
+      "connect": "Empiece conectando {provider}: es por donde pasan las ventas de su plan.",
       "connectLink": "Conectarlo"
     },
     "actual": {
-      "title": "Tu plan frente a tu primer mes",
-      "compared": "Planeaste {planned} al mes. Medido en los últimos {days} días y llevado a un mes: {actual}, una diferencia de {gap}.",
+      "title": "Su plan frente a su primer mes",
+      "compared": "Había previsto {planned} al mes. Medido en los últimos {days} días y llevado a un mes: {actual}, una diferencia de {gap}.",
       "tooEarly": "Días medidos hasta ahora: {days} de {needed}. La comparación llegará cuando haya suficientes.",
-      "otherCurrency": "Tu plan está en {planned} y tus ventas se miden en {measured}. No se convierte nada, así que no se comparan.",
-      "noPlan": "Tu plan no tenía estimación de clientes, así que no hay un mes previsto con el que comparar.",
-      "kept": "Lo medido no cambia tu plan. Los dos se quedan, uno al lado del otro.",
-      "customers": "Clientes: planeaste {planned} al mes; los pedidos medidos suman {actual} al mes, una diferencia de {gap}.",
-      "price": "Precio: planeaste {planned} por venta; la venta media medida es de {actual}, una diferencia de {gap}.",
-      "costs": "Costes: todavía no se miden desde ningún sistema conectado, así que tus costes declarados se mantienen tal como los indicaste.",
+      "otherCurrency": "Su plan está en {planned} y sus ventas se miden en {measured}. No se convierte nada, así que no se comparan.",
+      "noPlan": "Su plan no tenía estimación de clientes, así que no hay un mes previsto con el que comparar.",
+      "kept": "Lo medido no cambia su plan. Los dos se quedan, uno al lado del otro.",
+      "customers": "Clientes: había previsto {planned} al mes; los pedidos medidos suman {actual} al mes, una diferencia de {gap}.",
+      "price": "Precio: había previsto {planned} por venta; la venta media medida es de {actual}, una diferencia de {gap}.",
+      "costs": "Costes: todavía no se miden desde ningún sistema conectado, así que sus costes declarados se mantienen tal como los indicó.",
       "not": {
         "customers": {
           "subscription": "Clientes: los pedidos no son suscriptores, así que los clientes de una suscripción todavía no se comparan.",
-          "no_estimate": "Clientes: tu plan no tenía una estimación de clientes con la que comparar.",
+          "no_estimate": "Clientes: su plan no tenía una estimación de clientes con la que comparar.",
           "no_orders": "Clientes: los pedidos todavía no se han medido durante suficientes días."
         },
         "price": {
@@ -11774,17 +11812,17 @@
       "fixture": "el conector de prueba"
     },
     "describe": {
-      "label": "Describe tu idea con tus propias palabras (opcional)",
+      "label": "Describa su idea con sus propias palabras (opcional)",
       "placeholder": "Por ejemplo: una pequeña cafetería cerca de la estación, café para llevar y bollería para quienes van al trabajo. Cobraría más o menos lo mismo que las cadenas, el alquiler es el gran coste y tengo algunos ahorros para empezar.",
       "button": "Rellenar el formulario con esto",
       "working": "Leyéndolo…",
-      "filled": "{count, plural, one {Se ha rellenado # respuesta} many {Se han rellenado # respuestas} other {Se han rellenado # respuestas}} a partir de tu descripción. Revisa cada una: nada cuenta hasta que envíes el formulario.",
-      "fromText": "de tu descripción, revísala",
-      "none": "No se ha podido leer nada de eso como una respuesta. Rellena el formulario de abajo.",
-      "short": "Describe la idea en una o dos frases, y que no pase de una página.",
-      "tooMany": "Por ahora se han leído demasiadas descripciones desde aquí. Rellena el formulario de abajo.",
-      "missing": "Todavía sin responder: {list}. Cuéntamelo abajo con tus propias palabras.",
-      "complete": "Con esto el formulario tiene todo lo que necesita. Revisa cada respuesta y luego envíalo.",
+      "filled": "{count, plural, one {Se ha rellenado # respuesta} many {Se han rellenado # respuestas} other {Se han rellenado # respuestas}} a partir de su descripción. Revise cada una: nada cuenta hasta que envíe el formulario.",
+      "fromText": "de su descripción, revísela",
+      "none": "No se ha podido leer nada de eso como una respuesta. Rellene el formulario de abajo.",
+      "short": "Describa la idea en una o dos frases, y que no pase de una página.",
+      "tooMany": "Por ahora se han leído demasiadas descripciones desde aquí. Rellene el formulario de abajo.",
+      "missing": "Todavía sin responder: {list}. Cuéntemelo abajo con sus propias palabras.",
+      "complete": "Con esto el formulario tiene todo lo que necesita. Revise cada respuesta y luego envíelo.",
       "followPlaceholder": "Por ejemplo: el alquiler y los sueldos suman unos … al mes, y empezaría con … ahorrados.",
       "followButton": "Añadir esto al formulario"
     },
@@ -11793,7 +11831,7 @@
       "others": "En otras ciudades del país, por cada {base} habitantes: {list}.",
       "other": "{city} {per}",
       "floor": "Los registran voluntarios, así que son mínimos, no totales: faltan algunos lugares, más en unas ciudades que en otras. © OpenStreetMap contributors, recuento: {date}.",
-      "noCity": "Elige una de las ciudades de la lista para ver cuántos lugares de este tipo figuran allí.",
+      "noCity": "Elija una de las ciudades de la lista para ver cuántos lugares de este tipo figuran allí.",
       "notCounted": {
         "online": "Este tipo de negocio vende en línea o va a casa de sus clientes, así que no se cuentan los locales cercanos.",
         "too_broad": "Este tipo de negocio es demasiado amplio para contarlo en el mapa con honestidad.",
@@ -11815,7 +11853,7 @@
         "bakeries": "panaderías y pastelerías"
       },
       "town": {
-        "queued": "{town} aún no está contada. Está en cola, y los lugares de este tipo que hay allí se cuentan en el mapa en un día o dos: guarda esta idea para verlo.",
+        "queued": "{town} aún no está contada. Está en cola, y los lugares de este tipo que hay allí se cuentan en el mapa en un día o dos: guarde esta idea para verlo.",
         "notFound": "No se ha encontrado {town} en el mapa, así que no hay recuento.",
         "countedNoPop": "En OpenStreetMap figuran en {town}: {count} {group}. El mapa no tiene su población, así que no hay cifra por habitante."
       }
@@ -11826,11 +11864,11 @@
       "customer": "quién compraría",
       "revenue_model": "cómo entra el dinero",
       "price": "el precio",
-      "variable_cost": "lo que te cuesta una venta",
+      "variable_cost": "lo que le cuesta una venta",
       "customers_month": "los clientes al mes",
       "fixed_month": "los costes mensuales",
       "startup": "los costes de puesta en marcha",
-      "capital": "el dinero con el que empiezas",
+      "capital": "el dinero con el que empieza",
       "team": "cuántas personas trabajan en él",
       "ramp_months": "cuánto tardan las ventas en llegar a su nivel pleno"
     },
@@ -11842,12 +11880,12 @@
       "buy": "Lo compraría a este precio",
       "thanks": "Gracias. Queda contado, y no se recoge nada más.",
       "sectionTitle": "Una página de prueba que mide el interés",
-      "why": "Crea una página sencilla con una línea sobre tu oferta y tu precio, y comparte su enlace allí donde estén tus clientes. Cuenta las visitas y cuántas personas dicen que comprarían, así que el resultado se mide, no se escribe a mano.",
-      "pitchLabel": "Una línea sobre lo que ofrecerías",
+      "why": "Cree una página sencilla con una línea sobre su oferta y su precio, y comparta su enlace allí donde estén sus clientes. Cuenta las visitas y cuántas personas dicen que comprarían, así que el resultado se mide, no se escribe a mano.",
+      "pitchLabel": "Una línea sobre lo que ofrecería",
       "pitchHint": "Por ejemplo: café recién hecho junto a la estación, listo en un minuto",
       "pitchRule": "Que sea una sola línea corta de texto, sin enlaces ni direcciones.",
       "make": "Crear la página de prueba",
-      "yours": "Tu página de prueba: «{pitch}»",
+      "yours": "Su página de prueba: «{pitch}»",
       "copy": "Copiar su enlace",
       "counts": "Hasta ahora, {visits} visitas; {interested} dijeron que comprarían.",
       "tooFew": "Para una lectura hacen falta al menos {min} visitas.",
@@ -11864,7 +11902,7 @@
       "title": "Planes"
     },
     "kicker": "Planes",
-    "title": "Paga por lo que ScaleX puede hacer",
+    "title": "Pague por lo que ScaleX puede hacer",
     "intro": "Cada plan empieza con un mes en la sombra: ScaleX muestra lo que habría hecho, puntuado, y no cambia nada.",
     "interval": {
       "month": "Mensual",
@@ -11879,19 +11917,19 @@
       "extra_business": "Negocio adicional"
     },
     "what": {
-      "watch": "Vigilar tus números, un diagnóstico nuevo cada mes, cómo te comparas con negocios parecidos, avisos, el extracto mensual y la puntuación en la sombra.",
-      "act": "Todo lo de Watch, y ScaleX lleva a cabo lo que apruebes con un sí: publicaciones, anuncios, los textos de tu web, existencias y reservas.",
-      "autonomous": "Todo lo de Act, y ScaleX actúa por su cuenta dentro de los límites que fijes, también con tus anuncios, con la garantía.",
+      "watch": "Vigilar sus números, un diagnóstico nuevo cada mes, cómo se compara con negocios parecidos, avisos, el extracto mensual y la puntuación en la sombra.",
+      "act": "Todo lo de Watch, y ScaleX lleva a cabo lo que apruebe con un sí: publicaciones, anuncios, los textos de su web, existencias y reservas.",
+      "autonomous": "Todo lo de Act, y ScaleX actúa por su cuenta dentro de los límites que fije, también con sus anuncios, con la garantía.",
       "extra_business": "Un negocio más, en el mismo plan que el primero."
     },
     "ceiling": "Llega hasta el paso {station} de lo que ScaleX puede hacer",
-    "guarantee": "La garantía, solo en Autonomous: si el registro no muestra al menos tres veces tu cuota en dinero verificado en un trimestre, el siguiente trimestre es gratis. ScaleX lo comprueba y lo abona solo.",
+    "guarantee": "La garantía, solo en Autonomous: si el registro no muestra al menos tres veces su cuota en dinero verificado en un trimestre, el siguiente trimestre es gratis. ScaleX lo comprueba y lo abona solo.",
     "noGuarantee": "Sin garantía en este plan: aquí ScaleX no actúa por su cuenta, así que no promete un resultado.",
-    "credit": "¿Pagaste un diagnóstico? Se descuenta de tu primera factura.",
+    "credit": "¿Pagó un diagnóstico? Se descuenta de su primera factura.",
     "choose": "Elegir {tier}",
-    "signIn": "Inicia sesión para elegir un plan",
+    "signIn": "Inicie sesión para elegir un plan",
     "notArmed": "Los pagos aún no están activados. No se puede cobrar nada hasta entonces.",
-    "failed": "No se ha iniciado. Inténtalo de nuevo en un momento.",
+    "failed": "No se ha iniciado. Inténtelo de nuevo en un momento.",
     "free": "¿Aún hay dudas? Para la revisión gratuita bastan unas pocas cifras propias, sin cuenta."
   },
   "billing": {
@@ -11929,24 +11967,24 @@
     },
     "cancel": {
       "button": "Cancelar el plan",
-      "stops": "Si cancelas, esto se detiene al final del periodo: {list}.",
+      "stops": "Si cancela, esto se detiene al final del periodo: {list}.",
       "confirm": "Cancelar al final del periodo",
       "keep": "Mantener el plan",
       "done": "Cancelado. Todo sigue hasta el final del periodo."
     },
     "stop": {
-      "watching": "la vigilancia de tus números",
+      "watching": "la vigilancia de sus números",
       "diagnosis": "el diagnóstico mensual",
       "statement": "el extracto mensual",
-      "acting": "llevar a cabo lo que apruebas con un sí",
-      "limits": "actuar dentro de tus límites",
+      "acting": "llevar a cabo lo que aprueba con un sí",
+      "limits": "actuar dentro de sus límites",
       "guarantee": "la garantía"
     },
     "resume": {
-      "paused": "La facturación está en pausa: hace semanas que no llega nada de tus conexiones, así que ScaleX dejó de cobrar. Vuelve a empezar cuando regreses.",
+      "paused": "La facturación está en pausa: hace semanas que no llega nada de sus conexiones, así que ScaleX dejó de cobrar. Vuelva a empezar cuando regrese.",
       "button": "Reanudar la facturación"
     },
-    "failed": "No se ha completado. Inténtalo de nuevo en un momento.",
+    "failed": "No se ha completado. Inténtelo de nuevo en un momento.",
     "notArmed": "Los pagos aún no están activados."
   },
   "partner": {
@@ -11954,10 +11992,10 @@
       "title": "Consola de socios"
     },
     "kicker": "Consola de socios",
-    "noSession": "Inicia sesión en ScaleX primero, con la dirección que usas en tu firma.",
+    "noSession": "Inicie sesión en ScaleX primero, con la dirección que usa en su firma.",
     "create": {
-      "title": "Configura tu firma",
-      "intro": "Una firma está por encima de los negocios de tus clientes. Solo accedes a un negocio cuando su propietario concede un mandato a tu firma.",
+      "title": "Configure su firma",
+      "intro": "Una firma está por encima de los negocios de sus clientes. Solo accede a un negocio cuando su propietario concede un mandato a su firma.",
       "name": "Nombre de la firma",
       "country": "País",
       "type": "Qué tipo de firma",
@@ -11970,10 +12008,10 @@
       "consultancy": "Consultoría"
     },
     "book": {
-      "title": "Tu cartera",
-      "rollup": "Ganancias verificadas de tus clientes este trimestre: {amount}.",
+      "title": "Su cartera",
+      "rollup": "Ganancias verificadas de sus clientes este trimestre: {amount}.",
       "clients": "Clientes con mandato: {count}.",
-      "empty": "Ningún cliente ha concedido aún un mandato a tu firma. Importa tus clientes para pedírselo."
+      "empty": "Ningún cliente ha concedido aún un mandato a su firma. Importe sus clientes para pedírselo."
     },
     "col": {
       "client": "Cliente",
@@ -11996,11 +12034,11 @@
     "hidden": "importes desde el grado B",
     "import": {
       "link": "Importar clientes",
-      "title": "Importa tus clientes",
-      "intro": "Un archivo con el nombre del negocio y un correo en cada fila, y el país y el idioma si los tienes. Cada cliente recibe un correo en su propio idioma pidiéndole que conceda un mandato a tu firma.",
+      "title": "Importe sus clientes",
+      "intro": "Un archivo con el nombre del negocio y un correo en cada fila, y el país y el idioma si los tiene. Cada cliente recibe un correo en su propio idioma pidiéndole que conceda un mandato a su firma.",
       "csv": "El contenido del archivo (CSV)",
       "evidence": "Referencia de la carta de encargo",
-      "scopes": "Qué puede hacer tu firma",
+      "scopes": "Qué puede hacer su firma",
       "months": "Durante cuántos meses",
       "submit": "Enviar las solicitudes",
       "done": "Solicitados: {requested}. Omitidos: {skipped}. Correos enviados: {sent}. No enviados porque el correo no está activado: {notConfigured}. Fallidos: {failed}."
@@ -12012,7 +12050,7 @@
       "receive_reports": "Recibir informes con el nombre de la firma"
     },
     "client": {
-      "commentary": "Comentario de tu firma",
+      "commentary": "Comentario de su firma",
       "save": "Guardar el comentario",
       "saved": "Guardado",
       "awaiting": "Esperando aprobación",
@@ -12021,7 +12059,7 @@
       "nudgeWhat": "Qué conectar, por ejemplo su caja",
       "nudgeSend": "Enviar la petición",
       "nudged": "Enviado al ScaleX del cliente.",
-      "report": "Abrir el informe con el nombre de tu firma",
+      "report": "Abrir el informe con el nombre de su firma",
       "noReport": "Aún no hay diagnóstico.",
       "back": "Volver a la cartera"
     },
@@ -12038,7 +12076,7 @@
       "range": "de {low} a {high} al mes"
     },
     "settings": {
-      "title": "La imagen de tu firma",
+      "title": "La imagen de su firma",
       "logo": "Dirección del logotipo (https)",
       "primary": "Color principal (#rrggbb)",
       "accent": "Color de acento (#rrggbb)",
@@ -12057,11 +12095,11 @@
     "failed": "No ha funcionado: {why}",
     "done": "Hecho.",
     "mail": {
-      "subject": "{firm} pide acceso a tu negocio en ScaleX",
-      "intro": "{firm} quiere trabajar con {business} en ScaleX y pide permiso para lo siguiente en tu negocio:",
-      "open": "Para decir que sí, abre este enlace. No necesitas una cuenta antes:",
-      "after": "Puedes retirar el permiso cuando quieras, con un toque, y verás todo lo que hace la firma.",
-      "noAccount": "No necesitas una cuenta antes.",
+      "subject": "{firm} pide acceso a su negocio en ScaleX",
+      "intro": "{firm} quiere trabajar con {business} en ScaleX y pide permiso para lo siguiente en su negocio:",
+      "open": "Para decir que sí, abra este enlace. No necesita una cuenta antes:",
+      "after": "Puede retirar el permiso cuando quiera, con un toque, y verá todo lo que hace la firma.",
+      "noAccount": "No necesita una cuenta antes.",
       "button": "Ver la solicitud"
     },
     "nav": {
@@ -12140,19 +12178,19 @@
       "title": "Estudio de crecimiento"
     },
     "kicker": "Estudio de crecimiento",
-    "intro": "ScaleX hace vídeos sobre tus propios productos solo a partir de tus propias cifras. Cada briefing nombra las cifras en que se basa, cada archivo generado lleva la etiqueta de hecho con IA, y nada se publica sin tu sí.",
+    "intro": "ScaleX hace vídeos sobre sus propios productos solo a partir de sus propias cifras. Cada briefing nombra las cifras en que se basa, cada archivo generado lleva la etiqueta de hecho con IA, y nada se publica sin su sí.",
     "voice": {
-      "title": "Cómo describe ScaleX tu voz",
-      "none": "Aún no hay descripción. ScaleX la crea con tus propias frases, tu web y tus publicaciones.",
+      "title": "Cómo describe ScaleX su voz",
+      "none": "Aún no hay descripción. ScaleX la crea con sus propias frases, su web y sus publicaciones.",
       "build": "Crearla con lo que he dicho",
-      "draft": "Esta es la lectura de ScaleX. Corrígela o confírmala tal cual. Hasta entonces no se genera nada.",
+      "draft": "Esta es la lectura de ScaleX. Corríjala o confírmela tal cual. Hasta entonces no se genera nada.",
       "confirmed": "Confirmada. ScaleX escribe con esta voz.",
-      "edit": "Tus palabras",
+      "edit": "Sus palabras",
       "save": "Guardar mis palabras",
       "confirm": "Está bien así"
     },
     "opps": {
-      "title": "Lo que tus cifras dicen que promociones",
+      "title": "Lo que sus cifras sugieren promocionar",
       "none": "Aún no hay oportunidad: ScaleX necesita antes algunas cifras medidas.",
       "figures": "Cifras en que se basa: {count}",
       "subject": "Qué promocionar",
@@ -12179,7 +12217,7 @@
       "line": "{description}: {have} de {need}"
     },
     "assets": {
-      "title": "Tus fotos y clips",
+      "title": "Sus fotos y clips",
       "none": "Aún no hay nada.",
       "line": "{description} · grabado por {shotBy} · usado {uses} veces",
       "person": "aparece una persona",
@@ -12262,18 +12300,18 @@
       "by": "decidir antes del {date}"
     },
     "live": {
-      "label": "En tu web · en directo",
+      "label": "En su web · en directo",
       "people": "{count, plural, one {# persona} many {# personas} other {# personas}}",
       "since": "desde las {time}",
       "lastRead": "última lectura {time}",
       "window": "{minutes} min",
       "windowGroup": "Periodo",
-      "notConnected": "Conecta Google Analytics y esta línea empezará a moverse.",
-      "paused": "Tu conexión con Google Analytics está en pausa, así que no se lee nada.",
+      "notConnected": "Conecte Google Analytics y esta línea empezará a moverse.",
+      "paused": "Su conexión con Google Analytics está en pausa, así que no se lee nada.",
       "unavailable": "Google Analytics no ha respondido. Lo intento de nuevo en medio minuto.",
       "connect": "Conectar",
-      "summary": "Ahora hay {now} en tu web; a las {time}, {base}.",
-      "caption": "Personas en tu web, minuto a minuto",
+      "summary": "Ahora hay {now} en su web; a las {time}, {base}.",
+      "caption": "Personas en su web, minuto a minuto",
       "colTime": "Hora",
       "colPeople": "Personas"
     },
@@ -12296,7 +12334,7 @@
       "open": "Abrir"
     },
     "trend": {
-      "label": "Tus ventas",
+      "label": "Sus ventas",
       "market": "Ver el gráfico completo",
       "period": "Días mostrados",
       "days": "{count} d"
@@ -12899,27 +12937,27 @@
   "recon": {
     "kicker": "Primeros pasos",
     "title": "Leer mi negocio desde la web",
-    "lede": "¿Ya vendes? Indica tu web y otras páginas tuyas, como una ficha o un perfil social. ScaleX las lee y sugiere respuestas; marcas las correctas antes de que se guarde nada.",
-    "website": "Tu web",
-    "other": "Otra página tuya (opcional)",
+    "lede": "¿Ya vende? Indique su web y otras páginas suyas, como una ficha o un perfil social. ScaleX las lee y sugiere respuestas; marca las correctas antes de que se guarde nada.",
+    "website": "Su web",
+    "other": "Otra página suya (opcional)",
     "otherHint": "una ficha, una página de tienda o un perfil social",
     "read": "Leer mis páginas",
-    "reading": "Leyendo tus páginas…",
+    "reading": "Leyendo sus páginas…",
     "skip": "Prefiero responder las preguntas",
-    "promise": "Solo se leen las páginas que indicas y algunas estándar del mismo sitio (quiénes somos, envíos, preguntas frecuentes). No se guarda nada hasta que pulses Guardar.",
+    "promise": "Solo se leen las páginas que indica y algunas estándar del mismo sitio (quiénes somos, envíos, preguntas frecuentes). No se guarda nada hasta que pulse Guardar.",
     "found": "{count, plural, =0 {Aún nada que sugerir} one {# sugerencia} many {# sugerencias} other {# sugerencias}} de {pages, plural, one {# página} many {# páginas} other {# páginas}}",
-    "nothingRead": "No se ha podido leer ninguna de esas páginas. Revisa la dirección o responde las preguntas.",
-    "offers": "Lo que venden tus páginas",
+    "nothingRead": "No se ha podido leer ninguna de esas páginas. Revise la dirección o responda las preguntas.",
+    "offers": "Lo que venden sus páginas",
     "noPrice": "La página no muestra precio",
-    "otherCurrency": "La página lo marca en {currency}, así que el precio lo pones tú",
+    "otherCurrency": "La página lo marca en {currency}, así que el precio lo pone usted",
     "pagesSkipped": "Páginas que no se leyeron",
     "record": "{count, plural, one {Guardar la respuesta marcada} many {Guardar las # respuestas marcadas} other {Guardar las # respuestas marcadas}}",
     "recording": "Guardando…",
-    "recordNote": "Desmarca lo que no sea correcto. La entrevista solo pregunta lo que falta y puedes cambiar cualquier respuesta después.",
+    "recordNote": "Desmarque lo que no sea correcto. La entrevista solo pregunta lo que falta y puede cambiar cualquier respuesta después.",
     "recorded": "{count, plural, =0 {No se ha guardado nada} one {# respuesta guardada} many {# respuestas guardadas} other {# respuestas guardadas}}",
     "notRecorded": "{count, plural, one {# ya tenía respuesta o no aplica, así que se ha dejado igual.} many {# ya tenían respuesta o no aplican, así que se han dejado igual.} other {# ya tenían respuesta o no aplican, así que se han dejado igual.}}",
     "continue": "Seguir con la entrevista",
-    "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
+    "failed": "No ha funcionado. Inténtelo de nuevo en un momento.",
     "yes": "Sí",
     "no": "No",
     "addLink": "Añadir otra página",

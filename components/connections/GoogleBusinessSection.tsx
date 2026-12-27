@@ -15,7 +15,7 @@
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
-import { isGoogleReason } from "../../lib/google-business/reasons";
+import { GOOGLE_READ_OUTCOMES, isGoogleReason } from "../../lib/google-business/reasons";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -79,6 +79,7 @@ export function GoogleBusinessSection({
 }) {
   const { t, locale } = useCn("connections.google");
   const { t: tg } = useCn("reviews.google");
+  const { t: tr } = useCn("reviewsWords");
   const said = useSaid();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -106,6 +107,11 @@ export function GoogleBusinessSection({
   }, []);
 
   const c = view.connection;
+  /** How the last read went, in the reader's language: the server says it in English. */
+  const readWords = (words: string | null) => {
+    const outcome = Object.entries(GOOGLE_READ_OUTCOMES).find(([, said]) => said === words)?.[0];
+    return outcome === undefined ? words : tr(`googleRead.${outcome}`);
+  };
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
 
@@ -248,7 +254,9 @@ export function GoogleBusinessSection({
                   <dt>{t("fact.lastRead")}</dt>
                   <dd>
                     {view.last_read
-                      ? `${storedDay(view.last_read.at, locale)}${view.last_read.words ? ` · ${view.last_read.words}` : ""}`
+                      ? [storedDay(view.last_read.at, locale), readWords(view.last_read.words)]
+                          .filter((p) => p !== null)
+                          .join(" · ")
                       : t("fact.notYet")}
                   </dd>
                 </dl>
@@ -348,7 +356,8 @@ export function GoogleBusinessSection({
                       spellCheck={false}
                       value={typed}
                       onChange={(e) => setTyped(e.target.value)}
-                      disabled={leaving}
+                      // Locked, not disabled: a disabled field is left out of the form it submits.
+                      readOnly={leaving}
                     />
                   </label>
                   <button className="next" type="submit" disabled={leaving || !confirmed}>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { trFor } from "../../lib/i18n/server-tr";
+import { WAITING_FOR_LABEL } from "../../lib/content/candidates";
+import { adLibraryCoverage } from "../../lib/research/ad-library";
 import { NICHE_CAVEATS } from "../../lib/research/niche";
 import de from "../../messages/de-DE.json";
 import en from "../../messages/en.json";
@@ -28,6 +30,8 @@ import {
   videoTargets,
   caveatWord,
   citedWords,
+  nicheWhy,
+  videoWhy,
 } from "./studio-view";
 
 const group = {
@@ -113,6 +117,30 @@ describe("the creative studio's words", () => {
       expect(caveatWord(line, hu)).not.toBe(line);
     }
     expect(caveatWord("A line the server added", hu)).toBe("A line the server added");
+  });
+
+  it("reads why the Library wasn't read, and why no AI video is offered", () => {
+    const hu = trFor("hu-HU", "studio");
+    for (const country of ["US", null]) {
+      const c = adLibraryCoverage(country);
+      if (c.covered) throw new Error("not covered");
+      expect(nicheWhy(c.why)).toBe(c.why);
+      expect(nicheWhy(c.why, hu)).not.toBe(c.why);
+    }
+    expect(videoWhy(WAITING_FOR_LABEL)).toBe(WAITING_FOR_LABEL);
+    expect(videoWhy(WAITING_FOR_LABEL, hu, "hu-HU")).not.toBe(WAITING_FOR_LABEL);
+    expect(
+      videoWhy("I'm still watching the business until 2026-12-30, and propose nothing before then"),
+    ).toBe("I'm still watching the business until 30 Dec, and propose nothing before then");
+    expect(videoWhy("A line the server added", hu, "hu-HU")).toBe("A line the server added");
+  });
+
+  it("numbers a source once however often it is cited", () => {
+    const twice = [
+      { id: "F1", kind: "fact" },
+      { id: "F1", kind: "fact" },
+    ];
+    expect(citedWords(twice, [{ id: "F1" }])).toBe("Your profile (1)");
   });
 
   it("reads typed terms, at most two", () => {

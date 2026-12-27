@@ -40,20 +40,29 @@ export function channelWord(label: string, tr: Tr): string {
   return label;
 }
 
+/** What a plan calls an item about no one product (lib/content/plan.ts). */
+const WHOLE_BUSINESS = "the business itself";
+
 /**
  * An item's title without what ScaleX put round it: the channel, the kind and
  * the date stand beside it on every screen, in the reader's language.
  * "Film for instagram: Autumn menu", "Shot list: “Autumn menu”" and
- * "Autumn menu · instagram, 2026-10-22" are all "Autumn menu".
+ * "Autumn menu · instagram, 2026-10-22" are all "Autumn menu". With `tr` (over
+ * "content"), an item about no one product says so in the reader's language.
  */
-export function itemTitle(item: { title: string; channel_label: string }): string {
+export function itemTitle(item: { title: string; channel_label: string }, tr?: Tr): string {
   const base = item.title
     .replace(/^Film for [^—:]+?(?: — |: )/, "")
     .replace(/^Shot list(?: — |: )/, "")
     .replace(/(?:: video| \(video\))$/, "");
-  const tail = / (?:·|—) (.+?)(?:, \d{4}-\d{2}-\d{2})?$/.exec(base);
-  const bare = tail && tail[1] === item.channel_label ? base.slice(0, tail.index) : base;
-  return bare.replace(/^“([^“”]*)”$/, "$1").trim() || item.title;
+  // The last part only: a product's own name may hold the same mark.
+  const undated = base.replace(/, \d{4}-\d{2}-\d{2}$/, "");
+  const tail = [` · ${item.channel_label}`, ` — ${item.channel_label}`].find((t) =>
+    undated.endsWith(t),
+  );
+  const bare = tail ? undated.slice(0, -tail.length) : base;
+  const title = bare.replace(/^“([^“”]*)”$/, "$1").trim() || item.title;
+  return tr && title === WHOLE_BUSINESS ? tr("wholeBusiness") : title;
 }
 
 /** A disclosure label in the reader's language; `tr` is over "content.stored". Two said together are both read. */

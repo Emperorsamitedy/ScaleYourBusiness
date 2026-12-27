@@ -129,6 +129,12 @@ export function PhoneAlertsCard() {
     return { ok: res.ok, status: res.status, json };
   };
 
+  /** Why the server refused, in the reader's words: its own sentence is in English. */
+  const refusal = (status: number, action: "alerts.subscribe" | "alerts.remove_device"): string =>
+    status === 401
+      ? t("quiet.why.signIn")
+      : ((status === 403 ? role.why(action) : null) ?? t("ourSide"));
+
   const switchOn = async () => {
     if (!view?.public_key) return;
     setNote(null);
@@ -149,13 +155,17 @@ export function PhoneAlertsCard() {
         sub = null;
       }
       sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-      const { ok, json } = await post({
+      const { ok, status } = await post({
         action: "subscribe",
         subscription: sub.toJSON(),
         time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       });
       setNote(
-        ok ? t("switchedOn") : t("notSwitchedOn", { error: String(json.error ?? t("ourSide")) }),
+        ok
+          ? t("switchedOn")
+          : status === 422
+            ? t("refused")
+            : t("notSwitchedOn", { error: refusal(status, "alerts.subscribe") }),
       );
     } catch {
       setNote(t("refused"));
@@ -205,7 +215,9 @@ export function PhoneAlertsCard() {
   const remove = async (d: Device) => {
     setBusy(true);
     setNote(null);
-    const { ok, json } = await post({ action: "remove", id: d.id });
+    const { ok: done, status } = await post({ action: "remove", id: d.id });
+    // Not found: it was already removed, on another screen perhaps.
+    const ok = done || status === 404;
     if (ok && d.this_browser && "serviceWorker" in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
       await (await reg?.pushManager.getSubscription())?.unsubscribe();
@@ -213,7 +225,7 @@ export function PhoneAlertsCard() {
     setNote(
       ok
         ? t("removed", { device: d.label })
-        : t("notRemoved", { error: String(json.error ?? t("ourSide")) }),
+        : t("notRemoved", { error: refusal(status, "alerts.remove_device") }),
     );
     setBusy(false);
     await load();
@@ -222,12 +234,19 @@ export function PhoneAlertsCard() {
   const test = async () => {
     setBusy(true);
     setNote(null);
-    const { ok, json } = await post({ action: "test" });
-    const results = (json.results ?? []) as { label: string; words: string }[];
+    const { ok, status, json } = await post({ action: "test" });
+    const results = (json.results ?? []) as {
+      label: string;
+      result: "sent" | "gone" | "failed";
+    }[];
     setNote(
       ok
-        ? t("tested", { results: results.map((r) => `${r.label}, ${r.words}`).join("; ") })
-        : t("notTested", { error: String(json.error ?? t("ourSide")) }),
+        ? t("tested", {
+            results: results.map((r) => `${r.label}, ${t(`result.${r.result}`)}`).join("; "),
+          })
+        : t("notTested", {
+            error: status === 409 ? t("noDevice") : refusal(status, "alerts.subscribe"),
+          }),
     );
     setBusy(false);
     await load();

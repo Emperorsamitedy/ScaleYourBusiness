@@ -152,26 +152,44 @@ export function citedWords(
   tr: Tr = EN(),
   locale: AppLocale = "en",
 ): string {
+  const comma = locale === "zh-Hans" ? "、" : ", ";
   const kinds = new Map<string, string[]>();
   for (const c of cites) {
     const at = sources.findIndex((s) => s.id === c.id);
     const numbers = kinds.get(c.kind) ?? [];
-    if (at !== -1) numbers.push(countText(at + 1, locale));
+    const number = at === -1 ? null : countText(at + 1, locale);
+    if (number !== null && !numbers.includes(number)) numbers.push(number);
     kinds.set(c.kind, numbers);
   }
   return [...kinds]
     .map(([kind, numbers]) => {
       const source = sourceWord(kind, tr);
       return numbers.length > 0
-        ? tr("source.cited", { source, numbers: numbers.join(", ") })
+        ? tr("source.cited", { source, numbers: numbers.join(comma) })
         : source;
     })
-    .join(", ");
+    .join(comma);
 }
 
 /** One of the Ad Library's always-shown caveats in the reader's language; a line it doesn't know as it is. */
 export function caveatWord(line: string, tr: Tr = EN()): string {
   return readStored(line, "studio.niche.caveat", (k, v) => tr(`niche.caveat.${k}`, v));
+}
+
+/** Why the Ad Library wasn't read, in the reader's language; a sentence it doesn't know as it is. */
+export function nicheWhy(line: string, tr: Tr = EN()): string {
+  return readStored(line, "studio.niche.why", (k, v) => tr(`niche.why.${k}`, v));
+}
+
+/** Why AI video isn't offered for a shot list, or what a clip waits for, in the reader's language. */
+export function videoWhy(line: string, tr: Tr = EN(), locale: AppLocale = "en"): string {
+  return readStored(
+    line,
+    "studio.video.refusal",
+    (k, v) => tr(`video.refusal.${k}`, v),
+    (name, raw) =>
+      name === "day" && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? dayText(`${raw}T00:00:00Z`, locale) : raw,
+  );
 }
 
 /** What an ad's format is called on screen (English; the catalogue's `format.<code>`). */
@@ -186,7 +204,7 @@ export function formatWord(format: string, tr: Tr = EN()): string {
   return format in FORMAT_WORD ? tr(`format.${format}`) : format;
 }
 
-/** The outcome of a research click, in a sentence. `why` is the server's own words. */
+/** The outcome of a research click, in a sentence. `why` is the server's own words, read in the reader's language. */
 export function researchNotice(
   r: { status: string; why: string | null; fresh: boolean },
   tr: Tr = EN(),
@@ -194,7 +212,7 @@ export function researchNotice(
   if (r.status === "read") {
     return r.fresh ? tr("notice.readNow") : tr("notice.stillFresh");
   }
-  return r.why ?? tr("error.generic");
+  return r.why === null ? tr("error.generic") : nicheWhy(r.why, tr);
 }
 
 /* ── P6-03: AI video, three candidates per brief ── */

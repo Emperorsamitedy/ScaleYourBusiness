@@ -42,6 +42,7 @@ import { dayMonth, dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import { holidaysInStretch } from "../../lib/signals/view";
 import { holidaySource, leadHolidayLine } from "../signals/holiday-words";
 import { StockHistoryChart } from "../charts/StockHistoryChart";
+import { fullStop, listSep } from "../../lib/i18n/punctuation";
 import { DraftForm, Orders } from "./PurchaseOrders";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
@@ -50,10 +51,12 @@ import { useTr } from "../sheet/useTr";
 import type { StockWords } from "./stock-view";
 import {
   coverBars,
+  headline,
   itemStatus,
   lastsDays,
   lastsWords,
   leadText,
+  paceText,
   plainTitle,
   plainWhy,
   proposalWord,
@@ -156,7 +159,7 @@ function OrderItem({
           {tr("order.pace", {
             onHand: item.on_hand,
             day: dayMonth(item.as_of, locale),
-            perDay: num(Math.round(item.per_day), 0, locale),
+            perDay: paceText(item.per_day, locale),
             sold: item.sold_recent,
             window: windowDays,
           })}{" "}
@@ -407,6 +410,7 @@ function SlowCard({
   proposed: string | null;
 }) {
   const words = useStockWords();
+  const sentences = useTr("stockWords");
   const { tr, locale } = words;
   const slow = view.slow ?? [];
   const tied = (view.totals ?? []).filter((t) => t.cash_tied_minor > 0);
@@ -427,9 +431,14 @@ function SlowCard({
   return (
     <SheetCard
       className="st-card"
-      title={tr("slow.plainTitle", {
-        amount: tied.map((t) => moneyText(t.cash_tied_minor, t.currency, locale)).join(" + "),
-      })}
+      // With no cost on record there is no amount to say: how many aren't selling, instead.
+      title={
+        tied.length === 0
+          ? headline(view, sentences)
+          : tr("slow.plainTitle", {
+              amount: tied.map((t) => moneyText(t.cash_tied_minor, t.currency, locale)).join(" + "),
+            })
+      }
     >
       <p className="st-src-line">{tr("slow.plainSrc")}</p>
       <div className="st-tiles">
@@ -575,14 +584,22 @@ function HowFold({ view }: { view: StockView }) {
             {anyHoliday && <li>{holidaySource(outside, signals.tr, signals.locale)}</li>}
             {cover.items.map((i) => (
               <li key={i.key}>
-                <b>{i.name}</b> {i.sell_through} {leadText(i, words)}.{i.why && <> {i.why}</>}
+                <b>{i.name}</b> {i.sell_through} {leadText(i, words)}
+                {fullStop(locale)}
+                {i.why && <> {i.why}</>}
                 {i.reorder && (
                   <>
                     {" "}
                     {i.reorder.arithmetic} {i.reorder.cost_arithmetic}
                   </>
                 )}
-                {i.assumed.length > 0 && <> {i.assumed.join("; ")}.</>}
+                {i.assumed.length > 0 && (
+                  <>
+                    {" "}
+                    {i.assumed.join(listSep(locale))}
+                    {fullStop(locale)}
+                  </>
+                )}
               </li>
             ))}
           </>
@@ -599,7 +616,8 @@ function HowFold({ view }: { view: StockView }) {
         )}
         {(view.slow ?? []).map((s) => (
           <li key={s.key}>
-            <b>{s.name}</b> {s.why}.{" "}
+            <b>{s.name}</b> {s.why}
+            {fullStop(locale)}{" "}
             {s.options
               .filter((o) => o.unavailable === null)
               .map((o) => `${o.label}: ${o.arithmetic}`)

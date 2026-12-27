@@ -127,11 +127,39 @@ const EVERYDAY: Readonly<Record<string, readonly string[]>> = {
     "Inglaterra",
     "Соединённое Королевство",
     "Англия",
+    "U.K.",
+    // Its parts, as the English list above holds them.
+    "Skócia",
+    "Schottland",
+    "Escocia",
+    "Écosse",
+    "Шотландия",
+    "Gales",
+    "Pays de Galles",
+    "Уэльс",
+    "Észak-Írország",
+    "Nordirland",
+    "Irlanda del Norte",
+    "Irlande du Nord",
+    "Северная Ирландия",
   ],
-  US: ["EEUU", "EE. UU.", "США"],
+  US: [
+    "EEUU",
+    "EE. UU.",
+    "США",
+    "U.S.",
+    "U.S.A.",
+    "Amerikai Egyesült Államok",
+    "Vereinigte Staaten von Amerika",
+    "Estados Unidos de América",
+    "États-Unis d'Amérique",
+    "Соединённые Штаты Америки",
+  ],
   CZ: ["Tschechische Republik", "République tchèque", "República Checa"],
   NL: ["Holanda", "Hollande", "Голландия"],
   KR: ["Южная Корея"],
+  RU: ["Российская Федерация"],
+  ZA: ["Dél-Afrika"],
 };
 
 /** A name as it is compared: small letters, no accents ("Nemetorszag"), no punctuation. */
@@ -184,8 +212,11 @@ function namedCode(text: string): string | null {
   return code !== null && (code in SINGLE_ZONE || code in MULTI_ZONE) ? code : null;
 }
 
-/** Between two countries in a list, in the app's languages ("和" but not the one in "共和国"). */
-const BETWEEN = /[,;/\n、，；与]|和(?!国)|\s+(?:and|és|es|meg|und|y|et|и)\s+|\s*&\s*/iu;
+/**
+ * Between two countries in a list, in the app's languages: Spanish "y" is "e"
+ * before an i ("Francia e Italia"), and "和" isn't the one in "共和国".
+ */
+const BETWEEN = /[,;/\n、，；与]|和(?!国)|\s+(?:and|és|es|meg|und|y|e|et|и)\s+|\s*&\s*/iu;
 
 /**
  * Pure: the countries in an owner's list ("United States, Canada", "US and
@@ -212,6 +243,8 @@ export function countryList(raw: string): { codes: string[]; unread: string[] } 
 export function countryCode(raw: string): string | null {
   const text = normCountry(raw);
   if (text === "") return null;
+  // "No" is an answer in English and Spanish; Norway's code is written "NO".
+  if (text === "no" && raw.trim() !== "NO") return null;
   for (const [code, entry] of Object.entries(SINGLE_ZONE)) {
     if (text === code.toLowerCase() || entry.names.includes(text)) return code;
   }

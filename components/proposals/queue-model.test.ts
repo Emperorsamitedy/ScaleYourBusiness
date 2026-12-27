@@ -321,15 +321,15 @@ describe("the design's derived lines — only from the action's own data", () =>
     );
     expect(
       consequence({ summary: "x", detail: { platform: "instagram", publish_at: "2026-10-20" } }),
-    ).toBe("Publish to instagram");
+    ).toBe("Publish to Instagram");
     expect(consequence({ summary: "x", detail: { contact_ids: [] } })).toBe("Approve");
     expect(consequence({ summary: "x" })).toBe("Approve");
   });
 
-  it("names the origin, and falls back to the raw ref", () => {
+  it("names the origin, and says nothing rather than print a raw ref", () => {
     expect(originWord("report:abc:rec:0")).toBe("report recommendation 1");
     expect(originWord("ads:1200:pause:2026-10")).toBe("the ad review");
-    expect(originWord("mystery:1")).toBe("mystery:1");
+    expect(originWord("mystery:1")).toBeNull();
     expect(originWord(null)).toBeNull();
   });
 
@@ -351,7 +351,7 @@ describe("evidenceLines — source and basis from the record", () => {
     );
     expect(lines[0]).toEqual({
       statement: "Average order €67.40",
-      source: "measured · economics.aov",
+      source: "measured · aov",
       basis: "OBSERVED",
       leansHard: true,
     });
@@ -360,7 +360,7 @@ describe("evidenceLines — source and basis from the record", () => {
 
   it("a named field with no current record is NOT RECORDED, never a guess", () => {
     const [line] = evidenceLines([{ statement: "x", source_field: "a.b" }], {});
-    expect(line).toMatchObject({ source: "a.b", basis: "NOT RECORDED" });
+    expect(line).toMatchObject({ source: "b", basis: "NOT RECORDED" });
     const [gap] = evidenceLines([{ statement: "x", source_field: "a.b" }], {
       "a.b": { status: "unknown", source_kind: "owner_input" },
     });

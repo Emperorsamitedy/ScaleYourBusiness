@@ -647,7 +647,11 @@ function ChangeSheet({
           </div>
         </>
       ) : (
-        d.preview_note && <p className="st-note">{d.preview_note}</p>
+        d.preview_note && (
+          <div className="st-platform">
+            <p className="st-note">{d.preview_note}</p>
+          </div>
+        )
       )}
 
       <div className="st-changes st-say">
