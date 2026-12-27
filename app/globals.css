@@ -327,6 +327,12 @@ input[type="number"].field::-webkit-inner-spin-button {
   grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
   gap: 8px;
 }
+/* Long Hungarian, German and Russian words need the width: at 136px they broke mid-word. */
+@media (min-width: 700px) {
+  .opts.many {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
 
 /* file / entity interim controls */
 
