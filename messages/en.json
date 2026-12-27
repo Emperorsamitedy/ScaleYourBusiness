@@ -1641,7 +1641,8 @@
           "noAnswer": "there was no answer"
         },
         "whose": "They hold for the whole business: every phone with notifications on, on the business’s own clock ({zone}). What waited arrives within the hour after.",
-        "same": "Choose the same time twice for no quiet hours."
+        "same": "Choose the same time twice for no quiet hours.",
+        "half": "Not saved yet: leave at least two hours when notifications can come. Change the other time too."
       }
     },
     "moved": "The weekly summary, phone notifications and modules are in <a>Settings</a>.",

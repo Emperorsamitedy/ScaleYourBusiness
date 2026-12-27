@@ -1641,7 +1641,8 @@
           "noAnswer": "aucune réponse n’est arrivée"
         },
         "whose": "Elles valent pour toute l’entreprise : chaque téléphone où les notifications sont activées, à l’heure de l’entreprise ({zone}). Ce qui attendait arrive dans l’heure qui suit.",
-        "same": "Choisissez deux fois la même heure pour ne pas avoir d’heures de silence."
+        "same": "Choisissez deux fois la même heure pour ne pas avoir d’heures de silence.",
+        "half": "Pas encore enregistré : laissez au moins deux heures où les notifications peuvent arriver. Changez aussi l’autre heure."
       }
     },
     "moved": "Le résumé hebdomadaire, les notifications sur téléphone et les modules sont dans <a>Réglages</a>.",

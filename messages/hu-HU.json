@@ -1641,7 +1641,8 @@
           "noAnswer": "nem érkezett válasz"
         },
         "whose": "Az egész vállalkozásra érvényes: minden telefonra, amelyen be van kapcsolva az értesítés, a vállalkozás órája szerint ({zone}). Ami addig várt, a csend vége utáni órában érkezik meg.",
-        "same": "Ha kétszer ugyanazt az időpontot választja, nincs csendes időszak."
+        "same": "Ha kétszer ugyanazt az időpontot választja, nincs csendes időszak.",
+        "half": "Még nincs elmentve: hagyjon legalább két órát, amikor jöhet értesítés. Módosítsa a másik időpontot is."
       }
     },
     "moved": "A heti összefoglaló, a telefonos értesítések és a modulok itt vannak: <a>Beállítások</a>.",

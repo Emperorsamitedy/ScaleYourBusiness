@@ -1802,7 +1802,8 @@
           "noAnswer": "no ha llegado respuesta"
         },
         "whose": "Valen para todo el negocio: para cada móvil con notificaciones activadas, según el reloj del negocio ({zone}). Lo que esperaba llega en la hora siguiente.",
-        "same": "Elija dos veces la misma hora si no quiere horas de silencio."
+        "same": "Elija dos veces la misma hora si no quiere horas de silencio.",
+        "half": "Aún no se ha guardado: deje al menos dos horas en las que puedan llegar notificaciones. Cambie también la otra hora."
       }
     },
     "moved": "El resumen semanal, las notificaciones en el móvil y los módulos están en <a>Ajustes</a>.",

@@ -25,8 +25,11 @@ export function zoneText(zone: string, locale: AppLocale): string {
   }
 }
 
-/** `unclear`: no answer came back, and the hours could not be read again. */
-export type QuietSaved = "idle" | "saving" | "saved" | "failed" | "unclear";
+/**
+ * `unclear`: no answer came back, and the hours could not be read again.
+ * `half`: not sent, because the other time has to change first.
+ */
+export type QuietSaved = "idle" | "saving" | "saved" | "half" | "failed" | "unclear";
 
 export function QuietHoursForm({
   quiet,
@@ -77,9 +80,9 @@ export function QuietHoursForm({
           {saved === "saved" && t("saved")}
         </span>
       </div>
-      {(saved === "failed" || saved === "unclear") && (
+      {(saved === "half" || saved === "failed" || saved === "unclear") && (
         <p className="wt-why wt-quiet-failed" role="alert">
-          {saved === "failed" ? t("failed", { error: error ?? "" }) : t("unclear")}
+          {saved === "failed" ? t("failed", { error: error ?? "" }) : t(saved)}
         </p>
       )}
       <p className="wt-why" id={about}>

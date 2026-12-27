@@ -1641,7 +1641,8 @@
           "noAnswer": "es kam keine Antwort"
         },
         "whose": "Die Zeiten gelten für das ganze Unternehmen: für jedes Handy mit eingeschalteten Benachrichtigungen, nach der Uhr des Unternehmens ({zone}). Was gewartet hat, kommt innerhalb der Stunde danach.",
-        "same": "Zweimal dieselbe Uhrzeit heißt: keine Ruhezeit."
+        "same": "Zweimal dieselbe Uhrzeit heißt: keine Ruhezeit.",
+        "half": "Noch nicht gespeichert: Lassen Sie mindestens zwei Stunden, in denen Benachrichtigungen kommen dürfen. Ändern Sie auch die andere Uhrzeit."
       }
     },
     "moved": "Die wöchentliche Zusammenfassung, die Handy-Benachrichtigungen und die Module finden Sie unter <a>Einstellungen</a>.",

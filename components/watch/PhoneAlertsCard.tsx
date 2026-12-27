@@ -17,14 +17,14 @@ import { useTranslations } from "next-intl";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { QuietHours } from "../../lib/push/quiet-hours";
-import { DEFAULT_QUIET, hasQuiet, hourText } from "../../lib/push/quiet-hours";
+import { DEFAULT_QUIET, hasQuiet, hourText, leavesRoom } from "../../lib/push/quiet-hours";
 import { useRole } from "../auth/RoleContext";
 import { SheetCard } from "../sheet/PageHead";
 import { WhyFold } from "../report/WhyFold";
 import { useAppLocale } from "../sheet/useTr";
 import type { QuietSaved } from "./QuietHoursForm";
 import { QuietHoursForm } from "./QuietHoursForm";
-import { saveQuietHours } from "./quiet-save";
+import { afterSave, saveQuietHours } from "./quiet-save";
 
 interface Device {
   id: string;
@@ -169,7 +169,8 @@ export function PhoneAlertsCard() {
    * Saved at once. Choices made quickly go one after the other, so the last
    * one is what the server keeps; one already overtaken is not sent. When it
    * isn't saved, the card goes back to the hours that are really in force;
-   * when nobody can say (./quiet-save), it keeps the choice and says so.
+   * when nobody can say, or the other time has to change first
+   * (./quiet-save), it keeps the choice and says so.
    */
   const saveQuiet = (next: QuietHours) => {
     const mine = ++saves.current.latest;
@@ -187,13 +188,13 @@ export function PhoneAlertsCard() {
           return res.ok ? (((await res.json()) as PushView).quiet ?? null) : null;
         },
       );
-      const now = answer.state === "saved" ? next : answer.state === "failed" ? answer.quiet : null;
-      if (now) {
-        const { from, until } = now;
+      const after = afterSave(next, answer);
+      if (after.inForce) {
+        const { from, until } = after.inForce;
         setView((v) => (v?.quiet ? { ...v, quiet: { ...v.quiet, from, until } } : v));
       }
       if (overtaken()) return;
-      if (answer.state !== "unclear") setChosen(null);
+      setChosen(after.chosen);
       setSaved(answer.state);
       if (answer.state === "failed") {
         setSaveError(answer.why === "ourSide" ? t("ourSide") : t(`quiet.why.${answer.why}`));
@@ -249,13 +250,16 @@ export function PhoneAlertsCard() {
               : null;
   const canSwitch = view.signed_in && view.configured && where === "ok" && !mine;
 
-  const quiet = chosen ?? view.quiet ?? DEFAULT_QUIET;
+  const inForce = view.quiet ?? DEFAULT_QUIET;
+  const quiet = chosen ?? inForce;
+  // A half-made pair is only in the lists: the sentence keeps to the hours that hold.
+  const told = leavesRoom(quiet) ? quiet : inForce;
 
   return (
     <SheetCard title={t("label")}>
       <p className="wt-why">
-        {hasQuiet(quiet)
-          ? t("lede", { from: hourText(quiet.from), to: hourText(quiet.until) })
+        {hasQuiet(told)
+          ? t("lede", { from: hourText(told.from), to: hourText(told.until) })
           : t("ledeAnyHour")}
       </p>
       {status && <p className="wt-why">{status}</p>}
