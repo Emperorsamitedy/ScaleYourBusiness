@@ -99,6 +99,7 @@ import type {
   MarketingState,
   MarketingStatesRead,
   Observation,
+  PricedItem,
   Provider,
   PullPage,
   StockRead,
@@ -211,6 +212,29 @@ export const SHOPIFY_QUERIES = {
       id
       title
       status
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}`,
+  /** Fifty at a time: each product's price range is three more objects against the query's cost. */
+  priced_products: `query PricedProducts($after: String) {
+  products(first: 50, after: $after) {
+    nodes {
+      id
+      title
+      status
+      priceRangeV2 {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+        maxVariantPrice {
+          amount
+        }
+      }
     }
     pageInfo {
       hasNextPage
@@ -864,6 +888,40 @@ export interface ShopifyStockProduct {
   truncated: boolean;
 }
 
+/** Pure: one product with its price range; a price that isn't clear is left out (TASKS-TEDI 50). */
+export function parsePricedProduct(value: unknown): PricedItem {
+  const p = value as {
+    id?: unknown;
+    title?: unknown;
+    status?: unknown;
+    priceRangeV2?: {
+      minVariantPrice?: { amount?: unknown; currencyCode?: unknown };
+      maxVariantPrice?: { amount?: unknown };
+    } | null;
+  } | null;
+  if (!p || typeof p.id !== "string" || typeof p.title !== "string") {
+    throw new ProviderError("shopify: a product is missing its id or title");
+  }
+  const min = p.priceRangeV2?.minVariantPrice;
+  const max = p.priceRangeV2?.maxVariantPrice?.amount;
+  let price: PricedItem["price"] = null;
+  if (typeof min?.amount === "string" && typeof min.currencyCode === "string") {
+    try {
+      const minor = decimalToMinor(min.amount, min.currencyCode);
+      if (minor > 0) price = { amount_minor: minor, currency: min.currencyCode };
+    } catch (error) {
+      if (!(error instanceof DecimalError)) throw error;
+    }
+  }
+  return {
+    ref: p.id,
+    title: p.title,
+    status: typeof p.status === "string" ? p.status : null,
+    price,
+    from: price !== null && typeof max === "string" && Number(max) !== Number(min?.amount),
+  };
+}
+
 export function parseStockProduct(value: unknown): ShopifyStockProduct {
   const p = value as { id?: unknown; title?: unknown; variants?: unknown } | null;
   if (!p || typeof p.id !== "string" || typeof p.title !== "string") {
@@ -1272,6 +1330,20 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
         after = products.endCursor;
       }
       throw new ProviderError("shopify: more products than one listing reads");
+    },
+
+    async listPriced(secret, _hint, max): Promise<PricedItem[]> {
+      const cred = parseShopifyCredential(secret);
+      const out: PricedItem[] = [];
+      let after: string | null = null;
+      while (out.length < max) {
+        const data = await graphql(ctx, cred, "priced_products", { after });
+        const products = parseConnection(data["products"], "products");
+        out.push(...products.nodes.map(parsePricedProduct));
+        if (!products.hasNextPage || products.nodes.length === 0) break;
+        after = products.endCursor;
+      }
+      return out.slice(0, max);
     },
 
     async readStock(secret, now): Promise<StockRead> {

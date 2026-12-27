@@ -826,6 +826,19 @@ function metaGroup(env: ReadinessEnv): ReadinessGroup {
             "It isn't set, so attaching a render to a content item fails. Create a Blob store and paste its read-write token.",
             LINKS.vercelBlob,
           ),
+      has(env, "PRIVATE_BLOB_READ_WRITE_TOKEN")
+        ? item(
+            "PRIVATE_BLOB_READ_WRITE_TOKEN",
+            "ready",
+            "It's set, so the interview takes files and keeps them in private storage.",
+            LINKS.vercelBlob,
+          )
+        : item(
+            "PRIVATE_BLOB_READ_WRITE_TOKEN",
+            "missing",
+            "It isn't set, so the interview says files can't be added yet. Create a second Blob store, choose Private, and paste its read-write token.",
+            LINKS.vercelBlob,
+          ),
     ],
   };
 }

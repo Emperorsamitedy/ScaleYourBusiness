@@ -83,6 +83,9 @@ import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldRecordRow } from "../profile/field-codec";
 import type { SnapshotEntity } from "../profile/snapshot";
 import { sectionOfFieldKey } from "../profile/sections";
+import { addReadProducts } from "../site-products/products";
+import { filesAnswer } from "../uploads/files";
+import { fileCountWords } from "../uploads/kinds";
 import { currentRecordsView, liveReadingOf } from "./live-reading";
 import { vocabularyCodes } from "../vocab/validate";
 import type { EntityFieldSpec } from "./entities";
@@ -137,6 +140,7 @@ export type IntakeErrorCode =
   | "no_answer_to_reopen"
   | "rows_range"
   | "not_entity"
+  | "read_gone"
   | "unknown_field"
   | "finding_not_open"
   | "invalid";
@@ -1239,6 +1243,22 @@ function settle(
   return { status: "answered", value: coerced.value, basis, note: from(basisNote(basis)), display };
 }
 
+/**
+ * The answer to a file question is the files this business has saved, never a
+ * list the browser sends (TASKS-TEDI 49). None saved is not an answer.
+ */
+async function settleFiles(profileId: string): Promise<Settled> {
+  const files = await filesAnswer(profileId);
+  if (files === null) throw new IntakeError("no file has been saved yet", 422, "needs_answer");
+  return {
+    status: "answered",
+    value: files,
+    basis: "stated",
+    note: null,
+    display: fileCountWords(files) ?? "",
+  };
+}
+
 /** Record an answer (typed value, explicit unknown, or skip) and advance. */
 export async function submitAnswer(
   accountId: string,
@@ -1379,14 +1399,17 @@ export async function recordAnswer(
   const options = await optionsFor(profileId, spec, words, question.id);
   const at = isoDateTime(new Date().toISOString());
 
-  const settled = settle(
-    spec,
-    action,
-    options,
-    currency,
-    view.byKey.get(question.writes_to)?.status,
-    opts.note,
-  );
+  const settled =
+    spec.type === "file" && action.kind === "value"
+      ? await settleFiles(profileId)
+      : settle(
+          spec,
+          action,
+          options,
+          currency,
+          view.byKey.get(question.writes_to)?.status,
+          opts.note,
+        );
   const { value, basis, note, display } = settled;
   const derived = settled.status === "answered" ? opts.derived : undefined;
   const status: FieldStatus = derived ? "inferred" : settled.status;
@@ -1473,9 +1496,15 @@ export async function submitEntities(
   preferSection?: ProfileSection,
   locale: AppLocale = "en",
   /** note is server-only (recon R1), never from the wire; since: as in submitAnswer. */
-  opts: { note?: string; since?: string | undefined } = {},
+  opts: {
+    note?: string;
+    since?: string | undefined;
+    /** Ticked from a reading of the business's site (TASKS-TEDI 50), with or without typed rows. */
+    products?: { read_id?: unknown; picks?: unknown } | undefined;
+  } = {},
 ): Promise<AnswerResponse> {
-  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
+  const fromSite = opts.products;
+  if (!Array.isArray(rows) || rows.length < (fromSite ? 0 : 1) || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
       min: 1,
       max: 20,
@@ -1500,6 +1529,9 @@ export async function submitEntities(
   if (spec.type !== "entity_list" || !spec.entity_schema) {
     throw new IntakeError("not an entity question", 422, "not_entity");
   }
+  if (fromSite && spec.entity_schema !== "offer") {
+    throw new IntakeError("only products are read from a site", 422, "not_entity");
+  }
   const currency = await reportingCurrency(profileId);
   const fields = await loadEntityFields(
     spec.entity_schema,
@@ -1516,6 +1548,20 @@ export async function submitEntities(
       rows,
       currency,
       note: opts.note ?? null,
+      ...(fromSite
+        ? {
+            read: (typed: string[]) =>
+              addReadProducts({
+                profileId,
+                writesTo: question.writes_to,
+                readId: fromSite.read_id,
+                picks: fromSite.picks,
+                typed,
+                price: fields.find((f) => f.key === "price")?.input ?? null,
+                currency,
+              }),
+          }
+        : {}),
     });
     const chip: IntakeChip = {
       question_id: question.id,

@@ -42,6 +42,7 @@ import { LiveReading, Readiness } from "./LiveReading";
 import { Masthead } from "./Masthead";
 import { departMs } from "./motion";
 import { QuestionCard } from "./QuestionCard";
+import type { PickedProducts } from "./SiteProducts";
 import { ReconcilePanel } from "./ReconcilePanel";
 import { RecordSheet } from "./RecordSheet";
 import { Tape } from "./Tape";
@@ -399,15 +400,15 @@ export function IntakeStage({
   );
 
   const handleEntityRows = useCallback(
-    (rows: Record<string, unknown>[]): void => {
+    (rows: Record<string, unknown>[], products?: PickedProducts): void => {
       if (phase !== "answering" || !question) return;
       track({
         kind: "answer_recorded",
         question_id: bankId(question),
         ms_since_shown: shownAt.current ? Date.now() - shownAt.current : null,
-        meta: { rows: rows.length },
+        meta: { rows: rows.length + (products?.picks.length ?? 0) },
       });
-      void submit("PATCH", { question_id: question.id, rows });
+      void submit("PATCH", { question_id: question.id, rows, products });
     },
     [phase, question, submit, track],
   );

@@ -287,6 +287,14 @@ export interface ExternalItem {
   status: string | null;
 }
 
+/** A store's product with what it costs there (TASKS-TEDI 50). */
+export interface PricedItem extends ExternalItem {
+  /** Integer minor units (rule 1); null when the store gives no clear price. */
+  price: { amount_minor: number; currency: string } | null;
+  /** The lowest of several variants' prices. */
+  from: boolean;
+}
+
 /** A store's product, as the platform names it. */
 export type ExternalProduct = ExternalItem;
 
@@ -325,6 +333,15 @@ export interface Provider {
   pull(secret: string, cursor: string | null, now: Date, context?: PullContext): Promise<PullPage>;
   /** Stores only (P2-15): every product, for mapping to the owner's offers. */
   listProducts?(secret: string): Promise<ExternalItem[]>;
+  /**
+   * Stores only (TASKS-TEDI 50): the first `max` products with their prices,
+   * to offer for the interview's product list. `hint.currency` as in readStock.
+   */
+  listPriced?(
+    secret: string,
+    hint: { currency: string | null },
+    max: number,
+  ): Promise<PricedItem[]>;
   /** Analytics only (P2-18): the traffic channels seen, for mapping to the owner's channels. */
   listChannels?(secret: string): Promise<ExternalItem[]>;
   /**

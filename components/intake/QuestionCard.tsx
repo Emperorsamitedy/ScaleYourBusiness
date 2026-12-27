@@ -59,7 +59,6 @@ import { num } from "../sheet/num";
 import { DateControl } from "./controls/DateInput";
 import { EntityListControl } from "./controls/EntityList";
 import type { EntityRow } from "./controls/EntityList";
-import { FileStubControl } from "./controls/FileStub";
 import { LongTextControl } from "./controls/LongText";
 import { MoneyControl } from "./controls/Money";
 import { NumberControl } from "./controls/Number";
@@ -68,6 +67,9 @@ import type { RowSpec } from "./controls/Rows";
 import { TextControl } from "./controls/Text";
 import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
+import { FileUpload } from "./FileUpload";
+import type { PickedProducts } from "./SiteProducts";
+import { SiteProducts } from "./SiteProducts";
 import type { Filled } from "./understand";
 import { filledFrom, understand } from "./understand";
 import { partialDate } from "../../lib/i18n/format";
@@ -85,7 +87,7 @@ interface QuestionCardProps {
   leaving: boolean;
   serverError: string | null;
   onAnswer: (action: AnswerAction) => void;
-  onEntityRows: (rows: EntityRow[]) => void;
+  onEntityRows: (rows: EntityRow[], products?: PickedProducts) => void;
   onBack: (questionId: string) => void;
   onClearError: () => void;
   /** P0-87: first interaction with the control — the hesitation mark. */
@@ -157,6 +159,10 @@ export function QuestionCard({
   const [entityValid, setEntityValid] = useState(false);
   /** A row holds a figure that isn't settled: sending the list would drop it. */
   const [entityUnread, setEntityUnread] = useState(false);
+  /** Products found on the site, ticked and not added yet: Next would drop them. */
+  const [siteTicked, setSiteTicked] = useState(0);
+  /** Question 14.1: the files saved so far, and whether one is still on its way. */
+  const [files, setFiles] = useState({ saved: 0, busy: false });
   const [localError, setLocalError] = useState<string | null>(null);
   const [picked, setPicked] = useState<readonly string[]>([]);
   // What was read from the person's words, in the box again; `n` re-creates the box with it.
@@ -252,7 +258,16 @@ export function QuestionCard({
         setLocalError(tr("typed.unread"));
         return;
       }
+      if (siteTicked > 0) {
+        setLocalError(tr("site.waiting", { count: siteTicked }));
+        return;
+      }
       onEntityRows(entityRows);
+      return;
+    }
+    if (type === "file") {
+      // The saved files are the answer; the server lists them itself.
+      commit({ kind: "value", wire: null });
       return;
     }
     if (change.wire === null || change.wire === undefined) {
@@ -383,33 +398,53 @@ export function QuestionCard({
         return <DateControl key={filled?.n ?? 0} {...props} />;
       case "entity_list":
         return (
-          <EntityListControl
-            question={question}
-            onRowsChange={(next, unread) => {
-              setEntityRows(next);
-              setEntityUnread(unread);
-              setEntityValid(next.length > 0);
-              setLocalError(null);
-              onClearError();
-            }}
-            onRequestSubmit={() => record(draft)}
-          />
+          <>
+            {question.entity_schema === "offer" && (
+              <SiteProducts
+                currency={question.currency}
+                typed={(entityRows ?? []).map((r) => String(r.name ?? ""))}
+                busy={leaving}
+                onTicked={(count) => {
+                  setSiteTicked(count);
+                  setLocalError(null);
+                }}
+                onAdd={(products) => {
+                  if (entityUnread) setLocalError(tr("typed.unread"));
+                  else onEntityRows(entityRows ?? [], products);
+                }}
+              />
+            )}
+            <EntityListControl
+              question={question}
+              onRowsChange={(next, unread) => {
+                setEntityRows(next);
+                setEntityUnread(unread);
+                setEntityValid(next.length > 0);
+                setLocalError(null);
+                onClearError();
+              }}
+              onRequestSubmit={() => record(draft)}
+            />
+          </>
         );
       case "file":
-        return <FileStubControl question={question} />;
+        return <FileUpload labelledBy={labelId} onFiles={setFiles} />;
       default:
         return null;
     }
   })();
 
   const error = serverError ?? localError;
-  const needsNext = !(type === "single_select" || type === "boolean" || type === "file");
+  const needsNext =
+    type === "file" ? files.saved > 0 : !(type === "single_select" || type === "boolean");
   const nextDisabled =
     leaving ||
     reading ||
     (type === "entity_list"
       ? !entityValid
-      : (draft.wire === null || draft.wire === undefined) && (draft.raw ?? "").trim() === "");
+      : type === "file"
+        ? files.busy
+        : (draft.wire === null || draft.wire === undefined) && (draft.raw ?? "").trim() === "");
   const read = question.already_read;
   const readValue = read ? factValue(read, tr, locale) : null;
   const missingMark = type === "money" ? currencyMark(question.currency, locale) : null;

@@ -67,6 +67,8 @@ import type { LlmCallRecord } from "../llm/cost-log";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { modeInForce } from "../mode/service";
 import { buildFactSheet } from "../profile/factsheet";
+import { PRODUCTS_IN_PROMPT, isLeftOut, longProductList } from "../profile/product-lines";
+import { readSnapshot } from "../profile/snapshot";
 import type { ClassifyLlm } from "../proposals/generate";
 import { coerceKind, liveClassifyLlm } from "../proposals/generate";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -220,18 +222,28 @@ export function coerceIntent(text: string): Intent {
 export async function businessContext(profileId: string): Promise<string> {
   const sheet = await buildFactSheet(profileId);
   const lines: string[] = ["What the profile currently holds (source and confidence tracked):"];
+  const many = sheet.entities.filter((e) => e.spine === "offers").length > PRODUCTS_IN_PROMPT;
+  const products = longProductList(
+    many ? (await readSnapshot(sheet.snapshot_id)).facts : new Map<string, never>(),
+  );
   for (const section of sheet.sections) {
     for (const fact of section.facts) {
       if (fact.value === null) continue;
+      if (fact.key === "offers" && products.line !== null) {
+        lines.push(`- offers: ${products.total} products (${fact.status}, ${fact.source_kind})`);
+        continue;
+      }
       lines.push(`- ${fact.key}: ${fact.value} (${fact.status}, ${fact.source_kind})`);
     }
   }
   for (const entity of sheet.entities) {
+    if (isLeftOut(`${entity.id}.name`, products.left_out)) continue;
     for (const fact of entity.facts) {
       if (fact.value === null) continue;
       lines.push(`- ${fact.key}: ${fact.value} (${fact.status}, ${fact.source_kind})`);
     }
   }
+  if (products.line !== null) lines.push(`- products: ${products.line}`);
   const [report] = await db
     .select({ summary: diagnosisReports.summary, generated_at: diagnosisReports.generated_at })
     .from(diagnosisReports)

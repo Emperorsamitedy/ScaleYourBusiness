@@ -24,6 +24,8 @@ import { toDecimalString } from "@/lib/core/money";
 import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
+import { nameKey } from "@/lib/site-products/types";
+import { fileIdsOf } from "@/lib/uploads/kinds";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
 import { STEP_HREF } from "@/lib/journey/stage";
@@ -320,6 +322,11 @@ export function factValue(
     typeof v === "object" && v !== null ? (v as { entity_ids?: unknown }).entity_ids : null;
   if (Array.isArray(ids)) {
     const w = tr("fact.entityCount", { count: ids.length });
+    return { text: w, full: w, figure: false };
+  }
+  const fileIds = fileIdsOf(v);
+  if (fileIds !== null) {
+    const w = tr("files.count", { count: fileIds.length });
     return { text: w, full: w, figure: false };
   }
   // A date in the person's own writing, as precise as it is ("1 Mar 2019", "Mar 2019").
@@ -654,3 +661,15 @@ export function optionColumns(n: number): number {
 /** The closing card gives completeness as a word, never a percentage. */
 export const completenessWord = (overall: number): "good" | "moderate" | "low" =>
   overall >= 0.7 ? "good" : overall >= 0.4 ? "moderate" : "low";
+
+/** More choices than this are searched rather than looked over (controls/Find). */
+export const FIND_OVER = 20;
+
+/** Pure: the choices whose words hold every word typed, whatever its case or accents. */
+export function matching<T extends { label: string }>(all: readonly T[], typed: string): T[] {
+  const words = nameKey(typed).split(" ");
+  return all.filter((c) => {
+    const label = nameKey(c.label);
+    return words.every((w) => label.includes(w));
+  });
+}

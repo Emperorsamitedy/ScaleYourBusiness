@@ -15,7 +15,7 @@
 
 import type { Money } from "../core/money";
 import { minorUnitExponent, money } from "../core/money";
-import { stripHtml } from "../site/html-text";
+import { closedPart, stripHtml } from "../site/html-text";
 
 export type ExtractMethod = "jsonld" | "og" | "pattern" | "model";
 
@@ -177,10 +177,17 @@ const OFFER_TYPES = new Set(["Offer", "AggregateOffer"]);
 /** The JSON-LD blocks of a page, parsed; a block that doesn't parse is skipped. */
 export function jsonLdBlocks(html: string): unknown[] {
   const out: unknown[] = [];
-  const re =
-    /<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script\s*>/gi;
-  for (const m of html.matchAll(re)) {
-    const body = (m[1] ?? "")
+  const page = closedPart(html)[0];
+  const open = /<script\b[^>]*>/gi;
+  const close = /<\/script\s*>/gi;
+  for (let m = open.exec(page); m !== null; m = open.exec(page)) {
+    if (!/type\s*=\s*["']?application\/ld\+json/i.test(m[0])) continue;
+    close.lastIndex = open.lastIndex;
+    const end = close.exec(page);
+    if (end === null) break;
+    const block = page.slice(open.lastIndex, end.index);
+    open.lastIndex = close.lastIndex;
+    const body = block
       .replace(/^\s*<!--/, "")
       .replace(/-->\s*$/, "")
       .replace(/^\s*\/\/\s*<!\[CDATA\[/, "")

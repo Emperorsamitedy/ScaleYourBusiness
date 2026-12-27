@@ -145,6 +145,13 @@ MISSING.
   `GOOGLE_ADS_REDIRECT_URI`. Without the required ones the Google Ads card
   names exactly what is missing. The steps on Google's side are below.
 - Media storage: `BLOB_READ_WRITE_TOKEN`.
+- Files people give in the interview (question 14.1):
+  `PRIVATE_BLOB_READ_WRITE_TOKEN`. It is the token of a **second** Blob store,
+  made as **Private** (Vercel → Storage → Create → Blob → access: Private; a
+  store is public or private as a whole and can't be changed later). Connect
+  it to the project with the prefix `PRIVATE_BLOB`, or paste its read-write
+  token under that name. Without it the question says files can't be added
+  yet and can be skipped. The public store above is never used for them.
 - Meta: `META_APP_ID`, `META_APP_SECRET` and `META_OAUTH_REDIRECT_URI`.
   Keep `META_ACCESS_LEVEL=standard` until App Review.
 - Niche research: `META_AD_LIBRARY_TOKEN`.

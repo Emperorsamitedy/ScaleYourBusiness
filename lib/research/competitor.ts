@@ -71,6 +71,8 @@ export const RESEARCH_WORKLOADS = {
   bios: "research_bios",
   /** The advertising rules (specs/ad-restrictions-v1.md): which topics fit, and reading a country's page. */
   restrictions: "research_restrictions",
+  /** "Check on my website": one call, only for a site that declares no products (lib/site-products). */
+  products: "site_products",
 } as const;
 
 /**

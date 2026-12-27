@@ -4,6 +4,9 @@
 // `Authorization: Bearer ${CRON_SECRET}`. One batched Haiku call per
 // business with support enabled and enough open questions; a business
 // with fewer than FAQ_MIN_CLUSTER questions costs nothing.
+//
+// It also does the day's upkeep of the people's own files (TASKS-TEDI 49):
+// what was removed, or belonged to a deleted business, leaves storage.
 
 import { bearerMatches } from "../../../../lib/core/secret-compare";
 import { logSafeError } from "../../../../lib/core/log-safe";
@@ -11,6 +14,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "../../../../db";
 import { supportSettings } from "../../../../db/schema";
 import { clusterQuestions } from "../../../../lib/crm/faq";
+import { purgeFiles } from "../../../../lib/uploads/files";
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const secret = process.env.CRON_SECRET;
@@ -18,6 +22,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: "not found" }, { status: 404 });
   }
   try {
+    await purgeFiles().catch((error: unknown) => {
+      console.error(JSON.stringify({ event: "files_upkeep_failed", ...logSafeError(error) }));
+    });
     const rows = await db
       .select({ profile_id: supportSettings.profile_id, account_id: supportSettings.account_id })
       .from(supportSettings);

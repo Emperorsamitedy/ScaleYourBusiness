@@ -32,6 +32,7 @@ import {
   SHOPIFY_REREAD_DAYS,
   aggregateOrders,
   createShopifyProvider,
+  parsePricedProduct,
   parseShopifyCredential,
 } from "./providers/shopify";
 import type { FakeShopify, FakeShopifyOptions } from "./providers/shopify-fake";
@@ -204,6 +205,7 @@ describe("rule 9 — the connector can only read", () => {
     await provider.connect(FAKE_SHOPIFY_SECRET);
     await runToDone(provider);
     await provider.listProducts?.(FAKE_SHOPIFY_SECRET);
+    await provider.listPriced?.(FAKE_SHOPIFY_SECRET, { currency: null }, 500);
     await provider.readStock?.(FAKE_SHOPIFY_SECRET, NOW, { currency: null });
     await provider.readAbandonedCheckouts?.(FAKE_SHOPIFY_SECRET, NOW, 60);
 
@@ -231,12 +233,13 @@ describe("rule 9 — the connector can only read", () => {
     for (const method of methods) expect(['"POST"', "init.method"]).toContain(method);
   });
 
-  it("THE LIST: these documents and no others (idea 47 added abandoned_checkouts, I-47b its shoppers twin, review 2026-11-01 the re-check)", () => {
+  it("THE LIST: these documents and no others (idea 47 added abandoned_checkouts, I-47b its shoppers twin, review 2026-11-01 the re-check, TASKS-TEDI 50 the priced list)", () => {
     expect(Object.keys(SHOPIFY_QUERIES)).toEqual([
       "access_scopes",
       "orders",
       "order_line_items",
       "products",
+      "priced_products",
       "stock",
       "abandoned_checkouts",
       "abandoned_checkouts_shoppers",
@@ -569,5 +572,35 @@ describe("P2-15 — listing products", () => {
       title: "Product 1",
       status: "ACTIVE",
     });
+  });
+
+  it("TASKS-TEDI 50: with prices, no more than asked for", async () => {
+    const products = Array.from({ length: 120 }, (_, i) => ({
+      id: `gid://shopify/Product/${i + 1}`,
+      title: `Product ${i + 1}`,
+      status: "ACTIVE",
+    }));
+    const { provider } = shopify({ products });
+    const list = (max: number) =>
+      provider.listPriced!(FAKE_SHOPIFY_SECRET, { currency: null }, max);
+    expect(await list(70)).toHaveLength(70);
+    const all = await list(500);
+    expect(all).toHaveLength(120);
+    expect(all[0]).toMatchObject({ price: { amount_minor: 1050, currency: "EUR" }, from: true });
+    expect(all[1]).toMatchObject({ price: { amount_minor: 1150, currency: "EUR" }, from: false });
+  });
+
+  it("TASKS-TEDI 50: a price that isn't clear is left out, a nameless product refused", () => {
+    const priced = (amount: unknown, currencyCode: unknown) =>
+      parsePricedProduct({
+        id: "1",
+        title: "Mug",
+        priceRangeV2: { minVariantPrice: { amount, currencyCode }, maxVariantPrice: { amount } },
+      }).price;
+    expect(priced("12.5", "EUR")).toEqual({ amount_minor: 1250, currency: "EUR" });
+    expect(priced("0.0", "EUR")).toBeNull();
+    expect(priced("12.345", "EUR")).toBeNull();
+    expect(priced("12.5", undefined)).toBeNull();
+    expect(() => parsePricedProduct({ id: "1" })).toThrow(/missing/);
   });
 });

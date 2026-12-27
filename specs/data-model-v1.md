@@ -822,6 +822,7 @@ Starting values by source, adjusted by rules:
 | Owner input, precise (number, selection) | 0.75 |
 | Owner input, estimated ("roughly", "about") | 0.55 |
 | Inferred from other fields | min(inputs) × 0.9 |
+| Read from the business's own website and ticked by the owner (TASKS-TEDI 50) | 0.7 |
 | Web research on a competitor | 0.5 |
 | System default | 0.2 |
 
@@ -1254,6 +1255,10 @@ Grading runs on the weekly beat (`lib/forecasts/run.ts`, pure rules in `grade.ts
 The decision log is append-only. It serves three purposes at once: the learning corpus, the debugging trail, and the compliance record showing that a human approved every consequential action — which matters directly given GDPR Article 22 exposure on anything touching individuals.
 
 ---
+
+Uploaded files (TASKS-TEDI 49, migration 0137): question 14.1 writes `assets.uploads` as `Field<{ file_ids: string[] }>`, the files saved when it was answered; with none saved it is not answered, and "Skip" stays `skipped` (rule 5). `uploaded_files` holds one row a file (`profile_id`, the storage path ScaleX chose, name, type, size, `saved_at`); a row with no `saved_at` is an upload under way and is never shown. Types and sizes are in `lib/uploads/kinds.ts` and are checked again on what arrived, by content. Storage is private: a file is read only through `/api/intake/files/[id]`, by a signed-in person of that business. Deleting a row, or the business with it, puts its path in `uploaded_file_removals` by trigger, and the bytes are deleted from there at once or by the daily job. A grant to send can't be taken back, so the path stays there until an hour after it was given (`purge_after`, migration 0136) and what lands late goes too. What a business sends and takes back counts, three times over what it may keep, until the daily job has cleared it. A removal changes the row and the answer in one transaction.
+
+Products read from the business's own site (TASKS-TEDI 50, migration 0137): `product_reads` keeps one reading (`source` site or the shop connector, `url`, `products` as `{ items, beyond, rest, unsure }`, `read_at`, `used_at`, `running_until` while it is under way) while the owner looks it over. It is not a fact. "Add these" writes the ticked ones as `offers` rows in one transaction: a value left as read has source `web_research` with the product's page (or the shop's `connector`), `observed_at` the time of reading; a value the owner changed is `owner_input`. A reading can be added from once, within a day. The rules are in `specs/recon-v1.md`, "The product list".
 
 ## 12. Open decisions
 

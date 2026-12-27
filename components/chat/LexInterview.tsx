@@ -15,8 +15,8 @@
 //
 // Since 2026-11-20 nothing is sent to the form (the owner: "work on the
 // three things you said it doesn't do"): a date is typed here, a table is
-// built one row and one field at a time, and a file says what the form says,
-// since uploads are not open on either. The owner can ask from another part,
+// built one row and one field at a time, and files are given in the same
+// place as on the form (components/intake/FileUpload). The owner can ask from another part,
 // change an answer given in this sitting, and settle two answers that
 // disagree, all in the conversation.
 
@@ -47,6 +47,10 @@ import {
 } from "../intake/record";
 import { Explain } from "../intake/Explain";
 import { WhereToLook } from "../intake/WhereToLook";
+import { FileUpload } from "../intake/FileUpload";
+import type { PickedProducts } from "../intake/SiteProducts";
+import { SiteProducts } from "../intake/SiteProducts";
+import { FindChoice } from "../intake/controls/Find";
 import { filledFrom, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
@@ -249,45 +253,53 @@ function Answerer({
 
   if (kind === "choice") {
     return (
-      <div className="lxi-opts">
-        {choices.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className="ak-chip"
-            disabled={busy}
-            onClick={() => onAnswer(c.wire, c.label, false)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <FindChoice choices={choices}>
+        {(shown) => (
+          <div className="lxi-opts">
+            {shown.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className="ak-chip"
+                disabled={busy}
+                onClick={() => onAnswer(c.wire, c.label, false)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </FindChoice>
     );
   }
 
   if (kind === "many") {
     return (
       <>
-        <div className="lxi-opts">
-          {choices.map((c) => {
-            const on = picked.includes(c.id);
-            return (
-              <button
-                key={c.id}
-                type="button"
-                className={on ? "ak-chip on" : "ak-chip"}
-                aria-pressed={on}
-                disabled={busy}
-                onClick={() => {
-                  setHint(null);
-                  setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]));
-                }}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
+        <FindChoice choices={choices}>
+          {(shown) => (
+            <div className="lxi-opts">
+              {shown.map((c) => {
+                const on = picked.includes(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={on ? "ak-chip on" : "ak-chip"}
+                    aria-pressed={on}
+                    disabled={busy}
+                    onClick={() => {
+                      setHint(null);
+                      setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]));
+                    }}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </FindChoice>
         <p className="lxi-row">
           <button
             type="button"
@@ -356,6 +368,29 @@ function Answerer({
   );
 }
 
+/** Files, the form's own way of giving them; Next once at least one is saved. */
+function FilesAnswer({ busy, onDone }: { busy: boolean; onDone: (said: string) => void }) {
+  const { tr: it } = useTr("intake");
+  const [files, setFiles] = useState({ saved: 0, busy: false });
+  return (
+    <>
+      <FileUpload onFiles={setFiles} />
+      {files.saved > 0 && (
+        <p className="lxi-row">
+          <button
+            type="button"
+            className="act solid"
+            disabled={busy || files.busy}
+            onClick={() => onDone(it("files.count", { count: files.saved }))}
+          >
+            {it("question.next")}
+          </button>
+        </p>
+      )}
+    </>
+  );
+}
+
 /**
  * A table (what the business sells, its suppliers), built in the
  * conversation: Lex asks one row's fields one at a time, then whether there
@@ -376,7 +411,7 @@ export function RowsAnswer({
   kept?: RowsDraft | undefined;
   onDraft: (draft: RowsDraft) => void;
   /** The finished rows as the endpoint takes them, and their names for the conversation. */
-  onRows: (rows: Record<string, unknown>[], said: string) => void;
+  onRows: (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => void;
 }) {
   const { tr, locale } = useTr("chat");
   const { tr: it } = useTr("intake");
@@ -390,6 +425,9 @@ export function RowsAnswer({
   useEffect(() => {
     if (draft) keepDraft.current(draft);
   }, [draft]);
+  /** Products found on the site, ticked and not added yet, and whether that was said. */
+  const [siteTicked, setSiteTicked] = useState(0);
+  const [waiting, setWaiting] = useState(false);
 
   const say: RowSay = useMemo(
     () => ({
@@ -429,9 +467,29 @@ export function RowsAnswer({
   const isAnchor = asked?.key === plan.anchor.key && draft.editing === null;
   /** Left out is recorded as a skip, "not sure" as itself; both can be answered later. */
   const leave = (gap: CellGap) => setDraft((d) => (d ? fieldAnswered(d, plan, gapCell(gap)) : d));
+  const rowNames = draft.rows
+    .map((row) => rowWords([plan.anchor], row, say)[0] ?? "")
+    .filter((name) => name !== "");
 
   return (
     <div className="lxi-table">
+      {question.entity_schema === "offer" && (
+        // Out of the way while a row is half told: adding then would drop it.
+        <div hidden={Object.keys(draft.current ?? {}).length > 0}>
+          <SiteProducts
+            currency={question.currency}
+            typed={rowNames}
+            busy={busy}
+            onTicked={(count) => {
+              setSiteTicked(count);
+              setWaiting(false);
+            }}
+            onAdd={(products, count) =>
+              onRows(draft.rows, [...rowNames, it("site.added", { count })].join(", "), products)
+            }
+          />
+        </div>
+      )}
       {draft.rows.length > 0 && (
         <ol className="lxi-rows">
           {draft.rows.map((row, i) => (
@@ -550,18 +608,19 @@ export function RowsAnswer({
             type="button"
             className="act solid"
             disabled={busy || draft.rows.length === 0}
-            onClick={() =>
-              onRows(
-                draft.rows,
-                draft.rows
-                  .map((row) => rowWords([plan.anchor], row, say)[0] ?? "")
-                  .filter((name) => name !== "")
-                  .join(", "),
-              )
-            }
+            onClick={() => {
+              // Sent now, the ticked products above would be dropped without a word.
+              if (siteTicked > 0) setWaiting(true);
+              else onRows(draft.rows, rowNames.join(", "));
+            }}
           >
             {tr("interview.rowsDone")}
           </button>
+        </p>
+      )}
+      {waiting && (
+        <p className="lxi-hint" role="alert">
+          {it("site.waiting", { count: siteTicked })}
         </p>
       )}
     </div>
@@ -820,12 +879,12 @@ export function LexInterview({
     );
   };
 
-  const answerRows = (rows: Record<string, unknown>[], said: string) => {
+  const answerRows = (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => {
     if (!question) return;
     const q = question;
     void call<AnswerResponse>(
       "/api/intake",
-      json("PATCH", { question_id: q.id, rows }),
+      json("PATCH", { question_id: q.id, rows, products }),
       "error.record",
       (next) => {
         drafts.current.delete(q.id);
@@ -1018,13 +1077,11 @@ export function LexInterview({
               onRows={answerRows}
             />
           ) : kind === "file" ? (
-            // Uploads are not open on the form either: the same words, and the two answers below.
-            <>
-              <p className="lxi-meta">{it("question.fileStub")}</p>
-              <p className="lxi-meta cap1">
-                {question.allow_unknown ? it("question.fileUnknown") : it("question.fileSkip")}
-              </p>
-            </>
+            <FilesAnswer
+              key={question.id}
+              busy={busy}
+              onDone={(said) => answer({ kind: "value", wire: null }, said)}
+            />
           ) : kind === "form" ? (
             <p className="lxi-row">
               <span className="lxi-meta">{tr("interview.onForm")}</span>

@@ -37,6 +37,7 @@ import { ownerLanguageLine, withLanguage } from "../llm/language";
 import type { AppLocale } from "../i18n/locales";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { repr } from "../profile/factsheet";
+import { isLeftOut, longProductList } from "../profile/product-lines";
 import { openFindings } from "../validation/engine";
 
 // CLAUDE.md routing: Opus only for the diagnosis report. WHICH Opus is
@@ -352,12 +353,15 @@ export async function buildDiagnosisPrompt(
   }
 
   const factKeys = new Set(view.facts.keys());
+  const products = longProductList(view.facts);
   const lines = [...view.facts.entries()]
+    .filter(([key]) => !isLeftOut(key, products.left_out))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, field]) => factLine(key, field));
+  if (products.line !== null) lines.push(`offers: ${products.line}`);
 
   const user = [
-    `PROFILE (${lines.length} facts, completeness ${(completeness.overall * 100).toFixed(0)}%, ` +
+    `PROFILE (${view.facts.size} facts, completeness ${(completeness.overall * 100).toFixed(0)}%, ` +
       `known ${(completeness.known * 100).toFixed(0)}%):`,
     // S4: the facts the owner said they don't know, named, so a high
     // completeness never reads as "everything is known".

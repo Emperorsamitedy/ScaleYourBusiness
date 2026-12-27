@@ -56,7 +56,7 @@ export function openingRead({ ask, again }: InterviewStart): string | null {
  *   "amount"  an amount of money is typed, in the business's currency
  *   "date"    a date is typed the way the person writes it ("dec 23", "2026 december")
  *   "rows"    a table: one row at a time, one field of it at a time
- *   "file"    a file: uploads are not open yet, so it is skipped or not known
+ *   "file"    files, dropped or chosen (components/intake/FileUpload)
  *   "form"    a kind of question this conversation has no way to take yet:
  *             Lex gives the way to it on the form
  */

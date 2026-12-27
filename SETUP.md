@@ -165,6 +165,8 @@ While it is empty, SYB sends nothing to NAV.
       `TIKTOK_ADS_REDIRECT_URI`.
 - [ ] Media storage for generated images and video: `BLOB_READ_WRITE_TOKEN`
       (Vercel Blob).
+- [ ] Files people give in the interview: `PRIVATE_BLOB_READ_WRITE_TOKEN`,
+      from a second Vercel Blob store made as Private.
 - [ ] AI video (Higgsfield): `MEDIA_PROVIDER`, `HIGGSFIELD_API_KEY`,
       `HIGGSFIELD_API_SECRET`, `HIGGSFIELD_MODEL`,
       `HIGGSFIELD_MONTHLY_CAP_MINOR`, `HIGGSFIELD_USD_MICROS_PER_SECOND`.

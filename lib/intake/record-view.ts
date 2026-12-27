@@ -13,6 +13,7 @@
 import { displaySourceKind, measuredProvider } from "../connectors/measured";
 import { repr } from "../profile/factsheet";
 import type { FactWords } from "../bank/fact-words";
+import { fileCountWords } from "../uploads/kinds";
 import type { IntakeRecord, RecordFact } from "./types";
 import { isConfirmed } from "../core/source-ref";
 
@@ -40,8 +41,10 @@ export const ENTITY_KEY =
 const LISTED = new Set(["answered", "inferred", "unknown", "skipped"]);
 const VALUE_BEARING = new Set(["answered", "inferred"]);
 
-/** An entity marker ({ entity_ids: [...] }) reads as a count, not JSON. */
+/** An entity marker ({ entity_ids: [...] }) and a list of files read as a count, not JSON. */
 function textOf(value: unknown): string | null {
+  const files = fileCountWords(value);
+  if (files !== null) return files;
   if (
     typeof value === "object" &&
     value !== null &&
