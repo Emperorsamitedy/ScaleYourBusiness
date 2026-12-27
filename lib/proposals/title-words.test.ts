@@ -12,7 +12,7 @@ import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { englishPatterns } from "../i18n/stored";
 import { followUpSummary } from "../pipeline/followups";
-import { titleIn } from "./title-words";
+import { titleIn, withTitle } from "./title-words";
 
 const OTHERS = LOCALES.filter((l) => l !== "en");
 /** Intl writes no-break spaces; the assertions read plain ones. */
@@ -109,12 +109,12 @@ const TITLES: readonly [string, string, string][] = [
   [
     "calendarAhead",
     "Ahead of your busy weeks from 16 Nov: a 2-week content calendar: 6 pieces across 1 channel",
-    "A(z) nov. 16. napján induló forgalmas hetei előtt: 2 hetes tartalomnaptár, 6 tartalom 1 csatornán",
+    "A forgalmas hetei előtt (kezdetük: nov. 16.): 2 hetes tartalomnaptár, 6 tartalom 1 csatornán",
   ],
   [
     "calendarsAhead",
     "Ahead of your busy weeks from 16 Nov: a 2-week content calendar: 12 pieces across 2 channels",
-    "A(z) nov. 16. napján induló forgalmas hetei előtt: 2 hetes tartalomnaptár, 12 tartalom 2 csatornán",
+    "A forgalmas hetei előtt (kezdetük: nov. 16.): 2 hetes tartalomnaptár, 12 tartalom 2 csatornán",
   ],
   [
     "firstPosts",
@@ -204,27 +204,27 @@ const TITLES: readonly [string, string, string][] = [
   [
     "margin",
     "Review your prices and costs: your operating margin is 6.4 points under similar businesses'",
-    "Az árai és a költségei áttekintése: a működési árrése 6,4 ponttal elmarad a hasonló vállalkozásokétól",
+    "Az árak és a költségek áttekintése: a működési árrése 6,4 ponttal elmarad a hasonló vállalkozásokétól",
   ],
   [
     "poCancel",
     "Email Midland Clay to cancel purchase order PO-0007, sent on 2026-12-20",
-    "E-mail ide: Midland Clay, a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.)",
+    "PO-0007 számú megrendelés lemondása e-mailben, címzett: Midland Clay (elküldve: 2026. dec. 20.)",
   ],
   [
     "poReplace",
     "Email Midland Clay to cancel purchase order PO-0007, sent on 2026-12-20, to be replaced by a new order",
-    "E-mail ide: Midland Clay, a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.), amelyet új megrendelés vált fel",
+    "PO-0007 számú megrendelés lemondása e-mailben, címzett: Midland Clay (elküldve: 2026. dec. 20.). Helyette új megrendelés következik",
   ],
   [
     "poCancelUnnamed",
     "Email Your supplier to cancel purchase order PO-0007, sent on 2026-12-20",
-    "E-mail az Ön beszállítójának a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.)",
+    "PO-0007 számú megrendelés lemondása e-mailben az Ön beszállítójánál (elküldve: 2026. dec. 20.)",
   ],
   [
     "poReplaceUnnamed",
     "Email Your supplier to cancel purchase order PO-0007, sent on 2026-12-20, to be replaced by a new order",
-    "E-mail az Ön beszállítójának a(z) PO-0007 számú megrendelés lemondásáról (elküldve: 2026. dec. 20.), amelyet új megrendelés vált fel",
+    "PO-0007 számú megrendelés lemondása e-mailben az Ön beszállítójánál (elküldve: 2026. dec. 20.). Helyette új megrendelés következik",
   ],
   [
     "poSendUnnamed",
@@ -510,5 +510,29 @@ describe("the catalogue's English is what the code writes", () => {
     expect(hu(stored)).toBe("Elakadt üzlet utókövetése: ajánlat elküldve, 23 napja nem beszéltek");
     const added = followUpSummary("lead", { ...age, quiet_from: "added" } as typeof age);
     expect(titleIn({ summary: added }, "de-DE")).not.toBe(added);
+  });
+});
+
+describe("a proposal as a screen reads it", () => {
+  const ours = {
+    id: "p1",
+    action: {
+      kind: "ad",
+      summary: 'Pause "Autumn mugs": it spent more than Meta says it brought back over 14 days',
+      detail: { a: 1 },
+    },
+  };
+
+  it("says ScaleX's title in the reader's language and leaves the rest, and the stored row, alone", () => {
+    const before = structuredClone(ours);
+    const read = withTitle(ours, "hu-HU");
+    expect(sp(read.action.summary)).toContain("szüneteltetése");
+    expect(read).toEqual({ ...ours, action: { ...ours.action, summary: read.action.summary } });
+    expect(ours).toEqual(before);
+  });
+
+  it("does not touch a title a person wrote", () => {
+    const theirs = { id: "p2", action: { summary: "Ring the kiln man about Tuesday" } };
+    for (const l of LOCALES) expect(withTitle(theirs, l)).toBe(theirs);
   });
 });

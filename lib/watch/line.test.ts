@@ -149,11 +149,11 @@ describe("a cash warning", () => {
   it("the all-clear is read back from its own sentence", () => {
     const { f } = tight({ buffer: { status: "known", fact: eur(2000) } });
     expect(hu("cash_warning", clearedSentence(f))).toBe(
-      "Pénz: a következő 13 hét egyike sem esik már az Ön 2000 EUR összegű tartaléka alá az óvatos végen.",
+      "Pénz: a következő 13 hét egyikében sem csökken már az egyenleg az Ön 2000 EUR összegű tartaléka alá, óvatos becsléssel sem.",
     );
     const none = tight({ buffer: { status: "missing" } }).f;
     expect(hu("cash_warning", clearedSentence(none))).toBe(
-      "Pénz: a következő 13 hét egyike sem esik már nulla alá az óvatos végen.",
+      "Pénz: a következő 13 hét egyikében sem csökken már az egyenleg nulla alá, óvatos becsléssel sem.",
     );
   });
 });
@@ -241,11 +241,11 @@ describe("a connection that paused itself, or is back", () => {
         `${label} paused itself. ${why} 2 posts are waiting for the reconnect.`,
       ),
     ).toBe(
-      "TikTok-közzététel: szüneteltette magát. A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon. 2 bejegyzés vár az újbóli összekapcsolásra.",
+      "TikTok-közzététel: automatikusan szünetel. A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon. 2 bejegyzés vár az újbóli összekapcsolásra.",
     );
     const ig = EXECUTION_SCOPE_REGISTRY.instagram_publish.label;
     expect(hu("connection_paused", `${ig} paused itself. ${INSTAGRAM_SIGN_IN_LAPSED}`)).toBe(
-      "Instagram-közzététel (Instagram-bejelentkezéssel): szüneteltette magát. Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon.",
+      "Instagram-közzététel (Instagram-bejelentkezéssel): automatikusan szünetel. Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon.",
     );
   });
   it("back again, in every language", () => {

@@ -75,7 +75,7 @@ describe("LX-O3 the cancellation email", () => {
   it("is in the business's language, the way the order's email is", async () => {
     const hu = poCancelEmail(c(), await wordsFor("hu-HU", PO_WORDS));
     expect(hu.subject).toBe("Megrendelés lemondása: PO-0007");
-    expect(hu.text).toContain("Fernhill Ceramics kéri a(z) PO-0007 számú megrendelés lemondását");
+    expect(hu.text).toContain("Fernhill Ceramics kéri a következő megrendelés törlését: PO-0007");
     expect(hu.text).not.toContain("Please reply");
     const de = poCancelEmail(c({ reason: "Falsch" }), await wordsFor("de-DE", PO_WORDS));
     expect(de.subject).toBe("Stornierung der Bestellung PO-0007");
