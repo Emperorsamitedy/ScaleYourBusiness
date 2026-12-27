@@ -20,6 +20,7 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { readCurrentField, writeField } from "../profile/field-store";
+import { marginFact } from "../profile/fill-rows";
 import { gapCell } from "./basis";
 import { changeAnswer, changeRows, openChange } from "./change";
 import { bootstrapIntake, getIntakeState, submitAnswer, submitEntities } from "./service";
@@ -207,5 +208,61 @@ describe("a whole list", () => {
     await expect(changeAnswer(a, p, "offers", { kind: "none" })).rejects.toMatchObject({
       code: "not_askable",
     });
+  });
+});
+
+describe("a margin the owner gave in money", () => {
+  const eur = (minor: number, currency = "EUR") => ({ amount_minor: minor, currency });
+  const now = () => isoDateTime(new Date().toISOString());
+  const keys = () => ({
+    price: `offers.${lamp}.price`,
+    percent: `offers.${lamp}.margin_stated`,
+    amount: `offers.${lamp}.margin_amount_stated`,
+  });
+  const reprice = (wire: unknown) =>
+    changeRows(a, p, keys().price, [{ id: lamp, name: "Lamp", price: wire }]);
+
+  it("takes its old percentage with it when it no longer fits the price, and comes back when it does", async () => {
+    const k = keys();
+    await reprice(money(100));
+    await writeField(
+      p,
+      createField<unknown>({
+        id: fieldId(k.amount),
+        value: eur(6000),
+        status: "answered",
+        confidence: 0.75,
+        source: { kind: "owner_input" },
+        observed_at: now(),
+        recorded_at: now(),
+        note: null,
+      }),
+    );
+    await writeField(p, marginFact(`offers.${lamp}`, eur(6000), eur(10000), 60, 0.75, now()));
+
+    for (const [wire, why] of [
+      [money(50), "over_price"],
+      [{ amount_major: 100, currency: "USD" }, "other_currency"],
+      [gapCell("unknown"), "no_price"],
+    ] as const) {
+      await reprice(wire);
+      const gone = await readCurrentField(p, k.percent);
+      expect(gone, why).toMatchObject({ status: "unknown", value: null });
+      expect(gone?.note, why).toContain(why);
+      await reprice(money(120));
+      expect(await readCurrentField(p, k.percent), why).toMatchObject({
+        status: "inferred",
+        value: 50,
+      });
+    }
+    expect((await readCurrentField(p, k.amount))?.value).toEqual(eur(6000));
+  });
+
+  it("is replaced by a percentage given later, and kept in the history", async () => {
+    const k = keys();
+    await changeRows(a, p, k.percent, [{ id: lamp, name: "Lamp", margin_stated: 70 }]);
+    expect(await readCurrentField(p, k.percent)).toMatchObject({ status: "answered", value: 70 });
+    expect((await readCurrentField(p, k.amount))?.status).toBe("not_applicable");
+    expect(await history(k.amount)).toHaveLength(2);
   });
 });

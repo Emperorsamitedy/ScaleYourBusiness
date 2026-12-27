@@ -749,7 +749,8 @@ export function IntakeStage({
         <Tape
           facts={state.record.facts}
           open={changing?.key ?? null}
-          busy={phase !== "answering"}
+          // An open card may hold edits: it is saved or left first, never swapped away.
+          busy={phase !== "answering" || changing !== null}
           onOpen={(key) => void openFact(key)}
         />
       )}

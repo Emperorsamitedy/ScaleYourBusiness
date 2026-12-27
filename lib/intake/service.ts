@@ -1274,6 +1274,13 @@ export function settle(
   return { status: "answered", value: coerced.value, basis, note: from(basisNote(basis)), display };
 }
 
+/** Whose sentence it is, when ScaleX suggested it and the owner kept it as it stands (rule 2). */
+export function suggestedNote(spec: InputSpec, action: AnswerAction): string | undefined {
+  return spec.suggest === true && action.kind === "value" && action.suggested === true
+    ? "suggested by ScaleX, kept by the owner"
+    : undefined;
+}
+
 /**
  * The answer to a file question is the files this business has saved, never a
  * list the browser sends (TASKS-TEDI 49). None saved is not an answer.
@@ -1464,10 +1471,7 @@ export async function recordAnswer(
           options,
           currency,
           view.byKey.get(question.writes_to)?.status,
-          opts.note ??
-            (spec.suggest === true && action.kind === "value" && action.suggested === true
-              ? "suggested by ScaleX, kept by the owner"
-              : undefined),
+          opts.note ?? suggestedNote(spec, action),
         );
   const { value, basis, note, display } = settled;
   const derived = settled.status === "answered" ? opts.derived : undefined;

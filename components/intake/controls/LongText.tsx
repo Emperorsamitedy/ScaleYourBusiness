@@ -5,7 +5,16 @@ import { MicButton } from "../../voice/MicButton";
 import { useIntakeWords } from "../words";
 import type { ControlProps } from "./shared";
 
-export function LongTextControl({ question, onChange, onCommit, initial }: ControlProps) {
+export function LongTextControl({
+  question,
+  onChange,
+  onCommit,
+  initial,
+  readOnly = false,
+}: ControlProps & {
+  /** While a suggestion is on its way: it would write over what is typed meanwhile. */
+  readOnly?: boolean;
+}) {
   const { tr } = useIntakeWords();
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -31,6 +40,7 @@ export function LongTextControl({ question, onChange, onCommit, initial }: Contr
         aria-labelledby={`q-${question.id}`}
         className="ix-input ix-textarea"
         rows={3}
+        readOnly={readOnly}
         defaultValue={initial ?? undefined}
         onChange={(e) => onChange({ wire: wireOf(e.target.value) })}
         onKeyDown={(e) => {

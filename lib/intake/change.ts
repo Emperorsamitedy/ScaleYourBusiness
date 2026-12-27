@@ -47,6 +47,7 @@ import { ENTITY_KEY } from "./record-view";
 import type { RecordsView } from "./service";
 import {
   IntakeError,
+  suggestedNote,
   followCountry,
   getIntakeState,
   loadRecords,
@@ -297,7 +298,7 @@ export async function changeAnswer(
   }
   const options = await optionsFor(profileId, spec, o.words, question.id);
   const now = o.view.byKey.get(key)!;
-  const next = settle(spec, action, options, o.currency, now.status);
+  const next = settle(spec, action, options, o.currency, now.status, suggestedNote(spec, action));
   const same =
     next.status === now.status &&
     isDeepStrictEqual(next.value, now.value) &&
@@ -459,15 +460,37 @@ export async function changeRows(
     if (list.prefix === "offers" && w.field === "kind" && w.status === "answered") {
       await setOfferKind(w.id, codesIn(w.value)[0] ?? "");
     }
-    if (list.prefix === "offers" && w.field === "price" && w.status === "answered") {
+    if (list.prefix === "offers" && w.field === "price") {
       await workOutMargin(profileId, o, w, writes);
+    }
+    if (list.prefix === "offers" && w.field === MARGIN_FIELD && w.status === "answered") {
+      await replaceMarginAmount(profileId, o, w.id);
     }
   }
   await takeOff(profileId, o, off);
   return backTo(accountId, profileId, from);
 }
 
-/** A margin given in money, and shown as a share of the price, follows the price (rule 6). */
+/** Why the percentage is gone although the owner's margin in money still stands. */
+const MARGIN_OUTGROWN = "the margin given in money no longer fits the price";
+
+/** A new percentage replaces a margin given in money: two answers to one question can't both stand. */
+async function replaceMarginAmount(profileId: string, o: Opened, id: string): Promise<void> {
+  const key = `offers.${id}.${MARGIN_AMOUNT_FIELD}`;
+  if (!holds(o.view.byKey.get(key)?.status)) return;
+  await write(profileId, key, {
+    status: "not_applicable",
+    value: null,
+    confidence: 0,
+    note: noted("replaced by a margin in percent"),
+  });
+}
+
+/**
+ * A margin given in money, and shown as a share of the price, follows the price
+ * (rule 6). Where it no longer can (no price, another currency, a margin above
+ * the price), the old percentage goes: it was worked out from a price that is gone.
+ */
 async function workOutMargin(
   profileId: string,
   o: Opened,
@@ -478,10 +501,29 @@ async function workOutMargin(
   const amount = o.view.rows.find((r) => r.field_key === `${entity}.${MARGIN_AMOUNT_FIELD}`);
   const percent = o.view.byKey.get(`${entity}.${MARGIN_FIELD}`);
   const restated = writes.some((w) => w.id === price.id && w.field === MARGIN_FIELD);
-  if (!amount || !holds(amount.status) || percent?.status !== "inferred" || restated) return;
+  const outgrown = o.view.fieldRows.some(
+    (r) =>
+      r.field_key === `${entity}.${MARGIN_FIELD}` &&
+      r.status === "unknown" &&
+      r.note?.includes(MARGIN_OUTGROWN),
+  );
+  if (!amount || !holds(amount.status) || restated) return;
+  if (percent?.status !== "inferred" && !outgrown) return;
   const margin = amount.value as Money;
-  const reading = marginPercent(margin, price.value as Money);
-  if (!reading.ok) return;
+  const reading = marginPercent(
+    margin,
+    price.status === "answered" ? (price.value as Money) : null,
+  );
+  if (!reading.ok) {
+    if (outgrown) return;
+    await write(profileId, `${entity}.${MARGIN_FIELD}`, {
+      status: "unknown",
+      value: null,
+      confidence: 0,
+      note: noted(`${MARGIN_OUTGROWN} (${reading.problem})`),
+    });
+    return;
+  }
   const inputs = Math.min(
     Number(amount.confidence),
     ownerConfidence("answered", price.est ? "estimate" : "stated"),

@@ -206,8 +206,15 @@ export function QuestionCard({
     return reading ? { n: 0, reading } : null;
   });
   const [reading, setReading] = useState(false);
-  /** "Suggest one": the sentence put in the box, or that none came; `n` re-creates the box with it. */
-  const [suggestion, setSuggestion] = useState<{ n: number; text: string | null } | null>(null);
+  /**
+   * "Suggest one": the last sentence put in the box (`n` re-creates the box with it), and
+   * whether the last press brought none. Then the box keeps what stands in it.
+   */
+  const [suggestion, setSuggestion] = useState<{ n: number; text: string | null; none: boolean }>({
+    n: 0,
+    text: null,
+    none: false,
+  });
   const [suggesting, setSuggesting] = useState(false);
   const typedNow = useRef<string | null>(null);
   const committing = useRef(false);
@@ -292,9 +299,11 @@ export function QuestionCard({
     setSuggesting(true);
     const text = await suggestAnswer(question.id);
     setSuggesting(false);
-    setSuggestion((s) => ({ n: (s?.n ?? 0) + 1, text }));
+    setSuggestion((s) =>
+      text === null ? { ...s, none: true } : { n: s.n + 1, text, none: false },
+    );
   };
-  const kept = suggestion?.text != null && draft.wire === suggestion.text;
+  const kept = suggestion.text !== null && draft.wire === suggestion.text;
 
   const record = (change: ControlChange): void => {
     if (leaving) return;
@@ -331,7 +340,7 @@ export function QuestionCard({
       kind: "value",
       wire: change.wire,
       ...(change.estimate === true ? { estimate: true } : {}),
-      ...(change.wire === suggestion?.text ? { suggested: true } : {}),
+      ...(suggestion.text !== null && change.wire === suggestion.text ? { suggested: true } : {}),
     });
   };
 
@@ -457,9 +466,10 @@ export function QuestionCard({
         return (
           <>
             <LongTextControl
-              key={suggestion?.text ? suggestion.n : 0}
+              key={suggestion.n}
               {...props}
-              initial={suggestion?.text ?? props.initial}
+              initial={suggestion.text ?? props.initial}
+              readOnly={suggesting}
             />
             {question.can_suggest && (
               <p className="ix-suggest">
@@ -474,9 +484,9 @@ export function QuestionCard({
                 <span role="status">
                   {suggesting
                     ? t("suggesting")
-                    : kept
-                      ? t("suggested")
-                      : suggestion?.text === null && t("noSuggestion")}
+                    : suggestion.none
+                      ? t("noSuggestion")
+                      : kept && t("suggested")}
                 </span>
               </p>
             )}
