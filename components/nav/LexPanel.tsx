@@ -39,7 +39,6 @@ import type { KeyboardEvent, ReactNode } from "react";
 import Link from "next/link";
 import { Maximize2, X } from "lucide-react";
 import { useMessages, useTranslations } from "next-intl";
-import { ASSISTANT } from "../../lib/core/assistant";
 import { LexFace, lexState } from "../brand/LexFace";
 import { ChatBusy, ChatTurn } from "../chat/ChatTurn";
 import { Composer } from "../chat/Composer";
@@ -304,7 +303,7 @@ function LexSheet({ chat, open, onClose, business, facts, interview, onInterview
     <Sheet
       open={open}
       onClose={onClose}
-      title={ASSISTANT}
+      title={tr("name")}
       kicker={business ?? undefined}
       width={560}
       foot={
@@ -414,7 +413,7 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
       >
         <div className="lx-quiet-tools">
           <h2 className="sr-only" id="lx-pop-title">
-            {ASSISTANT}
+            {tr("name")}
           </h2>
           <Link
             className="ui-icon-btn"
@@ -429,7 +428,7 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
           </IconButton>
         </div>
         <div className="lx-quiet-mid">
-          <LexFace size={96} state={lexState({ working: busy })} float title={ASSISTANT} />
+          <LexFace size={96} state={lexState({ working: busy })} float title={tr("name")} />
           <div className="lx-quiet-ask">
             <LexComposer chat={chat} business={business} onInterview={onInterview} />
           </div>
@@ -450,7 +449,7 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
         <LexFace size={30} state={lexState({ working: busy })} />
         <div className="lx-pop-who">
           <h2 className="lx-pop-title" id="lx-pop-title">
-            {ASSISTANT}
+            {tr("name")}
           </h2>
           {business && <p className="lx-pop-kicker">{business}</p>}
         </div>

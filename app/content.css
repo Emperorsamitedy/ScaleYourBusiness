@@ -245,7 +245,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 /* One card alone takes the row; none leaves no gap behind. */
 .ct-screen .ct-grid:not(:has(> .ct-detail)) {

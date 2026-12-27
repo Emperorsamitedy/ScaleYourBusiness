@@ -65,11 +65,11 @@ describe("the support desk's English is the code's own words", () => {
     );
   });
 
-  it("names every hand-over reason, and counts who is waiting in words up to nine", () => {
+  it("names every hand-over reason, and counts the messages waiting", () => {
     for (const r of TICKET_REASONS) expect(reasonWord(r)).not.toContain("support.");
     expect(reasonWord("customer_asked")).toBe("asked for a person");
-    expect(waitingTitle(9)).toBe("Nine waiting for you");
-    expect(waitingTitle(10)).toBe("10 waiting for you");
+    expect(waitingTitle(9)).toBe("9 messages waiting for you");
+    expect(waitingTitle(10)).toBe("10 messages waiting for you");
   });
 });
 
@@ -84,7 +84,7 @@ describe("the support desk's figures and times in the reader's locale", () => {
     const now = new Date("2026-10-17T15:00:00");
     expect(whenShort("2026-08-02T10:00:00", now, "de-DE")).toBe("2. Aug.");
     expect(whenShort("2026-08-02T10:00:00", now, "fr-FR")).toBe("2 août");
-    expect(dayWord("2026-10-02T10:00:00")).toBe("02 Oct");
-    expect(dayWord("2026-10-02T10:00:00", "zh-Hans")).toBe("10月02日");
+    expect(dayWord("2026-10-02T10:00:00")).toBe("2 Oct");
+    expect(dayWord("2026-10-02T10:00:00", "zh-Hans")).toBe("10月2日");
   });
 });

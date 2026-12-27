@@ -1841,7 +1841,7 @@
       "profit": "profit {span}, downside to upside",
       "likeliest": "likeliest: {statement}",
       "none": "No money effect was forecast for this one.",
-      "noRange": "No money range was forecast for this one. The cases, in words:",
+      "noRange": "No money forecast for this one.",
       "case": {
         "downside": "downside",
         "likeliest": "likeliest",
@@ -1855,7 +1855,7 @@
       "notRecorded": "Not recorded",
       "disagree": "{count, plural, one {# source disagrees} other {# sources disagree}}",
       "breakEven": "Breakeven",
-      "manual": "You told me: “{limits}”. I can’t check this one, so check it yourself."
+      "manual": "Your rule: “{limits}”. Lex can’t check this, so please check it yourself."
     },
     "decisions": "Decisions",
     "stats": "Typical time to decide this month: {median} · approved {approved} of {decided}",
@@ -1870,8 +1870,7 @@
     },
     "held": {
       "label": "Held back on your instruction · {count}",
-      "stamp": "Held back · will not be proposed",
-      "note": "I held this back myself because you said “{limit}”."
+      "note": "Your rule: “{limit}”"
     },
     "m": {
       "changes": "What changes",
@@ -4951,8 +4950,8 @@
       "headNone": "No open deals yet.",
       "headNoValue": "{open, plural, one {# open deal} other {# open deals}}, none with a value yet.",
       "headCantWeigh": "{open, plural, one {# open deal} other {# open deals}} worth {totals}. I can't weigh them yet.",
-      "headLikely": "{low} to {high} is likely to close.",
-      "headLikelyMore": "{low} to {high} is likely to close, and more in {others, plural, one {# other currency} other {# other currencies}}.",
+      "headLikely": "{low} to {high} is likely to close",
+      "headLikelyMore": "{low} to {high} is likely to close, and more in {others, plural, one {# other currency} other {# other currencies}}",
       "follow": {
         "drafted": "drafted",
         "approved": "approved",
@@ -4979,11 +4978,11 @@
     },
     "thisMonth": "this month",
     "headline": {
-      "none": "No reviews here yet.",
-      "noneThisMonth": "No new reviews this month.",
-      "oneFine": "This month's one review isn't {stars, plural, one {# star} other {# stars}} or fewer.",
-      "noneFine": "None of this month's {count, plural, one {# review is} other {# reviews is}} {stars, plural, one {# star} other {# stars}} or fewer.",
-      "poor": "{poor, plural, one {# review} other {# reviews}} of {stars, plural, one {# star} other {# stars}} or fewer this month, of {total}."
+      "none": "No reviews here yet",
+      "noneThisMonth": "No new reviews this month",
+      "oneFine": "This month's one review isn't {stars, plural, one {# star} other {# stars}} or fewer",
+      "noneFine": "None of this month's {count, plural, one {# review is} other {# reviews is}} {stars, plural, one {# star} other {# stars}} or fewer",
+      "poor": "{poor, plural, one {# review} other {# reviews}} of {stars, plural, one {# star} other {# stars}} or fewer this month, of {total}"
     },
     "aside": "{count, plural, one {# review} other {# reviews}} on file · kept {days, plural, one {# day} other {# days}}",
     "readNote": {
@@ -5624,6 +5623,7 @@
     }
   },
   "chat": {
+    "name": "Lex",
     "meta": {
       "title": "Lex · ScaleX"
     },
@@ -6233,12 +6233,12 @@
     },
     "failed": "that didn't work",
     "headline": {
-      "none": "No customers imported yet.",
-      "count": "{total, plural, one {# customer.} other {# customers.}}",
-      "quietNone": "None have gone quiet.",
-      "quietAll": "All of them have gone quiet.",
-      "quiet": "{lapsed, plural, one {# has gone quiet.} other {# have gone quiet.}}",
-      "join": "{first} {then}"
+      "none": "No customers imported yet",
+      "count": "{total, plural, one {# customer} other {# customers}}",
+      "quietNone": "none have gone quiet",
+      "quietAll": "all of them have gone quiet",
+      "quiet": "{lapsed, plural, one {# has gone quiet} other {# have gone quiet}}",
+      "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "active",
@@ -7082,7 +7082,7 @@
       "begin": "Begin"
     },
     "headline": {
-      "none": "Nothing approved yet, so every question comes to you.",
+      "none": "Nothing approved yet, so every question comes to you",
       "some": "The assistant only says what you approved."
     },
     "testWidget": "Test the chat",
@@ -7095,9 +7095,10 @@
     },
     "convos": {
       "empty": "No messages yet. Questions from your website’s chat and emails to your support address arrive here.",
-      "messages": "{count, plural, one {{n} message} other {{n} messages}} · {when}"
+      "messages": "{count, plural, one {{n} message} other {{n} messages}} · {when}",
+      "title": "Messages"
     },
-    "waitingTitle": "{count, plural, =0 {Nobody waiting for you} =1 {One waiting for you} =2 {Two waiting for you} =3 {Three waiting for you} =4 {Four waiting for you} =5 {Five waiting for you} =6 {Six waiting for you} =7 {Seven waiting for you} =8 {Eight waiting for you} =9 {Nine waiting for you} one {# waiting for you} other {# waiting for you}}",
+    "waitingTitle": "{count, plural, =0 {No messages waiting for you} one {# message waiting for you} other {# messages waiting for you}}",
     "sla": {
       "yourTime": "Your reply time: {hours} h",
       "unset": "No reply time set",
@@ -7562,7 +7563,7 @@
     "failed": "Something went wrong on our side.",
     "failedTry": "That didn't work. Try again.",
     "failedShort": "That didn't work.",
-    "title": "{count, plural, =1 {Only you can sign in here.} one {# person can sign in here.} other {# people can sign in here.}}",
+    "title": "{count, plural, =1 {Only you can sign in here} one {# person can sign in here} other {# people can sign in here}}",
     "youAre": "You’re {role, select, owner {an owner} manager {a manager} other {a viewer}}",
     "members": {
       "title": "Who can sign in",
@@ -7699,7 +7700,8 @@
       "growth_manage": "Only an owner or a manager can add assets and open creative briefs.",
       "growth_voice": "Only an owner can confirm the brand voice and record identity releases.",
       "business_erase": "Only an owner can ask for this business to be deleted.",
-      "alerts_quiet_hours": "Only an owner can set when phone notifications stay quiet."
+      "alerts_quiet_hours": "Only an owner can set when phone notifications stay quiet.",
+      "assistant_name": "Only an owner can change what the assistant is called."
     }
   },
   "authWords": {
@@ -9841,6 +9843,28 @@
       "reverse": {
         "manual": "You change it back in your editor: the before render here is the reference.",
         "engine": "One click: the page's previous state is stored permanently, not for a window."
+      },
+      "shown": {
+        "summary": "Change the text on {page}",
+        "home": "your home page",
+        "rationale": {
+          "manual": "Your website can't be edited from here. Approving gives you the exact change and the steps to make it yourself.",
+          "engine": "Once approved, the change waits to be applied. The old page is kept for good."
+        },
+        "assumption": {
+          "platform": "The page runs on {platform}",
+          "baseline": "The page took {ms} ms to load when this was proposed"
+        },
+        "case": {
+          "base": "The page shows the new text. Nothing else changes.",
+          "downside": "The page breaks or slows down. The old page comes back by itself and you see why.",
+          "upside": "The weeks before and after can be compared once your figures are connected.",
+          "breakeven": "Nothing to spend, only the text changes"
+        },
+        "reverse": {
+          "manual": "You change it back in your own editor. The old text is kept here.",
+          "engine": "One click puts the old page back, at any time."
+        }
       }
     },
     "error": {
@@ -11777,7 +11801,7 @@
       "title": "Plan and billing"
     },
     "kicker": "Plan and billing",
-    "none": "No plan yet.",
+    "none": "No plan yet",
     "plans": "See the plans",
     "tier": {
       "watch": "Watch",
@@ -12595,7 +12619,7 @@
     "meta": {
       "title": "Grow · ScaleX"
     },
-    "title": "Bring in more customers.",
+    "title": "Bring in more customers",
     "lede": "Lex drafts the work. You approve it.",
     "waiting": "{count, plural, one {# waiting for you} other {# waiting for you}}",
     "unanswered": "{count, plural, one {# waiting for an answer} other {# waiting for an answer}}",
@@ -12786,7 +12810,18 @@
     "meta": "Settings · ScaleX",
     "loading": "Loading your settings…",
     "team": "Who can sign in",
-    "mandates": "Who may help with your business"
+    "mandates": "Who may help with your business",
+    "assistant": {
+      "title": "Your assistant's name",
+      "label": "Name",
+      "note": "Leave it empty to go back to the usual name.",
+      "why": {
+        "long": "Use {max} letters or fewer.",
+        "letters": "Use letters only. A space or a hyphen between them is fine.",
+        "reserved": "That name can't be used. Choose another.",
+        "failed": "That didn't save. Try again."
+      }
+    }
   },
   "outside": {
     "meta": {

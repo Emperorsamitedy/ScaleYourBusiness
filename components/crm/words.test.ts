@@ -56,18 +56,18 @@ describe("the customers screen's figures in the reader's locale", () => {
   const ctr = englishTr("customers.campaign");
 
   it("groups the headline's counts the English way", () => {
-    expect(customersHeadline(3884, 412, tr)).toBe("3,884 customers. 412 have gone quiet.");
+    expect(customersHeadline(3884, 412, tr)).toBe("3,884 customers, 412 have gone quiet");
   });
 
-  it("joins the headline's two sentences the way each language does", () => {
+  it("joins the headline's two halves the way each language does", () => {
     const trIn = (locale: AppLocale, messages: typeof en): Tr =>
       createTranslator({ locale, messages, namespace: "customers" }) as unknown as Tr;
     expect(customersHeadline(54, 8, trIn("de-DE", de as typeof en))).toBe(
-      "54 Kunden. 8 sind still geworden.",
+      "54 Kunden, 8 sind still geworden",
     );
-    // No space after the full-width full stop.
+    // No space after the full-width comma.
     expect(customersHeadline(54, 8, trIn("zh-Hans", zh as typeof en))).toBe(
-      "54 位客户。其中 8 位已沉寂。",
+      "54 位客户，其中 8 位已沉寂",
     );
   });
 

@@ -54,13 +54,13 @@ describe("P5-17 — the pipeline in words", () => {
       sources: [],
       assumed: [],
     };
-    expect(pipelineHeadline(3, ok)).toBe("€8,400 to €16,800 is likely to close.");
+    expect(pipelineHeadline(3, ok)).toBe("€8,400 to €16,800 is likely to close");
     expect(
       pipelineHeadline(4, {
         ...ok,
         lines: [...ok.lines, { ...ok.lines[0]!, currency: "GBP" }],
       }),
-    ).toMatch(/and more in 1 other currency\.$/);
+    ).toMatch(/and more in 1 other currency$/);
     expect(
       pipelineHeadline(2, {
         ok: false,
@@ -144,7 +144,7 @@ describe("P5-17 — the weighted range reads as an estimate", () => {
       assumed: [],
     };
     const line = pipelineHeadline(5, w);
-    expect(line).toBe("€5,885 to €20,715 is likely to close.");
+    expect(line).toBe("€5,885 to €20,715 is likely to close");
     expect(line).not.toMatch(/[.]\d{2}/);
   });
 

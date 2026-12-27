@@ -48,6 +48,7 @@ const MANAGER_MAY: readonly RoleAction[] = [
 ];
 /** And what the plan names as never a manager's — each must be owner-only. */
 const NEVER_A_MANAGER: readonly RoleAction[] = [
+  "assistant.name", // TASKS-TEDI 97: one name for the whole business
   "alerts.quiet_hours", // TASKS-TEDI 80: they hold for every phone of the business
   "connections.manage",
   "write_access.manage",

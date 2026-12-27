@@ -62,7 +62,6 @@ export function ruleWords(text: string, w: WatchWords = ENGLISH_WATCH): string {
 
 /** Pure: a module's explanation in the reader's language. */
 export function moduleWords(text: string, w: WatchWords = ENGLISH_WATCH): string {
-  if (w.locale === "en") return text;
   const key = keyOfEnglish("module", text);
   return key === null ? text : w.tr(`module.${key}`);
 }

@@ -88,11 +88,11 @@ function dayWords(at: number, locale: AppLocale): string {
   if (locale !== "en") {
     return new Intl.DateTimeFormat(intlTag(locale), {
       weekday: "short",
-      day: "2-digit",
+      day: "numeric",
       month: "short",
     }).format(d);
   }
-  return `${WEEKDAYS[d.getDay()] ?? ""} ${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()] ?? ""}`;
+  return `${WEEKDAYS[d.getDay()] ?? ""} ${d.getDate()} ${MONTHS[d.getMonth()] ?? ""}`;
 }
 
 /** "28 Nov" for the day's margin, in the reader's writing. */
@@ -361,7 +361,7 @@ export function HistoryScreen({
                           )}
                           {sub && <p className="hi-sub">{sub}</p>}
                           {(item.kind === "measured" || more > 0 || rest !== null) && (
-                            <details className="hi-more">
+                            <details className="fold hi-more">
                               <summary>{p("details")}</summary>
                               <ul>
                                 {item.rows.map((r) => (

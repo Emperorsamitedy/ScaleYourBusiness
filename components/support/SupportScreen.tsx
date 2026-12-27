@@ -48,7 +48,6 @@ import {
   standingSegs,
   supportHeadline,
   ticketLine,
-  waitingTitle,
   whenFull,
   whenShort,
 } from "./support-view";
@@ -187,6 +186,9 @@ type State =
       /** The conversation whose erasure awaits a second click. */
       confirmErase: string | null;
     };
+
+/** Past this many rows the table no longer shows at a glance how the tickets stand; the bar does. */
+const LONG_LIST = 8;
 
 function shortId(id: string): string {
   return `A-${id.replace(/-/g, "").slice(0, 4).toUpperCase()}`;
@@ -466,13 +468,16 @@ export function SupportScreen() {
   return (
     <main className="screen sp-screen">
       <PageHead
-        title={supportHeadline(publicEntries.length, tr)}
+        title={supportHeadline(publicEntries.length, openTickets.length, tr)}
         aside={
           <Link className="ghost sp-test" href="/support/test">
             {tr("testWidget")}
           </Link>
         }
-      />
+      >
+        {/* The promise stays on the page when the title says who is waiting. */}
+        {publicEntries.length > 0 && openTickets.length > 0 && <p>{tr("headline.some")}</p>}
+      </PageHead>
 
       {s.notice && (
         <p className="sp-notice" aria-live="polite">
@@ -499,7 +504,7 @@ export function SupportScreen() {
           <header className="cs-head">
             <div>
               <h2 className="cs-title" id="sp-convos-title">
-                {waitingTitle(openTickets.length, tr)}
+                {tr("convos.title")}
               </h2>
             </div>
             <p className="cs-meta sp-sla-meta">
@@ -514,7 +519,7 @@ export function SupportScreen() {
             </div>
           ) : (
             <>
-              {standing.length > 0 && (
+              {threads.length > LONG_LIST && standing.length > 0 && (
                 <div className="sp-viz">
                   <p className="vz-cap">{tr("viz.byStanding")}</p>
                   <SegBar segs={standing.filter((x) => x.value > 0)} label={tr("viz.byStanding")} />

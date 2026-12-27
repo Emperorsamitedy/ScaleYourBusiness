@@ -94,6 +94,10 @@
 .st-brief-form > .act {
   justify-self: start;
 }
+/* Beside its fields the button is as tall as they are. */
+form.st-brief-form > button.act {
+  min-height: 48px;
+}
 .st-terms label,
 .st-brief-form label {
   display: grid;

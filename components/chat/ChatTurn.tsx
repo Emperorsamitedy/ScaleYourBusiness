@@ -10,7 +10,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { linksIn } from "../../lib/assistant/guide";
 import type { GuideScreen } from "../../lib/assistant/guide";
-import { ASSISTANT } from "../../lib/core/assistant";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { LexFace } from "../brand/LexFace";
@@ -21,10 +20,11 @@ import { cardsFor, paragraphs, stamp } from "./chat-view";
 
 /** Lex's name with its face before it; the face works while an answer is on its way. */
 export function Speaker({ live = false }: { live?: boolean }) {
+  const { tr } = useTr("chat");
   return (
     <span className={`ak-lex${live ? " live" : ""}`}>
       <LexFace size={20} state={live ? "working" : "idle"} />
-      {ASSISTANT}
+      {tr("name")}
     </span>
   );
 }

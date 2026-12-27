@@ -10,6 +10,7 @@ import { PageHead } from "../../components/sheet/PageHead";
 import { resolveAccess } from "../../lib/auth/access";
 import { shareToken } from "../../lib/ladder/share";
 import { shadowSummaryFor } from "../../lib/ladder/shadow-summary";
+import { requestAssistantName } from "../../lib/assistant/name-store";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
 import "../plain.css";
@@ -21,7 +22,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ShadowPage() {
   const locale = await requestLocale();
-  const tr = trFor(locale, "shadowSummary");
+  const tr = trFor(locale, "shadowSummary", await requestAssistantName());
   const access = await resolveAccess();
   if (!access) {
     return (

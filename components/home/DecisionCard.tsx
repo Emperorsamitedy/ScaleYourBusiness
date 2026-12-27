@@ -38,6 +38,17 @@ export const cardTitle = ({ summary, detail }: { summary: string; detail?: unkno
     ? summaryHead(summary)
     : summary;
 
+/** A page's words now and after, whole, when a yes changes them: read before it is given. */
+const wordsOf = (detail: unknown): { find: string; replace: string } | null => {
+  const d = (typeof detail === "object" && detail !== null ? detail : {}) as Record<
+    string,
+    unknown
+  >;
+  return typeof d.find === "string" && typeof d.replace === "string"
+    ? { find: d.find, replace: d.replace }
+    : null;
+};
+
 export interface DecisionLike {
   id: string;
   action: { kind?: string; summary: string; detail?: unknown };
@@ -79,6 +90,7 @@ export function DecisionCard({
   const [recorded, setRecorded] = useState<Answer | null>(null);
   const chip = activeChip(reason, tr);
   const p = proposal;
+  const words = wordsOf(p.action.detail);
 
   const decide = async (answer: Answer) => {
     if (busy) return;
@@ -124,6 +136,14 @@ export function DecisionCard({
         </button>
       ) : (
         <p className="hd-title">{cardTitle(p.action)}</p>
+      )}
+      {words && (
+        <dl className="hd-words">
+          <dt>{t("change.before")}</dt>
+          <dd>{words.find}</dd>
+          <dt>{t("change.after")}</dt>
+          <dd>{words.replace}</dd>
+        </dl>
       )}
       {range && <p className="hd-amt fig">{range}</p>}
       {recorded ? (

@@ -153,6 +153,8 @@ export const businessProfiles = pgTable(
     benchmark_consent: boolean("benchmark_consent").notNull().default(false),
     /** System judgment that the profile has enough data to benchmark against. */
     benchmark_eligible: boolean("benchmark_eligible").notNull().default(false),
+    /** The business's own name for Lex (TASKS-TEDI 97, lib/assistant/name.ts). Null: still Lex. */
+    assistant_name: text("assistant_name"),
     /**
      * The v1 spec §4.2: a new business spends its first 30 days with every
      * capability at station 2 (shadow). Set when its intake starts through
@@ -198,6 +200,11 @@ export const businessProfiles = pgTable(
     check(
       "business_profiles_language_known",
       sql`${t.language} in ('en', 'es-ES', 'de-DE', 'fr-FR', 'hu-HU', 'ru-RU', 'zh-Hans')`,
+    ),
+    // lib/assistant/name.ts holds what a name may be; the length is held here too.
+    check(
+      "business_profiles_assistant_name",
+      sql`${t.assistant_name} IS NULL OR char_length(${t.assistant_name}) BETWEEN 1 AND 20`,
     ),
     check("business_profiles_kind_known", sql`${t.kind} in ('operating', 'idea')`),
   ],

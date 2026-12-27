@@ -96,7 +96,7 @@ export function presenceWords(target: PresenceTarget): {
         summary: "Set up a Facebook Page and Instagram for the business",
         what: "A Facebook Page and a professional Instagram account, ready for marketing. Meta lets only you create them, so I prepare what to type, from your fact sheet, and take over the posting once you connect them.",
         sending:
-          "Approving records your yes. I don't create any account and never ask for a password: you make the Page and the Instagram account on Meta's own forms with what I prepared, then connect them on Connected platforms. After that I plan and draft posts; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
+          "Approving records your yes. I don't create any account and never ask for a password: you make the Page and the Instagram account on Meta's own forms with what I prepared, then connect them on Connected platforms. After that I plan and draft posts; each goes out on your yes, or within the limits you set if you let me post on my own.",
         steps: [
           "Open the guided set-up on Connected platforms: the name, the bio and the @name are ready to copy.",
           "Create the Page on Facebook, make the Instagram account professional and connect it to the Page.",
@@ -108,7 +108,7 @@ export function presenceWords(target: PresenceTarget): {
         summary: "Set up a TikTok account for the business",
         what: "A TikTok account for short videos. TikTok lets only you create it, in its own app; once you connect it, I plan and draft the videos.",
         sending:
-          "Approving records your yes. I don't create the account and never ask for a password: you make it in TikTok's app, then connect it on Connected platforms. After that I plan and draft videos; each goes out on your yes, or within the limits you set if you let Lex post on its own.",
+          "Approving records your yes. I don't create the account and never ask for a password: you make it in TikTok's app, then connect it on Connected platforms. After that I plan and draft videos; each goes out on your yes, or within the limits you set if you let me post on my own.",
         steps: [
           "Create the account in the TikTok app, with the name and bio from the guided set-up.",
           "Connect it for posting on Connected platforms.",

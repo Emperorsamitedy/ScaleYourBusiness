@@ -37,16 +37,17 @@ function html(props: Parameters<typeof PlanSteps>[0]): string {
 }
 
 describe("the steps on /simulate", () => {
-  it("are three, open before the first plan, and name each missing fact with its link", () => {
-    const out = html({ inputs: bare(), planned: false });
-    expect(out).not.toContain("<details");
+  it("are three, one tap away, and name each missing fact with its link on the page", () => {
+    const out = html({ inputs: bare() });
     expect(out.match(/<li>/g)).toHaveLength(3);
     expect(out).toContain('href="/intake?ask=5.3a"');
     expect(out).toContain('href="/customers"');
+    // The links stand outside the closed line.
+    expect(out.indexOf('href="/customers"')).toBeLessThan(out.indexOf("<details"));
   });
 
-  it("fold to one closed line once a plan is saved", () => {
-    const out = html({ inputs: bare(), planned: true });
+  it("fold to one closed line", () => {
+    const out = html({ inputs: bare() });
     expect(out).toContain("<details");
     expect(out).not.toMatch(/<details[^>]* open/);
     // It stands on the dark desk, so it takes the desk's ink.
@@ -55,7 +56,7 @@ describe("the steps on /simulate", () => {
   });
 
   it("name nothing missing when nothing was read", () => {
-    const out = html({ inputs: null, planned: false });
+    const out = html({ inputs: null });
     expect(out).not.toContain(read("en").simulate.start.missing);
   });
 

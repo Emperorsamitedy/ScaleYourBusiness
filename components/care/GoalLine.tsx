@@ -19,6 +19,7 @@ import { useTr } from "../sheet/useTr";
 
 export function GoalLine({ chart, metric }: { chart: GoalChart; metric: string }) {
   const { tr, locale } = useTr("goals");
+  const charts = useTr("charts").tr;
   const { ref, width, narrow } = useChartWidth<HTMLDivElement>(560);
   const pts = chart.weekly;
   const value = (v: number) => {
@@ -33,8 +34,8 @@ export function GoalLine({ chart, metric }: { chart: GoalChart; metric: string }
         <p className="gl-line-title">{title}</p>
         <p className="gl-nochart">
           {chart.unconnected
-            ? tr("candle.noneUnconnected", { metric })
-            : tr("candle.noneMeasured", { metric })}
+            ? charts("candle.noneUnconnected", { metric })
+            : charts("candle.noneMeasured", { metric })}
         </p>
       </div>
     );

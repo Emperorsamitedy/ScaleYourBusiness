@@ -103,11 +103,7 @@
   font-size: 13px;
 }
 .pl-edit summary {
-  cursor: pointer;
-  font-family: var(--f-mono);
   font-size: 12px;
-  text-transform: var(--caps, uppercase);
-  letter-spacing: var(--caps-ls, 0.06em);
 }
 .pl-edit .pl-field {
   margin-top: 6px;
@@ -128,7 +124,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 15px;
 }
 .pl-grid .cs {
@@ -321,7 +317,7 @@
 
 /* Sentence case: a label the classic look set in capitals starts with one
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
-:is(.pl-col-head h3, .pl-edit summary)::first-letter {
+.pl-col-head h3::first-letter {
   text-transform: var(--caps-first, inherit);
 }
 

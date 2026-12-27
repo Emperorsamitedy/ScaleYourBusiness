@@ -664,7 +664,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 20px;
 }
 .cn-pairs > .bk-card {
@@ -853,4 +853,8 @@
   .cn-kit-row dt {
     grid-column: 1 / -1;
   }
+}
+
+.cn-screen .ui-tabs {
+  margin-bottom: 16px;
 }

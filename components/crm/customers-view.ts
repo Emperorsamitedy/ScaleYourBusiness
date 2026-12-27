@@ -54,11 +54,11 @@ export function lifecycleWord(l: Lifecycle, tr: Tr = EN()): string {
   return tr(`lifecycle.${l}`);
 }
 
-/** "3,884 customers. 412 have gone quiet." — counts grouped the reader's way. */
+/** "3,884 customers, 412 have gone quiet" — counts grouped the reader's way. */
 export function customersHeadline(total: number, lapsed: number, tr: Tr = EN()): string {
   if (total === 0) return tr("headline.none");
   const first = tr("headline.count", { total });
-  // The two sentences meet the way the language joins them: Chinese puts no space after "。".
+  // The two halves meet the way the language joins them: Chinese has its own comma, with no space.
   const join = (then: string) => tr("headline.join", { first, then });
   if (lapsed === 0) return join(tr("headline.quietNone"));
   if (lapsed === total && total > 1) return join(tr("headline.quietAll"));

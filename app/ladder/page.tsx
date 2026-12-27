@@ -4,12 +4,14 @@
 
 import type { Metadata } from "next";
 import { LadderScreen } from "../../components/ladder/LadderScreen";
+import { requestAssistantName } from "../../lib/assistant/name-store";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
 import "../ladder.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: trFor(await requestLocale(), "ladder")("meta.title") };
+  const tr = trFor(await requestLocale(), "ladder", await requestAssistantName());
+  return { title: tr("meta.title") };
 }
 
 export default function LadderPage() {

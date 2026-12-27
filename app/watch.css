@@ -87,7 +87,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
   gap: 15px;
-  align-items: start;
+  align-items: stretch;
 }
 .wt-grid + .wt-grid {
   margin-top: 15px;
@@ -577,6 +577,33 @@
   display: grid;
   gap: 20px;
   min-width: 0;
+}
+/* The assistant's name: one field and its button on one line. */
+.wt-name {
+  display: grid;
+  gap: 6px;
+}
+.wt-name > label {
+  font-size: 14px;
+}
+.wt-name-row {
+  display: flex;
+  gap: 10px;
+}
+.wt-name-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s, 0);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.wt-name-row button {
+  min-height: 44px;
 }
 /* The pages Settings opens: plain ruled lines on one sheet, the whole line a link. */
 .wt-pages {

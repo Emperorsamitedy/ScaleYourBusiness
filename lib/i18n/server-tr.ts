@@ -15,6 +15,8 @@ import fr from "../../messages/fr-FR.json";
 import hu from "../../messages/hu-HU.json";
 import ru from "../../messages/ru-RU.json";
 import zh from "../../messages/zh-Hans.json";
+import { namedCatalogue } from "../assistant/name";
+import { ASSISTANT } from "../core/assistant";
 import type { AppLocale } from "./locales";
 import type { Tr } from "./tr";
 import { englishTr } from "./tr";
@@ -31,8 +33,20 @@ const CATALOGUES: Record<AppLocale, unknown> = {
 
 const cache = new Map<string, Tr>();
 
-/** A plain translator over one namespace in `locale`. */
-export function trFor(locale: AppLocale, namespace: string): Tr {
+/**
+ * A plain translator over one namespace in `locale`. `assistant` is the
+ * business's own name for Lex (TASKS-TEDI 97), for words its people read.
+ */
+export function trFor(locale: AppLocale, namespace: string, assistant: string = ASSISTANT): Tr {
+  if (assistant !== ASSISTANT) {
+    const t = createTranslator({
+      locale,
+      messages: namedCatalogue(CATALOGUES[locale] as typeof en, assistant, locale),
+      namespace: namespace as "common",
+      timeZone: "UTC",
+    }) as unknown as Tr;
+    return (key, values) => t(key, values);
+  }
   if (locale === "en") return englishTr(namespace);
   const id = `${locale}|${namespace}`;
   let tr = cache.get(id);

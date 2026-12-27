@@ -1,10 +1,8 @@
 "use client";
 
 // How to make and test a plan (TASKS-TEDI 70), at the top of the campaign
-// simulator: the three things this screen does, in the order they are done,
-// and the facts still missing for a full answer, each a link to where it is
-// given. Open until the business's first plan has gone to the queue
-// ("Propose this" is what keeps a plan); one line to open again after that.
+// simulator: the facts still missing for a full answer, each a link to where
+// it is given, and the three steps one tap away.
 
 import { Fragment } from "react";
 import Link from "next/link";
@@ -20,7 +18,7 @@ import { planGaps } from "./view";
 
 const STEPS = ["s1", "s2", "s3"] as const;
 
-export function PlanSteps({ inputs, planned }: { inputs: SimInputs | null; planned: boolean }) {
+export function PlanSteps({ inputs }: { inputs: SimInputs | null }) {
   const t = useTranslations("simulate.start");
   const locale = useAppLocale();
   const gaps = inputs ? planGaps(inputs) : [];
@@ -29,18 +27,8 @@ export function PlanSteps({ inputs, planned }: { inputs: SimInputs | null; plann
     max: num(SIM.max_options, 0, locale),
     days: num(SIM.horizon_days, 0, locale),
   };
-  const body = (
-    <>
-      <ol className="gw-steps">
-        {STEPS.map((s, i) => (
-          <li key={s}>
-            <span className="gw-n" aria-hidden="true">
-              {i + 1}
-            </span>
-            <span>{t(s, figures)}</span>
-          </li>
-        ))}
-      </ol>
+  return (
+    <div className="gw-intro">
       {gaps.length > 0 && (
         <p className="gw-line">
           {t("missing")}{" "}
@@ -52,18 +40,13 @@ export function PlanSteps({ inputs, planned }: { inputs: SimInputs | null; plann
           ))}
         </p>
       )}
-    </>
-  );
-  if (planned) {
-    return (
       <Fold summary={t("heading")} className="on-desk">
-        <div className="gw-intro">{body}</div>
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s}>{t(s, figures)}</li>
+          ))}
+        </ol>
       </Fold>
-    );
-  }
-  return (
-    <section className="gw-intro" aria-label={t("heading")}>
-      {body}
-    </section>
+    </div>
   );
 }

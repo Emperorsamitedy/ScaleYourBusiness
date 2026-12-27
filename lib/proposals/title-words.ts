@@ -18,6 +18,7 @@ import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
 import { oneStopTr } from "../i18n/punctuation";
 import { trFor } from "../i18n/server-tr";
+import type { Tr } from "../i18n/tr";
 import type { StoredMatch } from "../i18n/stored";
 import { dayAgain, matchStored, moneyAgain, plainValue, readStored } from "../i18n/stored";
 import { englishStock } from "../stock/words";
@@ -217,6 +218,33 @@ function sayNamed(node: unknown, names: ReadonlySet<string>, say: (s: string) =>
     ]),
   );
 }
+/**
+ * A website change's stored sentence in the plain words a screen shows
+ * ("change.shown"): what is stored, and what an email or the engine reads,
+ * stays as written. Null when it is not one of ScaleX's own.
+ */
+function shownSiteLine(line: string, tr: Tr): string {
+  const said = siteLines.parse(line);
+  return said ? tr(said.key.replace(/^change\./, "change.shown."), said.values) : line;
+}
+
+/**
+ * The short title of a website change: which page's text changes. The words
+ * now and after stay whole in its detail, and every screen shows them beside
+ * the answer. Null when the proposal does not keep both.
+ */
+function shownSiteTitle(detail: unknown, tr: Tr): string | null {
+  const { url, find, replace } = record(detail);
+  if (typeof url !== "string" || typeof find !== "string" || typeof replace !== "string")
+    return null;
+  try {
+    const { pathname } = new URL(url);
+    const page = pathname === "/" ? tr("change.shown.home") : decodeURI(pathname);
+    return tr("change.shown.summary", { page });
+  } catch {
+    return null;
+  }
+}
 const CASE_LINES: ReadonlySet<string> = new Set(["statement", "breakeven_condition"]);
 const WAY_BACK: ReadonlySet<string> = new Set(["if_you_change_your_mind"]);
 
@@ -238,11 +266,17 @@ export function proposalIn<P extends Said>(proposal: P, locale: AppLocale): P {
   const action = record(proposal.action);
   const title = titleIn(action, locale);
   if (title === null) return proposal;
-  const read = { ...action, summary: title };
-  const said = { ...proposal, action: read as P["action"] };
-  if (locale === "en" || proposal.module !== "site") return said;
+  if (proposal.module !== "site")
+    return { ...proposal, action: { ...action, summary: title } as P["action"] };
   const tr = words(locale, "siteWords");
-  const say = (line: string) => siteLines.say(line, tr, locale);
+  // Only a title ScaleX wrote is shortened: a person's own stays as written.
+  const own = siteChanges.parse(String(action.summary).trim()) !== null;
+  const read = {
+    ...action,
+    summary: (own ? shownSiteTitle(action.detail, tr) : null) ?? title,
+  };
+  const said = { ...proposal, action: read as P["action"] };
+  const say = (line: string) => shownSiteLine(line, tr);
   const { rationale } = record(action.detail);
   if (typeof rationale === "string") {
     said.action = {

@@ -61,28 +61,28 @@ describe("the head states the month's main fact", () => {
       item(1, "2026-09-30T10:00:00Z"), // last month: not counted
     ];
     expect(reviewsHeadline({ reviews, today: TODAY })).toBe(
-      "2 reviews of 3 stars or fewer this month, of 3.",
+      "2 reviews of 3 stars or fewer this month, of 3",
     );
     expect(thisMonth(reviews, TODAY)).toHaveLength(3);
   });
 
   it("singular, none poor, none this month, none at all", () => {
     expect(reviewsHeadline({ reviews: [item(1, "2026-10-01T00:00:00Z")], today: TODAY })).toBe(
-      "1 review of 3 stars or fewer this month, of 1.",
+      "1 review of 3 stars or fewer this month, of 1",
     );
     expect(
       reviewsHeadline({
         reviews: [item(5, "2026-10-01T00:00:00Z"), item(null, "2026-10-02T00:00:00Z")],
         today: TODAY,
       }),
-    ).toBe("None of this month's 2 reviews is 3 stars or fewer.");
+    ).toBe("None of this month's 2 reviews is 3 stars or fewer");
     expect(reviewsHeadline({ reviews: [item(4, "2026-10-01T00:00:00Z")], today: TODAY })).toBe(
-      "This month's one review isn't 3 stars or fewer.",
+      "This month's one review isn't 3 stars or fewer",
     );
     expect(reviewsHeadline({ reviews: [item(4, "2026-09-01T00:00:00Z")], today: TODAY })).toBe(
-      "No new reviews this month.",
+      "No new reviews this month",
     );
-    expect(reviewsHeadline({ reviews: [], today: TODAY })).toBe("No reviews here yet.");
+    expect(reviewsHeadline({ reviews: [], today: TODAY })).toBe("No reviews here yet");
   });
 });
 

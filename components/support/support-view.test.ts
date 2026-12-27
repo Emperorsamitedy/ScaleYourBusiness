@@ -11,14 +11,15 @@ import {
 
 describe("supportHeadline and waitingTitle", () => {
   it("states the rule only when there is something approved to say", () => {
-    expect(supportHeadline(3)).toBe("The assistant only says what you approved.");
-    expect(supportHeadline(0)).toBe("Nothing approved yet, so every question comes to you.");
+    expect(supportHeadline(3, 0)).toBe("The assistant only says what you approved.");
+    expect(supportHeadline(0, 0)).toBe("Nothing approved yet, so every question comes to you");
+    expect(supportHeadline(3, 4)).toBe("4 messages waiting for you");
   });
 
-  it("counts who is waiting in words", () => {
-    expect(waitingTitle(0)).toBe("Nobody waiting for you");
-    expect(waitingTitle(1)).toBe("One waiting for you");
-    expect(waitingTitle(12)).toBe("12 waiting for you");
+  it("counts the messages waiting", () => {
+    expect(waitingTitle(0)).toBe("No messages waiting for you");
+    expect(waitingTitle(1)).toBe("1 message waiting for you");
+    expect(waitingTitle(12)).toBe("12 messages waiting for you");
   });
 });
 

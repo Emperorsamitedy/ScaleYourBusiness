@@ -95,6 +95,13 @@ import { Logo } from "../brand/Mark";
 import type { MarketView } from "./MarketBar";
 import { AdCountryPick, PostingClockLine, SellToLine } from "./MarketBar";
 
+/** Whether a goal's own words already give its target figure: it is said once. */
+function saysFigure(statement: string | null, target: string): boolean {
+  const digits = (s: string) => s.replace(/\D/g, "");
+  const wanted = digits(target);
+  return wanted !== "" && digits(statement ?? "").includes(wanted);
+}
+
 interface Goal {
   goal_id: string;
   statement: string | null;
@@ -1365,7 +1372,9 @@ export function ContentScreen() {
                   <span className="ct-goal-meta">
                     {[
                       g.horizon ? horizonWord(g.horizon, tr) : null,
-                      g.target_value ? tr("goals.target", { value: g.target_value }) : null,
+                      g.target_value && !saysFigure(g.statement, g.target_value)
+                        ? tr("goals.target", { value: g.target_value })
+                        : null,
                     ]
                       .filter((part) => part !== null)
                       .join(" · ")}

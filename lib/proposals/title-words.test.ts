@@ -536,17 +536,17 @@ describe("a proposal as a screen reads it", () => {
     for (const l of LOCALES) expect(proposalIn(theirs, l)).toEqual(theirs);
   });
 
-  it("keeps a page's own words in a website change's title, even a bare number or a day", () => {
+  it("titles a website change by its page, and keeps the page's own words in its detail", () => {
     for (const [find, replace] of [
       ["0045", "12900"],
       ["2026-12-24", "2026-12-31"],
     ] as const) {
       const summary = `On x.example: “${find}” → “${replace}”`;
       const detail = { url: "https://x.example", find, replace };
-      for (const l of OTHERS) {
+      for (const l of ["en", ...OTHERS] as const) {
         const read = proposalIn({ module: "site", action: { summary, detail } }, l);
-        expect(read.action.summary, l).toContain(find);
-        expect(read.action.summary, l).toContain(replace);
+        expect(read.action.summary, l).not.toContain(find);
+        expect(read.action.summary, l).not.toContain(summary);
         expect(read.action.detail, l).toEqual(detail);
       }
     }
@@ -578,14 +578,18 @@ describe("a proposal as a screen reads it", () => {
       },
     };
     const read = proposalIn(change, "hu-HU");
+    // A title the owner wrote stays the owner's.
+    expect(read.action.summary).toBe("Dishwasher line");
     expect(read.action.detail.url).toBe("https://x.example");
     expect(read.action.detail.rationale).toContain("A jóváhagyás");
-    expect(read.scenario.base_case.statement).toContain("Az oldal az újat mondja");
+    expect(read.scenario.base_case.statement).toContain("Az oldalon az új szöveg jelenik meg");
     expect(read.scenario.assumptions[0]!.statement).toContain("240 ms");
     expect(read.scenario.assumptions[1]!.statement).toBe("My own note");
-    expect(read.scenario.breakeven_condition).toContain("nincs költés");
+    expect(read.scenario.breakeven_condition).toContain("Nincs költség");
     expect(read.reversibility.level).toBe("easy");
-    expect(read.reversibility.if_you_change_your_mind).toContain("Egy kattintás");
+    expect(read.reversibility.if_you_change_your_mind).toContain(
+      "Egy kattintással bármikor visszaáll",
+    );
     const other = { ...change, module: "diagnosis" };
     expect(proposalIn(other, "hu-HU").scenario).toEqual(change.scenario);
   });

@@ -1,0 +1,2 @@
+ALTER TABLE "business_profiles" ADD COLUMN "assistant_name" text;--> statement-breakpoint
+ALTER TABLE "business_profiles" ADD CONSTRAINT "business_profiles_assistant_name" CHECK ("business_profiles"."assistant_name" IS NULL OR char_length("business_profiles"."assistant_name") BETWEEN 1 AND 20);

@@ -28,7 +28,7 @@ const html = () =>
 describe("Grow's front page (TASKS-TEDI 94)", () => {
   it("says what Grow is for in one heading and one line, with no small label above", () => {
     const page = html();
-    expect(page).toContain("Bring in more customers.</h1>");
+    expect(page).toContain("Bring in more customers</h1>");
     expect(page).toContain("Lex drafts the work. You approve it.");
     expect(page).not.toContain("ph-kicker");
   });

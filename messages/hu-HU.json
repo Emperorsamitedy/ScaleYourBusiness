@@ -29,7 +29,7 @@
     "close": "Bezárás",
     "switchBusiness": "Másik vállalkozás",
     "watching": "Figyelés · {day}. nap / {of}",
-    "ask": "Kérdezze Lexet",
+    "ask": "Kérdezzen, Lex válaszol",
     "answered": "Lex válaszolt",
     "signOut": "Kijelentkezés",
     "signingOut": "Kijelentkezés…",
@@ -1399,8 +1399,8 @@
         "how": "Hogyan",
         "interview": "Ön, a válaszaiban",
         "estimate": "Ön, a válaszaiban, becslésként",
-        "conversation": "Ön, Lexszel beszélgetve",
-        "conversationEstimate": "Ön, Lexszel beszélgetve, becslésként",
+        "conversation": "Ön, beszélgetés közben",
+        "conversationEstimate": "Ön, beszélgetés közben, becslésként",
         "measuredBy": "Mérte: {provider}",
         "measured": "Az összekapcsolt fiókja mérte",
         "readOn": "Olvasva itt: {site}",
@@ -1710,7 +1710,7 @@
       "fell": "{noun}: csökkenés, {date}: {actual}, {pct}%-kal kevesebb a szokásosnál a hét ezen napján, {days, plural, one {# napon át} other {# egymást követő napon}}.",
       "fellInterrupted": "{noun}: csökkenés, {date}: {actual}, {pct}%-kal kevesebb a szokásosnál a hét ezen napján, {days, plural, one {# napon át} other {# egymást követő napon}}. Heti szinten {wow}%-kal alacsonyabb, ami elég a figyelés idő előtti leállításához.",
       "revenueDrop": "Az árbevétel egy hét alatt több mint {pct}%-kal esik",
-      "critical": "Komoly probléma derül ki abból, amit Lexnek mondott",
+      "critical": "Komoly probléma derül ki abból, amit Ön elmondott",
       "reopen": "Megváltoztatja valamelyik fő választ, amelyre a jelentés épül"
     },
     "goals": {
@@ -1841,7 +1841,7 @@
       "profit": "nyereség: {span}, a kedvezőtlentől a kedvező esetig",
       "likeliest": "legvalószínűbb: {statement}",
       "none": "Ehhez nem készült előrejelzés a pénzügyi hatásról.",
-      "noRange": "Ehhez nem készült előrejelzés pénzbeli tartománnyal. Az esetek szavakban:",
+      "noRange": "Ehhez nincs pénzbeli előrejelzés.",
       "case": {
         "downside": "kedvezőtlen",
         "likeliest": "legvalószínűbb",
@@ -1855,7 +1855,7 @@
       "notRecorded": "Nincs rögzítve",
       "disagree": "{count, plural, one {# forrás ellentmond} other {# forrás ellentmond}}",
       "breakEven": "Fedezeti pont",
-      "manual": "Ezt mondta: „{limits}”. Ezt nem tudom ellenőrizni, ezért ellenőrizze Ön."
+      "manual": "Az Ön szabálya: „{limits}”. Ezt Lex nem tudja ellenőrizni, kérjük, ellenőrizze Ön."
     },
     "decisions": "Döntések",
     "stats": "Jellemző döntési idő ebben a hónapban: {median} · jóváhagyva: {approved} / {decided}",
@@ -1865,13 +1865,12 @@
     },
     "empty": {
       "title": "Semmi sem vár döntésre.",
-      "lede": "A jelentéséből, a számaiból, a céljaiból, a hirdetései és tartalmai ellenőrzéséből, valamint a Lexszel folytatott beszélgetéseiből származó javaslatok először ide kerülnek. Mindegyiknél látja, mi fog történni, miért, és mit jelent az elutasítás. Semmi sem fut az Ön igenje nélkül.",
+      "lede": "A jelentéséből, a számaiból, a céljaiból, a hirdetései és tartalmai ellenőrzéséből, valamint a beszélgetéseiből származó javaslatok először ide kerülnek. Mindegyiknél látja, mi fog történni, miért, és mit jelent az elutasítás. Semmi sem fut az Ön igenje nélkül.",
       "check": "A legutóbbi jelentés átnézése javaslatokért"
     },
     "held": {
       "label": "Az Ön utasítására visszatartva · {count}",
-      "stamp": "Visszatartva · nem kerül javaslatra",
-      "note": "Ezt magam tartottam vissza, mert Ön ezt mondta: „{limit}”."
+      "note": "Az Ön szabálya: „{limit}”"
     },
     "m": {
       "changes": "Mi változik",
@@ -4951,8 +4950,8 @@
       "headNone": "Még nincsenek nyitott üzletek.",
       "headNoValue": "{open, plural, one {# nyitott üzlet} other {# nyitott üzlet}}, egyiknek sincs még értéke.",
       "headCantWeigh": "{open, plural, one {# nyitott üzlet} other {# nyitott üzlet}} {totals} értékben. Még nem tudom súlyozni őket.",
-      "headLikely": "Valószínűleg {low} és {high} közötti összeg zárul le.",
-      "headLikelyMore": "Valószínűleg {low} és {high} közötti összeg zárul le, és további összegek {others, plural, one {# másik pénznemben} other {# másik pénznemben}}.",
+      "headLikely": "Valószínűleg {low} és {high} közötti összeg zárul le",
+      "headLikelyMore": "Valószínűleg {low} és {high} közötti összeg zárul le, és további összegek {others, plural, one {# másik pénznemben} other {# másik pénznemben}}",
       "follow": {
         "drafted": "megfogalmazva",
         "approved": "jóváhagyva",
@@ -4979,11 +4978,11 @@
     },
     "thisMonth": "ebben a hónapban",
     "headline": {
-      "none": "Itt még nincsenek értékelések.",
-      "noneThisMonth": "Ebben a hónapban nincs új értékelés.",
-      "oneFine": "Az e havi egyetlen értékelés nem {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb.",
-      "noneFine": "Az e havi {count, plural, one {# értékelés} other {# értékelés}} közül egyik sem {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb.",
-      "poor": "{poor, plural, one {# értékelés} other {# értékelés}} {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb ebben a hónapban, összesen {total} közül."
+      "none": "Itt még nincsenek értékelések",
+      "noneThisMonth": "Ebben a hónapban nincs új értékelés",
+      "oneFine": "Az e havi egyetlen értékelés nem {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb",
+      "noneFine": "Az e havi {count, plural, one {# értékelés} other {# értékelés}} közül egyik sem {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb",
+      "poor": "{poor, plural, one {# értékelés} other {# értékelés}} {stars, plural, one {# csillagos} other {# csillagos}} vagy annál kevesebb ebben a hónapban, összesen {total} közül"
     },
     "aside": "{count, plural, one {# értékelés} other {# értékelés}} nyilvántartva · megőrzés: {days, plural, one {# nap} other {# nap}}",
     "readNote": {
@@ -5624,6 +5623,7 @@
     }
   },
   "chat": {
+    "name": "Lex",
     "meta": {
       "title": "Lex · ScaleX"
     },
@@ -5631,7 +5631,7 @@
     "loading": "A beszélgetés megnyitása…",
     "signedOut": {
       "title": "Ön nincs bejelentkezve",
-      "copy": "Bejelentkezés után kérdezheti Lexet. A válaszok az Ön saját adataiból származnak.",
+      "copy": "Bejelentkezés után kérdezhet, és Lex válaszol. A válaszok az Ön saját adataiból származnak.",
       "signIn": "Bejelentkezés"
     },
     "error": {
@@ -6233,12 +6233,12 @@
     },
     "failed": "ez nem sikerült",
     "headline": {
-      "none": "Még nincsenek importált ügyfelek.",
-      "count": "{total, plural, one {# ügyfél.} other {# ügyfél.}}",
-      "quietNone": "Egyikük sem csendesedett el.",
-      "quietAll": "Mindegyikük elcsendesedett.",
-      "quiet": "{lapsed, plural, one {# elcsendesedett.} other {# elcsendesedett.}}",
-      "join": "{first} {then}"
+      "none": "Még nincsenek importált ügyfelek",
+      "count": "{total, plural, one {# ügyfél} other {# ügyfél}}",
+      "quietNone": "egyikük sem csendesedett el",
+      "quietAll": "mindegyikük elcsendesedett",
+      "quiet": "{lapsed, plural, one {# elcsendesedett} other {# elcsendesedett}}",
+      "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "aktív",
@@ -7082,7 +7082,7 @@
       "begin": "Kezdés"
     },
     "headline": {
-      "none": "Még semmi sincs jóváhagyva, ezért minden kérdés Önhöz kerül.",
+      "none": "Még semmi sincs jóváhagyva, ezért minden kérdés Önhöz kerül",
       "some": "Az asszisztens csak azt mondja, amit Ön jóváhagyott."
     },
     "testWidget": "A csevegés kipróbálása",
@@ -7095,9 +7095,10 @@
     },
     "convos": {
       "empty": "Még nincs üzenet. A weboldala csevegőjéből érkező kérdések és a támogatási címére küldött e-mailek ide érkeznek.",
-      "messages": "{count, plural, one {{n} üzenet} other {{n} üzenet}} · {when}"
+      "messages": "{count, plural, one {{n} üzenet} other {{n} üzenet}} · {when}",
+      "title": "Üzenetek"
     },
-    "waitingTitle": "{count, plural, =0 {Senki sem vár Önre} one {# fő vár Önre} other {# fő vár Önre}}",
+    "waitingTitle": "{count, plural, =0 {Nincs Önre váró üzenet} one {# üzenet vár Önre} other {# üzenet vár Önre}}",
     "sla": {
       "yourTime": "Az Ön válaszideje: {hours} óra",
       "unset": "Nincs megadott válaszidő",
@@ -7562,7 +7563,7 @@
     "failed": "Valami hiba történt nálunk.",
     "failedTry": "Ez nem sikerült. Próbálja újra.",
     "failedShort": "Ez nem sikerült.",
-    "title": "{count, plural, =1 {Csak Ön tud ide bejelentkezni.} one {# személy tud ide bejelentkezni.} other {# személy tud ide bejelentkezni.}}",
+    "title": "{count, plural, =1 {Csak Ön tud ide bejelentkezni} one {# személy tud ide bejelentkezni} other {# személy tud ide bejelentkezni}}",
     "youAre": "Az Ön szerepköre: {role, select, owner {tulajdonos} manager {menedzser} other {megtekintő}}",
     "members": {
       "title": "Ki tud bejelentkezni",
@@ -7699,7 +7700,8 @@
       "growth_manage": "Csak tulajdonos vagy menedzser adhat hozzá anyagokat és nyithat kreatív briefet.",
       "growth_voice": "Csak tulajdonos erősítheti meg a márkahangot és rögzíthet képmás-felhasználási engedélyt.",
       "business_erase": "Csak tulajdonos kérheti a vállalkozás törlését.",
-      "alerts_quiet_hours": "Csak tulajdonos állíthatja be, mikor ne jöjjön telefonos értesítés."
+      "alerts_quiet_hours": "Csak tulajdonos állíthatja be, mikor ne jöjjön telefonos értesítés.",
+      "assistant_name": "Csak tulajdonos változtathatja meg az asszisztens nevét."
     }
   },
   "authWords": {
@@ -9977,6 +9979,28 @@
       "reverse": {
         "manual": "A szerkesztőjében állítja vissza: az itteni előtte nézet a viszonyítási alap.",
         "engine": "Egy kattintás: az oldal korábbi állapota véglegesen tárolva van, nem csak egy ideig."
+      },
+      "shown": {
+        "summary": "Szövegmódosítás itt: {page}",
+        "home": "kezdőoldal",
+        "rationale": {
+          "manual": "A weboldala innen nem szerkeszthető. A jóváhagyás után megkapja a pontos módosítást és a lépéseket, amelyekkel Ön elvégezheti.",
+          "engine": "A jóváhagyás után a módosítás alkalmazásra vár. A régi oldal véglegesen megmarad."
+        },
+        "assumption": {
+          "platform": "Az oldal ezen fut: {platform}",
+          "baseline": "Az oldal {ms} ms alatt töltött be a javaslat készítésekor"
+        },
+        "case": {
+          "base": "Az oldalon az új szöveg jelenik meg. Más nem változik.",
+          "downside": "Az oldal hibás vagy lassú lesz. A régi oldal magától visszaáll, és Ön látja, miért.",
+          "upside": "Az előtte és az utána következő hetek összevethetők, amint az adatai be vannak kötve.",
+          "breakeven": "Nincs költség, csak a szöveg változik"
+        },
+        "reverse": {
+          "manual": "A saját szerkesztőjében állítja vissza. A régi szöveg itt megmarad.",
+          "engine": "Egy kattintással bármikor visszaáll a régi oldal."
+        }
       }
     },
     "error": {
@@ -11777,7 +11801,7 @@
       "title": "Csomag és számlázás"
     },
     "kicker": "Csomag és számlázás",
-    "none": "Még nincs csomag.",
+    "none": "Még nincs csomag",
     "plans": "Csomagok megtekintése",
     "tier": {
       "watch": "Watch",
@@ -12148,7 +12172,7 @@
       "history": "Előzmények"
     },
     "ask": {
-      "label": "Kérdezze Lexet",
+      "label": "Kérdezzen, Lex válaszol",
       "title": "Mit szeretne tudni?",
       "chips": "Lehetséges kérdések",
       "chip": {
@@ -12565,13 +12589,13 @@
     }
   },
   "palette": {
-    "label": "Keresés vagy kérdés Lexnek",
+    "label": "Keresés vagy kérdés",
     "group": {
       "recent": "Legutóbbiak",
       "screens": "Képernyők",
       "actions": "Műveletek"
     },
-    "askLine": "Kérdés Lexnek: {question}",
+    "askLine": "Kérdés: {question}",
     "switchTo": "Váltás erre: {name}",
     "shortcuts": "Billentyűparancsok",
     "empty": "Nincs találat.",
@@ -12585,7 +12609,7 @@
     "title": "Billentyűparancsok",
     "everywhere": "Mindenhol",
     "then": "majd",
-    "palette": "Keresés vagy kérdés Lexnek",
+    "palette": "Keresés vagy kérdés",
     "go": "Ugrás ide: {screen}",
     "help": "A lista megjelenítése",
     "close": "A megnyitott elem bezárása",
@@ -12595,7 +12619,7 @@
     "meta": {
       "title": "Növekedés · ScaleX"
     },
-    "title": "Szerezzen több ügyfelet.",
+    "title": "Szerezzen több ügyfelet",
     "lede": "Lex előkészíti, Ön jóváhagyja.",
     "waiting": "{count, plural, one {# vár Önre} other {# vár Önre}}",
     "unanswered": "{count, plural, one {# választ vár} other {# választ vár}}",
@@ -12690,7 +12714,7 @@
         "title": "Meséljen a vállalkozásáról",
         "line": "Nagyjából nyolc perc. Minden válasz megmarad.",
         "started": "Folytassa ott, ahol abbahagyta.",
-        "withLex": "Beszélgetés Lexszel",
+        "withLex": "Beszélgetés",
         "withForm": "Űrlap kitöltése",
         "both": "A kérdések ugyanazok. Bármikor válthat.",
         "withRecon": "Weboldalam beolvasása",
@@ -12786,7 +12810,18 @@
     "meta": "Beállítások · ScaleX",
     "loading": "A beállításai betöltése…",
     "team": "Ki tud bejelentkezni",
-    "mandates": "Ki segíthet a vállalkozásában"
+    "mandates": "Ki segíthet a vállalkozásában",
+    "assistant": {
+      "title": "Az asszisztens neve",
+      "label": "Név",
+      "note": "Hagyja üresen, ha a megszokott nevet szeretné.",
+      "why": {
+        "long": "Legfeljebb {max} betűt használjon.",
+        "letters": "Csak betűket használjon. Közöttük lehet szóköz vagy kötőjel.",
+        "reserved": "Ez a név nem használható. Válasszon másikat.",
+        "failed": "Nem sikerült menteni. Próbálja újra."
+      }
+    }
   },
   "outside": {
     "meta": {

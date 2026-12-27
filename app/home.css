@@ -316,6 +316,22 @@
   font-weight: 500;
   color: var(--ok);
 }
+/* a page's words, now and after */
+.hd-words {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hd-words dt {
+  color: var(--sheet-ink-2);
+}
+.hd-words dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .hd-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1841,7 +1841,7 @@
       "profit": "利润 {span}，从下行到上行",
       "likeliest": "最可能：{statement}",
       "none": "这一项没有预测资金影响。",
-      "noRange": "这一项没有预测金额范围。各情形的文字描述如下：",
+      "noRange": "这一项没有金额预测。",
       "case": {
         "downside": "下行",
         "likeliest": "最可能",
@@ -1855,7 +1855,7 @@
       "notRecorded": "未记录",
       "disagree": "{count, plural, other {# 个来源意见不一}}",
       "breakEven": "盈亏平衡点",
-      "manual": "您告诉过我：“{limits}”。我无法替您核对，请您自己核对。"
+      "manual": "您的规则：“{limits}”。Lex 无法核对这一点，请您自己核对。"
     },
     "decisions": "决定",
     "stats": "本月通常的决定用时：{median} · 已批准 {approved} / {decided}",
@@ -1870,8 +1870,7 @@
     },
     "held": {
       "label": "按您的指示搁置 · {count}",
-      "stamp": "已搁置 · 不会被提出",
-      "note": "我自己拦下了这一项，因为您说过“{limit}”。"
+      "note": "您的规则：“{limit}”"
     },
     "m": {
       "changes": "改动内容",
@@ -4951,8 +4950,8 @@
       "headNone": "还没有进行中的交易。",
       "headNoValue": "{open, plural, other {# 笔进行中的交易}}，都还没有金额。",
       "headCantWeigh": "{open, plural, other {# 笔进行中的交易}}，金额 {totals}。我暂时还无法加权。",
-      "headLikely": "{low}-{high} 可能成交。",
-      "headLikelyMore": "{low}-{high} 可能成交，另有部分以{others, plural, other {另外 # 种货币}}计。",
+      "headLikely": "{low}-{high} 可能成交",
+      "headLikelyMore": "{low}-{high} 可能成交，另有部分以{others, plural, other {另外 # 种货币}}计",
       "follow": {
         "drafted": "已起草",
         "approved": "已批准",
@@ -4979,11 +4978,11 @@
     },
     "thisMonth": "本月",
     "headline": {
-      "none": "这里还没有评价。",
-      "noneThisMonth": "本月没有新评价。",
-      "oneFine": "本月唯一的一条评价不是{stars, plural, other { # 星}}或以下。",
-      "noneFine": "本月的{count, plural, other { # 条评价}}中，没有一条是{stars, plural, other { # 星}}或以下。",
-      "poor": "本月 {total} 条评价中，有{poor, plural, other { # 条}}为{stars, plural, other { # 星}}或以下。"
+      "none": "这里还没有评价",
+      "noneThisMonth": "本月没有新评价",
+      "oneFine": "本月唯一的一条评价不是{stars, plural, other { # 星}}或以下",
+      "noneFine": "本月的{count, plural, other { # 条评价}}中，没有一条是{stars, plural, other { # 星}}或以下",
+      "poor": "本月 {total} 条评价中，有{poor, plural, other { # 条}}为{stars, plural, other { # 星}}或以下"
     },
     "aside": "{count, plural, other {已存档 # 条评价}} · {days, plural, other {保留 # 天}}",
     "readNote": {
@@ -5624,6 +5623,7 @@
     }
   },
   "chat": {
+    "name": "Lex",
     "meta": {
       "title": "Lex · ScaleX"
     },
@@ -6233,12 +6233,12 @@
     },
     "failed": "没有成功",
     "headline": {
-      "none": "还没有导入任何客户。",
-      "count": "{total, plural, other {# 位客户。}}",
-      "quietNone": "没有人沉寂。",
-      "quietAll": "他们全都沉寂了。",
-      "quiet": "{lapsed, plural, other {其中 # 位已沉寂。}}",
-      "join": "{first}{then}"
+      "none": "还没有导入任何客户",
+      "count": "{total, plural, other {# 位客户}}",
+      "quietNone": "没有人沉寂",
+      "quietAll": "全都沉寂了",
+      "quiet": "{lapsed, plural, other {其中 # 位已沉寂}}",
+      "join": "{first}，{then}"
     },
     "lifecycle": {
       "active": "活跃",
@@ -7082,7 +7082,7 @@
       "begin": "开始"
     },
     "headline": {
-      "none": "还没有任何已批准的内容，所以每个问题都会转给您。",
+      "none": "还没有任何已批准的内容，所以每个问题都会转给您",
       "some": "助手只说您已批准的内容。"
     },
     "testWidget": "测试聊天",
@@ -7095,9 +7095,10 @@
     },
     "convos": {
       "empty": "还没有消息。来自您网站聊天的问题和发往您支持邮箱的邮件都会到这里。",
-      "messages": "{count, plural, other {{n} 条消息}} · {when}"
+      "messages": "{count, plural, other {{n} 条消息}} · {when}",
+      "title": "消息"
     },
-    "waitingTitle": "{count, plural, =0 {没有人在等待您} other {# 位正在等待您}}",
+    "waitingTitle": "{count, plural, =0 {没有待您回复的消息} other {# 条消息待您回复}}",
     "sla": {
       "yourTime": "您的回复时间：{hours} 小时",
       "unset": "未设置回复时间",
@@ -7562,7 +7563,7 @@
     "failed": "我们这边出了问题。",
     "failedTry": "没有成功。请重试。",
     "failedShort": "没有成功。",
-    "title": "{count, plural, =1 {只有您可以在这里登录。} other {有 # 人可以在这里登录。}}",
+    "title": "{count, plural, =1 {只有您可以在这里登录} other {有 # 人可以在这里登录}}",
     "youAre": "您是{role, select, owner {所有者} manager {经理} other {查看者}}",
     "members": {
       "title": "谁可以登录",
@@ -7699,7 +7700,8 @@
       "growth_manage": "只有所有者或经理可以添加素材并创建创意简报。",
       "growth_voice": "只有所有者可以确认品牌语气并记录肖像授权。",
       "business_erase": "只有所有者可以申请删除这家企业。",
-      "alerts_quiet_hours": "只有所有者可以设置手机通知的静音时段。"
+      "alerts_quiet_hours": "只有所有者可以设置手机通知的静音时段。",
+      "assistant_name": "只有所有者可以更改助手的名称。"
     }
   },
   "authWords": {
@@ -9977,6 +9979,28 @@
       "reverse": {
         "manual": "您在自己的编辑器里改回去：这里的更改前渲染就是参照。",
         "engine": "一键即可：页面之前的状态被永久保存，而不只保存一段时间。"
+      },
+      "shown": {
+        "summary": "更改{page}上的文字",
+        "home": "首页",
+        "rationale": {
+          "manual": "无法从这里编辑您的网站。批准后，您会得到确切的更改内容和自行操作的步骤。",
+          "engine": "批准后，更改会等待应用。旧页面会永久保存。"
+        },
+        "assumption": {
+          "platform": "该页面运行在 {platform} 上",
+          "baseline": "提出建议时，页面加载用时 {ms} 毫秒"
+        },
+        "case": {
+          "base": "页面显示新文字。其他内容不变。",
+          "downside": "页面出错或变慢。旧页面会自动恢复，您也会看到原因。",
+          "upside": "接入您的数据后，可以对比更改前后各几周的情况。",
+          "breakeven": "无需花费，只更改文字"
+        },
+        "reverse": {
+          "manual": "您在自己的编辑器里改回去。旧文字保存在这里。",
+          "engine": "随时一键恢复旧页面。"
+        }
       }
     },
     "error": {
@@ -11777,7 +11801,7 @@
       "title": "方案与账单"
     },
     "kicker": "方案与账单",
-    "none": "还没有方案。",
+    "none": "还没有方案",
     "plans": "查看方案",
     "tier": {
       "watch": "Watch",
@@ -12595,7 +12619,7 @@
     "meta": {
       "title": "增长 · ScaleX"
     },
-    "title": "吸引更多客户。",
+    "title": "吸引更多客户",
     "lede": "Lex 负责起草，由您批准。",
     "waiting": "{count, plural, other {# 项等待您处理}}",
     "unanswered": "{count, plural, other {# 条等待回复}}",
@@ -12786,7 +12810,18 @@
     "meta": "设置 · ScaleX",
     "loading": "正在加载您的设置…",
     "team": "谁可以登录",
-    "mandates": "谁可以协助您的企业"
+    "mandates": "谁可以协助您的企业",
+    "assistant": {
+      "title": "您的助手的名字",
+      "label": "名字",
+      "note": "留空即可恢复原来的名字。",
+      "why": {
+        "long": "最多使用 {max} 个字。",
+        "letters": "只能使用文字，中间可以有空格或连字符。",
+        "reserved": "这个名字不能使用，请换一个。",
+        "failed": "未能保存，请重试。"
+      }
+    }
   },
   "outside": {
     "meta": {

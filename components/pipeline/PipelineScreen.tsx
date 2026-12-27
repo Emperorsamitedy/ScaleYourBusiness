@@ -130,7 +130,7 @@ function DealCard({ d, busy, act }: { d: DealCardView; busy: boolean; act: Act }
           </>
         )}
       </p>
-      <details className="pl-edit">
+      <details className="fold pl-edit">
         <summary>{tr("card.change")}</summary>
         <label className="pl-field">
           <span className="label">{tr("card.stage")}</span>

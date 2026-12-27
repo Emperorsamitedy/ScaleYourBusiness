@@ -36,6 +36,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EmergencyStop } from "../execution/EmergencyStop";
+import { summaryHead } from "../home/format";
 import { moneyText } from "../sheet/num";
 import { RangeBar } from "../sheet/RangeBar";
 import { useTr } from "../sheet/useTr";
@@ -797,7 +798,8 @@ export function QueueScreen() {
             <tr key={l.line}>
               <th scope="row">
                 {l.line}
-                {l.sub && <span className="q-line-sub">{l.sub}</span>}
+                {/* A page's address may break after a slash, never inside a word. */}
+                {l.sub && <span className="q-line-sub">{l.sub.replace(/\//g, "/\u200b")}</span>}
               </th>
               <td className={readsAsWords(l.before) ? "q-before q-words" : "q-before"}>
                 {l.before}
@@ -945,6 +947,7 @@ export function QueueScreen() {
     );
   };
 
+  const noSource = qw.tr("evidence.noSource");
   const evidenceBlock = (p: Proposal) => {
     const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
     return (
@@ -960,7 +963,9 @@ export function QueueScreen() {
                   {l.leansHard && <span className="q-leans">{t("evidence.leans")}</span>}
                 </span>
                 <span className="q-ev-src">
-                  {l.source} · <b>{evidenceBasis(l.basis)}</b>
+                  {/* An assumption says so in its own word: "no source on record" beside it said it twice. */}
+                  {l.source !== noSource && `${l.source} · `}
+                  <b>{evidenceBasis(l.basis)}</b>
                 </span>
               </li>
             ))}
@@ -1075,7 +1080,6 @@ export function QueueScreen() {
       <ul className="q-side-list">
         {q.blocked.map((p) => (
           <li key={p.id}>
-            <p className="q-side-stamp">{t("held.stamp")}</p>
             <p className="q-side-title">{p.action.summary}</p>
             <p className="q-side-note">
               {t("held.note", {
@@ -1414,6 +1418,19 @@ export function QueueScreen() {
           {picked.size > 0 ? t("bulk.selected", { count: picked.size }) : t("bulk.tick")}
         </h1>
       </header>
+      {/* What each yes would change, read before the one button that says it for all. */}
+      {picked.size > 0 && (
+        <section className="q-picked">
+          {q.pending
+            .filter((p) => picked.has(p.id))
+            .map((p) => (
+              <div key={p.id}>
+                <h2 className="q-picked-title">{summaryHead(p.action.summary)}</h2>
+                {changeLines(p.action, undefined, qw) && changeBlock(p, true)}
+              </div>
+            ))}
+        </section>
+      )}
       {picked.size > 0 && (
         <section className="q-decide">
           <div className="q-schedule">
@@ -1577,11 +1594,13 @@ export function QueueScreen() {
               <ul className="q-side-list">
                 {decidedToday.map((p) => (
                   <li key={p.id}>
-                    <p className="q-side-stamp">
-                      {historyStamp(p, w)}
-                      {p.rejection_reason ? ` · ${p.rejection_reason}` : ""}
-                    </p>
+                    <p className="q-side-stamp">{historyStamp(p, w)}</p>
                     <p className="q-side-title">{p.action.summary}</p>
+                    {p.rejection_reason && (
+                      <p className="q-side-note">
+                        {t("side.youSaid", { words: p.rejection_reason })}
+                      </p>
+                    )}
                     {p.change_request && (
                       <p className="q-side-note">
                         {t("side.youAsked", { words: p.change_request })}

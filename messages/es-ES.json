@@ -1961,7 +1961,7 @@
       "profit": "beneficio {span}, del escenario pesimista al optimista",
       "likeliest": "lo más probable: {statement}",
       "none": "No hay ninguna previsión de efecto económico para esta propuesta.",
-      "noRange": "No hay ninguna previsión de rango económico para esta propuesta; los escenarios, en palabras:",
+      "noRange": "Sin previsión de dinero para esta propuesta.",
       "case": {
         "downside": "pesimista",
         "likeliest": "más probable",
@@ -1975,7 +1975,7 @@
       "notRecorded": "No registrado",
       "disagree": "{count, plural, one {# fuente discrepa} many {# fuentes discrepan} other {# fuentes discrepan}}",
       "breakEven": "Punto de equilibrio",
-      "manual": "Usted me dijo: «{limits}». No puedo comprobarlo, así que compruébelo usted."
+      "manual": "Su regla: «{limits}». Lex no puede comprobarlo; compruébelo usted."
     },
     "decisions": "Decisiones",
     "stats": "Tiempo habitual para decidir este mes: {median} · aprobadas {approved} de {decided}",
@@ -1990,8 +1990,7 @@
     },
     "held": {
       "label": "Retenidas por indicación suya · {count}",
-      "stamp": "Retenida · no se propondrá",
-      "note": "La retuve yo mismo porque usted dijo «{limit}»."
+      "note": "Su regla: «{limit}»"
     },
     "m": {
       "changes": "Qué cambia",
@@ -4951,8 +4950,8 @@
       "headNone": "Todavía no hay oportunidades abiertas.",
       "headNoValue": "{open, plural, one {# oportunidad abierta} many {# oportunidades abiertas} other {# oportunidades abiertas}}, ninguna con valor todavía.",
       "headCantWeigh": "{open, plural, one {# oportunidad abierta} many {# oportunidades abiertas} other {# oportunidades abiertas}} por valor de {totals}. Todavía no puedo ponderarlas.",
-      "headLikely": "Probablemente se cierren entre {low} y {high}.",
-      "headLikelyMore": "Probablemente se cierren entre {low} y {high}, y más en {others, plural, one {# moneda más} many {# monedas más} other {# monedas más}}.",
+      "headLikely": "Probablemente se cierren entre {low} y {high}",
+      "headLikelyMore": "Probablemente se cierren entre {low} y {high}, y más en {others, plural, one {# moneda más} many {# monedas más} other {# monedas más}}",
       "follow": {
         "drafted": "redactado",
         "approved": "aprobado",
@@ -4979,11 +4978,11 @@
     },
     "thisMonth": "este mes",
     "headline": {
-      "none": "Todavía no hay reseñas aquí.",
-      "noneThisMonth": "No hay reseñas nuevas este mes.",
-      "oneFine": "La única reseña de este mes no es de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos.",
-      "noneFine": "Ninguna de las {count, plural, one {# reseña} many {# reseñas} other {# reseñas}} de este mes es de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos.",
-      "poor": "{poor, plural, one {# reseña} many {# reseñas} other {# reseñas}} de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos este mes, de {total}."
+      "none": "Todavía no hay reseñas aquí",
+      "noneThisMonth": "No hay reseñas nuevas este mes",
+      "oneFine": "La única reseña de este mes no es de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos",
+      "noneFine": "Ninguna de las {count, plural, one {# reseña} many {# reseñas} other {# reseñas}} de este mes es de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos",
+      "poor": "{poor, plural, one {# reseña} many {# reseñas} other {# reseñas}} de {stars, plural, one {# estrella} many {# estrellas} other {# estrellas}} o menos este mes, de {total}"
     },
     "aside": "{count, plural, one {# reseña} many {# reseñas} other {# reseñas}} guardadas · se conservan {days, plural, one {# día} many {# días} other {# días}}",
     "readNote": {
@@ -5624,6 +5623,7 @@
     }
   },
   "chat": {
+    "name": "Lex",
     "meta": {
       "title": "Lex · ScaleX"
     },
@@ -6233,12 +6233,12 @@
     },
     "failed": "eso no ha funcionado",
     "headline": {
-      "none": "Aún no se ha importado ningún cliente.",
-      "count": "{total, plural, one {# cliente.} many {# clientes.} other {# clientes.}}",
-      "quietNone": "Ninguno ha dejado de comprar.",
-      "quietAll": "Todos han dejado de comprar.",
-      "quiet": "{lapsed, plural, one {# ha dejado de comprar.} many {# han dejado de comprar.} other {# han dejado de comprar.}}",
-      "join": "{first} {then}"
+      "none": "Aún no se ha importado ningún cliente",
+      "count": "{total, plural, one {# cliente} many {# clientes} other {# clientes}}",
+      "quietNone": "ninguno ha dejado de comprar",
+      "quietAll": "todos han dejado de comprar",
+      "quiet": "{lapsed, plural, one {# ha dejado de comprar} many {# han dejado de comprar} other {# han dejado de comprar}}",
+      "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "activo",
@@ -7082,7 +7082,7 @@
       "begin": "Empezar"
     },
     "headline": {
-      "none": "Todavía no hay nada aprobado, así que todas las preguntas le llegan a usted.",
+      "none": "Todavía no hay nada aprobado, así que todas las preguntas le llegan a usted",
       "some": "El asistente solo dice lo que usted ha aprobado."
     },
     "testWidget": "Probar el chat",
@@ -7095,9 +7095,10 @@
     },
     "convos": {
       "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web y los correos a su dirección de soporte.",
-      "messages": "{count, plural, one {{n} mensaje} many {{n} mensajes} other {{n} mensajes}} · {when}"
+      "messages": "{count, plural, one {{n} mensaje} many {{n} mensajes} other {{n} mensajes}} · {when}",
+      "title": "Mensajes"
     },
-    "waitingTitle": "{count, plural, =0 {Nadie espera su respuesta} one {# persona espera su respuesta} many {# personas esperan su respuesta} other {# personas esperan su respuesta}}",
+    "waitingTitle": "{count, plural, =0 {Ningún mensaje espera su respuesta} one {# mensaje espera su respuesta} many {# mensajes esperan su respuesta} other {# mensajes esperan su respuesta}}",
     "sla": {
       "yourTime": "Su tiempo de respuesta: {hours} h",
       "unset": "Sin tiempo de respuesta fijado",
@@ -7562,7 +7563,7 @@
     "failed": "Algo ha salido mal por nuestra parte.",
     "failedTry": "Eso no ha funcionado. Inténtelo de nuevo.",
     "failedShort": "Eso no ha funcionado.",
-    "title": "{count, plural, =1 {Solo usted puede iniciar sesión aquí.} one {# persona puede iniciar sesión aquí.} many {# personas pueden iniciar sesión aquí.} other {# personas pueden iniciar sesión aquí.}}",
+    "title": "{count, plural, =1 {Solo usted puede iniciar sesión aquí} one {# persona puede iniciar sesión aquí} many {# personas pueden iniciar sesión aquí} other {# personas pueden iniciar sesión aquí}}",
     "youAre": "Su rol: {role, select, owner {propietario} manager {gestor} other {lector}}",
     "members": {
       "title": "Quién puede iniciar sesión",
@@ -7699,7 +7700,8 @@
       "growth_manage": "Solo un propietario o un gestor puede añadir recursos y abrir briefings creativos.",
       "growth_voice": "Solo un propietario puede confirmar la voz de marca y registrar las autorizaciones de imagen.",
       "business_erase": "Solo un propietario puede pedir que se elimine este negocio.",
-      "alerts_quiet_hours": "Solo un propietario puede fijar las horas sin notificaciones en el móvil."
+      "alerts_quiet_hours": "Solo un propietario puede fijar las horas sin notificaciones en el móvil.",
+      "assistant_name": "Solo un propietario puede cambiar el nombre del asistente."
     }
   },
   "authWords": {
@@ -9977,6 +9979,28 @@
       "reverse": {
         "manual": "Usted lo cambia de nuevo en su editor: la representación del antes que ve aquí es la referencia.",
         "engine": "Un clic: el estado anterior de la página se guarda de forma permanente, no durante un plazo."
+      },
+      "shown": {
+        "summary": "Cambiar el texto de {page}",
+        "home": "su página de inicio",
+        "rationale": {
+          "manual": "Su sitio web no se puede editar desde aquí. Al aprobarlo recibe el cambio exacto y los pasos para hacerlo usted.",
+          "engine": "Una vez aprobado, el cambio queda pendiente de aplicarse. La página anterior se guarda para siempre."
+        },
+        "assumption": {
+          "platform": "La página funciona con {platform}",
+          "baseline": "La página tardaba {ms} ms en cargar cuando se propuso"
+        },
+        "case": {
+          "base": "La página muestra el texto nuevo. No cambia nada más.",
+          "downside": "La página falla o se vuelve lenta. La anterior vuelve sola y usted ve por qué.",
+          "upside": "Se podrán comparar las semanas de antes y de después cuando sus cifras estén conectadas.",
+          "breakeven": "Sin gasto, solo cambia el texto"
+        },
+        "reverse": {
+          "manual": "Usted lo cambia de nuevo en su propio editor. El texto anterior se guarda aquí.",
+          "engine": "Con un clic vuelve la página anterior, en cualquier momento."
+        }
       }
     },
     "error": {
@@ -10983,8 +11007,8 @@
     },
     "record": "Resultados hasta ahora: {closed} comprobados · {gains} ayudaron · {losses} perjudicaron",
     "lower": "Bajar a «{station}»",
-    "confirm": "Dejar que Lex actúe solo",
-    "confirmNote": "Lex actuará sin preguntar cada vez, solo dentro de los límites que usted fijó. Puede bajarlo o detenerlo todo en cualquier momento.",
+    "confirm": "Permitir que Lex actúe por su cuenta",
+    "confirmNote": "Lex actuará sin preguntar cada vez, solo dentro de los límites que usted fijó. Puede bajar el nivel o detenerlo todo en cualquier momento.",
     "ceiling": "Por ahora, «{station}» es lo más alto posible aquí.",
     "notice": {
       "auto_demotion": "{capability} perdió dinero dos veces seguidas, así que bajó un paso.",
@@ -11777,7 +11801,7 @@
       "title": "Plan y facturación"
     },
     "kicker": "Plan y facturación",
-    "none": "Aún no hay plan.",
+    "none": "Aún no hay plan",
     "plans": "Ver los planes",
     "tier": {
       "watch": "Watch",
@@ -12595,7 +12619,7 @@
     "meta": {
       "title": "Crecer · ScaleX"
     },
-    "title": "Atraiga a más clientes.",
+    "title": "Atraiga a más clientes",
     "lede": "Lex prepara el trabajo. Usted da la aprobación.",
     "waiting": "{count, plural, one {# esperando su decisión} many {# esperando su decisión} other {# esperando su decisión}}",
     "unanswered": "{count, plural, one {# esperando respuesta} many {# esperando respuesta} other {# esperando respuesta}}",
@@ -12786,7 +12810,18 @@
     "meta": "Ajustes · ScaleX",
     "loading": "Cargando sus ajustes…",
     "team": "Quién puede iniciar sesión",
-    "mandates": "Quién puede ayudar con su negocio"
+    "mandates": "Quién puede ayudar con su negocio",
+    "assistant": {
+      "title": "El nombre de su asistente",
+      "label": "Nombre",
+      "note": "Déjelo vacío para volver al nombre habitual.",
+      "why": {
+        "long": "Use {max} letras como máximo.",
+        "letters": "Use solo letras. Puede haber un espacio o un guion entre ellas.",
+        "reserved": "Ese nombre no se puede usar. Elija otro.",
+        "failed": "No se ha guardado. Inténtelo de nuevo."
+      }
+    }
   },
   "outside": {
     "meta": {

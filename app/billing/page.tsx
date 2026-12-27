@@ -78,9 +78,11 @@ export default async function BillingPage() {
           kicker={kicker}
           title={tr("none")}
           aside={
-            <Link className="act solid" href="/pricing">
-              {tr("plans")}
-            </Link>
+            <span className="on-desk">
+              <Link className="act" href="/pricing">
+                {tr("plans")}
+              </Link>
+            </span>
           }
         />
         <div className="pg-stack">

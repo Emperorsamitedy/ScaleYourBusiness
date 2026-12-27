@@ -104,7 +104,11 @@ function OrderItem({ item, view }: { item: CoverItemView; view: StockView }) {
       ? []
       : [{ label: tr("order.perDay"), value: paceText(item.per_day, locale) }]),
     { label: tr("lasts.colLasts"), value: lastsWords(item, view.today, words) },
-    { label: tr("col.delivery"), value: tr("order.days", { days: item.lead.days }) },
+    {
+      label: tr("col.delivery"),
+      // A delivery time nobody gave is said to be assumed, right beside the figure.
+      value: `${tr("order.days", { days: item.lead.days })}${item.lead.basis === "assumed" ? ` · ${tr("view.assumed")}` : ""}`,
+    },
   ];
   return (
     <div className="st-oi">

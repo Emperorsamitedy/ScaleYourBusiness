@@ -382,7 +382,7 @@ function BriefCard({
         </>
       }
       foot={
-        <details className="st-sources">
+        <details className="fold st-sources">
           <summary>{tr("brief.sources", { count: brief.sources.length })}</summary>
           <p>
             {tr("brief.who")}: <Cites cites={brief.audience.cites} sources={brief.sources} />

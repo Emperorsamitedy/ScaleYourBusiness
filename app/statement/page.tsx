@@ -28,6 +28,7 @@ import { monthlyStatement } from "../../lib/diagnosis/statement";
 import { worthBars } from "../../lib/diagnosis/statement-bars";
 import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { requestAssistantName } from "../../lib/assistant/name-store";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
 import { modeInForce } from "../../lib/mode/service";
@@ -36,7 +37,9 @@ import { watchDays } from "../../lib/watch/watch-view";
 import "../plain.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: trFor(await requestLocale(), "statement")("meta.title") };
+  return {
+    title: trFor(await requestLocale(), "statement", await requestAssistantName())("meta.title"),
+  };
 }
 export const dynamic = "force-dynamic";
 
@@ -74,7 +77,7 @@ export default async function StatementPage({
   searchParams: Promise<{ month?: string }>;
 }) {
   const locale = await requestLocale();
-  const tr = trFor(locale, "statement");
+  const tr = trFor(locale, "statement", await requestAssistantName());
   // Where this screen sits: under the business's own name, in the menu's words.
   const kicker = <BusinessKicker screen="statement" />;
   const access = await resolveAccess();

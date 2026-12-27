@@ -475,12 +475,14 @@
   }
 }
 .q-knows dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
   margin: 0;
   overflow-wrap: anywhere;
 }
 .q-knows-where {
-  display: block;
-  margin-top: 2px;
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
@@ -525,10 +527,10 @@
   padding-left: 12px;
 }
 .q-lines thead th:first-child {
-  width: 28%;
+  width: 30%;
 }
 .q-line-sub {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .q-lines tbody th,
 .q-lines tbody td {
@@ -717,13 +719,11 @@
   max-width: var(--measure);
 }
 .q-manual {
-  margin: 10px 0 0;
-  padding: 10px 12px;
-  border: var(--line);
-  background: var(--inset);
+  margin: 12px 0 0;
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   max-width: var(--measure);
-  border-radius: var(--r-ctl, 0);
 }
 
 /* 4 · reversibility */
@@ -1032,6 +1032,18 @@
 }
 .q-mlines {
   margin: 0;
+}
+.q-picked {
+  padding: 17px 20px;
+}
+.q-picked > div + div {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.q-picked-title {
+  margin: 0 0 4px;
+  font-size: 15px;
 }
 .q-mline {
   display: flex;
@@ -1747,9 +1759,23 @@
 .q-sec-more .fold-body .q-h {
   margin: 20px 0 10px;
 }
+/* The same plus sign as every other fold (app/fold.css). */
 .q-side-earlier > summary {
   padding-bottom: 10px;
   cursor: pointer;
+  list-style: none;
+}
+.q-side-earlier > summary::-webkit-details-marker {
+  display: none;
+}
+.q-side-earlier > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+  margin-right: 6px;
+}
+.q-side-earlier[open] > summary::before {
+  content: "\2212";
 }
 
 /* One proposal on its own page (ProposalCard.tsx): one column, centred on a wide screen.

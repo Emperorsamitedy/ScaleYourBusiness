@@ -40,11 +40,12 @@ export function reasonWord(reason: TicketReason, tr: Tr = EN()): string {
   return tr(`reason.${reason}`);
 }
 
-export function supportHeadline(publicAnswers: number, tr: Tr = EN()): string {
+export function supportHeadline(publicAnswers: number, waiting: number, tr: Tr = EN()): string {
+  if (waiting > 0) return waitingTitle(waiting, tr);
   return publicAnswers === 0 ? tr("headline.none") : tr("headline.some");
 }
 
-/** "Nobody waiting for you", "One waiting for you" … "12 waiting for you". */
+/** "No messages waiting for you", "12 messages waiting for you". */
 export function waitingTitle(waiting: number, tr: Tr = EN()): string {
   return tr("waitingTitle", { count: waiting });
 }
@@ -89,7 +90,7 @@ export function whenShort(iso: string, now: Date = new Date(), locale: AppLocale
 
 /** "02 Oct": a knowledge entry's publication day, in the reader's language. */
 export function dayWord(iso: string, locale: AppLocale = "en"): string {
-  return new Date(iso).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "short" });
+  return new Date(iso).toLocaleDateString(intlTag(locale), { day: "numeric", month: "short" });
 }
 
 /** "17 Oct, 13:52": when a thread was last active, in the reader's language. */

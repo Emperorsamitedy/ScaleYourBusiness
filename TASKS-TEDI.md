@@ -185,7 +185,7 @@ fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notif
 - [x] 94. Grow: "Bring in more customers."; "Every tool here drafts the work for you. You just need to approve."
 - [x] 95. Clear, common words, and nothing on a screen that doesn't need to be there
 - [x] 96. To allow something the person types "allow", not "allow instagram posting", with much shorter text: on every platform
-- [ ] 97. Later, no hurry (their words): the owner can give Lex their own name for it. Sent to #submit-a-feature-request
+- [x] 97. The owner can give Lex their own name (Settings, "Your assistant's name"). Every sentence on the business's own screens says it, in all seven languages, and Lex answers to it. One name per business, an owner's to change; emptied, it is Lex again. The public pages, stored records and other businesses still say Lex (`lib/assistant/name.ts`)
 
 ## The professional clean-up (27 December 2026, the owner)
 

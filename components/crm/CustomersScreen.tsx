@@ -173,7 +173,7 @@ function lastOrder(iso: string | null, locale: AppLocale): string {
     return sameYear ? dayMonth(day, locale) : dayMonthYear(day, locale);
   }
   return d.toLocaleDateString("en-GB", {
-    day: "2-digit",
+    day: "numeric",
     month: "short",
     ...(sameYear ? {} : { year: "numeric" }),
     timeZone: "UTC",

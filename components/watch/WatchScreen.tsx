@@ -25,6 +25,7 @@ import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { AssistantNameCard } from "./AssistantNameCard";
 import { PhoneAlertsCard } from "./PhoneAlertsCard";
 import { Spark, Trend } from "../charts/Viz";
 import { Sheet } from "../ui/Sheet";
@@ -930,7 +931,8 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
             </p>
           )}
           {canSend && channel !== "email" && <p className="wt-why">{t("whatsapp.needsYes")}</p>}
-          {wa.yours ? (
+          {/* No number is asked for while nothing can be sent to it. */}
+          {!canSend ? null : wa.yours ? (
             <form
               className="wt-whatsapp-form"
               onSubmit={(e) => {
@@ -1005,9 +1007,12 @@ function Frame({
  * switches can't be read.
  */
 export function WatchSettingsScreen({
+  assistant,
   language,
   signedIn,
 }: {
+  /** What the assistant is called; null when there is no business to name it for. */
+  assistant: string | null;
   /** What is chosen now: "English · HUF". */
   language: string;
   /** There is a team once someone has signed up (idea 52). */
@@ -1083,6 +1088,7 @@ export function WatchSettingsScreen({
               </Link>
             </li>
           </ul>
+          {assistant !== null && <AssistantNameCard name={assistant} />}
           <PhoneAlertsCard />
           {modules && (
             <ModulesCard

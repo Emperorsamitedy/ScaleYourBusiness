@@ -15,8 +15,8 @@ describe("the team screens' English is the code's own words", () => {
 
   it("words the counts and roles as the screens did, agreeing at one", () => {
     const ta = englishTr("teamAccess");
-    expect(ta("title", { count: 1 })).toBe("Only you can sign in here.");
-    expect(ta("title", { count: 3 })).toBe("3 people can sign in here.");
+    expect(ta("title", { count: 1 })).toBe("Only you can sign in here");
+    expect(ta("title", { count: 3 })).toBe("3 people can sign in here");
     expect(ta("youAre", { role: "owner" })).toBe("You’re an owner");
     expect(ta("youAre", { role: "manager" })).toBe("You’re a manager");
     expect(ta("members.nowRole", { email: "a@b.co", role: "viewer" })).toBe(

@@ -52,11 +52,22 @@
 /* ── boxes: the inset, always ruled ── */
 
 .sp-screen .sp-box {
-  margin: 0 0 14px;
-  padding: 14px 14px 15px;
-  background: var(--inset);
-  border: 1px solid var(--sheet-ink);
-  border-radius: var(--r-ctl, 0);
+  margin: 0 0 16px;
+  padding: 0;
+}
+/* One part under another is told apart by a line, not by a box in the card. */
+.sp-screen .sp-box + .sp-box {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-soft);
+}
+.sp-screen .ui-tabs {
+  margin-bottom: 16px;
+}
+.sp-screen :is(.sp-pick, .sp-box-label .word) {
+  display: inline-block;
+}
+.sp-screen :is(.sp-pick, .sp-box-label .word)::first-letter {
+  text-transform: uppercase;
 }
 .sp-screen .sp-box-label {
   margin: 0 0 8px;
@@ -273,7 +284,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 16px;
-  align-items: start;
+  align-items: stretch;
   min-width: 0;
 }
 .sp-screen .sp-box-title.sp-gap {
@@ -423,9 +434,6 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-  }
-  .sp-screen .sp-box {
-    padding: 12px 12px 14px;
   }
 }
 

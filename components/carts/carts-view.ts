@@ -198,11 +198,7 @@ const NOTE: Record<Exclude<CartReach, "emailable">, string> = {
  * The consent notes: who can't be emailed, counted, in words. Never an
  * address. `shopper` is the store's last read (I-47b); null when unknown.
  */
-export function consentNotes(
-  m: Measured,
-  shopper: CartShopperRead | null = null,
-  s: CartsSentences = SENTENCES(),
-): string[] {
+export function consentNotes(m: Measured, s: CartsSentences = SENTENCES()): string[] {
   const { tr } = s;
   const out: string[] = [];
   const yes = m.reach.carts.emailable;
@@ -210,10 +206,18 @@ export function consentNotes(
   for (const k of ["no_consent", "not_contact", "suppressed", "no_email"] as const) {
     const n = m.reach.carts[k];
     if (n === 0) continue;
-    const note = tr(NOTE[k], { count: n });
-    out.push(k === "no_email" ? `${note} ${tr(NO_EMAIL_WHY[shopper ?? "unknown"])}` : note);
+    out.push(tr(NOTE[k], { count: n }));
   }
   return out;
+}
+
+/** Why some carts carry no email, by what the store's last read could see; null when they all do. */
+export function noEmailWhy(
+  m: Measured,
+  shopper: CartShopperRead | null = null,
+  s: CartsSentences = SENTENCES(),
+): string | null {
+  return m.reach.carts.no_email === 0 ? null : s.tr(NO_EMAIL_WHY[shopper ?? "unknown"]);
 }
 
 /**

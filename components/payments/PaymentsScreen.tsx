@@ -310,7 +310,7 @@ function FilesCard({ files }: { files: ExportListing[] }) {
                 )}
               </span>
               {f.again ? (
-                <details className="py-again">
+                <details className="fold py-again">
                   <summary>{tr("files.again")}</summary>
                   <p className="py-warn" role="note">
                     {tr("files.warn", { date })}

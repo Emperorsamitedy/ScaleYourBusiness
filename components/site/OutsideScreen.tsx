@@ -513,12 +513,15 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
           <label htmlFor="ou-answer" className="ou-sub">
             {tr("rules.answer")}
           </label>
-          <p id="ou-answer-hint" className="ou-source">
-            {tr("rules.answerHint")}
-          </p>
+          {/* There is something to tick only once the rules have been looked up. */}
+          {r && (
+            <p id="ou-answer-hint" className="ou-source">
+              {tr("rules.answerHint")}
+            </p>
+          )}
           <textarea
             id="ou-answer"
-            aria-describedby="ou-answer-hint"
+            aria-describedby={r ? "ou-answer-hint" : undefined}
             rows={6}
             maxLength={4000}
             value={answer}

@@ -85,6 +85,8 @@ export const ROLE_ACTIONS = {
   "reviews.settings": { min: "owner", what: "change the address reviews are forwarded to" },
   // TASKS-TEDI 80: they hold for every phone the business alerts, so an owner sets them.
   "alerts.quiet_hours": { min: "owner", what: "set when phone notifications stay quiet" },
+  // TASKS-TEDI 97: one name for the whole business, so an owner gives it.
+  "assistant.name": { min: "owner", what: "change what the assistant is called" },
   "summary.settings": { min: "owner", what: "switch the weekly summary on or off" },
   "stop.resume": { min: "owner", what: "start things up again after a stop" },
   // L-1: what the business's customers read, and the currency every figure is in.

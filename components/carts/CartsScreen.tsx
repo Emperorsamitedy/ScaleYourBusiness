@@ -46,6 +46,7 @@ import {
   checkoutConsentNotes,
   refusalTitle,
   consentNotes,
+  noEmailWhy,
   funnelRows,
   moneyList,
   proposalWord,
@@ -265,7 +266,8 @@ function WinBackCard({
 
 function ConsentCard({ m, view }: { m: Measured; view: CartsScreenView }) {
   const sentences = useCartsSentences();
-  const notes = consentNotes(m, view.sources?.find((s) => s.shopper)?.shopper ?? null, sentences);
+  const notes = consentNotes(m, sentences);
+  const why = noEmailWhy(m, view.sources?.find((s) => s.shopper)?.shopper ?? null, sentences);
   const checkout = checkoutConsentNotes(view, sentences);
   const week = weekLine(view, sentences);
   const { tr } = useCartsWords();
@@ -277,6 +279,7 @@ function ConsentCard({ m, view }: { m: Measured; view: CartsScreenView }) {
         ))}
       </ul>
       <Fold>
+        {why && <p>{why}</p>}
         {week && <p>{week}</p>}
         {checkout.map((n) => (
           <p key={n}>{n}</p>

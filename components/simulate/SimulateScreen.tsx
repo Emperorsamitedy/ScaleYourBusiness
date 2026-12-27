@@ -92,8 +92,6 @@ export function asOfDay(day: string, locale: AppLocale): string {
 interface Payload {
   inputs: SimInputs;
   catalog: Catalog;
-  /** A plan of this business has gone to the queue: the steps fold to one line. */
-  planned: boolean;
 }
 
 type Load =
@@ -744,7 +742,7 @@ export function SimulateScreen() {
 
   if (load.phase === "signedout") {
     return (
-      <Frame title={tr("signedOut.title")} steps={<PlanSteps inputs={null} planned={false} />}>
+      <Frame title={tr("signedOut.title")} steps={<PlanSteps inputs={null} />}>
         <p className="sim-note on-desk">
           {t.rich("signedOut.body", { link: (c) => <Link href="/start">{c}</Link> })}
         </p>
@@ -794,8 +792,6 @@ export function SimulateScreen() {
                     text: tr("notice.notProposed", { why: j.skipped ?? tr("notice.nothing") }),
                   };
       setNotices((n) => ({ ...n, [r.key]: notice }));
-      // The plan is in the queue (or held by a limit): the steps fold to their one line.
-      if (j.proposal) setLoad((l) => (l.phase === "ready" ? { ...l, planned: true } : l));
     } finally {
       setBusy(null);
     }
@@ -810,7 +806,7 @@ export function SimulateScreen() {
     <Frame
       title={headline(ready.catalog, ready.inputs, tr)}
       aside={aside}
-      steps={<PlanSteps inputs={ready.inputs} planned={ready.planned} />}
+      steps={<PlanSteps inputs={ready.inputs} />}
     >
       <div className="sim-stack">
         <Picker

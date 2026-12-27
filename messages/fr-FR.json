@@ -1543,7 +1543,7 @@
       "label": "Relevé chaque jour",
       "nothing": "Rien à lire pour l’instant",
       "thinRule": "Trop peu de jours pour juger : Lex a moins de {min} des {of} derniers jours et ne sait pas encore ce qui est habituel.",
-      "driftRule": "En hausse ou en baisse : hors de sa plage habituelle {days} jours de suite ou plus. Lex le note, mais ne change rien pendant qu’il observe.",
+      "driftRule": "En hausse ou en baisse : hors de sa plage habituelle {days} jours de suite ou plus. Lex le note, mais ne change rien pendant l’observation.",
       "connect": "Connectez vos paiements, votre caisse, votre boutique en ligne, vos statistiques ou vos publicités, et Lex y lit chaque jour les chiffres de toute l’entreprise. <a>Plateformes connectées</a>",
       "noDaily": "Pas encore de chiffres quotidiens. Ils arriveront avec la prochaine synchronisation.",
       "col": {
@@ -1841,7 +1841,7 @@
       "profit": "bénéfice {span}, du scénario défavorable au favorable",
       "likeliest": "le plus probable : {statement}",
       "none": "Aucun effet financier n’a fait l’objet d’une prévision pour celle-ci.",
-      "noRange": "Aucune fourchette financière n’a fait l’objet d’une prévision pour celle-ci. Les scénarios, en mots :",
+      "noRange": "Pas de prévision chiffrée pour celle-ci.",
       "case": {
         "downside": "défavorable",
         "likeliest": "le plus probable",
@@ -1855,7 +1855,7 @@
       "notRecorded": "Non enregistré",
       "disagree": "{count, plural, one {# source diverge} many {# sources divergent} other {# sources divergent}}",
       "breakEven": "Seuil de rentabilité",
-      "manual": "Vous m’avez dit : « {limits} ». Je ne peux pas le vérifier, alors vérifiez-le vous-même."
+      "manual": "Votre règle : « {limits} ». Lex ne peut pas le vérifier, vérifiez-le vous-même."
     },
     "decisions": "Décisions",
     "stats": "Délai habituel de décision ce mois-ci : {median} · {approved} validées sur {decided}",
@@ -1870,8 +1870,7 @@
     },
     "held": {
       "label": "Retenues sur votre instruction · {count}",
-      "stamp": "Retenue · ne sera pas proposée",
-      "note": "Je l’ai retenue moi-même parce que vous avez dit « {limit} »."
+      "note": "Votre règle : « {limit} »"
     },
     "m": {
       "changes": "Ce qui change",
@@ -4951,8 +4950,8 @@
       "headNone": "Aucune affaire ouverte pour l’instant.",
       "headNoValue": "{open, plural, one {# affaire ouverte} many {# affaires ouvertes} other {# affaires ouvertes}}, aucune avec une valeur pour l’instant.",
       "headCantWeigh": "{open, plural, one {# affaire ouverte} many {# affaires ouvertes} other {# affaires ouvertes}} pour un total de {totals}. Je ne peux pas encore les pondérer.",
-      "headLikely": "Entre {low} et {high} devraient se conclure.",
-      "headLikelyMore": "Entre {low} et {high} devraient se conclure, et davantage dans {others, plural, one {# autre devise} many {# autres devises} other {# autres devises}}.",
+      "headLikely": "Entre {low} et {high} devraient se conclure",
+      "headLikelyMore": "Entre {low} et {high} devraient se conclure, et davantage dans {others, plural, one {# autre devise} many {# autres devises} other {# autres devises}}",
       "follow": {
         "drafted": "rédigée",
         "approved": "validée",
@@ -4979,11 +4978,11 @@
     },
     "thisMonth": "ce mois-ci",
     "headline": {
-      "none": "Aucun avis ici pour l’instant.",
-      "noneThisMonth": "Aucun nouvel avis ce mois-ci.",
-      "oneFine": "L’unique avis de ce mois n’a pas {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins.",
-      "noneFine": "Aucun des {count, plural, one {# avis} many {# avis} other {# avis}} de ce mois n’a {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins.",
-      "poor": "{poor, plural, one {# avis} many {# avis} other {# avis}} de {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins ce mois-ci, sur {total}."
+      "none": "Aucun avis ici pour l’instant",
+      "noneThisMonth": "Aucun nouvel avis ce mois-ci",
+      "oneFine": "L’unique avis de ce mois n’a pas {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins",
+      "noneFine": "Aucun des {count, plural, one {# avis} many {# avis} other {# avis}} de ce mois n’a {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins",
+      "poor": "{poor, plural, one {# avis} many {# avis} other {# avis}} de {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins ce mois-ci, sur {total}"
     },
     "aside": "{count, plural, one {# avis} many {# avis} other {# avis}} enregistrés · conservés {days, plural, one {# jour} many {# jours} other {# jours}}",
     "readNote": {
@@ -5624,6 +5623,7 @@
     }
   },
   "chat": {
+    "name": "Lex",
     "meta": {
       "title": "Lex · ScaleX"
     },
@@ -6233,12 +6233,12 @@
     },
     "failed": "cela n’a pas fonctionné",
     "headline": {
-      "none": "Aucun client importé pour l’instant.",
-      "count": "{total, plural, one {# client.} many {# clients.} other {# clients.}}",
-      "quietNone": "Aucun ne s’est éloigné.",
-      "quietAll": "Tous se sont éloignés.",
-      "quiet": "{lapsed, plural, one {# s’est éloigné.} many {# se sont éloignés.} other {# se sont éloignés.}}",
-      "join": "{first} {then}"
+      "none": "Aucun client importé pour l’instant",
+      "count": "{total, plural, one {# client} many {# clients} other {# clients}}",
+      "quietNone": "aucun ne s’est éloigné",
+      "quietAll": "tous se sont éloignés",
+      "quiet": "{lapsed, plural, one {# s’est éloigné} many {# se sont éloignés} other {# se sont éloignés}}",
+      "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "actif",
@@ -6846,7 +6846,7 @@
         "title": "Votre site n’a pas encore été vérifié"
       },
       "notBuilt": "Mesures uniquement. L’évaluation du design à partir de captures d’écran (site-audit §{section}, la couche visuelle) n’est pas construite : aucune capture n’est prise et aucun modèle n’est interrogé.",
-      "footFix": "Chaque correction attend votre validation. Lex ne modifie jamais la page de paiement ; il vous explique comment faire.",
+      "footFix": "Chaque correction attend votre validation. Lex ne modifie jamais la page de paiement, mais vous explique comment faire.",
       "never": {
         "reads": "Lit les pages publiques comme un visiteur, au moyen du même outil de récupération protégé que toutes les autres lectures de site.",
         "noLogin": "Ne se connecte jamais, n’envoie jamais de formulaire, n’ajoute jamais rien à un panier, n’ouvre jamais le paiement.",
@@ -7082,7 +7082,7 @@
       "begin": "Commencer"
     },
     "headline": {
-      "none": "Rien n’est encore validé : chaque question vous arrive donc directement.",
+      "none": "Rien n’est encore validé : chaque question vous arrive donc directement",
       "some": "L’assistant ne dit que ce que vous avez validé."
     },
     "testWidget": "Tester le chat",
@@ -7095,9 +7095,10 @@
     },
     "convos": {
       "empty": "Aucun message pour l’instant. Les questions du chat de votre site et les e-mails à votre adresse d’assistance arrivent ici.",
-      "messages": "{count, plural, one {{n} message} many {{n} messages} other {{n} messages}} · {when}"
+      "messages": "{count, plural, one {{n} message} many {{n} messages} other {{n} messages}} · {when}",
+      "title": "Messages"
     },
-    "waitingTitle": "{count, plural, =0 {Personne ne vous attend} one {# personne vous attend} many {# personnes vous attendent} other {# personnes vous attendent}}",
+    "waitingTitle": "{count, plural, =0 {Aucun message ne vous attend} one {# message vous attend} many {# messages vous attendent} other {# messages vous attendent}}",
     "sla": {
       "yourTime": "Votre délai de réponse : {hours} h",
       "unset": "Aucun délai de réponse fixé",
@@ -7562,7 +7563,7 @@
     "failed": "Un problème est survenu de notre côté.",
     "failedTry": "Cela n’a pas fonctionné. Réessayez.",
     "failedShort": "Cela n’a pas fonctionné.",
-    "title": "{count, plural, =1 {Personne d’autre que vous ne peut se connecter ici.} one {# personne peut se connecter ici.} many {# personnes peuvent se connecter ici.} other {# personnes peuvent se connecter ici.}}",
+    "title": "{count, plural, =1 {Personne d’autre que vous ne peut se connecter ici} one {# personne peut se connecter ici} many {# personnes peuvent se connecter ici} other {# personnes peuvent se connecter ici}}",
     "youAre": "Votre rôle : {role, select, owner {propriétaire} manager {gestionnaire} other {lecteur}}",
     "members": {
       "title": "Qui peut se connecter",
@@ -7699,7 +7700,8 @@
       "growth_manage": "Seul un propriétaire ou un gestionnaire peut ajouter des médias et ouvrir des briefs créatifs.",
       "growth_voice": "Seul un propriétaire peut confirmer la voix de la marque et enregistrer les autorisations d’image.",
       "business_erase": "Seul un propriétaire peut demander la suppression de cette entreprise.",
-      "alerts_quiet_hours": "Seul un propriétaire peut fixer les heures sans notification sur le téléphone."
+      "alerts_quiet_hours": "Seul un propriétaire peut fixer les heures sans notification sur le téléphone.",
+      "assistant_name": "Seul un propriétaire peut changer le nom de l’assistant."
     }
   },
   "authWords": {
@@ -9977,6 +9979,28 @@
       "reverse": {
         "manual": "Vous la remettez comme avant dans votre éditeur : le rendu « avant » affiché ici sert de référence.",
         "engine": "Un clic : l’état précédent de la page est conservé de façon permanente, pas pour une durée limitée."
+      },
+      "shown": {
+        "summary": "Modifier le texte de {page}",
+        "home": "votre page d’accueil",
+        "rationale": {
+          "manual": "Votre site ne peut pas être modifié d’ici. En validant, vous recevez la modification exacte et les étapes pour la faire vous-même.",
+          "engine": "Une fois validée, la modification attend d’être appliquée. L’ancienne page est conservée définitivement."
+        },
+        "assumption": {
+          "platform": "La page fonctionne sur {platform}",
+          "baseline": "La page se chargeait en {ms} ms au moment de la proposition"
+        },
+        "case": {
+          "base": "La page affiche le nouveau texte. Rien d’autre ne change.",
+          "downside": "La page affiche des erreurs ou ralentit. L’ancienne revient d’elle-même et vous voyez pourquoi.",
+          "upside": "Les semaines avant et après pourront être comparées une fois vos chiffres connectés.",
+          "breakeven": "Aucune dépense, seul le texte change"
+        },
+        "reverse": {
+          "manual": "Vous rétablissez l’ancien texte dans votre propre éditeur. Il est conservé ici.",
+          "engine": "Un clic rétablit l’ancienne page, à tout moment."
+        }
       }
     },
     "error": {
@@ -10973,7 +10997,7 @@
     "meta": {
       "title": "Ce que Lex peut faire · ScaleX"
     },
-    "title": "Ce que Lex fait de lui-même",
+    "title": "Ce que Lex fait en autonomie",
     "intro": "Chaque type de travail doit mériter l’étape suivante. Vous pouvez le faire redescendre à tout moment.",
     "station": {
       "1": "Observe",
@@ -10983,8 +11007,8 @@
     },
     "record": "Résultats à ce jour : {closed} vérifiés · {gains} ont aidé · {losses} ont nui",
     "lower": "Redescendre à « {station} »",
-    "confirm": "Laisser Lex agir seul",
-    "confirmNote": "Lex agira sans demander à chaque fois, seulement dans les limites que vous avez fixées. Vous pouvez le redescendre, ou tout arrêter, à tout moment.",
+    "confirm": "Laisser Lex agir en autonomie",
+    "confirmNote": "Lex agira sans demander à chaque fois, seulement dans les limites que vous avez fixées. Vous pouvez revenir à un niveau inférieur, ou tout arrêter, à tout moment.",
     "ceiling": "« {station} » est pour l’instant la plus haute étape ici.",
     "notice": {
       "auto_demotion": "{capability} a perdu de l’argent deux fois de suite : il est descendu d’un cran.",
@@ -11777,7 +11801,7 @@
       "title": "Formule et facturation"
     },
     "kicker": "Formule et facturation",
-    "none": "Pas encore de formule.",
+    "none": "Pas encore de formule",
     "plans": "Voir les formules",
     "tier": {
       "watch": "Watch",
@@ -12595,7 +12619,7 @@
     "meta": {
       "title": "Croissance · ScaleX"
     },
-    "title": "Attirez plus de clients.",
+    "title": "Attirez plus de clients",
     "lede": "Lex prépare le travail. Vous le validez.",
     "waiting": "{count, plural, one {# vous attend} many {# vous attendent} other {# vous attendent}}",
     "unanswered": "{count, plural, one {# attend une réponse} many {# attendent une réponse} other {# attendent une réponse}}",
@@ -12709,7 +12733,7 @@
       },
       "mode": {
         "title": "Choisir comment Lex travaille",
-        "line": "Ce que Lex peut faire seul, et ce qu’il vous demande d’abord.",
+        "line": "Ce que Lex peut faire en autonomie, et ce qui vous est demandé d’abord.",
         "open": "Choisir"
       }
     },
@@ -12786,7 +12810,18 @@
     "meta": "Réglages · ScaleX",
     "loading": "Chargement de vos réglages…",
     "team": "Qui peut se connecter",
-    "mandates": "Qui peut aider votre entreprise"
+    "mandates": "Qui peut aider votre entreprise",
+    "assistant": {
+      "title": "Le nom de votre assistant",
+      "label": "Nom",
+      "note": "Laissez vide pour revenir au nom habituel.",
+      "why": {
+        "long": "Utilisez {max} lettres au maximum.",
+        "letters": "Utilisez uniquement des lettres. Une espace ou un trait d’union entre elles convient.",
+        "reserved": "Ce nom ne peut pas être utilisé. Choisissez-en un autre.",
+        "failed": "L’enregistrement a échoué. Réessayez."
+      }
+    }
   },
   "outside": {
     "meta": {

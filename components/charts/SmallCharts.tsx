@@ -29,6 +29,7 @@ import { stepKey } from "../../lib/charts/keys";
 import { dayMoney, shortDate } from "../../lib/charts/model";
 import { rangeWhole } from "../../lib/charts/opportunity";
 import type { AdsChartModel, BookingsChartModel } from "../../lib/charts/small";
+import { Fold } from "../sheet/Fold";
 import { SheetCard } from "../sheet/PageHead";
 import { textWidth, useChartWidth } from "./useChartWidth";
 
@@ -327,7 +328,6 @@ export function AdsChart({ model }: { model: AdsChartModel }) {
           })}
         </>
       }
-      foot={tr(metaOnly ? "ads.foot" : "ads.footPlatforms", { even: num(1, 1, locale) })}
     >
       <ul className="sc-keys" aria-label={tr("keyLabel")}>
         <li>
@@ -405,6 +405,9 @@ export function AdsChart({ model }: { model: AdsChartModel }) {
           })}
         </tbody>
       </table>
+      <Fold>
+        <p>{tr(metaOnly ? "ads.foot" : "ads.footPlatforms", { even: num(1, 1, locale) })}</p>
+      </Fold>
     </SheetCard>
   );
 }

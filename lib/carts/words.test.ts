@@ -11,6 +11,7 @@ import {
   cartsHeadline,
   checkoutConsentNotes,
   consentNotes,
+  noEmailWhy,
   proposeBlock,
   sourcesLine,
   weekLine,
@@ -90,7 +91,8 @@ describe("carts sentences", () => {
     const all = [
       cartsHeadline(view, de),
       windowLine(measured, de),
-      ...consentNotes(measured, null, de),
+      ...consentNotes(measured, de),
+      noEmailWhy(measured, null, de)!,
       ...checkoutConsentNotes(view, de),
       weekLine(view, de)!,
       proposeBlock(view, de)!,
