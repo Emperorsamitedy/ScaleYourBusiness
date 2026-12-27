@@ -526,6 +526,14 @@ optgroup {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+/* Where the page sits, for a phone, which shows neither the business's name
+   nor the menu. Beside the left column both are on screen (TASKS-TEDI 72). */
+@media (min-width: 760px) {
+  .ph-here,
+  .ph-kicker:has(> .ph-here:only-child) {
+    display: none;
+  }
+}
 /* The business's own name in that line (components/nav/BusinessKicker.tsx): as
    the owner wrote it, and cut when it is long so the screen's name stays. */
 .ph-biz {

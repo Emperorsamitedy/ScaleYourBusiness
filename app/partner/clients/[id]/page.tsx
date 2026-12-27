@@ -37,7 +37,12 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   return (
     <main className="screen pg">
       <PageHead
-        kicker={`${tr("kicker")} · ${view.firm.name}`}
+        kicker={
+          <>
+            <span className="ph-here">{tr("kicker")} · </span>
+            <span>{view.firm.name}</span>
+          </>
+        }
         title={view.business ?? tr("unnamed")}
       >
         <p className="ph-lede">

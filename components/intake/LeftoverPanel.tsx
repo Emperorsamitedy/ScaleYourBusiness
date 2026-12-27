@@ -4,8 +4,8 @@
 // they already said (TASKS-TEDI 42, lib/intake/leftover): an answer they
 // already gave, to say yes to; a question that no longer applies, to leave
 // out; or why the rest is worth a minute. On the interview's closing screen
-// it lists them all; on the fact sheet, where the skipped ones already have
-// their list, it adds only what that list can't say. If the check can't be
+// it lists them all; on the fact sheet, where the skipped and the "Not sure"
+// ones already have their lists, it adds only what those can't say. If the check can't be
 // made, the questions are shown as they are.
 
 import Link from "next/link";
@@ -25,14 +25,20 @@ type Notice = "doneYes" | "doneLeftOut" | "doneLeftOutUnknown" | "donePutBack" |
 export const leftOutNotice = (status: LeftoverItem["status"]): Notice =>
   status === "unknown" ? "doneLeftOutUnknown" : "doneLeftOut";
 
+/** Pure: whether the check found an answer for it, or that it no longer applies. */
+export const offers = (i: Pick<LeftoverItem, "finding">): boolean =>
+  i.finding !== null && i.finding.kind !== "matters";
+
 export interface Leftover {
   view: LeftoverView | null;
   checking: boolean;
   busy: boolean;
   notice: Notice | null;
   act: (action: LeftoverAction, done: Notice) => Promise<void>;
-  /** Why each skipped question still matters, for the list of open ones. */
+  /** Why a question still matters, for the fact sheet's own lists. */
   reasons: ReadonlyMap<string, string>;
+  /** The questions the panel has something of its own to say about. */
+  offered: ReadonlySet<string>;
 }
 
 /** Reads the list, has it checked once when there is something new, and sends each press. */
@@ -104,14 +110,16 @@ export function useLeftover(onChanged: () => unknown): Leftover {
     () =>
       new Map(
         (view?.items ?? []).flatMap((i) =>
-          i.status === "skipped" && i.finding?.kind === "matters"
-            ? [[i.question_id, i.finding.reason] as const]
-            : [],
+          i.finding?.kind === "matters" ? [[i.question_id, i.finding.reason] as const] : [],
         ),
       ),
     [view],
   );
-  return { view, checking, busy, notice, act, reasons };
+  const offered = useMemo(
+    () => new Set((view?.items ?? []).filter(offers).map((i) => i.question_id)),
+    [view],
+  );
+  return { view, checking, busy, notice, act, reasons, offered };
 }
 
 const LOOK = {
@@ -135,16 +143,12 @@ export function LeftoverPanel({
   const [all, setAll] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // On the fact sheet the skipped ones are listed right above, with their reason.
-  const items = (view?.items ?? []).filter(
-    (i) =>
-      place === "interview" ||
-      (i.finding !== null && !(i.finding.kind === "matters" && i.status === "skipped")),
-  );
+  // The fact sheet lists the skipped and the "Not sure" ones itself, each with its reason.
+  const items = (view?.items ?? []).filter((i) => place === "interview" || offers(i));
   const leftOut = view?.left_out ?? [];
   if (items.length === 0 && leftOut.length === 0 && notice === null) return null;
 
-  const compared = items.some((i) => i.finding !== null && i.finding.kind !== "matters");
+  const compared = items.some(offers);
   const read = items.filter((i) => i.compared).length;
   const lede = checking
     ? t("checking")

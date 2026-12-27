@@ -731,7 +731,6 @@
       "read": "lu le {date}",
       "yours": "le vôtre : {basis} · {source} · {date}",
       "notKnown": "inconnu",
-      "label": "Déclaré face au mesuré",
       "titleHeld": "Ce que vous avez dit s’est confirmé face aux mesures.",
       "title": "Ce que vous avez dit, face à ce qui a été mesuré.",
       "foot": "L’analyse utilise le chiffre mesuré. Ce que vous avez dit reste dans votre historique.",
@@ -863,7 +862,6 @@
       "unreachable": "Je n’ai pas pu joindre le serveur. Réessayez."
     },
     "viz": {
-      "marginsLabel": "Marge par produit",
       "marginsTitle": "Ce que laisse chaque vente, produit par produit.",
       "priceCost": "prix {price} · coût {cost}"
     }
@@ -1242,11 +1240,10 @@
         "observed": "mesurés",
         "derived": "calculés par Lex",
         "assumed": "supposés jusqu’à confirmation",
-        "unknown": "{count, plural, one {information pas encore connue} many {informations pas encore connues} other {informations pas encore connues}}",
         "skipped": "passés",
         "unasked": "pas encore demandés",
         "notApplicable": "sans objet",
-        "open": "{count, plural, one {question ouverte} many {questions ouvertes} other {questions ouvertes}}"
+        "otherUnknown": "{count, plural, one {autre information non connue} many {autres informations non connues} other {autres informations non connues}}"
       },
       "open": {
         "heading": "Questions ouvertes",
@@ -1292,10 +1289,14 @@
       "foot": "Quand un chiffre change, la valeur antérieure reste en dessous avec la date jusqu’à laquelle elle valait. Rien n’est jamais effacé du registre. Instantané {id} · {date}.",
       "progress": {
         "answered": "{answered, plural, one {<b>#</b> réponse} many {<b>#</b> réponses} other {<b>#</b> réponses}} sur {total, plural, one {# question} many {# questions} other {# questions}}",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {question à laquelle} many {questions auxquelles} other {questions auxquelles}} vous ne pouvez pas encore répondre",
+        "unknown": "<b>{unknown}</b> encore {unknown, plural, one {incertaine} many {incertaines} other {incertaines}}",
         "open": "<b>{open}</b> encore à donner"
       },
-      "marginAmount": "Marge par vente, telle que vous l’avez donnée"
+      "marginAmount": "Marge par vente, telle que vous l’avez donnée",
+      "notSure": {
+        "heading": "Pas encore sûr",
+        "lede": "Vous avez choisi « Pas sûr » pour ces questions. Si vous savez maintenant, répondez ici."
+      }
     },
     "fill": {
       "heading": "Informations encore manquantes",
@@ -1387,16 +1388,13 @@
       "heading": "Connectez ce que vous utilisez",
       "lede": "Vous avez dit les utiliser. Une fois connectés, leurs chiffres arrivent tout seuls.",
       "connect": "Connecter",
-      "connectNamed": "Connecter {name}",
-      "putAway": "Ne pas me le rappeler",
-      "putAwayNamed": "Ne pas me rappeler {name}"
+      "connectNamed": "Connecter {name}"
     }
   },
   "watch": {
     "meta": {
       "title": "Observation · ScaleX"
     },
-    "kicker": "Analyses · Observation",
     "days": {
       "label": "Jour d’observation {day} sur {of}",
       "span": "Commencé le {start} · se termine le {end}",
@@ -1468,7 +1466,7 @@
       "notDecided": "Il démarre dès que « Comment Lex travaille » est décidé.",
       "noEmail": "L’envoi d’e-mails n’est pas encore disponible : rien n’est envoyé.",
       "lastSent": "Dernier envoi le {date}.",
-      "warningsSwitch": "M’envoyer une alerte par e-mail le jour où elle apparaît",
+      "warningsSwitch": "M’envoyer une alerte par e-mail quand :",
       "warningsOff": "Désactivé. Les alertes restent visibles dans l’application et dans le résumé hebdomadaire, et arrivent sur votre téléphone si vous y avez activé les notifications.",
       "channel": {
         "legend": "L’envoyer par",
@@ -1496,7 +1494,6 @@
         "only": "Pour l’instant, seul le résumé hebdomadaire y est envoyé."
       },
       "next": "{day, select, sunday {Chaque dimanche} other {Chaque lundi}}, le prochain {days, plural, =0 {aujourd’hui} =1 {demain} one {dans # jour} many {dans # jours} other {dans # jours}}.",
-      "warningsWhen": "Vous en recevez une quand :",
       "warning": {
         "cash_warning": "l’argent semble juste dans les semaines à venir",
         "stock_warning": "un article risque de manquer avant la prochaine livraison",
@@ -1544,7 +1541,7 @@
       "onSince": "activées depuis le {date}",
       "lastAlert": "dernière notification le {date}",
       "remove": "Retirer",
-      "test": "Envoyer un test",
+      "test": "Envoyer une notification de test",
       "noPermission": "Rien n’a été activé : le navigateur n’a pas donné l’autorisation.",
       "switchedOn": "Activées. Cet appareil reçoit une notification quand quelque chose de nouveau attend votre accord.",
       "notSwitchedOn": "Non activées : {error}.",
@@ -1554,7 +1551,24 @@
       "tested": "Test : {results}.",
       "notTested": "Aucun test envoyé : {error}.",
       "ourSide": "un problème est survenu de notre côté",
-      "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. La toucher ouvre ce qui attend, et vous décidez là. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour."
+      "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. La toucher ouvre ce qui attend, et vous décidez là. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour.",
+      "ledeAnyHour": "Quand quelque chose de nouveau attend votre accord, votre téléphone reçoit une notification. Elle peut arriver à toute heure, une par jour au maximum.",
+      "quiet": {
+        "from": "Silence de",
+        "until": "Silence jusqu’à",
+        "saving": "Enregistrement",
+        "saved": "Enregistré",
+        "failed": "Non enregistré : {error}. Les heures ci-dessus restent en vigueur.",
+        "unclear": "Aucune réponse n’est arrivée : c’est peut-être enregistré, peut-être pas. Rechargez la page pour voir les heures en vigueur.",
+        "why": {
+          "signIn": "vous êtes déconnecté, reconnectez-vous",
+          "owner": "seul un propriétaire peut changer ces heures",
+          "room": "laissez au moins deux heures où les notifications peuvent arriver",
+          "noAnswer": "aucune réponse n’est arrivée"
+        },
+        "whose": "Elles valent pour toute l’entreprise : chaque téléphone où les notifications sont activées, à l’heure de l’entreprise ({zone}). Ce qui attendait arrive dans l’heure qui suit.",
+        "same": "Choisissez deux fois la même heure pour ne pas avoir d’heures de silence."
+      }
     },
     "moved": "Le résumé hebdomadaire, les notifications sur téléphone et les modules sont dans <a>Réglages</a>.",
     "lede": "Pendant ses premières semaines, Lex observe seulement vos chiffres, pour savoir à quoi ressemble une semaine normale avant de suggérer un changement. Rien ne change dans votre entreprise sans votre oui.",
@@ -1962,7 +1976,6 @@
     },
     "title": "Le registre.",
     "reading": "Lecture du registre…",
-    "label": "Historique",
     "signedOut": {
       "title": "Rien au dossier pour ce navigateur.",
       "start": "Commencer"
@@ -2112,7 +2125,6 @@
     "unreachable": "Je n’ai pas pu joindre le serveur. Veuillez réessayer.",
     "error": {
       "title": "Les connexions ne se sont pas chargées.",
-      "label": "Plateformes connectées",
       "cardTitle": "Une erreur s’est produite.",
       "body": "Une erreur s’est produite au chargement de vos connexions. Actualisez la page pour réessayer."
     },
@@ -2418,8 +2430,7 @@
         },
         "s2": {
           "grant": "read_all_orders (facultatif, Shopify doit l’approuver)",
-          "why": "Les commandes de plus de {days, plural, one {# jour} many {# jours} other {# jours}}, pour une année complète d’historique. Sans elle, je lis {days, plural, one {le dernier jour} many {les # derniers jours} other {les # derniers jours}}.",
-          "gives": "les commandes de plus de {days, plural, one {# jour} many {# jours} other {# jours}}"
+          "why": "Vos commandes plus anciennes aussi : avec cet accès, je remonte sur une année entière. Sans lui, Shopify ne me montre que {days, plural, one {le dernier jour} many {les # derniers jours} other {les # derniers jours}}."
         },
         "s3": {
           "grant": "read_customers (facultatif)",
@@ -3693,7 +3704,6 @@
     "meta": {
       "title": "Comparé à des entreprises similaires · ScaleX"
     },
-    "kicker": "Analyses · Comparé à des entreprises similaires",
     "aside": "Eurostat · lecture seule",
     "add": "Ajouter {what}",
     "addPeople": "Indiquer combien de personnes travaillent ici",
@@ -3771,7 +3781,6 @@
     "meta": {
       "title": "Ce qui manque sur votre site · ScaleX"
     },
-    "kicker": "Analyses · Ce qui manque sur votre site",
     "quoted": "« {text} »",
     "head": {
       "noSite": "Il n’y a pas encore de site web dans votre profil.",
@@ -3854,7 +3863,6 @@
     "meta": {
       "title": "Paniers abandonnés · ScaleX"
     },
-    "kicker": "Croissance · Paniers abandonnés",
     "foot": "ScaleX n’envoie jamais d’e-mail à un acheteur qui n’a pas dit oui. L’e-mail de paiement abandonné de Shopify, si vous l’utilisez, est distinct.",
     "signedOut": "Il n’y a pas encore d’entreprise ici.",
     "startInterview": "<link>Commencez par l’entretien</link>.",
@@ -3968,7 +3976,6 @@
     "meta": {
       "title": "Trésorerie · ScaleX"
     },
-    "kicker": "Analyses · Trésorerie",
     "aside": "Aide à la planification · lecture seule",
     "planningNote": "Une aide à la planification tirée de vos propres chiffres, pas un conseil financier. ScaleX ne déplace, ne paie et n’encaisse jamais d’argent.",
     "sourcesNone": "Sources : votre trésorerie et vos coûts déclarés, et vos ventes mesurées.",
@@ -4153,7 +4160,6 @@
     "meta": {
       "title": "Concurrents · ScaleX"
     },
-    "kicker": "Analyses · Concurrents",
     "aside": "Pages publiques uniquement · lues chaque semaine · OBSERVÉ",
     "headline": {
       "none": "Vous n’avez encore indiqué aucun concurrent.",
@@ -4286,7 +4292,6 @@
     "meta": {
       "title": "Objectifs · ScaleX"
     },
-    "kicker": "Analyses · Objectifs",
     "metric": {
       "revenue": "le chiffre d’affaires",
       "orders": "le nombre de ventes",
@@ -4415,7 +4420,6 @@
     "meta": {
       "title": "Horaires d’ouverture · ScaleX"
     },
-    "kicker": "Analyses · Horaires d’ouverture",
     "weekdays": {
       "mon": "lundi",
       "tue": "mardi",
@@ -4580,7 +4584,6 @@
     "meta": {
       "title": "Saisons et lots · ScaleX"
     },
-    "kicker": "Analyses · Saisons et lots",
     "head": {
       "pair": "{a} et {b} vont ensemble {lift} fois plus souvent que le hasard.",
       "nothing": "Rien de mesuré pour l’instant où trouver vos saisons."
@@ -4730,7 +4733,6 @@
     "meta": {
       "title": "Affaires avec des entreprises · ScaleX"
     },
-    "kicker": "Croissance · Affaires avec des entreprises",
     "loading": "Lecture de votre pipeline…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
@@ -4927,7 +4929,6 @@
     "meta": {
       "title": "Avis · ScaleX"
     },
-    "kicker": "Croissance · Avis",
     "foot": "ScaleX ne publie jamais de réponse et ne se connecte jamais à vos sites d’avis. Il ne lit vos avis Google que si vous connectez votre Fiche d’établissement Google, et se contente de les lire. Le nom de l’auteur d’un avis est conservé un an, et vous pouvez supprimer n’importe quel avis immédiatement.",
     "stars": {
       "none": "Aucune note",
@@ -5001,7 +5002,6 @@
       }
     },
     "forwarding": {
-      "label": "Transfert",
       "offTitle": "Le transfert n’est pas encore configuré",
       "offCopy": "Dès que la réception d’e-mails de ScaleX sera activée, vous obtiendrez ici une adresse à laquelle transférer vos e-mails d’avis, et je classerai chacun dès son arrivée. D’ici là, collez un avis ci-dessous et je le classerai de la même façon.",
       "title": "Transférez vos e-mails d’avis ici",
@@ -5073,7 +5073,6 @@
       "campaigns": "Campagnes",
       "pricing": "Simulation de prix"
     },
-    "kicker": "Croissance · Tester une idée",
     "loading": "Lecture de vos chiffres…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
@@ -5192,7 +5191,6 @@
       "nothing": "rien à proposer"
     },
     "pricing": {
-      "kicker": "Croissance · Tester une idée",
       "loading": "Lecture de vos prix…",
       "failed": "La simulation de prix ne s’est pas chargée.",
       "empty": {
@@ -5291,7 +5289,6 @@
     "meta": {
       "title": "Stock · ScaleX"
     },
-    "kicker": "Analyses · Stock",
     "signedOut": "Il n’y a pas encore d’entreprise ici.",
     "startInterview": "<link>Commencez par l’entretien</link>.",
     "failedTitle": "Le stock ne s’est pas chargé.",
@@ -5712,12 +5709,10 @@
     },
     "signedOut": {
       "title": "Connectez-vous d’abord.",
-      "label": "Comment Lex travaille",
       "signIn": "Se connecter"
     },
     "none": {
       "title": "Pas encore décidé.",
-      "label": "Comment Lex travaille",
       "sheetTitle": "Prêt à décider.",
       "copy": "Une règle fixe lit vos réponses et choisit : agir maintenant, ou observer d’abord. Vous voyez exactement ce qui l’a déclenchée.",
       "decide": "Décider maintenant"
@@ -5790,7 +5785,6 @@
     "meta": {
       "title": "Publications · ScaleX"
     },
-    "kicker": "Croissance · Publications",
     "loading": "Lecture de la file des contenus…",
     "failed": "cela n’a pas fonctionné",
     "signedOut": {
@@ -6166,7 +6160,6 @@
     "meta": {
       "title": "Liste de clients · ScaleX"
     },
-    "kicker": "Croissance · Liste de clients",
     "tabs": "Les parties de cet écran",
     "opening": "Ouverture des clients…",
     "signedOut": {
@@ -6385,7 +6378,6 @@
     "meta": {
       "title": "Publicités et vidéos · ScaleX"
     },
-    "kicker": "Croissance · Publicités et vidéos",
     "slot": "Pour votre calendrier : {day}, {channel}. Ce que vous réalisez ici prendra ce jour-là une fois validé.",
     "loading": "Lecture de votre niche et de vos briefs…",
     "signedOut": {
@@ -6596,7 +6588,6 @@
     "meta": {
       "title": "Votre site · ScaleX"
     },
-    "kicker": "Croissance · Site web",
     "loading": "Lecture des modifications de votre site…",
     "failed": "cela n’a pas fonctionné",
     "homePage": "page d’accueil",
@@ -6994,7 +6985,6 @@
     "meta": {
       "title": "Messages · ScaleX"
     },
-    "kicker": "Croissance · Messages",
     "loading": "Ouverture de l’assistance…",
     "signedOut": {
       "eyebrow": "assistance",
@@ -7342,7 +7332,6 @@
     "meta": {
       "title": "Couverture de l’équipe · ScaleX"
     },
-    "kicker": "Analyses · Couverture de l’équipe",
     "aside": "Rôles et heures · jamais des personnes",
     "limits": {
       "head": "Des rôles, jamais des personnes",
@@ -7625,7 +7614,8 @@
       "mandates_manage": "Seul un propriétaire peut donner ou retirer à un comptable ou à une agence l’accès à cette entreprise.",
       "growth_manage": "Seul un propriétaire ou un gestionnaire peut ajouter des médias et ouvrir des briefs créatifs.",
       "growth_voice": "Seul un propriétaire peut confirmer la voix de la marque et enregistrer les autorisations d’image.",
-      "business_erase": "Seul un propriétaire peut demander la suppression de cette entreprise."
+      "business_erase": "Seul un propriétaire peut demander la suppression de cette entreprise.",
+      "alerts_quiet_hours": "Seul un propriétaire peut fixer les heures sans notification sur le téléphone."
     }
   },
   "authWords": {
@@ -9664,7 +9654,6 @@
     }
   },
   "watchNoticed": {
-    "label": "Remarqué",
     "title": "Ce que j’ai remarqué"
   },
   "reportBenchmark": {
@@ -10634,7 +10623,6 @@
     "meta": {
       "title": "Paiements · ScaleX"
     },
-    "kicker": "Analyses · Paiements",
     "never": "ScaleX prépare les paiements et vous les payez dans votre propre banque. ScaleX ne peut pas déplacer d’argent.",
     "title": {
       "ready": "{count, plural, one {# paiement est prêt pour votre banque} many {# paiements sont prêts pour votre banque} other {# paiements sont prêts pour votre banque}}",
@@ -10735,7 +10723,6 @@
       "copy": "COPIE d’un fichier téléchargé pour la première fois le {date}. Si vous avez déjà fait ces paiements, ne les refaites pas : vérifiez d’abord votre banque."
     },
     "waiting": {
-      "label": "En attente de validation",
       "title": "{count, plural, one {# paiement attend votre validation} many {# paiements attendent votre validation} other {# paiements attendent votre validation}}",
       "open": "L’ouvrir dans la file"
     },
@@ -10767,7 +10754,6 @@
       "done": "Enregistré. Les coordonnées précédentes sont conservées."
     },
     "form": {
-      "label": "Nouveau paiement",
       "title": "Préparer un paiement",
       "foot": "Il passe d’abord par la file de validation. Validé, il est prêt pour votre banque : rien n’est payé avant que vous ne le payiez là-bas.",
       "pays": "Ce qu’il paie",
@@ -10929,7 +10915,6 @@
       "shopify_write": "Modifications de votre boutique Shopify",
       "presence_site": "Votre site web d’une page"
     },
-    "kicker": "Décisions · Ce que Lex peut faire",
     "col": {
       "action": "Type de travail",
       "record": "Résultats à ce jour"
@@ -11073,7 +11058,6 @@
     }
   },
   "peers": {
-    "label": "Autres entreprises sur ScaleX",
     "title": "Face à d’autres entreprises comme la vôtre sur ScaleX",
     "metric": {
       "average_order_value": "Panier moyen",
@@ -12493,7 +12477,6 @@
     "meta": {
       "title": "Croissance · ScaleX"
     },
-    "kicker": "Croissance",
     "title": "Attirez des clients, et gardez ceux que vous avez.",
     "lede": "Chaque outil prépare le travail pour vous. Rien n’est publié, envoyé ni modifié avant votre validation.",
     "how": "Comment ça marche",

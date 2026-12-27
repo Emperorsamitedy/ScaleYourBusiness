@@ -73,6 +73,8 @@ export function Notifications({
   connect: ConnectReminders;
 }) {
   const t = useTranslations("nav.bell");
+  // The button says what the fact sheet's own list says.
+  const go = useTranslations("factsheet.toConnect");
   const saying = useLocale();
   const locale = isAppLocale(saying) ? saying : DEFAULT_LOCALE;
   const [seen, setSeen] = useState<string | null>(null);
@@ -167,8 +169,14 @@ export function Notifications({
           <p className="ui-menu-label">{t("connect")}</p>
           {list.connect.map((c) => (
             <div key={c.platform} className="bl-connect">
-              <ConnectLink href={c.href} role="menuitem" className="ui-menu-item">
-                {c.name}
+              <ConnectLink
+                href={c.href}
+                role="menuitem"
+                className="ui-menu-item"
+                aria-label={go("connectNamed", { name: c.name })}
+              >
+                <span className="bl-name">{c.name}</span>
+                <span className="bl-go">{go("connect")}</span>
               </ConnectLink>
               <button
                 type="button"

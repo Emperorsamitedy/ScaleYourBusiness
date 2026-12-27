@@ -946,7 +946,7 @@ export function ConnectionsScreen() {
     return (
       <main className="screen cn-screen">
         <PageHead kicker={<BusinessKicker screen="connections" />} title={t("error.title")} />
-        <SheetCard label={t("error.label")} title={t("error.cardTitle")}>
+        <SheetCard title={t("error.cardTitle")}>
           <p className="cn-copy">{t("error.body")}</p>
         </SheetCard>
       </main>
@@ -956,7 +956,7 @@ export function ConnectionsScreen() {
     return (
       <main className="screen cn-screen">
         <PageHead kicker={<BusinessKicker screen="connections" />} title={t("signedOut.title")} />
-        <SheetCard label={t("error.label")} title={t("signedOut.cardTitle")}>
+        <SheetCard title={t("signedOut.cardTitle")}>
           <p className="cn-copy">{t("signedOut.body")}</p>
           <Link className="next" href="/login">
             {t("signedOut.signIn")} <span aria-hidden="true">→</span>

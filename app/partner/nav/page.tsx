@@ -63,7 +63,15 @@ export default async function PartnerNavPage() {
   return (
     <main className="screen pg partner-screen">
       <PageHead
-        kicker={`${tr("kicker")}${mine ? ` · ${mine.firm.name}` : ""}`}
+        kicker={
+          <>
+            <span className="ph-here">
+              {tr("kicker")}
+              {mine && " · "}
+            </span>
+            {mine && <span>{mine.firm.name}</span>}
+          </>
+        }
         title={tr("nav.title")}
       >
         {!allowed ? (

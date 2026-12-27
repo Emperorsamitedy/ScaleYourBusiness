@@ -75,7 +75,7 @@ export function GrowScreen() {
 
   return (
     <main className="screen pg gw">
-      <PageHead kicker={t("kicker")} title={t("title")}>
+      <PageHead title={t("title")}>
         <p className="gw-line">{t("lede")}</p>
       </PageHead>
       {counts === null && read.state === "reading" ? (

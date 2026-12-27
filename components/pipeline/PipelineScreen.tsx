@@ -74,10 +74,9 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("pipeline");
   return (
     <main className="screen pl-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead title={title} aside={aside} />
       <ToolIntro tool="deals" />
       {children}
     </main>

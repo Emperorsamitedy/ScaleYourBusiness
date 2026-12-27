@@ -39,41 +39,57 @@ export const accountPlan = pgEnum("account_plan", ["trial", "starter", "pro"]);
 
 export const userRole = pgEnum("user_role", ["owner", "manager", "viewer"]);
 
-export const accounts = pgTable("accounts", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
-    .notNull()
-    .defaultNow(),
-  // Circular with users.account_id — drizzle emits this one as ALTER TABLE.
-  owner_user_id: uuid("owner_user_id").references((): AnyPgColumn => users.id),
-  plan: accountPlan("plan").notNull().default("trial"),
-  /**
-   * Set to "en-GB" by code at account creation and read by nothing. It is
-   * not the language: a person's is users.language (L-1), and the
-   * microphone listens in that, through the request's locale (I-50a,
-   * lib/voice/lang). Kept, unchanged, so nothing that might read it breaks.
-   */
-  locale: text("locale").notNull().default("en-GB"),
-  /** ISO 4217 — aggregates state their currency; see lib/core/money.ts. */
-  reporting_currency: text("reporting_currency").notNull(),
-  /**
-   * L-1 (TASKS-LANGUAGES.md): when the owner chose the currency
-   * themselves, at sign-up or in settings. Null = still the default, and
-   * the intake may set it from the country (lib/intake/service.ts); once
-   * chosen, the country never overrides it. Nothing is converted either way.
-   */
-  reporting_currency_chosen_at: timestamp("reporting_currency_chosen_at", {
-    withTimezone: true,
-    mode: "string",
-  }),
-  /**
-   * P3-40b: SYB's own business, run through its own product. Excluded from
-   * every cross-customer number (Gate 2's approval rate, the ops funnel and
-   * cost views) so our own numbers never pass as customer evidence. Its
-   * per-profile scorecard is unaffected.
-   */
-  internal: boolean("internal").notNull().default(false),
-});
+export const accounts = pgTable(
+  "accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    // Circular with users.account_id — drizzle emits this one as ALTER TABLE.
+    owner_user_id: uuid("owner_user_id").references((): AnyPgColumn => users.id),
+    plan: accountPlan("plan").notNull().default("trial"),
+    /**
+     * Set to "en-GB" by code at account creation and read by nothing. It is
+     * not the language: a person's is users.language (L-1), and the
+     * microphone listens in that, through the request's locale (I-50a,
+     * lib/voice/lang). Kept, unchanged, so nothing that might read it breaks.
+     */
+    locale: text("locale").notNull().default("en-GB"),
+    /** ISO 4217 — aggregates state their currency; see lib/core/money.ts. */
+    reporting_currency: text("reporting_currency").notNull(),
+    /**
+     * L-1 (TASKS-LANGUAGES.md): when the owner chose the currency
+     * themselves, at sign-up or in settings. Null = still the default, and
+     * the intake may set it from the country (lib/intake/service.ts); once
+     * chosen, the country never overrides it. Nothing is converted either way.
+     */
+    reporting_currency_chosen_at: timestamp("reporting_currency_chosen_at", {
+      withTimezone: true,
+      mode: "string",
+    }),
+    /**
+     * P3-40b: SYB's own business, run through its own product. Excluded from
+     * every cross-customer number (Gate 2's approval rate, the ops funnel and
+     * cost views) so our own numbers never pass as customer evidence. Its
+     * per-profile scorecard is unaffected.
+     */
+    internal: boolean("internal").notNull().default(false),
+    /**
+     * TASKS-TEDI 80: the hours in which this business's phones get no alert,
+     * whole hours on the business's own clock (lib/push/quiet-hours). Both null
+     * = never set: 21:00 to 08:00. The same hour twice = no quiet hours.
+     */
+    push_quiet_from: integer("push_quiet_from"),
+    push_quiet_until: integer("push_quiet_until"),
+  },
+  (t) => [
+    check(
+      "accounts_push_quiet",
+      sql`(${t.push_quiet_from} IS NULL AND ${t.push_quiet_until} IS NULL) OR (${t.push_quiet_from} IS NOT NULL AND ${t.push_quiet_until} IS NOT NULL AND ${t.push_quiet_from} BETWEEN 0 AND 23 AND ${t.push_quiet_until} BETWEEN 0 AND 23)`,
+    ),
+  ],
+);
 
 export const users = pgTable(
   "users",

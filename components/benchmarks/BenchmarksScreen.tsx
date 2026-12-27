@@ -69,10 +69,9 @@ function Frame({
   notes?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useWords();
   return (
     <main className="screen bm-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+      <PageHead title={title} aside={aside}>
         {notes}
       </PageHead>
       {children}

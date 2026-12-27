@@ -238,7 +238,7 @@ async function demoPhone(userId: string): Promise<void> {
   const fake = fakePushService();
   const first = await flushPushes(profile.id, { service: fake });
   if (first.plan === "hold") {
-    // Held stays held: the morning beat (/api/cron/push-held) sends it. Say what it will say.
+    // Held stays held: the hourly beat (/api/cron/push-held) sends it. Say what it will say.
     const words = pushWords(
       pending.map((p) => ({
         proposal_id: p.id,

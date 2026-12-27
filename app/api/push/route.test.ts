@@ -55,6 +55,12 @@ vi.mock("../../../lib/push/deliver", () => ({
   sendTestPush: (...a: unknown[]) => sendTestPush(...(a as [])),
 }));
 
+const saveQuietHours = vi.fn(async () => undefined);
+vi.mock("../../../lib/push/flush", () => ({
+  saveQuietHours: (...a: unknown[]) => saveQuietHours(...(a as [])),
+  quietView: async () => ({ from: 21, until: 8, zone: "Europe/Budapest" }),
+}));
+
 const saved = { ...process.env };
 const keys = generateVapidKeys();
 beforeEach(() => {
@@ -67,6 +73,8 @@ beforeEach(() => {
   saveSubscription.mockClear();
   removeDevice.mockClear();
   sendTestPush.mockClear();
+  saveQuietHours.mockClear();
+  session.role = "owner";
 });
 afterEach(() => {
   process.env = { ...saved };
@@ -99,6 +107,12 @@ describe("GET /api/push", () => {
     expect(JSON.stringify(body)).not.toContain("push.apple.com");
   });
 
+  it("says when the business's phones stay quiet, and on which clock", async () => {
+    const { GET } = await import("./route");
+    const body = (await (await GET()).json()) as Record<string, unknown>;
+    expect(body.quiet).toEqual({ from: 21, until: 8, zone: "Europe/Budapest" });
+  });
+
   it("says not configured when the VAPID keys aren't set", async () => {
     delete process.env.VAPID_PRIVATE_KEY;
     const { GET } = await import("./route");
@@ -111,6 +125,53 @@ describe("GET /api/push", () => {
     const { GET } = await import("./route");
     const body = (await (await GET()).json()) as Record<string, unknown>;
     expect(body).toMatchObject({ signed_in: false, devices: [] });
+  });
+});
+
+describe("POST /api/push, quiet hours", () => {
+  it("saves two whole hours for the session's own business", async () => {
+    const { POST } = await import("./route");
+    const res = await POST(post({ action: "quiet_hours", from: 1, until: 6, account_id: "acc-2" }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ quiet: { from: 1, until: 6 } });
+    expect(saveQuietHours).toHaveBeenCalledWith("acc-1", { from: 1, until: 6 });
+  });
+
+  it("refuses anything that isn't two whole hours, and saves nothing", async () => {
+    const { POST } = await import("./route");
+    for (const forged of [{}, { from: 21 }, { from: "21", until: "8" }, { from: 21, until: 24 }]) {
+      const res = await POST(post({ action: "quiet_hours", ...forged }));
+      expect(res.status, JSON.stringify(forged)).toBe(422);
+    }
+    expect(saveQuietHours).not.toHaveBeenCalled();
+  });
+
+  it("refuses hours that leave less than two open: what waited could miss the one left", async () => {
+    const { POST } = await import("./route");
+    const one = await POST(post({ action: "quiet_hours", from: 7, until: 6 }));
+    expect(one.status).toBe(422);
+    expect(saveQuietHours).not.toHaveBeenCalled();
+    expect((await POST(post({ action: "quiet_hours", from: 8, until: 6 }))).status).toBe(200);
+  });
+
+  it("is an owner's to change: a manager and a viewer are refused in plain words", async () => {
+    const { POST } = await import("./route");
+    for (const role of ["manager", "viewer"] as const) {
+      session.role = role;
+      const res = await POST(post({ action: "quiet_hours", from: 1, until: 6 }));
+      expect(res.status, role).toBe(403);
+      expect(JSON.stringify(await res.json())).toContain(
+        "Only an owner can set when phone notifications stay quiet.",
+      );
+    }
+    expect(saveQuietHours).not.toHaveBeenCalled();
+  });
+
+  it("refuses another site's request", async () => {
+    const { POST } = await import("./route");
+    const res = await POST(post({ action: "quiet_hours", from: 1, until: 6 }, "cross-site"));
+    expect(res.status).toBe(403);
+    expect(saveQuietHours).not.toHaveBeenCalled();
   });
 });
 

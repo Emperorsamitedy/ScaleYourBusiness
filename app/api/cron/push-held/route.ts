@@ -1,14 +1,16 @@
-// GET /api/cron/push-held — idea 53 (I-53.4): the morning beat for phone
+// GET /api/cron/push-held — idea 53 (I-53.4): the hourly beat for phone
 // alerts that quiet hours or the daily cap held back.
 //
 // An alert for a new proposal goes out right after the request that made
-// it (lib/push/flush.ts). What waits is sent here. No existing beat could
-// carry it: every daily cron runs between 03:00 and 05:45 UTC, inside
-// quiet hours (21:00–08:00) for every European business. 07:00 UTC is
-// 08:00 in Central Europe in winter and 09:00 in summer. Vercel Hobby runs
-// it once a day within the hour; on a per-hour schedule (Pro) every zone's
-// held alerts would go at its own 08:00. pushPlan keeps the rules whatever
-// the beat: it never sends inside quiet hours.
+// it (lib/push/flush.ts). What waits is sent here. Each business sets when
+// its quiet hours end (TASKS-TEDI 80), in its own time zone, so this has to
+// run every hour. Vercel Hobby takes only crons that run once a day and
+// refuses to deploy "0 * * * *", so vercel.json lists this path 24 times,
+// once for each hour. Hobby runs each at some minute of its hour, so a held
+// alert goes within the hour after quiet hours end; never before, whatever
+// the beat: pushPlan sends nothing inside them. In a zone half an hour off UTC
+// one open hour could fall between two runs, so quiet hours always leave two
+// (lib/push/quiet-hours, leavesRoom).
 //
 // I-45d: it also sends the phone alerts of new review alerts. The inbound
 // path that files a review may not reach lib/push (rule 21), so a review

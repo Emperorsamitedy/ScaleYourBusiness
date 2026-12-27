@@ -481,6 +481,21 @@ describe("the left column as drawn (2026-12-25)", () => {
     expect(draw({}, "Your business")).toContain(">Your business</p>");
   });
 
+  it("never draws its own name: the lit tab above it says it; it is spoken instead", () => {
+    const out = draw();
+    expect(out).toContain('<nav class="sx-rail" aria-label="Insights">');
+    expect(out.replace(/<[^>]+>/g, " ")).not.toContain("Insights");
+  });
+
+  it("ends the business's section on Partner console, Plan and billing, Settings", () => {
+    const business = GROUPS.find((g) => g.key === "business")!;
+    expect(
+      menuItems(business)
+        .slice(-3)
+        .map((i) => i.label),
+    ).toEqual(["Partner console", "Plan and billing", "Settings"]);
+  });
+
   it("counts the open questions beside Fact sheet, said in full, never the facts recorded", () => {
     const out = draw();
     expect(out).toContain('title="7 questions still open"><span aria-hidden="true">7</span>');

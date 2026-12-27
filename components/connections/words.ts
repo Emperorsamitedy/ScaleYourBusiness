@@ -35,6 +35,7 @@ export interface GuideEntry {
   scope: string;
   grant: string;
   why: string;
+  only_in_guide?: true;
 }
 
 /** Shopify's history without read_all_orders (SHOPIFY_DEFAULT_HISTORY_DAYS, lib/connectors/providers/shopify.ts). */
@@ -74,7 +75,8 @@ export function givesText(
 ): string {
   if (locale === "en") return gives(guide);
   const parts: string[] = [];
-  guide.forEach((_, i) => {
+  guide.forEach((g, i) => {
+    if (g.only_in_guide) return;
     const key = `${guideKey(provider, i)}.gives`;
     if (!t.has(key)) return;
     const word = t(key, GUIDE_VALUES);

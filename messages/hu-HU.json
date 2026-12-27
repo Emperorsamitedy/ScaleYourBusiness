@@ -731,7 +731,6 @@
       "read": "beolvasva: {date}",
       "yours": "az Öné: {basis} · {source} · {date}",
       "notKnown": "nem ismert",
-      "label": "Megadott és mért",
       "titleHeld": "Amit mondott, megállta a helyét a mért adatokkal szemben.",
       "title": "Amit mondott, szemben azzal, amit mértünk.",
       "foot": "Az elemzés a mért számot használja. Amit Ön mondott, megmarad az előzményekben.",
@@ -863,7 +862,6 @@
       "unreachable": "Nem értem el a szervert. Próbálja újra."
     },
     "viz": {
-      "marginsLabel": "Árrés termékenként",
       "marginsTitle": "Mennyi marad egy-egy eladásból, termékenként.",
       "priceCost": "ár {price} · költség {cost}"
     }
@@ -1242,11 +1240,10 @@
         "observed": "mért",
         "derived": "Lex számolta ki",
         "assumed": "feltételezett, amíg meg nem erősíti",
-        "unknown": "{count, plural, one {adatban} other {adatban}} még nem biztos",
         "skipped": "kihagyta",
         "unasked": "még nem kérdezett",
         "notApplicable": "nem vonatkozik",
-        "open": "{count, plural, one {nyitott kérdés} other {nyitott kérdés}}"
+        "otherUnknown": "{count, plural, one {további adat} other {további adat}} nem ismert"
       },
       "open": {
         "heading": "Még nyitott",
@@ -1292,10 +1289,14 @@
       "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}.",
       "progress": {
         "answered": "{total} kérdésből <b>{answered}</b> megválaszolva",
-        "unknown": "<b>{unknown}</b> kérdésre még nem tudja a választ",
+        "unknown": "<b>{unknown}</b> még bizonytalan",
         "open": "<b>{open}</b> még hiányzik"
       },
-      "marginAmount": "Árrés eladásonként, ahogy megadta"
+      "marginAmount": "Árrés eladásonként, ahogy megadta",
+      "notSure": {
+        "heading": "Amiben még nem biztos",
+        "lede": "Ezeknél azt választotta: „Nem vagyok biztos benne”. Ha már tudja a választ, itt megadhatja."
+      }
     },
     "fill": {
       "heading": "Még hiányzó adatok",
@@ -1387,16 +1388,13 @@
       "heading": "Kapcsolja össze, amit használ",
       "lede": "Azt mondta, hogy ezeket használja. Ha összekapcsolja őket, a számaik maguktól megérkeznek.",
       "connect": "Összekapcsolás",
-      "connectNamed": "Összekapcsolás: {name}",
-      "putAway": "Ne emlékeztessen",
-      "putAwayNamed": "Erre ne emlékeztessen: {name}"
+      "connectNamed": "Összekapcsolás: {name}"
     }
   },
   "watch": {
     "meta": {
       "title": "Figyelés · ScaleX"
     },
-    "kicker": "Elemzések · Figyelés",
     "days": {
       "label": "Figyelés: {day}. nap / {of}",
       "span": "Kezdete: {start} · vége: {end}",
@@ -1468,7 +1466,7 @@
       "notDecided": "Akkor indul, amikor a „Hogyan dolgozik Lex” beállítás eldőlt.",
       "noEmail": "Az e-mail-küldés még nem érhető el, ezért semmi sem megy ki.",
       "lastSent": "Utoljára elküldve: {date}.",
-      "warningsSwitch": "Kérem e-mailben a figyelmeztetést aznap, amikor megjelenik",
+      "warningsSwitch": "Kérek e-mailben figyelmeztetést, ha:",
       "warningsOff": "Kikapcsolva. A figyelmeztetések továbbra is láthatók az alkalmazásban és a heti összefoglalóban, és ha bekapcsolta a telefonos értesítéseket, a telefonjára is megérkeznek.",
       "channel": {
         "legend": "Küldés módja",
@@ -1496,7 +1494,6 @@
         "only": "Egyelőre csak a heti összefoglaló megy oda."
       },
       "next": "{day, select, sunday {Minden vasárnap} other {Minden hétfőn}}, legközelebb {days, plural, =0 {ma} =1 {holnap} one {# nap múlva} other {# nap múlva}}.",
-      "warningsWhen": "Akkor kap ilyet, ha:",
       "warning": {
         "cash_warning": "a következő hetekben szűkösnek látszik a pénz",
         "stock_warning": "egy termék elfogyhat a következő szállítás előtt",
@@ -1544,7 +1541,7 @@
       "onSince": "bekapcsolva {date} óta",
       "lastAlert": "utolsó értesítés: {date}",
       "remove": "Eltávolítás",
-      "test": "Teszt küldése",
+      "test": "Tesztértesítés küldése",
       "noPermission": "Semmi sem kapcsolt be: a böngésző nem adott engedélyt.",
       "switchedOn": "Bekapcsolva. Ez az eszköz értesítést kap, ha valami új az Ön igenjére vár.",
       "notSwitchedOn": "Nincs bekapcsolva: {error}.",
@@ -1554,7 +1551,24 @@
       "tested": "Teszt: {results}.",
       "notTested": "Nem ment ki teszt: {error}.",
       "ourSide": "valami hiba történt a mi oldalunkon",
-      "how": "Soha nem mutat számot, nevet vagy címet, mert a zárolási képernyőt bárki láthatja. Rákoppintva megnyílik, ami vár, és ott dönt. A figyelmeztetések és a fontos értékelések is így érkeznek, és beleszámítanak a napi egybe."
+      "how": "Soha nem mutat számot, nevet vagy címet, mert a zárolási képernyőt bárki láthatja. Rákoppintva megnyílik, ami vár, és ott dönt. A figyelmeztetések és a fontos értékelések is így érkeznek, és beleszámítanak a napi egybe.",
+      "ledeAnyHour": "Ha valami új az Ön igenjére vár, értesítést kap a telefonjára. Bármelyik órában jöhet, naponta legfeljebb egy.",
+      "quiet": {
+        "from": "Csend kezdete",
+        "until": "Csend vége",
+        "saving": "Mentés",
+        "saved": "Mentve",
+        "failed": "Nincs elmentve: {error}. A fenti időpontok érvényesek.",
+        "unclear": "Nem érkezett válasz, ezért nem tudni, hogy a módosítás el van-e mentve. Töltse be újra az oldalt, hogy lássa, melyik időpontok érvényesek.",
+        "why": {
+          "signIn": "a bejelentkezése lejárt, lépjen be újra",
+          "owner": "ezeket az időpontokat csak tulajdonos módosíthatja",
+          "room": "hagyjon legalább két órát, amikor jöhet értesítés",
+          "noAnswer": "nem érkezett válasz"
+        },
+        "whose": "Az egész vállalkozásra érvényes: minden telefonra, amelyen be van kapcsolva az értesítés, a vállalkozás órája szerint ({zone}). Ami addig várt, a csend vége utáni órában érkezik meg.",
+        "same": "Ha kétszer ugyanazt az időpontot választja, nincs csendes időszak."
+      }
     },
     "moved": "A heti összefoglaló, a telefonos értesítések és a modulok itt vannak: <a>Beállítások</a>.",
     "lede": "Az első hetekben Lex csak figyeli a számait, hogy tudja, milyen egy átlagos hét, mielőtt bármilyen változtatást javasolna. Az Ön vállalkozásában semmi sem változik az Ön igenje nélkül.",
@@ -1962,7 +1976,6 @@
     },
     "title": "A napló.",
     "reading": "A nyilvántartás olvasása…",
-    "label": "Előzmények",
     "signedOut": {
       "title": "Ehhez a böngészőhöz nincs semmi rögzítve.",
       "start": "Kezdés"
@@ -2112,7 +2125,6 @@
     "unreachable": "Nem értem el a szervert. Próbálja újra.",
     "error": {
       "title": "Az összekapcsolt fiókok nem töltődtek be.",
-      "label": "Összekapcsolt platformok",
       "cardTitle": "Valami hiba történt.",
       "body": "Hiba történt az összekapcsolt fiókjai betöltésekor. Frissítse az oldalt az újrapróbáláshoz."
     },
@@ -2418,8 +2430,7 @@
         },
         "s2": {
           "grant": "read_all_orders (nem kötelező, a Shopify jóváhagyása kell hozzá)",
-          "why": "Rendelések {days, plural, one {# napnál} other {# napnál}} régebbről, a teljes évnyi előzményhez. Enélkül csak az utolsó {days, plural, one {# nap} other {# nap}} rendeléseit olvasom be.",
-          "gives": "rendelések {days, plural, one {# napnál} other {# napnál}} régebbről"
+          "why": "A régebbi rendelései is: ezzel egy teljes évre visszamenőleg olvasom be őket. Enélkül a Shopify csak az utolsó {days, plural, one {# nap} other {# nap}} rendeléseit mutatja meg nekem."
         },
         "s3": {
           "grant": "read_customers (nem kötelező)",
@@ -3693,7 +3704,6 @@
     "meta": {
       "title": "Összehasonlítás hasonló vállalkozásokkal · ScaleX"
     },
-    "kicker": "Elemzések · Összehasonlítás hasonló vállalkozásokkal",
     "aside": "Eurostat · csak olvasható",
     "add": "Adja meg: {what}",
     "addPeople": "Adja meg, hányan dolgoznak itt",
@@ -3771,7 +3781,6 @@
     "meta": {
       "title": "Ami hiányzik a weboldaláról · ScaleX"
     },
-    "kicker": "Elemzések · Ami hiányzik a weboldaláról",
     "quoted": "„{text}”",
     "head": {
       "noSite": "A profiljában még nincs weboldal.",
@@ -3854,7 +3863,6 @@
     "meta": {
       "title": "Elhagyott kosarak · ScaleX"
     },
-    "kicker": "Növekedés · Elhagyott kosarak",
     "foot": "A ScaleX soha nem ír e-mailt olyan vásárlónak, aki nem egyezett bele. A Shopify saját, félbehagyott fizetésről szóló e-mailje, ha használja, ettől független.",
     "signedOut": "Itt még nincs vállalkozás.",
     "startInterview": "<link>Kezdje az interjúval</link>.",
@@ -3968,7 +3976,6 @@
     "meta": {
       "title": "Pénzáramlás · ScaleX"
     },
-    "kicker": "Elemzések · Pénzáramlás",
     "aside": "Tervezési segédlet · csak olvasható",
     "planningNote": "Tervezési segédlet az Ön saját számaiból, nem pénzügyi tanácsadás. A ScaleX soha nem mozgat, fizet ki vagy szed be pénzt.",
     "sourcesNone": "Források: az Ön által megadott pénzkészlet és költségek, valamint a mért eladások.",
@@ -4153,7 +4160,6 @@
     "meta": {
       "title": "Versenytársak · ScaleX"
     },
-    "kicker": "Elemzések · Versenytársak",
     "aside": "Csak nyilvános oldalak · hetente beolvasva · MEGFIGYELT",
     "headline": {
       "none": "Még nem adott meg versenytársakat.",
@@ -4286,7 +4292,6 @@
     "meta": {
       "title": "Célok · ScaleX"
     },
-    "kicker": "Elemzések · Célok",
     "metric": {
       "revenue": "árbevétel",
       "orders": "eladások száma",
@@ -4415,7 +4420,6 @@
     "meta": {
       "title": "Nyitvatartás · ScaleX"
     },
-    "kicker": "Elemzések · Nyitvatartás",
     "weekdays": {
       "mon": "hétfőnként",
       "tue": "keddenként",
@@ -4580,7 +4584,6 @@
     "meta": {
       "title": "Szezonok és csomagok · ScaleX"
     },
-    "kicker": "Elemzések · Szezonok és csomagok",
     "head": {
       "pair": "{a} és {b} {lift}× olyan gyakran fordul elő együtt, mint a véletlen alapján várható.",
       "nothing": "Még nincs mért adat, amelyben a szezonjait megtalálhatnám."
@@ -4730,7 +4733,6 @@
     "meta": {
       "title": "Üzletek vállalkozásokkal · ScaleX"
     },
-    "kicker": "Növekedés · Üzletek vállalkozásokkal",
     "loading": "Az értékesítési tölcsére beolvasása…",
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
@@ -4927,7 +4929,6 @@
     "meta": {
       "title": "Értékelések · ScaleX"
     },
-    "kicker": "Növekedés · Értékelések",
     "foot": "A ScaleX soha nem tesz közzé választ, és soha nem jelentkezik be az értékelési oldalaira. A Google-értékeléseit csak akkor olvassa, ha összekapcsolja a Google Cégprofilt, és akkor is csak olvassa őket. Az értékelő nevét egy évig őrizzük, és bármelyik értékelést azonnal eltávolíthatja.",
     "stars": {
       "none": "Nincs csillag",
@@ -5001,7 +5002,6 @@
       }
     },
     "forwarding": {
-      "label": "Továbbítás",
       "offTitle": "A továbbítás még nincs beállítva",
       "offCopy": "Amint a ScaleX bejövő e-mailje be van kapcsolva, itt kap egy címet, amelyre továbbíthatja az értékelésekről szóló e-maileket, és mindegyiket beérkezéskor iktatom. Addig illesszen be lent egy értékelést, és ugyanígy iktatom.",
       "title": "Ide továbbítsa az értékelésekről szóló e-maileket",
@@ -5073,7 +5073,6 @@
       "campaigns": "Kampányok",
       "pricing": "Árazás: mi lenne, ha…"
     },
-    "kicker": "Növekedés · Ötlet kipróbálása",
     "loading": "A számai beolvasása…",
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
@@ -5192,7 +5191,6 @@
       "nothing": "nincs mit javasolni"
     },
     "pricing": {
-      "kicker": "Növekedés · Ötlet kipróbálása",
       "loading": "Az árai beolvasása…",
       "failed": "Az árazási forgatókönyvek nem töltődtek be.",
       "empty": {
@@ -5291,7 +5289,6 @@
     "meta": {
       "title": "Készlet · ScaleX"
     },
-    "kicker": "Elemzések · Készlet",
     "signedOut": "Itt még nincs vállalkozás.",
     "startInterview": "<link>Kezdje az interjúval</link>.",
     "failedTitle": "A készlet nem töltődött be.",
@@ -5712,12 +5709,10 @@
     },
     "signedOut": {
       "title": "Ehhez előbb bejelentkezés szükséges.",
-      "label": "Hogyan dolgozik Lex",
       "signIn": "Bejelentkezés"
     },
     "none": {
       "title": "Még nincs döntés.",
-      "label": "Hogyan dolgozik Lex",
       "sheetTitle": "Készen áll a döntésre.",
       "copy": "Egyetlen rögzített szabály olvassa el a válaszait, és választ: azonnali cselekvés vagy előbb figyelés. Pontosan látni fogja, mi döntött.",
       "decide": "Döntés most"
@@ -5790,7 +5785,6 @@
     "meta": {
       "title": "Bejegyzések · ScaleX"
     },
-    "kicker": "Növekedés · Bejegyzések",
     "loading": "A tartalmak várólistájának beolvasása…",
     "failed": "ez nem sikerült",
     "signedOut": {
@@ -6166,7 +6160,6 @@
     "meta": {
       "title": "Ügyféllista · ScaleX"
     },
-    "kicker": "Növekedés · Ügyféllista",
     "tabs": "A képernyő részei",
     "opening": "Az ügyfelek megnyitása…",
     "signedOut": {
@@ -6385,7 +6378,6 @@
     "meta": {
       "title": "Hirdetések és videók · ScaleX"
     },
-    "kicker": "Növekedés · Hirdetések és videók",
     "slot": "A naptárába: {day}, {channel}. Amit itt elkészít, jóváhagyás után erre a napra kerül.",
     "loading": "A szakmája hirdetéseinek és a kreatív terveknek a beolvasása…",
     "signedOut": {
@@ -6596,7 +6588,6 @@
     "meta": {
       "title": "Az Ön weboldala · ScaleX"
     },
-    "kicker": "Növekedés · Weboldal",
     "loading": "A weboldal módosításainak beolvasása…",
     "failed": "ez nem sikerült",
     "homePage": "kezdőlap",
@@ -6994,7 +6985,6 @@
     "meta": {
       "title": "Üzenetek · ScaleX"
     },
-    "kicker": "Növekedés · Üzenetek",
     "loading": "A támogatás megnyitása…",
     "signedOut": {
       "eyebrow": "támogatás",
@@ -7342,7 +7332,6 @@
     "meta": {
       "title": "Csapatbeosztás · ScaleX"
     },
-    "kicker": "Elemzések · Csapatbeosztás",
     "aside": "Szerepkörök és órák · soha nem személyek",
     "limits": {
       "head": "Szerepkörök, soha nem személyek",
@@ -7625,7 +7614,8 @@
       "mandates_manage": "Csak tulajdonos adhatja meg vagy vonhatja vissza egy könyvelő vagy ügynökség hozzáférését ehhez a vállalkozáshoz.",
       "growth_manage": "Csak tulajdonos vagy menedzser adhat hozzá anyagokat és nyithat kreatív briefet.",
       "growth_voice": "Csak tulajdonos erősítheti meg a márkahangot és rögzíthet képmás-felhasználási engedélyt.",
-      "business_erase": "Csak tulajdonos kérheti a vállalkozás törlését."
+      "business_erase": "Csak tulajdonos kérheti a vállalkozás törlését.",
+      "alerts_quiet_hours": "Csak tulajdonos állíthatja be, mikor ne jöjjön telefonos értesítés."
     }
   },
   "authWords": {
@@ -9664,7 +9654,6 @@
     }
   },
   "watchNoticed": {
-    "label": "Észrevéve",
     "title": "Amit észrevettem"
   },
   "reportBenchmark": {
@@ -10634,7 +10623,6 @@
     "meta": {
       "title": "Kifizetések · ScaleX"
     },
-    "kicker": "Elemzések · Kifizetések",
     "never": "A ScaleX előkészíti a kifizetéseket, Ön pedig a saját bankjában fizeti ki őket. A ScaleX nem tud pénzt mozgatni.",
     "title": {
       "ready": "{count, plural, one {# kifizetés kész a bankja számára} other {# kifizetés kész a bankja számára}}",
@@ -10735,7 +10723,6 @@
       "copy": "MÁSOLAT egy fájlról, amelyet először ekkor töltött le: {date}. Ha ezeket a kifizetéseket már teljesítette, ne tegye meg újra: előbb nézze meg a bankjában."
     },
     "waiting": {
-      "label": "Jóváhagyásra vár",
       "title": "{count, plural, one {# kifizetés várja az Ön jóváhagyását} other {# kifizetés várja az Ön jóváhagyását}}",
       "open": "Megnyitás a sorban"
     },
@@ -10767,7 +10754,6 @@
       "done": "Mentve. A korábbi adatok megmaradnak."
     },
     "form": {
-      "label": "Új kifizetés",
       "title": "Kifizetés előkészítése",
       "foot": "Előbb a jóváhagyási sorba kerül. Jóváhagyva kész a bankja számára: semmi sincs kifizetve, amíg ott ki nem fizeti.",
       "pays": "Mit fizet",
@@ -10929,7 +10915,6 @@
       "shopify_write": "Változtatások a Shopify-boltjában",
       "presence_site": "Az egyoldalas weboldala"
     },
-    "kicker": "Döntések · Mit tehet Lex",
     "col": {
       "action": "Munkafajta",
       "record": "Eddigi eredmények"
@@ -11073,7 +11058,6 @@
     }
   },
   "peers": {
-    "label": "Más vállalkozások a ScaleX-en",
     "title": "Más, az Önéhez hasonló vállalkozásokkal a ScaleX-en",
     "metric": {
       "average_order_value": "Átlagos kosárérték",
@@ -12493,7 +12477,6 @@
     "meta": {
       "title": "Növekedés · ScaleX"
     },
-    "kicker": "Növekedés",
     "title": "Szerezzen új ügyfeleket, és tartsa meg a meglévőket.",
     "lede": "Minden eszköz előkészíti Önnek a munkát. Semmi sem jelenik meg, megy ki vagy változik az Ön jóváhagyása nélkül.",
     "how": "Hogyan működik",

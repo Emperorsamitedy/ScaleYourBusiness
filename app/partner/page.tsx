@@ -135,7 +135,12 @@ export default async function PartnerPage() {
   return (
     <main className="screen pg partner-screen">
       <PageHead
-        kicker={`${tr("kicker")} · ${mine.firm.name}`}
+        kicker={
+          <>
+            <span className="ph-here">{tr("kicker")} · </span>
+            <span>{mine.firm.name}</span>
+          </>
+        }
         title={tr("book.title")}
         aside={tr("book.clients", { count: String(rollup.clients_active) })}
       >

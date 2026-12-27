@@ -48,6 +48,7 @@ const MANAGER_MAY: readonly RoleAction[] = [
 ];
 /** And what the plan names as never a manager's — each must be owner-only. */
 const NEVER_A_MANAGER: readonly RoleAction[] = [
+  "alerts.quiet_hours", // TASKS-TEDI 80: they hold for every phone of the business
   "connections.manage",
   "write_access.manage",
   "profile.edit", // hard limits are the 13.5 answer, a profile fact

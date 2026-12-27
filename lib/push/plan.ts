@@ -9,11 +9,12 @@
 //      dropped rather than held: lifting the stop doesn't bring a burst.
 //   3. No device, nothing to send to: dropped, so a phone switched on later
 //      doesn't get yesterday's alert.
-//   4. Quiet hours: nothing from 21:00 until 08:00 in the business's
-//      timezone. Held until 08:00.
+//   4. Quiet hours, on the business's own clock: 21:00 until 08:00 unless an
+//      owner set others (TASKS-TEDI 80; ./quiet-hours). Held until they end.
 //   5. At most one alert a day per account (ux-spec §9, "Hard-capped at one
 //      push per day; further items batch into the same thread"): a second
-//      one the same local day is held until the next 08:00. The plan said
+//      one the same local day is held until the next day of alerts starts (when
+//      the night's quiet hours end, else 08:00). The plan said
 //      one an hour; the spec is stricter and wins (TASKS-FEEDBACK I-53.4).
 //   6. Otherwise everything waiting goes as ONE alert: "1 thing waits for
 //      your yes: a price change", or "3 things wait for your yes".
@@ -52,10 +53,10 @@ import type { Words } from "../i18n/recipient";
 import { englishWords } from "../i18n/recipient";
 import type { ReviewPlatformKey } from "../reviews/parse";
 import { PLATFORM_LABELS, isPlatformKey } from "../reviews/parse";
+import type { QuietHours } from "./quiet-hours";
+import { DEFAULT_QUIET, hasQuiet, isQuietHour } from "./quiet-hours";
 import type { PushPayload } from "./send";
 
-export const QUIET_FROM_HOUR = 21;
-export const QUIET_UNTIL_HOUR = 8;
 export const PUSH_TITLE = "ScaleX";
 export const PUSH_TAG = "syb-waiting";
 
@@ -152,6 +153,8 @@ export interface PushPlanInput {
   now: Date;
   /** The IANA zone quiet hours are kept in. */
   zone: string;
+  /** The business's quiet hours; the usual ones when it set none. */
+  quiet?: QuietHours;
   halted: boolean;
   devices: number;
   /** The account's last alert (tests don't count). */
@@ -189,7 +192,7 @@ export type PushPlan = ReviewsSettled &
     | {
         act: "hold";
         why: "quiet_hours" | "daily_cap";
-        /** When the next try can send: 08:00 local. */
+        /** When the next try can send: outside quiet hours, with the day's alert not spent. */
         until: string;
         keep: string[];
         drop: string[];
@@ -197,46 +200,86 @@ export type PushPlan = ReviewsSettled &
     | { act: "drop"; why: "halted" | "no_devices" | "nothing_waiting"; drop: string[] }
   );
 
+/** One per zone: making a formatter is slow, and the search below reads many instants. */
+const CLOCKS = new Map<string, Intl.DateTimeFormat>();
+
 /** Wall-clock parts of an instant in a zone. */
 export function localParts(at: Date, zone: string): { date: string; hour: number } {
-  const fmt = new Intl.DateTimeFormat("en-GB", {
-    timeZone: zone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    hourCycle: "h23",
-  });
-  const p = Object.fromEntries(fmt.formatToParts(at).map((x) => [x.type, x.value]));
+  let clock = CLOCKS.get(zone);
+  if (!clock) {
+    clock = new Intl.DateTimeFormat("en-GB", {
+      timeZone: zone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      hourCycle: "h23",
+    });
+    CLOCKS.set(zone, clock);
+  }
+  const p = Object.fromEntries(clock.formatToParts(at).map((x) => [x.type, x.value]));
   return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) };
 }
 
-/** The instant a zone's clock reads `hour`:00 on `date`. 08:00 always exists (DST moves 02:00–03:00). */
-function zonedInstant(date: string, hour: number, zone: string): Date {
-  const base = Date.parse(`${date}T${String(hour).padStart(2, "0")}:00:00Z`);
-  for (let offset = -14; offset <= 14; offset++) {
-    const at = new Date(base - offset * 3_600_000);
-    const p = localParts(at, zone);
-    if (p.date === date && p.hour === hour) return at;
-  }
-  return new Date(base);
-}
-
-function nextDay(date: string): string {
+function dayBefore(date: string): string {
   const d = new Date(`${date}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
+  d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
 
-/** The next 08:00 in the zone, strictly after `now`'s local day has reached it. */
-export function nextMorning(now: Date, zone: string): Date {
-  const { date, hour } = localParts(now, zone);
-  return zonedInstant(hour < QUIET_UNTIL_HOUR ? date : nextDay(date), QUIET_UNTIL_HOUR, zone);
+/**
+ * The hour a new day of alerts starts: when the night's quiet hours end, or
+ * the usual 08:00 when none are set. Quiet hours that begin after 08:00 and end
+ * the same day (13 to 15) are a pause in the day, not its start: yesterday's
+ * alert must not hold back this morning's.
+ */
+function dayStart(quiet: QuietHours): number {
+  const usual = DEFAULT_QUIET.until;
+  const pauseInTheDay = quiet.from > usual && quiet.from < quiet.until;
+  return hasQuiet(quiet) && !pauseInTheDay ? quiet.until : usual;
 }
 
-export function inQuietHours(now: Date, zone: string): boolean {
-  const { hour } = localParts(now, zone);
-  return hour >= QUIET_FROM_HOUR || hour < QUIET_UNTIL_HOUR;
+/** The day an alert counts for: it starts when the night's quiet hours end, not at midnight. */
+function alertDay(at: Date, zone: string, quiet: QuietHours): string {
+  const { date, hour } = localParts(at, zone);
+  return hour < dayStart(quiet) ? dayBefore(date) : date;
+}
+
+export function inQuietHours(now: Date, zone: string, quiet: QuietHours = DEFAULT_QUIET): boolean {
+  return isQuietHour(localParts(now, zone).hour, quiet);
+}
+
+/**
+ * Whether the day's one alert is spent. An alert uses up the date it went on,
+ * and that day of alerts lasts until the next one starts: with quiet hours from
+ * 01:00 to 06:00, what the cap held back in the evening waits for 06:00, not
+ * for a minute past midnight, and one sent at 00:30 is that date's.
+ */
+function capSpent(lastSentAt: string, now: Date, zone: string, quiet: QuietHours): boolean {
+  return alertDay(now, zone, quiet) <= localParts(new Date(lastSentAt), zone).date;
+}
+
+const QUARTER_MS = 15 * 60_000;
+
+/**
+ * The next time held alerts may go: the first quarter of an hour after `now`
+ * outside quiet hours and with the day's one alert not spent. Found by walking
+ * the zone's own clock, so it is right where the offset is not a whole hour
+ * (India), and on the night the hour itself is skipped: with quiet hours ending
+ * at 02:00, alerts start at 03:00 that night, the first moment past it.
+ */
+export function nextRelease(
+  now: Date,
+  zone: string,
+  quiet: QuietHours = DEFAULT_QUIET,
+  lastSentAt: string | null = null,
+): Date {
+  const held = (at: Date) =>
+    inQuietHours(at, zone, quiet) || (lastSentAt !== null && capSpent(lastSentAt, at, zone, quiet));
+  let at = Math.floor(now.getTime() / QUARTER_MS) * QUARTER_MS + QUARTER_MS;
+  // Two days, of 25 hours at the longest, always hold a free quarter.
+  for (let i = 0; i < 4 * 50 && held(new Date(at)); i++) at += QUARTER_MS;
+  return new Date(at);
 }
 
 const REVIEW_ENGLISH = (): Words => englishWords("reviewPush");
@@ -369,25 +412,22 @@ export function pushPlan(input: PushPlanInput): PushPlan {
   }
 
   const keep = waiting.map((q) => q.proposal_id);
-  if (inQuietHours(input.now, input.zone)) {
+  const quiet = input.quiet ?? DEFAULT_QUIET;
+  if (inQuietHours(input.now, input.zone, quiet)) {
     return {
       act: "hold",
       why: "quiet_hours",
-      until: nextMorning(input.now, input.zone).toISOString(),
+      until: nextRelease(input.now, input.zone, quiet, input.lastSentAt).toISOString(),
       keep,
       drop: stale,
       ...staleReviews,
     };
   }
-  if (
-    input.lastSentAt !== null &&
-    localParts(new Date(input.lastSentAt), input.zone).date ===
-      localParts(input.now, input.zone).date
-  ) {
+  if (input.lastSentAt !== null && capSpent(input.lastSentAt, input.now, input.zone, quiet)) {
     return {
       act: "hold",
       why: "daily_cap",
-      until: nextMorning(input.now, input.zone).toISOString(),
+      until: nextRelease(input.now, input.zone, quiet, input.lastSentAt).toISOString(),
       keep,
       drop: stale,
       ...staleReviews,

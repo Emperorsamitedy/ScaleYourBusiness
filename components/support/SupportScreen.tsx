@@ -316,7 +316,7 @@ export function SupportScreen() {
   if (state.phase === "loading") {
     return (
       <main className="screen sp-screen">
-        <PageHead kicker={tr("kicker")} title={tr("loading")} />
+        <PageHead title={tr("loading")} />
       </main>
     );
   }
@@ -429,7 +429,7 @@ export function SupportScreen() {
 
   return (
     <main className="screen sp-screen">
-      <PageHead kicker={tr("kicker")} title={supportHeadline(publicEntries.length, tr)}>
+      <PageHead title={supportHeadline(publicEntries.length, tr)}>
         <div className="sp-counts">
           <span>
             {t.rich("counts", {

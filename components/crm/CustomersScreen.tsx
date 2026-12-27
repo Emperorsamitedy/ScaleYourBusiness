@@ -221,7 +221,7 @@ export function CustomersScreen() {
   if (state.phase === "loading") {
     return (
       <main className="screen cu-screen">
-        <PageHead kicker={tr("kicker")} title={tr("opening")} />
+        <PageHead title={tr("opening")} />
       </main>
     );
   }
@@ -290,10 +290,7 @@ export function CustomersScreen() {
 
   return (
     <main className="screen cu-screen">
-      <PageHead
-        kicker={tr("kicker")}
-        title={customersHeadline(s.contacts.length, s.lifecycle.lapsed, tr)}
-      />
+      <PageHead title={customersHeadline(s.contacts.length, s.lifecycle.lapsed, tr)} />
       <ToolIntro tool="customers" />
 
       {s.notice && (

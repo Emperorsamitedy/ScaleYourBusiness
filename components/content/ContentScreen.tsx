@@ -443,7 +443,7 @@ export function ContentScreen() {
   if (state.phase === "loading") {
     return (
       <main className="screen ct-screen">
-        <PageHead kicker={tr("kicker")} title={tr("loading")} />
+        <PageHead title={tr("loading")} />
       </main>
     );
   }
@@ -578,7 +578,6 @@ export function ContentScreen() {
   return (
     <main className="screen ct-screen">
       <PageHead
-        kicker={tr("kicker")}
         title={headline}
         aside={
           <a className="ghost ct-aside" href="#ct-goals">

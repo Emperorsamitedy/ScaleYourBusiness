@@ -14,7 +14,7 @@
 //      written, has just carried the same sentences: twice is noise;
 //   3. asks once for the account's phone alerts to be flushed, where the
 //      warnings ride the proposals' rules (the stop, quiet hours, one a day:
-//      lib/push/plan). Held, the morning beat sends them.
+//      lib/push/plan). Held, the hourly beat sends them.
 //
 // It never throws: a warning's alert must not fail the beat that found it.
 // Logs carry ids and outcomes only, never the owner's address or a line of

@@ -783,10 +783,9 @@ function VideoCard({
 /* ── the screen ── */
 
 function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
-  const { tr } = useTr("studio");
   return (
     <main className="screen st-screen">
-      <PageHead kicker={tr("kicker")} title={title} />
+      <PageHead title={title} />
       <AdsTabs at="ideas" />
       <ToolIntro tool="ads" />
       {children}

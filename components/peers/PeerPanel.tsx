@@ -163,7 +163,7 @@ export function PeerPanel({
   const names = (ms: readonly PeerMetric[]) => list.format(ms.map((m) => tr(`metric.${m}`)));
 
   return (
-    <SheetCard label={tr("label")} title={tr("title")} className="pp-card">
+    <SheetCard title={tr("title")} className="pp-card">
       {unplaced ? (
         <p className="bm-copy">{tr("unplaced")}</p>
       ) : (

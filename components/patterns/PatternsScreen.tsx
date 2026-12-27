@@ -80,12 +80,9 @@ function Frame({
   lede?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useWords();
   return (
     <main className="screen pt-screen">
-      <PageHead kicker={tr("kicker")} title={title}>
-        {lede && <p className="pt-lede">{lede}</p>}
-      </PageHead>
+      <PageHead title={title}>{lede && <p className="pt-lede">{lede}</p>}</PageHead>
       {children}
     </main>
   );

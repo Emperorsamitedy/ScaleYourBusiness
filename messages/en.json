@@ -731,7 +731,6 @@
       "read": "read {date}",
       "yours": "yours: {basis} · {source} · {date}",
       "notKnown": "not known",
-      "label": "Stated against measured",
       "titleHeld": "What you said held up against what was measured.",
       "title": "What you said, against what was measured.",
       "foot": "The analysis uses the measured figure. What you said stays in your history.",
@@ -863,7 +862,6 @@
       "unreachable": "I couldn't reach the server. Try again."
     },
     "viz": {
-      "marginsLabel": "Margin by product",
       "marginsTitle": "What each sale leaves, product by product.",
       "priceCost": "price {price} · costs {cost}"
     }
@@ -1242,11 +1240,10 @@
         "observed": "measured",
         "derived": "worked out by Lex",
         "assumed": "assumed until you confirm",
-        "unknown": "{count, plural, one {detail} other {details}} you’re not sure about yet",
         "skipped": "you skipped",
         "unasked": "not asked yet",
         "notApplicable": "don’t apply",
-        "open": "{count, plural, one {question} other {questions}} still open"
+        "otherUnknown": "other {count, plural, one {detail} other {details}} not known"
       },
       "open": {
         "heading": "Still open",
@@ -1292,10 +1289,14 @@
       "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> of {total, plural, one {# question} other {# questions}} answered",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {question} other {questions}} you can’t answer yet",
+        "unknown": "<b>{unknown}</b> not sure yet",
         "open": "<b>{open}</b> still needed"
       },
-      "marginAmount": "Margin per sale, as you gave it"
+      "marginAmount": "Margin per sale, as you gave it",
+      "notSure": {
+        "heading": "Not sure yet",
+        "lede": "You answered these with “Not sure”. If you know now, answer here."
+      }
     },
     "fill": {
       "heading": "Details still missing",
@@ -1387,16 +1388,13 @@
       "heading": "Connect what you use",
       "lede": "You said you use these. Connected, their figures come in by themselves.",
       "connect": "Connect",
-      "connectNamed": "Connect {name}",
-      "putAway": "Don’t remind me",
-      "putAwayNamed": "Don’t remind me about {name}"
+      "connectNamed": "Connect {name}"
     }
   },
   "watch": {
     "meta": {
       "title": "Watching · ScaleX"
     },
-    "kicker": "Insights · Watching",
     "days": {
       "label": "Watch day {day} of {of}",
       "span": "Started {start} · ends {end}",
@@ -1468,7 +1466,7 @@
       "notDecided": "It starts once “How Lex works” is decided.",
       "noEmail": "Email isn't available yet, so nothing is sent.",
       "lastSent": "Last sent {date}.",
-      "warningsSwitch": "Email me a warning the day it appears",
+      "warningsSwitch": "Email me a warning when:",
       "warningsOff": "Off. Warnings still show in the app, in the weekly summary and, if you switched them on, as phone notifications.",
       "channel": {
         "legend": "Send it by",
@@ -1496,7 +1494,6 @@
         "only": "For now, only the weekly summary goes there."
       },
       "next": "{day, select, sunday {Every Sunday} other {Every Monday}}, {days, plural, =0 {next one today} =1 {next one tomorrow} one {next in # day} other {next in # days}}.",
-      "warningsWhen": "You get one when:",
       "warning": {
         "cash_warning": "money looks tight in the weeks ahead",
         "stock_warning": "an item may run out before its next delivery",
@@ -1544,7 +1541,7 @@
       "onSince": "on since {date}",
       "lastAlert": "last notification {date}",
       "remove": "Remove",
-      "test": "Send a test",
+      "test": "Send a test notification",
       "noPermission": "Nothing switched on: the browser didn't give permission.",
       "switchedOn": "On. This device gets a notification when something new waits for your yes.",
       "notSwitchedOn": "Not switched on: {error}.",
@@ -1554,7 +1551,24 @@
       "tested": "Test: {results}.",
       "notTested": "No test sent: {error}.",
       "ourSide": "something went wrong on our side",
-      "how": "It never shows a figure, a name or an address, because anyone can see a lock screen. Tapping it opens what is waiting, and you decide there. Warnings and reviews worth knowing arrive the same way and count as the day's one."
+      "how": "It never shows a figure, a name or an address, because anyone can see a lock screen. Tapping it opens what is waiting, and you decide there. Warnings and reviews worth knowing arrive the same way and count as the day's one.",
+      "ledeAnyHour": "When something new waits for your yes, your phone gets a notification. It can come at any hour, and at most one a day.",
+      "quiet": {
+        "from": "Quiet from",
+        "until": "Quiet until",
+        "saving": "Saving",
+        "saved": "Saved",
+        "failed": "Not saved: {error}. The times above are the ones in force.",
+        "unclear": "No answer came back, so this may or may not be saved. Reload the page to see the times in force.",
+        "why": {
+          "signIn": "you’re signed out, so sign in again",
+          "owner": "only an owner can change these times",
+          "room": "leave at least two hours when notifications can come",
+          "noAnswer": "there was no answer"
+        },
+        "whose": "They hold for the whole business: every phone with notifications on, on the business’s own clock ({zone}). What waited arrives within the hour after.",
+        "same": "Choose the same time twice for no quiet hours."
+      }
     },
     "moved": "The weekly summary, phone notifications and modules are in <a>Settings</a>.",
     "lede": "For its first weeks Lex only watches your numbers, so it knows what a normal week looks like before it suggests any change. Nothing on your business changes unless you say yes.",
@@ -1962,7 +1976,6 @@
     },
     "title": "The ledger.",
     "reading": "Reading the record…",
-    "label": "History",
     "signedOut": {
       "title": "Nothing on file for this browser.",
       "start": "Start"
@@ -2112,7 +2125,6 @@
     "unreachable": "I couldn't reach the server. Try again.",
     "error": {
       "title": "Connected platforms didn't load.",
-      "label": "Connected platforms",
       "cardTitle": "Something went wrong.",
       "body": "Something went wrong loading your connections. Refresh to try again."
     },
@@ -2418,8 +2430,7 @@
         },
         "s2": {
           "grant": "read_all_orders (optional, Shopify must approve it)",
-          "why": "Orders older than {days, plural, one {# day} other {# days}}, for a full year of history. Without it I read the last {days, plural, one {# day} other {# days}}.",
-          "gives": "Orders older than {days, plural, one {# day} other {# days}}"
+          "why": "Your older orders too: with it I read a full year back. Without it Shopify shows me only the last {days, plural, one {# day} other {# days}}."
         },
         "s3": {
           "grant": "read_customers (optional)",
@@ -3693,7 +3704,6 @@
     "meta": {
       "title": "Compared with similar businesses · ScaleX"
     },
-    "kicker": "Insights · Compared with similar businesses",
     "aside": "Eurostat · read-only",
     "add": "Add {what}",
     "addPeople": "Add how many people work here",
@@ -3771,7 +3781,6 @@
     "meta": {
       "title": "Missing from your site · ScaleX"
     },
-    "kicker": "Insights · Missing from your site",
     "quoted": "“{text}”",
     "head": {
       "noSite": "There's no website in your profile yet.",
@@ -3854,7 +3863,6 @@
     "meta": {
       "title": "Abandoned carts · ScaleX"
     },
-    "kicker": "Grow · Abandoned carts",
     "foot": "ScaleX never emails a shopper who hasn't said yes. Shopify's own abandoned-checkout email, if you use it, is separate.",
     "signedOut": "There's no business here yet.",
     "startInterview": "<link>Start with the interview</link>.",
@@ -3968,7 +3976,6 @@
     "meta": {
       "title": "Cash flow · ScaleX"
     },
-    "kicker": "Insights · Cash flow",
     "aside": "Planning aid · read-only",
     "planningNote": "A planning aid from your own numbers, not financial advice. ScaleX never moves, pays or collects money.",
     "sourcesNone": "Sources: your stated cash, costs and measured sales.",
@@ -4153,7 +4160,6 @@
     "meta": {
       "title": "Competitors · ScaleX"
     },
-    "kicker": "Insights · Competitors",
     "aside": "Public pages only · read weekly · OBSERVED",
     "headline": {
       "none": "You haven't listed any competitors yet.",
@@ -4286,7 +4292,6 @@
     "meta": {
       "title": "Goals · ScaleX"
     },
-    "kicker": "Insights · Goals",
     "metric": {
       "revenue": "revenue",
       "orders": "number of sales",
@@ -4415,7 +4420,6 @@
     "meta": {
       "title": "Trading hours · ScaleX"
     },
-    "kicker": "Insights · Trading hours",
     "weekdays": {
       "mon": "Mondays",
       "tue": "Tuesdays",
@@ -4580,7 +4584,6 @@
     "meta": {
       "title": "Seasons & bundles · ScaleX"
     },
-    "kicker": "Insights · Seasons & bundles",
     "head": {
       "pair": "{a} and {b} go together {lift}× as often as chance.",
       "nothing": "Nothing measured yet to find your seasons in."
@@ -4730,7 +4733,6 @@
     "meta": {
       "title": "Business deals · ScaleX"
     },
-    "kicker": "Grow · Business deals",
     "loading": "Reading your pipeline…",
     "signedOut": {
       "title": "There's no business here yet.",
@@ -4927,7 +4929,6 @@
     "meta": {
       "title": "Reviews · ScaleX"
     },
-    "kicker": "Grow · Reviews",
     "foot": "ScaleX never posts a reply and never signs in to your review sites. It reads your Google reviews only if you connect Google Business Profile, and only reads them. A reviewer's name is kept for a year, and you can remove any review at once.",
     "stars": {
       "none": "No rating",
@@ -5001,7 +5002,6 @@
       }
     },
     "forwarding": {
-      "label": "Forwarding",
       "offTitle": "Forwarding isn't set up yet",
       "offCopy": "Once ScaleX's inbound email is switched on, you'll get an address here to forward your review emails to, and I'll file each one as it comes. Until then, paste a review below and I'll file it the same way.",
       "title": "Forward review emails here",
@@ -5073,7 +5073,6 @@
       "campaigns": "Campaigns",
       "pricing": "What-if pricing"
     },
-    "kicker": "Grow · Test an idea",
     "loading": "Reading your numbers…",
     "signedOut": {
       "title": "There's no business here yet.",
@@ -5192,7 +5191,6 @@
       "nothing": "nothing to propose"
     },
     "pricing": {
-      "kicker": "Grow · Test an idea",
       "loading": "Reading your prices…",
       "failed": "What-if pricing didn't load.",
       "empty": {
@@ -5291,7 +5289,6 @@
     "meta": {
       "title": "Stock · ScaleX"
     },
-    "kicker": "Insights · Stock",
     "signedOut": "There's no business here yet.",
     "startInterview": "<link>Start with the interview</link>.",
     "failedTitle": "Stock didn't load.",
@@ -5712,12 +5709,10 @@
     },
     "signedOut": {
       "title": "Sign in first.",
-      "label": "How Lex works",
       "signIn": "Sign in"
     },
     "none": {
       "title": "Not decided yet.",
-      "label": "How Lex works",
       "sheetTitle": "Ready to decide.",
       "copy": "One fixed rule reads your answers and picks: act now, or watch first. You see exactly what triggered it.",
       "decide": "Decide now"
@@ -5790,7 +5785,6 @@
     "meta": {
       "title": "Posts · ScaleX"
     },
-    "kicker": "Grow · Posts",
     "loading": "Reading the content queue…",
     "failed": "that didn't work",
     "signedOut": {
@@ -6166,7 +6160,6 @@
     "meta": {
       "title": "Customer list · ScaleX"
     },
-    "kicker": "Grow · Customer list",
     "tabs": "The parts of this screen",
     "opening": "Opening customers…",
     "signedOut": {
@@ -6385,7 +6378,6 @@
     "meta": {
       "title": "Ads and videos · ScaleX"
     },
-    "kicker": "Grow · Ads and videos",
     "slot": "For your calendar: {day}, {channel}. Once approved, what you make here takes that slot.",
     "loading": "Reading your niche and your briefs…",
     "signedOut": {
@@ -6596,7 +6588,6 @@
     "meta": {
       "title": "Your site · ScaleX"
     },
-    "kicker": "Grow · Website",
     "loading": "Reading your site changes…",
     "failed": "that didn't work",
     "homePage": "home page",
@@ -6994,7 +6985,6 @@
     "meta": {
       "title": "Messages · ScaleX"
     },
-    "kicker": "Grow · Messages",
     "loading": "Opening support…",
     "signedOut": {
       "eyebrow": "support",
@@ -7342,7 +7332,6 @@
     "meta": {
       "title": "Team cover · ScaleX"
     },
-    "kicker": "Insights · Team cover",
     "aside": "Roles and hours · never people",
     "limits": {
       "head": "Roles, never people",
@@ -7625,7 +7614,8 @@
       "mandates_manage": "Only an owner can give or take back an accountant's or agency's access to this business.",
       "growth_manage": "Only an owner or a manager can add assets and open creative briefs.",
       "growth_voice": "Only an owner can confirm the brand voice and record identity releases.",
-      "business_erase": "Only an owner can ask for this business to be deleted."
+      "business_erase": "Only an owner can ask for this business to be deleted.",
+      "alerts_quiet_hours": "Only an owner can set when phone notifications stay quiet."
     }
   },
   "authWords": {
@@ -9664,7 +9654,6 @@
     }
   },
   "watchNoticed": {
-    "label": "Noticed",
     "title": "What I noticed"
   },
   "reportBenchmark": {
@@ -10634,7 +10623,6 @@
     "meta": {
       "title": "Payments · ScaleX"
     },
-    "kicker": "Insights · Payments",
     "never": "ScaleX prepares payments and you pay them in your own bank. ScaleX can't move money.",
     "title": {
       "ready": "{count, plural, one {# payment is ready for your bank} other {# payments are ready for your bank}}",
@@ -10735,7 +10723,6 @@
       "copy": "COPY of a file first downloaded on {date}. If you already made these payments, don't make them again: check your bank first."
     },
     "waiting": {
-      "label": "Waiting for approval",
       "title": "{count, plural, one {# payment waits for your approval} other {# payments wait for your approval}}",
       "open": "Open it in the queue"
     },
@@ -10767,7 +10754,6 @@
       "done": "Saved. Earlier details are kept on record."
     },
     "form": {
-      "label": "New payment",
       "title": "Prepare a payment",
       "foot": "It goes to the approval queue first. Approved, it is ready for your bank: nothing is paid until you pay it there.",
       "pays": "What it pays",
@@ -10929,7 +10915,6 @@
       "shopify_write": "Changes in your Shopify store",
       "presence_site": "Your one-page website"
     },
-    "kicker": "Decisions · What Lex may do",
     "col": {
       "action": "Kind of work",
       "record": "Results so far"
@@ -11073,7 +11058,6 @@
     }
   },
   "peers": {
-    "label": "Other ScaleX businesses",
     "title": "Against other ScaleX businesses like yours",
     "metric": {
       "average_order_value": "Average order value",
@@ -12493,7 +12477,6 @@
     "meta": {
       "title": "Grow · ScaleX"
     },
-    "kicker": "Grow",
     "title": "Bring in customers, and keep the ones you have.",
     "lede": "Every tool here drafts the work for you. Nothing is posted, sent or changed until you approve it.",
     "how": "How it works",

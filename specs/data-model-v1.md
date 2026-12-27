@@ -120,6 +120,11 @@ interface Account {
   reporting_currency: string;
   business_profile_id: BusinessProfileId;
   internal: boolean;           // P3-40b: SYB's own business — excluded from every cross-customer figure
+  // 0135 (TASKS-TEDI 80): when this business's phones get no alert — whole hours, 0 to 23, on its own
+  // clock. Both null = never set, 21 to 8. The same hour twice = no quiet hours. At least two hours
+  // stay open. An owner sets them.
+  push_quiet_from: number | null;
+  push_quiet_until: number | null;
 }
 
 interface User {
@@ -1039,8 +1044,8 @@ interface DecisionLogEntry {
 // in the proposal's own transaction (a savepoint that can't fail it), so a
 // rolled-back proposal leaves none; deleted when the flush sends or drops it.
 // pushPlan decides: only pending proposals inside their window; nothing while
-// the emergency stop is on (dropped, not held); nothing 21:00–08:00 in the
-// business's zone (held to 08:00); at most one alert a day per account
+// the emergency stop is on (dropped, not held); nothing in quiet hours in the
+// business's zone (held until they end); at most one alert a day per account
 // (ux-spec §9); everything waiting goes as one alert, worded by kind, never
 // by the proposal's own text.
 interface PushOutboxRow {

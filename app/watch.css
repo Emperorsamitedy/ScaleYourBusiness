@@ -505,6 +505,46 @@
   overflow-wrap: anywhere;
 }
 
+/* TASKS-TEDI 80: the two quiet hours, side by side, and whether they were saved. */
+.wt-quiet {
+  margin-top: 14px;
+}
+.wt-quiet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+.wt-quiet-row label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.wt-quiet-row select {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.wt-quiet-row select:disabled {
+  color: var(--sheet-ink-2);
+  opacity: 1;
+}
+.wt-quiet-saved {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+.wt-quiet-failed {
+  color: var(--low);
+}
+
 /* 2026-11-15: where the moved settings are, said once at the foot. */
 .wt-moved {
   margin: 0;
@@ -590,9 +630,10 @@
 .wt-settings .wt-whatsapp-form .wt-module input {
   margin-top: 4px;
 }
+/* The switch's sentence ends in this list: its marks stand under the sentence's first letter. */
 .wt-when {
-  margin: 4px 0 0;
-  padding-left: 18px;
+  margin: 0 0 0 21px;
+  padding-left: 16px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--sheet-ink-2);

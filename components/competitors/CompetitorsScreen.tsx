@@ -541,7 +541,7 @@ function PriceTable({
   }
   if (view.rows.length === 0) {
     return (
-      <SheetCard label={tr("prices.label")} title={tr("prices.noneTitle")}>
+      <SheetCard title={tr("prices.noneTitle")}>
         <p className="cp-copy">
           {view.competitors.length === 0 ? tr("prices.emptyNone") : tr("prices.emptyRead")}{" "}
           {view.own_offers.length === 0 &&
@@ -552,7 +552,6 @@ function PriceTable({
   }
   return (
     <SheetCard
-      label={tr("prices.label")}
       title={tr("prices.title", {
         matched: num(view.summary.matched, 0, locale),
         total: view.rows.length,
@@ -657,10 +656,9 @@ function Frame({
   lede?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("competitors");
   return (
     <main className="screen cp-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside}>
+      <PageHead title={title} aside={aside}>
         {lede && <p className="ph-lede">{lede}</p>}
       </PageHead>
       {children}

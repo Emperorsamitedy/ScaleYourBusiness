@@ -21,20 +21,18 @@ export const dynamic = "force-dynamic";
 export default async function ShadowPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "shadowSummary");
-  // It is a page of "What I may do", and says so as that screen does.
-  const kicker = trFor(locale, "ladder")("kicker");
   const access = await resolveAccess();
   if (!access) {
     return (
       <main className="screen pg">
-        <PageHead kicker={kicker} title={tr("none")} />
+        <PageHead title={tr("none")} />
       </main>
     );
   }
   const { summary, currency } = await shadowSummaryFor(access.profile_id);
   return (
     <main className="screen pg">
-      <PageHead kicker={kicker} title={tr("title")}>
+      <PageHead title={tr("title")}>
         <p className="pg-acts">
           <ShareLink
             path={`/shared/shadow/${shareToken(access.profile_id)}`}

@@ -6,7 +6,6 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../../lib/i18n/locales";
 import { trFor } from "../../lib/i18n/server-tr";
-import { questionCounts } from "../../lib/profile/open-questions";
 import type { EntityGroup, FactRow, FactSheet } from "./model";
 import {
   LONG_VALUE,
@@ -410,19 +409,22 @@ describe("said plainly", () => {
   });
 
   it("counts where the facts came from, each gap on its own, and leaves a zero out", () => {
-    const figs = factFigures([
-      fact("a"),
-      fact("b"),
-      fact("c", { source_kind: "connector", status: "inferred" }),
-      fact("d", { source_kind: "inferred", status: "inferred" }),
-      fact("e", { value: null, status: "unknown" }),
-      fact("f", { value: null, status: "skipped" }),
-    ]);
+    const figs = factFigures(
+      [
+        fact("a"),
+        fact("b"),
+        fact("c", { source_kind: "connector", status: "inferred" }),
+        fact("d", { source_kind: "inferred", status: "inferred" }),
+        fact("e", { value: null, status: "unknown" }),
+        fact("f", { value: null, status: "skipped" }),
+      ],
+      [],
+    );
     expect(figs).toEqual([
       { key: "fromYou", count: 2 },
       { key: "observed", count: 1 },
       { key: "derived", count: 1 },
-      { key: "unknown", count: 1 },
+      { key: "otherUnknown", count: 1 },
       { key: "skipped", count: 1 },
     ]);
     expect(figs.some((f) => f.key === "assumed")).toBe(false);
@@ -435,33 +437,26 @@ describe("said plainly", () => {
       fact("b", { value: null, status: "skipped", left_out: true }),
       fact("c", gap),
     ];
-    expect(factFigures(facts)).toEqual([{ key: "unknown", count: 1 }]);
+    expect(factFigures(facts)).toEqual([{ key: "otherUnknown", count: 1 }]);
     expect(factFigures([fact("a", { left_out: true })])).toEqual([{ key: "fromYou", count: 1 }]);
-  });
-
-  it("ends the figures with the questions still open, and leaves a zero out", () => {
-    const facts = [fact("a"), fact("b", { value: null, status: "skipped" })];
-    expect(factFigures(facts, 7)).toEqual([
-      { key: "fromYou", count: 1 },
-      { key: "skipped", count: 1 },
-      { key: "open", count: 7 },
-    ]);
-    expect(factFigures(facts, 0).some((f) => f.key === "open")).toBe(false);
     // A new business has no fact yet: the line above says what there is to answer, once.
-    expect(factFigures([], 96)).toEqual([]);
+    expect(factFigures([])).toEqual([]);
   });
 
-  it("words the questions not known and the details not known apart: they are two counts", () => {
-    // One question answered "I don't know", and three products whose cost is not known.
+  it('leaves the questions answered "Not sure" to the line above, and counts only other details', () => {
+    // One question answered "Not sure"; a page that did not say, and a row's own "unsure".
     const gap = { value: null, status: "unknown" };
-    const facts = [fact("identity.stage", gap), ...["a", "b", "c"].map((k) => fact(k, gap))];
-    const { unknown } = questionCounts(
-      [{ writes_to: "identity.stage" }],
-      () => "unknown",
-      new Set(),
-    );
-    expect(unknown).toBe(1);
-    expect(factFigures(facts)).toEqual([{ key: "unknown", count: 4 }]);
+    const facts = [
+      fact("identity.stage", gap),
+      fact("founded_year", { ...gap, source_kind: "web_research" }),
+      fact("kind_of", gap),
+    ];
+    expect(factFigures(facts, ["identity.stage"])).toEqual([{ key: "otherUnknown", count: 2 }]);
+    // The line says "1 not sure yet"; the figures under it do not say it again.
+    expect(factFigures(facts.slice(0, 1), ["identity.stage"])).toEqual([]);
+  });
+
+  it("never calls the other details questions, in any language", () => {
     const question: Record<string, RegExp> = {
       en: /question/,
       "de-DE": /Frage/,
@@ -474,10 +469,7 @@ describe("said plainly", () => {
     for (const l of LOCALES) {
       const tr = trFor(l, "factsheet.plain");
       for (const n of [1, 4, 12]) {
-        // As the page prints it: the number in bold, so its tags are part of the message.
-        const b = (c: unknown) => c as string;
-        expect(tr("progress.unknown", { unknown: n, b } as never), l).toMatch(question[l]!);
-        expect(tr("fig.unknown", { count: n }), l).not.toMatch(question[l]!);
+        expect(tr("fig.otherUnknown", { count: n }), l).not.toMatch(question[l]!);
       }
     }
   });

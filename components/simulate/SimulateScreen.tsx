@@ -168,10 +168,9 @@ function Frame({
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("simulate");
   return (
     <main className="screen sim-screen">
-      <PageHead kicker={tr("kicker")} title={title} aside={aside} />
+      <PageHead title={title} aside={aside} />
       <ToolIntro tool="test" />
       <SimTabs current="campaigns" />
       {children}

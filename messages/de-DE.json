@@ -731,7 +731,6 @@
       "read": "gelesen {date}",
       "yours": "Ihre Angabe: {basis} · {source} · {date}",
       "notKnown": "unbekannt",
-      "label": "Angegeben gegen gemessen",
       "titleHeld": "Ihre Angaben haben sich gegenüber den Messwerten bestätigt.",
       "title": "Ihre Angaben, verglichen mit den Messwerten.",
       "foot": "Die Analyse verwendet den gemessenen Wert. Ihre Angabe bleibt in Ihrem Verlauf.",
@@ -863,7 +862,6 @@
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut."
     },
     "viz": {
-      "marginsLabel": "Marge je Produkt",
       "marginsTitle": "Was jeder Verkauf übrig lässt, Produkt für Produkt.",
       "priceCost": "Preis {price} · Kosten {cost}"
     }
@@ -1242,11 +1240,10 @@
         "observed": "gemessen",
         "derived": "von Lex berechnet",
         "assumed": "angenommen, bis Sie bestätigen",
-        "unknown": "{count, plural, one {Angabe, bei der Sie noch nicht sicher sind} other {Angaben, bei denen Sie noch nicht sicher sind}}",
         "skipped": "übersprungen",
         "unasked": "noch nicht gefragt",
         "notApplicable": "trifft nicht zu",
-        "open": "{count, plural, one {Frage} other {Fragen}} noch offen"
+        "otherUnknown": "{count, plural, one {weitere Angabe nicht bekannt} other {weitere Angaben nicht bekannt}}"
       },
       "open": {
         "heading": "Noch offen",
@@ -1292,10 +1289,14 @@
       "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> von {total, plural, one {# Frage} other {# Fragen}} beantwortet",
-        "unknown": "<b>{unknown}</b> {unknown, plural, one {Frage} other {Fragen}} können Sie noch nicht beantworten",
+        "unknown": "<b>{unknown}</b> noch unsicher",
         "open": "{open, plural, one {<b>#</b> fehlt noch} other {<b>#</b> fehlen noch}}"
       },
-      "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben"
+      "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben",
+      "notSure": {
+        "heading": "Noch nicht sicher",
+        "lede": "Hier haben Sie „Nicht sicher“ gewählt. Wenn Sie es jetzt wissen, antworten Sie hier."
+      }
     },
     "fill": {
       "heading": "Noch fehlende Angaben",
@@ -1387,16 +1388,13 @@
       "heading": "Verbinden, was Sie nutzen",
       "lede": "Sie sagten, dass Sie diese nutzen. Einmal verbunden, kommen die Zahlen von selbst.",
       "connect": "Verbinden",
-      "connectNamed": "{name} verbinden",
-      "putAway": "Nicht erinnern",
-      "putAwayNamed": "Nicht an {name} erinnern"
+      "connectNamed": "{name} verbinden"
     }
   },
   "watch": {
     "meta": {
       "title": "Beobachtung · ScaleX"
     },
-    "kicker": "Erkenntnisse · Beobachtung",
     "days": {
       "label": "Beobachtungstag {day} von {of}",
       "span": "Begonnen {start} · endet {end}",
@@ -1468,7 +1466,7 @@
       "notDecided": "Sie beginnt, sobald „So arbeitet Lex“ festgelegt ist.",
       "noEmail": "E-Mail ist noch nicht verfügbar, daher wird nichts gesendet.",
       "lastSent": "Zuletzt gesendet {date}.",
-      "warningsSwitch": "Mir eine Warnung am selben Tag per E-Mail senden",
+      "warningsSwitch": "Mir eine Warnung per E-Mail senden, wenn:",
       "warningsOff": "Aus. Warnungen erscheinen weiterhin in der App, in der wöchentlichen Zusammenfassung und, falls eingeschaltet, als Benachrichtigung auf dem Handy.",
       "channel": {
         "legend": "Senden per",
@@ -1496,7 +1494,6 @@
         "only": "Vorerst kommt dort nur die wöchentliche Zusammenfassung an."
       },
       "next": "{day, select, sunday {Jeden Sonntag} other {Jeden Montag}}, die nächste {days, plural, =0 {heute} =1 {morgen} one {in # Tag} other {in # Tagen}}.",
-      "warningsWhen": "Sie bekommen eine, wenn:",
       "warning": {
         "cash_warning": "das Geld in den nächsten Wochen knapp aussieht",
         "stock_warning": "ein Artikel vor der nächsten Lieferung ausgehen könnte",
@@ -1544,7 +1541,7 @@
       "onSince": "eingeschaltet seit {date}",
       "lastAlert": "letzte Benachrichtigung {date}",
       "remove": "Entfernen",
-      "test": "Test senden",
+      "test": "Testbenachrichtigung senden",
       "noPermission": "Nichts eingeschaltet: Der Browser hat keine Erlaubnis erteilt.",
       "switchedOn": "Eingeschaltet. Dieses Gerät bekommt eine Benachrichtigung, wenn etwas Neues auf Ihr Ja wartet.",
       "notSwitchedOn": "Nicht eingeschaltet: {error}.",
@@ -1554,7 +1551,24 @@
       "tested": "Test: {results}.",
       "notTested": "Kein Test gesendet: {error}.",
       "ourSide": "bei uns ist etwas schiefgelaufen",
-      "how": "Sie zeigt nie eine Zahl, einen Namen oder eine Adresse, denn den Sperrbildschirm kann jeder sehen. Ein Tippen öffnet, was wartet, und dort entscheiden Sie. Warnungen und wichtige Bewertungen kommen auf demselben Weg und zählen als die eine des Tages."
+      "how": "Sie zeigt nie eine Zahl, einen Namen oder eine Adresse, denn den Sperrbildschirm kann jeder sehen. Ein Tippen öffnet, was wartet, und dort entscheiden Sie. Warnungen und wichtige Bewertungen kommen auf demselben Weg und zählen als die eine des Tages.",
+      "ledeAnyHour": "Wenn etwas Neues auf Ihr Ja wartet, bekommt Ihr Handy eine Benachrichtigung. Sie kann zu jeder Stunde kommen, höchstens eine pro Tag.",
+      "quiet": {
+        "from": "Ruhe ab",
+        "until": "Ruhe bis",
+        "saving": "Wird gespeichert",
+        "saved": "Gespeichert",
+        "failed": "Nicht gespeichert: {error}. Es gelten die Zeiten oben.",
+        "unclear": "Es kam keine Antwort, die Änderung ist vielleicht gespeichert, vielleicht nicht. Laden Sie die Seite neu, um die geltenden Zeiten zu sehen.",
+        "why": {
+          "signIn": "Ihre Anmeldung ist abgelaufen, bitte melden Sie sich wieder an",
+          "owner": "nur ein Inhaber kann diese Zeiten ändern",
+          "room": "lassen Sie mindestens zwei Stunden, in denen Benachrichtigungen kommen dürfen",
+          "noAnswer": "es kam keine Antwort"
+        },
+        "whose": "Die Zeiten gelten für das ganze Unternehmen: für jedes Handy mit eingeschalteten Benachrichtigungen, nach der Uhr des Unternehmens ({zone}). Was gewartet hat, kommt innerhalb der Stunde danach.",
+        "same": "Zweimal dieselbe Uhrzeit heißt: keine Ruhezeit."
+      }
     },
     "moved": "Die wöchentliche Zusammenfassung, die Handy-Benachrichtigungen und die Module finden Sie unter <a>Einstellungen</a>.",
     "lede": "In den ersten Wochen beobachtet Lex nur Ihre Zahlen, damit es weiß, wie eine normale Woche aussieht, bevor es eine Änderung vorschlägt. An Ihrem Unternehmen ändert sich nichts ohne Ihr Ja.",
@@ -1962,7 +1976,6 @@
     },
     "title": "Das Protokoll.",
     "reading": "Die Akte wird gelesen…",
-    "label": "Verlauf",
     "signedOut": {
       "title": "Für diesen Browser ist nichts hinterlegt.",
       "start": "Beginnen"
@@ -2112,7 +2125,6 @@
     "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
     "error": {
       "title": "Die Verbindungen konnten nicht geladen werden.",
-      "label": "Verbundene Plattformen",
       "cardTitle": "Etwas ist schiefgelaufen.",
       "body": "Beim Laden Ihrer Verbindungen ist etwas schiefgelaufen. Laden Sie die Seite neu, um es erneut zu versuchen."
     },
@@ -2418,8 +2430,7 @@
         },
         "s2": {
           "grant": "read_all_orders (optional, Shopify muss es genehmigen)",
-          "why": "Bestellungen, die älter als {days, plural, one {# Tag} other {# Tage}} sind, für eine volle Jahreshistorie. Ohne diesen Zugriff lese ich {days, plural, one {den letzten # Tag} other {die letzten # Tage}}.",
-          "gives": "Bestellungen älter als {days, plural, one {# Tag} other {# Tage}}"
+          "why": "Auch Ihre älteren Bestellungen: Damit lese ich ein ganzes Jahr zurück. Ohne diesen Zugriff zeigt mir Shopify nur {days, plural, one {den letzten # Tag} other {die letzten # Tage}}."
         },
         "s3": {
           "grant": "read_customers (optional)",
@@ -3693,7 +3704,6 @@
     "meta": {
       "title": "Vergleich mit ähnlichen Unternehmen · ScaleX"
     },
-    "kicker": "Erkenntnisse · Vergleich mit ähnlichen Unternehmen",
     "aside": "Eurostat · nur lesend",
     "add": "{what} hinzufügen",
     "addPeople": "Angeben, wie viele Personen hier arbeiten",
@@ -3771,7 +3781,6 @@
     "meta": {
       "title": "Was auf Ihrer Website fehlt · ScaleX"
     },
-    "kicker": "Erkenntnisse · Was auf Ihrer Website fehlt",
     "quoted": "„{text}“",
     "head": {
       "noSite": "In Ihrem Profil gibt es noch keine Website.",
@@ -3854,7 +3863,6 @@
     "meta": {
       "title": "Abgebrochene Warenkörbe · ScaleX"
     },
-    "kicker": "Wachstum · Abgebrochene Warenkörbe",
     "foot": "ScaleX schreibt nie einer Person eine E-Mail, die nicht Ja gesagt hat. Die eigene E-Mail von Shopify zu abgebrochenen Bestellvorgängen ist, falls Sie sie nutzen, davon getrennt.",
     "signedOut": "Hier gibt es noch kein Unternehmen.",
     "startInterview": "<link>Beginnen Sie mit dem Interview</link>.",
@@ -3968,7 +3976,6 @@
     "meta": {
       "title": "Cashflow · ScaleX"
     },
-    "kicker": "Erkenntnisse · Cashflow",
     "aside": "Planungshilfe · nur lesend",
     "planningNote": "Eine Planungshilfe aus Ihren eigenen Zahlen, keine Finanzberatung. ScaleX bewegt, zahlt oder kassiert niemals Geld.",
     "sourcesNone": "Quellen: Ihre angegebenen liquiden Mittel und Kosten und Ihre gemessenen Verkäufe.",
@@ -4153,7 +4160,6 @@
     "meta": {
       "title": "Wettbewerber · ScaleX"
     },
-    "kicker": "Erkenntnisse · Wettbewerber",
     "aside": "Nur öffentliche Seiten · wöchentlich gelesen · BEOBACHTET",
     "headline": {
       "none": "Sie haben noch keine Wettbewerber eingetragen.",
@@ -4286,7 +4292,6 @@
     "meta": {
       "title": "Ziele · ScaleX"
     },
-    "kicker": "Erkenntnisse · Ziele",
     "metric": {
       "revenue": "Umsatz",
       "orders": "Anzahl der Verkäufe",
@@ -4415,7 +4420,6 @@
     "meta": {
       "title": "Öffnungszeiten · ScaleX"
     },
-    "kicker": "Erkenntnisse · Öffnungszeiten",
     "weekdays": {
       "mon": "montags",
       "tue": "dienstags",
@@ -4580,7 +4584,6 @@
     "meta": {
       "title": "Saisons & Produktbündel · ScaleX"
     },
-    "kicker": "Erkenntnisse · Saisons & Produktbündel",
     "head": {
       "pair": "{a} und {b} kommen {lift}× so oft zusammen vor wie per Zufall.",
       "nothing": "Noch nichts gemessen, woraus sich Ihre Saisons ablesen ließen."
@@ -4730,7 +4733,6 @@
     "meta": {
       "title": "Deals mit Unternehmen · ScaleX"
     },
-    "kicker": "Wachstum · Deals mit Unternehmen",
     "loading": "Ihre Pipeline wird gelesen…",
     "signedOut": {
       "title": "Hier gibt es noch kein Unternehmen.",
@@ -4927,7 +4929,6 @@
     "meta": {
       "title": "Bewertungen · ScaleX"
     },
-    "kicker": "Wachstum · Bewertungen",
     "foot": "ScaleX veröffentlicht nie eine Antwort und meldet sich nie bei Ihren Bewertungsportalen an. Es liest Ihre Google-Bewertungen nur, wenn Sie Ihr Google Unternehmensprofil verbinden, und liest sie dann nur. Der Name einer bewertenden Person wird ein Jahr lang aufbewahrt, und Sie können jede Bewertung sofort entfernen.",
     "stars": {
       "none": "Keine Sterne",
@@ -5001,7 +5002,6 @@
       }
     },
     "forwarding": {
-      "label": "Weiterleitung",
       "offTitle": "Die Weiterleitung ist noch nicht eingerichtet",
       "offCopy": "Sobald der E-Mail-Empfang von ScaleX eingeschaltet ist, erhalten Sie hier eine Adresse, an die Sie Ihre Bewertungs-E-Mails weiterleiten, und ich lege jede ab, sobald sie ankommt. Bis dahin fügen Sie eine Bewertung unten ein, und ich lege sie genauso ab.",
       "title": "Bewertungs-E-Mails hierhin weiterleiten",
@@ -5073,7 +5073,6 @@
       "campaigns": "Kampagnen",
       "pricing": "Preise durchspielen"
     },
-    "kicker": "Wachstum · Eine Idee testen",
     "loading": "Ihre Zahlen werden gelesen…",
     "signedOut": {
       "title": "Hier gibt es noch kein Unternehmen.",
@@ -5192,7 +5191,6 @@
       "nothing": "nichts vorzuschlagen"
     },
     "pricing": {
-      "kicker": "Wachstum · Eine Idee testen",
       "loading": "Ihre Preise werden gelesen…",
       "failed": "„Preise durchspielen“ konnte nicht geladen werden.",
       "empty": {
@@ -5291,7 +5289,6 @@
     "meta": {
       "title": "Lagerbestand · ScaleX"
     },
-    "kicker": "Erkenntnisse · Lagerbestand",
     "signedOut": "Hier gibt es noch kein Unternehmen.",
     "startInterview": "<link>Beginnen Sie mit dem Interview</link>.",
     "failedTitle": "Der Lagerbestand konnte nicht geladen werden.",
@@ -5712,12 +5709,10 @@
     },
     "signedOut": {
       "title": "Bitte zuerst anmelden.",
-      "label": "So arbeitet Lex",
       "signIn": "Anmelden"
     },
     "none": {
       "title": "Noch nicht entschieden.",
-      "label": "So arbeitet Lex",
       "sheetTitle": "Bereit zur Entscheidung.",
       "copy": "Eine feste Regel liest Ihre Antworten und wählt: sofort handeln oder zuerst beobachten. Sie sehen genau, was den Ausschlag gab.",
       "decide": "Jetzt entscheiden"
@@ -5790,7 +5785,6 @@
     "meta": {
       "title": "Beiträge · ScaleX"
     },
-    "kicker": "Wachstum · Beiträge",
     "loading": "Die Inhalte-Warteschlange wird gelesen…",
     "failed": "das hat nicht funktioniert",
     "signedOut": {
@@ -6166,7 +6160,6 @@
     "meta": {
       "title": "Kundenliste · ScaleX"
     },
-    "kicker": "Wachstum · Kundenliste",
     "tabs": "Die Teile dieser Seite",
     "opening": "Kunden werden geöffnet…",
     "signedOut": {
@@ -6385,7 +6378,6 @@
     "meta": {
       "title": "Anzeigen und Videos · ScaleX"
     },
-    "kicker": "Wachstum · Anzeigen und Videos",
     "slot": "Für Ihren Kalender: {day}, {channel}. Was Sie hier umsetzen, kommt nach der Freigabe auf diesen Tag.",
     "loading": "Ihre Nische und Ihre Briefings werden gelesen…",
     "signedOut": {
@@ -6596,7 +6588,6 @@
     "meta": {
       "title": "Ihre Website · ScaleX"
     },
-    "kicker": "Wachstum · Website",
     "loading": "Ihre Website-Änderungen werden gelesen…",
     "failed": "das hat nicht funktioniert",
     "homePage": "Startseite",
@@ -6994,7 +6985,6 @@
     "meta": {
       "title": "Nachrichten · ScaleX"
     },
-    "kicker": "Wachstum · Nachrichten",
     "loading": "Support wird geöffnet…",
     "signedOut": {
       "eyebrow": "support",
@@ -7342,7 +7332,6 @@
     "meta": {
       "title": "Team-Besetzung · ScaleX"
     },
-    "kicker": "Erkenntnisse · Team-Besetzung",
     "aside": "Rollen und Stunden · nie Personen",
     "limits": {
       "head": "Rollen, nie Personen",
@@ -7625,7 +7614,8 @@
       "mandates_manage": "Nur ein Inhaber kann Steuerberatern und Agenturen Zugriff auf dieses Unternehmen geben oder entziehen.",
       "growth_manage": "Nur ein Inhaber oder ein Manager kann Medien hinzufügen und kreative Briefings anlegen.",
       "growth_voice": "Nur ein Inhaber kann die Markenstimme bestätigen und Einwilligungen zur Abbildung erfassen.",
-      "business_erase": "Nur ein Inhaber kann die Löschung dieses Unternehmens beantragen."
+      "business_erase": "Nur ein Inhaber kann die Löschung dieses Unternehmens beantragen.",
+      "alerts_quiet_hours": "Nur ein Inhaber kann festlegen, wann keine Benachrichtigungen aufs Telefon kommen."
     }
   },
   "authWords": {
@@ -9664,7 +9654,6 @@
     }
   },
   "watchNoticed": {
-    "label": "Bemerkt",
     "title": "Was mir aufgefallen ist"
   },
   "reportBenchmark": {
@@ -10634,7 +10623,6 @@
     "meta": {
       "title": "Zahlungen · ScaleX"
     },
-    "kicker": "Einblicke · Zahlungen",
     "never": "ScaleX bereitet Zahlungen vor, und Sie bezahlen sie in Ihrer eigenen Bank. ScaleX kann kein Geld bewegen.",
     "title": {
       "ready": "{count, plural, one {# Zahlung ist bereit für Ihre Bank} other {# Zahlungen sind bereit für Ihre Bank}}",
@@ -10735,7 +10723,6 @@
       "copy": "KOPIE einer Datei, die zuerst am {date} heruntergeladen wurde. Wenn Sie diese Zahlungen schon gemacht haben, machen Sie sie nicht noch einmal: Prüfen Sie zuerst Ihre Bank."
     },
     "waiting": {
-      "label": "Wartet auf Freigabe",
       "title": "{count, plural, one {# Zahlung wartet auf Ihre Freigabe} other {# Zahlungen warten auf Ihre Freigabe}}",
       "open": "In der Warteschlange öffnen"
     },
@@ -10767,7 +10754,6 @@
       "done": "Gespeichert. Frühere Angaben bleiben erhalten."
     },
     "form": {
-      "label": "Neue Zahlung",
       "title": "Eine Zahlung vorbereiten",
       "foot": "Sie geht zuerst in die Warteschlange zur Freigabe. Freigegeben ist sie bereit für Ihre Bank: Bezahlt wird erst, wenn Sie dort bezahlen.",
       "pays": "Wofür sie ist",
@@ -10929,7 +10915,6 @@
       "shopify_write": "Änderungen in Ihrem Shopify-Shop",
       "presence_site": "Ihre einseitige Website"
     },
-    "kicker": "Entscheidungen · Was Lex tun darf",
     "col": {
       "action": "Art der Arbeit",
       "record": "Bisherige Ergebnisse"
@@ -11073,7 +11058,6 @@
     }
   },
   "peers": {
-    "label": "Andere Unternehmen bei ScaleX",
     "title": "Im Vergleich mit anderen Unternehmen wie Ihrem bei ScaleX",
     "metric": {
       "average_order_value": "Durchschnittlicher Bestellwert",
@@ -12493,7 +12477,6 @@
     "meta": {
       "title": "Wachstum · ScaleX"
     },
-    "kicker": "Wachstum",
     "title": "Gewinnen Sie Kunden und halten Sie die, die Sie haben.",
     "lede": "Jedes Werkzeug hier bereitet die Arbeit für Sie vor. Nichts wird veröffentlicht, gesendet oder geändert ohne Ihre Freigabe.",
     "how": "So funktioniert es",

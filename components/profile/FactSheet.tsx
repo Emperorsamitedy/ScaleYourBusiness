@@ -907,12 +907,22 @@ function AnswerProgress({ counts }: { counts: QuestionCounts }) {
   );
 }
 
-function OpenQuestions({
+/** Rows shown before "Show all": forty of them would be a wall. */
+const FIRST_ROWS = 6;
+
+/**
+ * Questions to answer now, each opening its own: the ones still open, and
+ * the ones answered "Not sure" (TASKS-TEDI 85), which are two lists because
+ * they are two answers (rule 5).
+ */
+function QuestionList({
+  list,
   gaps,
   reasons,
 }: {
+  list: "open" | "notSure";
   gaps: GapRow[];
-  /** Why a skipped one still matters for this business (lib/intake/leftover), by question. */
+  /** Why one still matters for this business (lib/intake/leftover), by question. */
   reasons: ReadonlyMap<string, string>;
 }) {
   const t = useTranslations("factsheet");
@@ -920,11 +930,12 @@ function OpenQuestions({
   const { locale } = useFsWords();
   const rw = useTr("reportWords").tr;
   const [all, setAll] = useState(false);
-  const shown = all ? gaps : gaps.slice(0, 6);
+  const shown = all ? gaps : gaps.slice(0, FIRST_ROWS);
+  const head = list === "open" ? "fs-open-h" : "fs-notsure-h";
   return (
-    <section className="fs-card fs-open" aria-labelledby="fs-open-h">
-      <h2 id="fs-open-h">{p("open.heading")}</h2>
-      <p className="fs-lead">{p("open.lede")}</p>
+    <section className="fs-card fs-open" aria-labelledby={head}>
+      <h2 id={head}>{p(`${list}.heading`)}</h2>
+      <p className="fs-lead">{p(`${list}.lede`)}</p>
       <ul className="fs-gaps">
         {shown.map((g) => (
           <li key={g.question_id}>
@@ -944,7 +955,7 @@ function OpenQuestions({
           </li>
         ))}
       </ul>
-      {gaps.length > 6 && (
+      {gaps.length > FIRST_ROWS && (
         <button className="fs-btn fs-more" onClick={() => setAll((v) => !v)} aria-expanded={all}>
           {all ? t("showFewer") : t("showAll", { count: num(gaps.length, 0, locale) })}
         </button>
@@ -1009,8 +1020,17 @@ export function FactSheetScreen() {
   );
   const allFacts = useMemo(() => sections.flatMap((s) => s.facts.map((d) => d.fact)), [sections]);
   const counts = useMemo(() => basisCounts(allFacts), [allFacts]);
-  const openCount = sheet?.gaps.length ?? 0;
-  const figures = useMemo(() => factFigures(allFacts, openCount), [allFacts, openCount]);
+  const notSure = useMemo(() => sheet?.not_sure ?? [], [sheet]);
+  // One the panel above has an answer for, or says no longer applies, is asked there, once.
+  const notSureHere = notSure.filter((g) => !leftover.offered.has(g.question_id));
+  const figures = useMemo(
+    () =>
+      factFigures(
+        allFacts,
+        notSure.map((g) => g.field_key),
+      ),
+    [allFacts, notSure],
+  );
   const supersededCount = useMemo(
     () => Object.values(history).reduce((x, l) => x + l.length, 0),
     [history],
@@ -1132,9 +1152,14 @@ export function FactSheetScreen() {
       {/* Kept in the page while the charts are open: a search, a filter and the
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
-        {!filtering && gaps.length > 0 && <OpenQuestions gaps={gaps} reasons={leftover.reasons} />}
+        {!filtering && gaps.length > 0 && (
+          <QuestionList list="open" gaps={gaps} reasons={leftover.reasons} />
+        )}
         {!filtering && <LeftoverPanel leftover={leftover} place="sheet" />}
         {!filtering && <ToConnect />}
+        {!filtering && notSureHere.length > 0 && (
+          <QuestionList list="notSure" gaps={notSureHere} reasons={leftover.reasons} />
+        )}
         {!filtering && <MissingDetails details={details} onChanged={answered} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">

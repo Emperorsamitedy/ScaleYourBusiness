@@ -241,12 +241,9 @@ function Frame({
   lede?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("blindspots");
   return (
     <main className="screen bs-screen">
-      <PageHead kicker={tr("kicker")} title={title}>
-        {lede}
-      </PageHead>
+      <PageHead title={title}>{lede}</PageHead>
       {children}
     </main>
   );
