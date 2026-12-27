@@ -8,8 +8,8 @@ import { partialDate } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/locales";
 import { trFor } from "@/lib/i18n/server-tr";
 import type { EntityField } from "@/lib/intake/types";
-import { cellDecimal, figureWire } from "./controls/EntityList";
-import { filledFrom, understand } from "./understand";
+import { cellDecimal, cellsOf, clearedCell, figureWire } from "./controls/EntityList";
+import { filledFrom, filledNow, understand } from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
 afterEach(() => vi.unstubAllGlobals());
@@ -116,5 +116,30 @@ describe("a figure in a table's row", () => {
     expect(cellDecimal(price, "not sure", undefined, "en")).toBeUndefined();
     expect(cellDecimal(price, "about ten", undefined, "en")).toBeNull();
     expect(cellDecimal(price, "1.200", undefined, "de-DE")).toBeNull();
+  });
+});
+
+describe("an answer on file, back in its boxes (TASKS-TEDI 73)", () => {
+  const price = { key: "price", input_type: "money", currency: "EUR" } as unknown as EntityField;
+  it("sends back the same figure when nothing was changed, in every language", () => {
+    const wire = { amount_major: "1234.5", currency: "EUR" };
+    for (const locale of LOCALES) {
+      const text = filledNow("money", wire, false, { currency: "EUR", locale })?.text ?? "";
+      expect(readFormFigure(text, "EUR", locale), locale).toEqual({
+        kind: "value",
+        decimal: "1234.5",
+      });
+      const row = cellsOf({ id: "r", cells: { price: wire } }, [price], locale);
+      expect(figureWire(price, row, locale), locale).toEqual({
+        amount_major: "1234.5",
+      });
+    }
+    expect(filledNow("text", "x", false, EUR)).toBeNull();
+  });
+
+  it("an emptied box is one left out; one that was empty all along says nothing", () => {
+    expect(clearedCell(true, "")).toEqual({ cell: null, gap: "skipped" });
+    expect(clearedCell(false, "not sure")).toEqual({ cell: null, gap: "unknown" });
+    expect(clearedCell(false, "")).toBeUndefined();
   });
 });

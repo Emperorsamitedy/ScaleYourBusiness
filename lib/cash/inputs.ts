@@ -2,6 +2,7 @@
 // Pure: lib/cash/load.ts reads the rows, this turns them into CashInputs,
 // each figure with its basis and source. No database, no clock.
 
+import { idsNamed, rowsStillNamed } from "../profile/named-rows";
 import { noteWords } from "../profile/note-words";
 import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
@@ -88,12 +89,6 @@ export function codesOf(f: Field<unknown> | undefined): string[] | null {
   return list.map((v) => enumCode(v)).filter((c): c is string => c !== null);
 }
 
-function entityIds(f: Field<unknown> | undefined): string[] {
-  if (!f || !VALUE_BEARING.has(f.status) || f.value === null) return [];
-  const ids = (f.value as { entity_ids?: unknown }).entity_ids;
-  return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string") : [];
-}
-
 /** Pure: a cost's share of each sale in percent, when one above zero is stated. */
 function shareOf(f: Field<unknown> | undefined): number | null {
   if (!f || !VALUE_BEARING.has(f.status) || typeof f.value !== "number") return null;
@@ -110,8 +105,14 @@ export function costLines(
   // older ones), so the ids and the bucket agree; reading the ids keeps a row
   // the migration couldn't place honest. The forecast reads the cadence
   // either way; this is the label.
-  const variableIds = new Set(entityIds(facts.get("costs.variable")));
-  return items.map((item) => {
+  const variableIds = new Set(idsNamed(facts.get("costs.variable")) ?? []);
+  const kept = rowsStillNamed(
+    "cost_items",
+    items,
+    (key) => facts.get(key),
+    (item) => item.bucket,
+  );
+  return kept.map((item) => {
     const fact = (k: string) => facts.get(`costs.${item.id}.${k}`);
     const label = fact("label")?.value;
     const named = typeof label === "string" && label.trim() !== "";

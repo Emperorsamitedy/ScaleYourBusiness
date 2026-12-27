@@ -14,11 +14,11 @@
 // field uses) is the bank bundled with the build, as lib/ops does; the
 // words are the overlay of the current bank version. One field no question
 // writes, the margin as the owner gave it in money (data-model §5.3), has
-// its name in messages/ (factsheet.plain.marginAmount).
+// its name in messages/ (factsheet.plain.marginAmount), as the margin does.
 
 import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
-import { MARGIN_AMOUNT_FIELD } from "../profile/margin";
+import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD } from "../profile/margin";
 import { englishLabel, englishLabels } from "./english-labels";
 import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
@@ -29,6 +29,7 @@ interface RawInput {
   type: string;
   vocabulary_id?: string;
   entity_schema?: string;
+  max?: number;
   option_labels?: Record<string, { en?: string }>;
 }
 interface RawQuestion {
@@ -77,6 +78,8 @@ export interface FactWords {
   textValue(key: string, text: string | null): string | null;
   /** An entity field's own words, by the entity's spine ("offers") or collection, and field key. */
   field(spine: string, field: string): string | null;
+  /** Whether the fact is a share of a hundred: a figure the bank bounds at 100. */
+  percent(key: string): boolean;
   /** An entity's kind in the language ("Product or service"), by spine or collection. */
   entity(spine: string): string | null;
 }
@@ -86,8 +89,13 @@ const NONE: FactWords = {
   value: () => null,
   textValue: () => null,
   field: () => null,
+  percent: (key) => isPercent(byKey.get(key)?.input ?? entityInputOf(key)),
   entity: () => null,
 };
+
+/** Every figure the bank bounds at 100 is a percentage ("Of every 100 you take in…"). */
+const isPercent = (input: RawInput | null): boolean =>
+  input?.type === "number" && input.max === 100;
 
 /** The fact sheet's entity spines (lib/profile/factsheet) → their schema. */
 const SPINE_SCHEMA: Readonly<Record<string, string>> = {
@@ -224,6 +232,9 @@ export function factWords(words: BankWords): FactWords {
   const fieldWords = (schemaId: string | undefined, key: string): string | null => {
     if (schemaId === "offer" && key === MARGIN_AMOUNT_FIELD)
       return trFor(words.locale, "factsheet.plain")("marginAmount");
+    // Its question says "if you know it", which is no name for an answer.
+    if (schemaId === "offer" && key === MARGIN_FIELD)
+      return trFor(words.locale, "factsheet.plain")("margin");
     const f = schemaId ? SCHEMAS[schemaId]?.fields.find((x) => x.key === key) : undefined;
     return schemaId && f ? words.entityField(schemaId, key, f.prompt.en ?? "") || null : null;
   };
@@ -266,12 +277,15 @@ export function factWords(words: BankWords): FactWords {
       if (text === null) return null;
       const date = dateWords(key, text, words.locale);
       if (date !== null) return date;
+      if (text === "none" && byKey.get(key)?.input.type === "entity_list")
+        return trFor(words.locale, "intake.fact")("none");
       // One field can be asked in several ways ("It is open", "Operating"): each one's words count.
       const asked = QUESTIONS.filter((q) => q.writes_to === key).map((q) => q.input);
       const inEntity = entityInputOf(key);
       const codes = codesOfText(inEntity ? [...asked, inEntity] : asked, text);
       return codes ? this.value(key, codes) : null;
     },
+    percent: NONE.percent,
     field(spine, field) {
       return fieldWords(schemaOf(spine), field);
     },

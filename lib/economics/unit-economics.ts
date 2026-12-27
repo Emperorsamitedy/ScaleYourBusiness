@@ -25,6 +25,7 @@ import { money, multiply, perUnit, scaleMinor, scaleMinorBy, subtract } from "..
 import type { Grade } from "../core/grade";
 import { lowestGrade, provenanceGrade, sourceGrade } from "../core/grade";
 import { isOwnersAnswer } from "../core/source-ref";
+import { saidNone } from "../profile/named-rows";
 import type { SnapshotEntity, SnapshotView } from "../profile/snapshot";
 
 /** A number nobody has to take on faith. */
@@ -322,6 +323,12 @@ interface FixedTotal {
   uncounted: string[];
 }
 
+/** The answer to a cost list when it is "None"; null while it has rows, or no answer. */
+function noneSaid(view: SnapshotView, key: string): FactLike | null {
+  const answer = fact(view, key);
+  return answer && saidNone(answer) ? answer : null;
+}
+
 /** Fixed monthly costs, normalised from their cadence. */
 function fixedMonthly(
   view: SnapshotView,
@@ -386,10 +393,16 @@ function fixedMonthly(
     if (e.kind === "fixed") anyFrom51 = true;
   }
 
+  // "None" said to 5.1 is a figure: there is nothing to pay by the month (74).
+  const none = noneSaid(view, "costs.fixed_monthly");
+  if (none) {
+    from.push("costs.fixed_monthly");
+    inputs.push(none);
+  }
   // With no amount from 5.1, rent and pay are unknown: a monthly 5.2 cost
   // alone is not the fixed total, and break-even on it would come out far
   // too low.
-  if (!anyFrom51) return { computed: null, uncounted };
+  if (!anyFrom51 && !none) return { computed: null, uncounted };
   if (skipped.length > 0) {
     refusals.push({
       what: "fixed costs per month (partial)",
@@ -435,7 +448,9 @@ function perSaleCosts(
   const rows = view.entities.filter(
     (e) => e.spine === "cost_items" && (e.kind === "variable" || e.kind === "fixed"),
   );
-  if (rows.length === 0) return { computed: null, uncounted: [] };
+  // "None" said to 5.2: no cost comes with a sale, as a fact, not a gap (74).
+  const none = noneSaid(view, "costs.variable");
+  if (rows.length === 0 && !none) return { computed: null, uncounted: [] };
 
   let perItem = 0;
   let perOrder = 0;
@@ -480,6 +495,10 @@ function perSaleCosts(
     if (!counted) {
       uncounted.push(`costs.${e.id}`);
     }
+  }
+  if (none) {
+    from.push("costs.variable");
+    inputs.push(none);
   }
   if (inputs.length === 0) return { computed: null, uncounted };
 

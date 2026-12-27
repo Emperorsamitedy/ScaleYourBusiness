@@ -330,7 +330,8 @@
       "retry": "Réessayer",
       "recorded": "Enregistré. {label} : {value}.",
       "recordedPlain": "Enregistré.",
-      "reopened": "Rouverte. La question est de retour à gauche."
+      "reopened": "Rouverte. La question est de retour à gauche.",
+      "changed": "Enregistré : {label}"
     },
     "done": {
       "title": "L’entretien est terminé.",
@@ -372,7 +373,14 @@
       "explain": "Ce que demande cette question",
       "entityEmpty": "Remplissez au moins le premier champ d’une ligne pour enregistrer.",
       "speak": "Dictez votre réponse",
-      "spokenAfter": "Relisez et corrigez si besoin, puis appuyez sur Suivant pour l’enregistrer."
+      "spokenAfter": "Relisez et corrigez si besoin, puis appuyez sur Suivant pour l’enregistrer.",
+      "save": "Enregistrer",
+      "keep": "Laisser tel quel",
+      "none": "Aucun",
+      "suggest": "Proposer une phrase",
+      "suggesting": "J’en écris une…",
+      "suggested": "Je l’ai écrit à partir de ce que vous m’avez dit. Appuyez sur « Suivant » si c’est juste, ou modifiez-le.",
+      "noSuggestion": "Je n’ai pas pu écrire une bonne phrase avec ce que je sais. Écrivez la vôtre, ou choisissez « Pas sûr »."
     },
     "files": {
       "choose": "Choisir des fichiers",
@@ -506,7 +514,8 @@
       "yes": "oui",
       "no": "non",
       "onFile": "au dossier",
-      "entityCount": "{count, plural, one {# au dossier} many {# au dossier} other {# au dossier}}"
+      "entityCount": "{count, plural, one {# au dossier} many {# au dossier} other {# au dossier}}",
+      "none": "aucun"
     },
     "source": {
       "connected": "compte connecté",
@@ -613,7 +622,8 @@
       "read_gone": "ce qui a été lu n’est plus là : relisez le site web",
       "unknown_field": "cette liste n’a pas de champ « {field} »",
       "finding_not_open": "ce point est déjà réglé",
-      "invalid": "cette réponse n’a pas pu être enregistrée"
+      "invalid": "cette réponse n’a pas pu être enregistrée",
+      "measured": "{provider} tient ce chiffre à jour, il ne peut donc pas être modifié ici"
     },
     "how": "Comment ça marche",
     "why": "Pourquoi ?"
@@ -1370,7 +1380,8 @@
       "notSure": {
         "heading": "Pas encore sûr",
         "lede": "Vous avez choisi « Pas sûr » pour ces questions. Si vous savez maintenant, répondez ici."
-      }
+      },
+      "margin": "Marge"
     },
     "fill": {
       "heading": "Informations encore manquantes",

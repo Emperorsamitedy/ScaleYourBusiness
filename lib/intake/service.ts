@@ -51,6 +51,7 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { writeField } from "../profile/field-store";
+import { rowsStillNamed } from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
   competitorLookUpStates,
@@ -92,9 +93,11 @@ import type { EntityFieldSpec } from "./entities";
 import {
   costBucketFor,
   entityChipDisplay,
+  fieldsAsAsked,
   loadEntityFields,
   loadTableKeys,
   missingEntityFields,
+  optionsOffered,
   rowFieldPrompt,
   setOfferKind,
   writeEntityRows,
@@ -110,6 +113,7 @@ import {
   valueSaysUnknown,
 } from "./basis";
 import { fillRowName, givenAnotherWay } from "./fill-fields";
+import { canSuggest } from "./suggest";
 import type {
   AnswerAction,
   AnswerResponse,
@@ -143,6 +147,7 @@ export type IntakeErrorCode =
   | "read_gone"
   | "unknown_field"
   | "finding_not_open"
+  | "measured"
   | "invalid";
 
 export class IntakeError extends Error {
@@ -191,7 +196,7 @@ const SPINES = [
   ["goals", goals],
 ] as const;
 
-interface RecordsView {
+export interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
   byKey: Map<string, { status: FieldStatus; value: unknown; source: unknown; recorded_at: string }>;
@@ -205,7 +210,7 @@ interface RecordsView {
   responseKinds: Map<string, ResponseKind>;
 }
 
-async function loadRecords(profileId: string): Promise<RecordsView> {
+export async function loadRecords(profileId: string): Promise<RecordsView> {
   const rows = await db
     .select({
       profile_id: fieldRecords.profile_id,
@@ -257,8 +262,14 @@ async function loadRecords(profileId: string): Promise<RecordsView> {
           : (
               await db.select({ id: table.id }).from(table).where(eq(table.profile_id, profileId))
             ).map((r) => ({ id: r.id, kind: null }));
-    if (spine.length > 0) responded.add(key);
-    entities.push(...spine.map((r) => ({ spine: key, id: r.id, kind: r.kind ?? null })));
+    const kept = rowsStillNamed(
+      key,
+      spine,
+      (k) => byKey.get(k),
+      (r) => r.kind ?? "",
+    );
+    if (kept.length > 0) responded.add(key);
+    entities.push(...kept.map((r) => ({ spine: key, id: r.id, kind: r.kind ?? null })));
   }
   const fieldRows: FieldRecordRow[] = rows.map((r) => ({
     profile_id: r.profile_id,
@@ -413,7 +424,7 @@ export async function optionsFor(
   const codes = await vocabularyCodes(vocabularyId);
   // The bank's own words for a code when it carries them ("solo" reads "Just me"),
   // in the person's language when an overlay has them (L-2). The code stays the answer.
-  return codes.map((code) => ({
+  const all = codes.map((code) => ({
     code,
     label: words.option(
       vocabularyId,
@@ -424,9 +435,10 @@ export async function optionsFor(
       questionId,
     ),
   }));
+  return optionsOffered(all, spec.options);
 }
 
-async function toIntakeQuestion(
+export async function toIntakeQuestion(
   profileId: string,
   q: ApplicableQuestion,
   currency: string,
@@ -462,12 +474,17 @@ async function toIntakeQuestion(
     unlocks: area.unlocks,
   };
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
+  if (spec.suggest === true && (await canSuggest(profileId))) base.can_suggest = true;
   if (spec.type === "entity_list" && spec.entity_schema) {
-    base.entity_fields = await loadEntityFields(
-      spec.entity_schema,
-      (s) => optionsFor(profileId, s, words),
-      currency,
-      words,
+    if (spec.allow_none === true) base.allow_none = true;
+    base.entity_fields = fieldsAsAsked(
+      await loadEntityFields(
+        spec.entity_schema,
+        (s) => optionsFor(profileId, s, words),
+        currency,
+        words,
+      ),
+      spec.row_fields,
     );
   }
   return base;
@@ -920,8 +937,10 @@ export async function getIntakeState(
 
   // The record sheet, the masthead name and the area tiles, for every state.
   const questionIdByKey = new Map(applicable.map((q) => [q.writes_to, q.id]));
+  const changes = await changeableKeys(applicable, view);
   const listed = listFacts({
     rows: view.rows,
+    canChange: (key) => changes.has(key),
     questionIdByKey,
     liveRows: new Set(
       rowLists(applicable, view).flatMap((l) => l.ids.map((id) => `${l.prefix}.${id}`)),
@@ -1178,7 +1197,7 @@ function displayOf(spec: InputSpec, value: unknown, options: readonly IntakeOpti
 }
 
 /** What one answer is recorded as: its status, its value, what it rests on. */
-interface Settled {
+export interface Settled {
   status: FieldStatus;
   value: unknown;
   basis: AnswerBasis;
@@ -1187,7 +1206,7 @@ interface Settled {
 }
 
 /** Pure: a typed value, "I don't know" or a skip, as the record it becomes. */
-function settle(
+export function settle(
   spec: InputSpec,
   action: Exclude<AnswerAction, { kind: "reopen" }>,
   options: readonly IntakeOption[],
@@ -1208,6 +1227,18 @@ function settle(
       throw new IntakeError("this question needs an answer", 422, "needs_answer");
     }
     return gap("unknown", "Not known");
+  }
+  if (action.kind === "none") {
+    if (spec.type !== "entity_list" || spec.allow_none !== true) {
+      throw new IntakeError('this question has no "None"', 422, "needs_answer");
+    }
+    return {
+      status: "answered",
+      value: { entity_ids: [] },
+      basis: "stated",
+      note: null,
+      display: "None",
+    };
   }
   if (action.kind === "skip") {
     // Passing over an "I don't know" again takes nothing back: it was an
@@ -1257,6 +1288,31 @@ async function settleFiles(profileId: string): Promise<Settled> {
     note: null,
     display: fileCountWords(files) ?? "",
   };
+}
+
+/**
+ * The reporting currency follows the country, because nothing in the
+ * bank ever asks for it and the account is created with a default.
+ * Without this, an owner outside that default's country gets every
+ * figure in their report labelled in the wrong currency — found live,
+ * where a US candle maker's $18 printed as "18 HUF". Only ever set
+ * from a recognised country; an unrecognised answer leaves it alone.
+ * Money records carry their own currency, so anything already written
+ * keeps its label and the economics layer still refuses to blend.
+ * L-1: a currency the owner chose themselves (at sign-up or in settings)
+ * is never replaced by the country's.
+ */
+export async function followCountry(
+  accountId: string,
+  country: unknown,
+  currency: string,
+): Promise<void> {
+  const resolved = currencyForCountry(country);
+  if (resolved === null || resolved === currency) return;
+  await db
+    .update(accounts)
+    .set({ reporting_currency: resolved })
+    .where(and(eq(accounts.id, accountId), isNull(accounts.reporting_currency_chosen_at)));
 }
 
 /** Record an answer (typed value, explicit unknown, or skip) and advance. */
@@ -1408,7 +1464,10 @@ export async function recordAnswer(
           options,
           currency,
           view.byKey.get(question.writes_to)?.status,
-          opts.note,
+          opts.note ??
+            (spec.suggest === true && action.kind === "value" && action.suggested === true
+              ? "suggested by ScaleX, kept by the owner"
+              : undefined),
         );
   const { value, basis, note, display } = settled;
   const derived = settled.status === "answered" ? opts.derived : undefined;
@@ -1436,24 +1495,8 @@ export async function recordAnswer(
     derived ? { actor: "owner" } : {},
   );
 
-  // The reporting currency follows the country, because nothing in the
-  // bank ever asks for it and the account is created with a default.
-  // Without this, an owner outside that default's country gets every
-  // figure in their report labelled in the wrong currency — found live,
-  // where a US candle maker's $18 printed as "18 HUF". Only ever set
-  // from a recognised country; an unrecognised answer leaves it alone.
-  // Money records carry their own currency, so anything already written
-  // keeps its label and the economics layer still refuses to blend.
-  // L-1: a currency the owner chose themselves (at sign-up or in settings)
-  // is never replaced by the country's.
-  if (question.writes_to === "legal.country" && value !== null) {
-    const resolved = currencyForCountry(value);
-    if (resolved !== null && resolved !== currency) {
-      await db
-        .update(accounts)
-        .set({ reporting_currency: resolved })
-        .where(and(eq(accounts.id, accountId), isNull(accounts.reporting_currency_chosen_at)));
-    }
+  if (question.writes_to === "legal.country" && status === "answered") {
+    await followCountry(accountId, value, currency);
   }
 
   const provenance = derived
@@ -1718,7 +1761,9 @@ async function rowFieldOf(
     currency,
     words,
   );
-  const field = fields.find((f) => f.key === fieldKey);
+  const field = fieldsAsAsked(fields, (list.question.input as InputSpec).row_fields).find(
+    (f) => f.key === fieldKey,
+  );
   if (!field) return null;
   return {
     key,
@@ -1861,7 +1906,7 @@ function recordedFieldsOf(entity: string, records: RecordsView["byKey"]): Set<st
   return out;
 }
 
-interface RowList {
+export interface RowList {
   question: ApplicableQuestion;
   schema: string;
   prefix: string;
@@ -1869,7 +1914,7 @@ interface RowList {
 }
 
 /** Pure: every table answered with rows, and the rows its current answer names. */
-function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView): RowList[] {
+export function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView): RowList[] {
   const lists: RowList[] = [];
   for (const q of applicable) {
     const spec = q.input as InputSpec;
@@ -1882,6 +1927,29 @@ function rowLists(applicable: readonly ApplicableQuestion[], view: RecordsView):
     if (ids.length > 0) lists.push({ question: q, schema: spec.entity_schema, prefix, ids });
   }
   return lists;
+}
+
+/**
+ * The keys whose answer can be opened again and changed (TASKS-TEDI 73): each
+ * question's own, a file aside, and every field its table asks, on the rows
+ * its answer names.
+ */
+async function changeableKeys(
+  applicable: readonly ApplicableQuestion[],
+  view: RecordsView,
+): Promise<Set<string>> {
+  const keys = new Set(
+    applicable.filter((q) => (q.input as InputSpec).type !== "file").map((q) => q.writes_to),
+  );
+  const lists = rowLists(applicable, view);
+  const tables = lists.length === 0 ? new Map<string, string[]>() : await loadTableKeys();
+  for (const l of lists) {
+    const own = (l.question.input as InputSpec).row_fields;
+    for (const f of tables.get(l.schema) ?? []) {
+      if (own?.[f]?.asked !== false) for (const id of l.ids) keys.add(`${l.prefix}.${id}.${f}`);
+    }
+  }
+  return keys;
 }
 
 export interface FillableRow {
@@ -1920,11 +1988,9 @@ export async function fillableEntityRows(
     : new Map<string, CompetitorLookUpState>();
   const out: FillableRow[] = [];
   for (const list of lists) {
-    const fields = await loadEntityFields(
-      list.schema,
-      (s) => optionsFor(profileId, s, words),
-      currency,
-      words,
+    const fields = fieldsAsAsked(
+      await loadEntityFields(list.schema, (s) => optionsFor(profileId, s, words), currency, words),
+      (list.question.input as InputSpec).row_fields,
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;

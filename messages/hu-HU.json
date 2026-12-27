@@ -330,7 +330,8 @@
       "retry": "Újra",
       "recorded": "Rögzítve. {label}: {value}.",
       "recordedPlain": "Rögzítve.",
-      "reopened": "Újranyitva. A kérdés ismét a bal oldalon van."
+      "reopened": "Újranyitva. A kérdés ismét a bal oldalon van.",
+      "changed": "Elmentve: {label}"
     },
     "done": {
       "title": "Az interjú befejeződött.",
@@ -372,7 +373,14 @@
       "explain": "Mit jelent ez a kérdés?",
       "entityEmpty": "A rögzítéshez töltse ki legalább egy sor első mezőjét.",
       "speak": "Mondja el a válaszát",
-      "spokenAfter": "Olvassa át, javítson, amit kell, majd a rögzítéshez nyomja meg a Tovább gombot."
+      "spokenAfter": "Olvassa át, javítson, amit kell, majd a rögzítéshez nyomja meg a Tovább gombot.",
+      "save": "Mentés",
+      "keep": "Maradjon így",
+      "none": "Nincs",
+      "suggest": "Javasoljon egyet",
+      "suggesting": "Írok egyet…",
+      "suggested": "Abból írtam, amit eddig elmondott. Ha igaz, nyomja meg a „Tovább” gombot, vagy írja át.",
+      "noSuggestion": "Abból, amit tudok, nem sikerült jó mondatot írnom. Írjon sajátot, vagy válassza a „Nem vagyok biztos benne” lehetőséget."
     },
     "files": {
       "choose": "Fájlok kiválasztása",
@@ -506,7 +514,8 @@
       "yes": "igen",
       "no": "nem",
       "onFile": "rögzítve",
-      "entityCount": "{count, plural, one {# rögzítve} other {# rögzítve}}"
+      "entityCount": "{count, plural, one {# rögzítve} other {# rögzítve}}",
+      "none": "nincs"
     },
     "source": {
       "connected": "összekapcsolt fiók",
@@ -613,7 +622,8 @@
       "read_gone": "a beolvasott lista már nincs meg: olvassa be újra a weboldalt",
       "unknown_field": "ebben a listában nincs „{field}” nevű mező",
       "finding_not_open": "ez már rendezve van",
-      "invalid": "ezt a választ nem sikerült rögzíteni"
+      "invalid": "ezt a választ nem sikerült rögzíteni",
+      "measured": "ezt a számot a(z) {provider} frissíti, ezért itt nem módosítható"
     },
     "how": "Hogyan működik",
     "why": "Miért?"
@@ -1370,7 +1380,8 @@
       "notSure": {
         "heading": "Amiben még nem biztos",
         "lede": "Ezeknél azt választotta: „Nem vagyok biztos benne”. Ha már tudja a választ, itt megadhatja."
-      }
+      },
+      "margin": "Árrés"
     },
     "fill": {
       "heading": "Még hiányzó adatok",

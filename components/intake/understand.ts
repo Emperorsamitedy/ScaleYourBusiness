@@ -53,6 +53,41 @@ export function filledFrom(
   };
 }
 
+/** "Suggest one" (TASKS-TEDI 75): a sentence for the box, or null when there is none. */
+export async function suggestAnswer(questionId: string): Promise<string | null> {
+  try {
+    const res = await fetch("/api/intake/suggest", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question_id: questionId }),
+    });
+    const said = res.ok ? ((await res.json()) as { sentence?: unknown }).sentence : null;
+    return typeof said === "string" && said !== "" ? said : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Pure: a figure or a date on file as its box's own text, to change it (TASKS-TEDI 73). */
+export function filledNow(
+  type: string,
+  wire: unknown,
+  estimate: boolean,
+  box: { currency: string; locale: AppLocale },
+): Filled | null {
+  if (type === "date") return filledFrom({ kind: "date", date: String(wire), estimate }, "", box);
+  if (type === "number") {
+    return filledFrom({ kind: "number", decimal: String(wire), estimate }, "", box);
+  }
+  if (type !== "money") return null;
+  const m = wire as { amount_major: string; currency: string };
+  return filledFrom(
+    { kind: "amount", decimal: m.amount_major, currency: m.currency, estimate },
+    "",
+    box,
+  );
+}
+
 const KINDS: ReadonlySet<string> = new Set(["amount", "number", "date", "unknown", "not_clear"]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();

@@ -27,6 +27,10 @@ export interface IntakeQuestion {
     | "file";
   options: IntakeOption[];
   allow_unknown: boolean;
+  /** For entity_list: "None" is a real answer here, and is offered (TASKS-TEDI 74). */
+  allow_none?: true;
+  /** ScaleX knows enough to suggest an answer, and "Suggest one" is offered (TASKS-TEDI 75). */
+  can_suggest?: true;
   /** For money controls: the account's reporting currency. */
   currency: string;
   /** For entity_list: which entity schema (offer, supplier, …). */
@@ -230,6 +234,10 @@ export interface RecordFact {
   question_id: string | null;
   /** A field of a saved row the owner left without a value: asked for again by its own key. */
   ask?: string;
+  /** Its question, or its row, opens with today's answer in it, to change (TASKS-TEDI 73). */
+  can_change?: true;
+  /** A share of a hundred: the figure reads with its percent sign. */
+  percent?: true;
   /** A list whose rows stay: it can't be taken back whole, so no change is offered. */
   kept_list?: true;
   /**
@@ -329,11 +337,40 @@ export interface ReconcileResponse {
 }
 
 export type AnswerAction =
-  | { kind: "value"; wire: unknown; estimate?: boolean }
+  /** suggested: the words are the ones ScaleX suggested, kept as they were. */
+  | { kind: "value"; wire: unknown; estimate?: boolean; suggested?: boolean }
   | { kind: "unknown" }
+  /** A list with nothing on it: an answer of its own, never a gap (rule 5). */
+  | { kind: "none" }
   | { kind: "skip" }
   /** P0-75: return an answered question to the centre; reason is recorded. */
   | { kind: "reopen"; reason: string };
+
+/** One saved row, each cell as a row is sent: { cell, estimate } where it was an estimate. */
+export interface StoredRow {
+  id: string;
+  cells: Record<string, unknown>;
+}
+
+/** An answer opened from the record to change (TASKS-TEDI 73): its question, and what it says now. */
+export interface ChangeCard {
+  /** The fact it was opened from; the save names it. */
+  key: string;
+  question: IntakeQuestion;
+  now:
+    | { kind: "value"; wire: unknown; estimate: boolean }
+    | { kind: "unknown" }
+    /** Skipped, or taken back: nothing to show. */
+    | { kind: "empty" }
+    | {
+        kind: "rows";
+        rows: StoredRow[];
+        /** Set when one row was opened: the field pressed. The list itself then stays as it is. */
+        field: string | null;
+        /** Rows can be taken off this list. */
+        can_remove: boolean;
+      };
+}
 
 export interface AnswerResponse {
   chip: IntakeChip;

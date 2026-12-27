@@ -28,6 +28,7 @@ import { evaluate } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import { inForce, leftOutKeys } from "../intake/leftover/left-out";
+import { rowsStillNamed, saidNone } from "../profile/named-rows";
 import type { ProfileSection } from "../profile/sections";
 
 export class ResolverError extends Error {
@@ -80,9 +81,18 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     // value-bearing view (and with it, a truthy `answered`/.length base).
     // "I don't know" and a skip of the list question itself stay what they
     // are (rule 5): competitors nobody could name are unknown, not unasked.
-    const said = views.get(key)?.status;
+    // "None" is an answer too: an empty list, which a condition can tell from
+    // one nobody was asked for (`competitors.length`).
+    const given = views.get(key);
+    const said = given?.status;
     const status = said === "unknown" || said === "skipped" ? said : "unasked";
-    views.set(key, rows.length > 0 ? { status: "answered", value: rows } : { status, value: null });
+    const kept = rowsStillNamed(key, rows, (k) => views.get(k));
+    views.set(
+      key,
+      kept.length > 0 || saidNone(given)
+        ? { status: "answered", value: kept }
+        : { status, value: null },
+    );
   }
 
   const ctx: ConditionContext = { get: (fieldKey) => views.get(fieldKey) };

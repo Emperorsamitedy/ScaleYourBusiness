@@ -51,7 +51,7 @@ import { FileUpload } from "../intake/FileUpload";
 import type { PickedProducts } from "../intake/SiteProducts";
 import { SiteProducts } from "../intake/SiteProducts";
 import { FindChoice } from "../intake/controls/Find";
-import { filledFrom, understand } from "../intake/understand";
+import { filledFrom, suggestAnswer, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { partialDate } from "../../lib/i18n/format";
@@ -110,6 +110,7 @@ function Answerer({
   emptyHint,
   onEmpty,
   onUnknown,
+  suggest,
   onAnswer,
 }: {
   kind: AnswerKind;
@@ -131,8 +132,10 @@ function Answerer({
   onEmpty?: () => void;
   /** "Not sure", typed. Left out where the question doesn't take it. */
   onUnknown?: (() => void) | undefined;
+  /** "Suggest one": a sentence for the box, or null. Left out where none can be. */
+  suggest?: (() => Promise<string | null>) | undefined;
   /** The answer as the endpoint takes it, and in the words kept beside the question. */
-  onAnswer: (wire: unknown, said: string, estimate: boolean) => void;
+  onAnswer: (wire: unknown, said: string, estimate: boolean, suggested?: boolean) => void;
 }) {
   const { tr, locale } = useTr("chat");
   const { tr: it } = useTr("intake");
@@ -141,6 +144,7 @@ function Answerer({
   const [hint, setHint] = useState<string | null>(null);
   const [filled, setFilled] = useState<Filled | null>(null);
   const [reading, setReading] = useState(false);
+  const [suggested, setSuggested] = useState<string | null>(null);
   /** A date that reads more than one way, as shown: what was typed, its likeliest reading, the rest. */
   const [ways, setWays] = useState<{ said: string; date: string; others: string[] } | null>(null);
   /** The reading in the box, until the person changes it. */
@@ -204,7 +208,7 @@ function Answerer({
             : wire;
         return onAnswer(picked, mine.value, estimate);
       }
-      return onAnswer(wire, typed.trim(), false);
+      return onAnswer(wire, typed.trim(), false, typed === suggested);
     }
     if (!read.ok && read.reason === "empty") return nothing();
     if (!read.ok && read.reason === "unknown") return notSure();
@@ -325,6 +329,16 @@ function Answerer({
     setHint(null);
     setTyped(v);
   };
+  const suggestOne = async () => {
+    if (!suggest) return;
+    setReading(true);
+    setHint(null);
+    const text = await suggest();
+    setReading(false);
+    setSuggested(text);
+    if (text === null) setHint(it("question.noSuggestion"));
+    else setTyped(text);
+  };
   return (
     <>
       <form
@@ -341,7 +355,7 @@ function Answerer({
             rows={3}
             autoFocus
             value={typed}
-            disabled={busy}
+            disabled={busy || reading}
             onChange={(e) => change(e.target.value)}
           />
         ) : (
@@ -363,7 +377,28 @@ function Answerer({
           {it("question.next")}
         </button>
       </form>
-      {hintLine}
+      {suggest ? (
+        <>
+          <p className="lxi-row">
+            <button
+              type="button"
+              className="lxi-link"
+              disabled={busy || reading}
+              onClick={() => void suggestOne()}
+            >
+              {it("question.suggest")}
+            </button>
+            {(reading || (suggested !== null && typed === suggested)) && (
+              <span className="lxi-meta" role="status">
+                {it(reading ? "question.suggesting" : "question.suggested")}
+              </span>
+            )}
+          </p>
+          {hint !== null && hintLine}
+        </>
+      ) : (
+        hintLine
+      )}
     </>
   );
 }
@@ -1111,8 +1146,17 @@ export function LexInterview({
                   ? () => answer({ kind: "unknown" }, it("question.unknown"))
                   : undefined
               }
-              onAnswer={(wire, said, estimate) =>
-                answer({ kind: "value", wire, ...(estimate ? { estimate } : {}) }, said)
+              suggest={question.can_suggest ? () => suggestAnswer(question.id) : undefined}
+              onAnswer={(wire, said, estimate, suggested) =>
+                answer(
+                  {
+                    kind: "value",
+                    wire,
+                    ...(estimate ? { estimate } : {}),
+                    ...(suggested ? { suggested } : {}),
+                  },
+                  said,
+                )
               }
             />
           )}
@@ -1124,6 +1168,16 @@ export function LexInterview({
           )}
 
           <p className="lxi-row lxi-quiet">
+            {question.allow_none && (
+              <button
+                type="button"
+                className="lxi-link"
+                disabled={busy}
+                onClick={() => answer({ kind: "none" }, it("question.none"))}
+              >
+                {it("question.none")}
+              </button>
+            )}
             {question.allow_unknown && (
               <button
                 type="button"

@@ -330,7 +330,8 @@
       "retry": "重试",
       "recorded": "已记录。{label}：{value}。",
       "recordedPlain": "已记录。",
-      "reopened": "已重新打开。该问题回到了左侧。"
+      "reopened": "已重新打开。该问题回到了左侧。",
+      "changed": "已保存：{label}"
     },
     "done": {
       "title": "访谈已完成。",
@@ -372,7 +373,14 @@
       "explain": "这个问题的意思",
       "entityEmpty": "至少填写一行的第一个字段才能记录。",
       "speak": "语音回答",
-      "spokenAfter": "请检查一遍并修改，然后按“下一题”记录。"
+      "spokenAfter": "请检查一遍并修改，然后按“下一题”记录。",
+      "save": "保存",
+      "keep": "保持不变",
+      "none": "没有",
+      "suggest": "帮我写一句",
+      "suggesting": "正在写…",
+      "suggested": "这是根据您说过的内容写的。没问题就按“下一题”，也可以改。",
+      "noSuggestion": "凭我知道的内容，没写出合适的一句。请您自己写，或选“不确定”。"
     },
     "files": {
       "choose": "选择文件",
@@ -506,7 +514,8 @@
       "yes": "是",
       "no": "否",
       "onFile": "已存档",
-      "entityCount": "{count, plural, other {已存档 # 项}}"
+      "entityCount": "{count, plural, other {已存档 # 项}}",
+      "none": "没有"
     },
     "source": {
       "connected": "已连接的账户",
@@ -613,7 +622,8 @@
       "read_gone": "读取的内容已不在：请重新读取网站",
       "unknown_field": "该列表中没有名为“{field}”的字段",
       "finding_not_open": "这一项已经处理过了",
-      "invalid": "该回答无法记录"
+      "invalid": "该回答无法记录",
+      "measured": "这个数字由 {provider} 更新，不能在这里改"
     },
     "how": "运作方式",
     "why": "为什么？"
@@ -1370,7 +1380,8 @@
       "notSure": {
         "heading": "尚不确定",
         "lede": "这些问题您选择了“不确定”。如果现在知道答案，可以在这里回答。"
-      }
+      },
+      "margin": "利润率"
     },
     "fill": {
       "heading": "仍缺少的信息",

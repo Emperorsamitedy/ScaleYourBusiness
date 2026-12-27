@@ -330,7 +330,8 @@
       "retry": "Try again",
       "recorded": "Recorded. {label}: {value}.",
       "recordedPlain": "Recorded.",
-      "reopened": "Reopened. The question is back on the left."
+      "reopened": "Reopened. The question is back on the left.",
+      "changed": "Saved: {label}"
     },
     "done": {
       "title": "The interview is complete.",
@@ -372,7 +373,14 @@
       "explain": "What this question means",
       "entityEmpty": "Fill in at least the first field of one row to record.",
       "speak": "Speak your answer",
-      "spokenAfter": "Read it over and fix anything, then press Next to record it."
+      "spokenAfter": "Read it over and fix anything, then press Next to record it.",
+      "save": "Save",
+      "keep": "Leave it as it is",
+      "none": "None",
+      "suggest": "Suggest one",
+      "suggesting": "Writing one…",
+      "suggested": "I wrote this from what you’ve told me. Press Next if it’s right, or change it.",
+      "noSuggestion": "I couldn’t write a good one from what I know. Write your own, or choose “Not sure”."
     },
     "files": {
       "choose": "Choose files",
@@ -506,7 +514,8 @@
       "yes": "yes",
       "no": "no",
       "onFile": "on file",
-      "entityCount": "{count, plural, one {# on file} other {# on file}}"
+      "entityCount": "{count, plural, one {# on file} other {# on file}}",
+      "none": "none"
     },
     "source": {
       "connected": "connected account",
@@ -613,7 +622,8 @@
       "read_gone": "what was read is no longer here: read the website again",
       "unknown_field": "that list has no field called “{field}”",
       "finding_not_open": "that one is already settled",
-      "invalid": "that answer couldn’t be recorded"
+      "invalid": "that answer couldn’t be recorded",
+      "measured": "{provider} keeps this figure up to date, so it can’t be changed here"
     },
     "how": "How this works",
     "why": "Why?"
@@ -1370,7 +1380,8 @@
       "notSure": {
         "heading": "Not sure yet",
         "lede": "You answered these with “Not sure”. If you know now, answer here."
-      }
+      },
+      "margin": "Margin"
     },
     "fill": {
       "heading": "Details still missing",

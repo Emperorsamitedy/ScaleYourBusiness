@@ -41,6 +41,9 @@ export const ENTITY_KEY =
 const LISTED = new Set(["answered", "inferred", "unknown", "skipped"]);
 const VALUE_BEARING = new Set(["answered", "inferred"]);
 
+/** What the owner said, on the form or in a conversation: theirs to change where they said it. */
+const OWNER_KINDS = new Set(["owner_input", "conversation"]);
+
 /** An entity marker ({ entity_ids: [...] }) and a list of files read as a count, not JSON. */
 function textOf(value: unknown): string | null {
   const files = fileCountWords(value);
@@ -51,7 +54,7 @@ function textOf(value: unknown): string | null {
     Array.isArray((value as { entity_ids?: unknown }).entity_ids)
   ) {
     const n = (value as { entity_ids: unknown[] }).entity_ids.length;
-    return `${n} on file`;
+    return n === 0 ? "none" : `${n} on file`;
   }
   return repr(value);
 }
@@ -70,6 +73,8 @@ export interface RecordInput {
   liveRows?: ReadonlySet<string>;
   /** Keys of the lists that can't be taken back whole (RecordFact.kept_list). */
   keptLists?: ReadonlySet<string>;
+  /** The keys whose question, or row, can be opened to change (RecordFact.can_change). */
+  canChange?: (key: string) => boolean;
   /** Provider id → owner-facing name ("shopify" → "Shopify"). */
   providerLabel: (id: string) => string;
   /** L-3a: labels and coded values in the person's language; English names nothing. */
@@ -109,6 +114,10 @@ export function toRecordFact(
     method: methodOf(row.source),
     question_id: input.questionIdByKey.get(row.field_key) ?? null,
     ...(ask ? { ask: row.field_key } : {}),
+    ...(OWNER_KINDS.has(sourceKind) && input.canChange?.(row.field_key)
+      ? { can_change: true as const }
+      : {}),
+    ...(words?.percent(row.field_key) ? { percent: true as const } : {}),
     ...(input.keptLists?.has(row.field_key) ? { kept_list: true as const } : {}),
     ...(words
       ? {
@@ -119,16 +128,21 @@ export function toRecordFact(
   };
 }
 
-/** Entity names, from each entity's own `name` field: "offers.<id>" → "Mug". */
-function entityNames(rows: readonly CurrentRow[]): Map<string, string> {
-  const names = new Map<string, string>();
+/** The fields that name a row, the best first: a cost has no name, but a label or what it is for. */
+const NAMING = ["name", "label", "category"];
+
+/** Entity names, from each entity's own naming field: "offers.<id>" → "Mug", "costs.<id>" → "Rent". */
+function entityNames(rows: readonly CurrentRow[], words?: FactWords): Map<string, string> {
+  const names = new Map<string, { text: string; rank: number }>();
   for (const row of rows) {
     const m = ENTITY_KEY.exec(row.field_key);
-    if (!m || m[3] !== "name" || !VALUE_BEARING.has(row.status)) continue;
-    const text = repr(row.value);
-    if (text) names.set(`${m[1]}.${m[2]}`, text);
+    const rank = m ? NAMING.indexOf(m[3] ?? "") : -1;
+    if (!m || rank === -1 || !VALUE_BEARING.has(row.status)) continue;
+    const id = `${m[1]}.${m[2]}`;
+    const text = words?.value(row.field_key, row.value) ?? repr(row.value);
+    if (text && rank < (names.get(id)?.rank ?? NAMING.length)) names.set(id, { text, rank });
   }
-  return names;
+  return new Map([...names].map(([id, n]) => [id, n.text]));
 }
 
 // Ordinal, not locale, comparison: every timestamp comes from the same
@@ -139,7 +153,7 @@ const newestFirst = (a: RecordFact, b: RecordFact): number =>
 
 /** Every listed fact and recorded gap, newest first, uncapped. */
 export function listFacts(input: RecordInput): RecordFact[] {
-  const names = entityNames(input.rows);
+  const names = entityNames(input.rows, input.factWords);
   return input.rows
     .filter((r) => LISTED.has(r.status))
     .map((r) => toRecordFact(r, input, names))

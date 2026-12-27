@@ -330,7 +330,8 @@
       "retry": "Erneut versuchen",
       "recorded": "Erfasst. {label}: {value}.",
       "recordedPlain": "Erfasst.",
-      "reopened": "Wieder geöffnet. Die Frage steht wieder links."
+      "reopened": "Wieder geöffnet. Die Frage steht wieder links.",
+      "changed": "Gespeichert: {label}"
     },
     "done": {
       "title": "Das Interview ist abgeschlossen.",
@@ -372,7 +373,14 @@
       "explain": "Was mit dieser Frage gemeint ist",
       "entityEmpty": "Füllen Sie mindestens das erste Feld einer Zeile aus, um zu erfassen.",
       "speak": "Antwort einsprechen",
-      "spokenAfter": "Lesen Sie den Text durch und korrigieren Sie, was nötig ist; drücken Sie dann „Weiter“, um ihn zu erfassen."
+      "spokenAfter": "Lesen Sie den Text durch und korrigieren Sie, was nötig ist; drücken Sie dann „Weiter“, um ihn zu erfassen.",
+      "save": "Speichern",
+      "keep": "So lassen",
+      "none": "Keine",
+      "suggest": "Einen Satz vorschlagen",
+      "suggesting": "Ich schreibe einen…",
+      "suggested": "Das habe ich aus dem geschrieben, was Sie mir gesagt haben. Drücken Sie „Weiter“, wenn es stimmt, oder ändern Sie es.",
+      "noSuggestion": "Aus dem, was ich weiß, wurde kein guter Satz. Schreiben Sie einen eigenen, oder wählen Sie „Nicht sicher“."
     },
     "files": {
       "choose": "Dateien auswählen",
@@ -506,7 +514,8 @@
       "yes": "ja",
       "no": "nein",
       "onFile": "hinterlegt",
-      "entityCount": "{count, plural, one {# hinterlegt} other {# hinterlegt}}"
+      "entityCount": "{count, plural, one {# hinterlegt} other {# hinterlegt}}",
+      "none": "keine"
     },
     "source": {
       "connected": "verbundenes Konto",
@@ -613,7 +622,8 @@
       "read_gone": "das Gelesene ist nicht mehr da: lesen Sie die Website noch einmal",
       "unknown_field": "diese Liste hat kein Feld namens „{field}“",
       "finding_not_open": "das ist bereits geklärt",
-      "invalid": "diese Antwort konnte nicht erfasst werden"
+      "invalid": "diese Antwort konnte nicht erfasst werden",
+      "measured": "{provider} hält diese Zahl aktuell, deshalb lässt sie sich hier nicht ändern"
     },
     "how": "So funktioniert es",
     "why": "Warum?"
@@ -1370,7 +1380,8 @@
       "notSure": {
         "heading": "Noch nicht sicher",
         "lede": "Hier haben Sie „Nicht sicher“ gewählt. Wenn Sie es jetzt wissen, antworten Sie hier."
-      }
+      },
+      "margin": "Marge"
     },
     "fill": {
       "heading": "Noch fehlende Angaben",

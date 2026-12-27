@@ -281,6 +281,10 @@ export function factLabel(fact: RecordFact): string {
   return cap(/^\w+$/.test(short) ? keyWords(fact.key, false) : short);
 }
 
+/** A share of a hundred as the language writes it: "60%", "60 %". */
+const percentOf = (v: number, locale: AppLocale): string =>
+  new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 }).format(v / 100);
+
 /** Longest value text the record column prints before it truncates. */
 export const VALUE_MAX = 44;
 
@@ -310,7 +314,7 @@ export function factValue(
   }
   if (typeof v === "number" && Number.isFinite(v)) {
     const decimals = Number.isInteger(v) ? 0 : Math.min(2, String(v).split(".")[1]?.length ?? 0);
-    const t = num(v, decimals, locale);
+    const t = fact.percent ? percentOf(v, locale) : num(v, decimals, locale);
     return { text: t, full: t, figure: true };
   }
   if (typeof v === "boolean") {
@@ -321,7 +325,7 @@ export function factValue(
   const ids =
     typeof v === "object" && v !== null ? (v as { entity_ids?: unknown }).entity_ids : null;
   if (Array.isArray(ids)) {
-    const w = tr("fact.entityCount", { count: ids.length });
+    const w = ids.length === 0 ? tr("fact.none") : tr("fact.entityCount", { count: ids.length });
     return { text: w, full: w, figure: false };
   }
   const fileIds = fileIdsOf(v);
@@ -558,22 +562,43 @@ export interface TapeEntry {
   label: string;
   value: string;
   source: string;
+  /** The fact it is. */
+  key: string;
+  /** Pressing it opens its answer to change (RecordFact.can_change). */
+  opens: boolean;
 }
 
-/** The tape: the listed facts, newest first, as "HH:MM label = value · source". */
+/** Longest name the tape prints: in most languages a fact is named by its question. */
+export const TAPE_LABEL_MAX = 60;
+
+/** A fact's name in the tape: the value follows it, so no "(%)" and, on a row's own name, no row. */
+function tapeLabel(fact: RecordFact, value: string): string {
+  const row = fact.entity === null ? "" : `${fact.entity} · `;
+  const full = factLabel(fact);
+  const own = row !== "" && fact.entity === value && full.startsWith(row);
+  const text = (own ? cap(full.slice(row.length)) : full).replace(/\s*[(（]%[)）]\s*$/, "");
+  return text.length > TAPE_LABEL_MAX ? `${text.slice(0, TAPE_LABEL_MAX - 1).trimEnd()}…` : text;
+}
+
+/** The tape: the listed facts, newest first, as "HH:MM label value · source". */
 export function tapeEntries(
   facts: readonly RecordFact[],
   now: Date,
   tr: Tr = EN_TR,
   locale: AppLocale = "en",
 ): TapeEntry[] {
-  return facts.map((f) => ({
-    id: `${f.key}@${f.recorded_at}`,
-    stamp: tapeStamp(f.recorded_at, now, locale),
-    label: factLabel(f),
-    value: factValue(f, tr, locale).text,
-    source: sourceWord(f, tr),
-  }));
+  return facts.map((f) => {
+    const value = factValue(f, tr, locale).text;
+    return {
+      id: `${f.key}@${f.recorded_at}`,
+      key: f.key,
+      stamp: tapeStamp(f.recorded_at, now, locale),
+      label: tapeLabel(f, value),
+      value,
+      source: sourceWord(f, tr),
+      opens: f.can_change === true,
+    };
+  });
 }
 
 /* ── report readiness ── */

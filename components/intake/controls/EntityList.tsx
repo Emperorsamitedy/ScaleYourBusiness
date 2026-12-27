@@ -7,12 +7,12 @@
 // Enter records the whole list.
 
 import { useEffect, useRef, useState } from "react";
-import { readFormFigure } from "@/lib/intake/amount-input";
-import { estimatedCell } from "@/lib/intake/basis";
+import { readFormFigure, typedDecimal } from "@/lib/intake/amount-input";
+import { estimatedCell, gapCell, readCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
 import type { AppLocale } from "@/lib/i18n/locales";
-import type { EntityField, IntakeQuestion } from "@/lib/intake/types";
+import type { EntityField, IntakeQuestion, StoredRow } from "@/lib/intake/types";
 import { Explain } from "../Explain";
 import type { Filled } from "../understand";
 import { filledFrom, understand } from "../understand";
@@ -22,8 +22,18 @@ import { ReadBack } from "./ReadBack";
 
 type Row = Record<string, unknown>;
 
+/** Rows on file, opened to change (TASKS-TEDI 73). */
+export interface StoredRows {
+  rows: readonly StoredRow[];
+  /** One row was opened, at this field: only it is shown, whole. */
+  field: string | null;
+  /** Rows on file can be taken off the list. */
+  canRemove: boolean;
+}
+
 interface EntityListProps {
   question: IntakeQuestion;
+  start?: StoredRows | undefined;
   /**
    * Fires on every edit with the buildable wire rows (empty = invalid), and
    * whether one of them still holds a figure that isn't settled.
@@ -118,6 +128,42 @@ function wireOf(field: EntityField, raw: string | boolean | string[]): unknown {
   return field.input_type === "boolean" ? raw === true || raw === "yes" : raw;
 }
 
+type Cells = Record<string, string | boolean | string[]>;
+
+/** Where a row on file keeps its id. */
+const ID = "\u0000id";
+const idOf = (row: Cells): string | null => (typeof row[ID] === "string" ? row[ID] : null);
+
+/** Pure: a row on file as its boxes hold it, each figure as the box itself reads it back. */
+export function cellsOf(row: StoredRow, fields: readonly EntityField[], locale: AppLocale): Cells {
+  const cells: Cells = { [ID]: row.id };
+  for (const f of fields) {
+    if (!(f.key in row.cells)) continue;
+    const { wire, estimate } = readCell(row.cells[f.key]);
+    if (f.input_type === "money") {
+      const m = wire as { amount_major: string; currency: string };
+      cells[f.key] = typedDecimal(m.amount_major, locale);
+      cells[currencyKey(f.key)] = m.currency;
+    } else if (f.input_type === "number") {
+      cells[f.key] = typedDecimal(String(wire), locale);
+    } else {
+      cells[f.key] = wire as Cells[string];
+    }
+    if (estimate) cells[estimateKey(f.key)] = cells[f.key]!;
+  }
+  return cells;
+}
+
+/**
+ * Pure: what a cell of a row on file sends when its box holds nothing to send:
+ * "not sure" is that answer, a box emptied is one left out, and a box that was
+ * empty all along says nothing.
+ */
+export function clearedCell(had: boolean, typed: unknown): unknown {
+  if (typeof typed === "string" && saysUnknown(typed)) return gapCell("unknown");
+  return had ? gapCell("skipped") : undefined;
+}
+
 interface SubFieldProps {
   questionId: string;
   field: EntityField;
@@ -139,7 +185,7 @@ export function SubField(props: SubFieldProps) {
   const { help, prompt } = props.field;
   const box = (
     <>
-      <span className="ix-sub-name" aria-hidden="true">
+      <span className="ix-sub-name" aria-hidden="true" data-field={props.field.key}>
         {prompt}
       </span>
       <SubFieldBox {...props} />
@@ -359,32 +405,67 @@ function currencyOf(row: Record<string, unknown>, fieldKey: string): string | un
   return typeof v === "string" ? v : undefined;
 }
 
-export function EntityListControl({ question, onRowsChange, onRequestSubmit }: EntityListProps) {
+export function EntityListControl({
+  question,
+  start,
+  onRowsChange,
+  onRequestSubmit,
+}: EntityListProps) {
   const { tr, locale } = useIntakeWords();
   const fields = question.entity_fields ?? [];
+  const oneRow = start?.field != null;
   const core = fields.filter((f) => f.priority === "core");
   const rest = fields.filter((f) => f.priority !== "core");
   const anchor = core[0] ?? fields[0];
 
-  const [rows, setRows] = useState<Record<string, string | boolean | string[]>[]>([{}]);
-  const [detailOpen, setDetailOpen] = useState<Set<number>>(new Set());
+  const [first] = useState<Cells[]>(() =>
+    start && start.rows.length > 0 ? start.rows.map((r) => cellsOf(r, fields, locale)) : [{}],
+  );
+  const [rows, setRows] = useState<Cells[]>(first);
+  const [detailOpen, setDetailOpen] = useState<Set<number>>(new Set(oneRow ? [0] : []));
   const firstInput = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    firstInput.current?.querySelector("input")?.focus({ preventScroll: true });
+    const box = firstInput.current;
+    const pressed = start?.field
+      ? box?.querySelector(`[data-field="${start.field}"]`)?.closest(".ix-sub-ask")
+      : box;
+    pressed
+      ?.querySelector<HTMLElement>(start ? "input, select, button.ix-chip" : "input")
+      ?.focus({ preventScroll: true });
   }, []);
 
-  const report = (nextRows: Record<string, string | boolean | string[]>[]): void => {
-    const valid = nextRows.filter((r) => {
+  const report = (nextRows: Cells[]): void => {
+    const named = (r: Cells): boolean => {
       const v = anchor ? r[anchor.key] : undefined;
       return typeof v === "string" ? v.trim() !== "" : v !== undefined;
-    });
+    };
+    const valid = nextRows.filter((r) => idOf(r) !== null || named(r));
+    // A row on file keeps the field that names it: emptied, the list isn't sent.
+    if (valid.some((r) => !named(r) && named(first.find((x) => idOf(x) === idOf(r)) ?? {}))) {
+      onRowsChange([], false);
+      return;
+    }
     let unread = false;
     const wires = valid.map((r) => {
-      const out: Row = {};
+      const id = idOf(r);
+      const had = id === null ? undefined : first.find((x) => idOf(x) === id);
+      const out: Row = id === null ? {} : { id };
       for (const f of fields) {
         const raw = r[f.key];
         if (raw === undefined) continue;
+        if (had) {
+          const wire = isFigure(f) ? figureWire(f, r, locale) : wireOf(f, raw);
+          if (wire === null) unread = true;
+          else {
+            const cell =
+              wire === undefined || (typeof wire === "string" && wire.trim() === "")
+                ? clearedCell(f.key in had, raw)
+                : wire;
+            if (cell !== undefined) out[f.key] = cell;
+          }
+          continue;
+        }
         if (isFigure(f)) {
           const wire = figureWire(f, r, locale);
           if (wire === null) unread = true;
@@ -414,14 +495,19 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
     report(rows);
   }, [rows]);
 
+  // An empty list on file that can be "None" may be left without a row again.
+  const mayEmpty = start?.canRemove === true && question.allow_none === true;
+  const removable = (row: Cells): boolean =>
+    !oneRow && (idOf(row) === null || start?.canRemove === true) && (rows.length > 1 || mayEmpty);
+
   const setCell = (i: number, key: string, v: string | boolean | string[]): void => {
     setRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, [key]: v } : r)));
   };
 
   return (
-    <div className="ix-entities" ref={firstInput}>
+    <div className={start ? "ix-entities stored" : "ix-entities"} ref={firstInput}>
       {rows.map((row, i) => (
-        <div className="ix-entity" key={i}>
+        <div className="ix-entity" key={idOf(row) ?? i}>
           <div className="ix-entity-grid">
             {core.map((f) => (
               <SubField
@@ -455,7 +541,7 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
             </div>
           )}
           <div className="ix-entity-actions">
-            {rest.length > 0 && (
+            {rest.length > 0 && !oneRow && (
               <button
                 type="button"
                 className="ix-link"
@@ -472,12 +558,15 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
                 {detailOpen.has(i) ? tr("entity.hideDetail") : tr("entity.addDetail")}
               </button>
             )}
-            {rows.length > 1 && (
+            {removable(row) && (
               <button
                 type="button"
                 className="ix-link"
                 aria-label={tr("entity.removeRow", { row: i + 1 })}
-                onClick={() => setRows((prev) => prev.filter((_, idx) => idx !== i))}
+                onClick={() => {
+                  setRows((prev) => prev.filter((_, idx) => idx !== i));
+                  setDetailOpen(new Set());
+                }}
               >
                 {tr("entity.remove")}
               </button>
@@ -485,14 +574,16 @@ export function EntityListControl({ question, onRowsChange, onRequestSubmit }: E
           </div>
         </div>
       ))}
-      <button
-        type="button"
-        className="ix-link ix-add"
-        disabled={rows.length >= 20}
-        onClick={() => setRows((prev) => [...prev, {}])}
-      >
-        {tr("entity.addRow")}
-      </button>
+      {!oneRow && (
+        <button
+          type="button"
+          className="ix-link ix-add"
+          disabled={rows.length >= 20}
+          onClick={() => setRows((prev) => [...prev, {}])}
+        >
+          {tr("entity.addRow")}
+        </button>
+      )}
     </div>
   );
 }

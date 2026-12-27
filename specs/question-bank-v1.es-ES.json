@@ -1,7 +1,7 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.13.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.13.0",
+  "bank_version": "1.14.0",
   "questions": {
     "1.1": {
       "prompt": "¿Cómo se llama el negocio?",
@@ -171,7 +171,7 @@
     },
     "1.4.1.3": {
       "prompt": "¿Quién le vende los productos, o los materiales con los que los fabrica?",
-      "help_text": "Las empresas o personas a las que compra productos o materiales, una fila por cada una. Empiece por aquellas sin las que no podría trabajar. La compañía de internet, la gestoría o el casero no van aquí."
+      "help_text": "Las empresas o personas a las que compra productos o materiales, una fila por cada una; empiece por aquellas sin las que no podría trabajar. La compañía de internet, la gestoría o el casero no van aquí. Si no compra a nadie, elija «Ninguno»."
     },
     "1.4.1.4": {
       "prompt": "¿El negocio fabrica o personaliza él mismo alguno de sus productos?",
@@ -343,23 +343,23 @@
       "help_text": "Basta con su impresión. Una pista: si casi nadie le dice que no, quizá sean demasiado bajos; si muchos se van al oír el precio, quizá sean demasiado altos."
     },
     "5.1": {
-      "prompt": "¿Qué paga el negocio cada mes, independientemente de las ventas?",
-      "help_text": "Lo que tendría que pagar incluso en un mes sin ventas, una fila por cada cosa: alquiler, sueldos, software, seguros, préstamos, suscripciones. Si algo se paga una vez al año, póngalo y elija la frecuencia. No incluya los productos que compra para vender."
+      "prompt": "¿Qué paga el negocio cada mes aunque no venda nada?",
+      "help_text": "Una fila por cada cosa: alquiler, sueldos, programas, seguros, cuotas de préstamos, suscripciones. Si algo se paga una vez al año, póngalo y elija la frecuencia. No incluya los productos que compra para vender; si no paga nada de esto, elija «Ninguno»."
     },
     "5.2": {
-      "prompt": "Aparte de lo que le cuesta cada producto o servicio, ¿qué costes aumentan cuando vende más, como las comisiones de tarjeta o el embalaje?",
-      "help_text": "Costes que llegan con cada venta: la comisión de la tarjeta, la caja, el envío, la comisión de un vendedor. Si es un porcentaje, use la casilla de la parte de cada venta. No incluya lo que ya esté en el coste que indicó para cada producto."
+      "prompt": "¿Qué más paga cada vez que vende algo, como comisiones de tarjeta, embalaje o envío?",
+      "help_text": "Solo lo que llega con una venta y no está ya en el coste que indicó para el producto o servicio. Si es un porcentaje, use la casilla de la parte de cada venta. Si no hay nada así, elija «Ninguno»."
     },
     "5.3a": {
-      "prompt": "¿Qué porcentaje de cada venta le queda después del coste directo de lo vendido?",
+      "prompt": "De cada 100 que ingresa, ¿cuánto le queda después de pagar lo que le costó lo vendido?",
       "help_text": "Es su margen bruto: lo que queda después de pagar los productos o el trabajo en sí, antes del alquiler y otros costes fijos. Si vende por 100 y le costó 60, ponga 40. Si nunca lo ha calculado, elija «No lo tengo claro»."
     },
     "5.3b": {
-      "prompt": "¿A veces anda justo de dinero, o hay clientes que le pagan tarde?",
-      "help_text": "Elija «Sí» si a veces no hay suficiente en el banco para pagar una factura a tiempo, o si espera a menudo dinero que le deben los clientes. También les pasa a negocios que ganan dinero. Una vez en muchos años no cuenta."
+      "prompt": "¿A veces le falta dinero para pagar las facturas?",
+      "help_text": "Elija «Sí» si a veces no hay suficiente en el banco para pagar una factura a tiempo, por ejemplo porque los clientes le pagan tarde. También les pasa a negocios que ganan dinero. Una vez en muchos años no cuenta."
     },
     "5.3c": {
-      "prompt": "¿Cuánto debe todavía el negocio en préstamos, créditos o dinero de inversores que haya que devolver?",
+      "prompt": "¿Cuánto le queda al negocio por devolver de préstamos y créditos?",
       "help_text": "El total que queda por devolver, no la cuota mensual. Cuente préstamos, líneas de crédito, existencias compradas a crédito y dinero de inversores que tenga que devolver. Si no debe nada, ponga 0."
     },
     "5.3d": {
@@ -404,7 +404,7 @@
     },
     "6.2": {
       "prompt": "¿A qué tipos de clientes claramente diferentes atiende o piensa atender, si los hay?",
-      "help_text": "Grupos que compran cosas distintas o por motivos distintos, una fila por cada uno. Por ejemplo, «novias» y «clientas de todas las semanas» en una peluquería. Si todos sus clientes se parecen mucho, basta con una fila."
+      "help_text": "Grupos que compran cosas distintas o por motivos distintos, una fila por cada uno. Por ejemplo, «novias» y «clientas de todas las semanas» en una peluquería. Si todos sus clientes se parecen mucho, elija «Ninguno»."
     },
     "6.3a": {
       "prompt": "¿Cómo suelen encontrarle los clientes?",
@@ -463,8 +463,8 @@
       "help_text": "Es un tope, no un objetivo: no significa que vaya a gastarlo. ScaleX nunca le propondrá subir el presupuesto de anuncios por encima de esa cifra."
     },
     "8.1b": {
-      "prompt": "¿En qué plataformas se anuncia, o se anunció antes?",
-      "help_text": "Marque todos los sitios donde ha pagado anuncios, ahora o antes. Las opciones gratuitas de la lista, como «SEO» (aparecer en Google sin pagar) o «Redes sociales orgánicas» (sus propias publicaciones), cuentan si las ha trabajado."
+      "prompt": "¿Dónde paga por anunciarse, o pagaba antes?",
+      "help_text": "Todos los sitios donde paga, o ha pagado, para que le vean. Lo que publica usted gratis no cuenta aquí. Si alguien le lleva los anuncios, elija dónde aparecen."
     },
     "8.1c": {
       "prompt": "Aproximadamente, ¿cuánto le cuesta conseguir una venta con anuncios?",
@@ -480,7 +480,7 @@
     },
     "8.1f": {
       "prompt": "¿Con qué frecuencia publica?",
-      "help_text": "Su ritmo real de los últimos dos o tres meses, no el que se ha propuesto. Cuente todas sus páginas juntas. «Irregular» significa varias publicaciones seguidas y luego nada durante un tiempo."
+      "help_text": "Su ritmo real de los últimos dos o tres meses, no el que se ha propuesto. Cuente todas sus páginas juntas. «De vez en cuando» significa varias publicaciones seguidas y luego nada durante un tiempo."
     },
     "8.1g": {
       "prompt": "¿Cuál de sus publicaciones ha tenido mejor respuesta hasta ahora?",
@@ -495,11 +495,11 @@
       "help_text": "Elija «Sí» solo si tiene las dos cosas: un logotipo en un archivo y uno o dos colores que usa siempre. Si solo tiene una de ellas, elija «No»."
     },
     "8.2b": {
-      "prompt": "Si tuviera una sola frase para decirle a alguien por qué elegirle, ¿cuál sería?",
-      "help_text": "Lo que le diría a un cliente que también está mirando en otro sitio. Algo cierto y que pueda cumplir, por ejemplo «Vamos el mismo día o no paga». No hace falta que sea un eslogan."
+      "prompt": "¿Qué le diría a un cliente que pregunta por qué debería comprarle a usted?",
+      "help_text": "Basta con una frase corta y cierta, por ejemplo «Vamos el mismo día o no paga». La uso en los vídeos que hago para usted. Si no se le ocurre nada, elija «No lo tengo claro»."
     },
     "8.2c": {
-      "prompt": "¿Qué deberían sentir los clientes por la marca?",
+      "prompt": "¿Qué sensación deben dar sus publicaciones e imágenes?",
       "help_text": "La sensación que quiere dejar en la gente, en pocas palabras. Por ejemplo, «tranquilidad y confianza» o «algo divertido, nada serio». De ella depende cómo deben sonar sus textos y cómo deben ser sus imágenes."
     },
     "8.2d": {
@@ -650,11 +650,11 @@
     },
     "12.1": {
       "prompt": "¿Quiénes son sus principales competidores?",
-      "help_text": "Aquellos a quienes acudirían sus clientes si usted no existiera, una fila por cada uno. Puede ser una tienda grande, una persona que trabaja sola o una web. Para empezar bastan los nombres y los enlaces; el resto lo investigo yo."
+      "help_text": "Aquellos a quienes acudirían sus clientes si usted no existiera, una fila por cada uno: una tienda grande, una persona que trabaja sola o una web. Para empezar bastan los nombres y los enlaces; el resto lo investigo yo. Si de verdad no hay nadie, elija «Ninguno»."
     },
     "12.2a": {
-      "prompt": "¿Qué le diferencia de sus competidores?",
-      "help_text": "Lo que un cliente encuentra en usted y no en los demás. Tiene que ser algo que se note, por ejemplo «abierto hasta medianoche» o «también lo instalamos». «Buena calidad» lo dice todo el mundo: explique qué la hace buena."
+      "prompt": "¿Qué encuentran los clientes en usted que no encuentran en otro sitio?",
+      "help_text": "Tiene que ser algo que se note, por ejemplo «abierto hasta medianoche» o «también lo instalamos». «Buena calidad» lo dice todo el mundo: explique qué la hace buena."
     },
     "12.2b": {
       "prompt": "¿Con qué puede demostrar lo que le diferencia, por ejemplo reseñas, resultados o cifras?",
@@ -828,15 +828,14 @@
     "cost_item": {
       "label": "Coste",
       "fields": {
-        "category": "Categoría",
-        "label": "¿Qué es?",
+        "category": "¿Para qué es?",
+        "label": "Cómo lo llama usted",
         "amount": "Importe",
         "cadence": "¿Con qué frecuencia?",
         "share_of_sale": "O una parte de cada venta (%)"
       },
       "field_help": {
         "amount": "Lo que paga cada vez, según lo que elija en «¿Con qué frecuencia?». Si es una factura anual, ponga el importe completo.",
-        "cadence": "«Por unidad» es por cada pieza vendida, y «Por trabajo», por cada pedido o encargo.",
         "share_of_sale": "Para comisiones que son un porcentaje del precio, como la de la tarjeta. Si se quedan con el 2 % de cada venta, ponga 2 y deje vacío el importe."
       }
     },
@@ -1101,29 +1100,29 @@
     "cost_category": {
       "rent": "Alquiler",
       "salaries": "Sueldos",
-      "contractors": "Colaboradores externos",
-      "software": "Software",
+      "contractors": "Autónomos y subcontratas",
+      "software": "Programas y aplicaciones",
       "insurance": "Seguros",
-      "utilities": "Suministros",
+      "utilities": "Luz, agua, calefacción, internet",
       "loan_payments": "Cuotas de préstamos",
-      "accounting": "Contabilidad",
-      "hosting": "Alojamiento web",
-      "vehicle": "Vehículo",
+      "accounting": "Gestoría y contabilidad",
+      "hosting": "Página web y dominio",
+      "vehicle": "Coche o furgoneta",
       "warehouse": "Almacén",
-      "marketing": "Marketing",
-      "materials": "Materiales",
+      "marketing": "Publicidad y marketing",
+      "materials": "Materiales o mercancía",
       "packaging": "Embalaje",
-      "shipping": "Envíos",
-      "payment_fees": "Comisiones de pago",
-      "platform_fees": "Comisiones de plataforma",
+      "shipping": "Envíos y reparto",
+      "payment_fees": "Comisiones de tarjeta y de pago",
+      "platform_fees": "Comisiones del marketplace o de la tienda online",
       "other": "Otro"
     },
     "cost_cadence": {
-      "monthly": "Mensual",
-      "quarterly": "Trimestral",
-      "annual": "Anual",
-      "per_unit": "Por unidad",
-      "per_job": "Por trabajo"
+      "monthly": "Cada mes",
+      "quarterly": "Cada tres meses",
+      "annual": "Una vez al año",
+      "per_unit": "Por cada artículo vendido",
+      "per_job": "Por cada pedido o trabajo"
     },
     "customer_type": {
       "b2c": "Consumidores (B2C)",
@@ -1197,24 +1196,24 @@
       "instagram_ads": "Instagram Ads",
       "tiktok_ads": "TikTok Ads",
       "google_ads": "Google Ads",
-      "youtube": "YouTube",
+      "youtube": "YouTube Ads",
       "seo": "SEO",
       "email_marketing": "Marketing por correo electrónico",
       "influencers": "Influencers",
       "organic_social": "Redes sociales orgánicas",
       "content_marketing": "Marketing de contenidos",
       "partnerships": "Colaboraciones",
-      "offline_print": "Publicidad impresa",
-      "events": "Eventos",
+      "offline_print": "Folletos, carteles, periódicos",
+      "events": "Eventos y ferias",
       "cold_outreach": "Captación en frío",
       "other": "Otro"
     },
     "content_frequency": {
-      "daily": "A diario",
+      "daily": "Todos los días",
       "several_weekly": "Varias veces por semana",
-      "weekly": "Semanal",
-      "monthly": "Mensual",
-      "irregular": "Irregular",
+      "weekly": "Una vez por semana, más o menos",
+      "monthly": "Una vez al mes, más o menos",
+      "irregular": "De vez en cuando",
       "never": "Nunca"
     },
     "operating_status": {
@@ -1449,7 +1448,6 @@
   },
   "same_as_english": {
     "vocabularies/sells_type/software": "Software is the Spanish word too",
-    "vocabularies/cost_category/software": "Software is the Spanish word too",
     "vocabularies/business_stage/idea": "Idea is the Spanish word too",
     "vocabularies/digital_stage/idea": "Idea is the Spanish word too",
     "vocabularies/market_scope/local": "Local is the Spanish word too",
@@ -1460,9 +1458,7 @@
     "vocabularies/advertising_status/no": "No is the Spanish word too",
     "vocabularies/no_inventory_model/dropshipping": "Dropshipping is used as is in Spain",
     "vocabularies/restock_frequency/irregular": "Irregular is the Spanish word too",
-    "vocabularies/content_frequency/irregular": "Irregular is the Spanish word too",
     "vocabularies/digital_stage/beta": "Beta is the Spanish word too",
-    "vocabularies/cost_category/marketing": "Marketing is used as is in Spain",
     "vocabularies/channel_type/marketplace": "Marketplace is used as is in Spanish e-commerce",
     "vocabularies/marketing_channel/influencers": "Influencers is used as is in Spain",
     "vocabularies/business_type/bar": "Bar is the Spanish word too"

@@ -44,7 +44,11 @@
       "direct_message": "Direct messages"
     },
     "content_frequency": {
-      "several_weekly": "Several times a week"
+      "several_weekly": "Several times a week",
+      "daily": "Every day",
+      "weekly": "About once a week",
+      "monthly": "About once a month",
+      "irregular": "Now and then"
     },
     "customer_type": {
       "b2c": "Consumers (B2C)",
@@ -84,9 +88,10 @@
       "instagram_ads": "Instagram ads",
       "tiktok_ads": "TikTok ads",
       "google_ads": "Google Ads",
-      "youtube": "YouTube",
+      "youtube": "YouTube ads",
       "seo": "SEO",
-      "offline_print": "Print (offline)"
+      "offline_print": "Flyers, posters, newspapers",
+      "events": "Events and fairs"
     },
     "payment_provider": {
       "stripe": "Stripe",
@@ -153,6 +158,28 @@
       "easy": "Easily",
       "hard": "With difficulty",
       "single_point_of_failure": "Nobody else could"
+    },
+    "cost_category": {
+      "contractors": "Freelancers and subcontractors",
+      "software": "Software and apps",
+      "utilities": "Electricity, water, heating, internet",
+      "loan_payments": "Loan repayments",
+      "accounting": "Accountant",
+      "hosting": "Website and domain",
+      "vehicle": "Car or van",
+      "warehouse": "Storage or warehouse",
+      "marketing": "Ads and marketing",
+      "materials": "Materials or goods",
+      "shipping": "Postage and delivery",
+      "payment_fees": "Card and payment fees",
+      "platform_fees": "Marketplace or online shop fees"
+    },
+    "cost_cadence": {
+      "monthly": "Every month",
+      "quarterly": "Every three months",
+      "annual": "Once a year",
+      "per_unit": "For each item sold",
+      "per_job": "For each order or job"
     }
   }
 }

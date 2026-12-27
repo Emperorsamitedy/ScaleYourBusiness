@@ -674,8 +674,18 @@ interface InputSpec {
   min?: number;
   max?: number;
   allow_unknown: boolean;           // renders an explicit "Not sure" affordance
+  allow_none?: true;                // entity_list only: "None" is a true answer (bank 1.14.0)
+  suggest?: true;                   // long_text only: ScaleX can put a sentence in the box (8.2b)
+  options?: string[];               // the codes of the vocabulary this question offers; all without it
+  row_fields?: Record<string, {     // how this list asks a field of a shared table
+    options?: string[];
+    priority?: QuestionPriority;
+    asked?: false;                  // this list doesn't ask it
+  }>;
 }
 ```
+
+**"None" (bank 1.14.0).** A list answered "None" holds `{ entity_ids: [] }` with status `answered`. It is a statement, so arithmetic reads it as zero and names it in `derived_from`, while `unknown`, `skipped` and `unasked` still refuse. The rows of costs, suppliers and customer segments that count are the ones their question's current answer names (`lib/profile/named-rows.ts`); a row a newer answer no longer names stays in history and is read by nothing. Which lists allow it, and why, is in `question-bank-notes.md` section 4c.
 
 `help_text` is required since bank 1.13.0: two or three short sentences, read by the person and never sent to the interviewer. An older bank version may lack it, so the stored column stays nullable. A field of an entity schema may carry one too, where its prompt can be misread. The rules are in `question-bank-notes.md` section 4b.
 

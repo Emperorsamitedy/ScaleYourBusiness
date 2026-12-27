@@ -444,6 +444,24 @@ describe("the tape", () => {
     });
     expect(entries[1]?.value).toBe("not known");
   });
+
+  it("reads in a person's words, and opens only what can be changed (TASKS-TEDI 73)", () => {
+    const now = new Date(2026, 9, 17, 15, 30);
+    const key = "offers.0b6f2c1e-7a4d-4e8b-9c3f-2d1a5e6f7a8b.margin_stated";
+    const margin = { key, field: "margin_stated", entity: "Lamp", value: 60, text: "60" };
+    const [own, measured] = tapeEntries(
+      [
+        fact({ ...margin, percent: true, can_change: true }),
+        fact({ ...margin, percent: true, source_kind: "connector", provider: "Shopify" }),
+      ],
+      now,
+    );
+    expect(own).toMatchObject({ key, label: "Lamp · margin", value: "60%", opens: true });
+    expect(measured).toMatchObject({ value: "60%", source: "Shopify", opens: false });
+    // A figure that is no share of a hundred gets no percent sign.
+    const [units] = tapeEntries([fact({ value: 60, text: "60" })], now);
+    expect(units?.value).toBe("60");
+  });
 });
 
 describe("report readiness cells", () => {

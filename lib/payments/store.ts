@@ -41,6 +41,8 @@ import { enumCode } from "../core/enum-value";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
+import { readCurrentField } from "../profile/field-store";
+import { rowsStillNamed } from "../profile/named-rows";
 import { createProposal, hashProposalPayload } from "../proposals/service";
 import { checkBic, checkIban, maskIban } from "./iban";
 import type { Debtor, FilePayment } from "./sepa";
@@ -257,15 +259,24 @@ export async function payableThings(profileId: string): Promise<PayableThings> {
       .where(and(eq(costItems.profile_id, profileId), eq(costItems.bucket, "fixed")))
       .orderBy(asc(costItems.created_at)),
   ]);
+  const [named, fixed] = await Promise.all([
+    readCurrentField<unknown>(profileId, "suppliers"),
+    readCurrentField<unknown>(profileId, "costs.fixed_monthly"),
+  ]);
   return {
     suppliers: await Promise.all(
-      sRows.map(async (s) => ({
+      rowsStillNamed("suppliers", sRows, () => named).map(async (s) => ({
         id: s.id,
         name: text(await currentValue(profileId, `suppliers.${s.id}.name`)),
       })),
     ),
     fixed_costs: await Promise.all(
-      cRows.map(async (c) => ({
+      rowsStillNamed(
+        "cost_items",
+        cRows,
+        (key) => (key === "costs.fixed_monthly" ? fixed : null),
+        () => "fixed",
+      ).map(async (c) => ({
         id: c.id,
         label: text(await currentValue(profileId, `costs.${c.id}.label`)),
         amount: moneyOf(await currentValue(profileId, `costs.${c.id}.amount`)),

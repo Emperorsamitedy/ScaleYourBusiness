@@ -10,6 +10,11 @@
 // chose on the tile row: the next question comes from that area while it
 // has one, then normal order resumes. An unknown section is ignored.
 //
+// GET ?change=<field key> opens an answer on record to change it: its question
+// with today's answer, and nothing about the interview moves. A PUT or PATCH
+// with the same `change` saves it, and `back` names the question to go on from
+// (lib/intake/change.ts).
+//
 // GET ?again=start goes back through every question left open (never asked,
 // skipped, "I don't know"), each once; the moment it answers with (`again` in
 // the state) comes back as ?again= or `again` in a body, so a reload carries on.
@@ -41,6 +46,7 @@ import {
   submitEntities,
   submitEntityCount,
 } from "../../../lib/intake/service";
+import { changeAnswer, changeRows, openChange } from "../../../lib/intake/change";
 import { recordFunnelEvent } from "../../../lib/intake/telemetry";
 import type { AnswerAction } from "../../../lib/intake/types";
 import { requireRole } from "../../../lib/auth/roles";
@@ -131,6 +137,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     // ?ask=<question_id> — a gap on the fact sheet links straight to its
     // question. getIntakeState already honours a preferred id; unknown or
     // inapplicable ids simply fall back to normal selection.
+    const change = request.nextUrl.searchParams.get("change");
+    if (change) {
+      return NextResponse.json(await openChange(session.profile_id, change, await requestLocale()));
+    }
     const ask = request.nextUrl.searchParams.get("ask") ?? undefined;
     const section = parseSection(request.nextUrl.searchParams.get("section"));
     const since = parseAgain(request.nextUrl.searchParams.get("again"));
@@ -149,6 +159,14 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 }
 
+/** Where a changed answer goes back to: the question the person was at. */
+const changeFrom = async (body: { back?: unknown; section?: unknown; again?: unknown }) => ({
+  back: typeof body.back === "string" ? body.back : undefined,
+  section: parseSection(body.section),
+  since: parseAgain(body.again),
+  locale: await requestLocale(),
+});
+
 export async function PUT(request: NextRequest): Promise<NextResponse> {
   try {
     const session = await resolveSession();
@@ -160,7 +178,20 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       action?: AnswerAction;
       section?: unknown;
       again?: unknown;
+      change?: unknown;
+      back?: unknown;
     };
+    if (typeof body.change === "string" && body.action) {
+      return NextResponse.json({
+        state: await changeAnswer(
+          session.account_id,
+          session.profile_id,
+          body.change,
+          body.action,
+          await changeFrom(body),
+        ),
+      });
+    }
     if (!body.question_id || !body.action) {
       return NextResponse.json({ error: "question_id and action required" }, { status: 400 });
     }
@@ -194,7 +225,20 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       products?: { read_id?: unknown; picks?: unknown };
       section?: unknown;
       again?: unknown;
+      change?: unknown;
+      back?: unknown;
     };
+    if (typeof body.change === "string" && Array.isArray(body.rows)) {
+      const state = await changeRows(
+        session.account_id,
+        session.profile_id,
+        body.change,
+        body.rows,
+        await changeFrom(body),
+      );
+      scheduleCompetitorLookUp(session.account_id, session.profile_id);
+      return NextResponse.json({ state });
+    }
     if (!body.question_id) {
       return NextResponse.json({ error: "question_id required" }, { status: 400 });
     }

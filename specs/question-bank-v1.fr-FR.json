@@ -1,7 +1,7 @@
 {
-  "about": "French words for question bank 1.13.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "French words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "fr-FR",
-  "bank_version": "1.13.0",
+  "bank_version": "1.14.0",
   "questions": {
     "1.1": {
       "prompt": "Quel est le nom de l’entreprise ?",
@@ -171,7 +171,7 @@
     },
     "1.4.1.3": {
       "prompt": "Qui vous fournit vos produits, ou les matériaux avec lesquels vous les fabriquez ?",
-      "help_text": "Les entreprises ou les personnes à qui vous achetez des marchandises ou des matières, une ligne pour chacune. Commencez par celles dont vous ne pourriez pas vous passer. Votre fournisseur d’accès à internet, votre comptable et votre bailleur n’ont pas leur place ici."
+      "help_text": "Les entreprises ou les personnes à qui vous achetez des marchandises ou des matières, une ligne pour chacune ; commencez par celles dont vous ne pourriez pas vous passer. Votre fournisseur d’accès à internet, votre comptable et votre bailleur n’ont pas leur place ici. Si vous n’achetez à personne, choisissez « Aucun »."
     },
     "1.4.1.4": {
       "prompt": "L’entreprise fabrique-t-elle ou personnalise-t-elle elle-même certains de ses produits ?",
@@ -343,23 +343,23 @@
       "help_text": "Votre impression suffit. Un indice : si presque personne ne refuse, ils sont peut-être trop bas, et si beaucoup de gens renoncent en entendant le prix, ils sont peut-être trop élevés."
     },
     "5.1": {
-      "prompt": "Que paie l’entreprise chaque mois, indépendamment des ventes ?",
-      "help_text": "Ce que vous devriez payer même un mois sans aucune vente, une ligne pour chaque dépense : loyer, salaires, logiciels, assurance, prêts, abonnements. Si vous payez quelque chose une fois par an, indiquez-le et choisissez la fréquence. Ne comptez pas la marchandise que vous achetez pour la revendre."
+      "prompt": "Que paie l’entreprise chaque mois, même si elle ne vend rien ?",
+      "help_text": "Une ligne pour chaque dépense : loyer, salaires, logiciels, assurance, remboursements de prêt, abonnements. Si vous payez quelque chose une fois par an, indiquez-le et choisissez la fréquence. Ne comptez pas la marchandise achetée pour la revendre ; si vous n’avez rien de tel à payer, choisissez « Aucun »."
     },
     "5.2": {
-      "prompt": "En dehors de ce que chaque produit ou service vous coûte, quels coûts augmentent quand vous vendez davantage, comme les frais de carte ou l’emballage ?",
-      "help_text": "Les coûts qui s’ajoutent à chaque vente : les frais de carte, le carton, l’affranchissement, une commission. Pour des frais en pourcentage, utilisez la case « Ou une part de chaque vente ». Ne reprenez pas ce qui est déjà dans le coût que vous avez donné pour chaque produit."
+      "prompt": "Que payez-vous en plus à chaque vente, par exemple les frais de carte, l’emballage ou l’affranchissement ?",
+      "help_text": "Uniquement ce qui vient avec une vente et qui n’est pas déjà dans le coût que vous avez donné pour le produit ou le service. Pour des frais en pourcentage, utilisez la case « Ou une part de chaque vente ». S’il n’y a rien de tel, choisissez « Aucun »."
     },
     "5.3a": {
-      "prompt": "Quel pourcentage de chaque vente vous reste-t-il après le coût direct de ce que vous avez vendu ?",
+      "prompt": "Sur 100 encaissés, combien vous reste-t-il une fois payé ce que vous a coûté ce que vous avez vendu ?",
       "help_text": "C’est votre marge brute : ce qui reste après la marchandise ou le travail lui-même, avant le loyer et les autres frais fixes. Si vous vendez à 100 et que cela vous a coûté 60, indiquez 40. Si vous ne l’avez jamais calculée, choisissez « Pas sûr »."
     },
     "5.3b": {
-      "prompt": "Manquez-vous parfois d’argent, ou des clients vous paient-ils en retard ?",
-      "help_text": "Oui s’il arrive qu’il n’y ait pas assez sur le compte pour payer une facture à la date prévue, ou si vous attendez souvent l’argent que des clients vous doivent. Cela arrive aussi à des entreprises rentables. Une fois en de longues années ne compte pas."
+      "prompt": "Vous arrive-t-il de manquer d’argent pour payer les factures ?",
+      "help_text": "Oui s’il arrive qu’il n’y ait pas assez sur le compte pour payer une facture à la date prévue, par exemple parce que des clients paient en retard. Cela arrive aussi à des entreprises rentables. Une fois en de longues années ne compte pas."
     },
     "5.3c": {
-      "prompt": "Combien l’entreprise doit-elle encore rembourser en prêts, en crédits ou à des investisseurs ?",
+      "prompt": "Combien l’entreprise doit-elle encore rembourser en prêts et en crédits ?",
       "help_text": "Le montant total qu’il reste à rembourser, pas la mensualité. Comptez les prêts, les lignes de crédit, le stock acheté à crédit et l’argent d’investisseurs que vous devez rendre. Indiquez 0 s’il n’y en a pas."
     },
     "5.3d": {
@@ -404,7 +404,7 @@
     },
     "6.2": {
       "prompt": "Quels types de clients nettement différents servez-vous, ou comptez-vous servir, s’il y en a ?",
-      "help_text": "Des groupes qui achètent des choses différentes, ou pour des raisons différentes, une ligne pour chacun. Par exemple « les mariées » et « les habituées de chaque semaine » pour un salon de coiffure. Si tous vos clients se ressemblent, une ligne suffit."
+      "help_text": "Des groupes qui achètent des choses différentes, ou pour des raisons différentes, une ligne pour chacun. Par exemple « les mariées » et « les habituées de chaque semaine » pour un salon de coiffure. Si tous vos clients se ressemblent, choisissez « Aucun »."
     },
     "6.3a": {
       "prompt": "Comment vos clients vous trouvent-ils généralement ?",
@@ -463,8 +463,8 @@
       "help_text": "C’est un plafond, pas un objectif : cela ne veut pas dire que vous dépenserez cette somme. ScaleX ne propose jamais d’augmenter un budget publicitaire au-delà."
     },
     "8.1b": {
-      "prompt": "Sur quelles plateformes faites-vous de la publicité, ou en avez-vous fait auparavant ?",
-      "help_text": "Choisissez tous les endroits où vous avez payé de la publicité, aujourd’hui ou par le passé. Ce qui est gratuit dans la liste, comme « Référencement naturel (SEO) » (être trouvé sur Google sans payer) ou « Réseaux sociaux (organique) » (vos propres publications), compte si vous y avez travaillé."
+      "prompt": "Où payez-vous de la publicité, ou en avez-vous payé auparavant ?",
+      "help_text": "Tous les endroits où vous payez, ou avez payé, pour être vu. Ce que vous publiez vous-même gratuitement ne compte pas ici. Si quelqu’un gère vos annonces, choisissez où elles paraissent."
     },
     "8.1c": {
       "prompt": "Combien vous coûte environ une vente obtenue par la publicité ?",
@@ -480,7 +480,7 @@
     },
     "8.1f": {
       "prompt": "À quelle fréquence publiez-vous ?",
-      "help_text": "Votre rythme réel des deux ou trois derniers mois, pas celui que vous aviez prévu. Comptez toutes vos pages ensemble. « Irrégulièrement » : plusieurs publications d’un coup, puis plus rien pendant un moment."
+      "help_text": "Votre rythme réel des deux ou trois derniers mois, pas celui que vous aviez prévu. Comptez toutes vos pages ensemble. « De temps en temps » : plusieurs publications d’un coup, puis plus rien pendant un moment."
     },
     "8.1g": {
       "prompt": "Laquelle de vos publications a reçu le meilleur accueil jusqu’ici ?",
@@ -495,11 +495,11 @@
       "help_text": "Répondez oui seulement si vous avez les deux : un logo sous forme de fichier, et une ou deux couleurs que vous utilisez toujours. S’il vous manque l’un des deux, choisissez non."
     },
     "8.2b": {
-      "prompt": "Si vous deviez dire en une phrase pourquoi vous choisir, que diriez-vous ?",
-      "help_text": "Ce que vous diriez à un client qui hésite entre vous et quelqu’un d’autre. Une chose vraie, que vous pouvez tenir, par exemple « Nous venons le jour même, ou vous ne payez pas ». Pas besoin que ce soit un slogan."
+      "prompt": "Que diriez-vous à un client qui demande pourquoi acheter chez vous ?",
+      "help_text": "Une phrase courte et vraie suffit, par exemple « Nous venons le jour même, ou vous ne payez pas ». Je m’en sers dans les vidéos que je fais pour vous. Si rien ne vous vient, choisissez « Pas sûr »."
     },
     "8.2c": {
-      "prompt": "Que doivent ressentir vos clients à propos de la marque ?",
+      "prompt": "Quelle impression vos publications et vos images doivent-elles donner ?",
       "help_text": "L’impression que vous voulez laisser aux gens, en quelques mots. Par exemple « le calme et la sécurité » ou « l’amusement, rien de trop sérieux ». C’est ce qui décide du ton de vos textes et du style de vos images."
     },
     "8.2d": {
@@ -650,11 +650,11 @@
     },
     "12.1": {
       "prompt": "Qui sont vos principaux concurrents ?",
-      "help_text": "Ceux chez qui vos clients iraient si vous n’existiez pas, une ligne pour chacun. Cela peut être une grande enseigne, une personne qui travaille seule ou un site web. Des noms et des liens suffisent pour commencer, je me charge de chercher le reste."
+      "help_text": "Ceux chez qui vos clients iraient si vous n’existiez pas, une ligne pour chacun : une grande enseigne, une personne qui travaille seule ou un site web. Des noms et des liens suffisent pour commencer, je me charge de chercher le reste. S’il n’y a vraiment personne, choisissez « Aucun »."
     },
     "12.2a": {
-      "prompt": "Qu’est-ce qui vous distingue de vos concurrents ?",
-      "help_text": "Ce qu’un client trouve chez vous et pas chez les autres. Il faut que cela se remarque, par exemple « ouvert jusqu’à minuit » ou « nous l’installons aussi ». Tout le monde dit « bonne qualité », alors dites ce qui la rend bonne."
+      "prompt": "Que trouvent les clients chez vous qu’ils ne trouvent pas ailleurs ?",
+      "help_text": "Il faut que cela se remarque, par exemple « ouvert jusqu’à minuit » ou « nous l’installons aussi ». Tout le monde dit « bonne qualité », alors dites ce qui la rend bonne."
     },
     "12.2b": {
       "prompt": "Que pouvez-vous montrer pour prouver ce qui vous distingue, par exemple des avis, des résultats ou des chiffres ?",
@@ -828,15 +828,14 @@
     "cost_item": {
       "label": "Coût",
       "fields": {
-        "category": "Catégorie",
-        "label": "De quoi s’agit-il ?",
+        "category": "C’est pour quoi ?",
+        "label": "Le nom que vous lui donnez",
         "amount": "Montant",
         "cadence": "À quelle fréquence ?",
         "share_of_sale": "Ou une part de chaque vente (%)"
       },
       "field_help": {
         "amount": "Ce que vous payez à chaque fois, pour la période choisie sous « À quelle fréquence ? ». Pour une facture annuelle, indiquez le montant entier.",
-        "cadence": "« Par unité » veut dire pour chaque pièce vendue, et « Par prestation » pour chaque commande ou chaque travail réalisé.",
         "share_of_sale": "Pour des frais calculés en pourcentage du prix, comme les frais de carte. Si l’on vous prend 2 % sur chaque vente, indiquez 2 et laissez le montant vide."
       }
     },
@@ -1101,29 +1100,29 @@
     "cost_category": {
       "rent": "Loyer",
       "salaries": "Salaires",
-      "contractors": "Prestataires",
-      "software": "Logiciels",
+      "contractors": "Indépendants et sous-traitants",
+      "software": "Logiciels et applications",
       "insurance": "Assurances",
-      "utilities": "Énergie et charges",
+      "utilities": "Électricité, eau, chauffage, internet",
       "loan_payments": "Remboursements d’emprunt",
-      "accounting": "Comptabilité",
-      "hosting": "Hébergement",
-      "vehicle": "Véhicule",
-      "warehouse": "Entrepôt",
-      "marketing": "Marketing",
-      "materials": "Matières premières",
+      "accounting": "Comptable",
+      "hosting": "Site web et nom de domaine",
+      "vehicle": "Voiture ou utilitaire",
+      "warehouse": "Stockage ou entrepôt",
+      "marketing": "Publicité et marketing",
+      "materials": "Matières ou marchandises",
       "packaging": "Emballage",
-      "shipping": "Expédition",
-      "payment_fees": "Frais de paiement",
-      "platform_fees": "Frais de plateforme",
+      "shipping": "Envois et livraison",
+      "payment_fees": "Frais de carte et de paiement",
+      "platform_fees": "Frais de place de marché ou de boutique en ligne",
       "other": "Autre"
     },
     "cost_cadence": {
-      "monthly": "Mensuel",
-      "quarterly": "Trimestriel",
-      "annual": "Annuel",
-      "per_unit": "Par unité",
-      "per_job": "Par prestation"
+      "monthly": "Chaque mois",
+      "quarterly": "Tous les trois mois",
+      "annual": "Une fois par an",
+      "per_unit": "Pour chaque article vendu",
+      "per_job": "Pour chaque commande ou prestation"
     },
     "customer_type": {
       "b2c": "Particuliers (B2C)",
@@ -1197,24 +1196,24 @@
       "instagram_ads": "Publicités Instagram",
       "tiktok_ads": "Publicités TikTok",
       "google_ads": "Google Ads",
-      "youtube": "YouTube",
+      "youtube": "Publicités YouTube",
       "seo": "Référencement naturel (SEO)",
       "email_marketing": "E-mailing",
       "influencers": "Influenceurs",
       "organic_social": "Réseaux sociaux (organique)",
       "content_marketing": "Marketing de contenu",
       "partnerships": "Partenariats",
-      "offline_print": "Imprimés et hors ligne",
-      "events": "Événements",
+      "offline_print": "Prospectus, affiches, journaux",
+      "events": "Événements et salons",
       "cold_outreach": "Prospection à froid",
       "other": "Autre"
     },
     "content_frequency": {
-      "daily": "Chaque jour",
+      "daily": "Tous les jours",
       "several_weekly": "Plusieurs fois par semaine",
-      "weekly": "Chaque semaine",
-      "monthly": "Chaque mois",
-      "irregular": "Irrégulièrement",
+      "weekly": "Environ une fois par semaine",
+      "monthly": "Environ une fois par mois",
+      "irregular": "De temps en temps",
       "never": "Jamais"
     },
     "operating_status": {
@@ -1463,7 +1462,6 @@
     "vocabularies/digital_stage/prototype": "same word in French",
     "vocabularies/digital_stage/mature": "same word in French",
     "vocabularies/revenue_trend/stable": "same word in French",
-    "vocabularies/cost_category/marketing": "loanword used in French",
     "vocabularies/tool_category/design": "loanword used in French",
     "vocabularies/asset_type/logo": "same word in French",
     "vocabularies/demand_trend/stable": "same word in French",

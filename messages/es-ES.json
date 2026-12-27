@@ -330,7 +330,8 @@
       "retry": "Reintentar",
       "recorded": "Registrado. {label}: {value}.",
       "recordedPlain": "Registrado.",
-      "reopened": "Reabierta. La pregunta vuelve a estar a la izquierda."
+      "reopened": "Reabierta. La pregunta vuelve a estar a la izquierda.",
+      "changed": "Guardado: {label}"
     },
     "done": {
       "title": "La entrevista ha terminado.",
@@ -372,7 +373,14 @@
       "explain": "Qué se pregunta aquí",
       "entityEmpty": "Rellene al menos el primer campo de una fila para registrarla.",
       "speak": "Dicte su respuesta",
-      "spokenAfter": "Revísela y corrija lo que haga falta; después pulse Siguiente para registrarla."
+      "spokenAfter": "Revísela y corrija lo que haga falta; después pulse Siguiente para registrarla.",
+      "save": "Guardar",
+      "keep": "Dejarlo como está",
+      "none": "Ninguno",
+      "suggest": "Proponer una frase",
+      "suggesting": "Escribiendo una…",
+      "suggested": "Lo escribí con lo que me ha contado. Pulse «Siguiente» si es correcto, o cámbielo.",
+      "noSuggestion": "Con lo que sé no me ha salido una buena frase. Escriba la suya o elija «No lo tengo claro»."
     },
     "files": {
       "choose": "Elegir archivos",
@@ -506,7 +514,8 @@
       "yes": "sí",
       "no": "no",
       "onFile": "registrado",
-      "entityCount": "{count, plural, one {# registrado} many {# registrados} other {# registrados}}"
+      "entityCount": "{count, plural, one {# registrado} many {# registrados} other {# registrados}}",
+      "none": "ninguno"
     },
     "source": {
       "connected": "cuenta conectada",
@@ -613,7 +622,8 @@
       "read_gone": "lo que se leyó ya no está aquí: lea el sitio web de nuevo",
       "unknown_field": "esa lista no tiene ningún campo llamado «{field}»",
       "finding_not_open": "eso ya está resuelto",
-      "invalid": "no se ha podido registrar esa respuesta"
+      "invalid": "no se ha podido registrar esa respuesta",
+      "measured": "{provider} mantiene al día esta cifra, así que no se puede cambiar aquí"
     },
     "how": "Cómo funciona",
     "why": "¿Por qué?"
@@ -1531,7 +1541,8 @@
       "notSure": {
         "heading": "Aún no lo tiene claro",
         "lede": "En estas eligió «No lo tengo claro». Si ya lo sabe, responda aquí."
-      }
+      },
+      "margin": "Margen"
     },
     "fill": {
       "heading": "Datos que aún faltan",

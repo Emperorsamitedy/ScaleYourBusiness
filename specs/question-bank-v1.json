@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.13.0",
+  "bank_version": "1.14.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -1250,7 +1250,7 @@
         {
           "key": "category",
           "prompt": {
-            "en": "Category"
+            "en": "What is it for?"
           },
           "input": {
             "type": "single_select",
@@ -1261,7 +1261,7 @@
         {
           "key": "label",
           "prompt": {
-            "en": "What is it?"
+            "en": "Your own name for it"
           },
           "input": {
             "type": "text"
@@ -1285,9 +1285,6 @@
           "key": "cadence",
           "prompt": {
             "en": "How often?"
-          },
-          "help_text": {
-            "en": "\"Per unit\" means for each piece sold, and \"Per job\" means for each order or piece of work."
           },
           "input": {
             "type": "single_select",
@@ -2809,19 +2806,20 @@
     },
     {
       "id": "1.4.1.3",
-      "version": 3,
+      "version": 4,
       "section": "offers",
       "writes_to": "suppliers",
       "prompt": {
         "en": "Who supplies your products, or the materials you make them from?"
       },
       "help_text": {
-        "en": "The companies or people you buy goods or materials from, one row each. Start with the ones you couldn't work without. Your internet, accountant or landlord don't belong here."
+        "en": "The companies or people you buy goods or materials from, one row each; start with the ones you couldn't work without. Your internet, accountant or landlord don't belong here. If you buy from nobody, choose \"None\"."
       },
       "input": {
         "type": "entity_list",
         "entity_schema": "supplier",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "allow_none": true
       },
       "condition": {
         "op": "includes",
@@ -4490,19 +4488,50 @@
     },
     {
       "id": "5.1",
-      "version": 3,
+      "version": 4,
       "section": "costs",
       "writes_to": "costs.fixed_monthly",
       "prompt": {
-        "en": "What does the business pay every month regardless of sales?"
+        "en": "What does the business pay every month, even if it sells nothing?"
       },
       "help_text": {
-        "en": "What you'd have to pay even in a month with no sales, one row each: rent, salaries, software, insurance, loans, subscriptions. If you pay something once a year, enter it and choose how often. Leave out goods you buy to sell."
+        "en": "One row for each: rent, pay, software, insurance, loan repayments, subscriptions. If you pay something once a year, enter it and choose how often. Leave out goods you buy to sell; if you pay nothing like this, choose \"None\"."
       },
       "input": {
         "type": "entity_list",
         "entity_schema": "cost_item",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "allow_none": true,
+        "row_fields": {
+          "category": {
+            "options": [
+              "rent",
+              "utilities",
+              "salaries",
+              "contractors",
+              "accounting",
+              "insurance",
+              "software",
+              "hosting",
+              "vehicle",
+              "warehouse",
+              "loan_payments",
+              "marketing",
+              "platform_fees",
+              "other"
+            ]
+          },
+          "cadence": {
+            "options": [
+              "monthly",
+              "quarterly",
+              "annual"
+            ]
+          },
+          "share_of_sale": {
+            "asked": false
+          }
+        }
       },
       "condition": null,
       "priority": "core",
@@ -4510,19 +4539,43 @@
     },
     {
       "id": "5.2",
-      "version": 3,
+      "version": 4,
       "section": "costs",
       "writes_to": "costs.variable",
       "prompt": {
-        "en": "Besides what each product or service costs you, which costs go up when you sell more, such as card fees or packaging?"
+        "en": "What else do you pay each time you sell something, such as card fees, packaging or postage?"
       },
       "help_text": {
-        "en": "Costs that come with each sale: the card fee, the box, the postage, a sales commission. For a percentage fee, use the share field. Leave out anything already in the cost you gave per product."
+        "en": "Only what comes with a sale and isn't in the cost you gave for the product or service. For a fee in percent, use the share field. If there is nothing like this, choose \"None\"."
       },
       "input": {
         "type": "entity_list",
         "entity_schema": "cost_item",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "allow_none": true,
+        "row_fields": {
+          "category": {
+            "options": [
+              "payment_fees",
+              "packaging",
+              "shipping",
+              "platform_fees",
+              "materials",
+              "contractors",
+              "other"
+            ]
+          },
+          "cadence": {
+            "options": [
+              "per_unit",
+              "per_job",
+              "monthly"
+            ]
+          },
+          "share_of_sale": {
+            "priority": "core"
+          }
+        }
       },
       "condition": null,
       "priority": "important",
@@ -4530,11 +4583,11 @@
     },
     {
       "id": "5.3a",
-      "version": 4,
+      "version": 5,
       "section": "costs",
       "writes_to": "costs.gross_margin",
       "prompt": {
-        "en": "What percentage of each sale is left after the direct cost of what you sold?"
+        "en": "Of every 100 you take in, how much is left after paying for what you sold?"
       },
       "help_text": {
         "en": "This is your gross profit margin: what is left after the goods or the work itself, before rent and other fixed costs. If you sell for 100 and it cost you 60, enter 40. If you've never worked it out, choose \"Not sure\"."
@@ -4555,14 +4608,14 @@
     },
     {
       "id": "5.3b",
-      "version": 3,
+      "version": 4,
       "section": "costs",
       "writes_to": "costs.cash_flow_problems",
       "prompt": {
-        "en": "Do you sometimes run short of money, or do customers pay you late?"
+        "en": "Do you sometimes run short of money to pay the bills?"
       },
       "help_text": {
-        "en": "Yes if at times there isn't enough in the bank to pay a bill on the day, or you often wait for money customers owe you. It can happen to a profitable business too. Once in many years doesn't count."
+        "en": "Yes if at times there isn't enough in the bank to pay a bill on the day, for example because customers pay you late. It can happen to a profitable business too. Once in many years doesn't count."
       },
       "input": {
         "type": "boolean",
@@ -4578,11 +4631,11 @@
     },
     {
       "id": "5.3c",
-      "version": 4,
+      "version": 5,
       "section": "costs",
       "writes_to": "costs.debt",
       "prompt": {
-        "en": "How much does the business still owe on loans, credit or investor money to pay back?"
+        "en": "How much does the business still have to pay back on loans and credit?"
       },
       "help_text": {
         "en": "The whole amount still to be paid back, not the monthly instalment. Count loans, credit lines, stock bought on credit and investor money you have to return. Enter 0 if there is none."
@@ -4897,19 +4950,20 @@
     },
     {
       "id": "6.2",
-      "version": 3,
+      "version": 4,
       "section": "customers",
       "writes_to": "customers.segments",
       "prompt": {
         "en": "Which clearly different types of customer do you serve, or plan to serve, if any?"
       },
       "help_text": {
-        "en": "Groups that buy different things or for different reasons, one row each. For example \"brides\" and \"weekly regulars\" for a hairdresser. If all your customers are much alike, one row is enough."
+        "en": "Groups that buy different things or for different reasons, one row each. For example \"brides\" and \"weekly regulars\" for a hairdresser. If all your customers are much alike, choose \"None\"."
       },
       "input": {
         "type": "entity_list",
         "entity_schema": "customer_segment",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "allow_none": true
       },
       "condition": null,
       "priority": "important",
@@ -5396,18 +5450,29 @@
     },
     {
       "id": "8.1b",
-      "version": 3,
+      "version": 4,
       "section": "marketing",
       "writes_to": "marketing.ad_platforms",
       "prompt": {
-        "en": "Which platforms do you advertise on, or did you advertise on before?"
+        "en": "Where do you pay for ads, or did before?"
       },
       "help_text": {
-        "en": "Choose every place where you have paid for ads, now or earlier. The free things on the list, such as \"SEO\" (being found on Google without paying) or \"Organic social\" (your own posts), count if you've worked on them."
+        "en": "Every place where you pay, or have paid, to be seen. What you post yourself for free doesn't count here. If someone runs your ads for you, choose where the ads appear."
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "marketing_channel"
+        "vocabulary_id": "marketing_channel",
+        "options": [
+          "facebook_ads",
+          "instagram_ads",
+          "tiktok_ads",
+          "google_ads",
+          "youtube",
+          "influencers",
+          "offline_print",
+          "events",
+          "other"
+        ]
       },
       "condition": {
         "op": "neq",
@@ -5531,18 +5596,25 @@
     },
     {
       "id": "8.1f",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.content_frequency",
       "prompt": {
         "en": "How often do you post?"
       },
       "help_text": {
-        "en": "Your real rhythm over the last two or three months, not the plan. Count all your pages together. \"Irregular\" means a few posts at once and then nothing for a while."
+        "en": "Your real rhythm over the last two or three months, not the plan. Count all your pages together. \"Now and then\" means a few posts at once and then nothing for a while."
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "content_frequency"
+        "vocabulary_id": "content_frequency",
+        "options": [
+          "daily",
+          "several_weekly",
+          "weekly",
+          "monthly",
+          "irregular"
+        ]
       },
       "condition": {
         "op": "eq",
@@ -5627,29 +5699,45 @@
     },
     {
       "id": "8.2b",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.brand.main_promise",
       "prompt": {
-        "en": "If you had one sentence to tell someone why to choose you, what would it be?"
+        "en": "What would you tell a customer who asks why they should buy from you?"
       },
       "help_text": {
-        "en": "What you'd say to a customer who is also looking at someone else. Something true that you can keep, for example \"We come the same day or you don't pay\". It doesn't need to be a slogan."
+        "en": "One short, true sentence is enough, for example \"We come the same day or you don't pay\". I use it in the videos I make for you. If nothing comes to mind, choose \"Not sure\"."
       },
       "input": {
-        "type": "long_text"
+        "type": "long_text",
+        "allow_unknown": true,
+        "suggest": true
       },
-      "condition": null,
-      "priority": "important",
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "marketing.creates_content",
+            "value": true
+          },
+          {
+            "op": "eq",
+            "field": "marketing.advertising_status",
+            "value": "yes"
+          }
+        ]
+      },
+      "priority": "deep",
       "cost": 2
     },
     {
       "id": "8.2c",
-      "version": 2,
+      "version": 3,
       "section": "marketing",
       "writes_to": "marketing.brand.desired_feeling",
       "prompt": {
-        "en": "What should customers feel about the brand?"
+        "en": "What feeling should your posts and pictures give people?"
       },
       "help_text": {
         "en": "The feeling you want people to be left with, in a few words. For example \"calm and safe\" or \"fun, not serious\". It decides how your texts and pictures should sound and look."
@@ -6879,19 +6967,20 @@
     },
     {
       "id": "12.1",
-      "version": 2,
+      "version": 3,
       "section": "competition",
       "writes_to": "competitors",
       "prompt": {
         "en": "Who are your main competitors?"
       },
       "help_text": {
-        "en": "Whoever your customers would go to if you didn't exist, one row each. That can be a big shop, a person working alone or a website. Names and links are enough to start, and I'll research the rest."
+        "en": "Whoever your customers would go to if you didn't exist, one row each: a big shop, a person working alone or a website. Names and links are enough to start, and I'll research the rest. If there is really nobody, choose \"None\"."
       },
       "input": {
         "type": "entity_list",
         "entity_schema": "competitor",
-        "allow_unknown": true
+        "allow_unknown": true,
+        "allow_none": true
       },
       "condition": null,
       "priority": "core",
@@ -6899,14 +6988,14 @@
     },
     {
       "id": "12.2a",
-      "version": 3,
+      "version": 4,
       "section": "competition",
       "writes_to": "positioning.differentiator",
       "prompt": {
-        "en": "What makes you different from your competitors?"
+        "en": "What do customers get from you that they don't get elsewhere?"
       },
       "help_text": {
-        "en": "What a customer gets from you and not from the others. It has to be something they'd notice, for example \"open until midnight\" or \"we also install it\". \"Good quality\" is what everyone says, so say what makes it good."
+        "en": "It has to be something they'd notice, for example \"open until midnight\" or \"we also install it\". \"Good quality\" is what everyone says, so say what makes it good."
       },
       "input": {
         "type": "long_text"
@@ -6942,7 +7031,7 @@
     },
     {
       "id": "12.2c",
-      "version": 3,
+      "version": 4,
       "section": "competition",
       "writes_to": "positioning.weakest_point",
       "prompt": {
@@ -6956,11 +7045,24 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "not",
-        "term": {
-          "op": "unknown",
-          "field": "competitors"
-        }
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "unknown",
+              "field": "competitors"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "competitors.length",
+              "value": 0
+            }
+          }
+        ]
       },
       "priority": "important",
       "cost": 2

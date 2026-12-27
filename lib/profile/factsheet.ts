@@ -174,10 +174,15 @@ export function repr(value: unknown): string | null {
     if (typeof o.label_raw === "string" && o.label_raw !== "") return o.label_raw;
     if (typeof o.code === "string") return o.code.replace(/_/g, " ");
     if (typeof o.value === "string") return o.value;
+    // A list answered "None" (TASKS-TEDI 74).
+    if (isEmptyList(value)) return "none";
     return JSON.stringify(value).slice(0, 120);
   }
   return String(value);
 }
+
+const isEmptyList = (value: object): boolean =>
+  (value as { entity_ids?: { length?: unknown } }).entity_ids?.length === 0;
 
 const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 const isPeriod = (p: unknown): p is { open: string; close: string } =>
@@ -313,7 +318,8 @@ function named(value: unknown, names: EntityNames): unknown {
   if (
     typeof value === "object" &&
     value !== null &&
-    Array.isArray((value as { entity_ids?: unknown }).entity_ids)
+    Array.isArray((value as { entity_ids?: unknown }).entity_ids) &&
+    !isEmptyList(value)
   )
     return named((value as { entity_ids: unknown[] }).entity_ids, names);
   return value;

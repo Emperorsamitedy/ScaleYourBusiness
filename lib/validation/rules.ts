@@ -226,6 +226,8 @@ export const RULES: readonly ValidationRule[] = [
       const holds = asCode(await ctx.scalar("offers.physical.holds_inventory"));
       if (holds !== "yes" && holds !== "partly") return null;
       if ((await ctx.entityCount("suppliers")) > 0) return null;
+      // "None" was said: there is nobody to add, and nothing to ask about.
+      if (((await ctx.scalar("suppliers")) ?? null) !== null) return null;
       return {
         field_keys: ["offers.physical.holds_inventory", "suppliers"],
         message: "Your products hold inventory, but I have no supplier recorded yet.",

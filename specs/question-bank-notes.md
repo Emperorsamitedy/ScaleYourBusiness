@@ -13,10 +13,10 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 | Entity schemas | 8 |
 | Core questions, always asked | 21 |
 | Core questions including conditional branches | 46 |
-| Important | 115 |
-| Deep | 9 |
+| Important | 114 |
+| Deep | 10 |
 
-Counts as of bank 1.13.0, as `lint_bank.py` prints them (1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.14.0, as `lint_bank.py` prints them (1.14.0, TASKS-TEDI 74, gave five lists a "None" answer and changed the words and choices of running costs and marketing, see section 4c; 1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -146,10 +146,11 @@ Only an idea: 4.3b, 5.3d, 9.1b, 9.4a, 9.4b, 10.2, 10.3 and 10.4a are not asked, 
 | the rest of the digital branch | 1.4.3.1 says it isn't a digital product: a subscription can be to coffee beans, and 1.4 alone cannot tell |
 | 1.4.3.4a, 1.4.3.4b, 1.4.3.5a, 1.4.3.5b | 1.4.3.2 says idea (or prototype, for the two about users) |
 | 1.4.3.4c, 1.4.3.4d cancelling | the product is a template or a file, bought once |
+| 8.2b why buy here | 8.1e says no posts and 8.1 no ads |
 | 8.1g best post | 8.1f says never |
 | 11.1b VAT | 11.1a says the business is not registered |
 | 12.2b proof | 12.2a is "I don't know" |
-| 12.2c what competitors do better | 12.1 is "I don't know" |
+| 12.2c what competitors do better | 12.1 is "I don't know", or "None" |
 | 13.3c what not to try again | 13.3a is "I don't know" |
 
 **Confirmations.** 4.1y and 9.1y ("... yet, correct?") before launch, 9.1z after "paused", 1.4.1.5y when the supplier ships. Each writes the field of the question it stands in for, with the same codes and the same meaning (1.4.1.5y asks how the products arrive, not who sends them, because that is what the field holds); see `data-model-v1.md` section 6.2. Their option labels are statements ("No sales yet"), never "Correct", because the fact sheet shows them as the fact's value.
@@ -168,6 +169,32 @@ Every question has a small "i" beside it. Pressed, it says in two or three short
 - **A table's fields.** A field of an entity schema has a `help_text` only where its prompt can be misread (31 of them), and one sentence can do.
 - **Not in the interviewer's prompt.** `lib/interviewer/prompt.ts` sends the model no `help_text`, so these words cost nothing per turn and the cached block did not grow. A test holds it to that.
 - **Versions.** Changing one of these is changing the bank: the bank's version goes up, and the version of each question whose words changed.
+
+---
+
+## 4c. "None" on a list, and what one list offers (bank 1.14.0, TASKS-TEDI 74)
+
+**"None" is an answer.** `input.allow_none` puts a "None" choice beside "Not sure" on a list question. It is stored as the list answered with nothing on it (`{ "entity_ids": [] }`, status `answered`): never a gap, never a row with 0. Each list was decided:
+
+| List | None | Why |
+|---|---|---|
+| 1.4.1.3 suppliers | yes | A maker with her own clay, or someone selling what they already have |
+| 5.1 costs each month | yes | A side business with nothing to pay when nothing sells |
+| 5.2 costs with each sale | yes | Cash sales handed over in person |
+| 6.2 kinds of customers | yes | All customers much alike |
+| 12.1 competitors | yes | Rare, but true for some; 12.2c is then not asked |
+| 3.1 what is sold | no | A business that answers it sells something; before that it says what it will sell |
+| 7.1 where it sells | no | Asked only of a business that is selling, and that happens somewhere |
+| 9.2 who does the work | no | The owner is a row |
+| 13.1 goals | no | The diagnosis is written against them; "Not sure" is there |
+
+**What it does.** Completeness counts it answered. The diagnosis and the fact sheet read "none". Unit economics reads 5.1 "None" as fixed costs of 0 and 5.2 "None" as nothing per sale, each naming the answer it came from; without an answer both still refuse. The rule `inventory_without_supplier` doesn't ask about suppliers someone said they don't have. A condition reads the list's length as 0.
+
+**A shared list asked in one question's way.** `input.options` narrows a shared vocabulary to the codes one question offers, and `input.row_fields` does it for a field of its table, with `priority` to show a field at once and `asked: false` to leave it out. 5.1 offers rent, electricity and pay, paid each month, quarter or year, and no share of a sale; 5.2 offers card fees, packaging and postage, paid per item, order or month, with the share in sight. 8.1b offers only places that take money for ads, so unpaid ones (search results, own posts, email) are gone from it. 8.1f has no "Never", because 8.1e has just said the business posts. The vocabulary keeps every code, so an old answer still reads.
+
+**Words.** The cost kinds and rhythms say what a shop owner pays: "Electricity, water, heating, internet", "Accountant", "For each item sold". The table asks "What is it for?" and "Your own name for it" where it had "Category" and "Label". 5.1, 5.2, 5.3a, 5.3b, 5.3c, 8.1b, 8.2c and 12.2a are asked in plainer words, and store what they stored.
+
+**8.2b, why a customer should buy here (TASKS-TEDI 75).** It asked every owner for "one sentence to tell someone why to choose you", which few can answer cold. Only the videos ScaleX makes read it (`lib/content/video-prompt.ts`), so it is asked only of a business that posts (8.1e) or pays for ads (8.1), last (`deep`), in plain words, with a short example, and "Not sure" stands beside it. `input.suggest` marks a box ScaleX can fill from what it knows: "Suggest one" puts a sentence in it, built from the same facts a video rests on, for the person to keep or change (`lib/intake/suggest.ts`). The linter allows it only on a text box with "Not sure". 12.2a, what customers don't get elsewhere, comes before it and is the fact it leans on most.
 
 ---
 
