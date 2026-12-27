@@ -1696,6 +1696,7 @@
         "until": "Silencio hasta",
         "saving": "Guardando",
         "saved": "Guardado",
+        "half": "Aún no se ha guardado: deje al menos dos horas en las que puedan llegar notificaciones. Cambie también la otra hora.",
         "failed": "No se ha guardado: {error}. Valen las horas de arriba.",
         "unclear": "No ha llegado respuesta, así que puede que se haya guardado o puede que no. Vuelva a cargar la página para ver las horas que valen.",
         "why": {

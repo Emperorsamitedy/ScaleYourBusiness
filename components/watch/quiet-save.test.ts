@@ -1,7 +1,8 @@
 // TASKS-TEDI 80: what the card may say after a save, whatever came back.
 
 import { describe, expect, it, vi } from "vitest";
-import { saveQuietHours } from "./quiet-save";
+import type { QuietHours } from "../../lib/push/quiet-hours";
+import { afterSave, saveQuietHours } from "./quiet-save";
 
 const NEXT = { from: 23, until: 7 };
 const OLD = { from: 21, until: 8 };
@@ -52,5 +53,63 @@ describe("saving the quiet hours", () => {
   it("claims nothing when the hours can't be read either", async () => {
     expect(await saveQuietHours(NEXT, lost, lost)).toEqual({ state: "unclear" });
     expect(await saveQuietHours(NEXT, lost, async () => null)).toEqual({ state: "unclear" });
+  });
+
+  /** The card's two lists, one choice at a time: what was sent, and what each choice left. */
+  const pick = async (...picks: Partial<QuietHours>[]) => {
+    const sent: QuietHours[] = [];
+    let inForce = OLD;
+    let chosen: QuietHours | null = null;
+    const states: string[] = [];
+    for (const one of picks) {
+      const next: QuietHours = { ...(chosen ?? inForce), ...one };
+      const answer = await saveQuietHours(
+        next,
+        async (hours) => {
+          sent.push(hours);
+          return 200;
+        },
+        async () => inForce,
+      );
+      const after = afterSave(next, answer);
+      inForce = after.inForce ?? inForce;
+      chosen = after.chosen;
+      states.push(answer.state);
+    }
+    return { sent, inForce, chosen, states };
+  };
+
+  it("a pair half made is kept and not sent; the other time makes it whole and saves it", async () => {
+    expect(await pick({ from: 9 })).toEqual({
+      sent: [],
+      inForce: OLD,
+      chosen: { from: 9, until: 8 },
+      states: ["half"],
+    });
+    expect(await pick({ from: 9 }, { until: 17 })).toEqual({
+      sent: [{ from: 9, until: 17 }],
+      inForce: { from: 9, until: 17 },
+      chosen: null,
+      states: ["half", "saved"],
+    });
+    // The end chosen first: 21 to 20, on the way to 9 to 20.
+    expect(await pick({ until: 20 }, { from: 9 })).toEqual({
+      sent: [{ from: 9, until: 20 }],
+      inForce: { from: 9, until: 20 },
+      chosen: null,
+      states: ["half", "saved"],
+    });
+  });
+
+  it("a refused or lost choice is still put back, or kept when nobody knows", () => {
+    expect(afterSave(NEXT, { state: "failed", why: "owner" })).toEqual({
+      chosen: null,
+      inForce: null,
+    });
+    expect(afterSave(NEXT, { state: "failed", why: "noAnswer", quiet: OLD })).toEqual({
+      chosen: null,
+      inForce: OLD,
+    });
+    expect(afterSave(NEXT, { state: "unclear" })).toEqual({ chosen: NEXT, inForce: null });
   });
 });

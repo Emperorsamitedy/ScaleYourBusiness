@@ -1535,6 +1535,7 @@
         "until": "Quiet until",
         "saving": "Saving",
         "saved": "Saved",
+        "half": "Not saved yet: leave at least two hours when notifications can come. Change the other time too.",
         "failed": "Not saved: {error}. The times above are the ones in force.",
         "unclear": "No answer came back, so this may or may not be saved. Reload the page to see the times in force.",
         "why": {

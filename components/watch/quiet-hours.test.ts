@@ -75,5 +75,9 @@ describe("the quiet hours form", () => {
     expect(unclear).toContain('role="alert"');
     expect(unclear).toContain("may or may not be saved");
     expect(unclear).not.toContain("The times above are the ones in force");
+    const half = draw({ quiet: { from: 9, until: 8 }, saved: "half" });
+    expect(half).toContain('<option value="9" selected="">09:00</option>');
+    expect(half).toContain("Not saved yet: leave at least two hours");
+    expect(half).not.toContain("The times above are the ones in force");
   });
 });

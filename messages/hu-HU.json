@@ -1535,6 +1535,7 @@
         "until": "Csend vége",
         "saving": "Mentés",
         "saved": "Mentve",
+        "half": "Még nincs elmentve: hagyjon legalább két órát, amikor jöhet értesítés. Módosítsa a másik időpontot is.",
         "failed": "Nincs elmentve: {error}. A fenti időpontok érvényesek.",
         "unclear": "Nem érkezett válasz, ezért nem tudni, hogy a módosítás el van-e mentve. Töltse be újra az oldalt, hogy lássa, melyik időpontok érvényesek.",
         "why": {

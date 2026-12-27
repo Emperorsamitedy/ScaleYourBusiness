@@ -1535,6 +1535,7 @@
         "until": "Ruhe bis",
         "saving": "Wird gespeichert",
         "saved": "Gespeichert",
+        "half": "Noch nicht gespeichert: Lassen Sie mindestens zwei Stunden, in denen Benachrichtigungen kommen dürfen. Ändern Sie auch die andere Uhrzeit.",
         "failed": "Nicht gespeichert: {error}. Es gelten die Zeiten oben.",
         "unclear": "Es kam keine Antwort, die Änderung ist vielleicht gespeichert, vielleicht nicht. Laden Sie die Seite neu, um die geltenden Zeiten zu sehen.",
         "why": {
