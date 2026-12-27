@@ -287,8 +287,9 @@
   color: var(--sheet-ink-2);
 }
 
+/* Clear of the bar that stays at the top: a picked draft opens on its first line. */
 .ct-screen .ct-detail {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 76px;
 }
 .ct-screen .ct-detail .cs-head {
   align-items: flex-start;
@@ -332,6 +333,61 @@
 .ct-screen .ct-gap {
   margin-top: 14px;
 }
+
+/* ── the filming sheet (D110): rows and rules, no boxes ── */
+.ct-screen .ct-film {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ct-screen .ct-film section + section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.ct-screen .ct-film h3 {
+  margin: 0 0 6px;
+}
+.ct-screen .ct-film p {
+  margin: 0;
+}
+.ct-screen .ct-film-first {
+  font-weight: 500;
+}
+.ct-screen .ct-film .ct-film-line {
+  margin-top: 6px;
+}
+.ct-screen .ct-film ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-screen .ct-film li {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  gap: 0 8px;
+  padding: 8px 0;
+}
+.ct-screen .ct-film li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+.ct-screen .ct-film-n,
+.ct-screen .ct-film-s {
+  font-family: var(--f-fig);
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-ink-2);
+  white-space: nowrap;
+}
+.ct-screen .ct-film .fold {
+  margin-top: 4px;
+}
+.ct-screen .ct-film-say {
+  max-width: var(--measure);
+  font-size: 18px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
 .ct-screen .ct-from {
   margin: 0;
   padding: 0;
@@ -350,7 +406,20 @@
   font-family: var(--f-mono);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--sheet-ink);
+  /* The surface's own ink: these lines stand on the desk as well as on a card. */
+  color: var(--ink);
+}
+.ct-screen .ct-why a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ct-screen .ct-next {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ct-screen .ct-actions {
   display: flex;
@@ -402,6 +471,15 @@
 }
 .ct-screen .ct-producible li {
   align-items: center;
+}
+.ct-screen .ct-ready {
+  margin: 0 0 20px;
+}
+.ct-screen .ct-ready .ct-producible {
+  margin: 0;
+}
+.ct-screen .ct-ready .ct-producible li:last-child {
+  border-bottom: 0;
 }
 .ct-screen .ct-goal-meta {
   font-family: var(--f-mono);
@@ -541,10 +619,18 @@
   gap: 4px 12px;
   padding: 4px 0;
 }
-.ct-screen .ct-clips li .ct-mono {
+.ct-screen .ct-clips li .ct-clip-name {
   flex: 1 1 160px;
   min-width: 0;
+}
+.ct-screen .ct-clips li .ct-mono {
   word-break: break-all;
+}
+/* A clip's buttons stay together: on the name's line, or on one line under it. */
+.ct-screen .ct-clip-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 .ct-screen .ct-file {
   padding-top: 12px;

@@ -41,6 +41,7 @@ import {
   footageView,
   uploadMode,
 } from "../../../lib/content/footage";
+import { filmSheets } from "../../../lib/content/film";
 import { generationView, isGenerationProposal } from "../../../lib/content/generation";
 import { mediaTargetRefusal, supersededByFootage } from "../../../lib/content/media-item";
 import { isPublishProposal, publishBlocks } from "../../../lib/content/publish";
@@ -86,6 +87,11 @@ function onError(error: unknown): NextResponse {
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
+function isShotListAction(action: unknown): boolean {
+  const shots = (action as { detail?: { shots?: unknown } } | null)?.detail?.shots;
+  return Array.isArray(shots) && shots.length > 0;
+}
+
 export async function GET(): Promise<NextResponse> {
   const access = await resolveAccess();
   const profileId = access?.profile_id ?? null;
@@ -116,6 +122,8 @@ export async function GET(): Promise<NextResponse> {
     }
     return NextResponse.json({
       items,
+      // D110: per drafted shot list, what to film and what the cutting room starts with.
+      film: await filmSheets(profileId, items),
       // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
       context: items.length === 0 ? await postsContext(access.account_id, profileId) : null,
       media: {
@@ -165,14 +173,24 @@ export async function GET(): Promise<NextResponse> {
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
       // P3-23b: each published item's own measured figures and verdict.
-      performance: await postOutcomes(profileId),
+      // TikTok's figures aren't read, so a live TikTok video says nothing rather than "not published".
+      performance: Object.fromEntries(
+        Object.entries(await postOutcomes(profileId)).filter(
+          ([id]) => items.find((i) => i.id === id)?.platform !== "tiktok",
+        ),
+      ),
       // HW-5 (D101): each published video's call under the winner rule, once it has been measured.
       video_calls: Object.fromEntries(
         (await videoVerdicts(profileId))
           .filter((v) => v.age_days !== null)
           .map((v) => [
             v.item_id,
-            { call: v.call, age_days: v.age_days, arithmetic: v.arithmetic },
+            {
+              call: v.call,
+              age_days: v.age_days,
+              arithmetic: v.arithmetic,
+              hook: v.made_from?.hook || null,
+            },
           ]),
       ),
       // P3-54: per item, whether it can run as an ad and where its ad stands.
@@ -185,6 +203,8 @@ export async function GET(): Promise<NextResponse> {
         .map((p) => ({
           id: p.id,
           summary: (p.action as { summary?: string }).summary ?? "content proposal",
+          // D110: a shot list opens as the filming sheet; anything else gets drafted.
+          film: isShotListAction(p.action),
         })),
     });
   } catch (error) {
@@ -247,7 +267,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       const { items, publishing } = await produceFromProposal(body.proposal_id, {
         expectedProfileId: profileId,
       });
-      return NextResponse.json({ produced: items.length, publishing: publishing.created.length });
+      return NextResponse.json({
+        produced: items.length,
+        item_ids: items.map((i) => i.id),
+        publishing: publishing.created.length,
+      });
     }
     if (body.action === "withdraw") {
       // A write to Meta: the same signed-in owner who could have approved it.

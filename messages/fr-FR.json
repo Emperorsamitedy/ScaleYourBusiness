@@ -5928,6 +5928,8 @@
       "aria": "Brouillon {id}",
       "media": "Média · {what}",
       "email": "E-mail",
+      "film": "Ce qu’il faut filmer",
+      "ideas": "Écrire des idées de vidéo pour ceci",
       "caption": "Légende",
       "writtenFrom": "Rédigé à partir de",
       "serves": "Sert : {goal}",
@@ -5981,8 +5983,19 @@
       "shotlist": "Proposer une liste de plans",
       "shotlistDone": "La liste de plans est dans votre file de validation.",
       "ready": "Validé : prêt à être rédigé",
+      "openFilm": "Ouvrir la fiche de tournage",
       "draft": "Le rédiger",
       "drafted": "Rédigé. Chaque élément porte sa mention et ses sources."
+    },
+    "film": {
+      "first": "La première seconde",
+      "onScreen": "À l’écran : « {text} »",
+      "shots": "Plans",
+      "seconds": "{n} s",
+      "turn": "La bascule : {bridge}",
+      "say": "Ce qu’il faut dire",
+      "sayFor": "Ce qu’il faut dire, environ {seconds} s",
+      "ask": "Ce que vous demandez à la fin"
     },
     "mediaPanel": {
       "uploadFailed": "l’envoi n’a pas fonctionné",
@@ -5992,6 +6005,15 @@
       "footage": "Images",
       "remove": "Supprimer",
       "removed": "Clip supprimé.",
+      "clips": {
+        "opens": "La vidéo commence par celui-ci",
+        "up": "Monter",
+        "upOf": "Monter {name}",
+        "down": "Descendre",
+        "downOf": "Descendre {name}",
+        "movedTo": "{name} est maintenant en position {n}.",
+        "fromStart": "Chaque clip est lu depuis son début : commencez à filmer quand l’action est déjà lancée."
+      },
       "render": {
         "queued": "en attente",
         "rendering": "montage",
@@ -6098,6 +6120,7 @@
     },
     "call": {
       "label": "Par rapport à vos vidéos précédentes, jour {day} :",
+      "next": "Écrire la suivante à partir de celle-ci",
       "word": {
         "winner": "GAGNANTE",
         "rework_body": "À RETRAVAILLER",
@@ -6363,7 +6386,7 @@
       "title": "Publicités et vidéos · ScaleX"
     },
     "kicker": "Croissance · Publicités et vidéos",
-    "aside": "Bibliothèque publicitaire de Meta · lecture seule · OBSERVÉ",
+    "slot": "Pour votre calendrier : {day}, {channel}. Ce que vous réalisez ici prendra ce jour-là une fois validé.",
     "loading": "Lecture de votre niche et de vos briefs…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
@@ -6375,11 +6398,7 @@
       "copy": "Un problème est survenu de notre côté. Actualisez la page pour réessayer."
     },
     "headline": {
-      "notSetUp": "La recherche sur votre niche n’est pas encore configurée.",
-      "blocked": "La Bibliothèque publicitaire de Meta ne peut pas afficher les publicités de votre niche.",
-      "briefsNotRead": "{count, plural, =1 {Un brief rédigé} one {# brief rédigé} many {# briefs rédigés} other {# briefs rédigés}} ; je n’ai pas encore lu les publicités de votre niche.",
-      "notRead": "Je n’ai pas encore lu les publicités de votre niche ({noun}).",
-      "notReadBusiness": "Je n’ai pas encore lu les publicités de la niche de votre entreprise.",
+      "next": "De quoi parlera votre prochaine vidéo ?",
       "longest": "{format, select, video {La vidéo} other {La publicité}} de {page} tourne depuis {days, plural, one {# jour} many {# jours} other {# jours}} : le concept le plus durable que j’ai trouvé."
     },
     "running": {
@@ -6417,7 +6436,7 @@
     "niche": {
       "label": "Les publicités les plus durables de la niche",
       "nothingYet": "Rien à lire pour l’instant",
-      "notSetUpNote": "Meta n’ouvre l’API de sa Bibliothèque publicitaire qu’à un compte développeur dont il a confirmé l’identité. Une fois le jeton de ScaleX configuré, cet écran lit les publicités diffusées dans votre niche, en lecture seule.",
+      "notSetUpNote": "Les publicités de votre métier ne peuvent pas encore être lues ici. Vous n’en avez pas besoin pour des idées de vidéo.",
       "blockedNote": "{why} Ce qui est affiché est la dernière lecture.",
       "termsLabel": "Des mots qu’utiliseraient les publicités de votre niche, séparés par des virgules (deux au plus)",
       "termsPlaceholder": "p. ex. mug fait main, cours de poterie",
@@ -6455,29 +6474,32 @@
     },
     "brief": {
       "label": "Brief créatif",
-      "another": "En rédiger un autre",
-      "first": "Rédiger le premier brief",
-      "meta": "Rédigé par Sonnet · chaque partie cite sa source",
       "earlier": "Briefs précédents :",
-      "campaignLabel": "La campagne, dans vos mots",
+      "campaignLabel": "Le sujet, avec vos mots",
       "campaignPlaceholder": "p. ex. Mugs d’automne à offrir",
-      "goalLabel": "Ou l’objectif qu’elle sert",
+      "goalLabel": "Ou l’objectif visé",
       "noGoal": "Aucun objectif particulier",
       "writing": "Rédaction…",
-      "write": "Rédiger un brief",
-      "allowance": "Appels de rédaction de brief restants ce mois-ci : {left} sur {perMonth} ; un brief en demande jusqu’à {attempts}. Je n’écris qu’à partir de ce que vous voyez cité, et je refuse toute ligne qui reprend cinq mots d’affilée de la publicité d’une autre entreprise.",
+      "write": "Écrire des idées de vidéo",
+      "used": "Les idées de ce mois sont utilisées. De nouvelles s’ouvrent le mois prochain.",
       "cardLabel": "Brief créatif · {day}",
       "attempts": "{count, plural, one {# tentative} many {# tentatives} other {# tentatives}}",
       "sources": "Tout ce à partir de quoi ce brief a été rédigé ({count, plural, one {# source} many {# sources} other {# sources}})",
       "who": "À qui il s’adresse",
       "offer": "L’offre",
       "script": "Script · environ {seconds} s",
+      "details": "Script et plans",
       "why": "Pourquoi : {why}",
       "proposing": "Proposition en cours…",
       "make": "Le réaliser",
       "watching": "Observation en cours jusqu’au {day} ; rien n’est proposé avant.",
       "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle devient un élément « à filmer » ; vos images partent en salle de montage.",
-      "opening": "Ouverture : {name}"
+      "opening": "Ouverture : {name}",
+      "first_second": "Première seconde : {frame}",
+      "question": "Question : {question}",
+      "payoff": "Résolu à {seconds} s",
+      "on_screen": "À l’écran : « {text} »",
+      "cta": "Se termine sur : {cta}"
     },
     "trend": {
       "title": "Ou partir d’une tendance",
@@ -6528,16 +6550,17 @@
       "contrarian": "À contre-courant",
       "pov": "POV",
       "silent_demo": "Démo muette",
+      "transformation": "Transformation",
+      "tension": "Suspense",
+      "cold_open": "Ouverture à froid",
       "trend_bridge": "Pont de tendance"
     },
     "video": {
       "label": "VIDÉO IA",
       "title": "Pas encore d’images ? Trois candidates IA",
+      "titleOff": "Vidéo IA",
       "realFirst": "Les vraies images d’abord. Ceci est la solution de repli pour une liste de plans de ce brief qui n’a pas encore d’images. Ce qui est envoyé est construit à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et chaque clip porte la mention générée par IA dès qu’il existe.",
-      "noKey": "La vidéo IA nécessite un accès à l’API Higgsfield, distinct d’un abonnement web Higgsfield : achetez du crédit API, créez une clé dans la console Higgsfield et définissez HIGGSFIELD_API_KEY, HIGGSFIELD_API_SECRET et MEDIA_PROVIDER=higgsfield sur le serveur.",
-      "off": "La vidéo IA n’est pas activée ici. Filmez-la plutôt : les vraies images passent toujours en premier.",
-      "unavailable": "Indisponible : {reason}",
-      "none": "Rien dans ce brief n’a encore besoin d’une vidéo. Faites une liste de plans à partir d’une accroche ci-dessus ; une fois validée, elle apparaît ici.",
+      "off": "La vidéo IA n’est pas encore activée. Filmez vous-même : les vraies images passent de toute façon en premier.",
       "month": "Ce mois-ci : {spent} dépensés en vidéo IA sur un plafond de {cap}.",
       "propose": "Proposer trois vidéos IA (environ {cost})",
       "proposing": "Proposition en cours…",
@@ -12489,11 +12512,11 @@
         "s3": "Validez chaque publication avant qu’elle parte"
       },
       "ads": {
-        "line": "Voyez quelles publicités durent le plus dans votre métier, puis créez les vôtres avec vos photos, vos chiffres et votre ton.",
-        "go": "Voir ce qui marche dans mon métier",
-        "s1": "Lisez les publicités qui durent dans votre métier",
-        "s2": "Donnez à Lex votre ton et vos photos",
-        "s3": "Validez un brief, puis filmez ou faites filmer"
+        "line": "Dites de quoi parle votre prochaine vidéo et recevez des idées, chacune avec un script et une liste de plans.",
+        "go": "Obtenir des idées de vidéo",
+        "s1": "Dites de quoi parle la vidéo",
+        "s2": "Validez l’idée qui vous plaît",
+        "s3": "Filmez avec la fiche de tournage"
       },
       "site": {
         "line": "Lex vérifie votre site comme un client le voit et propose des mots plus clairs. Vous voyez chaque changement avant sa mise en ligne.",

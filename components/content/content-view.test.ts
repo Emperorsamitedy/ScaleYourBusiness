@@ -9,12 +9,16 @@ import {
   type QueueItem,
   adLine,
   aiMediaWord,
+  bodyLabel,
+  isOpenSlot,
   calendarStrip,
   channelStrips,
   contentHeadline,
   formatMinor,
   learnedWords,
   mediaWord,
+  nextSubject,
+  panelKey,
   performanceBars,
   performanceLine,
   publishLine,
@@ -409,5 +413,56 @@ describe("posts that learn — the line that says which of the owner's posts a d
     expect(
       learnedWords({ platform: "instagram", helped: ["a", "b"], backfired: [] }, hungarian),
     ).toBe("Saját Instagram-bejegyzései: 2 a szokásosnál jobban teljesített");
+  });
+});
+
+describe("D110 — what the open item's own text is called", () => {
+  it("a shot list is something to film; a post keeps its caption", () => {
+    expect(bodyLabel("shot_list")).toBe("What to film");
+    expect(bodyLabel("post")).toBe("Caption");
+    expect(bodyLabel("video")).toBe("Caption");
+    expect(bodyLabel("email")).toBe("Email");
+  });
+
+  it("offers video ideas only for a calendar slot that is still empty", () => {
+    const slot = {
+      id: "s-1",
+      kind: "shot_list" as const,
+      status: "drafted" as const,
+      provenance: { item: { focus: "Mugs" } },
+    };
+    const none = { clips: [], render: null };
+    expect(isOpenSlot(slot, none, [])).toBe(true);
+    expect(isOpenSlot(slot, undefined, [])).toBe(true);
+    expect(isOpenSlot(slot, { clips: [{}], render: null }, [])).toBe(false);
+    // Cut already, or an AI clip made from it: the server wouldn't fill it.
+    expect(isOpenSlot(slot, { clips: [], render: { status: "done" } }, [])).toBe(false);
+    expect(isOpenSlot(slot, none, [{ provenance: { made_from: "s-1" } }])).toBe(false);
+    expect(isOpenSlot(slot, none, [{ provenance: { made_from: "s-2" } }])).toBe(true);
+    expect(
+      isOpenSlot({ ...slot, provenance: { ...slot.provenance, brief_id: "b" } }, none, []),
+    ).toBe(false);
+    expect(isOpenSlot({ ...slot, provenance: { ...slot.provenance, shots: [{}] } }, none, [])).toBe(
+      false,
+    );
+    expect(isOpenSlot({ ...slot, kind: "post" }, none, [])).toBe(false);
+    expect(isOpenSlot({ ...slot, provenance: null }, none, [])).toBe(false);
+  });
+
+  it("starts the cutting-room form again when a brief reaches the slot that is open", () => {
+    const film = { caption: "Come and see.", on_screen: "Somebody was here" };
+    const empty = panelKey("s-1", { caption: "", on_screen: "" });
+    expect(panelKey("s-1", film)).not.toBe(empty);
+    // A refresh that changes nothing keeps what the owner typed.
+    expect(panelKey("s-1", { ...film })).toBe(panelKey("s-1", film));
+    expect(panelKey("s-1", null)).not.toBe(panelKey("s-2", null));
+  });
+
+  it("asks for the next video by its hook line, not by the title ScaleX files it under", () => {
+    expect(nextSubject("“You are the mug”: video", "You are the mug")).toBe("You are the mug");
+    expect(nextSubject("“You are the mug”: video", null)).toBe("You are the mug");
+    expect(nextSubject("Mug for instagram: video", null)).toBe("Mug for instagram");
+    expect(nextSubject("Monday offer (video)", undefined)).toBe("Monday offer");
+    expect(nextSubject("A video about clay", null)).toBe("A video about clay");
   });
 });

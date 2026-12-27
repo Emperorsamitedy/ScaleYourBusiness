@@ -14,6 +14,7 @@ export function Fold({
   label = "how",
   summary,
   className,
+  open,
   children,
 }: {
   /** "how" reads "How this works"; "why" reads "Why?"; a string is used as is. */
@@ -21,12 +22,14 @@ export function Fold({
   /** A summary line of the caller's own; wins over `label`. */
   summary?: ReactNode;
   className?: string;
+  /** Starts open: the reader came here for what is inside. */
+  open?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("common.fold");
   const line = summary ?? (label === "how" ? t("how") : label === "why" ? t("why") : label);
   return (
-    <details className={className ? `fold ${className}` : "fold"}>
+    <details className={className ? `fold ${className}` : "fold"} open={open}>
       <summary>{line}</summary>
       <div className="fold-body">{children}</div>
     </details>

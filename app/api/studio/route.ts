@@ -1,13 +1,16 @@
 // The creative studio API — Phase 3 Session K (P3-50, P3-51).
 //
-//   GET  /api/studio                                   the niche's ads, the briefs, the goals
+//   GET  /api/studio?slot=                             the niche's ads, the briefs, the goals,
+//                                                      and the calendar slot it was opened for
 //   POST /api/studio {action:"research", terms?, fresh?}  read Meta's Ad Library (read-only)
 //   POST /api/studio {action:"brief", campaign?, goal_id?} Sonnet writes one brief (capped)
 //   POST /api/studio {action:"trend_brief", trend:{name, format, first_seen, sound}}
 //                                                            D102: a trend-bridge brief (capped, the same way)
 //   POST /api/studio {action:"trending_audio"}             TB-4: what's trending on Instagram now,
 //                                                            read on demand, never stored
-//   POST /api/studio {action:"make", brief_id, hook_index}  a shot-list PROPOSAL from one hook
+//   POST /api/studio {action:"make", brief_id, hook_index, slot_item_id?}  a shot-list PROPOSAL
+//                                                            from one hook, for a calendar's
+//                                                            video slot when one is named
 //   POST /api/studio {action:"propose_video", item_id}       P6-03: a PROPOSAL for three AI video
 //                                                            candidates for a brief's shot list
 //   POST /api/studio {action:"generate_video", proposal_id}  an APPROVED one → three requests
@@ -34,6 +37,7 @@ import {
   writeBrief,
 } from "../../../lib/content/brief";
 import { listGoals } from "../../../lib/content/goals";
+import { openSlot } from "../../../lib/content/slot";
 import { writeTrendBrief } from "../../../lib/content/trend";
 import { trendingSounds } from "../../../lib/content/trending-audio";
 import {
@@ -87,18 +91,19 @@ function onError(error: unknown, accountId: string): NextResponse {
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: NextRequest): Promise<NextResponse> {
   const access = await resolveAccess();
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const now = new Date();
-    const [niche, briefs, goals, spend, watchingUntil, video] = await Promise.all([
+    const [niche, briefs, goals, spend, watchingUntil, video, slot] = await Promise.all([
       nicheView(access.profile_id, now),
       listBriefs(access.profile_id),
       listGoals(access.profile_id),
       briefUsage(access.account_id, now),
       contentWatchUntil(access.profile_id, now),
       studioVideoView(access.profile_id, generationSetup(), now),
+      openSlot(access.profile_id, request.nextUrl.searchParams.get("slot"), now),
     ]);
     return NextResponse.json({
       niche,
@@ -115,6 +120,8 @@ export async function GET(): Promise<NextResponse> {
       watching_until: watchingUntil,
       // P6-03: AI video — the shot lists from briefs, and the candidates to pick from.
       video,
+      // D110: the calendar's video slot the owner came from, while it is still open.
+      slot,
     });
   } catch (error) {
     return onError(error, access.account_id);
@@ -284,6 +291,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         access.profile_id,
         body.brief_id,
         body.hook_index,
+        typeof body.slot_item_id === "string" ? { slotItemId: body.slot_item_id } : {},
       );
       return NextResponse.json({ proposal_id: proposal.id, status: proposal.status });
     }

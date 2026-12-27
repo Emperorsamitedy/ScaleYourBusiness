@@ -19,7 +19,7 @@
 import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
 import { MARGIN_AMOUNT_FIELD } from "../profile/margin";
-import { englishLabel } from "./english-labels";
+import { englishLabel, englishLabels } from "./english-labels";
 import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { readTypedDate } from "../intake/typed-date";
@@ -119,6 +119,34 @@ function codesOf(value: unknown): string[] | null {
   };
   const list = Array.isArray(value) ? value.map(one) : [one(value)];
   return list.length > 0 && list.every((c): c is string => c !== null) ? list : null;
+}
+
+/**
+ * The codes behind a value the fact sheet already put in English: its options'
+ * own words ("A small team", lib/profile/factsheet labelledValue) or a
+ * humanised code. An option's words may hold a comma, so the longest match
+ * goes first. Null as soon as one part is neither.
+ */
+function codesOfText(inputs: readonly RawInput[], text: string): string[] | null {
+  const byWords = new Map<string, string>();
+  for (const input of inputs) {
+    const listed = input.vocabulary_id ? englishLabels()[input.vocabulary_id] : undefined;
+    for (const [code, words] of Object.entries(listed ?? {})) byWords.set(words, code);
+    for (const [code, words] of Object.entries(input.option_labels ?? {})) {
+      if (words.en) byWords.set(words.en.trim(), code);
+    }
+  }
+  const parts = text.split(", ");
+  const codes: string[] = [];
+  for (let i = 0; i < parts.length;) {
+    let end = parts.length;
+    while (end > i && !byWords.has(parts.slice(i, end).join(", "))) end -= 1;
+    const known = byWords.get(parts.slice(i, end).join(", "));
+    if (known === undefined && !CODE_TEXT.test(parts[i]!)) return null;
+    codes.push(known ?? parts[i]!.replace(/ /g, "_"));
+    i = Math.max(end, i + 1);
+  }
+  return codes;
 }
 
 /** An entity field's input, by its full key ("offers.<id>.price_model"). */
@@ -238,12 +266,11 @@ export function factWords(words: BankWords): FactWords {
       if (text === null) return null;
       const date = dateWords(key, text, words.locale);
       if (date !== null) return date;
-      const parts = text.split(", ");
-      if (!parts.every((p) => CODE_TEXT.test(p))) return null;
-      return this.value(
-        key,
-        parts.map((p) => p.replace(/ /g, "_")),
-      );
+      // One field can be asked in several ways ("It is open", "Operating"): each one's words count.
+      const asked = QUESTIONS.filter((q) => q.writes_to === key).map((q) => q.input);
+      const inEntity = entityInputOf(key);
+      const codes = codesOfText(inEntity ? [...asked, inEntity] : asked, text);
+      return codes ? this.value(key, codes) : null;
     },
     field(spine, field) {
       return fieldWords(schemaOf(spine), field);

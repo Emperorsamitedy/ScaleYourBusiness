@@ -26,6 +26,7 @@ import { db } from "../../db";
 import { contentItems } from "../../db/schema";
 import { logSafeError } from "../core/log-safe";
 import type { LimitLlm } from "../proposals/hard-limits";
+import { briefForItem } from "./brief-links";
 import type { MediaOrigin } from "./disclosure";
 import { mediaDisclosureLabel, relabel } from "./disclosure";
 import type { MediaStore } from "./media";
@@ -179,8 +180,10 @@ export async function placeMedia(args: PlaceArgs): Promise<Placed> {
   let created = false;
   if (dest === null) {
     const tp = (target.provenance ?? {}) as Record<string, unknown>;
+    // D110: a clip nobody wrote a caption for takes the one its brief wrote.
     const caption =
       args.caption?.trim() ||
+      (await briefForItem(target.profile_id, tp))?.hook?.caption?.trim() ||
       (target.kind === "post" ? target.body : videoTitle(target).replace(/(?: —|:) video$/, ""));
     const [row] = await db
       .insert(contentItems)

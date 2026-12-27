@@ -176,6 +176,46 @@ describe("P3-53 — the prompt and the label, pure", () => {
     expect(v).toContain("Hook: Three soups, one week.");
     expect(v).toContain("Script: Close on the steam.");
     expect(v).not.toContain("to camera");
+    // D110: the brief's first second leads the hook; a brief without one adds nothing.
+    const opened = buildPrompt({
+      item: shot,
+      media: "video",
+      brief: {
+        hook: "Three soups, one week",
+        script: "The whole twenty seconds of talking.",
+        opening: {
+          first_frame: "A ladle drops into a pot and soup splashes up",
+          question: "What is in that pot?",
+          payoff_at: 2,
+          on_screen_text: "Soup week starts now",
+          cta: "Tap to book a table",
+        },
+      },
+    });
+    expect(opened).toContain(
+      "First frame, already moving: A ladle drops into a pot and soup splashes up. Show the payoff by second 2. Hook: Three soups, one week.",
+    );
+    // A demo is the product's own proof: AI isn't asked to stage it.
+    expect(
+      buildPrompt({
+        item: shot,
+        media: "video",
+        brief: {
+          hook: "Watch it pour",
+          pattern: "silent_demo",
+          opening: {
+            first_frame: "Soup pours in one turn",
+            question: "Does it spill?",
+            payoff_at: 1,
+            on_screen_text: "Watch the lip",
+            cta: "Tap to book",
+          },
+        },
+      }),
+    ).not.toContain("First frame");
+    // A five-second clip is not handed the script of the whole video.
+    expect(opened).not.toContain("Script:");
+    expect(v).not.toContain("First frame");
     expect(
       buildPrompt({ item: post, media: "image", direction: "a bowl of soup, top down" }),
     ).toContain("Subject: a bowl of soup, top down.");

@@ -98,6 +98,8 @@ import { configuredMediaStore } from "./media";
 import type { ContentItemRow } from "./media-item";
 import { hasFootageFor, mediaOf, mediaTargetRefusal, placeMedia } from "./media-item";
 import { mediaDisclosureLabel } from "./disclosure";
+import type { HookOpening, VideoPattern } from "./hooks";
+import { aiFirstFrame } from "./hooks";
 import { ContentError } from "./plan";
 import { assertNotWatching, contentWatchUntil } from "./watch";
 
@@ -119,6 +121,9 @@ export const DIRECTION_MAX = 300;
 export interface BriefInput {
   hook?: string;
   script?: string;
+  /** D110: the hook's first second and pattern (./hooks.ts), when the brief has them. */
+  opening?: HookOpening | null;
+  pattern?: VideoPattern | null;
 }
 
 /* ── is generation set up? ── */
@@ -235,8 +240,17 @@ export function buildPrompt(args: {
   ];
   const hook = args.brief?.hook?.trim();
   const script = args.brief?.script?.trim();
+  // D110: the clip is the hook's first seconds, already moving. The script
+  // belongs to the whole video, so a clip with an opening is not sent it.
+  const frame = args.media === "video" ? aiFirstFrame(args.brief) : null;
+  const payoff = args.brief?.opening?.payoff_at;
+  if (frame) {
+    parts.push(`First frame, already moving: ${wordsOf(frame)}.`);
+    if (payoff !== undefined && payoff <= GENERATED_CLIP_SECONDS)
+      parts.push(`Show the payoff by second ${payoff}.`);
+  }
   if (hook) parts.push(`Hook: ${wordsOf(hook)}.`);
-  if (script) parts.push(`Script: ${wordsOf(script)}`);
+  if (script && !frame) parts.push(`Script: ${wordsOf(script)}`);
   const prompt = parts.join(" ").replace(/\.\.+/g, ".");
   return prompt.length > PROMPT_MAX ? `${prompt.slice(0, PROMPT_MAX - 1)}…` : prompt;
 }

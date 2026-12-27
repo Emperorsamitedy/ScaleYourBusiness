@@ -25,6 +25,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import ffmpegPath from "ffmpeg-static";
 import { path as ffprobePath } from "ffprobe-static";
+import { CAPTION_TOP, layCaption } from "./caption";
 import { disclosureLabel } from "./disclosure";
 
 const run = promisify(execFile);
@@ -215,7 +216,8 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   const started = Date.now();
 
   const musicPath = args.music_track_id ? await licensedTrack(args.music_track_id) : null;
-  const srtPath = args.caption ? await writeCaptionFile(args.output, args.caption) : null;
+  const line = args.caption ? layCaption(args.caption, { w, h }) : null;
+  const srtPath = line ? await writeCaptionFile(args.output, line.text) : null;
 
   // Filter graph: per-cut trim → frame → concat → caption.
   const parts: string[] = [];
@@ -235,8 +237,11 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   parts.push(`${pairs.join("")}concat=n=${n}:v=1:a=1[vcat][acat]`);
   let vchain = "[vcat]null";
   const captioned = srtPath !== null;
-  if (srtPath) {
-    vchain = `[vcat]subtitles='${filterPath(srtPath)}':force_style='Bold=1,Fontsize=16,PrimaryColour=&HFFFFFF&,BackColour=&H80000000&,BorderStyle=4,Alignment=2,MarginV=36'`;
+  if (line && srtPath) {
+    // D110: the line sits in the top third, below the platform's own top bar and
+    // clear of its buttons. In force_style libass reads the OLD alignment
+    // numbers, where 6 is top centre (8 would be the middle of the frame).
+    vchain = `[vcat]subtitles='${filterPath(srtPath)}':force_style='Bold=1,Fontsize=${line.size},PrimaryColour=&HFFFFFF&,BackColour=&H80000000&,BorderStyle=4,Alignment=6,MarginV=${CAPTION_TOP}'`;
   }
   parts.push(`${vchain}[vout]`);
 
@@ -306,15 +311,21 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   return result;
 }
 
-/** A synthetic test clip — pattern + tone, for tests only. */
-export async function makeTestClip(output: string, seconds: number): Promise<void> {
+/** A synthetic test clip — pattern (or one plain colour) + tone, for tests only. */
+export async function makeTestClip(
+  output: string,
+  seconds: number,
+  plainColour?: string,
+): Promise<void> {
   await fs.mkdir(path.dirname(output), { recursive: true });
   await run(bin(), [
     "-y",
     "-f",
     "lavfi",
     "-i",
-    `testsrc2=size=640x480:rate=30:duration=${seconds}`,
+    plainColour
+      ? `color=c=${plainColour}:size=640x480:rate=30:duration=${seconds}`
+      : `testsrc2=size=640x480:rate=30:duration=${seconds}`,
     "-f",
     "lavfi",
     "-i",

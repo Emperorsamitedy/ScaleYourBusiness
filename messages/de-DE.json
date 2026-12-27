@@ -5928,6 +5928,8 @@
       "aria": "Entwurf {id}",
       "media": "Medien · {what}",
       "email": "E-Mail",
+      "film": "Was Sie filmen",
+      "ideas": "Videoideen hierfür schreiben",
       "caption": "Bildunterschrift",
       "writtenFrom": "Geschrieben aus",
       "serves": "Dient dem Ziel: {goal}",
@@ -5981,8 +5983,19 @@
       "shotlist": "Eine Drehliste vorschlagen",
       "shotlistDone": "Die Drehliste liegt in Ihrer Freigabe-Warteschlange.",
       "ready": "Freigegeben: bereit zum Entwerfen",
+      "openFilm": "Drehblatt öffnen",
       "draft": "Entwerfen",
       "drafted": "Entworfen. Jeder Eintrag trägt seine Kennzeichnung und seine Quellen."
+    },
+    "film": {
+      "first": "Die erste Sekunde",
+      "onScreen": "Im Bild: „{text}“",
+      "shots": "Einstellungen",
+      "seconds": "{n} s",
+      "turn": "Die Wendung: {bridge}",
+      "say": "Was Sie sagen",
+      "sayFor": "Was Sie sagen, etwa {seconds} s",
+      "ask": "Darum bitten Sie am Ende"
     },
     "mediaPanel": {
       "uploadFailed": "der Upload hat nicht funktioniert",
@@ -5992,6 +6005,15 @@
       "footage": "Filmmaterial",
       "remove": "Entfernen",
       "removed": "Clip entfernt.",
+      "clips": {
+        "opens": "Damit beginnt das Video",
+        "up": "Nach oben",
+        "upOf": "{name} nach oben",
+        "down": "Nach unten",
+        "downOf": "{name} nach unten",
+        "movedTo": "{name} steht jetzt an Stelle {n}.",
+        "fromStart": "Jeder Clip läuft von Anfang an. Drücken Sie also erst auf Aufnahme, wenn schon etwas in Bewegung ist."
+      },
       "render": {
         "queued": "in der Warteschlange",
         "rendering": "wird geschnitten",
@@ -6098,6 +6120,7 @@
     },
     "call": {
       "label": "Gegen Ihre früheren Videos, Tag {day}:",
+      "next": "Das nächste hieraus schreiben",
       "word": {
         "winner": "GEWINNER",
         "rework_body": "ÜBERARBEITEN",
@@ -6363,7 +6386,7 @@
       "title": "Anzeigen und Videos · ScaleX"
     },
     "kicker": "Wachstum · Anzeigen und Videos",
-    "aside": "Meta-Werbebibliothek · nur lesend · BEOBACHTET",
+    "slot": "Für Ihren Kalender: {day}, {channel}. Was Sie hier umsetzen, kommt nach der Freigabe auf diesen Tag.",
     "loading": "Ihre Nische und Ihre Briefings werden gelesen…",
     "signedOut": {
       "title": "Hier gibt es noch kein Unternehmen.",
@@ -6375,11 +6398,7 @@
       "copy": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu, um es erneut zu versuchen."
     },
     "headline": {
-      "notSetUp": "Die Nischenrecherche ist noch nicht eingerichtet.",
-      "blocked": "Die Meta-Werbebibliothek kann die Anzeigen Ihrer Nische nicht zeigen.",
-      "briefsNotRead": "{count, plural, =1 {Ein Briefing} one {# Briefing} other {# Briefings}} geschrieben; die Anzeigen Ihrer Nische habe ich noch nicht gelesen.",
-      "notRead": "Die Anzeigen in der Nische Ihres Unternehmens ({noun}) habe ich noch nicht gelesen.",
-      "notReadBusiness": "Die Anzeigen in der Nische Ihres Unternehmens habe ich noch nicht gelesen.",
+      "next": "Worum soll es in Ihrem nächsten Video gehen?",
       "longest": "{format, select, video {Das Video} other {Die Anzeige}} von {page} läuft seit {days, plural, one {# Tag} other {# Tagen}}: das am längsten laufende Konzept, das ich gefunden habe."
     },
     "running": {
@@ -6417,7 +6436,7 @@
     "niche": {
       "label": "Die am längsten laufenden Anzeigen der Nische",
       "nothingYet": "Noch nichts zu lesen",
-      "notSetUpNote": "Meta öffnet die API seiner Werbebibliothek nur für ein Entwicklerkonto, dessen Identität es bestätigt hat. Sobald das Token von ScaleX gesetzt ist, liest diese Ansicht die Anzeigen Ihrer Nische, nur lesend.",
+      "notSetUpNote": "Anzeigen aus Ihrer Branche lassen sich hier noch nicht lesen. Für Videoideen brauchen Sie sie nicht.",
       "blockedNote": "{why} Angezeigt wird die letzte Auswertung.",
       "termsLabel": "Wörter, die die Anzeigen Ihrer Nische verwenden würden, durch Kommas getrennt (höchstens zwei)",
       "termsPlaceholder": "z. B. handgemachte Tasse, Töpferkurs",
@@ -6455,29 +6474,32 @@
     },
     "brief": {
       "label": "Kreativ-Briefing",
-      "another": "Ein weiteres schreiben",
-      "first": "Das erste Briefing schreiben",
-      "meta": "Sonnet schreibt es · jeder Teil nennt seine Quelle",
       "earlier": "Frühere Briefings:",
-      "campaignLabel": "Die Kampagne, in Ihren Worten",
+      "campaignLabel": "Worum es geht, in Ihren Worten",
       "campaignPlaceholder": "z. B. Herbsttassen zum Verschenken",
       "goalLabel": "Oder das Ziel, dem es dient",
       "noGoal": "Kein bestimmtes Ziel",
       "writing": "Wird geschrieben…",
-      "write": "Ein Briefing schreiben",
-      "allowance": "Noch {left} von {perMonth} Briefing-Aufrufen in diesem Monat; ein Briefing braucht bis zu {attempts}. Ich schreibe nur aus dem, was Sie zitiert sehen, und verwerfe jede Zeile, die fünf Wörter in Folge aus der Anzeige eines anderen Unternehmens wiederholt.",
+      "write": "Videoideen schreiben",
+      "used": "Die Ideen für diesen Monat sind aufgebraucht. Neue gibt es nächsten Monat.",
       "cardLabel": "Kreativ-Briefing · {day}",
       "attempts": "{count, plural, one {# Versuch} other {# Versuche}}",
       "sources": "Alles, woraus dieses Briefing geschrieben wurde ({count, plural, one {# Quelle} other {# Quellen}})",
       "who": "Für wen es ist",
       "offer": "Das Angebot",
       "script": "Skript · etwa {seconds} s",
+      "details": "Text und Einstellungen",
       "why": "Warum: {why}",
       "proposing": "Wird vorgeschlagen…",
       "make": "Umsetzen",
       "watching": "Beobachtung läuft noch bis {day}; bis dahin wird nichts vorgeschlagen.",
       "makeNote": "Legt diese Drehliste unter „Wartet auf Sie“ ab. Nach der Freigabe wird daraus ein Eintrag „zum Drehen“; Ihr Filmmaterial geht in den Schneideraum.",
-      "opening": "Einstieg: {name}"
+      "opening": "Einstieg: {name}",
+      "first_second": "Erste Sekunde: {frame}",
+      "question": "Fragt: {question}",
+      "payoff": "Auflösung nach {seconds} s",
+      "on_screen": "Auf dem Bild: „{text}“",
+      "cta": "Endet mit: {cta}"
     },
     "trend": {
       "title": "Oder mit einem Trend beginnen",
@@ -6528,16 +6550,17 @@
       "contrarian": "Gegenthese",
       "pov": "POV",
       "silent_demo": "Stumme Vorführung",
+      "transformation": "Verwandlung",
+      "tension": "Spannung",
+      "cold_open": "Kalter Einstieg",
       "trend_bridge": "Trend-Brücke"
     },
     "video": {
       "label": "KI-VIDEO",
       "title": "Noch kein Filmmaterial? Drei KI-Kandidaten",
+      "titleOff": "KI-Video",
       "realFirst": "Echtes Filmmaterial zuerst. Dies ist die Ausweichlösung für eine Drehliste aus diesem Briefing, für die es noch kein Filmmaterial gibt. Was gesendet wird, entsteht aus den Fakten Ihres Profils und dem Briefing, nie aus getippten Worten von irgendwem, und jeder Clip ist vom ersten Moment an als KI-generiert gekennzeichnet.",
-      "noKey": "KI-Video braucht Zugang zur Higgsfield-API, der von einem Higgsfield-Webtarif getrennt ist: Kaufen Sie API-Guthaben, erstellen Sie einen Schlüssel in der Higgsfield-Konsole und setzen Sie HIGGSFIELD_API_KEY, HIGGSFIELD_API_SECRET und MEDIA_PROVIDER=higgsfield auf dem Server.",
-      "off": "KI-Video ist hier nicht eingeschaltet. Drehen Sie es selbst: Echtes Filmmaterial kommt immer zuerst.",
-      "unavailable": "Nicht verfügbar: {reason}",
-      "none": "Aus diesem Briefing braucht noch nichts ein Video. Machen Sie oben aus einem Aufhänger eine Drehliste; sobald sie freigegeben ist, erscheint sie hier.",
+      "off": "KI-Video ist noch nicht eingeschaltet. Drehen Sie selbst: Echtes Filmmaterial kommt ohnehin zuerst.",
       "month": "Diesen Monat: {spent} von der Grenze {cap} für KI-Video ausgegeben.",
       "propose": "Drei KI-Videos vorschlagen (etwa {cost})",
       "proposing": "Wird vorgeschlagen…",
@@ -12489,11 +12512,11 @@
         "s3": "Freigabe für jeden Beitrag, bevor er hinausgeht"
       },
       "ads": {
-        "line": "Sehen Sie, welche Anzeigen in Ihrer Branche am längsten laufen, und erstellen Sie Ihre eigenen aus Ihren Fotos, Ihren Zahlen und Ihrer Stimme.",
-        "go": "Sehen, was in meiner Branche wirkt",
-        "s1": "Lesen Sie die Anzeigen, die in Ihrer Branche laufen",
-        "s2": "Geben Sie Lex Ihre Stimme und Ihre Fotos",
-        "s3": "Freigabe für ein Briefing, dann selbst drehen oder drehen lassen"
+        "line": "Sagen Sie, worum es in Ihrem nächsten Video geht, und Sie bekommen Ideen dafür, jede mit Text und Drehliste.",
+        "go": "Videoideen holen",
+        "s1": "Sagen Sie, worum es im Video geht",
+        "s2": "Freigabe für die Idee, die Ihnen gefällt",
+        "s3": "Drehen Sie nach dem Drehblatt"
       },
       "site": {
         "line": "Lex prüft Ihre Website so, wie ein Kunde sie sieht, und schlägt klarere Worte vor. Sie sehen jede Änderung, bevor sie live geht.",

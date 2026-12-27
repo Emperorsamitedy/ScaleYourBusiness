@@ -5928,6 +5928,8 @@
       "aria": "Piszkozat: {id}",
       "media": "Média · {what}",
       "email": "E-mail",
+      "film": "Mit vegyen fel",
+      "ideas": "Videóötletek ehhez",
       "caption": "Képaláírás",
       "writtenFrom": "Forrásai",
       "serves": "Szolgált cél: {goal}",
@@ -5981,8 +5983,19 @@
       "shotlist": "Felvételi lista javaslata",
       "shotlistDone": "A felvételi lista a jóváhagyási várólistáján van.",
       "ready": "Jóváhagyva: megírásra kész",
+      "openFilm": "A felvételi lap megnyitása",
       "draft": "Megírás",
       "drafted": "Megírva. Minden elem tartalmazza a jelölését és a forrásait."
+    },
+    "film": {
+      "first": "Az első másodperc",
+      "onScreen": "A képen: „{text}”",
+      "shots": "Jelenetek",
+      "seconds": "{n} mp",
+      "turn": "A fordulat: {bridge}",
+      "say": "Mit mondjon",
+      "sayFor": "Mit mondjon, kb. {seconds} mp",
+      "ask": "A végén erre kérje a nézőt"
     },
     "mediaPanel": {
       "uploadFailed": "a feltöltés nem sikerült",
@@ -5992,6 +6005,15 @@
       "footage": "Felvételek",
       "remove": "Eltávolítás",
       "removed": "Klip eltávolítva.",
+      "clips": {
+        "opens": "Ezzel nyit a videó",
+        "up": "Feljebb",
+        "upOf": "{name} feljebb",
+        "down": "Lejjebb",
+        "downOf": "{name} lejjebb",
+        "movedTo": "{name} most a(z) {n}. helyen áll.",
+        "fromStart": "Minden klip az elejétől megy, ezért úgy kezdje a felvételt, hogy a mozgás már tart."
+      },
       "render": {
         "queued": "sorban áll",
         "rendering": "vágás alatt",
@@ -6098,6 +6120,7 @@
     },
     "call": {
       "label": "A korábbi videóihoz képest, {day}. nap:",
+      "next": "A következő megírása ebből",
       "word": {
         "winner": "NYERŐ",
         "rework_body": "ÁTDOLGOZANDÓ",
@@ -6363,8 +6386,8 @@
       "title": "Hirdetések és videók · ScaleX"
     },
     "kicker": "Növekedés · Hirdetések és videók",
-    "aside": "Meta Hirdetéstár · csak olvasás · MEGFIGYELT",
-    "loading": "A piaci rés és a kreatív tervek beolvasása…",
+    "slot": "A naptárába: {day}, {channel}. Amit itt elkészít, jóváhagyás után erre a napra kerül.",
+    "loading": "A szakmája hirdetéseinek és a kreatív terveknek a beolvasása…",
     "signedOut": {
       "title": "Itt még nincs vállalkozás.",
       "copy": "<intake>Kezdje az interjúval</intake>; a stúdió abból dolgozik, amit elmond nekem."
@@ -6375,11 +6398,7 @@
       "copy": "Valami hiba történt nálunk. Frissítse az oldalt, és próbálja újra."
     },
     "headline": {
-      "notSetUp": "A piaci rés kutatása még nincs beállítva.",
-      "blocked": "A Meta Hirdetéstár nem tudja megmutatni a piaci rése hirdetéseit.",
-      "briefsNotRead": "{count, plural, =1 {Egy kreatív terv} one {# kreatív terv} other {# kreatív terv}} elkészült; a piaci rése hirdetéseit még nem olvastam be.",
-      "notRead": "Még nem olvastam be a hirdetéseket a piaci résében ({noun}).",
-      "notReadBusiness": "Még nem olvastam be a vállalkozása piaci résének hirdetéseit.",
+      "next": "Miről szóljon a következő videója?",
       "longest": "{format, select, video {Videó} other {Hirdetés}}, hirdető: {page}; {days, plural, one {# napja fut} other {# napja fut}}; ez a leghosszabb ideje futó koncepció, amit találtam."
     },
     "running": {
@@ -6398,7 +6417,7 @@
       "voice": "SAJÁT SZAVAI",
       "post": "SAJÁT BEJEGYZÉS",
       "competitor": "VERSENYTÁRS",
-      "ad": "PIACI HIRDETÉS",
+      "ad": "SZAKMAI HIRDETÉS",
       "trend": "TREND"
     },
     "notice": {
@@ -6415,11 +6434,11 @@
       "videoStillMaking": "Még készül. Nézzen vissza később: a ScaleX tovább gyűjti őket, legalább naponta egyszer."
     },
     "niche": {
-      "label": "A piaci rés leghosszabb ideje futó hirdetései",
+      "label": "A szakma leghosszabb ideje futó hirdetései",
       "nothingYet": "Még nincs mit beolvasni",
-      "notSetUpNote": "A Meta csak olyan fejlesztői fiók számára nyitja meg a Hirdetéstár API-ját, amelynek a személyazonosságát megerősítette. Amint a ScaleX tokenje be van állítva, ez beolvassa a piaci rése hirdetéseit, csak olvasással.",
+      "notSetUpNote": "A szakmája hirdetéseit itt még nem lehet beolvasni. A videóötletekhez nincs is rájuk szükség.",
       "blockedNote": "{why} A látható adatok a legutóbbi beolvasásból származnak.",
-      "termsLabel": "Szavak, amelyeket a piaci rése hirdetései használnának, vesszővel elválasztva (legfeljebb kettő)",
+      "termsLabel": "Szavak, amelyeket a szakmája hirdetései használnának, vesszővel elválasztva (legfeljebb kettő)",
       "termsPlaceholder": "pl. kézműves bögre, fazekastanfolyam",
       "reading": "Beolvasás…",
       "readAgain": "Újbóli beolvasás",
@@ -6455,29 +6474,32 @@
     },
     "brief": {
       "label": "Kreatív terv",
-      "another": "Újabb megírása",
-      "first": "Az első kreatív terv megírása",
-      "meta": "A Sonnet írja · minden része megnevezi a forrását",
       "earlier": "Korábbi kreatív tervek:",
-      "campaignLabel": "A kampány, saját szavaival",
+      "campaignLabel": "Miről szóljon, a saját szavaival",
       "campaignPlaceholder": "pl. Őszi bögrék ajándékba",
       "goalLabel": "Vagy a cél, amelyet szolgál",
       "noGoal": "Nincs konkrét cél",
       "writing": "Írás…",
-      "write": "Kreatív terv írása",
-      "allowance": "Ebben a hónapban {perMonth} tervírási hívásból {left} maradt; egy kreatív terv legfeljebb ennyit használ: {attempts}. Csak abból írok, amit hivatkozva lát, és elutasítok minden sort, amely egy másik vállalkozás hirdetéséből öt egymást követő szót ismételne.",
+      "write": "Videóötletek írása",
+      "used": "Az e havi ötletek elfogytak. A jövő hónapban újak nyílnak meg.",
       "cardLabel": "Kreatív terv · {day}",
       "attempts": "{count, plural, one {# próbálkozás} other {# próbálkozás}}",
       "sources": "Minden, amiből ez a kreatív terv készült ({count, plural, one {# forrás} other {# forrás}})",
       "who": "Kinek szól",
       "offer": "Az ajánlat",
       "script": "Forgatókönyv · kb. {seconds} mp",
+      "details": "Szöveg és jelenetek",
       "why": "Miért: {why}",
       "proposing": "Javaslattétel…",
       "make": "Elkészítés",
       "watching": "A figyelés még tart, vége: {day}; addig semmit sem javaslok.",
       "makeNote": "Ezt a felvételi listát az Önre vár részbe teszi. Jóváhagyás után „ezt vegye fel” elem lesz belőle; a felvételei a vágószobába kerülnek.",
-      "opening": "Nyitás: {name}"
+      "opening": "Nyitás: {name}",
+      "first_second": "Első másodperc: {frame}",
+      "question": "Kérdés: {question}",
+      "payoff": "Feloldás: {seconds} mp",
+      "on_screen": "A képen: „{text}”",
+      "cta": "Zárás: {cta}"
     },
     "trend": {
       "title": "Vagy induljon egy trendből",
@@ -6528,16 +6550,17 @@
       "contrarian": "Ellenvélemény",
       "pov": "POV",
       "silent_demo": "Néma bemutató",
+      "transformation": "Átalakulás",
+      "tension": "Feszültség",
+      "cold_open": "Váratlan nyitás",
       "trend_bridge": "Trendhíd"
     },
     "video": {
       "label": "MI-VIDEÓ",
       "title": "Még nincs felvétel? Három MI-jelölt",
+      "titleOff": "MI-videó",
       "realFirst": "Elsőként a valódi felvétel. Ez a tartalékmegoldás egy ebből a tervből készült felvételi listához, amelyhez még nincs felvétel. Amit elküldünk, az a profilja tényeiből és a tervből épül fel, soha nem bárki által begépelt szavakból, és minden klip a megszületése pillanatától MI által generáltként van jelölve.",
-      "noKey": "Az MI-videóhoz Higgsfield API-hozzáférés kell, amely független a Higgsfield webes csomagjától: vásároljon API-keretet, hozzon létre kulcsot a Higgsfield konzoljában, és állítsa be a szerveren a HIGGSFIELD_API_KEY, HIGGSFIELD_API_SECRET és MEDIA_PROVIDER=higgsfield értékeket.",
-      "off": "Az MI-videó itt nincs bekapcsolva. Vegye fel inkább: a valódi felvétel mindig az első.",
-      "unavailable": "Nem érhető el: {reason}",
-      "none": "Ebből a tervből még semmihez nem kell videó. Készítsen fent egy horogból felvételi listát; jóváhagyás után itt jelenik meg.",
+      "off": "Az MI-videó még nincs bekapcsolva. Vegye fel saját maga: a valódi felvétel úgyis az első.",
       "month": "Ebben a hónapban: {spent} ment el MI-videóra a(z) {cap} keretből.",
       "propose": "Három MI-videó javaslata (kb. {cost})",
       "proposing": "Javaslat készül…",
@@ -12489,11 +12512,11 @@
         "s3": "Jóváhagyás minden bejegyzésnél, mielőtt kimegy"
       },
       "ads": {
-        "line": "Nézze meg, mely hirdetések futnak a legtovább a szakmájában, majd készítse el a sajátjait a fotóiból, a számaiból és a hangján.",
-        "go": "Mi működik a szakmámban",
-        "s1": "Olvassa el a szakmájában tartósan futó hirdetéseket",
-        "s2": "Adja meg Lexnek a hangját és a fotóit",
-        "s3": "Jóváhagyás egy forgatókönyvre, aztán forgatás vagy megrendelés"
+        "line": "Mondja el, miről szóljon a következő videója, és ötleteket kap hozzá, mindegyiket szöveggel és felvételi listával.",
+        "go": "Kérek videóötleteket",
+        "s1": "Mondja el, miről szóljon a videó",
+        "s2": "Jóváhagyás arra az ötletre, amelyik tetszik",
+        "s3": "Vegye fel a felvételi lap szerint"
       },
       "site": {
         "line": "Lex úgy nézi át a weboldalát, ahogy egy ügyfél látja, és világosabb szavakat javasol. Minden módosítást lát, mielőtt élesbe kerül.",

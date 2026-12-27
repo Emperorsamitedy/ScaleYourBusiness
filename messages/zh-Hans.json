@@ -5928,6 +5928,8 @@
       "aria": "草稿 {id}",
       "media": "媒体 · {what}",
       "email": "邮件",
+      "film": "要拍什么",
+      "ideas": "为此写视频创意",
       "caption": "配文",
       "writtenFrom": "撰写依据",
       "serves": "服务的目标：{goal}",
@@ -5981,8 +5983,19 @@
       "shotlist": "提议一份拍摄清单",
       "shotlistDone": "这份拍摄清单已在您的批准队列中。",
       "ready": "已批准：可以起草",
+      "openFilm": "打开拍摄单",
       "draft": "起草",
       "drafted": "已起草。每一项都附有它的披露说明和来源。"
+    },
+    "film": {
+      "first": "第一秒",
+      "onScreen": "画面文字：“{text}”",
+      "shots": "镜头",
+      "seconds": "{n} 秒",
+      "turn": "转折：{bridge}",
+      "say": "要说的话",
+      "sayFor": "要说的话，约 {seconds} 秒",
+      "ask": "结尾请观众做什么"
     },
     "mediaPanel": {
       "uploadFailed": "上传没有成功",
@@ -5992,6 +6005,15 @@
       "footage": "拍摄素材",
       "remove": "移除",
       "removed": "片段已移除。",
+      "clips": {
+        "opens": "视频从这段开始",
+        "up": "上移",
+        "upOf": "上移 {name}",
+        "down": "下移",
+        "downOf": "下移 {name}",
+        "movedTo": "{name} 现在排第 {n}。",
+        "fromStart": "每段都会从头播放，所以请在动作已经开始时再按下录制。"
+      },
       "render": {
         "queued": "排队中",
         "rendering": "剪辑中",
@@ -6098,6 +6120,7 @@
     },
     "call": {
       "label": "与您以往的视频相比，第 {day} 天：",
+      "next": "以此为基础写下一条",
       "word": {
         "winner": "胜出",
         "rework_body": "需改",
@@ -6363,7 +6386,7 @@
       "title": "广告与视频 · ScaleX"
     },
     "kicker": "增长 · 广告与视频",
-    "aside": "Meta 广告资料库 · 只读 · 已观测",
+    "slot": "用于您的日历：{day}，{channel}。您在这里制作的内容获批准后会放到这一天。",
     "loading": "正在读取您的细分市场和创意简报…",
     "signedOut": {
       "title": "这里还没有企业。",
@@ -6375,11 +6398,7 @@
       "copy": "我们这边出了问题。请刷新页面重试。"
     },
     "headline": {
-      "notSetUp": "细分市场调研尚未设置。",
-      "blocked": "Meta 广告资料库无法显示您所在细分市场的广告。",
-      "briefsNotRead": "已撰写 {count, plural, other {# 份简报}}；我还没有读取您所在细分市场的广告。",
-      "notRead": "我还没有读取您的{noun}所在细分市场的广告。",
-      "notReadBusiness": "我还没有读取您的企业所在细分市场的广告。",
+      "next": "您的下一条视频拍什么？",
       "longest": "{page} 的{format, select, video {视频} other {广告}}已投放 {days, plural, other {# 天}}：这是我找到的投放时间最长的创意。"
     },
     "running": {
@@ -6417,7 +6436,7 @@
     "niche": {
       "label": "细分市场中投放时间最长的广告",
       "nothingYet": "暂时没有可读取的内容",
-      "notSetUpNote": "Meta 只向身份已经过其验证的开发者账户开放广告资料库 API。ScaleX 的令牌设置好后，这里会以只读方式读取您所在细分市场投放的广告。",
+      "notSetUpNote": "这里还不能读取您行业的广告。要视频创意并不需要它们。",
       "blockedNote": "{why} 下面显示的是上一次读取的结果。",
       "termsLabel": "您所在细分市场的广告会用到的词，用逗号分隔（最多两个）",
       "termsPlaceholder": "例如：手工马克杯、陶艺课",
@@ -6455,29 +6474,32 @@
     },
     "brief": {
       "label": "创意简报",
-      "another": "再写一份",
-      "first": "撰写第一份简报",
-      "meta": "由 Sonnet 撰写 · 每一部分都注明来源",
       "earlier": "之前的简报：",
-      "campaignLabel": "这次营销活动，用您自己的话说",
+      "campaignLabel": "用您的话说说主题",
       "campaignPlaceholder": "例如：适合送礼的秋季马克杯",
       "goalLabel": "或它所服务的目标",
       "noGoal": "没有特定目标",
       "writing": "正在撰写…",
-      "write": "撰写简报",
-      "allowance": "本月还剩 {left} 次简报撰写调用，共 {perMonth} 次；一份简报最多需要 {attempts}。我只根据您看到的引用内容撰写，并会拒绝任何与其他企业广告连续五个词相同的句子。",
+      "write": "写视频创意",
+      "used": "本月的创意已用完。下个月会有新的。",
       "cardLabel": "创意简报 · {day}",
       "attempts": "{count, plural, other {# 次尝试}}",
       "sources": "撰写这份简报所依据的全部内容（{count, plural, other {# 个来源}}）",
       "who": "面向谁",
       "offer": "优惠",
       "script": "脚本 · 约 {seconds} 秒",
+      "details": "台词和镜头",
       "why": "原因：{why}",
       "proposing": "正在提议…",
       "make": "制作这个",
       "watching": "观察将持续到 {day}；在此之前不会提议任何内容。",
       "makeNote": "把这份拍摄清单放入“等待您处理”。批准后，它会成为一项“拍摄这个”任务；您拍摄的素材会进入剪辑室。",
-      "opening": "开场：{name}"
+      "opening": "开场：{name}",
+      "first_second": "第一秒：{frame}",
+      "question": "提出的问题：{question}",
+      "payoff": "{seconds} 秒内揭晓",
+      "on_screen": "屏幕文字：“{text}”",
+      "cta": "结尾行动：{cta}"
     },
     "trend": {
       "title": "或者从一个趋势开始",
@@ -6528,16 +6550,17 @@
       "contrarian": "唱反调",
       "pov": "第一视角",
       "silent_demo": "无声演示",
+      "transformation": "转变",
+      "tension": "悬念",
+      "cold_open": "冷开场",
       "trend_bridge": "趋势桥接"
     },
     "video": {
       "label": "AI 视频",
       "title": "还没有素材？三个 AI 候选",
+      "titleOff": "AI 视频",
       "realFirst": "真实素材优先。这是为本简报中尚无素材的拍摄清单准备的备选方案。发送的内容由您资料中的事实和简报构成，绝不来自任何人输入的文字；每个片段从生成的那一刻起就标注为 AI 生成。",
-      "noKey": "AI 视频需要 Higgsfield API 访问权限，它与 Higgsfield 网页套餐是分开的：购买 API 额度，在 Higgsfield 控制台创建密钥，并在服务器上设置 HIGGSFIELD_API_KEY、HIGGSFIELD_API_SECRET 和 MEDIA_PROVIDER=higgsfield。",
-      "off": "这里尚未开启 AI 视频。请自己拍摄：真实素材永远优先。",
-      "unavailable": "不可用：{reason}",
-      "none": "本简报中还没有需要视频的内容。请先在上方用一个开场钩子制作拍摄清单；批准后会显示在这里。",
+      "off": "AI 视频尚未开启。请自己拍摄：真实素材本来就优先。",
       "month": "本月：AI 视频已花费 {spent}，上限为 {cap}。",
       "propose": "提议三个 AI 视频（约 {cost}）",
       "proposing": "正在提议…",
@@ -12489,11 +12512,11 @@
         "s3": "每条帖子发出前由您批准"
       },
       "ads": {
-        "line": "看看您所在行业中哪些广告投放最久，然后用您的照片、数据和语气制作自己的广告。",
-        "go": "看看我的行业里什么有效",
-        "s1": "阅读您行业中长期投放的广告",
-        "s2": "把您的语气和照片交给 Lex",
-        "s3": "批准一份简报，然后自己拍摄或委托制作"
+        "line": "说说下一条视频拍什么，就能得到创意，每条都有台词和拍摄清单。",
+        "go": "获取视频创意",
+        "s1": "说说视频拍什么",
+        "s2": "批准您喜欢的创意",
+        "s3": "按拍摄单拍摄"
       },
       "site": {
         "line": "Lex 以客户的视角检查您的网站，并建议更清楚的文字。每项更改上线前您都会先看到。",

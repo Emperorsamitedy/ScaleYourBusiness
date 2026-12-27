@@ -1,6 +1,6 @@
 /* Grow · Creative studio — P3-50/51, on the sheet system (app/sheet.css):
-   the niche's longest-running ads with their caveats, then the brief with
-   its citations. Square corners, rules for separation, no icons; cobalt
+   the brief with its citations, then the trade's longest-running ads with
+   their caveats. Square corners, rules for separation, no icons; cobalt
    never appears here because nothing on this screen runs on its own. */
 
 .st-screen a:not(.act) {
@@ -17,6 +17,9 @@
   margin: 0;
   max-width: var(--measure);
   font-size: 13.5px;
+}
+.st-screen .st-slot {
+  margin-bottom: 14px;
 }
 .st-note {
   margin: 10px 0 0;
@@ -204,6 +207,20 @@
   font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
+}
+.st-details .fold-body,
+.st-trend .fold-body {
+  color: var(--sheet-ink);
+}
+.fold.st-details {
+  margin: 10px 0 14px;
+}
+.st-trend {
+  max-width: none;
+  margin-top: 14px;
+}
+.st-spoken {
+  font-weight: 600;
 }
 .st-script {
   margin: 10px 0;

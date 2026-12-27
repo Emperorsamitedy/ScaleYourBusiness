@@ -5928,6 +5928,8 @@
       "aria": "Draft {id}",
       "media": "Media · {what}",
       "email": "Email",
+      "film": "What to film",
+      "ideas": "Write video ideas for this",
       "caption": "Caption",
       "writtenFrom": "Written from",
       "serves": "Serves: {goal}",
@@ -5981,8 +5983,19 @@
       "shotlist": "Propose a shot list",
       "shotlistDone": "The shot list is in your approval queue.",
       "ready": "Approved: ready to draft",
+      "openFilm": "Open the filming sheet",
       "draft": "Draft it",
       "drafted": "Drafted. Every item carries its disclosure and its sources."
+    },
+    "film": {
+      "first": "The first second",
+      "onScreen": "On screen: “{text}”",
+      "shots": "Shots",
+      "seconds": "{n} s",
+      "turn": "The turn: {bridge}",
+      "say": "What to say",
+      "sayFor": "What to say, about {seconds} s",
+      "ask": "Ask for this at the end"
     },
     "mediaPanel": {
       "uploadFailed": "the upload didn't work",
@@ -5992,6 +6005,15 @@
       "footage": "Footage",
       "remove": "Remove",
       "removed": "Clip removed.",
+      "clips": {
+        "opens": "Opens the video",
+        "up": "Move up",
+        "upOf": "Move {name} up",
+        "down": "Move down",
+        "downOf": "Move {name} down",
+        "movedTo": "{name} is now number {n}.",
+        "fromStart": "Each clip plays from its beginning, so start filming with the action already happening."
+      },
       "render": {
         "queued": "queued",
         "rendering": "cutting",
@@ -6098,6 +6120,7 @@
     },
     "call": {
       "label": "Against your earlier videos, day {day}:",
+      "next": "Write the next one from this",
       "word": {
         "winner": "WINNER",
         "rework_body": "REWORK",
@@ -6363,7 +6386,7 @@
       "title": "Ads and videos · ScaleX"
     },
     "kicker": "Grow · Ads and videos",
-    "aside": "Meta Ad Library · read-only · OBSERVED",
+    "slot": "For your calendar: {day}, {channel}. Once approved, what you make here takes that slot.",
     "loading": "Reading your niche and your briefs…",
     "signedOut": {
       "title": "There's no business here yet.",
@@ -6375,11 +6398,7 @@
       "copy": "Something went wrong on our side. Refresh to try again."
     },
     "headline": {
-      "notSetUp": "Niche research isn't set up yet.",
-      "blocked": "Meta's Ad Library can't show your niche's ads.",
-      "briefsNotRead": "{count, plural, =1 {One brief} one {# brief} other {# briefs}} written; I haven't read your niche's ads yet.",
-      "notRead": "I haven't read the ads in your {noun}'s niche yet.",
-      "notReadBusiness": "I haven't read the ads in your business's niche yet.",
+      "next": "What should your next video be about?",
       "longest": "{page}'s {format, select, video {video} other {ad}} has run {days, plural, one {# day} other {# days}}: the longest-running concept I found."
     },
     "running": {
@@ -6417,7 +6436,7 @@
     "niche": {
       "label": "The niche's longest-running ads",
       "nothingYet": "Nothing to read yet",
-      "notSetUpNote": "Meta opens its Ad Library API only to a developer account whose identity it has confirmed. Once ScaleX’s token is set, this reads the ads your niche runs, read-only.",
+      "notSetUpNote": "Ads from your trade can’t be read here yet. You don’t need them to get video ideas.",
       "blockedNote": "{why} What is shown is the last read.",
       "termsLabel": "Words your niche’s ads would use, comma-separated (two at most)",
       "termsPlaceholder": "e.g. handmade mug, pottery class",
@@ -6455,29 +6474,32 @@
     },
     "brief": {
       "label": "Creative brief",
-      "another": "Write another",
-      "first": "Write the first brief",
-      "meta": "Sonnet writes it · every part cites its source",
       "earlier": "Earlier briefs:",
-      "campaignLabel": "The campaign, in your words",
+      "campaignLabel": "What it’s about, in your words",
       "campaignPlaceholder": "e.g. Autumn mugs for gifting",
       "goalLabel": "Or the goal it serves",
       "noGoal": "No particular goal",
       "writing": "Writing…",
-      "write": "Write a brief",
-      "allowance": "{left} of {perMonth} brief-writing calls left this month; one brief takes up to {attempts}. I write only from what you see cited, and refuse any line that repeats five words in a row from another business’s ad.",
+      "write": "Write video ideas",
+      "used": "This month’s ideas are used. New ones open next month.",
       "cardLabel": "Creative brief · {day}",
       "attempts": "{count, plural, one {# attempt} other {# attempts}}",
       "sources": "Everything this brief was written from ({count, plural, one {# source} other {# sources}})",
       "who": "Who it’s for",
       "offer": "The offer",
       "script": "Script · about {seconds} s",
+      "details": "Script and shots",
       "why": "Why: {why}",
       "proposing": "Proposing…",
       "make": "Make this",
       "watching": "Still watching until {day}; nothing is proposed before then.",
       "makeNote": "Puts this shot list in Waiting for you. Approved, it becomes a “film this” item; your footage goes to the cutting room.",
-      "opening": "Opening: {name}"
+      "opening": "Opening: {name}",
+      "first_second": "First second: {frame}",
+      "question": "Asks: {question}",
+      "payoff": "Pays off at {seconds} s",
+      "on_screen": "On screen: “{text}”",
+      "cta": "Ends on: {cta}"
     },
     "trend": {
       "title": "Or start from a trend",
@@ -6528,16 +6550,17 @@
       "contrarian": "Contrarian",
       "pov": "POV",
       "silent_demo": "Silent demo",
+      "transformation": "Transformation",
+      "tension": "Tension",
+      "cold_open": "Cold open",
       "trend_bridge": "Trend bridge"
     },
     "video": {
       "label": "AI VIDEO",
       "title": "No footage yet? Three AI candidates",
+      "titleOff": "AI video",
       "realFirst": "Real footage first. This is the fallback for a shot list from this brief that has no footage yet. What is sent is built from your profile facts and the brief, never from anyone’s typed words, and every clip is labelled as AI-generated from the moment it exists.",
-      "noKey": "AI video needs Higgsfield API access, which is separate from a Higgsfield web plan: buy API credit, create a key in Higgsfield’s console, and set HIGGSFIELD_API_KEY, HIGGSFIELD_API_SECRET and MEDIA_PROVIDER=higgsfield on the server.",
-      "off": "AI video isn’t switched on here. Film it instead: real footage always comes first.",
-      "unavailable": "Not available: {reason}",
-      "none": "Nothing from this brief needs a video yet. Make a shot list from a hook above; once it’s approved, it shows here.",
+      "off": "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
       "month": "This month: {spent} of the {cap} cap spent on AI video.",
       "propose": "Propose three AI videos (about {cost})",
       "proposing": "Proposing…",
@@ -12489,11 +12512,11 @@
         "s3": "Approve each post before it goes out"
       },
       "ads": {
-        "line": "See which ads last longest in your trade, then make your own from your photos, your figures and your voice.",
-        "go": "See what works in my trade",
-        "s1": "Read the ads that last in your trade",
-        "s2": "Give Lex your voice and your photos",
-        "s3": "Approve a brief, then film it or have it made"
+        "line": "Say what your next video is about and get ideas for it, each with a script and a shot list.",
+        "go": "Get video ideas",
+        "s1": "Say what your video is about",
+        "s2": "Approve the idea you like",
+        "s3": "Film it from the filming sheet"
       },
       "site": {
         "line": "Lex checks your website the way a customer sees it and suggests clearer words. You see each change before it goes live.",

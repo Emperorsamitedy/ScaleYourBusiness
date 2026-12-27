@@ -234,6 +234,42 @@ describe("P3-15 — the calendar proposal", () => {
     expect(await contentQueue(s.profile_id)).toHaveLength(0); // nothing drafted yet
   });
 
+  it("D110: takes turns on what the owner's answers support, so no two posts or emails are the same", async () => {
+    const s = await business();
+    for (const type of ["website", "email"]) {
+      const [ch] = await db
+        .insert(channels)
+        .values({ profile_id: s.profile_id })
+        .returning({ id: channels.id });
+      await owner(s.profile_id, `channels.${ch!.id}.type`, type);
+    }
+    type Item = { format: string; brief: string; evidence: string[] };
+    const written = async () => {
+      const p = await proposeContentPlan(s.profile_id, { weeks: 2, limitLlm: limitsLlm });
+      await db.delete(proposals).where(eq(proposals.id, p.id));
+      return (p.action as { detail: { items: Item[] } }).detail.items.filter(
+        (i) => i.format !== "short_video",
+      );
+    };
+    // With no such fact, today's sentence stays, on every slot.
+    const plain = await written();
+    expect(plain).toHaveLength(4);
+    expect(new Set(plain.filter((i) => i.format === "post").map((i) => i.brief))).toEqual(
+      new Set(["A post about Ember Candle, in the owner's voice."]),
+    );
+
+    await owner(s.profile_id, "customers.main_problem_solved", "The flat smells of the dog.");
+    await owner(s.profile_id, "customers.objections", "They think candles give headaches.");
+    await owner(s.profile_id, "positioning.differentiator", "We smoke the wax over real logs.");
+    const items = await written();
+    expect(new Set(items.map((i) => i.brief)).size).toBe(4);
+    const problem = items.find((i) => i.brief.includes("The flat smells of the dog."))!;
+    expect(problem.evidence).toContain("customers.main_problem_solved");
+    expect(items.find((i) => i.brief.includes("headaches"))!.evidence).toContain(
+      "customers.objections",
+    );
+  });
+
   it("a profile with no plannable channels is a 422, not an invented calendar", async () => {
     const bare = await bootstrapIntake();
     created.push(bare);

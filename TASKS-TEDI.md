@@ -139,7 +139,7 @@ To know when picking this up:
 
 ## Marketing
 
-- [~] 68. The marketing part high quality and smart
+- [x] 68. The marketing part high quality and smart
 - [x] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
 - [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
 

@@ -28,6 +28,9 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
       transition: null,
       bridge: null,
       hook: "Your first bowl, in one afternoon",
+      idea: null,
+      caption: null,
+      opening: null,
       script: "Script one.",
       seconds: 20,
       cites: [],
@@ -40,6 +43,9 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
       transition: null,
       bridge: null,
       hook: "Date night, but muddy",
+      idea: null,
+      caption: null,
+      opening: null,
       script: "Script two.",
       seconds: 15,
       cites: [],
@@ -64,6 +70,8 @@ describe("Session K — an item's creative brief reaches the fallback and the ad
     const withHook: ItemBrief = { brief: b, hook: b.hooks[1]! };
     expect(briefInputOf(withHook)).toEqual({
       hook: "Date night, but muddy",
+      opening: null,
+      pattern: null,
       script: "Script two.",
     });
     expect(briefInputOf({ brief: b, hook: null })).toBeNull();

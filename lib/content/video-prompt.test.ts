@@ -8,6 +8,7 @@ import { screenPrompt } from "./generate/guard";
 import type { VideoFact } from "./video-prompt";
 import {
   CANDIDATES_PER_BRIEF,
+  OPENING_ANGLES,
   SHOT_ANGLES,
   VIDEO_FACT_KEYS,
   VIDEO_FACT_SOURCES,
@@ -55,6 +56,39 @@ describe("P6-03 — the video prompt (rule 33)", () => {
       // The likeness and brand screen lets ordinary facts through.
       expect(screenPrompt(p)).toEqual({ ok: true });
     });
+  });
+
+  it("D110: opens all three clips on the brief's first frame, from three cameras", () => {
+    const opening = {
+      first_frame: "A thumb slides down a mug handle and drops into a dent",
+      question: "Whose thumb was that?",
+      payoff_at: 2,
+      on_screen_text: "Somebody was here before you",
+      cta: "Comment which hand",
+    };
+    const hook = { hook: "There is a thumbprint in it", pattern: "problem" as const, opening };
+    const prompts = buildVideoPrompts({ facts, hook })!;
+    expect(new Set(prompts).size).toBe(3);
+    prompts.forEach((p, i) => {
+      expect(p).toContain(opening.first_frame);
+      expect(p).toContain(OPENING_ANGLES[i]);
+      expect(p).toContain("Hands at most, no faces");
+      expect(p).not.toContain(SHOT_ANGLES[i]);
+      expect(screenPrompt(p)).toEqual({ ok: true });
+    });
+    // AI never stages the product's own proof: a demo, a result, a before-and-after.
+    for (const pattern of ["silent_demo", "result_first", "transformation"] as const) {
+      const proof = buildVideoPrompts({ facts, hook: { ...hook, pattern } })!;
+      proof.forEach((p, i) => {
+        expect(p).toContain(SHOT_ANGLES[i]);
+        expect(p).not.toContain(opening.first_frame);
+      });
+    }
+    // From the owner's photo, nothing may change: the photo is the first frame.
+    const photo = buildVideoPrompts({ facts, hook, photo: { description: "A mug" } })!;
+    photo.forEach((p) => expect(p).not.toContain(opening.first_frame));
+    expect(photo[0]).toContain("already moving in towards the product in the photo");
+    expect(photo[0]).toContain("add nothing and remove nothing");
   });
 
   it("uses only allowed keys from sources the owner stands behind", () => {

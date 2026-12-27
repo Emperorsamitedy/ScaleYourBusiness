@@ -3,13 +3,15 @@
 // measured videos → their calls → what the next brief must build on.
 
 import "dotenv/config";
-import { inArray } from "drizzle-orm";
+import { inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import { contentItems, creativeBriefs } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import type { BriefSource } from "./brief";
-import { checkBrief, renderBriefPrompt, usableAvoid } from "./brief";
+import { checkBrief, gatherBriefSources, renderBriefPrompt, usableAvoid } from "./brief";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { POTTERY, POTTERY_HOOKS, answerFrom } from "./brief-fixture";
 import { HOOK_PATTERN_IDS } from "./hooks";
 import { borrowedIndex } from "./overlap";
 import {
@@ -22,13 +24,14 @@ import {
 import type { VideoFigures, VideoVerdict } from "./winners";
 import {
   WINNER_RULE,
-  hookLessons,
   judgeVideo,
   lessonsFrom,
   quantile,
+  recentCalls,
   videoVerdicts,
 } from "./winners";
 
+const noLimits: LimitLlm = async () => ({ text: JSON.stringify({ limits: [] }), calls: [] });
 const briefIds: string[] = [];
 afterAll(async () => {
   if (briefIds.length > 0)
@@ -38,29 +41,19 @@ afterAll(async () => {
 
 /* ── the brief's patterns ── */
 
-const SCRIPT =
-  "This is the mug I reach for every morning, and I made it. Watch the handle go on by thumb, the glaze go in, the kiln door open. Each one comes out a little different, which is the point. Pick yours from the studio this week.";
 const SOURCES: BriefSource[] = [
   { id: "F1", kind: "fact", ref: "offers.x.name", text: "offers.x.name = Mug" },
   { id: "F2", kind: "fact", ref: "customers.demographics", text: "customers.demographics = cooks" },
 ];
 const NONE = borrowedIndex([]);
-const shots = [
-  { shot: "Hands on clay.", why: "Process.", cites: ["F1"] },
-  { shot: "Kiln door.", why: "Reveal.", cites: ["F1"] },
-  { shot: "Mug on a table.", why: "Use.", cites: ["F1"] },
-];
-const brief = (patterns: (string | undefined)[]) => ({
-  audience: { text: "Cooks.", cites: ["F2"] },
-  offer: { text: "The mug.", cites: ["F1"] },
-  hooks: patterns.map((pattern, n) => ({
-    ...(pattern === undefined ? {} : { pattern }),
-    hook: `Hook ${n + 1}`,
-    script: SCRIPT,
-    cites: ["F1"],
-    shots,
-  })),
-});
+const brief = (patterns: (string | undefined)[]) => {
+  const answer = answerFrom(POTTERY_HOOKS.slice(0, patterns.length), POTTERY, {
+    audience: "F2",
+    offer: "F1",
+    hook: ["F1"],
+  });
+  return { ...answer, hooks: answer.hooks.map((h, i) => ({ ...h, pattern: patterns[i] })) };
+};
 const reasonsOf = (out: ReturnType<typeof checkBrief>) => (out.ok ? [] : out.reasons);
 
 describe("D101 — every hook names a different opening", () => {
@@ -92,8 +85,8 @@ describe("D101 — every hook names a different opening", () => {
         checkBrief(brief(["problem", "contrarian", "silent_demo"]), SOURCES, NONE, [], lessons),
       ),
     ).toEqual([
-      'hook 2 opens with "contrarian", which your own videos dropped: use another pattern',
       'no hook builds on what won before: at least one opens with "pov"',
+      'hook 2 opens with "contrarian", which your own videos dropped: use another pattern',
     ]);
     expect(
       checkBrief(brief(["problem", "pov", "silent_demo"]), SOURCES, NONE, [], lessons).ok,
@@ -101,7 +94,12 @@ describe("D101 — every hook names a different opening", () => {
   });
 
   it("never drops so many patterns that a brief can't be written", () => {
-    const lessons = { prefer: [], avoid: ["problem", "pov", "contrarian"] as const, lines: [] };
+    // D110: eight openings now; dropping six would leave two, fewer than a brief's three hooks.
+    const lessons = {
+      prefer: [],
+      avoid: ["problem", "pov", "contrarian", "silent_demo", "tension", "cold_open"] as const,
+      lines: [],
+    };
     expect(usableAvoid({ ...lessons, avoid: [...lessons.avoid] })).toEqual([]);
     expect(usableAvoid({ prefer: [], avoid: ["pov"], lines: [] })).toEqual(["pov"]);
   });
@@ -189,31 +187,94 @@ describe("D101 — the winner rule, against the business's own earlier videos", 
     expect(fallback.arithmetic).toContain("interactions per person reached 1.0%");
   });
 
-  it("turns calls into lessons per pattern: a winner to build on, a pattern dropped twice to leave out", () => {
-    const v = (pattern: VideoVerdict["pattern"], call: VideoVerdict["call"]): VideoVerdict => ({
-      item_id: crypto.randomUUID(),
-      platform: "instagram",
-      published_at: "2026-12-01",
-      age_days: 7,
-      call,
-      arithmetic: "",
-      pattern,
-    });
-    const lessons = lessonsFrom([
-      v("pov", "winner"),
-      v("pov", "drop"),
-      v("contrarian", "drop"),
-      v("contrarian", "drop"),
-      v("problem", "drop"),
-      v("silent_demo", "too_early"),
-      v(null, "winner"),
+  const NOW = new Date("2026-12-20T09:00:00.000Z");
+  const v = (
+    pattern: VideoVerdict["pattern"],
+    call: VideoVerdict["call"],
+    over: Partial<VideoVerdict> = {},
+  ): VideoVerdict => ({
+    item_id: crypto.randomUUID(),
+    platform: "instagram",
+    published_at: "2026-12-01T10:00:00.000Z",
+    age_days: 7,
+    call,
+    arithmetic: "",
+    pattern,
+    ...over,
+  });
+
+  it("D110: enforces a pattern from two winners, and only while it wins more than it is dropped", () => {
+    const of = (...calls: VideoVerdict["call"][]) =>
+      lessonsFrom(
+        calls.map((c) => v("pov", c)),
+        NOW,
+      ).prefer;
+    expect(of("winner")).toEqual([]);
+    expect(of("winner", "winner")).toEqual(["pov"]);
+    expect(of("winner", "winner", "drop", "drop")).toEqual([]);
+  });
+
+  it("D110: says one winner is one result, and names no figure as interactions", () => {
+    const lines = lessonsFrom([v("pov", "winner"), v("pov", "ordinary")], NOW).lines;
+    expect(lines.map((l) => l.text)).toEqual([
+      'Your videos that opened with a "POV" hook: 2 judged, 1 winner (each against your own earlier videos at the same age, on how far it travelled and how people reacted). One result so far, worth another try',
     ]);
-    expect(lessons.prefer).toEqual(["pov"]);
-    expect(lessons.avoid).toEqual(["contrarian"]);
-    expect(lessons.lines.map((l) => l.pattern).sort()).toEqual(["contrarian", "pov", "problem"]);
-    expect(lessons.lines.find((l) => l.pattern === "pov")!.text).toBe(
-      'Your videos that opened with a "POV" hook: 2 judged, 1 winner, 1 dropped (each against your own earlier videos at the same age, on reach and on interactions per person reached)',
+    expect(lessonsFrom([v("pov", "winner"), v("pov", "winner")], NOW).lines[0]!.text).not.toMatch(
+      /worth another try/,
     );
+    // Beside a drop it would argue against the rule that leaves the pattern out.
+    expect(
+      lessonsFrom([v("pov", "winner"), v("pov", "drop"), v("pov", "drop")], NOW).lines[0]!.text,
+    ).toMatch(/1 winner, 2 dropped .*reacted\)$/);
+  });
+
+  it("D110: leaves a pattern out while two of its last three were dropped, and lets it back after 60 days", () => {
+    const of = (list: VideoVerdict[]) => lessonsFrom(list, NOW).avoid;
+    const at = (day: string) => ({ published_at: `${day}T10:00:00.000Z` });
+    expect(of([v("contrarian", "drop"), v("contrarian", "drop")])).toEqual(["contrarian"]);
+    expect(of([v("contrarian", "drop")])).toEqual([]);
+    // Judged on day 7: 14 October + 7 is 60 days before 20 December; the day before it is not.
+    expect(
+      of([v("contrarian", "drop", at("2026-10-14")), v("contrarian", "drop", at("2026-10-14"))]),
+    ).toEqual(["contrarian"]);
+    expect(
+      of([v("contrarian", "drop", at("2026-10-13")), v("contrarian", "drop", at("2026-10-13"))]),
+    ).toEqual([]);
+    // A winner among the last three keeps it; two older drops behind three newer ones don't count.
+    expect(
+      of([
+        v("contrarian", "drop", at("2026-12-01")),
+        v("contrarian", "drop", at("2026-12-02")),
+        v("contrarian", "winner", at("2026-12-03")),
+      ]),
+    ).toEqual([]);
+    expect(
+      of([
+        v("contrarian", "drop", at("2026-12-01")),
+        v("contrarian", "drop", at("2026-12-02")),
+        v("contrarian", "ordinary", at("2026-12-03")),
+        v("contrarian", "ordinary", at("2026-12-04")),
+        v("contrarian", "ordinary", at("2026-12-05")),
+      ]),
+    ).toEqual([]);
+  });
+
+  it("D110: names the latest videos with a call to act on, newest first, three at most", () => {
+    const made = (hook: string, day: string) => ({
+      made_from: { brief_id: "b", hook_index: 0, hook },
+      published_at: `${day}T10:00:00.000Z`,
+    });
+    const list = [
+      v("pov", "winner", made("old", "2026-09-01")),
+      v("pov", "winner", made("one", "2026-12-01")),
+      v("pov", "drop", made("two", "2026-12-02")),
+      v("pov", "ordinary", made("usual", "2026-12-03")),
+      v("pov", "rework_hook", made("three", "2026-12-04")),
+      v("pov", "rework_body", made("four", "2026-12-05")),
+      v("pov", "winner"), // made without a brief: no hook line to name
+    ];
+    expect(recentCalls(list, NOW).map((x) => x.made_from!.hook)).toEqual(["four", "three", "two"]);
+    expect(recentCalls([v("pov", "too_early", made("x", "2026-12-05"))], NOW)).toEqual([]);
   });
 });
 
@@ -235,7 +296,7 @@ describe("D102 — the 50/50 split", () => {
       v("problem", "drop"),
       v(null, "too_early"),
     ]);
-    expect(lessons.prefer).toEqual(["trend_bridge"]);
+    expect(lessons.prefer).toEqual([]); // one winner is one result
     expect(lessons.lines.at(-1)).toEqual({
       pattern: null,
       text: "The split so far: 1 winner(s) from 2 judged trend-bridge video(s), against 0 from 2 judged other video(s)",
@@ -258,8 +319,22 @@ describe("D101 — measured videos reach the next brief", () => {
           audience: { text: "x", cites: [], countries: [] },
           offer: { text: "x", cites: [] },
           hooks: [
-            { pattern: "problem", hook: "a", script: "s", seconds: 20, cites: [], shots: [] },
-            { pattern: "pov", hook: "b", script: "s", seconds: 20, cites: [], shots: [] },
+            {
+              pattern: "problem",
+              hook: "The handle comes off first",
+              script: "s",
+              seconds: 20,
+              cites: [],
+              shots: [],
+            },
+            {
+              pattern: "pov",
+              hook: "You are the mug",
+              script: "s",
+              seconds: 20,
+              cites: [],
+              shots: [],
+            },
           ],
         },
         sources: [],
@@ -271,8 +346,9 @@ describe("D101 — measured videos reach the next brief", () => {
       .returning({ id: creativeBriefs.id });
     briefIds.push(row!.id);
 
-    // Six ordinary "problem" videos, then one "pov" video that travelled and was reacted to.
-    const reach = [100, 200, 300, 400, 500, 600, 900];
+    // Six ordinary "problem" videos, one "pov" video that travelled and was reacted to, and
+    // one "problem" video that travelled and wasn't.
+    const reach = [100, 200, 300, 400, 500, 600, 900, 950];
     for (const [i, r] of reach.entries()) {
       const day = `2026-11-${String(10 + i * 2).padStart(2, "0")}`;
       const postId = `wr-${b.profile_id.slice(0, 8)}-${i}`;
@@ -287,17 +363,43 @@ describe("D101 — measured videos reach the next brief", () => {
         .set({ provenance: { brief_id: row!.id, hook_index: i === 6 ? 1 : 0 } })
         .where(eq(contentItems.id, item.id));
       await fxSnapshots(conn.id, "instagram", postId, day, [
-        { age: 2, reach: r, interactions: i === 6 ? 90 : r / 20 },
+        { age: 2, reach: r, interactions: i === 6 ? 90 : i === 7 ? 5 : r / 20 },
       ]);
     }
 
     const verdicts = await videoVerdicts(b.profile_id);
-    expect(verdicts).toHaveLength(7);
+    expect(verdicts).toHaveLength(8);
     expect(verdicts.slice(0, 6).every((v) => v.call === "too_early")).toBe(true);
     expect(verdicts[6]).toMatchObject({ call: "winner", age_days: 2, pattern: "pov" });
+    expect(verdicts[7]).toMatchObject({ call: "rework_body", pattern: "problem" });
 
-    const lessons = await hookLessons(b.profile_id);
-    expect(lessons.prefer).toEqual(["pov"]);
+    const lessons = lessonsFrom(verdicts, new Date("2026-11-25T00:00:00.000Z"));
+    expect(lessons.prefer).toEqual([]);
     expect(lessons.lines[0]!.text).toMatch(/"POV" hook: 1 judged, 1 winner/);
+
+    // D110: the next brief is told which video, by its hook line, and to continue the latest.
+    const asked = async (now: string) =>
+      renderBriefPrompt(
+        await gatherBriefSources(b.profile_id, {}, { limitLlm: noLimits, now: new Date(now) }),
+      );
+    const soon = await asked("2026-11-28T00:00:00.000Z");
+    expect(soon).toMatch(
+      /\[P\d+\] Your video "The handle comes off first" \(opened with "[^"]+"\): it travelled but people didn't react/,
+    );
+    expect(soon).toMatch(/One hook continues "The handle comes off first" \(P\d+\)/);
+    // Its own line carries the call, never a figure.
+    expect(soon.split("\n").find((l) => l.includes("Your video"))).not.toMatch(/950|0\.5%/);
+    expect(await asked("2027-03-01T00:00:00.000Z")).not.toContain('The handle comes off first" (');
+
+    // A video that bridged a trend can't be continued by an ordinary hook: the next one down is.
+    await db
+      .update(creativeBriefs)
+      .set({
+        brief: sql`jsonb_set(${creativeBriefs.brief}, '{hooks,0,pattern}', '"trend_bridge"')`,
+      })
+      .where(eq(creativeBriefs.id, row!.id));
+    expect(await asked("2026-11-28T00:00:00.000Z")).toMatch(
+      /One hook continues "You are the mug" \(P\d+\)/,
+    );
   });
 });

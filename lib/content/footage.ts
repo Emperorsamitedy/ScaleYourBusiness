@@ -40,7 +40,7 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import { EditError, editClips, ffmpegAvailable, probe } from "./edit";
 import type { ClipCut, ProbeResult } from "./edit";
 import type { MediaStore } from "./media";
-import { MediaError, configuredMediaStore } from "./media";
+import { MediaError, UPLOAD_GRANT_MS, configuredMediaStore } from "./media";
 import type { ContentItemRow } from "./media-item";
 import { mediaTargetRefusal, placeMedia } from "./media-item";
 import { ContentError } from "./plan";
@@ -60,8 +60,6 @@ export const MAX_DIRECT_CLIP_BYTES = 100 * MB;
 /** Everything under one item — a function's /tmp is 512 MB, and the render needs room too. */
 export const MAX_ITEM_FOOTAGE_BYTES = 400 * MB;
 export const MAX_CLIPS_PER_ITEM = 8;
-/** How long an upload grant (client token) lives. */
-export const UPLOAD_GRANT_MS = 30 * 60_000;
 /** Hard attempt cap (CLAUDE.md: every retry loop has one) — the database checks it too. */
 export const MAX_RENDER_ATTEMPTS = 3;
 /** A run "rendering" this long died with its function; the sweep may take it again. */
@@ -421,6 +419,16 @@ export function cutPlan(
 
 /* ── asking for a render, and running one ── */
 
+/** Pure: the order to cut in, or null when it isn't exactly the uploaded clips, each once. */
+export function clipOrder(uploaded: readonly string[], asked: unknown): string[] | null {
+  if (asked === undefined || asked === null) return [...uploaded];
+  if (!Array.isArray(asked) || asked.length !== uploaded.length) return null;
+  const ids = new Set(asked);
+  return ids.size === uploaded.length && uploaded.every((id) => ids.has(id))
+    ? (asked as string[])
+    : null;
+}
+
 export async function requestRender(args: {
   profileId: string;
   itemId: string;
@@ -428,10 +436,19 @@ export async function requestRender(args: {
   onScreen?: unknown;
   caption?: unknown;
   scheduledFor?: unknown;
+  /** The clips in the order the owner put them; every uploaded clip, once. Absent = as uploaded. */
+  clipIds?: unknown;
 }): Promise<RenderRow> {
   const target = await targetItem(args.profileId, args.itemId);
   const clips = (await liveClips(args.itemId)).filter((c) => c.status === "uploaded");
   if (clips.length === 0) throw new ContentError("upload at least one clip first", 422);
+  const order = clipOrder(
+    clips.map((c) => c.id),
+    args.clipIds,
+  );
+  if (!order) {
+    throw new ContentError("the clips have changed since: look at the order and cut again", 409);
+  }
 
   const onScreen = typeof args.onScreen === "string" ? args.onScreen.trim() : "";
   if (onScreen.length > ON_SCREEN_MAX) {
@@ -461,7 +478,7 @@ export async function requestRender(args: {
       .values({
         profile_id: args.profileId,
         item_id: args.itemId,
-        clip_ids: clips.map((c) => c.id),
+        clip_ids: order,
         on_screen: onScreen || null,
         caption: caption || null,
         scheduled_for: date,

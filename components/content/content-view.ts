@@ -79,6 +79,61 @@ export function channelStrips(items: readonly QueueItem[], today: string): Chann
   });
 }
 
+/** What the open item's own text is called: a shot list is something to film, never a caption. */
+export function bodyLabel(kind: QueueItem["kind"], tr: Tr = EN()): string {
+  if (kind === "email") return tr("detail.email");
+  return kind === "shot_list" ? tr("detail.film") : tr("detail.caption");
+}
+
+/**
+ * D110: a calendar's video slot nobody has written shots for or filmed yet, so
+ * the studio can fill it. The server's rule is lib/content/slot.ts: no brief,
+ * no shots, no clip waiting, no cut and no video made from it.
+ */
+export function isOpenSlot(
+  item: {
+    id: string;
+    kind: QueueItem["kind"];
+    status: ContentStatus;
+    provenance: { item?: { focus?: string }; shots?: unknown[]; brief_id?: string } | null;
+  },
+  footage: { clips: readonly unknown[]; render: unknown } | null | undefined,
+  items: readonly { provenance: { made_from?: string } | null }[],
+): boolean {
+  const p = item.provenance;
+  return (
+    item.kind === "shot_list" &&
+    item.status === "drafted" &&
+    Boolean(p?.item?.focus) &&
+    !p?.shots &&
+    !p?.brief_id &&
+    (footage?.clips.length ?? 0) === 0 &&
+    !footage?.render &&
+    !items.some((i) => i.provenance?.made_from === item.id)
+  );
+}
+
+/**
+ * D110: which cutting-room form an open item gets. Its fields start from what
+ * the brief wrote, so when a brief arrives for the slot that is already open,
+ * the form starts again with those words.
+ */
+export function panelKey(
+  itemId: string,
+  film: { caption: string; on_screen: string } | null | undefined,
+): string {
+  return film ? JSON.stringify([itemId, film.caption, film.on_screen]) : itemId;
+}
+
+/** D110: the subject "Write the next one from this" fills in: the hook line, or the video's own title without what ScaleX put round it. */
+export function nextSubject(title: string, hook: string | null | undefined): string {
+  if (hook) return hook;
+  return title
+    .replace(/(?:: video| \(video\))$/, "")
+    .replace(/^“([^“”]*)”$/, "$1")
+    .trim();
+}
+
 export type Tone = "live" | "ok" | "low" | "drift" | "alarm";
 
 /** The state word a row wears, and the tone that tints it. */
@@ -623,6 +678,13 @@ export function mediaWord(provenance: unknown, tr: Tr = EN()): string {
   if (origin === "generated_video") return tr("origin.generatedVideo");
   return tr("origin.footage");
 }
+
+/** D110: the calls worth writing the next video from: it won, or one half of it worked. */
+export const CALL_CONTINUES: ReadonlySet<string> = new Set([
+  "winner",
+  "rework_body",
+  "rework_hook",
+]);
 
 /** Each call's tone, in the screen's existing word colours. */
 export const CALL_TONE: Readonly<Record<string, string>> = {

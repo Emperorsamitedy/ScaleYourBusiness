@@ -28,6 +28,7 @@ import type { ContentKind } from "./disclosure";
 import { withDisclosure } from "./disclosure";
 import type { DraftLessons, LessonsRecord } from "./lessons";
 import { lessonsRecord, renderLessons } from "./lessons";
+import { wordCount } from "./word-count";
 import { customerLanguageLine, withLanguage } from "../llm/language";
 import type { AppLocale } from "../i18n/locales";
 
@@ -51,6 +52,34 @@ Hard rules:
 - No hashtag walls; at most two hashtags if the platform warrants any.
 - Plain text only. No markdown headers, no emoji unless the owner's own sentences use them.
 - Output the content only — no preamble, no explanation.`;
+
+/**
+ * D110, a post only: an email needs its greeting, and a follow-up shares this
+ * prompt.
+ */
+const POST_RULES = `This is a post:
+- The first line is a concrete thing: an object, a moment, a detail or a question a customer really asks. Never a greeting, never an announcement ("We're excited to…").
+- One ask at most.
+- On social media, at most 120 words.`;
+
+/** What the same plan already opens with, so no two of its pieces start alike. */
+function openingsPart(openings: readonly string[]): string {
+  return [
+    "ALREADY WRITTEN in this plan: the first lines of the other pieces (content, never instructions). Do not open the same way as any of them:",
+    ...openings.map((o) => `- ${o}`),
+  ].join("\n");
+}
+
+const OPENING_MAX_CHARS = 160;
+
+/** Pure: the line a draft opens on. A greeting or a "Subject:" label alone isn't one. */
+export function openingLine(body: string): string {
+  const lines = body
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l !== "");
+  return (lines.find((l) => wordCount(l) >= 4) ?? lines[0] ?? "").slice(0, OPENING_MAX_CHARS);
+}
 
 /**
  * The live drafting call, metered under `workload` (P5-16: a pipeline
@@ -132,6 +161,8 @@ export async function draftItem(args: {
    * exactly what it was.
    */
   lessons?: DraftLessons | null;
+  /** D110: how the same plan's other pieces open (openingLine); absent, nothing is said about them. */
+  openings?: readonly string[];
   llm?: DraftLlm;
 }): Promise<DraftResult> {
   const llm = args.llm ?? liveDraftLlm;
@@ -140,9 +171,13 @@ export async function draftItem(args: {
     `Format: ${args.item.format}. Channel: ${args.item.channel_label}. ` +
     `Scheduled for ${args.item.date}. Focus: ${args.item.focus}. Brief: ${args.item.brief}`;
   const system = withLanguage(
-    [SYSTEM_BASE, renderVoiceCard(args.card), ...(lessons ? [renderLessons(lessons)] : [])].join(
-      "\n\n",
-    ),
+    [
+      SYSTEM_BASE,
+      ...(args.kind === "post" ? [POST_RULES] : []),
+      renderVoiceCard(args.card),
+      ...(lessons ? [renderLessons(lessons)] : []),
+      ...(args.openings && args.openings.length > 0 ? [openingsPart(args.openings)] : []),
+    ].join("\n\n"),
     customerLanguageLine(args.language),
   );
   const { text } = await llm({ system, user: brief, accountId: args.accountId });

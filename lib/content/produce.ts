@@ -17,13 +17,13 @@
 // owner approves the finished item, not just the plan.
 
 import { logSafeError } from "../core/log-safe";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, contentItems, proposals } from "../../db/schema";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { recordExecution } from "../proposals/service";
 import type { DraftLlm } from "./draft";
-import { draftItem } from "./draft";
+import { draftItem, openingLine } from "./draft";
 import { withDisclosure } from "./disclosure";
 import type { DraftLessons } from "./lessons";
 import { lessonsForChannel } from "./lessons-load";
@@ -34,6 +34,7 @@ import type { PlannedItem } from "./plan";
 import { ContentError } from "./plan";
 import type { Shot } from "./shotlist";
 import { renderShotList } from "./shotlist";
+import { slotIsOpen } from "./slot";
 import { buildVoiceCard } from "./voice";
 
 export type ContentItemRow = typeof contentItems.$inferSelect;
@@ -79,6 +80,8 @@ export async function produceFromProposal(
       script?: string;
       brief_id?: string;
       hook_index?: number;
+      /** D110: the calendar's video slot this list was written for. */
+      slot_item_id?: string;
     };
   };
   if (action.kind !== "content_publishing") {
@@ -127,6 +130,8 @@ export async function produceFromProposal(
     return lessonsByChannel.get(channelId) ?? null;
   };
 
+  // D110: each draft sees how the plan's earlier posts, or emails, open.
+  const openings: Record<"post" | "email", string[]> = { post: [], email: [] };
   for (const item of action.detail?.items ?? []) {
     if (item.format === "short_video") {
       // The slot exists; the footage does not. What the queue holds is
@@ -157,8 +162,10 @@ export async function produceFromProposal(
       accountId,
       language,
       ...(lessons ? { lessons } : {}),
+      openings: openings[kind],
       ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
     });
+    openings[kind].push(openingLine(draft.body));
     rows.push({
       profile_id: proposal.profile_id,
       proposal_id: proposal.id,
@@ -213,7 +220,10 @@ export async function produceFromProposal(
     throw new ContentError("the proposal carried nothing to produce", 422);
   }
 
-  const inserted = await db.insert(contentItems).values(rows).returning();
+  // D110: a list written for a calendar slot fills it, once; otherwise it is a new item.
+  const slotId = action.detail?.slot_item_id;
+  const filled = slotId && rows.length === 1 ? await fillSlot(slotId, rows[0]!, new Date()) : null;
+  const inserted = filled ? [filled] : await db.insert(contentItems).values(rows).returning();
   await recordExecution({
     proposalId: proposal.id,
     result: { produced: inserted.length, kinds: inserted.map((r) => r.kind) },
@@ -239,6 +249,32 @@ export async function produceFromProposal(
     );
   }
   return { items: inserted, publishing };
+}
+
+/**
+ * Put a shot list into the calendar slot it was written for, in one
+ * conditional update while that slot is still open (./slot.ts). The slot keeps
+ * its date, goal and channel. Null when it can't be filled (any more).
+ */
+async function fillSlot(
+  slotId: string,
+  row: typeof contentItems.$inferInsert,
+  now: Date,
+): Promise<ContentItemRow | null> {
+  const provenance = { ...(row.provenance as Record<string, unknown>) };
+  delete provenance.item;
+  const [filled] = await db
+    .update(contentItems)
+    .set({
+      proposal_id: row.proposal_id,
+      title: row.title,
+      body: row.body,
+      disclosure: row.disclosure,
+      provenance: sql`coalesce(${contentItems.provenance}, '{}'::jsonb) || ${JSON.stringify(provenance)}::jsonb`,
+    })
+    .where(slotIsOpen(row.profile_id, slotId, now))
+    .returning();
+  return filled ?? null;
 }
 
 /** The queue, soonest first — the /content screen's one read. */

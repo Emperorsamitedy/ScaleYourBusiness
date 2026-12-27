@@ -14,6 +14,7 @@ import { factLabel, factValue } from "../../components/intake/record";
 import { ENGLISH_FS, valueView } from "../../components/profile/model";
 import { valueText } from "../../components/report/panel";
 import type { RecordFact } from "../intake/types";
+import { optionLabelsOf } from "../profile/factsheet";
 
 const overlay = (l: string) =>
   JSON.parse(
@@ -101,6 +102,34 @@ describe("factWords", () => {
     expect(en.textValue("identity.legal_name", "2019")).toBeNull();
     const units = { value: "2019", status: "answered", source_kind: "owner_input" };
     expect(valueView(units)).toMatchObject({ text: "2,019", figure: true });
+  });
+
+  it("words every option the sheet already named in English, in every language", () => {
+    const { questions } = JSON.parse(
+      readFileSync(join(process.cwd(), "specs", "question-bank-v1.json"), "utf8"),
+    ) as { questions: { id: string; writes_to: string; input: never }[] };
+    const labels = optionLabelsOf(questions);
+    expect(labels.get("identity.size_band")?.small).toBe("A small team");
+    for (const locale of LOCALES.filter((l) => l !== "en")) {
+      const fw = factWords(bankWords(locale, overlay(locale)));
+      const left: string[] = [];
+      for (const [key, options] of labels) {
+        for (const [code, words] of Object.entries(options)) {
+          const said = fw.value(key, { code });
+          if (said !== null && fw.textValue(key, words) !== said) left.push(`${key}: ${words}`);
+        }
+        // Several at once, words with a comma of their own among them.
+        const codes = Object.keys(options).slice(0, 3);
+        const said = fw.value(
+          key,
+          codes.map((code) => ({ code })),
+        );
+        const text = codes.map((c) => options[c]).join(", ");
+        if (said !== null && fw.textValue(key, text) !== said) left.push(`${key}: ${text}`);
+      }
+      expect(left, locale).toEqual([]);
+    }
+    expect(DE.textValue("identity.size_band", "A small team of friends")).toBeNull();
   });
 
   it("reads a humanised code back to its words, and an entity field by spine", () => {

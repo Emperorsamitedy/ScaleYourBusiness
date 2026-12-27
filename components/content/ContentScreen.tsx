@@ -4,7 +4,9 @@
 // design (2026-10-17). Top to bottom: one sentence counted from the
 // queue; a strip per channel (planned vs posted, from the queue itself —
 // no invented targets); the draft queue as a ruled table beside the open
-// draft's record (caption, what it was written from, its disclosure);
+// draft's record (caption, what it was written from, its disclosure; a shot
+// list opens as the filming sheet, D110), with what is approved and ready to
+// draft just above;
 // then the goals the content serves and the two proposal buttons, which
 // put PROPOSALS in the approval queue rather than doing anything.
 //
@@ -37,6 +39,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { EmergencyStop } from "../execution/EmergencyStop";
+import { FilmSheet } from "./FilmSheet";
 import { MediaPanel } from "./MediaPanel";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
 import { TikTokPostForm } from "./TikTokPostForm";
@@ -44,6 +47,7 @@ import { HBars } from "../charts/Viz";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { PostsContext } from "../../lib/content/context";
+import type { FilmSheetData } from "../../lib/content/film";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -59,11 +63,15 @@ import {
   type PerformanceLike,
   adLine,
   aiMediaWord,
+  bodyLabel,
   calendarStrip,
   channelStrips,
   contentHeadline,
+  isOpenSlot,
   learnedWords,
   mediaWord,
+  nextSubject,
+  panelKey,
   performanceBars,
   performanceLine,
   platformWord,
@@ -71,9 +79,11 @@ import {
   shortId,
   stateWord,
   tileMedia,
+  CALL_CONTINUES,
   CALL_TONE,
   WINNER_MIN_BASELINE,
 } from "./content-view";
+import { slotLink } from "../studio/studio-view";
 import { Logo } from "../brand/Mark";
 import type { MarketView } from "./MarketBar";
 import { AdCountryPick, PostingClockLine, SellToLine } from "./MarketBar";
@@ -102,7 +112,12 @@ interface ContentItem {
   media_path: string | null;
   provenance: {
     evidence?: string[];
-    item?: { focus?: string };
+    /** The calendar slot it was made for; `angle` on a video slot (lib/content/plan). */
+    item?: { focus?: string; angle?: string };
+    shots?: unknown[];
+    brief_id?: string;
+    /** The shot list or post a video was made from. */
+    made_from?: string;
     media?: { origin?: string; is_ai_generated?: boolean };
     /** Posts that learn: the business's own judged posts the draft had in view, by id. */
     lessons?: { platform?: string; helped?: string[]; backfired?: string[] };
@@ -124,11 +139,15 @@ interface VideoCallLike {
   call: string;
   age_days: number | null;
   arithmetic: string;
+  /** The hook line it was made from, when a brief wrote it. */
+  hook?: string | null;
 }
 
 interface Producible {
   id: string;
   summary: string;
+  /** A shot list: running it opens the filming sheet. */
+  film?: boolean;
 }
 
 type State =
@@ -162,6 +181,8 @@ type State =
       tiktok: Record<string, TikTokItemStateLike>;
       /** P3-52/53: footage, renders and the AI fallback, for the items that can take media. */
       media: MediaState | null;
+      /** D110: shot list id → what to film, and what the cutting room's fields start with. */
+      film: Record<string, FilmSheetData>;
       /** 2026-11-30: before any post exists, what Lex would plan them around. */
       context: PostsContext | null;
       /** The item whose Withdraw is waiting on a second click. */
@@ -324,6 +345,9 @@ function PostsContextCard({ c, locale }: { c: PostsContext; locale: AppLocale })
   );
 }
 
+/** After a cut starts, for about five minutes. */
+const CUT_POLL = { every_ms: 10_000, max_polls: 30 } as const;
+
 export function ContentScreen() {
   const [state, setState] = useState<State>({ phase: "loading" });
   /** Tile sources that didn't load: such an item gets no tile rather than an empty one. */
@@ -353,6 +377,7 @@ export function ContentScreen() {
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
+      film?: Record<string, FilmSheetData>;
       context?: PostsContext | null;
     };
     const goals = (await goalsRes.json()) as { goals: Goal[]; suggestions: Suggestion[] };
@@ -373,6 +398,7 @@ export function ContentScreen() {
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
       media: content.media ?? null,
+      film: content.film ?? {},
       context: content.context ?? null,
       confirmWithdraw: null,
       busy: false,
@@ -385,6 +411,34 @@ export function ContentScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // After "Cut it": look again every few seconds until the video is there. Only
+  // the items and their media are renewed, so nothing half-typed is lost.
+  const cutting =
+    state.phase === "ready" &&
+    Object.values(state.media?.footage ?? {}).some(
+      (f) => f.render?.status === "queued" || f.render?.status === "rendering",
+    );
+  useEffect(() => {
+    if (!cutting) return;
+    let left = CUT_POLL.max_polls;
+    const timer = setInterval(() => {
+      if (left <= 0) return clearInterval(timer);
+      left -= 1;
+      void fetch("/api/content")
+        .then(async (res) => {
+          if (!res.ok) return;
+          const fresh = (await res.json()) as { items: ContentItem[]; media?: MediaState };
+          setState((cur) =>
+            cur.phase === "ready" && !cur.busy
+              ? { ...cur, items: fresh.items, media: fresh.media ?? cur.media }
+              : cur,
+          );
+        })
+        .catch(() => undefined);
+    }, CUT_POLL.every_ms);
+    return () => clearInterval(timer);
+  }, [cutting]);
 
   if (state.phase === "loading") {
     return (
@@ -421,13 +475,14 @@ export function ContentScreen() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const j = (await res.json()) as { error?: string };
+    const j = (await res.json()) as { error?: string; item_ids?: string[] };
     if (!res.ok) {
       setState({ ...s, busy: false, notice: j.error ?? tr("failed") });
-      return;
+      return null;
     }
     await load();
     setState((cur) => (cur.phase === "ready" ? { ...cur, notice: doneNotice } : cur));
+    return j;
   };
 
   const addGoal = async (statement: string) => {
@@ -481,11 +536,22 @@ export function ContentScreen() {
     return tr(`strip.${only ?? "piece"}`, { count: planned });
   };
 
-  const pick = (id: string) => {
-    setState({ ...s, open: id });
+  const showDetail = () => {
     if (window.matchMedia("(max-width: 1099px)").matches) {
       requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: "start" }));
     }
+  };
+  const pick = (id: string) => {
+    setState({ ...s, open: id });
+    showDetail();
+  };
+  /** An approved plan becomes items; the first of them opens. */
+  const produce = async (proposalId: string) => {
+    const done = await act({ action: "produce", proposal_id: proposalId }, tr("propose.drafted"));
+    const first = done?.item_ids?.[0];
+    if (!first) return;
+    setState((cur) => (cur.phase === "ready" ? { ...cur, open: first } : cur));
+    showDetail();
   };
 
   const tiles = s.items.flatMap((item) => {
@@ -640,6 +706,27 @@ export function ContentScreen() {
                 </li>
               );
             })}
+          </ul>
+        </SheetCard>
+      )}
+
+      {s.producible.length > 0 && (
+        <SheetCard title={tr("propose.ready")} className="ct-ready">
+          <ul className="ct-producible">
+            {s.producible.map((p) => (
+              <li key={p.id}>
+                <span>{p.summary}</span>
+                <button
+                  type="button"
+                  className="next"
+                  disabled={s.busy}
+                  onClick={() => void produce(p.id)}
+                >
+                  {p.film ? tr("propose.openFilm") : tr("propose.draft")}{" "}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))}
           </ul>
         </SheetCard>
       )}
@@ -805,10 +892,26 @@ export function ContentScreen() {
                 </div>
               )}
               <div className="ct-detail-text">
-                <p className="cs-label">
-                  {open.kind === "email" ? tr("detail.email") : tr("detail.caption")}
-                </p>
-                <p className="ct-caption">{open.body}</p>
+                {open.kind === "shot_list" && s.film[open.id] ? (
+                  <FilmSheet film={s.film[open.id] as FilmSheetData} />
+                ) : (
+                  <>
+                    <p className="cs-label">{bodyLabel(open.kind, tr)}</p>
+                    <p className="ct-caption">{open.body}</p>
+                    {isOpenSlot(open, s.media?.footage[open.id], s.items) && (
+                      <Link
+                        className="ct-next"
+                        href={slotLink({
+                          id: open.id,
+                          focus: open.provenance?.item?.focus ?? "",
+                          angle: open.provenance?.item?.angle,
+                        })}
+                      >
+                        {tr("detail.ideas")} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                  </>
+                )}
                 <p className="cs-label ct-gap">{tr("detail.writtenFrom")}</p>
                 <ul className="ct-from">
                   {(open.provenance?.evidence ?? []).map((key) => (
@@ -837,9 +940,10 @@ export function ContentScreen() {
               )}
               {s.media && s.media.footage[open.id] !== undefined && (
                 <MediaPanel
-                  key={open.id}
+                  key={panelKey(open.id, s.film[open.id])}
                   item={open}
                   media={s.media}
+                  film={s.film[open.id] ?? null}
                   busy={s.busy}
                   setBusy={(busy) =>
                     setState((cur) => (cur.phase === "ready" ? { ...cur, busy } : cur))
@@ -924,6 +1028,14 @@ export function ContentScreen() {
                     </span>{" "}
                     {tr(`call.means.${vc.call}`, { count: WINNER_MIN_BASELINE })}
                     <span className="src ct-sub">{vc.arithmetic}</span>
+                    {CALL_CONTINUES.has(vc.call) && (
+                      <Link
+                        className="ct-next"
+                        href={`/studio?about=${encodeURIComponent(nextSubject(open.title, vc.hook))}`}
+                      >
+                        {tr("call.next")} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </p>
                 );
               })()}
@@ -1203,28 +1315,6 @@ export function ContentScreen() {
               {tr("propose.shotlist")}
             </button>
           </div>
-          {s.producible.length > 0 && (
-            <>
-              <p className="cs-label ct-gap">{tr("propose.ready")}</p>
-              <ul className="ct-producible">
-                {s.producible.map((p) => (
-                  <li key={p.id}>
-                    <span>{p.summary}</span>
-                    <button
-                      type="button"
-                      className="next"
-                      disabled={s.busy}
-                      onClick={() =>
-                        void act({ action: "produce", proposal_id: p.id }, tr("propose.drafted"))
-                      }
-                    >
-                      {tr("propose.draft")} <span aria-hidden="true">→</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </SheetCard>
       </div>
     </main>
