@@ -501,6 +501,14 @@
   font-size: 14px;
   line-height: 1.5;
 }
+/* Links on paper read as ink, underlined, never the browser's blue. */
+.pr-card a:not([class]),
+.st-screen .cs-foot a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .pr-title {
   margin: 0 0 4px;
   font-size: 18px;
@@ -520,7 +528,7 @@
   grid-template-columns: minmax(0, 9em) minmax(0, 8em) minmax(0, 1fr);
   gap: 4px 12px;
   padding: 8px 0;
-  border-top: 1px solid var(--sheet-rule, var(--desk-rule));
+  border-top: 1px solid var(--rule-soft);
 }
 .pr-name {
   font-weight: 600;
@@ -541,7 +549,7 @@
 .pr-build {
   margin: 0 0 14px;
   padding: 14px 0 0;
-  border-top: 1px solid var(--sheet-rule, var(--desk-rule));
+  border-top: 1px solid var(--rule-soft);
 }
 .pr-build p {
   margin: 0 0 8px;
@@ -563,7 +571,7 @@
   display: block;
   width: 100%;
   height: 460px;
-  border: 1px solid var(--sheet-rule, var(--desk-rule));
+  border: 1px solid var(--rule);
   border-radius: var(--r-ctl, 0);
   background: #fff;
 }
@@ -588,7 +596,7 @@
   margin: 0 0 16px;
   padding: 12px 14px;
   border-radius: var(--r-ctl, 0);
-  box-shadow: inset 0 0 0 1px var(--sheet-rule, var(--desk-rule));
+  box-shadow: inset 0 0 0 1px var(--rule-soft);
 }
 .pr-live p {
   margin: 0 0 6px;

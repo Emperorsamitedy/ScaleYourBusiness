@@ -76,7 +76,7 @@ export function CampaignCard({
   const { tr, locale } = useTr("customers.campaign");
   const [confirming, setConfirming] = useState(false);
   const [subject, setSubject] = useState(
-    businessName ? `A note from ${businessName}` : "A note from us",
+    businessName ? tr("subjectFrom", { business: businessName }) : tr("subjectPlain"),
   );
   const send = c.send;
   const flag = send ? phaseFlag(send.phase, tr) : null;

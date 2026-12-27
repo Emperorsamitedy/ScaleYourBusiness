@@ -91,6 +91,7 @@ async function post(body: Record<string, unknown>) {
 export function TeamAccessScreen() {
   const { tr, locale } = useTr("teamAccess");
   const roleWord = useTranslations("common.roles");
+  const refusals = useTr("roleWords").tr;
   const [view, setView] = useState<View | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "signed_out" | "error">("loading");
   const [notice, setNotice] = useState<string | null>(null);
@@ -137,7 +138,7 @@ export function TeamAccessScreen() {
   if (state === "loading") {
     return (
       <main className="screen ta-screen">
-        <p className="ta-wait">{tr("loading")}</p>
+        <PageHead kicker={<SettingsKicker />} title={tr("loading")} />
       </main>
     );
   }
@@ -152,7 +153,7 @@ export function TeamAccessScreen() {
   if (state === "error" || view === null) {
     return (
       <main className="screen ta-screen">
-        <p className="ta-wait">{tr("failed")}</p>
+        <PageHead kicker={<SettingsKicker />} title={tr("failed")} />
       </main>
     );
   }
@@ -177,7 +178,7 @@ export function TeamAccessScreen() {
       )}
       {!mayManage && (
         <p className="ta-banner" role="note">
-          {refusalFor("team.manage")}
+          {refusalFor("team.manage", refusals)}
         </p>
       )}
 

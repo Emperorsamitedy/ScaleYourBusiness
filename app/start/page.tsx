@@ -28,6 +28,7 @@ import {
   statusOf,
 } from "../../lib/journey/stage";
 import "../auth-v2.css";
+import "../locale.css";
 import "../start.css";
 
 export async function generateMetadata(): Promise<Metadata> {

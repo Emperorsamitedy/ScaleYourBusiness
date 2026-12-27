@@ -1550,6 +1550,12 @@
       "notRemoved": "Non retiré : {error}.",
       "tested": "Test : {results}.",
       "notTested": "Aucun test envoyé : {error}.",
+      "noDevice": "aucun appareil n’a encore les notifications activées",
+      "result": {
+        "sent": "envoyé",
+        "gone": "retiré, car il n’accepte plus les notifications",
+        "failed": "non envoyé"
+      },
       "ourSide": "un problème est survenu de notre côté",
       "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. La toucher ouvre ce qui attend, et vous décidez là. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour.",
       "ledeAnyHour": "Quand quelque chose de nouveau attend votre accord, votre téléphone reçoit une notification. Elle peut arriver à toute heure, une par jour au maximum.",
@@ -1653,6 +1659,7 @@
     },
     "module": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} diagnosis {rapport} conversation {issu d’une conversation} site {site web} crm {clients} content {publications} ads {publicités} alert_review {objectifs} benchmarks {entreprises similaires} bundles {lots} hours {horaires d’ouverture} payments {paiements} pipeline {affaires avec des entreprises} presence {site web et pages} reviews {avis} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Lecture de la file d’attente…",
+    "loadFailed": "La file d’attente ne s’est pas chargée.",
     "notRecorded": "cette décision n’a pas été enregistrée",
     "failNote": "{count, plural, one {# non enregistrée : {errors}.} many {# non enregistrées : {errors}.} other {# non enregistrées : {errors}.}}",
     "announce": {
@@ -5929,6 +5936,7 @@
       "date": "Date"
     },
     "anytime": "à tout moment",
+    "wholeBusiness": "L’entreprise elle-même",
     "detail": {
       "aria": "Brouillon {id}",
       "media": "Média · {what}",
@@ -5951,6 +5959,7 @@
       "channel": "Canal : {channel} · d’après votre profil",
       "goal": "Objectif : {goal}",
       "goalUnknown": "un objectif que vous avez fixé",
+      "unnamed": "un fait",
       "fact": "De votre profil : {fact}"
     },
     "withdraw": {
@@ -6345,6 +6354,8 @@
       "irreversibleNote": "Une fois parti, un e-mail envoyé ne peut pas être rappelé. Il ne va qu’aux clients qui ont explicitement accepté d’avoir de vos nouvelles, chacun vérifié à nouveau au moment de l’envoi, et chaque e-mail porte son propre lien de désinscription.",
       "mislabelled": "Cette campagne a été validée comme une action annulable. Refusez-la dans la file et proposez-la à nouveau, pour qu’elle soit étiquetée honnêtement avant votre validation.",
       "subject": "Objet",
+      "subjectFrom": "Un message de {business}",
+      "subjectPlain": "Un message de notre part",
       "approveSend": "Valider et envoyer à {count} destinataires au maximum",
       "notYet": "Pas encore",
       "approve": "Valider cet e-mail…",
@@ -6496,6 +6507,20 @@
       "searched": "Recherche : {terms}, publicités diffusées dans ce pays : {country} ; {ads, plural, one {# publicité lue} many {# publicités lues} other {# publicités lues}} en {requests, plural, one {# requête} many {# requêtes} other {# requêtes}}. Source : la Bibliothèque publicitaire publique de Meta ; les accroches, les offres et les appels à l’action sont repérés par de simples motifs, et laissés vides quand aucun ne correspond.",
       "quotedTerm": "« {term} »",
       "competitorsOnly": "vos concurrents uniquement",
+      "why": {
+        "country": "Je ne sais pas dans quel pays se trouve l’entreprise, et la Bibliothèque publicitaire de Meta ne montre que les publicités ordinaires diffusées dans l’UE ou au Royaume-Uni. Ajoutez votre pays à votre fiche des faits et je pourrai regarder.",
+        "outside": "La Bibliothèque publicitaire de Meta ne montre que les publicités ordinaires d’entreprises diffusées dans l’UE ou au Royaume-Uni. Ailleurs, elle ne montre que les publicités politiques et de société : il n’y a donc rien à lire sur votre niche.",
+        "nothing": "Je n’ai encore rien à chercher : saisissez un mot qu’utiliseraient les publicités de votre niche, ou indiquez un concurrent.",
+        "cooldown": "J’ai lu la Bibliothèque publicitaire pour vous il y a moins d’un jour ; une nouvelle lecture est possible une fois par jour.",
+        "running": "Une lecture de la Bibliothèque publicitaire est déjà en cours pour cette entreprise.",
+        "unreadable": "La Bibliothèque publicitaire de Meta n’a pas pu être lue",
+        "unreachable": "La Bibliothèque publicitaire de Meta n’a pas pu être jointe",
+        "busy": "La Bibliothèque publicitaire de Meta est saturée ou indisponible. Réessayez plus tard",
+        "refused": "La Bibliothèque publicitaire de Meta a refusé la recherche (statut {status})",
+        "tokenOld": "Meta n’a pas accepté la clé d’accès à la Bibliothèque publicitaire. Elle a peut-être expiré : créez-en une nouvelle",
+        "tokenRefused": "Meta a refusé la clé d’accès à la Bibliothèque publicitaire. Le compte associé doit avoir confirmé son identité auprès de Meta",
+        "used": "les {count} requêtes de cette lecture sont épuisées"
+      },
       "caveat": {
         "proxy": "La Bibliothèque publicitaire de Meta n’affiche aucun résultat pour les publicités ordinaires d’une entreprise : ni dépenses, ni portée, ni ventes. Je classe selon la durée de diffusion et le nombre de versions actives. Peu d’annonceurs continuent de payer une publicité qui ne marche pas, mais c’est un indicateur indirect, pas une mesure.",
         "coverage": "Elle couvre les publicités diffusées dans l’UE ou au Royaume-Uni. Celles qu’une entreprise diffuse ailleurs n’y figurent pas.",
@@ -6604,6 +6629,14 @@
       "title": "Pas encore d’images ? Trois candidates IA",
       "titleOff": "Vidéo IA",
       "realFirst": "Les vraies images d’abord. Ceci est la solution de repli pour une liste de plans de ce brief qui n’a pas encore d’images. Ce qui est envoyé est construit à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et chaque clip porte la mention générée par IA dès qu’il existe.",
+      "refusal": {
+        "footage": "vous avez vos propres images : les vraies images passent toujours en premier",
+        "clips": "vous avez déjà importé des clips : montez plutôt ceux-là",
+        "media": "sa vidéo a déjà des images",
+        "watching": "j’observe encore l’entreprise jusqu’au {day} et je ne propose rien avant",
+        "storage": "Terminé et payé ; il sera conservé dès que le stockage des médias sera configuré ici",
+        "label": "Terminé chez Higgsfield et payé ; un serveur avec FFmpeg doit encore l’étiqueter comme généré par IA avant qu’il soit conservé"
+      },
       "off": "La vidéo IA n’est pas encore activée. Filmez vous-même : les vraies images passent de toute façon en premier.",
       "month": "Ce mois-ci : {spent} dépensés en vidéo IA sur un plafond de {cap}.",
       "propose": "Proposer trois vidéos IA (environ {cost})",
@@ -7710,7 +7743,12 @@
       "addOnPage": "ajoutez l’entreprise sur notre page",
       "signInFirst": "connectez-vous d’abord",
       "codeWrong": "ce code est incorrect ou a expiré : vérifiez-le ou utilisez le lien de l’e-mail",
-      "codeTooMany": "trop de codes essayés pour cette adresse : utilisez le lien de l’e-mail ou réessayez plus tard"
+      "codeTooMany": "trop de codes essayés pour cette adresse : utilisez le lien de l’e-mail ou réessayez plus tard",
+      "tooManyLinks": "trop de liens de connexion demandés pour cette adresse : réessayez plus tard",
+      "tooManyNetwork": "trop de demandes de connexion depuis ce réseau : réessayez plus tard",
+      "inviteClosed": "cette invitation n’est plus valable : demandez-en une nouvelle",
+      "inviteOther": "Cette invitation est destinée à {invited}, et votre connexion actuelle utilise {signedIn}. Déconnectez-vous d’abord, puis rouvrez l’invitation.",
+      "joinFailed": "impossible de rejoindre l’équipe pour le moment"
     },
     "why": {
       "otherApp": "émis pour une autre application",

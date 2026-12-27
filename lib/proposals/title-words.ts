@@ -47,7 +47,10 @@ const campaigns = sayer("customersWords", [
   "campaign.summary.vip",
   "campaign.summary.cart",
 ]);
-const siteChanges = sayer("siteWords", ["change.summary"]);
+const siteChanges = sayer("siteWords", ["change.summary"], {
+  // The page's own words, now and after: exactly as they stand, even a bare number or a day.
+  format: (name, raw) => (name === "find" || name === "replace" ? raw : undefined),
+});
 
 /** "3 lines", "40 × Blue Mug", "€120.00 at the prices on file": a purchase order's parts. */
 function part(raw: string, locale: AppLocale): string {

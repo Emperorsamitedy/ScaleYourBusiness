@@ -42,6 +42,7 @@ import {
   dayText,
   forBrief,
   formatWord,
+  nicheWhy,
   parseTerms,
   researchNotice,
   runningWords,
@@ -50,6 +51,7 @@ import {
   studioLink,
   timeText,
   videoSetupLine,
+  videoWhy,
   VIDEO_POLL,
   anyMaking,
   setProgress,
@@ -68,7 +70,9 @@ interface TrendingSoundView {
 type TrendingAudioView =
   | { status: "read"; sounds: TrendingSoundView[] }
   | { status: "not_connected" }
-  | { status: "refused"; why: string };
+  | { status: "refused"; why: string }
+  /** The request itself failed: a whole sentence, not Instagram's answer. */
+  | { status: "failed"; sentence: string };
 
 type Brief = BriefRead & { sources: BriefSource[]; attempts: number; cost_eur: number };
 
@@ -86,6 +90,8 @@ interface StudioData {
 
 /** The server's error sentence (English, L-4), or the screen's own when there is none. */
 async function errorOf(res: Response, tr: Tr): Promise<string> {
+  // A 500 carries no reason of its own.
+  if (res.status === 500) return tr("error.generic");
   try {
     const body = (await res.json()) as { error?: string };
     return body.error ?? tr("error.generic");
@@ -118,7 +124,9 @@ function NicheAds({
   if (niche.blocked && niche.groups.length === 0) {
     return (
       <SheetCard label={tr("niche.label")} title={tr("niche.nothingYet")}>
-        <p className="st-copy">{niche.set_up ? niche.blocked : tr("niche.notSetUpNote")}</p>
+        <p className="st-copy">
+          {niche.set_up ? nicheWhy(niche.blocked, tr) : tr("niche.notSetUpNote")}
+        </p>
       </SheetCard>
     );
   }
@@ -126,7 +134,7 @@ function NicheAds({
   const searched = niche.blocked ? (
     <p className="st-note">
       {tr("niche.blockedNote", {
-        why: niche.set_up ? niche.blocked : tr("niche.notSetUpNote"),
+        why: niche.set_up ? nicheWhy(niche.blocked, tr) : tr("niche.notSetUpNote"),
       })}
     </p>
   ) : (
@@ -179,7 +187,7 @@ function NicheAds({
           <p className="st-error" role="status">
             {tr("niche.lastTry", {
               day: dayText(niche.last_failure.at, locale),
-              reason: niche.last_failure.reason,
+              reason: nicheWhy(niche.last_failure.reason, tr),
             })}
           </p>
         )}
@@ -207,7 +215,7 @@ function NicheAds({
         <p className="st-error" role="status">
           {tr("niche.lastTry", {
             day: dayText(niche.last_failure.at, locale),
-            reason: niche.last_failure.reason,
+            reason: nicheWhy(niche.last_failure.reason, tr),
           })}
         </p>
       )}
@@ -282,7 +290,7 @@ function NicheAds({
             read.terms.length > 0
               ? read.terms.map((term) => tr("niche.quotedTerm", { term })).join(", ")
               : tr("niche.competitorsOnly"),
-          country: countryText(read.country ?? "", locale),
+          country: read.country ? countryText(read.country, locale) : tr("niche.yourCountry"),
           ads: read.ads_read,
           requests: read.requests,
         })}
@@ -509,10 +517,10 @@ function TrendForm({
       setAudio(
         res.ok
           ? ((await res.json()) as TrendingAudioView)
-          : { status: "refused", why: res.statusText },
+          : { status: "failed", sentence: await errorOf(res, tr) },
       );
     } catch {
-      setAudio({ status: "refused", why: "" });
+      setAudio({ status: "failed", sentence: tr("error.generic") });
     }
   };
   const pickSound = (t: TrendingSoundView) => {
@@ -594,6 +602,7 @@ function TrendForm({
         {audio !== null && audio !== "loading" && (
           <div className="st-note">
             {audio.status === "not_connected" && <p>{tr("trend.audio.notConnected")}</p>}
+            {audio.status === "failed" && <p>{audio.sentence}</p>}
             {audio.status === "refused" && <p>{tr("trend.audio.refused", { why: audio.why })}</p>}
             {audio.status === "read" && audio.sounds.length === 0 && (
               <p>{tr("trend.audio.none")}</p>
@@ -712,7 +721,9 @@ function VideoCard({
                     <span className="st-note">{tr("video.approvedNote")}</span>
                   </div>
                 ) : t.refusal ? (
-                  <p className="st-note">{tr("video.notOffered", { reason: t.refusal })}</p>
+                  <p className="st-note">
+                    {tr("video.notOffered", { reason: videoWhy(t.refusal, tr, locale) })}
+                  </p>
                 ) : (
                   <div className="st-make">
                     <button
@@ -756,7 +767,7 @@ function VideoCard({
                 <p className="st-ai-label">{disclosureWords(c.label, stored)}</p>
                 {c.cost && <p className="st-src">{cash(c.cost)}</p>}
                 {c.error && <p className="st-error">{c.error}</p>}
-                {c.waiting && <p className="st-note">{c.waiting}</p>}
+                {c.waiting && <p className="st-note">{videoWhy(c.waiting, tr, locale)}</p>}
                 {canPick(set, c) && (
                   <button
                     type="button"
@@ -845,12 +856,13 @@ export function StudioScreen() {
     return () => clearInterval(timer);
   }, [videoMaking, load]);
 
+  // A dropped connection reads as a failed answer, so a button never stays on "Writing…".
   const post = (body: Record<string, unknown>) =>
     fetch("/api/studio", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
-    });
+    }).catch(() => Response.error());
 
   const research = async (terms: string[], fresh: boolean) => {
     setReading(true);

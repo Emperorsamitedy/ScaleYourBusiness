@@ -139,6 +139,7 @@ describe("the part of the screen an address opens on", () => {
 
   it("is the last when a sign-in for a permission to change comes back", () => {
     expect(tabFromSearch("?meta=pick&provider=meta_publish")).toBe("write");
+    expect(tabFromSearch("?instagram=connected")).toBe("write");
     expect(tabFromSearch("?google=connected")).toBe("write");
     expect(tabFromSearch("?gads=error&reason=denied")).toBe("write");
     expect(tabFromSearch("?tiktok=cancelled")).toBe("write");

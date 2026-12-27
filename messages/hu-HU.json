@@ -1550,6 +1550,12 @@
       "notRemoved": "Nincs eltávolítva: {error}.",
       "tested": "Teszt: {results}.",
       "notTested": "Nem ment ki teszt: {error}.",
+      "noDevice": "még egyik eszközön sincsenek bekapcsolva az értesítések",
+      "result": {
+        "sent": "elküldve",
+        "gone": "eltávolítva, mert már nem fogad értesítéseket",
+        "failed": "nem ment ki"
+      },
       "ourSide": "valami hiba történt a mi oldalunkon",
       "how": "Soha nem mutat számot, nevet vagy címet, mert a zárolt képernyőt bárki láthatja. Ha rákoppint, megnyílik, ami Önre vár, és ott dönthet róla. A figyelmeztetések és a fontos értékelések is így érkeznek, és beleszámítanak a napi egy értesítésbe.",
       "ledeAnyHour": "Ha valami új az Ön igenjére vár, értesítést kap a telefonjára. Bármelyik órában jöhet, naponta legfeljebb egy.",
@@ -1653,6 +1659,7 @@
     },
     "module": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} diagnosis {jelentés} conversation {beszélgetésből} site {weboldal} crm {ügyfelek} content {bejegyzések} ads {hirdetések} alert_review {célok} benchmarks {hasonló vállalkozások} bundles {csomagok} hours {nyitvatartás} payments {kifizetések} pipeline {üzletek vállalkozásokkal} presence {weboldal és közösségi oldalak} reviews {értékelések} stock {készlet} lex_acts {Lex} other {{module}}}",
     "loading": "A várólista beolvasása…",
+    "loadFailed": "A várólista nem töltődött be.",
     "notRecorded": "ezt a döntést nem sikerült rögzíteni",
     "failNote": "{count, plural, one {# nincs rögzítve: {errors}.} other {# nincs rögzítve: {errors}.}}",
     "announce": {
@@ -2439,7 +2446,7 @@
         "s3": {
           "grant": "read_customers (nem kötelező)",
           "why": "Hogy ki hagyott befejezetlen fizetést, így egy kosár párosítható valakivel a kapcsolattartói listájáról. Csak a kosár vásárlójának e-mail-címét olvasom be, és azt, hogy feliratkozott-e az e-mail-marketingjére a Shopifyban. A kosarak az e-mail-cím elkódolt másolatát őrzik meg. Azokat a vásárlókat, akiket a Shopify feliratkozottként tart nyilván, az e-mail-címükkel együtt felveszem a kapcsolattartói közé, ahol Ön törölheti őket; a többiekből csak az elkódolt másolat marad. Enélkül egyetlen kosár sincs párosítva.",
-          "gives": "a félbehagyott fizetések vásárlói"
+          "gives": "azok, akik félbehagyták a fizetést"
         }
       },
       "woocommerce": {
@@ -3316,7 +3323,7 @@
       },
       "trade": "Az Instagram-bejelentkezéshez nem kell Facebook-oldal, de az Instagram nem engedi, hogy a ScaleX töröljön egy így közzétett bejegyzést. A Facebookon keresztül közzétett bejegyzést a ScaleX le is tudja venni.",
       "needs": {
-        "professional": "Az Instagram-fióknak szakmai fióknak kell lennie; erre az Instagram beállításaiban lehet átállítani. Facebook-oldal nem kell hozzá.",
+        "professional": "Az Instagram-fióknak professzionális fióknak kell lennie; erre az Instagram beállításaiban lehet átállítani. Facebook-oldal nem kell hozzá.",
         "tester": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a fiókot Instagram-tesztelőként hozzáadják, és a fiók az Instagram beállításaiban elfogadja a meghívást.",
         "password": "A bejelentkezés az Instagram saját oldalán történik, a fiók felhasználónevével és jelszavával. A ScaleX soha nem látja a jelszót."
       },
@@ -3342,7 +3349,7 @@
         "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "instagram_error": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
         "scope": "Az Instagram nem pontosan azt adta meg, amit a ScaleX kér. Az Instagram oldalán engedélyezzen mindent, ami fel van sorolva, majd próbálja újra.",
-        "not_professional": "Ez az Instagram-fiók személyes fiók. Állítsa át szakmai fiókra az Instagram beállításaiban, és utána ismételje meg a bejelentkezést.",
+        "not_professional": "Ez az Instagram-fiók személyes fiók. Állítsa át professzionális fiókra az Instagram beállításaiban, és utána ismételje meg a bejelentkezést.",
         "instagram_refused": "Az Instagram elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
         "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
         "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
@@ -4079,7 +4086,7 @@
     "details": "Részletek",
     "plain": {
       "title": {
-        "short": "{when, select, now {Ezen a héten} other {A {day} kezdetű héten}} szűkös lehet a pénz",
+        "short": "Szűkös lehet a pénz {when, select, now {ezen a héten} other {azon a héten, amelynek első napja {day}}}",
         "clearBuffer": "A pénze a következő {weeks, plural, one {# hétben} other {# hétben}} {amount} felett marad",
         "clearZero": "A számlája a következő {weeks, plural, one {# hétben} other {# hétben}} nulla felett marad"
       },
@@ -4087,11 +4094,11 @@
         "clearBuffer": "Lassú eladások mellett is legfeljebb kb. {low} összegre csökken, ami a megtartani kívánt {amount} felett van.",
         "clearZero": "Lassú eladások mellett is legfeljebb kb. {low} összegre csökken.",
         "start": "Ezt a hetet {start} összeggel kezdi.",
-        "startBills": "Ezt a hetet {start} összeggel kezdi, és {day} napján {bills} számla megy ki.",
-        "startBillsWeek": "Ezt a hetet {start} összeggel kezdi, és a hét során {bills} számla megy ki.",
-        "bills": "{day} napján {bills} számla megy ki.",
-        "billsWeek": "A {day} kezdetű héten {bills} számla megy ki.",
-        "ends": "Lassú eladások mellett {when, select, now {a hét} other {a {day} kezdetű hét}} végére {lowSign, select, neg {kb. {low} mínuszban lenne} other {kb. {low} maradna}}; jó eladások mellett {highSign, select, neg {kb. {high} mínuszban} other {kb. {high}}}.",
+        "startBills": "Ezt a hetet {start} összeggel kezdi, és {day} napján {bills} összegű számla megy ki.",
+        "startBillsWeek": "Ezt a hetet {start} összeggel kezdi, és a hét során {bills} összegű számla megy ki.",
+        "bills": "{day} napján {bills} összegű számla megy ki.",
+        "billsWeek": "{bills} összegű számla megy ki azon a héten, amelynek első napja {day}.",
+        "ends": "Lassú eladások mellett {when, select, now {a hét végére} other {annak a hétnek a végére, amelynek első napja {day},}} {lowSign, select, neg {kb. {low} mínuszban lenne} other {kb. {low} maradna}}; jó eladások mellett {highSign, select, neg {kb. {high} mínuszban} other {kb. {high}}}.",
         "bothUnder": "Így is, úgy is a megtartani kívánt {amount} alatt van.",
         "slowUnder": "Lassú eladások mellett ez a megtartani kívánt {amount} alatt van."
       },
@@ -4104,7 +4111,7 @@
       "fig": {
         "startOn": "a bankban {day} napján ({source})",
         "start": "a bankban ({source})",
-        "lowest": "legalacsonyabb pont, {when, select, now {ezen a héten} other {a {day} kezdetű héten}}, lassú eladásnál",
+        "lowest": "legalacsonyabb pont, {when, select, now {ezen a héten} other {azon a héten, amelynek első napja {day}}}, lassú eladásnál",
         "end": "a bankban {day} napjáig"
       },
       "range": "{low} és {high} között",
@@ -4123,7 +4130,7 @@
       },
       "short": {
         "never": "Egyik héten sem szűkös.",
-        "when": "{when, select, now {Ezen a héten} other {A {day} kezdetű héttől}} szűkös; a legalacsonyabb pont lassú eladásnál {lowest}."
+        "when": "{when, select, now {Ezen a héten} other {Attól a héttől, amelynek első napja {day},}} szűkös; a legalacsonyabb pont lassú eladásnál {lowest}."
       },
       "weeks": {
         "in": "Bejön",
@@ -4282,8 +4289,8 @@
         "running": "A hirdetésük <b>{days} napja</b>, {since} óta fut, {versions, plural, one {# változatban} other {# változatban}}, itt: {platforms}.",
         "ran": "A hirdetésük <b>{days} napig</b> futott, {versions, plural, one {# változatban} other {# változatban}}, itt: {platforms}. Kezdete: {since}.",
         "quote": "„{hook}”",
-        "source": "A Meta hirdetéstárából, olvasva: {day}. A hirdetést mutatja, nem azt, mennyit hozott.",
-        "none": "A hirdetéstárban nem volt hirdetésük, amikor Lex beolvasta ({day})."
+        "source": "A Meta Hirdetéstárából, olvasva: {day}. A hirdetést mutatja, nem azt, mennyit hozott.",
+        "none": "A Hirdetéstárban nem volt hirdetésük, amikor Lex beolvasta ({day})."
       },
       "noSite": "Egyelőre csak a nevét tudjuk. Adja hozzá a weboldalát, és Lex minden héten elolvassa az árait.",
       "siteLabel": "{name} weboldala",
@@ -5929,6 +5936,7 @@
       "date": "Dátum"
     },
     "anytime": "bármikor",
+    "wholeBusiness": "Maga a vállalkozás",
     "detail": {
       "aria": "Piszkozat: {id}",
       "media": "Média · {what}",
@@ -5951,6 +5959,7 @@
       "channel": "Csatorna: {channel} · a profiljából",
       "goal": "Cél: {goal}",
       "goalUnknown": "egy Ön által kitűzött cél",
+      "unnamed": "egy adat",
       "fact": "A profiljából: {fact}"
     },
     "withdraw": {
@@ -6120,8 +6129,8 @@
       "from": {
         "seasons": "Egy évnyi eladása alapján · Szezonok és csomagok",
         "shopify": "Az áruháza mérte · Ténylap",
-        "ads": "A Meta hirdetéstárából, olvasva: {day} · Hirdetések és videók",
-        "adsUndated": "A Meta hirdetéstárából · Hirdetések és videók"
+        "ads": "A Meta Hirdetéstárából, olvasva: {day} · Hirdetések és videók",
+        "adsUndated": "A Meta Hirdetéstárából · Hirdetések és videók"
       }
     },
     "call": {
@@ -6345,6 +6354,8 @@
       "irreversibleNote": "Ha egyszer kiment, az elküldött e-mail nem hívható vissza. Csak azokhoz az ügyfelekhez megy, akik kifejezetten beleegyeztek, hogy hírt kapjanak Öntől, mindegyiküket újra ellenőrizve a küldés pillanatában, és minden e-mailben ott van a saját leiratkozási link.",
       "mislabelled": "Ezt a kampányt visszavonhatóként hagyták jóvá. Utasítsa el a várólistán, és javasolja újra, hogy őszinte címkét kapjon, mielőtt jóváhagyja.",
       "subject": "Tárgysor",
+      "subjectFrom": "Üzenet tőlünk: {business}",
+      "subjectPlain": "Üzenet tőlünk",
       "approveSend": "Jóváhagyás és küldés legfeljebb ennyi címzettnek: {count}",
       "notYet": "Még nem",
       "approve": "Az e-mail jóváhagyása…",
@@ -6496,6 +6507,20 @@
       "searched": "Keresés erre: {terms}, az ide eljutott hirdetések: {country}; {ads, plural, one {# hirdetés} other {# hirdetés}} beolvasva, {requests, plural, one {# kérésben} other {# kérésben}}. Forrás: a Meta nyilvános Hirdetéstára; a nyitómondatokat, ajánlatokat és cselekvésre ösztönzéseket egyszerű minták választják ki, és üresek, ha egyik sem illett.",
       "quotedTerm": "„{term}”",
       "competitorsOnly": "csak az Ön versenytársai",
+      "why": {
+        "country": "Nem tudom, melyik országban van a vállalkozás, és a Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Adja meg az országát a ténylapon, és utánanézek.",
+        "outside": "A Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Máshol csak a politikai és közéleti hirdetéseket, ezért a szakmájáról nincs mit beolvasnom.",
+        "nothing": "Még nincs mire keresnem: írjon be egy szót, amelyet a szakmája hirdetései használnának, vagy adjon meg egy versenytársat.",
+        "cooldown": "Az elmúlt egy napban már beolvastam Önnek a Hirdetéstárat; új beolvasás naponta egyszer lehetséges.",
+        "running": "Ennek a vállalkozásnak a Hirdetéstár-beolvasása már folyamatban van.",
+        "unreadable": "A Meta Hirdetéstárát nem sikerült beolvasni",
+        "unreachable": "A Meta Hirdetéstárát nem sikerült elérni",
+        "busy": "A Meta Hirdetéstára túlterhelt vagy nem érhető el. Próbálja újra később",
+        "refused": "A Meta Hirdetéstára elutasította a keresést (állapotkód: {status})",
+        "tokenOld": "A Meta nem fogadta el a Hirdetéstár hozzáférési kulcsát. Lehet, hogy lejárt: hozzon létre újat",
+        "tokenRefused": "A Meta elutasította a Hirdetéstár hozzáférési kulcsát. A hozzá tartozó fióknak igazolnia kell a személyazonosságát a Metánál",
+        "used": "a beolvasásra jutó {count} kérés elfogyott"
+      },
       "caveat": {
         "proxy": "A Meta Hirdetéstára a hétköznapi üzleti hirdetéseknél nem mutat eredményt: se költést, se elérést, se eladást. Aszerint rangsorolok, hogy egy hirdetés mióta fut, és hány változatát tartja életben a vállalkozás. A hirdetők ritkán fizetnek sokáig olyan hirdetésért, amely nem működik, de ez csak közvetett jel, nem mérés.",
         "coverage": "Az EU-ban vagy az Egyesült Királyságban megjelent hirdetéseket tartalmazza. Egy vállalkozás máshol futó hirdetései nincsenek benne.",
@@ -6536,7 +6561,7 @@
       "proposing": "Javaslattétel…",
       "make": "Ezt készítsük el",
       "watching": "A figyelés még tart, vége: {day}; addig semmit sem javaslok.",
-      "makeNote": "Ez a felvételi lista az Önre vár oldalra kerül. Jóváhagyás után a Bejegyzések között „felvételre vár” jelöléssel jelenik meg; a felvételei a vágószobába kerülnek.",
+      "makeNote": "Ez a felvételi lista az „Önre vár” oldalra kerül. Jóváhagyás után a Bejegyzések között „felvételre vár” jelöléssel jelenik meg; a felvételei a vágószobába kerülnek.",
       "opening": "Nyitás: {name}",
       "first_second": "Első másodperc: {frame}",
       "question": "Kérdés: {question}",
@@ -6604,6 +6629,14 @@
       "title": "Még nincs felvétel? Három MI-jelölt",
       "titleOff": "MI-videó",
       "realFirst": "Elsőként a valódi felvétel. Ez a tartalékmegoldás egy ebből a tervből készült felvételi listához, amelyhez még nincs felvétel. Amit elküldünk, az a profilja tényeiből és a tervből épül fel, soha nem bárki által begépelt szavakból, és minden klip a megszületése pillanatától MI által generáltként van jelölve.",
+      "refusal": {
+        "footage": "már van hozzá saját felvétele: a valódi felvétel mindig előbbre való",
+        "clips": "már töltött fel hozzá klipeket: inkább azokat vágja meg",
+        "media": "a videójához már van felvétel",
+        "watching": "még figyelem a vállalkozást (eddig: {day}), és addig semmit sem javaslok",
+        "storage": "Elkészült, és ki van fizetve; akkor kerül mentésre, ha itt már be van állítva a médiatárhely",
+        "label": "A Higgsfieldnél elkészült, és ki van fizetve; megőrzés előtt még egy FFmpeget futtató szervernek MI által generáltként kell megjelölnie"
+      },
       "off": "Az MI-videó még nincs bekapcsolva. Vegye fel saját maga: úgyis a valódi felvétel az első.",
       "month": "Ebben a hónapban {spent} ment el MI-videóra, a keret {cap}.",
       "propose": "Három MI-videó javaslata (kb. {cost})",
@@ -6639,7 +6672,7 @@
       "goal": "A cél: {goal}",
       "estimate": "{line} (becslés)",
       "listed": "{name} (az Ön által megadott versenytárs)",
-      "ad": "{format}, {days, plural, one {# napig} other {# napig}} futott{live, select, yes { és még fut} other {}}, {versions, plural, one {# változat} other {# változat}}",
+      "ad": "{format}, {live, select, yes {{days, plural, one {# napja fut} other {# napja fut}}} other {{days, plural, one {# napig futott} other {# napig futott}}}}, {versions, plural, one {# változat} other {# változat}}",
       "opens": "így kezdődik: „{text}”",
       "offer": "ajánlat: „{text}”",
       "cta": "gomb: „{text}”",
@@ -7710,7 +7743,12 @@
       "addOnPage": "adja hozzá a vállalkozást az oldalunkon",
       "signInFirst": "előbb bejelentkezés szükséges",
       "codeWrong": "a kód hibás vagy lejárt: ellenőrizze, vagy használja az e-mailben kapott linket",
-      "codeTooMany": "túl sok kódot próbáltak ki ehhez a címhez: használja az e-mailben kapott linket, vagy próbálja újra később"
+      "codeTooMany": "túl sok kódot próbáltak ki ehhez a címhez: használja az e-mailben kapott linket, vagy próbálja újra később",
+      "tooManyLinks": "túl sok bejelentkezési linket kértek ehhez a címhez: próbálja újra később",
+      "tooManyNetwork": "túl sok bejelentkezési kérés érkezett erről a hálózatról: próbálja újra később",
+      "inviteClosed": "ez a meghívó már nem érvényes: kérjen újat",
+      "inviteOther": "Ez a meghívó ehhez a címhez szól: {invited}, Ön viszont ezzel van bejelentkezve: {signedIn}. Előbb jelentkezzen ki, majd nyissa meg újra a meghívót.",
+      "joinFailed": "most nem sikerült csatlakozni"
     },
     "why": {
       "otherApp": "egy másik alkalmazásnak állították ki",
@@ -10381,7 +10419,7 @@
         "emailSend": "A ScaleX elküldheti az Ön által jóváhagyott kampányokat a következő feladótól: {sender}, azoknak az ügyfeleknek, akik kifejezetten beleegyeztek, hogy Ön írjon nekik.",
         "emailNever": "A ScaleX soha nem küld e-mailt annak, aki nem egyezett bele kifejezetten, vagy aki leiratkozott.",
         "googleOne": "A Google egyetlen engedélyt ad a vállalkozások cégprofiljához, és ezzel egy alkalmazás az értékelések olvasása mellett válaszokat is közzétehet és módosíthat, valamint szerkesztheti az adatlapot.",
-        "googleReads": "A ScaleX naponta egyszer beolvassa vele az értékeléseit. Közzétehet egy Ön által jóváhagyott választ, szóról szóra, azzal a jelzéssel, hogy AI segítségével készült, és módosíthatja az adatlap nyitvatartását, miután Ön jóváhagyta a pontos változtatást.",
+        "googleReads": "A ScaleX naponta egyszer beolvassa vele az értékeléseit. Közzétehet egy Ön által jóváhagyott választ, szóról szóra, azzal a jelzéssel, hogy MI segítségével készült, és módosíthatja az adatlap nyitvatartását, miután Ön jóváhagyta a pontos változtatást.",
         "googleNever": "A ScaleX semmi mást nem módosít az adatlapon, és soha nem nyúl a számlázáshoz. Minden válasz és nyitvatartás-módosítás visszavonható a ScaleX-ből.",
         "revoke": "Itt bármikor visszavonhatja, és a ScaleX azonnal törli a nála lévő hozzáférést.",
         "gadsOne": "A Google egyetlen engedélyt ad a Google Ads API-hoz, és ezzel egy alkalmazás az olvasás mellett módosíthatja is a kampányait, kereteit és hirdetéseit.",
@@ -11148,7 +11186,7 @@
     }
   },
   "peers": {
-    "title": "Más, az Önéhez hasonló vállalkozásokkal a ScaleX-en",
+    "title": "Összevetés az Önéhez hasonló vállalkozásokkal a ScaleX-ben",
     "metric": {
       "average_order_value": "Átlagos kosárérték",
       "revenue_per_employee": "Árbevétel egy munkatársra",
@@ -11162,8 +11200,8 @@
     },
     "middle": "Középső fele: {p25} és {p75} között",
     "typical": "Jellemző: {p50}",
-    "you": "Ön: {value}, többet, mint közülük {pct}",
-    "youStated": "Ön, az elmondottak alapján: {value}, többet, mint közülük {pct}",
+    "you": "Ön: {value}, magasabb, mint a vállalkozások {pct}-ánál",
+    "youStated": "Ön, az elmondottak alapján: {value}, magasabb, mint a vállalkozások {pct}-ánál",
     "cohort": "Összehasonlított vállalkozás: {count} · {nace} · {place} · {band} · {month}",
     "nace": "NACE {code}",
     "band": {
@@ -11471,7 +11509,7 @@
       "short": "Havi {customers} esetén minden hónapban {loss} hiányozna. Ezek közül bármelyik önmagában is bezárná a rést:",
       "cash": {
         "start": "{capital} induló pénzből {startup} indulási költség levonása után {left} marad.",
-        "dayOne": "Az indulási költségek {shortfall} összeggel többek, mint a pénze.",
+        "dayOne": "Az indulási költségek {shortfall} összeggel meghaladják a rendelkezésére álló pénzt.",
         "runsOut": "A várt ütemben a pénz az indulás utáni {month}. hónapban fogy el. A túléléshez nagyjából {shortfall} összeggel többre lenne szüksége.",
         "holds": "A várt ütemben a pénz az indulás utáni {month}. hónapban a legkevesebb, {lowest}, és három éven belül nem fogy el.",
         "covers": "Az első hónap, amely fedezi a saját költségeit, az indulás utáni {month}. hónap.",
@@ -11480,14 +11518,14 @@
       "riskiest": {
         "title": "A szám, amelyen a terve leginkább múlik",
         "unknown": "Hány ügyfele lesz. Ezt még nem tudja, és a tervnek havi {count} kell a költségei fedezéséhez.",
-        "customers": "Az ügyfélszám-becslése. {room} mértékben csökkenhet, havi {to} értékig, mielőtt egy hónap már nem fedezi a költségeit. Ez kevesebb mozgástér, mint bármely más számnál, amelyet becsült.",
+        "customers": "Az ügyfélszám-becslése. {room} mértékben csökkenhet, havi {to} ügyfélig, mielőtt egy hónap már nem fedezi a költségeit. Ez kevesebb mozgástér, mint bármely más számnál, amelyet becsült.",
         "variable_cost": "Amibe egy eladás kerül Önnek. Csak {room} mértékben nőhet, {to} értékig, mielőtt egy hónap már nem fedezi a költségeit. Ez kevesebb mozgástér, mint bármely más számnál, amelyet becsült.",
         "fixed_month": "A havi költségei. Csak {room} mértékben nőhetnek, {to} értékig, mielőtt egy hónap már nem fedezi a költségeit. Ez kevesebb mozgástér, mint bármely más számnál, amelyet becsült.",
         "above_sector": "Az ügyfélszám-becslése. A terv személyenként évi {own} bevételt hoz; {cell} körében ez {bench}. A terve személyenként többet igényel, mint amennyit az ágazat termel."
       },
       "room": {
         "title": "Mennyi mozgástere van az egyes számoknak",
-        "customers": "Ügyfelek havonta: {stated}, a terv {to} értékig lefelé is kitart",
+        "customers": "Ügyfelek havonta: {stated}, a terv {to} ügyfélig lefelé is kitart",
         "price": "Ár, ezt Ön szabja meg: {stated}, a terv {to} értékig lefelé is kitart",
         "variable_cost": "Egy eladás költsége: {stated}, a terv {to} értékig felfelé is kitart",
         "fixed_month": "Havi költségek: {stated}, a terv {to} értékig felfelé is kitart"
@@ -11502,7 +11540,7 @@
         "title": "A legolcsóbb módja a kipróbálásnak",
         "presale": "Szedjen be fizetett előlegeket, mielőtt bármit is felépít. {weeks} hét alatt {pass} vagy több sikeres, {fail} alatt sikertelen. Havonta {count} ügyfél kell a költségei fedezéséhez.",
         "pilots": "Beszéljen {conversations} olyan vállalkozással, amely vásárolna. {weeks} hét alatt, ha {pass} vagy több elfogad egy fizetős próbaidőszakot az Ön árán, az sikeres; ha {fail} vagy kevesebb, az sikertelen.",
-        "quotes": "Kérjen {quotes} írásos árajánlatot erre: {cost}. Ha a középső ajánlat legfeljebb {pass}, a teszt sikeres. Ha legalább {fail}, sikertelen: ott hagyja abba egy hónap a költségei fedezését.",
+        "quotes": "Kérjen {quotes} írásos árajánlatot erre: {cost}. Ha a középső ajánlat legfeljebb {pass}, a teszt sikeres. Ha legalább {fail}, sikertelen: onnantól egy hónap bevétele már nem fedezi a költségeit.",
         "cost": {
           "variable_cost": "amibe egy eladás kerül Önnek",
           "fixed_month": "a havi költségei"
@@ -11780,7 +11818,7 @@
       "guarantee": "a garancia"
     },
     "resume": {
-      "paused": "A számlázás szünetel: hetek óta nem érkezett semmi az összekapcsolt fiókjaiból, ezért a ScaleX leállította a díjat. Indítsa újra, amikor visszatér.",
+      "paused": "A számlázás szünetel: hetek óta nem érkezett semmi az összekapcsolt fiókjaiból, ezért a ScaleX nem számít fel több díjat. Indítsa újra, amikor visszatér.",
       "button": "Számlázás újraindítása"
     },
     "failed": "Ez nem sikerült. Próbálja újra egy pillanat múlva.",

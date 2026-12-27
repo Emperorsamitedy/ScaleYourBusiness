@@ -62,7 +62,7 @@ import { capitalFirst } from "../../lib/charts/words";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
-import { useChartWidth } from "./useChartWidth";
+import { textWidth, useChartWidth } from "./useChartWidth";
 import { perUnit } from "../../lib/core/money";
 
 /* ── geometry, in CSS pixels ── */
@@ -89,23 +89,18 @@ export function layout(
   width: number,
   narrow: boolean,
   bucket: Bucket,
+  /** The axis's money as the reader sees it, so its column is as wide as it needs. */
+  figure: (minor: number) => string,
 ) {
   const table = model.components.find(
     (c): c is PricedComponent => c.key === "on_the_table" && c.status === "priced",
   );
-  const axisW = narrow ? AXIS_W_NARROW : AXIS_W;
   const showVol = !narrow && model.volume !== null && candles.some((c) => c.volume !== null);
   const priceH = narrow ? PRICE_H_NARROW : PRICE_H;
   const priceBottom = TOP + priceH;
   const volTop = priceBottom + STRIP + 4;
   const volBottom = showVol ? volTop + VOL_H : priceBottom + STRIP;
   const height = volBottom + XAXIS_H;
-  const plotR = width - axisW;
-  const ahead = table ? Math.max(4, Math.round(candles.length * 0.14)) : 0;
-  const slots = candles.length + ahead;
-  const slot = (plotR - PAD_L) / Math.max(1, slots);
-  const x = (i: number) => PAD_L + slot * (i + 0.5);
-  const body = Math.max(1, Math.min(14, slot * 0.62));
 
   // The per-day equivalent of the waiting proposals' monthly range, above the recent average day.
   const recent = candles.slice(-Math.min(candles.length, bucket === "day" ? 28 : 4));
@@ -142,6 +137,13 @@ export function layout(
 
   const tickCount = narrow ? 4 : 5;
   const ticks = Array.from({ length: tickCount }, (_, i) => lo + ((hi - lo) * i) / (tickCount - 1));
+  const axisW = Math.max(narrow ? AXIS_W_NARROW : AXIS_W, 8 + textWidth(ticks.map(figure)));
+  const plotR = width - axisW;
+  const ahead = table ? Math.max(4, Math.round(candles.length * 0.14)) : 0;
+  const slots = candles.length + ahead;
+  const slot = (plotR - PAD_L) / Math.max(1, slots);
+  const x = (i: number) => PAD_L + slot * (i + 0.5);
+  const body = Math.max(1, Math.min(14, slot * 0.62));
   const volMax = Math.max(1, ...candles.map((c) => c.volume ?? 0));
   const labelEvery = Math.max(1, Math.ceil(candles.length / (narrow ? 3 : 7)));
 
@@ -245,8 +247,8 @@ function DrawnMarket({ model, compact }: { model: DrawnModel; compact: boolean }
     [all, bucket, narrow],
   );
   const g = useMemo(
-    () => layout(model, candles, width, narrow, bucket),
-    [model, candles, width, narrow, bucket],
+    () => layout(model, candles, width, narrow, bucket, (m) => dayMoney(m, model.currency, locale)),
+    [model, candles, width, narrow, bucket, locale],
   );
   const summary = chartSummary(model, candles, bucket, sentences, tr);
   const table = chartTable(model, candles, bucket, locale, tr, sentences);
@@ -724,7 +726,8 @@ function EmptyMarket({ model }: { model: EmptyModel }) {
         <ul className="mk-would">
           {model.components.map((k) => (
             <li key={k.key}>
-              <b>{componentLabel(k.key, tr)}</b>: {k.reason}.
+              <b>{componentLabel(k.key, tr)}</b>: {k.reason}
+              {fullStop(locale)}
             </li>
           ))}
         </ul>

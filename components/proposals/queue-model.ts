@@ -12,8 +12,10 @@
 // evidence sources, durationWord) are L-4 of TASKS-LANGUAGES.md.
 
 import { type BasisInput, basisOfKey, sourceLabel } from "../report/basis";
+import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
 import { CREATES_PAUSED_NOTE } from "../../lib/ads/ad-words";
+import { platformName } from "../../lib/content/shown-words";
 import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -699,7 +701,7 @@ export function changeLines(
   if (platform && at && !Number.isNaN(Date.parse(at))) {
     return [
       {
-        line: tr("change.postOn", { platform }),
+        line: tr("change.postOn", { platform: platformName(platform) ?? platform }),
         sub: str(d.target),
         before: tr("change.notPosted"),
         after: tr("change.posted", {
@@ -735,19 +737,21 @@ export function consequence(action: ActionLike, tr: Tr = EN(), locale: AppLocale
     return tr("act.send", { count: d.contact_ids.length });
   }
   const platform = str(d.platform);
-  if (platform && str(d.publish_at)) return tr("act.publish", { platform });
+  if (platform && str(d.publish_at)) {
+    return tr("act.publish", { platform: platformName(platform) ?? platform });
+  }
   return tr("act.approve");
 }
 
 const ORIGINS = new Set(["anomaly", "ads", "publish", "alert_review", "utterance", "crm", "hours"]);
 
-/** Where a proposal came from, in words, from its originating_finding ref. */
+/** Where a proposal came from, in words, from its originating_finding ref; null when there are none for it. */
 export function originWord(ref: string | null | undefined, tr: Tr = EN()): string | null {
   if (!ref) return null;
   const rec = /^report:[^:]+:rec:(\d+)$/.exec(ref);
   if (rec) return tr("origin.report", { n: Number(rec[1]) + 1 });
   const prefix = ref.split(":")[0] ?? "";
-  return ORIGINS.has(prefix) ? tr(`origin.${prefix}`) : ref;
+  return ORIGINS.has(prefix) ? tr(`origin.${prefix}`) : null;
 }
 
 /** The list's short reversibility: "easy to undo" … "irreversible". */
@@ -789,7 +793,9 @@ export interface EvidenceLine {
  * current record decides the basis (basis.ts) and the source word; a
  * named field with no current record is NOT RECORDED. Without one it is
  * ASSUMED — basis.ts: "an input to a forecast that nobody measured or
- * stated" — never promoted to anything stronger.
+ * stated" — never promoted to anything stronger. The field is named in
+ * words, never by its key; the short names are English only, so another
+ * language prints where the figure came from alone.
  */
 export function evidenceLines(
   assumptions: readonly AssumptionLike[],
@@ -814,8 +820,16 @@ export function evidenceLines(
     }
     const fact = facts[key];
     const basis = basisOfKey(key, facts);
-    const source = fact ? `${sourceLabel(fact.source_kind, st)} · ${key}` : key;
-    return { statement: a.statement, source, basis: basis ?? "NOT RECORDED", leansHard };
+    const field = w.locale === "en" ? keyWords(key) : null;
+    const source = [fact ? sourceLabel(fact.source_kind, st) : null, field]
+      .filter(Boolean)
+      .join(" · ");
+    return {
+      statement: a.statement,
+      source: source || w.tr("evidence.noSource"),
+      basis: basis ?? "NOT RECORDED",
+      leansHard,
+    };
   });
 }
 

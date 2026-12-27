@@ -196,7 +196,8 @@
   font-weight: 600;
 }
 .py-first + .cs,
-.py-screen > .cs + .cs {
+.py-screen > .cs + .py-note,
+.py-screen > :is(.cs, div) + :is(.cs, div) {
   margin-top: 15px;
 }
 .py-due-wrap {

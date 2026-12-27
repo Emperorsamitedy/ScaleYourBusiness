@@ -33,7 +33,7 @@ import { shortDate } from "../../lib/charts/model";
 import { Fold } from "../sheet/Fold";
 import { SheetCard } from "../sheet/PageHead";
 import { useAppLocale } from "../sheet/useTr";
-import { useChartWidth } from "./useChartWidth";
+import { textWidth, useChartWidth } from "./useChartWidth";
 
 export interface CashChartPoint {
   label: string;
@@ -110,16 +110,22 @@ export function CashChart({
   const pts = model.points;
   const TOP = bare && pins.length > 0 ? 26 : 14;
   const H = bare ? (narrow ? 96 : 124) : narrow ? 160 : 220;
-  // Words at the lines' ends need the room; a phone keeps the figures alone.
-  const worded = plain !== undefined && !narrow;
-  // A phone's figures get the width the longest of them takes (about 6.6 px a character).
-  const figure = Math.max(
-    0,
-    ...[pts[pts.length - 1]?.high ?? 0, pts[pts.length - 1]?.low ?? 0, model.line.amount].map(
-      (v) => wholeMoney(v, model.currency, locale).length,
-    ),
-  );
-  const AXIS_W = worded ? 200 : Math.max(narrow ? 64 : 76, 10 + Math.ceil(figure * 6.6));
+  const money = (v: number) => wholeMoney(v, model.currency, locale);
+  const last = pts[pts.length - 1];
+  const endFigures = [money(last?.high ?? 0), money(last?.low ?? 0), money(model.line.amount)];
+  // Words at the lines' ends need the room; a phone keeps the figures alone, and so
+  // does any chart whose words would take too much of the plot. Neither is ever cut.
+  const wordsW = plain
+    ? 10 +
+      textWidth(
+        [plain.good(endFigures[0]!), plain.slow(endFigures[1]!), plain.line(endFigures[2]!)],
+        6.8,
+      )
+    : 0;
+  const worded = plain !== undefined && !narrow && wordsW <= width * 0.42;
+  const AXIS_W = worded
+    ? Math.max(200, wordsW)
+    : Math.max(narrow ? 64 : 76, 10 + textWidth(endFigures));
   const height = TOP + H + 28;
   const plotR = width - AXIS_W;
   const step = (plotR - 12) / Math.max(1, pts.length - 1);
@@ -131,10 +137,8 @@ export function CashChart({
   const top = max + pad;
   const bottom = min - pad;
   const y = (v: number) => TOP + ((top - v) / (top - bottom)) * H;
-  const money = (v: number) => wholeMoney(v, model.currency, locale);
   const shown = at ?? model.tight ?? pts.length - 1;
   const p = pts[shown];
-  const last = pts[pts.length - 1];
 
   const band =
     pts.map((q, i) => `${i === 0 ? "M" : "L"}${x(i)},${y(q.high)}`).join(" ") +

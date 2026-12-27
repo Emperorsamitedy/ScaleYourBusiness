@@ -48,6 +48,7 @@ import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { PostsContext } from "../../lib/content/context";
 import type { FilmSheetData } from "../../lib/content/film";
+import { minorUnitExponent } from "../../lib/core/money";
 import {
   channelWord,
   disclosureWords,
@@ -262,11 +263,11 @@ function watchDay(day: string, locale: AppLocale = "en"): string {
 /** "€72,543": a season's total, whole units, in the reader's language. */
 function seasonMoney(minor: number, currency: string | null, locale: AppLocale): string {
   if (!currency) return num(minor, 0, locale);
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(intlTag(locale), {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
-  }).format(minor / 100);
+  }).format(minor / 10 ** minorUnitExponent(currency));
 }
 
 /**
@@ -366,6 +367,7 @@ export function ContentScreen() {
   const day = (iso: string) => dayWord(iso, locale);
   const short = (iso: string) => shortDay(iso, locale);
   const kindWord = (kind: ContentItem["kind"]) => tr(`kind.${kind}`);
+  const titleOf = (item: ContentItem) => itemTitle(item, tr);
 
   const load = useCallback(async () => {
     const [contentRes, goalsRes] = await Promise.all([fetch("/api/content"), fetch("/api/goals")]);
@@ -438,10 +440,19 @@ export function ContentScreen() {
       void fetch("/api/content")
         .then(async (res) => {
           if (!res.ok) return;
-          const fresh = (await res.json()) as { items: ContentItem[]; media?: MediaState };
+          const fresh = (await res.json()) as {
+            items: ContentItem[];
+            media?: MediaState;
+            evidence_words?: Record<string, string>;
+          };
           setState((cur) =>
             cur.phase === "ready" && !cur.busy
-              ? { ...cur, items: fresh.items, media: fresh.media ?? cur.media }
+              ? {
+                  ...cur,
+                  items: fresh.items,
+                  media: fresh.media ?? cur.media,
+                  evidenceWords: fresh.evidence_words ?? cur.evidenceWords,
+                }
               : cur,
           );
         })
@@ -568,6 +579,8 @@ export function ContentScreen() {
     const media = tileMedia(item);
     return media && !unloadable.has(media.src) ? [{ item, media }] : [];
   });
+  const openTile = open ? tileMedia(open) : null;
+  const openMedia = openTile && !unloadable.has(openTile.src) ? openTile : null;
   const calendar = calendarStrip(s.items, today);
   const calendarDays = calendar?.weeks.flat() ?? [];
   const itemById = new Map(s.items.map((i) => [i.id, i]));
@@ -583,7 +596,9 @@ export function ContentScreen() {
       const g = m[2] ? goalById.get(m[2]) : undefined;
       return tr("evidence.goal", { goal: g?.statement ?? tr("evidence.goalUnknown") });
     }
-    return tr("evidence.fact", { fact: s.evidenceWords[key] ?? key });
+    const words = s.evidenceWords[key] ?? tr("evidence.unnamed");
+    // An ad, a finding or a post it learned from ("ad:…") is not a profile fact.
+    return /^[a-z_]+:/.test(key) ? words : tr("evidence.fact", { fact: words });
   };
   const evidence = open?.provenance?.evidence ?? [];
   // Two keys of one thing (a channel's type and platform) are one line.
@@ -688,7 +703,7 @@ export function ContentScreen() {
                     aria-pressed={open?.id === item.id}
                     onClick={() => pick(item.id)}
                   >
-                    <span className="ct-tile-frame" title={itemTitle(item)}>
+                    <span className="ct-tile-frame" title={titleOf(item)}>
                       {media.kind === "video" ? (
                         // The fragment makes the first frame the poster where metadata alone draws none.
                         <video
@@ -711,7 +726,7 @@ export function ContentScreen() {
                         />
                       )}
                     </span>
-                    <span className="sr-only">{itemTitle(item)}</span>
+                    <span className="sr-only">{titleOf(item)}</span>
                     <span className="ct-tile-line">
                       {channelWord(item.channel_label, tr)} · {date ? short(date) : tr("anytime")}
                     </span>
@@ -786,8 +801,8 @@ export function ContentScreen() {
                           key={e.id}
                           type="button"
                           className="ct-cal-pick"
-                          title={itemTitle(item)}
-                          aria-label={`${itemTitle(item)} · ${stateWord(item, short, tr).word}`}
+                          title={titleOf(item)}
+                          aria-label={`${titleOf(item)} · ${stateWord(item, short, tr).word}`}
                           aria-pressed={open?.id === e.id}
                           onClick={() => pick(e.id)}
                         >
@@ -815,7 +830,7 @@ export function ContentScreen() {
                       {d.entries
                         .map((e) => {
                           const item = itemById.get(e.id);
-                          return `${item ? itemTitle(item) : ""} (${markWord(e.mark)})`;
+                          return `${item ? titleOf(item) : ""} (${markWord(e.mark)})`;
                         })
                         .join("; ")}
                     </li>
@@ -857,7 +872,7 @@ export function ContentScreen() {
                           aria-pressed={open?.id === item.id}
                           onClick={() => pick(item.id)}
                         >
-                          {itemTitle(item)}
+                          {titleOf(item)}
                         </button>
                         <span className="src ct-sub">
                           {channelWord(item.channel_label, tr)}
@@ -887,7 +902,7 @@ export function ContentScreen() {
           <section
             className="cs ct-detail"
             ref={detailRef}
-            aria-label={tr("detail.aria", { id: itemTitle(open) })}
+            aria-label={tr("detail.aria", { id: titleOf(open) })}
           >
             <header className="cs-head">
               <div>
@@ -896,7 +911,7 @@ export function ContentScreen() {
                   {open.channel_label !== open.kind && ` · ${kindWord(open.kind)}`} ·{" "}
                   {open.scheduled_for ? day(open.scheduled_for) : tr("anytime")}
                 </p>
-                <h2 className="cs-title">{itemTitle(open)}</h2>
+                <h2 className="cs-title">{titleOf(open)}</h2>
               </div>
               <div className="cs-meta">
                 <span className={`word ${stateWord(open, short, tr).tone}`}>
@@ -907,8 +922,28 @@ export function ContentScreen() {
             <div className="cs-body ct-detail-body">
               {open.media_path && (
                 <div className="ct-media">
-                  <span>{tr("detail.media", { what: mediaWord(open.provenance, tr) })}</span>
-                  <span className="ct-media-path">{open.media_path.split("/").pop()}</span>
+                  <p className="cs-label">
+                    {tr("detail.media", { what: mediaWord(open.provenance, tr) })}
+                  </p>
+                  {openMedia?.kind === "video" && (
+                    <video
+                      key={openMedia.src}
+                      src={`${openMedia.src}#t=0.1`}
+                      preload="metadata"
+                      controls
+                      playsInline
+                      aria-label={titleOf(open)}
+                      onError={() => setUnloadable((cur) => new Set(cur).add(openMedia.src))}
+                    />
+                  )}
+                  {openMedia?.kind === "image" && (
+                    <img
+                      src={openMedia.src}
+                      alt={titleOf(open)}
+                      decoding="async"
+                      onError={() => setUnloadable((cur) => new Set(cur).add(openMedia.src))}
+                    />
+                  )}
                 </div>
               )}
               <div className="ct-detail-text">
@@ -1056,7 +1091,7 @@ export function ContentScreen() {
                     {CALL_CONTINUES.has(vc.call) && (
                       <Link
                         className="ct-next"
-                        href={`/studio?about=${encodeURIComponent(nextSubject(open.title, vc.hook))}`}
+                        href={`/studio?about=${encodeURIComponent(nextSubject(titleOf(open), vc.hook))}`}
                       >
                         {tr("call.next")} <span aria-hidden="true">→</span>
                       </Link>
@@ -1271,8 +1306,12 @@ export function ContentScreen() {
                 <li key={g.goal_id}>
                   <span>{g.statement ?? "-"}</span>
                   <span className="ct-goal-meta">
-                    {g.horizon ? horizonWord(g.horizon, tr) : ""}
-                    {g.target_value ? ` · ${tr("goals.target", { value: g.target_value })}` : ""}
+                    {[
+                      g.horizon ? horizonWord(g.horizon, tr) : null,
+                      g.target_value ? tr("goals.target", { value: g.target_value }) : null,
+                    ]
+                      .filter((part) => part !== null)
+                      .join(" · ")}
                   </span>
                 </li>
               ))}

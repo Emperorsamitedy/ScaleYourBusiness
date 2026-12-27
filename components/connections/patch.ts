@@ -134,7 +134,14 @@ export type CnTab = "read" | "files" | "write";
 export const CN_TABS: readonly CnTab[] = ["read", "files", "write"];
 
 /** The keys a sign-in for a write permission comes back with (each section reads its own). */
-const WRITE_RETURNS: readonly string[] = ["meta", "google", "gads", "tiktok", "tiktokads"];
+const WRITE_RETURNS: readonly string[] = [
+  "meta",
+  "instagram",
+  "google",
+  "gads",
+  "tiktok",
+  "tiktokads",
+];
 
 /**
  * Pure: the part an address opens on, or null for the first. `?tab=` names

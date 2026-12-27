@@ -8,10 +8,11 @@
 //              (never another), and redeeming it joins;
 //   "wrong"    signed in as someone else — sign out first; nothing joins.
 //
-// L-3c: its words are the "invite.actions" catalogue; the server's refusals
-// stay English until L-4.
+// L-3c: its words are the "invite.actions" catalogue; the server's English
+// refusals are read back through "authWords", as on the sign-in screen (L-4a).
 
 import { useState } from "react";
+import { authErrorWords } from "../../lib/auth/error-words";
 import { useTr } from "../sheet/useTr";
 
 export function InviteActions({
@@ -23,20 +24,24 @@ export function InviteActions({
   mode: "join" | "sign_in" | "wrong";
   email: string;
 }) {
-  const { tr } = useTr("invite.actions");
+  const { tr, locale } = useTr("invite.actions");
+  const { tr: ta } = useTr("authWords");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
 
   const join = async () => {
     setBusy(true);
     setMessage(null);
+    setError(null);
     const res = await fetch("/api/members/join", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token }),
     }).catch(() => null);
-    const json = (await res?.json().catch(() => ({}))) as {
+    // No answer at all (offline) reads as an empty one, so the sentence below still shows.
+    const json = ((await res?.json().catch(() => null)) ?? {}) as {
       error?: string;
       joined?: boolean;
       redirect?: string;
@@ -46,7 +51,7 @@ export function InviteActions({
     };
     setBusy(false);
     if (!res?.ok) {
-      setMessage(json.error ?? tr("failed"));
+      setError(json.error ? authErrorWords(json.error, ta, locale) : tr("failed"));
       return;
     }
     if (json.joined) {
@@ -86,6 +91,11 @@ export function InviteActions({
       >
         {mode === "join" ? tr("join") : tr("emailLink", { email })}
       </button>
+      {error && (
+        <p className="ax-error" role="alert">
+          {error}
+        </p>
+      )}
       {message && (
         <p className="ax-note" role="status">
           {message}

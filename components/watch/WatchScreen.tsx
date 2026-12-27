@@ -74,6 +74,10 @@ interface LogEntry {
   verdict?: string;
   judged_from?: string;
 }
+/** A line with what it is about in front: "this goal is off track" names the goal. */
+const aboutLine = (e: LogEntry, line: string): string =>
+  e.subject ? `${e.subject} · ${line}` : line;
+
 interface WatchView {
   decision: {
     mode: "instant" | "watching";
@@ -473,9 +477,9 @@ function NotedCard({ log, w }: { log: LogEntry[]; w: WatchDays }) {
         <ul className="wt-notes">
           {noted.map((e, i) => {
             const plain = plainLogWords(e.detail, ww, (k, v) => said(`plain.${k}`, v));
-            const line = plain ?? e.line ?? logWords(e.detail, ww);
+            const line = aboutLine(e, plain ?? e.line ?? logWords(e.detail, ww));
             return (
-              <li key={`${e.at}-${e.kind}`}>
+              <li key={`${e.at}-${e.kind}-${i}`}>
                 <span className="wt-at">{dayText(e.at, false, locale)}</span>
                 <div>
                   <p>{i === 0 && fresh ? <span className="marked">{line}</span> : line}</p>
@@ -540,10 +544,7 @@ function ActivityCard({ log }: { log: LogEntry[] }) {
   const row = (e: LogEntry, i: number) => (
     <li key={`${e.at}-${e.kind}-${i}`}>
       <span className="wt-at">{dayText(e.at, false, locale)}</span>
-      <p>
-        {e.subject ? `${e.subject} · ` : ""}
-        {e.line ?? logWords(e.detail, ww)}
-      </p>
+      <p>{aboutLine(e, e.line ?? logWords(e.detail, ww))}</p>
     </li>
   );
   return (
@@ -612,13 +613,13 @@ function NoticedCard({ log }: { log: LogEntry[] }) {
     <SheetCard title={t("title")}>
       <ul className="wt-notes">
         {noted.map((e, i) => (
-          <li key={`${e.at}-${e.kind}`}>
+          <li key={`${e.at}-${e.kind}-${i}`}>
             <span className="wt-at">{dayText(e.at, false, locale)}</span>
             <p>
               {i === 0 && fresh ? (
-                <span className="marked">{e.line ?? e.detail}</span>
+                <span className="marked">{aboutLine(e, e.line ?? e.detail)}</span>
               ) : (
-                (e.line ?? e.detail)
+                aboutLine(e, e.line ?? e.detail)
               )}
             </p>
           </li>
@@ -866,7 +867,7 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
             <p className="wt-actions">
               <button type="button" disabled={busy} onClick={() => void call({ method: "DELETE" })}>
                 {t("whatsapp.withdraw")}
-              </button>{" "}
+              </button>
               <button
                 type="button"
                 disabled={busy}

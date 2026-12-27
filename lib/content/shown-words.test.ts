@@ -22,6 +22,18 @@ describe("a stored item's title", () => {
     expect(of("Autumn menu — instagram")).toBe("Autumn menu");
     expect(of("Autumn menu: video")).toBe("Autumn menu");
   });
+  it("keeps the marks in a product's own name", () => {
+    expect(of("Bread · rye · instagram, 2026-10-22")).toBe("Bread · rye");
+    expect(of("Bread — rye — instagram")).toBe("Bread — rye");
+  });
+  it("names an item about no one product in the reader's language", () => {
+    const item = {
+      title: "the business itself · instagram, 2026-10-22",
+      channel_label: "instagram",
+    };
+    expect(itemTitle(item, trFor("en", "content"))).toBe("The business itself");
+    for (const l of OTHERS) expect(itemTitle(item, trFor(l, "content"))).not.toMatch(/business/);
+  });
   it("keeps a title that isn't ScaleX's wrapping", () => {
     expect(of("Bread · fresh, daily")).toBe("Bread · fresh, daily");
     expect(of("Autumn menu · facebook, 2026-10-22")).toBe("Autumn menu · facebook, 2026-10-22");
@@ -113,7 +125,12 @@ describe("what a brief was written from", () => {
   it("names every evidence key, never an id", () => {
     const words = evidenceWords(
       [
-        { provenance: { item: { focus: "Mug" }, evidence: [`offers.${id}.name`, "ad:91"] } },
+        {
+          provenance: {
+            item: { focus: "Mug" },
+            evidence: [`offers.${id}.name`, "ad:91", "utterance:7f"],
+          },
+        },
         { provenance: null },
       ],
       fw,
@@ -121,5 +138,6 @@ describe("what a brief was written from", () => {
     );
     expect(words[`offers.${id}.name`]).toMatch(/^Mug · /);
     expect(words["ad:91"]).toBe("Szakmabeli hirdetés");
+    expect(words["utterance:7f"]).toBe("Az Ön szavai");
   });
 });

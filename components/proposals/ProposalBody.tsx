@@ -30,7 +30,6 @@ import {
   changeLines,
   consequence,
   effectSpan,
-  shortRef,
 } from "./queue-model";
 import "../../app/queue.css";
 
@@ -65,9 +64,7 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
     <>
       {titleId && (
         <header className="q-mcard-head">
-          <p className="q-ref">
-            {shortRef(p.id)} · {t("module", { module: p.module })}
-          </p>
+          <p className="q-ref">{t("module", { module: p.module })}</p>
           <h1 id={titleId} className="q-title">
             {p.action.summary}
           </h1>

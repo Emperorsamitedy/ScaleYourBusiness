@@ -298,7 +298,9 @@ export function Orders({ block, onChange }: { block: PoBlock; onChange: () => Pr
                   {waiting && <span className="st-src">{waiting}</span>}
                   {o.error && o.sent === null && <span className="st-src">{o.error}</span>}
                   {o.status === "blocked" && o.blocked_by_limit && (
-                    <span className="st-src">{tr("ruledOut", { rule: o.blocked_by_limit })}</span>
+                    <span className="st-src">
+                      {tr("ruledOut", { rule: o.blocked_by_limit.replace(/^13\.5:\s*/, "") })}
+                    </span>
                   )}
                   {said?.id === o.id && <span className="st-src">{said.text}</span>}
                 </td>

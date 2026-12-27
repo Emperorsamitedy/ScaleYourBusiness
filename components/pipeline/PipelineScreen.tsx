@@ -247,7 +247,10 @@ function StaleRow({ s, busy, act }: { s: StaleView; busy: boolean; act: Act }) {
           {s.deal.stale ? staleWhy(s.deal.stale, words) : ""}
         </p>
         {f?.status === "blocked" && f.blocked_by_limit && (
-          <p className="pl-stale-why">{tr("stale.blocked", { rule: f.blocked_by_limit })}</p>
+          <p className="pl-stale-why">
+            {/* The owner's own words, without the question they answered (13.5). */}
+            {tr("stale.blocked", { rule: f.blocked_by_limit.replace(/^13\.5:\s*/, "") })}
+          </p>
         )}
         {f?.status === "pending" && (
           <p className="pl-stale-why">

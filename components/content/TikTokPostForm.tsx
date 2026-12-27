@@ -141,14 +141,14 @@ export function TikTokPostForm({
         checked={value && !offOnTikTok}
         disabled={offOnTikTok || saving || busy}
         onChange={(e) => set(e.target.checked)}
-      />{" "}
-      {label}
-      {offOnTikTok && <span className="src ct-sub"> · {tr("tiktok.offOnTikTok")}</span>}
+      />
+      <span>{label}</span>
+      {offOnTikTok && <span className="src ct-sub">{tr("tiktok.offOnTikTok")}</span>}
     </label>
   );
 
   return (
-    <div className="ct-why" aria-label={tr("tiktok.title")}>
+    <div className="ct-why" role="group" aria-label={tr("tiktok.title")}>
       <p className="cs-label">{tr("tiktok.title")}</p>
       {loadFailed !== null && <p className="cn-error">{loadFailed}</p>}
       {creator === null && loadFailed === null && <p>{tr("tiktok.loading")}</p>}
@@ -156,7 +156,7 @@ export function TikTokPostForm({
         <>
           {name && <p>{tr("tiktok.account", { name })}</p>}
           <label className="ct-field">
-            <span className="cs-label">{tr("tiktok.whoSees")}</span>{" "}
+            <span className="cs-label">{tr("tiktok.whoSees")}</span>
             <select
               value={privacy}
               disabled={saving || busy}
@@ -181,9 +181,9 @@ export function TikTokPostForm({
               checked={brand}
               disabled={saving || busy}
               onChange={(e) => setBrand(e.target.checked)}
-            />{" "}
-            {tr("tiktok.brand")}
-            {brand && <span className="src ct-sub"> · {tr("tiktok.brandNote")}</span>}
+            />
+            <span>{tr("tiktok.brand")}</span>
+            {brand && <span className="src ct-sub">{tr("tiktok.brandNote")}</span>}
           </label>
           {aiGenerated && <p className="src ct-sub">{tr("tiktok.aiLabel")}</p>}
           <p className="src ct-sub">{tr("tiktok.declaration")}</p>

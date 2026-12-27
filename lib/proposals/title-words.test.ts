@@ -536,6 +536,22 @@ describe("a proposal as a screen reads it", () => {
     for (const l of LOCALES) expect(proposalIn(theirs, l)).toEqual(theirs);
   });
 
+  it("keeps a page's own words in a website change's title, even a bare number or a day", () => {
+    for (const [find, replace] of [
+      ["0045", "12900"],
+      ["2026-12-24", "2026-12-31"],
+    ] as const) {
+      const summary = `On x.example: “${find}” → “${replace}”`;
+      const detail = { url: "https://x.example", find, replace };
+      for (const l of OTHERS) {
+        const read = proposalIn({ module: "site", action: { summary, detail } }, l);
+        expect(read.action.summary, l).toContain(find);
+        expect(read.action.summary, l).toContain(replace);
+        expect(read.action.detail, l).toEqual(detail);
+      }
+    }
+  });
+
   it("says a website change's own sentences too, and leaves another module's as written", () => {
     const change = {
       module: "site",

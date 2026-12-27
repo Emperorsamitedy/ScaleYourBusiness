@@ -80,12 +80,10 @@ async function uploadOne(item: Item, file: File, mode: "blob" | "direct", tr: Tr
   await post({ action: "confirm", item_id: item.id, clip_id: grant.clip_id }, tr("failed"));
 }
 
-const mb = (bytes: number | null, tr: Tr, locale: AppLocale) =>
-  bytes === null
-    ? ""
-    : tr("mediaPanel.megabytes", {
-        n: num(bytes / 1024 / 1024, bytes < 10 * 1024 * 1024 ? 1 : 0, locale),
-      });
+const mb = (bytes: number, tr: Tr, locale: AppLocale) =>
+  tr("mediaPanel.megabytes", {
+    n: num(bytes / 1024 / 1024, bytes < 10 * 1024 * 1024 ? 1 : 0, locale),
+  });
 
 /** The AI fallback's clip length, in seconds, as this panel has always stated it. */
 const CLIP_SECONDS = 5;
@@ -183,7 +181,7 @@ export function MediaPanel(props: {
                 <span className="ct-mono">{c.label}</span>
                 {i === 0 && <span className="src ct-sub">{tr("mediaPanel.clips.opens")}</span>}
               </span>
-              <span className="src">{mb(c.bytes, tr, locale)}</span>
+              {c.bytes !== null && <span className="src">{mb(c.bytes, tr, locale)}</span>}
               <span className="ct-clip-acts">
                 {clips.length > 1 && (
                   <>

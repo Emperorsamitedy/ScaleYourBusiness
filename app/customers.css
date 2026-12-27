@@ -33,7 +33,7 @@
 
 .cu-screen .cu-find {
   padding: 18px 20px 14px;
-  border-bottom: 3px double var(--sheet-ink);
+  border-bottom: var(--card-head-rule, 3px double var(--sheet-ink));
 }
 .cu-screen .cu-search {
   display: block;
@@ -171,7 +171,7 @@
 }
 .cu-screen .cu-rec-head {
   padding: 18px 20px 14px;
-  border-bottom: 3px double var(--sheet-ink);
+  border-bottom: var(--card-head-rule, 3px double var(--sheet-ink));
 }
 .cu-screen .cu-rec-head .cs-title {
   overflow-wrap: anywhere;
@@ -210,7 +210,7 @@
   padding: 14px 20px 15px;
 }
 .cu-screen .cu-rec-block + .cu-rec-block {
-  border-top: 3px double var(--sheet-ink);
+  border-top: var(--card-head-rule, 3px double var(--sheet-ink));
 }
 .cu-screen .cu-facts {
   margin: 0;
@@ -363,6 +363,9 @@
 }
 .cu-screen .cu-ask {
   margin-right: 10px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .cu-screen .cu-fine {
   margin: 17px 0 0;

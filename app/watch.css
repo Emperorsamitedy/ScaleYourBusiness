@@ -429,7 +429,7 @@
   min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--r-s, 0);
   font: inherit;
   max-width: 100%;
 }
@@ -445,7 +445,7 @@
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--sheet-ink);
-  border-radius: 0;
+  border-radius: var(--r-ctl, 0);
   background: transparent;
   font-family: var(--f-mono);
   font-size: calc(12.5px + var(--caps-bump, 0px));
@@ -459,6 +459,9 @@
   cursor: default;
 }
 .wt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 10px 0 0;
 }
 
@@ -475,8 +478,8 @@
   }
 }
 @media (max-width: 719px) {
+  /* The date column stays: "szept. 29." fills it. */
   .wt-notes li {
-    grid-template-columns: 60px minmax(0, 1fr);
     gap: var(--s-3);
   }
 }
@@ -525,6 +528,7 @@
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--rule);
+  border-radius: var(--r-s, 0);
   background: var(--paper);
   color: var(--sheet-ink);
   font-size: 16px;

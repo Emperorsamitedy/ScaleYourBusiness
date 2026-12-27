@@ -23,6 +23,7 @@ import type { DerivedPiece, KitFactKey, PageKit } from "../../lib/pages/kit";
 import type { GoogleKit, PlaceFactKey, SocialKit } from "../../lib/pages/places";
 import { TIKTOK_LIMITS, X_LIMITS } from "../../lib/pages/places";
 import { useCn } from "./useCn";
+import { storedDay } from "./words";
 
 interface View {
   kit: PageKit;
@@ -85,7 +86,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export function PageSetupSection() {
-  const { t } = useCn("connections.pageSetup");
+  const { t, locale } = useCn("connections.pageSetup");
   const [view, setView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
   /** The row last copied, and whether it worked: said beside its button and to a screen reader. */
@@ -203,9 +204,7 @@ export function PageSetupSection() {
     (g, i, all) => all.findIndex((o) => o.key === g.key) === i,
   );
   const watchingUntil =
-    first_posts.watching_until === null
-      ? null
-      : new Date(first_posts.watching_until).toLocaleDateString();
+    first_posts.watching_until === null ? null : storedDay(first_posts.watching_until, locale);
 
   const firstPostsStep = (
     <li>
@@ -228,6 +227,7 @@ export function PageSetupSection() {
           <p className="cn-setup-go">
             <button
               type="button"
+              className="ghost"
               disabled={firstPosts === "asking"}
               onClick={() => {
                 setFirstPosts("asking");

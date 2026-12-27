@@ -17,6 +17,18 @@ const AD =
   /^(.+?)( \(a competitor you listed\))?: (video|image|several cards or versions), running (\d+) days?( and still live)?, (\d+) versions?((?:; .*)?)$/s;
 const COMPETITOR = /^(.+?): ((?:sells|prices|strong at|weak at|rated) .+)$/s;
 
+/** What a brief's reference points at, by its prefix; any other is the owner's own words. */
+const SOURCE_OF: Readonly<Record<string, string>> = {
+  ad: "ad",
+  finding: "finding",
+  competitor: "competitor",
+  trend: "trend",
+  post: "post",
+  performance: "post",
+  hooks: "post",
+  video: "post",
+};
+
 const capital = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 /** "Name: value", or the bank's question and its answer after it. */
 const pair = (label: string, value: string) =>
@@ -130,10 +142,9 @@ export function evidenceWords(
     const focus = typeof p.item?.focus === "string" ? p.item.focus : null;
     for (const key of p.evidence) {
       if (typeof key !== "string" || key in out) continue;
-      const kind = /^(ad|finding|competitor|post|performance|hooks|video|trend):/.exec(key)?.[1];
+      const kind = /^([a-z_]+):/.exec(key)?.[1];
       if (kind) {
-        const mine = kind === "performance" || kind === "hooks" || kind === "video";
-        out[key] = studio(`source.${mine ? "post" : kind}`);
+        out[key] = studio(`source.${SOURCE_OF[kind] ?? "voice"}`);
       } else {
         out[key] = factName(key, fw, key.startsWith("offers.") ? focus : null);
       }
