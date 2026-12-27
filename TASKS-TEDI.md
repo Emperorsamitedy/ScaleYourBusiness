@@ -195,6 +195,12 @@ fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notif
       "Try again" where a screen can't load, and the emergency stop in the top bar on every page. Nothing
       was removed that says a cost, a limit, a consent or what can't be undone
 
+From the message of 27 December, 15:18:
+
+- [x] 99. Room above the card on Report before there is a report. Any page that opens with a card
+      and no heading now gets the same 22 px as the others (`app/sheet.css`); 34 screens measured as a
+      new business, and Report was the only one without it.
+
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

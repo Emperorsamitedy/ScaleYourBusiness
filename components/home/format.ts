@@ -73,6 +73,6 @@ export const fullWhen = (ms: number, locale: AppLocale): string =>
  */
 export function summaryHead(summary: string): string {
   if (summary.length <= 110) return summary;
-  const at = summary.search(/:\s*(?=[\d€$£])/u);
+  const at = summary.search(/:\s+(?=[\d€$£])/u);
   return at > 20 ? summary.slice(0, at) : summary;
 }

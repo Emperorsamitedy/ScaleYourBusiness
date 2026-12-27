@@ -506,6 +506,11 @@ optgroup {
     padding: 0 14px 34px;
   }
 }
+/* The page's head brings its own room above it. A page with no head (Report,
+   before there is one) starts with its card: the same room. */
+.screen > .cs:first-child {
+  margin-top: 22px;
+}
 
 .ph {
   display: flex;

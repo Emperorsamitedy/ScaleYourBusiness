@@ -36,7 +36,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EmergencyStop } from "../execution/EmergencyStop";
-import { summaryHead } from "../home/format";
+import { cardTitle } from "../home/DecisionCard";
 import { moneyText } from "../sheet/num";
 import { RangeBar } from "../sheet/RangeBar";
 import { useTr } from "../sheet/useTr";
@@ -1425,7 +1425,7 @@ export function QueueScreen() {
             .filter((p) => picked.has(p.id))
             .map((p) => (
               <div key={p.id}>
-                <h2 className="q-picked-title">{summaryHead(p.action.summary)}</h2>
+                <h2 className="q-picked-title">{cardTitle(p.action)}</h2>
                 {changeLines(p.action, undefined, qw) && changeBlock(p, true)}
               </div>
             ))}
