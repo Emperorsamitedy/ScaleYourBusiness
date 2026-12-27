@@ -324,6 +324,11 @@
 .ak-lex.live {
   color: var(--live);
 }
+/* The face makes the name's line taller: the time beside it keeps the name's middle. */
+.ak-lex,
+.ak-lex ~ .ak-at {
+  vertical-align: middle;
+}
 .ak-queued-link {
   margin: 10px 0 0;
   font-size: 14px;
@@ -414,6 +419,24 @@
 :root:has(.lx-dock) .sx-body {
   margin-right: var(--lx-dock);
   transition: margin-right 0.22s var(--sx-ease, ease-out);
+}
+/* The bar stays above Lex: its foot line is whole, and a menu opened from it
+   (the bell's) lies over Lex, the one pressed last on top (TASKS-TEDI 112, 113). */
+:root:has(.lx-dock) .sx-top {
+  z-index: 49;
+}
+/* Lex leaves the way it came, and the page moves back with it (TASKS-TEDI 114). */
+.lx-pop.lx-leaving {
+  animation: lx-pop-out 0.2s var(--sx-ease, ease-in) forwards;
+}
+@keyframes lx-pop-out {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+:root:has(.lx-leaving) .sx-body {
+  margin-right: 0;
 }
 /* The quiet first view: the face and the bar in the middle, on the desk's
    own dark, and the questions passing by under them. Nothing else to read. */
@@ -872,7 +895,13 @@
   }
 }
 .lxi-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
   margin: 14px 0 0;
+}
+.lxi-start:empty {
+  display: none;
 }
 /* An answer given in this sitting, with the way to change it beside it. */
 .lxi-past-a {

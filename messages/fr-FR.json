@@ -5736,6 +5736,7 @@
     },
     "descriptor": "Rien ne change tant que vous n’avez pas validé.",
     "openFull": "Ouvrir toute la conversation",
+    "longer": "Version plus longue",
     "interview": {
       "withLex": "Le faire avec Lex",
       "intro": "Arrêtez quand vous voulez : vos réponses sont conservées.",

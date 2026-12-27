@@ -30,6 +30,7 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import { BOUNDARIES_KEY } from "../proposals/hard-limits";
 import type { AnswerLlm, IntentLlm } from "./service";
 import { ownerLanguageLine } from "../llm/language";
+import { LONGER_LINE } from "./longer";
 import { answerSystemBlocks, coerceIntent, postMessage, readThread } from "./service";
 import { confirmChange } from "../assistant/changes";
 import type { ActionRunOutcome, RunContext } from "../assistant/run-action";
@@ -449,6 +450,26 @@ describe("rule 8 — the answer's context is cached from turn two", () => {
 // TASKS-LEX (the owner, 2026-11-28): Lex starts every action it may through
 // the module's own proposer, refuses what it may never start, keeps each
 // role to what its screens allow, and reads every module for its answers.
+describe("TASKS-TEDI 109: the longer version", () => {
+  it("asks the same question again, in full, and shows the words as the owner's", async () => {
+    const s = await fresh();
+    const asked: string[] = [];
+    const answerLlm: AnswerLlm = async ({ user }) => {
+      asked.push(user);
+      return { text: "Short.", calls: [] };
+    };
+    const seams = { intentLlm: intentAs("ask"), answerLlm };
+    await postMessage(s.profile_id, s.account_id, "How did last week go?", seams);
+    const out = await postMessage(s.profile_id, s.account_id, "Longer version", {
+      // No model reads these words: this one would call them a request.
+      intentLlm: intentAs("request"),
+      answerLlm,
+    });
+    expect(out.owner).toMatchObject({ text: "Longer version", intent: "ask" });
+    expect(asked).toEqual(["How did last week go?", `How did last week go?\n\n${LONGER_LINE}`]);
+  });
+});
+
 describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () => {
   const counting = () => {
     const calls: string[] = [];

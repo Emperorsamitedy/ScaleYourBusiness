@@ -44,6 +44,7 @@ import { Composer } from "./Composer";
 import { InPlaceDecision } from "./InPlaceDecision";
 import { InterviewOffer } from "./InterviewOffer";
 import { LexInterview } from "./LexInterview";
+import { Longer } from "./Longer";
 import { TryAgain } from "./TryAgain";
 import { earlierQuestions } from "./chat-view";
 import type { Turn } from "./chat-view";
@@ -246,6 +247,11 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
               />
             )}
             {!interviewing && s.busy && <ChatBusy text={tr("thinking")} />}
+            {!interviewing && (
+              <p className="lxi-start">
+                <Longer chat={chat} />
+              </p>
+            )}
             <div ref={endRef} />
           </div>
 

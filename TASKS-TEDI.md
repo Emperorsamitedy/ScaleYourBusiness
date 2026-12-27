@@ -221,6 +221,24 @@ From the messages of 27 December, 15:23 to 15:35 (and the thread under "most of 
       (`components/intake/FactCard.tsx`)
 - [x] 105. The strip's scroll bar is lower, halfway between the boxes and the foot of the strip
 
+## New after 27 December 15:35 (read 27 December, 18:28)
+
+- [ ] 106. Instagram's own window still says "SYB-IG": that is the app's name in Meta's developer
+      dashboard, so the owner changes it there. No code
+- [ ] 107. Step-by-step pictures of what to press when connecting (their users: gym owners). The
+      walkthroughs of TASKS-MARKETING G-1 to G-6 in the worktree SYB-tedi-plan
+- [ ] 108. Connecting Instagram for posting stops on Instagram's page "Insufficient De…" (cut off in
+      the picture; read as "Insufficient Developer Role", not confirmed). If so, the Instagram account
+      has to be added as a tester of the app and accept, or the app has to pass Meta's review
+- [x] 109. Lex answers in one or two short sentences, with "Longer version" beside "Do it with Lex"
+      that sends those words as the owner's message (`lib/chat/longer.ts`)
+- [ ] 110. Setting up the account asks for Lex's name and how he should work and talk. The name exists
+      in Settings (97); the step in the set-up and the way of talking are not built
+- [ ] 111. Their idea ("maybe"): show ScaleX as many agents with one head agent, Lex, who reports
+- [x] 112. Lex's box ran over the line under the top bar.
+- [x] 113. The box opened last lies on top: notifications over Lex.
+- [x] 114. Lex's box slides away when closed.
+
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

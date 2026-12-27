@@ -5736,6 +5736,7 @@
     },
     "descriptor": "Nothing changes until you approve.",
     "openFull": "Open the full conversation",
+    "longer": "Longer version",
     "interview": {
       "withLex": "Do it with Lex",
       "intro": "Stop any time: your answers are kept.",

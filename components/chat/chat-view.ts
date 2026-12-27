@@ -27,6 +27,21 @@ export interface Turn {
   intent: string | null;
 }
 
+/**
+ * Pure: whether "Longer version" stands under the thread (TASKS-TEDI 109):
+ * the last turn is Lex's answer to a question, and isn't the longer one yet.
+ */
+export function offersLonger(turns: readonly Turn[], longer: string): boolean {
+  const [asked, reply] = turns.slice(-2);
+  return (
+    asked?.role === "owner" &&
+    reply?.role === "system" &&
+    !reply.id.startsWith("err-") &&
+    (asked.intent === "ask" || asked.intent === "social") &&
+    asked.text !== longer
+  );
+}
+
 /** Postgres prints "2026-10-17 15:20:35.26+00"; make it ISO before parsing. */
 export function parseTs(s: string): number {
   const iso = s

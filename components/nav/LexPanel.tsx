@@ -46,6 +46,7 @@ import { chipQuestions } from "../chat/ChatScreen";
 import { InPlaceDecision } from "../chat/InPlaceDecision";
 import { InterviewOffer } from "../chat/InterviewOffer";
 import { LexInterview } from "../chat/LexInterview";
+import { Longer } from "../chat/Longer";
 import { TryAgain } from "../chat/TryAgain";
 import type { Turn } from "../chat/chat-view";
 import { asksForInterview } from "../chat/interview-model";
@@ -287,6 +288,7 @@ function LexThread({
               <button type="button" className="lxi-link" onClick={() => onInterview(true)}>
                 {tr("interview.withLex")}
               </button>
+              <Longer chat={chat} />
             </p>
           )}
           <div ref={end} />
@@ -366,6 +368,24 @@ function PassingQuestions({ chat }: { chat: Chat }) {
   );
 }
 
+/** How long Lex takes to leave: app/chat.css lx-pop-out. */
+const LEAVE_MS = 200;
+
+/** Whether Lex is still drawn: while open, and for as long as it takes to slide away. */
+function useLeaving(open: boolean): boolean {
+  const [shown, setShown] = useState(open);
+  useEffect(() => {
+    if (open) {
+      setShown(true);
+      return;
+    }
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => setShown(false), still ? 0 : LEAVE_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+  return open || shown;
+}
+
 /**
  * Lex beside the page: docked down the right edge of a wide screen. A dialog
  * that is not modal: nothing behind it is covered or held still, Escape
@@ -394,7 +414,9 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
     };
   }, [open]);
 
-  if (!open) return null;
+  const shown = useLeaving(open);
+  if (!shown) return null;
+  const leaving = open ? "" : " lx-leaving";
   const turns = s.phase === "ready" ? s.turns.length : 0;
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Escape") {
@@ -405,7 +427,8 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
   if (s.phase === "ready" && quietStart(turns, interview !== null, facts)) {
     return (
       <aside
-        className="lx-pop lx-dock lx-quiet"
+        className={`lx-pop lx-dock lx-quiet${leaving}`}
+        inert={!open}
         role="dialog"
         aria-modal="false"
         aria-labelledby="lx-pop-title"
@@ -439,7 +462,8 @@ function LexPop({ chat, open, onClose, business, facts, interview, onInterview }
   }
   return (
     <aside
-      className="lx-pop lx-dock"
+      className={`lx-pop lx-dock${leaving}`}
+      inert={!open}
       role="dialog"
       aria-modal="false"
       aria-labelledby="lx-pop-title"
