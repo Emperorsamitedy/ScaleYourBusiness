@@ -2112,6 +2112,10 @@
     }
   },
   "connections": {
+    "filePick": {
+      "choose": "Fájl kiválasztása",
+      "none": "Még nincs kiválasztva fájl"
+    },
     "meta": {
       "title": "Összekapcsolt platformok · ScaleX"
     },
@@ -2806,7 +2810,7 @@
         "internal": "Hiba történt a mi oldalunkon. Semmi sem lett összekapcsolva.",
         "generic": "A Facebookos bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       },
-      "nothingSent": "Az összekapcsolás ellenőrzi a tokent, és rögzíti a hozzájárulását. Semmi sem jelenik meg és semmi sem változik, amíg Ön egyenként jóvá nem hagyja.",
+      "nothingSent": "Az összekapcsolás ellenőrzi a tokent, és rögzíti a hozzájárulását. Csak az jelenik meg és csak az változik, amit Ön egyenként jóváhagy.",
       "nothingSentShop": "Az összekapcsolás ellenőrzi a tokent, és rögzíti a hozzájárulását. A boltjában csak az változik, amit Ön egyenként jóváhagy.",
       "disconnectNote": "A leválasztás azonnal törli itt a tokent. A Meta oldalán semmit sem von vissza: az ottani engedélyek visszavonásához távolítsa el az alkalmazást az üzleti beállításaiból.",
       "disconnectNoteShop": "A leválasztás azonnal törli itt a tokent. Ha a Shopifyban is vissza szeretné vonni az engedélyt, távolítsa el az alkalmazást a Shopify adminfelületén.",
@@ -3171,7 +3175,7 @@
       "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
       "opening": "A TikTok megnyitása…",
       "signIn": "Bejelentkezés a TikTokkal, és ezek engedélyezése",
-      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer beolvassa a kampányait. A TikTokon semmi sem változik, amíg Ön jóvá nem hagy egy javaslatot.",
+      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer beolvassa a kampányait. A TikTokon csak az változik, amit Ön egy javaslatban jóváhagy.",
       "access": {
         "title": "A hozzáférés, őszintén",
         "check": "A TikTok minden fejlesztői alkalmazást ellenőriz, mielőtt a bejelentkezés működne vele, általában két-három munkanapon belül. Amíg a ScaleX alkalmazása át nem megy rajta, a TikTok elutasítja a bejelentkezést, és a ScaleX ezt meg is mondja.",
@@ -3254,7 +3258,7 @@
       "managerNote": "menedzserfiók: a ScaleX magát a hirdetési fiókot kapcsolja össze",
       "connectAccount": "Ennek a hirdetési fióknak az összekapcsolása",
       "signIn": "Bejelentkezés a Google-lel és a Google Ads engedélyezése",
-      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer beolvassa a költését. A Google Ads-ben semmi sem változik, amíg Ön jóvá nem hagy egy javaslatot.",
+      "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer beolvassa a költését. A Google Ads-ben csak az változik, amit Ön egy javaslatban jóváhagy.",
       "reason": {
         "unavailable": "A Google Ads még nincs beállítva.",
         "already_connected": "A Google Ads már össze van kapcsolva. Másik fiók összekapcsolásához előbb vonja vissza.",
@@ -3975,7 +3979,7 @@
       },
       "worth": {
         "title": "Amit egy emlékeztető visszahozhat",
-        "body": "{carts} kosárnál ez nagyjából {low}–{high} rendelés. Amint az emlékeztetők elindulnak, Lex az Ön saját adatát méri."
+        "body": "{carts} kosárnál ez nagyjából {low}-{high} rendelés. Amint az emlékeztetők elindulnak, Lex az Ön saját adatát méri."
       }
     }
   },
@@ -10371,13 +10375,13 @@
         "instagramPost": "A ScaleX bejegyzéseket és Reels-videókat tehet közzé abban az Instagram-fiókban, amellyel bejelentkezik, mindegyiket csak az Ön jóváhagyása után.",
         "instagramNoDelete": "Az Instagram nem engedi, hogy a ScaleX törölje az így közzétett bejegyzést, ezért nem tudja levenni: ha el szeretné távolítani, törölje az Instagram alkalmazásban.",
         "metaAds": "A ScaleX szüneteltetheti vagy folytathatja a kampányokat, módosíthatja a napi keretüket, és az Ön által jóváhagyott bejegyzésekből szüneteltetett állapotban új kampányokat, hirdetéssorozatokat, kreatívokat és hirdetéseket hozhat létre. A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
-        "tiktokAdsRead": "A ScaleX naponta egyszer beolvassa az egyes kampányok napi költését és a TikTok által hozzájuk rendelt webhelyes vásárlásokat.",
-        "tiktokAdsChange": "A ScaleX szüneteltethet vagy folytathat egy kampányt, vagy módosíthatja a napi keretét, minden alkalommal csak az Ön jóváhagyása után. A TikTok ezt az olvasással együtt adja meg, ezért a ScaleX külön engedélyként kezeli, amelyet Ön visszavonhat.",
+        "tiktokAdsRead": "A ScaleX naponta egyszer beolvassa az egyes kampányok napi költését és azokat a weboldalon történt vásárlásokat, amelyeket a TikTok hozzájuk rendel.",
+        "tiktokAdsChange": "A ScaleX szüneteltethet vagy folytathat egy kampányt, vagy módosíthatja a napi keretét, minden alkalommal csak az Ön jóváhagyása után. A TikTok ezt az olvasással együtt adja meg, ezért a ScaleX külön hozzájárulásként kezeli, amelyet Ön visszavonhat.",
         "tiktokAdsNever": "A ScaleX soha nem hoz létre és nem töröl kampányt, és soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
         "emailSend": "A ScaleX elküldheti az Ön által jóváhagyott kampányokat a következő feladótól: {sender}, azoknak az ügyfeleknek, akik kifejezetten beleegyeztek, hogy Ön írjon nekik.",
         "emailNever": "A ScaleX soha nem küld e-mailt annak, aki nem egyezett bele kifejezetten, vagy aki leiratkozott.",
-        "googleOne": "A Google egyetlen engedélyt ad a cégprofilokhoz, és ezzel egy alkalmazás a vélemények olvasása mellett válaszokat is közzétehet és módosíthat, valamint szerkesztheti az adatlapot.",
-        "googleReads": "A ScaleX naponta egyszer beolvassa vele a véleményeit. Közzétehet egy Ön által jóváhagyott választ, szóról szóra, azzal a jelzéssel, hogy AI segítségével készült, és módosíthatja az adatlap nyitvatartását, miután Ön jóváhagyta a pontos változtatást.",
+        "googleOne": "A Google egyetlen engedélyt ad a vállalkozások cégprofiljához, és ezzel egy alkalmazás az értékelések olvasása mellett válaszokat is közzétehet és módosíthat, valamint szerkesztheti az adatlapot.",
+        "googleReads": "A ScaleX naponta egyszer beolvassa vele az értékeléseit. Közzétehet egy Ön által jóváhagyott választ, szóról szóra, azzal a jelzéssel, hogy MI segítségével készült, és módosíthatja az adatlap nyitvatartását, miután Ön jóváhagyta a pontos változtatást.",
         "googleNever": "A ScaleX semmi mást nem módosít az adatlapon, és soha nem nyúl a számlázáshoz. Minden válasz és nyitvatartás-módosítás visszavonható a ScaleX-ből.",
         "revoke": "Itt bármikor visszavonhatja, és a ScaleX azonnal törli a nála lévő hozzáférést.",
         "gadsOne": "A Google egyetlen engedélyt ad a Google Ads API-hoz, és ezzel egy alkalmazás az olvasás mellett módosíthatja is a kampányait, kereteit és hirdetéseit.",
@@ -11787,7 +11791,7 @@
       "title": "Partnerkonzol"
     },
     "kicker": "Partnerkonzol",
-    "noSession": "Előbb jelentkezzen be a ScaleX-be azzal a címmel, amelyet az irodájában használ.",
+    "noSession": "Ehhez előbb bejelentkezés kell a ScaleX-be, azzal a címmel, amelyet az irodájában használ.",
     "create": {
       "title": "Az irodája beállítása",
       "intro": "Egy iroda az ügyfelei vállalkozásai fölött áll. Egy vállalkozáshoz csak akkor fér hozzá, ha a tulajdonosa megbízást ad az irodájának.",
@@ -12576,15 +12580,15 @@
       "posts": {
         "line": "Lex megtervezi a közösségimédia-bejegyzéseit a következő hetekre, és mindegyiket megírja. Semmi sem megy ki az Ön jóváhagyása nélkül.",
         "go": "Bejegyzések tervezése",
-        "s1": "Mondja el, mire valók a bejegyzései",
-        "s2": "Hagyja jóvá a Lex által javasolt tervet",
-        "s3": "Hagyja jóvá az egyes bejegyzéseket, mielőtt kimennek"
+        "s1": "Mondja el, mi a célja a bejegyzéseinek",
+        "s2": "Ön jóváhagyja a Lex által javasolt tervet",
+        "s3": "Ön jóváhagyja az egyes bejegyzéseket, mielőtt kimennek"
       },
       "ads": {
         "line": "Mondja el, miről szóljon a következő videója, és ötleteket kap hozzá, mindegyiket szöveggel és felvételi listával.",
         "go": "Kérek videóötleteket",
         "s1": "Mondja el, miről szóljon a videó",
-        "s2": "Hagyja jóvá azt az ötletet, amelyik tetszik",
+        "s2": "Ön jóváhagyja azt az ötletet, amelyik tetszik",
         "s3": "Vegye fel a felvételi lap szerint"
       },
       "site": {
@@ -12592,7 +12596,7 @@
         "go": "Weboldalam ellenőrzése",
         "s1": "Lex ellenőrzi a sebességet, a mobilt és a vásárlás útját",
         "s2": "Lex világosabb szavakat javasol",
-        "s3": "Jóváhagyás minden módosításnál, mielőtt élesbe kerül"
+        "s3": "Ön minden módosítást jóváhagy, mielőtt élesbe kerül"
       },
       "test": {
         "line": "Mielőtt pénzt költene egy kampányra vagy árat változtatna, nézze meg, mit hozhat valószínűleg, a saját számaiból számolva.",
@@ -12607,14 +12611,14 @@
         "go": "Listám megnyitása",
         "s1": "Hozza be a listáját, és adja meg, ki mit fogadott el",
         "s2": "Lex a vásárlásaik alapján csoportokba rendezi őket",
-        "s3": "Jóváhagyás minden e-mailnél, mielőtt elmegy"
+        "s3": "Ön minden e-mailt jóváhagy, mielőtt elmegy"
       },
       "reviews": {
         "line": "Vállalkozása összes értékelése egy helyen, egy válasszal, amelyet Lex az Ön jóváhagyására megír.",
         "go": "Értékeléseim",
         "s1": "Kapcsolja össze a Google-t, vagy továbbítsa az értékelésekről szóló e-maileket",
         "s2": "Lex mindegyikre választ ír",
-        "s3": "Jóváhagyás minden válasznál, mielőtt megjelenik"
+        "s3": "Ön minden választ jóváhagy, mielőtt megjelenik"
       },
       "messages": {
         "line": "Kérdések a weboldala csevegőjéből és a támogatási e-mailjéből. Lex csak az Ön által jóváhagyott válaszokkal felel.",
@@ -12628,7 +12632,7 @@
         "go": "Kik hagyták ott",
         "s1": "Lex beolvassa a fizetésnél otthagyott kosarakat",
         "s2": "Lex emlékeztetőt ír azoknak, akik hozzájárultak az e-mailekhez",
-        "s3": "Hagyja jóvá, mielőtt elmegy"
+        "s3": "Ön jóváhagyja, mielőtt elmegy"
       },
       "deals": {
         "line": "Üzletek más vállalkozásokkal, és hogy melyek zárulhatnak hamarosan.",
