@@ -16,14 +16,9 @@
 // reads the database or calls a model. Server only: it holds every catalogue.
 
 import { sayServer } from "../../components/connections/server-words";
-import de from "../../specs/question-bank-v1.de-DE.json";
-import es from "../../specs/question-bank-v1.es-ES.json";
-import fr from "../../specs/question-bank-v1.fr-FR.json";
-import hu from "../../specs/question-bank-v1.hu-HU.json";
-import ru from "../../specs/question-bank-v1.ru-RU.json";
-import zh from "../../specs/question-bank-v1.zh-Hans.json";
 import type { ProgressExplain, ProgressVerdict } from "../care/progress-words";
 import { checkDetail } from "../care/progress-words";
+import { unnamedCostIn } from "../cash/cost-names";
 import type { TightFacts, TightReason } from "../cash/warnings";
 import { tightSentence } from "../cash/warnings";
 import type { ChangeFacts, ChangeFlag } from "../competitors/changes";
@@ -51,24 +46,10 @@ const words = (locale: AppLocale, namespace: string) => ({
 const record = (v: unknown): Record<string, unknown> | null =>
   typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
 
-/** The bank's words for each cost category, per language (its overlays, L-2). */
-const COST_CATEGORY: Readonly<Partial<Record<AppLocale, Readonly<Record<string, string>>>>> = {
-  "de-DE": de.vocabularies.cost_category,
-  "es-ES": es.vocabularies.cost_category,
-  "fr-FR": fr.vocabularies.cost_category,
-  "hu-HU": hu.vocabularies.cost_category,
-  "ru-RU": ru.vocabularies.cost_category,
-  "zh-Hans": zh.vocabularies.cost_category,
-};
-
 /** A reason whose cost the owner gave no name: called by its category, in the reader's words. */
 function reasonIn(r: TightReason, locale: AppLocale): TightReason {
   if (r.kind !== "quarterly" || !r.unnamed) return r;
-  const { category } = r.unnamed;
-  const label =
-    category === null
-      ? trFor(locale, "cashWords")("tight.unnamedCost")
-      : COST_CATEGORY[locale]?.[category];
+  const label = unnamedCostIn(r.unnamed.category, locale);
   return label ? { ...r, label } : r;
 }
 

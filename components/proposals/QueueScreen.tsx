@@ -912,7 +912,12 @@ export function QueueScreen() {
           {p.scenario.breakeven_condition}
         </p>
         {manual.length > 0 && (
-          <p className="q-manual">{t("evidence.manual", { limits: manual.join("” · “") })}</p>
+          <p className="q-manual">
+            {t("evidence.manual", {
+              // The sentence closes after the quotation: the limit's own full stop would double it.
+              limits: manual.map((l) => l.trim().replace(/[.。]$/, "")).join("” · “"),
+            })}
+          </p>
         )}
         {charts && (
           <div className="q-fig-duo">

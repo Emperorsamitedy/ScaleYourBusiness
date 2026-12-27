@@ -24,7 +24,8 @@ import type { BriefCitation, BriefRead, BriefSource } from "../../lib/content/br
 import type { StudioVideoView } from "../../lib/content/candidates";
 import type { NicheView } from "../../lib/research/niche";
 import { TREND_RULES, TREND_SOUNDS } from "../../lib/content/trend-rules";
-import { formatMinor, platformWord } from "../content/content-view";
+import { channelWord, disclosureWords, itemTitle } from "../../lib/content/shown-words";
+import { formatMinor } from "../content/content-view";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { AdsTabs } from "../grow/AdsTabs";
@@ -34,6 +35,8 @@ import type { Tr } from "../../lib/i18n/tr";
 import {
   canPick,
   candidateStateWord,
+  caveatWord,
+  citedWords,
   countText,
   countryText,
   dayText,
@@ -197,7 +200,7 @@ function NicheAds({
     >
       <ul className="st-caveats">
         {niche.caveats.map((c) => (
-          <li key={c}>{c}</li>
+          <li key={c}>{caveatWord(c, tr)}</li>
         ))}
       </ul>
       {niche.last_failure && (
@@ -297,17 +300,11 @@ function Cites({
   cites: readonly BriefCitation[];
   sources: readonly BriefSource[];
 }) {
-  const { tr } = useTr("studio");
+  const { tr, locale } = useTr("studio");
+  if (cites.length === 0) return null;
   return (
     <span className="st-cites">
-      {cites.map((c) => {
-        const s = sources.find((x) => x.id === c.id);
-        return (
-          <span key={c.id} className="st-cite" title={s?.text ?? c.ref}>
-            {c.id} · {sourceWord(c.kind, tr)}
-          </span>
-        );
-      })}
+      {tr("brief.cites", { list: citedWords(cites, sources, tr, locale) })}
     </span>
   );
 }
@@ -377,6 +374,7 @@ function BriefCard({
   onMake: (briefId: string, hookIndex: number) => void;
 }) {
   const { tr, locale } = useTr("studio");
+  const stored = useTr("content.stored").tr;
   return (
     <SheetCard
       label={tr("brief.cardLabel", { day: dayText(brief.created_at, locale) })}
@@ -388,7 +386,7 @@ function BriefCard({
               name: brief.trend.name,
               day: dayText(`${brief.trend.first_seen}T00:00:00Z`, locale),
             })} · `}
-          {brief.disclosure} · {tr("brief.attempts", { count: brief.attempts })}
+          {disclosureWords(brief.disclosure, stored)}
         </>
       }
       foot={
@@ -397,10 +395,7 @@ function BriefCard({
           <ol>
             {brief.sources.map((s) => (
               <li key={s.id}>
-                <span className="st-cite">
-                  {s.id} · {sourceWord(s.kind, tr)}
-                </span>{" "}
-                {s.text}
+                {s.text} <span className="st-kind">{sourceWord(s.kind, tr)}</span>
               </li>
             ))}
           </ol>
@@ -659,6 +654,7 @@ function VideoCard({
   onPick: (candidateId: string) => void;
 }) {
   const { tr, locale } = useTr("studio");
+  const stored = useTr("content.stored").tr;
   const rich = useTranslations("studio");
   const line = videoSetupLine(video.setup, tr);
   const targets = forBrief(video.targets, briefId);
@@ -691,7 +687,7 @@ function VideoCard({
               : undefined;
             return (
               <li key={t.item_id}>
-                <p className="st-script">{t.title}</p>
+                <p className="st-script">{itemTitle({ title: t.title, channel_label: "" })}</p>
                 {making ? (
                   <>
                     <p className="st-note" role="status">
@@ -757,7 +753,7 @@ function VideoCard({
                   </video>
                 )}
                 {/* Rule 33: the label is printed with every clip, whatever its state. */}
-                <p className="st-ai-label">{c.label}</p>
+                <p className="st-ai-label">{disclosureWords(c.label, stored)}</p>
                 {c.cost && <p className="st-src">{cash(c.cost)}</p>}
                 {c.error && <p className="st-error">{c.error}</p>}
                 {c.waiting && <p className="st-note">{c.waiting}</p>}
@@ -795,6 +791,7 @@ function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) 
 
 export function StudioScreen() {
   const { tr, locale } = useTr("studio");
+  const content = useTr("content").tr;
   const rich = useTranslations("studio");
   const [data, setData] = useState<StudioData | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
@@ -1007,7 +1004,7 @@ export function StudioScreen() {
           <p className="st-copy st-slot">
             {tr("slot", {
               day: slotDay(data.slot.date, locale),
-              channel: platformWord(data.slot.channel_label),
+              channel: channelWord(data.slot.channel_label, content),
             })}
           </p>
         )}

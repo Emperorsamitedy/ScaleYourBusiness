@@ -10,6 +10,8 @@ import { and, desc, eq } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
 import { db } from "../../../db";
 import { proposals } from "../../../db/schema";
+import { requestWords } from "../../../lib/i18n/request-words";
+import { titleIn } from "../../../lib/proposals/title-words";
 import { HOURS_MODULE, judgeHoursTrial, syncRunningTrials } from "../../../lib/hours/trials";
 import { format, money } from "../../../lib/core/money";
 import { parseCompetitorHours } from "../../../lib/hours/competitors";
@@ -69,10 +71,13 @@ export async function GET(): Promise<NextResponse> {
       .from(proposals)
       .where(and(eq(proposals.profile_id, profileId), eq(proposals.module, HOURS_MODULE)))
       .orderBy(desc(proposals.created_at));
+    const { locale } = await requestWords("hoursWords");
     const trials = await Promise.all(
       rows.map(async (row) => ({
         id: row.id,
-        summary: (row.action as { summary: string }).summary,
+        summary:
+          titleIn(row.action as { summary?: unknown }, locale) ??
+          (row.action as { summary: string }).summary,
         status: row.status,
         created_at: row.created_at,
         decided_at: row.decided_at,

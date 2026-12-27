@@ -22,6 +22,7 @@ import { moneyText, num } from "../sheet/num";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import { CONNECTIONS_WORDS } from "./server-words";
+import { FilePick } from "./FilePick";
 import { useCn } from "./useCn";
 import type { CnTr } from "./words";
 import { IMPORT_SAMPLES, calendarDay, dateOrderExample, percent } from "./words";
@@ -420,14 +421,11 @@ export function BookingsImportSection() {
           </label>
           <label className="cn-field">
             <span className="cn-field-label">{t("file")}</span>
-            <input
-              className="cn-input"
-              type="file"
+            <FilePick
               accept=".csv,text/csv,text/plain"
               disabled={busy}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
+              name={fileName}
+              onPick={(file) => {
                 setFileName(file.name);
                 void file.text().then(setCsv);
               }}

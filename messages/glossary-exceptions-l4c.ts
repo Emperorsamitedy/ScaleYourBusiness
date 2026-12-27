@@ -76,4 +76,14 @@ export const L4C_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     reason:
       "Ads Manager: Meta's product name, as Meta names it in each language, not the manager role",
   },
+
+  // content.stored: what ScaleX wrote for a shot list, read in the reader's language
+  "content.stored.shot.demo": {
+    terms: ["owner"],
+    reason: "“in the owner's voice” is said to the owner: “in your own voice”",
+  },
+  "content.stored.shot.w3": {
+    terms: ["stock"],
+    reason: "stock footage (pictures from an image bank), not goods in stock",
+  },
 };

@@ -132,9 +132,10 @@ describe("W-6: the stop link needs no sign-in and stops only its own owner's war
       `<https://app.example/api/warnings/stop/${token}>`,
     );
 
-    expect(await viewWarningStop(token)).toEqual({ stopped: false });
+    // This owner has a phone switched on (setup), so the page may say so.
+    expect(await viewWarningStop(token)).toEqual({ stopped: false, phone: true });
     expect(await stopWarningEmails(token)).toEqual({ stopped: true });
-    expect(await viewWarningStop(token)).toEqual({ stopped: true });
+    expect(await viewWarningStop(token)).toEqual({ stopped: true, phone: true });
     const [u] = await db
       .select({ prefs: users.notification_prefs })
       .from(users)
@@ -142,6 +143,14 @@ describe("W-6: the stop link needs no sign-in and stops only its own owner's war
     expect(warningPref(u?.prefs)).toBe(false);
     // Twice is the same.
     expect(await stopWarningEmails(token)).toEqual({ stopped: true });
+  });
+
+  it("says no phone is on when this person has switched none on", async () => {
+    const b = await business();
+    expect(await viewWarningStop(warningStopToken(b.user_id))).toEqual({
+      stopped: false,
+      phone: false,
+    });
   });
 
   it("leaves every other owner, and every other preference, as it was", async () => {

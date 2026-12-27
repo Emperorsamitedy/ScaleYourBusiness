@@ -66,6 +66,8 @@ interface LogEntry {
   at: string;
   kind: string;
   detail: string;
+  /** The same line in the reader's language (lib/watch/line). */
+  line?: string;
   /** What the line is about, when the line itself doesn't say (a goal's statement). */
   subject?: string | null;
   /** A goal check's verdict (lib/care/progress), and the day judging starts while it is too soon. */
@@ -471,7 +473,7 @@ function NotedCard({ log, w }: { log: LogEntry[]; w: WatchDays }) {
         <ul className="wt-notes">
           {noted.map((e, i) => {
             const plain = plainLogWords(e.detail, ww, (k, v) => said(`plain.${k}`, v));
-            const line = plain ?? logWords(e.detail, ww);
+            const line = plain ?? e.line ?? logWords(e.detail, ww);
             return (
               <li key={`${e.at}-${e.kind}`}>
                 <span className="wt-at">{dayText(e.at, false, locale)}</span>
@@ -479,7 +481,7 @@ function NotedCard({ log, w }: { log: LogEntry[]; w: WatchDays }) {
                   <p>{i === 0 && fresh ? <span className="marked">{line}</span> : line}</p>
                   {plain !== null && (
                     <Fold summary={t("noted.how")}>
-                      <p className="wt-work">{logWords(e.detail, ww)}</p>
+                      <p className="wt-work">{e.line ?? logWords(e.detail, ww)}</p>
                     </Fold>
                   )}
                 </div>
@@ -515,7 +517,9 @@ function GoalsCard({ log }: { log: LogEntry[] }) {
           <li key={g.subject}>
             <Link href="/progress">{g.subject}</Link>
             <span>
-              {g.verdict ? goalTr(`check.verdict.${g.verdict}`) : logWords(g.detail, ww)}
+              {g.verdict
+                ? goalTr(`check.verdict.${g.verdict}`)
+                : (g.line ?? logWords(g.detail, ww))}
               {g.judged_from && (
                 <> · {t("goals.from", { date: dayText(g.judged_from, false, locale) })}</>
               )}
@@ -538,7 +542,7 @@ function ActivityCard({ log }: { log: LogEntry[] }) {
       <span className="wt-at">{dayText(e.at, false, locale)}</span>
       <p>
         {e.subject ? `${e.subject} · ` : ""}
-        {logWords(e.detail, ww)}
+        {e.line ?? logWords(e.detail, ww)}
       </p>
     </li>
   );
@@ -610,7 +614,13 @@ function NoticedCard({ log }: { log: LogEntry[] }) {
         {noted.map((e, i) => (
           <li key={`${e.at}-${e.kind}`}>
             <span className="wt-at">{dayText(e.at, false, locale)}</span>
-            <p>{i === 0 && fresh ? <span className="marked">{e.detail}</span> : e.detail}</p>
+            <p>
+              {i === 0 && fresh ? (
+                <span className="marked">{e.line ?? e.detail}</span>
+              ) : (
+                (e.line ?? e.detail)
+              )}
+            </p>
           </li>
         ))}
       </ul>

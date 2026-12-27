@@ -5,9 +5,24 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { EXECUTION_SCOPE_REGISTRY } from "../../lib/execution/scopes";
+import { LOCALES } from "../../lib/i18n/locales";
 import { localeTr } from "../../lib/i18n/request-tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { CONNECTIONS_WORDS, parseServer, sayServer } from "./server-words";
+
+/** The permissions /connections shows; the rest are approved one by one, elsewhere. */
+const PERMISSIONS_SHOWN = {
+  meta_publish: 1,
+  tiktok_publish: 1,
+  instagram_publish: 1,
+  meta_ads: 1,
+  tiktok_ads: 1,
+  email_campaign: 1,
+  google_business_reviews: 1,
+  google_ads: 1,
+  shopify_write: 1,
+};
 
 const source = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
 
@@ -33,6 +48,32 @@ describe("connectionsWords English is the code's own", () => {
       key: "said.source.netFailure",
       values: { provider: "shopify", attempts: 3 },
     });
+  });
+});
+
+describe("what a permission allows (lib/execution/scopes.ts)", () => {
+  const lines = Object.entries(EXECUTION_SCOPE_REGISTRY)
+    .filter(([id]) => id in PERMISSIONS_SHOWN)
+    .flatMap(([, spec]) => spec.consent.map((c) => c.why));
+
+  it("says every line shown on the screen in every other language", async () => {
+    expect(lines.length).toBeGreaterThan(20);
+    for (const locale of LOCALES) {
+      if (locale === "en") continue;
+      const tr = await localeTr(locale, CONNECTIONS_WORDS);
+      for (const line of lines) {
+        const shown = sayServer(line, tr, locale);
+        expect(shown, `${locale}: ${line}`).not.toBe(line);
+        // The sender's place is kept, to be filled with the owner's own.
+        expect(shown.includes("{sender}")).toBe(line.includes("{sender}"));
+      }
+    }
+  });
+
+  it("shows a line the registry doesn't hold as it came", async () => {
+    const hu = await localeTr("hu-HU", CONNECTIONS_WORDS);
+    const other = "ScaleX may do something new.";
+    expect(sayServer(other, hu, "hu-HU")).toBe(other);
   });
 });
 

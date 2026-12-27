@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { trFor } from "../../lib/i18n/server-tr";
+import { NICHE_CAVEATS } from "../../lib/research/niche";
 import de from "../../messages/de-DE.json";
 import en from "../../messages/en.json";
 import es from "../../messages/es-ES.json";
@@ -24,6 +26,8 @@ import {
   studioLink,
   videoSetupLine,
   videoTargets,
+  caveatWord,
+  citedWords,
 } from "./studio-view";
 
 const group = {
@@ -90,6 +94,27 @@ describe("the creative studio's words", () => {
     });
   });
 
+  it("cites each kind of source once, by its number in the list, and never by a code", () => {
+    const sources = [{ id: "F1" }, { id: "F2" }, { id: "D1" }];
+    const cites = [
+      { id: "F2", kind: "fact" },
+      { id: "D1", kind: "finding" },
+      { id: "F1", kind: "fact" },
+    ];
+    expect(citedWords(cites, sources)).toBe("Your profile (2, 1), Diagnosis (3)");
+    // A source that is no longer in the list is named without a number.
+    expect(citedWords([{ id: "A9", kind: "ad" }], sources)).toBe("Ad from your trade");
+  });
+
+  it("reads the Ad Library's caveats, and keeps a line it doesn't know", () => {
+    const hu = trFor("hu-HU", "studio");
+    for (const line of NICHE_CAVEATS) {
+      expect(caveatWord(line)).toBe(line);
+      expect(caveatWord(line, hu)).not.toBe(line);
+    }
+    expect(caveatWord("A line the server added", hu)).toBe("A line the server added");
+  });
+
   it("reads typed terms, at most two", () => {
     expect(parseTerms(" mug , pottery class, x, bowls ")).toEqual(["mug", "pottery class"]);
     expect(parseTerms("")).toEqual([]);
@@ -123,11 +148,11 @@ describe("P6-03 — the studio's AI video words", () => {
 
   it("names every candidate state, and lets only a ready one in an unpicked set be picked", () => {
     expect(CANDIDATE_STATES.map((s) => candidateStateWord(s))).toEqual([
-      "GENERATING",
-      "READY",
-      "FAILED",
-      "CHOSEN",
-      "NOT CHOSEN · KEPT",
+      "Generating",
+      "Ready",
+      "Failed",
+      "Chosen",
+      "Not chosen, kept",
     ]);
     expect(candidateStateWord("something_new")).toBe("something_new");
     const ready = { status: "ready", url: "https://blob.test/x.mp4" };

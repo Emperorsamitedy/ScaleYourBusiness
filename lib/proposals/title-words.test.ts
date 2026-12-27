@@ -12,7 +12,7 @@ import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { englishPatterns } from "../i18n/stored";
 import { followUpSummary } from "../pipeline/followups";
-import { titleIn, withTitle } from "./title-words";
+import { titleIn, proposalIn } from "./title-words";
 
 const OTHERS = LOCALES.filter((l) => l !== "en");
 /** Intl writes no-break spaces; the assertions read plain ones. */
@@ -525,7 +525,7 @@ describe("a proposal as a screen reads it", () => {
 
   it("says ScaleX's title in the reader's language and leaves the rest, and the stored row, alone", () => {
     const before = structuredClone(ours);
-    const read = withTitle(ours, "hu-HU");
+    const read = proposalIn(ours, "hu-HU");
     expect(sp(read.action.summary)).toContain("szüneteltetése");
     expect(read).toEqual({ ...ours, action: { ...ours.action, summary: read.action.summary } });
     expect(ours).toEqual(before);
@@ -533,6 +533,44 @@ describe("a proposal as a screen reads it", () => {
 
   it("does not touch a title a person wrote", () => {
     const theirs = { id: "p2", action: { summary: "Ring the kiln man about Tuesday" } };
-    for (const l of LOCALES) expect(withTitle(theirs, l)).toBe(theirs);
+    for (const l of LOCALES) expect(proposalIn(theirs, l)).toEqual(theirs);
+  });
+
+  it("says a website change's own sentences too, and leaves another module's as written", () => {
+    const change = {
+      module: "site",
+      action: {
+        summary: "Dishwasher line",
+        detail: {
+          url: "https://x.example",
+          rationale:
+            "Approving queues the change; applying goes through the engine with the page's previous state stored forever, one click from restored.",
+        },
+      },
+      scenario: {
+        base_case: { statement: "The page says the new thing; nothing else about it changes." },
+        assumptions: [
+          { statement: "Baseline load 240ms at proposal time: the auto-rollback reference" },
+          { statement: "My own note" },
+        ],
+        breakeven_condition: "no spend: one line of copy",
+      },
+      reversibility: {
+        level: "easy",
+        if_you_change_your_mind:
+          "One click: the page's previous state is stored permanently, not for a window.",
+      },
+    };
+    const read = proposalIn(change, "hu-HU");
+    expect(read.action.detail.url).toBe("https://x.example");
+    expect(read.action.detail.rationale).toContain("A jóváhagyás");
+    expect(read.scenario.base_case.statement).toContain("Az oldal az újat mondja");
+    expect(read.scenario.assumptions[0]!.statement).toContain("240 ms");
+    expect(read.scenario.assumptions[1]!.statement).toBe("My own note");
+    expect(read.scenario.breakeven_condition).toContain("nincs költés");
+    expect(read.reversibility.level).toBe("easy");
+    expect(read.reversibility.if_you_change_your_mind).toContain("Egy kattintás");
+    const other = { ...change, module: "diagnosis" };
+    expect(proposalIn(other, "hu-HU").scenario).toEqual(change.scenario);
   });
 });

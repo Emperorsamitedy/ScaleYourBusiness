@@ -134,6 +134,11 @@
 .pl-grid .cs {
   min-width: 0;
 }
+.pl-stack {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
 .pl-stale {
   margin: 0;
   padding: 0;
@@ -208,6 +213,15 @@
 .pl-weigh {
   width: 100%;
 }
+.pl-weigh :is(th, td):first-child {
+  padding-left: 0;
+}
+.pl-weigh :is(th, td):last-child {
+  padding-right: 0;
+}
+.pl-weigh td {
+  font-family: var(--f-prose);
+}
 .pl-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
@@ -246,6 +260,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 12px;
   align-items: end;
+}
+.pl-form-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .pl-field {
   display: flex;

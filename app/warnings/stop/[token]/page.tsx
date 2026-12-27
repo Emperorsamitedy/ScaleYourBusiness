@@ -42,7 +42,7 @@ export default async function StopWarningsPage({ params }: { params: Promise<{ t
               {t("stopped.title")}
             </h1>
             <p className="prose">
-              {t.rich("stopped.body", {
+              {t.rich(view.phone ? "stopped.body" : "stopped.bodyNoPhone", {
                 alerts: (chunks) => <Link href="/settings">{chunks}</Link>,
               })}
             </p>

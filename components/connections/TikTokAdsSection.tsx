@@ -10,13 +10,14 @@
 // SYB's settings are missing when the app isn't set up, says what TikTok's
 // app check means for access, and revokes in one confirmed click.
 //
-// The section's words are the "connections.tiktokAds" catalogue. The consent
-// lines and the phrase stay the registry's English: the consent's hash
-// covers them.
+// The section's words are the "connections.tiktokAds" catalogue. The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isTikTokReason } from "../../lib/tiktok/reasons";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
 import { storedDay } from "./words";
 
@@ -165,10 +166,11 @@ export function TikTokAdsSection({
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>
-                    <span className="cn-consent-why">{line}</span>
+                    <span className="cn-consent-why">{said(line)}</span>
                   </li>
                 ))}
               </ul>
+              <ConsentRecord lines={view.consent} />
               <div className="cn-wp-detail">
                 <p className="cn-sub">{t("access.title")}</p>
                 <ul className="cn-list">

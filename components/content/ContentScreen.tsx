@@ -48,6 +48,12 @@ import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { PostsContext } from "../../lib/content/context";
 import type { FilmSheetData } from "../../lib/content/film";
+import {
+  channelWord,
+  disclosureWords,
+  itemTitle,
+  shotListText,
+} from "../../lib/content/shown-words";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -76,7 +82,6 @@ import {
   performanceLine,
   platformWord,
   publishLine,
-  shortId,
   stateWord,
   tileMedia,
   CALL_CONTINUES,
@@ -161,6 +166,8 @@ type State =
       producible: Producible[];
       /** P3-21a: item id → why it isn't headed for publishing. */
       publishNotes: Record<string, string>;
+      /** What an evidence key is called in the reader's language. */
+      evidenceWords: Record<string, string>;
       /** L-4c: the items whose note Connections fixes — a flag from the server, not a word match. */
       publishConnect: readonly string[];
       /** The Session D real-write gate: false until the two-week test completes. */
@@ -355,6 +362,7 @@ export function ContentScreen() {
   const detailRef = useRef<HTMLElement | null>(null);
   const { tr, locale } = useTr("content");
   const plainWords = useTr("content.plain");
+  const stored = useTr("content.stored").tr;
   const day = (iso: string) => dayWord(iso, locale);
   const short = (iso: string) => shortDay(iso, locale);
   const kindWord = (kind: ContentItem["kind"]) => tr(`kind.${kind}`);
@@ -368,6 +376,7 @@ export function ContentScreen() {
       items: ContentItem[];
       producible: Producible[];
       publish_notes?: Record<string, string>;
+      evidence_words?: Record<string, string>;
       publish_connect?: string[];
       real_writes?: boolean;
       watching_until?: string | null;
@@ -388,6 +397,7 @@ export function ContentScreen() {
       items: content.items,
       producible: content.producible,
       publishNotes: content.publish_notes ?? {},
+      evidenceWords: content.evidence_words ?? {},
       publishConnect: content.publish_connect ?? [],
       realWrites: content.real_writes === true,
       watchingUntil: content.watching_until ?? null,
@@ -567,13 +577,19 @@ export function ContentScreen() {
 
   const evidenceLine = (key: string, item: ContentItem): string => {
     const m = EVIDENCE.exec(key);
-    if (m?.[1] === "channels") return tr("evidence.channel", { channel: item.channel_label });
+    if (m?.[1] === "channels")
+      return tr("evidence.channel", { channel: channelWord(item.channel_label, tr) });
     if (m?.[1] === "goals") {
       const g = m[2] ? goalById.get(m[2]) : undefined;
       return tr("evidence.goal", { goal: g?.statement ?? tr("evidence.goalUnknown") });
     }
-    return key;
+    return tr("evidence.fact", { fact: s.evidenceWords[key] ?? key });
   };
+  const evidence = open?.provenance?.evidence ?? [];
+  // Two keys of one thing (a channel's type and platform) are one line.
+  const writtenFrom = open ? [...new Set(evidence.map((key) => evidenceLine(key, open)))] : [];
+  const goalCited = evidence.some((key) => key === `goals.${open?.goal_id}.statement`);
+  const goalsShown = s.items.some((i) => i.goal_id && goalById.get(i.goal_id)?.statement);
 
   return (
     <main className="screen ct-screen">
@@ -626,7 +642,7 @@ export function ContentScreen() {
             return (
               <li key={st.channel} className="ct-strip">
                 <p className="ct-strip-label">
-                  {st.channel} · {span}
+                  {channelWord(st.channel, tr)} · {span}
                 </p>
                 <p className="ct-strip-row">
                   <span className="ct-strip-title">{stripTitle(st.channel, st.planned)}</span>
@@ -672,7 +688,7 @@ export function ContentScreen() {
                     aria-pressed={open?.id === item.id}
                     onClick={() => pick(item.id)}
                   >
-                    <span className="ct-tile-frame" title={item.title}>
+                    <span className="ct-tile-frame" title={itemTitle(item)}>
                       {media.kind === "video" ? (
                         // The fragment makes the first frame the poster where metadata alone draws none.
                         <video
@@ -695,9 +711,9 @@ export function ContentScreen() {
                         />
                       )}
                     </span>
-                    <span className="sr-only">{item.title}</span>
+                    <span className="sr-only">{itemTitle(item)}</span>
                     <span className="ct-tile-line">
-                      {item.channel_label} · {date ? short(date) : tr("anytime")}
+                      {channelWord(item.channel_label, tr)} · {date ? short(date) : tr("anytime")}
                     </span>
                     <span className={`word boxed ${w.tone}`}>{w.word}</span>
                     {ai && <span className="ct-tile-ai">{ai}</span>}
@@ -770,8 +786,8 @@ export function ContentScreen() {
                           key={e.id}
                           type="button"
                           className="ct-cal-pick"
-                          title={item.title}
-                          aria-label={`${item.title} · ${stateWord(item, short, tr).word}`}
+                          title={itemTitle(item)}
+                          aria-label={`${itemTitle(item)} · ${stateWord(item, short, tr).word}`}
                           aria-pressed={open?.id === e.id}
                           onClick={() => pick(e.id)}
                         >
@@ -797,7 +813,10 @@ export function ContentScreen() {
                     <li key={d.date}>
                       {day(d.date)}:{" "}
                       {d.entries
-                        .map((e) => `${itemById.get(e.id)?.title ?? ""} (${markWord(e.mark)})`)
+                        .map((e) => {
+                          const item = itemById.get(e.id);
+                          return `${item ? itemTitle(item) : ""} (${markWord(e.mark)})`;
+                        })
                         .join("; ")}
                     </li>
                   ))}
@@ -818,8 +837,7 @@ export function ContentScreen() {
               <thead>
                 <tr>
                   <th scope="col">{tr("col.draft")}</th>
-                  <th scope="col">{tr("col.channel")}</th>
-                  <th scope="col">{tr("col.goal")}</th>
+                  {goalsShown && <th scope="col">{tr("col.goal")}</th>}
                   <th scope="col">{tr("col.state")}</th>
                   <th scope="col" className="num">
                     {tr("col.date")}
@@ -839,18 +857,20 @@ export function ContentScreen() {
                           aria-pressed={open?.id === item.id}
                           onClick={() => pick(item.id)}
                         >
-                          {item.title}
+                          {itemTitle(item)}
                         </button>
                         <span className="src ct-sub">
-                          {shortId("C", item.id)} · {kindWord(item.kind)}
+                          {channelWord(item.channel_label, tr)}
+                          {item.channel_label !== item.kind && ` · ${kindWord(item.kind)}`}
                         </span>
                       </th>
-                      <td data-label={tr("col.channel")} className="ct-mono">
-                        {item.channel_label}
-                      </td>
-                      <td data-label={tr("col.goal")}>{goal?.statement ?? "-"}</td>
-                      <td data-label={tr("col.state")}>
-                        <span className={`word boxed ${w.tone}`}>{w.word}</span>
+                      {goalsShown && (
+                        <td data-label={goal?.statement ? tr("col.goal") : undefined}>
+                          {goal?.statement}
+                        </td>
+                      )}
+                      <td className="ct-state">
+                        <span className={`word ${w.tone}`}>{w.word}</span>
                       </td>
                       <td data-label={tr("col.date")} className="num">
                         {item.scheduled_for ? short(item.scheduled_for) : tr("anytime")}
@@ -867,18 +887,19 @@ export function ContentScreen() {
           <section
             className="cs ct-detail"
             ref={detailRef}
-            aria-label={tr("detail.aria", { id: shortId("C", open.id) })}
+            aria-label={tr("detail.aria", { id: itemTitle(open) })}
           >
             <header className="cs-head">
               <div>
                 <p className="cs-label">
-                  {shortId("C", open.id)} · {open.channel_label} {kindWord(open.kind)} ·{" "}
+                  {channelWord(open.channel_label, tr)}
+                  {open.channel_label !== open.kind && ` · ${kindWord(open.kind)}`} ·{" "}
                   {open.scheduled_for ? day(open.scheduled_for) : tr("anytime")}
                 </p>
-                <h2 className="cs-title">{open.title}</h2>
+                <h2 className="cs-title">{itemTitle(open)}</h2>
               </div>
               <div className="cs-meta">
-                <span className={`word boxed ${stateWord(open, short, tr).tone}`}>
+                <span className={`word ${stateWord(open, short, tr).tone}`}>
                   {stateWord(open, short, tr).word}
                 </span>
               </div>
@@ -896,7 +917,10 @@ export function ContentScreen() {
                 ) : (
                   <>
                     <p className="cs-label">{bodyLabel(open.kind, tr)}</p>
-                    <p className="ct-caption">{open.body}</p>
+                    <p className="ct-caption">
+                      {/* A caption is shown word for word as it goes out; a shot list's note is read. */}
+                      {open.kind === "shot_list" ? shotListText(open.body, stored) : open.body}
+                    </p>
                     {isOpenSlot(open, s.media?.footage[open.id], s.items) && (
                       <Link
                         className="ct-next"
@@ -913,10 +937,10 @@ export function ContentScreen() {
                 )}
                 <p className="cs-label ct-gap">{tr("detail.writtenFrom")}</p>
                 <ul className="ct-from">
-                  {(open.provenance?.evidence ?? []).map((key) => (
-                    <li key={key}>{evidenceLine(key, open)}</li>
+                  {writtenFrom.map((line) => (
+                    <li key={line}>{line}</li>
                   ))}
-                  {open.goal_id && goalById.get(open.goal_id)?.statement && (
+                  {!goalCited && open.goal_id && goalById.get(open.goal_id)?.statement && (
                     <li>
                       {tr("detail.serves", { goal: goalById.get(open.goal_id)?.statement ?? "" })}
                     </li>
@@ -924,7 +948,9 @@ export function ContentScreen() {
                   {learnedWords(open.provenance?.lessons, tr) && (
                     <li>{learnedWords(open.provenance?.lessons, tr)}</li>
                   )}
-                  <li>{tr("detail.disclosure", { text: open.disclosure })}</li>
+                  <li>
+                    {tr("detail.disclosure", { text: disclosureWords(open.disclosure, stored) })}
+                  </li>
                 </ul>
               </div>
             </div>

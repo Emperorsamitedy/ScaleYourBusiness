@@ -30,6 +30,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
 import { modeInForce } from "../../lib/mode/service";
+import { titleIn } from "../../lib/proposals/title-words";
 import { watchDays } from "../../lib/watch/watch-view";
 import "../plain.css";
 
@@ -185,7 +186,11 @@ export default async function StatementPage({
             <p>{tr("wait.count", { count: s.queued })}</p>
             {s.decision && (
               <p>
-                {tr("wait.first")} <Link href="/proposals">{s.decision.summary || tr("open")}</Link>
+                {tr("wait.first")}{" "}
+                <Link href="/proposals">
+                  {titleIn({ summary: s.decision.summary }, locale) ??
+                    (s.decision.summary || tr("open"))}
+                </Link>
               </p>
             )}
             {s.queued > 0 && (

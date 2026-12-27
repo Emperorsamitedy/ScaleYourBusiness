@@ -6,12 +6,14 @@
 // is the brief's (lib/content/film.ts), and a part that is missing is left out.
 
 import type { FilmSheetData } from "../../lib/content/film";
+import { shotWords } from "../../lib/content/shown-words";
 import { Fold } from "../sheet/Fold";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 
 export function FilmSheet({ film }: { film: FilmSheetData }) {
   const { tr, locale } = useTr("content.film");
+  const stored = useTr("content.stored").tr;
   const { opening } = film;
   return (
     <div className="ct-film">
@@ -29,10 +31,10 @@ export function FilmSheet({ film }: { film: FilmSheetData }) {
             <li key={s.order}>
               <span className="ct-film-n">{num(s.order, 0, locale)}.</span>
               <div>
-                {s.shot}
+                {shotWords(s.shot, stored)}
                 {s.why && (
                   <Fold label="why">
-                    <p>{s.why}</p>
+                    <p>{shotWords(s.why, stored)}</p>
                   </Fold>
                 )}
               </div>

@@ -130,7 +130,7 @@ export function evidenceLine(s: PresenceState): string {
     case "website_answer_is_social":
       return `No ${what} of your own: the address you gave is a page on another platform${quote}`;
     case "social_answer_names_other":
-      return `No ${what}: your answer about social accounts doesn't name one${quote}`;
+      return `No ${what}: your answer about social accounts doesn't say you have one${quote}`;
     default:
       return `No ${what} on file`;
   }

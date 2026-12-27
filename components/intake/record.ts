@@ -361,8 +361,13 @@ export function sourceWord(
 /** Gap statuses the catalogue words; anything else prints as gapWord does. */
 const GAP_KEYS = new Set(["unknown", "skipped", "unasked", "not_applicable"]);
 
-/** The basis column: a named class from what produced the fact, or what the gap is. */
-export function basisWord(fact: RecordFact, tr: Tr = EN_TR): string {
+/**
+ * The basis column: a named class from what produced the fact, or what the
+ * gap is. Null where the value beside it already reads "not known" or
+ * "skipped" (factValue): the same word twice on a row says nothing more.
+ */
+export function basisWord(fact: RecordFact, tr: Tr = EN_TR): string | null {
+  if (fact.status === "unknown" || fact.status === "skipped") return null;
   const basis = basisOf(fact);
   if (basis) return tr(`basis.${basis}`);
   return GAP_KEYS.has(fact.status) ? tr(`basis.${fact.status}`) : gapWord(fact.status);

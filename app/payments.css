@@ -195,8 +195,13 @@
   color: inherit;
   font-weight: 600;
 }
+.py-first + .cs,
+.py-screen > .cs + .cs {
+  margin-top: 15px;
+}
 .py-due-wrap {
   overflow-x: auto;
+  margin-bottom: 12px;
 }
 .py-due {
   width: 100%;
@@ -230,4 +235,16 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+@media (max-width: 719px) {
+  /* Stacked: the day over the bill, its amount beside the button. */
+  .rt.rt-stack.py-due tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 12px;
+  }
+  .rt.rt-stack.py-due tbody :is(.py-due-day, th) {
+    grid-column: 1 / -1;
+  }
 }

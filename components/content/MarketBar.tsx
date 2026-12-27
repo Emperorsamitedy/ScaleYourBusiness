@@ -63,13 +63,13 @@ export function PostingClockLine({
   const changed = hour !== c.hour || (zone !== "" && zone !== c.zone);
   return (
     <form
-      className="ct-why"
+      className="ct-clock"
       onSubmit={(e) => {
         e.preventDefault();
         onSave(hour, zone === "" ? null : zone);
       }}
     >
-      {tr("clock")}{" "}
+      <span className="ct-clock-label">{tr("clock")}</span>
       <select
         aria-label={tr("hourLabel")}
         value={hour}
@@ -80,22 +80,31 @@ export function PostingClockLine({
             {hh(h)}
           </option>
         ))}
-      </select>{" "}
-      {market.zones.length > 0 && (
-        <select aria-label={tr("zoneLabel")} value={zone} onChange={(e) => setZone(e.target.value)}>
-          {market.zones.map((z) => (
-            <option key={z} value={z}>
-              {tr("zoneTime", { city: zoneCity(z) })}
-            </option>
-          ))}
-        </select>
-      )}{" "}
-      <span className="src ct-sub">{why}</span>{" "}
+      </select>
+      {/* One zone is nothing to choose between: it is said, not offered. */}
+      {market.zones.length === 1 && zone === market.zones[0] ? (
+        <span>{tr("zoneTime", { city: zoneCity(zone) })}</span>
+      ) : (
+        market.zones.length > 0 && (
+          <select
+            aria-label={tr("zoneLabel")}
+            value={zone}
+            onChange={(e) => setZone(e.target.value)}
+          >
+            {market.zones.map((z) => (
+              <option key={z} value={z}>
+                {tr("zoneTime", { city: zoneCity(z) })}
+              </option>
+            ))}
+          </select>
+        )
+      )}
       {changed && (
         <button type="submit" className="prop-btn" disabled={busy}>
           {tr("save")}
         </button>
       )}
+      <span className="ct-clock-why">{why}</span>
     </form>
   );
 }
@@ -131,8 +140,8 @@ export function AdCountryPick({
   const listed = market.sell_to.codes;
   const [other, setOther] = useState(value !== "" && !listed.includes(value));
   return (
-    <span className="ct-why">
-      {tr("adWhere")}{" "}
+    <span className="ct-clock">
+      <span className="ct-clock-label">{tr("adWhere")}</span>
       <select
         aria-label={tr("adWhere")}
         value={other ? "__other" : value}

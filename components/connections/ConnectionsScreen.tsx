@@ -748,11 +748,15 @@ export function ConnectionsScreen() {
   const consentWhy = role.why("write_access.manage");
   const [view, setView] = useState<View | null>(null);
   const [exec, setExec] = useState<ExecView | null>(null);
-  // L6: the screen in three parts. Read from the address before any section
-  // is drawn, since a section clears its own sign-in result from it.
-  const [tab, setTab] = useState<CnTab>(() =>
-    typeof window === "undefined" ? "read" : (tabFromSearch(window.location.search) ?? "read"),
-  );
+  // L6: the screen in three parts. The address is read after the first paint,
+  // so the server's and the browser's first render agree (as useAddressParam
+  // does), and before any section is drawn: they wait for the screen's data,
+  // and a section clears its own sign-in result from the address.
+  const [tab, setTab] = useState<CnTab>("read");
+  useEffect(() => {
+    const asked = tabFromSearch(window.location.search);
+    if (asked !== null) setTab(asked);
+  }, []);
   // P4-15: campaign email, its own consent.
   const [email, setEmail] = useState<EmailView | null>(null);
   // I-45a: Google Business Profile, its own consent, used only to read reviews.

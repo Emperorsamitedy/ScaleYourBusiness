@@ -7,11 +7,13 @@
 // post (the registry's consent lines, verbatim), that Instagram doesn't let
 // ScaleX delete a post made this way, what has to be in place, a typed
 // phrase before sending the owner to Instagram's own sign-in, and disconnect
-// in one confirmed click. The consent lines and the phrase stay the
-// registry's English, as on the TikTok card: the consent's hash covers them.
+// in one confirmed click. The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
 import { storedDay } from "./words";
 
@@ -171,11 +173,12 @@ export function InstagramLoginSection({
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>
-                    <span className="cn-consent-why">{line}</span>
+                    <span className="cn-consent-why">{said(line)}</span>
                     <span className="cn-scope">{view.scope}</span>
                   </li>
                 ))}
               </ul>
+              <ConsentRecord lines={view.consent} />
               <p className="cn-note">
                 {t("readback")} <span className="cn-scope">{view.readback_scopes.join(" · ")}</span>
               </p>

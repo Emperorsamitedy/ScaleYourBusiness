@@ -29,6 +29,7 @@ import {
   rejectProposal,
   requestChanges,
 } from "../../../lib/proposals/service";
+import { proposalIn } from "../../../lib/proposals/title-words";
 import { languageOf, refusalFor, requireRole, roleAllows, roleOf } from "../../../lib/auth/roles";
 import { trFor } from "../../../lib/i18n/server-tr";
 import { PAYMENTS_MODULE } from "../../../lib/payments/store";
@@ -68,12 +69,18 @@ export async function GET(): Promise<NextResponse> {
     const queue = await proposalQueue(profileId);
     // The evidence lines' basis and any open disagreement, for the fields
     // the pending proposals' assumptions name (lib/proposals/evidence).
-    const [business, evidence] = await Promise.all([
+    const [business, evidence, locale] = await Promise.all([
       businessName(profileId),
       readEvidence(profileId, sourceFieldsOf(queue.pending.map((p) => p.scenario))),
+      requestLocale(),
     ]);
+    // What ScaleX wrote is stored in English and said in the reader's language.
+    const said = (list: typeof queue.pending) => list.map((p) => proposalIn(p, locale));
     return NextResponse.json({
-      ...queue,
+      pending: said(queue.pending),
+      blocked: said(queue.blocked),
+      decided: said(queue.decided),
+      expired: said(queue.expired),
       pending_count: queue.pending.length,
       business,
       facts: evidence.facts,

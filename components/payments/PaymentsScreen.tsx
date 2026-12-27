@@ -91,7 +91,7 @@ function DueCard({
     <SheetCard title={p("due.title")}>
       <p className="py-fine py-due-meta">{p("due.meta")}</p>
       <div className="py-due-wrap">
-        <table className="rt py-due">
+        <table className="rt rt-stack py-due">
           <thead>
             <tr>
               <th scope="col">{p("due.when")}</th>

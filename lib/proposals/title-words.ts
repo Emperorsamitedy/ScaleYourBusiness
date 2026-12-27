@@ -11,6 +11,7 @@
 // What each writer writes is pinned to the catalogue's English in
 // title-words.test.ts. Server only: it holds every catalogue.
 
+import { platformName } from "../content/shown-words";
 import { sayer } from "../crm/say";
 import { dayMonthYear, intlNumber } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
@@ -119,13 +120,14 @@ function value(
     case "photo":
     case "hook":
     case "offer":
-    case "channel":
     case "who":
     case "supplier":
     case "number":
     case "platform":
     case "zone":
       return raw;
+    case "channel":
+      return platformName(raw) ?? raw;
     default:
       return plainValue(name, raw);
   }
@@ -187,6 +189,65 @@ function settled(m: StoredMatch, detail: Record<string, unknown>): StoredMatch |
   return m;
 }
 
+/** What a website change says of itself (lib/site/change), held to its catalogue. */
+const siteLines = sayer("siteWords", [
+  "change.rationale.manual",
+  "change.rationale.engine",
+  "change.assumption.platform",
+  "change.assumption.baseline",
+  "change.case.base",
+  "change.case.downside",
+  "change.case.upside",
+  "change.case.breakeven",
+  "change.reverse.manual",
+  "change.reverse.engine",
+]);
+
+/** `node` with the named texts said again, wherever they sit in it; the rest is the same object. */
+function sayNamed(node: unknown, names: ReadonlySet<string>, say: (s: string) => string): unknown {
+  if (Array.isArray(node)) return node.map((x) => sayNamed(x, names, say));
+  if (typeof node !== "object" || node === null) return node;
+  return Object.fromEntries(
+    Object.entries(node).map(([k, v]) => [
+      k,
+      typeof v === "string" ? (names.has(k) ? say(v) : v) : sayNamed(v, names, say),
+    ]),
+  );
+}
+const CASE_LINES: ReadonlySet<string> = new Set(["statement", "breakeven_condition"]);
+const WAY_BACK: ReadonlySet<string> = new Set(["if_you_change_your_mind"]);
+
+interface Said {
+  module?: string;
+  action: { summary: string; detail?: unknown };
+  scenario?: unknown;
+  reversibility?: unknown;
+}
+
+/**
+ * A proposal as a screen reads it: its title in `locale`, and for a website
+ * change the sentences ScaleX wrote about it. Everything else, and any words
+ * of a person's or a model's, as stored. For the read routes only: nothing
+ * said here is ever written back.
+ */
+export function proposalIn<P extends Said>(proposal: P, locale: AppLocale): P {
+  const { action } = proposal;
+  const said = {
+    ...proposal,
+    action: { ...action, summary: titleIn(action, locale) ?? action.summary },
+  };
+  if (locale === "en" || proposal.module !== "site") return said;
+  const tr = words(locale, "siteWords");
+  const say = (line: string) => siteLines.say(line, tr, locale);
+  const { rationale } = record(action.detail);
+  if (typeof rationale === "string") {
+    said.action.detail = { ...record(action.detail), rationale: say(rationale) };
+  }
+  said.scenario = sayNamed(proposal.scenario, CASE_LINES, say) as P["scenario"];
+  said.reversibility = sayNamed(proposal.reversibility, WAY_BACK, say) as P["reversibility"];
+  return said;
+}
+
 /**
  * A proposal's own title in `locale`: ScaleX's said again, anyone else's as
  * written; null when it has none (the email then says "A proposal").
@@ -197,7 +258,12 @@ export function titleIn(
 ): string | null {
   const summary = typeof action?.summary === "string" ? action.summary.trim() : "";
   if (summary === "") return null;
-  if (locale === "en") return summary;
+  // A platform is stored by its code ("cut for instagram"): said by its name.
+  if (locale === "en") {
+    return summary.replace(/(, cut for )([a-z][a-z_ ]*)$/, (_, cut: string, channel: string) =>
+      cut.concat(platformName(channel) ?? channel),
+    );
+  }
   for (const said of [
     campaigns.say(summary, words(locale, "customersWords"), locale),
     knowledgeSummaryWords(summary, words(locale, "supportWords"), locale),

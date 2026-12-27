@@ -502,6 +502,17 @@
   gap: 12px 40px;
   margin: 18px 0 0;
 }
+/* With room for all three, they stand side by side and only their words wrap. */
+@media (min-width: 720px) {
+  .cf-figs {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+  .cf-figs dd {
+    white-space: nowrap;
+  }
+}
 .cf-figs > div {
   display: flex;
   flex-direction: column-reverse;

@@ -135,8 +135,10 @@
   font-size: 13.5px;
   line-height: 1.45;
 }
-.cn-last {
-  font-size: 13.5px;
+.cn-table td.cn-last {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .cn-last .word {
   display: block;
@@ -305,6 +307,40 @@
 .cn-input:disabled {
   border-style: dashed;
 }
+/* Choosing a file: the browser's own button lies unseen over the row. */
+.cn-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cn-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.cn-file input:disabled {
+  cursor: not-allowed;
+}
+.cn-file:has(input:focus-visible) {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.cn-file-choose {
+  flex: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cn-file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sheet-ink-2);
+}
 .cn-textarea {
   min-height: 140px;
   font-family: var(--f-mono);
@@ -390,7 +426,7 @@
   align-items: flex-start;
   gap: 14px;
 }
-.cn-wp-head .prop-btn {
+.cn-wp-head :is(.prop-btn, .ghost) {
   flex: none;
   min-height: 44px;
   background: var(--paper);
@@ -638,6 +674,13 @@
   .cn-legend {
     flex-wrap: wrap;
   }
+  .cn-legend .cn-box:first-child {
+    margin-left: 0;
+  }
+  /* Its own line: beside the two marks a time ran off the card. */
+  .cn-table td.cn-last {
+    grid-column: 1 / -1;
+  }
   .cn-access {
     padding: 15px 14px 17px;
   }
@@ -651,7 +694,8 @@
   margin-top: 20px;
 }
 .bk-body {
-  padding: 4px 17px 17px;
+  padding-top: 4px;
+  padding-bottom: 17px;
 }
 .bk-measures {
   margin-bottom: 12px;
@@ -754,6 +798,10 @@
 }
 .cn-allows > .fold-body > :first-child {
   margin-top: 0;
+}
+/* The recorded English behind a permission's lines, outside English. */
+.cn-record {
+  margin: 4px 0 0;
 }
 
 /* ── Guided page set-up (components/connections/PageSetupSection.tsx) ──

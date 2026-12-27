@@ -12,6 +12,8 @@ export interface LogLike {
   at: string;
   kind: string;
   detail: string;
+  /** The same line in the reader's language (lib/watch/line). */
+  line?: string;
   /** What the line is about, when the line itself doesn't say (a goal's statement). */
   subject?: string | null;
 }
@@ -47,7 +49,7 @@ export interface FeedRow {
   ms: number;
   tag: FeedTag;
   source: "log" | "proposal";
-  /** A log line as stored, or a proposal's summary. */
+  /** A log line in the reader's language, or a proposal's summary. */
   text: string;
   subject: string | null;
   /** The proposal behind the row, which a press opens. */
@@ -135,7 +137,7 @@ export function mergeFeed(log: readonly LogLike[], proposals: readonly FeedPropo
       ms,
       tag: meta.tag,
       source: "log",
-      text: e.detail,
+      text: e.line ?? e.detail,
       subject,
       proposal: null,
       href: meta.href,

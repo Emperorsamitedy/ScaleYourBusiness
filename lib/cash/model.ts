@@ -1108,7 +1108,7 @@ export function forecastCash(
     status: "ready",
     today,
     currency,
-    start,
+    start: { ...start, source: startSource },
     line,
     weeks,
     pattern,

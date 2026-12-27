@@ -46,7 +46,11 @@ import { generationView, isGenerationProposal } from "../../../lib/content/gener
 import { mediaTargetRefusal, supersededByFootage } from "../../../lib/content/media-item";
 import { isPublishProposal, publishBlocks } from "../../../lib/content/publish";
 import { CONTENT_WORDS, blockWords, opensConnections } from "../../../lib/content/publish-words";
+import { evidenceWords } from "../../../lib/content/source-words";
+import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
+import { trFor } from "../../../lib/i18n/server-tr";
+import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
 import { tiktokItemStates } from "../../../lib/content/tiktok-publish";
 import { proposeShotList } from "../../../lib/content/shotlist";
@@ -151,6 +155,8 @@ export async function GET(): Promise<NextResponse> {
           publish_connect: blocks.filter(([, b]) => opensConnections(b)).map(([id]) => id),
         };
       })()),
+      // What each item was written from, named in the reader's language.
+      evidence_words: evidenceWords(items, await loadFactWords(locale), trFor(locale, "studio")),
       // The Session D real-write gate (lib/env.ts): off until the two-week test completes.
       real_writes: sessionDRealWritesOn(),
       // D108: where the buyers are (ads aim there) and the clock posts are planned on.
@@ -202,7 +208,9 @@ export async function GET(): Promise<NextResponse> {
         .filter((p) => !isPublishProposal(p.action) && !isGenerationProposal(p.action))
         .map((p) => ({
           id: p.id,
-          summary: (p.action as { summary?: string }).summary ?? "content proposal",
+          summary:
+            titleIn(p.action as { summary?: unknown }, locale) ??
+            trFor(locale, "chartsWords")("proposal.aProposal"),
           // D110: a shot list opens as the filming sheet; anything else gets drafted.
           film: isShotListAction(p.action),
         })),

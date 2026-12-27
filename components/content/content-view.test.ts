@@ -22,7 +22,6 @@ import {
   performanceBars,
   performanceLine,
   publishLine,
-  shortId,
   stateWord,
   tileMedia,
 } from "./content-view";
@@ -85,7 +84,7 @@ describe("contentHeadline", () => {
   });
 });
 
-describe("stateWord and shortId", () => {
+describe("stateWord", () => {
   it("words each publish state", () => {
     const day = (iso: string) => iso.slice(8);
     expect(stateWord(item({ publish_proposal_id: "p" }), day)).toEqual({
@@ -94,10 +93,6 @@ describe("stateWord and shortId", () => {
     });
     expect(stateWord(item({ status: "queued" }), day).word).toBe("scheduled 22");
     expect(stateWord(item({ status: "failed" }), day).tone).toBe("alarm");
-  });
-
-  it("takes the first four hex digits of the real id", () => {
-    expect(shortId("C", "64e2a1a7-b362")).toBe("C-64E2");
   });
 });
 

@@ -19,6 +19,8 @@ import { readEvidence, sourceFieldsOf } from "../../../../lib/proposals/evidence
 import type { HardLimit } from "../../../../lib/proposals/hard-limits";
 import { HARD_LIMITS_KEY } from "../../../../lib/proposals/hard-limits";
 import { expireDueProposals } from "../../../../lib/proposals/service";
+import { requestLocale } from "../../../../lib/i18n/server";
+import { proposalIn } from "../../../../lib/proposals/title-words";
 import { refusalFor, roleAllows, roleOf } from "../../../../lib/auth/roles";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -68,7 +70,8 @@ export async function GET(
       recordedLimits(access.profile_id),
     ]);
     return NextResponse.json({
-      proposal,
+      // What ScaleX wrote is stored in English and said in the reader's language.
+      proposal: proposalIn(proposal, await requestLocale()),
       business,
       facts: evidence.facts,
       disagreements: evidence.disagreements,

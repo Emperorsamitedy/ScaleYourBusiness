@@ -339,6 +339,9 @@
   gap: 36px;
   align-items: start;
 }
+.st-copy + .st-order {
+  margin-top: 16px;
+}
 .st-oi + .st-oi {
   margin-top: 18px;
 }
@@ -685,5 +688,17 @@
   }
   .st-lasts .st-lw::before {
     content: none;
+  }
+  /* The status sits under its days, never on top of them. */
+  .st-lasts .st-lw,
+  .st-lasts .st-status {
+    white-space: normal;
+  }
+  /* What comes back, what it costs and what stays: a line each, figures to the right. */
+  .st-ways td[data-label] {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
   }
 }
