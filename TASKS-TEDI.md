@@ -183,7 +183,7 @@ fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notif
 - [x] 92. Connected platforms: Instagram, Facebook and TikTok can be connected from the page itself; "connected", never "plugged in" or "patch panel"
 - [x] 93. "No Facebook Page or professional Instagram account yet?": one short sentence, not a block
 - [x] 94. Grow: "Bring in more customers."; "Every tool here drafts the work for you. You just need to approve."
-- [~] 95. Clear, common words, and nothing on a screen that doesn't need to be there
+- [x] 95. Clear, common words, and nothing on a screen that doesn't need to be there
 - [x] 96. To allow something the person types "allow", not "allow instagram posting", with much shorter text: on every platform
 - [ ] 97. Later, no hurry (their words): the owner can give Lex their own name for it. Sent to #submit-a-feature-request
 
