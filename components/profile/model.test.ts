@@ -488,10 +488,7 @@ describe("said plainly", () => {
         },
       ],
     });
-    expect(s?.facts.map((f) => f.label)).toEqual([
-      "Margin per sale, as you gave it",
-      "Margin",
-    ]);
+    expect(s?.facts.map((f) => f.label)).toEqual(["Margin per sale, as you gave it", "Margin"]);
   });
 
   it("reads the service a measurement names, and nothing from a formula that names none", () => {
