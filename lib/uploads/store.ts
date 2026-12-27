@@ -78,7 +78,9 @@ export function localDiskFileStore(
 ): PrivateFileStore {
   const at = (pathname: string): string => {
     if (!PATH.test(pathname)) throw new Error("not a path this store made");
-    return path.join(root, ...pathname.split("/"));
+    // Ignored by the build's tracing, or the whole project is packed into every
+    // function that reads files, over Vercel's size limit (as lib/content/media).
+    return path.join(/* turbopackIgnore: true */ root, ...pathname.split("/"));
   };
   return {
     kind: "local_disk",
