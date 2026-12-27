@@ -17,7 +17,12 @@ function drawn(of: ConsentId, open: boolean, limit?: boolean): string {
     createElement(
       NextIntlClientProvider,
       { locale: "en", messages: en, timeZone: "UTC" } as never,
-      createElement(ConsentFold, { of, open, limit, children: "THE RECORDED LINES" }),
+      createElement(ConsentFold, {
+        of,
+        open,
+        ...(limit === undefined ? {} : { limit }),
+        children: "THE RECORDED LINES",
+      }),
     ),
   ).replace(/&#x27;/g, "'");
 }

@@ -30,7 +30,7 @@ function html(props: Parameters<typeof PlanSteps>[0]): string {
   return renderToStaticMarkup(
     createElement(
       NextIntlClientProvider,
-      { locale: "en", messages: read("en"), timeZone: "UTC" },
+      { locale: "en", messages: read("en"), timeZone: "UTC" } as never,
       createElement(PlanSteps, props),
     ),
   );

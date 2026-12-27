@@ -63,6 +63,9 @@ function clearReturn(): void {
   window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
+/** The title of this section: links lead to it. */
+export const TIKTOK_TITLE = "cn-tiktok-title";
+
 export function TikTokPostingSection({
   view,
   onChanged,
@@ -129,11 +132,11 @@ export function TikTokPostingSection({
 
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-tiktok-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby={TIKTOK_TITLE}>
         <header className="cs-head">
           <div>
             <p className="cs-label">{t("sectionLabel")}</p>
-            <h2 className="cs-title" id="cn-tiktok-title">
+            <h2 className="cs-title" id={TIKTOK_TITLE}>
               {c ? t("title.on") : t("title.off")}
             </h2>
           </div>

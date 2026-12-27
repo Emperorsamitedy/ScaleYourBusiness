@@ -131,7 +131,7 @@ const mutationsSent = (fake: ReturnType<typeof fakeShopify>) =>
   fake.requests.filter((r) => SHOPIFY_MUTATIONS[r.document as keyof typeof SHOPIFY_MUTATIONS]);
 
 describe("D6 — the registry and the consent (rules 13, 18)", () => {
-  it("shopify_write: two write scopes, three reversible ops, offered with its own phrase", () => {
+  it("shopify_write: two write scopes, three reversible ops, offered with the one word", () => {
     const spec = EXECUTION_SCOPE_REGISTRY.shopify_write;
     expect([...spec.write_scopes]).toEqual(["write_products", "write_online_store_pages"]);
     expect(spec.readback_scopes).toEqual([]);
@@ -141,7 +141,7 @@ describe("D6 — the registry and the consent (rules 13, 18)", () => {
       ["set_variant_price", true],
     ]);
     expect(OFFERED_EXECUTION).toContain("shopify_write");
-    expect(confirmationMatches("shopify_write", "  Allow Shop Changes ")).toBe(true);
+    expect(confirmationMatches("shopify_write", "  Allow ")).toBe(true);
     expect(confirmationMatches("shopify_write", "yes")).toBe(false);
     expect(auditExecutionRegistry()).toEqual([]);
   });

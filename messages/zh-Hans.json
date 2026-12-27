@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} 个已暂停",
-      "open": "{count} 个待处理",
       "questions": "还有 {count, plural, other {# 个问题}}未回答"
     },
     "role": {

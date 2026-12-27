@@ -149,8 +149,8 @@ export interface Group {
 
 const n = (v: number) => (v > 0 ? String(v) : null);
 
-/** A count said in words — "1 paused", "2 open" — in English unless a translator is given. */
-export type CountWords = (kind: "paused" | "open", count: number) => string;
+/** A count said in words — "1 paused" — in English unless a translator is given. */
+export type CountWords = (kind: "paused", count: number) => string;
 const ENGLISH_COUNT: CountWords = (kind, count) => `${count} ${kind}`;
 
 /**
@@ -167,15 +167,13 @@ export function connectionsCount(
 }
 
 /**
- * P4-11: tickets waiting for a person outrank everything else on Support
- * ("2 open"); otherwise the support proposals waiting for approval.
+ * P4-11: tickets waiting for a person outrank everything else on Support;
+ * otherwise the support proposals waiting for approval. A number alone, as
+ * beside every other screen: the red light and its spoken words say it is
+ * waiting, and "4 open" left no room for the screen's own name (2026-12-27).
  */
-export function supportCount(
-  c: Pick<NavCounts, "support_open" | "by_module">,
-  words: CountWords = ENGLISH_COUNT,
-) {
-  const open = c.support_open ?? 0;
-  return open > 0 ? words("open", open) : n(c.by_module.support ?? 0);
+export function supportCount(c: Pick<NavCounts, "support_open" | "by_module">) {
+  return n(c.support_open ?? 0) ?? n(c.by_module.support ?? 0);
 }
 
 export const GROUPS: readonly Group[] = [

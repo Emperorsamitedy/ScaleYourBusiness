@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} pausiert",
-      "open": "{count} offen",
       "questions": "{count, plural, one {# Frage noch offen} other {# Fragen noch offen}}"
     },
     "role": {
@@ -5164,7 +5163,7 @@
     "meta": {
       "title": "Bewertungen · ScaleX"
     },
-    "foot": "ScaleX meldet sich nie bei Ihren Bewertungsportalen an. Es liest Ihre Google-Bewertungen nur, wenn Sie Ihr Google Unternehmensprofil verbinden, und veröffentlicht dort eine Antwort erst, wenn Sie den genauen Wortlaut freigegeben haben. Der Name einer bewertenden Person wird ein Jahr lang aufbewahrt, und Sie können jede Bewertung sofort entfernen.",
+    "foot": "ScaleX meldet sich nie bei Ihren Bewertungsportalen an. Es liest Ihre Google-Bewertungen nur, wenn Sie Ihr Google Unternehmensprofil verbinden, und veröffentlicht dort eine Antwort erst nach Ihrer Freigabe des genauen Wortlauts. Der Name einer bewertenden Person wird ein Jahr lang aufbewahrt, und Sie können jede Bewertung sofort entfernen.",
     "stars": {
       "none": "Keine Sterne",
       "of": "{stars} von {max}"

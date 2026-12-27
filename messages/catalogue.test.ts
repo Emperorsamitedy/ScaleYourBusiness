@@ -26,13 +26,7 @@ import {
 } from "@formatjs/icu-messageformat-parser";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
-import {
-  GROUPS,
-  connectionsCount,
-  itemKey,
-  roleLine,
-  supportCount,
-} from "../components/nav/AppFrame";
+import { GROUPS, connectionsCount, itemKey, roleLine } from "../components/nav/AppFrame";
 import { ROLE_WORD } from "../lib/auth/role-actions";
 import { BASES, BASIS_MEANING, SOURCE_LABEL } from "../components/report/basis";
 import { MEASURES, OFFER_ROW } from "../components/report/panel";
@@ -246,9 +240,6 @@ describe("English stays what the screens said before (byte for byte)", () => {
     expect(t("nav.count.paused", { count: 2 })).toBe(
       connectionsCount({ connections: 3, needs_reconnect: 2 }),
     );
-    expect(t("nav.count.open", { count: 4 })).toBe(
-      supportCount({ support_open: 4, by_module: {} }),
-    );
     // The sign-in link's lifetime keeps its no-break space, as the JSX had it.
     expect(t("auth.form.noteSignin", { minutes: 15 })).toBe(
       "No password. The link works once, for 15\u00a0minutes.",
@@ -260,9 +251,8 @@ describe("English stays what the screens said before (byte for byte)", () => {
       key: string,
       values?: Record<string, unknown>,
     ) => string;
-    const words = (kind: "paused" | "open", count: number) => de(`nav.count.${kind}`, { count });
+    const words = (kind: "paused", count: number) => de(`nav.count.${kind}`, { count });
     expect(connectionsCount({ connections: 3, needs_reconnect: 1 }, words)).toBe("1 pausiert");
-    expect(supportCount({ support_open: 2, by_module: {} }, words)).toBe("2 offen");
   });
 
   it("holds L-3a's English to the code's own words", () => {

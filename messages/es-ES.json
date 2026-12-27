@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} en pausa",
-      "open": "{count, plural, one {# abierto} many {# abiertos} other {# abiertos}}",
       "questions": "{count, plural, one {# pregunta abierta} many {# preguntas abiertas} other {# preguntas abiertas}}"
     },
     "role": {
@@ -5164,7 +5163,7 @@
     "meta": {
       "title": "Reseñas · ScaleX"
     },
-    "foot": "ScaleX nunca inicia sesión en sus sitios de reseñas. Solo lee sus reseñas de Google si conecta su Perfil de Empresa de Google, y solo publica allí una respuesta después de que usted apruebe el texto exacto. El nombre de quien escribe una reseña se conserva un año, y puede quitar cualquier reseña al instante.",
+    "foot": "ScaleX nunca inicia sesión en sus sitios de reseñas. Solo lee sus reseñas de Google si conecta su Perfil de Empresa de Google, y solo publica allí una respuesta tras su aprobación del texto exacto. El nombre de quien escribe una reseña se conserva un año, y puede quitar cualquier reseña al instante.",
     "stars": {
       "none": "Sin puntuación",
       "of": "{stars} de {max}"

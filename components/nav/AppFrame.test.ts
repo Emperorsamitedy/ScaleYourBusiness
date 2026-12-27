@@ -269,7 +269,7 @@ describe("app navigation", () => {
 
   // P4-11: the open-ticket count sits on the existing Support item, in words.
   it("puts open tickets beside Support, else the pending support proposals", () => {
-    expect(supportCount({ support_open: 2, by_module: { support: 1 } })).toBe("2 open");
+    expect(supportCount({ support_open: 2, by_module: { support: 1 } })).toBe("2");
     expect(supportCount({ support_open: 0, by_module: { support: 1 } })).toBe("1");
     expect(supportCount({ support_open: 0, by_module: {} })).toBeNull();
     const item = GROUPS.flatMap((g) => g.items).find((i) => i.href === "/support");

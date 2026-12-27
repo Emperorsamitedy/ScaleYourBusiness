@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "на паузе: {count}",
-      "open": "открыто: {count}",
       "questions": "{count, plural, one {# вопрос ещё открыт} few {# вопроса ещё открыты} many {# вопросов ещё открыты} other {# вопроса ещё открыты}}"
     },
     "role": {

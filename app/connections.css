@@ -220,7 +220,7 @@
   gap: 10px 12px;
 }
 .cn-more {
-  padding: 14px 14px 0;
+  padding: 14px;
 }
 .cn-acts .ghost:not(.quiet) {
   min-height: 44px;

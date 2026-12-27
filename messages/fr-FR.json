@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} en pause",
-      "open": "{count, plural, one {# ouvert} many {# ouverts} other {# ouverts}}",
       "questions": "{count, plural, one {# question ouverte} many {# questions ouvertes} other {# questions ouvertes}}"
     },
     "role": {
@@ -5164,7 +5163,7 @@
     "meta": {
       "title": "Avis · ScaleX"
     },
-    "foot": "ScaleX ne se connecte jamais à vos sites d’avis. Il ne lit vos avis Google que si vous connectez votre Fiche d’établissement Google, et n’y publie une réponse qu’après votre approbation du texte exact. Le nom de l’auteur d’un avis est conservé un an, et vous pouvez supprimer n’importe quel avis immédiatement.",
+    "foot": "ScaleX ne se connecte jamais à vos sites d’avis. Il ne lit vos avis Google que si vous connectez votre Fiche d’établissement Google, et n’y publie une réponse qu’après votre validation du texte exact. Le nom de l’auteur d’un avis est conservé un an, et vous pouvez supprimer n’importe quel avis immédiatement.",
     "stars": {
       "none": "Aucune note",
       "of": "{stars} sur {max}"

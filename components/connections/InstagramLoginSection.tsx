@@ -64,6 +64,9 @@ function clearReturn(): void {
   window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
+/** The title of this section: links lead to it. */
+export const INSTAGRAM_TITLE = "cn-instagram-title";
+
 export function InstagramLoginSection({
   view,
   onChanged,
@@ -126,11 +129,11 @@ export function InstagramLoginSection({
 
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-instagram-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby={INSTAGRAM_TITLE}>
         <header className="cs-head">
           <div>
             <p className="cs-label">{t("sectionLabel")}</p>
-            <h2 className="cs-title" id="cn-instagram-title">
+            <h2 className="cs-title" id={INSTAGRAM_TITLE}>
               {c ? t("title.on") : t("title.off")}
             </h2>
           </div>

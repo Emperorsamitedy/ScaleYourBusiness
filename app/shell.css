@@ -538,7 +538,7 @@
   padding: 5px 0;
   line-height: 1.3;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .sx-item-count {
   flex: none;

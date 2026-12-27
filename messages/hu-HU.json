@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} szüneteltetve",
-      "open": "{count} nyitott",
       "questions": "{count, plural, one {még # nyitott kérdés} other {még # nyitott kérdés}}"
     },
     "role": {

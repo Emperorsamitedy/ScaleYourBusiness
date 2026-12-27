@@ -27,7 +27,7 @@ import { TabPanel, Tabs } from "../ui/Tabs";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { ExecView } from "./ExecutionSection";
-import { ExecutionSection } from "./ExecutionSection";
+import { ExecutionSection, SOCIAL_WRITE_TITLE } from "./ExecutionSection";
 import type { EmailView } from "./EmailCampaignSection";
 import { EmailCampaignSection } from "./EmailCampaignSection";
 import type { GoogleView } from "./GoogleBusinessSection";
@@ -35,9 +35,9 @@ import { GoogleBusinessSection } from "./GoogleBusinessSection";
 import type { TikTokView } from "./TikTokAdsSection";
 import { TikTokAdsSection } from "./TikTokAdsSection";
 import type { InstagramLoginView } from "./InstagramLoginSection";
-import { InstagramLoginSection } from "./InstagramLoginSection";
+import { INSTAGRAM_TITLE, InstagramLoginSection } from "./InstagramLoginSection";
 import type { TikTokPostingView } from "./TikTokPostingSection";
-import { TikTokPostingSection } from "./TikTokPostingSection";
+import { TIKTOK_TITLE, TikTokPostingSection } from "./TikTokPostingSection";
 import type { GoogleAdsView } from "./GoogleAdsSection";
 import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
@@ -736,9 +736,9 @@ function ReadBox({ c }: { c: Connection | null }) {
 
 /** Where each social connection's own section starts, for when it has nothing to open. */
 const SECTION_TITLE: Readonly<Record<SocialRow["via"], string>> = {
-  meta_publish: "cn-write-title-social",
-  instagram: "cn-instagram-title",
-  tiktok: "cn-tiktok-title",
+  meta_publish: SOCIAL_WRITE_TITLE,
+  instagram: INSTAGRAM_TITLE,
+  tiktok: TIKTOK_TITLE,
 };
 
 /**

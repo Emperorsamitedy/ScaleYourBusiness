@@ -82,7 +82,6 @@
     },
     "count": {
       "paused": "{count} paused",
-      "open": "{count} open",
       "questions": "{count, plural, one {# question still open} other {# questions still open}}"
     },
     "role": {
