@@ -78,6 +78,11 @@ npm run db:seed
 
 - `db:migrate` applies every migration in `db/migrations` (0093 as of
   2026-11-08), in the journal's order. Migrations are forward-only.
+  It skips, without a word, any whose journal `when` is earlier than the
+  newest one the database has run. So before a branch with a migration
+  goes live after another one did, generate it again on the merged code
+  (next number, later `when`), and run the result on a database that
+  already has the earlier piece.
 - `db:seed` loads the question bank, its vocabularies and the six
   language overlays (`specs/question-bank-v1.<locale>.json`).
 - Order is always migrate → seed → deploy.

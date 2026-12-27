@@ -199,6 +199,17 @@ describe("database", () => {
     ).toBe("check");
   });
 
+  it("migrations: the newest applied but one short is a skipped migration, not a newer database", () => {
+    const skipped = find(GOOD, "migrations", {
+      ...FACTS,
+      migrations: { ...FACTS.migrations!, applied: 56 },
+    });
+    expect(skipped.status).toBe("missing");
+    expect(skipped.says).toContain("56 of 57");
+    expect(skipped.says).toContain("an earlier one was skipped");
+    expect(skipped.says).not.toContain("newer than this build");
+  });
+
   it("bank: the bundled version seeded is READY; another or none is MISSING; unreadable is CHECK", () => {
     expect(status(GOOD, "question bank")).toBe("ready");
     expect(status(GOOD, "question bank", { ...FACTS, bank: { seeded: "1.6.0" } })).toBe("missing");

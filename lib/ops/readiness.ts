@@ -387,6 +387,16 @@ function databaseGroup(facts: ReadinessFacts): ReadinessGroup {
         null,
         { how: "npm run db:migrate", where_text: MACHINE },
       );
+    } else if (m.latest_applied_at === bundled.latest_when) {
+      // The newest ran, yet some are missing: drizzle passed over any whose
+      // `when` is earlier than one already applied, and db:migrate won't return.
+      migrations = item(
+        "migrations",
+        "missing",
+        `${m.applied} of ${bundled.count} migrations have run although the newest, ${latest}, is one of them: an earlier one was skipped, and db:migrate won't go back for it. See the migration order note in docs/DEPLOY.md.`,
+        null,
+        { where_text: MACHINE },
+      );
     } else {
       migrations = item(
         "migrations",
