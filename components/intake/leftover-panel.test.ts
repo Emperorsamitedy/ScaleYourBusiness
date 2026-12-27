@@ -30,6 +30,7 @@ const html = (items: LeftoverItem[]): string => {
     notice: null,
     act: async () => undefined,
     reasons: new Map(),
+    offered: new Set(),
   };
   return renderToStaticMarkup(
     createElement(
