@@ -210,7 +210,7 @@ export function verifyGoogleAdsState(
     );
   }
   if (state.phrase_hash !== phraseHash(GOOGLE_ADS_PHRASE)) {
-    throw new GoogleAdsLoginError("phrase", "The confirmation phrase didn't match.", 422);
+    throw new GoogleAdsLoginError("phrase", "The confirmation word didn't match.", 422);
   }
   return state;
 }

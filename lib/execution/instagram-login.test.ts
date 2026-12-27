@@ -65,8 +65,8 @@ const realPhraseHash = phraseHash(INSTAGRAM_PHRASE);
 
 describe("the consent phrase", () => {
   it("matches typed as shown, ignoring case and surrounding space; anything else doesn't", () => {
-    expect(instagramPhraseMatches("allow instagram posting")).toBe(true);
-    expect(instagramPhraseMatches("  Allow Instagram Posting ")).toBe(true);
+    expect(instagramPhraseMatches("allow")).toBe(true);
+    expect(instagramPhraseMatches("  ALLOW ")).toBe(true);
     expect(instagramPhraseMatches("allow publishing")).toBe(false);
     expect(instagramPhraseMatches("")).toBe(false);
   });

@@ -169,7 +169,7 @@ describe("a payment is never in two new files", () => {
     expect(steps.body.split("\n")[0]).toBe(
       `File ${steps.msg_id}, made on 2026-11-09. No payment in it is in any other file ScaleX made.`,
     );
-    expect(steps.filename).toBe(`syb-payments-2026-11-09-${steps.msg_id}.txt`);
+    expect(steps.filename).toBe(`scalex-payments-2026-11-09-${steps.msg_id}.txt`);
     await expect(newFile(s, "sepa")).rejects.toMatchObject({ code: "all_in_file" });
   });
 
@@ -249,7 +249,7 @@ describe("download again: the same file, the same MsgId", () => {
     expect(copy.msg_id).toBe(first.msg_id);
     expect(copy.body).toBe(first.body);
     expect(copy.filename).toBe(first.filename);
-    expect(copy.filename).toBe(`syb-sepa-2026-11-09-${first.msg_id}.xml`);
+    expect(copy.filename).toBe(`scalex-sepa-2026-11-09-${first.msg_id}.xml`);
     expect(copy.body).toContain("<CreDtTm>2026-11-09T10:00:00</CreDtTm>");
     expect(copy.body).toContain("Bakery Ltd");
     expect(copy.body).not.toContain("Bakery Holdings");

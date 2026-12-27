@@ -2,7 +2,7 @@
 
 // The connections screen — P2-12, extended for stores (Session C) and for
 // analytics and ads (Session D); the owner's Connections design
-// (2026-10-17): a patch panel of every source and a separate sheet for
+// (2026-10-17): a list of every source and a separate sheet for
 // write access.
 //
 // What an owner sees about each data source: what it reads (the scope
@@ -43,8 +43,16 @@ import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
-import type { CnTab } from "./patch";
-import { PLATFORM_GROUPS, headline, inGroup, lastRead, tabCounts, tabFromSearch } from "./patch";
+import type { CnTab, SocialRow } from "./patch";
+import {
+  PLATFORM_GROUPS,
+  headline,
+  inGroup,
+  lastRead,
+  socialRows,
+  tabCounts,
+  tabFromSearch,
+} from "./patch";
 import "../../app/connections.css";
 import { useRole } from "../auth/RoleContext";
 import type {
@@ -57,15 +65,7 @@ import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stre
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
 import type { CnTr } from "./words";
-import {
-  SHOPIFY_DEFAULT_DAYS,
-  givesText,
-  guideLine,
-  joinSentences,
-  moment,
-  percent,
-  storedDay,
-} from "./words";
+import { givesText, guideLine, joinSentences, moment, percent, storedDay } from "./words";
 
 type Verification = "reported" | "probed";
 type Matching = "product" | "channel" | null;
@@ -389,6 +389,13 @@ const STEPS: Readonly<Record<string, { steps: readonly string[]; guideAfter: str
   meta_ads: { steps: ["s1", "s2", "s3", "s4"], guideAfter: "s3" },
 };
 
+/** An address a step names, opened beside this screen so the form stays. */
+const stepLink = (chunks: React.ReactNode) => (
+  <a href={`https://${String(chunks)}`} target="_blank" rel="noopener noreferrer">
+    {chunks}
+  </a>
+);
+
 function Steps({ provider }: { provider: ProviderOption }) {
   const { t } = useCn();
   const plan = STEPS[provider.id];
@@ -397,7 +404,7 @@ function Steps({ provider }: { provider: ProviderOption }) {
     <ol className="cn-steps">
       {plan.steps.map((step) => (
         <li key={step}>
-          {t.rich(`steps.${provider.id}.${step}`, bold)}
+          {t.rich(`steps.${provider.id}.${step}`, { ...bold, link: stepLink })}
           {step === plan.guideAfter && <GuideList provider={provider} />}
         </li>
       ))}
@@ -505,17 +512,7 @@ function SourceSettings({
         <dt>{t("settings.lastSync")}</dt>
         <dd>{when(c.last_sync_at, t, locale)}</dd>
         <dt>{t("settings.history")}</dt>
-        <dd>
-          {joinSentences(
-            [
-              historyLine(c, t, locale),
-              c.provider === "shopify" && !c.granted_scopes.includes("read_all_orders")
-                ? t("settings.shopifyAllOrders", { days: SHOPIFY_DEFAULT_DAYS })
-                : "",
-            ],
-            locale,
-          )}
-        </dd>
+        <dd>{historyLine(c, t, locale)}</dd>
         {c.provider === "shopify" && (
           <>
             <dt>{t("settings.carts")}</dt>
@@ -737,6 +734,76 @@ function ReadBox({ c }: { c: Connection | null }) {
   );
 }
 
+/** Where each social connection's own section starts, for when it has nothing to open. */
+const SECTION_TITLE: Readonly<Record<SocialRow["via"], string>> = {
+  meta_publish: "cn-write-title-social",
+  instagram: "cn-instagram-title",
+  tiktok: "cn-tiktok-title",
+};
+
+/**
+ * Bring a social connection's section into sight and, when it isn't connected
+ * yet, open what it asks: its own Connect button, pressed for the person who
+ * already pressed one. The consent and the sign-in stay that section's.
+ */
+function showSocial(row: SocialRow): void {
+  const grant = document.querySelector<HTMLButtonElement>(`[aria-controls="cn-grant-${row.via}"]`);
+  if (row.status === null && grant?.getAttribute("aria-expanded") === "false") grant.click();
+  const at =
+    grant?.closest(".cn-wp") ??
+    document.getElementById(SECTION_TITLE[row.via]) ??
+    document.getElementById("cn-write-start");
+  at?.scrollIntoView({ block: "start" });
+  grant?.focus({ preventScroll: true });
+}
+
+/** Instagram, Facebook or TikTok in the list; its button opens the connection that holds it. */
+function SocialPlatformRow({ row, onOpen }: { row: SocialRow; onOpen: () => void }) {
+  const { t } = useCn();
+  const on = row.status === "connected";
+  const box = (yes: boolean) => (
+    <span className={`cn-box${yes ? " on" : ""}`}>
+      <span className="sr-only">{yes ? t("status.connected") : t("panel.off")}</span>
+    </span>
+  );
+  return (
+    <tr>
+      <th scope="row" className="cn-name" data-label={t("panel.source")}>
+        {row.label}
+      </th>
+      <td className="cn-gives" data-label={t("panel.gives")}>
+        {t(row.reads ? "panel.social.postsAndReads" : "panel.social.posts")}
+      </td>
+      <td className="cn-c" data-label={t("panel.read")}>
+        {box(on && row.reads)}
+      </td>
+      <td className="cn-c" data-label={t("panel.write")}>
+        {box(on)}
+      </td>
+      <td className="num cn-last" data-label={t("panel.lastRead")}>
+        -
+        {row.status !== null && !on && (
+          <span className={`word ${row.status === "failed" ? "alarm" : "drift"}`}>
+            {statusWord(t, row.status)}
+          </span>
+        )}
+      </td>
+      <td className="cn-act">
+        <button type="button" className="prop-btn" onClick={onOpen}>
+          {row.status !== null ? (
+            t("panel.settings")
+          ) : (
+            <>
+              {t("panel.connect")} <span aria-hidden="true">→</span>
+            </>
+          )}
+          <span className="sr-only"> {row.label}</span>
+        </button>
+      </td>
+    </tr>
+  );
+}
+
 export function ConnectionsScreen() {
   // Idea 52: connecting, and granting write access, are an owner's (lib/auth/roles).
   const { t, locale } = useCn();
@@ -765,6 +832,20 @@ export function ConnectionsScreen() {
   const [tiktok, setTiktok] = useState<TikTokPostingView | null>(null);
   // 2026-12-15: Instagram posting through Instagram's own sign-in, its own consent.
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
+  // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
+  const [page, setPage] = useState<{ page: boolean; instagram: boolean } | null>(null);
+  // TASKS-TEDI 92: the platform whose Connect was pressed in the list, or "all" for the rest of them.
+  const [goTo, setGoTo] = useState<SocialRow | "all" | null>(null);
+  useEffect(() => {
+    // Once its part is on screen: a hidden section can't be scrolled to.
+    if (goTo === null || tab !== "write") return;
+    if (goTo === "all") {
+      const first = document.getElementById("cn-write-start");
+      first?.scrollIntoView({ block: "start" });
+      first?.focus({ preventScroll: true });
+    } else showSocial(goTo);
+    setGoTo(null);
+  }, [goTo, tab]);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
   const [gads, setGads] = useState<GoogleAdsView | null>(null);
   // TikTok Ads: reading and acting, one consent (TikTok can't separate them for one app).
@@ -1003,6 +1084,21 @@ export function ConnectionsScreen() {
         }));
   const title = headline(live, writes, t, locale);
   const counts = tabCounts(live, writes);
+  const social = socialRows({
+    meta:
+      exec?.connections.find((c) => c.provider === "meta_publish" && c.status !== "disconnected")
+        ?.status ?? null,
+    metaHasInstagram: page?.instagram === true,
+    instagram:
+      instagram === null
+        ? null
+        : { configured: instagram.configured, status: instagram.connection?.status ?? null },
+    tiktok: tiktok?.connection?.status ?? null,
+  });
+  const show = (where: SocialRow | "all") => {
+    setTab("write");
+    setGoTo(where);
+  };
 
   return (
     <main className="screen cn-screen">
@@ -1060,7 +1156,6 @@ export function ConnectionsScreen() {
           <section className="cs cn-panel" aria-labelledby="cn-panel-title">
             <header className="cs-head">
               <div>
-                <p className="cs-label">{t("panel.label")}</p>
                 <h2 className="cs-title" id="cn-panel-title">
                   {t("panel.title")}
                 </h2>
@@ -1092,7 +1187,7 @@ export function ConnectionsScreen() {
                 </thead>
                 {PLATFORM_GROUPS.map((group) => {
                   const listed = inGroup(rows, group);
-                  if (listed.length === 0) return null;
+                  if (listed.length === 0 && group !== "social") return null;
                   return (
                     <tbody key={group}>
                       <tr className="cn-group">
@@ -1100,6 +1195,10 @@ export function ConnectionsScreen() {
                           {t(`group.${group}`)}
                         </th>
                       </tr>
+                      {group === "social" &&
+                        social.map((s) => (
+                          <SocialPlatformRow key={s.id} row={s} onOpen={() => show(s)} />
+                        ))}
                       {listed.map((r) => {
                         const c = r.connection;
                         const isOpen = open === r.id;
@@ -1199,6 +1298,11 @@ export function ConnectionsScreen() {
                 })}
               </table>
             </div>
+            <div className="cn-acts cn-more">
+              <button type="button" className="ghost" onClick={() => show("all")}>
+                {t("panel.connectAnother")}
+              </button>
+            </div>
             <footer className="cs-foot cn-foot">
               {past.length > 0 && (
                 <ul className="cn-past">
@@ -1233,7 +1337,7 @@ export function ConnectionsScreen() {
       <TabPanel id="cn" tab="write" open={tab === "write"} keep>
         {/* Guided page set-up: for an owner with no Page yet. It reads and copies only, so it
             sits outside the lock that keeps a manager from granting write access. */}
-        <PageSetupSection />
+        <PageSetupSection onRead={setPage} />
         <fieldset className="role-lock" disabled={consentWhy !== null}>
           {consentWhy !== null && (
             <p className="cn-banner" role="note">
@@ -1241,7 +1345,9 @@ export function ConnectionsScreen() {
             </p>
           )}
           {/* P3-20h: write access, visibly apart from everything above. */}
-          <h2 className="cn-group-title">{t("group.social")}</h2>
+          <h2 className="cn-group-title" id="cn-write-start" tabIndex={-1}>
+            {t("group.social")}
+          </h2>
           {exec !== null && <ExecutionSection view={exec} group="social" onChanged={loadExec} />}
 
           {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}

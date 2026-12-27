@@ -70,7 +70,8 @@ async function post(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
-  });
+  }).catch(() => null);
+  if (!res) return { ok: false, error: undefined }; // the connection dropped
   const json = (await res.json().catch(() => ({}))) as { error?: string };
   return { ok: res.ok, error: json.error };
 }
@@ -86,9 +87,9 @@ export function PhoneLine() {
   const [confirmErase, setConfirmErase] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/support/phone");
-    if (!res.ok) return;
-    const j = (await res.json()) as Phone;
+    const res = await fetch("/api/support/phone").catch(() => null);
+    const j = res?.ok ? ((await res.json().catch(() => null)) as Phone | null) : null;
+    if (!j) return;
     setPhone(j);
     setHandover(j.line?.handover_number ?? "");
   }, []);
@@ -101,15 +102,18 @@ export function PhoneLine() {
     if (open === null) return;
     let live = true;
     void (async () => {
-      const res = await fetch(`/api/support/phone?call=${encodeURIComponent(open)}`);
-      if (!res.ok) return;
-      const j = (await res.json()) as { turns: Turn[] };
-      if (live) setTurns(j.turns);
+      const res = await fetch(`/api/support/phone?call=${encodeURIComponent(open)}`).catch(
+        () => null,
+      );
+      const j = res?.ok ? ((await res.json().catch(() => null)) as { turns: Turn[] } | null) : null;
+      if (!live) return;
+      if (j) setTurns(j.turns);
+      else setNotice(tr("failed"));
     })();
     return () => {
       live = false;
     };
-  }, [open]);
+  }, [open, tr]);
 
   const act = async (payload: Record<string, unknown>, done: string) => {
     setBusy(true);

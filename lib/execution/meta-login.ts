@@ -50,6 +50,7 @@ import {
   verifyExecutionScopes,
 } from "./connections";
 import { consentToExecution } from "./consent";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import type {
   MetaAdAccountCandidate,
   MetaAppCredentials,
@@ -118,11 +119,10 @@ function phraseFor(provider: MetaExecutionProviderId): string {
   return phrase;
 }
 
-/** The typed phrase, normalised as consent.ts records it, then hashed. */
+/** The typed word, normalised as consent.ts records it (one word, whatever the language), then hashed. */
 export function phraseHash(typed: string): string {
-  return createHash("sha256")
-    .update(`syb-consent-phrase-v1:${typed.trim().toLowerCase()}`)
-    .digest("hex");
+  const said = consentWordMatches(typed) ? CONSENT_WORD : typed.trim().toLowerCase();
+  return createHash("sha256").update(`syb-consent-phrase-v1:${said}`).digest("hex");
 }
 
 /**
@@ -288,7 +288,7 @@ export function verifyLoginState(
     );
   }
   if (state.phrase_hash !== phraseHash(phraseFor(state.provider))) {
-    throw new MetaLoginError("phrase", "The confirmation phrase didn't match. Start again.", 422);
+    throw new MetaLoginError("phrase", "The confirmation word didn't match. Start again.", 422);
   }
   return state;
 }
@@ -739,7 +739,7 @@ export async function finishMetaLogin(args: {
   }
   const phrase = phraseFor(provider);
   if (pending.phrase_hash !== phraseHash(phrase)) {
-    throw new MetaLoginError("phrase", "The confirmation phrase didn't match. Start again.", 422);
+    throw new MetaLoginError("phrase", "The confirmation word didn't match. Start again.", 422);
   }
 
   const assetId = typeof args.assetId === "string" ? args.assetId.trim() : "";

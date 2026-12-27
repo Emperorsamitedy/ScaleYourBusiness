@@ -57,7 +57,7 @@ describe("P3-20h — consentToExecution", () => {
       accountId: s.account_id,
       provider: "meta_publish",
       secret: SECRET,
-      confirmation: " Allow publishing ",
+      confirmation: " Allow ",
       verify: answering(scopes),
     });
     expect(connection).toMatchObject({ provider: "meta_publish", purpose: "execute" });
@@ -76,7 +76,7 @@ describe("P3-20h — consentToExecution", () => {
         provider: "meta_publish",
         granted_scopes: scopes,
         consent_lines: consentLines("meta_publish"),
-        typed_confirmation: "allow publishing",
+        typed_confirmation: "allow",
       }),
     );
   });
@@ -89,7 +89,7 @@ describe("P3-20h — consentToExecution", () => {
       accountId: s.account_id,
       provider: "meta_publish",
       secret: SECRET,
-      confirmation: "allow publishing",
+      confirmation: "allow",
       verify: answering(expectedExecutionScopes("meta_publish")),
       userId: person,
     });
@@ -107,13 +107,13 @@ describe("P3-20h — consentToExecution", () => {
         confirmation: "yes",
         verify: answering(scopes),
       }),
-    ).rejects.toThrow(/type "allow publishing" to confirm/);
+    ).rejects.toThrow(/type "allow" to confirm/);
     await expect(
       consentToExecution({
         accountId: s.account_id,
         provider: "fixture",
         secret: "x",
-        confirmation: "allow publishing",
+        confirmation: "allow",
         verify: answering(["write_fixture_state"]),
       }),
     ).rejects.toThrow(ExecutionConnectionError);
@@ -122,7 +122,7 @@ describe("P3-20h — consentToExecution", () => {
         accountId: s.account_id,
         provider: "meta_publish",
         secret: SECRET,
-        confirmation: "allow publishing",
+        confirmation: "allow",
         verify: answering([...scopes, "ads_management"]),
       }),
     ).rejects.toThrow(/"ads_management"/);
@@ -140,7 +140,7 @@ describe("P3-20h — consentToExecution", () => {
       provider: "meta_ads" as const,
       granted_scopes: ["ads_management"],
       consent_lines: consentLines("meta_ads"),
-      typed_confirmation: "allow ad changes",
+      typed_confirmation: "allow",
     };
     expect(hashConsentPayload(base)).toBe(
       hashConsentPayload({ ...base, granted_scopes: ["ads_management"] }),

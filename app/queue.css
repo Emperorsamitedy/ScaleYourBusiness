@@ -413,6 +413,74 @@
   margin-top: 17px;
 }
 
+/* no decision, now or before: the page has no list beside it */
+.q-body.q-body-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* what else waits on the owner, under the decisions (WaitingParts.tsx) */
+.q-waiting-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.q-waiting-head .q-quiet-desk {
+  margin: 0;
+  text-align: left;
+}
+.q-waiting-parts {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.q-waiting-parts:empty {
+  display: none;
+}
+.q-waiting-parts > * {
+  margin: 0;
+}
+.q-waiting-all {
+  margin: 0;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 14px;
+}
+.q-waiting-all a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.q-knows {
+  margin: 12px 0 0;
+}
+.q-knows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 14px;
+}
+.q-knows dt {
+  color: var(--sheet-ink-2);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .q-knows > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.q-knows dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.q-knows-where {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--sheet-ink-2);
+}
+
 .q-sec {
   padding: 17px 20px 18px;
   border-bottom: 1px solid var(--rule-soft);

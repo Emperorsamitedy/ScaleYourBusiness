@@ -503,7 +503,7 @@ async function reconnect(b: Biz, provider: "meta_publish" | "meta_ads") {
     accountId: b.account_id,
     provider,
     secret: provider === "meta_publish" ? publishSecret(NEW_TOKEN) : adsSecret(NEW_ADS_TOKEN),
-    confirmation: provider === "meta_publish" ? "allow publishing" : "allow ad changes",
+    confirmation: "allow",
     verify: async () => ({ granted_scopes: expectedExecutionScopes(provider) }),
   });
 }

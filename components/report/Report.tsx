@@ -31,6 +31,7 @@ import { rangeOf } from "../../lib/i18n/range";
 import { intlTag } from "../../lib/i18n/locales";
 import { delta, moneyFig, moneyText, num } from "../sheet/num";
 import { Fold } from "../sheet/Fold";
+import { RelatedLinks } from "../nav/RelatedLinks";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import type { LeftOpen } from "../../lib/intake/types";
@@ -1368,7 +1369,10 @@ function Shell({
       <Masthead map={map} currency={currency} nav={nav} />
       <div className="rq-grid">
         <SubNav findings={findings} nav={nav} />
-        <main className="rq-main">{children}</main>
+        <main className="rq-main">
+          {children}
+          <RelatedLinks />
+        </main>
       </div>
     </div>
   );

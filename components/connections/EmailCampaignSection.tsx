@@ -8,15 +8,16 @@
 // campaigns they approve, under a name and a reply address they choose.
 // The consent lines are the registry's, verbatim, with the sender filled
 // in as the owner types it — by the same function the consent hash uses —
-// so what is shown is exactly what is recorded. A typed phrase, not a
+// so what is shown is exactly what is recorded. A typed word, not a
 // click, grants it; disconnect is one click.
 //
-// L-3d: the section's words are the "connections.email" catalogue. The phrase
-// stays English; the consent lines are said in the reader's language, with
+// L-3d: the section's words are the "connections.email" catalogue. The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useState } from "react";
 import { emailConsentLines, senderIdentity } from "../../lib/execution/email-sender";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -75,7 +76,7 @@ export function EmailCampaignSection({
   const c = view.connection;
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const ready = name.trim() !== "" && replyTo.trim() !== "";
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
   const lines =
     view.consent ??
     (ready ? emailConsentLines(senderIdentity(name, replyTo)) : view.consent_template);
@@ -159,7 +160,7 @@ export function EmailCampaignSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="email" open={c === null && open}>
               <ul className="cn-consent">
                 {lines.map((line) => (
                   <li key={line}>
@@ -175,6 +176,16 @@ export function EmailCampaignSection({
                   l.split("{sender}").join("the name and address you give below"),
                 )}
               />
+              <p className="cn-sub">{t("whatItDoes")}</p>
+              <ul className="cn-list">
+                {view.operations.map((o) => (
+                  <li key={o.op}>
+                    {t.has(`op.${o.op}`) ? t(`op.${o.op}`) : o.description}{" "}
+                    {o.reversible ? t("undoable") : t("notUndoable")}
+                  </li>
+                ))}
+              </ul>
+              <p className="cn-note">{t("ownService")}</p>
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -205,16 +216,6 @@ export function EmailCampaignSection({
             )}
             {c === null && open && (
               <div className="cn-wp-detail" id="cn-grant-email">
-                <p className="cn-sub">{t("whatItDoes")}</p>
-                <ul className="cn-list">
-                  {view.operations.map((o) => (
-                    <li key={o.op}>
-                      {t.has(`op.${o.op}`) ? t(`op.${o.op}`) : o.description}{" "}
-                      {o.reversible ? t("undoable") : t("notUndoable")}
-                    </li>
-                  ))}
-                </ul>
-                <p className="cn-note">{t("ownService")}</p>
                 <form className="cn-form" onSubmit={(e) => void grant(e)}>
                   <label className="cn-field">
                     <span className="cn-field-label">{t("sendAs")}</span>
@@ -241,7 +242,7 @@ export function EmailCampaignSection({
                   </label>
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -271,7 +272,7 @@ export function EmailCampaignSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingSent")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingSent")}</footer>}
       </section>
 
       <section className="cn-access" aria-labelledby="cn-email-how">

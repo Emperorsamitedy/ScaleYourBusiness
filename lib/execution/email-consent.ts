@@ -32,9 +32,10 @@ import {
   toPublicExecutionConnection,
   verifyExecutionScopes,
 } from "./connections";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import { emailConsentLines, senderIdentity } from "./email-sender";
 
-export const EMAIL_CAMPAIGN_PHRASE = "allow campaign email";
+export const EMAIL_CAMPAIGN_PHRASE = CONSENT_WORD;
 
 /** Said beside the consent: what connecting does and doesn't do. */
 export const EMAIL_NOTHING_SENT =
@@ -119,7 +120,7 @@ export async function consentToCampaignEmail(args: {
   /** I-52d: the signed-in person who consented, recorded on the log entry. */
   userId?: string | null;
 }): Promise<{ connection: PublicExecutionConnection; consent_hash: string }> {
-  if (args.confirmation.trim().toLowerCase() !== EMAIL_CAMPAIGN_PHRASE) {
+  if (!consentWordMatches(args.confirmation)) {
     throw new ExecutionConnectionError(
       `type "${EMAIL_CAMPAIGN_PHRASE}" to confirm: nothing was connected`,
       422,

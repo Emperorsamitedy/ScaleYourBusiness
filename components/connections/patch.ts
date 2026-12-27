@@ -1,4 +1,4 @@
-// Connections — the words the patch panel prints, pure so they are tested
+// Connections — the words the list of platforms prints, pure so they are tested
 // (the owner's Connections design, 2026-10-17). Every line is read off the
 // API: what a source gives is the scope registry's own "why" (SCOPE_GUIDE),
 // trimmed to its subject; the headline counts connections that are actually
@@ -100,6 +100,50 @@ export function headline(
 export type PlatformGroup = "social" | "other";
 export const PLATFORM_GROUPS: readonly PlatformGroup[] = ["social", "other"];
 
+/** The three social platforms an owner looks for by name, each with its own row (TASKS-TEDI 92). */
+export type SocialPlatform = "facebook" | "instagram" | "tiktok";
+
+export interface SocialRow {
+  id: SocialPlatform;
+  /** The platform's own name, the same in every language. */
+  label: string;
+  /** The connection that holds it, or would: Meta's one covers a Page and its Instagram. */
+  via: "meta_publish" | "instagram" | "tiktok";
+  /** Null when it isn't connected. */
+  status: CountedConnection["status"] | null;
+  /** Only Meta's connection reads how a post did (lib/content/insights.ts). */
+  reads: boolean;
+}
+
+/** Pure: where Facebook, Instagram and TikTok stand, and which connection each one opens. */
+export function socialRows(held: {
+  /** The Meta publishing connection still on record, if any. */
+  meta: CountedConnection["status"] | null;
+  /** That connection's Page has its Instagram account with it. */
+  metaHasInstagram: boolean;
+  /** Instagram's own sign-in; null while it is unknown. */
+  instagram: { configured: boolean; status: CountedConnection["status"] | null } | null;
+  tiktok: CountedConnection["status"] | null;
+}): SocialRow[] {
+  const on = (s: CountedConnection["status"] | null) => (s === "disconnected" ? null : s);
+  const meta = on(held.meta);
+  const own = on(held.instagram?.status ?? null);
+  const throughMeta =
+    own === null &&
+    ((meta !== null && held.metaHasInstagram) || held.instagram?.configured === false);
+  return [
+    {
+      id: "instagram",
+      label: "Instagram",
+      via: throughMeta ? "meta_publish" : "instagram",
+      status: throughMeta ? (held.metaHasInstagram ? meta : null) : own,
+      reads: throughMeta,
+    },
+    { id: "facebook", label: "Facebook", via: "meta_publish", status: meta, reads: true },
+    { id: "tiktok", label: "TikTok", via: "tiktok", status: on(held.tiktok), reads: false },
+  ];
+}
+
 /** The order inside a group: what holds the most of a business's own figures first. */
 const PLATFORM_ORDER: readonly string[] = [
   "meta_ads",
@@ -146,12 +190,14 @@ const WRITE_RETURNS: readonly string[] = [
 /**
  * Pure: the part an address opens on, or null for the first. `?tab=` names
  * one; a sign-in that returns for a write permission opens that part, so its
- * result is in front of the person who just did it.
+ * result is in front of the person who just did it. So does the page set-up
+ * guide ("?guide=page"), which lives there.
  */
 export function tabFromSearch(search: string): CnTab | null {
   const q = new URLSearchParams(search);
   const asked = q.get("tab");
   if (asked === "read" || asked === "files" || asked === "write") return asked;
+  if (q.get("guide") === "page") return "write";
   return WRITE_RETURNS.some((k) => q.has(k)) ? "write" : null;
 }
 

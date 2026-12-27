@@ -14,11 +14,13 @@ import {
   cellView,
   defaultPicks,
   headline,
+  planGaps,
   shareSteps,
   togglePick,
   whiskerChart,
 } from "./view";
 import { catalogOf } from "../../lib/simulate/model";
+import bank from "../../specs/question-bank-v1.json";
 
 const EMAIL: SimOption = { kind: "email", segment: "lapsed" };
 const RAISE: SimOption = { kind: "ads", change: "raise", campaign_ref: "120000001", share: 0.2 };
@@ -49,6 +51,45 @@ describe("a cell in words", () => {
     expect(cellView(simulateOption(RAISE, full()).measures.orders, "count", "EUR").flag).toBe(
       "NOT READ",
     );
+  });
+});
+
+describe("what a plan still needs from the owner (TASKS-TEDI 70)", () => {
+  it("names each missing fact with where it is given", () => {
+    expect(planGaps(bare())).toEqual([
+      { key: "margin", href: "/intake?ask=5.3a" },
+      { key: "orders", href: "/intake?ask=4.1b" },
+      { key: "customers", href: "/customers" },
+      { key: "channel", href: "/intake?ask=7.1" },
+    ]);
+  });
+
+  it("asks for the revenue when the orders are known, and for neither once a shop measures them", () => {
+    const x = bare();
+    x.site.stated_orders_monthly = 40;
+    expect(planGaps(x).map((g) => g.key)).toContain("revenue");
+    expect(planGaps(x).map((g) => g.key)).not.toContain("orders");
+    x.aov.measured_daily_minor = Array.from({ length: SIM.site_min_days }, () => 4_000);
+    expect(planGaps(x).map((g) => g.key)).toEqual(["margin", "customers", "channel"]);
+  });
+
+  it("links each question to the one that writes that fact", () => {
+    const writes = new Map(
+      (bank as { questions: { id: string; writes_to: string }[] }).questions.map((q) => [
+        q.id,
+        q.writes_to,
+      ]),
+    );
+    expect(writes.get("5.3a")).toBe("costs.gross_margin");
+    expect(writes.get("4.1a")).toBe("revenue.monthly_revenue");
+    expect(writes.get("4.1b")).toBe("revenue.order_count_monthly");
+    expect(writes.get("7.1")).toBe("channels");
+  });
+
+  it("asks for nothing when every input is there", () => {
+    const x = full();
+    x.email.contacts = 60;
+    expect(planGaps(x)).toEqual([]);
   });
 });
 

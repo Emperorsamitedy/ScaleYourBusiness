@@ -35,6 +35,14 @@
 // Its list scrolls without a drawn scrollbar and its foot stays at the
 // bottom of the screen. "Your business" is said with the business's own name.
 //
+// 2026-12-27, asked for by the same person (TASKS-TEDI 13, 24, 86 and 87):
+// the left column is the business's own menu, the same list on every page. A
+// place with screens of its own (Decisions, Insights, Grow) lists them in a
+// second, narrower column beside it (SideColumn), under a title each where
+// there is more than one group. Every screen this business has is listed:
+// nothing waits behind a "more". Where there is no room for a second column
+// it is a row above the page (app/shell.css).
+//
 // The menu's data did not change: GROUPS is still six groups, each screen
 // in exactly one, and PLACES says which groups make a place. The landing,
 // the interview, sign-in, the operator panel and a stranger's shared report
@@ -49,7 +57,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Ellipsis, LogOut, Menu as MenuIcon, Repeat, Search } from "lucide-react";
+import { LogOut, Menu as MenuIcon, Repeat, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type en from "../../messages/en.json";
 import { usePathname, useRouter } from "next/navigation";
@@ -80,6 +88,7 @@ import {
   BusinessNameProvider,
   ConnectRemindersProvider,
   NavRefreshProvider,
+  RelatedProvider,
   ReviewOpenerProvider,
   useLex,
   useLexBusy,
@@ -105,8 +114,8 @@ export interface Item {
   label: string;
   /** Its row in the size-feature table (lib/core/size-features.ts). */
   feature: SizeFeatureKey;
-  /** One of the group's main screens, listed in the rail; the rest are tabs. */
-  rail?: boolean;
+  /** The place's front page: listed first in its column, above the titled groups. */
+  front?: boolean;
   count?: (c: NavCounts, words?: CountWords) => string | null;
   /**
    * What the count counts, where the number alone would not say: read out in
@@ -174,7 +183,7 @@ export const GROUPS: readonly Group[] = [
     key: "today",
     label: "Today",
     // Before the first diagnosis, Home is Getting started (/start, ux-spec §7.0).
-    items: [{ href: "/home", label: "Home", feature: "nav.home", rail: true, pages: ["/start"] }],
+    items: [{ href: "/home", label: "Home", feature: "nav.home", pages: ["/start"] }],
   },
   {
     key: "approve",
@@ -184,14 +193,12 @@ export const GROUPS: readonly Group[] = [
         href: "/proposals",
         label: "Waiting for you",
         feature: "nav.proposals",
-        rail: true,
         count: (c) => n(c.pending),
       },
       {
         href: "/ladder",
         label: "What Lex may do",
         feature: "nav.ladder",
-        rail: true,
         pages: ["/shadow"],
       },
     ],
@@ -200,22 +207,20 @@ export const GROUPS: readonly Group[] = [
     key: "insights",
     label: "Insights",
     items: [
-      { href: "/report", label: "Report", feature: "nav.report", rail: true },
+      { href: "/report", label: "Report", feature: "nav.report" },
       {
         href: "/watch",
         label: "Watching",
         feature: "nav.watch",
-        rail: true,
         count: (c) => (c.watch ? `${c.watch.day}/${c.watch.of}` : null),
       },
       {
         href: "/progress",
         label: "Goals",
         feature: "nav.goals",
-        rail: true,
         count: (c) => n(c.goals),
       },
-      { href: "/cash", label: "Cash flow", feature: "nav.cash", rail: true },
+      { href: "/cash", label: "Cash flow", feature: "nav.cash" },
       { href: "/hours", label: "Trading hours", feature: "nav.hours" },
       {
         href: "/team",
@@ -256,12 +261,11 @@ export const GROUPS: readonly Group[] = [
     items: [
       // 2026-11-23, the owner: Grow's screens "can't really be comprehended
       // easily". The place opens on a page that says what each tool does.
-      { href: "/grow", label: "All tools", feature: "nav.grow", rail: true },
+      { href: "/grow", label: "All tools", feature: "nav.grow", front: true },
       {
         href: "/content",
         label: "Posts",
         feature: "nav.content",
-        rail: true,
         count: (c) => n(c.by_module.content ?? 0),
       },
       // The growth studio is this tool's second tab (2026-11-23): one place for ads and videos.
@@ -269,31 +273,28 @@ export const GROUPS: readonly Group[] = [
         href: "/studio",
         label: "Ads and videos",
         feature: "nav.studio",
-        rail: true,
         pages: ["/growth"],
       },
       {
         href: "/site",
         label: "Website",
         feature: "nav.site",
-        rail: true,
         count: (c) => n(c.by_module.site ?? 0),
       },
-      { href: "/simulate", label: "Test an idea", feature: "nav.simulate", rail: true },
+      { href: "/simulate", label: "Test an idea", feature: "nav.simulate" },
     ],
   },
   {
     key: "customers",
     label: "Keep customers",
     items: [
-      { href: "/customers", label: "Customer list", feature: "nav.customers", rail: true },
+      { href: "/customers", label: "Customer list", feature: "nav.customers" },
       // Idea 45: every business has reviews somewhere, so it always shows.
-      { href: "/reviews", label: "Reviews", feature: "nav.reviews", rail: true },
+      { href: "/reviews", label: "Reviews", feature: "nav.reviews" },
       {
         href: "/carts",
         label: "Abandoned carts",
         feature: "nav.carts",
-        rail: true,
         // Idea 47: only with a store connection that reads carts (Shopify today).
         appliesTo: (c) => c.carts === true,
       },
@@ -301,7 +302,6 @@ export const GROUPS: readonly Group[] = [
         href: "/pipeline",
         label: "Business deals",
         feature: "nav.pipeline",
-        rail: true,
         appliesTo: (c) => c.pipeline === true,
         count: (c) => n(c.by_module.pipeline ?? 0),
       },
@@ -309,7 +309,6 @@ export const GROUPS: readonly Group[] = [
         href: "/support",
         label: "Messages",
         feature: "nav.support",
-        rail: true,
         count: supportCount,
       },
     ],
@@ -322,7 +321,6 @@ export const GROUPS: readonly Group[] = [
         href: "/profile",
         label: "Fact sheet",
         feature: "nav.factsheet",
-        rail: true,
         // What is left for the person to answer, as the fact sheet itself lists it.
         count: (c) => n(c.open_questions ?? 0),
         counts: "questions",
@@ -331,11 +329,10 @@ export const GROUPS: readonly Group[] = [
         href: "/connections",
         label: "Connected platforms",
         feature: "nav.connections",
-        rail: true,
         count: connectionsCount,
       },
-      { href: "/statement", label: "Monthly statement", feature: "nav.statement", rail: true },
-      { href: "/history", label: "History", feature: "nav.history", rail: true },
+      { href: "/statement", label: "Monthly statement", feature: "nav.statement" },
+      { href: "/history", label: "History", feature: "nav.history" },
       { href: "/mode", label: "How Lex works", feature: "nav.mode" },
       { href: "/partner", label: "Partner console", feature: "nav.partner" },
       { href: "/billing", label: "Plan and billing", feature: "nav.billing" },
@@ -421,23 +418,6 @@ export function menuItems(group: Group): Item[] {
   return group.items.filter((i) => !i.inSettings);
 }
 
-/**
- * Pure: the items the rail lists first for a group — its main screens, plus
- * the screen open now if it is one of the others. A group with no main
- * screen marked lists them all (Grow: four screens of equal weight).
- */
-export function railItems(group: Group, path: string): Item[] {
-  const items = menuItems(group);
-  if (!items.some((i) => i.rail)) return items;
-  return items.filter((i) => i.rail === true || onItem(path, i));
-}
-
-/** Pure: the screens a group keeps behind "more": the rest, once `railItems` are listed. */
-export function railMore(group: Group, path: string): Item[] {
-  const first = railItems(group, path);
-  return menuItems(group).filter((i) => !first.includes(i));
-}
-
 /** Screens that already carry the emergency stop in their own body. */
 const OWN_STOP = ["/content"]; // /site gave its own up on 2026-11-23: the bar carries it
 
@@ -452,9 +432,9 @@ export function groupFor(path: string): Group | null {
   return GROUPS.find((g) => g.items.some((i) => onItem(path, i))) ?? null;
 }
 
-/** Pure: the screen a group opens on — its first main screen, else its first. */
+/** Pure: the screen a group opens on: its first. */
 export function groupHome(group: Pick<Group, "items">): string {
-  return (group.items.find((i) => i.rail) ?? group.items[0])?.href ?? "/home";
+  return group.items[0]?.href ?? "/home";
 }
 
 /** Pure: whether a path is inside the frame: the bar across the top and the column on the left. */
@@ -500,21 +480,88 @@ export function placeGroups(place: PlaceKey, groups: readonly Group[]): Group[] 
   return p ? p.groups.flatMap((k) => groups.filter((g) => g.key === k)) : [];
 }
 
-/** Pure: the screen a place opens on — its first group's first main screen. */
+/** Pure: the screen a place opens on — its first group's first screen. */
 export function placeHome(place: PlaceKey, groups: readonly Group[]): string {
   const first = placeGroups(place, groups)[0];
   return first ? groupHome(first) : "/home";
 }
 
+/** The titles in the second column (nav.section.<this>, or the group's own name for "customers"). */
+export type SectionKey = "marketing" | "customers" | "doing" | "running" | "compare";
+
+/** One group of screens in the second column. */
+export interface SideSection {
+  key: string;
+  /** Its title; null for a place's front page, and where the place has one group only. */
+  title: SectionKey | null;
+  /** The group its screens come from, which says whether they wait for the first diagnosis. */
+  group: string;
+  items: Item[];
+}
+
+/** Insights' screens in three groups an owner would look under, six at most in each. */
+export const INSIGHT_SECTIONS: readonly { key: SectionKey; hrefs: readonly string[] }[] = [
+  { key: "doing", hrefs: ["/report", "/watch", "/progress"] },
+  {
+    key: "running",
+    hrefs: ["/cash", "/payments", "/stock", "/hours", "/team", "/patterns"],
+  },
+  { key: "compare", hrefs: ["/benchmarks", "/competitors", "/blindspots"] },
+];
+
 /**
- * Pure: the groups the rail lists on a place (2026-11-23). Home's one screen
- * needs no list of its own, so its rail is "Your business"; every other
- * place lists its own screens, then "Your business" as its last section.
+ * Pure: what the second column lists on a place: every screen of the place
+ * this business has, its front page first. Empty on Home and on the business's
+ * own pages, whose screens are the main column.
  */
-export function railGroupsFor(place: PlaceKey, groups: readonly Group[]): Group[] {
-  const business = placeGroups("business", groups);
-  if (place === "home" || place === "business") return business;
-  return [...placeGroups(place, groups), ...business];
+export function sideSections(place: PlaceKey, groups: readonly Group[]): SideSection[] {
+  if (place === "home" || place === "business") return [];
+  const own = placeGroups(place, groups);
+  const front = own.flatMap((g) =>
+    g.items
+      .filter((i) => i.front)
+      .map((i) => ({ key: "front", title: null, group: g.key, items: [i] })),
+  );
+  const rest = own.flatMap((g): SideSection[] => {
+    const items = menuItems(g).filter((i) => !i.front);
+    if (g.key === "insights")
+      return INSIGHT_SECTIONS.map((s) => ({
+        key: s.key,
+        title: s.key,
+        group: g.key,
+        items: s.hrefs.flatMap((href) => items.filter((i) => i.href === href)),
+      }));
+    const title = g.key === "grow" ? "marketing" : g.key === "customers" ? "customers" : null;
+    return [{ key: g.key, title, group: g.key, items }];
+  });
+  return [...front, ...rest].filter((s) => s.items.length > 0);
+}
+
+/**
+ * Pages worth opening from one that sits in another place, so the columns do
+ * not list them together (TASKS-TEDI 24).
+ */
+export const NEAR: Readonly<Record<string, readonly string[]>> = {
+  "/report": ["/simulate"],
+  "/progress": ["/simulate"],
+  "/simulate": ["/report", "/progress"],
+};
+
+/**
+ * Pure: the screens of other places that go with this one, as this business
+ * sees them: `groups` are already its own, and a screen still waiting for the
+ * first diagnosis is no link.
+ */
+export function nearItems(
+  path: string,
+  groups: readonly Group[],
+  counts: Pick<NavCounts, "set_up"> | null,
+): Item[] {
+  return (NEAR[path] ?? []).flatMap((href) =>
+    groups.flatMap((g) =>
+      g.items.filter((i) => i.href === href && !waitsForSetUp(g.key, i, counts)),
+    ),
+  );
 }
 
 /** How often the menu's counts are read again while the tab is visible. */
@@ -836,133 +883,169 @@ function ModKey() {
   return <Kbd>{mac ? "⌘" : "Ctrl"}</Kbd>;
 }
 
+/** One line of a column: the screen's icon, name and count, or the same dimmed while it waits for the first diagnosis. */
+function ColumnItem({
+  item,
+  group,
+  path,
+  counts,
+  words,
+  icon,
+}: {
+  item: Item;
+  group: string;
+  path: string;
+  counts: NavCounts | null;
+  words: CountWords;
+  icon: number;
+}) {
+  const t = useTranslations();
+  const label = t(`nav.item.${itemKey(item)}`);
+  if (waitsForSetUp(group, item, counts)) {
+    return (
+      <li>
+        <span className="sx-item sx-waits" aria-disabled="true" title={t("journey.waits")}>
+          <ScreenIcon href={item.href} size={icon} />
+          <span className="sx-item-label">{label}</span>
+        </span>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <Link
+        href={item.href}
+        className="sx-item"
+        aria-current={onItem(path, item) ? "page" : undefined}
+      >
+        <ScreenIcon href={item.href} size={icon} />
+        <span className="sx-item-label">{label}</span>
+        <ItemCount
+          item={item}
+          count={counts && item.count ? item.count(counts, words) : null}
+          need={needAt(counts, item.href)}
+        />
+      </Link>
+    </li>
+  );
+}
+
 /**
- * The rail: the open place's screens, each with its icon and its name. A
- * group's main screens come first; the rest wait behind "n more". The list
- * scrolls when a place has more screens than the window is tall; the foot
- * under it stays where it is.
+ * The main column: the business's own menu, the same list in the same place
+ * on every page of the frame. The foot under the list stays where it is.
  */
 export function Rail({
   title,
-  business,
-  groups,
-  full,
+  group,
   path,
   counts,
   words,
   access,
 }: {
-  /** The rail's name, spoken and never drawn: the bar above it shows the same words, lit (TASKS-TEDI 72). */
+  /** The column's name, spoken and never drawn: the business's own, which the bar above shows. */
   title: string;
-  /** What the business's section is called: its own name, or "Your business" until one is known. */
-  business: string;
-  groups: Group[];
-  /** The groups listed in full, with nothing held behind "more". */
-  full: readonly string[];
+  /** The business's screens; null only if this business sees none. */
+  group: Group | null;
   path: string;
   counts: NavCounts | null;
   words: CountWords;
   access: NavAccess | null;
 }) {
-  const t = useTranslations("nav");
-  const tAll = useTranslations();
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-  // On a phone the rail is one row that scrolls sideways: the open screen is brought into view.
-  const rail = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const nav = rail.current;
-    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
-    const at = nav.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!at) return;
-    const a = at.getBoundingClientRect();
-    const n = nav.getBoundingClientRect();
-    nav.scrollLeft += a.left - n.left - (n.width - a.width) / 2;
-  }, [path]);
-  const row = (groupKey: string) => (i: Item) => {
-    const active = onItem(path, i);
-    const c = counts && i.count ? i.count(counts, words) : null;
-    const label = t(`item.${itemKey(i)}`);
-    if (waitsForSetUp(groupKey, i, counts)) {
-      return (
-        <li key={i.href}>
-          <span className="sx-item sx-waits" aria-disabled="true" title={tAll("journey.waits")}>
-            <ScreenIcon href={i.href} />
-            <span className="sx-item-label">{label}</span>
-          </span>
-        </li>
-      );
-    }
-    return (
-      <li key={i.href}>
-        <Link href={i.href} className="sx-item" aria-current={active ? "page" : undefined}>
-          <ScreenIcon href={i.href} />
-          <span className="sx-item-label">{label}</span>
-          <ItemCount item={i} count={c} need={needAt(counts, i.href)} />
-        </Link>
-      </li>
-    );
-  };
-  const hasBusiness = groups.some((g) => g.key === "business");
-  // A section is named when the rail holds more than one; the place's own
-  // first section is not, when it is the place's only one (its name is the rail's).
-  const own = groups.filter((g) => g.key !== "business").length;
-  const named = (i: number) => groups.length > 1 && (i > 0 || own > 1);
   return (
-    <nav className="sx-rail" aria-label={title} ref={rail}>
+    <nav className="sx-rail" aria-label={title}>
       <div className="sx-rail-list">
-        {groups.map((g, i) => {
-          const listed = full.includes(g.key) ? menuItems(g) : railItems(g, path);
-          const more = full.includes(g.key) ? [] : railMore(g, path);
-          const shown = open[g.key] === true;
-          return (
-            <div key={g.key} className="sx-rail-group" data-group={g.key}>
-              {named(i) &&
-                (g.key === "business" ? (
-                  <p className="sx-rail-sec sx-rail-biz" title={business}>
-                    {business}
-                  </p>
-                ) : (
-                  <p className="sx-rail-sec">
-                    {g.key === "grow" ? t("section.marketing") : t(`group.${g.key as NavGroupKey}`)}
-                  </p>
-                ))}
-              <ul>
-                {listed.map(row(g.key))}
-                {more.length > 0 && (
-                  <>
-                    <li className="sx-more-row">
-                      <button
-                        type="button"
-                        className="sx-item sx-more"
-                        aria-expanded={shown}
-                        onClick={() => setOpen((o) => ({ ...o, [g.key]: !shown }))}
-                      >
-                        <Ellipsis size={18} strokeWidth={1.75} aria-hidden="true" />
-                        <span className="sx-item-label">
-                          {shown ? t("rail.fewer") : t("rail.more", { count: more.length })}
-                        </span>
-                      </button>
-                    </li>
-                    {/* On a phone the row scrolls sideways and nothing is held back. */}
-                    <li className={shown ? "sx-more-items open" : "sx-more-items"}>
-                      <ul>{more.map(row(g.key))}</ul>
-                    </li>
-                  </>
-                )}
-              </ul>
-            </div>
-          );
-        })}
+        {group && (
+          <ul>
+            {menuItems(group).map((i) => (
+              <ColumnItem
+                key={i.href}
+                item={i}
+                group={group.key}
+                path={path}
+                counts={counts}
+                words={words}
+                icon={18}
+              />
+            ))}
+          </ul>
+        )}
       </div>
-      {hasBusiness && <RailFoot access={access} />}
+      <RailFoot access={access} />
     </nav>
   );
 }
 
 /**
- * The rail's foot, under "Your business": the other businesses this person
- * belongs to (idea 52, plain form posts to /api/auth/switch, names only),
- * who they are here, and the way out. What used to close the business menu.
+ * The second column, right of the main one: the open place's own screens in
+ * their groups, all of them. Where there is no room for it, and on a phone, it
+ * is one row above the page that scrolls sideways.
+ */
+export function SideColumn({
+  title,
+  sections,
+  path,
+  counts,
+  words,
+}: {
+  /** The place's name, spoken and never drawn: the bar above shows it lit. */
+  title: string;
+  sections: readonly SideSection[];
+  path: string;
+  counts: NavCounts | null;
+  words: CountWords;
+}) {
+  const t = useTranslations("nav");
+  const side = useRef<HTMLElement>(null);
+  // As a row, the open screen is brought into view.
+  useEffect(() => {
+    const nav = side.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const at = nav.querySelector<HTMLElement>("[aria-current]");
+    if (!at) return;
+    const a = at.getBoundingClientRect();
+    const n = nav.getBoundingClientRect();
+    nav.scrollLeft += a.left - n.left - (n.width - a.width) / 2;
+  }, [path]);
+  return (
+    <nav className="sx-side" aria-label={title} ref={side}>
+      {sections.map((s) => {
+        const heading =
+          s.title === null
+            ? null
+            : s.title === "customers"
+              ? t("group.customers")
+              : t(`section.${s.title}`);
+        return (
+          <div key={s.key} className="sx-side-group">
+            {heading && (
+              <p className="sx-rail-sec" aria-hidden="true">
+                {heading}
+              </p>
+            )}
+            <ul aria-label={heading ?? undefined}>
+              {s.items.map((i) => (
+                <ColumnItem
+                  key={i.href}
+                  item={i}
+                  group={s.group}
+                  path={path}
+                  counts={counts}
+                  words={words}
+                  icon={16}
+                />
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+/**
+ * The main column's foot: the other businesses this person belongs to (idea
+ * 52, plain form posts to /api/auth/switch, names only), who they are here,
+ * and the way out.
  */
 function RailFoot({ access }: { access: NavAccess | null }) {
   const t = useTranslations();
@@ -1044,7 +1127,11 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
   const place = placeFor(path);
   const business = placeGroups("business", groups)[0] ?? null;
-  const railGroups = place ? railGroupsFor(place, groups) : [];
+  const sections = place ? sideSections(place, groups) : [];
+  const near = nearItems(path, groups, counts).map((i) => ({
+    href: i.href,
+    label: t(`item.${itemKey(i)}`),
+  }));
   const pending = counts && counts.pending > 0 ? String(counts.pending) : null;
 
   return (
@@ -1108,25 +1195,32 @@ export function AppFrame({ children }: { children: ReactNode }) {
                 </header>
                 <RouteProgress path={path} />
                 <div className="sx-body">
-                  {place && (
-                    <Rail
-                      title={place === "home" || place === "business" ? name : placeName(t, place)}
-                      business={name}
-                      groups={railGroups}
-                      full={place === "home" || place === "business" ? ["business"] : []}
-                      path={path}
-                      counts={counts}
-                      words={words}
-                      access={access}
-                    />
-                  )}
-                  <div className="app-main">
-                    <DeepLinkMark />
-                    <BusinessNameProvider value={counts?.business ?? null}>
-                      <ConnectRemindersProvider value={reminders}>
-                        {children}
-                      </ConnectRemindersProvider>
-                    </BusinessNameProvider>
+                  <Rail
+                    title={name}
+                    group={business}
+                    path={path}
+                    counts={counts}
+                    words={words}
+                    access={access}
+                  />
+                  <div className="sx-page">
+                    {place && sections.length > 0 && (
+                      <SideColumn
+                        title={placeName(t, place)}
+                        sections={sections}
+                        path={path}
+                        counts={counts}
+                        words={words}
+                      />
+                    )}
+                    <div className="app-main">
+                      <DeepLinkMark />
+                      <BusinessNameProvider value={counts?.business ?? null}>
+                        <ConnectRemindersProvider value={reminders}>
+                          <RelatedProvider value={near}>{children}</RelatedProvider>
+                        </ConnectRemindersProvider>
+                      </BusinessNameProvider>
+                    </div>
                   </div>
                 </div>
                 <nav className="sx-bar" aria-label={t("dock")}>

@@ -42,6 +42,7 @@ import {
   expectedExecutionScopes,
   verifyExecutionScopes,
 } from "./connections";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import { phraseHash } from "./meta-login";
 import { resumeAfterReconnect } from "./pause";
 import type { InstagramCalls } from "./providers/instagram";
@@ -54,7 +55,7 @@ import {
 } from "./providers/instagram";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
-export const INSTAGRAM_PHRASE = "allow instagram posting";
+export const INSTAGRAM_PHRASE = CONSENT_WORD;
 export const INSTAGRAM_LOGIN_TTL_MS = 10 * 60 * 1000;
 const SKEW_MS = 60 * 1000;
 export const INSTAGRAM_COOKIE_PATH = "/api/connections/instagram";
@@ -62,7 +63,7 @@ export const INSTAGRAM_CALLBACK_PATH = "/api/connections/instagram/callback";
 export const INSTAGRAM_NONCE_COOKIE = "syb_instagram_login_nonce";
 
 export function instagramPhraseMatches(typed: string): boolean {
-  return typed.trim().toLowerCase() === INSTAGRAM_PHRASE;
+  return consentWordMatches(typed);
 }
 
 /** The consent lines, verbatim from the registry, in the order the screen shows them. */
@@ -245,7 +246,7 @@ export function verifyInstagramState(
     );
   }
   if (state.phrase_hash !== phraseHash(INSTAGRAM_PHRASE)) {
-    throw new InstagramLoginError("phrase", "The confirmation phrase didn't match.", 422);
+    throw new InstagramLoginError("phrase", "The confirmation word didn't match.", 422);
   }
   return state;
 }

@@ -1126,6 +1126,12 @@ export function FactSheetScreen() {
       >
         <p className="fs-lede">{lede}</p>
         {sheet.questions && <AnswerProgress counts={sheet.questions} />}
+        {/* TASKS-TEDI 70: the basic facts are in, so there is something to test a plan with. */}
+        {sheet.completeness.core_complete && (
+          <p className="fs-links">
+            <Link href="/simulate">{t("testPlan")}</Link>
+          </p>
+        )}
         {figures.length > 0 && (
           <dl className="fs-figs">
             {figures.map((f) => (

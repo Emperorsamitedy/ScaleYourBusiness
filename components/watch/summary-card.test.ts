@@ -21,6 +21,7 @@ const SAVED = "Your WhatsApp number is •••123.";
 
 function card(
   over: Partial<SummaryView> & { opted_in?: boolean; missing?: string[]; yours?: boolean } = {},
+  unsaved = false,
 ): string {
   const { opted_in = false, missing = [], yours = true, ...rest } = over;
   const summary: SummaryView = {
@@ -48,6 +49,7 @@ function card(
       { locale: "en", messages: en, timeZone: "UTC" } as never,
       createElement(SummaryCard, {
         summary,
+        unsaved,
         onToggle: nothing,
         onWarnings: nothing,
         onChanged: nothing,
@@ -122,5 +124,14 @@ describe("the warning switch when it is off (TASKS-TEDI 31)", () => {
     expect(html).toContain(en.watch.summary.warningsOff);
     expect(en.watch.summary.warningsOff).toMatch(/app.*weekly summary.*phone/);
     expect(card()).not.toContain(en.watch.summary.warningsOff);
+  });
+});
+
+describe("a switch that didn't save", () => {
+  it("says so in the card, read out at once, and still shows what is stored", () => {
+    const line = `<p class="wt-why" role="alert">${W.failed}</p>`;
+    expect(card({}, true)).toContain(line);
+    expect(card()).not.toContain(W.failed);
+    expect(card({}, true).replace(line, "")).toBe(card());
   });
 });

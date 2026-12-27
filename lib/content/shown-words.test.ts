@@ -137,7 +137,7 @@ describe("what a brief was written from", () => {
       trFor("hu-HU", "studio"),
     );
     expect(words[`offers.${id}.name`]).toMatch(/^Mug · /);
-    expect(words["ad:91"]).toBe("Szakmabeli hirdetés");
+    expect(words["ad:91"]).toBe("Hirdetés a szakmájából");
     expect(words["utterance:7f"]).toBe("Az Ön szavai");
   });
 });

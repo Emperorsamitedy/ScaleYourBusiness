@@ -123,12 +123,12 @@
       "decisions": "Decisions"
     },
     "more": "More",
-    "rail": {
-      "more": "{count} more",
-      "fewer": "Show fewer"
-    },
+    "related": "Related pages",
     "section": {
-      "marketing": "Bring in customers"
+      "marketing": "Bring in customers",
+      "doing": "How you're doing",
+      "running": "Money and daily work",
+      "compare": "How you compare"
     }
   },
   "auth": {
@@ -198,14 +198,14 @@
       "button": "Sign in",
       "note": "Not your address? Close this page. Someone may have sent you their own link, and nothing happens unless you press the button.",
       "expiredHeadline": "That link has run out.",
-      "expiredMessage": "Sign-in links work once and expire after {minutes, plural, one {# minute} other {# minutes}}. Ask for a new one and it will arrive in a moment.",
+      "expiredMessage": "Sign-in links work once and expire after {minutes, plural, one {# minute} other {# minutes}}. Ask for a new one.",
       "newLink": "Email me a new sign-in link"
     },
     "choose": {
       "signedInAs": "Signed in as {email}",
       "headline": "Which business?",
       "add": "Add another business",
-      "foot": "Each business keeps its own facts, team and bill. Nothing from one is ever shown in another."
+      "foot": "Each business has its own facts, team and bill, kept apart from the others."
     },
     "how": "How this works",
     "why": "Why?",
@@ -314,7 +314,7 @@
     },
     "pause": {
       "title": "Pause · finish later",
-      "lede": "Everything so far is already on record. Leave an email and I’ll give you a link that reopens this profile on any device. No password, no account.",
+      "lede": "Your answers are saved. Leave an email and I’ll give you a link to carry on from any device. No password, no account.",
       "kept": "Everything so far is kept in your account. Come back from Home whenever you like.",
       "keepGoing": "Keep going"
     },
@@ -336,7 +336,7 @@
     "done": {
       "title": "The interview is complete.",
       "titleOpen": "The first questions are done.",
-      "lede": "I have the record I need for a first read on the business. Deeper questions come later, once you have seen the first report.",
+      "lede": "I have enough for your first report. More questions come after you’ve seen it.",
       "answers": "Answers on record",
       "skipped": "Skipped",
       "unknown": "Answered “Not sure”",
@@ -820,8 +820,8 @@
       "none": "None recorded.",
       "missing": "not recorded · missing",
       "basisNotRecorded": "basis not recorded",
-      "history": "History · superseded, never erased",
-      "noHistory": "No input of this figure has been superseded yet."
+      "history": "Earlier values",
+      "noHistory": "Nothing this figure is built on has changed yet."
     },
     "fold": {
       "how": "How this works"
@@ -943,19 +943,19 @@
     },
     "findings": {
       "label": "Findings · most urgent first",
-      "none": "Nothing the evidence supports strongly enough to call out.",
+      "none": "Nothing has strong enough evidence to point out yet.",
       "title": "{count, plural, one {# finding.} other {# findings.}}",
       "measured": "measured",
       "measuredTitle": "Measured on your site, not judged"
     },
     "recs": {
       "label": "What I'd do about it",
-      "none": "No recommendation the arithmetic can back yet.",
+      "none": "Your numbers don't back a recommendation yet.",
       "title": "{count, plural, one {# recommendation.} other {# recommendations.}}"
     },
     "hours": {
       "label": "Trading hours · OBSERVED · {from} to {to}",
-      "none": "No signal fires on any measured day.",
+      "none": "Nothing unusual on any measured day.",
       "title": "{count, plural, one {# signal in your hourly sales.} other {# signals in your hourly sales.}}",
       "link": "See every weekday",
       "tooEarly": "Too early to say"
@@ -966,7 +966,7 @@
       "blocking": "Blocking",
       "answer": "Answer now"
     },
-    "foot": "Every figure prints where it came from. Estimates are marked as estimates; nothing is invented.",
+    "foot": "Every figure shows where it came from. Estimates are marked as estimates.",
     "generatedFrom": "Generated from snapshot {id}.",
     "checkout": {
       "price": "This report is {price}.",
@@ -985,7 +985,7 @@
       "openingCheckout": "Opening checkout: the report is paid for before it is written",
       "confirming": "Waiting for Stripe to confirm your payment",
       "reading": "Reading your profile: the request is running",
-      "readingLede": "Margins, break-even, the findings and what to do about them. This usually takes about a minute; the arithmetic is checked before anything reaches the page.",
+      "readingLede": "This usually takes about a minute.",
       "readNow": "Read my profile now",
       "answerMore": "Answer more first",
       "payFailed": "payment could not be started",
@@ -1299,14 +1299,14 @@
     "stillOpen": "Still open",
     "empty": {
       "query": "No fact matches “{query}”.",
-      "assumed": "No fact rests on an assumption. Every value came from you, a connection or arithmetic.",
+      "assumed": "No assumed facts.",
       "changed": "Nothing was replaced this month.",
       "none": "Nothing recorded yet."
     },
     "sectionChanged": "{count, plural, one {# changed this month} other {# changed this month}}",
     "noneRecorded": "none recorded",
     "openMeta": "{count, plural, one {# question} other {# questions}}",
-    "foot": "Struck-through lines were true until something better came in. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
+    "foot": "Struck-through lines are earlier values. Nothing is ever deleted. Snapshot {id} · {date}.",
     "caption": "{section}: every fact with its value, source, basis and the date it holds from",
     "col": {
       "fact": "Fact",
@@ -1408,7 +1408,7 @@
       },
       "open": {
         "heading": "Still open",
-        "lede": "Answering these sharpens Lex’s report and suggestions. Each takes a minute.",
+        "lede": "Your answers make Lex’s report and suggestions more accurate.",
         "answer": "Answer"
       },
       "all": {
@@ -1447,7 +1447,7 @@
       },
       "caption": "{section}: every fact with its value, where it came from and the date it holds from",
       "fold": "How Lex keeps this record",
-      "foot": "When a figure changes, the earlier value stays beneath it with the date it held until. Nothing in the record is ever deleted. Snapshot {id} · {date}.",
+      "foot": "Earlier values stay under the new one, with the date they held until. Nothing is ever deleted. Snapshot {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> of {total, plural, one {# question} other {# questions}} answered",
         "unknown": "<b>{unknown}</b> not sure yet",
@@ -1462,7 +1462,7 @@
     },
     "fill": {
       "heading": "Details still missing",
-      "lede": "Fields a saved row never had. Each one is filled on its own, and the rest of the row stays as it is.",
+      "lede": "Fill in what you know. Everything else stays as it is.",
       "unnamed": "A row with no name",
       "lookingUp": "{name}: ScaleX looks up their website, prices, delivery, opening hours, strengths and weaknesses. Nothing to fill in here.",
       "choose": "Choose…",
@@ -1495,7 +1495,7 @@
         "edited": "Edited",
         "failed": "Not saved"
       },
-      "foot": "Each value is saved into the fact sheet on its own, marked as coming from you. The rest of the record stays as it is.",
+      "foot": "Each value is saved to the fact sheet as coming from you.",
       "currency": "Currency",
       "eg": "e.g. {example}",
       "example": {
@@ -1551,7 +1551,8 @@
       "lede": "You said you use these. Connected, their figures come in by themselves.",
       "connect": "Connect",
       "connectNamed": "Connect {name}"
-    }
+    },
+    "testPlan": "Test a plan with your numbers"
   },
   "watch": {
     "meta": {
@@ -1895,6 +1896,10 @@
     },
     "decisions": "Decisions",
     "stats": "Median time from draft to decision this month: {median} · approved {approved} of {decided}",
+    "waiting": {
+      "knows": "What Lex already knows",
+      "factSheet": "Open the fact sheet"
+    },
     "empty": {
       "title": "Nothing needs a decision.",
       "lede": "Proposals come from your latest diagnosis report, from changes the watching loop spots in your numbers, from goals that slip, from ad and content reviews, and from things you ask for in chat. Each one lands here first: what will happen, what it rests on, and what declining means. Nothing runs without your yes.",
@@ -2172,10 +2177,10 @@
     },
     "export": "Export as CSV",
     "empty": {
-      "everything": "Nothing on the record yet. When there is, every suggestion, decision, run and changed fact lives here for good.",
+      "everything": "Nothing here yet. Suggestions, decisions and changes will show here.",
       "decisions": "No suggestions or decisions yet.",
       "ran": "Nothing has run. Nothing runs without your approval.",
-      "measured": "No verdicts yet. A verdict needs a run and a connected source to measure it.",
+      "measured": "No results yet. A change has to run first, with a connected source to measure it.",
       "facts": "No fact has been changed since it was first recorded."
     },
     "now": "now",
@@ -2194,7 +2199,7 @@
       "rate": "Approval rate: {arithmetic}.",
       "tooEarly": "{count, plural, one {# too early to judge.} other {# too early to judge.}}",
       "unmeasured": "{count, plural, one {# unmeasured: a verdict needs a connected source.} other {# unmeasured: a verdict needs a connected source.}}",
-      "verdict": "Every verdict is arithmetic over measured days, read now. Nothing is graded on intention."
+      "verdict": "Every verdict is worked out from measured days."
     },
     "track": {
       "label": "My track record",
@@ -2208,7 +2213,7 @@
       "range": "range {range}",
       "basis": "On what basis: {basis}",
       "happened": "What happened: {happened}",
-      "foot": "I record each forecast the moment I show it, with the range I gave, and grade it once its time has passed, from measured figures only. A grade can’t be changed.",
+      "foot": "I record each forecast when I show it, with its range, and grade it once its time has passed, only against measured figures. A grade can’t be changed.",
       "cantTell": "“Can’t tell” means the measured figures weren’t there, or something I didn’t forecast got in the way, such as a delivery. It never counts as right."
     },
     "plain": {
@@ -2307,7 +2312,7 @@
     "headline": {
       "reading": "{count, plural, one {# source read.} other {# sources read.}}",
       "stalled": "Nothing is reading right now.",
-      "none": "Nothing is plugged in yet.",
+      "none": "Nothing is connected yet.",
       "writesUnknown": "Write access couldn't be read.",
       "canWrite": "{labels} can write: only what you approve.",
       "nothingWritten": "I can't change anything.",
@@ -2320,8 +2325,8 @@
       "disconnected": "disconnected"
     },
     "banner": {
-      "see": "You can see what’s plugged in.",
-      "seeAndRead": "You can see what’s plugged in, and read any of it again now.",
+      "see": "You can see what’s connected.",
+      "seeAndRead": "You can see what’s connected, and read any of it again now.",
       "readAgainGroup": "Read again now",
       "readingOne": "Reading {label}…",
       "readAgain": "Read {label} again now"
@@ -2343,7 +2348,7 @@
         "doneBoth": "Your Page and its Instagram account are connected"
       },
       "lede": "ScaleX can't make them for you: no app is allowed to create a Page or an account for a person. You make them on Facebook and Instagram, and ScaleX hands you what to type, taken from your fact sheet.",
-      "show": "The set-up guide",
+      "show": "See the set-up guide",
       "reading": "Reading your fact sheet…",
       "failed": "The guide couldn't be read. Reload the page.",
       "step1": {
@@ -2459,8 +2464,12 @@
       }
     },
     "panel": {
-      "label": "Patch panel",
-      "title": "What’s plugged in",
+      "title": "What’s connected",
+      "connectAnother": "Connect another platform",
+      "social": {
+        "posts": "Posts what you approve.",
+        "postsAndReads": "Posts what you approve, and reads how each post did."
+      },
       "legendOn": "on",
       "legendOff": "off",
       "legendNever": "never",
@@ -2478,7 +2487,7 @@
       "settings": "Settings",
       "connect": "Connect",
       "past": "{label} disconnected. The credential was deleted; the measured history it produced stays in your profile.",
-      "foot": "Measured figures replace your estimates in the report, and your estimates stay in your history. Google Ads isn’t available yet: it needs ScaleX’s own approval from Google before any account can connect."
+      "foot": "Measured figures replace your estimates in the report, and your estimates stay in your history."
     },
     "settings": {
       "access": "access",
@@ -2491,7 +2500,6 @@
       "lastSync": "last sync",
       "never": "never",
       "history": "history",
-      "shopifyAllOrders": "Shopify only shows {days, plural, one {# day} other {# days}} without read_all_orders, which Shopify must approve.",
       "carts": "carts",
       "cartsRead": "I read the checkouts left unfinished, with what was in them, under the same read_orders.",
       "cartsCustomers": "With read_customers I also read each cart's shopper email and their email marketing setting. Carts keep only a scrambled copy. Shoppers Shopify lists as subscribed become contacts, with their email, which you can erase.",
@@ -2591,20 +2599,16 @@
       },
       "shopify": {
         "s0": {
-          "why": "Your orders, which is where daily revenue, order count and units sold come from, and the checkouts left unfinished, with what was in them.",
+          "why": "Your orders, for daily revenue, order count and units sold, and the checkouts left unfinished, with what was in them. Shopify shows me the last {days, plural, one {# day} other {# days}}.",
           "gives": "Your orders"
         },
         "s1": {
-          "why": "Your product list, so each product can be matched to what you sell, and how many of each you have in stock with what they cost you, so I can point out stock that isn't selling.",
+          "why": "Your product list, with stock and cost, so I can match it to what you sell and point out stock that isn't selling.",
           "gives": "Your product list"
         },
         "s2": {
-          "grant": "read_all_orders (optional, Shopify must approve it)",
-          "why": "Your older orders too: with it I read a full year back. Without it Shopify shows me only the last {days, plural, one {# day} other {# days}}."
-        },
-        "s3": {
           "grant": "read_customers (optional)",
-          "why": "Who left an unfinished checkout, so a cart can be matched to someone on your contact list. I read only the email of a cart's shopper and whether they're subscribed to your email marketing in Shopify. Carts keep a scrambled copy of the email. Shoppers Shopify lists as subscribed are added to your contacts with their email, where you can erase them, and the rest keep only the scrambled copy. Without it no cart is matched.",
+          "why": "Who left an unfinished checkout, so I can match the cart to a contact. I read only their email and whether they get your email marketing. Subscribers join your contacts with their email, where you can erase them. For everyone else I keep only a scrambled copy of the email.",
           "gives": "Who left an unfinished checkout"
         }
       },
@@ -2673,10 +2677,10 @@
         "s3": "Create the key and paste it below. It starts with <b>rk_test_</b> or <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "In Shopify’s <b>Dev Dashboard</b>, choose <b>Create app</b>, then <b>Start from Dev Dashboard</b>, and name it.",
-        "s2": "In the app’s <b>Versions</b> tab, add only these Admin API scopes, then release the version:",
-        "s3": "From the app’s <b>Home</b>, choose <b>Install app</b> and pick your store. The app and the store must be in the same Shopify organization.",
-        "s4": "From the app’s <b>Settings</b>, copy the client ID and client secret, and enter them below with your store’s myshopify.com address."
+        "s1": "Open <link>dev.shopify.com/dashboard</link> with your Shopify login. Choose <b>Create app</b>, then <b>Start from Dev Dashboard</b>, name it and choose <b>Create</b>.",
+        "s2": "In <b>Versions</b>, add only these under <b>Scopes</b>, then choose <b>Release</b>:",
+        "s3": "Choose <b>Install app</b>, pick your store, then <b>Install</b>.",
+        "s4": "Copy the <b>Client ID</b> and <b>Client secret</b> from <b>Settings</b> into the boxes below, with your store’s .myshopify.com address."
       },
       "woocommerce": {
         "s1": "In WordPress, open <b>WooCommerce</b>, then <b>Settings</b>, <b>Advanced</b>, <b>REST API</b>, and choose <b>Add key</b>.",
@@ -2777,6 +2781,56 @@
           "label": "Service account key file",
           "placeholder": "paste the whole JSON key file here"
         }
+      }
+    },
+    "consent": {
+      "approval": "Nothing is posted, changed or sent without your approval.",
+      "full": "Full details",
+      "may": {
+        "meta_publish": {
+          "a": "ScaleX may post to your Facebook Page and Instagram account, and delete those posts."
+        },
+        "meta_ads": {
+          "a": "ScaleX may create, pause and resume ads, and change their daily budget.",
+          "b": "ScaleX never touches billing or payment methods."
+        },
+        "shopify_write": {
+          "a": "ScaleX may create bundles, lower prices and change the words on your pages.",
+          "b": "ScaleX never touches checkout, payments, orders or customers."
+        },
+        "instagram": {
+          "a": "ScaleX may post to your Instagram account.",
+          "b": "ScaleX can't delete those posts. Only you can, in the Instagram app."
+        },
+        "tiktok_posting": {
+          "a": "ScaleX may post videos to your TikTok account.",
+          "b": "ScaleX can't delete those posts. Only you can, in the TikTok app."
+        },
+        "tiktok_ads": {
+          "a": "ScaleX reads your campaigns once a day.",
+          "b": "ScaleX may pause or resume a campaign, or change its daily budget."
+        },
+        "google_ads": {
+          "a": "ScaleX reads your campaigns once a day.",
+          "b": "ScaleX may pause or resume a campaign, or change its daily budget by at most half."
+        },
+        "google": {
+          "a": "ScaleX reads your reviews once a day.",
+          "b": "ScaleX may reply to reviews and change your opening hours."
+        },
+        "email": {
+          "a": "ScaleX may email customers who agreed to hear from you, under your business name.",
+          "b": "A sent email can't be recalled."
+        }
+      },
+      "limit": {
+        "meta_publish": "For now, Facebook sign-in is for invited testers only, and only they can see the posts.",
+        "meta_ads": "For now, Facebook sign-in is for invited testers only.",
+        "instagram": "It must be a professional Instagram account.",
+        "tiktok_posting": "For now, TikTok needs your account set to private, and only you can see the posts.",
+        "tiktok_ads": "ScaleX never touches billing or payment methods.",
+        "google_ads": "Google's permission covers more than this. ScaleX uses only this part.",
+        "google": "Google's permission covers more than this. ScaleX uses only this part."
       }
     },
     "write": {
@@ -2961,7 +3015,7 @@
         "owner_only": "Only an owner can grant or take back write access. Nothing was sent to Meta.",
         "unavailable": "Facebook sign-in isn't available yet. Use your own Meta app instead.",
         "provider": "That isn't a Meta connection ScaleX offers.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "already_connected": "That Meta connection is already connected. Disconnect it first.",
         "start_again": "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Facebook sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
@@ -3118,7 +3172,7 @@
         "signed_out": "Sign in to ScaleX first, then connect Google again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Google.",
         "unavailable": "Reading reviews from Google isn't set up yet.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "already_connected": "Google Business Profile is already connected. Revoke it first to connect another.",
         "start_again": "That Google sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
@@ -3306,7 +3360,7 @@
         "signed_out": "Sign in to ScaleX first, then connect TikTok again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok posting isn't set up yet.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "already_connected": "TikTok posting is already connected. Revoke it first to connect another account.",
         "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
@@ -3380,7 +3434,7 @@
         "signed_out": "Sign in to ScaleX first, then connect TikTok again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok Ads isn't set up yet.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "already_connected": "TikTok is already connected. Revoke it first to connect again.",
         "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
@@ -3436,7 +3490,7 @@
         "start_here": "Start the Google sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to Google.",
         "signed_out": "Sign in to ScaleX first, then connect Google again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Google.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "start_again": "That Google sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "google_error": "Google sign-in didn't finish. Nothing was connected.",
@@ -3502,7 +3556,7 @@
         "signed_out": "Sign in to ScaleX first, then sign in with Instagram again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Instagram.",
         "unavailable": "Instagram sign-in isn't set up yet.",
-        "phrase": "The confirmation phrase didn't match. Type it as shown, then start again.",
+        "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
         "already_connected": "Instagram is already signed in. Disconnect it first to use another account.",
         "start_again": "That Instagram sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Instagram sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
@@ -4131,7 +4185,7 @@
       },
       "range": "{low} to {high}",
       "steps": {
-        "title": "{count, plural, one {One thing opens this up} other {# things open this up}}",
+        "title": "{count, plural, one {One thing is missing} other {# things are missing}}",
         "shopper": {
           "title": "Let Lex see who left a cart",
           "body": "Your store connection doesn’t give Lex the shoppers’ details yet, so it sees that a cart was left but not whose. Allow it on the connection.",
@@ -4181,7 +4235,7 @@
       "metaBuffer": "Against the least you want in the account",
       "metaZero": "No buffer stated: against an empty account",
       "none": "At the cautious end (slow sales, slow payouts) the balance stays above the line every week.",
-      "reading": "This is a reading of your numbers, written to your Watching log and weekly summary. Nothing is proposed or done about it.",
+      "reading": "This is also in your Watching log and weekly summary. Nothing is proposed or done about it.",
       "askBuffer": "<link>Tell me the least you'd want in the account</link> and I'll draw that line instead."
     },
     "weeks": {
@@ -4231,7 +4285,7 @@
       "assumedByName": "Assumed, by name",
       "leftOut": "Left out",
       "sharpen": "Would sharpen it",
-      "yours": "Nothing here is an industry average: every figure is yours, measured or stated, or named above as assumed."
+      "yours": "Every figure is yours, measured or stated, or named above as assumed. None is an industry average."
     },
     "view": {
       "today": "Today",
@@ -4920,7 +4974,7 @@
       "start": "<link>Start with the interview</link>."
     },
     "failed": {
-      "title": "Your pipeline didn't load.",
+      "title": "Your deals didn't load.",
       "body": "Something went wrong on our side. Refresh to try again."
     },
     "consumer": {
@@ -5054,7 +5108,7 @@
     "import": {
       "label": "Import",
       "foot": "Columns I read: {columns}.",
-      "lede": "A deals file brings people with it, so it comes in the way a customer list does: you state what the people in it consented to and how, and that statement lands on every contact it adds. Contacts you already have keep their consent; an erased or unsubscribed address is refused.",
+      "lede": "Say what the people in this file agreed to receive and how: that is recorded for every contact it adds. Contacts you already have keep their consent; an erased or unsubscribed address is refused.",
       "done": "Imported {count, plural, one {# deal} other {# deals}}.",
       "left": "{count, plural, one {# row was} other {# rows were}} left out.",
       "paste": "Paste the file (CSV)",
@@ -5110,7 +5164,7 @@
     "meta": {
       "title": "Reviews · ScaleX"
     },
-    "foot": "ScaleX never posts a reply and never signs in to your review sites. It reads your Google reviews only if you connect Google Business Profile, and only reads them. A reviewer's name is kept for a year, and you can remove any review at once.",
+    "foot": "ScaleX never signs in to your review sites. It reads your Google reviews only if you connect Google Business Profile, and posts a reply there only after you approve its exact words. A reviewer's name is kept for a year, and you can remove any review at once.",
     "stars": {
       "none": "No rating",
       "of": "{stars} of {max}"
@@ -5253,6 +5307,21 @@
       "aria": "Simulator",
       "campaigns": "Campaigns",
       "pricing": "What-if pricing"
+    },
+    "start": {
+      "heading": "How to make and test a plan",
+      "line": "Try a campaign on your own numbers before you spend anything on it.",
+      "s1": "Pick {min} to {max} options to compare: an email, an ad budget or a content calendar.",
+      "s2": "See what each is likely to bring in {days} days, and its worst case.",
+      "s3": "Press Propose this under the one you want. Nothing runs until you approve it in Waiting for you.",
+      "missing": "Still missing for a full answer:",
+      "fact": {
+        "margin": "your gross margin",
+        "revenue": "your monthly revenue",
+        "orders": "how many orders you get a month",
+        "customers": "your customer list",
+        "channel": "a social channel you post on"
+      }
     },
     "loading": "Reading your numbers…",
     "signedOut": {
@@ -5533,7 +5602,7 @@
       "title": "{name}: cash likely back, per euro given up",
       "meta": "Most cash back first, after what each gives up",
       "cantPropose": "I can't propose this: {why}.",
-      "blocked": "A rule of yours blocked {option}, so it sits blocked in your queue, where you can see what I chose not to propose."
+      "blocked": "A rule of yours blocked {option}. You can see it in your queue."
     },
     "import": {
       "label": "No shop connected? A stock count works too",
@@ -5895,7 +5964,7 @@
     "none": {
       "title": "Not decided yet.",
       "sheetTitle": "Ready to decide.",
-      "copy": "One fixed rule reads your answers and picks: act now, or watch first. You see exactly what triggered it.",
+      "copy": "Your answers decide whether Lex acts now or watches first. You’ll see exactly why.",
       "decide": "Decide now"
     },
     "deferred": {
@@ -5959,7 +6028,7 @@
       "title": "Always true, watching or not",
       "yes": "Nothing runs without your yes, unless you have let Lex act on its own, within limits, on <link>What Lex may do</link>. A suggestion you don't answer expires; it never runs by default.",
       "stop": "<b>Stop everything</b>, at the top right of every screen, halts all of it at once.",
-      "limits": "Limits you set always hold. A suggestion that would break one is held back, never shown to you as if it were fine."
+      "limits": "Limits you set always hold. A suggestion that would break one is held back."
     }
   },
   "content": {
@@ -5971,7 +6040,7 @@
     "signedOut": {
       "eyebrow": "content",
       "title": "Start with the intake.",
-      "body": "Content is planned from your profile: channels, goals, offers. Twelve questions and there is something real to plan with.",
+      "body": "Your posts are planned from what you tell us. It starts with twelve questions.",
       "cta": "Begin"
     },
     "aside": "Change content goals",
@@ -6143,8 +6212,8 @@
     },
     "goals": {
       "label": "Goals",
-      "title": "What the content serves",
-      "empty": "What should your posts do? State a goal, or take Lex's suggestion. Every post will name the goal it serves.",
+      "title": "What your posts are for",
+      "empty": "Add a goal, or take Lex's suggestion.",
       "horizon": "{months, plural, one {# month} other {# months}}",
       "target": "target {value}",
       "inputLabel": "A goal in your own words",
@@ -6154,7 +6223,7 @@
     "propose": {
       "label": "Propose",
       "title": "Nothing is made until you approve",
-      "watching": "Not yet: I’m watching the business until {day}, and I propose nothing before the watch ends. Your goals above still shape what I’ll propose then.",
+      "watching": "Not yet: I’m watching the business until {day}, and I propose nothing before the watch ends.",
       "calendar": "Propose a content calendar",
       "calendarDone": "The calendar is in your approval queue.",
       "shotlist": "Propose a shot list",
@@ -6429,7 +6498,7 @@
       "country": "{count, plural, one {# country wasn't recognised and was left unknown.} other {# countries weren't recognised and were left unknown.}}",
       "label": "Import",
       "title": "Bring in your customer list",
-      "prose": "Paste a CSV from your till, booking system, online shop or spreadsheet. Columns it understands: email, name, phone, country (so each customer’s own email rules apply), and (for lifecycle) last order date, order count, total spent. You state what these contacts consented to and how; that statement lands on every row.",
+      "prose": "Paste a CSV from your till, booking system, online shop or spreadsheet. Columns it can have: email, name, phone, country (so each customer’s own email rules apply), last order date, order count, total spent. Say what these people agreed to receive and how: that is recorded for every one of them.",
       "csv": "The CSV",
       "status": "What they consented to",
       "option": {
@@ -6488,7 +6557,7 @@
     },
     "segments": {
       "label": "Segments",
-      "title": "Arithmetic, with the working shown",
+      "title": "Customer groups",
       "segment": "Segment",
       "inIt": "In it",
       "emailable": "May be emailed",
@@ -6496,7 +6565,7 @@
       "hide": "Hide",
       "why": "Why",
       "propose": "Propose a win-back and a thank-you",
-      "proposed": "{count, plural, one {# proposal in your approval queue.} other {# proposals in your approval queue.}} Nothing sends on approval. Sending arrives with its own consent re-check.",
+      "proposed": "{count, plural, one {# proposal in your approval queue.} other {# proposals in your approval queue.}} Approving sends nothing. Consent is checked again before anything is sent.",
       "nothing": "Nothing to propose.",
       "queue": "Open the queue"
     },
@@ -6792,7 +6861,7 @@
       "title": "No footage yet? Three AI candidates",
       "titleOff": "AI video",
       "realFirst": "Real footage first. This is the fallback for a shot list from this brief that has no footage yet. What is sent is built from your profile facts and the brief, never from anyone’s typed words, and every clip is labelled as AI-generated from the moment it exists.",
-      "off": "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
+      "off": "AI video isn’t switched on yet. Film it yourself for now.",
       "month": "This month: {spent} of the {cap} cap spent on AI video.",
       "propose": "Propose three AI videos (about {cost})",
       "proposing": "Proposing…",
@@ -7121,6 +7190,8 @@
       "speed": "Speed on a phone",
       "notMeasured": "Not checked yet",
       "notMeasuredLine": "Run the check to see how your site does for a customer.",
+      "noSpeed": "Not measured",
+      "noSpeedLine": "The last check couldn't measure the speed.",
       "slow": "Slow",
       "slowLine": "{page} takes {value} to appear. Good is under {good}.",
       "mayCost": "May be costing {range}",
@@ -7251,7 +7322,7 @@
     "signedOut": {
       "eyebrow": "support",
       "title": "Start with the intake.",
-      "body": "The customer assistant answers from facts you give in the intake and approve for the public. Twelve questions and there is something real to publish.",
+      "body": "The assistant answers your customers from facts you give in the interview and approve for the public. Answer the first twelve questions to start.",
       "begin": "Begin"
     },
     "headline": {
@@ -7262,14 +7333,14 @@
     "testWidget": "Test the widget",
     "failed": "that didn't work",
     "faq": {
-      "tooFew": "{count, plural, one {Only # open question: nothing to cluster yet. Three askers make a frequently asked question.} other {Only # open questions: nothing to cluster yet. Three askers make a frequently asked question.}}",
-      "proposed": "Clustered. The answers you already gave are in your approval queue; the rest are listed for you to answer.",
-      "none": "Clustered: no three people have asked the same thing yet.",
-      "unanswered": "Clustered. Nobody has answered these yet. Answer one on its conversation and cluster again."
+      "tooFew": "{count, plural, one {Only # open question so far. A frequently asked question needs three people asking it.} other {Only # open questions so far. A frequently asked question needs three people asking it.}}",
+      "proposed": "Grouped. Answers you already gave are waiting for your approval. The rest are listed for you to answer.",
+      "none": "Grouped: no three people have asked the same thing yet.",
+      "unanswered": "Grouped. Nobody has answered these yet. Answer one on its conversation and group again."
     },
     "convos": {
       "label": "Tickets · {tickets} · conversations · {conversations}",
-      "empty": "No messages yet. Questions from your website's chat and emails to your support address arrive here, and anything waiting for you is marked.",
+      "empty": "No messages yet. Questions from your website’s chat and emails to your support address arrive here.",
       "messages": "{count, plural, one {{n} message} other {{n} messages}} · {when}"
     },
     "waitingTitle": "{count, plural, =0 {Nobody waiting for you} =1 {One waiting for you} =2 {Two waiting for you} =3 {Three waiting for you} =4 {Four waiting for you} =5 {Five waiting for you} =6 {Six waiting for you} =7 {Seven waiting for you} =8 {Eight waiting for you} =9 {Nine waiting for you} one {# waiting for you} other {# waiting for you}}",
@@ -7380,11 +7451,11 @@
       "notPublic": "approved · not yet public",
       "publish": "Publish",
       "askedTimes": "{count, plural, one {asked {n} time · not answered} other {asked {n} times · not answered}}",
-      "answerOne": "Answer it on one of its conversations, then cluster again.",
+      "answerOne": "Answer it on one of its conversations, then group again.",
       "empty": "No answers yet. Until you approve some, the assistant says it doesn’t know and hands the question to you.",
       "retiredLabel": "Retired · no longer said",
       "fromFacts": "Propose answers from my facts",
-      "cluster": "Cluster what customers asked"
+      "cluster": "Group what customers asked"
     },
     "entry": {
       "from": "from {sources}",
@@ -7397,10 +7468,10 @@
       "title": "An assistant that says it is one",
       "paste": "Paste this one line into your website. Visitors see an assistant that introduces itself as automated, answers only from the approved list above, and hands over to you the moment they ask for a person.",
       "rotate": "Rotate the key",
-      "keyPublic": "The key is public by design. It only says which business a conversation belongs to. It is not a login.",
+      "keyPublic": "This key is safe to show. It only says which business a conversation belongs to. It is not a login.",
       "notEnabled": "Not enabled yet. Enabling creates the widget's public key; nothing is said to anyone until you approve answers.",
       "enable": "Enable the assistant",
-      "foot": "The assistant reads approved answers and nothing else: not your profile, not your numbers, not your connections, and it cannot change anything."
+      "foot": "The assistant reads only your approved answers. It can’t see your profile, figures or connections, and it can’t change anything."
     },
     "inbox": {
       "label": "Support email",
@@ -7418,7 +7489,7 @@
       "hours": "hours",
       "save": "Save",
       "clear": "Clear",
-      "fine": "Clock hours, not business hours. Each waiting ticket shows how it stands against this. The chat tells a customer this time only when you have set one; otherwise it promises nothing.",
+      "fine": "Clock hours, not business hours. The chat tells customers this time only if you set one.",
       "setAt": "Set {when}.",
       "notify": "Email me at my sign-in address when a customer emails (at most one an hour, and only once email is set up)"
     },
@@ -7485,7 +7556,7 @@
       "goSupport": "Go to support",
       "pretend": "a pretend customer page · the widget is bottom right",
       "seesLabel": "what a visitor sees",
-      "body": "This page stands in for your website. The button in the corner is the real widget, loaded by the same script and talking to the same public endpoint a customer would use. Ask it something you have approved, something you have not, and then ask for a person. Each should behave as promised on the <link>support screen</link>."
+      "body": "The button in the corner is the real assistant, as your customers will see it. Ask something you have approved, something you haven’t, and then ask for a person. Change its answers on the <link>support screen</link>."
     },
     "phone": {
       "label": "Phone line",
@@ -7666,7 +7737,7 @@
     "loading": "Reading the week's cover…",
     "off": {
       "title": "The team module is off.",
-      "body": "It stays off unless you switch it on, under Modules in <link>Settings</link>. Switched on, it reads when the week needs more cover, or has more than it needs, by role and hour, and never anything about a person."
+      "body": "Switch it on under Modules in <link>Settings</link> to see when you need more or fewer people, by role and hour. It never says anything about a person."
     },
     "how": "How this works",
     "why": "Why?"
@@ -7675,7 +7746,7 @@
     "label": "People",
     "title": "Each person's own figures",
     "ownerOnly": "Only you see this, as the owner",
-    "intro": "What your booking system recorded against each person, over the same four weeks as the business's own figures. Facts about the work, shown to you alone: people are listed by name, and nothing here ever becomes a proposal about a person.",
+    "intro": "What your booking system recorded for each person, over the same four weeks as the business’s own figures.",
     "basis": "From {source} · {from} to {to} · {count, plural, one {# appointment} other {# appointments}} with a person on them",
     "source": {
       "square": "Square appointments",
@@ -7735,7 +7806,7 @@
     "loading": "Reading who’s on the team…",
     "signedOut": {
       "title": "Sign up first.",
-      "body": "A team starts with you: once you’ve signed in, you can invite the people you work with here."
+      "body": "Once you’ve signed in, you can invite your team here."
     },
     "failed": "Something went wrong on our side. Refresh to try again.",
     "failedTry": "That didn't work. Try again.",
@@ -7790,7 +7861,7 @@
     },
     "another": {
       "title": "Run more than one business?",
-      "body": "Add another business under the same email. Each one has its own interview, its own team and its own bill; you switch between them from the menu.",
+      "body": "Each business has its own interview, team and bill, under the same email. You switch between them from the menu.",
       "add": "Add another business"
     }
   },
@@ -10417,7 +10488,7 @@
         "startAgain": "That Facebook sign-in expired or was already used. Start again from Connected platforms.",
         "noPending": "There's no Facebook sign-in waiting, or it expired. Sign in with Facebook again.",
         "foreign": "That Facebook sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
-        "phraseNoMatch": "The confirmation phrase didn't match. Start again.",
+        "phraseNoMatch": "The confirmation word didn't match. Start again.",
         "typePhrase": "Type \"{phrase}\" to confirm. Nothing was sent to Meta.",
         "notOffered": "That isn't a Meta connection ScaleX offers.",
         "unavailable": "Facebook sign-in isn't available yet. Use your own Meta app instead.",
@@ -10460,13 +10531,18 @@
         "squarePerms": "{provider}: Square could not confirm the token's permissions",
         "squareNoLocations": "{provider}: the account has no locations to read",
         "shopifyAllNeeded": "{provider}: the store address, client ID and client secret are all needed",
-        "shopifyAddress": "{provider}: the store address must be your store's myshopify.com address, like your-store.myshopify.com",
+        "shopifyAddress": "{provider}: enter the store address that ends in .myshopify.com. In Shopify, it's under Settings, then Domains",
         "shopifyBothNeeded": "{provider}: both the client ID and the client secret are needed",
-        "shopifyRejected": "{provider}: those credentials were not accepted. Check the client ID and secret, and that the app is installed on this store",
-        "shopifyStopped": "{provider}: the store stopped accepting this app's token",
-        "shopifyMissing": "{provider}: the app is missing a read permission it needs",
+        "shopifyRejected": "{provider}: the client ID or client secret wasn't accepted. Copy both again from the app's Settings in the Dev Dashboard",
+        "shopifyUnknownApp": "{provider}: no app has this client ID. Copy the Client ID again from the app's Settings in the Dev Dashboard",
+        "shopifyNotInstalled": "{provider}: the app isn't installed on this store. Open it in the Dev Dashboard, choose Install app and pick this store",
+        "shopifyOtherOrg": "{provider}: the app and the store are in different Shopify organizations. Create the app in the organization your store is in",
+        "shopifyNoStore": "{provider}: there's no store at this address. In Shopify, copy the one ending in .myshopify.com from Settings, then Domains",
+        "shopifyStopped": "{provider}: the store no longer accepts the app. Install it again from the Dev Dashboard, then connect again",
+        "shopifyMissing": "{provider}: the app is missing a permission. In its Versions, add read_orders and read_products under Scopes, choose Release, then accept the change in Shopify",
         "shopifyScopesUnread": "{provider}: could not read the app's granted scopes",
-        "shopifyNeeds": "{provider}: the app needs {missing}. Add it in the app's Dev Dashboard version, release, and connect again",
+        "shopifyNeeds": "{provider}: the app needs {missing}. In its Versions, add it under Scopes, choose Release, accept the change in Shopify, then connect again",
+        "shopifyExtra": "{provider}: the app may do more than ScaleX allows. In its Versions, remove {extra} from Scopes, choose Release, then connect again",
         "wooAllNeeded": "{provider}: the store address, consumer key and consumer secret are all needed",
         "wooFullAddress": "{provider}: the store address must be a full address, like https://your-store.com",
         "wooHttps": "{provider}: the store address must start with https://",
@@ -11306,7 +11382,7 @@
       "net": "After ScaleX's charge"
     },
     "plainTitle": "{month}: what ScaleX did for you",
-    "lede": "What Lex changed, what those changes have proven to be worth, what ScaleX cost, and the problems it has found. Money counts here only once a change's result is measured.",
+    "lede": "What Lex changed, what it was worth, what ScaleX cost and the problems found. Money counts here only once a change’s result is measured.",
     "month": {
       "title": "This month",
       "did": "Changes Lex made",
@@ -11317,7 +11393,7 @@
       "feeNone": "Nothing",
       "net": "Worth after ScaleX's charge",
       "note": "Money counts here only once a change's result is measured.",
-      "noteWatching": "Lex is still in its first weeks of watching, so no change has been made yet. That's why everything here is still at nothing.",
+      "noteWatching": "Lex is still in its first weeks of watching, so it hasn’t changed anything yet.",
       "waitingValue": "{count, plural, =0 {None} one {#} other {#}}",
       "didValue": "{count, plural, =0 {None yet} one {#} other {#}}{undone, plural, =0 {} one { (# undone)} other { (# undone)}}"
     },
@@ -11995,7 +12071,7 @@
     "noSession": "Sign in to ScaleX first, with the address you use at your firm.",
     "create": {
       "title": "Set up your firm",
-      "intro": "A firm sits above your clients' businesses. You reach a client only when its owner grants your firm a mandate.",
+      "intro": "You can open a client’s business only once its owner gives your firm a mandate.",
       "name": "Firm name",
       "country": "Country",
       "type": "What kind of firm",
@@ -12768,18 +12844,14 @@
     "meta": {
       "title": "Grow · ScaleX"
     },
-    "title": "Bring in customers, and keep the ones you have.",
-    "lede": "Every tool here drafts the work for you. Nothing is posted, sent or changed until you approve it.",
+    "title": "Bring in more customers.",
+    "lede": "Every tool here drafts the work for you. You just need to approve.",
     "how": "How it works",
     "waiting": "{count, plural, one {# waiting for you} other {# waiting for you}}",
     "unanswered": "{count, plural, one {# waiting for an answer} other {# waiting for an answer}}",
-    "half": {
-      "bring": "Bring in customers",
-      "keep": "Keep customers"
-    },
     "tools": {
       "posts": {
-        "line": "Lex plans your social posts for the weeks ahead and drafts each one. Nothing goes out until you approve it.",
+        "line": "Lex plans your posts for the coming weeks and drafts each one.",
         "go": "Plan my posts",
         "s1": "Say what your posts are for",
         "s2": "Approve the plan Lex proposes",
@@ -12793,7 +12865,7 @@
         "s3": "Film it from the filming sheet"
       },
       "site": {
-        "line": "Lex checks your website the way a customer sees it and suggests clearer words. You see each change before it goes live.",
+        "line": "Lex checks your website the way a customer sees it and suggests clearer words.",
         "go": "Check my website",
         "s1": "Lex checks speed, phones and the way to buying",
         "s2": "Lex proposes clearer words",
@@ -12808,7 +12880,7 @@
         "go2": "Test a price"
       },
       "customers": {
-        "line": "Everyone who bought from you, sorted into groups so the right email goes to the right people.",
+        "line": "Everyone who bought from you, sorted into groups. Email the ones who agreed to hear from you.",
         "go": "Open my list",
         "s1": "Bring in your list and say what each person agreed to receive",
         "s2": "Lex sorts them into groups from what they bought",

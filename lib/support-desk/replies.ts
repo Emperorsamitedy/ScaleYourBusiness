@@ -40,6 +40,7 @@ import {
 import { canEmailTransactional, isSuppressed } from "../crm/contacts";
 import { resendApiKey, supportInboundDomain } from "../env";
 import { businessCustomerLocale } from "../i18n/people";
+import type { AppLocale } from "../i18n/locales";
 import type { Words } from "../i18n/recipient";
 import { englishWords, wordsFor } from "../i18n/recipient";
 import { newThreadToken, replyThreadHeaders, threadAddress } from "../support/email-tickets";
@@ -66,10 +67,18 @@ export class ReplyError extends Error {
 
 export { replyDisclosure };
 
-/** Exactly what goes out: the owner's words, plus the disclosure when the assistant drafted them. */
-export function textToSend(body: string, aiDrafted: boolean, businessName: string): string {
+/**
+ * Exactly what goes out: the owner's words, plus the disclosure, in the
+ * language the business's customers read, when the assistant drafted them.
+ */
+export function textToSend(
+  body: string,
+  aiDrafted: boolean,
+  businessName: string,
+  locale: AppLocale,
+): string {
   const words = body.replace(/\r\n?/g, "\n").trim();
-  return aiDrafted ? `${words}\n\n--\n${replyDisclosure(businessName)}` : words;
+  return aiDrafted ? `${words}\n\n--\n${replyDisclosure(businessName, locale)}` : words;
 }
 
 export function sha256(text: string): string {
@@ -260,7 +269,12 @@ export async function approveReply(args: {
   const settings = await settingsForProfile(args.profileId);
   if (!settings) throw new ReplyError("support isn't enabled for this business", 409);
   const words = cleanBody(args.body);
-  const sent_text = textToSend(words, reply.ai_drafted, settings.business_name);
+  const sent_text = textToSend(
+    words,
+    reply.ai_drafted,
+    settings.business_name,
+    await businessCustomerLocale(args.profileId),
+  );
   const sent_text_sha256 = sha256(sent_text);
   const at = (args.now ?? new Date()).toISOString();
   return db.transaction(async (tx) => {

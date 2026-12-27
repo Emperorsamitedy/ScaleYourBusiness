@@ -123,6 +123,8 @@ export function TikTokPostForm({
         return;
       }
       await onSaved(tr("tiktok.saved"));
+    } catch {
+      setError(tr("failed"));
     } finally {
       setSaving(false);
     }

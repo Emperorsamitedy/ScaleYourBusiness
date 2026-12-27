@@ -47,7 +47,6 @@ import type {
 } from "../../lib/simulate/model";
 import { SIM, compareOptions, valueText } from "../../lib/simulate/model";
 import { PageHead, SheetCard } from "../sheet/PageHead";
-import { ToolIntro } from "../grow/ToolIntro";
 import { moneyText, num } from "../sheet/num";
 import {
   DEFAULT_SHARE,
@@ -61,6 +60,7 @@ import {
   whiskerChart,
 } from "./view";
 import type { SimWords, WhiskerSource } from "./view";
+import { PlanSteps } from "./PlanSteps";
 import { SimTabs } from "./SimTabs";
 
 /** The simulator's words for a client component: its catalogue, the basis names, the locale. */
@@ -90,6 +90,8 @@ export function asOfDay(day: string, locale: AppLocale): string {
 interface Payload {
   inputs: SimInputs;
   catalog: Catalog;
+  /** A plan of this business has gone to the queue: the steps fold to one line. */
+  planned: boolean;
 }
 
 type Load =
@@ -162,16 +164,18 @@ function budgetToMinor(text: string, currency: string): number | null {
 function Frame({
   title,
   aside,
+  steps,
   children,
 }: {
   title: string;
   aside?: ReactNode;
+  steps?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <main className="screen sim-screen">
       <PageHead title={title} aside={aside} />
-      <ToolIntro tool="test" />
+      {steps}
       <SimTabs current="campaigns" />
       {children}
     </main>
@@ -707,7 +711,7 @@ export function SimulateScreen() {
 
   if (load.phase === "signedout") {
     return (
-      <Frame title={tr("signedOut.title")}>
+      <Frame title={tr("signedOut.title")} steps={<PlanSteps inputs={null} planned={false} />}>
         <p className="sim-note on-desk">
           {t.rich("signedOut.body", { link: (c) => <Link href="/start">{c}</Link> })}
         </p>
@@ -756,6 +760,8 @@ export function SimulateScreen() {
                     text: tr("notice.notProposed", { why: j.skipped ?? tr("notice.nothing") }),
                   };
       setNotices((n) => ({ ...n, [r.key]: notice }));
+      // The plan is in the queue (or held by a limit): the steps fold to their one line.
+      if (j.proposal) setLoad((l) => (l.phase === "ready" ? { ...l, planned: true } : l));
     } finally {
       setBusy(null);
     }
@@ -767,7 +773,11 @@ export function SimulateScreen() {
   });
 
   return (
-    <Frame title={headline(ready.catalog, ready.inputs, tr)} aside={aside}>
+    <Frame
+      title={headline(ready.catalog, ready.inputs, tr)}
+      aside={aside}
+      steps={<PlanSteps inputs={ready.inputs} planned={ready.planned} />}
+    >
       <div className="sim-stack">
         {charts?.ads && <CampaignResults model={charts.ads} />}
         <Picker

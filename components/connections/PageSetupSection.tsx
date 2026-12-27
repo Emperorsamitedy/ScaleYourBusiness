@@ -18,7 +18,7 @@
 // Profile, X, TikTok), each made by the owner on the platform's own site.
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DerivedPiece, KitFactKey, PageKit } from "../../lib/pages/kit";
 import type { GoogleKit, PlaceFactKey, SocialKit } from "../../lib/pages/places";
 import { TIKTOK_LIMITS, X_LIMITS } from "../../lib/pages/places";
@@ -85,7 +85,12 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function PageSetupSection() {
+export function PageSetupSection({
+  onRead,
+}: {
+  /** What Meta's connection holds, once read: the screen's Instagram row says it too. */
+  onRead?: (connected: View["connected"]) => void;
+}) {
   const { t, locale } = useCn("connections.pageSetup");
   const [view, setView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
@@ -93,10 +98,10 @@ export function PageSetupSection() {
   const [copied, setCopied] = useState<{ row: string; ok: boolean } | null>(null);
   const [firstPosts, setFirstPosts] = useState<FirstPostsState>("idle");
   /**
-   * The guide is folded until asked for: most owners already have a Page, and
-   * three steps of text are a lot to meet unasked. An address that names it
+   * One sentence and its link until asked for (TASKS-TEDI 93): most owners
+   * already have a Page, and the steps are a lot to meet unasked. An address that names it
    * ("?guide=page", which is where Lex sends someone) arrives with it open.
-   * Read once; the fold is only drawn after the kit has been fetched, so the
+   * Read once; it is only drawn after the kit has been fetched, so the
    * server's first paint and the browser's agree whatever the address says.
    */
   const [open, setOpen] = useState(
@@ -105,6 +110,13 @@ export function PageSetupSection() {
       new URLSearchParams(window.location.search).get("guide") === "page",
   );
 
+  /** The link that opened it is gone once it is open: the reader goes on from the title. */
+  const heading = useRef<HTMLHeadingElement>(null);
+  const pressed = useRef(false);
+  useEffect(() => {
+    if (open && pressed.current) heading.current?.focus();
+  }, [open]);
+
   useEffect(() => {
     let live = true;
     void (async () => {
@@ -112,7 +124,10 @@ export function PageSetupSection() {
         const res = await fetch("/api/page-setup");
         if (!res.ok) throw new Error("not ok");
         const data = (await res.json()) as View;
-        if (live) setView(data);
+        if (live) {
+          setView(data);
+          onRead?.(data.connected);
+        }
       } catch {
         if (live) setFailed(true);
       }
@@ -120,8 +135,10 @@ export function PageSetupSection() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [onRead]);
 
+  // Closed, it is one sentence or nothing: a guide nobody opened has no news to give.
+  if (!open && (failed || view === null)) return null;
   if (failed) {
     return (
       <section className="cs cn-setup" aria-label={t("label")}>
@@ -424,26 +441,35 @@ export function PageSetupSection() {
     </>
   );
 
+  if (!open) {
+    return (
+      <p className="cn-setup-line">
+        {title}{" "}
+        <Link
+          href="/connections?guide=page"
+          onClick={(e) => {
+            e.preventDefault();
+            pressed.current = true;
+            setOpen(true);
+          }}
+        >
+          {t("show")}
+        </Link>
+      </p>
+    );
+  }
   return (
     <section className="cs cn-setup" aria-labelledby="cn-setup-title">
       <header className="cs-head">
         <div>
-          <p className="cs-label">{t("label")}</p>
-          <h2 className="cs-title" id="cn-setup-title">
+          <h2 className="cs-title" id="cn-setup-title" ref={heading} tabIndex={-1}>
             {title}
           </h2>
         </div>
       </header>
       <div className="cs-body cn-setup-body">
         <p className="cn-setup-lede">{t("lede")}</p>
-        <details
-          className="fold cn-setup-fold"
-          open={open}
-          onToggle={(e) => setOpen(e.currentTarget.open)}
-        >
-          <summary>{t("show")}</summary>
-          <div className="fold-body">{guide}</div>
-        </details>
+        {guide}
       </div>
       <footer className="cs-foot">{t("foot")}</footer>
     </section>

@@ -639,9 +639,12 @@ export const WARNING_LINES = [
 
 function ModulesCard({
   modules,
+  unsaved,
   onToggle,
 }: {
   modules: ModulesView;
+  /** The last switch pressed here didn't save. */
+  unsaved: boolean;
   onToggle: (module: string, enabled: boolean) => void;
 }) {
   const t = useTranslations("watch");
@@ -686,6 +689,11 @@ function ModulesCard({
             )}
           </div>
         ))}
+      {unsaved && (
+        <p className="wt-why" role="alert">
+          {t("summary.whatsapp.failed")}
+        </p>
+      )}
       <WhyFold className="wt-fold">
         <p>{moduleWords(modules.analytics.why, ww)}</p>
         {modules.modules
@@ -700,11 +708,14 @@ function ModulesCard({
 
 export function SummaryCard({
   summary,
+  unsaved = false,
   onToggle,
   onWarnings,
   onChanged,
 }: {
   summary: SummaryView;
+  /** The last switch pressed here didn't save. */
+  unsaved?: boolean;
   onToggle: (enabled: boolean) => void;
   /** The email a warning sends the day it appears. */
   onWarnings: (enabled: boolean) => void;
@@ -764,6 +775,11 @@ export function SummaryCard({
         summary.owner &&
         !summary.configured &&
         status !== t("noEmail") && <p className="wt-why">{t("noEmail")}</p>
+      )}
+      {unsaved && (
+        <p className="wt-why" role="alert">
+          {t("whatsapp.failed")}
+        </p>
       )}
       {summary.owner && summary.whatsapp && (
         <WhatsAppSettings summary={summary} onChanged={onChanged} />
@@ -977,6 +993,7 @@ export function WatchSettingsScreen({
   const [modules, setModules] = useState<ModulesView | null>(null);
   const [summary, setSummary] = useState<SummaryView | null>(null);
   const [failed, setFailed] = useState(false);
+  const [unsaved, setUnsaved] = useState<"modules" | "summary" | null>(null);
 
   const load = useCallback(async () => {
     const read = async (path: string): Promise<unknown> => {
@@ -998,30 +1015,18 @@ export function WatchSettingsScreen({
     void load();
   }, [load]);
 
-  const toggle = async (module: string, enabled: boolean) => {
-    await fetch("/api/modules", {
+  // A switch shows what is stored: one that didn't save stays as it was, and its card says so.
+  const save = async (card: "modules" | "summary", body: Record<string, unknown>) => {
+    setUnsaved(null);
+    const ok = await fetch(`/api/${card}`, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ module, enabled }),
-    });
-    await load();
-  };
-
-  const toggleSummary = async (enabled: boolean) => {
-    await fetch("/api/summary", {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ enabled }),
-    });
-    await load();
-  };
-
-  const toggleWarnings = async (warnings: boolean) => {
-    await fetch("/api/summary", {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ warnings }),
-    });
+      body: JSON.stringify(body),
+    }).then(
+      (r) => r.ok,
+      () => false,
+    );
+    if (!ok) return setUnsaved(card);
     await load();
   };
 
@@ -1053,13 +1058,20 @@ export function WatchSettingsScreen({
             </li>
           </ul>
           <PhoneAlertsCard />
-          {modules && <ModulesCard modules={modules} onToggle={(m, on) => void toggle(m, on)} />}
+          {modules && (
+            <ModulesCard
+              modules={modules}
+              unsaved={unsaved === "modules"}
+              onToggle={(module, enabled) => void save("modules", { module, enabled })}
+            />
+          )}
         </div>
         {summary && (
           <SummaryCard
             summary={summary}
-            onToggle={(on) => void toggleSummary(on)}
-            onWarnings={(on) => void toggleWarnings(on)}
+            unsaved={unsaved === "summary"}
+            onToggle={(enabled) => void save("summary", { enabled })}
+            onWarnings={(warnings) => void save("summary", { warnings })}
             onChanged={() => void load()}
           />
         )}

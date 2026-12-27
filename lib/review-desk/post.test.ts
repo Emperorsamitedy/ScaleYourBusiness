@@ -34,7 +34,9 @@ import { createGoogleBusinessExecution } from "../execution/providers/google-bus
 import {
   GOOGLE_REVIEWS_PHRASE,
   consentToGoogleReviews,
+  googleConsentLines,
   googleWriteConsentCurrent,
+  hashGoogleConsent,
 } from "../google-business/consent";
 import { fakeGoogle } from "../google-business/fake";
 import type { GoogleBusinessBackend } from "../google-business/writes";
@@ -313,5 +315,22 @@ describe("I-45a lifted — the consent must be today's", () => {
       at: new Date(Date.now() + 1000).toISOString(),
     });
     expect(await googleWriteConsentCurrent(s.account_id)).toBe(false);
+    // Today's lines, confirmed with the longer phrase asked for before 2026-12-27: it still stands.
+    await db.insert(decisionLog).values({
+      profile_id: s.profile_id,
+      actor: "owner",
+      kind: "consent",
+      ref_id: conn!.id,
+      payload_hash: hashGoogleConsent({
+        account_id: s.account_id,
+        connection_id: conn!.id,
+        granted_scopes: conn!.granted_scopes,
+        consent_lines: googleConsentLines(),
+        typed_confirmation: "allow replies and hours",
+        location: "accounts/111/locations/222",
+      }),
+      at: new Date(Date.now() + 2000).toISOString(),
+    });
+    expect(await googleWriteConsentCurrent(s.account_id)).toBe(true);
   });
 });

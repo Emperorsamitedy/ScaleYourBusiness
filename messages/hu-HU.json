@@ -123,12 +123,12 @@
       "decisions": "Döntések"
     },
     "more": "Több",
-    "rail": {
-      "more": "még {count}",
-      "fewer": "Kevesebb"
-    },
+    "related": "Kapcsolódó oldalak",
     "section": {
-      "marketing": "Ügyfélszerzés"
+      "marketing": "Ügyfélszerzés",
+      "doing": "Hogy megy az üzlet",
+      "running": "Pénz és napi munka",
+      "compare": "Másokhoz képest"
     }
   },
   "auth": {
@@ -198,14 +198,14 @@
       "button": "Bejelentkezés",
       "note": "Nem az Ön címe? Zárja be ezt az oldalt. Lehet, hogy valaki a saját linkjét küldte el Önnek, és semmi sem történik, amíg meg nem nyomja a gombot.",
       "expiredHeadline": "Ez a link lejárt.",
-      "expiredMessage": "A bejelentkezési linkek egyszer működnek, és {minutes} perc után lejárnak. Kérjen újat, és pillanatokon belül megérkezik.",
+      "expiredMessage": "A bejelentkezési linkek egyszer működnek, és {minutes} perc után lejárnak. Kérjen újat.",
       "newLink": "Új bejelentkezési link kérése e-mailben"
     },
     "choose": {
       "signedInAs": "Bejelentkezve: {email}",
       "headline": "Melyik vállalkozás?",
       "add": "Másik vállalkozás hozzáadása",
-      "foot": "Minden vállalkozásnak saját tényei, csapata és számlája van. Az egyikből semmi sem jelenik meg a másikban."
+      "foot": "Minden vállalkozásnak saját tényei, csapata és számlája van, a többitől elkülönítve."
     },
     "how": "Hogyan működik",
     "why": "Miért?",
@@ -314,7 +314,7 @@
     },
     "pause": {
       "title": "Szünet · folytatás később",
-      "lede": "Minden eddigi válasz már rögzítve van. Adjon meg egy e-mail-címet, és adok egy linket, amellyel bármilyen eszközön újra megnyithatja ezt a profilt. Nincs jelszó, nincs fiók.",
+      "lede": "A válaszai mentve vannak. Adjon meg egy e-mail-címet, és adok egy linket, amellyel bármilyen eszközön folytathatja. Nincs jelszó, nincs fiók.",
       "kept": "Az eddigiek megmaradnak a fiókjában. A Kezdőlapról bármikor folytathatja.",
       "keepGoing": "Folytatom"
     },
@@ -336,7 +336,7 @@
     "done": {
       "title": "Az interjú befejeződött.",
       "titleOpen": "Az első kérdésekkel végeztünk.",
-      "lede": "Megvan minden, amire szükségem van a vállalkozás első áttekintéséhez. A mélyebb kérdések később jönnek, miután látta az első jelentést.",
+      "lede": "Megvan minden az első jelentéséhez. További kérdések azután jönnek, hogy látta.",
       "answers": "Rögzített válaszok",
       "skipped": "Kihagyva",
       "unknown": "„Nem vagyok biztos benne” válasz",
@@ -820,8 +820,8 @@
       "none": "Nincs rögzítve.",
       "missing": "nincs rögzítve · hiányzik",
       "basisNotRecorded": "az alap nincs rögzítve",
-      "history": "Előzmények · felváltva, soha nem törölve",
-      "noHistory": "Ennek a számnak egyik bemenetét sem váltotta még fel újabb."
+      "history": "Korábbi értékek",
+      "noHistory": "Még semmi sem változott abból, amire ez a szám épül."
     },
     "fold": {
       "how": "Hogyan működik"
@@ -943,19 +943,19 @@
     },
     "findings": {
       "label": "Megállapítások · a legsürgősebb elöl",
-      "none": "Nincs olyan, amit a bizonyítékok elég erősen alátámasztanának ahhoz, hogy kiemeljem.",
+      "none": "Még nincs olyan, amire elég erős bizonyíték lenne.",
       "title": "{count, plural, one {# megállapítás.} other {# megállapítás.}}",
       "measured": "mért",
       "measuredTitle": "Az Ön oldalán mérve, nem megítélve"
     },
     "recs": {
       "label": "Mit tennék ellene",
-      "none": "Még nincs olyan ajánlás, amelyet a számítás alátámasztana.",
+      "none": "Még nincs olyan ajánlás, amelyet a számai alátámasztanának.",
       "title": "{count, plural, one {# ajánlás.} other {# ajánlás.}}"
     },
     "hours": {
       "label": "Nyitvatartás · MEGFIGYELT · {from} - {to}",
-      "none": "Egyetlen mért napon sem jelez semmi.",
+      "none": "Egyetlen mért napon sincs semmi szokatlan.",
       "title": "{count, plural, one {# jelzés az óránkénti eladásaiban.} other {# jelzés az óránkénti eladásaiban.}}",
       "link": "A hét minden napja",
       "tooEarly": "Még korai megmondani"
@@ -966,7 +966,7 @@
       "blocking": "Akadályozó",
       "answer": "Válaszolok most"
     },
-    "foot": "Minden szám mellett ott áll, honnan származik. A becslések becslésként vannak jelölve; semmi sincs kitalálva.",
+    "foot": "Minden szám mellett ott áll, honnan származik. A becslések becslésként vannak jelölve.",
     "generatedFrom": "Készült ebből a pillanatképből: {id}.",
     "checkout": {
       "price": "A jelentés ára: {price}.",
@@ -985,7 +985,7 @@
       "openingCheckout": "A fizetés megnyitása: a jelentést a megírása előtt kell kifizetni",
       "confirming": "Várakozás arra, hogy a Stripe megerősítse a fizetését",
       "reading": "A profil olvasása: a kérés folyamatban van",
-      "readingLede": "Árrések, fedezeti pont, a megállapítások és a teendők. Ez általában körülbelül egy percig tart; a számításokat ellenőrizzük, mielőtt bármi megjelenne az oldalon.",
+      "readingLede": "Ez általában körülbelül egy percig tart.",
       "readNow": "Kérem a profilom elemzését most",
       "answerMore": "Előbb válaszolok még",
       "payFailed": "a fizetést nem sikerült elindítani",
@@ -1299,14 +1299,14 @@
     "stillOpen": "Még nyitott",
     "empty": {
       "query": "Egy tény sem felel meg ennek: „{query}”.",
-      "assumed": "Egyetlen tény sem alapul feltételezésen. Minden érték Öntől, egy összekapcsolt fiókból vagy számításból származik.",
+      "assumed": "Egyetlen tény sem feltételezés.",
       "changed": "Ebben a hónapban semmit sem cseréltünk le.",
       "none": "Még nincs rögzítve semmi."
     },
     "sectionChanged": "{count, plural, one {# változott ebben a hónapban} other {# változott ebben a hónapban}}",
     "noneRecorded": "nincs rögzítve",
     "openMeta": "{count, plural, one {# kérdés} other {# kérdés}}",
-    "foot": "Az áthúzott sorok addig voltak érvényesek, amíg valami jobb nem érkezett. A nyilvántartásból soha semmi sem törlődik. Pillanatkép: {id} · {date}.",
+    "foot": "Az áthúzott sorok korábbi értékek. Soha semmi sem törlődik. Pillanatkép: {id} · {date}.",
     "caption": "{section}: minden tény az értékével, forrásával, alapjával és azzal a dátummal, amelytől érvényes",
     "col": {
       "fact": "Tény",
@@ -1408,7 +1408,7 @@
       },
       "open": {
         "heading": "Még nyitott",
-        "lede": "A válaszai pontosítják Lex jelentését és javaslatait. Mindegyik egy perc.",
+        "lede": "A válaszaival Lex jelentése és javaslatai pontosabbak lesznek.",
         "answer": "Válaszolok"
       },
       "all": {
@@ -1447,7 +1447,7 @@
       },
       "caption": "{section}: minden tény az értékével, az eredetével és a dátummal, amelytől érvényes",
       "fold": "Hogyan vezeti Lex ezt a nyilvántartást",
-      "foot": "Ha egy szám változik, a korábbi érték alatta marad, azzal a dátummal, ameddig érvényes volt. A nyilvántartásból soha semmi nem törlődik. Pillanatkép {id} · {date}.",
+      "foot": "A korábbi értékek az új alatt maradnak, azzal a dátummal, ameddig érvényesek voltak. Soha semmi sem törlődik. Pillanatkép {id} · {date}.",
       "progress": {
         "answered": "{total} kérdésből <b>{answered}</b> megválaszolva",
         "unknown": "<b>{unknown}</b> még bizonytalan",
@@ -1462,7 +1462,7 @@
     },
     "fill": {
       "heading": "Még hiányzó adatok",
-      "lede": "Olyan mezők, amelyek egy mentett sorból még hiányoznak. Mindegyik külön kitölthető, a sor többi része nem változik.",
+      "lede": "Töltse ki, amit tud. Minden más változatlan marad.",
       "unnamed": "Név nélküli sor",
       "lookingUp": "{name}: a weboldalát, az árait, a szállítást, a nyitvatartást, az erősségeit és a gyengeségeit a ScaleX keresi ki. Itt nincs mit kitölteni.",
       "choose": "Válasszon…",
@@ -1495,7 +1495,7 @@
         "edited": "Módosítva",
         "failed": "Nincs mentve"
       },
-      "foot": "Minden érték külön kerül a ténylapra, az Ön adataként jelölve. A tétel többi része változatlan marad.",
+      "foot": "Minden érték az Ön adataként kerül a ténylapra.",
       "currency": "Pénznem",
       "eg": "pl. {example}",
       "example": {
@@ -1551,7 +1551,8 @@
       "lede": "Azt mondta, hogy ezeket használja. Ha összekapcsolja őket, a számaik maguktól megérkeznek.",
       "connect": "Összekapcsolás",
       "connectNamed": "Összekapcsolás: {name}"
-    }
+    },
+    "testPlan": "Terv kipróbálása a saját számaival"
   },
   "watch": {
     "meta": {
@@ -1895,6 +1896,10 @@
     },
     "decisions": "Döntések",
     "stats": "A piszkozattól a döntésig eltelt idő mediánja ebben a hónapban: {median} · jóváhagyva: {approved} / {decided}",
+    "waiting": {
+      "knows": "Amit Lex már tud",
+      "factSheet": "A ténylap megnyitása"
+    },
     "empty": {
       "title": "Semmi sem vár döntésre.",
       "lede": "A javaslatok a legutóbbi diagnózisjelentésből, a figyelés során a számaiban észlelt változásokból, a csúszó célokból, a hirdetések és tartalmak ellenőrzéséből, valamint a chatben kért dolgokból érkeznek. Mindegyik először ide kerül: mi fog történni, mire épül, és mit jelent az elutasítás. Semmi sem fut az Ön igenje nélkül.",
@@ -2172,10 +2177,10 @@
     },
     "export": "Exportálás CSV-be",
     "empty": {
-      "everything": "Még nincs semmi a nyilvántartásban. Ha lesz, minden javaslat, döntés, futás és megváltozott tény végleg itt marad.",
+      "everything": "Még nincs itt semmi. A javaslatok, a döntések és a változtatások itt jelennek meg.",
       "decisions": "Még nincs javaslat vagy döntés.",
       "ran": "Még semmi sem futott. Semmi sem fut az Ön jóváhagyása nélkül.",
-      "measured": "Még nincs ítélet. Ítélethez egy futás és egy összekapcsolt forrás kell, amely méri az eredményt.",
+      "measured": "Még nincs eredmény. Előbb le kell futnia egy változtatásnak, és kell egy összekapcsolt forrás, amely méri.",
       "facts": "Egyetlen tény sem változott az első rögzítése óta."
     },
     "now": "most",
@@ -2194,7 +2199,7 @@
       "rate": "Jóváhagyási arány: {arithmetic}.",
       "tooEarly": "{count, plural, one {# esetében még korai ítéletet mondani.} other {# esetében még korai ítéletet mondani.}}",
       "unmeasured": "{count, plural, one {# nem mért: ítélethez összekapcsolt forrás kell.} other {# nem mért: ítélethez összekapcsolt forrás kell.}}",
-      "verdict": "Minden ítélet mért napokon végzett számítás, most beolvasva. Semmit sem a szándék alapján ítélünk meg."
+      "verdict": "Minden ítélet mért napokból számított."
     },
     "track": {
       "label": "Eddigi pontosságom",
@@ -2208,7 +2213,7 @@
       "range": "tartomány: {range}",
       "basis": "Mi alapján: {basis}",
       "happened": "Mi történt: {happened}",
-      "foot": "Minden előrejelzést abban a pillanatban rögzítek, amikor megmutatom, a megadott tartománnyal együtt, és az idő leteltével kizárólag mért számok alapján minősítem. A minősítés nem változtatható meg.",
+      "foot": "Minden előrejelzést a tartományával együtt rögzítek, amikor megmutatom, és az idő leteltével csak mért számok alapján minősítem. A minősítés nem változtatható meg.",
       "cantTell": "A „nem eldönthető” azt jelenti, hogy a mért számok nem álltak rendelkezésre, vagy közbejött valami, ami nem szerepelt az előrejelzésben, például egy szállítás. Soha nem számít találatnak."
     },
     "plain": {
@@ -2307,7 +2312,7 @@
     "headline": {
       "reading": "{count, plural, one {# forrásból olvasok.} other {# forrásból olvasok.}}",
       "stalled": "Jelenleg egyetlen forrásból sem olvasok.",
-      "none": "Még semmi sincs bekötve.",
+      "none": "Még semmi sincs összekapcsolva.",
       "writesUnknown": "Az írási hozzáférést nem sikerült beolvasni.",
       "canWrite": "{labels}: írási joggal, de csak arra, amit Ön jóváhagy.",
       "nothingWritten": "Semmit sem módosíthatok.",
@@ -2320,8 +2325,8 @@
       "disconnected": "leválasztva"
     },
     "banner": {
-      "see": "Láthatja, mi van bekötve.",
-      "seeAndRead": "Láthatja, mi van bekötve, és bármelyiket most újra beolvashatja.",
+      "see": "Láthatja, mi van összekapcsolva.",
+      "seeAndRead": "Láthatja, mi van összekapcsolva, és bármelyiket most újra beolvashatja.",
       "readAgainGroup": "Újrabeolvasás most",
       "readingOne": "Beolvasás: {label}…",
       "readAgain": "{label} újrabeolvasása most"
@@ -2343,7 +2348,7 @@
         "doneBoth": "Az oldala és a hozzá tartozó Instagram-fiók csatlakoztatva van"
       },
       "lede": "A ScaleX nem hozhatja létre Ön helyett: egyetlen alkalmazás sem hozhat létre oldalt vagy fiókot valaki más nevében. Ön hozza létre a Facebookon és az Instagramon, a ScaleX pedig a ténylapja alapján megadja, mit írjon be.",
-      "show": "A beállítási útmutató",
+      "show": "A beállítási útmutató megnyitása",
       "reading": "A ténylap beolvasása…",
       "failed": "Az útmutatót nem sikerült beolvasni. Töltse újra az oldalt.",
       "step1": {
@@ -2459,8 +2464,12 @@
       }
     },
     "panel": {
-      "label": "Kapcsolótábla",
-      "title": "Mi van bekötve",
+      "title": "Mi van összekapcsolva",
+      "connectAnother": "Másik platform összekapcsolása",
+      "social": {
+        "posts": "Közzéteszi, amit Ön jóváhagy.",
+        "postsAndReads": "Közzéteszi, amit Ön jóváhagy, és beolvassa, hogyan teljesítettek a bejegyzések."
+      },
       "legendOn": "be",
       "legendOff": "ki",
       "legendNever": "soha",
@@ -2478,7 +2487,7 @@
       "settings": "Beállítások",
       "connect": "Összekapcsolás",
       "past": "{label}: leválasztva. A hitelesítő adat törlődött; az általa létrehozott mért előzmények megmaradnak a profiljában.",
-      "foot": "A jelentésben a mért számok váltják fel a becsléseit, a becslései pedig megmaradnak az előzményei között. A Google Ads még nem érhető el: ehhez a ScaleX-nek előbb a Google saját jóváhagyására van szüksége, csak utána kapcsolódhat bármely fiók."
+      "foot": "A jelentésben a mért számok váltják fel a becsléseit, a becslései pedig megmaradnak az előzményei között."
     },
     "settings": {
       "access": "hozzáférés",
@@ -2491,7 +2500,6 @@
       "lastSync": "utolsó szinkronizálás",
       "never": "soha",
       "history": "előzmények",
-      "shopifyAllOrders": "A read_all_orders nélkül a Shopify csak az utolsó {days, plural, one {# nap} other {# nap}} adatait mutatja, a read_all_orders engedélyhez pedig a Shopify jóváhagyása kell.",
       "carts": "kosarak",
       "cartsRead": "Ugyanazzal a read_orders engedéllyel a befejezetlenül hagyott fizetéseket is beolvasom, a tartalmukkal együtt.",
       "cartsCustomers": "A read_customers engedéllyel minden kosár vásárlójának e-mail-címét és e-mail-marketing beállítását is beolvasom. A kosarak csak egy elkódolt másolatot őriznek meg. Azok a vásárlók, akiket a Shopify feliratkozottként tart nyilván, az e-mail-címükkel együtt kapcsolattartóvá válnak, és Ön törölheti őket.",
@@ -2591,20 +2599,16 @@
       },
       "shopify": {
         "s0": {
-          "why": "A rendelései, amelyekből a napi árbevétel, a rendelésszám és az eladott darabszám származik, valamint a befejezetlenül hagyott fizetések, a tartalmukkal együtt.",
+          "why": "A rendelései a napi árbevételhez, a rendelésszámhoz és az eladott darabszámhoz, valamint a befejezetlenül hagyott fizetések, a tartalmukkal együtt. A Shopify az utolsó {days, plural, one {# napot} other {# napot}} mutatja meg nekem.",
           "gives": "a rendelései"
         },
         "s1": {
-          "why": "A terméklistája, hogy minden termék párosítható legyen azzal, amit árul, továbbá hogy miből mennyi van készleten és mennyibe kerül Önnek, így rá tudok mutatni a nem fogyó készletre.",
+          "why": "A terméklistája a készlettel és a költséggel, hogy párosíthassam azzal, amit árul, és rámutathassak a nem fogyó készletre.",
           "gives": "a terméklistája"
         },
         "s2": {
-          "grant": "read_all_orders (nem kötelező, a Shopify jóváhagyása kell hozzá)",
-          "why": "A régebbi rendelései is: ezzel egy teljes évre visszamenőleg olvasom be őket. Enélkül a Shopify csak az utolsó {days, plural, one {# nap} other {# nap}} rendeléseit mutatja meg nekem."
-        },
-        "s3": {
           "grant": "read_customers (nem kötelező)",
-          "why": "Hogy ki hagyott befejezetlen fizetést, így egy kosár párosítható valakivel a kapcsolattartói listájáról. Csak a kosár vásárlójának e-mail-címét olvasom be, és azt, hogy feliratkozott-e az e-mail-marketingjére a Shopifyban. A kosarak az e-mail-cím elkódolt másolatát őrzik meg. Azokat a vásárlókat, akiket a Shopify feliratkozottként tart nyilván, az e-mail-címükkel együtt felveszem a kapcsolattartói közé, ahol Ön törölheti őket; a többiekből csak az elkódolt másolat marad. Enélkül egyetlen kosár sincs párosítva.",
+          "why": "Hogy ki hagyott befejezetlen fizetést, így a kosarat egy kapcsolattartóhoz párosíthatom. Csak az e-mail-címét olvasom be, és azt, hogy kap-e Öntől e-mail-marketinget. A feliratkozottak az e-mail-címükkel együtt a kapcsolattartói közé kerülnek, ahol törölheti őket. A többiekről csak az e-mail-cím elkódolt másolatát őrzöm meg.",
           "gives": "azok, akik félbehagyták a fizetést"
         }
       },
@@ -2673,10 +2677,10 @@
         "s3": "Hozza létre a kulcsot, és illessze be lent. A kulcs eleje <b>rk_test_</b> vagy <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "A Shopify <b>Dev Dashboard</b> felületén válassza a <b>Create app</b>, majd a <b>Start from Dev Dashboard</b> lehetőséget, és nevezze el az alkalmazást.",
-        "s2": "Az alkalmazás <b>Versions</b> lapján csak ezeket az Admin API-hatóköröket adja hozzá, majd adja ki a verziót:",
-        "s3": "Az alkalmazás <b>Home</b> oldalán válassza az <b>Install app</b> lehetőséget, és válassza ki a webshopját. Az alkalmazásnak és a webshopnak ugyanabban a Shopify-szervezetben kell lennie.",
-        "s4": "Az alkalmazás <b>Settings</b> oldaláról másolja ki a kliensazonosítót (client ID) és a titkos klienskulcsot (client secret), és adja meg őket lent a webshopja myshopify.com címével együtt."
+        "s1": "Nyissa meg a <link>dev.shopify.com/dashboard</link> oldalt a Shopify-fiókjával. Válassza a <b>Create app</b>, majd a <b>Start from Dev Dashboard</b> lehetőséget, adjon nevet az alkalmazásnak, és válassza a <b>Create</b> gombot.",
+        "s2": "A <b>Versions</b> oldalon a <b>Scopes</b> mezőben csak ezeket adja hozzá, majd válassza a <b>Release</b> gombot:",
+        "s3": "Válassza az <b>Install app</b> gombot, jelölje ki a webshopját, majd válassza az <b>Install</b> gombot.",
+        "s4": "Másolja a <b>Client ID</b> és a <b>Client secret</b> értékét a <b>Settings</b> oldalról az alábbi mezőkbe, és adja meg a webshopja .myshopify.com végű címét."
       },
       "woocommerce": {
         "s1": "A WordPressben nyissa meg a <b>WooCommerce</b> menüt, majd a <b>Settings</b>, <b>Advanced</b>, <b>REST API</b> pontot, és válassza az <b>Add key</b> lehetőséget.",
@@ -2777,6 +2781,56 @@
           "label": "Szolgáltatásfiók kulcsfájlja",
           "placeholder": "illessze be ide a teljes JSON-kulcsfájlt"
         }
+      }
+    },
+    "consent": {
+      "approval": "Az Ön jóváhagyása nélkül semmi nem jelenik meg, nem változik és nem megy ki.",
+      "full": "Minden részlet",
+      "may": {
+        "meta_publish": {
+          "a": "A ScaleX bejegyzéseket tehet közzé a Facebook-oldalán és az Instagram-fiókjában, és törölheti ezeket."
+        },
+        "meta_ads": {
+          "a": "A ScaleX hirdetéseket hozhat létre, szüneteltethet és indíthat újra, és módosíthatja a napi keretüket.",
+          "b": "A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz."
+        },
+        "shopify_write": {
+          "a": "A ScaleX csomagokat hozhat létre, árakat csökkenthet, és módosíthatja az oldalai szövegét.",
+          "b": "A ScaleX soha nem nyúl a pénztárhoz, a fizetésekhez, a rendelésekhez és az ügyfelekhez."
+        },
+        "instagram": {
+          "a": "A ScaleX bejegyzéseket tehet közzé az Instagram-fiókjában.",
+          "b": "A ScaleX ezeket nem tudja törölni. Csak Ön törölheti őket, az Instagram alkalmazásban."
+        },
+        "tiktok_posting": {
+          "a": "A ScaleX videókat tehet közzé a TikTok-fiókjában.",
+          "b": "A ScaleX ezeket nem tudja törölni. Csak Ön törölheti őket, a TikTok alkalmazásban."
+        },
+        "tiktok_ads": {
+          "a": "A ScaleX naponta egyszer beolvassa a kampányait.",
+          "b": "A ScaleX szüneteltethet vagy újraindíthat egy kampányt, vagy módosíthatja a napi keretét."
+        },
+        "google_ads": {
+          "a": "A ScaleX naponta egyszer beolvassa a kampányait.",
+          "b": "A ScaleX szüneteltethet vagy újraindíthat egy kampányt, vagy legfeljebb a felével módosíthatja a napi keretét."
+        },
+        "google": {
+          "a": "A ScaleX naponta egyszer beolvassa az értékeléseit.",
+          "b": "A ScaleX válaszolhat az értékelésekre, és módosíthatja a nyitvatartását."
+        },
+        "email": {
+          "a": "A ScaleX e-mailt küldhet a vállalkozása nevében azoknak az ügyfeleknek, akik ehhez hozzájárultak.",
+          "b": "Az elküldött e-mail nem hívható vissza."
+        }
+      },
+      "limit": {
+        "meta_publish": "A Facebook-bejelentkezés egyelőre csak a meghívott tesztelőknek működik, és a bejegyzéseket is csak ők látják.",
+        "meta_ads": "A Facebook-bejelentkezés egyelőre csak a meghívott tesztelőknek működik.",
+        "instagram": "Professzionális Instagram-fiók kell hozzá.",
+        "tiktok_posting": "Egyelőre a TikTok-fiókjának privátnak kell lennie, és a bejegyzéseket csak Ön látja.",
+        "tiktok_ads": "A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
+        "google_ads": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja.",
+        "google": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja."
       }
     },
     "write": {
@@ -2961,7 +3015,7 @@
         "owner_only": "Írási hozzáférést csak tulajdonos adhat meg vagy vonhat vissza. Semmi sem lett elküldve a Metának.",
         "unavailable": "A Facebookos bejelentkezés még nem érhető el. Használja helyette a saját Meta-alkalmazását.",
         "provider": "Ez nem olyan Meta-összekapcsolás, amelyet a ScaleX kínál.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "Ez a Meta-összekapcsolás már létezik. Előbb válassza le.",
         "start_again": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Facebookos bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
@@ -3118,7 +3172,7 @@
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a Google-t.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a Google-nak.",
         "unavailable": "Az értékelések Google-ból való olvasása még nincs beállítva.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A Google Cégprofil már össze van kapcsolva. Egy másik összekapcsolásához előbb vonja vissza.",
         "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Google-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
@@ -3306,7 +3360,7 @@
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a TikTokot.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a TikToknak.",
         "unavailable": "A TikTok-közzététel még nincs beállítva.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A TikTok-közzététel már össze van kapcsolva. Egy másik fiók összekapcsolásához előbb vonja vissza.",
         "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a TikTok-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
@@ -3380,7 +3434,7 @@
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a TikTokot.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a TikToknak.",
         "unavailable": "A TikTok Ads még nincs beállítva.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "A TikTok már össze van kapcsolva. Az újbóli összekapcsoláshoz előbb vonja vissza.",
         "start_again": "Ez a TikTok-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a TikTok-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
@@ -3436,7 +3490,7 @@
         "start_here": "Indítsa a Google-bejelentkezést a ScaleX Összekapcsolt platformok oldaláról, az ott található gombbal. Semmi sem lett elküldve a Google-nak.",
         "signed_out": "A ScaleX-be való bejelentkezés után kapcsolja össze újra a Google-t.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve a Google-nak.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "start_again": "Ez a Google-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt a Google-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
         "google_error": "A Google-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva.",
@@ -3502,7 +3556,7 @@
         "signed_out": "Előbb a ScaleX-be kell bejelentkeznie, utána újra az Instagrammal.",
         "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve az Instagramnak.",
         "unavailable": "Az Instagram-bejelentkezés még nincs beállítva.",
-        "phrase": "A megerősítő kifejezés nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
+        "phrase": "A megerősítő szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd kezdje újra.",
         "already_connected": "Az Instagram-bejelentkezés már megtörtént. Másik fiók használatához előbb válassza le.",
         "start_again": "Ez az Instagram-bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "foreign": "Ezt az Instagram-bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
@@ -4131,7 +4185,7 @@
       },
       "range": "{low} és {high} között",
       "steps": {
-        "title": "{count, plural, one {Egy dolog kell hozzá} other {# dolog kell hozzá}}",
+        "title": "{count, plural, one {Egy dolog hiányzik} other {# dolog hiányzik}}",
         "shopper": {
           "title": "Engedje, hogy Lex lássa, ki hagyta ott a kosarat",
           "body": "Az összekapcsolt áruháza még nem adja át Lexnek a vásárlók adatait, így Lex látja, hogy ott maradt egy kosár, de azt nem, hogy kié. Engedélyezze az összekapcsolásnál.",
@@ -4181,7 +4235,7 @@
       "metaBuffer": "Ahhoz mérve, amennyinél kevesebbet nem szeretne a számlán",
       "metaZero": "Nincs megadott tartalék: üres számlához mérve",
       "none": "Az óvatos végen (lassú eladások, lassú kifizetések) is minden héten a vonal felett marad az egyenleg.",
-      "reading": "Ez a számai alapján készült olvasat, amely bekerül a Figyelés naplójába és a heti összefoglalóba. Semmit nem javasolok és semmit nem teszek miatta.",
+      "reading": "Ez a Figyelés naplójában és a heti összefoglalóban is szerepel. Semmit nem javasolok és semmit nem teszek miatta.",
       "askBuffer": "<link>Mondja meg, legalább mennyit szeretne a számlán tartani</link>, és inkább azt a vonalat rajzolom meg."
     },
     "weeks": {
@@ -4231,7 +4285,7 @@
       "assumedByName": "Feltételezve, néven nevezve",
       "leftOut": "Kihagyva",
       "sharpen": "Pontosabbá tenné",
-      "yours": "Itt semmi sem iparági átlag: minden szám az Öné, mért vagy megadott, vagy fent feltételezettként megnevezett."
+      "yours": "Minden szám az Öné, mért vagy megadott, vagy fent feltételezettként megnevezett. Egyik sem iparági átlag."
     },
     "view": {
       "today": "Ma",
@@ -4920,7 +4974,7 @@
       "start": "<link>Kezdje az interjúval</link>."
     },
     "failed": {
-      "title": "Az értékesítési tölcsére nem töltődött be.",
+      "title": "Az üzletei nem töltődtek be.",
       "body": "Hiba történt a mi oldalunkon. Frissítse az oldalt az újrapróbáláshoz."
     },
     "consumer": {
@@ -5054,7 +5108,7 @@
     "import": {
       "label": "Importálás",
       "foot": "Az oszlopok, amelyeket beolvasok: {columns}.",
-      "lede": "Egy üzleteket tartalmazó fájl embereket is hoz magával, ezért úgy kerül be, mint egy ügyféllista: Ön megadja, mihez és hogyan járultak hozzá a benne szereplők, és ez a nyilatkozat minden általa felvett kapcsolattartóhoz rögzítésre kerül. A már meglévő kapcsolattartói megtartják a hozzájárulásukat; a törölt vagy leiratkozott címeket elutasítom.",
+      "lede": "Adja meg, mihez és hogyan járultak hozzá a fájlban szereplő emberek: ezt minden újonnan felvett kapcsolattartónál rögzítjük. A már meglévő kapcsolattartói megtartják a hozzájárulásukat; a törölt vagy leiratkozott címeket elutasítom.",
       "done": "{count, plural, one {# üzlet} other {# üzlet}} importálva.",
       "left": "{count, plural, one {# sor kimaradt} other {# sor kimaradt}}.",
       "paste": "Illessze be a fájlt (CSV)",
@@ -5110,7 +5164,7 @@
     "meta": {
       "title": "Értékelések · ScaleX"
     },
-    "foot": "A ScaleX soha nem tesz közzé választ, és soha nem jelentkezik be az értékelési oldalaira. A Google-értékeléseit csak akkor olvassa, ha összekapcsolja a Google Cégprofilt, és akkor is csak olvassa őket. Az értékelő nevét egy évig őrizzük, és bármelyik értékelést azonnal eltávolíthatja.",
+    "foot": "A ScaleX soha nem jelentkezik be az értékelési oldalaira. A Google-értékeléseit csak akkor olvassa, ha összekapcsolja a Google Cégprofilt, és csak akkor tesz közzé ott választ, ha a pontos szövegét Ön jóváhagyta. Az értékelő nevét egy évig őrizzük, és bármelyik értékelést azonnal eltávolíthatja.",
     "stars": {
       "none": "Nincs csillag",
       "of": "{stars} / {max}"
@@ -5253,6 +5307,21 @@
       "aria": "Szimulátor",
       "campaigns": "Kampányok",
       "pricing": "Árazás: mi lenne, ha…"
+    },
+    "start": {
+      "heading": "Így készíthet és próbálhat ki egy tervet",
+      "line": "Próbáljon ki egy kampányt a saját számaival, mielőtt bármit költene rá.",
+      "s1": "Válasszon legalább {min}, legfeljebb {max} lehetőséget az összehasonlításhoz: e-mailt, hirdetési keretet vagy tartalomnaptárt.",
+      "s2": "Nézze meg, mit hozhat valószínűleg mindegyik {days} nap alatt, és mi a legrosszabb eset.",
+      "s3": "Nyomja meg az „Ezt javaslom” gombot annál, amelyiket szeretné. Átkerül az „Önre vár” listába, és az Ön jóváhagyása nélkül semmi sem indul el.",
+      "missing": "A teljes válaszhoz még hiányzik:",
+      "fact": {
+        "margin": "a bruttó árrése",
+        "revenue": "a havi árbevétele",
+        "orders": "a havi rendeléseinek száma",
+        "customers": "az ügyféllistája",
+        "channel": "egy közösségimédia-csatorna, amelyen posztol"
+      }
     },
     "loading": "A számai beolvasása…",
     "signedOut": {
@@ -5533,7 +5602,7 @@
       "title": "{name}: várhatóan visszajövő pénz, minden feláldozott pénzegységre",
       "meta": "Elöl az, ami a legtöbb pénzt hozza vissza, levonva, amiről lemond",
       "cantPropose": "Ezt nem tudom javasolni: {why}.",
-      "blocked": "Az Ön egyik szabálya letiltotta ezt: {option}, így letiltva áll a sorában, ahol láthatja, mit döntöttem úgy, hogy nem javaslok."
+      "blocked": "Az Ön egyik szabálya letiltotta ezt: {option}. A várólistáján megnézheti."
     },
     "import": {
       "label": "Nincs összekapcsolt webshop? Egy készletleltár is megfelel",
@@ -5895,7 +5964,7 @@
     "none": {
       "title": "Még nincs döntés.",
       "sheetTitle": "Készen áll a döntésre.",
-      "copy": "Egyetlen rögzített szabály olvassa el a válaszait, és választ: azonnali cselekvés vagy előbb figyelés. Pontosan látni fogja, mi döntött.",
+      "copy": "A válaszai döntik el, hogy Lex azonnal cselekszik, vagy előbb figyel. Pontosan látni fogja, miért.",
       "decide": "Döntés most"
     },
     "deferred": {
@@ -5959,7 +6028,7 @@
       "title": "Mindig igaz, figyeléskor és utána is",
       "yes": "Semmi sem fut az Ön igenje nélkül, hacsak nem engedte Lexnek, hogy keretek között önállóan cselekedjen itt: <link>Mit tehet Lex</link>. A megválaszolatlan javaslat lejár; magától soha nem fut le.",
       "stop": "A <b>Minden leállítása</b>, minden képernyő jobb felső sarkában, egyszerre mindent leállít.",
-      "limits": "Az Ön által megadott korlátok mindig érvényesek. Egy javaslatot, amely megsértene egyet, Lex visszatart, és sosem mutatja úgy, mintha rendben lenne."
+      "limits": "Az Ön által megadott korlátok mindig érvényesek. Egy javaslatot, amely megsértene egyet, Lex visszatart."
     }
   },
   "content": {
@@ -5971,7 +6040,7 @@
     "signedOut": {
       "eyebrow": "tartalom",
       "title": "Kezdje az interjúval.",
-      "body": "A tartalmat a profilja alapján tervezem: csatornák, célok, ajánlatok. Tizenkét kérdés, és már lesz miből valódi tervet készíteni.",
+      "body": "A bejegyzéseit az Ön válaszai alapján tervezzük meg. Tizenkét kérdéssel kezdődik.",
       "cta": "Kezdés"
     },
     "aside": "A tartalmi célok módosítása",
@@ -6122,7 +6191,7 @@
       "goal": "Cél: {goal}",
       "goalUnknown": "egy Ön által kitűzött cél",
       "fact": "A profiljából: {fact}",
-      "unnamed": "egy adat"
+      "unnamed": "egy tény"
     },
     "withdraw": {
       "confirm": "Visszavonja? Ez törli a bejegyzést innen: {platform}. A nyilvántartásban itt marad; a bejegyzés nem állítható vissza.",
@@ -6143,8 +6212,8 @@
     },
     "goals": {
       "label": "Célok",
-      "title": "Mit szolgál a tartalom",
-      "empty": "Mire valók a bejegyzései? Adjon meg egy célt, vagy fogadja el Lex ötletét. Minden bejegyzés megnevezi a célját.",
+      "title": "Mire valók a bejegyzései",
+      "empty": "Adjon meg egy célt, vagy fogadja el Lex ötletét.",
       "horizon": "{months, plural, one {# hónap} other {# hónap}}",
       "target": "célérték: {value}",
       "inputLabel": "Egy cél, saját szavaival",
@@ -6154,7 +6223,7 @@
     "propose": {
       "label": "Javaslat",
       "title": "Semmi sem készül el az Ön jóváhagyása nélkül",
-      "watching": "Még nem: a vállalkozást figyelem, a figyelés vége: {day}, és addig nem javaslok semmit. A fenti céljai akkor is meghatározzák, mit fogok javasolni.",
+      "watching": "Még nem: a vállalkozást figyelem, a figyelés vége: {day}, és addig nem javaslok semmit.",
       "calendar": "Tartalomnaptár javaslata",
       "calendarDone": "A naptár a jóváhagyási várólistáján van.",
       "shotlist": "Felvételi lista javaslata",
@@ -6429,7 +6498,7 @@
       "country": "{count, plural, one {# országot nem ismertem fel; ismeretlenként maradt.} other {# országot nem ismertem fel; ismeretlenként maradtak.}}",
       "label": "Importálás",
       "title": "Hozza be az ügyféllistáját",
-      "prose": "Illesszen be egy CSV-t a pénztárgépéből, foglalási rendszeréből, webáruházából vagy táblázatából. Az értelmezett oszlopok: email, name, phone, country (hogy minden ügyfélre a saját e-mail-szabályai vonatkozzanak), valamint (az életciklushoz) last order date, order count, total spent. Ön adja meg, mihez és hogyan járultak hozzá ezek a kapcsolattartók; ez a nyilatkozat minden sorra rákerül.",
+      "prose": "Illesszen be egy CSV-t a pénztárgépéből, foglalási rendszeréből, webáruházából vagy táblázatából. A lehetséges oszlopok: email, name, phone, country (hogy minden ügyfélre a saját e-mail-szabályai vonatkozzanak), last order date, order count, total spent. Adja meg, mihez és hogyan járultak hozzá ezek az emberek: ezt mindegyiküknél rögzítjük.",
       "csv": "A CSV",
       "status": "Mihez járultak hozzá",
       "option": {
@@ -6488,7 +6557,7 @@
     },
     "segments": {
       "label": "Szegmensek",
-      "title": "Számítás, levezetéssel",
+      "title": "Ügyfélcsoportok",
       "segment": "Szegmens",
       "inIt": "Létszám",
       "emailable": "Kaphat e-mailt",
@@ -6496,7 +6565,7 @@
       "hide": "Elrejtés",
       "why": "Miért",
       "propose": "Visszacsábító és köszönő e-mail javaslata",
-      "proposed": "{count, plural, one {# javaslat a jóváhagyási várólistán.} other {# javaslat a jóváhagyási várólistán.}} A jóváhagyással még semmi sem megy ki. A küldés saját hozzájárulás-ellenőrzéssel történik.",
+      "proposed": "{count, plural, one {# javaslat a jóváhagyási várólistán.} other {# javaslat a jóváhagyási várólistán.}} A jóváhagyással még semmi sem megy ki. Küldés előtt a hozzájárulást újra ellenőrizzük.",
       "nothing": "Nincs mit javasolni.",
       "queue": "A várólista megnyitása"
     },
@@ -6628,7 +6697,7 @@
       "voice": "Az Ön szavai",
       "post": "Az Ön bejegyzése",
       "competitor": "Versenytárs",
-      "ad": "Szakmabeli hirdetés",
+      "ad": "Hirdetés a szakmájából",
       "trend": "Trend",
       "cited": "{source} ({numbers})"
     },
@@ -6677,7 +6746,7 @@
       },
       "why": {
         "country": "Nem tudom, melyik országban van a vállalkozás, és a Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Adja meg az országát a ténylapon, és utánanézek.",
-        "outside": "A Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Máshol csak a politikai és közéleti hirdetéseket, ezért a szakmájáról nincs mit beolvasnom.",
+        "outside": "A Meta Hirdetéstára a vállalkozások hétköznapi hirdetései közül csak az EU-ban vagy az Egyesült Királyságban megjelenteket mutatja. Máshol csak a politikai és közéleti hirdetéseket, ezért a szakmájáról nincs mit beolvasnom.",
         "nothing": "Még nincs mire keresnem: írjon be egy szót, amelyet a szakmája hirdetései használnának, vagy adjon meg egy versenytársat.",
         "cooldown": "Az elmúlt egy napban már beolvastam Önnek a Hirdetéstárat; új beolvasás naponta egyszer lehetséges.",
         "running": "Ennek a vállalkozásnak a Hirdetéstár-beolvasása már folyamatban van.",
@@ -6792,7 +6861,7 @@
       "title": "Még nincs felvétel? Három MI-jelölt",
       "titleOff": "MI-videó",
       "realFirst": "Elsőként a valódi felvétel. Ez a tartalékmegoldás egy ebből a tervből készült felvételi listához, amelyhez még nincs felvétel. Amit elküldünk, az a profilja tényeiből és a tervből épül fel, soha nem bárki által begépelt szavakból, és minden klip a megszületése pillanatától MI által generáltként van jelölve.",
-      "off": "Az MI-videó még nincs bekapcsolva. Vegye fel saját maga: úgyis a valódi felvétel az első.",
+      "off": "Az MI-videó még nincs bekapcsolva. Egyelőre vegye fel saját maga.",
       "month": "Ebben a hónapban {spent} ment el MI-videóra, a keret {cap}.",
       "propose": "Három MI-videó javaslata (kb. {cost})",
       "proposing": "Javaslat készül…",
@@ -7121,6 +7190,8 @@
       "speed": "Sebesség telefonon",
       "notMeasured": "Még nincs ellenőrizve",
       "notMeasuredLine": "Indítsa el az ellenőrzést, hogy lássa, milyen az oldala egy ügyfélnek.",
+      "noSpeed": "Nincs megmérve",
+      "noSpeedLine": "A legutóbbi ellenőrzés nem tudta megmérni a sebességet.",
       "slow": "Lassú",
       "slowLine": "{page} {value} alatt jelenik meg. A jó érték {good} alatt van.",
       "mayCost": "Ennyibe kerülhet: {range}",
@@ -7251,7 +7322,7 @@
     "signedOut": {
       "eyebrow": "támogatás",
       "title": "Kezdje az interjúval.",
-      "body": "Az ügyfélasszisztens azokból a tényekből válaszol, amelyeket Ön az interjúban megad, és a nyilvánosság számára jóváhagy. Tizenkét kérdés, és már lesz mit közzétenni.",
+      "body": "Az asszisztens azokból a tényekből válaszol az ügyfeleinek, amelyeket Ön az interjúban megad, és a nyilvánosság számára jóváhagy. Kezdésként válaszoljon az első tizenkét kérdésre.",
       "begin": "Kezdés"
     },
     "headline": {
@@ -7262,14 +7333,14 @@
     "testWidget": "A widget kipróbálása",
     "failed": "ez nem sikerült",
     "faq": {
-      "tooFew": "{count, plural, one {Csak # nyitott kérdés van: még nincs mit csoportosítani. Ha hárman kérdezik ugyanazt, abból lesz gyakori kérdés.} other {Csak # nyitott kérdés van: még nincs mit csoportosítani. Ha hárman kérdezik ugyanazt, abból lesz gyakori kérdés.}}",
+      "tooFew": "{count, plural, one {Még csak # nyitott kérdés van. Ha hárman kérdezik ugyanazt, abból lesz gyakori kérdés.} other {Még csak # nyitott kérdés van. Ha hárman kérdezik ugyanazt, abból lesz gyakori kérdés.}}",
       "proposed": "Csoportosítva. A már megadott válaszai a jóváhagyási várólistáján vannak; a többit felsoroltam, hogy megválaszolja.",
       "none": "Csoportosítva: még nem kérdezte ugyanazt három ember.",
       "unanswered": "Csoportosítva. Ezekre még senki sem válaszolt. Válaszoljon egyre a saját beszélgetésében, majd csoportosítson újra."
     },
     "convos": {
       "label": "Jegyek · {tickets} · beszélgetések · {conversations}",
-      "empty": "Még nincs üzenet. A weboldala csevegőjéből érkező kérdések és a támogatási címére küldött e-mailek ide érkeznek, és ami Önre vár, meg van jelölve.",
+      "empty": "Még nincs üzenet. A weboldala csevegőjéből érkező kérdések és a támogatási címére küldött e-mailek ide érkeznek.",
       "messages": "{count, plural, one {{n} üzenet} other {{n} üzenet}} · {when}"
     },
     "waitingTitle": "{count, plural, =0 {Senki sem vár Önre} one {# fő vár Önre} other {# fő vár Önre}}",
@@ -7397,10 +7468,10 @@
       "title": "Asszisztens, amely megmondja, hogy asszisztens",
       "paste": "Illessze be ezt az egy sort a weboldalába. A látogatók egy olyan asszisztenst látnak, amely automatikusként mutatkozik be, csak a fenti jóváhagyott listából válaszol, és abban a pillanatban átadja Önnek a beszélgetést, amint embert kérnek.",
       "rotate": "A kulcs cseréje",
-      "keyPublic": "A kulcs szándékosan nyilvános. Csak azt mondja meg, melyik vállalkozáshoz tartozik egy beszélgetés. Nem bejelentkezési adat.",
+      "keyPublic": "Ez a kulcs nyilvános lehet. Csak azt mondja meg, melyik vállalkozáshoz tartozik egy beszélgetés. Nem bejelentkezési adat.",
       "notEnabled": "Még nincs bekapcsolva. A bekapcsolás létrehozza a widget nyilvános kulcsát; senkinek sem mond semmit, amíg Ön jóváhagyást nem ad a válaszokra.",
       "enable": "Az asszisztens bekapcsolása",
-      "foot": "Az asszisztens a jóváhagyott válaszokat olvassa, és semmi mást: nem a profilját, nem a számait, nem az összekapcsolt fiókjait, és semmit sem tud megváltoztatni."
+      "foot": "Az asszisztens csak a jóváhagyott válaszokat olvassa. A profilját, a számait és az összekapcsolt fiókjait nem látja, és semmit sem tud megváltoztatni."
     },
     "inbox": {
       "label": "Ügyféltámogatási e-mail",
@@ -7418,7 +7489,7 @@
       "hours": "óra",
       "save": "Mentés",
       "clear": "Törlés",
-      "fine": "Naptári órák, nem munkaórák. Minden várakozó jegy mutatja, hogyan áll ehhez képest. A csevegés csak akkor közli ezt az időt az ügyféllel, ha Ön megadta; különben semmit sem ígér.",
+      "fine": "Naptári órák, nem munkaórák. A csevegés csak akkor közli ezt az időt az ügyfelekkel, ha Ön megadja.",
       "setAt": "Beállítva: {when}.",
       "notify": "Kérek e-mailt a bejelentkezési címemre, ha egy ügyfél e-mailt ír (legfeljebb óránként egyet, és csak ha az e-mail be van állítva)"
     },
@@ -7485,7 +7556,7 @@
       "goSupport": "Ugrás a támogatáshoz",
       "pretend": "egy kitalált ügyféloldal · a widget a jobb alsó sarokban van",
       "seesLabel": "amit egy látogató lát",
-      "body": "Ez az oldal az Ön weboldalát helyettesíti. A sarokban lévő gomb a valódi widget, ugyanazzal a szkripttel betöltve, és ugyanazzal a nyilvános végponttal beszél, amelyet egy ügyfél használna. Kérdezzen tőle valamit, amit jóváhagyott, valamit, amit nem, majd kérjen embert. Mindegyiknek úgy kell viselkednie, ahogy a <link>Támogatás képernyőn</link> ígérjük."
+      "body": "A sarokban lévő gomb a valódi asszisztens, ahogy az ügyfelei látni fogják. Kérdezzen valamit, amit jóváhagyott, valamit, amit nem, majd kérjen embert. A válaszait a <link>Támogatás képernyőn</link> módosíthatja."
     },
     "phone": {
       "label": "Telefonvonal",
@@ -7561,7 +7632,7 @@
       "byStanding": "Jegyek állapot szerint",
       "awaiting": "Az Ön válaszára vár",
       "waiting": "Az Ön válaszára vár, a legrégebben várakozó elöl",
-      "waitingTop": "A {shown} legrégebben várakozó a(z) {total} közül",
+      "waitingTop": "A legrégebben várakozók: {total} közül {shown}",
       "clusters": "Az ügyfelek kérdései, a kérdezők száma szerint"
     }
   },
@@ -7666,7 +7737,7 @@
     "loading": "A heti lefedettség beolvasása…",
     "off": {
       "title": "A csapatmodul ki van kapcsolva.",
-      "body": "Kikapcsolva marad, amíg be nem kapcsolja a <link>Beállítások</link> Modulok részében. Bekapcsolva megmutatja, mikor kell a héten több ember, és mikor van több a szükségesnél, szerepkör és óra szerint, de személyekről soha semmit."
+      "body": "Kapcsolja be a <link>Beállítások</link> Modulok részében, hogy lássa, mikor kell több vagy kevesebb ember, szerepkör és óra szerint. Személyekről soha nem mond semmit."
     },
     "how": "Hogyan működik",
     "why": "Miért?"
@@ -7675,7 +7746,7 @@
     "label": "Személyek",
     "title": "Minden személy saját számai",
     "ownerOnly": "Csak Ön látja, tulajdonosként",
-    "intro": "Amit a foglalási rendszere az egyes személyeknél rögzített, ugyanarra a négy hétre, mint a vállalkozás saját számai. Tények a munkáról, csak Önnek mutatva: a személyek név szerint szerepelnek, és semmi sem válik itt soha egy személyről szóló javaslattá.",
+    "intro": "Amit a foglalási rendszere az egyes személyeknél rögzített, ugyanarra a négy hétre, mint a vállalkozás saját számai.",
     "basis": "Forrás: {source} · {from} - {to} · {count, plural, one {# időpont} other {# időpont}} személlyel",
     "source": {
       "square": "Square-időpontok",
@@ -7735,7 +7806,7 @@
     "loading": "Annak beolvasása, ki tartozik a csapathoz…",
     "signedOut": {
       "title": "Előbb regisztráljon.",
-      "body": "A csapat Önnel kezdődik: miután bejelentkezett, meghívhatja ide azokat, akikkel együtt dolgozik."
+      "body": "Miután bejelentkezett, itt meghívhatja a csapatát."
     },
     "failed": "Valami hiba történt nálunk. Frissítse az oldalt, és próbálja újra.",
     "failedTry": "Ez nem sikerült. Próbálja újra.",
@@ -7790,7 +7861,7 @@
     },
     "another": {
       "title": "Több vállalkozást vezet?",
-      "body": "Adjon hozzá egy másik vállalkozást ugyanazzal az e-mail-címmel. Mindegyiknek saját interjúja, saját csapata és saját számlája van; a menüben válthat közöttük.",
+      "body": "Minden vállalkozásnak saját interjúja, csapata és számlája van, ugyanazzal az e-mail-címmel. A menüben válthat közöttük.",
       "add": "Másik vállalkozás hozzáadása"
     }
   },
@@ -10636,7 +10707,7 @@
         "startAgain": "Ez a Facebookos bejelentkezés lejárt, vagy már felhasználták. Kezdje újra az Összekapcsolt platformok oldalról.",
         "noPending": "Nincs függőben lévő Facebookos bejelentkezés, vagy lejárt. Jelentkezzen be újra a Facebookkal.",
         "foreign": "Ezt a Facebookos bejelentkezést egy másik ScaleX-fiókból indították. Jelentkezzen be abba a fiókba a ScaleX-ben, vagy kezdje újra.",
-        "phraseNoMatch": "A megerősítő kifejezés nem egyezett. Kezdje újra.",
+        "phraseNoMatch": "A megerősítő szó nem egyezett. Kezdje újra.",
         "typePhrase": "A megerősítéshez írja be: „{phrase}”. A Meta semmit sem kapott.",
         "notOffered": "Ez nem olyan Meta-összekapcsolás, amelyet a ScaleX kínál.",
         "unavailable": "A Facebookos bejelentkezés még nem érhető el. Használja helyette a saját Meta-alkalmazását.",
@@ -10679,13 +10750,18 @@
         "squarePerms": "{provider}: a Square nem tudta megerősíteni a token engedélyeit",
         "squareNoLocations": "{provider}: a fióknak nincsenek beolvasható helyszínei",
         "shopifyAllNeeded": "{provider}: a bolt címe, a client ID és a client secret is szükséges",
-        "shopifyAddress": "{provider}: a bolt címe a bolt myshopify.com-os címe legyen, például your-store.myshopify.com",
+        "shopifyAddress": "{provider}: a webshop .myshopify.com végű címét adja meg. A Shopifyban a Beállítások, majd a Domainek alatt találja",
         "shopifyBothNeeded": "{provider}: a client ID és a client secret is szükséges",
-        "shopifyRejected": "{provider}: ezeket a hitelesítő adatokat nem fogadta el. Ellenőrizze a client ID-t és a secretet, és hogy az alkalmazás telepítve van-e ebben a boltban",
-        "shopifyStopped": "{provider}: a bolt már nem fogadja el ennek az alkalmazásnak a tokenjét",
-        "shopifyMissing": "{provider}: az alkalmazásból hiányzik egy szükséges olvasási engedély",
+        "shopifyRejected": "{provider}: a client ID-t vagy a client secretet nem fogadta el. Másolja ki újra mindkettőt az alkalmazás Settings oldaláról a Dev Dashboardon",
+        "shopifyUnknownApp": "{provider}: nincs alkalmazás ezzel a client ID-val. Másolja ki újra a client ID-t az alkalmazás Settings oldaláról a Dev Dashboardon",
+        "shopifyNotInstalled": "{provider}: az alkalmazás nincs telepítve ebben a webshopban. Nyissa meg a Dev Dashboardon, válassza az Install app gombot, majd ezt a webshopot",
+        "shopifyOtherOrg": "{provider}: az alkalmazás és a webshop más-más Shopify-szervezetben van. Abban a szervezetben hozza létre az alkalmazást, amelyikben a webshopja van",
+        "shopifyNoStore": "{provider}: ezen a címen nincs webshop. A Shopifyban a Beállítások, majd a Domainek alatt másolja ki a .myshopify.com végű címet",
+        "shopifyStopped": "{provider}: a webshop már nem fogadja el az alkalmazást. Telepítse újra a Dev Dashboardról, majd kapcsolja össze újra",
+        "shopifyMissing": "{provider}: az alkalmazásnak hiányzik egy engedélye. A Versions oldalon a Scopes mezőben adja hozzá a read_orders és a read_products engedélyt, válassza a Release gombot, majd hagyja jóvá a módosítást a Shopifyban",
         "shopifyScopesUnread": "{provider}: nem sikerült beolvasni az alkalmazás megadott engedélyeit",
-        "shopifyNeeds": "{provider}: az alkalmazásnak erre van szüksége: {missing}. Adja hozzá az alkalmazás Dev Dashboard-os verziójában, adja ki a verziót, és kapcsolja össze újra",
+        "shopifyNeeds": "{provider}: az alkalmazásnak erre van szüksége: {missing}. A Versions oldalon adja hozzá a Scopes mezőben, válassza a Release gombot, hagyja jóvá a módosítást a Shopifyban, majd kapcsolja össze újra",
+        "shopifyExtra": "{provider}: az alkalmazás többet tehet, mint amit a ScaleX megenged. A Versions oldalon a Scopes mezőből törölje ezt: {extra}, válassza a Release gombot, majd kapcsolja össze újra",
         "wooAllNeeded": "{provider}: a bolt címe, a consumer key és a consumer secret is szükséges",
         "wooFullAddress": "{provider}: a bolt címe teljes cím legyen, például https://your-store.com",
         "wooHttps": "{provider}: a bolt címének https:// előtaggal kell kezdődnie",
@@ -11306,7 +11382,7 @@
       "net": "A ScaleX díja után"
     },
     "plainTitle": "{month}: amit a ScaleX tett Önért",
-    "lede": "Amit Lex megváltoztatott, mennyit értek bizonyítottan ezek a változtatások, mennyibe került a ScaleX, és milyen problémákat talált. A pénz itt csak akkor számít, ha egy változtatás eredményét már megmérték.",
+    "lede": "Mit változtatott Lex, mennyit ért, mennyibe került a ScaleX, és milyen problémák derültek ki. A pénz itt csak akkor számít, ha egy változtatás eredményét már megmérték.",
     "month": {
       "title": "Ebben a hónapban",
       "did": "Lex változtatásai",
@@ -11317,7 +11393,7 @@
       "feeNone": "Semmit",
       "net": "Érték a ScaleX díja után",
       "note": "A pénz itt csak akkor számít, ha egy változtatás eredményét már megmérték.",
-      "noteWatching": "Lex még az első figyelési heteiben jár, így még nem változtatott semmin. Ezért áll itt még minden nullán.",
+      "noteWatching": "Lex még az első figyelési heteiben jár, így még nem változtatott semmin.",
       "waitingValue": "{count, plural, =0 {Egy sem} one {#} other {#}}",
       "didValue": "{count, plural, =0 {Még egy sem} one {#} other {#}}{undone, plural, =0 {} one { (# visszavonva)} other { (# visszavonva)}}"
     },
@@ -11995,7 +12071,7 @@
     "noSession": "Ehhez előbb bejelentkezés kell a ScaleX-be, azzal a címmel, amelyet az irodájában használ.",
     "create": {
       "title": "Az irodája beállítása",
-      "intro": "Egy iroda az ügyfelei vállalkozásai fölött áll. Egy vállalkozáshoz csak akkor fér hozzá, ha a tulajdonosa megbízást ad az irodájának.",
+      "intro": "Egy ügyfél vállalkozását csak akkor nyithatja meg, ha a tulajdonosa megbízást ad az irodájának.",
       "name": "Az iroda neve",
       "country": "Ország",
       "type": "Milyen iroda",
@@ -12768,18 +12844,14 @@
     "meta": {
       "title": "Növekedés · ScaleX"
     },
-    "title": "Szerezzen új ügyfeleket, és tartsa meg a meglévőket.",
-    "lede": "Minden eszköz előkészíti Önnek a munkát. Semmi sem jelenik meg, megy ki vagy változik az Ön jóváhagyása nélkül.",
+    "title": "Szerezzen több ügyfelet.",
+    "lede": "Itt minden eszköz előkészíti a munkát. Önnek csak jóváhagynia kell.",
     "how": "Hogyan működik",
     "waiting": "{count, plural, one {# vár Önre} other {# vár Önre}}",
     "unanswered": "{count, plural, one {# választ vár} other {# választ vár}}",
-    "half": {
-      "bring": "Ügyfélszerzés",
-      "keep": "Ügyfelek megtartása"
-    },
     "tools": {
       "posts": {
-        "line": "Lex megtervezi a közösségimédia-bejegyzéseit a következő hetekre, és mindegyiket megírja. Semmi sem megy ki az Ön jóváhagyása nélkül.",
+        "line": "Lex megtervezi a bejegyzéseit a következő hetekre, és mindegyiket megírja.",
         "go": "Bejegyzések tervezése",
         "s1": "Mondja el, mi a célja a bejegyzéseinek",
         "s2": "Ön jóváhagyja a Lex által javasolt tervet",
@@ -12793,7 +12865,7 @@
         "s3": "Vegye fel a felvételi lap szerint"
       },
       "site": {
-        "line": "Lex úgy nézi át a weboldalát, ahogy egy ügyfél látja, és világosabb szavakat javasol. Minden módosítást lát, mielőtt élesbe kerül.",
+        "line": "Lex úgy nézi át a weboldalát, ahogy egy ügyfél látja, és világosabb szavakat javasol.",
         "go": "Weboldalam ellenőrzése",
         "s1": "Lex ellenőrzi a sebességet, a mobilt és a vásárlás útját",
         "s2": "Lex világosabb szavakat javasol",
@@ -12808,7 +12880,7 @@
         "go2": "Ár kipróbálása"
       },
       "customers": {
-        "line": "Mindenki, aki vásárolt Öntől, csoportokba rendezve, hogy a megfelelő e-mail a megfelelő emberekhez jusson.",
+        "line": "Mindenki, aki vásárolt Öntől, csoportokba rendezve. Azoknak írhat e-mailt, akik ebbe beleegyeztek.",
         "go": "Listám megnyitása",
         "s1": "Hozza be a listáját, és adja meg, ki mit fogadott el",
         "s2": "Lex a vásárlásaik alapján csoportokba rendezi őket",

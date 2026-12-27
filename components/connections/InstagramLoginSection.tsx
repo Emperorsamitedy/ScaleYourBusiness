@@ -6,12 +6,13 @@
 // Its own card under write access, beside Meta publishing: what ScaleX may
 // post (the registry's consent lines, verbatim), that Instagram doesn't let
 // ScaleX delete a post made this way, what has to be in place, a typed
-// phrase before sending the owner to Instagram's own sign-in, and disconnect
-// in one confirmed click. The phrase
-// stays English; the consent lines are said in the reader's language, with
+// word before sending the owner to Instagram's own sign-in, and disconnect
+// in one confirmed click. The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -95,7 +96,7 @@ export function InstagramLoginSection({
 
   const c = view.connection;
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
   const who = view.account?.username ? `@${view.account.username}` : null;
 
   const revoke = async () => {
@@ -167,7 +168,7 @@ export function InstagramLoginSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="instagram" open={c === null && open}>
               {/* The trade, stated before anything is granted: no Page needed, no delete. */}
               <p className="cn-note">{t("trade")}</p>
               <ul className="cn-consent">
@@ -193,6 +194,7 @@ export function InstagramLoginSection({
                   </ul>
                 </div>
               )}
+              {c === null && <p className="cn-note">{t("instagramScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -249,7 +251,6 @@ export function InstagramLoginSection({
             )}
             {c === null && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-instagram">
-                <p className="cn-note">{t("instagramScreen")}</p>
                 <form
                   className="cn-form"
                   method="post"
@@ -258,7 +259,7 @@ export function InstagramLoginSection({
                 >
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -290,7 +291,7 @@ export function InstagramLoginSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingWritten")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

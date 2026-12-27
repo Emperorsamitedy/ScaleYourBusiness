@@ -14,6 +14,7 @@
 // says so from META_ACCESS_LEVEL rather than guessing on Meta's behalf.
 
 import type { MetaAccessLevel } from "../env";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import type { ExecutionProviderId } from "./scopes";
 
 export interface ExecutionCredentialField {
@@ -26,7 +27,7 @@ export interface ExecutionCredentialField {
 }
 
 export interface ExecutionSetup {
-  /** What the owner types to confirm — the act, in their words, not "OK". */
+  /** What the owner types to confirm: the one word (consent-word.ts). */
   confirm_phrase: string;
   credential_fields: readonly ExecutionCredentialField[];
   /** Pilot route 2: the owner's own Meta app, step by step. */
@@ -43,7 +44,7 @@ export const OFFERED_EXECUTION: readonly ExecutionProviderId[] = [
 
 export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, ExecutionSetup>>> = {
   meta_publish: {
-    confirm_phrase: "allow publishing",
+    confirm_phrase: CONSENT_WORD,
     credential_fields: [
       {
         name: "access_token",
@@ -69,7 +70,7 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
     ],
   },
   meta_ads: {
-    confirm_phrase: "allow ad changes",
+    confirm_phrase: CONSENT_WORD,
     credential_fields: [
       {
         name: "access_token",
@@ -93,7 +94,7 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
     ],
   },
   shopify_write: {
-    confirm_phrase: "allow shop changes",
+    confirm_phrase: CONSENT_WORD,
     credential_fields: [
       {
         name: "shop",
@@ -113,10 +114,9 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
   },
 };
 
-/** The typed confirmation matches when it is the phrase, ignoring case and outer spaces. */
+/** The typed confirmation matches when it is the word, in any language, ignoring case and outer spaces. */
 export function confirmationMatches(provider: ExecutionProviderId, typed: string): boolean {
-  const phrase = EXECUTION_SETUP[provider]?.confirm_phrase;
-  return phrase !== undefined && typed.trim().toLowerCase() === phrase;
+  return EXECUTION_SETUP[provider] !== undefined && consentWordMatches(typed);
 }
 
 export interface AccessLevelCopy {

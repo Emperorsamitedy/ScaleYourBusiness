@@ -161,7 +161,7 @@ describe("P6-03 — the studio's AI video words", () => {
   it("says only that AI video isn't on yet, and nothing when it is", () => {
     expect(videoSetupLine({ available: true })).toBeNull();
     expect(videoSetupLine({ available: false })).toBe(
-      "AI video isn’t switched on yet. Film it yourself: real footage comes first anyway.",
+      "AI video isn’t switched on yet. Film it yourself for now.",
     );
   });
 

@@ -19,6 +19,7 @@ import { money } from "../core/money";
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import type { Observation, ObservationDimensions } from "./provider";
 import { LABEL_DIMENSIONS, MONEY_METRICS, ProviderError, isMetricKey } from "./provider";
+import { shopifyExtraScopes } from "./providers/shopify";
 import { getProvider } from "./registry";
 import { encryptSecret } from "./secrets";
 import type { ProviderId } from "./scopes";
@@ -164,7 +165,14 @@ export async function connect(
   try {
     verifyGrantedScopes(providerId, granted);
   } catch (error) {
-    if (error instanceof ScopeViolationError) throw new ConnectorError(error.message, 422);
+    if (error instanceof ScopeViolationError) {
+      // Shopify's refusal says where to take the scopes off (TASKS-TEDI 91).
+      const extra = error.violations.map((v) => v.scope).filter((s) => s !== "");
+      throw new ConnectorError(
+        providerId === "shopify" && extra.length > 0 ? shopifyExtraScopes(extra) : error.message,
+        422,
+      );
+    }
     throw error;
   }
 

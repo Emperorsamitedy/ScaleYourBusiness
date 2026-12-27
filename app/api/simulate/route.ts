@@ -2,7 +2,8 @@
 //
 //   GET  /api/simulate                       the raw figures the simulator works from, and
 //                                            the options the owner can pick; the arithmetic
-//                                            itself runs in lib/simulate/model.ts, on either side
+//                                            itself runs in lib/simulate/model.ts, on either side;
+//                                            and whether a plan has gone to the queue before
 //   POST /api/simulate {action:"propose", option}
 //                                            the option, recomputed here from fresh figures,
 //                                            becomes the normal proposal for its kind — pending,
@@ -17,7 +18,7 @@ import { matchingSession, resolveAccess } from "../../../lib/auth/access";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { ProposalError } from "../../../lib/proposals/service";
 import { SegmentProposalError } from "../../../lib/crm/segment-proposals";
-import { gatherInputs } from "../../../lib/simulate/inputs";
+import { gatherInputs, hasPlan } from "../../../lib/simulate/inputs";
 import { SimulateError, catalogOf, parseOption } from "../../../lib/simulate/model";
 import { proposeFromSimulation } from "../../../lib/simulate/propose";
 import { SIM_WORDS } from "../../../lib/simulate/words";
@@ -43,8 +44,11 @@ export async function GET(): Promise<NextResponse> {
     // L-4b: the cross-check sentences and the catalog's titles in the reader's
     // words; proposing (below) recomputes in English, since a proposal is stored.
     const words = await requestWords(SIM_WORDS);
-    const inputs = await gatherInputs(access.profile_id, undefined, words);
-    return NextResponse.json({ inputs, catalog: catalogOf(inputs, words) });
+    const [inputs, planned] = await Promise.all([
+      gatherInputs(access.profile_id, undefined, words),
+      hasPlan(access.profile_id),
+    ]);
+    return NextResponse.json({ inputs, catalog: catalogOf(inputs, words), planned });
   } catch (error) {
     return onError("simulate_read_failed", error);
   }

@@ -2,25 +2,27 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
-import type { NavCounts } from "../../app/api/nav/route";
+import type { NavAccess, NavCounts } from "../../app/api/nav/route";
 import { SIZE_BANDS } from "../../lib/core/size-features";
 import {
   GROUPS,
+  INSIGHT_SECTIONS,
+  NEAR,
   PLACES,
   Rail,
+  SideColumn,
   connectionsCount,
   groupFor,
   groupHome,
   menuItems,
+  nearItems,
   onItem,
   placeFor,
   placeGroups,
-  railGroupsFor,
   placeHome,
-  railItems,
-  railMore,
   roleLine,
   showsNav,
+  sideSections,
   stripStop,
   supportCount,
   visibleGroups,
@@ -28,7 +30,8 @@ import {
 } from "./AppFrame";
 import en from "../../messages/en.json";
 import { BusinessKicker, SettingsKicker } from "./BusinessKicker";
-import { BusinessNameProvider } from "./NavContext";
+import { BusinessNameProvider, RelatedProvider } from "./NavContext";
+import { RelatedLinks } from "./RelatedLinks";
 import { PLACE_ICONS, SCREEN_ICONS } from "./nav-icons";
 
 vi.mock("next/navigation", () => ({
@@ -70,7 +73,7 @@ describe("app navigation", () => {
     ]);
   });
 
-  it("opens each group on its first main screen", () => {
+  it("opens each group on its first screen", () => {
     const home = Object.fromEntries(GROUPS.map((g) => [g.key, groupHome(g)]));
     expect(home).toEqual({
       today: "/home",
@@ -117,31 +120,56 @@ describe("app navigation", () => {
     for (const p of pages) expect(hrefs).not.toContain(p);
   });
 
-  // 2026-11-18: the rail lists a group's main screens first; the rest wait behind "more".
-  it("lists a group's main screens first in the rail, plus the one open now", () => {
-    const insights = GROUPS.find((g) => g.key === "insights")!;
-    expect(railItems(insights, "/watch").map((i) => i.href)).toEqual([
-      "/report",
-      "/watch",
-      "/progress",
-      "/cash",
+  // TASKS-TEDI 86: the place's own screens, in their titled groups, in the second column.
+  it("lists each place's screens in its groups, six at most in each", () => {
+    const listed = (place: (typeof PLACES)[number]["key"]) =>
+      sideSections(place, GROUPS).map((s) => [s.title, s.items.map((i) => i.label)]);
+    expect(listed("grow")).toEqual([
+      [null, ["All tools"]],
+      ["marketing", ["Posts", "Ads and videos", "Website", "Test an idea"]],
+      ["customers", ["Customer list", "Reviews", "Abandoned carts", "Business deals", "Messages"]],
     ]);
-    expect(railItems(insights, "/hours").map((i) => i.href)).toContain("/hours");
-    const grow = GROUPS.find((g) => g.key === "grow")!;
-    expect(railItems(grow, "/home")).toEqual(grow.items); // every tool is a main one: all listed
+    expect(listed("insights")).toEqual([
+      ["doing", ["Report", "Watching", "Goals"]],
+      [
+        "running",
+        ["Cash flow", "Payments", "Stock", "Trading hours", "Team cover", "Seasons & bundles"],
+      ],
+      ["compare", ["Similar businesses", "Competitors", "Missing from your site"]],
+    ]);
+    expect(listed("decisions")).toEqual([[null, ["Waiting for you", "What Lex may do"]]]);
+    for (const p of PLACES)
+      for (const s of sideSections(p.key, GROUPS)) expect(s.items.length).toBeLessThanOrEqual(6);
   });
 
-  it("keeps the rest of a group behind more, and loses none of its screens", () => {
-    const insights = GROUPS.find((g) => g.key === "insights")!;
-    const first = railItems(insights, "/watch");
-    const rest = railMore(insights, "/watch");
-    expect(rest.map((i) => i.href)).toContain("/hours");
-    expect(rest.some((i) => first.includes(i))).toBe(false);
-    expect(first.length + rest.length).toBe(insights.items.length);
-    // the open screen moves out from behind "more"
-    expect(railMore(insights, "/hours").map((i) => i.href)).not.toContain("/hours");
-    const grow = GROUPS.find((g) => g.key === "grow")!;
-    expect(railMore(grow, "/home")).toEqual([]);
+  it("has no second column on Home and the business's own pages", () => {
+    expect(sideSections("home", GROUPS)).toEqual([]);
+    expect(sideSections("business", GROUPS)).toEqual([]);
+  });
+
+  // TASKS-TEDI 87: nothing waits behind "N more".
+  it("leaves out no screen the business has, for any size, and lists none twice", () => {
+    for (const band of [null, ...SIZE_BANDS]) {
+      const groups = visibleGroups(band, { ...COUNTS, carts: true, team: true });
+      for (const p of PLACES.filter((x) => x.key !== "home" && x.key !== "business")) {
+        const there = sideSections(p.key, groups).flatMap((s) => s.items.map((i) => i.href));
+        const has = placeGroups(p.key, groups).flatMap((g) => menuItems(g).map((i) => i.href));
+        expect([...there].sort(), `${p.key}, ${band}`).toEqual([...has].sort());
+      }
+    }
+    // a new Insights screen has to be given a group, or it would be listed nowhere
+    const insights = GROUPS.find((g) => g.key === "insights")!.items.map((i) => i.href);
+    expect(INSIGHT_SECTIONS.flatMap((s) => s.hrefs).sort()).toEqual([...insights].sort());
+  });
+
+  it("lists no screen this business does not have, and drops a group left empty", () => {
+    const hrefs = sideSections("insights", visibleGroups(null, COUNTS)).flatMap((s) =>
+      s.items.map((i) => i.href),
+    );
+    expect(hrefs).not.toContain("/stock");
+    expect(hrefs).not.toContain("/team");
+    const without = GROUPS.filter((g) => g.key !== "customers");
+    expect(sideSections("grow", without).map((s) => s.key)).toEqual(["front", "grow"]);
   });
 
   // The owner, 2026-11-18: "up to 4 max" across the top.
@@ -179,7 +207,7 @@ describe("app navigation", () => {
     expect(placeFor("/login")).toBeNull();
   });
 
-  it("opens each place on its first main screen", () => {
+  it("opens each place on its first screen", () => {
     expect(placeHome("home", GROUPS)).toBe("/home");
     expect(placeHome("decisions", GROUPS)).toBe("/proposals");
     expect(placeHome("insights", GROUPS)).toBe("/report");
@@ -194,34 +222,6 @@ describe("app navigation", () => {
     // a group this business does not see is simply absent
     const without = GROUPS.filter((g) => g.key !== "customers");
     expect(placeGroups("grow", without).map((g) => g.key)).toEqual(["grow"]);
-  });
-
-  // The owner, 2026-12-25: one left column on every page inside the frame.
-  it("gives every screen inside the frame a rail with something on it", () => {
-    for (const g of GROUPS)
-      for (const i of g.items)
-        for (const page of [i.href, ...(i.pages ?? [])]) {
-          const place = placeFor(page);
-          expect(place, page).not.toBeNull();
-          expect(railGroupsFor(place!, GROUPS).length, page).toBeGreaterThan(0);
-        }
-    expect(placeFor("/login")).toBeNull(); // outside the frame there is none
-  });
-
-  // The owner, 2026-11-23: "all those things that are under the business's name has to be on the left bar".
-  it("puts Your business on Home's rail, and last on every other place's", () => {
-    expect(railGroupsFor("home", GROUPS).map((g) => g.key)).toEqual(["business"]);
-    expect(railGroupsFor("business", GROUPS).map((g) => g.key)).toEqual(["business"]);
-    expect(railGroupsFor("grow", GROUPS).map((g) => g.key)).toEqual([
-      "grow",
-      "customers",
-      "business",
-    ]);
-    expect(railGroupsFor("decisions", GROUPS).at(-1)?.key).toBe("business");
-    // a business that sees none of it has only the place's own screens
-    const without = GROUPS.filter((g) => g.key !== "business");
-    expect(railGroupsFor("insights", without).map((g) => g.key)).toEqual(["insights"]);
-    expect(railGroupsFor("home", without)).toEqual([]);
   });
 
   // The owner: "all tabs having their own icons".
@@ -448,52 +448,109 @@ describe("waitsForSetUp: the journey (ux-spec §7.0)", () => {
   });
 });
 
-describe("the left column as drawn (2026-12-25)", () => {
+describe("the two columns as drawn", () => {
   const words = { paused: (n: number) => `${n} paused`, open: (n: number) => `${n} open` };
-  const draw = (over: Partial<NavCounts> = {}, business = "Fernhill Ceramics", path = "/report") =>
+  const html = (node: ReturnType<typeof createElement>) =>
     renderToStaticMarkup(
       createElement(
         NextIntlClientProvider,
         { locale: "en", messages: en, timeZone: "UTC" } as never,
-        createElement(Rail, {
-          title: "Insights",
-          business,
-          groups: railGroupsFor("insights", GROUPS),
-          full: [],
-          path,
-          counts: { ...COUNTS, ...over },
-          words: words as never,
-          access: null,
-        }),
+        node,
       ),
     );
+  /** The main column. */
+  const draw = (over: Partial<NavCounts> = {}, path = "/report", access: NavAccess | null = null) =>
+    html(
+      createElement(Rail, {
+        title: "Fernhill Ceramics",
+        group: GROUPS.find((g) => g.key === "business")!,
+        path,
+        counts: { ...COUNTS, ...over },
+        words: words as never,
+        access,
+      }),
+    );
+  /** The second column. */
+  const side = (place: "decisions" | "insights" | "grow", path: string) =>
+    html(
+      createElement(SideColumn, {
+        title: "Insights",
+        sections: sideSections(place, GROUPS),
+        path,
+        counts: COUNTS,
+        words: words as never,
+      }),
+    );
+  const current = (out: string) =>
+    [...out.matchAll(/<a[^>]*aria-current="page"[^>]*>/g)].map(
+      (m) => /href="([^"]+)"/.exec(m[0])![1],
+    );
 
-  it("writes every screen's name beside its icon, on the report too, with nothing to fold it", () => {
-    const out = draw();
-    for (const name of ["Report", "Watching", "Fact sheet", "Connected platforms"])
-      expect(out).toContain(`<span class="sx-item-label">${name}</span>`);
-    expect(out).not.toMatch(/sx-fold|rail-folded|data-tip/);
+  it("lists the business's whole menu, in the same order whichever page is open", () => {
+    const names = (path: string) =>
+      [...draw({}, path).matchAll(/<span class="sx-item-label">([^<]+)</g)].map((m) => m[1]);
+    expect(names("/report")).toEqual([
+      "Fact sheet",
+      "Connected platforms",
+      "Monthly statement",
+      "History",
+      "How Lex works",
+      "Partner console",
+      "Plan and billing",
+      "Settings",
+    ]);
+    for (const path of ["/home", "/content", "/proposals", "/history"])
+      expect(names(path)).toEqual(names("/report"));
   });
 
-  it("names the business's section with its own name, and Your business only when it is given that", () => {
-    expect(draw()).toContain('title="Fernhill Ceramics">Fernhill Ceramics</p>');
-    expect(draw()).not.toContain("Your business");
-    expect(draw({}, "Your business")).toContain(">Your business</p>");
+  it("ends the main column with switching business and signing out", () => {
+    const out = draw({}, "/report", {
+      role: "owner",
+      signed_in: true,
+      businesses: [
+        { account_id: "a", name: "Fernhill Ceramics", current: true },
+        { account_id: "b", name: "Lumen Hair Studio", current: false },
+      ] as never,
+    });
+    const foot = out.slice(out.indexOf("sx-rail-foot"));
+    expect(foot).toContain("Lumen Hair Studio");
+    expect(foot).not.toContain("Fernhill Ceramics");
+    expect(foot.indexOf("Sign out")).toBeGreaterThan(foot.indexOf("Lumen Hair Studio"));
   });
 
-  it("never draws its own name: the lit tab above it says it; it is spoken instead", () => {
-    const out = draw();
-    expect(out).toContain('<nav class="sx-rail" aria-label="Insights">');
+  it("marks the open screen in the column that lists it, and in no other", () => {
+    expect(current(draw({}, "/history"))).toEqual(["/history"]);
+    expect(current(draw({}, "/hours"))).toEqual([]);
+    expect(current(side("insights", "/hours"))).toEqual(["/hours"]);
+    expect(current(side("grow", "/growth"))).toEqual(["/studio"]);
+    expect(current(side("grow", "/reviews"))).toEqual(["/reviews"]);
+  });
+
+  it("titles the groups, drawn and spoken once each; a place with one group has no title", () => {
+    const out = side("grow", "/content");
+    for (const title of ["Bring in customers", "Keep customers"]) {
+      expect(out).toContain(`<p class="sx-rail-sec" aria-hidden="true">${title}</p>`);
+      expect(out).toContain(`<ul aria-label="${title}">`);
+    }
+    const insights = side("insights", "/cash");
+    for (const title of ["How you&#x27;re doing", "Money and daily work", "How you compare"])
+      expect(insights).toContain(`>${title}</p>`);
+    expect(side("decisions", "/ladder")).not.toContain("sx-rail-sec");
+  });
+
+  it("holds nothing back: no button opens or closes any of either list", () => {
+    for (const out of [draw(), side("insights", "/hours"), side("grow", "/grow")]) {
+      expect(out).not.toContain("aria-expanded");
+      expect(out).not.toMatch(/\d+ more|sx-fold|rail-folded|data-tip/);
+    }
+  });
+
+  it("names each column for a screen reader and draws neither name", () => {
+    expect(draw()).toContain('<nav class="sx-rail" aria-label="Fernhill Ceramics">');
+    expect(draw().replace(/<[^>]+>/g, " ")).not.toContain("Fernhill Ceramics");
+    const out = side("insights", "/report");
+    expect(out).toContain('<nav class="sx-side" aria-label="Insights">');
     expect(out.replace(/<[^>]+>/g, " ")).not.toContain("Insights");
-  });
-
-  it("ends the business's section on Partner console, Plan and billing, Settings", () => {
-    const business = GROUPS.find((g) => g.key === "business")!;
-    expect(
-      menuItems(business)
-        .slice(-3)
-        .map((i) => i.label),
-    ).toEqual(["Partner console", "Plan and billing", "Settings"]);
   });
 
   it("counts the open questions beside Fact sheet, said in full, never the facts recorded", () => {
@@ -544,16 +601,52 @@ describe("the left column as drawn (2026-12-25)", () => {
     for (const page of pages) {
       expect(showsNav(page), page).toBe(true);
       // The menu shows where the reader is: on Settings, never the page itself.
-      const open = railItems(business, page).filter((i) => onItem(page, i));
+      const open = menuItems(business).filter((i) => onItem(page, i));
       expect(
         open.map((i) => i.href),
         page,
       ).toEqual(["/settings"]);
-      expect(railMore(business, page).map((i) => i.href)).not.toContain(page);
     }
-    // Another screen of the business is not Settings.
-    expect(railItems(business, "/history").map((i) => i.href)).not.toContain("/settings");
-    const drawn = draw({});
+    const drawn = draw({}, "/settings");
     expect(drawn).not.toContain("Delete this business");
+  });
+});
+
+// TASKS-TEDI 24: a page of another place that goes with this one is one press away.
+describe("the pages that go with this one", () => {
+  const hrefs = (path: string, counts: NavCounts | null) =>
+    nearItems(path, visibleGroups(null, counts), counts).map((i) => i.href);
+
+  it("links Report and Goals to Test an idea, and back", () => {
+    for (const [path, near] of Object.entries(NEAR))
+      expect(hrefs(path, COUNTS), path).toEqual(near);
+  });
+
+  it("names only pages of another place: the column lists the place's own", () => {
+    for (const [path, near] of Object.entries(NEAR))
+      for (const href of near) {
+        expect(placeFor(href), href).not.toBeNull();
+        expect(placeFor(href), href).not.toBe(placeFor(path));
+      }
+  });
+
+  it("offers nothing where there is nowhere to go: another page, or before the first diagnosis", () => {
+    expect(hrefs("/cash", COUNTS)).toEqual([]);
+    expect(hrefs("/report", { ...COUNTS, set_up: false })).toEqual([]);
+  });
+
+  it("draws one line of links, and nothing without any", () => {
+    const draw = (links: { href: string; label: string }[]) =>
+      renderToStaticMarkup(
+        createElement(
+          NextIntlClientProvider,
+          { locale: "en", messages: en, timeZone: "UTC" } as never,
+          createElement(RelatedProvider, { value: links }, createElement(RelatedLinks)),
+        ),
+      );
+    const out = draw([{ href: "/simulate", label: "Test an idea" }]);
+    expect(out).toContain('aria-label="Related pages"');
+    expect(out).toContain('href="/simulate"');
+    expect(draw([])).toBe("");
   });
 });

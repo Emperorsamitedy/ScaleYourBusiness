@@ -206,6 +206,26 @@ describe("the left column's rules", () => {
     expect(rule(".sx-top")).not.toContain("scrollbar-width"); // the reader reads one rule at a time
   });
 
+  // TASKS-TEDI 86: a place's own screens stand in a second column, narrower than the first.
+  it("gives the second column one fixed width, less than the first, and no drawn scrollbar", () => {
+    const px = (name: string) => Number(new RegExp(`${name}: (\\d+)px;`).exec(css)?.[1]);
+    expect(rule(".sx-side")).toContain("width: var(--sx-side);");
+    expect(rule(".sx-side")).toContain("flex: none;");
+    expect(px("--sx-side")).toBeLessThan(px("--sx-rail"));
+    expect(rule(".sx-side")).toContain("overflow-y: auto;");
+    expect(rule(".sx-side")).toContain("scrollbar-width: none;");
+    expect(rule(".sx-side::-webkit-scrollbar")).toContain("display: none;");
+    // Beside it a page has at least the room one column leaves it at 1100px.
+    const from = 1 + Number(/max-width: (\d+)px\) \{\s*\.sx-page \{/.exec(css)?.[1]);
+    expect(from - px("--sx-side")).toBeGreaterThanOrEqual(1100);
+  });
+
+  // TASKS-TEDI 87.
+  it("has nothing to fold a list away with", () => {
+    expect(css).not.toContain("sx-more");
+    expect(frame).not.toMatch(/sx-more|rail\.more|rail\.fewer/);
+  });
+
   it("keeps the foot under the list, out of what scrolls", () => {
     expect(rule(".sx-rail")).toContain("flex-direction: column;");
     expect(rule(".sx-rail-foot")).toContain("flex: none;");

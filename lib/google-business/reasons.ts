@@ -14,7 +14,7 @@ export const GOOGLE_REASONS = {
   signed_out: "Sign in to ScaleX first, then connect Google again.",
   owner_only: "Only an owner can grant or take back this permission. Nothing was sent to Google.",
   unavailable: "Reading reviews from Google isn't set up yet.",
-  phrase: "The confirmation phrase didn't match. Type it as shown, then start again.",
+  phrase: "The confirmation word didn't match. Type it as shown, then start again.",
   already_connected:
     "Google Business Profile is already connected. Revoke it first to connect another.",
   start_again:

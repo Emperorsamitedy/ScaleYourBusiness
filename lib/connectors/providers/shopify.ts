@@ -24,8 +24,14 @@
 // server cannot be pointed somewhere else.
 //
 // HISTORY. Orders older than 60 days need the read_all_orders scope, which
-// Shopify grants only on approval. With it the backfill reads a year;
-// without it, 60 days, and the connections screen says which.
+// Shopify gives only to an app that applied for it. It is never asked for
+// (TASKS-TEDI 91): the backfill reads 60 days, and a year when an app
+// happens to have it. The connections screen says which.
+//
+// REFUSALS. Shopify names why it won't give a token (specs/
+// shopify-admin-api-v1.md, "Connecting"); each reason has its own sentence
+// saying what to do. Shopify's own text is never repeated: it can hold the
+// client ID that was sent.
 //
 // THE ARITHMETIC. Revenue for a day is the total of the orders created that
 // day minus what has been refunded on them, including tax and shipping as
@@ -382,6 +388,8 @@ export interface ShopifyRequestInit {
 export interface ShopifyResponse {
   status: number;
   json(): Promise<unknown>;
+  /** The raw body, for a refusal Shopify may send as a page instead of JSON. Read one or the other. */
+  text?(): Promise<string>;
 }
 
 export type ShopifyFetch = (url: string, init: ShopifyRequestInit) => Promise<ShopifyResponse>;
@@ -400,6 +408,28 @@ export interface ShopifyCredential {
 const SHOP_RE = /^[a-z0-9][a-z0-9-]{0,60}\.myshopify\.com$/;
 
 /**
+ * Pure: the *.myshopify.com host in whatever a person typed: the bare name,
+ * the address with or without https://, a page of the store, or the admin's
+ * own address (admin.shopify.com/store/<name>). A custom domain comes back as
+ * it is, and SHOP_RE refuses it: only Shopify knows which store it belongs to.
+ */
+export function shopHost(typed: string): string {
+  const address = typed
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z]+:\/\//, "");
+  const admin = /^admin\.shopify\.com\/store\/([a-z0-9-]+)/.exec(address)?.[1];
+  if (admin !== undefined) return `${admin}.myshopify.com`;
+  const host = address
+    .replace(/[/?#].*$/, "")
+    .replace(/:\d+$/, "")
+    .replace(/\.+$/, "")
+    .replace(/^www\./, "");
+  if (/^[a-z0-9][a-z0-9-]*$/.test(host)) return `${host}.myshopify.com`;
+  return host.endsWith(".myshopify") ? `${host}.com` : host;
+}
+
+/**
  * Parse the stored credential. The store address is normalised and must be
  * a *.myshopify.com host: this is the guard that keeps every request on
  * Shopify.
@@ -414,17 +444,10 @@ export function parseShopifyCredential(secret: string): ShopifyCredential {
     );
   }
   const c = (raw ?? {}) as Partial<Record<keyof ShopifyCredential, unknown>>;
-  const shop =
-    typeof c.shop === "string"
-      ? c.shop
-          .trim()
-          .toLowerCase()
-          .replace(/^https?:\/\//, "")
-          .replace(/\/.*$/, "")
-      : "";
+  const shop = typeof c.shop === "string" ? shopHost(c.shop) : "";
   if (!SHOP_RE.test(shop)) {
     throw new ProviderError(
-      "shopify: the store address must be your store's myshopify.com address, like your-store.myshopify.com",
+      "shopify: enter the store address that ends in .myshopify.com. In Shopify, it's under Settings, then Domains",
     );
   }
   const client_id = typeof c.client_id === "string" ? c.client_id.trim() : "";
@@ -458,6 +481,50 @@ function splitScopes(scope: unknown): string[] {
         .map((s) => s.trim())
         .filter((s) => s !== "")
     : [];
+}
+
+/** Why Shopify gave no token, by the code it names, and what to do about it. */
+const TOKEN_REFUSALS: readonly (readonly [code: string, sentence: string])[] = [
+  [
+    "app_not_installed",
+    "shopify: the app isn't installed on this store. Open it in the Dev Dashboard, choose Install app and pick this store",
+  ],
+  [
+    "shop_not_permitted",
+    "shopify: the app and the store are in different Shopify organizations. Create the app in the organization your store is in",
+  ],
+  [
+    "application_cannot_be_found",
+    "shopify: no app has this client ID. Copy the Client ID again from the app's Settings in the Dev Dashboard",
+  ],
+];
+
+const CREDENTIALS_REFUSED =
+  "shopify: the client ID or client secret wasn't accepted. Copy both again from the app's Settings in the Dev Dashboard";
+
+const PERMISSION_MISSING =
+  "shopify: the app is missing a permission. In its Versions, add read_orders and read_products under Scopes, choose Release, then accept the change in Shopify";
+
+/** The sentence for a refused token request. A code may come as JSON or inside a page. */
+async function tokenRefusal(response: ShopifyResponse): Promise<string> {
+  const body = await (
+    response.text ? response.text() : response.json().then((b) => JSON.stringify(b))
+  ).catch(() => "");
+  const known = TOKEN_REFUSALS.find(([code]) => body.includes(code));
+  if (known) return known[1];
+  if (response.status === 404) {
+    return "shopify: there's no store at this address. In Shopify, copy the one ending in .myshopify.com from Settings, then Domains";
+  }
+  if (response.status === 429 || response.status >= 500) {
+    return `shopify: request failed with status ${response.status}`;
+  }
+  return CREDENTIALS_REFUSED;
+}
+
+/** Pure: the refusal for an app that holds scopes beyond the registry's reads. */
+export function shopifyExtraScopes(scopes: readonly string[]): string {
+  const extra = scopes.join(", ");
+  return `shopify: the app may do more than ScaleX allows. In its Versions, remove ${extra} from Scopes, choose Release, then connect again`;
 }
 
 /** A 24-hour token from the client credentials grant, cached until shortly before it expires. */
@@ -494,9 +561,7 @@ async function accessToken(ctx: Context, cred: ShopifyCredential, fresh = false)
       continue;
     }
     if (response.status !== 200) {
-      throw new ProviderError(
-        "shopify: those credentials were not accepted. Check the client ID and secret, and that the app is installed on this store",
-      );
+      throw new ProviderError(await tokenRefusal(response));
     }
     const body = (await response.json().catch(() => null)) as {
       access_token?: unknown;
@@ -554,10 +619,12 @@ async function graphql(
       continue;
     }
     if (response.status === 401) {
-      throw new ProviderError("shopify: the store stopped accepting this app's token");
+      throw new ProviderError(
+        "shopify: the store no longer accepts the app. Install it again from the Dev Dashboard, then connect again",
+      );
     }
     if (response.status === 403) {
-      throw new ProviderError("shopify: the app is missing a read permission it needs");
+      throw new ProviderError(PERMISSION_MISSING);
     }
     if ((response.status === 429 || response.status >= 500) && attempt < SHOPIFY_MAX_ATTEMPTS) {
       await ctx.sleep(backoffMs(attempt));
@@ -583,6 +650,10 @@ async function graphql(
       const message = errors
         .map((e) => (typeof e?.message === "string" ? e.message : "unknown error"))
         .join("; ");
+      // A scope taken off after connecting. Customer data keeps its own handling (customerDataRefused).
+      if (/required access/i.test(message) && !/customer/i.test(message)) {
+        throw new ProviderError(PERMISSION_MISSING);
+      }
       throw new ProviderError(`shopify: ${message}`);
     }
     if (body?.data === null || typeof body?.data !== "object") {
@@ -1228,7 +1299,11 @@ export const shopifyLiveFetch: ShopifyFetch = async (url, init) => {
     cache: "no-store",
     signal: AbortSignal.timeout(SHOPIFY_FETCH_TIMEOUT_MS),
   });
-  return { status: response.status, json: () => response.json() as Promise<unknown> };
+  return {
+    status: response.status,
+    json: () => response.json() as Promise<unknown>,
+    text: () => response.text(),
+  };
 };
 
 const defaultFetch: ShopifyFetch = shopifyLiveFetch;
@@ -1265,7 +1340,7 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
       const missing = SHOPIFY_REQUIRED_SCOPES.filter((s) => !granted.includes(s));
       if (missing.length > 0) {
         throw new ProviderError(
-          `shopify: the app needs ${missing.join(" and ")}. Add it in the app's Dev Dashboard version, release, and connect again`,
+          `shopify: the app needs ${missing.join(", ")}. In its Versions, add it under Scopes, choose Release, accept the change in Shopify, then connect again`,
         );
       }
       return { granted_scopes: granted };

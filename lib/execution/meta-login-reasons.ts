@@ -15,7 +15,7 @@ export const CONNECTIONS_REASONS = {
   owner_only: "Only an owner can grant or take back write access. Nothing was sent to Meta.",
   unavailable: "Facebook sign-in isn't available yet. Use your own Meta app instead.",
   provider: "That isn't a Meta connection ScaleX offers.",
-  phrase: "The confirmation phrase didn't match. Type it as shown, then start again.",
+  phrase: "The confirmation word didn't match. Type it as shown, then start again.",
   already_connected: "That Meta connection is already connected. Disconnect it first.",
   start_again:
     "That Facebook sign-in expired or was already used. Start again from Connected platforms.",

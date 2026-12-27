@@ -11,6 +11,7 @@ import { GUIDE, guideText, linksIn, screenFor, withoutCitations } from "./guide"
 const ROOT = process.cwd();
 const english = JSON.parse(readFileSync(join(ROOT, "messages", "en.json"), "utf8")) as {
   nav: { item: Record<string, string> };
+  simulate: { option: { propose: string }; tabs: { pricing: string } };
 };
 
 describe("the guide covers the app", () => {
@@ -71,6 +72,18 @@ describe("the block Lex's answers are given", () => {
     // TASKS-TEDI 48: a list longer than nine shows no numbers and takes no keys.
     expect(text).toContain("nine or fewer");
     expect(text).not.toContain("the number keys 1 to 9 pick too");
+  });
+
+  it("says how a business plan is made and tested, and where (TASKS-TEDI 70)", () => {
+    const entry = GUIDE.find((s) => s.route === "/simulate");
+    const how = (entry?.how ?? []).join(" ");
+    expect(how).toContain("making and testing a business plan");
+    // The buttons and places it names are the screen's own words.
+    expect(how).toContain(english.simulate.option.propose);
+    expect(how).toContain(english.simulate.tabs.pricing);
+    expect(how).toContain(english.nav.item.proposals);
+    expect(how).toContain("nothing runs until it is approved");
+    expect(linksIn("Open Test an idea [/simulate].").map((s) => s.route)).toEqual(["/simulate"]);
   });
 
   it("is the same text every time, so it can be read from cache", () => {

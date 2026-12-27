@@ -34,7 +34,7 @@ function post(headers: Record<string, string>): NextRequest {
   return new NextRequest(`${ORIGIN}/api/connections/meta/start`, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded", ...headers },
-    body: new URLSearchParams({ provider: "meta_publish", confirmation: "allow publishing" }),
+    body: new URLSearchParams({ provider: "meta_publish", confirmation: "allow" }),
   });
 }
 

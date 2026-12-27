@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CN_TABS,
@@ -6,6 +8,7 @@ import {
   inGroup,
   lastRead,
   platformGroup,
+  socialRows,
   tabCounts,
   tabFromSearch,
 } from "./patch";
@@ -66,6 +69,56 @@ describe("the two groups of platforms (TASKS-TEDI 21)", () => {
   });
 });
 
+describe("Facebook, Instagram and TikTok by name (TASKS-TEDI 92)", () => {
+  const none = {
+    meta: null,
+    metaHasInstagram: false,
+    instagram: { configured: true, status: null },
+    tiktok: null,
+  } as const;
+  const row = (held: Parameters<typeof socialRows>[0], id: string) =>
+    socialRows(held).find((r) => r.id === id);
+
+  it("lists all three with nothing connected, each opening its own connection", () => {
+    expect(socialRows(none).map((r) => [r.label, r.via, r.status])).toEqual([
+      ["Instagram", "instagram", null],
+      ["Facebook", "meta_publish", null],
+      ["TikTok", "tiktok", null],
+    ]);
+  });
+  it("says Instagram is connected when Meta's connection holds it, and only then", () => {
+    expect(row({ ...none, meta: "connected", metaHasInstagram: true }, "instagram")).toMatchObject({
+      via: "meta_publish",
+      status: "connected",
+      reads: true,
+    });
+    expect(row({ ...none, meta: "connected" }, "instagram")).toMatchObject({
+      via: "instagram",
+      status: null,
+    });
+    // A Page that was disconnected holds nothing.
+    expect(
+      row({ ...none, meta: "disconnected", metaHasInstagram: true }, "instagram"),
+    ).toMatchObject({ via: "instagram", status: null });
+  });
+  it("prefers Instagram's own sign-in once it is held, and Meta's where there is none", () => {
+    const own = { configured: true, status: "connected" } as const;
+    expect(
+      row({ ...none, meta: "connected", metaHasInstagram: true, instagram: own }, "instagram"),
+    ).toMatchObject({ via: "instagram", status: "connected", reads: false });
+    expect(
+      row({ ...none, instagram: { configured: false, status: null } }, "instagram"),
+    ).toMatchObject({ via: "meta_publish", status: null });
+  });
+  it("opens a permission each section still draws: the ids the Connect buttons go to", () => {
+    const source = (f: string) =>
+      readFileSync(join(process.cwd(), "components/connections", f), "utf8");
+    expect(source("InstagramLoginSection.tsx")).toContain('aria-controls="cn-grant-instagram"');
+    expect(source("TikTokPostingSection.tsx")).toContain('aria-controls="cn-grant-tiktok"');
+    expect(source("ExecutionSection.tsx")).toContain("aria-controls={`cn-grant-${p.id}`}");
+  });
+});
+
 describe("headline", () => {
   it("counts only sources that are actually reading", () => {
     expect(
@@ -73,11 +126,11 @@ describe("headline", () => {
     ).toBe("2 sources read. I can't change anything.");
     expect(headline([{ status: "connected" }], [])).toBe("1 source read. I can't change anything.");
   });
-  it("says when nothing is reading, and when nothing is plugged in", () => {
+  it("says when nothing is reading, and when nothing is connected", () => {
     expect(headline([{ status: "failed" }], [])).toBe(
       "Nothing is reading right now. I can't change anything.",
     );
-    expect(headline([], [])).toBe("Nothing is plugged in yet. I can't change anything.");
+    expect(headline([], [])).toBe("Nothing is connected yet. I can't change anything.");
   });
   it("never hides a write connection", () => {
     expect(
@@ -94,7 +147,7 @@ describe("headline", () => {
       provider: "google_business_reviews",
     };
     expect(headline([], [google])).toBe(
-      "Nothing is plugged in yet. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
+      "Nothing is connected yet. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
     );
     expect(
       headline(
@@ -102,10 +155,10 @@ describe("headline", () => {
         [google, { status: "connected", label: "Meta publishing", provider: "meta_publish" }],
       ),
     ).toBe(
-      "Nothing is plugged in yet. Meta publishing can write: only what you approve. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
+      "Nothing is connected yet. Meta publishing can write: only what you approve. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
     );
     expect(headline([], [{ ...google, status: "disconnected" }])).toBe(
-      "Nothing is plugged in yet. I can't change anything.",
+      "Nothing is connected yet. I can't change anything.",
     );
   });
   it("doesn't claim nothing can write when the write side is unknown", () => {
@@ -144,6 +197,8 @@ describe("the part of the screen an address opens on", () => {
     expect(tabFromSearch("?gads=error&reason=denied")).toBe("write");
     expect(tabFromSearch("?tiktok=cancelled")).toBe("write");
     expect(tabFromSearch("?tiktokads=connected")).toBe("write");
+    // The page set-up guide lives there too.
+    expect(tabFromSearch("?guide=page")).toBe("write");
     // The address's own word wins over a return it also carries.
     expect(tabFromSearch("?tab=read&meta=pick")).toBe("read");
     // A reason alone is nobody's return.

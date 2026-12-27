@@ -5,17 +5,18 @@
 // Its own section under write access, because Google's only Business
 // Profile permission can write (reply to reviews, edit the listing), even
 // though SYB uses it only to read reviews. The section says that plainly,
-// renders the registry's consent lines verbatim, asks for a typed phrase
+// renders the registry's consent lines verbatim, asks for a typed word
 // before sending the owner to Google, lets them pick a location when they
 // manage several, and revokes in one confirmed click.
 //
 // L-3d: the section's words are the "connections.google" catalogue, with
-// the lines /reviews shares from "reviews.google". The phrase
-// stays English; the consent lines are said in the reader's language, with
+// the lines /reviews shares from "reviews.google". The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { GOOGLE_READ_OUTCOMES, isGoogleReason } from "../../lib/google-business/reasons";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -113,7 +114,7 @@ export function GoogleBusinessSection({
     return outcome === undefined ? words : tr(`googleRead.${outcome}`);
   };
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
 
   const finish = async () => {
     setBusy(true);
@@ -210,7 +211,7 @@ export function GoogleBusinessSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="google" open={c === null && open}>
               <p className="cn-note">{tg("whatItCanDo")}</p>
               <ul className="cn-consent">
                 {view.consent.map((line) => (
@@ -235,6 +236,7 @@ export function GoogleBusinessSection({
                   </ul>
                 </div>
               )}
+              {c === null && <p className="cn-note">{t("googleScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -337,7 +339,6 @@ export function GoogleBusinessSection({
             )}
             {c === null && view.pick === null && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-google">
-                <p className="cn-note">{t("googleScreen")}</p>
                 <form
                   className="cn-form"
                   method="post"
@@ -346,7 +347,7 @@ export function GoogleBusinessSection({
                 >
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -378,7 +379,7 @@ export function GoogleBusinessSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingWritten")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

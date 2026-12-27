@@ -8,17 +8,18 @@
 // approves. The section says that plainly, renders the registry's consent
 // lines verbatim, states Google's access level for SYB honestly (test
 // accounts only until Google approves more), names exactly which keys are
-// missing when it isn't set up, asks for a typed phrase before sending the
+// missing when it isn't set up, asks for a typed word before sending the
 // owner to Google, lets them pick an ad account when they reach several,
 // and revokes in one confirmed click.
 //
 // The words are the "connections.googleAds" catalogue, sharing the plain
-// verbs with "connections.google". The phrase
-// stays English; the consent lines are said in the reader's language, with
+// verbs with "connections.google". The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isGoogleAdsReason } from "../../lib/google-ads/reasons";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -107,7 +108,7 @@ export function GoogleAdsSection({
 
   const c = view.connection;
   const status = (s: string) => (tg.has(`status.${s}`) ? tg(`status.${s}`) : s);
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
   const level = view.access_level;
   const levelWords =
     level === null
@@ -206,7 +207,7 @@ export function GoogleAdsSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="google_ads" open={c === null && open}>
               <p className="cn-note">{t("whatItCanDo")}</p>
               <ul className="cn-consent">
                 {view.consent.map((line) => (
@@ -224,6 +225,7 @@ export function GoogleAdsSection({
               {!view.configured && view.missing.length > 0 && (
                 <p className="cn-note">{t("notSetUp", { keys: view.missing.join(", ") })}</p>
               )}
+              {c === null && <p className="cn-note">{tg("googleScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -326,7 +328,6 @@ export function GoogleAdsSection({
             )}
             {c === null && view.pick === null && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-gads">
-                <p className="cn-note">{tg("googleScreen")}</p>
                 <form
                   className="cn-form"
                   method="post"
@@ -335,7 +336,7 @@ export function GoogleAdsSection({
                 >
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {tg.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {tg.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -367,7 +368,7 @@ export function GoogleAdsSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingWritten")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

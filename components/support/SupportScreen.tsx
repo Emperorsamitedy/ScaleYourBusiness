@@ -64,6 +64,8 @@ interface Settings {
   reply_hours: number | null;
   reply_hours_set_at: string | null;
   notify_owner: boolean;
+  /** The line added to a reply the assistant drafted, in the language customers read. */
+  reply_disclosure: string;
 }
 
 interface Entry {
@@ -155,6 +157,7 @@ interface Thread {
 
 type State =
   | { phase: "loading" }
+  | { phase: "failed" }
   | { phase: "signedout" }
   | {
       phase: "ready";
@@ -221,19 +224,32 @@ function threadsOf(conversations: Conversation[], tickets: Ticket[]): Thread[] {
 
 export function SupportScreen() {
   const { tr, locale } = useTr("support");
+  const common = useTr("common").tr;
   const t = useTranslations("support");
   const [state, setState] = useState<State>({ phase: "loading" });
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/support");
-    if (res.status === 401) return setState({ phase: "signedout" });
-    const j = (await res.json()) as {
+    const failed = () =>
+      setState((cur) =>
+        cur.phase === "ready"
+          ? { ...cur, busy: false, notice: common("unreachable") }
+          : { phase: "failed" },
+      );
+    let j: {
       settings: Settings | null;
       knowledge: Entry[];
       publishable: Publishable[];
       tickets: Ticket[];
       conversations: Conversation[];
     };
+    try {
+      const res = await fetch("/api/support");
+      if (res.status === 401) return setState({ phase: "signedout" });
+      if (!res.ok) return failed();
+      j = (await res.json()) as typeof j;
+    } catch {
+      return failed();
+    }
     setState((cur) => ({
       phase: "ready",
       ...j,
@@ -254,7 +270,7 @@ export function SupportScreen() {
       faq: cur.phase === "ready" ? cur.faq : null,
       confirmErase: null,
     }));
-  }, []);
+  }, [common]);
 
   useEffect(() => {
     void load();
@@ -271,7 +287,7 @@ export function SupportScreen() {
     let live = true;
     void (async () => {
       const res = await fetch(`/api/support?conversation=${encodeURIComponent(wantTranscript)}`);
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(`transcript: ${res.status}`);
       const j = (await res.json()) as { messages: Message[] };
       if (!live) return;
       setState((cur) =>
@@ -279,11 +295,14 @@ export function SupportScreen() {
           ? { ...cur, transcript: j.messages, transcriptOf: wantTranscript }
           : cur,
       );
-    })();
+    })().catch(() => {
+      if (!live) return;
+      setState((cur) => (cur.phase === "ready" ? { ...cur, notice: common("unreachable") } : cur));
+    });
     return () => {
       live = false;
     };
-  }, [wantTranscript, haveTranscript]);
+  }, [wantTranscript, haveTranscript, common]);
 
   // The selected ticket's email thread (P4-09), when it has an email side.
   const wantEmails = selected?.ticket ? selected.ticket.id : null;
@@ -293,7 +312,7 @@ export function SupportScreen() {
     let live = true;
     void (async () => {
       const res = await fetch(`/api/support?ticket=${encodeURIComponent(wantEmails)}`);
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(`emails: ${res.status}`);
       const j = (await res.json()) as { emails: Email[]; replies: Reply[]; reachable: boolean };
       if (!live) return;
       setState((cur) =>
@@ -307,16 +326,26 @@ export function SupportScreen() {
             }
           : cur,
       );
-    })();
+    })().catch(() => {
+      if (!live) return;
+      setState((cur) => (cur.phase === "ready" ? { ...cur, notice: common("unreachable") } : cur));
+    });
     return () => {
       live = false;
     };
-  }, [wantEmails, haveEmails]);
+  }, [wantEmails, haveEmails, common]);
 
   if (state.phase === "loading") {
     return (
       <main className="screen sp-screen">
         <PageHead title={tr("loading")} />
+      </main>
+    );
+  }
+  if (state.phase === "failed") {
+    return (
+      <main className="screen sp-screen">
+        <PageHead title={common("unreachable")} />
       </main>
     );
   }
@@ -341,14 +370,21 @@ export function SupportScreen() {
   }
 
   const s = state;
-  const post = async (payload: Record<string, unknown>) => {
-    const res = await fetch("/api/support", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const j = (await res.json()) as { error?: string } & Record<string, unknown>;
-    return { ok: res.ok, json: j };
+  // A dropped connection reads as a refusal, so the buttons come back.
+  const post = async (
+    payload: Record<string, unknown>,
+  ): Promise<{ ok: boolean; json: { error?: string } & Record<string, unknown> }> => {
+    try {
+      const res = await fetch("/api/support", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json()) as { error?: string } & Record<string, unknown>;
+      return { ok: res.ok, json };
+    } catch {
+      return { ok: false, json: { error: common("unreachable") } };
+    }
   };
 
   const act = async (
@@ -664,7 +700,7 @@ export function SupportScreen() {
                       ticketId={ticket.id}
                       replies={replies}
                       reachable={s.reachable}
-                      businessName={s.settings?.business_name ?? null}
+                      disclosure={s.settings?.reply_disclosure ?? null}
                       busy={s.busy}
                       act={act}
                     />

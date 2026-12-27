@@ -27,6 +27,7 @@ import { proposePublishing } from "../content/publish";
 import type { LimitLlm } from "../proposals/hard-limits";
 import type { CredentialVerifier, PublicExecutionConnection } from "./connections";
 import { ExecutionConnectionError, connectForExecution, disconnectExecution } from "./connections";
+import { CONSENT_WORD } from "./consent-word";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY, isExecutionProviderId } from "./scopes";
 import { isPausableProvider, resumeAfterReconnect } from "./pause";
@@ -163,7 +164,7 @@ export async function consentToExecution(args: ConsentArgs): Promise<{
     provider,
     granted_scopes: connection.granted_scopes,
     consent_lines: consentLines(provider),
-    typed_confirmation: args.confirmation.trim().toLowerCase(),
+    typed_confirmation: CONSENT_WORD,
   });
   try {
     await db.insert(decisionLog).values({

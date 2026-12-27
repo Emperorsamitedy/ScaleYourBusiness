@@ -71,6 +71,7 @@ import {
   senderNote,
   ticketEmailFacts,
 } from "../../../lib/support/email-tickets";
+import { replyDisclosure } from "../../../lib/support-desk/disclosure";
 import { draftReply } from "../../../lib/support-desk/draft";
 import {
   ReplyError,
@@ -87,6 +88,7 @@ import { TicketError, listTickets, resolveTicket } from "../../../lib/support/ti
 import { requireRole } from "../../../lib/auth/roles";
 import type { RoleAction } from "../../../lib/auth/roles";
 import type { AppLocale } from "../../../lib/i18n/locales";
+import { businessCustomerLocale } from "../../../lib/i18n/people";
 import { requestTr } from "../../../lib/i18n/request-tr";
 import type { Tr } from "../../../lib/i18n/tr";
 import { orList } from "../../../lib/crm/words";
@@ -238,6 +240,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
             reply_hours: settings.reply_hours,
             reply_hours_set_at: settings.reply_hours_set_at,
             notify_owner: settings.notify_owner,
+            // The line a drafted reply goes out with, for the owner to read before approving.
+            reply_disclosure: replyDisclosure(
+              settings.business_name,
+              await businessCustomerLocale(profileId),
+            ),
           }
         : null,
       // Where each answer came from, in words: entity names, never their ids.

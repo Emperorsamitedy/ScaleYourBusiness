@@ -2192,7 +2192,7 @@ async function seed(): Promise<void> {
       accountId: ids.account,
       senderName: "Fernhill Ceramics",
       replyTo: "studio@fernhill-ceramics.example",
-      confirmation: "allow campaign email",
+      confirmation: "allow",
     });
     const vipDraft = await campaignDraftFor(vip.id);
     if (vipDraft) {
@@ -2533,7 +2533,7 @@ async function seed(): Promise<void> {
           accountId: outbound.account,
           senderName: "Emberworks Candles",
           replyTo: "hello@emberworks-candles.example",
-          confirmation: "allow campaign email",
+          confirmation: "allow",
         });
         const draft = await campaignDraftFor(winback.id);
         if (!draft) throw new Error("Emberworks: no draft");

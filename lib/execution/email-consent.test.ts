@@ -69,7 +69,7 @@ describe("P4-15 — consentToCampaignEmail", () => {
       accountId: s.account_id,
       senderName: "Emberworks",
       replyTo: "hello@emberworks.test",
-      confirmation: " Allow Campaign Email ",
+      confirmation: " Erlauben ",
       userId: person,
     });
     expect(connection).toMatchObject({

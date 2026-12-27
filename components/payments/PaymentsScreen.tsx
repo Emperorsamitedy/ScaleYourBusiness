@@ -713,7 +713,7 @@ export function PaymentsScreen() {
         }
         const name =
           /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ??
-          `syb-${format}.txt`;
+          `scalex-${format}.${format === "sepa" ? "xml" : "txt"}`;
         const href = URL.createObjectURL(await res.blob());
         const a = document.createElement("a");
         a.href = href;

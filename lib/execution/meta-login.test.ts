@@ -202,7 +202,7 @@ function aState(overrides: Partial<MetaLoginState> = {}): MetaLoginState {
     profile_id: "prof-1",
     provider: "meta_publish",
     nonce: "nonce-abc",
-    phrase_hash: phraseHash("allow publishing"),
+    phrase_hash: phraseHash("allow"),
     issued_at: NOW.getTime(),
     ...overrides,
   };
@@ -390,7 +390,7 @@ describe("P3-20j — configuration and cookies", () => {
       profile_id: "prof-1",
       provider: "meta_publish" as const,
       access_token: LONG,
-      phrase_hash: phraseHash("allow publishing"),
+      phrase_hash: phraseHash("allow"),
       expires_at: NOW.getTime() + META_LOGIN_TTL_MS,
     };
     const sealed = sealPending(pending);
@@ -521,7 +521,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
     const s = await fresh();
     const graph = fakeGraph({ permissions: granted(...PUBLISH_SCOPES) });
 
-    const started = await startFor(s, "meta_publish", "  Allow Publishing ");
+    const started = await startFor(s, "meta_publish", "  Allow ");
     expect(graph.calls).toHaveLength(0); // nothing sent to Meta before the owner goes there
 
     const outcome = await completeMetaCallback({
@@ -593,13 +593,13 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
         provider: "meta_publish",
         granted_scopes: PUBLISH_SCOPES,
         consent_lines: consentLines("meta_publish"),
-        typed_confirmation: "allow publishing",
+        typed_confirmation: "allow",
       }),
     );
     expectOnlyReadsAndTheExchange(graph.calls);
 
     // Connected now: a second start is refused before any redirect.
-    expect((await refusal(() => startFor(s, "meta_publish", "allow publishing"))).reason).toBe(
+    expect((await refusal(() => startFor(s, "meta_publish", "allow"))).reason).toBe(
       "already_connected",
     );
 
@@ -608,7 +608,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
       .update(connections)
       .set({ status: "paused", last_error: "the sign-in expired" })
       .where(eq(connections.id, connection.id));
-    const again = await startFor(s, "meta_publish", "allow publishing");
+    const again = await startFor(s, "meta_publish", "allow");
     const back = await completeMetaCallback({
       accountId: s.account_id,
       query: { code: CODE, state: stateOf(again.authorize_url), error: null, error_reason: null },
@@ -637,7 +637,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
   it("ad management: the ad accounts are listed and the picked one connects with exactly ads_management", async () => {
     const s = await fresh();
     const graph = fakeGraph({ permissions: granted("ads_management") });
-    const started = await startFor(s, "meta_ads", "allow ad changes");
+    const started = await startFor(s, "meta_ads", "allow");
     expect(new URL(started.authorize_url).searchParams.get("scope")).toBe("ads_management");
 
     const outcome = await completeMetaCallback({
@@ -680,7 +680,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
   it("the owner cancels on Meta's dialog: a plain message, nothing sent, nothing kept", async () => {
     const s = await fresh();
     const graph = fakeGraph();
-    const started = await startFor(s, "meta_publish", "allow publishing");
+    const started = await startFor(s, "meta_publish", "allow");
     const outcome = await completeMetaCallback({
       accountId: s.account_id,
       query: {
@@ -704,7 +704,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
   it("a code Meta refuses: the refusal in the owner's words (P3-24a), no token, no secret echoed", async () => {
     const s = await fresh();
     const graph = fakeGraph();
-    const started = await startFor(s, "meta_publish", "allow publishing");
+    const started = await startFor(s, "meta_publish", "allow");
     const outcome = await completeMetaCallback({
       accountId: s.account_id,
       query: {
@@ -735,7 +735,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
     const a = await fresh();
     const b = await fresh();
     const graph = fakeGraph();
-    const started = await startFor(a, "meta_publish", "allow publishing");
+    const started = await startFor(a, "meta_publish", "allow");
     const query = {
       code: CODE,
       state: stateOf(started.authorize_url),
@@ -771,7 +771,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
     const s = await fresh();
     // Meta hands the app every permission the person ever granted it — here, ads too.
     const graph = fakeGraph({ permissions: granted(...PUBLISH_SCOPES, "ads_management") });
-    const started = await startFor(s, "meta_publish", "allow publishing");
+    const started = await startFor(s, "meta_publish", "allow");
     const outcome = await completeMetaCallback({
       accountId: s.account_id,
       query: { code: CODE, state: stateOf(started.authorize_url), error: null, error_reason: null },
@@ -802,7 +802,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
     const s = await fresh();
     const wrong = await refusal(() => startFor(s, "meta_publish", "yes"));
     expect(wrong.reason).toBe("phrase");
-    expect(wrong.message).toMatch(/Type "allow publishing" to confirm\. Nothing was sent to Meta/);
+    expect(wrong.message).toMatch(/Type "allow" to confirm\. Nothing was sent to Meta/);
     expect((await refusal(() => startFor(s, "meta_ads", "allow publishing"))).reason).toBe(
       "phrase",
     );
@@ -811,7 +811,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
         accountId: s.account_id,
         profileId: s.profile_id,
         provider: "meta_publish",
-        confirmation: "allow publishing",
+        confirmation: "allow",
         config: null,
       }),
     );
@@ -837,7 +837,7 @@ describe("P3-20j — the flow, end to end against the fake Graph API", () => {
     expect(none).toBeInstanceOf(ExecutionConnectionError);
     expect(graph.calls).toHaveLength(0);
 
-    const started = await startFor(s, "meta_publish", "allow publishing");
+    const started = await startFor(s, "meta_publish", "allow");
     const outcome = await completeMetaCallback({
       accountId: s.account_id,
       query: { code: CODE, state: stateOf(started.authorize_url), error: null, error_reason: null },

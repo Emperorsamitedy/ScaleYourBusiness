@@ -132,7 +132,8 @@ export function MediaPanel(props: {
       const notice = await work();
       await props.onDone(notice);
     } catch (e) {
-      setError(e instanceof Error ? e.message : tr("failed"));
+      // A dropped connection is a TypeError in the browser's own words: ours instead.
+      setError(e instanceof Error && !(e instanceof TypeError) ? e.message : tr("failed"));
     } finally {
       setProgress(null);
       props.setBusy(false);

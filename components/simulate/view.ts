@@ -13,7 +13,14 @@ import type {
   SimOption,
   Unit,
 } from "../../lib/simulate/model";
-import { SIM, optionKey, simulateOption, valueText } from "../../lib/simulate/model";
+import {
+  SIM,
+  marginInput,
+  optionKey,
+  orderValueInput,
+  simulateOption,
+  valueText,
+} from "../../lib/simulate/model";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -146,6 +153,37 @@ export function defaultPicks(c: Catalog, x: SimInputs): SimOption[] {
     if (!picks.some((p) => optionKey(p) === optionKey(o))) picks.push(o);
   }
   return picks;
+}
+
+/* ── what a plan still needs from the owner (TASKS-TEDI 70) ── */
+
+export type PlanGapKey = "margin" | "revenue" | "orders" | "customers" | "channel";
+
+export interface PlanGap {
+  key: PlanGapKey;
+  /** The question that gives it, or the screen it is brought in on. */
+  href: string;
+}
+
+/**
+ * Pure: the facts a plan's figures rest on that aren't there yet and that the
+ * owner can give, each with where. The model's own inputs decide what is
+ * missing, so this never asks for a figure a connected shop already gives.
+ */
+export function planGaps(x: SimInputs): PlanGap[] {
+  const out: PlanGap[] = [];
+  if (marginInput(x.margin).range === null) out.push({ key: "margin", href: "/intake?ask=5.3a" });
+  if (orderValueInput(x.aov).range === null) {
+    // It is revenue ÷ orders: with the orders known, the revenue is what's missing.
+    if (x.site.stated_orders_monthly === null) {
+      out.push({ key: "orders", href: "/intake?ask=4.1b" });
+    } else {
+      out.push({ key: "revenue", href: "/intake?ask=4.1a" });
+    }
+  }
+  if (x.email.contacts === 0) out.push({ key: "customers", href: "/customers" });
+  if (x.content.social_channels === 0) out.push({ key: "channel", href: "/intake?ask=7.1" });
+  return out;
 }
 
 /** Pure: add or remove an option, holding the side by side to its maximum. */

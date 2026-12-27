@@ -123,12 +123,12 @@
       "decisions": "决定"
     },
     "more": "更多",
-    "rail": {
-      "more": "还有 {count} 个",
-      "fewer": "收起"
-    },
+    "related": "相关页面",
     "section": {
-      "marketing": "吸引客户"
+      "marketing": "吸引客户",
+      "doing": "经营情况",
+      "running": "资金与日常工作",
+      "compare": "与同行相比"
     }
   },
   "auth": {
@@ -198,14 +198,14 @@
       "button": "登录",
       "note": "这不是您的地址？请关闭此页面。可能有人把自己的链接发给了您；只要您不按下按钮，就不会发生任何事情。",
       "expiredHeadline": "该链接已失效。",
-      "expiredMessage": "登录链接仅可使用一次，并在 {minutes} 分钟后失效。请重新申请，新链接很快就会送达。",
+      "expiredMessage": "登录链接仅可使用一次，并在 {minutes} 分钟后失效。请重新申请。",
       "newLink": "通过邮件发送新的登录链接"
     },
     "choose": {
       "signedInAs": "已登录：{email}",
       "headline": "要打开哪个企业？",
       "add": "添加其他企业",
-      "foot": "每个企业都有各自的事实、团队和账单。一个企业的任何信息都不会出现在另一个企业中。"
+      "foot": "每个企业都有各自的事实、团队和账单，彼此分开。"
     },
     "how": "运作方式",
     "why": "为什么？",
@@ -314,7 +314,7 @@
     },
     "pause": {
       "title": "暂停 · 稍后继续",
-      "lede": "到目前为止的所有内容都已记录。留下邮箱，我会给您一个链接，在任何设备上都能重新打开这份档案。无需密码，无需账户。",
+      "lede": "您的回答已保存。留下邮箱，我会给您一个链接，在任何设备上都能继续。无需密码，无需账户。",
       "kept": "目前的内容都保存在您的账户中，可随时从首页继续。",
       "keepGoing": "继续"
     },
@@ -336,7 +336,7 @@
     "done": {
       "title": "访谈已完成。",
       "titleOpen": "第一批问题已完成。",
-      "lede": "我已经有足够的记录，可以对您的企业做初步解读。更深入的问题会在您看过第一份报告之后再问。",
+      "lede": "我已经有足够的信息来准备您的第一份报告。看过报告之后，我会再问其他问题。",
       "answers": "已记录的回答",
       "skipped": "已跳过",
       "unknown": "回答“不确定”",
@@ -820,8 +820,8 @@
       "none": "暂无记录。",
       "missing": "未记录 · 缺失",
       "basisNotRecorded": "依据未记录",
-      "history": "历史 · 已取代，永不删除",
-      "noHistory": "这个数字的输入还没有被取代过。"
+      "history": "以前的数值",
+      "noHistory": "这个数字所依据的内容还没有变化。"
     },
     "fold": {
       "how": "运作方式"
@@ -943,19 +943,19 @@
     },
     "findings": {
       "label": "发现 · 最紧急的在前",
-      "none": "没有任何问题有足够的证据可以指出。",
+      "none": "目前还没有证据足够充分、值得指出的问题。",
       "title": "{count, plural, other {# 项发现。}}",
       "measured": "已测量",
       "measuredTitle": "在您的网站上测量所得，而非主观判断"
     },
     "recs": {
       "label": "我会怎么做",
-      "none": "目前还没有计算能够支撑的建议。",
+      "none": "目前还没有您的数字能够支持的建议。",
       "title": "{count, plural, other {# 条建议。}}"
     },
     "hours": {
       "label": "营业时间 · 已观测 · {from} 至 {to}",
-      "none": "在任何已测量的日子里都没有出现信号。",
+      "none": "所有已测量的日子都没有异常。",
       "title": "{count, plural, other {您的每小时销售中有 # 个信号。}}",
       "link": "查看每个工作日",
       "tooEarly": "现在下结论还为时过早"
@@ -966,7 +966,7 @@
       "blocking": "阻塞项",
       "answer": "现在回答"
     },
-    "foot": "每个数字都标明了来源。估计值都标注为估计值；没有任何内容是编造的。",
+    "foot": "每个数字都标明了来源。估计值都标注为估计值。",
     "generatedFrom": "根据快照 {id} 生成。",
     "checkout": {
       "price": "这份报告的价格是 {price}。",
@@ -985,7 +985,7 @@
       "openingCheckout": "正在打开结账页面：报告在付款之后才会撰写",
       "confirming": "正在等待 Stripe 确认您的付款",
       "reading": "正在读取您的档案：请求正在处理中",
-      "readingLede": "利润率、盈亏平衡点、发现以及应对办法。通常需要大约一分钟；在任何内容显示到页面之前，都会先核对计算。",
+      "readingLede": "通常需要大约一分钟。",
       "readNow": "现在读取我的档案",
       "answerMore": "先多回答一些",
       "payFailed": "无法发起付款",
@@ -1299,14 +1299,14 @@
     "stillOpen": "仍待回答",
     "empty": {
       "query": "没有与“{query}”匹配的事实。",
-      "assumed": "没有任何事实依赖于假设。每个值都来自您、某个连接或计算。",
+      "assumed": "没有任何事实是假设。",
       "changed": "本月没有任何内容被替换。",
       "none": "暂无记录。"
     },
     "sectionChanged": "{count, plural, other {本月有 # 项变化}}",
     "noneRecorded": "暂无记录",
     "openMeta": "{count, plural, other {# 个问题}}",
-    "foot": "带删除线的行在有更准确的信息进来之前一直成立。记录中的任何内容都不会被删除。快照 {id} · {date}。",
+    "foot": "带删除线的行是早前的值。任何内容都不会被删除。快照 {id} · {date}。",
     "caption": "{section}：每项事实及其值、来源、依据和生效日期",
     "col": {
       "fact": "事实",
@@ -1408,7 +1408,7 @@
       },
       "open": {
         "heading": "尚未回答",
-        "lede": "回答这些问题会让 Lex 的报告和建议更准确。每个只需一分钟。",
+        "lede": "您的回答会让 Lex 的报告和建议更准确。",
         "answer": "回答"
       },
       "all": {
@@ -1447,7 +1447,7 @@
       },
       "caption": "{section}：每条事实及其值、来源和生效日期",
       "fold": "Lex 如何保存这份记录",
-      "foot": "数字变化时，早前的值会保留在下方，并注明有效截止日期。记录中的任何内容都不会被删除。快照 {id} · {date}。",
+      "foot": "早前的值保留在新值下方，并注明有效截止日期。任何内容都不会被删除。快照 {id} · {date}。",
       "progress": {
         "answered": "{total} 个问题中已回答 <b>{answered}</b> 个",
         "unknown": "<b>{unknown}</b> 个尚不确定",
@@ -1462,7 +1462,7 @@
     },
     "fill": {
       "heading": "仍缺少的信息",
-      "lede": "已保存的行中从未填写的字段。每个字段单独填写，行中其他内容保持不变。",
+      "lede": "填写您知道的内容。其他内容保持不变。",
       "unnamed": "未命名的行",
       "lookingUp": "{name}：网站、价格、配送、营业时间、优势和劣势由 ScaleX 自行查找，这里无需填写。",
       "choose": "请选择…",
@@ -1495,7 +1495,7 @@
         "edited": "已修改",
         "failed": "未保存"
       },
-      "foot": "每个值单独保存到事实表中，并标记为由您提供。记录的其他内容保持不变。",
+      "foot": "每个值都会保存到事实表中，并标记为由您提供。",
       "currency": "货币",
       "eg": "例如：{example}",
       "example": {
@@ -1551,7 +1551,8 @@
       "lede": "您说过在使用这些。连接后，它们的数字会自动进来。",
       "connect": "连接",
       "connectNamed": "连接 {name}"
-    }
+    },
+    "testPlan": "用您的数据测试计划"
   },
   "watch": {
     "meta": {
@@ -1895,6 +1896,10 @@
     },
     "decisions": "决定",
     "stats": "本月从起草到决定的中位时间：{median} · 已批准 {approved} / {decided}",
+    "waiting": {
+      "knows": "Lex 已经了解的情况",
+      "factSheet": "打开事实表"
+    },
     "empty": {
       "title": "没有需要决定的事项。",
       "lede": "提案来自您最新的诊断报告、观察循环在您的数字中发现的变化、未能达成的目标、广告和内容审查，以及您在聊天中提出的请求。每一项都会先出现在这里：会发生什么、依据是什么，以及拒绝意味着什么。没有您的同意，什么都不会执行。",
@@ -2172,10 +2177,10 @@
     },
     "export": "导出为 CSV",
     "empty": {
-      "everything": "记录中还没有内容。一旦有了，每条建议、决定、执行和事实变更都会永久保存在这里。",
+      "everything": "这里还没有内容。建议、决定和变更会显示在这里。",
       "decisions": "还没有建议或决定。",
       "ran": "还没有执行任何操作。未经您批准，什么都不会执行。",
-      "measured": "还没有评判结果。评判需要一次执行，以及一个用于测量的已连接来源。",
+      "measured": "还没有结果。需要先执行一项变更，并有已连接的来源来衡量它。",
       "facts": "没有任何事实在首次记录后被更改过。"
     },
     "now": "现在",
@@ -2194,7 +2199,7 @@
       "rate": "批准率：{arithmetic}。",
       "tooEarly": "{count, plural, other {# 项现在评判还为时过早。}}",
       "unmeasured": "{count, plural, other {# 项未测量：评判需要一个已连接的来源。}}",
-      "verdict": "每个评判都是基于已测量日子的计算，于当下读取。不会根据意图打分。"
+      "verdict": "每个评判都根据已测量的日子计算得出。"
     },
     "track": {
       "label": "我的过往准确率",
@@ -2208,7 +2213,7 @@
       "range": "范围 {range}",
       "basis": "依据：{basis}",
       "happened": "实际情况：{happened}",
-      "foot": "我在展示每项预测的那一刻，就把它连同我给出的范围记录下来，并在时间到了之后仅根据测量到的数字评分。评分无法更改。",
+      "foot": "我在展示每项预测时会连同范围一起记录，时间到了之后只根据测量到的数字评分。评分无法更改。",
       "cantTell": "“无法判断”表示没有测量到的数字，或者有我没有预测到的事情干扰了结果，比如一次送货。它永远不会被算作正确。"
     },
     "plain": {
@@ -2307,7 +2312,7 @@
     "headline": {
       "reading": "{count, plural, =1 {正在读取一个来源。} other {正在读取 # 个来源。}}",
       "stalled": "目前没有任何来源在读取。",
-      "none": "还没有接入任何来源。",
+      "none": "还没有连接任何来源。",
       "writesUnknown": "无法读取写入权限。",
       "canWrite": "{labels} 可以写入：仅限您批准的内容。",
       "nothingWritten": "我不能更改任何内容。",
@@ -2320,8 +2325,8 @@
       "disconnected": "已断开"
     },
     "banner": {
-      "see": "您可以看到接入了什么。",
-      "seeAndRead": "您可以看到接入了什么，并且现在就可以重新读取其中任何一项。",
+      "see": "您可以看到连接了什么。",
+      "seeAndRead": "您可以看到连接了什么，并且现在就可以重新读取其中任何一项。",
       "readAgainGroup": "立即重新读取",
       "readingOne": "正在读取 {label}…",
       "readAgain": "立即重新读取 {label}"
@@ -2343,7 +2348,7 @@
         "doneBoth": "您的公共主页及其 Instagram 账户已连接"
       },
       "lede": "ScaleX 不能替您创建：任何应用都不得代他人创建公共主页或账户。您在 Facebook 和 Instagram 上自行创建，ScaleX 会根据您的事实表给出要填写的内容。",
-      "show": "设置指南",
+      "show": "查看设置指南",
       "reading": "正在读取您的事实表…",
       "failed": "无法读取指南。请重新加载页面。",
       "step1": {
@@ -2459,8 +2464,12 @@
       }
     },
     "panel": {
-      "label": "配线架",
-      "title": "接入了什么",
+      "title": "已连接的平台",
+      "connectAnother": "连接其他平台",
+      "social": {
+        "posts": "发布您批准的内容。",
+        "postsAndReads": "发布您批准的内容，并读取每条帖子的表现。"
+      },
       "legendOn": "开",
       "legendOff": "关",
       "legendNever": "从不",
@@ -2478,7 +2487,7 @@
       "settings": "设置",
       "connect": "连接",
       "past": "{label} 已断开。凭据已删除；它产生的测量历史仍保留在您的档案中。",
-      "foot": "测量到的数字会在报告中取代您的估计值，而您的估计值仍保留在您的历史记录中。Google Ads 暂不可用：ScaleX 需要先获得 Google 的审核通过，任何账户才能连接。"
+      "foot": "测量到的数字会在报告中取代您的估计值，而您的估计值仍保留在您的历史记录中。"
     },
     "settings": {
       "access": "访问权限",
@@ -2491,7 +2500,6 @@
       "lastSync": "上次同步",
       "never": "从未",
       "history": "历史",
-      "shopifyAllOrders": "没有 read_all_orders 时，Shopify 只显示最近 {days, plural, other {# 天}}的订单，而这项权限需经 Shopify 审核通过。",
       "carts": "购物车",
       "cartsRead": "在同一个 read_orders 权限下，我还会读取未完成的结账及其中的商品。",
       "cartsCustomers": "有了 read_customers，我还会读取每个购物车的购物者邮箱及其邮件营销设置。购物车只保留一份经过哈希处理、无法还原的副本。Shopify 标记为已订阅的购物者会连同邮箱成为联系人，您可以删除他们。",
@@ -2591,20 +2599,16 @@
       },
       "shopify": {
         "s0": {
-          "why": "您的订单，每日营收、订单数和售出件数都来自这里；还有未完成的结账及其中的商品。",
+          "why": "您的订单，用于每日营收、订单数和售出件数；还有未完成的结账及其中的商品。Shopify 只让我看到最近 {days, plural, other {# 天}}。",
           "gives": "您的订单"
         },
         "s1": {
-          "why": "您的产品列表，以便把每个产品与您销售的东西匹配；还有每样产品的库存数量及其成本，以便我指出卖不动的库存。",
+          "why": "您的产品列表，包括库存和成本，以便与您销售的东西匹配，并指出卖不动的库存。",
           "gives": "您的产品列表"
         },
         "s2": {
-          "grant": "read_all_orders（可选，需经 Shopify 审核通过）",
-          "why": "也包括您更早的订单：有了它，我可以读取过去一整年的订单。没有它，Shopify 只让我看到最近 {days, plural, other {# 天}}。"
-        },
-        "s3": {
           "grant": "read_customers（可选）",
-          "why": "谁留下了未完成的结账，以便把购物车与您联系人列表中的某个人匹配。我只读取购物车购物者的邮箱，以及对方是否在 Shopify 中订阅了您的邮件营销。购物车保留一份经过哈希处理、无法还原的邮箱副本。Shopify 标记为已订阅的购物者会连同邮箱添加到您的联系人中，您可以在那里删除他们；其余的人只保留哈希副本。没有它，就不会匹配任何购物车。",
+          "why": "谁留下了未完成的结账，以便把购物车与联系人匹配。我只读取对方的邮箱，以及对方是否接收您的邮件营销。已订阅的人会连同邮箱添加到您的联系人中，您可以在那里删除他们。其余的人，我只保留一份无法还原的邮箱副本。",
           "gives": "谁留下了未完成的结账"
         }
       },
@@ -2673,10 +2677,10 @@
         "s3": "创建密钥并粘贴到下方。它以 <b>rk_test_</b> 或 <b>rk_live_</b> 开头。"
       },
       "shopify": {
-        "s1": "在 Shopify 的 <b>Dev Dashboard</b> 中，选择 <b>Create app</b>，然后选择 <b>Start from Dev Dashboard</b>，并为应用命名。",
-        "s2": "在应用的 <b>Versions</b> 标签页中，只添加以下 Admin API 权限范围，然后发布该版本：",
-        "s3": "在应用的 <b>Home</b> 中，选择 <b>Install app</b> 并选择您的网店。应用和网店必须属于同一个 Shopify 组织。",
-        "s4": "在应用的 <b>Settings</b> 中，复制客户端 ID 和客户端密钥，并连同您网店的 myshopify.com 地址一起填写在下方。"
+        "s1": "用您的 Shopify 账号打开 <link>dev.shopify.com/dashboard</link>。选择 <b>Create app</b>，然后选择 <b>Start from Dev Dashboard</b>，输入名称并选择 <b>Create</b>。",
+        "s2": "在 <b>Versions</b> 的 <b>Scopes</b> 中只添加以下权限，然后选择 <b>Release</b>：",
+        "s3": "选择 <b>Install app</b>，选择您的网店，然后选择 <b>Install</b>。",
+        "s4": "从 <b>Settings</b> 复制 <b>Client ID</b> 和 <b>Client secret</b>，连同您网店的 .myshopify.com 地址一起填入下方。"
       },
       "woocommerce": {
         "s1": "在 WordPress 中，打开 <b>WooCommerce</b>，然后依次打开 <b>Settings</b>、<b>Advanced</b>、<b>REST API</b>，并选择 <b>Add key</b>。",
@@ -2777,6 +2781,56 @@
           "label": "服务账户密钥文件",
           "placeholder": "在此粘贴整个 JSON 密钥文件"
         }
+      }
+    },
+    "consent": {
+      "approval": "未经您批准，不会发布、更改或发送任何内容。",
+      "full": "全部详情",
+      "may": {
+        "meta_publish": {
+          "a": "ScaleX 可以在您的 Facebook 主页和 Instagram 账户发布帖子，并删除这些帖子。"
+        },
+        "meta_ads": {
+          "a": "ScaleX 可以创建、暂停和恢复广告，并更改每日预算。",
+          "b": "ScaleX 绝不触碰账单或付款方式。"
+        },
+        "shopify_write": {
+          "a": "ScaleX 可以创建组合商品、降低价格，并更改您页面上的文字。",
+          "b": "ScaleX 绝不触碰结账、付款、订单或客户。"
+        },
+        "instagram": {
+          "a": "ScaleX 可以在您的 Instagram 账户发布帖子。",
+          "b": "ScaleX 无法删除这些帖子。只有您能在 Instagram 应用中删除。"
+        },
+        "tiktok_posting": {
+          "a": "ScaleX 可以在您的 TikTok 账户发布视频。",
+          "b": "ScaleX 无法删除这些帖子。只有您能在 TikTok 应用中删除。"
+        },
+        "tiktok_ads": {
+          "a": "ScaleX 每天读取一次您的营销活动。",
+          "b": "ScaleX 可以暂停或恢复营销活动，或更改其每日预算。"
+        },
+        "google_ads": {
+          "a": "ScaleX 每天读取一次您的营销活动。",
+          "b": "ScaleX 可以暂停或恢复营销活动，或更改其每日预算，幅度最多一半。"
+        },
+        "google": {
+          "a": "ScaleX 每天读取一次您的评价。",
+          "b": "ScaleX 可以回复评价，并更改您的营业时间。"
+        },
+        "email": {
+          "a": "ScaleX 可以用您的企业名称，给同意接收消息的客户发送邮件。",
+          "b": "已发送的邮件无法撤回。"
+        }
+      },
+      "limit": {
+        "meta_publish": "目前只有受邀的测试人员可以使用 Facebook 登录，也只有他们能看到帖子。",
+        "meta_ads": "目前只有受邀的测试人员可以使用 Facebook 登录。",
+        "instagram": "必须是 Instagram 专业账户。",
+        "tiktok_posting": "目前 TikTok 要求您的账户设为私密，只有您能看到帖子。",
+        "tiktok_ads": "ScaleX 绝不触碰账单或付款方式。",
+        "google_ads": "Google 的权限范围更大。ScaleX 只使用这一部分。",
+        "google": "Google 的权限范围更大。ScaleX 只使用这一部分。"
       }
     },
     "write": {
@@ -2961,7 +3015,7 @@
         "owner_only": "只有所有者才能授予或收回写入权限。没有向 Meta 发送任何内容。",
         "unavailable": "Facebook 登录暂不可用。请改用您自己的 Meta 应用。",
         "provider": "ScaleX 不提供这种 Meta 连接。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "这个 Meta 连接已经接通。请先断开它。",
         "start_again": "这次 Facebook 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Facebook 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
@@ -3118,7 +3172,7 @@
         "signed_out": "请先登录 ScaleX，然后再次连接 Google。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Google 发送任何内容。",
         "unavailable": "从 Google 读取评价尚未设置。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "Google 商家资料已经连接。请先撤销它，再连接另一个。",
         "start_again": "这次 Google 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Google 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
@@ -3306,7 +3360,7 @@
         "signed_out": "请先登录 ScaleX，然后再次连接 TikTok。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "发布到 TikTok 尚未设置。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "发布到 TikTok 已经连接。请先撤销它，再连接另一个账户。",
         "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
@@ -3380,7 +3434,7 @@
         "signed_out": "请先登录 ScaleX，然后再次连接 TikTok。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "TikTok Ads 尚未设置。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "TikTok 已经连接。请先撤销，再重新连接。",
         "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
@@ -3436,7 +3490,7 @@
         "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 Google 登录。没有向 Google 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 Google。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Google 发送任何内容。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "start_again": "这次 Google 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Google 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "google_error": "Google 登录没有完成。没有连接任何内容。",
@@ -3502,7 +3556,7 @@
         "signed_out": "请先登录 ScaleX，然后再次使用 Instagram 登录。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Instagram 发送任何内容。",
         "unavailable": "Instagram 登录尚未设置。",
-        "phrase": "确认短语不匹配。请按显示的内容输入，然后重新开始。",
+        "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
         "already_connected": "Instagram 已经登录。请先断开它，再使用另一个账户。",
         "start_again": "这次 Instagram 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Instagram 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
@@ -4131,7 +4185,7 @@
       },
       "range": "{low} 至 {high}",
       "steps": {
-        "title": "{count, plural, other {# 件事可以解决}}",
+        "title": "{count, plural, other {还差 # 件事}}",
         "shopper": {
           "title": "让 Lex 看到是谁留下了购物车",
           "body": "您店铺的连接还没有向 Lex 提供顾客信息，所以它能看到有购物车被留下，但不知道是谁的。请在连接中允许。",
@@ -4181,7 +4235,7 @@
       "metaBuffer": "对照您希望账上至少保留的金额",
       "metaZero": "未说明缓冲金额：对照账上余额为零",
       "none": "在谨慎的一端（销售慢、回款慢），每一周的余额都保持在这条线之上。",
-      "reading": "这是对您数字的一次解读，已写入您的观察日志和每周摘要。不会就此提出或执行任何事。",
+      "reading": "这也会写入您的观察日志和每周摘要。不会就此提出或执行任何事。",
       "askBuffer": "<link>告诉我您希望账上至少保留多少钱</link>，我就改为画出那条线。"
     },
     "weeks": {
@@ -4231,7 +4285,7 @@
       "assumedByName": "逐项列明的假设",
       "leftOut": "未计入",
       "sharpen": "可以让它更精确的",
-      "yours": "这里没有任何行业平均值：每个数字都是您的，要么已测量，要么由您陈述，要么在上面列明为假设。"
+      "yours": "每个数字都是您的，要么已测量，要么由您陈述，要么在上面列明为假设。没有行业平均值。"
     },
     "view": {
       "today": "今天",
@@ -4920,7 +4974,7 @@
       "start": "<link>从访谈开始</link>。"
     },
     "failed": {
-      "title": "您的销售管道未能加载。",
+      "title": "您的交易未能加载。",
       "body": "我们这边出了问题。请刷新页面重试。"
     },
     "consumer": {
@@ -5054,7 +5108,7 @@
     "import": {
       "label": "导入",
       "foot": "我读取的列：{columns}。",
-      "lede": "交易文件会带来其中的人，所以它的导入方式与客户名单相同：您声明其中的人同意了什么、如何同意的，这份声明会记录在它添加的每个联系人上。已有的联系人保留其原有的同意状态；已删除或已退订的地址会被拒绝。",
+      "lede": "请说明此文件中的人同意了什么以及是如何同意的：这会记录在它添加的每个联系人上。已有的联系人保留其原有的同意状态；已删除或已退订的地址会被拒绝。",
       "done": "{count, plural, other {已导入 # 笔交易。}}",
       "left": "{count, plural, other {有 # 行被略去。}}",
       "paste": "粘贴文件（CSV）",
@@ -5110,7 +5164,7 @@
     "meta": {
       "title": "评价 · ScaleX"
     },
-    "foot": "ScaleX 从不发布回复，也从不登录您的评价网站。只有在您连接了 Google 商家资料后，它才会读取您的 Google 评价，而且只读取。评价者的名字保留一年，您可以随时移除任何一条评价。",
+    "foot": "ScaleX 从不登录您的评价网站。只有在您连接了 Google 商家资料后，它才会读取您的 Google 评价；只有在您批准了回复的确切文字后，它才会在那里发布回复。评价者的名字保留一年，您可以随时移除任何一条评价。",
     "stars": {
       "none": "无评分",
       "of": "{stars} / {max}"
@@ -5253,6 +5307,21 @@
       "aria": "模拟器",
       "campaigns": "营销活动",
       "pricing": "假设定价"
+    },
+    "start": {
+      "heading": "如何制定并测试计划",
+      "line": "在花钱之前，先用您自己的数据试一试营销活动。",
+      "s1": "选择 {min} 到 {max} 个选项进行比较：一封邮件、一笔广告预算或一份内容日历。",
+      "s2": "查看每个选项在 {days} 天内大概能带来什么，以及最坏情况。",
+      "s3": "在您想要的选项下点击“提出这个方案”。在您于“等待您处理”中批准之前，什么都不会执行。",
+      "missing": "要得到完整的答案，还缺：",
+      "fact": {
+        "margin": "您的毛利率",
+        "revenue": "您的月营收",
+        "orders": "您每月的订单数",
+        "customers": "您的客户名单",
+        "channel": "一个您发帖的社交渠道"
+      }
     },
     "loading": "正在读取您的数字…",
     "signedOut": {
@@ -5533,7 +5602,7 @@
       "title": "{name}：每让出一单位货币，可能收回的现金",
       "meta": "扣除各自让出的部分后，收回现金最多的排在前面",
       "cantPropose": "我无法提出这个方案：{why}。",
-      "blocked": "您的一条规则拦下了 {option}，所以它以已拦截状态留在您的队列里，您可以看到我选择不提出的方案。"
+      "blocked": "您的一条规则拦下了 {option}。您可以在队列里看到它。"
     },
     "import": {
       "label": "没有连接网店？库存盘点也可以",
@@ -5895,7 +5964,7 @@
     "none": {
       "title": "尚未决定。",
       "sheetTitle": "可以做决定了。",
-      "copy": "一条固定规则会读取您的回答并做出选择：立即行动，或先观察。您能清楚看到是什么触发了这一选择。",
+      "copy": "您的回答决定 Lex 是立即行动还是先观察。您会清楚看到原因。",
       "decide": "立即决定"
     },
     "deferred": {
@@ -5959,7 +6028,7 @@
       "title": "无论是否在观察，始终如此",
       "yes": "没有您的同意，任何操作都不会执行，除非您已在<link>Lex 可以做什么</link>中允许 Lex 在限额内自行操作。您没有回复的建议会过期，绝不会默认执行。",
       "stop": "每个页面右上角的<b>全部停止</b>会立即停止所有操作。",
-      "limits": "您设定的限额始终有效。会突破限额的建议会被扣下，绝不会当作没问题的建议拿给您看。"
+      "limits": "您设定的限额始终有效。会突破限额的建议会被扣下。"
     }
   },
   "content": {
@@ -5971,7 +6040,7 @@
     "signedOut": {
       "eyebrow": "内容",
       "title": "从访谈开始。",
-      "body": "内容根据您的档案来规划：渠道、目标、产品与服务。回答十二个问题，就有真正可以用来规划的素材了。",
+      "body": "您的帖子会根据您提供的信息来规划。先从十二个问题开始。",
       "cta": "开始"
     },
     "aside": "更改内容目标",
@@ -6143,8 +6212,8 @@
     },
     "goals": {
       "label": "目标",
-      "title": "内容服务于什么",
-      "empty": "您的帖子要达到什么目的？设定一个目标，或采用 Lex 的建议。每条帖子都会写明它服务的目标。",
+      "title": "您的帖子要达到什么目的",
+      "empty": "添加一个目标，或采用 Lex 的建议。",
       "horizon": "{months, plural, other {# 个月}}",
       "target": "目标值 {value}",
       "inputLabel": "用您自己的话写下一个目标",
@@ -6154,7 +6223,7 @@
     "propose": {
       "label": "提议",
       "title": "在您批准之前，什么都不会制作",
-      "watching": "暂时还不行：我会观察您的企业直到 {day}，观察期结束前我不会提议任何事。您在上面设定的目标仍会影响我届时提议的内容。",
+      "watching": "暂时还不行：我会观察您的企业直到 {day}，观察期结束前我不会提议任何事。",
       "calendar": "提议一份内容日历",
       "calendarDone": "这份日历已在您的批准队列中。",
       "shotlist": "提议一份拍摄清单",
@@ -6429,7 +6498,7 @@
       "country": "{count, plural, other {有 # 个国家无法识别，已标为未知。}}",
       "label": "导入",
       "title": "导入您的客户名单",
-      "prose": "粘贴来自您的收银系统、预约系统、网店或电子表格的 CSV。它能识别的列：email、name、phone、country（这样每位客户都适用其所在地的邮件规则），以及（用于判断购买周期的）last order date、order count、total spent。请说明这些联系人同意了什么以及是如何同意的；这一声明会记录在每一行上。",
+      "prose": "粘贴来自您的收银系统、预约系统、网店或电子表格的 CSV。可以包含这些列：email、name、phone、country（这样每位客户都适用其所在地的邮件规则）、last order date、order count、total spent。请说明这些人同意了什么以及是如何同意的：这会记录在每个人名下。",
       "csv": "CSV 内容",
       "status": "他们同意了什么",
       "option": {
@@ -6488,7 +6557,7 @@
     },
     "segments": {
       "label": "分群",
-      "title": "算术，附带计算过程",
+      "title": "客户分组",
       "segment": "分群",
       "inIt": "人数",
       "emailable": "可发邮件",
@@ -6496,7 +6565,7 @@
       "hide": "隐藏",
       "why": "原因",
       "propose": "提议一封挽回邮件和一封感谢邮件",
-      "proposed": "{count, plural, other {您的批准队列中有 # 项提案。}}批准后不会直接发送。发送时会单独重新核对同意。",
+      "proposed": "{count, plural, other {您的批准队列中有 # 项提案。}}批准后不会直接发送。发送前会再次核对同意。",
       "nothing": "没有可提议的内容。",
       "queue": "打开队列"
     },
@@ -6792,7 +6861,7 @@
       "title": "还没有素材？三个 AI 候选",
       "titleOff": "AI 视频",
       "realFirst": "真实素材优先。这是为本简报中尚无素材的拍摄清单准备的备选方案。发送的内容由您资料中的事实和简报构成，绝不来自任何人输入的文字；每个片段从生成的那一刻起就标注为 AI 生成。",
-      "off": "AI 视频尚未开启。请自己拍摄：真实素材本来就优先。",
+      "off": "AI 视频尚未开启。目前请自己拍摄。",
       "month": "本月：AI 视频已花费 {spent}，上限为 {cap}。",
       "propose": "提议三个 AI 视频（约 {cost}）",
       "proposing": "正在提议…",
@@ -7121,6 +7190,8 @@
       "speed": "手机上的速度",
       "notMeasured": "尚未检查",
       "notMeasuredLine": "运行检查，看看您的网站在客户眼中表现如何。",
+      "noSpeed": "未测量",
+      "noSpeedLine": "上次检查未能测出速度。",
       "slow": "慢",
       "slowLine": "{page} 需要 {value} 才显示。理想值是 {good} 以内。",
       "mayCost": "可能造成 {range} 的损失",
@@ -7251,7 +7322,7 @@
     "signedOut": {
       "eyebrow": "客户支持",
       "title": "从访谈开始。",
-      "body": "客户助手根据您在访谈中提供并批准公开的事实来回答。回答十二个问题，就有真正可以发布的内容了。",
+      "body": "助手根据您在访谈中提供并批准公开的事实来回答客户。先回答前十二个问题即可开始。",
       "begin": "开始"
     },
     "headline": {
@@ -7262,14 +7333,14 @@
     "testWidget": "测试小组件",
     "failed": "没有成功",
     "faq": {
-      "tooFew": "{count, plural, other {只有 # 个待解决的问题：暂时还没有可归类的内容。有三个人问过，才算一个常见问题。}}",
+      "tooFew": "{count, plural, other {目前只有 # 个待解决的问题。有三个人问过，才算一个常见问题。}}",
       "proposed": "已归类。您已经给出的回答在您的批准队列中；其余的列在下面，等您回答。",
       "none": "已归类：还没有三个人问过同一件事。",
       "unanswered": "已归类。这些问题还没有人回答。请在对应的对话中回答其中一个，然后重新归类。"
     },
     "convos": {
       "label": "工单 · {tickets} · 对话 · {conversations}",
-      "empty": "还没有消息。来自您网站聊天的问题和发往您支持邮箱的邮件都会到这里，等待您处理的会被标出。",
+      "empty": "还没有消息。来自您网站聊天的问题和发往您支持邮箱的邮件都会到这里。",
       "messages": "{count, plural, other {{n} 条消息}} · {when}"
     },
     "waitingTitle": "{count, plural, =0 {没有人在等待您} other {# 位正在等待您}}",
@@ -7397,10 +7468,10 @@
       "title": "一个会说明自己是 AI 的助手",
       "paste": "把这一行代码粘贴到您的网站中。访客会看到一个自我介绍为自动回复的助手，它只根据上面已批准的列表回答，并会在对方要求转人工时立即转交给您。",
       "rotate": "更换密钥",
-      "keyPublic": "这个密钥按设计就是公开的。它只说明某次对话属于哪家企业。它不是登录凭据。",
+      "keyPublic": "这个密钥可以公开。它只说明某次对话属于哪家企业。它不是登录凭据。",
       "notEnabled": "尚未启用。启用后会创建小组件的公开密钥；在您批准回答之前，它不会对任何人说任何话。",
       "enable": "启用助手",
-      "foot": "助手只读取已批准的回答，其他什么都不读：不读您的档案、不读您的数字、不读您的连接，而且它无法更改任何东西。"
+      "foot": "助手只读取已批准的回答。它看不到您的档案、数字和连接，也无法更改任何东西。"
     },
     "inbox": {
       "label": "客户支持邮箱",
@@ -7418,7 +7489,7 @@
       "hours": "小时",
       "save": "保存",
       "clear": "清除",
-      "fine": "按自然小时计算，而不是按工作时间。每张等待中的工单都会显示它与这个时间相比的情况。只有在您设定了回复时间时，聊天才会把它告诉客户；否则不作任何承诺。",
+      "fine": "按自然小时计算，而不是按工作时间。只有在您设定了回复时间时，聊天才会告诉客户。",
       "setAt": "设定于 {when}。",
       "notify": "当有客户发来邮件时，给我的登录邮箱发通知（每小时最多一次，且仅在邮件功能设置好之后）"
     },
@@ -7485,7 +7556,7 @@
       "goSupport": "前往客户支持",
       "pretend": "一个模拟的客户页面 · 小组件在右下角",
       "seesLabel": "访客看到的样子",
-      "body": "这个页面代替您的网站。角落里的按钮就是真实的小组件，由同一个脚本加载，并与客户会使用的同一个公开端点通信。请问它一个您已批准的问题、一个您没有批准的问题，然后要求转人工。每一种情况都应当像<link>客户支持页面</link>上承诺的那样表现。"
+      "body": "角落里的按钮就是真实的助手，与您的客户看到的一样。请问一个您已批准的问题、一个没有批准的问题，然后要求转人工。您可以在<link>客户支持页面</link>上修改它的回答。"
     },
     "phone": {
       "label": "电话线路",
@@ -7666,7 +7737,7 @@
     "loading": "正在读取本周的人手覆盖…",
     "off": {
       "title": "团队模块已关闭。",
-      "body": "除非您开启，否则它会一直保持关闭；开关位于“<link>设置</link>”中的“模块”下。开启后，它会按岗位和小时，解读本周何时需要更多人手、何时人手多于所需，而绝不涉及任何个人的信息。"
+      "body": "在“<link>设置</link>”中的“模块”下开启，即可按岗位和小时查看何时需要更多或更少人手。它绝不涉及任何个人的信息。"
     },
     "how": "运作方式",
     "why": "为什么？"
@@ -7675,7 +7746,7 @@
     "label": "人员",
     "title": "每个人自己的数据",
     "ownerOnly": "只有作为所有者的您能看到",
-    "intro": "您的预约系统为每个人记录的内容，时间范围与企业自身数据相同的四周。这些是关于工作的事实，只向您显示：人员按姓名列出，这里的任何内容都不会变成针对某个人的提案。",
+    "intro": "您的预约系统为每个人记录的内容，时间范围与企业自身数据相同的四周。",
     "basis": "来自{source} · {from}至{to} · {count, plural, other {# 个记有人员的预约}}",
     "source": {
       "square": "Square 预约",
@@ -7735,7 +7806,7 @@
     "loading": "正在读取团队成员…",
     "signedOut": {
       "title": "请先注册。",
-      "body": "团队从您开始：登录后，您就可以在这里邀请与您共事的人。"
+      "body": "登录后，您就可以在这里邀请您的团队。"
     },
     "failed": "我们这边出了问题。请刷新页面重试。",
     "failedTry": "没有成功。请重试。",
@@ -7790,7 +7861,7 @@
     },
     "another": {
       "title": "经营不止一家企业？",
-      "body": "用同一个邮箱添加另一家企业。每一家都有自己的访谈、自己的团队和自己的账单；您可以在菜单中切换。",
+      "body": "每家企业都有自己的访谈、团队和账单，使用同一个邮箱。您可以在菜单中切换。",
       "add": "添加另一家企业"
     }
   },
@@ -10636,7 +10707,7 @@
         "startAgain": "这次 Facebook 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "noPending": "没有等待中的 Facebook 登录，或者它已过期。请再次使用 Facebook 登录。",
         "foreign": "这次 Facebook 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
-        "phraseNoMatch": "确认短语不匹配。请重新开始。",
+        "phraseNoMatch": "确认词不匹配。请重新开始。",
         "typePhrase": "请输入“{phrase}”以确认。没有向 Meta 发送任何内容。",
         "notOffered": "ScaleX 不提供这种 Meta 连接。",
         "unavailable": "Facebook 登录暂不可用。请改用您自己的 Meta 应用。",
@@ -10679,13 +10750,18 @@
         "squarePerms": "{provider}：Square 无法确认该令牌的权限",
         "squareNoLocations": "{provider}：该账户没有可读取的地点",
         "shopifyAllNeeded": "{provider}：店铺地址、客户端 ID 和客户端密钥都是必需的",
-        "shopifyAddress": "{provider}：店铺地址必须是您店铺的 myshopify.com 地址，例如 your-store.myshopify.com",
+        "shopifyAddress": "{provider}：请输入以 .myshopify.com 结尾的网店地址。在 Shopify 的“设置”中打开“域名”即可找到",
         "shopifyBothNeeded": "{provider}：客户端 ID 和客户端密钥都是必需的",
-        "shopifyRejected": "{provider}：这些凭据未被接受。请检查客户端 ID 和密钥，并确认该应用已安装在此店铺",
-        "shopifyStopped": "{provider}：店铺已不再接受此应用的令牌",
-        "shopifyMissing": "{provider}：该应用缺少一项所需的读取权限",
+        "shopifyRejected": "{provider}：客户端 ID 或客户端密钥未被接受。请在 Dev Dashboard 中从应用的 Settings 重新复制这两项",
+        "shopifyUnknownApp": "{provider}：没有应用使用此客户端 ID。请在 Dev Dashboard 中从应用的 Settings 重新复制客户端 ID",
+        "shopifyNotInstalled": "{provider}：该应用未安装在此网店。请在 Dev Dashboard 中打开该应用，选择 Install app，然后选择此网店",
+        "shopifyOtherOrg": "{provider}：应用和网店属于不同的 Shopify 组织。请在您网店所属的组织中创建应用",
+        "shopifyNoStore": "{provider}：此地址没有网店。请在 Shopify 的“设置”中打开“域名”，复制以 .myshopify.com 结尾的地址",
+        "shopifyStopped": "{provider}：网店不再接受该应用。请从 Dev Dashboard 重新安装，然后重新连接",
+        "shopifyMissing": "{provider}：该应用缺少一项权限。请在 Versions 的 Scopes 中添加 read_orders 和 read_products，选择 Release，然后在 Shopify 中批准更改",
         "shopifyScopesUnread": "{provider}：无法读取该应用已获授予的权限",
-        "shopifyNeeds": "{provider}：该应用需要 {missing}。请在 Dev Dashboard 的应用版本中添加，发布该版本后重新连接",
+        "shopifyNeeds": "{provider}：该应用需要 {missing}。请在 Versions 的 Scopes 中添加，选择 Release，在 Shopify 中批准更改，然后重新连接",
+        "shopifyExtra": "{provider}：该应用的权限超出了 ScaleX 允许的范围。请在 Versions 的 Scopes 中移除 {extra}，选择 Release，然后重新连接",
         "wooAllNeeded": "{provider}：店铺地址、consumer key 和 consumer secret 都是必需的",
         "wooFullAddress": "{provider}：店铺地址必须是完整地址，例如 https://your-store.com",
         "wooHttps": "{provider}：店铺地址必须以 https:// 开头",
@@ -11306,7 +11382,7 @@
       "net": "扣除 ScaleX 费用后"
     },
     "plainTitle": "{month}：ScaleX 为您做了什么",
-    "lede": "Lex 改了什么、这些改动被证实带来多少价值、ScaleX 收费多少，以及它发现的问题。只有当一项改动的结果被衡量后，这里的金额才会计入。",
+    "lede": "Lex 改了什么、带来多少价值、ScaleX 收费多少，以及发现的问题。只有当一项改动的结果被衡量后，这里的金额才会计入。",
     "month": {
       "title": "本月",
       "did": "Lex 做出的改动",
@@ -11317,7 +11393,7 @@
       "feeNone": "无",
       "net": "扣除 ScaleX 费用后的价值",
       "note": "只有当一项改动的结果被衡量后，这里的金额才会计入。",
-      "noteWatching": "Lex 仍处于最初几周的观察期，还没有做出任何改动，所以这里目前都是零。",
+      "noteWatching": "Lex 仍处于最初几周的观察期，还没有做出任何改动。",
       "waitingValue": "{count, plural, =0 {没有} other {#}}",
       "didValue": "{count, plural, =0 {还没有} other {#}}{undone, plural, =0 {} other {（# 项已撤销）}}"
     },
@@ -11995,7 +12071,7 @@
     "noSession": "请先登录 ScaleX，使用您在事务所使用的地址。",
     "create": {
       "title": "设置您的事务所",
-      "intro": "事务所位于客户企业之上。只有当企业所有者向您的事务所授予委托后，您才能访问该企业。",
+      "intro": "只有当客户企业的所有者向您的事务所授予委托后，您才能打开该企业。",
       "name": "事务所名称",
       "country": "国家",
       "type": "事务所类型",
@@ -12294,7 +12370,7 @@
     },
     "watch": {
       "title": "第 {day} 天，共 {of} 天。",
-      "note": "我每天读取您接入的数据，绝不自行更改任何内容。"
+      "note": "我每天读取您连接的数据，绝不自行更改任何内容。"
     },
     "decisions": {
       "by": "请在 {date} 前决定"
@@ -12768,18 +12844,14 @@
     "meta": {
       "title": "增长 · ScaleX"
     },
-    "title": "吸引客户，留住现有客户。",
-    "lede": "这里的每个工具都会为您准备好工作。未经您批准，不会发布、发送或更改任何东西。",
+    "title": "吸引更多客户。",
+    "lede": "这里的每个工具都会为您准备好工作，您只需批准。",
     "how": "如何运作",
     "waiting": "{count, plural, other {# 项等待您处理}}",
     "unanswered": "{count, plural, other {# 条等待回复}}",
-    "half": {
-      "bring": "吸引客户",
-      "keep": "留住客户"
-    },
     "tools": {
       "posts": {
-        "line": "Lex 为未来几周规划您的社交媒体帖子，并逐条起草。未经您批准，不会发出任何帖子。",
+        "line": "Lex 为未来几周规划您的帖子，并逐条起草。",
         "go": "规划我的帖子",
         "s1": "说明您的帖子用来做什么",
         "s2": "批准 Lex 提出的计划",
@@ -12793,7 +12865,7 @@
         "s3": "按拍摄单拍摄"
       },
       "site": {
-        "line": "Lex 以客户的视角检查您的网站，并建议更清楚的文字。每项更改上线前您都会先看到。",
+        "line": "Lex 以客户的视角检查您的网站，并建议更清楚的文字。",
         "go": "检查我的网站",
         "s1": "Lex 检查速度、手机端和购买路径",
         "s2": "Lex 提出更清楚的文字",
@@ -12808,7 +12880,7 @@
         "go2": "测试价格"
       },
       "customers": {
-        "line": "所有向您买过东西的人，按组整理，让合适的邮件发给合适的人。",
+        "line": "所有向您买过东西的人，已分好组。您可以给同意接收邮件的人发邮件。",
         "go": "打开我的名单",
         "s1": "导入名单，并说明每个人同意接收什么",
         "s2": "Lex 根据购买记录分组",

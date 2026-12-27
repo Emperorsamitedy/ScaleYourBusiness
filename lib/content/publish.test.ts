@@ -347,7 +347,7 @@ describe("P3-21a — proposePublishing", () => {
       accountId: b.account_id,
       provider: "meta_publish",
       secret: JSON.stringify({ access_token: "EAAconsentLater", page_id: ASSETS.page_id }),
-      confirmation: "allow publishing",
+      confirmation: "allow",
       verify: async () => ({ granted_scopes: expectedExecutionScopes("meta_publish") }),
       limitLlm: limitsLlm,
       now: NOW,

@@ -367,7 +367,7 @@ async function campaign(
         accountId: b.account_id,
         senderName: "Emberworks",
         replyTo: "hello@emberworks.test",
-        confirmation: "allow campaign email",
+        confirmation: "allow",
       });
     }
   }

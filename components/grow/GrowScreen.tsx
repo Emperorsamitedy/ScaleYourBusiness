@@ -2,9 +2,10 @@
 
 // /grow — Grow's front page (2026-11-23, the owner: "so many pages ... that
 // don't really have any clarity to simple users", Grow first). Pressing Grow
-// opens here: every tool this business sees, in Grow's two halves (bring in
-// customers, keep them), each as a card saying what it does in one line, the
-// one counted figure it has where it has one, and the button to press next.
+// opens here: every tool this business sees, in one list (TASKS-TEDI 94: the
+// menu's two groups stay in the menu), each as a card saying what it does in
+// one line, the one counted figure it has where it has one, and the button to
+// press next.
 // Which tools show is the menu's own rule (AppFrame visibleGroups), so the
 // front page and the rail never disagree.
 
@@ -17,8 +18,8 @@ import { itemKey, visibleGroups } from "../nav/AppFrame";
 import { ScreenIcon } from "../nav/nav-icons";
 import { PageHead } from "../sheet/PageHead";
 import { Skeleton } from "../ui/Skeleton";
-import { GROW_TOOLS, TOOL_HALF, TOOL_HREF, toolStatus } from "./grow-tools";
-import type { GrowHalf, GrowTool } from "./grow-tools";
+import { GROW_TOOLS, TOOL_HREF, toolStatus } from "./grow-tools";
+import type { GrowTool } from "./grow-tools";
 import "../../app/grow.css";
 
 /** A tool's second way in, where it has one: a price to test, beside a campaign. */
@@ -35,21 +36,24 @@ export function GrowScreen() {
     return item ? [{ tool, item }] : [];
   });
 
-  const half = (h: GrowHalf) => (
-    <section className="gw-half" aria-labelledby={`gw-${h}`}>
-      <h2 className="gw-half-title" id={`gw-${h}`}>
-        {t(`half.${h}`)}
-      </h2>
-      <div className="gw-grid">
-        {shown
-          .filter(({ tool }) => TOOL_HALF[tool] === h)
-          .map(({ tool, item }) => {
+  return (
+    <main className="screen pg gw">
+      <PageHead title={t("title")}>
+        <p className="gw-line">{t("lede")}</p>
+      </PageHead>
+      {counts === null && read.state === "reading" ? (
+        <div className="gw-card">
+          <Skeleton lines={4} />
+        </div>
+      ) : (
+        <div className="gw-grid">
+          {shown.map(({ tool, item }) => {
             const status = toolStatus(tool, counts);
             const second = SECOND[tool];
             return (
               <article key={tool} className="gw-card">
                 <ScreenIcon href={item.href} size={22} />
-                <h3 className="gw-name">{nav(`item.${itemKey(item)}`)}</h3>
+                <h2 className="gw-name">{nav(`item.${itemKey(item)}`)}</h2>
                 <p className="gw-what">{t(`tools.${tool}.line`)}</p>
                 {status && (
                   <p className={status.kind === "unanswered" ? "gw-status gw-due" : "gw-status"}>
@@ -69,24 +73,7 @@ export function GrowScreen() {
               </article>
             );
           })}
-      </div>
-    </section>
-  );
-
-  return (
-    <main className="screen pg gw">
-      <PageHead title={t("title")}>
-        <p className="gw-line">{t("lede")}</p>
-      </PageHead>
-      {counts === null && read.state === "reading" ? (
-        <div className="gw-card">
-          <Skeleton lines={4} />
         </div>
-      ) : (
-        <>
-          {half("bring")}
-          {half("keep")}
-        </>
       )}
     </main>
   );

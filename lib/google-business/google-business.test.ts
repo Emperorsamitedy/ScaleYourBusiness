@@ -154,7 +154,7 @@ describe("I-45a — starting the sign-in", () => {
     const { authorize_url, nonce } = await startGoogleLogin({
       accountId: s.account_id,
       profileId: s.profile_id,
-      confirmation: " Allow Replies And Hours ",
+      confirmation: " Allow ",
       config: CONFIG,
     });
     const u = new URL(authorize_url);
@@ -355,7 +355,7 @@ describe("I-45a — the consent, recorded like Meta's", () => {
       fetchImpl: fakeGoogle().fetch,
     };
     await expect(consentToGoogleReviews({ ...args, confirmation: "ok" })).rejects.toThrow(
-      /type "allow replies and hours"/,
+      /type "allow"/,
     );
     await expect(
       consentToGoogleReviews({ ...args, profileId: other.profile_id }),

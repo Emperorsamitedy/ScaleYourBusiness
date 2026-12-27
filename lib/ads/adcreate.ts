@@ -128,22 +128,24 @@ async function codeField(profileId: string, key: string): Promise<string | null>
 /**
  * Rule 13 for the new ops: the meta_ads connection's consent row covers
  * TODAY's consent lines. The row stores only a hash of what was shown and
- * typed; recomputed with today's lines (and the one phrase the screen
- * accepts), it matches only a consent given to today's wording — so a
+ * typed; recomputed with today's lines (and the word the screen accepts, or
+ * the phrase it asked for before TASKS-TEDI 96), it matches only a consent given to today's wording — so a
  * connection agreed before ad creation was in the consent has not agreed to it.
  */
 export async function adConsentCurrent(accountId: string): Promise<boolean> {
   const row = await activeExecutionConnection(accountId, "meta_ads");
   const phrase = EXECUTION_SETUP.meta_ads?.confirm_phrase;
   if (!row || phrase === undefined) return false;
-  const expected = hashConsentPayload({
-    account_id: accountId,
-    connection_id: row.id,
-    provider: "meta_ads",
-    granted_scopes: row.granted_scopes,
-    consent_lines: consentLines("meta_ads"),
-    typed_confirmation: phrase,
-  });
+  const expected = [phrase, "allow ad changes"].map((typed_confirmation) =>
+    hashConsentPayload({
+      account_id: accountId,
+      connection_id: row.id,
+      provider: "meta_ads",
+      granted_scopes: row.granted_scopes,
+      consent_lines: consentLines("meta_ads"),
+      typed_confirmation,
+    }),
+  );
   const [hit] = await db
     .select({ id: decisionLog.id })
     .from(decisionLog)
@@ -151,7 +153,7 @@ export async function adConsentCurrent(accountId: string): Promise<boolean> {
       and(
         eq(decisionLog.kind, "consent"),
         eq(decisionLog.ref_id, row.id),
-        eq(decisionLog.payload_hash, expected),
+        inArray(decisionLog.payload_hash, expected),
       ),
     )
     .limit(1);

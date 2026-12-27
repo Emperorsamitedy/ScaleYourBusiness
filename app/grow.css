@@ -56,19 +56,9 @@
 .gw .ph {
   margin-bottom: 8px;
 }
-.gw-half {
-  display: grid;
-  gap: 12px;
-  margin-top: 22px;
-}
-.gw-half-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 650;
-  color: var(--desk-ink);
-}
 .gw-grid {
   display: grid;
+  margin-top: 22px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 14px;
 }

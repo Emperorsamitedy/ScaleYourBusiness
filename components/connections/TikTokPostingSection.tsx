@@ -5,12 +5,13 @@
 // Its own card under write access: what SYB may post (the registry's
 // consent lines, verbatim), that TikTok's API can't delete a post, what
 // TikTok allows until it has audited SYB's app (everything private, "only
-// me"), a typed phrase before sending the owner to TikTok, and revoke in one
-// confirmed click. The phrase
-// stays English; the consent lines are said in the reader's language, with
+// me"), a typed word before sending the owner to TikTok, and revoke in one
+// confirmed click. The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -94,7 +95,7 @@ export function TikTokPostingSection({
 
   const c = view.connection;
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
   const who =
     view.account?.nickname ?? (view.account?.username ? `@${view.account.username}` : null);
 
@@ -170,7 +171,7 @@ export function TikTokPostingSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="tiktok_posting" open={c === null && open} limit={!view.audited}>
               {/* Access honesty: what TikTok allows until its audit of SYB's app passes. */}
               <p className="cn-note">
                 {view.audited ? t("access.audited") : t("access.unaudited")}
@@ -201,6 +202,7 @@ export function TikTokPostingSection({
                   </ul>
                 </div>
               )}
+              {c === null && <p className="cn-note">{t("tiktokScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -257,7 +259,6 @@ export function TikTokPostingSection({
             )}
             {c === null && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-tiktok">
-                <p className="cn-note">{t("tiktokScreen")}</p>
                 <form
                   className="cn-form"
                   method="post"
@@ -266,7 +267,7 @@ export function TikTokPostingSection({
                 >
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -298,7 +299,7 @@ export function TikTokPostingSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingWritten")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

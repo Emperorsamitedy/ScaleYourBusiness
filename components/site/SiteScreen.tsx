@@ -39,7 +39,15 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { SiteAuditSheet } from "./SiteAuditSheet";
 import { PresenceSection } from "./PresenceSection";
-import { bareUrl, dayWord, euroLine, measuredValue, pagePath } from "./site-view";
+import {
+  bareUrl,
+  dayWord,
+  euroLine,
+  measuredValue,
+  newestAudit,
+  pagePath,
+  phoneSpeed,
+} from "./site-view";
 import { Logo } from "../brand/Mark";
 
 interface SiteDetail {
@@ -128,7 +136,7 @@ const STATUS_TONE: Record<ProposalStatus, string> = {
  * clicks to buying, what customers look for that the site shows, and what
  * waits for a yes. Nothing is worked out here that the audit didn't measure.
  */
-function Glance({
+export function Glance({
   measured,
   audit,
   pending,
@@ -143,22 +151,23 @@ function Glance({
   tr: Tr;
   locale: AppLocale;
 }) {
-  const slow =
-    measured?.findings
-      .filter((f) => f.code === "lcp_slow")
-      .sort((a, b) => (b.evidence.value ?? 0) - (a.evidence.value ?? 0))[0] ?? null;
+  const speed = measured ? phoneSpeed(measured) : null;
+  const slow = speed && typeof speed === "object" ? speed : null;
   const slowPath = slow ? pagePath(slow.page_url, tr) : "";
   const broken = measured?.broken ?? [];
   const shown = audit ? audit.notes.filter((n) => n.found_on !== null) : [];
   const missing = audit ? audit.notes.filter((n) => n.found_on === null) : [];
   const first = pending[0] ?? null;
+  // The page's heading may already name the day of the older words check:
+  // then these two are "not measured", never "not checked yet" under it.
+  const unread = tr(audit ? "glance.noSpeed" : "glance.notMeasured");
   return (
     <section className="st-glance" aria-label={tr("glance.label")}>
       <article className="st-tile">
         <p className="st-tile-lab">{tr("glance.speed")}</p>
         {!measured ? (
           <>
-            <p className="st-tile-big">{tr("glance.notMeasured")}</p>
+            <p className="st-tile-big">{unread}</p>
             <p>{tr("glance.notMeasuredLine")}</p>
           </>
         ) : slow ? (
@@ -182,6 +191,11 @@ function Glance({
               </p>
             )}
           </>
+        ) : speed === "unmeasured" ? (
+          <>
+            <p className="st-tile-big">{tr("glance.noSpeed")}</p>
+            <p>{tr("glance.noSpeedLine")}</p>
+          </>
         ) : (
           <>
             <p className="st-tile-big good">{tr("glance.fast")}</p>
@@ -193,7 +207,7 @@ function Glance({
         <p className="st-tile-lab">{tr("glance.path")}</p>
         {!measured ? (
           <>
-            <p className="st-tile-big">{tr("glance.notMeasured")}</p>
+            <p className="st-tile-big">{unread}</p>
             <p>{tr("glance.notMeasuredLine")}</p>
           </>
         ) : (
@@ -248,6 +262,17 @@ function Glance({
   );
 }
 
+/** The last stored check; null when there is none or it can't be read just now. */
+async function storedAudit(): Promise<SiteAuditView | null> {
+  try {
+    const res = await fetch("/api/site/audit");
+    if (!res.ok) return null;
+    return ((await res.json()) as { audit?: SiteAuditView | null }).audit ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function tabName(p: SiteProposal, tr: Tr): string {
   try {
     const path = new URL(p.action.detail.url).pathname;
@@ -259,7 +284,7 @@ function tabName(p: SiteProposal, tr: Tr): string {
 
 export function SiteScreen({
   audit,
-  measured = { audit: null, failure: null },
+  measured: served = { audit: null, failure: null },
 }: {
   audit: SiteAudit | null;
   measured?: MeasuredAudit;
@@ -268,8 +293,43 @@ export function SiteScreen({
   const rich = useTranslations("site");
   const [state, setState] = useState<State>({ phase: "loading" });
 
+  // The last check, held here so the tiles, the tabs and the sheet all read
+  // the same one, and opening another tab never loses it. The browser can
+  // bring back a page as it was before the check ran, so the stored one is
+  // read again each time the page opens; only a newer check replaces it.
+  const [read, setRead] = useState<SiteAuditView | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkNotice, setCheckNotice] = useState<string | null>(null);
+  const last = newestAudit(served.audit, read);
+  const failed =
+    served.failure && (!last || Date.parse(served.failure.at) > Date.parse(last.ran_at))
+      ? tr("audit.notice.lastFailed", {
+          day: dayWord(served.failure.at, locale),
+          reason: served.failure.reason,
+        })
+      : null;
+
+  const check = async () => {
+    setChecking(true);
+    setCheckNotice(null);
+    try {
+      const res = await fetch("/api/site/audit", { method: "POST" });
+      const j = (await res.json()) as { audit?: SiteAuditView | null; error?: string };
+      const got = j.audit ?? null;
+      if (got) setRead((cur) => newestAudit(cur, got));
+      setCheckNotice(
+        res.ok && got ? tr("audit.notice.measured") : (j.error ?? tr("audit.notice.didntRun")),
+      );
+    } catch {
+      setCheckNotice(tr("audit.notice.tryAgain"));
+    } finally {
+      setChecking(false);
+    }
+  };
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/site");
+    const [res, stored] = await Promise.all([fetch("/api/site"), storedAudit()]);
+    if (stored) setRead((cur) => newestAudit(cur, stored));
     if (res.status === 401) return setState({ phase: "signedout" });
     const j = (await res.json()) as { proposals: SiteProposal[] };
     setState((cur) => ({
@@ -363,9 +423,7 @@ export function SiteScreen({
     })),
     {
       key: "measured",
-      label: measured.audit
-        ? tr("tabs.fix", { count: measured.audit.findings.length })
-        : tr("tabs.measure"),
+      label: last ? tr("tabs.fix", { count: last.findings.length }) : tr("tabs.measure"),
       tab: { kind: "measured" } as Tab,
     },
     ...(audit
@@ -385,10 +443,10 @@ export function SiteScreen({
   return (
     <main className="screen st-screen">
       <PageHead title={tr("title")}>
-        {measured.audit
+        {last
           ? tr("head.checkedPlain", {
-              day: dayWord(measured.audit.ran_at, locale),
-              count: measured.audit.page_reads,
+              day: dayWord(last.ran_at, locale),
+              count: last.page_reads,
             })
           : audit
             ? tr("head.checkedPlain", {
@@ -406,7 +464,7 @@ export function SiteScreen({
       </p>
 
       <Glance
-        measured={measured.audit}
+        measured={last}
         audit={audit}
         pending={ordered.filter((p) => p.status === "pending")}
         onOpen={(id) => setState({ ...s, tab: { kind: "change", id } })}
@@ -443,7 +501,12 @@ export function SiteScreen({
         )}
 
         {tab.kind === "measured" && (
-          <SiteAuditSheet initial={measured.audit} failure={measured.failure} />
+          <SiteAuditSheet
+            audit={last}
+            busy={checking}
+            notice={checkNotice ?? (checking ? null : failed)}
+            onRun={() => void check()}
+          />
         )}
 
         {tab.kind === "audit" && audit && (

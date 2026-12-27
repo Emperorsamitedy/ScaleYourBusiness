@@ -42,6 +42,7 @@ import {
   expectedExecutionScopes,
   verifyExecutionScopes,
 } from "./connections";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import { phraseHash } from "./meta-login";
 import type { TikTokCalls } from "./providers/tiktok";
 import {
@@ -54,7 +55,7 @@ import {
 import { resumeAfterReconnect } from "./pause";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
-export const TIKTOK_PHRASE = "allow tiktok posting";
+export const TIKTOK_PHRASE = CONSENT_WORD;
 export const TIKTOK_LOGIN_TTL_MS = 10 * 60 * 1000;
 const SKEW_MS = 60 * 1000;
 export const TIKTOK_COOKIE_PATH = "/api/connections/tiktok-posting";
@@ -62,7 +63,7 @@ export const TIKTOK_CALLBACK_PATH = "/api/connections/tiktok-posting/callback";
 export const TIKTOK_NONCE_COOKIE = "syb_tiktok_posting_nonce";
 
 export function tiktokPhraseMatches(typed: string): boolean {
-  return typed.trim().toLowerCase() === TIKTOK_PHRASE;
+  return consentWordMatches(typed);
 }
 
 /** The consent lines, verbatim from the registry, in the order the screen shows them. */
@@ -242,7 +243,7 @@ export function verifyTikTokState(
     );
   }
   if (state.phrase_hash !== phraseHash(TIKTOK_PHRASE)) {
-    throw new TikTokLoginError("phrase", "The confirmation phrase didn't match.", 422);
+    throw new TikTokLoginError("phrase", "The confirmation word didn't match.", 422);
   }
   return state;
 }

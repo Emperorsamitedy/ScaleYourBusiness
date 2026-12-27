@@ -23,7 +23,11 @@
 // advances to the next one. Nothing here executes anything (rule 12):
 // it records a human answer; the engine acts only on approved rows.
 //
-// Everything printed comes from the proposal's own data
+// Under the decisions is everything else that waits on the owner: questions
+// still open, platforms to connect, and what Lex already knows
+// (components/proposals/WaitingParts.tsx, TASKS-TEDI 88).
+//
+// Everything printed about a proposal comes from its own data
 // (components/proposals/queue-model.ts). The design's recommendation
 // box, per-line INCLUDED toggles and forecast track record have no data
 // behind them yet, so they are not drawn.
@@ -74,6 +78,8 @@ import {
 } from "./queue-model";
 import "../../app/queue.css";
 import { useRole } from "../auth/RoleContext";
+import { WaitingParts, useWaiting } from "./WaitingParts";
+import { inWaitingParts } from "./waiting-model";
 import { Fold } from "../sheet/Fold";
 import { Logo } from "../brand/Mark";
 import { rollbackThresholdMs } from "../../lib/site/health-rule";
@@ -308,6 +314,9 @@ export function QueueScreen() {
   const role = useRole();
   const mayDecide = role.can("proposals.decide");
   const decideWhy = role.why("proposals.decide");
+  const { sheet: factSheet, waits } = useWaiting();
+  // The menu's own name for this page, when what waits is not a decision.
+  const waitingTitle = useTranslations("nav.item")("proposals");
   const [state, setState] = useState<State>({ phase: "loading" });
   // Per proposal, keyed by id (and BULK for the bulk sheet): one sheet's
   // choice never leaks into another's.
@@ -525,6 +534,8 @@ export function QueueScreen() {
     keyHandler.current = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       if (isTypingTarget(e.target as HTMLElement | null)) return;
+      // On a question or a platform further down, a key never answers a decision.
+      if (inWaitingParts(e.target as Element | null)) return;
       if (state.phase !== "ready" || state.busy) return;
       const k = e.key.toLowerCase();
       if (k === "j" || k === "k") {
@@ -625,6 +636,8 @@ export function QueueScreen() {
     { key: "earlier", label: t("chart.queue.earlier"), count: earlier.length, color: "#4fa08a" },
   ];
   const ringTotal = ringSlices.reduce((a, s) => a + s.count, 0);
+  // Never a decision yet: the list beside the page would hold only its heading.
+  const sideEmpty = ringTotal === 0 && listed.length === 0;
   // The value bars share one scale, and only when every money range is in one currency.
   const waitingRanges = q.pending.flatMap((p) => {
     const r = effectOf(p);
@@ -1025,7 +1038,31 @@ export function QueueScreen() {
     </p>
   );
 
-  const emptySheet = (
+  const checkReport = (className: string) => (
+    <button
+      type="button"
+      className={className}
+      disabled={busy || !role.can("proposals.generate")}
+      title={role.why("proposals.generate") ?? undefined}
+      onClick={() => void generate()}
+    >
+      {t("empty.check")} <span aria-hidden="true">→</span>
+    </button>
+  );
+  // No decision waits. If something else does, the page is headed by that and
+  // its parts follow; "nothing" is said only once the rest has been read.
+  const emptySheet = waits ? (
+    <div className="q-waiting-head">
+      {!narrow && (
+        <h1 className="q-title" tabIndex={-1} ref={emptyRef}>
+          {waitingTitle}
+        </h1>
+      )}
+      {checkReport("q-quiet q-quiet-desk")}
+    </div>
+  ) : factSheet === "reading" ? (
+    <p className="q-loading">{t("loading")}</p>
+  ) : (
     <section className="q-sheet q-empty">
       <h1 className="q-title" tabIndex={-1} ref={emptyRef}>
         {t("empty.title")}
@@ -1033,15 +1070,7 @@ export function QueueScreen() {
       <Fold>
         <p>{t("empty.lede")}</p>
       </Fold>
-      <button
-        type="button"
-        className="q-btn q-btn-inline"
-        disabled={busy || !role.can("proposals.generate")}
-        title={role.why("proposals.generate") ?? undefined}
-        onClick={() => void generate()}
-      >
-        {t("empty.check")} <span aria-hidden="true">→</span>
-      </button>
+      {checkReport("q-btn q-btn-inline")}
     </section>
   );
 
@@ -1209,10 +1238,14 @@ export function QueueScreen() {
             {q.business && <span className="q-mast-meta">{q.business}</span>}
           </div>
           <div className="q-mast-row q-mast-big">
-            <h1 className="q-waiting">
-              {q.pending.length === 0
-                ? t("m.nothingWaiting")
-                : t("m.waiting", { count: q.pending.length })}
+            <h1 className="q-waiting" {...(waits && !open ? { tabIndex: -1, ref: emptyRef } : {})}>
+              {q.pending.length > 0
+                ? t("m.waiting", { count: q.pending.length })
+                : waits
+                  ? waitingTitle
+                  : factSheet === "reading"
+                    ? t("decisions")
+                    : t("m.nothingWaiting")}
             </h1>
             {open && (
               <p className="q-pos">
@@ -1230,6 +1263,7 @@ export function QueueScreen() {
           {noticeBox}
           {stampedNotes()}
           {open ? mobileCard(open) : emptySheet}
+          <WaitingParts sheet={factSheet} />
           {heldBack}
         </main>
       </div>
@@ -1453,8 +1487,8 @@ export function QueueScreen() {
     <div className="q-app">
       {header}
       {live}
-      <div className="q-body">
-        <aside className="q-side" aria-label={t("side.label")}>
+      <div className={sideEmpty ? "q-body q-body-one" : "q-body"}>
+        <aside className="q-side" aria-label={t("side.label")} hidden={sideEmpty}>
           <div className="q-side-head">
             <h2 className="q-side-label q-side-label-ink">
               {t("side.needs", { count: pendingIds.length })}
@@ -1643,6 +1677,7 @@ export function QueueScreen() {
         <main className="q-main">
           {noticeBox}
           {bulk ? bulkSheet : open ? sheet(open) : emptySheet}
+          <WaitingParts sheet={factSheet} />
         </main>
       </div>
     </div>

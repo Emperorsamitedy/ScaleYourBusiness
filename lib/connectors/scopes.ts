@@ -31,7 +31,7 @@ export const SCOPE_REGISTRY = {
   /**
    * Shopify (P2-14). Real scope handles, reported back by Shopify for every
    * token, so registry membership is a genuine check. read_all_orders is
-   * optional: it needs Shopify's approval, and without it history is 60 days.
+   * accepted from an app that has it and never asked for (NEVER_ASKED).
    * read_customers is optional too (idea 47, owner decision I-47b,
    * 2026-10-30): with it a cart's shopper is read, hashed and matched to a
    * contact; without it no cart is matched.
@@ -135,9 +135,19 @@ export interface ScopeGuideEntry {
 }
 
 /**
+ * Scopes a credential may carry that the guide never asks for. Shopify gives
+ * read_all_orders only to an app that applied for it, so it isn't in the list
+ * an owner picks from (TASKS-TEDI 91). An app that has it still connects, and
+ * a year of orders is read instead of 60 days.
+ */
+export const NEVER_ASKED: Readonly<
+  Partial<Record<keyof typeof SCOPE_REGISTRY, readonly string[]>>
+> = { shopify: ["read_all_orders"] };
+
+/**
  * The connect screen's instructions ARE the registry, rendered (P2-07): one
- * entry per registered scope, and a test fails if either list gains a member
- * the other lacks.
+ * entry per registered scope but those in NEVER_ASKED, and a test fails if
+ * either list gains a member the other lacks.
  */
 export const SCOPE_GUIDE: Readonly<
   Record<keyof typeof SCOPE_REGISTRY, readonly ScopeGuideEntry[]>
@@ -176,25 +186,19 @@ export const SCOPE_GUIDE: Readonly<
       scope: "read_orders",
       grant: "read_orders",
       // Idea 47: abandonedCheckouts sits under read_orders too (Shopify docs, read 2026-10-29).
-      why: "Your orders, which is where daily revenue, order count and units sold come from, and the checkouts left unfinished, with what was in them.",
+      why: "Your orders, for daily revenue, order count and units sold, and the checkouts left unfinished, with what was in them. Shopify shows me the last 60 days.",
     },
     {
       scope: "read_products",
       grant: "read_products",
       // Feature 34: the same scope covers variants' stock and inventory items' unit cost
       // (Shopify's docs, read 2026-10-22), so stock needs no further permission.
-      why: "Your product list, so each product can be matched to what you sell, and how many of each you have in stock with what they cost you, so I can point out stock that isn't selling.",
-    },
-    {
-      scope: "read_all_orders",
-      grant: "read_all_orders (optional, Shopify must approve it)",
-      why: "Your older orders too: with it I read a full year back. Without it Shopify shows me only the last 60 days.",
-      only_in_guide: true,
+      why: "Your product list, with stock and cost, so I can match it to what you sell and point out stock that isn't selling.",
     },
     {
       scope: "read_customers",
       grant: "read_customers (optional)",
-      why: "Who left an unfinished checkout, so a cart can be matched to someone on your contact list. I read only the email of a cart's shopper and whether they're subscribed to your email marketing in Shopify. Carts keep a scrambled copy of the email. Shoppers Shopify lists as subscribed are added to your contacts with their email, where you can erase them, and the rest keep only the scrambled copy. Without it no cart is matched.",
+      why: "Who left an unfinished checkout, so I can match the cart to a contact. I read only their email and whether they get your email marketing. Subscribers join your contacts with their email, where you can erase them. For everyone else I keep only a scrambled copy of the email.",
     },
   ],
   woocommerce: [

@@ -32,6 +32,7 @@ import {
   connectForExecution,
   disconnectExecution,
 } from "../execution/connections";
+import { CONSENT_WORD, consentWordMatches } from "../execution/consent-word";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { refreshAccess } from "../google-business/client";
 import type { FetchLike, GadsCustomer } from "./client";
@@ -39,11 +40,11 @@ import { CUSTOMER_ID_RE } from "./client";
 
 export const GOOGLE_ADS_PROVIDER = "google_ads" as const;
 
-/** What the owner types to confirm: the act, in their words. */
-export const GOOGLE_ADS_PHRASE = "allow google ads";
+/** What the owner types to confirm: the one word, in any language (consent-word.ts). */
+export const GOOGLE_ADS_PHRASE = CONSENT_WORD;
 
 export function googleAdsPhraseMatches(typed: string): boolean {
-  return typed.trim().toLowerCase() === GOOGLE_ADS_PHRASE;
+  return consentWordMatches(typed);
 }
 
 /** The consent lines, verbatim from the registry, in the order the screen shows them. */

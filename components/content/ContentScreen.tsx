@@ -158,6 +158,7 @@ interface Producible {
 
 type State =
   | { phase: "loading" }
+  | { phase: "failed" }
   | { phase: "signedout" }
   | {
       phase: "ready";
@@ -362,6 +363,7 @@ export function ContentScreen() {
   const [unloadable, setUnloadable] = useState<ReadonlySet<string>>(new Set());
   const detailRef = useRef<HTMLElement | null>(null);
   const { tr, locale } = useTr("content");
+  const common = useTr("common").tr;
   const plainWords = useTr("content.plain");
   const stored = useTr("content.stored").tr;
   const day = (iso: string) => dayWord(iso, locale);
@@ -370,11 +372,13 @@ export function ContentScreen() {
   const titleOf = (item: ContentItem) => itemTitle(item, tr);
 
   const load = useCallback(async () => {
-    const [contentRes, goalsRes] = await Promise.all([fetch("/api/content"), fetch("/api/goals")]);
-    if (contentRes.status === 401 || goalsRes.status === 401) {
-      return setState({ phase: "signedout" });
-    }
-    const content = (await contentRes.json()) as {
+    const failed = () =>
+      setState((cur) =>
+        cur.phase === "ready"
+          ? { ...cur, busy: false, notice: common("unreachable") }
+          : { phase: "failed" },
+      );
+    let content: {
       items: ContentItem[];
       producible: Producible[];
       publish_notes?: Record<string, string>;
@@ -391,7 +395,21 @@ export function ContentScreen() {
       film?: Record<string, FilmSheetData>;
       context?: PostsContext | null;
     };
-    const goals = (await goalsRes.json()) as { goals: Goal[]; suggestions: Suggestion[] };
+    let goals: { goals: Goal[]; suggestions: Suggestion[] };
+    try {
+      const [contentRes, goalsRes] = await Promise.all([
+        fetch("/api/content"),
+        fetch("/api/goals"),
+      ]);
+      if (contentRes.status === 401 || goalsRes.status === 401) {
+        return setState({ phase: "signedout" });
+      }
+      if (!contentRes.ok || !goalsRes.ok) return failed();
+      content = (await contentRes.json()) as typeof content;
+      goals = (await goalsRes.json()) as typeof goals;
+    } catch {
+      return failed();
+    }
     setState((cur) => ({
       phase: "ready",
       goals: goals.goals,
@@ -418,7 +436,7 @@ export function ContentScreen() {
       newGoal: "",
       open: cur.phase === "ready" ? cur.open : null,
     }));
-  }, []);
+  }, [common]);
 
   useEffect(() => {
     void load();
@@ -468,6 +486,13 @@ export function ContentScreen() {
       </main>
     );
   }
+  if (state.phase === "failed") {
+    return (
+      <main className="screen ct-screen">
+        <PageHead title={common("unreachable")} />
+      </main>
+    );
+  }
   if (state.phase === "signedout") {
     return (
       <main className="auth-stage">
@@ -491,13 +516,20 @@ export function ContentScreen() {
   const s = state;
   const act = async (payload: Record<string, unknown>, doneNotice: string) => {
     setState({ ...s, busy: true, notice: null });
-    const res = await fetch("/api/content", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const j = (await res.json()) as { error?: string; item_ids?: string[] };
-    if (!res.ok) {
+    let ok = false;
+    let j: { error?: string; item_ids?: string[] };
+    try {
+      const res = await fetch("/api/content", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      j = (await res.json()) as typeof j;
+      ok = res.ok;
+    } catch {
+      j = { error: common("unreachable") };
+    }
+    if (!ok) {
       setState({ ...s, busy: false, notice: j.error ?? tr("failed") });
       return null;
     }
@@ -508,12 +540,23 @@ export function ContentScreen() {
 
   const addGoal = async (statement: string) => {
     if (statement.trim() === "") return;
-    setState({ ...s, busy: true });
-    await fetch("/api/goals", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ statement }),
-    });
+    setState({ ...s, busy: true, notice: null });
+    try {
+      const res = await fetch("/api/goals", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ statement }),
+      });
+      if (!res.ok) {
+        setState({ ...s, busy: false, notice: tr("failed") });
+        return;
+      }
+    } catch {
+      setState({ ...s, busy: false, notice: common("unreachable") });
+      return;
+    }
+    // It is saved: the box empties even if the read after it fails, so it isn't added twice.
+    setState({ ...s, busy: true, notice: null, newGoal: "" });
     await load();
   };
 
@@ -1247,7 +1290,11 @@ export function ContentScreen() {
                             method: "POST",
                             headers: { "content-type": "application/json" },
                             body: JSON.stringify({ action: "propose_publish", item_id: open.id }),
-                          });
+                          }).catch(() => null);
+                          if (!res) {
+                            setState({ ...s, busy: false, notice: common("unreachable") });
+                            return;
+                          }
                           const j = (await res.json().catch(() => ({}))) as {
                             error?: string;
                             proposed?: number;

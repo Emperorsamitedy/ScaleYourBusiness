@@ -63,7 +63,7 @@ To know when picking this up:
 
 - [x] 11. One left sidebar in the exact same position on every page
 - [x] 12. Names always visible, never icons alone
-- [ ] 13. 4 to 6 items, grouped well; pages stay spacious (they will send the exact grouping)
+- [x] 13. 4 to 6 items, grouped well; pages stay spacious (they will send the exact grouping)
 - [x] 14. No "‹" fold handle
 - [x] 15. No scrollbar arrows in the sidebar
 - [x] 16. Sign out closer to the bottom of the screen
@@ -74,7 +74,7 @@ To know when picking this up:
 - [x] 21. "Firms with access" in plain words; connected platforms grouped into socials and everything else
 - [x] 22. No page scrolls through empty space (Firms, How Lex works)
 - [x] 23. Space between the top bar and Home's question box
-- [ ] 24. Things reachable from more than one place, pages still spacious
+- [x] 24. Things reachable from more than one place, pages still spacious
 
 ## Notifications
 
@@ -141,7 +141,7 @@ To know when picking this up:
 
 - [x] 68. The marketing part high quality and smart
 - [x] 69. ScaleX looks at a business's social profiles from the outside (consistent covers, a clean bio)
-- [ ] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
+- [x] 70. How to start making and testing business plans once the data is in: an answer, /simulate exists
 
 ## New on 26 December
 
@@ -151,26 +151,41 @@ are about are live, so 71, 72, 77 to 81 and 83 to 85 start now; 73 to 76 start o
 `guide` and `screen` are merged, because they change the same files.
 
 - [x] 71. Landing demo card: the 4th tab shows ScaleX's own solution (today it is the 3rd again, a bit changed), the 5th only needs Approve
-- [~] 72. The same words never shown twice next to each other ("Grow" above the left menu, and elsewhere)
+- [x] 72. The same words never shown twice next to each other ("Grow" above the left menu, and elsewhere)
 - [x] 73. The strip of known facts in the interview: each in a small box, pressing it opens its question with the answer in it, to change
 - [x] 74. Q5.2 (costs that go up with sales) has no "Nothing": add it, there and on every list question where none is a real answer; clearer questions and choices
 - [x] 75. Q8.2b ("If you had one sentence to tell someone why to choose you") is too situational: ask it plainly, only where it matters, or not at all
 - [x] 76. The pause card's sentence ("Everything so far is kept in your account…") on one line where there is room
-- [~] 77. A Connect button in the bell, between the platform's name and the X
-- [~] 78. "Orders older than 60 days" out of the Shopify row
-- [~] 79. "Send a test" becomes "Send a test notification"
-- [~] 80. The hours without notifications (21:00 and 08:00) can be set
-- [~] 81. "Email me a warning when:" with the list straight under it; "You get one when:" goes
+- [x] 77. A Connect button in the bell, between the platform's name and the X
+- [x] 78. "Orders older than 60 days" out of the Shopify row
+- [x] 79. "Send a test" becomes "Send a test notification"
+- [x] 80. The hours without notifications (21:00 and 08:00) can be set
+- [x] 81. "Email me a warning when:" with the list straight under it; "You get one when:" goes
 - [x] 82. SMS instead of WhatsApp? Costs looked up (below). The owner, 26 December: "Keep WhatsApp". No SMS
-- [~] 83. Partner console above Plan and billing in the left menu
-- [~] 84. No "Don't remind me" on the fact sheet
-- [~] 85. The "not sure" answers listed on the fact sheet, between "Connect what you use" and "Everything Lex knows"
+- [x] 83. Partner console above Plan and billing in the left menu
+- [x] 84. No "Don't remind me" on the fact sheet
+- [x] 85. The "not sure" answers listed on the fact sheet, between "Connect what you use" and "Everything Lex knows"
 
 82, read on Twilio's own pages on 26 December 2026: an SMS to Hungary is $0.091 a part, to Germany
 $0.112, to the US $0.0083 plus a carrier fee of about half a cent. A part is 160 characters, but only 70
 (67 in a longer text) once it holds a letter outside the basic set, as Hungarian ő and ű are. A sender
 name is free, but Hungarian networks replace it with a number. WhatsApp is $0.005 to Twilio plus Meta's
 fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notifications cost nothing.
+
+## New after 26 December 15:23 (read 27 December)
+
+- [x] 86. The left menu: the business's own menu always first on the left; a page's own groups ("Bring in customers", "Keep customers") in a second column beside it, towards the middle. This is the grouping 13 and 24 waited for
+- [x] 87. No "4 more" / "6 more" in the menu: every item is always shown
+- [x] 88. Decisions becomes the page for everything that needs doing: what is still to answer, the decisions, the connections still to make, and what is already known
+- [x] 89. The website check's results stay after "Change some words" and coming back; the tiles never say "Not checked yet" above a result
+- [x] 90. Stronger colours on "Fix first", "Worth fixing", "Small"
+- [x] 91. Connecting Shopify: `read_all_orders` isn't in Shopify's list, so never ask for it; connecting made short and clear, and a refusal says what to do
+- [x] 92. Connected platforms: Instagram, Facebook and TikTok can be connected from the page itself; "connected", never "plugged in" or "patch panel"
+- [x] 93. "No Facebook Page or professional Instagram account yet?": one short sentence, not a block
+- [x] 94. Grow: "Bring in more customers."; "Every tool here drafts the work for you. You just need to approve."
+- [~] 95. Clear, common words, and nothing on a screen that doesn't need to be there
+- [x] 96. To allow something the person types "allow", not "allow instagram posting", with much shorter text: on every platform
+- [ ] 97. Later, no hurry (their words): the owner can give Lex their own name for it. Sent to #submit-a-feature-request
 
 ## Waiting on them
 

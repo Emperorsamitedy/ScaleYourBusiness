@@ -1,8 +1,9 @@
 /* The owner app's shell (components/nav/AppFrame.tsx), redrawn 2026-11-18
    from the mockups the owner picked ("a mix between A and B"; yes to the
-   navigation). A bar across the top with four places; under it a rail of
-   the open place's screens; on a phone the places are a
-   bar along the bottom and the screens a row that scrolls sideways.
+   navigation). A bar across the top with four places; under it the
+   business's menu on the left and, beside it, the open place's screens; on a
+   phone the places are a bar along the bottom and the screens a row that
+   scrolls sideways.
 
    The palette is the sheet system's own (app/sheet.css): the bar and the
    rail are the masthead, the page is the desk. What is new is the shape: a
@@ -16,6 +17,7 @@
 :root {
   --sx-top: 60px;
   --sx-rail: 236px;
+  --sx-side: 180px;
   --sx-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -322,9 +324,16 @@
   color: var(--sheet-ink-2);
 }
 
-/* ── the rail: the open place's screens ── */
+/* ── the two columns: the business's own menu, then the open place's screens ── */
 
 .sx-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+/* What stands right of the main column: the second column, then the page. */
+.sx-page {
   flex: 1 1 auto;
   display: flex;
   align-items: stretch;
@@ -379,7 +388,8 @@
 .sx-rail-list::-webkit-scrollbar {
   display: none;
 }
-.sx-rail ul {
+.sx-rail ul,
+.sx-side ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -387,8 +397,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
-/* Under the business's own screens: switching business, who you are here, and
-   the way out, one small gap above the bottom of the screen. */
+/* Under the list: switching business, who you are here, and the way out, one
+   small gap above the bottom of the screen. */
 .sx-rail-foot {
   flex: none;
   padding: 8px 12px;
@@ -425,10 +435,31 @@
   width: 18px;
   height: 18px;
 }
-.sx-rail-group + .sx-rail-group {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--desk-rule);
+/* The second column: narrower and quieter than the first, on the page's own
+   ground, at its place beside every screen of Decisions, Insights and Grow.
+   Everything the place has is listed; a list taller than the screen scrolls,
+   with no scrollbar drawn. */
+.sx-side {
+  position: sticky;
+  top: var(--sx-top);
+  z-index: 29;
+  align-self: flex-start;
+  flex: none;
+  width: var(--sx-side);
+  height: calc(100vh / var(--sx-zoom, 1) - var(--sx-top));
+  height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top));
+  box-sizing: border-box;
+  padding: 14px 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: var(--desk-ink);
+  border-right: 1px solid var(--desk-rule);
+}
+.sx-side::-webkit-scrollbar {
+  display: none;
+}
+.sx-side-group + .sx-side-group {
+  margin-top: 18px;
 }
 .sx-rail-sec {
   margin: 0 0 6px;
@@ -436,12 +467,6 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--desk-ink-2);
-}
-/* The business's own name as the section's: a long one is cut on its line. */
-.sx-rail-biz {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .sx-item {
   position: relative;
@@ -468,6 +493,15 @@
 .sx-item > svg {
   flex: none;
 }
+.sx-side .sx-item {
+  min-height: 34px;
+  padding: 0 8px;
+  gap: 10px;
+  font-size: 13px;
+}
+.sx-side .sx-rail-sec {
+  padding: 0 8px;
+}
 .sx-item:hover {
   background: var(--raised);
   color: var(--desk-ink);
@@ -487,6 +521,10 @@
   border-radius: 0 3px 3px 0;
   background: var(--accent-desk);
 }
+.sx-side .sx-item[aria-current]::before {
+  left: -8px;
+  top: 6px;
+}
 .sx-item-label {
   flex: 1 1 auto;
   min-width: 0;
@@ -495,7 +533,8 @@
   white-space: nowrap;
 }
 /* A name is never cut in the column: one longer than its line takes two. */
-.sx-rail .sx-item-label {
+.sx-rail .sx-item-label,
+.sx-side .sx-item-label {
   padding: 5px 0;
   line-height: 1.3;
   white-space: normal;
@@ -534,13 +573,6 @@
   background: none;
   color: var(--desk-ink-2);
 }
-.sx-more-items {
-  display: none;
-}
-.sx-more-items.open {
-  display: block;
-}
-
 /* The bar along the bottom is a phone's: it is drawn only in the narrow
    layout further down. It shared this "display: none" with Lex's face until
    the face came to every width (L4b), and the rule that replaced it kept the
@@ -690,6 +722,64 @@
   }
 }
 
+/* No room for a second column: it is one row above the page that scrolls
+   sideways, everything still in it. From 1280px the two columns leave a page
+   the room one column leaves it at 1100px, which every page, the report and
+   the queue with columns of their own, and Lex docked beside them, was laid
+   out for. */
+@media (max-width: 1279px) {
+  .sx-page {
+    flex-direction: column;
+  }
+  .sx-side {
+    position: static;
+    align-self: stretch;
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    padding: 8px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--desk-rule);
+  }
+  .sx-side-group,
+  .sx-side ul,
+  .sx-side li {
+    display: contents;
+  }
+  .sx-side .sx-rail-sec {
+    display: none;
+  }
+  .sx-side .sx-item {
+    flex: none;
+    width: auto;
+    min-height: 40px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: 14px;
+    border: 1px solid var(--desk-rule);
+    border-radius: var(--r-pill);
+  }
+  .sx-side .sx-item-label {
+    padding: 0;
+    white-space: nowrap;
+  }
+  .sx-side .sx-item[aria-current] {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--sheet-ink);
+  }
+  .sx-side .sx-item[aria-current] .sx-item-count {
+    color: var(--sheet-ink-2);
+  }
+  .sx-side .sx-item[aria-current]::before {
+    display: none;
+  }
+}
+
 /* Less room: the search says only its icon, then Ask Lex does. */
 @media (max-width: 1239px) {
   .sx-search-word,
@@ -781,80 +871,8 @@
   .sx-top .es-mast-note {
     display: none;
   }
-  .sx-body {
-    flex-direction: column;
-  }
-  /* The rail is one row that scrolls sideways; nothing is held behind "more". */
+  /* The business's menu and the column's foot are the sheet behind "More". */
   .sx-rail {
-    position: static;
-    /* The row is as wide as the screen and scrolls inside itself. */
-    align-self: stretch;
-    min-width: 0;
-    width: auto;
-    height: auto;
-    flex-direction: row;
-    gap: 6px;
-    padding: 8px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    border-right: 0;
-    border-bottom: 1px solid var(--desk-rule);
-    scrollbar-width: none;
-  }
-  .sx-rail::-webkit-scrollbar {
-    display: none;
-  }
-  /* The row's foot is the sheet behind "More". */
-  .sx-rail-foot {
-    display: none;
-  }
-  /* "Your business" is the sheet behind "More" here, not chips in the row;
-     on Home, where it is the whole rail, there is no row at all. */
-  .sx-rail-group[data-group="business"] {
-    display: none;
-  }
-  .sx-rail:not(:has(.sx-rail-group:not([data-group="business"]))) {
-    display: none;
-  }
-  .sx-rail-sec,
-  .sx-more-row {
-    display: none;
-  }
-  .sx-rail-list,
-  .sx-rail-group,
-  .sx-rail ul,
-  .sx-rail li,
-  .sx-more-items,
-  .sx-more-items.open {
-    display: contents;
-  }
-  .sx-rail-group + .sx-rail-group {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .sx-rail .sx-item-label {
-    padding: 0;
-    white-space: nowrap;
-  }
-  .sx-item {
-    flex: none;
-    width: auto;
-    min-height: 40px;
-    padding: 0 14px;
-    gap: 8px;
-    border: 1px solid var(--desk-rule);
-    border-radius: var(--r-pill);
-  }
-  .sx-item[aria-current] {
-    background: var(--paper);
-    border-color: var(--paper);
-    color: var(--sheet-ink);
-  }
-  .sx-item[aria-current] .sx-item-count {
-    color: var(--sheet-ink-2);
-  }
-  .sx-item[aria-current]::before {
     display: none;
   }
   .sx-bar {
@@ -967,6 +985,7 @@
 @media print {
   .sx-top,
   .sx-rail,
+  .sx-side,
   .sx-bar,
   .sx-fab {
     display: none;

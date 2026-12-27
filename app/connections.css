@@ -1,4 +1,4 @@
-/* Connections — the patch panel and write access (the owner's
+/* Connections — the list of platforms and write access (the owner's
    Connections design, 2026-10-17). components/connections/*. Built on
    sheet.css: the page head, the .cs paper sheet and the .rt ruled table.
    Read and write are separated by structure — two sheets — never by
@@ -110,7 +110,7 @@
   margin-left: 8px;
 }
 
-/* the patch panel */
+/* the list of platforms */
 .cn-table-wrap {
   padding: 4px 14px 0;
 }
@@ -218,6 +218,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
+}
+.cn-more {
+  padding: 14px 14px 0;
 }
 .cn-acts .ghost:not(.quiet) {
   min-height: 44px;
@@ -583,7 +586,7 @@
   }
 }
 
-/* phones: the patch panel becomes one ruled block per source */
+/* phones: the list becomes one ruled block per source */
 @media (max-width: 899px) {
   .cn-table-wrap {
     padding: 0;
@@ -700,7 +703,7 @@
   }
 }
 
-/* import bookings (specs/bookings.md §5): its own sheet under the patch panel */
+/* import bookings (specs/bookings.md §5): its own sheet, in the files part */
 .bk-card {
   margin-top: 20px;
 }
@@ -799,7 +802,11 @@
   }
 }
 
-/* What a permission allows, folded until it is being granted (ConsentFold). */
+/* A permission being granted: its short lines, under the platform's name. */
+.cn-may {
+  margin-top: 12px;
+}
+/* Its full wording, folded (ConsentFold). */
 .cn-allows {
   margin: 10px 0 0;
   max-width: none;
@@ -816,8 +823,8 @@
 }
 
 /* ── Guided page set-up (components/connections/PageSetupSection.tsx) ──
-   One card above the write access it leads to: a question, one paragraph and
-   a fold. Inside the fold, three numbered steps; each piece of the kit is a
+   One sentence above the write access it leads to, whose link opens the card:
+   one paragraph and three numbered steps; each piece of the kit is a
    row with its text, where it came from, and a button that copies it. */
 .cn-setup {
   margin-top: 20px;
@@ -828,8 +835,15 @@
   font-size: 14.5px;
   line-height: 1.55;
 }
-.cn-setup-fold {
-  margin-top: 12px;
+/* Until it is opened: one sentence and its link, on the desk. */
+.cn-setup-line {
+  margin: 20px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--desk-ink);
+}
+.cn-setup-line a {
+  color: inherit;
 }
 .cn-setup-steps {
   display: grid;

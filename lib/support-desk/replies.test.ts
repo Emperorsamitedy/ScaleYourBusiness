@@ -231,8 +231,8 @@ describe("P4-10 — THE DONE-WHEN: a fixture email becomes a ticket, the draft c
       userId: b.user_id,
       body: edited,
     });
-    const expected = textToSend(edited, true, "Fernhill Ceramics");
-    expect(expected.endsWith(replyDisclosure("Fernhill Ceramics"))).toBe(true);
+    const expected = textToSend(edited, true, "Fernhill Ceramics", "en");
+    expect(expected.endsWith(replyDisclosure("Fernhill Ceramics", "en"))).toBe(true);
     expect(approved).toMatchObject({
       status: "approved",
       ai_drafted: true,
@@ -414,10 +414,38 @@ describe("P4-10 — approval, decline and the disclosure", () => {
     expect(ok.sent_text).not.toContain("automated assistant");
 
     // A pasted copy of the disclosure doesn't count, and deleting it from the body removes nothing.
-    expect(textToSend("Short.", true, "X")).toBe(`Short.\n\n--\n${replyDisclosure("X")}`);
+    expect(textToSend("Short.", true, "X", "en")).toBe(
+      `Short.\n\n--\n${replyDisclosure("X", "en")}`,
+    );
     expect(
-      textToSend(`Short.\n\n--\n${replyDisclosure("X")}`, true, "X").split(replyDisclosure("X")),
+      textToSend(`Short.\n\n--\n${replyDisclosure("X", "en")}`, true, "X", "en").split(
+        replyDisclosure("X", "en"),
+      ),
     ).toHaveLength(3);
+  });
+
+  it("a drafted reply's disclosure is in the language the business's customers read", async () => {
+    const b = await business();
+    await db
+      .update(businessProfiles)
+      .set({ language: "hu-HU" })
+      .where(eq(businessProfiles.id, b.profile_id));
+    const { ticketId } = await emailTicket(b);
+    const drafted = await draftReply({
+      profileId: b.profile_id,
+      ticketId,
+      llm: groundedOn("We ship within 2 working days, and delivery takes 1–3 days after that."),
+    });
+    if (!drafted.drafted) throw new Error(drafted.message);
+    const ok = await approveReply({
+      profileId: b.profile_id,
+      replyId: drafted.reply.id,
+      userId: b.user_id,
+      body: "Két munkanapon belül feladjuk.",
+    });
+    expect(ok.sent_text).toBe(
+      `Két munkanapon belül feladjuk.\n\n--\n${replyDisclosure("Fernhill Ceramics", "hu-HU")}`,
+    );
   });
 
   it("declining is recorded, sends nothing, and frees the ticket for a new reply", async () => {

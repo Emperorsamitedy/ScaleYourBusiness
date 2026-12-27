@@ -11,7 +11,7 @@ const GOOGLE_PROFILE =
   "Google Business Profile: Google's product name, as Google names it in each language";
 
 export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> = {
-  "connections.guide.shopify.s3.grant": {
+  "connections.guide.shopify.s2.grant": {
     terms: ["customer"],
     reason: "the Shopify scope code read_customers, not a word to translate",
   },
@@ -57,18 +57,6 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     terms: ["approval"],
     reason:
       "Meta's own approvals of SYB (Advanced Access and the verifications), not the owner approving a proposal",
-  },
-  "connections.panel.foot": {
-    terms: ["approval"],
-    reason: "Google's own sign-off of SYB for Google Ads, not the owner approving a proposal",
-  },
-  "connections.settings.shopifyAllOrders": {
-    terms: ["approval"],
-    reason: "Shopify's own sign-off of the app's scope, not the owner approving a proposal",
-  },
-  "connections.guide.shopify.s2.grant": {
-    terms: ["approval"],
-    reason: "Shopify's own sign-off of the app's scope, not the owner approving a proposal",
   },
   "connections.write.facebook.testerNote": {
     terms: ["approval"],

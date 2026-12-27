@@ -376,10 +376,6 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
     terms: ["support"],
     reason: "“a range the data supports”: backs up, not customer support",
   },
-  "report.findings.none": {
-    terms: ["support"],
-    reason: "“the evidence supports”: backs up, not customer support",
-  },
   "report.share.lede": {
     terms: ["lead"],
     reason: "“leads into your account”: goes into, not a sales lead",

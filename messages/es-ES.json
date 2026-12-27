@@ -123,12 +123,12 @@
       "decisions": "Decisiones"
     },
     "more": "Más",
-    "rail": {
-      "more": "{count} más",
-      "fewer": "Mostrar menos"
-    },
+    "related": "Páginas relacionadas",
     "section": {
-      "marketing": "Atraer clientes"
+      "marketing": "Atraer clientes",
+      "doing": "Cómo va el negocio",
+      "running": "Dinero y día a día",
+      "compare": "Frente a otros"
     }
   },
   "auth": {
@@ -198,14 +198,14 @@
       "button": "Iniciar sesión",
       "note": "¿No es su dirección? Cierre esta página. Puede que alguien le haya enviado su propio enlace, y no ocurre nada a menos que pulse el botón.",
       "expiredHeadline": "Ese enlace ha caducado.",
-      "expiredMessage": "Los enlaces de inicio de sesión funcionan una sola vez y caducan al cabo de {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}. Pida uno nuevo y le llegará en un momento.",
+      "expiredMessage": "Los enlaces de inicio de sesión funcionan una sola vez y caducan al cabo de {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}. Pida uno nuevo.",
       "newLink": "Enviarme un nuevo enlace de inicio de sesión"
     },
     "choose": {
       "signedInAs": "Sesión iniciada como {email}",
       "headline": "¿Qué negocio?",
       "add": "Añadir otro negocio",
-      "foot": "Cada negocio conserva sus propios datos, su equipo y su factura. Nada de uno se muestra nunca en otro."
+      "foot": "Cada negocio tiene sus propios datos, su equipo y su factura, separados de los demás."
     },
     "how": "Cómo funciona",
     "why": "¿Por qué?",
@@ -314,7 +314,7 @@
     },
     "pause": {
       "title": "Pausa · terminar más tarde",
-      "lede": "Todo lo respondido hasta ahora ya está registrado. Deje un correo electrónico y le daré un enlace que vuelve a abrir este perfil en cualquier dispositivo. Sin contraseña ni cuenta.",
+      "lede": "Sus respuestas están guardadas. Deje un correo electrónico y le daré un enlace para seguir desde cualquier dispositivo. Sin contraseña ni cuenta.",
       "kept": "Todo lo respondido hasta ahora queda guardado en su cuenta. Vuelva desde Inicio cuando quiera.",
       "keepGoing": "Seguir"
     },
@@ -336,7 +336,7 @@
     "done": {
       "title": "La entrevista ha terminado.",
       "titleOpen": "Las primeras preguntas están listas.",
-      "lede": "Tengo el registro que necesito para una primera lectura del negocio. Las preguntas más a fondo llegarán después, cuando haya visto el primer informe.",
+      "lede": "Tengo suficiente para su primer informe. Habrá más preguntas cuando lo haya visto.",
       "answers": "Respuestas registradas",
       "skipped": "Omitidas",
       "unknown": "Respondidas con «No lo tengo claro»",
@@ -1045,10 +1045,10 @@
     },
     "export": "Exportar como CSV",
     "empty": {
-      "everything": "Aún no hay nada en el registro. Cuando lo haya, cada sugerencia, decisión, ejecución y dato cambiado quedará aquí para siempre.",
+      "everything": "Aún no hay nada. Aquí aparecerán las sugerencias, las decisiones y los cambios.",
       "decisions": "Aún no hay sugerencias ni decisiones.",
       "ran": "No se ha ejecutado nada. Nada se ejecuta sin su aprobación.",
-      "measured": "Aún no hay veredictos. Un veredicto necesita una ejecución y una fuente conectada que lo mida.",
+      "measured": "Aún no hay resultados. Primero debe aplicarse un cambio, con una fuente conectada que lo mida.",
       "facts": "Ningún dato ha cambiado desde que se registró por primera vez."
     },
     "now": "ahora",
@@ -1067,7 +1067,7 @@
       "rate": "Tasa de aprobación: {arithmetic}.",
       "tooEarly": "{count, plural, one {# todavía sin valorar: es demasiado pronto.} many {# todavía sin valorar: es demasiado pronto.} other {# todavía sin valorar: es demasiado pronto.}}",
       "unmeasured": "{count, plural, one {# sin medir: un veredicto necesita una fuente conectada.} many {# sin medir: un veredicto necesita una fuente conectada.} other {# sin medir: un veredicto necesita una fuente conectada.}}",
-      "verdict": "Cada veredicto es un cálculo sobre días medidos, leídos ahora: nada se valora por la intención."
+      "verdict": "Cada veredicto se calcula a partir de días medidos."
     },
     "track": {
       "label": "Mi historial de aciertos",
@@ -1081,7 +1081,7 @@
       "range": "rango {range}",
       "basis": "Con qué base: {basis}",
       "happened": "Qué ocurrió: {happened}",
-      "foot": "Registro cada previsión en el momento en que la muestro, con el rango que di, y la valoro cuando ha pasado su plazo, solo a partir de cifras medidas. Una valoración no se puede cambiar.",
+      "foot": "Registro cada previsión con su rango cuando la muestro y, pasado su plazo, la valoro solo con cifras medidas. Una valoración no se puede cambiar.",
       "cantTell": "«No se puede saber» significa que no había cifras medidas, o que se interpuso algo que no entraba en mi previsión, como una entrega. Nunca cuenta como acierto."
     },
     "plain": {
@@ -1217,8 +1217,8 @@
       "none": "No hay ninguno registrado.",
       "missing": "no registrado · falta",
       "basisNotRecorded": "base no registrada",
-      "history": "Historial · valores sustituidos, nunca borrados",
-      "noHistory": "Todavía no se ha sustituido ningún dato de entrada de esta cifra."
+      "history": "Valores anteriores",
+      "noHistory": "Todavía no ha cambiado nada de lo que forma esta cifra."
     },
     "fold": {
       "how": "Cómo funciona"
@@ -1340,19 +1340,19 @@
     },
     "findings": {
       "label": "Hallazgos · lo más urgente primero",
-      "none": "Nada que las pruebas respalden con la solidez suficiente como para señalarlo.",
+      "none": "Todavía no hay nada con pruebas suficientes para señalarlo.",
       "title": "{count, plural, one {# hallazgo.} many {# hallazgos.} other {# hallazgos.}}",
       "measured": "medido",
       "measuredTitle": "Medido en su sitio web, no juzgado"
     },
     "recs": {
       "label": "Lo que yo haría al respecto",
-      "none": "Aún no hay ninguna recomendación que los cálculos puedan respaldar.",
+      "none": "Aún no hay recomendaciones que sus cifras respalden.",
       "title": "{count, plural, one {# recomendación.} many {# recomendaciones.} other {# recomendaciones.}}"
     },
     "hours": {
       "label": "Horario comercial · OBSERVADO · {from} a {to}",
-      "none": "No se activa ninguna señal en ningún día medido.",
+      "none": "Nada fuera de lo normal en ningún día medido.",
       "title": "{count, plural, one {# señal en sus ventas por horas.} many {# señales en sus ventas por horas.} other {# señales en sus ventas por horas.}}",
       "link": "Ver cada día de la semana",
       "tooEarly": "Aún es pronto para decirlo"
@@ -1363,7 +1363,7 @@
       "blocking": "Bloqueante",
       "answer": "Responder ahora"
     },
-    "foot": "Cada cifra indica de dónde procede. Las estimaciones se marcan como estimaciones; no se inventa nada.",
+    "foot": "Cada cifra indica de dónde procede. Las estimaciones se marcan como estimaciones.",
     "generatedFrom": "Generado a partir de la instantánea {id}.",
     "checkout": {
       "price": "Este informe cuesta {price}.",
@@ -1382,7 +1382,7 @@
       "openingCheckout": "Abriendo el pago: el informe se paga antes de redactarlo",
       "confirming": "Esperando a que Stripe confirme su pago",
       "reading": "Leyendo su perfil: la solicitud está en curso",
-      "readingLede": "El margen, el punto de equilibrio, los hallazgos y qué hacer al respecto. Suele tardar alrededor de un minuto; los cálculos se comprueban antes de que nada llegue a la página.",
+      "readingLede": "Suele tardar alrededor de un minuto.",
       "readNow": "Leer mi perfil ahora",
       "answerMore": "Responder más antes",
       "payFailed": "no se ha podido iniciar el pago",
@@ -1460,14 +1460,14 @@
     "stillOpen": "Aún pendientes",
     "empty": {
       "query": "Ningún dato coincide con «{query}».",
-      "assumed": "Ningún dato se basa en un supuesto: cada valor procede de usted, de una conexión o de un cálculo.",
+      "assumed": "Ningún dato es un supuesto.",
       "changed": "Este mes no se ha sustituido nada.",
       "none": "Todavía no hay nada registrado."
     },
     "sectionChanged": "{count, plural, one {# cambiado este mes} many {# cambiados este mes} other {# cambiados este mes}}",
     "noneRecorded": "nada registrado",
     "openMeta": "{count, plural, one {# pregunta} many {# preguntas} other {# preguntas}}",
-    "foot": "Las líneas tachadas fueron ciertas hasta que llegó algo mejor. Nunca se borra nada del registro. Instantánea {id} · {date}.",
+    "foot": "Las líneas tachadas son valores anteriores. Nunca se borra nada. Instantánea {id} · {date}.",
     "caption": "{section}: cada dato con su valor, su fuente, su base y la fecha desde la que es válido",
     "col": {
       "fact": "Dato",
@@ -1569,7 +1569,7 @@
       },
       "open": {
         "heading": "Preguntas abiertas",
-        "lede": "Responderlas afina el informe y las sugerencias de Lex. Cada una lleva un minuto.",
+        "lede": "Con sus respuestas, el informe y las sugerencias de Lex son más precisos.",
         "answer": "Responder"
       },
       "all": {
@@ -1608,7 +1608,7 @@
       },
       "caption": "{section}: cada dato con su valor, de dónde viene y la fecha desde la que vale",
       "fold": "Cómo lleva Lex este registro",
-      "foot": "Cuando una cifra cambia, el valor anterior queda debajo con la fecha hasta la que valió. Nada del registro se borra nunca. Instantánea {id} · {date}.",
+      "foot": "Los valores anteriores quedan debajo del nuevo, con la fecha hasta la que valieron. Nunca se borra nada. Instantánea {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> de {total, plural, one {# pregunta respondida} many {# preguntas respondidas} other {# preguntas respondidas}}",
         "unknown": "<b>{unknown}</b> sin tener {unknown, plural, one {clara} many {claras} other {claras}}",
@@ -1623,7 +1623,7 @@
     },
     "fill": {
       "heading": "Datos que aún faltan",
-      "lede": "Campos que una fila guardada nunca tuvo. Cada uno se completa por separado y el resto de la fila no cambia.",
+      "lede": "Complete lo que sepa. Lo demás no cambia.",
       "unnamed": "Una fila sin nombre",
       "lookingUp": "{name}: ScaleX busca su web, sus precios, la entrega, el horario, sus puntos fuertes y débiles. Aquí no hay nada que rellenar.",
       "choose": "Elegir…",
@@ -1656,7 +1656,7 @@
         "edited": "Editado",
         "failed": "No guardado"
       },
-      "foot": "Cada valor se guarda por separado en la ficha de datos, marcado como dato suyo. El resto del registro no cambia.",
+      "foot": "Cada valor se guarda en la ficha de datos como dato suyo.",
       "currency": "Moneda",
       "eg": "p. ej., {example}",
       "example": {
@@ -1712,7 +1712,8 @@
       "lede": "Nos dijo que usa esto. Una vez conectado, sus cifras llegan solas.",
       "connect": "Conectar",
       "connectNamed": "Conectar {name}"
-    }
+    },
+    "testPlan": "Probar un plan con sus cifras"
   },
   "watch": {
     "meta": {
@@ -2056,6 +2057,10 @@
     },
     "decisions": "Decisiones",
     "stats": "Mediana del tiempo entre el borrador y la decisión este mes: {median} · aprobadas {approved} de {decided}",
+    "waiting": {
+      "knows": "Lo que Lex ya sabe",
+      "factSheet": "Abrir la ficha de datos"
+    },
     "empty": {
       "title": "No hay nada que necesite una decisión.",
       "lede": "Las propuestas proceden de su último informe de diagnóstico, de los cambios que la observación detecta en sus cifras, de los objetivos que se retrasan, de las revisiones de anuncios y de contenido, y de lo que usted pide en el chat. Cada una llega primero aquí: qué va a ocurrir, en qué se basa y qué significa rechazarla. Nada se ejecuta sin su sí.",
@@ -2343,7 +2348,7 @@
         "doneBoth": "Su página y su cuenta de Instagram están conectadas"
       },
       "lede": "ScaleX no puede crearlas por usted: ninguna aplicación puede crear una página o una cuenta en nombre de una persona. Usted las crea en Facebook e Instagram, y ScaleX le da qué escribir, tomado de su ficha de datos.",
-      "show": "La guía de configuración",
+      "show": "Ver la guía de configuración",
       "reading": "Leyendo su ficha de datos…",
       "failed": "No se pudo leer la guía. Recargue la página.",
       "step1": {
@@ -2459,8 +2464,12 @@
       }
     },
     "panel": {
-      "label": "Panel de conexiones",
       "title": "Lo que está conectado",
+      "connectAnother": "Conectar otra plataforma",
+      "social": {
+        "posts": "Publica solo con su aprobación.",
+        "postsAndReads": "Publica solo con su aprobación y lee cómo ha ido cada publicación."
+      },
       "legendOn": "activo",
       "legendOff": "inactivo",
       "legendNever": "nunca",
@@ -2478,7 +2487,7 @@
       "settings": "Configuración",
       "connect": "Conectar",
       "past": "Se ha desconectado {label}. Se ha eliminado la credencial; el historial medido que generó se queda en su perfil.",
-      "foot": "Las cifras medidas sustituyen a sus estimaciones en el informe, y sus estimaciones se quedan en su historial. Google Ads todavía no está disponible: ScaleX necesita antes la aprobación de Google para que cualquier cuenta pueda conectarse."
+      "foot": "Las cifras medidas sustituyen a sus estimaciones en el informe, y sus estimaciones se quedan en su historial."
     },
     "settings": {
       "access": "acceso",
@@ -2491,7 +2500,6 @@
       "lastSync": "última sincronización",
       "never": "nunca",
       "history": "historial",
-      "shopifyAllOrders": "Sin read_all_orders, que Shopify debe aprobar, Shopify solo muestra {days, plural, one {# día} many {# días} other {# días}}.",
       "carts": "carritos",
       "cartsRead": "Leo los pagos que se quedaron sin terminar, con lo que contenían, con el mismo read_orders.",
       "cartsCustomers": "Con read_customers también leo el correo electrónico del comprador de cada carrito y su preferencia de marketing por correo. Los carritos solo guardan una copia codificada. Los compradores que Shopify indica como suscritos pasan a ser contactos, con su correo, que usted puede borrar.",
@@ -2591,20 +2599,16 @@
       },
       "shopify": {
         "s0": {
-          "why": "Sus pedidos, de donde salen los ingresos diarios, el número de pedidos y las unidades vendidas, y los pagos que se quedaron sin terminar, con lo que contenían.",
+          "why": "Sus pedidos, para los ingresos diarios, el número de pedidos y las unidades vendidas, y los pagos sin terminar, con lo que contenían. Shopify me muestra {days, plural, one {el último día} many {los últimos # días} other {los últimos # días}}.",
           "gives": "sus pedidos"
         },
         "s1": {
-          "why": "Su lista de productos, para poder emparejar cada producto con lo que usted vende, y cuántas unidades tiene de cada uno en existencias y lo que le cuestan, para poder señalarle las existencias que no se venden.",
+          "why": "Su lista de productos, con existencias y coste, para relacionarla con lo que vende y señalarle las existencias que no se venden.",
           "gives": "su lista de productos"
         },
         "s2": {
-          "grant": "read_all_orders (opcional; Shopify debe aprobarlo)",
-          "why": "También sus pedidos más antiguos: con este permiso leo un año completo hacia atrás. Sin él, Shopify solo me muestra {days, plural, one {el último día} many {los últimos # días} other {los últimos # días}}."
-        },
-        "s3": {
           "grant": "read_customers (opcional)",
-          "why": "Quién dejó un pago sin terminar, para poder relacionar un carrito con alguien de su lista de contactos. Solo leo el correo electrónico del comprador de un carrito y si ha aceptado recibir su marketing por correo en Shopify. Los carritos guardan una copia codificada del correo. Los compradores que Shopify indica como suscritos se añaden a sus contactos con su correo, donde puede borrarlos, y los demás solo conservan la copia codificada. Sin él, no se relaciona ningún carrito.",
+          "why": "Quién dejó un pago sin terminar, para relacionar el carrito con un contacto. Solo leo su correo electrónico y si recibe su marketing por correo. Los suscritos se añaden a sus contactos con su correo, donde puede borrarlos. De los demás solo guardo una copia codificada del correo.",
           "gives": "quién dejó un pago sin terminar"
         }
       },
@@ -2673,10 +2677,10 @@
         "s3": "Cree la clave y péguela abajo. Empieza por <b>rk_test_</b> o <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "En el <b>Dev Dashboard</b> de Shopify, elija <b>Create app</b>, luego <b>Start from Dev Dashboard</b>, y póngale un nombre.",
-        "s2": "En la pestaña <b>Versions</b> de la aplicación, añada solo estos ámbitos de la Admin API y publique la versión:",
-        "s3": "Desde <b>Home</b>, en la aplicación, elija <b>Install app</b> y seleccione su tienda. La aplicación y la tienda deben estar en la misma organización de Shopify.",
-        "s4": "Desde <b>Settings</b>, en la aplicación, copie el ID de cliente y el secreto de cliente, e introdúzcalos abajo junto con la dirección myshopify.com de su tienda."
+        "s1": "Abra <link>dev.shopify.com/dashboard</link> con su cuenta de Shopify. Elija <b>Create app</b>, luego <b>Start from Dev Dashboard</b>, póngale un nombre y elija <b>Create</b>.",
+        "s2": "En <b>Versions</b>, añada solo estos en <b>Scopes</b> y elija <b>Release</b>:",
+        "s3": "Elija <b>Install app</b>, seleccione su tienda y elija <b>Install</b>.",
+        "s4": "Copie <b>Client ID</b> y <b>Client secret</b> desde <b>Settings</b> en los campos de abajo, junto con la dirección .myshopify.com de su tienda."
       },
       "woocommerce": {
         "s1": "En WordPress, abra <b>WooCommerce</b>, luego <b>Ajustes</b>, <b>Avanzado</b>, <b>REST API</b>, y elija <b>Añadir clave</b>.",
@@ -2777,6 +2781,56 @@
           "label": "Archivo de clave de la cuenta de servicio",
           "placeholder": "pegue aquí todo el archivo de clave JSON"
         }
+      }
+    },
+    "consent": {
+      "approval": "No se publica, cambia ni envía nada sin su aprobación.",
+      "full": "Todos los detalles",
+      "may": {
+        "meta_publish": {
+          "a": "ScaleX puede publicar en su página de Facebook y su cuenta de Instagram, y borrar esas publicaciones."
+        },
+        "meta_ads": {
+          "a": "ScaleX puede crear, pausar y reanudar anuncios, y cambiar su presupuesto diario.",
+          "b": "ScaleX nunca toca la facturación ni los métodos de pago."
+        },
+        "shopify_write": {
+          "a": "ScaleX puede crear packs, bajar precios y cambiar los textos de sus páginas.",
+          "b": "ScaleX nunca toca la pantalla de pago, los pagos, los pedidos ni los clientes."
+        },
+        "instagram": {
+          "a": "ScaleX puede publicar en su cuenta de Instagram.",
+          "b": "ScaleX no puede borrar esas publicaciones. Solo usted puede, en la aplicación de Instagram."
+        },
+        "tiktok_posting": {
+          "a": "ScaleX puede publicar vídeos en su cuenta de TikTok.",
+          "b": "ScaleX no puede borrar esas publicaciones. Solo usted puede, en la aplicación de TikTok."
+        },
+        "tiktok_ads": {
+          "a": "ScaleX lee sus campañas una vez al día.",
+          "b": "ScaleX puede pausar o reanudar una campaña, o cambiar su presupuesto diario."
+        },
+        "google_ads": {
+          "a": "ScaleX lee sus campañas una vez al día.",
+          "b": "ScaleX puede pausar o reanudar una campaña, o cambiar su presupuesto diario en la mitad como máximo."
+        },
+        "google": {
+          "a": "ScaleX lee sus reseñas una vez al día.",
+          "b": "ScaleX puede responder a las reseñas y cambiar su horario."
+        },
+        "email": {
+          "a": "ScaleX puede enviar correos, con el nombre de su negocio, a los clientes que aceptaron recibirlos.",
+          "b": "Un correo enviado no se puede recuperar."
+        }
+      },
+      "limit": {
+        "meta_publish": "Por ahora, solo los probadores invitados pueden iniciar sesión con Facebook, y solo ellos ven las publicaciones.",
+        "meta_ads": "Por ahora, solo los probadores invitados pueden iniciar sesión con Facebook.",
+        "instagram": "Debe ser una cuenta profesional de Instagram.",
+        "tiktok_posting": "Por ahora, TikTok exige que su cuenta sea privada, y solo usted ve las publicaciones.",
+        "tiktok_ads": "ScaleX nunca toca la facturación ni los métodos de pago.",
+        "google_ads": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
+        "google": "El permiso de Google abarca más. ScaleX solo usa esta parte."
       }
     },
     "write": {
@@ -2961,7 +3015,7 @@
         "owner_only": "Solo un propietario puede conceder o retirar el acceso de escritura. No se ha enviado nada a Meta.",
         "unavailable": "El inicio de sesión con Facebook todavía no está disponible. Use en su lugar su propia aplicación de Meta.",
         "provider": "ScaleX no ofrece esa conexión de Meta.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "already_connected": "Esa conexión de Meta ya está conectada. Desconéctela primero.",
         "start_again": "Ese inicio de sesión con Facebook ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con Facebook empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
@@ -3118,7 +3172,7 @@
         "signed_out": "Inicie sesión primero en ScaleX y vuelva a conectar Google.",
         "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a Google.",
         "unavailable": "La lectura de reseñas desde Google todavía no está configurada.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "already_connected": "El Perfil de Empresa de Google ya está conectado. Revóquelo primero para conectar otro.",
         "start_again": "Ese inicio de sesión con Google ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con Google empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
@@ -3306,7 +3360,7 @@
         "signed_out": "Inicie sesión primero en ScaleX y vuelva a conectar TikTok.",
         "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a TikTok.",
         "unavailable": "La publicación en TikTok todavía no está configurada.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "already_connected": "La publicación en TikTok ya está conectada. Revóquela primero para conectar otra cuenta.",
         "start_again": "Ese inicio de sesión con TikTok ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con TikTok empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
@@ -3380,7 +3434,7 @@
         "signed_out": "Inicie sesión primero en ScaleX y vuelva a conectar TikTok.",
         "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a TikTok.",
         "unavailable": "TikTok Ads todavía no está configurado.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "already_connected": "TikTok ya está conectado. Revóquelo primero para volver a conectarlo.",
         "start_again": "Ese inicio de sesión con TikTok ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con TikTok empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
@@ -3436,7 +3490,7 @@
         "start_here": "Empiece el inicio de sesión con Google desde la pantalla Plataformas conectadas de ScaleX, con el botón que hay allí. No se ha enviado nada a Google.",
         "signed_out": "Inicie sesión primero en ScaleX y vuelva a conectar Google.",
         "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a Google.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "start_again": "Ese inicio de sesión con Google ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con Google empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
         "google_error": "El inicio de sesión con Google no ha terminado. No se ha conectado nada.",
@@ -3502,7 +3556,7 @@
         "signed_out": "Inicie sesión primero en ScaleX y vuelva a iniciar sesión con Instagram.",
         "owner_only": "Solo un propietario puede conceder o retirar este permiso. No se ha enviado nada a Instagram.",
         "unavailable": "El inicio de sesión con Instagram todavía no está configurado.",
-        "phrase": "La frase de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
+        "phrase": "La palabra de confirmación no coincide. Escríbala tal como se muestra y vuelva a empezar.",
         "already_connected": "Instagram ya tiene la sesión iniciada. Desconéctelo primero para usar otra cuenta.",
         "start_again": "Ese inicio de sesión con Instagram ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "foreign": "Ese inicio de sesión con Instagram empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
@@ -4131,7 +4185,7 @@
       },
       "range": "{low} a {high}",
       "steps": {
-        "title": "{count, plural, one {Una cosa lo desbloquea} many {# cosas lo desbloquean} other {# cosas lo desbloquean}}",
+        "title": "{count, plural, one {Falta una cosa} many {Faltan # cosas} other {Faltan # cosas}}",
         "shopper": {
           "title": "Deje que Lex vea quién dejó un carrito",
           "body": "La conexión de su tienda aún no da a Lex los datos de los clientes, así que ve que se dejó un carrito pero no de quién. Permítalo en la conexión.",
@@ -4181,7 +4235,7 @@
       "metaBuffer": "Frente al mínimo que quiere tener en la cuenta",
       "metaZero": "Sin colchón indicado: frente a una cuenta vacía",
       "none": "En el extremo prudente (ventas lentas, cobros lentos), el saldo se mantiene por encima de la línea todas las semanas.",
-      "reading": "Esto es una lectura de sus cifras, anotada en su registro de Observando y en su resumen semanal. No se propone ni se hace nada al respecto.",
+      "reading": "Esto también está en su registro de Observando y en su resumen semanal. No se propone ni se hace nada al respecto.",
       "askBuffer": "<link>Dígame el mínimo que querría tener en la cuenta</link> y trazaré esa línea en su lugar."
     },
     "weeks": {
@@ -4231,7 +4285,7 @@
       "assumedByName": "Supuesto, con nombre",
       "leftOut": "Excluido",
       "sharpen": "Lo haría más preciso",
-      "yours": "Nada de esto es una media del sector: cada cifra es suya, medida o indicada por usted, o señalada arriba como supuesta."
+      "yours": "Cada cifra es suya, medida o indicada por usted, o señalada arriba como supuesta. Ninguna es una media del sector."
     },
     "view": {
       "today": "Hoy",
@@ -4920,7 +4974,7 @@
       "start": "<link>Empiece por la entrevista</link>."
     },
     "failed": {
-      "title": "Su embudo de ventas no se ha cargado.",
+      "title": "Sus oportunidades no se han cargado.",
       "body": "Algo ha fallado por nuestra parte. Actualice la página para volver a intentarlo."
     },
     "consumer": {
@@ -5054,7 +5108,7 @@
     "import": {
       "label": "Importar",
       "foot": "Columnas que leo: {columns}.",
-      "lede": "Un archivo de oportunidades trae personas consigo, así que entra igual que una lista de clientes: usted declara a qué dieron su consentimiento las personas que figuran en él y cómo, y esa declaración queda en cada contacto que añade. Los contactos que ya tiene conservan su consentimiento; una dirección borrada o dada de baja se rechaza.",
+      "lede": "Indique a qué dieron su consentimiento las personas de este archivo y cómo: queda registrado en cada contacto que añade. Los contactos que ya tiene conservan su consentimiento; una dirección borrada o dada de baja se rechaza.",
       "done": "{count, plural, one {Se ha importado # oportunidad} many {Se han importado # oportunidades} other {Se han importado # oportunidades}}.",
       "left": "{count, plural, one {# fila se ha excluido} many {# filas se han excluido} other {# filas se han excluido}}.",
       "paste": "Pegue el archivo (CSV)",
@@ -5110,7 +5164,7 @@
     "meta": {
       "title": "Reseñas · ScaleX"
     },
-    "foot": "ScaleX nunca publica una respuesta y nunca inicia sesión en sus sitios de reseñas. Solo lee sus reseñas de Google si conecta su Perfil de Empresa de Google, y solo las lee. El nombre de quien escribe una reseña se conserva un año, y puede quitar cualquier reseña al instante.",
+    "foot": "ScaleX nunca inicia sesión en sus sitios de reseñas. Solo lee sus reseñas de Google si conecta su Perfil de Empresa de Google, y solo publica allí una respuesta después de que usted apruebe el texto exacto. El nombre de quien escribe una reseña se conserva un año, y puede quitar cualquier reseña al instante.",
     "stars": {
       "none": "Sin puntuación",
       "of": "{stars} de {max}"
@@ -5253,6 +5307,21 @@
       "aria": "Simulador",
       "campaigns": "Campañas",
       "pricing": "Precios: ¿y si…?"
+    },
+    "start": {
+      "heading": "Cómo hacer y probar un plan",
+      "line": "Pruebe una campaña con sus propias cifras antes de gastar nada en ella.",
+      "s1": "Elija de {min} a {max} opciones para comparar: un correo, un presupuesto de anuncios o un calendario de contenido.",
+      "s2": "Vea lo que probablemente aportará cada una en {days} días y su peor caso.",
+      "s3": "Pulse «Proponer esto» debajo de la que quiera. Pasa a «Pendiente de usted» y no se ejecuta nada sin su aprobación.",
+      "missing": "Para una respuesta completa todavía falta:",
+      "fact": {
+        "margin": "su margen bruto",
+        "revenue": "sus ingresos mensuales",
+        "orders": "cuántos pedidos recibe al mes",
+        "customers": "su lista de clientes",
+        "channel": "una red social en la que publique"
+      }
     },
     "loading": "Leyendo sus cifras…",
     "signedOut": {
@@ -5533,7 +5602,7 @@
       "title": "{name}: dinero que probablemente vuelve, por cada unidad de dinero que se cede",
       "meta": "Primero lo que más dinero devuelve, después de lo que cede cada opción",
       "cantPropose": "No puedo proponer esto: {why}.",
-      "blocked": "Una regla suya bloqueó {option}, así que queda bloqueada en su cola, donde puede ver lo que decidí no proponer."
+      "blocked": "Una regla suya bloqueó {option}. Puede verlo en su cola."
     },
     "import": {
       "label": "¿No tiene una tienda conectada? Un recuento de existencias también sirve",
@@ -5895,7 +5964,7 @@
     "none": {
       "title": "Aún sin decidir.",
       "sheetTitle": "Listo para decidir.",
-      "copy": "Una regla fija lee sus respuestas y elige: actuar ya u observar primero. Usted ve exactamente qué lo ha determinado.",
+      "copy": "Sus respuestas deciden si Lex actúa ya u observa primero. Verá exactamente por qué.",
       "decide": "Decidir ahora"
     },
     "deferred": {
@@ -5959,7 +6028,7 @@
       "title": "Siempre cierto, observando o no",
       "yes": "Nada se ejecuta sin su sí, salvo que haya dejado a Lex actuar por su cuenta, con límites, en <link>Lo que Lex puede hacer</link>. Una sugerencia que no responde caduca; nunca se ejecuta por defecto.",
       "stop": "<b>Detenerlo todo</b>, arriba a la derecha en cada pantalla, lo detiene todo a la vez.",
-      "limits": "Los límites que fija siempre se respetan. Una sugerencia que rompería uno se retiene y nunca se le muestra como si estuviera bien."
+      "limits": "Los límites que fija siempre se respetan. Una sugerencia que rompería uno se retiene."
     }
   },
   "content": {
@@ -5971,7 +6040,7 @@
     "signedOut": {
       "eyebrow": "contenido",
       "title": "Empiece por la entrevista.",
-      "body": "El contenido se planifica a partir de su perfil: canales, objetivos, ofertas. Con doce preguntas ya hay algo real con lo que planificar.",
+      "body": "Sus publicaciones se planifican con lo que usted nos cuenta. Se empieza con doce preguntas.",
       "cta": "Empezar"
     },
     "aside": "Cambiar los objetivos de contenido",
@@ -6143,8 +6212,8 @@
     },
     "goals": {
       "label": "Objetivos",
-      "title": "A qué sirve el contenido",
-      "empty": "¿Qué deben lograr sus publicaciones? Fije un objetivo o acepte la sugerencia de Lex. Cada publicación dirá a qué objetivo sirve.",
+      "title": "Para qué son sus publicaciones",
+      "empty": "Añada un objetivo o acepte la sugerencia de Lex.",
       "horizon": "{months, plural, one {# mes} many {# meses} other {# meses}}",
       "target": "meta: {value}",
       "inputLabel": "Un objetivo con sus propias palabras",
@@ -6154,7 +6223,7 @@
     "propose": {
       "label": "Proponer",
       "title": "No se crea nada sin su aprobación",
-      "watching": "Todavía no: estoy observando el negocio hasta el {day} y no propongo nada antes de que termine la observación. Sus objetivos de arriba seguirán orientando lo que proponga entonces.",
+      "watching": "Todavía no: estoy observando el negocio hasta el {day} y no propongo nada antes de que termine la observación.",
       "calendar": "Proponer un calendario de contenido",
       "calendarDone": "El calendario está en su cola de aprobación.",
       "shotlist": "Proponer una lista de tomas",
@@ -6429,7 +6498,7 @@
       "country": "{count, plural, one {# país no se reconoció y quedó como desconocido.} many {# países no se reconocieron y quedaron como desconocidos.} other {# países no se reconocieron y quedaron como desconocidos.}}",
       "label": "Importar",
       "title": "Traiga su lista de clientes",
-      "prose": "Pegue un CSV de su caja registradora, su sistema de reservas, su tienda online o su hoja de cálculo. Columnas que entiende: email, name, phone, country (para que se apliquen las normas de correo de cada cliente) y, para el ciclo de vida, last order date, order count, total spent. Usted declara a qué dieron su consentimiento estos contactos y cómo; esa declaración queda en cada fila.",
+      "prose": "Pegue un CSV de su caja registradora, su sistema de reservas, su tienda online o su hoja de cálculo. Puede incluir: email, name, phone, country (para que se apliquen las normas de correo de cada cliente), last order date, order count, total spent. Indique a qué dieron su consentimiento estas personas y cómo: queda registrado para cada una.",
       "csv": "El CSV",
       "status": "A qué dieron su consentimiento",
       "option": {
@@ -6488,7 +6557,7 @@
     },
     "segments": {
       "label": "Segmentos",
-      "title": "Aritmética, con el cálculo a la vista",
+      "title": "Grupos de clientes",
       "segment": "Segmento",
       "inIt": "Incluidos",
       "emailable": "Se les puede escribir",
@@ -6496,7 +6565,7 @@
       "hide": "Ocultar",
       "why": "Por qué",
       "propose": "Proponer una recuperación y un agradecimiento",
-      "proposed": "{count, plural, one {# propuesta en su cola de aprobación.} many {# propuestas en su cola de aprobación.} other {# propuestas en su cola de aprobación.}} La aprobación no envía nada: el envío llega con su propia nueva comprobación del consentimiento.",
+      "proposed": "{count, plural, one {# propuesta en su cola de aprobación.} many {# propuestas en su cola de aprobación.} other {# propuestas en su cola de aprobación.}} La aprobación no envía nada. Antes de enviar se vuelve a comprobar el consentimiento.",
       "nothing": "No hay nada que proponer.",
       "queue": "Abrir la cola"
     },
@@ -6792,7 +6861,7 @@
       "title": "¿Aún sin grabaciones? Tres candidatos de IA",
       "titleOff": "Vídeo con IA",
       "realFirst": "Primero, las grabaciones reales. Esta es la alternativa para una lista de tomas de este brief que aún no tiene grabaciones. Lo que se envía se construye con los datos de su perfil y el brief, nunca con palabras escritas por alguien, y cada clip lleva la etiqueta de generado por IA desde el momento en que existe.",
-      "off": "El vídeo con IA todavía no está activado. Grábelo usted: las grabaciones reales van primero de todos modos.",
+      "off": "El vídeo con IA todavía no está activado. Por ahora, grábelo usted.",
       "month": "Este mes: {spent} gastados en vídeo con IA de un límite de {cap}.",
       "propose": "Proponer tres vídeos con IA (unos {cost})",
       "proposing": "Proponiendo…",
@@ -7121,6 +7190,8 @@
       "speed": "Velocidad en el móvil",
       "notMeasured": "Aún sin revisar",
       "notMeasuredLine": "Haga la revisión para ver cómo va su web para un cliente.",
+      "noSpeed": "Sin medir",
+      "noSpeedLine": "La última revisión no pudo medir la velocidad.",
       "slow": "Lenta",
       "slowLine": "{page} tarda {value} en aparecer. Lo bueno es menos de {good}.",
       "mayCost": "Puede estar costando {range}",
@@ -7251,7 +7322,7 @@
     "signedOut": {
       "eyebrow": "soporte",
       "title": "Empiece por la entrevista.",
-      "body": "El asistente para clientes responde a partir de los datos que usted da en la entrevista y ha aprobado para el público. Con doce preguntas ya hay algo real que publicar.",
+      "body": "El asistente responde a sus clientes con los datos que usted da en la entrevista y ha aprobado para el público. Para empezar, responda las doce primeras preguntas.",
       "begin": "Empezar"
     },
     "headline": {
@@ -7262,14 +7333,14 @@
     "testWidget": "Probar el widget",
     "failed": "eso no ha funcionado",
     "faq": {
-      "tooFew": "{count, plural, one {Solo hay # pregunta abierta: todavía no hay nada que agrupar. Una pregunta frecuente necesita que la hagan tres personas.} many {Solo hay # preguntas abiertas: todavía no hay nada que agrupar. Una pregunta frecuente necesita que la hagan tres personas.} other {Solo hay # preguntas abiertas: todavía no hay nada que agrupar. Una pregunta frecuente necesita que la hagan tres personas.}}",
+      "tooFew": "{count, plural, one {Solo hay # pregunta abierta. Una pregunta frecuente necesita que la hagan tres personas.} many {Solo hay # preguntas abiertas. Una pregunta frecuente necesita que la hagan tres personas.} other {Solo hay # preguntas abiertas. Una pregunta frecuente necesita que la hagan tres personas.}}",
       "proposed": "Agrupadas. Las respuestas que usted ya dio están en su cola de aprobación; el resto aparecen aquí para que las responda.",
       "none": "Agrupadas: todavía no hay tres personas que hayan preguntado lo mismo.",
       "unanswered": "Agrupadas. Nadie ha respondido todavía a estas preguntas: responda una en su conversación y vuelva a agrupar."
     },
     "convos": {
       "label": "Tickets · {tickets} · conversaciones · {conversations}",
-      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web y los correos a su dirección de soporte, y lo que le espera queda marcado.",
+      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web y los correos a su dirección de soporte.",
       "messages": "{count, plural, one {{n} mensaje} many {{n} mensajes} other {{n} mensajes}} · {when}"
     },
     "waitingTitle": "{count, plural, =0 {Nadie espera su respuesta} one {# persona espera su respuesta} many {# personas esperan su respuesta} other {# personas esperan su respuesta}}",
@@ -7397,10 +7468,10 @@
       "title": "Un asistente que dice que lo es",
       "paste": "Pegue esta única línea en su sitio web. Los visitantes ven un asistente que se presenta como automático, responde solo a partir de la lista aprobada de arriba y le pasa la conversación a usted en cuanto piden hablar con una persona.",
       "rotate": "Cambiar la clave",
-      "keyPublic": "La clave es pública por diseño: solo indica a qué negocio pertenece una conversación. No sirve para entrar.",
+      "keyPublic": "Esta clave puede ser pública: solo indica a qué negocio pertenece una conversación. No sirve para entrar.",
       "notEnabled": "Aún no está activado. Al activarlo se crea la clave pública del widget; no se dice nada a nadie hasta que usted haya aprobado respuestas.",
       "enable": "Activar el asistente",
-      "foot": "El asistente lee las respuestas aprobadas y nada más: ni su perfil, ni sus cifras, ni sus conexiones, y no puede cambiar nada."
+      "foot": "El asistente solo lee las respuestas aprobadas. No ve su perfil, sus cifras ni sus conexiones, y no puede cambiar nada."
     },
     "inbox": {
       "label": "Correo de soporte",
@@ -7418,7 +7489,7 @@
       "hours": "horas",
       "save": "Guardar",
       "clear": "Borrar",
-      "fine": "Horas naturales, no horas de horario laboral. Cada ticket en espera muestra cómo va respecto a este plazo. El chat solo le indica este tiempo a un cliente si usted lo ha fijado; si no, no promete nada.",
+      "fine": "Horas naturales, no horas de horario laboral. El chat solo indica este tiempo a los clientes si usted lo fija.",
       "setAt": "Fijado {when}.",
       "notify": "Avisarme en mi dirección de inicio de sesión cuando un cliente escriba por correo (como máximo un aviso por hora, y solo cuando el correo esté configurado)"
     },
@@ -7485,7 +7556,7 @@
       "goSupport": "Ir a soporte",
       "pretend": "una página de cliente simulada · el widget está abajo a la derecha",
       "seesLabel": "lo que ve un visitante",
-      "body": "Esta página hace las veces de su sitio web. El botón de la esquina es el widget real, cargado con el mismo script y conectado al mismo punto de acceso público que usaría un cliente. Pregúntele algo que haya aprobado, algo que no, y después pida hablar con una persona: cada caso debería comportarse como se promete en la <link>pantalla de soporte</link>."
+      "body": "El botón de la esquina es el asistente real, tal como lo verán sus clientes. Pregunte algo que haya aprobado, algo que no, y después pida hablar con una persona. Puede cambiar sus respuestas en la <link>pantalla de soporte</link>."
     },
     "phone": {
       "label": "Línea telefónica",
@@ -7666,7 +7737,7 @@
     "loading": "Leyendo la cobertura de la semana…",
     "off": {
       "title": "El módulo de equipo está desactivado.",
-      "body": "Sigue desactivado salvo que usted lo active, en Módulos dentro de <link>Ajustes</link>. Una vez activado, lee cuándo la semana necesita más cobertura, o tiene más de la necesaria, por rol y hora, y nunca nada sobre una persona."
+      "body": "Actívelo en Módulos, dentro de <link>Ajustes</link>, para ver cuándo necesita más o menos gente, por rol y hora. Nunca dice nada sobre una persona."
     },
     "how": "Cómo funciona",
     "why": "¿Por qué?"
@@ -7675,7 +7746,7 @@
     "label": "Personas",
     "title": "Las cifras propias de cada persona",
     "ownerOnly": "Solo usted lo ve, como propietario",
-    "intro": "Lo que su sistema de reservas registró para cada persona, durante las mismas cuatro semanas que las cifras del negocio. Datos sobre el trabajo, que solo ve usted: las personas aparecen por nombre y nada de esto se convierte nunca en una propuesta sobre una persona.",
+    "intro": "Lo que su sistema de reservas registró para cada persona, durante las mismas cuatro semanas que las cifras del negocio.",
     "basis": "De {source} · del {from} al {to} · {count, plural, one {# cita} many {# citas} other {# citas}} con una persona asignada",
     "source": {
       "square": "las citas de Square",
@@ -7735,7 +7806,7 @@
     "loading": "Leyendo quién forma parte del equipo…",
     "signedOut": {
       "title": "Regístrese primero.",
-      "body": "Un equipo empieza por usted: en cuanto haya iniciado sesión, podrá invitar aquí a las personas con las que trabaja."
+      "body": "En cuanto haya iniciado sesión, podrá invitar aquí a su equipo."
     },
     "failed": "Algo ha salido mal por nuestra parte. Actualice la página para volver a intentarlo.",
     "failedTry": "Eso no ha funcionado. Inténtelo de nuevo.",
@@ -7790,7 +7861,7 @@
     },
     "another": {
       "title": "¿Lleva más de un negocio?",
-      "body": "Añada otro negocio con el mismo correo. Cada uno tiene su propia entrevista, su propio equipo y su propia factura; puede pasar de uno a otro desde el menú.",
+      "body": "Cada negocio tiene su propia entrevista, su equipo y su factura, con el mismo correo. Puede pasar de uno a otro desde el menú.",
       "add": "Añadir otro negocio"
     }
   },
@@ -10636,7 +10707,7 @@
         "startAgain": "Ese inicio de sesión con Facebook ha caducado o ya se ha usado. Vuelva a empezar desde Plataformas conectadas.",
         "noPending": "No hay ningún inicio de sesión con Facebook pendiente, o ha caducado. Vuelva a iniciar sesión con Facebook.",
         "foreign": "Ese inicio de sesión con Facebook empezó en otra cuenta de ScaleX. Inicie sesión en ScaleX con esa cuenta o vuelva a empezar.",
-        "phraseNoMatch": "La frase de confirmación no coincide. Vuelva a empezar.",
+        "phraseNoMatch": "La palabra de confirmación no coincide. Vuelva a empezar.",
         "typePhrase": "Escriba «{phrase}» para confirmar. No se ha enviado nada a Meta.",
         "notOffered": "ScaleX no ofrece esa conexión de Meta.",
         "unavailable": "El inicio de sesión con Facebook todavía no está disponible. Use en su lugar su propia aplicación de Meta.",
@@ -10679,13 +10750,18 @@
         "squarePerms": "{provider}: Square no ha podido confirmar los permisos del token",
         "squareNoLocations": "{provider}: la cuenta no tiene ubicaciones que leer",
         "shopifyAllNeeded": "{provider}: se necesitan la dirección de la tienda, el ID de cliente y el secreto de cliente",
-        "shopifyAddress": "{provider}: la dirección de la tienda debe ser la dirección myshopify.com de su tienda, como your-store.myshopify.com",
+        "shopifyAddress": "{provider}: introduzca la dirección de la tienda que termina en .myshopify.com. En Shopify está en Configuración, luego Dominios",
         "shopifyBothNeeded": "{provider}: se necesitan tanto el ID de cliente como el secreto de cliente",
-        "shopifyRejected": "{provider}: no se han aceptado esas credenciales. Compruebe el ID y el secreto de cliente, y que la aplicación esté instalada en esta tienda",
-        "shopifyStopped": "{provider}: la tienda ha dejado de aceptar el token de esta aplicación",
-        "shopifyMissing": "{provider}: a la aplicación le falta un permiso de lectura que necesita",
+        "shopifyRejected": "{provider}: no se ha aceptado el ID de cliente o el secreto de cliente. Copie los dos de nuevo desde Settings, en la aplicación del Dev Dashboard",
+        "shopifyUnknownApp": "{provider}: ninguna aplicación tiene este ID de cliente. Cópielo de nuevo desde Settings, en la aplicación del Dev Dashboard",
+        "shopifyNotInstalled": "{provider}: la aplicación no está instalada en esta tienda. Ábrala en el Dev Dashboard, elija Install app y seleccione esta tienda",
+        "shopifyOtherOrg": "{provider}: la aplicación y la tienda están en organizaciones de Shopify distintas. Cree la aplicación en la organización de su tienda",
+        "shopifyNoStore": "{provider}: no hay ninguna tienda en esta dirección. En Shopify, copie la que termina en .myshopify.com desde Configuración, luego Dominios",
+        "shopifyStopped": "{provider}: la tienda ya no acepta la aplicación. Instálela de nuevo desde el Dev Dashboard y vuelva a conectar",
+        "shopifyMissing": "{provider}: a la aplicación le falta un permiso. En Versions, añada read_orders y read_products en Scopes, elija Release y apruebe el cambio en Shopify",
         "shopifyScopesUnread": "{provider}: no se han podido leer los permisos concedidos a la aplicación",
-        "shopifyNeeds": "{provider}: la aplicación necesita {missing}. Añádalo en la versión de la aplicación del Dev Dashboard, publíquela y vuelva a conectar",
+        "shopifyNeeds": "{provider}: la aplicación necesita {missing}. En Versions, añádalo en Scopes, elija Release, apruebe el cambio en Shopify y vuelva a conectar",
+        "shopifyExtra": "{provider}: la aplicación puede hacer más de lo que ScaleX permite. En Versions, quite {extra} de Scopes, elija Release y vuelva a conectar",
         "wooAllNeeded": "{provider}: se necesitan la dirección de la tienda, la clave de consumidor y el secreto de consumidor",
         "wooFullAddress": "{provider}: la dirección de la tienda debe ser una dirección completa, como https://your-store.com",
         "wooHttps": "{provider}: la dirección de la tienda debe empezar por https://",
@@ -11306,7 +11382,7 @@
       "net": "Tras el cobro de ScaleX"
     },
     "plainTitle": "{month}: lo que ScaleX hizo por usted",
-    "lede": "Lo que Lex cambió, lo que esos cambios han demostrado valer, lo que costó ScaleX y los problemas que ha encontrado. El dinero solo cuenta aquí cuando se mide el resultado de un cambio.",
+    "lede": "Lo que Lex cambió, lo que aportó, lo que costó ScaleX y los problemas encontrados. El dinero solo cuenta aquí cuando se mide el resultado de un cambio.",
     "month": {
       "title": "Este mes",
       "did": "Cambios que hizo Lex",
@@ -11317,7 +11393,7 @@
       "feeNone": "Nada",
       "net": "Valor tras el cobro de ScaleX",
       "note": "El dinero solo cuenta aquí cuando se mide el resultado de un cambio.",
-      "noteWatching": "Lex aún está en sus primeras semanas de observación, así que todavía no ha hecho ningún cambio. Por eso aquí todo sigue en nada.",
+      "noteWatching": "Lex aún está en sus primeras semanas de observación, así que todavía no ha cambiado nada.",
       "waitingValue": "{count, plural, =0 {Ninguno} one {#} many {#} other {#}}",
       "didValue": "{count, plural, =0 {Ninguno aún} one {#} many {#} other {#}}{undone, plural, =0 {} one { (# deshecho)} many { (# deshechos)} other { (# deshechos)}}"
     },
@@ -11995,7 +12071,7 @@
     "noSession": "Inicie sesión en ScaleX primero, con la dirección que usa en su firma.",
     "create": {
       "title": "Configure su firma",
-      "intro": "Una firma está por encima de los negocios de sus clientes. Solo accede a un negocio cuando su propietario concede un mandato a su firma.",
+      "intro": "Solo puede abrir el negocio de un cliente cuando su propietario concede un mandato a su firma.",
       "name": "Nombre de la firma",
       "country": "País",
       "type": "Qué tipo de firma",
@@ -12768,18 +12844,14 @@
     "meta": {
       "title": "Crecer · ScaleX"
     },
-    "title": "Atraiga clientes y conserve los que ya tiene.",
-    "lede": "Cada herramienta le prepara el trabajo. Nada se publica, se envía ni se cambia sin su aprobación.",
+    "title": "Atraiga a más clientes.",
+    "lede": "Cada herramienta le prepara el trabajo. Usted solo tiene que aprobarlo.",
     "how": "Cómo funciona",
     "waiting": "{count, plural, one {# esperando su decisión} many {# esperando su decisión} other {# esperando su decisión}}",
     "unanswered": "{count, plural, one {# esperando respuesta} many {# esperando respuesta} other {# esperando respuesta}}",
-    "half": {
-      "bring": "Atraer clientes",
-      "keep": "Conservar clientes"
-    },
     "tools": {
       "posts": {
-        "line": "Lex planifica sus publicaciones en redes para las próximas semanas y redacta cada una. Nada sale sin su aprobación.",
+        "line": "Lex planifica sus publicaciones para las próximas semanas y redacta cada una.",
         "go": "Planificar mis publicaciones",
         "s1": "Diga para qué sirven sus publicaciones",
         "s2": "Dé su aprobación al plan que propone Lex",
@@ -12793,7 +12865,7 @@
         "s3": "Grábelo con la hoja de grabación"
       },
       "site": {
-        "line": "Lex revisa su web como la ve un cliente y sugiere palabras más claras. Usted ve cada cambio antes de que se publique.",
+        "line": "Lex revisa su web como la ve un cliente y sugiere palabras más claras.",
         "go": "Revisar mi web",
         "s1": "Lex revisa la velocidad, los móviles y el camino hasta la compra",
         "s2": "Lex propone palabras más claras",
@@ -12808,7 +12880,7 @@
         "go2": "Probar un precio"
       },
       "customers": {
-        "line": "Todas las personas que le compraron, ordenadas en grupos para que cada correo llegue a quien corresponde.",
+        "line": "Todas las personas que le compraron, ordenadas en grupos. Escriba a las que aceptaron recibir sus correos.",
         "go": "Abrir mi lista",
         "s1": "Traiga su lista e indique qué aceptó recibir cada persona",
         "s2": "Lex las agrupa según lo que compraron",

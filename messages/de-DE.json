@@ -123,12 +123,12 @@
       "decisions": "Entscheidungen"
     },
     "more": "Mehr",
-    "rail": {
-      "more": "{count} weitere",
-      "fewer": "Weniger zeigen"
-    },
+    "related": "Verwandte Seiten",
     "section": {
-      "marketing": "Kunden gewinnen"
+      "marketing": "Kunden gewinnen",
+      "doing": "So läuft es",
+      "running": "Geld und Alltag",
+      "compare": "Im Vergleich"
     }
   },
   "auth": {
@@ -198,14 +198,14 @@
       "button": "Anmelden",
       "note": "Nicht Ihre Adresse? Schließen Sie diese Seite. Vielleicht hat Ihnen jemand seinen eigenen Link geschickt, und es passiert nichts, solange Sie die Schaltfläche nicht drücken.",
       "expiredHeadline": "Dieser Link ist abgelaufen.",
-      "expiredMessage": "Anmeldelinks funktionieren einmal und laufen nach {minutes, plural, one {# Minute} other {# Minuten}} ab. Fordern Sie einen neuen an, er kommt in wenigen Augenblicken.",
+      "expiredMessage": "Anmeldelinks funktionieren einmal und laufen nach {minutes, plural, one {# Minute} other {# Minuten}} ab. Fordern Sie einen neuen an.",
       "newLink": "Neuen Anmeldelink per E-Mail senden"
     },
     "choose": {
       "signedInAs": "Angemeldet als {email}",
       "headline": "Welches Unternehmen?",
       "add": "Weiteres Unternehmen hinzufügen",
-      "foot": "Jedes Unternehmen behält seine eigenen Fakten, sein Team und seine Rechnung. Nichts aus einem wird je in einem anderen angezeigt."
+      "foot": "Jedes Unternehmen hat eigene Fakten, ein eigenes Team und eine eigene Rechnung, getrennt von den anderen."
     },
     "how": "So funktioniert es",
     "why": "Warum?",
@@ -314,7 +314,7 @@
     },
     "pause": {
       "title": "Pause · später fortsetzen",
-      "lede": "Alles bisher steht bereits in der Akte. Hinterlassen Sie eine E-Mail-Adresse, und ich gebe Ihnen einen Link, der dieses Profil auf jedem Gerät wieder öffnet. Kein Passwort, kein Konto.",
+      "lede": "Ihre Antworten sind gespeichert. Hinterlassen Sie eine E-Mail-Adresse, und ich gebe Ihnen einen Link, mit dem Sie auf jedem Gerät weitermachen. Kein Passwort, kein Konto.",
       "kept": "Alles bisher ist in Ihrem Konto gespeichert. Kommen Sie jederzeit über die Startseite zurück.",
       "keepGoing": "Weitermachen"
     },
@@ -336,7 +336,7 @@
     "done": {
       "title": "Das Interview ist abgeschlossen.",
       "titleOpen": "Die ersten Fragen sind geschafft.",
-      "lede": "Ich habe die Akte, die ich für eine erste Einschätzung des Unternehmens brauche. Tiefere Fragen kommen später, wenn Sie den ersten Bericht gesehen haben.",
+      "lede": "Ich habe genug für Ihren ersten Bericht. Weitere Fragen kommen, wenn Sie ihn gesehen haben.",
       "answers": "Erfasste Antworten",
       "skipped": "Übersprungen",
       "unknown": "Mit „Nicht sicher“ beantwortet",
@@ -820,8 +820,8 @@
       "none": "Keine erfasst.",
       "missing": "nicht erfasst · fehlt",
       "basisNotRecorded": "Grundlage nicht erfasst",
-      "history": "Verlauf · ersetzt, nie gelöscht",
-      "noHistory": "Noch kein Eingangswert dieser Zahl wurde ersetzt."
+      "history": "Frühere Werte",
+      "noHistory": "Nichts, worauf diese Zahl beruht, hat sich bisher geändert."
     },
     "fold": {
       "how": "So funktioniert das"
@@ -943,19 +943,19 @@
     },
     "findings": {
       "label": "Befunde · dringendste zuerst",
-      "none": "Nichts, was die Belege stark genug stützen, um es hervorzuheben.",
+      "none": "Noch ist nichts gut genug belegt, um es hervorzuheben.",
       "title": "{count, plural, one {# Befund.} other {# Befunde.}}",
       "measured": "gemessen",
       "measuredTitle": "Auf Ihrer Website gemessen, nicht beurteilt"
     },
     "recs": {
       "label": "Was ich dagegen tun würde",
-      "none": "Noch keine Empfehlung, die die Rechnung stützen kann.",
+      "none": "Noch keine Empfehlung, die Ihre Zahlen stützen.",
       "title": "{count, plural, one {# Empfehlung.} other {# Empfehlungen.}}"
     },
     "hours": {
       "label": "Öffnungszeiten · BEOBACHTET · {from} bis {to}",
-      "none": "An keinem gemessenen Tag schlägt ein Signal an.",
+      "none": "An keinem gemessenen Tag etwas Auffälliges.",
       "title": "{count, plural, one {# Signal in Ihren stündlichen Verkäufen.} other {# Signale in Ihren stündlichen Verkäufen.}}",
       "link": "Alle Wochentage ansehen",
       "tooEarly": "Zu früh für eine Aussage"
@@ -966,7 +966,7 @@
       "blocking": "Blockierend",
       "answer": "Jetzt beantworten"
     },
-    "foot": "Bei jeder Zahl steht, woher sie stammt. Schätzungen sind als Schätzungen markiert; nichts ist erfunden.",
+    "foot": "Bei jeder Zahl steht, woher sie stammt. Schätzungen sind als Schätzungen markiert.",
     "generatedFrom": "Erstellt aus Momentaufnahme {id}.",
     "checkout": {
       "price": "Dieser Bericht kostet {price}.",
@@ -985,7 +985,7 @@
       "openingCheckout": "Die Bezahlseite wird geöffnet: der Bericht wird bezahlt, bevor er geschrieben wird",
       "confirming": "Warten auf die Bestätigung Ihrer Zahlung durch Stripe",
       "reading": "Ihr Profil wird gelesen: die Anfrage läuft",
-      "readingLede": "Margen, Gewinnschwelle, die Befunde und was dagegen zu tun ist. Das dauert meist etwa eine Minute; die Rechnung wird geprüft, bevor etwas auf der Seite erscheint.",
+      "readingLede": "Das dauert meist etwa eine Minute.",
       "readNow": "Mein Profil jetzt lesen",
       "answerMore": "Erst mehr beantworten",
       "payFailed": "die Zahlung konnte nicht gestartet werden",
@@ -1299,14 +1299,14 @@
     "stillOpen": "Noch offen",
     "empty": {
       "query": "Kein Fakt passt zu „{query}“.",
-      "assumed": "Kein Fakt beruht auf einer Annahme. Jeder Wert stammt von Ihnen, aus einer Verbindung oder aus einer Rechnung.",
+      "assumed": "Kein Fakt beruht auf einer Annahme.",
       "changed": "Diesen Monat wurde nichts ersetzt.",
       "none": "Noch nichts erfasst."
     },
     "sectionChanged": "{count, plural, one {# diesen Monat geändert} other {# diesen Monat geändert}}",
     "noneRecorded": "keine erfasst",
     "openMeta": "{count, plural, one {# Frage} other {# Fragen}}",
-    "foot": "Durchgestrichene Zeilen galten, bis etwas Besseres kam. Nichts in der Akte wird je gelöscht. Momentaufnahme {id} · {date}.",
+    "foot": "Durchgestrichene Zeilen sind frühere Werte. Nichts wird je gelöscht. Momentaufnahme {id} · {date}.",
     "caption": "{section}: jeder Fakt mit Wert, Quelle, Grundlage und dem Datum, ab dem er gilt",
     "col": {
       "fact": "Fakt",
@@ -1408,7 +1408,7 @@
       },
       "open": {
         "heading": "Noch offen",
-        "lede": "Ihre Antworten schärfen den Bericht und die Vorschläge von Lex. Jede dauert eine Minute.",
+        "lede": "Ihre Antworten machen den Bericht und die Vorschläge von Lex genauer.",
         "answer": "Antworten"
       },
       "all": {
@@ -1447,7 +1447,7 @@
       },
       "caption": "{section}: jeder Fakt mit Wert, Herkunft und dem Datum, ab dem er gilt",
       "fold": "Wie Lex diese Aufzeichnung führt",
-      "foot": "Ändert sich eine Zahl, bleibt der frühere Wert darunter, mit dem Datum, bis zu dem er galt. Nichts in der Aufzeichnung wird je gelöscht. Stand {id} · {date}.",
+      "foot": "Frühere Werte bleiben unter dem neuen stehen, mit dem Datum, bis zu dem sie galten. Nichts wird je gelöscht. Stand {id} · {date}.",
       "progress": {
         "answered": "<b>{answered}</b> von {total, plural, one {# Frage} other {# Fragen}} beantwortet",
         "unknown": "<b>{unknown}</b> noch unsicher",
@@ -1462,7 +1462,7 @@
     },
     "fill": {
       "heading": "Noch fehlende Angaben",
-      "lede": "Felder, die eine gespeicherte Zeile nie hatte. Jedes wird einzeln ergänzt, der Rest der Zeile bleibt, wie er ist.",
+      "lede": "Ergänzen Sie, was Sie wissen. Alles andere bleibt, wie es ist.",
       "unnamed": "Eine Zeile ohne Namen",
       "lookingUp": "{name}: ScaleX sucht Website, Preise, Lieferung, Öffnungszeiten, Stärken und Schwächen selbst heraus. Hier ist nichts auszufüllen.",
       "choose": "Auswählen…",
@@ -1495,7 +1495,7 @@
         "edited": "Geändert",
         "failed": "Nicht gespeichert"
       },
-      "foot": "Jeder Wert wird einzeln ins Faktenblatt übernommen und als Ihre Angabe markiert. Der Rest des Eintrags bleibt, wie er ist.",
+      "foot": "Jeder Wert wird als Ihre Angabe im Faktenblatt gespeichert.",
       "currency": "Währung",
       "eg": "z. B. {example}",
       "example": {
@@ -1551,7 +1551,8 @@
       "lede": "Sie sagten, dass Sie diese nutzen. Einmal verbunden, kommen die Zahlen von selbst.",
       "connect": "Verbinden",
       "connectNamed": "{name} verbinden"
-    }
+    },
+    "testPlan": "Einen Plan mit Ihren Zahlen testen"
   },
   "watch": {
     "meta": {
@@ -1895,6 +1896,10 @@
     },
     "decisions": "Entscheidungen",
     "stats": "Mittlere Zeit vom Entwurf bis zur Entscheidung in diesem Monat: {median} · freigegeben {approved} von {decided}",
+    "waiting": {
+      "knows": "Was Lex schon weiß",
+      "factSheet": "Faktenblatt öffnen"
+    },
     "empty": {
       "title": "Nichts braucht eine Entscheidung.",
       "lede": "Vorschläge kommen aus Ihrem neuesten Diagnosebericht, aus Veränderungen, die die Beobachtung in Ihren Zahlen erkennt, aus Zielen, die verfehlt zu werden drohen, aus Prüfungen von Werbung und Inhalten und aus Ihren Wünschen im Chat. Jeder landet zuerst hier: was passieren wird, worauf er beruht und was eine Ablehnung bedeutet. Nichts wird ohne Ihr Ja ausgeführt.",
@@ -2172,10 +2177,10 @@
     },
     "export": "Als CSV exportieren",
     "empty": {
-      "everything": "Noch nichts in der Akte. Sobald es so weit ist, steht hier dauerhaft jeder Vorschlag, jede Entscheidung, jede Ausführung und jeder geänderte Fakt.",
+      "everything": "Noch nichts hier. Vorschläge, Entscheidungen und Änderungen erscheinen hier.",
       "decisions": "Noch keine Vorschläge oder Entscheidungen.",
       "ran": "Es wurde nichts ausgeführt. Ohne Ihre Freigabe wird nichts ausgeführt.",
-      "measured": "Noch keine Urteile. Ein Urteil braucht eine Ausführung und eine verbundene Quelle, die sie misst.",
+      "measured": "Noch keine Ergebnisse. Zuerst muss eine Änderung laufen, und eine verbundene Quelle muss sie messen.",
       "facts": "Kein Fakt wurde seit seiner ersten Erfassung geändert."
     },
     "now": "jetzt",
@@ -2194,7 +2199,7 @@
       "rate": "Freigabequote: {arithmetic}.",
       "tooEarly": "{count, plural, one {# noch zu früh für ein Urteil.} other {# noch zu früh für ein Urteil.}}",
       "unmeasured": "{count, plural, one {# nicht gemessen: ein Urteil braucht eine verbundene Quelle.} other {# nicht gemessen: ein Urteil braucht eine verbundene Quelle.}}",
-      "verdict": "Jedes Urteil ist Rechnung über gemessene Tage, jetzt gelesen. Nichts wird nach Absicht beurteilt."
+      "verdict": "Jedes Urteil wird aus gemessenen Tagen berechnet."
     },
     "track": {
       "label": "Meine Trefferbilanz",
@@ -2208,7 +2213,7 @@
       "range": "Spanne {range}",
       "basis": "Auf welcher Grundlage: {basis}",
       "happened": "Was passiert ist: {happened}",
-      "foot": "Ich erfasse jede Prognose in dem Moment, in dem ich sie zeige, mit der genannten Spanne, und beurteile sie, sobald ihre Zeit vorbei ist, nur anhand gemessener Zahlen. Ein Urteil lässt sich nicht ändern.",
+      "foot": "Ich erfasse jede Prognose mit ihrer Spanne, sobald ich sie zeige, und beurteile sie nach Ablauf nur anhand gemessener Zahlen. Ein Urteil lässt sich nicht ändern.",
       "cantTell": "„Nicht feststellbar“ heißt, dass die gemessenen Zahlen fehlten oder etwas dazwischenkam, das in meiner Prognose nicht vorkam, etwa eine Lieferung. Es zählt nie als Treffer."
     },
     "plain": {
@@ -2307,7 +2312,7 @@
     "headline": {
       "reading": "{count, plural, one {# Quelle wird gelesen.} other {# Quellen werden gelesen.}}",
       "stalled": "Gerade wird nichts gelesen.",
-      "none": "Noch ist nichts angeschlossen.",
+      "none": "Noch ist nichts verbunden.",
       "writesUnknown": "Der Schreibzugriff ließ sich nicht auslesen.",
       "canWrite": "Schreibzugriff für {labels}: nur für das, was Sie freigeben.",
       "nothingWritten": "Ändern kann ich nichts.",
@@ -2320,8 +2325,8 @@
       "disconnected": "getrennt"
     },
     "banner": {
-      "see": "Sie sehen, was angeschlossen ist.",
-      "seeAndRead": "Sie sehen, was angeschlossen ist, und können jede Quelle jetzt erneut lesen.",
+      "see": "Sie sehen, was verbunden ist.",
+      "seeAndRead": "Sie sehen, was verbunden ist, und können jede Quelle jetzt erneut lesen.",
       "readAgainGroup": "Jetzt erneut lesen",
       "readingOne": "{label} wird gelesen…",
       "readAgain": "{label} jetzt erneut lesen"
@@ -2343,7 +2348,7 @@
         "doneBoth": "Ihre Seite und ihr Instagram-Konto sind verbunden"
       },
       "lede": "ScaleX kann sie nicht für Sie anlegen: Keine App darf für eine Person eine Seite oder ein Konto erstellen. Sie legen beides bei Facebook und Instagram an, und ScaleX gibt Ihnen aus Ihrem Faktenblatt, was Sie eintragen.",
-      "show": "Die Anleitung zur Einrichtung",
+      "show": "Zur Anleitung",
       "reading": "Ihr Faktenblatt wird gelesen…",
       "failed": "Die Anleitung konnte nicht gelesen werden. Laden Sie die Seite neu.",
       "step1": {
@@ -2459,8 +2464,12 @@
       }
     },
     "panel": {
-      "label": "Patchfeld",
-      "title": "Was angeschlossen ist",
+      "title": "Was verbunden ist",
+      "connectAnother": "Weitere Plattform verbinden",
+      "social": {
+        "posts": "Veröffentlicht, was Sie freigeben.",
+        "postsAndReads": "Veröffentlicht, was Sie freigeben, und liest, wie jeder Beitrag lief."
+      },
       "legendOn": "an",
       "legendOff": "aus",
       "legendNever": "nie",
@@ -2478,7 +2487,7 @@
       "settings": "Einstellungen",
       "connect": "Verbinden",
       "past": "{label} getrennt. Die Zugangsdaten wurden gelöscht; die gemessene Historie daraus bleibt in Ihrem Profil.",
-      "foot": "Gemessene Zahlen ersetzen Ihre Schätzungen im Bericht, und Ihre Schätzungen bleiben in Ihrem Verlauf erhalten. Google Ads ist noch nicht verfügbar: Dafür braucht ScaleX zuerst eine eigene Zulassung durch Google, bevor sich irgendein Konto verbinden kann."
+      "foot": "Gemessene Zahlen ersetzen Ihre Schätzungen im Bericht, und Ihre Schätzungen bleiben in Ihrem Verlauf erhalten."
     },
     "settings": {
       "access": "Zugriff",
@@ -2491,7 +2500,6 @@
       "lastSync": "letzte Synchronisierung",
       "never": "nie",
       "history": "Historie",
-      "shopifyAllOrders": "Ohne read_all_orders zeigt Shopify nur {days, plural, one {den letzten # Tag} other {die letzten # Tage}}; diesen Zugriff muss Shopify genehmigen.",
       "carts": "Warenkörbe",
       "cartsRead": "Ich lese die nicht abgeschlossenen Bestellvorgänge mit ihrem Inhalt, unter demselben read_orders.",
       "cartsCustomers": "Mit read_customers lese ich außerdem zu jedem Warenkorb die E-Mail-Adresse der einkaufenden Person und deren Einstellung zum E-Mail-Marketing. Warenkörbe behalten nur eine unkenntlich gemachte Kopie. Personen, die Shopify als Abonnenten führt, werden mit ihrer E-Mail-Adresse zu Kontakten, die Sie löschen können.",
@@ -2591,20 +2599,16 @@
       },
       "shopify": {
         "s0": {
-          "why": "Ihre Bestellungen (daraus stammen Tagesumsatz, Bestellanzahl und verkaufte Einheiten) sowie die nicht abgeschlossenen Bestellvorgänge mit ihrem Inhalt.",
+          "why": "Ihre Bestellungen für Tagesumsatz, Bestellanzahl und verkaufte Einheiten sowie die nicht abgeschlossenen Bestellvorgänge mit ihrem Inhalt. Shopify zeigt mir {days, plural, one {den letzten # Tag} other {die letzten # Tage}}.",
           "gives": "Ihre Bestellungen"
         },
         "s1": {
-          "why": "Ihre Produktliste, damit jedes Produkt dem zugeordnet werden kann, was Sie verkaufen, und wie viele Sie von jedem auf Lager haben und was sie Sie kosten, damit ich auf Bestand hinweisen kann, der sich nicht verkauft.",
+          "why": "Ihre Produktliste mit Bestand und Kosten, damit ich sie dem zuordnen kann, was Sie verkaufen, und auf Bestand hinweisen kann, der sich nicht verkauft.",
           "gives": "Ihre Produktliste"
         },
         "s2": {
-          "grant": "read_all_orders (optional, Shopify muss es genehmigen)",
-          "why": "Auch Ihre älteren Bestellungen: Damit lese ich ein ganzes Jahr zurück. Ohne diesen Zugriff zeigt mir Shopify nur {days, plural, one {den letzten # Tag} other {die letzten # Tage}}."
-        },
-        "s3": {
           "grant": "read_customers (optional)",
-          "why": "Wer einen Bestellvorgang nicht abgeschlossen hat, damit ein Warenkorb einer Person auf Ihrer Kontaktliste zugeordnet werden kann. Ich lese nur die E-Mail-Adresse der einkaufenden Person und ob sie Ihr E-Mail-Marketing in Shopify abonniert hat. Warenkörbe behalten eine unkenntlich gemachte Kopie der E-Mail-Adresse. Personen, die Shopify als Abonnenten führt, kommen mit ihrer E-Mail-Adresse zu Ihren Kontakten, wo Sie sie löschen können; bei allen anderen bleibt nur die unkenntlich gemachte Kopie. Ohne diesen Zugriff wird kein Warenkorb zugeordnet.",
+          "why": "Wer einen Bestellvorgang nicht abgeschlossen hat, damit ich den Warenkorb einem Kontakt zuordnen kann. Ich lese nur die E-Mail-Adresse und ob die Person Ihr E-Mail-Marketing erhält. Abonnenten kommen mit ihrer E-Mail-Adresse zu Ihren Kontakten, wo Sie sie löschen können. Bei allen anderen behalte ich nur eine unkenntlich gemachte Kopie der Adresse.",
           "gives": "wer einen Bestellvorgang nicht abgeschlossen hat"
         }
       },
@@ -2673,10 +2677,10 @@
         "s3": "Erstellen Sie den Schlüssel und fügen Sie ihn unten ein. Er beginnt mit <b>rk_test_</b> oder <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "Wählen Sie im <b>Dev Dashboard</b> von Shopify <b>Create app</b>, dann <b>Start from Dev Dashboard</b>, und geben Sie der App einen Namen.",
-        "s2": "Fügen Sie im Tab <b>Versions</b> der App nur diese Admin-API-Scopes hinzu und veröffentlichen Sie dann die Version:",
-        "s3": "Wählen Sie unter <b>Home</b> der App <b>Install app</b> und dann Ihren Shop. App und Shop müssen zur selben Shopify-Organisation gehören.",
-        "s4": "Kopieren Sie unter <b>Settings</b> der App die Client-ID und das Client-Secret und geben Sie beides unten zusammen mit der myshopify.com-Adresse Ihres Shops ein."
+        "s1": "Öffnen Sie <link>dev.shopify.com/dashboard</link> mit Ihrem Shopify-Login. Wählen Sie <b>Create app</b>, dann <b>Start from Dev Dashboard</b>, geben Sie einen Namen ein und wählen Sie <b>Create</b>.",
+        "s2": "Fügen Sie unter <b>Versions</b> bei <b>Scopes</b> nur diese hinzu und wählen Sie dann <b>Release</b>:",
+        "s3": "Wählen Sie <b>Install app</b>, dann Ihren Shop und <b>Install</b>.",
+        "s4": "Kopieren Sie <b>Client ID</b> und <b>Client secret</b> aus <b>Settings</b> in die Felder unten und geben Sie die .myshopify.com-Adresse Ihres Shops ein."
       },
       "woocommerce": {
         "s1": "Öffnen Sie in WordPress <b>WooCommerce</b>, dann <b>Einstellungen</b>, <b>Erweitert</b>, <b>REST-API</b>, und wählen Sie <b>Schlüssel hinzufügen</b>.",
@@ -2777,6 +2781,56 @@
           "label": "Schlüsseldatei des Dienstkontos",
           "placeholder": "fügen Sie hier die ganze JSON-Schlüsseldatei ein"
         }
+      }
+    },
+    "consent": {
+      "approval": "Ohne Ihre Freigabe wird nichts veröffentlicht, geändert oder gesendet.",
+      "full": "Alle Einzelheiten",
+      "may": {
+        "meta_publish": {
+          "a": "ScaleX darf auf Ihrer Facebook-Seite und Ihrem Instagram-Konto Beiträge veröffentlichen und diese löschen."
+        },
+        "meta_ads": {
+          "a": "ScaleX darf Anzeigen erstellen, pausieren und fortsetzen und ihr Tagesbudget ändern.",
+          "b": "ScaleX rührt Abrechnung und Zahlungsmethoden nie an."
+        },
+        "shopify_write": {
+          "a": "ScaleX darf Bundles anlegen, Preise senken und die Texte Ihrer Seiten ändern.",
+          "b": "ScaleX rührt Kasse, Zahlungen, Bestellungen und Kunden nie an."
+        },
+        "instagram": {
+          "a": "ScaleX darf auf Ihrem Instagram-Konto Beiträge veröffentlichen.",
+          "b": "ScaleX kann diese Beiträge nicht löschen. Das können nur Sie, in der Instagram-App."
+        },
+        "tiktok_posting": {
+          "a": "ScaleX darf auf Ihrem TikTok-Konto Videos veröffentlichen.",
+          "b": "ScaleX kann diese Beiträge nicht löschen. Das können nur Sie, in der TikTok-App."
+        },
+        "tiktok_ads": {
+          "a": "ScaleX liest Ihre Kampagnen einmal täglich.",
+          "b": "ScaleX darf eine Kampagne pausieren oder fortsetzen oder ihr Tagesbudget ändern."
+        },
+        "google_ads": {
+          "a": "ScaleX liest Ihre Kampagnen einmal täglich.",
+          "b": "ScaleX darf eine Kampagne pausieren oder fortsetzen oder ihr Tagesbudget um höchstens die Hälfte ändern."
+        },
+        "google": {
+          "a": "ScaleX liest Ihre Bewertungen einmal täglich.",
+          "b": "ScaleX darf auf Bewertungen antworten und Ihre Öffnungszeiten ändern."
+        },
+        "email": {
+          "a": "ScaleX darf Kunden, die zugestimmt haben, unter dem Namen Ihres Unternehmens E-Mails senden.",
+          "b": "Eine gesendete E-Mail lässt sich nicht zurückholen."
+        }
+      },
+      "limit": {
+        "meta_publish": "Derzeit ist die Facebook-Anmeldung nur für eingeladene Tester, und nur sie sehen die Beiträge.",
+        "meta_ads": "Derzeit ist die Facebook-Anmeldung nur für eingeladene Tester.",
+        "instagram": "Es muss ein professionelles Instagram-Konto sein.",
+        "tiktok_posting": "Derzeit muss Ihr TikTok-Konto auf privat gestellt sein, und nur Sie sehen die Beiträge.",
+        "tiktok_ads": "ScaleX rührt Abrechnung und Zahlungsmethoden nie an.",
+        "google_ads": "Die Berechtigung von Google umfasst mehr. ScaleX nutzt nur diesen Teil.",
+        "google": "Die Berechtigung von Google umfasst mehr. ScaleX nutzt nur diesen Teil."
       }
     },
     "write": {
@@ -2961,7 +3015,7 @@
         "owner_only": "Nur Inhaber können Schreibzugriff erteilen oder zurücknehmen. An Meta wurde nichts gesendet.",
         "unavailable": "Die Facebook-Anmeldung ist noch nicht verfügbar. Verwenden Sie stattdessen Ihre eigene Meta-App.",
         "provider": "Das ist keine Meta-Verbindung, die ScaleX anbietet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "already_connected": "Diese Meta-Verbindung besteht bereits. Trennen Sie sie zuerst.",
         "start_again": "Diese Facebook-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese Facebook-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
@@ -3118,7 +3172,7 @@
         "signed_out": "Sie müssen sich zuerst bei ScaleX anmelden; verbinden Sie Google dann erneut.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An Google wurde nichts gesendet.",
         "unavailable": "Das Lesen von Bewertungen bei Google ist noch nicht eingerichtet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "already_connected": "Das Google Unternehmensprofil ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes zu verbinden.",
         "start_again": "Diese Google-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese Google-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
@@ -3306,7 +3360,7 @@
         "signed_out": "Sie müssen sich zuerst bei ScaleX anmelden; verbinden Sie TikTok dann erneut.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An TikTok wurde nichts gesendet.",
         "unavailable": "Das Posten auf TikTok ist noch nicht eingerichtet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "already_connected": "Das Posten auf TikTok ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes Konto zu verbinden.",
         "start_again": "Diese TikTok-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese TikTok-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
@@ -3380,7 +3434,7 @@
         "signed_out": "Sie müssen sich zuerst bei ScaleX anmelden; verbinden Sie TikTok dann erneut.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An TikTok wurde nichts gesendet.",
         "unavailable": "TikTok Ads ist noch nicht eingerichtet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "already_connected": "TikTok ist bereits verbunden. Widerrufen Sie es zuerst, um es neu zu verbinden.",
         "start_again": "Diese TikTok-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese TikTok-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
@@ -3436,7 +3490,7 @@
         "start_here": "Starten Sie die Google-Anmeldung auf der Seite „Verbundene Plattformen“ von ScaleX, mit der Schaltfläche dort. An Google wurde nichts gesendet.",
         "signed_out": "Sie müssen sich zuerst bei ScaleX anmelden; verbinden Sie Google dann erneut.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An Google wurde nichts gesendet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "start_again": "Diese Google-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese Google-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
         "google_error": "Die Google-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
@@ -3502,7 +3556,7 @@
         "signed_out": "Zuerst bei ScaleX anmelden, danach erneut mit Instagram anmelden.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An Instagram wurde nichts gesendet.",
         "unavailable": "Die Anmeldung mit Instagram ist noch nicht eingerichtet.",
-        "phrase": "Die Bestätigungsphrase stimmte nicht überein. Geben Sie sie wie angezeigt ein und beginnen Sie dann neu.",
+        "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
         "already_connected": "Instagram ist bereits angemeldet. Trennen Sie es zuerst, um ein anderes Konto zu nutzen.",
         "start_again": "Diese Instagram-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese Instagram-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
@@ -4131,7 +4185,7 @@
       },
       "range": "{low} bis {high}",
       "steps": {
-        "title": "{count, plural, one {Eine Sache öffnet das} other {# Dinge öffnen das}}",
+        "title": "{count, plural, one {Eine Sache fehlt noch} other {# Dinge fehlen noch}}",
         "shopper": {
           "title": "Lex sehen lassen, wer einen Warenkorb verlassen hat",
           "body": "Die Verbindung zu Ihrem Shop gibt Lex die Daten der Kundschaft noch nicht, also sieht Lex, dass ein Warenkorb verlassen wurde, aber nicht von wem. Erlauben Sie es in der Verbindung.",
@@ -4181,7 +4235,7 @@
       "metaBuffer": "Gemessen am Mindestbetrag, den Sie auf dem Bankkonto haben möchten",
       "metaZero": "Kein Puffer angegeben: gemessen an einem leeren Bankkonto",
       "none": "Selbst am vorsichtigen Ende (schwache Verkäufe, langsame Auszahlungen) bleibt der Kontostand jede Woche über der Linie.",
-      "reading": "Dies ist eine Auswertung Ihrer Zahlen, eingetragen in Ihr Beobachtungsprotokoll und Ihre Wochenzusammenfassung. Es wird nichts dazu vorgeschlagen oder unternommen.",
+      "reading": "Das steht auch in Ihrem Beobachtungsprotokoll und Ihrer Wochenzusammenfassung. Es wird nichts dazu vorgeschlagen oder unternommen.",
       "askBuffer": "<link>Nennen Sie mir den Mindestbetrag, den Sie auf dem Bankkonto haben möchten</link>, dann ziehe ich stattdessen diese Linie."
     },
     "weeks": {
@@ -4231,7 +4285,7 @@
       "assumedByName": "Angenommen, namentlich",
       "leftOut": "Weggelassen",
       "sharpen": "Würde es genauer machen",
-      "yours": "Nichts davon ist ein Branchendurchschnitt: Jede Zahl ist Ihre eigene, gemessen oder angegeben, oder oben ausdrücklich als angenommen genannt."
+      "yours": "Jede Zahl ist Ihre eigene, gemessen oder angegeben, oder oben als angenommen genannt. Keine ist ein Branchendurchschnitt."
     },
     "view": {
       "today": "Heute",
@@ -4920,7 +4974,7 @@
       "start": "<link>Beginnen Sie mit dem Interview</link>."
     },
     "failed": {
-      "title": "Ihre Pipeline konnte nicht geladen werden.",
+      "title": "Ihre Deals konnten nicht geladen werden.",
       "body": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu, um es erneut zu versuchen."
     },
     "consumer": {
@@ -5054,7 +5108,7 @@
     "import": {
       "label": "Import",
       "foot": "Spalten, die ich lese: {columns}.",
-      "lede": "Eine Deal-Datei bringt Personen mit, deshalb wird sie wie eine Kundenliste übernommen: Sie geben an, worin die Personen darin eingewilligt haben und wie, und diese Angabe wird bei jedem Kontakt hinterlegt, den sie hinzufügt. Kontakte, die Sie schon haben, behalten ihre Einwilligung; eine gelöschte oder abgemeldete Adresse wird abgewiesen.",
+      "lede": "Geben Sie an, worin die Personen in dieser Datei eingewilligt haben und wie: Das wird bei jedem Kontakt vermerkt, den sie hinzufügt. Kontakte, die Sie schon haben, behalten ihre Einwilligung; eine gelöschte oder abgemeldete Adresse wird abgewiesen.",
       "done": "{count, plural, one {# Deal importiert.} other {# Deals importiert.}}",
       "left": "{count, plural, one {# Zeile wurde} other {# Zeilen wurden}} weggelassen.",
       "paste": "Datei einfügen (CSV)",
@@ -5110,7 +5164,7 @@
     "meta": {
       "title": "Bewertungen · ScaleX"
     },
-    "foot": "ScaleX veröffentlicht nie eine Antwort und meldet sich nie bei Ihren Bewertungsportalen an. Es liest Ihre Google-Bewertungen nur, wenn Sie Ihr Google Unternehmensprofil verbinden, und liest sie dann nur. Der Name einer bewertenden Person wird ein Jahr lang aufbewahrt, und Sie können jede Bewertung sofort entfernen.",
+    "foot": "ScaleX meldet sich nie bei Ihren Bewertungsportalen an. Es liest Ihre Google-Bewertungen nur, wenn Sie Ihr Google Unternehmensprofil verbinden, und veröffentlicht dort eine Antwort erst, wenn Sie den genauen Wortlaut freigegeben haben. Der Name einer bewertenden Person wird ein Jahr lang aufbewahrt, und Sie können jede Bewertung sofort entfernen.",
     "stars": {
       "none": "Keine Sterne",
       "of": "{stars} von {max}"
@@ -5253,6 +5307,21 @@
       "aria": "Simulator",
       "campaigns": "Kampagnen",
       "pricing": "Preise durchspielen"
+    },
+    "start": {
+      "heading": "So erstellen und testen Sie einen Plan",
+      "line": "Probieren Sie eine Kampagne mit Ihren eigenen Zahlen durch, bevor Sie Geld dafür ausgeben.",
+      "s1": "Wählen Sie {min} bis {max} Optionen zum Vergleichen: eine E-Mail, ein Werbebudget oder einen Inhaltskalender.",
+      "s2": "Sehen Sie, was jede in {days} Tagen wahrscheinlich bringt und was im schlimmsten Fall passiert.",
+      "s3": "Drücken Sie unter der gewünschten Option auf „Das vorschlagen“. Nichts wird ausgeführt, bevor Sie es unter „Wartet auf Sie“ freigeben.",
+      "missing": "Für eine vollständige Antwort fehlt noch:",
+      "fact": {
+        "margin": "Ihre Bruttomarge",
+        "revenue": "Ihr monatlicher Umsatz",
+        "orders": "wie viele Bestellungen Sie im Monat haben",
+        "customers": "Ihre Kundenliste",
+        "channel": "ein sozialer Kanal, auf dem Sie posten"
+      }
     },
     "loading": "Ihre Zahlen werden gelesen…",
     "signedOut": {
@@ -5533,7 +5602,7 @@
       "title": "{name}: voraussichtlich zurückfließendes Geld je aufgegebener Geldeinheit",
       "meta": "Am meisten zurückfließendes Geld zuerst, nach dem, was jeder Weg kostet",
       "cantPropose": "Das kann ich nicht vorschlagen: {why}.",
-      "blocked": "Eine Ihrer Regeln hat {option} blockiert. Es liegt deshalb blockiert in Ihrer Warteschlange, wo Sie sehen können, was ich bewusst nicht vorgeschlagen habe."
+      "blocked": "Eine Ihrer Regeln hat {option} blockiert. Sie sehen es in Ihrer Warteschlange."
     },
     "import": {
       "label": "Kein Shop verbunden? Eine Bestandszählung geht auch",
@@ -5895,7 +5964,7 @@
     "none": {
       "title": "Noch nicht entschieden.",
       "sheetTitle": "Bereit zur Entscheidung.",
-      "copy": "Eine feste Regel liest Ihre Antworten und wählt: sofort handeln oder zuerst beobachten. Sie sehen genau, was den Ausschlag gab.",
+      "copy": "Ihre Antworten entscheiden, ob Lex sofort handelt oder zuerst beobachtet. Sie sehen genau, warum.",
       "decide": "Jetzt entscheiden"
     },
     "deferred": {
@@ -5959,7 +6028,7 @@
       "title": "Gilt immer, ob beobachtet wird oder nicht",
       "yes": "Nichts läuft ohne Ihr Ja, außer Sie haben Lex unter <link>Was Lex tun darf</link> erlaubt, innerhalb von Grenzen selbst zu handeln. Ein unbeantworteter Vorschlag verfällt; er läuft nie von selbst.",
       "stop": "<b>Alles stoppen</b>, oben rechts auf jeder Seite, hält alles sofort an.",
-      "limits": "Ihre Grenzen gelten immer. Ein Vorschlag, der eine verletzen würde, wird zurückgehalten und Ihnen nie als unbedenklich gezeigt."
+      "limits": "Ihre Grenzen gelten immer. Ein Vorschlag, der eine verletzen würde, wird zurückgehalten."
     }
   },
   "content": {
@@ -5971,7 +6040,7 @@
     "signedOut": {
       "eyebrow": "inhalte",
       "title": "Beginnen Sie mit dem Interview.",
-      "body": "Inhalte werden aus Ihrem Profil geplant: Kanäle, Ziele, Angebote. Zwölf Fragen, und es gibt etwas Konkretes zum Planen.",
+      "body": "Ihre Beiträge werden aus Ihren Angaben geplant. Los geht es mit zwölf Fragen.",
       "cta": "Beginnen"
     },
     "aside": "Ziele für Inhalte ändern",
@@ -6143,8 +6212,8 @@
     },
     "goals": {
       "label": "Ziele",
-      "title": "Wem die Inhalte dienen",
-      "empty": "Was sollen Ihre Beiträge erreichen? Nennen Sie ein Ziel oder nehmen Sie die Anregung von Lex. Jeder Beitrag nennt das Ziel, dem er dient.",
+      "title": "Wofür Ihre Beiträge da sind",
+      "empty": "Fügen Sie ein Ziel hinzu oder nehmen Sie die Anregung von Lex.",
       "horizon": "{months, plural, one {# Monat} other {# Monate}}",
       "target": "Zielwert {value}",
       "inputLabel": "Ein Ziel in Ihren eigenen Worten",
@@ -6154,7 +6223,7 @@
     "propose": {
       "label": "Vorschlagen",
       "title": "Nichts wird erstellt, bevor Sie es freigeben",
-      "watching": "Noch nicht: Ich beobachte das Unternehmen bis {day} und schlage nichts vor, bevor die Beobachtung endet. Ihre Ziele oben bestimmen trotzdem, was ich dann vorschlage.",
+      "watching": "Noch nicht: Ich beobachte das Unternehmen bis {day} und schlage nichts vor, bevor die Beobachtung endet.",
       "calendar": "Einen Inhaltekalender vorschlagen",
       "calendarDone": "Der Kalender liegt in Ihrer Freigabe-Warteschlange.",
       "shotlist": "Eine Drehliste vorschlagen",
@@ -6429,7 +6498,7 @@
       "country": "{count, plural, one {# Land wurde nicht erkannt und blieb unbekannt.} other {# Länder wurden nicht erkannt und blieben unbekannt.}}",
       "label": "Import",
       "title": "Bringen Sie Ihre Kundenliste mit",
-      "prose": "Fügen Sie eine CSV aus Ihrer Kasse, Ihrem Buchungssystem, Onlineshop oder Ihrer Tabelle ein. Erkannte Spalten: email, name, phone, country (damit für jeden Kunden die E-Mail-Regeln seines Landes gelten) und (für den Kaufzyklus) last order date, order count, total spent. Sie geben an, worin diese Kontakte eingewilligt haben und wie; diese Angabe wird in jeder Zeile vermerkt.",
+      "prose": "Fügen Sie eine CSV aus Ihrer Kasse, Ihrem Buchungssystem, Onlineshop oder Ihrer Tabelle ein. Mögliche Spalten: email, name, phone, country (damit für jeden Kunden die E-Mail-Regeln seines Landes gelten), last order date, order count, total spent. Geben Sie an, worin diese Personen eingewilligt haben und wie: Das wird bei jeder von ihnen vermerkt.",
       "csv": "Die CSV",
       "status": "Worin sie eingewilligt haben",
       "option": {
@@ -6488,7 +6557,7 @@
     },
     "segments": {
       "label": "Segmente",
-      "title": "Rechnung, mit offengelegtem Rechenweg",
+      "title": "Kundengruppen",
       "segment": "Segment",
       "inIt": "Darin",
       "emailable": "Darf E-Mails erhalten",
@@ -6496,7 +6565,7 @@
       "hide": "Ausblenden",
       "why": "Warum",
       "propose": "Eine Rückgewinnung und ein Dankeschön vorschlagen",
-      "proposed": "{count, plural, one {# Vorschlag in Ihrer Freigabe-Warteschlange.} other {# Vorschläge in Ihrer Freigabe-Warteschlange.}} Mit der Freigabe wird nichts gesendet. Das Senden kommt mit einer eigenen erneuten Prüfung der Einwilligung.",
+      "proposed": "{count, plural, one {# Vorschlag in Ihrer Freigabe-Warteschlange.} other {# Vorschläge in Ihrer Freigabe-Warteschlange.}} Mit der Freigabe wird nichts gesendet. Vor dem Senden wird die Einwilligung noch einmal geprüft.",
       "nothing": "Nichts vorzuschlagen.",
       "queue": "Warteschlange öffnen"
     },
@@ -6792,7 +6861,7 @@
       "title": "Noch kein Filmmaterial? Drei KI-Kandidaten",
       "titleOff": "KI-Video",
       "realFirst": "Echtes Filmmaterial zuerst. Dies ist die Ausweichlösung für eine Drehliste aus diesem Briefing, für die es noch kein Filmmaterial gibt. Was gesendet wird, entsteht aus den Fakten Ihres Profils und dem Briefing, nie aus getippten Worten von irgendwem, und jeder Clip ist vom ersten Moment an als KI-generiert gekennzeichnet.",
-      "off": "KI-Video ist noch nicht eingeschaltet. Drehen Sie selbst: Echtes Filmmaterial kommt ohnehin zuerst.",
+      "off": "KI-Video ist noch nicht eingeschaltet. Drehen Sie vorerst selbst.",
       "month": "Diesen Monat: {spent} von der Grenze {cap} für KI-Video ausgegeben.",
       "propose": "Drei KI-Videos vorschlagen (etwa {cost})",
       "proposing": "Wird vorgeschlagen…",
@@ -7121,6 +7190,8 @@
       "speed": "Tempo auf dem Handy",
       "notMeasured": "Noch nicht geprüft",
       "notMeasuredLine": "Starten Sie die Prüfung, um zu sehen, wie Ihre Website für einen Kunden läuft.",
+      "noSpeed": "Nicht gemessen",
+      "noSpeedLine": "Die letzte Prüfung konnte die Geschwindigkeit nicht messen.",
       "slow": "Langsam",
       "slowLine": "{page} braucht {value}, bis sie erscheint. Gut ist unter {good}.",
       "mayCost": "Kostet womöglich {range}",
@@ -7251,7 +7322,7 @@
     "signedOut": {
       "eyebrow": "support",
       "title": "Beginnen Sie mit dem Interview.",
-      "body": "Der Kundenassistent antwortet aus Fakten, die Sie im Interview angeben und für die Öffentlichkeit freigeben. Zwölf Fragen, und es gibt etwas Konkretes zu veröffentlichen.",
+      "body": "Der Assistent antwortet Ihren Kunden aus Fakten, die Sie im Interview angeben und für die Öffentlichkeit freigeben. Beantworten Sie zum Start die ersten zwölf Fragen.",
       "begin": "Beginnen"
     },
     "headline": {
@@ -7262,14 +7333,14 @@
     "testWidget": "Das Widget testen",
     "failed": "das hat nicht funktioniert",
     "faq": {
-      "tooFew": "{count, plural, one {Nur # offene Frage: noch nichts zu bündeln. Erst drei Fragende ergeben eine häufig gestellte Frage.} other {Nur # offene Fragen: noch nichts zu bündeln. Erst drei Fragende ergeben eine häufig gestellte Frage.}}",
+      "tooFew": "{count, plural, one {Bisher nur # offene Frage. Eine häufig gestellte Frage müssen drei Personen gestellt haben.} other {Bisher nur # offene Fragen. Eine häufig gestellte Frage müssen drei Personen gestellt haben.}}",
       "proposed": "Gebündelt. Die Antworten, die Sie schon gegeben haben, liegen in Ihrer Freigabe-Warteschlange; der Rest ist zum Beantworten aufgelistet.",
       "none": "Gebündelt: Noch haben keine drei Personen dasselbe gefragt.",
       "unanswered": "Gebündelt. Diese hat noch niemand beantwortet. Beantworten Sie eine im zugehörigen Gespräch und bündeln Sie erneut."
     },
     "convos": {
       "label": "Tickets · {tickets} · Gespräche · {conversations}",
-      "empty": "Noch keine Nachrichten. Fragen aus dem Chat Ihrer Website und E-Mails an Ihre Support-Adresse kommen hier an, und was auf Sie wartet, ist markiert.",
+      "empty": "Noch keine Nachrichten. Fragen aus dem Chat Ihrer Website und E-Mails an Ihre Support-Adresse kommen hier an.",
       "messages": "{count, plural, one {{n} Nachricht} other {{n} Nachrichten}} · {when}"
     },
     "waitingTitle": "{count, plural, =0 {Niemand wartet auf Sie} one {# wartet auf Sie} other {# warten auf Sie}}",
@@ -7397,10 +7468,10 @@
       "title": "Ein Assistent, der sagt, dass er einer ist",
       "paste": "Fügen Sie diese eine Zeile in Ihre Website ein. Besucher sehen einen Assistenten, der sich als automatisiert vorstellt, nur aus der freigegebenen Liste oben antwortet und an Sie übergibt, sobald nach einer Person gefragt wird.",
       "rotate": "Schlüssel erneuern",
-      "keyPublic": "Der Schlüssel ist absichtlich öffentlich. Er sagt nur, zu welchem Unternehmen ein Gespräch gehört. Er ist kein Login.",
+      "keyPublic": "Dieser Schlüssel darf öffentlich sein. Er sagt nur, zu welchem Unternehmen ein Gespräch gehört. Er ist kein Login.",
       "notEnabled": "Noch nicht aktiviert. Das Aktivieren erzeugt den öffentlichen Schlüssel des Widgets; niemandem wird etwas gesagt, bis Sie Antworten freigeben.",
       "enable": "Den Assistenten aktivieren",
-      "foot": "Der Assistent liest freigegebene Antworten und sonst nichts: nicht Ihr Profil, nicht Ihre Zahlen, nicht Ihre Verbindungen, und er kann nichts ändern."
+      "foot": "Der Assistent liest nur freigegebene Antworten. Ihr Profil, Ihre Zahlen und Ihre Verbindungen sieht er nicht, und er kann nichts ändern."
     },
     "inbox": {
       "label": "Support-E-Mail",
@@ -7418,7 +7489,7 @@
       "hours": "Stunden",
       "save": "Speichern",
       "clear": "Entfernen",
-      "fine": "Kalenderstunden, nicht Geschäftszeiten. Jedes wartende Ticket zeigt, wie es dazu steht. Der Chat nennt einem Kunden diese Zeit nur, wenn Sie eine festgelegt haben; sonst verspricht er nichts.",
+      "fine": "Kalenderstunden, nicht Geschäftszeiten. Der Chat nennt Kunden diese Zeit nur, wenn Sie eine festlegen.",
       "setAt": "Festgelegt {when}.",
       "notify": "Mir an meine Anmeldeadresse mailen, wenn ein Kunde eine E-Mail schreibt (höchstens eine pro Stunde, und erst wenn E-Mail eingerichtet ist)"
     },
@@ -7485,7 +7556,7 @@
       "goSupport": "Zum Support",
       "pretend": "eine nachgestellte Kundenseite · das Widget ist unten rechts",
       "seesLabel": "was ein Besucher sieht",
-      "body": "Diese Seite steht für Ihre Website. Die Schaltfläche in der Ecke ist das echte Widget, geladen vom selben Skript und verbunden mit demselben öffentlichen Endpunkt, den ein Kunde nutzen würde. Fragen Sie etwas, das Sie freigegeben haben, etwas, das Sie nicht freigegeben haben, und fragen Sie dann nach einer Person. Jedes sollte sich so verhalten, wie auf der <link>Support-Seite</link> versprochen."
+      "body": "Die Schaltfläche in der Ecke ist der echte Assistent, so wie Ihre Kunden ihn sehen. Fragen Sie etwas, das Sie freigegeben haben, dann etwas, das Sie nicht freigegeben haben, und dann nach einer Person. Seine Antworten ändern Sie auf der <link>Support-Seite</link>."
     },
     "phone": {
       "label": "Telefonleitung",
@@ -7666,7 +7737,7 @@
     "loading": "Die Besetzung der Woche wird gelesen…",
     "off": {
       "title": "Das Team-Modul ist aus.",
-      "body": "Es bleibt aus, bis Sie es einschalten, unter „Module“ in den <link>Einstellungen</link>. Eingeschaltet liest es, wann die Woche mehr Besetzung braucht oder mehr hat, als sie braucht, nach Rolle und Stunde, und nie etwas über eine Person."
+      "body": "Schalten Sie es unter „Module“ in den <link>Einstellungen</link> ein, um zu sehen, wann Sie mehr oder weniger Leute brauchen, nach Rolle und Stunde. Es sagt nie etwas über eine Person."
     },
     "how": "So funktioniert es",
     "why": "Warum?"
@@ -7675,7 +7746,7 @@
     "label": "Personen",
     "title": "Die eigenen Zahlen jeder Person",
     "ownerOnly": "Nur Sie sehen das, als Inhaber",
-    "intro": "Was Ihr Buchungssystem bei jeder Person erfasst hat, über dieselben vier Wochen wie die Zahlen des Unternehmens. Fakten über die Arbeit, nur Ihnen gezeigt: Personen stehen nach Namen geordnet, und nichts hier wird je zu einem Vorschlag über eine Person.",
+    "intro": "Was Ihr Buchungssystem bei jeder Person erfasst hat, über dieselben vier Wochen wie die Zahlen des Unternehmens.",
     "basis": "Aus {source} · {from} bis {to} · {count, plural, one {# Termin} other {# Termine}} mit einer Person darauf",
     "source": {
       "square": "Square-Terminen",
@@ -7735,7 +7806,7 @@
     "loading": "Es wird gelesen, wer zum Team gehört…",
     "signedOut": {
       "title": "Registrieren Sie sich zuerst.",
-      "body": "Ein Team beginnt mit Ihnen: Sobald Sie angemeldet sind, können Sie hier die Menschen einladen, mit denen Sie arbeiten."
+      "body": "Sobald Sie angemeldet sind, können Sie hier Ihr Team einladen."
     },
     "failed": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu, um es erneut zu versuchen.",
     "failedTry": "Das hat nicht funktioniert. Versuchen Sie es erneut.",
@@ -7790,7 +7861,7 @@
     },
     "another": {
       "title": "Mehr als ein Unternehmen führen?",
-      "body": "Fügen Sie unter derselben E-Mail ein weiteres Unternehmen hinzu. Jedes hat sein eigenes Interview, sein eigenes Team und seine eigene Rechnung; Sie wechseln im Menü zwischen ihnen.",
+      "body": "Jedes Unternehmen hat ein eigenes Interview, ein eigenes Team und eine eigene Rechnung, unter derselben E-Mail. Zwischen ihnen wechseln Sie im Menü.",
       "add": "Ein weiteres Unternehmen hinzufügen"
     }
   },
@@ -10636,7 +10707,7 @@
         "startAgain": "Diese Facebook-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "noPending": "Es wartet keine Facebook-Anmeldung, oder sie ist abgelaufen. Melden Sie sich erneut mit Facebook an.",
         "foreign": "Diese Facebook-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
-        "phraseNoMatch": "Die Bestätigungsphrase stimmte nicht überein. Beginnen Sie neu.",
+        "phraseNoMatch": "Das Bestätigungswort stimmte nicht. Beginnen Sie neu.",
         "typePhrase": "Geben Sie zur Bestätigung „{phrase}“ ein. An Meta wurde nichts gesendet.",
         "notOffered": "Das ist keine Meta-Verbindung, die ScaleX anbietet.",
         "unavailable": "Die Facebook-Anmeldung ist noch nicht verfügbar. Verwenden Sie stattdessen Ihre eigene Meta-App.",
@@ -10679,13 +10750,18 @@
         "squarePerms": "{provider}: Square konnte die Berechtigungen des Tokens nicht bestätigen",
         "squareNoLocations": "{provider}: das Konto hat keine Standorte zum Lesen",
         "shopifyAllNeeded": "{provider}: Shop-Adresse, Client-ID und Client-Secret werden alle benötigt",
-        "shopifyAddress": "{provider}: die Shop-Adresse muss die myshopify.com-Adresse Ihres Shops sein, etwa your-store.myshopify.com",
+        "shopifyAddress": "{provider}: geben Sie die Shop-Adresse ein, die auf .myshopify.com endet. Sie steht in Shopify unter Einstellungen, dann Domains",
         "shopifyBothNeeded": "{provider}: Client-ID und Client-Secret werden beide benötigt",
-        "shopifyRejected": "{provider}: diese Zugangsdaten wurden nicht akzeptiert. Prüfen Sie Client-ID und Secret und ob die App in diesem Shop installiert ist",
-        "shopifyStopped": "{provider}: der Shop akzeptiert das Token dieser App nicht mehr",
-        "shopifyMissing": "{provider}: der App fehlt eine Leseberechtigung, die sie braucht",
+        "shopifyRejected": "{provider}: Client-ID oder Client-Secret wurde nicht akzeptiert. Kopieren Sie beides noch einmal aus den Settings der App im Dev Dashboard",
+        "shopifyUnknownApp": "{provider}: zu dieser Client-ID gibt es keine App. Kopieren Sie die Client-ID noch einmal aus den Settings der App im Dev Dashboard",
+        "shopifyNotInstalled": "{provider}: die App ist in diesem Shop nicht installiert. Öffnen Sie sie im Dev Dashboard, wählen Sie Install app und dann diesen Shop",
+        "shopifyOtherOrg": "{provider}: App und Shop gehören zu verschiedenen Shopify-Organisationen. Erstellen Sie die App in der Organisation, zu der Ihr Shop gehört",
+        "shopifyNoStore": "{provider}: unter dieser Adresse gibt es keinen Shop. Kopieren Sie in Shopify unter Einstellungen, dann Domains die Adresse, die auf .myshopify.com endet",
+        "shopifyStopped": "{provider}: der Shop akzeptiert die App nicht mehr. Installieren Sie sie im Dev Dashboard neu und verbinden Sie dann erneut",
+        "shopifyMissing": "{provider}: der App fehlt eine Berechtigung. Fügen Sie unter Versions bei Scopes read_orders und read_products hinzu, wählen Sie Release und genehmigen Sie die Änderung in Shopify",
         "shopifyScopesUnread": "{provider}: die erteilten Berechtigungen der App konnten nicht gelesen werden",
-        "shopifyNeeds": "{provider}: die App braucht {missing}. Fügen Sie es in der App-Version im Dev Dashboard hinzu, geben Sie die Version frei und verbinden Sie neu",
+        "shopifyNeeds": "{provider}: die App braucht {missing}. Fügen Sie das unter Versions bei Scopes hinzu, wählen Sie Release, genehmigen Sie die Änderung in Shopify und verbinden Sie dann erneut",
+        "shopifyExtra": "{provider}: die App darf mehr, als ScaleX erlaubt. Entfernen Sie unter Versions bei Scopes {extra}, wählen Sie Release und verbinden Sie dann erneut",
         "wooAllNeeded": "{provider}: Shop-Adresse, Consumer Key und Consumer Secret werden alle benötigt",
         "wooFullAddress": "{provider}: die Shop-Adresse muss vollständig sein, etwa https://your-store.com",
         "wooHttps": "{provider}: die Shop-Adresse muss mit https:// beginnen",
@@ -11306,7 +11382,7 @@
       "net": "Nach der Gebühr von ScaleX"
     },
     "plainTitle": "{month}: was ScaleX für Sie getan hat",
-    "lede": "Was Lex geändert hat, was diese Änderungen nachweislich wert sind, was ScaleX gekostet hat und welche Probleme es gefunden hat. Geld zählt hier erst, wenn das Ergebnis einer Änderung gemessen ist.",
+    "lede": "Was Lex geändert hat, was es gebracht hat, was ScaleX gekostet hat und welche Probleme gefunden wurden. Geld zählt hier erst, wenn das Ergebnis einer Änderung gemessen ist.",
     "month": {
       "title": "Diesen Monat",
       "did": "Änderungen durch Lex",
@@ -11317,7 +11393,7 @@
       "feeNone": "Nichts",
       "net": "Wert nach der Gebühr von ScaleX",
       "note": "Geld zählt hier erst, wenn das Ergebnis einer Änderung gemessen ist.",
-      "noteWatching": "Lex ist noch in seinen ersten Beobachtungswochen und hat noch nichts geändert. Deshalb steht hier noch alles auf null.",
+      "noteWatching": "Lex ist noch in seinen ersten Beobachtungswochen und hat noch nichts geändert.",
       "waitingValue": "{count, plural, =0 {Keine} one {#} other {#}}",
       "didValue": "{count, plural, =0 {Noch keine} one {#} other {#}}{undone, plural, =0 {} one { (# rückgängig gemacht)} other { (# rückgängig gemacht)}}"
     },
@@ -11995,7 +12071,7 @@
     "noSession": "Bitte zuerst bei ScaleX anmelden, mit der Adresse, die Sie in Ihrer Kanzlei nutzen.",
     "create": {
       "title": "Ihre Kanzlei einrichten",
-      "intro": "Eine Kanzlei steht über den Unternehmen Ihrer Mandanten. Sie erreichen ein Unternehmen nur, wenn sein Inhaber Ihrer Kanzlei ein Mandat erteilt.",
+      "intro": "Sie können das Unternehmen eines Mandanten erst öffnen, wenn sein Inhaber Ihrer Kanzlei ein Mandat erteilt.",
       "name": "Name der Kanzlei",
       "country": "Land",
       "type": "Art der Kanzlei",
@@ -12768,18 +12844,14 @@
     "meta": {
       "title": "Wachstum · ScaleX"
     },
-    "title": "Gewinnen Sie Kunden und halten Sie die, die Sie haben.",
-    "lede": "Jedes Werkzeug hier bereitet die Arbeit für Sie vor. Nichts wird veröffentlicht, gesendet oder geändert ohne Ihre Freigabe.",
+    "title": "Gewinnen Sie mehr Kunden.",
+    "lede": "Jedes Werkzeug hier bereitet die Arbeit für Sie vor. Sie müssen sie nur noch freigeben.",
     "how": "So funktioniert es",
     "waiting": "{count, plural, one {# wartet auf Sie} other {# warten auf Sie}}",
     "unanswered": "{count, plural, one {# wartet auf Antwort} other {# warten auf Antwort}}",
-    "half": {
-      "bring": "Kunden gewinnen",
-      "keep": "Kunden halten"
-    },
     "tools": {
       "posts": {
-        "line": "Lex plant Ihre Social-Media-Beiträge für die kommenden Wochen und entwirft jeden einzeln. Nichts geht hinaus ohne Ihre Freigabe.",
+        "line": "Lex plant Ihre Beiträge für die kommenden Wochen und entwirft jeden einzelnen.",
         "go": "Beiträge planen",
         "s1": "Sagen Sie, wofür Ihre Beiträge da sind",
         "s2": "Erteilen Sie die Freigabe für den Plan von Lex",
@@ -12793,7 +12865,7 @@
         "s3": "Drehen Sie nach dem Drehblatt"
       },
       "site": {
-        "line": "Lex prüft Ihre Website so, wie ein Kunde sie sieht, und schlägt klarere Worte vor. Sie sehen jede Änderung, bevor sie live geht.",
+        "line": "Lex prüft Ihre Website so, wie ein Kunde sie sieht, und schlägt klarere Worte vor.",
         "go": "Meine Website prüfen",
         "s1": "Lex prüft Tempo, Handys und den Weg zum Kauf",
         "s2": "Lex schlägt klarere Worte vor",
@@ -12808,7 +12880,7 @@
         "go2": "Preis testen"
       },
       "customers": {
-        "line": "Alle, die bei Ihnen gekauft haben, in Gruppen sortiert, damit die richtige E-Mail die richtigen Menschen erreicht.",
+        "line": "Alle, die bei Ihnen gekauft haben, in Gruppen sortiert. Schreiben Sie denen, die E-Mails von Ihnen zugestimmt haben.",
         "go": "Meine Liste öffnen",
         "s1": "Bringen Sie Ihre Liste mit und sagen Sie, was jede Person erhalten möchte",
         "s2": "Lex sortiert sie nach ihren Käufen in Gruppen",

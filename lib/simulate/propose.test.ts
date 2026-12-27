@@ -35,7 +35,7 @@ import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { proposalQueue } from "../proposals/service";
 import { shiftDay } from "../trust/series";
-import { crossCheckLine, gatherInputs } from "./inputs";
+import { crossCheckLine, gatherInputs, hasPlan } from "./inputs";
 import { simulateOption } from "./model";
 import { proposeFromSegments } from "../crm/segment-proposals";
 import { proposeFromSimulation } from "./propose";
@@ -191,9 +191,12 @@ describe("the inputs, from the business's own records", () => {
 describe('"Propose this" — the normal proposal, pending, executing nothing', () => {
   it("a raise goes through the ads path with the simulated scenario attached", async () => {
     const b = await business();
+    // TASKS-TEDI 70: the steps on /simulate stay open until the first plan is in the queue.
+    expect(await hasPlan(b.profile_id)).toBe(false);
     const out = await proposeFromSimulation(b.profile_id, RAISE, { now: NOW, limitLlm: noLimits });
     expect(out.skipped).toBeNull();
     expect(out.proposal?.status).toBe("pending");
+    expect(await hasPlan(b.profile_id)).toBe(true);
     const [row] = await db.select().from(proposals).where(eq(proposals.id, out.proposal!.id));
     expect(row!.module).toBe("ads");
     expect(row!.requires_approval).toBe(true);

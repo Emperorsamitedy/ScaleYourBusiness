@@ -82,6 +82,7 @@ interface Payload {
 
 type State =
   | { phase: "loading" }
+  | { phase: "failed" }
   | { phase: "signedout" }
   | (Payload & {
       phase: "ready";
@@ -186,6 +187,7 @@ type CuTab = "list" | "segments" | "import";
 
 export function CustomersScreen() {
   const { tr, locale } = useTr("customers");
+  const common = useTr("common").tr;
   const [state, setState] = useState<State>({ phase: "loading" });
   const recordRef = useRef<HTMLElement | null>(null);
   // The screen's three parts. Null until a person picks one: it then opens on
@@ -193,9 +195,21 @@ export function CustomersScreen() {
   const [picked, setTab] = useState<CuTab | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/crm");
-    if (res.status === 401) return setState({ phase: "signedout" });
-    const j = (await res.json()) as Payload;
+    const failed = () =>
+      setState((cur) =>
+        cur.phase === "ready"
+          ? { ...cur, busy: false, notice: common("unreachable") }
+          : { phase: "failed" },
+      );
+    let j: Payload;
+    try {
+      const res = await fetch("/api/crm");
+      if (res.status === 401) return setState({ phase: "signedout" });
+      if (!res.ok) return failed();
+      j = (await res.json()) as Payload;
+    } catch {
+      return failed();
+    }
     setState((cur) => ({
       phase: "ready",
       ...j,
@@ -212,7 +226,7 @@ export function CustomersScreen() {
       confirmErase: null,
       shown: cur.phase === "ready" ? cur.shown : FIRST,
     }));
-  }, []);
+  }, [common]);
 
   useEffect(() => {
     void load();
@@ -222,6 +236,13 @@ export function CustomersScreen() {
     return (
       <main className="screen cu-screen">
         <PageHead title={tr("opening")} />
+      </main>
+    );
+  }
+  if (state.phase === "failed") {
+    return (
+      <main className="screen cu-screen">
+        <PageHead title={common("unreachable")} />
       </main>
     );
   }
@@ -250,13 +271,20 @@ export function CustomersScreen() {
     done: (j: Record<string, unknown>) => string,
   ) => {
     setState({ ...s, busy: true, notice: null });
-    const res = await fetch("/api/crm", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const j = (await res.json()) as { error?: string } & Record<string, unknown>;
-    if (!res.ok) {
+    let ok = false;
+    let j: { error?: string } & Record<string, unknown>;
+    try {
+      const res = await fetch("/api/crm", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      j = (await res.json()) as typeof j;
+      ok = res.ok;
+    } catch {
+      j = { error: common("unreachable") };
+    }
+    if (!ok) {
       setState({ ...s, busy: false, notice: j.error ?? tr("failed") });
       return;
     }

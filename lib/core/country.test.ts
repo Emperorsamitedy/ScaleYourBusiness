@@ -25,6 +25,16 @@ describe("countryCode", () => {
     expect(countryCode("США")).toBe("US");
   });
 
+  it('reads "No" as an answer, and "NO" as Norway\'s code', () => {
+    for (const raw of ["No", "no", " No "]) expect(countryCode(raw), raw).toBeNull();
+    expect(countryCode("NO")).toBe("NO");
+  });
+
+  it("reads a short form with full stops, and a part of the United Kingdom", () => {
+    expect(countryCode("U.S.")).toBe("US");
+    expect(countryCode("Skócia")).toBe("GB");
+  });
+
   it("doesn't guess: a shared name, a city, a sentence or a country it doesn't hold is unread", () => {
     for (const raw of ["Congo", "Guinea", "Georgia", "Berlin", "valahol Németországban", "", "ZZ"])
       expect(countryCode(raw), raw).toBeNull();
@@ -34,6 +44,7 @@ describe("countryCode", () => {
 describe("countryList", () => {
   it("splits a list in the owner's language", () => {
     expect(countryList("Magyarország, Ausztria és Németország").codes).toEqual(["HU", "AT", "DE"]);
+    expect(countryList("Francia e Italia")).toEqual({ codes: ["FR", "IT"], unread: [] });
     expect(countryList("德国、法国和奥地利").codes).toEqual(["DE", "FR", "AT"]);
     expect(countryList("Deutschland und Atlantis")).toEqual({
       codes: ["DE"],

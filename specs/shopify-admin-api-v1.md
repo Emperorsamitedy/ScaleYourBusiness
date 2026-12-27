@@ -35,6 +35,33 @@ Pages read:
 | A missing scope answers HTTP 200 with `errors[].extensions.code = ACCESS_DENIED` and `data: null`                                  | true     |
 | A throttled request answers `extensions.code = THROTTLED` and is not executed, so sending it again is safe                         | false    |
 
+## Connecting (the read app)
+
+Read on **2026-12-27** in Shopify's documentation:
+`apps/build/authentication-authorization/access-tokens/client-credentials-grant` and
+`apps/build/dev-dashboard/create-apps-using-dev-dashboard`, and the help centre's
+pages on domains. Nothing was sent to a store.
+
+| Fact                                                                                                                                          | verified |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| The Dev Dashboard is `dev.shopify.com/dashboard`: **Create app**, **Start from Dev Dashboard**, a name, **Create**                            | true     |
+| Permissions go in the **Scopes** field on the app's **Versions** page, then **Release**; a version is needed before the app can be installed  | true     |
+| **Install app**, choose the store, **Install**. **Client ID** and **Client secret** are under the app's **Settings**                          | true     |
+| Scopes added in a later version reach an installed store only once the change is approved in the Shopify admin                                | true     |
+| The app must be installed on the store, and both must be in the same Shopify organization                                                     | true     |
+| `app_not_installed`: the app isn't installed on the store asked                                                                               | true     |
+| `shop_not_permitted`: the app and the store are in different organizations                                                                    | true     |
+| `application_cannot_be_found`: no app has the client ID sent (its text repeats that ID, so ScaleX never shows Shopify's text)                 | true     |
+| What a wrong client secret answers (any other refusal says to copy both again)                                                                | false    |
+| Whether a refusal is JSON or a page (the code is looked for in either)                                                                        | false    |
+| An address with no store answers 404                                                                                                          | false    |
+| The .myshopify.com address is in the Shopify admin under **Settings**, then **Domains**                                                       | true     |
+| `admin.shopify.com/store/<name>` uses the store's .myshopify.com name                                                                         | false    |
+
+`read_all_orders` is given only to an app that applied to Shopify for it, so it
+isn't in the list an owner picks from. ScaleX never asks for it and reads the
+last 60 days of orders. An app that already has it still connects.
+
 ## Scopes
 
 | Fact                                                                                                                       | verified |

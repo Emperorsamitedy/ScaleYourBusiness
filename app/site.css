@@ -429,17 +429,18 @@
   font-weight: 650;
   text-align: center;
 }
+/* Solid, so the order reads at a glance: 4.6:1 or more, and the word says it too. */
 .st-prio.first {
-  background: color-mix(in srgb, var(--alarm) 14%, var(--paper));
-  color: var(--alarm);
+  background: var(--needs);
+  color: var(--paper);
 }
 .st-prio.worth {
-  background: color-mix(in srgb, var(--drift) 14%, var(--paper));
-  color: var(--drift);
+  background: #f0b866; /* the app's amber (app/intake.css) */
+  color: var(--sheet-ink);
 }
 .st-prio.small {
-  background: var(--inset);
-  color: var(--sheet-ink-2);
+  background: var(--low);
+  color: var(--paper);
 }
 .st-fix-body h3 {
   margin: 0;

@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Observation, Provider, PullPage } from "./provider";
 import { ProviderError } from "./provider";
+import { parseServer } from "../../components/connections/server-words";
 import type { ShopifyOrder } from "./providers/shopify";
 import {
   SHOPIFY_API_VERSION,
@@ -34,6 +35,8 @@ import {
   createShopifyProvider,
   parsePricedProduct,
   parseShopifyCredential,
+  shopHost,
+  shopifyExtraScopes,
 } from "./providers/shopify";
 import type { FakeShopify, FakeShopifyOptions } from "./providers/shopify-fake";
 import {
@@ -102,15 +105,48 @@ describe("P2-14 — the credential and the address guard", () => {
     ).toBe("ember-oak.myshopify.com");
   });
 
+  it("takes the address in every form a person types (TASKS-TEDI 91)", () => {
+    for (const typed of [
+      "ember-oak",
+      "Ember-Oak.myshopify.com",
+      "https://ember-oak.myshopify.com/",
+      "http://www.ember-oak.myshopify.com/admin?x=1",
+      "ember-oak.myshopify.com:443",
+      "ember-oak.myshopify.com.",
+      "ember-oak.myshopify",
+      "https://admin.shopify.com/store/ember-oak/settings/domains",
+      "admin.shopify.com/store/ember-oak",
+    ]) {
+      expect(shopHost(typed), typed).toBe("ember-oak.myshopify.com");
+      expect(parseShopifyCredential(secretWith({ shop: typed })).shop, typed).toBe(
+        "ember-oak.myshopify.com",
+      );
+    }
+    // Shopify alone knows which store a custom domain is, so it is refused with where to look.
+    expect(() => parseShopifyCredential(secretWith({ shop: "https://emberoak.com" }))).toThrow(
+      /ends in \.myshopify\.com.*Settings, then Domains/,
+    );
+  });
+
   it("refuses every address that isn't a myshopify.com store", () => {
     for (const shop of [
       "evil.com",
       "ember-oak.myshopify.com.evil.com",
-      "localhost",
+      "localhost:3000/x.myshopify.com",
       "169.254.169.254",
+      "evil.com/ember-oak.myshopify.com",
+      "evil.com#ember-oak.myshopify.com",
+      "x@evil.com",
+      "admin.shopify.com",
       "myshopify.com",
+      "Ember Oak",
       "",
     ]) {
+      if (shop.startsWith("localhost")) {
+        // A bare name is only ever a store's name on Shopify, never a host of its own.
+        expect(shopHost(shop)).toBe("localhost.myshopify.com");
+        continue;
+      }
       expect(() => parseShopifyCredential(secretWith({ shop })), shop).toThrow(/myshopify\.com/);
     }
   });
@@ -189,9 +225,74 @@ describe("P2-14 — connecting reads the real scopes", () => {
       await provider.connect(secretWith({ client_secret: "shpss_wrong" }));
       expect.unreachable("should have thrown");
     } catch (error) {
-      expect((error as Error).message).toMatch(/not accepted/);
+      expect((error as Error).message).toMatch(/wasn't accepted\. Copy both again/);
       expect((error as Error).message).not.toContain("shpss_");
     }
+  });
+
+  it("each reason Shopify gives has its own next step, as JSON or as a page (TASKS-TEDI 91)", async () => {
+    const reasons: [number, string, RegExp, string][] = [
+      [400, "app_not_installed", /isn't installed on this store.*Install app/, "NotInstalled"],
+      [400, "shop_not_permitted", /different Shopify organizations/, "OtherOrg"],
+      [400, "application_cannot_be_found", /no app has this client ID/, "UnknownApp"],
+      [400, "something_new", /wasn't accepted\. Copy both again/, "Rejected"],
+      [404, "Not Found", /no store at this address/, "NoStore"],
+    ];
+    for (const [status, code, says, key] of reasons) {
+      const secretInIt = `${code}: api_key ${FAKE_SHOPIFY_CREDENTIAL.client_id}`;
+      for (const response of [
+        shopifyJson(status, { error: code, error_description: secretInIt }),
+        {
+          status,
+          json: () => Promise.reject(new SyntaxError("a page")),
+          text: async () => `<html><body>Oauth error ${secretInIt}</body></html>`,
+        },
+      ]) {
+        const { provider } = shopify({ respond: () => response });
+        const error = await provider.connect(FAKE_SHOPIFY_SECRET).catch((e: unknown) => e);
+        expect(error, code).toBeInstanceOf(ProviderError);
+        const { message } = error as Error;
+        expect(message, code).toMatch(says);
+        expect(message, code).not.toContain(FAKE_SHOPIFY_CREDENTIAL.client_id);
+        // …and the screen can say it in the reader's language.
+        expect(parseServer(message)?.key, code).toBe(`said.source.shopify${key}`);
+      }
+    }
+  });
+
+  it("a permission taken off after connecting is named in our words, not Shopify's", async () => {
+    const denied = {
+      data: null,
+      errors: [
+        {
+          message: "Access denied for orders field. Required access: `read_orders` access scope.",
+          extensions: { code: "ACCESS_DENIED" },
+        },
+      ],
+    };
+    const { provider } = shopify({
+      respond: (call) => (call.query?.startsWith("query Orders") ? shopifyJson(200, denied) : null),
+    });
+    const error = await provider.pull(FAKE_SHOPIFY_SECRET, null, NOW).catch((e: unknown) => e);
+    expect(parseServer((error as Error).message)?.key).toBe("said.source.shopifyMissing");
+  });
+
+  it("Shopify being down is not called a wrong secret", async () => {
+    const { provider } = shopify({ respond: () => shopifyJson(503, {}) });
+    await expect(provider.connect(FAKE_SHOPIFY_SECRET)).rejects.toThrow(/status 503/);
+  });
+
+  it("missing and extra permissions say where to change them, in every language", async () => {
+    const { provider } = shopify({ scopes: ["read_customers"] });
+    const error = await provider.connect(FAKE_SHOPIFY_SECRET).catch((e: unknown) => e);
+    expect(parseServer((error as Error).message)).toEqual({
+      key: "said.source.shopifyNeeds",
+      values: { provider: "shopify", missing: "read_orders, read_products" },
+    });
+    expect(parseServer(shopifyExtraScopes(["write_orders", "read_themes"]))).toEqual({
+      key: "said.source.shopifyExtra",
+      values: { provider: "shopify", extra: "write_orders, read_themes" },
+    });
   });
 });
 

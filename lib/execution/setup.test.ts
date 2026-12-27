@@ -62,13 +62,14 @@ describe("P3-20h — what the consent screen offers", () => {
     );
   });
 
-  it("the confirmation is the typed phrase — case and outer spaces aside — and nothing else", () => {
-    expect(confirmationMatches("meta_publish", "  Allow Publishing ")).toBe(true);
-    expect(confirmationMatches("meta_publish", "allow ad changes")).toBe(false);
+  it("the confirmation is the one word — case, outer spaces and language aside — and nothing else", () => {
+    expect(confirmationMatches("meta_publish", "  Allow ")).toBe(true);
+    expect(confirmationMatches("meta_publish", "erlauben")).toBe(true);
+    expect(confirmationMatches("meta_publish", "allow publishing")).toBe(false);
     expect(confirmationMatches("meta_publish", "yes")).toBe(false);
     expect(confirmationMatches("meta_publish", "")).toBe(false);
-    expect(confirmationMatches("meta_ads", "allow ad changes")).toBe(true);
-    expect(confirmationMatches("fixture", "anything")).toBe(false);
+    expect(confirmationMatches("meta_ads", "allow")).toBe(true);
+    expect(confirmationMatches("fixture", "allow")).toBe(false);
   });
 
   it("every own-app setup names the permissions as listed — no more, no fewer", () => {

@@ -6,16 +6,17 @@
 // reading campaigns from changing them: an advertiser grants an app its
 // whole permission list, so SYB holds both as one consent. The card says
 // that plainly, renders the registry's consent lines verbatim, asks for a
-// typed phrase before sending the owner to TikTok, names exactly which of
+// typed word before sending the owner to TikTok, names exactly which of
 // SYB's settings are missing when the app isn't set up, says what TikTok's
 // app check means for access, and revokes in one confirmed click.
 //
-// The section's words are the "connections.tiktokAds" catalogue. The phrase
-// stays English; the consent lines are said in the reader's language, with
+// The section's words are the "connections.tiktokAds" catalogue. The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isTikTokReason } from "../../lib/tiktok/reasons";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
@@ -90,7 +91,7 @@ export function TikTokAdsSection({
 
   const c = view.connection;
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
-  const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
+  const confirmed = consentWordMatches(typed);
   const callback =
     typeof window === "undefined"
       ? "/api/connections/tiktok/callback"
@@ -161,7 +162,7 @@ export function TikTokAdsSection({
                 </button>
               )}
             </div>
-            <ConsentFold open={open}>
+            <ConsentFold of="tiktok_ads" open={c === null && open}>
               <p className="cn-note">{t("whyOne")}</p>
               <ul className="cn-consent">
                 {view.consent.map((line) => (
@@ -204,6 +205,7 @@ export function TikTokAdsSection({
                   </ol>
                 </div>
               )}
+              {c === null && <p className="cn-note">{t("tiktokScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -260,7 +262,6 @@ export function TikTokAdsSection({
             )}
             {c === null && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-tiktok-ads">
-                <p className="cn-note">{t("tiktokScreen")}</p>
                 <form
                   className="cn-form"
                   method="post"
@@ -269,7 +270,7 @@ export function TikTokAdsSection({
                 >
                   <label className="cn-field">
                     <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: view.confirm_phrase })}
+                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
                     </span>
                     <input
                       className="cn-input"
@@ -301,7 +302,7 @@ export function TikTokAdsSection({
             )}
           </div>
         </div>
-        <footer className="cs-foot">{t("nothingWritten")}</footer>
+        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

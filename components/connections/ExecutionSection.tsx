@@ -3,16 +3,16 @@
 // The write-access section of /connections — P3-20h/i (Session D, layer
 // D1), in the owner's Connections design (2026-10-17).
 //
-// Write access, kept visibly apart from the read-only patch panel: its own
-// sheet, its own consent, its own confirmation phrase. What it renders is
+// Write access, kept visibly apart from the read-only list of platforms: its own
+// sheet, its own consent, its own typed confirmation. What it renders is
 // data: the consent lines come verbatim from the execution scope registry,
-// the setup steps and the confirmation phrase from lib/execution/setup,
+// the setup steps from lib/execution/setup,
 // and the access-level wording from META_ACCESS_LEVEL (P3-20i), so the
 // screen cannot promise more than the code declares or Meta has approved.
 // Granting records consent; it never runs anything by itself (rule 12).
 //
 // Two ways in (the pilot routes): invited testers sign in with Facebook
-// (P3-20j) — the phrase is typed here first, Meta's dialog asks for the
+// (P3-20j) — the word is typed here first, Meta's dialog asks for the
 // listed permissions, and the owner picks the Page or ad account from what
 // the server lists — or the owner pastes a token from their own Meta app.
 // Both land in the same exact-scope check and the same consent row.
@@ -25,12 +25,15 @@
 //
 // L-3d: the section's words are the "connections.write" catalogue, and so
 // are the setup's notes, steps, operations and access-level copy
-// (write-words.ts). The phrase
-// stays English; the consent lines are said in the reader's language, with
+// (write-words.ts). The word to
+// type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
+import { Fold } from "../sheet/Fold";
 import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
+import type { ConsentId } from "./ConsentFold";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import type { PlatformGroup } from "./patch";
@@ -201,6 +204,42 @@ function ConsentLines({ provider }: { provider: ExecProvider }) {
   );
 }
 
+/** Before granting: what each action does, what is read back, and how Facebook sign-in is limited. */
+function ActionLines({
+  provider,
+  login,
+}: {
+  provider: ExecProvider;
+  login: ExecView["facebook_login"];
+}) {
+  const { t } = useCn("connections.write");
+  return (
+    <>
+      <p className="cn-sub">{t("eachAction")}</p>
+      <ul className="cn-list">
+        {provider.operations.map((o) => (
+          <li key={o.op}>
+            {opWords(t, o)} {o.reversible ? t("undoable") : t("notUndoable")}
+          </li>
+        ))}
+      </ul>
+      {provider.readback_scopes.length > 0 && (
+        <p className="cn-note">
+          {t("readback")} <span className="cn-scope">{provider.readback_scopes.join(" · ")}</span>
+        </p>
+      )}
+      {provider.id.startsWith("meta_") && login.available && (
+        <>
+          <p className="cn-note">{t("facebook.testerNote")}</p>
+          {/* D108: in development mode Meta shows what the app posts only to the app's role users. */}
+          <p className="cn-note">{t("facebook.devMode")}</p>
+          <p className="cn-note">{t("facebook.oneConsent")}</p>
+        </>
+      )}
+    </>
+  );
+}
+
 function ConnectedWrite({
   c,
   note,
@@ -315,11 +354,10 @@ function FacebookSignIn({
   provider: ExecProvider;
   login: ExecView["facebook_login"];
 }) {
-  const { t } = useCn("connections.write");
+  const { t, locale } = useCn("connections.write");
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
-  const phrase = provider.confirm_phrase ?? "";
-  const confirmed = phrase !== "" && typed.trim().toLowerCase() === phrase;
+  const confirmed = consentWordMatches(typed);
   const asset = provider.id === "meta_ads" ? "ad" : "page";
 
   return (
@@ -327,10 +365,6 @@ function FacebookSignIn({
       <p className="cn-sub">{t("facebook.sub")}</p>
       {login.available ? (
         <>
-          <p className="cn-note">{t("facebook.testerNote")}</p>
-          {/* D108: in development mode Meta shows what the app posts only to the app's role users. */}
-          <p className="cn-note">{t("facebook.devMode")}</p>
-          <p className="cn-note">{t("facebook.oneConsent")}</p>
           <form
             className="cn-form"
             method="post"
@@ -339,7 +373,9 @@ function FacebookSignIn({
           >
             <input type="hidden" name="provider" value={provider.id} />
             <label className="cn-field">
-              <span className="cn-field-label">{t.rich("typeToConfirm", { ...bold, phrase })}</span>
+              <span className="cn-field-label">
+                {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+              </span>
               <input
                 className="cn-input"
                 type="text"
@@ -537,7 +573,6 @@ function ConsentForm({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const phrase = provider.confirm_phrase ?? "";
   const fieldWords = (f: Field) => {
     const key = `field.${provider.id}.${f.name}`;
     return {
@@ -548,7 +583,7 @@ function ConsentForm({
   const complete = provider.credential_fields.every(
     (f) => f.optional === true || (values[f.name] ?? "").trim() !== "",
   );
-  const confirmed = phrase !== "" && typed.trim().toLowerCase() === phrase;
+  const confirmed = consentWordMatches(typed);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -579,75 +614,76 @@ function ConsentForm({
     }
   };
 
-  return (
-    <div className="cn-wp-detail" id={`cn-grant-${provider.id}`}>
-      <p className="cn-sub">{t("eachAction")}</p>
-      <ul className="cn-list">
-        {provider.operations.map((o) => (
-          <li key={o.op}>
-            {opWords(t, o)} {o.reversible ? t("undoable") : t("notUndoable")}
-          </li>
-        ))}
-      </ul>
-      {provider.readback_scopes.length > 0 && (
-        <p className="cn-note">
-          {t("readback")} <span className="cn-scope">{provider.readback_scopes.join(" · ")}</span>
-        </p>
-      )}
-
-      {provider.id.startsWith("meta_") && <FacebookSignIn provider={provider} login={login} />}
-
-      <p className="cn-sub">
-        {t.has(`ownAppFor.${provider.id}`) ? t(`ownAppFor.${provider.id}`) : t("ownApp")}
-      </p>
-      <ol className="cn-steps">
-        {provider.own_app_steps.map((step, i) => {
-          const key = `ownAppSteps.${provider.id}.s${i}`;
-          return <li key={step}>{t.has(key) ? t(key) : step}</li>;
-        })}
-      </ol>
-
-      <form className="cn-form" onSubmit={(e) => void submit(e)}>
-        {provider.credential_fields.map((f) => (
-          <label key={f.name} className="cn-field">
-            <span className="cn-field-label">
-              {f.optional
-                ? t("optionalField", { label: fieldWords(f).label })
-                : fieldWords(f).label}
-            </span>
-            <input
-              className="cn-input"
-              type={f.secret ? "password" : "text"}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder={fieldWords(f).placeholder}
-              value={values[f.name] ?? ""}
-              onChange={(e) => setValues((prev) => ({ ...prev, [f.name]: e.target.value }))}
-              disabled={busy}
-            />
-          </label>
-        ))}
-        <label className="cn-field">
-          <span className="cn-field-label">{t.rich("typeToConfirm", { ...bold, phrase })}</span>
+  const bySignIn = provider.id.startsWith("meta_") && login.available;
+  const ownApp = t.has(`ownAppFor.${provider.id}`) ? t(`ownAppFor.${provider.id}`) : t("ownApp");
+  const steps = (
+    <ol className="cn-steps">
+      {provider.own_app_steps.map((step, i) => {
+        const key = `ownAppSteps.${provider.id}.s${i}`;
+        return <li key={step}>{t.has(key) ? t(key) : step}</li>;
+      })}
+    </ol>
+  );
+  const form = (
+    <form className="cn-form" onSubmit={(e) => void submit(e)}>
+      {provider.credential_fields.map((f) => (
+        <label key={f.name} className="cn-field">
+          <span className="cn-field-label">
+            {f.optional ? t("optionalField", { label: fieldWords(f).label }) : fieldWords(f).label}
+          </span>
           <input
             className="cn-input"
-            type="text"
+            type={f.secret ? "password" : "text"}
             autoComplete="off"
             spellCheck={false}
-            value={typed}
-            onChange={(e) => setTyped(e.target.value)}
+            placeholder={fieldWords(f).placeholder}
+            value={values[f.name] ?? ""}
+            onChange={(e) => setValues((prev) => ({ ...prev, [f.name]: e.target.value }))}
             disabled={busy}
           />
         </label>
-        {error !== null && (
-          <p className="cn-error" role="alert">
-            {error}
-          </p>
-        )}
-        <button className="next" type="submit" disabled={busy || !complete || !confirmed}>
-          {busy ? t("checking") : t("allowConnect")}
-        </button>
-      </form>
+      ))}
+      <label className="cn-field">
+        <span className="cn-field-label">
+          {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+        </span>
+        <input
+          className="cn-input"
+          type="text"
+          autoComplete="off"
+          spellCheck={false}
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          disabled={busy}
+        />
+      </label>
+      {error !== null && (
+        <p className="cn-error" role="alert">
+          {error}
+        </p>
+      )}
+      <button className="next" type="submit" disabled={busy || !complete || !confirmed}>
+        {busy ? t("checking") : t("allowConnect")}
+      </button>
+    </form>
+  );
+
+  return (
+    <div className="cn-wp-detail" id={`cn-grant-${provider.id}`}>
+      {provider.id.startsWith("meta_") && <FacebookSignIn provider={provider} login={login} />}
+
+      {/* The token from the owner's own app: folded when Facebook sign-in does the same job above. */}
+      {bySignIn ? (
+        <Fold summary={ownApp}>
+          {steps}
+          {form}
+        </Fold>
+      ) : (
+        <>
+          <Fold summary={ownApp}>{steps}</Fold>
+          {form}
+        </>
+      )}
     </div>
   );
 }
@@ -753,8 +789,13 @@ export function ExecutionSection({
                     </button>
                   )}
                 </div>
-                <ConsentFold open={isOpen || picking === p.id}>
+                <ConsentFold
+                  of={p.id as ConsentId}
+                  open={grantable && (isOpen || picking === p.id)}
+                  limit={view.facebook_login.available && view.access.level !== "advanced"}
+                >
                   <ConsentLines provider={p} />
+                  {grantable && <ActionLines provider={p} login={view.facebook_login} />}
                 </ConsentFold>
                 {c !== null && (
                   <ConnectedWrite
@@ -797,7 +838,9 @@ export function ExecutionSection({
             </p>
           )}
         </div>
-        <footer className="cs-foot">{t(shop ? "nothingSentShop" : "nothingSent")}</footer>
+        {open === null && picking === null && (
+          <footer className="cs-foot">{t(shop ? "nothingSentShop" : "nothingSent")}</footer>
+        )}
       </section>
 
       {/* Meta's own access level: nothing to do with a shop. */}

@@ -25,7 +25,6 @@
 // Google loaded and what the audit left alone fold under "Details" too, and
 // the note on what isn't built (a fact about ScaleX, not the site) is gone.
 
-import { useState } from "react";
 import type { SiteAuditView } from "../../lib/site/audit/view";
 import { NEVER_LINES } from "../../lib/site/audit/view";
 import type { SiteFinding } from "../../lib/site/audit/findings";
@@ -58,41 +57,23 @@ export function rankFindings(findings: readonly SiteFinding[]): SiteFinding[] {
   return [...findings].sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || stake(b) - stake(a));
 }
 
+/** The check itself is held by SiteScreen: this sheet goes away whenever another tab is opened. */
 export function SiteAuditSheet({
-  initial,
-  failure,
+  audit,
+  busy,
+  notice,
+  onRun,
 }: {
-  initial: SiteAuditView | null;
-  failure: { at: string; reason: string } | null;
+  audit: SiteAuditView | null;
+  busy: boolean;
+  notice: string | null;
+  onRun: () => void;
 }) {
   const { tr: t, locale } = useTr("site");
   const tr = (key: string, values?: Record<string, string | number>) => t(`audit.${key}`, values);
-  const [audit, setAudit] = useState<SiteAuditView | null>(initial);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<string | null>(
-    failure && (!initial || failure.at > initial.ran_at)
-      ? tr("notice.lastFailed", { day: dayWord(failure.at, locale), reason: failure.reason })
-      : null,
-  );
-
-  const run = async () => {
-    setBusy(true);
-    setNotice(null);
-    try {
-      const res = await fetch("/api/site/audit", { method: "POST" });
-      const j = (await res.json()) as { audit?: SiteAuditView; error?: string };
-      if (j.audit) setAudit(j.audit);
-      if (!res.ok || !j.audit) setNotice(j.error ?? tr("notice.didntRun"));
-      else setNotice(tr("notice.measured"));
-    } catch {
-      setNotice(tr("notice.tryAgain"));
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const runButton = (
-    <button type="button" className="prop-btn st-small" disabled={busy} onClick={() => void run()}>
+    <button type="button" className="prop-btn st-small" disabled={busy} onClick={onRun}>
       {busy ? tr("run.busy") : audit ? tr("run.again") : tr("run.first")}
     </button>
   );

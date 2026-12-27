@@ -24,6 +24,20 @@ export function useBusinessName(): string | null {
   return useContext(BusinessCtx);
 }
 
+/** A page of another place that goes with the open one. */
+export interface RelatedLink {
+  href: string;
+  label: string;
+}
+
+const RelatedCtx = createContext<readonly RelatedLink[]>([]);
+export const RelatedProvider = RelatedCtx.Provider;
+
+/** The pages that go with the open one, as the menu's rules allow; none outside the frame. */
+export function useRelated(): readonly RelatedLink[] {
+  return useContext(RelatedCtx);
+}
+
 /** The "connect what you use" reminders, one list for the bell and the fact sheet. */
 export interface ConnectReminders {
   shown: ConnectReminder[];

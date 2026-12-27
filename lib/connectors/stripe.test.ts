@@ -36,7 +36,7 @@ import {
 } from "./providers/stripe";
 import type { FakeStripe } from "./providers/stripe-fake";
 import { FAKE_STRIPE_KEY, fakeStripe, jsonResponse, txn } from "./providers/stripe-fake";
-import { PROVIDER_IDS, SCOPE_GUIDE, SCOPE_REGISTRY, auditRegistry } from "./scopes";
+import { NEVER_ASKED, PROVIDER_IDS, SCOPE_GUIDE, SCOPE_REGISTRY, auditRegistry } from "./scopes";
 
 const NOW = new Date("2026-09-14T12:00:00Z");
 
@@ -194,7 +194,8 @@ describe("rule 9 — read-only, as far as it can be proven", () => {
   it("the endpoint list, the capability registry and the connect guide agree for every provider", () => {
     expect(Object.keys(STRIPE_READ_ENDPOINTS)).toEqual([...SCOPE_REGISTRY.stripe]);
     for (const id of PROVIDER_IDS) {
-      expect(SCOPE_GUIDE[id].map((g) => g.scope)).toEqual([...SCOPE_REGISTRY[id]]);
+      const asked = SCOPE_REGISTRY[id].filter((s) => !(NEVER_ASKED[id] ?? []).includes(s));
+      expect(SCOPE_GUIDE[id].map((g) => g.scope)).toEqual(asked);
     }
     expect(auditRegistry()).toEqual([]);
   });

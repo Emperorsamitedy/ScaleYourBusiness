@@ -391,7 +391,7 @@ async function business(o: BizOptions = {}) {
       accountId: s.account_id,
       provider: "meta_ads",
       secret: adsSecret,
-      confirmation: "allow ad changes",
+      confirmation: "allow",
       verify,
     });
   }

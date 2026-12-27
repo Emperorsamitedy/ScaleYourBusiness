@@ -108,8 +108,8 @@ const sha256 = (s: string) => createHash("sha256").update(s, "utf8").digest("hex
 /** Pure: the file's name, the same for the first download and every copy. */
 export function exportFilename(format: ExportFormat, madeOn: string, msgId: string): string {
   return format === "sepa"
-    ? `syb-sepa-${madeOn}-${msgId}.xml`
-    : `syb-payments-${madeOn}-${msgId}.txt`;
+    ? `scalex-sepa-${madeOn}-${msgId}.xml`
+    : `scalex-payments-${madeOn}-${msgId}.txt`;
 }
 
 const CONTENT_TYPE: Record<ExportFormat, string> = {

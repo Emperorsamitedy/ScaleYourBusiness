@@ -4,8 +4,11 @@
 // beneath. The small line above it ("INSIGHTS · WATCHING") said what the lit
 // tab and menu entry already say, so it is gone (TASKS-TEDI item 72): a kicker
 // is only for what neither says, such as the way back from a page of Settings.
+// Under the rule stand the pages of another place that go with this one, where
+// it has any (RelatedLinks).
 
 import type { ReactNode } from "react";
+import { RelatedLinks } from "../nav/RelatedLinks";
 
 export function PageHead({
   kicker,
@@ -23,14 +26,17 @@ export function PageHead({
   children?: ReactNode;
 }) {
   return (
-    <header className="ph">
-      <div className="ph-main">
-        {kicker && <p className="ph-kicker">{kicker}</p>}
-        <h1 className="ph-title">{title}</h1>
-        {children && <div className="ph-notes">{children}</div>}
-      </div>
-      {aside && <div className="ph-aside">{aside}</div>}
-    </header>
+    <>
+      <header className="ph">
+        <div className="ph-main">
+          {kicker && <p className="ph-kicker">{kicker}</p>}
+          <h1 className="ph-title">{title}</h1>
+          {children && <div className="ph-notes">{children}</div>}
+        </div>
+        {aside && <div className="ph-aside">{aside}</div>}
+      </header>
+      <RelatedLinks />
+    </>
   );
 }
 

@@ -4,7 +4,7 @@
 // series, the per-post snapshots, the measured daily series, the
 // economics engine, the readbacks). Read-only; no model call anywhere.
 
-import { and, desc, eq, gte, inArray, isNotNull, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, lte, or, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   accounts,
@@ -269,6 +269,21 @@ export async function gatherInputs(
     },
     cross_check,
   };
+}
+
+/** Whether a plan tested here has ever gone to the queue: a proposal that carries its simulation. */
+export async function hasPlan(profileId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ id: proposals.id })
+    .from(proposals)
+    .where(
+      and(
+        eq(proposals.profile_id, profileId),
+        sql`${proposals.scenario} -> 'simulation' is not null`,
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
 }
 
 async function contentInputs(

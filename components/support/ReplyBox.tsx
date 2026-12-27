@@ -10,12 +10,11 @@
 //
 // L-3c: the box's own words are the "support" catalogue in the owner's
 // language. The disclosure line itself is customer-facing — it goes out in
-// the email — so it stays as lib/support-desk/disclosure writes it (the
-// business's language, L-5/L-6); the reply and a send's outcome note are
+// the email — so the server writes it (lib/support-desk/disclosure) in the
+// business's language; the reply and a send's outcome note are
 // content and the server's words.
 
 import { useEffect, useRef, useState } from "react";
-import { replyDisclosure } from "../../lib/support-desk/disclosure";
 import type { Tr } from "../../lib/i18n/tr";
 import { useTr } from "../sheet/useTr";
 import { MicButton } from "../voice/MicButton";
@@ -42,7 +41,7 @@ export function ReplyBox({
   ticketId,
   replies,
   reachable,
-  businessName,
+  disclosure,
   busy,
   act,
 }: {
@@ -50,8 +49,8 @@ export function ReplyBox({
   replies: Reply[];
   /** False: no address on this ticket — nobody can be replied to. */
   reachable: boolean;
-  /** Null before the widget is switched on: the line that names the business isn't known yet. */
-  businessName: string | null;
+  /** The line added when a drafted reply is sent. Null before the widget is switched on. */
+  disclosure: string | null;
   busy: boolean;
   act: Act;
 }) {
@@ -137,10 +136,8 @@ export function ReplyBox({
             after={tr("reply.speakAfter")}
             disabled={busy}
           />
-          {live?.ai_drafted && businessName !== null && (
-            <p className="sp-fine sp-disclosure">
-              {tr("reply.disclosure", { line: replyDisclosure(businessName) })}
-            </p>
+          {live?.ai_drafted && disclosure !== null && (
+            <p className="sp-fine sp-disclosure">{tr("reply.disclosure", { line: disclosure })}</p>
           )}
           <div className="sp-row sp-apart">
             <button

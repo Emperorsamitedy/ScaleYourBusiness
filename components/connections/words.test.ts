@@ -100,12 +100,17 @@ describe("the scope guide, said from the catalogue", () => {
   });
 
   it("never names the 60 days in the Shopify row, in any language, and keeps them where consent is given", () => {
-    const i = SCOPE_GUIDE.shopify.findIndex((g) => g.scope === "read_all_orders");
+    const i = SCOPE_GUIDE.shopify.findIndex((g) => g.scope === "read_orders");
     for (const l of LOCALES) {
       const say = cn(l);
       expect(givesText(say, "shopify", SCOPE_GUIDE.shopify, l), l).not.toContain("60");
       expect(guideLine(say, "shopify", i, SCOPE_GUIDE.shopify[i]!).why, l).toContain("60");
     }
+  });
+
+  it("TASKS-TEDI 91: read_all_orders is named nowhere on the screen, in any language", () => {
+    expect(JSON.stringify(SCOPE_GUIDE.shopify)).not.toContain("read_all_orders");
+    for (const l of LOCALES) expect(JSON.stringify(load(l)), l).not.toContain("read_all_orders");
   });
 
   it("labels every connect form's field as the registry does, placeholders where they are words", () => {
@@ -219,7 +224,7 @@ describe("the bank statement's lines", () => {
   });
 });
 
-describe("the patch panel in another language", () => {
+describe("the list of platforms in another language", () => {
   it("counts in the reader's words, and names a write connection's labels in their list", () => {
     const de = cn("de-DE");
     const line = headline(

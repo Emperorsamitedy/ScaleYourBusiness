@@ -1,9 +1,9 @@
 // Grow's tools, said plainly (2026-11-23, the owner: Grow's screens "can't
 // really be comprehended easily and it's hard to know what they are for").
-// Pure: which tool each screen is, which half of Grow it sits in, and the
-// one figure its card on Grow's front page may show. The words are the
-// catalogue's (grow.tools.<tool>), the menu's names are nav.item's, and which
-// tools a business sees is the menu's own rule (AppFrame visibleGroups).
+// Pure: which tool each screen is, and the one figure its card on Grow's front
+// page may show. The words are the catalogue's (grow.tools.<tool>), the menu's
+// names are nav.item's, and which tools a business sees is the menu's own rule
+// (AppFrame visibleGroups).
 
 import type { NavCounts } from "../../app/api/nav/route";
 
@@ -37,20 +37,6 @@ export const TOOL_HREF: Readonly<Record<GrowTool, string>> = {
 export function toolFor(href: string): GrowTool | null {
   return GROW_TOOLS.find((t) => TOOL_HREF[t] === href) ?? null;
 }
-
-/** The two halves of Grow, as the front page and the rail name them. */
-export type GrowHalf = "bring" | "keep";
-export const TOOL_HALF: Readonly<Record<GrowTool, GrowHalf>> = {
-  posts: "bring",
-  ads: "bring",
-  site: "bring",
-  test: "bring",
-  customers: "keep",
-  reviews: "keep",
-  messages: "keep",
-  carts: "keep",
-  deals: "keep",
-};
 
 /**
  * Pure: the one figure a tool's card shows, and only where there is a

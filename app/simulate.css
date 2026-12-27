@@ -24,7 +24,8 @@
   font-size: 13px;
   color: var(--desk-ink-2);
 }
-.sim-note a {
+.sim-note a,
+.sim-screen .gw-line a {
   color: var(--desk-ink);
 }
 
@@ -306,6 +307,12 @@
 }
 
 /* ── the two halves: campaigns and what-if pricing (idea 43) ── */
+
+/* the steps, folded to one line above the tabs */
+.sim-screen > .fold {
+  max-width: none;
+  margin: 0 0 17px;
+}
 
 .sim-tabs {
   display: flex;

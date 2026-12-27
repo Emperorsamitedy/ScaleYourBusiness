@@ -38,7 +38,7 @@ export interface GuideEntry {
   only_in_guide?: true;
 }
 
-/** Shopify's history without read_all_orders (SHOPIFY_DEFAULT_HISTORY_DAYS, lib/connectors/providers/shopify.ts). */
+/** The days of orders Shopify shows an app (SHOPIFY_DEFAULT_HISTORY_DAYS, lib/connectors/providers/shopify.ts). */
 export const SHOPIFY_DEFAULT_DAYS = 60;
 
 /** The guide's catalogue key for a provider's nth line. */

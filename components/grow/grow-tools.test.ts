@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GROW_TOOLS, TOOL_HALF, TOOL_HREF, toolFor, toolStatus } from "./grow-tools";
+import { GROW_TOOLS, TOOL_HREF, toolFor, toolStatus } from "./grow-tools";
 
 const counts = (by_module: Record<string, number>, support_open = 0) => ({
   by_module,
@@ -13,12 +13,6 @@ describe("Grow's tools", () => {
     expect(toolFor("/content")).toBe("posts");
     expect(toolFor("/support")).toBe("messages");
     expect(toolFor("/cash")).toBeNull(); // not one of Grow's
-  });
-
-  it("puts each tool in one half of Grow", () => {
-    expect(TOOL_HALF.posts).toBe("bring");
-    expect(TOOL_HALF.customers).toBe("keep");
-    expect(GROW_TOOLS.every((t) => TOOL_HALF[t] === "bring" || TOOL_HALF[t] === "keep")).toBe(true);
   });
 });
 

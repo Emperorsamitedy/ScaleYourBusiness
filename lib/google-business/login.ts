@@ -211,7 +211,7 @@ export function verifyGoogleState(
     );
   }
   if (state.phrase_hash !== phraseHash(GOOGLE_REVIEWS_PHRASE)) {
-    throw new GoogleLoginError("phrase", "The confirmation phrase didn't match.", 422);
+    throw new GoogleLoginError("phrase", "The confirmation word didn't match.", 422);
   }
   return state;
 }

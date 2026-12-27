@@ -42,6 +42,7 @@ import {
   disconnectExecution,
   executionSecret,
 } from "../execution/connections";
+import { CONSENT_WORD, consentWordMatches } from "../execution/consent-word";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { ensureReviewSettings } from "../review-desk/settings";
 import type { FetchLike, GbpLocation } from "./client";
@@ -49,11 +50,14 @@ import { refreshAccess } from "./client";
 
 export const GOOGLE_PROVIDER = "google_business_reviews" as const;
 
-/** What the owner types to confirm: the act, in their words. */
-export const GOOGLE_REVIEWS_PHRASE = "allow replies and hours";
+/** What the owner types to confirm: the one word, in any language (consent-word.ts). */
+export const GOOGLE_REVIEWS_PHRASE = CONSENT_WORD;
+
+/** What was typed before the one word (TASKS-TEDI 96). A consent given with it still stands. */
+const EARLIER_PHRASE = "allow replies and hours";
 
 export function googlePhraseMatches(typed: string): boolean {
-  return typed.trim().toLowerCase() === GOOGLE_REVIEWS_PHRASE;
+  return consentWordMatches(typed);
 }
 
 /** The consent lines, verbatim from the registry, in the order the screen shows them. */
@@ -250,16 +254,17 @@ export async function googleWriteConsentCurrent(accountId: string): Promise<bool
     .orderBy(desc(decisionLog.at))
     .limit(1);
   if (!logged) return false;
-  return (
-    logged.hash ===
-    hashGoogleConsent({
-      account_id: accountId,
-      connection_id: row.id,
-      granted_scopes: row.granted_scopes,
-      consent_lines: googleConsentLines(),
-      typed_confirmation: GOOGLE_REVIEWS_PHRASE,
-      location: `${secret.account}/${secret.location}`,
-    })
+  return [GOOGLE_REVIEWS_PHRASE, EARLIER_PHRASE].some(
+    (typed_confirmation) =>
+      logged.hash ===
+      hashGoogleConsent({
+        account_id: accountId,
+        connection_id: row.id,
+        granted_scopes: row.granted_scopes,
+        consent_lines: googleConsentLines(),
+        typed_confirmation,
+        location: `${secret.account}/${secret.location}`,
+      }),
   );
 }
 

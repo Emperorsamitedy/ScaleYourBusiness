@@ -8,6 +8,7 @@
 
 import type { EuroFigure, SiteFinding } from "../../lib/site/audit/findings";
 import type { PageSpeedResult } from "../../lib/site/audit/pagespeed";
+import type { SiteAuditView } from "../../lib/site/audit/view";
 import { NEVER_LINES } from "../../lib/site/audit/view";
 import { dayMonth, intlMoney, intlNumber } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -130,6 +131,27 @@ export function basisOf(r: PageSpeedResult | null, tr: Tr = EN()): string {
   if (!r) return tr("audit.from.notMeasured");
   if (!r.field) return tr("audit.from.labOnly");
   return r.field.origin_fallback ? tr("audit.from.fieldSite") : tr("audit.from.field");
+}
+
+/** The newer of two checks; a missing one never replaces a check that ran. */
+export function newestAudit(
+  a: SiteAuditView | null,
+  b: SiteAuditView | null,
+): SiteAuditView | null {
+  if (!a || !b) return a ?? b;
+  return Date.parse(b.ran_at) > Date.parse(a.ran_at) ? b : a;
+}
+
+/** What the last check says of speed on a phone: the slowest page, quick, or no figure at all. */
+export function phoneSpeed(audit: SiteAuditView): SiteFinding | "quick" | "unmeasured" {
+  const slow = audit.findings
+    .filter((f) => f.code === "lcp_slow" && f.evidence.strategy !== "desktop")
+    .sort((a, b) => (b.evidence.value ?? 0) - (a.evidence.value ?? 0))[0];
+  if (slow) return slow;
+  const timed = audit.pages.some(
+    (p) => (p.mobile?.field?.lcp_ms?.p75 ?? p.mobile?.lab.lcp_ms ?? null) !== null,
+  );
+  return timed ? "quick" : "unmeasured";
 }
 
 const NEVER_KEYS = ["reads", "noLogin", "pagespeed"] as const;

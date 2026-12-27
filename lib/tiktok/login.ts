@@ -41,6 +41,7 @@ import {
   disconnectExecution,
   verifyExecutionScopes,
 } from "../execution/connections";
+import { CONSENT_WORD, consentWordMatches } from "../execution/consent-word";
 import { phraseHash } from "../execution/meta-login";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import type { TikTokContext, TikTokCredential } from "./api";
@@ -50,8 +51,8 @@ import type { TikTokReason } from "./reasons";
 import { tiktokScopeNames } from "./scopes";
 
 export const TIKTOK_PROVIDER = "tiktok_ads" as const;
-/** What the owner types to confirm: the act, in their words. */
-export const TIKTOK_PHRASE = "allow tiktok ad changes";
+/** What the owner types to confirm: the one word, in any language (consent-word.ts). */
+export const TIKTOK_PHRASE = CONSENT_WORD;
 
 /** TikTok's advertiser authorization page (spec: the URL's shape is verified false). */
 export const TIKTOK_AUTHORIZE_URL = "https://business-api.tiktok.com/portal/auth";
@@ -76,7 +77,7 @@ const START_AGAIN =
   "That TikTok sign-in expired or was already used. Start again from Connected platforms.";
 
 export function tiktokPhraseMatches(typed: string): boolean {
-  return typed.trim().toLowerCase() === TIKTOK_PHRASE;
+  return consentWordMatches(typed);
 }
 
 /** The consent lines, verbatim from the registry, in the order the screen shows them. */
@@ -203,7 +204,7 @@ export function verifyTikTokState(
     );
   }
   if (state.phrase_hash !== phraseHash(TIKTOK_PHRASE)) {
-    throw new TikTokLoginError("phrase", "The confirmation phrase didn't match.", 422);
+    throw new TikTokLoginError("phrase", "The confirmation word didn't match.", 422);
   }
   return state;
 }
