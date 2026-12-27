@@ -110,6 +110,14 @@
   margin-left: 8px;
 }
 
+/* A link to a section stops under the bar across the top. */
+#cn-write-start,
+#cn-write-title-social,
+#cn-instagram-title,
+#cn-tiktok-title {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
+}
+
 /* the list of platforms */
 .cn-table-wrap {
   padding: 4px 14px 0;
@@ -424,6 +432,7 @@
   padding-top: 4px;
 }
 .cn-wp {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 16px); /* a link to it stops under the bar */
   padding: 14px 0 15px;
   border-bottom: 1px solid var(--rule-soft);
 }
