@@ -339,6 +339,7 @@ export async function writeEntityRows(args: {
         rows_with_costs: 0,
         detail,
         noun: NOUNS[args.schemaKey] ?? "items",
+        left_out: [],
       };
     }
   }
