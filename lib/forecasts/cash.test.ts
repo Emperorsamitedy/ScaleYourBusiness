@@ -55,7 +55,7 @@ describe("cash today", () => {
     if (f.status !== "ready") return;
     expect(f.sources[0]).toMatchObject({ label: "Cash today", basis: "OBSERVED" });
     expect(f.sources[1]).toMatchObject({ label: "Cash you told me", basis: "STATED" });
-    expect(f.assumptions.join(" ")).toMatch(/what came in or went out since then isn't counted/);
+    expect(f.assumptions.join(" ")).toMatch(/What came in or went out since then isn't counted/);
   });
 });
 
