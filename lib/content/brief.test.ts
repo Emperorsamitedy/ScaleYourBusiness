@@ -760,7 +760,7 @@ describe("P3-51 — writing, refusing, capping", () => {
     const asked = await makeFrom(later.id);
     // The title stays the catalogue's own, so nobody reads a tail of it in English.
     expect(titleIn({ summary: words(asked).summary }, "hu-HU")).toMatch(
-      /erre a csatornára vágva: instagram$/,
+      /erre a csatornára vágva: Instagram$/,
     );
     expect(words(asked).detail.rationale).toContain("takes the 6 January video slot");
     expect(words(await makeFrom(cut.id)).detail.rationale).not.toContain("calendar");
