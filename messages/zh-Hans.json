@@ -1651,7 +1651,7 @@
       "title": "提案 · ScaleX",
       "one": "一项提案 · ScaleX"
     },
-    "module": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} other {{module}}}",
+    "module": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} diagnosis {报告} conversation {来自对话} site {网站} crm {客户} content {帖子} ads {广告} alert_review {目标} benchmarks {同类企业} bundles {组合} hours {营业时间} payments {付款} pipeline {企业交易} presence {网站和主页} reviews {评价} stock {库存} lex_acts {Lex} other {{module}}}",
     "loading": "正在读取队列…",
     "notRecorded": "该决定未被记录",
     "failNote": "{count, plural, other {# 项未记录：{errors}。}}",
@@ -2112,6 +2112,10 @@
     }
   },
   "connections": {
+    "filePick": {
+      "choose": "选择文件",
+      "none": "尚未选择文件"
+    },
     "meta": {
       "title": "已连接的平台 · ScaleX"
     },
@@ -2140,7 +2144,7 @@
       "none": "还没有接入任何来源。",
       "writesUnknown": "无法读取写入权限。",
       "canWrite": "{labels} 可以写入：仅限您批准的内容。",
-      "nothingWritten": "没有任何内容可以写入。",
+      "nothingWritten": "我不能更改任何内容。",
       "readOnly": "{labels} 持有一项可以写入的权限；ScaleX 只用它读取。"
     },
     "status": {
@@ -2635,6 +2639,7 @@
       "notGranted": "未授予",
       "grant": "授予",
       "allows": "这会允许什么",
+      "onRecord": "存档的英文原文",
       "close": "关闭",
       "reconnect": "重新连接",
       "disconnect": "断开连接",
@@ -2842,6 +2847,7 @@
       }
     },
     "email": {
+      "senderBelow": "您在下方填写的名称和地址",
       "aria": "营销活动邮件",
       "sectionLabel": "营销活动邮件 · 一项单独的同意",
       "title": {
@@ -3660,6 +3666,11 @@
     }
   },
   "legal": {
+    "notFound": {
+      "title": "找不到页面",
+      "body": "此网址没有对应的页面。可能是网址输入有误，或页面已移动。",
+      "home": "前往首页"
+    },
     "toBeSupplied": "本文件将由 ScaleX 在上线前提供。",
     "terms": {
       "meta": "使用条款 — ScaleX",
@@ -5884,7 +5895,7 @@
     "kind": {
       "post": "帖子",
       "email": "邮件",
-      "shot_list": "拍摄这个",
+      "shot_list": "待拍摄",
       "video": "视频"
     },
     "strips": {
@@ -5939,7 +5950,8 @@
     "evidence": {
       "channel": "渠道：{channel} · 来自您的档案",
       "goal": "目标：{goal}",
-      "goalUnknown": "您设定的一个目标"
+      "goalUnknown": "您设定的一个目标",
+      "fact": "来自您的资料：{fact}"
     },
     "withdraw": {
       "confirm": "要撤回吗？这会删除 {platform} 上的帖子。记录仍保留在这里；帖子无法恢复。",
@@ -6154,6 +6166,39 @@
       "adAll": "您销售的所有国家",
       "adOther": "其他国家",
       "adOtherLabel": "国家名称"
+    },
+    "stored": {
+      "label": {
+        "post": "借助 AI 撰写。",
+        "shotList": "拍摄清单借助 AI 准备。",
+        "brief": "简报借助 AI 准备。",
+        "edit": "AI 辅助剪辑的真实素材。不含 AI 生成的画面。",
+        "image": "AI 生成的图片。并非真实照片。",
+        "video": "AI 生成的视频。并非真实拍摄。"
+      },
+      "why": "原因：{why}",
+      "shot": {
+        "title": "拍摄清单：{what}",
+        "say": "要说的话（用您自己的方式）：",
+        "phone": "用手机拍摄；剪辑室会为 {channel} 裁剪、加字幕并调整画幅。",
+        "demo": "关于 {what} 的“问题加演示”视频：前 {seconds} 秒呈现问题，然后展示它如何解决，真实拍摄，用您自己的语气。",
+        "trend": "关于 {what} 的趋势视频：选一个大家熟悉、正在走红的形式，在工作室里为它获取创意。视频以趋势开场，再转到您的产品，由它给出答案。请用自己的素材或 AI 素材重现该趋势，切勿使用他人的片段。",
+        "s1": "开场：{what} 正在某人手中使用。不要标志画面，不要片头。",
+        "w1": "第一秒决定观众是否划走；正在使用的产品是您最有力的开场。",
+        "s2": "您面对镜头说一句话：它解决什么问题，用您在访谈中的原话。",
+        "w2": "这是用您自己的话，而不是脚本，说明它适合谁。",
+        "s3": "{what} 的特写：质感、构造、客户最先触碰的部分。",
+        "w3": "细节镜头显得真诚；像素材库的画面则像广告。",
+        "s4": "十五秒的制作过程：工坊、准备、屏幕，真实工作的样子。",
+        "w4": "拍摄制作过程是建立信任成本最低的方式，竞争对手也无法伪造。",
+        "s5": "前后对比或结果：产品奏效后客户的状态。",
+        "w5": "成果促成购买；功能只是说明。",
+        "w5goal": "它展示您所定目标指向的成果：“{goal}”。",
+        "s6": "如果有，拍一个真实的客户瞬间：开箱、首次使用、发给您的消息（需征得同意）。",
+        "w6": "一次真实的反应胜过任何脚本；宁可不拍，也不要摆拍。",
+        "s7": "再次由您出镜，说一句结束语：下一步做什么，只说一次，简单明了。",
+        "w7": "只提一个明确的请求；多个请求会互相抵消。"
+      }
     }
   },
   "customers": {
@@ -6401,16 +6446,17 @@
     "format": {
       "video": "视频",
       "image": "图片",
-      "multi": "轮播 / 多版本"
+      "multi": "轮播或多版本"
     },
     "source": {
-      "fact": "您的事实",
+      "fact": "您的资料",
       "finding": "诊断",
       "voice": "您的原话",
       "post": "您的帖子",
       "competitor": "竞争对手",
-      "ad": "细分市场广告",
-      "trend": "趋势"
+      "ad": "同行广告",
+      "trend": "趋势",
+      "cited": "{source}（{numbers}）"
     },
     "notice": {
       "readNow": "刚刚读取了广告资料库。",
@@ -6446,10 +6492,15 @@
       "notReadCopy": "我会读取与您类似的企业中哪些广告投放得最久，以 Meta 公开的广告资料库所显示的为限。",
       "lastTry": "上一次尝试（{day}）：{reason}。",
       "foundTitle": "来自 {businesses, plural, other {# 家企业}}的 {count, plural, other {# 个广告创意}}，读取于 {day}",
-      "ranked": "按持续投放时间排序 · 这只是替代指标，并非效果",
+      "ranked": "按投放时长排序，而非按效果",
       "searched": "搜索了 {terms}，覆盖 {country} 的广告；通过 {requests, plural, other {# 次请求}}读取了 {ads, plural, other {# 条广告}}。已观测，来自 Meta 公开的广告资料库；开场钩子、优惠和行动号召通过简单的模式提取，没有匹配时留空。",
       "quotedTerm": "“{term}”",
-      "competitorsOnly": "仅您的竞争对手"
+      "competitorsOnly": "仅您的竞争对手",
+      "caveat": {
+        "proxy": "Meta 广告资料库不显示普通企业广告的效果：没有花费、覆盖或销售数据。我按广告的投放时长和仍在投放的版本数量排序。广告主很少会一直为无效的广告付费，但这只是间接指标，并非测量结果。",
+        "coverage": "它收录在欧盟或英国投放过的广告，不包括企业在其他地区的广告。",
+        "format": "形式依据资料库字段判断：视频或图片来自搜索结果；多个标题表示有多张卡片或多个版本。"
+      }
     },
     "table": {
       "business": "企业",
@@ -6491,7 +6542,8 @@
       "question": "提出的问题：{question}",
       "payoff": "{seconds} 秒内揭晓",
       "on_screen": "屏幕文字：“{text}”",
-      "cta": "结尾行动：{cta}"
+      "cta": "结尾行动：{cta}",
+      "cites": "来源：{list}"
     },
     "trend": {
       "title": "或者从一个趋势开始",
@@ -6572,7 +6624,7 @@
         "ready": "就绪",
         "failed": "失败",
         "chosen": "已选",
-        "not_chosen": "未选 · 已保留"
+        "not_chosen": "未选，已保留"
       },
       "making": "正在生成：{total} 个中已有 {ready} 个就绪。",
       "makingNote": "您可以离开此页面。页面打开时 ScaleX 会收取它们，后台每天也会收取一次；已就绪的现在就可以选。",
@@ -6582,6 +6634,20 @@
       "label": "广告与视频",
       "ideas": "来自您行业的创意",
       "yours": "您的语气、照片和简报"
+    },
+    "sourceText": {
+      "goal": "目标：{goal}",
+      "estimate": "{line}（估计）",
+      "listed": "{name}（您列出的竞争对手）",
+      "ad": "{format}，已投放 {days, plural, other {# 天}}{live, select, yes {，仍在投放} other {}}，{versions, plural, other {# 个版本}}",
+      "opens": "开头是“{text}”",
+      "offer": "优惠：“{text}”",
+      "cta": "按钮：“{text}”",
+      "sells": "销售：{text}",
+      "prices": "价格：{text}",
+      "strong": "优势：{text}",
+      "weak": "弱点：{text}",
+      "rated": "评分 {rating}/{best}{count, plural, =0 {} other {（# 条评价）}}"
     }
   },
   "site": {
@@ -6718,7 +6784,7 @@
         "mobile": "移动端",
         "desktop": "桌面端"
       },
-      "euroRange": "每月 {low}-{high}",
+      "euroRange": "每月 {low} 至 {high}",
       "unit": {
         "seconds": "{value} 秒",
         "ms": "{value} 毫秒",
@@ -6905,7 +6971,7 @@
       "isSocial": "您给出的地址是另一个平台上的页面：“{quote}”",
       "physicalOnly": "您说过这家企业只在线下经营。",
       "socialNames": "您提到了它：“{quote}”",
-      "socialOther": "您关于社交媒体账户的回答中没有提到它：“{quote}”",
+      "socialOther": "您关于社交媒体账户的回答没有表明您有该账户：“{quote}”",
       "saidUnknown": "您说过您不确定。",
       "skipped": "您跳过了这个问题。",
       "notAsked": "还没有问过。",
@@ -10300,6 +10366,30 @@
       }
     },
     "said": {
+      "consent": {
+        "metaPage": "ScaleX 可以在您选择的公共主页上发布帖子，并在您撤回时将其删除。",
+        "metaInstagram": "ScaleX 可以在您选择的 Instagram 账户上发布帖子和 Reels，每一条都须先经您批准。",
+        "metaDelete": "ScaleX 可以删除由它发布的 Instagram 帖子，因此您撤回后帖子就会下线。",
+        "tiktokPost": "ScaleX 可以把您批准的视频发布到您登录的 TikTok 账户，每条都使用您为它选择的隐私和其他设置。",
+        "tiktokNoDelete": "TikTok 不允许应用删除帖子，所以 ScaleX 无法将其下线：如需移除，请在 TikTok 应用中删除。",
+        "instagramPost": "ScaleX 可以在您登录的 Instagram 账户上发布帖子和 Reels，每一条都须先经您批准。",
+        "instagramNoDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子，所以 ScaleX 无法将其下线：如需移除，请在 Instagram 应用中删除。",
+        "metaAds": "ScaleX 可以暂停、恢复营销活动或更改其每日预算，并可用您批准的帖子以暂停状态创建新的营销活动、广告组、创意和广告。ScaleX 绝不会触碰账单或付款方式。",
+        "tiktokAdsRead": "ScaleX 每天读取一次每个营销活动的每日花费，以及 TikTok 归因于它的网站购买。",
+        "tiktokAdsChange": "ScaleX 可以暂停、恢复营销活动或更改其每日预算，每次都须先经您批准。TikTok 将此权限与读取权限一并授予，因此 ScaleX 将其作为单独的同意保存，您可以随时撤销。",
+        "tiktokAdsNever": "ScaleX 绝不会创建或删除营销活动，也绝不会触碰账单或付款方式。",
+        "emailSend": "ScaleX 可以以 {sender} 为发件人，把您批准的营销活动发送给明确同意接收您消息的客户。",
+        "emailNever": "ScaleX 绝不会给未明确同意或已退订的人发送邮件。",
+        "googleOne": "Google 对企业资料只提供一种权限：应用不仅可以读取您的评价，还可以发布和更改对评价的回复，并编辑您的企业资料。",
+        "googleReads": "ScaleX 用它每天读取一次您的评价。ScaleX 可以逐字发布您批准的回复，并注明是在 AI 协助下撰写的；在您批准具体更改后，也可以更改企业资料上的营业时间。",
+        "googleNever": "ScaleX 绝不会更改企业资料上的其他内容，也绝不会触碰账单。每条回复和每次营业时间更改都可以在 ScaleX 中撤销。",
+        "revoke": "您可以随时在此撤销授权，ScaleX 会立即删除它所持有的访问权限。",
+        "gadsOne": "Google 对 Google Ads API 只提供一种权限：应用不仅可以读取您的营销活动、预算和广告，还可以更改它们。",
+        "gadsReads": "ScaleX 用它读取您的每日花费和成效。只有在您批准提案后，ScaleX 才会作出更改：暂停或恢复营销活动，或更改其每日预算，幅度最多一半。ScaleX 绝不会触碰账单或付款方式。",
+        "shopItems": "ScaleX 可以创建您批准的套装，并为您批准的商品降价，最多降一半，且绝不低于成本。两者都可以在 ScaleX 中撤销。",
+        "shopPages": "在您批准具体更改后，ScaleX 可以更改您店铺某个页面的文字，并在之后检查页面是否仍能正常加载。",
+        "shopNever": "ScaleX 绝不会触碰结账、付款、订单、客户、配送、税费或折扣，也绝不会删除任何内容。"
+      },
       "route": {
         "unknownProvider": "未知的提供方",
         "credentialRequired": "需要凭据",
@@ -11636,7 +11726,7 @@
     "noGuarantee": "此方案没有保证：ScaleX 在这里不会自主行动，所以不承诺结果。",
     "credit": "已经为诊断付过费？它会从你的第一张发票中抵扣。",
     "choose": "选择 {tier}",
-    "signIn": "登录后即可选择方案。",
+    "signIn": "登录并选择方案",
     "notArmed": "付款尚未开启。在此之前不会收取任何费用。",
     "failed": "没有开始。请稍后再试。",
     "free": "还没想好？试试免费检查：只需几个自己的数字，无需账户。"
@@ -12633,6 +12723,7 @@
       "body": "请检查是否复制了邮件中的完整链接。没有任何改动。"
     },
     "stopped": {
+      "bodyNoPhone": "我不会再通过邮件发送提醒。它们仍会显示在应用中，您可以在“<alerts>设置</alerts>”中重新开启邮件。",
       "title": "提醒邮件已关闭。",
       "body": "我不会再通过邮件发送提醒。它们仍会显示在应用和您的手机上，您可以在“<alerts>设置</alerts>”中重新开启邮件。"
     },

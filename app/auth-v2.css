@@ -315,6 +315,9 @@
   gap: 6px;
 }
 .ax-lang select {
+  /* As wide as the language chosen, not the longest in the list: at 320 px
+     the two links beside it then fit on its line. */
+  field-sizing: content;
   background: transparent;
   color: inherit;
   border: 0;
@@ -1273,6 +1276,7 @@ select.ax-input {
 .ax-dress .entry-q textarea {
   height: auto;
   min-height: 112px;
+  field-sizing: content; /* the example inside is never cut off on a phone */
   padding: 12px 14px;
   line-height: 1.5;
   resize: vertical;
@@ -1305,6 +1309,7 @@ select.ax-input {
 .ax-dress .idea-check input {
   width: 18px;
   height: 18px;
+  margin: 0;
   accent-color: var(--ax-accent);
 }
 .ax-dress .idea-unit,

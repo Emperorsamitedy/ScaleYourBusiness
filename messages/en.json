@@ -1651,7 +1651,7 @@
       "title": "Proposals · ScaleX",
       "one": "Proposal · ScaleX"
     },
-    "module": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} other {{module}}}",
+    "module": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} diagnosis {report} conversation {from a conversation} site {website} crm {customers} content {posts} ads {ads} alert_review {goals} benchmarks {similar businesses} bundles {bundles} hours {trading hours} payments {payments} pipeline {business deals} presence {website and pages} reviews {reviews} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Reading the queue…",
     "notRecorded": "that decision wasn't recorded",
     "failNote": "{count, plural, one {# not recorded: {errors}.} other {# not recorded: {errors}.}}",
@@ -2112,6 +2112,10 @@
     }
   },
   "connections": {
+    "filePick": {
+      "choose": "Choose a file",
+      "none": "No file chosen yet"
+    },
     "meta": {
       "title": "Connected platforms · ScaleX"
     },
@@ -2140,7 +2144,7 @@
       "none": "Nothing is plugged in yet.",
       "writesUnknown": "Write access couldn't be read.",
       "canWrite": "{labels} can write: only what you approve.",
-      "nothingWritten": "Nothing can be written.",
+      "nothingWritten": "I can't change anything.",
       "readOnly": "{labels} holds a permission that could write; ScaleX only reads with it."
     },
     "status": {
@@ -2635,6 +2639,7 @@
       "notGranted": "not granted",
       "grant": "Grant",
       "allows": "What this allows",
+      "onRecord": "The wording on record, in English",
       "close": "Close",
       "reconnect": "Reconnect",
       "disconnect": "Disconnect",
@@ -2842,6 +2847,7 @@
       }
     },
     "email": {
+      "senderBelow": "the name and address you give below",
       "aria": "Campaign email",
       "sectionLabel": "Campaign email · a separate consent",
       "title": {
@@ -3660,6 +3666,11 @@
     }
   },
   "legal": {
+    "notFound": {
+      "title": "Page not found",
+      "body": "This address doesn’t lead anywhere. It may have been mistyped, or the page may have moved.",
+      "home": "Go to the front page"
+    },
     "toBeSupplied": "This document is to be supplied by ScaleX before launch.",
     "terms": {
       "meta": "Terms — ScaleX",
@@ -5939,7 +5950,8 @@
     "evidence": {
       "channel": "Channel: {channel} · from your profile",
       "goal": "Goal: {goal}",
-      "goalUnknown": "a goal you set"
+      "goalUnknown": "a goal you set",
+      "fact": "From your profile: {fact}"
     },
     "withdraw": {
       "confirm": "Withdraw it? This deletes the post on {platform}. The record stays here; the post can't be put back.",
@@ -6116,12 +6128,12 @@
       "label": "Against your earlier videos, day {day}:",
       "next": "Write the next one from this",
       "word": {
-        "winner": "WINNER",
-        "rework_body": "REWORK",
-        "rework_hook": "REWORK",
-        "drop": "DROP",
-        "ordinary": "USUAL",
-        "too_early": "TOO EARLY"
+        "winner": "Winner",
+        "rework_body": "Rework",
+        "rework_hook": "Rework",
+        "drop": "Drop",
+        "ordinary": "Usual",
+        "too_early": "Too early"
       },
       "means": {
         "winner": "Make two or three variants of it.",
@@ -6154,6 +6166,39 @@
       "adAll": "every country you sell to",
       "adOther": "another country",
       "adOtherLabel": "Country name"
+    },
+    "stored": {
+      "label": {
+        "post": "Written with AI assistance.",
+        "shotList": "Shot list prepared with AI assistance.",
+        "brief": "Brief prepared with AI assistance.",
+        "edit": "AI-assisted edit of real footage. No AI-generated imagery.",
+        "image": "AI-generated image. Not a real photo.",
+        "video": "AI-generated video. Not real footage."
+      },
+      "why": "Why: {why}",
+      "shot": {
+        "title": "Shot list: {what}",
+        "say": "What to say (in your own way):",
+        "phone": "Film on a phone; the cutting room trims, captions and crops it for {channel}.",
+        "demo": "A problem-and-demo video about {what}: the problem in the first {seconds} seconds, then {what} solving it, filmed for real, in the owner's voice.",
+        "trend": "A trend-bridge video about {what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into {what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.",
+        "s1": "Open on {what} in someone's hands, mid-use. No logo card, no intro.",
+        "w1": "The first second decides the scroll; the product working is the strongest opener you own.",
+        "s2": "You, to camera, one sentence: the problem this solves, in the words you used in your intake.",
+        "w2": "It says who this is for in your own words, not a script's.",
+        "s3": "Close-up detail of {what}: texture, mechanism, the part a customer touches first.",
+        "w3": "Detail shots read as honesty; stock-looking footage reads as an ad.",
+        "s4": "Fifteen seconds of the making/doing: workshop, prep, screen, whatever the real work looks like.",
+        "w4": "Process footage is the cheapest trust you can film, and it cannot be faked by competitors.",
+        "s5": "The before/after or the result: the state a customer is in once it worked.",
+        "w5": "Outcomes sell; features explain.",
+        "w5goal": "It shows the outcome your stated goal points at: \"{goal}\".",
+        "s6": "A real customer moment if you have one: unboxing, first use, a message you were sent (with permission).",
+        "w6": "One real reaction outperforms any script; skip it rather than stage it.",
+        "s7": "You again, one closing line: what to do next, said once, plainly.",
+        "w7": "A single clear ask; stacked asks cancel each other."
+      }
     }
   },
   "customers": {
@@ -6395,22 +6440,23 @@
     },
     "running": {
       "days": "{count, plural, one {# day} other {# days}}",
-      "live": "LIVE",
-      "stopped": "STOPPED"
+      "live": "Live",
+      "stopped": "Stopped"
     },
     "format": {
-      "video": "VIDEO",
-      "image": "IMAGE",
-      "multi": "CARDS / VERSIONS"
+      "video": "Video",
+      "image": "Image",
+      "multi": "Cards or versions"
     },
     "source": {
-      "fact": "YOUR FACT",
-      "finding": "DIAGNOSIS",
-      "voice": "YOUR WORDS",
-      "post": "YOUR POST",
-      "competitor": "COMPETITOR",
-      "ad": "NICHE AD",
-      "trend": "TREND"
+      "fact": "Your profile",
+      "finding": "Diagnosis",
+      "voice": "Your words",
+      "post": "Your post",
+      "competitor": "Competitor",
+      "ad": "Ad from your trade",
+      "trend": "Trend",
+      "cited": "{source} ({numbers})"
     },
     "notice": {
       "readNow": "Read the Ad Library just now.",
@@ -6446,10 +6492,15 @@
       "notReadCopy": "I read which ads businesses like yours have kept running the longest, as far as Meta's public Ad Library shows them.",
       "lastTry": "Last try, {day}: {reason}.",
       "foundTitle": "{count, plural, one {# ad concept} other {# ad concepts}} from {businesses, plural, one {# business} other {# businesses}}, read {day}",
-      "ranked": "Ranked by staying power · a proxy, NOT A RESULT",
-      "searched": "Searched for {terms}, ads that reached {country}; {ads, plural, one {# ad} other {# ads}} read in {requests, plural, one {# request} other {# requests}}. OBSERVED from Meta’s public Ad Library; the hooks, offers and calls to action are picked out by plain patterns, and blank when none matched.",
+      "ranked": "Ranked by how long they have run, not by results",
+      "searched": "Searched for {terms}, ads that reached {country}; {ads, plural, one {# ad} other {# ads}} read in {requests, plural, one {# request} other {# requests}}. Observed from Meta’s public Ad Library; the hooks, offers and calls to action are picked out by plain patterns, and blank when none matched.",
       "quotedTerm": "“{term}”",
-      "competitorsOnly": "your competitors only"
+      "competitorsOnly": "your competitors only",
+      "caveat": {
+        "proxy": "Meta's Ad Library shows no results for ordinary business ads: no spend, no reach, no sales. I rank by how long an ad has run and how many versions its business keeps live. Advertisers rarely keep paying for an ad that doesn't work, but it is a proxy, not a measurement.",
+        "coverage": "It covers ads that reached the EU or the UK. A business's ads elsewhere are not in it.",
+        "format": "Format is as far as the Library's fields tell: video or image from the search, and several headlines meaning several cards or versions."
+      }
     },
     "table": {
       "business": "Business",
@@ -6491,7 +6542,8 @@
       "question": "Asks: {question}",
       "payoff": "Pays off at {seconds} s",
       "on_screen": "On screen: “{text}”",
-      "cta": "Ends on: {cta}"
+      "cta": "Ends on: {cta}",
+      "cites": "Sources: {list}"
     },
     "trend": {
       "title": "Or start from a trend",
@@ -6548,7 +6600,7 @@
       "trend_bridge": "Trend bridge"
     },
     "video": {
-      "label": "AI VIDEO",
+      "label": "AI video",
       "title": "No footage yet? Three AI candidates",
       "titleOff": "AI video",
       "realFirst": "Real footage first. This is the fallback for a shot list from this brief that has no footage yet. What is sent is built from your profile facts and the brief, never from anyone’s typed words, and every clip is labelled as AI-generated from the moment it exists.",
@@ -6561,18 +6613,18 @@
       "generating": "Sending the three to Higgsfield…",
       "approvedNote": "Approved. The money is spent only when you start it.",
       "notOffered": "Not offered: {reason}",
-      "setLabel": "CANDIDATES · {day}",
+      "setLabel": "Candidates · {day}",
       "setCost": "{cost} for the set",
       "candidate": "Candidate {n}",
       "pick": "Use this one",
       "picking": "Placing…",
       "noPlayer": "Your browser can’t play this clip.",
       "state": {
-        "generating": "GENERATING",
-        "ready": "READY",
-        "failed": "FAILED",
-        "chosen": "CHOSEN",
-        "not_chosen": "NOT CHOSEN · KEPT"
+        "generating": "Generating",
+        "ready": "Ready",
+        "failed": "Failed",
+        "chosen": "Chosen",
+        "not_chosen": "Not chosen, kept"
       },
       "making": "Being made: {ready} of {total} ready.",
       "makingNote": "You can leave this page. ScaleX collects them while it is open, and once a day in the background; a ready one can be picked now.",
@@ -6582,6 +6634,20 @@
       "label": "Ads and videos",
       "ideas": "Ideas from your trade",
       "yours": "Your voice, photos and briefs"
+    },
+    "sourceText": {
+      "goal": "The goal: {goal}",
+      "estimate": "{line} (estimate)",
+      "listed": "{name} (a competitor you listed)",
+      "ad": "{format}, running {days, plural, one {# day} other {# days}}{live, select, yes { and still live} other {}}, {versions, plural, one {# version} other {# versions}}",
+      "opens": "opens with “{text}”",
+      "offer": "offer: “{text}”",
+      "cta": "button: “{text}”",
+      "sells": "sells {text}",
+      "prices": "prices {text}",
+      "strong": "strong at {text}",
+      "weak": "weak at {text}",
+      "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}"
     }
   },
   "site": {
@@ -6905,7 +6971,7 @@
       "isSocial": "The address you gave is a page on another platform: “{quote}”",
       "physicalOnly": "You said the business is physical only.",
       "socialNames": "You named it: “{quote}”",
-      "socialOther": "Your answer about social accounts doesn't name it: “{quote}”",
+      "socialOther": "Your answer about social accounts doesn't say you have one: “{quote}”",
       "saidUnknown": "You said you’re not sure.",
       "skipped": "You skipped the question.",
       "notAsked": "Not asked yet.",
@@ -10081,6 +10147,30 @@
       }
     },
     "said": {
+      "consent": {
+        "metaPage": "ScaleX may publish posts to the Page you choose, and delete them again when you withdraw one.",
+        "metaInstagram": "ScaleX may publish posts and Reels to the Instagram account you choose, each one only after you approve it.",
+        "metaDelete": "ScaleX may delete an Instagram post it published, so withdrawing one takes it down.",
+        "tiktokPost": "ScaleX may post the videos you approve to the TikTok account you sign in with, each with the privacy and settings you chose for it.",
+        "tiktokNoDelete": "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
+        "instagramPost": "ScaleX may publish posts and Reels to the Instagram account you sign in with, each one only after you approve it.",
+        "instagramNoDelete": "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+        "metaAds": "ScaleX may pause, resume or change the daily budget of campaigns, and create new campaigns, ad sets, creatives and ads paused, from posts you approve. ScaleX will never touch billing or payment methods.",
+        "tiktokAdsRead": "ScaleX reads each campaign's daily spend and the website purchases TikTok attributes to it, once a day.",
+        "tiktokAdsChange": "ScaleX may pause, resume or change the daily budget of a campaign, each time only after you approve it. TikTok gives this together with reading, so ScaleX holds it as a separate consent you can revoke.",
+        "tiktokAdsNever": "ScaleX never creates or deletes a campaign, and never touches billing or payment methods.",
+        "emailSend": "ScaleX may send the campaigns you approve, from {sender}, to customers who explicitly agreed to hear from you.",
+        "emailNever": "ScaleX will never email anyone who hasn't explicitly agreed, or who unsubscribed.",
+        "googleOne": "Google offers one permission for Business Profiles, and it lets an app post and change replies to your reviews and edit your listing as well as read them.",
+        "googleReads": "ScaleX reads your reviews with it once a day. ScaleX may post a reply you approved, word for word and labelled as written with AI assistance, and may change your listing's opening hours after you approve the exact change.",
+        "googleNever": "ScaleX never changes anything else on your listing, and never touches billing. Every reply and hours change can be undone from ScaleX.",
+        "revoke": "You can revoke it here at any time, and ScaleX deletes the access it holds at once.",
+        "gadsOne": "Google offers one permission for the Google Ads API, and it lets an app change your campaigns, budgets and ads as well as read them.",
+        "gadsReads": "ScaleX reads your daily spend and results with it. ScaleX changes something only when you approve a proposal: pausing or resuming a campaign, or changing its daily budget by at most half. ScaleX never touches billing or payment methods.",
+        "shopItems": "ScaleX may create a bundle you approved and mark down an item you approved, by at most half and never below its cost. Each one can be undone from ScaleX.",
+        "shopPages": "ScaleX may change the words on one of your store's pages after you approve the exact change, and checks the page still loads afterwards.",
+        "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything."
+      },
       "route": {
         "unknownProvider": "unknown provider",
         "credentialRequired": "a credential is required",
@@ -11636,7 +11726,7 @@
     "noGuarantee": "No guarantee on this plan: ScaleX doesn't act on its own here, so it doesn't promise an outcome.",
     "credit": "Paid for a diagnosis? It comes off your first invoice.",
     "choose": "Choose {tier}",
-    "signIn": "Sign in to choose a plan.",
+    "signIn": "Sign in to choose a plan",
     "notArmed": "Payments aren't switched on yet. Nothing can be charged until they are.",
     "failed": "That didn't start. Try again in a moment.",
     "free": "Not sure yet? Try the free check: a few of your own figures, no account."
@@ -12633,6 +12723,7 @@
       "body": "Check that the whole link from the email was copied. Nothing has changed."
     },
     "stopped": {
+      "bodyNoPhone": "I won’t email you warnings again. They still show in the app, and you can switch the emails back on in <alerts>Settings</alerts>.",
       "title": "Warning emails are off.",
       "body": "I won’t email you warnings again. They still show in the app and on your phone, and you can switch the emails back on in <alerts>Settings</alerts>."
     },

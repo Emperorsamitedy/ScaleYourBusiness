@@ -7,6 +7,7 @@
 
 import type { Metadata } from "next";
 import { LandingV2 } from "@/components/marketing/LandingV2";
+import { shownRate } from "@/lib/fx/ecb";
 import { requestLocale } from "@/lib/i18n/server";
 import { trFor } from "@/lib/i18n/server-tr";
 import { landingV2Prices } from "@/lib/marketing/landing-v2-prices";
@@ -26,5 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   // Keyed by language: the motion code writes the drawn screens' words once, when
   // the page mounts, so the corner switch has to give it a fresh page.
-  return <LandingV2 key={await requestLocale()} prices={await landingV2Prices()} />;
+  const locale = await requestLocale();
+  const [prices, rate] = await Promise.all([landingV2Prices(), shownRate(locale)]);
+  return <LandingV2 key={locale} prices={prices} rate={rate} />;
 }

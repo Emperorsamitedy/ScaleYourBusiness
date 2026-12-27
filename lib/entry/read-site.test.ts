@@ -413,6 +413,8 @@ describe("we didn't see", () => {
       "<a href=/etlap.pdf>Étlap</a>",
       "Espresso......590",
       "Espresso … 4",
+      "Espresso 4",
+      "Kaffee 3",
       "Női hajvágás 6000-9000",
       "Festés 12 000–18 000",
       "Hajvágás:4500",
@@ -436,6 +438,9 @@ describe("we didn't see", () => {
     for (const s of [
       "Áraink | Kapcsolat | +36 1 234 5678",
       "1051 Budapest, Fő utca 12.",
+      "Fő utca 12.",
+      "Hauptstraße 12",
+      "Calle Mayor 12",
       '<a href="/araink">Áraink</a> Minden vendéget szívesen látunk, bejelentkezés nélkül is, a főtér sarkán: 1051 Budapest, Fő utca 12.',
       "H-P 9-12, 13-18, Szo 9:30-14:00",
       "Nyitva: H-P 9-18, Szo 9:30-14:00",
