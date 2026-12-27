@@ -234,14 +234,22 @@ export function DecisionCard({
                 onChange={(e) => setReason(e.target.value)}
               />
               <p className="hd-panel-foot">{t("card.declineFoot")}</p>
-              <button
-                type="button"
-                className="hd-btn hd-btn-inline"
-                disabled={busy || reason.trim() === ""}
-                onClick={() => void decide("reject")}
-              >
-                {t("reason.record")}
-              </button>
+              <div className="hd-record">
+                <button
+                  type="button"
+                  className="hd-btn"
+                  disabled={busy || reason.trim() === ""}
+                  aria-describedby={reason.trim() === "" ? `${uid}-first` : undefined}
+                  onClick={() => void decide("reject")}
+                >
+                  {t("reason.record")}
+                </button>
+                {reason.trim() === "" && (
+                  <span className="hd-note" id={`${uid}-first`}>
+                    {t("reason.first")}
+                  </span>
+                )}
+              </div>
             </div>
           )}
         </>

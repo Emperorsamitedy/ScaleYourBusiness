@@ -227,7 +227,7 @@ export function ProposalAnswers({
     return (
       <section className="q-mdecide" aria-label={t("card.answered")}>
         <p className="q-rev-row">
-          <span className="word boxed">{st.word}</span>
+          <span className="word">{st.word}</span>
           <span className="q-rev-note" role="status">
             {st.sentence}
           </span>
@@ -305,14 +305,22 @@ export function ProposalAnswers({
             onChange={(e) => setReason(e.target.value)}
           />
           <p className="q-panel-foot">{t("card.declineFoot")}</p>
-          <button
-            type="button"
-            className="q-btn q-btn-inline"
-            disabled={busy || Boolean(data.decide_why) || reason.trim() === ""}
-            onClick={() => void decide("reject")}
-          >
-            {t("reason.record")}
-          </button>
+          <div className="q-record">
+            <button
+              type="button"
+              className="q-btn q-btn-inline"
+              disabled={busy || Boolean(data.decide_why) || reason.trim() === ""}
+              aria-describedby={reason.trim() === "" ? `first-${p.id}` : undefined}
+              onClick={() => void decide("reject")}
+            >
+              {t("reason.record")}
+            </button>
+            {reason.trim() === "" && (
+              <span className="q-first" id={`first-${p.id}`}>
+                {t("reason.first")}
+              </span>
+            )}
+          </div>
         </div>
       )}
       {!declining && (

@@ -580,7 +580,10 @@ function ActivityCard({ log }: { log: LogEntry[] }) {
           <>
             <ul className="wt-notes">{work.slice(0, 8).map(row)}</ul>
             {work.length > 8 && (
-              <Fold summary={t("activity.more", { count: Math.min(work.length, 20) - 8 })}>
+              <Fold
+                summary={t("activity.more", { count: Math.min(work.length, 20) - 8 })}
+                className="on-desk"
+              >
                 <ul className="wt-notes">{work.slice(8, 20).map(row)}</ul>
               </Fold>
             )}
@@ -697,7 +700,7 @@ function ModulesCard({
       {modules.modules
         .filter((m) => m.why)
         .map((m) => (
-          <div key={m.module} className="wt-module-now">
+          <div key={m.module} id={`module-${m.module}`} className="wt-module-now">
             <label className="wt-module">
               <input
                 type="checkbox"

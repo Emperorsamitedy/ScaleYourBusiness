@@ -864,6 +864,13 @@
   cursor: default;
   opacity: 0.6;
 }
+/* To a thumb: 40px to press, a little more room between them. */
+@media (max-width: 900px) {
+  .lxi-link {
+    padding-block: 10px;
+    margin-block: -4px;
+  }
+}
 .lxi-start {
   margin: 14px 0 0;
 }

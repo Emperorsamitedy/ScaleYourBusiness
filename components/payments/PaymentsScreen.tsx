@@ -28,6 +28,7 @@ import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
@@ -453,10 +454,11 @@ function PayerCard({ view, act, busy }: { view: PaymentsView; act: Act; busy: bo
               spellCheck={false}
             />
           </label>
-          <div className="py-wide">
+          <div className="needs-row">
             <button className="act" disabled={busy || holder.trim() === "" || iban.trim() === ""}>
               {tr("payer.save")}
             </button>
+            <Needs of={[holder.trim() === "" && "name", iban.trim() === "" && "iban"]} />
           </div>
         </form>
       )}
@@ -622,12 +624,21 @@ function NewPaymentCard({
           {f.amount.trim() !== "" && minor === null && (
             <p className="py-fine">{tr("form.badAmount")}</p>
           )}
-          <button
-            className="act solid"
-            disabled={busy || minor === null || f.iban.trim() === "" || f.reference.trim() === ""}
-          >
-            {tr("form.submit")}
-          </button>
+          <div className="needs-row">
+            <button
+              className="act solid"
+              disabled={busy || minor === null || f.iban.trim() === "" || f.reference.trim() === ""}
+            >
+              {tr("form.submit")}
+            </button>
+            <Needs
+              of={[
+                f.iban.trim() === "" && "iban",
+                f.amount.trim() === "" && "amount",
+                f.reference.trim() === "" && "reference",
+              ]}
+            />
+          </div>
         </div>
       </form>
     </SheetCard>

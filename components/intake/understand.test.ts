@@ -8,8 +8,16 @@ import { partialDate } from "@/lib/i18n/format";
 import { LOCALES } from "@/lib/i18n/locales";
 import { trFor } from "@/lib/i18n/server-tr";
 import type { EntityField } from "@/lib/intake/types";
-import { cellDecimal, cellsOf, clearedCell, figureWire } from "./controls/EntityList";
-import { filledFrom, filledNow, understand } from "./understand";
+import {
+  cellDecimal,
+  cellsOf,
+  clearedCell,
+  figureWire,
+  ownCell,
+  storedCell,
+  wireOf,
+} from "./controls/EntityList";
+import { filledFrom, filledNow, ownReadFrom, understand } from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
 afterEach(() => vi.unstubAllGlobals());
@@ -77,7 +85,7 @@ describe("asking for a reading", () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
-  it("is not clear when the server refuses, fails or answers something else", async () => {
+  it("is unread when the server refuses, fails or answers something else, and is asked again", async () => {
     const replies: (() => Promise<Response>)[] = [
       async () => Response.json({ error: "no" }, { status: 500 }),
       async () => Response.json({ kind: "surprise" }),
@@ -87,8 +95,12 @@ describe("asking for a reading", () => {
     ];
     for (const reply of replies) {
       vi.stubGlobal("fetch", reply);
-      expect(await understand("q2", null, "a few")).toEqual({ kind: "not_clear" });
+      expect(await understand("q2", null, "a few")).toEqual({ kind: "unread" });
     }
+    vi.stubGlobal("fetch", async () => Response.json({ kind: "unread" }));
+    expect(await understand("q2", null, "a few")).toEqual({ kind: "unread" });
+    vi.stubGlobal("fetch", async () => Response.json({ kind: "not_clear" }));
+    expect(await understand("q2", null, "a few")).toEqual({ kind: "not_clear" });
   });
 });
 
@@ -141,5 +153,65 @@ describe("an answer on file, back in its boxes (TASKS-TEDI 73)", () => {
     expect(clearedCell(true, "")).toEqual({ cell: null, gap: "skipped" });
     expect(clearedCell(false, "not sure")).toEqual({ cell: null, gap: "unknown" });
     expect(clearedCell(false, "")).toBeUndefined();
+  });
+});
+
+describe("words typed under a choice (TASKS-TEDI 100)", () => {
+  const PAYS = [
+    { code: "customer_pays", label: "Customer pays" },
+    { code: "business_pays", label: "Business pays" },
+  ];
+  it("are the tiles that were read, told apart from the ones already ticked", () => {
+    const codes = ["business_pays", "customer_pays"];
+    const reading = { kind: "options" as const, codes, whole: false };
+    expect(ownReadFrom(reading, "both of us", PAYS, ["customer_pays"], "en")).toEqual({
+      words: "both of us",
+      codes: ["customer_pays", "business_pays"],
+      added: ["business_pays"],
+      value: "Customer pays and Business pays",
+      whole: false,
+    });
+  });
+  it("are no tile when nothing was read, or when it isn't offered", () => {
+    const gone = { kind: "options" as const, codes: ["mixed"], whole: true };
+    expect(ownReadFrom(gone, "x", PAYS, [], "en")).toBeNull();
+    expect(ownReadFrom({ kind: "not_clear" }, "x", PAYS, [], "en")).toBeNull();
+  });
+  it("'n/a' is asked about there: it can be one of the options", async () => {
+    const fetcher = vi.fn(async () =>
+      Response.json({ kind: "options", codes: ["business_pays"], whole: true }),
+    );
+    vi.stubGlobal("fetch", fetcher);
+    expect(await understand("q9", null, "n/a", true)).toMatchObject({ kind: "options" });
+    expect(await understand("q9", null, "not sure", true)).toEqual({ kind: "unknown" });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("a row's choice in own words (TASKS-TEDI 100)", () => {
+  const model = {
+    key: "price_model",
+    input_type: "single_select",
+    options: [{ code: "mixed", label: "Mixed" }],
+    own_words: true,
+  } as unknown as EntityField;
+  const own = { code: "other", label_raw: "pay what you like" };
+  const cells = cellsOf({ id: "r", cells: { price_model: own } }, [model], "en");
+
+  it("comes back in its box, and unchanged it writes nothing", () => {
+    expect(ownCell(cells.price_model)).toEqual({ words: "pay what you like", kept: true });
+    expect(wireOf(model, cells.price_model!)).toEqual(own);
+    expect(storedCell(model, cells, cells, "en")).toBeUndefined();
+    expect(storedCell(model, { ...cells, price_model: "mixed" }, cells, "en")).toBe("mixed");
+  });
+  it("holds the table back until it is read, and says nothing when its box is empty", () => {
+    const typed = "\u0000own:";
+    expect(wireOf(model, `${typed}by weight`)).toBeNull();
+    expect(wireOf(model, typed)).toBeUndefined();
+    const many = { input_type: "multi_select" } as const;
+    expect(wireOf(many, ["a", `${typed}by weight`])).toBeNull();
+    expect(wireOf(many, ["a", typed])).toEqual(["a"]);
+    expect(wireOf(many, [typed])).toBeUndefined();
+    expect(ownCell("mixed")).toBeNull();
   });
 });

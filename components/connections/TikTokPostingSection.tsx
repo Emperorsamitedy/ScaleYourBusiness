@@ -74,6 +74,7 @@ export function TikTokPostingSection({
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.tiktok");
+  const { t: tw } = useCn("connections.write");
   const said = useSaid();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -97,6 +98,8 @@ export function TikTokPostingSection({
   }, []);
 
   const c = view.connection;
+  // Paused: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
+  const grantable = c === null || c.status === "paused";
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
   const who =
@@ -149,7 +152,7 @@ export function TikTokPostingSection({
                   : t("notSetUpYet")}
             </p>
           </div>
-          {c === null && view.configured && (
+          {grantable && view.configured && (
             <button
               type="button"
               className="prop-btn"
@@ -157,7 +160,7 @@ export function TikTokPostingSection({
               aria-controls="cn-grant-tiktok"
               onClick={() => setOpen(!open)}
             >
-              {open ? t("close") : t("connect")}
+              {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
           {c === null && !view.configured && (
@@ -168,7 +171,7 @@ export function TikTokPostingSection({
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="tiktok_posting" open={c === null && open} limit={!view.audited}>
+            <ConsentFold of="tiktok_posting" open={grantable && open} limit={!view.audited}>
               <p className="cn-note">{t("nothingWritten")}</p>
               {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
               {/* Access honesty: what TikTok allows until its audit of SYB's app passes. */}
@@ -191,7 +194,7 @@ export function TikTokPostingSection({
                 {t("readback")} <span className="cn-scope">{view.readback_scopes.join(" · ")}</span>
               </p>
               {c === null && !view.configured && <p className="cn-note">{t("notSetUp")}</p>}
-              {c === null && (
+              {grantable && (
                 <div className="cn-wp-detail">
                   <p className="cn-sub">{t("before")}</p>
                   <ul className="cn-list">
@@ -201,7 +204,7 @@ export function TikTokPostingSection({
                   </ul>
                 </div>
               )}
-              {c === null && <p className="cn-note">{t("tiktokScreen")}</p>}
+              {grantable && <p className="cn-note">{t("tiktokScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -249,7 +252,7 @@ export function TikTokPostingSection({
                 </div>
               </div>
             )}
-            {c === null && view.configured && open && (
+            {grantable && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-tiktok">
                 <form
                   className="cn-form"

@@ -203,12 +203,18 @@ From the message of 27 December, 15:18:
 
 From the messages of 27 December, 15:23 to 15:35 (and the thread under "most of em should be live"):
 
-- [ ] 100. A field on every question where the owner types their own answer ("it's free" on "Who pays
-      for shipping?")
-- [ ] 101. "Check it yourself" as an answer: ScaleX looks for the answer and shows what it found
-- [ ] 102. "Not sure" five times on one question takes it off the open questions: ScaleX looks for the
-      answer, and asks again in other words only if it finds none
-- [ ] 103. One place to connect accounts, and next to it only the accounts whose access can be raised
+- [x] 100. A field on every choice question where the owner types their own answer ("it's free" on
+      "Who pays for shipping?"). Words that mean an option pick it; words no option fits are kept as
+      they are. A question that decides what is asked next takes only its own options
+      (`lib/intake/closed-lists.ts`), and a question answered with files has no field, on purpose
+- [x] 101. "Lex, check it yourself" beside "Not sure": Lex looks in the connected accounts, the facts
+      on record and the website, shows what it found and where, and records it only after a yes. A yes
+      can be opened again and changed (`lib/intake/look-up/`)
+- [x] 102. "Not sure" five times on one question takes it off the open questions: Lex looks for the
+      answer, and asks again in other words only if it finds none. Details of one row (a product's
+      cost) only leave the list
+- [x] 103. "Give more access" beside the connected platforms: only the connected accounts whose access
+      can be raised, each with one button to its own permission (`components/connections/RaiseCard.tsx`)
 - [x] 104. Every box of the interview's strip opens when pressed. Before, a measured, looked-up or
       worked-out fact and a file question looked the same and did nothing, and while one box was open
       the others were off. An answer opens to change, files open their question, the rest opens to read

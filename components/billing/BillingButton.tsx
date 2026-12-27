@@ -9,12 +9,15 @@ import { useState } from "react";
 export function BillingButton({
   action,
   label,
+  name,
   extra,
   words,
   className = "ghost",
 }: {
   action: "subscribe" | "portal" | "downgrade" | "cancel" | "resume";
   label: string;
+  /** What a screen reader says, when the same words stand on several buttons; starts with `label`. */
+  name?: string;
   extra?: Record<string, string>;
   words: { failed: string; notArmed: string };
   className?: string;
@@ -44,7 +47,7 @@ export function BillingButton({
   }
   return (
     <span className="billing-action">
-      <button type="button" className={className} onClick={go} disabled={busy}>
+      <button type="button" className={className} onClick={go} disabled={busy} aria-label={name}>
         {label}
       </button>
       {error && <span role="alert"> {error}</span>}

@@ -124,6 +124,12 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+@media (max-width: 719px) {
+  /* A taller press area; the sentence does not move. */
+  .md-always a {
+    padding: 12px 0;
+  }
+}
 .md-screen a:not([class]):hover {
   text-decoration-thickness: 2px;
 }

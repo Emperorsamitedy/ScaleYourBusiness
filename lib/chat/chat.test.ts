@@ -154,6 +154,27 @@ describe("P3-36 — the request tier", () => {
     expect(out.reply.text).toContain("stays");
   });
 
+  it("keeps no whole account number from a request it can't map to an action", async () => {
+    const s = await fresh();
+    const number = "HU42117730161111101800000000";
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      `Sort out the packing bill, ${number}, with the warehouse`,
+      {
+        intentLlm: intentAs("request"),
+        classifyLlm: classifyAs("operations_change"),
+        limitLlm: limitsOf([]),
+      },
+    );
+    const [kept] = await db
+      .select()
+      .from(proposals)
+      .where(eq(proposals.id, out.proposal_id as string));
+    expect(JSON.stringify(kept)).not.toContain(number);
+    expect(JSON.stringify(kept)).toContain("with the warehouse");
+  });
+
   it("keeps the whole of a request too long for a title, so the yes is to all of it", async () => {
     const s = await fresh();
     const said = `Move every wholesale order to the new packing table ${"and label each box ".repeat(6)}today`;

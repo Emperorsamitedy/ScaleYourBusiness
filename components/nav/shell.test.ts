@@ -7,6 +7,7 @@ import { chipQuestions } from "../chat/ChatScreen";
 import { arrivedUnseen, inlineComposer, quietStart, staysOpen } from "./LexPanel";
 import { leavesPage } from "./RouteProgress";
 import { BAR_FIT_STEPS, firstFit } from "./useBarFit";
+import { stepsAside } from "./useStepAside";
 
 describe("the loading bar", () => {
   const here = { origin: "http://localhost:3000", pathname: "/watch" };
@@ -52,6 +53,20 @@ describe("Lex across screens (L4b)", () => {
   it("closes on a page that holds the conversation, and on a phone, where it covers the page", () => {
     expect(staysOpen("/chat", true)).toBe(false);
     expect(staysOpen("/cash", false)).toBe(false);
+  });
+});
+
+describe("Lex's face on a phone (2026-12-27)", () => {
+  it("steps aside while the page is read down", () => {
+    expect(stepsAside(false, 100, 160, 2000)).toBe(true);
+    expect(stepsAside(true, 160, 163, 2000)).toBe(true); // a tremble changes nothing
+  });
+
+  it("is there at the top, on the way up and at the page's end", () => {
+    expect(stepsAside(true, 40, 0, 2000)).toBe(false);
+    expect(stepsAside(true, 900, 860, 2000)).toBe(false);
+    expect(stepsAside(true, 1900, 2000, 2000)).toBe(false);
+    expect(stepsAside(false, 0, 0, 0)).toBe(false); // a page that does not scroll
   });
 });
 

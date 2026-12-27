@@ -21,7 +21,21 @@
       "close": "关闭",
       "arithmetic": "算式"
     },
-    "close": "关闭"
+    "close": "关闭",
+    "needs": {
+      "line": "还缺：{list}。",
+      "amount": "金额",
+      "iban": "IBAN",
+      "reference": "附言",
+      "name": "名称",
+      "deal": "这笔交易",
+      "who": "公司或联系人",
+      "file": "文件",
+      "agreed": "他们是如何同意的",
+      "email": "邮箱",
+      "address": "送货地址",
+      "item": "一件商品"
+    }
   },
   "nav": {
     "label": "主菜单",
@@ -368,6 +382,7 @@
       "yes": "是",
       "no": "否",
       "unknown": "不确定",
+      "lookUp": "让 Lex 去查",
       "emptyUnknown": "请回答此问题，或选择“不确定”继续。",
       "emptySkip": "请回答此问题，或选择“暂时跳过”继续。",
       "explain": "这个问题的意思",
@@ -480,6 +495,18 @@
       "unread": "有一行里的内容我没能读懂。请改正或清空，然后按“下一题”。",
       "leaveEmpty": "不确定？请把这一格留空，它会继续作为缺少的内容列在这里。",
       "unreadSave": "有一行里的内容我没能读懂。请改正或清空，然后按“保存”。"
+    },
+    "own": {
+      "placeholder": "或写下您自己的回答",
+      "choose": "自己写回答",
+      "keep": "保留我的原话",
+      "readPart": "根据您写的内容，我勾选了 {value}，您的原话也会保留。",
+      "yesOrNo": "我看不出这是“是”还是“否”。请写其中一个，或在上面选择。",
+      "notListed": "这个列表里没有找到它。请从中选择，或选“{leave}”。",
+      "tooLong": "太长了。最多 {limit} 个字符。",
+      "unread": "现在读不了这段话。请在上面选择，或再按一次“{next}”保留您的原话。",
+      "unreadAgain": "现在读不了这段话。请在上面选择，或按“{next}”再试一次。",
+      "unreadRow": "刚才没能读懂，所以保留了您的原话。您也可以从列表中选择。"
     },
     "entity": {
       "choose": "{prompt}…",
@@ -689,6 +716,7 @@
       "invalid_date": "这不是有效的日期",
       "needs_day": "还需要写明是哪一天",
       "unknown_option": "该选项不在列表中",
+      "words_too_long": "最多 {limit} 个字符",
       "not_parseable": "此回答需要用专门的表单填写",
       "needs_answer": "此问题需要回答",
       "reason_needed": "修改回答需要说明原因",
@@ -1819,7 +1847,8 @@
       "need": "请先选择一个理由。它会与您的决定一起保存。",
       "foot": "如果您拒绝，不会执行任何操作，也不会改变任何内容。我会连同您的理由记录下来。",
       "record": "记录拒绝",
-      "recordAll": "为 {count} 项记录拒绝"
+      "recordAll": "为 {count} 项记录拒绝",
+      "first": "请先选择或写下一个理由。"
     },
     "chip": {
       "wrongData": "数据有误",
@@ -1838,7 +1867,8 @@
       "placeholder": "例如：只针对去年的客户，并且不打折。",
       "need": "请先写明应该改什么。您的原话会保留在记录中。",
       "foot": "这既不是同意，也不是拒绝，所以不会执行任何操作。您的原话会连同您的名字记录下来。我目前还不能自动写出新版本。",
-      "record": "记录该请求"
+      "record": "记录该请求",
+      "first": "请先写明应该改什么。"
     },
     "change": {
       "none": "此提案没有说明改动前后的情况。改动是：“{summary}”。",
@@ -2411,6 +2441,22 @@
       "platforms": "平台",
       "readOnly": "ScaleX 只读取这些平台。发布和更改需要单独的权限。"
     },
+    "raise": {
+      "title": "授予更多权限",
+      "allow": "允许",
+      "added": "{label}：现在可以授予更多权限。",
+      "does": {
+        "meta_ads": "创建和暂停广告，更改预算",
+        "meta_publish": "发布帖子",
+        "instagram_publish": "发布帖子",
+        "tiktok_publish": "发布视频",
+        "tiktok_ads": "暂停营销活动，更改预算",
+        "shopify_write": "创建组合商品、降低价格、更改页面文字",
+        "google_business_reviews": "回复评价，更改营业时间",
+        "google_ads": "暂停营销活动，更改预算",
+        "email_campaign": "发送营销活动邮件"
+      }
+    },
     "settings": {
       "access": "访问权限",
       "readOnly": "只读",
@@ -2977,7 +3023,11 @@
         "standard_access": "标准访问：这个广告账户每小时约可调用 {base} + {perAd} × 活跃广告数 次",
         "note": "Meta 按层级限制 ScaleX 每小时可以对这个广告账户进行的调用次数。这足够一家企业使用，但不足以服务大量客户。每当 Meta 报告已用掉限额的 {share}，ScaleX 就会等到下一次运行。更高的限额需要通过 Meta 的审核；一旦在 {days, plural, other {# 天}}内累计 {calls, plural, other {# 次成功调用}}，ScaleX 就会提出申请。"
       },
-      "onRecord": "存档的英文原文"
+      "onRecord": "存档的英文原文",
+      "given": "已允许",
+      "none": "尚未允许任何操作",
+      "rest": "其他平台（{count}）",
+      "earlier": "这项权限的范围比现在的小。要允许其余部分，请断开连接后重新授予。"
     },
     "email": {
       "aria": "营销活动邮件",
@@ -3084,7 +3134,8 @@
         "google_refused": "Google 拒绝了这次登录。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Google 登录没有完成。没有连接任何内容。"
-      }
+      },
+      "earlier": "这项权限仅限读取。要同时允许回复和修改营业时间，请先撤销，再重新连接。"
     },
     "import": {
       "unreachable": "我无法连接服务器。请重试。",
@@ -5099,7 +5150,8 @@
       "filing": "正在添加…",
       "file": "保存评价",
       "open": "添加评价",
-      "close": "关闭"
+      "close": "关闭",
+      "starsFirst": "请您先选择星级。"
     },
     "screen": {
       "ourSide": "我们这边出了问题。",
@@ -7157,7 +7209,8 @@
       "close": "关闭",
       "sendsNothing": "标记为已回答不会发送任何内容。只有上面已批准的回复才会发给客户。",
       "youSaid": "您说过：{answer}",
-      "handed": "已转交给您 · {reason}"
+      "handed": "已转交给您 · {reason}",
+      "proposeFirst": "如要提议作为回答，请先写下您告诉了对方什么。"
     },
     "conv": {
       "waiting": "等待您处理",
@@ -7218,7 +7271,8 @@
       "empty": "还没有回答。在您批准一些回答之前，助手会说它不知道，并把问题转给您。",
       "retiredLabel": "不再使用",
       "fromFacts": "根据我的事实提议回答",
-      "cluster": "归类客户提出的问题"
+      "cluster": "归类客户提出的问题",
+      "fillFirst": "请先填写问题和回答。"
     },
     "entry": {
       "from": "来源：{sources}",
@@ -11777,6 +11831,7 @@
     "intro": "第一个月 ScaleX 只观察，不做任何改动。",
     "toStart": "从 {tier} 开始",
     "chooseYear": "按年付费",
+    "chooseYearFor": "按年付费：{tier}",
     "roleWatch": "告诉您该做什么",
     "roleAct": "执行您批准的事",
     "roleAutonomous": "在您的限额内自主执行",
@@ -13028,5 +13083,37 @@
     "donePutBack": "问题已放回。",
     "moved": "您的回答在此期间有变动。现在的情况如下。",
     "failed": "没有成功，请重试。"
+  },
+  "lookUp": {
+    "heading": "Lex 找到了这个",
+    "yes": "对，没错",
+    "no": "不对",
+    "see": "查看依据",
+    "open": "打开页面",
+    "state": {
+      "looking": "Lex 正在查",
+      "not_found": "Lex 没有找到"
+    },
+    "from": {
+      "page": "在 {site} 上找到",
+      "measured": "由 {provider} 实测",
+      "most_sold": "按您的数字，卖得最多",
+      "best_margin": "按您的数字，利润率最高",
+      "earns_most": "按您的数字，赚得最多",
+      "kept": "根据您的价格和成本",
+      "team": "根据您的团队人数"
+    },
+    "figure": {
+      "units": "{name}：每月销量 {count}",
+      "percent": "{name}：{share}",
+      "monthly": "{name}：每月 {amount}"
+    },
+    "again": {
+      "rough": "大概的回答就可以。",
+      "words": "几个字就够了。",
+      "list": "先写一个就够了。",
+      "closest": "选最接近的一项即可。",
+      "guess": "按您的估计回答即可。"
+    }
   }
 }

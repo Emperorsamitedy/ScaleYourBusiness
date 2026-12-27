@@ -565,6 +565,19 @@
 .wt-moved a {
   color: var(--desk-ink);
 }
+/* 40px to a thumb. In a sentence the padding moves nothing; a goal's name
+   reaches into the space round it. */
+@media (max-width: 719px) {
+  .wt-how a,
+  .wt-moved a {
+    padding-block: 12px;
+  }
+  .wt-goals a {
+    position: relative;
+    margin-block: -10px;
+    padding-block: 10px;
+  }
+}
 /* /settings: its own pages, phone notifications and the modules beside the
    weekly summary, one column when narrow. */
 .wt-settings {
@@ -683,6 +696,12 @@
 }
 .wt-screen .wt-delete a {
   color: var(--desk-ink-2);
+}
+@media (max-width: 719px) {
+  /* A taller press area; the line itself does not move. */
+  .wt-delete a {
+    padding: 12px 0;
+  }
 }
 
 /* Sentence case: a label the classic look set in capitals starts with one

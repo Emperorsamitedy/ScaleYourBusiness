@@ -24,6 +24,7 @@ import "../../app/team-access.css";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { SettingsKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
@@ -367,9 +368,12 @@ export function TeamAccessScreen() {
                 ))}
               </select>
             </label>
-            <button className="act" disabled={busy || email.trim() === ""}>
-              {tr("invites.invite")} <span aria-hidden="true">→</span>
-            </button>
+            <div className="needs-row">
+              <button className="act" disabled={busy || email.trim() === ""}>
+                {tr("invites.invite")} <span aria-hidden="true">→</span>
+              </button>
+              <Needs of={[email.trim() === "" && "email"]} />
+            </div>
             {!view.email_configured && <p className="ta-note">{tr("invites.noEmail")}</p>}
           </form>
         )}

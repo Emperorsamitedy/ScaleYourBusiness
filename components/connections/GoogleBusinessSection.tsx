@@ -73,9 +73,12 @@ async function call(path: string, method: "POST" | "DELETE", body: unknown) {
 
 export function GoogleBusinessSection({
   view,
+  earlier,
   onChanged,
 }: {
   view: GoogleView;
+  /** The consent was given when ScaleX only read reviews (lib/execution/earlier-consent). */
+  earlier: boolean;
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.google");
@@ -252,6 +255,7 @@ export function GoogleBusinessSection({
                       : t("fact.notYet")}
                   </dd>
                 </dl>
+                {earlier && <p className="cn-note">{t("earlier")}</p>}
                 {c.last_error && <p className="cn-error">{said(c.last_error)}</p>}
                 <div className="cn-acts">
                   {confirmRevoke ? (

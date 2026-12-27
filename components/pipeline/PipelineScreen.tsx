@@ -31,11 +31,11 @@ import { useTranslations } from "next-intl";
 import type { DealCardView, PipelineView, StaleView } from "../../app/api/pipeline/route";
 import type { DealStage } from "../../lib/pipeline/stages";
 import { DEAL_STAGES } from "../../lib/pipeline/stages";
-import { minorUnitExponent } from "../../lib/core/money";
 import { monthYear } from "../../lib/i18n/format";
 import { rangeOf } from "../../lib/i18n/range";
 import type { Tr } from "../../lib/i18n/tr";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
@@ -52,6 +52,7 @@ import {
   roughMoney,
   staleWhy,
   statedPct,
+  dealAmount,
 } from "./pipeline-view";
 import { Retry } from "../sheet/Retry";
 
@@ -85,16 +86,6 @@ function Frame({
       <ToolIntro tool="deals">{how}</ToolIntro>
     </main>
   );
-}
-
-/** "4800" or "48.50" typed by the owner → minor units, or null. */
-function toMinor(raw: string, currency: string): number | null {
-  const v = raw.trim().replace(/[\s,]/g, "");
-  if (!/^\d+(\.\d+)?$/.test(v)) return null;
-  const exp = minorUnitExponent(currency.trim().toUpperCase() || "EUR");
-  const [whole = "0", frac = ""] = v.split(".");
-  if (frac.length > exp) return null;
-  return Number(`${whole}${frac.padEnd(exp, "0")}`);
 }
 
 function StageOptions({ tr }: { tr: Tr }) {
@@ -543,13 +534,15 @@ function AddDeal({ busy, act }: { busy: boolean; act: Act }) {
     next_step_due: "",
   };
   const [f, setF] = useState(blank);
-  const minor = f.value.trim() === "" ? null : toMinor(f.value, f.currency);
+  const minor = f.value.trim() === "" ? null : dealAmount(f.value, f.currency);
   const field = (key: keyof typeof blank, label: string, extra: Record<string, unknown> = {}) => (
     <label className="pl-field">
       <span className="label">{label}</span>
       <input value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })} {...extra} />
     </label>
   );
+  const nobody = f.company.trim() === "" && f.contact_name.trim() === "" && f.email.trim() === "";
+  const unread = f.value.trim() !== "" && minor === null;
   return (
     <SheetCard
       title={tr("add.label")}
@@ -619,18 +612,11 @@ function AddDeal({ busy, act }: { busy: boolean; act: Act }) {
         </label>
         {field("next_step", tr("add.nextStep"))}
         {field("next_step_due", tr("add.by"), { type: "date" })}
-        <div className="pl-wide">
-          <button
-            className="act"
-            disabled={
-              busy ||
-              f.title.trim() === "" ||
-              (f.company.trim() === "" && f.contact_name.trim() === "" && f.email.trim() === "") ||
-              (f.value.trim() !== "" && minor === null)
-            }
-          >
+        <div className="needs-row">
+          <button className="act" disabled={busy || f.title.trim() === "" || nobody || unread}>
             {tr("add.submit")}
           </button>
+          <Needs of={[nobody && "who", f.title.trim() === "" && "deal", unread && "amount"]} />
         </div>
       </form>
     </SheetCard>
@@ -707,10 +693,11 @@ function ImportDeals({ busy, act }: { busy: boolean; act: Act }) {
             <option value="quoted">{tr("import.quoted")}</option>
           </select>
         </label>
-        <div className="pl-wide">
+        <div className="needs-row">
           <button className="act" disabled={busy || csv.trim() === "" || statement.trim() === ""}>
             {tr("import.submit")}
           </button>
+          <Needs of={[csv.trim() === "" && "file", statement.trim() === "" && "agreed"]} />
         </div>
       </form>
     </SheetCard>

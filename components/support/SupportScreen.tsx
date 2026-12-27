@@ -19,7 +19,7 @@
 // outcome note, a knowledge proposal's summary) arrive in the reader's
 // language since L-4c (lib/support-desk/words).
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import "../../app/support.css";
@@ -32,6 +32,7 @@ import { Fold } from "../sheet/Fold";
 import { TabPanel, Tabs } from "../ui/Tabs";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { PhoneLine } from "./PhoneLine";
 import { type Reply, ReplyBox } from "./ReplyBox";
@@ -230,6 +231,7 @@ export function SupportScreen() {
   const common = useTr("common").tr;
   const [state, setState] = useState<State>({ phase: "loading" });
   const [tab, setTab] = useState<SpTab>("inbox");
+  const threadRef = useRef<HTMLDivElement>(null);
   // A link to one part of the screen (lib/assistant/catalogue) opens the tab
   // that holds it, also when it is followed from this very screen.
   const focus = useSearchParams().get("focus");
@@ -357,6 +359,7 @@ export function SupportScreen() {
     return (
       <main className="screen sp-screen">
         <PageHead title={common("unreachable")} />
+        <Retry onRetry={() => void load()} />
       </main>
     );
   }
@@ -551,17 +554,25 @@ export function SupportScreen() {
                       );
                       const turns = th.conversation?.turns ?? 0;
                       return (
-                        <tr key={th.key} className={on ? "on" : undefined}>
+                        // The whole row opens it; the name's button bubbles here, so keys work too.
+                        <tr
+                          key={th.key}
+                          className={on ? "on" : undefined}
+                          onClick={() => {
+                            setState({ ...s, open: th.key, confirmErase: null });
+                            // On a phone the conversation opens under the list, off the screen.
+                            if (window.matchMedia("(max-width: 719px)").matches) {
+                              requestAnimationFrame(() =>
+                                threadRef.current?.scrollIntoView({ block: "start" }),
+                              );
+                            }
+                          }}
+                        >
                           <td className="src" data-label={tr("col.channel")}>
                             {line?.channel ?? tr("channel.chat")}
                           </td>
                           <th scope="row">
-                            <button
-                              type="button"
-                              className="sp-pick"
-                              aria-pressed={on}
-                              onClick={() => setState({ ...s, open: th.key, confirmErase: null })}
-                            >
+                            <button type="button" className="sp-pick" aria-pressed={on}>
                               {line ? line.who : tr("who.visitor")}
                             </button>
                             {th.ticket?.sender_note && (
@@ -599,7 +610,7 @@ export function SupportScreen() {
                 </table>
               </div>
 
-              <div className="sp-split" aria-live="polite">
+              <div className="sp-split" ref={threadRef} aria-live="polite">
                 <div className="sp-thread-view">
                   {selected && (
                     <p className="sp-via">
@@ -736,6 +747,9 @@ export function SupportScreen() {
                               type="button"
                               className="prop-btn"
                               disabled={s.busy || typed.trim() === ""}
+                              aria-describedby={
+                                typed.trim() === "" ? `sp-first-${ticket.id}` : undefined
+                              }
                               onClick={() =>
                                 void act(
                                   {
@@ -767,7 +781,12 @@ export function SupportScreen() {
                               {tr("ticket.close")}
                             </button>
                           </div>
-                          <p className="sp-fine">{tr("ticket.sendsNothing")}</p>
+                          <p className="sp-fine">
+                            {typed.trim() === "" && (
+                              <span id={`sp-first-${ticket.id}`}>{tr("ticket.proposeFirst")} </span>
+                            )}
+                            {tr("ticket.sendsNothing")}
+                          </p>
                         </>
                       ) : (
                         ticket.answer && (
@@ -891,10 +910,15 @@ export function SupportScreen() {
                   <button
                     className="prop-btn"
                     disabled={s.busy || s.question.trim() === "" || s.answer.trim() === ""}
+                    aria-describedby="sp-propose-note"
                   >
                     {tr("answers.propose")}
                   </button>
-                  <span className="sp-fine">{tr("answers.queueFirst")}</span>
+                  <span className="sp-fine" id="sp-propose-note">
+                    {s.question.trim() === "" || s.answer.trim() === ""
+                      ? tr("answers.fillFirst")
+                      : tr("answers.queueFirst")}
+                  </span>
                 </div>
               </form>
             )}

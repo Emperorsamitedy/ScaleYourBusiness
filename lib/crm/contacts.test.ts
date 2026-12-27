@@ -193,6 +193,24 @@ describe("consent posture reads the intake's answer shape", () => {
     expect(await outboundPosture(s.profile_id)).toBe("caution");
   });
 
+  it("own words are none of the answers: unknown, never read as some consent", async () => {
+    const s = await fresh();
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      s.profile_id,
+      createField<{ code: string; label_raw: string }>({
+        id: fieldId("customers.marketing_consent_status"),
+        value: { code: "other", label_raw: "nobody asked them" },
+        status: "answered",
+        confidence: confidence(0.75),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+    expect(await outboundPosture(s.profile_id)).toBe("unknown");
+  });
+
   it("reads an intake-written {code} answer, not only a bare string", async () => {
     const s = await fresh();
     const at = isoDateTime(new Date().toISOString());

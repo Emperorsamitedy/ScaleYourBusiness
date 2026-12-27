@@ -19,7 +19,9 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import { fieldId } from "../core/ids";
+import { isConfirmed } from "../core/source-ref";
 import { isoDateTime } from "../core/iso";
+import { ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import { toDecimalString } from "../core/money";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -43,10 +45,12 @@ import {
 } from "./basis";
 import type { EntityFieldSpec } from "./entities";
 import { fieldsAsAsked, loadEntityFields, setOfferKind, writeEntityRows } from "./entities";
+import { noteNotSure } from "./look-up/store";
 import { ENTITY_KEY } from "./record-view";
 import type { RecordsView } from "./service";
 import {
   IntakeError,
+  alsoSaid,
   suggestedNote,
   followCountry,
   getIntakeState,
@@ -92,9 +96,10 @@ function notNewer(o: Opened, keys: readonly string[], shown: Shown | undefined):
   }
 }
 
-/** The codes a stored choice holds. */
+/** The codes a stored choice holds; the person's own words are no option's code. */
 const codesIn = (value: unknown): string[] =>
   (Array.isArray(value) ? value : [value]).flatMap((v) => {
+    if (ownWordsIn(v) !== null) return [];
     const code = (v as { code?: unknown } | null)?.code;
     return typeof code === "string" ? [code] : [];
   });
@@ -106,13 +111,16 @@ function withChosen(spec: InputSpec, values: readonly unknown[]): InputSpec {
 }
 
 /** A stored value as an answer is sent. */
-function wireOf(type: InputSpec["type"], value: unknown): unknown {
+export function wireOf(type: InputSpec["type"], value: unknown): unknown {
   if (type === "money") {
     const m = value as Money;
     return { amount_major: toDecimalString(m), currency: m.currency };
   }
-  if (type === "single_select") return codesIn(value)[0] ?? null;
-  if (type === "multi_select") return codesIn(value);
+  if (type === "single_select") return ownWordsIn(value) ? value : (codesIn(value)[0] ?? null);
+  if (type === "multi_select") {
+    const own = (Array.isArray(value) ? (value as unknown[]) : []).filter((v) => ownWordsIn(v));
+    return [...codesIn(value), ...own];
+  }
   return value;
 }
 
@@ -139,7 +147,9 @@ async function open(profileId: string, key: string, locale: AppLocale): Promise<
   ]);
   const current = view.rows.find((r) => r.field_key === key);
   const said = current ? displaySourceKind(current.source) : "";
-  if (!current || (said !== "owner_input" && said !== "conversation")) throw gone(key);
+  // What Lex worked out and they said yes to is their answer too, so they can take it back.
+  const theirs = said === "owner_input" || said === "conversation" || isConfirmed(current?.source);
+  if (!current || !theirs) throw gone(key);
 
   const [, prefix, rowId, field] = ENTITY_KEY.exec(key) ?? [];
   const lists = rowLists(applicable, view);
@@ -303,7 +313,9 @@ export async function changeAnswer(
 ): Promise<IntakeState> {
   const o = await open(profileId, key, from.locale ?? "en");
   const { question, spec, list } = o;
-  if (action.kind === "skip" || action.kind === "reopen" || o.row) throw gone(key);
+  if (action.kind === "skip" || action.kind === "reopen" || action.kind === "look_up" || o.row) {
+    throw gone(key);
+  }
   const rows = list?.ids ?? [];
   if (rows.length > 0 && (action.kind !== "none" || !rowsComeOff(question.writes_to))) {
     throw gone(key);
@@ -311,7 +323,10 @@ export async function changeAnswer(
   const options = await optionsFor(profileId, spec, o.words, question.id);
   const now = o.view.byKey.get(key)!;
   const next = settle(spec, action, options, o.currency, now.status, suggestedNote(spec, action));
+  // "Not sure" chosen once more is a choice of its own, and counted (lib/intake/look-up).
+  const notSure = next.status === "unknown";
   const same =
+    !notSure &&
     next.status === now.status &&
     isDeepStrictEqual(next.value, now.value) &&
     (next.basis === "estimate") === wasEstimate(o, key);
@@ -321,11 +336,13 @@ export async function changeAnswer(
       status: next.status,
       value: next.value,
       confidence: ownerConfidence(next.status, next.basis),
-      note: noted(next.note),
+      note: notSure && now.status === "unknown" ? next.note : noted(next.note),
     });
+    if (notSure) await noteNotSure(profileId, question);
     // Rows an earlier answer named go too: none of them comes back when this one changes.
     if (rowsComeOff(key))
       await takeRowsOff(profileId, o.view, key, rowsOfList(key, o.view.entities));
+    await alsoSaid(profileId, question, next, now.value);
     if (key === "legal.country" && next.status === "answered") {
       await followCountry(accountId, next.value, o.currency);
     }

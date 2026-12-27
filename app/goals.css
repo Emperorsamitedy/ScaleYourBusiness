@@ -325,6 +325,10 @@
     justify-content: flex-start;
     text-align: left;
   }
+  /* 40px to a thumb; padding on a word in a line moves nothing. */
+  .gl-card .cs-meta a {
+    padding-block: 12px;
+  }
   .gl-stats {
     gap: 8px 15px;
   }
@@ -494,20 +498,13 @@
   stroke: var(--sheet-ink);
   stroke-dasharray: 5 4;
 }
-.gl-tag-target {
-  fill: var(--paper);
-  stroke: var(--sheet-ink);
-}
-.gl-tag-now {
-  fill: var(--ok);
-}
 .gl-tag-text {
   fill: var(--sheet-ink);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .gl-tag-text.now {
-  fill: #f2f7f4;
+  fill: var(--ok);
   font-weight: 650;
 }
 .gl-set line {

@@ -39,6 +39,7 @@ import "@/app/intake.css";
 import { AreaTiles } from "./AreaTiles";
 import { DoneCard } from "./DoneCard";
 import { FactCard } from "./FactCard";
+import { FoundAnswer, decideFoundAnswer } from "./FoundAnswer";
 import { KeepAccess } from "./KeepAccess";
 import { ClosingLeftover } from "./LeftoverPanel";
 import { LiveReading, Readiness } from "./LiveReading";
@@ -543,7 +544,9 @@ export function IntakeStage({
     [steer],
   );
 
-  const question = state?.question ?? null;
+  /** What Lex found waits for a yes or a no before anything else is asked. */
+  const check = state?.check ?? null;
+  const question = check ? null : (state?.question ?? null);
 
   // Every question arrival starts a hesitation clock (P0-87).
   useEffect(() => {
@@ -567,7 +570,7 @@ export function IntakeStage({
     (action: AnswerAction): void => {
       if (phase !== "answering" || !question) return;
       const kind =
-        action.kind === "unknown"
+        action.kind === "unknown" || action.kind === "look_up"
           ? "marked_unknown"
           : action.kind === "skip"
             ? "skipped"
@@ -790,14 +793,36 @@ export function IntakeStage({
             />
           )}
           {viewing && <FactCard key={viewing.key} fact={viewing} onClose={leaveFact} />}
-          {!changing && !viewing && state?.done && state.readout && (
+          {!changing && !viewing && check && (
+            <article className="ix-q sheet ix-done" aria-labelledby={`found-${check.id}`}>
+              <FoundAnswer
+                key={check.id}
+                check={check}
+                look="interview"
+                onDecide={async (choice) => {
+                  const out = await decideFoundAnswer(check.id, choice, {
+                    section: focusSection,
+                    again: again.current,
+                  });
+                  if ("problem" in out) {
+                    // What it rested on changed: the interview as it stands now.
+                    if (out.problem === "moved") await steer({}, focusSection);
+                    return out.problem;
+                  }
+                  adopt(out.state, focusSection);
+                  return null;
+                }}
+              />
+            </article>
+          )}
+          {!changing && !viewing && !check && state?.done && state.readout && (
             <DoneCard
               readout={state.readout}
               signedIn={signedIn}
               onAnswer={() => void steer({ again: "start" }, null)}
             />
           )}
-          {state?.done && (
+          {!check && state?.done && (
             <ClosingLeftover onChanged={() => void steer({}, null)} onAsk={askQuestion} />
           )}
           {!state?.done && question && (

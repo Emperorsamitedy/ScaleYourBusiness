@@ -114,6 +114,7 @@ export function RecordSheet({
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const t = useTranslations("intake.record");
+  const lookUp = useTranslations("lookUp.state");
   const { tr, locale } = useIntakeWords();
   const fig = (chunks: ReactNode) => <span className="fig">{chunks}</span>;
   const name = areaName(area.section, tr);
@@ -173,9 +174,9 @@ export function RecordSheet({
                   <span className="ix-rec-end">
                     <span
                       className={value.figure ? "ix-rec-val fig" : "ix-rec-val"}
-                      title={value.full}
+                      title={fact.with_lex ? undefined : value.full}
                     >
-                      {value.text}
+                      {fact.with_lex ? lookUp(fact.with_lex) : value.text}
                     </span>
                     {(basis !== null || isFlagged) && (
                       <span className="ix-rec-basis">

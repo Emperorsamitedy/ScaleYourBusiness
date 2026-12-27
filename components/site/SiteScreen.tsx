@@ -33,6 +33,7 @@ import { intlTag } from "../../lib/i18n/locales";
 import { InPlaceDecision } from "../chat/InPlaceDecision";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Retry } from "../sheet/Retry";
 import { ToolIntro } from "../grow/ToolIntro";
 import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -106,6 +107,7 @@ export interface MeasuredAudit {
 
 type State =
   | { phase: "loading" }
+  | { phase: "failed" }
   | { phase: "signedout" }
   | {
       phase: "ready";
@@ -147,7 +149,7 @@ export function Glance({
   measured: SiteAuditView | null;
   audit: SiteAudit | null;
   pending: SiteProposal[];
-  onOpen: (id: string) => void;
+  onOpen: (tab: Tab) => void;
   tr: Tr;
   locale: AppLocale;
 }) {
@@ -161,10 +163,24 @@ export function Glance({
   // The page's heading may already name the day of the older words check:
   // then these two are "not measured", never "not checked yet" under it.
   const unread = tr(audit ? "glance.noSpeed" : "glance.notMeasured");
+  // Every tile that has something behind it opens it, wherever it is pressed
+  // (.st-tile-go covers its tile); one with nothing read yet has no button.
+  const go = (lab: string, tab: Tab, look = " quiet") => (
+    <button
+      type="button"
+      className={`prop-btn${look} st-tile-go`}
+      aria-describedby={lab}
+      onClick={() => onOpen(tab)}
+    >
+      {tr("glance.open")}
+    </button>
+  );
   return (
     <section className="st-glance" aria-label={tr("glance.label")}>
       <article className="st-tile">
-        <p className="st-tile-lab">{tr("glance.speed")}</p>
+        <p className="st-tile-lab" id="st-lab-speed">
+          {tr("glance.speed")}
+        </p>
         {!measured ? (
           <>
             <p className="st-tile-big">{unread}</p>
@@ -199,9 +215,12 @@ export function Glance({
             <p className="st-tile-big good">{tr("glance.fast")}</p>
           </>
         )}
+        {measured && go("st-lab-speed", { kind: "measured" })}
       </article>
       <article className="st-tile">
-        <p className="st-tile-lab">{tr("glance.path")}</p>
+        <p className="st-tile-lab" id="st-lab-path">
+          {tr("glance.path")}
+        </p>
         {!measured ? (
           <>
             <p className="st-tile-big">{unread}</p>
@@ -221,27 +240,31 @@ export function Glance({
                 ? tr("glance.pathUnknown")
                 : tr("glance.clicks", { count: measured.path.clicks })}
             </p>
+            {go("st-lab-path", { kind: "measured" })}
           </>
         )}
       </article>
       {audit && (
         <article className="st-tile">
-          <p className="st-tile-lab">{tr("glance.look")}</p>
+          <p className="st-tile-lab" id="st-lab-look">
+            {tr("glance.look")}
+          </p>
           <p className={`st-tile-big${missing.length > 0 ? " warn" : " good"}`}>
             {tr("glance.shownOf", { shown: shown.length, total: audit.notes.length })}
           </p>
           {missing.length > 0 && (
             <p>{tr("glance.missing", { list: missing.map((n) => n.label).join(", ") })}</p>
           )}
+          {go("st-lab-look", { kind: "audit" })}
         </article>
       )}
       {first && (
         <article className="st-tile due">
-          <p className="st-tile-lab">{tr("glance.waiting")}</p>
+          <p className="st-tile-lab" id="st-lab-waiting">
+            {tr("glance.waiting")}
+          </p>
           <p className="st-tile-big">{tr("glance.changes", { count: pending.length })}</p>
-          <button type="button" className="prop-btn st-tile-go" onClick={() => onOpen(first.id)}>
-            {tr("glance.open")}
-          </button>
+          {go("st-lab-waiting", { kind: "change", id: first.id }, "")}
         </article>
       )}
     </section>
@@ -276,6 +299,7 @@ export function SiteScreen({
   measured?: MeasuredAudit;
 }) {
   const { tr, locale } = useTr("site");
+  const common = useTr("common").tr;
   const rich = useTranslations("site");
   const [state, setState] = useState<State>({ phase: "loading" });
 
@@ -314,10 +338,18 @@ export function SiteScreen({
   };
 
   const load = useCallback(async () => {
-    const [res, stored] = await Promise.all([fetch("/api/site"), storedAudit()]);
+    const [res, stored] = await Promise.all([fetch("/api/site").catch(() => null), storedAudit()]);
     if (stored) setRead((cur) => newestAudit(cur, stored));
-    if (res.status === 401) return setState({ phase: "signedout" });
-    const j = (await res.json()) as { proposals: SiteProposal[] };
+    if (res?.status === 401) return setState({ phase: "signedout" });
+    const j = res?.ok
+      ? ((await res.json().catch(() => null)) as { proposals: SiteProposal[] } | null)
+      : null;
+    // A re-read that failed leaves what is on screen; a first read says so.
+    if (!j) {
+      return setState((cur) =>
+        cur.phase === "ready" ? { ...cur, busy: false } : { phase: "failed" },
+      );
+    }
     setState((cur) => ({
       phase: "ready",
       proposals: j.proposals,
@@ -342,6 +374,14 @@ export function SiteScreen({
       </main>
     );
   }
+  if (state.phase === "failed") {
+    return (
+      <main className="screen st-screen">
+        <PageHead title={common("unreachable")} />
+        <Retry onRetry={() => void load()} />
+      </main>
+    );
+  }
   if (state.phase === "signedout") {
     return (
       <main className="auth-stage">
@@ -363,6 +403,16 @@ export function SiteScreen({
   }
 
   const s = state;
+  // A tile's button always takes the person to what it names: its tab may be
+  // the open one already, and on a phone it stands below the screen.
+  const openFromTile = (next: Tab) => {
+    setState({ ...s, tab: next });
+    requestAnimationFrame(() => {
+      const panel = document.getElementById("st-panel");
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView({ block: "start" });
+    });
+  };
   const post = async (payload: Record<string, unknown>, done: string) => {
     setState({ ...s, busy: true, notice: null });
     const res = await fetch("/api/site", {
@@ -471,7 +521,7 @@ export function SiteScreen({
         measured={last}
         audit={audit}
         pending={ordered.filter((p) => p.status === "pending")}
-        onOpen={(id) => setState({ ...s, tab: { kind: "change", id } })}
+        onOpen={openFromTile}
         tr={tr}
         locale={locale}
       />
@@ -499,7 +549,7 @@ export function SiteScreen({
         ))}
       </div>
 
-      <div id="st-panel" role="tabpanel">
+      <div id="st-panel" role="tabpanel" tabIndex={-1}>
         {current && (
           <ChangeSheet p={current} s={s} setState={setState} post={post} tr={tr} locale={locale} />
         )}
@@ -657,9 +707,9 @@ function ChangeSheet({
           </h2>
         </div>
         <div className="cs-meta st-flags">
-          <span className={`word boxed ${tone}`}>{tr(`status.${p.status}`)}</span>
+          <span className={`word ${tone}`}>{tr(`status.${p.status}`)}</span>
           {p.execution?.status === "undone" && (
-            <span className="word boxed low">
+            <span className="word low">
               {p.execution.undone_by ? tr("change.undoneByYou") : tr("change.autoRolledBack")}
             </span>
           )}

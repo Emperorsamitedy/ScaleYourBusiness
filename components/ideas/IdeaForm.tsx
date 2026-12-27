@@ -6,7 +6,7 @@
 // don't know" is a real answer for the customers (rule 5).
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { shownCurrency } from "../../lib/fx/shown";
 import type { IdeaAnswers, IdeaResult } from "../../lib/ideas/check";
 import { ShareLink } from "../ladder/ShareLink";
@@ -83,6 +83,9 @@ export function IdeaForm(p: IdeaFormProps) {
   const [text, setText] = useState("");
   const [reading, setReading] = useState(false);
   const [readNote, setReadNote] = useState<string | null>(null);
+  // Pressed before there is enough to read: the field takes the cursor and a line says what it needs.
+  const [tooShort, setTooShort] = useState(false);
+  const describeBox = useRef<HTMLTextAreaElement>(null);
   const [fromText, setFromText] = useState<ReadonlySet<Key>>(new Set());
   // Gap 8: after a read, what is still missing — asked for in the next round.
   const [missing, setMissing] = useState<readonly Key[]>([]);
@@ -106,6 +109,13 @@ export function IdeaForm(p: IdeaFormProps) {
   };
 
   async function readDescription() {
+    // A follow-up's answer may be a few words; the line under the button already says what is missing.
+    if (text.trim().length < (missing.length > 0 ? 3 : 20)) {
+      setTooShort(missing.length === 0);
+      describeBox.current?.focus();
+      return;
+    }
+    setTooShort(false);
     setReading(true);
     setReadNote(null);
     try {
@@ -265,10 +275,14 @@ export function IdeaForm(p: IdeaFormProps) {
         <label className="entry-q">
           <span>{tr("describe.label")}</span>
           <textarea
+            ref={describeBox}
             rows={4}
             maxLength={2000}
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setText(e.target.value);
+              setTooShort(false);
+            }}
             placeholder={tr(
               missing.length > 0 ? "describe.followPlaceholder" : "describe.placeholder",
             )}
@@ -277,16 +291,16 @@ export function IdeaForm(p: IdeaFormProps) {
         <button
           type="button"
           className="ghost"
-          disabled={reading || text.trim().length < (missing.length > 0 ? 3 : 20)}
+          disabled={reading}
           onClick={() => void readDescription()}
         >
           {reading
             ? tr("describe.working")
             : tr(missing.length > 0 ? "describe.followButton" : "describe.button")}
         </button>
-        {readNote && (
+        {(tooShort || readNote) && (
           <p className="auth-copy idea-note" role="status">
-            {readNote}
+            {tooShort ? tr("describe.short") : readNote}
           </p>
         )}
       </section>

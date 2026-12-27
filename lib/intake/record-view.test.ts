@@ -84,6 +84,34 @@ describe("a field of a saved row left without a value (TASKS-TEDI 46)", () => {
   });
 });
 
+describe("a question handed to Lex (TASKS-TEDI 101)", () => {
+  const rows = [
+    row({ field_key: "a.b", status: "unknown", value: null }),
+    row({ field_key: "c.d", status: "unknown", value: null }),
+  ];
+  const at = (standing: "looking" | "given_up" | "back") => {
+    const lookUps = new Map([["a.b", standing]]);
+    const listed = listFacts({ ...input(rows), lookUps });
+    return [listed.find((f) => f.key === "a.b")!.with_lex, buildRecord(listed, lookUps).not_known];
+  };
+
+  it("says Lex looks or found nothing, and is no not known of theirs", () => {
+    expect(at("looking")).toEqual(["looking", 1]);
+    expect(at("given_up")).toEqual(["not_found", 1]);
+  });
+  it("never says Lex found nothing where Lex doesn't look", () => {
+    const lookUps = new Map([["a.b", "given_up" as const]]);
+    const listed = listFacts({ ...input(rows), lookUps, neverLooked: new Set(["a.b"]) });
+    expect(listed.every((f) => f.with_lex === undefined)).toBe(true);
+  });
+  it("says neither while it is asked again, nor for one never handed over", () => {
+    expect(at("back")).toEqual([undefined, 1]);
+    const listed = listFacts(input(rows));
+    expect(listed.every((f) => f.with_lex === undefined)).toBe(true);
+    expect(buildRecord(listed).not_known).toBe(2);
+  });
+});
+
 describe("the record sheet", () => {
   it("marks a worked-out value the person said yes to, and no other", () => {
     const source = { kind: "inferred", derived_from: ["identity.team_size"], method: "m" };

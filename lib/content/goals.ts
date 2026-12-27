@@ -23,7 +23,7 @@ import type { SourceRef } from "../core/source-ref";
 import { readCurrentField, writeField } from "../profile/field-store";
 import type { StoredRecommendation } from "../report/service";
 import { vocabularyCodes } from "../vocab/validate";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 
 export class GoalError extends Error {
   readonly status: number;
@@ -67,7 +67,7 @@ export async function listGoals(profileId: string): Promise<GoalView[]> {
     for (const attr of ATTRS) {
       const field = await readCurrentField<unknown>(profileId, `goals.${row.id}.${attr}`);
       // horizon and area are single-selects: the intake stores {code}.
-      const v = field ? enumCode(field.value) : null;
+      const v = field ? (ownWordsIn(field.value) ?? enumCode(field.value)) : null;
       if (v !== null) view[attr] = v;
     }
     views.push(view);

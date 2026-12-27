@@ -21,7 +21,21 @@
       "close": "Bezárás",
       "arithmetic": "A számítás"
     },
-    "close": "Bezárás"
+    "close": "Bezárás",
+    "needs": {
+      "line": "Még hiányzik: {list}.",
+      "amount": "az összeg",
+      "iban": "az IBAN",
+      "reference": "a közlemény",
+      "name": "a név",
+      "deal": "az üzlet",
+      "who": "a cég vagy egy kapcsolattartó",
+      "file": "a fájl",
+      "agreed": "a hozzájárulás módja",
+      "email": "az e-mail-cím",
+      "address": "a szállítási cím",
+      "item": "egy tétel"
+    }
   },
   "nav": {
     "label": "Főmenü",
@@ -368,6 +382,7 @@
       "yes": "Igen",
       "no": "Nem",
       "unknown": "Nem vagyok biztos benne",
+      "lookUp": "Nézzen utána Lex",
       "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget.",
       "emptySkip": "Válaszoljon, vagy a továbblépéshez válassza a „Most kihagyom” lehetőséget.",
       "explain": "Mit jelent ez a kérdés?",
@@ -480,6 +495,18 @@
       "unread": "Az egyik sorban van valami, amit nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Tovább gombot.",
       "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán.",
       "unreadSave": "Az egyik sorban van valami, amit nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Mentés gombot."
+    },
+    "own": {
+      "placeholder": "Vagy írja be a saját válaszát",
+      "choose": "Saját válasz beírása",
+      "keep": "Maradjon, ahogy írtam",
+      "readPart": "Abból, amit írt, ezt jelöltem be: {value}. A saját szavai is megmaradnak.",
+      "yesOrNo": "Nem derült ki, hogy ez igen vagy nem. Írja be az egyiket, vagy válasszon fent.",
+      "notListed": "Ezt nem találom a listán. Válasszon belőle, vagy nyomja meg ezt: „{leave}”.",
+      "tooLong": "Ez túl hosszú. Legfeljebb {limit} karakter lehet.",
+      "unread": "Ezt most nem tudom elolvasni. Válasszon fent, vagy nyomja meg újra ezt: „{next}”, és megmaradnak a saját szavai.",
+      "unreadAgain": "Ezt most nem tudom elolvasni. Válasszon fent, vagy próbálja újra ezzel: „{next}”.",
+      "unreadRow": "Ezt most nem tudtam elolvasni, ezért a saját szavai maradnak. A listából is választhat."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -689,6 +716,7 @@
       "invalid_date": "ez nem létező dátum",
       "needs_day": "ehhez a nap is kell",
       "unknown_option": "ez a lehetőség nem szerepel a listán",
+      "words_too_long": "legfeljebb {limit} karakter fér ide",
       "not_parseable": "ehhez a válaszhoz külön űrlap tartozik",
       "needs_answer": "erre a kérdésre válaszolni kell",
       "reason_needed": "a válasz módosításához indoklás szükséges",
@@ -1819,7 +1847,8 @@
       "need": "Előbb válasszon indokot. A döntésével együtt megőrizzük.",
       "foot": "Ha elutasítja, semmi sem fut és semmi sem változik. Rögzítem az indokával együtt.",
       "record": "Az elutasítás rögzítése",
-      "recordAll": "Az elutasítás rögzítése ({count})"
+      "recordAll": "Az elutasítás rögzítése ({count})",
+      "first": "Előbb válasszon vagy írjon egy indokot."
     },
     "chip": {
       "wrongData": "Hibás adatok",
@@ -1838,7 +1867,8 @@
       "placeholder": "pl. csak a tavalyi ügyfelek, és kedvezmény nélkül.",
       "need": "Előbb írja le, mi változzon. A szavait megőrizzük a nyilvántartásban.",
       "foot": "Ez se nem igen, se nem nem, így semmi sem fut. A szavait az Ön nevével rögzítjük. Új változatot magamtól még nem tudok írni.",
-      "record": "A kérés rögzítése"
+      "record": "A kérés rögzítése",
+      "first": "Előbb írja le, mi változzon."
     },
     "change": {
       "none": "Ez a javaslat nem ad meg előtte-utána állapotot. A változás: „{summary}”.",
@@ -2411,6 +2441,22 @@
       "platforms": "Platformok",
       "readOnly": "A ScaleX ezeket a platformokat csak olvassa. A közzétételhez és a módosításhoz külön engedély kell."
     },
+    "raise": {
+      "title": "További hozzáférés megadása",
+      "allow": "Engedélyezés",
+      "added": "{label}: most már további hozzáférést is adhat.",
+      "does": {
+        "meta_ads": "Hirdetések létrehozása, szüneteltetése, keretek módosítása",
+        "meta_publish": "Bejegyzések közzététele",
+        "instagram_publish": "Bejegyzések közzététele",
+        "tiktok_publish": "Videók közzététele",
+        "tiktok_ads": "Kampányok szüneteltetése, keretek módosítása",
+        "shopify_write": "Csomagok létrehozása, árak csökkentése, oldalak szövegének módosítása",
+        "google_business_reviews": "Válasz az értékelésekre, nyitvatartás módosítása",
+        "google_ads": "Kampányok szüneteltetése, keretek módosítása",
+        "email_campaign": "Kampány-e-mailek küldése"
+      }
+    },
     "settings": {
       "access": "hozzáférés",
       "readOnly": "csak olvasható",
@@ -2977,7 +3023,11 @@
         "standard_access": "standard hozzáférés: óránként nagyjából {base} + {perAd} × aktív hirdetések számú hívás ezen a hirdetési fiókon",
         "note": "A Meta szintenként korlátozza, hány hívást indíthat a ScaleX óránként ezen a hirdetési fiókon. Ez egy vállalkozásnak elég, egy egész ügyfélkörnek nem. Amikor a Meta szerint a korlátból már {share} elfogyott, a ScaleX megvárja a következő futást. A magasabb korlátokhoz a Meta felülvizsgálata kell, amelyet a ScaleX akkor kér, amikor {days, plural, one {# nap} other {# nap}} alatt már {calls, plural, one {# sikeres hívás} other {# sikeres hívás}} gyűlt össze."
       },
-      "onRecord": "A rögzített szöveg, angolul"
+      "onRecord": "A rögzített szöveg, angolul",
+      "given": "Engedélyezve",
+      "none": "Még semmi sincs engedélyezve",
+      "rest": "További platformok ({count})",
+      "earlier": "Ez az engedély a mostaninál kevesebbre szól. A többihez válassza le, majd adja meg újra."
     },
     "email": {
       "aria": "Kampány-e-mail",
@@ -3084,7 +3134,8 @@
         "google_refused": "A Google elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
         "internal": "Nálunk történt hiba. Semmi sem lett összekapcsolva.",
         "generic": "A Google-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
-      }
+      },
+      "earlier": "Ez az engedély csak olvasásra szól. A válaszokhoz és a nyitvatartáshoz vonja vissza, majd kapcsolja össze újra."
     },
     "import": {
       "unreachable": "Nem értem el a szervert. Próbálja újra.",
@@ -5099,7 +5150,8 @@
       "filing": "Hozzáadás…",
       "file": "Értékelés mentése",
       "open": "Értékelés hozzáadása",
-      "close": "Bezárás"
+      "close": "Bezárás",
+      "starsFirst": "Előbb válassza ki a csillagokat."
     },
     "screen": {
       "ourSide": "Nálunk történt hiba.",
@@ -7157,7 +7209,8 @@
       "close": "Lezárás",
       "sendsNothing": "A megválaszoltként jelölés semmit sem küld el. Az ügyfélhez csak egy fenti, jóváhagyott válasz jut el.",
       "youSaid": "Ön ezt mondta: {answer}",
-      "handed": "átadva Önnek · {reason}"
+      "handed": "átadva Önnek · {reason}",
+      "proposeFirst": "Ha válaszként javasolná, előbb írja be, mit mondott nekik."
     },
     "conv": {
       "waiting": "Önre vár",
@@ -7218,7 +7271,8 @@
       "empty": "Még nincsenek válaszok. Amíg nem ad jóváhagyást néhányra, az asszisztens azt mondja, hogy nem tudja, és a kérdést Önnek adja át.",
       "retiredLabel": "Már nem használt",
       "fromFacts": "Válaszok javaslata a tényeimből",
-      "cluster": "Az ügyfelek kérdéseinek csoportosítása"
+      "cluster": "Az ügyfelek kérdéseinek csoportosítása",
+      "fillFirst": "Előbb töltse ki a kérdést és a választ."
     },
     "entry": {
       "from": "forrás: {sources}",
@@ -11777,6 +11831,7 @@
     "intro": "Az első hónapban a ScaleX csak figyel. Semmin sem változtat.",
     "toStart": "Kezdés: {tier}",
     "chooseYear": "Éves fizetés",
+    "chooseYearFor": "Éves fizetés: {tier}",
     "roleWatch": "Megmutatja, mi a teendő",
     "roleAct": "Elvégzi, amit jóváhagy",
     "roleAutonomous": "Önállóan cselekszik, az Ön korlátain belül",
@@ -13028,5 +13083,37 @@
     "donePutBack": "A kérdés visszakerült.",
     "moved": "Közben változtak a válaszai. Most így áll a helyzet.",
     "failed": "Ez most nem sikerült. Kérem, próbálja újra."
+  },
+  "lookUp": {
+    "heading": "Ezt találta Lex",
+    "yes": "Igen, ez így van",
+    "no": "Nem",
+    "see": "Megnézem",
+    "open": "Oldal megnyitása",
+    "state": {
+      "looking": "Lex utánanéz",
+      "not_found": "Lex nem találta meg"
+    },
+    "from": {
+      "page": "Itt található: {site}",
+      "measured": "Mérte: {provider}",
+      "most_sold": "Ebből ad el a legtöbbet, a számai szerint",
+      "best_margin": "Ezen a legnagyobb az árrés, a számai szerint",
+      "earns_most": "Ez hozza a legtöbbet, a számai szerint",
+      "kept": "Az áraiból és költségeiből",
+      "team": "A csapata létszámából"
+    },
+    "figure": {
+      "units": "{name}: havi {count} eladás",
+      "percent": "{name}: {share}",
+      "monthly": "{name}: havi {amount}"
+    },
+    "again": {
+      "rough": "Egy hozzávetőleges válasz is elég.",
+      "words": "Néhány szó is elég.",
+      "list": "Kezdésnek egy is elég.",
+      "closest": "Válassza azt, amelyik a leginkább illik.",
+      "guess": "Elég, ha megtippeli."
+    }
   }
 }

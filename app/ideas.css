@@ -33,6 +33,13 @@
 .idea-check input {
   min-height: auto;
 }
+@media (max-width: 719px) {
+  .idea-check label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
 /* I-12: an answer read from the description, until the person touches it */
 .idea-from {
   color: var(--mut);

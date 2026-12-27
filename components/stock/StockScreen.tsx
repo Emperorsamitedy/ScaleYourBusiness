@@ -39,6 +39,7 @@ import { StockHistoryChart } from "../charts/StockHistoryChart";
 import { fullStop, listSep } from "../../lib/i18n/punctuation";
 import { DraftForm, Orders } from "./PurchaseOrders";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -171,7 +172,10 @@ function OrderCard({
           : undefined
       }
     >
-      {po?.held && <p className="st-copy">{po.held}</p>}
+      {/* With an order to ask for, its own button says why it is off. */}
+      {po?.held && (warned.length === 0 || po.drafts.length === 0) && (
+        <p className="st-copy">{po.held}</p>
+      )}
       {warned.length > 0 && (
         <div className={(po?.drafts.length ?? 0) > 0 ? "st-order" : undefined}>
           <div>
@@ -714,9 +718,17 @@ function ImportCard({ onDone }: { onDone: () => void }) {
             </option>
           </select>
         </label>
-        <button type="button" className="act" disabled={busy || csv.trim() === ""} onClick={submit}>
-          {busy ? tr("import.importing") : tr("import.button")}
-        </button>
+        <div className="needs-row">
+          <button
+            type="button"
+            className="act"
+            disabled={busy || csv.trim() === ""}
+            onClick={submit}
+          >
+            {busy ? tr("import.importing") : tr("import.button")}
+          </button>
+          <Needs of={[csv.trim() === "" && "file"]} />
+        </div>
       </div>
       {busy && (
         <p className="st-copy live">

@@ -11,11 +11,13 @@ import { readFormFigure, typedDecimal } from "@/lib/intake/amount-input";
 import { estimatedCell, gapCell, readCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
+import { MAX_OWN_WORDS, ownWordsIn, tidyWords } from "@/lib/core/enum-value";
+import { ownAnswer, plainly, saysAnything } from "@/lib/intake/own-answer";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion, StoredRow } from "@/lib/intake/types";
 import { Explain } from "../Explain";
 import type { Filled } from "../understand";
-import { filledFrom, understand } from "../understand";
+import { filledFrom, ownReadFrom, understand } from "../understand";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
 import { ReadBack } from "./ReadBack";
@@ -51,6 +53,19 @@ const currencyKey = (fieldKey: string): string => `${fieldKey}\u0000currency`;
 
 /** Where a row keeps the reading of a hedged figure ("about 40"), while the box still holds it. */
 const estimateKey = (fieldKey: string): string => `${fieldKey}\u0000estimate`;
+
+/**
+ * A choice's own words, as its cell holds them (TASKS-TEDI 100): typed and not
+ * read yet, or kept as they are because no option says them.
+ */
+const TYPED = "\u0000own:";
+const KEPT = "\u0000kept:";
+/** Pure: the words of a cell, and whether they are settled; null for a code. */
+export function ownCell(raw: unknown): { words: string; kept: boolean } | null {
+  if (typeof raw !== "string") return null;
+  if (raw.startsWith(KEPT)) return { words: raw.slice(KEPT.length), kept: true };
+  return raw.startsWith(TYPED) ? { words: raw.slice(TYPED.length), kept: false } : null;
+}
 
 /** The amount's currency, picked beside the box; the reporting currency first. */
 function CurrencyPick({
@@ -122,9 +137,23 @@ export function figureWire(
   return estimatedCell(wire, row[estimateKey(field.key)] === raw);
 }
 
-/** Build the wire value for one sub-field from its raw input state (a figure: cellDecimal). */
-function wireOf(field: EntityField, raw: string | boolean | string[]): unknown {
-  if (raw === "" || raw === undefined || (Array.isArray(raw) && raw.length === 0)) return undefined;
+/**
+ * Build the wire value for one sub-field from its raw input state (a figure:
+ * cellDecimal). Null while a choice's own words are still to be read.
+ */
+export function wireOf(
+  field: Pick<EntityField, "input_type">,
+  raw: string | boolean | string[],
+): unknown {
+  const own = ownCell(raw);
+  if (own) return tidyWords(own.words) === "" ? undefined : own.kept ? ownAnswer(own.words) : null;
+  if (Array.isArray(raw)) {
+    const parts = raw
+      .map((c) => (ownCell(c) ? wireOf(field, c) : c))
+      .filter((c) => c !== undefined);
+    return parts.length === 0 ? undefined : parts.includes(null) ? null : parts;
+  }
+  if (raw === "" || raw === undefined) return undefined;
   return field.input_type === "boolean" ? raw === true || raw === "yes" : raw;
 }
 
@@ -147,7 +176,11 @@ export function cellsOf(row: StoredRow, fields: readonly EntityField[], locale: 
     } else if (f.input_type === "number") {
       cells[f.key] = typedDecimal(String(wire), locale);
     } else {
-      cells[f.key] = wire as Cells[string];
+      const cell = (w: unknown) => {
+        const own = ownWordsIn(w);
+        return own === null ? w : `${KEPT}${own}`;
+      };
+      cells[f.key] = (Array.isArray(wire) ? wire.map(cell) : cell(wire)) as Cells[string];
     }
     if (estimate) cells[estimateKey(f.key)] = cells[f.key]!;
   }
@@ -237,12 +270,12 @@ function SubFieldBox({
     }
   };
   switch (field.input_type) {
-    case "single_select":
-      return (
+    case "single_select": {
+      const select = (
         <select
           className="ix-input ix-select"
           aria-label={field.prompt}
-          value={typeof value === "string" ? value : ""}
+          value={ownCell(value) ? TYPED : typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
         >
           <option value="">{tr("entity.choose", { prompt: field.prompt })}</option>
@@ -251,11 +284,26 @@ function SubFieldBox({
               {o.label}
             </option>
           ))}
+          {field.own_words && <option value={TYPED}>{tr("own.choose")}</option>}
         </select>
       );
+      return field.own_words ? (
+        <OwnWords
+          questionId={questionId}
+          field={field}
+          value={value}
+          onChange={onChange}
+          onEnter={enter}
+        >
+          {select}
+        </OwnWords>
+      ) : (
+        select
+      );
+    }
     case "multi_select": {
       const selected = Array.isArray(value) ? value : [];
-      return (
+      const chips = (
         <div className="ix-chips" role="group" aria-label={field.prompt}>
           {field.options.map((o) => {
             const on = selected.includes(o.code);
@@ -273,7 +321,36 @@ function SubFieldBox({
               </button>
             );
           })}
+          {field.own_words && (
+            <button
+              type="button"
+              className="ix-chip"
+              aria-pressed={selected.some((c) => ownCell(c))}
+              onClick={() =>
+                onChange(
+                  selected.some((c) => ownCell(c))
+                    ? selected.filter((c) => !ownCell(c))
+                    : [...selected, TYPED],
+                )
+              }
+            >
+              {tr("own.choose")}
+            </button>
+          )}
         </div>
+      );
+      return field.own_words ? (
+        <OwnWords
+          questionId={questionId}
+          field={field}
+          value={value}
+          onChange={onChange}
+          onEnter={enter}
+        >
+          {chips}
+        </OwnWords>
+      ) : (
+        chips
       );
     }
     case "boolean":
@@ -328,6 +405,116 @@ function SubFieldBox({
         />
       );
   }
+}
+
+/**
+ * A row's choice with a box for words no option says (TASKS-TEDI 100). They are
+ * read when the person leaves the box, and the option they mean is picked for
+ * them to check; words none of them means stay, and are the answer.
+ */
+function OwnWords({
+  questionId,
+  field,
+  value,
+  onChange,
+  onEnter,
+  children,
+}: {
+  questionId: string;
+  field: EntityField;
+  value: string | boolean | string[];
+  onChange: (v: string | string[]) => void;
+  onEnter: (e: React.KeyboardEvent) => void;
+  /** The options themselves. */
+  children: React.ReactNode;
+}) {
+  const { tr, locale } = useIntakeWords();
+  const cells = Array.isArray(value) ? value : null;
+  const own = ownCell(cells ? cells.find((c) => ownCell(c)) : value);
+  const codes = cells?.filter((c) => !ownCell(c)) ?? [];
+  const [reading, setReading] = useState(false);
+  /** What was read, while the choice still says it. */
+  const [read, setRead] = useState<{ said: string; value: string; cell: string } | null>(null);
+  /** The words that couldn't be read just now. */
+  const [unread, setUnread] = useState<string | null>(null);
+  const asked = useRef<string | null>(null);
+  const cell = JSON.stringify(value);
+  const now = useRef(cell);
+  now.current = cell;
+
+  const set = (words: string, kept: boolean): void => {
+    const next = `${kept ? KEPT : TYPED}${words}`;
+    onChange(cells ? [...codes, next] : next);
+  };
+  const readWords = async (): Promise<void> => {
+    if (!own || own.kept) return;
+    const words = tidyWords(own.words);
+    if (!saysAnything(words) || words.length > MAX_OWN_WORDS || asked.current === cell) return;
+    asked.current = cell;
+    const plain = plainly(field.input_type, words, field.options);
+    if (!plain) setReading(true);
+    const out = plain ?? (await understand(questionId, field.key, words, true));
+    setReading(false);
+    asked.current = null;
+    if (now.current !== cell) return;
+    const found = ownReadFrom(out, words, field.options, codes, locale);
+    if (!found) {
+      // "Not sure" is kept as said, and recorded as not known; beside ticks it adds nothing.
+      if (out.kind === "unknown" && codes.length > 0) onChange(codes);
+      else set(words, true);
+      if (out.kind === "unread") setUnread(words);
+      return;
+    }
+    const next = cells
+      ? [...codes, ...found.added, ...(found.whole ? [] : [`${KEPT}${words}`])]
+      : found.codes[0]!;
+    setRead({ said: words, value: found.value, cell: JSON.stringify(next) });
+    onChange(next);
+  };
+
+  return (
+    <span className="ix-sub-own">
+      {children}
+      {own && (
+        <input
+          className="ix-input"
+          type="text"
+          autoFocus={own.words === ""}
+          autoComplete="off"
+          placeholder={tr("own.placeholder")}
+          aria-label={`${field.prompt}: ${tr("own.choose")}`}
+          value={own.words}
+          onChange={(e) => set(e.target.value, false)}
+          onBlur={() => void readWords()}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return;
+            if (e.key === "Enter") void readWords();
+            onEnter(e);
+          }}
+        />
+      )}
+      {reading && (
+        <p className="ix-note" role="status">
+          {tr("typed.reading")}
+        </p>
+      )}
+      {own && tidyWords(own.words).length > MAX_OWN_WORDS && (
+        <p className="ix-err" role="alert">
+          {tr("own.tooLong", { limit: MAX_OWN_WORDS })}
+        </p>
+      )}
+      {unread !== null && own?.kept === true && own.words === unread && (
+        <p className="ix-note" role="status">
+          {tr("own.unreadRow")}
+        </p>
+      )}
+      {read && read.cell === cell && (
+        <p className="ix-note" role="status">
+          {tr("typed.readBackRow", { said: read.said, value: read.value })}
+        </p>
+      )}
+    </span>
+  );
 }
 
 /**
@@ -460,6 +647,8 @@ export function EntityListControl({
   const report = (nextRows: Cells[]): void => {
     const named = (r: Cells): boolean => {
       const v = anchor ? r[anchor.key] : undefined;
+      const own = ownCell(v);
+      if (own) return own.words.trim() !== "";
       return typeof v === "string" ? v.trim() !== "" : v !== undefined;
     };
     const valid = nextRows.filter((r) => idOf(r) !== null || named(r));
@@ -489,7 +678,8 @@ export function EntityListControl({
           continue;
         }
         const wire = wireOf(f, raw);
-        if (wire !== undefined) out[f.key] = wire;
+        if (wire === null) unread = true;
+        else if (wire !== undefined) out[f.key] = wire;
       }
       return out;
     });

@@ -46,6 +46,7 @@ import {
   leftInArea,
 } from "../intake/record";
 import { Explain } from "../intake/Explain";
+import { FoundAnswer, decideFoundAnswer } from "../intake/FoundAnswer";
 import { WhereToLook } from "../intake/WhereToLook";
 import { FileUpload } from "../intake/FileUpload";
 import type { PickedProducts } from "../intake/SiteProducts";
@@ -58,21 +59,21 @@ import { partialDate } from "../../lib/i18n/format";
 import type { CellGap } from "../../lib/intake/basis";
 import { estimatedCell, gapCell } from "../../lib/intake/basis";
 import { amountWire } from "../../lib/intake/row-currency";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { Speaker } from "./ChatTurn";
+import { OwnChoice } from "./OwnChoice";
 import type { AnswerKind, Choice, Kept, RowSay, RowsDraft } from "./interview-model";
 import {
   ROWS_MAX,
   anotherRow,
   answerKind,
-  answerWords,
   askAgain,
   choicesOf,
   exchangeOf,
   fieldAnswered,
   fieldKind,
   openingRead,
-  pickedAnswer,
   rowDetail,
   rowGaps,
   rowWords,
@@ -102,7 +103,10 @@ interface Refusal {
  */
 function Answerer({
   kind,
+  type,
   choices,
+  ownWords,
+  leave,
   long,
   asks,
   label,
@@ -110,11 +114,17 @@ function Answerer({
   emptyHint,
   onEmpty,
   onUnknown,
+  onLookUp,
   suggest,
   onAnswer,
 }: {
   kind: AnswerKind;
+  type: IntakeQuestion["input_type"];
   choices: readonly Choice[];
+  /** Words no option says can be the answer themselves (TASKS-TEDI 100). */
+  ownWords: boolean;
+  /** What leaving it unanswered is called here. */
+  leave: string;
   /** A few lines rather than one (the bank's long_text). */
   long: boolean;
   /** The question the box is for, or the field of its row; an amount's currency; a date's grain. */
@@ -132,6 +142,8 @@ function Answerer({
   onEmpty?: () => void;
   /** "Not sure", typed. Left out where the question doesn't take it. */
   onUnknown?: (() => void) | undefined;
+  /** "Look it up yourself", typed under a choice. Left out where Lex can't be asked to. */
+  onLookUp?: (() => void) | undefined;
   /** "Suggest one": a sentence for the box, or null. Left out where none can be. */
   suggest?: (() => Promise<string | null>) | undefined;
   /** The answer as the endpoint takes it, and in the words kept beside the question. */
@@ -255,25 +267,50 @@ function Answerer({
       </div>
     ) : null;
 
+  const own = (type === "single_select" || type === "multi_select" || type === "boolean") && (
+    <OwnChoice
+      type={type}
+      choices={choices}
+      picked={picked}
+      ownWords={ownWords}
+      asks={asks}
+      label={label}
+      leave={leave}
+      busy={busy}
+      onPicked={(ids) => setPicked([...ids])}
+      onUnknown={onUnknown ?? null}
+      onLookUp={onLookUp ?? null}
+      onNothing={() => {
+        if (emptyHint === null) onEmpty?.();
+        return emptyHint;
+      }}
+      onAnswer={(wire, said) => onAnswer(wire, said, false)}
+    />
+  );
+
   if (kind === "choice") {
     return (
-      <FindChoice choices={choices}>
-        {(shown) => (
-          <div className="lxi-opts">
-            {shown.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className="ak-chip"
-                disabled={busy}
-                onClick={() => onAnswer(c.wire, c.label, false)}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </FindChoice>
+      <>
+        <FindChoice choices={choices}>
+          {(shown) => (
+            <div className="lxi-opts">
+              {shown.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={picked.includes(c.id) ? "ak-chip on" : "ak-chip"}
+                  aria-pressed={picked.includes(c.id) || undefined}
+                  disabled={busy}
+                  onClick={() => onAnswer(c.wire, c.label, false)}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </FindChoice>
+        {own}
+      </>
     );
   }
 
@@ -292,10 +329,9 @@ function Answerer({
                     className={on ? "ak-chip on" : "ak-chip"}
                     aria-pressed={on}
                     disabled={busy}
-                    onClick={() => {
-                      setHint(null);
-                      setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]));
-                    }}
+                    onClick={() =>
+                      setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]))
+                    }
                   >
                     {c.label}
                   </button>
@@ -304,22 +340,7 @@ function Answerer({
             </div>
           )}
         </FindChoice>
-        <p className="lxi-row">
-          <button
-            type="button"
-            className="act solid"
-            disabled={busy}
-            onClick={() => {
-              const action = pickedAnswer(picked);
-              if (action === null || action.kind !== "value") return nothing();
-              const said = answerWords(action, choices, "", { unknown: "", skipped: "" });
-              onAnswer(action.wire, said, false);
-            }}
-          >
-            {it("question.next")}
-          </button>
-        </p>
-        {hintLine}
+        {own}
       </>
     );
   }
@@ -576,6 +597,9 @@ export function RowsAnswer({
           <Answerer
             key={`${rowNo}-${asked.key}-${draft.editing === null ? "new" : "detail"}`}
             kind={askedKind}
+            type={asked.input_type}
+            ownWords={asked.own_words === true}
+            leave={isAnchor ? it("question.skip") : tr("interview.fieldSkip")}
             choices={choicesOf(asked, { yes: it("question.yes"), no: it("question.no") })}
             long={false}
             asks={{ questionId: question.id, field: asked.key, currency: asked.currency }}
@@ -765,6 +789,8 @@ export function LexInterview({
   const { tr: journey } = useTr("journey");
   const [state, setState] = useState<IntakeState | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  /** Raised by "Try again" when the interview could not be opened: it is read once more. */
+  const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const [past, setPast] = useState<Kept[]>([]);
   /** Tables begun and not sent, by question: going to another question and back loses no row. */
@@ -821,15 +847,17 @@ export function LexInterview({
     return () => {
       alive = false;
     };
-  }, [ask, openAgain, adopt]);
+  }, [ask, openAgain, adopt, attempt]);
 
-  const question = state?.question ?? null;
+  /** What Lex found waits for a yes or a no before anything else is asked. */
+  const check = state?.check ?? null;
+  const question = check ? null : (state?.question ?? null);
   const id = question?.id ?? null;
   const finding =
     state?.findings.find((f) => f.kind === "contradiction" || f.kind === "implausible") ?? null;
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
-  }, [id, past.length, finding?.id, choosing]);
+  }, [id, past.length, finding?.id, choosing, check?.id]);
 
   /** One call to the interview's routes; a refusal is said in the reader's words. */
   const call = useCallback(
@@ -879,7 +907,7 @@ export function LexInterview({
   });
 
   const keep = (
-    q: IntakeQuestion,
+    q: Pick<IntakeQuestion, "id" | "prompt" | "row_field">,
     answer: string,
     answered: boolean,
     leftOut: readonly LeftOutField[] = [],
@@ -996,7 +1024,7 @@ export function LexInterview({
   const left = state?.again?.left ?? (area ? leftInArea(area) : 0);
   /** More than one part with something to ask: only then is there another to choose. */
   const canChoose = areas.filter(areaAskable).length > 1;
-  const closing = state?.done && state.readout ? closingOf(state.readout) : null;
+  const closing = !check && state?.done && state.readout ? closingOf(state.readout) : null;
 
   return (
     <div className="lxi" aria-live="polite">
@@ -1024,6 +1052,41 @@ export function LexInterview({
       {aside}
 
       {state === null && failed === null && <p className="lx-note">{tr("loading")}</p>}
+
+      {check && (
+        <div className="lxi-card">
+          <p className="ak-who">
+            <Speaker />
+            <span className="lxi-ways">
+              <button type="button" className="lxi-link" disabled={busy} onClick={onStop}>
+                {tr("interview.stop")}
+              </button>
+            </span>
+          </p>
+          <FoundAnswer
+            key={check.id}
+            check={check}
+            look="chat"
+            onDecide={async (choice) => {
+              const out = await decideFoundAnswer(check.id, choice, { section: focus, again });
+              if ("problem" in out) {
+                // What it rested on changed: the interview as it stands now.
+                if (out.problem === "moved") {
+                  await call<IntakeState>("/api/intake", undefined, "error.open", (next) =>
+                    adopt(next, focus),
+                  );
+                }
+                return out.problem;
+              }
+              if (choice === "yes") {
+                keep({ id: check.question_id, prompt: check.prompt }, check.answer, true);
+              }
+              adopt(out.state, focus);
+              return null;
+            }}
+          />
+        </div>
+      )}
 
       {closing && (
         <div className="lxi-card">
@@ -1149,6 +1212,9 @@ export function LexInterview({
             <Answerer
               key={question.id}
               kind={kind}
+              type={question.input_type}
+              ownWords={question.own_words === true}
+              leave={it("question.skip")}
               choices={choices}
               long={question.input_type === "long_text"}
               asks={{
@@ -1165,6 +1231,11 @@ export function LexInterview({
               onUnknown={
                 question.allow_unknown
                   ? () => answer({ kind: "unknown" }, it("question.unknown"))
+                  : undefined
+              }
+              onLookUp={
+                question.can_look_up
+                  ? () => answer({ kind: "look_up" }, it("question.lookUp"))
                   : undefined
               }
               suggest={question.can_suggest ? () => suggestAnswer(question.id) : undefined}
@@ -1209,6 +1280,16 @@ export function LexInterview({
                 {it("question.unknown")}
               </button>
             )}
+            {question.can_look_up && (
+              <button
+                type="button"
+                className="lxi-link"
+                disabled={busy}
+                onClick={() => answer({ kind: "look_up" }, it("question.lookUp"))}
+              >
+                {it("question.lookUp")}
+              </button>
+            )}
             <button
               type="button"
               className="lxi-link"
@@ -1226,6 +1307,14 @@ export function LexInterview({
         <p className="lxi-hint" role="alert">
           {failed}
         </p>
+      )}
+      {state === null && failed !== null && (
+        <Retry
+          onRetry={() => {
+            setFailed(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
       )}
       <div ref={end} />
     </div>

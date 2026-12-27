@@ -25,6 +25,9 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 .au .au-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--f-display);
   font-weight: 700;
   font-size: 15.5px;

@@ -301,6 +301,12 @@
   font-size: 14px;
   color: var(--desk-ink-2);
 }
+/* An answered or held-back decision opens on its own page. */
+:is(.q-side-title, .q-side-title-s) a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 
 .q-side-sec {
   padding: 14px 14px 4px;
@@ -453,6 +459,15 @@
 .q-waiting-all a {
   color: inherit;
   text-underline-offset: 3px;
+}
+@media (max-width: 759px) {
+  /* a finger's height, in the room the words already had */
+  .q-waiting-all a,
+  :is(.q-side-title, .q-side-title-s) a {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+  }
 }
 .q-knows {
   margin: 12px 0 0;
@@ -742,7 +757,6 @@
 }
 .q-revword.q-irrev {
   color: var(--alarm);
-  border-width: 2px;
 }
 .q-rev-note {
   margin: 0;
@@ -838,6 +852,22 @@
 .q-btn-inline {
   display: inline-flex;
   margin-top: 12px;
+}
+/* The button that records an answer, and what it still needs first. */
+.q-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.q-record .q-btn-inline {
+  margin-top: 0;
+}
+.q-first {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
 }
 .q-approve-note {
   margin: 14px 0 0;
@@ -1105,7 +1135,7 @@
 .q-rev-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: baseline;
   gap: 10px;
 }
 .q-rev-row .q-revword {
@@ -1157,6 +1187,16 @@
 }
 .q-mdecide .q-quiet {
   margin-top: 10px;
+}
+@media (max-width: 759px) {
+  .q-evtoggle {
+    min-height: 40px;
+    margin: 7px 0 -7px;
+  }
+  .q-mdecide .q-quiet {
+    min-height: 40px;
+    margin: 4px 0 -6px;
+  }
 }
 .q-m .q-side-sec {
   padding: 14px 4px 4px;
@@ -1537,15 +1577,12 @@
   min-width: 360px;
   font-size: 13px;
 }
+/* words joined by lines: a box here read as a button */
 .q-tree-root {
-  padding: 8px 16px;
-  background: var(--sheet-ink);
-  color: var(--paper);
+  padding: 0 0 6px;
   font-weight: 700;
   font-size: 13px;
   text-align: center;
-  /* The tree's own nodes are curved in the app's look; its root was the last square one. */
-  border-radius: var(--r-s, 0);
 }
 .q-tree-kids {
   position: relative;
@@ -1595,11 +1632,8 @@
   gap: 1px;
   min-width: 96px;
   max-width: 170px;
-  padding: 6px 10px;
-  border: 1px solid var(--sheet-ink);
-  background: var(--paper);
+  padding: 4px 6px 6px;
   text-align: center;
-  border-radius: var(--r-s, 0);
 }
 .q-tree-node b {
   font-weight: 700;
@@ -1608,13 +1642,8 @@
   font-size: 12px;
   color: var(--sheet-ink-2);
 }
-.q-tree-node.yours {
-  background: var(--inset);
-}
-.q-tree-node.leaf {
+.q-tree-leaves .q-tree-node {
   min-width: 70px;
-  border-style: dashed;
-  border-color: var(--sheet-ink-2);
 }
 
 /* the way back: its own row under the reversibility line */
@@ -1629,18 +1658,8 @@
   gap: 8px;
 }
 .q-way-box {
-  padding: 8px 14px;
-  border: 1px solid var(--sheet-ink);
   font-size: 13px;
   font-weight: 700;
-  border-radius: var(--r-s, 0);
-}
-.q-way-box.ink {
-  background: var(--sheet-ink);
-  color: var(--paper);
-}
-.q-way-box.back {
-  background: var(--inset);
 }
 .q-way-arrow {
   display: inline-flex;
@@ -1772,6 +1791,12 @@
   padding-bottom: 10px;
   cursor: pointer;
   list-style: none;
+}
+@media (max-width: 759px) {
+  .q-side-earlier > summary {
+    margin-top: -14px;
+    padding-top: 14px;
+  }
 }
 .q-side-earlier > summary::-webkit-details-marker {
   display: none;

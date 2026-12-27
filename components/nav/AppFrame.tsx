@@ -99,6 +99,7 @@ import type { ReviewOpener } from "./NavContext";
 import { PlaceIcon, ScreenIcon } from "./nav-icons";
 import { useBarFit } from "./useBarFit";
 import { usePutAway } from "./usePutAway";
+import { useStepAside } from "./useStepAside";
 import "../../app/shell.css";
 
 // Fetched when a decision is first opened in place from Lex or the
@@ -802,18 +803,21 @@ function BusinessLinks({
  * Lex's face afloat at the middle of the right edge (above the bar on a
  * phone), wherever the page has no composer of its own: where Lex is always
  * found (the owner, 2026-11-23: "the icon has to be floating ... on the
- * right"). It gives way to Lex beside the page, which it opens (app/shell.css).
+ * right"). It gives way to Lex beside the page, which it opens, and on a phone
+ * to the page while someone reads down it (app/shell.css).
  */
 function LexFab({ path, stopped }: { path: string; stopped: boolean | null }) {
   const t = useTranslations("nav");
   const lex = useLex();
   const busy = useLexBusy();
   const waiting = useLexWaiting();
+  const aside = useStepAside();
   if (inlineComposer(path) !== null) return null;
   return (
     <button
       type="button"
       className="sx-fab"
+      data-aside={(aside && !waiting) || undefined}
       aria-label={waiting ? t("answered") : t("ask")}
       title={waiting ? t("answered") : undefined}
       onClick={() => lex.open()}
@@ -1148,10 +1152,10 @@ export function AppFrame({ children }: { children: ReactNode }) {
                     <Logo onDark />
                   </Link>
                   <span className="sx-sep" aria-hidden="true" />
-                  {/* Only the name: what sat behind it is on the rail (2026-11-23). */}
-                  <span className="sx-biz">
+                  {/* The name opens the business's own page, as the places beside it open theirs. */}
+                  <Link href={placeHome("business", groups)} className="sx-biz" title={name}>
                     <span className="sx-biz-name">{name}</span>
-                  </span>
+                  </Link>
                   <nav className="sx-places" aria-label={t("label")}>
                     {PLACES.filter((p) => p.top).map((p) => (
                       <Link

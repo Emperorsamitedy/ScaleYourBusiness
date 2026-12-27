@@ -99,7 +99,7 @@ describe("a reply read for its question", () => {
     }
     const before = seen.length;
     expect(await read("1.5b", null, "spring of 2021", says({ year: 2021 }))).toEqual({
-      kind: "not_clear",
+      kind: "unread",
     });
     expect(seen).toHaveLength(before);
   });

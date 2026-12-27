@@ -11,6 +11,9 @@
 
 export const OTHER_CODE = "other";
 
+/** The most of a person's own words a choice keeps (TASKS-TEDI 100). */
+export const MAX_OWN_WORDS = 200;
+
 export interface EnumValue {
   /** A code from a controlled vocabulary, or OTHER_CODE. */
   code: string;
@@ -46,6 +49,25 @@ export function enumValue(code: string, label_raw?: string): EnumValue {
   }
   return label_raw === undefined ? { code } : { code, label_raw };
 }
+
+/**
+ * The person's own words, when that is what a choice holds; null for a code.
+ * Everything that shows a choice asks this first: "other" is never shown.
+ */
+export function ownWordsIn(value: unknown): string | null {
+  if (value === null || typeof value !== "object") return null;
+  const v = value as { code?: unknown; label_raw?: unknown };
+  return v.code === OTHER_CODE && typeof v.label_raw === "string" && v.label_raw.trim() !== ""
+    ? v.label_raw
+    : null;
+}
+
+/** Typed words as they are kept: one line, nothing invisible, no space around them. */
+export const tidyWords = (raw: string): string =>
+  raw
+    .replace(/[\p{Cc}\p{Zl}\p{Zp}\s]+/gu, " ")
+    .replace(/[\u200b\u2060\ufeff\u202a-\u202e\u2066-\u2069]/g, "")
+    .trim();
 
 export function isOther(value: EnumValue): boolean {
   return value.code === OTHER_CODE;

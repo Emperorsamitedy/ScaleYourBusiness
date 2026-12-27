@@ -19,6 +19,7 @@ import {
   fieldRecords,
   goals,
   offers,
+  questionLookups,
   questionsLeftOut,
   staffRoles,
   suppliers,
@@ -28,6 +29,7 @@ import { evaluate } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import { inForce, leftOutKeys } from "../intake/leftover/left-out";
+import { lookUpsOf } from "../intake/look-up/standing";
 import { rowsStillNamed, saidNone } from "../profile/named-rows";
 import type { ProfileSection } from "../profile/sections";
 
@@ -95,7 +97,22 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     );
   }
 
-  const ctx: ConditionContext = { get: (fieldKey) => views.get(fieldKey) };
+  const handed = await db
+    .select({
+      field_key: questionLookups.field_key,
+      state: questionLookups.state,
+      passed_at: questionLookups.passed_at,
+      given_up_at: questionLookups.given_up_at,
+      closed_at: questionLookups.closed_at,
+    })
+    .from(questionLookups)
+    .where(and(eq(questionLookups.profile_id, profileId), isNull(questionLookups.closed_at)));
+  const ctx: ConditionContext = {
+    get: (fieldKey) => views.get(fieldKey),
+    ...(handed.length > 0
+      ? { look_ups: lookUpsOf(handed, (key) => recorded.get(key)?.status) }
+      : {}),
+  };
   const rows = await db
     .select({ field_key: questionsLeftOut.field_key, rests_on: questionsLeftOut.rests_on })
     .from(questionsLeftOut)

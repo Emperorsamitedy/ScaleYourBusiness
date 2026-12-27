@@ -145,5 +145,8 @@ describe("option labels — display only", () => {
       "preparing to launch",
     );
     expect(labelledValue("identity.size_band", null, labels)).toBeNull();
+    // Own words in place of an option are shown as typed (TASKS-TEDI 100).
+    const own = { code: "other", label_raw: "me and my mum" };
+    expect(labelledValue("identity.size_band", own, labels)).toBe("me and my mum");
   });
 });

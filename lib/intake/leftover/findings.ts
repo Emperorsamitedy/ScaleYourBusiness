@@ -220,7 +220,7 @@ const CURRENCY_NAMES: readonly [RegExp, readonly string[]][] = [
 ];
 
 /** Pure: each currency a sentence names, as every one it could be. */
-function currenciesIn(text: string): (readonly string[])[] {
+export function currenciesIn(text: string): (readonly string[])[] {
   const codes = [...text.matchAll(/\b[A-Z]{3}\b/g)].map(([code]) => code).filter(isIsoCurrency);
   return [
     ...CURRENCY_NAMES.flatMap(([re, means]) => (re.test(text) ? [means] : [])),

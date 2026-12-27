@@ -100,11 +100,15 @@ Money is always integer minor units with an explicit currency. A business with a
 ```ts
 interface EnumValue {
   code: string;           // from a controlled vocabulary
-  label_raw?: string;     // what the owner actually typed, if "other"
+  label_raw?: string;     // what the owner actually typed; only with "other"
 }
 ```
 
 Every selectable list in MAIN.txt gets a controlled vocabulary plus `other`. When `other` is used, `label_raw` preserves the owner's wording, and a periodic job reports frequently recurring `other` values as candidates for promotion into the vocabulary. This is how the business-type dropdown gets better over time instead of ossifying.
+
+**Own words need no "Other" on the list (2026-12-27, TASKS-TEDI 100).** A choice can be answered in the person's own words, whether or not its vocabulary offers `other`: they are stored as `{ code: "other", label_raw: "<the exact words>" }`, on one line, 200 characters at most, with the same status, source and confidence as a picked option. Where several can be picked, one such item stands beside the picked codes. `coerceParsedValue` is the one way in. Four kinds of answer can't hold words, and only pick: a list whose codes a condition of the bank compares and that has no `other` of its own (money coming in, stage, operating status, stock, advertising, consent: `other` would match no branch, so the next questions would go missing; read from the bank's conditions, `lib/intake/closed-lists.ts`), a yes or no, a list of the person's own records (`__offers__` and the like, whose value is read as an id), and an offer's `kind` (a column of the offers table that the economics reads). "Not sure" typed there is status `unknown`, never own words (rule 5).
+
+Every reader shows `label_raw` as it was typed and never prints "other" (`ownWordsIn`, `lib/core/enum-value.ts`). Conditions see the code `other`. A figure that depends on the code treats it as one it doesn't know: a cost whose frequency is in own words is named as a cost with no frequency, not counted as something else. Where the bank has a question that asks for the words after "Other" (`*_other`, §4), it is answered with the same words, so nobody is asked twice; an answer it already has is replaced only when those words change. A consent answer (6.4b) that is none of its four codes counts as unknown, never as some consent. A question answered with files (14.1) has no field for own words, on purpose: the saved files are its answer.
 
 ---
 
@@ -285,7 +289,7 @@ interface IdentitySection {
 
 `size_band` (bank 1.6.0) is the owner's own sense of the business's size, asked as 1.6a with the bank's words for each code ("Just me", "A small team", "A medium-sized business", "A larger business", carried in the question's `option_labels`). It decides what the app shows them, through the size-feature table in `lib/core/size-features.ts`, and nothing else. Until the owner answers it, a band is inferred from `team_size` on read: an `inferred` Field with `derived_from: ["identity.team_size"]` and the formula at the EU SME headcount boundaries, 1 → solo, 2–9 → small, 10–49 → medium, 50+ → large (`lib/profile/size-band.ts`). The inference is never stored, so it cannot overwrite the owner's answer and does not count as a response: the intake still asks 1.6a, except of someone who works alone (bank 1.12.0), whose headcount already says "Just me". A yes to the band offered from the headcount (§6.4) is the owner's answer and is stored like one. An explicit "I don't know" on the band stays a gap, with no inference over it (rule 5). With neither a band nor a headcount, every feature shows.
 
-An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`.
+An "Other" answer to a core choice (1.2, 1.4, 1.5.1, 13.2) opens its own question for the owner's words (1.2a, 1.4a, 1.5.1a, 13.2a; audit 2026-12-20, S6), conditioned in the bank like every branch (rule 4). The code stays "other"; the words sit beside it in `*_other`. Words typed straight under the choice are kept on the choice and answer that question too (TASKS-TEDI 100, §3.4).
 
 A `PartialDate` (2026-12-25, TASKS-TEDI 43) is a date as precisely as the owner gave it: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. No day is made up: a month is stored and shown as a month, and a year as a year ("2019", never the figure "2,019"). Arithmetic that needs a day counts from the first one it can mean (`earliestDay`, `lib/core/iso.ts`), and that day is never stored or shown as the answer. Months recorded before that date hold the first of the month and stay as they are (rule 3). A date question with `precision: "day"` still takes only a full date.
 
@@ -777,6 +781,35 @@ Once fewer than 10 questions are open (`QUESTIONS_LEFT` in `lib/journey/stage.ts
 - **Nothing is recorded without a press.** Yes writes the field as `inferred`, with `derived_from` the facts, the weakest input's confidence × 0.9 (§8.1), and the owner as actor in the decision log. Its source is marked `confirmed`: it is the owner's answer from then on, so it stays when those facts change, is changed like any answer, in chat too, and is read wherever an answer is: the calculations, the contradiction rules, the ad ceiling, the opening hours (`isOwnersAnswer` in `lib/core/source-ref.ts`, the one test for it). A value ScaleX only worked out, or measured, is not an answer.
 - **Leaving a question out is not an answer.** `questions_left_out` holds the question, the facts it rested on and a fingerprint of what each said. The question's own field is untouched: `skipped` stays `skipped` and `unknown` stays `unknown`. While the row holds, the question does not apply, exactly as if its condition were false, so every count and the interview drop it together. It is back when the person puts it back, and by itself as soon as one of those facts says something else, is gone or is no longer in force.
 - A `core` question is never left out: the diagnosis needs it.
+
+### 6.5 Questions handed to Lex
+
+(2026-12-27, TASKS-TEDI 101, 102; `lib/intake/look-up`, migration 0139.) A question the person can answer "not sure" can be handed to Lex: by the tile beside "Not sure", or by itself once they have chosen "not sure" five times on it. `question_lookups` holds the look-up beside the field: the field's own record is `unknown` the whole time (rule 5), and any other record written for it closes the look-up in the same transaction, so an answer always wins.
+
+**Five times** is counted from the field's own history: the records with status `unknown` from the person since they last knew. Every choice writes a record (rule 3). Passing the question over again and handing it to Lex write one too, each with its own note, and are not counted.
+
+| Where it stands | What it is                                          | In the open lists and counts          |
+| --------------- | --------------------------------------------------- | ------------------------------------- |
+| looking         | Lex has it                                          | in none                               |
+| found           | an answer waits for a yes                           | one thing open                        |
+| back            | nothing found: asked once more, in other words      | open                                  |
+| passed          | asked once more and passed over                     | open, as a skipped question           |
+| given up        | asked once more and "not sure" again                | in none, until opened from the fact sheet |
+
+`lib/intake/look-up/standing.ts` is that reading, and `lib/profile/open-questions.ts` applies it, so the menu, the bell, Getting started, the fact sheet, the report's button and the interview's closing card agree. None of these five is counted as "not sure".
+
+**What Lex looks for** (`look-up/offered.ts`). Every question that takes "not sure", a list's own "Not sure" or "Unsure" included, but for these:
+
+- What the person wants or plans (3.4, 4.1n2, 5.3f, 8.1i, 8.2c, 10.3, 13.3c, 13.4, 13.5): no page, account or figure can say it. No tile. At the fifth "not sure" it is asked once in other words, without looking.
+- Files (5.4, 14.1) and consent to marketing emails (6.4b, a fact the person states, in the bank's exact words): no tile. At the fifth "not sure" the question leaves the lists as it is, never reworded.
+- One detail of a list's row ("Mug: what does one cost you?"): no tile, no looking and no rewording. After five times "not sure" it is out of the closing card and of going back through the open questions, and the fact sheet still lets the person fill it in.
+
+**Rules.**
+
+- Plain code first. (1) The newest measurement a connected account gave the field, at most 60 days old. (2) What follows from the facts on record: the best seller, the best margin, the margin over everything sold, the size from the headcount. The table of which rule answers which field is `worked-out.ts`. A product is named only when nothing sold lacks the figures and one is clearly ahead. (3) The business's own website, under recon's rules (`specs/recon-v1.md`).
+- **Nothing found is a fact.** It is shown with where it was found, and is recorded only on the person's yes, through the interview's own write: a page as `owner_input` with the address in the note; a measurement or worked-out answer as `inferred`, `confirmed`, with `derived_from`, the method and, for facts, the weakest input's confidence x 0.9 (§8.1). Facts are worked out once more at the yes; if they say something else by then, nothing is recorded. After a no the same answer is not offered again, and "not sure" once more has the question asked in other words without looking, while there is nothing new to look at. A yes and a no pressed at once: the first counts, the other is told it changed.
+- Not found: the question is asked once more. Haiku words it from the bank's prompt, explanation and options, and code holds it to them: one question, at most 200 characters, about the same thing, no figure, currency or period the bank's words don't have, none of them lost. A wording that fails, or no model, gives one made from the bank's own prompt and the first sentence of its explanation. The bank's own words stay under the "i", and the options never change.
+- Bounds: two runs a look-up; eight paid look-ups a day for one business and 200 in all, then it waits for the next day, or, with no website to read, is asked in the code's own words at once; at most one page call for all of a business's waiting questions and one wording call each. It runs after the response that handed the question over, and the morning watch takes what never finished. It is looked for again only when a website or a connection appears that was not there before.
 
 ## 7. Validation
 

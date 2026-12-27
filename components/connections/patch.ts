@@ -113,6 +113,8 @@ export interface SocialRow {
   status: CountedConnection["status"] | null;
   /** Only Meta's connection reads how a post did (lib/content/insights.ts). */
   reads: boolean;
+  /** False when this app can't offer it yet: nothing to press. */
+  available: boolean;
 }
 
 /** Pure: where Facebook, Instagram and TikTok stand, and which connection each one opens. */
@@ -123,11 +125,13 @@ export function socialRows(held: {
   metaHasInstagram: boolean;
   /** Instagram's own sign-in; null while it is unknown. */
   instagram: { configured: boolean; status: CountedConnection["status"] | null } | null;
-  tiktok: CountedConnection["status"] | null;
+  /** TikTok posting; null while it is unknown. */
+  tiktok: { configured: boolean; status: CountedConnection["status"] | null } | null;
 }): SocialRow[] {
   const on = (s: CountedConnection["status"] | null) => (s === "disconnected" ? null : s);
   const meta = on(held.meta);
   const own = on(held.instagram?.status ?? null);
+  const tiktok = on(held.tiktok?.status ?? null);
   const throughMeta =
     own === null &&
     ((meta !== null && held.metaHasInstagram) || held.instagram?.configured === false);
@@ -138,9 +142,24 @@ export function socialRows(held: {
       via: throughMeta ? "meta_publish" : "instagram",
       status: throughMeta ? (held.metaHasInstagram ? meta : null) : own,
       reads: throughMeta,
+      available: true,
     },
-    { id: "facebook", label: "Facebook", via: "meta_publish", status: meta, reads: true },
-    { id: "tiktok", label: "TikTok", via: "tiktok", status: on(held.tiktok), reads: false },
+    {
+      id: "facebook",
+      label: "Facebook",
+      via: "meta_publish",
+      status: meta,
+      reads: true,
+      available: true,
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      via: "tiktok",
+      status: tiktok,
+      reads: false,
+      available: tiktok !== null || held.tiktok?.configured !== false,
+    },
   ];
 }
 

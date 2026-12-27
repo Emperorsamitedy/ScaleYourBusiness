@@ -7,7 +7,7 @@ import { noteWords } from "../profile/note-words";
 import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
 import { displaySourceKind } from "../connectors/measured";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Field } from "../core/field";
 import type { Answer, CostLine, CountFact, MoneyFact, OfferLine } from "./model";
 import { cashEnglish } from "./words";
@@ -117,18 +117,24 @@ export function costLines(
     const label = fact("label")?.value;
     const named = typeof label === "string" && label.trim() !== "";
     const category = codesOf(fact("category"))?.[0] ?? null;
+    const ownCategory = ownWordsIn(fact("category")?.value);
+    const cadence = fact("cadence");
     return {
       key: `costs.${item.id}`,
       label: named
         ? label.trim()
-        : category
-          ? category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
-          : cashEnglish().tr("tight.unnamedCost"),
+        : ownCategory !== null
+          ? ownCategory
+          : category
+            ? category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
+            : cashEnglish().tr("tight.unnamedCost"),
       ...(named ? {} : { unnamed: true as const }),
       category,
       list: variableIds.has(item.id) ? "variable" : item.bucket,
       amount: moneyFactOf(fact("amount")),
-      cadence: codesOf(fact("cadence"))?.[0] ?? null,
+      // How often it is due, in words of the owner's own, puts no day on it: the
+      // cost is named as one with no frequency, never left out in silence.
+      cadence: ownWordsIn(cadence?.value) ? null : (codesOf(cadence)?.[0] ?? null),
       share_pct: shareOf(fact("share_of_sale")),
     };
   });

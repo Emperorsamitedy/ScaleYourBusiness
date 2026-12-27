@@ -205,8 +205,9 @@ export type OutboundPosture = "enabled" | "caution" | "disabled" | "unknown";
  * The module posture from the owner's own 6.4b answer
  * (customers.marketing_consent_status). "no_consent" disables outbound
  * wholesale; "unsure"/"implied" run at caution (per-contact explicit
- * consent still decides); explicit enables; unanswered is unknown —
- * treated as caution by callers, never as permission.
+ * consent still decides); explicit enables; unanswered, or an answer that is
+ * none of these (own words: "other"), is unknown — treated as caution by
+ * callers, never as permission.
  */
 export async function outboundPosture(profileId: string): Promise<OutboundPosture> {
   const field = await readCurrentField<unknown>(profileId, "customers.marketing_consent_status");
@@ -216,7 +217,8 @@ export async function outboundPosture(profileId: string): Promise<OutboundPostur
   if (code === null) return "unknown";
   if (code === "no_consent") return "disabled";
   if (code === "explicit_consent") return "enabled";
-  return "caution";
+  if (code === "implied_consent" || code === "unsure") return "caution";
+  return "unknown";
 }
 
 /* ── erasure (rule 22) ── */

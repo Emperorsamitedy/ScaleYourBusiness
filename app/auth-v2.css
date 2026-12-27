@@ -125,7 +125,7 @@
   background: #ffffff;
 }
 .ax-input::placeholder {
-  color: #8a93a3;
+  color: var(--ax-muted);
 }
 .ax-input:focus {
   outline: none;
@@ -699,6 +699,27 @@
     margin-top: 40px;
   }
 }
+/* To a thumb: every link and fold of the entrance is about 44px high to press.
+   The press reaches into the space round the words, so nothing moves. */
+@media (max-width: 719px) {
+  .ax-switch a,
+  .ax-switch-light a {
+    padding-block: 14px;
+  }
+  .ax-foot a,
+  .ax-how summary,
+  .ax-textbtn {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .ax-lang select {
+    min-height: 44px;
+    margin-block: -14px;
+  }
+  .ax-sent-foot {
+    row-gap: 20px;
+  }
+}
 @media (max-width: 519px) {
   .ax-signin {
     padding-top: 40px;
@@ -883,6 +904,7 @@ select.ax-input {
 .ax-check .ax-textbtn {
   align-self: center;
   min-height: 44px;
+  margin-block: 0; /* 44px of its own already: nothing to reach for on a phone */
   font-size: 14px;
 }
 .ck-result {
@@ -1248,6 +1270,7 @@ select.ax-input {
 .ax-plan-acts .ax-textbtn {
   align-self: center;
   min-height: 44px;
+  margin-block: 0;
 }
 .ax-plan-acts .billing-action {
   display: flex;
@@ -1390,7 +1413,7 @@ select.ax-input {
   color: var(--ax-muted);
 }
 .ax-dress .entry-q ::placeholder {
-  color: #8a93a3;
+  color: var(--ax-muted);
 }
 .ax-dress .idea-check {
   font-weight: 400;
@@ -1458,6 +1481,10 @@ select.ax-input {
   letter-spacing: normal;
   text-transform: none;
   cursor: pointer;
+}
+.ax-dress .ghost:disabled {
+  opacity: 0.55;
+  cursor: progress;
 }
 .ax-dress .ghost:hover:not(:disabled) {
   border-color: var(--ax-ink);

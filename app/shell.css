@@ -72,11 +72,15 @@
   border: 0;
   border-radius: var(--r-s);
   background: transparent;
-  /* Only the business's name now (2026-11-23): no menu behind it. */
+  /* The business's name, and the way to its own page. */
   color: var(--desk-ink);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
+  text-decoration: none;
+}
+.sx-biz:hover {
+  background: var(--raised);
 }
 .sx-biz-name {
   overflow: hidden;
@@ -849,12 +853,24 @@
   .sx-ask {
     display: none;
   }
+  .sx-logo {
+    min-height: 44px;
+  }
+  .sx-biz {
+    height: 44px;
+  }
   .sx-search,
   .sx-top .sx-tool {
     width: 44px;
     height: 44px;
     border-color: transparent;
     background: transparent;
+  }
+  /* The button is as tall as the bar's row here, so the number stands inside
+     it: over its corner it touched the window's edge and the stop. */
+  .sx-top .ui-badge {
+    top: 3px;
+    right: 1px;
   }
   .sx-top .es-mast-stop {
     height: 44px;
@@ -939,16 +955,27 @@
     text-align: center;
   }
   .app-main {
-    padding-bottom: 84px;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  /* and room for the face at the page's end: a last row's button lay under it */
+  :root:has(.sx-fab) .app-main {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
   .sx-fab {
     top: auto;
     right: 14px;
     bottom: calc(84px + env(safe-area-inset-bottom));
     translate: none;
+    transition: opacity 0.22s var(--sx-ease);
   }
   .sx-fab:hover {
     transform: none;
+  }
+  /* A phone has no lane to keep for the face, so it steps off the page while
+     someone reads down it (components/nav/useStepAside.ts). */
+  .sx-fab[data-aside]:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -1149,6 +1176,14 @@
    a letter or two, said nothing anyway. The page's own head names it. */
 .sx-top:is([data-fit="6"], [data-fit="7"]) .sx-biz {
   display: none;
+}
+
+/* Until the page's own code has measured the bar, a phone's keeps the name out:
+   with it every page was 440px wide at first and slid sideways (2026-12-27). */
+@media (max-width: 439px) {
+  .sx-top:not([data-measured]) .sx-biz {
+    display: none;
+  }
 }
 
 /* step 7: the tools sit closer still, so the longest stop word fits on a

@@ -82,6 +82,27 @@ describe("factWords", () => {
     expect(DE.value("identity.sells", [{ code: "physical_products" }])).toBe(sells);
   });
 
+  it("shows a choice's own words as they were typed, beside the ticked options (TASKS-TEDI 100)", () => {
+    const en = factWords(ENGLISH_WORDS);
+    const own = { code: "other", label_raw: "its free" };
+    for (const fw of [en, DE]) {
+      expect(fw.value("fulfilment.shipping_paid_by", own)).toBe("its free");
+      expect(fw.value(`offers.${ID}.price_model`, own)).toBe("its free");
+      const products = fw.value("identity.sells", [{ code: "physical_products" }]);
+      expect(fw.value("identity.sells", [{ code: "physical_products" }, own])).toBe(
+        `${products}, its free`,
+      );
+      // The same from the text the fact sheet already made of it.
+      expect(fw.textValue("identity.sells", "physical products, its free")).toBe(
+        `${products}, its free`,
+      );
+      expect(fw.textValue("fulfilment.shipping_paid_by", "its free")).toBeNull();
+    }
+    // A code is still worded, "other" with no words of its own among them.
+    expect(DE.value("fulfilment.shipping_paid_by", { code: "business_pays" })).not.toBeNull();
+    expect(en.value("identity.sells", [{ code: "other" }])).toBe("Other");
+  });
+
   it("reads a date question's answer as a date, never as a figure (TASKS-TEDI 43)", () => {
     const en = factWords(ENGLISH_WORDS);
     const sheet = (fw: typeof DE, value: string, locale: "en" | "de-DE") => {

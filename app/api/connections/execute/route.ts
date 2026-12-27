@@ -23,6 +23,7 @@ import {
   listExecutionConnections,
 } from "../../../../lib/execution/connections";
 import { consentToExecution } from "../../../../lib/execution/consent";
+import { earlierConsents } from "../../../../lib/execution/earlier-consent";
 import { metaExecution } from "../../../../lib/execution/providers/meta";
 import { shopifyWriteVerifier } from "../../../../lib/execution/providers/shopify";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
@@ -81,6 +82,8 @@ export async function GET(): Promise<NextResponse> {
   const session = await signedIn();
   if (!session) return unauthorised();
   try {
+    const held = await listExecutionConnections(session.account_id);
+    const earlier = await earlierConsents(session.account_id, held);
     // P3-20j: Facebook Login is offered only when SYB's Meta app keys are set.
     const facebookLogin = metaLoginEnv() !== null;
     return NextResponse.json({
@@ -95,8 +98,10 @@ export async function GET(): Promise<NextResponse> {
       disconnect_note: DISCONNECT_NOTE,
       // P3-22d: the ad connection's last-seen access tier, in words beside Meta's own.
       ads_access_note: ADS_ACCESS_TIER_NOTE,
-      connections: (await listExecutionConnections(session.account_id)).map((c) => ({
+      connections: held.map((c) => ({
         ...c,
+        // Working, but agreed under earlier wording: the screen offers the consent again.
+        earlier_consent: c.status === "connected" && earlier.has(c.provider),
         access_tier_words: c.provider === "meta_ads" ? accessTierWords(c.access_tier) : null,
       })),
       providers: OFFERED_EXECUTION.map((id) => {

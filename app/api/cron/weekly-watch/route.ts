@@ -19,6 +19,7 @@ import { runSeasonWarnings } from "../../../../lib/seasons/warnings";
 import { runStockWarnings } from "../../../../lib/stock/warnings";
 import { runWeeklySummaries } from "../../../../lib/summary/run";
 import { raiseDueWarningAlerts } from "../../../../lib/warnings/sweep";
+import { runDailyLookUps } from "../../../../lib/intake/look-up/daily";
 import { runWeeklyWatch } from "../../../../lib/watch/job";
 import { pruneExpiredReviews } from "../../../../lib/reviews/store";
 import { pruneExpiredCarts } from "../../../../lib/carts/store";
@@ -93,6 +94,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     // logged as new is told now, by phone and by email. After the summaries,
     // so a warning the summary has just carried gets no second email.
     const warning_alerts = await isolated("warning_alerts", () => raiseDueWarningAlerts());
+    // TASKS-TEDI 101: Monday's turn at the questions handed to Lex, last, so nothing waits for it.
+    const look_ups = await isolated("look_ups", () => runDailyLookUps());
     console.log(
       JSON.stringify({
         event: "weekly_watch",
@@ -108,6 +111,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         forecasts,
         reviews_expired,
         carts_expired,
+        look_ups,
         rediagnosis,
         guarantee,
         dormant,

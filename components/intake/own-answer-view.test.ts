@@ -1,0 +1,100 @@
+// TASKS-TEDI 100 as drawn: the field for an answer of one's own stands under
+// the tiles of every choice, and under nothing else; Next comes with an answer
+// opened to change that is already in the person's words.
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it } from "vitest";
+import en from "@/messages/en.json";
+import type { ChangeCard, EntityField, IntakeQuestion } from "@/lib/intake/types";
+import { SubField } from "./controls/EntityList";
+import { QuestionCard } from "./QuestionCard";
+
+const OWN = en.intake.own.placeholder;
+const question = (over: Partial<IntakeQuestion>): IntakeQuestion =>
+  ({
+    id: "q",
+    section: "identity",
+    writes_to: "x.y",
+    prompt: "Who pays for shipping?",
+    help: null,
+    options: [
+      { code: "customer_pays", label: "Customer pays" },
+      { code: "business_pays", label: "Business pays" },
+    ],
+    allow_unknown: true,
+    own_words: true,
+    currency: "EUR",
+    ...over,
+  }) as IntakeQuestion;
+const wrap = (child: React.ReactElement) =>
+  renderToStaticMarkup(
+    createElement(NextIntlClientProvider, { locale: "en", messages: en, children: child }),
+  );
+const card = (over: Partial<IntakeQuestion>, now?: ChangeCard["now"]) =>
+  wrap(
+    createElement(QuestionCard, {
+      question: question(over),
+      leaving: false,
+      serverError: null,
+      onAnswer: () => {},
+      onEntityRows: () => {},
+      onClearError: () => {},
+      ...(now ? { now } : {}),
+    } as never),
+  );
+const NEXT = `>${en.intake.question.next}</button>`;
+
+describe("the field for an answer of one's own", () => {
+  it("is under a yes or no, one choice and several, before 'Not sure'", () => {
+    for (const input_type of ["boolean", "single_select", "multi_select"] as const) {
+      const out = card({ input_type });
+      expect(out, input_type).toContain(`placeholder="${OWN}"`);
+      expect(out.indexOf(OWN), input_type).toBeLessThan(out.indexOf(en.intake.question.unknown));
+    }
+    // A single choice answers by its tile: Next waits for words.
+    expect(card({ input_type: "single_select" })).not.toContain(NEXT);
+  });
+
+  it("isn't under a question that has a box already", () => {
+    for (const input_type of ["text", "number", "money", "date"] as const) {
+      expect(card({ input_type, options: [] }), input_type).not.toContain(OWN);
+    }
+  });
+
+  it("holds the words again when the answer is opened, with no tile pressed", () => {
+    const out = card(
+      { input_type: "single_select" },
+      { kind: "value", wire: { code: "other", label_raw: "free by bike" }, estimate: false },
+    );
+    expect(out).toContain('value="free by bike"');
+    expect(out).not.toContain('aria-pressed="true"');
+    expect(out).toContain(NEXT);
+  });
+});
+
+describe("a row's list", () => {
+  const row = (over: Partial<EntityField>, value = "") =>
+    wrap(
+      createElement(SubField, {
+        questionId: "5.1",
+        field: {
+          ...{ key: "cadence", prompt: "How often?", input_type: "single_select", currency: "EUR" },
+          options: [{ code: "monthly", label: "Monthly" }],
+          own_words: true,
+          ...over,
+        } as unknown as EntityField,
+        value,
+        onChange: () => {},
+        onEnter: () => {},
+        onEstimate: () => {},
+      }),
+    );
+  it("ends with a way to type one's own answer, where the field can hold it", () => {
+    expect(row({})).toContain(`>${en.intake.own.choose}</option>`);
+    expect(row({})).not.toContain("<input");
+    expect(row({}, "\u0000kept:now and then")).toContain('value="now and then"');
+    expect(row({ own_words: undefined as never })).not.toContain(en.intake.own.choose);
+  });
+});

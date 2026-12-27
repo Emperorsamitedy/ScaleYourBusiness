@@ -615,6 +615,22 @@ button.ix-tile:disabled {
 .ix-field {
   margin-bottom: 14px;
 }
+/* An answer of the person's own, under the tiles, and what was read from it. */
+.ix-own {
+  margin-bottom: 14px;
+}
+.ix-own .ix-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  margin-top: 8px;
+}
+.ix-own .ix-link {
+  min-height: 28px;
+  font-family: inherit;
+  font-size: 13px;
+}
 
 /* Option tiles: ink-ruled, sharing their rules, wrapping by --cols. */
 .ix-opts {
@@ -903,6 +919,13 @@ button.ix-tile:disabled {
 .ix-sub-money {
   display: flex;
   align-items: baseline;
+  gap: 6px;
+}
+/* A row's list, and the box for words no option of it says. */
+.ix-sub-own {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 6px;
 }
 /* The amount's currency (rule 1, S5): reads as the note it replaced, still a choice. */
@@ -1477,6 +1500,9 @@ button.ix-tape-fact[aria-pressed="true"] {
   }
   .ix-q-last > :only-child {
     max-width: none;
+  }
+  .ix-own .ix-link {
+    min-height: 44px;
   }
   .ix-q-nav {
     margin-left: 0;

@@ -42,6 +42,8 @@ import {
   valueSaysUnknown,
 } from "./basis";
 import { fillRowName } from "./fill-fields";
+import { ownWordsIn } from "../core/enum-value";
+import { takesOwnWords } from "./closed-lists";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
@@ -100,6 +102,7 @@ export async function loadEntityFields(
       help: words.entityHelp(schemaKey, f.key, f.help_text?.en ?? null),
       input_type: f.input.type,
       options: await optionsFor(f.input),
+      ...(takesOwnWords(f.input) ? { own_words: true as const } : {}),
       priority: f.priority ?? "important",
       currency,
       input: f.input,
@@ -316,7 +319,11 @@ export async function writeEntityRows(args: {
       const { wire, estimate } = readCell(raw);
       const gap = gapOfCell(raw);
       if (gap === null && (wire === null || wire === undefined || wire === "")) continue;
-      if (args.schemaKey === "offer" && key === "kind" && gap === null) continue; // spine column
+      // An offer's kind is a column of its own: a code is written there, and
+      // words that are none of its codes are refused below, never dropped.
+      if (args.schemaKey === "offer" && key === "kind" && gap === null && !ownWordsIn(wire)) {
+        continue;
+      }
       const field = byKey.get(key);
       if (!field) {
         // An unknown key used to be skipped silently, which turned a
@@ -417,7 +424,9 @@ export async function writeEntityRows(args: {
       if (saysUnknown) continue;
       if (COST_KEYS.has(key)) rowHasCost = true;
       if (NAME_KEYS.includes(key) && labelParts.length === 0) {
-        labelParts.push(String(value));
+        const code = (value as { code?: unknown } | null)?.code;
+        const option = byKey.get(key)?.options.find((o) => o.code === code)?.label;
+        labelParts.push(ownWordsIn(value) ?? option ?? String(code ?? value));
       }
       if (key === "price" || key === "amount") {
         const m = value as Money;

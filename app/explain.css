@@ -61,6 +61,8 @@
   line-height: 1.5;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
+  /* A question asked in other words has the usual ones here, on a line of their own. */
+  white-space: pre-line;
 }
 
 .ask-more {
@@ -157,6 +159,11 @@
 }
 .stored .ix-sub-ask select:has(option[value=""]:checked) {
   text-indent: -999px;
+}
+
+/* The box for a person's own words says what it is for: its field's name is on the list above it. */
+.ix .ix-sub-ask .ix-sub-own .ix-input::placeholder {
+  color: var(--sheet-ink-2);
 }
 
 /* in the conversation */

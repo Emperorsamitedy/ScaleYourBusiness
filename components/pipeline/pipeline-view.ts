@@ -14,7 +14,8 @@ import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import type { Money } from "../../lib/core/money";
 import type { DealAge, Staleness, Weighted, WinRate } from "../../lib/pipeline/maths";
-import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
+import { isIsoCurrency } from "../../lib/core/currencies";
+import { minorUnitExponent, parseMoneyMinor, roundMinorTo } from "../../lib/core/money";
 import { moneyText } from "../sheet/num";
 
 /** The screen's words and the reader's locale. */
@@ -166,4 +167,20 @@ export function followUpWord(
     return { word: tr("view.follow.changes_requested"), tone: "drift" };
   }
   return { word: f.status, tone: "low" };
+}
+
+/**
+ * Pure: a deal's worth as typed ("4800,50", "1 234.50", "4,800") → minor units,
+ * or null. A lone mark before three digits can only group thousands where the
+ * currency has no third decimal.
+ */
+export function dealAmount(raw: string, currency: string): number | null {
+  const code = currency.trim().toUpperCase() || "EUR";
+  if (!isIsoCurrency(code) || !/^[\d\s.,'\u00a0\u202f]+$/.test(raw.trim())) return null;
+  const minor = parseMoneyMinor(raw, code);
+  if (minor !== null) return minor;
+  const grouped = /^\s*(\d{1,3})[.,](\d{3})\s*$/.exec(raw);
+  return grouped && minorUnitExponent(code) < 3
+    ? parseMoneyMinor(`${grouped[1]}${grouped[2]}`, code)
+    : null;
 }

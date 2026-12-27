@@ -423,9 +423,12 @@
   font-size: 16px;
   font-weight: 600;
 }
-.rq-cases {
-  margin: 0 -10px;
-  width: calc(100% + 24px);
+/* As wide as its box, its words level with the text above. */
+.rq-cases :is(th, td):first-child {
+  padding-left: 0;
+}
+.rq-cases :is(th, td):last-child {
+  padding-right: 0;
 }
 .rq-formula {
   display: block;
@@ -663,9 +666,6 @@
     display: block;
     width: auto;
   }
-  .rq-cases {
-    margin: 0;
-  }
   .rq-card .rt tbody tr {
     padding: 10px 0;
     border-bottom: 1px solid var(--rule-soft);
@@ -875,5 +875,9 @@
 @media (max-width: 719px) {
   .rq-card .vz-axis-row {
     display: none;
+  }
+  /* 40px to a thumb; padding on a word in a line moves nothing. */
+  .rq-card .cs-meta a {
+    padding-block: 12px;
   }
 }

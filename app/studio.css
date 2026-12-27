@@ -314,6 +314,10 @@ form.st-brief-form > button.act {
 }
 
 @media (max-width: 719px) {
+  /* To a thumb: the press reaches above and below the words, the line stays. */
+  .st-src a {
+    padding-block: 12px;
+  }
   .st-terms,
   .st-brief-form {
     grid-template-columns: minmax(0, 1fr);

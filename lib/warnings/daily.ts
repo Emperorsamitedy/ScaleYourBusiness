@@ -14,15 +14,21 @@
 //      watch, written only when no warning stands (lib/watch/job). What
 //      moved or cleared waits for Monday;
 //   3. the sweep (./sweep): the lines that are news become a phone alert and
-//      one email.
+//      one email;
+//   4. last, so no alert waits for it: the questions handed to Lex, those still
+//      waiting and those with a new website or connection to look at
+//      (lib/intake/look-up/daily).
 //
 // Arithmetic over what is already in the database: no connector is read
 // (the daily sync has run by then), nothing is proposed, and no model is
-// called. One step failing is logged and the next still runs.
+// called, but for the last step's own, under its caps. One step failing is
+// logged and the next still runs.
 
 import { logSafeError } from "../core/log-safe";
 import type { EmailFetch } from "../auth/email";
 import type { PushService } from "../push/send";
+import type { DailyLookUps } from "../intake/look-up/daily";
+import { runDailyLookUps } from "../intake/look-up/daily";
 import { runStockWarnings } from "../stock/warnings";
 import { runDailyCashWarnings } from "../watch/job";
 import type { SweepResult } from "./sweep";
@@ -32,6 +38,7 @@ export interface DailyWarningsResult {
   /** Null when the step failed as a whole. */
   stock: { logged: number; failed: number } | null;
   cash: { looked: number; appeared: number } | null;
+  look_ups: DailyLookUps | null;
   alerts: SweepResult;
 }
 
@@ -59,5 +66,6 @@ export async function runDailyWarnings(
   const stock = await step("stock", () => runStockWarnings(now, scope));
   const cash = await step("cash", () => runDailyCashWarnings(now, scope));
   const alerts = await raiseDueWarningAlerts(now, opts);
-  return { stock, cash, alerts };
+  const look_ups = await step("look_ups", () => runDailyLookUps(now, scope));
+  return { stock, cash, alerts, look_ups };
 }

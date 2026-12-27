@@ -444,7 +444,7 @@ export function TeamScreen() {
       <Frame title={tr("off.title")}>
         <SheetCard>
           <p className="tm-copy">{tr("off.body")}</p>
-          <Link className="act solid tm-go" href="/settings">
+          <Link className="act solid tm-go" href="/settings?focus=module-team">
             {tr("off.go")}
           </Link>
         </SheetCard>

@@ -12,6 +12,7 @@
 // the proposal then covers these choices with the caption and the video.
 
 import { useEffect, useState } from "react";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 
 type Privacy = "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "FOLLOWER_OF_CREATOR" | "SELF_ONLY";
@@ -55,6 +56,8 @@ export function TikTokPostForm({
   const { tr } = useTr("content");
   const [creator, setCreator] = useState<CreatorView | null>(null);
   const [loadFailed, setLoadFailed] = useState<string | null>(null);
+  /** Raised by "Try again": the account is read once more. */
+  const [attempt, setAttempt] = useState(0);
   const [privacy, setPrivacy] = useState<Privacy | "">(state.settings?.privacy_level ?? "");
   const [comment, setComment] = useState(state.settings?.allow_comment ?? false);
   const [duet, setDuet] = useState(state.settings?.allow_duet ?? false);
@@ -66,6 +69,7 @@ export function TikTokPostForm({
   useEffect(() => {
     if (!state.can_choose) return;
     let live = true;
+    setLoadFailed(null);
     // TikTok's rule: the latest creator info, read when the post form renders.
     void fetch("/api/content/tiktok")
       .then(async (res) => {
@@ -78,7 +82,7 @@ export function TikTokPostForm({
     return () => {
       live = false;
     };
-  }, [state.can_choose]);
+  }, [state.can_choose, attempt]);
 
   const privacyWord = (p: Privacy) => tr(`tiktok.privacy.${p}`);
 
@@ -152,7 +156,12 @@ export function TikTokPostForm({
   return (
     <div className="ct-why" role="group" aria-label={tr("tiktok.title")}>
       <p className="cs-label">{tr("tiktok.title")}</p>
-      {loadFailed !== null && <p className="cn-error">{loadFailed}</p>}
+      {loadFailed !== null && (
+        <>
+          <p className="cn-error">{loadFailed}</p>
+          <Retry onRetry={() => setAttempt((n) => n + 1)} />
+        </>
+      )}
       {creator === null && loadFailed === null && <p>{tr("tiktok.loading")}</p>}
       {creator !== null && (
         <>

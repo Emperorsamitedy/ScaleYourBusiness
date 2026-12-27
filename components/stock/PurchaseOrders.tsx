@@ -25,6 +25,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { PoBlock, PoDraftView } from "../../app/api/stock/route";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { moneyText } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { PO_APPROVAL_MAX_AGE_DAYS } from "../../lib/execution/stale";
@@ -181,16 +182,29 @@ export function DraftForm({
           />
         </label>
       </Fold>
-      <button
-        type="button"
-        className="act solid st-po-go"
-        disabled={
-          busy || blocked || chosen.length === 0 || email.trim() === "" || address.trim() === ""
-        }
-        onClick={() => void submit()}
-      >
-        {busy ? tr("po.working") : tr("order.button")}
-      </button>
+      <div className="needs-row">
+        <button
+          type="button"
+          className="act solid st-po-go"
+          disabled={
+            busy || blocked || chosen.length === 0 || email.trim() === "" || address.trim() === ""
+          }
+          onClick={() => void submit()}
+        >
+          {busy ? tr("po.working") : tr("order.button")}
+        </button>
+        {/* Why it is off, beside it: Lex is still watching, or what isn't filled in. */}
+        {held !== null && <span className="needs">{held}</span>}
+        {!blocked && (
+          <Needs
+            of={[
+              chosen.length === 0 && "item",
+              email.trim() === "" && "email",
+              address.trim() === "" && "address",
+            ]}
+          />
+        )}
+      </div>
       {said && (
         <p className="st-copy">
           {said.text} {said.made && <Link href="/proposals">{tr("waitingForYou")}</Link>}

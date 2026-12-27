@@ -66,6 +66,8 @@ export function useBarFit(ref: RefObject<HTMLElement | null>, live: boolean): vo
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(fit);
     };
+    // The name may come back now: a phone's first paint leaves it out (app/shell.css).
+    bar.dataset.measured = "";
     fit();
     // The window's width, and the words inside (another language, a business
     // named, a count arriving). The fold itself is an attribute, which is not

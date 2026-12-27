@@ -87,6 +87,10 @@ describe("fillRowName", () => {
       "Marketplace: Etsy",
     );
   });
+  it("calls it what the owner did, in place of an option (TASKS-TEDI 100)", () => {
+    const type = { code: "other", label_raw: "church fairs" };
+    expect(fillRowName(channel, from({ type }))).toBe("church fairs");
+  });
   it("leaves a named kind of row with no name unnamed", () => {
     expect(fillRowName([{ key: "name", options: [] }], from({ type: "x" }))).toBeNull();
     expect(fillRowName(channel, from({}))).toBeNull();

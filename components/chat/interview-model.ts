@@ -16,9 +16,11 @@
 // says (uploads are not open yet). Typed words that plainly ask for the
 // interview start it, with no model.
 
+import { ownWordsIn } from "../../lib/core/enum-value";
 import { readBoxFigure } from "../../lib/intake/amount-input";
 import type { CellGap } from "../../lib/intake/basis";
 import { gapOfCell, readCell } from "../../lib/intake/basis";
+import { ownAnswer } from "../../lib/intake/own-answer";
 import { saysUnknown } from "../../lib/intake/said-words";
 import { localToday, readTypedDate } from "../../lib/intake/typed-date";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -185,9 +187,24 @@ export function typedAnswer(
   };
 }
 
-/** Pure: the picked options of a "many" question as its answer, or null when none is picked. */
-export function pickedAnswer(picked: readonly string[]): AnswerAction | null {
-  return picked.length === 0 ? null : { kind: "value", wire: [...picked] };
+/**
+ * Pure: a choice with the person's own words (TASKS-TEDI 100) as its answer
+ * goes and as the conversation keeps it: among the options where several can be
+ * picked, in place of one where only one can.
+ */
+export function withOwnWords(
+  several: boolean,
+  choices: readonly Choice[],
+  ids: readonly string[],
+  words: string | null,
+): { wire: unknown; said: string } {
+  const picked = choices.filter((c) => ids.includes(c.id));
+  if (!several && words !== null) return { wire: ownAnswer(words), said: words };
+  if (!several) return { wire: picked[0]?.wire, said: picked[0]?.label ?? "" };
+  return {
+    wire: [...picked.map((c) => c.wire), ...(words === null ? [] : [ownAnswer(words)])],
+    said: [...picked.map((c) => c.label), ...(words === null ? [] : [words])].join(", "),
+  };
 }
 
 /** One exchange of the interview, as the conversation shows it afterwards. */
@@ -222,26 +239,6 @@ export function exchangeOf(
 /** Pure: an answer taken back leaves the list, and so does what was left out of a table built anew. */
 export const withoutTakenBack = (past: readonly Kept[], x: Kept): Kept[] =>
   past.filter((e) => e.n !== x.n && e.of !== x.id);
-
-/** Pure: an answer in the words the conversation keeps beside its question. */
-export function answerWords(
-  action: AnswerAction,
-  choices: readonly Choice[],
-  typed: string,
-  words: { unknown: string; skipped: string },
-): string {
-  if (action.kind === "unknown") return words.unknown;
-  if (action.kind === "skip") return words.skipped;
-  if (action.kind !== "value") return "";
-  const wire = action.wire;
-  if (Array.isArray(wire)) {
-    return wire
-      .map((code) => choices.find((c) => c.wire === code)?.label ?? String(code))
-      .join(", ");
-  }
-  const one = choices.find((c) => c.wire === wire);
-  return one ? one.label : typed.trim();
-}
 
 /* ── a table of rows, built in the conversation ── */
 
@@ -415,7 +412,7 @@ export function rowWords(
     const v = readCell(row[f.key]).wire;
     if (v === undefined || v === null || v === "") continue;
     const label = (code: unknown): string =>
-      f.options.find((o) => o.code === code)?.label ?? String(code);
+      ownWordsIn(code) ?? f.options.find((o) => o.code === code)?.label ?? String(code);
     if (Array.isArray(v)) {
       if (v.length > 0) out.push(v.map(label).join(", "));
     } else if (typeof v === "boolean") out.push(v ? say.yes : say.no);

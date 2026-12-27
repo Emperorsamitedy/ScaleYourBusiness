@@ -90,6 +90,27 @@ connected shop, which is offered first. Code: `lib/site-products`.
 - **P6. A site that can't be read says why:** no address, a private address,
   not allowed, a password, too slow, not reached, no products there.
 
+## One question at a time: "Lex, check it yourself" (TASKS-TEDI 101)
+
+A question handed to Lex (data-model §6.5, `lib/intake/look-up`) may be looked
+for on the business's own website, whichever question it is, but for lists of
+records and files. R1, R2, R4 and R6 hold, with the same reader and the same
+quote check, and three differences:
+
+- **L1.** Only the website on record and its standard pages are read, never a
+  social profile, and one Haiku call (workload `parser`) covers every question
+  waiting. The caps are the look-up's own (data-model §6.5), not R5's.
+- **L2.** The quote must hold the value, not only stand on the page: the
+  figure, the amount in its currency, the date, the words, or the name of the
+  product chosen. For a yes, a no or one of the bank's own choices, the quote
+  shares a word of substance with the question or its explanation, or with
+  the choice itself, in any of the app's languages; words any business uses
+  ("customers", "business") don't count. A no also needs a "no", "not",
+  "never" or "without" in the quote. What fails is not found. The model is
+  told that leaving a question out is a right answer.
+- **L3.** The yes is given to one answer at a time, in the interview or on the
+  fact sheet, and may be days after the page was read.
+
 ## Not built
 
 - Searching the web for the business by name (the owner gives the links).

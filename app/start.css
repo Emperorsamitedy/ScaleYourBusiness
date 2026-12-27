@@ -101,7 +101,7 @@
     background-color var(--d-press, 0.12s) linear,
     color var(--d-press, 0.12s) linear;
 }
-.gs-btn:hover {
+.gs-btn:hover:not(:disabled) {
   background: var(--sheet-ink);
   color: var(--paper);
 }
@@ -109,7 +109,7 @@
   background: var(--sheet-ink);
   color: var(--paper);
 }
-.gs-btn.gs-primary:hover {
+.gs-btn.gs-primary:hover:not(:disabled) {
   background: var(--paper);
   color: var(--sheet-ink);
 }
@@ -121,6 +121,11 @@
 .gs-head .gs-btn.gs-primary:hover {
   background: transparent;
   color: var(--desk-ink);
+}
+/* Off until there is something to press it for. */
+.gs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .gs-btn:focus-visible {
   outline: 3px solid var(--sheet-ink);

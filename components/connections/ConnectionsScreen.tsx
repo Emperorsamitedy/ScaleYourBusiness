@@ -12,14 +12,17 @@
 // only tested, how far its history reaches, the last error, matching,
 // sync and disconnect. Connect opens the setup steps and the credential
 // form, which render the scope registry (SCOPE_GUIDE), so the screen
-// cannot promise a permission the code doesn't declare. Below it, write
-// access (P3-20h) keeps visibly apart: its own sheet and its own consent.
+// cannot promise a permission the code doesn't declare. Write access
+// (P3-20h) keeps visibly apart: its own part and its own consents. Beside the
+// list, only the accounts already connected that could be given more
+// (TASKS-TEDI 103), each leading to its own consent there.
 //
 // L-3d: the screen's fixed words are the "connections" catalogue, and so
 // are the registry's guide lines and form labels, word for word in English
 // (words.ts); dates and counts are the reader's writing. What the server
 // words (its errors, the role refusals) stays English until L-4.
 
+import type { ReactNode } from "react";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Fold } from "../sheet/Fold";
@@ -27,7 +30,7 @@ import { TabPanel, Tabs } from "../ui/Tabs";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { ExecView } from "./ExecutionSection";
-import { ExecutionSection, SOCIAL_WRITE_TITLE } from "./ExecutionSection";
+import { ExecutionSection } from "./ExecutionSection";
 import type { EmailView } from "./EmailCampaignSection";
 import { EmailCampaignSection } from "./EmailCampaignSection";
 import type { GoogleView } from "./GoogleBusinessSection";
@@ -35,20 +38,27 @@ import { GoogleBusinessSection } from "./GoogleBusinessSection";
 import type { TikTokView } from "./TikTokAdsSection";
 import { TikTokAdsSection } from "./TikTokAdsSection";
 import type { InstagramLoginView } from "./InstagramLoginSection";
-import { INSTAGRAM_TITLE, InstagramLoginSection } from "./InstagramLoginSection";
+import { InstagramLoginSection } from "./InstagramLoginSection";
 import type { TikTokPostingView } from "./TikTokPostingSection";
-import { TIKTOK_TITLE, TikTokPostingSection } from "./TikTokPostingSection";
+import { TikTokPostingSection } from "./TikTokPostingSection";
 import type { GoogleAdsView } from "./GoogleAdsSection";
 import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
+import { RaiseCard, raiseName } from "./RaiseCard";
+import type { WriteCardId } from "./raise";
+import { canAsk, cardFromSearch, isWriteCard, stillRaisable, writePlaces } from "./raise";
+import { showCard } from "./show-card";
+import type { HeldConnection } from "../../lib/execution/raises";
+import { raises } from "../../lib/execution/raises";
 import type { CnTab, SocialRow } from "./patch";
 import {
   PLATFORM_GROUPS,
   headline,
   inGroup,
   lastRead,
+  platformGroup,
   socialRows,
   tabCounts,
   tabFromSearch,
@@ -65,7 +75,15 @@ import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stre
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
 import type { CnTr } from "./words";
-import { givesText, guideLine, joinSentences, moment, percent, storedDay } from "./words";
+import {
+  givesText,
+  guideLine,
+  joinSentences,
+  labelList,
+  moment,
+  percent,
+  storedDay,
+} from "./words";
 import { Retry } from "../sheet/Retry";
 
 type Verification = "reported" | "probed";
@@ -599,9 +617,11 @@ function SourceSettings({
 
 function ConnectPanel({
   provider,
+  onStart,
   onConnected,
 }: {
   provider: ProviderOption;
+  onStart: () => void;
   onConnected: (message: string) => Promise<void>;
 }) {
   const { t } = useCn();
@@ -623,6 +643,7 @@ function ConnectPanel({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    onStart();
     setBusy(true);
     setError(null);
     // One field travels as itself; several travel as one JSON object,
@@ -745,28 +766,15 @@ function Standing({
   );
 }
 
-/** Where each social connection's own section starts, for when it has nothing to open. */
-const SECTION_TITLE: Readonly<Record<SocialRow["via"], string>> = {
-  meta_publish: SOCIAL_WRITE_TITLE,
-  instagram: INSTAGRAM_TITLE,
-  tiktok: TIKTOK_TITLE,
+/** The permission card behind each social connection in the list. */
+const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
+  meta_publish: "meta_publish",
+  instagram: "instagram_publish",
+  tiktok: "tiktok_publish",
 };
 
-/**
- * Bring a social connection's section into sight and, when it isn't connected
- * yet, open what it asks: its own Connect button, pressed for the person who
- * already pressed one. The consent and the sign-in stay that section's.
- */
-function showSocial(row: SocialRow): void {
-  const grant = document.querySelector<HTMLButtonElement>(`[aria-controls="cn-grant-${row.via}"]`);
-  if (row.status === null && grant?.getAttribute("aria-expanded") === "false") grant.click();
-  const at =
-    grant?.closest(".cs") ??
-    document.getElementById(SECTION_TITLE[row.via]) ??
-    document.getElementById("cn-write-start");
-  at?.scrollIntoView({ block: "start" });
-  grant?.focus({ preventScroll: true });
-}
+/** Where the person is taken on the last part: one permission's card, or everything not given yet. */
+type GoTo = { card: WriteCardId; open: boolean } | "all";
 
 /** Instagram, Facebook or TikTok in the list; its button opens the connection that holds it. */
 function SocialPlatformRow({ row, onOpen }: { row: SocialRow; onOpen: () => void }) {
@@ -780,13 +788,15 @@ function SocialPlatformRow({ row, onOpen }: { row: SocialRow; onOpen: () => void
         </span>
       </th>
       <td className="cn-last">
-        <Standing status={row.status} />
+        {row.available ? <Standing status={row.status} /> : t("tiktok.notSetUpYet")}
       </td>
       <td className="cn-act">
-        <button type="button" className="prop-btn" onClick={onOpen}>
-          {row.status !== null ? t("panel.settings") : t("panel.connect")}
-          <span className="sr-only"> {row.label}</span>
-        </button>
+        {row.available && (
+          <button type="button" className="prop-btn" onClick={onOpen}>
+            {row.status !== null ? t("panel.settings") : t("panel.connect")}
+            <span className="sr-only"> {row.label}</span>
+          </button>
+        )}
       </td>
     </tr>
   );
@@ -808,9 +818,19 @@ export function ConnectionsScreen() {
   // does), and before any section is drawn: they wait for the screen's data,
   // and a section clears its own sign-in result from the address.
   const [tab, setTab] = useState<CnTab>("read");
+  // TASKS-TEDI 103: the permission asked for, by a button or by the address; the others fold away.
+  const [asked, setAsked] = useState<WriteCardId | null>(null);
+  /** Cards that just changed: they stay in sight, with what they say about it. */
+  const [kept, setKept] = useState<ReadonlySet<WriteCardId>>(new Set());
+  const [restOpen, setRestOpen] = useState(false);
+  /** The source just connected, until its row under "Give more access" has been said. */
+  const [connected, setConnected] = useState<string | null>(null);
+  /** What it could be given, said to a screen reader until the next connect or disconnect. */
+  const [raisedNow, setRaisedNow] = useState<readonly WriteCardId[]>([]);
   useEffect(() => {
-    const asked = tabFromSearch(window.location.search);
-    if (asked !== null) setTab(asked);
+    const part = tabFromSearch(window.location.search);
+    if (part !== null) setTab(part);
+    setAsked(cardFromSearch(window.location.search));
   }, []);
   // P4-15: campaign email, its own consent.
   const [email, setEmail] = useState<EmailView | null>(null);
@@ -822,16 +842,17 @@ export function ConnectionsScreen() {
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
   // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
   const [page, setPage] = useState<{ page: boolean; instagram: boolean } | null>(null);
-  // TASKS-TEDI 92: the platform whose Connect was pressed in the list, or "all" for the rest of them.
-  const [goTo, setGoTo] = useState<SocialRow | "all" | null>(null);
+  // TASKS-TEDI 92: the permission whose button was pressed in the list, or "all" for the rest of them.
+  const [goTo, setGoTo] = useState<GoTo | null>(null);
   useEffect(() => {
     // Once its part is on screen: a hidden section can't be scrolled to.
     if (goTo === null || tab !== "write") return;
     if (goTo === "all") {
-      const first = document.getElementById("cn-write-start");
+      const first =
+        document.getElementById("cn-write-rest") ?? document.getElementById("cn-write-start");
       first?.scrollIntoView({ block: "start" });
       first?.focus({ preventScroll: true });
-    } else showSocial(goTo);
+    } else showCard(goTo);
     setGoTo(null);
   }, [goTo, tab]);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
@@ -944,6 +965,64 @@ export function ConnectionsScreen() {
     void loadTtads();
   }, [load, loadExec, loadEmail, loadGoogle, loadTiktok, loadInstagram, loadGads, loadTtads]);
 
+  /** Again after Meta's publishing changed: whether its Page has Instagram with it. */
+  const loadPage = useCallback(async () => {
+    try {
+      const res = await fetch("/api/page-setup");
+      if (res.ok)
+        setPage(((await res.json()) as { connected: NonNullable<typeof page> }).connected);
+    } catch {
+      // What was known stays.
+    }
+  }, []);
+
+  /** A permission was given or taken back: read it again, and stay with its card where it now stands. */
+  const changed = async (card: WriteCardId, ...reload: (() => Promise<void>)[]) => {
+    setKept((k) => new Set(k).add(card));
+    await Promise.all([loadExec(), ...reload.map((f) => f())]);
+    setGoTo({ card, open: false });
+  };
+
+  // What an account already connected could still be given, and what paused (lib/execution/raises).
+  const live = (view?.connections ?? []).filter((c) => c.status !== "disconnected");
+  const held: HeldConnection[] = exec?.connections.filter((c) => c.status !== "disconnected") ?? [];
+  const holds = (id: WriteCardId) => held.some((c) => c.provider === id);
+  const instagramApart = instagram?.configured === true || holds("instagram_publish");
+  const more = raises({
+    reads: live,
+    writes: exec === null ? null : held,
+    offered: (id) =>
+      canAsk(id, {
+        signIns: {
+          instagram_publish: instagram,
+          tiktok_publish: tiktok,
+          tiktok_ads: ttads,
+          google_business_reviews: google,
+          google_ads: gads,
+        },
+        listed: exec?.providers.map((p) => p.id) ?? [],
+      }),
+    // Until it is known that the Page has no Instagram with it, nothing more is offered for it.
+    covered: new Set(
+      holds("meta_publish") && page?.instagram !== false ? (["instagram_publish"] as const) : [],
+    ),
+  }).filter((r) => isWriteCard(r.write));
+  const raised = more.filter((r) => r.from !== null && r.from === connected).map((r) => r.write);
+  const raisedKey = raised.join(" ");
+  useEffect(() => {
+    if (connected === null) return;
+    const now = raisedKey.split(" ").filter(isWriteCard);
+    if (now.length > 0) {
+      setRaisedNow(now);
+      // The form that was just sent may have been a long way down.
+      document.getElementById("cn-raise")?.scrollIntoView({ block: "nearest" });
+    }
+    setConnected(null);
+  }, [connected, raisedKey]);
+  const raisedNames = stillRaisable(raisedNow, more).map((id) =>
+    raiseName(t, id, instagramApart, locale),
+  );
+
   /**
    * Read one source again now. Its progress and how it ended are said where it
    * was asked for: in the source's own row, or by the buttons above the tabs.
@@ -990,6 +1069,7 @@ export function ConnectionsScreen() {
   };
 
   const disconnectOne = async (c: Connection) => {
+    setRaisedNow([]);
     setBusy(c.id);
     try {
       const { ok, payload } = await send("/api/connections", "DELETE", { id: c.id });
@@ -1041,7 +1121,6 @@ export function ConnectionsScreen() {
   }
   if (view === null) return null;
 
-  const live = view.connections.filter((c) => c.status !== "disconnected");
   const past = view.connections.filter((c) => c.status === "disconnected");
   const now = Date.now();
 
@@ -1082,12 +1161,135 @@ export function ConnectionsScreen() {
       instagram === null
         ? null
         : { configured: instagram.configured, status: instagram.connection?.status ?? null },
-    tiktok: tiktok?.connection?.status ?? null,
+    tiktok:
+      tiktok === null
+        ? null
+        : { configured: tiktok.configured, status: tiktok.connection?.status ?? null },
   });
-  const show = (where: SocialRow | "all") => {
+  const show = (where: GoTo) => {
     setTab("write");
     setGoTo(where);
+    setRestOpen(where === "all");
+    if (where === "all") return;
+    setAsked(where.card);
+    setKept(new Set());
   };
+
+  const execCard = (id: "meta_ads" | "meta_publish" | "shopify_write"): ReactNode =>
+    exec !== null && exec.providers.some((p) => p.id === id) ? (
+      <ExecutionSection
+        view={exec}
+        provider={id}
+        onChanged={() => (id === "meta_publish" ? changed(id, loadPage) : changed(id))}
+      />
+    ) : null;
+  const cards: Readonly<Record<WriteCardId, ReactNode>> = {
+    meta_ads: execCard("meta_ads"),
+    meta_publish: execCard("meta_publish"),
+    // 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete.
+    instagram_publish: instagram !== null && (
+      <InstagramLoginSection
+        view={instagram}
+        onChanged={() => changed("instagram_publish", loadInstagram)}
+      />
+    ),
+    // 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit.
+    tiktok_publish: tiktok !== null && (
+      <TikTokPostingSection view={tiktok} onChanged={() => changed("tiktok_publish", loadTiktok)} />
+    ),
+    // TikTok Ads — reading and acting are one TikTok permission list, so one consent.
+    tiktok_ads: ttads !== null && (
+      <TikTokAdsSection view={ttads} onChanged={() => changed("tiktok_ads", loadTtads, load)} />
+    ),
+    shopify_write: execCard("shopify_write"),
+    // I-45a: Google Business Profile — a permission that can write; reads reviews, posts what you approve.
+    google_business_reviews: google !== null && (
+      <GoogleBusinessSection
+        view={google}
+        earlier={held.some((c) => c.provider === "google_business_reviews" && c.earlier_consent)}
+        onChanged={() => changed("google_business_reviews", loadGoogle)}
+      />
+    ),
+    // P2-20 / P3-22: Google Ads — a permission that can write; SYB reads, and changes only what you approve.
+    google_ads: gads !== null && (
+      <GoogleAdsSection view={gads} onChanged={() => changed("google_ads", loadGads, load)} />
+    ),
+    // P4-15: campaign email — no token of yours, SYB's own email service, your consent.
+    email_campaign: email !== null && (
+      <EmailCampaignSection view={email} onChanged={() => changed("email_campaign", loadEmail)} />
+    ),
+  };
+  const places = writePlaces({
+    drawn: (Object.keys(cards) as WriteCardId[]).filter((id) => Boolean(cards[id])),
+    // The write side's own list, and each card's own word where that couldn't be read.
+    held: new Set([
+      ...held.map((c) => c.provider),
+      ...(instagram?.connection ? ["instagram_publish"] : []),
+      ...(tiktok?.connection ? ["tiktok_publish"] : []),
+      ...(ttads?.connection ? ["tiktok_ads"] : []),
+      ...(google?.connection ? ["google_business_reviews"] : []),
+      ...(gads?.connection ? ["google_ads"] : []),
+      ...(email?.connection ? ["email_campaign"] : []),
+    ]),
+    raisable: new Set(more.map((r) => r.write)),
+    asked,
+    // A sign-in waiting for its account to be picked is not folded away.
+    kept: new Set([
+      ...kept,
+      ...(google?.pick ? ["google_business_reviews"] : []),
+      ...(gads?.pick ? ["google_ads"] : []),
+    ]),
+  });
+  /** One card, in its own lock: the fold's button beside it works for every role. */
+  const slot = (id: WriteCardId, folded = false) => (
+    <fieldset key={id} className="role-lock cn-slot" disabled={consentWhy !== null} hidden={folded}>
+      {cards[id]}
+    </fieldset>
+  );
+  // One list, so a card that moves within it keeps what it says and what was typed.
+  const writeList: ReactNode[] = [
+    <h2 key="given" className="cn-group-title" id="cn-write-start" tabIndex={-1}>
+      {places.given.length > 0
+        ? t("write.given")
+        : t(exec === null ? "headline.writesUnknown" : "write.none")}
+    </h2>,
+    ...places.given.map((id) => slot(id)),
+  ];
+  if (places.next.length > 0) {
+    writeList.push(
+      <h2 key="next" className="cn-group-title">
+        {t("raise.title")}
+      </h2>,
+      ...places.next.map((id) => slot(id)),
+    );
+  }
+  if (places.rest.length > 0) {
+    writeList.push(
+      <h2 key="rest" className="cn-group-title">
+        <button
+          type="button"
+          className="cn-rest"
+          id="cn-write-rest"
+          aria-expanded={restOpen}
+          onClick={() => setRestOpen(!restOpen)}
+        >
+          {t("write.rest", { count: places.rest.length })}
+        </button>
+      </h2>,
+    );
+    for (const group of PLATFORM_GROUPS) {
+      const ids = places.rest.filter((id) => platformGroup(id) === group);
+      if (ids.length === 0) continue;
+      if (restOpen) {
+        writeList.push(
+          <h3 key={group} className="cn-group-title">
+            {t(`group.${group}`)}
+          </h3>,
+        );
+      }
+      writeList.push(...ids.map((id) => slot(id, !restOpen)));
+    }
+  }
 
   return (
     <main className="screen cn-screen">
@@ -1140,7 +1342,22 @@ export function ConnectionsScreen() {
       />
 
       {/* Each part stays in the page while another is open: a file half pasted is not lost. */}
-      <TabPanel id="cn" tab="read" open={tab === "read"} keep>
+      <TabPanel
+        id="cn"
+        tab="read"
+        open={tab === "read"}
+        keep
+        className={more.length > 0 ? "cn-two" : ""}
+      >
+        <p className="sr-only" role="status">
+          {raisedNames.length > 0 && t("raise.added", { label: labelList(raisedNames, locale) })}
+        </p>
+        <RaiseCard
+          rows={more}
+          instagramApart={instagramApart}
+          why={consentWhy}
+          onRaise={(card) => show({ card, open: true })}
+        />
         <fieldset className="role-lock" disabled={connectWhy !== null}>
           <section className="cs cn-panel" aria-labelledby="cn-panel-title">
             <header className="cs-head">
@@ -1181,7 +1398,11 @@ export function ConnectionsScreen() {
                         </th>
                       </tr>
                       {posting.map((s) => (
-                        <SocialPlatformRow key={s.id} row={s} onOpen={() => show(s)} />
+                        <SocialPlatformRow
+                          key={s.id}
+                          row={s}
+                          onOpen={() => show({ card: SOCIAL_CARD[s.via], open: s.status === null })}
+                        />
                       ))}
                       {listed.map((r) => {
                         const c = r.connection;
@@ -1247,10 +1468,12 @@ export function ConnectionsScreen() {
                                   ) : r.provider !== null ? (
                                     <ConnectPanel
                                       provider={r.provider}
+                                      onStart={() => setRaisedNow([])}
                                       onConnected={async (message) => {
                                         setNotice(message);
                                         setOpen(null);
                                         await load();
+                                        setConnected(r.id);
                                       }}
                                     />
                                   ) : null}
@@ -1301,79 +1524,13 @@ export function ConnectionsScreen() {
         {/* Guided page set-up: for an owner with no Page yet. It reads and copies only, so it
             sits outside the lock that keeps a manager from granting write access. */}
         <PageSetupSection onRead={setPage} />
-        <fieldset className="role-lock" disabled={consentWhy !== null}>
-          {consentWhy !== null && (
-            <p className="cn-banner" role="note">
-              {consentWhy}
-            </p>
-          )}
-          {/* P3-20h: write access, visibly apart from everything above. */}
-          <h2 className="cn-group-title" id="cn-write-start" tabIndex={-1}>
-            {t("group.social")}
-          </h2>
-          <div className="cn-pairs">
-            {exec !== null && <ExecutionSection view={exec} group="social" onChanged={loadExec} />}
-
-            {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}
-            {instagram !== null && (
-              <InstagramLoginSection
-                view={instagram}
-                onChanged={async () => {
-                  await Promise.all([loadInstagram(), loadExec()]);
-                }}
-              />
-            )}
-
-            {/* 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit. */}
-            {tiktok !== null && (
-              <TikTokPostingSection
-                view={tiktok}
-                onChanged={async () => {
-                  await Promise.all([loadTiktok(), loadExec()]);
-                }}
-              />
-            )}
-
-            {/* TikTok Ads — reading and acting are one TikTok permission list, so one consent. */}
-            {ttads !== null && (
-              <TikTokAdsSection
-                view={ttads}
-                onChanged={async () => {
-                  await Promise.all([loadTtads(), loadExec(), load()]);
-                }}
-              />
-            )}
-          </div>
-
-          <h2 className="cn-group-title">{t("group.other")}</h2>
-          <div className="cn-pairs">
-            {exec !== null && <ExecutionSection view={exec} group="other" onChanged={loadExec} />}
-
-            {/* I-45a: Google Business Profile — a permission that can write, used only to read reviews. */}
-            {google !== null && (
-              <GoogleBusinessSection
-                view={google}
-                onChanged={async () => {
-                  // The headline counts every write consent, so it re-reads too.
-                  await Promise.all([loadGoogle(), loadExec()]);
-                }}
-              />
-            )}
-
-            {/* P2-20 / P3-22: Google Ads — a permission that can write; SYB reads, and changes only what you approve. */}
-            {gads !== null && (
-              <GoogleAdsSection
-                view={gads}
-                onChanged={async () => {
-                  await Promise.all([loadGads(), loadExec(), load()]);
-                }}
-              />
-            )}
-
-            {/* P4-15: campaign email — no token of yours, SYB's own email service, your consent. */}
-            {email !== null && <EmailCampaignSection view={email} onChanged={loadEmail} />}
-          </div>
-        </fieldset>
+        {consentWhy !== null && (
+          <p className="cn-banner" role="note">
+            {consentWhy}
+          </p>
+        )}
+        {/* P3-20h: write access, visibly apart from what is read. What is given comes first. */}
+        <div className="cn-pairs cn-writes">{writeList}</div>
       </TabPanel>
     </main>
   );

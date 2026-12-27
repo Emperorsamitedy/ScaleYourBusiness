@@ -20,6 +20,8 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import type { Standing } from "../intake/look-up/standing";
+import { NO_LOOK_UPS } from "../intake/look-up/standing";
 import { getIntakeState } from "../intake/service";
 import { measuredMetricsFor } from "../interviewer/first-interview";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
@@ -32,7 +34,7 @@ const NOTHING: ReadonlySet<string> = new Set();
 
 describe("which questions are still open", () => {
   const open = (status: FieldStatus | undefined) =>
-    stillOpen([q("identity.legal_name")], () => status, NOTHING).length;
+    stillOpen([q("identity.legal_name")], () => status, NOTHING, NO_LOOK_UPS).length;
 
   it("closes on an answer, a worked-out value and an explicit I don't know", () => {
     expect(open("answered")).toBe(0);
@@ -48,7 +50,7 @@ describe("which questions are still open", () => {
 
   it("keeps the order and the questions it was given", () => {
     const status: Record<string, FieldStatus> = { b: "answered" };
-    expect(stillOpen([q("a"), q("b"), q("c")], (k) => status[k], NOTHING)).toEqual([
+    expect(stillOpen([q("a"), q("b"), q("c")], (k) => status[k], NOTHING, NO_LOOK_UPS)).toEqual([
       q("a"),
       q("c"),
     ]);
@@ -57,7 +59,7 @@ describe("which questions are still open", () => {
   it("leaves out one a connection measures while it was never asked, and only then", () => {
     const sales = [q("revenue.monthly_revenue"), q("identity.legal_name")];
     const keys = (status: FieldStatus | undefined, measured: ReadonlySet<string>) =>
-      stillOpen(sales, () => status, measured).map((x) => x.writes_to);
+      stillOpen(sales, () => status, measured, NO_LOOK_UPS).map((x) => x.writes_to);
     const stripe = new Set(["revenue.daily"]);
     expect(keys(undefined, stripe)).toEqual(["identity.legal_name"]);
     expect(keys("unasked", stripe)).toEqual(["identity.legal_name"]);
@@ -65,7 +67,7 @@ describe("which questions are still open", () => {
     expect(keys("skipped", stripe)).toHaveLength(2);
     // A connection that measures something else leaves it open.
     expect(keys(undefined, new Set(["ad_spend.daily"]))).toHaveLength(2);
-    expect(questionCounts(sales, () => undefined, stripe)).toEqual({
+    expect(questionCounts(sales, () => undefined, stripe, NO_LOOK_UPS)).toEqual({
       answered: 0,
       unknown: 0,
       open: 1,
@@ -83,26 +85,63 @@ describe("answered against still needed", () => {
   const five = ["a", "b", "c", "d", "e"].map(q);
 
   it("counts a value, an I don't know and an open question each on its own (rule 5)", () => {
-    const n = questionCounts(five, (k) => status[k], NOTHING);
+    const n = questionCounts(five, (k) => status[k], NOTHING, NO_LOOK_UPS);
     expect(n).toEqual({ answered: 2, unknown: 1, open: 2 });
-    expect(n.open).toBe(stillOpen(five, (k) => status[k], NOTHING).length);
+    expect(n.open).toBe(stillOpen(five, (k) => status[k], NOTHING, NO_LOOK_UPS).length);
   });
 
   it("lists as not sure the I don't knows alone: never a skip, a value or one never asked", () => {
-    const unsure = notSure(five, (k) => status[k]);
+    const unsure = notSure(five, (k) => status[k], NO_LOOK_UPS);
     expect(unsure).toEqual([q("c")]);
-    expect(unsure).toHaveLength(questionCounts(five, (k) => status[k], NOTHING).unknown);
+    expect(unsure).toHaveLength(
+      questionCounts(five, (k) => status[k], NOTHING, NO_LOOK_UPS).unknown,
+    );
     // Answered since, it is off the list; skipped, it is open again and not here.
-    expect(notSure(five, (k) => (k === "c" ? "answered" : status[k]))).toEqual([]);
-    expect(notSure(five, (k) => (k === "c" ? "skipped" : status[k]))).toEqual([]);
+    expect(notSure(five, (k) => (k === "c" ? "answered" : status[k]), NO_LOOK_UPS)).toEqual([]);
+    expect(notSure(five, (k) => (k === "c" ? "skipped" : status[k]), NO_LOOK_UPS)).toEqual([]);
   });
 
   it("shows a new business everything there is to answer, and nothing answered", () => {
-    expect(questionCounts(five, () => undefined, NOTHING)).toEqual({
+    expect(questionCounts(five, () => undefined, NOTHING, NO_LOOK_UPS)).toEqual({
       answered: 0,
       unknown: 0,
       open: 5,
     });
+  });
+});
+
+describe("a question handed to Lex", () => {
+  const five = ["a", "b", "c", "d", "e"].map(q);
+  const status: Record<string, FieldStatus> = { a: "answered", b: "unknown", c: "unknown" };
+  const at = (standing: Standing, measured = NOTHING) => {
+    const lookUps = new Map([["b", standing]]);
+    const statusOf = (k: string) => status[k];
+    const n = questionCounts(five, statusOf, measured, lookUps);
+    return {
+      open: stillOpen(five, statusOf, measured, lookUps).some((x) => x.writes_to === "b"),
+      unsure: notSure(five, statusOf, lookUps).some((x) => x.writes_to === "b"),
+      total: n.answered + n.unknown + n.open,
+    };
+  };
+
+  it("is in no list and no count while Lex looks, and once both have given up", () => {
+    expect(at("looking")).toEqual({ open: false, unsure: false, total: 4 });
+    expect(at("given_up")).toEqual({ open: false, unsure: false, total: 4 });
+  });
+
+  it("is one thing open, never a not sure, while it waits for the person", () => {
+    for (const s of ["found", "back", "passed"] as const) {
+      expect(at(s)).toEqual({ open: true, unsure: false, total: 5 });
+    }
+  });
+
+  it("is not asked again once a connection measures it", () => {
+    const sales = [q("revenue.monthly_revenue")];
+    const open = (standing: Standing, measured: ReadonlySet<string>) =>
+      stillOpen(sales, () => "unknown", measured, new Map([["revenue.monthly_revenue", standing]]))
+        .length;
+    expect(open("back", new Set(["revenue.daily"]))).toBe(0);
+    expect(open("back", NOTHING)).toBe(1);
   });
 });
 

@@ -22,6 +22,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, channels, offers } from "../../db/schema";
 import { createField } from "../core/field";
+import { ownWordsIn } from "../core/enum-value";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { readCurrentField, writeField } from "../profile/field-store";
@@ -297,15 +298,15 @@ async function entityRows(
         no_match,
       });
     } else {
-      const type = asCode(
-        (await readCurrentField<unknown>(profileId, `channels.${id}.type`))?.value,
-      );
-      const platform = asCode(
-        (await readCurrentField<unknown>(profileId, `channels.${id}.platform`))?.value,
-      );
+      const stored = async (field: string) =>
+        (await readCurrentField<unknown>(profileId, `channels.${id}.${field}`))?.value;
+      const [saidType, saidPlatform] = [await stored("type"), await stored("platform")];
+      const type = asCode(saidType);
+      const platform = asCode(saidPlatform);
       const name =
-        [words(type), words(platform)].filter((w): w is string => w !== null).join(" · ") ||
-        "Channel";
+        [ownWordsIn(saidType) ?? words(type), ownWordsIn(saidPlatform) ?? words(platform)]
+          .filter((w): w is string => w !== null)
+          .join(" · ") || "Channel";
       rows.push({ entity_id: id, name, type, platform, mapped, no_match });
     }
   }

@@ -108,6 +108,7 @@ export default async function PricingPage() {
                         action="subscribe"
                         extra={{ tier: p.tier, interval: "year" }}
                         label={tr("chooseYear")}
+                        name={tr("chooseYearFor", { tier: tr(`tier.${p.tier}`) })}
                         words={words}
                         className="ax-textbtn"
                       />

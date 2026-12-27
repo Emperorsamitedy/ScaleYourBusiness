@@ -1,7 +1,8 @@
 // The conversation API — step 46a + P3-36 + feature 33.
 //
 //   GET  /api/chat                          the thread, oldest first, with
-//                                           each reply's change card
+//                                           each reply's change card; a
+//                                           payment's words for its owner only
 //   POST /api/chat { text }                 one owner message, handled end to end
 //   POST /api/chat { action: "confirm",     the owner's click on a drafted
 //                    change_id }            change — the only write a click makes
@@ -18,19 +19,23 @@ import { type NextRequest, NextResponse } from "next/server";
 import { ChangeError, confirmChange, listChanges } from "../../../lib/assistant/changes";
 import { cardView } from "../../../lib/assistant/view";
 import { ChatError, postMessage, readThread } from "../../../lib/chat/service";
-import { requireRole, roleOf } from "../../../lib/auth/roles";
+import { threadFor } from "../../../lib/chat/readable";
+import { refusalFor, requireRole, roleOf } from "../../../lib/auth/roles";
 import { requestLocale } from "../../../lib/i18n/server";
+import { trFor } from "../../../lib/i18n/server-tr";
 
 export async function GET(): Promise<NextResponse> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
   const access = await resolveAccess();
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
-  const [turns, changes] = await Promise.all([
+  const [turns, changes, locale] = await Promise.all([
     readThread(access.profile_id),
     listChanges(access.profile_id),
+    requestLocale(),
   ]);
+  const notTheirs = refusalFor("payments.read", trFor(locale, "roleWords"));
   return NextResponse.json({
-    turns: turns.map((t) => ({
+    turns: threadFor(turns, roleOf(access), notTheirs).map((t) => ({
       id: t.id,
       role: t.role,
       text: t.text,

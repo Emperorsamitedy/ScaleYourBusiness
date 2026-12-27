@@ -36,8 +36,8 @@ import { consentWord, consentWordMatches } from "../../lib/execution/consent-wor
 import type { ConsentId } from "./ConsentFold";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import type { PlatformGroup } from "./patch";
-import { inGroup } from "./patch";
+import { platformGroup } from "./patch";
+import { WRITE_CARDS, metaReturnCard } from "./raise";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";
@@ -83,6 +83,8 @@ export interface ExecConnection {
   granted_scopes: string[];
   /** Why it paused itself, in the owner's words (P3-24b) — the classified Meta refusal. */
   last_error?: string | null;
+  /** Given before the consent covered all it does now (lib/execution/earlier-consent). */
+  earlier_consent?: boolean;
   /** P3-22d, meta_ads: the access tier Meta last reported, verbatim, and in words. */
   access_tier?: string | null;
   access_tier_seen_at?: string | null;
@@ -299,6 +301,7 @@ function ConnectedWrite({
           </>
         )}
       </dl>
+      {c.earlier_consent === true && <p className="cn-note">{t("earlier")}</p>}
       {c.status === "paused" && (
         <p className="cn-error" role="alert">
           {c.last_error != null ? said(c.last_error) : t("pausedDefault")}
@@ -683,58 +686,58 @@ function ConsentForm({
 export const SOCIAL_WRITE_TITLE = "cn-write-title-social";
 
 export function ExecutionSection({
-  view: whole,
-  group,
+  view,
+  provider,
   onChanged,
 }: {
   view: ExecView;
-  /** The platforms this card holds: Meta's under Social media, the shop under Everything else. */
-  group: PlatformGroup;
+  /** The one permission this card asks for: each has its own. */
+  provider: "meta_ads" | "meta_publish" | "shopify_write";
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.write");
-  const view = { ...whole, providers: inGroup(whole.providers, group) };
-  const titleId = group === "social" ? SOCIAL_WRITE_TITLE : "cn-write-title-other";
-  // Each card speaks of its own platforms: a shop is changed, nothing is published there.
-  const shop = group === "other";
+  const p = view.providers.find((x) => x.id === provider);
+  const titleId = provider === "meta_publish" ? SOCIAL_WRITE_TITLE : WRITE_CARDS[provider].title;
+  // Each card speaks of its own platform: a shop is changed, nothing is published there.
+  const shop = platformGroup(provider) === "other";
   const [notice, setNotice] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  const [picking, setPicking] = useState<string | null>(null);
+  const [isOpen, setOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
 
   // The Facebook sign-in comes back to /connections with its outcome in the query.
   useEffect(() => {
-    if (group !== "social") return;
     const back = readLoginReturn();
-    if (back === null) return;
+    // The other Meta card's answer is left for it to read.
+    if (back === null || metaReturnCard(back.provider) !== provider) return;
     clearLoginReturn();
-    const known = view.providers.some((p) => p.id === back.provider);
+    const known = back.provider === provider;
     if (back.kind === "pick" && known) {
-      setPicking(back.provider);
+      setPicking(true);
     } else if (back.kind === "cancelled") {
       setNotice(t("youCancelled"));
     } else {
       // A code from the closed set, never text from the URL (lib/execution/meta-login-reasons).
       setFailure(t(isConnectionsReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
-      if (known) setOpen(back.provider);
+      if (known) setOpen(true);
     }
     // Read once, on arrival: the query is cleared above, so a re-render finds nothing.
   }, []);
 
-  // Meta's write access only: campaign email (P4-15) has its own section.
-  const live = view.connections.filter(
-    (c) => c.status !== "disconnected" && view.providers.some((p) => p.id === c.provider),
-  );
   const access = accessWords(view.access.level, view.facebook_login.available, t);
   const done = async (message: string) => {
     setNotice(message);
     setFailure(null);
-    setOpen(null);
-    setPicking(null);
+    setOpen(false);
+    setPicking(false);
     await onChanged();
   };
 
-  if (view.providers.length === 0) return null;
+  if (p === undefined) return null;
+  const c =
+    view.connections.find((x) => x.provider === provider && x.status !== "disconnected") ?? null;
+  // P3-24b: a paused connection is granted again through the same two ways in.
+  const grantable = c === null || c.status === "paused";
   return (
     <>
       {failure !== null && (
@@ -747,109 +750,101 @@ export function ExecutionSection({
           {notice}
         </p>
       )}
-      {view.providers.map((p, i) => {
-        const c = live.find((x) => x.provider === p.id) ?? null;
-        const isOpen = open === p.id;
-        // P3-24b: a paused connection is granted again through the same two ways in.
-        const grantable = c === null || c.status === "paused";
-        const cardTitle = i === 0 ? titleId : `${titleId}-${p.id}`;
-        return (
-          <section key={p.id} className="cs cn-write-card" aria-labelledby={cardTitle}>
-            <header className="cs-head cn-write-head">
-              <div>
-                <h2 className="cs-title" id={cardTitle}>
-                  {writeLabel(t, p.id, p.label, locale)}
-                </h2>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: statusOf(t, c.status),
-                      })
-                    : t("notGranted")}
-                </p>
-              </div>
-              {c === null && picking !== p.id && (
-                <button
-                  type="button"
-                  className="prop-btn"
-                  aria-expanded={isOpen}
-                  aria-controls={`cn-grant-${p.id}`}
-                  onClick={() => setOpen(isOpen ? null : p.id)}
-                >
-                  {isOpen ? t("close") : t("grant")}
-                </button>
+      <section className="cs cn-write-card" aria-labelledby={titleId}>
+        <header className="cs-head cn-write-head">
+          <div>
+            <h2 className="cs-title" id={titleId}>
+              {writeLabel(t, p.id, p.label, locale)}
+            </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: statusOf(t, c.status),
+                  })
+                : t("notGranted")}
+            </p>
+          </div>
+          {c === null && !picking && (
+            <button
+              type="button"
+              className="prop-btn"
+              aria-expanded={isOpen}
+              aria-controls={`cn-grant-${p.id}`}
+              onClick={() => setOpen(!isOpen)}
+            >
+              {isOpen ? t("close") : t("grant")}
+            </button>
+          )}
+        </header>
+        <div className="cs-body cn-write-body">
+          <div className="cn-wp">
+            <ConsentFold
+              of={p.id as ConsentId}
+              open={grantable && (isOpen || picking)}
+              limit={view.facebook_login.available && view.access.level !== "advanced"}
+            >
+              <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
+              {c !== null && (
+                <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>
               )}
-            </header>
-            <div className="cs-body cn-write-body">
-              <div className="cn-wp">
-                <ConsentFold
-                  of={p.id as ConsentId}
-                  open={grantable && (isOpen || picking === p.id)}
-                  limit={view.facebook_login.available && view.access.level !== "advanced"}
-                >
-                  <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
-                  {c !== null && (
-                    <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>
-                  )}
-                  <ConsentLines provider={p} />
-                  {grantable && <ActionLines provider={p} login={view.facebook_login} />}
-                </ConsentFold>
-                {/* Meta's own access level: nothing to do with a shop. */}
-                {!shop && i === 0 && (
-                  <Fold
-                    className="cn-allows"
-                    summary={t("access.label", { level: t(`access.${access.level}.word`) })}
-                  >
-                    <p>
-                      <strong>{access.headline}</strong> {access.body}
-                    </p>
-                    <ul className="cn-routes">
-                      {access.routes.map((r) => (
-                        <li key={r.title}>
-                          <span className="cn-route-title">
-                            {r.title}
-                            <span className={`word ${r.available ? "ok" : "low"}`}>
-                              {r.available ? t("available") : t("unavailable")}
-                            </span>
-                          </span>
-                          <span className="cn-route-detail">{r.detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Fold>
-                )}
-                {c !== null && (
-                  <ConnectedWrite
-                    c={c}
-                    tierNote={
-                      view.ads_access_note
-                        ? tierNote(t, percent(ADS_TIER_FIGURES.pauseAt, locale))
-                        : null
-                    }
-                    onDone={done}
-                    onReconnect={() => setOpen(isOpen ? null : p.id)}
-                    reconnecting={isOpen}
-                  />
-                )}
-                {grantable && picking === p.id && (
-                  <MetaPicker
-                    provider={p}
-                    onDone={done}
-                    onCancel={(message) => {
-                      setPicking(null);
-                      setNotice(message);
-                    }}
-                  />
-                )}
-                {grantable && isOpen && picking !== p.id && (
-                  <ConsentForm provider={p} login={view.facebook_login} onDone={done} />
-                )}
-              </div>
-            </div>
-          </section>
-        );
-      })}
+              <ConsentLines provider={p} />
+              {grantable && <ActionLines provider={p} login={view.facebook_login} />}
+            </ConsentFold>
+            {/* Meta's own access level: nothing to do with a shop. On both of its cards, since
+                either may be the only one in sight. */}
+            {!shop && (
+              <Fold
+                className="cn-allows"
+                summary={t("access.label", { level: t(`access.${access.level}.word`) })}
+              >
+                <p>
+                  <strong>{access.headline}</strong> {access.body}
+                </p>
+                <ul className="cn-routes">
+                  {access.routes.map((r) => (
+                    <li key={r.title}>
+                      <span className="cn-route-title">
+                        {r.title}
+                        <span className={`word ${r.available ? "ok" : "low"}`}>
+                          {r.available ? t("available") : t("unavailable")}
+                        </span>
+                      </span>
+                      <span className="cn-route-detail">{r.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Fold>
+            )}
+            {c !== null && (
+              <ConnectedWrite
+                c={c}
+                tierNote={
+                  view.ads_access_note
+                    ? tierNote(t, percent(ADS_TIER_FIGURES.pauseAt, locale))
+                    : null
+                }
+                onDone={done}
+                onReconnect={() => setOpen(!isOpen)}
+                reconnecting={isOpen}
+              />
+            )}
+            {grantable && picking && (
+              <MetaPicker
+                provider={p}
+                onDone={done}
+                onCancel={(message) => {
+                  setPicking(false);
+                  setNotice(message);
+                }}
+              />
+            )}
+            {grantable && isOpen && !picking && (
+              <ConsentForm provider={p} login={view.facebook_login} onDone={done} />
+            )}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

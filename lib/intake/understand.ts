@@ -5,25 +5,36 @@
 //
 // Each reading costs a model call and the interview needs no account, so
 // they are capped per business per hour and for everyone per day. Past a
-// cap the reply is "not clear", and the box asks for figures as it would
+// cap the reply is "unread", and the box asks for figures as it would
 // have without a model.
+//
+// Words typed under a list of choices come the same way (TASKS-TEDI 100):
+// matched here against the options in the person's language and in English,
+// then read by lib/parser/read-option. There "not clear" is no dead end: the
+// words are kept as the answer, wherever a choice can hold them. "Unread" says
+// nothing about them, so the person is asked first.
 
 import type { AppLocale } from "../i18n/locales";
-import { loadBankWords } from "../bank/words";
+import { trFor } from "../i18n/server-tr";
+import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { withinRateLimit } from "../core/rate-limit";
 import { isoDate } from "../core/iso";
 import type { InputSpec } from "../interviewer/harness/answers";
 import type { ReadTypedLlm, TypedQuestion, TypedReading } from "../parser/read-typed";
+import { readOptionReply } from "../parser/read-option";
 import { readTypedReply } from "../parser/read-typed";
 import { applicableQuestions } from "../resolver/applicability";
-import { loadEntityFields } from "./entities";
+import { loadEntityFields, optionsOffered } from "./entities";
+import { isChoice, namedOptions } from "./own-answer";
 import { saysNotApplicable, saysUnknown } from "./said-words";
-import { reportingCurrency } from "./service";
+import { optionsFor, reportingCurrency } from "./service";
+import type { IntakeOption } from "./types";
 
 export const READS_PER_HOUR = 30;
 export const READS_ALL_PER_DAY = 500;
 
 const NOT_CLEAR: TypedReading = { kind: "not_clear" };
+const UNREAD: TypedReading = { kind: "unread" };
 
 /**
  * Pure: the person's own day as their browser says it, when it can be true:
@@ -40,27 +51,60 @@ export function believableToday(said: unknown, now: Date = new Date()): string {
   }
 }
 
-/** The question, or one field of its rows, that the reply was typed for; null when it takes no figure or date. */
+/** What a reply was typed for: a choice brings its options, in the person's language and in English. */
+type Asked = TypedQuestion & { options: IntakeOption[]; english: IntakeOption[] };
+
+/** A yes or no as the two options it is. */
+const YES_NO = (locale: AppLocale): IntakeOption[] => {
+  const tr = trFor(locale, "intake.question");
+  return [
+    { code: "yes", label: tr("yes") },
+    { code: "no", label: tr("no") },
+  ];
+};
+
+/** The question, or one field of its rows, that the reply was typed for. */
 async function questionOf(
   profileId: string,
   questionId: string,
   field: string | null,
   locale: AppLocale,
-): Promise<TypedQuestion | null> {
+): Promise<Asked | null> {
   const question = (await applicableQuestions(profileId)).find((q) => q.id === questionId);
   if (!question) return null;
   const words = await loadBankWords(locale);
   const currency = await reportingCurrency(profileId);
   const spec = question.input as InputSpec;
+  const choices = async (s: InputSpec, id?: string) =>
+    s.type === "boolean"
+      ? { options: YES_NO(locale), english: YES_NO("en") }
+      : {
+          options: await optionsFor(profileId, s, words, id),
+          english: locale === "en" ? [] : await optionsFor(profileId, s, ENGLISH_WORDS, id),
+        };
   if (field === null) {
     const english = (question.prompt as { en?: string } | null)?.en ?? question.id;
-    return { spec, prompt: words.prompt(question.id, english), currency };
+    return {
+      spec,
+      prompt: words.prompt(question.id, english),
+      currency,
+      ...(await choices(spec, question.id)),
+    };
   }
   if (spec.type !== "entity_list" || !spec.entity_schema) return null;
-  // Only a figure's or a date's own words are needed: no option list is read.
+  // Only this field's own options are read, not every list of the row.
   const fields = await loadEntityFields(spec.entity_schema, async () => [], currency, words);
   const found = fields.find((f) => f.key === field);
-  return found ? { spec: found.input, prompt: found.prompt, currency } : null;
+  if (!found) return null;
+  const offered = spec.row_fields?.[field]?.options;
+  const { options, english } = await choices(found.input);
+  return {
+    spec: found.input,
+    prompt: found.prompt,
+    currency,
+    options: optionsOffered(options, offered),
+    english: optionsOffered(english, offered),
+  };
 }
 
 /** Read one typed reply for a question of this business. */
@@ -75,14 +119,32 @@ export async function understandReply(args: {
   llm?: ReadTypedLlm;
 }): Promise<TypedReading> {
   if (saysUnknown(args.text)) return { kind: "unknown" };
-  if (saysNotApplicable(args.text)) return NOT_CLEAR;
   const question = await questionOf(args.profileId, args.questionId, args.field, args.locale);
-  if (!question || !["number", "money", "date"].includes(question.spec.type)) return NOT_CLEAR;
+  if (!question) return NOT_CLEAR;
+  const { type } = question.spec;
+  const choice = isChoice(type);
+  if (choice) {
+    const named =
+      namedOptions(type, args.text, question.options) ??
+      namedOptions(type, args.text, question.english);
+    if (named) return { kind: "options", codes: named, whole: true };
+  } else if (!["number", "money", "date"].includes(type) || saysNotApplicable(args.text)) {
+    return NOT_CLEAR;
+  }
   if (
     !(await withinRateLimit(`read-typed:${args.profileId}`, READS_PER_HOUR, 3_600_000)) ||
     !(await withinRateLimit("read-typed:all", READS_ALL_PER_DAY, 86_400_000))
   ) {
-    return NOT_CLEAR;
+    return UNREAD;
+  }
+  if (choice) {
+    return readOptionReply({
+      accountId: args.accountId,
+      question,
+      reply: args.text,
+      locale: args.locale,
+      ...(args.llm ? { llm: args.llm } : {}),
+    });
   }
   return readTypedReply({
     accountId: args.accountId,

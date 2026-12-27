@@ -67,10 +67,10 @@
   position: relative;
   overflow-x: auto;
   margin: 12px -8px 0;
-  padding: 0 8px;
+  padding: 0 8px 8px; /* a scroll bar stands clear of the last line */
 }
-.bm-inputs {
-  min-width: 620px;
+.rt.bm-inputs thead th {
+  white-space: normal; /* half the page wide, the words wrap */
 }
 .bm-inputs tbody th {
   font-weight: 500;

@@ -39,12 +39,13 @@ const tiles = (
   measured: SiteAuditView | null,
   tr = englishTr("site"),
   looked: SiteAudit | null = null,
+  pending: Parameters<typeof Glance>[0]["pending"] = [],
 ) =>
   renderToStaticMarkup(
     createElement(Glance, {
       measured,
       audit: looked,
-      pending: [],
+      pending,
       onOpen: () => undefined,
       tr,
       locale: "en",
@@ -67,7 +68,7 @@ describe("the last check", () => {
     const screen = readFileSync("components/site/SiteScreen.tsx", "utf8");
     expect(sheet).not.toContain("useState");
     // Read again whenever the page opens, so a page the browser kept is brought up to date.
-    expect(screen).toContain('Promise.all([fetch("/api/site"), storedAudit()])');
+    expect(screen).toContain('Promise.all([fetch("/api/site").catch(() => null), storedAudit()])');
     // The page's own copy is used only to find the newest one.
     expect(screen.match(/served\.audit/g)).toHaveLength(1);
   });
@@ -93,6 +94,19 @@ describe("the tiles", () => {
     const out = tiles(null, englishTr("site"), looked);
     expect(out).not.toContain("Not checked yet");
     expect(out.match(/Not measured/g)).toHaveLength(2);
+  });
+
+  it("each open what they name, unless nothing was read yet", () => {
+    const looked = { checked_at: "2026-12-26T10:00:00.000Z", pages: [], notes: [], unreadable: [] };
+    const waiting = [{ id: "p1" }] as unknown as Parameters<typeof Glance>[0]["pending"];
+    const opens = (out: string) => out.match(/st-tile-go/g)?.length ?? 0;
+    expect(opens(tiles(null))).toBe(0);
+    expect(opens(tiles(audit()))).toBe(2);
+    expect(opens(tiles(audit(), englishTr("site"), looked, waiting))).toBe(4);
+    // The tab it opens may be the open one already, so the press also goes there.
+    expect(readFileSync("components/site/SiteScreen.tsx", "utf8")).toContain(
+      'scrollIntoView({ block: "start" })',
+    );
   });
 
   it("call the site quick only when its speed on a phone was measured", () => {

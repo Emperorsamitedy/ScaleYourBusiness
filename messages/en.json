@@ -21,7 +21,21 @@
       "close": "Close",
       "arithmetic": "The arithmetic"
     },
-    "close": "Close"
+    "close": "Close",
+    "needs": {
+      "line": "Still missing: {list}.",
+      "amount": "the amount",
+      "iban": "the IBAN",
+      "reference": "the reference",
+      "name": "the name",
+      "deal": "the deal",
+      "who": "the company or a contact",
+      "file": "the file",
+      "agreed": "how they agreed",
+      "email": "the email address",
+      "address": "the delivery address",
+      "item": "an item"
+    }
   },
   "nav": {
     "label": "Main",
@@ -368,6 +382,7 @@
       "yes": "Yes",
       "no": "No",
       "unknown": "Not sure",
+      "lookUp": "Lex, check it yourself",
       "emptyUnknown": "Answer this, or choose “Not sure” to move on.",
       "emptySkip": "Answer this, or choose “Skip for now” to move on.",
       "explain": "What this question means",
@@ -480,6 +495,18 @@
       "unread": "I couldn’t read something in one of the rows. Fix it or clear it, then press Next.",
       "leaveEmpty": "Not sure? Leave this box empty. It stays on this list as missing.",
       "unreadSave": "I couldn’t read something in one of the rows. Fix it or clear it, then press Save."
+    },
+    "own": {
+      "placeholder": "Or type your own answer",
+      "choose": "Type your own answer",
+      "keep": "Keep my words",
+      "readPart": "I ticked {value} from what you wrote, and your own words stay with it.",
+      "yesOrNo": "I couldn’t tell if that’s a yes or a no. Type one of the two, or choose above.",
+      "notListed": "I can’t find that on this list. Choose from it, or “{leave}”.",
+      "tooLong": "That’s too long to keep. Use at most {limit} characters.",
+      "unread": "I can’t read that right now. Choose an option above, or press “{next}” again to keep your words.",
+      "unreadAgain": "I can’t read that right now. Choose an option above, or press “{next}” to try again.",
+      "unreadRow": "I couldn’t read that just now, so your own words are kept. You can still choose from the list."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -689,6 +716,7 @@
       "invalid_date": "that isn’t a real date",
       "needs_day": "that needs the day too",
       "unknown_option": "that choice isn’t on the list",
+      "words_too_long": "at most {limit} characters fit here",
       "not_parseable": "this answer needs its own form",
       "needs_answer": "this question needs an answer",
       "reason_needed": "a reason is needed to change an answer",
@@ -1819,7 +1847,8 @@
       "need": "Pick a reason first. It’s kept with your decision.",
       "foot": "If you decline, nothing runs and nothing changes. I record it with your reason.",
       "record": "Record the decline",
-      "recordAll": "Record the decline for {count}"
+      "recordAll": "Record the decline for {count}",
+      "first": "Choose or write a reason first."
     },
     "chip": {
       "wrongData": "Wrong data",
@@ -1838,7 +1867,8 @@
       "placeholder": "e.g. only last year's customers, and no discount.",
       "need": "First write what should change. Your words are kept on record.",
       "foot": "This is neither a yes nor a no, so nothing runs. Your words are recorded with your name. I can’t write a new version by myself yet.",
-      "record": "Record the request"
+      "record": "Record the request",
+      "first": "Write what should change first."
     },
     "change": {
       "none": "This proposal gives no before and after. The change: “{summary}”.",
@@ -2411,6 +2441,22 @@
       "platforms": "Platforms",
       "readOnly": "ScaleX only reads these platforms. Posting and changing need a separate permission."
     },
+    "raise": {
+      "title": "Give more access",
+      "allow": "Allow",
+      "added": "{label}: you can now give more access.",
+      "does": {
+        "meta_ads": "Create and pause ads, change budgets",
+        "meta_publish": "Publish posts",
+        "instagram_publish": "Publish posts",
+        "tiktok_publish": "Publish videos",
+        "tiktok_ads": "Pause campaigns, change budgets",
+        "shopify_write": "Make bundles, lower prices, edit page text",
+        "google_business_reviews": "Reply to reviews, change opening hours",
+        "google_ads": "Pause campaigns, change budgets",
+        "email_campaign": "Send campaign emails"
+      }
+    },
     "settings": {
       "access": "access",
       "readOnly": "read-only",
@@ -2977,7 +3023,11 @@
         "standard_access": "standard access: about {base} + {perAd} × active ads calls an hour on this ad account",
         "note": "Meta limits how many calls ScaleX may make on this ad account each hour, by tier. That is enough for one business, not a customer base. ScaleX waits for the next run whenever Meta reports {share} of the limit used. Higher limits need Meta's review, which ScaleX applies for once {calls, plural, one {# successful call} other {# successful calls}} in {days, plural, one {# day} other {# days}} exist."
       },
-      "onRecord": "The wording on record, in English"
+      "onRecord": "The wording on record, in English",
+      "given": "Allowed",
+      "none": "Nothing allowed yet",
+      "rest": "Other platforms ({count})",
+      "earlier": "Given when this permission covered less. To allow the rest, disconnect, then grant it again."
     },
     "email": {
       "aria": "Campaign email",
@@ -3084,7 +3134,8 @@
         "google_refused": "Google refused the sign-in. Nothing was connected.",
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Google sign-in didn't finish. Nothing was connected."
-      }
+      },
+      "earlier": "Given for reading only. To allow replies and opening hours too, revoke, then connect again."
     },
     "import": {
       "unreachable": "I couldn't reach the server. Try again.",
@@ -5099,7 +5150,8 @@
       "filing": "Adding…",
       "file": "Save review",
       "open": "Add a review",
-      "close": "Close"
+      "close": "Close",
+      "starsFirst": "Choose the stars first."
     },
     "screen": {
       "ourSide": "Something went wrong on our side.",
@@ -7157,7 +7209,8 @@
       "close": "Close",
       "sendsNothing": "Marking it answered sends nothing. Only an approved reply above goes to the customer.",
       "youSaid": "You said: {answer}",
-      "handed": "handed to you · {reason}"
+      "handed": "handed to you · {reason}",
+      "proposeFirst": "To propose it as an answer, write what you told them first."
     },
     "conv": {
       "waiting": "waiting for you",
@@ -7218,7 +7271,8 @@
       "empty": "No answers yet. Until you approve some, the assistant says it doesn’t know and hands the question to you.",
       "retiredLabel": "No longer used",
       "fromFacts": "Propose answers from my facts",
-      "cluster": "Group what customers asked"
+      "cluster": "Group what customers asked",
+      "fillFirst": "Fill in the question and the answer first."
     },
     "entry": {
       "from": "from {sources}",
@@ -11777,6 +11831,7 @@
     "intro": "The first month, ScaleX only watches. It changes nothing.",
     "toStart": "Start with {tier}",
     "chooseYear": "Pay yearly",
+    "chooseYearFor": "Pay yearly: {tier}",
     "roleWatch": "Shows you what to do",
     "roleAct": "Does what you approve",
     "roleAutonomous": "Acts on its own, within your limits",
@@ -13028,5 +13083,37 @@
     "donePutBack": "The question is back.",
     "moved": "Your answers changed in the meantime. This is how it stands now.",
     "failed": "That didn’t go through. Please try again."
+  },
+  "lookUp": {
+    "heading": "Lex found this",
+    "yes": "Yes, that’s right",
+    "no": "No",
+    "see": "Show me",
+    "open": "Open the page",
+    "state": {
+      "looking": "Lex is checking",
+      "not_found": "Lex didn’t find it"
+    },
+    "from": {
+      "page": "Found on {site}",
+      "measured": "Measured by {provider}",
+      "most_sold": "Sells the most, by your figures",
+      "best_margin": "Best margin, by your figures",
+      "earns_most": "Brings in the most, by your figures",
+      "kept": "From your prices and costs",
+      "team": "From your team size"
+    },
+    "figure": {
+      "units": "{name}: {count} sold a month",
+      "percent": "{name}: {share}",
+      "monthly": "{name}: {amount} a month"
+    },
+    "again": {
+      "rough": "A rough answer is fine.",
+      "words": "A few words are enough.",
+      "list": "One is enough to start.",
+      "closest": "Pick whatever comes closest.",
+      "guess": "Your best guess is fine."
+    }
   }
 }

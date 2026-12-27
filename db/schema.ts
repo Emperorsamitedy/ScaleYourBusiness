@@ -6242,6 +6242,99 @@ export const questionsLeftOut = pgTable(
   ],
 );
 
+/* ---------- Questions handed to Lex (TASKS-TEDI 101, 102) ---------- */
+
+/** One product's figure behind a worked-out answer: how many a month, or its share kept, or money a month. */
+export interface LookUpFigure {
+  name: string;
+  value:
+    | { units: number }
+    | { percent: number }
+    | { monthly: { amount_minor: number; currency: string } };
+}
+
+/** What a look-up found, and where: shown to the person, recorded only on their yes. */
+export interface LookUpFound {
+  /** The value as an answer on the wire (lib/parser/coerce reads it). */
+  wire: unknown;
+  from:
+    | {
+        kind: "measured";
+        provider: string;
+        /** The series the connector read (rule 6). */
+        keys: string[];
+        method: string;
+        confidence: number;
+        observed_at: string;
+      }
+    /** Worked out from facts on record: the rule (lib/intake/look-up/worked-out) and the facts it used. */
+    | {
+        kind: "facts";
+        rule: string;
+        keys: string[];
+        method: string;
+        confidence: number;
+        figures: LookUpFigure[];
+      }
+    | { kind: "page"; url: string; quote: string };
+}
+
+/**
+ * A question the person answered "not sure" and Lex looks for: because they
+ * asked, or because they said so five times. It stands beside the field, whose
+ * own record stays "unknown" (rule 5), and counts only while that is so: any
+ * other record written for the field closes it (lib/profile/field-store).
+ * What each state means for the lists of open questions is
+ * lib/intake/look-up/standing.
+ */
+export const questionLookups = pgTable(
+  "question_lookups",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    question_id: text("question_id").notNull(),
+    field_key: text("field_key").notNull(),
+    why: text("why").$type<"asked" | "five_times">().notNull(),
+    state: text("state")
+      .$type<"looking" | "found" | "not_found" | "confirmed" | "declined">()
+      .notNull()
+      .default("looking"),
+    found: jsonb("found").$type<LookUpFound>(),
+    /** The question asked another way, in the language it was written for. */
+    wording: jsonb("wording").$type<{ locale: string; text: string }>(),
+    /** What there was to look at the last time: the website and the connected accounts. */
+    looked_with: text("looked_with"),
+    attempts: integer("attempts").notNull().default(0),
+    /** When a run took it; one that never finished may be taken again later. */
+    started_at: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    looked_at: timestamp("looked_at", { withTimezone: true, mode: "string" }),
+    /** Asked again and passed over: open like any skipped question. */
+    passed_at: timestamp("passed_at", { withTimezone: true, mode: "string" }),
+    /** Asked again and still "not sure": in no open list any more. */
+    given_up_at: timestamp("given_up_at", { withTimezone: true, mode: "string" }),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    closed_at: timestamp("closed_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("question_lookups_live_uq")
+      .on(t.profile_id, t.field_key)
+      .where(sql`closed_at IS NULL`),
+    index("question_lookups_looking_idx")
+      .on(t.created_at)
+      .where(sql`state = 'looking' AND closed_at IS NULL`),
+    check("question_lookups_why", sql`${t.why} IN ('asked', 'five_times')`),
+    check(
+      "question_lookups_state",
+      sql`${t.state} IN ('looking', 'found', 'not_found', 'confirmed', 'declined')`,
+    ),
+    check("question_lookups_found", sql`${t.state} <> 'found' OR ${t.found} IS NOT NULL`),
+  ],
+);
+
 // ── The person's own files, question 14.1 (TASKS-TEDI 49) ──
 //
 // One row per file kept in PRIVATE storage (lib/uploads). The row is written

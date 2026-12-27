@@ -29,6 +29,8 @@ import {
   staffRoles,
   suppliers,
 } from "../../db/schema";
+import type { EnumValue } from "../core/enum-value";
+import { ownWordsIn } from "../core/enum-value";
 import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
@@ -50,7 +52,7 @@ import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
-import { writeField } from "../profile/field-store";
+import { readCurrentField, writeField } from "../profile/field-store";
 import { rowsOfList, rowsStillNamed } from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
@@ -103,6 +105,16 @@ import {
   writeEntityRows,
 } from "./entities";
 import type { AnswerBasis } from "./basis";
+import type { LookUps } from "./look-up/standing";
+import {
+  HANDED_NOTE,
+  NO_LOOK_UPS,
+  PASSED_OVER_NOTE,
+  TIMES_NOT_SURE,
+  isHeld,
+} from "./look-up/standing";
+import { canLookUp, lexDoes } from "./look-up/offered";
+import { handToLex, noteNotSure, notePassedOver, timesNotSureOf } from "./look-up/store";
 import {
   GAP_CONFIDENCE,
   OWN_UNKNOWN_CODES,
@@ -113,11 +125,14 @@ import {
   valueSaysUnknown,
 } from "./basis";
 import { fillRowName, givenAnotherWay } from "./fill-fields";
+import { takesOwnWords } from "./closed-lists";
+import { ownWordsAmong } from "./own-answer";
 import { canSuggest } from "./suggest";
 import type {
   AnswerAction,
   AnswerResponse,
   EntityField,
+  FoundCheck,
   IntakeChip,
   IntakeFinding,
   IntakeOption,
@@ -209,6 +224,26 @@ export interface RecordsView {
   entities: SnapshotEntity[];
   /** writes_to → what its current response is, for the tile bars. */
   responseKinds: Map<string, ResponseKind>;
+  /** Where the questions handed to Lex stand; only what asks questions needs it (withLookUps). */
+  look_ups?: LookUps;
+}
+
+/**
+ * The records as the asking of questions reads them: a "not sure" that is
+ * back to be asked again, or whose found answer waits for a yes, is no
+ * response any more, and one asked again and passed over is a skip
+ * (lib/intake/look-up/standing).
+ */
+function withLookUps(view: RecordsView, look_ups: LookUps): RecordsView {
+  if (look_ups.size === 0) return view;
+  const open = [...look_ups].filter(([, s]) => !isHeld(s));
+  const responded = new Set(view.responded);
+  const skippedKeys = new Set(view.skippedKeys);
+  for (const [key, s] of open) {
+    responded.delete(key);
+    if (s === "passed") skippedKeys.add(key);
+  }
+  return { ...view, responded, skippedKeys, look_ups };
 }
 
 export async function loadRecords(profileId: string): Promise<RecordsView> {
@@ -474,7 +509,10 @@ export async function toIntakeQuestion(
     missing_piece: area.alreadyRead !== null && area.alreadyRead.key !== q.writes_to,
     unlocks: area.unlocks,
   };
+  // Beside the list's own "Not sure" too, where that stands in for ours.
+  if (canLookUp(q)) base.can_look_up = true;
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
+  if (takesOwnWords(spec)) base.own_words = true;
   if (spec.suggest === true && (await canSuggest(profileId))) base.can_suggest = true;
   if (spec.type === "entity_list" && spec.entity_schema) {
     if (spec.allow_none === true) base.allow_none = true;
@@ -651,15 +689,20 @@ function pickInSection(
   section: ProfileSection,
   justSkipped = false,
 ): ApplicableQuestion | undefined {
+  // One Lex could not answer is asked again after those never asked.
+  const back = (q: ApplicableQuestion) => Number(view.look_ups?.get(q.writes_to) === "back");
   const inArea = applicable
     .filter((q) => q.section === section && !view.responded.has(q.writes_to))
-    .sort((a, b) => naturalIdCompare(a.id, b.id));
+    .sort((a, b) => back(a) - back(b) || naturalIdCompare(a.id, b.id));
   const open = inArea.find((q) => !view.skippedKeys.has(q.writes_to));
   return open ?? (justSkipped ? undefined : inArea[0]);
 }
 
 /** What the person gave this field so far, when it was no answer: a skip, or "I don't know". */
 function gapOf(view: RecordsView, key: string): "skipped" | "unknown" | null {
+  const standing = view.look_ups?.get(key);
+  if (standing === "passed") return "skipped";
+  if (standing === "back" || standing === "found") return null;
   const status = view.byKey.get(key)?.status;
   if (status === "unknown") return "unknown";
   return status === "skipped" && !view.responded.has(key) ? "skipped" : null;
@@ -706,13 +749,18 @@ function leftOpen(
   view: RecordsView,
   measured: ReadonlySet<string>,
 ): ApplicableQuestion[] {
-  const open = applicable.filter((q) => mayAnswer(view, q));
-  const neverAsked = open.filter((q) => gapOf(view, q.writes_to) === null);
+  // One Lex looks for, or gave up on, is nobody's to answer now (lib/profile/open-questions).
+  const open = applicable.filter(
+    (q) => mayAnswer(view, q) && !isHeld(view.look_ups?.get(q.writes_to)),
+  );
+  // What Lex found waits for a yes, whatever a connection measures: it was asked.
+  const met = (q: ApplicableQuestion) =>
+    gapOf(view, q.writes_to) !== null || view.look_ups?.get(q.writes_to) === "found";
+  const neverAsked = open.filter((q) => !met(q));
   const order = (q: ApplicableQuestion) => PRIORITY_ORDER[q.priority] ?? 3;
-  return [
-    ...open.filter((q) => gapOf(view, q.writes_to) !== null),
-    ...withinBudget(neverAsked, null, measured),
-  ].sort((a, b) => order(a) - order(b) || naturalIdCompare(a.id, b.id));
+  return [...open.filter(met), ...withinBudget(neverAsked, null, measured)].sort(
+    (a, b) => order(a) - order(b) || naturalIdCompare(a.id, b.id),
+  );
 }
 
 /**
@@ -730,9 +778,11 @@ const ROW_GAPS: ReadonlySet<string> = new Set(["skipped", "unknown", "unasked"])
  * The fields of live rows the person was asked for and gave no value
  * (TASKS-TEDI 46): left out, "not sure", or an answer taken back and not given
  * again ("unasked"). In the tables' own order. A cost's amount or share the
- * other one stands in for is not wanted.
+ * other one stands in for is not wanted, nor one they were not sure of five
+ * times (102): it stays on the fact sheet, theirs to fill in.
  */
 async function openRowFields(
+  profileId: string,
   applicable: readonly ApplicableQuestion[],
   view: RecordsView,
 ): Promise<OpenItem[]> {
@@ -745,7 +795,15 @@ async function openRowFields(
     gaps.set(row, [...(gaps.get(row) ?? []), field]);
   }
   if (gaps.size === 0) return [];
-  const tables = await loadTableKeys();
+  const [tables, unsure] = await Promise.all([
+    loadTableKeys(),
+    timesNotSureOf(
+      profileId,
+      [...gaps].flatMap(([row, fields]) =>
+        fields.map((f) => `${row}.${f}`).filter((key) => view.byKey.get(key)?.status === "unknown"),
+      ),
+    ),
+  ]);
   return rowLists(applicable, view)
     .sort((a, b) => naturalIdCompare(a.question.id, b.question.id))
     .flatMap((list) =>
@@ -761,6 +819,7 @@ async function openRowFields(
           .filter(
             (f) =>
               open.includes(f) &&
+              (unsure.get(`${row}.${f}`) ?? 0) < TIMES_NOT_SURE &&
               (statusOf(f) === "unasked" || !givenAnotherWay(list.schema, f, held, zeroShare)),
           )
           .map((f) => ({ question: list.question, row: `${row}.${f}` }));
@@ -791,14 +850,16 @@ function countLeft(view: RecordsView, left: readonly OpenItem[]): LeftOpen {
 
 /** The same counts for a screen that only names the button (the report before there is one). */
 export async function leftOpenOf(accountId: string, profileId: string): Promise<LeftOpen> {
-  const [applicable, view, measured] = await Promise.all([
+  const [applicable, records, ctx, measured] = await Promise.all([
     applicableQuestions(profileId),
     loadRecords(profileId),
+    buildConditionContext(profileId),
     measuredMetricsFor(accountId),
   ]);
+  const view = withLookUps(records, ctx.look_ups ?? NO_LOOK_UPS);
   return countLeft(view, [
     ...leftOpen(applicable, view, measured).map((question) => ({ question, row: null })),
-    ...(await openRowFields(applicable, view)),
+    ...(await openRowFields(profileId, applicable, view)),
   ]);
 }
 
@@ -827,7 +888,7 @@ export async function getIntakeState(
   walk: { since?: string | undefined; justSkipped?: boolean } = {},
 ): Promise<IntakeState> {
   const words = await loadBankWords(locale);
-  const [applicable, view, currency, bank, ctx, profileRow] = await Promise.all([
+  const [applicable, records, currency, bank, ctx, profileRow] = await Promise.all([
     applicableQuestions(profileId),
     loadRecords(profileId),
     reportingCurrency(profileId),
@@ -840,25 +901,42 @@ export async function getIntakeState(
       .then((rows) => rows[0]),
   ]);
 
+  const lookUps = ctx.look_ups ?? NO_LOOK_UPS;
+  const view = withLookUps(records, lookUps);
+  const standing = (q: ApplicableQuestion) => lookUps.get(q.writes_to);
+
   // A skipped question was asked this session — never re-surfaced here.
   const skippedIds = new Set(
     applicable.filter((q) => view.skippedKeys.has(q.writes_to)).map((q) => q.id),
   );
-  const picked = selectCandidates(applicable, view.responded, skippedIds);
+  // What Lex found is asked about in its own card, never as the question itself.
+  const askable = applicable.filter((q) => standing(q) !== "found");
+  // Nor is one it could not answer weighed with those never asked: it comes after all of them.
+  const picked = selectCandidates(
+    askable.filter((q) => standing(q) !== "back"),
+    view.responded,
+    skippedIds,
+  );
   // The v1 spec §6.5: nothing a live connection measures, and the first
   // interview's 8-minute budget (lib/interviewer/first-interview.ts).
-  const allowed = await applyFirstInterview({
+  const fits = await applyFirstInterview({
     profileId,
     accountId,
     applicable,
     candidates: picked.candidates,
   });
+  // One Lex could not answer is asked once more, last, whatever those minutes say.
+  const again = askable.filter((q) => standing(q) === "back");
+  const allowed =
+    fits.length > 0 || again.length === 0
+      ? fits
+      : withinBudget(again, null, await measuredMetricsFor(accountId));
   const selection = {
     ...picked,
     candidates: allowed,
-    tier: allowed.length > 0 ? picked.tier : null,
+    tier: allowed.length > 0 ? (picked.tier ?? "deep") : null,
   };
-  const progress = progressOf(applicable, view.responded);
+  const progress = progressOf(applicable, records.responded);
   // P1-52: the core-complete funnel stage, recorded the first time the
   // fraction reaches 1 (recordFunnelEvent deduplicates). Read-side on
   // purpose: completion is a property of the profile's state, not of
@@ -896,7 +974,7 @@ export async function getIntakeState(
   // The person going back through what is open. The usual questions still
   // come first; then each of these once, with no model asked which, and the
   // fields left out of their lists last.
-  const rowFields = await openRowFields(applicable, view);
+  const rowFields = await openRowFields(profileId, applicable, view);
   const left: OpenItem[] =
     selection.tier === null || walk.since
       ? [
@@ -908,7 +986,9 @@ export async function getIntakeState(
         ]
       : [];
   const since = walk.since;
-  const toMeet = since ? left.filter((i) => notYetMet(view, keyOf(i), since)) : [];
+  const toMeet = since
+    ? left.filter((i) => standing(i.question) !== "found" && notYetMet(view, keyOf(i), since))
+    : [];
 
   const ordered = [...selection.candidates].sort((a, b) => naturalIdCompare(a.id, b.id));
 
@@ -929,7 +1009,7 @@ export async function getIntakeState(
         whole(ordered.find((q) => q.section === preferSection)) ??
         (since
           ? toMeet.find(inSection)
-          : (whole(pickInSection(applicable, view, preferSection, walk.justSkipped)) ??
+          : (whole(pickInSection(askable, view, preferSection, walk.justSkipped)) ??
             (walk.justSkipped
               ? undefined
               : rowFields.find((i) => inSection(i) && gapOf(view, keyOf(i)) === "skipped")))))
@@ -951,10 +1031,12 @@ export async function getIntakeState(
       rowLists(applicable, view).flatMap((l) => l.ids.map((id) => `${l.prefix}.${id}`)),
     ),
     keptLists: new Set(applicable.filter((q) => rowsAnswer(view, q)).map((q) => q.writes_to)),
+    lookUps,
+    neverLooked: new Set(applicable.filter((q) => lexDoes(q) !== "looks").map((q) => q.writes_to)),
     providerLabel,
     factWords: factWords(words),
   });
-  const record = buildRecord(listed);
+  const record = buildRecord(listed, lookUps);
   const businessName = legalName(view);
   const areasFor = (activeSection: string | null, activeQuestionId: string | null) =>
     computeAreas({
@@ -987,6 +1069,13 @@ export async function getIntakeState(
     }
   };
 
+  const check = await waitingCheck(
+    profileId,
+    lookUps,
+    locale,
+    preferId === undefined ? undefined : (preferred?.question.writes_to ?? null),
+  );
+
   if (selection.tier === null && !preferred && !sectionPick && !walkPick) {
     const [score, journey] = await Promise.all([
       computeCompleteness(profileId),
@@ -999,6 +1088,7 @@ export async function getIntakeState(
       record,
       readiness,
       live_reading: live,
+      check,
       area_record: null,
       done: true,
       question: null,
@@ -1023,7 +1113,9 @@ export async function getIntakeState(
   // area pick is the owner's choice too, so the interviewer is not asked.
   const pick = preferred ?? sectionPick ?? walkPick;
   let chosen = pick?.question ?? ordered[0];
-  if (!pick && interviewerMode() === "llm") {
+  // The interviewer reads the record, where one asked again is still an "I don't know":
+  // it is never offered that one, so with nothing else left it isn't asked.
+  if (!pick && chosen && standing(chosen) !== "back" && interviewerMode() === "llm") {
     // Reuse the last pick when it is still an open candidate.
     //
     // This function runs on every read of the intake state — every page
@@ -1040,7 +1132,7 @@ export async function getIntakeState(
     // exactly one fresh pick — with no explicit invalidation to keep in
     // sync with the write path.
     const cached = profileRow?.next_question_id
-      ? ordered.find((q) => q.id === profileRow.next_question_id)
+      ? ordered.find((q) => q.id === profileRow.next_question_id && standing(q) !== "back")
       : undefined;
     if (cached) {
       chosen = cached;
@@ -1086,20 +1178,27 @@ export async function getIntakeState(
     record,
     readiness,
     live_reading: live,
+    check,
     area_record: areaRecord(listed, chosen.section, sectionOfFact),
     done: false,
     question: asked
       ? rowFieldQuestion(asked, earlierInArea + 1)
-      : await toIntakeQuestion(
+      : await inOtherWords(
           profileId,
-          chosen,
-          currency,
-          {
-            position: earlierInArea + 1,
-            alreadyRead: alreadyRead(chosen.writes_to, listed),
-            unlocks: unlocksOf(chosen, bank, applicable),
-          },
-          words,
+          standing(chosen),
+          await toIntakeQuestion(
+            profileId,
+            chosen,
+            currency,
+            {
+              position: earlierInArea + 1,
+              alreadyRead: alreadyRead(chosen.writes_to, listed),
+              unlocks: unlocksOf(chosen, bank, applicable),
+            },
+            words,
+          ),
+          chosen.input as InputSpec,
+          words.locale,
         ),
     on_deck: onDeck ? promptOf(onDeck, words) || null : null,
     progress,
@@ -1108,6 +1207,45 @@ export async function getIntakeState(
       ? { since, left: toMeet.filter((i) => i.question.section === chosen.section).length }
       : null,
     readout: null,
+  };
+}
+
+/**
+ * The found answer to show now: the one for the question they came for, else
+ * the first that waits. `only`: that question's field; null when they came
+ * for something with nothing found. Imported when needed, because it reads
+ * back through this file.
+ */
+async function waitingCheck(
+  profileId: string,
+  lookUps: LookUps,
+  locale: AppLocale,
+  only: string | null | undefined,
+): Promise<FoundCheck | null> {
+  if (only === null || (only !== undefined && lookUps.get(only) !== "found")) return null;
+  if (![...lookUps.values()].includes("found")) return null;
+  const { foundChecks } = await import("./look-up/view");
+  return (await foundChecks(profileId, locale, only))[0] ?? null;
+}
+
+/** A question that came back is asked the other way, with the bank's own words under its "i". */
+async function inOtherWords(
+  profileId: string,
+  standing: ReturnType<LookUps["get"]>,
+  question: IntakeQuestion,
+  input: InputSpec,
+  locale: AppLocale,
+): Promise<IntakeQuestion> {
+  if (standing === undefined) return question;
+  // Lex is looking, or has looked: no tile, since the same places would say the same.
+  const asked = { ...question };
+  delete asked.can_look_up;
+  if (standing !== "back" && standing !== "passed") return asked;
+  const { otherWording } = await import("./look-up/view");
+  return {
+    ...asked,
+    prompt: await otherWording(profileId, question, input, locale),
+    help: [question.prompt, question.help].filter(Boolean).join("\n"),
   };
 }
 
@@ -1184,16 +1322,14 @@ function displayOf(spec: InputSpec, value: unknown, options: readonly IntakeOpti
     }
     case "boolean":
       return value === true ? "Yes" : "No";
-    case "single_select": {
-      const v = value as { code: string };
-      return options.find((o) => o.code === v.code)?.label ?? humanizeCode(v.code);
-    }
-    case "multi_select": {
-      const v = value as { code: string }[];
-      return v
-        .map((item) => options.find((o) => o.code === item.code)?.label ?? humanizeCode(item.code))
+    case "single_select":
+    case "multi_select":
+      return ((Array.isArray(value) ? value : [value]) as EnumValue[])
+        .map(
+          (v) =>
+            ownWordsIn(v) ?? options.find((o) => o.code === v.code)?.label ?? humanizeCode(v.code),
+        )
         .join(", ");
-    }
     default: {
       const s = String(value);
       return s.length > 68 ? `${s.slice(0, 68)}…` : s;
@@ -1233,6 +1369,12 @@ export function settle(
     }
     return gap("unknown", "Not known");
   }
+  if (action.kind === "look_up") {
+    if (spec.allow_unknown === false || spec.type === "file") {
+      throw new IntakeError("this question needs an answer", 422, "needs_answer");
+    }
+    return gap("unknown", "Not known", HANDED_NOTE);
+  }
   if (action.kind === "none") {
     if (spec.type !== "entity_list" || spec.allow_none !== true) {
       throw new IntakeError('this question has no "None"', 422, "needs_answer");
@@ -1250,7 +1392,7 @@ export function settle(
     // answer (rule 5), and a skip in its place would empty the profile. The
     // new record is what tells a walk through the open questions it was met.
     return now === "unknown"
-      ? gap("unknown", "Not known", "passed over again, still not known")
+      ? gap("unknown", "Not known", PASSED_OVER_NOTE)
       : gap("skipped", "Skipped for now");
   }
   const coerced = coerceParsedValue(
@@ -1277,6 +1419,50 @@ export function settle(
   // "Research:" words, lower the base from 0.75.
   const basis = basisOfAnswer(coerced.value, action.estimate === true);
   return { status: "answered", value: coerced.value, basis, note: from(basisNote(basis)), display };
+}
+
+/**
+ * Words given in place of an option already answer the question that asks for
+ * them after "Other" ("What would you call it?"), where the bank has one: it is
+ * the text question that writes the same key with "_other" after it. It is
+ * answered with the same words, so the same thing is never asked twice. An
+ * answer it already has stays, unless these words are new.
+ */
+export async function alsoSaid(
+  profileId: string,
+  question: Pick<ApplicableQuestion, "id" | "writes_to">,
+  settled: Pick<Settled, "status" | "value">,
+  /** What the choice held before this answer. */
+  before: unknown,
+): Promise<void> {
+  const said = settled.status === "answered" ? ownWordsAmong(settled.value) : null;
+  if (said === null) return;
+  const next = (await applicableQuestions(profileId)).find(
+    (q) =>
+      q.writes_to === `${question.writes_to}_other` &&
+      ["text", "long_text"].includes((q.input as InputSpec).type),
+  );
+  if (!next) return;
+  if (
+    said === ownWordsAmong(before) &&
+    (await readCurrentField(profileId, next.writes_to))?.status === "answered"
+  ) {
+    return;
+  }
+  const at = isoDateTime(new Date().toISOString());
+  await writeField(
+    profileId,
+    createField<unknown>({
+      id: fieldId(next.writes_to),
+      value: said,
+      status: "answered",
+      confidence: ownerConfidence("answered"),
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+      note: `the owner's own words for ${question.id}`,
+    }),
+  );
 }
 
 /** Whose sentence it is, when ScaleX suggested it and the owner kept it as it stands (rule 2). */
@@ -1466,7 +1652,13 @@ export async function recordAnswer(
      * earlier answers give. It is written as what it is, inferred from those
      * facts (rule 6), and the yes is the owner's in the decision log.
      */
-    derived?: { from: readonly string[]; method: string; confidence: number };
+    derived?: {
+      from: readonly string[];
+      method: string;
+      confidence: number;
+      /** When it was measured, for a measurement (lib/intake/look-up). */
+      observed_at?: string;
+    };
   } = {},
 ): Promise<IntakeChip> {
   const words = await loadBankWords(locale);
@@ -1495,6 +1687,9 @@ export async function recordAnswer(
     throw new IntakeError(`question ${questionId} is not currently askable`, 409, "not_askable");
   }
   const spec = question.input as InputSpec;
+  if (action.kind === "look_up" && !canLookUp(question)) {
+    throw new IntakeError(`${question.id} is not looked up`, 422, "needs_answer");
+  }
   const options = await optionsFor(profileId, spec, words, question.id);
   const at = isoDateTime(new Date().toISOString());
 
@@ -1528,12 +1723,17 @@ export async function recordAnswer(
             confirmed: true,
           }
         : { kind: "owner_input" },
-      observed_at: at,
+      observed_at: derived?.observed_at ? isoDateTime(derived.observed_at) : at,
       recorded_at: at,
       note,
     }),
     derived ? { actor: "owner" } : {},
   );
+  if (action.kind === "look_up") await handToLex(accountId, profileId, question);
+  else if (status === "unknown") {
+    if (action.kind === "skip") await notePassedOver(profileId, question);
+    else await noteNotSure(profileId, question);
+  }
 
   // Nothing is on the list: rows an earlier answer named don't come back if this one changes.
   if (action.kind === "none") {
@@ -1544,6 +1744,8 @@ export async function recordAnswer(
       rowsOfList(question.writes_to, view.entities),
     );
   }
+
+  await alsoSaid(profileId, question, settled, view.byKey.get(question.writes_to)?.value);
 
   if (question.writes_to === "legal.country" && status === "answered") {
     await followCountry(accountId, value, currency);
@@ -1836,6 +2038,7 @@ function rowFieldQuestion(r: RowField, position: number): IntakeQuestion {
     input_type: field.input_type,
     options: field.options,
     allow_unknown: !field.options.some((o) => OWN_UNKNOWN_CODES.has(o.code)),
+    ...(field.own_words ? { own_words: true as const } : {}),
     currency: field.currency,
     entity_schema: null,
     ...(field.input.type === "date" && field.input.precision === "day"
@@ -1872,6 +2075,9 @@ async function submitRowField(
   },
 ): Promise<AnswerResponse> {
   const { applicable, view, currency, words, since } = now;
+  if (action.kind === "look_up") {
+    throw new IntakeError(`${key} is not looked up`, 422, "needs_answer");
+  }
   const row = await rowFieldOf(profileId, key, applicable, view, currency, words);
   const reopen = action.kind === "reopen";
   const reason = reopen && typeof action.reason === "string" ? action.reason.trim() : "";

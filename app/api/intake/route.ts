@@ -15,6 +15,9 @@
 // with the same `change` saves it, and `back` names the question to go on from
 // (lib/intake/change.ts).
 //
+// A question may be handed to Lex (action "look_up", TASKS-TEDI 101): it is looked
+// for after the response, and what is found is answered at ./look-up.
+//
 // GET ?again=start goes back through every question left open (never asked,
 // skipped, "I don't know"), each once; the moment it answers with (`again` in
 // the state) comes back as ?again= or `again` in a body, so a reload carries on.
@@ -46,12 +49,16 @@ import {
   submitEntities,
   submitEntityCount,
 } from "../../../lib/intake/service";
+import { scheduleLookUps } from "../../../lib/intake/look-up/after";
 import { changeAnswer, changeRows, openChange } from "../../../lib/intake/change";
 import { recordFunnelEvent } from "../../../lib/intake/telemetry";
 import type { AnswerAction, Shown } from "../../../lib/intake/types";
 import { requireRole } from "../../../lib/auth/roles";
 import { scheduleCompetitorLookUp } from "../../../lib/research/lookup-after";
 import { pendingChoices, requestLocale } from "../../../lib/i18n/server";
+
+/** Lex looks after the response (lib/intake/look-up): a website read and two short model calls at most. */
+export const maxDuration = 120;
 
 async function resolveSession(): Promise<Access | null> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
@@ -197,31 +204,33 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       back?: unknown;
       shown?: unknown;
     };
+    const locale = await requestLocale();
     if (typeof body.change === "string" && body.action) {
-      return NextResponse.json({
-        state: await changeAnswer(
-          session.account_id,
-          session.profile_id,
-          body.change,
-          body.action,
-          await changeFrom(body),
-        ),
-      });
+      const state = await changeAnswer(
+        session.account_id,
+        session.profile_id,
+        body.change,
+        body.action,
+        await changeFrom(body),
+      );
+      scheduleLookUps(session.account_id, session.profile_id, locale);
+      return NextResponse.json({ state });
     }
     if (!body.question_id || !body.action) {
       return NextResponse.json({ error: "question_id and action required" }, { status: 400 });
     }
-    return NextResponse.json(
-      await submitAnswer(
-        session.account_id,
-        session.profile_id,
-        body.question_id,
-        body.action,
-        parseSection(body.section),
-        await requestLocale(),
-        { since: parseAgain(body.again) },
-      ),
+    const saved = await submitAnswer(
+      session.account_id,
+      session.profile_id,
+      body.question_id,
+      body.action,
+      parseSection(body.section),
+      locale,
+      { since: parseAgain(body.again) },
     );
+    // A question handed to Lex, or a website that was not there before.
+    scheduleLookUps(session.account_id, session.profile_id, locale);
+    return NextResponse.json(saved);
   } catch (error) {
     return errorResponse(error);
   }

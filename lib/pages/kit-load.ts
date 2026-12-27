@@ -14,7 +14,7 @@ import { loadFactWords } from "../bank/words";
 import { listChannels } from "../content/plan";
 import { metaAssets } from "../content/publish";
 import { contentWatchUntil } from "../content/watch";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { AppLocale } from "../i18n/locales";
 import { readCurrentField } from "../profile/field-store";
 import type { KitFacts, PageKit } from "./kit";
@@ -43,6 +43,7 @@ export async function loadKitFacts(profileId: string, locale: AppLocale): Promis
   if (code !== null) {
     const [words, english] = await Promise.all([loadFactWords(locale), loadFactWords("en")]);
     typeWords =
+      ownWordsIn(type) ??
       words.value(KIT_FIELDS.business_type.field, code) ??
       english.value(KIT_FIELDS.business_type.field, code) ??
       code.replace(/_/g, " ");

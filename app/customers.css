@@ -161,13 +161,14 @@
 /* ── the record ── */
 
 .cu-screen .cu-record {
-  scroll-margin-top: 16px;
+  /* Below the top bar, which stays over the page. */
+  scroll-margin-top: calc(var(--sx-top, 60px) + 16px);
 }
 @media (min-width: 1100px) {
   /* Beside the list it stays in view while the list scrolls under it. */
   .cu-screen .cu-record {
     position: sticky;
-    top: 16px;
+    top: calc(var(--sx-top, 60px) + 16px);
   }
 }
 .cu-screen .cu-rec-head {

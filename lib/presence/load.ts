@@ -10,7 +10,7 @@ import { db } from "../../db";
 import { channels, offers, presenceSites } from "../../db/schema";
 import { loadFactWords } from "../bank/words";
 import { metaAssets, tiktokAssets } from "../content/publish";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
 import { readCurrentField } from "../profile/field-store";
@@ -102,6 +102,7 @@ export async function loadSiteFacts(profileId: string, locale: AppLocale): Promi
   if (code !== null) {
     const [words, english] = await Promise.all([loadFactWords(locale), loadFactWords("en")]);
     typeWords =
+      ownWordsIn(held(type)) ??
       words.value(SITE_FIELDS.business_type.field, code) ??
       english.value(SITE_FIELDS.business_type.field, code) ??
       code.replace(/_/g, " ");

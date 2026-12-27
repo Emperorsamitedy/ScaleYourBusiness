@@ -259,6 +259,12 @@
 .sp-screen .sp-tickets tr.on .sp-pick {
   text-decoration-thickness: 2px;
 }
+.sp-screen .sp-tickets tbody tr {
+  cursor: pointer;
+}
+.sp-screen .sp-tickets tbody tr:hover {
+  background: var(--inset);
+}
 .sp-screen .sp-what {
   max-width: 34ch;
   color: var(--sheet-ink-2);
@@ -416,6 +422,24 @@
   .sp-screen .sp-split {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    /* a pressed customer's conversation is scrolled to, clear of the top bar */
+    scroll-margin-top: calc(var(--sx-top, 0px) + 8px);
+  }
+  /* a finger's height, in the room the word already had */
+  .sp-screen .sp-tickets .sp-pick {
+    min-height: 40px;
+    margin: -10px 0;
+  }
+  .sp-screen .sp-check {
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 40px;
+  }
+  .sp-screen .sp-check input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 0;
   }
   .sp-screen .sp-thread-view,
   .sp-screen .sp-thread-act {

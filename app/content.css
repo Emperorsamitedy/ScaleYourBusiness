@@ -594,6 +594,9 @@
 }
 
 @media (max-width: 719px) {
+  .ct-screen .ct-suggest .prop-btn {
+    min-height: 40px;
+  }
   .ct-screen .ct-strip {
     border-right: 0;
     border-bottom: 1px solid var(--hair-2);

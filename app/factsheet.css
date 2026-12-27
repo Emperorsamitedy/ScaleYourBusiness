@@ -309,6 +309,10 @@
   background: none;
   color: inherit;
   font: inherit;
+  /* Set as the plain text beside it is, so both break into the same lines. */
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-rendering: inherit;
   text-align: left;
   cursor: pointer;
 }
@@ -943,6 +947,28 @@
   font-size: 13px;
 }
 
+/* To a thumb the small links are 40px high. "How" stands at the end of a line
+   of text, where padding moves nothing. */
+@media (max-width: 719px) {
+  .fs-how summary {
+    margin: 0 -8px;
+    padding: 9px 8px 14px;
+  }
+  .fs-link,
+  .fs-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .fs-links {
+    gap: 0 18px;
+    margin: -8px 0;
+  }
+  .fs-back {
+    margin: -8px 0 2px;
+  }
+}
+
 @media (max-width: 640px) {
   .fs-open {
     padding: 16px 14px 10px;
@@ -1321,6 +1347,7 @@
 .fs-fill-unit.fs-fill-cur {
   left: 4px;
   width: 58px;
+  height: 100%; /* all of the box's left end opens the list */
   padding: 0 2px;
   border: 0;
   background: transparent;

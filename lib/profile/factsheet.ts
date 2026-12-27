@@ -13,6 +13,7 @@ import { datesInWords, noteWords } from "./note-words";
 import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, fieldRecords } from "../../db/schema";
+import { ownWordsIn } from "../core/enum-value";
 import { PRIORITY_WEIGHTS, computeCompleteness } from "../scorer/completeness";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
@@ -24,6 +25,9 @@ import { moneyDigits } from "../core/currency-table";
 import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
 import { firstAskedAt } from "./asked-at";
+import type { FoundCheck } from "../intake/types";
+import { lexDoes } from "../intake/look-up/offered";
+import { NO_LOOK_UPS } from "../intake/look-up/standing";
 import type { QuestionCounts } from "./open-questions";
 import { notSure, questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
@@ -108,6 +112,16 @@ export interface NotSureRow extends GapRow {
   field_key: string;
 }
 
+/** A question Lex is looking for the answer to, or found none for: theirs to answer at any time. */
+export interface WithLexRow {
+  question_id: string;
+  field_key: string;
+  prompt: string;
+  state: "looking" | "not_found";
+  /** False where Lex never looks (a file, consent, a wish): it only left the lists. */
+  looks: boolean;
+}
+
 export interface FactSheet {
   profile_id: string;
   snapshot_id: string;
@@ -127,7 +141,11 @@ export interface FactSheet {
   gaps: GapRow[];
   /** Answered "Not sure" (= `questions.unknown`), to be answered once they know. */
   not_sure: NotSureRow[];
-  /** The questions that apply: answered, "I don't know", still open (= `gaps`). */
+  /** Handed to Lex (TASKS-TEDI 101): in no list and no count until there is something to say yes to. */
+  with_lex: WithLexRow[];
+  /** What Lex found, waiting for a yes: each one of `questions.open`. The route words them. */
+  checks: FoundCheck[];
+  /** The questions that apply: answered, "I don't know", still open (= `gaps` and `checks`). */
   questions: QuestionCounts;
   /** Superseded records for the facts above, by full field_key (rule 3). */
   history: FactHistory;
@@ -594,6 +612,8 @@ export function labelledValue(
   const words = labels.get(key);
   if (words !== undefined) {
     const label = (v: unknown): string | null => {
+      const own = ownWordsIn(v);
+      if (own !== null) return own;
       const code = (v as { code?: unknown } | null)?.code;
       return typeof code === "string" && words[code] !== undefined ? words[code] : null;
     };
@@ -705,15 +725,18 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   // definition the menu's number uses too (open-questions.ts).
   const blocking = new Set(completeness.blocking_gaps);
   const statusOf = (key: string) => view.facts.get(key)?.status;
-  const open = stillOpen(applicable, statusOf, measured);
-  const unsure = notSure(applicable, statusOf);
+  const lookUps = ctx.look_ups ?? NO_LOOK_UPS;
+  // What Lex found is a yes or a no, not a question to answer: the sheet draws it apart.
+  const open = stillOpen(applicable, statusOf, measured, lookUps).filter(
+    (q) => lookUps.get(q.writes_to) !== "found",
+  );
+  const unsure = notSure(applicable, statusOf, lookUps);
   const askedAt = await firstAskedAt(profileId, [...open, ...unsure]);
+  const promptOf = (q: ApplicableQuestion): string =>
+    typeof (q.prompt as { en?: unknown })?.en === "string" ? (q.prompt as { en: string }).en : q.id;
   const rowOf = (q: ApplicableQuestion): GapRow => ({
     question_id: q.id,
-    prompt:
-      typeof (q.prompt as { en?: unknown })?.en === "string"
-        ? (q.prompt as { en: string }).en
-        : q.id,
+    prompt: promptOf(q),
     section: q.section,
     priority: q.priority,
     buys: gapBuys(q),
@@ -763,7 +786,21 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
     entities: [...entities.values()].sort((a, b) => a.spine.localeCompare(b.spine)),
     gaps,
     not_sure,
-    questions: questionCounts(applicable, statusOf, measured),
+    with_lex: applicable.flatMap((q): WithLexRow[] => {
+      const standing = lookUps.get(q.writes_to);
+      if (standing !== "looking" && standing !== "given_up") return [];
+      return [
+        {
+          question_id: q.id,
+          field_key: q.writes_to,
+          prompt: promptOf(q),
+          state: standing === "looking" ? "looking" : "not_found",
+          looks: lexDoes(q) === "looks",
+        },
+      ];
+    }),
+    checks: [],
+    questions: questionCounts(applicable, statusOf, measured, lookUps),
     history,
     changed_since: since,
     changed: [...changedSince(history, since)].sort(),

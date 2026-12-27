@@ -110,6 +110,14 @@ describe("Facebook, Instagram and TikTok by name (TASKS-TEDI 92)", () => {
       row({ ...none, instagram: { configured: false, status: null } }, "instagram"),
     ).toMatchObject({ via: "meta_publish", status: null });
   });
+  it("offers TikTok only where it is set up, or already connected", () => {
+    const off = { configured: false, status: null } as const;
+    expect(row(none, "tiktok")).toMatchObject({ available: true });
+    expect(row({ ...none, tiktok: off }, "tiktok")).toMatchObject({ available: false });
+    expect(
+      row({ ...none, tiktok: { configured: false, status: "connected" } }, "tiktok"),
+    ).toMatchObject({ available: true, status: "connected" });
+  });
   it("opens a permission each section still draws: the ids the Connect buttons go to", () => {
     const source = (f: string) =>
       readFileSync(join(process.cwd(), "components/connections", f), "utf8");

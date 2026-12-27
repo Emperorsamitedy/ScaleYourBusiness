@@ -39,6 +39,7 @@ import { FaqError, liveFaqLlm } from "../crm/faq";
 import { coerceSchedule, liveScheduleLlm } from "../hours/schedule";
 import { LEFTOVER_SCHEMA, liveLeftoverLlm } from "../intake/leftover/model";
 import { ParserError, liveExtractionLlm } from "../parser/parse";
+import { READ_OPTION_SCHEMA, liveReadOptionLlm } from "../parser/read-option";
 import { READ_TYPED_SCHEMA, liveReadTypedLlm } from "../parser/read-typed";
 import { coerceKind, liveClassifyLlm } from "../proposals/generate";
 import { coerceLimits, liveLimitLlm } from "../proposals/hard-limits";
@@ -216,6 +217,16 @@ describe("one typed answer: the parser's call with a strict schema (TASKS-TEDI 4
   it("throws a ParserError on a refusal, never reading its text", async () => {
     fake.replies.push(refusal('{"outcome":"read","number":5}'));
     await expect(liveReadTypedLlm(args)).rejects.toThrow(ParserError);
+  });
+  it("words under a list of choices go the same way, with a schema of their own (TASKS-TEDI 100)", async () => {
+    fake.replies.push(thinksThen(text('{"outcome":"none_fits"}')));
+    expect((await liveReadOptionLlm(args)).text).toBe('{"outcome":"none_fits"}');
+    expectHaiku("low");
+    expect(lastSent().output_config).toMatchObject({
+      format: { type: "json_schema", schema: READ_OPTION_SCHEMA },
+    });
+    fake.replies.push(refusal('{"outcome":"read","options":[1]}'));
+    await expect(liveReadOptionLlm(args)).rejects.toThrow(ParserError);
   });
 });
 

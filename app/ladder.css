@@ -355,6 +355,11 @@
     align-self: center;
     margin-top: 0;
   }
+  .tl-foot > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
   .tl-more,
   .tl-norec .tl-more {
     grid-template-columns: minmax(0, 1fr);

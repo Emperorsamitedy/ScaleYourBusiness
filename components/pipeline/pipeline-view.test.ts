@@ -5,6 +5,7 @@ import { money as m } from "../../lib/core/money";
 import type { Weighted, WinRate } from "../../lib/pipeline/maths";
 import {
   dateWords,
+  dealAmount,
   followUpWord,
   pipelineHeadline,
   quietSentence,
@@ -151,5 +152,23 @@ describe("P5-17 — the weighted range reads as an estimate", () => {
   it("dates a window with its year, from a day or a timestamp", () => {
     expect(dateWords("2025-10-28")).toBe("28 Oct 2025");
     expect(dateWords("2026-10-28T09:00:00.000Z")).toBe("28 Oct 2026");
+  });
+});
+
+describe("a deal's worth as typed (rule 1)", () => {
+  it("reads a comma as the cents, never as nothing", () => {
+    expect(dealAmount("4800,50", "EUR")).toBe(480050);
+    expect(dealAmount("4800.50", "EUR")).toBe(480050);
+    expect(dealAmount("1 234,50", "eur")).toBe(123450);
+    expect(dealAmount("1.234,50", "EUR")).toBe(123450);
+    expect(dealAmount("4,800", "EUR")).toBe(480000);
+    expect(dealAmount("4.800", "HUF")).toBe(dealAmount("4800", "HUF"));
+  });
+  it("refuses what it can't read exactly", () => {
+    for (const raw of ["", "about 4800", "-5", "48,505,1", "12,3456"]) {
+      expect(dealAmount(raw, "EUR"), raw).toBeNull();
+    }
+    expect(dealAmount("4,800", "KWD")).toBeNull();
+    expect(dealAmount("4800", "nope")).toBeNull();
   });
 });

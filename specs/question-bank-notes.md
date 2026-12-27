@@ -28,7 +28,7 @@ A lint script (`lint_bank.py`) checks for dangling condition references, `unlock
 
 **Questions** carry an `id` traceable to MAIN.txt (`1.4.1.2` is still `1.4.1.2`), the `writes_to` field path, a `condition`, a `priority` tier and a `cost` of 1–3.
 
-**Vocabularies** are flat code lists. Everything selectable ends in `other`, and `label_raw` preserves what the owner actually typed so recurring values can be promoted into the list later.
+**Vocabularies** are flat code lists. Many end in `other`; every one of them takes the person's own words all the same (TASKS-TEDI 100), stored as `other` with `label_raw`, what they actually typed, so recurring values can be promoted into the list later.
 
 **Entity schemas** cover offer, supplier, channel, competitor, staff_role, cost_item, customer_segment and goal. Each field carries its own priority so an entity row can be added with three fields and enriched later.
 

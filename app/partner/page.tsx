@@ -130,12 +130,8 @@ export default async function PartnerPage() {
   const english = await loadFactWords("en");
   const money = (m: { amount_minor: number; currency: string }) =>
     presentMoney(m, locale, { whole: true });
-  const sector = (code: string | null) =>
-    code
-      ? (words.value("identity.business_type", code) ??
-        english.value("identity.business_type", code) ??
-        code)
-      : null;
+  const sector = (type: unknown) =>
+    words.value("identity.business_type", type) ?? english.value("identity.business_type", type);
   type Row = (typeof book)[number];
   const COLUMNS = {
     client: (r: Row) => (

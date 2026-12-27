@@ -136,6 +136,10 @@
 }
 
 /* forms */
+#py-new {
+  /* Brought into sight by "Prepare": below the top bar. */
+  scroll-margin-top: calc(var(--sx-top, 60px) + 12px);
+}
 .py-form {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

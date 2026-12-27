@@ -458,7 +458,7 @@ export function DecisionTree({
               <ul className="q-tree-kids q-tree-leaves">
                 {shown.map((f, i) => (
                   <li key={i}>
-                    <div className="q-tree-node leaf">
+                    <div className="q-tree-node">
                       <b>{tr("chart.tree.fact", { n: n(i + 1) })}</b>
                       <span>{f.basisLabel}</span>
                     </div>
@@ -466,7 +466,7 @@ export function DecisionTree({
                 ))}
                 {more > 0 && (
                   <li>
-                    <div className="q-tree-node leaf">
+                    <div className="q-tree-node">
                       <span>{tr("chart.tree.more", { count: n(more) })}</span>
                     </div>
                   </li>
@@ -476,7 +476,7 @@ export function DecisionTree({
           </li>
           {rules > 0 && (
             <li>
-              <div className="q-tree-node yours">
+              <div className="q-tree-node">
                 <b>{tr("chart.tree.rules", { count: rules })}</b>
                 <span>{tr("chart.tree.rulesSub")}</span>
               </div>
@@ -519,9 +519,9 @@ export function WayBack({
       >
         <span className="q-way-box">{tr("chart.way.now")}</span>
         <span className="q-way-arrow">{tr("chart.way.stored")}</span>
-        <span className="q-way-box ink">{tr("chart.way.changed")}</span>
+        <span className="q-way-box">{tr("chart.way.changed")}</span>
         <span className="q-way-arrow">{tr("chart.way.click")}</span>
-        <span className="q-way-box back">{tr("chart.way.back")}</span>
+        <span className="q-way-box">{tr("chart.way.back")}</span>
       </div>
       {autoMs !== null && (
         <p className="q-way-auto">

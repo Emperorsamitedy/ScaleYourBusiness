@@ -376,9 +376,14 @@
   border-style: dashed;
   color: var(--sheet-ink-2);
   cursor: not-allowed;
+  opacity: 0.5;
 }
-.hd-btn-inline {
-  justify-self: start;
+/* The button that records a decline, and what it still needs first. */
+.hd-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   margin-top: 10px;
 }
 .hd-panel {
@@ -1140,6 +1145,10 @@
   gap: 12px;
   font-size: 13px;
 }
+.home-apart a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
 .home-apart .vz-bar-fig {
   margin-left: auto;
 }
@@ -1874,6 +1883,19 @@
 @media (max-width: 759px) {
   .home.hx {
     padding: 32px 14px 40px;
+  }
+  /* a finger's height; beside a heading, in the room the word already had */
+  .hx-col-link,
+  .home-apart a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .hx-col-link {
+    margin: -8px 0;
+  }
+  .hx .home-period button {
+    min-height: 40px;
   }
   .hx-cols {
     grid-template-columns: minmax(0, 1fr);

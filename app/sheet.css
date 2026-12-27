@@ -418,8 +418,7 @@ optgroup {
   color: var(--drift);
 }
 .flag.alarm {
-  color: var(--alarm);
-  border-bottom: 2px solid currentColor; /* alarm differs from drift in shape, not just hue */
+  color: var(--alarm); /* the word says it; an underline read as a link */
 }
 
 /* Ink just laid down. */
@@ -536,6 +535,12 @@ optgroup {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+/* To a thumb the link is 40px high; padding on a word in a line moves nothing. */
+@media (max-width: 719px) {
+  .ph-kicker a {
+    padding-block: 13px;
+  }
 }
 /* Where the page sits, for a phone, which shows neither the business's name
    nor the menu. Beside the left column both are on screen (TASKS-TEDI 72). */
@@ -786,11 +791,10 @@ optgroup {
 .word.none {
   color: var(--sheet-ink-2);
 }
+/* A state, said in a word. It was drawn in a box and read as a button that did
+   nothing (2026-12-27). */
 .word.boxed {
   display: inline-block;
-  padding: 4px 9px;
-  border: 1px solid currentColor;
-  border-radius: var(--r-s, 0);
 }
 
 /* ── the unsubscribe page (P4-15): a stranger's page, one sheet, one button ── */
@@ -839,11 +843,27 @@ optgroup {
   min-height: 36px;
   font-size: 13px;
 }
-@media (max-width: 719px) {
+/* The ancestors are named again because the row rule above is the stronger one:
+   without them a button in a row stayed 36 px on a phone (2026-12-27). */
+@media (max-width: 719px), (pointer: coarse) {
   :root:has(.app-frame, .q-app, .rq)
-    :is(.act, .next, .ghost, .prop-btn, .rp-act, .q-btn, .q-primary, .home-btn, .rq-print):not(
-      .quiet
-    ) {
+    :is(body, td, li, .cs-head)
+    :is(
+      .act,
+      .next,
+      .ghost,
+      .prop-btn,
+      .rp-act,
+      .q-btn,
+      .q-primary,
+      .q-select,
+      .home-btn,
+      .home-now-read,
+      .rq-print,
+      .cf-btn,
+      .cp-match,
+      .ui-tab
+    ):not(.quiet) {
     min-height: 44px;
   }
 }

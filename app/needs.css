@@ -1,0 +1,16 @@
+/* What a form still lacks, beside its button while the button is off
+   (components/sheet/Needs.tsx). */
+.needs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  /* In a form drawn as a grid the button keeps a row of its own. */
+  grid-column: 1 / -1;
+}
+.needs {
+  flex: 1 1 12rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}

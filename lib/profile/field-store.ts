@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbTx } from "../../db";
-import { decisionLog, fieldRecords } from "../../db/schema";
+import { decisionLog, fieldRecords, questionLookups } from "../../db/schema";
 import type { Field } from "../core/field";
 import { fieldRecordId } from "../core/ids";
 import type { FieldRecordRow } from "./field-codec";
@@ -85,7 +85,7 @@ export async function writeField<T>(
           isNull(fieldRecords.superseded_at),
         ),
       )
-      .returning({ id: fieldRecords.id });
+      .returning({ id: fieldRecords.id, status: fieldRecords.status });
     // 2. Insert the successor.
     await tx.insert(fieldRecords).values({
       ...(fieldToRow(profileId, field) as typeof fieldRecords.$inferInsert),
@@ -98,6 +98,19 @@ export async function writeField<T>(
         .update(fieldRecords)
         .set({ superseded_by: newId })
         .where(eq(fieldRecords.id, previous.id));
+      // An answer always wins: Lex stops looking for one (lib/intake/look-up).
+      if (previous.status === "unknown" && field.status !== "unknown") {
+        await tx
+          .update(questionLookups)
+          .set({ closed_at: new Date().toISOString() })
+          .where(
+            and(
+              eq(questionLookups.profile_id, profileId),
+              eq(questionLookups.field_key, field.id),
+              isNull(questionLookups.closed_at),
+            ),
+          );
+      }
     }
     // 4. Every profile change writes a decision-log entry (rule 7), in the
     //    same transaction: a fact without its log entry cannot exist.

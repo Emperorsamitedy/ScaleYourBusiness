@@ -168,7 +168,7 @@ export async function draftItem(args: {
   const llm = args.llm ?? liveDraftLlm;
   const lessons = args.lessons ?? null;
   const brief =
-    `Format: ${args.item.format}. Channel: ${args.item.channel_label}. ` +
+    `Format: ${args.item.format}. Channel: ${JSON.stringify(args.item.channel_label)}. ` +
     `Scheduled for ${args.item.date}. Focus: ${args.item.focus}. Brief: ${args.item.brief}`;
   const system = withLanguage(
     [

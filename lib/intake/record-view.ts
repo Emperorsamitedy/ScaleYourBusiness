@@ -13,6 +13,8 @@
 import { displaySourceKind, measuredProvider } from "../connectors/measured";
 import { repr } from "../profile/factsheet";
 import type { FactWords } from "../bank/fact-words";
+import type { LookUps } from "./look-up/standing";
+import { NO_LOOK_UPS, isHeld } from "./look-up/standing";
 import { fileCountWords } from "../uploads/kinds";
 import type { IntakeRecord, RecordFact } from "./types";
 import { isConfirmed } from "../core/source-ref";
@@ -77,6 +79,10 @@ export interface RecordInput {
   canChange?: (key: string) => boolean;
   /** The keys whose question takes files (RecordFact.files). */
   fileKeys?: ReadonlySet<string>;
+  /** Where the questions handed to Lex stand (RecordFact.with_lex). */
+  lookUps?: LookUps;
+  /** Keys Lex never looks for (a file, consent, a wish): not known, never "didn't find it". */
+  neverLooked?: ReadonlySet<string>;
   /** Provider id → owner-facing name ("shopify" → "Shopify"). */
   providerLabel: (id: string) => string;
   /** L-3a: labels and coded values in the person's language; English names nothing. */
@@ -93,6 +99,7 @@ export function toRecordFact(
   const entityName = entity ? (names.get(`${entity[1]}.${entity[2]}`) ?? null) : null;
   const words = input.factWords;
   const sourceKind = displaySourceKind(row.source);
+  const standing = input.lookUps?.get(row.field_key);
   // Left out, or "not sure": a gap the owner chose, which they can fill later.
   const ask =
     entity !== null &&
@@ -116,7 +123,10 @@ export function toRecordFact(
     method: methodOf(row.source),
     question_id: input.questionIdByKey.get(row.field_key) ?? null,
     ...(ask ? { ask: row.field_key } : {}),
-    ...(OWNER_KINDS.has(sourceKind) && input.canChange?.(row.field_key)
+    ...(isHeld(standing) && !input.neverLooked?.has(row.field_key)
+      ? { with_lex: standing === "looking" ? ("looking" as const) : ("not_found" as const) }
+      : {}),
+    ...((OWNER_KINDS.has(sourceKind) || isConfirmed(row.source)) && input.canChange?.(row.field_key)
       ? { can_change: true as const }
       : {}),
     ...(input.fileKeys?.has(row.field_key) ? { files: true as const } : {}),
@@ -163,8 +173,14 @@ export function listFacts(input: RecordInput): RecordFact[] {
     .sort(newestFirst);
 }
 
-/** The record sheet's view of a listFacts() result. */
-export function buildRecord(listed: readonly RecordFact[]): IntakeRecord {
+/**
+ * The record sheet's view of a listFacts() result. A question handed to Lex
+ * is no "not known" of theirs (lib/profile/open-questions notSure).
+ */
+export function buildRecord(
+  listed: readonly RecordFact[],
+  lookUps: LookUps = NO_LOOK_UPS,
+): IntakeRecord {
   const facts = listed.filter((f) => VALUE_BEARING.has(f.status));
   const sources = new Map<string, { kind: string; provider: string | null; count: number }>();
   for (const f of facts) {
@@ -183,7 +199,7 @@ export function buildRecord(listed: readonly RecordFact[]): IntakeRecord {
     sources: [...sources.values()].sort(
       (a, b) => b.count - a.count || a.kind.localeCompare(b.kind),
     ),
-    not_known: listed.filter((f) => f.status === "unknown").length,
+    not_known: listed.filter((f) => f.status === "unknown" && !lookUps.has(f.key)).length,
     skipped: listed.filter((f) => f.status === "skipped").length,
     facts: listed.slice(0, RECORD_ROWS),
     more: Math.max(0, listed.length - RECORD_ROWS),

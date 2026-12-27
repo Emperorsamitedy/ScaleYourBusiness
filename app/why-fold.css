@@ -39,6 +39,13 @@
   outline: 2px solid var(--live);
   outline-offset: 2px;
 }
+/* To a thumb it is 40px high, in the same space. */
+@media (max-width: 719px) {
+  .why-fold > summary {
+    min-height: 40px;
+    margin-block: -4px;
+  }
+}
 .why-fold-body {
   padding: 4px 0 2px;
 }

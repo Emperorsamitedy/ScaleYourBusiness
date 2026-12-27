@@ -73,6 +73,48 @@ const NOT_APPLICABLE = list(
   ...["не касается", "н/п", "н/д", "不适用", "不相关"],
 );
 
+/** The person asking Lex to find it out: the hand-over, not an answer (TASKS-TEDI 101). */
+const LOOK_IT_UP = list(
+  ...[
+    "check it yourself",
+    "check it",
+    "check yourself",
+    "check it for me",
+    "you check",
+    "you check it",
+  ],
+  ...["look it up", "look it up yourself", "look it up for me", "you look it up", "look for it"],
+  ...["find it", "find it yourself", "find it out", "find out yourself", "you find it", "find out"],
+  ...["nézzen utána", "nézzen utána maga", "nézz utána", "nézd meg", "nézze meg", "keresse meg"],
+  ...["keresd meg", "nézzen utána ön"],
+  ...["nachsehen lassen", "sehen sie nach", "sehen sie selbst nach", "schauen sie nach"],
+  ...[
+    "schauen sie selbst nach",
+    "sieh nach",
+    "schau nach",
+    "schau selbst nach",
+    "finden sie es heraus",
+  ],
+  ...["que lo busque", "búsquelo", "búsquelo usted", "búscalo", "búscalo tú", "compruébelo"],
+  ...["compruébelo usted", "mírelo usted", "averígüelo"],
+  ...["laisser chercher", "cherchez", "cherchez-le", "cherchez vous-même", "cherche", "cherche-le"],
+  ...["vérifiez vous-même", "vérifiez-le vous-même", "trouvez-le", "regardez vous-même"],
+  ...["пусть поищет", "поищите", "поищите сами", "поищи", "поищи сам", "проверьте сами"],
+  ...["проверь сам", "посмотрите сами", "посмотри сам", "найдите сами", "найди сам"],
+  ...[
+    "让去查",
+    "你去查",
+    "你查",
+    "你查一下",
+    "你自己查",
+    "你自己去查",
+    "您查一下",
+    "您去查",
+    "您自己查",
+  ],
+  ...["帮我查", "帮我查一下", "去查", "查一下"],
+);
+
 /** "yet", "so far", "for now": said around either, and changing neither. */
 const FOR_NOW = [
   ...["yet", "so far", "for now", "right now", "at the moment", "currently", "as of now", "still"],
@@ -110,6 +152,19 @@ export const saysZero = (raw: string): boolean => says(raw, ZERO);
 
 /** Pure: "not sure", "I don't know", "nem tudom": the person doesn't know. */
 export const saysUnknown = (raw: string): boolean => says(raw, UNKNOWN);
+
+/** "Lex", "can you", "please": said around the asking, and changing nothing in it. */
+const ASKING =
+  /^(?:(?:can|could|would) you|please|bitte|por favor|s'il vous plait|kerem|пожалуиста|请)\s*|[\s,]*(?:please|bitte|por favor|s'il vous plait|kerem|пожалуиста)$/gu;
+
+/** Pure: "look it up yourself", "Nézzen utána Lex": Lex is asked to find it. */
+export function saysLookItUp(raw: string): boolean {
+  const words = plainWords(raw);
+  const bare = plainWords(words.replace(/(^|[^\p{L}])lex(?![\p{L}\p{N}])/gu, "$1"));
+  return [bare, bare.replace(ASKING, "")].some((said) =>
+    [said, said.replace(/\s+(?=\p{Script=Han})/gu, "")].some((s) => LOOK_IT_UP.has(plainWords(s))),
+  );
+}
 
 /** Pure: "n/a", "entfällt", "nem értelmezhető": the question doesn't apply, which is no figure. */
 export const saysNotApplicable = (raw: string): boolean => says(raw, NOT_APPLICABLE);

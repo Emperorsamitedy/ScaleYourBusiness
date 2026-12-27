@@ -20,6 +20,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { FROM_EARLIER_METHOD } from "../../lib/intake/leftover/types";
+import type { FoundCheck } from "../../lib/intake/types";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
@@ -71,6 +72,14 @@ export interface GapRow {
   /** When it was first asked; null (or absent, from an older server) when it never was. */
   asked_at?: string | null;
 }
+/** A question Lex looks for, or found nothing for: the owner may answer it at any time. */
+export interface WithLexRow {
+  question_id: string;
+  field_key: string;
+  state: "looking" | "not_found";
+  /** False where Lex never looks: it says "not known", as any other gap does. */
+  looks?: boolean;
+}
 export interface SupersededFact {
   key: string;
   value: string | null;
@@ -96,6 +105,10 @@ export interface FactSheet {
   gaps: GapRow[];
   /** Answered "Not sure", with the field each answers; absent from an older server. */
   not_sure?: (GapRow & { field_key: string })[];
+  /** Handed to Lex to look for (lib/intake/look-up); absent from an older server. */
+  with_lex?: WithLexRow[];
+  /** What Lex found, waiting for a yes or a no; absent from an older server. */
+  checks?: FoundCheck[];
   /** The questions that apply, counted (lib/profile/open-questions); absent from an older server. */
   questions?: QuestionCounts;
   /** Absent from a server older than the history view. */

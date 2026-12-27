@@ -2,6 +2,7 @@
 // no database, so it is tested without one.
 
 import type { InputSpec } from "../interviewer/harness/answers";
+import { ownWordsIn } from "../core/enum-value";
 
 /** Input types a single field can be filled with from the fact sheet. */
 export const FILLABLE_INPUTS: ReadonlySet<string> = new Set([
@@ -66,6 +67,8 @@ export function fillRowName(
 ): string | null {
   const word = (key: string): string | null => {
     const raw = valueOf(key);
+    const own = ownWordsIn(raw);
+    if (own !== null) return own;
     // A choice is stored as {code}; a name as text.
     const value =
       raw !== null && typeof raw === "object" && "code" in raw

@@ -166,7 +166,7 @@
   .ta-field input {
     width: 100%;
   }
-  .ta-form .act {
+  .ta-form :is(.act, .needs-row) {
     width: 100%;
   }
   .ta-act {

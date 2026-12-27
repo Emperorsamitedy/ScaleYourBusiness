@@ -35,11 +35,19 @@ export type TypedReading =
   | { kind: "number"; decimal: string; estimate: boolean }
   /** As precisely as it was said: "2026-12-23", "2026-12" or "2026". */
   | { kind: "date"; date: string; estimate: boolean }
+  /**
+   * The options meant, by code ("yes" and "no" for a yes or no), read by
+   * ./read-option. Not whole: the words say more than these options do.
+   */
+  | { kind: "options"; codes: string[]; whole: boolean }
   /** The person said they don't know. */
   | { kind: "unknown" }
-  | { kind: "not_clear" };
+  | { kind: "not_clear" }
+  /** Nobody read it: the model is down or a limit is reached. It says nothing about the words. */
+  | { kind: "unread" };
 
 const NOT_CLEAR: TypedReading = { kind: "not_clear" };
+const UNREAD: TypedReading = { kind: "unread" };
 const nullable = (type: "number" | "integer" | "string") => ({
   anyOf: [{ type }, { type: "null" as const }],
 });
@@ -168,7 +176,7 @@ export function readingOf(raw: unknown, q: TypedQuestion): TypedReading {
     : NOT_CLEAR;
 }
 
-/** Read one typed reply. Never throws for a reply it can't read: that is "not clear". */
+/** Read one typed reply. Never throws: a reply it can't read is "not clear", a model that is down "unread". */
 export async function readTypedReply(args: {
   accountId: string;
   question: TypedQuestion;
@@ -183,24 +191,40 @@ export async function readTypedReply(args: {
   if (!/[\p{L}\p{N}]/u.test(reply) || reply.length > MAX_REPLY_CHARS) return NOT_CLEAR;
   // "N/a" is no figure, and a model that read it as "none" would record a zero.
   if (saysNotApplicable(reply)) return NOT_CLEAR;
-  const llm = args.llm ?? liveReadTypedLlm;
-  const user = readTypedMessage(args.question, reply, args.today, args.locale);
+  return askForReading({
+    llm: args.llm ?? liveReadTypedLlm,
+    system: READ_TYPED_SYSTEM,
+    user: readTypedMessage(args.question, reply, args.today, args.locale),
+    accountId: args.accountId,
+    read: (raw) => readingOf(raw, args.question),
+  });
+}
+
+/** Ask, at most MAX_ATTEMPTS times. No answer worth reading is "unread". */
+export async function askForReading(args: {
+  llm: ReadTypedLlm;
+  system: string;
+  user: string;
+  accountId: string;
+  read: (raw: unknown) => TypedReading;
+}): Promise<TypedReading> {
+  const { llm, system, user, accountId } = args;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
-      const { text } = await llm({ system: READ_TYPED_SYSTEM, user, accountId: args.accountId });
-      return readingOf(JSON.parse(text), args.question);
+      const { text } = await llm({ system, user, accountId });
+      return args.read(JSON.parse(text));
     } catch (error) {
       console.warn(
         JSON.stringify({
           event: "read_typed_failed",
-          account_id: args.accountId,
+          account_id: accountId,
           attempt,
           ...logSafeError(error),
         }),
       );
       // A refusal or a cut-off answer is an answer: asking again costs and says the same.
-      if (error instanceof ParserError) return NOT_CLEAR;
+      if (error instanceof ParserError) return UNREAD;
     }
   }
-  return NOT_CLEAR;
+  return UNREAD;
 }

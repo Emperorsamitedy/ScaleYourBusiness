@@ -19,6 +19,7 @@ import { createHash } from "node:crypto";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { num } from "../../../components/sheet/num";
 import { db } from "../../../db";
+import { ownWordsIn } from "../../core/enum-value";
 import {
   bankQuestions,
   bankVersions,
@@ -60,6 +61,7 @@ import { decimalsOf } from "../amount-input";
 import { loadEntityFields } from "../entities";
 import { currentRecordsView, liveReadingOf } from "../live-reading";
 import { optionsFor, recordAnswer, reportingCurrency } from "../service";
+import { NO_LOOK_UPS } from "../look-up/standing";
 import type { IntakeOption } from "../types";
 import type { LeftoverFinding, ToldFact, WorkedOutMargin } from "./findings";
 import {
@@ -127,7 +129,7 @@ interface Situation {
 type CheckRow = typeof leftoverChecks.$inferSelect;
 
 async function readSituation(accountId: string, profileId: string): Promise<Situation> {
-  const [applicable, rows, measured, currency, [last]] = await Promise.all([
+  const [applicable, rows, measured, currency, ctx, [last]] = await Promise.all([
     applicableQuestions(profileId),
     db
       .select()
@@ -135,16 +137,24 @@ async function readSituation(accountId: string, profileId: string): Promise<Situ
       .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at))),
     measuredMetricsFor(accountId),
     reportingCurrency(profileId),
+    buildConditionContext(profileId),
     db.select().from(leftoverChecks).where(eq(leftoverChecks.profile_id, profileId)),
   ]);
   const byKey = new Map(
     rows.map((r) => [r.field_key, { ...r, status: r.status as FieldStatus }] as const),
   );
   const statusOf = (key: string) => byKey.get(key)?.status;
-  const open = stillOpen(applicable, statusOf, measured).length;
+  const lookUps = ctx.look_ups ?? NO_LOOK_UPS;
+  const open = stillOpen(applicable, statusOf, measured, lookUps).length;
   // Checked once, or said yes to: the person has seen the list.
   const begun = last !== undefined || rows.some((r) => isConfirmed(r.source));
-  const questions = leftoverQuestions(applicable, statusOf, open, begun);
+  // One Lex looks for, or asks again, is with that (TASKS-TEDI 101): never in two places.
+  const questions = leftoverQuestions(
+    applicable.filter((q) => !lookUps.has(q.writes_to)),
+    statusOf,
+    open,
+    begun,
+  );
 
   const force = inForce(applicable, byKey);
   const told = new Map<string, Told>();
@@ -176,7 +186,7 @@ async function readSituation(accountId: string, profileId: string): Promise<Situ
  * it out, and the facts it used. Only when nothing sold is missing from it:
  * an average over some of the products answers another question.
  */
-async function workedOutMargin(
+export async function workedOutMargin(
   profileId: string,
   rows: readonly FieldRecordRow[],
   listOf: ReadonlyMap<string, ApplicableQuestion>,
@@ -226,7 +236,7 @@ const promptIn = (q: { id: string; prompt: unknown }, words: BankWords): string 
   words.prompt(q.id, ((q.prompt as { en?: string } | null)?.en ?? q.id).trim());
 
 /** A value as a person reads it in this language; null when it can't be said in words. */
-function inWords(
+export function inWords(
   spec: InputSpec,
   key: string,
   stored: unknown,
@@ -250,11 +260,12 @@ function inWords(
     return presentMoney(value as { amount_minor: number; currency: string }, locale);
   }
   if (spec.type === "date" && typeof value === "string") return partialDate(value, locale);
-  const codes = (Array.isArray(value) ? value : [value]).map(
-    (v) => (v as { code?: unknown } | null)?.code,
-  );
   if (options.length > 0) {
-    const labels = codes.map((c) => options.find((o) => o.code === c)?.label);
+    const labels = (Array.isArray(value) ? value : [value]).map(
+      (v: unknown) =>
+        ownWordsIn(v) ??
+        options.find((o) => o.code === (v as { code?: unknown } | null)?.code)?.label,
+    );
     if (labels.every((l): l is string => l !== undefined)) return labels.join(", ");
   }
   const own = spec.vocabulary_id !== undefined && isDynamicVocabulary(spec.vocabulary_id);

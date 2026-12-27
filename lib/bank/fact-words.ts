@@ -20,6 +20,7 @@ import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
 import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD } from "../profile/margin";
 import { englishLabel, englishLabels } from "./english-labels";
+import { ownWordsIn } from "../core/enum-value";
 import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { readTypedDate } from "../intake/typed-date";
@@ -45,6 +46,8 @@ interface RawSchema {
 
 const QUESTIONS = (bank as unknown as { questions: RawQuestion[] }).questions;
 const SCHEMAS = (bank as unknown as { entity_schemas: Record<string, RawSchema> }).entity_schemas;
+
+const VOCABULARIES = (bank as unknown as { vocabularies: Record<string, string[]> }).vocabularies;
 
 const byKey = new Map(QUESTIONS.map((q) => [q.writes_to, q]));
 /** An entity collection ("offers", "costs") → its schema, from the entity_list questions. */
@@ -129,15 +132,32 @@ function codesOf(value: unknown): string[] | null {
   return list.length > 0 && list.every((c): c is string => c !== null) ? list : null;
 }
 
+/** One pick of a stored choice: an option's code, or the person's own words (TASKS-TEDI 100). */
+type Pick = { code: string } | { own: string };
+
+/** A stored choice's picks in order; null for a value that is no choice. */
+function picksOf(value: unknown): Pick[] | null {
+  const codes = codesOf(value);
+  if (!codes) return null;
+  const list: unknown[] = Array.isArray(value) ? value : [value];
+  return codes.map((code, i) => {
+    const own = ownWordsIn(list[i]);
+    return own === null ? { code } : { own };
+  });
+}
+
 /**
- * The codes behind a value the fact sheet already put in English: its options'
+ * What is behind a value the fact sheet already put in English: its options'
  * own words ("A small team", lib/profile/factsheet labelledValue) or a
  * humanised code. An option's words may hold a comma, so the longest match
- * goes first. Null as soon as one part is neither.
+ * goes first. A part that is neither is what the person typed, and stays so;
+ * null when every part is, since there is nothing to word.
  */
-function codesOfText(inputs: readonly RawInput[], text: string): string[] | null {
+function picksOfText(inputs: readonly RawInput[], text: string): Pick[] | null {
   const byWords = new Map<string, string>();
+  const known = new Set<string>();
   for (const input of inputs) {
+    for (const code of VOCABULARIES[input.vocabulary_id ?? ""] ?? []) known.add(code);
     const listed = input.vocabulary_id ? englishLabels()[input.vocabulary_id] : undefined;
     for (const [code, words] of Object.entries(listed ?? {})) byWords.set(words, code);
     for (const [code, words] of Object.entries(input.option_labels ?? {})) {
@@ -145,16 +165,18 @@ function codesOfText(inputs: readonly RawInput[], text: string): string[] | null
     }
   }
   const parts = text.split(", ");
-  const codes: string[] = [];
+  const picks: Pick[] = [];
   for (let i = 0; i < parts.length;) {
     let end = parts.length;
     while (end > i && !byWords.has(parts.slice(i, end).join(", "))) end -= 1;
-    const known = byWords.get(parts.slice(i, end).join(", "));
-    if (known === undefined && !CODE_TEXT.test(parts[i]!)) return null;
-    codes.push(known ?? parts[i]!.replace(/ /g, "_"));
+    const humanised = parts[i]!.replace(/ /g, "_");
+    const code =
+      byWords.get(parts.slice(i, end).join(", ")) ??
+      (CODE_TEXT.test(parts[i]!) && known.has(humanised) ? humanised : null);
+    picks.push(code === null ? { own: parts[i]! } : { code });
     i = Math.max(end, i + 1);
   }
-  return codes;
+  return picks.some((p) => "code" in p) ? picks : null;
 }
 
 /** An entity field's input, by its full key ("offers.<id>.price_model"). */
@@ -181,6 +203,24 @@ const phraseOf = (code: string): string => {
 };
 
 /**
+ * The picks as the interview showed them: the question's label, then the label
+ * spec's, then the code read as a phrase. Own words stay as they were typed.
+ */
+function englishWords(input: RawInput, picks: readonly Pick[]): string | null {
+  const vocabulary = input.vocabulary_id;
+  if (!vocabulary) return null;
+  return picks
+    .map((p) =>
+      "own" in p
+        ? p.own
+        : (input.option_labels?.[p.code]?.en ??
+          englishLabel(vocabulary, p.code) ??
+          phraseOf(p.code)),
+    )
+    .join(", ");
+}
+
+/**
  * English: the screens keep their own labels, and a coded value reads as
  * the option the owner chose: the question's own label, the words of
  * specs/vocabulary-labels-en.json ("ecommerce_store" → "Online shop"), or
@@ -189,29 +229,19 @@ const phraseOf = (code: string): string => {
 const ENGLISH: FactWords = {
   ...NONE,
   value(key, value) {
-    const codes = codesOf(value);
+    const picks = picksOf(value);
     const input = byKey.get(key)?.input ?? entityInputOf(key);
-    const vocabulary = input?.vocabulary_id;
-    if (!codes || !input || !vocabulary) return null;
-    // The option's own words, as the interview showed it: the question's
-    // label, then the label spec's, then the code read as a phrase.
-    return codes
-      .map(
-        (code) =>
-          input.option_labels?.[code]?.en ?? englishLabel(vocabulary, code) ?? phraseOf(code),
-      )
-      .join(", ");
+    return picks && input ? englishWords(input, picks) : null;
   },
   textValue(key, text) {
     if (text === null) return null;
     const date = dateWords(key, text, "en");
     if (date !== null) return date;
-    const parts = text.split(", ");
-    if (!parts.every((p) => CODE_TEXT.test(p))) return null;
-    return this.value(
-      key,
-      parts.map((p) => p.replace(/ /g, "_")),
-    );
+    const input = byKey.get(key)?.input ?? entityInputOf(key);
+    // Words already an option's own need none: only a code left as one does.
+    if (!input || !text.split(", ").some((p) => CODE_TEXT.test(p))) return null;
+    const picks = picksOfText([input], text);
+    return picks && englishWords(input, picks);
   },
 };
 
@@ -241,18 +271,25 @@ export function factWords(words: BankWords): FactWords {
 
   const optionWords = (
     input: RawInput,
-    codes: string[],
+    picks: readonly Pick[],
     questionId: string | undefined,
   ): string | null => {
     const vocabulary = input.vocabulary_id;
     if (!vocabulary) return null;
     const out: string[] = [];
-    for (const code of codes) {
-      const w = words.option(vocabulary, code, "", questionId);
+    for (const p of picks) {
+      const w = "own" in p ? p.own : words.option(vocabulary, p.code, "", questionId);
       if (w === "") return null;
       out.push(w);
     }
     return out.length > 0 ? out.join(", ") : null;
+  };
+
+  const wordsOf = (key: string, picks: readonly Pick[]): string | null => {
+    const q = byKey.get(key);
+    if (q) return optionWords(q.input, picks, q.id);
+    const f = fieldOf(key);
+    return f ? optionWords(f.field.input, picks, undefined) : null;
   };
 
   return {
@@ -266,12 +303,8 @@ export function factWords(words: BankWords): FactWords {
       return name && field ? `${name} · ${field}` : null;
     },
     value(key, value) {
-      const codes = codesOf(value);
-      if (!codes) return null;
-      const q = byKey.get(key);
-      if (q) return optionWords(q.input, codes, q.id);
-      const f = fieldOf(key);
-      return f ? optionWords(f.field.input, codes, undefined) : null;
+      const picks = picksOf(value);
+      return picks && wordsOf(key, picks);
     },
     textValue(key, text) {
       if (text === null) return null;
@@ -282,8 +315,8 @@ export function factWords(words: BankWords): FactWords {
       // One field can be asked in several ways ("It is open", "Operating"): each one's words count.
       const asked = QUESTIONS.filter((q) => q.writes_to === key).map((q) => q.input);
       const inEntity = entityInputOf(key);
-      const codes = codesOfText(inEntity ? [...asked, inEntity] : asked, text);
-      return codes ? this.value(key, codes) : null;
+      const picks = picksOfText(inEntity ? [...asked, inEntity] : asked, text);
+      return picks && wordsOf(key, picks);
     },
     percent: NONE.percent,
     field(spine, field) {

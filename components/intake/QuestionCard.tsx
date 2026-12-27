@@ -34,6 +34,11 @@
 // What plain code can't read in a box is read on Next and put back in the
 // box to check: Next again records it (TASKS-TEDI 45, ./understand).
 //
+// Under the tiles of a choice stands a field for an answer in the person's
+// own words (TASKS-TEDI 100). On Next they are matched or read as one of the
+// tiles, which is pressed for them to check; what no tile says is recorded as
+// they wrote it (lib/intake/own-answer).
+//
 // Number keys 1–9 press tiles — never while the owner is typing in a
 // field. Validation is inline and specific, and clears on the next input
 // (§4.2). Nothing here branches on a question's content (rule 4): the
@@ -62,6 +67,7 @@ import { DateControl } from "./controls/DateInput";
 import { EntityListControl } from "./controls/EntityList";
 import type { EntityRow } from "./controls/EntityList";
 import { LongTextControl } from "./controls/LongText";
+import { OwnAnswer } from "./controls/OwnAnswer";
 import { MoneyControl } from "./controls/Money";
 import { NumberControl } from "./controls/Number";
 import { OptionRow, OptionRows } from "./controls/Rows";
@@ -72,8 +78,19 @@ import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import { FileUpload } from "./FileUpload";
 import type { PickedProducts } from "./SiteProducts";
 import { SiteProducts } from "./SiteProducts";
-import type { Filled } from "./understand";
-import { filledFrom, filledNow, suggestAnswer, understand } from "./understand";
+import type { Filled, OwnRead } from "./understand";
+import {
+  filledFrom,
+  filledNow,
+  ownOutcome,
+  ownReadFrom,
+  suggestAnswer,
+  understand,
+  unreadWords,
+} from "./understand";
+import { MAX_OWN_WORDS, tidyWords } from "../../lib/core/enum-value";
+import type { OwnStep } from "../../lib/intake/own-answer";
+import { afterReading, ownAnswer, ownStep, ownWordsAmong } from "../../lib/intake/own-answer";
 import { partialDate } from "../../lib/i18n/format";
 import { WhereToLook } from "./WhereToLook";
 import { useIntakeWords } from "./words";
@@ -173,9 +190,9 @@ export function QuestionCard({
   const said = now?.kind === "value" ? now : null;
   const chosen: string[] =
     question.input_type === "multi_select" && Array.isArray(said?.wire)
-      ? (said.wire as string[])
+      ? (said.wire as unknown[]).filter((c): c is string => typeof c === "string")
       : question.input_type === "single_select" && said
-        ? [String(said.wire)]
+        ? [said.wire].filter((c): c is string => typeof c === "string")
         : question.input_type === "boolean" && said
           ? [said.wire === true ? "yes" : "no"]
           : now?.kind === "unknown"
@@ -184,7 +201,7 @@ export function QuestionCard({
               ? ["__none__"]
               : [];
   const [draft, setDraft] = useState<ControlChange>({
-    wire: question.input_type === "multi_select" && said ? said.wire : null,
+    wire: question.input_type === "multi_select" && said && chosen.length > 0 ? chosen : null,
   });
   const [entityRows, setEntityRows] = useState<EntityRow[] | null>(
     start && start.rows.length > 0 ? start.rows.map((r) => ({ id: r.id })) : null,
@@ -221,6 +238,12 @@ export function QuestionCard({
     none: false,
   });
   const [suggesting, setSuggesting] = useState(false);
+  /** The answer in the person's own words: as it was opened, and as the field holds it now. */
+  const wasOwn = ownWordsAmong(said?.wire) ?? "";
+  const [own, setOwn] = useState(wasOwn);
+  const [ownRead, setOwnRead] = useState<OwnRead | null>(null);
+  /** What a reading was asked for; null once the card has moved on, so a late one does nothing. */
+  const ownNow = useRef<string | null>(null);
   const typedNow = useRef<string | null>(null);
   const committing = useRef(false);
   const firstRow = useRef<HTMLButtonElement>(null);
@@ -240,6 +263,13 @@ export function QuestionCard({
   useEffect(() => {
     if (isChoice && !idle) firstRow.current?.focus({ preventScroll: true });
   }, [isChoice, idle]);
+
+  useEffect(
+    () => () => {
+      ownNow.current = null;
+    },
+    [],
+  );
 
   const touched = (): void => {
     onFirstInput?.();
@@ -265,6 +295,7 @@ export function QuestionCard({
     (action: AnswerAction): void => {
       if (leaving || committing.current) return;
       committing.current = true;
+      ownNow.current = null;
       clearPrefill(question.writes_to);
       onAnswer(action);
       // The card stays mounted if the server refuses; let it try again.
@@ -311,6 +342,82 @@ export function QuestionCard({
     setFilled((f) => ({ n: (f?.n ?? 0) + 1, reading: { ...next, estimate } }));
   };
 
+  const several = type === "multi_select";
+  /** Set the ticked tiles, and the answer they make. */
+  const tick = (codes: readonly string[]): void => {
+    setPicked(codes);
+    if (several) setDraft({ wire: codes.length > 0 ? [...codes] : null });
+  };
+
+  const typeOwn = (text: string): void => {
+    touched();
+    ownNow.current = null;
+    setReading(false);
+    setOwn(text);
+    // Ticks a reading made go with the words they were read from; one answer is one or the other.
+    if (several) {
+      if (ownRead) tick(picked.filter((c) => !ownRead.added.includes(c)));
+    } else {
+      setPicked(text.trim() === "" ? chosen : []);
+    }
+    setOwnRead(null);
+  };
+
+  /** Record options by pressing the one tile, or the ticks with the person's own words among them. */
+  const sendOwn = (codes: readonly string[], words: string | null): void => {
+    if (!several && words === null) {
+      choiceRows.find((r) => r.id === codes[0])?.onPress();
+      return;
+    }
+    const kept = words === null ? [] : [ownAnswer(words)];
+    if (several) tick(codes);
+    commit({ kind: "value", wire: several ? [...codes, ...kept] : kept[0] });
+  };
+
+  /** The words typed under the tiles: a tile's, "not sure", or an answer of their own. */
+  const recordOwn = async (): Promise<void> => {
+    if (leaving || reading || committing.current) return;
+    const state = {
+      ...{ type, text: own, offered, picked, takesUnknown: question.allow_unknown },
+      ownWords: question.own_words === true,
+      canLookUp: lookUpRow !== null,
+    };
+    const act = (step: OwnStep): void => {
+      if (step.do === "send") sendOwn(step.codes, step.words);
+      else if (step.do === "unknown") unknownRow?.onPress();
+      else if (step.do === "look_up") lookUpRow?.onPress();
+      else if (step.do === "unread") {
+        if (step.keeps) setOwnRead(unreadWords(tidyWords(own)));
+        const next = t(onKeep ? "save" : "next");
+        setLocalError(tr(step.keeps ? "own.unread" : "own.unreadAgain", { next }));
+      } else if (step.do === "empty") setLocalError(emptyMessage);
+      else if (step.do === "too_long") {
+        setLocalError(tr("own.tooLong", { limit: MAX_OWN_WORDS }));
+      } else if (step.do === "not_yes_or_no") setLocalError(tr("own.yesOrNo"));
+      else if (step.do === "not_listed") {
+        setLocalError(tr("own.notListed", { leave: t(onKeep ? "keep" : "skip") }));
+      }
+    };
+    const step = ownStep(state, ownRead, wasOwn);
+    if (step.do !== "read") return act(step);
+
+    ownNow.current = own;
+    setReading(true);
+    setLocalError(null);
+    const { words } = step;
+    const out = await understand(bankId(question), question.row_field?.field ?? null, words, true);
+    // Typed on, answered otherwise or gone meanwhile: this reading is of nothing now.
+    if (ownNow.current !== own) return;
+    setReading(false);
+    const ticked = several ? picked.filter((c) => offered.some((o) => o.code === c)) : [];
+    const read = ownReadFrom(out, words, offered, ticked, locale);
+    if (read) {
+      setOwnRead(read);
+      tick([...ticked, ...read.added]);
+    }
+    act(afterReading(state, ownOutcome(out, read)));
+  };
+
   const suggest = async (): Promise<void> => {
     touched();
     setSuggesting(true);
@@ -324,6 +431,10 @@ export function QuestionCard({
 
   const record = (change: ControlChange): void => {
     if (leaving) return;
+    if (isChoice && own.trim() !== "") {
+      void recordOwn();
+      return;
+    }
     if (type === "entity_list") {
       if (!entityValid || !entityRows) {
         setLocalError(t("entityEmpty"));
@@ -365,6 +476,8 @@ export function QuestionCard({
   const choose = (id: string, wire: unknown): void => {
     if (leaving || committing.current) return;
     touched();
+    ownNow.current = null;
+    setReading(false);
     setPicked([id]);
     window.setTimeout(() => commit({ kind: "value", wire }), beat(CONFIRM_MS));
   };
@@ -401,17 +514,22 @@ export function QuestionCard({
           onPress: () => {
             onEdited?.();
             touched();
-            const next = picked.includes(o.code)
-              ? picked.filter((c) => c !== o.code)
-              : [...picked.filter((c) => c !== "__unknown__"), o.code];
-            setPicked(next);
-            setDraft({ wire: next.length > 0 ? [...next] : null });
+            // Ticked while the words are being read: they are read again on Next.
+            ownNow.current = null;
+            setReading(false);
+            tick(
+              picked.includes(o.code)
+                ? picked.filter((c) => c !== o.code)
+                : [...picked.filter((c) => c !== "__unknown__"), o.code],
+            );
           },
         }));
       default:
         return [];
     }
   })();
+
+  const offered = choiceRows.map((r) => ({ code: r.id, label: r.label }));
 
   const unknownRow: RowSpec | null =
     question.allow_unknown && !fromFiles
@@ -442,7 +560,22 @@ export function QuestionCard({
         },
       }
     : null;
-  const lastRows = [noneRow, unknownRow].filter((r): r is RowSpec => r !== null);
+  // Handed over at once: the next question is asked while Lex looks (TASKS-TEDI 101).
+  const lookUpRow: RowSpec | null =
+    question.can_look_up && !onKeep
+      ? {
+          id: "__look_up__",
+          label: t("lookUp"),
+          pressed: false,
+          unknown: true,
+          onPress: () => {
+            if (leaving || committing.current) return;
+            touched();
+            commit({ kind: "look_up" });
+          },
+        }
+      : null;
+  const lastRows = [noneRow, unknownRow, lookUpRow].filter((r): r is RowSpec => r !== null);
   const rows: RowSpec[] = [...choiceRows, ...lastRows];
   // Keys on every tile, "Not sure" among them, or on none (TASKS-TEDI 48).
   const keyed = keysShown(rows.length);
@@ -563,8 +696,12 @@ export function QuestionCard({
   })();
 
   const error = serverError ?? localError;
+  const typedOwn = isChoice && own.trim() !== "";
+  // One tile is an answer by itself; words need a press of their own.
   const needsNext =
-    type === "file" ? files.saved > 0 : !(type === "single_select" || type === "boolean");
+    type === "file"
+      ? files.saved > 0
+      : typedOwn || !(type === "single_select" || type === "boolean");
   const nextDisabled =
     leaving ||
     reading ||
@@ -572,7 +709,9 @@ export function QuestionCard({
       ? !entityValid
       : type === "file"
         ? files.busy
-        : (draft.wire === null || draft.wire === undefined) && (draft.raw ?? "").trim() === "");
+        : !typedOwn &&
+          (draft.wire === null || draft.wire === undefined) &&
+          (draft.raw ?? "").trim() === "");
   const read = question.already_read;
   const readValue = read ? factValue(read, tr, locale) : null;
   const missingMark = type === "money" ? currencyMark(question.currency, locale) : null;
@@ -648,6 +787,27 @@ export function QuestionCard({
             firstRef={firstRow}
           />
         )}
+        {choiceRows.length > 0 && (
+          <OwnAnswer
+            value={own}
+            onChange={typeOwn}
+            onEnter={() => record(draft)}
+            labelledBy={labelId}
+            disabled={leaving}
+            read={ownRead && ownRead.codes.length > 0 ? ownRead : null}
+            saves={onKeep !== undefined}
+            onKeepWords={
+              question.own_words && ownRead?.whole
+                ? () => {
+                    touched();
+                    const before = picked.filter((c) => !ownRead.added.includes(c));
+                    tick(several ? before : []);
+                    sendOwn(several ? before : [], ownRead.words);
+                  }
+                : null
+            }
+          />
+        )}
         {type === "money" && <MoneyRuler question={question} />}
         {(lastRows.length > 0 || inLastRow) && (
           <div className={inLastRow || lastRows.length > 1 ? "ix-q-last" : "ix-q-last solo"}>
@@ -683,7 +843,10 @@ export function QuestionCard({
                 type="button"
                 className="ix-navlink"
                 disabled={leaving}
-                onClick={() => onBack(previous)}
+                onClick={() => {
+                  ownNow.current = null;
+                  onBack(previous);
+                }}
                 title={t("backTitle")}
               >
                 {t("back")}

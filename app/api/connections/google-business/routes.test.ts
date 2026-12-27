@@ -8,7 +8,7 @@ import "dotenv/config";
 import { NextRequest } from "next/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../../../db";
-import { users } from "../../../../db/schema";
+import { connections, users } from "../../../../db/schema";
 import { AUTH_COOKIE, INTAKE_COOKIE, signProfileCookie } from "../../../../lib/auth/access";
 import type { Role } from "../../../../lib/auth/roles";
 import { roleAllows } from "../../../../lib/auth/roles";
@@ -31,6 +31,7 @@ const { GET, DELETE } = await import("./route");
 const { POST: startPOST } = await import("./start/route");
 const { POST: finishPOST } = await import("./finish/route");
 const { GET: callbackGET } = await import("./callback/route");
+const { GET: executeGET } = await import("../execute/route");
 
 const ENV_KEYS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_BUSINESS_API_APPROVED"];
 const saved: Record<string, string | undefined> = {};
@@ -168,6 +169,31 @@ describe("I-45a — who may grant", () => {
       }),
     );
     expect(cross.headers.get("location")).toContain("reason=start_here");
+  });
+});
+
+describe("a consent given under earlier wording", () => {
+  it("is named by the write side's list, for a working permission whose consent has grown and no other", async () => {
+    const boot = await member("owner");
+    // No consent row to today's lines on any of them.
+    const add = (provider: string, status: "connected" | "paused") =>
+      db.insert(connections).values({
+        account_id: boot.account_id,
+        provider,
+        purpose: "execute",
+        status,
+        encrypted_secret: "unreadable",
+        granted_scopes: [],
+      });
+    await add("google_business_reviews", "connected");
+    await add("meta_ads", "paused");
+    await add("shopify_write", "connected");
+    const view = (await (await executeGET()).json()) as {
+      connections: { provider: string; earlier_consent: boolean }[];
+    };
+    expect(
+      Object.fromEntries(view.connections.map((c) => [c.provider, c.earlier_consent])),
+    ).toEqual({ google_business_reviews: true, meta_ads: false, shopify_write: false });
   });
 });
 

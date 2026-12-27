@@ -3,8 +3,9 @@
 // enum-value.ts enforces the shape rules that hold for every vocabulary
 // (label_raw only with "other", never empty). This module adds the rule
 // that needs the vocabulary itself: the code must be one of its entries.
-// 43 of the 60 bank vocabularies are closed lists with no "other" — for
-// those, an "other" answer is a mis-capture, not an escape hatch.
+// 43 of the 60 bank vocabularies list no "other": there it is no option to
+// pick. A person's own words (label_raw) need none and don't come this way:
+// lib/parser/coerce takes them (TASKS-TEDI 100).
 
 import { eq } from "drizzle-orm";
 import { db } from "../../db";

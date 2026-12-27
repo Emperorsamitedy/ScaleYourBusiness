@@ -430,7 +430,7 @@ export function PageSetupSection({
         </div>
       )}
       {places}
-      <p className="cn-note">
+      <p className="cn-note cn-own-line">
         <Link href="/profile">{t("change")}</Link>
       </p>
       {/* One polite line for whoever cannot see the button's word change. */}

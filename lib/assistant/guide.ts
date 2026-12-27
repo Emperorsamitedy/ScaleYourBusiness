@@ -277,7 +277,7 @@ export const GUIDE: readonly GuideScreen[] = [
     what: "In three parts: what ScaleX reads (a shop, payments, ads, analytics), your own files (bookings, a bank statement), and what it may change.",
     how: [
       "To connect a source: Connected platforms, What I read, pick the source and sign in on its own page. Reading never changes anything there.",
-      "To let ScaleX post or change something: Connected platforms, What I may change, and grant that one permission. It is separate from reading, and every change still needs your yes.",
+      "To let ScaleX post or change something: Connected platforms, then Allow under Give more access for an account already connected, or What I may change for any other, and grant that one permission. It is separate from reading, and every change still needs your yes.",
       "To import bookings or a bank statement: Connected platforms, Your own files.",
       "No Facebook Page or professional Instagram account yet: Connected platforms, What I may change, the set-up guide. ScaleX cannot create one for you (no app may), so it gives you what to type from your fact sheet and you make it on Facebook and Instagram yourself. It never asks for your password there, and the guide is free.",
     ],

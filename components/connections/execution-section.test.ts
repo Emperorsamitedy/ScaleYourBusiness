@@ -1,5 +1,5 @@
-// The write-access card is drawn once per group (TASKS-TEDI 21): each says
-// what is true of its own platforms, whatever the other one holds.
+// Each permission has its own write-access card (TASKS-TEDI 21, 103): it says
+// what is true of its own platform, whatever another one holds.
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,7 +14,6 @@ import ru from "../../messages/ru-RU.json";
 import zh from "../../messages/zh-Hans.json";
 import type { ExecConnection, ExecView } from "./ExecutionSection";
 import { ExecutionSection } from "./ExecutionSection";
-import type { PlatformGroup } from "./patch";
 
 const provider = (id: string) => ({
   id,
@@ -37,20 +36,28 @@ const connected = (id: string): ExecConnection => ({
   disconnected_at: null,
 });
 
-function section(group: PlatformGroup, live: string[], locale = "en", messages: object = en) {
+type Card = "meta_publish" | "meta_ads" | "shopify_write";
+
+function section(
+  card: Card,
+  live: string[],
+  locale = "en",
+  messages: object = en,
+  earlier: string[] = [],
+) {
   const view: ExecView = {
     access: { level: "standard", headline: "", body: "", routes: [] },
     facebook_login: { available: false, tester_note: "", one_consent_note: "", off_note: "" },
     nothing_sent: "",
     disconnect_note: "",
-    connections: live.map(connected),
+    connections: live.map((id) => ({ ...connected(id), earlier_consent: earlier.includes(id) })),
     providers: ["meta_publish", "meta_ads", "shopify_write"].map(provider),
   };
   return renderToStaticMarkup(
     createElement(
       NextIntlClientProvider,
       { locale, messages, timeZone: "UTC" } as never,
-      createElement(ExecutionSection, { view, group, onChanged: async () => undefined }),
+      createElement(ExecutionSection, { view, provider: card, onChanged: async () => undefined }),
     ),
   ).replace(/&#x27;/g, "'");
 }
@@ -58,31 +65,47 @@ function section(group: PlatformGroup, live: string[], locale = "en", messages: 
 const T = en.connections.write;
 
 /** What a permission does while nothing is approved stands in its closed fold. */
-describe("the write-access cards of each group", () => {
+describe("the write-access card of each permission", () => {
   it("the shop's card speaks of the shop, also while Meta may publish", () => {
     for (const live of [[], ["meta_publish"]]) {
-      const html = section("other", live);
+      const html = section("shopify_write", live);
       expect(html).toContain(T.notGranted);
       expect(html).toContain(T.nothingSentShop);
       expect(html).not.toContain(T.nothingSent);
     }
-    const shopOn = section("other", ["shopify_write"]);
+    const shopOn = section("shopify_write", ["shopify_write"]);
     expect(shopOn).toContain(T.status.connected);
     expect(shopOn).not.toContain(T.notGranted);
   });
 
+  it("one given under earlier wording says how to allow the rest; one given today doesn't", () => {
+    expect(section("meta_ads", ["meta_ads"], "en", en, ["meta_ads"])).toContain(T.earlier);
+    expect(section("meta_ads", ["meta_ads"])).not.toContain(T.earlier);
+  });
+
   it("the social cards keep their own words, also while the shop is connected", () => {
-    const html = section("social", ["shopify_write"]);
+    const html = section("meta_publish", ["shopify_write"]);
     expect(html).toContain(T.notGranted);
     expect(html).toContain(T.nothingSent);
     expect(html).not.toContain(T.nothingSentShop);
-    expect(section("social", ["meta_publish"])).toContain(T.status.connected);
+    expect(section("meta_publish", ["meta_publish"])).toContain(T.status.connected);
+  });
+
+  it("each Meta card is one permission, with Meta's own access level on both", () => {
+    const ads = section("meta_ads", ["meta_publish"]);
+    expect(ads).toContain(T.notGranted);
+    expect(ads.match(/<section/g)).toHaveLength(1);
+    const level = T.access.label.replace("{level}", T.access.standard.word);
+    for (const card of ["meta_ads", "meta_publish"] as const) {
+      expect(section(card, [])).toContain(level);
+    }
+    expect(section("shopify_write", [])).not.toContain(level);
   });
 
   it("in every language", () => {
     const all = { "de-DE": de, "es-ES": es, "fr-FR": fr, "hu-HU": hu, "ru-RU": ru, "zh-Hans": zh };
     for (const [locale, m] of Object.entries(all)) {
-      const html = section("other", [], locale, m);
+      const html = section("shopify_write", [], locale, m);
       expect(html, locale).toContain(m.connections.write.notGranted);
       expect(html, locale).toContain(m.connections.write.nothingSentShop);
       expect(html, locale).not.toContain(m.connections.write.nothingSent);

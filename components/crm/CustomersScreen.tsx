@@ -23,9 +23,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "../../app/customers.css";
 import { Fold } from "../sheet/Fold";
+import { Needs } from "../sheet/Needs";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { ToolIntro } from "../grow/ToolIntro";
 import { moneyExact, num } from "../sheet/num";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { TabPanel, Tabs } from "../ui/Tabs";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -241,6 +243,7 @@ export function CustomersScreen() {
     return (
       <main className="screen cu-screen">
         <PageHead title={common("unreachable")} />
+        <Retry onRetry={() => void load()} />
       </main>
     );
   }
@@ -717,13 +720,16 @@ export function CustomersScreen() {
                 value={s.currency}
                 onChange={(e) => setState({ ...s, currency: e.target.value })}
               />
-              <div>
+              <div className="needs-row">
                 <button
                   className="next"
                   disabled={s.busy || s.csv.trim() === "" || s.statement.trim() === ""}
                 >
                   {tr("import.submit")}
                 </button>
+                <Needs
+                  of={[s.csv.trim() === "" && "file", s.statement.trim() === "" && "agreed"]}
+                />
               </div>
             </form>
           </SheetCard>

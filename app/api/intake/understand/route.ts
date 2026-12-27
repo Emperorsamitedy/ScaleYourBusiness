@@ -1,5 +1,6 @@
 // POST /api/intake/understand — a typed answer plain code couldn't read,
-// read by the parser (TASKS-TEDI 45): { question_id, field?, text, today }.
+// read by the parser (TASKS-TEDI 45), words typed under a choice's tiles among
+// them (TASKS-TEDI 100): { question_id, field?, text, today }.
 // Records nothing: the reading goes back to the box the person typed in,
 // and is saved only by their own press.
 

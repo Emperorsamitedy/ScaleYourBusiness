@@ -9,12 +9,19 @@
 // open either: the interview's closing card, which leaves it out too, then
 // counts the same. One the person left out, because an earlier answer settles
 // it (lib/intake/leftover), does not apply, so it is in none of these.
+//
+// A question handed to Lex (lib/intake/look-up/standing, TASKS-TEDI 101) is
+// in none of these either while Lex looks, or once Lex and the person have
+// both given up on it. It is one thing open while what Lex found waits for a
+// yes, and while it is asked again in other words.
 
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { bankQuestions, bankVersions } from "../../db/schema";
 import type { ConditionContext } from "../conditions/evaluate";
 import type { FieldStatus } from "../core/field-status";
+import type { LookUps } from "../intake/look-up/standing";
+import { NO_LOOK_UPS, isHeld } from "../intake/look-up/standing";
 import { isMeasured } from "../interviewer/budget";
 import { applies } from "../resolver/applicability";
 import { PRIORITY_WEIGHTS, isResponse } from "../scorer/completeness";
@@ -22,14 +29,21 @@ import { PRIORITY_WEIGHTS, isResponse } from "../scorer/completeness";
 /**
  * Pure: the applicable questions whose field holds no response, without those
  * never put to the person because a live connection measures them. `measured`:
- * what the account's connections measure (measuredMetricsFor).
+ * what the account's connections measure (measuredMetricsFor). `lookUps`:
+ * where the questions handed to Lex stand (the condition context's look_ups).
  */
 export function stillOpen<Q extends { writes_to: string }>(
   applicable: readonly Q[],
   statusOf: (fieldKey: string) => FieldStatus | undefined,
   measured: ReadonlySet<string>,
+  lookUps: LookUps,
 ): Q[] {
   return applicable.filter((q) => {
+    const standing = lookUps.get(q.writes_to);
+    if (standing !== undefined) {
+      if (standing === "back") return !isMeasured(q.writes_to, measured);
+      return !isHeld(standing);
+    }
     const status = statusOf(q.writes_to);
     return !isResponse(status) && (status === "skipped" || !isMeasured(q.writes_to, measured));
   });
@@ -41,15 +55,17 @@ export function stillOpen<Q extends { writes_to: string }>(
  * them to be answered once the person knows, and counts exactly this list
  * (TASKS-TEDI 85). A detail left unknown because a web page did not say is on
  * a competitor's own record, never in a question's field, so it is not here.
+ * One Lex looks for is not the person's to answer now, or is open again.
  */
 export function notSure<Q extends { writes_to: string }>(
   applicable: readonly Q[],
   statusOf: (fieldKey: string) => FieldStatus | undefined,
+  lookUps: LookUps,
 ): Q[] {
-  return applicable.filter((q) => statusOf(q.writes_to) === "unknown");
+  return applicable.filter((q) => statusOf(q.writes_to) === "unknown" && !lookUps.has(q.writes_to));
 }
 
-/** How far the answering has come: the three add up to every question there is for the person. */
+/** How far the answering has come: the three add up to every question there is for the person now. */
 export interface QuestionCounts {
   /** Holding a value, the owner's or a worked-out one. */
   answered: number;
@@ -64,13 +80,15 @@ export function questionCounts(
   applicable: readonly { writes_to: string }[],
   statusOf: (fieldKey: string) => FieldStatus | undefined,
   measured: ReadonlySet<string>,
+  lookUps: LookUps,
 ): QuestionCounts {
-  const responded = applicable.filter((q) => isResponse(statusOf(q.writes_to)));
-  const unknown = notSure(applicable, statusOf).length;
   return {
-    answered: responded.length - unknown,
-    unknown,
-    open: stillOpen(applicable, statusOf, measured).length,
+    answered: applicable.filter((q) => {
+      const status = statusOf(q.writes_to);
+      return isResponse(status) && status !== "unknown";
+    }).length,
+    unknown: notSure(applicable, statusOf, lookUps).length,
+    open: stillOpen(applicable, statusOf, measured, lookUps).length,
   };
 }
 
@@ -110,7 +128,7 @@ export async function openQuestions(
     );
   if (questions.length === 0) return null;
   const applicable = questions.filter((q) => applies(q, ctx));
-  return stillOpen(applicable, (key) => statuses.get(key), measured)
+  return stillOpen(applicable, (key) => statuses.get(key), measured, ctx.look_ups ?? NO_LOOK_UPS)
     .map((q) => ({
       id: q.id,
       writes_to: q.writes_to,

@@ -12,6 +12,7 @@ import { buildFactSheet } from "../../../lib/profile/factsheet";
 import { entityTextValue, factWords, labelHistory } from "../../../lib/bank/fact-words";
 import { loadBankWords } from "../../../lib/bank/words";
 import { requestLocale } from "../../../lib/i18n/server";
+import { foundChecks } from "../../../lib/intake/look-up/view";
 
 type Sheet = Awaited<ReturnType<typeof buildFactSheet>>;
 
@@ -66,6 +67,7 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
     })),
     gaps: sheet.gaps.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),
     not_sure: sheet.not_sure.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),
+    with_lex: sheet.with_lex.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),
   };
 }
 
@@ -80,7 +82,9 @@ export async function GET(): Promise<NextResponse> {
   if (!row) return NextResponse.json({ error: "no intake session" }, { status: 401 });
 
   try {
-    return NextResponse.json(await inLanguage(await buildFactSheet(row.id)));
+    const checks = await foundChecks(row.id, await requestLocale());
+    const sheet = await inLanguage(await buildFactSheet(row.id));
+    return NextResponse.json({ ...sheet, checks });
   } catch (error) {
     console.error(
       JSON.stringify({

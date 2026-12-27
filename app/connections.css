@@ -70,9 +70,9 @@
 
 /* A link to a section stops under the bar across the top. */
 #cn-write-start,
-#cn-write-title-social,
-#cn-instagram-title,
-#cn-tiktok-title {
+#cn-write-rest,
+.cn-write-card,
+.cn-raise {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
 
@@ -142,6 +142,66 @@
 }
 .cn-group-title + .cn-pairs {
   margin-top: 12px;
+}
+/* The platforms, and beside them the accounts that could be given more access
+   (RaiseCard.tsx). The card comes first in the page: with one column it stands
+   above the long list, where an account just connected also moves to. The room
+   is what the left columns, and Lex beside the page, leave: measured here. */
+.cn-screen {
+  container: cn-page / inline-size;
+}
+.cn-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.cn-two[hidden] {
+  display: none;
+}
+@container cn-page (min-width: 780px) {
+  .cn-two {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+  .cn-two > .cn-raise {
+    position: sticky;
+    top: calc(var(--sx-top, 0px) + 20px);
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cn-two > .role-lock {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+.cn-raise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+}
+.cn-raise-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.cn-raise-list li:first-child {
+  border-top: 0;
+}
+.cn-raise-list .cn-name {
+  min-width: 0;
+}
+.cn-raise-list .prop-btn {
+  flex: none;
+  min-width: 96px;
+}
+@media (max-width: 719px) {
+  .cn-raise-list {
+    padding: 0 14px;
+  }
 }
 .cn-table tbody tr.cn-open > td {
   padding: 0 0 4px;
@@ -393,6 +453,9 @@
 }
 .cs-body.cn-write-body {
   padding-top: 0;
+}
+.cn-write-card {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 16px);
 }
 .cn-write-head .cs-title {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
@@ -680,6 +743,59 @@
   }
 }
 
+/* The last part's one list: headings across it, a card in each place, and what
+   isn't given folded under a line that opens it. */
+.cn-writes > .cn-group-title {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.cn-writes > h3.cn-group-title {
+  font-size: 14px;
+}
+/* While a card's form is open the page is long enough to bring that card to the
+   top (show-card.ts): a short one near the end would otherwise stop halfway. */
+.cn-writes:has(> .cn-slot:not([hidden]) [id^="cn-grant-"])::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: calc(100vh / var(--sx-zoom, 1) - var(--sx-top, 0px) - 360px);
+  height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top, 0px) - 360px);
+}
+.cn-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cn-slot[hidden] {
+  display: none;
+}
+.cn-rest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cn-rest::before {
+  content: "+";
+  width: 1ch;
+}
+.cn-rest[aria-expanded="true"]::before {
+  content: "\2212";
+}
+.cn-rest:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cn-rest:focus-visible {
+  outline: 2px solid var(--desk-ink);
+  outline-offset: 2px;
+}
+
 /* A permission being granted: its short lines, under the platform's name. */
 .cn-may {
   margin-top: 12px;
@@ -722,6 +838,13 @@
 }
 .cn-setup-line a {
   color: inherit;
+}
+@media (max-width: 719px) {
+  /* A taller press area; the line itself does not move. */
+  .cn-setup-line a,
+  .cn-own-line a {
+    padding: 12px 0;
+  }
 }
 .cn-setup-steps {
   display: grid;

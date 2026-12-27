@@ -6,7 +6,8 @@
 // choice, whatever their role. The business's, under its own name: the language its
 // customers will read and the currency every figure is in — an owner's;
 // anyone else sees them and is told who can change them. Saving refreshes
-// the page in place, so the screen speaks the new language at once.
+// the page in place, so the screen speaks the new language at once. The
+// person's own Save is the one filled button; the business's is outlined.
 
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
@@ -131,7 +132,7 @@ export function LocaleSettings({ data, business }: LocaleSettingsProps) {
             <div className="lp-actions">
               <button
                 type="button"
-                className="act solid"
+                className="act"
                 disabled={busy !== null || !currency}
                 onClick={() => void saveBusiness()}
               >

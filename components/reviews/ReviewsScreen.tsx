@@ -390,8 +390,10 @@ function PasteCard({ view, post }: { view: ReviewsView; post: Post }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const pasteWhy = useRole().why("reviews.answer");
-  const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => {
     setForm({ ...form, [k]: e.target.value });
+    setNote(null);
+  };
 
   const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -494,6 +496,10 @@ function PasteCard({ view, post }: { view: ReviewsView; post: Post }) {
             >
               {busy ? tr("paste.filing") : tr("paste.file")}
             </button>
+            {/* Why it can't be pressed yet; after a save, that line says it was added instead. */}
+            {form.stars === "" && note === null && pasteWhy === null && (
+              <p className="rv-note">{tr("paste.starsFirst")}</p>
+            )}
           </div>
           {note && <p className="rv-note">{note}</p>}
         </fieldset>

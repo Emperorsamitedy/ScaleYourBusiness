@@ -27,6 +27,13 @@ export interface IntakeQuestion {
     | "file";
   options: IntakeOption[];
   allow_unknown: boolean;
+  /**
+   * Words no option fits can be the answer themselves (TASKS-TEDI 100). Absent
+   * on a yes or no, and on a list of the person's own records.
+   */
+  own_words?: true;
+  /** "Lex, check it yourself" is offered beside "Not sure" (TASKS-TEDI 101). */
+  can_look_up?: true;
   /** For entity_list: "None" is a real answer here, and is offered (TASKS-TEDI 74). */
   allow_none?: true;
   /** ScaleX knows enough to suggest an answer, and "Suggest one" is offered (TASKS-TEDI 75). */
@@ -109,6 +116,8 @@ export interface EntityField {
   help?: string | null;
   input_type: IntakeQuestion["input_type"];
   options: IntakeOption[];
+  /** As on a question: words no option fits can be the answer themselves. */
+  own_words?: true;
   priority: "core" | "important" | "deep" | "optional";
   currency: string;
 }
@@ -234,6 +243,8 @@ export interface RecordFact {
   question_id: string | null;
   /** A field of a saved row the owner left without a value: asked for again by its own key. */
   ask?: string;
+  /** "Not sure", handed to Lex (lib/intake/look-up): being looked for, or not found. */
+  with_lex?: "looking" | "not_found";
   /** Its question, or its row, opens with today's answer in it, to change (TASKS-TEDI 73). */
   can_change?: true;
   /** Its answer is files: they are given, and taken back, on their own question. */
@@ -304,6 +315,11 @@ export interface IntakeState {
   readiness: number;
   /** One derived figure that moves as answers land; null when none can be computed. */
   live_reading: LiveReading | null;
+  /**
+   * What Lex found for a question handed over (TASKS-TEDI 101), waiting for a
+   * yes or a no: shown before anything else is asked. Null when nothing waits.
+   */
+  check: FoundCheck | null;
   /** The current area's facts, for the record card; null when nothing is being asked. */
   area_record: AreaRecord | null;
   /**
@@ -331,6 +347,21 @@ export interface IntakeState {
     | null;
 }
 
+/** An answer Lex found (lib/intake/look-up): nothing is recorded until the person says yes. */
+export interface FoundCheck {
+  id: string;
+  question_id: string;
+  prompt: string;
+  /** The value, in the reader's words. */
+  answer: string;
+  from:
+    | { kind: "page"; url: string; quote: string }
+    /** where: "Measured by Shopify". */
+    | { kind: "measured"; where: string }
+    /** where: what it follows from; figures: each product's own, the best first. */
+    | { kind: "facts"; where: string; figures: string[] };
+}
+
 /** Response of the reconcile endpoint (P0-83). */
 export interface ReconcileResponse {
   /** Question ids returned to the centre by "Let me fix one". */
@@ -342,6 +373,8 @@ export type AnswerAction =
   /** suggested: the words are the ones ScaleX suggested, kept as they were. */
   | { kind: "value"; wire: unknown; estimate?: boolean; suggested?: boolean }
   | { kind: "unknown" }
+  /** Not known, and handed to Lex to look for (TASKS-TEDI 101). */
+  | { kind: "look_up" }
   /** A list with nothing on it: an answer of its own, never a gap (rule 5). */
   | { kind: "none" }
   | { kind: "skip" }

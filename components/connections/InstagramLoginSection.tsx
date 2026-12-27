@@ -75,6 +75,7 @@ export function InstagramLoginSection({
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.instagram");
+  const { t: tw } = useCn("connections.write");
   const said = useSaid();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -98,6 +99,8 @@ export function InstagramLoginSection({
   }, []);
 
   const c = view.connection;
+  // Paused: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
+  const grantable = c === null || c.status === "paused";
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
   const who = view.account?.username ? `@${view.account.username}` : null;
@@ -146,7 +149,7 @@ export function InstagramLoginSection({
                   : t("notSetUpYet")}
             </p>
           </div>
-          {c === null && view.configured && (
+          {grantable && view.configured && (
             <button
               type="button"
               className="prop-btn"
@@ -154,7 +157,7 @@ export function InstagramLoginSection({
               aria-controls="cn-grant-instagram"
               onClick={() => setOpen(!open)}
             >
-              {open ? t("close") : t("connect")}
+              {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
           {c === null && !view.configured && (
@@ -165,7 +168,7 @@ export function InstagramLoginSection({
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="instagram" open={c === null && open}>
+            <ConsentFold of="instagram" open={grantable && open}>
               <p className="cn-note">{t("nothingWritten")}</p>
               {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
               {/* The trade, stated before anything is granted: no Page needed, no delete. */}
@@ -183,7 +186,7 @@ export function InstagramLoginSection({
                 {t("readback")} <span className="cn-scope">{view.readback_scopes.join(" · ")}</span>
               </p>
               {c === null && !view.configured && <p className="cn-note">{t("notSetUp")}</p>}
-              {c === null && (
+              {grantable && (
                 <div className="cn-wp-detail">
                   <p className="cn-sub">{t("before")}</p>
                   <ul className="cn-list">
@@ -193,7 +196,7 @@ export function InstagramLoginSection({
                   </ul>
                 </div>
               )}
-              {c === null && <p className="cn-note">{t("instagramScreen")}</p>}
+              {grantable && <p className="cn-note">{t("instagramScreen")}</p>}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
@@ -241,7 +244,7 @@ export function InstagramLoginSection({
                 </div>
               </div>
             )}
-            {c === null && view.configured && open && (
+            {grantable && view.configured && open && (
               <div className="cn-wp-detail" id="cn-grant-instagram">
                 <form
                   className="cn-form"

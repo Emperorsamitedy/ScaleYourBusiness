@@ -12,6 +12,7 @@
 
 import { and, eq, isNull, like } from "drizzle-orm";
 import { db } from "../../db";
+import { ownWordsIn } from "../core/enum-value";
 import {
   channels,
   competitors,
@@ -59,6 +60,8 @@ export function isDynamicVocabulary(vocabularyId: string): boolean {
 /** A stored value rendered as a label: plain strings and enum codes. */
 function labelOf(value: unknown): string | null {
   if (typeof value === "string" && value.trim() !== "") return value.trim();
+  const own = ownWordsIn(value);
+  if (own !== null) return own;
   if (value !== null && typeof value === "object") {
     const code = (value as { code?: unknown }).code;
     if (typeof code === "string" && code !== "") {

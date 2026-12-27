@@ -9,7 +9,6 @@ import {
   anotherRow,
   askAgain,
   answerKind,
-  answerWords,
   asksForInterview,
   choicesOf,
   exchangeOf,
@@ -17,13 +16,13 @@ import {
   fieldKind,
   interviewAsked,
   openingRead,
-  pickedAnswer,
   rowDetail,
   rowGaps,
   rowWords,
   rowsPlan,
   startRows,
   typedAnswer,
+  withOwnWords,
   withoutNewRow,
   withoutRow,
   withoutTakenBack,
@@ -36,7 +35,6 @@ const q = (input_type: IntakeQuestion["input_type"], options: [string, string][]
 /** A field left out on purpose ("Leave this out"). */
 const LEFT = gapCell("skipped");
 const WORDS = { yes: "Yes", no: "No" };
-const SAID = { unknown: "Not sure", skipped: "Skipped for now" };
 
 describe("the interview an address asks for", () => {
   const asked = (search: string) => interviewAsked(Object.fromEntries(new URLSearchParams(search)));
@@ -215,36 +213,39 @@ describe("a typed answer", () => {
   });
 });
 
-describe("several options picked", () => {
-  it("go back as their codes, and nothing picked is no answer", () => {
-    expect(pickedAnswer(["a", "c"])).toEqual({ kind: "value", wire: ["a", "c"] });
-    expect(pickedAnswer([])).toBeNull();
-  });
-});
-
-describe("the answer the conversation keeps beside its question", () => {
-  const choices = choicesOf(
-    q("single_select", [
-      ["retail", "Retail shop"],
-      ["cafe", "Café"],
+describe("options picked, and the person's own words (TASKS-TEDI 100)", () => {
+  const two = choicesOf(
+    q("multi_select", [
+      ["a", "Post"],
+      ["c", "Courier"],
     ]),
     WORDS,
   );
-
-  it("is the option's own words, not its code", () => {
-    expect(answerWords({ kind: "value", wire: "cafe" }, choices, "", SAID)).toBe("Café");
-    expect(answerWords({ kind: "value", wire: ["retail", "cafe"] }, choices, "", SAID)).toBe(
-      "Retail shop, Café",
-    );
-    expect(
-      answerWords({ kind: "value", wire: true }, choicesOf(q("boolean"), WORDS), "", SAID),
-    ).toBe("Yes");
+  const own = { code: "other", label_raw: "by bike" };
+  it("go back as their codes, the own words among them, and are said as they stand", () => {
+    expect(withOwnWords(true, two, ["a", "c"], null)).toEqual({
+      wire: ["a", "c"],
+      said: "Post, Courier",
+    });
+    expect(withOwnWords(true, two, ["a"], "by bike")).toEqual({
+      wire: ["a", own],
+      said: "Post, by bike",
+    });
   });
-
-  it("is what was typed, and says so when a question was skipped or not known", () => {
-    expect(answerWords({ kind: "value", wire: 34 }, [], " 34 ", SAID)).toBe("34");
-    expect(answerWords({ kind: "unknown" }, choices, "", SAID)).toBe("Not sure");
-    expect(answerWords({ kind: "skip" }, choices, "", SAID)).toBe("Skipped for now");
+  it("own words stand in place of the one option; a yes is sent as true, not as its id", () => {
+    expect(withOwnWords(false, two, ["a"], "by bike")).toEqual({ wire: own, said: "by bike" });
+    expect(withOwnWords(false, choicesOf(q("boolean"), WORDS), ["yes"], null)).toEqual({
+      wire: true,
+      said: "Yes",
+    });
+  });
+  it("a row says them as typed, never as a code", () => {
+    const fields = [
+      { key: "how", input_type: "single_select", options: [{ code: "other", label: "Other" }] },
+    ] as unknown as EntityField[];
+    const say = { yes: "Yes", no: "No", money: String, figure: String };
+    expect(rowWords(fields, { how: own }, say)).toEqual(["by bike"]);
+    expect(rowWords(fields, { how: "other" }, say)).toEqual(["Other"]);
   });
 });
 

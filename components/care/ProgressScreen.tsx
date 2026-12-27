@@ -244,7 +244,7 @@ function MeasureForm({ goal, onSaved }: { goal: CareGoal; onSaved: () => Promise
         value={deadline}
         onChange={(e) => setDeadline(e.target.value)}
       />
-      <button className="act" disabled={busy || target.trim() === ""}>
+      <button className="act" disabled={busy}>
         {tr("form.track")}
       </button>
       {message && <p className="gl-note">{message}</p>}
@@ -588,7 +588,8 @@ export function ProgressScreen({ charts }: { charts: GoalChart[] | null }) {
 
   const aside = (
     <div className="gl-aside">
-      <Link className="act solid" href="/content">
+      {/* The goals box is far down the page, which reads its posts first: `focus` waits for it. */}
+      <Link className="act solid" href="/content?focus=ct-goals">
         {n === 0 ? tr("setFirst") : tr("setNew")}
       </Link>
     </div>

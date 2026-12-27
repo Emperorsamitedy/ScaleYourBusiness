@@ -22,6 +22,7 @@ import { useTranslations } from "next-intl";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { WhyFold } from "../report/WhyFold";
 import type { ModeDecision } from "./mode-view";
@@ -35,6 +36,7 @@ const dayAt = (ymd: string): number => Date.parse(`${ymd}T12:00:00Z`);
 type State =
   | { phase: "loading" }
   | { phase: "signedout" }
+  | { phase: "failed" }
   | { phase: "none" }
   | { phase: "deferred"; reasoning: string }
   | { phase: "ready"; decision: ModeDecision; extending: boolean };
@@ -42,14 +44,19 @@ type State =
 export function ModeScreen() {
   const [state, setState] = useState<State>({ phase: "loading" });
   const { tr, locale } = useTr("mode");
+  const common = useTr("common").tr;
   const t = useTranslations("mode");
   const KICKER = <BusinessKicker screen="mode" />;
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/mode");
-    if (res.status === 401) return setState({ phase: "signedout" });
-    const j = (await res.json().catch(() => ({}))) as ModeDecision & { none?: boolean };
-    if (!res.ok || j.none) return setState({ phase: "none" });
+    // A read that failed is not "nothing decided yet": that screen offers to decide.
+    const res = await fetch("/api/mode").catch(() => null);
+    if (res?.status === 401) return setState({ phase: "signedout" });
+    const j = res?.ok
+      ? ((await res.json().catch(() => null)) as (ModeDecision & { none?: boolean }) | null)
+      : null;
+    if (!j) return setState({ phase: "failed" });
+    if (j.none) return setState({ phase: "none" });
     setState({ phase: "ready", decision: j, extending: false });
   }, []);
 
@@ -90,6 +97,15 @@ export function ModeScreen() {
       <main className="screen md-screen">
         <PageHead kicker={KICKER} title={tr("loading.title")} />
         <p className="md-wait">{tr("loading.copy")}</p>
+      </main>
+    );
+  }
+
+  if (state.phase === "failed") {
+    return (
+      <main className="screen md-screen">
+        <PageHead kicker={KICKER} title={common("unreachable")} />
+        <Retry onRetry={() => void load()} />
       </main>
     );
   }

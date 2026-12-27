@@ -28,6 +28,8 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(170px, 1fr));
   gap: 0;
+  /* The sideways scroll bar stands clear of the columns. */
+  padding-bottom: 10px;
   overflow-x: auto;
   border-top: 1px solid var(--rule);
 }

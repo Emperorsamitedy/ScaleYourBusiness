@@ -9,7 +9,9 @@ import { decimalsOf, typedDecimal } from "@/lib/intake/amount-input";
 import { saysNotApplicable, saysUnknown } from "@/lib/intake/said-words";
 import { localToday } from "@/lib/intake/typed-date";
 import type { AppLocale } from "@/lib/i18n/locales";
+import { intlTag } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
+import type { Offered } from "@/lib/intake/own-answer";
 import type { TypedReading } from "@/lib/parser/read-typed";
 
 /** What goes back into the box, and the words that say what was read. */
@@ -68,6 +70,58 @@ export async function suggestAnswer(questionId: string): Promise<string | null> 
   }
 }
 
+/** What was read from the words typed under a list of choices (TASKS-TEDI 100). */
+export interface OwnRead {
+  /** The words it was read from, as they were sent. */
+  words: string;
+  codes: string[];
+  /** Those of them that weren't ticked before. */
+  added: string[];
+  /** The options' labels, as a list. */
+  value: string;
+  /** False when the words say more than these options do. */
+  whole: boolean;
+}
+
+/** Pure: a reading as options that are really offered, or null when it names none. */
+export function ownReadFrom(
+  reading: TypedReading,
+  words: string,
+  options: readonly Offered[],
+  ticked: readonly string[],
+  locale: AppLocale,
+): OwnRead | null {
+  if (reading.kind !== "options") return null;
+  const read = options.filter((o) => reading.codes.includes(o.code));
+  if (read.length === 0) return null;
+  const codes = read.map((o) => o.code);
+  return {
+    words,
+    codes,
+    added: codes.filter((c) => !ticked.includes(c)),
+    value: new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(
+      read.map((o) => o.label),
+    ),
+    whole: reading.whole,
+  };
+}
+
+/** Pure: how a reading of words under a choice came out, for lib/intake/own-answer afterReading. */
+export const ownOutcome = (
+  reading: TypedReading,
+  found: OwnRead | null,
+): "options" | "unknown" | "nothing" | "unread" =>
+  found
+    ? "options"
+    : reading.kind === "unknown" || reading.kind === "unread"
+      ? reading.kind
+      : "nothing";
+
+/** Pure: words that couldn't be read, waiting for the press that keeps them. */
+export const unreadWords = (words: string): OwnRead => ({
+  ...{ words, codes: [], added: [], value: "", whole: false },
+});
+
 /** Pure: a figure or a date on file as its box's own text, to change it (TASKS-TEDI 73). */
 export function filledNow(
   type: string,
@@ -88,18 +142,22 @@ export function filledNow(
   );
 }
 
-const KINDS: ReadonlySet<string> = new Set(["amount", "number", "date", "unknown", "not_clear"]);
+const KINDS: ReadonlySet<string> = new Set([
+  ...["amount", "number", "date", "options", "unknown", "not_clear", "unread"],
+]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();
 
-/** Read what was typed for a question, or for one field of its rows. A failure is "not clear". */
+/** Read what was typed for a question, or for one field of its rows. A failure is "unread", and is asked again. */
 export async function understand(
   questionId: string,
   field: string | null,
   text: string,
+  /** Typed under a list of choices: "n/a" can be one of them there, and is no figure to guard against. */
+  choice = false,
 ): Promise<TypedReading> {
   if (saysUnknown(text)) return { kind: "unknown" };
-  if (saysNotApplicable(text)) return { kind: "not_clear" };
+  if (!choice && saysNotApplicable(text)) return { kind: "not_clear" };
   const key = JSON.stringify([questionId, field, text]);
   const known = read.get(key);
   if (known) return known;
@@ -114,12 +172,12 @@ export async function understand(
         today: localToday(),
       }),
     });
-    if (!res.ok) return { kind: "not_clear" };
+    if (!res.ok) return { kind: "unread" };
     const reading = (await res.json()) as TypedReading;
-    if (!KINDS.has(reading.kind)) return { kind: "not_clear" };
-    read.set(key, reading);
+    if (!KINDS.has(reading.kind)) return { kind: "unread" };
+    if (reading.kind !== "unread") read.set(key, reading);
     return reading;
   } catch {
-    return { kind: "not_clear" };
+    return { kind: "unread" };
   }
 }

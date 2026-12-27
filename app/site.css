@@ -363,6 +363,7 @@
   --ink: var(--sheet-ink);
   --mut: var(--sheet-ink-2);
   --on-ember: var(--paper);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -404,6 +405,26 @@
 .st-tile-go {
   align-self: flex-start;
   margin-top: 6px;
+}
+.st-tile .st-tile-go.quiet {
+  margin-top: auto;
+  padding-inline: 0;
+}
+/* The button's press reaches over its whole tile. */
+.st-tile-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-card);
+}
+/* Where a tile's button lands: under the bar, with the open tab still in view. */
+#st-panel {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 78px);
+}
+@media (max-width: 719px) {
+  #st-panel {
+    scroll-margin-top: calc(var(--sx-top, 0px) + 16px);
+  }
 }
 .st-fixes {
   display: grid;
@@ -509,6 +530,16 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+/* To a thumb: the press reaches above and below the words, the line stays. */
+@media (max-width: 719px) {
+  .pr-card a:not([class]),
+  .st-screen .cs-foot a {
+    padding-block: 12px;
+  }
+  .pr-gaps li {
+    padding-block: 7px;
+  }
 }
 .pr-title {
   margin: 0 0 4px;
@@ -684,6 +715,11 @@
   background: none;
   font: inherit;
   cursor: pointer;
+}
+@media (max-width: 719px) {
+  .ou-link {
+    min-height: 40px;
+  }
 }
 .ou-tick {
   display: grid;

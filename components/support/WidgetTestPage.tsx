@@ -10,13 +10,15 @@
 // customer-facing and speaks the business's language (L-5/L-6); the
 // business's name is content.
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Retry } from "../sheet/Retry";
 import "../../app/support-test.css";
 
 type State =
   | { phase: "loading" }
+  | { phase: "failed" }
   | { phase: "signedout" }
   | { phase: "disabled" }
   | { phase: "ready"; business_name: string; site_key: string };
@@ -24,23 +26,30 @@ type State =
 export function WidgetTestPage() {
   const t = useTranslations("support.test");
   const chat = useTranslations("chat");
+  const common = useTranslations("common");
   const [state, setState] = useState<State>({ phase: "loading" });
 
-  useEffect(() => {
-    void (async () => {
-      const res = await fetch("/api/support");
-      if (res.status === 401) return setState({ phase: "signedout" });
-      const j = (await res.json()) as {
-        settings: { site_key: string; business_name: string } | null;
-      };
-      if (!j.settings) return setState({ phase: "disabled" });
-      setState({
-        phase: "ready",
-        business_name: j.settings.business_name,
-        site_key: j.settings.site_key,
-      });
-    })();
+  const load = useCallback(async () => {
+    const res = await fetch("/api/support").catch(() => null);
+    if (res?.status === 401) return setState({ phase: "signedout" });
+    const j = res?.ok
+      ? ((await res.json().catch(() => null)) as {
+          settings: { site_key: string; business_name: string } | null;
+        } | null)
+      : null;
+    // A read that failed is not "switched off".
+    if (!j) return setState({ phase: "failed" });
+    if (!j.settings) return setState({ phase: "disabled" });
+    setState({
+      phase: "ready",
+      business_name: j.settings.business_name,
+      site_key: j.settings.site_key,
+    });
   }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   useEffect(() => {
     if (state.phase !== "ready") return;
@@ -59,6 +68,18 @@ export function WidgetTestPage() {
     return (
       <main className="auth-stage">
         <p className="auth-copy">{t("loading")}</p>
+      </main>
+    );
+  }
+  if (state.phase === "failed") {
+    return (
+      <main className="auth-stage">
+        <div className="auth-col">
+          <section className="card auth-card">
+            <h1 className="auth-title">{common("unreachable")}</h1>
+            <Retry onRetry={() => void load()} />
+          </section>
+        </div>
       </main>
     );
   }

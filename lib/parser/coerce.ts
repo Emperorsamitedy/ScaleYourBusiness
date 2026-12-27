@@ -7,9 +7,12 @@
 // minor units belong, a date that doesn't exist. The LLM never writes to
 // the database; only values that survive this layer do.
 
-import { enumValue } from "../core/enum-value";
+import type { EnumValue } from "../core/enum-value";
+import { MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
 import { isoDate, isoPartialDate } from "../core/iso";
+import { takesOwnWords } from "../intake/closed-lists";
+import { ownAnswer, saysAnything } from "../intake/own-answer";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 export type WireValue = unknown;
@@ -32,6 +35,7 @@ export type CoerceCode =
   | "invalid_date"
   | "needs_day"
   | "unknown_option"
+  | "words_too_long"
   | "not_parseable";
 
 export type CoerceResult =
@@ -49,6 +53,43 @@ const fail = (
   code: CoerceCode,
   values?: Record<string, string | number>,
 ): CoerceResult => (values ? { ok: false, reason, code, values } : { ok: false, reason, code });
+
+/**
+ * One choice off the wire: a code of the vocabulary, or the person's own words
+ * ({ code: "other", label_raw }), which need no "other" on the list but do
+ * need a choice that can hold them (TASKS-TEDI 100).
+ */
+function coerceChoice(
+  spec: InputSpec,
+  wire: WireValue,
+  vocabCodes: readonly string[],
+): { ok: true; value: EnumValue } | Extract<CoerceResult, { ok: false }> {
+  const refused = (reason: string, code: CoerceCode, values?: Record<string, number>) =>
+    fail(reason, code, values) as Extract<CoerceResult, { ok: false }>;
+  const own = ownWordsIn(wire);
+  if (own !== null) {
+    if (!takesOwnWords(spec)) {
+      return refused("own words can't answer this choice", "unknown_option");
+    }
+    const words = tidyWords(own);
+    if (!saysAnything(words)) return refused("expected non-empty text", "expected_text");
+    if (words.length > MAX_OWN_WORDS) {
+      return refused(`longer than ${MAX_OWN_WORDS} characters`, "words_too_long", {
+        limit: MAX_OWN_WORDS,
+      });
+    }
+    return { ok: true, value: ownAnswer(words) };
+  }
+  if (typeof wire !== "string") return refused("expected a vocabulary code", "unknown_option");
+  if (!vocabCodes.includes(wire)) {
+    return refused(`"${wire}" is not in the vocabulary`, "unknown_option");
+  }
+  try {
+    return { ok: true, value: enumValue(wire) };
+  } catch (error) {
+    return refused(error instanceof Error ? error.message : "invalid code", "unknown_option");
+  }
+}
 
 /**
  * Convert one extracted wire value into the typed value for a question's
@@ -134,28 +175,17 @@ export function coerceParsedValue(
         return fail(error instanceof Error ? error.message : "invalid date", "invalid_date");
       }
     }
-    case "single_select": {
-      if (typeof wire !== "string") return fail("expected a vocabulary code", "unknown_option");
-      if (!vocabCodes.includes(wire)) {
-        return fail(`"${wire}" is not in the vocabulary`, "unknown_option");
-      }
-      try {
-        return { ok: true, value: enumValue(wire) };
-      } catch (error) {
-        return fail(error instanceof Error ? error.message : "invalid code", "unknown_option");
-      }
-    }
+    case "single_select":
+      return coerceChoice(spec, wire, vocabCodes);
     case "multi_select": {
       if (!Array.isArray(wire) || wire.length === 0) {
         return fail("expected a non-empty code array", "unknown_option");
       }
-      const values = [];
+      const values: EnumValue[] = [];
       for (const item of wire) {
-        if (typeof item !== "string") return fail("codes must be strings", "unknown_option");
-        if (!vocabCodes.includes(item)) {
-          return fail(`"${item}" is not in the vocabulary`, "unknown_option");
-        }
-        values.push(enumValue(item));
+        const one = coerceChoice(spec, item, vocabCodes);
+        if (!one.ok) return one;
+        values.push(one.value);
       }
       return { ok: true, value: values };
     }

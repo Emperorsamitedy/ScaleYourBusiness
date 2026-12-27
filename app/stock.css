@@ -447,6 +447,11 @@
   font-family: var(--f-ui, inherit);
   font-size: 14px;
 }
+/* Off while an order can't be asked for: dimmed, as its button is. */
+.st-po :is(input, textarea):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .st-po .fold {
   margin: 0;
 }

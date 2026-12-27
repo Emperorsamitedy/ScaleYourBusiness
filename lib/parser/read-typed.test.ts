@@ -115,13 +115,13 @@ describe("the call", () => {
     const second = fake("{", out({ number: 7 }));
     expect(await ask(STAFF, "seven or so", second.llm)).toMatchObject({ decimal: "7" });
     const never = fake("{", new Error("timeout"), out({ number: 7 }));
-    expect(await ask(STAFF, "seven or so", never.llm)).toEqual({ kind: "not_clear" });
+    expect(await ask(STAFF, "seven or so", never.llm)).toEqual({ kind: "unread" });
     expect(never.seen).toHaveLength(MAX_ATTEMPTS);
   });
 
   it("takes a refusal as the answer, without asking again", async () => {
     const { llm, seen } = fake(new ParserError("declined"), out({ number: 7 }));
-    expect(await ask(STAFF, "seven", llm)).toEqual({ kind: "not_clear" });
+    expect(await ask(STAFF, "seven", llm)).toEqual({ kind: "unread" });
     expect(seen).toHaveLength(1);
   });
 

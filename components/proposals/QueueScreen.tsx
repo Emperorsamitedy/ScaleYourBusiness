@@ -661,6 +661,8 @@ export function QueueScreen() {
   const reasonBox = (key: string, count: number) => {
     const reason = reasons[key] ?? "";
     const chip = activeChip(reason, tr);
+    // Why the button below is off, unless the alert above it already says so.
+    const askFirst = mayDecide && reason.trim() === "" && needs[key] !== "reason";
     const setReason = (v: string) => {
       setReasons((cur) => ({ ...cur, [key]: v }));
       if (v.trim() !== "" && needs[key] === "reason") setNeed(key, null);
@@ -700,20 +702,29 @@ export function QueueScreen() {
           </p>
         )}
         <p className="q-panel-foot">{t("reason.foot")}</p>
-        <button
-          type="button"
-          className="q-btn q-btn-inline"
-          disabled={busy || !mayDecide || reason.trim() === ""}
-          onClick={() => (key === BULK ? declineFor(BULK, [...picked]) : declineFor(key, [key]))}
-        >
-          {count > 1 ? t("reason.recordAll", { count }) : t("reason.record")}
-        </button>
+        <div className="q-record">
+          <button
+            type="button"
+            className="q-btn q-btn-inline"
+            disabled={busy || !mayDecide || reason.trim() === ""}
+            aria-describedby={askFirst ? `first-${key}` : undefined}
+            onClick={() => (key === BULK ? declineFor(BULK, [...picked]) : declineFor(key, [key]))}
+          >
+            {count > 1 ? t("reason.recordAll", { count }) : t("reason.record")}
+          </button>
+          {askFirst && (
+            <span className="q-first" id={`first-${key}`}>
+              {t("reason.first")}
+            </span>
+          )}
+        </div>
       </div>
     );
   };
 
   const changesBox = (id: string) => {
     const words = changes[id] ?? "";
+    const askFirst = mayDecide && words.trim() === "" && needs[id] !== "changes";
     return (
       <div className="q-panel">
         <label className="q-panel-label" htmlFor={`changes-${id}`}>
@@ -735,14 +746,22 @@ export function QueueScreen() {
           </p>
         )}
         <p className="q-panel-foot">{t("changes.foot")}</p>
-        <button
-          type="button"
-          className="q-btn q-btn-inline"
-          disabled={busy || !mayDecide || words.trim() === ""}
-          onClick={() => changesFor(id)}
-        >
-          {t("changes.record")}
-        </button>
+        <div className="q-record">
+          <button
+            type="button"
+            className="q-btn q-btn-inline"
+            disabled={busy || !mayDecide || words.trim() === ""}
+            aria-describedby={askFirst ? `first-${id}` : undefined}
+            onClick={() => changesFor(id)}
+          >
+            {t("changes.record")}
+          </button>
+          {askFirst && (
+            <span className="q-first" id={`first-${id}`}>
+              {t("changes.first")}
+            </span>
+          )}
+        </div>
       </div>
     );
   };
@@ -1052,7 +1071,9 @@ export function QueueScreen() {
       <ul className="q-side-list">
         {q.blocked.map((p) => (
           <li key={p.id}>
-            <p className="q-side-title">{p.action.summary}</p>
+            <p className="q-side-title">
+              <Link href={`/proposals/${p.id}`}>{p.action.summary}</Link>
+            </p>
             <p className="q-side-note">
               {t("held.note", {
                 // The sentence ends itself: the owner's own full stop would double it ("it.”.").
@@ -1116,7 +1137,7 @@ export function QueueScreen() {
         </section>
         <section className="q-msec">
           <div className="q-rev-row">
-            <span className={`word boxed q-revword${rev.reversible ? "" : " q-irrev"}`}>
+            <span className={`word q-revword${rev.reversible ? "" : " q-irrev"}`}>
               {rev.reversible ? t("rev.reversibleWord") : rev.word}
             </span>
             <span className="q-rev-note">{rev.note}</span>
@@ -1488,7 +1509,9 @@ export function QueueScreen() {
                   return (
                     <li key={p.id} className="q-item q-item-stamped">
                       <p className="q-stamp-word">{stampText(p.id, sp, undefined, tr, locale)}</p>
-                      <p className="q-side-title-s">{p.action.summary}</p>
+                      <p className="q-side-title-s">
+                        <Link href={`/proposals/${p.id}`}>{p.action.summary}</Link>
+                      </p>
                     </li>
                   );
                 }
@@ -1567,7 +1590,9 @@ export function QueueScreen() {
                 {decidedToday.map((p) => (
                   <li key={p.id}>
                     <p className="q-side-stamp">{historyStamp(p, w)}</p>
-                    <p className="q-side-title">{p.action.summary}</p>
+                    <p className="q-side-title">
+                      <Link href={`/proposals/${p.id}`}>{p.action.summary}</Link>
+                    </p>
                     {p.rejection_reason && (
                       <p className="q-side-note">
                         {t("side.youSaid", { words: p.rejection_reason })}
@@ -1607,7 +1632,9 @@ export function QueueScreen() {
                       {historyStamp(p, w)}
                       {p.decided_at ? ` · ${dayWord(p.decided_at, undefined, locale)}` : ""}
                     </p>
-                    <p className="q-side-title">{p.action.summary}</p>
+                    <p className="q-side-title">
+                      <Link href={`/proposals/${p.id}`}>{p.action.summary}</Link>
+                    </p>
                     {p.status === "expired" && (
                       <p className="q-side-note">{lapsedSentence(p, tr) ?? t("side.expired")}</p>
                     )}

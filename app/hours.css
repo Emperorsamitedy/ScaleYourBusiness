@@ -262,6 +262,10 @@
   }
 }
 @media (max-width: 719px) {
+  /* The sideways scroll bar stands clear of the last row. */
+  .hr-wrap {
+    padding-bottom: 10px;
+  }
   .hr-legend {
     justify-content: flex-start;
   }
@@ -309,9 +313,10 @@
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
+/* Read as a table: cells close together and square, never a row of buttons. */
 .hr-plain {
   border-collapse: separate;
-  border-spacing: 3px;
+  border-spacing: 1px;
   font-variant-numeric: tabular-nums;
 }
 .hr-plain th {
@@ -335,7 +340,6 @@
   min-width: 60px;
   height: 46px;
   padding: 0 4px;
-  border-radius: 3px;
   text-align: center;
   font-size: 14px;
   font-weight: 650;

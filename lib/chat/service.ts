@@ -826,7 +826,7 @@ async function handleRequest(
     profileId,
     ownerUtteranceId: ownerRow.id,
     kind,
-    summary: text,
+    summary: maskIbansIn(text),
     carriedOut: false,
     ...(seams.limitLlm ? { limitLlm: seams.limitLlm } : {}),
   });

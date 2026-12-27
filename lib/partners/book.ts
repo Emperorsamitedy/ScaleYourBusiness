@@ -27,7 +27,6 @@ import {
   measurementPlans,
   proposals,
 } from "../../db/schema";
-import { enumCode } from "../core/enum-value";
 import { toEur } from "../core/fx";
 import type { Money } from "../core/money";
 import { quarterBounds, quarterOf } from "../billing/guarantee-run";
@@ -42,7 +41,8 @@ export type Health = "healthy" | "attention" | "failed" | "none";
 export interface BookRow {
   profile_id: string;
   name: string | null;
-  sector: string | null;
+  /** The kind of business as it is stored: an option's code, or the owner's own words. */
+  sector: unknown;
   grade: Grade | null;
   leaks_open: number;
   /** Per currency; empty below grade B (§6.2). */
@@ -167,7 +167,7 @@ export async function bookView(userId: string, now = new Date()): Promise<BookRo
     rows.push({
       profile_id: id,
       name: typeof name === "string" ? name : null,
-      sector: enumCode(f.find((x) => x.key === "identity.business_type")?.value),
+      sector: f.find((x) => x.key === "identity.business_type")?.value ?? null,
       grade,
       leaks_open: mine.length,
       leaks_money: showMoney

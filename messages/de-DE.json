@@ -21,7 +21,21 @@
       "close": "Schließen",
       "arithmetic": "Die Rechnung"
     },
-    "close": "Schließen"
+    "close": "Schließen",
+    "needs": {
+      "line": "Es fehlt noch: {list}.",
+      "amount": "der Betrag",
+      "iban": "die IBAN",
+      "reference": "der Verwendungszweck",
+      "name": "der Name",
+      "deal": "der Deal",
+      "who": "die Firma oder ein Kontakt",
+      "file": "die Datei",
+      "agreed": "wie sie eingewilligt haben",
+      "email": "die E-Mail-Adresse",
+      "address": "die Lieferadresse",
+      "item": "ein Artikel"
+    }
   },
   "nav": {
     "label": "Hauptmenü",
@@ -368,6 +382,7 @@
       "yes": "Ja",
       "no": "Nein",
       "unknown": "Nicht sicher",
+      "lookUp": "Lex nachsehen lassen",
       "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
       "emptySkip": "Beantworten Sie die Frage, oder wählen Sie „Vorerst überspringen“, um weiterzugehen.",
       "explain": "Was mit dieser Frage gemeint ist",
@@ -480,6 +495,18 @@
       "unread": "In einer Zeile konnte ich etwas nicht lesen. Korrigieren oder leeren Sie es und drücken Sie dann „Weiter“.",
       "leaveEmpty": "Nicht sicher? Lassen Sie das Feld leer. Es bleibt hier als fehlend stehen.",
       "unreadSave": "In einer Zeile konnte ich etwas nicht lesen. Korrigieren oder leeren Sie es und drücken Sie dann „Speichern“."
+    },
+    "own": {
+      "placeholder": "Oder eigene Antwort eingeben",
+      "choose": "Eigene Antwort eingeben",
+      "keep": "Meine Worte behalten",
+      "readPart": "Aus Ihrem Text habe ich {value} angekreuzt. Ihre eigenen Worte bleiben dabei.",
+      "yesOrNo": "Ich konnte nicht erkennen, ob das Ja oder Nein heißt. Schreiben Sie eins von beiden, oder wählen Sie oben.",
+      "notListed": "Das finde ich nicht auf dieser Liste. Wählen Sie etwas daraus oder „{leave}“.",
+      "tooLong": "Das ist zu lang. Verwenden Sie höchstens {limit} Zeichen.",
+      "unread": "Das kann ich gerade nicht lesen. Wählen Sie oben etwas aus, oder drücken Sie noch einmal „{next}“, um Ihre Worte zu behalten.",
+      "unreadAgain": "Das kann ich gerade nicht lesen. Wählen Sie oben etwas aus, oder versuchen Sie es mit „{next}“ noch einmal.",
+      "unreadRow": "Das konnte ich gerade nicht lesen, deshalb bleiben Ihre eigenen Worte stehen. Sie können auch aus der Liste wählen."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -689,6 +716,7 @@
       "invalid_date": "das ist kein gültiges Datum",
       "needs_day": "dafür wird auch der Tag gebraucht",
       "unknown_option": "diese Auswahl steht nicht auf der Liste",
+      "words_too_long": "höchstens {limit} Zeichen sind möglich",
       "not_parseable": "diese Antwort braucht ein eigenes Formular",
       "needs_answer": "diese Frage braucht eine Antwort",
       "reason_needed": "zum Ändern einer Antwort ist ein Grund nötig",
@@ -1819,7 +1847,8 @@
       "need": "Wählen Sie zuerst einen Grund. Er wird mit Ihrer Entscheidung gespeichert.",
       "foot": "Wenn Sie ablehnen, läuft nichts und nichts ändert sich. Ich erfasse es mit Ihrem Grund.",
       "record": "Ablehnung erfassen",
-      "recordAll": "Ablehnung für {count} erfassen"
+      "recordAll": "Ablehnung für {count} erfassen",
+      "first": "Wählen oder schreiben Sie zuerst einen Grund."
     },
     "chip": {
       "wrongData": "Falsche Daten",
@@ -1838,7 +1867,8 @@
       "placeholder": "z. B. nur die Kunden vom letzten Jahr, und kein Rabatt.",
       "need": "Schreiben Sie zuerst, was sich ändern soll. Ihre Worte bleiben in der Akte.",
       "foot": "Das ist weder ein Ja noch ein Nein, also läuft nichts. Ihre Worte werden mit Ihrem Namen erfasst. Eine neue Fassung kann ich noch nicht von selbst schreiben.",
-      "record": "Anfrage erfassen"
+      "record": "Anfrage erfassen",
+      "first": "Schreiben Sie zuerst, was sich ändern soll."
     },
     "change": {
       "none": "Dieser Vorschlag nennt kein Vorher und Nachher. Die Änderung: „{summary}“.",
@@ -2411,6 +2441,22 @@
       "platforms": "Plattformen",
       "readOnly": "ScaleX liest diese Plattformen nur. Für Veröffentlichen und Ändern ist eine eigene Erlaubnis nötig."
     },
+    "raise": {
+      "title": "Mehr Zugriff geben",
+      "allow": "Erlauben",
+      "added": "{label}: Sie können jetzt mehr Zugriff geben.",
+      "does": {
+        "meta_ads": "Anzeigen erstellen und pausieren, Budgets ändern",
+        "meta_publish": "Beiträge veröffentlichen",
+        "instagram_publish": "Beiträge veröffentlichen",
+        "tiktok_publish": "Videos veröffentlichen",
+        "tiktok_ads": "Kampagnen pausieren, Budgets ändern",
+        "shopify_write": "Bundles anlegen, Preise senken, Seitentexte ändern",
+        "google_business_reviews": "Auf Bewertungen antworten, Öffnungszeiten ändern",
+        "google_ads": "Kampagnen pausieren, Budgets ändern",
+        "email_campaign": "Kampagnen-E-Mails senden"
+      }
+    },
     "settings": {
       "access": "Zugriff",
       "readOnly": "nur Lesen",
@@ -2977,7 +3023,11 @@
         "standard_access": "Standardzugriff: etwa {base} + {perAd} × (aktive Anzeigen) Aufrufe pro Stunde für dieses Werbekonto",
         "note": "Meta begrenzt je nach Stufe, wie viele Aufrufe ScaleX pro Stunde für dieses Werbekonto machen darf. Das reicht für ein Unternehmen, nicht für einen ganzen Kundenstamm. ScaleX wartet auf den nächsten Lauf, sobald Meta meldet, dass {share} des Limits verbraucht sind. Höhere Limits erfordern eine Prüfung durch Meta, die ScaleX beantragt, sobald innerhalb von {days, plural, one {# Tag} other {# Tagen}} {calls, plural, one {# erfolgreicher Aufruf vorliegt} other {# erfolgreiche Aufrufe vorliegen}}."
       },
-      "onRecord": "Der festgehaltene Wortlaut, auf Englisch"
+      "onRecord": "Der festgehaltene Wortlaut, auf Englisch",
+      "given": "Erlaubt",
+      "none": "Noch nichts erlaubt",
+      "rest": "Weitere Plattformen ({count})",
+      "earlier": "Diese Erlaubnis umfasst weniger als heute. Für den Rest trennen Sie die Verbindung und erteilen Sie sie dann neu."
     },
     "email": {
       "aria": "Kampagnen-E-Mail",
@@ -3084,7 +3134,8 @@
         "google_refused": "Google hat die Anmeldung abgelehnt. Es wurde nichts verbunden.",
         "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
         "generic": "Die Google-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
-      }
+      },
+      "earlier": "Diese Erlaubnis gilt nur fürs Lesen. Für Antworten und Öffnungszeiten widerrufen Sie sie und verbinden dann neu."
     },
     "import": {
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
@@ -5099,7 +5150,8 @@
       "filing": "Wird hinzugefügt…",
       "file": "Bewertung speichern",
       "open": "Bewertung hinzufügen",
-      "close": "Schließen"
+      "close": "Schließen",
+      "starsFirst": "Wählen Sie zuerst die Sterne."
     },
     "screen": {
       "ourSide": "Bei uns ist etwas schiefgelaufen.",
@@ -7157,7 +7209,8 @@
       "close": "Schließen",
       "sendsNothing": "Als beantwortet zu markieren sendet nichts. Nur eine freigegebene Antwort oben geht an den Kunden.",
       "youSaid": "Sie sagten: {answer}",
-      "handed": "an Sie übergeben · {reason}"
+      "handed": "an Sie übergeben · {reason}",
+      "proposeFirst": "Um es als Antwort vorzuschlagen, schreiben Sie zuerst, was Sie geantwortet haben."
     },
     "conv": {
       "waiting": "wartet auf Sie",
@@ -7218,7 +7271,8 @@
       "empty": "Noch keine Antworten. Bis Sie einige freigeben, sagt der Assistent, dass er es nicht weiß, und übergibt die Frage an Sie.",
       "retiredLabel": "Nicht mehr verwendet",
       "fromFacts": "Antworten aus meinen Fakten vorschlagen",
-      "cluster": "Bündeln, was Kunden gefragt haben"
+      "cluster": "Bündeln, was Kunden gefragt haben",
+      "fillFirst": "Füllen Sie zuerst die Frage und die Antwort aus."
     },
     "entry": {
       "from": "aus {sources}",
@@ -11690,9 +11744,9 @@
       "working": "Wird gelesen…",
       "filled": "{count, plural, one {# Antwort wurde} other {# Antworten wurden}} aus Ihrer Beschreibung ausgefüllt. Prüfen Sie jede einzelne: Nichts zählt, bevor Sie das Formular abschicken.",
       "fromText": "aus Ihrer Beschreibung, bitte prüfen",
-      "none": "Daraus ließ sich keine Antwort herauslesen. Fülle stattdessen das Formular unten aus.",
+      "none": "Daraus ließ sich keine Antwort herauslesen. Füllen Sie stattdessen das Formular unten aus.",
       "short": "Beschreiben Sie die Idee in ein, zwei Sätzen und bleiben Sie unter einer Seite.",
-      "tooMany": "Von hier wurden vorerst zu viele Beschreibungen gelesen. Fülle stattdessen das Formular unten aus.",
+      "tooMany": "Von hier wurden vorerst zu viele Beschreibungen gelesen. Füllen Sie stattdessen das Formular unten aus.",
       "missing": "Noch offen: {list}. Erzählen Sie mir unten in eigenen Worten davon.",
       "complete": "Damit hat das Formular alles, was es braucht. Prüfen Sie jede Antwort und schicken Sie es dann ab.",
       "followPlaceholder": "Zum Beispiel: Miete und Löhne kommen auf etwa … im Monat, und ich würde mit … Erspartem starten.",
@@ -11777,6 +11831,7 @@
     "intro": "Im ersten Monat beobachtet ScaleX nur. Es ändert nichts.",
     "toStart": "Mit {tier} starten",
     "chooseYear": "Jährlich zahlen",
+    "chooseYearFor": "Jährlich zahlen: {tier}",
     "roleWatch": "Zeigt Ihnen, was zu tun ist",
     "roleAct": "Erledigt, was Sie freigeben",
     "roleAutonomous": "Handelt selbst, in Ihren Grenzen",
@@ -13028,5 +13083,37 @@
     "donePutBack": "Die Frage ist wieder da.",
     "moved": "Ihre Antworten haben sich inzwischen geändert. So steht es jetzt.",
     "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal."
+  },
+  "lookUp": {
+    "heading": "Das hat Lex gefunden",
+    "yes": "Ja, das stimmt",
+    "no": "Nein",
+    "see": "Anzeigen",
+    "open": "Seite öffnen",
+    "state": {
+      "looking": "Lex schaut nach",
+      "not_found": "Lex hat es nicht gefunden"
+    },
+    "from": {
+      "page": "Gefunden auf {site}",
+      "measured": "Gemessen von {provider}",
+      "most_sold": "Verkauft sich nach Ihren Zahlen am meisten",
+      "best_margin": "Beste Marge nach Ihren Zahlen",
+      "earns_most": "Bringt nach Ihren Zahlen am meisten ein",
+      "kept": "Aus Ihren Preisen und Kosten",
+      "team": "Aus Ihrer Teamgröße"
+    },
+    "figure": {
+      "units": "{name}: {count} im Monat verkauft",
+      "percent": "{name}: {share}",
+      "monthly": "{name}: {amount} im Monat"
+    },
+    "again": {
+      "rough": "Eine ungefähre Antwort genügt.",
+      "words": "Ein paar Worte genügen.",
+      "list": "Eine Angabe genügt für den Anfang.",
+      "closest": "Wählen Sie, was am ehesten passt.",
+      "guess": "Ihre beste Einschätzung genügt."
+    }
   }
 }

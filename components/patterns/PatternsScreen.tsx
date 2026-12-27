@@ -252,16 +252,21 @@ function EarlySeasons({ view }: { view: PatternsView }) {
   );
 }
 
+/** What came of a press on "Suggest bundle", and the pair it was pressed for. */
+type PairNote = { key: string; text: string };
+
 function Pairs({
   source,
   view,
   onPropose,
   busyKey,
+  note,
 }: {
   source: BundleSource;
   view: PatternsView;
   onPropose: (key: string) => void;
   busyKey: string | null;
+  note: PairNote | null;
 }) {
   const w = useWords();
   const { tr, locale } = w;
@@ -282,12 +287,15 @@ function Pairs({
     );
   }
   const n = (v: number) => num(v, 0, locale);
+  // Said only while a button here waits for it.
+  const held = source.pairs.some((p) => !proposalWord(view.proposed[p.key], tr)) ? view.held : null;
   return (
     <SheetCard
       className="pt-card"
       title={title}
       meta={tr("pairs.src", { amount: amount(r.baskets), source: source.label })}
     >
+      {held && <p className="pt-held">{held}</p>}
       {source.pairs.length === 0 ? (
         <p className="pt-copy">
           {r.multi === 0
@@ -339,6 +347,11 @@ function Pairs({
                       })}
                     </span>
                     {!m.known && <span className="pt-pair-line">{m.why}</span>}
+                    {note?.key === p.key && (
+                      <span className="pt-pair-line" role="status">
+                        {note.text} <Link href="/proposals">{tr("waiting")}</Link>
+                      </span>
+                    )}
                   </th>
                   <td className="num" data-label={tr("pairs.colTogether", { kind })}>
                     <span className="pt-fig">
@@ -369,6 +382,7 @@ function Pairs({
                       <button
                         type="button"
                         className="act"
+                        title={view.held ?? undefined}
                         disabled={view.held !== null || busyKey !== null}
                         onClick={() => onPropose(p.key)}
                       >
@@ -467,7 +481,8 @@ export function PatternsScreen() {
   const [view, setView] = useState<PatternsView | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  // What came of the last press, said on the pair it was pressed for.
+  const [note, setNote] = useState<PairNote | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -493,13 +508,13 @@ export function PatternsScreen() {
         body: JSON.stringify({ action: "propose", key }),
       });
       const body = (await res.json()) as { status?: string; error?: string };
-      if (!res.ok) setNote(body.error ?? tr("note.failed"));
+      if (!res.ok) setNote({ key, text: body.error ?? tr("note.failed") });
       else {
-        setNote(body.status === "blocked" ? tr("note.blocked") : tr("note.drafted"));
+        setNote({ key, text: tr(body.status === "blocked" ? "note.blocked" : "note.drafted") });
         await load();
       }
     } catch {
-      setNote(tr("note.ourSide"));
+      setNote({ key, text: tr("note.ourSide") });
     } finally {
       setBusyKey(null);
     }
@@ -528,21 +543,9 @@ export function PatternsScreen() {
   const named = r.status === "ready" ? titleOf(r) : null;
   const title = named ? tr(named.key, named) : headline(view, w);
   const sources = view.bundles.sources;
-  const anyPairs = sources.some((s) => s.pairs.length > 0);
 
   return (
     <Frame title={title}>
-      {(note || (anyPairs && view.held)) && (
-        <p className="pt-foot" role="status">
-          {note ? (
-            <>
-              {note} <Link href="/proposals">{tr("waiting")}</Link>
-            </>
-          ) : (
-            view.held
-          )}
-        </p>
-      )}
       {r.status === "ready" ? (
         <>
           <YearCard r={r} />
@@ -568,6 +571,7 @@ export function PatternsScreen() {
             view={view}
             onPropose={(k) => void propose(k)}
             busyKey={busyKey}
+            note={note}
           />
         ))
       )}

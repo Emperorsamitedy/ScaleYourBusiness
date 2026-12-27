@@ -34,6 +34,7 @@ import { createHash } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbTx } from "../../db";
+import { ownWordsIn } from "../core/enum-value";
 import {
   accounts,
   assistantChanges,
@@ -676,11 +677,12 @@ async function prepareFact(
   const value = coerced.value;
   const proposed =
     spec.type === "single_select"
-      ? optionLabel(spec, (value as { code: string }).code)
+      ? (ownWordsIn(value) ?? optionLabel(spec, (value as { code: string }).code))
       : (repr(value) ?? String(value));
   const current =
     rec && spec.type === "single_select" && typeof rec.field.value === "object" && rec.field.value
-      ? optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now))
+      ? (ownWordsIn(rec.field.value) ??
+        optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now)))
       : now;
   if (rec && isOwnersAnswer(rec.field) && isEqualValue(rec.field.value, value)) {
     return already(entry, `Your ${label} is already ${current}`, current, slot);

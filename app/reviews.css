@@ -128,6 +128,9 @@
   font-size: 13px;
   line-height: 1.55;
 }
+.rv-actions .rv-note {
+  margin: 0;
+}
 .rv-error {
   margin-top: 15px;
 }

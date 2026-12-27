@@ -170,4 +170,9 @@
   .bs-looked li {
     flex-wrap: wrap;
   }
+  /* 40px to a thumb, reaching into the space round the word. */
+  .bs-need {
+    margin-block: -10px;
+    padding-block: 10px;
+  }
 }

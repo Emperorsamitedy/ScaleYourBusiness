@@ -18,6 +18,7 @@
 
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
+import type { LookUps } from "../intake/look-up/standing";
 import { addressIn } from "../presence/detect";
 
 export type ConditionExpr =
@@ -44,6 +45,8 @@ export interface ConditionContext {
   get(fieldKey: string): FieldView | undefined;
   /** Fields whose questions the person left out (lib/intake/leftover/left-out): they don't apply. */
   left_out?: ReadonlySet<string>;
+  /** Questions Lex looks for, and where each stands (lib/intake/look-up/standing): conditions don't read it. */
+  look_ups?: LookUps;
 }
 
 export class ConditionEvalError extends Error {

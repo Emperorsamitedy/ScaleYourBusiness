@@ -49,6 +49,20 @@
   outline-offset: 2px;
 }
 
+/* To a thumb each button is 44px high and 40px wide: the press reaches past the
+   pill, which keeps its size. The app's own bar sets its own (app/shell.css). */
+@media (max-width: 900px) {
+  .lang-toggle:not(.sx-lang) button {
+    position: relative;
+    min-width: 40px;
+  }
+  .lang-toggle:not(.sx-lang) button::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+}
+
 /* The entrance (sign-in, sign-up, the free check, the idea check): the top
    right corner of the page, over whatever is there. */
 .ax-corner {

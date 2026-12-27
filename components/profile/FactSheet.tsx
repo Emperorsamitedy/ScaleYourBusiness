@@ -35,7 +35,9 @@
 import "../../app/factsheet.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { FoundAnswer, decideFoundAnswer } from "../intake/FoundAnswer";
 import { LeftoverPanel, useLeftover } from "../intake/LeftoverPanel";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { Fold } from "../sheet/Fold";
@@ -48,6 +50,7 @@ import { useAppLocale, useTr } from "../sheet/useTr";
 import { decimalsOf } from "../../lib/intake/amount-input";
 import { estimatedCell } from "../../lib/intake/basis";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
+import type { FoundCheck } from "../../lib/intake/types";
 import { MARGIN_FIELD } from "../../lib/profile/margin";
 import {
   columnOf,
@@ -73,7 +76,7 @@ import {
 import { readFillWords } from "./fill-read";
 import { fmtDay } from "../report/figures";
 import { ToConnect } from "./ToConnect";
-import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
+import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode, WithLexRow } from "./model";
 import {
   basisCounts,
   businessName,
@@ -198,10 +201,30 @@ function CompetitorFinder({ onChanged }: { onChanged: () => Promise<void> }) {
 
 /**
  * A written answer of a sentence or more: two lines, and the rest on a press.
- * The answer itself is the control, so nothing is added to the row.
+ * The answer itself is the control, so nothing is added to the row. One that
+ * fits its two lines is plain text: a press on it would change nothing.
  */
 function LongValue({ text, marked }: { text: string; marked: boolean }) {
   const [open, setOpen] = useState(false);
+  const [cut, setCut] = useState(false);
+  const shown = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = shown.current;
+    // Open, nothing is cut: the button stays, to close it again.
+    if (!el || open) return;
+    const read = () => setCut(el.scrollHeight > el.clientHeight + 1);
+    read();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text, open, cut]);
+  const words = (
+    <span className="fs-long-t" ref={shown}>
+      {marked ? <span className="marked">{text}</span> : text}
+    </span>
+  );
+  if (!cut && !open) return words;
   return (
     <button
       type="button"
@@ -209,7 +232,7 @@ function LongValue({ text, marked }: { text: string; marked: boolean }) {
       aria-expanded={open}
       onClick={() => setOpen((v) => !v)}
     >
-      <span className="fs-long-t">{marked ? <span className="marked">{text}</span> : text}</span>
+      {words}
     </button>
   );
 }
@@ -250,13 +273,17 @@ function SectionTable({
   history,
   changed,
   showSuperseded,
+  withLex,
 }: {
   s: DisplaySection;
   history: NonNullable<FactSheet["history"]>;
   changed: ReadonlySet<string>;
   showSuperseded: boolean;
+  /** The facts Lex looks for, or found nothing for, by field. */
+  withLex: ReadonlyMap<string, WithLexRow>;
 }) {
   const t = useTranslations("factsheet");
+  const lookUp = useTranslations("lookUp");
   const p = useTr("factsheet.plain").tr;
   const w = useFsWords();
   const gapText = (f: { status: string; source_kind: string }) => p(`value.${gapKey(f)}`);
@@ -288,7 +315,9 @@ function SectionTable({
           )}
           {run.facts.map((d) => {
             const v0 = valueView(d.fact, w);
-            const v = v0.gap ? { ...v0, text: gapText(d.fact) } : v0;
+            const lex = v0.gap ? withLex.get(d.key) : undefined;
+            const gap = lex && lex.looks !== false ? lookUp(`state.${lex.state}`) : gapText(d.fact);
+            const v = v0.gap ? { ...v0, text: gap } : v0;
             const where = whereView(d.fact, w);
             const earlier = (showSuperseded ? (history[d.key] ?? []) : []).map((h) => {
               const hv = valueView(h, w);
@@ -316,6 +345,18 @@ function SectionTable({
                     <span className="marked">{v.text}</span>
                   ) : (
                     v.text
+                  )}
+                  {lex && (
+                    <>
+                      {" "}
+                      <Link
+                        className="fs-link"
+                        href={`/intake?ask=${encodeURIComponent(lex.question_id)}`}
+                        aria-label={`${p("open.answer")}: ${d.label}`}
+                      >
+                        {p("open.answer")}
+                      </Link>
+                    </>
                   )}
                 </td>
                 <td className="fs-src" data-label={p("where.col")}>
@@ -413,6 +454,7 @@ function MissingDetails({
     return () => clearTimeout(timer);
   }, [lookingUp, reread, read, onChanged]);
 
+  const form = useRef<HTMLElement>(null);
   const groups = useMemo(() => groupFillRows(rows ?? []), [rows]);
   const edited = useMemo(() => editedIds(rows ?? [], values), [rows, values]);
   const typing = useMemo(() => ({ values, picks, currencies }), [values, picks, currencies]);
@@ -525,6 +567,11 @@ function MissingDetails({
   }, []);
 
   if (rows === null || rows.length === 0) return null;
+  // Nothing typed yet: the press goes to the first box that can be filled.
+  const save = () => {
+    if (edited.length > 0) void saveAll();
+    else form.current?.querySelector<HTMLElement>(".fs-fill-in:enabled")?.focus();
+  };
   const left = missingCount(rows);
   const total = Math.max(atStart ?? left, left);
   const filled = total - left;
@@ -533,7 +580,7 @@ function MissingDetails({
   const shown = open === "all" ? groups : groups.filter((g) => g.key === open);
 
   return (
-    <section className="fs-card fs-fill" aria-labelledby="fs-fill-h">
+    <section className="fs-card fs-fill" aria-labelledby="fs-fill-h" ref={form}>
       <header className="fs-fill-head">
         <div className="fs-fill-title">
           <h2 id="fs-fill-h">{t("heading")}</h2>
@@ -563,8 +610,8 @@ function MissingDetails({
             <button
               type="button"
               className={main ? "fs-fill-btn go" : "fs-fill-btn"}
-              onClick={() => void saveAll()}
-              disabled={busy || edited.length === 0}
+              onClick={save}
+              disabled={busy}
             >
               {busy ? t("saving") : t("saveCount", { count: edited.length })}
             </button>
@@ -915,6 +962,45 @@ function Sums({ sheet, facts }: { sheet: FactSheet; facts: number }) {
   );
 }
 
+/** What Lex found for the questions handed over, each waiting for a yes or a no. */
+function FoundList({
+  checks,
+  onChanged,
+}: {
+  checks: readonly FoundCheck[];
+  onChanged: () => Promise<void>;
+}) {
+  const t = useTranslations("lookUp");
+  const router = useRouter();
+  return (
+    <section className="fs-card fs-open" aria-labelledby="fs-found-h">
+      <h2 id="fs-found-h">{t("heading")}</h2>
+      <ul className="fs-gaps found">
+        {checks.map((c) => (
+          <li key={c.id}>
+            <FoundAnswer
+              check={c}
+              look="sheet"
+              onDecide={async (choice) => {
+                const out = await decideFoundAnswer(c.id, choice);
+                if ("problem" in out) {
+                  if (out.problem === "moved") await onChanged();
+                  return out.problem;
+                }
+                // A no opens the question itself.
+                if (choice === "no") {
+                  router.push(`/intake?ask=${encodeURIComponent(c.question_id)}`);
+                } else await onChanged();
+                return null;
+              }}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** Rows shown before "Show all": the record below starts in the first screenful. */
 const FIRST_ROWS = 3;
 
@@ -1031,15 +1117,16 @@ export function FactSheetScreen() {
   const allFacts = useMemo(() => sections.flatMap((s) => s.facts.map((d) => d.fact)), [sections]);
   const counts = useMemo(() => basisCounts(allFacts), [allFacts]);
   const notSure = useMemo(() => sheet?.not_sure ?? [], [sheet]);
+  const checks = sheet?.checks ?? [];
+  const withLex = useMemo(
+    () => new Map((sheet?.with_lex ?? []).map((q) => [q.field_key, q] as const)),
+    [sheet],
+  );
   // One the panel above has an answer for, or says no longer applies, is asked there, once.
   const notSureHere = notSure.filter((g) => !leftover.offered.has(g.question_id));
   const figures = useMemo(
-    () =>
-      factFigures(
-        allFacts,
-        notSure.map((g) => g.field_key),
-      ),
-    [allFacts, notSure],
+    () => factFigures(allFacts, [...notSure.map((g) => g.field_key), ...withLex.keys()]),
+    [allFacts, notSure, withLex],
   );
   const supersededCount = useMemo(
     () => Object.values(history).reduce((x, l) => x + l.length, 0),
@@ -1087,7 +1174,8 @@ export function FactSheetScreen() {
     // is: nothing to scroll to, and the row of names stays where it was.
     if (el.getClientRects().length === 0) return;
     if (root.scrollHeight > root.clientHeight) {
-      root.scrollTo({ top: el.offsetTop - root.offsetTop - 8, behavior: "smooth" });
+      // The pane is positioned, so a section's own top is counted from it.
+      root.scrollTo({ top: el.offsetTop - 8, behavior: "smooth" });
     } else {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1171,6 +1259,7 @@ export function FactSheetScreen() {
       {/* Kept in the page while the charts are open: a search, a filter and the
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
+        {!filtering && checks.length > 0 && <FoundList checks={checks} onChanged={answered} />}
         {!filtering && (gaps.length > 0 || notSureHere.length > 0) && (
           <div className="fs-pair">
             {gaps.length > 0 && <QuestionList list="open" gaps={gaps} reasons={leftover.reasons} />}
@@ -1287,6 +1376,7 @@ export function FactSheetScreen() {
                       history={history}
                       changed={changed}
                       showSuperseded={showSuperseded}
+                      withLex={withLex}
                     />
                     {s.section === "competitors" && <CompetitorFinder onChanged={answered} />}
                   </section>

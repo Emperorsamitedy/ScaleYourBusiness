@@ -1,0 +1,93 @@
+/* What Lex found, waiting for a yes or a no (components/intake/FoundAnswer):
+   in the interview's, the conversation's and the fact sheet's own card. */
+
+.fa {
+  min-width: 0;
+}
+.fa-answer {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.fa-answer.big {
+  margin: 0;
+  font-size: 20px;
+}
+.fa-from {
+  margin: 4px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.fa-from .ix-how {
+  margin-top: 4px;
+}
+/* "Show me" with Lex, where the interview's own styles are not loaded: the
+   app's fold, a plus and then a minus. */
+.fa-how summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 40px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+  cursor: pointer;
+}
+.fa-how summary::-webkit-details-marker {
+  display: none;
+}
+.fa-how summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+}
+.fa-how[open] summary::before {
+  content: "\2212";
+}
+.fa-how summary:hover {
+  color: var(--sheet-ink);
+}
+.fa-how summary:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.fa-how p {
+  margin: 0 0 4px;
+}
+.fa-from p {
+  overflow-wrap: anywhere;
+}
+.fa-from a {
+  color: var(--sheet-ink);
+}
+.fa-figure {
+  display: block;
+}
+/* A yes and a no weigh the same: one width, one look. */
+.fa-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 400px;
+  margin: 16px 0 0;
+}
+.fa-acts button {
+  min-height: 44px;
+  padding-block: 8px;
+  line-height: 1.3;
+  text-align: center;
+}
+.fa-problem {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.fs-gaps.found li {
+  display: block;
+}
+.fs-card + .fs-pair {
+  margin-top: 20px;
+}

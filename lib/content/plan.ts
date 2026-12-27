@@ -22,7 +22,7 @@ import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
 import { evidenceAssumption, performanceEvidence } from "./performance";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Assumption, ScenarioBlock } from "../diagnosis/recommendations";
 import type { SimulationAttachment } from "../simulate/scenario";
 import { attachSimulation } from "../simulate/scenario";
@@ -52,12 +52,18 @@ export async function listChannels(profileId: string): Promise<ChannelView[]> {
     .where(eq(channels.profile_id, profileId))
     .orderBy(channels.created_at);
   const views: ChannelView[] = [];
+  const own = (f: { value: unknown } | null) => ownWordsIn(f?.value);
   for (const row of spine) {
     const type = await readCurrentField<unknown>(profileId, `channels.${row.id}.type`);
     const platform = await readCurrentField<unknown>(profileId, `channels.${row.id}.platform`);
     const t = enumCode(type?.value);
     const p = enumCode(platform?.value);
-    views.push({ channel_id: row.id, type: t, platform: p, label: p ?? t ?? "channel" });
+    views.push({
+      channel_id: row.id,
+      type: t,
+      platform: p,
+      label: own(platform) ?? p ?? own(type) ?? t ?? "channel",
+    });
   }
   return views;
 }

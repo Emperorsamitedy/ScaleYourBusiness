@@ -23,6 +23,7 @@
 // an answer (rule 5).
 
 import type { FieldStatus } from "../core/field-status";
+import { ownWordsIn } from "../core/enum-value";
 import { saysUnknown } from "./said-words";
 
 export const OWNER_PRECISE = 0.75;
@@ -103,10 +104,20 @@ export function choiceSaysUnknown(value: unknown): boolean {
 
 /**
  * The person saying they don't know, as an answer of this type: the choice
- * that says so, or "not sure" typed in a text box (TASKS-TEDI 41).
+ * that says so, or "not sure" typed in a text box (TASKS-TEDI 41) or as a
+ * choice's own words (TASKS-TEDI 100).
  */
 export function valueSaysUnknown(inputType: string, value: unknown): boolean {
-  if (inputType === "single_select") return choiceSaysUnknown(value);
+  if (inputType === "single_select") {
+    return choiceSaysUnknown(value) || saysUnknown(ownWordsIn(value) ?? "");
+  }
+  if (inputType === "multi_select") {
+    return (
+      Array.isArray(value) &&
+      value.length === 1 &&
+      saysUnknown(ownWordsIn(value[0] as unknown) ?? "")
+    );
+  }
   if (inputType !== "text" && inputType !== "long_text") return false;
   return typeof value === "string" && saysUnknown(value);
 }

@@ -21,7 +21,21 @@
       "close": "Fermer",
       "arithmetic": "Le calcul"
     },
-    "close": "Fermer"
+    "close": "Fermer",
+    "needs": {
+      "line": "Il manque encore : {list}.",
+      "amount": "le montant",
+      "iban": "l’IBAN",
+      "reference": "le libellé",
+      "name": "le nom",
+      "deal": "l’affaire",
+      "who": "la société ou un contact",
+      "file": "le fichier",
+      "agreed": "comment ils l’ont accepté",
+      "email": "l’adresse e-mail",
+      "address": "l’adresse de livraison",
+      "item": "un article"
+    }
   },
   "nav": {
     "label": "Principal",
@@ -368,6 +382,7 @@
       "yes": "Oui",
       "no": "Non",
       "unknown": "Pas sûr",
+      "lookUp": "Laisser Lex chercher",
       "emptyUnknown": "Répondez, ou choisissez « Pas sûr » pour continuer.",
       "emptySkip": "Répondez, ou choisissez « Passer pour l’instant » pour continuer.",
       "explain": "Ce que demande cette question",
@@ -480,6 +495,18 @@
       "unread": "Je n’ai pas pu lire quelque chose dans une des lignes. Corrigez-le ou effacez-le, puis appuyez sur « Suivant ».",
       "leaveEmpty": "Pas sûr ? Laissez cette case vide. Elle reste dans cette liste parmi ce qui manque.",
       "unreadSave": "Je n’ai pas pu lire quelque chose dans une des lignes. Corrigez-le ou effacez-le, puis appuyez sur « Enregistrer »."
+    },
+    "own": {
+      "placeholder": "Ou écrivez votre propre réponse",
+      "choose": "Écrire ma propre réponse",
+      "keep": "Garder mes mots",
+      "readPart": "D’après ce que vous avez écrit, j’ai coché {value}. Vos propres mots sont gardés aussi.",
+      "yesOrNo": "Je ne sais pas si c’est un oui ou un non. Écrivez l’un des deux, ou choisissez ci-dessus.",
+      "notListed": "Je ne trouve pas cela dans cette liste. Choisissez-y une réponse, ou « {leave} ».",
+      "tooLong": "C’est trop long. Utilisez au plus {limit} caractères.",
+      "unread": "Je ne peux pas lire cela pour le moment. Choisissez une réponse ci-dessus, ou appuyez de nouveau sur « {next} » pour garder vos mots.",
+      "unreadAgain": "Je ne peux pas lire cela pour le moment. Choisissez une réponse ci-dessus, ou appuyez sur « {next} » pour réessayer.",
+      "unreadRow": "Je n’ai pas pu lire cela pour le moment, vos mots sont donc gardés. Vous pouvez aussi choisir dans la liste."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -689,6 +716,7 @@
       "invalid_date": "ce n’est pas une date valide",
       "needs_day": "il faut aussi le jour",
       "unknown_option": "ce choix ne figure pas dans la liste",
+      "words_too_long": "au plus {limit} caractères sont possibles",
       "not_parseable": "cette réponse a besoin de son propre formulaire",
       "needs_answer": "cette question demande une réponse",
       "reason_needed": "une raison est nécessaire pour modifier une réponse",
@@ -1819,7 +1847,8 @@
       "need": "Choisissez d’abord une raison. Elle est conservée avec votre décision.",
       "foot": "Si vous refusez, rien ne s’exécute et rien ne change. Je l’enregistre avec votre raison.",
       "record": "Enregistrer le refus",
-      "recordAll": "Enregistrer le refus pour les {count}"
+      "recordAll": "Enregistrer le refus pour les {count}",
+      "first": "Choisissez ou écrivez d’abord une raison."
     },
     "chip": {
       "wrongData": "Données erronées",
@@ -1838,7 +1867,8 @@
       "placeholder": "par ex. uniquement les clients de l’an dernier, et sans remise.",
       "need": "Écrivez d’abord ce qui doit changer. Vos mots sont gardés dans le registre.",
       "foot": "Ce n’est ni un oui ni un non, donc rien ne s’exécute. Vos mots sont enregistrés à votre nom. Je ne peux pas encore écrire une nouvelle version de moi-même.",
-      "record": "Enregistrer la demande"
+      "record": "Enregistrer la demande",
+      "first": "Écrivez d’abord ce qui doit changer."
     },
     "change": {
       "none": "Cette proposition n’indique ni avant ni après. Le changement : « {summary} ».",
@@ -2411,6 +2441,22 @@
       "platforms": "Plateformes",
       "readOnly": "ScaleX ne fait que lire ces plateformes. Publier et modifier demandent une autorisation à part."
     },
+    "raise": {
+      "title": "Donner plus d’accès",
+      "allow": "Autoriser",
+      "added": "{label} : vous pouvez maintenant donner plus d’accès.",
+      "does": {
+        "meta_ads": "Créer et mettre en pause des publicités, modifier les budgets",
+        "meta_publish": "Publier des posts",
+        "instagram_publish": "Publier des posts",
+        "tiktok_publish": "Publier des vidéos",
+        "tiktok_ads": "Mettre des campagnes en pause, modifier les budgets",
+        "shopify_write": "Créer des lots, baisser des prix, modifier les textes des pages",
+        "google_business_reviews": "Répondre aux avis, modifier les horaires",
+        "google_ads": "Mettre des campagnes en pause, modifier les budgets",
+        "email_campaign": "Envoyer des e-mails de campagne"
+      }
+    },
     "settings": {
       "access": "accès",
       "readOnly": "lecture seule",
@@ -2977,7 +3023,11 @@
         "standard_access": "accès standard : environ {base} + {perAd} × le nombre de publicités actives, en appels par heure sur ce compte publicitaire",
         "note": "Meta limite, selon le niveau, le nombre d’appels que ScaleX peut effectuer chaque heure sur ce compte publicitaire. C’est suffisant pour une entreprise, pas pour toute une clientèle. ScaleX attend la prochaine exécution chaque fois que Meta indique que {share} de la limite est utilisée. Des limites plus élevées nécessitent l’examen de Meta, que ScaleX sollicitera dès qu’il comptera {calls, plural, one {# appel réussi} many {# appels réussis} other {# appels réussis}} en {days, plural, one {# jour} many {# jours} other {# jours}}."
       },
-      "onRecord": "Le texte enregistré, en anglais"
+      "onRecord": "Le texte enregistré, en anglais",
+      "given": "Autorisé",
+      "none": "Rien n’est encore autorisé",
+      "rest": "Autres plateformes ({count})",
+      "earlier": "Cette autorisation couvre moins que l’actuelle. Pour autoriser le reste, déconnectez, puis accordez-la à nouveau."
     },
     "email": {
       "aria": "E-mail de campagne",
@@ -3084,7 +3134,8 @@
         "google_refused": "Google a refusé la connexion. Rien n’a été connecté.",
         "internal": "Une erreur s’est produite de notre côté. Rien n’a été connecté.",
         "generic": "La connexion avec Google n’a pas abouti. Rien n’a été connecté."
-      }
+      },
+      "earlier": "Cette autorisation ne vaut que pour la lecture. Pour autoriser aussi les réponses et les horaires, révoquez-la, puis reconnectez."
     },
     "import": {
       "unreachable": "Je n’ai pas pu joindre le serveur. Veuillez réessayer.",
@@ -5099,7 +5150,8 @@
       "filing": "Ajout…",
       "file": "Enregistrer l’avis",
       "open": "Ajouter un avis",
-      "close": "Fermer"
+      "close": "Fermer",
+      "starsFirst": "Choisissez d’abord les étoiles."
     },
     "screen": {
       "ourSide": "Une erreur s’est produite de notre côté.",
@@ -7157,7 +7209,8 @@
       "close": "Fermer",
       "sendsNothing": "Le marquer comme répondu n’envoie rien. Seule une réponse validée ci-dessus part au client.",
       "youSaid": "Vous avez dit : {answer}",
-      "handed": "vous a été transmis · {reason}"
+      "handed": "vous a été transmis · {reason}",
+      "proposeFirst": "Pour en faire une réponse proposée, écrivez d’abord ce que vous avez répondu."
     },
     "conv": {
       "waiting": "vous attend",
@@ -7218,7 +7271,8 @@
       "empty": "Aucune réponse pour l’instant. Tant que vous n’en avez pas validé, l’assistant dit qu’il ne sait pas et vous transmet la question.",
       "retiredLabel": "Plus utilisées",
       "fromFacts": "Proposer des réponses à partir de mes faits",
-      "cluster": "Regrouper les questions des clients"
+      "cluster": "Regrouper les questions des clients",
+      "fillFirst": "Remplissez d’abord la question et la réponse."
     },
     "entry": {
       "from": "d’après {sources}",
@@ -11777,6 +11831,7 @@
     "intro": "Le premier mois, ScaleX observe seulement. Il ne change rien.",
     "toStart": "Commencer avec {tier}",
     "chooseYear": "Payer à l’année",
+    "chooseYearFor": "Payer à l’année : {tier}",
     "roleWatch": "Vous montre quoi faire",
     "roleAct": "Fait ce que vous validez",
     "roleAutonomous": "Agit seul, dans vos limites",
@@ -13028,5 +13083,37 @@
     "donePutBack": "La question est de retour.",
     "moved": "Vos réponses ont changé entre-temps. Voici où nous en sommes.",
     "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
+  },
+  "lookUp": {
+    "heading": "Voici ce que Lex a trouvé",
+    "yes": "Oui, c’est exact",
+    "no": "Non",
+    "see": "Voir",
+    "open": "Ouvrir la page",
+    "state": {
+      "looking": "Lex cherche",
+      "not_found": "Lex n’a pas trouvé"
+    },
+    "from": {
+      "page": "Trouvé sur {site}",
+      "measured": "Mesuré par {provider}",
+      "most_sold": "Se vend le plus, d’après vos chiffres",
+      "best_margin": "Meilleure marge, d’après vos chiffres",
+      "earns_most": "Rapporte le plus, d’après vos chiffres",
+      "kept": "D’après vos prix et vos coûts",
+      "team": "D’après la taille de votre équipe"
+    },
+    "figure": {
+      "units": "{name} : ventes par mois, {count}",
+      "percent": "{name} : {share}",
+      "monthly": "{name} : {amount} par mois"
+    },
+    "again": {
+      "rough": "Une réponse approximative suffit.",
+      "words": "Quelques mots suffisent.",
+      "list": "Un seul suffit pour commencer.",
+      "closest": "Choisissez ce qui s’en rapproche le plus.",
+      "guess": "Votre meilleure estimation suffit."
+    }
   }
 }
