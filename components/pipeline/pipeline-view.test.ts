@@ -54,9 +54,7 @@ describe("P5-17 — the pipeline in words", () => {
       sources: [],
       assumed: [],
     };
-    expect(pipelineHeadline(3, ok)).toBe(
-      "€8,400 to €16,800 of your €42,000 open is likely to close.",
-    );
+    expect(pipelineHeadline(3, ok)).toBe("€8,400 to €16,800 is likely to close.");
     expect(
       pipelineHeadline(4, {
         ...ok,
@@ -146,7 +144,7 @@ describe("P5-17 — the weighted range reads as an estimate", () => {
       assumed: [],
     };
     const line = pipelineHeadline(5, w);
-    expect(line).toBe("€5,885 to €20,715 of your €26,600 open is likely to close.");
+    expect(line).toBe("€5,885 to €20,715 is likely to close.");
     expect(line).not.toMatch(/[.]\d{2}/);
   });
 

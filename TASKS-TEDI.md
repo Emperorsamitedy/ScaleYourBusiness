@@ -187,6 +187,14 @@ fee, from $0.0034; Meta's own price for Hungary was not on the page. Phone notif
 - [x] 96. To allow something the person types "allow", not "allow instagram posting", with much shorter text: on every platform
 - [ ] 97. Later, no hurry (their words): the owner can give Lex their own name for it. Sent to #submit-a-feature-request
 
+## The professional clean-up (27 December 2026, the owner)
+
+- [x] 98. Every screen compared with 26 written criteria (`specs/screen-criteria-v1.md`: words, actions,
+      layout, function) and fixed: paragraphs moved behind one press, titles that say the answer, one size
+      for each kind of button, five text sizes, figures in the same type as the rest, no words in capitals,
+      "Try again" where a screen can't load, and the emergency stop in the top bar on every page. Nothing
+      was removed that says a cost, a limit, a consent or what can't be undone
+
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

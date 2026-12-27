@@ -14,6 +14,7 @@
 // decision in place for a full read (components/proposals/ReviewSheet.tsx);
 // without it the card links to the proposal's own page, as before.
 
+import { summaryHead } from "./format";
 import { useId, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -27,6 +28,15 @@ import {
   consequence,
 } from "../proposals/queue-model";
 import { useTr } from "../sheet/useTr";
+
+/**
+ * Only a finding to look into is shortened, with its figures one press away.
+ * What a yes orders, spends or publishes is always shown whole beside the button.
+ */
+export const cardTitle = ({ summary, detail }: { summary: string; detail?: unknown }): string =>
+  typeof detail === "object" && detail !== null && "metric_key" in detail && "run_days" in detail
+    ? summaryHead(summary)
+    : summary;
 
 export interface DecisionLike {
   id: string;
@@ -110,10 +120,10 @@ export function DecisionCard({
       {by && <p className="hd-lab">{by}</p>}
       {onReview ? (
         <button type="button" className="hd-title hd-title-btn" onClick={() => onReview(p.id)}>
-          {p.action.summary}
+          {cardTitle(p.action)}
         </button>
       ) : (
-        <p className="hd-title">{p.action.summary}</p>
+        <p className="hd-title">{cardTitle(p.action)}</p>
       )}
       {range && <p className="hd-amt fig">{range}</p>}
       {recorded ? (

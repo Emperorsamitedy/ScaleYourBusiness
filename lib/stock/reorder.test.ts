@@ -260,7 +260,7 @@ describe("P5-02 cover reads the owner's own supplier", () => {
     const view = await loadCover(s.account_id, s.profile_id, NOW);
     const mug = view.rows.find((r) => r.item.ref === MUG)!;
     expect(mug.cover.lead).toMatchObject({ days: 14, basis: "assumed", source_field: null });
-    expect(mug.cover.warning?.sentence).toContain("a delivery takes 14 days (ASSUMED)");
+    expect(mug.cover.warning?.sentence).toContain("a delivery takes 14 days (assumed)");
   });
 });
 

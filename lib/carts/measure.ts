@@ -61,7 +61,7 @@ export const CARTS = {
 export const WIN_BACK = {
   low: 0.03,
   high: 0.1,
-  label: "ASSUMED",
+  label: "Assumed",
   statement:
     "Rule of thumb, not your number: of the carts a reminder email reaches, about 3 to 10% come back as an order.",
 } as const;

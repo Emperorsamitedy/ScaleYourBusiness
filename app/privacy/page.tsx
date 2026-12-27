@@ -14,7 +14,6 @@ export default async function PrivacyPage() {
   const t = await getTranslations("legal.privacy");
   return (
     <LegalPlaceholder
-      label={t("label")}
       title={t("title")}
       facts={
         <>

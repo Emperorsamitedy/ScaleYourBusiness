@@ -2,11 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { ChangeCardView, Turn } from "./chat-view";
 import {
   canConfirm,
-  cardFlag,
   cardKicker,
   cardsFor,
   earlierQuestions,
-  latestQuestion,
   paragraphs,
   stamp,
   upsertCard,
@@ -29,20 +27,13 @@ describe("chat view", () => {
     t("5", "owner", "Why did October get worse?"),
   ];
 
-  it("titles the sheet with the latest question, and nothing when there is none", () => {
-    expect(latestQuestion(turns)).toBe("Why did October get worse?");
-    expect(latestQuestion([])).toBeNull();
-    expect(latestQuestion([t("2", "system", "Hello")])).toBeNull();
-  });
-
-  it("lists earlier questions newest first, without the title's", () => {
+  it("lists earlier questions newest first, without the latest", () => {
     expect(earlierQuestions(turns).map((q) => q.id)).toEqual(["3", "1"]);
     expect(earlierQuestions(turns, 1).map((q) => q.id)).toEqual(["3"]);
   });
 
   it("an unsent optimistic turn is never offered as an earlier question", () => {
     const withTmp = [...turns, t("tmp-1", "owner", "pending")];
-    expect(latestQuestion(withTmp)).toBe("pending");
     expect(earlierQuestions(withTmp).map((q) => q.id)).toEqual(["5", "3", "1"]);
   });
 
@@ -90,11 +81,11 @@ describe("the change card (feature 33)", () => {
     expect(canConfirm(card({ status: "link_only", confirm: null }))).toBe(false);
   });
 
-  it("the worded result: changed, queued, or not changed — never before the click", () => {
-    expect(cardFlag(card())).toBeNull();
-    expect(cardFlag(card({ status: "applied" }))?.word).toBe("Changed");
-    expect(cardFlag(card({ status: "queued", prepare: "proposal" }))?.word).toBe("In your queue");
-    expect(cardFlag(card({ status: "stale" }))).toEqual({ word: "Not changed", tone: "drift" });
+  it("says whether it was made: made, queued or not made, never before the click", () => {
+    expect(cardKicker(card({ status: "queued", prepare: "proposal" }))).toBe(
+      "In your queue · Fact sheet",
+    );
+    expect(cardKicker(card({ status: "stale" }))).toBe("Not made · Fact sheet");
     expect(cardKicker(card())).toBe("Drafted, not yet made · Fact sheet");
     expect(cardKicker(card({ status: "link_only" }))).toBe("Yours to change · Fact sheet");
     expect(cardKicker(card({ status: "applied" }))).toBe("Made · Fact sheet");

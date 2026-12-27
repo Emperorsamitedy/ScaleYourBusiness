@@ -1,8 +1,7 @@
 // Ask me anything — what the conversation sheet prints around the turns,
-// pure so it is tested (the owner's chat design, 2026-10-17). The title is
-// the owner's latest question, the side sheet lists their earlier ones,
-// and each turn's stamp is read off its stored time. Nothing is invented:
-// with no turns there is no question to title the sheet with.
+// pure so it is tested (the owner's chat design, 2026-10-17). The side sheet
+// lists the owner's earlier questions, and each turn's stamp is read off
+// its stored time.
 //
 // L-3c (TASKS-LANGUAGES.md): the fixed words are the "chat" catalogue
 // through an optional translator, English by default from messages/en.json,
@@ -62,13 +61,7 @@ export function stamp(at: string, now: number, locale: AppLocale = "en"): string
 const ownerTurns = (turns: readonly Turn[]) =>
   turns.filter((t) => t.role === "owner" && !t.id.startsWith("tmp-"));
 
-/** The sheet's title: the owner's latest question, or null when there is none. */
-export function latestQuestion(turns: readonly Turn[]): string | null {
-  const own = turns.filter((t) => t.role === "owner");
-  return own[own.length - 1]?.text ?? null;
-}
-
-/** Earlier questions, newest first, without the one in the title. */
+/** Earlier questions, newest first, without the latest, which the thread ends on. */
 export function earlierQuestions(turns: readonly Turn[], max = 6): Turn[] {
   const own = ownerTurns(turns);
   const latest = turns.filter((t) => t.role === "owner").pop();
@@ -98,23 +91,6 @@ export function cardsFor(replyId: string, cards: readonly ChangeCardView[]): Cha
   return cards.filter(
     (c) => c.reply_id === replyId && c.status !== "asked" && c.status !== "superseded",
   );
-}
-
-/** The card's worded status: the word carries the meaning, the tone only tints it. */
-export function cardFlag(
-  card: Pick<ChangeCardView, "status" | "prepare">,
-  tr: Tr = EN(),
-): { word: string; tone: "ok" | "low" | "drift" } | null {
-  switch (card.status) {
-    case "applied":
-      return { word: tr("flag.applied"), tone: "ok" };
-    case "queued":
-      return { word: tr("flag.queued"), tone: "low" };
-    case "stale":
-      return { word: tr("flag.stale"), tone: "drift" };
-    default:
-      return null;
-  }
 }
 
 /** The kicker's key under "chat.cardKicker", by the card's state. */

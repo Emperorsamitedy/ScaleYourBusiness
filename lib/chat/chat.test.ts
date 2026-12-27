@@ -150,7 +150,7 @@ describe("P3-36 — the request tier", () => {
     expect(proposal?.status).toBe("pending");
     expect(proposal?.module).toBe("conversation");
     expect(proposal?.originating_finding).toBe(`utterance:${out.owner.id}`);
-    expect(out.reply.text).toContain("approval");
+    expect(out.reply.text).toContain("waiting for your yes");
     expect(out.reply.text).toContain("stays");
   });
 
@@ -527,7 +527,7 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
       .where(eq(proposals.id, out.proposal_id as string));
     const scenario = proposal?.scenario as { base_case: { statement: string } };
     expect(scenario.base_case.statement).toContain("Approving records your decision");
-    expect(out.reply.text).toContain("nothing in ScaleX carries this one out by itself yet");
+    expect(out.reply.text).toContain("ScaleX can't carry this one out itself yet");
   });
 });
 

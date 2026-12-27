@@ -58,6 +58,7 @@ import {
   weekValue,
 } from "./patterns-view";
 import { YearChart } from "./YearChart";
+import { Retry } from "../sheet/Retry";
 
 type Ready = Extract<SeasonResult, { status: "ready" }>;
 
@@ -71,44 +72,13 @@ function useWords(): PatternWords {
   return { tr, locale };
 }
 
-function Frame({
-  title,
-  lede,
-  children,
-}: {
-  title: ReactNode;
-  lede?: ReactNode;
-  children?: ReactNode;
-}) {
+function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <main className="screen pt-screen">
-      <PageHead title={title}>{lede && <p className="pt-lede">{lede}</p>}</PageHead>
+      <PageHead title={title} />
       {children}
     </main>
   );
-}
-
-/** The title and the line under it, from the first stretch ahead and the one after it. */
-function readyHead(r: Ready, { tr, locale }: PatternWords): { title: string; lede: string } {
-  const t = titleOf(r);
-  const title = tr(t.key, t);
-  const money = r.series.currency ? "yes" : "no";
-  const first = r.upcoming[0];
-  if (!first) return { title, lede: "" };
-  const lines = [
-    tr("lede.first", {
-      count: first.run.weeks,
-      money,
-      total: weekValue(first.run.total, r.series.currency, r.series.noun, locale),
-      pct: sizePct(first.run.index, locale),
-      kind: first.run.kind,
-    }),
-  ];
-  const next = r.upcoming.find((u) => u.run.kind !== first.run.kind);
-  if (next) {
-    lines.push(tr("lede.then", { kind: next.run.kind, day: shortDate(next.run.start, locale) }));
-  }
-  return { title, lede: lines.join(" ") };
 }
 
 function YearCard({ r }: { r: Ready }) {
@@ -139,7 +109,8 @@ function YearCard({ r }: { r: Ready }) {
             <ul className="pt-coming">
               {r.upcoming.map((u) => (
                 <li key={u.run.start} className={`pt-coming-${u.run.kind}`}>
-                  <p className="pt-when">
+                  <p>
+                    <b>{tr(`chart.kind.${u.run.kind}`)}</b>{" "}
                     {u.in_progress
                       ? tr("coming.now", { day: shortDate(u.ends_on, locale) })
                       : tr("coming.span", {
@@ -147,12 +118,11 @@ function YearCard({ r }: { r: Ready }) {
                           to: shortDate(u.ends_on, locale),
                         })}
                   </p>
-                  <p>
-                    {tr("coming.body", {
+                  <p className="pt-coming-fig">{value(u.run.total)}</p>
+                  <p className="pt-muted">
+                    {tr("coming.last")} ·{" "}
+                    {tr("coming.change", {
                       kind: u.run.kind,
-                      count: u.run.weeks,
-                      money: money ? "yes" : "no",
-                      total: value(u.run.total),
                       pct: sizePct(u.run.index, locale),
                     })}
                   </p>
@@ -216,9 +186,6 @@ function MonthsCard({ r }: { r: Ready }) {
   };
   return (
     <SheetCard className="pt-card" title={tr("months.title")}>
-      <p className="pt-src">
-        {tr("months.src", { money: r.series.currency ? "yes" : "no", noun: r.series.noun })}
-      </p>
       <ol className="pt-strip">
         {r.months.map((m, k) => (
           <li key={m.month} className={`pt-m pt-m-${monthTone(m.index)}`}>
@@ -257,7 +224,6 @@ function EarlySeasons({ view }: { view: PatternsView }) {
       {chart && <SeasonChart model={chart} />}
       <SheetCard
         className="pt-card"
-        label={tr("tooLittle.label", { source: r.series.source })}
         title={tr("tooLittle.title", {
           days: r.covered_days,
           from: shortDate(r.first_day, locale),
@@ -317,16 +283,11 @@ function Pairs({
   }
   const n = (v: number) => num(v, 0, locale);
   return (
-    <SheetCard className="pt-card" title={title}>
-      <p className="pt-src">
-        {source.pairs.length === 0
-          ? tr("pairs.srcNone", { amount: amount(r.baskets), source: source.label })
-          : tr("pairs.src", {
-              amount: amount(r.baskets),
-              source: source.label,
-              count: source.pairs.length,
-            })}
-      </p>
+    <SheetCard
+      className="pt-card"
+      title={title}
+      meta={tr("pairs.src", { amount: amount(r.baskets), source: source.label })}
+    >
       {source.pairs.length === 0 ? (
         <p className="pt-copy">
           {r.multi === 0
@@ -438,7 +399,7 @@ function HowFold({ view }: { view: PatternsView }) {
   const anyPairs = view.bundles.sources.some((s) => s.pairs.length > 0);
   if (r.status !== "ready" && mined.length === 0) return null;
   return (
-    <Fold className="pt-how" summary={tr("read.label")}>
+    <Fold className="pt-how">
       <ul className="pt-list">
         {r.status === "ready" && (
           <>
@@ -446,7 +407,10 @@ function HowFold({ view }: { view: PatternsView }) {
               <li key={u.run.start}>{u.sentence}</li>
             ))}
             <li>{tr("ahead.meta", { weeks: WEEKS_BACK })}</li>
-            <li>{tr("months.meta", { days: MONTH_DAYS })}</li>
+            <li>
+              {tr("months.src", { money: r.series.currency ? "yes" : "no", noun: r.series.noun })}{" "}
+              {tr("months.meta", { days: MONTH_DAYS })}
+            </li>
             {r.notes.map((n) => (
               <li key={n}>{n}</li>
             ))}
@@ -554,18 +518,31 @@ export function PatternsScreen() {
     return (
       <Frame title={tr("error.title")}>
         <p className="pt-wait">{tr("error.body")}</p>
+        <Retry />
       </Frame>
     );
   }
   if (!view) return <Frame title={tr("loading")} />;
 
   const r = view.seasons.result;
-  const head = r.status === "ready" ? readyHead(r, w) : { title: headline(view, w), lede: "" };
+  const named = r.status === "ready" ? titleOf(r) : null;
+  const title = named ? tr(named.key, named) : headline(view, w);
   const sources = view.bundles.sources;
   const anyPairs = sources.some((s) => s.pairs.length > 0);
 
   return (
-    <Frame title={head.title} lede={head.lede || undefined}>
+    <Frame title={title}>
+      {(note || (anyPairs && view.held)) && (
+        <p className="pt-foot" role="status">
+          {note ? (
+            <>
+              {note} <Link href="/proposals">{tr("waiting")}</Link>
+            </>
+          ) : (
+            view.held
+          )}
+        </p>
+      )}
       {r.status === "ready" ? (
         <>
           <YearCard r={r} />
@@ -593,18 +570,6 @@ export function PatternsScreen() {
             busyKey={busyKey}
           />
         ))
-      )}
-      {anyPairs && (
-        <p className="pt-foot">
-          {view.held && `${view.held} `}
-          {tr("pairs.foot")}
-          {note && (
-            <>
-              {" "}
-              {note} <Link href="/proposals">{tr("waiting")}</Link>
-            </>
-          )}
-        </p>
       )}
       <HowFold view={view} />
     </Frame>

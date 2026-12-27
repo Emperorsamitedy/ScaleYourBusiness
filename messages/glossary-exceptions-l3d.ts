@@ -79,7 +79,6 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     reason: GOOGLE_PROFILE,
   },
   "connections.google.label": { terms: ["business"], reason: GOOGLE_PROFILE },
-  "connections.google.sectionLabel": { terms: ["business"], reason: GOOGLE_PROFILE },
   "connections.google.connected": { terms: ["business"], reason: GOOGLE_PROFILE },
   "connections.google.reason.already_connected": { terms: ["business"], reason: GOOGLE_PROFILE },
   "connections.google.reason.scope": { terms: ["business"], reason: GOOGLE_PROFILE },

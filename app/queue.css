@@ -55,7 +55,7 @@
 }
 .q-wordmark {
   font-family: var(--f-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   letter-spacing: var(--ls-display, -0.01em);
   color: var(--desk-ink);
@@ -95,7 +95,7 @@
   background: transparent;
   color: var(--q-alarm-desk, #ff9d92);
   font-family: var(--f-mono);
-  font-size: calc(13px + var(--caps-bump, 0px));
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -123,7 +123,7 @@
 }
 .es-mast-word {
   font-family: var(--f-mono);
-  font-size: calc(13px + var(--caps-bump, 0px));
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -189,14 +189,14 @@
 .q-side-label {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.14em);
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
 }
 .q-side-label-ink {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -204,7 +204,7 @@
 }
 .q-side-keys {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
@@ -253,13 +253,17 @@
 }
 .q-item-title {
   font-family: var(--f-display);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: var(--w-display, 700);
-  line-height: 1.25;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .q-item-meta {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--desk-ink-2);
 }
@@ -314,19 +318,19 @@
 .q-side-stamp {
   margin: 0 0 4px;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--desk-ink);
 }
 .q-side-title {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--desk-ink);
 }
 .q-side-note {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--desk-ink-2);
 }
@@ -373,7 +377,7 @@
 .q-ref {
   margin: 0 0 10px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -381,7 +385,7 @@
 .q-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: clamp(17.5px, 1.57vw, 23px);
+  font-size: 20px;
   font-weight: var(--w-display, 700);
   line-height: 1.15;
   letter-spacing: var(--ls-display, -0.01em);
@@ -397,7 +401,7 @@
 .q-deadline {
   margin: 10px 0 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .q-prose {
@@ -477,7 +481,7 @@
 .q-knows-where {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 
@@ -488,7 +492,7 @@
 .q-h {
   margin: 0 0 12px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.14em);
   text-transform: var(--caps, uppercase);
@@ -496,7 +500,7 @@
 }
 .q-mono-label {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
@@ -512,28 +516,39 @@
 }
 
 /* 1 · the change */
+/* Before and After take the room: they are what is read. */
+.q-lines {
+  width: 100%;
+  table-layout: fixed;
+}
 .q-lines thead th {
   padding-left: 12px;
+}
+.q-lines thead th:first-child {
+  width: 28%;
+}
+.q-line-sub {
+  overflow-wrap: anywhere;
 }
 .q-lines tbody th,
 .q-lines tbody td {
   padding: 12px;
 }
 .q-lines tbody th {
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .q-line-sub {
   display: block;
   margin-top: 4px;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--sheet-ink-2);
 }
 .q-before,
 .q-after {
   font-family: var(--f-fig);
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-variant-numeric: tabular-nums;
 }
 .q-before {
@@ -592,7 +607,7 @@
   justify-content: space-between;
   margin-top: 8px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .q-effect-none .q-mono-note {
@@ -613,7 +628,7 @@
 }
 .q-case dt {
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
@@ -629,7 +644,7 @@
   display: block;
   margin-top: 4px;
   font-family: var(--f-fig);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 
@@ -657,7 +672,7 @@
 .q-ev-text {
   flex: 1 1 360px;
   max-width: var(--measure);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .q-leans {
@@ -669,7 +684,7 @@
 }
 .q-ev-src {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   text-align: right;
 }
@@ -689,7 +704,7 @@
 .q-disagree-word {
   margin-right: 10px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -722,7 +737,7 @@
   margin: 0;
 }
 .q-revword {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink);
 }
 .q-revword.q-irrev {
@@ -750,7 +765,7 @@
   flex-wrap: wrap;
   margin-bottom: 14px;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .q-select {
@@ -760,7 +775,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   border-radius: var(--r-s, 0);
 }
 .q-answers {
@@ -782,7 +797,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -804,9 +819,7 @@
   cursor: not-allowed;
 }
 .q-answer {
-  justify-content: space-between;
-  min-height: 58px;
-  padding: 0 15px 0 17px;
+  min-height: 44px;
 }
 /* 2026-11-15: no keyboard hints on the page; A / R / D still answer. */
 .q-answer kbd {
@@ -830,7 +843,7 @@
   margin: 14px 0 0;
   max-width: 90ch;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
 }
@@ -841,7 +854,7 @@
   max-width: 90ch;
   border-left: 3px solid var(--marker);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink);
 }
@@ -857,7 +870,7 @@
   display: block;
   margin: 0 0 10px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
@@ -900,7 +913,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-prose);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   resize: vertical;
   border-radius: var(--r-s, 0);
@@ -912,7 +925,7 @@
   margin: 10px 0 0;
   padding-left: 10px;
   border-left: 3px solid var(--alarm);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--alarm);
 }
 .q-panel-foot {
@@ -943,7 +956,7 @@
   gap: 10px;
 }
 .q-mast-m .q-wordmark {
-  font-size: 15.5px;
+  font-size: 16px;
 }
 .q-mast-m .q-mast-meta {
   min-width: 0;
@@ -959,7 +972,7 @@
   margin: 0;
   flex: 0 1 auto;
   font-family: var(--f-display);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: var(--w-display, 700);
   line-height: 1.12;
   letter-spacing: var(--ls-display, -0.01em);
@@ -968,7 +981,7 @@
   margin: 6px 0 0;
   flex: 0 1 46%;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.12em);
   line-height: 1.6;
   text-transform: var(--caps, uppercase);
@@ -1001,7 +1014,7 @@
   margin-bottom: 8px;
 }
 .q-mcard .q-title {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.18;
 }
 .q-msec {
@@ -1011,7 +1024,7 @@
 .q-mlabel {
   margin: 0 0 8px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
@@ -1033,7 +1046,7 @@
 }
 .q-mline dd {
   margin: 0 0 0 auto;
-  font-size: 13.5px;
+  font-size: 13px;
   white-space: normal;
   text-align: right;
 }
@@ -1050,7 +1063,7 @@
 .q-mline-side {
   padding-top: 2px;
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -1059,7 +1072,7 @@
   display: block;
 }
 .q-effect-m .q-fig {
-  font-size: 19px;
+  font-size: 20px;
 }
 .q-effect-m .q-axis {
   margin-top: 10px;
@@ -1080,7 +1093,7 @@
 }
 .q-rev-row .q-rev-note {
   flex: 1 1 200px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .q-evtoggle {
   margin-top: 14px;
@@ -1089,7 +1102,7 @@
   background: none;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   text-decoration: underline;
@@ -1107,20 +1120,6 @@
   border-top: var(--card-head-rule, 3px double var(--sheet-ink));
   margin-top: -1px;
 }
-.q-primary {
-  width: 100%;
-  justify-content: space-between;
-  min-height: 56px;
-  padding: 0 14px;
-  background: var(--sheet-ink);
-  color: var(--paper);
-  font-size: 14px;
-}
-.q-primary:hover:not(:disabled),
-.q-primary:active:not(:disabled) {
-  background: var(--paper);
-  color: var(--sheet-ink);
-}
 .q-mpair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1128,7 +1127,13 @@
   margin-top: 8px;
 }
 .q-mpair .q-btn {
-  min-height: 52px;
+  min-height: 44px;
+}
+.q-mrest {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
 }
 .q-mdecide .q-quiet {
   margin-top: 10px;
@@ -1343,7 +1348,7 @@
 }
 .q-vbar small {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--desk-ink-2);
 }
 
@@ -1357,8 +1362,8 @@
   flex: none;
 }
 
-/* a chart on the sheet */
-.q-fig {
+/* a chart on the sheet; the money range is a plain .q-fig paragraph, never boxed */
+:where(figure).q-fig {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
@@ -1374,7 +1379,7 @@
   gap: 12px;
   flex-wrap: wrap;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -1402,7 +1407,7 @@
   max-width: 680px;
 }
 .q-bars-lab {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   text-align: right;
 }
@@ -1451,7 +1456,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .q-fig-key li {
@@ -1470,7 +1475,7 @@
   height: 16px;
   border-top: 1px solid var(--sheet-ink-2);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .q-ticks-row span {
@@ -1510,14 +1515,14 @@
   display: grid;
   justify-items: center;
   min-width: 360px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .q-tree-root {
   padding: 8px 16px;
   background: var(--sheet-ink);
   color: var(--paper);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 13px;
   text-align: center;
   /* The tree's own nodes are curved in the app's look; its root was the last square one. */
   border-radius: var(--r-s, 0);
@@ -1580,7 +1585,7 @@
   font-weight: 700;
 }
 .q-tree-node span {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .q-tree-node.yours {
@@ -1606,7 +1611,7 @@
 .q-way-box {
   padding: 8px 14px;
   border: 1px solid var(--sheet-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   border-radius: var(--r-s, 0);
 }
@@ -1622,12 +1627,12 @@
   align-items: center;
   gap: 6px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .q-way-arrow::after {
   content: "→";
-  font-size: 15px;
+  font-size: 16px;
   color: var(--sheet-ink);
 }
 .q-way-auto {
@@ -1729,4 +1734,88 @@
   .q-fig figcaption
 )::first-letter {
   text-transform: var(--caps-first, inherit);
+}
+
+.q-irrev-word {
+  font-weight: 600;
+  color: var(--alarm);
+}
+.q-sec-more .fold {
+  margin: 0;
+  max-width: none;
+}
+.q-sec-more .fold-body .q-h {
+  margin: 20px 0 10px;
+}
+.q-side-earlier > summary {
+  padding-bottom: 10px;
+  cursor: pointer;
+}
+
+/* One proposal on its own page (ProposalCard.tsx): one column, centred on a wide screen.
+   Inside the app the menu already names the place and holds the stop. */
+.app-main .q-one .q-mast {
+  display: none;
+}
+.q-one .q-m-main {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+@media (min-width: 720px) {
+  .q-one .q-m-main {
+    padding-top: 24px;
+  }
+  .q-one .q-mcard .q-title {
+    font-size: 20px;
+  }
+  .q-one :is(.q-mcard-head, .q-msec, .q-mdecide) {
+    padding: 16px 20px;
+  }
+}
+/* What to weigh before answering: a name, then what it is. */
+.q-facts {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.q-facts > div {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.q-facts > div:first-child {
+  padding-top: 0;
+}
+.q-facts > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.q-facts dt {
+  color: var(--sheet-ink-2);
+}
+.q-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.q-facts-note,
+.q-facts-line {
+  display: block;
+}
+.q-facts-note {
+  color: var(--sheet-ink-2);
+}
+.q-facts a {
+  color: inherit;
+}
+.q-msec > .fold {
+  margin-top: 14px;
+}
+@media (max-width: 479px) {
+  .q-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
 }

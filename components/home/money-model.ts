@@ -14,7 +14,8 @@ export interface MoneyWeek {
 export interface MoneyForecast {
   today: string;
   currency: string;
-  start: { amount_minor: number };
+  /** The balance the weeks start from, and its day where one is known. */
+  start: { amount_minor: number; on?: string | null };
   line: { amount_minor: number; kind: "buffer" | "zero" };
   weeks: readonly MoneyWeek[];
 }

@@ -49,13 +49,9 @@ import type { BarRow } from "../charts/Viz";
 import { useChat } from "../chat/useChat";
 import { useLexBusy, useNavRefresh } from "../nav/NavContext";
 import { ReviewSheet } from "../proposals/ReviewSheet";
-import { basisName, BASES } from "../report/basis";
-import type { Basis } from "../report/basis";
 import { Fold } from "../sheet/Fold";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { WhySheet } from "../sheet/WhySheet";
-import type { WhyContent } from "../sheet/WhySheet";
 import { Skeleton } from "../ui/Skeleton";
 import { TabPanel, Tabs } from "../ui/Tabs";
 import { useToast } from "../ui/Toast";
@@ -67,7 +63,6 @@ import { shows } from "./home-layout";
 import type { LogLike } from "./activity-model";
 import { mergeFeed } from "./activity-model";
 import { FailedRead } from "./FailedRead";
-import { shortDay, whole } from "./format";
 import type { CashLike, PendingLike } from "./home-model";
 import {
   cashReading,
@@ -168,11 +163,9 @@ export function HomeScreen({
     every: EVERY.feed,
   });
 
-  const [why, setWhy] = useState<WhyContent | null>(null);
   // What Home shows and in what order, as this browser keeps it.
   const [layout, setLayout] = useHomeLayout();
   const [arranging, setArranging] = useState(false);
-  const shut = useCallback(() => setWhy(null), []);
   const [halted, setHalted] = useState(false);
   const [live, setLive] = useState<LiveReading["status"] | null>(null);
   const [savedPeriod, setSavedPeriod] = useState<number | null>(null);
@@ -230,8 +223,6 @@ export function HomeScreen({
   const cash = cashReading(cashView);
   // Unknown until the menu has been read: only a counted "no" shows the sign-in note.
   const signedIn = nav ? nav.access?.signed_in === true : null;
-  const basis = (b: string) =>
-    (BASES as readonly string[]).includes(b) ? basisName(b as Basis, sheet) : b;
 
   // Lex's side: everything proposed, as a feed and as a list of what was made.
   const everything = useMemo(
@@ -250,7 +241,6 @@ export function HomeScreen({
   /** The row the open review came from: its title is on the sheet before the read returns. */
   const reviewed = review ? (everything.find((p) => p.id === review) ?? null) : null;
   const paused = nav?.needs_reconnect ?? 0;
-  const tightWeek = cash?.tight?.start ?? null;
   // L8: a person who signs up lands here before any interview, and Lex offers it
   // in the headline. Known only once the menu has been read, and only while
   // nothing waits for a decision.
@@ -339,82 +329,9 @@ export function HomeScreen({
   const monthRows = priced.flatMap((c) => (c.monthly ? [partRow(c, c.monthly)] : []));
   const stockRows = priced.flatMap((c) => (c.monthly ? [] : [partRow(c, c.total)]));
 
-  const readingStrip = navRead.state === "reading" && cashRead.state === "reading";
-
   // The cards of "Your numbers today", by name: drawn in the order the owner
   // chose and only the ones not hidden (components/home/home-layout.ts).
   const numbers: Record<NumbersBlock, ReactNode> = {
-    cash: (
-      <>
-        {readingStrip ? (
-          <div className="hx-card">
-            <Skeleton lines={2} />
-          </div>
-        ) : (
-          <div className="hx-tiles">
-            {cash && (
-              <button
-                type="button"
-                className="home-reading home-tile"
-                onClick={() =>
-                  setWhy({
-                    title: t("readings.cash"),
-                    value: whole(cash.today, cash.currency, locale),
-                    rows: [
-                      { label: t("why.basis"), value: basis(cash.source.basis) },
-                      { label: t("why.from"), value: cash.source.source },
-                      ...(cash.source.on
-                        ? [{ label: t("why.when"), value: shortDay(cash.source.on, locale) }]
-                        : []),
-                    ],
-                  })
-                }
-              >
-                <span className="home-r-lab">{t("readings.cash")}</span>
-                <span className="home-r-val">{whole(cash.today, cash.currency, locale)}</span>
-                <span className="home-r-cmp">
-                  {cash.lineKind === "buffer"
-                    ? t("readings.cashCmp", { line: whole(cash.line, cash.currency, locale) })
-                    : t("readings.cashZero")}
-                </span>
-                <span className="home-r-foot">
-                  <span className={`flag ${cash.under ? "alarm" : "ok"}`}>
-                    {cash.under ? t("flag.under") : t("flag.above")}
-                  </span>
-                  <span className="home-r-more">{t("why.open")}</span>
-                </span>
-              </button>
-            )}
-            {cash && (
-              <Link className="home-reading home-tile" href="/cash">
-                <span className="home-r-lab">{t("readings.lowest")}</span>
-                <span className="home-r-val">{whole(cash.lowest.low, cash.currency, locale)}</span>
-                <span className="home-r-cmp">
-                  {t(cash.lowest.aboveToday ? "readings.lowestAbove" : "readings.lowestCmp", {
-                    date: shortDay(cash.lowest.start, locale),
-                  })}
-                </span>
-                <span className="home-r-foot">
-                  <span className={`flag ${cash.lowest.under ? "drift" : "ok"}`}>
-                    {cash.lowest.under ? t("flag.tight") : t("flag.clear")}
-                  </span>
-                </span>
-              </Link>
-            )}
-            {cashRead.state === "reading" && (
-              <div className="home-reading" aria-busy="true">
-                <Skeleton lines={3} className="home-tile-skel" />
-              </div>
-            )}
-            {cashRead.state === "failed" && (
-              <div className="hx-card hx-wide">
-                <FailedRead onRetry={reloadCash} />
-              </div>
-            )}
-          </div>
-        )}
-      </>
-    ),
     sales: (
       <>
         {chartsRead.state === "reading" && (
@@ -437,8 +354,7 @@ export function HomeScreen({
           <section className="cs home-sales" aria-label={t("trend.label")}>
             <header className="cs-head">
               <div>
-                <p className="cs-label">{t("trend.label")}</p>
-                <h3 className="cs-title">{ctr("daysMeasured", { count: recent.length })}</h3>
+                <h3 className="cs-title">{t("trend.label")}</h3>
               </div>
               <div className="cs-meta home-sales-meta">
                 {periods.length > 1 && (
@@ -465,8 +381,7 @@ export function HomeScreen({
                   {dayMoney(latest.value_minor, market.currency, locale)}
                 </p>
                 <p className="home-r-cmp">
-                  {shortDate(latest.date, locale)} · {market.price.source} ·{" "}
-                  <span className="word">{sheet(`basis.${market.price.basis}`)}</span>
+                  {shortDate(latest.date, locale)} · {market.price.source}
                 </p>
                 <Trend
                   points={recent.map((d, i) => ({
@@ -615,7 +530,6 @@ export function HomeScreen({
                 signedIn={signedIn}
                 paused={paused}
                 support={nav?.support_open ?? 0}
-                tightWeek={tightWeek}
                 steps={steps}
                 open={nav?.open_questions ?? 0}
                 locale={locale}
@@ -640,9 +554,6 @@ export function HomeScreen({
               <h2 className="hx-col-title" id="home-numbers-title">
                 {t("readings.label")}
               </h2>
-              <Link href="/cash" className="hx-col-link">
-                {navT("item.cash")}
-              </Link>
             </header>
 
             {layout.order.map((block) =>
@@ -717,7 +628,6 @@ export function HomeScreen({
         layout={layout}
         onChange={setLayout}
         names={{
-          cash: `${t("readings.cash")} · ${t("readings.lowest")}`,
           sales: t("trend.label"),
           visitors: t("live.label"),
           slips: t("slips.label"),
@@ -748,7 +658,6 @@ export function HomeScreen({
           afterAnswer();
         }}
       />
-      <WhySheet content={why} onClose={shut} />
     </main>
   );
 }

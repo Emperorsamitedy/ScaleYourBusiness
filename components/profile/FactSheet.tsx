@@ -27,21 +27,18 @@
 // or measurement one press away, and an earlier value reads "Was ... until ..."
 // beneath it. The charts and both spreadsheets are links in the record's
 // head. Nothing in the record is removed.
+//
+// Held to specs/screen-criteria-v1.md (2026-12-27): the head is one strip of
+// figures, the questions stand side by side and the record right under them;
+// where the facts came from, counted, is in the record's "How this works".
 
 import "../../app/factsheet.css";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { LeftoverPanel, useLeftover } from "../intake/LeftoverPanel";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
+import { Fold } from "../sheet/Fold";
 import { ChartsPanel } from "../charts/ChartsPanel";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { useNavRefresh } from "../nav/NavContext";
@@ -51,7 +48,6 @@ import { useAppLocale, useTr } from "../sheet/useTr";
 import { decimalsOf } from "../../lib/intake/amount-input";
 import { estimatedCell } from "../../lib/intake/basis";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
-import { gapBuysWords } from "../../lib/profile/gap-words";
 import { MARGIN_FIELD } from "../../lib/profile/margin";
 import {
   columnOf,
@@ -76,7 +72,6 @@ import {
 } from "./fill-table";
 import { readFillWords } from "./fill-read";
 import { fmtDay } from "../report/figures";
-import type { QuestionCounts } from "../../lib/profile/open-questions";
 import { ToConnect } from "./ToConnect";
 import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode } from "./model";
 import {
@@ -96,7 +91,6 @@ import {
   valueView,
   whereView,
 } from "./model";
-import { WhyFold } from "../report/WhyFold";
 
 interface Candidate {
   name: string;
@@ -362,8 +356,11 @@ const LOOKUP_REREAD_MS = 45_000;
  */
 function MissingDetails({
   details,
+  main,
   onChanged,
 }: {
+  /** Its "Save changes" is the screen's one filled button: no question is open. */
+  main: boolean;
   /** What tells same-named records apart, by id: as the facts' headings say it. */
   details: ReadonlyMap<string, string>;
   onChanged: () => Promise<void>;
@@ -383,7 +380,8 @@ function MissingDetails({
   /** A box's text when it was read from hedged words ("about 40"): saved as an estimate. */
   const hedged = useRef<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<FillGroupKey | "all">("all");
+  /** Null until one is picked: the first list, so forty boxes don't open at once. */
+  const [tab, setTab] = useState<FillGroupKey | "all" | null>(null);
 
   const read = useCallback(async () => {
     try {
@@ -530,17 +528,15 @@ function MissingDetails({
   const left = missingCount(rows);
   const total = Math.max(atStart ?? left, left);
   const filled = total - left;
-  // A list whose last gap was just filled has no tab any more: show them all.
-  const open = groups.some((g) => g.key === tab) ? tab : "all";
+  // A list whose last gap was just filled has no tab any more: the next one opens.
+  const open = tab === "all" || groups.some((g) => g.key === tab) ? tab : (groups[0]?.key ?? "all");
   const shown = open === "all" ? groups : groups.filter((g) => g.key === open);
-  const records = new Set(rows.filter((r) => r.fields.length > 0).map((r) => r.entity)).size;
 
   return (
     <section className="fs-card fs-fill" aria-labelledby="fs-fill-h">
       <header className="fs-fill-head">
         <div className="fs-fill-title">
           <h2 id="fs-fill-h">{t("heading")}</h2>
-          {left > 0 && <p className="fs-lead">{t("summary", { fields: left, rows: records })}</p>}
         </div>
         {left > 0 && (
           <div className="fs-fill-tools">
@@ -559,18 +555,14 @@ function MissingDetails({
                 />
               </span>
             </div>
-            <span className="fs-fill-sep" aria-hidden="true" />
+            {edited.length > 0 && (
+              <button type="button" className="fs-fill-btn" onClick={discard} disabled={busy}>
+                {t("discard")}
+              </button>
+            )}
             <button
               type="button"
-              className="fs-fill-btn"
-              onClick={discard}
-              disabled={busy || edited.length === 0}
-            >
-              {t("discard")}
-            </button>
-            <button
-              type="button"
-              className="fs-fill-btn go"
+              className={main ? "fs-fill-btn go" : "fs-fill-btn"}
               onClick={() => void saveAll()}
               disabled={busy || edited.length === 0}
             >
@@ -631,7 +623,7 @@ function MissingDetails({
                   </span>
                 ))}
                 <span role="columnheader" className="fs-fill-status">
-                  {t("status.head")}
+                  <span className="sr-only">{t("status.head")}</span>
                 </span>
               </div>
               {group.rows.map((row) => {
@@ -730,11 +722,7 @@ function MissingDetails({
                         className="fs-fill-status"
                         data-state={failed.length > 0 ? "failed" : typed ? "edited" : "missing"}
                       >
-                        {failed.length > 0
-                          ? t("status.failed")
-                          : typed
-                            ? t("status.edited")
-                            : t("status.missing")}
+                        {failed.length > 0 ? t("status.failed") : typed && t("status.edited")}
                       </span>
                     </div>
                     {margin !== null && (
@@ -782,8 +770,6 @@ function MissingDetails({
           </div>
         );
       })}
-
-      {left > 0 && <p className="fs-fill-foot">{t("foot")}</p>}
     </section>
   );
 }
@@ -886,29 +872,51 @@ function FillControl({
   );
 }
 
-/** Answered against still needed, in counts, over one line that fills as answers come in. */
-function AnswerProgress({ counts }: { counts: QuestionCounts }) {
-  const t = useTranslations("factsheet.plain.progress");
-  const { answered, unknown, open } = counts;
-  const total = answered + unknown + open;
-  if (total === 0) return null;
-  const b = (c: ReactNode) => <b>{c}</b>;
+/**
+ * The head's figures: the facts held, how complete the picture is, and the
+ * questions answered, open and "Not sure" (rule 5: two different answers).
+ */
+function Sums({ sheet, facts }: { sheet: FactSheet; facts: number }) {
+  const p = useTr("factsheet.plain").tr;
+  const { locale } = useFsWords();
+  const n = (x: number) => num(x, 0, locale);
+  const q = sheet.questions;
+  const total = q ? q.answered + q.unknown + q.open : 0;
+  const figures = [
+    { key: "facts", label: p("sum.facts"), value: n(facts) },
+    {
+      key: "complete",
+      label: p("sum.complete"),
+      value: new Intl.NumberFormat(locale, { style: "percent" }).format(sheet.completeness.overall),
+    },
+    ...(q && total > 0
+      ? [
+          {
+            key: "answered",
+            label: p("sum.answered"),
+            value: p("sum.of", { answered: n(q.answered), total: n(total) }),
+          },
+          ...(q.open > 0 ? [{ key: "open", label: p("open.heading"), value: n(q.open) }] : []),
+          ...(q.unknown > 0
+            ? [{ key: "notSure", label: p("notSure.heading"), value: n(q.unknown) }]
+            : []),
+        ]
+      : []),
+  ];
   return (
-    <div className="fs-prog">
-      <p>
-        <span>{t.rich("answered", { answered, total, b })}</span>
-        {unknown > 0 && <span>{t.rich("unknown", { unknown, b })}</span>}
-        {open > 0 && <span>{t.rich("open", { open, b })}</span>}
-      </p>
-      <span className="fs-prog-line" aria-hidden="true">
-        <span style={{ width: `${(answered / total) * 100}%` }} />
-      </span>
-    </div>
+    <dl className="fs-card fs-sum">
+      {figures.map((f) => (
+        <div key={f.key}>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-/** Rows shown before "Show all": forty of them would be a wall. */
-const FIRST_ROWS = 6;
+/** Rows shown before "Show all": the record below starts in the first screenful. */
+const FIRST_ROWS = 3;
 
 /**
  * Questions to answer now, each opening its own: the ones still open, and
@@ -928,26 +936,27 @@ function QuestionList({
   const t = useTranslations("factsheet");
   const p = useTr("factsheet.plain").tr;
   const { locale } = useFsWords();
-  const rw = useTr("reportWords").tr;
   const [all, setAll] = useState(false);
   const shown = all ? gaps : gaps.slice(0, FIRST_ROWS);
   const head = list === "open" ? "fs-open-h" : "fs-notsure-h";
+  // What is particular to this question; what every open one does is said by none.
+  const about = (g: GapRow): string =>
+    [
+      reasons.get(g.question_id),
+      g.blocking ? t("blocking") : null,
+      g.asked_at ? t("firstAsked", { date: fmtDay(g.asked_at, undefined, locale) }) : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
   return (
     <section className="fs-card fs-open" aria-labelledby={head}>
       <h2 id={head}>{p(`${list}.heading`)}</h2>
-      <p className="fs-lead">{p(`${list}.lede`)}</p>
       <ul className="fs-gaps">
         {shown.map((g) => (
           <li key={g.question_id}>
             <div>
               <p className="fs-gap-q">{g.prompt}</p>
-              <p className="fs-sub">
-                {reasons.get(g.question_id) ?? gapBuysWords(g.buys, g.priority, rw, locale)}
-                {g.blocking && <> · {t("blocking")}</>}
-                {g.asked_at && (
-                  <> · {t("firstAsked", { date: fmtDay(g.asked_at, undefined, locale) })}</>
-                )}
-              </p>
+              {about(g) !== "" && <p className="fs-sub">{about(g)}</p>}
             </div>
             <Link className="fs-btn" href={`/intake?ask=${encodeURIComponent(g.question_id)}`}>
               {p("open.answer")}
@@ -986,6 +995,7 @@ export function FactSheetScreen() {
   const name = sheet ? businessName(sheet) : null;
 
   const load = useCallback(async (): Promise<void> => {
+    setError(null);
     try {
       const res = await fetch("/api/profile");
       if (res.status === 401) {
@@ -1095,7 +1105,12 @@ export function FactSheetScreen() {
               })}
             </p>
           ) : error !== null ? (
-            <p role="alert">{t("failed")}</p>
+            <>
+              <p role="alert">{t("failed")}</p>
+              <button type="button" className="fs-btn" onClick={() => void load()}>
+                {t("retry")}
+              </button>
+            </>
           ) : (
             <p role="status">{t("reading")}</p>
           )}
@@ -1112,37 +1127,35 @@ export function FactSheetScreen() {
       ? [{ m: "assumed" as Mode, label: t("filter.assumed", { count: n(counts.assumed) }) }]
       : []),
   ];
-  const pct = n(Math.round(sheet.completeness.overall * 100));
-  const lede =
-    gaps.length > 0
-      ? p("lede", { count: allFacts.length, pct })
-      : p("ledeDone", { count: allFacts.length, pct });
+  const firstOpen = gaps[0];
 
   return (
     <main className="screen fs">
       <PageHead
         kicker={<BusinessKicker screen="factsheet" />}
         title={p("title", { name: name ?? noun })}
-      >
-        <p className="fs-lede">{lede}</p>
-        {sheet.questions && <AnswerProgress counts={sheet.questions} />}
-        {/* TASKS-TEDI 70: the basic facts are in, so there is something to test a plan with. */}
-        {sheet.completeness.core_complete && (
-          <p className="fs-links">
-            <Link href="/simulate">{t("testPlan")}</Link>
-          </p>
-        )}
-        {figures.length > 0 && (
-          <dl className="fs-figs">
-            {figures.map((f) => (
-              <div key={f.key}>
-                <dt>{p(`fig.${f.key}`, { count: f.count })}</dt>
-                <dd>{n(f.count)}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </PageHead>
+        aside={
+          (firstOpen || sheet.completeness.core_complete) && (
+            <span className="fs-acts on-desk">
+              {/* TASKS-TEDI 70: the basic facts are in, so there is something to test a plan with. */}
+              {sheet.completeness.core_complete && (
+                <Link className="act" href="/simulate">
+                  {t("testPlan")}
+                </Link>
+              )}
+              {firstOpen && (
+                <Link
+                  className="act solid"
+                  href={`/intake?ask=${encodeURIComponent(firstOpen.question_id)}`}
+                >
+                  {p("answerAll")}
+                </Link>
+              )}
+            </span>
+          )
+        }
+      />
+      <Sums sheet={sheet} facts={allFacts.length} />
 
       {part === "charts" && (
         <section className="fs-charts" aria-label={p("all.chart")}>
@@ -1158,15 +1171,14 @@ export function FactSheetScreen() {
       {/* Kept in the page while the charts are open: a search, a filter and the
           place the reader had scrolled to are still there on the way back. */}
       <div className="fs-part" hidden={part !== "record"}>
-        {!filtering && gaps.length > 0 && (
-          <QuestionList list="open" gaps={gaps} reasons={leftover.reasons} />
+        {!filtering && (gaps.length > 0 || notSureHere.length > 0) && (
+          <div className="fs-pair">
+            {gaps.length > 0 && <QuestionList list="open" gaps={gaps} reasons={leftover.reasons} />}
+            {notSureHere.length > 0 && (
+              <QuestionList list="notSure" gaps={notSureHere} reasons={leftover.reasons} />
+            )}
+          </div>
         )}
-        {!filtering && <LeftoverPanel leftover={leftover} place="sheet" />}
-        {!filtering && <ToConnect />}
-        {!filtering && notSureHere.length > 0 && (
-          <QuestionList list="notSure" gaps={notSureHere} reasons={leftover.reasons} />
-        )}
-        {!filtering && <MissingDetails details={details} onChanged={answered} />}
 
         <section className="fs-card" aria-labelledby="fs-all-h">
           <div className="fs-head">
@@ -1186,13 +1198,14 @@ export function FactSheetScreen() {
           </div>
           <div className="fs-top">
             <div className="fs-search">
-              <label className="fs-label" htmlFor="fs-q">
+              <label className="sr-only" htmlFor="fs-q">
                 {p("search")}
               </label>
               <input
                 id="fs-q"
                 type="search"
                 className="fs-input"
+                placeholder={p("search")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -1292,14 +1305,32 @@ export function FactSheetScreen() {
           </div>
 
           <footer className="fs-foot">
-            <WhyFold summary={p("fold")}>
-              {p("foot", {
-                id: sheet.snapshot_id.slice(0, 8),
-                date: fmtDay(sheet.taken_at, undefined, w.locale),
-              })}
-            </WhyFold>
+            <Fold>
+              {figures.length > 0 && (
+                <ul className="fs-from">
+                  {figures.map((f) => (
+                    <li key={f.key}>
+                      <b>{n(f.count)}</b> {p(`fig.${f.key}`, { count: f.count })}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p>
+                {p("foot", {
+                  id: sheet.snapshot_id.slice(0, 8),
+                  date: fmtDay(sheet.taken_at, undefined, w.locale),
+                })}
+              </p>
+              <p>{t("fill.foot")}</p>
+            </Fold>
           </footer>
         </section>
+
+        {!filtering && <LeftoverPanel leftover={leftover} place="sheet" />}
+        {!filtering && <ToConnect />}
+        {!filtering && (
+          <MissingDetails details={details} main={gaps.length === 0} onChanged={answered} />
+        )}
       </div>
     </main>
   );

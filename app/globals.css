@@ -132,7 +132,7 @@ body {
 .wordmark {
   font-family: var(--f-display);
   font-weight: var(--w-display, 700);
-  font-size: 16.5px;
+  font-size: 16px;
   letter-spacing: var(--ls-display, -0.01em);
   display: inline-flex;
   align-items: center;
@@ -191,7 +191,7 @@ body {
 }
 .chip .tag {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--mut);
   margin-top: 7px;
@@ -249,7 +249,7 @@ body {
 .prompt {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 17.5px;
+  font-size: 20px;
   line-height: 1.2;
   letter-spacing: -0.015em;
   margin: 0 0 10px;
@@ -348,7 +348,7 @@ input[type="number"].field::-webkit-inner-spin-button {
    brightens; the glow is light, not shadow. */
 .hint {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--mut);
   margin-left: auto;
@@ -364,7 +364,7 @@ input[type="number"].field::-webkit-inner-spin-button {
 /* ---------- done ---------- */
 .done h2 {
   font-family: var(--display);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   margin: 0 0 10px;
   letter-spacing: -0.015em;
@@ -401,7 +401,7 @@ input[type="number"].field::-webkit-inner-spin-button {
     display: none;
   }
   .prompt {
-    font-size: 15px;
+    font-size: 16px;
   }
   .card {
     padding: 15px 14px 14px;
@@ -434,7 +434,7 @@ input[type="number"].field::-webkit-inner-spin-button {
   animation: rise var(--d-record) var(--ease) both;
 }
 .reconcile h3 {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0 0 8px;
@@ -541,7 +541,7 @@ a.ghost {
   padding-top: 10px;
 }
 .rp-decline > p {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--mut);
   margin: 0 0 10px;
 }
@@ -616,7 +616,7 @@ a.ghost {
 .auth-eyebrow {
   display: block;
   font-family: var(--mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.14em);
   text-transform: var(--caps, uppercase);
   color: var(--ember);
@@ -625,12 +625,12 @@ a.ghost {
 .auth-title {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 17.5px;
+  font-size: 20px;
   letter-spacing: -0.015em;
   margin: 0 0 10px;
 }
 .auth-copy {
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.65;
   color: var(--mut);
   margin: 0;
@@ -689,11 +689,11 @@ a.auth-cta {
 }
 .ops-funnel b {
   font-family: var(--display);
-  font-size: 19.5px;
+  font-size: 20px;
   font-weight: 700;
 }
 .ops-funnel span {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--mut);
 }
 .ops-funnel i {
@@ -704,12 +704,12 @@ a.auth-cta {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .ops-table th {
   text-align: left;
   font-family: var(--mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   text-transform: var(--caps, uppercase);
   letter-spacing: var(--caps-ls, 0.08em);
   color: var(--mut);
@@ -723,7 +723,7 @@ a.auth-cta {
 }
 .ops-mono {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 /* Review 2026-10-23 (#5c): one first campaign waiting for its review on /ops. */
@@ -767,7 +767,7 @@ a.auth-cta {
 .watch-log li {
   display: flex;
   gap: 12px;
-  font-size: 13.5px;
+  font-size: 13px;
   border-bottom: 1px solid var(--hair);
   padding-bottom: 10px;
 }
@@ -801,7 +801,7 @@ a.auth-cta {
 .prop-title {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 1.25;
   margin: 10px 0 6px;
 }
@@ -1063,7 +1063,7 @@ a.auth-cta {
 .opt,
 .rp-chip {
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--hair-2);
@@ -1133,7 +1133,7 @@ a.auth-cta {
   min-height: 40px;
 }
 .entry-figure {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
   margin: 6px 0;
 }

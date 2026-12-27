@@ -156,7 +156,6 @@ export function PresenceSection() {
       <h2 id="pr-title" className="pr-title">
         {tr("title")}
       </h2>
-      <p className="pr-lede">{tr("lede")}</p>
 
       {view.live && address && (
         <div className="pr-live">
@@ -183,7 +182,7 @@ export function PresenceSection() {
           <p className="pr-who">{tr("live.readyNote")}</p>
           <button
             type="button"
-            className="next pr-propose"
+            className="prop-btn pr-propose"
             disabled={busy !== null}
             onClick={() => void act("publish")}
           >
@@ -217,9 +216,9 @@ export function PresenceSection() {
         return (
           <div key={target} className="pr-build">
             <h3 className="pr-build-title">{tr(`build.${target}.title`)}</h3>
-            <p>{tr(`build.${target}.what`)}</p>
             {p?.taken_down && <p className="pr-status">{tr("live.downNote")}</p>}
-            <p className="pr-who">{tr(`build.${target}.who`)}</p>
+            {/* What the yes does is said beside the button; what is made, one press away. */}
+            <p className="pr-who">{tr(`build.${target}.yes`)}</p>
             {settled ? (
               <p className="pr-status">
                 {tr(STATUS_KEY[p.status] ?? "status.pending")}{" "}
@@ -228,18 +227,22 @@ export function PresenceSection() {
             ) : (
               <button
                 type="button"
-                className="next pr-propose"
+                className="prop-btn pr-propose"
                 disabled={busy !== null}
                 onClick={() => void propose(target)}
               >
                 {busy === target ? tr("proposing") : tr("propose")}
               </button>
             )}
-            {target === "meta" && (
-              <p className="pr-guide">
-                <Link href="/connections?guide=page">{tr("guide")}</Link>
-              </p>
-            )}
+            <Fold>
+              <p>{tr(`build.${target}.what`)}</p>
+              <p>{tr(`build.${target}.who`)}</p>
+              {target === "meta" && (
+                <p>
+                  <Link href="/connections?guide=page">{tr("guide")}</Link>
+                </p>
+              )}
+            </Fold>
             {target === "website" && (
               <Fold summary={tr("site.see")}>
                 {siteHtml ? (

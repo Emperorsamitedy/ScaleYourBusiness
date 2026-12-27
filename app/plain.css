@@ -23,7 +23,7 @@
 .pg .auth-copy {
   margin: 0 0 10px;
   max-width: var(--measure);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--sheet-ink);
 }
@@ -32,7 +32,7 @@
   margin-bottom: 0;
 }
 .pg .pg-quiet {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .pg .cs-body a:not(.act, .next, .ghost) {
@@ -49,10 +49,37 @@
 .pg .pg-figure {
   margin: 0 0 4px;
   font-family: var(--f-fig);
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   color: var(--sheet-ink);
+}
+
+/* a few figures side by side, each under its name */
+.pg .pg-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 0 0 16px;
+}
+.pg .pg-figs dt {
+  max-width: 24ch;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+}
+.pg .pg-figs dd {
+  margin: 4px 0 0;
+  font-family: var(--f-fig);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--sheet-ink);
+}
+.pg .pg-figs > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* ── plain lines, ruled ── */
@@ -67,7 +94,7 @@
 .pg .shadow-summary > li {
   padding: 10px 0;
   border-top: 1px solid var(--rule-soft);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--sheet-ink);
 }
@@ -145,7 +172,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .pg textarea {
   min-height: 120px;
@@ -157,14 +184,14 @@
 }
 .pg input[type="file"] {
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink);
 }
 .pg label:has(> input[type="checkbox"]) {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 
 /* A button is as wide as its words, never the whole card. */
@@ -176,7 +203,7 @@
 }
 .pg .billing-action > [role="alert"],
 .pg form [role="status"] {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 
@@ -274,6 +301,24 @@
 .pg .partner-settings {
   width: auto;
 }
+.pg .partner-table-wrap .fold {
+  padding: 0 10px;
+}
+/* something waiting for a yes: what it is, and its one button at the right */
+.pg .partner-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+}
+.pg .partner-ask > p {
+  margin: 0;
+  font-size: 14px;
+}
+.pg .ph-aside .pg-acts {
+  margin-top: 0;
+  justify-content: flex-end;
+}
 @media (max-width: 719px) {
   .pg.partner-screen {
     padding: 0 14px 34px;
@@ -286,7 +331,10 @@
   margin: 6px 0 0;
   max-width: var(--measure);
   color: var(--desk-ink-2);
-  font-size: 15px;
+  font-size: 16px;
+}
+.pg .st-cols {
+  align-items: stretch;
 }
 .pg .st-rows {
   margin: 0 0 10px;
@@ -328,15 +376,11 @@
 }
 .pg .st-how {
   grid-column: 1 / -1;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .pg .st-tag {
-  display: inline-block;
-  margin-right: 6px;
-  padding: 1px 7px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-xs, 0);
+  font-weight: 600;
   color: var(--sheet-ink);
 }
 @media (max-width: 719px) {
@@ -355,5 +399,38 @@
     text-align: left;
     white-space: normal;
     padding-bottom: 8px;
+  }
+}
+/* The three plans on /billing when there is none yet: name, what it does, price. */
+.pg .pg-plans {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pg .pg-plans li {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.pg .pg-plans li:first-child {
+  border-top: 0;
+}
+.pg .pg-plans span {
+  color: var(--sheet-ink-2);
+}
+.pg .pg-plans .fig {
+  color: var(--sheet-ink);
+  text-align: right;
+}
+@media (max-width: 719px) {
+  .pg .pg-plans li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pg .pg-plans li > span:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }

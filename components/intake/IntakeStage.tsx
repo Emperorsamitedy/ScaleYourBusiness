@@ -606,7 +606,6 @@ export function IntakeStage({
   const activeSection = state?.done ? null : (question?.section ?? null);
   const activeIndex = areas.findIndex((a) => a.section === activeSection);
   const activeArea = activeIndex >= 0 ? areas[activeIndex] : undefined;
-  const channel = activeIndex >= 0 ? channelNo(activeIndex) : null;
   const previous = state ? previousQuestion(state.record.facts, question?.id ?? null) : null;
   const saving = phase !== "boot_error" && (inFlight > 0 || phase === "leaving");
 
@@ -668,7 +667,7 @@ export function IntakeStage({
         <div className="ix-left" ref={left} aria-live="polite" aria-label={t("stage.current")}>
           {phase === "boot_error" && (
             <article className="ix-q sheet ix-plain">
-              <h2 className="ix-prompt">{t("stage.bootTitle")}</h2>
+              <h1 className="ix-prompt">{t("stage.bootTitle")}</h1>
               <div className="ix-actions">
                 <button type="button" className="act solid" onClick={() => void boot()}>
                   {t("stage.retry")}
@@ -714,7 +713,6 @@ export function IntakeStage({
             <QuestionCard
               key={question.id}
               question={question}
-              channel={channel}
               left={state?.again?.left ?? (activeArea ? leftInArea(activeArea) : 0)}
               previous={previous}
               leaving={phase === "leaving"}
@@ -747,7 +745,6 @@ export function IntakeStage({
             {state.area_record && (
               <RecordSheet
                 area={state.area_record}
-                channel={channel}
                 unlocks={question?.unlocks ?? []}
                 freshKey={freshKey}
                 flagged={flagged}

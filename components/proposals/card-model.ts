@@ -132,6 +132,26 @@ export function readsAsWords(line: { before: string; after: string }): boolean {
   return line.before.length + line.after.length > WORDS_OVER;
 }
 
+/** Past this many characters a summary is a paragraph, not a title. */
+export const TITLE_OVER = 110;
+
+/**
+ * Pure: a long summary as a title and the rest of it. It is cut where the
+ * writer paused (a colon, semicolon or full stop, never inside a quotation);
+ * with no such place it stays whole. The rest is printed right under it, never folded.
+ */
+export function splitSummary(summary: string): { title: string; rest: string | null } {
+  if (summary.length <= TITLE_OVER) return { title: summary, rest: null };
+  let cut = -1;
+  for (const m of summary.matchAll(/[:;.](?=\s)/g)) {
+    if (m.index > TITLE_OVER) break;
+    const head = summary.slice(0, m.index);
+    if (m.index >= 40 && head.split("“").length === head.split("”").length) cut = m.index;
+  }
+  if (cut === -1) return { title: summary, rest: null };
+  return { title: summary.slice(0, cut), rest: summary.slice(cut + 1).trim() };
+}
+
 /** The worst case: the downside's money when it has some, and its words. */
 export function worstCase(p: CardProposal, w: CardWords = ENGLISH()): string {
   const d = p.scenario.downside_case;
@@ -158,17 +178,17 @@ export function undoLine(
  */
 export function limitLines(limits: readonly CardLimit[] | null, tr: Tr = ENGLISH().tr): string[] {
   if (limits === null || limits.length === 0) {
-    return [tr("card.noLimits", { question: "13.5" })];
+    return [tr("card.noLimits")];
   }
   const and = tr("card.and");
   const auto = limits.filter((l) => l.enforcement === "auto").map((l) => `“${l.quote}”`);
   const manual = limits.filter((l) => l.enforcement === "manual").map((l) => `“${l.quote}”`);
   const lines: string[] = [];
   if (auto.length > 0) {
-    lines.push(tr("card.checked", { limits: auto.join(` ${and} `), count: auto.length }));
+    lines.push(tr("card.checked", { limits: auto.join(` ${and} `) }));
   }
   if (manual.length > 0) {
-    lines.push(tr("card.cantCheck", { limits: manual.join(` ${and} `), count: manual.length }));
+    lines.push(tr("card.cantCheck", { limits: manual.join(` ${and} `) }));
   }
   return lines;
 }

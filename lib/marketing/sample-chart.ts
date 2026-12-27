@@ -148,7 +148,7 @@ function series(head: Omit<ChartSeries, "days" | "weeks">, recipe: Recipe): Char
 export const SHOP_CHART: ChartSeries = series(
   {
     id: "shop",
-    title: "STORE · REVENUE",
+    title: "Store · Revenue",
     noun: "store",
     volume_label: "Orders",
     axis: { lo_minor: 90_000, hi_minor: 190_000 },
@@ -194,7 +194,7 @@ export const SHOP_CHART: ChartSeries = series(
 export const SALON_CHART: ChartSeries = series(
   {
     id: "salon",
-    title: "SALON · REVENUE",
+    title: "Salon · Revenue",
     noun: "salon",
     volume_label: "Visits",
     axis: { lo_minor: 80_000, hi_minor: 160_000 },

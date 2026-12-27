@@ -84,11 +84,6 @@ function Served({
   locale: AppLocale;
   tr: Tr;
 }) {
-  const place =
-    b.cohort.geography.kind === "country"
-      ? placeWords([b.cohort.geography.code], locale)
-      : placeWords(b.cohort.geography.countries, locale);
-  const band = b.cohort.band === "any" ? tr("band.any") : bandWords(b.cohort.band, locale, tr);
   const list = new Intl.ListFormat([locale], { type: "conjunction" });
   const strip = b.own ? peerStrip(b.p25, b.p75, b.own.value) : null;
   return (
@@ -122,23 +117,32 @@ function Served({
           })}
         </p>
       )}
-      <p className="bm-note">
-        {tr("cohort", {
-          count: String(b.cohort.businesses),
-          nace: tr("nace", { code: b.cohort.nace }),
-          place,
-          band,
-          month: monthWords(b.cohort.month, locale),
-        })}
-        {b.cohort.widened.length > 0 && (
-          <>
-            {" "}
-            {tr("widened", { list: list.format(b.cohort.widened.map((w) => tr(`widen.${w}`))) })}
-          </>
-        )}
-      </p>
     </li>
   );
+}
+
+/** Who one figure is compared with: how many, what kind, where, what size and when. */
+function cohortWords(
+  b: Extract<PeerBenchmark, { status: "served" }>,
+  locale: AppLocale,
+  tr: Tr,
+): string {
+  const place =
+    b.cohort.geography.kind === "country"
+      ? placeWords([b.cohort.geography.code], locale)
+      : placeWords(b.cohort.geography.countries, locale);
+  const band = b.cohort.band === "any" ? tr("band.any") : bandWords(b.cohort.band, locale, tr);
+  const list = new Intl.ListFormat([locale], { type: "conjunction" });
+  const cohort = tr("cohort", {
+    count: String(b.cohort.businesses),
+    nace: tr("nace", { code: b.cohort.nace }),
+    place,
+    band,
+    month: monthWords(b.cohort.month, locale),
+  });
+  return b.cohort.widened.length === 0
+    ? cohort
+    : `${cohort} ${tr("widened", { list: list.format(b.cohort.widened.map((w) => tr(`widen.${w}`))) })}`;
 }
 
 export function PeerPanel({
@@ -175,23 +179,28 @@ export function PeerPanel({
               ))}
             </ul>
           )}
-          {short.length > 0 && (
-            <p className="bm-copy">
-              <b>{names(short.map((b) => b.metric))}</b>: {tr("notEnough")}
-            </p>
-          )}
+          {served.length === 0 && short.length > 0 && <p className="bm-copy">{tr("notYet")}</p>}
         </>
       )}
       {/* L6: where the figures come from and what is not measured yet, one press away. */}
-      {((!unplaced && served.length === 0) || unmeasured.length > 0 || month) && (
-        <Fold>
-          {!unplaced && served.length === 0 && <p className="bm-note">{tr("official")}</p>}
-          {unmeasured.length > 0 && (
-            <p className="bm-note">{tr("notMeasured", { list: names(unmeasured) })}</p>
-          )}
-          {month && <p className="bm-note">{tr("source", { month: monthWords(month, locale) })}</p>}
-        </Fold>
-      )}
+      <Fold>
+        {served.map((b) => (
+          <p key={b.metric} className="bm-note">
+            <b>{tr(`metric.${b.metric}`)}</b>: {cohortWords(b, locale, tr)}
+          </p>
+        ))}
+        {!unplaced && short.length > 0 && (
+          <p className="bm-note">
+            <b>{names(short.map((b) => b.metric))}</b>: {tr("notEnough")}
+          </p>
+        )}
+        {!unplaced && served.length === 0 && <p className="bm-note">{tr("official")}</p>}
+        {unmeasured.length > 0 && (
+          <p className="bm-note">{tr("notMeasured", { list: names(unmeasured) })}</p>
+        )}
+        {month && <p className="bm-note">{tr("source", { month: monthWords(month, locale) })}</p>}
+        <p className="bm-note">{tr("contribute.rule")}</p>
+      </Fold>
       <PeerContribute
         contributing={contributing}
         words={{

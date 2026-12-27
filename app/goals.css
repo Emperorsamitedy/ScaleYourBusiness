@@ -37,15 +37,14 @@
   line-height: 1.5;
 }
 .gl-aside .act {
-  min-height: 44px;
   border-color: var(--desk-ink);
-  background: transparent;
-  color: var(--desk-ink);
+  background: var(--desk-ink);
+  color: var(--desk);
 }
 .gl-aside .act:hover,
 .gl-aside .act:active {
-  background: var(--desk-ink);
-  color: var(--desk);
+  background: transparent;
+  color: var(--desk-ink);
 }
 .gl-aside .act:focus-visible {
   outline: 2px solid var(--desk-ink);
@@ -82,7 +81,7 @@
 }
 .gl-stats dt {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -90,7 +89,7 @@
 .gl-stats dd {
   margin: 4px 0 0;
   font-family: var(--f-fig);
-  font-size: 15.5px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--sheet-ink-2);
@@ -102,7 +101,7 @@
 .gl-per {
   margin: -8px 0 12px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 
@@ -151,7 +150,7 @@
 }
 .gl-svg .today-label {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   fill: var(--sheet-ink-2);
 }
 .gl-svg .path {
@@ -201,7 +200,7 @@
 }
 .gl-svg .tag-text {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   fill: #fff;
 }
 .gl-svg .axis-text {
@@ -223,7 +222,7 @@
   align-items: flex-start;
   gap: var(--s-5);
   font-family: var(--f-prose);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--sheet-ink);
 }
@@ -235,7 +234,7 @@
 .gl-foot a {
   flex: none;
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink);
@@ -251,7 +250,7 @@
 .gl-review h3 {
   margin: 0 0 6px;
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -281,7 +280,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   border-radius: var(--r-s, 0);
 }
 .gl-form select:focus-visible,
@@ -291,7 +290,7 @@
 }
 .gl-form .gl-word {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .gl-form .act {
@@ -306,7 +305,7 @@
 .gl-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .gl-wait {
@@ -373,7 +372,7 @@
 }
 .gl-state {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 650;
 }
 .gl-state.ok {
@@ -401,14 +400,14 @@
 }
 .gl-body .gl-stats dt {
   font-family: var(--f-ui, inherit);
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
 }
 .gl-body .gl-stats dd {
   margin: 0;
   font-family: var(--f-ui, inherit);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 650;
   color: var(--sheet-ink);
 }
@@ -460,7 +459,7 @@
 .gl-body .gl-per {
   margin: 12px 0 0;
   font-family: var(--f-ui, inherit);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 /* the line */
@@ -504,7 +503,7 @@
 }
 .gl-tag-text {
   fill: var(--sheet-ink);
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .gl-tag-text.now {
@@ -518,7 +517,7 @@
 .gl-set text,
 .gl-tick {
   fill: var(--sheet-ink-2);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .gl-axis {
   stroke: var(--rule);
@@ -531,7 +530,7 @@
 }
 .gl-card .gl-foot a {
   font-family: var(--f-ui, inherit);
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -545,7 +544,7 @@
 }
 @media (max-width: 719px) {
   .gl-body .gl-stats dd {
-    font-size: 18px;
+    font-size: 20px;
   }
   .gl-ends {
     flex-direction: column;

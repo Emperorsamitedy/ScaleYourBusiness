@@ -1,9 +1,9 @@
 "use client";
 
-// The question panel (owner design intake-v2): a dark header band naming
-// the bank id, the channel and the area, with how many questions are left
-// there; then a paper body on faint graph paper with the bank id as an
-// outlined watermark.
+// The question panel (owner design intake-v2): how many questions are left
+// in this part, then the question on plain paper. The bar above the page
+// names the part, so the card says it only when an answer from another part
+// is opened to change. A bank id is never printed.
 //
 // Inside, top to bottom, each piece only when the data holds it:
 //   ALREADY MEASURED · <provider>  the connector measurement on record for
@@ -11,7 +11,7 @@
 //   THE MISSING PIECE              beside it, when that measurement sits
 //                                  beneath this question's field and the
 //                                  question is still open for the rest
-//   the prompt                     the sheet's one Zilla heading — no
+//   the prompt                     the page's one heading — no
 //                                  marker highlight: the bank marks no
 //                                  emphasis, and guessing one would put
 //                                  words in its mouth
@@ -26,7 +26,7 @@
 //                                  distinct from a skip (rule 5)
 //   NONE                           beside it on a list where having nothing is
 //                                  a real answer (the bank's allow_none)
-//   Back Q <prev> · Skip for now · Next
+//   Back · Skip for now · Next
 //
 // The design's WORTH KNOWING box ("every €1 here moves your margin by
 // €134") is not drawn: no sensitivity figure exists in the data.
@@ -80,8 +80,8 @@ import { useIntakeWords } from "./words";
 
 interface QuestionCardProps {
   question: IntakeQuestion;
-  /** "03": the channel number of the question's area on the bank. */
-  channel: string | null;
+  /** The number of the question's part, on an answer opened to change: the bar above names another. */
+  channel?: string | null;
   /** Questions left in this area, this one included. */
   left: number;
   /** The question "← Q …" reopens, when there is one. */
@@ -151,7 +151,7 @@ function MoneyRuler({ question }: { question: IntakeQuestion }) {
 
 export function QuestionCard({
   question,
-  channel,
+  channel = null,
   left,
   previous,
   leaving,
@@ -569,24 +569,23 @@ export function QuestionCard({
       aria-labelledby={labelId}
       hidden={idle}
     >
-      <header className="ix-q-band">
-        <span className="ix-cap">
-          {t.rich("ref", { id: bankId(question), fig })}
-          {channel && <> · {t.rich("channel", { channel, fig })}</>} ·{" "}
-          {areaName(question.section, tr)}
-        </span>
-        {left > 0 && (
-          <span className="ix-cap ix-q-left">
-            {t.rich("left", { left, minutes: minutesFor(left), fig })}
-          </span>
-        )}
-      </header>
+      {(onKeep || left > 0) && (
+        <header className="ix-q-band">
+          {onKeep && (
+            <span className="ix-cap">
+              {channel && <>{t.rich("channel", { channel, fig })} · </>}
+              {areaName(question.section, tr)}
+            </span>
+          )}
+          {left > 0 && (
+            <span className="ix-cap ix-q-left">
+              {t.rich("left", { left, minutes: minutesFor(left), fig })}
+            </span>
+          )}
+        </header>
+      )}
 
       <div className="ix-q-body">
-        <span className="ix-watermark" aria-hidden="true">
-          {bankId(question)}
-        </span>
-
         {read && readValue && (
           <div className="ix-insets">
             <div className="ix-measured">
@@ -618,9 +617,9 @@ export function QuestionCard({
           more={<WhereToLook question={question} />}
           className="ix-ask"
         >
-          <h2 className="ix-prompt" id={labelId}>
+          <h1 className="ix-prompt" id={labelId}>
             {question.prompt}
-          </h2>
+          </h1>
         </Explain>
 
         {!inLastRow && field && <div className="ix-field">{field}</div>}
@@ -636,6 +635,7 @@ export function QuestionCard({
         {type === "money" && <MoneyRuler question={question} />}
         {(lastRows.length > 0 || inLastRow) && (
           <div className={inLastRow || lastRows.length > 1 ? "ix-q-last" : "ix-q-last solo"}>
+            {inLastRow && field}
             {lastRows.map((row, i) => (
               <OptionRow
                 key={row.id}
@@ -646,7 +646,6 @@ export function QuestionCard({
                 disabled={leaving || (row === noneRow && entityValid)}
               />
             ))}
-            {inLastRow && field}
           </div>
         )}
 
@@ -671,8 +670,7 @@ export function QuestionCard({
                 onClick={() => onBack(previous)}
                 title={t("backTitle")}
               >
-                {t("back")}{" "}
-                <span className="ix-nav-ref">{t.rich("ref", { id: previous, fig })}</span>
+                {t("back")}
               </button>
             )}
             {onKeep ? (

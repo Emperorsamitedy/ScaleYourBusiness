@@ -48,7 +48,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink);
 }
 .tm-legend li {
@@ -87,7 +87,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   text-transform: var(--caps, uppercase);
   letter-spacing: var(--caps-ls, 0.06em);
   cursor: pointer;
@@ -165,7 +165,7 @@
   display: block;
   white-space: normal;
   line-height: 1.25;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--sheet-ink-2);
 }
@@ -191,13 +191,13 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--s-4);
-  font-size: 15px;
+  font-size: 16px;
 }
 .tm-read-sub,
 .tm-season {
   margin: 6px 0 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
 }
@@ -213,7 +213,7 @@
 }
 .tm-assumed li {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .tm-roles li {
@@ -248,7 +248,7 @@
 .tm-list-head {
   margin: 0 0 6px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -266,7 +266,7 @@
 .tm-inset h2 {
   margin: 0 0 8px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -279,7 +279,10 @@
 .tm-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
+}
+.tm-go {
+  margin-top: 14px;
 }
 .tm-wait {
   padding-top: 22px;
@@ -302,7 +305,7 @@
   }
   .tm-week td {
     height: 34px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .tm-week thead th:first-child {
     width: 104px;

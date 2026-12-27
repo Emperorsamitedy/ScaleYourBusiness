@@ -31,13 +31,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import type {
-  CoverBlock,
-  CoverItemView,
-  PoBlock,
-  StockItemView,
-  StockView,
-} from "../../app/api/stock/route";
+import type { CoverBlock, CoverItemView, PoBlock, StockView } from "../../app/api/stock/route";
 import { dayMonth, dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import { holidaysInStretch } from "../../lib/signals/view";
 import { holidaySource, leadHolidayLine } from "../signals/holiday-words";
@@ -64,6 +58,7 @@ import {
   statusTone,
   statusWord,
 } from "./stock-view";
+import { Retry } from "../sheet/Retry";
 
 /** The columns the stock-file importer reads (lib/stock/import.ts): its own English header words. */
 const IMPORT_COLUMNS = "item or SKU, on hand, unit cost, price, last sold date, units sold";
@@ -77,68 +72,23 @@ function useStockWords(): StockWords {
 
 const pct = (share: number) => `${(share * 100).toFixed(2)}%`;
 
-function Frame({
-  title,
-  lede,
-  children,
-}: {
-  title: ReactNode;
-  lede?: ReactNode;
-  children?: ReactNode;
-}) {
+function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <main className="screen st-screen">
-      <PageHead title={title}>{lede && <p className="st-lede">{lede}</p>}</PageHead>
+      <PageHead title={title} />
       {children}
     </main>
   );
 }
 
-/** The line under the title: why order now, what is already out, what is tied up. */
-function ledeOf(view: StockView, { tr, locale }: StockWords): string {
-  const items = view.cover?.items ?? [];
-  const first = items.find((i) => i.warning !== null);
-  const lines: string[] = [];
-  if (first) {
-    lines.push(
-      first.lead.supplier
-        ? tr("plain.ledeOrder", { supplier: first.lead.supplier, days: first.lead.days })
-        : tr("plain.ledeOrderAny", { days: first.lead.days }),
-    );
-  }
-  const out = items.filter((i) => i.flag === "SOLD OUT").map((i) => i.name);
-  if (out.length > 0) {
-    lines.push(tr("plain.ledeSoldOut", { count: out.length, names: out.join(", ") }));
-  }
-  const slow = view.slow ?? [];
-  const tied = (view.totals ?? []).filter((t) => t.cash_tied_minor > 0);
-  if (slow.length > 0 && tied.length > 0) {
-    lines.push(
-      tr("plain.ledeTied", {
-        amount: tied.map((t) => moneyText(t.cash_tied_minor, t.currency, locale)).join(" + "),
-        count: slow.length,
-      }),
-    );
-  }
-  return lines.join(" ");
-}
-
 /* ── Order now ── */
 
-function OrderItem({
-  item,
-  view,
-  windowDays,
-}: {
-  item: CoverItemView;
-  view: StockView;
-  windowDays: number;
-}) {
+/** One item running low: its four figures, and what is wrong in one line. */
+function OrderItem({ item, view }: { item: CoverItemView; view: StockView }) {
   const words = useStockWords();
   const { tr, locale } = words;
   const signals = useTr("signals");
   const d = lastsDays(item, view.today);
-  const today = d === null || (d.low === 0 && (d.high ?? 0) === 0);
   const late = d === null || item.lead.days > d.low;
   const holidays = view.today
     ? leadHolidayLine(
@@ -148,40 +98,29 @@ function OrderItem({
       )
     : null;
   const note = item.reorder?.proposal ? statusWord(item.reorder.proposal, tr) : null;
+  const figures: { label: string; value: string }[] = [
+    { label: tr("lasts.colStock"), value: num(item.on_hand, 0, locale) },
+    ...(item.per_day === null
+      ? []
+      : [{ label: tr("order.perDay"), value: paceText(item.per_day, locale) }]),
+    { label: tr("lasts.colLasts"), value: lastsWords(item, view.today, words) },
+    { label: tr("col.delivery"), value: tr("order.days", { days: item.lead.days }) },
+  ];
   return (
     <div className="st-oi">
       <p className="st-oi-name">
         {item.name}
         {note && <span className={`word ${note.tone}`}>{note.word}</span>}
       </p>
-      {item.sold_recent !== null && item.per_day !== null && (
-        <p>
-          {tr("order.pace", {
-            onHand: item.on_hand,
-            day: dayMonth(item.as_of, locale),
-            perDay: paceText(item.per_day, locale),
-            sold: item.sold_recent,
-            window: windowDays,
-          })}{" "}
-          {today
-            ? tr("order.runsToday")
-            : d && d.high !== null && d.high !== d.low
-              ? tr("order.runsRange", {
-                  low: num(d.low, 0, locale),
-                  high: num(d.high, 0, locale),
-                })
-              : tr("order.runsIn", { count: d?.low ?? 0 })}
-        </p>
-      )}
-      <p>
-        {item.lead.supplier
-          ? tr(late ? "order.late" : "order.inTime", {
-              supplier: item.lead.supplier,
-              days: item.lead.days,
-            })
-          : tr(late ? "order.lateAny" : "order.inTimeAny", { days: item.lead.days })}
-        {item.boosted && <> {tr("order.boosted")}</>}
-      </p>
+      <dl className="st-figs">
+        {figures.map((x) => (
+          <div key={x.label}>
+            <dt>{x.label}</dt>
+            <dd>{x.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {late && <p className="st-late">{tr("order.late")}</p>}
       {holidays !== null && <p className="st-why">{holidays}</p>}
     </div>
   );
@@ -219,21 +158,21 @@ function OrderCard({
   const sources = (view.sources ?? []).filter((s) => s.as_of !== null);
   if (warned.length === 0 && soldOut.length === 0 && (po?.orders.length ?? 0) === 0) return null;
   return (
-    <SheetCard className="st-card" title={tr("order.title")}>
-      {sources.length > 0 && (
-        <p className="st-src-line">
-          {tr("order.src", {
-            source: sources.map((s) => s.label).join(", "),
-            day: dayMonth(sources[0]!.as_of!, locale),
-          })}
-        </p>
-      )}
+    <SheetCard
+      className="st-card"
+      title={tr("order.title")}
+      meta={
+        sources.length > 0
+          ? `${sources.map((s) => s.label).join(", ")} · ${dayMonth(sources[0]!.as_of!, locale)}`
+          : undefined
+      }
+    >
       {po?.held && <p className="st-copy">{po.held}</p>}
       {warned.length > 0 && (
         <div className={(po?.drafts.length ?? 0) > 0 ? "st-order" : undefined}>
           <div>
             {warned.map((i) => (
-              <OrderItem key={i.key} item={i} view={view} windowDays={cover.window_days} />
+              <OrderItem key={i.key} item={i} view={view} />
             ))}
             {soldOut.map((i) => (
               <p key={i.key} className="st-also">
@@ -315,7 +254,6 @@ function LastsCard({ view, cover }: { view: StockView; cover: CoverBlock }) {
   const leads = [...new Set(cover.items.map((i) => i.lead.days))];
   return (
     <SheetCard className="st-card" title={tr("lasts.title")}>
-      <p className="st-src-line">{tr("lasts.src")}</p>
       <table className="st-lasts">
         <thead>
           <tr>
@@ -391,6 +329,13 @@ function LastsCard({ view, cover }: { view: StockView; cover: CoverBlock }) {
 
 /* ── Not selling ── */
 
+/** The window the slow items' sales are counted over. */
+const SOLD_DAYS = 90;
+
+/** An item read for less than the window has no count: how long nothing sold is what is known. */
+const unsoldDays = (s: NonNullable<StockView["slow"]>[number]): number | null =>
+  s.no_sale_for_at_least ?? (s.days_of_cover === null ? s.days_since_sale : null);
+
 /** Money in whole units: the ways are estimates, and cents would claim a precision they lack. */
 function money(minor: number, currency: string | null, locale: StockWords["locale"]): string {
   return currency === null
@@ -417,17 +362,6 @@ function SlowCard({
   const lead = slow[0];
   if (!lead) return null;
   const blocked = lead.options.find((o) => o.proposal?.status === "blocked");
-  const line = (s: StockItemView) =>
-    s.days_of_cover !== null && s.sold[90] !== null
-      ? tr("slow.lineSlow", {
-          onHand: s.on_hand,
-          sold: s.sold[90],
-          months: Math.max(1, Math.round(s.days_of_cover / 30)),
-        })
-      : tr("slow.lineStuck", {
-          onHand: s.on_hand,
-          days: s.no_sale_for_at_least ?? s.days_since_sale ?? 0,
-        });
   return (
     <SheetCard
       className="st-card"
@@ -440,21 +374,45 @@ function SlowCard({
             })
       }
     >
-      <p className="st-src-line">{tr("slow.plainSrc")}</p>
-      <div className="st-tiles">
-        {slow.map((s) => (
-          <div key={s.key} className="st-tile">
-            <p className="st-tile-name">{s.name}</p>
-            <p>{line(s)}</p>
-            <p className="st-tile-fig">
-              {s.cash_tied_minor === null
-                ? tr("view.unknown")
-                : money(s.cash_tied_minor, s.currency, locale)}
-              {s.cost_basis === "stated" && <span className="st-src">{tr("yourCost")}</span>}
-            </p>
-          </div>
-        ))}
-      </div>
+      <table className="st-ways">
+        <thead>
+          <tr>
+            <th scope="col">{tr("col.item")}</th>
+            <th scope="col" className="num">
+              {tr("lasts.colStock")}
+            </th>
+            <th scope="col" className="num">
+              {tr("lasts.colSold", { days: SOLD_DAYS })}
+            </th>
+            <th scope="col" className="num">
+              {tr("col.cashTied")}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {slow.map((s) => (
+            <tr key={s.key}>
+              <th scope="row">{s.name}</th>
+              <td className="num" data-label={tr("lasts.colStock")}>
+                {num(s.on_hand, 0, locale)}
+              </td>
+              <td className="num" data-label={tr("lasts.colSold", { days: SOLD_DAYS })}>
+                {s.sold[SOLD_DAYS] !== null
+                  ? num(s.sold[SOLD_DAYS], 0, locale)
+                  : unsoldDays(s) !== null
+                    ? tr("slow.noneIn", { days: unsoldDays(s) ?? 0 })
+                    : tr("view.unknown")}
+              </td>
+              <td className="num st-keep" data-label={tr("col.cashTied")}>
+                {s.cash_tied_minor === null
+                  ? tr("view.unknown")
+                  : money(s.cash_tied_minor, s.currency, locale)}
+                {s.cost_basis === "stated" && <span className="st-src">{tr("yourCost")}</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <h3 className="st-h3">{tr("ways.title", { name: lead.name })}</h3>
       <table className="st-ways">
         <thead>
@@ -520,7 +478,6 @@ function SlowCard({
           </p>
         ) : null;
       })}
-      <p className="st-why">{tr("ways.yourself")}</p>
       {blocked && (
         <p className="st-copy">
           {tr("ranking.blocked", {
@@ -564,14 +521,29 @@ function HowFold({ view }: { view: StockView }) {
   const th = view.thresholds;
   const svm = statedVsMeasured(view, sentences);
   const outside = cover?.outside ?? null;
+  const sources = (view.sources ?? []).filter((s) => s.as_of !== null);
   const anyHoliday =
     !!view.today &&
     (cover?.items ?? []).some(
       (i) => holidaysInStretch(outside, view.today!, i.lead.days).length > 0,
     );
   return (
-    <Fold className="st-how" summary={tr("plain.how")}>
+    <Fold className="st-how">
       <ul className="st-list">
+        {sources.length > 0 && (
+          <li>
+            {tr("plain.read", {
+              sources: sources
+                .map((s) => `${s.label} ${s.as_of ? dayMonthYear(s.as_of, locale) : ""}`.trim())
+                .join(", "),
+            })}{" "}
+            {cover &&
+              tr("order.src", {
+                source: sources.map((s) => s.label).join(", "),
+                day: dayMonth(sources[0]!.as_of!, locale),
+              })}
+          </li>
+        )}
         {cover && (
           <>
             <li>
@@ -624,6 +596,11 @@ function HowFold({ view }: { view: StockView }) {
               .join(" ")}
           </li>
         ))}
+        {(view.slow ?? []).length > 0 && (
+          <li>
+            {tr("slow.plainSrc")} {tr("ways.yourself")}
+          </li>
+        )}
         {svm && <li>{svm}</li>}
       </ul>
       {view.history && <StockHistoryChart model={view.history} />}
@@ -686,11 +663,7 @@ function ImportCard({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <SheetCard
-      label={tr("import.label")}
-      title={tr("import.title")}
-      foot={tr("import.foot", { columns: IMPORT_COLUMNS })}
-    >
+    <SheetCard title={tr("import.title")} foot={tr("import.foot", { columns: IMPORT_COLUMNS })}>
       <div className="st-form">
         <label className="st-field st-wide">
           <span className="label">{tr("import.paste")}</span>
@@ -839,6 +812,7 @@ export function StockScreen() {
     return (
       <Frame title={tr("failedTitle")}>
         <p className="st-wait">{tr("failedBody")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -861,7 +835,7 @@ export function StockScreen() {
   const cover = view.cover && view.cover.items.length > 0 ? view.cover : null;
 
   return (
-    <Frame title={plainTitle(view, words, sentences)} lede={ledeOf(view, words) || undefined}>
+    <Frame title={plainTitle(view, words, sentences)}>
       {cover && (
         <OrderCard
           view={view}
@@ -890,18 +864,13 @@ export function StockScreen() {
             {sources.length === 0
               ? tr("slow.connect")
               : tr("slow.allSelling", { stuckDays, slowDays })}{" "}
-            {sources.length === 0 && <Link href="/connections">{tr("slow.connections")}</Link>}
           </p>
+          {sources.length === 0 && (
+            <Link className="act solid st-empty-go" href="/connections">
+              {tr("slow.connections")}
+            </Link>
+          )}
         </SheetCard>
-      )}
-      {sources.length > 0 && (
-        <p className="st-read">
-          {tr("plain.read", {
-            sources: sources
-              .map((s) => `${s.label} ${s.as_of ? dayMonthYear(s.as_of, locale) : ""}`.trim())
-              .join(", "),
-          })}
-        </p>
       )}
       <HowFold view={view} />
       <Fold className="st-how" summary={tr("plain.importFold")}>

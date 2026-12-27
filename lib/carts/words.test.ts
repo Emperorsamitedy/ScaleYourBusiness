@@ -81,9 +81,7 @@ describe("carts sentences", () => {
     const en = { tr: englishTr("cartsWords"), locale: "en" as const };
     expect(cartsHeadline(view, en)).toBe(cartsHeadline(view));
     expect(windowLine(measured, en)).toBe(windowLine(measured));
-    expect(cartsHeadline(view)).toBe(
-      "€1,234 was left in carts in the last 30 days; 9 of the 41 shoppers can be emailed.",
-    );
+    expect(cartsHeadline(view)).toBe("€1,234 left in carts in 30 days");
     expect(windowLine(measured)).toMatch(/^29 Sept? to 28 Oct: 1,247 checkouts started, 41 left/);
     expect(ruleOfThumb()).toEqual({ label: WIN_BACK.label, statement: WIN_BACK.statement });
   });

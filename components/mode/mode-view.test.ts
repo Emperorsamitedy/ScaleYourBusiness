@@ -14,10 +14,8 @@ const watching: ModeDecision = {
 
 describe("mode view", () => {
   it("says how Lex starts here, in weeks", () => {
-    expect(title(watching)).toBe("Lex watches for 4 weeks before suggesting anything");
-    expect(title({ ...watching, watch_weeks: 1 })).toBe(
-      "Lex watches for 1 week before suggesting anything",
-    );
+    expect(title(watching)).toBe("Lex watches first, for 4 weeks");
+    expect(title({ ...watching, watch_weeks: 1 })).toBe("Lex watches first, for 1 week");
   });
 
   it("an instant decision suggests from the first read", () => {

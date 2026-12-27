@@ -3,9 +3,10 @@
 // Ask Lex — the conversation (step 46a + P3-36; the owner's chat design,
 // 2026-10-17; the assistant named 2026-11-17). The only owner-initiated
 // surface in the product (conversation-channel §7): everything else the
-// system starts. One paper sheet holds the thread, titled with the owner's
-// latest question, and the composer; a side sheet lists the owner's
-// earlier questions. A request only ever becomes a proposal — nothing runs
+// system starts. One paper sheet holds the thread and the composer; a side
+// sheet lists the owner's earlier questions. The title names the page: the
+// latest question stands in the thread, so it isn't said a second time
+// above it (specs/screen-criteria-v1.md, 1 and 4). A request only ever becomes a proposal — nothing runs
 // on phrasing — and that proposal is answered right under the reply
 // (InPlaceDecision.tsx): two equal answers, a reason on decline, recorded
 // with the signed-in name like any other.
@@ -37,13 +38,14 @@ import { useMessages } from "next-intl";
 import { businessNoun } from "../../lib/core/business-noun";
 import { knowsNothing } from "../home/next-steps";
 import { useTr } from "../sheet/useTr";
+import { Skeleton } from "../ui/Skeleton";
 import { ChatBusy, ChatTurn } from "./ChatTurn";
 import { Composer } from "./Composer";
 import { InPlaceDecision } from "./InPlaceDecision";
 import { InterviewOffer } from "./InterviewOffer";
 import { LexInterview } from "./LexInterview";
 import { TryAgain } from "./TryAgain";
-import { earlierQuestions, latestQuestion } from "./chat-view";
+import { earlierQuestions } from "./chat-view";
 import type { Turn } from "./chat-view";
 import { asksForInterview } from "./interview-model";
 import type { InterviewStart } from "./interview-model";
@@ -64,7 +66,6 @@ export function chipQuestions(messages: unknown): string[] {
 export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
   const chat = useChat();
   const { state } = chat;
-  const [business, setBusiness] = useState<string | null>(null);
   // "your salon", "your gym" — from the business_type answer; "your business" until known.
   const [englishNoun, setNoun] = useState(businessNoun(null));
   // How many facts the business has told; null until the menu's read answers.
@@ -80,6 +81,7 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
   );
   const interviewing = interview !== null;
   const { tr, locale } = useTr("chat");
+  const { tr: home } = useTr("home");
   const chips = chipQuestions(useMessages());
   // English's noun table ("your salon"); other languages say "your business".
   const noun = locale === "en" ? englishNoun : tr("yourBusiness");
@@ -98,23 +100,21 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
   }, [ready]);
 
   useEffect(() => {
-    // The business's name and type, as the menu reads them; absent stays absent.
+    // The business's type and its facts, as the menu reads them; absent stays absent.
     void fetch("/api/nav")
       .then((r) =>
         r.ok
           ? (r.json() as Promise<{
-              business: string | null;
               business_type?: string | null;
               facts?: number;
             }>)
           : null,
       )
       .then((j) => {
-        setBusiness(j?.business ?? null);
         setNoun(businessNoun(j?.business_type));
         setFacts(typeof j?.facts === "number" ? j.facts : null);
       })
-      .catch(() => setBusiness(null));
+      .catch(() => {});
   }, []);
 
   // Follow the thread as it grows, not on every keystroke.
@@ -122,12 +122,22 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
     if (turnCount > 0) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turnCount, busy]);
 
-  const kicker = tr("kicker", { about: business ?? noun });
-
   if (state.phase === "loading") {
     return (
       <main className="screen ak-screen">
-        <p className="ak-wait">{tr("loading")}</p>
+        <div className="ak-layout">
+          <section className="cs ak-sheet" aria-busy="true">
+            <header className="cs-head">
+              <h1 className="cs-title ak-title">{home("ask.label")}</h1>
+            </header>
+            <div className="cs-body">
+              <p className="sr-only" role="status">
+                {tr("loading")}
+              </p>
+              <Skeleton lines={6} />
+            </div>
+          </section>
+        </div>
       </main>
     );
   }
@@ -137,21 +147,20 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
         <div className="ak-layout">
           <section className="cs ak-sheet">
             <header className="cs-head">
-              <div>
-                <p className="cs-label">{kicker}</p>
-                <h1 className="cs-title ak-title">
-                  {state.phase === "signedout" ? tr("signedOut.title") : tr("error.title")}
-                </h1>
-              </div>
+              <h1 className="cs-title ak-title">
+                {state.phase === "signedout" ? tr("signedOut.title") : tr("error.title")}
+              </h1>
             </header>
             <div className="cs-body">
-              <p className="ak-copy">
-                {state.phase === "signedout" ? tr("signedOut.copy") : tr("error.copy")}
-              </p>
-              {state.phase === "signedout" && (
-                <Link className="next" href="/start">
-                  {tr("signedOut.begin")}
+              {state.phase === "signedout" && <p className="ak-copy">{tr("signedOut.copy")}</p>}
+              {state.phase === "signedout" ? (
+                <Link className="next" href="/login?next=%2Fchat">
+                  {tr("signedOut.signIn")}
                 </Link>
+              ) : (
+                <button type="button" className="next" onClick={() => void chat.reload()}>
+                  {tr("retry")}
+                </button>
               )}
             </div>
           </section>
@@ -162,13 +171,7 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
 
   const s = state;
   const now = Date.now();
-  const question = latestQuestion(s.turns);
   const earlier = earlierQuestions(s.turns);
-
-  const newQuestion = () => {
-    chat.setDraft("");
-    inputRef.current?.focus();
-  };
 
   const startInterview = () => setInterview({ from: s.turns.length, ask: null, again: null });
   const from = interview ? (interview.from ?? s.turns.length) : s.turns.length;
@@ -196,17 +199,9 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
       <div className={`ak-layout${earlier.length > 0 ? " with-side" : ""}`}>
         <section className="cs ak-sheet" aria-labelledby="ak-title">
           <header className="cs-head">
-            <div>
-              <p className="cs-label">{kicker}</p>
-              <h1 className="cs-title ak-title" id="ak-title">
-                {question ?? tr("titleEmpty")}
-              </h1>
-            </div>
-            {question !== null && (
-              <button type="button" className="ak-new" onClick={newQuestion}>
-                {tr("newQuestion")}
-              </button>
-            )}
+            <h1 className="cs-title ak-title" id="ak-title">
+              {s.turns.length === 0 && !interviewing ? tr("titleEmpty") : home("ask.label")}
+            </h1>
           </header>
 
           <div className="ak-thread" aria-live="polite">

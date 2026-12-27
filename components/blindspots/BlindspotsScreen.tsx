@@ -20,12 +20,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { dayMonth } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
+import { Retry } from "../sheet/Retry";
 
 interface Demand {
   support_asked: number;
@@ -69,8 +71,6 @@ interface View {
 
 /** How the site re-check works (app/api/blindspots: RECHECK_DAYS). */
 const RECHECK_DAYS = 30;
-/** The window the demand is counted over (app/api/blindspots). */
-const WINDOW_DAYS = 90;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -86,14 +86,20 @@ export function asked(d: Demand): number {
   return d.support_asked + d.support_unanswered + d.site_searches;
 }
 
-/** Where one came up, said plainly: "Searched 123 times on your site · Asked 4 times in your support chat". */
+/** Where one came up: "Your site's search box", or each place with its count when there are several. */
 function cameUp(b: Blindspot, tr: Tr): string {
   const d = b.demand;
   const parts: string[] = [];
-  if (d.site_searches > 0) parts.push(tr("row.searched", { count: d.site_searches }));
-  const support = d.support_asked + d.support_unanswered;
-  if (support > 0) parts.push(tr("row.asked", { count: support }));
-  if (d.google_impressions > 0) parts.push(tr("row.google", { count: d.google_impressions }));
+  const seen = [d.site_searches, d.support_asked + d.support_unanswered, d.google_impressions];
+  // One place only: its name, since the row's own figure already says how many times.
+  if (seen.filter((n) => n > 0).length === 1 && d.google_impressions === 0) {
+    parts.push(tr(d.site_searches > 0 ? "looked.search" : "looked.support"));
+  } else {
+    if (d.site_searches > 0) parts.push(tr("row.searched", { count: d.site_searches }));
+    const support = d.support_asked + d.support_unanswered;
+    if (support > 0) parts.push(tr("row.asked", { count: support }));
+    if (d.google_impressions > 0) parts.push(tr("row.google", { count: d.google_impressions }));
+  }
   if (b.competitors_showing > 0)
     parts.push(
       tr("row.competitors", { showing: b.competitors_showing, checked: b.competitors_checked }),
@@ -112,48 +118,43 @@ function headline(view: View, tr: Tr): string {
   return tr("head.things", { count: n });
 }
 
-function MissingList({ list }: { list: Blindspot[] }) {
-  const { tr } = useTr("blindspots");
+/** What isn't there, how often it was asked for, and how one leaves the list. */
+function MissingList({ list, window }: { list: Blindspot[]; window: View["window"] }) {
+  const { tr, locale } = useTr("blindspots");
   const max = Math.max(1, ...list.map((b) => asked(b.demand)));
   return (
-    <ul className="bs-rows">
-      {list.map((b) => {
-        const times = asked(b.demand);
-        return (
-          <li key={b.code}>
-            <span className="bs-what">
-              <b>{b.label}</b>
-              <span>{cameUp(b, tr)}</span>
-            </span>
-            <span className="bs-bar" aria-hidden="true">
-              <span style={{ width: `${Math.round((times / max) * 100)}%` }} />
-            </span>
-            <span className="word alarm bs-miss">{tr("row.missing")}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function HowToFix() {
-  const { tr } = useTr("blindspots");
-  return (
     <SheetCard
-      title={tr("fix.title")}
+      title={tr("list.plainTitle")}
+      meta={tr("row.window", {
+        from: dayText(window.from, locale),
+        to: dayText(window.to, locale),
+      })}
       foot={
-        <span className="bs-foot-row">
-          <Link className="act" href="/site">
-            {tr("fix.link")}
-          </Link>
-        </span>
+        <Fold>
+          <p>
+            {tr("fix.add")} {tr("fix.website")}
+          </p>
+          <p>{tr("fix.recheck", { count: RECHECK_DAYS })}</p>
+        </Fold>
       }
     >
-      <ol className="bs-steps">
-        <li>{tr("fix.add")}</li>
-        <li>{tr("fix.website")}</li>
-        <li>{tr("fix.recheck", { count: RECHECK_DAYS })}</li>
-      </ol>
+      <ul className="bs-rows">
+        {list.map((b) => {
+          const times = asked(b.demand);
+          return (
+            <li key={b.code}>
+              <span className="bs-what">
+                <b>{b.label}</b>
+                <span>{cameUp(b, tr)}</span>
+              </span>
+              <span className="bs-bar" aria-hidden="true">
+                <span style={{ width: `${Math.round((times / max) * 100)}%` }} />
+              </span>
+              <span className="bs-times">{times > 0 ? tr("row.times", { count: times }) : ""}</span>
+            </li>
+          );
+        })}
+      </ul>
     </SheetCard>
   );
 }
@@ -161,7 +162,6 @@ function HowToFix() {
 /** Each place the counts could come from: read, or what it needs. */
 function WhereLooked({ view, looked }: { view: View; looked: Looked }) {
   const { tr, locale } = useTr("blindspots");
-  const t = useTranslations("blindspots");
   const read = <span className="word ok">{tr("looked.read")}</span>;
   const connect = (
     <Link href="/connections" className="bs-need">
@@ -195,12 +195,7 @@ function WhereLooked({ view, looked }: { view: View; looked: Looked }) {
     },
     {
       key: "google",
-      what: (
-        <>
-          {tr("looked.google")}
-          {looked.google && <small>{tr("looked.googleHides")}</small>}
-        </>
-      ),
+      what: tr("looked.google"),
       state: looked.google ? read : connect,
     },
     {
@@ -219,7 +214,16 @@ function WhereLooked({ view, looked }: { view: View; looked: Looked }) {
     },
   ];
   return (
-    <SheetCard title={t("looked.title")}>
+    <SheetCard
+      title={tr("looked.title")}
+      foot={
+        looked.google ? (
+          <Fold>
+            <p>{tr("looked.googleHides")}</p>
+          </Fold>
+        ) : undefined
+      }
+    >
       <ul className="bs-looked">
         {rows.map((r) => (
           <li key={r.key}>
@@ -234,16 +238,16 @@ function WhereLooked({ view, looked }: { view: View; looked: Looked }) {
 
 function Frame({
   title,
-  lede,
+  action,
   children,
 }: {
   title: ReactNode;
-  lede?: ReactNode;
+  action?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <main className="screen bs-screen">
-      <PageHead title={title}>{lede}</PageHead>
+      <PageHead title={title} aside={action} />
       {children}
     </main>
   );
@@ -281,6 +285,7 @@ export function BlindspotsScreen() {
     return (
       <Frame title={tr("error.title")}>
         <p className="bs-wait">{tr("error.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -289,40 +294,38 @@ export function BlindspotsScreen() {
   }
 
   const list = view.blindspots;
-  const lede =
-    list.length > 0 ? (
-      <p className="bs-lede">
-        {tr("lede", {
-          days: WINDOW_DAYS,
-          from: dayText(view.window.from, locale),
-          to: dayText(view.window.to, locale),
-        })}
-      </p>
-    ) : undefined;
-
   return (
-    <Frame title={headline(view, tr)} lede={lede}>
-      {list.length > 0 ? (
-        <SheetCard title={tr("list.plainTitle")}>
-          <MissingList list={list} />
-        </SheetCard>
-      ) : (
-        <SheetCard title={view.site_checked_at ? tr("list.nothingMissing") : tr("list.nothingYet")}>
-          <p className="bs-copy">
-            {view.site_checked_at
-              ? tr("list.allThere")
-              : view.site_note_kind === "no_site"
-                ? tr("list.noSite")
-                : view.site_note
-                  ? tr("list.notReadWhy", { why: view.site_note })
-                  : tr("list.notRead")}{" "}
-            {!view.site_checked_at && <Link href="/profile">{tr("factSheet")}</Link>}
-          </p>
-        </SheetCard>
-      )}
-
-      <div className="bs-grid">
-        {list.length > 0 && <HowToFix />}
+    <Frame
+      title={headline(view, tr).replace(/[.。]$/, "")}
+      action={
+        list.length > 0 ? (
+          <span className="on-desk">
+            <Link className="act solid" href="/site">
+              {tr("fix.open")}
+            </Link>
+          </span>
+        ) : undefined
+      }
+    >
+      <div className={list.length > 0 ? "bs-main" : "bs-grid"}>
+        {list.length > 0 ? (
+          <MissingList list={list} window={view.window} />
+        ) : (
+          <SheetCard
+            title={view.site_checked_at ? tr("list.nothingMissing") : tr("list.nothingYet")}
+          >
+            <p className="bs-copy">
+              {view.site_checked_at
+                ? tr("list.allThere")
+                : view.site_note_kind === "no_site"
+                  ? tr("list.noSite")
+                  : view.site_note
+                    ? tr("list.notReadWhy", { why: view.site_note })
+                    : tr("list.notRead")}{" "}
+              {!view.site_checked_at && <Link href="/profile">{tr("factSheet")}</Link>}
+            </p>
+          </SheetCard>
+        )}
         {view.looked && <WhereLooked view={view} looked={view.looked} />}
       </div>
 

@@ -340,12 +340,10 @@ export function PeopleFigures() {
   return (
     <section className="screen pp-screen" aria-labelledby="pp-title">
       <header className="pp-head">
-        <p className="cs-label">
-          {tr("label")} · {tr("ownerOnly")}
-        </p>
+        <p className="cs-label">{tr("ownerOnly")}</p>
         <h2 id="pp-title">{tr("title")}</h2>
         <p className="pp-copy">{tr("fence")}</p>
-        <Fold summary={tr("how")}>
+        <Fold>
           <p className="pp-copy">{tr("intro")}</p>
           {view.status === "ok" && (
             <>

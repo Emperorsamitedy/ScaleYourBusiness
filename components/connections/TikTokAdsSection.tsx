@@ -125,44 +125,40 @@ export function TikTokAdsSection({
   return (
     <div className="cn-write cn-email-wrap" aria-label={view.label}>
       <section className="cs cn-write-card cn-email" aria-labelledby="cn-ttads-title">
-        <header className="cs-head">
+        <header className="cs-head cn-write-head">
           <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id="cn-ttads-title">
-              {c ? t("title.on") : t("title.off")}
+              {t("label")}
             </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: status(c.status),
+                  })
+                : view.configured
+                  ? t("notGranted")
+                  : t("notSetUpYet")}
+            </p>
           </div>
+          {c === null && (
+            <button
+              type="button"
+              className={view.configured ? "prop-btn" : "ghost"}
+              disabled={!view.configured}
+              aria-expanded={open}
+              aria-controls="cn-grant-tiktok-ads"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? t("close") : t("connect")}
+            </button>
+          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <div className="cn-wp-head">
-              <div>
-                <h3 className="cn-wp-name">{locale === "en" ? view.label : t("label")}</h3>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: status(c.status),
-                      })
-                    : view.configured
-                      ? t("notGranted")
-                      : t("notSetUpYet")}
-                </p>
-              </div>
-              {c === null && (
-                <button
-                  type="button"
-                  className={view.configured ? "prop-btn" : "ghost"}
-                  disabled={!view.configured}
-                  aria-expanded={open}
-                  aria-controls="cn-grant-tiktok-ads"
-                  onClick={() => setOpen(!open)}
-                >
-                  {open ? t("close") : t("connect")}
-                </button>
-              )}
-            </div>
             <ConsentFold of="tiktok_ads" open={c === null && open}>
+              <p className="cn-note">{t("nothingWritten")}</p>
+              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
               <p className="cn-note">{t("whyOne")}</p>
               <ul className="cn-consent">
                 {view.consent.map((line) => (
@@ -210,12 +206,6 @@ export function TikTokAdsSection({
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
-                  <dt>{t("fact.status")}</dt>
-                  <dd>
-                    <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-                      {status(c.status)}
-                    </span>
-                  </dd>
                   {view.advertisers !== null && (
                     <>
                       <dt>{t("fact.adAccounts")}</dt>
@@ -257,7 +247,6 @@ export function TikTokAdsSection({
                     </button>
                   )}
                 </div>
-                <p className="cn-note">{t("revokeNote")}</p>
               </div>
             )}
             {c === null && view.configured && open && (
@@ -302,7 +291,6 @@ export function TikTokAdsSection({
             )}
           </div>
         </div>
-        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

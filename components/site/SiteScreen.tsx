@@ -168,7 +168,6 @@ export function Glance({
         {!measured ? (
           <>
             <p className="st-tile-big">{unread}</p>
-            <p>{tr("glance.notMeasuredLine")}</p>
           </>
         ) : slow ? (
           <>
@@ -194,12 +193,10 @@ export function Glance({
         ) : speed === "unmeasured" ? (
           <>
             <p className="st-tile-big">{tr("glance.noSpeed")}</p>
-            <p>{tr("glance.noSpeedLine")}</p>
           </>
         ) : (
           <>
             <p className="st-tile-big good">{tr("glance.fast")}</p>
-            <p>{tr("glance.fastLine")}</p>
           </>
         )}
       </article>
@@ -208,7 +205,6 @@ export function Glance({
         {!measured ? (
           <>
             <p className="st-tile-big">{unread}</p>
-            <p>{tr("glance.notMeasuredLine")}</p>
           </>
         ) : (
           <>
@@ -234,30 +230,20 @@ export function Glance({
           <p className={`st-tile-big${missing.length > 0 ? " warn" : " good"}`}>
             {tr("glance.shownOf", { shown: shown.length, total: audit.notes.length })}
           </p>
-          <p>
-            {missing.length > 0
-              ? tr("glance.missing", { list: missing.map((n) => n.label).join(", ") })
-              : tr("glance.allShown")}
-          </p>
+          {missing.length > 0 && (
+            <p>{tr("glance.missing", { list: missing.map((n) => n.label).join(", ") })}</p>
+          )}
         </article>
       )}
-      <article className={`st-tile${first ? " due" : ""}`}>
-        <p className="st-tile-lab">{tr("glance.waiting")}</p>
-        {first ? (
-          <>
-            <p className="st-tile-big">{tr("glance.changes", { count: pending.length })}</p>
-            <p>{first.action.summary}</p>
-            <button type="button" className="next st-tile-go" onClick={() => onOpen(first.id)}>
-              {tr("glance.open")}
-            </button>
-          </>
-        ) : (
-          <>
-            <p className="st-tile-big">{tr("glance.nothing")}</p>
-            <p>{tr("glance.nothingLine")}</p>
-          </>
-        )}
-      </article>
+      {first && (
+        <article className="st-tile due">
+          <p className="st-tile-lab">{tr("glance.waiting")}</p>
+          <p className="st-tile-big">{tr("glance.changes", { count: pending.length })}</p>
+          <button type="button" className="prop-btn st-tile-go" onClick={() => onOpen(first.id)}>
+            {tr("glance.open")}
+          </button>
+        </article>
+      )}
     </section>
   );
 }
@@ -442,27 +428,45 @@ export function SiteScreen({
 
   return (
     <main className="screen st-screen">
-      <PageHead title={tr("title")}>
-        {last
-          ? tr("head.checkedPlain", {
-              day: dayWord(last.ran_at, locale),
-              count: last.page_reads,
-            })
-          : audit
+      <PageHead
+        title={tr("title")}
+        aside={
+          <div className="st-aside">
+            <Link className="ghost" href="/site/outside">
+              {tr("outside")}
+            </Link>
+            <button
+              type="button"
+              className={current?.status === "pending" ? "ghost" : "next"}
+              disabled={checking}
+              onClick={() => {
+                setState({ ...s, tab: { kind: "measured" } });
+                void check();
+              }}
+            >
+              {checking
+                ? tr("audit.run.busy")
+                : last
+                  ? tr("audit.run.again")
+                  : tr("audit.run.first")}
+            </button>
+          </div>
+        }
+      >
+        {checking
+          ? tr("audit.run.wait")
+          : last
             ? tr("head.checkedPlain", {
-                day: dayWord(audit.checked_at, locale),
-                count: audit.pages.length,
+                day: dayWord(last.ran_at, locale),
+                count: last.page_reads,
               })
-            : tr("head.noCheck")}
+            : audit
+              ? tr("head.checkedPlain", {
+                  day: dayWord(audit.checked_at, locale),
+                  count: audit.pages.length,
+                })
+              : tr("head.noCheck")}
       </PageHead>
-      <ToolIntro tool="site" />
-
-      <PresenceSection />
-
-      <p className="st-outside">
-        <Link href="/site/outside">{tr("outside")}</Link>
-      </p>
-
       <Glance
         measured={last}
         audit={audit}
@@ -501,19 +505,13 @@ export function SiteScreen({
         )}
 
         {tab.kind === "measured" && (
-          <SiteAuditSheet
-            audit={last}
-            busy={checking}
-            notice={checkNotice ?? (checking ? null : failed)}
-            onRun={() => void check()}
-          />
+          <SiteAuditSheet audit={last} notice={checkNotice ?? (checking ? null : failed)} />
         )}
 
         {tab.kind === "audit" && audit && (
           <SheetCard
-            label={tr("auditTab.label", { day: dayWord(audit.checked_at, locale) })}
             title={tr("auditTab.title")}
-            meta={<span className="word boxed low">{tr("noAction")}</span>}
+            meta={tr("auditTab.label", { day: dayWord(audit.checked_at, locale) })}
             foot={
               <>
                 {rich.rich("auditTab.foot", {
@@ -527,7 +525,6 @@ export function SiteScreen({
                 <tr>
                   <th scope="col">{tr("auditTab.what")}</th>
                   <th scope="col">{tr("auditTab.onSite")}</th>
-                  <th scope="col">{tr("auditTab.foundOn")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -540,9 +537,7 @@ export function SiteScreen({
                       <span className={`word ${n.found_on ? "ok" : "drift"}`}>
                         {n.found_on ? tr("auditTab.shown") : tr("auditTab.notFound")}
                       </span>
-                    </td>
-                    <td className="src" data-label={tr("auditTab.foundOn")}>
-                      {n.found_on ? bareUrl(n.found_on) : "-"}
+                      {n.found_on && <span className="src"> · {bareUrl(n.found_on)}</span>}
                     </td>
                   </tr>
                 ))}
@@ -561,11 +556,7 @@ export function SiteScreen({
         )}
 
         {tab.kind === "propose" && (
-          <SheetCard
-            label={tr("propose.label")}
-            title={tr("propose.title")}
-            foot={tr("propose.foot")}
-          >
+          <SheetCard title={tr("propose.label")} foot={tr("propose.foot")}>
             <form
               className="st-form"
               onSubmit={(e) => {
@@ -603,7 +594,7 @@ export function SiteScreen({
               />
               <div>
                 <button
-                  className="next"
+                  className="prop-btn"
                   disabled={s.busy || !s.url.trim() || !s.find.trim() || !s.replace.trim()}
                 >
                   {s.busy ? (
@@ -620,9 +611,11 @@ export function SiteScreen({
         )}
       </div>
 
-      <Fold className="st-fine on-desk">
+      <PresenceSection />
+
+      <ToolIntro tool="site">
         <p>{tr("fine")}</p>
-      </Fold>
+      </ToolIntro>
     </main>
   );
 }
@@ -660,7 +653,7 @@ function ChangeSheet({
             · {d.platform_word ?? d.platform.platform}
           </p>
           <h2 className="cs-title" id={`st-title-${p.id}`}>
-            {p.action.summary}
+            {tr("tabs.change", { page: tabName(p, tr) })}
           </h2>
         </div>
         <div className="cs-meta st-flags">
@@ -676,7 +669,9 @@ function ChangeSheet({
       {d.site_preview ? (
         <>
           <div className="st-preview-bar">
-            <span className="cs-label">{tr("change.realPage")}</span>
+            <span className="cs-label">
+              {tr("change.realPage")} · {bareUrl(d.url)}
+            </span>
             <button
               type="button"
               className="prop-btn st-small"
@@ -693,7 +688,6 @@ function ChangeSheet({
                   <span className="st-frame-word">
                     {side === "before_html" ? tr("change.now") : tr("change.proposed")}
                   </span>
-                  <span className="st-frame-url">{bareUrl(d.url)}</span>
                 </p>
                 <div className={`st-frame-clip${s.phone ? " phone" : ""}`}>
                   <iframe
@@ -728,8 +722,9 @@ function ChangeSheet({
             <span className="marked">{tr("change.quoted", { text: d.replace })}</span>
           </p>
         </div>
-        {evidence.length > 0 && (
-          <Fold summary={tr("change.details")} className="st-fix-more">
+        {(evidence.length > 0 || p.scenario?.base_case?.statement) && (
+          <Fold className="st-fix-more">
+            {p.scenario?.base_case?.statement && <p>{p.scenario.base_case.statement}</p>}
             <ul className="st-evidence">
               {evidence.map((a) => (
                 <li key={a.statement}>
@@ -783,9 +778,6 @@ function ChangeSheet({
           ) : null}
           <li>{tr("change.promise.rollback")}</li>
         </ul>
-        {p.scenario?.base_case?.statement && (
-          <p className="st-expect-sub">{p.scenario.base_case.statement}</p>
-        )}
       </div>
 
       {(p.status === "pending" || canApply || canUndo) && (

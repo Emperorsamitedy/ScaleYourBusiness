@@ -242,14 +242,12 @@ function ActionLines({
 
 function ConnectedWrite({
   c,
-  note,
   tierNote: tierNoteText,
   onDone,
   onReconnect,
   reconnecting,
 }: {
   c: ExecConnection;
-  note: string;
   /** P3-22d: shown under an ad connection, beside its access tier. */
   tierNote: string | null;
   onDone: (message: string) => Promise<void>;
@@ -283,12 +281,6 @@ function ConnectedWrite({
   return (
     <div className="cn-wp-detail">
       <dl className="cn-facts">
-        <dt>{t("fact.status")}</dt>
-        <dd>
-          <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-            {statusOf(t, c.status)}
-          </span>
-        </dd>
         <dt>{t("fact.permissions")}</dt>
         <dd>
           <span className="cn-scope">{c.granted_scopes.join(" · ")}</span>
@@ -336,7 +328,6 @@ function ConnectedWrite({
       {tierNoteText !== null && c.access_tier_words != null && (
         <p className="cn-note">{tierNoteText}</p>
       )}
-      <p className="cn-note">{note}</p>
     </div>
   );
 }
@@ -734,7 +725,6 @@ export function ExecutionSection({
   const live = view.connections.filter(
     (c) => c.status !== "disconnected" && view.providers.some((p) => p.id === c.provider),
   );
-  const anyPaused = live.some((c) => c.status === "paused");
   const access = accessWords(view.access.level, view.facebook_login.available, t);
   const done = async (message: string) => {
     setNotice(message);
@@ -746,64 +736,92 @@ export function ExecutionSection({
 
   if (view.providers.length === 0) return null;
   return (
-    <div className="cn-write" aria-label={t("aria")}>
-      <section className="cs cn-write-card" aria-labelledby={titleId}>
-        <header className="cs-head">
-          <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
-            <h2 className="cs-title" id={titleId}>
-              {live.length === 0
-                ? t(shop ? "title.offShop" : "title.off")
-                : anyPaused
-                  ? t("title.paused")
-                  : t("title.on")}
-            </h2>
-          </div>
-        </header>
-        <div className="cs-body cn-write-body">
-          {view.providers.map((p) => {
-            const c = live.find((x) => x.provider === p.id) ?? null;
-            const isOpen = open === p.id;
-            // P3-24b: a paused connection is granted again through the same two ways in.
-            const grantable = c === null || c.status === "paused";
-            return (
-              <div key={p.id} className="cn-wp">
-                <div className="cn-wp-head">
-                  <div>
-                    <h3 className="cn-wp-name">{writeLabel(t, p.id, p.label, locale)}</h3>
-                    <p className="cn-wp-state">
-                      {c
-                        ? t("consentedOn", {
-                            day: storedDay(c.created_at, locale),
-                            status: statusOf(t, c.status),
-                          })
-                        : t("notGranted")}
-                    </p>
-                  </div>
-                  {c === null && picking !== p.id && (
-                    <button
-                      type="button"
-                      className="prop-btn"
-                      aria-expanded={isOpen}
-                      aria-controls={`cn-grant-${p.id}`}
-                      onClick={() => setOpen(isOpen ? null : p.id)}
-                    >
-                      {isOpen ? t("close") : t("grant")}
-                    </button>
-                  )}
-                </div>
+    <>
+      {failure !== null && (
+        <p className="cn-banner" role="alert">
+          {failure}
+        </p>
+      )}
+      {notice !== null && (
+        <p className="cn-banner" aria-live="polite">
+          {notice}
+        </p>
+      )}
+      {view.providers.map((p, i) => {
+        const c = live.find((x) => x.provider === p.id) ?? null;
+        const isOpen = open === p.id;
+        // P3-24b: a paused connection is granted again through the same two ways in.
+        const grantable = c === null || c.status === "paused";
+        const cardTitle = i === 0 ? titleId : `${titleId}-${p.id}`;
+        return (
+          <section key={p.id} className="cs cn-write-card" aria-labelledby={cardTitle}>
+            <header className="cs-head cn-write-head">
+              <div>
+                <h2 className="cs-title" id={cardTitle}>
+                  {writeLabel(t, p.id, p.label, locale)}
+                </h2>
+                <p className="cn-wp-state">
+                  {c
+                    ? t("consentedOn", {
+                        day: storedDay(c.created_at, locale),
+                        status: statusOf(t, c.status),
+                      })
+                    : t("notGranted")}
+                </p>
+              </div>
+              {c === null && picking !== p.id && (
+                <button
+                  type="button"
+                  className="prop-btn"
+                  aria-expanded={isOpen}
+                  aria-controls={`cn-grant-${p.id}`}
+                  onClick={() => setOpen(isOpen ? null : p.id)}
+                >
+                  {isOpen ? t("close") : t("grant")}
+                </button>
+              )}
+            </header>
+            <div className="cs-body cn-write-body">
+              <div className="cn-wp">
                 <ConsentFold
                   of={p.id as ConsentId}
                   open={grantable && (isOpen || picking === p.id)}
                   limit={view.facebook_login.available && view.access.level !== "advanced"}
                 >
+                  <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
+                  {c !== null && (
+                    <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>
+                  )}
                   <ConsentLines provider={p} />
                   {grantable && <ActionLines provider={p} login={view.facebook_login} />}
                 </ConsentFold>
+                {/* Meta's own access level: nothing to do with a shop. */}
+                {!shop && i === 0 && (
+                  <Fold
+                    className="cn-allows"
+                    summary={t("access.label", { level: t(`access.${access.level}.word`) })}
+                  >
+                    <p>
+                      <strong>{access.headline}</strong> {access.body}
+                    </p>
+                    <ul className="cn-routes">
+                      {access.routes.map((r) => (
+                        <li key={r.title}>
+                          <span className="cn-route-title">
+                            {r.title}
+                            <span className={`word ${r.available ? "ok" : "low"}`}>
+                              {r.available ? t("available") : t("unavailable")}
+                            </span>
+                          </span>
+                          <span className="cn-route-detail">{r.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Fold>
+                )}
                 {c !== null && (
                   <ConnectedWrite
                     c={c}
-                    note={t(shop ? "disconnectNoteShop" : "disconnectNote")}
                     tierNote={
                       view.ads_access_note
                         ? tierNote(t, percent(ADS_TIER_FIGURES.pauseAt, locale))
@@ -828,49 +846,10 @@ export function ExecutionSection({
                   <ConsentForm provider={p} login={view.facebook_login} onDone={done} />
                 )}
               </div>
-            );
-          })}
-          {failure !== null && (
-            <p className="cn-error" role="alert">
-              {failure}
-            </p>
-          )}
-          {notice !== null && (
-            <p className="cn-notice" aria-live="polite">
-              {notice}
-            </p>
-          )}
-        </div>
-        {open === null && picking === null && (
-          <footer className="cs-foot">{t(shop ? "nothingSentShop" : "nothingSent")}</footer>
-        )}
-      </section>
-
-      {/* Meta's own access level: nothing to do with a shop. */}
-      {group === "social" && (
-        <section className="cn-access" aria-labelledby="cn-access-title">
-          <p className="cn-access-label">
-            {t("access.label", { level: t(`access.${access.level}.word`) })}
-          </p>
-          <h2 className="cn-access-title" id="cn-access-title">
-            {access.headline}
-          </h2>
-          <p className="cn-access-body">{access.body}</p>
-          <ul className="cn-routes">
-            {access.routes.map((r) => (
-              <li key={r.title}>
-                <span className="cn-route-title">
-                  {r.title}
-                  <span className={`word ${r.available ? "ok" : "low"}`}>
-                    {r.available ? t("available") : t("unavailable")}
-                  </span>
-                </span>
-                <span className="cn-route-detail">{r.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 }

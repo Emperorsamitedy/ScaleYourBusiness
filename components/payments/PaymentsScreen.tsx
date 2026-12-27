@@ -27,7 +27,9 @@ import type { PaymentRow, PaymentsView } from "../../app/api/payments/route";
 import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
+import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import type { ExportListing } from "../../lib/payments/exports";
 import {
@@ -50,21 +52,21 @@ import { shortDate } from "../../lib/charts/model";
 type Act = (body: Record<string, unknown>, done: string) => Promise<boolean>;
 type Download = (format: "sepa" | "steps", count: number) => void;
 
+/** Every state says it under the title: ScaleX prepares, the owner pays, no money moves here. */
 function Frame({
   title,
-  lede,
+  action,
   children,
 }: {
   title: ReactNode;
-  /** With context: the line under the title, which also says ScaleX can't move money. */
-  lede?: ReactNode;
+  action?: ReactNode;
   children?: ReactNode;
 }) {
   const { tr } = useTr("payments");
   return (
     <main className="screen py-screen">
-      <PageHead title={title} aside={lede ? undefined : tr("never")}>
-        {lede && <p className="ph-lede">{lede}</p>}
+      <PageHead title={title} aside={action}>
+        <p className="ph-lede">{tr("never")}</p>
       </PageHead>
       {children}
     </main>
@@ -79,18 +81,15 @@ function Frame({
 function DueCard({
   bills,
   onPrepare,
-  onOther,
   locale,
 }: {
   bills: DueBill[];
   onPrepare: (b: DueBill) => void;
-  onOther: () => void;
   locale: AppLocale;
 }) {
   const p = useTr("payments.plain").tr;
   return (
     <SheetCard title={p("due.title")}>
-      <p className="py-fine py-due-meta">{p("due.meta")}</p>
       <div className="py-due-wrap">
         <table className="rt rt-stack py-due">
           <thead>
@@ -126,11 +125,9 @@ function DueCard({
           </tbody>
         </table>
       </div>
-      <p className="py-fine">
-        <button type="button" className="py-link" onClick={onOther}>
-          {p("due.other")}
-        </button>
-      </p>
+      <Fold>
+        <p>{p("due.meta")}</p>
+      </Fold>
     </SheetCard>
   );
 }
@@ -161,12 +158,9 @@ function ReadyCard({
   const inFile = newFileRows(rows, "sepa");
   const forSteps = newFileRows(rows, "steps");
   const total = fileTotalMinor(rows);
+  if (rows.length === 0) return null;
   return (
-    <SheetCard
-      label={tr("ready.label")}
-      title={rows.length === 0 ? tr("ready.none") : tr("ready.title", { count: rows.length })}
-      foot={tr("ready.foot")}
-    >
+    <SheetCard title={tr("ready.label")}>
       {rows.length > 0 && (
         <div className="py-table-wrap" tabIndex={0} aria-label={tr("ready.label")}>
           <table className="rt rt-stack py-table">
@@ -180,7 +174,6 @@ function ReadyCard({
                 <th scope="col">{tr("col.reference")}</th>
                 <th scope="col">{tr("col.date")}</th>
                 <th scope="col">{tr("col.file")}</th>
-                <th scope="col">{tr("col.exported")}</th>
                 <th scope="col">
                   <span className="py-sr">{tr("col.action")}</span>
                 </th>
@@ -198,9 +191,10 @@ function ReadyCard({
                   </td>
                   <td data-label={tr("col.reference")}>{r.reference}</td>
                   <td data-label={tr("col.date")}>{dateText(r.execution_date, locale)}</td>
-                  <td data-label={tr("col.file")}>{fileWord(r, tr)}</td>
-                  <td data-label={tr("col.exported")}>
-                    {inFileWord(r, tr, (iso) => dateText(iso, locale))}
+                  <td data-label={tr("col.file")}>
+                    {!r.in_file && r.file_bar
+                      ? fileWord(r, tr)
+                      : inFileWord(r, tr, (iso) => dateText(iso, locale))}
                   </td>
                   <td data-label={tr("col.action")}>
                     {view.can_prepare && (
@@ -249,7 +243,6 @@ function ReadyCard({
           >
             {tr("download.newSteps", { count: forSteps.length })}
           </button>
-          <p className="py-fine">{tr("download.onlyNew")}</p>
           {inFile.length > 0 && view.payer !== null && (
             <p className="py-fine">
               {tr("download.total", {
@@ -260,9 +253,13 @@ function ReadyCard({
           )}
         </div>
       )}
+      {forSteps.length > 0 && view.can_prepare && (inFile.length === 0 || view.payer === null) && (
+        <Fold>
+          <p>{tr("download.onlyNew")}</p>
+        </Fold>
+      )}
       {inFile.length > 0 && view.payer !== null && (
-        <div className="py-steps">
-          <p className="cs-label">{tr("steps.fileTitle")}</p>
+        <Fold summary={tr("steps.fileTitle")} className="py-steps">
           <ol>
             <li>{tr("steps.file.save", { file: tr("steps.fileName") })}</li>
             <li>{tr("steps.file.find")}</li>
@@ -270,7 +267,8 @@ function ReadyCard({
             <li>{tr("steps.file.confirm")}</li>
             <li>{tr("steps.file.mark")}</li>
           </ol>
-        </div>
+          <p>{tr("download.onlyNew")}</p>
+        </Fold>
       )}
     </SheetCard>
   );
@@ -286,9 +284,12 @@ function FilesCard({ files }: { files: ExportListing[] }) {
   if (files.length === 0) return null;
   return (
     <SheetCard
-      label={tr("files.label")}
-      title={tr("files.title", { count: files.length })}
-      foot={tr("files.foot")}
+      title={tr("files.label")}
+      foot={
+        <Fold>
+          <p>{tr("files.foot")}</p>
+        </Fold>
+      }
     >
       <ul className="py-list">
         {files.map((f) => {
@@ -342,7 +343,9 @@ function WaitingCard({ rows }: { rows: PaymentRow[] }) {
           <li key={r.id}>
             <span className="py-who">{r.payee_name ?? tr("erased")}</span>{" "}
             <span className="py-mono">{moneyText(r.amount, locale)}</span>{" "}
-            <span className="flag">{stageWord(r, tr)}</span>{" "}
+            {stageWord(r, tr) !== tr("stage.waiting") && (
+              <span className="py-fine">{stageWord(r, tr)}</span>
+            )}{" "}
             {r.blocked_by_limit && (
               <span className="py-fine">{r.blocked_by_limit.replace(/^13\.5:\s*/, "")} </span>
             )}
@@ -368,7 +371,7 @@ function ClosedCard({
   const { tr, locale } = useTr("payments");
   if (rows.length === 0) return null;
   return (
-    <SheetCard label={tr("closed.label")} title={tr("closed.title")} foot={tr("closed.foot")}>
+    <SheetCard title={tr("closed.title")} foot={tr("closed.foot")}>
       <ul className="py-list">
         {rows.map((r) => (
           <li key={r.id}>
@@ -406,7 +409,6 @@ function PayerCard({ view, act, busy }: { view: PaymentsView; act: Act; busy: bo
   const [open, setOpen] = useState(view.payer === null);
   return (
     <SheetCard
-      label={tr("payer.label")}
       title={view.payer ? view.payer.holder_name : tr("payer.none")}
       meta={view.payer ? <span className="py-mono">{view.payer.iban_masked}</span> : undefined}
       foot={tr("payer.foot")}
@@ -508,7 +510,7 @@ function NewPaymentCard({
     });
   };
   return (
-    <SheetCard title={tr("form.title")} foot={tr("form.foot")}>
+    <SheetCard title={tr("form.title")}>
       <form
         className="py-form"
         onSubmit={(e) => {
@@ -748,7 +750,13 @@ export function PaymentsScreen() {
       </Frame>
     );
   }
-  if (failed === "error") return <Frame title={tr("error.load")} />;
+  if (failed === "error") {
+    return (
+      <Frame title={tr("error.load")}>
+        <Retry />
+      </Frame>
+    );
+  }
   if (view === null) {
     return (
       <Frame title={tr("loading")}>
@@ -763,7 +771,8 @@ export function PaymentsScreen() {
       ? dueBills(view.things.fixed_costs, view.today)
       : [];
   const first = soonest(bills);
-  const showForm = bills.length === 0 || preset !== null;
+  // The form opens from the head's button; with nothing else to show it is the screen.
+  const showForm = preset !== null || (bills.length === 0 && view.payments.length === 0);
   return (
     <Frame
       title={
@@ -779,23 +788,18 @@ export function PaymentsScreen() {
               })
             : tr("title.none")
       }
-      lede={first ? plain.tr("lede") : undefined}
+      action={
+        view.can_prepare && !showForm ? (
+          <span className="on-desk">
+            <button type="button" className="act solid" onClick={() => openForm(null)}>
+              {tr("form.title")}
+            </button>
+          </span>
+        ) : undefined
+      }
     >
-      {first && !view.payer && (
-        <p className="py-first">
-          {plain.tr("payer.need")}{" "}
-          <a href="#py-payer" className="py-first-link">
-            {plain.tr("payer.go")}
-          </a>
-        </p>
-      )}
       {bills.length > 0 && (
-        <DueCard
-          bills={bills}
-          onPrepare={(b) => openForm(b)}
-          onOther={() => openForm(null)}
-          locale={plain.locale}
-        />
+        <DueCard bills={bills} onPrepare={(b) => openForm(b)} locale={plain.locale} />
       )}
       {note && (
         <p className="py-note" role="status">

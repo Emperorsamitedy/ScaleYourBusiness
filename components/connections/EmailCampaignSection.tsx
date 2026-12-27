@@ -126,41 +126,37 @@ export function EmailCampaignSection({
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("aria")}>
       <section className="cs cn-write-card cn-email" aria-labelledby="cn-email-title">
-        <header className="cs-head">
+        <header className="cs-head cn-write-head">
           <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id="cn-email-title">
-              {c ? t("title.on") : t("title.off")}
+              {t("label")}
             </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: status(c.status),
+                  })
+                : t("notGranted")}
+            </p>
           </div>
+          {c === null && (
+            <button
+              type="button"
+              className="prop-btn"
+              aria-expanded={open}
+              aria-controls="cn-grant-email"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? t("close") : t("grant")}
+            </button>
+          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <div className="cn-wp-head">
-              <div>
-                <h3 className="cn-wp-name">{locale === "en" ? view.label : t("label")}</h3>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: status(c.status),
-                      })
-                    : t("notGranted")}
-                </p>
-              </div>
-              {c === null && (
-                <button
-                  type="button"
-                  className="prop-btn"
-                  aria-expanded={open}
-                  aria-controls="cn-grant-email"
-                  onClick={() => setOpen(!open)}
-                >
-                  {open ? t("close") : t("grant")}
-                </button>
-              )}
-            </div>
             <ConsentFold of="email" open={c === null && open}>
+              <p className="cn-note">{t("nothingSent")}</p>
+              {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
               <ul className="cn-consent">
                 {lines.map((line) => (
                   <li key={line}>
@@ -185,17 +181,16 @@ export function EmailCampaignSection({
                   </li>
                 ))}
               </ul>
-              <p className="cn-note">{t("ownService")}</p>
+              <p className="cn-note">{t("how.body")}</p>
+              {view.shared_sender && (
+                <p className="cn-note">
+                  {locale === "en" ? view.shared_sender : t("sharedSender")}
+                </p>
+              )}
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
-                  <dt>{t("fact.status")}</dt>
-                  <dd>
-                    <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-                      {status(c.status)}
-                    </span>
-                  </dd>
                   <dt>{t("fact.sentAs")}</dt>
                   <dd>{t("fact.viaSyb", { name: c.sender_name ?? "" })}</dd>
                   <dt>{t("fact.repliesTo")}</dt>
@@ -211,7 +206,6 @@ export function EmailCampaignSection({
                     {busy ? t("disconnecting") : t("disconnect")}
                   </button>
                 </div>
-                <p className="cn-note">{t("disconnectNote")}</p>
               </div>
             )}
             {c === null && open && (
@@ -260,6 +254,11 @@ export function EmailCampaignSection({
                 </form>
               </div>
             )}
+            {view.real_sends && (
+              <p className="cn-note">
+                {locale === "en" ? view.real_sends : t("realSendsOff", { label: t("label") })}
+              </p>
+            )}
             {error !== null && (
               <p className="cn-error" role="alert">
                 {error}
@@ -272,25 +271,6 @@ export function EmailCampaignSection({
             )}
           </div>
         </div>
-        {!(c === null && open) && <footer className="cs-foot">{t("nothingSent")}</footer>}
-      </section>
-
-      <section className="cn-access" aria-labelledby="cn-email-how">
-        <p className="cn-access-label">{t("how.label")}</p>
-        <h2 className="cn-access-title" id="cn-email-how">
-          {t("how.title")}
-        </h2>
-        <p className="cn-access-body">{t("how.body")}</p>
-        {view.real_sends && (
-          <p className="cn-access-body">
-            {locale === "en" ? view.real_sends : t("realSendsOff", { label: t("label") })}
-          </p>
-        )}
-        {view.shared_sender && (
-          <p className="cn-access-body">
-            {locale === "en" ? view.shared_sender : t("sharedSender")}
-          </p>
-        )}
       </section>
     </div>
   );

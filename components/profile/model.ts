@@ -581,13 +581,13 @@ export type FigureKey =
   | "notApplicable";
 
 /**
- * The head's quiet figures: how many facts came from the owner, were
+ * The figures in the record's "How this works": how many facts came from the owner, were
  * measured, were worked out or assumed, and each kind of gap on its own
  * (rule 5: not known and skipped are different answers), without the ones whose
- * question was left out. The questions answered "Not sure" and those still open are counted in the line right above and never
+ * question was left out. The questions answered "Not sure" and those still open are counted in the head and never
  * again here (TASKS-TEDI 72, 85); any other detail not known, such as one a
  * competitor's page did not give, is nobody's "not sure". A zero is left out.
- * With no fact yet there is no row: the line above it says what there is to answer.
+ * With no fact yet there is no row: the head says what there is to answer.
  */
 export function factFigures(
   facts: readonly (BasisInput & { source_kind: string; key: string; left_out?: true })[],

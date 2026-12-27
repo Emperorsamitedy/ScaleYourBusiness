@@ -266,7 +266,7 @@ describe("who can be emailed, and the win-back range", () => {
   });
 
   it("the rule of thumb is named and labelled, and rounds to whole minor units", () => {
-    expect(WIN_BACK.label).toBe("ASSUMED");
+    expect(WIN_BACK.label).toBe("Assumed");
     expect(WIN_BACK.statement).toMatch(/not your number/);
     const m = measureCarts({
       today: TODAY,

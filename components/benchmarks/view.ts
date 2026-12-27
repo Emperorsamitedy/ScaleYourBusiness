@@ -77,7 +77,7 @@ const READING_KEY: Record<string, string> = {
   "about the same": "reading.same",
 };
 
-/** The boxed reading word, in caps: ABOVE, BELOW, ABOUT THE SAME (English; one argument, so it maps). */
+/** The boxed reading word, Above, Below, About the same (English; one argument, so it maps). */
 export function readingWord(l: BenchLine): string {
   return readingWordIn(l, ENGLISH());
 }

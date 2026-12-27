@@ -29,7 +29,7 @@ describe("Grow's front page (TASKS-TEDI 94)", () => {
   it("says what Grow is for in one heading and one line, with no small label above", () => {
     const page = html();
     expect(page).toContain("Bring in more customers.</h1>");
-    expect(page).toContain("Every tool here drafts the work for you. You just need to approve.");
+    expect(page).toContain("Lex drafts the work. You approve it.");
     expect(page).not.toContain("ph-kicker");
   });
 
@@ -37,7 +37,7 @@ describe("Grow's front page (TASKS-TEDI 94)", () => {
     const page = html();
     expect(page).toContain('href="/content"');
     expect(page).toContain('href="/customers"');
-    expect(page.match(/class="gw-grid"/g)).toHaveLength(1);
+    expect(page.match(/class="gw-list"/g)).toHaveLength(1);
     expect(page).not.toContain("Keep customers");
   });
 });

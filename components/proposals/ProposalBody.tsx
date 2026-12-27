@@ -17,9 +17,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import type { CardLimit, CardProposal } from "./card-model";
-import { cardState, gainLine, limitLines, readsAsWords, undoLine, worstCase } from "./card-model";
+import {
+  cardState,
+  gainLine,
+  limitLines,
+  readsAsWords,
+  splitSummary,
+  undoLine,
+  worstCase,
+} from "./card-model";
 import type { ReasonChip } from "./queue-model";
 import {
   REASON_CHIPS,
@@ -29,6 +38,7 @@ import {
   approvalNote,
   changeLines,
   consequence,
+  dayWord,
   effectSpan,
 } from "./queue-model";
 import "../../app/queue.css";
@@ -39,7 +49,12 @@ export interface CardData {
     module: string;
     execute_not_before: string | null;
     action: CardProposal["action"] & {
-      detail?: { sending?: unknown; publish_at?: unknown; execute_on_approval?: unknown };
+      detail?: {
+        sending?: unknown;
+        publish_at?: unknown;
+        execute_on_approval?: unknown;
+        rationale?: unknown;
+      };
     };
   };
   business: string | null;
@@ -60,15 +75,34 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
   const gain = gainLine(p, locale);
   const undo = undoLine(p, tr);
   const lines = changeLines(p.action, undefined, qw);
+  const { title, rest } = splitSummary(p.action.summary);
+  const rationale = typeof p.action.detail?.rationale === "string" ? p.action.detail.rationale : "";
+  const noLimits = !data.limits || data.limits.length === 0;
   return (
     <>
       {titleId && (
         <header className="q-mcard-head">
-          <p className="q-ref">{t("module", { module: p.module })}</p>
+          {/* Which business this is about: one person may run several (idea 52). */}
+          <p className="q-ref">
+            {data.business ? `${data.business} · ` : ""}
+            {t("module", { module: p.module })}
+          </p>
           <h1 id={titleId} className="q-title">
-            {p.action.summary}
+            {title}
           </h1>
+          {p.status === "pending" && (
+            <p className="q-deadline">
+              {t("sheet.deadline", { day: dayWord(p.expires_at, undefined, locale) })}
+            </p>
+          )}
         </header>
+      )}
+
+      {/* The rest of a long title is never folded: it may hold what a yes orders, spends or posts. */}
+      {rest && (
+        <section className="q-msec">
+          <p className="q-prose">{rest}</p>
+        </section>
       )}
 
       {/* With no before and after stated, the title is the change (ux-spec §8.3): nothing is printed. */}
@@ -115,25 +149,38 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
         ) : (
           <p className="q-effect-words">{t("card.noRange")}</p>
         )}
-        <p className="q-mono-note">{t("card.worst", { worst: worstCase(p, { tr, locale }) })}</p>
       </section>
 
       <section className="q-msec">
-        <div className="q-rev-row">
-          <span className={`word boxed q-revword${undo.reversible ? "" : " q-irrev"}`}>
-            {undo.reversible ? t("rev.reversibleWord") : t("rev.irreversible")}
-          </span>
-          <span className="q-rev-note">{undo.note || undo.word}</span>
-        </div>
-      </section>
-
-      <section className="q-msec">
-        <h2 className="q-mlabel">{t("card.limits")}</h2>
-        {limitLines(data.limits, tr).map((l) => (
-          <p key={l} className="q-prose">
-            {l}
-          </p>
-        ))}
+        <dl className="q-facts">
+          <div>
+            <dt>{t("card.worstLabel")}</dt>
+            <dd>{worstCase(p, { tr, locale })}</dd>
+          </div>
+          <div>
+            <dt>{t("card.undoLabel")}</dt>
+            <dd>
+              <span className={undo.reversible ? undefined : "q-irrev-word"}>{undo.word}</span>
+              {undo.note && <span className="q-facts-note">{undo.note}</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("card.limits")}</dt>
+            <dd>
+              {limitLines(data.limits, tr).map((l) => (
+                <span key={l} className="q-facts-line">
+                  {l}
+                </span>
+              ))}
+              {noLimits && <Link href="/intake?ask=13.5">{t("card.setLimit")}</Link>}
+            </dd>
+          </div>
+        </dl>
+        {rationale && (
+          <Fold>
+            <p>{rationale}</p>
+          </Fold>
+        )}
       </section>
     </>
   );
@@ -152,7 +199,7 @@ export function ProposalAnswers({
   onSignedOut,
 }: {
   data: CardData;
-  /** The page keeps its arrows and its way back to the queue; the sheet has its own close. */
+  /** The page has its way back to the list above the card; the sheet keeps it under the answers. */
   where: "page" | "sheet";
   /** Everything is stopped: the note under the answers says so. */
   halted?: boolean;
@@ -173,7 +220,6 @@ export function ProposalAnswers({
   const st = cardState(p, new Date(), undefined, { tr, locale });
   const chip = activeChip(reason, tr);
   const signIn = `/login?next=${encodeURIComponent(returnTo)}`;
-  const arrow = where === "page" ? <span aria-hidden="true">→</span> : null;
   const publishAt =
     typeof p.action.detail?.publish_at === "string" ? p.action.detail.publish_at : null;
   const runAt =
@@ -224,7 +270,7 @@ export function ProposalAnswers({
         </p>
         {where === "page" && (
           <Link className="q-btn" href="/proposals">
-            {t("card.back")} {arrow}
+            {t("card.openQueue")}
           </Link>
         )}
       </section>
@@ -235,7 +281,7 @@ export function ProposalAnswers({
       <section className="q-mdecide" aria-label={t("decide.label")}>
         <p className="q-approve-note">{t("card.needSignIn")}</p>
         <Link className="q-btn" href={signIn}>
-          {t("card.signInToDecide")} {arrow}
+          {t("card.signInToDecide")}
         </Link>
       </section>
     );
@@ -254,7 +300,7 @@ export function ProposalAnswers({
           disabled={busy || Boolean(data.decide_why)}
           onClick={() => void decide("approve")}
         >
-          {consequence(p.action, tr, locale)} {arrow}
+          {consequence(p.action, tr, locale)}
         </button>
         <button
           type="button"
@@ -263,7 +309,7 @@ export function ProposalAnswers({
           aria-expanded={declining}
           onClick={() => setDeclining((d) => !d)}
         >
-          {t("decide.decline")} {arrow}
+          {t("decide.decline")}
         </button>
       </div>
       {declining && (
@@ -301,7 +347,7 @@ export function ProposalAnswers({
             disabled={busy || Boolean(data.decide_why) || reason.trim() === ""}
             onClick={() => void decide("reject")}
           >
-            {t("reason.record")} {arrow}
+            {t("reason.record")}
           </button>
         </div>
       )}
@@ -316,9 +362,11 @@ export function ProposalAnswers({
           {data.decide_why}
         </p>
       )}
-      <Link className="q-quiet" href="/proposals">
-        {t("card.wholeQueue")}
-      </Link>
+      {where === "sheet" && (
+        <Link className="q-quiet" href="/proposals">
+          {t("card.openQueue")}
+        </Link>
+      )}
     </section>
   );
 }

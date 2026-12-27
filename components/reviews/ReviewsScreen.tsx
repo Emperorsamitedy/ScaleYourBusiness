@@ -5,7 +5,7 @@
 // fewer, of how many. Then every review on file, newest first, with its
 // platform, its stars in words, when, the words, and "Suggest a reply";
 // the forwarding address with plain setup steps; and a "Paste a review"
-// form. A suggestion is text to edit; under a review read from Google, with
+// form, opened from the top right. A suggestion is text to edit; under a review read from Google, with
 // a connection consented to replies (I-45a lifted 2026-11-16), "Approve and
 // post on Google" approves those exact words and ScaleX posts them through
 // the engine. Anywhere else it stays text to copy, with a link to the review.
@@ -30,19 +30,16 @@ import { useTr } from "../sheet/useTr";
 import {
   GOOGLE_NEED_KEYS,
   MAX_STARS,
-  POOR_STARS,
   setupSteps,
   asideLine,
   gmailConfirmationLine,
   dayLabel,
-  monthName,
   readNote,
   reviewsHeadline,
   starKey,
   starSpread,
   starTone,
   starsWords,
-  thisMonth,
 } from "./reviews-view";
 
 type Post = (body: Record<string, unknown>) => Promise<Record<string, unknown> | null>;
@@ -60,11 +57,10 @@ function Frame({
   return (
     <main className="screen rv-screen">
       <PageHead title={title} aside={aside} />
-      <ToolIntro tool="reviews" />
       {children}
-      <Fold className="rv-foot on-desk">
+      <ToolIntro tool="reviews">
         <p>{tr("foot")}</p>
-      </Fold>
+      </ToolIntro>
     </main>
   );
 }
@@ -164,7 +160,7 @@ function ReviewEntry({
         {r.draft && r.post.can ? (
           <button
             type="button"
-            className="act solid"
+            className="act"
             disabled={draft.trim() === "" || busy !== null || waiting || answerWhy !== null}
             onClick={() => void postOnGoogle()}
           >
@@ -174,7 +170,7 @@ function ReviewEntry({
         {r.draft ? (
           <button
             type="button"
-            className={r.post.can ? "act" : "act solid"}
+            className="act"
             disabled={draft.trim() === ""}
             onClick={() => void copyText(draft).then(setCopied)}
           >
@@ -202,8 +198,13 @@ function ReviewEntry({
             })}
           </a>
         )}
+        {answerWhy === null && !confirm && (
+          <button type="button" className="rv-textbtn" onClick={() => setConfirm(true)}>
+            {tr("entry.remove")}
+          </button>
+        )}
       </div>
-      {!unread && (
+      {!unread && (r.drafts_left === 0 || r.draft) && (
         <p className="rv-fine">
           {r.drafts_left === 0 ? tr("entry.noneLeft") : tr("entry.left", { count: r.drafts_left })}
         </p>
@@ -224,28 +225,22 @@ function ReviewEntry({
       {note && <p className="rv-note">{note}</p>}
       {answerWhy && <p className="rv-fine">{answerWhy}</p>}
 
-      <p className="rv-remove">
-        {answerWhy ? null : confirm ? (
-          <>
-            {tr("entry.removeAsk")}{" "}
-            <button
-              type="button"
-              className="rv-textbtn"
-              disabled={busy !== null}
-              onClick={() => void remove()}
-            >
-              {busy === "remove" ? tr("entry.removing") : tr("entry.removeYes")}
-            </button>{" "}
-            <button type="button" className="rv-textbtn" onClick={() => setConfirm(false)}>
-              {tr("entry.keep")}
-            </button>
-          </>
-        ) : (
-          <button type="button" className="rv-textbtn" onClick={() => setConfirm(true)}>
-            {tr("entry.remove")}
+      {answerWhy === null && confirm && (
+        <p className="rv-remove">
+          {tr("entry.removeAsk")}{" "}
+          <button
+            type="button"
+            className="rv-textbtn"
+            disabled={busy !== null}
+            onClick={() => void remove()}
+          >
+            {busy === "remove" ? tr("entry.removing") : tr("entry.removeYes")}
+          </button>{" "}
+          <button type="button" className="rv-textbtn" onClick={() => setConfirm(false)}>
+            {tr("entry.keep")}
           </button>
-        )}
-      </p>
+        </p>
+      )}
     </li>
   );
 }
@@ -349,32 +344,25 @@ function GoogleCard({ view }: { view: ReviewsView }) {
     <SheetCard
       label={tr("google.label")}
       title={title}
-      foot={
-        <span className="rv-foot-row">
-          <Link href="/connections">
-            {g.connected ? tr("google.manage") : tr("google.connect")}
-          </Link>
-        </span>
+      meta={
+        <Link className="prop-btn" href="/connections">
+          {g.connected ? tr("google.manage") : tr("google.connect")}
+        </Link>
       }
     >
       {/* The server's fixed lines (lib/google-business/words), in the reader's language. */}
-      <p className="rv-copy">{tr("google.whatItCanDo")}</p>
-      {g.connected ? (
-        <p className="rv-copy">
-          {tr("google.connected")}
-          {g.last_read && (
-            <>
-              {" "}
-              <span className="rv-quiet">
-                {tr("google.lastRead", { day: dayLabel(g.last_read.at, view.today, locale) })}
-                {g.last_read.words ? ` ${g.last_read.words}` : ""}
-              </span>
-            </>
-          )}
+      <p className="rv-copy">{tr("google.consent")}</p>
+      {g.connected && g.last_read && (
+        <p className="rv-copy rv-quiet">
+          {tr("google.lastRead", { day: dayLabel(g.last_read.at, view.today, locale) })}
+          {g.last_read.words ? ` ${g.last_read.words}` : ""}
         </p>
-      ) : (
-        <>
-          {g.not_set_up && <p className="rv-copy">{tr("google.notSetUp")}</p>}
+      )}
+      <Fold>
+        <p>{tr("google.whatItCanDo")}</p>
+        {g.connected && <p>{tr("google.connected")}</p>}
+        {!g.connected && g.not_set_up && <p>{tr("google.notSetUp")}</p>}
+        {!g.connected && (
           <div className="rv-steps">
             <p className="cs-label">{tr("google.before")}</p>
             <ol>
@@ -383,8 +371,8 @@ function GoogleCard({ view }: { view: ReviewsView }) {
               ))}
             </ol>
           </div>
-        </>
-      )}
+        )}
+      </Fold>
     </SheetCard>
   );
 }
@@ -420,7 +408,7 @@ function PasteCard({ view, post }: { view: ReviewsView; post: Post }) {
   };
 
   return (
-    <SheetCard label={tr("paste.label")} title={tr("paste.title")}>
+    <SheetCard title={tr("paste.label")} className="rv-paste">
       {pasteWhy && <p className="rv-fine">{pasteWhy}</p>}
       <form className="rv-form" onSubmit={(e) => void submit(e)}>
         <fieldset className="role-lock" disabled={pasteWhy !== null}>
@@ -501,7 +489,7 @@ function PasteCard({ view, post }: { view: ReviewsView; post: Post }) {
           <div className="rv-actions">
             <button
               type="submit"
-              className="act solid"
+              className="act"
               disabled={busy || form.stars === "" || pasteWhy !== null}
             >
               {busy ? tr("paste.filing") : tr("paste.file")}
@@ -521,6 +509,7 @@ export function ReviewsScreen() {
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [rating, setRating] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -571,29 +560,49 @@ export function ReviewsScreen() {
   if (failed) {
     return (
       <Frame title={tr("screen.failedTitle")}>
-        <p className="rv-wait">{tr("screen.failedCopy")}</p>
+        <p className="rv-wait">
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              setFailed(null);
+              void load();
+            }}
+          >
+            {tr("screen.again")}
+          </button>
+        </p>
       </Frame>
     );
   }
   if (!view) return <Frame title={tr("screen.loading")} />;
 
-  const month = thisMonth(view.reviews, view.today);
   const spread = starSpread(view.reviews);
   const picked = spread.some((s) => s.key === rating && s.count > 0) ? rating : null;
   const listed =
     picked === null ? view.reviews : view.reviews.filter((r) => starKey(r.stars) === picked);
   return (
-    <Frame title={reviewsHeadline(view, tr)} aside={asideLine(view, tr)}>
+    <Frame
+      title={reviewsHeadline(view, tr)}
+      aside={
+        <button
+          type="button"
+          className="next rv-add"
+          aria-expanded={adding}
+          aria-controls="rv-paste"
+          onClick={() => setAdding(!adding)}
+        >
+          {adding ? tr("paste.close") : tr("paste.open")}
+        </button>
+      }
+    >
       {error && <p className="rv-note rv-error">{error}</p>}
-      <SheetCard
-        label={tr("screen.listLabel", {
-          month: monthName(view.today, tr, locale),
-          count: num(month.length, 0, locale),
-        })}
-        title={view.reviews.length > 0 ? tr("screen.listTitle") : tr("screen.nothingFiled")}
-        meta={tr("screen.listMeta", { stars: POOR_STARS })}
-      >
-        {view.reviews.length > 0 ? (
+      {/* Stays in the page while closed, so what is typed survives closing it. */}
+      <div id="rv-paste" className="rv-paste" hidden={!adding}>
+        <PasteCard view={view} post={post} />
+      </div>
+      {view.reviews.length > 0 && (
+        <SheetCard title={tr("screen.listTitle")} meta={asideLine(view, tr)}>
           <>
             <div className="rv-spread">
               <HBars
@@ -621,14 +630,11 @@ export function ReviewsScreen() {
               ))}
             </ul>
           </>
-        ) : (
-          <p className="rv-copy">{tr("screen.emptyCopy")}</p>
-        )}
-      </SheetCard>
-      <GoogleCard view={view} />
+        </SheetCard>
+      )}
       <div className="rv-grid">
+        <GoogleCard view={view} />
         <ForwardingCard view={view} post={post} />
-        <PasteCard view={view} post={post} />
       </div>
     </Frame>
   );

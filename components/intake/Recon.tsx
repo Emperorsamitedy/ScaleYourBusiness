@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Logo } from "../brand/Mark";
 
 interface Proposal {
   question_id: string;
@@ -142,15 +143,17 @@ export function ReconScreen({ website = "" }: { website?: string }) {
 
   return (
     <main className="rc start">
+      <Link className="rc-mark" href="/start" aria-label="ScaleX">
+        <Logo onDark />
+      </Link>
       <header className="gs-head">
-        <p className="gs-kick">{t("kicker")}</p>
         <h1 className="gs-title">{t("title")}</h1>
         <p className="gs-lede">{t("lede")}</p>
       </header>
 
       {done === null && (
         <form
-          className="rc-links"
+          className="rc-links rc-card"
           onSubmit={(e) => {
             e.preventDefault();
             void read();
@@ -187,7 +190,7 @@ export function ReconScreen({ website = "" }: { website?: string }) {
             <p>
               <button
                 type="button"
-                className="gs-btn"
+                className="rc-remove"
                 onClick={() => setLinks((all) => [...all, ""])}
               >
                 {t("addLink")}
@@ -219,7 +222,7 @@ export function ReconScreen({ website = "" }: { website?: string }) {
       )}
 
       {result !== null && done === null && (
-        <section aria-labelledby="rc-found">
+        <section className="rc-card" aria-labelledby="rc-found">
           <h2 className="rc-h2" id="rc-found">
             {t("found", {
               count: result.proposals.length + result.offers.length,
@@ -322,7 +325,7 @@ export function ReconScreen({ website = "" }: { website?: string }) {
       )}
 
       {done !== null && (
-        <section className="rc-status" role="status">
+        <section className="rc-card" role="status">
           <h2 className="rc-h2">
             {t("recorded", { count: done.recorded.length + (done.offers_recorded > 0 ? 1 : 0) })}
           </h2>

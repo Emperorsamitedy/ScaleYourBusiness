@@ -1,7 +1,7 @@
 "use client";
 
-// The tape (owner design intake-v2): a paper strip along the bottom with
-// perforated edges, holding the record's newest facts, each in a small box:
+// The tape (owner design intake-v2): a paper strip along the bottom, holding
+// the record's newest facts, each in a small box:
 // "HH:MM label value · source", newest first, from each fact's real
 // recorded_at (today as a clock time on the browser's clock, an earlier
 // day as its date). It scrolls sideways inside itself; nothing moves on

@@ -10,8 +10,8 @@
 // team arranges their own.
 
 /** The cards of "Your numbers today", in the order they come by default. */
-// 2026-11-23: the live line next, the size of the sales card (the owner: "everything has to move up").
-export const NUMBERS_BLOCKS = ["cash", "visitors", "sales", "slips"] as const;
+// Cash stands in the money picture above, so it has no card of its own here (2026-12-27).
+export const NUMBERS_BLOCKS = ["sales", "visitors", "slips"] as const;
 export type NumbersBlock = (typeof NUMBERS_BLOCKS)[number];
 
 /** Everything that can be hidden: the numbers' cards, and Lex's activity with what he made. */

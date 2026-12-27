@@ -36,11 +36,8 @@ export function ReconcilePanel({
       aria-labelledby="ix-reconcile-h"
       data-rule={finding.rule_id}
     >
-      <p className="ix-cap ix-reconcile-head">
-        <span className="flag drift">{t("flag")}</span>
-      </p>
-      <h3 id="ix-reconcile-h">{t(finding.kind)}</h3>
-      <p className="ix-reconcile-both inset">{finding.message}</p>
+      <h2 id="ix-reconcile-h">{t(finding.kind)}</h2>
+      <p className="ix-reconcile-both">{finding.message}</p>
       <div className="ix-actions">
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("confirm")}>
           {t("confirm")}

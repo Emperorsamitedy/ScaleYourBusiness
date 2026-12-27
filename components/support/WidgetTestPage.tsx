@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import "../../app/support-test.css";
 
 type State =
   | { phase: "loading" }
@@ -22,6 +23,7 @@ type State =
 
 export function WidgetTestPage() {
   const t = useTranslations("support.test");
+  const chat = useTranslations("chat");
   const [state, setState] = useState<State>({ phase: "loading" });
 
   useEffect(() => {
@@ -65,13 +67,18 @@ export function WidgetTestPage() {
       <main className="auth-stage">
         <div className="auth-col">
           <section className="card auth-card">
-            <span className="auth-eyebrow">{t("eyebrow")}</span>
             <h1 className="auth-title">
               {state.phase === "signedout" ? t("signedOut") : t("disabled")}
             </h1>
-            <Link className="next auth-cta" style={{ marginTop: 24 }} href="/support">
-              {t("goSupport")}
-            </Link>
+            {state.phase === "signedout" ? (
+              <Link className="next auth-cta" style={{ marginTop: 24 }} href="/login">
+                {chat("signedOut.signIn")}
+              </Link>
+            ) : (
+              <Link className="next auth-cta" style={{ marginTop: 24 }} href="/support">
+                {t("goSupport")}
+              </Link>
+            )}
           </section>
         </div>
       </main>
@@ -82,13 +89,18 @@ export function WidgetTestPage() {
     <main className="ops-shell">
       <header className="ops-head">
         <span className="wordmark">{state.business_name}</span>
-        <span className="ops-meta">{t("pretend")}</span>
+        <Link className="wt-edit" href="/support">
+          {t("edit")}
+        </Link>
       </header>
       <section className="card ops-card">
-        <span className="auth-eyebrow">{t("seesLabel")}</span>
-        <p className="auth-copy">
-          {t.rich("body", { link: (c) => <Link href="/support">{c}</Link> })}
-        </p>
+        <h1 className="auth-title">{t("pretend")}</h1>
+        <p className="wt-lead">{t("seesLabel")}</p>
+        <ul className="wt-tries">
+          <li>{t("try1")}</li>
+          <li>{t("try2")}</li>
+          <li>{t("try3")}</li>
+        </ul>
       </section>
     </main>
   );

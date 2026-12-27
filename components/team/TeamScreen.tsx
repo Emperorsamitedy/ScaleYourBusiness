@@ -36,6 +36,7 @@ import type { Weekday } from "../../lib/hours/schedule";
 import type { CoverageResult, HourCell, WeekdayCover } from "../../lib/team/coverage";
 import { TEAM, dayText } from "../../lib/team/coverage";
 import type { TeamView } from "../../lib/team/load";
+import { Retry } from "../sheet/Retry";
 
 type Ok = Extract<CoverageResult, { status: "ok" }>;
 type Refused = Extract<CoverageResult, { status: "refused" }>;
@@ -102,19 +103,16 @@ function cellClass(c: HourCell, verdict: WeekdayCover["verdict"]): string {
 
 function Frame({
   title,
-  notes,
+  aside,
   children,
 }: {
   title: ReactNode;
-  notes?: ReactNode;
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
-  const { tr } = useTr("team");
   return (
     <main className="screen tm-screen">
-      <PageHead title={title} aside={tr("aside")}>
-        {notes}
-      </PageHead>
+      <PageHead title={title} aside={aside} />
       {children}
     </main>
   );
@@ -138,7 +136,7 @@ function RefusedView({ r }: { r: Refused }) {
   const t = useTranslations("team");
   const { tr, locale } = useTr("team");
   return (
-    <Frame title={r.headline}>
+    <Frame title={r.headline} aside={tr("aside")}>
       <div className="tm-grid">
         <SheetCard title={tr("refused.title")}>
           <p className="tm-copy">
@@ -148,7 +146,7 @@ function RefusedView({ r }: { r: Refused }) {
               link: (c) => <Link href="/connections">{c}</Link>,
             })}
           </p>
-          <Fold summary={tr("why")}>
+          <Fold>
             <p className="tm-copy">
               {r.reason}
               {r.ready_on ? ` ${tr("refused.readyOn", { day: dayIn(r.ready_on, locale) })}` : ""}
@@ -296,7 +294,7 @@ function OkView({ r }: { r: Ok }) {
   const open = r.weekdays.filter((w) => w.verdict !== "closed");
   const bookings = r.source === "bookings";
   return (
-    <Frame title={r.headline}>
+    <Frame title={r.headline} aside={tr("aside")}>
       <div className="tm-grid">
         <SheetCard
           label={bookings ? tr("ok.labelBookings") : tr("ok.labelTakings")}
@@ -321,7 +319,7 @@ function OkView({ r }: { r: Ok }) {
             </ul>
           }
           foot={
-            <Fold summary={tr("how")}>
+            <Fold>
               {!r.capacity && <p>{tr("ok.noCapacity")}</p>}
               <p>
                 {bookings ? tr("ok.footBookings") : tr("ok.footTakings")}{" "}
@@ -366,15 +364,14 @@ function OkView({ r }: { r: Ok }) {
             )}
             <p className="tm-season">{r.season.words}</p>
           </SheetCard>
-          <SheetCard title={tr("notes.label")}>
-            <ul className="tm-notes">
-              {r.notes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </SheetCard>
+          <RolesCard roles={r.roles} />
           <SheetCard>
-            <Fold summary={tr("built.title")}>
+            <Fold>
+              {r.notes.map((n) => (
+                <p key={n} className="tm-copy">
+                  {n}
+                </p>
+              ))}
               <p className="tm-copy">
                 {tr("built.body", {
                   days: r.basis.days_read,
@@ -398,7 +395,6 @@ function OkView({ r }: { r: Ok }) {
               </ul>
             </Fold>
           </SheetCard>
-          <RolesCard roles={r.roles} />
           <Limits limits={r.limits} />
         </div>
       </div>
@@ -438,16 +434,21 @@ export function TeamScreen() {
     return (
       <Frame title={tr("failed.title")}>
         <p className="tm-wait">{tr("failed.body")}</p>
+        <Retry />
       </Frame>
     );
   }
   if (!view) return <Frame title={tr("loading")} />;
   if (!view.enabled) {
     return (
-      <Frame
-        title={tr("off.title")}
-        notes={<p>{t.rich("off.body", { link: (c) => <Link href="/settings">{c}</Link> })}</p>}
-      />
+      <Frame title={tr("off.title")}>
+        <SheetCard>
+          <p className="tm-copy">{tr("off.body")}</p>
+          <Link className="act solid tm-go" href="/settings">
+            {tr("off.go")}
+          </Link>
+        </SheetCard>
+      </Frame>
     );
   }
   return view.result.status === "ok" ? <OkView r={view.result} /> : <RefusedView r={view.result} />;

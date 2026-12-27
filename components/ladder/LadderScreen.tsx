@@ -15,13 +15,19 @@
 // means, where Lex stands in one sentence under the heading, and in an open
 // row what happens now, what the next step would mean, a checklist in plain
 // words and buttons that name the move. What it allows is unchanged.
+//
+// 2026-12-27 (specs/screen-criteria-v1.md): the heading itself says where
+// Lex stands, the rules of the ladder fold under the sheet, the results
+// column is drawn once there is a result, and a failed read says so.
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SegBar } from "../charts/Viz";
-import { PageHead } from "../sheet/PageHead";
+import { Fold } from "../sheet/Fold";
+import { PageHead, SheetCard } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import type { LadderOverview, LadderRow } from "../../lib/ladder/overview";
@@ -34,7 +40,6 @@ import {
   recordSegs,
   sameStation,
   sharedCeiling,
-  stationCounts,
 } from "./ladder-view";
 
 /** Rules that read differently met or unmet carry the state in their key. */
@@ -43,17 +48,31 @@ function ruleKey(rule: string, met: boolean): string {
   return SPLIT_RULES.has(rule) ? `rule.${rule}.${met ? "met" : "unmet"}` : `rule.${rule}`;
 }
 
+/** The step a rule speaks of, by its name: the screen shows no step numbers. */
+function ruleParams(
+  c: { rule: string; params?: Record<string, string | number> },
+  tr: Tr,
+): Record<string, string | number> {
+  const params = c.params ?? {};
+  return c.rule === "ceiling" && params["station"] !== undefined
+    ? { ...params, station: tr(`station.${params["station"]}`) }
+    : params;
+}
+
 type Change = (body: Record<string, unknown>) => Promise<void>;
 
 export function LadderScreen() {
   const { tr, locale } = useTr("ladder");
   const [view, setView] = useState<LadderOverview | null>(null);
+  const [unread, setUnread] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/ladder");
-    if (res.ok) setView((await res.json()) as LadderOverview);
+    setUnread(false);
+    const res = await fetch("/api/ladder").catch(() => null);
+    if (res?.ok) setView((await res.json()) as LadderOverview);
+    else setUnread(true);
   }, []);
 
   useEffect(() => {
@@ -78,32 +97,31 @@ export function LadderScreen() {
     else await load();
   };
 
-  if (view === null) return <main className="screen ladder" aria-busy="true" />;
+  if (view === null) {
+    return (
+      <main className="screen ladder" aria-busy={!unread}>
+        <PageHead title={tr("title")} />
+        {unread && (
+          <SheetCard title={tr("unread.title")}>
+            <button type="button" className="act" onClick={() => void load()}>
+              {tr("unread.again")}
+            </button>
+          </SheetCard>
+        )}
+      </main>
+    );
+  }
 
-  const n = (v: number) => num(v, 0, locale);
-  const counts = stationCounts(view.rows);
   const top = highestOpen(view.rows);
   const ceiling = sharedCeiling(view.rows);
   const same = sameStation(view.rows);
+  // Nothing measured yet anywhere: a column of "No results yet" isn't drawn.
+  const measured = view.rows.some((r) => r.record.closed > 0);
 
   return (
     <main className="screen ladder">
-      <PageHead title={tr("title")}>
-        <p className="tl-intro">{tr("intro")}</p>
-      </PageHead>
-
-      {/* Where Lex stands, in one sentence. */}
-      {view.rows.length > 0 && (
-        <p className="tl-status">
-          <span>
-            {same !== null
-              ? tr(`status.all${same}`, { count: view.rows.length })
-              : tr("status.mixed")}
-            {ceiling !== null ? ` ${tr("status.ceiling", { n: n(ceiling) })}` : ""}
-          </span>
-          <Link href="/proposals">{tr("status.queue")}</Link>
-        </p>
-      )}
+      {/* Where Lex stands, when every kind of work stands on the same step. */}
+      <PageHead title={same !== null ? tr(`titleAt.${same}`) : tr("title")} />
 
       {view.notices.map((notice) => {
         const p = (notice.payload ?? {}) as { capability?: string; provider?: string };
@@ -130,26 +148,18 @@ export function LadderScreen() {
         </p>
       )}
 
-      <section className="cs tl" aria-label={tr("title")}>
+      <section className={`cs tl${measured ? "" : " tl-norec"}`} aria-label={tr("title")}>
         <div className="tl-steps tl-grid">
           <span className="tl-hdr">{tr("col.action")}</span>
           <ol className="tl-cols">
-            {STATIONS.map((s) => {
-              const here = counts[s - 1] ?? 0;
-              const shut = s > top;
-              return (
-                <li key={s} className={`tl-col${here > 0 ? " has" : ""}${shut ? " shut" : ""}`}>
-                  <b>{tr("stepN", { n: n(s) })}</b>
-                  <span>{tr(`station.${s}`)}</span>
-                  <small>{tr(`stationDesc.${s}`)}</small>
-                  <small className="tl-here">
-                    {shut ? tr("notOpen") : here > 0 ? tr("linesHere", { count: here }) : ""}
-                  </small>
-                </li>
-              );
-            })}
+            {STATIONS.map((s) => (
+              <li key={s} className={s > top ? "tl-col shut" : "tl-col"}>
+                <span>{tr(`station.${s}`)}</span>
+                <small>{s > top ? tr("notOpen") : tr(`stationDesc.${s}`)}</small>
+              </li>
+            ))}
           </ol>
-          <span className="tl-hdr r">{tr("col.record")}</span>
+          {measured && <span className="tl-hdr r">{tr("col.record")}</span>}
           <span />
         </div>
 
@@ -163,6 +173,8 @@ export function LadderScreen() {
                   row={r}
                   tr={tr}
                   locale={locale}
+                  measured={measured}
+                  named={same === null}
                   open={open === r.capability}
                   toggle={() => setOpen(open === r.capability ? null : r.capability)}
                   change={change}
@@ -173,7 +185,10 @@ export function LadderScreen() {
         ))}
 
         <footer className="tl-foot">
-          <span>{ceiling === null ? tr("foot.own") : tr("foot.ceiling", { n: n(ceiling) })}</span>
+          <Fold>
+            <p>{tr("intro")}</p>
+            {ceiling !== null && <p>{tr("foot.ceiling", { station: tr(`station.${ceiling}`) })}</p>}
+          </Fold>
           <Link href="/shadow">{tr("shadowLink")}</Link>
         </footer>
       </section>
@@ -181,10 +196,13 @@ export function LadderScreen() {
   );
 }
 
-function Row({
+/** One kind of work: its step, its record, and, open, what the next step needs. */
+export function Row({
   row,
   tr,
   locale,
+  measured,
+  named,
   open,
   toggle,
   change,
@@ -192,6 +210,10 @@ function Row({
   row: LadderRow;
   tr: Tr;
   locale: AppLocale;
+  /** Whether any kind of work has a result, so the results column is drawn. */
+  measured: boolean;
+  /** Whether the row names its step: not when the heading says it for every row. */
+  named: boolean;
   open: boolean;
   toggle: () => void;
   change: Change;
@@ -210,45 +232,79 @@ function Row({
       >
         <span className="tl-name">
           <b>{tr(`capability.${row.capability}`)}</b>
-          <span>{tr(`station.${row.station}`)}</span>
+          {named && <span>{tr(`station.${row.station}`)}</span>}
         </span>
         <span
           className="tl-track"
           role="img"
-          aria-label={tr("trackAria", { n: n(row.station), total: n(STATIONS.length) })}
+          aria-label={`${named ? "" : `${tr(`station.${row.station}`)}: `}${tr("trackAria", { n: n(row.station), total: n(STATIONS.length) })}`}
         >
           {STATIONS.map((s) => (
-            <span key={s} className={`tl-cell ${cellState(row, s)}`}>
-              {s === row.station ? n(s) : ""}
-            </span>
+            <span key={s} className={`tl-cell ${cellState(row, s)}`} />
           ))}
         </span>
-        <span className="tl-rec">
-          {row.record.closed === 0 ? (
-            <span className="none">{tr("rec.none")}</span>
-          ) : (
-            <>
-              <span>{tr("rec.measured", { count: row.record.closed })}</span>
-              <span>
-                <span className="gain">{tr("rec.gains", { count: row.record.gains })}</span>
-                {" · "}
-                <span className="loss">{tr("rec.losses", { count: row.record.losses })}</span>
-              </span>
-              {segs.length > 0 && (
-                // The counts beside it are the words; the bar only repeats them.
-                <span className="tl-rec-bar" aria-hidden="true">
-                  <SegBar bare segs={segs} label={tr("record", row.record)} />
+        {measured && (
+          <span className="tl-rec">
+            {row.record.closed === 0 ? (
+              <span className="none">{tr("rec.none")}</span>
+            ) : (
+              <>
+                <span>{tr("rec.measured", { count: row.record.closed })}</span>
+                <span>
+                  <span className="gain">{tr("rec.gains", { count: row.record.gains })}</span>
+                  {" · "}
+                  <span className="loss">{tr("rec.losses", { count: row.record.losses })}</span>
                 </span>
-              )}
-            </>
-          )}
-        </span>
+                {segs.length > 0 && (
+                  // The counts beside it are the words; the bar only repeats them.
+                  <span className="tl-rec-bar" aria-hidden="true">
+                    <SegBar bare segs={segs} label={tr("record", row.record)} />
+                  </span>
+                )}
+              </>
+            )}
+          </span>
+        )}
         <span className="tl-chev" aria-hidden="true">
           {open ? "−" : "+"}
         </span>
       </button>
       {open && <More id={panel} row={row} tr={tr} locale={locale} change={change} />}
     </li>
+  );
+}
+
+/** The limits Lex acts within on its own, as figures: what a yes to that step rests on. */
+function Limits({
+  caps,
+  tr,
+  locale,
+}: {
+  caps: NonNullable<LadderRow["caps"]>;
+  tr: Tr;
+  locale: AppLocale;
+}) {
+  const money = (minor: number) =>
+    presentMoney({ amount_minor: minor, currency: caps.currency }, locale, { whole: true });
+  const figures: [string, string][] = [
+    ["perDay", num(caps.max_actions_per_day, 0, locale)],
+    ["single", money(caps.max_single_action_minor)],
+    ...(caps.max_daily_spend_delta_minor === null
+      ? []
+      : [["budget", money(caps.max_daily_spend_delta_minor)] as [string, string]]),
+    ...(caps.require_approval_above_minor === null
+      ? []
+      : [["above", money(caps.require_approval_above_minor)] as [string, string]]),
+  ];
+  return (
+    <dl className="tl-limits">
+      {figures.map(([key, value]) => (
+        <div key={key}>
+          <dt>{tr(`limits.${key}`)}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -284,23 +340,21 @@ function More({
         </div>
         {row.next && (
           <div className="tl-need">
-            <h3>
-              {tr("needs", {
-                n: num(row.next.to, 0, locale),
-                station: tr(`station.${row.next.to}`),
-              })}
-            </h3>
+            <h3>{tr("needs", { station: tr(`station.${row.next.to}`) })}</h3>
             <ul>
               {row.next.checks.map((c, i) => (
                 <li key={`${c.rule}-${i}`}>
                   <span className={`flag ${c.met ? "ok" : "drift"}`}>
                     {tr(c.met ? "met" : "notMet")}
                   </span>
-                  <span>{tr(ruleKey(c.rule, c.met), c.params ?? {})}</span>
+                  <span>{tr(ruleKey(c.rule, c.met), ruleParams(c, tr))}</span>
                 </li>
               ))}
             </ul>
           </div>
+        )}
+        {row.caps !== null && (row.station === 4 || row.next?.to === 4) && (
+          <Limits caps={row.caps} tr={tr} locale={locale} />
         )}
         {move === "confirm" && <p className="tl-hint">{tr("confirmNote")}</p>}
         <div className="tl-acts">
@@ -315,7 +369,7 @@ function More({
               className="act solid"
               onClick={() => void change({ op: "request", capability: row.capability })}
             >
-              {tr("askLimits")}
+              {tr("raiseTo.4")}
             </button>
           )}
           {move === "confirm" && row.open_request && (
@@ -328,17 +382,15 @@ function More({
             </button>
           )}
           {row.station > 1 && (
-            <>
-              <button type="button" className="act" onClick={() => station(row.station - 1)}>
-                {tr("lower", { station: tr(`station.${row.station - 1}`) })}
-              </button>
-              <span className="tl-hint">{tr("lowerNote")}</span>
-            </>
+            <button type="button" className="act" onClick={() => station(row.station - 1)}>
+              {tr("lower", { station: tr(`station.${row.station - 1}`) })}
+            </button>
           )}
           {move === "ceiling" && (
-            <span className="tl-hint">{tr("ceiling", { station: row.ceiling })}</span>
+            <span className="tl-hint">
+              {tr("ceiling", { station: tr(`station.${row.ceiling}`) })}
+            </span>
           )}
-          {move === "wait" && <span className="tl-hint">{tr("waitHint")}</span>}
         </div>
       </div>
     </div>

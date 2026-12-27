@@ -23,7 +23,7 @@
 // the "charts.cash" catalogue; money and the axis's days in the reader's
 // locale, in the business's currency.
 
-import { useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import "../../app/charts.css";
 import { stepKey } from "../../lib/charts/keys";
@@ -60,8 +60,7 @@ export interface CashChartModel {
 /**
  * The cash flow screen said plainly (2026-11-29): each line carries its own
  * words at its end ("€58,005 if sales are good"), the dashed line says what
- * it is, and a short note says what the two ends mean, in place of a key and
- * a fold. Home's band does not pass it and keeps its look.
+ * it is, and what the two ends mean is in the fold under the chart. Home's band does not pass it and keeps its look.
  */
 export interface CashChartPlain {
   good: (amount: string) => string;
@@ -71,8 +70,8 @@ export interface CashChartPlain {
   under: string;
   /** The chart's one-line subtitle, in the key's place. */
   meta: string;
-  /** What the two ends mean, under the chart. */
-  note: string;
+  /** What the two ends mean and what the figures rest on, folded under the chart. */
+  foot: ReactNode;
   slowCol: string;
   goodCol: string;
 }
@@ -365,10 +364,9 @@ export function CashChart({
 
   if (plain) {
     return (
-      <SheetCard className="sc cf cf-plain" title={model.label} meta={plain.meta}>
+      <SheetCard className="sc cf cf-plain" title={model.label} meta={plain.meta} foot={plain.foot}>
         {plot}
         {readout}
-        <p className="cf-plain-note">{plain.note}</p>
         {table}
       </SheetCard>
     );

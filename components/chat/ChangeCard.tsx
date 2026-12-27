@@ -16,7 +16,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTr } from "../sheet/useTr";
 import type { ChangeCardView } from "./chat-view";
-import { canConfirm, cardFlag, cardKicker } from "./chat-view";
+import { canConfirm, cardKicker } from "./chat-view";
+
+/** The states a card ends in: only these carry a result to print. */
+const FINISHED: ReadonlySet<ChangeCardView["status"]> = new Set(["applied", "queued", "stale"]);
 
 /** The summary as a sentence: one full stop, never two. */
 const sentence = (s: string) => (/[.!?”"]$/.test(s) ? s : `${s}.`);
@@ -31,7 +34,6 @@ export function ChangeCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { tr } = useTr("chat");
-  const flag = cardFlag(card, tr);
 
   const confirm = async () => {
     if (busy) return;
@@ -62,10 +64,12 @@ export function ChangeCard({
       <p className="ak-change-what">{sentence(card.summary)}</p>
       {(card.current !== null || card.proposed !== null) && (
         <dl className="ak-change-vals">
-          <div>
-            <dt>{card.status === "applied" ? tr("change.was") : tr("change.now")}</dt>
-            <dd>{card.current ?? "-"}</dd>
-          </div>
+          {card.current !== null && (
+            <div>
+              <dt>{card.status === "applied" ? tr("change.was") : tr("change.now")}</dt>
+              <dd>{card.current}</dd>
+            </div>
+          )}
           {card.proposed !== null && (
             <div>
               <dt>{card.status === "applied" ? tr("change.now") : tr("change.new")}</dt>
@@ -81,12 +85,10 @@ export function ChangeCard({
         </dl>
       )}
       <div className="ak-change-acts">
-        {canConfirm(card) ? (
+        {canConfirm(card) && (
           <button type="button" className="act" disabled={busy} onClick={() => void confirm()}>
             {card.confirm}
           </button>
-        ) : (
-          <span />
         )}
         <Link className="act" href={card.link}>
           {tr("change.open")}
@@ -97,9 +99,10 @@ export function ChangeCard({
           <span className="live-dot" aria-hidden="true" /> {tr("change.making")}
         </p>
       )}
-      {flag && card.result && (
+      {/* The line above the change already says whether it was made. */}
+      {card.result && FINISHED.has(card.status) && (
         <p className="ak-change-result" role="status">
-          <span className={`flag ${flag.tone}`}>{flag.word}</span> {card.result}
+          {card.result}
         </p>
       )}
       {error && (

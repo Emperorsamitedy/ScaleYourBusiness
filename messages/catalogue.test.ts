@@ -362,14 +362,6 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
     terms: ["review"],
     reason: "“Review your prices” is the verb: look over the prices, not a customer review",
   },
-  "report.panel.legend": {
-    terms: ["support"],
-    reason: "“a range the data supports”: backs up, not customer support",
-  },
-  "report.share.lede": {
-    terms: ["lead"],
-    reason: "“leads into your account”: goes into, not a sales lead",
-  },
   "proposals.empty.lede": {
     terms: ["review"],
     reason: "“ad and content reviews”: SYB's own checks, not customer reviews",
@@ -402,10 +394,6 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   "cash.warning.metaZero": {
     terms: ["account"],
     reason: "an empty bank account, not a sign-in or connected account",
-  },
-  "cash.warning.askBuffer": {
-    terms: ["account"],
-    reason: "the least wanted in the bank account, not a sign-in or connected account",
   },
   "stock.reorder.approving": {
     terms: ["contact"],
@@ -544,11 +532,6 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   "site.audit.role.contact": {
     terms: ["contact"],
     reason: "a website's contact page (the page's role), not a CRM contact",
-  },
-  "support.sla.clock": {
-    terms: ["business"],
-    reason:
-      "“business hours”: working hours (Geschäftszeiten, horario laboral), not the business itself",
   },
   "support.time.fine": {
     terms: ["business"],

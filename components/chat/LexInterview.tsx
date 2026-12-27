@@ -732,7 +732,7 @@ function Reconcile({
         <span className="flag drift">{it("reconcile.flag")}</span>
       </p>
       <p className="lxi-prompt">{it(`reconcile.${finding.kind}`)}</p>
-      <p className="lxi-meta inset">{finding.message}</p>
+      <p className="lxi-meta">{finding.message}</p>
       <p className="lxi-row">
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("confirm")}>
           {it("reconcile.confirm")}
@@ -1092,7 +1092,28 @@ export function LexInterview({
                 {left > 0 && ` · ${tr("interview.left", { count: left })}`}
               </span>
             )}
+            {/* What the interview is on, and the ways to another part or out; the ways to answer
+                stand under the question. */}
+            <span className="lxi-ways">
+              {canChoose && (
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  aria-expanded={choosing}
+                  onClick={() => setChoosing((o) => !o)}
+                >
+                  {choosing ? it("bank.hide") : it("bank.all")}
+                </button>
+              )}
+              <button type="button" className="lxi-link" disabled={busy} onClick={onStop}>
+                {tr("interview.stop")}
+              </button>
+            </span>
           </p>
+          {choosing && (
+            <Parts areas={areas} active={question.section} busy={busy} onChoose={choosePart} />
+          )}
           <Explain
             key={`i-${question.id}`}
             text={question.help}
@@ -1196,27 +1217,7 @@ export function LexInterview({
             >
               {it("question.skip")}
             </button>
-            {canChoose && (
-              <button
-                type="button"
-                className="lxi-link"
-                disabled={busy}
-                aria-expanded={choosing}
-                onClick={() => setChoosing((o) => !o)}
-              >
-                {choosing ? it("bank.hide") : it("bank.all")}
-              </button>
-            )}
-            <button type="button" className="lxi-link" disabled={busy} onClick={onStop}>
-              {tr("interview.stop")}
-            </button>
           </p>
-          {focus !== null && area && !choosing && (
-            <p className="lxi-meta">{it("stage.focus", { area: areaName(area.section, it) })}</p>
-          )}
-          {choosing && (
-            <Parts areas={areas} active={question.section} busy={busy} onChoose={choosePart} />
-          )}
         </div>
       )}
 

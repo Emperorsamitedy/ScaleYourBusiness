@@ -28,7 +28,7 @@
   display: block;
   margin-top: 2px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--sheet-ink-2);
 }
@@ -118,7 +118,7 @@
 }
 .st-rank-math {
   margin-top: 3px !important;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
@@ -126,7 +126,7 @@
 .st-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .st-copy.live {
@@ -134,7 +134,7 @@
   align-items: center;
   gap: var(--s-2);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .st-foot-row {
   display: flex;
@@ -216,7 +216,7 @@
 }
 .st-mono {
   font-family: var(--f-fig);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .st-warn {
   margin-top: 0;
@@ -229,7 +229,7 @@
   margin: 6px 0 0;
   padding-left: 18px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
@@ -269,7 +269,7 @@
 .st-holiday.fold > summary {
   /* The words can run to two lines in a narrow column: the marker stays with the first. */
   align-items: baseline;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .st-holiday .fold-body {
   margin-top: 4px;
@@ -305,25 +305,18 @@
   text-align: right;
   white-space: nowrap;
 }
-.st-lede {
-  margin: 8px 0 0;
-  max-width: var(--measure);
-  color: var(--desk-ink-2);
-  font-size: 16px;
-  line-height: 1.5;
-}
 .st-screen > .st-card {
   margin-top: 16px;
 }
 .st-src-line {
   margin: 0 0 14px;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .st-why {
   margin: 6px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
@@ -348,7 +341,7 @@
 }
 .st-oi p {
   margin: 0 0 8px;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .st-oi .st-oi-name {
@@ -365,16 +358,42 @@
   border-top: var(--hair);
   font-size: 14px;
 }
+/* The order stands beside its item behind one rule, not in a box of its own. */
 .st-po-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  padding-left: 32px;
+  border-left: var(--hair);
+}
+.st-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 10px 0 14px;
+}
+.st-figs dt {
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.st-figs dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.st-oi .st-late {
+  color: var(--st-alarm);
+  font-weight: 600;
+}
+.st-empty-go {
+  margin-top: 14px;
 }
 .st-screen .st-po {
   margin: 0;
-  padding: 16px 18px;
-  border: var(--hair);
-  border-radius: var(--r-m, 6px);
+  padding: 0;
+  border: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -419,7 +438,7 @@
 }
 .st-po-total {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -473,7 +492,7 @@
 .st-lasts thead th,
 .st-ways thead th {
   padding-top: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   vertical-align: bottom;
 }
@@ -553,7 +572,7 @@
 }
 .st-key {
   margin: 12px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .st-key i {
@@ -566,32 +585,6 @@
 }
 
 /* Not selling */
-.st-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 12px;
-}
-.st-tile {
-  padding: 14px 16px;
-  border: var(--hair);
-  border-radius: var(--r-m, 6px);
-}
-.st-tile p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.st-tile .st-tile-name {
-  margin-bottom: 4px;
-  font-size: 15px;
-  font-weight: 650;
-}
-.st-tile .st-tile-fig {
-  margin-top: 8px;
-  font-size: 20px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
 .st-ways th .word {
   margin-left: 8px;
 }
@@ -619,11 +612,6 @@
 }
 
 /* On the desk, under the cards: desk ink, where paper ink cannot be read. */
-.st-read {
-  margin: 14px 0 0;
-  font-size: 13.5px;
-  color: var(--desk-ink-2);
-}
 .st-screen > .st-how {
   margin-top: 14px;
   color: var(--desk-ink-2);
@@ -631,7 +619,7 @@
 .st-list {
   margin: 0;
   padding: 0 0 0 18px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .st-list li + li {
@@ -642,6 +630,11 @@
   .st-order {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+  .st-po-col {
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: var(--hair);
   }
 }
 @media (max-width: 760px) {

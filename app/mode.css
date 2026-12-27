@@ -14,14 +14,14 @@
   color: var(--sheet-ink-2);
 }
 .md-fold {
-  margin: 0 0 15px;
+  margin: 12px 0 0;
   max-width: var(--measure);
 }
 .md-lede {
   margin: 6px 0 0;
   max-width: var(--measure);
   color: var(--desk-ink-2);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* where things stand: the day, the dates, a bar, the owner's note, two actions */
@@ -46,11 +46,11 @@
   margin: 0;
 }
 .md-stand-head b {
-  font-size: 17px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 600;
 }
 .md-stand-head span {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .md-bar {
@@ -71,7 +71,7 @@
   padding: 10px 14px;
   border-left: 3px solid var(--ok);
   background: var(--inset);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .md-note-label {
@@ -110,14 +110,6 @@
 .md-always li:last-child {
   border-bottom: 0;
 }
-.md-other {
-  margin: 12px 0 0;
-  max-width: var(--measure);
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--sheet-ink-2);
-}
-
 @media (max-width: 899px) {
   .md-grid {
     grid-template-columns: minmax(0, 1fr);

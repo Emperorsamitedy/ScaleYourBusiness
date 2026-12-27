@@ -25,23 +25,21 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-import { basisName } from "../report/basis";
+import type { Basis } from "../report/basis";
 
 /**
  * L-3b (TASKS-LANGUAGES.md): the simulator's words — the "simulate"
- * catalogue, the basis names from "sheet" — and the reader's locale,
- * English by default so English has one source. The arithmetic lines,
+ * catalogue, basis names included — and the reader's locale, English by
+ * default so English has one source. The arithmetic lines,
  * titles and reasons lib/simulate words are its own "simulateWords"
  * (lib/simulate/words.ts, L-4b), already worded when they reach here.
  */
 export interface SimWords {
   tr: Tr;
-  sheet: Tr;
   locale: AppLocale;
 }
 export const ENGLISH_SIM = (): SimWords => ({
   tr: englishTr("simulate"),
-  sheet: englishTr("sheet"),
   locale: "en",
 });
 
@@ -68,6 +66,18 @@ export interface CellView {
   detail: string;
 }
 
+/** What a figure rests on, in plain words: "Measured · from you". */
+export function basisWords(bases: readonly Basis[], w: SimWords = ENGLISH_SIM()): string {
+  const said = bases.map((b) => w.tr(`basis.${b}`)).join(" · ");
+  return said.charAt(0).toLocaleUpperCase(intlTag(w.locale)) + said.slice(1);
+}
+
+/** What every figure in the list rests on, so it is said once; null when they differ. */
+export function sharedBasis(views: readonly CellView[]): string | null {
+  const said = views.filter((v) => v.flag === null).map((v) => v.basis);
+  return said.length > 1 && said[0] !== "" && said.every((b) => b === said[0]) ? said[0]! : null;
+}
+
 /** Pure: one table cell in words. A gap is never printed as a number. */
 export function cellView(
   cell: Cell,
@@ -80,7 +90,7 @@ export function cellView(
       figure: valueText(cell.range, unit, currency, cell.exact, w.locale),
       basis:
         cell.bases.length > 0
-          ? cell.bases.map((b) => basisName(b, w.sheet)).join(" · ")
+          ? basisWords(cell.bases, w)
           : cell.exact
             ? w.tr("cell.setByOption")
             : "",

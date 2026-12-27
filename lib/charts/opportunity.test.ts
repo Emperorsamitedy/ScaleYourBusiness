@@ -184,7 +184,7 @@ describe("empty capacity — only on a capacity the owner gave", () => {
     const c = priced(emptyCapacity(short, stated, W));
     expect(c.total).toEqual({ low_minor: 4000, high_minor: 4000, currency: "EUR" });
     expect(c.basis).toBe("DERIVED");
-    expect(c.basis_note).toMatch(/STATED/);
+    expect(c.basis_note).toMatch(/stated/);
   });
 
   it("doesn't count a no-show slot as empty: those are priced on their own line", () => {
@@ -233,7 +233,7 @@ describe("empty capacity — only on a capacity the owner gave", () => {
   it("names an estimated capacity as estimated", () => {
     const b = bookings((i) => (i === 3 ? { completed: 9, revenue_minor: 9 * 4000 } : {}));
     expect(priced(emptyCapacity(b, { per_week: 70, basis: "ESTIMATED" }, W)).basis_note).toMatch(
-      /ESTIMATED/,
+      /estimated/,
     );
   });
 });

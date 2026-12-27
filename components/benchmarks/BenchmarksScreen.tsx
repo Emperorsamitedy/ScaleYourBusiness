@@ -46,6 +46,7 @@ import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import type { BenchWords } from "./view";
 import { dateWords, footLine, headline, sizeNote } from "./view";
+import { Retry } from "../sheet/Retry";
 
 type Load =
   | { phase: "loading" }
@@ -154,9 +155,11 @@ function Line({ line, others }: { line: BenchLine; others: string }) {
         <p className="bm-copy">{line.why}</p>
         {line.status === "missing" && <Needs needs={line.needs} />}
         {line.gap_note && (
-          <p className="bm-caveat">
-            {t.rich("plain.caveat", { note: line.gap_note, b: (c) => <b>{c}</b> })}
-          </p>
+          <Fold>
+            <p className="bm-caveat">
+              {t.rich("plain.caveat", { note: line.gap_note, b: (c) => <b>{c}</b> })}
+            </p>
+          </Fold>
         )}
       </SheetCard>
     );
@@ -168,13 +171,13 @@ function Line({ line, others }: { line: BenchLine; others: string }) {
       <LineHead line={line} scope={scope} />
       <Bars line={line} others={others} />
       <p className="bm-say">{tr(say, { gap: line.gap_words })}</p>
-      {line.gap_note && (
-        <p className="bm-caveat">
-          {t.rich("plain.caveat", { note: line.gap_note, b: (c) => <b>{c}</b> })}
-        </p>
-      )}
       <Needs needs={line.needs} />
-      <Fold summary={tr("plain.how")}>
+      <Fold>
+        {line.gap_note && (
+          <p className="bm-caveat">
+            {t.rich("plain.caveat", { note: line.gap_note, b: (c) => <b>{c}</b> })}
+          </p>
+        )}
         <p className="bm-copy bm-cell">
           {line.cell.flag
             ? tr("cellFlagged", { words: line.cell.words, flag: line.cell.flag })
@@ -238,8 +241,7 @@ const READING_SAY: Record<string, string> = {
 /** I-44a: the margin's large gap, and the proposal it may prompt. */
 function GapCard({ view, onProposed }: { view: BenchView; onProposed: () => Promise<void> }) {
   const t = useTranslations("benchmarkGap");
-  const { tr, locale } = useWords();
-  const how = tr("how");
+  const { locale } = useWords();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const gap = view.gap;
@@ -262,12 +264,8 @@ function GapCard({ view, onProposed }: { view: BenchView; onProposed: () => Prom
     }
   };
   return (
-    <SheetCard
-      className="bm-line"
-      label={t("label")}
-      title={t("title", { points: num(gap.points, 1, locale) })}
-    >
-      <p className="bm-needs">
+    <SheetCard className="bm-line" title={t("title", { points: num(gap.points, 1, locale) })}>
+      <div className="bm-gap-act">
         {view.proposal ? (
           <>
             <span className="word boxed">{t("status", { status: view.proposal.status })}</span>{" "}
@@ -276,17 +274,22 @@ function GapCard({ view, onProposed }: { view: BenchView; onProposed: () => Prom
         ) : view.held ? (
           <span>{view.held}</span>
         ) : (
-          <button type="button" className="act" disabled={busy} onClick={() => void propose()}>
+          <button
+            type="button"
+            className="act solid"
+            disabled={busy}
+            onClick={() => void propose()}
+          >
             {busy ? t("drafting") : t("propose")}
           </button>
         )}
-      </p>
+      </div>
       {note && (
         <p className="bm-copy" role="status">
           {note}
         </p>
       )}
-      <Fold summary={how}>
+      <Fold>
         <p className="bm-copy">{t("rule", { threshold: num(gap.threshold_points, 0, locale) })}</p>
         <p className="bm-copy">{t("where")}</p>
       </Fold>
@@ -329,6 +332,7 @@ export function BenchmarksScreen({ peers }: { peers?: ReactNode } = {}) {
     return (
       <Frame title={tr("error.title")}>
         <p className="bm-copy on-desk">{tr("error.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -352,32 +356,31 @@ export function BenchmarksScreen({ peers }: { peers?: ReactNode } = {}) {
   return (
     <Frame
       title={tr("plain.title", { group: r.head.group, country: r.head.country })}
-      notes={
-        <>
-          <p className="bm-lede">
-            {tr("plain.lede", { group: r.head.group, country: r.head.country })}
-          </p>
-          {note && (
-            <p className="bm-note">
-              {note} <Link href="/intake?ask=1.6">{tr("addPeople")}</Link>
-            </p>
-          )}
-        </>
+      aside={
+        note && (
+          <span className="on-desk">
+            <Link className="act" href="/intake?ask=1.6">
+              {tr("addPeople")}
+            </Link>
+          </span>
+        )
       }
+      notes={<p className="ph-lede">{tr("plain.lede")}</p>}
     >
+      <GapCard view={load.view} onProposed={read} />
       <div className="bm-cards">
         {r.lines.map((l) => (
           <Line key={l.key} line={l} others={others} />
         ))}
       </div>
-      <div className="bm-stack">
-        <GapCard view={load.view} onProposed={read} />
-        {peers}
-      </div>
+      {peers}
       <p className="bm-source">
         {tr("plain.source", { updated: dateWords(r.source.updated, w.locale) })}
       </p>
-      <Fold summary={tr("how")}>
+      <Fold>
+        <p className="bm-note">
+          {tr("plain.totals")} {note}
+        </p>
         <p className="bm-note">{r.head.covers}</p>
         <p className="bm-foot">{footLine(r.source, r.caveat, w)}</p>
       </Fold>

@@ -4,8 +4,6 @@
   margin: 18px 0 4px;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--mut);
 }
 .idea-result .idea-h:first-of-type {
@@ -44,4 +42,106 @@
 .entry-q textarea {
   min-height: 96px;
   font: inherit;
+}
+
+/* the check's short answers share a row: name, field and the note under it
+   each stand on one line across the row, however long a name runs */
+.ax-dress .idea-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 14px;
+}
+.idea-form > :is(button, [role="alert"]) {
+  grid-column: 1 / -1;
+}
+.idea-form > button {
+  margin-top: 8px;
+}
+.ax-dress .idea-form > .entry-q {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.idea-form > .entry-q > span:first-child {
+  align-self: end;
+  padding-top: 4px;
+}
+.ax-dress .idea-hint {
+  color: var(--ax-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+/* an example inside a box is read, not guessed at: 5.9:1 on white */
+.ax-dress .entry-col .entry-q ::placeholder {
+  color: var(--ax-muted);
+  opacity: 1;
+}
+
+/* figures under their own names: the name left, the figure right, ruled */
+.idea-figs {
+  margin: 0;
+}
+.idea-figs > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ax-soft, var(--rule-soft));
+  font-size: 14px;
+}
+.idea-figs > div:last-child {
+  border-bottom: 0;
+}
+.idea-figs dt {
+  color: var(--ax-muted, var(--mut));
+}
+.idea-figs dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.idea-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.idea-table :is(th, td) {
+  padding: 8px 0 8px 12px;
+  border-bottom: 1px solid var(--ax-soft, var(--rule-soft));
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  vertical-align: baseline;
+}
+.idea-table :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.idea-table :is(thead th, tbody th) {
+  color: var(--ax-muted, var(--mut));
+}
+.idea-table thead th {
+  font-size: 13px;
+}
+.idea-table tbody td {
+  font-weight: 600;
+}
+.idea-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* the answer the result opens with is a sentence, not a lone number */
+.ax-dress .idea-result .entry-figure {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.ax-dress .idea-note {
+  margin: 0;
+}
+.ax-dress .fold > summary,
+.ax-dress .fold-body {
+  color: var(--ax-muted);
 }

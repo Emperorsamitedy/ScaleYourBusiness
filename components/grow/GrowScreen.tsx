@@ -3,9 +3,8 @@
 // /grow — Grow's front page (2026-11-23, the owner: "so many pages ... that
 // don't really have any clarity to simple users", Grow first). Pressing Grow
 // opens here: every tool this business sees, in one list (TASKS-TEDI 94: the
-// menu's two groups stay in the menu), each as a card saying what it does in
-// one line, the one counted figure it has where it has one, and the button to
-// press next.
+// menu's two groups stay in the menu), a row each: what it does in one line,
+// the one counted figure it has where it has one, and the button to press next.
 // Which tools show is the menu's own rule (AppFrame visibleGroups), so the
 // front page and the rail never disagree.
 
@@ -42,38 +41,40 @@ export function GrowScreen() {
         <p className="gw-line">{t("lede")}</p>
       </PageHead>
       {counts === null && read.state === "reading" ? (
-        <div className="gw-card">
-          <Skeleton lines={4} />
+        <div className="gw-list gw-wait">
+          <Skeleton lines={6} />
         </div>
       ) : (
-        <div className="gw-grid">
+        <ul className="gw-list">
           {shown.map(({ tool, item }) => {
             const status = toolStatus(tool, counts);
             const second = SECOND[tool];
             return (
-              <article key={tool} className="gw-card">
-                <ScreenIcon href={item.href} size={22} />
-                <h2 className="gw-name">{nav(`item.${itemKey(item)}`)}</h2>
-                <p className="gw-what">{t(`tools.${tool}.line`)}</p>
+              <li key={tool} className="gw-row">
+                <ScreenIcon href={item.href} size={20} />
+                <div className="gw-said">
+                  <h2 className="gw-name">{nav(`item.${itemKey(item)}`)}</h2>
+                  <p className="gw-what">{t(`tools.${tool}.line`)}</p>
+                </div>
                 {status && (
                   <p className={status.kind === "unanswered" ? "gw-status gw-due" : "gw-status"}>
                     {t(status.kind, { count: status.count })}
                   </p>
                 )}
                 <p className="gw-acts">
-                  <Link className="gw-go" href={item.href}>
-                    {t(`tools.${tool}.go`)}
-                  </Link>
                   {second && (
-                    <Link className="gw-go gw-go-quiet" href={second}>
+                    <Link className="gw-second" href={second}>
                       {t("tools.test.go2")}
                     </Link>
                   )}
+                  <Link className="gw-go" href={item.href}>
+                    {t(`tools.${tool}.go`)}
+                  </Link>
                 </p>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </main>
   );

@@ -1,20 +1,18 @@
 "use client";
 
-// The diagnosis report — Session G (P1-34..41), UX spec §7, set as the
-// owner's report design (2026-10-17): a focused view with its own ink
-// masthead (AppFrame shows no rail here), a left sub-nav, the diagnostic
-// panel, and a non-modal derivation sheet ("WHY →") beside it.
+// The diagnosis report (P1-34..41, UX spec §7), laid out as a list-first
+// page (specs/screen-criteria-v1.md, 2026-12-27): the headline range with
+// Print and Share beside it, then the findings and the key figures side by
+// side, then the recommendations with their two equal answers, what was
+// measured against what was said (rule 11), margins, trading hours, and the
+// questions that would sharpen it.
 //
-// Every figure is real: the panel's rows are the unit economics the
-// service computed (each with derived_from + formula, rule 6) or refused
-// to compute (with the reason); the derivation sheet's history is the
-// superseded field_records of the inputs (rule 3). Where the data has no
-// reference range, no money-a-month and no prior, the cell says "-" —
-// components/report/panel.ts states each of those rules and tests them.
-//
-// Below the panel: the findings with their evidence, what was measured
-// against what was said (rule 11), the recommendations with their two
-// equal-weight answers, trading hours, and what would sharpen this.
+// Every figure is real: the key figures are the unit economics the service
+// computed (each with derived_from + formula, rule 6) or refused to compute
+// (with the reason); "Why" on a figure turns the card into its explanation,
+// whose history is the superseded field_records of its inputs (rule 3).
+// Prose, evidence, cases and assumptions open under each row and are printed
+// in full on paper (details.rq-proof).
 
 import "../../app/report.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -29,17 +27,18 @@ import { hoursLineWords } from "../../lib/hours/words";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { rangeOf } from "../../lib/i18n/range";
 import { intlTag } from "../../lib/i18n/locales";
-import { delta, moneyFig, moneyText, num } from "../sheet/num";
+import { wholeMoney } from "../../lib/cash/model";
+import { delta, moneyText, num } from "../sheet/num";
 import { Fold } from "../sheet/Fold";
 import { RelatedLinks } from "../nav/RelatedLinks";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
+import { useRole } from "../auth/RoleContext";
 import type { LeftOpen } from "../../lib/intake/types";
 import { answerName } from "../intake/record";
 import { ShareCard } from "./ShareCard";
-import { WhyFold } from "./WhyFold";
-import type { Basis } from "./basis";
-import { BASES, basisMeaning, basisName, basisOf, gapWord, sourceLabel } from "./basis";
+import { basisMeaning, basisOf, gapWord, sourceLabel } from "./basis";
+import type { BasisInput } from "./basis";
 import {
   columnDecimals,
   fmtDate,
@@ -47,8 +46,6 @@ import {
   forecastRange,
   isMoneyLike,
   numberDecimals,
-  rangeText,
-  severityFlag,
   signedMoney,
 } from "./figures";
 import type { MoneyLike, Severity } from "./figures";
@@ -64,19 +61,22 @@ import {
   severityTally,
   valueText,
 } from "./panel";
-import type { FactInfo, FactMap, Rec, ReportView, StatedVsMeasuredRow } from "./types";
+import type {
+  FactInfo,
+  FactMap,
+  Finding,
+  Gap,
+  Rec,
+  ReportView,
+  StatedVsMeasuredRow,
+} from "./types";
 import { Logo } from "../brand/Mark";
-import { HBars, SegBar } from "../charts/Viz";
-import type { Tone } from "../charts/Viz";
-import { RangeBar } from "../sheet/RangeBar";
+import { HBars } from "../charts/Viz";
+import { Retry } from "../sheet/Retry";
 
-/** The menu's counts (app/api/nav) — the masthead and sub-nav print only what they know. */
+/** The menu's business name (app/api/nav), for a printed report without one of its own. */
 interface NavCounts {
   business: string | null;
-  watch: { day: number; of: number } | null;
-  pending: number;
-  facts: number;
-  connections: number;
 }
 
 /** UX spec §7: reasons pre-filled as chips — a required field produces junk. */
@@ -86,13 +86,19 @@ const CASES = new Set(["base", "downside", "upside"]);
 
 const NONE = <span className="rq-none">-</span>;
 
-/** The severity bar's marks: heavier the more urgent, the tally's own tints. */
-const SEVERITY_TONE: Readonly<Record<Severity, Tone>> = {
+/** The severity word's ink: only what is urgent is tinted. */
+const SEVERITY_TONE: Readonly<Record<Severity, string>> = {
   critical: "alarm",
   high: "drift",
-  medium: "soft",
-  low: "faint",
+  medium: "low",
+  low: "low",
 };
+
+/** How many measured lines and open questions show before the rest fold away. */
+const FIRST_ROWS = 5;
+const FIRST_GAPS = 3;
+
+const upper = (x: string): string => x.replace(/^./, (c) => c.toUpperCase());
 
 /** The report's translator, its shared sheet words, and the reader's locale. */
 function useWords() {
@@ -154,7 +160,7 @@ function useClock(locale: AppLocale): string | null {
   return now;
 }
 
-/* ── the masthead ── */
+/* ── the masthead: paper only, the app shows its own bar on a screen ── */
 
 function Masthead({
   map,
@@ -165,7 +171,7 @@ function Masthead({
   currency: string | null;
   nav: NavCounts | null;
 }) {
-  const { t, locale } = useWords();
+  const { locale } = useWords();
   const clock = useClock(locale);
   const business =
     map?.["identity.business_name"]?.value ??
@@ -175,118 +181,49 @@ function Masthead({
   const platform = map?.["presence.platforms"]?.value ?? null;
   const context = [business, platform, currency].filter((x): x is string => !!x);
   return (
-    <header className="rq-mast">
+    <header className="rq-mast rq-mast-print">
       <div className="rq-mast-l">
-        <Link href="/watch" className="rq-mark">
+        <span className="rq-mark">
           <Logo onDark />
-        </Link>
+        </span>
         {context.length > 0 && <span className="rq-ctx">{context.join(" · ")}</span>}
       </div>
-      <div className="rq-mast-r">
-        {nav?.watch && (
-          <span className="rq-live">
-            <span className="rq-sq" aria-hidden="true" />
-            {t("mast.watching", { day: nav.watch.day, of: nav.watch.of })}
-          </span>
-        )}
-        {clock && <span className="rq-clock">{clock}</span>}
-      </div>
+      <div className="rq-mast-r">{clock && <span className="rq-clock">{clock}</span>}</div>
     </header>
-  );
-}
-
-/* ── the sub-nav ── */
-
-function SubNav({ findings, nav }: { findings: number | null; nav: NavCounts | null }) {
-  const { t, locale } = useWords();
-  const count = (n: number | null | undefined) => (n == null ? "-" : num(n, 0, locale));
-  return (
-    <nav className="rq-sub noprint" aria-label={t("sub.label")}>
-      <ul>
-        <li>
-          <a href="#rq-findings" className="rq-sub-i on" aria-current="page">
-            <span>{t("sub.findings")}</span>
-            <span className="rq-sub-n">{count(findings)}</span>
-          </a>
-        </li>
-        <li>
-          <Link href="/proposals" className="rq-sub-i">
-            <span>{t("sub.decisions")}</span>
-            <span className="rq-sub-n">{count(nav?.pending)}</span>
-          </Link>
-        </li>
-        <li>
-          <Link href="/profile" className="rq-sub-i">
-            <span>{t("sub.record")}</span>
-            <span className="rq-sub-n">{count(nav?.facts)}</span>
-          </Link>
-        </li>
-        {/* No backing feature yet: shown, not linked, never counted. */}
-        <li>
-          <span className="rq-sub-i off" aria-disabled="true" title={t("sub.notBuilt")}>
-            <span>{t("sub.shadow")}</span>
-            <span className="rq-sub-n">-</span>
-          </span>
-        </li>
-        <li>
-          <span className="rq-sub-i off" aria-disabled="true" title={t("sub.notBuilt")}>
-            <span>{t("sub.outcomes")}</span>
-            <span className="rq-sub-n">-</span>
-          </span>
-        </li>
-      </ul>
-      <hr className="rq-sub-rule" />
-      <ul>
-        <li>
-          <span className="rq-sub-i off" aria-disabled="true" title={t("sub.notBuilt")}>
-            <span>{t("sub.rules")}</span>
-            <span className="rq-sub-n">-</span>
-          </span>
-        </li>
-        <li>
-          <Link href="/connections" className="rq-sub-i">
-            <span>{t("sub.connections")}</span>
-            <span className="rq-sub-n">{count(nav?.connections)}</span>
-          </Link>
-        </li>
-      </ul>
-      <button type="button" className="rq-print" onClick={() => window.print()}>
-        {t("sub.print")}
-      </button>
-    </nav>
   );
 }
 
 /* ── the provenance of one recorded fact ── */
 
-function BasisWord({ basis }: { basis: Basis | null }) {
-  const { t, st } = useWords();
-  return <b className="rq-basis">{basis ? basisName(basis, st) : t("fact.basisNotRecorded")}</b>;
+/** "You told me", and "your own estimate" where it was one. */
+function useSourceWords() {
+  const { st } = useWords();
+  return (f: BasisInput): string => {
+    const basis = basisOf(f);
+    if (basis === null) return gapWord(f.status, st).toLocaleLowerCase();
+    const source = sourceLabel(f.source_kind, st);
+    return basis === "ESTIMATED" ? `${source} · ${basisMeaning(basis, st)}` : source;
+  };
 }
 
 function FactLine({ f }: { f: FactInfo | undefined }): ReactNode {
-  const { t, st, locale } = useWords();
+  const { t, locale } = useWords();
+  const source = useSourceWords();
   if (!f) return <>{t("fact.notInSnapshot")}</>;
-  const basis = basisOf(f);
   return (
     <>
-      {basis !== null ? (
-        <BasisWord basis={basis} />
-      ) : (
-        <b className="rq-basis">{gapWord(f.status, st)}</b>
-      )}{" "}
-      · {sourceLabel(f.source_kind, st)}
+      {source(f)}
       {f.observed_at !== undefined && <> · {fmtDate(f.observed_at, locale)}</>}
     </>
   );
 }
 
-/* ── the diagnostic panel ── */
+/* ── the head and the key figures ── */
 
-function signed(m: MoneyLike, locale: AppLocale): string {
-  return m.amount_minor < 0
-    ? `−${moneyText(-m.amount_minor, m.currency, locale)}`
-    : moneyText(m.amount_minor, m.currency, locale);
+/** "+€212": whole money with its sign, for a range read at a glance. */
+function signedWhole(m: MoneyLike, locale: AppLocale): string {
+  const text = wholeMoney(Math.abs(m.amount_minor), m.currency, locale);
+  return `${m.amount_minor < 0 ? "−" : m.amount_minor > 0 ? "+" : ""}${text}`;
 }
 
 /**
@@ -307,204 +244,144 @@ function WrittenIn({ written, locale }: { written: string; locale: AppLocale }) 
   return <p className="rq-label">{mw("reportWrittenIn", { language })}</p>;
 }
 
-function Panel({
+/** The first sentence of the model's summary; the rest stays under the fold. */
+export function firstSentence(text: string): string {
+  const m = /^.*?[.!?。！？](?=\s|$|[^\s\d])/u.exec(text.trim());
+  return m ? m[0] : text.trim();
+}
+
+/** The title says what the report is worth; Print and Share stand beside it. */
+function Head({
   report,
   rows,
-  selected,
-  onWhy,
+  actions,
 }: {
   report: ReportView;
   rows: MeasureRow[];
-  selected: string | null;
-  onWhy: (id: string) => void;
+  actions?: ReactNode;
 }) {
-  const { t, tr, st, locale } = useWords();
+  const { t, locale } = useWords();
   const head = headline(report.recommendations, report.diagnosis_grade ?? "D");
-  const tally = severityTally(report.findings, tr);
-  const notComputed = rows.filter((r) => r.result === null).length;
-  const computed = rows.length - notComputed;
-  const prior = report.prior ?? null;
-  const perMonth = t("col.perMonth", { currency: report.unit_economics.currency });
-
+  const computed = rows.filter((r) => r.result !== null).length;
+  const whole = (m: MoneyLike) => {
+    const text = wholeMoney(Math.abs(m.amount_minor), m.currency, locale);
+    return m.amount_minor < 0 ? `−${text}` : text;
+  };
   return (
-    <section className="rq-panel" aria-labelledby="rq-panel-h">
-      <header className="rq-panel-head">
-        <p className="rq-label">
-          {t("panel.issued", { issued: fmtDate(report.generated_at, locale) })}
-          {prior && t("panel.prior", { date: fmtDate(prior.generated_at, locale) })}
-        </p>
-        {report.changed_since && report.changed_since.count > 0 && (
-          // S8: the facts under this report have moved since it was written.
-          <p className="rq-stale" role="status">
-            {t("panel.changedSince", { count: report.changed_since.count })}
-          </p>
-        )}
-        <h1 id="rq-panel-h" className="rq-head-line">
-          {head ? (
-            <>
-              <span className="rq-big">
-                {rangeOf(signed(head.range.low, locale), signed(head.range.high, locale), locale)}
-              </span>{" "}
-              <span className="rq-big-unit">
-                {t("panel.headUnit", { ref: `R${head.index + 1}` })}
-              </span>
-            </>
-          ) : rows.length > 0 ? (
-            <>
-              <span className="rq-big">
-                {t("panel.computed", {
+    <header className="ph rq-ph">
+      <div className="ph-main">
+        <h1 className="ph-title">
+          {head
+            ? t(head.range.low.amount_minor < 0 ? "head.change" : "head.more", {
+                range: rangeOf(whole(head.range.low), whole(head.range.high), locale),
+              })
+            : rows.length > 0
+              ? t("head.computed", {
                   computed: num(computed, 0, locale),
                   total: num(rows.length, 0, locale),
-                })}
-              </span>{" "}
-              <span className="rq-big-unit">{t("panel.computedUnit")}</span>
-            </>
-          ) : (
-            <span className="rq-big rq-big-words">{t("panel.diagnosis")}</span>
-          )}
+                })
+              : t("panel.diagnosis")}
         </h1>
-        <p className="rq-tally">
-          {tally.map((x, i) => (
-            <span key={x.word}>
-              {i > 0 && " · "}
-              <b className={`rq-n ${x.tone}`}>{num(x.n, 0, locale)}</b> {x.word}
-            </span>
-          ))}
-          {tally.length === 0 && <span>{t("panel.noFindings")}</span>}
-          {notComputed > 0 && (
-            <span>
+        <p className="ph-lede">
+          {head && <>{t("head.if", { title: head.title })} · </>}
+          {fmtDate(report.generated_at, locale)}
+          {report.changed_since && report.changed_since.count > 0 && (
+            // S8: the facts under this report have moved since it was written.
+            <span role="status">
               {" "}
-              ·{" "}
-              {t.rich("panel.notComputed", {
-                count: notComputed,
-                b: (chunks) => <b className="rq-n low">{chunks}</b>,
-              })}
+              · {t("panel.changedSince", { count: report.changed_since.count })}
             </span>
           )}
-        </p>
-        {tally.length > 0 && (
-          <SegBar
-            bare
-            label={tally.map((x) => `${num(x.n, 0, locale)} ${x.word}`).join(" · ")}
-            segs={tally.map((x) => ({
-              key: x.severity,
-              label: x.word,
-              value: x.n,
-              tone: SEVERITY_TONE[x.severity],
-            }))}
-            onPick={(severity) => {
-              const i = report.findings.findIndex((f) => f.severity === severity);
-              document.getElementById(`rq-f${i + 1}`)?.scrollIntoView({ block: "start" });
-            }}
-          />
-        )}
-        <p className="rq-summary" lang={report.language ?? "en"}>
-          {report.summary}
         </p>
         <WrittenIn written={report.language ?? "en"} locale={locale} />
-      </header>
-
-      {rows.length === 0 ? (
-        <p className="rq-empty">{t("panel.empty")}</p>
-      ) : (
-        <div className="rq-table-wrap">
-          <table className="rq-table">
-            <caption className="sr-only">{t("panel.caption")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t("col.measure")}</th>
-                <th scope="col" className="num">
-                  {t("col.result")}
-                </th>
-                <th scope="col" className="num">
-                  {t("col.prior")}
-                </th>
-                <th scope="col" className="rq-wrap">
-                  {t("col.range")}
-                </th>
-                <th scope="col">{t("col.flag")}</th>
-                <th scope="col" className="num rq-wrap">
-                  {perMonth}
-                </th>
-                <th scope="col">{t("col.basis")}</th>
-                <th scope="col">
-                  <span className="sr-only">{t("col.derivation")}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} className={selected === r.id ? "on" : undefined}>
-                  <th scope="row" className="rq-measure">
-                    {r.name}
-                  </th>
-                  <td className="num rq-result" data-label={t("col.result")}>
-                    {r.result ? (
-                      <>
-                        {r.result.text}
-                        {r.result.unit !== "" && <span className="rq-unit"> {r.result.unit}</span>}
-                      </>
-                    ) : (
-                      NONE
-                    )}
-                  </td>
-                  <td className="num rq-prior" data-label={t("col.priorReport")}>
-                    {r.prior ? fig(r.prior) : NONE}
-                  </td>
-                  <td className="rq-range" data-label={t("col.rangeShort")}>
-                    {NONE}
-                  </td>
-                  <td data-label={t("col.flag")}>
-                    {r.flag ? <span className={`word ${r.flag.tone}`}>{r.flag.word}</span> : NONE}
-                  </td>
-                  <td className="num" data-label={perMonth}>
-                    {NONE}
-                  </td>
-                  <td data-label={t("col.basis")}>
-                    <span className="rq-basis-w">{r.basis ? basisName(r.basis, st) : "-"}</span>
-                  </td>
-                  <td className="rq-why-cell">
-                    <button
-                      type="button"
-                      className="rq-why-btn"
-                      aria-pressed={selected === r.id}
-                      aria-controls="rq-why"
-                      onClick={() => onWhy(r.id)}
-                    >
-                      {t("why.button")}
-                      <span className="sr-only">{t("why.buttonSr", { name: r.name })}</span>
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      <div className="rq-legend">
-        <WhyFold>{t("panel.legend")}</WhyFold>
       </div>
-    </section>
+      {actions && <div className="ph-aside rq-actions noprint">{actions}</div>}
+    </header>
   );
 }
 
-/* ── the derivation sheet (non-modal) ── */
-
-function WhySheet({ report, row }: { report: ReportView; row: MeasureRow | null }) {
-  const { t, st, w } = useWords();
-  if (row === null) {
+/** The measures as a short list; "Why" turns the card into one figure's working. */
+function KeyFigures({ report, rows }: { report: ReportView; rows: MeasureRow[] }) {
+  const { t, locale } = useWords();
+  const [selected, setSelected] = useState<string | null>(null);
+  const back = useRef<HTMLButtonElement>(null);
+  const current = rows.find((r) => r.id === selected) ?? null;
+  const prior = report.prior ?? null;
+  useEffect(() => {
+    if (selected !== null) back.current?.focus();
+  }, [selected]);
+  if (current) {
     return (
-      <aside className="rq-why" id="rq-why" aria-label={t("why.sheet")}>
-        <div className="rq-why-head">
-          <p className="rq-label">{t("why.sheet")}</p>
-          <h2 className="rq-why-title">{t("why.nothing")}</h2>
-        </div>
-        <div className="rq-why-body">
-          <p className="rq-why-words">{t("why.choose")}</p>
-        </div>
-      </aside>
+      <SheetCard
+        className="rq-figs"
+        title={current.name}
+        meta={
+          <button ref={back} type="button" className="act" onClick={() => setSelected(null)}>
+            {t("why.back")}
+          </button>
+        }
+      >
+        <Working report={report} row={current} />
+      </SheetCard>
     );
   }
+  return (
+    <SheetCard
+      className="rq-figs"
+      title={t("why.figures")}
+      meta={prior ? t("panel.prior", { date: fmtDate(prior.generated_at, locale) }) : undefined}
+    >
+      {rows.length === 0 ? (
+        <p className="rq-empty">{t("panel.empty")}</p>
+      ) : (
+        <table className="rq-key">
+          <caption className="sr-only">{t("panel.caption")}</caption>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">{t("col.measure")}</th>
+              <th scope="col">{t("col.result")}</th>
+              <th scope="col">{t("col.derivation")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">
+                  {r.name}
+                  {r.flag && r.result && (
+                    <span className={`word ${r.flag.tone}`}>{r.flag.word}</span>
+                  )}
+                </th>
+                <td className="num">
+                  {r.result ? (
+                    fig(r.result)
+                  ) : (
+                    <span className="rq-none">{r.flag?.word ?? "-"}</span>
+                  )}
+                  {r.prior && (
+                    <span className="rq-was">{t("why.was", { figure: fig(r.prior) })}</span>
+                  )}
+                </td>
+                <td className="rq-key-why noprint">
+                  <button type="button" className="rq-link" onClick={() => setSelected(r.id)}>
+                    {t("why.button")}
+                    <span className="sr-only">{t("why.buttonSr", { name: r.name })}</span>
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </SheetCard>
+  );
+}
+
+/* ── how one figure was worked out ── */
+
+function Working({ report, row }: { report: ReportView; row: MeasureRow }) {
+  const { t, st, w } = useWords();
+  const source = useSourceWords();
   const map = report.fact_map;
   const keys =
     row.computed?.derived_from ?? row.refusal?.missing.filter((k) => !k.includes("<")) ?? [];
@@ -520,78 +397,66 @@ function WhySheet({ report, row }: { report: ReportView; row: MeasureRow | null 
     map,
     words: w,
   });
-
   return (
-    <aside className="rq-why" id="rq-why" aria-label={t("why.sheet")} aria-live="polite">
-      <div className="rq-why-head">
-        <p className="rq-label">{t("why.sheet")}</p>
-        <h2 className="rq-why-title">{row.name}</h2>
+    <div className="rq-working" aria-live="polite">
+      {row.result && (
         <p className="rq-why-fig">
-          {row.result ? (
-            <>
-              <span className="rq-why-num">{row.result.text}</span>
-              {row.result.unit !== "" && <span className="rq-why-unit"> {row.result.unit}</span>}
-            </>
-          ) : (
-            <span className="rq-why-num">-</span>
-          )}
+          <span className="rq-why-num">{fig(row.result)}</span>
           {row.flag && <span className={`word ${row.flag.tone}`}>{row.flag.word}</span>}
         </p>
-      </div>
-      <div className="rq-why-body">
-        <p className="rq-label">{row.computed ? t("why.formula") : t("why.notComputed")}</p>
-        <p className="rq-why-words">{row.computed ? row.words : row.refusal?.why}</p>
-        {row.computed && <p className="rq-why-formula">{row.computed.formula}</p>}
-
-        <p className="rq-label">{row.computed ? t("why.inputs") : t("why.missingInputs")}</p>
-        {inputs.length === 0 && missingWords.length === 0 && (
-          <p className="rq-why-none">{t("why.none")}</p>
-        )}
-        <ul className="rq-inputs">
-          {inputs.map((i) => (
-            <li key={i.key}>
-              <div>
-                <span className="rq-in-name">{i.name}</span>
-                <span className="rq-in-src">
-                  {i.source === NOT_RECORDED
-                    ? row.computed
-                      ? t("fact.notInSnapshot")
-                      : t("why.missing")
-                    : `${i.source} · ${i.basis ? basisName(i.basis, st) : t("why.basisNotRecorded")}`}
-                </span>
-              </div>
-              <span className="rq-in-val">{i.value ?? "-"}</span>
-            </li>
-          ))}
-          {missingWords.map((m) => (
-            <li key={m}>
-              <div>
-                <span className="rq-in-name">{m.charAt(0).toUpperCase() + m.slice(1)}</span>
+      )}
+      <p className="rq-prose">{row.computed ? row.words : row.refusal?.why}</p>
+      {row.computed && <p className="rq-why-formula">{row.computed.formula}</p>}
+      {(inputs.length > 0 || missingWords.length > 0) && (
+        <>
+          <p className="rq-label">{row.computed ? t("why.inputs") : t("why.missingInputs")}</p>
+          <ul className="rq-inputs">
+            {inputs.map((i) => {
+              const f = map[i.key];
+              return (
+                <li key={i.key}>
+                  <div>
+                    <span className="rq-in-name">{i.name}</span>
+                    <span className="rq-in-src">
+                      {i.source === NOT_RECORDED
+                        ? row.computed
+                          ? t("fact.notInSnapshot")
+                          : t("why.missing")
+                        : f
+                          ? source(f)
+                          : i.source}
+                    </span>
+                  </div>
+                  {i.value !== null && <span className="rq-in-val">{i.value}</span>}
+                </li>
+              );
+            })}
+            {missingWords.map((m) => (
+              <li key={m}>
+                <span className="rq-in-name">{upper(m)}</span>
                 <span className="rq-in-src">{t("why.missing")}</span>
-              </div>
-              <span className="rq-in-val">-</span>
-            </li>
-          ))}
-        </ul>
-
-        <p className="rq-label">{t("why.history")}</p>
-        <ul className="rq-hist">
-          {lines.map((l, i) => (
-            <li key={`${l.date}-${i}`}>
-              <span className="rq-hist-d">{l.date}</span>
-              <span className="rq-hist-t">
-                {l.fresh ? <span className="marked">{l.text}</span> : l.text}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {lines.length <= 1 && <p className="rq-why-none">{t("why.noHistory")}</p>}
-      </div>
-    </aside>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {lines.length > 1 && (
+        <Fold label={t("why.history")}>
+          <ul className="rq-hist">
+            {lines.map((l, i) => (
+              <li key={`${l.date}-${i}`}>
+                <span className="rq-hist-d">{l.date}</span>
+                <span className="rq-hist-t">{l.text}</span>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+      )}
+    </div>
   );
 }
 
-/* ── below the panel ── */
+/* ── below the figures ── */
 
 function Evidence({ keys, map }: { keys: string[]; map: FactMap }) {
   const { tr, locale } = useWords();
@@ -644,7 +509,7 @@ function StatedVsMeasured({ rows, map }: { rows: StatedVsMeasuredRow[]; map: Fac
   const dec = columnDecimals(monies);
   const show = (v: unknown): ReactNode => {
     if (typeof v === "number") return num(v, numberDecimals([v]), locale);
-    if (isMoneyLike(v)) return `${moneyFig(v.amount_minor, v.currency, dec, locale)} ${v.currency}`;
+    if (isMoneyLike(v)) return moneyText(v.amount_minor, v.currency, locale);
     // Words against a measurement (no-shows, specs/bookings.md §4): shown, not subtracted.
     if (typeof v === "string" && v.trim() !== "") return v;
     return NONE;
@@ -700,16 +565,13 @@ function StatedVsMeasured({ rows, map }: { rows: StatedVsMeasuredRow[]; map: Fac
                   )}
                 </td>
                 <td className="num" data-label={t("svm.difference")}>
-                  {d === null ? (
-                    NONE
-                  ) : (
-                    <>
-                      {d.currency !== null
+                  {d === null
+                    ? null
+                    : d.pct !== null
+                      ? `${delta(d.pct, 0, locale)} %`
+                      : d.currency !== null
                         ? signedMoney({ amount_minor: d.amount, currency: d.currency }, dec, locale)
                         : delta(d.amount, numberDecimals([d.amount]), locale)}
-                      {d.pct !== null && <> ({delta(d.pct, 1, locale)} %)</>}
-                    </>
-                  )}
                 </td>
               </tr>
             );
@@ -729,12 +591,12 @@ function StatedVsMeasured({ rows, map }: { rows: StatedVsMeasuredRow[]; map: Fac
  * without its provenance in reach).
  */
 function SvmSources({ rows, map }: { rows: StatedVsMeasuredRow[]; map: FactMap }) {
-  const { t, tr, st, locale } = useWords();
+  const { t, tr, locale } = useWords();
+  const source = useSourceWords();
   return (
     <ul className="rq-evidence rq-svm-src">
       {rows.map((s) => {
         const period = /over (\S+)\.\.(\S+)/.exec(s.measured.method);
-        const statedBasis = basisOf(s.stated);
         return (
           <li key={s.field_key}>
             <span className="rq-ev-key">
@@ -754,8 +616,7 @@ function SvmSources({ rows, map }: { rows: StatedVsMeasuredRow[]; map: FactMap }
             </span>
             <span className="src rq-src">
               {t("svm.yours", {
-                basis: statedBasis ? basisName(statedBasis, st) : gapWord(s.stated.status, st),
-                source: sourceLabel(s.stated.source_kind, st),
+                source: source(s.stated),
                 date: fmtDate(s.stated.observed_at, locale),
               })}
             </span>
@@ -782,19 +643,26 @@ function StatedVsMeasuredCard({ rows, map }: { rows: StatedVsMeasuredRow[]; map:
       className="rq-card"
       title={split.material.length === 0 ? t("svm.titleHeld") : t("svm.title")}
       foot={
-        <WhyFold className="rq-proof">
+        <Fold className="rq-proof">
           <p>{t("svm.foot")}</p>
           <SvmSources rows={rows} map={map} />
-        </WhyFold>
+        </Fold>
       }
     >
-      {split.material.length > 0 && <StatedVsMeasured rows={split.material} map={map} />}
+      {split.material.length > 0 && (
+        <StatedVsMeasured rows={split.material.slice(0, FIRST_ROWS)} map={map} />
+      )}
+      {split.material.length > FIRST_ROWS && (
+        <Fold className="rq-proof" label={t("more", { count: split.material.length - FIRST_ROWS })}>
+          <StatedVsMeasured rows={split.material.slice(FIRST_ROWS)} map={map} />
+        </Fold>
+      )}
       {line !== null && (
         <div className="rq-svm-quiet">
           <p className="rq-summary">{line}</p>
           <button
             type="button"
-            className="act"
+            className="rq-link"
             aria-expanded={open}
             aria-controls="rq-svm-quiet-detail"
             onClick={() => setOpen((o) => !o)}
@@ -850,35 +718,7 @@ function Decline({ onSubmit, busy }: { onSubmit: (reason: string) => void; busy:
   );
 }
 
-/**
- * A recommendation's forecast, in two parts (the owner's third round, L6):
- * the range stays in view, low to high with the base case marked on its bar;
- * the three cases with their arithmetic open under "Why?".
- */
-function ForecastRange({ rec }: { rec: Rec }) {
-  const { t, locale } = useWords();
-  const s = rec.scenario;
-  const range = forecastRange(s.downside_case, s.upside_case, s.base_case);
-  if (range === null) return null;
-  return (
-    <p className="rq-range-line">
-      <span className="rq-label">{t("forecast.range")}</span>
-      <span className="fig rq-range-fig">
-        {rangeText(range, locale)}{" "}
-        <span className="rq-unit">{t("col.perMonth", { currency: range.currency })}</span>
-      </span>
-      <span className="rq-range-bar">
-        <RangeBar
-          scale={[Math.min(0, range.low.amount_minor), Math.max(0, range.high.amount_minor) || 1]}
-          band={[range.low.amount_minor, range.high.amount_minor]}
-          value={s.base_case.profit_delta_monthly?.amount_minor ?? null}
-          actAt={range.low.amount_minor < 0 ? 0 : null}
-        />
-      </span>
-    </p>
-  );
-}
-
+/** The three worked cases behind a recommendation's range, with their arithmetic. */
 function ForecastCases({ rec }: { rec: Rec }) {
   const { t, locale } = useWords();
   const s = rec.scenario;
@@ -938,6 +778,7 @@ function RecommendationItem({
   index,
   reportId,
   map,
+  findings,
   onChanged,
   readOnly,
 }: {
@@ -945,6 +786,7 @@ function RecommendationItem({
   index: number;
   reportId: string;
   map: FactMap;
+  findings: readonly Finding[];
   onChanged: () => Promise<void>;
   /** A shared link (idea 51): the recommendation as written, without the owner's answers. */
   readOnly: boolean;
@@ -970,29 +812,47 @@ function RecommendationItem({
     [reportId, index, onChanged],
   );
 
-  const { t, tr } = useWords();
-  const addresses = rec.addresses.map((i) => `F${i + 1}`).join(", ");
+  const { t, tr, locale } = useWords();
+  const range = forecastRange(
+    rec.scenario.downside_case,
+    rec.scenario.upside_case,
+    rec.scenario.base_case,
+  );
+  const addresses = rec.addresses.flatMap((i) => (findings[i] ? [findings[i].title] : []));
   return (
-    <li className="rq-item">
-      <p className="rq-item-head">
-        <span className="rq-ref">R{index + 1}</span>
-        <span className="rq-label">
+    <li className="rq-item rq-rec">
+      <div className="rq-rec-main">
+        <h3 className="rq-item-title">{rec.title}</h3>
+        <p className="rq-label">
           {t("rec.meta", { effort: rec.effort, undo: rec.reversibility.level })}
-          {addresses !== "" && t("rec.answers", { refs: addresses })}
-        </span>
-      </p>
-      <h3 className="rq-item-title">{rec.title}</h3>
-      <p className="rq-prose">{rec.rationale}</p>
-      <ForecastRange rec={rec} />
-      <p className="rq-inset">
-        <span className="rq-label">{t("rec.breakEven")}</span> {rec.scenario.breakeven_condition}
-      </p>
-      {rec.sensitivity_callouts.map((c) => (
-        <p className="rq-prose" key={c}>
-          <span className="word drift">{t("rec.highSensitivity")}</span> {c}
         </p>
-      ))}
+      </div>
+      {range !== null && (
+        <p className="rq-rec-range">
+          <span className="fig rq-range-fig">
+            {rangeOf(signedWhole(range.low, locale), signedWhole(range.high, locale), locale)}
+          </span>
+          <span className="rq-label">{t("forecast.range")}</span>
+        </p>
+      )}
       <Fold label="why" className="rq-proof">
+        <p className="rq-prose">{rec.rationale}</p>
+        {addresses.length > 0 && (
+          <p className="rq-prose">
+            <strong>{t("rec.answers")}</strong> {addresses.join(" · ")}
+          </p>
+        )}
+        <p className="rq-prose">
+          <strong>{t("rec.breakEven")}</strong> {rec.scenario.breakeven_condition}
+        </p>
+        {rec.sensitivity_callouts.map((c) => (
+          <p className="rq-prose" key={c}>
+            <strong>{t("rec.highSensitivity")}</strong> {c}
+          </p>
+        ))}
+        <p className="rq-prose">
+          <strong>{t("rec.changeMind")}</strong> {rec.reversibility.if_you_change_your_mind}
+        </p>
         <ForecastCases rec={rec} />
         <p className="rq-label rq-sub-h">{t("rec.assumptions")}</p>
         <ul className="rq-evidence">
@@ -1007,9 +867,7 @@ function RecommendationItem({
                     {t("rec.from", { input: inputWords(a.source_field, map, tr) })}
                   </>
                 ) : (
-                  <>
-                    <BasisWord basis="ASSUMED" /> · {t("rec.nobody")}
-                  </>
+                  t("rec.nobody")
                 )}{" "}
                 · {t("rec.sensitivity", { level: a.sensitivity })}
               </li>
@@ -1017,17 +875,14 @@ function RecommendationItem({
           })}
         </ul>
       </Fold>
-      <p className="rq-prose">
-        <strong>{t("rec.changeMind")}</strong> {rec.reversibility.if_you_change_your_mind}
-      </p>
 
       {/* §8: two actions, equal visual weight — "no" is a legitimate answer */}
       {!readOnly && rec.status === "proposed" && !declining && (
         <div className="rp-actions">
-          <button className="rp-act" onClick={() => void respond("look_into")} disabled={busy}>
+          <button className="act" onClick={() => void respond("look_into")} disabled={busy}>
             {t("rec.lookInto")}
           </button>
-          <button className="rp-act" onClick={() => setDeclining(true)} disabled={busy}>
+          <button className="act" onClick={() => setDeclining(true)} disabled={busy}>
             {t("rec.notForUs")}
           </button>
         </div>
@@ -1036,16 +891,13 @@ function RecommendationItem({
         <Decline busy={busy} onSubmit={(reason) => void respond("not_for_us", reason)} />
       )}
       {!readOnly && rec.status === "accepted" && (
-        <p className="rq-responded">
-          <span className="rq-label">{t("rec.recorded")}</span> {t("rec.lookingInto")}
-        </p>
+        <p className="rq-responded">{t("rec.lookingInto")}</p>
       )}
       {!readOnly && rec.status === "rejected" && (
         <p className="rq-responded">
-          <span className="rq-label">{t("rec.declined")}</span>
-          {rec.rejection_reason !== null
-            ? ` ${t("rec.reason", { reason: rec.rejection_reason })}`
-            : ` ${t("rec.noReason")}`}
+          {t("rec.declined")}
+          {rec.rejection_reason !== null &&
+            ` · ${t("rec.reason", { reason: rec.rejection_reason })}`}
         </p>
       )}
     </li>
@@ -1063,27 +915,25 @@ export function ReportBody({
   readOnly,
   onChanged,
   foot,
+  actions,
   children,
 }: {
   report: ReportView;
   readOnly: boolean;
   onChanged: () => Promise<void>;
   /** The footer's last line: the snapshot reference, or the shared-link note. */
-  foot: ReactNode;
+  foot?: ReactNode;
+  /** Owner-only actions beside the title: update, share, print. */
+  actions?: ReactNode;
   /** Owner-only sections drawn above the footer (the share card). */
   children?: ReactNode;
 }) {
-  const { t, st, w, rw, hw, locale } = useWords();
+  const { t, w, tr, rw, hw, locale } = useWords();
   const tb = useTranslations("reportBenchmark");
-  const [selected, setSelected] = useState<string | null>(null);
-  const whyRef = useRef<HTMLDivElement>(null);
   const rows = useMemo(
     () => panelRows(report.unit_economics, report.prior?.unit_economics ?? null, w),
     [report, w],
   );
-  const current =
-    rows.find((r) => r.id === selected) ?? rows.find((r) => r.result !== null) ?? rows[0] ?? null;
-
   // A report on paper carries its proof: a closed fold prints nothing, so the
   // folds that hold evidence, cases and assumptions open for the print and
   // close again after it (their own line is not printed, app/report.css).
@@ -1108,16 +958,6 @@ export function ReportBody({
     };
   }, []);
 
-  const onWhy = useCallback((id: string) => {
-    setSelected(id);
-    // Stacked under the panel (app/report.css, by the room the report has, not
-    // the window's width): bring the sheet into view.
-    const top = whyRef.current?.closest(".rq-top");
-    if (top && getComputedStyle(top).gridTemplateColumns.trim().split(/\s+/).length === 1) {
-      whyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, []);
-
   const eco = report.unit_economics;
   const map = report.fact_map;
   const measured = eco.stated_vs_measured ?? [];
@@ -1129,17 +969,139 @@ export function ReportBody({
     [eco.offers],
   );
 
+  // A margin the chart below already draws is not repeated among the figures; one
+  // that could not be worked out, or needs attention, stays in the list.
+  const figures =
+    margins.length > 1
+      ? rows.filter((r) => !r.id.startsWith("offer:") || r.result === null || r.flag !== null)
+      : rows;
+  const tally = severityTally(report.findings, tr);
+  const lead = firstSentence(report.summary);
+  const lang = report.language ?? "en";
+  const gapRow = (g: Gap) => (
+    <li className="rq-gap" key={g.question_id}>
+      <div>
+        <p className="rq-gap-q">{g.prompt}</p>
+        {/* What an answer buys, only where it says more than that it helps. */}
+        {(g.blocking || /\d/.test(g.buys)) && (
+          <p className="rq-gap-b">
+            {g.blocking && <span className="word drift">{t("gaps.blocking")}</span>}
+            {gapBuysWords(g.buys, g.priority, rw, locale)}
+          </p>
+        )}
+      </div>
+      {!readOnly && (
+        <Link className="act noprint" href={`/intake?ask=${encodeURIComponent(g.question_id)}`}>
+          {t("gaps.answer")}
+        </Link>
+      )}
+    </li>
+  );
+
   return (
     <>
+      <Head report={report} rows={rows} actions={actions} />
       <div className="rq-top">
-        <Panel report={report} rows={rows} selected={current?.id ?? null} onWhy={onWhy} />
-        <div ref={whyRef} className="rq-why-slot">
-          <WhySheet report={report} row={current} />
-        </div>
+        {/* ── findings: a worded flag; colour only tints the word ── */}
+        <SheetCard
+          id="rq-findings"
+          title={
+            report.findings.length === 0
+              ? t("findings.none")
+              : t("findings.title", { count: report.findings.length })
+          }
+          meta={
+            tally.length > 0
+              ? tally.map((x) => `${num(x.n, 0, locale)} ${x.word}`).join(" · ")
+              : undefined
+          }
+          foot={
+            <Fold label={t("findings.summary")} className="rq-proof">
+              <p lang={lang}>{report.summary}</p>
+            </Fold>
+          }
+        >
+          {report.findings.length > 0 ? (
+            <ol className="rq-list rq-finds">
+              {report.findings.map((f, i) => (
+                <li key={f.title} id={`rq-f${i + 1}`}>
+                  <details className="rq-proof rq-find">
+                    <summary>
+                      <span className={`word ${SEVERITY_TONE[f.severity]}`}>
+                        {upper(t(`tally.${f.severity}`))}
+                      </span>
+                      <h3 className="rq-item-title">{f.title}</h3>
+                      <span className="rq-label">
+                        {f.area.replace(/_/g, " ")}
+                        {f.kind === "measured" && (
+                          <span title={t("findings.measuredTitle")}>
+                            {" "}
+                            · {t("findings.measured")}
+                          </span>
+                        )}
+                        {f.kind === "benchmark" && (
+                          <span title={tb("title")}> · {tb("label")}</span>
+                        )}
+                      </span>
+                    </summary>
+                    <div className="rq-find-body">
+                      <p className="rq-prose">{f.detail}</p>
+                      {f.evidence.length > 0 && <Evidence keys={f.evidence} map={map} />}
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          ) : lead !== "" ? (
+            <p className="rq-prose" lang={lang}>
+              {lead}
+            </p>
+          ) : undefined}
+        </SheetCard>
+        <KeyFigures report={report} rows={figures} />
       </div>
 
+      {/* ── recommendations with scenarios and the two equal actions ── */}
+      <SheetCard
+        id="rq-recs"
+        className="rq-card"
+        title={
+          report.recommendations.length === 0
+            ? t("recs.none")
+            : t("recs.title", { count: report.recommendations.length })
+        }
+      >
+        {report.recommendations.length > 0 ? (
+          <ol className="rq-list">
+            {report.recommendations.map((rec, i) => (
+              <RecommendationItem
+                key={rec.title}
+                rec={rec}
+                index={i}
+                reportId={report.id}
+                map={map}
+                findings={report.findings}
+                onChanged={onChanged}
+                readOnly={readOnly}
+              />
+            ))}
+          </ol>
+        ) : undefined}
+      </SheetCard>
+
+      {/* Rule 11 (P2-11): a measurement replaced an estimate, and both are shown. */}
+      {measured.length > 0 && <StatedVsMeasuredCard rows={measured} map={map} />}
+
       {margins.length > 1 && (
-        <SheetCard className="rq-card" title={t("viz.marginsTitle")}>
+        <SheetCard
+          className="rq-card"
+          title={t("viz.marginsTitle")}
+          foot={
+            <Fold className="rq-proof">
+              <p>{t("measure.offer.words")}</p>
+            </Fold>
+          }
+        >
           <HBars
             label={t("viz.marginsTitle")}
             max={100}
@@ -1172,129 +1134,39 @@ export function ReportBody({
         </SheetCard>
       )}
 
-      {/* ── findings: a worded flag; colour only tints the word ── */}
-      <SheetCard
-        id="rq-findings"
-        className="rq-card"
-        label={t("findings.label")}
-        title={
-          report.findings.length === 0
-            ? t("findings.none")
-            : t("findings.title", { count: report.findings.length })
-        }
-      >
-        {report.findings.length > 0 ? (
-          <ol className="rq-list">
-            {report.findings.map((f, i) => {
-              const flag = severityFlag(f.severity, st);
-              return (
-                <li className="rq-item" key={f.title} id={`rq-f${i + 1}`}>
-                  <p className="rq-item-head">
-                    <span className="rq-ref">F{i + 1}</span>
-                    <span className={`word ${flag.tone}`}>{flag.word}</span>
-                    <span className="rq-label">{f.area.replace(/_/g, " ")}</span>
-                    {f.kind === "measured" && (
-                      <span className="rq-label" title={t("findings.measuredTitle")}>
-                        · {t("findings.measured")}
-                      </span>
-                    )}
-                    {f.kind === "benchmark" && (
-                      <span className="rq-label" title={tb("title")}>
-                        · {tb("label")}
-                      </span>
-                    )}
-                  </p>
-                  <h3 className="rq-item-title">{f.title}</h3>
-                  <p className="rq-prose">{f.detail}</p>
-                  {f.evidence.length > 0 && (
-                    <Fold label="why" className="rq-proof">
-                      <Evidence keys={f.evidence} map={map} />
-                    </Fold>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        ) : undefined}
-      </SheetCard>
-
-      {/* Rule 11 (P2-11): a measurement replaced an estimate, and both are shown. */}
-      {measured.length > 0 && <StatedVsMeasuredCard rows={measured} map={map} />}
-
-      {/* ── recommendations with scenarios and the two equal actions ── */}
-      <SheetCard
-        className="rq-card"
-        label={t("recs.label")}
-        title={
-          report.recommendations.length === 0
-            ? t("recs.none")
-            : t("recs.title", { count: report.recommendations.length })
-        }
-      >
-        {report.recommendations.length > 0 ? (
-          <ol className="rq-list">
-            {report.recommendations.map((rec, i) => (
-              <RecommendationItem
-                key={rec.title}
-                rec={rec}
-                index={i}
-                reportId={report.id}
-                map={map}
-                onChanged={onChanged}
-                readOnly={readOnly}
-              />
-            ))}
-          </ol>
-        ) : undefined}
-      </SheetCard>
-
       {/* ── trading hours (P2-30): measured, deterministic, the arithmetic shown ── */}
       {report.trading_hours && (
         <SheetCard
           className="rq-card"
-          label={t("hours.label", {
-            from: fmtDay(report.trading_hours.from, undefined, locale),
-            to: fmtDay(report.trading_hours.to, undefined, locale),
-          })}
           title={
             report.trading_hours.findings.length === 0
               ? t("hours.none")
               : t("hours.title", { count: report.trading_hours.findings.length })
           }
-          meta={hoursLineWords(report.trading_hours.coverage, hw, locale)}
+          meta={!readOnly ? <Link href="/hours">{t("hours.link")}</Link> : undefined}
           foot={
-            <>
-              {hoursLineWords(report.trading_hours.limit, hw, locale)}
-              {!readOnly && (
-                <>
-                  {" "}
-                  <Link href="/hours">{t("hours.link")}</Link>
-                </>
-              )}
-            </>
+            <Fold className="rq-proof">
+              <p>
+                {t("hours.label", {
+                  from: fmtDay(report.trading_hours.from, undefined, locale),
+                  to: fmtDay(report.trading_hours.to, undefined, locale),
+                })}{" "}
+                · {hoursLineWords(report.trading_hours.coverage, hw, locale)}
+              </p>
+              <p>{hoursLineWords(report.trading_hours.limit, hw, locale)}</p>
+              <ul className="rq-evidence">
+                {report.trading_hours.findings.flatMap((f) =>
+                  [f.detail, ...f.arithmetic].map((a) => <li key={f.signal + a}>{a}</li>),
+                )}
+              </ul>
+            </Fold>
           }
         >
           <ul className="rq-list">
             {report.trading_hours.findings.map((f) => (
               <li className="rq-item" key={f.signal}>
-                <p className="rq-item-head">
-                  {f.signal === "too_early" ? (
-                    <span className="word low">{t("hours.tooEarly")}</span>
-                  ) : (
-                    <span className="rq-label">{f.weekdays.join(" · ")}</span>
-                  )}
-                </p>
                 <h3 className="rq-item-title">{f.title}</h3>
-                <p className="rq-prose">{f.detail}</p>
-                {f.arithmetic.length > 0 && (
-                  <Fold label="why" className="rq-proof">
-                    <ul className="rq-evidence">
-                      {f.arithmetic.map((a) => (
-                        <li key={a}>{a}</li>
-                      ))}
-                    </ul>
-                  </Fold>
-                )}
+                {f.signal === "too_early" && <p className="rq-label">{t("hours.tooEarly")}</p>}
               </li>
             ))}
           </ul>
@@ -1303,47 +1175,24 @@ export function ReportBody({
 
       {/* ── what would sharpen this ── */}
       {report.data_gaps.length > 0 && (
-        <SheetCard className="rq-card" label={t("gaps.label")}>
-          <ul className="rq-list">
-            {report.data_gaps.map((g) => (
-              <li className="rq-gap" key={g.question_id}>
-                <div>
-                  <p className="rq-item-head">
-                    <span className="rq-label">{t("gaps.priority", { priority: g.priority })}</span>
-                    {g.blocking && <span className="word drift">{t("gaps.blocking")}</span>}
-                  </p>
-                  <p className="rq-gap-q">{g.prompt}</p>
-                  <p className="rq-gap-b">{gapBuysWords(g.buys, g.priority, rw, locale)}</p>
-                </div>
-                {!readOnly && (
-                  <Link
-                    className="ghost quiet noprint"
-                    href={`/intake?ask=${encodeURIComponent(g.question_id)}`}
-                  >
-                    {t("gaps.answer")}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
+        <SheetCard className="rq-card" title={t("gaps.label")}>
+          <ul className="rq-list">{report.data_gaps.slice(0, FIRST_GAPS).map(gapRow)}</ul>
+          {report.data_gaps.length > FIRST_GAPS && (
+            <Fold
+              className="rq-proof"
+              label={t("more", { count: report.data_gaps.length - FIRST_GAPS })}
+            >
+              <ul className="rq-list">{report.data_gaps.slice(FIRST_GAPS).map(gapRow)}</ul>
+            </Fold>
+          )}
         </SheetCard>
       )}
 
       {children}
 
       <footer className="rq-foot">
-        <p>{foot}</p>
-        <WhyFold>
-          <p>
-            {BASES.map((b, i) => (
-              <span key={b}>
-                {i > 0 && " · "}
-                <b>{basisName(b, st)}</b> {basisMeaning(b, st)}
-              </span>
-            ))}
-          </p>
-          <p>{t("foot")}</p>
-        </WhyFold>
+        <p>{t("foot")}</p>
+        {foot && <p>{foot}</p>}
       </footer>
     </>
   );
@@ -1355,25 +1204,20 @@ function Shell({
   map,
   currency,
   nav,
-  findings,
   children,
 }: {
   map: FactMap | null;
   currency: string | null;
   nav: NavCounts | null;
-  findings: number | null;
   children: ReactNode;
 }) {
   return (
     <div className="rq">
       <Masthead map={map} currency={currency} nav={nav} />
-      <div className="rq-grid">
-        <SubNav findings={findings} nav={nav} />
-        <main className="rq-main">
-          {children}
-          <RelatedLinks />
-        </main>
-      </div>
+      <main className="screen rq-main">
+        {children}
+        <RelatedLinks />
+      </main>
     </div>
   );
 }
@@ -1481,6 +1325,8 @@ export function ReportScreen() {
   /** What going back through the interview would ask, as its closing card counts it. */
   const [open, setOpen] = useState<LeftOpen | null>(null);
   const [toPay, setToPay] = useState(false);
+  /** Only the owner may have it written again (lib/auth/role-actions.ts). */
+  const mayUpdate = useRole().can("report.generate");
 
   const load = useCallback(async (): Promise<boolean> => {
     const res = await fetch("/api/report");
@@ -1618,20 +1464,20 @@ export function ReportScreen() {
   if (state !== "ready" || report === null) {
     const answer = open && answerName(open);
     return (
-      <Shell map={null} currency={null} nav={nav} findings={null}>
-        <SheetCard
-          label={t("state.label")}
-          title={state === "none" ? t("state.noReport") : t("panel.diagnosis")}
-        >
+      <Shell map={null} currency={null} nav={nav}>
+        <SheetCard title={state === "none" ? t("state.noReport") : t("panel.diagnosis")}>
           {state === "loading" && (
             <p className="rq-prose" role="status">
               {t("state.checking")}
             </p>
           )}
           {state === "error" && (
-            <p className="rq-prose" role="alert">
-              {t("state.error")}
-            </p>
+            <>
+              <p className="rq-prose" role="alert">
+                {t("state.error")}
+              </p>
+              <Retry />
+            </>
           )}
           {state === "generating" && (
             <>
@@ -1685,12 +1531,7 @@ export function ReportScreen() {
   }
 
   return (
-    <Shell
-      map={report.fact_map}
-      currency={report.unit_economics.currency}
-      nav={nav}
-      findings={report.findings.length}
-    >
+    <Shell map={report.fact_map} currency={report.unit_economics.currency} nav={nav}>
       {error !== null && (
         <p className="rq-alert" role="alert">
           {error}
@@ -1702,7 +1543,21 @@ export function ReportScreen() {
         onChanged={async () => {
           await load();
         }}
-        foot={<>{t("generatedFrom", { id: report.id.slice(0, 8) })}</>}
+        actions={
+          <>
+            {mayUpdate && report.changed_since && report.changed_since.count > 0 && (
+              <button type="button" className="act solid" onClick={() => void generate()}>
+                {t("head.update")}
+              </button>
+            )}
+            <a className="act" href="#rq-share">
+              {t("head.share")}
+            </a>
+            <button type="button" className="act" onClick={() => window.print()}>
+              {t("sub.print")}
+            </button>
+          </>
+        }
       >
         {/* Idea 51: a read-only link to this report. */}
         <ShareCard />

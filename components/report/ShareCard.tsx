@@ -13,7 +13,6 @@ import { useTranslations } from "next-intl";
 import { SheetCard } from "../sheet/PageHead";
 import { useAppLocale } from "../sheet/useTr";
 import { fmtDate } from "./figures";
-import { WhyFold } from "./WhyFold";
 
 interface Share {
   id: string;
@@ -109,12 +108,12 @@ export function ShareCard() {
   };
 
   return (
-    <SheetCard id="rq-share" className="rq-card noprint" label={t("label")}>
+    <SheetCard id="rq-share" className="rq-card noprint" title={t("label")}>
       {signedOut ? (
         <p className="rq-prose">{t("signedOut")}</p>
       ) : (
         <>
-          <WhyFold>{t("lede")}</WhyFold>
+          <p className="rq-prose">{t("lede")}</p>
           <div className="rq-share-row">
             <label className="rq-label" htmlFor="rq-share-days">
               {t("lasts")}
@@ -130,7 +129,7 @@ export function ShareCard() {
               <option value={30}>{t("days", { days: 30 })}</option>
             </select>
             <button type="button" className="act" onClick={() => void create()} disabled={busy}>
-              {t("make")} <span aria-hidden="true">→</span>
+              {t("make")}
             </button>
           </div>
 

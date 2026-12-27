@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import { englishTr } from "../../lib/i18n/tr";
 import type { ChangeCardView } from "./chat-view";
-import { cardFlag, cardKicker, stamp } from "./chat-view";
+import { cardKicker, stamp } from "./chat-view";
 import type { ModeDecision } from "../mode/mode-view";
 import { dayMonth, overrideLine, title } from "../mode/mode-view";
 
@@ -40,7 +40,7 @@ describe("the chat's English is the code's own words", () => {
     expect(cardKicker(card({ status: "queued" }), tr)).toBe("In your queue · Fact sheet");
     expect(cardKicker(card({ status: "stale" }))).toBe("Not made · Fact sheet");
     expect(cardKicker(card({ prepare: "proposal" }))).toBe("Drafted for your queue · Fact sheet");
-    expect(cardFlag(card({ status: "applied" }), tr)?.word).toBe("Changed");
+    expect(cardKicker(card({ status: "applied" }), tr)).toBe("Made · Fact sheet");
     // 2026-11-17: the assistant is named Lex (lib/core/assistant.ts); no dash in the title.
     expect(en.chat.meta.title).toBe("Lex · ScaleX");
     expect(en.mode.meta.title).toBe("How Lex works · ScaleX");
@@ -48,9 +48,7 @@ describe("the chat's English is the code's own words", () => {
 
   it("agrees an override's week count at one, the only English that moved", () => {
     expect(overrideLine(decision)).toBe("Lex suggested 8 weeks; you chose 1 week.");
-    expect(title({ ...decision, owner_override: null })).toBe(
-      "Lex watches for 4 weeks before suggesting anything",
-    );
+    expect(title({ ...decision, owner_override: null })).toBe("Lex watches first, for 4 weeks");
   });
 });
 

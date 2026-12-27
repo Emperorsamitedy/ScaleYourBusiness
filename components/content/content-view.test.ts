@@ -116,7 +116,7 @@ describe("P3-21d/e — the publishing queue's words", () => {
     expect(publishLine(queued, false)).toMatch(
       /^Approved, and waiting for publishing to be switched on\. Nothing is sent to Meta/,
     );
-    expect(publishLine(queued, true)).toMatch(/goes out at its posting time, through the runner/);
+    expect(publishLine(queued, true)).toMatch(/goes out at its posting time/);
     expect(publishLine({ ...queued, last_error: "Meta says this Page has used 80%" }, true)).toBe(
       "Meta says this Page has used 80%",
     );
@@ -176,7 +176,7 @@ describe("P3-54 — the ad line under an item", () => {
   it("a ready item offers one thing: make the proposal — with the paused note", () => {
     expect(adLine(none, false)).toMatchObject({
       action: "run_ad",
-      text: expect.stringMatching(/Creates paused; going live is a separate approval/),
+      text: expect.stringMatching(/starts paused; going live is a separate approval/),
     });
     // An item that can't be an ad, with no ad history, shows nothing.
     expect(adLine({ ...none, reason: "it has no image or video yet" }, false)).toBeNull();

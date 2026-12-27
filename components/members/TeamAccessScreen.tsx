@@ -31,6 +31,7 @@ import type { Role } from "../../lib/auth/role-actions";
 import { ROLES, refusalFor } from "../../lib/auth/role-actions";
 import { dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { Retry } from "../sheet/Retry";
 
 interface Member {
   user_id: string;
@@ -154,6 +155,7 @@ export function TeamAccessScreen() {
     return (
       <main className="screen ta-screen">
         <PageHead kicker={<SettingsKicker />} title={tr("failed")} />
+        <Retry />
       </main>
     );
   }
@@ -405,14 +407,14 @@ export function TeamAccessScreen() {
       </SheetCard>
 
       <SheetCard title={tr("another.title")}>
+        <form method="post" action="/api/auth/business">
+          <button className="act" type="submit">
+            {tr("another.add")}
+          </button>
+        </form>
         <Fold className="ta-fold">
           <p>{tr("another.body")}</p>
         </Fold>
-        <form method="post" action="/api/auth/business">
-          <button className="act" type="submit">
-            {tr("another.add")} <span aria-hidden="true">→</span>
-          </button>
-        </form>
       </SheetCard>
     </main>
   );

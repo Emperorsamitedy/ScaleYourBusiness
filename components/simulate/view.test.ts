@@ -11,11 +11,13 @@ import { SIM, compareOptions, simulateOption } from "../../lib/simulate/model";
 import {
   adsDays,
   allOptions,
+  basisWords,
   cellView,
   defaultPicks,
   headline,
   planGaps,
   shareSteps,
+  sharedBasis,
   togglePick,
   whiskerChart,
 } from "./view";
@@ -31,13 +33,13 @@ describe("a cell in words", () => {
     const r = simulateOption(EMAIL, full());
     expect(cellView(r.measures.revenue, "money", "EUR")).toMatchObject({
       figure: "€400 to €1,020",
-      basis: "OBSERVED",
+      basis: "Measured",
       flag: null,
     });
     // A cost the option sets is one figure, not a forecast.
     expect(cellView(r.measures.cost, "money", "EUR")).toMatchObject({
       figure: "€0",
-      basis: "SET BY THE OPTION",
+      basis: "Set by the option",
     });
   });
 
@@ -51,6 +53,29 @@ describe("a cell in words", () => {
     expect(cellView(simulateOption(RAISE, full()).measures.orders, "count", "EUR").flag).toBe(
       "NOT READ",
     );
+  });
+});
+
+describe("what the figures rest on, said once", () => {
+  const cell = (basis: string, flag: "MISSING" | null = null) => ({
+    figure: "€1",
+    basis,
+    flag,
+    detail: "",
+  });
+
+  it("names every basis in plain words, never a code", () => {
+    expect(basisWords(["OBSERVED", "STATED", "ASSUMED"])).toBe("Measured · from you · assumed");
+    expect(basisWords([])).toBe("");
+  });
+
+  it("is said for the list only when every figure rests on the same", () => {
+    expect(sharedBasis([cell("Measured"), cell("Measured")])).toBe("Measured");
+    // A gap has no basis of its own and hides nobody else's.
+    expect(sharedBasis([cell("Measured"), cell("Measured"), cell("", "MISSING")])).toBe("Measured");
+    expect(sharedBasis([cell("Measured"), cell("Assumed")])).toBeNull();
+    expect(sharedBasis([cell(""), cell("")])).toBeNull();
+    expect(sharedBasis([cell("Measured")])).toBeNull();
   });
 });
 
@@ -115,10 +140,10 @@ describe("the picker", () => {
 
   it("the headline counts what can really be priced", () => {
     expect(headline(catalogOf(full()), full())).toMatch(
-      /^\d+ of your 9 campaign options can be priced/,
+      /^\d+ of your 9 campaign ideas can be priced$/,
     );
     expect(headline(catalogOf(bare()), bare())).toBe(
-      "None of your 3 campaign options can be priced from your own numbers yet. Each one shows what it's missing.",
+      "None of your 3 campaign ideas can be priced yet",
     );
   });
 });

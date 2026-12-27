@@ -53,6 +53,7 @@ import {
   staleWhy,
   statedPct,
 } from "./pipeline-view";
+import { Retry } from "../sheet/Retry";
 
 type Act = (body: Record<string, unknown>, done?: (j: Record<string, unknown>) => string) => void;
 
@@ -68,17 +69,20 @@ const DUE_DAYS = 30;
 function Frame({
   title,
   aside,
+  how,
   children,
 }: {
   title: ReactNode;
   aside?: ReactNode;
+  /** What this screen adds to the one fold at its foot. */
+  how?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <main className="screen pl-screen">
       <PageHead title={title} aside={aside} />
-      <ToolIntro tool="deals" />
       {children}
+      <ToolIntro tool="deals">{how}</ToolIntro>
     </main>
   );
 }
@@ -119,7 +123,12 @@ function DealCard({ d, busy, act }: { d: DealCardView; busy: boolean; act: Act }
       </p>
       <p className="pl-age">
         {tr("card.inStage", { days: num(d.age.days_in_stage, 0, locale) })}
-        {d.stale && <span className="flag drift"> {tr("card.stale")}</span>}
+        {d.stale && (
+          <>
+            {" · "}
+            <span className="flag drift">{tr("card.stale")}</span>
+          </>
+        )}
       </p>
       <details className="pl-edit">
         <summary>{tr("card.change")}</summary>
@@ -368,11 +377,19 @@ function DueBy({ view }: { view: PipelineView }) {
   if (!d.ok) {
     return (
       <SheetCard
-        label={tr("due.label", { date: dateWords(d.by, locale) })}
+        meta={tr("due.label", { date: dateWords(d.by, locale) })}
         title={tr("due.notForecast")}
       >
-        <p className="pl-copy">{d.reason}</p>
-        {d.undated > 0 && <p className="pl-fine">{tr("due.undated", { count: d.undated })}</p>}
+        {d.undated > 0 ? (
+          <>
+            <p className="pl-copy">{tr("due.undated", { count: d.undated })}</p>
+            <Fold label="why">
+              <p>{d.reason}</p>
+            </Fold>
+          </>
+        ) : (
+          <p className="pl-copy">{d.reason}</p>
+        )}
       </SheetCard>
     );
   }
@@ -382,7 +399,7 @@ function DueBy({ view }: { view: PipelineView }) {
   ];
   return (
     <SheetCard
-      label={tr("due.labelRate", {
+      meta={tr("due.labelRate", {
         date: dateWords(d.by, locale),
         basis: basisWord(tr, d.basis),
       })}
@@ -401,7 +418,7 @@ function DueBy({ view }: { view: PipelineView }) {
         ))}
       </ul>
       {gaps.length > 0 && <p className="pl-copy">{gaps.join(" ")}</p>}
-      <Fold summary={tr("how")}>
+      <Fold label="how">
         <p className="pl-fine">{tr("due.meta")}</p>
         <p className="cs-label pl-gap">{tr("due.assumed")}</p>
         <ul className="pl-list">
@@ -422,9 +439,9 @@ function Weighing({ view }: { view: PipelineView }) {
   if (!w || !rate) return null;
   if (!w.ok) {
     return (
-      <SheetCard label={tr("weigh.label")} title={tr("weigh.notWeighed")}>
+      <SheetCard title={tr("weigh.label")}>
         <p className="pl-copy">{w.reason}</p>
-        <Fold summary={tr("why")}>
+        <Fold label="why">
           <div className="pl-cols2">
             <div>
               <p className="cs-label">{tr("weigh.can")}</p>
@@ -454,10 +471,7 @@ function Weighing({ view }: { view: PipelineView }) {
     );
   }
   return (
-    <SheetCard
-      label={tr("weigh.labelRate", { basis: basisWord(tr, rate.basis) })}
-      meta={rateWords(rate, { tr, locale })}
-    >
+    <SheetCard title={tr("weigh.label")} meta={rateWords(rate, { tr, locale })}>
       <table className="rt rt-stack pl-weigh">
         <thead>
           <tr>
@@ -491,7 +505,7 @@ function Weighing({ view }: { view: PipelineView }) {
         </tbody>
       </table>
       {w.unvalued > 0 && <p className="pl-copy">{tr("weigh.unvalued", { count: w.unvalued })}</p>}
-      <Fold summary={tr("how")}>
+      <Fold label="how">
         <p className="cs-label pl-gap">{tr("weigh.assumed")}</p>
         <ul className="pl-list">
           {w.assumed.map((a) => (
@@ -540,7 +554,7 @@ function AddDeal({ busy, act }: { busy: boolean; act: Act }) {
     <SheetCard
       title={tr("add.label")}
       foot={
-        <Fold summary={tr("how")}>
+        <Fold label="how">
           <p>{tr("add.foot")}</p>
         </Fold>
       }
@@ -615,7 +629,7 @@ function AddDeal({ busy, act }: { busy: boolean; act: Act }) {
               (f.value.trim() !== "" && minor === null)
             }
           >
-            {tr("add.submit")} <span aria-hidden="true">→</span>
+            {tr("add.submit")}
           </button>
         </div>
       </form>
@@ -635,7 +649,7 @@ function ImportDeals({ busy, act }: { busy: boolean; act: Act }) {
     <SheetCard
       title={tr("import.label")}
       foot={
-        <Fold summary={tr("how")}>
+        <Fold label="how">
           <p>{tr("import.lede")}</p>
           <p>{tr("import.foot", { columns: IMPORT_COLUMNS })}</p>
         </Fold>
@@ -695,7 +709,7 @@ function ImportDeals({ busy, act }: { busy: boolean; act: Act }) {
         </label>
         <div className="pl-wide">
           <button className="act" disabled={busy || csv.trim() === "" || statement.trim() === ""}>
-            {tr("import.submit")} <span aria-hidden="true">→</span>
+            {tr("import.submit")}
           </button>
         </div>
       </form>
@@ -710,6 +724,8 @@ export function PipelineScreen() {
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  /** The form open over the board; both stay in the page, so what is typed survives closing one. */
+  const [form, setForm] = useState<"add" | "import" | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -762,6 +778,7 @@ export function PipelineScreen() {
     return (
       <Frame title={tr("failed.title")}>
         <p className="pl-wait">{tr("failed.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -778,17 +795,47 @@ export function PipelineScreen() {
 
   const counts = view.counts ?? { open: 0, closed_shown: 0, total: 0 };
   const stale = view.stale ?? [];
-  const rate = view.win_rate;
-  const aside = <>{tr("aside", { count: counts.total, basis: basisWord(tr, rate?.basis) })}</>;
+  const toggle = (which: "add" | "import") => setForm(form === which ? null : which);
 
   return (
-    <Frame title={pipelineHeadline(counts.open, view.weighted, { tr, locale })} aside={aside}>
+    <Frame
+      title={pipelineHeadline(counts.open, view.weighted, { tr, locale })}
+      aside={
+        <div className="pl-head-acts">
+          <button
+            type="button"
+            className="prop-btn"
+            aria-expanded={form === "import"}
+            aria-controls="pl-import"
+            onClick={() => toggle("import")}
+          >
+            {tr("import.label")}
+          </button>
+          <button
+            type="button"
+            className="next"
+            aria-expanded={form === "add"}
+            aria-controls="pl-add"
+            onClick={() => toggle("add")}
+          >
+            {tr("add.label")}
+          </button>
+        </div>
+      }
+      how={<p>{view.today ? tr("fineTo", { day: dayWords(view.today, locale) }) : tr("fine")}</p>}
+    >
       {note && (
         <p className="pl-note" role="status">
           {note}
         </p>
       )}
-      <SheetCard label={tr("board.label", { count: num(counts.open, 0, locale) })}>
+      <div id="pl-add" hidden={form !== "add"}>
+        <AddDeal busy={busy} act={act} />
+      </div>
+      <div id="pl-import" hidden={form !== "import"}>
+        <ImportDeals busy={busy} act={act} />
+      </div>
+      <SheetCard title={tr("board.label", { count: counts.open })}>
         {counts.total === 0 ? (
           <p className="pl-copy">{tr("board.empty")}</p>
         ) : (
@@ -798,34 +845,36 @@ export function PipelineScreen() {
 
       <div className="pl-grid">
         <SheetCard
-          label={tr("quiet.label", { count: num(stale.length, 0, locale) })}
+          title={tr("quiet.label", { count: num(stale.length, 0, locale) })}
           foot={
             <span className="pl-foot-row">
               {view.held ? (
                 <span>{view.held}</span>
               ) : (
-                <Fold summary={tr("how")}>
+                <Fold label="how">
                   <p>{tr("quiet.held")}</p>
                 </Fold>
               )}
-              <button
-                type="button"
-                className="act"
-                disabled={busy || view.held !== null || stale.length === 0}
-                onClick={() =>
-                  act({ action: "propose_followups" }, (j) => {
-                    const c = Number(j.created ?? 0);
-                    const skipped = (j.skipped ?? []) as { reason: string }[];
-                    return c === 0
-                      ? skipped[0]
-                        ? tr("quiet.nothingWhy", { reason: skipped[0].reason })
-                        : tr("quiet.nothing")
-                      : tr("quiet.created", { count: c });
-                  })
-                }
-              >
-                {tr("quiet.propose")} <span aria-hidden="true">→</span>
-              </button>
+              {stale.length > 0 && (
+                <button
+                  type="button"
+                  className="act"
+                  disabled={busy || view.held !== null}
+                  onClick={() =>
+                    act({ action: "propose_followups" }, (j) => {
+                      const c = Number(j.created ?? 0);
+                      const skipped = (j.skipped ?? []) as { reason: string }[];
+                      return c === 0
+                        ? skipped[0]
+                          ? tr("quiet.nothingWhy", { reason: skipped[0].reason })
+                          : tr("quiet.nothing")
+                        : tr("quiet.created", { count: c });
+                    })
+                  }
+                >
+                  {tr("quiet.propose")}
+                </button>
+              )}
             </span>
           }
         >
@@ -844,17 +893,6 @@ export function PipelineScreen() {
           <DueBy view={view} />
         </div>
       </div>
-
-      <div className="pl-grid">
-        <AddDeal busy={busy} act={act} />
-        <ImportDeals busy={busy} act={act} />
-      </div>
-
-      <Fold summary={tr("how")}>
-        <p className="pl-fine">
-          {view.today ? tr("fineTo", { day: dayWords(view.today, locale) }) : tr("fine")}
-        </p>
-      </Fold>
     </Frame>
   );
 }

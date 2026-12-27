@@ -33,7 +33,6 @@ import { AdsChart } from "../charts/SmallCharts";
 import { minorUnitExponent } from "../../lib/core/money";
 import { dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
-import { basisName } from "../report/basis";
 import { useAppLocale, useTr } from "../sheet/useTr";
 import type { Tr } from "../../lib/i18n/tr";
 import type { SimText } from "../../lib/simulate/words";
@@ -46,28 +45,31 @@ import type {
   SimOption,
 } from "../../lib/simulate/model";
 import { SIM, compareOptions, valueText } from "../../lib/simulate/model";
+import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { moneyText, num } from "../sheet/num";
 import {
   DEFAULT_SHARE,
   adsDays,
+  basisWords,
   cellView,
   defaultPicks,
   flagWord,
   headline,
   sharePct,
   shareSteps,
+  sharedBasis,
   whiskerChart,
 } from "./view";
-import type { SimWords, WhiskerSource } from "./view";
+import type { CellView, SimWords, WhiskerSource } from "./view";
 import { PlanSteps } from "./PlanSteps";
 import { SimTabs } from "./SimTabs";
+import { Retry } from "../sheet/Retry";
 
-/** The simulator's words for a client component: its catalogue, the basis names, the locale. */
+/** The simulator's words for a client component: its catalogue and the locale. */
 export function useSimWords(): SimWords {
   const { tr, locale } = useTr("simulate");
-  const { tr: sheet } = useTr("sheet");
-  return { tr, sheet, locale };
+  return { tr, locale };
 }
 
 /**
@@ -198,7 +200,7 @@ function Toggle({
   return (
     <button
       type="button"
-      className={`act sim-toggle${on ? " solid" : ""}`}
+      className={`act sim-toggle${on ? " on" : ""}`}
       aria-pressed={on}
       aria-label={label}
       disabled={disabled && !on}
@@ -243,7 +245,6 @@ function Picker({
   const fromHead = tr("picker.fromNumbers");
   return (
     <SheetCard
-      label={tr("picker.label", { min: SIM.min_options, max: SIM.max_options })}
       title={tr("picker.title")}
       meta={tr(full ? "picker.metaFull" : "picker.meta", { count: picks.length })}
     >
@@ -386,17 +387,54 @@ function Picker({
   );
 }
 
+/** One figure of a comparison, or the word for why there is none. */
+export function CellFigure({ v, said }: { v: CellView; said: boolean }) {
+  const { tr } = useTr("simulate");
+  if (v.flag) {
+    return (
+      <span className={`flag ${v.flag === "MISSING" ? "drift" : "low"}`}>
+        {flagWord(v.flag, tr)}
+      </span>
+    );
+  }
+  return (
+    <>
+      <span className="fig">{v.figure}</span>
+      {!said && v.basis && <span className="sim-basis">{v.basis}</span>}
+    </>
+  );
+}
+
 function SideBySide({ cmp }: { cmp: Comparison }) {
   const words = useSimWords();
   const { tr, locale } = words;
+  const worded = cmp.rows.map((row) => {
+    const views = row.cells.map((c, i) => cellView(c, row.unit, cmp.options[i]!.currency, words));
+    return { ...row, views, basis: sharedBasis(views) };
+  });
+  // The rows with a figure first; one nobody can fill yet stands under them.
+  const told = (r: (typeof worded)[number]) => r.views.some((v) => v.flag === null);
+  const rows = [...worded.filter(told), ...worded.filter((r) => !told(r))];
+  const basis = sharedBasis(rows.flatMap((r) => r.views));
   return (
     <SheetCard
-      label={tr("side.label", { days: num(SIM.horizon_days, 0, locale) })}
       title={tr("side.title")}
-      meta={tr("side.meta")}
+      meta={tr("side.label", { days: num(SIM.horizon_days, 0, locale) })}
+      foot={
+        <>
+          {basis && (
+            <p className="sim-basis">
+              {tr("option.basis")}: {basis}
+            </p>
+          )}
+          <Fold>
+            <p>{tr("side.meta")}</p>
+          </Fold>
+        </>
+      }
     >
       <div className="sim-wrap">
-        <table className="rt sim-table">
+        <table className="rt rt-stack sim-table">
           <thead>
             <tr>
               <th scope="col">{tr("side.measure")}</th>
@@ -408,28 +446,18 @@ function SideBySide({ cmp }: { cmp: Comparison }) {
             </tr>
           </thead>
           <tbody>
-            {cmp.rows.map((row) => (
+            {rows.map((row) => (
               <tr key={row.measure}>
                 <th scope="row">
                   {tr(`measure.${row.measure}`)}
-                  <small>
-                    {row.unit === "money" ? `${cmp.options[0]?.currency ?? ""}` : tr("side.count")}
-                  </small>
+                  {!basis && row.basis && <small>{row.basis}</small>}
                   {row.note && <small className="flag drift">{row.note}</small>}
                 </th>
-                {row.cells.map((cell, i) => {
+                {row.views.map((v, i) => {
                   const o = cmp.options[i]!;
-                  const v = cellView(cell, row.unit, o.currency, words);
                   return (
-                    <td key={o.key} className="num" title={v.detail}>
-                      <span className="fig">{v.figure}</span>
-                      {v.flag ? (
-                        <span className={`flag ${v.flag === "MISSING" ? "drift" : "low"}`}>
-                          {flagWord(v.flag, tr)}
-                        </span>
-                      ) : (
-                        v.basis && <span className="sim-basis">{v.basis}</span>
-                      )}
+                    <td key={o.key} className="num" data-label={o.title} title={v.detail}>
+                      <CellFigure v={v} said={Boolean(basis ?? row.basis)} />
                     </td>
                   );
                 })}
@@ -442,23 +470,25 @@ function SideBySide({ cmp }: { cmp: Comparison }) {
   );
 }
 
-/** What the campaigns did lately (the /profile ads chart, as is), beside the options that change them. */
+/** What the campaigns did lately (the /profile ads chart, as is), under the options that change them. */
 function CampaignResults({ model }: { model: AdsChartModel }) {
   const { tr, locale } = useTr("simulate");
   return (
     <div className="sim-ads">
       <AdsChart model={model} />
-      <ul className="sim-note on-desk sim-ads-days">
-        {adsDays(model).map((d) => (
-          <li key={d.key}>
-            {tr("adsMeasured", {
-              name: d.name,
-              days: num(d.days, 0, locale),
-              window: num(d.window, 0, locale),
-            })}
-          </li>
-        ))}
-      </ul>
+      <Fold className="on-desk">
+        <ul className="sim-ads-days">
+          {adsDays(model).map((d) => (
+            <li key={d.key}>
+              {tr("adsMeasured", {
+                name: d.name,
+                days: num(d.days, 0, locale),
+                window: num(d.window, 0, locale),
+              })}
+            </li>
+          ))}
+        </ul>
+      </Fold>
     </div>
   );
 }
@@ -476,7 +506,9 @@ export function Whiskers({
     return <p className="sim-note">{words.tr("whisker.currencies")}</p>;
   }
   const figcaption = caption ?? words.tr("whisker.caption");
-  const rowH = 36;
+  // Tall enough for the longest name on a phone, where about 16 letters fit a line.
+  const longest = Math.max(0, ...chart.rows.map((r) => r.label.length));
+  const rowH = Math.max(36, Math.ceil(longest / 16) * 16 + 4);
   const top = 8;
   const h = top + chart.rows.length * rowH + 22;
   return (
@@ -520,7 +552,8 @@ export function Whiskers({
         <ol className="sim-chart-values" style={{ paddingTop: top }}>
           {chart.rows.map((r) => (
             <li key={r.key} style={{ height: rowH }} className="fig">
-              {r.text}
+              {/* A minus sign stays with its figure at a line break. */}
+              {r.text.replaceAll("−", "−\u2060")}
             </li>
           ))}
         </ol>
@@ -547,7 +580,8 @@ function OptionCard({
   busy: boolean;
   onPropose: () => void;
 }) {
-  const { tr, sheet, locale } = useSimWords();
+  const words = useSimWords();
+  const { tr, locale } = words;
   const t = useTranslations("simulate");
   const cur = r.currency;
   const measures = (["cost", "reached", "orders", "revenue", "profit", "worst"] as const).filter(
@@ -561,7 +595,6 @@ function OptionCard({
       className="sim-card"
       label={tr(`kind.${r.kind}`)}
       title={r.title}
-      meta={r.proposable.ok ? tr("option.canPropose") : tr("option.notProposable")}
       foot={
         <div className="sim-foot">
           {r.proposable.ok ? (
@@ -590,80 +623,80 @@ function OptionCard({
       }
     >
       <p className="sim-what">{r.what}</p>
-      <div className="sim-wrap">
-        <table className="rt rt-stack sim-inputs">
-          <thead>
-            <tr>
-              <th scope="col">{tr("option.restsOn")}</th>
-              <th scope="col" className="num">
-                {valueHead}
-              </th>
-              <th scope="col">{basisHead}</th>
-              <th scope="col">{fromHead}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {r.inputs.map((i) => (
-              <tr key={i.key}>
-                <th scope="row">{i.label}</th>
-                <td className="num" data-label={valueHead}>
-                  {i.range ? valueText(i.range, i.unit, cur, true, locale) : "-"}
-                </td>
-                <td data-label={basisHead}>
-                  {i.basis ? (
-                    <span className="sim-basis">{basisName(i.basis, sheet)}</span>
-                  ) : (
-                    <span className="flag drift">{tr("option.missing")}</span>
-                  )}
-                </td>
-                <td className="src" data-label={fromHead}>
-                  {i.range
-                    ? i.source
-                    : tr("option.needs", { what: i.needs ?? tr("option.aSource") })}
-                </td>
-              </tr>
-            ))}
-            {r.assumptions.map((a) => (
-              <tr key={a.statement}>
-                <th scope="row">{a.statement}</th>
-                <td className="num" data-label={valueHead}>
-                  -
-                </td>
-                <td data-label={basisHead}>
-                  <span className="sim-basis">{basisName("ASSUMED", sheet)}</span>
-                </td>
-                <td className="src" data-label={fromHead}>
-                  {a.source}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {measures.length > 0 && (
-        <dl className="sim-math">
-          {measures.map((m) => {
-            const c = r.measures[m];
-            return c.status === "range" ? (
-              <div key={m}>
-                <dt>{tr(`math.${m}`)}</dt>
-                <dd className="fig">{c.formula}</dd>
-              </div>
-            ) : null;
-          })}
-        </dl>
-      )}
-      <p className="sim-worst-words">
-        <span className="cs-label">{tr("option.worstCase")}</span> {r.worst_words}
-      </p>
       {r.guard && (
         <p className="sim-guard">
           <span className="flag alarm">{tr("option.overLimit")}</span> {r.guard}.
         </p>
       )}
-      <p className="sim-check">
-        <span className="cs-label">{tr("option.check")}</span> {r.cross_check.line}
-      </p>
+      <Fold>
+        <div className="sim-wrap">
+          <table className="rt rt-stack sim-inputs">
+            <thead>
+              <tr>
+                <th scope="col">{tr("option.restsOn")}</th>
+                <th scope="col" className="num">
+                  {valueHead}
+                </th>
+                <th scope="col">{basisHead}</th>
+                <th scope="col">{fromHead}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.inputs.map((i) => (
+                <tr key={i.key}>
+                  <th scope="row">{i.label}</th>
+                  <td className="num" data-label={valueHead}>
+                    {i.range ? valueText(i.range, i.unit, cur, true, locale) : "-"}
+                  </td>
+                  <td data-label={basisHead}>
+                    {i.basis ? (
+                      <span className="sim-basis">{basisWords([i.basis], words)}</span>
+                    ) : (
+                      <span className="flag drift">{tr("option.missing")}</span>
+                    )}
+                  </td>
+                  <td className="src" data-label={fromHead}>
+                    {i.range
+                      ? i.source
+                      : tr("option.needs", { what: i.needs ?? tr("option.aSource") })}
+                  </td>
+                </tr>
+              ))}
+              {r.assumptions.map((a) => (
+                <tr key={a.statement}>
+                  <th scope="row">{a.statement}</th>
+                  <td />
+                  <td data-label={basisHead}>
+                    <span className="sim-basis">{basisWords(["ASSUMED"], words)}</span>
+                  </td>
+                  <td className="src" data-label={fromHead}>
+                    {a.source}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {measures.length > 0 && (
+          <dl className="sim-math">
+            {measures.map((m) => {
+              const c = r.measures[m];
+              return c.status === "range" ? (
+                <div key={m}>
+                  <dt>{tr(`math.${m}`)}</dt>
+                  <dd className="fig">{c.formula}</dd>
+                </div>
+              ) : null;
+            })}
+          </dl>
+        )}
+        <p className="sim-worst-words">
+          <span className="cs-label">{tr("option.worstCase")}</span> {r.worst_words}
+        </p>
+        <p className="sim-check">
+          <span className="cs-label">{tr("option.check")}</span> {r.cross_check.line}
+        </p>
+      </Fold>
     </SheetCard>
   );
 }
@@ -722,6 +755,7 @@ export function SimulateScreen() {
     return (
       <Frame title={tr("failed.title")}>
         <p className="sim-note on-desk">{tr("failed.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -779,7 +813,6 @@ export function SimulateScreen() {
       steps={<PlanSteps inputs={ready.inputs} planned={ready.planned} />}
     >
       <div className="sim-stack">
-        {charts?.ads && <CampaignResults model={charts.ads} />}
         <Picker
           catalog={ready.catalog}
           picks={picks}
@@ -793,7 +826,7 @@ export function SimulateScreen() {
         {cmp ? (
           <>
             <SideBySide cmp={cmp} />
-            <SheetCard label={tr("profitCard.label")} title={tr("profitCard.title")}>
+            <SheetCard title={tr("profitCard.label")}>
               <Whiskers results={cmp.options} />
             </SheetCard>
             <div className="sim-cards">
@@ -813,6 +846,7 @@ export function SimulateScreen() {
             {picks.length === 0 ? tr("pickN", { count: SIM.min_options }) : tr("pickOne")}
           </p>
         )}
+        {charts?.ads && <CampaignResults model={charts.ads} />}
       </div>
     </Frame>
   );

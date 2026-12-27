@@ -170,48 +170,44 @@ export function GoogleBusinessSection({
   return (
     <div className="cn-write cn-email-wrap" aria-label={tg("label")}>
       <section className="cs cn-write-card cn-email" aria-labelledby="cn-google-title">
-        <header className="cs-head">
+        <header className="cs-head cn-write-head">
           <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id="cn-google-title">
-              {c ? (c.status === "failed" ? tg("failed") : t("title.on")) : t("title.off")}
+              {t("label")}
             </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: status(c.status),
+                  })
+                : view.configured
+                  ? t("notGranted")
+                  : t("notSetUpYet")}
+            </p>
           </div>
+          {c === null && view.pick === null && view.configured && (
+            <button
+              type="button"
+              className="prop-btn"
+              aria-expanded={open}
+              aria-controls="cn-grant-google"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? t("close") : t("connect")}
+            </button>
+          )}
+          {c === null && !view.configured && (
+            <button type="button" className="ghost" disabled>
+              {t("connect")}
+            </button>
+          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <div className="cn-wp-head">
-              <div>
-                <h3 className="cn-wp-name">{locale === "en" ? view.label : t("label")}</h3>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: status(c.status),
-                      })
-                    : view.configured
-                      ? t("notGranted")
-                      : t("notSetUpYet")}
-                </p>
-              </div>
-              {c === null && view.pick === null && view.configured && (
-                <button
-                  type="button"
-                  className="prop-btn"
-                  aria-expanded={open}
-                  aria-controls="cn-grant-google"
-                  onClick={() => setOpen(!open)}
-                >
-                  {open ? t("close") : t("connect")}
-                </button>
-              )}
-              {c === null && !view.configured && (
-                <button type="button" className="ghost" disabled>
-                  {t("connect")}
-                </button>
-              )}
-            </div>
             <ConsentFold of="google" open={c === null && open}>
+              <p className="cn-note">{t("nothingWritten")}</p>
+              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
               <p className="cn-note">{tg("whatItCanDo")}</p>
               <ul className="cn-consent">
                 {view.consent.map((line) => (
@@ -241,12 +237,6 @@ export function GoogleBusinessSection({
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
-                  <dt>{t("fact.status")}</dt>
-                  <dd>
-                    <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-                      {status(c.status)}
-                    </span>
-                  </dd>
                   {view.location_title && (
                     <>
                       <dt>{t("fact.location")}</dt>
@@ -294,7 +284,6 @@ export function GoogleBusinessSection({
                     </button>
                   )}
                 </div>
-                <p className="cn-note">{t("revokeNote")}</p>
               </div>
             )}
             {c === null && view.pick !== null && (
@@ -379,7 +368,6 @@ export function GoogleBusinessSection({
             )}
           </div>
         </div>
-        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

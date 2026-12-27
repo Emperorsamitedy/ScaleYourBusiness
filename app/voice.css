@@ -27,7 +27,7 @@
   min-width: 0;
   flex: 1 1 14em;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;

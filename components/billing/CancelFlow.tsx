@@ -35,18 +35,16 @@ export function CancelFlow({
     <div className="billing-cancel">
       <p className="auth-copy">{words.verified}</p>
       <p className="auth-copy">{words.stops}</p>
-      {words.offer && (
-        <p className="auth-copy">
-          {words.offer}{" "}
-          <BillingButton action="downgrade" label={words.downgrade} words={w} className="act" />
-        </p>
-      )}
-      <p className="auth-copy">
-        <BillingButton action="cancel" label={words.confirm} words={w} />{" "}
-        <button type="button" className="ghost quiet" onClick={() => setOpen(false)}>
+      {words.offer && <p className="auth-copy">{words.offer}</p>}
+      <div className="pg-acts">
+        <button type="button" className="act" onClick={() => setOpen(false)}>
           {words.keep}
         </button>
-      </p>
+        {words.offer && (
+          <BillingButton action="downgrade" label={words.downgrade} words={w} className="act" />
+        )}
+        <BillingButton action="cancel" label={words.confirm} words={w} className="act" />
+      </div>
     </div>
   );
 }

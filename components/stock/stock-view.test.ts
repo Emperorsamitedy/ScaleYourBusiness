@@ -204,11 +204,11 @@ describe("P5-05 - what runs out, in words", () => {
     );
   });
 
-  it("names the supplier, or says the delivery time is ASSUMED", () => {
+  it("names the supplier, or says the delivery time is assumed", () => {
     expect(leadText(coverItem())).toBe("10 d · Midland Clay Supplies");
     expect(
       leadText(coverItem({ lead: { days: 14, basis: "assumed", supplier: null, why: "" } })),
-    ).toBe("14 d · ASSUMED");
+    ).toBe("14 d · assumed");
   });
 
   it("words a note's status and cost", () => {
@@ -378,12 +378,12 @@ describe("said plainly (2026-11-28)", () => {
     };
     const view = (over: Partial<CoverItemView>) =>
       ({ ...base, cover: { items: [coverItem(over)] } }) as unknown as StockView;
-    expect(plainTitle(view({}))).toBe("Your Speckled Everyday Mug runs out in 3 to 4 days");
+    expect(plainTitle(view({}))).toBe("Speckled Everyday Mug runs out in 3 to 4 days");
     expect(plainTitle(view({ runs_out: { earliest: "2026-10-27", latest: "2026-10-27" } }))).toBe(
-      "Your Speckled Everyday Mug runs out about today",
+      "Speckled Everyday Mug runs out about today",
     );
     expect(plainTitle(view({ runs_out: { earliest: "2026-10-29", latest: null } }))).toBe(
-      "Your Speckled Everyday Mug runs out in about 2 days",
+      "Speckled Everyday Mug runs out in about 2 days",
     );
     expect(plainTitle(view({ warning: null, flag: "IN RANGE" }))).toBe(headline(view({})));
   });

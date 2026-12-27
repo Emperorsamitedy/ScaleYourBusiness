@@ -38,15 +38,15 @@
 .cu-screen .cu-search {
   display: block;
   width: 100%;
-  min-height: 52px;
-  margin: 4px 0 15px;
-  padding: 0 4px;
-  border: 0;
-  border-bottom: 1px solid var(--sheet-ink);
+  min-height: 44px;
+  margin: 0 0 12px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--r-s, 0);
   background: transparent;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .cu-screen .cu-search::placeholder {
   color: var(--sheet-ink-2);
@@ -57,13 +57,13 @@
   gap: 8px;
 }
 .cu-screen .cu-chip {
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--sheet-ink);
+  border: 1px solid var(--rule-soft);
   background: transparent;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
@@ -85,7 +85,8 @@
 /* ── the list ── */
 
 .cu-screen .cu-table-wrap {
-  padding: 4px 15px 0;
+  padding: 4px 12px 0;
+  overflow-x: auto;
 }
 .cu-screen .cu-table thead th,
 .cu-screen .cu-table tbody th,
@@ -193,7 +194,7 @@
 }
 .cu-screen .cu-stats dt {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -217,20 +218,20 @@
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .cu-screen .cu-rec-note {
   margin: 10px 0 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
 }
 .cu-screen .cu-erase-title {
   margin: 0 0 8px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -285,7 +286,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--sheet-ink-2);
@@ -326,7 +327,7 @@
   padding: 10px 10px;
   border: 1px solid var(--sheet-ink);
   background: var(--inset);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   resize: vertical;
   border-radius: var(--r-s, 0);
@@ -371,7 +372,7 @@
   margin: 17px 0 0;
   max-width: var(--measure);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--desk-ink-2);
 }
@@ -445,7 +446,7 @@
   .cu-screen .cu-table tbody td.num[data-label] {
     order: 3;
     flex: 0 0 auto;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .cu-screen .cu-table tbody tr::after {
     content: "";
@@ -456,7 +457,7 @@
   .cu-screen .cu-table tbody td.num[data-label]::before {
     content: attr(data-label) " · ";
     font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
+    font-size: 12px;
     letter-spacing: var(--caps-ls, 0.08em);
     text-transform: var(--caps, uppercase);
     color: var(--sheet-ink-2);
@@ -521,4 +522,16 @@
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
 :is(.cu-screen .cu-chip, .cu-screen .cu-stats dt, .cu-screen .cu-erase-title)::first-letter {
   text-transform: var(--caps-first, inherit);
+}
+
+/* A finger needs more than a mouse does. */
+@media (max-width: 899px) {
+  .cu-screen .cu-chip {
+    min-height: 44px;
+  }
+}
+
+/* A status starts with a capital: the first letter needs a box of its own. */
+.cu-screen .cu-table .word {
+  display: inline-block;
 }

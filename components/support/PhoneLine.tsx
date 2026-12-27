@@ -20,6 +20,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { num } from "../sheet/num";
+import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import { durationWords, whenFull } from "./support-view";
 
@@ -133,11 +134,10 @@ export function PhoneLine() {
     <section className="cs sp-widget" id="sp-phone" aria-labelledby="sp-phone-title">
       <header className="cs-head">
         <div>
-          <p className="cs-label">{tr("phone.label")}</p>
           <h2 className="cs-title" id="sp-phone-title">
             {answering && line
               ? tr("phone.titleOn", { number: line.phone_number })
-              : tr("phone.titleOff")}
+              : tr("phone.label")}
           </h2>
         </div>
       </header>
@@ -147,32 +147,34 @@ export function PhoneLine() {
             {notice}
           </p>
         )}
-        <p className="sp-fine">
-          {phone.recording.on ? tr("phone.whatRecorded") : tr("phone.what")}
-        </p>
-
         {phone.missing.length > 0 ? (
           <>
-            <p className="sp-prose">{tr("phone.needsKeys")}</p>
-            <pre className="sp-snippet">{phone.missing.join("\n")}</pre>
+            <p className="sp-prose">{tr("phone.notSetUp")}</p>
+            <Fold>
+              <p>{phone.recording.on ? tr("phone.whatRecorded") : tr("phone.what")}</p>
+              <p>{tr("phone.needsKeys")}</p>
+              <pre className="sp-snippet">{phone.missing.join("\n")}</pre>
+            </Fold>
           </>
         ) : (
           <>
             {!answering && phone.number && (
               <>
-                <p className="sp-prose">{tr("phone.offBody", { number: phone.number })}</p>
                 <button
                   type="button"
-                  className="next"
+                  className="prop-btn"
                   disabled={busy}
                   onClick={() => void act({ action: "phone_on" }, tr("phone.notice.on"))}
                 >
-                  {tr("phone.turnOn", { number: phone.number })} <span aria-hidden="true">→</span>
+                  {tr("phone.turnOn", { number: phone.number })}
                 </button>
               </>
             )}
-            <p className="sp-prose">{tr("phone.setUp")}</p>
-            <pre className="sp-snippet">{`${phone.voice_url}\n${phone.status_url}`}</pre>
+            <Fold>
+              <p>{phone.recording.on ? tr("phone.whatRecorded") : tr("phone.what")}</p>
+              <p>{tr("phone.setUp")}</p>
+              <pre className="sp-snippet">{`${phone.voice_url}\n${phone.status_url}`}</pre>
+            </Fold>
             {answering && (
               <>
                 <form
@@ -214,19 +216,17 @@ export function PhoneLine() {
                     ? tr("phone.recording.stateOn")
                     : tr("phone.recording.stateOff")}
                 </p>
-                <p className="sp-fine">
-                  {tr("phone.recording.explain", {
-                    days: phone.recording.keep_days,
-                  })}
-                </p>
-                <p className="sp-fine">{tr("phone.recording.stopsOnTransfer")}</p>
-                {phone.recording.changed_at && (
-                  <p className="sp-fine">
-                    {tr("phone.recording.changed", {
-                      when: whenFull(phone.recording.changed_at, locale),
-                    })}
-                  </p>
-                )}
+                <Fold>
+                  <p>{tr("phone.recording.explain", { days: phone.recording.keep_days })}</p>
+                  <p>{tr("phone.recording.stopsOnTransfer")}</p>
+                  {phone.recording.changed_at && (
+                    <p>
+                      {tr("phone.recording.changed", {
+                        when: whenFull(phone.recording.changed_at, locale),
+                      })}
+                    </p>
+                  )}
+                </Fold>
                 {!phone.recording.on && phone.recording.missing.length > 0 ? (
                   <>
                     <p className="sp-fine">{tr("phone.recording.needsSetup")}</p>
@@ -256,7 +256,7 @@ export function PhoneLine() {
           </>
         )}
 
-        <h3 className="sp-box-title">{tr("phone.callsTitle")}</h3>
+        <h3 className="sp-box-title sp-gap">{tr("phone.callsTitle")}</h3>
         {!phone.can_read && phone.calls.length > 0 && (
           <p className="sp-fine">{tr("phone.viewerNote")}</p>
         )}

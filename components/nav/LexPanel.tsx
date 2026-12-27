@@ -246,7 +246,16 @@ function LexThread({
     <>
       {s.phase === "loading" && <p className="lx-note">{tr("loading")}</p>}
       {s.phase === "signedout" && <p className="lx-note">{tr("signedOut.copy")}</p>}
-      {s.phase === "error" && <p className="lx-note">{tr("error.copy")}</p>}
+      {s.phase === "error" && (
+        <>
+          <p className="lx-note">{tr("error.title")}</p>
+          <p className="lx-note">
+            <button type="button" className="act" onClick={() => void chat.reload()}>
+              {tr("retry")}
+            </button>
+          </p>
+        </>
+      )}
       {s.phase === "ready" && (
         <div className="lx-thread" aria-live="polite">
           {s.turns.length === 0 && knowsNothing(facts) && (

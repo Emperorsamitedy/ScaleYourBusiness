@@ -25,7 +25,7 @@ import { logWords } from "../../lib/watch/words";
 import { useTr } from "../sheet/useTr";
 import type { FeedRow, FeedTag } from "./activity-model";
 import { stackFeed } from "./activity-model";
-import { agoText, clockTime, fullWhen } from "./format";
+import { summaryHead, agoText, clockTime, fullWhen } from "./format";
 import type { FeedNews } from "./useFeedNews";
 
 /** The tint behind each tag's word; the word carries the meaning. */
@@ -118,7 +118,9 @@ export function ActivityFeed({
                     <span className="hf-count">{t("feed.stack", { count: e.rest.length })}</span>
                   )}
                 </span>
-                <span className={isOpen ? "hf-text open" : "hf-text"}>{line(r)}</span>
+                <span className={isOpen ? "hf-text open" : "hf-text"}>
+                  {isOpen ? line(r) : summaryHead(line(r))}
+                </span>
                 <ChevronDown
                   className={isOpen ? "hf-chev open" : "hf-chev"}
                   size={16}

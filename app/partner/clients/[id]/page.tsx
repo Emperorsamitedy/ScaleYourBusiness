@@ -9,7 +9,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostForm } from "../../../../components/partner/PostForm";
-import { PageHead } from "../../../../components/sheet/PageHead";
+import { Fold } from "../../../../components/sheet/Fold";
+import { PageHead, SheetCard } from "../../../../components/sheet/PageHead";
 import { requestLocale } from "../../../../lib/i18n/server";
 import { trFor } from "../../../../lib/i18n/server-tr";
 import { PartnerAccessError } from "../../../../lib/partners/access";
@@ -34,6 +35,32 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   });
   if (!view) notFound();
   const failed = tr("failed", { why: "{why}" });
+  const comment = (section: (typeof COMMENTARY_SECTIONS)[number], summary: string) => (
+    <Fold key={section} summary={summary} open={Boolean(view.commentary[section])}>
+      <PostForm
+        endpoint="/api/partner"
+        fixed={{ action: "commentary", client: id, section }}
+        fields={[
+          {
+            name: "body",
+            label: tr("client.commentary"),
+            kind: "textarea",
+            initial: view.commentary[section] ?? "",
+          },
+        ]}
+        submit={tr("client.save")}
+        done={tr("client.saved")}
+        failed={failed}
+      />
+    </Fold>
+  );
+  // A section ScaleX wrote is a card of its own; the rest only hold the firm's words.
+  const written = {
+    findings: view.report?.findings ?? [],
+    recommendations: view.report?.recommendations ?? [],
+  };
+  const shown = (["findings", "recommendations"] as const).filter((s) => written[s].length > 0);
+  const others = COMMENTARY_SECTIONS.filter((s) => !(shown as readonly string[]).includes(s));
   return (
     <main className="screen pg">
       <PageHead
@@ -44,6 +71,18 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           </>
         }
         title={view.business ?? tr("unnamed")}
+        aside={
+          <span className="pg-acts on-desk">
+            <Link className="act" href="/partner">
+              {tr("client.back")}
+            </Link>
+            {view.scopes.reports && (
+              <Link className="act solid" href={`/partner/clients/${id}/report`}>
+                {tr("client.report")}
+              </Link>
+            )}
+          </span>
+        }
       >
         <p className="ph-lede">
           {view.report
@@ -53,56 +92,12 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
               })
             : tr("client.noReport")}
         </p>
-        <p className="pg-acts on-desk">
-          {view.scopes.reports && (
-            <Link className="act" href={`/partner/clients/${id}/report`}>
-              {tr("client.report")}
-            </Link>
-          )}
-          <Link className="act" href="/partner">
-            {tr("client.back")}
-          </Link>
-        </p>
       </PageHead>
       <div className="pg-stack">
-        {COMMENTARY_SECTIONS.map((section) => (
-          <section key={section} className="card">
-            <span className="auth-eyebrow">{tr(`section.${section}`)}</span>
-            {section === "findings" &&
-              view.report?.findings.map((f) => (
-                <p key={f.title} className="auth-copy">
-                  <b>{f.title}</b>: {f.detail}
-                </p>
-              ))}
-            {section === "recommendations" &&
-              view.report?.recommendations.map((r) => (
-                <p key={r.title} className="auth-copy">
-                  <b>{r.title}</b>
-                </p>
-              ))}
-            <PostForm
-              endpoint="/api/partner"
-              fixed={{ action: "commentary", client: id, section }}
-              fields={[
-                {
-                  name: "body",
-                  label: tr("client.commentary"),
-                  kind: "textarea",
-                  initial: view.commentary[section] ?? "",
-                },
-              ]}
-              submit={tr("client.save")}
-              done={tr("client.saved")}
-              failed={failed}
-              className="ghost"
-            />
-          </section>
-        ))}
-        {view.scopes.approve && (
-          <section className="card">
-            <span className="auth-eyebrow">{tr("client.awaiting")}</span>
+        {view.scopes.approve && view.waiting.length > 0 && (
+          <SheetCard title={tr("client.awaiting")}>
             {view.waiting.map((w) => (
-              <div key={w.id} className="auth-copy">
+              <div key={w.id} className="pg-row partner-ask">
                 <p>{w.summary}</p>
                 <PostForm
                   endpoint="/api/partner"
@@ -112,22 +107,38 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
                 />
               </div>
             ))}
-          </section>
+          </SheetCard>
         )}
-        {view.scopes.connectors && (
-          <section className="card">
-            <span className="auth-eyebrow">{tr("client.nudge")}</span>
-            <PostForm
-              endpoint="/api/partner"
-              fixed={{ action: "nudge", client: id }}
-              fields={[{ name: "what", label: tr("client.nudgeWhat"), kind: "text" }]}
-              submit={tr("client.nudgeSend")}
-              done={tr("client.nudged")}
-              failed={failed}
-              className="ghost"
-            />
-          </section>
-        )}
+        {shown.map((section) => (
+          <SheetCard key={section} title={tr(`section.${section}`)}>
+            <ul className="pg-lines">
+              {written[section].map((x) => (
+                <li key={x.title}>
+                  <b>{x.title}</b>
+                  {"detail" in x && x.detail && <p className="pg-quiet">{x.detail}</p>}
+                </li>
+              ))}
+            </ul>
+            {comment(section, tr("client.commentary"))}
+          </SheetCard>
+        ))}
+        <div className="pg-cols">
+          <SheetCard title={tr(shown.length > 0 ? "client.comments" : "client.commentary")}>
+            {others.map((section) => comment(section, tr(`section.${section}`)))}
+          </SheetCard>
+          {view.scopes.connectors && (
+            <SheetCard title={tr("client.nudge")}>
+              <PostForm
+                endpoint="/api/partner"
+                fixed={{ action: "nudge", client: id }}
+                fields={[{ name: "what", label: tr("client.nudgeWhat"), kind: "text" }]}
+                submit={tr("client.nudgeSend")}
+                done={tr("client.nudged")}
+                failed={failed}
+              />
+            </SheetCard>
+          )}
+        </div>
       </div>
     </main>
   );

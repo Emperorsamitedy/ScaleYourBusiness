@@ -116,12 +116,12 @@ describe("reversibilityLabel — absent means permanent", () => {
   it("names the level when one is declared", () => {
     const r = reversibilityLabel({ level: "moderate", if_you_change_your_mind: "Undo it." });
     expect(r.reversible).toBe(true);
-    expect(r.word).toBe("REVERSIBLE · MODERATE TO UNDO");
+    expect(r.word).toBe("Reversible · moderate to undo");
     expect(r.note).toBe("Undo it.");
   });
 
   it("is IRREVERSIBLE when null or unrecognised", () => {
-    expect(reversibilityLabel(null).word).toBe("IRREVERSIBLE");
+    expect(reversibilityLabel(null).word).toBe("Irreversible");
     expect(reversibilityLabel({ level: "sometimes" }).reversible).toBe(false);
     expect(reversibilityLabel(undefined).note).toMatch(/permanent/);
   });
@@ -137,10 +137,10 @@ describe("dates and the stamp", () => {
     expect(shortRef(id)).toBe("3f2a9c1b");
     expect(
       stampText(id, { decision: "approved", at: "2026-10-17T14:02:00Z", clientTime: false }, "UTC"),
-    ).toBe("APPROVED 14:02 · ref 3f2a9c1b");
+    ).toBe("Approved 14:02 · ref 3f2a9c1b");
     expect(
       stampText(id, { decision: "rejected", at: "2026-10-17T09:05:00Z", clientTime: true }, "UTC"),
-    ).toBe("DECLINED 09:05 (this device's clock) · ref 3f2a9c1b");
+    ).toBe("Declined 09:05 (this device's clock) · ref 3f2a9c1b");
   });
 });
 
@@ -355,7 +355,7 @@ describe("evidenceLines — source and basis from the record", () => {
       basis: "OBSERVED",
       leansHard: true,
     });
-    expect(lines[1]).toMatchObject({ source: "no source field", basis: "ASSUMED" });
+    expect(lines[1]).toMatchObject({ source: "no source on record", basis: "ASSUMED" });
   });
 
   it("a named field with no current record is NOT RECORDED, never a guess", () => {
@@ -459,7 +459,7 @@ describe("the third answer's stamp", () => {
         { decision: "changes_requested", at: "2026-10-17T14:02:00Z", clientTime: false },
         "UTC",
       ),
-    ).toBe("CHANGES REQUESTED 14:02 · ref 3f2a9c1b");
+    ).toBe("Changes requested 14:02 · ref 3f2a9c1b");
   });
 });
 
@@ -539,8 +539,8 @@ describe("P3-54 — an ad created paused, and its separate go-live", () => {
     expect(
       reversibilityLabel({ level: "hard", if_you_change_your_mind: "x" }, { irreversible: true })
         .word,
-    ).toBe("IRREVERSIBLE");
-    expect(reversibilityLabel({ level: "hard" }, {}).word).toBe("REVERSIBLE · HARD TO UNDO");
+    ).toBe("Irreversible");
+    expect(reversibilityLabel({ level: "hard" }, {}).word).toBe("Reversible · hard to undo");
     expect(effectSpan(runAd)).toBe("over 7 days");
   });
   it("going live is its own proposal: paused → live, and a plain change keeps 'a month'", () => {

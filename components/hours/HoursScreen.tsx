@@ -44,6 +44,7 @@ import type { GridRow, WeekGrid } from "../../lib/hours/grid";
 import { EVEN_SHARE, bestHour, hourHead, weekGrid } from "../../lib/hours/grid";
 import { firstHourShares, losingHours, openOnly, takenWhileClosed } from "./hours-view";
 import { hoursLineWords } from "../../lib/hours/words";
+import { Retry } from "../sheet/Retry";
 
 interface Trial {
   id: string;
@@ -476,6 +477,7 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
     return (
       <Frame title={tr("error.title")}>
         <p className="hr-wait">{tr("error.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -514,7 +516,6 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
   const weeks = Math.round((Date.parse(a.to) - Date.parse(a.from)) / (7 * 86_400_000));
   const plain = openOnly(grid);
   const losing = judged ? losingHours(grid) : [];
-  const first = firstHourShares(a.weekdays);
   const notes = notesOf(a, grid, hourCost, weeks, words);
 
   const title = !judged
@@ -540,13 +541,6 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
         : tr("plain.ledeSome", { ...parts, count: losing.length }),
     );
   }
-  if (first) {
-    lede.push(
-      tr(lede.length > 0 ? "plain.ledeEarlyAlso" : "plain.ledeEarly", {
-        days: daysText(first.days, words),
-      }),
-    );
-  }
   const maxNet = Math.max(
     1,
     ...grid.rows.flatMap((r) => r.cells.map((c) => (c.open ? (c.net_minor ?? 0) : 0))),
@@ -568,19 +562,21 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
     hourCost !== null
       ? tr("week.costStated", { cost: moneyText(hourCost, a.currency, locale) })
       : tr("week.costNone");
-  const span = { weeks, from: dayText(a.from, locale), to: dayText(a.to, locale) };
 
   return (
     <Frame
       title={title}
       notes={lede.length > 0 ? <p className="hr-lede">{lede.join(" ")}</p> : undefined}
     >
-      <SheetCard className="hr-card" title={tr("plain.gridTitle")}>
-        <p className="hr-src">
-          {judged
-            ? tr("plain.srcJudged", { ...span, cost: whole(hourCost, a.currency, locale) })
-            : tr("plain.src", span)}
-        </p>
+      <SheetCard
+        className="hr-card"
+        title={tr("plain.gridTitle")}
+        meta={
+          hourCost !== null
+            ? tr("plain.srcJudged", { weeks, cost: whole(hourCost, a.currency, locale) })
+            : tr("plain.src", { weeks })
+        }
+      >
         {plain.hours.length === 0 ? (
           <p className="hr-copy">{tr("week.empty")}</p>
         ) : (
@@ -657,7 +653,7 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
         <Trials trials={view.trials} />
       </SheetCard>
 
-      <Fold className="hr-how" summary={tr("plain.how")}>
+      <Fold className="hr-how on-desk">
         <ul className="hr-list">
           <li>{`${period} · ${costPart}`}</li>
           <li>

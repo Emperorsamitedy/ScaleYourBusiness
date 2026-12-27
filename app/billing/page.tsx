@@ -15,12 +15,15 @@ import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { db } from "../../db";
 import { subscriptions } from "../../db/schema";
 import { resolveAccess } from "../../lib/auth/access";
+import { GUARANTEE } from "../../lib/billing/guarantee";
 import { guaranteeProgress } from "../../lib/billing/guarantee-run";
 import { periodAmount, planPrices } from "../../lib/billing/plans";
 import { scaleMinorBy } from "../../lib/core/money";
 import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import { requestLocale } from "../../lib/i18n/server";
 import { trFor } from "../../lib/i18n/server-tr";
+import { countryCode } from "../../lib/core/country";
+import { readCurrentField } from "../../lib/profile/field-store";
 import { headlineCounter } from "../../lib/ledger/counter";
 import "../plain.css";
 
@@ -56,21 +59,48 @@ export default async function BillingPage() {
         .orderBy(desc(subscriptions.locked_at))
         .limit(1)
     : [];
+  const money = (amount_minor: number, currency: string) =>
+    presentMoney({ amount_minor, currency }, locale, { whole: true });
   if (!access || !sub) {
+    // No plan: what each one is and costs, in the plans page's own words.
+    const plan = trFor(locale, "pricing");
+    const raw = access ? await readCurrentField<string>(access.profile_id, "legal.country") : null;
+    const country = (typeof raw?.value === "string" && countryCode(raw.value)) || "*";
+    const plans = (await planPrices(country)).filter((p) => p.tier !== "extra_business");
+    const role: Record<string, string> = {
+      watch: plan("roleWatch"),
+      act: plan("roleAct"),
+      autonomous: plan("roleAutonomous"),
+    };
     return (
       <main className="screen pg">
-        <PageHead kicker={kicker} title={tr("none")}>
-          <p className="pg-acts on-desk">
-            <Link className="act" href="/pricing">
+        <PageHead
+          kicker={kicker}
+          title={tr("none")}
+          aside={
+            <Link className="act solid" href="/pricing">
               {tr("plans")}
             </Link>
-          </p>
-        </PageHead>
+          }
+        />
+        <div className="pg-stack">
+          <SheetCard title={plan("meta.title")}>
+            <ul className="pg-plans">
+              {plans.map((p) => (
+                <li key={p.tier}>
+                  <b>{tr(`tier.${p.tier}`)}</b>
+                  <span>{role[p.tier]}</span>
+                  <span className="fig">
+                    {tr("priceMonth", { amount: money(p.monthly_minor, p.currency) })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </SheetCard>
+        </div>
       </main>
     );
   }
-  const money = (amount_minor: number, currency: string) =>
-    presentMoney({ amount_minor, currency }, locale, { whole: true });
   const interval = sub.billing_interval === "year" ? "year" : "month";
   const price = money(periodAmount(sub.price_amount_minor, sub.currency, interval), sub.currency);
   const counter = await headlineCounter(access.profile_id);
@@ -79,7 +109,7 @@ export default async function BillingPage() {
       ? money(0, sub.currency)
       : counter.verified.map((m) => money(m.amount_minor, m.currency)).join(" · ");
   const progress = await guaranteeProgress(access.profile_id);
-  // Drawn only beside the sentence that prints both figures, in one currency.
+  // Drawn only under the line that prints both figures, in one currency.
   const meter =
     progress &&
     progress.outcome !== "rolled_forward" &&
@@ -90,6 +120,8 @@ export default async function BillingPage() {
           threshold: scaleMinorBy(progress.fee.amount_minor, progress.threshold_bp, 10_000),
         }
       : null;
+  // The quarter's own figures, once there is enough to judge it on.
+  const quarter = progress && progress.outcome !== "rolled_forward" ? progress : null;
   const watch = (await planPrices(sub.billing_country)).find((p) => p.tier === "watch");
   const list = new Intl.ListFormat([locale], { type: "conjunction" });
 
@@ -110,25 +142,38 @@ export default async function BillingPage() {
               : undefined
           }
         >
-          <p>{tr("verified", { amount: verified })}</p>
+          <dl className="pg-figs">
+            <div>
+              <dt>{tr("verifiedName")}</dt>
+              <dd>{verified}</dd>
+            </div>
+            {quarter && (
+              <>
+                <div>
+                  <dt>{tr("quarterName")}</dt>
+                  <dd>{money(quarter.verified.amount_minor, quarter.verified.currency)}</dd>
+                </div>
+                <div>
+                  <dt>{tr("feeName")}</dt>
+                  <dd>{money(quarter.fee.amount_minor, quarter.fee.currency)}</dd>
+                </div>
+                <div>
+                  <dt>{tr("ratioName", { times: String(GUARANTEE.threshold_bp / 10_000) })}</dt>
+                  <dd>
+                    {`${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
+                      (quarter.ratio_bp ?? 0) / 10_000, // not money: a multiple, shown
+                    )}×`}
+                  </dd>
+                </div>
+              </>
+            )}
+          </dl>
           {meter !== null && (
             <div className="billing-meter">
               <Bullet start={0} target={meter.threshold} now={meter.verified} />
             </div>
           )}
-          {progress && (
-            <p>
-              {progress.outcome === "rolled_forward"
-                ? tr("progressRolled")
-                : tr("progress", {
-                    verified: money(progress.verified.amount_minor, progress.verified.currency),
-                    fee: money(progress.fee.amount_minor, progress.fee.currency),
-                    ratio: `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
-                      (progress.ratio_bp ?? 0) / 10_000, // not money: a multiple, shown
-                    )}×`,
-                  })}
-            </p>
-          )}
+          {progress?.outcome === "rolled_forward" && <p>{tr("progressRolled")}</p>}
           {sub.status === "paused" && <p>{tr("resume.paused")}</p>}
           <div className="pg-acts">
             {sub.status === "paused" && (

@@ -19,6 +19,7 @@ import { freshLocal } from "../../../lib/ideas/check";
 import { ideaPlanVsActual, keptIdea } from "../../../lib/ideas/keep";
 import { firstConnector } from "../../../lib/ideas/progress";
 import { Logo } from "../../../components/brand/Mark";
+import { Fold } from "../../../components/sheet/Fold";
 import "../../auth-v2.css";
 import "../../ideas.css";
 
@@ -40,7 +41,7 @@ export default async function MyIdeaPage() {
         </Link>
         <main className="ax-card ax-card-wide ax-dress-stack">
           <section className="card">
-            <p className="auth-copy">{tr(access ? "mine.notIdea" : "mine.signedOut")}</p>
+            <h1 className="auth-title">{tr(access ? "mine.notIdea" : "mine.signedOut")}</h1>
             <Link className="act" href={access ? "/idea" : "/login"}>
               {tr(access ? "again" : "keep.signInLink")}
             </Link>
@@ -61,6 +62,12 @@ export default async function MyIdeaPage() {
     presentMoney({ amount_minor: minor, currency }, locale, { whole: true });
   const pct = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const count = new Intl.NumberFormat(locale);
+  const signed = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 1,
+    signDisplay: "exceptZero",
+  });
+  const gap = (bp: number) => signed.format(bp / 10_000); // not money: basis points as a percent
   const unitMoney = (minor: number, currency: string) =>
     presentMoney({ amount_minor: minor, currency }, locale);
   const connector =
@@ -73,7 +80,6 @@ export default async function MyIdeaPage() {
       </Link>
       <main className="ax-card ax-card-wide ax-dress-stack">
         <section className="card">
-          <span className="auth-eyebrow">{tr("mine.kicker")}</span>
           <h1 className="auth-title">
             {tr(idea.kind === "idea" ? "mine.titleIdea" : "mine.titleLaunched")}
           </h1>
@@ -88,14 +94,41 @@ export default async function MyIdeaPage() {
           <section className="card">
             <h2 className="idea-h">{tr("actual.title")}</h2>
             {vs?.status === "compared" ? (
-              <p className="auth-copy">
-                {tr("actual.compared", {
-                  planned: money(vs.planned_minor, vs.currency),
-                  actual: money(vs.actual_minor, vs.currency),
-                  days: String(vs.days_measured),
-                  gap: pct.format(vs.delta_bp / 10_000), // not money: basis points as a percent
-                })}
-              </p>
+              <table className="idea-table">
+                <thead>
+                  <tr>
+                    <td />
+                    <th scope="col">{tr("actual.planned")}</th>
+                    <th scope="col">{tr("actual.measured")}</th>
+                    <th scope="col">{tr("actual.gap")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">{tr("actual.rowRevenue")}</th>
+                    <td>{money(vs.planned_minor, vs.currency)}</td>
+                    <td>{money(vs.actual_minor, vs.currency)}</td>
+                    <td>{gap(vs.delta_bp)}</td>
+                  </tr>
+                  {(pva?.assumptions ?? []).map((l) =>
+                    l.status === "compared" && l.key === "customers" ? (
+                      <tr key={l.key}>
+                        <th scope="row">{tr("actual.rowCustomers")}</th>
+                        <td>{count.format(l.planned)}</td>
+                        <td>{count.format(l.actual)}</td>
+                        <td>{gap(l.delta_bp)}</td>
+                      </tr>
+                    ) : l.status === "compared" && l.key === "price" ? (
+                      <tr key={l.key}>
+                        <th scope="row">{tr("actual.rowPrice")}</th>
+                        <td>{unitMoney(l.planned_minor, l.currency)}</td>
+                        <td>{unitMoney(l.actual_minor, l.currency)}</td>
+                        <td>{gap(l.delta_bp)}</td>
+                      </tr>
+                    ) : null,
+                  )}
+                </tbody>
+              </table>
             ) : vs?.status === "too_early" ? (
               <p className="auth-copy">
                 {tr("actual.tooEarly", {
@@ -110,30 +143,23 @@ export default async function MyIdeaPage() {
             ) : (
               <p className="auth-copy">{tr("actual.noPlan")}</p>
             )}
-            {vs?.status === "compared" && (pva?.assumptions.length ?? 0) > 0 && (
-              <ul className="idea-list">
-                {pva!.assumptions.map((l) => (
-                  <li key={l.key}>
-                    {l.status === "compared" && l.key === "customers"
-                      ? tr("actual.customers", {
-                          planned: count.format(l.planned),
-                          actual: count.format(l.actual),
-                          gap: pct.format(l.delta_bp / 10_000), // not money: basis points as a percent
-                        })
-                      : l.status === "compared" && l.key === "price"
-                        ? tr("actual.price", {
-                            planned: unitMoney(l.planned_minor, l.currency),
-                            actual: unitMoney(l.actual_minor, l.currency),
-                            gap: pct.format(l.delta_bp / 10_000), // not money: basis points as a percent
-                          })
-                        : l.status === "not_comparable"
+            <Fold>
+              {vs?.status === "compared" && (
+                <>
+                  <p>{tr("actual.basis", { days: String(vs.days_measured) })}</p>
+                  {(pva?.assumptions ?? []).map((l) =>
+                    l.status === "compared" ? null : (
+                      <p key={l.key}>
+                        {l.status === "not_comparable"
                           ? tr(`actual.not.${l.key}.${l.why}`)
                           : tr("actual.costs")}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="auth-copy idea-note">{tr("actual.kept")}</p>
+                      </p>
+                    ),
+                  )}
+                </>
+              )}
+              <p>{tr("actual.kept")}</p>
+            </Fold>
             {connector && (
               <p className="auth-copy">
                 {tr("launch.connect", { provider: tr(`provider.${connector}`) })}{" "}
@@ -190,13 +216,15 @@ export default async function MyIdeaPage() {
                         rate: pct.format((pageResult.rate_bp ?? 0) / 10_000), // not money: a rate
                       })}
                 </p>
-                <p className="auth-copy idea-note">
-                  {tr("testPage.lines", {
-                    min: count.format(page.min_visits),
-                    pass: pct.format(page.pass_rate_bp / 10_000), // not money: a rate
-                    fail: pct.format(page.fail_below_rate_bp / 10_000), // not money: a rate
-                  })}
-                </p>
+                <Fold>
+                  <p>
+                    {tr("testPage.lines", {
+                      min: count.format(page.min_visits),
+                      pass: pct.format(page.pass_rate_bp / 10_000), // not money: a rate
+                      fail: pct.format(page.fail_below_rate_bp / 10_000), // not money: a rate
+                    })}
+                  </p>
+                </Fold>
               </>
             ) : (
               <>

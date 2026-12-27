@@ -402,9 +402,9 @@ describe("siteWords English is what lib/site said before L-4c, byte for byte", (
       "4,000 visits × 2.0% conversion × €45.00 order value × 1 to 4% per second × 2.0 s over the good line",
     );
     expect(euro.assumed).toEqual([
-      "ASSUMED: each second a phone waits past 2.5 s loses 1 to 4% of orders, a rule of thumb from published retail studies, not measured on your site.",
-      "ASSUMED: every order counted passes through this page's load; the share that comes on a phone isn't measured, so the high end overstates.",
-      "ASSUMED: at most 3 seconds are counted.",
+      "Assumed: each second a phone waits past 2.5 s loses 1 to 4% of orders, a rule of thumb from published retail studies, not measured on your site.",
+      "Assumed: every order counted passes through this page's load; the share that comes on a phone isn't measured, so the high end overstates.",
+      "Assumed: at most 3 seconds are counted.",
     ]);
     const de2 = localizeEuro(euro, de, "de-DE");
     if (!de2.computed) throw new Error("expected a € line");
@@ -413,7 +413,7 @@ describe("siteWords English is what lib/site said before L-4c, byte for byte", (
       "4.000 Besuche × 2,0 % Konversion × 45,00 € Bestellwert × 1 bis 4 % pro Sekunde × 2,0 s über dem guten Bereich",
     );
     expect(de2.window).toBe("der letzte Monat Ihrer Datenquellen, Stand 26. Okt. 2026");
-    expect(de2.assumed[2]).toBe("ANGENOMMEN: Gezählt werden höchstens 3 Sekunden.");
+    expect(de2.assumed[2]).toBe("Angenommen: Gezählt werden höchstens 3 Sekunden.");
     // English is never touched.
     expect(localizeEuro(euro, EN, "en")).toBe(euro);
   });

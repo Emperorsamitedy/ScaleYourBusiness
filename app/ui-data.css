@@ -26,7 +26,7 @@
   background: transparent;
   color: var(--desk-ink-2);
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   white-space: nowrap;
@@ -116,7 +116,7 @@
   min-height: 36px;
   border: 0;
   border-radius: var(--r-s);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
 }
 :root:has(.app-frame, .q-app, .rq, .ix) .ui-tab:hover {

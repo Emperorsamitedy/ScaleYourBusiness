@@ -3,6 +3,7 @@
 // touched. With a link to share it as it is.
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ShadowSummaryView } from "../../components/ladder/ShadowSummaryView";
 import { ShareLink } from "../../components/ladder/ShareLink";
 import { PageHead } from "../../components/sheet/PageHead";
@@ -32,18 +33,32 @@ export default async function ShadowPage() {
   const { summary, currency } = await shadowSummaryFor(access.profile_id);
   return (
     <main className="screen pg">
-      <PageHead title={tr("title")}>
-        <p className="pg-acts">
-          <ShareLink
-            path={`/shared/shadow/${shareToken(access.profile_id)}`}
-            label={tr("share")}
-            done={tr("copied")}
-          />
-        </p>
-      </PageHead>
+      <PageHead
+        title={tr("title")}
+        aside={
+          <span className="on-desk">
+            <ShareLink
+              path={`/shared/shadow/${shareToken(access.profile_id)}`}
+              label={tr("share")}
+              done={tr("copied")}
+              className="act"
+            />
+          </span>
+        }
+      />
       {/* The summary is drawn by the component the public shared page uses as it is. */}
       <div className="pg-stack pg-said">
-        <ShadowSummaryView summary={summary} tr={tr} locale={locale} zeroWith={currency} />
+        <ShadowSummaryView
+          summary={summary}
+          tr={tr}
+          locale={locale}
+          zeroWith={currency}
+          whenEmpty={
+            <Link className="act" href="/ladder">
+              {tr("steps")}
+            </Link>
+          }
+        />
       </div>
     </main>
   );

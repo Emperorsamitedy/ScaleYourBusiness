@@ -4,6 +4,7 @@
 
 import "dotenv/config";
 import { createElement } from "react";
+import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import de from "../../messages/de-DE.json";
@@ -13,7 +14,7 @@ import fr from "../../messages/fr-FR.json";
 import hu from "../../messages/hu-HU.json";
 import ru from "../../messages/ru-RU.json";
 import zh from "../../messages/zh-Hans.json";
-import type { IdeaAnswers } from "../../lib/ideas/check";
+import type { IdeaAnswers, IdeaResult } from "../../lib/ideas/check";
 import { evaluateIdea } from "../../lib/ideas/check";
 import { LOCALES } from "../../lib/i18n/locales";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -66,15 +67,33 @@ const CASES: Record<string, IdeaAnswers> = {
   recruitment: { ...BASE, revenue_model: "recruitment" },
 };
 
-const html = (a: IdeaAnswers, locale: AppLocale) =>
+const MESSAGES: Record<AppLocale, object> = {
+  en,
+  "de-DE": de,
+  "es-ES": es,
+  "fr-FR": fr,
+  "hu-HU": hu,
+  "ru-RU": ru,
+  "zh-Hans": zh,
+};
+
+/** The result as a page shows it: the "How this works" fold reads the shared words. */
+const draw = (result: IdeaResult, answers: IdeaAnswers, locale: AppLocale) =>
   renderToStaticMarkup(
-    createElement(IdeaResultView, {
-      result: evaluateIdea(a),
-      answers: a,
-      tr: trFor(locale, "ideas"),
+    createElement(NextIntlClientProvider, {
       locale,
+      messages: MESSAGES[locale] as never,
+      timeZone: "UTC",
+      children: createElement(IdeaResultView, {
+        result,
+        answers,
+        tr: trFor(locale, "ideas"),
+        locale,
+      }),
     }),
   );
+
+const html = (a: IdeaAnswers, locale: AppLocale) => draw(evaluateIdea(a), a, locale);
 
 describe("the idea check renders every kind of result, in every locale", () => {
   for (const [name, a] of Object.entries(CASES)) {
@@ -168,14 +187,7 @@ describe("gap 7 — every town state renders in every locale", () => {
   for (const [name, local] of Object.entries(states)) {
     it(name, () => {
       for (const locale of LOCALES) {
-        const out = renderToStaticMarkup(
-          createElement(IdeaResultView, {
-            result: { ...worked, local: local as never },
-            answers: BASE,
-            tr: trFor(locale, "ideas"),
-            locale,
-          }),
-        );
+        const out = draw({ ...worked, local: local as never }, BASE, locale);
         expect(out, `${name} ${locale}`).not.toMatch(
           /\b(result|local|ideas)\.[a-zA-Z_.]+|\{[a-z_]+\}|undefined|NaN/,
         );

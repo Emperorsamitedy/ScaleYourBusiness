@@ -130,48 +130,44 @@ export function InstagramLoginSection({
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
       <section className="cs cn-write-card cn-email" aria-labelledby={INSTAGRAM_TITLE}>
-        <header className="cs-head">
+        <header className="cs-head cn-write-head">
           <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id={INSTAGRAM_TITLE}>
-              {c ? t("title.on") : t("title.off")}
+              {t("label")}
             </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: status(c.status),
+                  })
+                : view.configured
+                  ? t("notGranted")
+                  : t("notSetUpYet")}
+            </p>
           </div>
+          {c === null && view.configured && (
+            <button
+              type="button"
+              className="prop-btn"
+              aria-expanded={open}
+              aria-controls="cn-grant-instagram"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? t("close") : t("connect")}
+            </button>
+          )}
+          {c === null && !view.configured && (
+            <button type="button" className="ghost" disabled>
+              {t("connect")}
+            </button>
+          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <div className="cn-wp-head">
-              <div>
-                <h3 className="cn-wp-name">{locale === "en" ? view.label : t("label")}</h3>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: status(c.status),
-                      })
-                    : view.configured
-                      ? t("notGranted")
-                      : t("notSetUpYet")}
-                </p>
-              </div>
-              {c === null && view.configured && (
-                <button
-                  type="button"
-                  className="prop-btn"
-                  aria-expanded={open}
-                  aria-controls="cn-grant-instagram"
-                  onClick={() => setOpen(!open)}
-                >
-                  {open ? t("close") : t("connect")}
-                </button>
-              )}
-              {c === null && !view.configured && (
-                <button type="button" className="ghost" disabled>
-                  {t("connect")}
-                </button>
-              )}
-            </div>
             <ConsentFold of="instagram" open={c === null && open}>
+              <p className="cn-note">{t("nothingWritten")}</p>
+              {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
               {/* The trade, stated before anything is granted: no Page needed, no delete. */}
               <p className="cn-note">{t("trade")}</p>
               <ul className="cn-consent">
@@ -202,12 +198,6 @@ export function InstagramLoginSection({
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
-                  <dt>{t("fact.status")}</dt>
-                  <dd>
-                    <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-                      {status(c.status)}
-                    </span>
-                  </dd>
                   {who && (
                     <>
                       <dt>{t("fact.account")}</dt>
@@ -249,7 +239,6 @@ export function InstagramLoginSection({
                     </button>
                   )}
                 </div>
-                <p className="cn-note">{t("disconnectNote")}</p>
               </div>
             )}
             {c === null && view.configured && open && (
@@ -294,7 +283,6 @@ export function InstagramLoginSection({
             )}
           </div>
         </div>
-        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

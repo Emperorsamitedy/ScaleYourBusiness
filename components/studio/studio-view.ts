@@ -13,23 +13,9 @@ import { intlTag } from "../../lib/i18n/locales";
 import { readStored } from "../../lib/i18n/stored";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-import type { NicheView } from "../../lib/research/niche";
 import { num } from "../sheet/num";
 
 const EN = (): Tr => englishTr("studio");
-
-export type StudioNiche = Pick<NicheView, "last_read" | "groups">;
-
-/** The screen's one display line: the longest-running ad once there is a read, else the question. */
-export function studioHeadline(niche: StudioNiche, tr: Tr = EN()): string {
-  const top = niche.groups[0];
-  if (!niche.last_read || !top) return tr("headline.next");
-  return tr("headline.longest", {
-    page: top.page_name,
-    format: top.format === "video" ? "video" : "ad",
-    days: top.running_days,
-  });
-}
 
 /** D110: what a link from /content opens the studio with: a subject, the calendar slot it is for, a trend. */
 export function studioLink(search: string): {

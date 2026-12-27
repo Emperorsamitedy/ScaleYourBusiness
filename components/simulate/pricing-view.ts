@@ -7,6 +7,7 @@ import { minorUnitExponent } from "../../lib/core/money";
 import type {
   BreakEven,
   PriceChange,
+  PriceComparison,
   PriceItemRaw,
   PricingInputs,
 } from "../../lib/simulate/pricing";
@@ -86,6 +87,29 @@ export interface BreakEvenView {
   flag: "MISSING" | "NEVER" | null;
 }
 
+/** Whole sales a break-even stands for: fewer than this many lost, or more than this many won. */
+const lostCount = (units: number) => Math.max(1, Math.ceil(units - 1e-9));
+const wonCount = (units: number) => Math.floor(units + 1e-9);
+
+/**
+ * Pure: the page's title, short: the first rise's break-even by its new
+ * price ("€35.70 pays if you lose fewer than 49 sales"). Null where there is
+ * no count to say; the full sentence (lib's pricingHeadline) then stands.
+ */
+export function shortHeadline(cmp: PriceComparison, w: SimWords = ENGLISH_SIM()): string | null {
+  const first =
+    cmp.results.find((r) => r.share > 0 && r.breakeven.status === "lose") ?? cmp.results[0];
+  if (!first) return null;
+  const be = first.breakeven;
+  if ((be.status !== "lose" && be.status !== "win") || be.units === null) return null;
+  const count = be.status === "lose" ? lostCount(be.units) : wonCount(be.units);
+  return P(w.tr)(`head.${be.status}`, {
+    price: moneyText(first.new_price_minor, first.currency, w.locale),
+    count: num(count, 0, w.locale),
+    kind: cmp.item.kind,
+  });
+}
+
 /** Pure: the break-even as a side-by-side cell. A gap is a flag, never a number. */
 export function breakEvenView(
   be: BreakEven,
@@ -106,7 +130,7 @@ export function breakEvenView(
   const withNote = (sub: string, note: string | null) => (note ? `${sub} · ${note}` : sub);
   switch (be.status) {
     case "lose": {
-      const n = be.units === null ? null : Math.max(1, Math.ceil(be.units - 1e-9));
+      const n = be.units === null ? null : lostCount(be.units);
       return {
         figure:
           n === null
@@ -120,7 +144,7 @@ export function breakEvenView(
       };
     }
     case "win": {
-      const n = be.units === null ? null : Math.floor(be.units + 1e-9);
+      const n = be.units === null ? null : wonCount(be.units);
       const full = be.room !== null && be.units !== null && be.units >= be.room;
       return {
         figure:

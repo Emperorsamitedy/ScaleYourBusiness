@@ -116,14 +116,15 @@
 /* ── the owner app's type (2026-11-18) ──
    The owner: "something a bit more simplistic". On the owner's screens (the
    frame, the queue, the report) one plain sans sets headings, labels,
-   controls and prose, in sentence case; the mono stays for figures, keys and
-   formulas (--f-fig). The landing and the entrance keep the three faces
+   controls, prose and figures, in sentence case; figures have tabular numbers
+   (--f-fig; they were set in the mono until 2026-12-27). The landing and the entrance keep the three faces
    above; the interview (.ix) joined the app's look on 2026-11-20 (the owner:
    "the interview pages aren't updated"). Every rule reads these through a token whose fallback
    is the classic value, so this block is the whole switch. */
 :root {
   --f-ui: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --f-fig: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* Figures in the app's own face with tabular numbers, not the mono (the owner, 2026-11-28). */
+  --f-fig: var(--f-ui);
 }
 :root:has(.app-frame, .q-app, .rq, .ix) {
   --f-display: var(--f-ui);
@@ -133,7 +134,11 @@
   --ls-display: -0.02em;
   --caps: none;
   --caps-ls: 0;
-  --caps-bump: 1px;
+  --caps-bump: 0px;
+  /* one scale of text sizes in the app (specs/screen-criteria-v1.md, 17) */
+  --t-display-3: 16px;
+  --t-mono-s: 13px;
+  --t-mono-xs: 12px;
   --caps-first: uppercase;
 
   /* the shape (2026-11-23, the owner: square "makes it very rigid", the old
@@ -248,6 +253,7 @@
 .mono,
 .fig {
   font-family: var(--f-fig);
+  font-variant-numeric: tabular-nums;
 }
 /* Tabular on the figure itself, not on the words around it. */
 .fig {
@@ -515,7 +521,7 @@ optgroup {
 .ph-kicker {
   margin: 0 0 10px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
@@ -549,7 +555,7 @@ optgroup {
   margin: 0;
   font-family: var(--f-display);
   /* 2026-11-15: the headline is the screen's answer, set large (ux-spec §2 display-2 → display-1). */
-  font-size: clamp(24px, 2.7vw, 38px);
+  font-size: clamp(24px, 2.3vw, 32px);
   font-weight: var(--w-display, 700);
   line-height: 1.08;
   letter-spacing: var(--ls-display, -0.01em);
@@ -563,7 +569,7 @@ optgroup {
 }
 .ph-aside {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
   text-align: right;
 }
@@ -603,15 +609,15 @@ optgroup {
 .cs-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--s-4);
-  padding: 17px 20px 15px;
+  padding: 16px 20px;
   border-bottom: var(--card-head-rule, 3px double var(--sheet-ink));
 }
 .cs-label {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -619,13 +625,13 @@ optgroup {
 .cs-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   line-height: 1.15;
 }
 .cs-meta {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   text-align: right;
 }
@@ -640,7 +646,7 @@ optgroup {
   padding: 14px 20px;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 @media (max-width: 719px) {
@@ -668,7 +674,7 @@ optgroup {
   padding: 10px 10px 8px;
   border-bottom: 1px solid var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -682,7 +688,7 @@ optgroup {
   border-bottom: 1px solid var(--rule-soft);
   text-align: left;
   vertical-align: baseline;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .rt tbody th {
   font-weight: 500;
@@ -746,7 +752,7 @@ optgroup {
   .rt.rt-stack tbody td[data-label]::before {
     content: attr(data-label) " · ";
     font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
+    font-size: 12px;
     letter-spacing: var(--caps-ls, 0.08em);
     text-transform: var(--caps, uppercase);
     color: var(--sheet-ink-2);
@@ -756,7 +762,7 @@ optgroup {
 /* worded status in mono caps — STEADY, DRIFTING, IN RANGE … */
 .word {
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -807,4 +813,72 @@ optgroup {
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
 :is(.label, .act, .flag, .ph-kicker, .cs-label, .rt thead th, .word)::first-letter {
   text-transform: var(--caps-first, inherit);
+}
+
+/* ── one size of button in the app (specs/screen-criteria-v1.md, 13) ──
+   40 px; 36 px inside a table, a list row or a card's head; 44 px to a thumb.
+   A quiet button is a link and keeps its own line height. */
+:root:has(.app-frame, .q-app, .rq)
+  :is(.act, .next, .ghost, .prop-btn, .rp-act, .q-btn, .q-primary, .home-btn, .rq-print):not(
+    .quiet
+  ) {
+  min-height: 40px;
+  padding-block: 0;
+  font-size: 14px;
+}
+:root:has(.app-frame, .q-app, .rq)
+  :is(td, li, .cs-head)
+  :is(.act, .next, .ghost, .prop-btn, .rp-act, .q-btn, .q-primary, .home-btn, .rq-print):not(
+    .quiet
+  ) {
+  min-height: 36px;
+  font-size: 13px;
+}
+@media (max-width: 719px) {
+  :root:has(.app-frame, .q-app, .rq)
+    :is(.act, .next, .ghost, .prop-btn, .rp-act, .q-btn, .q-primary, .home-btn, .rq-print):not(
+      .quiet
+    ) {
+    min-height: 44px;
+  }
+}
+/* A card's own smaller heading, where a screen gives it none of its size. */
+:where(.cs-body, .cs) :where(h3) {
+  font-size: 14px;
+}
+/* The page's one action stands at the top right, level with the title, however
+   much stands under it (criterion 10). */
+.app-frame .ph {
+  align-items: flex-start;
+}
+.app-frame .ph > .ph-main {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.app-frame .ph > .ph-aside {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+.app-frame .ph-title + .ph-notes {
+  margin-top: 8px;
+}
+/* A button under a fold in the same card keeps its distance. */
+.cs-body > .fold + :is(.act, .prop-btn, .home-btn, .q-btn) {
+  margin-top: 12px;
+}
+/* The Try again button under a screen that could not be read. */
+.retry-line {
+  margin: 12px 0 0;
+}
+/* The kind of a row is one or two short words, kept on one line. */
+.sim-screen td:first-child,
+.sim-screen th:first-child {
+  white-space: nowrap;
+}
+/* A button that can't be pressed yet is the same button, dimmed: a dashed
+   outline read as unfinished (specs/screen-criteria-v1.md, 14). */
+:root:has(.app-frame, .q-app, .rq)
+  :is(.act, .next, .ghost, .prop-btn, .rp-act, .q-btn, .q-primary, .home-btn, .cf-btn):disabled {
+  border-style: solid;
+  opacity: 0.5;
 }

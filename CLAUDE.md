@@ -24,6 +24,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | `specs/vocabulary-labels-en.json`      | English words for vocabulary codes whose humanised form reads badly    |
 | `specs/question-bank-notes.md`         | Structure, the core 25, branching fixes                                |
 | `specs/ux-spec-v1.md`                  | Design tokens, screens, interaction detail                             |
+| `specs/screen-criteria-v1.md`          | The 26 criteria every screen is held to for looking professional       |
 | `specs/conversation-channel.md`        | Conversation as a fact source; confidence bases                        |
 | `specs/site-audit.md`                  | Site audit inputs to the profile                                       |
 | `specs/intake-mockup.html`             | Reference mockup for the intake UI                                     |

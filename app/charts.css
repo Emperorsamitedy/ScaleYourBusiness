@@ -312,7 +312,7 @@
 .mk-apart-head th {
   padding-top: 18px !important;
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px)) !important;
+  font-size: 12px !important;
   font-weight: 500 !important;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);

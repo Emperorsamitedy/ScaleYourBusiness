@@ -5,9 +5,9 @@
 // folded under it); then the creative brief, each hook led by the moment the
 // video shows, with its script, shots and citations folded, and "Make this",
 // which puts a shot-list PROPOSAL in the approval queue; then AI video; and
-// last the trade's longest-running ads from Meta's Ad Library, with the honesty
-// printed beside them every time (no results figures exist; running time and
-// versions are a proxy; EU/UK only). Nothing here publishes, films or spends
+// last the trade's longest-running ads from Meta's Ad Library, headed "by
+// running time, not results", with what the Library can't show (no results
+// figures; running time and versions are a proxy; EU/UK only) in the card's fold. Nothing here publishes, films or spends
 // on ads.
 //
 // P6-03: under the brief, once it has a shot list or clips, AI video — for
@@ -47,7 +47,6 @@ import {
   researchNotice,
   runningWords,
   sourceWord,
-  studioHeadline,
   studioLink,
   timeText,
   videoSetupLine,
@@ -123,7 +122,7 @@ function NicheAds({
   // or the business moved outside the coverage); only reading again stops.
   if (niche.blocked && niche.groups.length === 0) {
     return (
-      <SheetCard label={tr("niche.label")} title={tr("niche.nothingYet")}>
+      <SheetCard title={tr("niche.label")}>
         <p className="st-copy">
           {niche.set_up ? nicheWhy(niche.blocked, tr) : tr("niche.notSetUpNote")}
         </p>
@@ -156,24 +155,17 @@ function NicheAds({
       >
         {busy ? tr("niche.reading") : read ? tr("niche.readAgain") : tr("niche.readLibrary")}
       </button>
-      <p className="st-note st-wide">
-        {niche.competitors.length > 0
-          ? tr("niche.searchesNamed", { names: niche.competitors.map((c) => c.name).join(", ") })
-          : tr("niche.searches")}{" "}
-        {read &&
-          !read.refresh_allowed &&
-          tr("niche.freshFrom", { when: timeText(read.refresh_from, locale) })}
-      </p>
+      {read && !read.refresh_allowed && (
+        <p className="st-note st-wide">
+          {tr("niche.freshFrom", { when: timeText(read.refresh_from, locale) })}
+        </p>
+      )}
     </form>
   );
 
   if (!read || niche.groups.length === 0) {
     return (
-      <SheetCard
-        label={tr("niche.label")}
-        title={read ? tr("niche.noAdsTitle") : tr("niche.notReadTitle")}
-        foot={searched}
-      >
+      <SheetCard title={tr("niche.label")} foot={searched}>
         <p className="st-copy">
           {read
             ? tr("niche.noAds", {
@@ -197,20 +189,10 @@ function NicheAds({
 
   return (
     <SheetCard
-      label={tr("niche.label")}
-      title={tr("niche.foundTitle", {
-        count: niche.groups.length,
-        businesses: new Set(niche.groups.map((g) => g.page_id)).size,
-        day: dayText(read.read_at, locale),
-      })}
-      meta={<>{tr("niche.ranked")}</>}
+      title={tr("niche.label")}
+      meta={tr("niche.ranked", { day: dayText(read.read_at, locale) })}
       foot={searched}
     >
-      <ul className="st-caveats">
-        {niche.caveats.map((c) => (
-          <li key={c}>{caveatWord(c, tr)}</li>
-        ))}
-      </ul>
       {niche.last_failure && (
         <p className="st-error" role="status">
           {tr("niche.lastTry", {
@@ -242,9 +224,7 @@ function NicheAds({
                 <tr key={g.key}>
                   <th scope="row">
                     {g.page_name}
-                    {g.competitor_id && (
-                      <span className="word boxed st-flag">{tr("table.youListed")}</span>
-                    )}
+                    {g.competitor_id && <span className="st-src">{tr("table.youListed")}</span>}
                     <span className="st-src">
                       <a href={g.library_url} target="_blank" rel="noopener noreferrer">
                         {tr("table.inLibrary")}
@@ -263,20 +243,10 @@ function NicheAds({
                   <td data-label={tr("table.versions")} className="num">
                     {countText(g.versions, locale)}
                   </td>
-                  <td data-label={tr("table.opens")}>
-                    {g.hook ? (
-                      <q>{g.hook}</q>
-                    ) : (
-                      <span className="st-src">{tr("table.noText")}</span>
-                    )}
-                  </td>
+                  <td data-label={tr("table.opens")}>{g.hook && <q>{g.hook}</q>}</td>
                   <td data-label={tr("table.offer")}>
-                    {g.offer ? (
-                      <q>{g.offer}</q>
-                    ) : (
-                      <span className="st-src">{tr("table.noOffer")}</span>
-                    )}
-                    <span className="st-src">{g.cta ?? tr("table.noCta")}</span>
+                    {g.offer && <q>{g.offer}</q>}
+                    {g.cta && <span className="st-src">{g.cta}</span>}
                   </td>
                 </tr>
               );
@@ -284,17 +254,31 @@ function NicheAds({
           </tbody>
         </table>
       </div>
-      <p className="st-note">
-        {tr("niche.searched", {
-          terms:
-            read.terms.length > 0
-              ? read.terms.map((term) => tr("niche.quotedTerm", { term })).join(", ")
-              : tr("niche.competitorsOnly"),
-          country: read.country ? countryText(read.country, locale) : tr("niche.yourCountry"),
-          ads: read.ads_read,
-          requests: read.requests,
-        })}
-      </p>
+      <Fold>
+        <ul className="st-caveats">
+          {niche.caveats.map((c) => (
+            <li key={c}>{caveatWord(c, tr)}</li>
+          ))}
+          <li>
+            {niche.competitors.length > 0
+              ? tr("niche.searchesNamed", {
+                  names: niche.competitors.map((c) => c.name).join(", "),
+                })
+              : tr("niche.searches")}
+          </li>
+          <li>
+            {tr("niche.searched", {
+              terms:
+                read.terms.length > 0
+                  ? read.terms.map((term) => tr("niche.quotedTerm", { term })).join(", ")
+                  : tr("niche.competitorsOnly"),
+              country: read.country ? countryText(read.country, locale) : tr("niche.yourCountry"),
+              ads: read.ads_read,
+              requests: read.requests,
+            })}
+          </li>
+        </ul>
+      </Fold>
     </SheetCard>
   );
 }
@@ -385,7 +369,7 @@ function BriefCard({
   const stored = useTr("content.stored").tr;
   return (
     <SheetCard
-      label={tr("brief.cardLabel", { day: dayText(brief.created_at, locale) })}
+      label={dayText(brief.created_at, locale)}
       title={brief.campaign}
       meta={
         <>
@@ -400,6 +384,12 @@ function BriefCard({
       foot={
         <details className="st-sources">
           <summary>{tr("brief.sources", { count: brief.sources.length })}</summary>
+          <p>
+            {tr("brief.who")}: <Cites cites={brief.audience.cites} sources={brief.sources} />
+          </p>
+          <p>
+            {tr("brief.offer")}: <Cites cites={brief.offer.cites} sources={brief.sources} />
+          </p>
           <ol>
             {brief.sources.map((s) => (
               <li key={s.id}>
@@ -413,32 +403,33 @@ function BriefCard({
       <dl className="st-claims">
         <div>
           <dt>{tr("brief.who")}</dt>
-          <dd>
-            {brief.audience.text} <Cites cites={brief.audience.cites} sources={brief.sources} />
-          </dd>
+          <dd>{brief.audience.text}</dd>
         </div>
         <div>
           <dt>{tr("brief.offer")}</dt>
-          <dd>
-            {brief.offer.text} <Cites cites={brief.offer.cites} sources={brief.sources} />
-          </dd>
+          <dd>{brief.offer.text}</dd>
         </div>
       </dl>
+      {watchingUntil && (
+        <p className="st-note">
+          {tr("brief.watching", { day: dayText(`${watchingUntil}T00:00:00Z`, locale) })}
+        </p>
+      )}
       <ol className="st-hooks">
         {brief.hooks.map((h) => (
           <li key={h.index} className="st-hook">
             {/* D110: the moment the video shows comes first; a brief from before leads with its hook. */}
             <p className="st-hook-line">{h.idea ?? h.hook}</p>
-            {h.opening && (
-              <ul className="st-shots">
-                <li>{tr("brief.first_second", { frame: h.opening.first_frame })}</li>
-                <li>{tr("brief.on_screen", { text: h.opening.on_screen_text })}</li>
-                <li>{tr("brief.cta", { cta: h.opening.cta })}</li>
-              </ul>
-            )}
-            {h.bridge && <p className="st-script">{tr("trend.bridge", { bridge: h.bridge })}</p>}
             <Fold label={tr("brief.details")} className="st-details">
               {h.idea && <p className="st-spoken">{h.hook}</p>}
+              {h.opening && (
+                <ul className="st-shots">
+                  <li>{tr("brief.first_second", { frame: h.opening.first_frame })}</li>
+                  <li>{tr("brief.on_screen", { text: h.opening.on_screen_text })}</li>
+                  <li>{tr("brief.cta", { cta: h.opening.cta })}</li>
+                </ul>
+              )}
+              {h.bridge && <p className="st-script">{tr("trend.bridge", { bridge: h.bridge })}</p>}
               <p>
                 <span className="st-src">{tr("brief.script", { seconds: h.seconds })}</span>
                 {h.script}
@@ -465,23 +456,19 @@ function BriefCard({
               )}
               <Cites cites={h.cites} sources={brief.sources} />
             </Fold>
-            <div className="st-make">
-              <button
-                type="button"
-                className="act"
-                disabled={watchingUntil !== null || making !== null}
-                onClick={() => onMake(brief.id, h.index)}
-              >
-                {making === `${brief.id}:${h.index}` ? tr("brief.proposing") : tr("brief.make")}
-              </button>
-              <span className="st-note">
-                {watchingUntil
-                  ? tr("brief.watching", {
-                      day: dayText(`${watchingUntil}T00:00:00Z`, locale),
-                    })
-                  : tr("brief.makeNote")}
-              </span>
-            </div>
+            {/* The line above says when; no button that can't be pressed until then. */}
+            {watchingUntil === null && (
+              <div className="st-make">
+                <button
+                  type="button"
+                  className="act"
+                  disabled={making !== null}
+                  onClick={() => onMake(brief.id, h.index)}
+                >
+                  {making === `${brief.id}:${h.index}` ? tr("brief.proposing") : tr("brief.make")}
+                </button>
+              </div>
+            )}
           </li>
         ))}
       </ol>
@@ -582,7 +569,7 @@ function TrendForm({
       </label>
       <button
         type="submit"
-        className="act solid"
+        className="act"
         disabled={busy || data.brief_allowance.calls_left === 0}
       >
         {busy ? tr("trend.writing") : tr("trend.write")}
@@ -679,7 +666,6 @@ function VideoCard({
   });
   return (
     <SheetCard
-      {...(video.setup.available ? { label: tr("video.label") } : {})}
       title={video.setup.available ? tr("video.title") : tr("video.titleOff")}
       meta={
         video.setup.available && video.month
@@ -710,7 +696,7 @@ function VideoCard({
                   <div className="st-make">
                     <button
                       type="button"
-                      className="act solid"
+                      className="act"
                       disabled={busy !== null}
                       onClick={() => onGenerate(t.approved_proposal_id as string)}
                     >
@@ -790,12 +776,16 @@ function VideoCard({
 /* ── the screen ── */
 
 function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  const { tr } = useTr("studio");
   return (
     <main className="screen st-screen">
       <PageHead title={title} />
       <AdsTabs at="ideas" />
-      <ToolIntro tool="ads" />
       {children}
+      <ToolIntro tool="ads">
+        <p>{tr("brief.makeNote")}</p>
+        <p>{tr("video.source")}</p>
+      </ToolIntro>
     </main>
   );
 }
@@ -989,18 +979,27 @@ export function StudioScreen() {
   if (failed) {
     return (
       <Frame title={tr("error.title")}>
-        <p className="st-wait">{tr("error.copy")}</p>
+        <p className="st-wait">
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              setFailed(null);
+              void load();
+            }}
+          >
+            {tr("error.again")}
+          </button>
+        </p>
       </Frame>
     );
   }
   if (!data) return <Frame title={tr("loading")} />;
 
   const brief = data.briefs.find((b) => b.id === shown) ?? data.briefs[0] ?? null;
-  const headline = studioHeadline(data.niche, tr);
-  const question = tr("headline.next");
 
   return (
-    <Frame title={headline}>
+    <Frame title={tr("headline.next")}>
       {notice && (
         <p className="st-notice" role="status">
           {notice}
@@ -1011,7 +1010,7 @@ export function StudioScreen() {
           {tr("notice.videoStillMaking")}
         </p>
       )}
-      <SheetCard {...(headline === question ? {} : { title: question })}>
+      <SheetCard>
         {data.slot && (
           <p className="st-copy st-slot">
             {tr("slot", {

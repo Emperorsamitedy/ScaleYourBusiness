@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { HBars } from "../../components/charts/Viz";
 import { BusinessKicker } from "../../components/nav/BusinessKicker";
+import { Fold } from "../../components/sheet/Fold";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { resolveAccess } from "../../lib/auth/access";
 import type { Grade } from "../../lib/core/grade";
@@ -24,7 +25,7 @@ import { headlineMoneyAllowed } from "../../lib/diagnosis/diagnosis-grade";
 import { leaksOf } from "../../lib/diagnosis/leaks";
 import type { Leak } from "../../lib/diagnosis/leaks";
 import { monthlyStatement } from "../../lib/diagnosis/statement";
-import { leakBars, worthBars } from "../../lib/diagnosis/statement-bars";
+import { worthBars } from "../../lib/diagnosis/statement-bars";
 import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { requestLocale } from "../../lib/i18n/server";
@@ -111,22 +112,20 @@ export default async function StatementPage({
       high: whole({ amount_minor: r.high_minor, currency: r.currency }),
     });
   const worth = worthBars(s.worth);
+  // What the chart prints isn't repeated as a row under it.
+  const charted = new Set<string>(worth.flatMap((b) => b.rows.map((r) => r.key)));
   const listed = sorted.map((leak) => ({ leak, range: shownRange(leak) }));
-  const ranged = new Map(
-    listed.flatMap(({ leak, range }) => (range ? [[leak.id, { leak, range }] as const] : [])),
-  );
-  const leakBlocks = leakBars([...ranged].map(([key, { range }]) => ({ key, ...range })));
   // Nothing done yet because Lex is still in its first weeks: said, so "nothing" reads as expected.
   const watch = decision ? watchDays(decision, new Date()) : null;
   const stillWatching = s.did.actions === 0 && watch !== null && watch.days_remaining > 0;
+  // Nothing has run and nothing is counted: "what it was worth" has no rows to say it in yet.
+  const counted = s.did.actions > 0 || s.worth.verified.length > 0 || s.worth.losses.length > 0;
   const unproven = s.worth.not_yet_proven.inconclusive + s.worth.not_yet_proven.unmeasurable;
   const grade = (g: string) => (GRADES.has(g) ? tr(`found.grade.${g}`) : g);
 
   return (
     <main className="screen pg">
-      <PageHead kicker={kicker} title={tr("plainTitle", { month: monthWords })}>
-        <p className="pg-lede">{tr("lede")}</p>
-      </PageHead>
+      <PageHead kicker={kicker} title={tr("plainTitle", { month: monthWords })} />
       <div className="pg-stack">
         <div className="pg-cols st-cols">
           <SheetCard title={tr("month.title")}>
@@ -155,25 +154,33 @@ export default async function StatementPage({
                 <dt>{tr("month.did")}</dt>
                 <dd>{tr("month.didValue", { count: s.did.actions, undone: s.did.undone })}</dd>
               </div>
-              <div>
-                <dt>{tr("month.worth")}</dt>
-                <dd>{amounts(s.worth.verified, locale, rowDash)}</dd>
-              </div>
-              <div>
-                <dt>{tr("month.losses")}</dt>
-                <dd>{amounts(s.worth.losses, locale, rowDash)}</dd>
-              </div>
-              <div>
-                <dt>{tr("month.waiting")}</dt>
-                <dd>{tr("month.waitingValue", { count: unproven })}</dd>
-              </div>
-              <div>
-                <dt>{tr("month.fee")}</dt>
-                <dd>
-                  {s.fee ? presentMoney(s.fee, locale, { whole: true }) : tr("month.feeNone")}
-                </dd>
-              </div>
-              {s.fee && (
+              {counted && !charted.has("verified") && (
+                <>
+                  <div>
+                    <dt>{tr("month.worth")}</dt>
+                    <dd>{amounts(s.worth.verified, locale, rowDash)}</dd>
+                  </div>
+                  <div>
+                    <dt>{tr("month.losses")}</dt>
+                    <dd>{amounts(s.worth.losses, locale, rowDash)}</dd>
+                  </div>
+                </>
+              )}
+              {(counted || unproven > 0) && (
+                <div>
+                  <dt>{tr("month.waiting")}</dt>
+                  <dd>{tr("month.waitingValue", { count: unproven })}</dd>
+                </div>
+              )}
+              {!charted.has("fee") && (
+                <div>
+                  <dt>{tr("month.fee")}</dt>
+                  <dd>
+                    {s.fee ? presentMoney(s.fee, locale, { whole: true }) : tr("month.feeNone")}
+                  </dd>
+                </div>
+              )}
+              {s.fee && !charted.has("net") && (
                 <div>
                   <dt>{tr("month.net")}</dt>
                   <dd>{amounts(s.worth.net_of_fee, locale, rowDash)}</dd>
@@ -197,7 +204,7 @@ export default async function StatementPage({
             {s.queued > 0 && (
               <p>
                 <Link className="next" href="/proposals">
-                  {tr("wait.open")} <span aria-hidden="true">→</span>
+                  {tr("wait.open")}
                 </Link>
               </p>
             )}
@@ -205,60 +212,29 @@ export default async function StatementPage({
         </div>
 
         <SheetCard title={tr("found.title")}>
-          <p className="pg-quiet">{tr("found.sub")}</p>
           {sorted.length === 0 ? (
             <p>{tr("found.none")}</p>
           ) : (
-            <>
-              {leakBlocks.length > 0 && (
-                <div className="card-viz">
-                  {leakBlocks.map((b) => (
-                    <Fragment key={b.currency}>
-                      {leakBlocks.length > 1 && <p className="vz-cap">{b.currency}</p>}
-                      <HBars
-                        label={tr("found.title")}
-                        max={b.max}
-                        rows={b.rows.flatMap((r) => {
-                          const shown = ranged.get(r.key);
-                          return shown
-                            ? [
-                                {
-                                  key: r.key,
-                                  label: shown.leak.title,
-                                  note: tr(`found.status.${shown.leak.status}`),
-                                  low: r.low,
-                                  value: r.value,
-                                  display: rangeWords(shown.range),
-                                  tone: "drift" as const,
-                                },
-                              ]
-                            : [];
-                        })}
-                      />
-                    </Fragment>
-                  ))}
-                </div>
-              )}
-              <ul className="st-found">
-                {listed.map(({ leak: l, range }) => (
-                  <li key={l.id}>
-                    <b>{l.title}</b>
-                    <span className="st-fig">
-                      {range ? rangeWords(range) : tr("found.noFigure")}
-                    </span>
-                    <span className="st-how">
-                      <span className="st-tag">{tr(`found.status.${l.status}`)}</span>
-                      {grade(l.grade)}
-                      {range && range.low_minor < 0 && range.high_minor > 0 && (
-                        <> · {tr("found.either")}</>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
+            <ul className="st-found">
+              {listed.map(({ leak: l, range }) => (
+                <li key={l.id}>
+                  <b>{l.title}</b>
+                  <span className="st-fig">{range ? rangeWords(range) : tr("found.noFigure")}</span>
+                  <span className="st-how">
+                    <span className="st-tag">{tr(`found.status.${l.status}`)}</span> ·{" "}
+                    {grade(l.grade)}
+                    {range && range.low_minor < 0 && range.high_minor > 0 && (
+                      <> · {tr("found.either")}</>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
           )}
-          <p className="pg-quiet">{tr("found.howSure")}</p>
+          <Fold>
+            <p>{tr("found.sub")}</p>
+            <p>{tr("found.howSure")}</p>
+          </Fold>
         </SheetCard>
       </div>
     </main>

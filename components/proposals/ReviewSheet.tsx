@@ -16,6 +16,7 @@ import { Sheet } from "../ui/Sheet";
 import { Skeleton } from "../ui/Skeleton";
 import type { Answer, CardData } from "./ProposalBody";
 import { ProposalAnswers, ProposalSections } from "./ProposalBody";
+import { splitSummary } from "./card-model";
 import { dayWord } from "./queue-model";
 import "../../app/queue.css";
 
@@ -93,7 +94,7 @@ export function ReviewSheet({
       ? known
       : null;
   const title = head
-    ? head.summary
+    ? splitSummary(head.summary).title
     : state.phase === "missing"
       ? t("card.missing")
       : state.phase === "error"

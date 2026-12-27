@@ -43,6 +43,7 @@ import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { Retry } from "../sheet/Retry";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -171,7 +172,7 @@ function AdNote({ c, ads }: { c: CompetitorCard; ads: CompetitorAds | undefined 
           platforms: platformsText(g.platforms, p.locale),
           b: (x) => <b>{x}</b>,
         })}
-        {g.offer && <> {g.offer}</>}
+        {g.offer && <> · {g.offer}</>}
       </p>
       {g.hook && <p className="cp-quote">{p.tr("ad.quote", { hook: g.hook })}</p>}
       <p className="cp-src">{p.tr("ad.source", { day })}</p>
@@ -201,7 +202,6 @@ function AddSite({
   };
   return (
     <form className="cp-addsite" onSubmit={submit}>
-      <p className="cp-src">{p("noSite")}</p>
       <div className="cp-addsite-row">
         <input
           value={url}
@@ -297,7 +297,7 @@ function CompetitorForm({
         <span>{tr("form.otherPages", { max: MAX_PRICE_PAGES })}</span>
         <textarea {...field("price_pages")} rows={2} />
       </label>
-      <Fold className="cp-wide" summary={tr("how")}>
+      <Fold className="cp-wide">
         <p className="cp-note">{tr("form.note")}</p>
       </Fold>
       {error && (
@@ -340,16 +340,22 @@ function WatchList({
   const list = view.competitors;
   return (
     <SheetCard
-      label={tr("watch.label")}
-      title={list.length === 0 ? tr("watch.nobody") : tr("watch.count", { count: list.length })}
-      foot={
+      title={list.length === 0 ? tr("watch.nobody") : tr("watch.title")}
+      meta={
         editing === "new" ? undefined : (
-          <span className="cp-foot-row">
-            <button type="button" className="act" onClick={() => setEditing("new")}>
-              {tr("watch.addOne")}
-            </button>
-          </span>
+          <button type="button" className="act solid" onClick={() => setEditing("new")}>
+            {tr("watch.addOne")}
+          </button>
         )
+      }
+      foot={
+        list.length > 0 ? (
+          <Fold>
+            <p>{tr("form.note")}</p>
+            <p>{tr("changes.empty")}</p>
+            {ads?.read_at && <p>{p("ad.note")}</p>}
+          </Fold>
+        ) : undefined
       }
     >
       {editing === "new" && (
@@ -388,7 +394,9 @@ function WatchList({
                   <div className="cp-row">
                     <div className="cp-who">
                       <strong>{c.name}</strong>
-                      {c.pages > 0 && (
+                      {c.pages === 0 ? (
+                        <span className="cp-src">{p("noSite")}</span>
+                      ) : (
                         <span className="cp-src">
                           {[...new Set([host(c.url), host(c.listing_url)].filter(Boolean))].join(
                             " · ",
@@ -406,8 +414,8 @@ function WatchList({
                         <span className="live">
                           <span className="live-dot" aria-hidden="true" /> {tr("watch.reading")}
                         </span>
-                      ) : c.pages === 0 ? null : (
-                        // A competitor with no pages says so in its own box, beside its name.
+                      ) : c.pages === 0 || c.read.state === "unread" ? null : (
+                        // Nothing read yet: the row's own button says what to do.
                         <span className={`cp-read ${w.state}`} title={w.title}>
                           {w.text}
                         </span>
@@ -433,11 +441,11 @@ function WatchList({
                       {c.pages > 0 && (
                         <button
                           type="button"
-                          className={c.read.state === "unread" ? "act solid" : "act"}
+                          className="act"
                           disabled={busy || reading !== null}
                           onClick={() => onRead(c.id)}
                         >
-                          {c.read.state === "unread" ? p("readFirst") : tr("watch.readNow")}
+                          {tr("watch.readNow")}
                         </button>
                       )}
                       <button type="button" className="act" onClick={() => setEditing(c.id)}>
@@ -461,25 +469,20 @@ function WatchList({
 function Changes({ view }: { view: CompetitorsView }) {
   const { tr, locale } = useTr("competitors");
   const list = view.changes;
+  if (list.length === 0) return null;
   return (
-    <SheetCard title={list.length === 0 ? tr("changes.none") : tr("changes.title")}>
-      {list.length === 0 ? (
-        <Fold summary={tr("how")}>
-          <p className="cp-copy">{tr("changes.empty")}</p>
-        </Fold>
-      ) : (
-        <ul className="cp-changes">
-          {list.slice(0, 8).map((ch) => (
-            <li key={`${ch.at}-${ch.sentence}`}>
-              <span className={`flag ${FLAG_TINT[ch.flag]}`}>
-                {tr(`flag.${ch.flag.toLowerCase()}`)}
-              </span>
-              <p>{ch.sentence}</p>
-              <span className="cp-at">{dayText(ch.at, locale)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+    <SheetCard title={tr("changes.title")}>
+      <ul className="cp-changes">
+        {list.slice(0, 8).map((ch) => (
+          <li key={`${ch.at}-${ch.sentence}`}>
+            <span className={`flag ${FLAG_TINT[ch.flag]}`}>
+              {tr(`flag.${ch.flag.toLowerCase()}`)}
+            </span>
+            <p>{ch.sentence}</p>
+            <span className="cp-at">{dayText(ch.at, locale)}</span>
+          </li>
+        ))}
+      </ul>
     </SheetCard>
   );
 }
@@ -492,7 +495,7 @@ function priceCell(r: Pick<PriceRow, "their_price" | "from">, tr: Tr, locale: Ap
   return r.from ? tr("prices.from", { price }) : price;
 }
 
-/** Before any price is read: the owner's own prices, each with room for theirs. */
+/** Before any price is read: the owner's own prices, which theirs will stand beside. */
 function OwnPrices({ view }: { view: CompetitorsView }) {
   const { locale } = useTr("competitors");
   const p = useTr("competitors.plain").tr;
@@ -506,7 +509,6 @@ function OwnPrices({ view }: { view: CompetitorsView }) {
               <th scope="col" className="num">
                 {p("own.yours")}
               </th>
-              <th scope="col">{p("own.theirs")}</th>
             </tr>
           </thead>
           <tbody>
@@ -516,7 +518,6 @@ function OwnPrices({ view }: { view: CompetitorsView }) {
                 <td className="num">
                   {o.price ? moneyText(o.price.amount_minor, o.price.currency, locale) : "-"}
                 </td>
-                <td className="cp-src">{p("own.notRead")}</td>
               </tr>
             ))}
           </tbody>
@@ -557,7 +558,7 @@ function PriceTable({
         total: view.rows.length,
       })}
       foot={
-        <Fold summary={tr("how")}>
+        <Fold>
           <p>{tr("prices.meta")}</p>
           <p>{tr("prices.foot")}</p>
         </Fold>
@@ -647,45 +648,18 @@ function PriceTable({
 function Frame({
   title,
   aside,
-  lede,
   children,
 }: {
   title: ReactNode;
   aside?: ReactNode;
-  /** One line under the title: what a read does, and what can be read now. */
-  lede?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <main className="screen cp-screen">
-      <PageHead title={title} aside={aside}>
-        {lede && <p className="ph-lede">{lede}</p>}
-      </PageHead>
+      <PageHead title={title} aside={aside} />
       {children}
     </main>
   );
-}
-
-/** The line under the title before anything is read. */
-export function plainLede(
-  view: CompetitorsView,
-  tr: Tr = englishTr("competitors.plain"),
-  locale: AppLocale = "en",
-): string {
-  const readable = view.competitors.filter((c) => c.pages > 0).map((c) => c.name);
-  const missing = view.competitors.filter((c) => c.pages === 0).length;
-  const parts = [tr("lede.base")];
-  if (readable.length > 0) {
-    let names = readable.join(", ");
-    try {
-      names = new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(readable);
-    } catch {
-      // the plain join stands
-    }
-    parts.push(tr("lede.readable", { names, count: readable.length }));
-  }
-  if (missing > 0) parts.push(tr("lede.missing", { count: missing }));
-  return parts.join(" ");
 }
 
 async function errorOf(res: Response, tr: Tr): Promise<string> {
@@ -772,6 +746,7 @@ export function CompetitorsScreen() {
     return (
       <Frame title={tr("screen.failedTitle")}>
         <p className="cp-wait">{tr("screen.failedCopy")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -781,15 +756,14 @@ export function CompetitorsScreen() {
   return (
     <Frame
       title={fresh ? p("title", { count: view.competitors.length }) : headline(view, tr, locale)}
-      aside={fresh ? undefined : tr("aside")}
-      lede={fresh ? plainLede(view, p, locale) : undefined}
+      aside={tr("aside")}
     >
       {notice && (
         <p className="cp-notice" role="status">
           {notice}
         </p>
       )}
-      <div className={fresh ? "cp-grid cp-one" : "cp-grid"}>
+      <div className={fresh || view.changes.length === 0 ? "cp-grid cp-one" : "cp-grid"}>
         <WatchList
           view={view}
           ads={view.ads}
@@ -798,7 +772,7 @@ export function CompetitorsScreen() {
           onSave={save}
           onRemove={remove}
         />
-        {!fresh && <Changes view={view} />}
+        <Changes view={view} />
       </div>
       <PriceTable view={view} onMatch={match} />
     </Frame>

@@ -142,7 +142,6 @@ export function DraftForm({
                 {tr("order.each", { price: unitPriceText(l.unit_cost, w) })}
               </span>
             </div>
-            {whys.get(l.key) && <p className="st-why">{whys.get(l.key)}</p>}
           </li>
         ))}
       </ul>
@@ -160,7 +159,7 @@ export function DraftForm({
           disabled={busy || blocked}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <span className="st-src">{draft.email ? tr("po.emailOnFile") : tr("po.emailAsk")}</span>
+        {!draft.email && <span className="st-src">{tr("po.emailAsk")}</span>}
       </label>
       <label className="st-field">
         <span className="label">{tr("po.address")}</span>
@@ -184,7 +183,7 @@ export function DraftForm({
       </Fold>
       <button
         type="button"
-        className="act st-po-go"
+        className="act solid st-po-go"
         disabled={
           busy || blocked || chosen.length === 0 || email.trim() === "" || address.trim() === ""
         }
@@ -203,9 +202,10 @@ export function DraftForm({
           ? tr("order.sendReal", { supplier: draft.supplier.name })
           : tr("order.sendHeld")}
       </p>
-      <Fold label="why">
+      <Fold>
         {draft.lines.map((l) => (
           <p key={l.key} className="st-rank-math">
+            {whys.get(l.key) && `${whys.get(l.key)} `}
             {l.arithmetic}
           </p>
         ))}

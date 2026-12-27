@@ -8,22 +8,13 @@
 .cf-screen > p.cf-copy {
   color: var(--desk-ink);
 }
-.cf-screen a:not(.act) {
+.cf-screen a:not(.act, .cf-btn) {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-/* under the headline */
-.cf-ask {
-  margin: 8px 0 0;
-  max-width: 760px;
-  font-family: var(--f-prose);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--desk-ink-2);
-}
 /* A reason is written to sit inside a sentence; on its own line it starts with a capital. */
 .cf-reasons li::first-letter,
 .cf-form label > span::first-letter {
@@ -51,75 +42,6 @@
   font-weight: 600;
 }
 
-/* ── three figures over the chart ── */
-
-.cf-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0 0 16px;
-}
-.cf-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  padding: 18px;
-  border: 0;
-  border-radius: var(--r-card, 0);
-  background: var(--paper);
-  color: var(--sheet-ink);
-  font: inherit;
-  text-align: left;
-}
-.cf-tile-btn {
-  cursor: pointer;
-  transition:
-    transform 0.22s var(--ease-out),
-    box-shadow 0.22s var(--ease-out);
-}
-.cf-tile-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-}
-.cf-tile-btn:active {
-  transform: translateY(0);
-}
-.cf-tile-btn:focus-visible {
-  outline: 2px solid var(--desk-ink);
-  outline-offset: 3px;
-}
-.cf-tile-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.cf-tile-lab {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--sheet-ink-2);
-}
-.cf-tile-more {
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.cf-tile-val {
-  font-family: var(--f-fig);
-  font-size: clamp(21px, 2.1vw, 28px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  text-wrap: balance;
-}
-.cf-tile-note {
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--sheet-ink-2);
-}
 .cf-wait {
   margin: 0 0 16px;
   padding: 20px;
@@ -139,7 +61,7 @@
 .cf-sec-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: var(--w-display, 700);
   line-height: 1.2;
 }
@@ -193,86 +115,10 @@
   outline-color: var(--desk-ink);
 }
 
-/* ── the what-ifs: one card each ── */
+/* ── the what-ifs: one row each ── */
 
-.cf-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  transition: opacity 0.2s var(--ease-out);
-}
-.cf-cards.is-busy {
+.cf-wrap.is-busy {
   opacity: 0.55;
-}
-.cf-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 16px;
-  border-radius: var(--r-card);
-  background: var(--paper);
-  color: var(--sheet-ink);
-}
-.cf-card-title {
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: 14.5px;
-  font-weight: var(--w-display, 700);
-  line-height: 1.3;
-}
-.cf-card-change {
-  flex: 1 0 auto;
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--sheet-ink-2);
-}
-.cf-card-lab {
-  margin: 12px 0 0;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--sheet-ink-2);
-}
-.cf-card-fig {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-  margin: 2px 0 0;
-}
-.cf-card-fig .fig {
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-.cf-card-week {
-  font-size: 12.5px;
-  color: var(--sheet-ink-2);
-}
-.cf-card-rows {
-  margin: 12px 0 0;
-  padding: 2px 0 0;
-  border-top: 1px solid var(--rule-soft);
-}
-.cf-card-rows > div {
-  padding: 8px 0 0;
-}
-.cf-card-rows dt {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--sheet-ink-2);
-}
-.cf-card-rows dd {
-  margin: 1px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-.cf-card-rows dd.fig {
-  white-space: normal;
-}
-.cf-card-missing .cf-card-change {
-  flex: 0 0 auto;
 }
 .cf-card-links {
   display: flex;
@@ -294,10 +140,6 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.cf-what > .fold {
-  margin-top: 12px;
-}
-
 /* ── the paper cards under them ── */
 
 .cf-screen > .cs,
@@ -313,14 +155,11 @@
     align-items: center;
   }
 }
-.cf-weeks-card {
-  margin-top: 28px !important;
-}
 
 .cf-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .cf-copy:first-child {
@@ -332,7 +171,7 @@
 .cf-sub {
   margin: 14px 0 4px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -340,7 +179,7 @@
 .cf-list {
   margin: 6px 0 0;
   padding-left: 18px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .cf-list li + li {
@@ -366,21 +205,29 @@
 .cf-due {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
   color: var(--sheet-ink-2);
 }
-/* Outside signals: the public holidays of the weeks, under the table. A line
-   beside a week says which fall in it. Words only: no figure is touched. */
-.cf-outside {
-  display: grid;
-  gap: 4px;
-  max-width: var(--measure);
-  line-height: 1.5;
+/* The week's bills, opened under the week: a name and its amount. */
+.cf-bills {
+  margin: 2px 0 0;
 }
-.cf-outside-src {
-  font-size: 12px;
+.cf-bills dl {
+  margin: 0;
+  max-width: 380px;
+}
+.cf-bills dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  font-weight: 400;
+}
+.cf-bills dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 .cf-sources td {
   white-space: normal;
@@ -404,7 +251,7 @@
   flex-direction: column;
   gap: 5px;
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--sheet-ink-2);
 }
@@ -436,23 +283,7 @@
   width: 100%;
 }
 
-@media (max-width: 1179px) {
-  .cf-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 759px) {
-  .cf-tiles {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .cf-tile {
-    padding: 16px;
-  }
-  .cf-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
   .cf-sec-head {
     margin-top: 24px;
   }
@@ -462,13 +293,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cf-tile-btn,
-  .cf-btn,
-  .cf-cards {
+  .cf-btn {
     transition: none;
-  }
-  .cf-tile-btn:hover {
-    transform: none;
   }
 }
 
@@ -483,18 +309,30 @@
    the chart's lines labelled at their ends in the app's own type, a week
    marked as it is, and the what-ifs as one sheet of short results. */
 
-.cf-start {
-  margin: 14px 0 0;
-  max-width: 780px;
-  padding: 11px 16px;
-  border-left: 3px solid var(--warn, #e8b04a);
-  background: var(--desk-2, rgba(255, 255, 255, 0.04));
-  color: var(--desk-ink);
-  font-size: 14.5px;
-  line-height: 1.5;
+.cf-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.cf-start a {
-  font-weight: 600;
+.cf-acts .cf-btn {
+  min-height: 40px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.screen .ph .cf-acts a.cf-first {
+  border-color: var(--desk-ink);
+  background: var(--desk-ink);
+  color: var(--masthead);
+  text-decoration: none;
+}
+.screen .ph .cf-acts a.cf-first:hover {
+  background: transparent;
+  color: var(--desk-ink);
+}
+@media (max-width: 719px) {
+  .cf-acts .cf-btn {
+    min-height: 44px;
+  }
 }
 .cf-figs {
   display: flex;
@@ -523,7 +361,7 @@
 }
 .cf-figs dd {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 650;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -546,7 +384,7 @@
 .cf-plain .sc-svg .val,
 .cf-plain .sc-svg .tick {
   font-family: var(--f-prose);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .cf-plain .sc-svg .pane-label {
   font-family: var(--f-prose);
@@ -557,27 +395,16 @@
   font-family: var(--f-prose);
   font-size: 13px;
 }
-.cf-plain-note {
-  margin: 10px 0 0;
-  max-width: 72ch;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--sheet-ink-2);
-}
-
 /* a week as it is: overdrawn, or under the line */
 .cf-mark {
   display: inline-block;
   margin-left: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--drift);
 }
 .cf-mark.under {
   color: var(--warn-ink, #8a6a1c);
-}
-.cf-card-missing .cf-mark {
-  margin-left: 0;
 }
 .cf-weeks td.num,
 .cf-weeks thead th {
@@ -588,44 +415,24 @@
   color: var(--drift);
 }
 
-/* the what-ifs: one sheet, two columns of short results */
-.cf-screen .cf-cards {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
-  padding: 4px 26px 8px;
-  border-radius: var(--r-card);
-  background: var(--paper);
-  color: var(--sheet-ink);
+/* On a phone the chart's title starts at the left, like every card's. */
+@media (max-width: 719px) {
+  .cf-screen .cf .cs-head {
+    align-items: flex-start;
+  }
 }
-.cf-screen .cf-card {
-  padding: 14px 0;
-  border-radius: 0;
-  background: none;
-  border-top: 1px solid var(--rule-soft);
+.cf-ifs td.num {
+  white-space: nowrap;
 }
-.cf-screen .cf-card:nth-child(-n + 2) {
-  border-top: 0;
+.cf-ifs td .cf-due {
+  white-space: normal;
 }
-.cf-screen .cf-card-title {
-  font-family: var(--f-prose);
-  font-size: 15px;
-  font-weight: 650;
+.cf-ifs tbody th {
+  max-width: 420px;
 }
-.cf-screen .cf-card-change {
-  flex: none;
-  font-size: 13px;
-}
-.cf-card-end {
-  margin: 8px 0 0;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.cf-card-diff {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--sheet-ink-2);
-  font-variant-numeric: tabular-nums;
+.cf-ifs .cf-card-links {
+  justify-content: flex-end;
+  margin: 0;
 }
 .cf-built {
   margin-top: 8px;
@@ -636,13 +443,6 @@
     gap: 10px 24px;
   }
   .cf-figs dd {
-    font-size: 22px;
-  }
-  .cf-screen .cf-cards {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 4px 16px 8px;
-  }
-  .cf-screen .cf-card:nth-child(2) {
-    border-top: 1px solid var(--rule-soft);
+    font-size: 20px;
   }
 }

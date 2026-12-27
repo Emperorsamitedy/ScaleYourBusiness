@@ -40,8 +40,7 @@
     INSET = "#dfe9e3",
     RULE = "#71897d",
     OK = "#145530",
-    PROSE = "'Archivo',Arial,ui-sans-serif,system-ui,sans-serif",
-    MONO = "'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace";
+    PROSE = "'Archivo',Arial,ui-sans-serif,system-ui,sans-serif";
   var css =
     ".syb-sw-launch,.syb-sw,.syb-sw *{box-sizing:border-box;border-radius:0}" +
     ".syb-sw-launch{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;" +
@@ -52,9 +51,9 @@
     ";background:" +
     INK +
     ";" +
-    "font:600 12.5px/1 " +
-    MONO +
-    ";letter-spacing:.06em;text-transform:uppercase;" +
+    "font:600 14px/1 " +
+    PROSE +
+    ";" +
     "transition:background-color .1s linear,color .1s linear}" +
     ".syb-sw-launch:hover,.syb-sw-launch:active{background:" +
     PAPER +
@@ -81,9 +80,9 @@
     ".syb-sw-head{padding:16px 18px 14px;border-bottom:1px solid " +
     INK +
     "}" +
-    ".syb-sw-eyebrow{display:block;font:600 11.5px/1 " +
-    MONO +
-    ";letter-spacing:.06em;text-transform:uppercase;color:" +
+    ".syb-sw-eyebrow{display:block;font:600 13px/1 " +
+    PROSE +
+    ";color:" +
     INK2 +
     ";margin-bottom:8px}" +
     ".syb-sw-head b{display:block;font:600 16px/1.3 " +
@@ -108,9 +107,9 @@
     "}" +
     ".syb-sw-msg.note{align-self:center;background:transparent;color:" +
     OK +
-    ";font:600 11.5px/1.4 " +
-    MONO +
-    ";letter-spacing:.04em;text-transform:uppercase;padding:4px 6px}" +
+    ";font:600 13px/1.4 " +
+    PROSE +
+    ";padding:4px 6px}" +
     ".syb-sw-form{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid " +
     INK +
     "}" +
@@ -136,9 +135,9 @@
     ";color:" +
     PAPER +
     ";" +
-    "font:600 12.5px/1 " +
-    MONO +
-    ";letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background-color .1s linear,color .1s linear}" +
+    "font:600 14px/1 " +
+    PROSE +
+    ";cursor:pointer;transition:background-color .1s linear,color .1s linear}" +
     ".syb-sw-form button:hover{background:" +
     PAPER +
     ";color:" +
@@ -174,9 +173,9 @@
     PAPER +
     ";color:" +
     INK +
-    ";font:600 11.5px/1 " +
-    MONO +
-    ";letter-spacing:.06em;text-transform:uppercase;cursor:pointer}";
+    ";font:600 13px/1 " +
+    PROSE +
+    ";cursor:pointer}";
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -184,7 +183,7 @@
   var launch = document.createElement("button");
   launch.className = "syb-sw-launch";
   launch.type = "button";
-  launch.textContent = "Ask a question →";
+  launch.textContent = "Ask a question";
   launch.setAttribute("aria-label", "Open the automated assistant");
 
   var panel = document.createElement("div");

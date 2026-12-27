@@ -7,6 +7,7 @@
 // available yet. Hungarian first; English for an owner reading in English.
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getLocale } from "next-intl/server";
 import { NavConnect } from "../../../components/connections/nav/NavConnect";
 import { BusinessKicker } from "../../../components/nav/BusinessKicker";
@@ -33,13 +34,15 @@ export default async function NavPage() {
   if (!ready) {
     return (
       <main className="screen pg">
-        <PageHead kicker={kicker} title="NAV Online Számla">
-          <p className="ph-lede">
-            {hu
-              ? "A NAV-kapcsolat még nem érhető el. Amint elkészül, itt lépésről lépésre végigvezetjük."
-              : "Connecting NAV isn't available yet. When it is, this page walks you through it step by step."}
+        <PageHead kicker={kicker} title="NAV Online Számla" />
+        <SheetCard>
+          <p className="auth-copy">
+            {hu ? "A NAV-kapcsolat még nem érhető el." : "Connecting NAV isn't available yet."}
           </p>
-        </PageHead>
+          <Link className="act" href="/connections">
+            {hu ? "Összekapcsolt platformok" : "Connected platforms"}
+          </Link>
+        </SheetCard>
       </main>
     );
   }
@@ -48,8 +51,8 @@ export default async function NavPage() {
       <PageHead kicker={kicker} title="NAV Online Számla">
         <p className="ph-lede">
           {hu
-            ? "A ScaleX csak olvassa a számláit a NAV-ból: a kiállítottakat bevételként, a befogadottakat költségként. Semmit nem küld be és nem módosít."
-            : "ScaleX only reads your invoices from NAV: those you issued as revenue, those you received as costs. It never submits or changes anything."}
+            ? "Csak olvassa a kiállított és a befogadott számláit. Semmit nem küld be és nem módosít."
+            : "Only reads the invoices you issued and received. Never submits or changes anything."}
         </p>
       </PageHead>
       <div className="pg-stack">

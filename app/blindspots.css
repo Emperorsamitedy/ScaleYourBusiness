@@ -40,27 +40,20 @@
 .bs-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
-/* how to fix one: three short steps, numbered by the list itself */
-.bs-steps {
-  margin: 0;
-  padding: 0 0 0 20px;
+/* the list, most asked first: what, where it came up, a bar, how many times */
+/* The list has the room; where it was read from stands beside it. */
+.bs-main {
   display: grid;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.55;
-  max-width: var(--measure);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 15px;
+  align-items: start;
 }
-
-/* the list, most asked first: what, where it came up, a bar, not on your site */
-.bs-lede {
-  margin: 6px 0 0;
-  max-width: var(--measure);
-  color: var(--desk-ink-2);
-  font-size: 15px;
+.bs-main .cs {
+  min-width: 0;
 }
 .bs-rows {
   margin: 0;
@@ -69,7 +62,7 @@
 }
 .bs-rows li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(90px, 240px) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 160px) auto;
   gap: 6px 18px;
   align-items: center;
   padding: 12px 0;
@@ -78,6 +71,11 @@
 .bs-rows li:first-child {
   padding-top: 2px;
 }
+.bs-rows li:last-child,
+.bs-looked li:last-child,
+.bs-list li:last-child {
+  border-bottom: 0;
+}
 .bs-what {
   display: grid;
   gap: 2px;
@@ -85,16 +83,21 @@
 }
 .bs-what b {
   font-weight: 650;
-  font-size: 15px;
+  font-size: 16px;
 }
 .bs-what span {
   font-size: 13px;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
 }
-.bs-miss {
+.bs-times {
   justify-self: end;
+  min-width: 9ch;
+  text-align: right;
   white-space: nowrap;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 /* where Lex looked: each source, read or what it needs */
@@ -118,29 +121,18 @@
 .bs-looked small {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .bs-looked .word,
 .bs-need {
   flex: none;
-  font-size: 12.5px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .bs-need {
   color: var(--sheet-ink);
   font-weight: 650;
-}
-
-.bs-foot-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--s-4);
-  flex-wrap: wrap;
-}
-.bs-foot-row .act {
-  min-height: 44px;
 }
 
 .bs-list {
@@ -162,6 +154,7 @@
 }
 
 @media (max-width: 1099px) {
+  .bs-main,
   .bs-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -136,25 +136,26 @@ export default async function MandatesPage() {
             ))}
           </SheetCard>
         )}
-        <SheetCard title={tr("activity")}>
-          {log.length === 0 && <p className="pg-quiet">{tr("activityNone")}</p>}
-          <ul className="pg-lines">
-            {log.map((l, i) => {
-              const [action, firmId] = l.ref.split(":");
-              const what = ACTS.includes(action ?? "") ? action! : "report";
-              return (
-                <li key={i}>
-                  {tr("activityLine", {
-                    date: date(l.at),
-                    person: l.person,
-                    firm: names.get(firmId ?? "") ?? "-",
-                    what: tr(`act.${what}`),
-                  })}
-                </li>
-              );
-            })}
-          </ul>
-        </SheetCard>
+        {log.length > 0 && (
+          <SheetCard title={tr("activity")}>
+            <ul className="pg-lines">
+              {log.map((l, i) => {
+                const [action, firmId] = l.ref.split(":");
+                const what = ACTS.includes(action ?? "") ? action! : "report";
+                return (
+                  <li key={i}>
+                    {tr("activityLine", {
+                      date: date(l.at),
+                      person: l.person,
+                      firm: names.get(firmId ?? "") ?? "-",
+                      what: tr(`act.${what}`),
+                    })}
+                  </li>
+                );
+              })}
+            </ul>
+          </SheetCard>
+        )}
       </div>
     </main>
   );

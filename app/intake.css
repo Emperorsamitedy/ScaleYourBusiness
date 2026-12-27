@@ -45,11 +45,9 @@
 .ix .ix-label {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.12em;
   line-height: 1.4;
-  text-transform: uppercase;
   color: var(--sheet-ink-2);
 }
 .ix .ix-note {
@@ -66,9 +64,7 @@
   background: none;
   color: inherit;
   font-family: var(--f-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -86,14 +82,14 @@
 .ix .ix-err {
   margin: 14px 0 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--alarm);
 }
 .ix .ix-err-desk {
   color: #ffb4a8; /* alarm on the desk: 9.8:1 */
 }
 .ix .act {
-  min-height: 42px;
+  min-height: 40px;
 }
 .ix .act:disabled:hover {
   background: var(--paper);
@@ -119,7 +115,7 @@
 }
 .ix-mark {
   font-family: var(--f-display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -157,10 +153,8 @@
   background: none;
   color: var(--desk-ink);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -346,7 +340,7 @@ button.ix-tile:disabled {
   justify-content: space-between;
   gap: 4px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--desk-ink-2);
 }
@@ -401,10 +395,8 @@ button.ix-tile:disabled {
 }
 .ix-tile-status {
   font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
   line-height: 1.3;
-  text-transform: uppercase;
   color: var(--desk-ink-2);
 }
 .ix-tile-status.ok {
@@ -420,7 +412,7 @@ button.ix-tile:disabled {
 .ix-notice {
   margin: 12px var(--ix-pad) 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
 }
 .ix-notice .ix-link {
@@ -496,7 +488,7 @@ button.ix-tile:disabled {
   border-bottom: 1px solid var(--desk-rule);
 }
 .ix-q-band .ix-cap {
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: 0.07em;
   color: var(--desk-ink);
 }
@@ -527,27 +519,10 @@ button.ix-tile:disabled {
     );
   background-size: 16px 16px;
 }
-.ix-q-body > :not(.ix-watermark) {
+.ix-q-body > * {
   position: relative;
   z-index: 1;
 }
-.ix-watermark {
-  position: absolute;
-  top: 8px;
-  right: 14px;
-  z-index: 0;
-  font-family: var(--f-display);
-  font-size: 128px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--rule-soft);
-  pointer-events: none;
-  user-select: none;
-}
-
 .ix-insets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -583,7 +558,7 @@ button.ix-tile:disabled {
 }
 .ix-measured-what {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 
@@ -604,7 +579,7 @@ button.ix-tile:disabled {
   align-items: baseline;
   gap: 4px 14px;
   margin: 10px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .ix-field {
@@ -652,7 +627,7 @@ button.ix-tile:disabled {
 }
 .ix-opt-label {
   min-width: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -675,7 +650,7 @@ button.ix-tile:disabled {
   height: 20px;
   border: 1px solid var(--sheet-ink-2);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   color: var(--sheet-ink-2);
 }
@@ -690,10 +665,8 @@ button.ix-tile:disabled {
   border: 1px dashed var(--sheet-ink);
 }
 .ix-opt-unknown .ix-opt-label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .ix-opt-unknown .ix-key {
   top: 50%;
@@ -767,7 +740,7 @@ button.ix-tile:disabled {
 .ix-ruler-labels span {
   position: absolute;
   transform: translateX(-50%);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .ix-ruler-labels span:first-child {
@@ -787,7 +760,7 @@ button.ix-tile:disabled {
   background: transparent;
   color: var(--sheet-ink);
   font-family: var(--f-prose);
-  font-size: 15px;
+  font-size: 16px;
 }
 .ix .ix-input::placeholder {
   color: var(--sheet-ink-2);
@@ -825,14 +798,12 @@ button.ix-tile:disabled {
 }
 .ix-money-label {
   font-family: var(--f-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 .ix-money-mark {
   font-family: var(--f-mono);
-  font-size: 17px;
+  font-size: 16px;
 }
 .ix .ix-money-input {
   flex: 1;
@@ -842,7 +813,7 @@ button.ix-tile:disabled {
   background: transparent;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 17px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 .ix .ix-money-input::placeholder {
@@ -925,7 +896,7 @@ button.ix-tile:disabled {
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   cursor: pointer;
 }
 .ix-chip[aria-pressed="true"] {
@@ -968,9 +939,7 @@ button.ix-tile:disabled {
   background: none;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -1012,7 +981,7 @@ button.ix-tile:disabled {
 .ix-card-title {
   margin: 6px 0 0;
   font-family: var(--f-display);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -1028,8 +997,6 @@ button.ix-tile:disabled {
 }
 .ix-card-foot strong {
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--sheet-ink);
 }
 
@@ -1060,7 +1027,7 @@ button.ix-tile:disabled {
 }
 .ix-dial-label {
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   fill: var(--sheet-ink-2);
 }
 .ix-dial-needle {
@@ -1092,25 +1059,25 @@ button.ix-tile:disabled {
 }
 .ix-live-says {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   text-wrap: pretty;
 }
 .ix-big {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 600;
   line-height: 1;
 }
 .ix-big-unit {
-  font-size: 30px;
+  font-size: 20px;
 }
 
 .ix-ready-pct {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
 }
 .ix-cells {
@@ -1142,24 +1109,30 @@ button.ix-tile:disabled {
 }
 .ix-rec-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(78px, max-content);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px 14px;
   padding: 10px 0;
   border-bottom: 1px solid var(--rule-soft);
+}
+.ix-rec-end {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  min-width: 0;
 }
 .ix-rec-name {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .ix-rec-src {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--sheet-ink-2);
 }
@@ -1179,7 +1152,7 @@ button.ix-tile:disabled {
   overflow: hidden;
 }
 .ix-rec-val.fig {
-  font-size: 15px;
+  font-size: 16px;
 }
 .ix-rec-row.gap .ix-rec-val {
   color: var(--sheet-ink-2);
@@ -1188,11 +1161,10 @@ button.ix-tile:disabled {
   display: block;
 }
 .ix-rec-basis {
+  text-align: right;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--sheet-ink-2);
 }
 /* The row just laid down: the marker, settling in on --d-record. */
@@ -1259,9 +1231,6 @@ button.ix-tile:disabled {
 .ix-unlocks {
   margin-top: 16px;
 }
-.ix-unlocks h3 {
-  margin-bottom: 4px;
-}
 .ix-unlock {
   display: flex;
   justify-content: space-between;
@@ -1275,25 +1244,6 @@ button.ix-tile:disabled {
   font-size: 14px;
   line-height: 1.4;
 }
-.ix-unlock-id {
-  font-size: 11.5px;
-  color: var(--sheet-ink-2);
-}
-.ix-badge {
-  flex: none;
-  padding: 2px 7px;
-  border: 1px solid var(--sheet-ink-2);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sheet-ink-2);
-}
-.ix-badge.open {
-  border-color: var(--ok);
-  color: var(--ok);
-  font-weight: 600;
-}
 
 /* ── the tape ── */
 
@@ -1305,27 +1255,10 @@ button.ix-tile:disabled {
   align-items: center;
   gap: 18px;
   min-height: 42px;
-  padding: 10px var(--ix-pad);
+  padding: 8px var(--ix-pad);
+  border-top: 1px solid var(--rule);
   background: var(--paper);
   color: var(--sheet-ink);
-}
-/* Perforations: desk-coloured holes punched along both edges. */
-.ix-tape::before,
-.ix-tape::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background-image: radial-gradient(circle, var(--desk) 2.2px, transparent 2.7px);
-  background-size: 11px 6px;
-  background-repeat: repeat-x;
-}
-.ix-tape::before {
-  top: -3px;
-}
-.ix-tape::after {
-  bottom: -3px;
 }
 .ix-tape-line {
   display: flex;
@@ -1378,26 +1311,21 @@ button.ix-tape-fact[aria-pressed="true"] {
 /* ── reconcile, done, keep-access ── */
 
 .ix-reconcile {
-  padding: 17px 18px 18px;
+  padding: 20px 28px 24px;
   animation: ix-rise var(--d-record) var(--ease-out) both;
 }
-.ix-reconcile-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-bottom: 10px !important;
-}
-.ix-reconcile h3 {
-  margin: 0 0 10px;
+.ix-reconcile h2 {
+  margin: 0 0 8px;
   font-family: var(--f-display);
   font-size: 20px;
-  font-weight: 700;
+  font-weight: var(--w-display, 700);
+  letter-spacing: var(--ls-display, 0);
   line-height: 1.2;
 }
 .ix-reconcile-both {
-  margin: 0 0 10px;
-  padding: 10px 12px;
+  margin: 0 0 16px;
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .ix-readout {
@@ -1432,7 +1360,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   display: block;
   margin-top: 8px;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
@@ -1453,7 +1381,7 @@ button.ix-tape-fact[aria-pressed="true"] {
     height: 24px;
   }
   .ix-tile-name {
-    font-size: 15px;
+    font-size: 16px;
   }
   .ix-main {
     padding-top: 14px;
@@ -1462,22 +1390,13 @@ button.ix-tape-fact[aria-pressed="true"] {
 
 @media (max-width: 1180px) {
   .ix-prompt {
-    font-size: 30px;
-  }
-  .ix-rec-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .ix-rec-basis {
-    grid-column: 1 / -1;
+    font-size: 28px;
   }
 }
 
 @media (max-width: 980px) {
   .ix-main {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .ix-mast-right {
-    margin-left: 0;
   }
 }
 
@@ -1490,10 +1409,6 @@ button.ix-tape-fact[aria-pressed="true"] {
   }
   .ix-mast {
     column-gap: 12px;
-  }
-  .ix-mast-right {
-    flex-basis: 100%;
-    gap: 2px 16px;
   }
   .ix-mast-sub,
   .ix-mast-fig,
@@ -1518,11 +1433,8 @@ button.ix-tape-fact[aria-pressed="true"] {
   .ix-q-body {
     padding: 18px 16px 16px;
   }
-  .ix-watermark {
-    font-size: 84px;
-  }
   .ix-prompt {
-    font-size: 24px;
+    font-size: 28px;
     max-width: none;
   }
   .ix-opts {
@@ -1537,9 +1449,6 @@ button.ix-tape-fact[aria-pressed="true"] {
   }
   .ix-q-nav {
     margin-left: 0;
-  }
-  .ix-big {
-    font-size: 34px;
   }
   .ix-cells {
     gap: 2px;
@@ -1566,8 +1475,6 @@ button.ix-tape-fact[aria-pressed="true"] {
   width: fit-content;
   font-family: var(--f-mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--sheet-ink-2);
 }
 .ix-how summary:hover {
@@ -1593,7 +1500,7 @@ button.ix-tape-fact[aria-pressed="true"] {
 /* captions, notes and links: sentence case at the app's sizes */
 .ix .ix-cap,
 .ix .ix-label {
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1602,12 +1509,12 @@ button.ix-tape-fact[aria-pressed="true"] {
   letter-spacing: 0;
 }
 .ix .ix-link {
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
 }
 .ix .ix-err {
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 /* the bar across the top: the app's own, a hairline under it */
@@ -1616,11 +1523,11 @@ button.ix-tape-fact[aria-pressed="true"] {
 }
 .ix-mast-sub,
 .ix-mast-fig {
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0;
 }
 .ix-machine {
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .ix-machine-sq {
   border-radius: 50%;
@@ -1630,7 +1537,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   padding: 0 16px;
   border: 1px solid var(--desk-rule);
   border-radius: var(--r-pill);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -1652,7 +1559,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   border: 0;
   border-radius: var(--r-card);
   background: var(--masthead);
-  font-size: 13.5px;
+  font-size: 13px;
   transition: background-color 0.16s var(--ease-out);
 }
 .ix-bank-fold:hover,
@@ -1660,7 +1567,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   background: var(--raised);
 }
 .ix-bank .ix-cap {
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .ix-bank-cell {
   height: 6px;
@@ -1701,17 +1608,12 @@ button.ix-tape-fact[aria-pressed="true"] {
 }
 .ix-card-foot strong,
 .ix-rec-basis,
-.ix-badge,
 .ix-money-label {
   letter-spacing: 0;
   text-transform: none;
 }
 .ix-rec-src {
   letter-spacing: 0;
-}
-.ix-badge {
-  border-radius: var(--r-pill);
-  padding-inline: 8px;
 }
 .ix-cell {
   border-radius: 3px;
@@ -1734,11 +1636,11 @@ button.ix-tape-fact[aria-pressed="true"] {
   color: var(--sheet-ink-2);
 }
 .ix-q-body {
-  padding: 12px 28px 22px;
+  padding: 12px 28px 24px;
   background-image: none;
 }
-.ix-watermark {
-  display: none;
+.ix-q-body:first-child {
+  padding-top: 24px;
 }
 .ix-plain,
 .ix-done {
@@ -1747,7 +1649,7 @@ button.ix-tape-fact[aria-pressed="true"] {
 .ix-prompt {
   /* the card is the only limit: a question is not broken with half the card empty */
   max-width: none;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: var(--w-display, 650);
   line-height: 1.16;
   letter-spacing: var(--ls-display, -0.02em);
@@ -1788,7 +1690,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   font-weight: 500;
 }
 .ix-opt-help {
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .ix-key {
   border-radius: var(--r-xs);
@@ -1849,7 +1751,7 @@ button.ix-tape-fact[aria-pressed="true"] {
   gap: 6px;
 }
 .ix-navlink {
-  min-height: 42px;
+  min-height: 40px;
   padding: 0 14px;
   border-radius: var(--r-ctl);
   color: var(--sheet-ink-2);
@@ -1866,10 +1768,6 @@ button.ix-tape-fact[aria-pressed="true"] {
   background: var(--inset);
   color: var(--sheet-ink);
   text-decoration: none;
-}
-.ix-navlink .ix-nav-ref {
-  margin-left: 4px;
-  font-weight: 400;
 }
 .ix-navlink.strong {
   min-width: 108px;
@@ -1895,7 +1793,7 @@ button.ix-tape-fact[aria-pressed="true"] {
 
 /* the tape: the newest facts in the app's own type */
 .ix-tape-line {
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .ix-readout {
   border-top-color: var(--rule);
@@ -1968,7 +1866,7 @@ button.ix-tape-fact[aria-pressed="true"] {
 .ix-keep-why,
 .ix-pause-kept {
   margin: 0 0 14px;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
@@ -2034,4 +1932,58 @@ button.ix-tape-fact[aria-pressed="true"] {
 .ix-linkbox-row code {
   flex: 1 1 260px;
   margin-top: 0;
+}
+
+/* A phone, after the look above: one row across the top, the cards' edges
+   closer in, the question at a size that keeps it to two lines, and every
+   button a finger's height. */
+@media (max-width: 760px) {
+  .ix-mast {
+    flex-wrap: nowrap;
+  }
+  .ix-mast-sub {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ix-mast-fig {
+    display: none;
+  }
+  .ix-mast-right {
+    flex: none;
+  }
+  .ix-q-band {
+    padding: 16px 16px 0;
+  }
+  .ix-q-body {
+    padding: 8px 16px 16px;
+  }
+  .ix-q-body:first-child {
+    padding-top: 16px;
+  }
+  .ix-plain,
+  .ix-done,
+  .ix-reconcile {
+    padding: 20px 16px;
+  }
+  .ix-prompt {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .ix .ix-ask {
+    --ask-line: 26px;
+  }
+  .ix-pause,
+  .ix-navlink,
+  .ix .act {
+    min-height: 44px;
+  }
+  .ix-q-nav {
+    flex: 1;
+  }
+  .ix-navlink.strong {
+    margin-left: auto;
+  }
 }

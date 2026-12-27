@@ -34,7 +34,7 @@ export default async function DataPage() {
       />
       <div className="pg-stack">
         <SheetCard>
-          <p>{tr("body")}</p>
+          <p>{r ? tr("after") : tr("body")}</p>
           {!r && access && (
             <PostForm
               endpoint="/api/business/erasure"

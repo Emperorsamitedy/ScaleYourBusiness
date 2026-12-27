@@ -49,7 +49,8 @@ describe("PHASE 2 GATE — the day-30 shadow summary renders", () => {
     );
     expect(en).toMatch(/Would have gained: 0/);
     expect(en).toMatch(/Would have lost: 2/);
-    expect(en).toMatch(/nothing was touched/);
+    expect(en).toMatch(/Nothing was touched/);
+    expect(en).toMatch(/Net result/);
   });
 });
 

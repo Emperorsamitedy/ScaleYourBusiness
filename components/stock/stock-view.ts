@@ -44,7 +44,7 @@ const FLAG_KEY: Record<string, string> = {
   "TOO EARLY": "tooEarly",
 };
 
-/** A flag's word in the reader's language ("STUCK", "ACT NOW"); an unknown code as it came. */
+/** A flag's word in the reader's language ("Stuck", "Act now"); an unknown code as it came. */
 export function flagWord(flag: string, tr: Tr = ENGLISH().tr): string {
   const key = FLAG_KEY[flag];
   return key ? tr(`flag.${key}`) : flag;
@@ -185,7 +185,7 @@ export function vsPriorText(item: CoverItemView, w: StockWords = ENGLISH()): str
   return `${sign}${num(Math.abs(v.change), 0, locale)} · ${word}`;
 }
 
-/** "10 d · Midland Clay Supplies" / "14 d · ASSUMED". */
+/** "10 d · Midland Clay Supplies" / "14 d · assumed". */
 export function leadText(item: CoverItemView, w: StockWords = ENGLISH()): string {
   const { tr, locale } = w;
   const days = num(item.lead.days, 0, locale);

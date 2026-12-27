@@ -1,0 +1,41 @@
+/* The first 30 days' summary (components/ladder/ShadowSummaryView.tsx): the
+   net figure and the number of changes, then the two charts under them. One
+   component, on the owner's card (.pg) and on the shared page (.ax-dress). */
+
+.shs-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 16px 0 20px;
+}
+.shs-figs > div {
+  display: flex;
+  flex-direction: column;
+}
+.shs-figs dt {
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+.shs-figs dd {
+  margin: 4px 0 0;
+  font-family: var(--f-fig);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.shs-counts {
+  margin-top: 20px;
+}
+/* the link itself, where the browser won't copy it (components/ladder/ShareLink.tsx) */
+.share-link {
+  width: min(100%, 420px);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-ctl, 0);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}

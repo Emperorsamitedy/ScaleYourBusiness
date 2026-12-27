@@ -24,13 +24,6 @@
   white-space: nowrap;
 }
 
-.pt-lede {
-  margin: 8px 0 0;
-  max-width: var(--measure);
-  color: var(--desk-ink-2);
-  font-size: 16px;
-  line-height: 1.5;
-}
 .pt-card {
   margin-top: 16px;
 }
@@ -38,7 +31,7 @@
   margin: 0 0 14px;
   max-width: var(--measure);
   color: var(--sheet-ink-2);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .pt-copy {
   margin: 0;
@@ -53,19 +46,19 @@
   color: var(--sheet-ink-2);
 }
 .pt-wait {
-  font-size: 15px;
+  font-size: 16px;
 }
 .pt-label {
   margin: 0 0 10px;
   font-family: var(--f-ui, inherit);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 650;
   color: var(--sheet-ink);
 }
 .pt-list {
   margin: 0;
   padding: 0 0 0 18px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .pt-list li + li {
@@ -118,7 +111,7 @@
 }
 .pt-label-sub {
   fill: var(--sheet-ink-2);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .pt-leader {
   stroke: var(--sheet-ink);
@@ -163,11 +156,14 @@
 }
 .pt-coming p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.45;
 }
-.pt-coming .pt-when {
+.pt-coming .pt-coming-fig {
+  margin: 4px 0 2px;
+  font-size: 20px;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .pt-weeks {
   width: 100%;
@@ -182,7 +178,7 @@
 }
 .pt-weeks thead th {
   padding-top: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .pt-weeks tbody tr {
@@ -220,11 +216,11 @@
   color: var(--sheet-ink);
 }
 .pt-m span {
-  font-size: 12.5px;
+  font-size: 13px;
   opacity: 0.85;
 }
 .pt-m b {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -253,7 +249,7 @@
 }
 .pt-pairs thead th {
   padding: 0 14px 8px 0;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--sheet-ink-2);
   text-align: left;
@@ -283,7 +279,7 @@
 }
 .pt-pair-name {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
 }
 .pt-with {
@@ -293,7 +289,7 @@
 .pt-pair-line {
   display: block;
   margin-top: 3px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .pt-fig {
@@ -301,7 +297,7 @@
 }
 .pt-fig-sub {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .pt-act {
@@ -315,9 +311,9 @@
 /* On the desk, under the cards: desk ink, where paper ink cannot be read
    (2026-11-19, found by measuring contrast on every screen). */
 .pt-foot {
-  margin: 14px 0 0;
+  margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
 }
 .pt-screen > .pt-how {

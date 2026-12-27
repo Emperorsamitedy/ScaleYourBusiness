@@ -347,7 +347,7 @@ describe("P5-02 the delivery time: stated from 1.4.1.3, else ASSUMED", () => {
     expect(unmatched.basis).toBe("assumed");
     expect(unmatched.days).toBe(COVER.default_lead_days);
     expect(unmatched.source_field).toBeNull();
-    expect(unmatched.why).toMatch(/^14 days, ASSUMED: this item isn't matched/);
+    expect(unmatched.why).toMatch(/^14 days, assumed: this item isn't matched/);
     const noTime = leadTimeFor({ offer_id: "offer-mug" }, [{ ...CLAY, lead_time_days: null }]);
     expect(noTime.basis).toBe("assumed");
     expect(noTime.why).toContain("no delivery time on file for Midland Clay");
@@ -364,8 +364,8 @@ describe("P5-02 the delivery time: stated from 1.4.1.3, else ASSUMED", () => {
       null,
       "Shopify",
     );
-    expect(c.warning?.sentence).toContain("a delivery takes 14 days (ASSUMED)");
-    expect(c.assumed.some((a) => a.startsWith("ASSUMED delivery time"))).toBe(true);
+    expect(c.warning?.sentence).toContain("a delivery takes 14 days (assumed)");
+    expect(c.assumed.some((a) => a.startsWith("Assumed delivery time"))).toBe(true);
   });
 });
 

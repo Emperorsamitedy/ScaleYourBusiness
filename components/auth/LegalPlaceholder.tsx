@@ -9,15 +9,7 @@ import { getTranslations } from "next-intl/server";
 import { AuthMasthead } from "./AuthMasthead";
 import "../../app/auth.css";
 
-export async function LegalPlaceholder({
-  label,
-  title,
-  facts,
-}: {
-  label: string;
-  title: string;
-  facts?: ReactNode;
-}) {
+export async function LegalPlaceholder({ title, facts }: { title: string; facts?: ReactNode }) {
   const t = await getTranslations("legal");
   return (
     <div className="desk au">
@@ -25,7 +17,6 @@ export async function LegalPlaceholder({
       <main className="au-legal">
         <section className="sheet au-sheet" aria-labelledby="au-legal-title">
           <header className="au-sheet-head">
-            <p className="au-sheet-label">{label}</p>
             <h1 className="au-sheet-title" id="au-legal-title">
               {title}
             </h1>

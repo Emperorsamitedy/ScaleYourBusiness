@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PostForm } from "../../components/partner/PostForm";
 import { BusinessKicker } from "../../components/nav/BusinessKicker";
+import { Fold } from "../../components/sheet/Fold";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { loadFactWords } from "../../lib/bank/words";
 import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
@@ -57,6 +58,9 @@ const COUNTRIES = [
   "SI",
   "SK",
 ];
+
+/** The columns that hold figures: right-aligned, tabular. */
+const FIGURES: ReadonlySet<string> = new Set(["leaks", "verified", "awaiting"]);
 
 export default async function PartnerPage() {
   const locale = await requestLocale();
@@ -131,7 +135,44 @@ export default async function PartnerPage() {
       ? (words.value("identity.business_type", code) ??
         english.value("identity.business_type", code) ??
         code)
-      : "-";
+      : null;
+  type Row = (typeof book)[number];
+  const COLUMNS = {
+    client: (r: Row) => (
+      <Link href={`/partner/clients/${r.profile_id}`}>{r.name ?? tr("unnamed")}</Link>
+    ),
+    sector: (r: Row) => sector(r.sector),
+    grade: (r: Row) => r.grade,
+    leaks: (r: Row) =>
+      `${r.leaks_open}${
+        r.leaks_money.length > 0
+          ? ` · ${r.leaks_money.map((m) => rangeOf(money(m.low), money(m.high), locale)).join(" · ")}`
+          : ""
+      }`,
+    largest: (r: Row) =>
+      r.largest_leak
+        ? `${r.largest_leak.title}${r.largest_leak.high ? ` · ${money(r.largest_leak.high)}` : ""}`
+        : null,
+    verified: (r: Row) =>
+      r.verified_quarter.length > 0 ? r.verified_quarter.map(money).join(" · ") : null,
+    awaiting: (r: Row) => r.awaiting_approval,
+    health: (r: Row) => tr(`health.${r.health}`),
+    activity: (r: Row) =>
+      r.last_activity ? dayMonthYear(r.last_activity.slice(0, 10), locale) : null,
+  };
+  // A column with nothing in it for any client isn't drawn.
+  const columns = (Object.keys(COLUMNS) as (keyof typeof COLUMNS)[]).filter((c) =>
+    book.some((r) => COLUMNS[c](r) !== null),
+  );
+  const sum = (of: (r: Row) => number) => book.reduce((n, r) => n + of(r), 0);
+  const count = new Intl.NumberFormat(locale);
+  const figures = [
+    ...(rollup.verified.length > 0
+      ? [{ label: tr("col.verified"), value: rollup.verified.map(money).join(" · ") }]
+      : []),
+    { label: tr("col.leaks"), value: count.format(sum((r) => r.leaks_open)) },
+    { label: tr("col.awaiting"), value: count.format(sum((r) => r.awaiting_approval)) },
+  ];
   return (
     <main className="screen pg partner-screen">
       <PageHead
@@ -141,23 +182,34 @@ export default async function PartnerPage() {
             <span>{mine.firm.name}</span>
           </>
         }
-        title={tr("book.title")}
-        aside={tr("book.clients", { count: String(rollup.clients_active) })}
-      >
-        <p className="ph-lede">
-          {tr("book.rollup", { amount: rollup.verified.map(money).join(" · ") })}
-        </p>
-        {mine.role !== "staff" && (
-          <p className="pg-acts on-desk">
-            <Link className="act" href="/partner/import">
-              {tr("import.link")}
-            </Link>
-            <Link className="act" href="/partner/nav">
-              {tr("nav.link")}
-            </Link>
-          </p>
-        )}
-      </PageHead>
+        title={tr("book.title", { count: rollup.clients_active })}
+        aside={
+          mine.role !== "staff" && (
+            <span className="pg-acts on-desk">
+              {book.length > 0 && (
+                <Link className="act" href="/partner/nav">
+                  {tr("nav.link")}
+                </Link>
+              )}
+              <Link className="act solid" href="/partner/import">
+                {tr("import.link")}
+              </Link>
+            </span>
+          )
+        }
+      />
+      {book.length > 0 && (
+        <SheetCard>
+          <dl className="pg-figs">
+            {figures.map((x) => (
+              <div key={x.label}>
+                <dt>{x.label}</dt>
+                <dd>{x.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </SheetCard>
+      )}
       {book.length === 0 ? (
         <SheetCard>
           <p>{tr("book.empty")}</p>
@@ -167,18 +219,8 @@ export default async function PartnerPage() {
           <table className="rt partner-table">
             <thead>
               <tr>
-                {[
-                  "client",
-                  "sector",
-                  "grade",
-                  "leaks",
-                  "largest",
-                  "verified",
-                  "awaiting",
-                  "health",
-                  "activity",
-                ].map((c) => (
-                  <th key={c} scope="col">
+                {columns.map((c) => (
+                  <th key={c} scope="col" className={FIGURES.has(c) ? "num" : undefined}>
                     {tr(`col.${c}`)}
                   </th>
                 ))}
@@ -187,38 +229,20 @@ export default async function PartnerPage() {
             <tbody>
               {book.map((r) => (
                 <tr key={r.profile_id}>
-                  <td>
-                    <Link href={`/partner/clients/${r.profile_id}`}>{r.name ?? tr("unnamed")}</Link>
-                  </td>
-                  <td>{sector(r.sector)}</td>
-                  <td>{r.grade ?? "-"}</td>
-                  <td>
-                    {r.leaks_open}
-                    {r.leaks_money.length > 0
-                      ? ` · ${r.leaks_money.map((m) => rangeOf(money(m.low), money(m.high), locale)).join(" · ")}`
-                      : r.leaks_open > 0
-                        ? ` · ${tr("hidden")}`
-                        : ""}
-                  </td>
-                  <td>
-                    {r.largest_leak
-                      ? `${r.largest_leak.title}${r.largest_leak.high ? ` · ${money(r.largest_leak.high)}` : ""}`
-                      : "-"}
-                  </td>
-                  <td>
-                    {r.verified_quarter.length > 0
-                      ? r.verified_quarter.map(money).join(" · ")
-                      : "-"}
-                  </td>
-                  <td>{r.awaiting_approval}</td>
-                  <td>{tr(`health.${r.health}`)}</td>
-                  <td>
-                    {r.last_activity ? dayMonthYear(r.last_activity.slice(0, 10), locale) : "-"}
-                  </td>
+                  {columns.map((c) => (
+                    <td key={c} className={FIGURES.has(c) ? "num" : undefined}>
+                      {COLUMNS[c](r)}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
           </table>
+          {book.some((r) => r.leaks_open > 0 && r.leaks_money.length === 0) && (
+            <Fold>
+              <p>{tr("hidden")}</p>
+            </Fold>
+          )}
         </div>
       )}
       {mine.role === "principal" && (
@@ -266,7 +290,7 @@ export default async function PartnerPage() {
                 { name: "email", label: tr("members.email"), kind: "text" },
                 {
                   name: "role",
-                  label: "",
+                  label: trFor(locale, "teamAccess")("members.role"),
                   kind: "select",
                   initial: "staff",
                   options: [

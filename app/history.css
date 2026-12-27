@@ -17,7 +17,7 @@
 }
 .hi-figs dt {
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
@@ -25,7 +25,7 @@
 .hi-figs dd {
   margin: 4px 0 0;
   font-family: var(--f-fig);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--desk-ink);
@@ -49,7 +49,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -75,7 +75,7 @@
   background: none;
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -106,7 +106,7 @@
   padding: 0 12px 10px;
   border-bottom: 1px solid var(--sheet-ink);
   font-family: var(--f-display);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   line-height: 1.2;
 }
@@ -125,7 +125,7 @@
 }
 .hi-time {
   font-family: var(--f-fig);
-  font-size: 13.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--sheet-ink-2);
 }
@@ -160,12 +160,12 @@
 }
 .hi-ref {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .hi-detail {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
   max-width: var(--measure);
@@ -173,12 +173,12 @@
 }
 .hi-actor {
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .hi-note {
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   text-align: right;
   color: var(--sheet-ink);
 }
@@ -297,13 +297,6 @@
    one sheet, dates in the margin, a thin line with a small dot per entry
    coloured by who acted; the forecasts in a slim column on the desk. */
 
-.hi-lede {
-  margin: 8px 0 0;
-  max-width: var(--measure);
-  color: var(--desk-ink-2);
-  font-size: 16px;
-  line-height: 1.5;
-}
 .hi-figs-row {
   display: flex;
   flex-wrap: wrap;
@@ -350,24 +343,22 @@
 .hi-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
 }
 .hi-top h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
 }
-.hi-dl {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 13.5px;
-  color: var(--sheet-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+.hi-dl,
+.hi-more-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.hi-more-btn {
+  margin-top: 18px;
 }
 .hi-tabs-plain {
   display: flex;
@@ -381,7 +372,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   cursor: pointer;
 }
@@ -406,7 +397,7 @@
   font-weight: 650;
 }
 .hi-date span {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .hi-line {
@@ -455,18 +446,18 @@
 }
 .hi-who {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .hi-what {
   margin: 2px 0 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .hi-sub {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
@@ -493,7 +484,7 @@
   white-space: nowrap;
 }
 .hi-clock {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -517,46 +508,40 @@
   color: var(--sheet-ink-2);
 }
 
-/* the forecasts, on the desk */
+/* the forecasts: a card of their own beside the record */
 .hi-fc {
-  padding-top: 4px;
-  color: var(--desk-ink);
+  padding: 24px 20px;
 }
 .hi-fc h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
-}
-.hi-fc-lead {
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--desk-ink-2);
 }
 .hi-fc-bar {
   display: flex;
+  gap: 2px;
   height: 6px;
-  margin: 14px 0 6px;
+  margin: 14px 0 8px;
   overflow: hidden;
   border-radius: 3px;
-  background: var(--desk-rule);
 }
 .hi-fc-bar .in {
-  background: #6fcf97;
+  background: var(--ok);
 }
 .hi-fc-bar .off {
-  background: #e9b07a;
+  background: var(--drift);
 }
 .hi-fc-bar .cant {
-  background: #a9bcb1;
+  background: var(--sheet-ink-2);
 }
 .hi-fc-bar .wait {
-  background: var(--desk-rule);
+  background: var(--rule-soft);
 }
 .hi-fc-legend {
   margin: 0;
-  font-size: 12.5px;
-  color: var(--desk-ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
 }
 .hi-fc-list {
   margin: 14px 0 0;
@@ -565,7 +550,7 @@
 }
 .hi-fc-list > li {
   padding: 12px 0;
-  border-top: 1px solid var(--desk-rule);
+  border-top: 1px solid var(--rule-soft);
 }
 .hi-fc-head {
   display: flex;
@@ -579,65 +564,36 @@
   white-space: nowrap;
 }
 .hi-fc-word.inside {
-  color: #6fcf97;
+  color: var(--ok);
 }
 .hi-fc-word.above,
 .hi-fc-word.below {
-  color: #e9b07a;
+  color: var(--drift);
 }
 .hi-fc-word.cant_tell {
-  color: #a9bcb1;
+  color: var(--sheet-ink-2);
 }
-.hi-fc-line {
-  margin: 3px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--desk-ink-2);
-}
+.hi-fc-line,
 .hi-fc-sub {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--desk-ink-2);
-}
-.hi-fc details {
+  margin: 3px 0 0;
   font-size: 13px;
-  color: var(--desk-ink);
+  line-height: 1.45;
+  color: var(--sheet-ink-2);
 }
-.hi-fc details summary {
-  cursor: pointer;
-}
-.hi-fc-why {
+.hi-fc-list .fold {
   margin-top: 6px;
-  font-size: 12.5px;
-}
-.hi-fc-why p {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--desk-ink-2);
-}
-.hi-fc-waiting {
-  margin-top: 12px;
 }
 .hi-fc-waiting ul {
-  margin: 6px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .hi-fc-waiting li {
   padding: 8px 0;
-  border-top: 1px solid var(--desk-rule);
+  border-top: 1px solid var(--rule-soft);
 }
-.hi-fc-note {
-  margin: 14px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #8fa699;
-}
-.hi-screen > .hi-how {
-  margin-top: 18px;
-  color: var(--desk-ink-2);
+.hi-fc-waiting li:first-child {
+  border-top: 0;
 }
 
 @media (max-width: 1000px) {
@@ -646,6 +602,23 @@
   }
 }
 @media (max-width: 640px) {
+  /* one row of tabs, swiped sideways, not a second line for the last one */
+  .hi-tabs-plain {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hi-tabs-plain button {
+    flex: none;
+  }
+  .hi-dl,
+  .hi-more-btn,
+  .hi-tabs-plain button {
+    min-height: 44px;
+  }
+  .hi-fc {
+    padding: 18px 16px;
+  }
   .hi-cols > .hi-sheet,
   .hi-screen > .hi-sheet {
     padding: 18px 16px;
@@ -672,6 +645,6 @@
     padding: 0 16px;
   }
   .hi-figs-row dd {
-    font-size: 22px;
+    font-size: 20px;
   }
 }

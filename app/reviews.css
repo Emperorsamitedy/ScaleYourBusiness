@@ -14,6 +14,7 @@
   max-width: 46ch;
 }
 .rv-screen > .cs,
+.rv-screen > .rv-paste,
 .rv-screen > .rv-grid {
   margin-top: 15px;
 }
@@ -47,7 +48,7 @@
   gap: 4px 14px;
   margin: 0;
   font-family: var(--f-fig);
-  font-size: 12.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 .rv-platform {
@@ -63,14 +64,14 @@
 .rv-text {
   margin: 8px 0 0;
   max-width: var(--measure);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 .rv-quiet {
   color: var(--sheet-ink-2);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .rv-draft {
@@ -103,12 +104,9 @@
   gap: 10px 14px;
   margin-top: 12px;
 }
-.rv-actions .act {
-  min-height: 44px;
-}
 .rv-link {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .rv-fine {
@@ -127,7 +125,7 @@
 .rv-note {
   margin: 10px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .rv-error {
@@ -136,7 +134,7 @@
 
 .rv-remove {
   margin: 10px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .rv-textbtn {
@@ -147,7 +145,7 @@
   color: var(--sheet-ink);
   font: inherit;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -177,7 +175,7 @@
 .rv-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .rv-copy:first-child {
@@ -192,17 +190,27 @@
 .rv-steps ol {
   margin: 6px 0 0;
   padding-left: 20px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .rv-steps li + li {
   margin-top: 4px;
 }
 
+.rv-screen .rv-add {
+  --ink: var(--desk-ink);
+  --on-ember: var(--desk);
+}
+.rv-screen .cs-meta .prop-btn {
+  white-space: nowrap;
+  color: var(--sheet-ink);
+  text-decoration: none;
+}
 .rv-form {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  max-width: var(--measure);
 }
 .rv-form .cs-label {
   margin: 8px 0 0;
@@ -231,14 +239,6 @@
   flex-wrap: wrap;
 }
 
-.rv-foot {
-  margin: 22px 0 0;
-  max-width: var(--measure);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--desk-ink-2);
-}
 .rv-wait {
   padding-top: 22px;
   font-family: var(--f-mono);

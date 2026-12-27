@@ -16,7 +16,7 @@
 .st-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .st-screen .st-slot {
   margin-bottom: 14px;
@@ -51,19 +51,15 @@
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--sheet-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   border-radius: var(--r-ctl, 0);
 }
 
-/* the caveats: printed every time, never behind a click */
+/* what the Ad Library can't show, in the card's fold */
 .st-caveats {
-  margin: 0 0 12px;
-  padding: 10px 12px 10px 28px;
-  border: 1px solid var(--rule);
-  background: var(--inset);
-  font-size: 12.5px;
-  max-width: none;
-  border-radius: var(--r-ctl, 0);
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 13px;
 }
 .st-caveats li + li {
   margin-top: 4px;
@@ -80,11 +76,6 @@
 }
 .st-table q {
   font-size: 13px;
-}
-.st-flag {
-  margin-left: 8px;
-  padding: 2px 6px;
-  font-size: 10.5px;
 }
 
 /* the search terms and the brief form */
@@ -113,7 +104,7 @@
 .st-terms label > span,
 .st-brief-form label > span {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -125,11 +116,11 @@
   min-height: 48px;
   padding: 6px 9px;
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: var(--r-ctl, 0);
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 14px;
 }
 .st-brief-form textarea {
   resize: vertical;
@@ -174,7 +165,7 @@
 }
 .st-claims dt {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -189,7 +180,7 @@
 .st-cites {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .st-kind {
@@ -202,6 +193,9 @@
   display: grid;
   gap: 0;
 }
+.st-note + .st-hooks {
+  margin-top: 12px;
+}
 .st-hook {
   padding: 14px 0;
   border-top: 1px solid var(--rule-soft);
@@ -209,16 +203,16 @@
 .st-hook-line {
   margin: 0 0 6px;
   font-family: var(--f-display);
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.35;
 }
 .st-details .fold-body,
 .st-trend .fold-body {
   color: var(--sheet-ink);
 }
 .fold.st-details {
-  margin: 10px 0 14px;
+  margin: 0 0 10px;
 }
 .st-trend {
   max-width: none;
@@ -235,7 +229,7 @@
 .st-shots {
   margin: 0 0 10px;
   padding-left: 22px;
-  font-size: 13.5px;
+  font-size: 13px;
   max-width: var(--measure);
 }
 .st-shots li + li {
@@ -308,7 +302,7 @@
 }
 .st-ai-label {
   margin: 6px 0 4px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 .st-candidate .act {

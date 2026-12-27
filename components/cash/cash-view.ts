@@ -428,52 +428,15 @@ export function weekBills(week: Pick<CashReady["weeks"][number], "due">): {
 /** The line under the title: why the week runs short, in the forecast's own figures. */
 export function plainLede(view: CashView, w: CashWords = PLAIN()): string | null {
   const f = view.forecast;
-  if (f.status !== "ready") return null;
-  const { tr, locale } = w;
-  const money = (v: number) => wholeMoney(v, f.currency, locale);
   const t = view.tight;
-  if (!t) {
-    return tr(f.line.kind === "buffer" ? "lede.clearBuffer" : "lede.clearZero", {
-      low: money(f.lowest.balance.low),
-      amount: money(f.line.amount_minor),
-    });
-  }
-  const week = f.weeks[t.index]!;
-  const bills = weekBills(week);
-  const parts: string[] = [];
-  const start = money(f.start.amount_minor);
-  if (t.index === 0) {
-    parts.push(
-      bills.total > 0
-        ? tr(bills.day ? "lede.startBills" : "lede.startBillsWeek", {
-            start,
-            bills: money(bills.total),
-            day: bills.day ? shortDate(bills.day, locale) : "",
-          })
-        : tr("lede.start", { start }),
-    );
-  } else if (bills.total > 0) {
-    parts.push(
-      tr(bills.day ? "lede.bills" : "lede.billsWeek", {
-        bills: money(bills.total),
-        day: shortDate(bills.day ?? t.start, locale),
-      }),
-    );
-  }
-  parts.push(
-    tr("lede.ends", {
-      when: nowOr(t.index),
-      day: shortDate(t.start, locale),
-      low: money(Math.abs(t.balance.low)),
-      lowSign: t.balance.low < 0 ? "neg" : "pos",
-      high: money(Math.abs(t.balance.high)),
-      highSign: t.balance.high < 0 ? "neg" : "pos",
-    }),
-  );
-  if (t.line_kind === "buffer") {
-    parts.push(tr(t.both_ends ? "lede.bothUnder" : "lede.slowUnder", { amount: money(t.line) }));
-  }
-  return parts.join(" ");
+  if (f.status !== "ready" || !t) return null;
+  const bills = weekBills(f.weeks[t.index]!);
+  if (bills.total === 0) return null;
+  const { tr, locale } = w;
+  return tr(bills.day ? "lede.bills" : "lede.billsWeek", {
+    bills: wholeMoney(bills.total, f.currency, locale),
+    day: shortDate(bills.day ?? t.start, locale),
+  });
 }
 
 /** Whether the starting balance is the owner's own word, so it can be updated from here. */
@@ -532,47 +495,39 @@ export function billsLine(
   week: Pick<CashReady["weeks"][number], "due">,
   currency: string,
   w: CashWords = PLAIN(),
-): string | null {
+): { title: string; items: { label: string; amount: string }[] } | null {
   if (week.due.length === 0) return null;
   const { tr, locale } = w;
   const b = weekBills(week);
-  const items = week.due
-    .map((d) => {
-      const item = `${d.label} ${wholeMoney(d.amount_minor, currency, locale)}`;
-      return d.set_aside ? tr("twelfth", { item }) : item;
-    })
-    .join(", ");
-  return tr(b.day ? "bills.on" : "bills.week", {
-    day: b.day ? shortDate(b.day, locale) : "",
-    total: wholeMoney(b.total, currency, locale),
-    items,
-  });
+  return {
+    title: tr(b.day ? "bills.on" : "bills.week", {
+      day: b.day ? shortDate(b.day, locale) : "",
+      total: wholeMoney(b.total, currency, locale),
+    }),
+    items: week.due.map((d) => ({
+      label: d.set_aside ? tr("twelfth", { item: d.label }) : d.label,
+      amount: wholeMoney(d.amount_minor, currency, locale),
+    })),
+  };
 }
 
 /** How a what-if's end compares with the plain forecast's, in words. */
 export function diffWords(r: Range, currency: string, w: CashWords = PLAIN()): string {
   const { tr, locale } = w;
-  const m = (v: number) => wholeMoney(Math.abs(v), currency, locale);
-  const lo = Math.min(r.low, r.high);
-  const hi = Math.max(r.low, r.high);
-  if (m(lo) === m(0) && m(hi) === m(0)) return tr("diff.same");
-  if (hi <= 0) {
-    return m(lo) === m(hi)
-      ? tr("diff.less", { amount: m(lo) })
-      : tr("diff.lessRange", { low: m(hi), high: m(lo) });
-  }
-  if (lo >= 0) {
-    return m(lo) === m(hi)
-      ? tr("diff.more", { amount: m(hi) })
-      : tr("diff.moreRange", { low: m(lo), high: m(hi) });
-  }
-  return tr("diff.mixed", { less: m(lo), more: m(hi) });
+  const m = (v: number) => {
+    const text = wholeMoney(Math.abs(v), currency, locale);
+    if (text === wholeMoney(0, currency, locale)) return text;
+    return `${v < 0 ? "−" : "+"}${text}`;
+  };
+  const lo = m(Math.min(r.low, r.high));
+  const hi = m(Math.max(r.low, r.high));
+  if (lo === hi) return lo === m(0) ? tr("diff.same") : lo;
+  return tr("range", { low: lo, high: hi });
 }
 
 /** When a what-if runs short, and how low it goes if sales are slow. */
 export function shortWords(
-  r: { tight: { index: number; start: string } | null; lowest: CashReady["lowest"] },
-  currency: string,
+  r: { tight: { index: number; start: string } | null },
   w: CashWords = PLAIN(),
 ): string {
   const { tr, locale } = w;
@@ -580,6 +535,5 @@ export function shortWords(
   return tr("short.when", {
     when: nowOr(r.tight.index),
     day: shortDate(r.tight.start, locale),
-    lowest: wholeMoney(r.lowest.balance.low, currency, locale),
   });
 }

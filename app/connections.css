@@ -18,7 +18,7 @@
   border: 1px solid var(--rule);
   background: var(--inset);
   color: var(--sheet-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   max-width: var(--measure);
   border-radius: var(--r-ctl, 0);
 }
@@ -68,48 +68,6 @@
   }
 }
 
-/* the on / off / never marks */
-.cn-box {
-  position: relative;
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid var(--sheet-ink);
-  vertical-align: middle;
-}
-.cn-box.on {
-  background: var(--sheet-ink);
-}
-.cn-box.on::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 2px solid var(--paper);
-}
-.cn-dash {
-  font-family: var(--f-mono);
-  color: var(--sheet-ink-2);
-}
-.cn-legend {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  color: var(--sheet-ink);
-}
-.cn-legend .cn-box {
-  width: 15px;
-  height: 15px;
-  margin-left: 8px;
-}
-.cn-legend .cn-box.on::after {
-  inset: 3px;
-  border-width: 1.5px;
-}
-.cn-legend .cn-dash {
-  margin-left: 8px;
-}
-
 /* A link to a section stops under the bar across the top. */
 #cn-write-start,
 #cn-write-title-social,
@@ -118,47 +76,48 @@
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
 
-/* the list of platforms */
+/* the list of platforms: name and what it gives, where it stands, one button */
 .cn-table-wrap {
-  padding: 4px 14px 0;
-}
-.cn-table thead th.cn-c,
-.cn-table td.cn-c {
-  text-align: center;
+  padding: 0 20px 4px;
 }
 .cn-table tbody th,
 .cn-table tbody td {
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding: 12px 0;
   vertical-align: middle;
 }
 .cn-name {
-  font-family: var(--f-display);
-  font-size: 16.5px !important;
-  font-weight: var(--w-display, 700) !important;
-  white-space: nowrap;
+  font-family: var(--f-prose);
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: left;
 }
 .cn-gives {
-  min-width: 18ch;
-  font-size: 13.5px;
-  line-height: 1.45;
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
 }
 .cn-table td.cn-last {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.45;
+  width: 1%;
+  padding: 12px 20px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--sheet-ink-2);
 }
-.cn-last .word {
-  display: block;
-  margin-top: 4px;
+.cn-at {
+  font-variant-numeric: tabular-nums;
 }
 .cn-act {
+  width: 1%;
   text-align: right !important;
   white-space: nowrap;
 }
 .cn-act .prop-btn {
-  min-height: 44px;
-  padding: 0 14px;
+  min-width: 96px;
   background: var(--paper);
 }
 .cn-table tbody tr.on > * {
@@ -166,23 +125,22 @@
 }
 /* The two groups the platforms are listed under: social media, everything else. */
 .cn-table .cn-group th {
-  padding: 22px 10px 8px;
+  padding: 20px 0 8px;
   font-family: var(--f-prose);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
   text-align: left;
   text-transform: none;
-  color: var(--sheet-ink);
+  color: var(--sheet-ink-2);
 }
 .cn-group-title {
-  margin: 30px 0 0;
-  font-size: 18px;
+  margin: 28px 0 0;
+  font-size: 16px;
   font-weight: 600;
   color: var(--desk-ink);
 }
-.cn-group-title + .cn-pairs,
-.cn-group-title + .cn-write {
+.cn-group-title + .cn-pairs {
   margin-top: 12px;
 }
 .cn-table tbody tr.cn-open > td {
@@ -194,7 +152,7 @@
 /* an opened row: settings or the connect form */
 .cn-detail {
   padding: 4px 17px 17px;
-  max-width: 980px;
+  max-width: 760px;
 }
 .cn-facts {
   display: grid;
@@ -206,7 +164,7 @@
 }
 .cn-facts dt {
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -227,11 +185,8 @@
   align-items: center;
   gap: 10px 12px;
 }
-.cn-more {
-  padding: 14px;
-}
 .cn-acts .ghost:not(.quiet) {
-  min-height: 44px;
+  min-height: 40px;
   background: var(--paper);
 }
 .cn-confirm {
@@ -242,7 +197,7 @@
 .cn-sub {
   margin: 14px 0 8px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
@@ -256,7 +211,7 @@
   margin: 0 0 12px;
   padding-left: 15px;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .cn-steps li,
@@ -270,7 +225,7 @@
   margin: 10px 0 0;
   max-width: var(--measure);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.65;
   color: var(--sheet-ink-2);
 }
@@ -312,7 +267,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   border-radius: var(--r-s, 0);
 }
 .cn-input::placeholder {
@@ -390,7 +345,7 @@
 }
 .cn-map-state {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .cn-map-pick {
@@ -420,48 +375,44 @@
   color: var(--sheet-ink);
 }
 
-/* write access: a separate sheet, and Meta's own access level beside it */
+/* A permission to change something: one card each, its name and where it stands
+   on the left, its button on the right. */
 .cn-write {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  align-items: start;
-  margin-top: 20px;
 }
-.cn-write-body {
-  padding-top: 4px;
-}
-.cn-wp {
-  scroll-margin-top: calc(var(--sx-top, 0px) + 16px); /* a link to it stops under the bar */
-  padding: 14px 0 15px;
-  border-bottom: 1px solid var(--rule-soft);
-}
-.cn-wp:last-of-type {
+.cs-head.cn-write-head {
+  flex-direction: row;
+  align-items: center;
   border-bottom: 0;
 }
-.cn-wp-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px;
-}
-.cn-wp-head :is(.prop-btn, .ghost) {
+.cn-write-head :is(.prop-btn, .ghost) {
   flex: none;
-  min-height: 44px;
+  min-width: 96px;
   background: var(--paper);
 }
-.cn-wp-name {
-  margin: 0;
-  font-family: var(--f-prose);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.35;
+.cs-body.cn-write-body {
+  padding-top: 0;
+}
+.cn-write-head .cs-title {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
 .cn-wp-state {
   margin: 4px 0 0;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
+}
+.cn-wp-state::first-letter {
+  text-transform: uppercase;
+}
+.cn-wp > .cn-allows {
+  margin-top: 0;
+}
+.cn-wp > .cn-allows + .cn-allows {
+  margin-top: 8px;
+}
+.cn-wp > .cn-may {
+  margin-top: 0;
 }
 .cn-consent {
   list-style: none;
@@ -479,7 +430,7 @@
   line-height: 1.5;
 }
 .cn-consent .cn-scope {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .cn-wp-detail {
@@ -529,40 +480,11 @@
 }
 .cn-pick-meta {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
 }
 
-.cn-access {
-  padding: 20px 20px 21px;
-  border: 1px solid var(--rule);
-  background: var(--inset);
-  color: var(--sheet-ink);
-  --ink: var(--sheet-ink);
-  --mut: var(--sheet-ink-2);
-  border-radius: var(--r-ctl, 0);
-}
-.cn-access-label {
-  margin: 0 0 10px;
-  font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
-  font-weight: 600;
-  letter-spacing: var(--caps-ls, 0.12em);
-  text-transform: var(--caps, uppercase);
-}
-.cn-access-title {
-  margin: 0 0 10px;
-  font-family: var(--f-display);
-  font-size: clamp(17px, 1.25vw, 18.5px);
-  font-weight: var(--w-display, 700);
-  line-height: 1.2;
-}
-.cn-access-body {
-  margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.6;
-}
 .cn-routes {
   list-style: none;
   margin: 0;
@@ -583,29 +505,15 @@
 }
 .cn-route-detail {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
 }
 
-@media (max-width: 1099px) {
-  .cn-write {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-}
-
-/* phones: the list becomes one ruled block per source */
-@media (max-width: 899px) {
+/* phones: name and standing on the left, the button on the right */
+@media (max-width: 719px) {
   .cn-table-wrap {
-    padding: 0;
-  }
-  .cn-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+    padding: 0 14px;
   }
   .cn-table,
   .cn-table tbody {
@@ -613,49 +521,37 @@
   }
   .cn-table tbody tr {
     display: grid;
-    grid-template-columns: repeat(3, auto) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 10px 15px;
-    padding: 15px 14px;
+    column-gap: 14px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--rule-soft);
   }
+  .cn-table tbody tr:last-child {
+    border-bottom: 0;
+  }
   .cn-table tbody tr > * {
+    width: auto;
     padding: 0 !important;
     border: 0 !important;
   }
-  .cn-table tbody tr.on > * {
-    background: none;
+  .cn-table tbody tr.cn-group {
+    padding: 20px 0 8px;
   }
-  .cn-table tbody tr.on {
-    background: var(--inset);
-  }
-  .cn-name,
-  .cn-gives {
-    grid-column: 1 / -1;
+  .cn-table td.cn-last {
+    width: auto;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2px;
+    text-align: left;
     white-space: normal;
   }
-  .cn-table td.cn-c,
-  .cn-table td.cn-last {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-align: left;
+  .cn-table td.cn-last:empty {
+    display: none;
   }
-  .cn-table td.cn-c::before,
-  .cn-table td.cn-last::before {
-    content: attr(data-label);
-    font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
-    letter-spacing: var(--caps-ls, 0.1em);
-    text-transform: var(--caps, uppercase);
-    color: var(--sheet-ink-2);
-  }
-  .cn-last .word {
-    display: inline;
-    margin: 0;
-  }
-  .cn-act {
-    justify-self: end;
+  .cn-table .cn-act {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
   .cn-table tbody tr.cn-open {
     display: block;
@@ -666,7 +562,11 @@
     display: block;
   }
   .cn-detail {
-    padding: 4px 14px 14px;
+    padding: 4px 0 14px;
+  }
+  .cn-table tbody tr.on > *,
+  .cn-table tbody tr.cn-open > td {
+    background: none;
   }
   .cn-facts {
     grid-template-columns: minmax(0, 1fr);
@@ -680,35 +580,8 @@
   }
 }
 @media (max-width: 479px) {
-  .cn-table tbody tr {
-    grid-template-columns: repeat(2, auto) minmax(0, 1fr);
-  }
-  .cn-act {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-  }
-  .cn-act .prop-btn {
-    width: 100%;
-  }
-  .cn-legend {
-    flex-wrap: wrap;
-  }
-  .cn-legend .cn-box:first-child {
-    margin-left: 0;
-  }
-  /* Its own line: beside the two marks a time ran off the card. */
-  .cn-table td.cn-last {
-    grid-column: 1 / -1;
-  }
-  .cn-access {
-    padding: 15px 14px 17px;
-  }
   .cn-map-pick {
     flex-direction: column;
-  }
-  /* A long button goes under the permission's name, not beside a squeezed one. */
-  .cn-wp-head {
-    flex-wrap: wrap;
   }
 }
 
@@ -780,7 +653,7 @@
 
 /* Sentence case: a label the classic look set in capitals starts with one
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
-:is(.cn-facts dt, .cn-sub, .cn-access-label)::first-letter {
+:is(.cn-facts dt, .cn-sub)::first-letter {
   text-transform: var(--caps-first, inherit);
 }
 
@@ -793,10 +666,6 @@
   gap: 20px;
   align-items: start;
   margin-top: 20px;
-}
-.cn-pairs > .cn-write {
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: 0;
 }
 .cn-pairs > .bk-card {
   margin-top: 0;
@@ -841,13 +710,13 @@
 .cn-setup-lede {
   margin: 0;
   max-width: var(--measure);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.55;
 }
 /* Until it is opened: one sentence and its link, on the desk. */
 .cn-setup-line {
   margin: 20px 0 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--desk-ink);
 }
@@ -920,7 +789,7 @@
 }
 .cn-kit-value {
   display: block;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   /* The text is there to be taken: one press selects all of it. */
@@ -929,7 +798,7 @@
 .cn-kit-src {
   display: block;
   margin-top: 3px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }

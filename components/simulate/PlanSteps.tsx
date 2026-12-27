@@ -31,7 +31,6 @@ export function PlanSteps({ inputs, planned }: { inputs: SimInputs | null; plann
   };
   const body = (
     <>
-      <p className="gw-line">{t("line")}</p>
       <ol className="gw-steps">
         {STEPS.map((s, i) => (
           <li key={s}>

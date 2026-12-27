@@ -4,13 +4,15 @@
 // lays it out.
 //
 // Said plainly on 2026-11-28 (the canvas design the owner approved, then
-// made calmer at the owner's word): a slim column beside the record, on the
-// desk. One line on how a forecast is checked, a thin bar, the counts in
-// words, then only the forecasts already checked, each in three short
-// lines; the ones still waiting and every basis fold away. A miss gets the
-// same weight as a hit: the word is the content.
+// made calmer at the owner's word), and a card of its own since 2026-12-27
+// (specs/screen-criteria-v1.md): a thin bar, the counts in words, then the
+// forecasts already checked, each with what was said and the word it earned;
+// what happened, every basis, the ones still waiting and how forecasts are
+// checked fold away.
+// A miss gets the same weight as a hit: the word is the content.
 
 import { useTranslations } from "next-intl";
+import { Fold } from "../sheet/Fold";
 import type { TrackView, TrackWord } from "../../lib/forecasts/view";
 
 const BAR: readonly { word: TrackWord; cls: string }[] = [
@@ -29,9 +31,8 @@ export function TrackRecord({ track }: { track: TrackView }) {
   const backdated = track.entries.find((e) => e.backdated)?.backdated ?? null;
   const total = BAR.reduce((s, b) => s + track[b.word], 0);
   return (
-    <aside className="hi-fc" aria-labelledby="hi-fc-title">
+    <aside className="cs hi-fc" aria-labelledby="hi-fc-title">
       <h2 id="hi-fc-title">{t("title")}</h2>
-      <p className="hi-fc-lead">{t("lead")}</p>
       {total > 0 && (
         <>
           <div className="hi-fc-bar" aria-hidden="true">
@@ -60,19 +61,17 @@ export function TrackRecord({ track }: { track: TrackView }) {
                 <span className={`hi-fc-word ${e.word}`}>{t(`word.${e.word}`)}</span>
               </p>
               <p className="hi-fc-line">{`${e.said_on} · ${e.range}`}</p>
-              <p className="hi-fc-line">{e.happened}</p>
-              <details className="hi-fc-why">
-                <summary>{t("why")}</summary>
+              <Fold label="why">
+                <p>{e.happened}</p>
                 <p>{e.claim}</p>
                 <p>{e.basis}</p>
-              </details>
+              </Fold>
             </li>
           ))}
         </ul>
       )}
       {waiting.length > 0 && (
-        <details className="hi-fc-waiting">
-          <summary>{t("waiting", { count: waiting.length })}</summary>
+        <Fold label={t("waiting", { count: waiting.length })} className="hi-fc-waiting">
           <ul>
             {waiting.map((e) => (
               <li key={e.id}>
@@ -81,24 +80,18 @@ export function TrackRecord({ track }: { track: TrackView }) {
               </li>
             ))}
           </ul>
-        </details>
+        </Fold>
       )}
-      {track.older_line && <p className="hi-fc-note">{track.older_line}</p>}
-      {backdated && <p className="hi-fc-note">{backdated}</p>}
-      {track.kinds.length > 0 && (
-        <details className="hi-fc-waiting">
-          <summary>{t("how")}</summary>
-          <ul>
-            {track.kinds.map((k) => (
-              <li key={k.kind}>
-                <p className="hi-fc-sub">{k.sentence}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="hi-fc-sub">{why("foot")}</p>
-          <p className="hi-fc-sub">{why("cantTell")}</p>
-        </details>
-      )}
+      <Fold>
+        <p>{t("lead")}</p>
+        {track.kinds.map((k) => (
+          <p key={k.kind}>{k.sentence}</p>
+        ))}
+        {track.older_line && <p>{track.older_line}</p>}
+        {backdated && <p>{backdated}</p>}
+        <p>{why("foot")}</p>
+        <p>{why("cantTell")}</p>
+      </Fold>
     </aside>
   );
 }

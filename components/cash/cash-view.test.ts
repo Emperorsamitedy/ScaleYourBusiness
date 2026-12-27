@@ -59,7 +59,7 @@ describe("P5-10 — always on the screen", () => {
 
   it("a sources line in every state: ready, too little, nothing measured", () => {
     expect(sourcesLine(ready)).toMatch(
-      /^Sources: cash today €5,000 \(STATED\) · money in Shopify revenue/,
+      /^Sources: cash today €5,000 \(Stated\) · money in Shopify revenue/,
     );
     const little = forecastCash(baseInputs({ revenue: daily(TODAY, 30, () => 1) }));
     expect(sourcesLine(little)).toMatch(
@@ -124,7 +124,7 @@ describe("P5-10 — the chart model and the tables", () => {
     expect(m.line).toEqual({ amount: 200_000, label: "BUFFER" });
     expect(m.tight).toBe(10);
     expect(m.title).toBe("Under your €2,000 buffer in the week of 29 Dec");
-    expect(m.meta).toMatch(/OBSERVED .* STATED .* ASSUMED/);
+    expect(m.meta).toMatch(/Measured .* Stated .* Assumed/);
   });
 
   it("every week in the table, the tight one flagged", () => {
@@ -154,10 +154,10 @@ describe("said plainly (2026-11-29)", () => {
   it("names the short week in the title, and why in the line under it, from the forecast's own figures", () => {
     expect(view.tight).not.toBeNull();
     expect(plainTitle(view)).toMatch(/^Money could run short (this week|in the week of )/);
+    // The figures stand beside it, so the line under the title says only which bills.
     const lede = plainLede(view)!;
-    expect(lede).toMatch(
-      /If sales are slow you’d (be about €[\d,]+ overdrawn|have about €[\d,]+ left)/,
-    );
+    expect(lede).toMatch(/^€[\d,]+ of bills go out /);
+    expect(lede.length).toBeLessThanOrEqual(90);
     expect(lede).not.toMatch(/cautious|hopeful/);
   });
 
@@ -166,7 +166,7 @@ describe("said plainly (2026-11-29)", () => {
     const v = viewOf(calm);
     if (v.tight === null) {
       expect(plainTitle(v)).toMatch(/stays above/);
-      expect(plainLede(v)).toMatch(/^Even if sales are slow/);
+      expect(plainLede(v)).toBeNull();
     }
   });
 
@@ -206,26 +206,25 @@ describe("said plainly (2026-11-29)", () => {
         on: "2026-12-01",
       },
     ];
-    expect(billsLine({ due }, "EUR")).toBe("Bills on 1 Dec, €1,900: Rent €1,450, Loan €450");
+    expect(billsLine({ due }, "EUR")).toEqual({
+      title: "€1,900 of bills on 1 Dec",
+      items: [
+        { label: "Rent", amount: "€1,450" },
+        { label: "Loan", amount: "€450" },
+      ],
+    });
     expect(billsLine({ due: [] }, "EUR")).toBeNull();
   });
 
   it("says a what-if against now in words, less, more, or either way", () => {
-    expect(diffWords({ low: -393_200, high: -630_000 }, "EUR")).toBe(
-      "€3,932 to €6,300 less than now",
-    );
-    expect(diffWords({ low: 514_300, high: 514_300 }, "EUR")).toBe("€5,143 more than now");
-    expect(diffWords({ low: -153_800, high: 114_700 }, "EUR")).toBe(
-      "Between €1,538 less and €1,147 more than now",
-    );
-    expect(diffWords({ low: 0, high: 0 }, "EUR")).toBe("The same as now");
+    expect(diffWords({ low: -393_200, high: -630_000 }, "EUR")).toBe("−€6,300 to −€3,932");
+    expect(diffWords({ low: 514_300, high: 514_300 }, "EUR")).toBe("+€5,143");
+    expect(diffWords({ low: -153_800, high: 114_700 }, "EUR")).toBe("−€1,538 to +€1,147");
+    expect(diffWords({ low: 0, high: 0 }, "EUR")).toBe("No change");
   });
 
   it("says when a what-if runs short, or that it never does", () => {
-    const lowest = { index: 0, balance: { low: -839_900, high: -100 } };
-    expect(shortWords({ tight: { index: 0, start: "2026-11-29" }, lowest }, "EUR")).toBe(
-      "Short this week; the lowest point is −€8,399 if sales are slow.",
-    );
-    expect(shortWords({ tight: null, lowest }, "EUR")).toBe("Never short.");
+    expect(shortWords({ tight: { index: 0, start: "2026-11-29" } })).toBe("Short this week");
+    expect(shortWords({ tight: null })).toBe("Never short");
   });
 });

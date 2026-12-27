@@ -66,6 +66,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
 import type { CnTr } from "./words";
 import { givesText, guideLine, joinSentences, moment, percent, storedDay } from "./words";
+import { Retry } from "../sheet/Retry";
 
 type Verification = "reported" | "probed";
 type Matching = "product" | "channel" | null;
@@ -718,19 +719,29 @@ interface PanelRow {
   connection: Connection | null;
 }
 
-function ReadBox({ c }: { c: Connection | null }) {
+/** Where a platform stands: when it was last read, or what is wrong with it. Nothing when it isn't connected. */
+function Standing({
+  status,
+  at,
+}: {
+  status: Connection["status"] | null;
+  at?: string | undefined;
+}) {
   const { t } = useCn();
-  const on = c?.status === "connected";
-  return (
-    <span className={`cn-box${on ? " on" : ""}`}>
-      <span className="sr-only">
-        {on
-          ? t("panel.reading")
-          : c
-            ? t("panel.notReading", { status: statusWord(t, c.status) })
-            : t("panel.off")}
+  if (status === null) return null;
+  if (status !== "connected") {
+    return (
+      <span className={`word ${status === "failed" ? "alarm" : "drift"}`}>
+        {statusWord(t, status)}
       </span>
-    </span>
+    );
+  }
+  return at === undefined || at === "-" ? (
+    <span className="word ok">{t("status.connected")}</span>
+  ) : (
+    <>
+      {t("panel.lastRead")} <span className="cn-at">{at}</span>
+    </>
   );
 }
 
@@ -750,7 +761,7 @@ function showSocial(row: SocialRow): void {
   const grant = document.querySelector<HTMLButtonElement>(`[aria-controls="cn-grant-${row.via}"]`);
   if (row.status === null && grant?.getAttribute("aria-expanded") === "false") grant.click();
   const at =
-    grant?.closest(".cn-wp") ??
+    grant?.closest(".cs") ??
     document.getElementById(SECTION_TITLE[row.via]) ??
     document.getElementById("cn-write-start");
   at?.scrollIntoView({ block: "start" });
@@ -760,43 +771,20 @@ function showSocial(row: SocialRow): void {
 /** Instagram, Facebook or TikTok in the list; its button opens the connection that holds it. */
 function SocialPlatformRow({ row, onOpen }: { row: SocialRow; onOpen: () => void }) {
   const { t } = useCn();
-  const on = row.status === "connected";
-  const box = (yes: boolean) => (
-    <span className={`cn-box${yes ? " on" : ""}`}>
-      <span className="sr-only">{yes ? t("status.connected") : t("panel.off")}</span>
-    </span>
-  );
   return (
     <tr>
-      <th scope="row" className="cn-name" data-label={t("panel.source")}>
+      <th scope="row" className="cn-name">
         {row.label}
+        <span className="cn-gives">
+          {t(row.reads ? "panel.social.postsAndReads" : "panel.social.posts")}
+        </span>
       </th>
-      <td className="cn-gives" data-label={t("panel.gives")}>
-        {t(row.reads ? "panel.social.postsAndReads" : "panel.social.posts")}
-      </td>
-      <td className="cn-c" data-label={t("panel.read")}>
-        {box(on && row.reads)}
-      </td>
-      <td className="cn-c" data-label={t("panel.write")}>
-        {box(on)}
-      </td>
-      <td className="num cn-last" data-label={t("panel.lastRead")}>
-        -
-        {row.status !== null && !on && (
-          <span className={`word ${row.status === "failed" ? "alarm" : "drift"}`}>
-            {statusWord(t, row.status)}
-          </span>
-        )}
+      <td className="cn-last">
+        <Standing status={row.status} />
       </td>
       <td className="cn-act">
         <button type="button" className="prop-btn" onClick={onOpen}>
-          {row.status !== null ? (
-            t("panel.settings")
-          ) : (
-            <>
-              {t("panel.connect")} <span aria-hidden="true">→</span>
-            </>
-          )}
+          {row.status !== null ? t("panel.settings") : t("panel.connect")}
           <span className="sr-only"> {row.label}</span>
         </button>
       </td>
@@ -1033,6 +1021,7 @@ export function ConnectionsScreen() {
         <PageHead kicker={<BusinessKicker screen="connections" />} title={t("error.title")} />
         <SheetCard title={t("error.cardTitle")}>
           <p className="cn-copy">{t("error.body")}</p>
+          <Retry />
         </SheetCard>
       </main>
     );
@@ -1155,50 +1144,45 @@ export function ConnectionsScreen() {
         <fieldset className="role-lock" disabled={connectWhy !== null}>
           <section className="cs cn-panel" aria-labelledby="cn-panel-title">
             <header className="cs-head">
-              <div>
-                <h2 className="cs-title" id="cn-panel-title">
-                  {t("panel.title")}
-                </h2>
-              </div>
-              <p className="cs-meta cn-legend" aria-hidden="true">
-                <span className="cn-box on" /> {t("panel.legendOn")} <span className="cn-box" />{" "}
-                {t("panel.legendOff")} <span className="cn-dash">-</span> {t("panel.legendNever")}
-              </p>
+              <h2 className="cs-title" id="cn-panel-title">
+                {t("panel.platforms")}
+              </h2>
+              <button type="button" className="prop-btn" onClick={() => show("all")}>
+                {t("panel.connectAnother")}
+              </button>
             </header>
             <div className="cn-table-wrap">
               <table className="rt cn-table">
-                <thead>
+                <thead className="sr-only">
                   <tr>
                     <th scope="col">{t("panel.source")}</th>
-                    <th scope="col">{t("panel.gives")}</th>
-                    <th scope="col" className="cn-c">
-                      {t("panel.read")}
-                    </th>
-                    <th scope="col" className="cn-c">
-                      {t("panel.write")}
-                    </th>
-                    <th scope="col" className="num">
-                      {t("panel.lastRead")}
-                    </th>
-                    <th scope="col">
-                      <span className="sr-only">{t("panel.action")}</span>
-                    </th>
+                    <th scope="col">{t("panel.lastRead")}</th>
+                    <th scope="col">{t("panel.action")}</th>
                   </tr>
                 </thead>
-                {PLATFORM_GROUPS.map((group) => {
-                  const listed = inGroup(rows, group);
-                  if (listed.length === 0 && group !== "social") return null;
+                {(["connected", ...PLATFORM_GROUPS] as const).map((group) => {
+                  // What is connected comes first, whatever its kind; the rest keeps its two groups.
+                  const listed =
+                    group === "connected"
+                      ? PLATFORM_GROUPS.flatMap((g) => inGroup(rows, g)).filter(
+                          (r) => r.connection !== null,
+                        )
+                      : inGroup(rows, group).filter((r) => r.connection === null);
+                  const posting =
+                    group === "other"
+                      ? []
+                      : social.filter((x) => (x.status !== null) === (group === "connected"));
+                  if (listed.length + posting.length === 0) return null;
                   return (
                     <tbody key={group}>
                       <tr className="cn-group">
-                        <th colSpan={6} scope="rowgroup">
+                        <th colSpan={3} scope="rowgroup">
                           {t(`group.${group}`)}
                         </th>
                       </tr>
-                      {group === "social" &&
-                        social.map((s) => (
-                          <SocialPlatformRow key={s.id} row={s} onOpen={() => show(s)} />
-                        ))}
+                      {posting.map((s) => (
+                        <SocialPlatformRow key={s.id} row={s} onOpen={() => show(s)} />
+                      ))}
                       {listed.map((r) => {
                         const c = r.connection;
                         const isOpen = open === r.id;
@@ -1207,30 +1191,17 @@ export function ConnectionsScreen() {
                         return (
                           <Fragment key={r.id}>
                             <tr id={`cn-src-${r.id}`} className={isOpen ? "on" : undefined}>
-                              <th scope="row" className="cn-name" data-label={t("panel.source")}>
+                              <th scope="row" className="cn-name">
                                 {r.label}
+                                {r.gives !== "" && <span className="cn-gives">{r.gives}</span>}
                               </th>
-                              <td className="cn-gives" data-label={t("panel.gives")}>
-                                {r.gives}
-                              </td>
-                              <td className="cn-c" data-label={t("panel.read")}>
-                                <ReadBox c={c} />
-                              </td>
-                              <td className="cn-c" data-label={t("panel.write")}>
-                                <span className="cn-dash" aria-hidden="true">
-                                  -
-                                </span>
-                                <span className="sr-only">{t("panel.writeNever")}</span>
-                              </td>
-                              <td className="num cn-last" data-label={t("panel.lastRead")}>
-                                {lastRead(c?.last_sync_at ?? null, now, locale)}
-                                {c !== null && c.status !== "connected" && (
-                                  <span
-                                    className={`word ${c.status === "failed" ? "alarm" : "drift"}`}
-                                  >
-                                    {statusWord(t, c.status)}
-                                  </span>
-                                )}
+                              <td className="cn-last">
+                                <Standing
+                                  status={c?.status ?? null}
+                                  at={
+                                    c === null ? undefined : lastRead(c.last_sync_at, now, locale)
+                                  }
+                                />
                               </td>
                               <td className="cn-act">
                                 {(c !== null || canConnect) && (
@@ -1244,15 +1215,11 @@ export function ConnectionsScreen() {
                                       setConfirming(null);
                                     }}
                                   >
-                                    {isOpen ? (
-                                      t("panel.close")
-                                    ) : c !== null ? (
-                                      t("panel.settings")
-                                    ) : (
-                                      <>
-                                        {t("panel.connect")} <span aria-hidden="true">→</span>
-                                      </>
-                                    )}
+                                    {isOpen
+                                      ? t("panel.close")
+                                      : c !== null
+                                        ? t("panel.settings")
+                                        : t("panel.connect")}
                                     <span className="sr-only"> {r.label}</span>
                                   </button>
                                 )}
@@ -1260,7 +1227,7 @@ export function ConnectionsScreen() {
                             </tr>
                             {isOpen && (
                               <tr className="cn-open" id={panelId}>
-                                <td colSpan={6}>
+                                <td colSpan={3}>
                                   {c !== null ? (
                                     <SourceSettings
                                       connection={c}
@@ -1298,11 +1265,6 @@ export function ConnectionsScreen() {
                 })}
               </table>
             </div>
-            <div className="cn-acts cn-more">
-              <button type="button" className="ghost" onClick={() => show("all")}>
-                {t("panel.connectAnother")}
-              </button>
-            </div>
             <footer className="cs-foot cn-foot">
               {past.length > 0 && (
                 <ul className="cn-past">
@@ -1317,6 +1279,7 @@ export function ConnectionsScreen() {
                 </ul>
               )}
               <Fold>
+                <p>{t("panel.readOnly")}</p>
                 <p>{t("panel.foot")}</p>
               </Fold>
             </footer>
@@ -1348,19 +1311,19 @@ export function ConnectionsScreen() {
           <h2 className="cn-group-title" id="cn-write-start" tabIndex={-1}>
             {t("group.social")}
           </h2>
-          {exec !== null && <ExecutionSection view={exec} group="social" onChanged={loadExec} />}
-
-          {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}
-          {instagram !== null && (
-            <InstagramLoginSection
-              view={instagram}
-              onChanged={async () => {
-                await Promise.all([loadInstagram(), loadExec()]);
-              }}
-            />
-          )}
-
           <div className="cn-pairs">
+            {exec !== null && <ExecutionSection view={exec} group="social" onChanged={loadExec} />}
+
+            {/* 2026-12-15: Instagram through Instagram's own sign-in — no Page needed, no delete. */}
+            {instagram !== null && (
+              <InstagramLoginSection
+                view={instagram}
+                onChanged={async () => {
+                  await Promise.all([loadInstagram(), loadExec()]);
+                }}
+              />
+            )}
+
             {/* 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit. */}
             {tiktok !== null && (
               <TikTokPostingSection

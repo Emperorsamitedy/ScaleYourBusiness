@@ -1,45 +1,82 @@
-/* /intake/recon — the start page's tokens and buttons, plus the review list. */
+/* /intake/recon — the start page's tokens and buttons, plus the review list.
+   It stands outside the app's frame, where app/sheet.css does not reach, so
+   the app's one typeface and its corners are named here. */
 .rc {
+  --f-display: var(--f-ui);
+  --f-prose: var(--f-ui);
+  --f-mono: var(--f-ui);
+  --w-display: 650;
+  --ls-display: -0.02em;
+  --r-card: 6px;
+  --r-ctl: 4px;
   max-width: 760px;
   margin: 0 auto;
-  padding-block: 32px 64px;
+  padding-block: 20px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+.rc-mark {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--desk-ink);
+  font-size: 20px;
+  text-decoration: none;
+}
+.rc .gs-lede,
+.rc .gs-note {
+  max-width: none;
+}
+/* what is asked, then what was found: each on one sheet of paper */
+.rc-card {
+  padding: 20px;
+  border-radius: var(--r-card, 10px);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
 .rc-links {
   display: grid;
-  gap: 10px;
-  margin: 20px 0;
+  gap: 12px;
+}
+.rc-links p {
+  margin: 0;
 }
 .rc-links label {
   display: grid;
   gap: 4px;
   font-size: 13px;
 }
+/* lighter than an answer, and still 5.2:1 on the paper */
+.rc-links input::placeholder {
+  color: color-mix(in srgb, var(--sheet-ink-2) 82%, var(--paper));
+  opacity: 1;
+}
 .rc-links input {
   font: inherit;
-  padding: 10px 12px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  opacity: 0.95;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 6px);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font-size: 16px;
 }
 .rc-list {
   list-style: none;
-  margin: 16px 0;
+  margin: 12px 0 16px;
   padding: 0;
-  display: grid;
-  gap: 10px;
 }
 .rc-item {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 12px;
   align-items: start;
-  padding: 12px 14px;
-  border: 1px solid rgba(127, 127, 127, 0.35);
-  border-radius: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.rc-item:last-child {
+  border-bottom: 0;
 }
 .rc-item input[type="checkbox"] {
   margin-top: 3px;
@@ -48,7 +85,7 @@
 }
 .rc-q {
   font-size: 12px;
-  opacity: 0.75;
+  color: var(--sheet-ink-2);
   margin: 0;
 }
 .rc-v {
@@ -59,37 +96,40 @@
 .rc-quote {
   font-size: 13px;
   margin: 0;
-  opacity: 0.85;
+  color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
 }
 .rc-quote a {
   color: inherit;
 }
 .rc-h2 {
-  font-size: 18px;
-  margin: 28px 0 4px;
+  font-size: 16px;
+  margin: 0 0 4px;
 }
 .rc-status {
   margin: 12px 0;
 }
 .rc-pages {
   font-size: 13px;
-  opacity: 0.8;
+  color: var(--sheet-ink-2);
 }
 .rc-link {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   align-items: end;
+}
+.rc-link > label:only-child {
+  grid-column: 1 / -1;
 }
 .rc-remove {
   font: inherit;
   font-size: 13px;
   background: none;
   border: 0;
-  color: inherit;
   text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  padding: 10px 4px;
-  opacity: 0.8;
+  padding: 10px 0;
+  color: var(--sheet-ink-2);
 }

@@ -26,6 +26,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { AreaRecord, IntakeUnlock, RecordFact } from "@/lib/intake/types";
+import { basisOf } from "../report/basis";
 import { areaName, basisWord, changeable, factLabel, factValue, sourceWord } from "./record";
 import { useIntakeWords } from "./words";
 
@@ -96,7 +97,6 @@ function ChangeRow({
 
 export function RecordSheet({
   area,
-  channel,
   unlocks,
   freshKey,
   flagged,
@@ -104,7 +104,6 @@ export function RecordSheet({
   onAsk,
 }: {
   area: AreaRecord;
-  channel: string | null;
   unlocks: readonly IntakeUnlock[];
   /** The key of the row just laid down, for the marker. */
   freshKey: string | null;
@@ -115,18 +114,16 @@ export function RecordSheet({
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const t = useTranslations("intake.record");
-  const tq = useTranslations("intake.question");
   const { tr, locale } = useIntakeWords();
   const fig = (chunks: ReactNode) => <span className="fig">{chunks}</span>;
   const name = areaName(area.section, tr);
-  const title = channel ? t("channelTitle", { channel, area: name }) : name;
 
   return (
     <section className="ix-card ix-rec" aria-labelledby="ix-rec-h">
       <header className="ix-card-head">
         <div className="ix-card-titlerow">
           <h2 className="ix-card-title" id="ix-rec-h">
-            {title}
+            {name}
           </h2>
           <span className="ix-note">{t.rich("facts", { count: area.fact_count, fig })}</span>
         </div>
@@ -144,7 +141,9 @@ export function RecordSheet({
             const isOpen = open === rowKey;
             const isFlagged = fact.question_id !== null && flagged.has(fact.question_id);
             const gap = fact.status === "unknown" || fact.status === "skipped";
-            const basis = basisWord(fact, tr);
+            // Who said it already stands under the name; the class is added only when it is a guess.
+            const cls = basisOf(fact);
+            const basis = cls === "ESTIMATED" || cls === "ASSUMED" ? basisWord(fact, tr) : null;
             return (
               <li key={rowKey} className="ix-rec-item">
                 <div
@@ -171,18 +170,20 @@ export function RecordSheet({
                     )}
                     <span className="ix-rec-src">{sourceWord(fact, tr)}</span>
                   </span>
-                  <span
-                    className={value.figure ? "ix-rec-val fig" : "ix-rec-val"}
-                    title={value.full}
-                  >
-                    {value.text}
-                  </span>
-                  {(basis !== null || isFlagged) && (
-                    <span className="ix-rec-basis">
-                      {basis}
-                      {isFlagged && <span className="flag drift">{t("toReconcile")}</span>}
+                  <span className="ix-rec-end">
+                    <span
+                      className={value.figure ? "ix-rec-val fig" : "ix-rec-val"}
+                      title={value.full}
+                    >
+                      {value.text}
                     </span>
-                  )}
+                    {(basis !== null || isFlagged) && (
+                      <span className="ix-rec-basis">
+                        {basis}
+                        {isFlagged && <span className="flag drift">{t("toReconcile")}</span>}
+                      </span>
+                    )}
+                  </span>
                 </div>
                 {isOpen && canChange && (
                   <ul className="ix-change-wrap">
@@ -212,22 +213,17 @@ export function RecordSheet({
       )}
 
       {unlocks.length > 0 && (
-        <div className="ix-unlocks">
-          <h3 className="ix-cap">{t("unlocks")}</h3>
+        <details className="ix-unlocks ix-how">
+          <summary>{t("unlocks")}</summary>
           <ul>
             {unlocks.map((u) => (
               <li key={u.id} className="ix-unlock">
-                <span className="ix-unlock-text">
-                  <span className="ix-unlock-id">{tq.rich("ref", { id: u.id, fig })}</span>{" "}
-                  {u.prompt}
-                </span>
-                <span className={u.open ? "ix-badge open" : "ix-badge"}>
-                  {u.open ? t("open") : t("locked")}
-                </span>
+                <span className="ix-unlock-text">{u.prompt}</span>
+                <span className="ix-note">{u.open ? t("open") : t("locked")}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
     </section>
   );

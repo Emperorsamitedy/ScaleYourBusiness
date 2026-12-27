@@ -57,7 +57,10 @@ export default async function StartPage() {
   }
   const journey = await journeyFor(access.account_id, access.profile_id);
 
-  const [t, tNav] = await Promise.all([getTranslations("journey"), getTranslations("nav")]);
+  const [t, tDone] = await Promise.all([
+    getTranslations("journey"),
+    getTranslations("intake.done"),
+  ]);
   const next = journey.next;
   const total = JOURNEY_STEPS.length;
   const ways = interviewWays(journey);
@@ -76,14 +79,11 @@ export default async function StartPage() {
   return (
     <main className="screen start" aria-labelledby="gs-title">
       <header className="gs-head">
-        <p className="gs-kick">{t("meta.title")}</p>
         {/* Set up, the heading says so: the work is behind the owner, not ahead. */}
         <h1 className="gs-title" id="gs-title">
           {journey.set_up ? t("titleDone") : t("title")}
         </h1>
-        <p className="gs-lede">
-          {!journey.set_up ? t("lede") : next === null ? t("ledeAll") : t("ledeDone")}
-        </p>
+        {next !== null && <p className="gs-lede">{t(journey.set_up ? "ledeDone" : "lede")}</p>}
         <div className="gs-progress">
           <span
             className="gs-bar"
@@ -100,10 +100,9 @@ export default async function StartPage() {
           <span className="gs-count">{t("progress", { done: journey.done, total })}</span>
         </div>
         {journey.set_up ? (
-          <p className="gs-ready">
-            <span>{t("setUp", { home: tNav("item.home") })}</span>
+          <p className="gs-go">
             <Link className="gs-btn gs-primary" href="/home">
-              {tNav("item.home")}
+              {tDone("home")}
             </Link>
           </p>
         ) : (
@@ -132,21 +131,24 @@ export default async function StartPage() {
                 {i + 1}
               </span>
               <div className="gs-body">
-                <p className="gs-meta">
-                  <span>{t("stepNo", { n: i + 1 })}</span>
+                <div className="gs-row">
+                  <h2 className="gs-name">{t(`step.${step}.title`)}</h2>
                   <span className={`gs-flag is-${status}`}>{t(`status.${status}`)}</span>
-                </p>
-                <h2 className="gs-name">{t(`step.${step}.title`)}</h2>
-                <p className="gs-line">
-                  {step !== "interview" || !journey.interview_started
-                    ? t(`step.${step}.line`)
-                    : journey.core_done && journey.keep_answering !== null
-                      ? t("step.interview.left", {
-                          count: journey.keep_answering,
-                          limit: QUESTIONS_LEFT,
-                        })
-                      : t("step.interview.started")}
-                </p>
+                </div>
+                {/* A finished step is its name and the way to change it; what it was for is behind. */}
+                {(status !== "done" ||
+                  (step === "interview" && journey.keep_answering !== null)) && (
+                  <p className="gs-line">
+                    {step !== "interview" || !journey.interview_started
+                      ? t(`step.${step}.line`)
+                      : journey.core_done && journey.keep_answering !== null
+                        ? t("step.interview.left", {
+                            count: journey.keep_answering,
+                            limit: QUESTIONS_LEFT,
+                          })
+                        : t("step.interview.started")}
+                  </p>
+                )}
                 {status === "done" && (
                   <p className="gs-change">
                     <Link href={CHANGE_HREF[step]}>{t(`change.${step}`)}</Link>
@@ -161,14 +163,11 @@ export default async function StartPage() {
                   <>
                     <p className="gs-acts">
                       {siteFirst && (
-                        <Link className="gs-btn gs-primary" href="/intake/recon">
+                        <Link className="gs-btn" href="/intake/recon">
                           {t("step.interview.withRecon")}
                         </Link>
                       )}
-                      <Link
-                        className={siteFirst ? "gs-btn" : "gs-btn gs-primary"}
-                        href={ways.withLex}
-                      >
+                      <Link className="gs-btn" href={ways.withLex}>
                         {t("step.interview.withLex")}
                       </Link>
                       <Link className="gs-btn" href={ways.withForm}>
@@ -192,10 +191,7 @@ export default async function StartPage() {
                 )}
                 {step !== "language" && step !== "interview" && open && (
                   <p className="gs-acts">
-                    <Link
-                      className={status === "next" ? "gs-btn gs-primary" : "gs-btn"}
-                      href={STEP_HREF[step]}
-                    >
+                    <Link className="gs-btn" href={STEP_HREF[step]}>
                       {t(`step.${step}.open`)}
                     </Link>
                   </p>

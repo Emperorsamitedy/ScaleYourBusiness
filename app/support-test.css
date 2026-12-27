@@ -1,0 +1,27 @@
+/* The page an owner tries the customer chat on (components/support/WidgetTestPage.tsx):
+   the business's name, three things to ask, and the real chat in the corner. */
+.wt-edit {
+  font-size: 14px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wt-lead {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  color: var(--mut);
+}
+.wt-tries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wt-tries li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft, var(--rule));
+  font-size: 14px;
+}
+.wt-tries li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}

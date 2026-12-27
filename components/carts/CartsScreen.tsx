@@ -72,25 +72,24 @@ function useCartsSentences(): CartsSentences {
 function Frame({
   title,
   aside,
-  lede,
+  how,
   children,
 }: {
   title: ReactNode;
   aside?: ReactNode;
-  lede?: ReactNode;
+  /** More for the fold at the foot: how a figure on the screen was worked out. */
+  how?: ReactNode;
   children?: ReactNode;
 }) {
   const { tr } = useCartsWords();
   return (
     <main className="screen ct-screen">
-      <PageHead title={title} aside={aside}>
-        {lede && <p className="ph-lede">{lede}</p>}
-      </PageHead>
-      <ToolIntro tool="carts" />
+      <PageHead title={title} aside={aside} />
       {children}
-      <Fold summary={tr("how")}>
-        <p className="ct-foot">{tr("foot")}</p>
-      </Fold>
+      <ToolIntro tool="carts">
+        {how}
+        <p>{tr("foot")}</p>
+      </ToolIntro>
     </main>
   );
 }
@@ -101,10 +100,7 @@ function ProductsCard({ m, names }: { m: Measured; names: Record<string, string>
   const { tr, locale } = words;
   const bars = valueBars(m.products);
   return (
-    <SheetCard
-      label={tr("products.label", { count: m.current.left })}
-      title={m.products.length > 0 ? undefined : tr("products.titleNone")}
-    >
+    <SheetCard title={tr("products.label", { count: m.current.left })}>
       {m.current.started > 0 && (
         <HBars
           rows={funnelRows(m, words)}
@@ -169,6 +165,9 @@ function ProductsCard({ m, names }: { m: Measured; names: Record<string, string>
           })}
         </p>
       )}
+      <Fold>
+        <p>{windowLine(m, sentences)}</p>
+      </Fold>
     </SheetCard>
   );
 }
@@ -202,7 +201,7 @@ function WinBackCard({
         shoppers: num(m.reach.shoppers, 0, locale),
       })}
       title={range ? tr("winBack.titleRange", { range }) : tr("winBack.titleNone")}
-      meta={rule ? <span className="word boxed">{rule.label}</span> : undefined}
+      meta={range && rule ? tr("winBack.thumb") : undefined}
       foot={
         <span className="ct-foot-row">
           <span>
@@ -216,14 +215,11 @@ function WinBackCard({
                   }))}
             {word && <span className={`word ${word.tone}`}>{word.word}</span>}
           </span>
-          <button
-            type="button"
-            className="act"
-            disabled={busy || block !== null || view.proposal !== null}
-            onClick={onPropose}
-          >
-            {busy ? tr("workingItOut") : tr("winBack.button")}
-          </button>
+          {block === null && view.proposal === null && (
+            <button type="button" className="act solid" disabled={busy} onClick={onPropose}>
+              {busy ? tr("workingItOut") : tr("winBack.button")}
+            </button>
+          )}
         </span>
       }
     >
@@ -247,7 +243,7 @@ function WinBackCard({
           {tr("winBack.nobody", { days: num(t?.window_days ?? 30, 0, locale) })}
         </p>
       )}
-      <Fold summary={tr("how")}>
+      <Fold>
         <ul className="ct-assumed">
           {rule && <li>{rule.statement}</li>}
           <li>{sourcesLine(view, sentences)}</li>
@@ -256,11 +252,6 @@ function WinBackCard({
       {view.proposal?.status === "blocked" && view.proposal.blocked_by_limit && (
         <p className="ct-copy ct-quiet">
           {tr("ruledOut", { rule: view.proposal.blocked_by_limit })}
-        </p>
-      )}
-      {busy && (
-        <p className="ct-copy live">
-          <span className="live-dot" aria-hidden="true" /> {tr("winBack.working")}
         </p>
       )}
       {note && (
@@ -285,16 +276,12 @@ function ConsentCard({ m, view }: { m: Measured; view: CartsScreenView }) {
           <li key={n}>{n}</li>
         ))}
       </ul>
-      {week && <p className="ct-copy ct-quiet">{week}</p>}
-      {checkout.length > 0 ? (
-        <ul className="ct-notes">
-          {checkout.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
-      ) : null}
-      <Fold summary={tr("how")}>
-        <p className="ct-copy ct-quiet">{tr("consent.checkout")}</p>
+      <Fold>
+        {week && <p>{week}</p>}
+        {checkout.map((n) => (
+          <p key={n}>{n}</p>
+        ))}
+        <p>{tr("consent.checkout")}</p>
       </Fold>
     </SheetCard>
   );
@@ -395,7 +382,7 @@ function CartsContext({
             <li>
               <div>
                 <h3>{p("steps.consent.title")}</h3>
-                <p>{p("steps.consent.body", { count: n(c.carts) })}</p>
+                <p>{p("steps.consent.body")}</p>
               </div>
             </li>
           )}
@@ -412,14 +399,6 @@ function CartsContext({
           )}
         </ol>
       </SheetCard>
-      {view.rule_of_thumb && c.orders && (
-        <SheetCard title={p("worth.title")}>
-          <p className="ct-copy">
-            {view.rule_of_thumb.statement}{" "}
-            {p("worth.body", { carts: n(c.carts), low: n(c.orders.low), high: n(c.orders.high) })}
-          </p>
-        </SheetCard>
-      )}
     </>
   );
 }
@@ -429,8 +408,6 @@ export function CartsScreen() {
   const sentences = useCartsSentences();
   const rich = useTranslations("carts");
   const plainTr = useTr("carts.plain").tr;
-  const ctxTitle = (v: Record<string, string | number>) => plainTr("title", v);
-  const ctxLede = (key: string, v: Record<string, string | number>) => plainTr(key, v);
   const [view, setView] = useState<CartsScreenView | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -500,7 +477,18 @@ export function CartsScreen() {
   if (failed) {
     return (
       <Frame title={tr("failedTitle")}>
-        <p className="ct-wait">{tr("failedBody")}</p>
+        <p className="ct-wait">
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              setFailed(null);
+              void load();
+            }}
+          >
+            {tr("again")}
+          </button>
+        </p>
       </Frame>
     );
   }
@@ -516,31 +504,28 @@ export function CartsScreen() {
   }
 
   const m = view.measure;
-  const aside = (
-    <>
-      {(view.sources ?? []).map((s) => s.label).join(" · ")} ·{" "}
-      {m?.status === "measured" ? tr("measured") : tr("notYet")}
-    </>
-  );
+  const aside = (view.sources ?? []).map((s) => s.label).join(" · ");
 
   const ctx = cartsContext(view);
   if (ctx) {
-    const day = readDay(ctx.read_at, locale);
+    const n = (x: number) => num(x, 0, locale);
     return (
       <Frame
-        title={ctxTitle({ count: ctx.carts })}
-        lede={ctxLede(
-          ctx.shopperBlocked && ctx.noConsent
-            ? "lede.neither"
-            : ctx.shopperBlocked
-              ? "lede.noShopper"
-              : "lede.noConsent",
-          {
-            day,
-            count: ctx.carts,
-            source: (view.sources ?? []).map((x) => x.label).join(", "),
-          },
-        )}
+        title={plainTr("title", { count: ctx.carts })}
+        aside={aside}
+        how={
+          view.rule_of_thumb &&
+          ctx.orders && (
+            <p>
+              {view.rule_of_thumb.statement}{" "}
+              {plainTr("worth.body", {
+                carts: n(ctx.carts),
+                low: n(ctx.orders.low),
+                high: n(ctx.orders.high),
+              })}
+            </p>
+          )
+        }
       >
         <CartsContext view={view} c={ctx} />
       </Frame>
@@ -552,7 +537,7 @@ export function CartsScreen() {
       <Frame title={cartsHeadline(view, sentences)} aside={aside}>
         <SheetCard title={refusalTitle(m, tr)}>
           <p className="ct-copy">{m?.reason ?? tr("refusal.noneRead")}</p>
-          <Fold summary={tr("why")}>
+          <Fold label="why">
             {m?.basis === "stale" || m?.basis === "too_many" ? null : (
               <p className="ct-copy ct-quiet">
                 {tr("refusal.rule", {
@@ -571,12 +556,11 @@ export function CartsScreen() {
 
   return (
     <Frame title={cartsHeadline(view, sentences)} aside={aside}>
-      <p className="ct-line">{windowLine(m, sentences)}</p>
-      <ProductsCard m={m} names={view.product_names ?? {}} />
       <div className="ct-grid">
         <WinBackCard view={view} m={m} busy={busy} note={note} onPropose={() => void propose()} />
         <ConsentCard m={m} view={view} />
       </div>
+      <ProductsCard m={m} names={view.product_names ?? {}} />
     </Frame>
   );
 }

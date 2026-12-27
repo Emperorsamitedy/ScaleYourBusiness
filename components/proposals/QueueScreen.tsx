@@ -36,8 +36,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EmergencyStop } from "../execution/EmergencyStop";
+import { moneyText } from "../sheet/num";
 import { RangeBar } from "../sheet/RangeBar";
-import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -88,9 +88,6 @@ import {
   ChangeSize,
   DecisionTree,
   EvidenceRing,
-  MastRing,
-  Reactor,
-  RingKey,
   RollbackBars,
   ValueBar,
   WayBack,
@@ -298,6 +295,10 @@ function effectOf(p: Proposal) {
   return effectRange(p.scenario.downside_case, p.scenario.upside_case);
 }
 
+/** "OBSERVED" → "Observed": how a figure is known, as a word and not a code. */
+const sentenceCase = (word: string, locale: string) =>
+  word.slice(0, 1) + word.slice(1).toLocaleLowerCase(locale);
+
 export function QueueScreen() {
   const t = useTranslations("proposals");
   const { tr, locale } = useTr("proposals");
@@ -307,7 +308,7 @@ export function QueueScreen() {
   const moduleWord = (m: string) => t("module", { module: m });
   const evidenceBasis = (b: string) =>
     (BASES as readonly string[]).includes(b)
-      ? basisName(b as Basis, st)
+      ? sentenceCase(basisName(b as Basis, st), locale)
       : t("evidence.notRecorded");
   const narrow = useNarrow();
   // Idea 52: a viewer reads the queue; deciding is an owner's or a manager's.
@@ -628,16 +629,10 @@ export function QueueScreen() {
     ...q.decided.filter((p) => !stamps[p.id] && !(p.decided_at && isSameDay(p.decided_at, now))),
     ...q.expired,
   ];
-  // The side ring: the queue's mix, counted from the same lists the side prints.
-  const ringSlices: RingSlice[] = [
-    { key: "needs", label: t("chart.queue.needs"), count: pendingIds.length, color: "#cdeeff" },
-    { key: "today", label: t("chart.queue.today"), count: decidedToday.length, color: "#ff9d92" },
-    { key: "held", label: t("chart.queue.held"), count: q.blocked.length, color: "#e2b26b" },
-    { key: "earlier", label: t("chart.queue.earlier"), count: earlier.length, color: "#4fa08a" },
-  ];
-  const ringTotal = ringSlices.reduce((a, s) => a + s.count, 0);
   // Never a decision yet: the list beside the page would hold only its heading.
-  const sideEmpty = ringTotal === 0 && listed.length === 0;
+  const sideEmpty =
+    pendingIds.length + decidedToday.length + q.blocked.length + earlier.length + listed.length ===
+    0;
   // The value bars share one scale, and only when every money range is in one currency.
   const waitingRanges = q.pending.flatMap((p) => {
     const r = effectOf(p);
@@ -708,8 +703,7 @@ export function QueueScreen() {
           disabled={busy || !mayDecide || reason.trim() === ""}
           onClick={() => (key === BULK ? declineFor(BULK, [...picked]) : declineFor(key, [key]))}
         >
-          {count > 1 ? t("reason.recordAll", { count }) : t("reason.record")}{" "}
-          <span aria-hidden="true">→</span>
+          {count > 1 ? t("reason.recordAll", { count }) : t("reason.record")}
         </button>
       </div>
     );
@@ -744,7 +738,7 @@ export function QueueScreen() {
           disabled={busy || !mayDecide || words.trim() === ""}
           onClick={() => changesFor(id)}
         >
-          {t("changes.record")} <span aria-hidden="true">→</span>
+          {t("changes.record")}
         </button>
       </div>
     );
@@ -808,10 +802,7 @@ export function QueueScreen() {
               <td className={readsAsWords(l.before) ? "q-before q-words" : "q-before"}>
                 {l.before}
               </td>
-              <td className={readsAsWords(l.after) ? "q-after q-words" : "q-after"}>
-                <span aria-hidden="true">→ </span>
-                {l.after}
-              </td>
+              <td className={readsAsWords(l.after) ? "q-after q-words" : "q-after"}>{l.after}</td>
             </tr>
           ))}
         </tbody>
@@ -922,13 +913,40 @@ export function QueueScreen() {
     );
   };
 
-  const evidenceBlock = (p: Proposal, charts = false) => {
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+  const disagreementsOf = (p: Proposal) => {
     const keys = new Set(
       p.scenario.assumptions.flatMap((a) => (a.source_field ? [a.source_field] : [])),
     );
-    const disagree = (q.disagreements ?? []).filter((d) => d.field_keys.some((k) => keys.has(k)));
+    return (q.disagreements ?? []).filter((d) => d.field_keys.some((k) => keys.has(k)));
+  };
+
+  /** What the owner must weigh before answering: never folded away. */
+  const cautions = (p: Proposal) => {
     const manual = p.action.detail?.manual_limits ?? [];
+    return (
+      <>
+        {disagreementsOf(p).map((d) => (
+          <p key={d.finding_id} className="q-disagree">
+            <span className="q-disagree-word">
+              {t("evidence.disagree", { count: d.field_keys.length })}
+            </span>{" "}
+            {d.message}
+          </p>
+        ))}
+        {manual.length > 0 && (
+          <p className="q-manual">
+            {t("evidence.manual", {
+              // The sentence closes after the quotation: the limit's own full stop would double it.
+              limits: manual.map((l) => l.trim().replace(/[.。]$/, "")).join("” · “"),
+            })}
+          </p>
+        )}
+      </>
+    );
+  };
+
+  const evidenceBlock = (p: Proposal) => {
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
     return (
       <>
         {lines.length === 0 ? (
@@ -948,50 +966,39 @@ export function QueueScreen() {
             ))}
           </ul>
         )}
-        {disagree.map((d) => (
-          <p key={d.finding_id} className="q-disagree">
-            <span className="q-disagree-word">
-              {t("evidence.disagree", { count: d.field_keys.length })}
-            </span>{" "}
-            {d.message}
-          </p>
-        ))}
         <p className="q-breakeven">
           <span className="q-mono-label">{t("evidence.breakEven")}</span>{" "}
           {p.scenario.breakeven_condition}
         </p>
-        {manual.length > 0 && (
-          <p className="q-manual">
-            {t("evidence.manual", {
-              // The sentence closes after the quotation: the limit's own full stop would double it.
-              limits: manual.map((l) => l.trim().replace(/[.。]$/, "")).join("” · “"),
-            })}
-          </p>
-        )}
-        {charts && (
-          <div className="q-fig-duo">
-            {lines.length > 0 && (
-              <EvidenceRing
-                slices={basisCounts(BASES, lines).map((c): RingSlice => ({
-                  key: c.basis,
-                  label: evidenceBasis(c.basis),
-                  count: c.count,
-                  color: BASIS_COLOR[c.basis] ?? "#7a8a83",
-                }))}
-                tr={tr}
-                locale={locale}
-              />
-            )}
-            <DecisionTree
-              facts={lines.map((l) => ({ basisLabel: evidenceBasis(l.basis) }))}
-              rules={manual.length}
-              disagreements={disagree.length}
-              tr={tr}
-              locale={locale}
-            />
-          </div>
-        )}
       </>
+    );
+  };
+
+  /** What it rests on and how it was built, drawn: beside the words, never instead of them. */
+  const evidenceCharts = (p: Proposal) => {
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    return (
+      <div className="q-fig-duo">
+        {lines.length > 0 && (
+          <EvidenceRing
+            slices={basisCounts(BASES, lines).map((c): RingSlice => ({
+              key: c.basis,
+              label: evidenceBasis(c.basis),
+              count: c.count,
+              color: BASIS_COLOR[c.basis] ?? "#7a8a83",
+            }))}
+            tr={tr}
+            locale={locale}
+          />
+        )}
+        <DecisionTree
+          facts={lines.map((l) => ({ basisLabel: evidenceBasis(l.basis) }))}
+          rules={p.action.detail?.manual_limits?.length ?? 0}
+          disagreements={disagreementsOf(p).length}
+          tr={tr}
+          locale={locale}
+        />
+      </div>
     );
   };
 
@@ -1007,20 +1014,6 @@ export function QueueScreen() {
         </span>
       </div>
       <div className="q-mast-right">
-        {stats && (
-          <span className="q-mast-stats">
-            <MastRing
-              approved={stats.approved}
-              decided={stats.decided}
-              label={t("chart.mast", { approved: stats.approved, decided: stats.decided })}
-            />
-            {t("stats", {
-              median: durationWord(stats.medianMs, qw),
-              approved: stats.approved,
-              decided: stats.decided,
-            })}
-          </span>
-        )}
         <EmergencyStop variant="masthead" onState={onHaltState} />
       </div>
     </header>
@@ -1046,7 +1039,7 @@ export function QueueScreen() {
       title={role.why("proposals.generate") ?? undefined}
       onClick={() => void generate()}
     >
-      {t("empty.check")} <span aria-hidden="true">→</span>
+      {t("empty.check")}
     </button>
   );
   // No decision waits. If something else does, the page is headed by that and
@@ -1136,7 +1129,6 @@ export function QueueScreen() {
         <section className="q-msec">
           <h3 className="q-mlabel">{t("m.changes")}</h3>
           {changeBlock(p, true)}
-          {sizeCharts(p)}
           {adBlock(p)}
         </section>
         <section className="q-msec">
@@ -1144,7 +1136,7 @@ export function QueueScreen() {
             {range ? t("m.expectedSpan", { span: effectSpan(p.action, qw) }) : t("m.expected")}
           </h3>
           {effectBlock(p, true)}
-          {rollbackChart(p)}
+          {cautions(p)}
         </section>
         <section className="q-msec">
           <div className="q-rev-row">
@@ -1153,7 +1145,6 @@ export function QueueScreen() {
             </span>
             <span className="q-rev-note">{rev.note}</span>
           </div>
-          {wayBack(p, rev.reversible)}
           <button
             type="button"
             className="q-evtoggle"
@@ -1161,25 +1152,28 @@ export function QueueScreen() {
             aria-controls={`ev-${p.id}`}
             onClick={() => setEvidenceOpen((cur) => ({ ...cur, [p.id]: !shown }))}
           >
-            {t("m.evidence", { count: lines.length })}{" "}
-            <span aria-hidden="true">{shown ? "↑" : "→"}</span>
+            {t("m.evidence", { count: lines.length })}
           </button>
           {shown && (
             <div id={`ev-${p.id}`} className="q-mev">
-              {evidenceBlock(p, true)}
+              {evidenceBlock(p)}
+              {sizeCharts(p)}
+              {evidenceCharts(p)}
+              {rollbackChart(p)}
+              {wayBack(p, rev.reversible)}
             </div>
           )}
         </section>
         <section className="q-mdecide" aria-label={t("decide.label")}>
-          <button
-            type="button"
-            className="q-btn q-primary"
-            disabled={busy || !mayDecide}
-            onClick={() => approveFor(p)}
-          >
-            <span>{consequence(p.action, tr, locale)}</span> <span aria-hidden="true">→</span>
-          </button>
           <div className="q-mpair">
+            <button
+              type="button"
+              className="q-btn"
+              disabled={busy || !mayDecide}
+              onClick={() => approveFor(p)}
+            >
+              {consequence(p.action, tr, locale)}
+            </button>
             <button
               type="button"
               className="q-btn"
@@ -1188,23 +1182,22 @@ export function QueueScreen() {
             >
               {t("decide.decline")}
             </button>
+          </div>
+          <div className="q-mrest">
             <button
               type="button"
-              className="q-btn"
-              disabled={busy || pendingIds.length < 2}
-              onClick={later}
+              className="q-quiet"
+              disabled={busy || !mayDecide}
+              onClick={() => changesFor(p.id)}
             >
-              {t("m.later")}
+              {t("m.changesInstead")}
             </button>
+            {pendingIds.length > 1 && (
+              <button type="button" className="q-quiet" disabled={busy} onClick={later}>
+                {t("m.later")}
+              </button>
+            )}
           </div>
-          <button
-            type="button"
-            className="q-quiet"
-            disabled={busy || !mayDecide}
-            onClick={() => changesFor(p.id)}
-          >
-            {t("m.changesInstead")}
-          </button>
           {panels[p.id] === "decline" && reasonBox(p.id, 1)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
@@ -1274,6 +1267,8 @@ export function QueueScreen() {
 
   const sheet = (p: Proposal) => {
     const rev = reversibilityLabel(p.reversibility, p.action.detail, tr);
+    // What can't be fully undone is read before the yes, never folded away.
+    const noteFirst = rev.note !== "" && (!rev.reversible || p.reversibility?.level !== "easy");
     const titleId = `t-${p.id}`;
     const origin = originWord(p.originating_finding, tr);
     const range = effectOf(p);
@@ -1297,46 +1292,36 @@ export function QueueScreen() {
             {p.action.summary}
           </h1>
           <p className="q-deadline">
-            {t("sheet.deadline", { day: dayWord(p.expires_at, undefined, locale) })}
+            {t("sheet.deadline", { day: dayWord(p.expires_at, undefined, locale) })}{" "}
+            <span className={rev.reversible ? undefined : "q-irrev-word"}>{rev.word}</span>
           </p>
         </header>
 
         <section className="q-sec" aria-labelledby={`s1-${p.id}`}>
           <h2 className="q-h" id={`s1-${p.id}`}>
-            {t("sheet.s1", { n: 1 })}
+            {t("sheet.s1")}
           </h2>
           {changeBlock(p, false)}
-          {sizeCharts(p)}
-          {adBlock(p)}
           {p.action.detail?.rationale && <p className="q-prose">{p.action.detail.rationale}</p>}
+          {adBlock(p)}
         </section>
 
         <section className="q-sec" aria-labelledby={`s2-${p.id}`}>
           <h2 className="q-h" id={`s2-${p.id}`}>
-            {range
-              ? t("sheet.s2Span", { n: 2, span: effectSpan(p.action, qw) })
-              : t("sheet.s2", { n: 2 })}
+            {range ? t("sheet.s2Span", { span: effectSpan(p.action, qw) }) : t("sheet.s2")}
           </h2>
           {effectBlock(p, false)}
-          {rollbackChart(p)}
         </section>
 
         <section className="q-sec" aria-labelledby={`s3-${p.id}`}>
           <h2 className="q-h" id={`s3-${p.id}`}>
-            {t("sheet.s3", { n: 3 })}
+            {t("sheet.s3")}
           </h2>
-          {evidenceBlock(p, true)}
-        </section>
-
-        <section className="q-sec q-sec-rev" aria-labelledby={`s4-${p.id}`}>
-          <h2 className="q-h" id={`s4-${p.id}`}>
-            {t("sheet.s4", { n: 4 })}
-          </h2>
-          <span className={`word boxed q-revword${rev.reversible ? "" : " q-irrev"}`}>
-            {rev.word}
-          </span>
-          <p className="q-rev-note">{rev.note}</p>
-          {wayBack(p, rev.reversible)}
+          {evidenceBlock(p)}
+          {cautions(p)}
+          {noteFirst && (
+            <p className={rev.reversible ? "q-rev-note" : "q-rev-note q-irrev-word"}>{rev.note}</p>
+          )}
         </section>
 
         <section className="q-decide" aria-label={t("decide.label")}>
@@ -1406,6 +1391,17 @@ export function QueueScreen() {
               {decideWhy}
             </p>
           )}
+        </section>
+
+        <section className="q-sec q-sec-more">
+          <Fold summary={t("details")}>
+            {sizeCharts(p)}
+            {evidenceCharts(p)}
+            <h2 className="q-h">{t("sheet.s4")}</h2>
+            {!noteFirst && rev.note && <p className="q-rev-note">{rev.note}</p>}
+            {rollbackChart(p)}
+            {wayBack(p, rev.reversible)}
+          </Fold>
         </section>
       </article>
     );
@@ -1495,21 +1491,6 @@ export function QueueScreen() {
             </h2>
             {pendingIds.length > 1 && <span className="q-side-keys sr-only">{t("side.keys")}</span>}
           </div>
-          {ringTotal > 0 && (
-            <div className="q-side-ring">
-              <Reactor
-                slices={ringSlices}
-                center={num(ringTotal, 0, locale)}
-                label={t("chart.queue.aria", {
-                  needs: ringSlices[0]?.count ?? 0,
-                  today: ringSlices[1]?.count ?? 0,
-                  held: ringSlices[2]?.count ?? 0,
-                  earlier: ringSlices[3]?.count ?? 0,
-                })}
-              />
-              <RingKey slices={ringSlices} locale={locale} />
-            </div>
-          )}
           {listed.length > 0 && (
             <ol className="q-items">
               {listed.map((p) => {
@@ -1566,20 +1547,14 @@ export function QueueScreen() {
                           : ""}
                         {shortReversibility(p.reversibility, tr)}
                       </span>
-                      {valueTop !== undefined && (
+                      {valueTop !== undefined && range && (
                         <ValueBar
-                          low={range ? range.low.amount_minor : null}
-                          high={range ? range.high.amount_minor : null}
+                          low={range.low.amount_minor}
+                          high={range.high.amount_minor}
                           top={valueTop}
-                          label={
-                            range
-                              ? t("side.perMonth", {
-                                  range: rangeWords(range, locale),
-                                })
-                              : t("chart.value.none")
-                          }
+                          label={t("side.perMonth", { range: rangeWords(range, locale) })}
                           caption={
-                            range && valueTop !== null && valueCurrency
+                            valueTop !== null && valueCurrency
                               ? t("chart.value.scale", {
                                   top: moneyText(valueTop, valueCurrency, locale),
                                 })
@@ -1621,10 +1596,19 @@ export function QueueScreen() {
           {heldBack}
 
           {earlier.length > 0 && (
-            <section className="q-side-sec" aria-labelledby="q-earlier">
-              <h2 className="q-side-label" id="q-earlier">
+            <details className="q-side-sec q-side-earlier">
+              <summary className="q-side-label">
                 {t("side.earlier", { count: earlier.length })}
-              </h2>
+              </summary>
+              {stats && (
+                <p className="q-side-note">
+                  {t("stats", {
+                    median: durationWord(stats.medianMs, qw),
+                    approved: stats.approved,
+                    decided: stats.decided,
+                  })}
+                </p>
+              )}
               <ul className="q-side-list">
                 {earlier.map((p) => (
                   <li key={p.id}>
@@ -1656,7 +1640,7 @@ export function QueueScreen() {
                   </li>
                 ))}
               </ul>
-            </section>
+            </details>
           )}
 
           {pendingIds.length > 1 && (

@@ -1,6 +1,6 @@
 // /pricing — the tiers (v1 spec §8.3): prices from the price book for the
-// reader's market, monthly or yearly at a fifth off, the ladder step each
-// reaches, and the guarantee said plainly as Autonomous-only (§8.4).
+// reader's market, what each one does in short comparable lines, one button
+// a plan, and the terms once underneath: the guarantee is Autonomous-only (§8.4).
 //
 // On the entrance's look since 2026-11-20 (app/auth-v2.css): the wordmark,
 // the plans side by side on rounded cards, one solid button each. It had
@@ -9,6 +9,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { BillingButton } from "../../components/billing/BillingButton";
 import { Logo } from "../../components/brand/Mark";
 import { resolveAccess } from "../../lib/auth/access";
@@ -25,9 +26,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
+/** What each plan adds, in the order the reader compares them. */
+const PLAN: Record<string, { role: string; includes?: "watch" | "act"; lines: string[] }> = {
+  watch: {
+    role: "roleWatch",
+    lines: ["lineNumbers", "lineDiagnosis", "lineCompare", "lineStatement"],
+  },
+  act: { role: "roleAct", includes: "watch", lines: ["linePosts", "lineSite", "lineStock"] },
+  autonomous: {
+    role: "roleAutonomous",
+    includes: "act",
+    lines: ["lineLimits", "lineAds", "lineGuarantee"],
+  },
+};
+
 export default async function PricingPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "pricing");
+  const t = await getTranslations("pricing");
   const access = await resolveAccess();
   const raw = access ? await readCurrentField<string>(access.profile_id, "legal.country") : null;
   const country = (typeof raw?.value === "string" && countryCode(raw.value)) || "*";
@@ -36,82 +52,119 @@ export default async function PricingPage() {
     presentMoney({ amount_minor, currency }, locale, { whole: true });
   const words = { failed: tr("failed"), notArmed: tr("notArmed") };
   const plans = prices.filter((p) => p.tier !== "extra_business");
-  const extra = prices.filter((p) => p.tier === "extra_business");
+  const extra = prices.find((p) => p.tier === "extra_business");
+  const first = plans[0];
+  const plain = (chunks: React.ReactNode) => <>{chunks}</>;
   return (
     <div className="ax ax-signin ax-pricing">
-      <Link href="/" className="ax-logo">
-        <Logo onDark />
-      </Link>
+      <header className="ax-pricing-bar">
+        <Link href="/" className="ax-logo">
+          <Logo onDark />
+        </Link>
+        {!access && <Link href="/login">{tr("signIn")}</Link>}
+      </header>
       <main className="ax-pricing-main">
-        <header className="ax-pricing-head">
-          <p className="ax-kicker">{tr("kicker")}</p>
-          <h1 className="ax-title ax-title-lg">{tr("title")}</h1>
+        <div className="ax-pricing-head">
+          <h1 className="ax-title">
+            {first
+              ? tr("title", {
+                  amount: money(first.monthly_minor, first.currency),
+                })
+              : tr("meta.title")}
+          </h1>
           <p className="ax-copy">{tr("intro")}</p>
-          <p className="ax-copy">{tr("credit")}</p>
-        </header>
-        <div className="ax-plans">
-          {plans.map((p) => (
-            <section key={p.tier} className="ax-plan" aria-labelledby={`plan-${p.tier}`}>
-              <h2 className="ax-plan-name" id={`plan-${p.tier}`}>
-                {tr(`tier.${p.tier}`)}
-              </h2>
-              <p className="ax-plan-price">
-                {tr("perMonth", { amount: money(p.monthly_minor, p.currency) })}
-              </p>
-              <p className="ax-note">
-                {tr("interval.year")}:{" "}
-                {tr("perYear", { amount: money(p.yearly_minor, p.currency) })}
-              </p>
-              <p className="ax-copy">{tr(`what.${p.tier}`)}</p>
-              {p.ceiling !== null && (
-                <p className="ax-copy">{tr("ceiling", { station: String(p.ceiling) })}</p>
-              )}
-              <p className="ax-note">{p.guarantee ? tr("guarantee") : tr("noGuarantee")}</p>
-              <div className="ax-plan-acts">
-                {access ? (
-                  <>
-                    <BillingButton
-                      action="subscribe"
-                      extra={{ tier: p.tier, interval: "month" }}
-                      label={`${tr("choose", { tier: tr(`tier.${p.tier}`) })} · ${tr("interval.month")}`}
-                      words={words}
-                      className="ax-btn ax-primary"
-                    />
-                    <BillingButton
-                      action="subscribe"
-                      extra={{ tier: p.tier, interval: "year" }}
-                      label={`${tr("choose", { tier: tr(`tier.${p.tier}`) })} · ${tr("interval.year")}`}
-                      words={words}
-                      className="ax-btn ax-door"
-                    />
-                  </>
-                ) : (
-                  <Link className="ax-btn ax-door" href="/login">
-                    {tr("signIn")}
-                  </Link>
-                )}
-              </div>
-            </section>
-          ))}
         </div>
-        {extra.map((p) => (
-          <section
-            key={p.tier}
-            className="ax-plan ax-plan-extra"
-            aria-labelledby={`plan-${p.tier}`}
-          >
-            <h2 className="ax-plan-name" id={`plan-${p.tier}`}>
-              {tr(`tier.${p.tier}`)}
-            </h2>
-            <p className="ax-plan-price">
-              {tr("perMonth", { amount: money(p.monthly_minor, p.currency) })}
-            </p>
-            <p className="ax-note">
-              {tr("interval.year")}: {tr("perYear", { amount: money(p.yearly_minor, p.currency) })}
-            </p>
-            <p className="ax-copy">{tr(`what.${p.tier}`)}</p>
-          </section>
-        ))}
+        <div className="ax-plans">
+          {plans.map((p) => {
+            const plan = PLAN[p.tier];
+            // One filled button on the page: the plan in the middle.
+            const main = p.tier === "act";
+            return (
+              <section key={p.tier} className="ax-plan" aria-labelledby={`plan-${p.tier}`}>
+                <h2 className="ax-plan-name" id={`plan-${p.tier}`}>
+                  {tr(`tier.${p.tier}`)}
+                </h2>
+                {plan && <p className="ax-plan-role">{tr(plan.role)}</p>}
+                <p className="ax-plan-price">
+                  {t.rich("perMonth", {
+                    amount: money(p.monthly_minor, p.currency),
+                    fig: (c) => <b>{c}</b>,
+                  })}
+                </p>
+                <p className="ax-note">
+                  {tr("perYear", { amount: money(p.yearly_minor, p.currency) })}
+                </p>
+                <div className="ax-plan-acts">
+                  {access ? (
+                    <>
+                      <BillingButton
+                        action="subscribe"
+                        extra={{ tier: p.tier, interval: "month" }}
+                        label={tr("choose", { tier: tr(`tier.${p.tier}`) })}
+                        words={words}
+                        className={main ? "ax-btn ax-primary" : "ax-btn ax-door"}
+                      />
+                      <BillingButton
+                        action="subscribe"
+                        extra={{ tier: p.tier, interval: "year" }}
+                        label={tr("chooseYear")}
+                        words={words}
+                        className="ax-textbtn"
+                      />
+                    </>
+                  ) : (
+                    <Link className={main ? "ax-btn ax-primary" : "ax-btn ax-door"} href="/signup">
+                      {tr("toStart", { tier: tr(`tier.${p.tier}`) })}
+                    </Link>
+                  )}
+                </div>
+                {plan && (
+                  <ul className="ax-plan-lines">
+                    {plan.includes && (
+                      <li className="is-all">
+                        {tr("everything", { tier: tr(`tier.${plan.includes}`) })}
+                      </li>
+                    )}
+                    {plan.lines.map((l) => (
+                      <li key={l}>{tr(l)}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+        </div>
+        <dl className="ax-plan ax-terms">
+          {plans.some((p) => p.guarantee) && (
+            <div>
+              <dt>{tr("guaranteeName", { tier: tr("tier.autonomous") })}</dt>
+              <dd>{tr("guarantee")}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{tr("shadowName")}</dt>
+            <dd>{tr("shadow")}</dd>
+          </div>
+          {extra && (
+            <div>
+              <dt>{tr("tier.extra_business")}</dt>
+              <dd>
+                {t.rich("perMonth", {
+                  amount: money(extra.monthly_minor, extra.currency),
+                  fig: plain,
+                })}
+                {" · "}
+                {tr("perYear", { amount: money(extra.yearly_minor, extra.currency) })}
+                {". "}
+                {tr("what.extra_business")}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>{tr("creditName")}</dt>
+            <dd>{tr("credit")}</dd>
+          </div>
+        </dl>
         <p className="ax-switch">
           <Link href="/check">{tr("free")}</Link>
         </p>

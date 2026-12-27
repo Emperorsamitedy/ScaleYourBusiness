@@ -125,7 +125,7 @@ describe("the landing's English is lib/marketing's own words", () => {
     expect(landing("faq.sizeA", { low: sizeUsd(10_000, "en"), high: sizeUsd(50_000, "en") })).toBe(
       "Built for businesses doing about $10k–$50k a month. Too small to read? We tell you before you pay.",
     );
-    expect(walk("s5.stamp", { time: stampTime("en") })).toBe("APPROVED · runs 15:00");
+    expect(walk("s5.stamp", { time: stampTime("en") })).toBe("Approved · runs 15:00");
     expect(walk("s1.connected", { months: 12 })).toBe("Connected · reading 12 months");
     expect(walk("s5.expectedRange", { low: "€780", high: "€1,420" })).toBe("+€780–€1,420 / mo");
     expect(walk("s6.keyLegend", { key: walk("s6.key") })).toBe("A = approved");

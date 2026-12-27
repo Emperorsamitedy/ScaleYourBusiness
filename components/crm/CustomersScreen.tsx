@@ -22,7 +22,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "../../app/customers.css";
-import { SegBar } from "../charts/Viz";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { ToolIntro } from "../grow/ToolIntro";
@@ -36,7 +35,6 @@ import type { CampaignView } from "./CampaignCard";
 import { CampaignCard } from "./CampaignCard";
 import {
   LIFECYCLE_ORDER,
-  LIFECYCLE_TONE,
   LIFECYCLE_WORD,
   type Lifecycle,
   customersHeadline,
@@ -310,16 +308,10 @@ export function CustomersScreen() {
   const who = (c: Contact) => c.name ?? maskEmail(c.email, tr);
 
   const tab: CuTab = picked ?? (s.contacts.length === 0 ? "import" : "list");
-  const stages = LIFECYCLE_ORDER.filter((l) => s.lifecycle[l] > 0);
-  const pickStage = (key: string) => {
-    const l = stages.find((x) => x === key);
-    if (l) setState({ ...s, filter: s.filter === l ? "all" : l, shown: FIRST });
-  };
 
   return (
     <main className="screen cu-screen">
       <PageHead title={customersHeadline(s.contacts.length, s.lifecycle.lapsed, tr)} />
-      <ToolIntro tool="customers" />
 
       {s.notice && (
         <p className="cu-notice" aria-live="polite">
@@ -344,33 +336,16 @@ export function CustomersScreen() {
         <div className="cu-grid">
           <section className="cs cu-list" aria-label={tr("list.label")}>
             <div className="cu-find">
-              <label className="cs-label" htmlFor="cu-q">
-                {tr("list.find")}
-              </label>
               <input
                 id="cu-q"
                 className="cu-search"
+                aria-label={tr("list.find")}
                 type="search"
                 placeholder={tr("list.search")}
                 autoComplete="off"
                 value={s.query}
                 onChange={(e) => setState({ ...s, query: e.target.value, shown: FIRST })}
               />
-              {stages.length > 0 && (
-                <SegBar
-                  bare
-                  segs={stages.map((l) => ({
-                    key: l,
-                    label: lifecycleWord(l, tr),
-                    value: s.lifecycle[l],
-                    display: num(s.lifecycle[l], 0, locale),
-                    tone: LIFECYCLE_TONE[l],
-                  }))}
-                  label={customersHeadline(s.contacts.length, s.lifecycle.lapsed, tr)}
-                  active={s.filter === "all" ? null : s.filter}
-                  onPick={pickStage}
-                />
-              )}
               <div className="cu-filters" role="group" aria-label={tr("list.filters")}>
                 <button
                   type="button"
@@ -444,7 +419,7 @@ export function CustomersScreen() {
                             {lastOrder(c.last_purchase_at, locale)}
                           </td>
                           <td data-label={tr("list.pattern")}>
-                            <span className={`word boxed ${w.tone}`}>
+                            <span className={`word ${w.tone}`}>
                               {lifecycleWord(c.lifecycle, tr)}
                             </span>
                           </td>
@@ -490,7 +465,6 @@ export function CustomersScreen() {
               aria-live="polite"
             >
               <header className="cu-rec-head">
-                <p className="cs-label">{tr("record.label")}</p>
                 <h2 className="cs-title" id="cu-record-name">
                   {open.name ?? tr("record.noName")}
                 </h2>
@@ -513,7 +487,6 @@ export function CustomersScreen() {
                 </div>
               </dl>
               <div className="cu-rec-block">
-                <p className="cs-label">{tr("record.onRecord")}</p>
                 <ul className="cu-facts">
                   <li>{tr("record.consent", { consent: tr(`consent.${open.consent_status}`) })}</li>
                   <li>{tr("record.pattern", { pattern: lifecycleWord(open.lifecycle, tr) })}</li>
@@ -526,19 +499,18 @@ export function CustomersScreen() {
                     </li>
                   )}
                 </ul>
-                <p className="cu-rec-note">{tr("record.note")}</p>
+                <Fold>
+                  <p>{tr("record.note")}</p>
+                </Fold>
               </div>
               <div className="cu-rec-block cu-erase">
-                <p className="cu-erase-title">{tr("erase.title")}</p>
-                <Fold>
-                  <p>{tr("erase.copy")}</p>
-                </Fold>
                 {s.confirmErase === open.id ? (
                   <div className="cu-erase-confirm">
                     <p className="cu-erase-copy">
                       <span className="word alarm">{tr("erase.irreversible")}</span>{" "}
                       {tr("erase.cannotUndo")}
                     </p>
+                    <p>{tr("erase.copy")}</p>
                     <button
                       type="button"
                       className="next cu-wide"
@@ -547,7 +519,7 @@ export function CustomersScreen() {
                         void act({ action: "erase", contact_id: open.id }, () => tr("erase.done"))
                       }
                     >
-                      {tr("erase.confirm")} <span aria-hidden="true">→</span>
+                      {tr("erase.confirm")}
                     </button>
                     <button
                       type="button"
@@ -560,14 +532,13 @@ export function CustomersScreen() {
                 ) : (
                   <button
                     type="button"
-                    className="prop-btn cu-wide"
+                    className="prop-btn quiet"
                     disabled={s.busy}
                     onClick={() => setState({ ...s, confirmErase: open.id })}
                   >
                     {open.name
                       ? tr("erase.button", { name: open.name })
-                      : tr("erase.buttonUnnamed")}{" "}
-                    <span aria-hidden="true">→</span>
+                      : tr("erase.buttonUnnamed")}
                   </button>
                 )}
               </div>
@@ -578,7 +549,7 @@ export function CustomersScreen() {
 
       <TabPanel id="cu" tab="segments" open={tab === "segments"} keep>
         <div className="cu-lower">
-          <SheetCard label={tr("segments.label")} title={tr("segments.title")}>
+          <SheetCard title={tr("segments.title")}>
             <p className="cu-posture">
               {tr(`posture.${s.posture}`, { question: CONSENT_QUESTION })}
             </p>
@@ -662,11 +633,7 @@ export function CustomersScreen() {
             </div>
           </SheetCard>
           {(s.campaigns ?? []).length > 0 && (
-            <SheetCard
-              label={tr("campaigns.label")}
-              title={tr("campaigns.title")}
-              className="cu-campaigns"
-            >
+            <SheetCard title={tr("campaigns.title")} className="cu-campaigns">
               {(s.campaigns ?? []).map((c) => (
                 <CampaignCard
                   key={c.proposal_id}
@@ -683,7 +650,7 @@ export function CustomersScreen() {
 
       <TabPanel id="cu" tab="import" open={tab === "import"} keep>
         <div className="cu-import">
-          <SheetCard label={tr("import.label")} title={tr("import.title")}>
+          <SheetCard title={tr("import.title")}>
             <Fold className="cu-fold">
               <p>{tr("import.prose")}</p>
             </Fold>
@@ -755,7 +722,7 @@ export function CustomersScreen() {
                   className="next"
                   disabled={s.busy || s.csv.trim() === "" || s.statement.trim() === ""}
                 >
-                  {tr("import.submit")} <span aria-hidden="true">→</span>
+                  {tr("import.submit")}
                 </button>
               </div>
             </form>
@@ -763,9 +730,9 @@ export function CustomersScreen() {
         </div>
       </TabPanel>
 
-      <Fold className="cu-fine on-desk">
+      <ToolIntro tool="customers">
         <p>{tr("fine")}</p>
-      </Fold>
+      </ToolIntro>
     </main>
   );
 }

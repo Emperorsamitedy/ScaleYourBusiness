@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import type { ChartsBundle } from "../../lib/charts/load";
 import { MarketChart } from "./MarketChart";
 import { AdsChart, BookingsChart } from "./SmallCharts";
+import { Retry } from "../sheet/Retry";
 
 export function ChartsPanel() {
   // L-3a: the panel's own lines; the charts themselves are a later batch (TASKS-LANGUAGES.md L-3).
@@ -44,6 +45,7 @@ export function ChartsPanel() {
           <p className="mk-sub" role="alert">
             {t("failed")}
           </p>
+          <Retry />
         </div>
       </section>
     );

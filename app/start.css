@@ -14,19 +14,10 @@
   display: grid;
   gap: 12px;
 }
-.gs-kick {
-  margin: 0;
-  font-family: var(--f-mono);
-  font-size: var(--t-mono-xs, 11.5px);
-  font-weight: 600;
-  letter-spacing: var(--caps-ls, 0.08em);
-  text-transform: var(--caps, uppercase);
-  color: var(--accent-desk);
-}
 .gs-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(28px, 3vw, 32px);
   font-weight: var(--w-display, 700);
   line-height: 1.08;
   letter-spacing: var(--ls-display, -0.01em);
@@ -35,7 +26,7 @@
   margin: 0;
   max-width: 56ch;
   font-family: var(--f-prose);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--desk-ink-2);
 }
@@ -61,22 +52,32 @@
 }
 .gs-count {
   font-family: var(--f-mono);
-  font-size: var(--t-mono-s, 12.5px);
+  font-size: 13px;
   color: var(--desk-ink-2);
 }
-.gs-go,
-.gs-ready {
+.gs-go {
   margin: 6px 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
 }
-.gs-ready span {
-  flex: 1 1 280px;
-  font-family: var(--f-prose);
-  font-size: 15px;
-  color: var(--desk-ink);
+
+/* the one step to take, at the top right of the page */
+@media (min-width: 720px) {
+  .gs-head:has(> .gs-go) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 24px;
+  }
+  .gs-head > * {
+    grid-column: 1;
+  }
+  .gs-head > .gs-go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
 }
 
 /* the buttons: the app's own verb (.act, app/sheet.css); the one to press now
@@ -85,14 +86,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--sheet-ink);
   border-radius: var(--r-ctl, 6px);
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-prose);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -165,8 +166,8 @@
 }
 .gs-step.is-afterInterview .gs-line,
 .gs-step.is-afterDiagnosis .gs-line,
-.gs-step.is-afterInterview .gs-meta,
-.gs-step.is-afterDiagnosis .gs-meta {
+.gs-step.is-afterInterview .gs-flag,
+.gs-step.is-afterDiagnosis .gs-flag {
   color: var(--desk-ink-2);
 }
 .gs-step.is-afterInterview .gs-no,
@@ -177,8 +178,8 @@
 .gs-no {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border: 1px solid var(--rule);
   border-radius: 50%;
   font-family: var(--f-mono);
@@ -200,17 +201,16 @@
   gap: 6px;
   min-width: 0;
 }
-.gs-meta {
-  margin: 0;
+.gs-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2px 16px;
   align-items: baseline;
-  font-family: var(--f-mono);
-  font-size: var(--t-mono-xs, 11.5px);
-  letter-spacing: var(--caps-ls, 0.06em);
-  text-transform: var(--caps, uppercase);
+}
+.gs-flag {
+  font-family: var(--f-prose);
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 /* where the step stands: plain words at the right of its line */
@@ -222,7 +222,7 @@
 .gs-name {
   margin: 0;
   font-family: var(--f-display);
-  font-size: 21px;
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   line-height: 1.2;
 }
@@ -231,12 +231,12 @@
   margin: 0;
   max-width: 60ch;
   font-family: var(--f-prose);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
 .gs-note {
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .gs-acts {
   margin: 8px 0 0;
@@ -264,6 +264,34 @@
 .gs-change a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+/* a finished step on a wide page is one line: its name, the way to change it, "Done" */
+@media (min-width: 720px) {
+  .gs-step.is-done {
+    align-items: center;
+    padding-block: 10px;
+  }
+  .gs-step.is-done .gs-body {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 24px;
+  }
+  .gs-step.is-done .gs-row {
+    display: contents;
+  }
+  .gs-step.is-done .gs-change {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .gs-step.is-done .gs-flag {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .gs-step.is-done .gs-line {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 /* the language step answered in place: the entrance's form (app/auth-v2.css,
@@ -293,13 +321,13 @@
 }
 .gs-lang.ax .ax-btn {
   align-self: flex-start;
-  min-height: 48px;
-  padding: 0 18px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 1px solid var(--sheet-ink);
   border-radius: var(--r-ctl, 6px);
   background: var(--sheet-ink);
   color: var(--paper);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 .gs-lang.ax .ax-btn:hover:not(:disabled) {
@@ -318,6 +346,9 @@
 }
 
 @media (max-width: 560px) {
+  .gs-btn {
+    min-height: 44px;
+  }
   .gs-step {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -327,9 +358,11 @@
     display: none;
   }
   .gs-acts .gs-btn,
-  .gs-go .gs-btn,
-  .gs-ready .gs-btn {
+  .gs-go .gs-btn {
     flex: 1 1 100%;
+  }
+  .gs-step.is-done {
+    padding-bottom: 8px;
   }
   /* a long label takes a second line instead of leaving the card */
   .gs-btn {

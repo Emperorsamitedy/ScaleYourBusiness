@@ -85,8 +85,8 @@ describe("basis — a named class from what produced the fact, never a percentag
 
   it("words every class and every gap", () => {
     for (const b of BASES) expect(BASIS_MEANING[b].length).toBeGreaterThan(0);
-    expect(gapWord("unknown")).toBe("NOT KNOWN");
-    expect(gapWord("not_applicable")).toBe("NOT APPLICABLE");
+    expect(gapWord("unknown")).toBe("Not known");
+    expect(gapWord("not_applicable")).toBe("Not applicable");
     expect(sourceLabel("connector")).toBe("measured");
     expect(sourceLabel("new_kind")).toBe("new kind");
   });

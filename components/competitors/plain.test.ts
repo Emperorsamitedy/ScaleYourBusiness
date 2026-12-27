@@ -1,9 +1,10 @@
-// With context (2026-11-30): before any price is read, the screen says what
-// a read does and which competitors can be read now.
+// With context (2026-11-30, cut to one line 2026-12-27): before any price is
+// read, the title says so and counts the competitors.
 
 import { describe, expect, it } from "vitest";
 import type { CompetitorsView } from "../../lib/competitors/view";
-import { nothingRead, plainLede } from "./CompetitorsScreen";
+import { englishTr } from "../../lib/i18n/tr";
+import { nothingRead } from "./CompetitorsScreen";
 
 function view(cards: { name: string; pages: number; state: string }[], rows = 0): CompetitorsView {
   return {
@@ -21,19 +22,9 @@ describe("before any price is read", () => {
     expect(nothingRead(view([]))).toBe(false);
   });
 
-  it("names the ones that can be read now and counts the ones without a website", () => {
-    const lede = plainLede(
-      view([
-        { name: "Saltmarsh Pottery", pages: 1, state: "unread" },
-        { name: "Bluestone Clayworks", pages: 0, state: "unread" },
-        { name: "Hearth & Kiln Co.", pages: 0, state: "unread" },
-      ]),
-    );
-    expect(lede).toBe(
-      "Lex reads their public pages once a week and sets their prices beside yours. Ready to read now: Saltmarsh Pottery. 2 need their website added.",
-    );
-    expect(plainLede(view([{ name: "A", pages: 0, state: "unread" }]))).toMatch(
-      /One needs its website added\.$/,
-    );
+  it("says in one line how many there are and that no price is read", () => {
+    const title = englishTr("competitors.plain");
+    expect(title("title", { count: 1 })).toBe("1 competitor, no prices read yet");
+    expect(title("title", { count: 3 })).toBe("3 competitors, no prices read yet");
   });
 });

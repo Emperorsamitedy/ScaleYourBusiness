@@ -6,11 +6,6 @@
 .ak-screen {
   padding-top: 20px;
 }
-.ak-wait {
-  font-family: var(--f-mono);
-  font-size: 13px;
-  color: var(--desk-ink-2);
-}
 .ak-copy {
   margin: 0 0 15px;
   max-width: var(--measure);
@@ -22,7 +17,9 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
-  max-width: 1120px;
+  /* one column on its own: a line that reads well, in the middle of the page */
+  max-width: 880px;
+  margin: 20px auto 0;
 }
 .ak-layout.with-side {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
@@ -30,29 +27,8 @@
 }
 
 .ak-title {
-  font-size: clamp(15.5px, 1.44vw, 19.5px);
   overflow-wrap: anywhere;
 }
-.ak-new {
-  flex: none;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  border-bottom: 1px solid var(--sheet-ink);
-  background: none;
-  color: var(--sheet-ink);
-  font-family: var(--f-mono);
-  font-size: calc(12.5px + var(--caps-bump, 0px));
-  font-weight: 500;
-  letter-spacing: var(--caps-ls, 0.08em);
-  text-transform: var(--caps, uppercase);
-  cursor: pointer;
-}
-.ak-new:hover {
-  background: var(--sheet-ink);
-  color: var(--paper);
-}
-
 /* the thread */
 .ak-thread {
   max-height: min(70vh, 900px);
@@ -73,7 +49,7 @@
   margin: 0;
   padding-top: 6px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -101,12 +77,12 @@
 }
 .ak-turn.owner .ak-text p {
   font-family: var(--f-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.3;
 }
 .ak-turn.system .ak-text p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
 }
 .ak-thinking {
@@ -114,7 +90,6 @@
 }
 .ak-queued {
   margin: 0;
-  padding: 14px 14px;
   font-size: 14px;
 }
 
@@ -170,13 +145,12 @@
 }
 .ak-change-acts {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
 }
 .ak-change-acts .act {
-  flex: 0 1 220px;
-  min-height: 44px;
+  text-decoration: none;
 }
 .ak-turn .ak-text .ak-change .ak-change-live {
   margin-top: 10px;
@@ -197,14 +171,14 @@
 
 /* the composer */
 .ak-composer {
-  padding: 15px 20px 17px;
-  border-top: 3px double var(--sheet-ink);
+  padding: 16px 20px;
+  border-top: 1px solid var(--rule-soft);
 }
 .ak-label {
   display: block;
   margin-bottom: 10px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -225,7 +199,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   resize: vertical;
   border-radius: var(--r-s, 0);
@@ -241,14 +215,6 @@
   align-self: center;
   min-width: 110px;
 }
-.ak-rule {
-  margin: 10px 0 0;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--sheet-ink-2);
-}
-
 /* the side sheet */
 .ak-side-body {
   padding: 15px 17px 18px;
@@ -262,9 +228,19 @@
   padding: 0;
 }
 .ak-earlier li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 14px;
   line-height: 1.4;
+}
+/* Two lines of a question are enough to know it again; the whole of it is in the thread. */
+.ak-earlier a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ak-screen .ak-earlier a:not(:hover) {
+  text-decoration: none;
 }
 .ak-earlier li:last-child {
   margin-bottom: 0;
@@ -295,7 +271,7 @@
     margin-left: 8px;
   }
   .ak-turn.owner .ak-text p {
-    font-size: 15px;
+    font-size: 16px;
   }
   .ak-composer {
     padding: 15px 14px 14px;
@@ -496,7 +472,7 @@
   border: 0;
   outline: none;
   background: transparent;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 24px;
   resize: none;
 }
@@ -566,7 +542,7 @@
   background: var(--raised, #1c3024);
   color: var(--desk-ink, #eaf2ed);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -624,7 +600,7 @@
 .lx-pop-kicker {
   margin: 1px 0 0;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -658,8 +634,8 @@
 /* The conversation page's own box: its label is only spoken (the sheet's title
    says it), and it keeps the page's padding and the rule above it. */
 .ak-screen .ak-sheet > .ak-composer.compact {
-  padding: 15px 20px 17px;
-  border-top: 3px double var(--sheet-ink);
+  padding: 16px 20px;
+  border-top: 1px solid var(--rule-soft);
 }
 @media (max-width: 719px) {
   .ak-screen .ak-sheet > .ak-composer.compact {
@@ -695,7 +671,7 @@
 .ak-offer-say {
   margin: 0;
   max-width: var(--measure);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--sheet-ink);
 }
@@ -747,7 +723,6 @@
 /* Sentence case: a label the classic look set in capitals starts with one
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
 :is(
-  .ak-new,
   .ak-who,
   .ak-turn .ak-text .ak-change .ak-change-k,
   .ak-change-vals dt,
@@ -766,7 +741,7 @@
 }
 .lxi-intro {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .lxi-past {
@@ -797,13 +772,13 @@
 .lxi-prompt {
   margin: 0;
   font-family: var(--f-display);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: var(--w-display, 650);
   line-height: 1.25;
 }
 .lxi-meta {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .lxi-opts {
@@ -845,7 +820,7 @@
   background: color-mix(in srgb, var(--paper) 55%, #fff);
   color: var(--sheet-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
 }
 .lxi-field:focus {
   border-color: var(--sheet-ink);
@@ -863,7 +838,7 @@
 }
 .lxi-hint {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--alarm);
 }
 .lxi-quiet {
@@ -876,7 +851,7 @@
   background: none;
   color: var(--sheet-ink-2);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -913,7 +888,7 @@
   gap: 4px;
   margin: 0;
   padding: 0 0 0 22px;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .lxi-rows-words {
   margin-right: 12px;
@@ -926,7 +901,7 @@
   flex-wrap: wrap;
   gap: 0 12px;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .lxi-rows-gap b {
@@ -941,7 +916,7 @@
 }
 .lxi-sub-q {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 /* The parts, to be asked from another one. */
@@ -981,18 +956,14 @@
 }
 .lxi-part-state {
   flex: none;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--sheet-ink-2);
 }
 /* Two answers that disagree: said in a card of its own above the question. */
 .lxi-reconcile {
-  padding: 12px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-card, 0);
-}
-.lxi-reconcile .inset {
-  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
 }
 /* The offer's two ways, side by side. */
 .ak-offer-acts {
@@ -1003,4 +974,11 @@
 }
 .ak-offer-acts .act {
   text-decoration: none;
+}
+/* The ways to another part of the interview, or out of it, at the end of its own line. */
+.lxi-ways {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-left: auto;
 }

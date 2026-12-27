@@ -41,6 +41,7 @@ import { goalWord, onPath } from "../../lib/care/chart-view";
 import { GoalLine } from "./GoalLine";
 import { barShares, pastTarget } from "./goal-view";
 import { WhyFold } from "../report/WhyFold";
+import { Retry } from "../sheet/Retry";
 
 interface Measure {
   metric: "revenue" | "orders" | "sessions";
@@ -305,7 +306,8 @@ function footFor(
   chart: GoalChart | undefined,
   tr: Tr,
   locale: AppLocale,
-): { text: string; link: ReactNode } {
+  judgeFrom: string | undefined,
+): { text: string | null; link: ReactNode } {
   const waiting = goal.review?.review?.suggestions.some((s) => s.proposal_id !== null);
   const link = waiting ? (
     <Link href="/proposals">{tr("foot.waiting")}</Link>
@@ -318,10 +320,12 @@ function footFor(
   // "Too early" says when judging starts, in plain words, when the check says when.
   if (check?.verdict === "too_early" && check.explain?.from) {
     return {
-      text: tr("plain.judgeFrom", {
-        day: dayText(check.explain.from, locale),
-        weeks: check.explain.weeks ?? 8,
-      }),
+      // Under every card it read the same as the line under the title: said only
+      // where this goal's own day is another one.
+      text:
+        check.explain.from === judgeFrom
+          ? null
+          : tr("plain.judgeFrom", { day: dayText(check.explain.from, locale) }),
       link,
     };
   }
@@ -345,10 +349,13 @@ const judgedBy = (check: CareGoal["latest_check"]) =>
 function GoalCard({
   goal,
   chart,
+  judgeFrom,
   onSaved,
 }: {
   goal: CareGoal;
   chart: GoalChart | undefined;
+  /** The day the page already says judging starts. */
+  judgeFrom: string | undefined;
   onSaved: () => Promise<void>;
 }) {
   const { tr, locale } = useTr("goals");
@@ -364,11 +371,6 @@ function GoalCard({
       : tr("card.goal");
 
   if (!m) {
-    const metrics = [
-      metricWord("revenue", tr),
-      metricWord("orders", tr),
-      metricWord("sessions", tr),
-    ];
     return (
       <SheetCard
         className="gl-card gl-card-plain"
@@ -376,17 +378,13 @@ function GoalCard({
         label={label}
         title={goal.statement ?? tr("card.untitled")}
       >
-        <p className="gl-copy">
-          {tr("plain.cantMeasure", {
-            metrics: new Intl.ListFormat(locale, { type: "conjunction" }).format(metrics),
-          })}
-        </p>
+        <p className="gl-copy">{tr("plain.cantMeasure")}</p>
         <MeasureForm goal={goal} onSaved={onSaved} />
       </SheetCard>
     );
   }
 
-  const foot = footFor(goal, chart, tr, locale);
+  const foot = footFor(goal, chart, tr, locale, judgeFrom);
   const nowValue = chart?.now?.per_30d ?? null;
   const pathValue = chart?.path_now_per_30d ?? null;
   const startValue = chart?.baseline_per_30d ?? goal.baseline?.per_30d ?? null;
@@ -415,6 +413,7 @@ function GoalCard({
           metric: metricWord(m.metric, tr),
         })
       }
+      meta={foot.link}
     >
       <div className="gl-body">
         <div className="gl-left">
@@ -450,13 +449,10 @@ function GoalCard({
                     day: dayText(m.set_on, locale),
                   })}
                 </span>
-                <span>
-                  {tr("plain.targetEnd", { value: per30(m.target_per_30d, m.currency, locale) })}
-                </span>
               </div>
             </div>
           )}
-          {chart?.now && (
+          {chart?.now && chart.now.days_measured < 28 && (
             <p className="gl-per">
               {tr("plain.measured", { days: 28, count: chart.now.days_measured })}
             </p>
@@ -470,10 +466,11 @@ function GoalCard({
           )}
         </div>
       </div>
-      <div className="gl-foot">
-        <p>{foot.text}</p>
-        {foot.link}
-      </div>
+      {foot.text !== null && (
+        <div className="gl-foot">
+          <p>{foot.text}</p>
+        </div>
+      )}
       {goal.review && <Review review={goal.review} />}
     </SheetCard>
   );
@@ -537,6 +534,7 @@ export function ProgressScreen({ charts }: { charts: GoalChart[] | null }) {
     return (
       <Frame title={tr("frame.failedTitle")}>
         <p className="gl-wait">{tr("frame.failed")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -584,14 +582,13 @@ export function ProgressScreen({ charts }: { charts: GoalChart[] | null }) {
   )?.latest_check?.explain?.from;
   const unmeasurable = view.goals.filter((g) => g.measure === null).length;
   const lede = [
-    ...(checked.length === 0 && past > 0 ? [tr("plain.ledePast", { count: past, days: 28 })] : []),
     ...(judgeFrom ? [tr("plain.ledeJudge", { day: dayText(judgeFrom, locale) })] : []),
     ...(unmeasurable > 0 ? [tr("plain.ledeUnmeasurable", { count: unmeasurable })] : []),
   ].join(" ");
 
   const aside = (
     <div className="gl-aside">
-      <Link className="act" href="/content">
+      <Link className="act solid" href="/content">
         {n === 0 ? tr("setFirst") : tr("setNew")}
       </Link>
     </div>
@@ -610,6 +607,7 @@ export function ProgressScreen({ charts }: { charts: GoalChart[] | null }) {
               key={g.goal_id}
               goal={g}
               chart={byGoal.get(g.goal_id)}
+              judgeFrom={judgeFrom}
               onSaved={async () => {
                 await load();
                 router.refresh(); // the charts are read on the server

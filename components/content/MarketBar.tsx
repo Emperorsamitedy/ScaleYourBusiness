@@ -114,10 +114,10 @@ export function SellToLine({ market }: { market: MarketView }) {
   const { tr, locale } = useTr("content.market");
   const names = market.sell_to.codes.map((c) => countryName(c, locale)).join(", ");
   if (market.sell_to.basis === "stated") {
-    return <p className="ct-why">{tr("sellTo", { countries: names })}</p>;
+    return <p className="ct-sell">{tr("sellTo", { countries: names })}</p>;
   }
   return (
-    <p className="ct-why">
+    <p className="ct-sell">
       {market.sell_to.basis === "operates"
         ? tr("sellToOperates", { countries: names })
         : tr("sellToUnknown")}{" "}

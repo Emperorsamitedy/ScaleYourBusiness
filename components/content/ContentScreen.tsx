@@ -7,15 +7,17 @@
 // draft's record (caption, what it was written from, its disclosure; a shot
 // list opens as the filming sheet, D110), with what is approved and ready to
 // draft just above;
-// then the goals the content serves and the two proposal buttons, which
-// put PROPOSALS in the approval queue rather than doing anything.
+// then the goals the content serves, and when and where posts and ads run.
+// The two plan buttons at the top right put PROPOSALS in the approval queue
+// rather than doing anything. The emergency stop is in the bar, as on
+// every screen.
 //
 // P3-21e: it is also the publishing queue — each item's state on its way
 // out, the platform's link once it is live, and Withdraw, which runs the
 // stored undo through the engine. Nothing is ever published FROM this
 // screen: an item goes out after its own yes in the queue, at its time,
 // through the runner. While the Session D real-write gate is off the
-// screen says so plainly.
+// queue's card says so.
 //
 // P3-54: a publish-ready item with its image or clip offers "Run this as an
 // ad" — it makes ONE proposal in the queue (budget, duration, audience,
@@ -38,7 +40,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import "../../app/content.css";
-import { EmergencyStop } from "../execution/EmergencyStop";
 import { FilmSheet } from "./FilmSheet";
 import { MediaPanel } from "./MediaPanel";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
@@ -489,7 +490,14 @@ export function ContentScreen() {
   if (state.phase === "failed") {
     return (
       <main className="screen ct-screen">
-        <PageHead title={common("unreachable")} />
+        <PageHead
+          title={common("unreachable")}
+          aside={
+            <button type="button" className="next" onClick={() => void load()}>
+              {tr("again")}
+            </button>
+          }
+        />
       </main>
     );
   }
@@ -647,6 +655,10 @@ export function ContentScreen() {
   // Two keys of one thing (a channel's type and platform) are one line.
   const writtenFrom = open ? [...new Set(evidence.map((key) => evidenceLine(key, open)))] : [];
   const goalCited = evidence.some((key) => key === `goals.${open?.goal_id}.statement`);
+  const servesGoal =
+    !goalCited && open?.goal_id ? (goalById.get(open.goal_id)?.statement ?? null) : null;
+  const learned = learnedWords(open?.provenance?.lessons, tr);
+  const hasSources = writtenFrom.length > 0 || servesGoal !== null || learned !== null;
   const goalsShown = s.items.some((i) => i.goal_id && goalById.get(i.goal_id)?.statement);
 
   return (
@@ -654,19 +666,41 @@ export function ContentScreen() {
       <PageHead
         title={headline}
         aside={
-          <a className="ghost ct-aside" href="#ct-goals">
-            {tr("aside")} <span aria-hidden="true">→</span>
-          </a>
+          <div className="ct-aside">
+            <a className="ghost" href="#ct-goals">
+              {tr("aside")}
+            </a>
+            {!s.watchingUntil && (
+              <>
+                <button
+                  type="button"
+                  className="ghost"
+                  disabled={s.busy}
+                  onClick={() => void act({ action: "shotlist" }, tr("propose.shotlistDone"))}
+                >
+                  {tr("propose.shotlist")}
+                </button>
+                <button
+                  type="button"
+                  className="next"
+                  disabled={s.busy}
+                  onClick={() => void act({ action: "plan" }, tr("propose.calendarDone"))}
+                >
+                  {tr("propose.calendar")}
+                </button>
+              </>
+            )}
+          </div>
         }
       >
-        {empty && <p className="ph-lede">{plainTr("lede")}</p>}
+        {s.watchingUntil ? (
+          <p className="ph-lede">
+            {tr("propose.watching", { day: watchDay(s.watchingUntil, locale) })}
+          </p>
+        ) : (
+          empty && <p className="ph-lede">{plainTr("lede")}</p>
+        )}
       </PageHead>
-      <ToolIntro tool="posts" />
-      {empty && s.context && <PostsContextCard c={s.context} locale={locale} />}
-
-      <div className="ct-stop">
-        <EmergencyStop />
-      </div>
 
       {s.notice && (
         <p className="ct-notice" aria-live="polite">
@@ -674,18 +708,7 @@ export function ContentScreen() {
         </p>
       )}
 
-      {s.market && (
-        <>
-          <PostingClockLine
-            market={s.market}
-            busy={s.busy}
-            onSave={(hour, zone) =>
-              void act({ action: "posting_clock", hour, zone }, tr("market.saved"))
-            }
-          />
-          <SellToLine market={s.market} />
-        </>
-      )}
+      {empty && s.context && <PostsContextCard c={s.context} locale={locale} />}
 
       {strips.length > 0 && (
         <ul className="ct-strips" aria-label={tr("strips.label")}>
@@ -731,7 +754,7 @@ export function ContentScreen() {
       )}
 
       {tiles.length > 0 && (
-        <SheetCard label={tr("gallery.label")} title={tr("gallery.title")} className="ct-gallery">
+        <SheetCard title={tr("gallery.title")} className="ct-gallery">
           <ul className="ct-tiles">
             {tiles.map(({ item, media }) => {
               const w = stateWord(item, short, tr);
@@ -791,7 +814,7 @@ export function ContentScreen() {
                 <span>{p.summary}</span>
                 <button
                   type="button"
-                  className="next"
+                  className="prop-btn"
                   disabled={s.busy}
                   onClick={() => void produce(p.id)}
                 >
@@ -805,141 +828,140 @@ export function ContentScreen() {
       )}
 
       <div className="ct-grid">
-        <SheetCard
-          label={tr("queue.label")}
-          title={s.realWrites ? tr("queue.titleOn") : tr("queue.titleOff")}
-          className="ct-queue"
-          id="ct-calendar"
-        >
-          {calendar && (
-            <div className="ct-cal">
-              <p className="vz-cap">
-                {rangeOf(
-                  short(calendarDays[0]?.date ?? today),
-                  short(calendarDays[calendarDays.length - 1]?.date ?? today),
-                  locale,
-                )}
-              </p>
-              <div className="ct-cal-grid" role="group" aria-label={tr("calendar.label")}>
-                {weekdayInitials(locale).map((initial, i) => (
-                  <span key={i} className="ct-cal-wd" aria-hidden="true">
-                    {initial}
-                  </span>
-                ))}
-                {calendarDays.map((d) => (
-                  <div
-                    key={d.date}
-                    className={`ct-cal-day${d.today ? " today" : ""}`}
-                    title={day(d.date)}
-                    aria-current={d.today ? "date" : undefined}
-                  >
-                    <span className="ct-cal-num" aria-hidden="true">
-                      {num(Number(d.date.slice(8)), 0, locale)}
+        {/* The title already says when nothing is planned. */}
+        {(s.items.length > 0 || calendar) && (
+          <SheetCard
+            title={tr("queue.label")}
+            meta={s.realWrites ? undefined : tr("queue.off")}
+            className="ct-queue"
+            id="ct-calendar"
+          >
+            {calendar && (
+              <div className="ct-cal">
+                <p className="vz-cap">
+                  {rangeOf(
+                    short(calendarDays[0]?.date ?? today),
+                    short(calendarDays[calendarDays.length - 1]?.date ?? today),
+                    locale,
+                  )}
+                </p>
+                <div className="ct-cal-grid" role="group" aria-label={tr("calendar.label")}>
+                  {weekdayInitials(locale).map((initial, i) => (
+                    <span key={i} className="ct-cal-wd" aria-hidden="true">
+                      {initial}
                     </span>
-                    {d.entries.map((e) => {
-                      const item = itemById.get(e.id);
-                      if (!item) return null;
-                      return (
-                        <button
-                          key={e.id}
-                          type="button"
-                          className="ct-cal-pick"
-                          title={titleOf(item)}
-                          aria-label={`${titleOf(item)} · ${stateWord(item, short, tr).word}`}
-                          aria-pressed={open?.id === e.id}
-                          onClick={() => pick(e.id)}
-                        >
-                          <span className={MARK_TONE[e.mark]} aria-hidden="true" />
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-              <ul className="vz-keys" aria-hidden="true">
-                {MARK_ORDER.filter((mark) => marksDrawn.has(mark)).map((mark) => (
-                  <li key={mark}>
-                    <span className={`vz-key ${MARK_TONE[mark]}`} />
-                    {markWord(mark)}
-                  </li>
-                ))}
-              </ul>
-              <ul className="sr-only">
-                {calendarDays
-                  .filter((d) => d.entries.length > 0)
-                  .map((d) => (
-                    <li key={d.date}>
-                      {day(d.date)}:{" "}
-                      {d.entries
-                        .map((e) => {
-                          const item = itemById.get(e.id);
-                          return `${item ? titleOf(item) : ""} (${markWord(e.mark)})`;
-                        })
-                        .join("; ")}
+                  ))}
+                  {calendarDays.map((d) => (
+                    <div
+                      key={d.date}
+                      className={`ct-cal-day${d.today ? " today" : ""}`}
+                      title={day(d.date)}
+                      aria-current={d.today ? "date" : undefined}
+                    >
+                      <span className="ct-cal-num" aria-hidden="true">
+                        {num(Number(d.date.slice(8)), 0, locale)}
+                      </span>
+                      {d.entries.map((e) => {
+                        const item = itemById.get(e.id);
+                        if (!item) return null;
+                        return (
+                          <button
+                            key={e.id}
+                            type="button"
+                            className="ct-cal-pick"
+                            title={titleOf(item)}
+                            aria-label={`${titleOf(item)} · ${stateWord(item, short, tr).word}`}
+                            aria-pressed={open?.id === e.id}
+                            onClick={() => pick(e.id)}
+                          >
+                            <span className={MARK_TONE[e.mark]} aria-hidden="true" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+                <ul className="vz-keys" aria-hidden="true">
+                  {MARK_ORDER.filter((mark) => marksDrawn.has(mark)).map((mark) => (
+                    <li key={mark}>
+                      <span className={`vz-key ${MARK_TONE[mark]}`} />
+                      {markWord(mark)}
                     </li>
                   ))}
-              </ul>
-              {calendar.outside > 0 && (
-                <p className="ct-cal-more">{tr("calendar.outside", { count: calendar.outside })}</p>
-              )}
-            </div>
-          )}
-          {s.items.length === 0 ? (
-            <p className="ct-empty">
-              {s.watchingUntil
-                ? tr("queue.emptyWatching", { day: watchDay(s.watchingUntil, locale) })
-                : tr("queue.empty")}
-            </p>
-          ) : (
-            <table className="rt ct-table">
-              <thead>
-                <tr>
-                  <th scope="col">{tr("col.draft")}</th>
-                  {goalsShown && <th scope="col">{tr("col.goal")}</th>}
-                  <th scope="col">{tr("col.state")}</th>
-                  <th scope="col" className="num">
-                    {tr("col.date")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {s.items.map((item) => {
-                  const w = stateWord(item, short, tr);
-                  const goal = item.goal_id ? goalById.get(item.goal_id) : undefined;
-                  return (
-                    <tr key={item.id} className={open?.id === item.id ? "on" : undefined}>
-                      <th scope="row" data-label={tr("col.draft")}>
-                        <button
-                          type="button"
-                          className="ct-pick"
-                          aria-pressed={open?.id === item.id}
-                          onClick={() => pick(item.id)}
-                        >
-                          {titleOf(item)}
-                        </button>
-                        <span className="src ct-sub">
-                          {channelWord(item.channel_label, tr)}
-                          {item.channel_label !== item.kind && ` · ${kindWord(item.kind)}`}
-                        </span>
-                      </th>
-                      {goalsShown && (
-                        <td data-label={goal?.statement ? tr("col.goal") : undefined}>
-                          {goal?.statement}
+                </ul>
+                <ul className="sr-only">
+                  {calendarDays
+                    .filter((d) => d.entries.length > 0)
+                    .map((d) => (
+                      <li key={d.date}>
+                        {day(d.date)}:{" "}
+                        {d.entries
+                          .map((e) => {
+                            const item = itemById.get(e.id);
+                            return `${item ? titleOf(item) : ""} (${markWord(e.mark)})`;
+                          })
+                          .join("; ")}
+                      </li>
+                    ))}
+                </ul>
+                {calendar.outside > 0 && (
+                  <p className="ct-cal-more">
+                    {tr("calendar.outside", { count: calendar.outside })}
+                  </p>
+                )}
+              </div>
+            )}
+            {s.items.length > 0 && (
+              <table className="rt ct-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{tr("col.draft")}</th>
+                    {goalsShown && <th scope="col">{tr("col.goal")}</th>}
+                    <th scope="col">{tr("col.state")}</th>
+                    <th scope="col" className="num">
+                      {tr("col.date")}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.items.map((item) => {
+                    const w = stateWord(item, short, tr);
+                    const goal = item.goal_id ? goalById.get(item.goal_id) : undefined;
+                    return (
+                      <tr key={item.id} className={open?.id === item.id ? "on" : undefined}>
+                        <th scope="row" data-label={tr("col.draft")}>
+                          <button
+                            type="button"
+                            className="ct-pick"
+                            aria-pressed={open?.id === item.id}
+                            onClick={() => pick(item.id)}
+                          >
+                            {titleOf(item)}
+                          </button>
+                          <span className="src ct-sub">
+                            {channelWord(item.channel_label, tr)}
+                            {item.channel_label !== item.kind && ` · ${kindWord(item.kind)}`}
+                          </span>
+                        </th>
+                        {goalsShown && (
+                          <td data-label={goal?.statement ? tr("col.goal") : undefined}>
+                            {goal?.statement}
+                          </td>
+                        )}
+                        <td className="ct-state">
+                          <span className={`word ${w.tone}`}>{w.word}</span>
                         </td>
-                      )}
-                      <td className="ct-state">
-                        <span className={`word ${w.tone}`}>{w.word}</span>
-                      </td>
-                      <td data-label={tr("col.date")} className="num">
-                        {item.scheduled_for ? short(item.scheduled_for) : tr("anytime")}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </SheetCard>
+                        <td data-label={tr("col.date")} className="num">
+                          {item.scheduled_for ? short(item.scheduled_for) : tr("anytime")}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </SheetCard>
+        )}
 
         {open && (
           <section
@@ -1013,23 +1035,18 @@ export function ContentScreen() {
                     )}
                   </>
                 )}
-                <p className="cs-label ct-gap">{tr("detail.writtenFrom")}</p>
-                <ul className="ct-from">
-                  {writtenFrom.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                  {!goalCited && open.goal_id && goalById.get(open.goal_id)?.statement && (
-                    <li>
-                      {tr("detail.serves", { goal: goalById.get(open.goal_id)?.statement ?? "" })}
-                    </li>
-                  )}
-                  {learnedWords(open.provenance?.lessons, tr) && (
-                    <li>{learnedWords(open.provenance?.lessons, tr)}</li>
-                  )}
-                  <li>
-                    {tr("detail.disclosure", { text: disclosureWords(open.disclosure, stored) })}
-                  </li>
-                </ul>
+                <p className="ct-label">{disclosureWords(open.disclosure, stored)}</p>
+                {hasSources && (
+                  <Fold label={tr("detail.writtenFrom")}>
+                    <ul className="ct-from">
+                      {writtenFrom.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                      {servesGoal && <li>{tr("detail.serves", { goal: servesGoal })}</li>}
+                      {learned && <li>{learned}</li>}
+                    </ul>
+                  </Fold>
+                )}
               </div>
             </div>
             <footer className="ct-detail-foot">
@@ -1331,20 +1348,13 @@ export function ContentScreen() {
                   </Link>
                 )}
               </div>
-              {s.realWrites ? (
-                <Fold className="ct-fine">
-                  <p>{tr("fine.on")}</p>
-                </Fold>
-              ) : (
-                <p className="ct-fine">{tr("fine.off")}</p>
-              )}
             </footer>
           </section>
         )}
       </div>
 
       <div className="ct-lower">
-        <SheetCard label={tr("goals.label")} title={tr("goals.title")} id="ct-goals">
+        <SheetCard title={tr("goals.title")} id="ct-goals">
           {s.goals.length === 0 ? (
             <p className="ct-empty">{tr("goals.empty")}</p>
           ) : (
@@ -1402,32 +1412,23 @@ export function ContentScreen() {
           </form>
         </SheetCard>
 
-        <SheetCard label={tr("propose.label")} title={tr("propose.title")}>
-          {s.watchingUntil && (
-            <p className="ct-prose">
-              {tr("propose.watching", { day: watchDay(s.watchingUntil, locale) })}
-            </p>
-          )}
-          <div className="ct-actions">
-            <button
-              type="button"
-              className="prop-btn"
-              disabled={s.busy || s.watchingUntil !== null}
-              onClick={() => void act({ action: "plan" }, tr("propose.calendarDone"))}
-            >
-              {tr("propose.calendar")}
-            </button>
-            <button
-              type="button"
-              className="prop-btn"
-              disabled={s.busy || s.watchingUntil !== null}
-              onClick={() => void act({ action: "shotlist" }, tr("propose.shotlistDone"))}
-            >
-              {tr("propose.shotlist")}
-            </button>
-          </div>
-        </SheetCard>
+        {s.market && (
+          <SheetCard title={tr("market.title")}>
+            <PostingClockLine
+              market={s.market}
+              busy={s.busy}
+              onSave={(hour, zone) =>
+                void act({ action: "posting_clock", hour, zone }, tr("market.saved"))
+              }
+            />
+            <SellToLine market={s.market} />
+          </SheetCard>
+        )}
       </div>
+
+      <ToolIntro tool="posts">
+        <p>{tr(s.realWrites ? "fine.on" : "fine.off")}</p>
+      </ToolIntro>
     </main>
   );
 }

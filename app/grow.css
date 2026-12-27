@@ -1,11 +1,11 @@
-/* Grow, made plain (2026-11-23): the front page's tool cards, the line and
-   three steps under every tool's heading, and the tabs of "Ads and videos".
+/* Grow, made plain (2026-11-23): the front page's list of tools, the fold with
+   a tool's three steps, and the tabs of "Ads and videos".
    Sheet tokens only; corners as everywhere in the app (app/sheet.css). */
 
 .gw-line {
   margin: 6px 0 0;
   max-width: 760px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   color: var(--desk-ink-2);
 }
@@ -36,7 +36,7 @@
   border-radius: var(--r-card);
   background: var(--raised);
   color: var(--desk-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .gw-n {
@@ -52,46 +52,65 @@
   font-size: 12px;
 }
 
-/* the front page */
+/* the fold at a tool's foot: what it does, its three steps */
+.gw-how {
+  margin: 20px 0 0;
+}
+.gw-how ol {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+/* the front page: one card, a row a tool */
 .gw .ph {
-  margin-bottom: 8px;
+  margin-bottom: 20px;
 }
-.gw-grid {
-  display: grid;
-  margin-top: 22px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 14px;
-}
-.gw-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+.gw-list {
+  margin: 0;
+  padding: 0 20px;
   border-radius: var(--r-card);
   background: var(--paper);
   color: var(--sheet-ink);
+  list-style: none;
 }
-.gw-card > svg {
+.gw-list.gw-wait {
+  padding: 20px;
+}
+.gw-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 0;
+}
+.gw-row + .gw-row {
+  border-top: 1px solid var(--rule-soft);
+}
+.gw-row > svg {
   color: var(--ok);
+}
+.gw-said {
+  grid-column: 2;
+  min-width: 0;
 }
 .gw-name {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 14px;
   font-weight: 650;
+  line-height: 1.4;
 }
 .gw-what {
-  flex: 1 1 auto;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--sheet-ink-2);
 }
 .gw-status {
+  grid-column: 3;
   margin: 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule-soft, var(--rule));
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ok);
 }
 .gw-status.gw-due {
@@ -99,34 +118,59 @@
 }
 .gw-acts {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 4px 0 0;
+  grid-column: 4;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0;
 }
 .gw-go {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
+  justify-content: center;
+  min-width: 152px;
+  min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--sheet-ink);
   border-radius: var(--r-ctl);
-  background: var(--sheet-ink);
-  color: var(--paper);
-  font-size: 13.5px;
-  font-weight: 650;
+  color: var(--sheet-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
   text-decoration: none;
 }
 .gw-go:hover {
+  background: var(--sheet-ink);
   color: var(--paper);
-  opacity: 0.9;
 }
-.gw-go-quiet {
-  background: transparent;
-  color: var(--sheet-ink);
+.gw-second {
+  color: inherit;
+  font-size: 13px;
+  text-underline-offset: 3px;
 }
-.gw-go-quiet:hover {
-  color: var(--sheet-ink);
-  background: var(--inset);
+@media (max-width: 719px) {
+  .gw-list {
+    padding: 0 14px;
+  }
+  .gw-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    padding: 14px 0;
+  }
+  .gw-status,
+  .gw-acts {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .gw-acts {
+    margin-top: 6px;
+  }
+  .gw-go,
+  .gw-second {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* "Ads and videos": two tabs, one tool */
@@ -141,6 +185,10 @@
   padding: 10px 12px;
   color: var(--desk-ink-2);
   font-size: 14px;
+  text-decoration: none;
+}
+/* A tab is not an underlined link, whatever a screen gives its other links. */
+.app-frame nav.gw-tabs a {
   text-decoration: none;
 }
 .gw-tabs a[aria-current="page"] {

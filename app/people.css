@@ -37,7 +37,7 @@
 }
 .pp-basis {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
 }
 .pp-note {
@@ -62,7 +62,7 @@
 }
 .pp-fig dt {
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -71,7 +71,7 @@
   margin: 0;
 }
 .pp-val {
-  font-size: 18px;
+  font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
 .pp-val.muted {
@@ -79,7 +79,7 @@
   color: var(--sheet-ink-2, inherit);
 }
 .pp-sub {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--sheet-ink-2, inherit);
   overflow-wrap: anywhere;
@@ -96,7 +96,7 @@
 .pp-cap label {
   display: grid;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .pp-cap input {
   width: 96px;

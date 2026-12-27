@@ -325,7 +325,7 @@ describe("P5-12 — the path to buying", () => {
       "control",
       "entry",
     ]);
-    expect(walk.path.notes.some((n) => n.startsWith("ASSUMED"))).toBe(true);
+    expect(walk.path.notes.some((n) => n.startsWith("Assumed"))).toBe(true);
     const blue = walk.pages.find((p) => p.url.endsWith("/blue-bowl"));
     expect(blue?.price_first_screen).toBe(false);
     expect(walk.pages.find((p) => p.url.endsWith("/big-bowl"))?.price_first_screen).toBe(true);
@@ -510,7 +510,7 @@ describe("P5-13 / rule 25 — the € figure", () => {
     expect(euro.low_minor).toBe(7200);
     expect(euro.high_minor).toBe(28800);
     expect(euro.low_minor).toBeLessThan(euro.high_minor);
-    expect(euro.assumed.every((a) => a.startsWith("ASSUMED"))).toBe(true);
+    expect(euro.assumed.every((a) => a.startsWith("Assumed"))).toBe(true);
     expect(euro.assumed[0]).toMatch(/rule of thumb.*not measured on your site/);
     expect(euro.formula).toMatch(/4,000 visits × 2\.0% conversion/);
     expect(euro.formula).toMatch(/× €\d+\.\d{2} order value/);

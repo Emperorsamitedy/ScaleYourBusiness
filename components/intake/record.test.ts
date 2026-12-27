@@ -245,17 +245,17 @@ describe("record rows", () => {
   });
 
   it("prints a basis class from what produced the fact, and no gap's word twice", () => {
-    expect(basisWord(fact({ source_kind: "connector", status: "inferred" }))).toBe("OBSERVED");
-    expect(basisWord(fact({ source_kind: "inferred", status: "inferred" }))).toBe("DERIVED");
+    expect(basisWord(fact({ source_kind: "connector", status: "inferred" }))).toBe("measured");
+    expect(basisWord(fact({ source_kind: "inferred", status: "inferred" }))).toBe("worked out");
     expect(basisWord(fact({ note: "owner marked as estimate", confidence: 0.55 }))).toBe(
-      "ESTIMATED",
+      "estimate",
     );
-    expect(basisWord(fact({}))).toBe("STATED");
+    expect(basisWord(fact({}))).toBe("from you");
     // The value already says it: "skipped" and "not known" are printed once.
     expect(basisWord(fact({ status: "unknown" }))).toBeNull();
     expect(basisWord(fact({ status: "skipped" }))).toBeNull();
     expect(factValue(fact({ status: "skipped" })).text).toBe("skipped");
-    expect(basisWord(fact({ status: "unasked" }))).toBe("NOT ASKED");
+    expect(basisWord(fact({ status: "unasked" }))).toBe("not asked");
   });
 });
 

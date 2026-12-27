@@ -128,7 +128,12 @@ export function MoneyBand({ read, onRetry }: { read: Read<MoneyView>; onRetry: (
         </h1>
         <div className="hm-money-figs">
           <p className="hm-fig">
-            <span className="hm-fig-lab">{t("readings.cash")}</span>
+            <span className="hm-fig-lab">
+              {/* The balance as it was given or read: its own day, unless that is today. */}
+              {f.start.on && f.start.on !== f.today
+                ? t("money.cashOn", { date: shortDate(f.start.on, locale) })
+                : t("readings.cash")}
+            </span>
             <span className="hm-fig-val">{money(f.start.amount_minor)}</span>
           </p>
           <p className="hm-fig">

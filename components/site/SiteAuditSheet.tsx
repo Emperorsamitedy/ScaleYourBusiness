@@ -6,7 +6,7 @@
 // to buying in clicks, the pages with what Google measured on each at
 // phone and computer widths and whether the numbers are real visitors'
 // (field) or one test load (lab), and what the audit refused to open.
-// "Run the audit" asks the server to read the site again; the screen says
+// "Check my website", at the top of the screen, asks the server to read the site again; the screen says
 // when no PageSpeed key is set (speed isn't measured) and when the week's calls run out.
 //
 // L-3c (TASKS-LANGUAGES.md): the sheet's own words are the "site.audit"
@@ -60,37 +60,29 @@ export function rankFindings(findings: readonly SiteFinding[]): SiteFinding[] {
 /** The check itself is held by SiteScreen: this sheet goes away whenever another tab is opened. */
 export function SiteAuditSheet({
   audit,
-  busy,
   notice,
-  onRun,
 }: {
   audit: SiteAuditView | null;
-  busy: boolean;
   notice: string | null;
-  onRun: () => void;
 }) {
   const { tr: t, locale } = useTr("site");
   const tr = (key: string, values?: Record<string, string | number>) => t(`audit.${key}`, values);
 
-  const runButton = (
-    <button type="button" className="prop-btn st-small" disabled={busy} onClick={onRun}>
-      {busy ? tr("run.busy") : audit ? tr("run.again") : tr("run.first")}
-    </button>
-  );
-
   if (!audit) {
     return (
-      <SheetCard label={tr("notRun.label")} title={tr("notRun.title")} meta={runButton}>
+      <SheetCard title={tr("notRun.title")}>
         {notice && (
           <p className="st-note" aria-live="polite">
             {notice}
           </p>
         )}
-        <ul className="st-evidence">
-          {NEVER_LINES.map((l) => (
-            <li key={l}>{neverLine(l, t)}</li>
-          ))}
-        </ul>
+        <Fold>
+          <ul className="st-unread">
+            {NEVER_LINES.map((l) => (
+              <li key={l}>{neverLine(l, t)}</li>
+            ))}
+          </ul>
+        </Fold>
       </SheetCard>
     );
   }
@@ -99,13 +91,11 @@ export function SiteAuditSheet({
   const measured = audit.pages.filter((p) => p.mobile || p.desktop);
   return (
     <SheetCard
-      label={tr("plain.ran", { day: dayWord(audit.ran_at, locale), count: audit.page_reads })}
       title={
         audit.findings.length === 0
           ? tr("plain.none")
           : tr("plain.some", { count: audit.findings.length })
       }
-      meta={runButton}
       foot={
         <Fold>
           <p>{tr("footFix")}</p>

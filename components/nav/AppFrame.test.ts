@@ -232,10 +232,10 @@ describe("app navigation", () => {
     expect(SCREEN_ICONS["/nowhere"]).toBeUndefined();
   });
 
-  it("puts the emergency stop in the bar, except where the screen carries its own", () => {
+  it("puts the emergency stop in the bar on every screen", () => {
     expect(stripStop("/home")).toBe(true);
     expect(stripStop("/watch")).toBe(true);
-    expect(stripStop("/content")).toBe(false);
+    expect(stripStop("/content")).toBe(true); // 2026-12-27: Posts gave its own up too
     expect(stripStop("/site")).toBe(true); // 2026-11-23: the Website page gave its own up
   });
 

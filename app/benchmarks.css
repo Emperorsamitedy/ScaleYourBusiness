@@ -19,20 +19,10 @@
   max-width: var(--measure);
 }
 
-.bm-stack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 15px;
-}
-.bm-stack > * {
-  min-width: 0;
-}
-
 .bm-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .bm-copy:first-child {
@@ -55,20 +45,20 @@
 }
 .bm-pair dt {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
 }
 .bm-pair dd {
   margin: 2px 0 0;
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1.2;
 }
 
 .bm-math.fig {
   margin: 12px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   white-space: normal; /* .fig is nowrap; a formula must wrap at 360 px */
   overflow-wrap: anywhere;
 }
@@ -87,7 +77,7 @@
 }
 .bm-basis {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--sheet-ink-2);
 }
@@ -95,7 +85,7 @@
 .bm-sub {
   margin: 14px 0 4px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -103,7 +93,7 @@
 .bm-list {
   margin: 0;
   padding: 0 0 0 18px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .bm-list li + li {
@@ -139,7 +129,7 @@
     gap: 0 24px;
   }
   .bm-pair dd {
-    font-size: 22px;
+    font-size: 20px;
   }
 }
 
@@ -182,17 +172,21 @@
 
 /* 2026-11-23, said plainly: one card a line, its plain name, two labelled
    bars on one scale, one sentence, and its caveat in the open. */
-.bm-lede {
-  margin: 6px 0 0;
-  max-width: var(--measure);
-  color: var(--desk-ink-2);
-  font-size: 15px;
+.bm-gap-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.bm-screen > .bm-line,
+.bm-screen > .bm-cards {
+  margin-bottom: 15px;
 }
 .bm-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 15px;
-  align-items: start;
+  align-items: stretch;
 }
 .bm-cards .cs {
   min-width: 0;
@@ -207,7 +201,7 @@
 }
 .bm-term {
   margin: 2px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .bm-bars {
@@ -253,7 +247,7 @@
 .bm-caveat {
   margin: 0 0 8px;
   max-width: var(--measure);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
@@ -263,9 +257,6 @@
 }
 .bm-source {
   margin: 15px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
-}
-.bm-cards + .bm-stack {
-  margin-top: 15px;
 }

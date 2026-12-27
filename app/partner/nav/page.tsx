@@ -6,9 +6,11 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { NavBulkForm } from "../../../components/partner/NavBulkForm";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { requestLocale } from "../../../lib/i18n/server";
+import { Fold } from "../../../components/sheet/Fold";
 import { trFor } from "../../../lib/i18n/server-tr";
 import { firmOf } from "../../../lib/partners/access";
 import { navBook } from "../../../lib/partners/nav";
@@ -49,8 +51,10 @@ export default async function PartnerNavPage() {
   const tr = trFor(locale, "partner");
   const session = await partnerSession();
   const mine = session ? await firmOf(session.user_id) : null;
-  const allowed = mine && mine.role !== "staff";
-  const book = allowed && session ? await navBook(session.user_id) : [];
+  // Only a firm has clients to connect: anyone else starts at the firm's own page.
+  if (!session || !mine) redirect("/partner");
+  const allowed = mine.role !== "staff";
+  const book = allowed ? await navBook(session.user_id) : [];
   const words: Record<string, string> = Object.fromEntries(KEYS.map((k) => [k, tr(`nav.${k}`)]));
   words["outcome.connected"] = tr("nav.outcome.connected", { name: "{name}" });
   words.summary = tr("nav.summary", {
@@ -65,39 +69,41 @@ export default async function PartnerNavPage() {
       <PageHead
         kicker={
           <>
-            <span className="ph-here">
-              {tr("kicker")}
-              {mine && " · "}
-            </span>
-            {mine && <span>{mine.firm.name}</span>}
+            <span className="ph-here">{`${tr("kicker")} · `}</span>
+            <span>{mine.firm.name}</span>
           </>
         }
         title={tr("nav.title")}
+        aside={
+          <span className="pg-acts on-desk">
+            <Link className="act" href="/partner">
+              {tr("client.back")}
+            </Link>
+          </span>
+        }
       >
-        {!allowed ? (
-          <p className="ph-lede">{session ? tr("nav.notAllowed") : tr("noSession")}</p>
-        ) : (
-          <>
-            <p className="ph-lede">{tr("nav.intro")}</p>
-            <p className="ph-lede">{tr("nav.who")}</p>
-          </>
-        )}
-        <p className="pg-acts on-desk">
-          <Link className="act" href="/partner">
-            {tr("client.back")}
-          </Link>
-        </p>
+        {allowed && book.length > 0 && <p className="ph-lede">{tr("nav.intro")}</p>}
       </PageHead>
+      {!allowed && (
+        <SheetCard>
+          <p>{tr("nav.notAllowed")}</p>
+        </SheetCard>
+      )}
       {allowed &&
         (book.length === 0 ? (
           <SheetCard>
             <p>{tr("nav.empty")}</p>
           </SheetCard>
         ) : (
-          <NavBulkForm
-            clients={book.map((c) => ({ ...c, name: c.name ?? tr("unnamed") }))}
-            words={words}
-          />
+          <>
+            <NavBulkForm
+              clients={book.map((c) => ({ ...c, name: c.name ?? tr("unnamed") }))}
+              words={words}
+            />
+            <Fold>
+              <p>{tr("nav.kept")}</p>
+            </Fold>
+          </>
         ))}
     </main>
   );

@@ -1,5 +1,5 @@
 // The ink masthead every entrance screen shares: the wordmark at left,
-// one mono link at right, the static cobalt rule beneath (ux-spec §2).
+// one link at right, a hairline beneath.
 
 import Link from "next/link";
 import type { ReactNode } from "react";

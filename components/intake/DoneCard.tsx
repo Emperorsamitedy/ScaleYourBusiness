@@ -45,9 +45,9 @@ export function DoneCard({
   const showNext = signedIn && readout.next !== null && readout.next !== "interview";
   return (
     <article className="ix-q sheet ix-done" aria-labelledby="ix-done-h">
-      <h2 className="ix-prompt" id="ix-done-h">
+      <h1 className="ix-prompt" id="ix-done-h">
         {t(closing.enough ? "title" : "titleOpen")}
-      </h2>
+      </h1>
       <dl className="ix-readout">
         <dt className="ix-cap">{t("answers")}</dt>
         <dd className="fig">{num(readout.answered, 0, locale)}</dd>

@@ -18,7 +18,7 @@
   border: 1px solid var(--rule);
   background: var(--inset);
   color: var(--sheet-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   border-radius: var(--r-ctl, 0);
 }
@@ -26,7 +26,7 @@
 .ta-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .ta-note {
@@ -114,7 +114,7 @@
   flex-direction: column;
   gap: 4px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -152,12 +152,12 @@
 }
 .ta-roles dt {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 .ta-roles dd {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -178,7 +178,7 @@
   }
 }
 .ta-fold {
-  margin: 0 0 14px;
+  margin: 14px 0 0;
 }
 
 /* Sentence case: a label the classic look set in capitals starts with one

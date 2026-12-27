@@ -26,7 +26,7 @@
 }
 .lr-table tbody th.lr-name {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 .lr-table tbody td {

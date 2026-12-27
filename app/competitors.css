@@ -24,7 +24,7 @@
 .cp-copy {
   margin: 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .cp-src {
   display: block;
@@ -49,7 +49,7 @@
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--sheet-ink);
-  font-size: 13.5px;
+  font-size: 13px;
   border-radius: var(--r-ctl, 0);
 }
 
@@ -81,7 +81,7 @@
 }
 .cp-read {
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .cp-read.failed {
   color: var(--alarm);
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .cp-row-acts {
   display: flex;
@@ -105,21 +105,9 @@
 }
 .cp-row-acts .act,
 .cp-actions .act {
-  min-height: 34px;
-  padding: 0 10px;
-  font-size: 11.5px;
+  padding: 0 12px;
+  font-size: 13px;
 }
-.cp-foot-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.cp-foot-row .act {
-  min-height: 38px;
-}
-
 /* the add / edit form */
 .cp-form {
   display: grid;
@@ -133,7 +121,7 @@
 }
 .cp-form label > span {
   font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -193,7 +181,7 @@
 }
 .cp-changes p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .cp-at {
   font-family: var(--f-mono);
@@ -211,8 +199,11 @@
 .cp-table {
   min-width: 760px;
 }
+.cp-table.cp-own {
+  min-width: 0;
+}
 .cp-how {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 400;
 }
 .cp-match {
@@ -223,7 +214,7 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   border-radius: var(--r-ctl, 0);
 }
 .cp-gap .word {
@@ -273,7 +264,12 @@
 .cp-ad p {
   margin: 0;
 }
+/* Their words, two lines of them: the whole ad is in the Ad Library. */
 .cp-ad .cp-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin: 6px 0 4px;
   padding-left: 12px;
   border-left: 2px solid var(--rule);
@@ -296,7 +292,7 @@
   gap: 8px;
 }
 .cp-addsite-row input {
-  flex: 1 1 220px;
+  flex: 1 1 150px;
   min-width: 0;
   max-width: 340px;
   height: 36px;
@@ -306,7 +302,4 @@
   background: var(--paper);
   color: var(--sheet-ink);
   font: inherit;
-}
-.cp-own td.cp-src {
-  color: var(--sheet-ink-2);
 }

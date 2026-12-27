@@ -133,48 +133,44 @@ export function TikTokPostingSection({
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
       <section className="cs cn-write-card cn-email" aria-labelledby={TIKTOK_TITLE}>
-        <header className="cs-head">
+        <header className="cs-head cn-write-head">
           <div>
-            <p className="cs-label">{t("sectionLabel")}</p>
             <h2 className="cs-title" id={TIKTOK_TITLE}>
-              {c ? t("title.on") : t("title.off")}
+              {t("label")}
             </h2>
+            <p className="cn-wp-state">
+              {c
+                ? t("consentedOn", {
+                    day: storedDay(c.created_at, locale),
+                    status: status(c.status),
+                  })
+                : view.configured
+                  ? t("notGranted")
+                  : t("notSetUpYet")}
+            </p>
           </div>
+          {c === null && view.configured && (
+            <button
+              type="button"
+              className="prop-btn"
+              aria-expanded={open}
+              aria-controls="cn-grant-tiktok"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? t("close") : t("connect")}
+            </button>
+          )}
+          {c === null && !view.configured && (
+            <button type="button" className="ghost" disabled>
+              {t("connect")}
+            </button>
+          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <div className="cn-wp-head">
-              <div>
-                <h3 className="cn-wp-name">{locale === "en" ? view.label : t("label")}</h3>
-                <p className="cn-wp-state">
-                  {c
-                    ? t("consentedOn", {
-                        day: storedDay(c.created_at, locale),
-                        status: status(c.status),
-                      })
-                    : view.configured
-                      ? t("notGranted")
-                      : t("notSetUpYet")}
-                </p>
-              </div>
-              {c === null && view.configured && (
-                <button
-                  type="button"
-                  className="prop-btn"
-                  aria-expanded={open}
-                  aria-controls="cn-grant-tiktok"
-                  onClick={() => setOpen(!open)}
-                >
-                  {open ? t("close") : t("connect")}
-                </button>
-              )}
-              {c === null && !view.configured && (
-                <button type="button" className="ghost" disabled>
-                  {t("connect")}
-                </button>
-              )}
-            </div>
             <ConsentFold of="tiktok_posting" open={c === null && open} limit={!view.audited}>
+              <p className="cn-note">{t("nothingWritten")}</p>
+              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
               {/* Access honesty: what TikTok allows until its audit of SYB's app passes. */}
               <p className="cn-note">
                 {view.audited ? t("access.audited") : t("access.unaudited")}
@@ -210,12 +206,6 @@ export function TikTokPostingSection({
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
-                  <dt>{t("fact.status")}</dt>
-                  <dd>
-                    <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-                      {status(c.status)}
-                    </span>
-                  </dd>
                   {who && (
                     <>
                       <dt>{t("fact.account")}</dt>
@@ -257,7 +247,6 @@ export function TikTokPostingSection({
                     </button>
                   )}
                 </div>
-                <p className="cn-note">{t("revokeNote")}</p>
               </div>
             )}
             {c === null && view.configured && open && (
@@ -302,7 +291,6 @@ export function TikTokPostingSection({
             )}
           </div>
         </div>
-        {!(c === null && open) && <footer className="cs-foot">{t("nothingWritten")}</footer>}
       </section>
     </div>
   );

@@ -14,6 +14,7 @@ import {
   exactToMinor,
   itemLine,
   perOrderLine,
+  shortHeadline,
   stepLabel,
   toggleChange,
 } from "./pricing-view";
@@ -47,6 +48,29 @@ const inputs = (items: PriceItemRaw[]): PricingInputs => ({
     { label: "Courier label per parcel", amount_minor: 740, currency: "EUR" },
     { label: "A dollar fee", amount_minor: 100, currency: "USD" },
   ],
+});
+
+describe("the page's title", () => {
+  const compare = (i: PriceItemRaw, ...shares: number[]) =>
+    comparePrices(
+      i,
+      shares.map((share) => ({ kind: "share", share })),
+      "shop",
+    );
+  it("says the first rise's break-even by its new price, the same count as the table", () => {
+    expect(shortHeadline(compare(item(), -0.1, 0.1))).toBe(
+      "€37.40 pays if you lose fewer than 44 sales",
+    );
+    expect(shortHeadline(compare(item(), -0.1))).toBe("€30.60 pays if you gain more than 57 sales");
+  });
+  it("counts bookings for a service", () => {
+    const i = item({ kind: "service" });
+    expect(shortHeadline(compare(i, 0.1))).toMatch(/fewer than \d+ bookings$/);
+  });
+  it("is silent without a count, so the full sentence stands", () => {
+    expect(shortHeadline(compare(item({ volume: null }), 0.1))).toBeNull();
+    expect(shortHeadline(compare(item({ unit_cost: null }), -0.1))).toBeNull();
+  });
 });
 
 describe("the break-even cell", () => {

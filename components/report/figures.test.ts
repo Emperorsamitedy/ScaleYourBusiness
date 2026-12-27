@@ -121,10 +121,10 @@ describe("dates carry the year", () => {
 
 describe("severity is a word", () => {
   it("maps each severity to a flag word and a tint", () => {
-    expect(severityFlag("critical")).toEqual({ word: "ACT NOW", tone: "alarm" });
-    expect(severityFlag("high")).toEqual({ word: "HIGH", tone: "drift" });
-    expect(severityFlag("medium")).toEqual({ word: "MEDIUM", tone: "low" });
-    expect(severityFlag("low")).toEqual({ word: "LOW", tone: "low" });
+    expect(severityFlag("critical")).toEqual({ word: "Act now", tone: "alarm" });
+    expect(severityFlag("high")).toEqual({ word: "High", tone: "drift" });
+    expect(severityFlag("medium")).toEqual({ word: "Medium", tone: "low" });
+    expect(severityFlag("low")).toEqual({ word: "Low", tone: "low" });
   });
 });
 

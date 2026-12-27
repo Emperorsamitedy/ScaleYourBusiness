@@ -55,7 +55,7 @@ describe("panelRows — a row per measure computed or refused", () => {
     expect(rows.map((r) => r.id)).toEqual(["average_order_value"]);
     expect(rows[0]!.result).toBeNull();
     expect(rows[0]!.basis).toBeNull();
-    expect(rows[0]!.flag?.word).toBe("NOT COMPUTED");
+    expect(rows[0]!.flag?.word).toBe("Not worked out");
     expect(rows[0]!.refusal?.why).toBe("both needed");
     expect(panelRows(empty())).toEqual([]);
   });
@@ -118,7 +118,7 @@ describe("panelRows — a row per measure computed or refused", () => {
       }),
     );
     expect(below[0]!.name).toBe("Margin · Mug");
-    expect(below[0]!.flag).toEqual({ word: "ACT NOW · BELOW COST", tone: "alarm" });
+    expect(below[0]!.flag).toEqual({ word: "Below cost", tone: "alarm" });
 
     const differs = panelRows(
       empty({
@@ -126,7 +126,7 @@ describe("panelRows — a row per measure computed or refused", () => {
         stated_vs_computed_margin: { stated_pct: 42, computed_pct: 38, delta_pts: -4 },
       }),
     );
-    expect(differs[0]!.flag?.word).toBe("DIFFERS FROM YOURS");
+    expect(differs[0]!.flag?.word).toBe("Differs from yours");
 
     const close = panelRows(
       empty({

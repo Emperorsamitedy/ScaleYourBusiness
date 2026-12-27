@@ -56,6 +56,7 @@ import {
   signalNoun,
   sourceWords,
 } from "../../lib/watch/words";
+import { Retry } from "../sheet/Retry";
 
 /** L-4a: the watch's lib-built words in the reader's language. */
 function useWatchWords(): WatchWords {
@@ -382,12 +383,12 @@ function SignalsCard({ reading }: { reading: WatchReading }) {
   const hasDrift = signals.some((s) => s.status === "drifting" || s.status === "interrupted");
   const foot =
     hasThin || hasDrift ? (
-      <WhyFold>
+      <Fold>
         {hasThin && (
           <p>{t("signals.thinRule", { min: MIN_BASELINE_DAYS, of: THIN_WINDOW_DAYS })}</p>
         )}
         {hasDrift && <p>{t("signals.driftRule", { days: RUN_DAYS })}</p>}
-      </WhyFold>
+      </Fold>
     ) : undefined;
   return (
     <SheetCard title={t("signals.label")} foot={foot}>
@@ -436,7 +437,7 @@ function SignalsCard({ reading }: { reading: WatchReading }) {
                 <p className="wt-sig-was">
                   {s.first_week === null
                     ? t("signals.from", { source })
-                    : t("signals.firstWeek", { value: perDay(s, s.first_week, locale), source })}
+                    : t("signals.firstWeek", { value: perDay(s, s.first_week, locale) })}
                 </p>
                 <div className="wt-spark">
                   <SignalSpark signal={s} label={`${name}: ${weeks(s, locale)}`} />
@@ -456,9 +457,23 @@ function SignalsCard({ reading }: { reading: WatchReading }) {
   );
 }
 
+/** How many noticed lines show before the rest fold away. */
+const FIRST_NOTES = 5;
+
 /**
- * What Lex noticed and left alone. An anomaly line is said as what happened
- * (lib/watch/words plainLogWords); its working, as stored, one press away.
+ * A long line's headline: what stands before its figures ("Money could get
+ * tight this week"). Null when the line is short enough to be read whole.
+ */
+export function noteHead(line: string): string | null {
+  if (line.length <= 100) return null;
+  // A colon inside a time ("14:00") or an address is not the end of a headline.
+  const at = line.search(/\s*(?::\s+|：)/u);
+  return at > 12 && at < 100 ? line.slice(0, at) : null;
+}
+
+/**
+ * What Lex noticed and left alone. A long line is said in its first words,
+ * with its figures and its working, as stored, one press away.
  */
 function NotedCard({ log, w }: { log: LogEntry[]; w: WatchDays }) {
   const t = useTranslations("watch");
@@ -466,33 +481,42 @@ function NotedCard({ log, w }: { log: LogEntry[]; w: WatchDays }) {
   const ww = useWatchWords();
   const locale = useAppLocale();
   const noted = notedLines(log, w);
-  const newest = noted[0];
-  const fresh = newest ? Date.now() - parseInstant(newest.at) < 2 * DAY_MS : false;
+  const row = (e: LogEntry, i: number) => {
+    const plain = plainLogWords(e.detail, ww, (k, v) => said(`plain.${k}`, v));
+    // A stored line dates in figures ("2026-12-26"); read here as a day.
+    const line = aboutLine(e, plain ?? e.line ?? logWords(e.detail, ww)).replace(
+      /\b\d{4}-\d{2}-\d{2}\b/g,
+      (d) => dayText(d, false, locale),
+    );
+    const head = noteHead(line);
+    return (
+      <li key={`${e.at}-${e.kind}-${i}`}>
+        <span className="wt-at">{dayText(e.at, false, locale)}</span>
+        <div>
+          <p>{head ?? line}</p>
+          {(head !== null || plain !== null) && (
+            <Fold summary={t("activity.details")}>
+              {head !== null && <p>{line}</p>}
+              {plain !== null && <p className="wt-work">{e.line ?? logWords(e.detail, ww)}</p>}
+            </Fold>
+          )}
+        </div>
+      </li>
+    );
+  };
   return (
     <SheetCard title={t("noted.title")}>
-      <p className="wt-sub">{t("noted.sub")}</p>
       {noted.length === 0 ? (
         <p className="wt-empty">{t("noted.empty")}</p>
       ) : (
-        <ul className="wt-notes">
-          {noted.map((e, i) => {
-            const plain = plainLogWords(e.detail, ww, (k, v) => said(`plain.${k}`, v));
-            const line = aboutLine(e, plain ?? e.line ?? logWords(e.detail, ww));
-            return (
-              <li key={`${e.at}-${e.kind}-${i}`}>
-                <span className="wt-at">{dayText(e.at, false, locale)}</span>
-                <div>
-                  <p>{i === 0 && fresh ? <span className="marked">{line}</span> : line}</p>
-                  {plain !== null && (
-                    <Fold summary={t("noted.how")}>
-                      <p className="wt-work">{e.line ?? logWords(e.detail, ww)}</p>
-                    </Fold>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <ul className="wt-notes">{noted.slice(0, FIRST_NOTES).map(row)}</ul>
+          {noted.length > FIRST_NOTES && (
+            <Fold summary={t("activity.more", { count: noted.length - FIRST_NOTES })}>
+              <ul className="wt-notes">{noted.slice(FIRST_NOTES).map(row)}</ul>
+            </Fold>
+          )}
+        </>
       )}
     </SheetCard>
   );
@@ -521,12 +545,11 @@ function GoalsCard({ log }: { log: LogEntry[] }) {
           <li key={g.subject}>
             <Link href="/progress">{g.subject}</Link>
             <span>
-              {g.verdict
-                ? goalTr(`check.verdict.${g.verdict}`)
-                : (g.line ?? logWords(g.detail, ww))}
-              {g.judged_from && (
-                <> · {t("goals.from", { date: dayText(g.judged_from, false, locale) })}</>
-              )}
+              {g.judged_from
+                ? t("goals.from", { date: dayText(g.judged_from, false, locale) })
+                : g.verdict
+                  ? goalTr(`check.verdict.${g.verdict}`)
+                  : (g.line ?? logWords(g.detail, ww))}
             </span>
           </li>
         ))}
@@ -549,7 +572,7 @@ function ActivityCard({ log }: { log: LogEntry[] }) {
   );
   return (
     <section className="wt-log">
-      <Fold summary={t("activity.label")}>
+      <Fold summary={t("activity.label")} className="on-desk wt-log-fold">
         {work.length === 0 ? (
           <p className="wt-empty">{t("activity.empty")}</p>
         ) : (
@@ -898,7 +921,10 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
         <>
           {(wa.yours || !canSend) && (
             <p className="wt-why">
-              {[wa.yours && t("whatsapp.none"), t(canSend ? "whatsapp.only" : "whatsapp.notSetUp")]
+              {[
+                wa.yours && canSend && t("whatsapp.none"),
+                t(canSend ? "whatsapp.only" : "whatsapp.notSetUp"),
+              ]
                 .filter(Boolean)
                 .join(join)}
             </p>
@@ -1077,9 +1103,12 @@ export function WatchSettingsScreen({
         )}
       </div>
       {failed ? (
-        <p className="wt-wait">{t("failed.lede")}</p>
+        <>
+          <p className="wt-wait">{t("failed.lede")}</p>
+          <Retry />
+        </>
       ) : (
-        !modules && <p className="wt-wait">{t("reading")}</p>
+        !modules && <p className="wt-wait">{s("loading")}</p>
       )}
       <p className="wt-delete">
         <Link href="/settings/data">{nav("erasure")}</Link>
@@ -1121,6 +1150,7 @@ export function WatchScreen({ reading }: { reading: WatchReading | null }) {
     return (
       <Frame title={t("failed.title")}>
         <p className="wt-wait">{t("failed.lede")}</p>
+        <Retry />
       </Frame>
     );
   }

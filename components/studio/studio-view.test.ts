@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { trFor } from "../../lib/i18n/server-tr";
 import { WAITING_FOR_LABEL } from "../../lib/content/candidates";
@@ -20,7 +21,6 @@ import {
   parseTerms,
   researchNotice,
   runningWords,
-  studioHeadline,
   timeText,
   setProgress,
   slotDay,
@@ -34,32 +34,13 @@ import {
   videoWhy,
 } from "./studio-view";
 
-const group = {
-  page_name: "Saltmarsh Pottery",
-  format: "video" as const,
-  running_days: 143,
-  active: true,
-};
-
 describe("the creative studio's words", () => {
-  it("asks what the next video is about until there are ads to name", () => {
-    expect(studioHeadline({ last_read: null, groups: [] })).toBe(
-      "What should your next video be about?",
-    );
-    const last_read = {
-      id: "r",
-      read_at: "2026-10-26T10:00:00.000Z",
-      country: "IE",
-      terms: ["mug"],
-      ads_read: 6,
-      requests: 7,
-      refresh_from: "2026-10-27T10:00:00.000Z",
-      refresh_allowed: false,
-    };
-    expect(studioHeadline({ last_read, groups: [] })).toBe("What should your next video be about?");
-    expect(studioHeadline({ last_read, groups: [group as never] })).toBe(
-      "Saltmarsh Pottery's video has run 143 days: the longest-running concept I found.",
-    );
+  it("opens on the question, and heads the ads with how they are ranked, never as results", () => {
+    expect(en.studio.headline.next).toBe("What should your next video be about?");
+    expect(en.studio.niche.ranked).toContain("not results");
+    const screen = readFileSync("components/studio/StudioScreen.tsx", "utf8");
+    expect(screen).toContain('tr("niche.ranked"');
+    expect(screen).toContain("niche.caveats.map");
   });
 
   it("D110: names no model, key or token in any language, and Hungarian says szakma", () => {

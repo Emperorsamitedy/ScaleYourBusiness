@@ -75,9 +75,7 @@ const noIso = (s: string) => expect(s).not.toMatch(/\d{4}-\d{2}-\d{2}|rule \d/i)
 describe("the head", () => {
   it("states the measured fact as the plan words it", () => {
     const h = cartsHeadline(view());
-    expect(h).toBe(
-      "€1,240 was left in carts in the last 30 days; 9 of the 41 shoppers can be emailed.",
-    );
+    expect(h).toBe("€1,240 left in carts in 30 days");
     noIso(h);
   });
 

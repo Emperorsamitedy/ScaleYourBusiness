@@ -180,7 +180,7 @@ describe("loadCharts — a salon's bookings import", () => {
       expect(noShows.total.low_minor).toBeGreaterThan(0);
     }
     const capacity = market.components.find((c) => c.key === "empty_capacity");
-    expect(capacity?.status === "priced" && capacity.basis_note).toMatch(/STATED \(40 a week\)/);
+    expect(capacity?.status === "priced" && capacity.basis_note).toMatch(/stated \(40 a week\)/);
     expect(market.headline.text).toMatch(/a month is slipping away/);
     expect(market.events).toContainEqual(
       expect.objectContaining({

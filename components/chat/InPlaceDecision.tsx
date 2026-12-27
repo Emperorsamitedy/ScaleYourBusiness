@@ -6,8 +6,8 @@
 // It reads the queue for that one proposal and shows Home's own decision
 // card: two equal answers, a reason on decline, a signed-in person,
 // through PUT /api/proposals like the queue itself. A proposal that is not
-// waiting (held back by a limit, already answered) gets the plain line and
-// the link to the queue instead of buttons.
+// waiting (held back by a limit, already answered) gets the link to the
+// queue, which says what became of it, instead of buttons.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -64,8 +64,10 @@ export function InPlaceDecision({ id }: { id: string }) {
   if (found.state === "reading") return null;
   if (found.state === "other") {
     return (
-      <p className="ak-queued inset">
-        {tr("queued.text")} <Link href="/proposals">{tr("queued.link")}</Link>
+      <p className="ak-queued">
+        <Link className="act" href="/proposals">
+          {tr("queued.link")}
+        </Link>
       </p>
     );
   }
@@ -81,7 +83,6 @@ export function InPlaceDecision({ id }: { id: string }) {
     : null;
   return (
     <div className="ak-decide">
-      <p className="ak-queued inset">{tr("queued.text")}</p>
       <DecisionCard
         proposal={p}
         range={r ? rangeWords(r, locale) : null}

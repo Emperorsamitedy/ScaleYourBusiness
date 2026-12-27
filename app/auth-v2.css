@@ -73,14 +73,14 @@
   letter-spacing: -0.02em;
 }
 .ax-title-lg {
-  font-size: 34px;
+  font-size: 28px;
   letter-spacing: -0.025em;
 }
 .ax-sub,
 .ax-copy {
   margin: 0;
   overflow-wrap: anywhere;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ax-muted);
 }
@@ -90,7 +90,7 @@
 }
 .ax-switch {
   margin: 24px 0 0;
-  font-size: 15px;
+  font-size: 14px;
   color: #c3cad6;
 }
 .ax-switch a {
@@ -190,7 +190,7 @@
   row-gap: 4px;
 }
 .ax-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #006b45;
   background: #e3f5ee;
@@ -371,7 +371,7 @@
 }
 .ax-signup .ax-logo {
   align-self: flex-start;
-  font-size: 26px;
+  font-size: 28px;
 }
 .ax-signup-main {
   margin-top: 72px;
@@ -381,7 +381,7 @@
 }
 .ax-switch-light {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ax-muted);
 }
 .ax-switch-light a {
@@ -594,7 +594,7 @@
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.01em;
@@ -719,8 +719,6 @@
   margin: 0;
   font-family: var(--f-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #006b45;
 }
 .ax-check .ax-col-in {
@@ -730,7 +728,7 @@
    the screen, on paper, level with the language switch in the corner. */
 .ax-back {
   margin-bottom: 18px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .ax-back a {
   display: inline-flex;
@@ -796,11 +794,11 @@ select.ax-input {
   gap: 10px;
 }
 .ax-result .ax-title {
-  font-size: 22px;
+  font-size: 20px;
 }
 .ax-result .entry-figure {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ax-ink);
@@ -819,7 +817,7 @@ select.ax-input {
 }
 .ck-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -867,7 +865,7 @@ select.ax-input {
   gap: 10px;
   align-self: flex-start;
   min-height: 32px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
 .ck-tick input {
@@ -885,7 +883,7 @@ select.ax-input {
 .ax-check .ax-textbtn {
   align-self: center;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .ck-result {
   display: flex;
@@ -910,7 +908,7 @@ select.ax-input {
 }
 .ck-h {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -927,7 +925,7 @@ select.ax-input {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 16px;
   row-gap: 6px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .ck-bars dt,
 .ck-prices dt {
@@ -960,13 +958,13 @@ select.ax-input {
 .ck-say,
 .ck-sub {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
 }
 .ck-figure {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -974,7 +972,7 @@ select.ax-input {
 }
 .ck-work {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
@@ -984,7 +982,7 @@ select.ax-input {
   gap: 8px;
   margin: 0;
   padding-left: 18px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .ck-facts a {
@@ -1056,7 +1054,7 @@ select.ax-input {
   padding: 0 14px;
   border: 1.5px solid var(--ax-line);
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ax-ink);
   transition:
     border-color 0.15s,
@@ -1160,10 +1158,26 @@ select.ax-input {
 .ax-pricing {
   padding-bottom: 56px;
 }
+.ax-pricing-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1080px;
+}
+.ax-pricing-bar > a:last-child:not(.ax-logo) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  text-underline-offset: 3px;
+}
 .ax-pricing-main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   width: 100%;
   max-width: 1080px;
   margin-top: 40px;
@@ -1171,17 +1185,16 @@ select.ax-input {
 .ax-pricing-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 680px;
-}
-.ax-pricing-head .ax-kicker {
-  color: #2bd594;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 .ax-pricing-head .ax-title {
   color: #ffffff;
+  font-size: 38px;
 }
 .ax-pricing-head .ax-copy {
   color: #c3cad6;
+  font-size: 16px;
 }
 .ax-plans {
   display: grid;
@@ -1192,52 +1205,109 @@ select.ax-input {
 .ax-plan {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 26px 24px 24px;
+  padding: 24px;
   border-radius: 16px;
   background: #ffffff;
   color: var(--ax-ink);
 }
 .ax-plan-name {
   margin: 0;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 700;
-  color: #006b45;
+  line-height: 1.2;
+}
+.ax-plan-role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ax-muted);
 }
 .ax-plan-price {
-  margin: 0;
-  font-size: 30px;
+  margin: 20px 0 4px;
+  font-size: 14px;
+  color: var(--ax-muted);
+}
+.ax-plan-price b {
+  font-size: 38px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-ink);
 }
-.ax-plan .ax-note {
-  line-height: 1.5;
-}
-/* The buttons sit at the foot of each card, so three cards of unequal words end level. */
 .ax-plan-acts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 10px;
+  gap: 4px;
+  margin: 20px 0;
+}
+.ax-plan-acts .ax-btn {
+  min-height: 44px;
+  font-size: 14px;
+}
+.ax-plan-acts .ax-textbtn {
+  align-self: center;
+  min-height: 44px;
 }
 .ax-plan-acts .billing-action {
   display: flex;
   flex-direction: column;
+  font-size: 13px;
 }
-.ax-plan-extra {
-  max-width: 520px;
+.ax-plan-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ax-plan-lines li {
+  padding: 10px 0;
+  border-top: 1px solid var(--ax-soft);
+}
+.ax-plan-lines .is-all {
+  font-weight: 600;
+}
+/* The terms once, under the plans: a name and what it means, a line each. */
+.ax-terms {
+  margin: 0;
+  padding: 8px 24px;
+}
+.ax-terms > div {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 14px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ax-terms > div + div {
+  border-top: 1px solid var(--ax-soft);
+}
+.ax-terms dt {
+  font-weight: 600;
+}
+.ax-terms dd {
+  margin: 0;
+  color: var(--ax-muted);
 }
 .ax-pricing .ax-switch {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 @media (max-width: 960px) {
   .ax-plans {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ax-plan-extra {
-    max-width: none;
+  .ax-terms > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .ax-pricing-main {
+    margin-top: 24px;
+  }
+  .ax-pricing-head .ax-title {
+    font-size: 28px;
   }
 }
 
@@ -1399,14 +1469,12 @@ select.ax-input {
   margin: 0;
   font-family: var(--f-mono), "IBM Plex Mono", ui-monospace, monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #006b45;
 }
 .ax-dress .auth-title {
   margin: 0;
   font-family: inherit;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -1414,7 +1482,7 @@ select.ax-input {
 }
 .ax-dress .auth-copy {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ax-muted);
 }
@@ -1441,7 +1509,7 @@ select.ax-input {
 .ax-dress .idea-result .idea-h,
 .ax-dress .idea-h {
   margin: 14px 0 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -1452,14 +1520,14 @@ select.ax-input {
 }
 .ax-dress .entry-figure {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ax-ink);
 }
 .ax-dress .idea-list {
   margin: 2px 0 4px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ax-muted);
 }
@@ -1496,7 +1564,7 @@ select.ax-input {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ax-ink);
 }

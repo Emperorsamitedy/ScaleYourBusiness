@@ -17,15 +17,6 @@
   margin-top: 15px;
 }
 
-.ct-line {
-  margin: 14px 0 0;
-  max-width: var(--measure);
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--desk-ink-2);
-}
-
 .ct-table-wrap {
   overflow-x: auto;
   margin: 0 -8px;
@@ -67,14 +58,14 @@
   display: block;
   margin-top: 2px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--sheet-ink-2);
 }
 
 .ct-copy {
   margin: 12px 0 0;
   max-width: var(--measure);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .ct-copy:first-child {
@@ -82,28 +73,28 @@
 }
 .ct-quiet {
   color: var(--sheet-ink-2);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .ct-copy.live {
   display: flex;
   align-items: center;
   gap: var(--s-2);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .ct-assumed {
   margin: 10px 0 0;
   padding-left: 18px;
   font-family: var(--f-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
 .ct-notes {
   margin: 0;
   padding-left: 18px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .ct-notes li + li {
@@ -120,18 +111,7 @@
 .ct-foot-row .word {
   margin-left: 8px;
 }
-.ct-foot-row .act {
-  min-height: 44px;
-}
 
-.ct-foot {
-  margin: 22px 0 0;
-  max-width: var(--measure);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--desk-ink-2);
-}
 .ct-wait {
   padding-top: 22px;
   font-family: var(--f-mono);
@@ -164,7 +144,7 @@
 }
 .ct-figs dd {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 650;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -202,17 +182,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 650;
 }
 .ct-steps h3 {
   margin: 2px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
 }
 .ct-steps p {
   margin: 3px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--sheet-ink-2);
 }
@@ -231,6 +211,6 @@
     gap: 10px 24px;
   }
   .ct-figs dd {
-    font-size: 22px;
+    font-size: 20px;
   }
 }

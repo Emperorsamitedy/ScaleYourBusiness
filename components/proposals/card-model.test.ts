@@ -2,7 +2,15 @@
 
 import { describe, expect, it } from "vitest";
 import type { CardProposal } from "./card-model";
-import { cardState, gainLine, limitLines, readsAsWords, undoLine, worstCase } from "./card-model";
+import {
+  cardState,
+  gainLine,
+  limitLines,
+  readsAsWords,
+  splitSummary,
+  undoLine,
+  worstCase,
+} from "./card-model";
 
 const NOW = new Date("2026-11-10T09:00:00Z");
 
@@ -33,30 +41,30 @@ describe("cardState", () => {
 
   it("a pending one past its window reads as expired, with no buttons", () => {
     const s = cardState({ ...base, expires_at: "2026-11-10T09:00:00.000Z" }, NOW);
-    expect(s).toMatchObject({ kind: "closed", word: "EXPIRED" });
+    expect(s).toMatchObject({ kind: "closed", word: "Expired" });
   });
 
   it("an expired, approved, declined, changed or blocked one says so", () => {
     const at = "2026-11-09T14:02:00.000Z";
-    expect(cardState({ ...base, status: "expired" }, NOW)).toMatchObject({ word: "EXPIRED" });
+    expect(cardState({ ...base, status: "expired" }, NOW)).toMatchObject({ word: "Expired" });
     expect(cardState({ ...base, status: "approved", decided_at: at }, NOW)).toMatchObject({
       kind: "closed",
-      word: "APPROVED",
+      word: "Approved",
     });
     expect(cardState({ ...base, status: "executed", decided_at: at }, NOW)).toMatchObject({
-      word: "DONE",
+      word: "Done",
     });
     expect(cardState({ ...base, status: "rejected", decided_at: at }, NOW)).toMatchObject({
-      word: "DECLINED",
+      word: "Declined",
     });
     expect(cardState({ ...base, status: "changes_requested", decided_at: at }, NOW)).toMatchObject({
-      word: "CHANGES REQUESTED",
+      word: "Changes requested",
     });
     const blocked = cardState(
       { ...base, status: "blocked", blocked_by_limit: "13.5: never raise prices" },
       NOW,
     );
-    expect(blocked).toMatchObject({ word: "HELD BACK" });
+    expect(blocked).toMatchObject({ word: "Held back" });
     expect(blocked.kind === "closed" && blocked.sentence).toBe(
       "I held this back myself: you said “never raise prices”. It isn't up for a decision.",
     );
@@ -88,7 +96,7 @@ describe("the figures", () => {
 
   it("states the worst case with its money and words, or says none was forecast", () => {
     expect(worstCase(base)).toBe("−€1,200: fewer regulars");
-    expect(worstCase({ ...base, scenario: {} })).toBe("No worst case was forecast for this one.");
+    expect(worstCase({ ...base, scenario: {} })).toBe("Not forecast for this one.");
   });
 
   // 2026-11-18: an estimate printed to the cent claims more than it knows.
@@ -112,7 +120,7 @@ describe("the figures", () => {
   });
 
   it("says whether it can be undone", () => {
-    expect(undoLine(base)).toMatchObject({ reversible: true, word: "REVERSIBLE · EASY TO UNDO" });
+    expect(undoLine(base)).toMatchObject({ reversible: true, word: "Reversible · easy to undo" });
     expect(undoLine({ ...base, reversibility: null }).reversible).toBe(false);
   });
 
@@ -130,6 +138,26 @@ describe("the figures", () => {
   });
 });
 
+describe("splitSummary", () => {
+  it("cuts a paragraph where its writer paused, and loses none of it", () => {
+    const long =
+      "Investigate: Revenue (EUR) fell 59% below the expected level for 2 days in a row: 1 358.00 EUR on 2026-12-26 against an expected 3 303.13 EUR.";
+    expect(splitSummary(long)).toEqual({
+      title: "Investigate: Revenue (EUR) fell 59% below the expected level for 2 days in a row",
+      rest: "1 358.00 EUR on 2026-12-26 against an expected 3 303.13 EUR.",
+    });
+  });
+
+  it("leaves a short summary, and one with no pause outside a quotation, whole", () => {
+    expect(splitSummary("Raise the price by 8%")).toEqual({
+      title: "Raise the price by 8%",
+      rest: null,
+    });
+    const quoted = `On fernhill.example: “${"speckle glaze. Every one is ".repeat(5)}”`;
+    expect(splitSummary(quoted)).toEqual({ title: quoted, rest: null });
+  });
+});
+
 describe("limitLines", () => {
   it("names what it was checked against, and what it couldn't check", () => {
     const lines = limitLines([
@@ -137,24 +165,22 @@ describe("limitLines", () => {
       { quote: "nothing that embarrasses the brand", enforcement: "manual" },
     ]);
     expect(lines).toEqual([
-      "Checked against “never discount”: it doesn't go against it.",
-      "I can't check “nothing that embarrasses the brand” for you: weigh this against it yourself.",
+      "Doesn't go against “never discount”",
+      "I can't check “nothing that embarrasses the brand”: weigh that yourself",
     ]);
   });
 
-  it("speaks of several limits in the plural", () => {
+  it("names several limits in one line", () => {
     expect(
       limitLines([
         { quote: "never discount", enforcement: "auto" },
         { quote: "no cold email", enforcement: "auto" },
       ]),
-    ).toEqual([
-      "Checked against “never discount” and “no cold email”: it doesn't go against them.",
-    ]);
+    ).toEqual(["Doesn't go against “never discount” and “no cold email”"]);
   });
 
   it("says plainly when there was nothing to check against", () => {
-    expect(limitLines(null)[0]).toMatch(/nothing to check it against/);
-    expect(limitLines([])[0]).toMatch(/question 13\.5/);
+    expect(limitLines(null)[0]).toMatch(/None set/);
+    expect(limitLines([])[0]).toMatch(/nothing to check/);
   });
 });

@@ -417,7 +417,7 @@ export function menuItems(group: Group): Item[] {
 }
 
 /** Screens that already carry the emergency stop in their own body. */
-const OWN_STOP = ["/content"]; // /site gave its own up on 2026-11-23: the bar carries it
+const OWN_STOP: readonly string[] = []; // /site (2026-11-23) and /content (2026-12-27) gave theirs up: the bar carries it
 
 /** Pure: whether the bar across the top carries the emergency stop on this path. */
 export function stripStop(path: string): boolean {

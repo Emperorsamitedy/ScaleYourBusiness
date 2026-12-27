@@ -48,7 +48,7 @@
 .rq-mark {
   color: var(--desk-ink);
   font-family: var(--f-display);
-  font-size: 17.5px;
+  font-size: 20px;
   font-weight: var(--w-display, 700);
   letter-spacing: var(--ls-display, -0.01em);
   line-height: 1.1;
@@ -57,7 +57,7 @@
 .rq-ctx,
 .rq-clock {
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--desk-ink-2);
 }
 .rq-live {
@@ -65,7 +65,7 @@
   align-items: center;
   gap: 9px;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
   color: var(--live-desk);
@@ -76,88 +76,44 @@
   background: var(--live-desk);
 }
 
-/* ── the layout: sub-nav | content ── */
-
-.rq-grid {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 14px;
-  padding: 18px 17px 45px 14px;
+/* The app shows its own bar: the report's masthead is for paper and for a
+   shared link, which has no other. */
+@media screen {
+  .rq-mast-print {
+    display: none;
+  }
 }
+
+/* ── the layout: findings beside the key figures ── */
+
 .rq-main {
   min-width: 0;
 }
 .rq-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 15px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
-
-/* ── the sub-nav ── */
-
-.rq-sub {
-  position: sticky;
-  top: 16px;
-  align-self: start;
+.rq-ph .ph-main {
+  flex: 1 1 420px;
+  min-width: 0;
 }
-.rq-sub ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.rq-sub-i {
+.rq-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 10px 12px 10px 14px;
-  border-left: 3px solid transparent;
-  font-family: var(--f-mono);
-  font-size: 14px;
-  color: var(--desk-ink-2);
-  text-decoration: none !important;
-  border-radius: 0 var(--r-s, 0) var(--r-s, 0) 0;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-a.rq-sub-i:hover {
-  color: var(--desk-ink);
+.rq a.act {
+  text-decoration: none;
 }
-.rq-sub-i.on {
-  background: #1c2e24;
-  border-left-color: var(--desk-ink);
-  color: var(--desk-ink);
-  font-weight: 600;
-}
-.rq-sub-i.off {
-  cursor: default;
-}
-.rq-sub-n {
-  font-variant-numeric: tabular-nums;
-  font-weight: 400;
-  color: var(--desk-ink);
-}
-.rq-sub-i.off .rq-sub-n {
-  color: var(--desk-ink-2);
-}
-.rq-sub-rule {
-  margin: 12px 14px;
-  border: 0;
-  border-top: 1px solid var(--desk-rule);
-}
-.rq-print {
-  margin: 15px 0 0 16px;
-  padding: 8px 10px;
+.rq-actions .act {
   background: transparent;
-  border: 1px solid var(--desk-ink-2);
+  border-color: var(--desk-ink-2);
   color: var(--desk-ink);
-  font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
-  letter-spacing: var(--caps-ls, 0.08em);
-  text-transform: var(--caps, uppercase);
-  cursor: pointer;
-  border-radius: var(--r-s, 0);
 }
-.rq-print:hover {
+.rq-actions .act:hover,
+.rq-actions .act.solid {
   background: var(--desk-ink);
   color: var(--desk);
 }
@@ -167,20 +123,11 @@ a.rq-sub-i:hover {
 .rq-label {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: var(--caps-ls, 0.12em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
-}
-/* S8: the facts under the report have moved since it was written. */
-.rq-stale {
-  max-width: var(--measure);
-  margin: 6px 0 0;
-  padding-left: 10px;
-  border-left: 2px solid var(--sheet-ink);
-  font-size: 14px;
-  color: var(--sheet-ink);
 }
 .rq-none {
   color: var(--sheet-ink-2);
@@ -188,7 +135,7 @@ a.rq-sub-i:hover {
 .rq-prose {
   max-width: var(--measure);
   margin: 0 0 10px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .rq-alert {
@@ -209,61 +156,6 @@ a.rq-sub-i:hover {
   font-size: 13px;
 }
 
-/* ── the diagnostic panel ── */
-
-.rq-panel {
-  background: var(--paper);
-  color: var(--sheet-ink);
-  border: var(--card-border, 1px solid var(--rule));
-  border-radius: var(--r-card, 0);
-  overflow: clip;
-}
-.rq-panel-head {
-  padding: 17px 18px 14px;
-  border-bottom: var(--card-head-rule, 3px double var(--sheet-ink));
-}
-.rq-head-line {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 12px 0 14px;
-  font-weight: 400;
-}
-.rq-big {
-  font-family: var(--f-display);
-  font-size: clamp(24px, 2.49vw, 35.5px);
-  font-weight: var(--w-display, 700);
-  line-height: 1;
-  letter-spacing: var(--ls-display, -0.01em);
-  font-variant-numeric: tabular-nums;
-}
-.rq-big-unit {
-  font-family: var(--f-mono);
-  font-size: 13.5px;
-  color: var(--sheet-ink-2);
-}
-.rq-tally {
-  margin: 0;
-  font-family: var(--f-mono);
-  font-size: 13.5px;
-  color: var(--sheet-ink-2);
-}
-.rq-n {
-  font-weight: 600;
-}
-.rq-n.alarm {
-  color: var(--alarm);
-}
-.rq-n.drift {
-  color: var(--drift);
-}
-.rq-n.ok {
-  color: var(--ok);
-}
-.rq-n.low {
-  color: var(--low);
-}
 .rq-summary {
   max-width: var(--measure);
   margin: 12px 0 0;
@@ -278,168 +170,80 @@ a.rq-sub-i:hover {
   color: var(--sheet-ink-2);
 }
 
-/* the results table */
+/* the plain ruled tables sit in their card */
 .rq-table-wrap {
   /* Holds the header's spoken-only words too, so they can't widen the page. */
   position: relative;
-  padding: 0 12px;
   overflow-x: auto;
 }
-.rq-table {
+
+/* the key figures: a name, its figure, and the way to its working */
+.rq-key {
   width: 100%;
   border-collapse: collapse;
 }
-.rq-table thead th {
-  padding: 15px 8px 10px;
-  border-bottom: 1px solid var(--sheet-ink);
-  font-family: var(--f-mono);
-  font-size: calc(11px + var(--caps-bump, 0px));
-  font-weight: 500;
-  letter-spacing: var(--caps-ls, 0.1em);
-  text-transform: var(--caps, uppercase);
-  text-align: left;
-  white-space: nowrap;
-  color: var(--sheet-ink-2);
-}
-.rq-table thead th.num {
-  text-align: right;
-}
-.rq-table thead th.rq-wrap {
-  white-space: normal;
-  min-width: 7em;
-}
-.rq-table .word {
-  white-space: normal;
-}
-.rq-table tbody th,
-.rq-table tbody td {
-  padding: 9px 8px;
+.rq-key th,
+.rq-key td {
+  padding: 10px 0;
   border-bottom: 1px solid var(--rule-soft);
+  vertical-align: baseline;
+}
+.rq-key tbody tr:first-child > * {
+  padding-top: 2px;
+}
+.rq-key tbody tr:last-child > * {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.rq-key tbody th {
+  padding-right: 12px;
   text-align: left;
-  vertical-align: middle;
+  font-size: 14px;
+  font-weight: 400;
 }
-.rq-table tbody tr.on {
-  background: var(--inset);
+.rq-key tbody th .word {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
 }
-/* the selected row: a 3px ink bar inside its first cell (a border here
-   would widen the collapsed table past the sheet) */
-.rq-table tbody tr > th {
-  position: relative;
-}
-.rq-table tbody tr.on > th::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--sheet-ink);
-}
-.rq-table tbody tr.on > th,
-.rq-table tbody tr.on > td {
-  border-top: 1px solid var(--sheet-ink);
-  border-bottom: 1px solid var(--sheet-ink);
-}
-.rq-measure {
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  min-width: 8.5em;
-}
-.rq-table .num {
+.rq-key .num {
   text-align: right;
-  font-family: var(--f-fig);
+  font-size: 14px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.rq-result {
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
+.rq-key .rq-none {
+  font-weight: 400;
+  font-size: 13px;
 }
-.rq-unit {
-  font-weight: 600;
-}
-.rq-prior {
-  font-size: 14px;
-  color: var(--sheet-ink-2);
-  white-space: nowrap;
-}
-.rq-range {
-  font-family: var(--f-mono);
-}
-.rq-basis-w {
-  font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
-  letter-spacing: var(--caps-ls, 0.08em);
-  text-transform: var(--caps, uppercase);
+.rq-was {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
   color: var(--sheet-ink-2);
 }
-.rq-why-cell {
+.rq-key .rq-key-why {
   width: 1%;
+  padding-left: 16px;
   text-align: right;
 }
-/* One word, one line: the arrow under it left with the owner app's other arrows (2026-11-18). */
-.rq-why-btn {
-  display: inline-flex;
-  align-items: center;
-  min-width: 54px;
-  min-height: 40px;
-  justify-content: center;
-  padding: 0 14px;
-  border: 1px solid var(--sheet-ink);
-  background: var(--paper);
+.rq-link {
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--sheet-ink);
-  font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
-  font-weight: 500;
-  letter-spacing: var(--caps-ls, 0.08em);
-  text-transform: var(--caps, uppercase);
-  line-height: 1.5;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition:
-    background-color var(--d-press) linear,
-    color var(--d-press) linear;
-  border-radius: var(--r-s, 0);
 }
-.rq-why-btn:hover,
-.rq-why-btn[aria-pressed="true"] {
-  background: var(--sheet-ink);
-  color: var(--paper);
+.rq-link:hover {
+  text-decoration-thickness: 2px;
 }
-.rq-legend {
-  margin: 0;
-  padding: 14px 18px 14px;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--sheet-ink-2);
-}
+/* ── how one figure was worked out ── */
 
-/* ── the derivation sheet ── */
-
-.rq-why-slot {
-  position: sticky;
-  top: calc(var(--sx-top, 0px) + 16px);
-  scroll-margin-top: calc(var(--sx-top, 0px) + 16px);
-}
-.rq-why {
-  background: var(--paper);
-  color: var(--sheet-ink);
-  border: var(--card-border, 1px solid var(--rule));
-  border-radius: var(--r-card, 0);
-  overflow: clip;
-}
-.rq-why-head {
-  padding: 15px 17px 14px;
-  border-bottom: var(--card-head-rule, 3px double var(--sheet-ink));
-}
-.rq-why-title {
-  margin: 10px 0 0;
-  font-family: var(--f-display);
-  font-size: 18.5px;
-  font-weight: var(--w-display, 700);
-  line-height: 1.15;
-}
 .rq-why-fig {
   display: flex;
   align-items: baseline;
@@ -449,38 +253,21 @@ a.rq-sub-i:hover {
 }
 .rq-why-num {
   font-family: var(--f-display);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: var(--w-display, 700);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.rq-why-unit {
-  font-family: var(--f-display);
-  font-size: 19.5px;
-  font-weight: var(--w-display, 700);
-  margin-left: -8px;
+.rq-working > .rq-prose {
+  margin: 12px 0 0;
 }
-.rq-why-body {
-  padding: 4px 17px 15px;
-}
-.rq-why-body > .rq-label {
-  margin: 14px 0 8px;
-}
-.rq-why-words {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+.rq-working > .rq-label {
+  margin: 14px 0 4px;
 }
 .rq-why-formula {
   margin: 8px 0 0;
   font-family: var(--f-fig);
-  font-size: 12.5px;
-  color: var(--sheet-ink-2);
-}
-.rq-why-none {
-  margin: 8px 0 0;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .rq-inputs,
@@ -506,7 +293,7 @@ a.rq-sub-i:hover {
   display: block;
   margin-top: 3px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
   color: var(--sheet-ink-2);
@@ -514,7 +301,7 @@ a.rq-sub-i:hover {
 .rq-in-val {
   white-space: nowrap;
   font-family: var(--f-fig);
-  font-size: 13.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: right;
   overflow-wrap: anywhere;
@@ -532,7 +319,7 @@ a.rq-sub-i:hover {
   color: var(--sheet-ink-2);
 }
 .rq-hist-t {
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -590,15 +377,10 @@ a.rq-sub-i:hover {
   gap: 6px 12px;
   margin: 0 0 6px;
 }
-.rq-ref {
-  font-family: var(--f-mono);
-  font-size: 13px;
-  font-weight: 600;
-}
 .rq-item-title {
   margin: 0 0 8px;
   font-family: var(--f-display);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   line-height: 1.2;
 }
@@ -607,7 +389,7 @@ a.rq-sub-i:hover {
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--sheet-ink-2);
 }
@@ -637,15 +419,8 @@ a.rq-sub-i:hover {
 .rq-forecast {
   margin: 10px 0;
 }
-.rq-range-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin: 0 0 6px;
-}
 .rq-range-fig {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 .rq-cases {
@@ -659,14 +434,6 @@ a.rq-sub-i:hover {
   font-size: 12px;
   color: var(--sheet-ink-2);
   overflow-wrap: anywhere;
-}
-.rq-inset {
-  margin: 10px 0;
-  padding: 10px 12px;
-  background: var(--inset);
-  border: 1px solid var(--rule);
-  font-size: 14px;
-  border-radius: var(--r-ctl, 0);
 }
 .rq-sub-h {
   margin: 12px 0 0;
@@ -715,7 +482,7 @@ a.rq-sub-i:hover {
 .rq-gap-b {
   margin: 4px 0 0;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .rq-foot {
@@ -735,197 +502,150 @@ a.rq-sub-i:hover {
   color: var(--desk-ink);
 }
 
-/* ── narrow: the sub-nav above, the derivation sheet under the panel ── */
+/* A finding: its urgency, what it says, where; the rest opens under it. */
+.rq-finds > li {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.rq-finds > li:last-child {
+  border-bottom: 0;
+}
+.rq-find > summary {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto 1ch;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rq-find > summary::-webkit-details-marker {
+  display: none;
+}
+.rq-find > summary::after {
+  content: "+";
+  color: var(--sheet-ink-2);
+}
+.rq-find[open] > summary::after {
+  content: "\2212";
+}
+.rq-find > summary:hover .rq-item-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.rq-find > summary:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.rq-find .word {
+  font-size: 13px;
+}
+.rq-find .rq-item-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rq-find-body {
+  padding: 0 0 14px 76px;
+}
 
-@media (max-width: 900px) {
-  .rq-grid {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px 14px 34px;
-  }
-  .rq-sub {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 0;
-  }
-  .rq-sub ul {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .rq-sub-i {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-  .rq-sub-rule {
-    display: none;
-  }
-  .rq-print {
-    margin: 0 0 0 8px;
-  }
+/* A recommendation: what and how hard on the left, what it is worth on the
+   right, its two answers on its last line. */
+.rq-rec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: center;
+}
+.rq-rec .rq-item-title {
+  margin: 0 0 4px;
+}
+.rq-rec-main {
+  align-self: start;
+}
+.rq-rec-range {
+  align-self: start;
+  margin: 0;
+  text-align: right;
+}
+.rq-rec-range .rq-range-fig {
+  display: block;
+  white-space: nowrap;
+}
+.rq-rec > .fold {
+  grid-column: 1;
+  align-self: center;
+}
+.rq-rec > .fold[open] {
+  grid-column: 1 / -1;
+}
+.rq-rec > .rp-actions,
+.rq-rec > .rq-responded {
+  grid-column: 2;
+  justify-self: end;
+  margin: 6px 0 0;
+}
+.rq-rec > .rp-decline {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
   .rq-top {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rq-why-slot {
-    position: static;
-  }
 }
 
-/* ── inside the frame: laid out by the room the left column leaves ──
-   Measured on the report itself, not the window: the column, Lex's lane and
-   Lex docked beside the page each take some of it, and a very wide window is
-   drawn larger. First the sub-nav goes above, then the cells sit closer,
-   then the derivation sheet goes under the panel; the results table is never
-   cut. A phone has no column and keeps the rules above and below. */
-
-@media screen and (min-width: 760px) {
-  .app-main .rq {
-    container: report / inline-size;
-  }
-}
-@container report (max-width: 1379px) {
-  .rq-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rq-sub {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 0;
-  }
-  .rq-sub ul {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .rq-sub-i {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-  .rq-sub-rule {
-    display: none;
-  }
-  .rq-print {
-    margin: 0 0 0 8px;
-  }
-}
-@container report (max-width: 1185px) {
-  .rq-top {
-    grid-template-columns: minmax(0, 1fr) 264px;
-    gap: 12px;
-  }
-  .rq-table-wrap {
-    padding: 0 6px;
-  }
-  .rq-table thead th,
-  .rq-table tbody th,
-  .rq-table tbody td {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-  .rq-table thead th.rq-wrap {
-    min-width: 0;
-  }
-  .rq-measure {
-    min-width: 6.5em;
-  }
-  /* "6,405 €" stays whole; its "/ month" may go under it. */
-  .rq-result {
-    font-size: 14px;
-    white-space: normal;
-  }
-  .rq-unit {
-    display: inline-block;
-  }
-}
-@container report (max-width: 939px) {
-  .rq-top {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rq-why-slot {
-    position: static;
-  }
-}
-
-/* ── phone: the results table stacks, a labelled line per cell ── */
+/* ── phone: one column ── */
 
 @media (max-width: 640px) {
   .rq-mast {
     padding: 10px 14px;
   }
   .rq-mark {
-    font-size: 15px;
+    font-size: 16px;
   }
-  .rq-panel-head,
-  .rq-legend,
-  .rq-empty {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-  .rq-table-wrap {
-    padding: 0;
-  }
-  .rq-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-  .rq-table,
-  .rq-table tbody,
-  .rq-table tr,
-  .rq-table th,
-  .rq-table td {
-    display: block;
-  }
-  .rq-table tbody tr {
-    display: grid;
+  .rq-find > summary {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 10px;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--rule-soft);
   }
-  .rq-table tbody th,
-  .rq-table tbody td {
-    padding: 0;
-    border: 0 !important;
+  .rq-find .word {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .rq-find > summary::after {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .rq-find .rq-item-title,
+  .rq-find .rq-label {
+    grid-column: 1 / -1;
+  }
+  .rq-find-body {
+    padding-left: 0;
+  }
+  .rq-rec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rq-rec-range {
     text-align: left;
   }
-  .rq-table tbody tr.on {
-    border-left: 3px solid var(--sheet-ink);
+  .rq-rec > .rp-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
-  .rq-table tbody tr.on > th::before {
+  .rq-card .rq-svm td:empty {
     display: none;
   }
-  .rq-table tbody th {
+  .rq-rec > .fold,
+  .rq-rec > .rp-actions,
+  .rq-rec > .rq-responded {
     grid-column: 1;
+    justify-self: start;
   }
-  .rq-table tbody td[data-label] {
-    grid-column: 1;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 14px;
+  .rq-actions {
+    width: 100%;
   }
-  .rq-table tbody td[data-label]::before {
-    content: attr(data-label);
-    font-weight: 400;
-    font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
-    letter-spacing: var(--caps-ls, 0.1em);
-    text-transform: var(--caps, uppercase);
-    color: var(--sheet-ink-2);
-  }
-  .rq-table .rq-why-cell {
-    grid-column: 2;
-    grid-row: 1 / span 8;
-    align-self: start;
-    width: auto;
-  }
-  .rq-why-head,
-  .rq-why-body {
-    padding-left: 14px;
-    padding-right: 14px;
+  .rq-actions .act {
+    flex: 1 1 auto;
   }
   .rq-gap {
     flex-direction: column;
@@ -959,7 +679,7 @@ a.rq-sub-i:hover {
   .rq-card .rt td[data-label]::before {
     content: attr(data-label) " · ";
     font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
+    font-size: 12px;
     text-transform: var(--caps, uppercase);
     color: var(--sheet-ink-2);
   }
@@ -985,30 +705,29 @@ a.rq-sub-i:hover {
   .rq-sq {
     background: #111;
   }
-  .rq-grid {
-    display: block;
+  .rq-main,
+  .rq-shared-main {
     padding: 10px 0 0;
   }
   .rq-top {
     display: block;
   }
-  .rq-sub,
-  .rq-why-slot,
-  .rq-why-cell,
-  .rq-why-btn {
-    display: none !important;
+  .rq-ph,
+  .rq-ph .ph-lede {
+    border-color: #111;
+    color: #111;
   }
-  .rq-panel,
-  .rq-card {
+  .rq .cs {
     border: 0;
     background: #fff;
   }
-  .rq-table tbody tr.on {
-    background: none;
+  .rq-find > summary::after {
+    content: none;
   }
   .rq-item,
   .rq-gap,
-  .rq-table tr {
+  .rq-find,
+  .rq-key tr {
     break-inside: avoid;
   }
   .rq-foot,
@@ -1027,10 +746,6 @@ a.rq-sub-i:hover {
     margin-top: 0;
   }
 }
-.rq-table thead th.rq-wrap.num {
-  min-width: 0;
-}
-
 /* ── idea 51: the shared, read-only report — no sub-nav, one column ── */
 
 .rq-shared-main {
@@ -1071,7 +786,7 @@ a.rq-sub-i:hover {
   background: var(--paper);
   color: var(--sheet-ink);
   font-family: var(--f-fig);
-  font-size: 12.5px;
+  font-size: 13px;
   border-radius: var(--r-s, 0);
 }
 .rq-share-list {
@@ -1088,7 +803,7 @@ a.rq-sub-i:hover {
   padding: 10px 0;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .rq-share-item.off {
   color: var(--sheet-ink-2);
@@ -1113,13 +828,6 @@ a.rq-sub-i:hover {
 /* ── the report's small visuals (components/charts/Viz.tsx): its own dated
    figures drawn, never a live series ── */
 
-.rq-panel-head .vz-block {
-  margin: 10px 0 12px;
-  max-width: 420px;
-}
-.rq-range-bar .rbar {
-  width: min(260px, 60vw);
-}
 .rq-svm-viz {
   width: 22%;
   min-width: 110px;
@@ -1137,7 +845,7 @@ a.rq-sub-i:hover {
 }
 .rq-svm-src .rq-ev-key {
   font-family: var(--f-ui, inherit);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 .rq-svm thead .vz-key {
   vertical-align: baseline;
@@ -1151,14 +859,21 @@ a.rq-sub-i:hover {
 
 /* Sentence case: a label the classic look set in capitals starts with one
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
-:is(
-  .rq-live,
-  .rq-print,
-  .rq-label,
-  .rq-table thead th,
-  .rq-basis-w,
-  .rq-why-btn,
-  .rq-in-src
-)::first-letter {
+:is(.rq-live, .rq-label, .rq-in-src)::first-letter {
   text-transform: var(--caps-first, inherit);
+}
+
+/* A little air between the headline and its line. */
+.rq-main .ph-lede {
+  margin-top: 8px;
+}
+/* The language a report was written in, read on the dark page. */
+.rq-main .ph .rq-label {
+  color: var(--desk-ink-2);
+}
+/* On a phone every bar says its own figure, and the scale has no room. */
+@media (max-width: 719px) {
+  .rq-card .vz-axis-row {
+    display: none;
+  }
 }

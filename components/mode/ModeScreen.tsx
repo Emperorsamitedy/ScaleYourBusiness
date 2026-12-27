@@ -20,6 +20,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { BusinessKicker } from "../nav/BusinessKicker";
+import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import { WhyFold } from "../report/WhyFold";
@@ -99,7 +100,7 @@ export function ModeScreen() {
         <PageHead kicker={KICKER} title={tr("signedOut.title")} />
         <SheetCard>
           <Link className="next" href="/login">
-            {tr("signedOut.signIn")} <span aria-hidden="true">→</span>
+            {tr("signedOut.signIn")}
           </Link>
         </SheetCard>
       </main>
@@ -113,7 +114,7 @@ export function ModeScreen() {
         <SheetCard title={tr("none.sheetTitle")}>
           <WhyFold className="md-fold">{tr("none.copy")}</WhyFold>
           <button type="button" className="next" onClick={() => void decide()}>
-            {tr("none.decide")} <span aria-hidden="true">→</span>
+            {tr("none.decide")}
           </button>
         </SheetCard>
       </main>
@@ -127,7 +128,7 @@ export function ModeScreen() {
         <SheetCard label={tr("deferred.label")} title={tr("deferred.sheetTitle")}>
           <p className="md-copy">{state.reasoning}</p>
           <Link className="next" href="/start">
-            {tr("deferred.answer")} <span aria-hidden="true">→</span>
+            {tr("deferred.answer")}
           </Link>
         </SheetCard>
       </main>
@@ -183,7 +184,7 @@ export function ModeScreen() {
       )}
       <div className="md-acts">
         <Link className="next" href="/watch">
-          {tr("stand.seeWatching")} <span aria-hidden="true">→</span>
+          {tr("stand.seeWatching")}
         </Link>
         {weeks !== 8 && !over && (
           <button
@@ -204,7 +205,7 @@ export function ModeScreen() {
       </p>
       <div className="md-acts">
         <Link className="next" href="/report">
-          {tr("stand.seeReport")} <span aria-hidden="true">→</span>
+          {tr("stand.seeReport")}
         </Link>
       </div>
     </section>
@@ -213,10 +214,7 @@ export function ModeScreen() {
   return (
     <main className="screen md-screen">
       <PageHead kicker={KICKER} title={title(decision, tr)}>
-        <p className="md-lede">
-          {tr(decision.test_store ? "lede.testStore" : watching ? "lede.watching" : "lede.instant")}
-          {said && <> {said}</>}
-        </p>
+        {said && <p className="md-lede">{said}</p>}
       </PageHead>
 
       {stand}
@@ -238,9 +236,18 @@ export function ModeScreen() {
           ) : (
             <p className="md-copy">{tr("why.none")}</p>
           )}
-          <p className="md-other">
-            {watching ? tr("other.instant", { sales: 10, months: 3 }) : tr("other.watching")}
-          </p>
+          <Fold className="md-fold">
+            <p>
+              {tr(
+                decision.test_store
+                  ? "lede.testStore"
+                  : watching
+                    ? "lede.watching"
+                    : "lede.instant",
+              )}
+            </p>
+            <p>{watching ? tr("other.instant", { sales: 10, months: 3 }) : tr("other.watching")}</p>
+          </Fold>
         </SheetCard>
 
         <SheetCard title={tr("always.title")}>
@@ -250,6 +257,7 @@ export function ModeScreen() {
                 link: (chunks) => <Link href="/ladder">{chunks}</Link>,
               })}
             </li>
+            <li>{tr("always.expires")}</li>
             <li>{t.rich("always.stop", { b: (chunks) => <b>{chunks}</b> })}</li>
             <li>{tr("always.limits")}</li>
           </ul>

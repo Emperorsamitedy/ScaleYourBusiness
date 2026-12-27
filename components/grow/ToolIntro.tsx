@@ -1,31 +1,30 @@
 "use client";
 
-// Under every Grow tool's heading (2026-11-23): what the tool does for the
-// owner, in one line, and how it works, in three steps, so a first visit is
-// never a page to decode. The words are the catalogue's (grow.tools.<tool>),
-// the same line its card on Grow's front page carries.
+// How a Grow tool works (2026-11-23), in one closed fold at the foot of its
+// screen (2026-12-27, the owner: "the buttons or the small text should do the
+// talking"): what the tool does in one line, its three steps, and whatever
+// else the screen has to say about how it works. The words are the
+// catalogue's (grow.tools.<tool>), the same line its row on Grow carries.
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Fold } from "../sheet/Fold";
 import type { GrowTool } from "./grow-tools";
 import "../../app/grow.css";
 
 const STEPS = ["s1", "s2", "s3"] as const;
 
-export function ToolIntro({ tool }: { tool: GrowTool }) {
+export function ToolIntro({ tool, children }: { tool: GrowTool; children?: ReactNode }) {
   const t = useTranslations("grow");
   return (
-    <section className="gw-intro" aria-label={t("how")}>
-      <p className="gw-line">{t(`tools.${tool}.line`)}</p>
-      <ol className="gw-steps">
-        {STEPS.map((s, i) => (
-          <li key={s}>
-            <span className="gw-n" aria-hidden="true">
-              {i + 1}
-            </span>
-            <span>{t(`tools.${tool}.${s}`)}</span>
-          </li>
+    <Fold className="on-desk gw-how">
+      <p>{t(`tools.${tool}.line`)}</p>
+      <ol>
+        {STEPS.map((s) => (
+          <li key={s}>{t(`tools.${tool}.${s}`)}</li>
         ))}
       </ol>
-    </section>
+      {children}
+    </Fold>
   );
 }

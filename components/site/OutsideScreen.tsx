@@ -17,6 +17,7 @@ import type { Tr } from "../../lib/i18n/tr";
 import type { AskedQuestion, OutsideView, RulesView } from "../../lib/research/outside-view";
 import type { SiteSeen, SocialFinding, SocialProfile } from "../../lib/research/social-profiles";
 import { CONNECTABLE, PLATFORM_NAME } from "../../lib/research/social-profiles";
+import { Fold } from "../sheet/Fold";
 import { PageHead } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import { bareUrl } from "./site-view";
@@ -62,9 +63,7 @@ export function OutsideScreen({ initial }: { initial: OutsideView | null }) {
 
   return (
     <main className="screen st-screen">
-      <PageHead kicker={<Link href="/site">{tr("kicker")}</Link>} title={tr("title")}>
-        {tr("lede")}
-      </PageHead>
+      <PageHead kicker={<Link href="/site">{tr("kicker")}</Link>} title={tr("title")} />
       {view && (
         <>
           <Profiles view={view} busy={busy} post={post} said={said} tr={tr} locale={locale} />
@@ -206,10 +205,28 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
       s.profiles.some((p) => p.how === "connection" || p.how === "public"));
   return (
     <section className="pr-card" aria-labelledby="ou-social">
-      <h2 id="ou-social" className="pr-title">
-        {tr("social.title")}
-      </h2>
-      <p className="pr-lede">{tr("social.lede")}</p>
+      <div className="ou-head">
+        <h2 id="ou-social" className="pr-title">
+          {tr("social.title")}
+        </h2>
+        {view.can.look && (
+          <button
+            type="button"
+            className={s ? "prop-btn" : "next"}
+            disabled={busy !== null}
+            onClick={() => void post("look")}
+          >
+            {tr(busy === "look" ? "social.looking" : s ? "social.again" : "social.look")}
+          </button>
+        )}
+      </div>
+      {said("look")}
+      {!s && !view.can.look && <p className="ou-source">{tr("social.never")}</p>}
+      {!s && view.can.look && (
+        <Fold>
+          <p>{tr("social.lede")}</p>
+        </Fold>
+      )}
       {s && looked && s.findings.length === 0 && (
         <p className="ou-none">{tr("social.nothing", { day: day(s.checked_at) })}</p>
       )}
@@ -236,8 +253,8 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
       )}
       {s && !s.bios_judged && <p className="ou-source">{tr("social.biosNotRead")}</p>}
       {s && (
-        <>
-          <h3 className="ou-sub">{tr("social.where")}</h3>
+        <Fold label={tr("social.where")} open={!looked}>
+          <p>{tr("social.lede")}</p>
           <ul className="ou-rows">
             {s.site && (
               <li>
@@ -260,21 +277,9 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
               );
             })}
           </ul>
-        </>
+        </Fold>
       )}
       <div className="ou-act">
-        {view.can.look ? (
-          <button
-            type="button"
-            className="next"
-            disabled={busy !== null}
-            onClick={() => void post("look")}
-          >
-            {tr(busy === "look" ? "social.looking" : s ? "social.again" : "social.look")}
-          </button>
-        ) : (
-          !s && <p className="ou-source">{tr("social.never")}</p>
-        )}
         <ToQuestion
           q={view.questions.social}
           can={view.can.save}
@@ -283,7 +288,6 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
           failed={tr("error.failed")}
         />
       </div>
-      {said("look")}
     </section>
   );
 }
@@ -390,8 +394,7 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
           g.rules.map((x) => (
             <p key={x.id} className="ou-source ou-under">
               <Out href={x.url}>{lawText(x, tr)}</Out>
-              {". "}
-              {tr("rules.readOn", { day: day(x.read_on) })}
+              {oneDay ? "" : `. ${tr("rules.readOn", { day: day(x.read_on) })}`}
               {x.applies_from && ` ${tr("rules.appliesFrom", { day: day(x.applies_from) })}`}
             </p>
           )),
@@ -399,6 +402,9 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
       )}
     </ul>
   );
+  // The day the sources were read is said once when it is the same for all of them.
+  const days = new Set((r?.rules ?? []).map((x) => day(x.read_on)));
+  const oneDay = days.size === 1 ? [...days][0]! : null;
   const laws = r?.rules.filter((x) => !PLATFORM_RULES.has(x.where)) ?? [];
   const platforms = r?.rules.filter((x) => PLATFORM_RULES.has(x.where)) ?? [];
   const open = r?.countries.filter((c) => c.how !== "table" && c.how !== "looked") ?? [];
@@ -406,14 +412,29 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
 
   return (
     <section className="pr-card" aria-labelledby="ou-rules">
-      <h2 id="ou-rules" className="pr-title">
-        {tr("rules.title")}
-      </h2>
+      <div className="ou-head">
+        <h2 id="ou-rules" className="pr-title">
+          {tr("rules.title")}
+        </h2>
+        {view.rules_due && view.can.save && (
+          <button
+            type="button"
+            className="prop-btn"
+            disabled={busy !== null}
+            onClick={() => void post("find")}
+          >
+            {tr(busy === "find" ? "rules.finding" : r ? "rules.again" : "rules.find")}
+          </button>
+        )}
+      </div>
       <p className="pr-lede">{tr("rules.lede")}</p>
+      {said("find")}
+      {view.rules_due && !view.can.save && !r && <p className="ou-source">{tr("rules.never")}</p>}
       {r && (
         <>
           <p className="ou-source">
             {tr("rules.from", { day: day(r.found_at) })}
+            {oneDay && ` ${tr("rules.sourcesRead", { day: oneDay })}`}
             {r.topics.map((t) => {
               const topic = tr(`topic.${t.topic}`);
               return ` ${
@@ -477,23 +498,6 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
           ))}
         </>
       )}
-      {view.rules_due && (
-        <div className="ou-act">
-          {view.can.save ? (
-            <button
-              type="button"
-              className={r ? "prop-btn" : "next"}
-              disabled={busy !== null}
-              onClick={() => void post("find")}
-            >
-              {tr(busy === "find" ? "rules.finding" : r ? "rules.again" : "rules.find")}
-            </button>
-          ) : (
-            !r && <p className="ou-source">{tr("rules.never")}</p>
-          )}
-        </div>
-      )}
-      {said("find")}
       {view.can.save && (r || view.answer.text !== null) && (
         <form
           className="ou-answer"
@@ -521,7 +525,11 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
             onChange={(e) => setAnswer(e.target.value)}
           />
           <div className="ou-act">
-            <button type="submit" className="next" disabled={busy !== null || answer.trim() === ""}>
+            <button
+              type="submit"
+              className={r && view.social ? "next" : "prop-btn"}
+              disabled={busy !== null || answer.trim() === ""}
+            >
               {tr(busy === "confirm" ? "rules.saving" : "rules.save")}
             </button>
           </div>

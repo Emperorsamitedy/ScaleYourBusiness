@@ -48,10 +48,9 @@ import { intlTag } from "../../lib/i18n/locales";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { minorUnitExponent } from "../../lib/core/money";
-import { basisName } from "../report/basis";
 import { moneyFig, moneyText, num } from "../sheet/num";
 import { SimTabs } from "./SimTabs";
-import { Whiskers, asOfDay, useSimText, useSimWords } from "./SimulateScreen";
+import { CellFigure, Whiskers, asOfDay, useSimText, useSimWords } from "./SimulateScreen";
 import {
   breakEvenView,
   defaultChanges,
@@ -60,10 +59,12 @@ import {
   itemLine,
   perOrderLine,
   periodText,
+  shortHeadline,
   stepLabel,
   toggleChange,
 } from "./pricing-view";
-import { cellView, flagWord } from "./view";
+import { basisWords, cellView, sharedBasis } from "./view";
+import { Retry } from "../sheet/Retry";
 
 type Load =
   | { phase: "loading" }
@@ -98,7 +99,7 @@ function Frame({
 }) {
   return (
     <main className="screen sim-screen">
-      <PageHead title={title} aside={aside} />
+      <PageHead title={title.replace(/[.。]$/, "")} aside={aside} />
       <SimTabs current="pricing" />
       {children}
     </main>
@@ -124,7 +125,7 @@ function ItemPicker({
   ].join(" · ");
   const fromHead = tr("picker.fromNumbers");
   return (
-    <SheetCard label={tr("pricing.items.label")} title={tr("pricing.items.title")} meta={meta}>
+    <SheetCard title={tr("pricing.items.title")} meta={meta}>
       <div className="sim-wrap">
         <table className="rt rt-stack sim-pick">
           <thead>
@@ -154,7 +155,7 @@ function ItemPicker({
                       {i.price ? (
                         <button
                           type="button"
-                          className={`act sim-toggle${on ? " solid" : ""}`}
+                          className={`act sim-toggle${on ? " on" : ""}`}
                           aria-pressed={on}
                           aria-label={tr("pricing.items.repriceAria", { name: i.name })}
                           onClick={() => onPick(i.key)}
@@ -197,8 +198,7 @@ function ChangePicker({
   const full = picks.length >= PRICING.max_changes;
   return (
     <SheetCard
-      label={tr("pricing.changes.label", { max: PRICING.max_changes })}
-      title={tr("pricing.changes.title", { name: item.name })}
+      title={tr("pricing.changes.title", { name: item.name, max: PRICING.max_changes })}
       meta={tr(full ? "picker.metaFull" : "picker.meta", { count: picks.length })}
     >
       <div className="sim-steps" role="group" aria-label={tr("pricing.changes.aria")}>
@@ -209,7 +209,7 @@ function ChangePicker({
             <button
               key={share}
               type="button"
-              className={`act sim-toggle${on ? " solid" : ""}`}
+              className={`act sim-toggle${on ? " on" : ""}`}
               aria-pressed={on}
               disabled={full && !on}
               onClick={() => setPicks(toggleChange(picks, c))}
@@ -243,20 +243,38 @@ function ChangePicker({
   );
 }
 
-function SideBySide({ cmp }: { cmp: PriceComparison }) {
+function SideBySide({ cmp, how }: { cmp: PriceComparison; how: ReactNode }) {
   const words = useSimWords();
   const { tr } = words;
   const item = cmp.item;
   const kind = item.kind;
-  const period = periodText(item, tr);
+  const rows = PRICE_MEASURES.map((m) => {
+    const views = cmp.results.map((r) =>
+      cellView(r.measures[m], PRICE_MEASURE_UNIT[m], r.currency, words),
+    );
+    return { m, views, basis: sharedBasis(views) };
+  });
+  const basis = sharedBasis(rows.flatMap((r) => r.views));
   return (
     <SheetCard
-      label={tr("pricing.side.label", { period })}
       title={tr("pricing.side.title", { name: item.name })}
-      meta={tr("pricing.side.meta")}
+      meta={periodText(item, tr)}
+      foot={
+        <>
+          {basis && (
+            <p className="sim-basis">
+              {tr("option.basis")}: {basis}
+            </p>
+          )}
+          <Fold>
+            <p>{tr("pricing.side.meta")}</p>
+            {how}
+          </Fold>
+        </>
+      }
     >
       <div className="sim-wrap">
-        <table className="rt sim-table">
+        <table className="rt rt-stack sim-table">
           <thead>
             <tr>
               <th scope="col">{tr("side.measure")}</th>
@@ -279,44 +297,36 @@ function SideBySide({ cmp }: { cmp: PriceComparison }) {
                   <td
                     key={r.key}
                     className="num"
+                    data-label={r.title}
                     title={"formula" in r.breakeven ? r.breakeven.formula : v.sub}
                   >
-                    <span className="fig">{v.figure}</span>
                     {v.flag ? (
                       <span className={`flag ${v.flag === "MISSING" ? "drift" : "alarm"}`}>
                         {v.flag === "MISSING" ? tr("cell.missing") : tr("pricing.never")}
                       </span>
                     ) : (
-                      <span className="sim-basis">{v.sub}</span>
+                      <>
+                        <span className="fig">{v.figure}</span>
+                        <span className="sim-basis">{v.sub}</span>
+                      </>
                     )}
                   </td>
                 );
               })}
             </tr>
-            {PRICE_MEASURES.map((m) => (
+            {rows.map(({ m, views, basis: rowBasis }) => (
               <tr key={m}>
                 <th scope="row">
                   {m === "volume"
                     ? tr("pricing.side.volume", { kind })
                     : tr(`pricing.measure.${m}`)}
-                  <small>
-                    {PRICE_MEASURE_UNIT[m] === "money"
-                      ? tr("pricing.side.unitMoney", { currency: item.currency, period })
-                      : tr("pricing.side.unitCount", { kind, period })}
-                  </small>
+                  {!basis && rowBasis && <small>{rowBasis}</small>}
                 </th>
-                {cmp.results.map((r) => {
-                  const v = cellView(r.measures[m], PRICE_MEASURE_UNIT[m], r.currency, words);
+                {views.map((v, i) => {
+                  const r = cmp.results[i]!;
                   return (
-                    <td key={r.key} className="num" title={v.detail}>
-                      <span className="fig">{v.figure}</span>
-                      {v.flag ? (
-                        <span className={`flag ${v.flag === "MISSING" ? "drift" : "low"}`}>
-                          {flagWord(v.flag, tr)}
-                        </span>
-                      ) : (
-                        v.basis && <span className="sim-basis">{v.basis}</span>
-                      )}
+                    <td key={r.key} className="num" data-label={r.title} title={v.detail}>
+                      <CellFigure v={v} said={Boolean(basis ?? rowBasis)} />
                     </td>
                   );
                 })}
@@ -329,8 +339,10 @@ function SideBySide({ cmp }: { cmp: PriceComparison }) {
   );
 }
 
-function ChangeCard({ r, item }: { r: PriceResult; item: PriceItemRaw }) {
-  const { tr, sheet, locale } = useSimWords();
+/** One price change: what breaks even, what would sharpen it, and the arithmetic folded under it. */
+function ChangeRow({ r, item }: { r: PriceResult; item: PriceItemRaw }) {
+  const words = useSimWords();
+  const { tr, locale } = words;
   const t = useTranslations("simulate");
   const be = r.breakeven;
   const measures = PRICE_MEASURES.filter((m) => r.measures[m].status === "range");
@@ -338,15 +350,12 @@ function ChangeCard({ r, item }: { r: PriceResult; item: PriceItemRaw }) {
   const basisHead = tr("option.basis");
   const fromHead = tr("option.from");
   return (
-    <SheetCard
-      className="sim-card"
-      label={tr("pricing.card.label")}
-      title={`${item.name}: ${moneyText(r.old_price_minor, r.currency, locale)} → ${moneyText(r.new_price_minor, r.currency, locale)}`}
-    >
-      <p className="sim-what sim-be">
-        <span className="cs-label">{tr("pricing.card.breakEven")}</span> {be.words}
-      </p>
-      {"formula" in be && <p className="sim-be-math fig">{be.formula}</p>}
+    <li>
+      <h3 className="sim-be-name">
+        {moneyText(r.old_price_minor, r.currency, locale)} →{" "}
+        {moneyText(r.new_price_minor, r.currency, locale)}
+      </h3>
+      <p className="sim-what">{be.words}</p>
       {be.status === "lose" && be.floor && (
         <p className="sim-needs">
           <span>{tr("pricing.card.cautious")}</span>
@@ -362,76 +371,77 @@ function ChangeCard({ r, item }: { r: PriceResult; item: PriceItemRaw }) {
           ))}
         </p>
       )}
-      <div className="sim-wrap">
-        <table className="rt rt-stack sim-inputs">
-          <thead>
-            <tr>
-              <th scope="col">{tr("option.restsOn")}</th>
-              <th scope="col" className="num">
-                {valueHead}
-              </th>
-              <th scope="col">{basisHead}</th>
-              <th scope="col">{fromHead}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {r.inputs.map((i) => (
-              <tr key={i.key}>
-                <th scope="row">{i.label}</th>
-                <td className="num" data-label={valueHead}>
-                  {i.value}
-                </td>
-                <td data-label={basisHead}>
-                  {i.basis ? (
-                    <span className="sim-basis">{basisName(i.basis, sheet)}</span>
-                  ) : (
-                    <span className="flag drift">{tr("option.missing")}</span>
-                  )}
-                </td>
-                <td className="src" data-label={fromHead}>
-                  {i.needs && i.basis === null
-                    ? t.rich("pricing.card.needs", {
-                        what: i.needs.what,
-                        link: (c) => <Link href={i.needs!.href}>{c}</Link>,
-                      })
-                    : i.source}
-                </td>
+      <Fold>
+        {"formula" in be && <p className="sim-be-math fig">{be.formula}</p>}
+        <div className="sim-wrap">
+          <table className="rt rt-stack sim-inputs">
+            <thead>
+              <tr>
+                <th scope="col">{tr("option.restsOn")}</th>
+                <th scope="col" className="num">
+                  {valueHead}
+                </th>
+                <th scope="col">{basisHead}</th>
+                <th scope="col">{fromHead}</th>
               </tr>
-            ))}
-            {r.assumptions.map((a) => (
-              <tr key={a.statement}>
-                <th scope="row">{a.statement}</th>
-                <td className="num" data-label={valueHead}>
-                  -
-                </td>
-                <td data-label={basisHead}>
-                  <span className="sim-basis">{basisName("ASSUMED", sheet)}</span>
-                </td>
-                <td className="src" data-label={fromHead}>
-                  {a.source}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {measures.length > 0 && (
-        <dl className="sim-math">
-          {measures.map((m) => {
-            const c = r.measures[m];
-            return c.status === "range" ? (
-              <div key={m}>
-                <dt>{tr(`pricing.math.${m}`, { kind: item.kind })}</dt>
-                <dd className="fig">{c.formula}</dd>
-              </div>
-            ) : null;
-          })}
-        </dl>
-      )}
-      <p className="sim-worst-words">
-        <span className="cs-label">{tr("option.worstCase")}</span> {r.worst_words}
-      </p>
-    </SheetCard>
+            </thead>
+            <tbody>
+              {r.inputs.map((i) => (
+                <tr key={i.key}>
+                  <th scope="row">{i.label}</th>
+                  <td className="num" data-label={valueHead}>
+                    {i.value}
+                  </td>
+                  <td data-label={basisHead}>
+                    {i.basis ? (
+                      <span className="sim-basis">{basisWords([i.basis], words)}</span>
+                    ) : (
+                      <span className="flag drift">{tr("option.missing")}</span>
+                    )}
+                  </td>
+                  <td className="src" data-label={fromHead}>
+                    {i.needs && i.basis === null
+                      ? t.rich("pricing.card.needs", {
+                          what: i.needs.what,
+                          link: (c) => <Link href={i.needs!.href}>{c}</Link>,
+                        })
+                      : i.source}
+                  </td>
+                </tr>
+              ))}
+              {r.assumptions.map((a) => (
+                <tr key={a.statement}>
+                  <th scope="row">{a.statement}</th>
+                  <td />
+                  <td data-label={basisHead}>
+                    <span className="sim-basis">{basisWords(["ASSUMED"], words)}</span>
+                  </td>
+                  <td className="src" data-label={fromHead}>
+                    {a.source}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {measures.length > 0 && (
+          <dl className="sim-math">
+            {measures.map((m) => {
+              const c = r.measures[m];
+              return c.status === "range" ? (
+                <div key={m}>
+                  <dt>{tr(`pricing.math.${m}`, { kind: item.kind })}</dt>
+                  <dd className="fig">{c.formula}</dd>
+                </div>
+              ) : null;
+            })}
+          </dl>
+        )}
+        <p className="sim-worst-words">
+          <span className="cs-label">{tr("option.worstCase")}</span> {r.worst_words}
+        </p>
+      </Fold>
+    </li>
   );
 }
 
@@ -504,6 +514,7 @@ export function PricingScreen() {
     return (
       <Frame title={tr("pricing.failed")}>
         <p className="sim-note on-desk">{tr("failed.body")}</p>
+        <Retry />
       </Frame>
     );
   }
@@ -527,7 +538,7 @@ export function PricingScreen() {
   }
 
   const title = cmp
-    ? pricingHeadline(cmp, text)
+    ? (shortHeadline(cmp, words) ?? pricingHeadline(cmp, text))
     : item
       ? tr("pricing.noPrice", { name: item.name })
       : tr("pricing.pickItem");
@@ -549,20 +560,22 @@ export function PricingScreen() {
         )}
         {cmp && cmp.results.length > 0 ? (
           <>
-            <SideBySide cmp={cmp} />
-            <Fold className="sim-note on-desk">
-              <p>
-                {tr("pricing.assumption", {
-                  one: onePct(locale),
-                  low: bandPct(band.low, locale),
-                  high: bandPct(band.high, locale),
-                  kind: cmp.item.kind,
-                })}
-                {perOrder ? ` ${perOrder}` : ""}
-              </p>
-            </Fold>
+            <SideBySide
+              cmp={cmp}
+              how={
+                <p>
+                  {tr("pricing.assumption", {
+                    one: onePct(locale),
+                    low: bandPct(band.low, locale),
+                    high: bandPct(band.high, locale),
+                    kind: cmp.item.kind,
+                  })}
+                  {perOrder ? ` ${perOrder}` : ""}
+                </p>
+              }
+            />
             {cmp.results.some((r) => r.measures.profit.status === "range") ? (
-              <SheetCard label={tr("profitCard.label")} title={tr("pricing.profitTitle")}>
+              <SheetCard title={tr("pricing.profitTitle")}>
                 <Whiskers
                   results={cmp.results}
                   caption={tr("pricing.caption", { period: periodText(cmp.item, tr) })}
@@ -576,11 +589,13 @@ export function PricingScreen() {
                 })}
               </p>
             )}
-            <div className="sim-cards">
-              {cmp.results.map((r) => (
-                <ChangeCard key={r.key} r={r} item={cmp.item} />
-              ))}
-            </div>
+            <SheetCard title={tr("pricing.card.breakEven")}>
+              <ul className="sim-be-list">
+                {cmp.results.map((r) => (
+                  <ChangeRow key={r.key} r={r} item={cmp.item} />
+                ))}
+              </ul>
+            </SheetCard>
           </>
         ) : (
           item && item.price && <p className="sim-note on-desk">{tr("pricing.pickChange")}</p>

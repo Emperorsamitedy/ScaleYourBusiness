@@ -139,7 +139,6 @@ export function LiveReading({ reading }: { reading: Reading }) {
             </p>
           )}
           <p className="ix-live-says">{meaning}</p>
-          {average && <p className="ix-note">{t("averageNeeds")}</p>}
           {stated !== null && (
             <p className="ix-note">
               <span className="ix-stated-sw" aria-hidden="true" />{" "}
@@ -157,9 +156,9 @@ export function LiveReading({ reading }: { reading: Reading }) {
               formula: reading.formula,
               inputs: reading.inputs,
               fig,
-              strong: (chunks) => <strong>{chunks}</strong>,
             })}
           </p>
+          {average && <p>{t("averageNeeds")}</p>}
           <p>{t("noRange")}</p>
         </details>
       )}

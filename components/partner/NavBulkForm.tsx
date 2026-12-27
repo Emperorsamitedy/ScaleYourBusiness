@@ -108,7 +108,7 @@ export function NavBulkForm({
 
   return (
     <form onSubmit={connect} autoComplete="off">
-      <div className="partner-table-wrap">
+      <div className="cs partner-table-wrap">
         <table className="rt partner-table">
           <thead>
             <tr>
@@ -167,8 +167,8 @@ export function NavBulkForm({
         </table>
       </div>
       {open.length > 0 && (
-        <p className="auth-copy">
-          <button type="submit" className="act" disabled={busy}>
+        <p className="pg-acts on-desk">
+          <button type="submit" className="act solid" disabled={busy}>
             {busy ? w("working") : w("submit")}
           </button>
         </p>

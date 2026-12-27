@@ -36,7 +36,6 @@ export default async function IdeaPage() {
             <Logo />
           </Link>
           <main className="ax-signup-main">
-            <p className="ax-kicker">{tr("kicker")}</p>
             <h1 className="ax-title ax-title-lg">{tr("title")}</h1>
             <p className="ax-copy">{tr("intro")}</p>
             <IdeaForm {...options} />

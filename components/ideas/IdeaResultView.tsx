@@ -3,15 +3,18 @@
 // cheapest test with its lines set now, then businesses like it on record
 // (grade C, Eurostat, with table and year). Never a verdict (rule 36).
 // Pure: the form (client) and the shared page (server) both render it.
+// Figures stand under their own names; how each was counted, and where the
+// market figures come from, is under the one closed "How this works".
 
 import type { IdeaAnswers, IdeaResult, NextTest } from "../../lib/ideas/check";
 import { toMinor } from "../../lib/ideas/units";
 import type { InputKey, Lever } from "../../lib/ideas/model";
 import type { Local } from "../../lib/ideas/local";
-import type { SectorLine, SurvivalRate } from "../../lib/ideas/sector";
+import type { SectorLine } from "../../lib/ideas/sector";
 import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
+import { Fold } from "../sheet/Fold";
 
 type Fmt = ReturnType<typeof formatters>;
 
@@ -38,11 +41,64 @@ function leverValue(l: Lever, key: "stated" | "breaking_point", f: Fmt): string 
   return PER_SALE.has(l.key) ? f.unit(v) : f.big(v);
 }
 
-function survivalText(r: SurvivalRate | null, f: Fmt): string {
-  return r ? f.pctOf(r.pct) : "-";
+/** One figure under its name. */
+type Fig = { label: string; value: string };
+
+function Figures({ rows }: { rows: readonly Fig[] }) {
+  return (
+    <dl className="idea-figs">
+      {rows.map((r) => (
+        <div key={r.label}>
+          <dt>{r.label}</dt>
+          <dd>{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
-function SectorP({
+/** The plan beside the sector, a line for each figure that has one. */
+function SectorTable({
+  margin,
+  perPerson,
+  tr,
+  f,
+}: {
+  margin: SectorLine | null;
+  perPerson: SectorLine | null;
+  tr: Tr;
+  f: Fmt;
+}) {
+  const rows = [
+    ...(margin ? [{ name: tr("result.fig.margin"), line: margin }] : []),
+    ...(perPerson ? [{ name: tr("result.fig.perPerson"), line: perPerson }] : []),
+  ];
+  if (rows.length === 0) return null;
+  const v = (line: SectorLine, n: number) => (line.unit === "money" ? f.big(n) : f.pctOf(n));
+  return (
+    <table className="idea-table">
+      <thead>
+        <tr>
+          <td />
+          <th scope="col">{tr("result.fig.own")}</th>
+          <th scope="col">{tr("result.fig.bench")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ name, line }) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            <td>{v(line, line.own)}</td>
+            <td>{v(line, line.bench)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** What the sector's figure is, said in full: the cell it was read from, and how the plan reads. */
+function SectorHow({
   line,
   kind,
   tr,
@@ -56,14 +112,14 @@ function SectorP({
   const v = (n: number) => (line.unit === "money" ? f.big(n) : f.pctOf(n));
   const reading = line.reading === "about the same" ? "same" : line.reading;
   return (
-    <p className="auth-copy">
+    <p>
       {tr(`result.${kind}`, {
         own: v(line.own),
         bench: v(line.bench),
         cell: line.cell.words,
         reading: tr(`result.reading.${reading}`),
       })}
-      {line.cell.fallback && <span className="idea-note"> {line.cell.fallback}</span>}
+      {line.cell.fallback && ` ${line.cell.fallback}`}
     </p>
   );
 }
@@ -96,7 +152,6 @@ function LocalP({
         <p className="auth-copy idea-note">{tr("local.town.notFound", { town: local.town })}</p>
       );
     }
-    const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
     return (
       <>
         <p className="auth-copy">
@@ -116,42 +171,59 @@ function LocalP({
                 base: f.count(10_000),
               })}
         </p>
-        <p className="auth-copy idea-note">
-          {tr("local.floor", { date: day.format(new Date(local.counted_at)) })}
-        </p>
       </>
     );
   }
   const name = (n: Record<string, string>) => n[locale] ?? n.en ?? "";
   const one = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  return (
+    <p className="auth-copy">
+      {tr("local.shown", {
+        city: name(local.city.names),
+        count: f.count(local.city.count),
+        group: tr(`local.group.${local.group}`),
+        per: one.format(local.city.per_10k),
+        base: f.count(10_000),
+      })}
+    </p>
+  );
+}
+
+/** How the map was counted, and the same count in the country's other cities. */
+function LocalHow({
+  local,
+  tr,
+  f,
+  locale,
+}: {
+  local: Local | undefined;
+  tr: Tr;
+  f: Fmt;
+  locale: AppLocale;
+}) {
+  if (!local || !("counted_at" in local) || !local.counted_at) return null;
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   const list = new Intl.ListFormat([locale], { type: "conjunction" });
+  const one = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const others = "others" in local ? local.others : [];
   return (
     <>
-      <p className="auth-copy">
-        {tr("local.shown", {
-          city: name(local.city.names),
-          count: f.count(local.city.count),
-          group: tr(`local.group.${local.group}`),
-          per: one.format(local.city.per_10k),
-          base: f.count(10_000),
-        })}
-      </p>
-      {local.others.length > 0 && (
-        <p className="auth-copy">
+      <p>{tr("local.floor", { date: dates.format(new Date(local.counted_at)) })}</p>
+      {others.length > 0 && (
+        <p>
           {tr("local.others", {
             base: f.count(10_000),
             list: list.format(
-              local.others.map((o) =>
-                tr("local.other", { city: name(o.names), per: one.format(o.per_10k) }),
+              others.map((o) =>
+                tr("local.other", {
+                  city: o.names[locale] ?? o.names.en ?? "",
+                  per: one.format(o.per_10k),
+                }),
               ),
             ),
           })}
         </p>
       )}
-      <p className="auth-copy idea-note">
-        {tr("local.floor", { date: dates.format(new Date(local.counted_at)) })}
-      </p>
     </>
   );
 }
@@ -210,7 +282,6 @@ export function IdeaResultView({
   if (result.status === "recruitment") {
     return (
       <section className="card entry-result idea-result" aria-live="polite">
-        <span className="auth-eyebrow">{tr("result.label")}</span>
         <h2 className="auth-title">{tr("result.recruitment.title")}</h2>
         <p className="auth-copy">{tr("result.recruitment.body")}</p>
       </section>
@@ -223,34 +294,81 @@ export function IdeaResultView({
   const countryName =
     new Intl.DisplayNames([locale], { type: "region" }).of(answers.country) ?? answers.country;
 
+  const plan: Fig[] =
+    m.status === "loses_per_sale"
+      ? []
+      : [
+          { label: tr("result.fig.perSale"), value: f.unit(m.contribution_minor) },
+          ...(m.at_plan && answers.customers_month !== null && !m.short_at_plan
+            ? [
+                {
+                  label: tr("result.fig.revenue", { count: answers.customers_month }),
+                  value: f.big(m.at_plan.revenue_minor),
+                },
+                { label: tr("result.fig.profit"), value: f.big(m.at_plan.profit_minor) },
+                ...(m.at_plan.margin_bp === null
+                  ? []
+                  : [{ label: tr("result.fig.margin"), value: f.bp(m.at_plan.margin_bp) }]),
+              ]
+            : []),
+          ...(m.cash
+            ? [
+                { label: tr("result.fig.left"), value: f.big(m.cash.start_minor) },
+                ...(m.cash.runs_out_month === null
+                  ? [
+                      {
+                        label: tr("result.fig.lowest"),
+                        value: `${f.big(m.cash.lowest_minor)} · ${tr("result.fig.month", {
+                          month: String(m.cash.lowest_month),
+                        })}`,
+                      },
+                    ]
+                  : []),
+                {
+                  label: tr("result.fig.covers"),
+                  value:
+                    m.cash.covers_costs_month === null
+                      ? tr("result.fig.none")
+                      : tr("result.fig.month", { month: String(m.cash.covers_costs_month) }),
+                },
+              ]
+            : []),
+        ];
+  const survival: Fig[] =
+    s.status === "shown"
+      ? (
+          [
+            [1, s.y1],
+            [3, s.y3],
+            [5, s.y5],
+          ] as const
+        ).flatMap(([years, r]) =>
+          r
+            ? [{ label: tr("result.survival.after", { count: years }), value: f.pctOf(r.pct) }]
+            : [],
+        )
+      : [];
+  // Which way each number can move before the plan stops working.
+  const limit = (l: Lever) =>
+    tr(l.key === "customers" || l.key === "price" ? "result.room.atLeast" : "result.room.atMost", {
+      to: leverValue(l, "breaking_point", f),
+    });
+
   return (
     <section className="card entry-result idea-result" aria-live="polite">
-      <span className="auth-eyebrow">{tr("result.label")}</span>
-      <p className="auth-copy idea-note">{tr("result.notVerdict")}</p>
-
-      <h3 className="idea-h">{tr("result.yours")}</h3>
       {m.status === "loses_per_sale" ? (
-        <p className="auth-copy">
-          <b>{tr("result.losesPerSale", { amount: f.unit(m.contribution_minor) })}</b>
-        </p>
+        <>
+          <p className="entry-figure">
+            {tr("result.losesPerSale", { amount: f.unit(m.contribution_minor) })}
+          </p>
+          <p className="idea-note">{tr("result.notVerdict")}</p>
+        </>
       ) : (
         <>
-          <p className="auth-copy">
-            {tr("result.contribution", { amount: f.unit(m.contribution_minor) })}
-          </p>
           <p className="entry-figure">
             {tr("result.breakEven", { count: f.count(m.break_even_customers) })}
           </p>
-          {m.at_plan && answers.customers_month !== null && !m.short_at_plan && (
-            <p className="auth-copy">
-              {tr("result.atPlan", {
-                customers: f.count(answers.customers_month),
-                revenue: f.big(m.at_plan.revenue_minor),
-                profit: f.big(m.at_plan.profit_minor),
-                margin: m.at_plan.margin_bp === null ? "-" : f.bp(m.at_plan.margin_bp),
-              })}
-            </p>
-          )}
+          <p className="idea-note">{tr("result.notVerdict")}</p>
           {m.short_at_plan && m.at_plan && answers.customers_month !== null && (
             <>
               <p className="auth-copy">
@@ -270,72 +388,62 @@ export function IdeaResultView({
               </ul>
             </>
           )}
-          {m.cash && (
-            <>
-              <p className="auth-copy">
-                {tr("result.cash.start", {
-                  capital: f.big(toMinor(answers.capital ?? 0, c)),
-                  startup: f.big(toMinor(answers.startup ?? 0, c)),
-                  left: f.big(m.cash.start_minor),
-                })}{" "}
+          {m.cash && m.cash.runs_out_month !== null && (
+            <p className="auth-copy">
+              <b>
                 {m.cash.runs_out_month === 0
                   ? tr("result.cash.dayOne", { shortfall: f.big(m.cash.shortfall_minor) })
-                  : m.cash.runs_out_month !== null
-                    ? tr("result.cash.runsOut", {
-                        month: String(m.cash.runs_out_month),
-                        shortfall: f.big(m.cash.shortfall_minor),
-                      })
-                    : tr("result.cash.holds", {
-                        month: String(m.cash.lowest_month),
-                        lowest: f.big(m.cash.lowest_minor),
-                      })}
-              </p>
-              <p className="auth-copy">
-                {m.cash.covers_costs_month !== null
-                  ? tr("result.cash.covers", { month: String(m.cash.covers_costs_month) })
-                  : tr("result.cash.neverCovers")}
-              </p>
-            </>
+                  : tr("result.cash.runsOut", {
+                      month: String(m.cash.runs_out_month),
+                      shortfall: f.big(m.cash.shortfall_minor),
+                    })}
+              </b>
+            </p>
           )}
+          <h3 className="idea-h">{tr("result.yours")}</h3>
+          <Figures rows={plan} />
 
           {!m.short_at_plan && (
             <>
               <h3 className="idea-h">{tr("result.riskiest.title")}</h3>
               <p className="auth-copy">
-                <b>
-                  {m.riskiest_basis === "unknown"
-                    ? tr("result.riskiest.unknown", { count: f.count(m.break_even_customers) })
-                    : m.riskiest_basis === "above_sector" && result.per_person
-                      ? tr("result.riskiest.above_sector", {
-                          own: f.big(result.per_person.own),
-                          bench: f.big(result.per_person.bench),
-                          cell: result.per_person.cell.words,
-                        })
-                      : (() => {
-                          const l = m.levers.find((x) => x.key === m.riskiest);
-                          return l
-                            ? tr(`result.riskiest.${l.key}`, {
-                                room: f.bp(Math.abs(l.room_bp)),
-                                to: leverValue(l, "breaking_point", f),
-                              })
-                            : null;
-                        })()}
-                </b>
+                {m.riskiest_basis === "unknown"
+                  ? tr("result.riskiest.unknown", { count: f.count(m.break_even_customers) })
+                  : m.riskiest_basis === "above_sector" && result.per_person
+                    ? tr("result.riskiest.above_sector", {
+                        own: f.big(result.per_person.own),
+                        bench: f.big(result.per_person.bench),
+                        cell: result.per_person.cell.words,
+                      })
+                    : (() => {
+                        const l = m.levers.find((x) => x.key === m.riskiest);
+                        return l
+                          ? tr(`result.riskiest.${l.key}`, {
+                              room: f.bp(Math.abs(l.room_bp)),
+                              to: leverValue(l, "breaking_point", f),
+                            })
+                          : null;
+                      })()}
               </p>
               {m.levers.length > 0 && (
-                <>
-                  <p className="auth-copy idea-note">{tr("result.room.title")}</p>
-                  <ul className="idea-list">
+                <table className="idea-table">
+                  <thead>
+                    <tr>
+                      <td />
+                      <th scope="col">{tr("result.room.plan")}</th>
+                      <th scope="col">{tr("result.room.limit")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     {m.levers.map((l) => (
-                      <li key={l.key}>
-                        {tr(`result.room.${l.key}`, {
-                          stated: leverValue(l, "stated", f),
-                          to: leverValue(l, "breaking_point", f),
-                        })}
-                      </li>
+                      <tr key={l.key}>
+                        <th scope="row">{tr(`result.room.${l.key}`)}</th>
+                        <td>{leverValue(l, "stated", f)}</td>
+                        <td>{limit(l)}</td>
+                      </tr>
                     ))}
-                  </ul>
-                </>
+                  </tbody>
+                </table>
               )}
             </>
           )}
@@ -344,29 +452,48 @@ export function IdeaResultView({
 
       <h3 className="idea-h">{tr("result.test.title")}</h3>
       {result.test ? (
-        <>
-          <TestP test={result.test} tr={tr} f={f} />
-          <p className="auth-copy idea-note">{tr("result.test.setNow")}</p>
-        </>
+        <TestP test={result.test} tr={tr} f={f} />
       ) : (
         <p className="auth-copy">{tr("result.test.none")}</p>
       )}
 
       <h3 className="idea-h">{tr("result.market")}</h3>
       {s.status === "shown" ? (
-        <>
-          {(s.y1 || s.y3 || s.y5) && (
+        survival.length > 0 && (
+          <>
             <p className="auth-copy">
-              {tr("result.survival.shown", {
-                group: s.group,
-                country: countryName,
-                y1: survivalText(s.y1, f),
-                y3: survivalText(s.y3, f),
-                y5: survivalText(s.y5, f),
-              })}
+              {tr("result.survival.caption", { group: s.group, country: countryName })}
             </p>
-          )}
-          <p className="auth-copy idea-note">
+            <Figures rows={survival} />
+          </>
+        )
+      ) : (
+        <p className="auth-copy">{tr(`result.survival.${s.why}`)}</p>
+      )}
+      <SectorTable margin={result.margin} perPerson={result.per_person} tr={tr} f={f} />
+      <LocalP local={result.local} tr={tr} f={f} locale={locale} />
+
+      <Fold>
+        {m.status !== "loses_per_sale" && m.cash && (
+          <p>
+            {tr("result.cash.start", {
+              capital: f.big(toMinor(answers.capital ?? 0, c)),
+              startup: f.big(toMinor(answers.startup ?? 0, c)),
+              left: f.big(m.cash.start_minor),
+            })}{" "}
+            {m.cash.runs_out_month === null &&
+              tr("result.cash.holds", {
+                month: String(m.cash.lowest_month),
+                lowest: f.big(m.cash.lowest_minor),
+              })}
+          </p>
+        )}
+        {m.status !== "loses_per_sale" && !m.short_at_plan && m.riskiest_basis === "least_room" && (
+          <p>{tr("result.riskiest.how")}</p>
+        )}
+        {result.test && <p>{tr("result.test.setNow")}</p>}
+        {s.status === "shown" && (
+          <p>
             {tr("result.survival.about")} {s.parent && `${tr("result.survival.parent")} `}
             {[s.y1, s.y3, s.y5].some((r) => r?.flag === "b") && `${tr("result.survival.break")} `}
             {tr("result.survival.source", {
@@ -374,25 +501,21 @@ export function IdeaResultView({
               year: String(s.y5?.year ?? s.y3?.year ?? s.y1?.year ?? ""),
             })}
           </p>
-          {s.newer_y1 && (
-            <p className="auth-copy idea-note">
-              {tr("result.survival.newer", {
-                pct: f.pctOf(s.newer_y1.pct),
-                year: String(s.newer_y1.year),
-                dataset: "bd_size",
-              })}
-            </p>
-          )}
-        </>
-      ) : (
-        <p className="auth-copy">{tr(`result.survival.${s.why}`)}</p>
-      )}
-      <LocalP local={result.local} tr={tr} f={f} locale={locale} />
-      {result.margin && <SectorP line={result.margin} kind="margin" tr={tr} f={f} />}
-      {result.per_person && <SectorP line={result.per_person} kind="perPerson" tr={tr} f={f} />}
-      <p className="auth-copy idea-note">
-        {tr("result.sources", { datasets: "bd_9bd_sz_cl_r2, sbs_sc_ovw" })}
-      </p>
+        )}
+        {s.status === "shown" && s.newer_y1 && (
+          <p>
+            {tr("result.survival.newer", {
+              pct: f.pctOf(s.newer_y1.pct),
+              year: String(s.newer_y1.year),
+              dataset: "bd_size",
+            })}
+          </p>
+        )}
+        {result.margin && <SectorHow line={result.margin} kind="margin" tr={tr} f={f} />}
+        {result.per_person && <SectorHow line={result.per_person} kind="perPerson" tr={tr} f={f} />}
+        <LocalHow local={result.local} tr={tr} f={f} locale={locale} />
+        <p>{tr("result.sources", { datasets: "bd_9bd_sz_cl_r2, sbs_sc_ovw" })}</p>
+      </Fold>
     </section>
   );
 }

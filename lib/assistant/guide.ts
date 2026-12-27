@@ -261,12 +261,12 @@ export const GUIDE: readonly GuideScreen[] = [
     nav: "factsheet",
     name: "Fact sheet",
     place: "Your business (the left bar, under the business's own name)",
-    what: "Everything ScaleX knows about the business: the questions still open at the top, the ones answered Not sure under them, then every fact with where it came from and its date. A changed fact keeps its earlier value under it.",
+    what: "Everything ScaleX knows about the business: the questions still open and the ones answered Not sure at the top, then every fact with where it came from and its date. A changed fact keeps its earlier value under it.",
     how: [
       "To change a fact: tell Lex the change in one sentence (for example: set our opening hours to 9 to 5 on weekdays) and confirm the card it drafts, or answer the question again in the interview.",
       "To answer something you were not sure about: Not sure yet, on the Fact sheet, then Answer beside the question.",
       "To find a fact: Search the facts, or pick its section. Changed this month shows only what changed.",
-      "To give the money facts to whoever keeps the books: Money facts as a spreadsheet, beside Everything Lex knows on the Fact sheet.",
+      "To give the money facts to whoever keeps the books: Export money facts, beside All facts on the Fact sheet.",
     ],
   },
   {

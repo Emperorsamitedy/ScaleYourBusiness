@@ -57,33 +57,35 @@ function section(group: PlatformGroup, live: string[], locale = "en", messages: 
 
 const T = en.connections.write;
 
-describe("the write-access card of each group", () => {
+/** What a permission does while nothing is approved stands in its closed fold. */
+describe("the write-access cards of each group", () => {
   it("the shop's card speaks of the shop, also while Meta may publish", () => {
     for (const live of [[], ["meta_publish"]]) {
       const html = section("other", live);
-      expect(html).toContain(T.title.offShop);
+      expect(html).toContain(T.notGranted);
       expect(html).toContain(T.nothingSentShop);
-      expect(html).not.toContain(T.title.off);
       expect(html).not.toContain(T.nothingSent);
     }
-    expect(section("other", ["shopify_write"])).toContain(T.title.on);
+    const shopOn = section("other", ["shopify_write"]);
+    expect(shopOn).toContain(T.status.connected);
+    expect(shopOn).not.toContain(T.notGranted);
   });
 
-  it("the social card keeps its own words, also while the shop is connected", () => {
+  it("the social cards keep their own words, also while the shop is connected", () => {
     const html = section("social", ["shopify_write"]);
-    expect(html).toContain(T.title.off);
+    expect(html).toContain(T.notGranted);
     expect(html).toContain(T.nothingSent);
-    expect(html).not.toContain(T.title.offShop);
-    expect(section("social", ["meta_publish"])).toContain(T.title.on);
+    expect(html).not.toContain(T.nothingSentShop);
+    expect(section("social", ["meta_publish"])).toContain(T.status.connected);
   });
 
   it("in every language", () => {
     const all = { "de-DE": de, "es-ES": es, "fr-FR": fr, "hu-HU": hu, "ru-RU": ru, "zh-Hans": zh };
     for (const [locale, m] of Object.entries(all)) {
       const html = section("other", [], locale, m);
-      expect(html, locale).toContain(m.connections.write.title.offShop);
+      expect(html, locale).toContain(m.connections.write.notGranted);
       expect(html, locale).toContain(m.connections.write.nothingSentShop);
-      expect(html, locale).not.toContain(m.connections.write.title.off);
+      expect(html, locale).not.toContain(m.connections.write.nothingSent);
     }
   });
 });

@@ -21,13 +21,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import "../../app/support.css";
 import { intlMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { HBars, SegBar } from "../charts/Viz";
 import { PageHead } from "../sheet/PageHead";
+import { Fold } from "../sheet/Fold";
+import { TabPanel, Tabs } from "../ui/Tabs";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -46,7 +48,6 @@ import {
   standingSegs,
   supportHeadline,
   ticketLine,
-  waitingBars,
   waitingTitle,
   whenFull,
   whenShort,
@@ -225,8 +226,16 @@ function threadsOf(conversations: Conversation[], tickets: Ticket[]): Thread[] {
 export function SupportScreen() {
   const { tr, locale } = useTr("support");
   const common = useTr("common").tr;
-  const t = useTranslations("support");
   const [state, setState] = useState<State>({ phase: "loading" });
+  const [tab, setTab] = useState<SpTab>("inbox");
+  // A link to one part of the screen (lib/assistant/catalogue) opens the tab
+  // that holds it, also when it is followed from this very screen.
+  const focus = useSearchParams().get("focus");
+  useEffect(() => {
+    const at = focus ?? window.location.hash.slice(1);
+    if (at === "sp-answers") setTab("answers");
+    else if (at === "sp-time" || at === "sp-phone") setTab("setup");
+  }, [focus]);
 
   const load = useCallback(async () => {
     const failed = () =>
@@ -440,7 +449,6 @@ export function SupportScreen() {
   const replies = ticket && s.emailsOf === ticket.id ? s.replies : [];
   const typed = ticket ? (s.ticketAnswers[ticket.id] ?? "") : "";
   const now = new Date();
-  const replyHours = s.settings?.reply_hours ?? null;
   const standing = standingSegs(
     s.tickets,
     (k) =>
@@ -453,35 +461,18 @@ export function SupportScreen() {
             : tr("ticket.closedFlag"),
     locale,
   );
-  const waiting = waitingBars(s.tickets, now, replyHours, tr, locale);
-  const waitingCap =
-    waiting.total > waiting.rows.length
-      ? tr("viz.waitingTop", {
-          shown: num(waiting.rows.length, 0, locale),
-          total: num(waiting.total, 0, locale),
-        })
-      : tr("viz.waiting");
   const clusters = clusterBars(s.faq?.clusters ?? []);
 
   return (
     <main className="screen sp-screen">
-      <PageHead title={supportHeadline(publicEntries.length, tr)}>
-        <div className="sp-counts">
-          <span>
-            {t.rich("counts", {
-              b: (c) => <b>{c}</b>,
-              count: s.conversations.length,
-              conversations: num(s.conversations.length, 0, locale),
-              handed: num(s.tickets.length, 0, locale),
-              waiting: num(openTickets.length, 0, locale),
-            })}
-          </span>
+      <PageHead
+        title={supportHeadline(publicEntries.length, tr)}
+        aside={
           <Link className="ghost sp-test" href="/support/test">
-            {tr("testWidget")} <span aria-hidden="true">→</span>
+            {tr("testWidget")}
           </Link>
-        </div>
-      </PageHead>
-      <ToolIntro tool="messages" />
+        }
+      />
 
       {s.notice && (
         <p className="sp-notice" aria-live="polite">
@@ -489,379 +480,362 @@ export function SupportScreen() {
         </p>
       )}
 
-      {/* ── tickets and conversations (P4-11) ── */}
-      <section className="cs sp-convos" aria-labelledby="sp-convos-title">
-        <header className="cs-head">
-          <div>
-            <p className="cs-label">
-              {tr("convos.label", {
-                tickets: num(s.tickets.length, 0, locale),
-                conversations: num(s.conversations.length, 0, locale),
-              })}
-            </p>
-            <h2 className="cs-title" id="sp-convos-title">
-              {waitingTitle(openTickets.length, tr)}
-            </h2>
-          </div>
-          <p className="cs-meta sp-sla-meta">
-            {s.settings?.reply_hours
-              ? tr("sla.yourTime", { hours: num(s.settings.reply_hours, 0, locale) })
-              : tr("sla.unset")}
-            <br />
-            {tr("sla.clock")}
-          </p>
-        </header>
-        {threads.length === 0 ? (
-          <div className="cs-body">
-            <p className="sp-empty">{tr("convos.empty")}</p>
-          </div>
-        ) : (
-          <>
-            {standing.length > 0 && (
-              <div className="sp-viz">
-                <p className="vz-cap">{tr("viz.byStanding")}</p>
-                <SegBar segs={standing} label={tr("viz.byStanding")} />
-                {waiting.rows.length > 0 && (
-                  <>
-                    <p className="vz-cap">{waitingCap}</p>
-                    <HBars
-                      label={waitingCap}
-                      {...(replyHours === null
-                        ? {}
-                        : {
-                            refAt: replyHours,
-                            refLabel: tr("sla.yourTime", { hours: num(replyHours, 0, locale) }),
-                          })}
-                      rows={waiting.rows.map((w) => ({
-                        key: w.key,
-                        label: w.who,
-                        note: w.channel,
-                        value: w.hours,
-                        display: w.display,
-                        tone: w.tone,
-                      }))}
-                    />
-                  </>
-                )}
-              </div>
-            )}
-            <div className="sp-table-wrap">
-              <table className="rt rt-stack sp-tickets">
-                <thead>
-                  <tr>
-                    <th scope="col">{tr("col.channel")}</th>
-                    <th scope="col">{tr("col.who")}</th>
-                    <th scope="col">{tr("col.what")}</th>
-                    <th scope="col" className="num">
-                      {tr("col.waited")}
-                    </th>
-                    <th scope="col">{tr("col.against")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {threads.map((th) => {
-                    const on = selected?.key === th.key;
-                    const line = th.ticket
-                      ? ticketLine(th.ticket, now, s.settings?.reply_hours ?? null, tr, locale)
-                      : null;
-                    const w = conversationWord(
-                      th.conversation?.status ?? "escalated",
-                      th.ticket,
-                      tr,
-                    );
-                    const turns = th.conversation?.turns ?? 0;
-                    return (
-                      <tr key={th.key} className={on ? "on" : undefined}>
-                        <td className="src" data-label={tr("col.channel")}>
-                          {line?.channel ?? tr("channel.chat")}
-                        </td>
-                        <th scope="row">
-                          <button
-                            type="button"
-                            className="sp-pick"
-                            aria-pressed={on}
-                            onClick={() => setState({ ...s, open: th.key, confirmErase: null })}
-                          >
-                            {line ? line.who : tr("who.visitor")}
-                          </button>
-                          {th.ticket?.sender_note && (
-                            <span className="sp-fine">
-                              {" "}
-                              {senderNoteWord(th.ticket.sender_note, tr)}
-                            </span>
-                          )}
-                        </th>
-                        <td className="sp-what" data-label={tr("col.what")}>
-                          {line?.what ??
-                            tr("convos.messages", {
-                              count: turns,
-                              n: num(turns, 0, locale),
-                              when: whenShort(th.at, undefined, locale),
-                            })}
-                        </td>
-                        <td className="num" data-label={tr("col.waited")}>
-                          {line?.waited ?? ""}
-                        </td>
-                        <td data-label={tr("col.against")}>
-                          {line ? (
-                            <>
-                              <span className={`flag ${line.tone}`}>{line.flag}</span>
-                              {line.detail && <span className="sp-sla-fig"> {line.detail}</span>}
-                            </>
-                          ) : (
-                            <span className={`flag ${w.tone}`}>{w.word}</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+      <Tabs
+        id="sp"
+        label={tr("tabs.label")}
+        tabs={[
+          { key: "inbox", label: tr("tabs.inbox"), count: openTickets.length },
+          { key: "answers", label: tr("tabs.answers"), count: publicEntries.length },
+          { key: "setup", label: tr("tabs.setup") },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
+
+      {/* Each part stays in the page while another is open: an answer half written is not lost. */}
+      <TabPanel id="sp" tab="inbox" open={tab === "inbox"} keep>
+        {/* ── tickets and conversations (P4-11) ── */}
+        <section className="cs sp-convos" aria-labelledby="sp-convos-title">
+          <header className="cs-head">
+            <div>
+              <h2 className="cs-title" id="sp-convos-title">
+                {waitingTitle(openTickets.length, tr)}
+              </h2>
             </div>
+            <p className="cs-meta sp-sla-meta">
+              {s.settings?.reply_hours
+                ? tr("sla.yourTime", { hours: num(s.settings.reply_hours, 0, locale) })
+                : tr("sla.unset")}
+            </p>
+          </header>
+          {threads.length === 0 ? (
+            <div className="cs-body">
+              <p className="sp-empty">{tr("convos.empty")}</p>
+            </div>
+          ) : (
+            <>
+              {standing.length > 0 && (
+                <div className="sp-viz">
+                  <p className="vz-cap">{tr("viz.byStanding")}</p>
+                  <SegBar segs={standing.filter((x) => x.value > 0)} label={tr("viz.byStanding")} />
+                </div>
+              )}
+              <div className="sp-table-wrap">
+                <table className="rt rt-stack sp-tickets">
+                  <thead>
+                    <tr>
+                      <th scope="col">{tr("col.channel")}</th>
+                      <th scope="col">{tr("col.who")}</th>
+                      <th scope="col">{tr("col.what")}</th>
+                      <th scope="col" className="num">
+                        {tr("col.waited")}
+                      </th>
+                      <th scope="col">{tr("col.against")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {threads.map((th) => {
+                      const on = selected?.key === th.key;
+                      const line = th.ticket
+                        ? ticketLine(th.ticket, now, s.settings?.reply_hours ?? null, tr, locale)
+                        : null;
+                      const w = conversationWord(
+                        th.conversation?.status ?? "escalated",
+                        th.ticket,
+                        tr,
+                      );
+                      const turns = th.conversation?.turns ?? 0;
+                      return (
+                        <tr key={th.key} className={on ? "on" : undefined}>
+                          <td className="src" data-label={tr("col.channel")}>
+                            {line?.channel ?? tr("channel.chat")}
+                          </td>
+                          <th scope="row">
+                            <button
+                              type="button"
+                              className="sp-pick"
+                              aria-pressed={on}
+                              onClick={() => setState({ ...s, open: th.key, confirmErase: null })}
+                            >
+                              {line ? line.who : tr("who.visitor")}
+                            </button>
+                            {th.ticket?.sender_note && (
+                              <span className="sp-fine">
+                                {" "}
+                                {senderNoteWord(th.ticket.sender_note, tr)}
+                              </span>
+                            )}
+                          </th>
+                          <td className="sp-what" data-label={tr("col.what")}>
+                            {line?.what ??
+                              tr("convos.messages", {
+                                count: turns,
+                                n: num(turns, 0, locale),
+                                when: whenShort(th.at, undefined, locale),
+                              })}
+                          </td>
+                          <td className="num" data-label={tr("col.waited")}>
+                            {line?.waited ?? ""}
+                          </td>
+                          <td data-label={tr("col.against")}>
+                            {line ? (
+                              <>
+                                <span className={`flag ${line.tone}`}>{line.flag}</span>
+                                {line.detail && <span className="sp-sla-fig"> {line.detail}</span>}
+                              </>
+                            ) : (
+                              <span className={`flag ${w.tone}`}>{w.word}</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
 
-            <div className="sp-split" aria-live="polite">
-              <div className="sp-thread-view">
-                {selected && (
-                  <p className="sp-via">
-                    {whoOf(ticket, tr)}
-                    {ticket?.sender_note && ` (${senderNoteWord(ticket.sender_note, tr)})`} ·{" "}
-                    {conversation
-                      ? tr("via.widget")
-                      : ticket?.channel === "email"
-                        ? tr("via.email")
-                        : tr("via.ticket")}{" "}
-                    · {whenFull(selected.at, locale)}
-                    {conversation &&
-                      ` · ${tr("via.turns", {
-                        count: conversation.turns,
-                        n: num(conversation.turns, 0, locale),
-                        cost: costWords(conversation.cost_eur, locale),
-                      })}`}
-                  </p>
-                )}
-                {conversation && transcript.length === 0 && (
-                  <p className="sp-fine">
-                    {s.transcriptOf === conversation.id
-                      ? tr("transcript.empty")
-                      : tr("transcript.reading")}
-                  </p>
-                )}
-                <ol className="sp-msgs">
-                  {transcript.map((m) => (
-                    <li key={m.id} className={`sp-msg ${m.role}`}>
-                      {/* Customer words are text under discussion — rendered, never acted on. */}
-                      <p className="sp-msg-text">{m.text}</p>
-                      <p className="sp-msg-meta">
-                        {m.role === "assistant" ? tr("msg.assistant") : tr("msg.visitor")} ·{" "}
-                        {whenShort(m.at, undefined, locale)}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-
-                {emails.length > 0 && (
-                  <ol className="sp-msgs sp-emails" aria-label={tr("emails.aria")}>
-                    {emails.map((m) => (
-                      <li
-                        key={m.id}
-                        className={`sp-msg ${m.direction === "inbound" ? "customer" : "assistant"}`}
-                      >
-                        {m.subject && <p className="sp-msg-subject">{m.subject}</p>}
-                        {/* An email's words are text under discussion — rendered, never acted on (rule 24). */}
-                        <p className="sp-msg-text">{m.body}</p>
-                        {m.truncated && (
-                          <p className="sp-fine">
-                            {tr("emails.truncated", { chars: num(EMAIL_KEPT_CHARS, 0, locale) })}
-                          </p>
-                        )}
+              <div className="sp-split" aria-live="polite">
+                <div className="sp-thread-view">
+                  {selected && (
+                    <p className="sp-via">
+                      {whoOf(ticket, tr)}
+                      {ticket?.sender_note && ` (${senderNoteWord(ticket.sender_note, tr)})`} ·{" "}
+                      {conversation
+                        ? tr("via.widget")
+                        : ticket?.channel === "email"
+                          ? tr("via.email")
+                          : tr("via.ticket")}{" "}
+                      · {whenFull(selected.at, locale)}
+                      {conversation &&
+                        ` · ${tr("via.turns", {
+                          count: conversation.turns,
+                          n: num(conversation.turns, 0, locale),
+                          cost: costWords(conversation.cost_eur, locale),
+                        })}`}
+                    </p>
+                  )}
+                  {conversation && transcript.length === 0 && (
+                    <p className="sp-fine">
+                      {s.transcriptOf === conversation.id
+                        ? tr("transcript.empty")
+                        : tr("transcript.reading")}
+                    </p>
+                  )}
+                  <ol className="sp-msgs">
+                    {transcript.map((m) => (
+                      <li key={m.id} className={`sp-msg ${m.role}`}>
+                        {/* Customer words are text under discussion — rendered, never acted on. */}
+                        <p className="sp-msg-text">{m.text}</p>
                         <p className="sp-msg-meta">
-                          {m.direction === "inbound"
-                            ? (m.from_name ?? m.from_address)
-                            : tr("emails.you")}
-                          {m.sender_verified === false && ` · ${tr("senderNote.notVerified")}`} ·{" "}
+                          {m.role === "assistant" ? tr("msg.assistant") : tr("msg.visitor")} ·{" "}
                           {whenShort(m.at, undefined, locale)}
                         </p>
                       </li>
                     ))}
                   </ol>
-                )}
-                {ticket?.suppressed_address && (
-                  <p className="sp-box sp-refused">
-                    <span className="word alarm">{tr("refused.word")}</span> {tr("refused.body")}
-                  </p>
-                )}
-              </div>
-              <div className="sp-thread-act">
-                {ticket &&
-                  s.emailsOf === ticket.id &&
-                  (ticket.status === "open" ||
-                    replies.some((r) => ["approved", "sending"].includes(r.status))) && (
-                    <ReplyBox
-                      ticketId={ticket.id}
-                      replies={replies}
-                      reachable={s.reachable}
-                      disclosure={s.settings?.reply_disclosure ?? null}
-                      busy={s.busy}
-                      act={act}
-                    />
+
+                  {emails.length > 0 && (
+                    <ol className="sp-msgs sp-emails" aria-label={tr("emails.aria")}>
+                      {emails.map((m) => (
+                        <li
+                          key={m.id}
+                          className={`sp-msg ${m.direction === "inbound" ? "customer" : "assistant"}`}
+                        >
+                          {m.subject && <p className="sp-msg-subject">{m.subject}</p>}
+                          {/* An email's words are text under discussion — rendered, never acted on (rule 24). */}
+                          <p className="sp-msg-text">{m.body}</p>
+                          {m.truncated && (
+                            <p className="sp-fine">
+                              {tr("emails.truncated", { chars: num(EMAIL_KEPT_CHARS, 0, locale) })}
+                            </p>
+                          )}
+                          <p className="sp-msg-meta">
+                            {m.direction === "inbound"
+                              ? (m.from_name ?? m.from_address)
+                              : tr("emails.you")}
+                            {m.sender_verified === false && ` · ${tr("senderNote.notVerified")}`} ·{" "}
+                            {whenShort(m.at, undefined, locale)}
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {ticket?.suppressed_address && (
+                    <p className="sp-box sp-refused">
+                      <span className="word alarm">{tr("refused.word")}</span> {tr("refused.body")}
+                    </p>
+                  )}
+                </div>
+                <div className="sp-thread-act">
+                  {ticket &&
+                    s.emailsOf === ticket.id &&
+                    (ticket.status === "open" ||
+                      replies.some((r) => ["approved", "sending"].includes(r.status))) && (
+                      <ReplyBox
+                        ticketId={ticket.id}
+                        replies={replies}
+                        reachable={s.reachable}
+                        disclosure={s.settings?.reply_disclosure ?? null}
+                        busy={s.busy}
+                        act={act}
+                      />
+                    )}
+
+                  {ticket && (
+                    <div className="sp-box sp-handed">
+                      <p className="sp-box-label">
+                        <span className={`word ${ticket.status === "open" ? "drift" : "ok"}`}>
+                          {tr("ticket.handed", { reason: reasonWord(ticket.reason, tr) })}
+                        </span>
+                      </p>
+                      {!conversation && <p className="sp-box-title">{ticket.summary}</p>}
+                      {ticket.status === "open" ? (
+                        <>
+                          <label className="cs-label" htmlFor={`sp-t-${ticket.id}`}>
+                            {tr("ticket.answerLabel")}
+                          </label>
+                          <textarea
+                            id={`sp-t-${ticket.id}`}
+                            className="sp-textarea"
+                            rows={3}
+                            value={typed}
+                            onChange={(e) =>
+                              setState({
+                                ...s,
+                                ticketAnswers: { ...s.ticketAnswers, [ticket.id]: e.target.value },
+                              })
+                            }
+                          />
+                          <div className="sp-row">
+                            <button
+                              type="button"
+                              className="prop-btn"
+                              disabled={s.busy}
+                              onClick={() =>
+                                void act(
+                                  {
+                                    action: "resolve_ticket",
+                                    ticket_id: ticket.id,
+                                    status: "answered",
+                                    answer: typed,
+                                  },
+                                  typed.trim() === ""
+                                    ? tr("notice.answeredBlank")
+                                    : tr("notice.answeredWords"),
+                                )
+                              }
+                            >
+                              {tr("ticket.answered")}
+                            </button>
+                            <button
+                              type="button"
+                              className="prop-btn"
+                              disabled={s.busy || typed.trim() === ""}
+                              onClick={() =>
+                                void act(
+                                  {
+                                    action: "propose_custom",
+                                    question: ticket.summary,
+                                    answer: typed,
+                                  },
+                                  tr("notice.proposedAnswer"),
+                                )
+                              }
+                            >
+                              {tr("ticket.propose")}
+                            </button>
+                            <button
+                              type="button"
+                              className="prop-btn quiet"
+                              disabled={s.busy}
+                              onClick={() =>
+                                void act(
+                                  {
+                                    action: "resolve_ticket",
+                                    ticket_id: ticket.id,
+                                    status: "closed",
+                                  },
+                                  tr("notice.closed"),
+                                )
+                              }
+                            >
+                              {tr("ticket.close")}
+                            </button>
+                          </div>
+                          <p className="sp-fine">{tr("ticket.sendsNothing")}</p>
+                        </>
+                      ) : (
+                        ticket.answer && (
+                          <p className="sp-box-title">
+                            {tr("ticket.youSaid", { answer: ticket.answer })}
+                          </p>
+                        )
+                      )}
+                    </div>
                   )}
 
-                {ticket && (
-                  <div className="sp-box sp-handed">
-                    <p className="sp-box-label">
-                      <span className={`word ${ticket.status === "open" ? "drift" : "ok"}`}>
-                        {tr("ticket.handed", { reason: reasonWord(ticket.reason, tr) })}
-                      </span>
-                    </p>
-                    {!conversation && <p className="sp-box-title">{ticket.summary}</p>}
-                    {ticket.status === "open" ? (
-                      <>
-                        <label className="cs-label" htmlFor={`sp-t-${ticket.id}`}>
-                          {tr("ticket.answerLabel")}
-                        </label>
-                        <textarea
-                          id={`sp-t-${ticket.id}`}
-                          className="sp-textarea"
-                          rows={3}
-                          value={typed}
-                          onChange={(e) =>
-                            setState({
-                              ...s,
-                              ticketAnswers: { ...s.ticketAnswers, [ticket.id]: e.target.value },
-                            })
-                          }
-                        />
-                        <div className="sp-row">
-                          <button
-                            type="button"
-                            className="next"
-                            disabled={s.busy}
-                            onClick={() =>
-                              void act(
-                                {
-                                  action: "resolve_ticket",
-                                  ticket_id: ticket.id,
-                                  status: "answered",
-                                  answer: typed,
-                                },
-                                typed.trim() === ""
-                                  ? tr("notice.answeredBlank")
-                                  : tr("notice.answeredWords"),
+                  {ticket && !conversation && (
+                    <div className="sp-erase">
+                      {/* GDPR erasure (rule 22): irreversible, so it asks twice. */}
+                      <button
+                        type="button"
+                        className={s.confirmErase === ticket.id ? "prop-btn" : "prop-btn quiet"}
+                        disabled={s.busy}
+                        onClick={() =>
+                          s.confirmErase === ticket.id
+                            ? void act(
+                                { action: "erase_ticket", ticket_id: ticket.id },
+                                tr("notice.erasedTicket"),
                               )
-                            }
-                          >
-                            {tr("ticket.answered")} <span aria-hidden="true">→</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="prop-btn"
-                            disabled={s.busy || typed.trim() === ""}
-                            onClick={() =>
-                              void act(
-                                {
-                                  action: "propose_custom",
-                                  question: ticket.summary,
-                                  answer: typed,
-                                },
-                                tr("notice.proposedAnswer"),
-                              )
-                            }
-                          >
-                            {tr("ticket.propose")}
-                          </button>
-                          <button
-                            type="button"
-                            className="prop-btn quiet"
-                            disabled={s.busy}
-                            onClick={() =>
-                              void act(
-                                {
-                                  action: "resolve_ticket",
-                                  ticket_id: ticket.id,
-                                  status: "closed",
-                                },
-                                tr("notice.closed"),
-                              )
-                            }
-                          >
-                            {tr("ticket.close")}
-                          </button>
-                        </div>
-                        <p className="sp-fine">{tr("ticket.sendsNothing")}</p>
-                      </>
-                    ) : (
-                      ticket.answer && (
-                        <p className="sp-box-title">
-                          {tr("ticket.youSaid", { answer: ticket.answer })}
-                        </p>
-                      )
-                    )}
-                  </div>
-                )}
+                            : setState({ ...s, confirmErase: ticket.id })
+                        }
+                      >
+                        {s.confirmErase === ticket.id ? tr("erase.confirm") : tr("erase.ticket")}
+                      </button>
+                      {s.confirmErase === ticket.id && (
+                        <span className="sp-fine">{tr("erase.cannotUndo")}</span>
+                      )}
+                    </div>
+                  )}
 
-                {ticket && !conversation && (
-                  <div className="sp-erase">
-                    {/* GDPR erasure (rule 22): irreversible, so it asks twice. */}
-                    <button
-                      type="button"
-                      className={s.confirmErase === ticket.id ? "prop-btn" : "prop-btn quiet"}
-                      disabled={s.busy}
-                      onClick={() =>
-                        s.confirmErase === ticket.id
-                          ? void act(
-                              { action: "erase_ticket", ticket_id: ticket.id },
-                              tr("notice.erasedTicket"),
-                            )
-                          : setState({ ...s, confirmErase: ticket.id })
-                      }
-                    >
-                      {s.confirmErase === ticket.id ? tr("erase.confirm") : tr("erase.ticket")}
-                    </button>
-                    {s.confirmErase === ticket.id && (
-                      <span className="sp-fine">{tr("erase.cannotUndo")}</span>
-                    )}
-                  </div>
-                )}
-
-                {conversation && (
-                  <div className="sp-erase">
-                    {/* GDPR erasure (rule 22): irreversible, so it asks twice. */}
-                    <button
-                      type="button"
-                      className={s.confirmErase === conversation.id ? "prop-btn" : "prop-btn quiet"}
-                      disabled={s.busy}
-                      onClick={() =>
-                        s.confirmErase === conversation.id
-                          ? void act(
-                              { action: "erase_conversation", conversation_id: conversation.id },
-                              tr("notice.erasedConversation"),
-                            )
-                          : setState({ ...s, confirmErase: conversation.id })
-                      }
-                    >
-                      {s.confirmErase === conversation.id
-                        ? tr("erase.confirm")
-                        : tr("erase.conversation")}
-                    </button>
-                    {s.confirmErase === conversation.id && (
-                      <span className="sp-fine">{tr("erase.cannotUndo")}</span>
-                    )}
-                  </div>
-                )}
+                  {conversation && (
+                    <div className="sp-erase">
+                      {/* GDPR erasure (rule 22): irreversible, so it asks twice. */}
+                      <button
+                        type="button"
+                        className={
+                          s.confirmErase === conversation.id ? "prop-btn" : "prop-btn quiet"
+                        }
+                        disabled={s.busy}
+                        onClick={() =>
+                          s.confirmErase === conversation.id
+                            ? void act(
+                                { action: "erase_conversation", conversation_id: conversation.id },
+                                tr("notice.erasedConversation"),
+                              )
+                            : setState({ ...s, confirmErase: conversation.id })
+                        }
+                      >
+                        {s.confirmErase === conversation.id
+                          ? tr("erase.confirm")
+                          : tr("erase.conversation")}
+                      </button>
+                      {s.confirmErase === conversation.id && (
+                        <span className="sp-fine">{tr("erase.cannotUndo")}</span>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          </>
-        )}
-      </section>
-
-      <div className="sp-grid">
+            </>
+          )}
+        </section>
+      </TabPanel>
+      <TabPanel id="sp" tab="answers" open={tab === "answers"} keep>
         {/* ── what it may say ── */}
         <section className="cs sp-answers" id="sp-answers" aria-labelledby="sp-answers-title">
           <header className="cs-head">
             <div>
-              <p className="cs-label">
-                {tr("answers.label", { count: num(publicEntries.length, 0, locale) })}
-              </p>
               <h2 className="cs-title" id="sp-answers-title">
                 {tr("answers.title")}
               </h2>
@@ -1020,25 +994,22 @@ export function SupportScreen() {
             </button>
           </footer>
         </section>
-
+      </TabPanel>
+      <TabPanel id="sp" tab="setup" open={tab === "setup"} keep>
         <div className="sp-side">
           {/* ── the widget ── */}
           <section className="cs sp-widget" aria-labelledby="sp-widget-title">
             <header className="cs-head">
               <div>
-                <p className="cs-label">{tr("widget.label")}</p>
                 <h2 className="cs-title" id="sp-widget-title">
-                  {tr("widget.title")}
+                  {tr("widget.label")}
                 </h2>
               </div>
-              <Link className="prop-btn sp-small" href="/support/test">
-                {tr("testWidget")} <span aria-hidden="true">→</span>
-              </Link>
             </header>
             <div className="cs-body">
               {s.settings ? (
                 <>
-                  <p className="sp-prose">{tr("widget.paste")}</p>
+                  <p className="sp-prose">{tr("widget.pasteShort")}</p>
                   <pre className="sp-snippet">{s.settings.snippet}</pre>
                   <div className="sp-row">
                     <button
@@ -1049,7 +1020,6 @@ export function SupportScreen() {
                     >
                       {tr("widget.rotate")}
                     </button>
-                    <span className="sp-fine">{tr("widget.keyPublic")}</span>
                   </div>
                 </>
               ) : (
@@ -1061,21 +1031,24 @@ export function SupportScreen() {
                     disabled={s.busy}
                     onClick={() => void act({ action: "enable" }, tr("notice.enabled"))}
                   >
-                    {tr("widget.enable")} <span aria-hidden="true">→</span>
+                    {tr("widget.enable")}
                   </button>
                 </>
               )}
+              <Fold>
+                <p>{tr("widget.paste")}</p>
+                <p>{tr("widget.foot")}</p>
+                <p>{tr("widget.keyPublic")}</p>
+              </Fold>
             </div>
-            <footer className="cs-foot">{tr("widget.foot")}</footer>
           </section>
 
           {/* ── the support inbox (P4-09) ── */}
           <section className="cs sp-widget" aria-labelledby="sp-inbox-title">
             <header className="cs-head">
               <div>
-                <p className="cs-label">{tr("inbox.label")}</p>
                 <h2 className="cs-title" id="sp-inbox-title">
-                  {tr("inbox.title")}
+                  {tr("inbox.label")}
                 </h2>
               </div>
             </header>
@@ -1084,7 +1057,7 @@ export function SupportScreen() {
                 <p className="sp-prose">{tr("inbox.enableFirst")}</p>
               ) : s.settings.inbound_address ? (
                 <>
-                  <p className="sp-prose">{tr("inbox.forward")}</p>
+                  <p className="sp-prose">{tr("inbox.forwardShort")}</p>
                   <pre className="sp-snippet">{s.settings.inbound_address}</pre>
                   <div className="sp-row">
                     <button
@@ -1097,8 +1070,11 @@ export function SupportScreen() {
                     >
                       {tr("inbox.change")}
                     </button>
-                    <span className="sp-fine">{tr("inbox.onlyKnown")}</span>
                   </div>
+                  <Fold>
+                    <p>{tr("inbox.forward")}</p>
+                    <p>{tr("inbox.onlyKnown")}</p>
+                  </Fold>
                 </>
               ) : (
                 <p className="sp-prose">{tr("inbox.notSetUp")}</p>
@@ -1109,10 +1085,13 @@ export function SupportScreen() {
           {/* P6-02: the phone line — its calls, messages and transcripts. */}
           <PhoneLine />
         </div>
-      </div>
+      </TabPanel>
+      <ToolIntro tool="messages" />
     </main>
   );
 }
+
+type SpTab = "inbox" | "answers" | "setup";
 
 /**
  * P4-11: the owner's own reply time — stated here, stored with when, and
@@ -1138,16 +1117,11 @@ function ReplyTime({
     <section className="cs sp-widget" id="sp-time" aria-labelledby="sp-time-title">
       <header className="cs-head">
         <div>
-          <p className="cs-label">{tr("time.label")}</p>
           <h2 className="cs-title" id="sp-time-title">
-            {settings.reply_hours
-              ? tr("time.title", {
-                  hours: settings.reply_hours,
-                  n: num(settings.reply_hours, 0, locale),
-                })
-              : tr("sla.unset")}
+            {tr("time.label")}
           </h2>
         </div>
+        {!settings.reply_hours && <p className="cs-meta">{tr("sla.unset")}</p>}
       </header>
       <div className="cs-body">
         <form
@@ -1186,11 +1160,6 @@ function ReplyTime({
             </button>
           )}
         </form>
-        <p className="sp-fine">
-          {tr("time.fine")}
-          {settings.reply_hours_set_at &&
-            ` ${tr("time.setAt", { when: whenShort(settings.reply_hours_set_at, undefined, locale) })}`}
-        </p>
         <label className="sp-row sp-check">
           <input
             type="checkbox"
@@ -1203,8 +1172,19 @@ function ReplyTime({
               )
             }
           />
-          <span>{tr("time.notify")}</span>
+          <span>{tr("time.notifyShort")}</span>
         </label>
+        <Fold>
+          <p>{tr("time.fine")}</p>
+          <p>{tr("time.notify")}</p>
+          {settings.reply_hours_set_at && (
+            <p>
+              {tr("time.setAt", {
+                when: whenShort(settings.reply_hours_set_at, undefined, locale),
+              })}
+            </p>
+          )}
+        </Fold>
       </div>
     </section>
   );
@@ -1232,7 +1212,9 @@ function EntryRow({ e, busy, onRetire }: { e: Entry; busy: boolean; onRetire?: (
                 count: e.source_keys.length,
                 n: num(e.source_keys.length, 0, locale),
               })
-            : tr("entry.from", { sources: e.source_words ?? e.source_keys.join(", ") })}
+            : e.source_keys.includes("owner:written")
+              ? tr("entry.byOwner")
+              : tr("entry.from", { sources: e.source_words ?? e.source_keys.join(", ") })}
         </p>
       </div>
       <div className="sp-entry-side">

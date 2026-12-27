@@ -285,7 +285,7 @@ export function PhoneAlertsCard() {
       {canSwitch && (
         <p className="wt-why">
           <button type="button" className="act" disabled={busy} onClick={() => void switchOn()}>
-            {t("switchOn")} <span aria-hidden="true">→</span>
+            {t("switchOn")}
           </button>
         </p>
       )}
@@ -311,7 +311,7 @@ export function PhoneAlertsCard() {
       {view.signed_in && view.configured && view.devices.length > 0 && (
         <p className="wt-why">
           <button type="button" className="act" disabled={busy} onClick={() => void test()}>
-            {t("test")} <span aria-hidden="true">→</span>
+            {t("test")}
           </button>
         </p>
       )}

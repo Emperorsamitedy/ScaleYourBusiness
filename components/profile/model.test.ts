@@ -208,23 +208,23 @@ describe("factRuns — each instance's rows together under its heading", () => {
 });
 
 describe("basisWord — the design's words, an estimate never shown as exact", () => {
-  it("reads the owner's exact answer FROM YOU, and an estimate as one", () => {
-    expect(basisWord(fact("a.b"))).toMatchObject({ word: "FROM YOU", tone: "you" });
+  it("reads the owner's exact answer as from you, and an estimate as one", () => {
+    expect(basisWord(fact("a.b"))).toMatchObject({ word: "From you", tone: "you" });
     expect(basisWord(fact("a.b", { note: "owner marked as estimate" })).word).toBe(
-      "FROM YOU · EST.",
+      "From you, estimated",
     );
   });
-  it("prints OBSERVED / DERIVED / ASSUMED from the source, and a gap's status otherwise", () => {
-    expect(basisWord(fact("a.b", { source_kind: "connector" })).word).toBe("OBSERVED");
+  it("prints Measured / Calculated / Assumed from the source, and a gap's status otherwise", () => {
+    expect(basisWord(fact("a.b", { source_kind: "connector" })).word).toBe("Measured");
     expect(basisWord(fact("a.b", { status: "inferred", source_kind: "inferred" })).word).toBe(
-      "DERIVED",
+      "Calculated",
     );
     expect(basisWord(fact("a.b", { source_kind: "system_default" }))).toMatchObject({
-      word: "ASSUMED",
+      word: "Assumed",
       tone: "drift",
     });
     expect(basisWord(fact("a.b", { value: null, status: "unknown" }))).toMatchObject({
-      word: "NOT KNOWN",
+      word: "Not known",
       basis: null,
     });
   });
@@ -252,19 +252,19 @@ describe("basisSegs — the head line as one bar", () => {
 
   it("draws a segment per basis in the line's order, in the basis column's words", () => {
     expect(basisSegs(facts).slice(0, 5)).toEqual([
-      { key: "OBSERVED", label: "OBSERVED", value: 2, tone: "ink" },
-      { key: "DERIVED", label: "DERIVED", value: 1, tone: "ink2" },
-      { key: "STATED", label: "FROM YOU", value: 1, tone: "hollow" },
-      { key: "ESTIMATED", label: "FROM YOU · EST.", value: 1, tone: "okband" },
-      { key: "ASSUMED", label: "ASSUMED", value: 1, tone: "faint" },
+      { key: "OBSERVED", label: "Measured", value: 2, tone: "ink" },
+      { key: "DERIVED", label: "Calculated", value: 1, tone: "ink2" },
+      { key: "STATED", label: "From you", value: 1, tone: "hollow" },
+      { key: "ESTIMATED", label: "From you, estimated", value: 1, tone: "okband" },
+      { key: "ASSUMED", label: "Assumed", value: 1, tone: "faint" },
     ]);
   });
 
   it("keeps not known, skipped and not asked as separate segments (rule 5)", () => {
     expect(basisSegs(facts).slice(5)).toEqual([
-      { key: "gap.unknown", label: "NOT KNOWN", value: 2, tone: "soft" },
-      { key: "gap.skipped", label: "SKIPPED", value: 1, tone: "soft" },
-      { key: "gap.unasked", label: "NOT ASKED", value: 1, tone: "soft" },
+      { key: "gap.unknown", label: "Not known", value: 2, tone: "soft" },
+      { key: "gap.skipped", label: "Skipped", value: 1, tone: "soft" },
+      { key: "gap.unasked", label: "Not asked", value: 1, tone: "soft" },
     ]);
   });
 
@@ -333,7 +333,7 @@ describe("filterSections — the design's filters over a search", () => {
       );
     expect(q("hungary")).toEqual(["legal.country"]);
     expect(q("instagram")).toEqual([`${CH}.platform`, `${CH}.type`]);
-    expect(q("derived")).toEqual(["presence.timezone"]);
+    expect(q("calculated")).toEqual(["presence.timezone"]);
     expect(q("who you are")).toEqual(["identity.business_name"]);
     expect(q("nothing like this")).toEqual([]);
   });

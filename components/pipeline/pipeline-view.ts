@@ -130,7 +130,6 @@ export function pipelineHeadline(
   const values = {
     low: roughMoney(first.low, locale),
     high: roughMoney(first.high, locale),
-    total: money(first.open_total, locale),
   };
   return weighted.lines.length > 1
     ? tr("view.headLikelyMore", { ...values, others: weighted.lines.length - 1 })

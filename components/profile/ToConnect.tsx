@@ -17,7 +17,6 @@ export function ToConnect() {
   return (
     <section className="fs-card fs-open" aria-labelledby="fs-connect-h">
       <h2 id="fs-connect-h">{t("heading")}</h2>
-      <p className="fs-lead">{t("lede")}</p>
       <ul className="fs-gaps">
         {shown.map((c) => (
           <li key={c.platform}>

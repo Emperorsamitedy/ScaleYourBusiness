@@ -4,13 +4,16 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { MANDATE_SCOPES } from "../../../db/schema";
 import { BusinessKicker } from "../../../components/nav/BusinessKicker";
 import { PostForm } from "../../../components/partner/PostForm";
 import { PageHead, SheetCard } from "../../../components/sheet/PageHead";
 import { requestLocale } from "../../../lib/i18n/server";
 import { trFor } from "../../../lib/i18n/server-tr";
+import { firmOf } from "../../../lib/partners/access";
 import { DEFAULT_MONTHS } from "../../../lib/partners/mandates";
+import { partnerSession } from "../../../lib/partners/session";
 import "../../plain.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,15 +24,24 @@ export const dynamic = "force-dynamic";
 export default async function ImportPage() {
   const locale = await requestLocale();
   const tr = trFor(locale, "partner");
+  // Without a firm, or as its staff, sending would be refused: the console says what to do.
+  const session = await partnerSession();
+  const mine = session ? await firmOf(session.user_id) : null;
+  if (!mine || mine.role === "staff") redirect("/partner");
   return (
     <main className="screen pg">
-      <PageHead kicker={<BusinessKicker screen="partner" />} title={tr("import.title")}>
+      <PageHead
+        kicker={<BusinessKicker screen="partner" />}
+        title={tr("import.title")}
+        aside={
+          <span className="pg-acts on-desk">
+            <Link className="act" href="/partner">
+              {tr("client.back")}
+            </Link>
+          </span>
+        }
+      >
         <p className="ph-lede">{tr("import.intro")}</p>
-        <p className="pg-acts on-desk">
-          <Link className="act" href="/partner">
-            {tr("client.back")}
-          </Link>
-        </p>
       </PageHead>
       <div className="pg-stack">
         <SheetCard>

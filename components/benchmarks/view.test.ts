@@ -84,7 +84,7 @@ describe("the lines", () => {
 
   it("words each reading", () => {
     // I-44b: the purchases share is the second line, beside the margin.
-    expect(r.lines.map(readingWord)).toEqual(["NOT YET", "BELOW", "BELOW", "NOT YET"]);
+    expect(r.lines.map(readingWord)).toEqual(["Not yet", "Below", "Below", "Not yet"]);
     expect(comparedCount(r)).toBe("2 of 4 compared");
   });
 

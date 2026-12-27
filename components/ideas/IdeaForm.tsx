@@ -240,7 +240,7 @@ export function IdeaForm(p: IdeaFormProps) {
       </select>
     </label>
   );
-  const amount = (k: Key, label: string, min: number) => (
+  const amount = (k: Key, label: string, min: number, hint?: string) => (
     <label className="entry-q">
       <span>
         {label} <span className="idea-unit">({a.currency})</span>
@@ -255,6 +255,7 @@ export function IdeaForm(p: IdeaFormProps) {
         onChange={set(k)}
         required
       />
+      {hint && <span className="idea-hint">{hint}</span>}
     </label>
   );
 
@@ -275,7 +276,7 @@ export function IdeaForm(p: IdeaFormProps) {
         </label>
         <button
           type="button"
-          className="next"
+          className="ghost"
           disabled={reading || text.trim().length < (missing.length > 0 ? 3 : 20)}
           onClick={() => void readDescription()}
         >
@@ -289,7 +290,7 @@ export function IdeaForm(p: IdeaFormProps) {
           </p>
         )}
       </section>
-      <form className="card entry-col" onSubmit={submit}>
+      <form className="card entry-col idea-form" onSubmit={submit}>
         {select("sector", tr("q.sector"), p.sectors)}
         {select("country", tr("q.country"), p.countries)}
         {(p.citiesByCountry[a.country]?.length ?? 0) > 0 && (
@@ -311,13 +312,8 @@ export function IdeaForm(p: IdeaFormProps) {
         {a.country !== "" && a.city === "" && (
           <label className="entry-q">
             <span>{tr("q.town")}</span>
-            <input
-              type="text"
-              maxLength={60}
-              value={a.town}
-              onChange={set("town")}
-              placeholder={tr("q.townHint")}
-            />
+            <input type="text" maxLength={60} value={a.town} onChange={set("town")} />
+            <span className="idea-hint">{tr("q.townHint")}</span>
           </label>
         )}
         {select(
@@ -338,7 +334,12 @@ export function IdeaForm(p: IdeaFormProps) {
               p.currencies.map((c) => ({ value: c, label: c })),
             )}
             {amount("price", tr(`q.price.${model}`), 1)}
-            {amount("variable_cost", tr(`q.variable_cost.${model}`), 0)}
+            {amount(
+              "variable_cost",
+              tr(`q.variable_cost.${model}`),
+              0,
+              model === "one_off" ? tr("hint.variable_cost") : undefined,
+            )}
             <label className="entry-q">
               <span>
                 {tr(`q.customers_month.${model}`)}
@@ -364,8 +365,8 @@ export function IdeaForm(p: IdeaFormProps) {
                 <label htmlFor="idea-unknown">{tr("dontKnow")}</label>
               </span>
             </label>
-            {amount("fixed_month", tr("q.fixed_month"), 0)}
-            {amount("startup", tr("q.startup"), 0)}
+            {amount("fixed_month", tr("q.fixed_month"), 0, tr("hint.fixed_month"))}
+            {amount("startup", tr("q.startup"), 0, tr("hint.startup"))}
             {amount("capital", tr("q.capital"), 0)}
             <label className="entry-q">
               <span>

@@ -9,8 +9,12 @@
 }
 
 .ct-screen .ct-aside {
-  min-height: 44px;
-  color: var(--desk-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  --ink: var(--desk-ink);
+  --on-ember: var(--desk);
+  --mut: var(--desk-ink-2);
 }
 
 .ct-screen .ct-notice {
@@ -45,7 +49,7 @@
 .ct-screen .ct-strip-label {
   margin: 0 0 10px;
   font-family: var(--f-mono);
-  font-size: calc(11.5px + var(--caps-bump, 0px));
+  font-size: 12px;
   letter-spacing: var(--caps-ls, 0.1em);
   text-transform: var(--caps, uppercase);
   color: var(--desk-ink-2);
@@ -59,13 +63,13 @@
 }
 .ct-screen .ct-strip-title {
   font-family: var(--f-display);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: var(--w-display, 700);
   line-height: 1.1;
 }
 .ct-screen .ct-strip-fig {
   font-family: var(--f-fig);
-  font-size: 13.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -85,7 +89,7 @@
 .ct-screen .ct-strip-state {
   margin: 10px 0 0;
   font-family: var(--f-mono);
-  font-size: calc(12px + var(--caps-bump, 0px));
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: var(--caps-ls, 0.08em);
   text-transform: var(--caps, uppercase);
@@ -243,8 +247,15 @@
   gap: 20px;
   align-items: start;
 }
-.ct-screen .ct-queue .cs-body {
-  padding: 4px 15px 10px;
+/* One card alone takes the row; none leaves no gap behind. */
+.ct-screen .ct-grid:not(:has(> .ct-detail)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ct-screen .cs + .ct-grid {
+  margin-top: 20px;
+}
+.ct-screen .ct-grid:empty {
+  display: none;
 }
 .ct-screen .ct-table tbody th,
 .ct-screen .ct-table tbody td {
@@ -316,7 +327,7 @@
 }
 .ct-screen .ct-caption {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -328,7 +339,7 @@
 /* ── the filming sheet (D110): rows and rules, no boxes ── */
 .ct-screen .ct-film {
   margin-bottom: 18px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -375,7 +386,7 @@
 }
 .ct-screen .ct-film-say {
   max-width: var(--measure);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.55;
   white-space: pre-wrap;
 }
@@ -384,7 +395,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--f-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
@@ -480,12 +491,15 @@
   flex: 1 1 240px;
   justify-content: space-between;
 }
-.ct-screen .ct-fine {
-  margin: 14px 0 0;
-  font-family: var(--f-mono);
-  font-size: 12.5px;
-  line-height: 1.6;
+/* What the reader is told a draft is, and where its ads run: small, one line. */
+.ct-screen :is(.ct-label, .ct-sell, .ct-fine, .ct-prose) {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--sheet-ink-2);
+}
+.ct-screen .ct-sell a {
+  color: inherit;
 }
 
 /* ── goals and proposing ── */
@@ -512,8 +526,8 @@
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  padding: 10px 0;
+  gap: 4px 14px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--rule-soft);
 }
 .ct-screen .ct-producible li {
@@ -529,8 +543,9 @@
   border-bottom: 0;
 }
 .ct-screen .ct-goal-meta {
+  flex-basis: 100%;
   font-family: var(--f-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
 .ct-screen .ct-suggest {
@@ -568,11 +583,6 @@
 .ct-screen .ct-input::placeholder {
   color: var(--sheet-ink-2);
 }
-.ct-screen .ct-prose {
-  margin: 0 0 14px;
-  max-width: var(--measure);
-  color: var(--sheet-ink-2);
-}
 
 /* ── narrower ── */
 
@@ -590,9 +600,6 @@
   }
   .ct-screen .ct-strip:last-child {
     border-bottom: 0;
-  }
-  .ct-screen .ct-queue .cs-body {
-    padding: 4px 14px 10px;
   }
   /* the table becomes a list of records: one row, its labelled cells */
   .ct-screen .ct-table thead {
@@ -622,7 +629,7 @@
   .ct-screen .ct-table tbody td::before {
     content: attr(data-label) " · ";
     font-family: var(--f-mono);
-    font-size: calc(11px + var(--caps-bump, 0px));
+    font-size: 12px;
     letter-spacing: var(--caps-ls, 0.08em);
     text-transform: var(--caps, uppercase);
     color: var(--sheet-ink-2);
@@ -643,13 +650,6 @@
   .ct-screen .ct-detail-foot {
     padding: 14px;
   }
-}
-
-.ct-screen .ct-stop {
-  margin: 0 0 14px;
-}
-.ct-screen .ct-stop:empty {
-  display: none;
 }
 
 /* P3-52/53 — footage in and the AI fallback, under an item that can take media. */
@@ -718,12 +718,12 @@
 }
 .ct-knows p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .ct-knows span {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--sheet-ink-2);
 }
