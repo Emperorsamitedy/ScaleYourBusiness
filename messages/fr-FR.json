@@ -205,7 +205,7 @@
       "signedInAs": "Compte connecté : {email}",
       "headline": "Quelle entreprise ?",
       "add": "Ajouter une autre entreprise",
-      "foot": "Chaque entreprise a ses propres faits, son équipe et sa facture, séparés des autres."
+      "foot": "Chaque entreprise a ses propres faits, son équipe et sa facture."
     },
     "how": "Comment ça marche",
     "why": "Pourquoi ?",
@@ -319,7 +319,7 @@
       "keepGoing": "Continuer"
     },
     "stage": {
-      "resumed": "Reprise depuis votre lien. Vos réponses précédentes sont enregistrées.",
+      "resumed": "Heureux de vous revoir. Vos réponses précédentes sont enregistrées.",
       "expired": "Ce lien avait expiré, voici donc un nouveau profil. Vous pourrez obtenir un nouveau lien à la fin.",
       "focus": "Questions du domaine {area} tant qu’il en reste.",
       "focusBack": "Revenir à l’ordre habituel",
@@ -361,7 +361,7 @@
       "missing": "La pièce manquante",
       "missingRest": "le reste : ce que {provider} ne mesure pas",
       "ruler": "Référence mesurée : {value}",
-      "backTitle": "Rouvre cette réponse pour la modifier ; l’ancienne reste dans l’historique",
+      "backTitle": "Modifier cette réponse. L’ancienne reste dans l’historique.",
       "back": "Retour",
       "skip": "Passer pour l’instant",
       "next": "Suivant",
@@ -371,7 +371,7 @@
       "emptyUnknown": "Répondez, ou choisissez « Pas sûr » pour continuer.",
       "emptySkip": "Répondez, ou choisissez « Passer pour l’instant » pour continuer.",
       "explain": "Ce que demande cette question",
-      "entityEmpty": "Remplissez au moins le premier champ d’une ligne pour enregistrer.",
+      "entityEmpty": "Remplissez le premier champ d’au moins une ligne.",
       "speak": "Dictez votre réponse",
       "spokenAfter": "Relisez et corrigez si besoin, puis appuyez sur Suivant pour l’enregistrer.",
       "save": "Enregistrer",
@@ -477,9 +477,9 @@
       "meant": "Je voulais dire {value}",
       "needsDay": "Ajoutez aussi le jour, par exemple {example}.",
       "notDate": "Je ne vois pas de quelle date il s’agit. Écrivez-la par exemple ainsi : {example}.",
-      "unread": "Une des lignes contient quelque chose que je n’ai pas encore pu lire. Corrigez-le ou effacez-le, puis appuyez sur « Suivant ».",
+      "unread": "Je n’ai pas pu lire quelque chose dans une des lignes. Corrigez-le ou effacez-le, puis appuyez sur « Suivant ».",
       "leaveEmpty": "Pas sûr ? Laissez cette case vide. Elle reste dans cette liste parmi ce qui manque.",
-      "unreadSave": "Une des lignes contient quelque chose que je n’ai pas encore pu lire. Corrigez-le ou effacez-le, puis appuyez sur « Enregistrer »."
+      "unreadSave": "Je n’ai pas pu lire quelque chose dans une des lignes. Corrigez-le ou effacez-le, puis appuyez sur « Enregistrer »."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -581,7 +581,7 @@
       "fix": "En modifier une"
     },
     "tape": {
-      "label": "La bande : faits au dossier, plus récents d’abord",
+      "label": "Faits au dossier, plus récents d’abord",
       "name": {
         "offers": {
           "list": "Produits et services",
@@ -1578,10 +1578,10 @@
     "signals": {
       "label": "Ce que Lex lit chaque jour",
       "nothing": "Rien à lire pour l’instant",
-      "thinRule": "Trop peu de jours pour juger : moins de {min} des {of} derniers jours sont enregistrés, Lex ne peut donc pas encore dire ce qui est habituel.",
-      "driftRule": "En hausse ou en baisse : hors de sa plage habituelle {days} jours de suite ou plus. Lex le note et ne change rien pour autant pendant qu’il observe.",
-      "connect": "Connectez vos paiements, votre caisse ou votre boutique en ligne, vos statistiques ou vos publicités, et chaque chiffre global de l’entreprise qu’ils contiennent est lu ici chaque jour. <a>Plateformes connectées</a>",
-      "noDaily": "Vos connexions ne contiennent encore aucun chiffre quotidien. Ils arriveront avec la prochaine synchronisation.",
+      "thinRule": "Trop peu de jours pour juger : Lex a moins de {min} des {of} derniers jours et ne sait pas encore ce qui est habituel.",
+      "driftRule": "En hausse ou en baisse : hors de sa plage habituelle {days} jours de suite ou plus. Lex le note, mais ne change rien pendant qu’il observe.",
+      "connect": "Connectez vos paiements, votre caisse, votre boutique en ligne, vos statistiques ou vos publicités, et Lex y lit chaque jour les chiffres de toute l’entreprise. <a>Plateformes connectées</a>",
+      "noDaily": "Pas encore de chiffres quotidiens. Ils arriveront avec la prochaine synchronisation.",
       "col": {
         "from": "Lu depuis",
         "days": "Jours lus",
@@ -1605,7 +1605,7 @@
     },
     "activity": {
       "label": "Tout ce que Lex a lu et vérifié, jour après jour",
-      "empty": "Rien pour l’instant. Le premier instantané hebdomadaire apparaîtra ici.",
+      "empty": "Rien pour l’instant. La première vérification hebdomadaire apparaîtra ici.",
       "more": "{count, plural, one {Afficher # de plus} many {Afficher # de plus} other {Afficher # de plus}}"
     },
     "rules": {
@@ -1626,7 +1626,7 @@
       "switch": "M’envoyer le résumé de la semaine par e-mail",
       "signUp": "Inscrivez-vous, et il sera envoyé à l’adresse avec laquelle vous vous connectez.",
       "off": "Désactivé. Aucun résumé n’est envoyé.",
-      "notDecided": "Il démarre dès que « Comment Lex travaille » est décidé.",
+      "notDecided": "Il démarre dès que vous avez choisi comment Lex travaille.",
       "noEmail": "L’envoi d’e-mails n’est pas encore disponible : rien n’est envoyé.",
       "lastSent": "Dernier envoi le {date}.",
       "warningsSwitch": "M’envoyer une alerte par e-mail quand :",
@@ -1666,7 +1666,7 @@
     },
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
-      "lede": "<a>Commencez par l’entretien</a>, et l’observation démarre une fois le rapport rendu."
+      "lede": "<a>Commencez par l’entretien</a>. L’observation démarre dès que votre rapport est prêt."
     },
     "failed": {
       "title": "L’observation ne s’est pas chargée.",
@@ -1676,8 +1676,8 @@
     "none": {
       "title": "Aucune observation n’est en cours.",
       "instantTitle": "Aucune observation n’est en cours. Cette entreprise est en mode instantané.",
-      "notDecided": "« Comment Lex travaille » n’est pas encore décidée : cela vient après le rapport.",
-      "instant": "Il n’y a pas de période d’observation ici. Rien ne s’exécute tant que vous ne l’avez pas validé.",
+      "notDecided": "Vous choisissez comment Lex travaille après le rapport.",
+      "instant": "Ici, Lex n’observe pas d’abord. Rien ne s’exécute tant que vous ne l’avez pas validé.",
       "link": "Comment Lex travaille"
     },
     "title": {
@@ -1714,7 +1714,7 @@
       "tested": "Test : {results}.",
       "notTested": "Aucun test envoyé : {error}.",
       "ourSide": "un problème est survenu de notre côté",
-      "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. La toucher ouvre ce qui attend, et vous décidez là. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour.",
+      "how": "Elle ne montre jamais un chiffre, un nom ou une adresse, car tout le monde peut voir un écran verrouillé. Touchez-la pour ouvrir ce qui attend et décider. Les alertes et les avis importants arrivent de la même façon et comptent pour la seule du jour.",
       "ledeAnyHour": "Quand quelque chose de nouveau attend votre accord, votre téléphone reçoit une notification. Elle peut arriver à toute heure, une par jour au maximum.",
       "quiet": {
         "from": "Silence de",
@@ -1722,14 +1722,14 @@
         "saving": "Enregistrement",
         "saved": "Enregistré",
         "failed": "Non enregistré : {error}. Les heures ci-dessus restent en vigueur.",
-        "unclear": "Aucune réponse n’est arrivée : c’est peut-être enregistré, peut-être pas. Rechargez la page pour voir les heures en vigueur.",
+        "unclear": "Aucune réponse n’est arrivée, c’est peut-être enregistré, peut-être pas. Rechargez la page pour voir les heures en vigueur.",
         "why": {
           "signIn": "vous êtes déconnecté, reconnectez-vous",
           "owner": "seul un propriétaire peut changer ces heures",
           "room": "laissez au moins deux heures où les notifications peuvent arriver",
           "noAnswer": "aucune réponse n’est arrivée"
         },
-        "whose": "Elles valent pour toute l’entreprise : chaque téléphone où les notifications sont activées, à l’heure de l’entreprise ({zone}). Ce qui attendait arrive dans l’heure qui suit.",
+        "whose": "Elles valent pour chaque téléphone de l’entreprise où les notifications sont activées, à l’heure de l’entreprise ({zone}). Ce qui attendait arrive dans l’heure qui suit.",
         "same": "Choisissez deux fois la même heure pour ne pas avoir d’heures de silence.",
         "half": "Pas encore enregistré : laissez au moins deux heures où les notifications peuvent arriver. Changez aussi l’autre heure."
       },
@@ -1741,7 +1741,7 @@
       }
     },
     "moved": "Le résumé hebdomadaire, les notifications sur téléphone et les modules sont dans <a>Réglages</a>.",
-    "lede": "Pendant ses premières semaines, Lex observe seulement vos chiffres, pour savoir à quoi ressemble une semaine normale avant de suggérer un changement. Rien ne change dans votre entreprise sans votre oui.",
+    "lede": "Les premières semaines, Lex observe seulement vos chiffres, pour apprendre à quoi ressemble une semaine normale. Rien ne change dans votre entreprise sans votre oui.",
     "plain": {
       "rose": "{noun} : hausse à {actual} le {date}, {pct} % de plus que d’habitude pour ce jour de la semaine, {days, plural, one {pendant # jour} many {# jours de suite} other {# jours de suite}}.",
       "fell": "{noun} : baisse à {actual} le {date}, {pct} % de moins que d’habitude pour ce jour de la semaine, {days, plural, one {pendant # jour} many {# jours de suite} other {# jours de suite}}.",
@@ -1792,7 +1792,7 @@
       "week": "{count, plural, one {Jour férié : {days}} many {Jours fériés : {days}} other {Jours fériés : {days}}}",
       "summary": "{count, plural, one {# jour férié dans ces semaines : {days}.} many {# jours fériés dans ces semaines : {days}.} other {# jours fériés dans ces semaines : {days}.}}",
       "none": "Aucun jour férié ne tombe dans ces semaines.",
-      "note": "Les banques et les prestataires de paiement comptent en jours ouvrés : l’argent dû un jour férié peut donc arriver un jour plus tard. Ce n’est pas compté dans la prévision."
+      "note": "L’argent dû un jour férié peut arriver un jour plus tard. La prévision n’en tient pas compte."
     },
     "stock": {
       "short": "{count, plural, one {# jour férié dedans} many {# jours fériés dedans} other {# jours fériés dedans}}",
@@ -1835,7 +1835,7 @@
     "signedOut": {
       "eyebrow": "propositions",
       "title": "Connectez-vous pour décider.",
-      "copy": "Valider ou refuser une proposition est enregistré à votre nom. Cela demande une connexion à votre compte, pas seulement ce navigateur.",
+      "copy": "Quand vous validez ou refusez une proposition, c’est enregistré à votre nom. Vous devez donc d’abord vous connecter.",
       "signIn": "Se connecter"
     },
     "reason": {
@@ -1843,8 +1843,8 @@
       "whyAll": "Pourquoi pas, pour les {count} ? Un seul appui suffit",
       "label": "Votre raison, avec vos mots",
       "placeholder": "Ou dites-le en une phrase. J’en tire des leçons.",
-      "need": "Choisissez d’abord une raison. Un refus demande pourquoi, et le registre garde votre réponse.",
-      "foot": "Refuser : rien ne s’exécute et rien ne change. Je l’enregistre avec votre raison et je n’y donne pas suite.",
+      "need": "Choisissez d’abord une raison. Elle est conservée avec votre décision.",
+      "foot": "Si vous refusez, rien ne s’exécute et rien ne change. Je l’enregistre avec votre raison.",
       "record": "Enregistrer le refus",
       "recordAll": "Enregistrer le refus pour les {count}"
     },
@@ -1863,12 +1863,12 @@
     "changes": {
       "label": "Qu’est-ce qui devrait être différent ?",
       "placeholder": "par ex. uniquement les clients de l’an dernier, et sans remise.",
-      "need": "Dites d’abord ce qui doit changer : le registre garde vos mots.",
-      "foot": "Ni validée, ni refusée : rien ne s’exécute. Vos mots sont inscrits au registre avec votre nom. La nouvelle version n’est pas encore automatique.",
+      "need": "Écrivez d’abord ce qui doit changer. Vos mots sont gardés dans le registre.",
+      "foot": "Ce n’est ni un oui ni un non, donc rien ne s’exécute. Vos mots sont enregistrés à votre nom. Je ne peux pas encore écrire une nouvelle version de moi-même.",
       "record": "Enregistrer la demande"
     },
     "change": {
-      "none": "Cette proposition n’indique ni avant ni après. Le changement, dans ses propres mots : « {summary} ».",
+      "none": "Cette proposition n’indique ni avant ni après. Le changement : « {summary} ».",
       "becomes": "devient",
       "line": "Ligne",
       "before": "Avant",
@@ -1888,27 +1888,27 @@
     },
     "evidence": {
       "none": "Cette proposition ne liste aucune hypothèse.",
-      "leans": "la conclusion repose fortement sur ce point",
+      "leans": "le résultat dépend beaucoup de ce point",
       "notRecorded": "NON ENREGISTRÉ",
       "disagree": "{count, plural, one {# source diverge} many {# sources divergent} other {# sources divergent}}",
       "breakEven": "Seuil de rentabilité",
-      "manual": "Vous m’avez dit : « {limits} ». À vous de mettre cela en balance ; je ne peux pas le vérifier pour vous."
+      "manual": "Vous m’avez dit : « {limits} ». Je ne peux pas le vérifier pour vous, alors vérifiez-le vous-même."
     },
     "decisions": "Décisions",
-    "stats": "Délai médian entre le brouillon et la décision ce mois-ci : {median} · {approved} validées sur {decided}",
+    "stats": "Délai habituel de décision ce mois-ci : {median} · {approved} validées sur {decided}",
     "waiting": {
       "knows": "Ce que Lex sait déjà",
       "factSheet": "Ouvrir la fiche des faits"
     },
     "empty": {
       "title": "Rien n’attend de décision.",
-      "lede": "Les propositions viennent de votre dernier rapport de diagnostic, des changements que la boucle d’observation repère dans vos chiffres, des objectifs qui dérapent, des examens de vos publicités et de vos contenus, et de ce que vous demandez dans le chat. Chacune arrive d’abord ici : ce qui va se passer, sur quoi elle repose et ce que signifie un refus. Rien ne s’exécute sans votre accord.",
+      "lede": "Les propositions issues de votre rapport, de vos chiffres, de vos objectifs, des examens de vos publicités et contenus et de vos conversations avec Lex arrivent d’abord ici. Chacune montre ce qui va se passer, pourquoi, et ce que signifie un refus. Rien ne s’exécute sans votre accord.",
       "check": "Chercher des propositions dans le dernier rapport"
     },
     "held": {
       "label": "Retenues sur votre instruction · {count}",
       "stamp": "RETENUE · ne sera pas proposée",
-      "note": "Je l’avais rédigée, puis je l’ai bloquée moi-même. Vous avez dit « {limit} »."
+      "note": "Je l’ai retenue moi-même parce que vous avez dit « {limit} »."
     },
     "m": {
       "changes": "Ce qui change",
@@ -1955,7 +1955,7 @@
       "run": "{count, plural, one {Si validée, elle s’exécute} many {Si validées, les # s’exécutent} other {Si validées, les # s’exécutent}}",
       "choose": "Choisissez quand",
       "noTime": "sans heure fixée : une publication planifiée garde son heure",
-      "need": "Choisissez d’abord quand elles s’exécutent : une validation groupée indique son calendrier.",
+      "need": "Choisissez d’abord quand elles s’exécutent.",
       "approve": "Valider {count}",
       "decline": "Refuser {count}"
     },
@@ -1969,7 +1969,7 @@
       "youAsked": "Vous avez demandé : « {words} »",
       "youSaid": "Vous avez dit : « {words} »",
       "earlier": "Plus anciennes · {count}",
-      "expired": "Non validée. Rien ne s’est exécuté. Le délai a expiré sans décision ; ce n’est pas un refus.",
+      "expired": "Non validée. Le délai a expiré sans décision, donc rien ne s’est exécuté. Cela ne compte pas comme un refus.",
       "runs": "S’exécute au plus tôt le {day}.",
       "oneAtATime": "Revenir à une à la fois"
     },
@@ -1991,7 +1991,7 @@
       "reversible": "RÉVERSIBLE · {level, select, easy {FACILE} moderate {MOYENNEMENT DIFFICILE} hard {DIFFICILE} other {{level}}} À ANNULER",
       "reversibleWord": "RÉVERSIBLE",
       "irreversible": "IRRÉVERSIBLE",
-      "noUndo": "Aucune annulation n’est prévue pour ceci. Considérez-le comme définitif.",
+      "noUndo": "Je ne connais aucun moyen d’annuler ceci. Considérez-le comme définitif.",
       "short": "{level, select, easy {facile} moderate {moyennement difficile} hard {difficile} other {{level}}} à annuler",
       "shortIrreversible": "irréversible"
     },
@@ -2043,7 +2043,7 @@
       "decision": "Décision",
       "loading": "Lecture de la proposition…",
       "eyebrow": "proposition",
-      "signedOut": "Valider ou refuser est enregistré à votre nom, il faut donc vous connecter sur cet appareil. Je vous ramènerai ensuite à cette proposition.",
+      "signedOut": "Votre validation ou votre refus est enregistré à votre nom, connectez-vous donc d’abord sur cet appareil. Vous reviendrez ensuite à cette proposition.",
       "missing": "Cette proposition n’existe pas ici.",
       "failed": "La proposition ne s’est pas chargée.",
       "missingLede": "Le lien concerne peut-être une autre entreprise, ou il est erroné.",
@@ -2056,7 +2056,7 @@
       "back": "Retour à la file d’attente",
       "needSignIn": "La décision est enregistrée à votre nom, il faut donc vous connecter.",
       "signInToDecide": "Se connecter pour décider",
-      "declineFoot": "Refuser : rien ne s’exécute et rien ne change. Je l’enregistre avec votre raison.",
+      "declineFoot": "Si vous refusez, rien ne s’exécute et rien ne change. Je l’enregistre avec votre raison.",
       "wholeQueue": "Voir toute la file d’attente"
     },
     "chart": {
@@ -2129,7 +2129,7 @@
     "failed": "cela n’a pas fonctionné",
     "stopping": "Arrêt…",
     "stop": "Tout arrêter",
-    "what": "Interrompt immédiatement toute exécution, sans connexion requise. La lecture et les propositions continuent.",
+    "what": "Arrête immédiatement tout ce qui s’exécute, sans connexion requise. La lecture et les suggestions continuent.",
     "stoppedAt": "Arrêt : {when} · rien ne s’exécute",
     "stoppedShort": "Arrêté · rien ne s’exécute",
     "starting": "Redémarrage…",
@@ -2140,9 +2140,9 @@
     "flag": "arrêté · rien ne s’exécutera",
     "title": "Tout est arrêté.",
     "titleSince": "Tout est arrêté, depuis le {when}.",
-    "copy": "Les actions validées restent validées et attendent. Rien ne s’exécute, rien n’est publié, rien ne change sur votre site, y compris ce qui était en cours au moment de l’arrêt. La lecture, la planification et les propositions continuent normalement.",
+    "copy": "Les actions validées restent validées et attendent. Rien ne s’exécute, n’est publié ni ne modifie votre site, pas même ce qui était en cours au moment de l’arrêt. La lecture, la planification et les suggestions continuent.",
     "youSaid": "Vous avez dit : « {reason} »",
-    "yesExecute": "Oui, reprendre l’exécution",
+    "yesExecute": "Oui, redémarrer",
     "stopShort": "Arrêter"
   },
   "history": {
@@ -2306,7 +2306,7 @@
     "signedOut": {
       "title": "Connectez-vous pour relier vos chiffres.",
       "cardTitle": "Les plateformes connectées sont liées à votre compte.",
-      "body": "Un compte de paiement, une caisse ou une boutique en ligne, ou un compte publicitaire se relie à votre compte, pas seulement à ce navigateur.",
+      "body": "Connectez-vous pour relier vos paiements, votre caisse ou boutique en ligne, ou vos publicités.",
       "signIn": "Se connecter"
     },
     "headline": {
@@ -2347,7 +2347,7 @@
         "done": "Votre Page est connectée",
         "doneBoth": "Votre Page et son compte Instagram sont connectés"
       },
-      "lede": "ScaleX ne peut pas les créer à votre place : aucune application n’a le droit de créer une Page ou un compte au nom d’une personne. Vous les créez sur Facebook et Instagram, et ScaleX vous donne quoi saisir, tiré de votre fiche des faits.",
+      "lede": "Aucune application n’a le droit de créer une Page ou un compte à votre place. Vous les créez sur Facebook et Instagram, et ScaleX vous donne quoi saisir, tiré de votre fiche des faits.",
       "show": "Voir le guide de mise en place",
       "reading": "Lecture de votre fiche des faits…",
       "failed": "Le guide n’a pas pu être lu. Rechargez la page.",
@@ -2418,7 +2418,7 @@
       "foot": "ScaleX ne vous demande jamais votre mot de passe Facebook ou Instagram. Ce guide est gratuit dans toutes les formules.",
       "step4": {
         "title": "Planifiez vos trois premières publications",
-        "lede": "ScaleX planifie trois publications pour la semaine prochaine sur votre nouvelle Page : une pour présenter l’entreprise, une sur ce que vous vendez, une pour dire comment vous trouver. C’est une proposition : rien n’est rédigé ni publié avant votre validation.",
+        "lede": "ScaleX planifie trois publications pour la semaine prochaine sur votre nouvelle Page : une pour présenter l’entreprise, une sur ce que vous vendez, une pour dire comment vous trouver. Rien n’est rédigé ni publié avant votre validation.",
         "afterPage": "Une fois votre Page connectée, ScaleX pourra planifier vos trois premières publications.",
         "watching": "ScaleX apprend encore à connaître l’entreprise et ne propose donc rien avant le {date}. Vos premières publications pourront être planifiées à partir de là.",
         "noChannel": "Votre fiche des faits n’indique pas encore Facebook ou Instagram comme canal. Ajoutez-le, puis revenez planifier vos premières publications.",
@@ -2432,7 +2432,7 @@
       },
       "more": {
         "title": "Autres endroits où les clients vous cherchent",
-        "lede": "La même règle s’applique : vous créez chaque compte sur le site de la plateforme, et ScaleX vous donne quoi saisir."
+        "lede": "Vous créez chaque compte sur le site de la plateforme, et ScaleX vous donne quoi saisir."
       },
       "google": {
         "title": "Ajouter l’entreprise sur Google (fiche d’établissement)",
@@ -2486,7 +2486,7 @@
       "close": "Fermer",
       "settings": "Paramètres",
       "connect": "Connecter",
-      "past": "{label} a été déconnecté. L’identifiant d’accès a été supprimé ; l’historique mesuré qu’il a produit reste dans votre profil.",
+      "past": "{label} est déconnecté. L’accès de ScaleX a été supprimé. Les chiffres déjà lus restent dans votre profil.",
       "foot": "Les chiffres mesurés remplacent vos estimations dans le rapport, et vos estimations restent dans votre historique."
     },
     "settings": {
@@ -2511,11 +2511,11 @@
       "hideMatching": "Masquer les correspondances",
       "matchProducts": "Associer les produits",
       "matchChannels": "Associer les canaux",
-      "disconnectAsk": "Déconnecter {label} ? L’identifiant d’accès est supprimé et la synchronisation s’arrête. L’historique mesuré reste.",
+      "disconnectAsk": "Déconnecter {label} ? L’accès de ScaleX est supprimé et la lecture s’arrête. Les chiffres déjà lus restent.",
       "yesDisconnect": "Oui, déconnecter",
       "keepIt": "Conserver",
       "disconnect": "Déconnecter",
-      "disconnected": "{label} est déconnecté. L’identifiant d’accès est supprimé, et l’historique mesuré reste.",
+      "disconnected": "{label} est déconnecté. L’accès de ScaleX est supprimé. Les chiffres déjà lus restent.",
       "disconnectFailed": "La déconnexion n’a pas abouti."
     },
     "history": {
@@ -2540,19 +2540,19 @@
       "confirm": "Confirmer",
       "product": {
         "none": "Votre profil ne contient encore aucune offre à associer. Ajoutez-les d’abord pendant l’entretien.",
-        "intro": "Associez chaque chose que vous vendez à son produit {label}. Les ventes d’un produit associé deviennent les unités mensuelles mesurées de cette offre. Je suggère des correspondances ; rien ne compte tant que vous ne les avez pas confirmées.",
+        "intro": "Associez chaque chose que vous vendez à son produit {label}, pour que je compte combien vous en vendez par mois. Je suggère des correspondances, et rien ne compte tant que vous ne les avez pas confirmées.",
         "noMatch": "aucun produit correspondant",
         "select": "Produit {label} pour {name}",
         "choose": "choisir un produit…",
-        "unmatched": "{count, plural, one {# produit {label} n’est associé à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.} many {# produits {label} ne sont associés à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.} other {# produits {label} ne sont associés à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.}}"
+        "unmatched": "{count, plural, one {# produit {label} n’est associé à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.} many {# produits {label} ne sont associés à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.} other {# produits {label} ne sont associés à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.}}"
       },
       "channel": {
         "none": "Votre profil ne contient encore aucun canal à associer. Ajoutez-les d’abord pendant l’entretien.",
-        "intro": "Associez chacun de vos canaux de vente au canal de trafic {label} qui lui correspond. Les visites d’un canal associé deviennent les visites mensuelles mesurées de ce canal. Je suggère des correspondances ; rien ne compte tant que vous ne les avez pas confirmées.",
+        "intro": "Associez chacun de vos canaux de vente à son canal de trafic {label}, pour que je compte ses visites par mois. Je suggère des correspondances, et rien ne compte tant que vous ne les avez pas confirmées.",
         "noMatch": "aucun canal de trafic correspondant",
         "select": "Canal de trafic {label} pour {name}",
         "choose": "choisir un canal de trafic…",
-        "unmatched": "{count, plural, one {# canal de trafic {label} n’est associé à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.} many {# canaux de trafic {label} ne sont associés à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.} other {# canaux de trafic {label} ne sont associés à rien dans votre profil. C’est une lacune, et je ne devinerai pas de quoi il s’agit.}}"
+        "unmatched": "{count, plural, one {# canal de trafic {label} n’est associé à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.} many {# canaux de trafic {label} ne sont associés à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.} other {# canaux de trafic {label} ne sont associés à rien dans votre profil. Je ne devinerai pas de quoi il s’agit.}}"
       }
     },
     "connect": {
@@ -2567,8 +2567,8 @@
     },
     "verify": {
       "reported": "{label} indique exactement quelles autorisations possède un identifiant d’accès, et je les vérifie lors de la connexion. S’il peut modifier quoi que ce soit de votre côté, je refuse la connexion.",
-      "probedStripe": "{label} ne permet à aucune application de vérifier les autres autorisations d’une clé. Voici ce que je peux promettre : je teste que les lectures ci-dessus fonctionnent, et mon code ne peut que lire. Je refuse les clés à accès complet, et c’est en laissant toutes les autres autorisations sur None que la clé elle-même est en lecture seule.",
-      "probed": "{label} ne permet à aucune application de vérifier les autres autorisations d’une clé. Voici ce que je peux promettre : je teste que les lectures ci-dessus fonctionnent, et mon code ne peut que lire. C’est le choix d’un accès en lecture qui rend la clé elle-même en lecture seule."
+      "probedStripe": "{label} ne permet à aucune application de vérifier les autres autorisations d’une clé. Je teste que les lectures ci-dessus fonctionnent, et mon code ne peut que lire. Je refuse les clés à accès complet, et c’est en laissant toutes les autres autorisations sur None que la clé elle-même est en lecture seule.",
+      "probed": "{label} ne permet à aucune application de vérifier les autres autorisations d’une clé. Je teste que les lectures ci-dessus fonctionnent, et mon code ne peut que lire. C’est le choix d’un accès en lecture qui rend la clé elle-même en lecture seule."
     },
     "guide": {
       "line": "<b>{grant}</b>. {why}",
@@ -3205,13 +3205,13 @@
       "label": "Relevé bancaire · lu une fois, rien n’est déplacé",
       "title": "L’argent sur votre compte bancaire, d’après un relevé",
       "latest": "{amount} le {day}",
-      "lede": "Exportez un relevé de votre banque au format CSV et donnez-moi le fichier. Je lis seulement la date de chaque ligne et le solde qui la suit, rien sur qui a payé ni pour quoi, et je garde le solde de clôture de chaque jour. Votre prévision de trésorerie part de ce solde tant qu’il date d’une semaine au plus, et je compare les soldes hebdomadaires de ma prévision aux relevés que vous me donnez ensuite. Aucune banque n’est connectée, et rien ne peut être déplacé.",
+      "lede": "Exportez un relevé de votre banque au format CSV et ajoutez le fichier ici. Je lis seulement la date et le solde de chaque ligne, jamais qui a payé ni pour quoi, et je garde le solde de clôture de chaque jour. Votre prévision de trésorerie part de ce solde tant qu’il date d’une semaine au plus. Je compare cette prévision aux relevés que vous ajoutez ensuite. Aucune banque n’est connectée, et aucun argent ne peut être déplacé.",
       "file": "Le relevé (CSV)",
       "currency": "Devise du compte",
       "through": "Le dernier jour couvert par le relevé, s’il est postérieur à sa dernière ligne (facultatif)",
       "submit": "Importer ce relevé",
       "failed": "Ce relevé n’a pas été importé.",
-      "overlap": "Importer à nouveau un relevé qui en chevauche un autre est sans risque : les jours qu’il couvre sont remplacés, pas comptés deux fois. Le relevé doit comporter une colonne de solde ; une simple liste de montants ne peut pas dire ce qu’il y avait sur le compte.",
+      "overlap": "Vous pouvez importer des relevés qui se chevauchent. Les jours déjà présents sont remplacés, jamais comptés deux fois. Le relevé doit comporter une colonne de solde. Une simple liste de montants ne peut pas dire ce qu’il y avait sur le compte.",
       "outcome": "{rows, plural, one {# ligne lue} many {# lignes lues} other {# lignes lues}} : un solde de clôture pour {days, plural, one {# jour} many {chacun des # jours} other {chacun des # jours}}, du {from} au {through}, avec un solde final de {amount}.",
       "skipped": {
         "date": "{count} avec une date que je n’ai pas pu lire",
@@ -3237,7 +3237,7 @@
       "currency": "Devise de la colonne de prix",
       "submit": "Importer ces réservations",
       "failed": "Ce fichier n’a pas été importé.",
-      "overlap": "Importer à nouveau un export qui en chevauche un autre est sans risque : les rendez-vous que j’ai déjà sont mis à jour, pas comptés deux fois. Les lignes que je ne peux pas lire sont comptées et écartées, jamais devinées.",
+      "overlap": "Vous pouvez importer des exports qui se chevauchent. Les rendez-vous que j’ai déjà sont mis à jour, jamais comptés deux fois. Les lignes que je ne peux pas lire sont comptées et écartées.",
       "caption": "{source} : {days, plural, one {# jour} many {# jours} other {# jours}}, du {from} au {to}",
       "measureHead": "Mesure · {days, plural, one {# jour} many {# jours} other {# jours}}",
       "value": "Valeur",
@@ -3916,7 +3916,7 @@
     "button": "Reprendre",
     "note": "Ce n’est pas un lien que vous avez demandé \u0001 Fermez cette page. Rien ne change dans ce navigateur tant que vous n’appuyez pas sur le bouton.",
     "deadHeadline": "Ce lien n’est plus valable.",
-    "deadMessage": "Les liens de reprise cessent de fonctionner lorsqu’ils expirent ou sont révoqués. Connectez-vous avec votre adresse e-mail et vous retrouverez votre entretien là où vous l’avez laissé."
+    "deadMessage": "Ce lien a expiré ou a été annulé. Connectez-vous avec votre adresse e-mail pour reprendre là où vous vous êtes arrêté."
   },
   "summaryStop": {
     "meta": "Résumé hebdomadaire · ScaleX",
@@ -4110,7 +4110,7 @@
     "notYet": "PAS ENCORE",
     "waitingForYou": "En attente de votre décision",
     "workingItOut": "Calcul en cours…",
-    "ruledOut": "Je ne l’ai pas mis dans votre file : votre règle ({rule}) l’exclut.",
+    "ruledOut": "Pas dans votre file, car votre règle ({rule}) ne le permet pas.",
     "products": {
       "label": "Ce qui a été laissé · {count, plural, one {# panier} many {# paniers} other {# paniers}}",
       "titleNone": "Aucun produit à nommer",
@@ -4120,28 +4120,28 @@
       "units": "Unités",
       "valueLeft": "Valeur laissée",
       "aProduct": "Un produit",
-      "noProduct": "Les paniers laissés ne contenaient aucun produit que je puisse nommer.",
-      "truncated": "{count, plural, one {# panier contenait} many {# paniers contenaient} other {# paniers contenaient}} plus d’articles qu’une lecture n’en prend : seuls les {max} premiers de chacun sont donc comptés ici. Leurs totaux sont comptés en entier."
+      "noProduct": "Je ne peux nommer aucun produit des paniers laissés.",
+      "truncated": "{count, plural, one {# panier contenait} many {# paniers contenaient} other {# paniers contenaient}} plus d’articles que je ne peux en lire à la fois : seuls les {max} premiers de chacun sont comptés ici. Les totaux des paniers sont complets."
     },
     "winBack": {
       "label": "Probablement récupérable · {emailable} acheteurs sur {shoppers} joignables par e-mail",
       "titleRange": "{range} probablement récupérés",
       "titleNone": "Rien à récupérer par e-mail pour l’instant",
       "inQueue": "Le rappel d’aujourd’hui est dans votre file.",
-      "oneEmail": "Un seul e-mail {count, plural, one {au # contact qui a} many {aux # contacts qui ont} other {aux # contacts qui ont}} laissé un panier il y a {min} à {max} jours et dit oui. Rien ne part tant que vous n’avez pas validé l’e-mail lui-même.",
+      "oneEmail": "Un seul e-mail {count, plural, one {au # contact qui a} many {aux # contacts qui ont} other {aux # contacts qui ont}} laissé un panier il y a {min} à {max} jours et dit oui. Rien ne part tant que vous n’avez pas validé l’e-mail.",
       "button": "Proposer des e-mails de relance",
       "rangeOf": "{low} à {high} de {base}",
       "rangeBase": "la valeur {count, plural, one {du # panier dont l’acheteur a} many {des # paniers dont l’acheteur a} other {des # paniers dont l’acheteur a}} accepté les e-mails",
-      "nobody": "Personne ayant laissé un panier au cours des {days} derniers jours ne peut recevoir d’e-mail : je n’avance donc aucun chiffre.",
+      "nobody": "Personne ayant laissé un panier au cours des {days} derniers jours ne peut recevoir d’e-mail : il n’y a donc pas de chiffre.",
       "working": "Préparation du rappel"
     },
     "consent": {
       "label": "Qui peut recevoir un e-mail",
-      "checkout": "Un acheteur qui coche « m’envoyer des e-mails » lors du paiement Shopify devient un contact avec ce oui enregistré, dès que ScaleX peut lire vos clients Shopify. Un oui que vous avez enregistré vous-même ne cède que devant une désinscription ultérieure dans Shopify."
+      "checkout": "Quand un acheteur coche « m’envoyer des e-mails » lors du paiement Shopify, ScaleX l’ajoute comme contact et enregistre ce oui. Pour cela, ScaleX doit pouvoir lire vos clients Shopify. Un oui que vous avez enregistré vous-même reste valable jusqu’à une désinscription dans Shopify."
     },
     "refusal": {
       "noneRead": "Je n’ai encore lu aucun panier.",
-      "rule": "Je mesure dès qu’il y a {days} jours de paniers et {carts} paniers laissés au cours des {window} derniers jours, pour qu’une semaine calme ne soit pas prise pour une tendance."
+      "rule": "Pour mesurer, il me faut {days} jours de paniers et {carts} paniers laissés au cours des {window} derniers jours."
     },
     "result": {
       "didntWork": "Cela n’a pas fonctionné.",
@@ -4149,12 +4149,12 @@
       "nothingNew": "Rien de nouveau à proposer.",
       "nothingNewWhy": "Rien de nouveau à proposer : {reason}.",
       "waits": "Un e-mail de relance vous attend désormais.",
-      "blocked": "Vos propres règles l’ont bloqué : il reste donc bloqué dans votre file."
+      "blocked": "Vos propres règles l’ont bloqué. Il est dans votre file, marqué comme bloqué."
     },
     "view": {
       "and": "{first} et {last}",
       "titleTooMany": "Trop de paiements à lire",
-      "titleStale": "Aucun chiffre tiré d’une ancienne lecture",
+      "titleStale": "La dernière lecture est trop ancienne pour donner un chiffre",
       "titleTooFew": "Pas assez de paniers pour mesurer",
       "waiting": "En attente de votre décision",
       "blocked": "Bloqué par votre règle",
@@ -4197,7 +4197,7 @@
         },
         "fresh": {
           "title": "Une nouvelle lecture",
-          "body": "Lex a lu vos paniers pour la dernière fois le {day}, il n’affiche donc pas de chiffre plus récent. Il relit à la prochaine synchronisation.",
+          "body": "Lex a lu vos paniers pour la dernière fois le {day}. Il les relira à la prochaine synchronisation.",
           "go": "Vérifier la connexion"
         }
       },
@@ -4224,7 +4224,7 @@
       "labelFrom": "Ce dont je dispose · {source}",
       "weeks": "{complete} semaines complètes sur {needed}",
       "nothing": "Rien encore sur quoi bâtir une prévision",
-      "readyOn": "Prête vers le {day}, si les synchronisations continuent",
+      "readyOn": "Prête vers le {day}, si vos connexions continuent de fonctionner",
       "gapLabel": "Ce que je peux et ne peux pas encore dire",
       "can": "Je peux",
       "cannot": "Je ne peux pas encore"
@@ -4233,14 +4233,14 @@
       "titleTight": "La première semaine tendue",
       "titleNone": "Aucune semaine tendue dans les {weeks} prochaines",
       "metaBuffer": "Par rapport au minimum que vous voulez garder sur le compte bancaire",
-      "metaZero": "Aucune réserve déclarée : par rapport à un compte bancaire à zéro",
-      "none": "Dans le cas prudent (ventes lentes, versements lents), le solde reste au-dessus de la ligne chaque semaine.",
+      "metaZero": "Vous n’avez pas donné de minimum : comparé à un compte à zéro",
+      "none": "Même avec des ventes et des versements lents, le solde reste au-dessus de la ligne chaque semaine.",
       "reading": "C’est aussi dans votre journal d’Observation et votre résumé hebdomadaire. Rien n’est proposé ni fait à ce sujet.",
       "askBuffer": "<link>Dites-moi le minimum que vous voudriez garder sur le compte bancaire</link> et je tracerai cette ligne à la place."
     },
     "weeks": {
       "label": "Semaine par semaine",
-      "meta": "Prudent à optimiste, en unités entières",
+      "meta": "Des ventes lentes aux bonnes ventes, en unités entières",
       "week": "Semaine",
       "moneyIn": "Entrées",
       "goingOut": "Sorties",
@@ -4267,7 +4267,7 @@
       "running": "Calcul en cours…",
       "measure": "Mesure",
       "whatChanges": "Ce qui change",
-      "lowest": "Solde le plus bas, cas prudent",
+      "lowest": "Solde le plus bas si les ventes sont lentes",
       "after": "Solde après {weeks} semaines",
       "against": "Par rapport à la situation actuelle",
       "firstTight": "Première semaine tendue",
@@ -4279,13 +4279,13 @@
       "meta": "Historique du {from} au {to}",
       "input": "Donnée",
       "value": "Valeur",
-      "basis": "Fondement",
+      "basis": "Basé sur",
       "cameFrom": "D’où elle vient",
       "from": "Depuis",
-      "assumedByName": "Supposé, nommément",
+      "assumedByName": "Ce que j’ai supposé",
       "leftOut": "Laissé de côté",
       "sharpen": "La rendrait plus précise",
-      "yours": "Chaque chiffre est le vôtre, mesuré ou déclaré, ou nommé ci-dessus comme supposé. Aucun n’est une moyenne du secteur."
+      "yours": "Chaque chiffre est mesuré, donné par vous ou indiqué ci-dessus comme supposé. Aucun n’est une moyenne du secteur."
     },
     "view": {
       "today": "Aujourd’hui",
@@ -4315,13 +4315,13 @@
         "startBillsWeek": "Vous commencez cette semaine avec {start}, et {bills} de factures partent dans la semaine.",
         "bills": "{bills} de factures partent le {day}.",
         "billsWeek": "{bills} de factures partent la semaine du {day}.",
-        "ends": "Si les ventes sont lentes, vous seriez {lowSign, select, neg {à découvert d’environ {low}} other {à environ {low}}} à la fin de {when, select, now {la semaine} other {la semaine du {day}}} ; si elles sont bonnes, {highSign, select, neg {à découvert d’environ {high}} other {à environ {high}}}.",
+        "ends": "Si les ventes sont lentes, vous seriez {lowSign, select, neg {à découvert d’environ {low}} other {à environ {low}}} à la fin de {when, select, now {la semaine} other {la semaine du {day}}}. Si elles sont bonnes, {highSign, select, neg {à découvert d’environ {high}} other {à environ {high}}}.",
         "bothUnder": "Dans les deux cas, c’est sous les {amount} que vous voulez garder.",
         "slowUnder": "Si les ventes sont lentes, c’est sous les {amount} que vous voulez garder."
       },
       "start": {
-        "told": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex le {day}. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
-        "toldUndated": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex. Si vous avez plus ou moins en banque aujourd’hui, <link>mettez à jour le solde du jour</link> et tout ce qui suit s’ajuste.",
+        "told": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex le {day}. S’il a changé, <link>mettez à jour le solde du jour</link>.",
+        "toldUndated": "Tout part de <b>{amount}</b>, le solde que vous avez donné à Lex. S’il a changé, <link>mettez à jour le solde du jour</link>.",
         "read": "Tout part de {amount} en banque le {day}, {source}.",
         "readUndated": "Tout part de {amount} en banque, {source}."
       },
@@ -4369,8 +4369,8 @@
         "under": "sous ce que vous voulez garder",
         "overdrawn": "à découvert",
         "meta": "Solde à la fin de chaque semaine",
-        "noteSpan": "Lentes veut dire des ventes comme vos dernières semaines et des versements au rythme lent ; bonnes veut dire des ventes comme les mêmes semaines l’an dernier.",
-        "note": "Lentes veut dire le bas de ce que montrent vos ventes, avec des versements au rythme lent ; bonnes veut dire le haut.",
+        "noteSpan": "Lentes veut dire des ventes comme vos dernières semaines, avec les versements les plus lents. Bonnes veut dire des ventes comme les mêmes semaines l’an dernier.",
+        "note": "Lentes veut dire le bas de vos propres ventes, avec les versements les plus lents. Bonnes veut dire le haut.",
         "slowCol": "Si les ventes sont lentes ({currency})",
         "goodCol": "Si les ventes sont bonnes ({currency})"
       },
@@ -4566,13 +4566,13 @@
       "aboveZero": "Saisissez une cible supérieure à zéro.",
       "notSaved": "L’enregistrement a échoué.",
       "savedNoBaseline": "Enregistré. Pas encore de valeur de départ : {note}.",
-      "horizon": "Laissez la date vide et l’horizon propre à l’objectif la fixera.",
+      "horizon": "Laissez la date vide pour garder le délai propre à l’objectif.",
       "track": "Suivre cet objectif"
     },
     "review": {
       "head": "Examen de l’alerte · {day}",
       "headPerson": "Examen de l’alerte · {day} · une personne de ScaleX s’en occupe désormais",
-      "escalated": "L’examen automatique a fait ce qu’il pouvait. Quelqu’un de chez nous se penche sur cet objectif et vous contactera.",
+      "escalated": "L’examen automatique n’a pas suffi. Quelqu’un de chez nous se penche sur cet objectif et vous contactera.",
       "escalatedWhy": "L’examen automatique a fait ce qu’il pouvait ({reason}). Quelqu’un de chez nous se penche sur cet objectif et vous contactera.",
       "cause": "<strong>{cause} :</strong> {statement} ({count, plural, one {# élément de preuve} many {# éléments de preuve} other {# éléments de preuve}})",
       "waiting": "{title} : en attente de votre décision",
@@ -4583,8 +4583,8 @@
       "waiting": "En attente de votre décision",
       "connections": "Plateformes connectées",
       "history": "Historique",
-      "unconnected": "Aucune connexion ne mesure encore {metric}. Connectez-en une et son historique remplira le graphique et le point de départ.",
-      "unchecked": "La vérification hebdomadaire lit chaque objectif mesurable le lundi."
+      "unconnected": "Rien de ce que vous avez connecté ne mesure encore {metric}. Connectez une source qui le fait et son historique remplira le graphique et le point de départ.",
+      "unchecked": "Les objectifs mesurables sont vérifiés chaque lundi."
     },
     "card": {
       "label": "{metric} · d’ici le {day}",
@@ -4604,7 +4604,7 @@
     },
     "frame": {
       "signedOutTitle": "Il n’y a pas encore d’entreprise ici.",
-      "signedOut": "<link>Commencez par l’entretien</link>, puis fixez les objectifs à faire avancer.",
+      "signedOut": "<link>Commencez par l’entretien</link>, puis fixez vos objectifs.",
       "failedTitle": "Vos objectifs ne se sont pas chargés.",
       "failed": "Une erreur s’est produite de notre côté. Actualisez la page pour réessayer.",
       "reading": "Lecture de vos objectifs…"
@@ -4621,7 +4621,7 @@
     "setNew": "Fixer un nouvel objectif",
     "how": {
       "label": "Comment fonctionnent les objectifs",
-      "copy": "Les objectifs se fixent dans Contenus, où chaque contenu prévu indique l’objectif qu’il sert. Rendez-en un mesurable (chiffre d’affaires, nombre de ventes ou visites du site web, à une date donnée) et chaque semaine il est comparé à une trajectoire en ligne droite, de son point de départ jusqu’à là où vous voulez l’amener. Rien n’est jugé pendant les huit premières semaines, ni tant que je suis encore en observation."
+      "copy": "Les objectifs se fixent dans Contenus. Donnez-en un chiffre à atteindre (chiffre d’affaires, nombre de ventes ou visites du site web) et une date : chaque semaine, il est comparé à une ligne droite de son point de départ à votre cible. Rien n’est jugé pendant les huit premières semaines, ni tant que je suis encore en observation."
     },
     "plain": {
       "titlePast": "{count, plural, one {Un de vos objectifs a déjà dépassé sa cible} many {# de vos objectifs ont déjà dépassé leur cible} other {# de vos objectifs ont déjà dépassé leur cible}}",
@@ -4640,7 +4640,7 @@
       "targetEnd": "cible {value}",
       "measured": "Maintenant couvre les {days} derniers jours ({count} mesurés), ramenés à un mois.",
       "judgeFrom": "Lex commence à évaluer cet objectif le {day}, après {weeks, plural, one {sa première semaine} many {ses # premières semaines} other {ses # premières semaines}} d’observation.",
-      "cantMeasure": "Lex ne peut pas encore mesurer celui-ci : pour l’instant, il suit {metrics}. Pour le suivre, choisissez le chiffre qu’il doit faire bouger."
+      "cantMeasure": "Lex ne peut pas encore mesurer cet objectif. Il peut suivre {metrics}. Choisissez le chiffre que cet objectif doit faire bouger."
     },
     "line": {
       "title": "{metric} par jour, semaine après semaine",
@@ -4968,7 +4968,7 @@
     "meta": {
       "title": "Affaires avec des entreprises · ScaleX"
     },
-    "loading": "Lecture de votre pipeline…",
+    "loading": "Ouverture de vos affaires…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
       "start": "<link>Commencez par l’entretien</link>."
@@ -4978,7 +4978,7 @@
       "body": "Une erreur s’est produite de notre côté. Actualisez la page pour réessayer."
     },
     "consumer": {
-      "title": "Un pipeline sert à vendre à des entreprises.",
+      "title": "Cette page sert à vendre à des entreprises.",
       "body": "Vous m’avez dit vendre à des particuliers : il n’y a donc pas d’affaires à suivre ici.",
       "factSheet": "Fiche des faits"
     },
@@ -4986,7 +4986,7 @@
       "generic": "Cela n’a pas fonctionné.",
       "ourSide": "Une erreur s’est produite de notre côté. Veuillez réessayer."
     },
-    "aside": "Votre pipeline · {count, plural, one {# affaire} many {# affaires} other {# affaires}} · taux de réussite {basis}",
+    "aside": "{count, plural, one {# affaire} many {# affaires} other {# affaires}} · taux de réussite {basis}",
     "rateBasis": {
       "measured": "MESURÉ",
       "stated": "DÉCLARÉ",
@@ -5010,7 +5010,7 @@
       "label": "Le tableau · {count} en cours",
       "empty": "Aucune affaire pour l’instant. Ajoutez-en une ci-dessous, ou importez votre tableur.",
       "aria": "Affaires par étape",
-      "median": "médiane {median} j · la plus ancienne {oldest} j",
+      "median": "en général {median} j · la plus longue {oldest} j",
       "closedRecent": "{days, plural, one {conclues au cours du dernier jour} many {conclues ces # derniers jours} other {conclues ces # derniers jours}}",
       "none": "aucune"
     },
@@ -5028,7 +5028,7 @@
     },
     "quiet": {
       "label": "Sans nouvelles · {count}",
-      "held": "Je ne rédige une relance que pour un contact qui a accepté les e-mails. Rien ne part : c’est vous qui l’envoyez.",
+      "held": "Je ne rédige une relance que pour un contact qui a accepté les e-mails. Je ne l’envoie pas : c’est vous qui l’envoyez.",
       "propose": "Proposer des relances",
       "nothing": "Rien de nouveau à proposer.",
       "nothingWhy": "Rien de nouveau à proposer : {reason}.",
@@ -5036,7 +5036,7 @@
       "allGood": "Chaque affaire ouverte a une prochaine étape qui n’est pas en retard."
     },
     "stale": {
-      "blocked": "Votre règle ({rule}) exclut l’e-mail.",
+      "blocked": "Votre règle ({rule}) ne permet pas cet e-mail.",
       "pending": "La relance attend dans <link>En attente de votre décision</link>.",
       "drafted": "Rédigé. Relisez-le, modifiez ce que vous voulez, et envoyez-le depuis votre propre messagerie.",
       "draft": "Rédiger l’e-mail",
@@ -5046,9 +5046,9 @@
       "draftedSend": "Rédigé. Lisez-le, donnez-lui un objet et validez-le : je l'envoie ensuite.",
       "subject": "Objet",
       "approveSend": "Valider et envoyer",
-      "adds": "À l'envoi, ScaleX ajoute son prénom dans la salutation, l'adresse de votre entreprise si elle est enregistrée, et un lien de désinscription. La mention IA figure déjà dans le texte. Son consentement est revérifié à l'envoi, et les réponses vous parviennent.",
+      "adds": "À l’envoi, ScaleX ajoute son prénom, l’adresse de votre entreprise si elle est enregistrée, et un lien de désinscription. La mention IA figure déjà dans le texte. Son consentement est revérifié avant. Les réponses vous parviennent.",
       "sentOn": "Envoyé le {date}.",
-      "waiting": "Validé. Il part dès que l'envoi est activé ; d'ici là, rien n'est envoyé.",
+      "waiting": "Validé. Il part dès que l’envoi est activé.",
       "ready": "Validé. Il part au prochain passage, dans l'heure.",
       "unconfirmed": "Le service d'e-mail ne l'a jamais confirmé, donc ScaleX ne le renverra pas. Vérifiez vos e-mails envoyés ou demandez-leur.",
       "notSent": "Non envoyé : {why}",
@@ -5061,7 +5061,7 @@
       "notForecast": "Pas encore de prévision",
       "undated": "{count, plural, one {# affaire ouverte n’a} many {# affaires ouvertes n’ont} other {# affaires ouvertes n’ont}} pas de date de conclusion prévue.",
       "title": "{days, plural, one {Les affaires que vous comptez conclure d’ici demain} many {Les affaires que vous comptez conclure dans les # prochains jours} other {Les affaires que vous comptez conclure dans les # prochains jours}}",
-      "meta": "Inscrit à mon bilan des prévisions : je le compare aux affaires que vous marquez gagnées d’ici là.",
+      "meta": "Plus tard, je le compare aux affaires que vous marquez gagnées d’ici là.",
       "line": "{count, plural, one {# affaire} many {# affaires} other {# affaires}} pour un total de {total} : environ {low} à {high} probablement gagnés.",
       "unvalued": "{count} des affaires à échéance n’ont pas de valeur et ne figurent pas dans ces chiffres.",
       "undatedOut": "{count, plural, one {# affaire ouverte n’a pas de date de conclusion prévue : elle ne figure donc pas dans cette prévision.} many {# affaires ouvertes n’ont pas de date de conclusion prévue : elles ne figurent donc pas dans cette prévision.} other {# affaires ouvertes n’ont pas de date de conclusion prévue : elles ne figurent donc pas dans cette prévision.}}",
@@ -5071,7 +5071,7 @@
     "weigh": {
       "label": "Ce qui devrait probablement se conclure",
       "labelRate": "Ce qui devrait probablement se conclure · taux de réussite {basis}",
-      "notWeighed": "Pas encore pondéré",
+      "notWeighed": "Pas encore d’estimation",
       "can": "Je peux",
       "cant": "Je ne peux pas encore",
       "ready": "Prêt {when}.",
@@ -5082,13 +5082,13 @@
       "likely": "Conclusion probable",
       "unvalued": "{count, plural, one {# affaire ouverte n’a pas de valeur et ne figure pas dans ces chiffres.} many {# affaires ouvertes n’ont pas de valeur et ne figurent pas dans ces chiffres.} other {# affaires ouvertes n’ont pas de valeur et ne figurent pas dans ces chiffres.}}",
       "assumed": "Supposé",
-      "window": "Période du {from} au {to}. Sources : {list}.",
-      "statedNote": "Vous m’avez indiqué {stated} ; ce calcul utilise ce que montrent vos propres affaires conclues.",
+      "window": "Du {from} au {to}. Sources : {list}.",
+      "statedNote": "Vous m’avez indiqué {stated}. Ce calcul utilise plutôt vos propres affaires conclues.",
       "measureAfter": "Après {count, plural, one {# affaire conclue de plus} many {# affaires conclues de plus} other {# affaires conclues de plus}}, je le mesurerai à la place."
     },
     "add": {
       "label": "Ajouter une affaire",
-      "foot": "Un nouveau contact est enregistré avec un consentement INCERTAIN : une conversation commerciale ne vaut pas permission de lui envoyer du marketing.",
+      "foot": "Un nouveau contact est enregistré avec un consentement INCERTAIN. Une conversation commerciale ne vaut pas permission de lui envoyer du marketing.",
       "added": "Ajoutée.",
       "company": "Société",
       "contact": "Contact",
@@ -5108,7 +5108,7 @@
     "import": {
       "label": "Import",
       "foot": "Colonnes que je lis : {columns}.",
-      "lede": "Indiquez à quoi les personnes de ce fichier ont consenti et comment : c’est enregistré pour chaque contact qu’il ajoute. Les contacts que vous avez déjà gardent leur consentement ; une adresse effacée ou désinscrite est refusée.",
+      "lede": "Indiquez ce que les personnes de ce fichier ont accepté de recevoir et comment. C’est enregistré pour chaque contact qu’il ajoute. Les contacts que vous avez déjà gardent leur consentement. Une adresse effacée ou désinscrite est refusée.",
       "done": "{count, plural, one {# affaire importée} many {# affaires importées} other {# affaires importées}}.",
       "left": "{count, plural, one {# ligne a été laissée} many {# lignes ont été laissées} other {# lignes ont été laissées}} de côté.",
       "paste": "Collez le fichier (CSV)",
@@ -5117,16 +5117,16 @@
       "implied": "Le consentement est implicite (pas d’acceptation explicite)",
       "unsure": "Incertain",
       "none": "Aucun consentement",
-      "how": "Comment il a été obtenu, avec vos mots",
+      "how": "Comment elles l’ont accepté, avec vos mots",
       "howPlaceholder": "p. ex. feuille d’inscription d’un salon professionnel, {month}",
       "currency": "Devise de la colonne des valeurs",
       "valuesAre": "Les valeurs sont",
       "estimates": "Mes estimations",
       "quoted": "Ce que je leur ai proposé",
-      "submit": "Importer sous mon attestation"
+      "submit": "J’atteste que c’est exact. Importer"
     },
-    "fine": "Les affaires appartiennent à vos contacts : effacer un contact dans Clients efface ses affaires, son historique et toute relance rédigée. Les dates se comptent en jours entiers.",
-    "fineTo": "Les affaires appartiennent à vos contacts : effacer un contact dans Clients efface ses affaires, son historique et toute relance rédigée. Les dates se comptent en jours entiers jusqu’au {day}.",
+    "fine": "Effacer un contact dans Clients efface aussi ses affaires, son historique et toute relance rédigée. Les dates se comptent en jours entiers.",
+    "fineTo": "Effacer un contact dans Clients efface aussi ses affaires, son historique et toute relance rédigée. Les dates se comptent en jours entiers jusqu’au {day}.",
     "view": {
       "and": "et",
       "quietAddedToday": "{who} : ajout aujourd’hui ; aucune conversation enregistrée pour l’instant",
@@ -5164,7 +5164,7 @@
     "meta": {
       "title": "Avis · ScaleX"
     },
-    "foot": "ScaleX ne se connecte jamais à vos sites d’avis. Il ne lit vos avis Google que si vous connectez votre Fiche d’établissement Google, et n’y publie une réponse qu’après votre approbation du texte exact. Le nom de l’auteur d’un avis est conservé un an, et vous pouvez supprimer n’importe quel avis immédiatement.",
+    "foot": "ScaleX ne se connecte jamais à vos sites d’avis. Il ne lit vos avis Google que si vous connectez votre Fiche d’établissement Google, et n’y publie une réponse qu’une fois que vous avez validé le texte exact. Le nom de l’auteur d’un avis est conservé un an, et vous pouvez supprimer n’importe quel avis immédiatement.",
     "stars": {
       "none": "Aucune note",
       "of": "{stars} sur {max}"
@@ -5179,7 +5179,7 @@
     },
     "aside": "{count, plural, one {# avis} many {# avis} other {# avis}} enregistrés · conservés {days, plural, one {# jour} many {# jours} other {# jours}}",
     "readNote": {
-      "unread": "Je n’ai pas pu lire cette notification : je n’ai donc gardé que le lieu et la date. Ouvrez-la là où elle se trouve.",
+      "unread": "Je n’ai pas pu lire cette notification : je n’ai donc gardé que le lieu et la date. Ouvrez-la directement sur le site.",
       "model": "Lu par mon lecteur de secours : vérifiez-le par rapport à l’original.",
       "paste": "Vous avez collé celui-ci."
     },
@@ -5226,11 +5226,11 @@
       "remove": "Supprimer cet avis",
       "postGoogle": "Valider et publier sur Google",
       "posting": "Publication…",
-      "postNote": "ScaleX publie exactement ce texte sous l’avis, terminé par « Written with AI assistance. », et peut le retirer si vous changez d’avis.",
-      "notGoogle": "ScaleX ne peut pas publier sur {site} : il n’a aucun moyen d’y répondre. Copiez la réponse et publiez-la vous-même.",
+      "postNote": "ScaleX publie exactement ce texte, terminé par « Written with AI assistance. ». Il peut le retirer si vous changez d’avis.",
+      "notGoogle": "ScaleX ne peut pas publier sur {site}. Copiez la réponse et publiez-la vous-même.",
       "reconnect": "Pour que ScaleX publie des réponses sur Google, reconnectez votre Fiche d’établissement dans Plateformes connectées.",
       "postState": {
-        "waiting": "Approuvée. Elle paraîtra sur Google au premier passage après l’activation des changements réels.",
+        "waiting": "Approuvée. Elle paraîtra sur Google une fois les changements réels activés.",
         "posted": "Publiée sur Google.",
         "failed": "Google ne l’a pas acceptée. Rien n’a été publié.",
         "withdrawn": "Retirée de Google."
@@ -5238,13 +5238,13 @@
     },
     "forwarding": {
       "offTitle": "Le transfert n’est pas encore configuré",
-      "offCopy": "Dès que la réception d’e-mails de ScaleX sera activée, vous obtiendrez ici une adresse à laquelle transférer vos e-mails d’avis, et je classerai chacun dès son arrivée. D’ici là, collez un avis ci-dessous et je le classerai de la même façon.",
+      "offCopy": "Dès que ScaleX pourra recevoir des e-mails, vous aurez ici une adresse à laquelle transférer vos e-mails d’avis. D’ici là, collez un avis ci-dessous.",
       "title": "Transférez vos e-mails d’avis ici",
       "newStops": "Une nouvelle adresse désactive celle-ci. Mettez ensuite votre transfert à jour.",
       "newAddress": "Obtenir une nouvelle adresse",
       "copied": "Copié",
       "copyAddress": "Copier l’adresse",
-      "how": "Chaque e-mail d’avis que vous transférez devient un avis ici. Un avis négatif apparaît sur votre écran Observation le jour même de son arrivée, et dans votre résumé hebdomadaire. Les messages venant d’ailleurs que d’un site d’avis sont ignorés."
+      "how": "Chaque e-mail d’avis que vous transférez est ajouté ici. Un avis négatif apparaît le jour même sur votre écran Observation et dans votre résumé hebdomadaire. Les messages venant d’ailleurs que d’un site d’avis sont ignorés."
     },
     "google": {
       "label": "Fiche d’établissement Google",
@@ -5255,7 +5255,7 @@
       "notSetUpTitle": "La lecture depuis Google n’est pas encore configurée",
       "manage": "Gérez-la ou révoquez-la dans Plateformes connectées",
       "connect": "Connectez-la dans Plateformes connectées",
-      "connected": "ScaleX lit vos avis une fois par jour et classe ici les nouveaux, à côté de ceux que vous transférez. Un même avis arrivé par les deux voies n’apparaît qu’une fois.",
+      "connected": "ScaleX lit vos avis une fois par jour et ajoute ici les nouveaux. Un avis que vous avez aussi transféré n’apparaît qu’une fois.",
       "lastRead": "Dernière lecture le {day}.",
       "before": "Avant que cela puisse fonctionner",
       "whatItCanDo": "L’autorisation de Google permet aussi de publier des réponses à vos avis et de modifier votre Fiche d’établissement. ScaleX lit vos avis avec elle, et ne publie une réponse ou ne change vos horaires qu’après que vous avez validé ce changement précis. Vous pouvez la révoquer à tout moment.",
@@ -5270,7 +5270,7 @@
     "paste": {
       "label": "Coller un avis",
       "title": "Vous en avez vu un ailleurs ?",
-      "filed": "Classé.",
+      "filed": "Ajouté.",
       "already": "Cet avis est déjà ici.",
       "where": "Où il a été laissé",
       "stars": "Étoiles",
@@ -5279,8 +5279,8 @@
       "reviewer": "Leur nom tel que le site l’affiche · facultatif",
       "link": "Lien vers l’avis · facultatif",
       "date": "Quand il a été laissé · facultatif, sinon aujourd’hui",
-      "filing": "Classement…",
-      "file": "Classer cet avis"
+      "filing": "Ajout…",
+      "file": "Ajouter cet avis"
     },
     "screen": {
       "ourSide": "Une erreur s’est produite de notre côté.",
@@ -5291,7 +5291,7 @@
       "loading": "Lecture de vos avis…",
       "listLabel": "Avis · {month} : {count} · les plus récents en premier",
       "listTitle": "Ce que les gens ont dit",
-      "nothingFiled": "Rien de classé pour l’instant",
+      "nothingFiled": "Aucun avis pour l’instant",
       "listMeta": "Un avis de {stars, plural, one {# étoile} many {# étoiles} other {# étoiles}} ou moins mérite votre attention",
       "emptyCopy": "Transférez un e-mail d’avis à l’adresse ci-dessous, ou collez-en un, et il apparaîtra ici."
     },
@@ -5434,7 +5434,7 @@
     "notice": {
       "signIn": "Connectez-vous pour la proposer.",
       "failed": "Cela n’est pas passé. Veuillez réessayer.",
-      "blocked": "Je l’ai rédigée, et votre propre limite l’a arrêtée : {limit}. Elle figure dans la vue des retenues.",
+      "blocked": "Je l’ai rédigée, et votre propre limite l’a arrêtée : {limit}. Elle est dans « En attente de votre décision », marquée comme retenue.",
       "aLimit": "une limite que vous avez fixée",
       "proposed": "Proposée, avec cette simulation jointe. Rien ne se fait tant que vous ne l’avez pas validée dans <link>En attente de votre décision</link>",
       "notProposed": "Non proposée : {why}.",
@@ -5545,7 +5545,7 @@
     "failedBody": "Une erreur s’est produite de notre côté. Actualisez la page pour réessayer.",
     "reading": "Lecture de votre stock…",
     "noStockTitle": "Votre entreprise ne détient pas de stock.",
-    "noStockBody": "Vous m’avez dit ne pas avoir de stock : il n’y a donc rien ici qui puisse s’épuiser ou être écoulé.",
+    "noStockBody": "Vous m’avez dit ne pas avoir de stock, il n’y a donc rien à montrer ici.",
     "factSheet": "Fiche des faits",
     "nothingRead": "Rien de lu pour l’instant",
     "measured": "MESURÉ",
@@ -5583,15 +5583,15 @@
       "titleFrom": "{name} : réapprovisionner {quantity} auprès de {supplier}",
       "meta": "Une note pour vous, pas une commande",
       "sources": "Sources : {sources}.",
-      "approving": "La valider enregistre que vous comptez réapprovisionner, et rien d’autre. Je ne contacte jamais votre fournisseur, et je ne passe, ne modifie ni n’annule jamais de commande."
+      "approving": "La valider enregistre seulement que vous comptez réapprovisionner. Je ne contacte jamais votre fournisseur, et je ne passe, ne modifie ni n’annule jamais de commande."
     },
-    "ruledOut": "Je ne l’ai pas mis dans votre file : votre règle ({rule}) l’exclut.",
+    "ruledOut": "Votre règle ({rule}) l’exclut, il n’est donc pas dans votre file.",
     "cover": {
       "label": "Ce qui s’épuise, et quand · {warned} sur {total} articles sous leur délai de livraison",
       "titleWarned": "Les premiers épuisés en tête",
       "titleNone": "Rien ne s’épuise avant une livraison",
       "meta": "Couverture : quantité en stock ÷ votre rythme des {days} derniers jours, bas à haut, comparée au délai de livraison de chaque fournisseur (sinon {lead} jours, SUPPOSÉ)",
-      "held": "Une note de réapprovisionnement par article qui baisse. Rien ne se fait tant que vous ne l’avez pas validée, et la valider ne commande rien.",
+      "held": "Une note de réapprovisionnement par article qui baisse, à valider par vous. La valider ne commande rien.",
       "button": "Mettre les notes de réapprovisionnement dans ma file",
       "working": "Préparation des notes"
     },
@@ -5610,7 +5610,7 @@
       "foot": "Colonnes que je lis : {columns}.",
       "paste": "Collez le fichier (CSV)",
       "currency": "Devise",
-      "window": "Période couverte par les unités vendues (jours)",
+      "window": "Jours de ventes dans le fichier",
       "countedOn": "Compté le",
       "decimalStyle": "Comment les montants sont écrits, s’ils ressemblent à {example}",
       "decimalAuto": "Le déduire du fichier",
@@ -5623,7 +5623,7 @@
       "ourSide": "Une erreur s’est produite de notre côté. Veuillez réessayer.",
       "imported": "J’ai lu {count, plural, one {# article} many {# articles} other {# articles}}.",
       "leftOut": "{count, plural, one {# ligne n’avait} many {# lignes n’avaient} other {# lignes n’avaient}} ni article ni stock lisible et {count, plural, one {a été laissée} many {ont été laissées} other {ont été laissées}} de côté.",
-      "blank": "{count, plural, one {# valeur n’a pas pu être lue et a été laissée vide} many {# valeurs n’ont pas pu être lues et ont été laissées vides} other {# valeurs n’ont pas pu être lues et ont été laissées vides}}, sans rien deviner."
+      "blank": "{count, plural, one {# valeur n’a pas pu être lue et a été laissée vide.} many {# valeurs n’ont pas pu être lues et ont été laissées vides.} other {# valeurs n’ont pas pu être lues et ont été laissées vides.}}"
     },
     "result": {
       "didntWork": "Cela n’a pas fonctionné.",
@@ -5639,20 +5639,20 @@
       "label": "Ce qui ne se vend pas · {slow} articles sur {counted}",
       "title": "Le plus d’argent immobilisé en tête",
       "meta": "{stuck} : aucune vente en {stuckDays} jours · {slow} : plus de {slowDays} jours de couverture",
-      "held": "Je propose des moyens d’écouler les {count} premiers. Rien ne se fait tant que vous ne l’avez pas validé.",
+      "held": "Je vous propose comment écouler les {count} premiers. Rien ne se fait sans votre validation.",
       "button": "Mettre ceux-ci dans ma file",
       "working": "Préparation des options",
       "emptyLabel": "Ce qui ne se vend pas",
       "nothingSlow": "Rien de lent",
-      "connect": "Connectez votre boutique dans Plateformes connectées et je lirai son stock à chaque synchronisation, ou importez un fichier de stock ci-dessous.",
-      "allSelling": "Chaque article que j’ai lu s’est vendu en moins de {stuckDays} jours et a moins de {slowDays} jours de couverture.",
+      "connect": "Connectez votre boutique dans Plateformes connectées et je lirai son stock, ou importez un fichier de stock ci-dessous.",
+      "allSelling": "Chaque article s’est vendu ces {stuckDays} derniers jours et il en reste pour moins de {slowDays} jours de stock.",
       "connections": "Plateformes connectées",
       "plainTitle": "Ne se vend pas : {amount} immobilisés",
       "plainSrc": "Ce que vous avez payé pour du stock qui ne bouge pas.",
       "lineSlow": "{onHand, number} en réserve, {sold, number} vendus sur les trois derniers mois : environ {months, plural, one {# mois} many {# mois} other {# mois}} de ventes.",
       "lineStuck": "{onHand, number} en réserve, pas une vente sur {days, plural, one {le dernier jour} many {les # derniers jours} other {les # derniers jours}}.",
       "plainButton": "Mettre ces pistes dans Décisions",
-      "plainAfter": "Les moyens d’écouler {count, plural, one {le premier article} many {les # premiers articles} other {les # premiers articles}} vont dans Décisions pour votre oui ou non. Rien ne s’exécute tant que vous ne l’avez pas validé."
+      "plainAfter": "Les moyens d’écouler {count, plural, one {le premier article} many {les # premiers articles} other {les # premiers articles}} vont dans Décisions. Rien ne se fait sans votre validation."
     },
     "judge": {
       "label": "Comment je juge le stock",
@@ -5686,10 +5686,10 @@
       "label": "Bons de commande",
       "title": "Commander ce qui s'épuise",
       "meta": "Les commandes approuvées sont envoyées au fournisseur par e-mail",
-      "intro": "Créez une commande à partir de ce qui s'épuise. Elle va dans votre file de validation, et ce n'est qu'une fois validée qu'elle est envoyée au fournisseur. Je ne modifie, n'annule ni ne paie jamais une commande.",
+      "intro": "Créez une commande à partir de ce qui s’épuise. Elle n’est envoyée par e-mail au fournisseur qu’après votre validation. Je ne modifie, n’annule ni ne paie jamais une commande.",
       "email": "E-mail du fournisseur",
       "emailOnFile": "Enregistré pour ce fournisseur.",
-      "emailAsk": "Pas encore enregistré. Une fois indiqué, il est gardé avec le fournisseur.",
+      "emailAsk": "Pas encore enregistré. Une fois saisi, il est gardé avec le fournisseur.",
       "address": "Livrer à",
       "addressOnFile": "Votre adresse postale enregistrée. Modifiez-la ici pour cette commande.",
       "toConfirm": "à confirmer par le fournisseur",
@@ -5708,7 +5708,7 @@
       "working": "Création de la commande…",
       "made": "La commande {number} attend votre validation.",
       "open": "Commande {number} pour ce fournisseur : {state}.",
-      "unsupplied": "Aucun fournisseur enregistré pour {items}, donc aucune commande ne peut en nommer un. Ajoutez le fournisseur sur votre fiche des faits.",
+      "unsupplied": "Aucun fournisseur enregistré pour {items}, je ne peux donc pas créer de commande. Ajoutez le fournisseur sur votre fiche des faits.",
       "list": "Vos commandes",
       "items": "{count, plural, one {# article} many {# articles} other {# articles}}",
       "state": {
@@ -5731,8 +5731,8 @@
         "real_writes_off": "L'envoi réel est désactivé jusqu'à la fin du test de deux semaines sans surveillance."
       },
       "notSentAfter": "Téléchargez-la et envoyez-la vous-même.",
-      "heldAfter": "Elle n'est pas marquée comme faite : elle part d'elle-même dès que l'envoi est activé. En attendant, vous pouvez la télécharger, l'envoyer vous-même, puis la marquer comme envoyée à la main.",
-      "confirmAfter": "Votre oui date de plus de {days, plural, one {# jour} many {# jours} other {# jours}}, elle ne part donc pas d'elle-même. « Envoyer maintenant » l'envoie telle quelle, ou faites une nouvelle commande.",
+      "heldAfter": "Elle n’est pas marquée comme faite : elle part d’elle-même dès que l’envoi est activé. En attendant, vous pouvez la télécharger, l’envoyer vous-même, puis la marquer comme envoyée à la main.",
+      "confirmAfter": "Votre oui date de plus de {days, plural, one {# jour} many {# jours} other {# jours}}, elle ne part donc pas d'elle-même. « Envoyer maintenant » l'envoie telle quelle, ou faites une nouvelle commande.",
       "sendingReal": "Les commandes approuvées sont réellement envoyées au fournisseur par e-mail.",
       "sendingFake": "Les commandes approuvées sont retenues, sans envoi par e-mail, jusqu'à ce que l'envoi soit activé :",
       "sendNow": "Envoyer maintenant",
@@ -5763,7 +5763,7 @@
     },
     "order": {
       "title": "À commander",
-      "src": "Lu sur {source} le {day} et projeté au rythme de vente de chaque article.",
+      "src": "Stock lu sur {source} le {day}, moins ce qui s’est sans doute vendu depuis.",
       "pace": "Le {day}, {onHand, plural, one {il en restait #} many {il en restait #} other {il en restait #}}, et il s’en vend environ {perDay} par jour : {sold, number} sur {window, plural, one {le dernier jour} many {les # derniers jours} other {les # derniers jours}}.",
       "runsToday": "À ce rythme, il sera épuisé aujourd’hui.",
       "runsIn": "À ce rythme, il sera épuisé dans environ {count, plural, one {# jour} many {# jours} other {# jours}}.",
@@ -5788,14 +5788,14 @@
       "after": "Rien n’est commandé tant que vous ne l’avez pas validé.",
       "sendReal": "Une fois validée, elle est envoyée par e-mail à {supplier}.",
       "sendHeld": "Les commandes validées attendent ici jusqu’à ce que l’envoi d’e-mails soit activé.",
-      "noSupplier": "Aucun fournisseur n’est enregistré pour {items}, donc pas de commande à faire. Ajoutez-en un dans votre",
+      "noSupplier": "Aucun fournisseur n’est enregistré pour {items}, je ne peux donc pas préparer de commande. Ajoutez-en un dans votre",
       "remind": "Mettre un rappel de réassort dans Décisions",
-      "remindAfter": "Un rappel note que vous comptez recommander. Il ne commande rien.",
+      "remindAfter": "Ce n’est qu’un rappel. Il ne commande rien.",
       "made": "Vos commandes"
     },
     "lasts": {
       "title": "Combien de temps dure chaque article",
-      "src": "Jours avant que chaque article soit épuisé à son rythme actuel, face au délai de livraison de son fournisseur.",
+      "src": "Jours avant que chaque article soit épuisé au rythme actuel, à côté du délai de livraison.",
       "colStock": "En stock",
       "colSold": "Vendus, {days, plural, one {dernier jour} many {# derniers jours} other {# derniers jours}}",
       "colLasts": "Dure",
@@ -5809,7 +5809,7 @@
       "unknown": "Pas encore connu",
       "keyOne": "Le trait est le délai de livraison, {days, plural, one {# jour} many {# jours} other {# jours}}.",
       "key": "Le trait est le délai de livraison de chaque fournisseur.",
-      "keyPale": "La partie plus pâle est le rythme le plus lent."
+      "keyPale": "La partie plus pâle, c’est s’il se vend plus lentement."
     },
     "status": {
       "order": "À commander",
@@ -5829,7 +5829,7 @@
       "nothing": "rien",
       "loses": "perd {amount}",
       "others": "Les mêmes moyens libéreraient au plus {amount} de {name}.",
-      "yourself": "C’est vous qui changez les prix et créez les paires ; Lex ne le fait jamais."
+      "yourself": "C’est vous qui changez les prix et créez les paires. Lex ne le fait jamais."
     }
   },
   "chat": {
@@ -5964,7 +5964,7 @@
     "none": {
       "title": "Pas encore décidé.",
       "sheetTitle": "Prêt à décider.",
-      "copy": "Vos réponses décident si Lex agit maintenant ou observe d’abord. Vous verrez exactement pourquoi.",
+      "copy": "Vos réponses décident si Lex agit maintenant ou observe d’abord.",
       "decide": "Décider maintenant"
     },
     "deferred": {
@@ -6026,7 +6026,7 @@
     },
     "always": {
       "title": "Toujours vrai, en observation ou non",
-      "yes": "Rien ne s’exécute sans votre oui, sauf si vous avez laissé Lex agir seul, dans des limites, dans <link>Ce que Lex peut faire</link>. Une suggestion sans réponse expire ; elle ne s’exécute jamais par défaut.",
+      "yes": "Rien ne s’exécute sans votre oui, sauf si vous avez laissé Lex agir seul, dans des limites, dans <link>Ce que Lex peut faire</link>. Une suggestion sans réponse expire et ne s’exécute jamais.",
       "stop": "<b>Tout arrêter</b>, en haut à droite de chaque écran, arrête tout d’un coup.",
       "limits": "Les limites que vous fixez tiennent toujours. Une suggestion qui en franchirait une est retenue."
     }
@@ -6076,7 +6076,7 @@
       "live": "En ligne sur {platform}.",
       "withdrawn": "Retiré : supprimé de {platform}. Son enregistrement reste ici.",
       "propose": "Proposer pour publication",
-      "proposed": "Sa proposition de publication est dans votre file.",
+      "proposed": "C’est dans votre file, en attente de votre oui pour être publié.",
       "notProposed": "Non proposé : {reason}.",
       "notQualify": "il ne remplit pas encore les conditions"
     },
@@ -6118,12 +6118,12 @@
         "approvedOn": "Validée : la publicité est créée sur Meta, en pause, à la prochaine exécution.",
         "approvedOff": "Validée, en attente de l’activation des modifications publicitaires Meta. Rien n’est envoyé d’ici là.",
         "proposed": "Proposée comme publicité : elle attend votre oui dans la file.",
-        "offer": "Diffuser ceci en publicité : une proposition avec son budget, son audience et sa fourchette attendue. Créée en pause ; la mise en ligne demande une validation distincte ; les objets créés ne peuvent pas être supprimés, seulement mis en pause."
+        "offer": "Diffuser ceci en publicité : vous validez le budget, l’audience et la fourchette attendue. Elle est créée en pause, et la mise en ligne demande une validation distincte. Ce qui est créé sur Meta ne peut pas être supprimé, seulement mis en pause."
       },
       "run": "Diffuser ceci en publicité",
-      "runDone": "Proposée comme publicité, dans la file. Elle est créée en pause ; la mise en ligne demande une validation distincte.",
+      "runDone": "La publicité est dans votre file. Elle est créée en pause, et la mise en ligne demande une validation distincte.",
       "goLive": "Proposer la mise en ligne",
-      "goLiveDone": "La mise en ligne est proposée, dans la file. Rien n’est dépensé tant que vous ne l’avez pas validée.",
+      "goLiveDone": "C’est dans votre file. Rien n’est dépensé tant que vous ne l’avez pas validé.",
       "decide": "Décider de la publicité dans la file"
     },
     "origin": {
@@ -6163,7 +6163,7 @@
     "col": {
       "draft": "Brouillon",
       "channel": "Canal",
-      "goal": "Objectif servi",
+      "goal": "Objectif",
       "state": "État",
       "date": "Date"
     },
@@ -6176,7 +6176,7 @@
       "ideas": "Écrire des idées de vidéo pour ceci",
       "caption": "Légende",
       "writtenFrom": "Rédigé à partir de",
-      "serves": "Sert : {goal}",
+      "serves": "Objectif : {goal}",
       "learnedBoth": "Vos propres publications sur {platform} : {helped, plural, one {# a mieux marché} many {# ont mieux marché} other {# ont mieux marché}} que d’habitude, {backfired, plural, one {# a moins bien marché} many {# ont moins bien marché} other {# ont moins bien marché}}",
       "learnedHelped": "Vos propres publications sur {platform} : {helped, plural, one {# a mieux marché} many {# ont mieux marché} other {# ont mieux marché}} que d’habitude",
       "learnedBackfired": "Vos propres publications sur {platform} : {backfired, plural, one {# a moins bien marché} many {# ont moins bien marché} other {# ont moins bien marché}} que d’habitude",
@@ -6207,8 +6207,8 @@
       "connections": "Plateformes connectées"
     },
     "fine": {
-      "on": "Rien n’est publié depuis cet écran. Un élément ne part qu’après son propre oui dans la file, à son heure, par l’exécuteur ; l’arrêt d’urgence l’interrompt, et « Retirer » le supprime à nouveau.",
-      "off": "La publication est désactivée jusqu’à la fin du test de deux semaines sans surveillance. Les publications validées attendent ici, programmées ; rien n’est envoyé à Meta avant l’activation."
+      "on": "Chaque publication part à son heure, seulement après son propre oui dans la file. L’arrêt d’urgence l’interrompt, et « Retirer » la supprime.",
+      "off": "La publication est désactivée jusqu’à la fin du test de deux semaines sans surveillance. Les publications validées attendent ici avec leur date. Rien n’est envoyé à Meta avant l’activation."
     },
     "goals": {
       "label": "Objectifs",
@@ -6217,13 +6217,13 @@
       "horizon": "{months, plural, one {# mois} many {# mois} other {# mois}}",
       "target": "cible {value}",
       "inputLabel": "Un objectif dans vos propres mots",
-      "placeholder": "daté et mesurable vaut mieux que grandiose",
+      "placeholder": "p. ex. vingt commandes de plus par mois d’ici juin",
       "add": "Ajouter l’objectif"
     },
     "propose": {
       "label": "Proposer",
       "title": "Rien n’est produit tant que vous n’avez pas validé",
-      "watching": "Pas encore : j’observe l’entreprise jusqu’au {day}, et je ne propose rien avant la fin de l’observation.",
+      "watching": "Pas encore. J’observe l’entreprise jusqu’au {day} et je ne propose rien avant.",
       "calendar": "Proposer un calendrier de contenus",
       "calendarDone": "Le calendrier est dans votre file de validation.",
       "shotlist": "Proposer une liste de plans",
@@ -6231,14 +6231,14 @@
       "ready": "Validé : prêt à être rédigé",
       "openFilm": "Ouvrir la fiche de tournage",
       "draft": "Le rédiger",
-      "drafted": "Rédigé. Chaque élément porte sa mention et ses sources."
+      "drafted": "Rédigé. Chacun montre sa mention et ses sources."
     },
     "film": {
       "first": "La première seconde",
       "onScreen": "À l’écran : « {text} »",
       "shots": "Plans",
       "seconds": "{n} s",
-      "turn": "La bascule : {bridge}",
+      "turn": "Comment cela mène à votre produit : {bridge}",
       "say": "Ce qu’il faut dire",
       "sayFor": "Ce qu’il faut dire, environ {seconds} s",
       "ask": "Ce que vous demandez à la fin"
@@ -6265,10 +6265,10 @@
         "rendering": "montage",
         "rendered": "terminé",
         "failed": "échec",
-        "live": "La salle de montage s’en occupe. Cela prend une minute ou deux.",
+        "live": "Votre vidéo est en cours de montage. Cela prend une minute ou deux.",
         "open": "Ouvrir la vidéo"
       },
-      "uploadsOff": "Les envois ne sont pas configurés sur ce serveur : les images ne peuvent pas encore arriver ici.",
+      "uploadsOff": "Vous ne pouvez pas encore envoyer de clips ici. Les envois ne sont pas configurés sur ce serveur.",
       "upload": {
         "more": "Ajouter des clips",
         "first": "Envoyer ce que vous avez filmé",
@@ -6277,19 +6277,19 @@
       "cut": {
         "done": "Montage en cours. La vidéo apparaît dans la file une fois terminée.",
         "caption": "Légende : ce que dit la publication sous la vidéo",
-        "onScreen": "Texte à l’écran (facultatif, incrusté dans la vidéo)",
+        "onScreen": "Texte à l’écran (facultatif, fait partie de la vidéo)",
         "date": "Publication le",
         "button": "Monter",
-        "fine": "Coupé, cadré en {ratio} et sous-titré à partir de vos propres clips ; musique sous licence uniquement. Étiqueté « Montage assisté par IA d’images réelles ». Il est ensuite proposé à la publication, avec son propre oui dans la file."
+        "fine": "Monté à partir de vos propres clips, en {ratio} et sous-titré. Musique sous licence uniquement. Étiqueté « Montage assisté par IA d’images réelles ». Sa publication demande son propre oui dans la file."
       },
       "fallback": {
-        "label": "Pas d’images ? La solution de secours par IA",
-        "pending": "La génération de médias pour cet élément attend votre décision.",
+        "label": "Pas d’images ? Utilisez l’IA",
+        "pending": "La création par IA attend votre oui.",
         "generate": "Générer",
         "generated": "Généré.",
-        "approved": "Validé. La génération dépense le coût indiqué.",
+        "approved": "Validé. La génération dépense le coût affiché.",
         "notOffered": "Non proposé : {reason}.",
-        "offer": "ScaleX peut proposer de générer une image{image, select, none {} other { (environ {image})}} ou un clip de {seconds} secondes{video, select, none {} other { (environ {video})}} à partir des mots de cet élément. Il est étiqueté comme généré par IA dans le fichier et la légende, ne montre jamais une personne réelle ni une marque, et demande deux fois votre oui : pour le générer, puis pour le publier. Vos propres images le remplacent dès que vous filmez.",
+        "offer": "ScaleX peut proposer de générer une image{image, select, none {} other { (environ {image})}} ou un clip de {seconds} secondes{video, select, none {} other { (environ {video})}} à partir des mots de cet élément. Il est étiqueté comme généré par IA dans le fichier et la légende, et ne montre jamais une personne réelle ni une marque. Il demande deux fois votre oui : pour le générer, puis pour le publier. Vos propres images le remplacent dès que vous filmez.",
         "dirLabel": "Ce qu’il doit montrer (facultatif)",
         "dirPlaceholder": "un bol de soupe au potiron, vu de dessus",
         "proposed": "Proposé. C’est dans votre file de validation, avec son coût.",
@@ -6341,7 +6341,7 @@
     },
     "plain": {
       "title": "Pas encore de publications. Voici autour de quoi Lex les planifierait",
-      "lede": "Choisissez à quoi servent vos publications et Lex propose les quatre prochaines semaines, chaque publication rédigée. Rien n’est publié avant que vous le validiez.",
+      "lede": "Choisissez à quoi servent vos publications, et Lex propose et rédige les quatre prochaines semaines. Rien n’est publié avant que vous le validiez.",
       "knows": "Ce que Lex sait déjà",
       "busy": {
         "now": "<b>{weeks, plural, one {Votre semaine la plus chargée est en cours.} many {Vos # semaines les plus chargées sont en cours.} other {Vos # semaines les plus chargées sont en cours.}}</b> L’an dernier, du {start} au {end}, vous avez vendu environ {times} fois une semaine normale, {total} au total.",
@@ -6377,11 +6377,11 @@
       },
       "means": {
         "winner": "Faites-en deux ou trois variantes.",
-        "rework_body": "Elle a circulé, mais les gens n’ont pas réagi : gardez l’ouverture, changez la suite.",
-        "rework_hook": "Ceux qui l’ont vue ont réagi, mais elle n’a pas circulé : gardez la suite, changez l’ouverture.",
-        "drop": "Sous votre habitude sur les deux points après une semaine : abandonnez cet angle.",
+        "rework_body": "Beaucoup l’ont vue, mais peu ont réagi. Gardez l’ouverture, changez le reste.",
+        "rework_hook": "Ceux qui l’ont vue ont réagi, mais peu l’ont vue. Gardez le reste, changez l’ouverture.",
+        "drop": "Après une semaine, moins de gens que d’habitude l’ont vue, et moins d’entre eux ont réagi. Abandonnez cette idée.",
         "ordinary": "À peu près comme d’habitude.",
-        "too_early": "Je tranche dès que {count} vidéos précédentes sont mesurées au même âge."
+        "too_early": "Je pourrai le dire dès que {count} vidéos précédentes seront mesurées au même âge."
       }
     },
     "market": {
@@ -6397,7 +6397,7 @@
         "none": "pas encore de fuseau horaire : dites-moi dans quels pays vous vendez"
       },
       "save": "Enregistrer",
-      "saved": "Enregistré. Les nouvelles publications sont prévues à cette heure ; celles déjà en attente gardent la leur.",
+      "saved": "Enregistré. Les nouvelles publications suivent cette heure. Celles déjà en attente gardent la leur.",
       "sellTo": "Les publicités sont montrées à tout le monde en {countries}, les pays où vous vendez. Vous pouvez en choisir un autre pour chaque publicité.",
       "sellToOperates": "Les publicités sont montrées en {countries}, où vous exercez, jusqu’à ce que vous disiez où sont vos acheteurs.",
       "sellToUnknown": "Je ne sais pas encore où sont vos acheteurs, je ne peux donc pas cibler de publicité.",
@@ -6477,10 +6477,10 @@
       "unsure": "incertain, non explicite"
     },
     "posture": {
-      "enabled": "Vous avez indiqué que vos clients ont donné leur consentement explicite : l’envoi est possible, contact par contact.",
+      "enabled": "Vous avez indiqué que vos clients ont donné leur consentement explicite : ils peuvent donc recevoir des e-mails. Chaque contact est quand même vérifié.",
       "caution": "Votre réponse sur le consentement était « implicite » ou « incertain » : seuls les contacts ayant donné leur consentement explicite peuvent recevoir un e-mail.",
-      "disabled": "Vous avez indiqué que vos clients n’ont donné aucun consentement : l’envoi d’e-mails est désactivé.",
-      "unknown": "Vous n’avez pas répondu à la question sur le consentement ({question}) : traité avec prudence."
+      "disabled": "Vous avez indiqué que vos clients n’ont donné aucun consentement : les e-mails marketing sont donc désactivés.",
+      "unknown": "Vous n’avez pas répondu à la question sur le consentement ({question}) : seuls les contacts ayant donné leur consentement explicite peuvent recevoir un e-mail."
     },
     "import": {
       "imported": "Importés : {count}.",
@@ -6493,13 +6493,13 @@
         "invalid": "{count} lignes illisibles"
       },
       "purchase": "Historique d’achat lu dans {columns, plural, one {# colonne} many {# colonnes} other {# colonnes}}.",
-      "purchaseUnreadable": "Historique d’achat lu dans {columns, plural, one {# colonne} many {# colonnes} other {# colonnes}} ; {unreadable, plural, one {# valeur n’a pas pu être lue et a été laissée vide} many {# valeurs n’ont pas pu être lues et ont été laissées vides} other {# valeurs n’ont pas pu être lues et ont été laissées vides}}.",
-      "refreshed": "Historique d’achat mis à jour pour {count, plural, one {# client déjà présent} many {# clients déjà présents} other {# clients déjà présents}} ; leur consentement reste tel qu’enregistré.",
+      "purchaseUnreadable": "Historique d’achat lu dans {columns, plural, one {# colonne} many {# colonnes} other {# colonnes}}. {unreadable, plural, one {# valeur n’a pas pu être lue et a été laissée vide} many {# valeurs n’ont pas pu être lues et ont été laissées vides} other {# valeurs n’ont pas pu être lues et ont été laissées vides}}.",
+      "refreshed": "Historique d’achat mis à jour pour {count, plural, one {# client déjà présent} many {# clients déjà présents} other {# clients déjà présents}}. Leur consentement n’a pas changé.",
       "country": "{count, plural, one {# pays n’a pas été reconnu et a été laissé inconnu.} many {# pays n’ont pas été reconnus et ont été laissés inconnus.} other {# pays n’ont pas été reconnus et ont été laissés inconnus.}}",
       "label": "Import",
       "title": "Importez votre liste de clients",
-      "prose": "Collez un CSV issu de votre caisse, de votre système de réservation, de votre boutique en ligne ou d’un tableur. Colonnes possibles : email, name, phone, country (pour que les règles d’e-mail propres à chaque client s’appliquent), last order date, order count, total spent. Indiquez à quoi ces personnes ont consenti et comment : c’est enregistré pour chacune d’elles.",
-      "csv": "Le CSV",
+      "prose": "Collez un CSV issu de votre caisse, de votre système de réservation, de votre boutique en ligne ou d’un tableur. Colonnes possibles : email, name, phone, country (qui détermine les règles d’e-mail à appliquer), last order date, order count, total spent. Indiquez ce que ces personnes ont accepté de recevoir et comment. C’est enregistré pour chacune d’elles.",
+      "csv": "Votre liste (CSV)",
       "status": "Ce à quoi ils ont consenti",
       "option": {
         "explicit_consent": "Ils ont donné leur consentement explicite aux e-mails marketing",
@@ -6507,16 +6507,16 @@
         "unsure": "Incertain",
         "no_consent": "Aucun consentement"
       },
-      "statement": "Comment il a été obtenu, dans vos mots",
+      "statement": "Comment ils l’ont accepté, dans vos mots",
       "statementPlaceholder": "p. ex. case à cocher du formulaire d’inscription depuis {year}",
-      "currency": "Devise de la colonne des dépenses",
-      "submit": "Importer sous mon attestation"
+      "currency": "Devise des montants dépensés",
+      "submit": "J’atteste que c’est exact. Importer"
     },
     "list": {
       "label": "Clients",
       "find": "Trouver un client",
       "search": "nom ou e-mail",
-      "filters": "Filtrer par comportement",
+      "filters": "Filtrer par statut",
       "all": "Tous · {count}",
       "empty": "Aucun client pour l’instant. Importez votre liste ci-dessous et indiquez ce que chaque personne a accepté de recevoir.",
       "noMatch": "Personne ne correspond.",
@@ -6524,7 +6524,7 @@
       "purchases": "Achats",
       "spent": "Dépensé",
       "lastPurchase": "Dernier achat",
-      "pattern": "Comportement",
+      "pattern": "Statut",
       "open": "Ouvrir",
       "openWho": "Ouvrir {name}",
       "showing": "{shown} affichés sur {total} · les e-mails sont partiellement masqués à l’écran",
@@ -6539,26 +6539,26 @@
       "spent": "Dépensé",
       "last": "Dernier",
       "onRecord": "Enregistré",
-      "consent": "Consentement : {consent} · selon votre attestation à l’import",
-      "pattern": "Comportement : {pattern}",
-      "segment": "Segment : {segment} · effectif {size}",
-      "note": "L’historique achat par achat n’est pas importé : ce sont les totaux de votre export."
+      "consent": "Consentement : {consent} · comme vous l’avez attesté à l’import",
+      "pattern": "Statut : {pattern}",
+      "segment": "Groupe : {segment} · {size} au total",
+      "note": "Ce sont les totaux de votre export. Les achats ne sont pas importés un par un."
     },
     "erase": {
       "title": "Effacer ce client",
-      "copy": "Pour une demande de suppression. Supprime définitivement de ScaleX son nom, son e-mail, ses coordonnées et ses conversations d’assistance. Son adresse reste sur la liste de désinscription sous forme d’empreinte, pour qu’il ne reçoive plus jamais d’e-mail ; le journal d’audit ne garde que des identifiants anonymes.",
+      "copy": "Pour une demande de suppression. Supprime définitivement de ScaleX son nom, son e-mail, ses coordonnées et ses conversations d’assistance. Son adresse reste sur la liste de désinscription sous forme de code (empreinte), pour qu’il ne reçoive plus jamais d’e-mail. Le journal d’audit ne garde que des identifiants anonymes.",
       "irreversible": "irréversible",
       "cannotUndo": "Cette action est définitive.",
-      "done": "Effacé. L’empreinte d’exclusion reste.",
+      "done": "Effacé. Seul reste le code qui empêche de lui envoyer des e-mails.",
       "confirm": "Effacer définitivement",
       "keep": "Le conserver",
       "button": "Effacer {name}…",
       "buttonUnnamed": "Effacer ce client…"
     },
     "segments": {
-      "label": "Segments",
+      "label": "Groupes",
       "title": "Groupes de clients",
-      "segment": "Segment",
+      "segment": "Groupe",
       "inIt": "Effectif",
       "emailable": "Joignables par e-mail",
       "working": "Calcul",
@@ -6573,18 +6573,18 @@
       "label": "Campagnes validées",
       "title": "Envoyées seulement après que vous avez validé l’e-mail lui-même"
     },
-    "fine": "L’historique par client vient de votre propre export clients, et non de vos comptes connectés, qui mesurent l’entreprise dans son ensemble. Effacer un client, c’est l’effacement au sens du RGPD : ses coordonnées disparaissent, et la fiche ne garde que des identifiants anonymes.",
+    "fine": "L’historique de chaque client vient de la liste que vous importez, pas de vos comptes connectés. Ceux-ci mesurent l’entreprise dans son ensemble. Effacer un client, c’est l’effacement au sens du RGPD : ses coordonnées disparaissent, et la fiche ne garde que des identifiants anonymes.",
     "campaign": {
       "fallbackLabel": "campagne",
-      "drafted": "Rédigé avec votre ton, avec la mention IA et le pied de page. Lisez-le ci-dessous : rien n’a été envoyé.",
+      "drafted": "Le brouillon est ci-dessous, avec la mention IA et le pied de page. Rien n’a été envoyé.",
       "alreadyDrafted": "Cette campagne a déjà son brouillon.",
       "done": "C’est fait.",
       "draft": "Rédiger l’e-mail",
       "needs": "Avant de pouvoir partir, il lui manque encore : {gaps}.",
-      "complete": "Complet pour votre situation. Ajouté au moment de l’envoi : {items}, après une nouvelle vérification du consentement pour chaque destinataire.",
+      "complete": "Complet pour votre pays. Ajouté à l’envoi : {items}. Le consentement de chaque destinataire est revérifié avant.",
       "irreversible": "irréversible",
-      "irreversibleNote": "Une fois parti, un e-mail envoyé ne peut pas être rappelé. Il ne va qu’aux clients qui ont explicitement accepté d’avoir de vos nouvelles, chacun vérifié à nouveau au moment de l’envoi, et chaque e-mail porte son propre lien de désinscription.",
-      "mislabelled": "Cette campagne a été validée comme une action annulable. Refusez-la dans la file et proposez-la à nouveau, pour qu’elle soit étiquetée honnêtement avant votre validation.",
+      "irreversibleNote": "Un e-mail envoyé ne peut pas être rappelé. Il ne va qu’aux clients qui ont explicitement accepté d’avoir de vos nouvelles. Chacun est revérifié à l’envoi, et chaque e-mail porte son propre lien de désinscription.",
+      "mislabelled": "Cette campagne a été validée comme une action annulable, mais un e-mail envoyé ne peut pas être annulé. Refusez-la dans la file et proposez-la à nouveau.",
       "subject": "Objet",
       "approveSend": "Valider et envoyer à {count} destinataires au maximum",
       "notYet": "Pas encore",
@@ -6600,8 +6600,8 @@
         "awaiting_draft": "non rédigé"
       },
       "sentence": {
-        "awaiting_draft": "Validée. Rédigez ensuite l’e-mail ; rien ne part tant que vous n’avez pas validé l’e-mail lui-même.",
-        "awaiting_approval": "Rédigé pour {count, plural, one {# client} many {# clients} other {# clients}}. Lisez-le, puis validez l’e-mail lui-même pour l’envoyer.",
+        "awaiting_draft": "Validée. Rédigez maintenant l’e-mail. Rien ne part tant que vous n’avez pas validé aussi l’e-mail.",
+        "awaiting_approval": "Rédigé pour {count, plural, one {# client} many {# clients} other {# clients}}. Lisez-le, puis validez-le pour l’envoyer.",
         "heldGate": "Validée, non envoyée. {gate}",
         "held": "Validée, pas encore envoyée. Elle part à la prochaine exécution.",
         "sending": "Envoi en cours : {sent} envoyés sur {total} jusqu’ici. Le reste part à la prochaine exécution, chaque envoi vérifié à nouveau.",
@@ -6670,7 +6670,7 @@
     "loading": "Lecture de votre niche et de vos briefs…",
     "signedOut": {
       "title": "Il n’y a pas encore d’entreprise ici.",
-      "copy": "<intake>Commencez par l’entretien</intake> ; le studio travaille à partir de ce que vous me dites."
+      "copy": "<intake>Commencez par l’entretien</intake>. Les idées viennent de ce que vous me dites."
     },
     "error": {
       "generic": "Cela n’a pas fonctionné. Réessayez.",
@@ -6703,40 +6703,40 @@
     },
     "notice": {
       "readNow": "Bibliothèque publicitaire lue à l’instant.",
-      "stillFresh": "Cette lecture est encore récente : je l’ai utilisée plutôt que d’interroger Meta à nouveau.",
-      "written": "Le brief est rédigé. Chaque partie indique sur quoi elle repose.",
-      "blocked": "Cette liste de plans dépassait l’une de vos limites : elle se trouve donc dans la vue des retenues.",
+      "stillFresh": "La dernière lecture est encore récente, je l’ai donc utilisée.",
+      "written": "Le brief est prêt. Chaque partie indique ses sources.",
+      "blocked": "Cette liste de plans dépasse l’une de vos limites, je l’ai donc retenue. Elle est dans « En attente de votre décision », marquée comme retenue.",
       "proposed": "Proposé. C’est dans <queue>En attente de votre décision</queue>.",
-      "videoProposed": "Proposé. C’est dans <queue>En attente de votre décision</queue> ; rien n’est généré ni dépensé avant votre oui.",
-      "videoGenerated": "Les candidates sont ci-dessous, chacune avec la mention générée par IA. Choisissez-en une ; rien n’est publié sans votre oui.",
-      "picked": "Choisie. Elle est sur l’élément vidéo, avec la mention générée par IA, et sa proposition de publication est dans <queue>En attente de votre décision</queue>.",
-      "pickedNoProposal": "Choisie. Elle est sur l’élément vidéo, avec la mention générée par IA.",
-      "videoSubmitted": "Envoyé. Les trois arrivent ci-dessous dans les prochaines minutes, chacune avec la mention générée par IA. Vous pouvez quitter cette page et revenir.",
-      "videoStillMaking": "Génération toujours en cours. Revenez plus tard : ScaleX continue de les récupérer, au moins une fois par jour."
+      "videoProposed": "Proposé. C’est dans <queue>En attente de votre décision</queue>. Rien n’est créé ni dépensé avant votre oui.",
+      "videoGenerated": "Les vidéos sont ci-dessous, chacune avec la mention générée par IA. Choisissez-en une. Rien n’est publié sans votre oui.",
+      "picked": "Choisie pour votre vidéo, avec la mention générée par IA. Pour la publier, dites oui dans <queue>En attente de votre décision</queue>.",
+      "pickedNoProposal": "Choisie pour votre vidéo, avec la mention générée par IA.",
+      "videoSubmitted": "Envoyé. Les trois vidéos apparaissent ci-dessous dans les prochaines minutes, chacune avec la mention générée par IA. Vous pouvez quitter la page et revenir.",
+      "videoStillMaking": "Toujours en cours. Revenez plus tard. ScaleX vérifie au moins une fois par jour si elles sont prêtes."
     },
     "niche": {
-      "label": "Les publicités les plus durables de la niche",
+      "label": "Les publicités les plus durables de votre secteur",
       "nothingYet": "Rien à lire pour l’instant",
       "notSetUpNote": "Les publicités de votre métier ne peuvent pas encore être lues ici. Vous n’en avez pas besoin pour des idées de vidéo.",
-      "blockedNote": "{why} Ce qui est affiché est la dernière lecture.",
-      "termsLabel": "Des mots qu’utiliseraient les publicités de votre niche, séparés par des virgules (deux au plus)",
+      "blockedNote": "{why} Voici la dernière lecture.",
+      "termsLabel": "Des mots qu’utilisent les publicités de votre secteur (deux au plus, séparés par une virgule)",
       "termsPlaceholder": "p. ex. mug fait main, cours de poterie",
       "reading": "Lecture…",
       "readAgain": "Relire",
       "readLibrary": "Lire la Bibliothèque publicitaire",
-      "searches": "La Bibliothèque recherche les mots dans les publicités elles-mêmes, dans leur propre langue. Je cherche aussi les concurrents que vous avez indiqués.",
-      "searchesNamed": "La Bibliothèque recherche les mots dans les publicités elles-mêmes, dans leur propre langue. Je cherche aussi les concurrents que vous avez indiqués ({names}).",
-      "freshFrom": "Une nouvelle lecture est possible à partir de : {when}.",
-      "noAdsTitle": "La Bibliothèque n’avait aucune publicité pour ces mots",
+      "searches": "Je cherche ces mots dans les publicités elles-mêmes : écrivez-les dans la langue des publicités. Je cherche aussi les concurrents que vous avez indiqués.",
+      "searchesNamed": "Je cherche ces mots dans les publicités elles-mêmes : écrivez-les dans la langue des publicités. Je cherche aussi les concurrents que vous avez indiqués ({names}).",
+      "freshFrom": "Vous pourrez relire à partir de : {when}.",
+      "noAdsTitle": "Aucune publicité trouvée pour ces mots",
       "notReadTitle": "Pas encore lu",
       "noAds": "J’ai lu la Bibliothèque publicitaire de Meta le {day} pour {terms} et n’ai rien trouvé de diffusé dans ce pays : {country}. Essayez d’autres mots.",
       "yourCompetitors": "vos concurrents",
       "yourCountry": "votre pays",
-      "notReadCopy": "Je relève les publicités que les entreprises comme la vôtre ont maintenues le plus longtemps, d’après ce qu’en montre la Bibliothèque publicitaire publique de Meta.",
+      "notReadCopy": "Je cherche dans la Bibliothèque publicitaire publique de Meta les publicités que les entreprises comme la vôtre diffusent depuis le plus longtemps.",
       "lastTry": "Dernière tentative, le {day} : {reason}.",
-      "foundTitle": "{count, plural, one {# concept publicitaire} many {# concepts publicitaires} other {# concepts publicitaires}} de {businesses, plural, one {# entreprise} many {# entreprises} other {# entreprises}}, lus le {day}",
+      "foundTitle": "{count, plural, one {# publicité} many {# publicités différentes} other {# publicités différentes}} de {businesses, plural, one {# entreprise} many {# entreprises} other {# entreprises}}, lues le {day}",
       "ranked": "Classées par durée de diffusion, pas par résultats",
-      "searched": "Recherche : {terms}, publicités diffusées dans ce pays : {country} ; {ads, plural, one {# publicité lue} many {# publicités lues} other {# publicités lues}} en {requests, plural, one {# requête} many {# requêtes} other {# requêtes}}. Source : la Bibliothèque publicitaire publique de Meta ; les accroches, les offres et les appels à l’action sont repérés par de simples motifs, et laissés vides quand aucun ne correspond.",
+      "searched": "Recherche : {terms}, publicités diffusées dans ce pays : {country}. {ads, plural, one {# publicité lue} many {# publicités lues} other {# publicités lues}} en {requests, plural, one {# requête} many {# requêtes} other {# requêtes}} dans la Bibliothèque publicitaire publique de Meta. Les ouvertures, les offres et les appels à l’action sont repérés automatiquement, et laissés vides si rien n’est trouvé.",
       "quotedTerm": "« {term} »",
       "competitorsOnly": "vos concurrents uniquement",
       "caveat": {
@@ -6784,7 +6784,7 @@
       "used": "Les idées de ce mois sont utilisées. De nouvelles s’ouvrent le mois prochain.",
       "cardLabel": "Brief créatif · {day}",
       "attempts": "{count, plural, one {# tentative} many {# tentatives} other {# tentatives}}",
-      "sources": "Tout ce à partir de quoi ce brief a été rédigé ({count, plural, one {# source} many {# sources} other {# sources}})",
+      "sources": "D’où vient ce brief ({count, plural, one {# source} many {# sources} other {# sources}})",
       "who": "À qui il s’adresse",
       "offer": "L’offre",
       "script": "Script · environ {seconds} s",
@@ -6792,19 +6792,19 @@
       "why": "Pourquoi : {why}",
       "proposing": "Proposition en cours…",
       "make": "Le réaliser",
-      "watching": "Observation en cours jusqu’au {day} ; rien n’est proposé avant.",
-      "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle devient un élément « à filmer » ; vos images partent en salle de montage.",
+      "watching": "Observation en cours jusqu’au {day}. Rien n’est proposé avant.",
+      "makeNote": "Place cette liste de plans dans « En attente de votre décision ». Une fois validée, elle apparaît dans vos publications comme « à filmer », et vous y ajoutez vos clips.",
       "opening": "Ouverture : {name}",
       "first_second": "Première seconde : {frame}",
       "question": "Question : {question}",
-      "payoff": "Résolu à {seconds} s",
+      "payoff": "La réponse arrive à {seconds} s",
       "on_screen": "À l’écran : « {text} »",
       "cta": "Se termine sur : {cta}",
       "cites": "Sources : {list}"
     },
     "trend": {
       "title": "Ou partir d’une tendance",
-      "lede": "Décrivez un format que les gens connaissent déjà, et j’écris deux ou trois versions qui s’ouvrent dessus puis passent à votre produit. Décrivez-le avec des mots : je n’utilise jamais la vidéo, le visage ni le nom d’un autre créateur.",
+      "lede": "Décrivez une tendance que les gens connaissent déjà. J’écris deux ou trois idées de vidéo qui commencent par elle et mènent à votre produit. Je n’utilise jamais la vidéo, le visage ni le nom d’un autre créateur.",
       "name": "Le nom de la tendance",
       "namePlaceholder": "p. ex. Pinterest contre la réalité",
       "format": "Ce qui s’y passe",
@@ -6818,11 +6818,11 @@
         "voice_only": "Voix seule, sans musique"
       },
       "soundNote": "La plupart des chansons à la mode ne sont pas autorisées pour les marques, et une vidéo qui en utilise une ne peut pas être sponsorisée.",
-      "write": "Écrire un pont de tendance",
+      "write": "Écrire des idées sur la tendance",
       "writing": "Rédaction…",
       "cardTrend": "Tendance : {name}, vue pour la première fois le {day}",
       "transition": "Transition : {name}",
-      "bridge": "Le tournant : {bridge}",
+      "bridge": "Comment cela mène à votre produit : {bridge}",
       "transitions": {
         "object_match": "Raccord sur objet",
         "palm_cover": "Paume sur l’objectif",
@@ -6841,38 +6841,38 @@
         "use": "Utiliser",
         "listen": "Écouter",
         "none": "Instagram n’a listé aucune musique tendance pour l’instant.",
-        "notConnected": "Connectez d’abord Instagram pour la publication : la liste est lue par ce biais.",
+        "notConnected": "Pour voir cette liste, connectez d’abord Instagram pour la publication.",
         "refused": "Instagram n’a pas répondu : {why}"
       }
     },
     "patterns": {
       "problem": "Problème",
       "result_first": "Résultat d’abord",
-      "contrarian": "À contre-courant",
+      "contrarian": "À l’inverse des conseils habituels",
       "pov": "POV",
       "silent_demo": "Démo muette",
       "transformation": "Transformation",
       "tension": "Suspense",
-      "cold_open": "Ouverture à froid",
-      "trend_bridge": "Pont de tendance"
+      "cold_open": "Droit dans l’action",
+      "trend_bridge": "À partir d’une tendance"
     },
     "video": {
       "label": "Vidéo IA",
-      "title": "Pas encore d’images ? Trois candidates IA",
+      "title": "Pas encore d’images ? Créez trois vidéos IA",
       "titleOff": "Vidéo IA",
-      "realFirst": "Les vraies images d’abord. Ceci est la solution de repli pour une liste de plans de ce brief qui n’a pas encore d’images. Ce qui est envoyé est construit à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et chaque clip porte la mention générée par IA dès qu’il existe.",
+      "realFirst": "Vos propres images passent d’abord. Ceci est pour une liste de plans de ce brief qui n’en a pas encore. Les vidéos sont faites à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et portent la mention générée par IA dès le départ.",
       "off": "La vidéo IA n’est pas encore activée. Pour l’instant, filmez vous-même.",
-      "month": "Ce mois-ci : {spent} dépensés en vidéo IA sur un plafond de {cap}.",
+      "month": "Ce mois-ci : {spent} dépensés en vidéo IA, sur une limite de {cap}.",
       "propose": "Proposer trois vidéos IA (environ {cost})",
       "proposing": "Proposition en cours…",
       "pending": "En attente de votre oui dans <queue>En attente de votre décision</queue>.",
-      "generate": "Générer les trois",
+      "generate": "Créer les trois vidéos",
       "generating": "Envoi des trois à Higgsfield…",
       "approvedNote": "Validé. L’argent n’est dépensé que lorsque vous lancez la génération.",
       "notOffered": "Non proposé : {reason}",
-      "setLabel": "Candidates · {day}",
+      "setLabel": "Vidéos IA · {day}",
       "setCost": "{cost} pour la série",
-      "candidate": "Candidate {n}",
+      "candidate": "Vidéo {n}",
       "pick": "Prendre celle-ci",
       "picking": "Mise en place…",
       "noPlayer": "Votre navigateur ne peut pas lire ce clip.",
@@ -6884,7 +6884,7 @@
         "not_chosen": "Non choisie, conservée"
       },
       "making": "Génération en cours : {ready} sur {total} prêtes.",
-      "makingNote": "Vous pouvez quitter cette page. ScaleX les récupère tant qu’elle est ouverte, et une fois par jour en arrière-plan ; une candidate prête peut déjà être choisie.",
+      "makingNote": "Vous pouvez quitter cette page. ScaleX vérifie tant qu’elle est ouverte, puis une fois par jour. Vous pouvez déjà choisir une vidéo prête.",
       "progress": "{ready} sur {total} prêtes",
       "refusal": {
         "footage": "vous avez vos propres images : les vraies images passent toujours en premier",
@@ -7330,12 +7330,12 @@
       "some": "L’assistant ne dit que ce que vous avez validé."
     },
     "counts": "<b>{conversations}</b> {count, plural, one {conversation} many {conversations} other {conversations}} · <b>{handed}</b> qui vous ont été transmises · <b>{waiting}</b> en attente",
-    "testWidget": "Tester le widget",
+    "testWidget": "Tester le chat",
     "failed": "cela n’a pas fonctionné",
     "faq": {
       "tooFew": "{count, plural, one {Seulement # question ouverte. Une question devient fréquente quand trois personnes la posent.} many {Seulement # questions ouvertes. Une question devient fréquente quand trois personnes la posent.} other {Seulement # questions ouvertes. Une question devient fréquente quand trois personnes la posent.}}",
       "proposed": "Regroupement fait. Les réponses que vous avez déjà données sont dans votre file de validation ; les autres sont listées pour que vous y répondiez.",
-      "none": "Regroupement fait : trois personnes n’ont pas encore posé la même question.",
+      "none": "Regroupement fait. Aucune question n’a encore été posée par trois personnes.",
       "unanswered": "Regroupement fait. Personne n’a encore répondu à ces questions : répondez à l’une d’elles dans sa conversation, puis regroupez à nouveau."
     },
     "convos": {
@@ -7391,7 +7391,7 @@
       "answered": "Je leur ai répondu",
       "propose": "Proposer comme réponse",
       "close": "Fermer",
-      "sendsNothing": "Le marquer comme répondu n’envoie rien ; seule une réponse validée ci-dessus part au client.",
+      "sendsNothing": "Le marquer comme répondu n’envoie rien. Seule une réponse validée ci-dessus part au client.",
       "youSaid": "Vous avez dit : {answer}",
       "handed": "vous a été transmis · {reason}"
     },
@@ -7411,7 +7411,7 @@
       "emailed": "vous a écrit par e-mail"
     },
     "via": {
-      "widget": "via le widget",
+      "widget": "dans le chat du site",
       "email": "par e-mail",
       "ticket": "un ticket",
       "turns": "{count, plural, one {{n} échange} many {{n} échanges} other {{n} échanges}} · {cost}"
@@ -7431,7 +7431,7 @@
     },
     "refused": {
       "word": "réponses refusées",
-      "body": "Cette adresse est sur votre liste d’exclusion (désinscription ou demande d’effacement) : je ne lui enverrai donc rien. Le ticket est ici pour que vous sachiez qu’on vous a écrit."
+      "body": "Cette adresse s’est désinscrite ou a demandé l’effacement : je ne lui enverrai donc rien. Le ticket est ici pour que vous sachiez qu’on vous a écrit."
     },
     "erase": {
       "ticket": "Effacer ce ticket",
@@ -7453,23 +7453,23 @@
       "askedTimes": "{count, plural, one {posée {n} fois · sans réponse} many {posée {n} fois · sans réponse} other {posée {n} fois · sans réponse}}",
       "answerOne": "Répondez-y dans l’une de ses conversations, puis regroupez à nouveau.",
       "empty": "Aucune réponse pour l’instant. Tant que vous n’en avez pas validé, l’assistant dit qu’il ne sait pas et vous transmet la question.",
-      "retiredLabel": "Retirées · plus jamais dites",
+      "retiredLabel": "Plus utilisées",
       "fromFacts": "Proposer des réponses à partir de mes faits",
       "cluster": "Regrouper les questions des clients"
     },
     "entry": {
       "from": "d’après {sources}",
       "fromCustomers": "d’après {count, plural, one {{n} client qui l’a posée} many {{n} clients qui l’ont posée} other {{n} clients qui l’ont posée}}",
-      "published": "publ. {date}",
-      "retire": "Retirer"
+      "published": "publiée {date}",
+      "retire": "Ne plus utiliser"
     },
     "widget": {
-      "label": "Le widget",
-      "title": "Un assistant qui dit qu’il en est un",
-      "paste": "Collez cette ligne dans votre site web. Les visiteurs voient un assistant qui se présente comme automatique, ne répond qu’à partir de la liste validée ci-dessus, et vous passe la main dès qu’ils demandent une personne.",
+      "label": "Chat du site",
+      "title": "L’assistant sur votre site",
+      "paste": "Collez cette ligne dans votre site web. L’assistant dit aux visiteurs qu’il est automatique, ne répond qu’à partir de la liste validée ci-dessus, et vous passe la main dès qu’ils demandent une personne.",
       "rotate": "Renouveler la clé",
       "keyPublic": "Cette clé peut être publique : elle indique seulement à quelle entreprise appartient une conversation. Ce n’est pas un identifiant de connexion.",
-      "notEnabled": "Pas encore activé. L’activation crée la clé publique du widget ; rien n’est dit à personne tant que vous n’avez pas validé de réponses.",
+      "notEnabled": "Pas encore activé. L’activation crée sa clé publique. Il ne dit rien à personne tant que vous n’avez pas validé de réponses.",
       "enable": "Activer l’assistant",
       "foot": "L’assistant ne lit que les réponses validées. Il ne voit ni votre profil, ni vos chiffres, ni vos connexions, et il ne peut rien modifier."
     },
@@ -7477,10 +7477,10 @@
       "label": "E-mail d’assistance",
       "title": "Les e-mails envoyés à votre adresse d’assistance deviennent des tickets ici",
       "enableFirst": "Activez d’abord l’assistant ci-dessus ; cela crée votre adresse.",
-      "forward": "Transférez votre boîte d’assistance vers cette adresse. Chaque e-mail devient ici un ticket, regroupé avec ses réponses. Rien n’est répondu automatiquement : vous voyez chacun d’eux, et rien ne repart sans votre clic.",
+      "forward": "Transférez votre boîte d’assistance vers cette adresse. Chaque e-mail devient ici un ticket, regroupé avec ses réponses. Rien n’est répondu automatiquement, et rien ne part sans votre clic.",
       "change": "Changer l’adresse",
       "onlyKnown": "Seule une personne qui la connaît peut ouvrir un ticket. Changez-la si elle fuite.",
-      "notSetUp": "Pas encore configuré : l’e-mail d’assistance nécessite le domaine entrant et le webhook connectés dans Resend. D’ici là, aucun e-mail n’arrive sur cet écran."
+      "notSetUp": "L’e-mail d’assistance n’est pas encore configuré : son adresse de réception doit encore être connectée dans Resend. D’ici là, aucun e-mail n’arrive sur cette page."
     },
     "time": {
       "label": "Votre délai de réponse",
@@ -7502,10 +7502,10 @@
       "erasedConversation": "La conversation et son ticket sont effacés. Le journal ne consigne que le fait que cela a eu lieu.",
       "proposed": "Proposé. Validez-le dans la file, puis publiez-le ici.",
       "published": "Publié. L’assistant peut désormais dire ceci.",
-      "retired": "Retiré. Ce ne sera plus dit.",
-      "rotated": "Nouvelle clé. Chaque page qui contient l’ancien extrait cesse de fonctionner tant que vous ne l’avez pas mis à jour.",
+      "retired": "C’est fait. L’assistant ne le dira plus.",
+      "rotated": "Nouvelle clé. Le chat s’arrête sur chaque page qui contient l’ancienne ligne tant que vous ne l’avez pas mise à jour.",
       "enabled": "Activé. Validez maintenant quelques réponses.",
-      "rotatedInbound": "Nouvelle adresse. Le courrier envoyé à l’ancienne est désormais ignoré : mettez à jour votre transfert.",
+      "rotatedInbound": "Nouvelle adresse. Les e-mails envoyés à l’ancienne n’arrivent plus : mettez à jour votre transfert.",
       "savedHours": "Enregistré : vous répondez sous {hours} h.",
       "cleared": "Effacé. Aucun délai de réponse n’est promis.",
       "notifyOn": "Activé : chaque nouvel e-mail d’assistance vous envoie un bref avis, au plus un par heure.",
@@ -7547,14 +7547,14 @@
     },
     "test": {
       "meta": {
-        "title": "Page de test du widget · ScaleX"
+        "title": "Page de test du chat · ScaleX"
       },
       "loading": "Préparation de la page de test…",
-      "eyebrow": "page de test du widget",
+      "eyebrow": "page de test du chat",
       "signedOut": "Commencez par l’entretien.",
       "disabled": "Activez d’abord l’assistant.",
       "goSupport": "Aller à l’assistance",
-      "pretend": "une fausse page client · le widget est en bas à droite",
+      "pretend": "une fausse page client · le chat est en bas à droite",
       "seesLabel": "ce que voit un visiteur",
       "body": "Le bouton dans le coin est le vrai assistant, tel que vos clients le verront. Posez une question que vous avez validée, une autre que vous n’avez pas validée, puis demandez une personne. Ses réponses se modifient sur l’<link>écran Assistance</link>."
     },
@@ -7562,8 +7562,8 @@
       "label": "Ligne téléphonique",
       "titleOn": "Répond aux appels au {number}",
       "titleOff": "Ne répond pas aux appels",
-      "what": "La ligne dit d’abord qu’elle est l’assistant automatique de ScaleX. Elle ne répond qu’avec les réponses que vous avez validées, ne réserve, ne promet et ne rembourse jamais rien, et prend un message ou vous passe l’appelant quand elle ne sait pas. Les appelants entendent que l’appel est transcrit avant que quoi que ce soit le soit, et aucun son n’est conservé.",
-      "whatRecorded": "La ligne dit d’abord qu’elle est l’assistant automatique de ScaleX. Elle ne répond qu’avec les réponses que vous avez validées, ne réserve, ne promet et ne rembourse jamais rien, et prend un message ou vous passe l’appelant quand elle ne sait pas. Les appelants entendent que l’appel est enregistré et transcrit avant que quoi que ce soit le soit.",
+      "what": "La ligne dit d’abord qu’elle est l’assistant automatique de ScaleX. Elle n’utilise que les réponses que vous avez validées, et ne réserve, ne promet et ne rembourse jamais rien. Quand elle ne sait pas, elle prend un message ou vous passe l’appelant. Les appelants entendent que l’appel est transcrit avant que la transcription commence, et aucun son n’est conservé.",
+      "whatRecorded": "La ligne dit d’abord qu’elle est l’assistant automatique de ScaleX. Elle n’utilise que les réponses que vous avez validées, et ne réserve, ne promet et ne rembourse jamais rien. Quand elle ne sait pas, elle prend un message ou vous passe l’appelant. Les appelants entendent que l’appel est enregistré et transcrit avant que l’enregistrement et la transcription commencent.",
       "needsKeys": "Pour répondre aux appels, ScaleX a besoin d’un compte Twilio et d’un numéro Twilio. Ajoutez ces réglages sur le serveur, puis revenez ici :",
       "setUp": "Dans Twilio, réglez le webhook « A call comes in » de ce numéro sur la première adresse et son rappel d’état d’appel sur la seconde, tous deux en HTTP POST.",
       "turnOn": "Répondre aux appels au {number}",
@@ -7675,11 +7675,11 @@
       "title": "Pas encore assez de données à lire",
       "can": "Je peux",
       "cannot": "Je ne peux pas encore",
-      "history": "{history, plural, one {# jour} many {# jours} other {# jours}} d’historique ; il m’en faut au moins {needed}. <link>Plateformes connectées</link>"
+      "history": "{history, plural, one {# jour} many {# jours} other {# jours}} d’historique pour l’instant. Il m’en faut au moins {needed}. <link>Plateformes connectées</link>"
     },
     "roles": {
       "label": "Rôles",
-      "none": "Aucun rôle pour l’instant. Ils viennent de l’entretien : qui travaille dans l’entreprise, et combien d’heures par semaine. <link>Fiche des faits</link>",
+      "none": "Aucun rôle pour l’instant. Indiquez qui travaille dans l’entreprise, et combien d’heures par semaine, dans votre <link>Fiche des faits</link>.",
       "notStated": "heures non indiquées",
       "perWeek": "{hours} h / semaine",
       "withoutHours": "{count, plural, one {# sans heures} many {# sans heures} other {# sans heures}}"
@@ -7689,29 +7689,29 @@
       "row": "Ligne",
       "booked": "Réservé",
       "takings": "Recettes",
-      "ofCapacity": "de la capacité indiquée",
+      "ofCapacity": "de votre capacité",
       "ofBusiest": "de l’heure la plus chargée",
       "cellTitle": "{typical} un jour type, {low} à {high} sur la moitié centrale de {days, plural, one {# jour} many {# jours} other {# jours}}",
       "onAverage": "présents, heure moyenne"
     },
     "ok": {
-      "noCapacity": "aucune capacité en argent, donc rien ne manque",
-      "labelBookings": "Réservations par rapport à la capacité indiquée, par rôle",
+      "noCapacity": "les recettes ne montrent pas quand il manque du monde",
+      "labelBookings": "Le remplissage de chaque heure, par rôle",
       "labelTakings": "Recettes heure par heure, par rôle",
       "legend": "Légende",
       "legendShort": "insuffisant ≥ {pct}",
       "legendCovered": "couvert",
       "legendQuiet": "calme ≤ {pct}",
-      "footBookings": "Les rendez-vous tenus de chaque heure (honorés, absences et annulations tardives) sur les jours de ce jour de la semaine, par rapport à la capacité indiquée répartie également sur les heures d’ouverture.",
+      "footBookings": "Les rendez-vous de chaque heure ce jour de la semaine (honorés, absences et annulations tardives), par rapport à la capacité que vous avez indiquée, répartie également sur les heures d’ouverture.",
       "footTakings": "Les recettes de chaque heure sur les jours mesurés de ce jour de la semaine, par rapport à l’heure la plus chargée de la journée.",
-      "footRole": "Le chiffre d’un rôle correspond à ses heures hebdomadaires indiquées rapportées aux heures d’ouverture : combien de personnes de ce rôle sont présentes en moyenne par heure d’ouverture, puisque le planning n’est pas connu. CALCULÉ. Hachuré = fermé. Rôles ou heures erronés ? Modifiez votre réponse dans la <link>Fiche des faits</link>.",
+      "footRole": "Le chiffre d’un rôle est calculé : ses heures par semaine divisées par les heures d’ouverture. C’est le nombre de personnes de ce rôle présentes dans une heure d’ouverture moyenne, car je ne connais pas le planning. Hachuré = fermé. Rôles ou heures erronés ? Modifiez votre réponse dans la <link>Fiche des faits</link>.",
       "weekday": "Jour de la semaine",
       "daysRead": "{days, plural, one {# jour} many {# jours} other {# jours}}",
       "noDay": "Aucun jour d’ouverture n’a encore été lu."
     },
     "reading": {
       "none": "Rien ne ressort",
-      "some": "Là où la couverture manque ou reste calme"
+      "some": "Heures où il manque du monde ou calmes"
     },
     "band": {
       "short": "Insuffisant",
@@ -7722,8 +7722,8 @@
     },
     "built": {
       "title": "Sources et hypothèses",
-      "body": "{days, plural, one {# jour d’activité lu} many {# jours d’activité lus} other {# jours d’activité lus}} depuis {demand}, du {from} au {to} ; {history, plural, one {# jour} many {# jours} other {# jours}} d’historique au total.",
-      "capacity": "Capacité indiquée : {perWeek} par semaine, sur {hours} heures d’ouverture.",
+      "body": "{days, plural, one {# jour d’activité lu} many {# jours d’activité lus} other {# jours d’activité lus}} depuis {demand}, du {from} au {to}. {history, plural, one {# jour} many {# jours} other {# jours}} d’historique au total.",
+      "capacity": "Vous avez indiqué pouvoir en prendre {perWeek} par semaine, sur {hours} heures d’ouverture.",
       "assumed": "Supposé"
     },
     "signedOut": {
@@ -7753,10 +7753,10 @@
       "import": "votre export de réservations {platform}",
       "importPlain": "votre export de réservations"
     },
-    "noBookings": "Aucune réservation n’est encore lue, il n’y a donc rien à montrer par personne. Importez un export de réservations dans <link>Plateformes connectées</link>.",
-    "none": "Aucun rendez-vous de ces quatre semaines n’indique de personne. Quand votre export de réservations comporte une colonne pour le personnel (membre de l’équipe, coiffeur, praticien), les chiffres propres à chaque personne apparaissent ici.",
+    "noBookings": "Aucune réservation lue pour l’instant. Importez un export de réservations dans <link>Plateformes connectées</link>.",
+    "none": "Aucun rendez-vous de ces quatre semaines n’indique de personne. Si votre export de réservations a une colonne pour le personnel, les chiffres de chaque personne apparaissent ici.",
     "unattributed": "{count, plural, one {# rendez-vous} many {# rendez-vous} other {# rendez-vous}} de ces quatre semaines n’indiquent personne, ou quelqu’un que vous avez retiré. Ils ne comptent que dans les chiffres de l’entreprise.",
-    "sales": "Ventes par personne : aucune de vos sources de ventes n’enregistre qui a fait la vente, il n’y en a donc aucune à montrer.",
+    "sales": "Pas de ventes par personne : aucune de vos sources de ventes n’enregistre qui a fait la vente.",
     "fig": {
       "completed": "Rendez-vous honorés",
       "completedOf": "sur {count, plural, one {# rendez-vous réservé} many {# rendez-vous réservés} other {# rendez-vous réservés}} avec cette personne",
@@ -7774,11 +7774,11 @@
       "tooFewClients": "{count, plural, one {# client vu} many {# clients vus} other {# clients vus}} ; il en faut {min}",
       "notMeasured": "Non mesuré",
       "why": {
-        "no_capacity": "aucune capacité hebdomadaire indiquée pour cette personne",
-        "no_prices": "les réservations ne portent aucun prix",
+        "no_capacity": "vous n’avez pas indiqué combien de rendez-vous cette personne peut prendre par semaine",
+        "no_prices": "les réservations n’ont pas de prix",
         "currencies": "des prix dans plus d’une devise",
         "no_completed": "aucun rendez-vous honoré sur ces quatre semaines",
-        "no_client": "les réservations n’identifient pas le client",
+        "no_client": "les réservations n’indiquent pas qui est le client",
         "not_separated": "Square ne distingue pas les annulations tardives"
       }
     },
@@ -7803,7 +7803,7 @@
     "meta": {
       "title": "Accès de l’équipe · ScaleX"
     },
-    "loading": "Lecture de la composition de l’équipe…",
+    "loading": "Chargement de votre équipe…",
     "signedOut": {
       "title": "Inscrivez-vous d’abord.",
       "body": "Une fois la connexion établie, vous pouvez inviter votre équipe ici."
@@ -7846,7 +7846,7 @@
       "noEmail": "L’e-mail n’est pas configuré ici : vous recevrez donc un lien à copier."
     },
     "link": {
-      "note": "Le lien d’invitation. Il fonctionne une seule fois, pendant {days, plural, one {# jour} many {# jours} other {# jours}}, et uniquement pour l’adresse invitée : quiconque l’ouvre doit quand même se connecter avec cette adresse.",
+      "note": "Ce lien fonctionne une seule fois, pendant {days, plural, one {# jour} many {# jours} other {# jours}}, et uniquement pour l’adresse invitée. Quiconque l’ouvre doit se connecter avec cette adresse.",
       "aria": "Lien d’invitation",
       "copy": "Copier",
       "copied": "Copié."
@@ -7884,8 +7884,8 @@
       "expired": "Cette invitation a expiré. Les invitations sont valables {days, plural, one {# jour} many {# jours} other {# jours}}."
     },
     "askNew": "Demandez-en une nouvelle à la personne qui vous l’a envoyée.",
-    "wrong": "Cette invitation est destinée à <b>{invited}</b>, et votre connexion actuelle utilise <b>{signedIn}</b>. Je n’ajouterai pas la mauvaise personne : déconnectez-vous, puis rouvrez ce lien.",
-    "signIn": "Vous vous connecterez avec <b>{email}</b>, l’adresse à laquelle l’invitation est destinée. J’y enverrai un lien de connexion par e-mail ; l’ouvrir vous ajoute à l’équipe.",
+    "wrong": "Cette invitation est destinée à <b>{invited}</b>, et votre connexion actuelle utilise <b>{signedIn}</b>. Déconnectez-vous, puis rouvrez ce lien.",
+    "signIn": "J’enverrai un lien de connexion à <b>{email}</b>, l’adresse à laquelle cette invitation est destinée. L’ouvrir vous ajoute à l’équipe.",
     "foot": "Rien ne se passe tant que vous n’appuyez pas sur le bouton. Ce n’est pas votre adresse ? Fermez cette page.",
     "footLink": "Se connecter à ScaleX",
     "actions": {
@@ -8762,7 +8762,7 @@
       "addUp": "Additionner ce qui sort aux dates que vous avez indiquées : environ {amount} par mois de coûts fixes.",
       "addUpDebt": "Additionner ce qui sort aux dates que vous avez indiquées : environ {amount} par mois de coûts fixes et de remboursements.",
       "keepReading": "Continuer à lire vos ventes chaque nuit, pour que la prévision soit prête dès qu’il y aura assez de données.",
-      "cannotBorrow": "Emprunter le profil de ventes d’autres entreprises comme la vôtre. Une moyenne du secteur n’est pas votre historique : je ne la présente donc pas comme la vôtre.",
+      "cannotBorrow": "Utiliser le profil de ventes d’autres entreprises comme la vôtre. Une moyenne du secteur n’est pas votre historique.",
       "noHistory": "Il me faut votre propre historique de ventes pour établir une prévision de trésorerie, et rien n’est encore mesuré.",
       "noHistoryCannot": "Dire ce qui entre semaine après semaine : une prévision des entrées demande vos propres ventes mesurées.",
       "stale": "Seulement {count, plural, one {# semaine complète a été mesurée} many {# semaines complètes ont été mesurées} other {# semaines complètes ont été mesurées}} sur les {recent} dernières (le dernier jour mesuré est le {day}) : une prévision de trésorerie en demande {needed}.",
@@ -8773,21 +8773,21 @@
       "cashCan": "Lire votre {noun} : {count, plural, one {# semaine complète} many {# semaines complètes} other {# semaines complètes}} sur les {recent} dernières, de quoi établir une prévision des entrées.",
       "cashCannot": "Dire quand l’argent se fera rare sans savoir d’où il part.",
       "currency": "Votre trésorerie est en {cash} et votre {noun} mesuré en {series}. Je ne convertis jamais d’une devise à l’autre : je ne peux donc pas fonder une prévision de l’une sur l’autre.",
-      "currencyCannot": "Ajouter des ventes en {series} à une trésorerie en {cash} sans un taux de change que personne ne m’a donné."
+      "currencyCannot": "Ajouter des ventes en {series} à une trésorerie en {cash} sans taux de change."
     },
     "assumption": {
       "growth": "Chaque semaine se déroule comme la même semaine l’an dernier, ajustée selon la façon dont {weeks, plural, one {votre dernière semaine se compare} many {vos # dernières semaines se comparent} other {vos # dernières semaines se comparent}} aux mêmes semaines un an plus tôt ({low} à {high}).",
       "span": "Chaque semaine se situe entre la même semaine l’an dernier et vos semaines récentes : avec une seule année d’historique, je ne peux pas distinguer votre croissance de votre saison, la fourchette couvre donc les deux.",
       "fallback": "{count, plural, one {# semaine de l’an dernier n’a pas été mesurée en entier ; elle reprend vos semaines récentes à la place.} many {# semaines de l’an dernier n’ont pas été mesurées en entier ; elles reprennent vos semaines récentes à la place.} other {# semaines de l’an dernier n’ont pas été mesurées en entier ; elles reprennent vos semaines récentes à la place.}}",
       "recent": "Les semaines à venir se déroulent comme {count, plural, one {votre dernière semaine complète} many {vos # dernières semaines complètes} other {vos # dernières semaines complètes}} : leur moitié centrale, {low} à {high} par semaine. Avec moins d’un an d’historique, aucune saison n’est connue : aucune n’est donc appliquée.",
-      "sameDay": "Une vente est de l’argent encaissé le jour même.",
-      "payout": "Délai entre une vente et son arrivée sur votre compte : {days} ({why}). Le cas prudent retient le délai le plus long.",
+      "sameDay": "L’argent des ventes arrive sur votre compte le jour même.",
+      "payout": "Délai entre une vente et son arrivée sur votre compte : {days} ({why}). Le cas lent retient le délai le plus long.",
       "evenly": "Les ventes sont réparties également sur les jours de leur semaine.",
       "monthly": "Les coûts mensuels sortent le {day, selectordinal, one {#er} many {#} other {#}} de chaque mois.",
       "quarterly": "Les coûts trimestriels sortent le {day, selectordinal, one {#er} many {#} other {#}} janvier, avril, juillet et octobre : vous ne m’avez pas indiqué leurs dates.",
       "annual": "Un coût annuel sans date d’échéance est mis de côté un douzième à la fois, le {day, selectordinal, one {#er} many {#} other {#}} de chaque mois, plutôt que deviné dans une seule semaine.",
       "perSale": "Les coûts par vente sont payés la semaine même de la vente.",
-      "statement": "La trésorerie d’aujourd’hui est le solde de clôture de votre relevé bancaire au {day} ; ce qui est entré ou sorti depuis n’est pas compté.",
+      "statement": "La trésorerie d’aujourd’hui est le solde de clôture de votre relevé bancaire au {day}. Ce qui est entré ou sorti depuis n’est pas compté.",
       "nothingElse": "Rien d’autre ne change : aucun coût, paiement ou dépense ponctuelle au-delà de ce que vous avez listé. Les impôts ne comptent que s’ils figurent dans votre liste de coûts."
     },
     "source": {
@@ -8815,7 +8815,7 @@
       "debtNoRepayment": "aucun remboursement listé",
       "lineBuffer": "le minimum que vous voulez garder sur le compte, comme vous me l’avez dit",
       "lineUnknown": "vous n’êtes pas sûr du minimum que vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
-      "lineNone": "aucune réserve déclarée : la ligne est donc un compte à zéro"
+      "lineNone": "vous n’avez pas donné de minimum : la ligne est donc un compte à zéro"
     },
     "payout": {
       "provider": {
@@ -8831,7 +8831,7 @@
         "bank_only": "votre banque",
         "other": "votre prestataire de paiement"
       },
-      "direct": "vos clients paient par des moyens sans prestataire de paiement intermédiaire : une vente est donc de l’argent encaissé le jour même",
+      "direct": "vos clients paient sans prestataire de paiement : l’argent arrive donc le jour même",
       "stated": "vous m’avez dit que {provider} vous verse vos ventes ; délai entre une vente et son versement : {days}, {source}",
       "series": "vos ventes sont lues depuis {provider} ; délai entre une vente et son versement : {days}, {source}",
       "unknown": "vous n’avez pas dit quel prestataire de paiement vous verse vos ventes : je prévois donc n’importe quel délai, du jour même à {days, plural, one {# jour} many {# jours} other {# jours}}",
@@ -8879,7 +8879,7 @@
         "titleMissing": "Un changement de prix",
         "effect": "{change} sur {name}",
         "change": "Bénéfice de {low} à {high} par semaine dès cette semaine, selon la réaction des acheteurs au nouveau prix.",
-        "assumption": "Il prend effet cette semaine, et les clients y réagissent comme l’indique la fourchette de la simulation de prix ({source}).",
+        "assumption": "Il commence cette semaine, et les clients réagissent comme l’estime la simulation de prix ({source}).",
         "whyCurrency": "La simulation de prix travaille en {pricing} et votre trésorerie est en {cash} ; je ne convertis pas.",
         "whyNothing": "La simulation de prix a besoin d’une de vos offres avec un prix, un coût de revient et le nombre que vous en vendez par mois.",
         "need": "le prix, le coût et les ventes mensuelles d’une offre"
@@ -8904,7 +8904,7 @@
       "titleAbove": "{line, select, buffer {Au-dessus de votre réserve de {amount} tout du long} other {Au-dessus de zéro tout du long}}",
       "titleUnder": "{line, select, buffer {Sous votre réserve de {amount} la semaine du {day}} other {Sous zéro la semaine du {day}}}",
       "meta": "{source} · {noun} {observed} · coûts {stated} · calendrier {assumed}",
-      "band": "La bande va du cas prudent (ventes lentes, versements lents) au cas optimiste.",
+      "band": "La bande va de ventes et versements lents à de bonnes ventes.",
       "footGrowth": "Chaque semaine suit la même semaine l’an dernier, ajustée selon votre croissance récente.",
       "footSpan": "Chaque semaine se situe entre la même semaine l’an dernier et vos semaines récentes.",
       "footRecent": "Chaque semaine se déroule comme {count, plural, one {votre dernière semaine complète} many {vos # dernières semaines complètes} other {vos # dernières semaines complètes}}.",
@@ -10515,7 +10515,7 @@
       "purchasesOf": "les achats de votre export clients du {date}",
       "purchasesNext": "les achats de votre prochain export clients, dès qu’il arrive",
       "notDelivery": "la remise et les signalements de spam (le webhook du service d’e-mail n’est pas encore configuré)",
-      "opens": "les ouvertures (il faudrait un pixel de suivi, une question de consentement en soi, et Apple Mail signale des ouvertures que personne n’a faites)",
+      "opens": "les ouvertures (il faudrait un suivi, qui demande son propre consentement, et Apple Mail signale des ouvertures que personne n’a faites)",
       "replies": "les réponses, qui vous arrivent directement",
       "repliesAt": "les réponses, qui vous arrivent directement à {address}",
       "sentence": "J’ai compté {counted} ; je ne compte pas {notCounted}.",
@@ -10934,15 +10934,15 @@
       }
     },
     "error": {
-      "produceSignedIn": "pour produire des brouillons, vous devez être connecté : cela coûte de vrais appels au modèle",
-      "withdrawSignedIn": "pour retirer une publication, vous devez être connecté : elle est supprimée sur Meta",
+      "produceSignedIn": "connectez-vous pour rédiger des brouillons",
+      "withdrawSignedIn": "connectez-vous pour retirer une publication : elle est supprimée sur Meta",
       "proposalId": "proposal_id (l’identifiant de la proposition) est requis",
       "itemId": "item_id (l’identifiant de l’élément) est requis",
       "buildId": "build_id (l’identifiant de la publicité créée) est requis",
       "action": "action doit valoir \"plan\", \"shotlist\", \"produce\", \"withdraw\", \"run_ad\" ou \"go_live\"",
       "sameOrigin": "ceci doit venir de la page de ScaleX elle-même",
-      "mediaSignedIn": "les séquences filmées et les médias générés demandent que vous soyez connecté",
-      "noUploads": "les envois ne sont pas configurés sur ce serveur (aucun stockage de médias)",
+      "mediaSignedIn": "connectez-vous pour ajouter des clips ou créer des images et des vidéos",
+      "noUploads": "les envois ne sont pas encore configurés sur ce serveur",
       "clipSize": "un clip envoyé ici peut faire au plus {mb} Mo",
       "itemAndFile": "item_id et le fichier sont requis",
       "throughSyb": "ici, les envois passent par ScaleX, pas directement par le stockage",
@@ -11113,16 +11113,16 @@
     },
     "payer": {
       "label": "Payé depuis",
-      "none": "Vos coordonnées bancaires ne sont pas encore indiquées",
-      "foot": "Le nom et l’IBAN d’où partent vos paiements. Ils figurent dans le fichier SEPA comme payeur ; ScaleX n’entre jamais dans votre banque.",
+      "none": "Vous n’avez pas encore indiqué vos coordonnées bancaires",
+      "foot": "Le nom et l’IBAN depuis lesquels vous payez. Ils figurent dans le fichier SEPA comme payeur. ScaleX n’entre jamais dans votre banque.",
       "change": "Modifier",
-      "holder": "Nom sous lequel votre banque vous connaît",
+      "holder": "Nom sur votre compte bancaire",
       "save": "Enregistrer",
       "done": "Enregistré. Les coordonnées précédentes sont conservées."
     },
     "form": {
       "title": "Préparer un paiement",
-      "foot": "Il passe d’abord par la file de validation. Validé, il est prêt pour votre banque : rien n’est payé avant que vous ne le payiez là-bas.",
+      "foot": "Vous le validez d’abord. Rien n’est payé avant que vous ne le payiez dans votre banque.",
       "pays": "Ce qu’il paie",
       "supplier": "Fournisseur",
       "cost": "Coût fixe",
@@ -11139,7 +11139,7 @@
       "reference": "Libellé que verra le bénéficiaire",
       "badAmount": "Je ne peux pas lire ce montant. Écrivez les unités entières, puis un point ou une virgule et les centimes.",
       "submit": "Demander la validation",
-      "done": "Préparé. Il attend votre validation dans la file."
+      "done": "Préparé. Il attend votre validation."
     },
     "pays": {
       "supplier": "Un fournisseur",
@@ -11149,7 +11149,7 @@
     },
     "refusal": {
       "iban_empty": "Saisissez l’IBAN.",
-      "iban_format": "Ce n’est pas la forme d’un IBAN : deux lettres pour le pays, deux chiffres de contrôle, puis des lettres et des chiffres.",
+      "iban_format": "Cela ne ressemble pas à un IBAN. Il commence par deux lettres pour le pays et deux chiffres de contrôle, puis des lettres et des chiffres.",
       "iban_country": "Je ne connais pas les IBAN de ce pays, je ne peux donc pas le vérifier.",
       "iban_length": "Cet IBAN n’a pas la bonne longueur pour son pays.",
       "iban_checksum": "Les chiffres de contrôle de cet IBAN ne correspondent pas : un caractère est sans doute mal saisi.",
@@ -11166,9 +11166,9 @@
       "cost_item": "Choisissez l’un de vos coûts fixes.",
       "purchase_order": "Saisissez le numéro du bon de commande.",
       "not_found": "Je n’ai pas trouvé ce paiement.",
-      "not_ready": "Seul un paiement validé qui n’est pas marqué payé peut être marqué payé.",
-      "no_session": "Pour indiquer qu’un paiement a été fait, vous devez vous connecter.",
-      "none_ready": "Rien n’est encore prêt pour votre banque. Un paiement doit d’abord être validé.",
+      "not_ready": "Seul un paiement validé peut être marqué payé, et une seule fois.",
+      "no_session": "Connectez-vous pour indiquer qu’un paiement a été fait.",
+      "none_ready": "Rien n’est encore prêt pour votre banque. Validez d’abord un paiement.",
       "no_payer": "Un fichier SEPA a besoin des coordonnées bancaires depuis lesquelles vous payez.",
       "none_for_file": "Aucun des paiements prêts ne peut aller dans un fichier SEPA.",
       "all_in_file": "Chacun de ces paiements est déjà dans un fichier que vous avez téléchargé. Retéléchargez plutôt ce fichier depuis la liste.",
@@ -11185,7 +11185,7 @@
     "files": {
       "label": "Fichiers téléchargés",
       "title": "{count, plural, one {# fichier} many {# fichiers} other {# fichiers}}",
-      "foot": "Chaque fichier SEPA a son propre identifiant de message. Une banque refuse un fichier dont elle a déjà vu l’identifiant de message : envoyer deux fois le même fichier ne paie donc pas deux fois.",
+      "foot": "Chaque fichier SEPA a son propre identifiant de message. Une banque refuse un identifiant déjà vu : envoyer deux fois le même fichier ne paie donc pas deux fois.",
       "sepa": "Fichier SEPA du {date}",
       "steps": "Instructions du {date}",
       "count": "{count, plural, one {# paiement} many {# paiements} other {# paiements}}",
@@ -11199,20 +11199,20 @@
     },
     "plain": {
       "title": "{amount} de factures arrivent à échéance le {day}",
-      "lede": "D’après les coûts que vous avez indiqués. Lex peut préparer chacun comme un paiement à valider, et vous le payez dans votre propre banque. ScaleX ne peut pas déplacer d’argent.",
+      "lede": "D’après les coûts que vous avez indiqués. Lex prépare chaque paiement, vous le validez et vous le payez dans votre propre banque. ScaleX ne peut pas déplacer d’argent.",
       "payer": {
-        "need": "D’abord, le compte d’où ils partent : Lex a besoin, une fois, du nom et de l’IBAN sous lesquels votre banque vous connaît.",
+        "need": "D’abord, ajoutez le nom et l’IBAN depuis lesquels vous payez. Lex n’en a besoin qu’une fois.",
         "go": "Ajouter vos coordonnées bancaires"
       },
       "due": {
         "title": "Bientôt dus",
-        "meta": "Les coûts mensuels le premier du mois et les trimestriels le premier jour du trimestre, comme Lex le suppose ; changez la date en le préparant",
+        "meta": "Lex suppose que les coûts mensuels sont dus le premier du mois et les trimestriels le premier jour du trimestre. Vous pouvez changer la date en préparant le paiement.",
         "when": "Quand",
         "what": "Quoi",
         "amount": "Montant",
         "prepare": "Préparer",
         "unnamed": "Un coût de votre liste",
-        "quarterly": "Trimestriel : vous n’avez pas donné sa date, Lex suppose donc le premier jour du trimestre",
+        "quarterly": "Trimestriel, sans date. Lex suppose le premier jour du trimestre",
         "other": "Préparer un autre paiement"
       }
     }
@@ -11409,7 +11409,7 @@
       "none": "Lex n’en a encore trouvé aucun.",
       "noFigure": "Pas encore de chiffre",
       "either": "peut aller dans les deux sens : le régler pourrait coûter plus que ce qu’il fait gagner",
-      "howSure": "Degré de certitude : bien mesuré, surtout mesuré, en partie estimé ou surtout estimé. Un chiffre n’apparaît que pour les deux premiers ; connectez une source de ventes pour mesurer le reste.",
+      "howSure": "Un chiffre n’apparaît que pour les problèmes bien ou surtout mesurés. Connectez une source de ventes pour mesurer le reste.",
       "status": {
         "open": "Pas encore réglé",
         "in_progress": "En cours de correction",
@@ -11979,7 +11979,7 @@
     },
     "kicker": "Formules",
     "title": "Payez pour ce que ScaleX peut faire",
-    "intro": "Chaque formule commence par un mois dans l’ombre : ScaleX montre ce qu’il aurait fait, noté, et ne change rien.",
+    "intro": "Le premier mois de chaque formule, ScaleX ne change rien. Il montre ce qu’il aurait fait, avec une note.",
     "interval": {
       "month": "Mensuel",
       "year": "Annuel, un cinquième de moins"
@@ -11993,7 +11993,7 @@
       "extra_business": "Entreprise supplémentaire"
     },
     "what": {
-      "watch": "La surveillance de vos chiffres, un nouveau diagnostic chaque mois, la comparaison avec des entreprises semblables, des alertes, le relevé mensuel et la notation dans l’ombre.",
+      "watch": "La surveillance de vos chiffres, un nouveau diagnostic chaque mois, la comparaison avec des entreprises semblables, des alertes, le relevé mensuel et une note pour ce que ScaleX aurait fait.",
       "act": "Tout Watch, et ScaleX réalise ce que vous acceptez : publications, publicités, les textes de votre site, stock et réservations.",
       "autonomous": "Tout Act, et ScaleX agit seul dans les limites que vous fixez, vos publicités comprises, avec la garantie.",
       "extra_business": "Une entreprise de plus, dans la même formule que la première."
@@ -12025,7 +12025,7 @@
     "priceYear": "{amount} par an",
     "status": {
       "active": "Active",
-      "past_due": "Un paiement a échoué. Stripe va réessayer ; mettez à jour la carte pour plus de sûreté.",
+      "past_due": "Un paiement a échoué. Stripe va réessayer. Mettez la carte à jour par sécurité.",
       "unpaid": "Impayée",
       "paused": "Facturation en pause",
       "incomplete": "En attente du premier paiement",
@@ -12033,9 +12033,9 @@
     },
     "renews": "Se renouvelle le {date}.",
     "ends": "Se termine le {date}.",
-    "verified": "Vérifié par le registre jusqu’ici : {amount}.",
-    "progress": "{verified} vérifiés ce trimestre pour des frais de {fee} : {ratio}. Le seuil est de trois fois.",
-    "progressRolled": "Moins de huit mesures clôturées ce trimestre pour l’instant. En dessous, la garantie est reportée au trimestre suivant.",
+    "verified": "Valeur prouvée jusqu’ici : {amount}.",
+    "progress": "{verified} prouvés ce trimestre pour des frais de {fee} : {ratio}. La garantie exige trois fois les frais.",
+    "progressRolled": "Moins de huit mesures terminées ce trimestre pour l’instant. En dessous de huit, la garantie passe au trimestre suivant.",
     "updateCard": "Mettre à jour la carte",
     "downgrade": {
       "offer": "Avant de résilier : Watch garde la surveillance, le diagnostic mensuel et le relevé, pour {amount}.",
@@ -12254,12 +12254,12 @@
       "title": "Studio de croissance"
     },
     "kicker": "Studio de croissance",
-    "intro": "ScaleX fait des vidéos sur vos propres produits uniquement à partir de vos propres chiffres. Chaque brief nomme les chiffres sur lesquels il repose, chaque fichier généré est étiqueté comme fait par l’IA, et rien n’est publié sans votre accord.",
+    "intro": "ScaleX fait des vidéos sur vos propres produits, uniquement à partir de vos propres chiffres. Chaque brief montre ces chiffres. Chaque fichier fait par l’IA est étiqueté, et rien n’est publié sans votre accord.",
     "voice": {
-      "title": "Comment ScaleX décrit votre voix",
-      "none": "Pas encore de description. ScaleX la construit à partir de vos propres phrases, de votre site et de vos publications.",
+      "title": "Le ton de votre entreprise",
+      "none": "Rien pour l’instant. ScaleX le déduit de vos propres phrases, de votre site et de vos publications.",
       "build": "La construire à partir de ce que j’ai dit",
-      "draft": "Voici la lecture de ScaleX. Corrigez-la ou confirmez-la telle quelle. Rien n’est généré d’ici là.",
+      "draft": "Voici comment ScaleX le voit. Corrigez ou confirmez tel quel. Rien n’est créé d’ici là.",
       "confirmed": "Confirmée. ScaleX écrit avec cette voix.",
       "edit": "Vos mots",
       "save": "Enregistrer mes mots",
@@ -12267,10 +12267,10 @@
     },
     "opps": {
       "title": "Ce que vos chiffres invitent à promouvoir",
-      "none": "Pas encore d’opportunité : ScaleX a d’abord besoin de quelques chiffres mesurés.",
-      "figures": "Chiffres sur lesquels il repose : {count}",
+      "none": "Rien pour l’instant. ScaleX a d’abord besoin de quelques chiffres mesurés.",
+      "figures": "Chiffres à l’appui : {count}",
       "subject": "Ce qu’il faut promouvoir",
-      "angle": "L’angle",
+      "angle": "Ce qu’il faut en dire",
       "assets": "Ce qu’il faut filmer ou photographier",
       "open": "Ouvrir le brief"
     },
@@ -12279,14 +12279,14 @@
       "slow_stock": "Du stock lent qui immobilise de l’argent",
       "dead_hours": "Des heures creuses à remplir",
       "seasonal_forecast": "Une saison qui arrive",
-      "winback": "Des habitués à faire revenir",
+      "winback": "Des habitués qui ne viennent plus",
       "peer_signal": "Ce que font des entreprises semblables"
     },
     "briefs": {
       "title": "Briefs",
       "none": "Pas encore de brief.",
-      "evidence": "Repose sur : {keys}",
-      "noEvidence": "Ne cite aucun chiffre, rien n’en est donc généré."
+      "evidence": "Repose sur : {keys}",
+      "noEvidence": "Aucun chiffre à l’appui, donc rien n’en est tiré."
     },
     "low": {
       "title": "Bientôt à court",
@@ -12308,7 +12308,7 @@
       "add": "Ajouter à la bibliothèque"
     },
     "releases": {
-      "title": "Autorisations d’image",
+      "title": "Autorisations d’image signées",
       "intro": "Une vidéo montrant une personne réelle n’est jamais faite sans son autorisation signée.",
       "none": "Aucune enregistrée.",
       "line": "{person} · {ref} · signée le {date}",
@@ -12382,7 +12382,7 @@
       "lastRead": "dernière lecture {time}",
       "window": "{minutes} min",
       "windowGroup": "Période",
-      "notConnected": "Connectez Google Analytics et cette ligne se met à bouger.",
+      "notConnected": "Connectez Google Analytics pour voir vos visiteurs ici.",
       "paused": "Votre connexion Google Analytics est en pause : rien n’est lu.",
       "unavailable": "Google Analytics n’a pas répondu. Nouvel essai dans une demi-minute.",
       "connect": "Connecter",
@@ -12466,7 +12466,7 @@
     "next": {
       "label": "Prochaines étapes",
       "connect": {
-        "text": "Connectez un système pour que je puisse mesurer.",
+        "text": "Connectez votre boutique, vos paiements ou vos statistiques pour que je lise vos vrais chiffres.",
         "go": "Connecter"
       },
       "analytics": {
@@ -12921,7 +12921,7 @@
       "title": "Premiers pas"
     },
     "title": "Configurons votre entreprise",
-    "lede": "Cinq étapes. Les trois premières aboutissent à votre premier diagnostic ; les deux autres peuvent suivre quand vous voulez.",
+    "lede": "Cinq étapes. Votre premier diagnostic arrive après les trois premières. Les deux autres peuvent attendre.",
     "progress": "{done} sur {total} faites",
     "stepNo": "Étape {n}",
     "continue": "Continuer",
@@ -12944,7 +12944,7 @@
         "started": "Vous avez commencé : reprenez là où vous vous êtes arrêté.",
         "withLex": "En parler avec Lex",
         "withForm": "Remplir le formulaire",
-        "both": "Lex pose les mêmes questions dans une conversation. Les deux remplissent la même fiche des faits : vous pouvez changer à tout moment.",
+        "both": "Lex pose les mêmes questions dans une conversation. Vous pouvez changer à tout moment.",
         "withRecon": "Le lire sur mon site",
         "left": "{count, plural, one {# question est encore ouverte.} many {# questions sont encore ouvertes.} other {# questions sont encore ouvertes.}} Votre diagnostic vient ensuite, dès qu’il en reste moins de {limit}. « Pas sûr » compte comme une réponse.",
         "leave": "Ouvrir mon diagnostic avec mes réponses actuelles"
@@ -12956,7 +12956,7 @@
       },
       "connect": {
         "title": "Connecter vos données",
-        "line": "Facultatif et en lecture seule : votre boutique, vos paiements ou vos statistiques, pour que les chiffres soient mesurés et non estimés.",
+        "line": "Facultatif et en lecture seule. Connectez votre boutique, vos paiements ou vos statistiques pour voir de vrais chiffres au lieu d’estimations.",
         "open": "Choisir quoi connecter"
       },
       "mode": {
@@ -12977,7 +12977,7 @@
       "saveCheckNote": "Compte gratuit. Le type d'entreprise, le pays et la taille de l'équipe vous suivent."
     },
     "titleDone": "Votre entreprise est configurée",
-    "ledeDone": "Votre premier diagnostic est prêt. Ce qui reste ci-dessous est facultatif : faites-le quand cela vous convient.",
+    "ledeDone": "Votre premier diagnostic est prêt. Les étapes restantes ci-dessous sont facultatives.",
     "ledeAll": "Toutes les étapes sont faites et votre diagnostic est prêt.",
     "change": {
       "language": "Changer la langue ou la devise",
