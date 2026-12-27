@@ -297,8 +297,10 @@ export function titleIn(
   action: { summary?: unknown; detail?: unknown } | null,
   locale: AppLocale,
 ): string | null {
-  const summary = typeof action?.summary === "string" ? action.summary.trim() : "";
-  if (summary === "") return null;
+  const stored = typeof action?.summary === "string" ? action.summary.trim() : "";
+  if (stored === "") return null;
+  const detail = record(action?.detail);
+  const summary = wholeTitle(stored, detail);
   // A platform is stored by its code ("cut for instagram"): said by its name.
   if (locale === "en") {
     return summary.replace(/(, cut for )([a-z][a-z_ ]*)$/, (_, cut: string, channel: string) =>
@@ -312,8 +314,7 @@ export function titleIn(
   ]) {
     if (said !== summary) return said;
   }
-  const detail = record(action?.detail);
-  const read = matchStored(wholeTitle(summary, detail), "queueWords.title", SHAPES);
+  const read = matchStored(summary, "queueWords.title", SHAPES);
   const m = read && settled(read, detail);
   if (!m) return summary;
   const names = stockNames(action?.detail);

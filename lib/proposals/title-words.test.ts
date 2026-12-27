@@ -392,6 +392,11 @@ describe("a title ScaleX wrote is said in the reader's language", () => {
     expect(hu(stored, { requested_change: long })).toContain("„Winter mugs for everyone at home”");
     expect(hu(stored, { requested_change: "Something else" })).toBe(stored);
     expect(hu(stored)).toBe(stored);
+    // A person's own request is shown whole in every language, English too.
+    const own = `Please write to everyone who bought a mug last year and ${"offer them a set ".repeat(5)}now`;
+    const cut = { summary: `${own.slice(0, 117)}…`, detail: { requested_change: own } };
+    expect([titleIn(cut, "en"), titleIn(cut, "hu-HU")]).toEqual([own, own]);
+    expect(titleIn({ ...cut, detail: {} }, "en")).toBe(cut.summary);
     // The new name could start at either "to".
     const unclear = "Rename “From “A” to “B”” to “C”";
     expect(hu(unclear)).toBe(unclear);

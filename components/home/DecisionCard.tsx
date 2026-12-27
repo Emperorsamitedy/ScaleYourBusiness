@@ -21,9 +21,11 @@ import { useTranslations } from "next-intl";
 import { useRole } from "../auth/RoleContext";
 import type { ReasonChip } from "../proposals/queue-model";
 import {
+  NOTHING_BEFORE,
   REASON_CHIPS,
   activeChip,
   applyReasonChip,
+  changeLines,
   chipLabel,
   consequence,
 } from "../proposals/queue-model";
@@ -81,6 +83,7 @@ export function DecisionCard({
   const t = useTranslations("proposals");
   const { tr, locale } = useTr("proposals");
   const { tr: h } = useTr("home");
+  const qw = useTr("queueWords");
   /** Why this role can't decide, or null when it may. */
   const why = useRole().why("proposals.decide");
   const [busy, setBusy] = useState(false);
@@ -91,6 +94,9 @@ export function DecisionCard({
   const chip = activeChip(reason, tr);
   const p = proposal;
   const words = wordsOf(p.action.detail);
+  // What a yes posts, orders or prepares, whole, beside the button that gives it.
+  const lines = changeLines(p.action, undefined, qw);
+  const added = lines?.every((l) => l.before === NOTHING_BEFORE) ? lines : null;
 
   const decide = async (answer: Answer) => {
     if (busy) return;
@@ -143,6 +149,19 @@ export function DecisionCard({
           <dd>{words.find}</dd>
           <dt>{t("change.after")}</dt>
           <dd>{words.replace}</dd>
+        </dl>
+      )}
+      {added && (
+        <dl className="hd-words hd-new">
+          {added.map((l, i) => (
+            <div key={`${i}:${l.line}`}>
+              <dt>{l.line}</dt>
+              <dd>
+                {l.after}
+                {l.sub && <span className="hd-new-sub">{l.sub}</span>}
+              </dd>
+            </div>
+          ))}
         </dl>
       )}
       {range && <p className="hd-amt fig">{range}</p>}

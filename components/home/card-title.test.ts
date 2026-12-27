@@ -22,6 +22,21 @@ describe("the title beside Approve", () => {
 });
 
 describe("summaryHead", () => {
+  it("keeps the news in German and French, where a figure follows the name", () => {
+    expect(
+      summaryHead(
+        "Untersuchen: Buchungsumsatz: 3 Tage in Folge 59 % unter dem erwarteten Niveau: 1.358,00 € am 24. Dezember gegenüber erwarteten 3.312,00 €",
+      ),
+    ).toBe("Untersuchen: Buchungsumsatz: 3 Tage in Folge 59 % unter dem erwarteten Niveau");
+    expect(
+      summaryHead(
+        "À examiner : Chiffre d’affaires : 59 % en dessous du niveau attendu pendant 3 jours de suite ; 1 358,00 € le 24 décembre contre 3 312,00 €",
+      ),
+    ).toBe(
+      "À examiner : Chiffre d’affaires : 59 % en dessous du niveau attendu pendant 3 jours de suite",
+    );
+  });
+
   it("never cuts inside a clock time", () => {
     const summary =
       "Change the Saturday opening hours on the website and on the Google profile from 10:00 to 08:00 for the whole of the summer season";

@@ -49,6 +49,22 @@ function input(rows: CurrentRow[]): RecordInput {
   };
 }
 
+describe("a question that takes files (TASKS-TEDI 104)", () => {
+  it("is known as one with files on it and without, so its box opens that question", () => {
+    const facts = listFacts({
+      ...input([
+        row({ field_key: "uploads.files", value: null, status: "unknown" }),
+        row({ field_key: "identity.legal_name" }),
+      ]),
+      fileKeys: new Set(["uploads.files"]),
+    });
+    expect(facts.map((f) => [f.key, f.files])).toEqual([
+      ["identity.legal_name", undefined],
+      ["uploads.files", true],
+    ]);
+  });
+});
+
 describe("a field of a saved row left without a value (TASKS-TEDI 46)", () => {
   const key = `offers.${OFFER}.price`;
   const ask = (over: Partial<CurrentRow>, live = true) =>

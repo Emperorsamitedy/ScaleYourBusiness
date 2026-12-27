@@ -67,7 +67,8 @@ export function FileUpload({
   /** The id of the question's own words. */
   labelledBy?: string;
   /** How many files are saved, and whether any is still on its way. */
-  onFiles: (now: { saved: number; busy: boolean }) => void;
+  /** `read`: the files saved earlier have been listed (or could not be). */
+  onFiles: (now: { saved: number; busy: boolean; read: boolean }) => void;
 }) {
   const { tr, locale } = useIntakeWords();
   const t = useTranslations("intake");
@@ -120,7 +121,8 @@ export function FileUpload({
   useEffect(() => {
     report.current = onFiles;
   });
-  useEffect(() => report.current({ saved, busy }), [saved, busy]);
+  const read = mode !== "loading";
+  useEffect(() => report.current({ saved, busy, read }), [saved, busy, read]);
 
   const change = (key: string, next: Partial<Item>) =>
     setItems((all) => all.map((i) => (i.key === key ? { ...i, ...next } : i)));

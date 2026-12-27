@@ -5,6 +5,7 @@
 // send, publish or change); nothing is summarised by a model here.
 
 import { parseTs } from "../chat/chat-view";
+import { NOTHING_BEFORE } from "../proposals/queue-model";
 import { answerOf } from "./activity-model";
 
 export type MadeState =
@@ -66,11 +67,17 @@ const first = (v: unknown): Record<string, unknown> | null =>
  */
 export function previewOf(
   detail: unknown,
-  lines: readonly { before: string; after: string }[] | null,
+  lines: readonly { line?: string; before: string; after: string }[] | null,
   max = 120,
 ): string | null {
   const line = lines?.[0];
   if (line) {
+    if (line.before === NOTHING_BEFORE) {
+      // An order's items each by name: one amount alone would read as the whole order's.
+      const order = typeof detail === "object" && detail !== null && "po" in detail;
+      const said = order ? lines.map((l) => `${l.line}: ${l.after}`).join("; ") : line.after;
+      return clip(said, max);
+    }
     const pair = `${line.before} → ${line.after}`;
     return pair.length <= max ? pair : clip(line.after, max);
   }

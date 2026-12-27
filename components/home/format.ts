@@ -68,11 +68,15 @@ export const fullWhen = (ms: number, locale: AppLocale): string =>
 /**
  * A finding's headline without its arithmetic: "Revenue fell 59% below the
  * expected level: 1 358.00 EUR on ..." keeps what stands before the figures.
- * Only a colon followed by a figure is cut at, so the words of a change (a
+ * Only a colon or semicolon followed by a figure is cut at, so the words of a change (a
  * page text, a price) are always shown whole; "Open" has the rest.
  */
 export function summaryHead(summary: string): string {
   if (summary.length <= 110) return summary;
-  const at = summary.search(/:\s+(?=[\d€$£])/u);
-  return at > 20 ? summary.slice(0, at) : summary;
+  const heads = [...summary.matchAll(/\s*[:;]\s+(?=[\d€$£])/gu)].map((m) =>
+    summary.slice(0, m.index),
+  );
+  // German and French put a figure right after the name ("Umsatz: 3 Tage …"): the head keeps the news.
+  const head = heads.find((h) => /\d\s*%/u.test(h)) ?? heads[0] ?? "";
+  return head.length > 20 ? head : summary;
 }

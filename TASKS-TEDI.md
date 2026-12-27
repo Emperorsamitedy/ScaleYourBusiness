@@ -201,6 +201,20 @@ From the message of 27 December, 15:18:
       and no heading now gets the same 22 px as the others (`app/sheet.css`); 34 screens measured as a
       new business, and Report was the only one without it.
 
+From the messages of 27 December, 15:23 to 15:35 (and the thread under "most of em should be live"):
+
+- [ ] 100. A field on every question where the owner types their own answer ("it's free" on "Who pays
+      for shipping?")
+- [ ] 101. "Check it yourself" as an answer: ScaleX looks for the answer and shows what it found
+- [ ] 102. "Not sure" five times on one question takes it off the open questions: ScaleX looks for the
+      answer, and asks again in other words only if it finds none
+- [ ] 103. One place to connect accounts, and next to it only the accounts whose access can be raised
+- [x] 104. Every box of the interview's strip opens when pressed. Before, a measured, looked-up or
+      worked-out fact and a file question looked the same and did nothing, and while one box was open
+      the others were off. An answer opens to change, files open their question, the rest opens to read
+      (`components/intake/FactCard.tsx`)
+- [x] 105. The strip's scroll bar is lower, halfway between the boxes and the foot of the strip
+
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

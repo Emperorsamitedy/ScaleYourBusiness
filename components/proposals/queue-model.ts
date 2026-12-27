@@ -13,16 +13,18 @@
 
 import { type BasisInput, basisOfKey, sourceLabel } from "../report/basis";
 import { keyWords } from "../report/figures";
-import { moneyText, num } from "../sheet/num";
+import { moneyExact, moneyText, num } from "../sheet/num";
 import { CREATES_PAUSED_NOTE } from "../../lib/ads/ad-words";
 import { platformName } from "../../lib/content/shown-words";
 import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
+import { partialDate } from "../../lib/i18n/format";
 import { rangeOf } from "../../lib/i18n/range";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { readStored } from "../../lib/i18n/stored";
+import { pricedLine } from "../../lib/purchasing/priced";
 
 const EN = (): Tr => englishTr("proposals");
 
@@ -593,6 +595,44 @@ function pageOf(url: unknown): string | null {
   }
 }
 
+/** The "before" of something new: an email, a reply, an order. The screens then print one side. */
+export const NOTHING_BEFORE = "-";
+
+/** A purchase order's items, each with its quantity and price, then where it goes and its note. */
+function orderLines(po: unknown, { tr, locale }: QueueWords): ChangeLine[] | null {
+  const d = asDetail(po);
+  if (!d || !Array.isArray(d.lines) || d.lines.length === 0) return null;
+  const only = (line: string, after: string): ChangeLine => ({
+    line,
+    sub: null,
+    before: NOTHING_BEFORE,
+    after,
+  });
+  const lines: ChangeLine[] = [];
+  for (const raw of d.lines) {
+    const l = asDetail(raw);
+    const name = str(l?.name);
+    const quantity = int(l?.quantity);
+    // An item that can't be read is never left out in silence: the summary stands alone then.
+    if (!l || !name || quantity === null) return null;
+    const units = tr("change.units", { count: quantity, n: num(quantity, 0, locale) });
+    const price = pricedLine({
+      unit_cost: isMoney(l.unit_cost) ? l.unit_cost : null,
+      line_total: isMoney(l.line_total) ? l.line_total : null,
+      price_source: str(l.price_source),
+    });
+    const total = price
+      ? moneyExact(price.total.amount_minor, price.total.currency, locale)
+      : tr("change.toConfirm");
+    lines.push(only(name, `${units} · ${total}`));
+  }
+  const address = str(d.delivery_address);
+  if (address) lines.push(only(tr("change.deliverTo"), address));
+  const note = str(d.note);
+  if (note) lines.push(only(tr("change.note"), note));
+  return lines;
+}
+
 /**
  * The "what changes — before → after" lines, read from what the
  * proposal's own detail states. Null when it states no before and after:
@@ -604,6 +644,8 @@ function pageOf(url: unknown): string | null {
  *     measured spend): the campaign's average daily spend over the
  *     measured days, before and after; a "resume": stopped for N days,
  *     then that average day again
+ *   - a reply to a review (detail.comment), a purchase order (detail.po), a
+ *     prepared payment (detail.amount): exactly what is posted, ordered, owed
  *   - a customer email (detail.contact_ids): who receives it, and what
  *   - a publish (detail.platform + publish_at): not posted → posted then
  */
@@ -684,6 +726,32 @@ export function changeLines(
     }
   }
 
+  // The exact words a yes posts, the items it orders, the amount it prepares.
+  const reply = str(d.comment);
+  if (reply && str(d.review_id)) {
+    return [{ line: tr("change.reply"), sub: null, before: NOTHING_BEFORE, after: reply }];
+  }
+  const order = orderLines(d.po, w);
+  if (order) return order;
+  const payee = str(d.payee);
+  if (payee && str(d.iban_masked) && isMoney(d.amount)) {
+    const only = { sub: null, before: NOTHING_BEFORE };
+    const reference = str(d.reference);
+    const day = str(d.execution_date);
+    return [
+      {
+        ...only,
+        line: tr("change.toPay"),
+        sub: `${payee} · ${str(d.iban_masked)}`,
+        after: moneyExact(d.amount.amount_minor, d.amount.currency, locale),
+      },
+      ...(reference ? [{ ...only, line: tr("change.reference"), after: reference }] : []),
+      ...(day && /^\d{4}-\d{2}-\d{2}$/.test(day)
+        ? [{ ...only, line: tr("change.payOn"), after: partialDate(day, locale, true) }]
+        : []),
+    ];
+  }
+
   if (Array.isArray(d.contact_ids)) {
     const n = d.contact_ids.length;
     const lines: ChangeLine[] = [
@@ -695,7 +763,8 @@ export function changeLines(
       },
     ];
     const what = str(d.what);
-    if (what) lines.push({ line: tr("change.email"), sub: null, before: "-", after: what });
+    if (what)
+      lines.push({ line: tr("change.email"), sub: null, before: NOTHING_BEFORE, after: what });
     return lines;
   }
 

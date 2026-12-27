@@ -98,6 +98,8 @@ interface QuestionCardProps {
   onKeep?: () => void;
   /** Behind an answer opened to change: it keeps what was typed and takes no keys. */
   idle?: boolean;
+  /** The person changed something in the card; an answer putting itself in the box is not that. */
+  onEdited?: () => void;
   /** P0-87: first interaction with the control — the hesitation mark. */
   onFirstInput?: () => void;
 }
@@ -163,6 +165,7 @@ export function QuestionCard({
   now,
   onKeep,
   idle = false,
+  onEdited,
   onFirstInput,
 }: QuestionCardProps) {
   const { tr, locale } = useIntakeWords();
@@ -192,7 +195,9 @@ export function QuestionCard({
   /** Products found on the site, ticked and not added yet: Next would drop them. */
   const [siteTicked, setSiteTicked] = useState(0);
   /** Question 14.1: the files saved so far, and whether one is still on its way. */
-  const [files, setFiles] = useState({ saved: 0, busy: false });
+  const [files, setFiles] = useState({ saved: 0, busy: false, read: false });
+  /** Saved files are an answer: nothing to skip, nothing to be unsure of. */
+  const fromFiles = question.input_type === "file" && (!files.read || files.saved > 0);
   const [localError, setLocalError] = useState<string | null>(null);
   const [picked, setPicked] = useState<readonly string[]>(chosen);
   // What was read from the person's words, in the box again; `n` re-creates the box with it.
@@ -242,7 +247,14 @@ export function QuestionCard({
     onClearError();
   };
 
+  // A control that opens with an answer reports it once as it mounts, before this runs.
+  const settled = useRef(false);
+  useEffect(() => {
+    settled.current = true;
+  }, []);
+
   const handleChange = (change: ControlChange): void => {
+    if (settled.current) onEdited?.();
     touched();
     typedNow.current = change.raw ?? null;
     setDraft(change);
@@ -387,6 +399,7 @@ export function QuestionCard({
           label: o.label,
           pressed: picked.includes(o.code),
           onPress: () => {
+            onEdited?.();
             touched();
             const next = picked.includes(o.code)
               ? picked.filter((c) => c !== o.code)
@@ -400,20 +413,21 @@ export function QuestionCard({
     }
   })();
 
-  const unknownRow: RowSpec | null = question.allow_unknown
-    ? {
-        id: "__unknown__",
-        label: t("unknown"),
-        pressed: picked.includes("__unknown__"),
-        unknown: true,
-        onPress: () => {
-          if (leaving || committing.current) return;
-          touched();
-          setPicked(["__unknown__"]);
-          window.setTimeout(() => commit({ kind: "unknown" }), beat(CONFIRM_MS));
-        },
-      }
-    : null;
+  const unknownRow: RowSpec | null =
+    question.allow_unknown && !fromFiles
+      ? {
+          id: "__unknown__",
+          label: t("unknown"),
+          pressed: picked.includes("__unknown__"),
+          unknown: true,
+          onPress: () => {
+            if (leaving || committing.current) return;
+            touched();
+            setPicked(["__unknown__"]);
+            window.setTimeout(() => commit({ kind: "unknown" }), beat(CONFIRM_MS));
+          },
+        }
+      : null;
   // "None" is an answer, not a gap; a table with a row begun is not empty.
   const noneRow: RowSpec | null = question.allow_none
     ? {
@@ -513,6 +527,7 @@ export function QuestionCard({
                 busy={leaving}
                 onTicked={(count) => {
                   setSiteTicked(count);
+                  if (count > 0) onEdited?.();
                   setLocalError(null);
                 }}
                 onAdd={(products) => {
@@ -529,6 +544,7 @@ export function QuestionCard({
                   : undefined
               }
               onRowsChange={(next, unread) => {
+                onEdited?.();
                 setEntityRows(next);
                 setEntityUnread(unread);
                 setEntityValid(next.length > 0);
@@ -677,7 +693,7 @@ export function QuestionCard({
               <button type="button" className="ix-navlink" disabled={leaving} onClick={onKeep}>
                 {t("keep")}
               </button>
-            ) : (
+            ) : fromFiles ? null : (
               <button
                 type="button"
                 className="ix-navlink"

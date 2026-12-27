@@ -330,7 +330,9 @@
       "recorded": "Enregistré. {label} : {value}.",
       "recordedPlain": "Enregistré.",
       "reopened": "Rouverte. La question est de retour à gauche.",
-      "changed": "Enregistré : {label}"
+      "changed": "Enregistré : {label}",
+      "saveFirst": "Enregistrez cette réponse ou laissez-la telle quelle, puis ouvrez la suivante.",
+      "answerFirst": "Répondez d’abord à cette question ou passez-la, puis ouvrez la suivante."
     },
     "done": {
       "title": "L’entretien est terminé.",
@@ -507,7 +509,8 @@
       "whatChanged": "Qu’est-ce qui a changé ?",
       "whatChangedExample": "par ex. le prix a augmenté en mars",
       "change": "Modifier cette réponse",
-      "leave": "Laisser tel quel"
+      "leave": "Laisser tel quel",
+      "srOpen": "ouvrir"
     },
     "fact": {
       "notKnown": "inconnu",
@@ -701,7 +704,14 @@
       "changed_since": "cette réponse a été modifiée ailleurs entre-temps. Rien n’a été enregistré : revenez en arrière et rouvrez-la pour voir ce qu’elle dit maintenant"
     },
     "how": "Comment ça marche",
-    "why": "Pourquoi ?"
+    "why": "Pourquoi ?",
+    "factCard": {
+      "from": "Source",
+      "on": "Date",
+      "close": "Fermer",
+      "sheet": "Ouvrir la fiche des faits",
+      "connections": "Ouvrir les connexions"
+    }
   },
   "voice": {
     "speak": "Parler",
@@ -7992,7 +8002,15 @@
       "email": "E-mail",
       "postOn": "Publication sur {platform}",
       "notPosted": "non publiée",
-      "posted": "publiée {day} à {clock}"
+      "posted": "publiée {day} à {clock}",
+      "reply": "Votre réponse",
+      "toPay": "À payer",
+      "deliverTo": "Livrer à",
+      "note": "Remarque",
+      "units": "{count, plural, one {{n} unité} many {{n} unités} other {{n} unités}}",
+      "toConfirm": "prix à confirmer par le fournisseur",
+      "reference": "Libellé",
+      "payOn": "Payer le"
     },
     "creates": {
       "campaign": "campagne",

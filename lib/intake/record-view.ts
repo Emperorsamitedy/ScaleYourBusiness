@@ -75,6 +75,8 @@ export interface RecordInput {
   keptLists?: ReadonlySet<string>;
   /** The keys whose question, or row, can be opened to change (RecordFact.can_change). */
   canChange?: (key: string) => boolean;
+  /** The keys whose question takes files (RecordFact.files). */
+  fileKeys?: ReadonlySet<string>;
   /** Provider id → owner-facing name ("shopify" → "Shopify"). */
   providerLabel: (id: string) => string;
   /** L-3a: labels and coded values in the person's language; English names nothing. */
@@ -117,6 +119,7 @@ export function toRecordFact(
     ...(OWNER_KINDS.has(sourceKind) && input.canChange?.(row.field_key)
       ? { can_change: true as const }
       : {}),
+    ...(input.fileKeys?.has(row.field_key) ? { files: true as const } : {}),
     ...(words?.percent(row.field_key) ? { percent: true as const } : {}),
     ...(input.keptLists?.has(row.field_key) ? { kept_list: true as const } : {}),
     ...(words

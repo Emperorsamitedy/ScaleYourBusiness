@@ -7,10 +7,10 @@
 // day as its date). It scrolls sideways inside itself; nothing moves on
 // its own, so it is safe under prefers-reduced-motion.
 //
-// A fact the owner gave is a button: it opens its question, or its row, with
-// that answer in it (TASKS-TEDI 73). One that was measured, looked up or
-// worked out has no answer to change here, so it is only a box, and its
-// source says where it comes from.
+// Every box is a button (TASKS-TEDI 104). A fact the owner gave opens its
+// question, or its row, with that answer in it (TASKS-TEDI 73). One that was
+// measured, looked up or worked out opens to read: what it says, where it
+// comes from and where it is kept.
 
 import { useEffect, useState } from "react";
 import type { RecordFact } from "@/lib/intake/types";
@@ -40,32 +40,21 @@ export function Tape({
   return (
     <section className="ix-tape" aria-label={tr("tape.label")}>
       <ol className="ix-tape-line" tabIndex={0}>
-        {entries.map((e) => {
-          const words = (
-            <>
+        {entries.map((e) => (
+          <li key={e.id}>
+            <button
+              type="button"
+              className="ix-tape-fact"
+              data-fact={e.key}
+              aria-pressed={open === e.key}
+              disabled={busy}
+              onClick={() => onOpen(e.key)}
+            >
               <span className="fig">{e.stamp}</span> {e.label} <b>{e.value}</b> · {e.source}
-            </>
-          );
-          return (
-            <li key={e.id}>
-              {e.opens ? (
-                <button
-                  type="button"
-                  className="ix-tape-fact"
-                  data-fact={e.key}
-                  aria-pressed={open === e.key}
-                  disabled={busy}
-                  onClick={() => onOpen(e.key)}
-                >
-                  {words}
-                  <span className="sr-only">, {tr("record.srChange")}</span>
-                </button>
-              ) : (
-                <span className="ix-tape-fact">{words}</span>
-              )}
-            </li>
-          );
-        })}
+              <span className="sr-only">, {tr(e.opens ? "record.srChange" : "record.srOpen")}</span>
+            </button>
+          </li>
+        ))}
       </ol>
     </section>
   );

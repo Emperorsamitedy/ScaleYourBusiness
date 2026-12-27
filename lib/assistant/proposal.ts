@@ -34,6 +34,8 @@ export async function proposeFromChat(args: {
   const { limits } = await ensureHardLimits(args.profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, args.kind);
   const summary = args.summary.length > 120 ? `${args.summary.slice(0, 117)}…` : args.summary;
+  // A yes is given to the whole request: what a title cuts is kept beside it.
+  const whole = summary === args.summary ? {} : { requested_change: args.summary };
   const proposal = await createProposal(
     {
       profile_id: args.profileId,
@@ -47,6 +49,7 @@ export async function proposeFromChat(args: {
             args.rationale ??
             "You asked for this in chat: written up as a proposal, because nothing runs on phrasing alone.",
           manual_limits: verdict.manual.map((l) => l.quote),
+          ...whole,
           ...(args.extra ?? {}),
         },
       },

@@ -20,6 +20,7 @@ import type { HardLimit } from "../../../../lib/proposals/hard-limits";
 import { HARD_LIMITS_KEY } from "../../../../lib/proposals/hard-limits";
 import { expireDueProposals } from "../../../../lib/proposals/service";
 import { requestLocale } from "../../../../lib/i18n/server";
+import { readableBy } from "../../../../lib/proposals/readable";
 import { proposalIn } from "../../../../lib/proposals/title-words";
 import { refusalFor, roleAllows, roleOf } from "../../../../lib/auth/roles";
 
@@ -71,7 +72,7 @@ export async function GET(
     ]);
     return NextResponse.json({
       // What ScaleX wrote is stored in English and said in the reader's language.
-      proposal: proposalIn(proposal, await requestLocale()),
+      proposal: proposalIn(readableBy(proposal, access), await requestLocale()),
       business,
       facts: evidence.facts,
       disagreements: evidence.disagreements,

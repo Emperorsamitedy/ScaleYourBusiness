@@ -32,11 +32,13 @@ import type {
   AnswerResponse,
   ChangeCard,
   IntakeState,
+  RecordFact,
   ReconcileResponse,
 } from "@/lib/intake/types";
 import "@/app/intake.css";
 import { AreaTiles } from "./AreaTiles";
 import { DoneCard } from "./DoneCard";
+import { FactCard } from "./FactCard";
 import { KeepAccess } from "./KeepAccess";
 import { ClosingLeftover } from "./LeftoverPanel";
 import { LiveReading, Readiness } from "./LiveReading";
@@ -143,8 +145,18 @@ export function IntakeStage({
   const [asked, setAsked] = useState(0);
   /** An answer opened from the tape to change (TASKS-TEDI 73); the question underneath stays as it is. */
   const [changing, setChanging] = useState<ChangeCard | null>(null);
+  /** A fact opened from the tape that has nothing to change here: read in its place (TASKS-TEDI 104). */
+  const [viewing, setViewing] = useState<RecordFact | null>(null);
+  /** The opened answer holds edits: another box asks for them to be saved or left first. */
+  const edited = useRef(false);
+  /** The same for the question underneath: a file question takes its place. */
+  const questionEdited = useRef(false);
+  /** The question on the screen: its half-typed answer outlives a state that asks it again. */
+  const asking = useRef<string | null>(null);
+  /** The newest press on the tape: an older one's late reply never takes its place. */
+  const pressed = useRef(0);
   const left = useStayingQuestion(
-    state === null ? null : (changing?.key ?? state.question?.id ?? "done"),
+    state === null ? null : (changing?.key ?? viewing?.key ?? state.question?.id ?? "done"),
     asked,
   );
   // Requests in flight — the masthead says "Saving…" only while one is.
@@ -228,8 +240,13 @@ export function IntakeStage({
 
   /** Take a new state; an area focus ends once the area has nothing left to ask. */
   const adopt = useCallback((next: IntakeState, focus: string | null): void => {
+    pressed.current += 1;
+    edited.current = false;
+    if ((next.question?.id ?? null) !== asking.current) questionEdited.current = false;
+    asking.current = next.question?.id ?? null;
     setState(next);
     setChanging(null);
+    setViewing(null);
     again.current = next.again?.since ?? null;
     const url = new URL(window.location.href);
     if (again.current) url.searchParams.set("again", again.current);
@@ -327,6 +344,10 @@ export function IntakeStage({
   /** Read a state with a preference: an area from the tiles, one question, or all that is open. */
   const steer = useCallback(
     async (wanted: Record<string, string>, focus: string | null): Promise<void> => {
+      const press = ++pressed.current;
+      const late = () => press !== pressed.current;
+      const typed = () => edited.current || questionEdited.current;
+      const before = typed();
       setServerError(null);
       begin();
       try {
@@ -335,15 +356,25 @@ export function IntakeStage({
           ...wanted,
         });
         const res = await fetch(`/api/intake?${query}`);
-        if (!res.ok) {
+        const next = res.ok ? ((await res.json()) as IntakeState) : null;
+        if (late()) return;
+        if (next === null) {
           setServerError(words.current.tr("error.open"));
           return;
         }
-        adopt((await res.json()) as IntakeState, focus);
+        // Typed in while this was on its way: that stays, and is answered first.
+        if (!before && typed()) {
+          setServerError(
+            words.current.tr(edited.current ? "stage.saveFirst" : "stage.answerFirst"),
+          );
+          setAsked((n) => n + 1);
+          return;
+        }
+        adopt(next, focus);
         if (wanted.ask) setAsked((n) => n + 1);
         setPhase("answering");
       } catch {
-        setServerError(words.current.tr("error.unreachable"));
+        if (!late()) setServerError(words.current.tr("error.unreachable"));
       } finally {
         end();
       }
@@ -356,7 +387,7 @@ export function IntakeStage({
   const giveBack = useRef<string | null>(null);
   useEffect(() => {
     const key = giveBack.current;
-    if (key === null || changing !== null || phase !== "answering") return;
+    if (key === null || changing !== null || viewing !== null || phase !== "answering") return;
     giveBack.current = null;
     // A saved fact is a new entry of the tape: the button pressed is no longer there.
     const to =
@@ -366,35 +397,91 @@ export function IntakeStage({
         ".ix-q:not([hidden]) :is(input, select, textarea, button)",
       );
     to?.focus({ preventScroll: true });
-  }, [changing, phase]);
+  }, [changing, viewing, phase]);
   const openFact = useCallback(
     async (key: string): Promise<void> => {
       if (phase !== "answering") return;
+      const press = ++pressed.current;
+      const late = () => press !== pressed.current;
+      const say = (message: string) => {
+        setServerError(message);
+        setAsked((n) => n + 1);
+      };
+      const unsaved = (): boolean => {
+        if (edited.current) say(words.current.tr("stage.saveFirst"));
+        return edited.current;
+      };
+      if (changing?.key === key || viewing?.key === key) {
+        setAsked((n) => n + 1);
+        return;
+      }
+      if (unsaved()) return;
+      const fact = state?.record.facts.find((f) => f.key === key);
+      if (fact && !fact.can_change) {
+        setChanging(null);
+        // Files are given on their own question; anything else here is only read.
+        if (fact.files && fact.question_id) {
+          setViewing(null);
+          if (questionEdited.current) say(words.current.tr("stage.answerFirst"));
+          else void steer({ ask: fact.question_id }, null);
+          return;
+        }
+        setServerError(null);
+        setViewing(fact);
+        setAsked((n) => n + 1);
+        return;
+      }
       opener.current = document.activeElement as HTMLElement | null;
       setServerError(null);
       begin();
       try {
         const res = await fetch(`/api/intake?${new URLSearchParams({ change: key })}`);
-        if (!res.ok) {
-          const payload = (await res.json().catch(() => null)) as ErrorPayload | null;
-          setServerError(refusal(payload, "error.open"));
+        const got = (await res.json().catch(() => null)) as ChangeCard | ErrorPayload | null;
+        if (late()) return;
+        if (!res.ok || got === null) {
+          say(refusal(got as ErrorPayload | null, "error.open"));
           return;
         }
-        setChanging((await res.json()) as ChangeCard);
+        // The open answer could still be typed in while this one was on its way.
+        if (unsaved()) return;
+        setViewing(null);
+        setChanging(got as ChangeCard);
         setAsked((n) => n + 1);
       } catch {
-        setServerError(words.current.tr("error.unreachable"));
+        if (!late()) say(words.current.tr("error.unreachable"));
       } finally {
         end();
       }
     },
-    [begin, end, phase, refusal],
+    [begin, changing, end, phase, refusal, state?.record.facts, steer, viewing],
   );
   const leaveChange = useCallback((): void => {
+    pressed.current += 1;
+    edited.current = false;
     setServerError(null);
     giveBack.current = changing?.key ?? null;
     setChanging(null);
   }, [changing?.key]);
+  const leaveFact = useCallback((): void => {
+    pressed.current += 1;
+    setServerError(null);
+    giveBack.current = viewing?.key ?? null;
+    setViewing(null);
+  }, [viewing?.key]);
+
+  // /intake?change=<fact key> opens that answer to change, as its box does
+  // ("Update balance" on /cash): an answered question can't be asked for.
+  const linked = useRef(false);
+  useEffect(() => {
+    if (linked.current || phase !== "answering" || state === null) return;
+    linked.current = true;
+    const url = new URL(window.location.href);
+    const key = url.searchParams.get("change");
+    if (key === null) return;
+    url.searchParams.delete("change");
+    window.history.replaceState(null, "", url);
+    void openFact(key);
+  }, [openFact, phase, state]);
 
   /** Save the answer opened from the tape, and go on from the question underneath. */
   const saveChange = useCallback(
@@ -697,9 +784,13 @@ export function IntakeStage({
               onEntityRows={(rows) => void saveChange({ rows })}
               onBack={() => undefined}
               onClearError={clearServerError}
+              onEdited={() => {
+                edited.current = true;
+              }}
             />
           )}
-          {!changing && state?.done && state.readout && (
+          {viewing && <FactCard key={viewing.key} fact={viewing} onClose={leaveFact} />}
+          {!changing && !viewing && state?.done && state.readout && (
             <DoneCard
               readout={state.readout}
               signedIn={signedIn}
@@ -716,16 +807,19 @@ export function IntakeStage({
               left={state?.again?.left ?? (activeArea ? leftInArea(activeArea) : 0)}
               previous={previous}
               leaving={phase === "leaving"}
-              idle={changing !== null}
+              idle={changing !== null || viewing !== null}
               serverError={serverError}
               onAnswer={handleAnswer}
               onEntityRows={handleEntityRows}
               onBack={(id) => void handleReopen(id, `went back to it from question ${question.id}`)}
               onClearError={clearServerError}
+              onEdited={() => {
+                questionEdited.current = true;
+              }}
               onFirstInput={handleFirstInput}
             />
           )}
-          {!changing && (state?.done || !question) && serverError && (
+          {!changing && (viewing || state?.done || !question) && serverError && (
             <p className="ix-err ix-err-desk" role="alert">
               {serverError}
             </p>
@@ -758,9 +852,8 @@ export function IntakeStage({
       {state && (
         <Tape
           facts={state.record.facts}
-          open={changing?.key ?? null}
-          // An open card may hold edits: it is saved or left first, never swapped away.
-          busy={phase !== "answering" || changing !== null}
+          open={changing?.key ?? viewing?.key ?? null}
+          busy={phase !== "answering"}
           onOpen={(key) => void openFact(key)}
         />
       )}

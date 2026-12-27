@@ -41,6 +41,9 @@ import { multiply } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
 import type { Words as RecipientWords } from "../i18n/recipient";
 import { exactMoney, isoDay } from "../stock/words";
+import { pricedLine } from "./priced";
+
+export { pricedLine };
 
 /** The proposal kind a purchase order carries (lib/proposals/hard-limits ORDER_KINDS). */
 export const PO_KIND = "purchase_order";
@@ -196,20 +199,6 @@ export function poLine(s: SuggestedLine, chosen: number | null): PoLine {
     line_total: priced && s.unit_cost ? multiply(s.unit_cost, quantity) : null,
     arithmetic,
   };
-}
-
-/**
- * Pure: the line's price as the order may show it — its unit price and line
- * total — or null: no price, or one with no fact or measure behind it (an
- * order stored before 2026-11-09, priced from an average). Every screen,
- * page, PDF and email reads prices through this.
- */
-export function pricedLine(
-  l: Pick<PoLine, "unit_cost" | "line_total"> & { price_source?: string | null },
-): { unit: Money; total: Money } | null {
-  if (!l.unit_cost || !l.line_total) return null;
-  if (typeof l.price_source !== "string" || l.price_source === "") return null;
-  return { unit: l.unit_cost, total: l.line_total };
 }
 
 /** Pure: the order's totals, one per currency, in the order the currencies first appear. */

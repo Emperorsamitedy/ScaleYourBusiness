@@ -330,7 +330,9 @@
       "recorded": "Recorded. {label}: {value}.",
       "recordedPlain": "Recorded.",
       "reopened": "Reopened. The question is back on the left.",
-      "changed": "Saved: {label}"
+      "changed": "Saved: {label}",
+      "saveFirst": "Save this answer or leave it as it is, then open the next one.",
+      "answerFirst": "Answer or skip this question first, then open the next one."
     },
     "done": {
       "title": "The interview is complete.",
@@ -507,7 +509,8 @@
       "whatChanged": "What changed?",
       "whatChangedExample": "e.g. the price went up in March",
       "change": "Change this answer",
-      "leave": "Leave it"
+      "leave": "Leave it",
+      "srOpen": "open it"
     },
     "fact": {
       "notKnown": "not known",
@@ -701,7 +704,14 @@
       "changed_since": "this answer was changed somewhere else in the meantime. Nothing was saved: go back and open it again to see what it says now"
     },
     "how": "How this works",
-    "why": "Why?"
+    "why": "Why?",
+    "factCard": {
+      "from": "From",
+      "on": "As of",
+      "close": "Close",
+      "sheet": "Open the fact sheet",
+      "connections": "Open connections"
+    }
   },
   "voice": {
     "speak": "Speak",
@@ -7992,7 +8002,15 @@
       "email": "Email",
       "postOn": "Post on {platform}",
       "notPosted": "not posted",
-      "posted": "posted {day} {clock}"
+      "posted": "posted {day} {clock}",
+      "reply": "Your reply",
+      "toPay": "To pay",
+      "deliverTo": "Deliver to",
+      "note": "Note",
+      "units": "{count, plural, one {{n} unit} other {{n} units}}",
+      "toConfirm": "price to be confirmed by the supplier",
+      "reference": "Reference",
+      "payOn": "Pay on"
     },
     "creates": {
       "campaign": "campaign",

@@ -69,6 +69,7 @@ import {
   nextAfterDecision,
   originWord,
   rangeAxis,
+  NOTHING_BEFORE,
   readsAsWords,
   reversibilityLabel,
   reviewStats,
@@ -79,6 +80,7 @@ import {
 } from "./queue-model";
 import "../../app/queue.css";
 import { useRole } from "../auth/RoleContext";
+import { ChangeList } from "./ChangeList";
 import { WaitingParts, useWaiting } from "./WaitingParts";
 import { inWaitingParts } from "./waiting-model";
 import { Fold } from "../sheet/Fold";
@@ -750,39 +752,9 @@ export function QueueScreen() {
     if (!lines) {
       return <p className="q-nolines">{t("change.none", { summary: p.action.summary })}</p>;
     }
-    if (compact) {
-      return (
-        <dl className="q-mlines">
-          {lines.map((l) =>
-            // Sentences (a page's wording) don't fit a right-aligned figure
-            // line: they stack, each side named, so before and after can't run together.
-            l.before.length + l.after.length > 48 ? (
-              <div key={l.line} className="q-mline q-mline-words">
-                <dt>
-                  {l.line}
-                  {l.sub && <span className="q-line-sub">{l.sub}</span>}
-                </dt>
-                <dd>
-                  <span className="q-mline-side">{t("change.before")}</span>
-                  <span className="q-before">{l.before}</span>
-                </dd>
-                <dd>
-                  <span className="q-mline-side">{t("change.after")}</span>
-                  <span className="q-after">{l.after}</span>
-                </dd>
-              </div>
-            ) : (
-              <div key={l.line} className="q-mline">
-                <dt>{l.line}</dt>
-                <dd className="fig">
-                  {l.before} <span aria-hidden="true">→</span>
-                  <span className="sr-only"> {t("change.becomes")} </span> {l.after}
-                </dd>
-              </div>
-            ),
-          )}
-        </dl>
-      );
+    // With nothing before any of them, a "Before" column would stand empty.
+    if (compact || lines.every((l) => l.before === NOTHING_BEFORE)) {
+      return <ChangeList lines={lines} />;
     }
     return (
       <table className="rt q-lines">
@@ -794,15 +766,15 @@ export function QueueScreen() {
           </tr>
         </thead>
         <tbody>
-          {lines.map((l) => (
-            <tr key={l.line}>
+          {lines.map((l, i) => (
+            <tr key={`${i}:${l.line}`}>
               <th scope="row">
                 {l.line}
                 {/* A page's address may break after a slash, never inside a word. */}
                 {l.sub && <span className="q-line-sub">{l.sub.replace(/\//g, "/\u200b")}</span>}
               </th>
               <td className={readsAsWords(l.before) ? "q-before q-words" : "q-before"}>
-                {l.before}
+                {l.before === NOTHING_BEFORE ? null : l.before}
               </td>
               <td className={readsAsWords(l.after) ? "q-after q-words" : "q-after"}>{l.after}</td>
             </tr>
@@ -897,9 +869,9 @@ export function QueueScreen() {
 
   /** The size of each wording change (up to three lines), drawn under the change table. */
   const sizeCharts = (p: Proposal) =>
-    (changeLines(p.action, undefined, qw) ?? []).slice(0, 3).map((l) => {
-      const c = wordChange(l.before, l.after);
-      return c ? <ChangeSize key={l.line} change={c} tr={tr} locale={locale} /> : null;
+    (changeLines(p.action, undefined, qw) ?? []).slice(0, 3).map((l, i) => {
+      const c = l.before === NOTHING_BEFORE ? null : wordChange(l.before, l.after);
+      return c ? <ChangeSize key={`${i}:${l.line}`} change={c} tr={tr} locale={locale} /> : null;
     });
   /** A site change's rollback limit, when the proposal carries the page's load. */
   const rollbackChart = (p: Proposal) => {

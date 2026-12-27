@@ -330,7 +330,9 @@
       "recorded": "Erfasst. {label}: {value}.",
       "recordedPlain": "Erfasst.",
       "reopened": "Wieder geöffnet. Die Frage steht wieder links.",
-      "changed": "Gespeichert: {label}"
+      "changed": "Gespeichert: {label}",
+      "saveFirst": "Speichern Sie diese Antwort oder lassen Sie sie so, und öffnen Sie dann die nächste.",
+      "answerFirst": "Beantworten oder überspringen Sie zuerst diese Frage, dann öffnen Sie die nächste."
     },
     "done": {
       "title": "Das Interview ist abgeschlossen.",
@@ -507,7 +509,8 @@
       "whatChanged": "Was hat sich geändert?",
       "whatChangedExample": "z. B. der Preis ist im März gestiegen",
       "change": "Diese Antwort ändern",
-      "leave": "So lassen"
+      "leave": "So lassen",
+      "srOpen": "öffnen"
     },
     "fact": {
       "notKnown": "unbekannt",
@@ -701,7 +704,14 @@
       "changed_since": "diese Antwort wurde inzwischen an anderer Stelle geändert. Es wurde nichts gespeichert: Gehen Sie zurück und öffnen Sie sie erneut, um den aktuellen Stand zu sehen"
     },
     "how": "So funktioniert es",
-    "why": "Warum?"
+    "why": "Warum?",
+    "factCard": {
+      "from": "Quelle",
+      "on": "Stand",
+      "close": "Schließen",
+      "sheet": "Faktenblatt öffnen",
+      "connections": "Verbindungen öffnen"
+    }
   },
   "voice": {
     "speak": "Sprechen",
@@ -7992,7 +8002,15 @@
       "email": "E-Mail",
       "postOn": "Beitrag auf {platform}",
       "notPosted": "nicht veröffentlicht",
-      "posted": "veröffentlicht {day}, {clock}"
+      "posted": "veröffentlicht {day}, {clock}",
+      "reply": "Ihre Antwort",
+      "toPay": "Zu zahlen",
+      "deliverTo": "Lieferung an",
+      "note": "Hinweis",
+      "units": "{count, plural, one {{n} Stück} other {{n} Stück}}",
+      "toConfirm": "Preis bestätigt der Lieferant",
+      "reference": "Verwendungszweck",
+      "payOn": "Zahlen am"
     },
     "creates": {
       "campaign": "Kampagne",

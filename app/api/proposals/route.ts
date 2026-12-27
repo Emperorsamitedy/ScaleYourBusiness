@@ -29,6 +29,7 @@ import {
   rejectProposal,
   requestChanges,
 } from "../../../lib/proposals/service";
+import { readableBy } from "../../../lib/proposals/readable";
 import { proposalIn } from "../../../lib/proposals/title-words";
 import { languageOf, refusalFor, requireRole, roleAllows, roleOf } from "../../../lib/auth/roles";
 import { trFor } from "../../../lib/i18n/server-tr";
@@ -63,7 +64,8 @@ function onError(error: unknown): NextResponse {
 }
 
 export async function GET(): Promise<NextResponse> {
-  const profileId = await resolveProfile();
+  const access = await resolveAccess();
+  const profileId = access?.profile_id ?? null;
   if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const queue = await proposalQueue(profileId);
@@ -75,7 +77,8 @@ export async function GET(): Promise<NextResponse> {
       requestLocale(),
     ]);
     // What ScaleX wrote is stored in English and said in the reader's language.
-    const said = (list: typeof queue.pending) => list.map((p) => proposalIn(p, locale));
+    const said = (list: typeof queue.pending) =>
+      list.map((p) => proposalIn(readableBy(p, access), locale));
     return NextResponse.json({
       pending: said(queue.pending),
       blocked: said(queue.blocked),

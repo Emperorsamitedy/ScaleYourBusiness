@@ -236,6 +236,8 @@ export interface RecordFact {
   ask?: string;
   /** Its question, or its row, opens with today's answer in it, to change (TASKS-TEDI 73). */
   can_change?: true;
+  /** Its answer is files: they are given, and taken back, on their own question. */
+  files?: true;
   /** A share of a hundred: the figure reads with its percent sign. */
   percent?: true;
   /** A list whose rows stay: it can't be taken back whole, so no change is offered. */

@@ -562,6 +562,36 @@ button.ix-tile:disabled {
   color: var(--sheet-ink-2);
 }
 
+.ix-fact-val {
+  margin: 14px 0 0;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ix-fact-from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+.ix-fact-from div {
+  display: flex;
+  gap: 8px;
+}
+.ix-fact-from dt {
+  color: var(--sheet-ink-2);
+}
+.ix-fact-from dd {
+  margin: 0;
+}
+/* a link beside the card's button: its words at the button's height */
+.ix-q-nav a.ix-navlink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .ix-prompt {
   margin: 0 0 18px;
   max-width: 30ch;
@@ -1265,7 +1295,8 @@ button.ix-tile:disabled {
   min-width: 0;
   margin: 0;
   gap: 8px;
-  padding: 4px;
+  /* The bar runs halfway between the boxes and the strip's foot (TASKS-TEDI 105). */
+  padding: 4px 4px 10px;
   list-style: none;
   overflow-x: auto;
   scrollbar-width: thin;

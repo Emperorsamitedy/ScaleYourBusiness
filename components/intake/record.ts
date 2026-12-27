@@ -369,6 +369,16 @@ export function sourceWord(
   }
 }
 
+/** Where a fact without an answer to change is kept: the account it is read from, or its line on the fact sheet. */
+export function factHome(fact: Pick<RecordFact, "key" | "source_kind">): {
+  href: string;
+  word: "connections" | "sheet";
+} {
+  return fact.source_kind === "connector"
+    ? { href: "/connections", word: "connections" }
+    : { href: `/profile?focus=${encodeURIComponent(`fact-${fact.key}`)}`, word: "sheet" };
+}
+
 /** Gap statuses the catalogue words; anything else prints as gapWord does. */
 const GAP_KEYS = new Set(["unknown", "skipped", "unasked", "not_applicable"]);
 
@@ -569,7 +579,7 @@ export interface TapeEntry {
   source: string;
   /** The fact it is. */
   key: string;
-  /** Pressing it opens its answer to change (RecordFact.can_change). */
+  /** Its answer opens to change (RecordFact.can_change); any other opens to read (FactCard). */
   opens: boolean;
 }
 

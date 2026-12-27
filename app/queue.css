@@ -1072,6 +1072,14 @@
   margin: 6px 0 0;
   text-align: left;
 }
+/* Something new has one side: it takes the whole width. */
+.q-mline-words .q-mline-new {
+  display: block;
+}
+/* The line breaks a reply, an address or a note is sent with. */
+.q-mline-words :is(.q-before, .q-after) {
+  white-space: pre-line;
+}
 .q-mline-side {
   padding-top: 2px;
   font-family: var(--f-mono);

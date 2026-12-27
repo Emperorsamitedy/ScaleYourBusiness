@@ -330,7 +330,9 @@
       "recorded": "已记录。{label}：{value}。",
       "recordedPlain": "已记录。",
       "reopened": "已重新打开。该问题回到了左侧。",
-      "changed": "已保存：{label}"
+      "changed": "已保存：{label}",
+      "saveFirst": "请先保存此回答或保持不变，再打开下一个。",
+      "answerFirst": "请先回答或跳过此问题，再打开下一个。"
     },
     "done": {
       "title": "访谈已完成。",
@@ -507,7 +509,8 @@
       "whatChanged": "有什么变化？",
       "whatChangedExample": "例如：三月份涨价了",
       "change": "修改此回答",
-      "leave": "保持不变"
+      "leave": "保持不变",
+      "srOpen": "打开"
     },
     "fact": {
       "notKnown": "不知道",
@@ -701,7 +704,14 @@
       "changed_since": "这个回答刚刚在别处被改过，本次没有保存。请返回并重新打开，查看现在的内容"
     },
     "how": "运作方式",
-    "why": "为什么？"
+    "why": "为什么？",
+    "factCard": {
+      "from": "来源",
+      "on": "日期",
+      "close": "关闭",
+      "sheet": "打开事实表",
+      "connections": "打开连接"
+    }
   },
   "voice": {
     "speak": "语音输入",
@@ -7992,7 +8002,15 @@
       "email": "邮件",
       "postOn": "在 {platform} 上发帖",
       "notPosted": "未发布",
-      "posted": "已于 {day} {clock} 发布"
+      "posted": "已于 {day} {clock} 发布",
+      "reply": "您的回复",
+      "toPay": "应付",
+      "deliverTo": "送货地址",
+      "note": "备注",
+      "units": "{count, plural, other {{n} 件}}",
+      "toConfirm": "价格待供应商确认",
+      "reference": "附言",
+      "payOn": "付款日期"
     },
     "creates": {
       "campaign": "营销活动",

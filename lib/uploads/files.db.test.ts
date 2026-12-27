@@ -14,7 +14,7 @@ import {
   uploadedFiles,
 } from "../../db/schema";
 import { loadBank } from "../bank/loader";
-import { bootstrapIntake, submitAnswer } from "../intake/service";
+import { bootstrapIntake, getIntakeState, submitAnswer } from "../intake/service";
 import { readCurrentField } from "../profile/field-store";
 import {
   REMOVED_LIMITS,
@@ -248,6 +248,20 @@ describe("the answer", () => {
       expect((await recorded())?.value).toEqual({ file_ids: [c.id] });
       await removeFile(mine.profile_id, c.id, store);
     }
+  });
+
+  it("opens again once answered, takes more files, and is never skipped over them (TASKS-TEDI 104)", async () => {
+    const opened = async (id: string) =>
+      (await getIntakeState(mine.account_id, mine.profile_id, id)).question?.id;
+    const a = await save(mine.profile_id, "a.pdf");
+    await answer({ kind: "value", wire: null });
+    expect(await opened("14.1")).toBe("14.1");
+    const b = await save(mine.profile_id, "b.pdf");
+    await answer({ kind: "value", wire: null });
+    expect((await recorded())?.value).toEqual({ file_ids: [a.id, b.id] });
+    await expect(answer({ kind: "skip" })).rejects.toMatchObject({ status: 409 });
+    expect((await recorded())?.status).toBe("answered");
+    for (const f of [a, b]) await removeFile(mine.profile_id, f.id, store);
   });
 
   it("a skip stays a skip when a file is removed later", async () => {

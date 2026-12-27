@@ -20,15 +20,8 @@ import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
 import { useTr } from "../sheet/useTr";
 import type { CardLimit, CardProposal } from "./card-model";
-import {
-  cardState,
-  gainLine,
-  limitLines,
-  readsAsWords,
-  splitSummary,
-  undoLine,
-  worstCase,
-} from "./card-model";
+import { cardState, gainLine, limitLines, splitSummary, undoLine, worstCase } from "./card-model";
+import { ChangeList } from "./ChangeList";
 import type { ReasonChip } from "./queue-model";
 import {
   REASON_CHIPS,
@@ -109,36 +102,7 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
       {lines && (
         <section className="q-msec">
           <h2 className="q-mlabel">{t("m.changes")}</h2>
-          <dl className="q-mlines">
-            {lines.map((l) =>
-              // A page's wording does not fit a right-aligned figure line: it
-              // stacks, each side named, as on the queue's own card.
-              readsAsWords(l) ? (
-                <div key={l.line} className="q-mline q-mline-words">
-                  <dt>
-                    {l.line}
-                    {l.sub && <span className="q-line-sub">{l.sub}</span>}
-                  </dt>
-                  <dd>
-                    <span className="q-mline-side">{t("change.before")}</span>
-                    <span className="q-before">{l.before}</span>
-                  </dd>
-                  <dd>
-                    <span className="q-mline-side">{t("change.after")}</span>
-                    <span className="q-after">{l.after}</span>
-                  </dd>
-                </div>
-              ) : (
-                <div key={l.line} className="q-mline">
-                  <dt>{l.line}</dt>
-                  <dd className="fig">
-                    {l.before} <span aria-hidden="true">→</span>
-                    <span className="sr-only"> {t("change.becomes")} </span> {l.after}
-                  </dd>
-                </div>
-              ),
-            )}
-          </dl>
+          <ChangeList lines={lines} />
         </section>
       )}
 

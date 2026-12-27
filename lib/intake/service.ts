@@ -674,6 +674,9 @@ function gapOf(view: RecordsView, key: string): "skipped" | "unknown" | null {
 const mayAnswer = (view: RecordsView, q: ApplicableQuestion): boolean =>
   !view.responded.has(q.writes_to) || gapOf(view, q.writes_to) === "unknown";
 
+/** Files are added to and taken away on their own question, however often it was answered. */
+const takesFiles = (q: ApplicableQuestion): boolean => (q.input as InputSpec).type === "file";
+
 /**
  * A list whose rows are what answers it (offers, suppliers, channels,
  * competitors) can't be taken back whole: the rows stay, so it would never be
@@ -887,7 +890,7 @@ export async function getIntakeState(
     rowField && !hasAnswer(rowField.status)
       ? { question: rowField.question, row: rowField.key }
       : preferId
-        ? whole(applicable.find((q) => q.id === preferId && mayAnswer(view, q)))
+        ? whole(applicable.find((q) => q.id === preferId && (mayAnswer(view, q) || takesFiles(q))))
         : undefined;
 
   // The person going back through what is open. The usual questions still
@@ -942,6 +945,7 @@ export async function getIntakeState(
   const listed = listFacts({
     rows: view.rows,
     canChange: (key) => changes.has(key),
+    fileKeys: new Set(applicable.filter(takesFiles).map((q) => q.writes_to)),
     questionIdByKey,
     liveRows: new Set(
       rowLists(applicable, view).flatMap((l) => l.ids.map((id) => `${l.prefix}.${id}`)),
@@ -1479,10 +1483,14 @@ export async function recordAnswer(
   // question reached through a gap link — skipped or "I don't know"
   // earlier, or after the interview finished — can actually be answered.
   // Answered questions still 409 here: changing an answer goes through reopen, with a
-  // reason, so the supersession trail says why.
+  // reason, so the supersession trail says why. Files are the exception: the
+  // saved ones are the answer, whatever the browser says (settleFiles).
   const question =
     selection.candidates.find((q) => q.id === questionId) ??
-    applicable.find((q) => q.id === questionId && mayAnswer(view, q));
+    applicable.find(
+      (q) =>
+        q.id === questionId && (mayAnswer(view, q) || (action.kind === "value" && takesFiles(q))),
+    );
   if (!question) {
     throw new IntakeError(`question ${questionId} is not currently askable`, 409, "not_askable");
   }

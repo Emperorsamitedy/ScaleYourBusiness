@@ -199,7 +199,7 @@ function HeadActions({ f }: { f: CashReady }) {
         </Link>
       )}
       {told && (
-        <Link className="cf-btn on-desk cf-first" href="/intake?ask=5.3e">
+        <Link className="cf-btn on-desk cf-first" href="/intake?change=costs.cash_available">
           {tr("updateBalance")}
         </Link>
       )}

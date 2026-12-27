@@ -330,7 +330,9 @@
       "recorded": "Rögzítve. {label}: {value}.",
       "recordedPlain": "Rögzítve.",
       "reopened": "Újranyitva. A kérdés ismét a bal oldalon van.",
-      "changed": "Elmentve: {label}"
+      "changed": "Elmentve: {label}",
+      "saveFirst": "Mentse el ezt a választ, vagy hagyja így, és utána nyissa meg a következőt.",
+      "answerFirst": "Előbb válaszoljon erre a kérdésre, vagy hagyja ki, és utána nyissa meg a következőt."
     },
     "done": {
       "title": "Az interjú befejeződött.",
@@ -507,7 +509,8 @@
       "whatChanged": "Mi változott?",
       "whatChangedExample": "pl. márciusban emelkedett az ár",
       "change": "A válasz módosítása",
-      "leave": "Hagyjuk"
+      "leave": "Hagyjuk",
+      "srOpen": "megnyitás"
     },
     "fact": {
       "notKnown": "nem ismert",
@@ -701,7 +704,14 @@
       "changed_since": "ezt a választ közben máshol módosították. Nem mentettem semmit: lépjen vissza, és nyissa meg újra, hogy lássa, mi szerepel most benne"
     },
     "how": "Hogyan működik",
-    "why": "Miért?"
+    "why": "Miért?",
+    "factCard": {
+      "from": "Forrás",
+      "on": "Dátum",
+      "close": "Bezárás",
+      "sheet": "Ténylap megnyitása",
+      "connections": "Összekapcsolt fiókok megnyitása"
+    }
   },
   "voice": {
     "speak": "Diktálás",
@@ -7992,7 +8002,15 @@
       "email": "E-mail",
       "postOn": "Bejegyzés itt: {platform}",
       "notPosted": "nincs közzétéve",
-      "posted": "közzétéve: {day} {clock}"
+      "posted": "közzétéve: {day} {clock}",
+      "reply": "Az Ön válasza",
+      "toPay": "Fizetendő",
+      "deliverTo": "Szállítási cím",
+      "note": "Megjegyzés",
+      "units": "{count, plural, one {{n} db} other {{n} db}}",
+      "toConfirm": "az árat a beszállító erősíti meg",
+      "reference": "Közlemény",
+      "payOn": "Fizetés napja"
     },
     "creates": {
       "campaign": "kampány",
