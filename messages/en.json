@@ -623,8 +623,8 @@
           "what_they_sell": "what they sell",
           "price_points": "typical prices",
           "delivery_promise": "delivery promise",
-          "why_customers_choose_them": "why customers choose them",
-          "why_customers_choose_us": "why customers choose you"
+          "why_customers_choose_them": "why people choose them",
+          "why_customers_choose_us": "why people choose you"
         },
         "operations": {
           "staff": "people and roles",
@@ -650,7 +650,7 @@
         "goals": {
           "list": "goals",
           "horizon": "by when",
-          "area": "part of the business",
+          "area": "area",
           "statement": "what you want",
           "target_value": "target"
         }
@@ -3844,7 +3844,7 @@
     },
     "notFound": {
       "title": "Page not found",
-      "body": "This address doesn’t lead anywhere. It may have been mistyped, or the page may have moved.",
+      "body": "There’s no page at this address. It may have been mistyped, or the page may have moved.",
       "home": "Go to the front page"
     }
   },

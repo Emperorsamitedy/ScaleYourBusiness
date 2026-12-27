@@ -607,7 +607,7 @@
         "channels": {
           "list": "销售渠道",
           "monthly_sales": "每月销量",
-          "revenue_monthly": "每月收入",
+          "revenue_monthly": "每月营收",
           "cost_monthly": "每月费用",
           "monthly_leads": "每月感兴趣人数",
           "conversion_rate": "购买比例",

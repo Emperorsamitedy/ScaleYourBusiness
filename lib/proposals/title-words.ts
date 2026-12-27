@@ -219,7 +219,8 @@ const WAY_BACK: ReadonlySet<string> = new Set(["if_you_change_your_mind"]);
 
 interface Said {
   module?: string;
-  action: { summary: string; detail?: unknown };
+  /** Stored as JSON, so read as anything; one with no title is left as it is. */
+  action: unknown;
   scenario?: unknown;
   reversibility?: unknown;
 }
@@ -231,17 +232,20 @@ interface Said {
  * said here is ever written back.
  */
 export function proposalIn<P extends Said>(proposal: P, locale: AppLocale): P {
-  const { action } = proposal;
-  const said = {
-    ...proposal,
-    action: { ...action, summary: titleIn(action, locale) ?? action.summary },
-  };
+  const action = record(proposal.action);
+  const title = titleIn(action, locale);
+  if (title === null) return proposal;
+  const read = { ...action, summary: title };
+  const said = { ...proposal, action: read as P["action"] };
   if (locale === "en" || proposal.module !== "site") return said;
   const tr = words(locale, "siteWords");
   const say = (line: string) => siteLines.say(line, tr, locale);
   const { rationale } = record(action.detail);
   if (typeof rationale === "string") {
-    said.action.detail = { ...record(action.detail), rationale: say(rationale) };
+    said.action = {
+      ...read,
+      detail: { ...record(action.detail), rationale: say(rationale) },
+    } as P["action"];
   }
   said.scenario = sayNamed(proposal.scenario, CASE_LINES, say) as P["scenario"];
   said.reversibility = sayNamed(proposal.reversibility, WAY_BACK, say) as P["reversibility"];

@@ -260,7 +260,7 @@ describe("a margin the owner gave in money", () => {
 
   it("is replaced by a percentage given later, and kept in the history", async () => {
     const k = keys();
-    await changeRows(a, p, k.percent, [{ id: lamp, name: "Lamp", margin_stated: 70 }]);
+    await changeRows(a, p, k.price, [{ id: lamp, name: "Lamp", margin_stated: 70 }]);
     expect(await readCurrentField(p, k.percent)).toMatchObject({ status: "answered", value: 70 });
     expect((await readCurrentField(p, k.amount))?.status).toBe("not_applicable");
     expect(await history(k.amount)).toHaveLength(2);

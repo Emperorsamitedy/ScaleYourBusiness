@@ -341,6 +341,11 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   ...L3D_GLOSSARY_EXCEPTIONS,
   // L-4c's (team, site, customers, content, support, connections).
   ...L4C_GLOSSARY_EXCEPTIONS,
+  // A business idea is a "Geschäftsidee" in German, never a company's idea.
+  "ideas.title": {
+    terms: ["business"],
+    reason: "a business idea, not a business that exists",
+  },
   // TASKS-TEDI 59: the margin as an amount of money, which Chinese calls 利润, not the 利润率 (a rate).
   "factsheet.plain.marginAmount": {
     terms: ["margin"],
