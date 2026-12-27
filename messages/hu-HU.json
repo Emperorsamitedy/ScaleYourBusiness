@@ -6122,7 +6122,7 @@
       "goal": "Cél: {goal}",
       "goalUnknown": "egy Ön által kitűzött cél",
       "fact": "A profiljából: {fact}",
-      "unnamed": "egy adat"
+      "unnamed": "egy tény"
     },
     "withdraw": {
       "confirm": "Visszavonja? Ez törli a bejegyzést innen: {platform}. A nyilvántartásban itt marad; a bejegyzés nem állítható vissza.",
@@ -6677,7 +6677,7 @@
       },
       "why": {
         "country": "Nem tudom, melyik országban van a vállalkozás, és a Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Adja meg az országát a ténylapon, és utánanézek.",
-        "outside": "A Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi üzleti hirdetéseket mutatja. Máshol csak a politikai és közéleti hirdetéseket, ezért a szakmájáról nincs mit beolvasnom.",
+        "outside": "A Meta Hirdetéstára csak az EU-ban vagy az Egyesült Királyságban megjelent hétköznapi vállalkozások hirdetéseit mutatja. Máshol csak a politikai és közéleti hirdetéseket, ezért a szakmájáról nincs mit beolvasnom.",
         "nothing": "Még nincs mire keresnem: írjon be egy szót, amelyet a szakmája hirdetései használnának, vagy adjon meg egy versenytársat.",
         "cooldown": "Az elmúlt egy napban már beolvastam Önnek a Hirdetéstárat; új beolvasás naponta egyszer lehetséges.",
         "running": "Ennek a vállalkozásnak a Hirdetéstár-beolvasása már folyamatban van.",
@@ -6685,8 +6685,8 @@
         "unreachable": "A Meta Hirdetéstárát nem sikerült elérni",
         "busy": "A Meta Hirdetéstára túlterhelt vagy nem érhető el. Próbálja újra később",
         "refused": "A Meta Hirdetéstára elutasította a keresést (állapotkód: {status})",
-        "tokenOld": "A Meta nem fogadta el a Hirdetéstár hozzáférési kulcsát. Lehet, hogy lejárt: hozzon létre újat",
-        "tokenRefused": "A Meta elutasította a Hirdetéstár hozzáférési kulcsát. A hozzá tartozó fióknak igazolnia kell a személyazonosságát a Metánál",
+        "accessOld": "A Meta nem fogadta el a Hirdetéstár hozzáférési kulcsát. Lehet, hogy lejárt: hozzon létre újat",
+        "accessRefused": "A Meta elutasította a Hirdetéstár hozzáférési kulcsát. A hozzá tartozó fióknak igazolnia kell a személyazonosságát a Metánál",
         "used": "a beolvasásra jutó {count} kérés elfogyott"
       }
     },

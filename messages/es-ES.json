@@ -6685,8 +6685,8 @@
         "unreachable": "No se pudo acceder a la Biblioteca de anuncios de Meta",
         "busy": "La Biblioteca de anuncios de Meta está saturada o no disponible. Inténtelo más tarde",
         "refused": "La Biblioteca de anuncios de Meta rechazó la búsqueda (estado {status})",
-        "tokenOld": "Meta no aceptó la clave de acceso a la Biblioteca de anuncios. Puede que haya caducado: cree una nueva",
-        "tokenRefused": "Meta rechazó la clave de acceso a la Biblioteca de anuncios. La cuenta a la que pertenece debe haber confirmado su identidad en Meta",
+        "accessOld": "Meta no aceptó la clave de acceso a la Biblioteca de anuncios. Puede que haya caducado: cree una nueva",
+        "accessRefused": "Meta rechazó la clave de acceso a la Biblioteca de anuncios. La cuenta a la que pertenece debe haber confirmado su identidad en Meta",
         "used": "se han agotado las {count} consultas de esta lectura"
       }
     },

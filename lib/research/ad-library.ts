@@ -447,13 +447,13 @@ export function createAdLibraryClient(options: AdLibraryClientOptions): AdLibrar
       if (code !== null && AUTH_CODES.has(code)) {
         throw new AdLibraryError(
           "token",
-          "Meta didn't accept the Ad Library token. It may have expired: make a new one",
+          "Meta didn't accept ScaleX's access to the Ad Library. It may have expired: make a new one",
         );
       }
       if (code !== null && PERMISSION_CODES.has(code)) {
         throw new AdLibraryError(
           "token",
-          "Meta refused the Ad Library token. The account behind it must have confirmed its identity with Meta",
+          "Meta refused ScaleX's access to the Ad Library. The account behind it must have confirmed its identity with Meta",
         );
       }
       const retryable =
