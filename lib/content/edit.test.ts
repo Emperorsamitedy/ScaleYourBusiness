@@ -11,7 +11,15 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 import { path as ffprobePath } from "ffprobe-static";
-import { EditError, editClip, ffmpegAvailable, makeTestClip, musicManifest, probe } from "./edit";
+import {
+  EditError,
+  canDraw,
+  editClip,
+  ffmpegAvailable,
+  makeTestClip,
+  musicManifest,
+  probe,
+} from "./edit";
 
 const run = promisify(execFile);
 const TMP = path.join(process.cwd(), ".data", "test-renders");
@@ -132,13 +140,31 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
     expect(rows.at(-1)!).toBeLessThan(192 / 3);
   }, 120_000);
 
-  it("D110: breaks a Chinese line, which has no spaces, instead of cutting its ends off", async () => {
-    const { rows, columns } = letters(await lined("zh", "有人比你先来过这里，猜猜是谁？"));
-    expect(columns.length).toBeGreaterThan(20);
-    expect(columns[0]!).toBeGreaterThan(4);
-    expect(columns.at(-1)!).toBeLessThan(108 - 5);
-    expect(rows.at(-1)!).toBeLessThan(192 / 3);
-  }, 120_000);
+  it("D110: a Chinese line needs a Chinese font on the server; other languages never do", () => {
+    const latin = ["truetype/dejavu/DejaVuSans-Bold.ttf"];
+    expect(canDraw("有人比你先来过这里", latin)).toBe(false);
+    expect(canDraw("有人比你先来过这里", [])).toBe(false);
+    expect(canDraw("有人比你先来过这里", ["opentype/noto/NotoSansCJK-Bold.ttc"])).toBe(true);
+    expect(canDraw("有人比你先来过这里", null)).toBe(true);
+    expect(canDraw("Valaki járt itt Ön előtt", latin)).toBe(true);
+  });
+
+  const zh = "有人比你先来过这里，猜猜是谁？";
+  it.skipIf(canDraw(zh))("D110: says so instead of a blank strip where there is none", async () => {
+    await expect(lined("no-font", zh)).rejects.toThrow(/Chinese words can't be written/);
+  });
+
+  it.skipIf(!canDraw(zh))(
+    "D110: breaks a Chinese line instead of cutting its ends off",
+    async () => {
+      const { rows, columns } = letters(await lined("zh", zh));
+      expect(columns.length).toBeGreaterThan(20);
+      expect(columns[0]!).toBeGreaterThan(4);
+      expect(columns.at(-1)!).toBeLessThan(108 - 5);
+      expect(rows.at(-1)!).toBeLessThan(192 / 3);
+    },
+    120_000,
+  );
 
   it("square crop frames 1080×1080", async () => {
     const input = path.join(TMP, "input2.mp4");

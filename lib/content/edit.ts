@@ -20,7 +20,7 @@
 // render. There is no parameter to remove it.
 
 import { execFile } from "node:child_process";
-import { existsSync, promises as fs } from "node:fs";
+import { existsSync, promises as fs, readdirSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import ffmpegPath from "ffmpeg-static";
@@ -51,6 +51,29 @@ export function ffmpegAvailable(): boolean {
 function bin(): string {
   if (!ffmpegAvailable()) throw new EditError("ffmpeg is not available in this environment", 503);
   return ffmpegPath as string;
+}
+
+/** Folders a Linux server keeps its fonts in. Windows and macOS always bring a Chinese one. */
+const FONT_FOLDERS = ["/usr/share/fonts", "/usr/local/share/fonts"];
+const CHINESE_FONT = /cjk|sourcehan|notos(ans|erif)(sc|tc|hk)|wqy|fallback|uming|ukai/i;
+
+/**
+ * Can this server draw the line? Without a Chinese font the renderer draws
+ * nothing for Chinese letters and reports no error, so the video would leave
+ * with an empty strip; then the cut stops and says why. Pure over `fonts`.
+ */
+export function canDraw(text: string, fonts: readonly string[] | null = serverFonts()): boolean {
+  return (
+    fonts === null || !/\p{Script=Han}/u.test(text) || fonts.some((name) => CHINESE_FONT.test(name))
+  );
+}
+
+/** The font files here; null where the system brings its own. */
+export function serverFonts(): string[] | null {
+  if (process.platform !== "linux") return null;
+  return FONT_FOLDERS.flatMap((dir) =>
+    existsSync(dir) ? readdirSync(dir, { recursive: true }).map(String) : [],
+  );
 }
 
 /* ── the licensed-music registry ── */
@@ -216,6 +239,11 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   const started = Date.now();
 
   const musicPath = args.music_track_id ? await licensedTrack(args.music_track_id) : null;
+  if (args.caption && !canDraw(args.caption))
+    throw new EditError(
+      "Chinese words can't be written onto a video on this server yet. Clear the on-screen line and cut again; your clips are safe.",
+      422,
+    );
   const line = args.caption ? layCaption(args.caption, { w, h }) : null;
   const srtPath = line ? await writeCaptionFile(args.output, line.text) : null;
 
