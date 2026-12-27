@@ -247,8 +247,8 @@ describe("a margin the owner gave in money", () => {
     ] as const) {
       await reprice(wire);
       const gone = await readCurrentField(p, k.percent);
-      expect(gone, why).toMatchObject({ status: "unknown", value: null });
-      expect(gone?.note, why).toContain(why);
+      expect(gone, why).toMatchObject({ status: "unasked", value: null });
+      expect(gone?.note, why).toContain("no longer gives this margin");
       await reprice(money(120));
       expect(await readCurrentField(p, k.percent), why).toMatchObject({
         status: "inferred",

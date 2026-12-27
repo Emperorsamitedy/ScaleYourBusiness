@@ -51,7 +51,7 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { writeField } from "../profile/field-store";
-import { rowsStillNamed } from "../profile/named-rows";
+import { rowsOfList, rowsStillNamed } from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
   competitorLookUpStates,
@@ -141,6 +141,7 @@ export type IntakeErrorCode =
   | "needs_answer"
   | "reason_needed"
   | "not_askable"
+  | "changed_since"
   | "no_answer_to_reopen"
   | "rows_range"
   | "not_entity"
@@ -1323,6 +1324,33 @@ export async function followCountry(
 }
 
 /** Record an answer (typed value, explicit unknown, or skip) and advance. */
+/** Rows taken off a list: nothing they said counts, and all of it stays in history (rule 3). */
+export async function takeRowsOff(
+  profileId: string,
+  view: RecordsView,
+  writesTo: string,
+  ids: readonly string[],
+): Promise<void> {
+  const rows = ids.map((id) => `${writesTo.split(".")[0]}.${id}.`);
+  for (const r of view.rows) {
+    if (r.status === "not_applicable" || !rows.some((p) => r.field_key.startsWith(p))) continue;
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      profileId,
+      createField<unknown>({
+        id: fieldId(r.field_key),
+        value: null,
+        status: "not_applicable",
+        confidence: GAP_CONFIDENCE,
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+        note: "taken off the list by the owner",
+      }),
+    );
+  }
+}
+
 export async function submitAnswer(
   accountId: string,
   profileId: string,
@@ -1498,6 +1526,16 @@ export async function recordAnswer(
     }),
     derived ? { actor: "owner" } : {},
   );
+
+  // Nothing is on the list: rows an earlier answer named don't come back if this one changes.
+  if (action.kind === "none") {
+    await takeRowsOff(
+      profileId,
+      view,
+      question.writes_to,
+      rowsOfList(question.writes_to, view.entities),
+    );
+  }
 
   if (question.writes_to === "legal.country" && status === "answered") {
     await followCountry(accountId, value, currency);

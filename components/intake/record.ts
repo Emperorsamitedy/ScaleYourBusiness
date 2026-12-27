@@ -30,7 +30,7 @@ import type { AppLocale } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
 import { STEP_HREF } from "@/lib/journey/stage";
 import type { Tr } from "./words";
-import { EN_TR } from "./words";
+import { EN_TR, tapeNameKey } from "./words";
 
 /* ── areas ── */
 
@@ -568,16 +568,35 @@ export interface TapeEntry {
   opens: boolean;
 }
 
-/** Longest name the tape prints: in most languages a fact is named by its question. */
+/** Longest name the tape prints: outside English a fact without a short name is named by its question. */
 export const TAPE_LABEL_MAX = 60;
 
-/** A fact's name in the tape: the value follows it, so no "(%)" and, on a row's own name, no row. */
-function tapeLabel(fact: RecordFact, value: string): string {
+/** A name cut to fit, after a whole word where the language puts spaces between them. */
+function shortened(text: string): string {
+  if (text.length <= TAPE_LABEL_MAX) return text;
+  const cut = text.slice(0, TAPE_LABEL_MAX);
+  const space = cut.lastIndexOf(" ");
+  const kept = space > TAPE_LABEL_MAX / 2 ? cut.slice(0, space) : cut.slice(0, -1);
+  return `${kept.replace(/[\s,;:·]+$/, "")}…`;
+}
+
+/**
+ * A fact's name in the tape: the short one of messages/ (intake.tape.name)
+ * where there is one. The value follows it, so no "(%)" and, on a row's own
+ * name, no row.
+ */
+function tapeLabel(fact: RecordFact, value: string, tr: Tr): string {
   const row = fact.entity === null ? "" : `${fact.entity} · `;
+  const named = tapeNameKey(fact.key);
+  const isRow = fact.field !== fact.key;
+  // A row without a name keeps the label, which says what kind of row it is.
+  if (named !== null && (row !== "" || !isRow)) {
+    return shortened(row === "" ? cap(tr(named)) : `${row}${tr(named)}`);
+  }
   const full = factLabel(fact);
   const own = row !== "" && fact.entity === value && full.startsWith(row);
   const text = (own ? cap(full.slice(row.length)) : full).replace(/\s*[(（]%[)）]\s*$/, "");
-  return text.length > TAPE_LABEL_MAX ? `${text.slice(0, TAPE_LABEL_MAX - 1).trimEnd()}…` : text;
+  return shortened(text);
 }
 
 /** The tape: the listed facts, newest first, as "HH:MM label value · source". */
@@ -593,7 +612,7 @@ export function tapeEntries(
       id: `${f.key}@${f.recorded_at}`,
       key: f.key,
       stamp: tapeStamp(f.recorded_at, now, locale),
-      label: tapeLabel(f, value),
+      label: tapeLabel(f, value, tr),
       value,
       source: sourceWord(f, tr),
       opens: f.can_change === true,

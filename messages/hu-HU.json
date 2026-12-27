@@ -380,7 +380,9 @@
       "suggest": "Javasoljon egyet",
       "suggesting": "Írok egyet…",
       "suggested": "Abból írtam, amit eddig elmondott. Ha igaz, nyomja meg a „Tovább” gombot, vagy írja át.",
-      "noSuggestion": "Abból, amit tudok, nem sikerült jó mondatot írnom. Írjon sajátot, vagy válassza a „Nem vagyok biztos benne” lehetőséget."
+      "noSuggestion": "Abból, amit tudok, nem sikerült jó mondatot írnom. Írjon sajátot, vagy válassza a „Nem vagyok biztos benne” lehetőséget.",
+      "suggestedSave": "Abból írtam, amit eddig elmondott. Ha igaz, nyomja meg a „Mentés” gombot, vagy írja át.",
+      "emptyKeep": "Válaszoljon, vagy a visszalépéshez válassza a „Maradjon így” lehetőséget."
     },
     "files": {
       "choose": "Fájlok kiválasztása",
@@ -476,7 +478,8 @@
       "needsDay": "Írja be a napot is, például így: „{example}”.",
       "notDate": "Nem tudom megállapítani, melyik dátum ez. Írja be például így: „{example}”.",
       "unread": "Az egyik sorban van valami, amit még nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Tovább gombot.",
-      "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán."
+      "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán.",
+      "unreadSave": "Az egyik sorban van valami, amit még nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Mentés gombot."
     },
     "entity": {
       "choose": "{prompt}…",
@@ -578,7 +581,80 @@
       "fix": "Az egyik módosítása"
     },
     "tape": {
-      "label": "A szalag: rögzített tények, legújabb elöl"
+      "label": "A szalag: rögzített tények, legújabb elöl",
+      "name": {
+        "offers": {
+          "list": "Termékek és szolgáltatások",
+          "kind": "Típus",
+          "price_model": "Fizetés módja",
+          "cost_to_deliver": "Egy darab költsége",
+          "volume_period": "Havi eladott mennyiség",
+          "purchase_type": "Egyszeri vagy ismétlődő vásárlás",
+          "lifecycle": "Most kapható",
+          "main_customer_segment": "Fő vásárlók",
+          "problems": "Gondok"
+        },
+        "suppliers": {
+          "list": "Beszállítók",
+          "supplies_offers": "Szállított termékek",
+          "moq": "Legkisebb rendelés",
+          "lead_time_days": "Szállítási idő napokban",
+          "payment_terms": "Fizetési határidő",
+          "reliability_issues": "Megbízhatósági gondok",
+          "has_alternative": "Van másik beszállító",
+          "import_duties_apply": "Importvám"
+        },
+        "channels": {
+          "list": "Értékesítési csatornák",
+          "monthly_sales": "Havi eladások",
+          "revenue_monthly": "Havi árbevétel",
+          "cost_monthly": "Havi költség",
+          "monthly_leads": "Havi érdeklődők",
+          "conversion_rate": "Vásárlóvá válók aránya",
+          "effort_level": "Ráfordított munka",
+          "customer_quality": "Ügyfelek minősége",
+          "trend": "Növekszik vagy csökken"
+        },
+        "competitors": {
+          "list": "Versenytársak",
+          "url": "Weboldal",
+          "listing_url": "Foglalási vagy hirdetési oldal",
+          "price_pages": "Árakat mutató oldalak",
+          "what_they_sell": "Mit árulnak",
+          "price_points": "Szokásos árak",
+          "delivery_promise": "Szállítási ígéret",
+          "why_customers_choose_them": "Miért őket választják",
+          "why_customers_choose_us": "Miért Önt választják"
+        },
+        "operations": {
+          "staff": "Munkatársak és feladatok",
+          "engagement": "Foglalkoztatás módja",
+          "cost_monthly": "Havi költség",
+          "replaceability": "Mennyire pótolható"
+        },
+        "costs": {
+          "fixed_monthly": "Havi állandó költségek",
+          "variable": "Eladásonkénti költségek",
+          "category": "Mire megy",
+          "label": "Saját elnevezés",
+          "cadence": "Milyen gyakran",
+          "share_of_sale": "Eladásonkénti rész"
+        },
+        "customers": {
+          "segments": "Ügyfélcsoportok",
+          "who_they_are": "Kik ők",
+          "what_they_buy": "Mit vesznek",
+          "purchase_frequency": "Milyen gyakran vásárolnak",
+          "acquisition_source": "Honnan jönnek"
+        },
+        "goals": {
+          "list": "Célok",
+          "horizon": "Határidő",
+          "area": "Terület",
+          "statement": "Mit szeretne elérni",
+          "target_value": "Célérték"
+        }
+      }
     },
     "keep": {
       "placeholder": "on@vallalkozasa.hu",
@@ -623,7 +699,8 @@
       "unknown_field": "ebben a listában nincs „{field}” nevű mező",
       "finding_not_open": "ez már rendezve van",
       "invalid": "ezt a választ nem sikerült rögzíteni",
-      "measured": "ezt a számot a(z) {provider} frissíti, ezért itt nem módosítható"
+      "measured": "ezt a számot a(z) {provider} frissíti, ezért itt nem módosítható",
+      "changed_since": "ezt a választ közben máshol módosították. Nem mentettem semmit: lépjen vissza, és nyissa meg újra, hogy lássa, mi szerepel most benne"
     },
     "how": "Hogyan működik",
     "why": "Miért?"

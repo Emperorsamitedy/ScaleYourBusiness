@@ -164,6 +164,21 @@ export function clearedCell(had: boolean, typed: unknown): unknown {
   return had ? gapCell("skipped") : undefined;
 }
 
+/**
+ * Pure: what a cell of a row on file sends: undefined when its box says what it
+ * said when it was opened, so nobody's newer value is written over and an
+ * estimate stays one; null while a figure in it isn't settled.
+ */
+export function storedCell(f: EntityField, row: Cells, had: Cells, locale: AppLocale): unknown {
+  const raw = row[f.key];
+  const said = (r: Cells) => JSON.stringify([r[f.key], isFigure(f) ? currencyOf(r, f.key) : null]);
+  if (raw === undefined || said(row) === said(had)) return undefined;
+  const wire = isFigure(f) ? figureWire(f, row, locale) : wireOf(f, raw);
+  return wire === undefined || (typeof wire === "string" && wire.trim() === "")
+    ? clearedCell(f.key in had, raw)
+    : wire;
+}
+
 interface SubFieldProps {
   questionId: string;
   field: EntityField;
@@ -427,12 +442,19 @@ export function EntityListControl({
 
   useEffect(() => {
     const box = firstInput.current;
+    // Its prompt is on top of the card; a field pressed further down is brought into view.
     const pressed = start?.field
       ? box?.querySelector(`[data-field="${start.field}"]`)?.closest(".ix-sub-ask")
       : box;
     pressed
       ?.querySelector<HTMLElement>(start ? "input, select, button.ix-chip" : "input")
       ?.focus({ preventScroll: true });
+    if (!start?.field || !pressed) return;
+    // After the stage has placed the card (IntakeStage useStayingQuestion).
+    const later = window.setTimeout(() =>
+      pressed.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    return () => window.clearTimeout(later);
   }, []);
 
   const report = (nextRows: Cells[]): void => {
@@ -455,15 +477,9 @@ export function EntityListControl({
         const raw = r[f.key];
         if (raw === undefined) continue;
         if (had) {
-          const wire = isFigure(f) ? figureWire(f, r, locale) : wireOf(f, raw);
-          if (wire === null) unread = true;
-          else {
-            const cell =
-              wire === undefined || (typeof wire === "string" && wire.trim() === "")
-                ? clearedCell(f.key in had, raw)
-                : wire;
-            if (cell !== undefined) out[f.key] = cell;
-          }
+          const cell = storedCell(f, r, had, locale);
+          if (cell === null) unread = true;
+          else if (cell !== undefined) out[f.key] = cell;
           continue;
         }
         if (isFigure(f)) {

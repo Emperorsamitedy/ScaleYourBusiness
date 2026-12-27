@@ -263,7 +263,12 @@ export function QuestionCard({
     [leaving, onAnswer],
   );
 
-  const emptyMessage = question.allow_unknown ? t("emptyUnknown") : t("emptySkip");
+  // An answer opened to change has "Save" and "Leave it as it is": the messages name those.
+  const emptyMessage = question.allow_unknown
+    ? t("emptyUnknown")
+    : onKeep
+      ? t("emptyKeep")
+      : t("emptySkip");
 
   /** Typed words the box couldn't read: "not sure" is that answer; the rest is read and put back. */
   const readWords = async (change: ControlChange, raw: string): Promise<void> => {
@@ -313,7 +318,7 @@ export function QuestionCard({
         return;
       }
       if (entityUnread) {
-        setLocalError(tr("typed.unread"));
+        setLocalError(tr(onKeep ? "typed.unreadSave" : "typed.unread"));
         return;
       }
       if (siteTicked > 0) {
@@ -486,7 +491,7 @@ export function QuestionCard({
                     ? t("suggesting")
                     : suggestion.none
                       ? t("noSuggestion")
-                      : kept && t("suggested")}
+                      : kept && t(onKeep ? "suggestedSave" : "suggested")}
                 </span>
               </p>
             )}

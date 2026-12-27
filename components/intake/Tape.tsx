@@ -52,6 +52,7 @@ export function Tape({
                 <button
                   type="button"
                   className="ix-tape-fact"
+                  data-fact={e.key}
                   aria-pressed={open === e.key}
                   disabled={busy}
                   onClick={() => onOpen(e.key)}
