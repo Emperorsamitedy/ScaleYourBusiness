@@ -61,6 +61,8 @@ describe("factWords", () => {
       const name = trFor(l, "factsheet.plain")("marginAmount");
       expect(fw.field("offers", "margin_amount_stated"), l).toBe(name);
       expect(fw.label(`offers.${ID}.margin_amount_stated`, "Bögre"), l).toBe(`Bögre · ${name}`);
+      const margin = trFor(l, "factsheet.plain")("margin");
+      expect(fw.label(`offers.${ID}.margin_stated`, "Bögre"), l).toBe(`Bögre · ${margin}`);
     }
     // Only a product has it, and a field nobody named stays unnamed.
     expect(DE.field("suppliers", "margin_amount_stated")).toBeNull();

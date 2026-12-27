@@ -1303,6 +1303,7 @@
         "unknown": "<b>{unknown}</b> 个问题您尚不知道答案",
         "open": "还需回答 <b>{open}</b> 个"
       },
+      "margin": "利润率",
       "marginAmount": "您填写的每笔销售利润"
     },
     "fill": {

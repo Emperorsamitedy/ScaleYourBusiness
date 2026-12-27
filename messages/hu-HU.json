@@ -1303,6 +1303,7 @@
         "unknown": "<b>{unknown}</b> kérdésre még nem tudja a választ",
         "open": "<b>{open}</b> még hiányzik"
       },
+      "margin": "Árrés",
       "marginAmount": "Árrés eladásonként, ahogy megadta"
     },
     "fill": {

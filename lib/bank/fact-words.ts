@@ -14,11 +14,11 @@
 // field uses) is the bank bundled with the build, as lib/ops does; the
 // words are the overlay of the current bank version. One field no question
 // writes, the margin as the owner gave it in money (data-model §5.3), has
-// its name in messages/ (factsheet.plain.marginAmount).
+// its name in messages/ (factsheet.plain.marginAmount), as the margin does.
 
 import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
-import { MARGIN_AMOUNT_FIELD } from "../profile/margin";
+import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD } from "../profile/margin";
 import { englishLabel } from "./english-labels";
 import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
@@ -204,6 +204,9 @@ export function factWords(words: BankWords): FactWords {
   const fieldWords = (schemaId: string | undefined, key: string): string | null => {
     if (schemaId === "offer" && key === MARGIN_AMOUNT_FIELD)
       return trFor(words.locale, "factsheet.plain")("marginAmount");
+    // Its question says "if you know it", which is no name for an answer.
+    if (schemaId === "offer" && key === MARGIN_FIELD)
+      return trFor(words.locale, "factsheet.plain")("margin");
     const f = schemaId ? SCHEMAS[schemaId]?.fields.find((x) => x.key === key) : undefined;
     return schemaId && f ? words.entityField(schemaId, key, f.prompt.en ?? "") || null : null;
   };

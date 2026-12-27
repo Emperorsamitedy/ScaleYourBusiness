@@ -1303,6 +1303,7 @@
         "unknown": "<b>{unknown}</b> {unknown, plural, one {Frage} other {Fragen}} können Sie noch nicht beantworten",
         "open": "{open, plural, one {<b>#</b> fehlt noch} other {<b>#</b> fehlen noch}}"
       },
+      "margin": "Marge",
       "marginAmount": "Marge pro Verkauf, wie von Ihnen angegeben"
     },
     "fill": {

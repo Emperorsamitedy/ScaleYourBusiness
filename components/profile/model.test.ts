@@ -471,7 +471,7 @@ describe("said plainly", () => {
     }
   });
 
-  it("names a margin given in money in the screen's own words; other fields keep theirs", () => {
+  it("names a margin given in money in the screen's own words, and one given as a share as the margin", () => {
     const id = "offers.26c8cb8f-76b6-48c8-b529-56a040357694";
     const [s] = displaySections({
       ...sheet,
@@ -487,7 +487,7 @@ describe("said plainly", () => {
     });
     expect(s?.facts.map((f) => f.label)).toEqual([
       "Margin per sale, as you gave it",
-      "Margin stated",
+      "Margin",
     ]);
   });
 

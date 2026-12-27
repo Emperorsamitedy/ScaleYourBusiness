@@ -1465,6 +1465,7 @@
         "unknown": "<b>{unknown}</b> {unknown, plural, one {pregunta} many {preguntas} other {preguntas}} que aún no puede responder",
         "open": "{open, plural, one {Falta <b>#</b>} many {Faltan <b>#</b>} other {Faltan <b>#</b>}}"
       },
+      "margin": "Margen",
       "marginAmount": "Margen por venta, tal como lo indicó"
     },
     "fill": {

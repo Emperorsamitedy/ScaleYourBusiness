@@ -155,6 +155,9 @@
 .ix .stored .ix-sub-ask .ix-input::placeholder {
   color: transparent;
 }
+.stored .ix-sub-ask select:has(option[value=""]:checked) {
+  text-indent: -999px;
+}
 
 /* in the conversation */
 .lxi .ask {

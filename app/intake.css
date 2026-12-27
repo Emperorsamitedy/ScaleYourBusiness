@@ -1345,6 +1345,7 @@ button.ix-tile:disabled {
 }
 /* One fact in its small box. A button where its answer opens to change. */
 .ix-tape-fact {
+  position: relative;
   display: block;
   padding: 6px 10px;
   border: 1px solid var(--rule);

@@ -1303,6 +1303,7 @@
         "unknown": "<b>{unknown}</b> {unknown, plural, one {question} other {questions}} you can’t answer yet",
         "open": "<b>{open}</b> still needed"
       },
+      "margin": "Margin",
       "marginAmount": "Margin per sale, as you gave it"
     },
     "fill": {
