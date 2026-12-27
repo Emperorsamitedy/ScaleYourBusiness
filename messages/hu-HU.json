@@ -6754,8 +6754,8 @@
         "unreachable": "A Meta Hirdetéstárát nem sikerült elérni",
         "busy": "A Meta Hirdetéstára túlterhelt vagy nem érhető el. Próbálja újra később",
         "refused": "A Meta Hirdetéstára elutasította a keresést (állapotkód: {status})",
-        "tokenOld": "A Meta nem fogadta el a Hirdetéstár hozzáférési kulcsát. Lehet, hogy lejárt: hozzon létre újat",
-        "tokenRefused": "A Meta elutasította a Hirdetéstár hozzáférési kulcsát. A hozzá tartozó fióknak igazolnia kell a személyazonosságát a Metánál",
+        "accessOld": "A Meta nem fogadta el a Hirdetéstár hozzáférési kulcsát. Lehet, hogy lejárt: hozzon létre újat",
+        "accessRefused": "A Meta elutasította a Hirdetéstár hozzáférési kulcsát. A hozzá tartozó fióknak igazolnia kell a személyazonosságát a Metánál",
         "used": "a beolvasásra jutó {count} kérés elfogyott"
       }
     },

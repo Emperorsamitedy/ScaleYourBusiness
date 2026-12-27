@@ -6754,8 +6754,8 @@
         "unreachable": "Metas Werbebibliothek war nicht erreichbar",
         "busy": "Metas Werbebibliothek ist überlastet oder nicht verfügbar. Versuchen Sie es später erneut",
         "refused": "Metas Werbebibliothek hat die Suche abgelehnt (Status {status})",
-        "tokenOld": "Meta hat den Zugangsschlüssel zur Werbebibliothek nicht akzeptiert. Er ist möglicherweise abgelaufen: Erstellen Sie einen neuen",
-        "tokenRefused": "Meta hat den Zugangsschlüssel zur Werbebibliothek abgelehnt. Das zugehörige Konto muss seine Identität bei Meta bestätigt haben",
+        "accessOld": "Meta hat den Zugangsschlüssel zur Werbebibliothek nicht akzeptiert. Er ist möglicherweise abgelaufen: Erstellen Sie einen neuen",
+        "accessRefused": "Meta hat den Zugangsschlüssel zur Werbebibliothek abgelehnt. Das zugehörige Konto muss seine Identität bei Meta bestätigt haben",
         "used": "die {count} Anfragen dieser Auswertung sind aufgebraucht"
       }
     },

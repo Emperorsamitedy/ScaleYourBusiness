@@ -6754,8 +6754,8 @@
         "unreachable": "Meta's Ad Library could not be reached",
         "busy": "Meta's Ad Library is busy or unavailable. Try again later",
         "refused": "Meta's Ad Library refused the search (status {status})",
-        "tokenOld": "Meta didn't accept the Ad Library token. It may have expired: make a new one",
-        "tokenRefused": "Meta refused the Ad Library token. The account behind it must have confirmed its identity with Meta",
+        "accessOld": "Meta didn't accept ScaleX's access to the Ad Library. It may have expired: make a new one",
+        "accessRefused": "Meta refused ScaleX's access to the Ad Library. The account behind it must have confirmed its identity with Meta",
         "used": "this read's {count} requests are used"
       }
     },

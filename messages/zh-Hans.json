@@ -6754,8 +6754,8 @@
         "unreachable": "无法连接 Meta 广告资料库",
         "busy": "Meta 广告资料库繁忙或不可用，请稍后再试",
         "refused": "Meta 广告资料库拒绝了搜索（状态 {status}）",
-        "tokenOld": "Meta 未接受广告资料库的访问密钥。它可能已过期：请创建新的密钥",
-        "tokenRefused": "Meta 拒绝了广告资料库的访问密钥。其所属账户必须已在 Meta 完成身份验证",
+        "accessOld": "Meta 未接受广告资料库的访问密钥。它可能已过期：请创建新的密钥",
+        "accessRefused": "Meta 拒绝了广告资料库的访问密钥。其所属账户必须已在 Meta 完成身份验证",
         "used": "本次读取的 {count} 次请求已用完"
       }
     },

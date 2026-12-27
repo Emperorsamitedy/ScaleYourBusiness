@@ -6754,8 +6754,8 @@
         "unreachable": "La Bibliothèque publicitaire de Meta n’a pas pu être jointe",
         "busy": "La Bibliothèque publicitaire de Meta est saturée ou indisponible. Réessayez plus tard",
         "refused": "La Bibliothèque publicitaire de Meta a refusé la recherche (statut {status})",
-        "tokenOld": "Meta n’a pas accepté la clé d’accès à la Bibliothèque publicitaire. Elle a peut-être expiré : créez-en une nouvelle",
-        "tokenRefused": "Meta a refusé la clé d’accès à la Bibliothèque publicitaire. Le compte associé doit avoir confirmé son identité auprès de Meta",
+        "accessOld": "Meta n’a pas accepté la clé d’accès à la Bibliothèque publicitaire. Elle a peut-être expiré : créez-en une nouvelle",
+        "accessRefused": "Meta a refusé la clé d’accès à la Bibliothèque publicitaire. Le compte associé doit avoir confirmé son identité auprès de Meta",
         "used": "les {count} requêtes de cette lecture sont épuisées"
       }
     },
