@@ -49,6 +49,33 @@ function input(rows: CurrentRow[]): RecordInput {
   };
 }
 
+describe("an answer that points at a saved row", () => {
+  const best = { field_key: "offers.best_seller_id", value: { code: OFFER } as unknown };
+  const factWords = {
+    label: (key: string) => key,
+    value: (_: string, value: unknown) => String(value),
+    percent: () => false,
+  } as unknown as NonNullable<RecordInput["factWords"]>;
+  const shown = (rows: CurrentRow[]) => {
+    const [plain, worded] = [input(rows), { ...input(rows), factWords }].map((i) =>
+      listFacts(i).find((f) => f.key === best.field_key)!,
+    );
+    return [plain!.text, worded!.value_words];
+  };
+
+  it("reads as that row's name, with and without a language's words", () => {
+    const name = row({ field_key: `offers.${OFFER}.name`, value: "Look bowl" });
+    expect(shown([row(best), name])).toEqual(["Look bowl", "Look bowl"]);
+    expect(shown([row({ ...best, value: OFFER }), name])).toEqual(["Look bowl", "Look bowl"]);
+  });
+  it("leaves any other answer as it is", () => {
+    const other = { ...best, value: "Look mug" };
+    expect(
+      shown([row(other), row({ field_key: `offers.${OFFER}.name`, value: "Look bowl" })]),
+    ).toEqual(["Look mug", "Look mug"]);
+  });
+});
+
 describe("a question that takes files (TASKS-TEDI 104)", () => {
   it("is known as one with files on it and without, so its box opens that question", () => {
     const facts = listFacts({

@@ -46,7 +46,8 @@ export function threadFor<T extends Turn>(
       if (!citesPayments(t) && !MASKED_ACCOUNT.test(t.text)) return;
       hidden.add(t.id);
       const before = turns[i - 1];
-      if (before?.role === "owner" && before.intent === "request") hidden.add(before.id);
+      // The question names the payee or the sum as often as the answer does.
+      if (before?.role === "owner") hidden.add(before.id);
       return;
     }
     if (!isPayment(t)) return;

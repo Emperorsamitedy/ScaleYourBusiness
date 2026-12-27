@@ -10,6 +10,7 @@ import "../../app/found-answer.css";
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { FoundCheck, IntakeState } from "../../lib/intake/types";
+import { useRole } from "../auth/RoleContext";
 
 export type FoundChoice = "yes" | "no";
 type Problem = "moved" | "failed";
@@ -72,6 +73,8 @@ export function FoundAnswer({
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const { from } = check;
+  /** Recording an answer is the owner's: anyone else reads it, and why they can't press. */
+  const why = useRole().why("profile.edit");
 
   const press = useCallback(
     async (choice: FoundChoice) => {
@@ -122,14 +125,21 @@ export function FoundAnswer({
             key={choice}
             type="button"
             className={c.act}
-            disabled={busy}
-            aria-describedby={`found-${check.id}`}
+            disabled={busy || why !== null}
+            aria-describedby={
+              why === null ? `found-${check.id}` : `found-${check.id} found-${check.id}-why`
+            }
             onClick={() => void press(choice)}
           >
             {t(choice)}
           </button>
         ))}
       </p>
+      {why !== null && (
+        <p className="fa-from" id={`found-${check.id}-why`}>
+          {why}
+        </p>
+      )}
       {problem !== null && (
         <p className="fa-problem" role="alert">
           {say(problem)}

@@ -46,6 +46,17 @@ const VALUE_BEARING = new Set(["answered", "inferred"]);
 /** What the owner said, on the form or in a conversation: theirs to change where they said it. */
 const OWNER_KINDS = new Set(["owner_input", "conversation"]);
 
+const ROW_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** An answer that points at a saved row ("which sells the most?") as that row's name, never its id. */
+function rowNamed(value: unknown, names: ReadonlyMap<string, string>): string | null {
+  // A choice is stored as { code }, and a row's code is its id.
+  const id = typeof value === "string" ? value : (value as { code?: unknown } | null)?.code;
+  if (typeof id !== "string" || !ROW_ID.test(id)) return null;
+  for (const [key, name] of names) if (key.endsWith(`.${id}`)) return name;
+  return null;
+}
+
 /** An entity marker ({ entity_ids: [...] }) and a list of files read as a count, not JSON. */
 function textOf(value: unknown): string | null {
   const files = fileCountWords(value);
@@ -111,7 +122,7 @@ export function toRecordFact(
     entity: entityName,
     field: entity ? (entity[3] ?? row.field_key) : row.field_key,
     value: VALUE_BEARING.has(row.status) ? row.value : null,
-    text: VALUE_BEARING.has(row.status) ? textOf(row.value) : null,
+    text: VALUE_BEARING.has(row.status) ? (rowNamed(row.value, names) ?? textOf(row.value)) : null,
     status: row.status,
     source_kind: sourceKind,
     ...(isConfirmed(row.source) ? { confirmed: true } : {}),
@@ -135,7 +146,9 @@ export function toRecordFact(
     ...(words
       ? {
           label: words.label(row.field_key, entityName),
-          value_words: VALUE_BEARING.has(row.status) ? words.value(row.field_key, row.value) : null,
+          value_words: VALUE_BEARING.has(row.status)
+            ? (rowNamed(row.value, names) ?? words.value(row.field_key, row.value))
+            : null,
         }
       : {}),
   };
