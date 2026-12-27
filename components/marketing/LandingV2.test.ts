@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { LOCALES, type AppLocale } from "../../lib/i18n/locales";
 import { V2, mugLeaves_minor, salesToCover } from "../../lib/marketing/landing-v2";
+import type { ShownRate } from "../../lib/fx/shown";
 import { LandingV2 } from "./LandingV2";
 import { TOUR_START } from "./landing-v2-motion";
 
@@ -17,7 +18,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 const catalogue = (l: string) => JSON.parse(readFileSync(`messages/${l}.json`, "utf8"));
-const page = (l: AppLocale): string =>
+const page = (l: AppLocale, rate: ShownRate | null = null): string =>
   renderToStaticMarkup(
     createElement(NextIntlClientProvider, {
       locale: l,
@@ -25,6 +26,7 @@ const page = (l: AppLocale): string =>
       timeZone: "UTC",
       children: createElement(LandingV2, {
         prices: { report: { amount_minor: 1, currency: "EUR" } },
+        rate,
       }),
     }),
   );
@@ -77,6 +79,27 @@ describe.each(LOCALES)("the tour's plan in %s", (l) => {
     expect(button).toContain(t.decide.stamp);
     expect(button).not.toContain("tabindex");
     expect(yes).not.toContain('class="stamp"');
+  });
+});
+
+describe("the free-check demo's money", () => {
+  const RATE: ShownRate = { currency: "HUF", date: "2026-12-23", per_eur: "384.52" };
+  const demo = (html: string) =>
+    (html.split('id="s8"')[1] ?? "").split("</section>")[0]!.replace(/\s/g, " ");
+
+  it("is forints for a Hungarian reader, at the stored rate, which it names", () => {
+    const shown = demo(page("hu-HU", RATE));
+    // €25,000, a third of it, and Eurostat's €13,217, each × 384.52
+    for (const amount of ["9 610 000 Ft", "3 200 000 Ft", "5 080 000 Ft"]) {
+      expect(shown).toContain(amount);
+    }
+    expect(shown).not.toMatch(/EUR|€/);
+    expect(shown).toContain("Európai Központi Bank");
+  });
+
+  it("stays in euros without a rate, and in every other language", () => {
+    expect(demo(page("hu-HU"))).not.toMatch(/ Ft|Európai Központi Bank/);
+    expect(demo(page("en"))).toContain("€25,000");
   });
 });
 

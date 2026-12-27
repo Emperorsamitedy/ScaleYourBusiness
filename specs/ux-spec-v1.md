@@ -576,7 +576,7 @@ The shared view at `/shared/<token>` is the same report body, read only. Its mas
 
 The owner found the way in "nowhere structured": the landing page had no "Create account", the free check's result led to a signed-out form, every sign-in landed on an empty Home offering two interviews side by side, and the menu opened thirty screens onto a business with no facts. One order now holds, and one function (`lib/journey/stage.ts`) says where a business stands in it, so sign-in, Getting started, Home and the menu never disagree.
 
-**The public doors.** The landing page's header carries "Free check", "Sign in" and the primary "Start free" (Create account); its hero still leads with the free check, and the pricing section ends with "Start free". `/login` and `/signup` send someone already signed in straight to Home.
+**The public doors.** The landing page's header carries "Free check", "Sign in" and the primary "Start free" (Create account); its hero still leads with the free check, and the pricing section ends with "Start free". `/login` and `/signup` send someone already signed in straight to Home. An address with no page behind it says so in the reader's language, with one button to the front page (`app/not-found.tsx`).
 
 **The free check, "See where your business stands" (`/check`, 2026-12-26, TASKS-TEDI 7).** Two short steps on one page, no account. *Your business*: the kind, the country, the website (optional, with "I don't have a website"). *Your figures*: the people, last month's sales, and the one or two figures of the trade (`specs/entry-v2.json`), each amount with its currency at the right edge and each figure except the people with "I don't know". "Back" keeps every answer; a new step's heading takes the focus. Then the result, three sections with one rule between them and no boxes:
 
@@ -643,7 +643,7 @@ The page, top to bottom:
 7. Results ("Results"; "Step 4: results"): sixty daily candles with the slipped-away band; a reading line follows the scroll.
 8. The Trust Ladder and the plans ("Pricing"): choosing a plan lights the ladder to that step.
 9. For accountants ("Accountants"): the client book arrives A–Z, then sorts itself by money leaking.
-10. The free check ("Free check"), then questions (answer first) and the closing call ("Begin").
+10. The free check ("Free check"), then questions (answer first) and the closing call ("Begin"). Its small demonstration is in the money the free check itself uses for that reader: forints in Hungarian, at the last stored European Central Bank rate, which it names with its day; euros without a rate and in every other language.
 
 **The first screen** (refined 2026-11-16 on the owner's brief, keeping its direction: the shop film, the editorial headline, the green turn, the floating diagnosis).
 - **The headline** runs as two sentences, the first wrapping as the width needs (never forced onto one line); the green turn is "with ScaleX.". The kicker, "For businesses of every size", sits above it behind a short green rule. Rewritten 2026-11-17: the earlier "Your business looks healthy. Its numbers might not." told owners who know their numbers nothing; the owner then made the online-presence promise the focal point at the top and bottom, keeping "until you say yes" for the decision section only.

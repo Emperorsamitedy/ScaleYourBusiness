@@ -1814,7 +1814,7 @@
       "title": "Vorschläge · ScaleX",
       "one": "Vorschlag · ScaleX"
     },
-    "module": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} other {{module}}}",
+    "module": "{module, select, marketing {Marketing} sales {Vertrieb} support {Support} operations {Betrieb} finance {Finanzen} team {Team} diagnosis {Bericht} conversation {Aus einem Gespräch} site {Website} crm {Kunden} content {Beiträge} ads {Werbeanzeigen} alert_review {Ziele} benchmarks {Ähnliche Unternehmen} bundles {Produktbündel} hours {Öffnungszeiten} payments {Zahlungen} pipeline {Deals mit Unternehmen} presence {Website und Seiten} reviews {Bewertungen} stock {Lagerbestand} lex_acts {Lex} other {{module}}}",
     "loading": "Die Warteschlange wird gelesen…",
     "notRecorded": "diese Entscheidung wurde nicht erfasst",
     "failNote": "{count, plural, one {# nicht erfasst: {errors}.} other {# nicht erfasst: {errors}.}}",
@@ -2303,7 +2303,7 @@
       "none": "Noch ist nichts angeschlossen.",
       "writesUnknown": "Der Schreibzugriff ließ sich nicht auslesen.",
       "canWrite": "Schreibzugriff für {labels}: nur für das, was Sie freigeben.",
-      "nothingWritten": "Nichts kann geschrieben werden.",
+      "nothingWritten": "Ändern kann ich nichts.",
       "readOnly": "Für {labels} besteht eine Berechtigung, die schreiben könnte; ScaleX liest damit nur."
     },
     "status": {
@@ -3002,7 +3002,8 @@
         "development_access": "Entwicklungsstufe: die niedrigsten Limits von Meta, für die Entwicklung gedacht",
         "standard_access": "Standardzugriff: etwa {base} + {perAd} × (aktive Anzeigen) Aufrufe pro Stunde für dieses Werbekonto",
         "note": "Meta begrenzt je nach Stufe, wie viele Aufrufe ScaleX pro Stunde für dieses Werbekonto machen darf. Das reicht für ein Unternehmen, nicht für einen ganzen Kundenstamm. ScaleX wartet auf den nächsten Lauf, sobald Meta meldet, dass {share} des Limits verbraucht sind. Höhere Limits erfordern eine Prüfung durch Meta, die ScaleX beantragt, sobald innerhalb von {days, plural, one {# Tag} other {# Tagen}} {calls, plural, one {# erfolgreicher Aufruf vorliegt} other {# erfolgreiche Aufrufe vorliegen}}."
-      }
+      },
+      "onRecord": "Der festgehaltene Wortlaut, auf Englisch"
     },
     "email": {
       "aria": "Kampagnen-E-Mail",
@@ -3055,7 +3056,8 @@
         "body": "Sie geben ScaleX dafür weder ein Passwort noch einen Schlüssel. Jede Kampagne geht nur an Kunden, die ausdrücklich zugestimmt haben, von Ihnen zu hören, jede Person wird im Moment des Versands erneut geprüft, und jede E-Mail enthält einen eigenen Abmeldelink, der sofort und dauerhaft gilt."
       },
       "realSendsOff": "{label} ist ausgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist. Es wurde nichts gesendet; die Freigabe bleibt bestehen. Der Versand erfolgt beim ersten Lauf nach dem Einschalten.",
-      "sharedSender": "Vorerst gehen Kampagnen und die Anmelde-E-Mails von ScaleX über dieselbe Absenderadresse hinaus. Würde eine Kampagne viele Spam-Beschwerden auslösen, könnten auch Anmelde-E-Mails verlangsamt werden."
+      "sharedSender": "Vorerst gehen Kampagnen und die Anmelde-E-Mails von ScaleX über dieselbe Absenderadresse hinaus. Würde eine Kampagne viele Spam-Beschwerden auslösen, könnten auch Anmelde-E-Mails verlangsamt werden.",
+      "senderBelow": "dem unten angegebenen Namen und der Adresse"
     },
     "google": {
       "sectionLabel": "Google Unternehmensprofil · eine eigene Einwilligung",
@@ -3508,6 +3510,10 @@
     "group": {
       "social": "Soziale Medien",
       "other": "Alles andere"
+    },
+    "filePick": {
+      "choose": "Datei auswählen",
+      "none": "Noch keine Datei ausgewählt"
     }
   },
   "landing": {
@@ -3835,6 +3841,11 @@
       "title": "Datenschutzhinweis",
       "speakingHead": "Eine Antwort sprechen",
       "speaking": "Wenn Sie auf „Sprechen“ drücken, wandelt Ihr Browser Ihre Sprache in Text um. Wo der Browser das auf Ihrem Gerät kann, bleibt der Ton dort. Andernfalls übernimmt das der Hersteller Ihres Browsers: bei Chrome Google. ScaleX erhält den Ton nie und speichert keinen. Gespeichert werden nur die Worte, die Sie erfassen, fragen oder senden möchten, genau so, als hätten Sie sie getippt, und durch bloßes Sprechen wird nichts erfasst."
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "body": "Unter dieser Adresse gibt es keine Seite. Vielleicht enthält sie einen Tippfehler, oder die Seite ist umgezogen.",
+      "home": "Zur Startseite"
     }
   },
   "resume": {
@@ -6102,7 +6113,8 @@
     "evidence": {
       "channel": "Kanal: {channel} · aus Ihrem Profil",
       "goal": "Ziel: {goal}",
-      "goalUnknown": "ein von Ihnen gesetztes Ziel"
+      "goalUnknown": "ein von Ihnen gesetztes Ziel",
+      "fact": "Aus Ihrem Profil: {fact}"
     },
     "withdraw": {
       "confirm": "Zurückziehen? Dadurch wird der Beitrag auf {platform} gelöscht. Der Eintrag bleibt hier; der Beitrag lässt sich nicht wiederherstellen.",
@@ -6279,12 +6291,12 @@
       "label": "Gegen Ihre früheren Videos, Tag {day}:",
       "next": "Das nächste hieraus schreiben",
       "word": {
-        "winner": "GEWINNER",
-        "rework_body": "ÜBERARBEITEN",
-        "rework_hook": "ÜBERARBEITEN",
-        "drop": "VERWERFEN",
-        "ordinary": "ÜBLICH",
-        "too_early": "ZU FRÜH"
+        "winner": "Gewinner",
+        "rework_body": "Überarbeiten",
+        "rework_hook": "Überarbeiten",
+        "drop": "Verwerfen",
+        "ordinary": "Üblich",
+        "too_early": "Zu früh"
       },
       "means": {
         "winner": "Machen Sie zwei oder drei Varianten davon.",
@@ -6317,6 +6329,39 @@
       "adAll": "allen Ländern, in die Sie verkaufen",
       "adOther": "einem anderen Land",
       "adOtherLabel": "Name des Landes"
+    },
+    "stored": {
+      "label": {
+        "post": "Mit KI-Unterstützung geschrieben.",
+        "shotList": "Drehliste mit KI-Unterstützung erstellt.",
+        "brief": "Briefing mit KI-Unterstützung erstellt.",
+        "edit": "KI-gestützter Schnitt von echtem Filmmaterial. Keine KI-generierten Bilder.",
+        "image": "KI-generiertes Bild. Kein echtes Foto.",
+        "video": "KI-generiertes Video. Kein echtes Filmmaterial."
+      },
+      "why": "Warum: {why}",
+      "shot": {
+        "title": "Drehliste: {what}",
+        "say": "Was Sie sagen (auf Ihre Art):",
+        "phone": "Filmen Sie mit dem Handy; der Schnittraum kürzt, untertitelt und schneidet es für {channel} zu.",
+        "demo": "Ein Video mit Problem und Vorführung zu {what}: in den ersten {seconds} Sekunden das Problem, dann die Lösung, echt gefilmt und in Ihrer eigenen Sprache.",
+        "trend": "Ein Trend-Video zu {what}: Wählen Sie ein bekanntes Format, das gerade aufkommt, und lassen Sie sich im Studio Ideen dazu schreiben. Es beginnt mit dem Trend und geht in Ihr Angebot über, das ihn auflöst. Stellen Sie den Trend mit eigenem oder KI-Material nach, nie mit dem Clip anderer.",
+        "s1": "Beginnen Sie mit {what} in den Händen einer Person, mitten im Gebrauch. Kein Logo, kein Intro.",
+        "w1": "Die erste Sekunde entscheidet, ob weitergescrollt wird; das Produkt im Einsatz ist Ihr stärkster Einstieg.",
+        "s2": "Sie, in die Kamera, ein Satz: das Problem, das damit gelöst wird, mit den Worten aus Ihrem Interview.",
+        "w2": "So sagen Sie mit eigenen Worten, für wen es ist, nicht mit denen eines Skripts.",
+        "s3": "Nahaufnahme von {what}: Oberfläche, Mechanik, die Stelle, die ein Kunde zuerst berührt.",
+        "w3": "Details wirken ehrlich; Aufnahmen wie aus dem Bildarchiv wirken wie Werbung.",
+        "s4": "Fünfzehn Sekunden von der Arbeit: Werkstatt, Vorbereitung, Bildschirm, so wie sie wirklich aussieht.",
+        "w4": "Aufnahmen vom Arbeitsablauf schaffen am günstigsten Vertrauen, und Wettbewerber können sie nicht nachmachen.",
+        "s5": "Vorher und nachher oder das Ergebnis: wie es dem Kunden geht, wenn es geholfen hat.",
+        "w5": "Ergebnisse verkaufen; Eigenschaften erklären.",
+        "w5goal": "Es zeigt das Ergebnis, auf das Ihr Ziel hinausläuft: „{goal}“.",
+        "s6": "Ein echter Kundenmoment, wenn Sie einen haben: Auspacken, erste Nutzung, eine Nachricht an Sie (mit Erlaubnis).",
+        "w6": "Eine echte Reaktion schlägt jedes Skript; lassen Sie es lieber weg, als es zu stellen.",
+        "s7": "Noch einmal Sie, ein Schlusssatz: was als Nächstes zu tun ist, einmal und klar gesagt.",
+        "w7": "Eine einzige klare Bitte; mehrere heben sich gegenseitig auf."
+      }
     }
   },
   "customers": {
@@ -6558,22 +6603,23 @@
     },
     "running": {
       "days": "{count, plural, one {# Tag} other {# Tage}}",
-      "live": "LIVE",
-      "stopped": "GESTOPPT"
+      "live": "Aktiv",
+      "stopped": "Gestoppt"
     },
     "format": {
-      "video": "VIDEO",
-      "image": "BILD",
-      "multi": "KARTEN / VERSIONEN"
+      "video": "Video",
+      "image": "Bild",
+      "multi": "Karten oder Versionen"
     },
     "source": {
-      "fact": "IHR FAKT",
-      "finding": "DIAGNOSE",
-      "voice": "IHRE WORTE",
-      "post": "IHR BEITRAG",
-      "competitor": "WETTBEWERBER",
-      "ad": "NISCHEN-ANZEIGE",
-      "trend": "TREND"
+      "fact": "Ihr Profil",
+      "finding": "Diagnose",
+      "voice": "Ihre Worte",
+      "post": "Ihr Beitrag",
+      "competitor": "Wettbewerber",
+      "ad": "Anzeige aus Ihrer Branche",
+      "trend": "Trend",
+      "cited": "{source} ({numbers})"
     },
     "notice": {
       "readNow": "Die Werbebibliothek wurde gerade gelesen.",
@@ -6609,10 +6655,15 @@
       "notReadCopy": "Ich lese, welche Anzeigen Unternehmen wie Ihres am längsten laufen lassen, soweit die öffentliche Werbebibliothek von Meta sie zeigt.",
       "lastTry": "Letzter Versuch, {day}: {reason}.",
       "foundTitle": "{count, plural, one {# Anzeigenkonzept} other {# Anzeigenkonzepte}} von {businesses, plural, one {# Unternehmen} other {# Unternehmen}}, gelesen {day}",
-      "ranked": "Nach Durchhaltevermögen geordnet · ein Näherungswert, KEIN ERGEBNIS",
-      "searched": "Gesucht nach {terms}, Anzeigen mit Reichweite in {country}; {ads, plural, one {# Anzeige} other {# Anzeigen}} in {requests, plural, one {# Abfrage} other {# Abfragen}} gelesen. BEOBACHTET in der öffentlichen Werbebibliothek von Meta; Aufhänger, Angebote und Handlungsaufforderungen werden über einfache Muster herausgesucht und bleiben leer, wenn keines passte.",
+      "ranked": "Nach Laufzeit geordnet, nicht nach Ergebnissen",
+      "searched": "Gesucht nach {terms}, Anzeigen mit Reichweite in {country}; {ads, plural, one {# Anzeige} other {# Anzeigen}} in {requests, plural, one {# Abfrage} other {# Abfragen}} gelesen. Quelle: die öffentliche Werbebibliothek von Meta; Aufhänger, Angebote und Handlungsaufforderungen werden über einfache Muster herausgesucht und bleiben leer, wenn keines passte.",
       "quotedTerm": "„{term}“",
-      "competitorsOnly": "nur Ihre Wettbewerber"
+      "competitorsOnly": "nur Ihre Wettbewerber",
+      "caveat": {
+        "proxy": "Metas Werbebibliothek zeigt für gewöhnliche Unternehmensanzeigen keine Ergebnisse: keine Ausgaben, keine Reichweite, keine Verkäufe. Ich ordne danach, wie lange eine Anzeige läuft und wie viele Versionen aktiv sind. Kaum jemand zahlt lange für eine Anzeige, die nicht funktioniert, aber das ist ein Näherungswert, keine Messung.",
+        "coverage": "Sie enthält Anzeigen, die die EU oder das Vereinigte Königreich erreicht haben. Anzeigen, die ein Unternehmen anderswo schaltet, fehlen.",
+        "format": "Das Format ergibt sich aus den Angaben der Bibliothek: Video oder Bild laut Suche; mehrere Überschriften bedeuten mehrere Karten oder Versionen."
+      }
     },
     "table": {
       "business": "Unternehmen",
@@ -6654,7 +6705,8 @@
       "question": "Fragt: {question}",
       "payoff": "Auflösung nach {seconds} s",
       "on_screen": "Auf dem Bild: „{text}“",
-      "cta": "Endet mit: {cta}"
+      "cta": "Endet mit: {cta}",
+      "cites": "Quellen: {list}"
     },
     "trend": {
       "title": "Oder mit einem Trend beginnen",
@@ -6711,7 +6763,7 @@
       "trend_bridge": "Trend-Brücke"
     },
     "video": {
-      "label": "KI-VIDEO",
+      "label": "KI-Video",
       "title": "Noch kein Filmmaterial? Drei KI-Kandidaten",
       "titleOff": "KI-Video",
       "realFirst": "Echtes Filmmaterial zuerst. Dies ist die Ausweichlösung für eine Drehliste aus diesem Briefing, für die es noch kein Filmmaterial gibt. Was gesendet wird, entsteht aus den Fakten Ihres Profils und dem Briefing, nie aus getippten Worten von irgendwem, und jeder Clip ist vom ersten Moment an als KI-generiert gekennzeichnet.",
@@ -6724,18 +6776,18 @@
       "generating": "Die drei werden an Higgsfield gesendet…",
       "approvedNote": "Freigegeben. Das Geld wird erst ausgegeben, wenn Sie es starten.",
       "notOffered": "Nicht angeboten: {reason}",
-      "setLabel": "KANDIDATEN · {day}",
+      "setLabel": "Kandidaten · {day}",
       "setCost": "{cost} für den Satz",
       "candidate": "Kandidat {n}",
       "pick": "Diesen nehmen",
       "picking": "Wird eingesetzt…",
       "noPlayer": "Ihr Browser kann diesen Clip nicht abspielen.",
       "state": {
-        "generating": "WIRD ERZEUGT",
-        "ready": "BEREIT",
-        "failed": "FEHLGESCHLAGEN",
-        "chosen": "GEWÄHLT",
-        "not_chosen": "NICHT GEWÄHLT · BEHALTEN"
+        "generating": "Wird erzeugt",
+        "ready": "Bereit",
+        "failed": "Fehlgeschlagen",
+        "chosen": "Gewählt",
+        "not_chosen": "Nicht gewählt, aufbewahrt"
       },
       "making": "Wird erzeugt: {ready} von {total} bereit.",
       "makingNote": "Sie können diese Seite verlassen. ScaleX holt sie ab, solange sie geöffnet ist, und einmal am Tag im Hintergrund; ein fertiger kann schon jetzt gewählt werden.",
@@ -6745,6 +6797,20 @@
       "label": "Anzeigen und Videos",
       "ideas": "Ideen aus Ihrer Branche",
       "yours": "Ihre Stimme, Fotos und Briefings"
+    },
+    "sourceText": {
+      "goal": "Das Ziel: {goal}",
+      "estimate": "{line} (Schätzung)",
+      "listed": "{name} (von Ihnen genannter Wettbewerber)",
+      "ad": "{format}, Laufzeit {days, plural, one {# Tag} other {# Tage}}{live, select, yes {, läuft noch} other {}}, {versions, plural, one {# Version} other {# Versionen}}",
+      "opens": "beginnt mit „{text}“",
+      "offer": "Angebot: „{text}“",
+      "cta": "Schaltfläche: „{text}“",
+      "sells": "verkauft: {text}",
+      "prices": "Preise: {text}",
+      "strong": "stark bei: {text}",
+      "weak": "schwach bei: {text}",
+      "rated": "Bewertung {rating}/{best}{count, plural, =0 {} one { (# Bewertung)} other { (# Bewertungen)}}"
     }
   },
   "site": {
@@ -7068,7 +7134,7 @@
       "isSocial": "Die angegebene Adresse ist eine Seite auf einer anderen Plattform: „{quote}“",
       "physicalOnly": "Sie haben gesagt, dass das Unternehmen nur vor Ort tätig ist.",
       "socialNames": "Sie haben es genannt: „{quote}“",
-      "socialOther": "Ihre Antwort zu Social-Media-Konten nennt es nicht: „{quote}“",
+      "socialOther": "Aus Ihrer Antwort zu Social-Media-Konten geht keines hervor: „{quote}“",
       "saidUnknown": "Sie haben gesagt, dass Sie nicht sicher sind.",
       "skipped": "Sie haben die Frage übersprungen.",
       "notAsked": "Noch nicht gefragt.",
@@ -10622,6 +10688,30 @@
         "tiktokScope": "TikTok sagt, dass das Konto ScaleX das Veröffentlichen nicht mehr erlaubt. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
         "tiktokGrant": "Die TikTok-Anmeldung entspricht nicht mehr dem, was Sie freigegeben haben, deshalb nutzt ScaleX sie nicht mehr. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
         "instagramLapsed": "Die Instagram-Anmeldung ist abgelaufen oder wurde zurückgezogen, deshalb wurde nichts veröffentlicht. Melden Sie sich unter „Verbundene Plattformen“ erneut mit Instagram an."
+      },
+      "consent": {
+        "metaPage": "ScaleX darf auf der von Ihnen gewählten Seite Beiträge veröffentlichen und sie wieder löschen, wenn Sie einen zurückziehen.",
+        "metaInstagram": "ScaleX darf in dem von Ihnen gewählten Instagram-Konto Beiträge und Reels veröffentlichen, jeden erst nach Ihrer Freigabe.",
+        "metaDelete": "ScaleX darf einen von ihm veröffentlichten Instagram-Beitrag löschen, sodass er verschwindet, wenn Sie ihn zurückziehen.",
+        "tiktokPost": "ScaleX darf Videos nach Ihrer Freigabe in dem TikTok-Konto veröffentlichen, mit dem Sie sich anmelden, jedes mit den Datenschutz- und sonstigen Einstellungen, die Sie dafür gewählt haben.",
+        "tiktokNoDelete": "TikTok erlaubt Apps nicht, Beiträge zu löschen, deshalb kann ScaleX keinen entfernen: Löschen Sie den Beitrag dafür in der TikTok-App.",
+        "instagramPost": "ScaleX darf in dem Instagram-Konto, mit dem Sie sich anmelden, Beiträge und Reels veröffentlichen, jeden erst nach Ihrer Freigabe.",
+        "instagramNoDelete": "Instagram erlaubt ScaleX nicht, einen so veröffentlichten Beitrag zu löschen, deshalb kann ScaleX ihn nicht entfernen: Löschen Sie den Beitrag dafür in der Instagram-App.",
+        "metaAds": "ScaleX darf Kampagnen pausieren, fortsetzen oder ihr Tagesbudget ändern und aus Beiträgen, die Sie freigeben, neue Kampagnen, Anzeigengruppen, Creatives und Anzeigen im pausierten Zustand erstellen. ScaleX rührt Abrechnung und Zahlungsmethoden niemals an.",
+        "tiktokAdsRead": "ScaleX liest einmal am Tag die täglichen Ausgaben jeder Kampagne und die Website-Käufe, die TikTok ihr zuordnet.",
+        "tiktokAdsChange": "ScaleX darf eine Kampagne pausieren, fortsetzen oder ihr Tagesbudget ändern, jedes Mal erst nach Ihrer Freigabe. TikTok vergibt das zusammen mit dem Lesen, deshalb führt ScaleX es als eigene Einwilligung, die Sie widerrufen können.",
+        "tiktokAdsNever": "ScaleX erstellt oder löscht nie eine Kampagne und rührt Abrechnung und Zahlungsmethoden niemals an.",
+        "emailSend": "ScaleX darf die Kampagnen, die Sie freigeben, mit dem Absender {sender} an Kunden senden, die ausdrücklich zugestimmt haben, von Ihnen zu hören.",
+        "emailNever": "ScaleX schreibt niemals jemandem, der nicht ausdrücklich zugestimmt oder sich abgemeldet hat.",
+        "googleOne": "Google bietet für Unternehmensprofile eine einzige Berechtigung an. Damit kann eine App Ihre Bewertungen nicht nur lesen, sondern auch Antworten darauf veröffentlichen und ändern und Ihren Eintrag bearbeiten.",
+        "googleReads": "ScaleX liest damit einmal am Tag Ihre Bewertungen. ScaleX darf nach Ihrer Freigabe eine Antwort Wort für Wort veröffentlichen, gekennzeichnet als mit KI-Unterstützung geschrieben, und nach Ihrer Freigabe der genauen Änderung die Öffnungszeiten Ihres Eintrags ändern.",
+        "googleNever": "ScaleX ändert sonst nichts an Ihrem Eintrag und rührt die Abrechnung niemals an. Jede Antwort und jede Änderung der Öffnungszeiten lässt sich in ScaleX rückgängig machen.",
+        "revoke": "Sie können die Berechtigung hier jederzeit widerrufen, und ScaleX löscht den gespeicherten Zugang sofort.",
+        "gadsOne": "Google bietet für die Google Ads API eine einzige Berechtigung an. Damit kann eine App Ihre Kampagnen, Budgets und Anzeigen nicht nur lesen, sondern auch ändern.",
+        "gadsReads": "ScaleX liest damit Ihre täglichen Ausgaben und Ergebnisse. ScaleX ändert nur etwas, wenn Sie einen Vorschlag freigeben: eine Kampagne pausieren oder fortsetzen oder ihr Tagesbudget um höchstens die Hälfte ändern. ScaleX rührt Abrechnung und Zahlungsmethoden niemals an.",
+        "shopItems": "ScaleX darf ein von Ihnen freigegebenes Paket anlegen und einen von Ihnen freigegebenen Artikel im Preis senken, um höchstens die Hälfte und nie unter seine Kosten. Beides lässt sich in ScaleX rückgängig machen.",
+        "shopPages": "ScaleX darf den Text einer Seite Ihres Shops nach Ihrer Freigabe der genauen Änderung anpassen und prüft danach, ob die Seite noch lädt.",
+        "shopNever": "ScaleX rührt Kasse, Zahlungen, Bestellungen, Kunden, Versand, Steuern und Rabatte niemals an und löscht nie etwas."
       }
     },
     "bookings": {
@@ -11472,15 +11562,15 @@
       "title": "Ideen-Check"
     },
     "kicker": "Ideen-Check · kostenlos · ohne Konto",
-    "title": "Rechne eine Idee für ein Unternehmen durch, bevor du Geld dafür ausgibst",
-    "intro": "Etwa zwei Minuten. Deine eigenen Zahlen, durchgerechnet: wie viele Kunden es braucht, um deine Kosten zu decken, wann das Geld ausgehen würde, auf welcher Zahl der Plan am stärksten aufbaut und der günstigste Weg, sie zu testen. Daneben die Zahlen von Eurostat für ähnliche Unternehmen. Nie ein Urteil über deine Idee.",
+    "title": "Rechnen Sie eine Geschäftsidee durch, bevor Sie Geld dafür ausgeben",
+    "intro": "Etwa zwei Minuten. Ihre eigenen Zahlen, durchgerechnet: wie viele Kunden es braucht, um Ihre Kosten zu decken, wann das Geld ausgehen würde, auf welcher Zahl der Plan am stärksten aufbaut und der günstigste Weg, sie zu testen. Daneben die Zahlen von Eurostat für ähnliche Unternehmen. Nie ein Urteil über Ihre Idee.",
     "fromCheck": "Noch nicht gestartet? Rechnen Sie stattdessen eine Idee durch.",
     "pick": "Wählen…",
     "dontKnow": "Noch nicht sicher",
     "submit": "Durchrechnen",
     "working": "Wird durchgerechnet…",
-    "failed": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
-    "tooMany": "Zu viele Checks von hier in der letzten Stunde. Versuch es später noch einmal.",
+    "failed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
+    "tooMany": "Zu viele Checks von hier in der letzten Stunde. Versuchen Sie es später noch einmal.",
     "q": {
       "sector": "Was für ein Unternehmen wäre es?",
       "country": "Wo wäre es?",
@@ -11490,22 +11580,22 @@
       "price": {
         "one_off": "Preis eines Verkaufs",
         "subscription": "Preis pro Monat und Abonnent",
-        "commission": "Was du an einem Verkauf verdienen würdest"
+        "commission": "Was Sie an einem Verkauf verdienen würden"
       },
       "variable_cost": {
-        "one_off": "Was dich ein Verkauf kostet (Material, Warenbestand, Versand, Zahlungsgebühren)",
-        "subscription": "Was dich ein Abonnent im Monat kostet",
-        "commission": "Was es dich kostet, einen Verkauf zu vermitteln"
+        "one_off": "Was Sie ein Verkauf kostet (Material, Warenbestand, Versand, Zahlungsgebühren)",
+        "subscription": "Was Sie ein Abonnent im Monat kostet",
+        "commission": "Was es Sie kostet, einen Verkauf zu vermitteln"
       },
       "customers_month": {
         "one_off": "Verkäufe pro Monat, wenn es läuft",
         "subscription": "Abonnenten, wenn es läuft",
         "commission": "Verkäufe pro Monat, wenn es läuft"
       },
-      "fixed_month": "Kosten jeden Monat, egal wie viel du verkaufst (Miete, Löhne, Software)",
+      "fixed_month": "Kosten jeden Monat, egal wie viel Sie verkaufen (Miete, Löhne, Software)",
       "startup": "Einmalige Kosten für den Start (Ausbau, Ausstattung, erster Warenbestand)",
-      "capital": "Geld, mit dem du startest",
-      "team": "Menschen, die darin arbeiten, dich eingeschlossen",
+      "capital": "Geld, mit dem Sie starten",
+      "team": "Menschen, die darin arbeiten, Sie eingeschlossen",
       "ramp_months": "Wie lange, bis die Verkäufe dieses Niveau erreichen?",
       "city": "Welche Stadt? (optional)",
       "cityElsewhere": "Woanders oder noch nicht entschieden",
@@ -11529,39 +11619,39 @@
       "months": "Etwa {count, plural, one {# Monat} other {# Monate}}"
     },
     "result": {
-      "label": "Deine Idee, durchgerechnet",
-      "notVerdict": "Das ist kein Urteil über deine Idee. Es sind deine eigenen Zahlen, durchgerechnet und neben das gestellt, was für ähnliche Unternehmen erfasst ist.",
-      "yours": "Deine Zahlen · deine Schätzung",
+      "label": "Ihre Idee, durchgerechnet",
+      "notVerdict": "Das ist kein Urteil über Ihre Idee. Es sind Ihre eigenen Zahlen, durchgerechnet und neben das gestellt, was für ähnliche Unternehmen erfasst ist.",
+      "yours": "Ihre Zahlen · Ihre Schätzung",
       "market": "Ähnliche Unternehmen · erfasst",
       "recruitment": {
         "title": "Einnahmen aus Anwerbung werden hier nicht durchgerechnet",
-        "body": "Wenn die meisten Einnahmen daraus kommen, andere Verkäufer anzuwerben, statt an Endkunden zu verkaufen, gehen die Zahlen nur auf, solange das Anwerben weiter wächst. Systeme, die hauptsächlich für das Anwerben zahlen, sind in der ganzen EU verboten (Richtlinie über unlautere Geschäftspraktiken, Anhang I). Wenn du selbst ein Produkt an Endkunden verkaufen würdest, wähle stattdessen Einzelverkäufe. Bei allem, was für das Anwerben zahlt, frag zuerst einen Anwalt."
+        "body": "Wenn die meisten Einnahmen daraus kommen, andere Verkäufer anzuwerben, statt an Endkunden zu verkaufen, gehen die Zahlen nur auf, solange das Anwerben weiter wächst. Systeme, die hauptsächlich für das Anwerben zahlen, sind in der ganzen EU verboten (Richtlinie über unlautere Geschäftspraktiken, Anhang I). Wenn Sie selbst ein Produkt an Endkunden verkaufen würden, wählen Sie stattdessen Einzelverkäufe. Bei allem, was für das Anwerben zahlt, fragen Sie zuerst einen Anwalt."
       },
       "losesPerSale": "Jeder Verkauf lässt nach seinen eigenen Kosten {amount} übrig, also bleibt nichts, um den Rest zu bezahlen. Erst muss sich der Preis oder die Kosten eines Verkaufs ändern, bevor sich irgendetwas anderes durchrechnen lässt.",
       "contribution": "Jeder Verkauf lässt nach seinen eigenen Kosten {amount} übrig.",
-      "breakEven": "Ab {count} Kunden im Monat deckst du deine monatlichen Kosten.",
+      "breakEven": "Ab {count} Kunden im Monat decken Sie Ihre monatlichen Kosten.",
       "atPlan": "Bei {customers} im Monat: {revenue} Einnahmen und {profit} übrig pro Monat, eine Marge von {margin}.",
-      "short": "Bei {customers} im Monat würden dir jeden Monat {loss} fehlen. Jede einzelne dieser Änderungen würde die Lücke allein schließen:",
+      "short": "Bei {customers} im Monat würden Ihnen jeden Monat {loss} fehlen. Jede einzelne dieser Änderungen würde die Lücke allein schließen:",
       "cash": {
         "start": "{capital} zum Start, abzüglich {startup} Startkosten, bleiben {left}.",
-        "dayOne": "Die Startkosten übersteigen dein Geld um {shortfall}.",
-        "runsOut": "In dem Tempo, das du erwartest, geht das Geld im Monat {month} aus. Um durchzukommen, bräuchtest du etwa {shortfall} mehr.",
-        "holds": "In dem Tempo, das du erwartest, ist das Geld im Monat {month} am niedrigsten, bei {lowest}, und geht innerhalb von drei Jahren nicht aus.",
+        "dayOne": "Die Startkosten übersteigen Ihr Geld um {shortfall}.",
+        "runsOut": "In dem Tempo, das Sie erwarten, geht das Geld im Monat {month} aus. Um durchzukommen, bräuchten Sie etwa {shortfall} mehr.",
+        "holds": "In dem Tempo, das Sie erwarten, ist das Geld im Monat {month} am niedrigsten, bei {lowest}, und geht innerhalb von drei Jahren nicht aus.",
         "covers": "Der erste Monat, der seine eigenen Kosten deckt, ist Monat {month}.",
         "neverCovers": "Kein Monat innerhalb von drei Jahren deckt seine eigenen Kosten."
       },
       "riskiest": {
-        "title": "Die Zahl, auf der dein Plan am stärksten aufbaut",
-        "unknown": "Wie viele Kunden du bekommst. Das weißt du noch nicht, und der Plan braucht {count} im Monat, um seine Kosten zu decken.",
-        "customers": "Deine Schätzung der Kunden. Sie kann um {room} fallen, auf {to} im Monat, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die du geschätzt hast.",
-        "variable_cost": "Was dich ein Verkauf kostet. Das kann nur um {room} steigen, auf {to}, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die du geschätzt hast.",
-        "fixed_month": "Deine monatlichen Kosten. Sie können nur um {room} steigen, auf {to}, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die du geschätzt hast.",
-        "above_sector": "Deine Schätzung der Kunden. Der Plan bringt {own} pro Person und Jahr ein; in {cell} sind es {bench}. Dein Plan braucht mehr pro Person, als die Branche erwirtschaftet."
+        "title": "Die Zahl, auf der Ihr Plan am stärksten aufbaut",
+        "unknown": "Wie viele Kunden Sie bekommen. Das wissen Sie noch nicht, und der Plan braucht {count} im Monat, um seine Kosten zu decken.",
+        "customers": "Ihre Schätzung der Kunden. Diese kann um {room} fallen, auf {to} im Monat, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die Sie geschätzt haben.",
+        "variable_cost": "Was Sie ein Verkauf kostet. Das kann nur um {room} steigen, auf {to}, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die Sie geschätzt haben.",
+        "fixed_month": "Ihre monatlichen Kosten. Diese können nur um {room} steigen, auf {to}, bevor ein Monat seine Kosten nicht mehr deckt. Das ist weniger Spielraum als bei jeder anderen Zahl, die Sie geschätzt haben.",
+        "above_sector": "Ihre Schätzung der Kunden. Der Plan bringt {own} pro Person und Jahr ein; in {cell} sind es {bench}. Ihr Plan braucht mehr pro Person, als die Branche erwirtschaftet."
       },
       "room": {
         "title": "Wie viel Spielraum jede Zahl hat",
         "customers": "Kunden pro Monat: {stated}, der Plan hält bis hinunter auf {to}",
-        "price": "Preis, den du selbst festlegst: {stated}, der Plan hält bis hinunter auf {to}",
+        "price": "Preis, den Sie selbst festlegen: {stated}, der Plan hält bis hinunter auf {to}",
         "variable_cost": "Kosten eines Verkaufs: {stated}, der Plan hält bis hinauf zu {to}",
         "fixed_month": "Monatliche Kosten: {stated}, der Plan hält bis hinauf zu {to}"
       },
@@ -11573,29 +11663,29 @@
       },
       "test": {
         "title": "Der günstigste Weg, es zu testen",
-        "presale": "Nimm bezahlte Anzahlungen, bevor du irgendetwas aufbaust. Über {weeks} Wochen gilt: {pass} oder mehr ist bestanden, weniger als {fail} ist durchgefallen. Du brauchst {count} Kunden im Monat, um deine Kosten zu decken.",
-        "pilots": "Sprich mit {conversations} Unternehmen, die kaufen würden. Über {weeks} Wochen gilt: Stimmen {pass} oder mehr einem bezahlten Pilotprojekt zu deinem Preis zu, ist der Test bestanden; bei {fail} oder weniger ist er durchgefallen.",
-        "quotes": "Hol {quotes} schriftliche Angebote für {cost} ein. Liegt das mittlere Angebot bei oder unter {pass}, ist der Test bestanden. Bei oder über {fail} ist er durchgefallen: Dort hört ein Monat auf, seine Kosten zu decken.",
+        "presale": "Nehmen Sie bezahlte Anzahlungen an, bevor Sie irgendetwas aufbauen. Über {weeks} Wochen gilt: {pass} oder mehr ist bestanden, weniger als {fail} ist durchgefallen. Sie brauchen {count} Kunden im Monat, um Ihre Kosten zu decken.",
+        "pilots": "Sprechen Sie mit {conversations} Unternehmen, die kaufen würden. Über {weeks} Wochen gilt: Stimmen {pass} oder mehr einem bezahlten Pilotprojekt zu Ihrem Preis zu, ist der Test bestanden; bei {fail} oder weniger ist er durchgefallen.",
+        "quotes": "Holen Sie {quotes} schriftliche Angebote für {cost} ein. Liegt das mittlere Angebot bei oder unter {pass}, ist der Test bestanden. Bei oder über {fail} ist er durchgefallen: Dort hört ein Monat auf, seine Kosten zu decken.",
         "cost": {
-          "variable_cost": "das, was dich ein Verkauf kostet",
-          "fixed_month": "deine monatlichen Kosten"
+          "variable_cost": "das, was Sie ein Verkauf kostet",
+          "fixed_month": "Ihre monatlichen Kosten"
         },
-        "setNow": "Diese Grenzen werden jetzt festgelegt, bevor du den Test machst, damit sich das Ergebnis nicht passend lesen lässt.",
+        "setNow": "Diese Grenzen werden jetzt festgelegt, bevor Sie den Test machen, damit sich das Ergebnis nicht passend lesen lässt.",
         "none": "Bring die Zahlen zuerst auf dem Papier zum Aufgehen. Der Test kommt danach."
       },
       "survival": {
         "shown": "Von den neu gegründeten Unternehmen der Gruppe {group} in {country} waren nach einem Jahr noch {y1} tätig, nach drei Jahren {y3} und nach fünf {y5}.",
         "source": "Eurostat, {dataset}, {year}.",
-        "parent": "Eurostat veröffentlicht das nicht für genau deine Art von Unternehmen, deshalb ist das hier die übergeordnete Gruppe.",
+        "parent": "Eurostat veröffentlicht das nicht für genau Ihre Art von Unternehmen, deshalb ist das hier die übergeordnete Gruppe.",
         "break": "Eurostat kennzeichnet in dieser Reihe einen Bruch.",
-        "about": "Das betrifft Unternehmen dieser Art, nicht deine Idee.",
+        "about": "Das betrifft Unternehmen dieser Art, nicht Ihre Idee.",
         "unmapped": "Für diese Art von Unternehmen gibt es keine einzelne Eurostat-Gruppe, daher gibt es keine Marktzahlen, die man danebenstellen könnte.",
-        "outside_eu": "Die Zahlen von Eurostat decken die EU ab. Außerhalb davon werden nur deine eigenen Zahlen durchgerechnet.",
+        "outside_eu": "Die Zahlen von Eurostat decken die EU ab. Außerhalb davon werden nur Ihre eigenen Zahlen durchgerechnet.",
         "unpublished": "Eurostat veröffentlicht für diese Gruppe in diesem Land keine Überlebensraten.",
         "newer": "Die neuere Tabelle von Eurostat ({dataset}) gibt den Wert nach einem Jahr für {year} mit {pct} an. Er wird anders gezählt, deshalb steht er hier für sich und wird nicht mit den Zahlen oben vermischt."
       },
-      "margin": "Deine geplante Marge: {own}. In {cell}: {bench}, deine liegt also {reading}.",
-      "perPerson": "Dein Plan, pro Person und Jahr: {own}. In {cell}: {bench}, deiner liegt also {reading}.",
+      "margin": "Ihre geplante Marge: {own}. In {cell}: {bench}, Ihre liegt also {reading}.",
+      "perPerson": "Ihr Plan, pro Person und Jahr: {own}. In {cell}: {bench}, Ihrer liegt also {reading}.",
       "reading": {
         "above": "darüber",
         "below": "darunter",
@@ -11610,22 +11700,22 @@
     "sharedLabel": "Ein geteilter Ideen-Check",
     "missing": "Diesen Ideen-Check gibt es hier nicht.",
     "keep": {
-      "why": "Behalte diese Idee in deinem Konto: Halte fest, was dein Test zeigt, und wenn du startest, werden deine echten Verkäufe an diesem Plan gemessen.",
+      "why": "Behalten Sie diese Idee in Ihrem Konto: Halten Sie fest, was Ihr Test zeigt, und wenn Sie starten, werden Ihre echten Verkäufe an diesem Plan gemessen.",
       "button": "Diese Idee behalten",
-      "signIn": "Nach dem Anmelden komm auf diese Seite zurück, um sie zu behalten.",
+      "signIn": "Kommen Sie nach dem Anmelden auf diese Seite zurück, um sie zu behalten.",
       "signInLink": "Anmelden",
-      "already": "Diese Idee ist bereits in deinem Konto.",
+      "already": "Diese Idee ist bereits in Ihrem Konto.",
       "label": "Idee: {type} · {place}",
-      "signInBack": "Nach dem Anmelden kommst du hierher zurück und kannst sie behalten."
+      "signInBack": "Nach dem Anmelden kommen Sie hierher zurück und können sie behalten."
     },
     "mine": {
-      "title": "Deine Idee",
-      "kicker": "Deine Idee",
-      "titleIdea": "Deine Idee, vor dem Start",
-      "titleLaunched": "Dein Plan, neben dem Gemessenen",
+      "title": "Ihre Idee",
+      "kicker": "Ihre Idee",
+      "titleIdea": "Ihre Idee, vor dem Start",
+      "titleLaunched": "Ihr Plan, neben dem Gemessenen",
       "launchedOn": "Gestartet am {date}.",
       "notIdea": "Dieses Unternehmen hat nicht als Idee angefangen, deshalb gibt es hier keinen Plan zu zeigen.",
-      "signedOut": "Nach dem Anmelden siehst du hier die Idee, die du behalten hast."
+      "signedOut": "Nach dem Anmelden sehen Sie hier die Idee, die Sie behalten haben."
     },
     "record": {
       "title": "Was hat der Test gezeigt?",
@@ -11642,28 +11732,28 @@
     },
     "launch": {
       "title": "Gestartet?",
-      "body": "Wenn es läuft, sag es hier. Dein Plan bleibt genau so, wie er war, und sobald deine Verkäufe gemessen sind, werden sie daneben gestellt.",
+      "body": "Wenn es läuft, sagen Sie es hier. Ihr Plan bleibt genau so, wie er war, und sobald Ihre Verkäufe gemessen sind, werden sie daneben gestellt.",
       "button": "Es ist gestartet",
-      "sure": "Das lässt sich nicht rückgängig machen: Die Idee wird zu deinem Unternehmen, und ihr Plan bleibt so, wie er war.",
+      "sure": "Das lässt sich nicht rückgängig machen: Die Idee wird zu Ihrem Unternehmen, und ihr Plan bleibt so, wie er war.",
       "confirm": "Ja, es läuft",
       "notYet": "Noch nicht",
-      "connect": "Verbinde zuerst {provider}: Darüber laufen die Verkäufe deines Plans.",
+      "connect": "Verbinden Sie zuerst {provider}: Darüber laufen die Verkäufe Ihres Plans.",
       "connectLink": "Verbinden"
     },
     "actual": {
-      "title": "Dein Plan im Vergleich zu deinem ersten Monat",
-      "compared": "Du hast {planned} pro Monat geplant. Gemessen über die letzten {days} Tage, auf einen Monat hochgerechnet: {actual}, eine Abweichung von {gap}.",
+      "title": "Ihr Plan im Vergleich zu Ihrem ersten Monat",
+      "compared": "Sie haben {planned} pro Monat geplant. Gemessen über die letzten {days} Tage, auf einen Monat hochgerechnet: {actual}, eine Abweichung von {gap}.",
       "tooEarly": "Bisher gemessene Tage: {days} von {needed}. Der Vergleich kommt, sobald es genug sind.",
-      "otherCurrency": "Dein Plan ist in {planned}, deine Verkäufe werden in {measured} gemessen. Es wird nichts umgerechnet, deshalb werden sie nicht verglichen.",
-      "noPlan": "Dein Plan hatte keine Schätzung der Kunden, also gibt es keinen geplanten Monat zum Vergleich.",
-      "kept": "Dein Plan wird durch das Gemessene nicht verändert. Beides bleibt, nebeneinander.",
-      "customers": "Kunden: Du hast {planned} pro Monat geplant; die gemessenen Bestellungen kommen auf {actual} pro Monat, eine Abweichung von {gap}.",
-      "price": "Preis: Du hast {planned} pro Verkauf geplant; der gemessene durchschnittliche Verkauf liegt bei {actual}, eine Abweichung von {gap}.",
-      "costs": "Kosten: Noch aus keinem verbundenen System gemessen, deshalb gelten deine angegebenen Kosten so, wie du sie angegeben hast.",
+      "otherCurrency": "Ihr Plan ist in {planned}, Ihre Verkäufe werden in {measured} gemessen. Es wird nichts umgerechnet, deshalb werden sie nicht verglichen.",
+      "noPlan": "Ihr Plan hatte keine Schätzung der Kunden, also gibt es keinen geplanten Monat zum Vergleich.",
+      "kept": "Ihr Plan wird durch das Gemessene nicht verändert. Beides bleibt, nebeneinander.",
+      "customers": "Kunden: Sie haben {planned} pro Monat geplant; die gemessenen Bestellungen kommen auf {actual} pro Monat, eine Abweichung von {gap}.",
+      "price": "Preis: Sie haben {planned} pro Verkauf geplant; der gemessene durchschnittliche Verkauf liegt bei {actual}, eine Abweichung von {gap}.",
+      "costs": "Kosten: Noch aus keinem verbundenen System gemessen, deshalb gelten Ihre angegebenen Kosten so, wie Sie sie angegeben haben.",
       "not": {
         "customers": {
           "subscription": "Kunden: Bestellungen sind keine Abonnenten, deshalb werden die Kunden eines Abonnements noch nicht verglichen.",
-          "no_estimate": "Kunden: Dein Plan hatte keine Schätzung der Kunden, mit der sich vergleichen ließe.",
+          "no_estimate": "Kunden: Ihr Plan hatte keine Schätzung der Kunden, mit der sich vergleichen ließe.",
           "no_orders": "Kunden: Bestellungen wurden noch nicht an genug Tagen gemessen."
         },
         "price": {
@@ -11684,12 +11774,12 @@
       "fixture": "die Testverbindung"
     },
     "describe": {
-      "label": "Beschreibe deine Idee in eigenen Worten (optional)",
+      "label": "Beschreiben Sie Ihre Idee in eigenen Worten (optional)",
       "placeholder": "Zum Beispiel: eine kleine Kaffeebar in der Nähe des Bahnhofs, Kaffee zum Mitnehmen und Gebäck für Pendler. Ich würde etwa so viel verlangen wie die Ketten, die Miete ist der größte Kostenpunkt, und ich habe etwas Erspartes für den Start.",
       "button": "Formular daraus ausfüllen",
       "working": "Wird gelesen…",
-      "filled": "{count, plural, one {# Antwort wurde} other {# Antworten wurden}} aus deiner Beschreibung ausgefüllt. Prüfe jede einzelne: Nichts zählt, bevor du das Formular abschickst.",
-      "fromText": "aus deiner Beschreibung, bitte prüfen",
+      "filled": "{count, plural, one {# Antwort wurde} other {# Antworten wurden}} aus Ihrer Beschreibung ausgefüllt. Prüfen Sie jede einzelne: Nichts zählt, bevor Sie das Formular abschicken.",
+      "fromText": "aus Ihrer Beschreibung, bitte prüfen",
       "none": "Daraus ließ sich keine Antwort herauslesen. Fülle stattdessen das Formular unten aus.",
       "short": "Beschreibe die Idee in ein, zwei Sätzen und bleib unter einer Seite.",
       "tooMany": "Von hier wurden vorerst zu viele Beschreibungen gelesen. Fülle stattdessen das Formular unten aus.",
@@ -11736,11 +11826,11 @@
       "customer": "wer kaufen würde",
       "revenue_model": "wie das Geld hereinkommt",
       "price": "der Preis",
-      "variable_cost": "was dich ein Verkauf kostet",
+      "variable_cost": "was Sie ein Verkauf kostet",
       "customers_month": "die Kunden pro Monat",
       "fixed_month": "die monatlichen Kosten",
       "startup": "die Startkosten",
-      "capital": "das Geld, mit dem du startest",
+      "capital": "das Geld, mit dem Sie starten",
       "team": "wie viele Menschen darin arbeiten",
       "ramp_months": "wie lange es bis zu vollen Verkäufen dauert"
     },
@@ -11752,12 +11842,12 @@
       "buy": "Zu diesem Preis würde ich das kaufen",
       "thanks": "Danke. Das ist gezählt, und sonst wird nichts erfasst.",
       "sectionTitle": "Eine Testseite, die Interesse misst",
-      "why": "Erstelle eine einfache Seite mit einer Zeile zu deinem Angebot und deinem Preis, und teile ihren Link dort, wo deine Kunden sind. Sie zählt Besuche und wie viele Leute sagen, dass sie kaufen würden, damit das Ergebnis gemessen und nicht eingetippt ist.",
-      "pitchLabel": "Eine Zeile zu dem, was du anbieten würdest",
+      "why": "Erstellen Sie eine einfache Seite mit einer Zeile zu Ihrem Angebot und Ihrem Preis, und teilen Sie den Link dort, wo Ihre Kunden sind. Die Seite zählt Besuche und wie viele Leute sagen, dass sie kaufen würden, damit das Ergebnis gemessen und nicht eingetippt ist.",
+      "pitchLabel": "Eine Zeile zu dem, was Sie anbieten würden",
       "pitchHint": "Zum Beispiel: frischer Kaffee am Bahnhof, fertig in einer Minute",
       "pitchRule": "Halte es bei einer kurzen Zeile aus Worten, ohne Links oder Adressen.",
       "make": "Testseite erstellen",
-      "yours": "Deine Testseite: „{pitch}“",
+      "yours": "Ihre Testseite: „{pitch}“",
       "copy": "Link kopieren",
       "counts": "Bisher {visits} Besuche, {interested} haben gesagt, dass sie kaufen würden.",
       "tooFew": "Für eine Auswertung braucht es mindestens {min} Besuche.",
@@ -11774,7 +11864,7 @@
       "title": "Pläne"
     },
     "kicker": "Pläne",
-    "title": "Bezahle für das, was ScaleX tun darf",
+    "title": "Bezahlen Sie für das, was ScaleX tun darf",
     "intro": "Jeder Plan beginnt mit einem Schattenmonat: ScaleX zeigt, was es getan hätte, bewertet, und ändert nichts.",
     "interval": {
       "month": "Monatlich",
@@ -11789,19 +11879,19 @@
       "extra_business": "Weiteres Unternehmen"
     },
     "what": {
-      "watch": "Deine Zahlen im Blick, jeden Monat eine neue Diagnose, der Vergleich mit ähnlichen Unternehmen, Hinweise, der Monatsauszug und die Schattenbewertung.",
-      "act": "Alles aus Watch, und ScaleX setzt um, wozu du Ja sagst: Beiträge, Anzeigen, die Texte deiner Seite, Lagerbestand und Buchungen.",
-      "autonomous": "Alles aus Act, und ScaleX handelt selbst innerhalb deiner Grenzen, auch bei deinen Anzeigen, mit der Garantie.",
+      "watch": "Ihre Zahlen im Blick, jeden Monat eine neue Diagnose, der Vergleich mit ähnlichen Unternehmen, Hinweise, der Monatsauszug und die Schattenbewertung.",
+      "act": "Alles aus Watch, und ScaleX setzt um, wozu Sie Ja sagen: Beiträge, Anzeigen, die Texte Ihrer Seite, Lagerbestand und Buchungen.",
+      "autonomous": "Alles aus Act, und ScaleX handelt selbst innerhalb Ihrer Grenzen, auch bei Ihren Anzeigen, mit der Garantie.",
       "extra_business": "Ein weiteres Unternehmen, im selben Plan wie das erste."
     },
     "ceiling": "Reicht bis Stufe {station} dessen, was ScaleX tun darf",
-    "guarantee": "Die Garantie, nur bei Autonomous: Zeigt das Ledger in einem Quartal nicht mindestens das Dreifache deiner Gebühr an belegtem Geld, ist das nächste Quartal kostenlos. ScaleX prüft und schreibt es selbst gut.",
+    "guarantee": "Die Garantie, nur bei Autonomous: Zeigt das Ledger in einem Quartal nicht mindestens das Dreifache Ihrer Gebühr an belegtem Geld, ist das nächste Quartal kostenlos. ScaleX prüft und schreibt es selbst gut.",
     "noGuarantee": "Keine Garantie in diesem Plan: ScaleX handelt hier nicht selbst und verspricht deshalb kein Ergebnis.",
-    "credit": "Für eine Diagnose bezahlt? Sie wird von deiner ersten Rechnung abgezogen.",
+    "credit": "Für eine Diagnose bezahlt? Sie wird von Ihrer ersten Rechnung abgezogen.",
     "choose": "{tier} wählen",
-    "signIn": "Bitte anmelden, um einen Plan zu wählen.",
+    "signIn": "Anmelden und Plan wählen",
     "notArmed": "Zahlungen sind noch nicht eingeschaltet. Bis dahin kann nichts berechnet werden.",
-    "failed": "Das hat nicht begonnen. Versuch es gleich noch einmal.",
+    "failed": "Das hat nicht begonnen. Versuchen Sie es gleich noch einmal.",
     "free": "Noch unsicher? Für den kostenlosen Check reichen ein paar eigene Zahlen, ganz ohne Konto."
   },
   "billing": {
@@ -12585,7 +12675,7 @@
       "shop": "Ein Onlineshop",
       "salon": "Ein Salon",
       "cafe": "Ein Café",
-      "sales": "Verkäufe pro Monat",
+      "sales": "Umsatz pro Monat",
       "perPerson": "Umsatz pro Person im Monat, bei einem Team von {team}",
       "average": "EU-Durchschnitt, bis {people} Personen: {amount} (Eurostat, {year}{estimated, select, yes {, geschätzt} other {}})"
     },
@@ -12661,7 +12751,7 @@
         "line": "Sagen Sie, worum es in Ihrem nächsten Video geht, und Sie bekommen Ideen dafür, jede mit Text und Drehliste.",
         "go": "Videoideen holen",
         "s1": "Sagen Sie, worum es im Video geht",
-        "s2": "Freigabe für die Idee, die Ihnen gefällt",
+        "s2": "Erteilen Sie die Freigabe für die Idee, die Ihnen gefällt",
         "s3": "Drehen Sie nach dem Drehblatt"
       },
       "site": {
@@ -12797,7 +12887,8 @@
     },
     "stopped": {
       "title": "Warn-E-Mails sind aus.",
-      "body": "Ich sende Ihnen keine Warnungen mehr per E-Mail. Sie erscheinen weiterhin in der App und auf Ihrem Telefon, und unter <alerts>Einstellungen</alerts> können Sie die E-Mails wieder einschalten."
+      "body": "Ich sende Ihnen keine Warnungen mehr per E-Mail. Sie erscheinen weiterhin in der App und auf Ihrem Telefon, und unter <alerts>Einstellungen</alerts> können Sie die E-Mails wieder einschalten.",
+      "bodyNoPhone": "Ich sende Ihnen keine Warnungen mehr per E-Mail. Sie erscheinen weiterhin in der App, und unter <alerts>Einstellungen</alerts> können Sie die E-Mails wieder einschalten."
     },
     "ask": {
       "title": "Warn-E-Mails beenden?",

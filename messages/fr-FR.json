@@ -1814,7 +1814,7 @@
       "title": "Propositions · ScaleX",
       "one": "Proposition · ScaleX"
     },
-    "module": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} other {{module}}}",
+    "module": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} diagnosis {rapport} conversation {issu d’une conversation} site {site web} crm {clients} content {publications} ads {publicités} alert_review {objectifs} benchmarks {entreprises similaires} bundles {lots} hours {horaires d’ouverture} payments {paiements} pipeline {affaires avec des entreprises} presence {site web et pages} reviews {avis} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Lecture de la file d’attente…",
     "notRecorded": "cette décision n’a pas été enregistrée",
     "failNote": "{count, plural, one {# non enregistrée : {errors}.} many {# non enregistrées : {errors}.} other {# non enregistrées : {errors}.}}",
@@ -2303,7 +2303,7 @@
       "none": "Rien n’est encore branché.",
       "writesUnknown": "L’accès en écriture n’a pas pu être lu.",
       "canWrite": "Écriture possible pour {labels} : uniquement ce que vous validez.",
-      "nothingWritten": "Rien ne peut être écrit.",
+      "nothingWritten": "Je ne peux rien modifier.",
       "readOnly": "Pour {labels}, une autorisation détenue permettrait d’écrire ; ScaleX ne s’en sert que pour lire."
     },
     "status": {
@@ -3002,7 +3002,8 @@
         "development_access": "niveau développement : les limites les plus basses de Meta, prévues pour le développement",
         "standard_access": "accès standard : environ {base} + {perAd} × le nombre de publicités actives, en appels par heure sur ce compte publicitaire",
         "note": "Meta limite, selon le niveau, le nombre d’appels que ScaleX peut effectuer chaque heure sur ce compte publicitaire. C’est suffisant pour une entreprise, pas pour toute une clientèle. ScaleX attend la prochaine exécution chaque fois que Meta indique que {share} de la limite est utilisée. Des limites plus élevées nécessitent l’examen de Meta, que ScaleX sollicitera dès qu’il comptera {calls, plural, one {# appel réussi} many {# appels réussis} other {# appels réussis}} en {days, plural, one {# jour} many {# jours} other {# jours}}."
-      }
+      },
+      "onRecord": "Le texte enregistré, en anglais"
     },
     "email": {
       "aria": "E-mail de campagne",
@@ -3055,7 +3056,8 @@
         "body": "Vous ne donnez à ScaleX aucun mot de passe ni aucune clé pour cela. Chaque campagne ne part qu’aux clients qui ont explicitement accepté d’avoir de vos nouvelles, chacun étant revérifié au moment de l’envoi, et chaque e-mail comporte son propre lien de désinscription, appliqué immédiatement et définitivement."
       },
       "realSendsOff": "Les envois réels de {label} sont coupés jusqu’à la fin du test de deux semaines sans surveillance. Rien n’a été envoyé ; la validation reste acquise. L’envoi aura lieu à la première exécution après leur activation.",
-      "sharedSender": "Pour l’instant, les campagnes et les e-mails de connexion de ScaleX partent de la même adresse d’envoi. Si une campagne suscitait de nombreuses plaintes pour spam, les e-mails de connexion pourraient aussi être ralentis."
+      "sharedSender": "Pour l’instant, les campagnes et les e-mails de connexion de ScaleX partent de la même adresse d’envoi. Si une campagne suscitait de nombreuses plaintes pour spam, les e-mails de connexion pourraient aussi être ralentis.",
+      "senderBelow": "le nom et l’adresse que vous indiquez ci-dessous"
     },
     "google": {
       "sectionLabel": "Fiche d’établissement Google · un consentement distinct",
@@ -3508,6 +3510,10 @@
     "group": {
       "social": "Réseaux sociaux",
       "other": "Tout le reste"
+    },
+    "filePick": {
+      "choose": "Choisir un fichier",
+      "none": "Aucun fichier choisi"
     }
   },
   "landing": {
@@ -3835,6 +3841,11 @@
       "title": "Politique de confidentialité",
       "speakingHead": "Répondre à voix haute",
       "speaking": "Lorsque vous appuyez sur « Parler », votre navigateur transforme votre voix en texte. Lorsque le navigateur peut le faire sur votre appareil, l’audio y reste. Sinon, c’est l’éditeur de votre navigateur qui s’en charge : dans Chrome, Google. ScaleX ne reçoit jamais l’audio et n’en stocke aucun. Seuls les mots que vous choisissez d’enregistrer, de demander ou d’envoyer sont sauvegardés, exactement comme si vous les aviez tapés, et rien n’est enregistré du seul fait de parler."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "body": "Cette adresse ne mène à aucune page. Elle contient peut-être une erreur, ou la page a été déplacée.",
+      "home": "Aller à la page d’accueil"
     }
   },
   "resume": {
@@ -6102,7 +6113,8 @@
     "evidence": {
       "channel": "Canal : {channel} · d’après votre profil",
       "goal": "Objectif : {goal}",
-      "goalUnknown": "un objectif que vous avez fixé"
+      "goalUnknown": "un objectif que vous avez fixé",
+      "fact": "De votre profil : {fact}"
     },
     "withdraw": {
       "confirm": "Le retirer ? Cela supprime la publication sur {platform}. L’enregistrement reste ici ; la publication ne pourra pas être remise en ligne.",
@@ -6279,12 +6291,12 @@
       "label": "Par rapport à vos vidéos précédentes, jour {day} :",
       "next": "Écrire la suivante à partir de celle-ci",
       "word": {
-        "winner": "GAGNANTE",
-        "rework_body": "À RETRAVAILLER",
-        "rework_hook": "À RETRAVAILLER",
-        "drop": "À ABANDONNER",
-        "ordinary": "HABITUEL",
-        "too_early": "TROP TÔT"
+        "winner": "Gagnante",
+        "rework_body": "À retravailler",
+        "rework_hook": "À retravailler",
+        "drop": "À abandonner",
+        "ordinary": "Habituel",
+        "too_early": "Trop tôt"
       },
       "means": {
         "winner": "Faites-en deux ou trois variantes.",
@@ -6317,6 +6329,39 @@
       "adAll": "tous les pays où vous vendez",
       "adOther": "un autre pays",
       "adOtherLabel": "Nom du pays"
+    },
+    "stored": {
+      "label": {
+        "post": "Rédigé avec l’aide de l’IA.",
+        "shotList": "Liste de plans préparée avec l’aide de l’IA.",
+        "brief": "Brief préparé avec l’aide de l’IA.",
+        "edit": "Montage d’images réelles avec l’aide de l’IA. Aucune image générée par IA.",
+        "image": "Image générée par IA. Ce n’est pas une vraie photo.",
+        "video": "Vidéo générée par IA. Ce ne sont pas de vraies images."
+      },
+      "why": "Pourquoi : {why}",
+      "shot": {
+        "title": "Liste de plans : {what}",
+        "say": "Que dire (à votre façon) :",
+        "phone": "Filmez avec un téléphone ; la salle de montage coupe, sous-titre et recadre pour {channel}.",
+        "demo": "Une vidéo problème et démonstration sur {what} : le problème dans les {seconds} premières secondes, puis la solution, filmée pour de vrai, avec vos mots.",
+        "trend": "Une vidéo de tendance sur {what} : choisissez un format connu qui monte en ce moment et faites écrire des idées dans le studio. Elle s’ouvre sur la tendance puis passe à votre produit, qui y répond. Recréez la tendance avec vos images ou celles de l’IA, jamais avec le clip de quelqu’un d’autre.",
+        "s1": "Ouvrez sur {what} dans les mains de quelqu’un, en pleine utilisation. Pas de logo, pas d’introduction.",
+        "w1": "La première seconde décide de tout ; le produit en action est votre meilleure ouverture.",
+        "s2": "Vous, face caméra, une phrase : le problème que cela résout, avec les mots de votre entretien.",
+        "w2": "Cela dit à qui cela s’adresse avec vos mots, pas ceux d’un script.",
+        "s3": "Gros plan sur {what} : la texture, le mécanisme, la partie que le client touche en premier.",
+        "w3": "Les détails inspirent confiance ; des images trop lisses font publicité.",
+        "s4": "Quinze secondes de travail : atelier, préparation, écran, tel qu’il est vraiment.",
+        "w4": "Filmer le travail est la façon la moins chère d’inspirer confiance, et vos concurrents ne peuvent pas l’imiter.",
+        "s5": "L’avant et l’après, ou le résultat : où en est le client une fois que cela a marché.",
+        "w5": "Les résultats font vendre ; les caractéristiques expliquent.",
+        "w5goal": "Cela montre le résultat visé par votre objectif : « {goal} ».",
+        "s6": "Un vrai moment client si vous en avez un : déballage, première utilisation, un message reçu (avec accord).",
+        "w6": "Une vraie réaction vaut mieux que n’importe quel script ; mieux vaut s’en passer que la mettre en scène.",
+        "s7": "Vous à nouveau, une phrase de fin : quoi faire ensuite, dit une fois, simplement.",
+        "w7": "Une seule demande claire ; plusieurs s’annulent."
+      }
     }
   },
   "customers": {
@@ -6558,22 +6603,23 @@
     },
     "running": {
       "days": "{count, plural, one {# jour} many {# jours} other {# jours}}",
-      "live": "EN COURS",
-      "stopped": "ARRÊTÉE"
+      "live": "En cours",
+      "stopped": "Arrêtée"
     },
     "format": {
-      "video": "VIDÉO",
-      "image": "IMAGE",
-      "multi": "CARROUSEL / VERSIONS"
+      "video": "Vidéo",
+      "image": "Image",
+      "multi": "Carrousel ou versions"
     },
     "source": {
-      "fact": "VOTRE FAIT",
-      "finding": "DIAGNOSTIC",
-      "voice": "VOS MOTS",
-      "post": "VOTRE PUBLICATION",
-      "competitor": "CONCURRENT",
-      "ad": "PUB DE LA NICHE",
-      "trend": "TENDANCE"
+      "fact": "Votre profil",
+      "finding": "Diagnostic",
+      "voice": "Vos mots",
+      "post": "Votre publication",
+      "competitor": "Concurrent",
+      "ad": "Publicité de votre métier",
+      "trend": "Tendance",
+      "cited": "{source} ({numbers})"
     },
     "notice": {
       "readNow": "Bibliothèque publicitaire lue à l’instant.",
@@ -6609,10 +6655,15 @@
       "notReadCopy": "Je relève les publicités que les entreprises comme la vôtre ont maintenues le plus longtemps, d’après ce qu’en montre la Bibliothèque publicitaire publique de Meta.",
       "lastTry": "Dernière tentative, le {day} : {reason}.",
       "foundTitle": "{count, plural, one {# concept publicitaire} many {# concepts publicitaires} other {# concepts publicitaires}} de {businesses, plural, one {# entreprise} many {# entreprises} other {# entreprises}}, lus le {day}",
-      "ranked": "Classés par longévité · un indicateur indirect, PAS UN RÉSULTAT",
-      "searched": "Recherche : {terms}, publicités diffusées dans ce pays : {country} ; {ads, plural, one {# publicité lue} many {# publicités lues} other {# publicités lues}} en {requests, plural, one {# requête} many {# requêtes} other {# requêtes}}. OBSERVÉ dans la Bibliothèque publicitaire publique de Meta ; les accroches, les offres et les appels à l’action sont repérés par de simples motifs, et laissés vides quand aucun ne correspond.",
+      "ranked": "Classées par durée de diffusion, pas par résultats",
+      "searched": "Recherche : {terms}, publicités diffusées dans ce pays : {country} ; {ads, plural, one {# publicité lue} many {# publicités lues} other {# publicités lues}} en {requests, plural, one {# requête} many {# requêtes} other {# requêtes}}. Source : la Bibliothèque publicitaire publique de Meta ; les accroches, les offres et les appels à l’action sont repérés par de simples motifs, et laissés vides quand aucun ne correspond.",
       "quotedTerm": "« {term} »",
-      "competitorsOnly": "vos concurrents uniquement"
+      "competitorsOnly": "vos concurrents uniquement",
+      "caveat": {
+        "proxy": "La Bibliothèque publicitaire de Meta n’affiche aucun résultat pour les publicités ordinaires d’une entreprise : ni dépenses, ni portée, ni ventes. Je classe selon la durée de diffusion et le nombre de versions actives. Peu d’annonceurs continuent de payer une publicité qui ne marche pas, mais c’est un indicateur indirect, pas une mesure.",
+        "coverage": "Elle couvre les publicités diffusées dans l’UE ou au Royaume-Uni. Celles qu’une entreprise diffuse ailleurs n’y figurent pas.",
+        "format": "Le format vient des champs de la Bibliothèque : vidéo ou image selon la recherche ; plusieurs titres signifient plusieurs cartes ou versions."
+      }
     },
     "table": {
       "business": "Entreprise",
@@ -6654,7 +6705,8 @@
       "question": "Question : {question}",
       "payoff": "Résolu à {seconds} s",
       "on_screen": "À l’écran : « {text} »",
-      "cta": "Se termine sur : {cta}"
+      "cta": "Se termine sur : {cta}",
+      "cites": "Sources : {list}"
     },
     "trend": {
       "title": "Ou partir d’une tendance",
@@ -6711,7 +6763,7 @@
       "trend_bridge": "Pont de tendance"
     },
     "video": {
-      "label": "VIDÉO IA",
+      "label": "Vidéo IA",
       "title": "Pas encore d’images ? Trois candidates IA",
       "titleOff": "Vidéo IA",
       "realFirst": "Les vraies images d’abord. Ceci est la solution de repli pour une liste de plans de ce brief qui n’a pas encore d’images. Ce qui est envoyé est construit à partir des faits de votre profil et du brief, jamais à partir de mots tapés par quelqu’un, et chaque clip porte la mention générée par IA dès qu’il existe.",
@@ -6724,18 +6776,18 @@
       "generating": "Envoi des trois à Higgsfield…",
       "approvedNote": "Validé. L’argent n’est dépensé que lorsque vous lancez la génération.",
       "notOffered": "Non proposé : {reason}",
-      "setLabel": "CANDIDATES · {day}",
+      "setLabel": "Candidates · {day}",
       "setCost": "{cost} pour la série",
       "candidate": "Candidate {n}",
       "pick": "Prendre celle-ci",
       "picking": "Mise en place…",
       "noPlayer": "Votre navigateur ne peut pas lire ce clip.",
       "state": {
-        "generating": "EN COURS",
-        "ready": "PRÊTE",
-        "failed": "ÉCHEC",
-        "chosen": "CHOISIE",
-        "not_chosen": "NON CHOISIE · CONSERVÉE"
+        "generating": "En cours",
+        "ready": "Prête",
+        "failed": "Échec",
+        "chosen": "Choisie",
+        "not_chosen": "Non choisie, conservée"
       },
       "making": "Génération en cours : {ready} sur {total} prêtes.",
       "makingNote": "Vous pouvez quitter cette page. ScaleX les récupère tant qu’elle est ouverte, et une fois par jour en arrière-plan ; une candidate prête peut déjà être choisie.",
@@ -6745,6 +6797,20 @@
       "label": "Publicités et vidéos",
       "ideas": "Idées de votre métier",
       "yours": "Votre ton, vos photos et vos briefs"
+    },
+    "sourceText": {
+      "goal": "L’objectif : {goal}",
+      "estimate": "{line} (estimation)",
+      "listed": "{name} (un concurrent que vous avez indiqué)",
+      "ad": "{format}, {days, plural, one {# jour} many {# jours} other {# jours}} de diffusion{live, select, yes {, toujours en cours} other {}}, {versions, plural, one {# version} many {# versions} other {# versions}}",
+      "opens": "commence par « {text} »",
+      "offer": "offre : « {text} »",
+      "cta": "bouton : « {text} »",
+      "sells": "vend : {text}",
+      "prices": "prix : {text}",
+      "strong": "point fort : {text}",
+      "weak": "point faible : {text}",
+      "rated": "note {rating}/{best}{count, plural, =0 {} one { (# avis)} many { (# avis)} other { (# avis)}}"
     }
   },
   "site": {
@@ -7068,7 +7134,7 @@
       "isSocial": "L’adresse donnée est une page sur une autre plateforme : « {quote} »",
       "physicalOnly": "Vous avez dit que l’entreprise est uniquement physique.",
       "socialNames": "Vous l’avez nommé : « {quote} »",
-      "socialOther": "Votre réponse sur les comptes de réseaux sociaux ne le nomme pas : « {quote} »",
+      "socialOther": "Votre réponse sur les comptes de réseaux sociaux n’indique pas que vous en ayez un : « {quote} »",
       "saidUnknown": "Vous avez dit ne pas être sûr.",
       "skipped": "Vous avez passé la question.",
       "notAsked": "Pas encore demandé.",
@@ -10622,6 +10688,30 @@
         "tiktokScope": "TikTok indique que le compte n’autorise plus ScaleX à publier. Reconnectez TikTok depuis Plateformes connectées.",
         "tiktokGrant": "La connexion TikTok ne correspond plus à ce que vous avez accepté, ScaleX a donc cessé de l’utiliser. Reconnectez TikTok depuis Plateformes connectées.",
         "instagramLapsed": "La connexion Instagram a expiré ou a été retirée, rien n’a donc été publié. Reconnectez-vous avec Instagram depuis Plateformes connectées."
+      },
+      "consent": {
+        "metaPage": "ScaleX peut publier sur la Page que vous choisissez, et supprimer ces publications lorsque vous en retirez une.",
+        "metaInstagram": "ScaleX peut publier des posts et des Reels sur le compte Instagram que vous choisissez, chacun seulement une fois que vous l’avez validé.",
+        "metaDelete": "ScaleX peut supprimer un post Instagram qu’il a publié : lorsque vous le retirez, il disparaît.",
+        "tiktokPost": "ScaleX peut publier les vidéos que vous validez sur le compte TikTok avec lequel vous vous connectez, chacune avec la confidentialité et les réglages que vous avez choisis pour elle.",
+        "tiktokNoDelete": "TikTok ne permet pas aux applications de supprimer une publication, ScaleX ne peut donc pas en retirer : pour en enlever une, supprimez-la dans l’application TikTok.",
+        "instagramPost": "ScaleX peut publier des posts et des Reels sur le compte Instagram avec lequel vous vous connectez, chacun seulement une fois que vous l’avez validé.",
+        "instagramNoDelete": "Instagram ne permet pas à ScaleX de supprimer un post publié de cette façon, ScaleX ne peut donc pas le retirer : pour l’enlever, supprimez-le dans l’application Instagram.",
+        "metaAds": "ScaleX peut mettre en pause ou relancer des campagnes, modifier leur budget quotidien, et créer en pause de nouvelles campagnes, ensembles de publicités, créations et publicités à partir de posts que vous validez. ScaleX ne touchera jamais à la facturation ni aux moyens de paiement.",
+        "tiktokAdsRead": "ScaleX lit une fois par jour les dépenses quotidiennes de chaque campagne et les achats sur le site que TikTok lui attribue.",
+        "tiktokAdsChange": "ScaleX peut mettre en pause ou relancer une campagne, ou modifier son budget quotidien, à chaque fois seulement après votre validation. TikTok accorde cela en même temps que la lecture ; ScaleX le garde donc comme un consentement distinct que vous pouvez révoquer.",
+        "tiktokAdsNever": "ScaleX ne crée ni ne supprime jamais de campagne, et ne touche jamais à la facturation ni aux moyens de paiement.",
+        "emailSend": "ScaleX peut envoyer les campagnes que vous validez, avec {sender} comme expéditeur, aux clients qui ont expressément accepté de recevoir de vos nouvelles.",
+        "emailNever": "ScaleX n’écrira jamais à une personne qui n’a pas expressément accepté, ou qui s’est désinscrite.",
+        "googleOne": "Google propose une seule autorisation pour les fiches d’entreprise : elle permet à une application de lire vos avis, mais aussi de publier et modifier des réponses et de modifier votre fiche.",
+        "googleReads": "ScaleX s’en sert pour lire vos avis une fois par jour. ScaleX peut publier une réponse que vous avez validée, mot pour mot et signalée comme rédigée avec l’aide de l’IA, et peut modifier les horaires de votre fiche une fois que vous avez validé la modification exacte.",
+        "googleNever": "ScaleX ne modifie jamais rien d’autre sur votre fiche et ne touche jamais à la facturation. Chaque réponse et chaque changement d’horaires peut être annulé depuis ScaleX.",
+        "revoke": "Vous pouvez la révoquer ici à tout moment, et ScaleX supprime aussitôt l’accès qu’il détient.",
+        "gadsOne": "Google propose une seule autorisation pour l’API Google Ads : elle permet à une application de lire vos campagnes, vos budgets et vos publicités, mais aussi de les modifier.",
+        "gadsReads": "ScaleX s’en sert pour lire vos dépenses quotidiennes et vos résultats. ScaleX ne modifie quelque chose que lorsque vous validez une proposition : mettre en pause ou relancer une campagne, ou modifier son budget quotidien de moitié au plus. ScaleX ne touche jamais à la facturation ni aux moyens de paiement.",
+        "shopItems": "ScaleX peut créer un lot que vous avez validé et baisser le prix d’un article que vous avez validé, de moitié au plus et jamais sous son coût. Les deux peuvent être annulés depuis ScaleX.",
+        "shopPages": "ScaleX peut modifier le texte d’une page de votre boutique une fois que vous avez validé la modification exacte, et vérifie ensuite que la page se charge toujours.",
+        "shopNever": "ScaleX ne touche jamais au passage en caisse, aux paiements, aux commandes, aux clients, à la livraison, aux taxes ni aux remises, et ne supprime jamais rien."
       }
     },
     "bookings": {
@@ -11799,7 +11889,7 @@
     "noGuarantee": "Pas de garantie avec cette formule : ScaleX n’agit pas seul ici, il ne promet donc pas de résultat.",
     "credit": "Vous avez payé un diagnostic ? Il est déduit de votre première facture.",
     "choose": "Choisir {tier}",
-    "signIn": "Connectez-vous pour choisir une formule.",
+    "signIn": "Connectez-vous pour choisir une formule",
     "notArmed": "Les paiements ne sont pas encore activés. Rien ne peut être facturé d’ici là.",
     "failed": "Cela n’a pas démarré. Réessayez dans un instant.",
     "free": "Pas encore sûr ? Essayez le bilan gratuit : quelques chiffres à vous, sans compte."
@@ -12797,7 +12887,8 @@
     },
     "stopped": {
       "title": "Les e-mails d’alerte sont désactivés.",
-      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Réglages</alerts>."
+      "body": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application et sur votre téléphone, et vous pouvez réactiver les e-mails dans <alerts>Réglages</alerts>.",
+      "bodyNoPhone": "Je ne vous enverrai plus d’alertes par e-mail. Elles restent visibles dans l’application, et vous pouvez réactiver les e-mails dans <alerts>Réglages</alerts>."
     },
     "ask": {
       "title": "Arrêter les e-mails d’alerte ?",

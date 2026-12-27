@@ -1001,6 +1001,7 @@
 }
 .q-rev-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 10px;
 }
@@ -1008,7 +1009,7 @@
   flex: none;
 }
 .q-rev-row .q-rev-note {
-  flex: 1 1 auto;
+  flex: 1 1 200px;
   font-size: 13.5px;
 }
 .q-evtoggle {
@@ -1574,7 +1575,8 @@
     grid-template-columns: 120px minmax(0, 1fr);
   }
   .q-bars {
-    grid-template-columns: max-content minmax(96px, 1fr) max-content;
+    /* A long name wraps before it pushes the figures off the card. */
+    grid-template-columns: fit-content(84px) minmax(56px, 1fr) max-content;
     gap: 8px;
   }
 }

@@ -385,15 +385,19 @@ const NOT_PRICES = new RegExp(
 );
 const FIGURE = /(?<!\d)\d{1,3}(?:[ .,]\d{3})+(?!\d)|\d+(?:[.,]\d{1,2}(?!\d))?/g;
 
+/** A line that reads as an address: a postcode, or a street's own word. Its last figure is a house number. */
+const ADDRESS_LINE = re(
+  `(?<!\\d)\\d{4,6}(?!\\d)|${words("utca* | utja | ut | ter | tere | korut* | setany | koz | krt | u | street | st | road | rd | avenue | ave | lane | square | platz | allee | weg | rue | place | bd | boulevard | calle | c/ | avenida | avda | plaza | paseo | ул | улица | пр | проспект | пер | наб | д | дом")}|(?:stra(?:ss|ß)e|str\\.?|gasse|platz|weg)\\s\\d|[路街号號]`,
+);
+
 /**
  * Pure: figures with no currency, as many menus write their prices. At the
- * end of a line ("Espresso 590", "Hajvágás 6000-9000") one is enough when
- * it is three digits, has decimals or follows a colon, dots or a dash; a
- * lone small one may be a house number. Within a line it takes two of a
- * size: a postcode and a house number are one of each.
+ * end of a line ("Espresso 590", "Espresso 4", "Hajvágás 6000-9000") one is
+ * enough, unless the line is an address and the figure a house number.
+ * Within a line it takes two of a size: a postcode and a house number are
+ * one of each.
  */
 function bareFigures(text: string): boolean {
-  let small = 0;
   const short = new Set<string>();
   const long = new Set<string>();
   for (const line of text.split("\n")) {
@@ -401,8 +405,7 @@ function bareFigures(text: string): boolean {
     const m = /(?:^|[^\p{L}\d]|\p{Script=Han})(\d{1,3}(?:[ .,]\d{1,3})?|\d{4,5})$/u.exec(end);
     if (m) {
       const led = /(?:[:_·•=]|\.\.|\s[-–—])\s?$/.test(end.slice(0, -m[1]!.length));
-      if (led || m[1]!.length > 2) return true;
-      small += 1;
+      if (led || m[1]!.length > 2 || !ADDRESS_LINE.test(line)) return true;
     }
     for (const [figure] of line.matchAll(FIGURE)) {
       if (/[.,]\d{2}$/.test(figure)) return true;
@@ -411,7 +414,7 @@ function bareFigures(text: string): boolean {
       else if (digits < 7) long.add(figure);
     }
   }
-  return small > 1 || short.size > 1 || long.size > 1;
+  return short.size > 1 || long.size > 1;
 }
 
 /** Pure: how sure it is that the page shows prices, or could hold one. */

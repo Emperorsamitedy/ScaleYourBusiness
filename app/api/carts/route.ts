@@ -22,7 +22,7 @@ import { proposals } from "../../../db/schema";
 import { matchingSession, resolveAccess } from "../../../lib/auth/access";
 import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
 import { careState } from "../../../lib/care/day-zero";
-import { watchingUntil } from "../../../lib/care/watch-words";
+import { watchingUntilIn } from "../../../lib/care/watch-words-in";
 import { cartsApply, loadCarts } from "../../../lib/carts/load";
 import type { CartsMeasure } from "../../../lib/carts/measure";
 import { CARTS, WIN_BACK, ruleOfThumb } from "../../../lib/carts/measure";
@@ -103,7 +103,7 @@ export async function GET(): Promise<NextResponse> {
     const posture = await outboundPosture(access.profile_id);
     const held =
       care?.watch_ends_at && now.toISOString() < care.watch_ends_at
-        ? watchingUntil(care.watch_ends_at)
+        ? watchingUntilIn(care.watch_ends_at, words.locale)
         : posture === "disabled"
           ? words.tr("held.noConsent")
           : null;

@@ -65,7 +65,7 @@ import type { DealAge, PipelineSentenceWords, Staleness } from "./maths";
 import { dealAge, englishPipelineWords, staleDeals, staleness } from "./maths";
 import type { DealStage } from "./stages";
 import { STAGE_LABELS, isOpenStage } from "./stages";
-import { watchingUntil } from "../care/watch-words";
+import { watchingUntilIn } from "../care/watch-words-in";
 import { businessLanguage } from "../llm/language-of";
 
 export const PIPELINE_MODULE = "pipeline";
@@ -135,7 +135,7 @@ export async function followUpHold(
   }
   const care = await careState(profileId);
   if (care?.watch_ends_at && now.toISOString() < care.watch_ends_at) {
-    return watchingUntil(care.watch_ends_at);
+    return watchingUntilIn(care.watch_ends_at, words.locale);
   }
   if ((await outboundPosture(profileId)) === "disabled") {
     return words.tr("hold.noConsent", { question: CONSENT_QUESTION });

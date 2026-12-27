@@ -134,7 +134,7 @@
 }
 
 .st-screen .st-changes {
-  padding: 8px 15px 14px;
+  padding: 14px 20px;
 }
 .st-screen .st-table tbody td,
 .st-screen .st-table tbody th {
@@ -166,13 +166,8 @@
 }
 
 .st-screen .st-expect {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 14px 22px;
-  align-items: end;
   padding: 15px 20px 17px;
   border-top: 1px solid var(--rule-soft);
-  border-bottom: 3px double var(--sheet-ink);
 }
 .st-screen .st-expect-line {
   margin: 0;
@@ -289,10 +284,7 @@
     padding-right: 14px;
   }
   .st-screen .st-changes {
-    padding: 8px 4px 14px;
-  }
-  .st-screen .st-expect {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
   }
   /* ruled tables become labelled records */
   .st-screen .st-table thead {
@@ -367,6 +359,10 @@
   margin: 0 0 22px;
 }
 .st-tile {
+  /* Paper: its button takes the paper's inks, or it is light on light. */
+  --ink: var(--sheet-ink);
+  --mut: var(--sheet-ink-2);
+  --on-ember: var(--paper);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -493,6 +489,10 @@
 /* Where customers can find you (TASKS-PRESENCE.md P-1 to P-3): shown only
    when the business lacks a website or a page, or nobody knows yet. */
 .pr-card {
+  /* Paper: its buttons take the paper's inks, or the solid one is light on light. */
+  --ink: var(--sheet-ink);
+  --mut: var(--sheet-ink-2);
+  --on-ember: var(--paper);
   margin: 0 0 22px;
   padding: 18px 20px;
   border-radius: var(--r-card);

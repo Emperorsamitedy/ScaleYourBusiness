@@ -18,7 +18,8 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { dayMonth } from "../../lib/i18n/format";
+import { eurText, type ShownRate } from "../../lib/fx/shown";
+import { dayMonth, dayMonthYear } from "../../lib/i18n/format";
 import {
   V2,
   V2_CURRENCY,
@@ -138,14 +139,24 @@ function Bar({ who, screen, children }: { who: string; screen: ReactNode; childr
   );
 }
 
-export function LandingV2({ prices }: { prices: V2Prices }) {
+export function LandingV2({
+  prices,
+  rate = null,
+}: {
+  prices: V2Prices;
+  /** The rate the free-check demo is shown at (Hungarian: forints); null shows euros. */
+  rate?: ShownRate | null;
+}) {
   const { tr, locale } = useTr("landingV2");
   const rich = useTranslations("landingV2" as "common") as unknown as Rich;
   const jt = useTranslations("journey");
+  const et = useTranslations("entry");
   const root = useRef<HTMLDivElement>(null);
 
   const eur = (minor: number) => moneyText(minor, V2_CURRENCY, locale);
   const range = (low: number, high: number) => `${eur(low)}–${eur(high)}`;
+  /** The free-check demo's amounts, in the money the free check itself shows this reader. */
+  const checkMoney = (minor: number) => eurText(minor, locale, rate, 3);
   const pct = (n: number, decimals = 0) => `${num(n, decimals, locale)}%`;
   const day = (iso: string) => dayMonth(iso, locale);
   const aMonth = (amount: string) => tr("aMonth", { amount });
@@ -266,16 +277,17 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
     aMonth: (low, high) => aMonth(low === high ? eur(high) : range(low, high)),
     dayOf: (n) => tr("s5.dayOf", { day: num(n, 0, locale), days: num(V2.chartDays, 0, locale) }),
     money: eur,
+    checkSales: checkMoney,
     sales: (count) => num(count, 0, locale),
     range: (low, high) => (high > low ? range(low, high) : eur(low)),
     margin: (n) => pct(n, 1),
     checkBeside: (kind, sales) => {
       const r = checkBeside(kind, sales);
       return {
-        own: eur(r.own_minor),
+        own: checkMoney(r.own_minor),
         average: tr("s8.average", {
           people: num(V2.check.eurostat.up_to, 0, locale),
-          amount: eur(r.average_minor),
+          amount: checkMoney(r.average_minor),
           year: String(V2.check.eurostat.year),
           estimated: r.estimated ? "yes" : "no",
         }),
@@ -1178,7 +1190,7 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                   <label htmlFor="lx-sales" className="st2" style={at(2)}>
                     <span>{tr("s8.sales")}</span>
                     <span className="m" data-m="ckRevOut">
-                      {eur(V2.check.start_minor)}
+                      {checkMoney(V2.check.start_minor)}
                     </span>
                   </label>
                   <input
@@ -1200,6 +1212,11 @@ export function LandingV2({ prices }: { prices: V2Prices }) {
                     <p className="foot" data-m="ckAvg">
                       {demo.average}
                     </p>
+                    {rate && (
+                      <p className="foot">
+                        {et("rateNote", { day: dayMonthYear(rate.date, locale) })}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

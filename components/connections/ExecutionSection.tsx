@@ -25,12 +25,14 @@
 //
 // L-3d: the section's words are the "connections.write" catalogue, and so
 // are the setup's notes, steps, operations and access-level copy
-// (write-words.ts). The consent lines and the confirmation phrase stay the
-// registry's English: the consent's hash covers them as shown and typed.
+// (write-words.ts). The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import type { PlatformGroup } from "./patch";
 import { inGroup } from "./patch";
 import { bold, useCn, useSaid } from "./useCn";
@@ -182,16 +184,20 @@ function opWords(t: CnTr, o: Operation): string {
 }
 
 function ConsentLines({ provider }: { provider: ExecProvider }) {
+  const said = useSaid();
   return (
-    <ul className="cn-consent">
-      {provider.consent.map((c, i) => (
-        // One scope can stand behind two lines, so the scope alone is no key.
-        <li key={`${c.scope}:${i}`}>
-          <span className="cn-consent-why">{c.why}</span>
-          <span className="cn-scope">{c.grant}</span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="cn-consent">
+        {provider.consent.map((c, i) => (
+          // One scope can stand behind two lines, so the scope alone is no key.
+          <li key={`${c.scope}:${i}`}>
+            <span className="cn-consent-why">{said(c.why)}</span>
+            <span className="cn-scope">{c.grant}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={provider.consent.map((c) => c.why)} />
+    </>
   );
 }
 

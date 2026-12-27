@@ -8,6 +8,8 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "../../../db";
 import { businessProfiles } from "../../../db/schema";
+import { requestLocale } from "../../../lib/i18n/server";
+import { proposalIn } from "../../../lib/proposals/title-words";
 import { buildTrustView } from "../../../lib/trust/scorecard";
 
 export async function GET(): Promise<NextResponse> {
@@ -20,7 +22,10 @@ export async function GET(): Promise<NextResponse> {
     .where(eq(businessProfiles.id, profileId));
   if (!row) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
-    return NextResponse.json(await buildTrustView(row.id));
+    const [view, locale] = await Promise.all([buildTrustView(row.id), requestLocale()]);
+    // What ScaleX wrote is stored in English and said in the reader's language.
+    const history = view.history.map((h) => ({ ...h, proposal: proposalIn(h.proposal, locale) }));
+    return NextResponse.json({ ...view, history });
   } catch (error) {
     console.error(JSON.stringify({ event: "trust_error", ...logSafeError(error) }));
     return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });

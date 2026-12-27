@@ -144,6 +144,7 @@ export function RecordSheet({
             const isOpen = open === rowKey;
             const isFlagged = fact.question_id !== null && flagged.has(fact.question_id);
             const gap = fact.status === "unknown" || fact.status === "skipped";
+            const basis = basisWord(fact, tr);
             return (
               <li key={rowKey} className="ix-rec-item">
                 <div
@@ -176,10 +177,12 @@ export function RecordSheet({
                   >
                     {value.text}
                   </span>
-                  <span className="ix-rec-basis">
-                    {basisWord(fact, tr)}
-                    {isFlagged && <span className="flag drift">{t("toReconcile")}</span>}
-                  </span>
+                  {(basis !== null || isFlagged) && (
+                    <span className="ix-rec-basis">
+                      {basis}
+                      {isFlagged && <span className="flag drift">{t("toReconcile")}</span>}
+                    </span>
+                  )}
                 </div>
                 {isOpen && canChange && (
                   <ul className="ix-change-wrap">

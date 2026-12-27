@@ -51,7 +51,7 @@ interface Trial {
   status: string;
   created_at: string;
   decided_at: string | null;
-  verdict: { verdict: string; arithmetic: string } | null;
+  verdict: { verdict: string; delta_pct: number | null; arithmetic: string } | null;
 }
 interface HoursView {
   trials: Trial[];
@@ -305,8 +305,26 @@ function PlainRow({
   );
 }
 
+/** A trial's verdict in the reader's words; its arithmetic is written in English only. */
+function useVerdictLine(): (v: NonNullable<Trial["verdict"]>) => string {
+  const { tr, locale } = useTr("history.plain");
+  return (v) => {
+    const word = tr(`verdict.${v.verdict}`);
+    if (locale === "en") return `${word}: ${v.arithmetic}`;
+    if (v.delta_pct === null) return word;
+    const change = new Intl.NumberFormat(intlTag(locale), {
+      style: "percent",
+      maximumFractionDigits: 1,
+      signDisplay: "exceptZero",
+    }).format(v.delta_pct / 100);
+    return `${word}: ${change}`;
+  };
+}
+
 function Trials({ trials }: { trials: Trial[] }) {
   const { tr } = useTr("hours");
+  const status = useTr("site").tr;
+  const verdictLine = useVerdictLine();
   if (trials.length === 0) {
     return (
       <div className="hr-trial-row">
@@ -325,13 +343,9 @@ function Trials({ trials }: { trials: Trial[] }) {
           <li key={t.id}>
             <span>
               {t.summary}
-              {t.verdict && (
-                <span className="hr-trial-sub">
-                  {t.verdict.verdict.replace("_", " ")}: {t.verdict.arithmetic}
-                </span>
-              )}
+              {t.verdict && <span className="hr-trial-sub">{verdictLine(t.verdict)}</span>}
             </span>
-            <span className="word boxed low">{t.status}</span>
+            <span className="word boxed low">{status(`status.${t.status}`)}</span>
           </li>
         ))}
       </ul>
@@ -386,6 +400,8 @@ function ZonePicker({ onSaved }: { onSaved: () => void }) {
 
 function TrialsCard({ trials }: { trials: Trial[] }) {
   const { tr } = useTr("hours");
+  const status = useTr("site").tr;
+  const verdictLine = useVerdictLine();
   return (
     <section className="hr-inset" aria-labelledby="hr-trials-head">
       <h2 id="hr-trials-head">{trials.length > 0 ? tr("trials.title") : tr("trials.none")}</h2>
@@ -395,13 +411,9 @@ function TrialsCard({ trials }: { trials: Trial[] }) {
             <li key={t.id}>
               <span>
                 {t.summary}
-                {t.verdict && (
-                  <span className="hr-trial-sub">
-                    {t.verdict.verdict.replace("_", " ")}: {t.verdict.arithmetic}
-                  </span>
-                )}
+                {t.verdict && <span className="hr-trial-sub">{verdictLine(t.verdict)}</span>}
               </span>
-              <span className="word boxed low">{t.status}</span>
+              <span className="word boxed low">{status(`status.${t.status}`)}</span>
             </li>
           ))}
         </ul>

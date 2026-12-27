@@ -10,12 +10,14 @@
 // manage several, and revokes in one confirmed click.
 //
 // L-3d: the section's words are the "connections.google" catalogue, with
-// the lines /reviews shares from "reviews.google". The consent lines and
-// the phrase stay the registry's English: the consent's hash covers them.
+// the lines /reviews shares from "reviews.google". The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isGoogleReason } from "../../lib/google-business/reasons";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
 import { GOOGLE_NEED_KEYS, storedDay } from "./words";
 
@@ -207,11 +209,12 @@ export function GoogleBusinessSection({
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>
-                    <span className="cn-consent-why">{line}</span>
+                    <span className="cn-consent-why">{said(line)}</span>
                     <span className="cn-scope">{view.scope}</span>
                   </li>
                 ))}
               </ul>
+              <ConsentRecord lines={view.consent} />
               {c === null && !view.configured && view.not_set_up && (
                 <p className="cn-note">{tg("notSetUp")}</p>
               )}

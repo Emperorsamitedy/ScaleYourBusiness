@@ -60,6 +60,9 @@ import { ProposalError } from "../../../lib/proposals/service";
 import { nicheView, readNicheAds } from "../../../lib/research/niche";
 import { requireRole } from "../../../lib/auth/roles";
 import { requestLocale } from "../../../lib/i18n/server";
+import { trFor } from "../../../lib/i18n/server-tr";
+import { loadFactWords } from "../../../lib/bank/words";
+import { sourcesIn } from "../../../lib/content/source-words";
 import type { RoleAction } from "../../../lib/auth/roles";
 
 // P6-03: generating only submits now (the owner's decision of 2026-11-09);
@@ -105,9 +108,15 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       studioVideoView(access.profile_id, generationSetup(), now),
       openSlot(access.profile_id, request.nextUrl.searchParams.get("slot"), now),
     ]);
+    // What a brief was written from is stored in English and by key: named for the reader here.
+    const locale = await requestLocale();
+    const fw = await loadFactWords(locale);
     return NextResponse.json({
       niche,
-      briefs,
+      briefs: briefs.map((b) => ({
+        ...b,
+        sources: sourcesIn(b.sources, fw, trFor(locale, "studio"), locale),
+      })),
       goals: goals
         .filter((g) => g.statement !== null)
         .map((g) => ({ goal_id: g.goal_id, statement: g.statement })),

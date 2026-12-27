@@ -300,6 +300,8 @@
   font-size: 14px;
 }
 .pg .st-rows dd {
+  flex: 0 0 auto;
+  max-width: 62%;
   margin: 0;
   font-family: var(--f-fig);
   font-variant-numeric: tabular-nums;
@@ -343,5 +345,15 @@
   }
   .pg .st-fig {
     text-align: left;
+    white-space: normal;
+  }
+  /* A range is longer than a phone's column has left: it goes under its bar. */
+  .pg .vz-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg .vz-bar-fig {
+    text-align: left;
+    white-space: normal;
+    padding-bottom: 8px;
   }
 }

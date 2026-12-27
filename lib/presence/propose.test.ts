@@ -165,7 +165,7 @@ describe("a business with no website and no pages", () => {
     ).assumptions;
     expect(evidence[0]).toMatchObject({
       statement:
-        'No Facebook Page: your answer about social accounts doesn\'t name one: "none yet"',
+        'No Facebook Page: your answer about social accounts doesn\'t say you have one: "none yet"',
       source_field: "marketing.social_accounts",
     });
 

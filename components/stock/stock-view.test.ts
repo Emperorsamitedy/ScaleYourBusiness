@@ -345,6 +345,15 @@ describe("said plainly (2026-11-28)", () => {
         }),
       ),
     ).toBe("About 16 a day for the 10 days delivery takes: 157.");
+    // Rounded up apart, the parts still add up as they are read: 249 and 9 make 258, never 248.
+    expect(
+      plainWhy(
+        coverItem({
+          per_day: 24.82,
+          reorder: { ...reorder, lead_demand: 248.2, safety: 9, before_moq: 258, moq: null },
+        }),
+      ),
+    ).toContain(": 249. Plus 9 spare in case it sells faster: 258.");
     expect(plainWhy(coverItem())).toBeNull();
     expect(plainWhy(coverItem({ reorder, per_day: null }))).toBeNull();
   });

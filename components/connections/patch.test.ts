@@ -70,14 +70,14 @@ describe("headline", () => {
   it("counts only sources that are actually reading", () => {
     expect(
       headline([{ status: "connected" }, { status: "connected" }, { status: "failed" }], []),
-    ).toBe("2 sources read. Nothing can be written.");
-    expect(headline([{ status: "connected" }], [])).toBe("1 source read. Nothing can be written.");
+    ).toBe("2 sources read. I can't change anything.");
+    expect(headline([{ status: "connected" }], [])).toBe("1 source read. I can't change anything.");
   });
   it("says when nothing is reading, and when nothing is plugged in", () => {
     expect(headline([{ status: "failed" }], [])).toBe(
-      "Nothing is reading right now. Nothing can be written.",
+      "Nothing is reading right now. I can't change anything.",
     );
-    expect(headline([], [])).toBe("Nothing is plugged in yet. Nothing can be written.");
+    expect(headline([], [])).toBe("Nothing is plugged in yet. I can't change anything.");
   });
   it("never hides a write connection", () => {
     expect(
@@ -85,7 +85,7 @@ describe("headline", () => {
     ).toBe("1 source read. Meta publishing can write: only what you approve.");
     expect(
       headline([{ status: "connected" }], [{ status: "disconnected", label: "Meta publishing" }]),
-    ).toBe("1 source read. Nothing can be written.");
+    ).toBe("1 source read. I can't change anything.");
   });
   it("I-45a: a consent held only to read says so, and never hides a real write beside it", () => {
     const google = {
@@ -105,7 +105,7 @@ describe("headline", () => {
       "Nothing is plugged in yet. Meta publishing can write: only what you approve. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
     );
     expect(headline([], [{ ...google, status: "disconnected" }])).toBe(
-      "Nothing is plugged in yet. Nothing can be written.",
+      "Nothing is plugged in yet. I can't change anything.",
     );
   });
   it("doesn't claim nothing can write when the write side is unknown", () => {

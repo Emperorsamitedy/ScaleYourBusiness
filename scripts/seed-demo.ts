@@ -2260,6 +2260,7 @@ async function seed(): Promise<void> {
     const { FAKE_AD_LIBRARY_TOKEN, ceramicsNiche, fakeAdLibrary } =
       await import("../lib/research/ad-library-fake");
     const { writeBrief } = await import("../lib/content/brief");
+    const { POTTERY_HOOKS, cited } = await import("../lib/content/brief-fixture");
     const niche = await readNicheAds({
       profileId: ids.profile,
       accountId: ids.account,
@@ -2285,7 +2286,6 @@ async function seed(): Promise<void> {
       const salt = find((t) => t.startsWith("Saltmarsh Pottery"), "A");
       const furnace = find((t) => t.startsWith("Little Furnace"), "A");
       const finding = find(() => true, "D");
-      const shot = (s: string, why: string, cites: string[]) => ({ shot: s, why, cites });
       return {
         text: JSON.stringify({
           audience: {
@@ -2296,77 +2296,7 @@ async function seed(): Promise<void> {
             text: "The Speckled Everyday Mug, thrown and glazed in the Kilkenny studio, from the shop.",
             cites: [mug, price],
           },
-          hooks: [
-            {
-              hook: "No two of these mugs come out of our kiln alike.",
-              script:
-                "This is the Speckled Everyday Mug. Aoife throws each one on the wheel here in Kilkenny, Niall dips it in our oatmeal glaze, and the fire decides the rest. Some speckle heavily, some hardly at all. Pick the one that looks like your mornings.",
-              cites: [salt, mug, voice],
-              shots: [
-                shot(
-                  "Hands centring clay on the wheel, close, no intro card.",
-                  "Long-running videos in the niche open on the making, not a logo.",
-                  [salt],
-                ),
-                shot(
-                  "The mug dipped into the oatmeal glaze bucket, one smooth pull.",
-                  "The glaze is what makes yours different; show it happening.",
-                  [mug],
-                ),
-                shot(
-                  "Three finished mugs side by side, turned slowly to the light.",
-                  "Shows the variation the script promises.",
-                  [mug, voice],
-                ),
-              ],
-            },
-            {
-              hook: "Twelve hours in the kiln. Here is the moment we open it.",
-              script:
-                "We load the kiln on Wednesday night and wait. Twelve hours later the door opens and we find out what the glaze did. This shelf is this week's batch of Speckled Everyday Mugs, and these are the ones going up on the shop.",
-              cites: [furnace, mug],
-              shots: [
-                shot(
-                  "The kiln door, closed, a hand on the latch.",
-                  "A reveal held for a second keeps people watching.",
-                  [furnace],
-                ),
-                shot(
-                  "The door swinging open on a full shelf, heat haze if there is any.",
-                  "The payoff of the hook, filmed for real.",
-                  [furnace],
-                ),
-                shot(
-                  "Lifting one mug off the shelf and turning it in your hand.",
-                  "Brings it from the kiln to the customer's eye line.",
-                  [mug],
-                ),
-              ],
-            },
-            {
-              hook: "Why a mug made by hand costs what it does.",
-              script:
-                "Every Speckled Everyday Mug is thrown, trimmed, handled, glazed and fired by the two of us. That is most of a week before it reaches you. You are paying for that week, and for a mug nobody else has. It is in the shop now.",
-              cites: [mug, price, finding],
-              shots: [
-                shot(
-                  "A quick cut through each step: throwing, trimming, the handle going on.",
-                  "The price makes sense once the work is visible.",
-                  [price],
-                ),
-                shot(
-                  "You, to camera, saying the last line plainly.",
-                  "The owner saying it reads as honest, not as an ad.",
-                  [voice],
-                ),
-                shot(
-                  "The mug on a breakfast table with coffee in it.",
-                  "Ends on the mug in use, the thing being bought.",
-                  [mug],
-                ),
-              ],
-            },
-          ],
+          hooks: POTTERY_HOOKS.map((h) => cited(h, [mug, voice, salt, furnace])),
         }),
         cost_eur: 0,
         model: "seed-stand-in (no model call)",

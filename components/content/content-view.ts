@@ -273,11 +273,6 @@ export function publishLine(
   }
 }
 
-/** A short, real handle for an item: the first four hex digits of its id. */
-export function shortId(prefix: string, id: string): string {
-  return `${prefix}-${id.replace(/-/g, "").slice(0, 4).toUpperCase()}`;
-}
-
 /** P3-23b: what /content needs of a published item's measured outcome (lib/trust/post-readback). */
 export interface PerformanceLike {
   verdict: "helped" | "did_nothing" | "backfired" | "too_early" | "unmeasured";

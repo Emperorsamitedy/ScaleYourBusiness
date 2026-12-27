@@ -7,6 +7,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { shownCurrency } from "../../lib/fx/shown";
 import type { IdeaAnswers, IdeaResult } from "../../lib/ideas/check";
 import { ShareLink } from "../ladder/ShareLink";
 import { useTr } from "../sheet/useTr";
@@ -68,7 +69,8 @@ const whole = (v: string) => Number.parseInt(v, 10);
 
 export function IdeaForm(p: IdeaFormProps) {
   const { tr, locale } = useTr("ideas");
-  const [a, setA] = useState(EMPTY);
+  // The reader's own money until a country is picked: forints in Hungarian.
+  const [a, setA] = useState({ ...EMPTY, currency: shownCurrency(locale) ?? EMPTY.currency });
   const [unknown, setUnknown] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

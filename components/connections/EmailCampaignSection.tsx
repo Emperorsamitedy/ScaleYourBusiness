@@ -11,13 +11,14 @@
 // so what is shown is exactly what is recorded. A typed phrase, not a
 // click, grants it; disconnect is one click.
 //
-// L-3d: the section's words are the "connections.email" catalogue. The
-// consent lines and the phrase stay the registry's English, because the
-// consent's hash covers them as shown and typed.
+// L-3d: the section's words are the "connections.email" catalogue. The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useState } from "react";
 import { emailConsentLines, senderIdentity } from "../../lib/execution/email-sender";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
 import { storedDay } from "./words";
 
@@ -77,11 +78,9 @@ export function EmailCampaignSection({
   const confirmed = typed.trim().toLowerCase() === view.confirm_phrase;
   const lines =
     view.consent ??
-    (ready
-      ? emailConsentLines(senderIdentity(name, replyTo))
-      : view.consent_template.map((l) =>
-          l.split("{sender}").join("the name and address you give below"),
-        ));
+    (ready ? emailConsentLines(senderIdentity(name, replyTo)) : view.consent_template);
+  /** A line in the reader's language; a sender not given yet is said as one to be given. */
+  const shown = (line: string) => said(line).split("{sender}").join(t("senderBelow"));
 
   const grant = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -164,13 +163,18 @@ export function EmailCampaignSection({
               <ul className="cn-consent">
                 {lines.map((line) => (
                   <li key={line}>
-                    <span className="cn-consent-why">{line}</span>
+                    <span className="cn-consent-why">{shown(line)}</span>
                     <span className="cn-scope">
                       {c ? c.granted_scopes.join(" · ") : "email.send_marketing"}
                     </span>
                   </li>
                 ))}
               </ul>
+              <ConsentRecord
+                lines={lines.map((l) =>
+                  l.split("{sender}").join("the name and address you give below"),
+                )}
+              />
             </ConsentFold>
             {c !== null && (
               <div className="cn-wp-detail">

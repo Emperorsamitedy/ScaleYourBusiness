@@ -138,6 +138,15 @@ describe("a social account", () => {
     });
   });
 
+  it("is missing when the owner says they don't have it, though they name it", () => {
+    const states = detectPresence(facts({ social: said("Nincs Instagramunk, csak Facebook") }));
+    expect(byKind(states, "instagram").state).toBe("missing");
+    expect(byKind(states, "facebook").state).toBe("present");
+    const site = detectPresence(facts({ website: said("nincs, csak Facebook oldalunk van") }));
+    expect(byKind(site, "website").state).toBe("missing");
+    expect(byKind(site, "facebook").state).toBe("present");
+  });
+
   it("reads the names in Russian and an address on the platform", () => {
     expect(namesPlatform("есть инстаграм", "instagram")).toBe(true);
     expect(namesPlatform("www.tiktok.com/@anna", "tiktok")).toBe(true);

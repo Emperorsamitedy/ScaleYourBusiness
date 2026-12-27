@@ -414,6 +414,35 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* When posts go out, and where an ad is shown: a label and its choices on one line. */
+.ct-screen .ct-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.ct-screen .ct-clock :is(select, input) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font: inherit;
+}
+.ct-screen .ct-clock :is(select, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.ct-screen .ct-clock-why {
+  flex: 1 1 100%;
+  font-size: 13px;
+  color: var(--mut);
+}
 .ct-screen .ct-next {
   display: inline-block;
   padding: 10px 0;
@@ -576,11 +605,11 @@
     text-transform: var(--caps, uppercase);
     color: var(--sheet-ink-2);
   }
-  .ct-screen .ct-table tbody td[data-label="State"] {
-    padding-top: 8px;
-  }
-  .ct-screen .ct-table tbody td[data-label="State"]::before {
+  .ct-screen .ct-table tbody td:not([data-label])::before {
     content: none;
+  }
+  .ct-screen .ct-table tbody td:empty {
+    display: none;
   }
   .ct-screen .ct-detail-body {
     flex-direction: column;

@@ -359,11 +359,13 @@ export function plainWhy(item: CoverItemView, w: StockWords = ENGLISH()): string
   // The busy weeks are said whenever the order counts them: the demand over the delivery
   // time is above the plain pace (the run-out's own `boosted` flag can differ).
   const boosted = item.boosted || r.lead_demand > item.per_day * item.lead.days * 1.02;
+  // The spare is the rest of the total, so the lines add up as they are read.
+  const demand = r.safety > 0 ? r.before_moq - r.safety : r.lead_demand;
   const parts = [
     tr(boosted ? "order.whyBoost" : "order.whyPlain", {
       perDay,
       days: item.lead.days,
-      demand: num(r.lead_demand, 0, locale),
+      demand: num(demand, 0, locale),
     }),
   ];
   if (r.safety > 0) {

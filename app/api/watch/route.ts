@@ -12,7 +12,9 @@ import { businessProfiles, fieldRecords } from "../../../db/schema";
 import { openInterruptions } from "../../../lib/anomaly/detect";
 import { thresholdTexts } from "../../../lib/anomaly/thresholds";
 import { modeInForce } from "../../../lib/mode/service";
+import { requestLocale } from "../../../lib/i18n/server";
 import { watchLog } from "../../../lib/watch/job";
+import { lineIn } from "../../../lib/watch/line";
 
 export async function GET(): Promise<NextResponse> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
@@ -24,6 +26,7 @@ export async function GET(): Promise<NextResponse> {
     .where(eq(businessProfiles.id, profileId));
   if (!row) return NextResponse.json({ error: "no intake session" }, { status: 401 });
 
+  const locale = await requestLocale();
   const decision = await modeInForce(profileId);
   const log = await watchLog(profileId);
   const goals = await goalStatements(profileId, log);
@@ -42,6 +45,8 @@ export async function GET(): Promise<NextResponse> {
       at: entry.at,
       kind: entry.kind,
       detail: entry.detail,
+      // The same line in the reader's language; `detail` stays as it was logged.
+      line: lineIn(entry, locale),
       // A goal's weekly check says which goal it is about: three goals
       // checked on one morning otherwise read as one line three times.
       subject: goals.get(goalIdOf(entry.meta) ?? "") ?? null,

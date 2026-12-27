@@ -112,7 +112,14 @@ export function CashChart({
   const H = bare ? (narrow ? 96 : 124) : narrow ? 160 : 220;
   // Words at the lines' ends need the room; a phone keeps the figures alone.
   const worded = plain !== undefined && !narrow;
-  const AXIS_W = worded ? 200 : narrow ? 64 : 76;
+  // A phone's figures get the width the longest of them takes (about 6.6 px a character).
+  const figure = Math.max(
+    0,
+    ...[pts[pts.length - 1]?.high ?? 0, pts[pts.length - 1]?.low ?? 0, model.line.amount].map(
+      (v) => wholeMoney(v, model.currency, locale).length,
+    ),
+  );
+  const AXIS_W = worded ? 200 : Math.max(narrow ? 64 : 76, 10 + Math.ceil(figure * 6.6));
   const height = TOP + H + 28;
   const plotR = width - AXIS_W;
   const step = (plotR - 12) / Math.max(1, pts.length - 1);

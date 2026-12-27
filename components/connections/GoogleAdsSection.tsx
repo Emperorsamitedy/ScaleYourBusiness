@@ -13,12 +13,14 @@
 // and revokes in one confirmed click.
 //
 // The words are the "connections.googleAds" catalogue, sharing the plain
-// verbs with "connections.google". The consent lines and the phrase stay
-// the registry's English: the consent's hash covers them.
+// verbs with "connections.google". The phrase
+// stays English; the consent lines are said in the reader's language, with
+// the registry's English the consent's hash covers beside them (ConsentRecord).
 
 import { useEffect, useState } from "react";
 import { isGoogleAdsReason } from "../../lib/google-ads/reasons";
 import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
 import { bold, useCn, useSaid } from "./useCn";
 import { storedDay } from "./words";
 
@@ -209,11 +211,12 @@ export function GoogleAdsSection({
               <ul className="cn-consent">
                 {view.consent.map((line) => (
                   <li key={line}>
-                    <span className="cn-consent-why">{line}</span>
+                    <span className="cn-consent-why">{said(line)}</span>
                     <span className="cn-scope">{view.scope}</span>
                   </li>
                 ))}
               </ul>
+              <ConsentRecord lines={view.consent} />
               <dl className="cn-facts">
                 <dt>{t("accessLevel.title")}</dt>
                 <dd>{levelWords}</dd>

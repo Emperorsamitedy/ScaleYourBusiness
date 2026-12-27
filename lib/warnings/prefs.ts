@@ -5,7 +5,7 @@
 
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { users } from "../../db/schema";
+import { pushSubscriptions, users } from "../../db/schema";
 import { WARNING_PREF_KEY, verifyWarningStopToken, warningPref } from "./switch";
 
 export { WARNING_STOP_TOKEN_RE, verifyWarningStopToken, warningStopToken } from "./switch";
@@ -22,8 +22,14 @@ export async function setWarningPref(userId: string, enabled: boolean): Promise<
   return rows[0]?.account_id ?? null;
 }
 
-/** W-6, the stop page's read: null = not a link SYB minted. Writes nothing. */
-export async function viewWarningStop(token: string): Promise<{ stopped: boolean } | null> {
+/**
+ * W-6, the stop page's read: null = not a link SYB minted. `phone` is whether
+ * this person has a device switched on for phone alerts, so the page only says
+ * warnings still reach a phone when one is. Writes nothing.
+ */
+export async function viewWarningStop(
+  token: string,
+): Promise<{ stopped: boolean; phone: boolean } | null> {
   const userId = verifyWarningStopToken(token);
   if (!userId) return null;
   const [row] = await db
@@ -31,7 +37,12 @@ export async function viewWarningStop(token: string): Promise<{ stopped: boolean
     .from(users)
     .where(eq(users.id, userId));
   if (!row) return null;
-  return { stopped: warningPref(row.prefs) === false };
+  const devices = await db
+    .select({ id: pushSubscriptions.id })
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.user_id, userId))
+    .limit(1);
+  return { stopped: warningPref(row.prefs) === false, phone: devices.length > 0 };
 }
 
 /** W-6, the POST: switch warning emails off, now. Idempotent. Null = not a link SYB minted. */

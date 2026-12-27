@@ -14,7 +14,7 @@
 //            holds it, a sales channel runs on it, or the owner named it
 //   missing  the owner's own answer shows it does not: a website answer
 //            that names no web address, a "physical only" business, an
-//            answer about social accounts that names none of this platform
+//            answer about social accounts that doesn't say this one is used
 //   unknown  nothing on file says either way, or the owner said they don't
 //            know: a question to ask, never a proposal
 //
@@ -22,6 +22,8 @@
 // (rule 6), with the owner's words quoted where they were the basis, so the
 // card that proposes building something can show why. No model is called,
 // nothing is fetched: this reads what the caller hands it.
+
+import { saidInUse } from "../connectors/in-use";
 
 /** The four places ScaleX looks for. */
 export const PRESENCE_KINDS = ["website", "facebook", "instagram", "tiktok"] as const;
@@ -240,6 +242,8 @@ function website(facts: PresenceFacts): PresenceState {
   );
 }
 
+const SOCIAL_KINDS = ["facebook", "instagram", "tiktok"] as const;
+
 /** The ecommerce_platform codes that are a shop on a social platform. */
 const SHOP_CODE: Readonly<Record<Exclude<PresenceKind, "website">, string>> = {
   facebook: "facebook_shop",
@@ -267,7 +271,7 @@ function social(facts: PresenceFacts, kind: Exclude<PresenceKind, "website">): P
     };
   }
   const site = text(facts.website);
-  if (site !== null && namesPlatform(site, kind)) {
+  if (site !== null && saidInUse(site, SOCIAL_KINDS, namesPlatform).includes(kind)) {
     return {
       kind,
       state: "present",
@@ -277,7 +281,8 @@ function social(facts: PresenceFacts, kind: Exclude<PresenceKind, "website">): P
   const said = text(facts.social);
   const field = PRESENCE_FIELDS.social.field;
   if (said !== null) {
-    return namesPlatform(said, kind)
+    // "Nincs Instagramunk, csak Facebook" names two and has one (TASKS-TEDI 26).
+    return saidInUse(said, SOCIAL_KINDS, namesPlatform).includes(kind)
       ? { kind, state: "present", basis: { field, how: "social_answer_names", quote: said } }
       : { kind, state: "missing", basis: { field, how: "social_answer_names_other", quote: said } };
   }

@@ -23,6 +23,7 @@
 
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../lib/auth/access";
+import { costsNamedIn } from "../../../lib/cash/cost-names";
 import { latestBalance, loadCashInputs } from "../../../lib/cash/load";
 import { cashClaims } from "../../../lib/forecasts/claims";
 import { recordForecastsQuietly } from "../../../lib/forecasts/record";
@@ -86,7 +87,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const words = await requestWords("cashWords");
     // The recorded claims read the English forecast; the screen reads the reader's.
     const english = forecastCash(inputs);
-    const forecast = words.locale === "en" ? english : forecastCash(inputs, {}, words);
+    const named = costsNamedIn(inputs, words.locale);
+    const forecast = words.locale === "en" ? english : forecastCash(named, {}, words);
     if (forecast.status !== "ready" || english.status !== "ready") {
       return NextResponse.json({
         forecast,
@@ -174,7 +176,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       forecast,
       outside,
       tight: tightWeek(forecast, words),
-      scenarios: compareScenarios(inputs, forecast, choice, effect, words),
+      scenarios: compareScenarios(named, forecast, choice, effect, words),
       choice,
       price,
     } satisfies CashView);

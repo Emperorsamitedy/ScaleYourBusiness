@@ -455,7 +455,7 @@ function Weighing({ view }: { view: PipelineView }) {
       label={tr("weigh.labelRate", { basis: basisWord(tr, rate.basis) })}
       meta={rateWords(rate, { tr, locale })}
     >
-      <table className="rt pl-weigh">
+      <table className="rt rt-stack pl-weigh">
         <thead>
           <tr>
             <th scope="col">{tr("weigh.currency")}</th>
@@ -474,9 +474,13 @@ function Weighing({ view }: { view: PipelineView }) {
           {w.lines.map((l) => (
             <tr key={l.currency}>
               <th scope="row">{l.currency}</th>
-              <td className="num">{num(l.deals, 0, locale)}</td>
-              <td className="num">{money(l.open_total, locale)}</td>
-              <td className="num">
+              <td className="num" data-label={tr("weigh.deals")}>
+                {num(l.deals, 0, locale)}
+              </td>
+              <td className="num" data-label={tr("weigh.open")}>
+                {money(l.open_total, locale)}
+              </td>
+              <td className="num" data-label={tr("weigh.likely")}>
                 {rangeOf(roughMoney(l.low, locale), roughMoney(l.high, locale), locale)}
               </td>
             </tr>
@@ -589,7 +593,7 @@ function AddDeal({ busy, act }: { busy: boolean; act: Act }) {
         {/* The example stays ungrouped: the box reads digits and one decimal point in every language. */}
         {field("value", tr("add.value"), { inputMode: "decimal", placeholder: "4800" })}
         {field("currency", tr("add.currency"), { maxLength: 3 })}
-        <label className="pl-field">
+        <label className="pl-field pl-wide">
           <span className="label">{tr("add.valueIs")}</span>
           <select value={f.basis} onChange={(e) => setF({ ...f, basis: e.target.value })}>
             <option value="quoted">{tr("add.quoted")}</option>
@@ -635,7 +639,7 @@ function ImportDeals({ busy, act }: { busy: boolean; act: Act }) {
       }
     >
       <form
-        className="pl-form"
+        className="pl-form pl-form-two"
         onSubmit={(e) => {
           e.preventDefault();
           act({ action: "import", csv, status, statement, currency, value_basis: basis }, (j) => {
@@ -832,8 +836,10 @@ export function PipelineScreen() {
             </ol>
           )}
         </SheetCard>
-        <Weighing view={view} />
-        <DueBy view={view} />
+        <div className="pl-stack">
+          <Weighing view={view} />
+          <DueBy view={view} />
+        </div>
       </div>
 
       <div className="pl-grid">

@@ -10,6 +10,7 @@
 import { dayMonth } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
+import { readStored } from "../../lib/i18n/stored";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import type { NicheView } from "../../lib/research/niche";
@@ -127,13 +128,13 @@ export function parseTerms(raw: string): string[] {
 
 /** What a citation's kind is called on screen (English; the catalogue's `source.<kind>`). */
 export const SOURCE_WORD: Readonly<Record<string, string>> = {
-  fact: "YOUR FACT",
-  finding: "DIAGNOSIS",
-  voice: "YOUR WORDS",
-  post: "YOUR POST",
-  competitor: "COMPETITOR",
-  ad: "NICHE AD",
-  trend: "TREND",
+  fact: "Your profile",
+  finding: "Diagnosis",
+  voice: "Your words",
+  post: "Your post",
+  competitor: "Competitor",
+  ad: "Ad from your trade",
+  trend: "Trend",
 };
 
 /** A citation's kind in the reader's language; an unknown kind shows as its code. */
@@ -141,11 +142,43 @@ export function sourceWord(kind: string, tr: Tr = EN()): string {
   return kind in SOURCE_WORD ? tr(`source.${kind}`) : kind;
 }
 
+/**
+ * What a line rests on, like a footnote: each kind of source once, with the
+ * numbers its sources have in the brief's own list ("Your profile (1, 17), Diagnosis (41)").
+ */
+export function citedWords(
+  cites: readonly { id: string; kind: string }[],
+  sources: readonly { id: string }[],
+  tr: Tr = EN(),
+  locale: AppLocale = "en",
+): string {
+  const kinds = new Map<string, string[]>();
+  for (const c of cites) {
+    const at = sources.findIndex((s) => s.id === c.id);
+    const numbers = kinds.get(c.kind) ?? [];
+    if (at !== -1) numbers.push(countText(at + 1, locale));
+    kinds.set(c.kind, numbers);
+  }
+  return [...kinds]
+    .map(([kind, numbers]) => {
+      const source = sourceWord(kind, tr);
+      return numbers.length > 0
+        ? tr("source.cited", { source, numbers: numbers.join(", ") })
+        : source;
+    })
+    .join(", ");
+}
+
+/** One of the Ad Library's always-shown caveats in the reader's language; a line it doesn't know as it is. */
+export function caveatWord(line: string, tr: Tr = EN()): string {
+  return readStored(line, "studio.niche.caveat", (k, v) => tr(`niche.caveat.${k}`, v));
+}
+
 /** What an ad's format is called on screen (English; the catalogue's `format.<code>`). */
 export const FORMAT_WORD: Readonly<Record<string, string>> = {
-  video: "VIDEO",
-  image: "IMAGE",
-  multi: "CARDS / VERSIONS",
+  video: "Video",
+  image: "Image",
+  multi: "Cards or versions",
 };
 
 /** An ad's format in the reader's language; an unknown format shows as its code. */

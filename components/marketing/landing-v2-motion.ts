@@ -56,6 +56,8 @@ export interface MotionWords {
   aMonth: (low_minor: number, high_minor: number) => string;
   dayOf: (day: number) => string;
   money: (amount_minor: number) => string;
+  /** The free-check demo's own sales figure, in the money the free check shows this reader. */
+  checkSales: (amount_minor: number) => string;
   /** A count of sales, on the tour's plan. */
   sales: (count: number) => string;
   range: (low_minor: number, high_minor: number) => string;
@@ -583,7 +585,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     const average = one("ckAvg");
     const update = () => {
       const minor = Number(sales.value);
-      salesOut.textContent = w.money(minor);
+      salesOut.textContent = w.checkSales(minor);
       const beside = w.checkBeside(kind.value as CheckKind, minor);
       out.textContent = beside.own;
       average.textContent = beside.average;

@@ -30,17 +30,12 @@ export type ZoneLookup = { zone: string; country: string } | { zone: null; reaso
 
 /** Pure: the zone for a country as the owner typed it, or why there is none. */
 export function zoneForCountry(raw: string): ZoneLookup {
-  const text = norm(raw);
-  if (text === "") return { zone: null, reason: "no country given" };
-  for (const [code, entry] of Object.entries(SINGLE_ZONE)) {
-    if (text === code.toLowerCase() || entry.names.includes(text)) {
-      return { zone: entry.zone, country: code };
-    }
-  }
-  for (const [code, names] of Object.entries(MULTI_ZONE)) {
-    if (text === code.toLowerCase() || names.includes(text)) {
-      return { zone: null, reason: `${raw.trim()} has more than one timezone` };
-    }
+  if (norm(raw) === "") return { zone: null, reason: "no country given" };
+  const code = countryCode(raw);
+  const single = code === null ? undefined : SINGLE_ZONE[code];
+  if (code !== null && single) return { zone: single.zone, country: code };
+  if (code !== null && code in MULTI_ZONE) {
+    return { zone: null, reason: `${raw.trim()} has more than one timezone` };
   }
   return { zone: null, reason: `"${raw.trim()}" isn't a country this map knows` };
 }

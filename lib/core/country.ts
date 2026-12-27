@@ -112,14 +112,90 @@ export const MOST_PEOPLE_ZONE: Readonly<Record<string, string>> = {
 
 export const normCountry = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 
+/** The app's languages, each with its own names for countries (lib/i18n/locales; no imports here). */
+const NAME_LANGUAGES = ["en", "es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"] as const;
+
+/** Everyday names the languages' own lists don't carry. */
+const EVERYDAY: Readonly<Record<string, readonly string[]>> = {
+  GB: [
+    "Nagy-Britannia",
+    "Anglia",
+    "Großbritannien",
+    "Grande-Bretagne",
+    "Angleterre",
+    "Gran Bretaña",
+    "Inglaterra",
+    "Соединённое Королевство",
+    "Англия",
+  ],
+  US: ["EEUU", "EE. UU.", "США"],
+  CZ: ["Tschechische Republik", "République tchèque", "República Checa"],
+  NL: ["Holanda", "Hollande", "Голландия"],
+  KR: ["Южная Корея"],
+};
+
+/** A name as it is compared: small letters, no accents ("Nemetorszag"), no punctuation. */
+const plainName = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}]+/gu, " ")
+    .trim();
+
+let named: ReadonlyMap<string, string | null> | null = null;
+/**
+ * Every country's name in the app's seven languages, from Intl. A name two
+ * countries share, in any of the languages, is held as null: it is not
+ * guessed. Every region is read, so a clash with a country these maps don't
+ * hold counts too.
+ */
+function namesHeld(): ReadonlyMap<string, string | null> {
+  if (named) return named;
+  const out = new Map<string, string | null>();
+  const add = (name: string, code: string) => {
+    const key = plainName(name);
+    if (key === "") return;
+    out.set(key, (out.get(key) ?? code) === code && out.get(key) !== null ? code : null);
+  };
+  const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+  // A code since replaced (DD, SU, UK) is the country it became, not a second one.
+  const codes = letters
+    .flatMap((a) => letters.map((b) => a + b))
+    .filter((c) => new Intl.Locale(`und-${c}`).region === c);
+  for (const language of NAME_LANGUAGES) {
+    const names = new Intl.DisplayNames([language], { type: "region", fallback: "none" });
+    for (const code of codes) {
+      const name = names.of(code);
+      if (name) add(name, code);
+    }
+  }
+  for (const [code, list] of Object.entries(EVERYDAY)) for (const n of list) add(n, code);
+  return (named = out);
+}
+
+const ARTICLE = /^(?:(?:the|az?|die|der|das|la|le|les|el|los)\s+|l['’])/iu;
+
+/** A country these maps hold, by its name in one of the app's languages; null when unread or shared. */
+function namedCode(text: string): string | null {
+  const names = namesHeld();
+  const code =
+    names.get(plainName(text)) ?? names.get(plainName(text.replace(ARTICLE, ""))) ?? null;
+  return code !== null && (code in SINGLE_ZONE || code in MULTI_ZONE) ? code : null;
+}
+
+/** Between two countries in a list, in the app's languages ("和" but not the one in "共和国"). */
+const BETWEEN = /[,;/\n、，；与]|和(?!国)|\s+(?:and|és|es|meg|und|y|et|и)\s+|\s*&\s*/iu;
+
 /**
  * Pure: the countries in an owner's list ("United States, Canada", "US and
- * UK"), as ISO alpha-2 codes in the order given, and the parts it can't read.
+ * UK", "Németország és Ausztria"), as ISO alpha-2 codes in the order given,
+ * and the parts it can't read.
  */
 export function countryList(raw: string): { codes: string[]; unread: string[] } {
   const codes: string[] = [];
   const unread: string[] = [];
-  for (const part of raw.split(/[,;/\n]|\s+and\s+|\s*&\s*/i)) {
+  for (const part of raw.split(BETWEEN)) {
     const t = part.trim();
     if (t === "") continue;
     const code = countryCode(t);
@@ -129,7 +205,10 @@ export function countryList(raw: string): { codes: string[]; unread: string[] } 
   return { codes, unread };
 }
 
-/** Pure: the ISO alpha-2 code for a country as the owner typed it, or null. */
+/**
+ * Pure: the ISO alpha-2 code for a country as the owner typed it, in English,
+ * at home or in any of the app's languages, or null.
+ */
 export function countryCode(raw: string): string | null {
   const text = normCountry(raw);
   if (text === "") return null;
@@ -139,5 +218,5 @@ export function countryCode(raw: string): string | null {
   for (const [code, names] of Object.entries(MULTI_ZONE)) {
     if (text === code.toLowerCase() || names.includes(text)) return code;
   }
-  return null;
+  return namedCode(text);
 }
