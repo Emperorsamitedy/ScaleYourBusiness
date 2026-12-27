@@ -350,11 +350,19 @@ export interface StoredRow {
   cells: Record<string, unknown>;
 }
 
+/** What a card opened to change showed: the rows, and the newest record there was then. */
+export interface Shown {
+  ids: string[];
+  at: string;
+}
+
 /** An answer opened from the record to change (TASKS-TEDI 73): its question, and what it says now. */
 export interface ChangeCard {
   /** The fact it was opened from; the save names it. */
   key: string;
   question: IntakeQuestion;
+  /** What the person was shown; the save sends it back. */
+  shown: Shown;
   now:
     | { kind: "value"; wire: unknown; estimate: boolean }
     | { kind: "unknown" }

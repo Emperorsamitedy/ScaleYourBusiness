@@ -27,7 +27,7 @@ import { coerceParsedValue } from "../parser/coerce";
 import { writeField } from "../profile/field-store";
 import { marginFact } from "../profile/fill-rows";
 import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD, marginPercent } from "../profile/margin";
-import { rowsComeOff } from "../profile/named-rows";
+import { rowsComeOff, rowsOfList } from "../profile/named-rows";
 import type { ProfileSection } from "../profile/sections";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions } from "../resolver/applicability";
@@ -54,14 +54,18 @@ import {
   reportingCurrency,
   rowLists,
   settle,
+  takeRowsOff,
   toIntakeQuestion,
 } from "./service";
-import type { AnswerAction, ChangeCard, IntakeState, StoredRow } from "./types";
+import type { AnswerAction, ChangeCard, IntakeState, Shown, StoredRow } from "./types";
 
 const CHANGED = "changed by the owner";
-const TAKEN_OFF = "taken off the list by the owner";
+const RESTATED = "the margin was given again";
+const NO_LONGER_WORKED_OUT = "the price no longer gives this margin";
 /** Where the person was, and in what language they read. */
 export interface ChangeFrom {
+  /** What the card showed when it was opened; without it, the record as it is now. */
+  shown?: Shown | undefined;
   /** The question they were at. */
   back?: string | undefined;
   section?: ProfileSection | undefined;
@@ -74,6 +78,18 @@ const holds = (status: string | undefined): boolean =>
 
 const gone = (key: string): IntakeError =>
   new IntakeError(`${key} can't be changed here`, 409, "not_askable");
+
+const changedSince = (key: string): IntakeError =>
+  new IntakeError(`${key} was changed since it was opened`, 409, "changed_since");
+
+/** Refuses to write over a fact newer than the one the person was shown. */
+function notNewer(o: Opened, keys: readonly string[], shown: Shown | undefined): void {
+  if (!shown) return;
+  for (const key of keys) {
+    const r = o.view.byKey.get(key);
+    if (r && r.recorded_at > shown.at) throw changedSince(key);
+  }
+}
 
 /** The codes a stored choice holds. */
 const codesIn = (value: unknown): string[] =>
@@ -208,10 +224,15 @@ export async function openChange(
     o.words,
   );
   const current = view.byKey.get(key)!;
+  const shown: Shown = {
+    ids: list?.ids ?? [],
+    at: view.rows.reduce((at, r) => (r.recorded_at > at ? r.recorded_at : at), ""),
+  };
   if (!list || (list.ids.length === 0 && !holds(current.status))) {
     return {
       key,
       question,
+      shown,
       now: holds(current.status)
         ? {
             kind: "value",
@@ -239,7 +260,12 @@ export async function openChange(
   // With rows on it, a list is changed row by row; only an empty one is "None" or "Not sure".
   if (o.row || (rows.length > 0 && !can_remove)) delete question.allow_none;
   if (rows.length > 0) question.allow_unknown = false;
-  return { key, question, now: { kind: "rows", rows, field: o.row?.field ?? null, can_remove } };
+  return {
+    key,
+    question,
+    shown,
+    now: { kind: "rows", rows, field: o.row?.field ?? null, can_remove },
+  };
 }
 
 const write = async (
@@ -260,20 +286,6 @@ const write = async (
   );
 };
 const noted = (note: string | null): string => [note, CHANGED].filter(Boolean).join("; ");
-
-/** Rows taken off a list: nothing they said counts, and all of it stays in history. */
-async function takeOff(profileId: string, o: Opened, ids: readonly string[]): Promise<void> {
-  const rows = ids.map((id) => `${o.list!.prefix}.${id}.`);
-  for (const r of o.view.rows) {
-    if (r.status === "not_applicable" || !rows.some((p) => r.field_key.startsWith(p))) continue;
-    await write(profileId, r.field_key, {
-      status: "not_applicable",
-      value: null,
-      confidence: 0,
-      note: TAKEN_OFF,
-    });
-  }
-}
 
 const backTo = (accountId: string, profileId: string, from: ChangeFrom): Promise<IntakeState> =>
   getIntakeState(accountId, profileId, from.back, from.section, from.locale ?? "en", {
@@ -303,13 +315,16 @@ export async function changeAnswer(
     isDeepStrictEqual(next.value, now.value) &&
     (next.basis === "estimate") === wasEstimate(o, key);
   if (!same) {
+    notNewer(o, [key], from.shown);
     await write(profileId, key, {
       status: next.status,
       value: next.value,
       confidence: ownerConfidence(next.status, next.basis),
       note: noted(next.note),
     });
-    await takeOff(profileId, o, rows);
+    // Rows an earlier answer named go too: none of them comes back when this one changes.
+    if (rowsComeOff(key))
+      await takeRowsOff(profileId, o.view, key, rowsOfList(key, o.view.entities));
     if (key === "legal.country" && next.status === "answered") {
       await followCountry(accountId, next.value, o.currency);
     }
@@ -386,8 +401,10 @@ function cellChange(
 
 /**
  * Save changed rows. Each row sent with its id is one on file, with the cells
- * the person had before them; one without is new; one not sent is taken off,
- * where the list allows it. A cell not sent stays as it is.
+ * the person changed; one without is new; one shown and not sent is taken off,
+ * where the list allows it. A cell not sent stays as it is, and so does a row
+ * put on the list since it was opened. What someone else changed since then is
+ * never written over: the save is refused, whole.
  */
 export async function changeRows(
   accountId: string,
@@ -411,6 +428,9 @@ export async function changeRows(
       added.push(cells);
       continue;
     }
+    if (typeof id === "string" && !list.ids.includes(id) && from.shown?.ids.includes(id)) {
+      throw changedSince(key);
+    }
     if (typeof id !== "string" || !list.ids.includes(id) || kept.includes(id)) throw gone(key);
     kept.push(id);
     for (const [cell, raw] of Object.entries(cells)) {
@@ -419,10 +439,19 @@ export async function changeRows(
       if (changed) writes.push(changed);
     }
   }
-  const off = list.ids.filter((id) => !kept.includes(id));
+  const shown = from.shown?.ids ?? list.ids;
+  const off = list.ids.filter((id) => shown.includes(id) && !kept.includes(id));
+  const stay = list.ids.filter((id) => !off.includes(id));
   if ((o.row && added.length > 0) || (off.length > 0 && (o.row || !rowsComeOff(key)))) {
     throw gone(key);
   }
+  if (stay.length + added.length > 20) {
+    throw new IntakeError("at most 20 rows", 422, "rows_range", { min: 1, max: 20 });
+  }
+  const offKeys = [...o.view.byKey.keys()].filter((k) =>
+    off.some((id) => k.startsWith(`${list.prefix}.${id}.`)),
+  );
+  notNewer(o, [...writes.map((w) => `${list.prefix}.${w.id}.${w.field}`), ...offKeys], from.shown);
 
   if (added.length > 0) {
     try {
@@ -433,7 +462,7 @@ export async function changeRows(
         fields: list.fields,
         rows: added,
         currency: o.currency,
-        keep: kept,
+        keep: stay,
       });
     } catch (error) {
       const e = error as Error & Partial<Pick<IntakeError, "status" | "code" | "values">>;
@@ -443,7 +472,7 @@ export async function changeRows(
   } else if (off.length > 0) {
     await write(profileId, key, {
       status: "answered",
-      value: { entity_ids: kept },
+      value: { entity_ids: stay },
       confidence: ownerConfidence("answered"),
       note: CHANGED,
     });
@@ -459,15 +488,34 @@ export async function changeRows(
     if (list.prefix === "offers" && w.field === "kind" && w.status === "answered") {
       await setOfferKind(w.id, codesIn(w.value)[0] ?? "");
     }
-    if (list.prefix === "offers" && w.field === "price" && w.status === "answered") {
+    if (list.prefix === "offers" && w.field === "price") {
       await workOutMargin(profileId, o, w, writes);
     }
+    if (list.prefix === "offers" && w.field === MARGIN_FIELD) {
+      await dropMarginAmount(profileId, o, w.id);
+    }
   }
-  await takeOff(profileId, o, off);
+  await takeRowsOff(profileId, o.view, key, off);
   return backTo(accountId, profileId, from);
 }
 
-/** A margin given in money, and shown as a share of the price, follows the price (rule 6). */
+/** A margin given again, in percent, replaces the amount it was first given as: one margin, not two. */
+async function dropMarginAmount(profileId: string, o: Opened, id: string): Promise<void> {
+  const key = `offers.${id}.${MARGIN_AMOUNT_FIELD}`;
+  if (!holds(o.view.byKey.get(key)?.status)) return;
+  await write(profileId, key, {
+    status: "not_applicable",
+    value: null,
+    confidence: 0,
+    note: RESTATED,
+  });
+}
+
+/**
+ * A margin given in money, and shown as a share of the price, follows the
+ * price (rule 6). A price it can't be worked out from leaves no share: one
+ * worked out from the old price is no longer true.
+ */
 async function workOutMargin(
   profileId: string,
   o: Opened,
@@ -478,10 +526,19 @@ async function workOutMargin(
   const amount = o.view.rows.find((r) => r.field_key === `${entity}.${MARGIN_AMOUNT_FIELD}`);
   const percent = o.view.byKey.get(`${entity}.${MARGIN_FIELD}`);
   const restated = writes.some((w) => w.id === price.id && w.field === MARGIN_FIELD);
-  if (!amount || !holds(amount.status) || percent?.status !== "inferred" || restated) return;
+  if (!amount || !holds(amount.status) || percent?.status === "answered" || restated) return;
   const margin = amount.value as Money;
-  const reading = marginPercent(margin, price.value as Money);
-  if (!reading.ok) return;
+  const reading = marginPercent(margin, holds(price.status) ? (price.value as Money) : null);
+  if (!reading.ok) {
+    if (percent?.status !== "inferred") return;
+    await write(profileId, `${entity}.${MARGIN_FIELD}`, {
+      status: "unasked",
+      value: null,
+      confidence: ownerConfidence("unasked"),
+      note: NO_LONGER_WORKED_OUT,
+    });
+    return;
+  }
   const inputs = Math.min(
     Number(amount.confidence),
     ownerConfidence("answered", price.est ? "estimate" : "stated"),

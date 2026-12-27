@@ -48,7 +48,7 @@ import {
 } from "../../../lib/intake/service";
 import { changeAnswer, changeRows, openChange } from "../../../lib/intake/change";
 import { recordFunnelEvent } from "../../../lib/intake/telemetry";
-import type { AnswerAction } from "../../../lib/intake/types";
+import type { AnswerAction, Shown } from "../../../lib/intake/types";
 import { requireRole } from "../../../lib/auth/roles";
 import { scheduleCompetitorLookUp } from "../../../lib/research/lookup-after";
 import { pendingChoices, requestLocale } from "../../../lib/i18n/server";
@@ -159,8 +159,23 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 }
 
+/** What the card showed; a save that doesn't say can't be told from one of an older screen. */
+function parseShown(raw: unknown): Shown {
+  const s = raw as Partial<Shown> | null | undefined;
+  if (typeof s?.at !== "string" || !Array.isArray(s.ids)) {
+    throw new IntakeError("what was shown is missing", 409, "changed_since");
+  }
+  return { at: s.at, ids: s.ids.filter((id) => typeof id === "string") };
+}
+
 /** Where a changed answer goes back to: the question the person was at. */
-const changeFrom = async (body: { back?: unknown; section?: unknown; again?: unknown }) => ({
+const changeFrom = async (body: {
+  back?: unknown;
+  section?: unknown;
+  again?: unknown;
+  shown?: unknown;
+}) => ({
+  shown: parseShown(body.shown),
   back: typeof body.back === "string" ? body.back : undefined,
   section: parseSection(body.section),
   since: parseAgain(body.again),
@@ -180,6 +195,7 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       again?: unknown;
       change?: unknown;
       back?: unknown;
+      shown?: unknown;
     };
     if (typeof body.change === "string" && body.action) {
       return NextResponse.json({
@@ -225,6 +241,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       again?: unknown;
       change?: unknown;
       back?: unknown;
+      shown?: unknown;
     };
     if (typeof body.change === "string" && Array.isArray(body.rows)) {
       const state = await changeRows(

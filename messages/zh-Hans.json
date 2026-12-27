@@ -373,9 +373,11 @@
       "suggest": "帮我写一句",
       "suggesting": "正在写…",
       "suggested": "这是根据您说过的内容写的。没问题就按“下一题”，也可以改。",
+      "suggestedSave": "这是根据您说过的内容写的。没问题就按“保存”，也可以改。",
       "noSuggestion": "凭我知道的内容，没写出合适的一句。请您自己写，或选“不确定”。",
       "emptyUnknown": "请回答此问题，或选择“不确定”继续。",
       "emptySkip": "请回答此问题，或选择“暂时跳过”继续。",
+      "emptyKeep": "请回答此问题，或选择“保持不变”返回。",
       "explain": "这个问题的意思",
       "entityEmpty": "至少填写一行的第一个字段才能记录。",
       "speak": "语音回答",
@@ -402,6 +404,7 @@
       "needsDay": "请把日期也写上，例如 {example}。",
       "notDate": "我看不出这是哪一天。请写成这样：{example}。",
       "unread": "有一行里的内容我还没能读懂。请改正或清空，然后按“下一题”。",
+      "unreadSave": "有一行里的内容我还没能读懂。请改正或清空，然后按“保存”。",
       "leaveEmpty": "不确定？请把这一格留空，它会继续作为缺少的内容列在这里。"
     },
     "entity": {
@@ -504,7 +507,80 @@
       "fix": "修改其中一个"
     },
     "tape": {
-      "label": "记录带：已记录的事实，最新在前"
+      "label": "记录带：已记录的事实，最新在前",
+      "name": {
+        "offers": {
+          "list": "产品和服务",
+          "kind": "类型",
+          "price_model": "付款方式",
+          "cost_to_deliver": "单件成本",
+          "volume_period": "每月销量",
+          "purchase_type": "一次还是重复购买",
+          "lifecycle": "目前是否在售",
+          "main_customer_segment": "主要买家",
+          "problems": "问题"
+        },
+        "suppliers": {
+          "list": "供应商",
+          "supplies_offers": "供应的产品",
+          "moq": "最小订货量",
+          "lead_time_days": "到货天数",
+          "payment_terms": "付款期限",
+          "reliability_issues": "可靠性问题",
+          "has_alternative": "是否有备选供应商",
+          "import_duties_apply": "进口关税"
+        },
+        "channels": {
+          "list": "销售渠道",
+          "monthly_sales": "每月销量",
+          "revenue_monthly": "每月收入",
+          "cost_monthly": "每月费用",
+          "monthly_leads": "每月感兴趣人数",
+          "conversion_rate": "购买比例",
+          "effort_level": "投入精力",
+          "customer_quality": "客户质量",
+          "trend": "增长还是下降"
+        },
+        "competitors": {
+          "list": "竞争对手",
+          "url": "网站",
+          "listing_url": "预约或商品页面",
+          "price_pages": "有价格的页面",
+          "what_they_sell": "销售什么",
+          "price_points": "常见价格",
+          "delivery_promise": "配送承诺",
+          "why_customers_choose_them": "顾客为何选他们",
+          "why_customers_choose_us": "顾客为何选您"
+        },
+        "operations": {
+          "staff": "人员和岗位",
+          "engagement": "用工方式",
+          "cost_monthly": "每月费用",
+          "replaceability": "是否容易替代"
+        },
+        "costs": {
+          "fixed_monthly": "每月固定费用",
+          "variable": "每笔销售的费用",
+          "category": "用途",
+          "label": "自定名称",
+          "cadence": "多久一次",
+          "share_of_sale": "占每笔销售的比例"
+        },
+        "customers": {
+          "segments": "客户群体",
+          "who_they_are": "他们是谁",
+          "what_they_buy": "购买什么",
+          "purchase_frequency": "购买频率",
+          "acquisition_source": "来自哪里"
+        },
+        "goals": {
+          "list": "目标",
+          "horizon": "截止时间",
+          "area": "所属方面",
+          "statement": "想实现什么",
+          "target_value": "目标数值"
+        }
+      }
     },
     "keep": {
       "placeholder": "you@yourbusiness.cn",
@@ -542,6 +618,7 @@
       "needs_answer": "此问题需要回答",
       "reason_needed": "修改回答需要说明原因",
       "not_askable": "该问题现在无法回答：页面已经继续了",
+      "changed_since": "这个回答刚刚在别处被改过，本次没有保存。请返回并重新打开，查看现在的内容",
       "no_answer_to_reopen": "该问题没有可修改的回答",
       "rows_range": "需要 {min} 到 {max} 行",
       "not_entity": "该问题不接受列表",

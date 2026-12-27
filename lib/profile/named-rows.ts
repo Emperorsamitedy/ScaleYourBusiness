@@ -30,6 +30,21 @@ export const listKeysOf = (spine: string): string[] => Object.values(LISTS[spine
 export const rowsComeOff = (writesTo: string): boolean =>
   Object.values(LISTS).some((l) => Object.values(l).includes(writesTo));
 
+/** Every row of the table that belongs to a list, named by its answer or by an earlier one. */
+export function rowsOfList(
+  writesTo: string,
+  rows: readonly { spine: string; id: string; kind: string | null }[],
+): string[] {
+  for (const [spine, lists] of Object.entries(LISTS)) {
+    const bucket = Object.keys(lists).find((b) => lists[b] === writesTo);
+    if (bucket === undefined) continue;
+    return rows
+      .filter((r) => r.spine === spine && (bucket === "" || r.kind === bucket))
+      .map((r) => r.id);
+  }
+  return [];
+}
+
 /** The ids a list's answer names; null when it has no answer (never asked, skipped, "I don't know"). */
 export function idsNamed(answer: ListAnswer): string[] | null {
   if (!answer || !VALUE_BEARING_STATUSES.has(answer.status as FieldStatus)) return null;

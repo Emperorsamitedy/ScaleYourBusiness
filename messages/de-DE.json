@@ -373,9 +373,11 @@
       "suggest": "Einen Satz vorschlagen",
       "suggesting": "Ich schreibe einen…",
       "suggested": "Das habe ich aus dem geschrieben, was Sie mir gesagt haben. Drücken Sie „Weiter“, wenn es stimmt, oder ändern Sie es.",
+      "suggestedSave": "Das habe ich aus dem geschrieben, was Sie mir gesagt haben. Drücken Sie „Speichern“, wenn es stimmt, oder ändern Sie es.",
       "noSuggestion": "Aus dem, was ich weiß, wurde kein guter Satz. Schreiben Sie einen eigenen, oder wählen Sie „Nicht sicher“.",
       "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
       "emptySkip": "Beantworten Sie die Frage, oder wählen Sie „Vorerst überspringen“, um weiterzugehen.",
+      "emptyKeep": "Beantworten Sie die Frage, oder wählen Sie „So lassen“, um zurückzugehen.",
       "explain": "Was mit dieser Frage gemeint ist",
       "entityEmpty": "Füllen Sie mindestens das erste Feld einer Zeile aus, um zu erfassen.",
       "speak": "Antwort einsprechen",
@@ -402,6 +404,7 @@
       "needsDay": "Geben Sie auch den Tag an, zum Beispiel {example}.",
       "notDate": "Ich kann nicht erkennen, welches Datum das ist. Schreiben Sie es zum Beispiel so: {example}.",
       "unread": "In einer Zeile steht etwas, das ich noch nicht lesen konnte. Korrigieren oder leeren Sie es und drücken Sie dann „Weiter“.",
+      "unreadSave": "In einer Zeile steht etwas, das ich noch nicht lesen konnte. Korrigieren oder leeren Sie es und drücken Sie dann „Speichern“.",
       "leaveEmpty": "Nicht sicher? Lassen Sie das Feld leer. Es bleibt hier als fehlend stehen."
     },
     "entity": {
@@ -504,7 +507,80 @@
       "fix": "Eine ändern"
     },
     "tape": {
-      "label": "Der Streifen: erfasste Fakten, neueste zuerst"
+      "label": "Der Streifen: erfasste Fakten, neueste zuerst",
+      "name": {
+        "offers": {
+          "list": "Produkte und Dienstleistungen",
+          "kind": "Art",
+          "price_model": "Zahlungsweise",
+          "cost_to_deliver": "Kosten pro Stück",
+          "volume_period": "Verkauft pro Monat",
+          "purchase_type": "Einmaliger oder wiederholter Kauf",
+          "lifecycle": "Derzeit im Verkauf",
+          "main_customer_segment": "Hauptkäufer",
+          "problems": "Probleme"
+        },
+        "suppliers": {
+          "list": "Lieferanten",
+          "supplies_offers": "Gelieferte Produkte",
+          "moq": "Mindestbestellmenge",
+          "lead_time_days": "Lieferzeit in Tagen",
+          "payment_terms": "Zahlungsfrist",
+          "reliability_issues": "Probleme mit der Zuverlässigkeit",
+          "has_alternative": "Anderer Lieferant möglich",
+          "import_duties_apply": "Einfuhrzölle"
+        },
+        "channels": {
+          "list": "Vertriebskanäle",
+          "monthly_sales": "Verkäufe pro Monat",
+          "revenue_monthly": "Umsatz pro Monat",
+          "cost_monthly": "Kosten pro Monat",
+          "monthly_leads": "Interessenten pro Monat",
+          "conversion_rate": "Anteil, der kauft",
+          "effort_level": "Aufwand",
+          "customer_quality": "Qualität der Kunden",
+          "trend": "Wachsend oder rückläufig"
+        },
+        "competitors": {
+          "list": "Wettbewerber",
+          "url": "Website",
+          "listing_url": "Buchungs- oder Angebotsseite",
+          "price_pages": "Seiten mit Preisen",
+          "what_they_sell": "Was sie verkaufen",
+          "price_points": "Übliche Preise",
+          "delivery_promise": "Lieferversprechen",
+          "why_customers_choose_them": "Warum Kunden sie wählen",
+          "why_customers_choose_us": "Warum Kunden Sie wählen"
+        },
+        "operations": {
+          "staff": "Personen und Aufgaben",
+          "engagement": "Art der Beschäftigung",
+          "cost_monthly": "Kosten pro Monat",
+          "replaceability": "Wie leicht ersetzbar"
+        },
+        "costs": {
+          "fixed_monthly": "Feste monatliche Kosten",
+          "variable": "Kosten pro Verkauf",
+          "category": "Wofür",
+          "label": "Eigene Bezeichnung",
+          "cadence": "Wie oft",
+          "share_of_sale": "Anteil an jedem Verkauf"
+        },
+        "customers": {
+          "segments": "Kundengruppen",
+          "who_they_are": "Wer sie sind",
+          "what_they_buy": "Was sie kaufen",
+          "purchase_frequency": "Wie oft sie kaufen",
+          "acquisition_source": "Woher sie kommen"
+        },
+        "goals": {
+          "list": "Ziele",
+          "horizon": "Bis wann",
+          "area": "Bereich",
+          "statement": "Was Sie erreichen möchten",
+          "target_value": "Zielwert"
+        }
+      }
     },
     "keep": {
       "placeholder": "sie@ihrunternehmen.de",
@@ -542,6 +618,7 @@
       "needs_answer": "diese Frage braucht eine Antwort",
       "reason_needed": "zum Ändern einer Antwort ist ein Grund nötig",
       "not_askable": "diese Frage kann gerade nicht beantwortet werden: die Ansicht ist weitergegangen",
+      "changed_since": "diese Antwort wurde inzwischen an anderer Stelle geändert. Es wurde nichts gespeichert: Gehen Sie zurück und öffnen Sie sie erneut, um den aktuellen Stand zu sehen",
       "no_answer_to_reopen": "diese Frage hat keine Antwort, die man ändern könnte",
       "rows_range": "zwischen {min} und {max} Zeilen erforderlich",
       "not_entity": "diese Frage nimmt keine Liste an",

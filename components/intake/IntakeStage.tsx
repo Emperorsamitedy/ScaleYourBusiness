@@ -349,8 +349,22 @@ export function IntakeStage({
     [adopt, begin, end],
   );
 
-  /** What opened the change, to give the focus back to. */
+  /** What opened the change; the focus goes back to it, or to its fact in the tape once saved. */
   const opener = useRef<HTMLElement | null>(null);
+  const giveBack = useRef<string | null>(null);
+  useEffect(() => {
+    const key = giveBack.current;
+    if (key === null || changing !== null || phase !== "answering") return;
+    giveBack.current = null;
+    // A saved fact is a new entry of the tape: the button pressed is no longer there.
+    const to =
+      document.querySelector<HTMLElement>(`[data-fact="${CSS.escape(key)}"]`) ??
+      (opener.current?.isConnected ? opener.current : null) ??
+      document.querySelector<HTMLElement>(
+        ".ix-q:not([hidden]) :is(input, select, textarea, button)",
+      );
+    to?.focus({ preventScroll: true });
+  }, [changing, phase]);
   const openFact = useCallback(
     async (key: string): Promise<void> => {
       if (phase !== "answering") return;
@@ -376,12 +390,9 @@ export function IntakeStage({
   );
   const leaveChange = useCallback((): void => {
     setServerError(null);
+    giveBack.current = changing?.key ?? null;
     setChanging(null);
-    const from = opener.current;
-    window.setTimeout(() => {
-      if (from?.isConnected) from.focus({ preventScroll: true });
-    });
-  }, []);
+  }, [changing?.key]);
 
   /** Save the answer opened from the tape, and go on from the question underneath. */
   const saveChange = useCallback(
@@ -397,6 +408,7 @@ export function IntakeStage({
           body: JSON.stringify({
             ...body,
             change: changing.key,
+            shown: changing.shown,
             ...(state?.question ? { back: state.question.id } : {}),
             ...(focusSection ? { section: focusSection } : {}),
             ...(again.current ? { again: again.current } : {}),
@@ -411,6 +423,7 @@ export function IntakeStage({
         const w = words.current;
         const saved = next.record.facts.find((f) => f.key === changing.key);
         setFreshKey(null);
+        giveBack.current = changing.key;
         setAnnounce(
           saved ? w.tr("stage.changed", { label: factLabel(saved) }) : w.tr("stage.recordedPlain"),
         );

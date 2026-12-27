@@ -24,6 +24,17 @@ export const EN_TR: Tr = (key, values) =>
 export const INTAKE_ERROR_CODES: ReadonlySet<string> = new Set(Object.keys(en.intake.error));
 
 /**
+ * The catalogue key of a fact's short name in the tape, "costs.<id>.cadence" →
+ * "tape.name.costs.cadence"; null for a fact that has none.
+ */
+export function tapeNameKey(factKey: string): string | null {
+  const segs = factKey.split(".").filter((s) => !/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(s));
+  const [group = "", name = "list"] = segs;
+  const names = (en.intake.tape.name as Record<string, Record<string, string>>)[group];
+  return segs.length <= 2 && names && name in names ? `tape.name.${group}.${name}` : null;
+}
+
+/**
  * The intake translator and locale for a client component. The translator is
  * the same function from one render to the next while the language stays
  * (see components/sheet/useTr.ts for why that matters).

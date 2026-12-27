@@ -373,9 +373,11 @@
       "suggest": "Proponer una frase",
       "suggesting": "Escribiendo una…",
       "suggested": "Lo escribí con lo que me ha contado. Pulse «Siguiente» si es correcto, o cámbielo.",
+      "suggestedSave": "Lo escribí con lo que me ha contado. Pulse «Guardar» si es correcto, o cámbielo.",
       "noSuggestion": "Con lo que sé no me ha salido una buena frase. Escriba la suya o elija «No lo tengo claro».",
       "emptyUnknown": "Responda a esta pregunta o elija «No lo tengo claro» para continuar.",
       "emptySkip": "Responda a esta pregunta o elija «Omitir por ahora» para continuar.",
+      "emptyKeep": "Responda a esta pregunta o elija «Dejarlo como está» para volver.",
       "explain": "Qué se pregunta aquí",
       "entityEmpty": "Rellene al menos el primer campo de una fila para registrarla.",
       "speak": "Dicte su respuesta",
@@ -402,6 +404,7 @@
       "needsDay": "Añada también el día, por ejemplo {example}.",
       "notDate": "No distingo qué fecha es. Escríbala, por ejemplo, así: {example}.",
       "unread": "Una de las filas tiene algo que aún no he podido leer. Corríjalo o bórrelo y pulse «Siguiente».",
+      "unreadSave": "Una de las filas tiene algo que aún no he podido leer. Corríjalo o bórrelo y pulse «Guardar».",
       "leaveEmpty": "¿No lo tiene claro? Deje esta casilla vacía. Seguirá en esta lista como dato que falta."
     },
     "entity": {
@@ -504,7 +507,80 @@
       "fix": "Cambiar una"
     },
     "tape": {
-      "label": "La cinta: datos registrados, lo más reciente primero"
+      "label": "La cinta: datos registrados, lo más reciente primero",
+      "name": {
+        "offers": {
+          "list": "Productos y servicios",
+          "kind": "Tipo",
+          "price_model": "Forma de cobro",
+          "cost_to_deliver": "Coste por unidad",
+          "volume_period": "Ventas al mes",
+          "purchase_type": "Compra única o repetida",
+          "lifecycle": "A la venta ahora",
+          "main_customer_segment": "Compradores principales",
+          "problems": "Problemas"
+        },
+        "suppliers": {
+          "list": "Proveedores",
+          "supplies_offers": "Productos que suministra",
+          "moq": "Pedido mínimo",
+          "lead_time_days": "Días hasta la entrega",
+          "payment_terms": "Plazo de pago",
+          "reliability_issues": "Problemas de fiabilidad",
+          "has_alternative": "Hay otro proveedor",
+          "import_duties_apply": "Aranceles de importación"
+        },
+        "channels": {
+          "list": "Canales de venta",
+          "monthly_sales": "Ventas al mes",
+          "revenue_monthly": "Ingresos al mes",
+          "cost_monthly": "Coste al mes",
+          "monthly_leads": "Interesados al mes",
+          "conversion_rate": "Porcentaje que compra",
+          "effort_level": "Esfuerzo",
+          "customer_quality": "Calidad de los clientes",
+          "trend": "Crece o baja"
+        },
+        "competitors": {
+          "list": "Competidores",
+          "url": "Sitio web",
+          "listing_url": "Página de reservas o anuncios",
+          "price_pages": "Páginas con precios",
+          "what_they_sell": "Qué venden",
+          "price_points": "Precios habituales",
+          "delivery_promise": "Promesa de entrega",
+          "why_customers_choose_them": "Por qué los eligen a ellos",
+          "why_customers_choose_us": "Por qué le eligen a usted"
+        },
+        "operations": {
+          "staff": "Personas y funciones",
+          "engagement": "Tipo de relación laboral",
+          "cost_monthly": "Coste al mes",
+          "replaceability": "Facilidad para sustituirle"
+        },
+        "costs": {
+          "fixed_monthly": "Gastos fijos mensuales",
+          "variable": "Gastos por venta",
+          "category": "Para qué es",
+          "label": "Nombre propio",
+          "cadence": "Con qué frecuencia",
+          "share_of_sale": "Parte de cada venta"
+        },
+        "customers": {
+          "segments": "Grupos de clientes",
+          "who_they_are": "Quiénes son",
+          "what_they_buy": "Qué compran",
+          "purchase_frequency": "Con qué frecuencia compran",
+          "acquisition_source": "De dónde vienen"
+        },
+        "goals": {
+          "list": "Objetivos",
+          "horizon": "Para cuándo",
+          "area": "Área",
+          "statement": "Qué quiere lograr",
+          "target_value": "Cifra objetivo"
+        }
+      }
     },
     "keep": {
       "placeholder": "usted@sunegocio.es",
@@ -542,6 +618,7 @@
       "needs_answer": "esta pregunta necesita una respuesta",
       "reason_needed": "hace falta un motivo para cambiar una respuesta",
       "not_askable": "esa pregunta no se puede responder ahora: la pantalla ya ha avanzado",
+      "changed_since": "esta respuesta se cambió en otro sitio mientras tanto. No se ha guardado nada: vuelva atrás y ábrala de nuevo para ver qué dice ahora",
       "no_answer_to_reopen": "esa pregunta no tiene respuesta que cambiar",
       "rows_range": "se necesitan entre {min} y {max} filas",
       "not_entity": "esa pregunta no admite una lista",

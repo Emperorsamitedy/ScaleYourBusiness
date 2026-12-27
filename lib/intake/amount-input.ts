@@ -126,7 +126,8 @@ export function readFormFigure(
  */
 export function typedDecimal(decimal: string, locale: AppLocale): string {
   const [whole = "0", fraction = ""] = decimal.split(".");
-  if (fraction === "") return whole;
+  // "4990.00": nobody writes the zeros.
+  if (/^0*$/.test(fraction)) return whole;
   const mark =
     new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ??
     ".";
