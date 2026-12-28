@@ -25,7 +25,7 @@ import { notOnSale } from "../connectors/item-status";
 import { getProvider } from "../connectors/registry";
 import type { ProviderId } from "../connectors/scopes";
 import { isProviderId } from "../connectors/scopes";
-import { decryptSecret } from "../connectors/secrets";
+import { usableSecret } from "../connectors/oauth/renew";
 import type { Field } from "../core/field";
 import { createField } from "../core/field";
 import { connectorId, fieldId } from "../core/ids";
@@ -192,7 +192,7 @@ async function readShop(
     .limit(1);
   try {
     const priced = await provider.listPriced!(
-      decryptSecret(row.encrypted_secret as string),
+      await usableSecret(row),
       { currency: latest?.currency ?? null },
       SITE_PRODUCT_LIMITS.products,
     );

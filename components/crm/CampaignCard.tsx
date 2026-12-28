@@ -21,6 +21,8 @@ import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
+import type { StyleFollowed } from "../../lib/style/rules";
+import { followedWords } from "../style/followed";
 import type { ReadbackView, SendView } from "./campaign-view";
 import {
   arithmeticSentence,
@@ -39,7 +41,7 @@ export interface CampaignView {
   summary: string;
   label: string | null;
   approved_at: string | null;
-  draft: { id: string; title: string; body: string } | null;
+  draft: { id: string; title: string; body: string; style?: StyleFollowed | null } | null;
   gaps: string[];
   at_send: string[];
   ask: { question_id: string; label: string }[];
@@ -79,6 +81,7 @@ export function CampaignCard({
     businessName ? tr("subjectFrom", { business: businessName }) : tr("subjectPlain"),
   );
   const send = c.send;
+  const styled = followedWords(c.draft?.style, useTr("style").tr);
   const flag = send ? phaseFlag(send.phase, tr) : null;
   const recipients = c.recipients ?? 0;
   const message = (j: Record<string, unknown>) =>
@@ -113,6 +116,7 @@ export function CampaignCard({
       {send && <p className="cu-send-line">{sendSentence(send, recipients, tr, locale)}</p>}
 
       {c.draft && <pre className="cu-draft">{c.draft.body}</pre>}
+      {styled && <p className="cu-rec-note">{styled}</p>}
 
       {c.gaps.length > 0 ? (
         <p className="cu-rec-note">

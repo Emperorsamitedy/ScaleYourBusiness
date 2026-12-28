@@ -73,6 +73,7 @@ import type { CampaignReviewVerdict } from "./campaign-review";
 import { accountCampaignReview } from "./campaign-review";
 import { SEGMENT_KIND, SEGMENT_MODULE } from "./segment-proposals";
 import { computeSegments } from "./segments";
+import { listLapsed, writtenRecently } from "./rest";
 import { isOwnersAnswer } from "../core/source-ref";
 
 export class CampaignSendError extends Error {
@@ -85,7 +86,7 @@ export class CampaignSendError extends Error {
 }
 
 /** The codes a recipient can be refused with beyond canSendMarketing's own. */
-export type ExecutorRefusal = "contact_gone" | "duplicate_address";
+export type ExecutorRefusal = "contact_gone" | "duplicate_address" | "written_recently";
 
 /** A run that died without finishing is picked up after this long (the P3-21d figure). */
 export const STALE_RUN_MS = 15 * 60_000;
@@ -160,7 +161,9 @@ export type GateCode =
   | "no_draft"
   | "draft_not_approved"
   | "draft_changed"
-  | "draft_incomplete";
+  | "draft_incomplete"
+  | "list_lapsed"
+  | "ladder_off";
 
 export interface Gate {
   code: GateCode;
@@ -182,6 +185,9 @@ export const GATE_WORDS: Readonly<
   labelled_undoable:
     "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
   not_connected: "Campaign email isn't connected. Grant it on Connected platforms first.",
+  list_lapsed:
+    "This list is more than a week old, so it isn't sent. Anyone still due is on today's list.",
+  ladder_off: "Lex only watches campaign email for now. Raise it on What Lex may do first.",
   outbound_off:
     'Your own answer on customer consent was "no consent", so outbound email is off until your data says otherwise.',
   email_not_set_up:
@@ -240,6 +246,9 @@ async function readinessGates(
   const conn = await activeExecutionConnection(accountId, "email_campaign");
   if (!conn || conn.status !== "connected") {
     gates.push({ code: "not_connected", words: GATE_WORDS.not_connected });
+  }
+  if (listLapsed(proposal, new Date())) {
+    gates.push({ code: "list_lapsed", words: GATE_WORDS.list_lapsed });
   }
   const review = await lawReview();
   if (review.state !== "current") {
@@ -486,6 +495,15 @@ export function dbCampaignBackend(opts: CampaignBackendOptions = {}): CampaignBa
       if (!verdict.allowed || !contact.email) {
         return { ok: false, codes: verdict.codes.length > 0 ? verdict.codes : ["no_email"] };
       }
+      // Nobody twice within CONTACT_REST_DAYS, whichever campaigns those are.
+      const rests = await writtenRecently({
+        accountId: ctx.account_id,
+        contactId: contact.id,
+        email: contact.email,
+        now: now(),
+        exceptProposal: plan.proposal_id,
+      });
+      if (rests) return { ok: false, codes: ["written_recently"] };
       const email = normalizeEmail(contact.email);
       return { ok: true, email, email_hash: emailHash(email) };
     },
@@ -499,19 +517,44 @@ export function dbCampaignBackend(opts: CampaignBackendOptions = {}): CampaignBa
 
     async claim(sendId, c) {
       try {
-        const rows = await db
-          .update(campaignSends)
-          .set({
-            status: "sending",
-            email_hash: c.email_hash,
-            unsubscribe_token_hash: c.token_hash,
-            sender_name: c.sender_name,
-            body_sha256: c.body_sha256,
-            claimed_at: now().toISOString(),
-          })
-          .where(and(eq(campaignSends.id, sendId), eq(campaignSends.status, "pending")))
-          .returning({ id: campaignSends.id });
-        return rows.length === 1 ? { claimed: true } : { claimed: false, code: null };
+        return await db.transaction(async (tx) => {
+          const [row] = await tx
+            .select({
+              account_id: campaignSends.account_id,
+              contact_id: campaignSends.contact_id,
+              proposal_id: campaignSends.proposal_id,
+            })
+            .from(campaignSends)
+            .where(and(eq(campaignSends.id, sendId), eq(campaignSends.status, "pending")));
+          if (!row) return { claimed: false, code: null };
+          // Two campaigns can check one person at the same moment: one address at a
+          // time from here, and the rest is asked again behind the lock.
+          await tx.execute(
+            sql`SELECT pg_advisory_xact_lock(hashtext(${`campaign-rest:${row.account_id}:${c.email_hash}`}))`,
+          );
+          const rests = await writtenRecently({
+            accountId: row.account_id,
+            contactId: row.contact_id,
+            emailHash: c.email_hash,
+            now: now(),
+            exceptProposal: row.proposal_id,
+            executor: tx,
+          });
+          if (rests) return { claimed: false, code: "written_recently" };
+          const rows = await tx
+            .update(campaignSends)
+            .set({
+              status: "sending",
+              email_hash: c.email_hash,
+              unsubscribe_token_hash: c.token_hash,
+              sender_name: c.sender_name,
+              body_sha256: c.body_sha256,
+              claimed_at: now().toISOString(),
+            })
+            .where(and(eq(campaignSends.id, sendId), eq(campaignSends.status, "pending")))
+            .returning({ id: campaignSends.id });
+          return rows.length === 1 ? { claimed: true } : { claimed: false, code: null };
+        });
       } catch (error) {
         const constraint = (error as { cause?: { constraint?: string } }).cause?.constraint;
         // The same address already has this campaign: once per address, structurally.

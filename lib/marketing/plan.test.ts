@@ -8,6 +8,7 @@ import { money } from "../core/money";
 import type { ChannelInput, Known, OfferInput, PlanInputs, SegmentInput } from "./plan";
 import {
   PLAN,
+  accountStart,
   basisOf,
   breakEvenRoas,
   chooseAudience,
@@ -22,7 +23,7 @@ import {
   shareJobs,
   workOutMoney,
 } from "./plan";
-import { adsRuledOut, foundAt, kmIn, promisesReturns } from "./plan-words";
+import { adsRuledOut, foundAt, kmIn, promisesReturns, showsProof } from "./plan-words";
 import type { Because, MarketingPlanBody } from "./types";
 
 const said = <T>(value: T, key = "k"): Known<T> => ({ value, key, measured: false });
@@ -86,6 +87,84 @@ const inputs = (p: Partial<PlanInputs> = {}): PlanInputs => ({
   ...p,
 });
 const says = (c: { because: readonly Because[] } | null) => c?.because.map((b) => b.say);
+
+describe("what the pages already hold (M-8)", () => {
+  const creates = (value: boolean) => ({ value, key: "marketing.creates_content" }) as never;
+  const start = (p: Partial<PlanInputs>) => accountStart(inputs(p)).start;
+  it("is running once enough was published or the owner posts, empty when nothing is", () => {
+    expect(start({ pages: { creates: null, published: PLAN.show_posts } })).toBe("running");
+    expect(start({ pages: { creates: null, published: 0 }, posts_now: "weekly" })).toBe("running");
+    expect(start({ pages: { creates: creates(true), published: 0 } })).toBe("running");
+    expect(start({ pages: { creates: creates(false), published: 0 } })).toBe("empty");
+    expect(start({ pages: { creates: null, published: 5 }, posts_now: "never" })).toBe("empty");
+    expect(start({ pages: { creates: null, published: 0 }, has_sales: false })).toBe("empty");
+  });
+  it("is not known when nobody said, and a running plan keeps the one it was drawn up on", () => {
+    expect(start({ pages: { creates: null, published: 0 } })).toBeNull();
+    expect(start({})).toBeNull();
+    expect(start({ pages: { creates: creates(true), published: 9 }, account: "empty" })).toBe(
+      "empty",
+    );
+  });
+  it("holds the ad back while there is nothing to see, says why, and tests the posts instead", () => {
+    const said = { offers: [offer("a")], ceiling: money(100_000, "EUR") };
+    const empty = choosePlan(inputs({ ...said, pages: { creates: creates(false), published: 0 } }));
+    const running = choosePlan(
+      inputs({ ...said, pages: { creates: creates(true), published: 0 } }),
+    );
+    expect(running.funnel?.ad).toBe("planned");
+    expect(running.test?.value.what).toBe("one_ad");
+    expect(empty.funnel).toMatchObject({ account: "empty", ad: "held" });
+    expect(empty.money?.value.test_budget).toBeNull();
+    expect(says(empty.money)).toContain("money_nothing_to_see");
+    expect(empty.test?.value.what).toBe("main_channel");
+  });
+  it("never calls an ad held that the owner ruled out anyway", () => {
+    const plan = choosePlan(
+      inputs({ do_not_repeat: "ads", pages: { creates: creates(false), published: 0 } }),
+    );
+    expect(plan.funnel?.ad).toBe("none");
+  });
+  it("gives an empty page mostly things to see and proof, and no stage none", () => {
+    expect(shareJobs(12, "empty")).toEqual({ get_noticed: 6, build_trust: 5, ask_for_the_sale: 1 });
+    for (const mix of ["empty", "new", "known"] as const) {
+      for (let n = 3; n <= 24; n++) {
+        const jobs = Object.values(shareJobs(n, mix));
+        expect(jobs.reduce((a, b) => a + b, 0)).toBe(n);
+        expect(Math.min(...jobs), `${mix} ${n}`).toBeGreaterThan(0);
+      }
+    }
+    expect(Object.values(shareJobs(2, "empty"))).toContain(0);
+  });
+});
+
+describe("what the owner can show as proof (M-8)", () => {
+  it("is anything they name", () => {
+    for (const words of [
+      "40 five-star reviews",
+      "Before and after photos",
+      "No complaints in ten years",
+    ])
+      expect(showsProof(words), words).toBe(true);
+  });
+  it("is nothing when they say there is none", () => {
+    for (const words of [
+      null,
+      " ",
+      "none",
+      "Not yet",
+      "Nothing yet.",
+      "nincs",
+      "Még nincs",
+      "Noch nicht",
+      "todavía no",
+      "Pas encore",
+      "пока нет",
+      "没有",
+    ])
+      expect(showsProof(words), String(words)).toBe(false);
+  });
+});
 
 describe("the goal", () => {
   it("is the first one marketing can move, not the first one", () => {
@@ -503,6 +582,7 @@ describe("the words", () => {
   const reasons = (b: MarketingPlanBody): Because[] => [
     ...[b.goal, b.audience, b.offer, b.channels, b.money, b.test].flatMap((c) => c?.because ?? []),
     ...(b.channels?.value.leave.map((l) => l.because) ?? []),
+    ...(b.funnel?.because ?? []),
   ];
   it("has a line for every reason and test these cases give, with its values", () => {
     const plans = [
@@ -522,6 +602,10 @@ describe("the words", () => {
         }),
       ),
       inputs({ do_not_repeat: "ads", orders_monthly: said(5) }),
+      inputs({ pages: { creates: null, published: 8 } }),
+      inputs({ pages: { creates: null, published: 0 }, posts_now: "never" }),
+      inputs({ pages: { creates: null, published: 0 }, posts_now: "weekly" }),
+      inputs({ pages: { creates: null, published: 0 }, has_sales: false }),
     ].map(choosePlan);
     for (const plan of plans) {
       for (const b of reasons(plan)) {

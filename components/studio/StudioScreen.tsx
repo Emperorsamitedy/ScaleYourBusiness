@@ -32,6 +32,7 @@ import { Figures } from "../graphs/Figures";
 import { AdsTabs } from "../grow/AdsTabs";
 import { ToolIntro } from "../grow/ToolIntro";
 import { useTr } from "../sheet/useTr";
+import { followedWords } from "../style/followed";
 import type { Tr } from "../../lib/i18n/tr";
 import {
   canPick,
@@ -368,6 +369,7 @@ function BriefCard({
 }) {
   const { tr, locale } = useTr("studio");
   const stored = useTr("content.stored").tr;
+  const styleLine = followedWords(brief.style, useTr("style").tr);
   return (
     <SheetCard
       label={dayText(brief.created_at, locale)}
@@ -411,6 +413,7 @@ function BriefCard({
           <dd>{brief.offer.text}</dd>
         </div>
       </dl>
+      {styleLine && <p className="st-note">{styleLine}</p>}
       {watchingUntil && (
         <p className="st-note">
           {tr("brief.watching", { day: dayText(`${watchingUntil}T00:00:00Z`, locale) })}
@@ -778,9 +781,17 @@ function VideoCard({
 
 function Frame({ title, children }: { title: ReactNode; children?: ReactNode }) {
   const { tr } = useTr("studio");
+  const style = useTr("style").tr;
   return (
     <main className="screen st-screen">
-      <PageHead title={title} />
+      <PageHead
+        title={title}
+        aside={
+          <Link className="ghost" href="/content#style">
+            {style("title")}
+          </Link>
+        }
+      />
       <AdsTabs at="ideas" />
       {children}
       <ToolIntro tool="ads">

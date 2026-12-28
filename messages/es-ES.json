@@ -2494,7 +2494,27 @@
       "past": "Se ha desconectado {label}. El acceso de ScaleX se ha eliminado. Las cifras ya leídas se quedan en su perfil.",
       "foot": "Las cifras medidas sustituyen a sus estimaciones en el informe, y sus estimaciones se quedan en su historial.",
       "platforms": "Plataformas",
-      "readOnly": "ScaleX solo lee estas plataformas. Publicar y cambiar requieren un permiso aparte."
+      "readOnly": "ScaleX solo lee estas plataformas. Publicar y cambiar requieren un permiso aparte.",
+      "fix": "Arreglar",
+      "readAt": "leído {at}",
+      "start": "Lo mejor para empezar",
+      "more": "Todo lo demás",
+      "gives": {
+        "stripe": "Sus ventas y reembolsos",
+        "shopify": "Sus pedidos, productos y existencias",
+        "woocommerce": "Sus pedidos y productos",
+        "ga4": "Quién visita su sitio web y desde dónde",
+        "search_console": "Qué busca la gente antes de encontrarle",
+        "square": "Lo que ingresan sus cajas",
+        "meta_ads": "Lo que cuestan y venden sus anuncios de Facebook e Instagram",
+        "google_ads": "Lo que cuestan y aportan sus anuncios de Google",
+        "tiktok_ads": "Lo que cuestan y aportan sus anuncios de TikTok",
+        "google_business_reviews": "Sus reseñas de Google, con las respuestas que usted aprueba"
+      },
+      "tiktok": {
+        "soon": "Por ahora, publique sus vídeos en la app de TikTok",
+        "private": "Por ahora, solo usted ve las publicaciones"
+      }
     },
     "raise": {
       "title": "Dar más acceso",
@@ -2776,11 +2796,11 @@
         },
         "client_id": {
           "label": "ID de cliente",
-          "placeholder": "en la sección Settings de la aplicación"
+          "placeholder": "en Settings de la aplicación"
         },
         "client_secret": {
           "label": "Secreto de cliente",
-          "placeholder": "en la sección Settings de la aplicación"
+          "placeholder": "en Settings de la aplicación"
         }
       },
       "woocommerce": {
@@ -2797,7 +2817,7 @@
       "ga4": {
         "property_id": {
           "label": "ID de propiedad",
-          "placeholder": "el número que aparece en Administrar, Detalles de la propiedad"
+          "placeholder": "el número de la propiedad"
         },
         "service_account_json": {
           "label": "Archivo de clave de la cuenta de servicio",
@@ -2825,7 +2845,7 @@
       "search_console": {
         "site_url": {
           "label": "Propiedad",
-          "placeholder": "https://www.example.com/ o sc-domain:example.com"
+          "placeholder": "https://www.example.com/"
         },
         "service_account_json": {
           "label": "Archivo de clave de la cuenta de servicio",
@@ -2898,8 +2918,8 @@
         "disconnected": "desconectada"
       },
       "consentedOn": "consentimiento del {day} · {status}",
-      "notGranted": "No concedido",
-      "grant": "Conceder",
+      "notGranted": "Aún no permitido",
+      "grant": "Permitir",
       "allows": "Qué permite esto",
       "close": "Cerrar",
       "reconnect": "Volver a conectar",
@@ -3020,7 +3040,7 @@
           },
           "ig_user_id": {
             "label": "ID de la cuenta de Instagram",
-            "placeholder": "ID de la cuenta de Instagram (para publicar también allí)"
+            "placeholder": "para publicar también allí"
           }
         },
         "meta_ads": {
@@ -3030,7 +3050,7 @@
           },
           "ad_account_id": {
             "label": "ID de la cuenta publicitaria",
-            "placeholder": "ID de la cuenta publicitaria, con o sin act_"
+            "placeholder": "con o sin act_"
           }
         },
         "shopify_write": {
@@ -3039,12 +3059,12 @@
             "placeholder": "su-tienda.myshopify.com"
           },
           "client_id": {
-            "label": "ID de cliente",
-            "placeholder": "ID de cliente"
+            "label": "Client ID de la segunda aplicación",
+            "placeholder": "Client ID"
           },
           "client_secret": {
-            "label": "secreto de cliente",
-            "placeholder": "Secreto de cliente"
+            "label": "Client secret de la segunda aplicación",
+            "placeholder": "Client secret"
           }
         }
       },
@@ -3123,7 +3143,7 @@
       },
       "consentedOn": "consentimiento del {day} · {status}",
       "notGranted": "No concedido",
-      "grant": "Conceder",
+      "grant": "Permitir",
       "close": "Cerrar",
       "disconnect": "Desconectar",
       "disconnecting": "Desconectando…",
@@ -3355,7 +3375,7 @@
       "fact": {
         "account": "cuenta de TikTok",
         "whoSees": "quién ve las publicaciones",
-        "private": "solo usted, hasta que TikTok audite la app de ScaleX",
+        "private": "solo usted, hasta que TikTok haya revisado ScaleX",
         "chosen": "usted lo elige en cada publicación"
       },
       "access": {
@@ -3571,7 +3591,7 @@
       "expect": "Debería ver",
       "do": "Qué hacer",
       "back": "Atrás",
-      "next": "Siguiente",
+      "next": "Hecho",
       "different": "A mí me sale distinto",
       "all": "Todos los pasos",
       "device": "Su dispositivo",
@@ -3587,7 +3607,15 @@
       "doneFill": "Rellene el formulario de ScaleX y pulse <b>{button}</b>.",
       "doneSignIn": "Permítalo en la página de {platform}. Después volverá a ScaleX.",
       "donePicture": "ScaleX: el formulario está relleno y {platform} está conectada",
-      "donePictureSignIn": "ScaleX: {platform} está conectada"
+      "donePictureSignIn": "ScaleX: {platform} está conectada",
+      "drawing": "Dibujo",
+      "open": "Abrir {name}",
+      "larger": "Ampliar",
+      "close": "Cerrar",
+      "step": "Paso {step}: {name}",
+      "stepDone": "Paso {step}, hecho: {name}",
+      "finish": "Termine en ScaleX",
+      "finishDo": "Rellene esto y pulse <b>{button}</b>."
     },
     "unavailable": "{label} todavía no está disponible en ScaleX.",
     "opening": {
@@ -3848,7 +3876,7 @@
         "word": {
           "name": "Diga que sí en ScaleX",
           "expect": "Lo que ScaleX puede hacer, lo que nunca hace y un campo para una palabra.",
-          "do": "Lea antes los pasos siguientes: la página de la plataforma se abre en lugar de ScaleX y luego le trae de vuelta. Después escriba la palabra que muestra ScaleX y pulse el botón de debajo.",
+          "do": "Escriba la palabra que muestra ScaleX y pulse el botón de debajo. La página de la plataforma se abre aquí y le trae de vuelta.",
           "pale": {
             "says": "El botón sigue pálido.",
             "do": "La palabra no está escrita como se muestra. Escríbala letra por letra."
@@ -3871,7 +3899,7 @@
         "start": {
           "name": "Abrir Google Cloud",
           "expect": "Google pregunta quién es usted y luego muestra una página con Google Cloud arriba. Contiene los ajustes que hay detrás de los programas de Google.",
-          "do": "Abra <link>console.cloud.google.com</link> con la cuenta de Google que usa su tienda.",
+          "do": "Inicie sesión con la cuenta de Google que usa su tienda.",
           "terms": {
             "when": "Primero se abre una ventana con condiciones.",
             "do": "Elija su país, lea las condiciones y acéptelas."
@@ -3884,7 +3912,7 @@
         "project": {
           "name": "Crear un proyecto",
           "expect": "Un formulario con un campo para el nombre. Un proyecto es una carpeta para sus ajustes de Google.",
-          "do": "Abra el menú con las tres líneas de arriba a la izquierda. Elija <b>IAM & Admin</b> y luego <b>Create a Project</b>. Escriba ScaleX y pulse <b>Crear</b> (Create).",
+          "do": "En el menú, elija <b>IAM & Admin</b> y luego <b>Create a Project</b>. Escriba ScaleX y pulse <b>Crear</b> (Create).",
           "have": {
             "when": "Ya tiene un proyecto o creó uno para Google Analytics.",
             "do": "Use ese. Su nombre debe aparecer arriba en todas las páginas siguientes."
@@ -3942,7 +3970,7 @@
         "access": {
           "name": "Ir a Google Analytics",
           "expect": "Google Analytics, con la propiedad de su tienda arriba. Una propiedad contiene las cifras de un sitio web.",
-          "do": "Abra <link>analytics.google.com</link> y pulse <b>Administrador</b> (Admin) abajo a la izquierda. En la propiedad, pulse <b>Gestión de accesos</b> (Access Management).",
+          "do": "Pulse <b>Administrador</b> (Admin) abajo a la izquierda y, en la propiedad, <b>Gestión de accesos</b> (Access Management).",
           "older": {
             "when": "La línea tiene un nombre más largo o aparece dos veces.",
             "do": "<b>Property access management</b> es la misma página. Tome la que está en la propiedad, no la de encima."
@@ -3996,9 +4024,9 @@
         "settings": {
           "name": "Ir a Search Console",
           "expect": "Search Console, con el nombre de su sitio en el campo de arriba a la izquierda.",
-          "do": "Abra <link>search.google.com/search-console</link>, elija su sitio y pulse <b>Ajustes</b> (Settings) al final del menú.",
+          "do": "Elija su sitio y pulse <b>Ajustes</b> (Settings) al final del menú.",
           "welcome": {
-            "when": "Una página de bienvenida con dos campos para una dirección.",
+            "when": "Una página de bienvenida que ofrece añadir un sitio web.",
             "do": "Con este acceso no hay ningún sitio configurado. Use el que lo tiene, a menudo el de quien hizo su sitio web."
           }
         },
@@ -4187,7 +4215,7 @@
         "account": {
           "name": "Abrir el tipo de cuenta",
           "expect": "Instagram en su navegador, con la sesión iniciada en la cuenta de su tienda.",
-          "do": "Abra <link>instagram.com</link>, pulse <b>More</b>, luego <b>Settings</b> y después <b>Tipo de cuenta y herramientas</b> (Account type and tools).",
+          "do": "Pulse <b>More</b>, luego <b>Settings</b> y después <b>Tipo de cuenta y herramientas</b> (Account type and tools).",
           "phone": {
             "expect": "La aplicación de Instagram, en el perfil de su tienda.",
             "do": "Pulse las tres líneas de arriba a la derecha y luego <b>Tipo de cuenta y herramientas</b> (Account type and tools)."
@@ -4196,7 +4224,7 @@
         "switch": {
           "name": "Convertirla en cuenta profesional",
           "expect": "Una línea sobre las cuentas profesionales. ScaleX solo puede publicar en estas.",
-          "do": "Pulse <b>Cambiar a cuenta profesional</b> (Switch to professional account), elija <b>Empresa</b> (Business) y siga las páginas hasta el final. Una cuenta privada pasa a ser pública.",
+          "do": "Pulse <b>Cambiar a cuenta profesional</b> (Switch to professional account) y elija <b>Empresa</b> (Business). Una cuenta privada pasa a ser pública.",
           "already": {
             "when": "No hay esa línea, sino herramientas para profesionales.",
             "do": "Su cuenta ya es profesional. Siga con el paso siguiente."
@@ -4281,7 +4309,7 @@
         "start": {
           "name": "Abrir sus claves en Stripe",
           "expect": "Una página llamada API keys con una lista. Una clave es una contraseña larga que usa un programa.",
-          "do": "Abra <link>dashboard.stripe.com/apikeys</link> y pulse <b>Create secret key</b>.",
+          "do": "Pulse <b>Create secret key</b>.",
           "sandbox": {
             "when": "Las claves de la lista llevan la palabra test.",
             "do": "Es el entorno de prueba de Stripe, con ventas de práctica. Cambie antes al modo real: allí están sus ventas de verdad."
@@ -4316,7 +4344,7 @@
         "balance": {
           "name": "Permitir leer una sola cosa",
           "expect": "Una lista larga con todas las líneas en <b>None</b> y un buscador encima.",
-          "do": "Busque balance y ponga la línea de balance transactions en <b>Read</b>: sus ventas, reembolsos y comisiones. Deje lo demás y pase a la página siguiente.",
+          "do": "Busque balance y ponga la línea de balance transactions en <b>Read</b>. Deje lo demás.",
           "missing": {
             "says": "ScaleX dice después que falta un permiso de lectura.",
             "do": "En la lista de Stripe, pulse los tres puntos junto a la clave, luego <b>Edit key</b>, y ponga esta línea en <b>Read</b>. La clave sigue siendo la misma."
@@ -4349,7 +4377,7 @@
         "start": {
           "name": "Crear una aplicación en Shopify",
           "expect": "El Dev Dashboard de Shopify, con <b>Apps</b> en el menú de la izquierda. Su aplicación es solo un pase para ScaleX.",
-          "do": "Abra <link>dev.shopify.com/dashboard</link>, pulse <b>Apps</b> y luego <b>Create app</b> arriba a la derecha.",
+          "do": "Pulse <b>Apps</b> y luego <b>Create app</b> arriba a la derecha.",
           "org": {
             "when": "El nombre de arriba no es el de su tienda.",
             "do": "Cambie allí a la organización de su tienda antes de crear la aplicación. Solo funciona en esa."
@@ -4469,7 +4497,7 @@
         "permalinks": {
           "name": "Comprobar cómo se escriben las direcciones",
           "expect": "WordPress, con varias formas de escribir las direcciones de su sitio.",
-          "do": "Vaya a la dirección de su tienda con <b>/wp-admin</b> detrás e inicie sesión. Abra <b>Ajustes</b> (Settings) y luego <b>Enlaces permanentes</b> (Permalinks). Si está elegido <b>Simple</b> (Plain), elija otra opción y guarde. Si no, no cambie nada.",
+          "do": "Inicie sesión en la dirección de su tienda con <b>/wp-admin</b> detrás. Abra <b>Ajustes</b> (Settings) y luego <b>Enlaces permanentes</b> (Permalinks). Si está elegido <b>Simple</b> (Plain), elija otra opción y guarde.",
           "folded": {
             "when": "No ve ningún menú a la izquierda, como en un teléfono.",
             "do": "Pulse las tres líneas de arriba a la izquierda: se abre el menú."
@@ -4521,7 +4549,7 @@
         "start": {
           "name": "Abrir su aplicación en Square",
           "expect": "La página de aplicaciones de Square. Sepa esto antes: el token propio de Square lo abre todo y ScaleX solo acepta lectura, así que lo más probable es que lo rechace.",
-          "do": "Abra <link>developer.squareup.com/apps</link> con el acceso de Square del propietario. Abra su aplicación o cree una llamada ScaleX."
+          "do": "Inicie sesión como propietario. Abra su aplicación o cree una llamada ScaleX."
         },
         "credentials": {
           "name": "Cambiar a la tienda real",
@@ -4546,16 +4574,20 @@
         "start": {
           "name": "Registrarse como desarrollador de Meta",
           "expect": "La página de Meta para desarrolladores. No escribirá código: Meta solo da claves a quien se registra aquí.",
-          "do": "Abra <link>developers.facebook.com</link>, pulse <b>Get Started</b> y siga las páginas. Meta envía códigos a su teléfono y a su correo.",
+          "do": "Pulse <b>Get Started</b> y siga las páginas. Meta envía códigos a su teléfono y a su correo.",
           "done": {
             "when": "No hay <b>Get Started</b>, sino sus aplicaciones.",
             "do": "Ya se registró antes. Siga con el paso siguiente."
+          },
+          "login": {
+            "when": "En lugar de <b>Get Started</b> pone <b>Login</b>.",
+            "do": "Púlselo e inicie sesión con su propia cuenta de Facebook. Después aparece ahí <b>Get Started</b>."
           }
         },
         "app": {
           "name": "Crear una aplicación",
           "expect": "Un campo para el nombre y otro para su correo. La aplicación solo guarda el permiso: nadie más la usa.",
-          "do": "Abra <link>developers.facebook.com/apps/creation</link>, escriba ScaleX y pulse <b>Next</b>."
+          "do": "Escriba ScaleX y pulse <b>Next</b>."
         },
         "use_case": {
           "name": "Decir para qué es",
@@ -4592,7 +4624,7 @@
         "system_users": {
           "name": "Encontrar los usuarios del sistema",
           "expect": "Los ajustes de su portafolio, con su nombre arriba a la izquierda. Un usuario del sistema es un acceso para un programa, no para una persona.",
-          "do": "Abra <link>business.facebook.com/settings</link>, pulse <b>Users</b> y luego <b>System users</b>.",
+          "do": "Pulse <b>Users</b> y luego <b>System users</b>.",
           "other": {
             "when": "El nombre de arriba a la izquierda es de otra empresa.",
             "do": "Pulse el nombre y cambie al portafolio donde creó la aplicación."
@@ -4605,7 +4637,11 @@
         "new_user": {
           "name": "Crear un usuario del sistema",
           "expect": "Una lista, vacía la primera vez, y luego una ventana pequeña con un nombre y un rol.",
-          "do": "Pulse <b>Add</b>, escriba ScaleX, elija <b>Employee</b> y pulse <b>Create system user</b>."
+          "do": "Pulse <b>Add</b>, escriba ScaleX, elija <b>Employee</b> y pulse <b>Create system user</b>.",
+          "pale": {
+            "says": "<b>Add</b> sigue pálido.",
+            "do": "Meta pide antes una aplicación en este portafolio. Cree la aplicación en este mismo portafolio y vuelva a cargar la página."
+          }
         },
         "assign_app": {
           "name": "Darle su aplicación",
@@ -4684,7 +4720,7 @@
         "number": {
           "name": "Copiar el número de su cuenta publicitaria",
           "expect": "Sus anuncios, con el nombre y el número de la cuenta publicitaria en la lista de arriba.",
-          "do": "Abra <link>adsmanager.facebook.com</link> y copie el número en ScaleX.",
+          "do": "Copie el número en ScaleX.",
           "hidden": {
             "when": "No ve el número.",
             "do": "Mire la dirección en la parte de arriba del navegador: está después de act=, hasta el signo siguiente."
@@ -4759,6 +4795,160 @@
         "from": "(desde)",
         "to": "(hasta)",
         "statement": "Extracto bancario"
+      }
+    },
+    "card": {
+      "since": "permitido el {day}"
+    },
+    "refusal": {
+      "details": "Detalles",
+      "lacks": "Aún hace falta",
+      "over": "Para quitar",
+      "shop": {
+        "reader": "Esta aplicación solo puede leer. Para hacer cambios, ScaleX necesita una segunda aplicación propia.",
+        "none": "Esta aplicación aún no tiene permisos. Añádalos y vuelva a conectar.",
+        "missing": "Es la aplicación correcta, pero falta un permiso. Añádalo, acepte el cambio en Shopify y vuelva a conectar.",
+        "extra": "Esta aplicación puede hacer más de lo que ScaleX necesita. Quite los permisos de más y vuelva a conectar.",
+        "mixed": "Los permisos de esta aplicación no son los que ScaleX necesita. Ajústelos como muestra el paso y vuelva a conectar."
+      },
+      "key": {
+        "reader": "Esta clave solo puede leer. Para hacer cambios, ScaleX necesita una segunda clave propia.",
+        "none": "Esta clave aún no tiene permisos. Cree una con los permisos marcados y péguela aquí.",
+        "missing": "A esta clave le falta un permiso. Cree otra con todo marcado y péguela aquí.",
+        "extra": "Esta clave puede hacer más de lo que ScaleX necesita. Cree otra solo con los permisos que se muestran y péguela aquí.",
+        "mixed": "Los permisos de esta clave no son los que ScaleX necesita. Cree otra como muestra el paso y péguela aquí."
+      },
+      "facebook": {
+        "missing": "Faltó un permiso en Facebook. Inicie sesión de nuevo y deje todo activado.",
+        "extra": "Este inicio de sesión de Facebook ya da a ScaleX otros permisos. Para este, use su propia aplicación de Meta.",
+        "again": "Iniciar sesión de nuevo",
+        "own": "Usar mi propia aplicación de Meta"
+      },
+      "read": {
+        "waiting": "{platform} no ha respondido. ScaleX vuelve a intentarlo solo.",
+        "stopped": "{platform} dejó de responder y la lectura se detuvo. Vuelva a conectar.",
+        "retry": "{platform} no ha respondido. Pulse el botón de nuevo en un minuto.",
+        "lacks": "{platform}: falta un permiso de lectura. Añádalo e inténtelo de nuevo.",
+        "over": "{platform}: esto puede hacer más que leer. Quite los permisos de más e inténtelo de nuevo.",
+        "closed": "{platform} aún no ha dado acceso a ScaleX. Añádalo allí e inténtelo de nuevo.",
+        "other": "{platform} lo ha rechazado. Inténtelo de nuevo."
+      },
+      "perm": {
+        "write_products": "Cambiar productos",
+        "write_online_store_pages": "Cambiar los textos de sus páginas",
+        "read_products": "Leer productos",
+        "read_orders": "Leer pedidos",
+        "read_customers": "Leer clientes",
+        "read_inventory": "Leer existencias",
+        "ads_management": "Cambiar anuncios",
+        "ads_read": "Leer anuncios",
+        "business_management": "Gestionar su negocio en Meta",
+        "pages_manage_posts": "Publicar en su página",
+        "pages_show_list": "Ver sus páginas",
+        "pages_read_engagement": "Ver cómo va su página",
+        "read_insights": "Leer las cifras de la página",
+        "instagram_basic": "Ver su cuenta de Instagram",
+        "instagram_content_publish": "Publicar en Instagram",
+        "instagram_manage_contents": "Eliminar publicaciones de Instagram",
+        "instagram_manage_insights": "Leer las cifras de Instagram"
+      }
+    },
+    "googleData": {
+      "button": "Continuar con Google",
+      "opening": "Abriendo Google…",
+      "again": "Iniciar sesión de nuevo",
+      "only": "ScaleX solo lee. Nunca ve su contraseña ni cambia nada.",
+      "keyFile": "Usar un archivo de clave",
+      "which": "¿Cuál es su sitio web?",
+      "connect": "Conectar este sitio web",
+      "connecting": "Conectando…",
+      "notNow": "Ahora no",
+      "cancelled": "Se detuvo en la página de Google. No se conectó nada.",
+      "leftOut": "{label} no estaba marcado en la página de Google, así que solo se conecta {other}.",
+      "unread": "Google no ha mostrado {label} ahora mismo, así que solo se conecta {other}.",
+      "gives": {
+        "title": "Un solo inicio de sesión conecta sus visitantes y sus búsquedas en Google.",
+        "both": "Visitantes y búsquedas",
+        "visitors": "Visitantes",
+        "searches": "Búsquedas"
+      },
+      "none": {
+        "title": "Google no muestra ningún sitio web aquí",
+        "line": "Inicie sesión con la cuenta de Google que gestiona su sitio web."
+      },
+      "reason": {
+        "start_here": "Empiece con el botón de aquí.",
+        "signed_out": "Inicie sesión primero en ScaleX y después conecte Google.",
+        "owner_only": "Solo un propietario puede conectar Google.",
+        "unavailable": "El inicio de sesión con Google no está disponible ahora. Use un archivo de clave.",
+        "already_connected": "Esto ya está conectado. Desconéctelo primero para conectar otro sitio web.",
+        "start_again": "Ese inicio de sesión ha caducado. Pulse el botón de nuevo.",
+        "foreign": "Ese inicio de sesión pertenece a otra cuenta de ScaleX. Pulse el botón de nuevo.",
+        "admin_blocked": "El administrador de Google de su empresa lo bloquea. Pídale que permita ScaleX.",
+        "google_error": "Google no terminó el inicio de sesión. Pulse el botón de nuevo.",
+        "too_much": "Google dio más de lo que ScaleX pidió, así que no se conectó nada. Pulse el botón de nuevo.",
+        "nothing_allowed": "No había nada marcado en la página de Google. Pulse el botón de nuevo y deje las dos casillas marcadas.",
+        "no_refresh": "Google dio acceso solo para una visita. Pulse el botón de nuevo y permítalo.",
+        "google_auth": "Google no aceptó el inicio de sesión. Pulse el botón de nuevo.",
+        "google_permission": "Google no permite que ScaleX lea esta cuenta. Inicie sesión con la que gestiona su sitio web.",
+        "google_busy": "Google no respondió. Inténtelo de nuevo en unos minutos.",
+        "google_refused": "Google dijo que no. Pulse el botón de nuevo.",
+        "internal": "Algo falló en ScaleX. No se conectó nada. Inténtelo de nuevo.",
+        "generic": "El inicio de sesión no terminó. Pulse el botón de nuevo."
+      }
+    },
+    "oneButton": {
+      "address": "La web de su tienda",
+      "addressExample": "www.su-tienda.es",
+      "opening": "Abriendo {label}…",
+      "how": "Inicie sesión en {label}, acepte allí y volverá aquí. No hay ninguna clave que copiar.",
+      "howOwnSite": "Inicie sesión en su propia web, acepte allí y volverá aquí. No hay ninguna clave que copiar.",
+      "reads": "ScaleX lee",
+      "never": "Nunca",
+      "neverLine": "Cambia nada allí, mueve dinero ni ve su contraseña.",
+      "key": "Usar una clave creada por usted",
+      "again": "Desconectar y volver a conectar",
+      "cancelled": "Usted dijo que no en {label}. No se ha conectado nada.",
+      "read": {
+        "square": "Pagos, pedidos de caja, reservas y sus locales.",
+        "stripe": "Ventas, reembolsos y comisiones.",
+        "shopify": "Pedidos, compras sin terminar, productos y existencias.",
+        "woocommerce": "Pedidos y productos. La página donde acepta también nombra clientes y cupones; ScaleX no abre esas listas."
+      },
+      "reason": {
+        "start_here": "Empiece con el botón de aquí. No se ha enviado nada a {label}.",
+        "signed_out": "Inicie sesión en ScaleX primero y vuelva a conectar {label}.",
+        "owner_only": "Solo un propietario puede conectar {label}. No se ha conectado nada.",
+        "unavailable": "Este botón aún no está activo. Use una clave creada por usted.",
+        "already_connected": "{label} ya está conectado.",
+        "address": "ScaleX no puede abrir esa web. Escriba la dirección de su tienda tal como la ven sus clientes.",
+        "start_again": "Ha tardado demasiado o ya se había usado. Pulse el botón de nuevo.",
+        "foreign": "Esto se inició desde otra cuenta de ScaleX. No se ha conectado nada.",
+        "too_much": "{label} dio más que lectura, así que ScaleX lo rechazó. No se ha conectado nada.",
+        "not_readable": "Usted aceptó, pero no se pudieron leer las cifras. Pulse el botón de nuevo y permita todo lo que aparece en la lista.",
+        "busy": "{label} no respondió. Pulse el botón de nuevo dentro de unos minutos.",
+        "refused": "{label} no aceptó el inicio de sesión. Pulse el botón de nuevo.",
+        "unfinished": "No se terminó en {label}. No se ha conectado nada. Pulse el botón de nuevo.",
+        "internal": "No se ha conectado. Pulse el botón de nuevo."
+      }
+    },
+    "showLex": {
+      "ask": "¿No puede seguir? Enseñe su pantalla a Lex",
+      "choose": "Elija una imagen de su pantalla",
+      "another": "Enseñar otra imagen",
+      "or": "o péguela o suéltela aquí",
+      "notKept": "Tape antes cualquier clave o contraseña. ScaleX no guarda la imagen.",
+      "looking": "Lex está mirando…",
+      "at": "Está en <b>{step}</b>.",
+      "private": "En esta imagen se puede leer una clave o una contraseña. Manténgala en privado y no comparta la imagen.",
+      "elsewhere": "Esta página no es ninguno de estos pasos. Vuelva a la página de la imagen de arriba.",
+      "unclear": "Lex no puede saber qué paso es. Enseñe la página entera, con su título.",
+      "reason": {
+        "picture": "Esta imagen no se puede abrir aquí. Haga una captura de pantalla y elíjala.",
+        "too_big": "Esta imagen es demasiado grande. Haga una captura de pantalla y elíjala.",
+        "too_many": "Lex no puede mirar más imágenes hoy. Inténtelo de nuevo mañana.",
+        "not_allowed": "Solo un propietario puede hacer esto. Inicie sesión como propietario e inténtelo de nuevo.",
+        "unavailable": "Lex no ha podido mirar ahora mismo. Inténtelo de nuevo en un minuto."
       }
     }
   },
@@ -7024,7 +7214,8 @@
       "queuedOnly": "Ya está redactado y espera su sí. Aprobarlo deja constancia de su decisión; ScaleX aún no puede llevarlo a cabo por sí solo, así que hacerlo sigue en sus manos.",
       "recordedOnWord": "Aprobado con su palabra. ScaleX aún no puede llevarlo a cabo por sí solo, así que hacerlo sigue en sus manos:",
       "never": {
-        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco."
+        "money": "Mover dinero necesita una conexión de pagos, y ScaleX aún no la tiene. Mientras tanto, puedo preparar el pago en {screen} para que lo haga usted en su propio banco.",
+        "fake_activity": "No compro seguidores, me gusta, comentarios ni reseñas, y no comento de forma automática. Esa actividad no son clientes reales, e Instagram la elimina. En {screen} están las publicaciones y pruebas que conviene usar."
       },
       "do": {
         "failed": "No se pudo hacer: {why}",
@@ -7050,7 +7241,8 @@
         "ladderDone": "Hecho: {capability} está ahora en la estación {station}.",
         "cancelNone": "No hay ningún pedido enviado a un proveedor que pueda cancelar.",
         "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo."
-      }
+      },
+      "pages": "Busco sus páginas por el nombre, la localidad y el sitio web de su negocio. No se guarda ninguna antes de su sí."
     }
   },
   "mode": {
@@ -7602,7 +7794,7 @@
       "country": "{count, plural, one {# país no se reconoció y quedó como desconocido.} many {# países no se reconocieron y quedaron como desconocidos.} other {# países no se reconocieron y quedaron como desconocidos.}}",
       "label": "Importar",
       "title": "Traiga su lista de clientes",
-      "prose": "Pegue un CSV de su caja registradora, su sistema de reservas, su tienda online o su hoja de cálculo. Puede tener estas columnas: email, name, phone, country (decide qué normas de correo se aplican), last order date, order count, total spent. Indique qué aceptaron recibir estas personas y cómo. Queda registrado para cada una.",
+      "prose": "Pegue un CSV de su caja registradora, su sistema de reservas, su tienda online o su hoja de cálculo. Puede tener estas columnas: email, name, phone, country (decide qué normas de correo se aplican), last order date, order count, total spent. Indique qué aceptaron recibir estas personas y cómo. Queda registrado para cada una. También sirve una exportación de pedidos: una fila por pedido.",
       "csv": "Su lista (CSV)",
       "status": "A qué dieron su consentimiento",
       "option": {
@@ -7726,7 +7918,8 @@
         "message_incomplete": "al correo le faltaba algo que exige su legislación",
         "no_email": "sin dirección de correo",
         "contact_gone": "ya no está entre sus clientes",
-        "duplicate_address": "misma dirección que otro destinatario"
+        "duplicate_address": "misma dirección que otro destinatario",
+        "written_recently": "ya recibió un correo en el último mes"
       },
       "unknown": "{count, plural, one {Puede que # correo haya salido: el servicio de correo no lo confirmó en ningún sentido. No volveré a escribir a ese cliente en esta campaña.} many {Puede que # correos hayan salido: el servicio de correo no lo confirmó en ningún sentido. No volveré a escribir a esos clientes en esta campaña.} other {Puede que # correos hayan salido: el servicio de correo no lo confirmó en ningún sentido. No volveré a escribir a esos clientes en esta campaña.}}",
       "verdict": {
@@ -7760,6 +7953,63 @@
       },
       "subjectFrom": "Un mensaje de {business}",
       "subjectPlain": "Un mensaje nuestro"
+    },
+    "today": {
+      "title": "A quién escribir hoy",
+      "notNow": "Ahora no",
+      "notNowName": "Ahora no: {name}",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "change": "Cambiar",
+      "again": "Escribir otro",
+      "write": "Escribir el mensaje",
+      "writing": "Escribiendo…",
+      "noMessage": "Su mensaje aún no está escrito.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "send": "{count, plural, one {Enviar a # persona} many {Enviar a # de personas} other {Enviar a # personas}}",
+      "sending": "Enviando…",
+      "chooseSomebody": "Elija a alguien",
+      "sent": "{count, plural, one {Enviado a # persona.} many {Enviado a # de personas.} other {Enviado a # personas.}}",
+      "later": "{count, plural, one {# más en los próximos días.} many {# más en los próximos días.} other {# más en los próximos días.}}",
+      "notAgreed": "{count, plural, one {# más no ha aceptado recibir correos.} many {# más no han aceptado recibir correos.} other {# más no han aceptado recibir correos.}}",
+      "nobody": "Hoy no hay a quién escribir.",
+      "noDates": "Añada las fechas de sus pedidos y verá a quién le toca volver.",
+      "addDates": "Importar fechas de pedidos",
+      "results": "Últimos {days} días: {written, plural, one {se escribió a # persona} many {se escribió a # de personas} other {se escribió a # personas}}, {back, plural, one {volvió #} many {volvieron #} other {volvieron #}}.",
+      "second": "{came} de {of} clientes nuevos vinieron una segunda vez.",
+      "needs": "Antes de enviarse, al correo le falta: {gaps}.",
+      "unsubscribe": "[su propio enlace de baja]",
+      "group": {
+        "righted": "Problema resuelto",
+        "second": "Vino una vez",
+        "late": "Más tarde de lo habitual",
+        "thanks": "Merecen un agradecimiento"
+      },
+      "why": {
+        "righted": "{days, plural, one {Respondido hace # día} many {Respondido hace # de días} other {Respondido hace # días}}",
+        "second": "{days, plural, one {Última visita hace # día} many {Última visita hace # de días} other {Última visita hace # días}}",
+        "lateOwn": "Suele venir {usual, plural, one {cada día} many {cada # de días} other {cada # días}}, ahora lleva {days, plural, one {# día} many {# de días} other {# días}}",
+        "lateMost": "Lleva {days, plural, one {# día} many {# de días} other {# días}} sin venir, la mayoría viene {usual, plural, one {cada día} many {cada # de días} other {cada # días}}",
+        "thanks": "{visits, plural, one {Vino # vez} many {Vino # de veces} other {Vino # veces}}",
+        "best": "Entre sus mejores clientes"
+      },
+      "error": {
+        "failed": "No se pudo completar. Inténtelo de nuevo.",
+        "nobody": "La lista ha cambiado. Así está ahora.",
+        "changed": "El mensaje ha cambiado. Léalo otra vez y envíelo.",
+        "gaps": "Al correo aún le falta un dato exigido por ley. No se envió nada.",
+        "limit": "Usted fijó un límite: {limit}",
+        "empty": "Escriba un asunto y un mensaje.",
+        "too_long": "Es demasiado largo para un correo.",
+        "slot": "El enlace de baja se añade solo. Quítelo del texto.",
+        "not_written": "Su mensaje aún no está escrito.",
+        "written_enough": "Bastantes mensajes nuevos por hoy. Cambie este o pida otro mañana.",
+        "signed_out": "Inicie sesión para hacerlo."
+      },
+      "suggests": "Por ahora, Lex solo sugiere correos: su sí queda guardado, no se envía nada.",
+      "recorded": "Su sí queda guardado. No se envió nada.",
+      "ladder": "Lo que Lex puede hacer"
     }
   },
   "studio": {
@@ -9725,6 +9975,14 @@
         "toConfirm": "a confirmar",
         "foot": "Preparado con ScaleX. ScaleX solo cancela un pedido con la aprobación del negocio, y nunca paga ninguno."
       }
+    },
+    "today": {
+      "subject": {
+        "righted": "¿Está todo bien ahora?",
+        "second": "Gracias por visitarnos",
+        "late": "Nos gustaría volver a verle",
+        "thanks": "Gracias"
+      }
     }
   },
   "push": {
@@ -11536,7 +11794,11 @@
         "lapsing": "Clientes en retirada",
         "new": "Clientes nuevos",
         "vip": "Mejores clientes",
-        "abandoned_cart": "Compradores que dejaron un carrito"
+        "abandoned_cart": "Compradores que dejaron un carrito",
+        "today_righted": "Problema resuelto",
+        "today_second": "Vino una vez",
+        "today_late": "Más tarde de lo habitual",
+        "today_thanks": "Merecen un agradecimiento"
       },
       "all": "todos los segmentos",
       "evidence": {
@@ -11574,6 +11836,12 @@
         "winbackUpside": "Vuelven a comprar. Sus datos recogen hasta ahora {count, plural, one {{n} pedido} many {{n} pedidos} other {{n} pedidos}} de estas personas.",
         "winbackUpsideUnknown": "Vuelven a comprar. Sus datos no recogen cuántos pedidos hicieron antes.",
         "winbackUpsideEarlier": "Recuperar a un cliente inactivo cuesta menos que ganar a un desconocido."
+      },
+      "today": {
+        "righted": "{count, plural, one {Escribir a # cliente cuyo problema se respondió} many {Escribir a # de clientes cuyo problema se respondió} other {Escribir a # clientes cuyo problema se respondió}}",
+        "second": "{count, plural, one {Invitar a # cliente que vino una vez} many {Invitar a # de clientes que vinieron una vez} other {Invitar a # clientes que vinieron una vez}}",
+        "late": "{count, plural, one {Escribir a # cliente habitual que tarda más de lo normal} many {Escribir a # de clientes habituales que tardan más de lo normal} other {Escribir a # clientes habituales que tardan más de lo normal}}",
+        "thanks": "{count, plural, one {Dar las gracias a # de sus mejores clientes} many {Dar las gracias a # de sus mejores clientes} other {Dar las gracias a # de sus mejores clientes}}"
       }
     },
     "compliance": {
@@ -11617,7 +11885,9 @@
       "law_review_stale": "Las normas sobre correo comercial cambiaron después de su última revisión ({date}), así que esa revisión ya no las cubre y no se envía ninguna campaña hasta que se revisen de nuevo.",
       "first_campaign_unreviewed": "Esta es su primera campaña, así que una persona de ScaleX la lee antes de que salga. Las campañas comparten la dirección de envío de ScaleX, y así sigue siendo fiable para todos. Se envía en cuanto esa revisión quede registrada.",
       "real_sends_off": "{label} está desactivado hasta que termine la prueba de dos semanas sin supervisión. No se envió nada; esto sigue aprobado. Saldrá en la primera ejecución después de que se active.",
-      "real_sends_label": "El correo de campañas"
+      "real_sends_label": "El correo de campañas",
+      "list_lapsed": "Esta lista tiene más de una semana y no se envía. Quien siga pendiente está en la lista de hoy.",
+      "ladder_off": "Por ahora, Lex solo observa los correos de campaña. Súbalo antes en «Lo que Lex puede hacer»."
     },
     "send": {
       "sent": "Enviado. Cada destinatario se volvió a comprobar en el momento del envío.",
@@ -11933,7 +12203,11 @@
         "metaCantRead": "{provider}: el token no puede leer la cuenta publicitaria act_{account}. Asigne la cuenta publicitaria al usuario del sistema y dé al token ads_read",
         "metaNeedsAdsRead": "{provider}: el token necesita el permiso ads_read",
         "metaPerms": "{provider}: no se han podido leer los permisos del token",
-        "shopifyProtected": "{provider}: la aplicación todavía no puede leer los pedidos. En sus Settings, elija Manage junto a los datos protegidos de clientes y después Request access"
+        "shopifyProtected": "{provider}: la aplicación todavía no puede leer los pedidos. En sus Settings, elija Manage junto a los datos protegidos de clientes y después Request access",
+        "accessEnded": "{provider}: el permiso que dio a ScaleX ha terminado. Vuelva a conectarlo e inicie sesión",
+        "renewalUnavailable": "{provider}: ScaleX no pudo renovar su acceso en este momento",
+        "gaSignedInCantRead": "{provider}: la cuenta de Google con la que inició sesión ya no puede leer la propiedad {property}",
+        "scSignedInCantRead": "{provider}: la cuenta de Google con la que inició sesión ya no puede leer {site}"
       },
       "posting": {
         "tiktokAuth": "TikTok ya no acepta el inicio de sesión de ScaleX. Vuelva a conectar TikTok en Plataformas conectadas.",
@@ -13917,7 +14191,7 @@
     },
     "hero": {
       "kicker": "Para negocios de cualquier tamaño",
-      "lede": "ScaleX lleva su marketing, sus anuncios y su sitio web, encuentra lo que le hace perder dinero y lo arregla con su aprobación.",
+      "lede": "ScaleX encuentra dónde su marketing, sus anuncios y su sitio web pierden dinero o podrían ganar más, y prepara cada arreglo.",
       "run": "Revisar mi negocio gratis",
       "see": "Cómo funciona",
       "trust": "Solo lectura. Sin contraseñas. Nada cambia sin usted.",
@@ -14059,14 +14333,14 @@
     "s4": {
       "kicker": "Paso {n}: su sí",
       "title": "No pasa nada <em>hasta que usted diga que sí.</em>",
-      "lede": "Cada tarjeta muestra qué cambia, cuánto vale y cómo deshacerlo.",
+      "lede": "Cada tarjeta muestra qué cambia, cuánto vale y si se puede deshacer.",
       "proof": {
         "readOnly": "Solo lee",
-        "readOnlyWhy": "ScaleX puede leer sus cuentas, pero nunca cambiarlas.",
+        "readOnlyWhy": "Conectar una cuenta solo permite a ScaleX leerla. Cambiar algo requiere otro sí.",
         "graded": "Comprobado",
         "gradedWhy": "Cada previsión se compara con lo que pasó de verdad.",
         "undo": "Deshacer",
-        "undoWhy": "Cada cambio dice cómo deshacerlo antes de que diga que sí.",
+        "undoWhy": "Antes de su sí, cada cambio dice si se puede deshacer y cómo.",
         "labelled": "Etiquetado",
         "labelledWhy": "Todo lo que la IA crea para usted se marca como hecho por IA."
       },
@@ -14118,8 +14392,8 @@
       "stepN": "Paso {n}",
       "what": {
         "watch": "Revisa sus números cada mes y propone arreglos. No cambia nada.",
-        "act": "Hace lo que usted aprueba: publicaciones, anuncios, los textos de su sitio web.",
-        "autonomous": "Actúa por su cuenta dentro de los límites que usted fija. Si en un trimestre no gana {times} veces su cuota, el siguiente trimestre es gratis."
+        "act": "Prepara sus publicaciones y anuncios, actualiza los textos de su sitio web y le pregunta antes de cada paso.",
+        "autonomous": "Actúa por su cuenta dentro de los límites que usted fija. Si en un trimestre {min} o más mediciones terminadas suman menos de {times} veces su cuota, el siguiente trimestre es gratis."
       },
       "perMonth": "al mes"
     },
@@ -14155,15 +14429,17 @@
       "average": "Media de la UE, hasta {people} personas: {amount} (Eurostat, {year}{estimated, select, yes {, estimado} other {}})"
     },
     "s9": {
-      "sizeA": "ScaleX está hecho para pequeños negocios con ventas cada semana. Si el suyo es demasiado pequeño para leerlo, se lo dice antes de pagar.",
+      "sizeA": "ScaleX está hecho para pequeños negocios con ventas cada semana. La revisión gratuita muestra en qué punto está el suyo antes de pagar nada.",
       "eraseQ": "¿Qué ve la IA y puedo borrarlo?",
-      "eraseA": "Solo lo que usted conecta y le cuenta. Puede borrar su negocio en cualquier momento.",
+      "eraseA": "Solo lo que usted conecta y le cuenta. Puede pedir que se borre su negocio en cualquier momento.",
       "title": "Preguntas",
       "passwordQ": "¿Necesita mis contraseñas?",
       "passwordA": "No. Conecta sus cuentas con acceso de solo lectura y puede retirarlo cuando quiera.",
       "changeQ": "¿Puede ScaleX cambiar algo sin mí?",
-      "changeA": "No. Nada cambia hasta que pulsa Aprobar. Cualquier cambio se puede deshacer.",
-      "sizeQ": "¿Mi negocio tiene el tamaño adecuado?"
+      "changeA": "No. Usted aprueba cada cambio o fija los límites dentro de los que puede actuar. Cada uno dice si se puede deshacer.",
+      "sizeQ": "¿Mi negocio es demasiado pequeño?",
+      "bigQ": "¿Mi negocio es demasiado grande?",
+      "bigA": "El precio es el mismo, trabajen cuantas personas trabajen con usted. Una empresa con sistemas y departamentos propios necesitará más de lo que ofrece ScaleX."
     },
     "meta": {
       "title": "ScaleX: gestione la presencia online de su negocio"
@@ -14791,7 +15067,12 @@
       "test_big_change": "Con tan pocos pedidos, una prueba solo deja ver un cambio grande.",
       "test_ad_chance": "Un anuncio rentable termina por debajo de {stop, number} como mucho el {percent, number} % de las veces. Ese tope es una suposición nuestra.",
       "last_channel_twice": "Aquí dos pruebas seguidas quedaron demasiado igualadas, así que este canal se para.",
-      "last_ad_twice": "Dos anuncios seguidos de esta oferta quedaron demasiado igualados, así que no se gasta en anuncios para ella."
+      "last_ad_twice": "Dos anuncios seguidos de esta oferta quedaron demasiado igualados, así que no se gasta en anuncios para ella.",
+      "pages_published": "Ya {posts, plural, one {salió # publicación} many {salieron # publicaciones} other {salieron # publicaciones}} desde aquí, así que hay algo que ver.",
+      "pages_empty": "Usted dijo que aún no se publica nada, así que primero van contenidos y pruebas.",
+      "pages_posting": "Usted dijo que ya publica, así que hay algo que ver.",
+      "pages_new": "Aún no hay ventas, así que sus páginas también se consideran nuevas. Es una suposición nuestra.",
+      "money_nothing_to_see": "Un anuncio lleva a la gente a ver su página, así que primero van las publicaciones y las pruebas."
     },
     "over": "Estas cuatro semanas han terminado. El próximo plan parte de lo que mostraron.",
     "result": {
@@ -14825,6 +15106,93 @@
       "twice": {
         "one_ad": "Demasiado igualado por segunda vez. Detenga el anuncio.",
         "main_channel": "Demasiado igualado por segunda vez. Pruebe el siguiente canal."
+      }
+    },
+    "funnel": {
+      "name": "De la primera mirada a la venta",
+      "label": "El plan en tres etapas: la gente le ve, la gente confía en usted, la gente compra.",
+      "title": {
+        "empty": "Primero algo que ver y en qué confiar, <g>después la venta</g>.",
+        "start": "Sus cuatro semanas en tres etapas, <g>cada una con sus publicaciones</g>.",
+        "counted": "Sus cuatro semanas en tres etapas, <g>con lo que se contó en cada una</g>.",
+        "look": "La mayoría se queda <b>entre ver una publicación y visitar su sitio web</b>.",
+        "buy": "La mayoría se queda <b>entre visitar su sitio web y hacer el pedido</b>.",
+        "even": "Los dos pasos pierden más o menos la misma parte, <g>así que empiece por el primero</g>."
+      },
+      "stage": {
+        "get_noticed": "La gente le ve",
+        "build_trust": "La gente confía en usted",
+        "ask_for_the_sale": "La gente compra"
+      },
+      "unit": {
+        "views": "{count, plural, one {visualización de sus publicaciones} many {visualizaciones de sus publicaciones} other {visualizaciones de sus publicaciones}}",
+        "visits": "{count, plural, one {visita a su sitio web} many {visitas a su sitio web} other {visitas a su sitio web}}",
+        "orders": "{count, plural, one {pedido} many {pedidos} other {pedidos}}",
+        "bookings": "{count, plural, one {cita realizada} many {citas realizadas} other {citas realizadas}}",
+        "social": "{count, plural, one {{n} desde redes sociales} many {{n} desde redes sociales} other {{n} desde redes sociales}}",
+        "viewsSome": "{count, plural, one {visualización} many {visualizaciones} other {visualizaciones}}, leídas en {read} de {posts} {posts, plural, one {publicación} many {publicaciones} other {publicaciones}}"
+      },
+      "why": {
+        "get_noticed": "Sin contar. Conecte Instagram o Facebook.",
+        "build_trust": "Sin contar. Conecte Google Analytics.",
+        "ask_for_the_sale": "Sin contar. Conecte su tienda.",
+        "no_posts": "En estas cuatro semanas no salió ninguna publicación.",
+        "soon": "Aún no se ha contado en las cuatro semanas.",
+        "not_read": "Las visualizaciones de estas publicaciones aún no se leen.",
+        "no_site": "Sin contar. No tenemos su sitio web."
+      },
+      "share": {
+        "some": "{n} de cada {per} siguen",
+        "under": "menos de {one} de cada {per}",
+        "none": "nadie siguió",
+        "short": "{n} de {per}",
+        "shortUnder": "menos de {one} de {per}"
+      },
+      "out": "{out} de {planned} publicadas",
+      "mean": {
+        "next": "La próxima: {day}",
+        "late": "{count, plural, one {# pieza va} many {# piezas van} other {# piezas van}} con retraso",
+        "pace": "Ritmo constante: {count, number} por semana",
+        "proof": "Sus propias pruebas van en las publicaciones",
+        "proofNone": "Díganos qué puede mostrar como prueba",
+        "reviews": "{count, plural, one {# reseña reciente} many {# reseñas recientes} other {# reseñas recientes}}",
+        "reviewsNone": "Pida una reseña a sus clientes satisfechos",
+        "profile": "Mantenga su perfil completo",
+        "comments": "Responda usted a cada comentario",
+        "offer": "Una oferta: {offer}",
+        "offerNone": "Díganos qué vende",
+        "link": "Un enlace: {site}",
+        "linkNone": "Añada el único enlace que la gente puede seguir",
+        "email": "{count, plural, one {# cliente aceptó} many {# clientes aceptaron} other {# clientes aceptaron}} sus correos",
+        "emailNone": "Pregunte a sus clientes si puede escribirles",
+        "ad": "Una pequeña prueba de anuncio, cuando usted la apruebe",
+        "adHeld": "El anuncio espera a sus primeras publicaciones",
+        "adNone": "Sin anuncio en este plan"
+      },
+      "how": {
+        "dots": "Cada punto es una pieza de su plan. Los rellenos ya salieron.",
+        "band": "La banda verde son las visitas desde redes sociales y luego los pedidos.",
+        "stop": "La parte roja rayada es donde se quedó la mayor proporción.",
+        "bandBuy": "La banda verde son las visitas que acabaron en pedido."
+      },
+      "src": "{from} a {to}. Contado por {sources}.",
+      "srcNone": "Las piezas vienen de su plan. Aún no hay nada contado.",
+      "next": {
+        "calendar": "Planificar las publicaciones",
+        "first": "Publicar la primera publicación",
+        "address": "Añadir su sitio web",
+        "link": "Poner un enlace claro en sus publicaciones",
+        "site": "Revisar la página a la que llegan",
+        "views": "Conectar Instagram o Facebook",
+        "visits": "Conectar Google Analytics",
+        "sales": "Conectar su tienda",
+        "post": "Ver la próxima publicación"
+      },
+      "table": {
+        "stage": "Etapa",
+        "people": "Contado",
+        "out": "Publicadas",
+        "planned": "Previstas"
       }
     }
   },
@@ -15472,5 +15840,412 @@
         "graded": "necesita {need} previsiones con resultado; usted tiene {have}."
       }
     }
+  },
+  "style": {
+    "title": "Su estilo",
+    "quoted": "«{word}»",
+    "rest": {
+      "none": "Cuente cómo deben verse y sonar sus publicaciones, vídeos y correos.",
+      "start": "Describirlo",
+      "change": "Cambiar",
+      "used": "Se aplica a cada borrador nuevo.",
+      "stop": "Dejar de usarlo",
+      "stopAsk": "¿Volver al estilo habitual de ScaleX?",
+      "stopYes": "Sí, volver",
+      "keep": "Mantener el mío"
+    },
+    "write": {
+      "ask": "¿Cómo deben verse y sonar sus publicaciones y vídeos?",
+      "already": "De su entrevista: {words}",
+      "examples": "O empiece con un ejemplo",
+      "more": "Palabras, límites y ejemplos que le gustan",
+      "comma": "Separadas por comas",
+      "say": "Palabras que usar",
+      "neverSay": "Palabras que no usar nunca",
+      "neverShow": "No mostrar nunca",
+      "neverOther": "Otra cosa",
+      "links": "Enlaces a publicaciones o vídeos que le gustan",
+      "pictures": "Imágenes que le gustan",
+      "picture": "Imagen",
+      "addPicture": "Añadir una imagen",
+      "sending": "Añadiendo…",
+      "remove": "Quitar",
+      "go": "Continuar",
+      "reading": "Leyendo…",
+      "cancel": "Cancelar",
+      "linksHint": "{count, plural, one {Hasta # enlace, uno por línea} many {Hasta # enlaces, uno por línea} other {Hasta # enlaces, uno por línea}}"
+    },
+    "example": {
+      "calm": "Tranquilo y cálido. Luz natural, planos lentos, primeros planos de manos trabajando. Palabras sencillas, sin exclamaciones.",
+      "bold": "Rápido y atrevido. Cortes ágiles, colores fuertes, un punto de picardía. Frases cortas y directas.",
+      "maker": "Como una visita al taller. Mostrar cómo se hace, con honestidad y sin adornos, explicado con sencillez."
+    },
+    "never": {
+      "faces": "Caras",
+      "children": "Niños",
+      "prices": "Precios",
+      "staff": "Nuestro equipo",
+      "interior": "El interior del local",
+      "competitors": "Otros negocios"
+    },
+    "check": {
+      "meta": "Aún sin usar",
+      "lead": "Así lo hemos entendido. Cambie lo que no encaje.",
+      "failed": "Escriba unas palabras en las líneas que le importen.",
+      "open": "Lo decide ScaleX",
+      "use": "Usar este estilo",
+      "back": "Cambiar lo que escribí",
+      "limit": "Escriba unas palabras en las líneas que le importen.",
+      "nothing_to_read": "Escriba unas palabras en las líneas que le importen.",
+      "unread": "{count, plural, one {No se pudo abrir # ejemplo.} many {No se pudieron abrir # ejemplos.} other {No se pudieron abrir # ejemplos.}}"
+    },
+    "line": {
+      "mood": "Ambiente",
+      "pace": "Ritmo",
+      "colours": "Colores y luz",
+      "framing": "Encuadre",
+      "words": "Lenguaje"
+    },
+    "short": {
+      "mood": "ambiente",
+      "pace": "ritmo",
+      "colours": "colores",
+      "framing": "encuadre",
+      "words": "lenguaje"
+    },
+    "followed": {
+      "lines": "Sigue su estilo: {lines}.",
+      "none": "Nada de su estilo se aplicaba aquí.",
+      "said": "Con sus palabras: {words}.",
+      "still": "Aún contiene {words}, que no quiere usar nunca."
+    },
+    "error": {
+      "empty": "Escriba primero unas palabras.",
+      "nothing": "Rellene al menos una línea.",
+      "too_long": "Es demasiado largo. Acórtelo, por favor.",
+      "link": "Uno de los enlaces no es una dirección web.",
+      "never_and_say": "Una palabra está en las dos listas.",
+      "line": "Solo cómo se ve o suena: sin precios, descuentos ni enlaces.",
+      "no_draft": "Se cambió en otra ventana. Recargue la página.",
+      "picture": "No se pudo añadir {name}.",
+      "sign_in": "Inicie sesión primero.",
+      "failed": "No ha funcionado. Inténtelo de nuevo."
+    }
+  },
+  "ownPages": {
+    "title": {
+      "found": "{count, plural, one {¿Es suya esta página?} many {¿Son suyas estas páginas?} other {¿Son suyas estas páginas?}}",
+      "looking": "Buscando sus páginas",
+      "town": "Encontrar sus páginas",
+      "nothing": "No se ha encontrado ninguna página suya",
+      "kept": "Sus páginas",
+      "soon": "Primero hacen falta el nombre y el país"
+    },
+    "why": {
+      "site": "Enlazada desde su sitio web",
+      "given": "La indicó como su sitio web",
+      "name_town": "Mismo nombre y localidad",
+      "part_town": "Nombre parecido, misma localidad",
+      "name": "Mismo nombre",
+      "said": "Añadida por usted"
+    },
+    "yes": "Sí, es nuestra",
+    "no": "No es nuestra",
+    "none": "No tenemos",
+    "added": "Añadida",
+    "open": "Abrir {address} en una pestaña nueva",
+    "town": "Localidad",
+    "find": "Buscar nuestras páginas",
+    "link": {
+      "label": "Enlace a su página",
+      "add": "Añadir",
+      "another": "Añadir otra página"
+    },
+    "noneAll": "No tenemos páginas",
+    "again": "Buscar de nuevo",
+    "soon": "Abrir la entrevista",
+    "change": "Cambiar",
+    "problem": {
+      "moved": "Esto ha cambiado mientras tanto. Así está ahora.",
+      "not_a_page": "Eso no es el enlace de una página. Copie la dirección de su página.",
+      "not_a_town": "Escriba solo el nombre de la localidad.",
+      "failed": "No se ha podido guardar. Inténtelo de nuevo."
+    }
+  },
+  "accountSettings": {
+    "title": "¿Su cuenta está preparada para que le encuentren?",
+    "tabs": "Cuentas",
+    "check": "Comprobar ahora",
+    "checking": "Comprobando",
+    "connect": "Conectar {platform}",
+    "count": {
+      "change": "{count, plural, one {# por cambiar} many {# por cambiar} other {# por cambiar}}",
+      "ask": "{count, plural, one {# por responder} many {# por responder} other {# por responder}}",
+      "right": "{count, plural, one {# correcto} many {# correctos} other {# correctos}}"
+    },
+    "head": {
+      "change": "Por cambiar",
+      "ask": "¿Es así?",
+      "right": "Correcto"
+    },
+    "yes": "Sí",
+    "no": "No",
+    "none": "No se aplica",
+    "done": "Hecho",
+    "now": "Ahora: {value}",
+    "holiday": "El próximo: {day}",
+    "source": "Fuente",
+    "sourceOf": "Fuente de: {setting}",
+    "seen": "leído el {day}",
+    "told": "lo dijo usted, {day}",
+    "not": "Ya no",
+    "applies": "Sí se aplica",
+    "unread": "{count, plural, one {ScaleX puede leer # ajuste por sí mismo.} many {ScaleX puede leer # ajustes por sí mismo.} other {ScaleX puede leer # ajustes por sí mismo.}}",
+    "stale": "{count, plural, one {# respuesta tiene más de un mes.} many {# respuestas tienen más de un mes.} other {# respuestas tienen más de un mes.}}",
+    "same": "Nada ha cambiado",
+    "allSet": "Todo correcto. Se vuelve a revisar cada mes.",
+    "outcome": {
+      "right": "Marcado.",
+      "still": "{platform} lo sigue mostrando como antes.",
+      "failed": "{platform} no ha respondido. Inténtelo de nuevo en un minuto."
+    },
+    "error": {
+      "signIn": "Para esto, primero inicie sesión.",
+      "running": "Ya está en marcha. Inténtelo de nuevo en un minuto.",
+      "often": "Hoy ya se ha comprobado muchas veces. Inténtelo mañana.",
+      "nothing": "No se pudo leer ninguna cuenta conectada. Conéctela de nuevo.",
+      "failed": "No ha funcionado. Inténtelo de nuevo en un momento."
+    },
+    "set": {
+      "ig_public": {
+        "goal": "Cuenta pública",
+        "ask": "¿La cuenta es pública?",
+        "why": "Las publicaciones privadas no salen en la búsqueda ni en Explorar.",
+        "path": "Perfil > Menú > Privacidad de la cuenta > Cuenta privada: desactivada"
+      },
+      "ig_professional": {
+        "goal": "Cuenta profesional",
+        "ask": "¿Es una cuenta profesional y no personal?",
+        "why": "Solo estas pueden salir en los resultados de Google.",
+        "path": "Perfil > Menú > Tipo de cuenta y herramientas"
+      },
+      "ig_status": {
+        "goal": "Ningún problema en el estado de la cuenta",
+        "ask": "¿El estado de la cuenta no muestra problemas?",
+        "why": "Ahí se ve si Instagram le recomienda.",
+        "path": "Perfil > Menú > Configuración > Estado de la cuenta"
+      },
+      "ig_name": {
+        "goal": "Lo que hace, en el nombre del perfil",
+        "ask": "¿El nombre del perfil dice lo que hace?",
+        "why": "La búsqueda lo compara con lo que escribe la gente.",
+        "path": "Perfil > Editar perfil > Nombre"
+      },
+      "ig_bio": {
+        "goal": "Lo que hace, en la biografía",
+        "ask": "¿La biografía dice lo que hace?",
+        "why": "Instagram lo aconseja para la búsqueda.",
+        "path": "Perfil > Editar perfil > Biografía"
+      },
+      "ig_place": {
+        "goal": "Su localidad, en la biografía",
+        "ask": "¿La biografía dice su localidad?",
+        "why": "Quien está cerca le encuentra con más facilidad.",
+        "path": "Perfil > Editar perfil > Biografía"
+      },
+      "ig_engines": {
+        "goal": "Publicaciones permitidas en los buscadores",
+        "ask": "¿Los buscadores pueden mostrar sus publicaciones?",
+        "why": "Google y Bing pueden enseñar sus fotos y vídeos.",
+        "path": "Perfil > Menú > Privacidad de la cuenta > resultados de buscadores: activado"
+      },
+      "ig_suggest": {
+        "goal": "Sugerida junto a cuentas parecidas",
+        "ask": "¿Están activadas las sugerencias de cuentas?",
+        "why": "Si no, no se le sugiere en otros perfiles.",
+        "path": "instagram.com > Perfil > Editar perfil > Mostrar sugerencias de cuentas en los perfiles"
+      },
+      "ig_age": {
+        "goal": "Sin edad mínima, salvo que solo venda a adultos",
+        "ask": "¿La edad mínima está desactivada o la exige la ley?",
+        "why": "Los más jóvenes no ven sus publicaciones.",
+        "path": "Perfil > Menú > Tipo de cuenta y herramientas > Otras > Edad mínima"
+      },
+      "ig_quality": {
+        "goal": "Subidas con la mayor calidad",
+        "ask": "¿Está activado subir con la mayor calidad?",
+        "why": "Los reels de baja resolución se muestran menos.",
+        "path": "Perfil > Menú > Calidad del contenido multimedia > Subir con la mayor calidad"
+      },
+      "ig_comments": {
+        "goal": "Comentarios abiertos a todos",
+        "ask": "¿Puede comentar todo el mundo?",
+        "why": "Los comentarios cuentan cuando Instagram elige para Explorar.",
+        "path": "Perfil > Menú > Configuración > Comentarios"
+      },
+      "ig_facebook": {
+        "goal": "Reels recomendados también en Facebook",
+        "ask": "¿Se recomiendan sus reels en Facebook?",
+        "why": "El mismo reel llega a gente en Facebook.",
+        "path": "Nuevo reel > Recomendar en Facebook > activado, para todos los reels"
+      },
+      "fb_published": {
+        "goal": "Página publicada",
+        "ask": "¿La página está publicada?",
+        "why": "Nadie encuentra una página sin publicar.",
+        "path": "Configuración y privacidad > Configuración > Acceso y control > Publicar página"
+      },
+      "fb_status": {
+        "goal": "Ningún problema en el estado de la página",
+        "ask": "¿El estado de la página no muestra problemas?",
+        "why": "Las infracciones repetidas reducen el alcance.",
+        "path": "Configuración y privacidad > Configuración > Configuración de la página > Estado de la página"
+      },
+      "fb_limits": {
+        "goal": "Sin límites de país o edad innecesarios",
+        "ask": "¿La página no tiene límites innecesarios?",
+        "why": "Quien queda fuera no puede ver la página.",
+        "path": "Configuración y privacidad > Configuración > Seguidores y contenido público > Restricciones de país y edad"
+      },
+      "fb_category": {
+        "goal": "La categoría más precisa",
+        "ask": "¿Es la categoría más precisa?",
+        "why": "Facebook la usa en la búsqueda y las sugerencias.",
+        "path": "Página > Información > Categoría"
+      },
+      "fb_place": {
+        "goal": "Dirección en la página",
+        "ask": "¿Su dirección está en la página?",
+        "why": "Con la dirección, la página puede salir en búsquedas cercanas.",
+        "path": "Página > Información > Dirección"
+      },
+      "fb_about": {
+        "goal": "Una descripción de lo que hace",
+        "ask": "¿La página dice lo que hace?",
+        "why": "Facebook la usa para sugerir páginas.",
+        "path": "Página > Información > Descripción"
+      },
+      "fb_username": {
+        "goal": "Un nombre de usuario",
+        "ask": "¿La página tiene nombre de usuario?",
+        "why": "Según Facebook, ayuda a que le encuentren.",
+        "path": "Configuración y privacidad > Configuración > Configuración de la página > Nombre > Nombre de usuario"
+      },
+      "tt_public": {
+        "goal": "Cuenta pública",
+        "ask": "¿La cuenta es pública?",
+        "why": "Una cuenta privada solo la ve quien usted acepta.",
+        "path": "Perfil > Menú > Ajustes y privacidad > Cuenta privada: desactivada"
+      },
+      "tt_status": {
+        "goal": "Recomendado por TikTok",
+        "ask": "¿No hay ningún aviso bajo su nombre de usuario?",
+        "why": "Un aviso ahí significa que TikTok ya no le recomienda.",
+        "path": "Perfil > el aviso bajo el nombre de usuario > Apelar"
+      },
+      "tt_audience": {
+        "goal": "Para todas las edades, salvo que solo venda a adultos",
+        "ask": "¿El límite solo para adultos está desactivado o lo exige la ley?",
+        "why": "Con él, tampoco le ve quien no ha iniciado sesión.",
+        "path": "Perfil > Menú > Ajustes y privacidad > Controles de audiencia"
+      },
+      "tt_comments": {
+        "goal": "Comentarios activados",
+        "ask": "¿Los comentarios están activados?",
+        "why": "TikTok los tiene en cuenta al elegir vídeos.",
+        "path": "Perfil > Menú > Ajustes y privacidad > Comentarios"
+      },
+      "tt_remix": {
+        "goal": "Dúo y Pegar activados",
+        "ask": "¿Dúo y Pegar están activados?",
+        "why": "TikTok cita ambos como formas de ganar audiencia.",
+        "path": "Perfil > Menú > Ajustes y privacidad > Dúo y después Pegar"
+      },
+      "tt_suggest": {
+        "goal": "Sugerida a otras personas",
+        "ask": "¿La cuenta se sugiere a otras personas?",
+        "why": "TikTok la muestra a quien comparte enlaces con usted.",
+        "path": "Perfil > Menú > Ajustes y privacidad > Contactos y ubicación"
+      },
+      "yt_kids": {
+        "goal": "No marcado como creado para niños, salvo que lo sea",
+        "ask": "¿La audiencia del canal es la correcta?",
+        "why": "Los vídeos para niños no tienen comentarios ni campana.",
+        "path": "YouTube Studio > Configuración > Canal > Configuración avanzada > Audiencia"
+      },
+      "yt_age": {
+        "goal": "Sin restricción de edad innecesaria",
+        "ask": "¿Sus vídeos están sin restricción de edad?",
+        "why": "Los menores y quien no ha iniciado sesión no pueden verlos.",
+        "path": "YouTube Studio > Contenido > un vídeo > Restricción de edad"
+      },
+      "yt_remix": {
+        "goal": "Remixes permitidos",
+        "ask": "¿Otros pueden hacer remixes de sus vídeos?",
+        "why": "Según YouTube, puede traer nuevas audiencias.",
+        "path": "YouTube Studio > Contenido > un vídeo > Mostrar más > Remixes de Shorts"
+      },
+      "yt_phone": {
+        "goal": "Teléfono verificado",
+        "ask": "¿El teléfono del canal está verificado?",
+        "why": "Permite usar sus propias miniaturas.",
+        "path": "youtube.com/verify"
+      },
+      "gb_verified": {
+        "goal": "Verificado",
+        "ask": "¿El perfil está verificado?",
+        "why": "Los perfiles verificados salen en la Búsqueda y en Maps.",
+        "path": "Su perfil de Google > Verificar"
+      },
+      "gb_open": {
+        "goal": "Marcado como abierto",
+        "ask": "¿Google le muestra abierto y no cerrado?",
+        "why": "Un lugar marcado como cerrado puede salir por debajo de los abiertos.",
+        "path": "Su perfil de Google > Editar perfil > Horario"
+      },
+      "gb_category": {
+        "goal": "La categoría principal más precisa",
+        "ask": "¿Es la categoría principal más precisa?",
+        "why": "Según Google, influye en su posición local.",
+        "path": "Su perfil de Google > Editar perfil > Categoría"
+      },
+      "gb_hours": {
+        "goal": "El horario real",
+        "ask": "¿Su horario está puesto y es correcto?",
+        "why": "Los lugares abiertos salen más arriba mientras lo están.",
+        "path": "Su perfil de Google > Editar perfil > Horario"
+      },
+      "gb_special": {
+        "goal": "Horario del próximo festivo",
+        "ask": "¿Ha puesto el horario de los festivos?",
+        "why": "Google lo pide para la posición local.",
+        "path": "Su perfil de Google > Editar perfil > Horario > Horario especial"
+      },
+      "gb_contact": {
+        "goal": "Teléfono y sitio web",
+        "ask": "¿Están su teléfono y su sitio web?",
+        "why": "Es más probable que los perfiles completos salgan en la búsqueda local.",
+        "path": "Su perfil de Google > Editar perfil > Contacto"
+      },
+      "gb_place": {
+        "goal": "Dirección o área de servicio",
+        "ask": "¿Está su dirección o su área de servicio?",
+        "why": "Google ordena también por distancia.",
+        "path": "Su perfil de Google > Editar perfil > Ubicación"
+      },
+      "gb_about": {
+        "goal": "Una descripción",
+        "ask": "¿Hay una descripción de lo que hace?",
+        "why": "Es más probable que los perfiles completos salgan en la búsqueda local.",
+        "path": "Su perfil de Google > Editar perfil > Información > Descripción"
+      },
+      "gb_photos": {
+        "goal": "Fotos del lugar y del trabajo",
+        "ask": "¿Hay fotos del lugar y del trabajo?",
+        "why": "Google incluye las fotos en sus consejos de posición.",
+        "path": "Su perfil de Google > Fotos > Añadir fotos"
+      }
+    },
+    "more": "{count, plural, one {# más} many {# más} other {# más}}"
   }
 }

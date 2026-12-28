@@ -6,7 +6,10 @@
 // and adds the service account's email to their GA4 property with the
 // Viewer role. We store the property ID and the key, encrypted (rule 10),
 // sign a one-hour JWT asking for analytics.readonly and nothing else, and
-// exchange it for an access token.
+// exchange it for an access token. Since task 120 an owner can sign in with
+// Google instead (lib/connectors/oauth-google): the stored secret then holds a
+// refresh token in the key's place, renewed at the same token endpoint, and
+// everything after that is the same.
 //
 // READ-ONLY, PROVEN. Google's tokeninfo endpoint reports the scopes a token
 // actually carries, so the connect check is real (scopeVerification:
@@ -33,6 +36,8 @@ import { addDays, advanceCursor, dayString, planWindow } from "../days";
 import { HourlyBuckets, utcOfZonedHour } from "../hourly";
 import type { ExternalProduct, Observation, Provider, PullPage } from "../provider";
 import { ProviderError } from "../provider";
+import type { GoogleGrant } from "../oauth-google/grant";
+import { grantIn, renewalError, renewalForm, withoutSibling } from "../oauth-google/grant";
 
 export const GA4_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 export const GA4_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -98,8 +103,11 @@ export interface Ga4ProviderOptions {
 
 export interface Ga4Credential {
   property_id: string;
+  /** The service account's; empty for a sign-in. */
   client_email: string;
   private_key: string;
+  /** Present when the owner signed in with Google instead of making a key. */
+  google?: GoogleGrant;
 }
 
 export function parseGa4Credential(secret: string): Ga4Credential {
@@ -119,6 +127,8 @@ export function parseGa4Credential(secret: string): Ga4Credential {
       "ga4: the property ID is the number shown in GA4 Admin, under Property details",
     );
   }
+  const google = grantIn(o);
+  if (google !== null) return { property_id: property, client_email: "", private_key: "", google };
   let key: Record<string, unknown>;
   try {
     key = JSON.parse(
@@ -227,20 +237,25 @@ async function request(
 }
 
 async function accessToken(ctx: Context, cred: Ga4Credential, fresh = false): Promise<string> {
-  const cacheKey = `${cred.client_email}|${cred.property_id}`;
+  const cacheKey = `${cred.google?.refresh_token ?? cred.client_email}|${cred.property_id}`;
   const cached = ctx.tokens.get(cacheKey);
   if (!fresh && cached && cached.expiresAt - 60_000 > ctx.clock()) return cached.value;
 
+  const form = cred.google
+    ? renewalForm(cred.google)
+    : new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion: signAssertion(cred, Math.floor(ctx.clock() / 1000)),
+      }).toString();
+  if (form === null) throw renewalError("ga4", null);
   const { status, body } = await request(ctx, cred, GA4_TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: signAssertion(cred, Math.floor(ctx.clock() / 1000)),
-    }).toString(),
+    body: form,
   });
   const token = body as { access_token?: unknown; expires_in?: unknown } | null;
   if (status !== 200 || typeof token?.access_token !== "string") {
+    if (cred.google) throw renewalError("ga4", { status, body });
     throw new ProviderError(
       "ga4: Google did not accept the service account key. It may have been deleted or disabled",
     );
@@ -332,7 +347,9 @@ async function runReportWithZone(
     }
     if (status === 403) {
       throw new ProviderError(
-        `ga4: ${cred.client_email} can't read property ${cred.property_id}. In GA4 Admin, open Property access management and add it as a Viewer`,
+        cred.google
+          ? `ga4: the Google account you signed in with can't read property ${cred.property_id} any more`
+          : `ga4: ${cred.client_email} can't read property ${cred.property_id}. In GA4 Admin, open Property access management and add it as a Viewer`,
       );
     }
     if (status !== 200) {
@@ -597,7 +614,9 @@ export function createGa4Live(options: Ga4ProviderOptions = {}) {
       }
       if (status === 403) {
         throw new ProviderError(
-          `ga4: ${cred.client_email} can't read property ${cred.property_id}'s realtime figures`,
+          cred.google
+            ? `ga4: the Google account you signed in with can't read property ${cred.property_id} any more`
+            : `ga4: ${cred.client_email} can't read property ${cred.property_id}'s realtime figures`,
         );
       }
       if (status !== 200) {
@@ -635,7 +654,8 @@ export function createGa4Provider(options: Ga4ProviderOptions = {}): Provider {
     async connect(secret) {
       const cred = parseGa4Credential(secret);
       const token = await accessToken(ctx, cred, true);
-      const granted = [...new Set(await tokenScopes(ctx, cred, token))].sort();
+      const reported = [...new Set(await tokenScopes(ctx, cred, token))].sort();
+      const granted = cred.google ? withoutSibling("ga4", reported) : reported;
       if (!granted.includes(GA4_SCOPE)) {
         throw new ProviderError("ga4: the token doesn't carry read-only analytics access");
       }

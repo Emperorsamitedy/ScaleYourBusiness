@@ -58,6 +58,10 @@ import {
   shotListText,
 } from "../../lib/content/shown-words";
 import { ToolIntro } from "../grow/ToolIntro";
+import { AccountSettings } from "../social-settings/AccountSettings";
+import { YourStyle } from "../style/YourStyle";
+import { followedWords } from "../style/followed";
+import type { StyleFollowed } from "../../lib/style/rules";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -136,6 +140,8 @@ interface ContentItem {
     media?: { origin?: string; is_ai_generated?: boolean };
     /** Posts that learn: the business's own judged posts the draft had in view, by id. */
     lessons?: { platform?: string; helped?: string[]; backfired?: string[] };
+    /** What the draft did with the owner's confirmed taste ("Your style"). */
+    style?: StyleFollowed;
   } | null;
   /* P3-20d — the publish state, straight from the row. */
   status: ContentStatus;
@@ -374,6 +380,7 @@ export function ContentScreen() {
   const { tr, locale } = useTr("content");
   const common = useTr("common").tr;
   const plainWords = useTr("content.plain");
+  const styleTr = useTr("style").tr;
   const stored = useTr("content.stored").tr;
   const day = (iso: string) => dayWord(iso, locale);
   const short = (iso: string) => shortDay(iso, locale);
@@ -671,6 +678,7 @@ export function ContentScreen() {
   const servesGoal =
     !goalCited && open?.goal_id ? (goalById.get(open.goal_id)?.statement ?? null) : null;
   const learned = learnedWords(open?.provenance?.lessons, tr);
+  const styleLine = followedWords(open?.provenance?.style, styleTr);
   const hasSources = writtenFrom.length > 0 || servesGoal !== null || learned !== null;
   const goalsShown = s.items.some((i) => i.goal_id && goalById.get(i.goal_id)?.statement);
 
@@ -722,6 +730,8 @@ export function ContentScreen() {
       )}
 
       {empty && s.context && <PostsContextCard c={s.context} locale={locale} />}
+
+      <YourStyle />
 
       {strips.length > 0 && (
         <ul className="ct-strips" aria-label={tr("strips.label")}>
@@ -1050,6 +1060,7 @@ export function ContentScreen() {
                   </>
                 )}
                 <p className="ct-label">{disclosureWords(open.disclosure, stored)}</p>
+                {styleLine && <p className="ct-label">{styleLine}</p>}
                 {hasSources && (
                   <Fold label={tr("detail.writtenFrom")}>
                     <ul className="ct-from">
@@ -1366,6 +1377,8 @@ export function ContentScreen() {
           </section>
         )}
       </div>
+
+      <AccountSettings />
 
       <div className="ct-lower">
         <SheetCard title={tr("goals.title")} id="ct-goals">

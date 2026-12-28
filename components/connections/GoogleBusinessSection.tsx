@@ -19,10 +19,12 @@ import { GOOGLE_READ_OUTCOMES, isGoogleReason } from "../../lib/google-business/
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
+import { CardState } from "./LiveWord";
 import { nowKey } from "./openings";
+import { RefusalSteps } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences, storedDay } from "./words";
 
@@ -135,7 +137,6 @@ export function GoogleBusinessSection({
     const outcome = Object.entries(GOOGLE_READ_OUTCOMES).find(([, said]) => said === words)?.[0];
     return outcome === undefined ? words : tr(`googleRead.${outcome}`);
   };
-  const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
 
   const finish = async () => {
@@ -217,14 +218,7 @@ export function GoogleBusinessSection({
             <h2 className="cs-title" id={TITLE}>
               {t("label")}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? t("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: status(c.status),
-                  })
-                : t("notGranted")}
-            </p>
+            <CardState held={c} none={t("notGranted")} locale={locale} />
           </div>
           {c === null && view.pick === null && view.configured && (
             <button
@@ -262,9 +256,11 @@ export function GoogleBusinessSection({
                 {earlier && <p className="cn-note">{t("earlier")}</p>}
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <p className="cn-error">{said(c.last_error)}</p>
-                    <FixSteps
+                    <RefusalSteps
                       id="google_business_reviews"
+                      platform="Google"
+                      text={c.last_error}
+                      status={c.status}
                       point={heldAt(c.status, c.last_error)}
                       written={<SignInSteps id="google_business_reviews" platform="Google" />}
                     />

@@ -163,34 +163,48 @@ export function socialRows(held: {
   ];
 }
 
-/** The order inside a group: what holds the most of a business's own figures first. */
-const PLATFORM_ORDER: readonly string[] = [
-  "meta_ads",
-  "tiktok_ads",
-  "stripe",
-  "square",
-  "shopify",
-  "woocommerce",
-  "ga4",
-  "search_console",
-  "google_ads",
-];
-
 /** Pure: Facebook, Instagram and TikTok are social media, whatever the permission; the rest is not. */
 export function platformGroup(id: string): PlatformGroup {
   return /^(meta|facebook|instagram|tiktok)(_|$)/.test(id) ? "social" : "other";
 }
 
-/** Pure: one group's platforms in their order; one with no place named keeps its own, at the end. */
-export function inGroup<T extends { id: string }>(items: readonly T[], group: PlatformGroup): T[] {
-  const place = (id: string) => {
-    const i = PLATFORM_ORDER.indexOf(id);
-    return i < 0 ? PLATFORM_ORDER.length : i;
+/** How many platforms stand under "Best to connect first". */
+export const START_WITH = 3;
+
+/**
+ * Pure: the list's three parts (TASKS-TEDI 116 to 119). What is connected, with
+ * what must be put right first; the few worth connecting first; everything
+ * else, with what can't be connected yet at the end. Each part in the order of
+ * `first` (lib/connectors/first.ts); a platform it doesn't name keeps its place
+ * after those it does.
+ */
+export function listParts<
+  T extends { id: string; held: boolean; broken: boolean; available: boolean },
+>(rows: readonly T[], first: readonly string[]): { connected: T[]; start: T[]; more: T[] } {
+  const place = (r: T) => {
+    const i = first.indexOf(r.id);
+    return i < 0 ? first.length : i;
   };
-  return items
-    .filter((i) => platformGroup(i.id) === group)
-    .sort((a, b) => place(a.id) - place(b.id));
+  const ordered = [...rows].sort((a, b) => place(a) - place(b));
+  const held = ordered.filter((r) => r.held);
+  const open = ordered.filter((r) => !r.held && r.available);
+  return {
+    connected: [...held.filter((r) => r.broken), ...held.filter((r) => !r.broken)],
+    start: open.slice(0, START_WITH),
+    more: [...open.slice(START_WITH), ...ordered.filter((r) => !r.held && !r.available)],
+  };
 }
+
+/**
+ * Square's own key opens the whole account and can't be limited, and ScaleX
+ * takes only keys that read (rule 9): walking an owner to it would end in a
+ * refusal. Its sign-in is the only way there is.
+ */
+export const keyOnlyRefused = (id: string): boolean => id === "square";
+
+/** Whether a platform a key reads can be connected here now. */
+export const canConnect = (id: string, oneButton: boolean): boolean =>
+  oneButton || !keyOnlyRefused(id);
 
 /** The screen's three parts (L6): what is read, the owner's own files, what may be changed. */
 export type CnTab = "read" | "files" | "write";

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import "../../app/marketing-plan.css";
+import type { FunnelView } from "../../lib/marketing/funnel";
 import type { MarketingPlanView } from "../../lib/marketing/types";
 import { dayMonth } from "../../lib/i18n/format";
 import { useRole } from "../auth/RoleContext";
@@ -18,6 +19,7 @@ import { PageHead } from "../sheet/PageHead";
 import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { Skeleton } from "../ui/Skeleton";
+import { FunnelFigure } from "./FunnelFigure";
 import { PlanView } from "./PlanView";
 import { TestResultCard } from "./TestResult";
 import type { PlanAction } from "./view";
@@ -27,6 +29,8 @@ import { planActions, planState, planTitle } from "./view";
 interface PlanRead {
   plan: MarketingPlanView | null;
   can_decide: boolean;
+  /** M-8: the plan's stages, with what was counted at each; null when it couldn't be read. */
+  funnel?: FunnelView | null;
 }
 
 const PLAN_URL = "/api/marketing-plan";
@@ -228,7 +232,10 @@ export function PlanScreen() {
           onResult={(orders) => void send({ action: "result", id: shown.id, orders })}
         />
       )}
-      {shown && <PlanView body={shown.body} result={shown.result} />}
+      {shown && read.data.funnel && <FunnelFigure of={read.data.funnel} />}
+      {shown && (
+        <PlanView body={shown.body} result={shown.result} staged={Boolean(read.data.funnel)} />
+      )}
       <ToolIntro tool="plan" />
     </Frame>
   );

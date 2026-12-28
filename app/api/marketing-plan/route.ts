@@ -1,6 +1,6 @@
 // The marketing plan's API (TASKS-MARKETING M-1).
 //
-//   GET  /api/marketing-plan   { plan: MarketingPlanView | null, can_decide }
+//   GET  /api/marketing-plan   { plan: MarketingPlanView | null, can_decide, funnel: FunnelView | null }
 //   POST /api/marketing-plan   { action: "draw_up" }
 //                              { action: "approve" | "end", id }
 //                              { action: "result", id, orders: number | null }  (null: it never ran)
@@ -24,6 +24,7 @@ import {
   end,
   readByOwner,
 } from "../../../lib/marketing/plan-service";
+import { loadFunnel } from "../../../lib/marketing/funnel-load";
 import type { MarketingPlanView } from "../../../lib/marketing/types";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -33,8 +34,34 @@ function canDecide(access: Access): boolean {
   return access.session !== null && role !== null && roleAllows(role, "proposals.decide");
 }
 
-const answerWith = (plan: MarketingPlanView | null, access: Access) =>
-  NextResponse.json({ plan, can_decide: canDecide(access) });
+/** M-8: the plan's stages with what was counted at each. A read that fails never costs the owner the plan. */
+async function funnelFor(plan: MarketingPlanView | null, access: Access) {
+  if (plan === null || (plan.status !== "draft" && plan.status !== "approved")) return null;
+  try {
+    return await loadFunnel({
+      accountId: access.account_id,
+      profileId: access.profile_id,
+      body: plan.body,
+      running: plan.status === "approved",
+    });
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "marketing_funnel_failed",
+        account_id: access.account_id,
+        ...logSafeError(error),
+      }),
+    );
+    return null;
+  }
+}
+
+const answerWith = async (plan: MarketingPlanView | null, access: Access) =>
+  NextResponse.json({
+    plan,
+    can_decide: canDecide(access),
+    funnel: await funnelFor(plan, access),
+  });
 
 function onError(error: unknown, access: Access): NextResponse {
   if (error instanceof MarketingPlanError) {
@@ -54,7 +81,7 @@ export async function GET(): Promise<NextResponse> {
   const access = await resolveAccess();
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
-    return answerWith(await currentPlan(access.profile_id), access);
+    return await answerWith(await currentPlan(access.profile_id), access);
   } catch (error) {
     return onError(error, access);
   }
@@ -82,7 +109,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (denied) return denied;
   try {
     if (action === "draw_up") {
-      return answerWith(await drawUp(access.profile_id, access.session?.user_id ?? null), access);
+      return await answerWith(
+        await drawUp(access.profile_id, access.session?.user_id ?? null),
+        access,
+      );
     }
     if (!access.session) {
       return NextResponse.json(
@@ -101,13 +131,13 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         return NextResponse.json({ error: "orders must be a whole number" }, { status: 422 });
       }
       const user = access.session.user_id;
-      return answerWith(
+      return await answerWith(
         await readByOwner(id, access.profile_id, orders as number | null, user),
         access,
       );
     }
     const decide = action === "approve" ? approve : end;
-    return answerWith(await decide(id, access.profile_id, access.session.user_id), access);
+    return await answerWith(await decide(id, access.profile_id, access.session.user_id), access);
   } catch (error) {
     return onError(error, access);
   }

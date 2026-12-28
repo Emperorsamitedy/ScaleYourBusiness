@@ -195,6 +195,25 @@
   z-index: 60;
   background: linear-gradient(rgba(14, 26, 19, 0.88), rgba(14, 26, 19, 0));
 }
+/* Once the page moves, what scrolls under the header fades out before it
+   reaches the names in it; at the top the film is left alone. */
+.lx .hd::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -26px;
+  z-index: -1;
+  background: linear-gradient(rgb(14, 26, 19), rgb(14, 26, 19) 62%, rgba(14, 26, 19, 0));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.lx .hd.past::before {
+  opacity: 1;
+}
+/* the way back in, where the links have no room */
+.lx .hd-in {
+  display: none;
+}
 .lx .hd .in {
   display: flex;
   align-items: center;
@@ -206,6 +225,7 @@
 .lx .logo {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   font-size: 26px;
   text-decoration: none;
 }
@@ -270,6 +290,11 @@
 .lx .win :is(button, select, input):focus-visible {
   outline: 2px solid var(--p-ink);
   outline-offset: 2px;
+}
+.lx h2:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 10px;
+  border-radius: 2px;
 }
 .lx .btn.sm {
   min-height: 40px;
@@ -344,12 +369,22 @@
   line-height: 1.05;
   letter-spacing: -0.015em;
 }
+/* The green words stay together on a line while the line has room for them. */
+.lx .copy h2 em {
+  display: inline-block;
+}
+/* Chinese has no spaces to break at: a heading breaks at its punctuation and
+   at the breaks its words name (U+200B), not in the middle of a word. */
+.lx :is(h1, h2):lang(zh) {
+  word-break: keep-all;
+}
 .lx .copy h2 em,
 .lx .hero h1 em {
   font-style: normal;
   color: var(--hi);
 }
 .lx .copy p.lede {
+  text-wrap: pretty;
   font-size: 18px;
   color: var(--fg-2);
   max-width: 46ch;
@@ -529,7 +564,8 @@
 }
 .lx .lx-act {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   align-items: center;
   width: 100%;
   min-height: 46px;
@@ -704,6 +740,12 @@
 .lx .shown .split i {
   width: var(--w);
 }
+.lx .split.now i {
+  transition: width 0.6s var(--ease);
+}
+.lx .big [data-m="leakNum"] {
+  transition: color 0.45s ease;
+}
 .lx .legend {
   display: flex;
   justify-content: space-between;
@@ -841,6 +883,21 @@
 .lx .hold > .off {
   visibility: hidden;
 }
+/* … and, where the reader's own press changes them, they fade one to the other */
+.lx .hold.fade > * {
+  transition:
+    opacity 0.45s ease,
+    visibility 0s;
+}
+.lx .hold.fade > .off {
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s 0.45s;
+}
+.lx .hold.states {
+  justify-items: end;
+}
 .lx .total > .hold:last-child {
   text-align: right;
 }
@@ -879,6 +936,7 @@
 .lx .proofs div {
   padding: 12px 0;
   display: grid;
+  align-content: start;
   gap: 2px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -945,8 +1003,20 @@
     color 0.35s,
     border-color 0.35s;
 }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .lx .ladder div {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+}
 .lx .ladder div:nth-child(1) {
   height: 34%;
+}
+/* the free month's name takes up to three lines on a phone: they stay inside its bar */
+@media (max-width: 480px) {
+  .lx .ladder div:nth-child(1) {
+    min-height: 54px;
+  }
 }
 .lx .ladder div:nth-child(2) {
   height: 56%;
@@ -1005,6 +1075,7 @@
   font-weight: 500;
   color: var(--p-ink-2);
   margin-right: 8px;
+  white-space: nowrap;
 }
 .lx .plan p {
   font-size: 13px;
@@ -1022,6 +1093,8 @@
   font-family: var(--f-sans);
   font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0;
+  margin-left: 3px;
   color: var(--p-ink-2);
 }
 .lx .fine {
@@ -1094,6 +1167,22 @@
   font-size: 15px;
   border-radius: 3px;
 }
+/* to a thumb, everything that can be pressed is 44px high; nothing around it moves */
+.lx .ck select {
+  min-height: 44px;
+}
+.lx .ck input[type="range"] {
+  height: 44px;
+  margin-block: -14px;
+}
+/* what the figure is, on its own line where both don't fit on one */
+@media (max-width: 1100px) {
+  .lx .ck .big small {
+    display: block;
+    margin: 8px 0 0;
+    line-height: 1.4;
+  }
+}
 .lx input[type="range"] {
   accent-color: var(--p-ink);
 }
@@ -1103,20 +1192,46 @@
   border-top: 1px solid var(--p-ink);
   padding-top: 12px;
 }
-/* faq & close */
+/* faq & close: both on the page's middle line */
 .lx .faq {
   display: grid;
   gap: 0;
+  width: 100%;
   max-width: 760px;
+  margin-inline: auto;
+  position: relative;
+  text-shadow: 0 2px 18px rgba(14, 26, 19, 0.95);
+}
+/* the questions' own pool of shadow, as under the page's other words */
+.lx .faq::before {
+  content: "";
+  position: absolute;
+  inset: -80px -160px;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(14, 26, 19, 0.84),
+    rgba(14, 26, 19, 0.6) 60%,
+    rgba(14, 26, 19, 0) 100%
+  );
+  pointer-events: none;
+}
+.lx .faq h2 {
+  margin-bottom: 20px;
+  font-family: var(--f-disp);
+  font-weight: 700;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 .lx .faq details {
   border-top: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 18px 0;
 }
 .lx .faq details:last-child {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 .lx .faq summary {
+  padding: 18px 0;
   cursor: pointer;
   font-size: 18px;
   font-weight: 600;
@@ -1134,7 +1249,9 @@
   content: "−";
 }
 .lx .faq p {
-  margin-top: 10px;
+  text-wrap: pretty;
+  margin-top: -8px;
+  padding-bottom: 18px;
   color: var(--fg-2);
 }
 .lx .closing {
@@ -1162,6 +1279,11 @@
   font-size: 13px;
   background: var(--ink-0);
 }
+.lx .ft a {
+  display: inline-block;
+  padding: 14px 4px;
+  margin: -14px -4px;
+}
 /* reveals: copy rises in; a screen is "printed" top to bottom behind a line of light, then its rows land one by one */
 .lx.js .rv {
   opacity: 0;
@@ -1173,6 +1295,14 @@
 .lx.js .rv.shown {
   opacity: 1;
   transform: none;
+}
+/* What is on the screen when the page starts, or changes its language, simply stands. */
+.lx.steady main,
+.lx.steady main * {
+  transition: none !important;
+}
+.lx.js .win.shown.stood .scanline {
+  animation: none;
 }
 .lx.js .rv.d1 {
   transition-delay: 0.08s;
@@ -1235,7 +1365,7 @@
     display: none;
   }
   .lx .hd {
-    background: rgba(14, 26, 19, 0.94);
+    background: var(--ink-0);
     border-bottom: 1px solid var(--line);
   }
   .lx .hd .in {
@@ -1416,6 +1546,9 @@
 .lx .ledger .ledger-head .lb {
   grid-column: 1/-1;
 }
+.lx .ledger .ledger-head .lb > span:last-child {
+  white-space: nowrap;
+}
 .lx .chart .axis {
   font-family: var(--f-mono);
   font-size: 10px;
@@ -1431,10 +1564,6 @@
 }
 .lx .in.one {
   grid-template-columns: minmax(0, 1fr);
-}
-.lx .faq .lab {
-  display: block;
-  margin-bottom: 12px;
 }
 .lx .closing {
   max-width: none;
@@ -1485,7 +1614,7 @@
   font-size: clamp(36px, 3.7vw, 60px);
   line-height: 1.02;
   letter-spacing: -0.03em;
-  text-wrap: initial;
+  text-wrap: pretty;
 }
 .lx .hero h1 .h-line {
   display: block;
@@ -1502,18 +1631,18 @@
   max-width: 33em;
 }
 .lx .hero .ctas {
-  gap: 14px;
+  gap: 12px;
   align-items: stretch;
   margin-top: 4px;
 }
 .lx .hero .btn.cta {
   min-height: 58px;
-  padding: 0 22px 0 24px;
-  gap: 14px;
+  padding: 0 20px 0 22px;
+  gap: 12px;
   font-size: 16px;
 }
 .lx .hero .cta-meta {
-  padding-left: 14px;
+  padding-left: 12px;
   border-left: 1px solid rgba(14, 26, 19, 0.35);
   font-size: 13px;
   font-weight: 500;
@@ -1521,6 +1650,7 @@
 }
 .lx .hero .btn.lx-ghost {
   min-height: 58px;
+  padding: 0 20px;
 }
 .lx .hero .trust {
   display: flex;
@@ -1613,9 +1743,6 @@
 /* the yes is written on the button that was pressed, over none of the plan's words */
 .lx .scene.is-done .lx-act {
   background: var(--ok);
-}
-.lx .scene .lx-act {
-  text-align: left;
 }
 .lx .lx-act[aria-disabled="true"] {
   cursor: default;
@@ -1825,9 +1952,14 @@
     grid-column: 2;
   }
   .lx .hero .btn.cta,
-  .lx .hero .btn.lx-ghost {
+  .lx .hero .btn.lx-ghost,
+  .lx .closing .btn {
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
+  }
+  .lx .closing .ctas {
+    justify-self: stretch;
   }
   /* on a phone the button's promise sits on its own line under the label */
   .lx .hero .btn.cta {
@@ -1993,6 +2125,7 @@
    LanguageToggle.tsx; the owner, 2026-11-20). It takes the header's own ink.
    Where the links are gone it keeps the corner by itself. */
 .lx .hd-lang {
+  --r-pill: 4px; /* the page's own buttons' curve */
   color: var(--fg);
 }
 /* One line at every width, in the longest language (French needs 1145px at full
@@ -2021,8 +2154,20 @@
   }
 }
 @media (max-width: 900px) {
-  .lx .hd-lang {
+  .lx .hd::before {
+    content: none;
+  }
+  .lx .hd .in {
+    gap: 16px;
+  }
+  .lx .hd-in {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-left: auto;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
   }
 }
 
@@ -2252,6 +2397,22 @@
     white-space: normal;
     text-align: right;
   }
+  /* a plan: its name and price on one line, what it does across the card under them */
+  .lx .plan {
+    gap: 4px 14px;
+    align-items: baseline;
+  }
+  .lx .plan > div {
+    display: contents;
+  }
+  .lx .plan .pr {
+    grid-area: 1 / 2;
+    font-size: 22px;
+  }
+  .lx .plan p {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
   /* a leak: its name across the card, then its flag and its price on one line,
      so all five are on a phone's screen while the check is held there */
   .lx .win .leak {
@@ -2305,6 +2466,19 @@
   .lx .win .conn .flag {
     padding: 4px 6px;
     font-size: 10.5px;
+  }
+  .lx .win .flag {
+    white-space: normal;
+  }
+  .lx .hd .in {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .lx .hd .logo {
+    font-size: 22px;
+  }
+  .lx .hd-in {
+    font-size: 14px;
   }
   .lx .bk {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 62px;
@@ -2436,11 +2610,58 @@
   fill: var(--p-ink);
 }
 
+/* on a phone the chart is drawn small: its two dates keep a size that can be read */
+@media (max-width: 560px) {
+  .lx .win .chart .axis {
+    font-size: 18px;
+  }
+}
+
+/* on a phone a long name breaks inside its own column, and a note goes under
+   the words it belongs to instead of squeezing them */
+@media (max-width: 480px) {
+  .lx .bk {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 62px;
+    gap: 10px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .lx .bk.hdr {
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+  .lx .rw.last.wraps {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .lx .rw.last.wraps > span:first-child {
+    white-space: nowrap;
+  }
+}
+
+/* on a phone the first heading's lines share their words, so none stands alone;
+   and the first screen's bar keeps "Demo data" whole: its tabs name the screen */
+@media (max-width: 480px) {
+  .lx .hero h1 {
+    text-wrap: balance;
+  }
+  .lx .hero .win .bar :is(.sep, .scr) {
+    display: none;
+  }
+}
+
 /* The scan's bar carries a counting label ("84% scanned") that must be read
    whole: on a phone it takes the business name's room in this window. */
 @media (max-width: 480px) {
   .lx #s2 .bar .biz,
   .lx #s2 .bar .sep {
+    display: none;
+  }
+  .lx #s2 .win .bar .scr {
+    display: inline;
+  }
+  /* …and where the note is a sentence, the business's name makes room for it */
+  .lx :is(#s6, #s7, #s8) .bar :is(.biz, .sep) {
     display: none;
   }
 }

@@ -542,9 +542,16 @@ The website (bank 1.12.0): `presence.website_url` is the owner's own words, and 
 **The business from outside (TASKS-TEDI 69 and 51).** Three keys the bank does
 not ask for, shown on `/site/outside`:
 
+- `presence.town` is the town the business is in, typed on the card of its own
+  pages when nothing else says it, and `presence.google_listing` the address of
+  its place on Google Maps, on the owner's yes (`specs/own-pages-v1.md`).
 - `presence.social_check` is the last look at the business's own social
   profiles (web_research, 0.5; `specs/social-profiles-v1.md`): what was seen,
   where and when, and the findings from it.
+- `presence.settings_seen` is what the connections showed of the accounts'
+  settings (web_research, 0.5), and `presence.settings_told` the owner's yes,
+  no or "doesn't apply" to the rest (owner_input), each with its day
+  (`specs/account-settings-v1.md`, TASKS-TEDI 123).
 - `legal.restrictions_found` is the list of advertising rules to check
   (inferred, with `derived_from` and its method; min(inputs) × 0.9, at most
   0.5; `specs/ad-restrictions-v1.md`). It is never written over question
@@ -1181,6 +1188,22 @@ interface CampaignComparison {
 // that rate with the comparison group's. Observational, not randomised; without a comparison of
 // at least 5 measured, a lift is never "helped".
 ```
+
+**The owner's style and the day's list (TASKS-TEDI 124 and 125).** Four tables, migration 0143:
+
+- `style_profiles`: how the owner wants posts, videos, ads and emails to look and sound, in their
+  words and as short lines. Superseded, never overwritten; nothing reads one before its
+  `confirmed_at` (`lib/style/store.ts`).
+- `contact_visits`: one row per customer and day they bought or came, from an orders export or the
+  last order date. Goes with the contact on erasure (rule 22). With completed bookings it gives a
+  customer's own rhythm: the median gap from three dated visits on, else the business's from
+  twenty such customers, else nothing (`lib/crm/rhythm.ts`).
+- `contact_pauses`: "Not now", until a day.
+- `customer_messages`: one live message per reason (`righted`, `second`, `late`, `thanks`), never
+  about a person. Superseded, never overwritten.
+
+Nobody gets two marketing emails within `CONTACT_REST_DAYS` (30, `lib/crm/rest.ts`), checked per
+recipient at the send for every campaign. A yes to a day's list lapses after `TODAY_GOOD_DAYS` (7).
 
 **Benchmarks** (idea 44, `/benchmarks`). A benchmark is a published reference and never a fact about the business. It is never a `Field`, is stored in no table, and is not fed to the diagnosis, a proposal or the report. `lib/benchmarks/fence.test.ts` enforces this, and whether that may change is I-44a. The only source is the committed snapshot `specs/benchmarks-eurostat-v1.json`, Eurostat `sbs_sc_ovw`, fetched by hand with `npm run benchmarks:fetch`. A cell is (geo, NACE code, size class); each figure in it is Eurostat's number as published, with its year and flag, or `{missing: "confidential", year}`, and an unpublished figure is absent, never zero. `specs/benchmark-map-v1.json` maps `identity.business_type` to a NACE code and its parent (rule 4). Euro figures are converted to the business's currency only at the point of comparison, into integer minor units (rule 1), at `ert_bil_eur_a`'s average rate for the cell's year, and the rate and year are shown. The owner's side of each line is worked out on read with `derived_from` and its formula (rule 6), never stored:
 - **Operating margin** = (revenue.monthly_revenue − cost of sales − per-sale costs − running costs − staff pay) ÷ revenue × 100, against `GOR_PC` (gross operating surplus ÷ turnover).

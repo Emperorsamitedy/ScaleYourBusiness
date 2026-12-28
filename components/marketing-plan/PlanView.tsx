@@ -213,10 +213,13 @@ function Row({
   );
 }
 
-function Weeks({ body }: { body: MarketingPlanBody }) {
+function Weeks({ body, staged }: { body: MarketingPlanBody; staged: boolean }) {
   const { tr, locale } = useTr("marketingPlan");
   const readOn = body.test?.value.read_on;
-  const jobs = JOBS.filter((j) => body.jobs[j] > 0);
+  // The funnel already shows the pieces of each stage: they are not counted out twice.
+  const jobs = staged ? [] : JOBS.filter((j) => body.jobs[j] > 0);
+  // Why they are shared out this way (M-8).
+  const shared = body.funnel?.because ?? [];
   return (
     <SheetCard
       title={tr("weeks.title")}
@@ -230,6 +233,8 @@ function Weeks({ body }: { body: MarketingPlanBody }) {
               </div>
             ))}
           </dl>
+        ) : staged && shared.length > 0 ? (
+          <Reasons all={shared} />
         ) : undefined
       }
     >
@@ -253,9 +258,12 @@ function Weeks({ body }: { body: MarketingPlanBody }) {
 export function PlanView({
   body,
   result = null,
+  staged = false,
 }: {
   body: MarketingPlanBody;
   result?: TestResult | null;
+  /** The funnel stands above it. */
+  staged?: boolean;
 }) {
   return (
     <>
@@ -266,7 +274,7 @@ export function PlanView({
           ))}
         </ul>
       </SheetCard>
-      <Weeks body={body} />
+      <Weeks body={body} staged={staged} />
     </>
   );
 }

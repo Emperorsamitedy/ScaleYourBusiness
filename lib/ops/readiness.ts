@@ -21,6 +21,8 @@
 // variable must not surface here either. readiness.test.ts fills every
 // variable with a sentinel and searches the whole output for it.
 
+import { oneButtonConfig } from "../connectors/oauth/config";
+import type { OneButtonPlatform } from "../connectors/oauth/platforms";
 import { parseKey } from "../connectors/secrets";
 import { format, isIsoCurrency, money } from "../core/money";
 import {
@@ -31,6 +33,7 @@ import {
   googleAdsAccessLevel,
   googleAdsClientSource,
   googleAdsEnv,
+  googleDataEnv,
   googleAdsMissing,
   higgsfieldEnv,
   mediaProviderSetting,
@@ -137,6 +140,7 @@ export const PHONE_VOICE_PATH = "/api/phone/voice";
 export const PHONE_STATUS_PATH = "/api/phone/voice?step=status";
 export const PHONE_RECORDING_PATH = "/api/phone/recording";
 export const GOOGLE_ADS_CALLBACK_PATH = "/api/connections/google-ads/callback";
+export const GOOGLE_DATA_CALLBACK_PATH = "/api/connections/google-data/callback";
 export const TIKTOK_POSTING_CALLBACK_PATH = "/api/connections/tiktok-posting/callback";
 export const TIKTOK_ADS_CALLBACK_PATH = "/api/connections/tiktok/callback";
 
@@ -195,6 +199,15 @@ const LINKS = {
   tiktokBusiness: {
     label: "TikTok API for Business → My Apps → the app",
     href: "https://business-api.tiktok.com/portal",
+  },
+  squareDevelopers: {
+    label: "Square → Developer Console → the app → OAuth",
+    href: "https://developer.squareup.com/apps",
+  },
+  stripeApps: { label: "Stripe → Apps → Created apps", href: "https://dashboard.stripe.com/apps" },
+  shopifyDev: {
+    label: "Shopify → Dev Dashboard → Apps",
+    href: "https://dev.shopify.com/dashboard",
   },
 } satisfies Record<string, ReadinessLink>;
 
@@ -1866,6 +1879,112 @@ function tiktokAdsGroup(env: ReadinessEnv): ReadinessGroup {
   };
 }
 
+/** Analytics and Search Console with one sign-in (specs/google-one-button-v1.md). */
+function googleDataItem(env: ReadinessEnv): ReadinessItem {
+  const name = "GOOGLE_DATA_ACCESS";
+  const set = googleDataEnv(env);
+  if (set === null) {
+    const chosen =
+      has(env, name) || has(env, "GOOGLE_DATA_CLIENT_ID") || has(env, "GOOGLE_DATA_CLIENT_SECRET");
+    return item(
+      name,
+      chosen ? "missing" : "off",
+      chosen
+        ? "It needs GOOGLE_DATA_ACCESS as testing or production, and a whole Google client: its own pair, or the one sign-in uses. Until then the button isn't offered and owners use a key file. docs/DEPLOY.md lists the steps."
+        : "Not set, so Google's button isn't offered: owners connect Analytics and Search Console with a key file.",
+      LINKS.google,
+    );
+  }
+  const app = appOrigin(env.APP_URL);
+  const redirect =
+    set.redirect_uri ?? (app === null ? null : `${app.origin}${GOOGLE_DATA_CALLBACK_PATH}`);
+  return item(
+    name,
+    set.access === "testing" ? "check" : "ready",
+    set.access === "testing"
+      ? "It says testing: only the test users named at Google can sign in, and Google ends their access after seven days. Have the app verified, then set production. Its redirect URI must be this one:"
+      : "It says production, so Google's button is offered to everybody. Its redirect URI must be this one:",
+    LINKS.google,
+    redirect === null ? {} : { paste: [redirect] },
+  );
+}
+
+/** One-button connecting (specs/one-button-connect-v1.md): each platform on its own, none required. */
+function oneButtonGroup(env: ReadinessEnv): ReadinessGroup {
+  const setting = (
+    platform: OneButtonPlatform,
+    name: string,
+    keys: readonly string[],
+    words: { ready: string; status: ReadinessStatus },
+    link: ReadinessLink,
+  ): ReadinessItem => {
+    const config = oneButtonConfig(platform, env);
+    if (config !== null) {
+      return item(name, words.status, words.ready, link, { paste: [config.redirect_uri] });
+    }
+    const chosen = keys.some((k) => has(env, k));
+    return item(
+      name,
+      chosen ? "missing" : "off",
+      chosen
+        ? "Something is missing or isn't an address of the platform's own, so the button isn't offered and the guided way stays. docs/DEPLOY.md lists the steps."
+        : "Not set, so the button isn't offered: owners connect the guided way, with a key of their own.",
+      link,
+    );
+  };
+  return {
+    key: "one_button",
+    step: "One-button connecting",
+    title: "Connecting a till or shop with one button, read-only",
+    items: [
+      setting(
+        "square",
+        "SQUARE_APP_ID + SQUARE_APP_SECRET",
+        ["SQUARE_APP_ID", "SQUARE_APP_SECRET"],
+        {
+          ready: "Both are set, so Square's button is offered. Its redirect URL must be this one:",
+          status: "ready",
+        },
+        LINKS.squareDevelopers,
+      ),
+      setting(
+        "stripe",
+        "STRIPE_APP_CLIENT_ID + STRIPE_APP_KEY",
+        ["STRIPE_APP_CLIENT_ID", "STRIPE_APP_KEY"],
+        {
+          ready:
+            "Both are set, so Stripe's button is offered. It works for everybody only once Stripe has reviewed and published the app; I can't see that from here. Its redirect address must be this one:",
+          status: "check",
+        },
+        LINKS.stripeApps,
+      ),
+      setting(
+        "shopify",
+        "SHOPIFY_APP_CLIENT_ID + SHOPIFY_APP_CLIENT_SECRET + SHOPIFY_APP_INSTALL_URL",
+        ["SHOPIFY_APP_CLIENT_ID", "SHOPIFY_APP_CLIENT_SECRET", "SHOPIFY_APP_INSTALL_URL"],
+        {
+          ready:
+            "All three are set, so Shopify's button is offered. It works for every shop only once Shopify has approved the app; I can't see that from here. Its redirect address must be this one:",
+          status: "check",
+        },
+        LINKS.shopifyDev,
+      ),
+      setting(
+        "woocommerce",
+        "WooCommerce button",
+        [],
+        {
+          ready:
+            "Offered: WooCommerce needs no app, only this site's own https address. Shops send their read-only key back to it.",
+          status: "ready",
+        },
+        LINKS.vercelEnv,
+      ),
+      googleDataItem(env),
+    ],
+  };
+}
+
 function writesGroup(env: ReadinessEnv): ReadinessGroup {
   const on = sessionDRealWritesOn(env);
   const raw = env.SESSION_D_REAL_WRITES?.trim() ?? "";
@@ -1994,6 +2113,7 @@ export function launchReadiness(env: ReadinessEnv, facts: ReadinessFacts): Readi
     tiktokPostingGroup(env),
     googleAdsGroup(env),
     tiktokAdsGroup(env),
+    oneButtonGroup(env),
     writesGroup(env),
     paymentsGroup(env),
     phoneGroup(env),

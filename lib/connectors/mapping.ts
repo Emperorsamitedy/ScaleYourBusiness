@@ -29,7 +29,7 @@ import { readCurrentField, writeField } from "../profile/field-store";
 import { notOnSale } from "./item-status";
 import type { ExternalItem, Provider } from "./provider";
 import { getProvider } from "./registry";
-import { decryptSecret } from "./secrets";
+import { usableSecret } from "./oauth/renew";
 import { isProviderId } from "./scopes";
 import { ConnectorError, ownedConnection } from "./service";
 
@@ -242,7 +242,7 @@ async function context(accountId: string, connectionId: string) {
   if (conn.status === "disconnected" || conn.encrypted_secret === null) {
     throw new ConnectorError(`reconnect ${provider.label} to match its ${kind}s`, 409);
   }
-  const secret = decryptSecret(conn.encrypted_secret);
+  const secret = await usableSecret(conn);
   const items =
     kind === "product"
       ? await provider.listProducts!(secret)

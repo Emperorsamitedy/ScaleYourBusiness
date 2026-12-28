@@ -54,6 +54,7 @@ export function FigureCard({
   next,
   table,
   heading: H = "h2",
+  children,
 }: {
   id?: string;
   name: ReactNode;
@@ -67,6 +68,8 @@ export function FigureCard({
   next?: { href: string; label: ReactNode } | null;
   table: { head: readonly string[]; rows: readonly (readonly string[])[] };
   heading?: "h2" | "h3";
+  /** What belongs under the drawing, in its own columns (the funnel's steps). */
+  children?: ReactNode;
 }) {
   const t = useTranslations("graphs");
   const uid = useId();
@@ -183,6 +186,7 @@ export function FigureCard({
           ))}
         </ol>
       )}
+      {children}
       <div className="fig-foot">
         <button
           type="button"

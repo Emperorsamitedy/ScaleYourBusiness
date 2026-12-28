@@ -532,6 +532,15 @@ describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () 
     expect(out.reply.text).toContain("watching");
   });
 
+  it("task 121: asked for the business's own pages, Lex shows the card, with no model and nothing proposed", async () => {
+    const s = await fresh();
+    const out = await postMessage(s.profile_id, s.account_id, "Find our Instagram page", {
+      intentLlm: unexpected,
+    });
+    expect(out.proposal_id).toBeNull();
+    expect(out.reply.text).toContain("[/connections/pages]");
+  });
+
   it("LX-3: nothing to propose says so and names the screen", async () => {
     const s = await fresh();
     const out = await postMessage(s.profile_id, s.account_id, "Check my margins", {

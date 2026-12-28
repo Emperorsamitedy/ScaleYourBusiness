@@ -13,6 +13,7 @@
 import type {
   ConnectGuide,
   DoneStep,
+  OpenPage,
   Scene,
   SceneAction,
   SceneRow,
@@ -50,6 +51,8 @@ const trouble = (at: string, putRight = at): StepStuck<string> => ({
 });
 
 interface StepParts {
+  open?: OpenPage;
+  here?: true;
   /** Where a word stands when it isn't under the step's own place. */
   name?: string;
   expect?: string;
@@ -69,6 +72,25 @@ function step(id: string, at: string, scene: Scene | null, parts: StepParts = {}
     scene,
   };
 }
+
+/* ── the pages a step starts from ── */
+
+// Only where a step begins on a page of its own: opened again halfway through a
+// form, the page would come up empty. WooCommerce's are on the owner's own
+// site, so no address can be given.
+const OPEN = {
+  stripe: { name: "Stripe", address: "dashboard.stripe.com/apikeys" },
+  shopify: { name: "Shopify", address: "dev.shopify.com/dashboard" },
+  cloud: { name: "Google Cloud", address: "console.cloud.google.com" },
+  analytics: { name: "Google Analytics", address: "analytics.google.com" },
+  console: { name: "Search Console", address: "search.google.com/search-console" },
+  square: { name: "Square", address: "developer.squareup.com/apps" },
+  meta: { name: "Meta", address: "developers.facebook.com" },
+  metaApp: { name: "Meta", address: "developers.facebook.com/apps/creation" },
+  metaSettings: { name: "Meta", address: "business.facebook.com/settings" },
+  metaAds: { name: "Meta", address: "adsmanager.facebook.com" },
+  instagram: { name: "Instagram", address: "instagram.com" },
+} as const satisfies Record<string, OpenPage>;
 
 /* ── pictures ── */
 
@@ -166,7 +188,7 @@ const wordStep = (platform: string, signIn: string): Step =>
       here(field(part("word"), part("allow_word"))),
       button(`say:${signIn}`),
     ),
-    { stuck: [trouble("common.word.pale")] },
+    { here: true, stuck: [trouble("common.word.pale")] },
   );
 
 /** Where the platform's own app may open instead of its page. */
@@ -206,6 +228,7 @@ const googleAccounts: Scene = page(
 
 const cloudStart: readonly Step[] = [
   step("start", "cloud.start", googleAccounts, {
+    open: OPEN.cloud,
     variants: [way("cloud.start.terms"), way("cloud.start.second")],
   }),
   step(
@@ -390,7 +413,7 @@ function metaSteps(forWhat: keyof typeof META): readonly Step[] {
       "start",
       "meta.start",
       page("developers.facebook.com", "Meta for Developers", "press", here(button("Get Started"))),
-      { variants: [way("meta.start.done")] },
+      { open: OPEN.meta, variants: [way("meta.start.login"), way("meta.start.done")] },
     ),
     step(
       "app",
@@ -403,6 +426,7 @@ function metaSteps(forWhat: keyof typeof META): readonly Step[] {
         field(part("email")),
         button("Next"),
       ),
+      { open: OPEN.metaApp },
     ),
     step(
       "use_case",
@@ -437,6 +461,7 @@ function metaSteps(forWhat: keyof typeof META): readonly Step[] {
       "meta.system_users",
       page(META_SETTINGS, part("portfolio"), "press", menu("Users"), here(menu("System users"))),
       {
+        open: OPEN.metaSettings,
         variants: [way("meta.system_users.other")],
         stuck: [trouble("meta.system_users.none")],
       },
@@ -452,6 +477,7 @@ function metaSteps(forWhat: keyof typeof META): readonly Step[] {
         toggle("Employee"),
         here(button("Create system user")),
       ),
+      { stuck: [trouble("meta.new_user.pale")] },
     ),
     step(
       "assign_app",
@@ -542,6 +568,7 @@ function metaSteps(forWhat: keyof typeof META): readonly Step[] {
             here(field(part("number"), "1234567890")),
           ),
           {
+            open: OPEN.metaAds,
             ...copied(way("meta.number.hidden")),
             stuck: [trouble("meta.number.other")],
           },
@@ -643,6 +670,7 @@ function shopifySteps(forWhat: "read" | "write"): readonly Step[] {
       "shopify.start",
       page(DEV, "Dev Dashboard", "press", menu("Apps"), here(button("Create app"))),
       {
+        open: OPEN.shopify,
         ...(reads ? {} : { expect: "shopify.start.write.expect" }),
         variants: [
           way("shopify.start.org"),
@@ -796,6 +824,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
         "stripe.start",
         page(STRIPE, "API keys", "press", here(button("Create secret key"))),
         {
+          open: OPEN.stripe,
           variants: [
             way("stripe.start.sandbox"),
             way(
@@ -988,7 +1017,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
           text(part("your_site")),
           here(menu(name("access"))),
         ),
-        { variants: [way("ga.access.older"), way("ga.access.empty")] },
+        { open: OPEN.analytics, variants: [way("ga.access.older"), way("ga.access.empty")] },
       ),
       step(
         "add_user",
@@ -1038,7 +1067,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
   square: {
     id: "square",
     steps: [
-      step("start", "square.start", null),
+      step("start", "square.start", null, { open: OPEN.square }),
       step("credentials", "square.credentials", null),
       step("copy_key", "square.copy_key", null, {
         ...copied(),
@@ -1071,7 +1100,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
           text(part("your_site")),
           here(menu(name("settings"))),
         ),
-        { variants: [way("sc.settings.welcome")] },
+        { open: OPEN.console, variants: [way("sc.settings.welcome")] },
       ),
       step(
         "people",
@@ -1136,8 +1165,11 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
           here(menu(name("ig_type"))),
         ),
         {
+          open: OPEN.instagram,
           devices: {
             phone: {
+              // There it is done in Instagram's own app.
+              open: null,
               expect: key("ig.account.phone.expect"),
               do: key("ig.account.phone.do"),
               scene: {

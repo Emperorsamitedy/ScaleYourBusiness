@@ -37,6 +37,7 @@ import type { Shot } from "./shotlist";
 import { renderShotList } from "./shotlist";
 import { slotIsOpen } from "./slot";
 import { buildVoiceCard } from "./voice";
+import { ownerStyle } from "../style/store";
 
 export type ContentItemRow = typeof contentItems.$inferSelect;
 
@@ -137,6 +138,7 @@ export async function produceFromProposal(
   const answers = (action.detail?.items ?? []).some((i) => i.format !== "short_video")
     ? await readMarketingAnswers(proposal.profile_id)
     : [];
+  const style = await ownerStyle(proposal.profile_id);
   for (const item of action.detail?.items ?? []) {
     if (item.format === "short_video") {
       // The slot exists; the footage does not. What the queue holds is
@@ -169,6 +171,7 @@ export async function produceFromProposal(
       ...(lessons ? { lessons } : {}),
       openings: openings[kind],
       answers,
+      style,
       ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
     });
     openings[kind].push(openingLine(draft.body));

@@ -244,26 +244,42 @@ From the messages of 27 December, 15:23 to 15:35 (and the thread under "most of 
 Listed to the owner on 28 December; none starts before they say which.
 
 - [ ] 115. The connection guides show real screenshots, not drawings; "Done" moves to the next, back and forth
-- [ ] 116. "Set up the store-changes app in Shopify" is always open
-- [ ] 117. When Shopify's store-changes connection is refused, say what to do, not a list of permission codes
-- [ ] 118. The green "connected" slowly grows and shrinks (still for people who turned motion off)
-- [ ] 119. TikTok can be connected (its row says "Not available yet"; cause not checked)
+      (the step-by-step view is built, with thirteen real pictures in `public/connect-guide`). Left: the key and
+      permission pages of Stripe, Shopify, Meta and Google, which need somebody signed in there; drawings until then
+- [x] 116. "Set up the store-changes app in Shopify" is always open until the permission is given; closed, it stays
+      so for that visit
+- [x] 117. When Shopify's store-changes connection is refused, say what to do, not a list of permission codes
+      (`components/connections/refusal-cases.ts`: the reading app's details, a permission missing, one too many); the same
+      for every other connection; the names stand behind "Details"
+- [x] 118. The green "connected" slowly grows and shrinks (still for people who turned motion off)
+- [ ] 119. TikTok can be connected. Cause: `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET` are not on the server; the
+      code is complete and the row says what to do until then. Left: TikTok's app, its review and its audit, by the owner
+      (steps in `docs/DEPLOY.md`)
 - [ ] 120. Lex connects accounts for the owner by using a browser while they watch
-- [ ] 121. ScaleX finds the business's Instagram, Facebook and TikTok itself and asks "is this you?"
-- [ ] 122. Content funnels for a business, videos and account activity at the top
-- [ ] 123. The best account settings for reach on each platform, checked on the business's accounts
-- [ ] 124. A field for how the owner wants their social media and videos to look
-- [ ] 125. A "CRM agent" (needs a decision on what it is)
+      (instead: one button, and the owner says yes on the platform's own page, so no password passes through ScaleX;
+      `specs/one-button-connect-v1.md`, `specs/google-one-button-v1.md`). WooCommerce works now. Left: registering
+      the apps at Google, Square, Stripe and Shopify, by the owner; until then the key and its steps stay
+- [x] 121. ScaleX finds the business's Instagram, Facebook and TikTok itself and asks "is this you?"
+      (`specs/own-pages-v1.md`, `lib/own-pages`). Not tried on a real business's pages yet
+- [x] 122. Content funnels for a business, videos and account activity at the top
+      (the funnel on the marketing plan, `lib/marketing/funnel.ts`)
+- [x] 123. The best account settings for reach on each platform, checked on the business's accounts
+      (`specs/account-settings-v1.md`, `lib/social-settings`; the card is on /content). Not tried on a live account yet
+- [x] 124. A field for how the owner wants their social media and videos to look
+      ("Your style" on /content, `lib/style`: used only once the owner confirms it, below the rules, above our defaults)
+- [x] 125. A "CRM agent": "People to write to today" on /customers, worked out every morning
+      (`lib/crm/today*.ts`, `lib/crm/rhythm.ts`, `lib/crm/rest.ts`). Not tried on a real send yet
 - [ ] 126. The owner sees Lex go to the page and make the change, and confirms before anything is sent
 - [ ] 127. "A row with no name" says what is missing and what to fill in
 - [ ] 128. The middle mouse button opens anything that leads to a page in a new tab
 - [ ] 129. Downloads as Excel or PDF with the ScaleX brand, not .csv
 - [ ] 130. "Started trading" in plainer words
 - [ ] 131. A watching period of 2 weeks too (the project's rule says 4 to 8: the owner's yes is needed)
-- [ ] 132. Landing page: "See how it works" glides instead of jumping
-- [ ] 133. Landing page: "Leaking" fades to "Paused"
-- [ ] 134. An animation when the language changes
-- [ ] 135. Landing page: what happens if a business is too big
+- [x] 132. Landing page: "See how it works" glides instead of jumping
+- [x] 133. Landing page: "Leaking" fades to "Paused"
+- [x] 134. An animation when the language changes (`components/locale/words-fade.ts`; the landing page and every page with
+      the switch)
+- [x] 135. Landing page: what happens if a business is too big
 - [ ] 136. A phone app in the app stores
 - [ ] 137. A button to ask for a custom feature and its price
 - [ ] 138. A short list of the features on hold

@@ -34,12 +34,12 @@
   outline: 2px solid var(--sheet-ink);
   outline-offset: 2px;
 }
-/* To a thumb the heading is 40px high: the press reaches into the space above
+/* To a thumb the heading is 44px high: the press reaches into the space above
    and below it, so the page hardly moves (2026-12-27). */
 @media (max-width: 719px) {
   .fold > summary {
-    padding-block: 11px;
-    margin-block: -8px;
+    padding-block: 12px;
+    margin-block: -9px;
   }
 }
 .fold-body {

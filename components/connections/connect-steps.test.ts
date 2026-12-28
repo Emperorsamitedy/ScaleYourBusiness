@@ -42,7 +42,7 @@ const steps = (open: boolean): StepsState => ({
 });
 
 describe("a connection's opening", () => {
-  const opening = (id: "ga4" | "google_ads", open: boolean) =>
+  const opening = (id: "ga4" | "google_ads" | "instagram", open: boolean) =>
     drawn(WithSteps, {
       id,
       steps: steps(open),
@@ -69,6 +69,13 @@ describe("a connection's opening", () => {
     expect(html).not.toContain("THE STEPS");
     expect(html).toContain("THE BOX");
     expect(html).toContain('aria-expanded="true"');
+  });
+
+  it("the steps are the filled button only where a key has to be fetched first", () => {
+    expect(opening("ga4", false)).toContain('class="next cn-how"');
+    // Signing in is on the card itself, and once open the walk has the filled one.
+    expect(opening("instagram", false)).toContain('class="ghost cn-how"');
+    expect(opening("ga4", true)).toContain('class="ghost quiet cn-how"');
   });
 
   it("what opens with words of its own has the same way to its steps, folded at first", () => {
@@ -111,6 +118,16 @@ describe("a pasted key", () => {
     const html = drawn(KeyNote, { id: "stripe", verdict: { state: "right" }, onStep: nothing });
     expect(html).toContain(C.keyKind.right);
     expect(html).not.toContain("<button");
+    expect(html).toContain("<svg");
+  });
+
+  it("a wrong one gets no check", () => {
+    const html = drawn(KeyNote, {
+      id: "stripe",
+      verdict: { state: "wrong", kind: "stripe_public", point: "copy_key" },
+      onStep: nothing,
+    });
+    expect(html).not.toContain("<svg");
   });
 });
 
@@ -118,7 +135,6 @@ describe("a refused connection", () => {
   it("names its step, and nothing where no step puts it right", () => {
     const html = drawn(FixNote, { id: "shopify", point: "install", onStep: nothing });
     const n = GUIDE_DATA.shopify.steps.findIndex((s) => s.id === "install") + 1;
-    expect(html).toContain(`Step ${n} puts this right.`);
     expect(html).toContain(`Show me step ${n}`);
     expect(drawn(FixNote, { id: "shopify", point: null, onStep: nothing })).toBe("");
   });

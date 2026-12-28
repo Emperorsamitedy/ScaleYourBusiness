@@ -92,7 +92,7 @@ export function notOpened(url: URL): string | null {
   return lookup ? null : NOT_OPENED;
 }
 
-const liveFetcher = createGuardedFetcher({
+export const liveFetcher = createGuardedFetcher({
   userAgent: SOCIAL_USER_AGENT,
   timeoutMs: 8_000,
   maxBytes: 1_500_000,
@@ -137,7 +137,7 @@ function pageState(
 const PASSWORD_BOX = /(<input\b[^>]*\btype\s*=\s*["']?)password\b/gi;
 
 /** One address through the competitor reader, with the page's status and markup kept. */
-function looker(fetcher: PageFetcher, now: () => Date) {
+export function looker(fetcher: PageFetcher, now: () => Date) {
   const robotsCache: RobotsCache = new Map();
   return async (raw: string): Promise<Look> => {
     const url = normalizePageUrl(raw);

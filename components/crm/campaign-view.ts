@@ -63,6 +63,7 @@ export const REFUSAL_WORDS: Readonly<Record<string, string>> = {
   no_email: "no email address",
   contact_gone: "no longer in your customers",
   duplicate_address: "same address as another recipient",
+  written_recently: "written to in the last month",
 };
 
 /** Pure: the phase as a worded flag; cobalt only while the machine is genuinely sending. */

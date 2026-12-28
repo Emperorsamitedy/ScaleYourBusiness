@@ -974,6 +974,27 @@
       "when": 1798446833679,
       "tag": "0142_assistant_manner",
       "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1798450201847,
+      "tag": "0143_owner_style_and_day_list",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1798450344522,
+      "tag": "0144_connect_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1798450402678,
+      "tag": "0145_own_pages",
+      "breakpoints": true
     }
   ]
 }

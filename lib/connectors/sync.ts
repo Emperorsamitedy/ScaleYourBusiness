@@ -54,7 +54,9 @@ import { deriveBookingFacts, storeAppointments } from "../bookings/store";
 import { demoteOnConnectorFailure } from "../ladder/connector-health";
 import { getProvider } from "./registry";
 import { EXECUTE_READ_PROVIDERS, executeReadSource } from "./execute-reads";
-import { decryptSecret } from "./secrets";
+import { AccessEndedError } from "./oauth/errors";
+import { usableSecret } from "./oauth/renew";
+import { clearEndedAttempts } from "./oauth/attempts";
 import { isProviderId } from "./scopes";
 import { upsertObservations } from "./service";
 
@@ -370,13 +372,11 @@ export async function syncConnection(
         if (readSource === null && !isProviderId(row.provider)) {
           throw new Error(`unknown provider "${row.provider}"`);
         }
-        if (row.encrypted_secret === null) {
-          throw new Error("no credential at rest: reconnect the provider");
-        }
         const measureProvider: Provider | null =
           readSource === null && isProviderId(row.provider) ? getProvider(row.provider) : null;
         const provider: Pick<Provider, "pull"> = readSource ?? (measureProvider as Provider);
-        const secret = decryptSecret(row.encrypted_secret);
+        // One-button access is renewed before it ends; a pasted key is itself.
+        const secret = await usableSecret(row, now);
 
         let cursor = row.cursor;
         let done = false;
@@ -457,16 +457,18 @@ export async function syncConnection(
       } catch (error) {
         outcome.error = errorText(error);
         const failures = row.failure_count + 1;
+        // The platform said the owner's permission is over: asking again changes nothing.
+        const parked = failures >= MAX_CONSECUTIVE_FAILURES || error instanceof AccessEndedError;
         await db
           .update(connections)
           .set({
             failure_count: failures,
             last_error: outcome.error,
-            status: failures >= MAX_CONSECUTIVE_FAILURES ? "failed" : row.status,
+            status: parked ? "failed" : row.status,
           })
           .where(eq(connections.id, row.id));
         // The v1 spec §11.2: what depended on it drops to station 1, the owner told.
-        if (failures === MAX_CONSECUTIVE_FAILURES) {
+        if (parked) {
           await demoteOnConnectorFailure({
             accountId: row.account_id,
             provider: row.provider,
@@ -610,6 +612,12 @@ export async function runConnectorSync(
     else summary.failed += 1;
     summary.observations += outcome.observations;
   }
+  // One-button presses nobody came back from, with any key still waiting in one.
+  await clearEndedAttempts(now).catch((error: unknown) =>
+    console.error(
+      JSON.stringify({ event: "connect_attempts_clear_failed", message: errorText(error) }),
+    ),
+  );
   // P3-23a: same runner, reads only. Loaded on use: lib/content sits above
   // this module, and a readback failure never fails the measure sync.
   try {

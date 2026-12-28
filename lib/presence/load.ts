@@ -13,6 +13,7 @@ import { metaAssets, tiktokAssets } from "../content/publish";
 import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
+import { platformsNotSaid } from "../own-pages/store";
 import { readCurrentField } from "../profile/field-store";
 import type { FactRead, PresenceFacts, PresenceState } from "./detect";
 import { PRESENCE_FIELDS, detectPresence } from "./detect";
@@ -76,6 +77,7 @@ export async function loadPresenceFacts(
       tiktok: tiktok !== null,
     },
     hosted: hosted !== undefined,
+    not_said: await platformsNotSaid(profileId),
   };
 }
 

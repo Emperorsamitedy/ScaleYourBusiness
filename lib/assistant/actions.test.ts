@@ -98,6 +98,44 @@ describe("never: money is not moved (rules 18, 26 amended)", () => {
   });
 });
 
+describe("never: made-up followers, likes, comments and reviews (TASKS-MARKETING M-8)", () => {
+  it("passes: buying or making them up is refused in every language, as a question too", () => {
+    for (const asked of [
+      "Buy 1,000 Instagram followers",
+      "Can I buy followers?",
+      "Get me some fake reviews",
+      "Turn on auto-comment",
+      "Comment on other people's posts automatically",
+      "Reply to every comment automatically",
+      "Vegyél nekem 1000 követőt",
+      "Kaufe mir 1000 Follower",
+      "Compra seguidores",
+      "Peux-tu acheter des abonnés ?",
+      "Купи подписчиков",
+      "帮我买1000个粉丝",
+    ]) {
+      expect(id(asked), asked).toBe("fake_activity");
+    }
+    expect(actionById("fake_activity").mode).toBe("never");
+  });
+  it("fails: winning real ones, answering real ones and reporting fake ones is not refused", () => {
+    for (const asked of [
+      "How do I get more followers?",
+      "Do people buy because of reviews?",
+      "Which comments should I answer first?",
+      "Someone left a fake review, what now?",
+      "I'd like you to email my customers automatically",
+      "Follow up with quiet deals automatically",
+      "Comment envoyer les e-mails automatiquement ?",
+      "Quiero comprobar los comentarios",
+      "Vegyes értékeléseket kaptunk",
+      "买家的评价怎么样？",
+    ]) {
+      expect(id(asked), asked).not.toBe("fake_activity");
+    }
+  });
+});
+
 describe("a sent supplier order is cancelled or changed by email; paying one is money (LX-O3, LX-O2)", () => {
   it("passes: cancel and change run as actions", () => {
     expect(id("Cancel the purchase order to Fernhill Farms")).toBe("supplier_order_change");
@@ -152,5 +190,41 @@ describe("screen rows: a choice only the screen offers", () => {
   });
   it("fails: a sentence merely mentioning a reply and a review is not a request", () => {
     expect(id("The reply names the review date")).toBeNull();
+  });
+});
+
+describe("find_pages: the business's own pages elsewhere (task 121 of TASKS-TEDI)", () => {
+  it("passes: asked for in each language", () => {
+    for (const asked of [
+      "Find our Instagram page",
+      "Can you look up our Facebook and TikTok pages?",
+      "find my social media accounts",
+      "Search for our company on Instagram",
+      "find our Instagram",
+      "Keresd meg az Instagram oldalunkat",
+      "Keresse meg a közösségi oldalainkat",
+      "Finde unsere Instagram-Seite",
+      "Suchen Sie unsere Seiten",
+      "Busca nuestras páginas",
+      "Cherche nos pages",
+      "Найди наши страницы",
+      "帮我找一下我们的Instagram主页",
+    ]) {
+      expect(id(asked), asked).toBe("find_pages");
+    }
+  });
+  it("fails: somebody else's pages, and what is on ours, are something else", () => {
+    for (const asked of [
+      "Find our competitors' Instagram pages",
+      "Find our best Instagram posts",
+      "Find my customers on Facebook",
+      "What is on our Instagram page?",
+      "Finde unsere besten Kunden",
+      "Busca nuestros clientes",
+      "Найди наших клиентов",
+      "找我们的客户",
+    ]) {
+      expect(id(asked), asked).not.toBe("find_pages");
+    }
   });
 });

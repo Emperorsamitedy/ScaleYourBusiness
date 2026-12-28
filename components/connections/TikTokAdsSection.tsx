@@ -19,10 +19,12 @@ import { isTikTokReason } from "../../lib/tiktok/reasons";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
+import { CardState } from "./LiveWord";
 import { nowKey } from "./openings";
+import { RefusalSteps } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences, storedDay } from "./words";
 
@@ -103,7 +105,6 @@ export function TikTokAdsSection({
   }, []);
 
   const c = view.connection;
-  const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
   const revoke = async () => {
     if (!c) return;
@@ -157,14 +158,7 @@ export function TikTokAdsSection({
             <h2 className="cs-title" id={TITLE}>
               {t("label")}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? t("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: status(c.status),
-                  })
-                : t("notGranted")}
-            </p>
+            <CardState held={c} none={t("notGranted")} locale={locale} />
           </div>
           {c === null && (
             <button
@@ -195,9 +189,11 @@ export function TikTokAdsSection({
                 </dl>
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <p className="cn-error">{said(c.last_error)}</p>
-                    <FixSteps
+                    <RefusalSteps
                       id="tiktok_ads"
+                      platform="TikTok Ads"
+                      text={c.last_error}
+                      status={c.status}
                       point={heldAt(c.status, c.last_error)}
                       written={<SignInSteps id="tiktok_ads" platform="TikTok" />}
                     />

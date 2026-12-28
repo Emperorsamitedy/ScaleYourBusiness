@@ -543,6 +543,86 @@ export async function readRegularHours(
   return Array.isArray(periods) ? periods : [];
 }
 
+/** What the listing holds of the fields that decide who finds it (task 123). */
+export interface GbpListing {
+  title: string | null;
+  category: string | null;
+  has_phone: boolean;
+  has_website: boolean;
+  has_hours: boolean;
+  /** Days with hours of their own, YYYY-MM-DD. */
+  special_days: string[];
+  has_place: boolean;
+  has_description: boolean;
+  /** Null when Google didn't say. */
+  open: boolean | null;
+  verified: boolean | null;
+}
+
+const LISTING_MASK =
+  "title,categories,phoneNumbers,websiteUri,regularHours,specialHours,openInfo,profile,serviceArea,storefrontAddress,metadata";
+
+/**
+ * The listing's own fields, by a GET. Every field is asked for by name, and
+ * Google leaves an empty one out of its answer: missing means not filled in.
+ */
+export async function readListing(
+  accessToken: string,
+  location: string,
+  fetchImpl?: FetchLike,
+): Promise<GbpListing> {
+  if (!LOCATION_NAME_RE.test(location)) {
+    throw new GbpRequestError("fence", "that isn't a Business Profile location");
+  }
+  const url = new URL(`${GBP_ENDPOINTS.location.origin}/v1/${location}`);
+  url.searchParams.set("readMask", LISTING_MASK);
+  const l = ((await gbpRequest(
+    "location",
+    url.toString(),
+    { headers: bearer(accessToken) },
+    fetchImpl,
+  )) ?? {}) as {
+    title?: unknown;
+    categories?: { primaryCategory?: { displayName?: unknown } };
+    phoneNumbers?: { primaryPhone?: unknown };
+    websiteUri?: unknown;
+    regularHours?: { periods?: unknown };
+    specialHours?: { specialHourPeriods?: unknown };
+    openInfo?: { status?: unknown };
+    profile?: { description?: unknown };
+    serviceArea?: object;
+    storefrontAddress?: object;
+    metadata?: { hasVoiceOfMerchant?: unknown };
+  };
+  const words = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v.trim() : null);
+  const filled = (v: unknown) => Array.isArray(v) && v.length > 0;
+  const special = l.specialHours?.specialHourPeriods;
+  const status = l.openInfo?.status;
+  const verified = l.metadata?.hasVoiceOfMerchant;
+  return {
+    title: words(l.title),
+    category: words(l.categories?.primaryCategory?.displayName),
+    has_phone: words(l.phoneNumbers?.primaryPhone) !== null,
+    has_website: words(l.websiteUri) !== null,
+    has_hours: filled(l.regularHours?.periods),
+    special_days: (Array.isArray(special) ? special : []).flatMap((p: unknown) => {
+      const d = ((p ?? {}) as { startDate?: Record<string, unknown> }).startDate;
+      const [y, m, day] = [d?.["year"], d?.["month"], d?.["day"]].map(Number);
+      if (!y || !m || !day) return [];
+      return [`${y}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`];
+    }),
+    has_place: l.storefrontAddress !== undefined || l.serviceArea !== undefined,
+    has_description: words(l.profile?.description) !== null,
+    open:
+      status === "OPEN"
+        ? true
+        : status === "CLOSED_PERMANENTLY" || status === "CLOSED_TEMPORARILY"
+          ? false
+          : null,
+    verified: typeof verified === "boolean" ? verified : null,
+  };
+}
+
 /**
  * Replace the location's regular hours — regularHours and nothing else, by
  * the update mask the fence pins. `validateOnly` is Google's dry run.

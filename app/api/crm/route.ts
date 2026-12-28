@@ -57,6 +57,7 @@ import {
   proposeFromSegments,
 } from "../../../lib/crm/segment-proposals";
 import { computeSegments, lifecycleOf } from "../../../lib/crm/segments";
+import { TODAY_PREFIX, listLapsed } from "../../../lib/crm/rest";
 import { ProposalError } from "../../../lib/proposals/service";
 import { resendEventsWebhookSecret } from "../../../lib/env";
 import { activeExecutionConnection } from "../../../lib/execution/connections";
@@ -196,6 +197,10 @@ async function campaignsFor(profileId: string, accountId: string, tr: Tr, locale
       detail?: { label?: string; segment?: unknown; contact_ids?: unknown };
     };
     if (action.kind !== SEGMENT_KIND) continue;
+    // The day's list has its own card and its own counts; only one still to go out needs this one.
+    if (r.status === "executed" && String(action.detail?.segment).startsWith(TODAY_PREFIX))
+      continue;
+    if (listLapsed(r, new Date())) continue;
     const draft = await campaignDraftFor(r.id);
     const words = campaignWords(
       { summary: action.summary ?? "campaign", label: action.detail?.label ?? null },
@@ -209,7 +214,15 @@ async function campaignsFor(profileId: string, accountId: string, tr: Tr, locale
       summary: words.summary,
       label: words.label,
       approved_at: r.decided_at,
-      draft: draft ? { id: draft.id, title: draft.title, body: draft.body } : null,
+      draft: draft
+        ? {
+            id: draft.id,
+            title: draft.title,
+            body: draft.body,
+            // TASKS-TEDI 124: what it did with the owner's style, for the one line under it.
+            style: (draft.provenance as { style?: unknown } | null)?.style ?? null,
+          }
+        : null,
       gaps: compliance.gaps,
       at_send: compliance.at_send,
       ask: compliance.ask,

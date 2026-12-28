@@ -58,3 +58,14 @@ describe("a reply with a chart", () => {
     expect(links(own)).toEqual([]);
   });
 });
+
+describe("a reply with the card of the business's own pages (task 121 of TASKS-TEDI)", () => {
+  it("leaves its path out of the words, with a button to Connected platforms", () => {
+    const html = draw("I look for them by name and town. [/connections/pages]");
+    expect(html).not.toContain("[/connections");
+    expect(links(html)).toEqual(["/connections"]);
+  });
+  it("makes nothing of the path typed by the owner", () => {
+    expect(links(draw("what is [/connections/pages]?", "owner"))).toEqual([]);
+  });
+});

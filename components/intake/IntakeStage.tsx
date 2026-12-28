@@ -838,6 +838,7 @@ export function IntakeStage({
               onEntityRows={handleEntityRows}
               onBack={(id) => void handleReopen(id, `went back to it from question ${question.id}`)}
               onClearError={clearServerError}
+              onAnswered={() => void steer({}, focusSection)}
               onEdited={() => {
                 questionEdited.current = true;
               }}

@@ -142,6 +142,24 @@ this order; the order itself is a judgement, not a measured result:
 | "A complete Google profile: 2.7 times more reputable, 70% more visits" | On Google's own help page, which names no study (S43). Completing it is still right |
 | "Answer in five minutes and win 21 or 100 times more" | Credited to the Harvard article but reported not to be in it (search results) |
 
+### 2.12 The content funnel (TASKS-MARKETING M-8), looked up on 28 December 2026
+
+| Said | What was found | Verified |
+| --- | --- | --- |
+| Steady posts, real reviews and answered reviews help | Already above: S27 (pace), S26 (first reviews), S24 (replies) | true |
+| "Ads don't work until an account has followers and likes" | No field experiment found; studies of influencers' follower counts disagree with each other | false |
+| Holding an ad until there is something to see (`PLAN.show_posts`, six posts) | ScaleX's own assumption, and said as one | false |
+| Instagram removes likes, follows and comments made by third-party apps, and says they break its rules | Its own notice, 19 November 2018 (S56) | true |
+| EU law bans fake reviews and social endorsements (Directive 2005/29/EC, Annex I, 23b and 23c) | Only secondary sources could be opened; EUR-Lex returned an empty page | false |
+
+So the funnel promises nothing about followers. ScaleX never buys or makes up followers, likes, comments
+or reviews, and never comments automatically. No connection reads profile visits: the middle stage
+counts visits to the business's site and says so.
+
+The first step holds visits from unpaid social media against views of the posts ScaleX published. A
+visit from an older post, or one posted elsewhere, is in the visits and not in the views, so that share
+can be too high, never a benchmark.
+
 ## 3. Forty checks
 
 Lines were read on 27 December 2026 and checked on the 28th. `lib/marketing` and `lib/content` are still being
@@ -469,6 +487,7 @@ S12, S18, S25, S26, S36, S41 and S49 and opened S51, S52, S53 and S55.
 | S52 | Cai and Szeidl, business meetings, 2,820 firms | 2018 | econpapers.repec.org/RePEc:oup:qjecon:v:133:y:2018:i:3:p:1229-1282. |
 | S53 | University of Washington on Barari, Eisend and Jain, influencer meta-analysis | 25 Mar 2026 | foster.uw.edu/news/research-shailendra-pratap-jain-influencer-marketing/ |
 | S55 | Cochrane review, text reminders, 8 trials, 6,615 people | 5 Dec 2013 | cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments |
+| S56 | Instagram, reducing inauthentic activity | 19 Nov 2018 | about.instagram.com/blog/announcements/reducing-inauthentic-activity-on-instagram/ |
 
 Seen only in search results, not opened:
 

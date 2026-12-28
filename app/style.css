@@ -1,0 +1,257 @@
+/* "Your style" (components/style/YourStyle.tsx): the owner's own taste, on one
+   card. Labels in one column, what they say in the next; nothing boxed but
+   the fields themselves. */
+
+.ys {
+  margin-bottom: 20px;
+  scroll-margin-top: 16px;
+  container-type: inline-size;
+}
+.ys .ys-in {
+  display: grid;
+  gap: 18px;
+  outline: none;
+}
+.ys p {
+  margin: 0;
+}
+.ys .ys-lead,
+.ys .ys-foot,
+.ys .ys-known {
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.ys .field {
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  font-size: 15px;
+}
+.ys textarea.field {
+  min-height: 104px;
+}
+.ys textarea.ys-links {
+  min-height: 68px;
+}
+.ys .field:focus-visible,
+.ys .ys-examples button:focus-visible,
+.ys input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.ys .field[aria-invalid="true"] {
+  border-color: var(--alarm);
+}
+.ys .ys-q {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ys .ys-q > label,
+.ys .ys-name,
+.ys .ys-never legend,
+.ys .ys-examples > p {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sheet-ink);
+}
+.ys .ys-examples > p {
+  font-weight: 400;
+  color: var(--sheet-ink-2);
+}
+.ys .ys-count {
+  justify-self: end;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-ink-2);
+}
+.ys .ys-count.over,
+.ys .ys-bad {
+  font-size: 14px;
+  color: var(--alarm);
+}
+
+/* three examples: plain lines that fill the box when tapped */
+.ys .ys-examples ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-soft);
+}
+.ys .ys-examples li {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ys .ys-examples button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--sheet-ink);
+  cursor: pointer;
+}
+.ys .ys-examples button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ys .ys-more {
+  margin: 0;
+  max-width: none;
+}
+.ys .ys-more > summary {
+  min-height: 44px;
+  font-size: 14px;
+}
+.ys .ys-more .fold-body {
+  display: grid;
+  gap: 18px;
+  color: var(--sheet-ink);
+}
+.ys .ys-grid {
+  display: grid;
+  gap: 18px;
+}
+.ys .ys-never {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ys .ys-ticks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0 18px;
+}
+.ys .ys-ticks label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.ys .ys-ticks input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sheet-ink);
+}
+.ys .ys-q > .prop-btn {
+  justify-self: start;
+}
+
+.ys .ys-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ys .ys-pics li {
+  display: grid;
+  justify-items: start;
+}
+.ys .ys-pics img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: var(--r-ctl, 0);
+  background: var(--rule-soft);
+}
+
+/* the five lines */
+.ys .ys-lines {
+  display: grid;
+  gap: 12px;
+}
+.ys .ys-line {
+  display: grid;
+  gap: 4px;
+}
+.ys .ys-line > label {
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+.ys .ys-read {
+  margin: 0;
+}
+.ys .ys-lines + .ys-read {
+  border-top: 1px solid var(--rule-soft);
+}
+.ys .ys-read + .ys-read {
+  margin-top: -18px;
+}
+.ys .ys-read:first-child {
+  margin-top: -10px;
+}
+.ys .ys-read > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ys .ys-read dt {
+  font-size: 14px;
+  color: var(--sheet-ink-2);
+}
+.ys .ys-read dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ys .ys-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.ys .ys-acts > p {
+  font-size: 14px;
+}
+.ys .ys-foot .prop-btn.quiet {
+  vertical-align: baseline;
+}
+
+@container (min-width: 620px) {
+  .ys .ys-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ys .ys-line,
+  .ys .ys-read > div {
+    grid-template-columns: 168px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 18px;
+  }
+  .ys .ys-read > div {
+    align-items: baseline;
+  }
+  .ys .ys-line > .ys-bad {
+    grid-column: 2;
+  }
+}
+@media (max-width: 719px) {
+  .ys .cs-head {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ys .ys-acts > .next {
+    width: 100%;
+  }
+}

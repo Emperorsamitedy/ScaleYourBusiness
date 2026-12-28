@@ -40,6 +40,7 @@ import { PageHead, SheetCard } from "../sheet/PageHead";
 import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { followedWords } from "../style/followed";
 import type { PipelineWords } from "./pipeline-view";
 import {
   dateWords,
@@ -225,6 +226,7 @@ function StaleRow({ s, busy, act }: { s: StaleView; busy: boolean; act: Act }) {
   const words: PipelineWords = { tr, locale };
   const f = s.followup;
   const w = f ? followUpWord(f, tr) : null;
+  const styled = followedWords(f?.draft?.style, useTr("style").tr);
   const [copied, setCopied] = useState(false);
   const [subject, setSubject] = useState("");
   const canApprove =
@@ -274,6 +276,7 @@ function StaleRow({ s, busy, act }: { s: StaleView; busy: boolean; act: Act }) {
         {f?.filled && (
           <div className="pl-draft">
             <pre>{f.filled}</pre>
+            {styled && <p className="pl-stale-why">{styled}</p>}
             {f.sendable ? (
               <>
                 {canApprove && (

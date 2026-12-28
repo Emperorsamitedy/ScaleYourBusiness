@@ -15,10 +15,11 @@
 //     signature, a cron or ops secret, a token link), or is a step of
 //     signing in: add it to ALLOWED below, with the reason.
 
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isRoleAction } from "../../lib/auth/roles";
+import { exportedFunctions, readRoute, withHandlers } from "./route-source";
 
 const ROOT = join(process.cwd(), "app", "api");
 
@@ -51,6 +52,9 @@ export const ALLOWED: Record<string, Partial<Record<Method, string>>> = {
   },
   "idea/keep/route.ts": {
     POST: "identity: keeps a shared idea check as a NEW idea business the person owns, like auth/business; nothing in this one changes",
+  },
+  "connections/woocommerce/keys/route.ts": {
+    POST: "the owner's own shop hands over the key it just made: the signed, one-use state in it names the press (lib/connectors/oauth/attempts)",
   },
   "auth/redeem/route.ts": { POST: "sign-in: redeems a link; nobody is signed in yet" },
   "auth/redeem-code/route.ts": {
@@ -102,6 +106,11 @@ export const MUTATING_GETS: readonly string[] = [
   "connections/tiktok/callback/route.ts", // TikTok Ads: finishes the TikTok consent (rule 13)
   "connections/tiktok-posting/callback/route.ts", // 2026-11-08: finishes the TikTok consent (rule 13)
   "connections/google-ads/callback/route.ts", // P2-20: finishes the Google Ads consent (rule 13)
+  "connections/google-data/callback/route.ts", // task 120: takes Google's grant for the owner's pick
+  "connections/square/callback/route.ts", // task 120: makes the reading connection
+  "connections/stripe/callback/route.ts", // task 120: the same
+  "connections/shopify/callback/route.ts", // task 120: the same
+  "connections/woocommerce/callback/route.ts", // task 120: the same
 ];
 
 type Method = "POST" | "PUT" | "PATCH" | "DELETE" | "GET";
@@ -145,7 +154,7 @@ export function unguarded(
 
 const files = walk(ROOT).map((p) => ({
   rel: relative(ROOT, p).split(sep).join("/"),
-  source: readFileSync(p, "utf8"),
+  source: readRoute(p),
 }));
 
 describe("the checker itself", () => {
@@ -165,6 +174,17 @@ describe("the checker itself", () => {
   it("doesn't let one handler's call cover the next one", () => {
     const two = `export async function POST() {\n  requireRole(a, "stop.press");\n}\nexport async function DELETE() {\n  await stop();\n}\n`;
     expect(unguarded(two)).toEqual(["DELETE"]);
+  });
+
+  it("reads a shared handler in the route's place, and still fails one that asks nobody", () => {
+    const shared = exportedFunctions(
+      `export function asks(p: string) {\n  return async () => requireRole(s, "team.manage");\n}\n\nexport async function never() {\n  await write();\n}\n`,
+    );
+    const route = (name: string) =>
+      `import { ${name} } from "../lib/connectors/oauth/handlers";\nexport const POST = ${name};\n`;
+    expect(unguarded(withHandlers(route("asks"), shared))).toEqual([]);
+    expect(unguarded(withHandlers(route("never"), shared))).toEqual(["POST"]);
+    expect(unguarded(withHandlers(route("unknown"), shared))).toEqual(["POST"]);
   });
 });
 

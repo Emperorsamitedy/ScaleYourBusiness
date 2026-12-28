@@ -10,6 +10,7 @@ export type {
   DoneBox,
   DoneStep,
   GuideStep,
+  OpenPage,
   PlainStep,
   Scene,
   SceneAction,

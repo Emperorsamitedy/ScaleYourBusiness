@@ -35,6 +35,15 @@ import type { MarketingAnswer } from "./marketing-answers";
 import { renderAnswers } from "./marketing-answers";
 import { customerLanguageLine, withLanguage } from "../llm/language";
 import type { AppLocale } from "../i18n/locales";
+import type { OwnerStyle, StyleFollowed } from "../style/rules";
+import {
+  FOLLOWED_ASK,
+  followedOf,
+  hasTaste,
+  neverSaidIn,
+  renderStyle,
+  takeFollowed,
+} from "../style/rules";
 
 /** The drafting model: SONNET_MODEL (lib/llm/models.ts), unset = claude-sonnet-5. */
 export function draftModel(): string {
@@ -143,8 +152,13 @@ export interface DraftResult {
     lessons?: LessonsRecord;
     /** M-4: the owner's marketing answers the draft had in view, by number and key. */
     answers?: { id: string; key: string }[];
+    /** "Your style": what the draft did with the owner's confirmed taste; absent when there is none. */
+    style?: StyleFollowed;
   };
 }
+
+/** A draft that uses a word the owner never wants is written again at most this often. */
+const STYLE_REWRITES = 1;
 
 /**
  * Draft one planned item in the owner's voice, disclosure applied by
@@ -171,11 +185,14 @@ export async function draftItem(args: {
   openings?: readonly string[];
   /** M-4: the owner's marketing answers (./marketing-answers); absent or empty, nothing is said. */
   answers?: readonly MarketingAnswer[];
+  /** "Your style" (lib/style): the owner's confirmed taste. Below every rule here, above our defaults. */
+  style?: OwnerStyle | null;
   llm?: DraftLlm;
 }): Promise<DraftResult> {
   const llm = args.llm ?? liveDraftLlm;
   const lessons = args.lessons ?? null;
   const answers = args.answers ?? [];
+  const style = hasTaste(args.style) ? args.style : null;
   const brief =
     `Format: ${args.item.format}. Channel: ${JSON.stringify(args.item.channel_label)}. ` +
     `Scheduled for ${args.item.date}. Focus: ${args.item.focus}. Brief: ${args.item.brief}` +
@@ -190,12 +207,24 @@ export async function draftItem(args: {
       ...(answers.length > 0 ? [renderAnswers(answers)] : []),
       ...(lessons ? [renderLessons(lessons)] : []),
       ...(args.openings && args.openings.length > 0 ? [openingsPart(args.openings)] : []),
+      ...(style ? [`${renderStyle(style)}\n${FOLLOWED_ASK}`] : []),
     ].join("\n\n"),
     customerLanguageLine(args.language),
   );
-  const { text } = await llm({ system, user: brief, accountId: args.accountId });
-  const written = text.trim();
-  if (written === "") throw new Error("the draft came back empty");
+  let user = brief;
+  let written = "";
+  let followed: StyleFollowed | null = null;
+  for (let again = 0; again <= (style ? STYLE_REWRITES : 0); again += 1) {
+    const { text } = await llm({ system, user, accountId: args.accountId });
+    const read = style ? takeFollowed(text, style) : { text: text.trim(), lines: {} };
+    if (read.text === "") throw new Error("the draft came back empty");
+    written = read.text;
+    if (!style) break;
+    followed = followedOf(style, read.lines, written);
+    const still = neverSaidIn(written, style.never_say);
+    if (still.length === 0) break;
+    user = `${brief}\n\nThe last version used words the owner never wants: ${still.map((w) => JSON.stringify(w)).join(", ")}. Write it again without them.`;
+  }
   const body = args.item.link ? placeLink(written, args.item.link) : written;
   return {
     body: withDisclosure(args.kind, body),
@@ -205,6 +234,7 @@ export async function draftItem(args: {
       brief,
       ...(lessons ? { lessons: lessonsRecord(lessons) } : {}),
       ...(answers.length > 0 ? { answers: answers.map(({ id, key }) => ({ id, key })) } : {}),
+      ...(followed ? { style: followed } : {}),
     },
   };
 }

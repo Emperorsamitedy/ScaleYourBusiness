@@ -11,7 +11,7 @@
 //      a sample of routes — and the roles on the same routes.
 
 import "dotenv/config";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { and, eq, isNull } from "drizzle-orm";
 import { NextRequest } from "next/server";
@@ -25,6 +25,7 @@ import { currentSession, openSession } from "../../lib/auth/service";
 import { loadBank } from "../../lib/bank/loader";
 import { bootstrapIntake } from "../../lib/intake/service";
 import { createProposal } from "../../lib/proposals/service";
+import { readRoute } from "./route-source";
 
 // ── 1. structural ──
 
@@ -41,8 +42,11 @@ export const PUBLIC: Record<string, string> = {
   "auth/oauth/[provider]/callback/route.ts": "finishes a provider sign-in",
   "cron/collect-video/route.ts": "Vercel cron, CRON_SECRET (P6-03's AI video collection)",
   "cron/competitor-read/route.ts": "Vercel cron, CRON_SECRET",
+  "connections/woocommerce/keys/route.ts":
+    "the owner's own shop hands over the key it just made: the signed, one-use state in it names the press (lib/connectors/oauth/attempts)",
   "cron/connector-sync/route.ts": "Vercel cron, CRON_SECRET",
   "cron/count-towns/route.ts": "Vercel cron, CRON_SECRET (TASKS-IDEAS gap 7's town counts)",
+  "cron/customers-today/route.ts": "Vercel cron, CRON_SECRET (who to write to today)",
   "cron/daily-warnings/route.ts":
     "Vercel cron, CRON_SECRET (warnings sent at once: the morning look at stock and cash)",
   "cron/execute-due/route.ts": "Vercel cron, CRON_SECRET",
@@ -113,7 +117,7 @@ function walk(dir: string): string[] {
 
 const files = walk(ROOT).map((p) => ({
   rel: relative(ROOT, p).split(sep).join("/"),
-  source: readFileSync(p, "utf8"),
+  source: readRoute(p),
 }));
 
 // The fact sheet needs a current bank, and CI starts with an empty database:

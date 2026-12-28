@@ -36,6 +36,8 @@ export const GATE_KEYS = [
   "gate.draft_not_approved",
   "gate.draft_changed",
   "gate.draft_incomplete",
+  "gate.list_lapsed",
+  "gate.ladder_off",
   "gate.law_review_missing",
   "gate.law_review_stale",
   "gate.first_campaign_unreviewed",
@@ -147,6 +149,10 @@ export function skipLines(
 
 const SEGMENTS = ["lapsed", "lapsing", "new", "vip", "abandoned_cart"] as const;
 
+/** The day's list (./today-send) names its segments "today:late": the catalogue's keys have no colon. */
+const todayReason = (segment: string | null) =>
+  /^today:(righted|second|late|thanks)$/.exec(segment ?? "")?.[1] ?? null;
+
 function segmentWord(key: string, tr: Tr): string {
   return (SEGMENTS as readonly string[]).includes(key) ? tr(`segment.label.${key}`) : key;
 }
@@ -172,6 +178,13 @@ export function campaignWords(
   const segment = typeof detail?.segment === "string" ? detail.segment : null;
   const kind = segment ? SUMMARY_KIND[segment] : undefined;
   const n = Array.isArray(detail?.contact_ids) ? detail.contact_ids.length : null;
+  const today = todayReason(segment);
+  if (today !== null && n !== null) {
+    return {
+      summary: tr(`campaign.today.${today}`, { count: n }),
+      label: tr(`segment.label.today_${today}`),
+    };
+  }
   const summary =
     stored.summary === EN("campaign.fallback")
       ? tr("campaign.fallback")

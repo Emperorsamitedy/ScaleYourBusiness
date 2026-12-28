@@ -117,6 +117,36 @@ describe("every connection's walk", () => {
     expect(missing("shopify", GUIDE_DATA.stripe)).toEqual(["customer_data", "install", "address"]);
   });
 
+  it("opens the platform's page only where a step starts there, with an address and never a key", () => {
+    const opens = WALKS.flatMap(([id, g]) =>
+      g.steps.flatMap((s) => (s.open ? [{ at: `${id}/${s.id}`, ...s.open }] : [])),
+    );
+    const wrong = (address: string) =>
+      !/^[a-z0-9.-]+\.[a-z]+(\/[a-z0-9/-]*)?$/.test(address) || looksLikeKey(address);
+    for (const o of opens) expect(wrong(o.address), o.at).toBe(false);
+    for (const bad of ["https://example.com", "example.com?key=1", "nowhere"]) {
+      expect(wrong(bad), bad).toBe(true);
+    }
+    // The first step of every connection made on the platform's own pages has one.
+    for (const id of [
+      "stripe",
+      "shopify",
+      "ga4",
+      "search_console",
+      "square",
+      "meta_ads",
+    ] as const) {
+      expect(GUIDE_DATA[id].steps[0]?.open, id).toBeTruthy();
+    }
+    expect(guideFor("instagram")?.steps[0]?.devices?.phone?.open).toBeNull();
+  });
+
+  it("shows ScaleX's own box for the word of consent alone", () => {
+    const here = WALKS.flatMap(([, g]) => g.steps.filter((s) => s.here).map((s) => s.id));
+    expect(here.length).toBeGreaterThan(0);
+    expect(new Set(here)).toEqual(new Set(["word"]));
+  });
+
   it("differs by device only where a file or the clipboard does, or the platform's own app opens", () => {
     const own = new Set(
       WALKS.flatMap(([, g]) => g.steps.filter((s) => s.devices).map((s) => s.id)),

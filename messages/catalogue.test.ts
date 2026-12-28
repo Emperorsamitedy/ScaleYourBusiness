@@ -331,6 +331,15 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   ...L3D_GLOSSARY_EXCEPTIONS,
   // L-4c's (team, site, customers, content, support, connections).
   ...L4C_GLOSSARY_EXCEPTIONS,
+  // TASKS-TEDI 123: a menu's own label on TikTok and Google, not a person in the CRM.
+  "accountSettings.set.tt_suggest.path": {
+    terms: ["contact"],
+    reason: "TikTok's menu label for the phone's contacts",
+  },
+  "accountSettings.set.gb_contact.path": {
+    terms: ["contact"],
+    reason: "Google's label for the phone and website section",
+  },
   // A business idea is a "Geschäftsidee" in German, never a company's idea.
   "ideas.title": {
     terms: ["business"],

@@ -21,7 +21,9 @@ import type { Observation, ObservationDimensions } from "./provider";
 import { LABEL_DIMENSIONS, MONEY_METRICS, ProviderError, isMetricKey } from "./provider";
 import { shopifyExtraScopes } from "./providers/shopify";
 import { getProvider } from "./registry";
-import { encryptSecret } from "./secrets";
+import { isGoogleDataProvider, refreshTokenIn } from "./oauth-google/grant";
+import { releaseGrant } from "./oauth-google/revoke";
+import { decryptSecret, encryptSecret } from "./secrets";
 import type { ProviderId } from "./scopes";
 import { ScopeViolationError, isProviderId, verifyGrantedScopes } from "./scopes";
 
@@ -107,13 +109,31 @@ export async function ownedConnection(
   return row;
 }
 
-/** Disconnect, but only a connection this account owns. */
+/**
+ * Disconnect, but only a connection this account owns. One made by signing in
+ * with Google is given back to Google too, once ScaleX's own copy is wiped
+ * (task 120, lib/connectors/oauth-google/revoke.ts).
+ */
 export async function disconnectForAccount(
   accountId: string,
   connectionId: string,
 ): Promise<PublicConnection> {
-  await ownedConnection(accountId, connectionId);
-  return disconnect(connectionId);
+  const row = await ownedConnection(accountId, connectionId);
+  const refresh = googleRefreshOf(row);
+  const gone = await disconnect(connectionId);
+  if (refresh !== null) await releaseGrant({ accountId, token: refresh });
+  return gone;
+}
+
+/** The refresh token of a connection made by signing in with Google; null for every other. */
+function googleRefreshOf(row: ConnectionRow): string | null {
+  if (!isGoogleDataProvider(row.provider) || row.encrypted_secret === null) return null;
+  try {
+    return refreshTokenIn(decryptSecret(row.encrypted_secret));
+  } catch {
+    // It can't be read any more: it is wiped all the same.
+    return null;
+  }
 }
 
 /** The live connection for (account, provider), if any. Internal: carries the secret. */

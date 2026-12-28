@@ -6,19 +6,23 @@
 // connection's walk where it has one (guide-data.ts), its written steps
 // otherwise.
 
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { FixPoint, FixStep } from "./fix";
 import { stepAt } from "./fix";
 import { Guide, sayGuide } from "./guide";
+import { BoxBeside } from "./guide/box";
 import { PLACE_KEY, withPlace } from "./guide/steps";
 import type { WalkId } from "./guide-data";
 import { guideFor } from "./guide-data";
 import type { Verdict } from "./key-kind";
 import { checkKey } from "./key-kind";
 import type { ConnectId } from "./openings";
-import { NEEDS_COMPUTER, SIGN_IN_STEPS, openingKey, stepCount } from "./openings";
+import { ShowLex } from "./ShowLex";
+import { NEEDS_COMPUTER, SIGNS_IN, SIGN_IN_STEPS, openingKey, stepCount } from "./openings";
 import { bold, useCn } from "./useCn";
+import { joinSentences, sentence } from "./words";
 
 /** An address a step names, opened beside this screen so the form stays. */
 export const stepLink = (chunks: ReactNode) => (
@@ -35,9 +39,9 @@ export interface StepsState {
   show: (step: FixStep) => void;
 }
 
-/** Whether a connection's steps are open, and at which one. A start opens them there. */
-export function useSteps(start: FixStep | null = null): StepsState {
-  const [open, setOpen] = useState(start !== null);
+/** Whether a connection's steps are open, and at which one. A start opens them there; `shown`, by themselves. */
+export function useSteps(start: FixStep | null = null, shown = false): StepsState {
+  const [open, setOpen] = useState(shown || start !== null);
   const [asked, setAsked] = useState<StepsState["asked"]>(
     start === null ? null : { step: start, round: 1 },
   );
@@ -82,6 +86,8 @@ export function StepsView({
   const { t } = useCn();
   const box = useRef<HTMLDivElement>(null);
   const walk = guideFor(id);
+  /** Counts the times Lex found the reader's step, so the walk opens there each time. */
+  const [found, setFound] = useState(0);
 
   // Before the walk reads its place, which it does once it is on the page.
   useLayoutEffect(() => {
@@ -94,7 +100,8 @@ export function StepsView({
     );
     if (!step) return;
     step.tabIndex = -1;
-    step.scrollIntoView({ block: "start" });
+    // A walk is brought up whole: its picture stands above the title.
+    (step.closest(".gw") ?? step).scrollIntoView({ block: "start" });
     step.focus({ preventScroll: true });
   }, [asked, walk]);
 
@@ -110,16 +117,40 @@ export function StepsView({
       {said === null ? (
         written
       ) : (
-        <Guide key={asked?.round ?? 0} id={said.id} steps={said.steps} done={said.done} />
+        <Guide
+          key={`${asked?.round ?? 0}.${found}`}
+          id={said.id}
+          steps={said.steps}
+          done={said.done}
+        />
+      )}
+      {said !== null && (
+        <ShowLex
+          id={id}
+          guide={said}
+          onStep={(step) => {
+            keepPlace(said.id, step);
+            setFound((n) => n + 1);
+          }}
+        />
       )}
     </div>
   );
 }
 
+/** The first box of a form still empty, or null when each has something in it. */
+function firstEmpty(form: HTMLElement): HTMLElement | null {
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+    "input:not([type=hidden], [type=checkbox], [type=radio], [type=file]), textarea",
+  );
+  return [...fields].find((f) => f.value === "" && !f.disabled && f.offsetParent !== null) ?? null;
+}
+
 /**
  * How a connection opens: one line on what it gives, what to have ready, and
  * its steps on the left; the box for the key or the sign-in on the right. On a
- * phone the box comes after them.
+ * phone the box comes after them. A walk that comes to the box (guide/box.ts)
+ * brings it up in the picture's place, at the first field still empty.
  */
 export function WithSteps({
   id,
@@ -146,8 +177,25 @@ export function WithSteps({
   const key = openingKey(id);
   const count = stepCount(id, writtenCount);
   const hasSteps = written !== null || guideFor(id) !== null;
+  // Without a key there is nothing to put in the box: the steps are what to press first.
+  const first = gain && !SIGNS_IN[id];
+  const box = useRef<HTMLDivElement>(null);
+  const [atBox, setAtBox] = useState(false);
+  /** Counts the times the reader was brought to the box, so each one moves the keyboard there. */
+  const [brought, setBrought] = useState(0);
+  const toBox = useCallback((at: boolean, moved: boolean) => {
+    setAtBox(at);
+    if (at && moved) setBrought((n) => n + 1);
+  }, []);
+  useEffect(() => {
+    if (brought > 0 && box.current) firstEmpty(box.current)?.focus();
+  }, [brought]);
   return (
-    <div className="cn-with" data-steps={steps.open && hasSteps ? "open" : "shut"}>
+    <div
+      className="cn-with"
+      data-steps={steps.open && hasSteps ? "open" : "shut"}
+      data-at-box={atBox ? "yes" : undefined}
+    >
       <div className="cn-with-in">
         <div className="cn-with-steps">
           {gain && <p className="cn-gain">{t(`${key}.gives`)}</p>}
@@ -160,7 +208,7 @@ export function WithSteps({
           {hasSteps && (
             <button
               type="button"
-              className="ghost cn-how"
+              className={steps.open ? "ghost quiet cn-how" : first ? "next cn-how" : "ghost cn-how"}
               aria-expanded={steps.open}
               aria-controls={stepsId}
               onClick={steps.toggle}
@@ -170,11 +218,17 @@ export function WithSteps({
           )}
           {hasSteps && (
             <div id={stepsId} hidden={!steps.open}>
-              {steps.open && <StepsView id={id} asked={steps.asked} written={written} />}
+              {steps.open && (
+                <BoxBeside.Provider value={toBox}>
+                  <StepsView id={id} asked={steps.asked} written={written} />
+                </BoxBeside.Provider>
+              )}
             </div>
           )}
         </div>
-        <div className="cn-with-box">{children}</div>
+        <div ref={box} className="cn-with-box">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -189,7 +243,7 @@ export function ShowMeHow({ id }: { id: WalkId }) {
     <div>
       <button
         type="button"
-        className="ghost cn-how"
+        className={steps.open ? "ghost quiet cn-how" : "ghost cn-how"}
         aria-expanded={steps.open}
         aria-controls={stepsId}
         onClick={steps.toggle}
@@ -236,7 +290,10 @@ export function KeyNote({
   if (verdict !== null) {
     const step = verdict.state === "right" ? null : stepAt(id, verdict.point);
     line = (
-      <p className={verdict.state === "wrong" ? "cn-key-note wrong" : "cn-key-note"}>
+      <p
+        className={verdict.state === "wrong" ? "cn-key-note wrong" : `cn-key-note ${verdict.state}`}
+      >
+        {verdict.state === "right" && <Check size={16} aria-hidden="true" />}
         {verdict.state === "wrong"
           ? t(`keyKind.is.${verdict.kind}`)
           : t(verdict.state === "test" ? "keyKind.test" : "keyKind.right")}{" "}
@@ -271,30 +328,10 @@ export function FixNote({
   if (step === null) return null;
   return (
     <p className="cn-fix">
-      {t("fix.step", { step: step.n })}{" "}
-      <button type="button" className="ghost quiet" onClick={() => onStep(step)}>
+      <button type="button" className="prop-btn" onClick={() => onStep(step)}>
         {t("fix.show", { step: step.n })}
       </button>
     </p>
-  );
-}
-
-/** The same for a connection that stands but was refused since: its steps open under the line. */
-export function FixSteps({
-  id,
-  point,
-  written = null,
-}: {
-  id: ConnectId;
-  point: FixPoint | null;
-  written?: ReactNode;
-}) {
-  const steps = useSteps();
-  return (
-    <>
-      <FixNote id={id} point={point} onStep={steps.show} />
-      {steps.open && <StepsView id={id} asked={steps.asked} written={written} />}
-    </>
   );
 }
 
@@ -312,8 +349,18 @@ export function SignInSteps({ id, platform }: { id: ConnectId; platform: string 
 }
 
 /** A platform this server has nothing set up for: one line, and nothing to press. */
-export function NotAvailable({ titleId, label }: { titleId: string; label: string }) {
-  const { t } = useCn();
+export function NotAvailable({
+  titleId,
+  label,
+  meanwhile,
+}: {
+  titleId: string;
+  label: string;
+  /** What to do until it is there. */
+  meanwhile?: string;
+}) {
+  const { t, locale } = useCn();
+  const line = t("unavailable", { label });
   return (
     <section className="cs cn-write-card" aria-labelledby={titleId}>
       <header className="cs-head cn-write-head">
@@ -321,7 +368,11 @@ export function NotAvailable({ titleId, label }: { titleId: string; label: strin
           <h2 className="cs-title" id={titleId}>
             {label}
           </h2>
-          <p className="cn-wp-state">{t("unavailable", { label })}</p>
+          <p className="cn-wp-state">
+            {meanwhile === undefined
+              ? line
+              : joinSentences([line, sentence(meanwhile, locale)], locale)}
+          </p>
         </div>
       </header>
     </section>

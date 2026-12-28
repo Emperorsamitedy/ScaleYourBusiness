@@ -111,6 +111,8 @@ import type {
   StockRead,
 } from "../provider";
 import { ProviderError, TooManyCartsError } from "../provider";
+import { AccessEndedError } from "../oauth/errors";
+import { heldAccess } from "../oauth/held";
 
 /** Pinned to the latest stable version (supported for at least 12 months). */
 export const SHOPIFY_API_VERSION = "2026-07";
@@ -403,6 +405,8 @@ export interface ShopifyCredential {
   shop: string;
   client_id: string;
   client_secret: string;
+  /** One-button access (specs/one-button-connect-v1.md): used as it is, renewed by lib/connectors/oauth. */
+  held?: { token: string; scopes: string[] };
 }
 
 const SHOP_RE = /^[a-z0-9][a-z0-9-]{0,60}\.myshopify\.com$/;
@@ -449,6 +453,15 @@ export function parseShopifyCredential(secret: string): ShopifyCredential {
     throw new ProviderError(
       "shopify: enter the store address that ends in .myshopify.com. In Shopify, it's under Settings, then Domains",
     );
+  }
+  const held = heldAccess(secret);
+  if (held !== null) {
+    return {
+      shop,
+      client_id: "",
+      client_secret: "",
+      held: { token: held.access_token, scopes: splitScopes(held["scope"]) },
+    };
   }
   const client_id = typeof c.client_id === "string" ? c.client_id.trim() : "";
   const client_secret = typeof c.client_secret === "string" ? c.client_secret.trim() : "";
@@ -548,6 +561,7 @@ export function shopifyExtraScopes(scopes: readonly string[]): string {
 
 /** A 24-hour token from the client credentials grant, cached until shortly before it expires. */
 async function accessToken(ctx: Context, cred: ShopifyCredential, fresh = false): Promise<Token> {
+  if (cred.held) return { value: cred.held.token, scopes: cred.held.scopes, expiresAt: Infinity };
   const cacheKey = `${cred.shop}|${cred.client_id}`;
   const cached = ctx.tokens.get(cacheKey);
   if (!fresh && cached && cached.expiresAt - 60_000 > Date.now()) return cached;
@@ -633,6 +647,8 @@ async function graphql(
       continue;
     }
 
+    // One-button access was renewed before this read, so a refusal is the shop's own.
+    if (response.status === 401 && cred.held) throw new AccessEndedError("shopify");
     if (response.status === 401 && attempt < SHOPIFY_MAX_ATTEMPTS) {
       fresh = true; // the token expired or was revoked: exchange again once
       continue;

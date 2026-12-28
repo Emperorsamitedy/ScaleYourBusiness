@@ -5,7 +5,9 @@ import {
   CN_TABS,
   gives,
   headline,
-  inGroup,
+  canConnect,
+  keyOnlyRefused,
+  listParts,
   lastRead,
   platformGroup,
   socialRows,
@@ -36,16 +38,6 @@ describe("gives", () => {
 });
 
 describe("the two groups of platforms (TASKS-TEDI 21)", () => {
-  const ids = (xs: { id: string }[]) => xs.map((x) => x.id);
-  const all = [
-    "stripe",
-    "shopify",
-    "woocommerce",
-    "ga4",
-    "meta_ads",
-    "search_console",
-    "square",
-  ].map((id) => ({ id }));
   it("files Facebook, Instagram and TikTok under social media, whatever the permission", () => {
     for (const id of ["meta_ads", "meta_publish", "instagram", "tiktok", "tiktok_ads"])
       expect(platformGroup(id), id).toBe("social");
@@ -54,18 +46,54 @@ describe("the two groups of platforms (TASKS-TEDI 21)", () => {
     for (const id of ["stripe", "shopify_write", "google_ads", "metabase", "email_campaign"])
       expect(platformGroup(id), id).toBe("other");
   });
-  it("lists payments, then shops, then analytics, and loses no platform", () => {
-    expect(ids(inGroup(all, "social"))).toEqual(["meta_ads"]);
-    expect(ids(inGroup(all, "other"))).toEqual([
-      "stripe",
-      "square",
-      "shopify",
-      "woocommerce",
-      "ga4",
-      "search_console",
-    ]);
-    // One with no place named still gets its row, at the end.
-    expect(ids(inGroup([{ id: "fixture" }, { id: "ga4" }], "other"))).toEqual(["ga4", "fixture"]);
+});
+
+describe("the list's parts, in one order (TASKS-TEDI 116 to 119)", () => {
+  const row = (
+    id: string,
+    is: Partial<{ held: boolean; broken: boolean; available: boolean }> = {},
+  ) => ({
+    id,
+    held: false,
+    broken: false,
+    available: true,
+    ...is,
+  });
+  const first = ["shopify", "stripe", "instagram", "ga4", "square"];
+  const names = (p: { id: string }[]) => p.map((r) => r.id);
+
+  it("puts what is broken first, the few worth connecting next, the rest after", () => {
+    const parts = listParts(
+      [
+        row("square"),
+        row("ga4", { held: true, broken: true }),
+        row("instagram"),
+        row("stripe"),
+        row("shopify", { held: true }),
+        row("fixture"),
+        row("woocommerce"),
+      ],
+      first,
+    );
+    expect(names(parts.connected)).toEqual(["ga4", "shopify"]);
+    expect(names(parts.start)).toEqual(["stripe", "instagram", "square"]);
+    expect(names(parts.more)).toEqual(["fixture", "woocommerce"]);
+  });
+
+  it("Square is offered by its sign-in only: its own key would be refused", () => {
+    expect(canConnect("square", true)).toBe(true);
+    expect(canConnect("square", false)).toBe(false);
+    expect(keyOnlyRefused("square")).toBe(true);
+    for (const id of ["stripe", "shopify", "woocommerce", "ga4"]) {
+      expect(canConnect(id, false), id).toBe(true);
+      expect(keyOnlyRefused(id), id).toBe(false);
+    }
+  });
+
+  it("never starts with what can't be connected yet: it stands last", () => {
+    const parts = listParts([row("shopify", { available: false }), row("stripe")], first);
+    expect(names(parts.start)).toEqual(["stripe"]);
+    expect(names(parts.more)).toEqual(["shopify"]);
   });
 });
 

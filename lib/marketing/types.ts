@@ -42,7 +42,7 @@ export interface PlanChannel {
   per_week: number;
 }
 
-/** What each piece of the calendar is for. */
+/** What each piece of the calendar is for: the funnel's three stages, seen, trusted, bought (./funnel). */
 export type PieceJob = "get_noticed" | "build_trust" | "ask_for_the_sale";
 
 export interface PlanMoney {
@@ -73,6 +73,18 @@ export interface PlanTest {
   read_on: string;
 }
 
+/** What the business's own pages held when the plan was drawn up. */
+export type AccountStart = "empty" | "running";
+
+/** Why the pieces are shared out as they are, and whether an ad may run yet (M-8). */
+export interface PlanFunnel {
+  /** Null: nobody has said, and nothing was published from here. */
+  account: AccountStart | null;
+  /** held: the money is there, but there is nothing to see behind the ad yet. */
+  ad: "held" | "planned" | "none";
+  because: readonly Because[];
+}
+
 export interface MarketingPlanBody {
   version: 1;
   /** ISO days, four weeks. */
@@ -95,6 +107,8 @@ export interface MarketingPlanBody {
   money: Choice<PlanMoney> | null;
   /** How many pieces of each job over the four weeks. */
   jobs: Readonly<Record<PieceJob, number>>;
+  /** M-8: what the stages were weighed on; absent on a plan stored before it. */
+  funnel?: PlanFunnel;
   test: Choice<PlanTest> | null;
   missing: readonly Missing[];
 }

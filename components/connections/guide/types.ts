@@ -69,6 +69,8 @@ export interface StepStuck<W = ReactNode> {
 
 /** What differs on one device. Anything left out stays as the step has it. */
 export interface StepVersion<W = ReactNode> {
+  /** Null where the page isn't opened from here on this device. */
+  open?: OpenPage | null;
   expect?: W;
   do?: W;
   /** Null takes the picture away; left out keeps the step's. */
@@ -78,12 +80,24 @@ export interface StepVersion<W = ReactNode> {
   stuck?: readonly StepStuck<W>[];
 }
 
+/** The platform's page a step starts from, opened in a new tab while the step waits. */
+export interface OpenPage {
+  /** As its button names it: "Stripe". */
+  name: string;
+  /** Without https, like a picture's address. */
+  address: string;
+}
+
 /** One screen of the walk. As written it is the computer version. */
 export interface WalkStep<W = ReactNode> {
   /** Stays the same when steps are added: the reader's place is kept by it. */
   id: string;
   /** A few words for the list of all steps. */
   name: string;
+  /** Only where the page can be opened fresh: opened again halfway, a form would be empty. */
+  open?: OpenPage | null;
+  /** This screen is ScaleX's own box, which stands beside the walk: it is shown itself. */
+  here?: true;
   /** One line: what you should see. */
   expect: W;
   /** One line: what to press. */

@@ -22,6 +22,12 @@ mean the thinking and marketing part".
 - [x] M-5. A new ad is judged against its break-even and reads its own results before it ends
 - [x] M-6. Results change the next plan: keep, change or stop
 - [x] M-7. Every link tagged, so the shop's own figures show what a post or ad brought
+- [x] M-8. The plan as a content funnel (task 122): people see you, people trust you, people buy. A
+      piece's stage is the job the plan gave it. A page with nothing on it gets mostly things to see and
+      proof, asks for the sale last, and its ad is held back with the reason. `/plan` draws what is out,
+      what is next and the count at each stage, marks the step where most people stop once there are
+      enough counts, and says what to connect otherwise (`lib/marketing/funnel.ts`). Lex refuses bought or
+      made-up followers, likes, comments and reviews, and automatic commenting
 - [x] G-1. Every connection shows its steps with a small moving picture of where to press
 - [x] G-2. The steps that no longer match the platforms' own pages are corrected (Stripe, Square,
       Shopify, Meta Ads, Instagram)

@@ -33,7 +33,7 @@
     background-color 0.16s ease,
     opacity 0.16s ease;
 }
-.lang-toggle button:hover:not(:disabled) {
+.lang-toggle button:hover:not([aria-disabled]) {
   opacity: 1;
 }
 .lang-toggle button[aria-pressed="true"] {
@@ -41,7 +41,7 @@
   opacity: 1;
   cursor: default;
 }
-.lang-toggle button:disabled {
+.lang-toggle button[aria-disabled] {
   cursor: default;
 }
 .lang-toggle button:focus-visible {
@@ -85,6 +85,15 @@
     top: 12px;
     right: 14px;
   }
+}
+
+/* The language changes: the old words and the new cross-fade in place
+   (components/locale/words-fade.ts). */
+.words-fade::view-transition-group(root),
+.words-fade::view-transition-old(root),
+.words-fade::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

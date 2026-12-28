@@ -113,7 +113,9 @@ quote check, and three differences:
 
 ## Not built
 
-- Searching the web for the business by name (the owner gives the links).
+- Reading pages a web search finds for the business by name: what is found is
+  shown for a yes first (`specs/own-pages-v1.md`), and only a yes makes it a
+  link this reading may use.
 - Google Business Profile through the Places API (no key exists; the OAuth
   read stays in `/connections`).
 - Questions whose answer a public page cannot show honestly: costs, revenue,

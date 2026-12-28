@@ -52,6 +52,8 @@ import { draftItem, draftLlmFor } from "../content/draft";
 import { disclosureLabel } from "../content/disclosure";
 import type { PlannedItem } from "../content/plan";
 import { buildVoiceCard } from "../content/voice";
+import type { StyleFollowed } from "../style/rules";
+import { ownerStyle } from "../style/store";
 import type { Money } from "../core/money";
 import { canEmailForMarketing, outboundPosture } from "../crm/contacts";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
@@ -460,6 +462,7 @@ export async function draftFollowUp(
     accountId: deal.account_id,
     // L-5: the follow-up is read by the contact — the business's language.
     language: await businessLanguage(proposal.profile_id),
+    style: await ownerStyle(proposal.profile_id),
     llm: opts.draftLlm ?? draftLlmFor(FOLLOWUP.workload),
   });
 
@@ -518,7 +521,12 @@ export interface FollowUpState {
   status: ProposalRow["status"];
   summary: string;
   blocked_by_limit: string | null;
-  draft: { body: string; disclosure: string } | null;
+  draft: {
+    body: string;
+    disclosure: string;
+    /** What it did with the owner's style (TASKS-TEDI 124), for one line under it. */
+    style: StyleFollowed | null;
+  } | null;
   /** sha256 of the draft body as it is now — what an approval must name. */
   body_sha256: string | null;
   /** The subject the owner approved the email under, once they have. */
@@ -601,7 +609,13 @@ export async function followUpsFor(profileId: string): Promise<FollowUpState[]> 
       status: r.status,
       summary: action.summary ?? "Follow up a quiet deal",
       blocked_by_limit: r.blocked_by_limit,
-      draft: d ? { body: d.body, disclosure: d.disclosure } : null,
+      draft: d
+        ? {
+            body: d.body,
+            disclosure: d.disclosure,
+            style: (d.provenance as { style?: StyleFollowed } | null)?.style ?? null,
+          }
+        : null,
       body_sha256: bodySha,
       approved_subject: emailApproved ? (d?.approved_subject ?? null) : null,
       email_approved: emailApproved,

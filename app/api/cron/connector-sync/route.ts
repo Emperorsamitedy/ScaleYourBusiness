@@ -22,6 +22,7 @@ import { runConnectorSync } from "../../../../lib/connectors/sync";
 import { runGoogleReviewReads } from "../../../../lib/google-business/read";
 import { runPlanDay } from "../../../../lib/marketing/plan-day";
 import { runRecordingUpkeep } from "../../../../lib/phone-recording/recordings";
+import { runMonthlySettings } from "../../../../lib/social-settings/store";
 
 async function isolated<T>(step: string, run: () => Promise<T>): Promise<T | null> {
   try {
@@ -47,14 +48,30 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const nav = await isolated("nav", () => runNavSync());
     // TASKS-MARKETING M-6: after the sync, so a plan's test is read on the day's own figures.
     const marketing_plans = await isolated("marketing_plans", () => runPlanDay());
+    // TASKS-TEDI 123: each connected account's settings, read again once a month.
+    const account_settings = await isolated("account_settings", () => runMonthlySettings());
     // A failed sync is still the job failing, as before; the other steps ran anyway.
     if (result === null) {
       return NextResponse.json(
-        { error: "job failed", google_reviews, phone_recordings, nav, marketing_plans },
+        {
+          error: "job failed",
+          google_reviews,
+          phone_recordings,
+          nav,
+          marketing_plans,
+          account_settings,
+        },
         { status: 500 },
       );
     }
-    const body = { ...result, google_reviews, phone_recordings, nav, marketing_plans };
+    const body = {
+      ...result,
+      google_reviews,
+      phone_recordings,
+      nav,
+      marketing_plans,
+      account_settings,
+    };
     console.log(JSON.stringify({ event: "connector_sync_run", ...body }));
     return NextResponse.json(body);
   } catch (error) {

@@ -1,6 +1,7 @@
 // The connections API — Phase 2 Sessions B, C and D.
 //
-//   GET     /api/connections   the account's connections, plus what each provider asks for
+//   GET     /api/connections   the account's connections, what each provider asks for, and
+//                              which platforms are worth connecting first
 //   POST    /api/connections   { provider, secret }: connect (proven, scope-checked, encrypted)
 //   DELETE  /api/connections   { id }: disconnect (the credential is wiped, the row is kept)
 //
@@ -16,6 +17,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import type { AuthedSession } from "../../../lib/auth/service";
 import { currentSession } from "../../../lib/auth/service";
 import { CREDENTIAL_FIELDS } from "../../../lib/connectors/credentials";
+import { connectFirst } from "../../../lib/connectors/first";
 import { mappingKindFor } from "../../../lib/connectors/mapping";
 import { FIXTURE_BACKFILL_DAYS } from "../../../lib/connectors/providers/fixture";
 import { GA4_HISTORY_DAYS } from "../../../lib/connectors/providers/ga4";
@@ -25,6 +27,9 @@ import { SQUARE_HISTORY_DAYS } from "../../../lib/connectors/providers/square";
 import { historyDaysFor } from "../../../lib/connectors/providers/shopify";
 import { STRIPE_BACKFILL_DAYS } from "../../../lib/connectors/providers/stripe";
 import { WOO_BACKFILL_DAYS } from "../../../lib/connectors/providers/woocommerce";
+import { claimsGrant } from "../../../lib/connectors/oauth-google/grant";
+import { oneButtonOffer } from "../../../lib/connectors/oauth/config";
+import { claimsHeld } from "../../../lib/connectors/oauth/held";
 import { getProvider } from "../../../lib/connectors/registry";
 import type { ProviderId } from "../../../lib/connectors/scopes";
 import { SCOPE_GUIDE, isProviderId } from "../../../lib/connectors/scopes";
@@ -116,8 +121,13 @@ export async function GET(): Promise<NextResponse> {
   const session = await signedIn();
   if (!session) return unauthorised();
   try {
+    const [held, first] = await Promise.all([
+      listConnections(session.account_id),
+      connectFirst(session.account_id, session.profile_id),
+    ]);
     return NextResponse.json({
-      connections: (await listConnections(session.account_id)).map(describe),
+      connections: held.map(describe),
+      first,
       providers: offered().map((id) => {
         const provider = getProvider(id);
         return {
@@ -127,6 +137,7 @@ export async function GET(): Promise<NextResponse> {
           guide: SCOPE_GUIDE[id],
           credential_fields: CREDENTIAL_FIELDS[id],
           matching: mappingKindFor(provider),
+          one_button: oneButtonOffer(id),
         };
       }),
     });
@@ -151,6 +162,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: "unknown provider" }, { status: 422 });
     }
     if (typeof secret !== "string") {
+      return NextResponse.json({ error: "a credential is required" }, { status: 422 });
+    }
+    // A Google sign-in comes through ./google-data only, never through the paste box.
+    if (claimsGrant(secret)) {
+      return NextResponse.json({ error: "a credential is required" }, { status: 422 });
+    }
+    // So does every other platform's sign-in: through its own ./callback (lib/connectors/oauth).
+    if (claimsHeld(secret)) {
       return NextResponse.json({ error: "a credential is required" }, { status: 422 });
     }
     const connection = await connect(session.account_id, provider, secret);

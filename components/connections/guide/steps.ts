@@ -8,12 +8,15 @@ import type {
   ConnectGuide,
   Device,
   GuideStep,
+  OpenPage,
   Scene,
   StepStuck,
   StepVariant,
   WalkStep,
 } from "./types";
 import { DEVICES } from "./device";
+import type { Shot, ShotIndex } from "./shots";
+import { shotOf } from "./shots";
 
 /** The last step's id: the result. */
 export const DONE = "done";
@@ -32,6 +35,22 @@ export function versionOf<W>(step: WalkStep<W>, device: Device | null): WalkStep
   return { ...rest, ...(kept === undefined ? {} : { label: kept }), ...own };
 }
 
+/**
+ * The real picture of a step on a device, or null: then its drawing is shown.
+ * The computer's picture never stands for a screen that looks another way there.
+ */
+export function shotFor(
+  guide: string,
+  step: WalkStep<unknown>,
+  device: Device | null,
+  shots?: ShotIndex,
+): Shot | null {
+  const own = device === null ? null : shotOf(guide, `${step.id}.${device}`, shots);
+  if (own !== null) return own;
+  const another = device !== null && step.devices?.[device]?.scene !== undefined;
+  return another ? null : shotOf(guide, step.id, shots);
+}
+
 export function differsByDevice(step: WalkStep<unknown>): boolean {
   return DEVICES.some((d) => step.devices?.[d] !== undefined);
 }
@@ -44,7 +63,13 @@ export const DEVICE_KEY = "scalex.connect_guide.device";
 /** Long enough to wait for a platform's email; after it the walk starts at its beginning. */
 export const PLACE_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
-type Places = Record<string, { step: string; at: number }>;
+interface Place {
+  step: string;
+  at: number;
+  /** The steps the reader pressed "Done" on. */
+  done?: readonly string[];
+}
+type Places = Record<string, Place>;
 
 function readPlaces(raw: string | null, now: number): Places {
   let parsed: unknown;
@@ -57,9 +82,11 @@ function readPlaces(raw: string | null, now: number): Places {
   const out: Places = {};
   for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
     if (typeof value !== "object" || value === null) continue;
-    const { step, at } = value as Record<string, unknown>;
+    const { step, at, done } = value as Record<string, unknown>;
     if (typeof step !== "string" || typeof at !== "number") continue;
-    if (at <= now && now - at < PLACE_KEPT_MS) out[id] = { step, at };
+    if (at > now || now - at >= PLACE_KEPT_MS) continue;
+    const ids = Array.isArray(done) ? done.filter((d) => typeof d === "string") : [];
+    out[id] = { step, at, ...(ids.length === 0 ? {} : { done: ids }) };
   }
   return out;
 }
@@ -76,9 +103,24 @@ export function placeIn(
   return kept === undefined ? 0 : Math.max(0, steps.indexOf(kept.step));
 }
 
-/** What to keep once the reader moves to a step. Every other guide's place stays. */
-export function withPlace(raw: string | null, guide: string, step: string, now: number): string {
-  return JSON.stringify({ ...readPlaces(raw, now), [guide]: { step, at: now } });
+/** The steps the reader has done in a guide. */
+export function doneIn(raw: string | null, guide: string, now: number): readonly string[] {
+  const places = readPlaces(raw, now);
+  return (Object.hasOwn(places, guide) ? places[guide]?.done : undefined) ?? [];
+}
+
+/** What to keep once the reader moves to a step, and the one just done. Every other guide's place stays. */
+export function withPlace(
+  raw: string | null,
+  guide: string,
+  step: string,
+  now: number,
+  finished: string | null = null,
+): string {
+  const done = new Set(doneIn(raw, guide, now));
+  if (finished !== null) done.add(finished);
+  const place: Place = { step, at: now, ...(done.size === 0 ? {} : { done: [...done] }) };
+  return JSON.stringify({ ...readPlaces(raw, now), [guide]: place });
 }
 
 /* ── a guide's words ── */
@@ -115,6 +157,10 @@ export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
     ...(of.scene === undefined ? {} : { scene: of.scene === null ? null : drawn(of.scene) }),
     ...(of.label === undefined ? {} : { label: named(of.label) }),
   });
+  const opens = (of: { open?: OpenPage | null }) =>
+    of.open === undefined
+      ? {}
+      : { open: of.open === null ? null : { ...of.open, name: named(of.open.name) } };
   const variant = (v: StepVariant<string>): StepVariant => ({
     ...picture(v),
     when: say.rich(v.when),
@@ -141,12 +187,14 @@ export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
     const devices: NonNullable<WalkStep["devices"]> = {};
     for (const d of DEVICES) {
       const own = of.devices?.[d];
-      if (own !== undefined) devices[d] = { ...picture(own), ...said(own) };
+      if (own !== undefined) devices[d] = { ...picture(own), ...opens(own), ...said(own) };
     }
     return {
       id: of.id,
       name: say.text(of.name),
+      ...(of.here === undefined ? {} : { here: of.here }),
       ...picture(of),
+      ...opens(of),
       ...said(of),
       expect: say.rich(of.expect),
       do: say.rich(of.do),

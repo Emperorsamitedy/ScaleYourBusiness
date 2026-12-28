@@ -22,10 +22,12 @@ import { isGoogleAdsReason } from "../../lib/google-ads/reasons";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
+import { CardState } from "./LiveWord";
 import { nowKey } from "./openings";
+import { RefusalSteps } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences, storedDay } from "./words";
 
@@ -125,7 +127,6 @@ export function GoogleAdsSection({
   }, []);
 
   const c = view.connection;
-  const status = (s: string) => (tg.has(`status.${s}`) ? tg(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
   /** Google lets ScaleX into real ad accounts; not stated counts as not yet. */
   const realAccounts = view.access_level !== null && view.access_level !== "test";
@@ -206,14 +207,7 @@ export function GoogleAdsSection({
             <h2 className="cs-title" id={TITLE}>
               {view.label}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? tg("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: status(c.status),
-                  })
-                : tg("notGranted")}
-            </p>
+            <CardState held={c} none={tg("notGranted")} locale={locale} />
           </div>
           {c === null && view.pick === null && view.configured && (
             <button
@@ -249,9 +243,11 @@ export function GoogleAdsSection({
                 </dl>
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <p className="cn-error">{said(c.last_error)}</p>
-                    <FixSteps
+                    <RefusalSteps
                       id="google_ads"
+                      platform="Google Ads"
+                      text={c.last_error}
+                      status={c.status}
                       point={heldAt(c.status, c.last_error)}
                       written={<SignInSteps id="google_ads" platform="Google" />}
                     />

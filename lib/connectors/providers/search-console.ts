@@ -9,7 +9,9 @@
 // JSON key, and the account's email added as a user on the Search Console
 // property. We sign a one-hour JWT asking for webmasters.readonly and
 // nothing else, and tokeninfo confirms that is all the token carries
-// (scopeVerification "reported"). This module knows exactly three URLs:
+// (scopeVerification "reported"). Or, since task 120, by signing in with
+// Google (lib/connectors/oauth-google): a refresh token then stands in the
+// key's place, renewed at the same token endpoint. This module knows exactly three URLs:
 // the token endpoint, tokeninfo, and searchAnalytics.query on the owner's
 // own property. search-console.test.ts scans this source and fails the
 // build if a broader scope or another host appears.
@@ -31,6 +33,8 @@ import { createSign } from "node:crypto";
 import { addDays, advanceCursor, dayString, planWindow } from "../days";
 import type { Observation, Provider, PullPage } from "../provider";
 import { ProviderError } from "../provider";
+import type { GoogleGrant } from "../oauth-google/grant";
+import { grantIn, renewalError, renewalForm, withoutSibling } from "../oauth-google/grant";
 
 export const SC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 export const SC_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -64,8 +68,11 @@ export interface ScProviderOptions {
 
 export interface ScCredential {
   site_url: string;
+  /** The service account's; empty for a sign-in. */
   client_email: string;
   private_key: string;
+  /** Present when the owner signed in with Google instead of making a key. */
+  google?: GoogleGrant;
 }
 
 /** "sc-domain:example.com" for a Domain property, "https://www.example.com/" for a URL-prefix one. */
@@ -96,6 +103,8 @@ export function parseScCredential(secret: string): ScCredential {
       "search console: the property is your site's address as Search Console shows it, https://www.example.com/ or sc-domain:example.com",
     );
   }
+  const google = grantIn(outer);
+  if (google !== null) return { site_url: site, client_email: "", private_key: "", google };
   let key: Record<string, unknown>;
   try {
     key = JSON.parse(
@@ -188,19 +197,24 @@ async function request(
 }
 
 async function accessToken(ctx: Context, cred: ScCredential, fresh = false): Promise<string> {
-  const cacheKey = `${cred.client_email}|${cred.site_url}`;
+  const cacheKey = `${cred.google?.refresh_token ?? cred.client_email}|${cred.site_url}`;
   const cached = ctx.tokens.get(cacheKey);
   if (!fresh && cached && cached.expiresAt - 60_000 > ctx.clock()) return cached.value;
+  const form = cred.google
+    ? renewalForm(cred.google)
+    : new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion: signScAssertion(cred, Math.floor(ctx.clock() / 1000)),
+      }).toString();
+  if (form === null) throw renewalError("search console", null);
   const { status, body } = await request(ctx, cred, SC_TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: signScAssertion(cred, Math.floor(ctx.clock() / 1000)),
-    }).toString(),
+    body: form,
   });
   const token = body as { access_token?: unknown; expires_in?: unknown } | null;
   if (status !== 200 || typeof token?.access_token !== "string") {
+    if (cred.google) throw renewalError("search console", { status, body });
     throw new ProviderError(
       "search console: Google did not accept the service account key. It may have been deleted or disabled",
     );
@@ -268,7 +282,9 @@ async function queryRows(
     }
     if (status === 403) {
       throw new ProviderError(
-        `search console: ${cred.client_email} can't read ${cred.site_url}. In Search Console, open Settings, then Users and permissions, and add it as a user`,
+        cred.google
+          ? `search console: the Google account you signed in with can't read ${cred.site_url} any more`
+          : `search console: ${cred.client_email} can't read ${cred.site_url}. In Search Console, open Settings, then Users and permissions, and add it as a user`,
       );
     }
     if (status !== 200) {
@@ -375,7 +391,8 @@ export function createSearchConsoleProvider(options: ScProviderOptions = {}): Pr
     async connect(secret) {
       const cred = parseScCredential(secret);
       const token = await accessToken(ctx, cred, true);
-      const granted = [...new Set(await tokenScopes(ctx, cred, token))].sort();
+      const reported = [...new Set(await tokenScopes(ctx, cred, token))].sort();
+      const granted = cred.google ? withoutSibling("search_console", reported) : reported;
       if (!granted.includes(SC_SCOPE)) {
         throw new ProviderError(
           "search console: the token doesn't carry read-only Search Console access",

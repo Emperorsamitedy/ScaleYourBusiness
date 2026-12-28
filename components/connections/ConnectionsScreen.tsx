@@ -46,27 +46,27 @@ import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
-import {
-  FixNote,
-  FixSteps,
-  KeyNote,
-  WithSteps,
-  stepLink,
-  useKeyCheck,
-  useSteps,
-} from "./ConnectSteps";
+import { KeyNote, WithSteps, stepLink, useKeyCheck, useSteps } from "./ConnectSteps";
 import { FilePick } from "./FilePick";
-import type { FixPoint, FixStep } from "./fix";
+import type { GoogleDataFailed } from "./GoogleData";
+import { GoogleData, googleDataCardIn, isGoogleDataCard } from "./GoogleData";
+import type { OneButtonOffer, OneButtonResult } from "../../lib/connectors/oauth/platforms";
+import { isOneButtonPlatform } from "../../lib/connectors/oauth/platforms";
+import { OneButton, oneButtonSaid, useOneButtonReturn } from "./OneButton";
+import type { FixStep } from "./fix";
 import { needsFixing, needsNewKey, refusedAt, stepAt } from "./fix";
 import { Guide } from "./guide";
 import { guideScene } from "./guide-scenes";
 import { guideFor } from "./guide-data";
 import { KEY_FILE_MAX_BYTES, isGoogleKeyFile } from "./key-file";
+import { LiveWord } from "./LiveWord";
 import type { ConnectId } from "./openings";
 import { isConnectId, nowKey } from "./openings";
 import { RaiseCard, raiseName } from "./RaiseCard";
+import { OwnPages } from "../pages/OwnPages";
 import type { WriteCardId } from "./raise";
 import { canAsk, cardFromSearch, isWriteCard, stillRaisable, writePlaces } from "./raise";
+import { Permissions, Refusal, RefusalSteps } from "./Refusal";
 import { SETUP_STEPS } from "./setup-steps";
 import { showCard } from "./show-card";
 import type { HeldConnection } from "../../lib/execution/raises";
@@ -74,9 +74,11 @@ import { raises } from "../../lib/execution/raises";
 import type { CnTab, SocialRow } from "./patch";
 import {
   PLATFORM_GROUPS,
+  canConnect,
   headline,
-  inGroup,
+  keyOnlyRefused,
   lastRead,
+  listParts,
   platformGroup,
   socialRows,
   tabCounts,
@@ -101,6 +103,7 @@ import {
   labelList,
   moment,
   percent,
+  sentence,
   storedDay,
 } from "./words";
 import { Retry } from "../sheet/Retry";
@@ -125,6 +128,8 @@ interface ProviderOption {
   guide: GuideEntry[];
   credential_fields: CredentialField[];
   matching: Matching;
+  /** One button in place of a key, where ScaleX's side is set up for it (task 120). */
+  one_button: OneButtonOffer | null;
 }
 
 interface Connection {
@@ -146,6 +151,8 @@ interface Connection {
 
 interface View {
   connections: Connection[];
+  /** The platforms in the order they are worth connecting (lib/connectors/first.ts). */
+  first?: string[];
   providers: ProviderOption[];
 }
 
@@ -545,7 +552,6 @@ function SourceSettings({
   onDisconnect: () => void;
 }) {
   const { t, locale } = useCn();
-  const said = useSaid();
   const [matching, setMatching] = useState(false);
   const point = c.last_error === null ? null : refusedAt(c.last_error);
 
@@ -553,59 +559,40 @@ function SourceSettings({
     <div className="cn-detail">
       {c.last_error !== null && (
         <div className="cn-wrong">
-          <p className="cn-error">
-            {joinSentences(
-              [
-                said(c.last_error),
-                c.failure_count > 1 ? t("settings.inARow", { count: c.failure_count }) : "",
-              ],
-              locale,
-            )}
-          </p>
-          {isConnectId(c.provider) && provider !== null && (
-            <FixSteps id={c.provider} point={point} written={<Steps provider={provider} />} />
-          )}
+          <RefusalSteps
+            id={isConnectId(c.provider) && provider !== null ? c.provider : null}
+            platform={c.label}
+            text={c.last_error}
+            status={c.status}
+            point={point}
+            written={provider !== null && <Steps provider={provider} />}
+          />
         </div>
       )}
       <dl className="cn-facts">
-        <dt>{t("settings.access")}</dt>
-        <dd>
-          <span className="word boxed">{t("settings.readOnly")}</span>{" "}
-          <span className={`word ${c.status === "connected" ? "ok" : "alarm"}`}>
-            {statusWord(t, c.status)}
-          </span>
-        </dd>
-        <dt>{t("settings.granted")}</dt>
-        <dd>
-          <span className="cn-scope">
-            {c.granted_scopes.length > 0
-              ? c.granted_scopes.join(" · ")
-              : t("settings.nothingRecorded")}
-          </span>
-        </dd>
-        <dt>{t("settings.checked")}</dt>
-        <dd>{checkedLine(c, t)}</dd>
         <dt>{t("settings.lastSync")}</dt>
         <dd>{when(c.last_sync_at, t, locale)}</dd>
         <dt>{t("settings.history")}</dt>
         <dd>{historyLine(c, t, locale)}</dd>
-        {c.provider === "shopify" && (
-          <>
-            <dt>{t("settings.carts")}</dt>
-            <dd>
-              {joinSentences(
-                [
-                  t("settings.cartsRead"),
-                  c.granted_scopes.includes("read_customers")
-                    ? t("settings.cartsCustomers")
-                    : t("settings.cartsNoCustomers"),
-                ],
-                locale,
-              )}
-            </dd>
-          </>
-        )}
       </dl>
+      <Fold summary={t("opening.reads")} className="cn-proof">
+        <p>{t("settings.readOnly")}</p>
+        <Permissions title={null} scopes={c.granted_scopes} />
+        <p>{checkedLine(c, t)}</p>
+        {c.provider === "shopify" && (
+          <p>
+            {joinSentences(
+              [
+                t("settings.cartsRead"),
+                c.granted_scopes.includes("read_customers")
+                  ? t("settings.cartsCustomers")
+                  : t("settings.cartsNoCustomers"),
+              ],
+              locale,
+            )}
+          </p>
+        )}
+      </Fold>
 
       <div className="cn-acts">
         {c.status === "connected" && !confirming && (
@@ -614,8 +601,12 @@ function SourceSettings({
           </button>
         )}
         {provider !== null && needsNewKey(c.status, point) && !confirming && (
-          <button type="button" className="ghost" disabled={busy} onClick={onNewKey}>
-            {t("fix.newKey")}
+          <button type="button" className="next" disabled={busy} onClick={onNewKey}>
+            {t(
+              provider.one_button === null && !isGoogleDataCard(provider.id)
+                ? "fix.newKey"
+                : "oneButton.again",
+            )}
           </button>
         )}
         {c.matching !== null && c.status !== "disconnected" && !confirming && (
@@ -714,10 +705,10 @@ function KeyFileField({
           {t("keyFile.refused")}
         </p>
       )}
-      <label className="cn-field">
-        <span className="cn-field-label">{t("keyFile.orPaste")}</span>
+      <Fold summary={t("keyFile.orPaste")}>
         <textarea
           className="cn-input cn-textarea"
+          aria-label={t("keyFile.orPaste")}
           rows={6}
           autoComplete="off"
           spellCheck={false}
@@ -732,7 +723,7 @@ function KeyFileField({
           onBlur={onLook}
           disabled={disabled}
         />
-      </label>
+      </Fold>
     </>
   );
 }
@@ -742,19 +733,28 @@ function ConnectPanel({
   start,
   onStart,
   onConnected,
+  googleFailed,
+  onGoogle,
+  cameBack,
 }: {
   provider: ProviderOption;
   /** The step to open at, when another key is needed. */
   start: FixStep | null;
   onStart: () => void;
   onConnected: (made: Connection | null) => Promise<void>;
+  /** Google's one sign-in had this one too, and it didn't connect. */
+  googleFailed: GoogleDataFailed | null;
+  /** That sign-in connected one or both of its two. */
+  onGoogle: Parameters<typeof GoogleData>[0]["onConnected"];
+  /** How the last one-button sign-in ended, when it just came back. */
+  cameBack: OneButtonResult | null;
 }) {
   const { t } = useCn();
   const steps = useSteps(start);
   // The fixture has no steps of its own: it is there for tests and local work.
   const id: ConnectId | null = isConnectId(provider.id) ? provider.id : null;
-  const [refused, setRefused] = useState<FixPoint | null>(null);
-  const said = useSaid();
+  /** The server's own words when it said no. */
+  const [refused, setRefused] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -796,8 +796,8 @@ function ConnectPanel({
         secret,
       });
       if (!ok) {
-        setError(errorText(payload, t("connect.failed"), said));
-        setRefused(typeof payload?.error === "string" ? refusedAt(payload.error) : null);
+        if (typeof payload?.error === "string") setRefused(payload.error);
+        else setError(t("connect.failed"));
         return;
       }
       setValues({});
@@ -845,10 +845,12 @@ function ConnectPanel({
           </div>
         ))}
         {error !== null && (
-          <div role="alert">
-            <p className="cn-error">{error}</p>
-            {id !== null && <FixNote id={id} point={refused} onStep={steps.show} />}
-          </div>
+          <p className="cn-error" role="alert">
+            {error}
+          </p>
+        )}
+        {refused !== null && (
+          <Refusal id={id} platform={provider.label} text={refused} onStep={steps.show} />
         )}
         <button className="next" type="submit" disabled={busy || !complete || wrong}>
           {busy ? t("connect.checking") : t("connect.button", { label: provider.label })}
@@ -858,19 +860,43 @@ function ConnectPanel({
     </>
   );
 
+  const byKey =
+    id === null ? (
+      form
+    ) : (
+      <WithSteps
+        id={id}
+        steps={steps}
+        written={<Steps provider={provider} />}
+        note={<BeforeNotes provider={provider} />}
+        gain={provider.one_button === null}
+      >
+        {form}
+      </WithSteps>
+    );
   return (
     <div className="cn-detail cn-connect">
-      {id === null ? (
-        form
-      ) : (
-        <WithSteps
-          id={id}
-          steps={steps}
-          written={<Steps provider={provider} />}
-          note={<BeforeNotes provider={provider} />}
+      {isGoogleDataCard(provider.id) ? (
+        <GoogleData
+          at={provider.id}
+          keyOpen={start !== null}
+          failed={googleFailed}
+          onConnected={onGoogle}
         >
-          {form}
-        </WithSteps>
+          {byKey}
+        </GoogleData>
+      ) : isOneButtonPlatform(provider.id) ? (
+        <OneButton
+          platform={provider.id}
+          label={provider.label}
+          offer={provider.one_button}
+          came={cameBack}
+          keyOpen={start !== null}
+        >
+          {keyOnlyRefused(provider.id) ? null : byKey}
+        </OneButton>
+      ) : (
+        byKey
       )}
     </div>
   );
@@ -878,34 +904,85 @@ function ConnectPanel({
 
 /* ── the screen ── */
 
-interface PanelRow {
+/** One platform of the list, whichever way it is connected. */
+interface ListRow {
   id: string;
   label: string;
+  /** What it gives, in a few words. */
   gives: string;
-  provider: ProviderOption | null;
-  connection: Connection | null;
+  held: boolean;
+  broken: boolean;
+  /** False when it can't be connected here yet: nothing to press. */
+  available: boolean;
+  /** When it was last read, as the row prints it; null when it isn't, or never was. */
+  at: string | null;
+  /** The key that reads it, and its form: opened in the row itself. */
+  source: { provider: ProviderOption | null; connection: Connection | null } | null;
+  /** The permission that holds it: opened on the last part. */
+  card: WriteCardId | null;
 }
 
-/** Where a platform stands: when it was last read, or that it needs fixing. Nothing when it isn't connected. */
-function Standing({
-  status,
-  error = null,
-  at,
+/** Where a platform stands, at a glance. */
+function Standing({ row }: { row: ListRow }) {
+  const { t } = useCn();
+  if (!row.available) return <>{t("tiktok.notSetUpYet")}</>;
+  if (!row.held) return null;
+  if (row.broken) return <span className="word alarm">{t("fix.needs")}</span>;
+  return (
+    <>
+      <LiveWord>{t("status.connected")}</LiveWord>
+      {row.at !== null && <span className="cn-at">{t("panel.readAt", { at: row.at })}</span>}
+    </>
+  );
+}
+
+/** A platform's name, what it gives, where it stands, and its one button. */
+function PlatformRow({
+  row,
+  lead,
+  open,
+  onPress,
 }: {
-  status: Connection["status"] | null;
-  /** The last refusal, as it was stored. */
-  error?: string | null;
-  at?: string | undefined;
+  row: ListRow;
+  /** The one row whose button is filled: what to do next. */
+  lead: boolean;
+  /** Its form or its settings are open under it; null when its button leads to its card. */
+  open: boolean | null;
+  onPress: () => void;
 }) {
   const { t } = useCn();
-  if (status === null) return null;
-  if (needsFixing(status, error)) return <span className="word alarm">{t("fix.needs")}</span>;
-  return at === undefined || at === "-" ? (
-    <span className="word ok">{t("status.connected")}</span>
-  ) : (
-    <>
-      {t("panel.lastRead")} <span className="cn-at">{at}</span>
-    </>
+  const pressable =
+    row.available && (row.held || row.card !== null || row.source?.provider != null);
+  return (
+    <tr id={`cn-src-${row.id}`} className={open === true ? "on" : undefined}>
+      <th scope="row" className="cn-name">
+        {row.label}
+        {row.gives !== "" && <span className="cn-gives">{row.gives}</span>}
+      </th>
+      <td className="cn-last">
+        <Standing row={row} />
+      </td>
+      <td className="cn-act">
+        {pressable && (
+          <button
+            type="button"
+            className={lead && open !== true ? "prop-btn cn-lead" : "prop-btn"}
+            aria-expanded={open ?? undefined}
+            aria-controls={open === null ? undefined : `cn-row-${row.id}`}
+            onClick={onPress}
+          >
+            {open === true
+              ? t("panel.close")
+              : row.broken
+                ? t("panel.fix")
+                : row.held
+                  ? t("panel.settings")
+                  : t("panel.connect")}
+            <span className="sr-only"> {row.label}</span>
+          </button>
+        )}
+      </td>
+    </tr>
   );
 }
 
@@ -916,33 +993,10 @@ const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
   tiktok: "tiktok_publish",
 };
 
-/** Where the person is taken on the last part: one permission's card, or everything not given yet. */
-type GoTo = { card: WriteCardId; open: boolean } | "all";
-
-/** Instagram, Facebook or TikTok in the list; its button opens the connection that holds it. */
-function SocialPlatformRow({ row, onOpen }: { row: SocialRow; onOpen: () => void }) {
-  const { t } = useCn();
-  return (
-    <tr>
-      <th scope="row" className="cn-name">
-        {row.label}
-        <span className="cn-gives">
-          {t(row.reads ? "panel.social.postsAndReads" : "panel.social.posts")}
-        </span>
-      </th>
-      <td className="cn-last">
-        {row.available ? <Standing status={row.status} /> : t("tiktok.notSetUpYet")}
-      </td>
-      <td className="cn-act">
-        {row.available && (
-          <button type="button" className="prop-btn" onClick={onOpen}>
-            {row.status !== null ? t("panel.settings") : t("panel.connect")}
-            <span className="sr-only"> {row.label}</span>
-          </button>
-        )}
-      </td>
-    </tr>
-  );
+/** Where the person is taken on the last part: one permission's card. */
+interface GoTo {
+  card: WriteCardId;
+  open: boolean;
 }
 
 export function ConnectionsScreen() {
@@ -974,6 +1028,8 @@ export function ConnectionsScreen() {
     const part = tabFromSearch(window.location.search);
     if (part !== null) setTab(part);
     setAsked(cardFromSearch(window.location.search));
+    // Back from Google's sign-in: its card opens, and says how it went.
+    setOpen(googleDataCardIn(window.location.search));
   }, []);
   // P4-15: campaign email, its own consent.
   const [email, setEmail] = useState<EmailView | null>(null);
@@ -985,17 +1041,12 @@ export function ConnectionsScreen() {
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
   // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
   const [page, setPage] = useState<{ page: boolean; instagram: boolean } | null>(null);
-  // TASKS-TEDI 92: the permission whose button was pressed in the list, or "all" for the rest of them.
+  // TASKS-TEDI 92: the permission whose button was pressed in the list, and whether its form opens with it.
   const [goTo, setGoTo] = useState<GoTo | null>(null);
   useEffect(() => {
     // Once its part is on screen: a hidden section can't be scrolled to.
     if (goTo === null || tab !== "write") return;
-    if (goTo === "all") {
-      const first =
-        document.getElementById("cn-write-rest") ?? document.getElementById("cn-write-start");
-      first?.scrollIntoView({ block: "start" });
-      first?.focus({ preventScroll: true });
-    } else showCard(goTo);
+    showCard(goTo);
     setGoTo(null);
   }, [goTo, tab]);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
@@ -1017,6 +1068,8 @@ export function ConnectionsScreen() {
   /** The row whose form opens at a step: its old key was just taken out. */
   const [renewed, setRenewed] = useState<{ row: string; step: FixStep | null } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  /** The one of Google's two that didn't connect in the last sign-in. */
+  const [googleFailed, setGoogleFailed] = useState<GoogleDataFailed | null>(null);
 
   const loadExec = useCallback(async () => {
     try {
@@ -1174,7 +1227,11 @@ export function ConnectionsScreen() {
    * The first read starts by itself once a source is connected, and ends with
    * what ScaleX can do now.
    */
-  const syncNow = async (c: Connection, from: ReadState["from"], first = false) => {
+  const syncNow = async (
+    c: Pick<Connection, "id" | "label" | "provider">,
+    from: ReadState["from"],
+    first = false,
+  ) => {
     const say = (text: string) =>
       from === "row" ? setRowNote({ id: c.id, text }) : setNotice(text);
     setBusy(c.id);
@@ -1224,6 +1281,16 @@ export function ConnectionsScreen() {
       setProgress(null);
     }
   };
+
+  // Back from a one-button sign-in: the first read starts, or its card opens and says why not.
+  const cameBack = useOneButtonReturn(state === "ready" && execDone, (back) => {
+    const made = live.find((c) => c.provider === back.platform);
+    if (made === undefined) setOpen(back.platform);
+    else if (back.kind === "connected") {
+      setConnected(made.provider);
+      void syncNow(made, "top", true);
+    } else setNotice(oneButtonSaid(t, back, made.label));
+  });
 
   const disconnectOne = async (c: Connection) => {
     setRaisedNow([]);
@@ -1285,21 +1352,6 @@ export function ConnectionsScreen() {
   const past = view.connections.filter((c) => c.status === "disconnected");
   const now = Date.now();
 
-  // Every offered source, with its live connection when there is one;
-  // a live connection to a source no longer offered still gets its row.
-  const rows: PanelRow[] = view.providers.map((p) => ({
-    id: p.id,
-    label: p.label,
-    gives: givesText(t, p.id, p.guide, locale),
-    provider: p,
-    connection: live.find((c) => c.provider === p.id) ?? null,
-  }));
-  for (const c of live) {
-    if (!rows.some((r) => r.id === c.provider)) {
-      rows.push({ id: c.provider, label: c.label, gives: "", provider: null, connection: c });
-    }
-  }
-
   // The write side's names in the reader's words (English keeps the server's).
   const writes =
     exec === null
@@ -1327,11 +1379,94 @@ export function ConnectionsScreen() {
         ? null
         : { configured: tiktok.configured, status: tiktok.connection?.status ?? null },
   });
+  // One list: what a key reads, what a permission holds, and which it is worth starting with.
+  const source = (
+    id: string,
+    label: string,
+    provider: ProviderOption | null,
+    connection: Connection | null,
+  ): ListRow => ({
+    id,
+    label,
+    gives: t.has(`panel.gives.${id}`)
+      ? t(`panel.gives.${id}`)
+      : provider === null
+        ? ""
+        : givesText(t, id, provider.guide, locale),
+    held: connection !== null,
+    broken: connection !== null && needsFixing(connection.status, connection.last_error),
+    available: connection !== null || canConnect(id, provider?.one_button != null),
+    at: connection?.last_sync_at == null ? null : lastRead(connection.last_sync_at, now, locale),
+    source: { provider, connection },
+    card: null,
+  });
+  const signIn = (
+    card: "google_business_reviews" | "google_ads" | "tiktok_ads",
+    /** The platform's own name, the same in every language. */
+    label: string,
+    on: { status: Connection["status"]; last_error: string | null } | null,
+    read: string | null,
+  ): ListRow => ({
+    id: card,
+    label,
+    gives: t(`panel.gives.${card}`),
+    held: on !== null,
+    broken: on !== null && needsFixing(on.status, on.last_error),
+    available: true,
+    at: read === null ? null : lastRead(read, now, locale),
+    source: null,
+    card,
+  });
+  const rows: ListRow[] = [
+    ...view.providers.map((p) =>
+      source(p.id, p.label, p, live.find((c) => c.provider === p.id) ?? null),
+    ),
+    // A live connection to a source no longer offered still gets its row.
+    ...live
+      .filter((c) => !view.providers.some((p) => p.id === c.provider))
+      .map((c) => source(c.provider, c.label, null, c)),
+    ...social.map((s): ListRow => {
+      const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
+      return {
+        id: s.id,
+        label: s.label,
+        gives: !s.available
+          ? t("panel.tiktok.soon")
+          : s.id === "tiktok" && tiktok?.audited === false
+            ? joinSentences([sentence(posts, locale), t("panel.tiktok.private")], locale)
+            : posts,
+        held: s.status !== null,
+        broken: s.status !== null && needsFixing(s.status, null),
+        available: s.available,
+        at: null,
+        source: null,
+        card: SOCIAL_CARD[s.via],
+      };
+    }),
+    // Google's and TikTok's own sign-ins, where this server has them.
+    ...(google !== null && (google.configured || google.connection !== null)
+      ? [
+          signIn(
+            "google_business_reviews",
+            "Google Business Profile",
+            google.connection,
+            google.last_read?.at ?? null,
+          ),
+        ]
+      : []),
+    ...(gads !== null && (gads.configured || gads.connection !== null)
+      ? [signIn("google_ads", "Google Ads", gads.connection, gads.last_read?.at ?? null)]
+      : []),
+    ...(ttads !== null && (ttads.configured || ttads.connection !== null)
+      ? [signIn("tiktok_ads", "TikTok Ads", ttads.connection, ttads.last_read)]
+      : []),
+  ];
+  const parts = listParts(rows, view.first ?? []);
+  const lead = parts.connected.find((r) => r.broken) ?? parts.start[0] ?? null;
   const show = (where: GoTo) => {
     setTab("write");
     setGoTo(where);
-    setRestOpen(where === "all");
-    if (where === "all") return;
+    setRestOpen(false);
     setAsked(where.card);
     setKept(new Set());
   };
@@ -1409,7 +1544,17 @@ export function ConnectionsScreen() {
   );
   // One list, so a card that moves within it keeps what it says and what was typed.
   const writeList: ReactNode[] = [
-    <h2 key="given" className="cn-group-title" id="cn-write-start" tabIndex={-1}>
+    // Nothing given yet needs no line of its own over what could be: it is only said.
+    <h2
+      key="given"
+      className={
+        places.given.length === 0 && places.next.length > 0 && exec !== null
+          ? "sr-only"
+          : "cn-group-title"
+      }
+      id="cn-write-start"
+      tabIndex={-1}
+    >
       {places.given.length > 0
         ? t("write.given")
         : t(exec === null ? "headline.writesUnknown" : "write.none")}
@@ -1525,10 +1670,8 @@ export function ConnectionsScreen() {
               <h2 className="cs-title" id="cn-panel-title">
                 {t("panel.platforms")}
               </h2>
-              <button type="button" className="prop-btn" onClick={() => show("all")}>
-                {t("panel.connectAnother")}
-              </button>
             </header>
+            <OwnPages place="connections" />
             <div className="cn-table-wrap">
               <table className="rt cn-table">
                 <thead className="sr-only">
@@ -1538,84 +1681,46 @@ export function ConnectionsScreen() {
                     <th scope="col">{t("panel.action")}</th>
                   </tr>
                 </thead>
-                {(["connected", "open"] as const).map((group) => {
-                  // Two lists: what is connected, those to be put right first, and what isn't yet.
-                  const on = group === "connected";
-                  const all = PLATFORM_GROUPS.flatMap((g) => inGroup(rows, g)).filter(
-                    (r) => (r.connection !== null) === on,
-                  );
-                  const broken = (r: PanelRow) =>
-                    r.connection !== null &&
-                    needsFixing(r.connection.status, r.connection.last_error);
-                  const listed = [...all.filter(broken), ...all.filter((r) => !broken(r))];
-                  const posting = social.filter((x) => (x.status !== null) === on);
-                  if (listed.length + posting.length === 0) return null;
+                {(["connected", "start", "more"] as const).map((part) => {
+                  const listed = parts[part];
+                  if (listed.length === 0) return null;
                   return (
-                    <tbody key={group} className={on ? "cn-on" : "cn-off"}>
+                    <tbody key={part} className={part === "connected" ? "cn-on" : "cn-off"}>
                       <tr className="cn-group">
                         <th colSpan={3} scope="rowgroup">
-                          {t(`group.${group}`)}
+                          {t(part === "connected" ? "group.connected" : `panel.${part}`)}
                         </th>
                       </tr>
-                      {posting.map((s) => (
-                        <SocialPlatformRow
-                          key={s.id}
-                          row={s}
-                          onOpen={() => show({ card: SOCIAL_CARD[s.via], open: s.status === null })}
-                        />
-                      ))}
                       {listed.map((r) => {
-                        const c = r.connection;
-                        const isOpen = open === r.id;
-                        const canConnect = c === null && r.provider !== null;
+                        const { card } = r;
+                        const c = r.source?.connection ?? null;
+                        const provider = r.source?.provider ?? null;
+                        const isOpen = r.source !== null && open === r.id;
                         const panelId = `cn-row-${r.id}`;
                         return (
                           <Fragment key={r.id}>
-                            <tr id={`cn-src-${r.id}`} className={isOpen ? "on" : undefined}>
-                              <th scope="row" className="cn-name">
-                                {r.label}
-                                {r.gives !== "" && <span className="cn-gives">{r.gives}</span>}
-                              </th>
-                              <td className="cn-last">
-                                <Standing
-                                  status={c?.status ?? null}
-                                  error={c?.last_error ?? null}
-                                  at={
-                                    c === null ? undefined : lastRead(c.last_sync_at, now, locale)
-                                  }
-                                />
-                              </td>
-                              <td className="cn-act">
-                                {(c !== null || canConnect) && (
-                                  <button
-                                    type="button"
-                                    className="prop-btn"
-                                    aria-expanded={isOpen}
-                                    aria-controls={panelId}
-                                    onClick={() => {
-                                      setOpen(isOpen ? null : r.id);
-                                      setConfirming(null);
-                                      setRenewing(null);
-                                      setRenewed(null);
-                                    }}
-                                  >
-                                    {isOpen
-                                      ? t("panel.close")
-                                      : c !== null
-                                        ? t("panel.settings")
-                                        : t("panel.connect")}
-                                    <span className="sr-only"> {r.label}</span>
-                                  </button>
-                                )}
-                              </td>
-                            </tr>
+                            <PlatformRow
+                              row={r}
+                              lead={r === lead}
+                              open={r.source === null ? null : isOpen}
+                              onPress={() => {
+                                if (card !== null) {
+                                  show({ card, open: !r.held || r.broken });
+                                  return;
+                                }
+                                setOpen(isOpen ? null : r.id);
+                                setConfirming(null);
+                                setRenewing(null);
+                                setRenewed(null);
+                              }}
+                            />
                             {isOpen && (
                               <tr className="cn-open" id={panelId}>
                                 <td colSpan={3}>
                                   {c !== null ? (
                                     <SourceSettings
                                       connection={c}
-                                      provider={r.provider}
+                                      provider={provider}
                                       busy={busy === c.id}
                                       confirming={confirming === c.id}
                                       progress={
@@ -1646,9 +1751,9 @@ export function ConnectionsScreen() {
                                       }}
                                       onDisconnect={() => void disconnectOne(c)}
                                     />
-                                  ) : r.provider !== null ? (
+                                  ) : provider !== null ? (
                                     <ConnectPanel
-                                      provider={r.provider}
+                                      provider={provider}
                                       onStart={() => setRaisedNow([])}
                                       start={renewed?.row === r.id ? renewed.step : null}
                                       onConnected={async (made) => {
@@ -1661,6 +1766,25 @@ export function ConnectionsScreen() {
                                         await load();
                                         setConnected(r.id);
                                         if (made !== null) void syncNow(made, "top", true);
+                                      }}
+                                      cameBack={cameBack}
+                                      googleFailed={
+                                        googleFailed?.provider === r.id ? googleFailed : null
+                                      }
+                                      onGoogle={async (made, failed) => {
+                                        // The one that didn't connect stays open, with why.
+                                        setGoogleFailed(failed);
+                                        setOpen(failed?.provider ?? null);
+                                        setRenewed(null);
+                                        document
+                                          .querySelector(".cn-screen")
+                                          ?.scrollIntoView({ block: "start" });
+                                        await load();
+                                        setConnected(made[0]?.provider ?? null);
+                                        // One after the other: each says how its first read went.
+                                        void (async () => {
+                                          for (const c of made) await syncNow(c, "top", true);
+                                        })();
                                       }}
                                     />
                                   ) : null}

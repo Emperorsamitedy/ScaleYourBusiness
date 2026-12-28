@@ -50,9 +50,21 @@ export const POINTS: Readonly<Record<ConnectId, Readonly<Partial<Record<FixPoint
   tiktok_ads: { sign_in: "sign_in", permissions: "allow" },
   google_ads: { sign_in: "sign_in", permissions: "allow" },
   google_business_reviews: { sign_in: "sign_in", permissions: "allow" },
-  "own_app.meta_publish": { reader: "s4", copy_key: "s5", number: "s6" },
-  "own_app.meta_ads": { reader: "s4", copy_key: "s5", number: "s6" },
-  "own_app.shopify_write": { permissions: "s2", install: "s3", copy_key: "s4" },
+  "own_app.meta_publish": {
+    start: "s0",
+    reader: "s4",
+    permissions: "s5",
+    copy_key: "s5",
+    number: "s6",
+  },
+  "own_app.meta_ads": {
+    start: "s0",
+    reader: "s4",
+    permissions: "s5",
+    copy_key: "s5",
+    number: "s6",
+  },
+  "own_app.shopify_write": { start: "s0", permissions: "s2", install: "s3", copy_key: "s4" },
 };
 
 export interface FixStep {

@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { LOCALES, type AppLocale } from "../../lib/i18n/locales";
+import { GUARANTEE } from "../../lib/billing/guarantee";
 import { V2, mugLeaves_minor, salesToCover } from "../../lib/marketing/landing-v2";
 import type { ShownRate } from "../../lib/fx/shown";
 import { LandingV2 } from "./LandingV2";
@@ -122,5 +123,90 @@ describe("the tour before its motion", () => {
     const digits = String(salesToCover(V2.ad.spent_minor, mugLeaves_minor())).length;
     const room = Number(rule(".lx .cover-n").match(/min-width: calc\((\d)ch/)?.[1] ?? 0);
     expect(room).toBeGreaterThanOrEqual(digits);
+  });
+});
+
+describe("the page's own promises (TASKS-TEDI 132, 133, 135)", () => {
+  const css = readFileSync("app/landing-v2.css", "utf8");
+
+  it.each(LOCALES)("answers for a business too small and one too big, in %s", (l) => {
+    const t = catalogue(l).landingV2.s9;
+    const html = words(page(l));
+    for (const key of ["sizeQ", "sizeA", "bigQ", "bigA"]) {
+      expect(html, key).toContain(t[key].replace(/\s+/g, " "));
+    }
+    // Two short sentences, and no figure typed in.
+    expect(t.bigA.match(/[.。]/g)).toHaveLength(2);
+    expect(t.bigA).not.toMatch(/\d/);
+  });
+
+  it("never says that ScaleX runs a business's ads or posts by itself", () => {
+    const t = catalogue("en").landingV2;
+    for (const said of [t.hero.lede, t.s6.what.act]) {
+      expect(said).not.toMatch(/\bruns?\b|\bposts for you\b|\bpublishes\b/i);
+      expect(said).toMatch(/prepares/i);
+    }
+  });
+
+  it.each(LOCALES)("states the guarantee with the condition it is computed by, in %s", (l) => {
+    expect(V2.guaranteeTimes * 10_000).toBe(GUARANTEE.threshold_bp);
+    expect(V2.guaranteeMin).toBe(GUARANTEE.min_closed_plans);
+    const said = catalogue(l).landingV2.s6.what.autonomous;
+    expect(said).toContain("{times}");
+    expect(said).toContain("{min}");
+    expect(words(page(l))).toContain(
+      said.replace("{times}", String(V2.guaranteeTimes)).replace("{min}", String(V2.guaranteeMin)),
+    );
+  });
+
+  it("promises no check that the product does not make, and no undo that may not exist", () => {
+    const t = catalogue("en").landingV2;
+    // Nothing in the product turns a business away for being small; the free check is what comes before paying.
+    expect(t.s9.sizeA).not.toMatch(/it tells you/i);
+    expect(t.s9.sizeA).toMatch(/free check/i);
+    expect(t.s4.lede).toMatch(/whether it can be undone/);
+    // The owner asks and a person at ScaleX completes it (app/api/business/erasure).
+    expect(t.s9.eraseA).toMatch(/ask us to erase/);
+  });
+
+  it("keeps a phone's header closed over what scrolls under it, and its touch targets tall enough", () => {
+    const phone = css.slice(css.indexOf("@media (max-width: 900px)"));
+    expect(phone).toMatch(/\.lx \.hd \{\s*background: var\(--ink-0\);/);
+    expect(css).toMatch(/\.lx \.faq summary \{\s*padding: 18px 0;/);
+    expect(css).toMatch(/\.lx \.ck select \{\s*min-height: 44px;/);
+  });
+
+  it("breaks a Chinese heading between its phrases, never inside a word", () => {
+    expect(css).toMatch(/\.lx :is\(h1, h2\):lang\(zh\) \{\s*word-break: keep-all;/);
+    // … so every phrase has to fit on a line of the narrowest phone by itself.
+    const t = catalogue("zh-Hans").landingV2;
+    const titles = Object.keys(t).flatMap((k) => (/^s\d$/.test(k) ? t[k].title : []));
+    for (const title of [t.hero.titleA, ...titles]) {
+      for (const phrase of title.split(/<\/?em>|\u200B|(?<=[，。])/)) {
+        expect(phrase.replace(/\{\w+\}/g, "3").length, phrase).toBeLessThanOrEqual(8);
+      }
+    }
+  });
+
+  it("links every part it names to a part that is there", () => {
+    const html = page("en");
+    const parts = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(parts.length).toBeGreaterThan(0);
+    for (const id of parts) expect(html).toContain(`id="${id}"`);
+    expect(html).not.toContain('id="nowhere"');
+  });
+
+  it("holds both states of the leak in one place, the second not yet shown", () => {
+    const html = page("en");
+    expect(html).toMatch(/class="flag alarm" data-m="leakOn"/);
+    expect(html).toMatch(/class="flag ok off" data-m="leakOff"/);
+    expect(css).toMatch(/\.lx \.hold\.fade > \.off \{\s*opacity: 0;/);
+  });
+
+  it("asks for the first scene's picture only; the others wait until they are near", () => {
+    const html = page("en");
+    const asked = [...html.matchAll(/ src="(\/landing-v2\/[^"]+\.jpg)"/g)].map((m) => m[1]);
+    expect(asked).toEqual(["/landing-v2/g0.jpg"]);
+    expect([...html.matchAll(/data-src="\/landing-v2\/g\d(-2x)?\.jpg"/g)]).toHaveLength(8);
   });
 });

@@ -1,6 +1,6 @@
 /* The connection guides: numbered steps, each with a small moving picture of
-   where to press (TASKS-MARKETING G-1), and the walk that shows one screen at a
-   time (G-4). components/connections/guide/*.
+   where to press (TASKS-MARKETING G-1), and the walk that shows one picture at
+   a time (G-4, task 115). components/connections/guide/*.
    Every rule outside the keyframes is the clip's last frame, so a finished clip,
    and a still one under reduced motion, show the target ringed and the work done. */
 
@@ -45,67 +45,358 @@
   }
 }
 
-/* ---------- the walk: one screen at a time ---------- */
+/* ---------- the walk: one picture at a time (task 115) ---------- */
 .gw {
   display: grid;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 880px;
   color: var(--sheet-ink);
   font-size: 14px;
+  /* Brought into view, it stands clear of the bar at the top. */
+  scroll-margin-top: calc(var(--sx-top, 0px) + 20px);
 }
-.gw-main {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-.gw-main > *,
 .gw p {
   min-width: 0;
+  margin: 0;
   overflow-wrap: anywhere;
 }
-.gw p {
-  margin: 0;
-}
-.gw :is(button, select, summary, a):focus-visible {
+.gw :is(button, select, summary, a):focus-visible,
+.gl :is(button, .gl-room):focus-visible {
   outline: 2px solid var(--sheet-ink);
   outline-offset: 2px;
 }
+
+/* ---------- the numbers ---------- */
+.gw-steps ol {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.gw-steps ol::-webkit-scrollbar,
+.gv::-webkit-scrollbar {
+  display: none;
+}
+.gw-steps li {
+  flex: 1 0 44px;
+}
+/* The numbers stand at the foot of their targets: the room over them is there already. */
+.cn-steps-box .gw-steps {
+  margin-top: -14px;
+}
+.gw-steps button {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 3px solid var(--rule-soft);
+  background: none;
+  color: var(--sheet-ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.gw-steps button:focus-visible {
+  outline-offset: -2px;
+}
+.gw-steps button:hover {
+  color: var(--sheet-ink);
+}
+.gw-steps [data-done] button {
+  border-bottom-color: var(--ok);
+  color: var(--ok);
+}
+.gw-steps button[aria-current="step"] {
+  border-bottom-color: var(--sheet-ink);
+  color: var(--sheet-ink);
+  font-weight: 650;
+}
+
+/* ---------- the strip of pictures ---------- */
+.gv {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--r-ctl, 0);
+  background: var(--inset);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+/* The frame keeps its shape whatever is in it, so nothing below it moves.
+   Its two shapes are WIDE and NARROW in guide/shots.ts. */
+.gv-slide {
+  position: relative;
+  container-type: inline-size;
+  flex: 0 0 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* At the box the box stands in the picture's place. */
+.gw[data-box] .gv {
+  display: none;
+}
+.gv-drawn {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px 24px 34px;
+}
+.gv-drawn > .gc {
+  max-width: 600px;
+  font-size: 15px;
+}
+.gv-drawn .gc-title {
+  font-size: 17px;
+}
+.gv-drawn .gc-page {
+  align-content: start;
+  gap: 14px;
+  min-height: 240px;
+  padding: 20px 20px 26px;
+}
+.gv-tag {
+  color: var(--sheet-ink-2);
+  font-size: 12px;
+}
+.gv-drawn > .gv-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+}
+.gv-words {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  padding: 24px 12%;
+  color: var(--sheet-ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- a real picture and its ring ---------- */
+.gs {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gs:focus-visible {
+  outline-offset: -3px !important;
+}
+.gs-sheet {
+  position: absolute;
+  top: calc(var(--wt) * 100cqw);
+  left: calc(var(--wl) * 100cqw);
+  display: block;
+  width: calc(var(--ww) * 100cqw);
+}
+.gs-sheet > img,
+.gl-sheet > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.gs-mark {
+  position: absolute;
+  top: max(3px, calc(var(--y) - 6px));
+  right: max(3px, calc(var(--r) - 6px));
+  bottom: max(3px, calc(var(--b) - 6px));
+  left: max(3px, calc(var(--x) - 6px));
+  border: 3px solid var(--accent);
+  border-radius: 8px;
+  /* A line of paper either side, so it stands out on a dark page too. */
+  outline: 1px solid var(--paper);
+  box-shadow: inset 0 0 0 1px var(--paper);
+  pointer-events: none;
+}
+.gs-n {
+  position: absolute;
+  top: -13px;
+  left: -13px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  background: var(--ok);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+}
+.gs-larger {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+/* Where a place to press lies under it, it stands at the top instead. */
+.gs[data-wide="top"] > .gs-larger {
+  top: 10px;
+  bottom: auto;
+}
+@container (max-width: 559.98px) {
+  .gs[data-narrow="top"] > .gs-larger {
+    top: 10px;
+    bottom: auto;
+  }
+  .gs[data-narrow="bottom"] > .gs-larger {
+    top: auto;
+    bottom: 10px;
+  }
+}
+.gs:hover > .gs-larger {
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gv-slide:not([inert]) .gs-mark {
+    animation: gs-mark 0.32s var(--ease-out) 0.18s backwards;
+  }
+}
+@keyframes gs-mark {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* ---------- the picture opened large ---------- */
+.gl {
+  width: min(96vw, var(--w));
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-card, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.gl::backdrop {
+  background: rgb(14 26 19 / 0.78);
+}
+.gl-in {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: 94dvh;
+}
+.gl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 6px 6px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.gl-head p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.gl-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink);
+  cursor: pointer;
+}
+.gl-room {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.gl-room:focus-visible {
+  outline-offset: -3px !important;
+}
+/* On a phone it is wider than the screen, and moved with a finger. */
+.gl-sheet {
+  position: relative;
+  width: max(100%, min(var(--w), 900px));
+}
+
+/* ---------- under the picture ---------- */
+.gw-under {
+  display: grid;
+  gap: 14px;
+}
+.gw-say {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  max-width: var(--measure);
+}
 .gw-title {
   margin: 0;
-  /* Brought back into view, it stands clear of the bar at the top. */
-  scroll-margin-top: 96px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 /* It takes the keyboard's place when a button goes, but it is nothing to press. */
 .gw-title:focus {
   outline: none;
 }
-.gw-at {
-  display: block;
-  color: var(--sheet-ink-2);
-  font-size: 13px;
-  font-weight: 400;
-}
-.gw-lines {
-  display: grid;
-  gap: 2px;
-  max-width: var(--measure);
-  margin: 10px 0 0;
-}
-.gw-lines dt {
-  color: var(--sheet-ink-2);
-  font-size: 13px;
-}
-.gw-lines dd {
-  min-width: 0;
-  margin: 0 0 8px;
-}
-.gw-lines dd:last-child {
-  margin-bottom: 0;
-}
 .gw-do {
-  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.gw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* A thumb's height everywhere: the app's own rule makes a button in a card's row lower. */
+.gw-nav :is(button, a) {
+  min-width: 92px;
+  min-height: 44px !important;
+}
+.gw-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.gw-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 24px;
 }
 .gw-device {
   display: flex;
@@ -128,39 +419,15 @@
   /* Smaller, and an iPhone zooms the page when it opens. */
   font-size: 16px;
 }
-.gw-picture {
-  max-width: 600px;
-}
-.gw-picture:empty {
-  display: none;
-}
-.gw-picture > .gc {
-  font-size: 15px;
-}
-.gw-picture .gc-title {
-  font-size: 17px;
-}
-.gw-picture .gc-page {
-  align-content: start;
-  gap: 14px;
-  min-height: 260px;
-  padding: 20px 20px 26px;
-}
-.gw-nav {
-  display: flex;
-  gap: 12px;
-  max-width: 600px;
-}
-.gw-nav .next {
-  margin-left: auto;
-}
-/* A thumb's height everywhere: the app's own rule makes a button in a card's row lower. */
-.gw-nav button {
-  min-width: 96px;
-  min-height: 44px !important;
-}
 
 /* ---------- when it looks different ---------- */
+.gw-other {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.gw-other[open] {
+  flex-basis: 100%;
+}
 .gw-other > summary {
   display: inline-flex;
   align-items: center;
@@ -194,77 +461,118 @@
 .gw-sign {
   font-weight: 600;
 }
-.gw-other .gc {
+.gw-way {
+  display: grid;
+  gap: 4px;
   max-width: 420px;
   margin-top: 8px;
 }
 
-/* ---------- the whole list ---------- */
-.gw-all {
-  min-width: 0;
-}
-.gw-all button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 0;
-  background: none;
-  color: var(--sheet-ink-2);
-  font: inherit;
-  line-height: 1.4;
-  text-align: left;
-  cursor: pointer;
-}
-.gw-all button > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.gw-all button:hover {
-  color: var(--sheet-ink);
-}
-.gw-all button[aria-current="step"] {
-  background: var(--inset);
-  color: var(--sheet-ink);
-  font-weight: 600;
-}
-.gw-all button > .gw-n {
-  flex: none;
-  min-width: 2ch;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-.gw-all ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.gw-all .gw-all-open {
-  width: auto;
-  padding: 6px 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@container (max-width: 759.98px) {
-  .gw-all ol[data-open="false"] {
-    display: none;
+/* A phone, or a narrow column: a square frame, and buttons a thumb finds. */
+@container (max-width: 559.98px) {
+  .gv-slide {
+    aspect-ratio: 1;
+  }
+  .gs-sheet {
+    top: calc(var(--nt) * 100cqw);
+    left: calc(var(--nl) * 100cqw);
+    width: calc(var(--nw) * 100cqw);
+  }
+  .gv-drawn {
+    padding: 8px 8px 28px;
+  }
+  .gv-drawn > .gc {
+    font-size: 13px;
+  }
+  .gv-drawn .gc-title {
+    font-size: 14px;
+  }
+  .gv-drawn .gc-page {
+    gap: 9px;
+    min-height: 200px;
+    padding: 12px 14px 16px;
+  }
+  .gv-drawn > .gv-tag {
+    bottom: 5px;
+  }
+  /* Room for two lines, so the buttons keep their place under most steps. */
+  .gw-say {
+    min-height: 68px;
+  }
+  .gw-nav > * {
+    flex: 1 1 0;
+  }
+  .gw-nav > .gw-open {
+    flex-basis: 100%;
   }
 }
-@container (min-width: 760px) {
-  .gw {
-    grid-template-columns: minmax(0, 1fr) 230px;
-    gap: 36px;
+@container (min-width: 560px) {
+  .gw-under {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
     align-items: start;
   }
-  .gw-all .gw-all-open {
-    display: none;
+  .gw-nav {
+    justify-content: flex-end;
   }
-  .gw-all {
-    padding-left: 14px;
-    border-left: 1px solid var(--rule-soft);
+  .gw-nav > .gw-open {
+    order: 1;
   }
+  .gw-nav > .gw-done {
+    order: 2;
+  }
+}
+
+/* ---------- the box beside the walk (ConnectSteps.tsx, WithSteps) ---------- */
+/* While the steps are open the picture has the room, and what to have ready was
+   read before; the box stands beside it only where both have enough, and under
+   it elsewhere. */
+.cn-with[data-steps="open"] :is(.cn-ready, .cn-with-steps > .cn-note) {
+  display: none;
+}
+@container (max-width: 919.98px) {
+  .cn-with[data-steps="open"] .cn-with-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cn-with[data-steps="open"] .cn-with-box {
+    position: static;
+  }
+}
+.cn-with[data-at-box] .cn-with-in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.cn-with[data-at-box] .cn-with-box {
+  position: static;
+  max-width: 560px;
+}
+/* This is ScaleX's own form: Lex looks at the platforms' pages. */
+.cn-with[data-at-box] :is(.lxs, .lxs-ask) {
+  display: none;
+}
+/* "Back" beside the words, so the form comes right after them. */
+.gw[data-box]:not(:has(.gw-done)) .gw-under {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+.gw[data-box] .gw-say {
+  min-height: 0;
+}
+/* The field it goes in, ringed as the place to press is in a picture. */
+.cn-with[data-at-box] .cn-with-box :is(input, textarea):focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cn-key-note.right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-weight: 600;
+}
+.cn-key-note.right > svg {
+  flex: none;
 }
 
 /* ---------- the window ---------- */

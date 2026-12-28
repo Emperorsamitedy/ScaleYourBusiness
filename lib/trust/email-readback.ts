@@ -330,7 +330,7 @@ export interface EmailCampaignOutcome extends EmailJudgement {
 /** Pure: which scenario a campaign proposal is judged against. */
 export function campaignKind(action: unknown): EmailCampaignKind {
   const segment = (action as { detail?: { segment?: unknown } } | null)?.detail?.segment;
-  return segment === "vip" ? "vip" : "winback";
+  return segment === "vip" || segment === "today:thanks" ? "vip" : "winback";
 }
 
 /** Judge one sent campaign from its send rows, its comparison group and the latest exports. */

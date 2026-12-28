@@ -193,6 +193,82 @@ MISSING.
      `TIKTOK_ADS_REDIRECT_URI`. Then connect from `/connections`. Reading
      starts with the next connector-sync cron; changes stay off with
      `SESSION_D_REAL_WRITES` (see Leave off). Facts: `specs/tiktok-ads-api-v1.md`.
+- One-button connecting (read-only; TASKS-TEDI 120, facts in
+  `specs/one-button-connect-v1.md`). Each platform stands on its own; until its
+  settings are there, its card keeps the guided way with a key. All of them need
+  `APP_URL` to be ScaleX's https address. `/ops` shows which are on.
+  - **WooCommerce**: nothing to set or register. It is on wherever `APP_URL` is
+    https.
+  - **Square**: `SQUARE_APP_ID`, `SQUARE_APP_SECRET`. Owner steps:
+    1. Sign in at developer.squareup.com/apps, press **+**, name the
+       application ScaleX.
+    2. Open it, switch to **Production** at the top, choose **OAuth**.
+    3. Set the **Production Redirect URL** to
+       `<APP_URL>/api/connections/square/callback`, byte for byte, and save.
+    4. Copy the **Production Application ID** and **Production Application
+       Secret** from the same page into the two settings, then redeploy.
+
+    To try it first, use the Sandbox tab's pair (its id starts with
+    `sandbox-`) on a test deployment: ScaleX then goes to Square's sandbox.
+
+  - **Stripe**: `STRIPE_APP_CLIENT_ID`, `STRIPE_APP_KEY`, and
+    `STRIPE_APP_INSTALL_URL` for the test link only. Not `STRIPE_SECRET_KEY`,
+    which takes ScaleX's own payments. Owner steps:
+    1. In ScaleX's activated Stripe account, create an app with Stripe's
+       command line tool (`stripe apps create`), and in `stripe-app.json` set
+       `"stripe_api_access_type": "oauth"`, `"distribution_type": "public"`,
+       `"allowed_redirect_uris": ["<APP_URL>/api/connections/stripe/callback"]`
+       and one permission only, `balance_transaction_source_read`, with its
+       purpose. Nothing that ends in `_write`.
+    2. Upload it (`stripe apps upload`). Its name may not contain "Stripe",
+       "app", "free" or "paid".
+    3. Under Developers, API keys, make a restricted key with write on
+       **Connect OAuth** and nothing else: `STRIPE_APP_KEY`. The client id is
+       on the app's page: `STRIPE_APP_CLIENT_ID`.
+    4. Try it: on the app's **External test** tab, invite a tester and put the
+       test link's address (without its parameters) in
+       `STRIPE_APP_INSTALL_URL`, with a test-mode key. If ScaleX says the
+       figures couldn't be read, add `balance_read` to the manifest and upload
+       again.
+    5. Submit it for review (about four business days). Once it is published,
+       remove `STRIPE_APP_INSTALL_URL` and set the live key.
+  - **Shopify**: `SHOPIFY_APP_CLIENT_ID`, `SHOPIFY_APP_CLIENT_SECRET`,
+    `SHOPIFY_APP_INSTALL_URL`. The longest of the four; ask Shopify first.
+    1. Ask Shopify's partner support in writing whether they accept an app that
+       also reads Square, and that is paid for outside Shopify. Their rules
+       speak against both. If the answer is no, stop here: the guided way stays.
+    2. In the Dev Dashboard (dev.shopify.com), create an app. App URL
+       `<APP_URL>/api/connections/shopify/open`; redirect URL
+       `<APP_URL>/api/connections/shopify/callback`; not embedded; legacy
+       install flow on; scopes `read_orders,read_products` and nothing else.
+       Release the version.
+    3. Choose **public** distribution. It can't be changed later.
+    4. Under Settings, Access requests, Protected customer data: ask for
+       customer data without names, addresses, phones or emails.
+    5. Give the app fixed outgoing addresses: Vercel's static IPs, listed under
+       the organization's Network policies. Without it Shopify stops the app
+       from 15 January 2027.
+    6. The three customer-data webhooks have to be built before the review.
+    7. Copy the client ID and secret into the settings, and the listing's
+       address (`https://apps.shopify.com/...`) into `SHOPIFY_APP_INSTALL_URL`.
+       Before the listing exists, a test shop's install link works.
+  - **Google Analytics and Search Console** (one sign-in for both; facts in
+    `specs/google-one-button-v1.md`): `GOOGLE_DATA_ACCESS` (`testing` or
+    `production`), and an OAuth client: `GOOGLE_DATA_CLIENT_ID` and
+    `GOOGLE_DATA_CLIENT_SECRET`, or nothing more to reuse
+    `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`. Owner steps, in the Google Cloud
+    project of that client:
+    1. Under APIs & Services, Library, enable **Google Analytics Admin API**,
+       **Google Analytics Data API** and **Google Search Console API**.
+    2. Under Google Auth Platform, Data Access, add exactly two scopes:
+       `https://www.googleapis.com/auth/analytics.readonly` and
+       `https://www.googleapis.com/auth/webmasters.readonly`.
+    3. Under Clients, open the web client and add the redirect URI
+       `<APP_URL>/api/connections/google-data/callback`.
+    4. To try it: under Audience, add the testers' Google addresses and set
+       `GOOGLE_DATA_ACCESS=testing`. Google ends their access after seven days.
+    5. For everybody: publish the app under Audience, submit it for
+       verification, and once Google approves set `GOOGLE_DATA_ACCESS=production`.
 - Error monitoring: `SENTRY_DSN` and `NEXT_PUBLIC_SENTRY_DSN`.
 - The ops panel: `OPS_KEY`.
 - Phone answering (P6-02): `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and

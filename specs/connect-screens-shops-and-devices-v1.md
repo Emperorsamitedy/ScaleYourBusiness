@@ -323,6 +323,12 @@ The secret shows once. Lost: press **Add Key** again and make another; then **Re
 
 ---
 
+**Seen live, 28 December 2026** (`verified: true`), in a throwaway WordPress with
+WooCommerce at playground.wordpress.net; no key was made. Under **Advanced** the line
+is called **REST API keys**. With no key yet the page has both **Add key** and
+**Create an API key**. The form is titled **Key details**: **Description**, **User**
+(filled in with the one signed in), **Permissions** (stands at **Read**), **Generate API key**.
+
 ## 6. The bank statement file
 
 Needs: the bank's website or app, and a **CSV** file with a **balance after every row**. It is not a connection: ScaleX

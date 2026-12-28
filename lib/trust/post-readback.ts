@@ -159,10 +159,17 @@ const METRIC_FIGURE: Readonly<Record<string, keyof PostFigures>> = {
   "content.shares.daily": "shares",
 };
 
-/** Every measured snapshot of these posts, from the account's Meta publishing connection(s). */
+/** The publishing connection that reads each platform's posts back. */
+export const POST_READER: Readonly<Record<string, string>> = {
+  facebook: "meta_publish",
+  instagram: "meta_publish",
+  tiktok: "tiktok_publish",
+};
+
+/** Every measured snapshot of these posts, from the account's own publishing connection(s). */
 export async function loadPostSnapshots(
   accountId: string,
-  platform: "facebook" | "instagram",
+  platform: "facebook" | "instagram" | "tiktok",
   postIds: readonly string[],
 ): Promise<PostSnapshots> {
   const out: PostSnapshots = new Map();
@@ -173,7 +180,7 @@ export async function loadPostSnapshots(
     .where(
       and(
         eq(connections.account_id, accountId),
-        eq(connections.provider, "meta_publish"),
+        eq(connections.provider, POST_READER[platform]!),
         eq(connections.purpose, "execute"),
       ),
     );

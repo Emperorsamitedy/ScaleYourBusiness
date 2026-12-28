@@ -21,6 +21,7 @@ import { money, multiply, ratioOf, scaleMoney, subtract } from "../core/money";
 import { CHANCE_AT_MOST, callLines, stopBelow } from "./chance";
 import { adsRuledOut, foundAt, kmIn, promisesReturns } from "./plan-words";
 import type {
+  AccountStart,
   Because,
   Choice,
   MarketingPlanBody,
@@ -48,6 +49,8 @@ export const PLAN = {
   /** The pace when the owner's hours are not known. */
   modest_per_week: 2,
   most_per_week: 5,
+  /** An assumption: from this many posts on, a page has something to show behind an ad. */
+  show_posts: 6,
 } as const;
 
 /** The channel types that carry regular pieces, and the most a week each one bears. */
@@ -75,8 +78,13 @@ const TIMES_A_YEAR: Readonly<Record<string, number>> = {
   daily: 365,
 };
 
-/** Shares of the pieces, in tenths. Before the first customers, more of them introduce the business. */
-const JOB_TENTHS: Readonly<Record<"new" | "known", Readonly<Record<PieceJob, number>>>> = {
+/**
+ * Shares of the pieces, in tenths. Before the first customers, more of them introduce the business; a
+ * page with nothing on it yet is filled with things to see and proof before it asks for the sale (M-8).
+ */
+export type PieceMix = "empty" | "new" | "known";
+const JOB_TENTHS: Readonly<Record<PieceMix, Readonly<Record<PieceJob, number>>>> = {
+  empty: { get_noticed: 5, build_trust: 4, ask_for_the_sale: 1 },
   new: { get_noticed: 5, build_trust: 3, ask_for_the_sale: 2 },
   known: { get_noticed: 4, build_trust: 3, ask_for_the_sale: 3 },
 };
@@ -156,6 +164,17 @@ export interface PlanInputs {
   has_sales: boolean | null;
   /** M-6: the last plan's test, once it was read. */
   last: LastTest | null;
+  /** M-8: what is on the business's own pages. Left out: not looked at. */
+  pages?: PagesInput;
+  /** M-8: the start a running plan was drawn up on, which the posts it asked for don't change. */
+  account?: AccountStart | null;
+}
+
+export interface PagesInput {
+  /** Question 8.1e: whether anything is posted for the business. */
+  creates: Known<boolean> | null;
+  /** Posts and videos published through ScaleX and still up. */
+  published: number;
 }
 
 export interface LastTest {
@@ -523,6 +542,38 @@ export function chooseChannels(p: PlanInputs): MarketingPlanBody["channels"] {
   };
 }
 
+/* ── what the pages already hold (M-8) ── */
+
+/** Pure: whether there is something to see on the business's pages, and what says so. Null: not known. */
+export function accountStart(
+  p: Pick<PlanInputs, "pages" | "account" | "posts_now" | "has_sales">,
+): { start: AccountStart | null; because: Because[] } {
+  if (p.account !== undefined) return { start: p.account, because: [] };
+  if (!p.pages) return { start: null, because: [] };
+  const { creates, published } = p.pages;
+  const key = "marketing.content_frequency";
+  if (published >= PLAN.show_posts) {
+    const because: Because = {
+      kind: "measured",
+      key: "content.published",
+      say: "pages_published",
+      values: { posts: published },
+    };
+    return { start: "running", because: [because] };
+  }
+  if (p.posts_now === "never") return { start: "empty", because: [answer(key, "pages_empty")] };
+  if (p.posts_now !== null) return { start: "running", because: [answer(key, "pages_posting")] };
+  if (creates) {
+    return creates.value
+      ? { start: "running", because: [from(creates, "pages_posting")] }
+      : { start: "empty", because: [from(creates, "pages_empty")] };
+  }
+  // No customers yet and nothing said about posts: the page is taken to be new too.
+  return p.has_sales === false
+    ? { start: "empty", because: [answer("revenue.generates_revenue", "pages_new")] }
+    : { start: null, because: [] };
+}
+
 /* ── the money ── */
 
 /** Pure: the return at which an ad earns back what it costs, rounded up so it never flatters. */
@@ -557,6 +608,11 @@ export function workOutMoney(p: PlanInputs, offer: OfferInput | null): Choice<Pl
   }
   if (p.ceiling && p.ceiling.amount_minor <= 0) return stop(answer(limit, "money_limit_none"));
 
+  // M-8: an ad sends people to look. With nothing there to see, that comes first.
+  if (accountStart(p).start === "empty") {
+    return stop(workedOut("content.published", "money_nothing_to_see"));
+  }
+
   const wanted = multiply(profit, PLAN.test_sales);
   const held = p.ceiling !== null && p.ceiling.amount_minor < wanted.amount_minor;
   return {
@@ -577,8 +633,11 @@ export function workOutMoney(p: PlanInputs, offer: OfferInput | null): Choice<Pl
 
 /* ── the pieces' jobs ── */
 
-/** Pure: every piece of the four weeks given one job; the largest remainders take what rounding leaves. */
-export function shareJobs(pieces: number, business: "new" | "known"): Record<PieceJob, number> {
+/**
+ * Pure: every piece of the four weeks given one job; the largest remainders take what rounding leaves.
+ * From three pieces on, no stage of the funnel is left with none.
+ */
+export function shareJobs(pieces: number, business: PieceMix): Record<PieceJob, number> {
   const tenths = JOB_TENTHS[business];
   const jobs = Object.keys(tenths) as PieceJob[];
   const out = Object.fromEntries(
@@ -589,6 +648,10 @@ export function shareJobs(pieces: number, business: "new" | "known"): Record<Pie
     .sort((a, b) => ((pieces * tenths[b]) % 10) - ((pieces * tenths[a]) % 10))
     .slice(0, left)
     .forEach((j) => out[j]++);
+  for (const j of pieces >= jobs.length ? jobs.filter((x) => out[x] === 0) : []) {
+    out[jobs.reduce((a, b) => (out[b] > out[a] ? b : a))]--;
+    out[j]++;
+  }
   return out;
 }
 
@@ -745,6 +808,8 @@ export function choosePlan(p: PlanInputs): MarketingPlanBody {
     PLAN.weeks * ((channels?.value.main.per_week ?? 0) + (channels?.value.second?.per_week ?? 0));
   const area = p.goals.find((g) => `goals.${g.id}.statement` === goal?.value.field_key)?.area;
   const isNew = p.has_sales === false || area === "launch" || area === "first_customers";
+  const { start: account, because: pages } = accountStart(p);
+  const held = spend?.because.some((b) => b.say === "money_nothing_to_see") === true;
   const body = {
     version: 1 as const,
     from: start,
@@ -754,7 +819,16 @@ export function choosePlan(p: PlanInputs): MarketingPlanBody {
     offer,
     channels,
     money: spend,
-    jobs: shareJobs(pieces, isNew ? "new" : "known"),
+    jobs: shareJobs(pieces, account === "empty" ? "empty" : isNew ? "new" : "known"),
+    funnel: {
+      account,
+      ad: held
+        ? ("held" as const)
+        : spend?.value.test_budget
+          ? ("planned" as const)
+          : ("none" as const),
+      because: pages,
+    },
     test: setTest(p, { from: start, to: end, offer, channels, money: spend }),
   };
   return { ...body, missing: missingFor(p, body) };
@@ -783,6 +857,7 @@ export function basisOf(body: MarketingPlanBody): PlanBasis {
     budget: amount(body.money?.value.test_budget),
     ceiling: amount(body.money?.value.ceiling),
     test: body.test?.value.what ?? null,
+    account: body.funnel?.account ?? null,
     second_try: body.test?.value.again ? 1 : null,
   };
 }

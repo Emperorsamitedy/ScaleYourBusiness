@@ -8,12 +8,13 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { chartIn, linksIn } from "../../lib/assistant/guide";
+import { chartIn, linksIn, showsPages } from "../../lib/assistant/guide";
 import type { GuideScreen } from "../../lib/assistant/guide";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { LexFace } from "../brand/LexFace";
 import { Figures, figureAnchor } from "../graphs/Figures";
+import { OwnPages } from "../pages/OwnPages";
 import { useTr } from "../sheet/useTr";
 import { ChangeCard } from "./ChangeCard";
 import type { ChangeCardView, Turn } from "./chat-view";
@@ -93,6 +94,7 @@ export function ChatTurn({
             <Figures keys={[chart]} />
           </div>
         )}
+        {turn.role === "system" && showsPages(turn.text) && <OwnPages place="asked" />}
         {screens.length > 0 && (
           <p className="ak-links">
             {onInterview && screens.some((s) => s.route === "/intake") && (

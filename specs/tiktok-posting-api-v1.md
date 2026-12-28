@@ -104,6 +104,29 @@ The code lives in `lib/execution/providers/tiktok.ts` (the provider),
 | A per-creator cap of roughly 15 posts a day applies to every client | true ("typically around 15") |
 | SYB's screen states it: `TIKTOK_AUDIT_STATUS` unset (anything but `audited`) offers only "Only me" and says why | — |
 
+## Switching it on: the app, its review and its audit (read 2026-12-28)
+
+Read again for "Not available yet" on `/connections` (TASKS-TEDI 119):
+`/doc/getting-started-create-an-app`, `/doc/app-review-guidelines`,
+`/doc/add-a-sandbox`, `/doc/content-posting-api-get-started`,
+`/doc/content-sharing-guidelines`. The owner's steps are in `docs/DEPLOY.md`.
+The row says "Not available yet" only while `TIKTOK_CLIENT_KEY` or
+`TIKTOK_CLIENT_SECRET` is missing on the server; the code needs nothing more.
+
+| Fact | verified |
+| --- | --- |
+| An app is made under Manage apps → Connect an app; an organization is recommended as its owner | true |
+| It needs an icon of 1024 × 1024 px (up to 5 MB), a description, terms and privacy addresses, and the web address when Web is chosen | true |
+| Login Kit and Content Posting API are added under Products; Direct Post is switched on inside the second; `video.publish` needs approval | true |
+| Addresses are verified under URL properties, by domain or by prefix; an app with Content Posting API must verify in any mode | true |
+| The review wants each product and scope explained and one to five demo videos (50 MB each) showing them on the matching domain; an app never approved records them in a Sandbox | true |
+| The website must be fully developed, not only a landing or sign-in page, with working privacy and terms links; the app's name may not include a social network's; an app for private or personal use is refused | true |
+| How long the review takes | false — not stated |
+| A Sandbox takes up to 10 TikTok accounts of one's own, 5 sandboxes an app, and gives no access to public posts through Content Posting API | true |
+| Whether a Sandbox can post privately ("only me") through Content Posting API | false — not stated |
+| The audit is asked for at developers.tiktok.com/application/content-posting-api, whose form asks for expected use | true |
+| Until the audit, every TikTok account that posts must itself be set to private when it posts | true |
+
 ## The UX rules SYB follows (Content Sharing Guidelines)
 
 | Rule | verified | Where |

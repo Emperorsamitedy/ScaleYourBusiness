@@ -243,6 +243,60 @@ export function googleBusinessEnv(): GoogleBusinessEnv | null {
   };
 }
 
+/**
+ * What Google's app for reading Analytics and Search Console is published as
+ * (specs/google-one-button-v1.md): in testing Google ends access after seven
+ * days, and only named test users may sign in.
+ */
+export const GOOGLE_DATA_ACCESS = ["testing", "production"] as const;
+export type GoogleDataAccess = (typeof GOOGLE_DATA_ACCESS)[number];
+
+/** The Google OAuth client an owner connects Analytics and Search Console through (task 120). */
+export interface GoogleDataEnv {
+  client_id: string;
+  client_secret: string;
+  access: GoogleDataAccess;
+  /** GOOGLE_DATA_REDIRECT_URI when set; otherwise derived from APP_URL or the request's origin. */
+  redirect_uri: string | null;
+  app_url: string | null;
+}
+
+/** GOOGLE_DATA_ACCESS as one of Google's two states, or null when unset or unknown. */
+export function googleDataAccess(source: EnvSource = process.env): GoogleDataAccess | null {
+  const raw = source.GOOGLE_DATA_ACCESS?.trim().toLowerCase() ?? "";
+  return GOOGLE_DATA_ACCESS.find((a) => a === raw) ?? null;
+}
+
+/** Its own client when either GOOGLE_DATA_CLIENT_* key is set, otherwise the one sign-in uses. */
+export function googleDataClientSource(source: EnvSource = process.env): "own" | "shared" {
+  return (source.GOOGLE_DATA_CLIENT_ID?.trim() ?? "") !== "" ||
+    (source.GOOGLE_DATA_CLIENT_SECRET?.trim() ?? "") !== ""
+    ? "own"
+    : "shared";
+}
+
+/**
+ * Task 120: the one-button sign-in is offered only with a Google client AND a
+ * stated GOOGLE_DATA_ACCESS, because the client alone doesn't say that its
+ * consent screen carries the two read-only permissions. Null otherwise: the
+ * key file is then the only way in, as it always was.
+ */
+export function googleDataEnv(source: EnvSource = process.env): GoogleDataEnv | null {
+  const own = googleDataClientSource(source) === "own";
+  const client_id = (own ? source.GOOGLE_DATA_CLIENT_ID : source.GOOGLE_CLIENT_ID)?.trim() ?? "";
+  const client_secret =
+    (own ? source.GOOGLE_DATA_CLIENT_SECRET : source.GOOGLE_CLIENT_SECRET)?.trim() ?? "";
+  const access = googleDataAccess(source);
+  if (client_id === "" || client_secret === "" || access === null) return null;
+  return {
+    client_id,
+    client_secret,
+    access,
+    redirect_uri: source.GOOGLE_DATA_REDIRECT_URI?.trim() || null,
+    app_url: appUrl(source),
+  };
+}
+
 /** SYB's own TikTok For Business developer app (TikTok Ads, 2026-11-08). */
 export interface TikTokAdsEnv {
   app_id: string;
@@ -280,6 +334,48 @@ export function tiktokAdsEnv(): TikTokAdsEnv | null {
     redirect_uri: (process.env.TIKTOK_ADS_REDIRECT_URI ?? "").trim(),
     app_url: appUrl(),
   };
+}
+
+/* ── one-button connecting (specs/one-button-connect-v1.md, TASKS-TEDI 120) ── */
+
+/** ScaleX's own app at a platform, for reading a shop or till its owner allowed. */
+export interface ReadAppEnv {
+  client_id: string;
+  client_secret: string;
+  /** Where the platform's own page starts, when it isn't the same for every app. */
+  install_url: string | null;
+}
+
+/** Both halves or nothing: a half-configured app would end at the platform's refusal. */
+function readApp(id: string | undefined, secret: string | undefined, url?: string) {
+  const client_id = id?.trim() ?? "";
+  const client_secret = secret?.trim() ?? "";
+  if (client_id === "" || client_secret === "") return null;
+  return { client_id, client_secret, install_url: url?.trim() || null };
+}
+
+/** ScaleX's Square application, both keys from its OAuth page. */
+export function squareAppEnv(source: EnvSource = process.env): ReadAppEnv | null {
+  return readApp(source.SQUARE_APP_ID, source.SQUARE_APP_SECRET);
+}
+
+/**
+ * ScaleX's Stripe App: its client id, and the key of the account that owns it
+ * that trades a code for access (never STRIPE_SECRET_KEY, which takes ScaleX's
+ * own payments). STRIPE_APP_INSTALL_URL is only for the test link, whose
+ * address differs per app.
+ */
+export function stripeAppEnv(source: EnvSource = process.env): ReadAppEnv | null {
+  return readApp(source.STRIPE_APP_CLIENT_ID, source.STRIPE_APP_KEY, source.STRIPE_APP_INSTALL_URL);
+}
+
+/** ScaleX's Shopify app. Its install address is needed: Shopify wants every install begun on its own pages. */
+export function shopifyAppEnv(source: EnvSource = process.env): ReadAppEnv | null {
+  return readApp(
+    source.SHOPIFY_APP_CLIENT_ID,
+    source.SHOPIFY_APP_CLIENT_SECRET,
+    source.SHOPIFY_APP_INSTALL_URL,
+  );
 }
 
 /** SYB's own TikTok app for posting (Login Kit + Content Posting API), as the environment holds it. */

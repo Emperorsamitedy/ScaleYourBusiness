@@ -254,6 +254,80 @@
   opacity: 0.6;
 }
 
+/* ── the funnel: what each stage has and needs, under its own column ── */
+
+.mp-funnel-card {
+  margin: 0 0 16px;
+}
+.mp-funnel-card .fig-next {
+  padding-block: 8px;
+  text-align: center;
+  white-space: normal;
+}
+.mp-means {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 8px;
+  /* A figure's own words never wrap; these do. */
+  white-space: normal;
+}
+/* The drawing above names the columns; a screen reader and a phone get the name here. */
+.mp-means h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+}
+.mp-means ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-means li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.mp-means li.held {
+  color: var(--sheet-ink-2);
+}
+.mp-means a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.mp-means a:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.mp-mean-mark {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--sheet-ink-2);
+  stroke-width: 1.6;
+}
+.mp-mean-mark.done {
+  stroke: var(--ok);
+  stroke-width: 2.2;
+}
+.mp-mean-mark .full {
+  fill: var(--sheet-ink-2);
+  stroke: none;
+}
+
 /* ── the four weeks ── */
 
 .mp-weeks {
@@ -289,6 +363,34 @@
 }
 
 @media (max-width: 719px) {
+  .mp-means {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .mp-means h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  /* The same room round every line, one or two long, and 44px to touch. */
+  .mp-means li {
+    padding: 0;
+  }
+  .mp-means li > span {
+    padding: 12px 0;
+  }
+  .mp-means li > span:has(a) {
+    padding: 0;
+  }
+  .mp-means li a {
+    display: block;
+    padding: 12px 0;
+  }
+  .mp-mean-mark {
+    margin-top: 14px;
+  }
   .mp-acts {
     justify-content: flex-start;
   }

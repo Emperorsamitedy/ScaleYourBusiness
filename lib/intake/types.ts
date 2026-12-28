@@ -38,6 +38,8 @@ export interface IntakeQuestion {
   allow_none?: true;
   /** ScaleX knows enough to suggest an answer, and "Suggest one" is offered (TASKS-TEDI 75). */
   can_suggest?: true;
+  /** ScaleX looks for the pages this question asks about and shows them for a yes (lib/own-pages). */
+  finds_pages?: true;
   /** For money controls: the account's reporting currency. */
   currency: string;
   /** For entity_list: which entity schema (offer, supplier, …). */

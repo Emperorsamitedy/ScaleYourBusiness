@@ -33,6 +33,9 @@ export interface GuideScreen {
   how?: readonly string[];
 }
 
+/** The card of the business's own pages, found and waiting for a yes: a part of Connected platforms (lib/own-pages). */
+export const OWN_PAGES_PATH = "/connections/pages";
+
 export const GUIDE: readonly GuideScreen[] = [
   {
     route: "/home",
@@ -199,10 +202,11 @@ export const GUIDE: readonly GuideScreen[] = [
     nav: "plan",
     name: "Marketing plan",
     place: "Grow",
-    what: "The marketing plan for the next four weeks: who to go after first, with what offer, on which channels, for how much, the one test and the day its results are read.",
+    what: "The marketing plan for the next four weeks: who to go after first, with what offer, on which channels, for how much, the one test and the day its results are read. Its first picture shows the plan in three stages (people see you, people trust you, people buy): what is out, what is next, and what was counted at each.",
     how: [
       "To get one: open Marketing plan and press Draw up my plan. Each choice shows the answer or figure it rests on, and a part that is missing has an Answer button.",
       "To use it: press Approve plan. That posts, sends and spends nothing: each post, email and ad still asks for its own yes.",
+      "To count each stage: connect Instagram or Facebook for views, Google Analytics for visits and the shop for orders. With enough of all three, the picture marks the step where most people stop.",
     ],
   },
   {
@@ -213,6 +217,7 @@ export const GUIDE: readonly GuideScreen[] = [
     what: "The posts and campaigns drafted for you: what is a draft, what needs your yes, what is scheduled and what was posted.",
     how: [
       'To see what a draft was written from: open it; "Written from" lists the facts it rests on and, once your posts have been measured, which of your own posts did better or worse than usual.',
+      'To check that people can find your accounts: "Is your account set up to be found?", under the posts, lists the settings to change on each account with where to tap, and asks about the ones ScaleX cannot see. ScaleX never changes them itself.',
     ],
   },
   {
@@ -303,6 +308,7 @@ export const GUIDE: readonly GuideScreen[] = [
       "To connect a source: Connected platforms, What I read, pick the source and sign in on its own page. Reading never changes anything there.",
       "To let ScaleX post or change something: Connected platforms, then Allow under Give more access for an account already connected, or What I may change for any other, and grant that one permission. It is separate from reading, and every change still needs your yes.",
       "To import bookings or a bank statement: Connected platforms, Your own files.",
+      `ScaleX looks for the business's own Instagram, Facebook, TikTok, YouTube, LinkedIn and Google Business pages by itself and shows what it found for a yes. When the owner asks about that, answer in one sentence and cite [${OWN_PAGES_PATH}]: the card is drawn under your reply. Never name a page as theirs yourself.`,
       "No Facebook Page or professional Instagram account yet: Connected platforms, What I may change, the set-up guide. ScaleX cannot create one for you (no app may), so it gives you what to type from your fact sheet and you make it on Facebook and Instagram yourself. It never asks for your password there, and the guide is free.",
     ],
   },
@@ -488,9 +494,16 @@ const CITATION = /\[(\/[a-z0-9/_-]*)\]/gi;
 const chartAt = (path: string | undefined): FigureKey | null =>
   FIGURE_KEYS.find((key) => figurePath(key) === path) ?? null;
 
-/** Pure: the screen a cited path opens: its own, or Charts for a chart's. */
-const screenAt = (path: string | undefined): GuideScreen | undefined =>
-  GUIDE.find((s) => s.route === (chartAt(path) === null ? path : "/charts"));
+/** Pure: whether a reply cites that card; the conversation then draws it under the words. */
+export const showsPages = (text: string): boolean =>
+  [...text.matchAll(CITATION)].some((m) => m[1] === OWN_PAGES_PATH);
+
+/** Pure: the screen a cited path opens: its own, Charts for a chart's, Connected platforms for the pages. */
+const screenAt = (path: string | undefined): GuideScreen | undefined => {
+  const route =
+    chartAt(path) !== null ? "/charts" : path === OWN_PAGES_PATH ? "/connections" : path;
+  return GUIDE.find((s) => s.route === route);
+};
 
 /**
  * Pure: the chart to draw under a reply: the first one it cites, and only that

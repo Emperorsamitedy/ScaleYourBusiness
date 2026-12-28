@@ -19,26 +19,6 @@
 .gw-intro .gw-line {
   margin: 0;
 }
-.gw-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.gw-steps li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--desk-rule);
-  border-radius: var(--r-card);
-  background: var(--raised);
-  color: var(--desk-ink);
-  font-size: 13px;
-  line-height: 1.4;
-}
 .gw-n {
   display: inline-grid;
   place-items: center;

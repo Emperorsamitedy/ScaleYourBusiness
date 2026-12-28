@@ -17,6 +17,8 @@ vi.mock("../home/useRead", () => ({ useRead: () => [held.read, () => undefined] 
 
 import type { NavAccess } from "../../app/api/nav/route";
 import { AccessProvider } from "../auth/RoleContext";
+import { funnelOf } from "../../lib/marketing/funnel";
+import { wrapped } from "./FunnelFigure";
 import { PlanScreen } from "./PlanScreen";
 import {
   askHref,
@@ -128,6 +130,56 @@ const buttons = (out: string) =>
 
 beforeEach(() => {
   held.read = { state: "reading" };
+});
+
+describe("the plan as a funnel (TASKS-MARKETING M-8)", () => {
+  const funnel = funnelOf({
+    body: BODY,
+    running: true,
+    today: "2027-01-15",
+    window: { from: "2026-12-18", to: "2027-01-14" },
+    pieces: [{ job: "get_noticed", date: "2027-01-05", out: true, email: false }],
+    views: { count: 4_000, sources: ["Instagram"] },
+    visits: { count: 600, from_posts: 80, sources: ["Google Analytics"] },
+    sales: "connect",
+    website: "oakmug.example",
+    proof: true,
+    reviews: 0,
+    agreed: 0,
+  });
+  const read = (f: typeof funnel | null) =>
+    html({
+      state: "read",
+      data: { plan: plan({ status: "approved" }), can_decide: true, funnel: f },
+    });
+  it("shows the stages, what was counted and what would count the rest", () => {
+    const out = read(funnel);
+    expect(out).toContain("People see you");
+    expect(out).toContain("4,000");
+    expect(out).toContain("Not counted. Connect your shop.");
+    expect(out).toContain("Connect your shop</a>");
+    // The pieces of each stage are said once.
+    expect(out).not.toContain("mp-jobs");
+  });
+  it("says of how many posts the views are, and draws no band from some of them", () => {
+    const stages = funnel.stages.map((g, i) =>
+      i === 0 ? { ...g, seen: { read: 3, posts: 5 } } : g,
+    );
+    const out = read({ ...funnel, stages, look: null });
+    expect(out).toContain("views, read for 3 of 5 posts");
+    expect(read(funnel)).toContain("views of your posts");
+  });
+  it("leaves the plan as it was when the stages couldn't be read", () => {
+    const out = read(null);
+    expect(out).not.toContain("mp-funnel-card");
+    expect(out).toContain("mp-jobs");
+    expect(out).toContain("mp-rows");
+  });
+  it("breaks words by the room there is, Chinese between any two characters", () => {
+    expect(wrapped("visits to your site", 60, 6)).toEqual(["visits to", "your site"]);
+    expect(wrapped("visits", 10, 6)).toEqual(["visits"]);
+    expect(wrapped("次网站访问", 30, 6).length).toBeGreaterThan(1);
+  });
 });
 
 describe("the page in each state", () => {

@@ -75,6 +75,7 @@ import type { RowSpec } from "./controls/Rows";
 import { TextControl } from "./controls/Text";
 import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
+import { OwnPages } from "../pages/OwnPages";
 import { FileUpload } from "./FileUpload";
 import type { PickedProducts } from "./SiteProducts";
 import { SiteProducts } from "./SiteProducts";
@@ -113,6 +114,8 @@ interface QuestionCardProps {
   now?: ChangeCard["now"] | undefined;
   /** Leave it as it is, and go back. In place of Back and Skip. */
   onKeep?: () => void;
+  /** Answered on the card of pages found (OwnPages): go on to the next question. */
+  onAnswered?: () => void;
   /** Behind an answer opened to change: it keeps what was typed and takes no keys. */
   idle?: boolean;
   /** The person changed something in the card; an answer putting itself in the box is not that. */
@@ -181,6 +184,7 @@ export function QuestionCard({
   onClearError,
   now,
   onKeep,
+  onAnswered,
   idle = false,
   onEdited,
   onFirstInput,
@@ -211,6 +215,8 @@ export function QuestionCard({
   const [entityUnread, setEntityUnread] = useState(false);
   /** Products found on the site, ticked and not added yet: Next would drop them. */
   const [siteTicked, setSiteTicked] = useState(0);
+  /** A page found for them was said yes to: that is the answer, and the box stands aside. */
+  const [pagesKept, setPagesKept] = useState(false);
   /** Question 14.1: the files saved so far, and whether one is still on its way. */
   const [files, setFiles] = useState({ saved: 0, busy: false, read: false });
   /** Saved files are an answer: nothing to skip, nothing to be unsure of. */
@@ -583,7 +589,7 @@ export function QuestionCard({
   // Number keys press tiles — read from the tiles actually drawn.
   const rowsRef = useRef<readonly RowSpec[]>([]);
   useEffect(() => {
-    rowsRef.current = keyed && !idle ? rows : [];
+    rowsRef.current = keyed && !idle && !pagesKept ? rows : [];
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
@@ -777,6 +783,10 @@ export function QuestionCard({
           </h1>
         </Explain>
 
+        {question.finds_pages && !onKeep && (
+          <OwnPages place="question" onKept={(said) => setPagesKept(said !== null)} />
+        )}
+
         {!inLastRow && field && <div className="ix-field">{field}</div>}
         {choiceRows.length > 0 && (
           <OptionRows
@@ -809,7 +819,7 @@ export function QuestionCard({
           />
         )}
         {type === "money" && <MoneyRuler question={question} />}
-        {(lastRows.length > 0 || inLastRow) && (
+        {(lastRows.length > 0 || inLastRow) && !pagesKept && (
           <div className={inLastRow || lastRows.length > 1 ? "ix-q-last" : "ix-q-last solo"}>
             {inLastRow && field}
             {lastRows.map((row, i) => (
@@ -856,7 +866,7 @@ export function QuestionCard({
               <button type="button" className="ix-navlink" disabled={leaving} onClick={onKeep}>
                 {t("keep")}
               </button>
-            ) : fromFiles ? null : (
+            ) : fromFiles || pagesKept ? null : (
               <button
                 type="button"
                 className="ix-navlink"
@@ -870,8 +880,8 @@ export function QuestionCard({
               <button
                 type="button"
                 className="ix-navlink strong"
-                disabled={nextDisabled}
-                onClick={() => record(draft)}
+                disabled={pagesKept ? leaving : nextDisabled}
+                onClick={() => (pagesKept ? onAnswered?.() : record(draft))}
               >
                 {onKeep ? t("save") : t("next")}
               </button>

@@ -12,12 +12,13 @@
 // entrance's footer; this is the short way between the two the owner asked
 // for. Someone reading a third language sees neither pressed in.
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { LANGUAGE_NAMES } from "../../lib/i18n/locales";
+import { crossFade } from "./words-fade";
 import "../../app/lang-toggle.css";
 
 /** The two languages the corner switches between, in the order shown. */
@@ -27,7 +28,17 @@ type ToggleLanguage = (typeof TOGGLE_LANGUAGES)[number];
 /** What each button says: the language's own two letters, the same in every catalogue. */
 const SHORT: Readonly<Record<ToggleLanguage, string>> = { en: "EN", "hu-HU": "HU" };
 
-export function LanguageToggle({ className }: { className?: string }) {
+/** The longest the old words are held on the screen for the new ones; a slower page just changes. */
+const HOLD_MS = 900;
+
+export function LanguageToggle({
+  className,
+  ownFade = false,
+}: {
+  className?: string;
+  /** The page fades its own words when they arrive (the front page): the switch only asks for them. */
+  ownFade?: boolean;
+}) {
   const t = useTranslations("auth.foot");
   const locale = useLocale();
   const router = useRouter();
@@ -35,6 +46,9 @@ export function LanguageToggle({ className }: { className?: string }) {
   // Reading the page again in the other language takes a moment: the switch
   // stays busy until it has, so a second press cannot land in between.
   const [reading, startReading] = useTransition();
+  const arrived = useRef<(() => void) | null>(null);
+  // The page now reads in the other language: the fade may begin.
+  useLayoutEffect(() => () => arrived.current?.(), [locale]);
 
   const change = async (language: ToggleLanguage) => {
     if (busy || reading || language === locale) return;
@@ -45,7 +59,19 @@ export function LanguageToggle({ className }: { className?: string }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ language }),
       });
-      if (res.ok) startReading(() => router.refresh());
+      if (!res.ok) return;
+      const read = () => startReading(() => router.refresh());
+      if (ownFade) read();
+      else {
+        crossFade(
+          () =>
+            new Promise<void>((done) => {
+              arrived.current = done;
+              window.setTimeout(done, HOLD_MS);
+              read();
+            }),
+        );
+      }
     } catch {
       // Unreachable: the page stays in the language it is in.
     } finally {
@@ -68,7 +94,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           aria-pressed={locale === language}
           aria-label={LANGUAGE_NAMES[language]}
           title={LANGUAGE_NAMES[language]}
-          disabled={busy || reading}
+          aria-disabled={busy || reading || undefined}
           onClick={() => void change(language)}
         >
           {SHORT[language]}

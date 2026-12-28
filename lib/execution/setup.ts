@@ -56,7 +56,7 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
       {
         name: "ig_user_id",
         label: "Instagram account id",
-        placeholder: "Instagram account id (to publish there too)",
+        placeholder: "to publish there too",
         secret: false,
         optional: true,
       },
@@ -83,7 +83,7 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
       {
         name: "ad_account_id",
         label: "ad account id",
-        placeholder: "Ad account id, with or without act_",
+        placeholder: "with or without act_",
         secret: false,
       },
     ],
@@ -106,8 +106,18 @@ export const EXECUTION_SETUP: Readonly<Partial<Record<ExecutionProviderId, Execu
         placeholder: "your-store.myshopify.com",
         secret: false,
       },
-      { name: "client_id", label: "client ID", placeholder: "Client ID", secret: false },
-      { name: "client_secret", label: "client secret", placeholder: "Client secret", secret: true },
+      {
+        name: "client_id",
+        label: "Client ID of the second app",
+        placeholder: "Client ID",
+        secret: false,
+      },
+      {
+        name: "client_secret",
+        label: "Client secret of the second app",
+        placeholder: "Client secret",
+        secret: true,
+      },
     ],
     own_app_steps: [
       "In Shopify's Dev Dashboard, in the organization your store is in, create a second app: not the one ScaleX reads with, which must keep read permissions only.",

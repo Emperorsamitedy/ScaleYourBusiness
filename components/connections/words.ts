@@ -23,6 +23,14 @@ import { gives, joinSentences, labelList, parseTs } from "./patch";
 
 export { joinSentences, labelList };
 
+/** Pure: a line of words as a sentence that others can follow. */
+export function sentence(words: string, locale: AppLocale): string {
+  const first = words.charAt(0).toLocaleUpperCase(locale) + words.slice(1);
+  return /[.!?。！？:：]["”»]?$/.test(first)
+    ? first
+    : `${first}${locale === "zh-Hans" ? "。" : "."}`;
+}
+
 /** key → text over the "connections" namespace, with next-intl's rich text and has(). */
 export interface CnTr {
   (key: string, values?: Record<string, string | number>): string;

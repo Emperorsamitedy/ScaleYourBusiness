@@ -30,6 +30,7 @@
 import { HourlyBuckets } from "../hourly";
 import type { Observation, Provider, PullPage } from "../provider";
 import { ProviderError } from "../provider";
+import { heldAccess } from "../oauth/held";
 
 /** Pinned, so a Stripe release cannot reshape what we parse. */
 export const STRIPE_API_VERSION = "2026-08-26.dahlia";
@@ -112,6 +113,19 @@ export function classifyStripeKey(secret: string): StripeKeyKind {
   throw new ProviderError(
     "that doesn't look like a Stripe key with custom permissions. They start with rk_test_ or rk_live_",
   );
+}
+
+/**
+ * What a request is made with: a restricted key as it was pasted, or the
+ * access of a one-button sign-in through ScaleX's Stripe App, which carries
+ * only the permissions of that app's manifest (specs/one-button-connect-v1.md).
+ */
+function bearerOf(secret: string): string {
+  const key = secret.trim();
+  const held = heldAccess(key);
+  if (held !== null && held["scope"] === "stripe_apps") return held.access_token;
+  classifyStripeKey(key);
+  return key;
 }
 
 /* ── days ── */
@@ -352,8 +366,7 @@ export function createStripeProvider(options: StripeProviderOptions = {}): Provi
     scopeVerification: "probed",
 
     async connect(secret) {
-      const key = secret.trim();
-      classifyStripeKey(key);
+      const key = bearerOf(secret);
       // Prove the one read we need. limit=1: a credential check, not a sync.
       parseList(
         await stripeGet(resolved, key, STRIPE_READ_ENDPOINTS.read_balance_transactions, {
@@ -364,8 +377,7 @@ export function createStripeProvider(options: StripeProviderOptions = {}): Provi
     },
 
     async pull(secret, cursor, now): Promise<PullPage> {
-      const key = secret.trim();
-      classifyStripeKey(key);
+      const key = bearerOf(secret);
 
       // The last complete day is yesterday; today is still being written.
       const yesterday = addDays(utcMidnight(now), -1);

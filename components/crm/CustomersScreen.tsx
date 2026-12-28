@@ -35,6 +35,7 @@ import { dayMonth, dayMonthYear } from "../../lib/i18n/format";
 import type { Tr } from "../../lib/i18n/tr";
 import type { CampaignView } from "./CampaignCard";
 import { CampaignCard } from "./CampaignCard";
+import { PeopleToday } from "./PeopleToday";
 import {
   LIFECYCLE_ORDER,
   LIFECYCLE_WORD,
@@ -321,6 +322,8 @@ export function CustomersScreen() {
           {s.notice}
         </p>
       )}
+
+      {s.contacts.length > 0 && <PeopleToday onImport={() => setTab("import")} />}
 
       <Tabs
         id="cu"

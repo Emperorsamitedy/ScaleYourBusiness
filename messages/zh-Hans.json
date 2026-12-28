@@ -2494,7 +2494,27 @@
       "past": "{label} 已断开。ScaleX 的访问权限已删除。已读取的数字仍保留在您的档案中。",
       "foot": "测量到的数字会在报告中取代您的估计值，而您的估计值仍保留在您的历史记录中。",
       "platforms": "平台",
-      "readOnly": "ScaleX 只读取这些平台。发布和更改需要单独的权限。"
+      "readOnly": "ScaleX 只读取这些平台。发布和更改需要单独的权限。",
+      "fix": "修复",
+      "readAt": "{at} 已读取",
+      "start": "建议先连接",
+      "more": "其他",
+      "gives": {
+        "stripe": "您的销售和退款",
+        "shopify": "您的订单、商品和库存",
+        "woocommerce": "您的订单和商品",
+        "ga4": "谁访问您的网站，从哪里来",
+        "search_console": "人们搜索什么后找到您",
+        "square": "您的收银机收入",
+        "meta_ads": "您的 Facebook 和 Instagram 广告花费与成交",
+        "google_ads": "您的 Google 广告花费与收益",
+        "tiktok_ads": "您的 TikTok 广告花费与收益",
+        "google_business_reviews": "您的 Google 评价，附上您批准的回复"
+      },
+      "tiktok": {
+        "soon": "目前请在 TikTok 应用中发布您的视频",
+        "private": "目前只有您能看到帖子"
+      }
     },
     "raise": {
       "title": "授予更多权限",
@@ -2825,7 +2845,7 @@
       "search_console": {
         "site_url": {
           "label": "媒体资源",
-          "placeholder": "https://www.example.com/ 或 sc-domain:example.com"
+          "placeholder": "https://www.example.com/"
         },
         "service_account_json": {
           "label": "服务账户密钥文件",
@@ -2898,8 +2918,8 @@
         "disconnected": "已断开"
       },
       "consentedOn": "{day} 已同意 · {status}",
-      "notGranted": "未授予",
-      "grant": "授予",
+      "notGranted": "尚未允许",
+      "grant": "允许",
       "allows": "这会允许什么",
       "close": "关闭",
       "reconnect": "重新连接",
@@ -3020,7 +3040,7 @@
           },
           "ig_user_id": {
             "label": "Instagram 账户 ID",
-            "placeholder": "Instagram 账户 ID（如需同时发布到 Instagram）"
+            "placeholder": "如需同时在那里发布"
           }
         },
         "meta_ads": {
@@ -3030,7 +3050,7 @@
           },
           "ad_account_id": {
             "label": "广告账户 ID",
-            "placeholder": "广告账户 ID，带不带 act_ 均可"
+            "placeholder": "带不带 act_ 均可"
           }
         },
         "shopify_write": {
@@ -3039,12 +3059,12 @@
             "placeholder": "your-store.myshopify.com"
           },
           "client_id": {
-            "label": "客户端 ID",
-            "placeholder": "客户端 ID"
+            "label": "第二个应用的 Client ID",
+            "placeholder": "Client ID"
           },
           "client_secret": {
-            "label": "客户端密钥",
-            "placeholder": "客户端密钥"
+            "label": "第二个应用的 Client secret",
+            "placeholder": "Client secret"
           }
         }
       },
@@ -3123,7 +3143,7 @@
       },
       "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未授予",
-      "grant": "授予",
+      "grant": "允许",
       "close": "关闭",
       "disconnect": "断开连接",
       "disconnecting": "正在断开…",
@@ -3355,7 +3375,7 @@
       "fact": {
         "account": "TikTok 账户",
         "whoSees": "谁能看到帖子",
-        "private": "仅您自己，直到 TikTok 审核 ScaleX 的应用",
+        "private": "仅您自己，直到 TikTok 完成对 ScaleX 的审核",
         "chosen": "每个帖子由您选择"
       },
       "access": {
@@ -3571,7 +3591,7 @@
       "expect": "您应该看到",
       "do": "该做什么",
       "back": "上一步",
-      "next": "下一步",
+      "next": "完成",
       "different": "我的界面不一样",
       "all": "全部步骤",
       "device": "您的设备",
@@ -3587,7 +3607,15 @@
       "doneFill": "填写 ScaleX 自己的表单，然后点按 <b>{button}</b>。",
       "doneSignIn": "在 {platform} 自己的页面上允许访问，之后会带您回到 ScaleX。",
       "donePicture": "ScaleX：表单已填好，{platform} 已连接",
-      "donePictureSignIn": "ScaleX：{platform} 已连接"
+      "donePictureSignIn": "ScaleX：{platform} 已连接",
+      "drawing": "示意图",
+      "open": "打开 {name}",
+      "larger": "放大查看",
+      "close": "关闭",
+      "step": "第 {step} 步：{name}",
+      "stepDone": "第 {step} 步，已完成：{name}",
+      "finish": "在 ScaleX 中完成",
+      "finishDo": "在这里填写，然后点按 <b>{button}</b>。"
     },
     "unavailable": "ScaleX 暂不支持 {label}。",
     "opening": {
@@ -3848,7 +3876,7 @@
         "word": {
           "name": "在 ScaleX 中表示同意",
           "expect": "ScaleX 可以做什么、绝不会做什么，以及一个只填一个词的输入框。",
-          "do": "请先看完后面的步骤：平台的页面会取代 ScaleX 打开，之后再带您回来。然后输入 ScaleX 显示的词，按下方的按钮。",
+          "do": "输入 ScaleX 显示的词，然后按下方的按钮。平台的页面会在这里打开，之后再带您回来。",
           "pale": {
             "says": "按钮一直是灰色。",
             "do": "输入的词与显示的不同。请逐字输入。"
@@ -3871,7 +3899,7 @@
         "start": {
           "name": "打开 Google Cloud",
           "expect": "Google 会先询问您的身份，然后显示一个顶部写着 Google Cloud 的页面。Google 各程序背后的设置都在这里。",
-          "do": "用您店铺使用的 Google 账户打开 <link>console.cloud.google.com</link>。",
+          "do": "用您店铺使用的 Google 账户登录。",
           "terms": {
             "when": "先打开了一个条款窗口。",
             "do": "选择您的国家，阅读条款并同意。"
@@ -3884,7 +3912,7 @@
         "project": {
           "name": "新建项目",
           "expect": "一个填写名称的表单。项目就是存放您 Google 设置的文件夹。",
-          "do": "按左上角的三条横线打开菜单。选择 <b>IAM & Admin</b>，再选择 <b>Create a Project</b>。输入 ScaleX，然后按<b>创建</b>（Create）。",
+          "do": "在菜单中选择 <b>IAM & Admin</b>，再选择 <b>Create a Project</b>。输入 ScaleX，然后按<b>创建</b>（Create）。",
           "have": {
             "when": "您已经有项目，或为 Google Analytics 建过一个。",
             "do": "就用那一个。接下来的每个页面顶部都应显示它的名称。"
@@ -3942,7 +3970,7 @@
         "access": {
           "name": "前往 Google Analytics",
           "expect": "Google Analytics，顶部是您店铺的媒体资源。一个媒体资源存放一个网站的数据。",
-          "do": "打开 <link>analytics.google.com</link>，按左下角的<b>管理</b>（Admin）。在媒体资源下按<b>访问权限管理</b>（Access Management）。",
+          "do": "按左下角的<b>管理</b>（Admin），再在媒体资源下按<b>访问权限管理</b>（Access Management）。",
           "older": {
             "when": "这一行的名称更长，或出现了两次。",
             "do": "<b>Property access management</b> 是同一个页面。请选媒体资源下的那一个，不要选上面的。"
@@ -3996,9 +4024,9 @@
         "settings": {
           "name": "前往 Search Console",
           "expect": "Search Console，左上角的框里是您网站的名称。",
-          "do": "打开 <link>search.google.com/search-console</link>，选择您的网站，然后按菜单底部的<b>设置</b>（Settings）。",
+          "do": "选择您的网站，然后按菜单底部的<b>设置</b>（Settings）。",
           "welcome": {
-            "when": "一个有两个地址输入框的欢迎页面。",
+            "when": "一个提示添加网站的欢迎页面。",
             "do": "这个登录下没有设置网站。请用有网站的那个，通常是帮您做网站的人的登录。"
           }
         },
@@ -4187,7 +4215,7 @@
         "account": {
           "name": "打开账户类型",
           "expect": "浏览器中的 Instagram，已登录您店铺的账户。",
-          "do": "打开 <link>instagram.com</link>，依次按 <b>More</b>、<b>Settings</b>、<b>账户类型和工具</b>（Account type and tools）。",
+          "do": "依次按 <b>More</b>、<b>Settings</b>、<b>账户类型和工具</b>（Account type and tools）。",
           "phone": {
             "expect": "Instagram 应用，停在您店铺的主页上。",
             "do": "点右上角的三条横线，再点<b>账户类型和工具</b>（Account type and tools）。"
@@ -4196,7 +4224,7 @@
         "switch": {
           "name": "改为专业账户",
           "expect": "一行关于专业账户的内容。ScaleX 只能在这类账户上发布。",
-          "do": "按<b>切换为专业账户</b>（Switch to professional account），选择<b>企业</b>（Business），并按页面走到最后。私密账户会变为公开。",
+          "do": "按<b>切换为专业账户</b>（Switch to professional account），选择<b>企业</b>（Business）。私密账户会变为公开。",
           "already": {
             "when": "没有这一行，而是显示专业工具。",
             "do": "您的账户已经是专业账户。继续下一步。"
@@ -4281,7 +4309,7 @@
         "start": {
           "name": "打开 Stripe 中的密钥",
           "expect": "一个名为 API keys 的页面，里面有列表。密钥是供程序使用的长密码。",
-          "do": "打开 <link>dashboard.stripe.com/apikeys</link>，按 <b>Create secret key</b>。",
+          "do": "按 <b>Create secret key</b>。",
           "sandbox": {
             "when": "列表中的密钥带有 test 字样。",
             "do": "这是 Stripe 的沙盒，只有练习用的销售。请先切换到正式模式，您的真实销售在那里。"
@@ -4316,7 +4344,7 @@
         "balance": {
           "name": "只允许读取一项",
           "expect": "一个很长的列表，每行都是 <b>None</b>，上方有搜索框。",
-          "do": "搜索 balance，把 balance transactions 那一行设为 <b>Read</b>：即您的销售、退款和手续费。其余不动，然后进入下一页。",
+          "do": "搜索 balance，把 balance transactions 那一行设为 <b>Read</b>。其余不动。",
           "missing": {
             "says": "ScaleX 之后提示缺少读取权限。",
             "do": "在 Stripe 的列表中点密钥旁的三个点，再按 <b>Edit key</b>，把这一行设为 <b>Read</b>。密钥保持不变。"
@@ -4349,7 +4377,7 @@
         "start": {
           "name": "在 Shopify 中创建应用",
           "expect": "Shopify 的 Dev Dashboard，左侧菜单中有 <b>Apps</b>。这个应用只是让 ScaleX 进入的通行证。",
-          "do": "打开 <link>dev.shopify.com/dashboard</link>，按 <b>Apps</b>，再按右上角的 <b>Create app</b>。",
+          "do": "按 <b>Apps</b>，再按右上角的 <b>Create app</b>。",
           "org": {
             "when": "顶部的名称不是您的网店。",
             "do": "创建应用之前，请在那里切换到您网店所属的组织。应用只在该组织中有效。"
@@ -4469,7 +4497,7 @@
         "permalinks": {
           "name": "检查网址的写法",
           "expect": "WordPress，列出您网站地址的几种写法。",
-          "do": "打开您店铺的网址，在后面加上 <b>/wp-admin</b>，然后登录。打开 <b>Settings</b>，再打开 <b>Permalinks</b>。如果选中的是 <b>Plain</b>，请改选其他并保存。否则不要更改。",
+          "do": "在您店铺的网址后面加上 <b>/wp-admin</b>，然后登录。打开 <b>Settings</b>，再打开 <b>Permalinks</b>。如果选中的是 <b>Plain</b>，请改选其他并保存。",
           "folded": {
             "when": "左侧没有菜单，例如在手机上。",
             "do": "按左上角的三条横线，菜单就会打开。"
@@ -4521,7 +4549,7 @@
         "start": {
           "name": "打开您在 Square 中的应用",
           "expect": "Square 的应用页面。请先了解：Square 自己的令牌可以访问一切，而 ScaleX 只接受读取，所以很可能会拒绝它。",
-          "do": "用所有者的 Square 登录打开 <link>developer.squareup.com/apps</link>。打开您的应用，或新建一个名为 ScaleX 的应用。"
+          "do": "以所有者身份登录。打开您的应用，或新建一个名为 ScaleX 的应用。"
         },
         "credentials": {
           "name": "切换到真实店铺",
@@ -4546,16 +4574,20 @@
         "start": {
           "name": "注册为 Meta 开发者",
           "expect": "Meta 的开发者页面。您不需要写代码：Meta 只向在此注册的人提供密钥。",
-          "do": "打开 <link>developers.facebook.com</link>，按 <b>Get Started</b>，按页面走完。Meta 会把验证码发到您的手机和邮箱。",
+          "do": "按 <b>Get Started</b>，按页面走完。Meta 会把验证码发到您的手机和邮箱。",
           "done": {
             "when": "没有 <b>Get Started</b>，而是显示您的应用。",
             "do": "您之前已注册。继续下一步。"
+          },
+          "login": {
+            "when": "<b>Get Started</b> 的位置显示的是 <b>Login</b>。",
+            "do": "按它，用您自己的 Facebook 账户登录。之后那里会显示 <b>Get Started</b>。"
           }
         },
         "app": {
           "name": "创建应用",
           "expect": "一个填写名称、一个填写邮箱的输入框。这个应用只用来保存权限，没有别人使用。",
-          "do": "打开 <link>developers.facebook.com/apps/creation</link>，输入 ScaleX，然后按 <b>Next</b>。"
+          "do": "输入 ScaleX，然后按 <b>Next</b>。"
         },
         "use_case": {
           "name": "说明应用的用途",
@@ -4592,7 +4624,7 @@
         "system_users": {
           "name": "找到系统用户",
           "expect": "您的资产组合的设置，名称在左上角。系统用户是给程序用的登录，而不是给人用的。",
-          "do": "打开 <link>business.facebook.com/settings</link>，按 <b>Users</b>，再按 <b>System users</b>。",
+          "do": "按 <b>Users</b>，再按 <b>System users</b>。",
           "other": {
             "when": "左上角是另一家公司的名称。",
             "do": "点击名称，切换到您创建应用所在的资产组合。"
@@ -4605,7 +4637,11 @@
         "new_user": {
           "name": "新建系统用户",
           "expect": "一个列表（第一次为空），然后是填写名称和角色的小窗口。",
-          "do": "按 <b>Add</b>，输入 ScaleX，选择 <b>Employee</b>，然后按 <b>Create system user</b>。"
+          "do": "按 <b>Add</b>，输入 ScaleX，选择 <b>Employee</b>，然后按 <b>Create system user</b>。",
+          "pale": {
+            "says": "<b>Add</b> 一直是灰色。",
+            "do": "Meta 要求这个资产组合中先有一个应用。请在同一个资产组合中新建应用，然后重新加载页面。"
+          }
         },
         "assign_app": {
           "name": "分配您的应用",
@@ -4684,7 +4720,7 @@
         "number": {
           "name": "复制广告账户编号",
           "expect": "您的广告，顶部列表中有广告账户的名称和编号。",
-          "do": "打开 <link>adsmanager.facebook.com</link>，把编号复制到 ScaleX。",
+          "do": "把编号复制到 ScaleX。",
           "hidden": {
             "when": "您看不到编号。",
             "do": "看浏览器顶部的地址：编号在 act= 之后，到下一个符号为止。"
@@ -4759,6 +4795,160 @@
         "from": "（起始）",
         "to": "（截止）",
         "statement": "银行对账单"
+      }
+    },
+    "card": {
+      "since": "{day} 允许"
+    },
+    "refusal": {
+      "details": "详情",
+      "lacks": "仍需要",
+      "over": "需移除",
+      "shop": {
+        "reader": "这个应用只能读取。要进行更改，ScaleX 需要单独的第二个应用。",
+        "none": "这个应用还没有权限。请添加权限，然后重新连接。",
+        "missing": "应用是对的，但缺少一项权限。请添加该权限，在 Shopify 中接受更改，然后重新连接。",
+        "extra": "这个应用的权限超出了 ScaleX 所需。请移除多余的权限，然后重新连接。",
+        "mixed": "这个应用的权限不是 ScaleX 所需的。请按步骤设置，然后重新连接。"
+      },
+      "key": {
+        "reader": "这个密钥只能读取。要进行更改，ScaleX 需要单独的第二个密钥。",
+        "none": "这个密钥还没有权限。请勾选权限后新建一个，再粘贴到这里。",
+        "missing": "这个密钥缺少一项权限。请全部勾选后新建一个，再粘贴到这里。",
+        "extra": "这个密钥的权限超出了 ScaleX 所需。请只勾选所示的权限新建一个，再粘贴到这里。",
+        "mixed": "这个密钥的权限不是 ScaleX 所需的。请按步骤新建一个，再粘贴到这里。"
+      },
+      "facebook": {
+        "missing": "Facebook 上少了一项权限。请重新登录，并保持全部开启。",
+        "extra": "这个 Facebook 登录已经给了 ScaleX 其他权限。这一项请使用您自己的 Meta 应用。",
+        "again": "重新登录",
+        "own": "使用我自己的 Meta 应用"
+      },
+      "read": {
+        "waiting": "{platform} 没有回应。ScaleX 会自动重试。",
+        "stopped": "{platform} 不再回应，读取已停止。请重新连接。",
+        "retry": "{platform} 没有回应。请过一分钟再按一次按钮。",
+        "lacks": "{platform}：缺少一项读取权限。请添加后重试。",
+        "over": "{platform}：权限超出了读取范围。请移除多余的权限后重试。",
+        "closed": "{platform} 尚未允许 ScaleX 访问。请在那里添加，然后重试。",
+        "other": "{platform} 已拒绝。请重试。"
+      },
+      "perm": {
+        "write_products": "更改商品",
+        "write_online_store_pages": "更改页面文字",
+        "read_products": "读取商品",
+        "read_orders": "读取订单",
+        "read_customers": "读取客户",
+        "read_inventory": "读取库存",
+        "ads_management": "更改广告",
+        "ads_read": "读取广告",
+        "business_management": "在 Meta 上管理您的企业",
+        "pages_manage_posts": "在您的主页发帖",
+        "pages_show_list": "查看您的主页",
+        "pages_read_engagement": "查看主页表现",
+        "read_insights": "读取主页数据",
+        "instagram_basic": "查看您的 Instagram 账户",
+        "instagram_content_publish": "在 Instagram 发帖",
+        "instagram_manage_contents": "删除 Instagram 帖子",
+        "instagram_manage_insights": "读取 Instagram 数据"
+      }
+    },
+    "googleData": {
+      "button": "使用 Google 继续",
+      "opening": "正在打开 Google…",
+      "again": "重新登录",
+      "only": "ScaleX 只读取数据，不会看到您的密码，也不会更改任何内容。",
+      "keyFile": "改用密钥文件",
+      "which": "哪个是您的网站？",
+      "connect": "连接此网站",
+      "connecting": "正在连接…",
+      "notNow": "暂不",
+      "cancelled": "您在 Google 页面上停止了操作，未连接任何内容。",
+      "leftOut": "您在 Google 页面上没有勾选 {label}，因此只会连接 {other}。",
+      "unread": "Google 刚才没有显示 {label}，因此只会连接 {other}。",
+      "gives": {
+        "title": "登录一次，即可连接您的访客和 Google 搜索数据。",
+        "both": "访客和搜索",
+        "visitors": "访客",
+        "searches": "搜索"
+      },
+      "none": {
+        "title": "Google 在此账户中没有显示网站",
+        "line": "请使用管理您网站的 Google 账户登录。"
+      },
+      "reason": {
+        "start_here": "请从这里的按钮开始。",
+        "signed_out": "请先登录 ScaleX，再连接 Google。",
+        "owner_only": "只有所有者可以连接 Google。",
+        "unavailable": "目前无法使用 Google 登录，请使用密钥文件。",
+        "already_connected": "此项已连接。如要连接其他网站，请先断开连接。",
+        "start_again": "这次登录已过期，请再次点击按钮。",
+        "foreign": "这次登录属于另一个 ScaleX 账户，请再次点击按钮。",
+        "admin_blocked": "您公司的 Google 管理员阻止了此操作，请让管理员允许 ScaleX。",
+        "google_error": "Google 没有完成登录，请再次点击按钮。",
+        "too_much": "Google 授予的权限超出了 ScaleX 的请求，因此未连接任何内容。请再次点击按钮。",
+        "nothing_allowed": "您在 Google 页面上没有勾选任何权限。请再次点击按钮，并保持两项都勾选。",
+        "no_refresh": "Google 只授予了一次性访问权限。请再次点击按钮并允许访问。",
+        "google_auth": "Google 没有接受这次登录，请再次点击按钮。",
+        "google_permission": "Google 不允许 ScaleX 读取此账户。请使用管理您网站的账户登录。",
+        "google_busy": "Google 没有响应，请过几分钟再试。",
+        "google_refused": "Google 拒绝了请求，请再次点击按钮。",
+        "internal": "ScaleX 出了问题，未连接任何内容。请重试。",
+        "generic": "登录没有完成，请再次点击按钮。"
+      }
+    },
+    "oneButton": {
+      "address": "您商店的网站",
+      "addressExample": "www.your-shop.com",
+      "opening": "正在打开 {label}…",
+      "how": "您在 {label} 登录，在那里点同意，然后回到这里。无需复制任何密钥。",
+      "howOwnSite": "您登录自己的网站，在那里点同意，然后回到这里。无需复制任何密钥。",
+      "reads": "ScaleX 读取",
+      "never": "绝不",
+      "neverLine": "更改那里的任何内容、转移资金或查看您的密码。",
+      "key": "使用您自己创建的密钥",
+      "again": "断开并重新连接",
+      "cancelled": "您在 {label} 选择了不同意。没有连接任何内容。",
+      "read": {
+        "square": "付款、收银订单、预约和您的门店。",
+        "stripe": "销售、退款和手续费。",
+        "shopify": "订单、未完成的结账、商品和库存。",
+        "woocommerce": "订单和商品。您点同意的页面还会提到客户和优惠券；ScaleX 不会打开这些列表。"
+      },
+      "reason": {
+        "start_here": "请从这里的按钮开始。没有向 {label} 发送任何内容。",
+        "signed_out": "请先登录 ScaleX，然后重新连接 {label}。",
+        "owner_only": "只有所有者可以连接 {label}。没有连接任何内容。",
+        "unavailable": "此按钮尚未启用。请使用您自己创建的密钥。",
+        "already_connected": "{label} 已连接。",
+        "address": "ScaleX 无法打开该网站。请按您的客户看到的样子输入商店地址。",
+        "start_again": "用时过长，或已被使用过。请再次点击按钮。",
+        "foreign": "这是从另一个 ScaleX 账户发起的。没有连接任何内容。",
+        "too_much": "{label} 给出的权限超出了读取范围，ScaleX 已拒绝。没有连接任何内容。",
+        "not_readable": "您已同意，但未能读取数据。请再次点击按钮，并允许列出的所有项目。",
+        "busy": "{label} 没有响应。请过几分钟再点击按钮。",
+        "refused": "{label} 未接受登录。请再次点击按钮。",
+        "unfinished": "在 {label} 没有完成。没有连接任何内容。请再次点击按钮。",
+        "internal": "未能连接。请再次点击按钮。"
+      }
+    },
+    "showLex": {
+      "ask": "遇到困难？让 Lex 看看您的屏幕",
+      "choose": "选择一张屏幕图片",
+      "another": "换一张图片",
+      "or": "或在此处粘贴、拖放",
+      "notKept": "请先遮住密钥和密码。ScaleX 不会保存图片。",
+      "looking": "Lex 正在查看…",
+      "at": "您现在位于：<b>{step}</b>。",
+      "private": "这张图片中可以看到密钥或密码。请妥善保密，不要分享这张图片。",
+      "elsewhere": "这个页面不属于这些步骤。请返回上方图片中的页面。",
+      "unclear": "Lex 无法判断这是哪一步。请展示整个页面，包括标题。",
+      "reason": {
+        "picture": "这张图片无法在此打开。请截屏后再选择。",
+        "too_big": "这张图片太大。请截屏后再选择。",
+        "too_many": "Lex 今天不能再查看更多图片，请明天再试。",
+        "not_allowed": "只有所有者可以执行此操作。请以所有者身份登录后重试。",
+        "unavailable": "Lex 暂时无法查看，请一分钟后再试。"
       }
     }
   },
@@ -7024,7 +7214,8 @@
       "queuedOnly": "已经写好，正在等待您的同意。批准会记录您的决定；ScaleX 目前还不能自行执行这一条，仍需您亲自去做。",
       "recordedOnWord": "已按您的话批准。ScaleX 目前还不能自行执行这一条，仍需您亲自去做：",
       "never": {
-        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。"
+        "money": "转移资金需要支付连接，而 ScaleX 目前还没有。在此之前，我可以在{screen}上为您准备一笔付款，由您在自己的银行完成。",
+        "fake_activity": "我不会购买粉丝、点赞、评论或评价，也不会自动评论。那些不是真实客户，Instagram 也会清除此类行为。请改用{screen}中的帖子和证明。"
       },
       "do": {
         "failed": "没有完成：{why}",
@@ -7050,7 +7241,8 @@
         "ladderDone": "完成：{capability}现在处于第 {station} 级。",
         "cancelNone": "没有可以取消的、已发给供应商的订单。",
         "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。"
-      }
+      },
+      "pages": "我会按您企业的名称、城市和网站查找主页。在您确认之前，不会保存任何一个。"
     }
   },
   "mode": {
@@ -7602,7 +7794,7 @@
       "country": "{count, plural, other {有 # 个国家无法识别，已标为未知。}}",
       "label": "导入",
       "title": "导入您的客户名单",
-      "prose": "粘贴来自您的收银系统、预约系统、网店或电子表格的 CSV。可以包含这些列：email、name、phone、country（决定适用哪些邮件规则）、last order date、order count、total spent。请说明这些人同意接收什么以及是如何同意的。这会记录在每个人名下。",
+      "prose": "粘贴来自您的收银系统、预约系统、网店或电子表格的 CSV。可以包含这些列：email、name、phone、country（决定适用哪些邮件规则）、last order date、order count、total spent。请说明这些人同意接收什么以及是如何同意的。这会记录在每个人名下。也可以使用订单导出文件：每行一个订单。",
       "csv": "您的名单（CSV）",
       "status": "他们同意了什么",
       "option": {
@@ -7726,7 +7918,8 @@
         "message_incomplete": "邮件缺少其所在地法律要求的内容",
         "no_email": "没有邮箱地址",
         "contact_gone": "已不在您的客户中",
-        "duplicate_address": "与另一位收件人地址相同"
+        "duplicate_address": "与另一位收件人地址相同",
+        "written_recently": "最近一个月内已发过邮件"
       },
       "unknown": "{count, plural, other {可能已发出 # 封邮件：邮件服务没有确认是否发出。在这个营销活动中，我不会再向这些客户发送。}}",
       "verdict": {
@@ -7760,6 +7953,63 @@
       },
       "subjectFrom": "来自{business}的消息",
       "subjectPlain": "来自我们的消息"
+    },
+    "today": {
+      "title": "今天可以联系的客户",
+      "notNow": "暂不",
+      "notNowName": "暂不联系：{name}",
+      "subject": "邮件主题",
+      "message": "内容",
+      "change": "修改",
+      "again": "另写一封",
+      "write": "撰写邮件",
+      "writing": "正在撰写…",
+      "noMessage": "给他们的邮件尚未撰写。",
+      "save": "保存",
+      "cancel": "取消",
+      "send": "{count, plural, other {发送给 # 人}}",
+      "sending": "正在发送…",
+      "chooseSomebody": "请选择客户",
+      "sent": "{count, plural, other {已发送给 # 人。}}",
+      "later": "{count, plural, other {另有 # 人将在接下来几天出现。}}",
+      "notAgreed": "{count, plural, other {另有 # 人未同意接收邮件。}}",
+      "nobody": "今天没有需要联系的客户。",
+      "noDates": "添加订单日期，即可看到谁该回来了。",
+      "addDates": "导入订单日期",
+      "results": "最近 {days} 天：已联系 {written} 人，其中 {back} 人再次光顾。",
+      "second": "{of} 位首次光顾的客户中，有 {came} 位来了第二次。",
+      "needs": "发送前，邮件还需要：{gaps}。",
+      "unsubscribe": "[专属退订链接]",
+      "group": {
+        "righted": "问题已解决",
+        "second": "来过一次",
+        "late": "比平时久未光顾",
+        "thanks": "值得感谢"
+      },
+      "why": {
+        "righted": "{days, plural, other {# 天前已答复}}",
+        "second": "{days, plural, other {上次光顾是 # 天前}}",
+        "lateOwn": "通常每 {usual} 天来一次，这次已过 {days} 天",
+        "lateMost": "已 {days} 天未光顾，多数客户每 {usual} 天来一次",
+        "thanks": "{visits, plural, other {来过 # 次}}",
+        "best": "您的优质客户之一"
+      },
+      "error": {
+        "failed": "操作未完成，请重试。",
+        "nobody": "名单已更新，以下为最新情况。",
+        "changed": "邮件内容已更改，请再次阅读后发送。",
+        "gaps": "邮件仍缺少法律要求的信息，未发送任何内容。",
+        "limit": "您设定了限制：{limit}",
+        "empty": "请填写主题和内容。",
+        "too_long": "内容过长。",
+        "slot": "退订链接会自动添加，请从正文中删除。",
+        "not_written": "给他们的邮件尚未撰写。",
+        "written_enough": "今天新撰写的邮件已够多。请修改这一封，或明天再试。",
+        "signed_out": "请先登录。"
+      },
+      "suggests": "Lex 目前只建议邮件：会记录您的同意，但不会发送。",
+      "recorded": "已记录您的同意，未发送任何内容。",
+      "ladder": "Lex 可以做什么"
     }
   },
   "studio": {
@@ -9725,6 +9975,14 @@
         "toConfirm": "待确认",
         "foot": "由 ScaleX 准备。ScaleX 仅在企业批准后才会取消订单，且从不支付订单。"
       }
+    },
+    "today": {
+      "subject": {
+        "righted": "现在一切都好吗？",
+        "second": "感谢您的光临",
+        "late": "期待您再次光临",
+        "thanks": "谢谢您"
+      }
     }
   },
   "push": {
@@ -11536,7 +11794,11 @@
         "lapsing": "渐少客户",
         "new": "新客户",
         "vip": "最佳客户",
-        "abandoned_cart": "留下未结账购物车的顾客"
+        "abandoned_cart": "留下未结账购物车的顾客",
+        "today_righted": "问题已解决",
+        "today_second": "来过一次",
+        "today_late": "比平时久未光顾",
+        "today_thanks": "值得感谢"
       },
       "all": "所有分组",
       "evidence": {
@@ -11574,6 +11836,12 @@
         "winbackUpside": "他们重新开始购买。您的记录中目前有他们的 {count, plural, other {{n} 笔订单}}。",
         "winbackUpsideUnknown": "他们重新开始购买。您的记录中没有他们以前下过多少订单。",
         "winbackUpsideEarlier": "赢回一位已沉寂的客户比赢得一位陌生人更省钱。"
+      },
+      "today": {
+        "righted": "{count, plural, other {联系 # 位问题已答复的客户}}",
+        "second": "{count, plural, other {邀请 # 位来过一次的客户}}",
+        "late": "{count, plural, other {联系 # 位久未光顾的老客户}}",
+        "thanks": "{count, plural, other {感谢 # 位优质客户}}"
       }
     },
     "compliance": {
@@ -11617,7 +11885,9 @@
       "law_review_stale": "邮件法规则在上次审核（{date}）之后有变，那次审核已不再覆盖它们，在重新审核之前任何营销活动都不会发送。",
       "first_campaign_unreviewed": "这是您的第一个营销活动，所以 ScaleX 的工作人员会在发送前阅读它。营销活动共用 ScaleX 的发件地址，这样能让它对所有人都保持可信。审核记录下来后就会发送。",
       "real_sends_off": "{label}已关闭，直到为期两周的无人值守测试完成。什么都没有发送；仍保持已批准状态。开启后的第一次运行就会发送。",
-      "real_sends_label": "营销活动邮件"
+      "real_sends_label": "营销活动邮件",
+      "list_lapsed": "此名单已超过一周，因此不再发送。仍需联系的客户在今天的名单上。",
+      "ladder_off": "Lex 目前对营销活动邮件只观察。请先在“Lex 可以做什么”中提升。"
     },
     "send": {
       "sent": "已发送。每位收件人都在发送的那一刻再次检查过。",
@@ -11933,7 +12203,11 @@
         "metaCantRead": "{provider}：该令牌无法读取广告账户 act_{account}。请把该广告账户分配给系统用户，并给令牌 ads_read 权限",
         "metaNeedsAdsRead": "{provider}：该令牌需要 ads_read 权限",
         "metaPerms": "{provider}：无法读取该令牌的权限",
-        "shopifyProtected": "{provider}：该应用尚未获准读取订单。请在其 Settings 中选择受保护客户数据旁的 Manage，然后选择 Request access"
+        "shopifyProtected": "{provider}：该应用尚未获准读取订单。请在其 Settings 中选择受保护客户数据旁的 Manage，然后选择 Request access",
+        "accessEnded": "{provider}：您给予 ScaleX 的许可已结束。请重新连接并登录",
+        "renewalUnavailable": "{provider}：ScaleX 暂时无法续期访问权限",
+        "gaSignedInCantRead": "{provider}：您登录时使用的 Google 账户已无法读取媒体资源 {property}",
+        "scSignedInCantRead": "{provider}：您登录时使用的 Google 账户已无法读取 {site}"
       },
       "posting": {
         "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“已连接的平台”中重新连接 TikTok。",
@@ -13917,7 +14191,7 @@
     },
     "hero": {
       "kicker": "适合各种规模的企业",
-      "lede": "ScaleX 替您打理营销、广告和网站，找出让您亏钱的地方，经您批准后修正。",
+      "lede": "ScaleX 找出您的营销、广告和网站在哪里亏钱、在哪里还能多赚，并备好每项修正。",
       "run": "免费检查我的企业",
       "see": "了解运作方式",
       "trust": "只读。无需密码。未经您同意，什么都不会改变。",
@@ -13926,7 +14200,7 @@
       "trustRead": "只读取",
       "trustPw": "无需密码",
       "trustYes": "未经您同意，什么都不会改变",
-      "titleA": "管理您企业的线上形象"
+      "titleA": "管理您企业的​线上形象"
     },
     "tour": {
       "aria": "产品导览：ScaleX 连接一家店铺，建立它的事实表，找出亏钱的地方，制定方案，并在所有者同意后执行",
@@ -14015,7 +14289,7 @@
     },
     "s1": {
       "kicker": "第 {n} 步：连接并回答",
-      "title": "几个问题。<em>每个答案</em>都连同来源一起保存。",
+      "title": "几个问题。<em>每个答案</em>都连同来源​一起保存。",
       "lede": "一次只问一个问题，“不确定”也可以。每个事实都附有日期和来源。",
       "interview": "访谈",
       "asks": "ScaleX 提问",
@@ -14043,7 +14317,7 @@
     },
     "s3": {
       "kicker": "钱去了哪里",
-      "title": "每天都在悄悄流失一点。<em>修好它</em>，就停了。",
+      "title": "每天都在悄悄​流失一点。<em>修好它，</em>就停了。",
       "lede": "低效的广告、空着的时段、积压的库存。您每批准一项修正，就堵上一处流失。",
       "leaking": "正在流失",
       "paused": "已暂停 · 已记录",
@@ -14059,14 +14333,14 @@
     "s4": {
       "kicker": "第 {n} 步：您的同意",
       "title": "<em>在您同意之前，</em>什么都不会发生。",
-      "lede": "每张卡片都写明改什么、值多少、怎么撤销。",
+      "lede": "每张卡片都写明改什么、值多少、能否撤销。",
       "proof": {
         "readOnly": "只读取",
-        "readOnlyWhy": "ScaleX 可以读取您的账户，但绝不会更改。",
+        "readOnlyWhy": "连接账户只允许 ScaleX 读取。要做任何更改，都需要您另行同意。",
         "graded": "已核对",
         "gradedWhy": "每个预测都会与实际发生的情况对比。",
         "undo": "可撤销",
-        "undoWhy": "每项改动在您同意之前就说明了如何撤销。",
+        "undoWhy": "在您同意之前，每项更改都会说明能否撤销以及如何撤销。",
         "labelled": "有标注",
         "labelledWhy": "AI 为您制作的任何内容都会标明由 AI 制作。"
       },
@@ -14103,7 +14377,7 @@
     },
     "s6": {
       "kicker": "价格",
-      "title": "免费开始。<em>只为</em>您允许它做的事付费。",
+      "title": "免费开始。<em>只为</em>您允许它​做的事付费。",
       "lede": "第一个月免费，ScaleX 只观察。之后它做多少，由您决定。",
       "fine": "按年付费可省五分之一。每增加一家企业，每月 {extra}。{report} 的一次性检查费用会从您的第一张账单中扣除。",
       "ladder": "信任阶梯",
@@ -14118,8 +14392,8 @@
       "stepN": "第 {n} 级",
       "what": {
         "watch": "每月检查您的数字并提出修正建议。不做任何改动。",
-        "act": "做您同意的事：发帖、广告、网站上的文字。",
-        "autonomous": "在您设定的限度内自主行动。若一个季度内赚不到费用的 {times} 倍，下个季度免费。"
+        "act": "为您备好帖子和广告，更新网站上的文字，每一项都先征求您的同意。",
+        "autonomous": "在您设定的限度内自主行动。若一个季度内完成至少 {min} 次测量，成果却不到费用的 {times} 倍，下个季度免费。"
       },
       "perMonth": "每月"
     },
@@ -14143,7 +14417,7 @@
     },
     "s8": {
       "kicker": "免费检查",
-      "title": "您的企业处在什么位置，<em>{minutes} 分钟内看清。</em>",
+      "title": "您的企业​处在什么位置，<em>{minutes} 分钟内看清。</em>",
       "lede": "把您的销售额与 Eurostat 同类企业的数据对照。无需账户。",
       "try": "试一试，演示数据",
       "yourBusiness": "您的企业",
@@ -14155,15 +14429,17 @@
       "average": "欧盟平均，不超过 {people} 人的企业：{amount}（Eurostat，{year}{estimated, select, yes {，估计值} other {}}）"
     },
     "s9": {
-      "sizeA": "ScaleX 面向每周都有销售的小企业。如果您的企业太小而无法读取，它会在您付费前告诉您。",
+      "sizeA": "ScaleX 面向每周都有销售的小企业。在您付费之前，免费检查就会告诉您，您的企业处在什么位置。",
       "eraseQ": "AI 能看到什么？我可以删除吗？",
-      "eraseA": "只有您连接并告诉它的内容。您可以随时删除您的企业。",
+      "eraseA": "只有您连接的和您告诉它的内容。您可以随时要求删除您的企业。",
       "title": "常见问题",
       "passwordQ": "需要我的密码吗？",
       "passwordA": "不需要。您以只读权限连接账户，随时可以撤销。",
       "changeQ": "ScaleX 会不经我同意就做改动吗？",
-      "changeA": "不会。在您点击“批准”之前什么都不会改变。每项改动都可以撤销。",
-      "sizeQ": "我的企业规模合适吗？"
+      "changeA": "不会。每项更改都由您批准，或由您设定它可以行动的范围。每一项都会说明能否撤销。",
+      "sizeQ": "我的企业是不是太小了？",
+      "bigQ": "我的企业是不是太大了？",
+      "bigA": "无论您有多少员工，价格都不变。拥有自建系统和各职能部门的公司，需要的会超出 ScaleX 所能提供的。"
     },
     "meta": {
       "title": "ScaleX：管理您企业的线上形象"
@@ -14791,7 +15067,12 @@
       "test_big_change": "订单这么少时，一次测试只能看出较大的变化。",
       "test_ad_chance": "能赚回费用的广告，结果低于 {stop, number} 的可能性最多为 {percent, number}%。这个上限是我们的假设。",
       "last_channel_twice": "这里连续两次测试都难以判定，因此停止这个渠道。",
-      "last_ad_twice": "这个产品连续两次广告都难以判定，因此不再为它投放广告。"
+      "last_ad_twice": "这个产品连续两次广告都难以判定，因此不再为它投放广告。",
+      "pages_published": "这里已经发布了 {posts, number} 条帖子，所以有内容可看。",
+      "pages_empty": "您说目前还没有发布任何内容，所以先做可看的内容和证明。",
+      "pages_posting": "您说您已经在发帖，所以有内容可看。",
+      "pages_new": "目前还没有销售，所以您的页面也视为新的。这是我们的假设。",
+      "money_nothing_to_see": "广告会把人带到您的页面，所以先发布帖子和证明。"
     },
     "over": "这四周已经结束。下一个计划会以这次的结果为基础。",
     "result": {
@@ -14825,6 +15106,93 @@
       "twice": {
         "one_ad": "第二次仍难以判定。请停止投放广告。",
         "main_channel": "第二次仍难以判定。请尝试下一个渠道。"
+      }
+    },
+    "funnel": {
+      "name": "从初次看到到购买",
+      "label": "计划分三个阶段：人们看到您、信任您、购买。",
+      "title": {
+        "empty": "先有内容可看、有理由信任，<g>再谈成交</g>。",
+        "start": "您的四周分为三个阶段，<g>各有各的帖子</g>。",
+        "counted": "您的四周分为三个阶段，<g>并附上各阶段的统计数</g>。",
+        "look": "大多数人停在<b>看到帖子和访问网站之间</b>。",
+        "buy": "大多数人停在<b>访问网站和下单之间</b>。",
+        "even": "两步流失的比例差不多，<g>所以先从第一步开始</g>。"
+      },
+      "stage": {
+        "get_noticed": "人们看到您",
+        "build_trust": "人们信任您",
+        "ask_for_the_sale": "人们购买"
+      },
+      "unit": {
+        "views": "{count, plural, other {次帖子浏览}}",
+        "visits": "{count, plural, other {次网站访问}}",
+        "orders": "{count, plural, other {笔订单}}",
+        "bookings": "{count, plural, other {次已完成的预约}}",
+        "social": "{count, plural, other {其中 {n} 次来自社交媒体}}",
+        "viewsSome": "{count, plural, other {次浏览}}，已读取 {posts} 条帖子中的 {read} 条"
+      },
+      "why": {
+        "get_noticed": "未统计。请连接 Instagram 或 Facebook。",
+        "build_trust": "未统计。请连接 Google Analytics。",
+        "ask_for_the_sale": "未统计。请连接您的店铺。",
+        "no_posts": "这四周没有发布帖子。",
+        "soon": "尚未统计满四周。",
+        "not_read": "这些帖子的浏览量目前尚不读取。",
+        "no_site": "未统计。我们没有您的网站地址。"
+      },
+      "share": {
+        "some": "每 {per} 人有 {n} 人继续",
+        "under": "每 {per} 人不到 {one} 人",
+        "none": "没有人继续",
+        "short": "{n}/{per}",
+        "shortUnder": "不到 {one}/{per}"
+      },
+      "out": "已发布 {out}/{planned}",
+      "mean": {
+        "next": "下一条：{day}",
+        "late": "{count, plural, other {有 # 条已延迟}}",
+        "pace": "稳定节奏：每周 {count, number} 条",
+        "proof": "您自己的证明会写进帖子",
+        "proofNone": "告诉我们您能拿出什么证明",
+        "reviews": "{count, plural, other {# 条近期评价}}",
+        "reviewsNone": "请满意的客户留下评价",
+        "profile": "保持资料完整",
+        "comments": "亲自回复每条评论",
+        "offer": "一个主推：{offer}",
+        "offerNone": "告诉我们您卖什么",
+        "link": "一个链接：{site}",
+        "linkNone": "添加一个可点击的链接",
+        "email": "{count, plural, other {# 位客户同意接收邮件}}",
+        "emailNone": "询问客户是否愿意接收邮件",
+        "ad": "一次小规模广告测试，待您批准",
+        "adHeld": "广告等首批帖子发布后再投",
+        "adNone": "本计划不含广告"
+      },
+      "how": {
+        "dots": "每个圆点是计划中的一条内容。实心表示已发布。",
+        "band": "绿色带先是来自社交媒体的访问，然后是订单。",
+        "stop": "红色斜纹部分是停下比例最大的地方。",
+        "bandBuy": "绿色带表示最终下单的访问。"
+      },
+      "src": "{from} 至 {to}。数据来源：{sources}。",
+      "srcNone": "内容来自您的计划。目前尚无统计。",
+      "next": {
+        "calendar": "安排帖子",
+        "first": "发布第一条帖子",
+        "address": "添加您的网站",
+        "link": "在帖子中放一个清晰的链接",
+        "site": "检查访客到达的页面",
+        "views": "连接 Instagram 或 Facebook",
+        "visits": "连接 Google Analytics",
+        "sales": "连接您的店铺",
+        "post": "查看下一条帖子"
+      },
+      "table": {
+        "stage": "阶段",
+        "people": "统计数",
+        "out": "已发布",
+        "planned": "计划"
       }
     }
   },
@@ -15472,5 +15840,412 @@
         "graded": "需要 {need} 个已有结果的预测；您现在有 {have} 个。"
       }
     }
+  },
+  "style": {
+    "title": "您的风格",
+    "quoted": "“{word}”",
+    "rest": {
+      "none": "告诉我们，您的帖子、视频和邮件应该是什么样子、什么语气。",
+      "start": "描述一下",
+      "change": "修改",
+      "used": "用于每一份新草稿。",
+      "stop": "停止使用",
+      "stopAsk": "恢复为 ScaleX 的默认风格？",
+      "stopYes": "是，停止使用",
+      "keep": "保留我的"
+    },
+    "write": {
+      "ask": "您的帖子和视频应该是什么样子、什么语气？",
+      "already": "来自您的访谈：{words}",
+      "examples": "或从示例开始",
+      "more": "用词、禁忌和您喜欢的例子",
+      "comma": "用逗号分隔",
+      "say": "要用的词",
+      "neverSay": "绝不用的词",
+      "neverShow": "绝不展示",
+      "neverOther": "其他",
+      "links": "您喜欢的帖子或视频链接",
+      "pictures": "您喜欢的图片",
+      "picture": "图片",
+      "addPicture": "添加图片",
+      "sending": "正在添加…",
+      "remove": "移除",
+      "go": "继续",
+      "reading": "正在阅读…",
+      "cancel": "取消",
+      "linksHint": "{count, plural, other {最多 # 个链接，每行一个}}"
+    },
+    "example": {
+      "calm": "平静而温暖。自然光，慢镜头，手工操作的特写。用词朴素，不用感叹号。",
+      "bold": "节奏快、有冲劲。快速剪辑，色彩鲜明，带点俏皮。短句，直奔主题。",
+      "maker": "像参观工坊一样。展示制作过程，真实、不加修饰，用简单的话讲解。"
+    },
+    "never": {
+      "faces": "人脸",
+      "children": "儿童",
+      "prices": "价格",
+      "staff": "我们的团队",
+      "interior": "店内环境",
+      "competitors": "其他企业"
+    },
+    "check": {
+      "meta": "尚未启用",
+      "lead": "我们是这样理解的。不对的地方请修改。",
+      "failed": "请在您在意的每一行写几个词。",
+      "open": "由 ScaleX 决定",
+      "use": "使用此风格",
+      "back": "修改我写的内容",
+      "limit": "请在您在意的每一行写几个词。",
+      "nothing_to_read": "请在您在意的每一行写几个词。",
+      "unread": "{count, plural, other {有 # 个例子无法打开。}}"
+    },
+    "line": {
+      "mood": "氛围",
+      "pace": "节奏",
+      "colours": "色彩与光线",
+      "framing": "构图",
+      "words": "用语"
+    },
+    "short": {
+      "mood": "氛围",
+      "pace": "节奏",
+      "colours": "色彩",
+      "framing": "构图",
+      "words": "用语"
+    },
+    "followed": {
+      "lines": "遵循您的风格：{lines}。",
+      "none": "您的风格在这里没有适用之处。",
+      "said": "用到了您的词：{words}。",
+      "still": "仍含有您绝不想用的词：{words}。"
+    },
+    "error": {
+      "empty": "请先写几句话。",
+      "nothing": "请至少填写一行。",
+      "too_long": "内容太长，请缩短。",
+      "link": "其中一个链接不是有效的网址。",
+      "never_and_say": "有一个词同时出现在两个列表中。",
+      "line": "只写外观或语气：不要写价格、折扣或链接。",
+      "no_draft": "已在另一个窗口中修改，请刷新页面。",
+      "picture": "无法添加 {name}。",
+      "sign_in": "请先登录。",
+      "failed": "操作失败，请重试。"
+    }
+  },
+  "ownPages": {
+    "title": {
+      "found": "{count, plural, other {这些是您的主页吗？}}",
+      "looking": "正在查找您的主页",
+      "town": "查找您的主页",
+      "nothing": "没有找到您的主页",
+      "kept": "您的主页",
+      "soon": "请先填写名称和国家"
+    },
+    "why": {
+      "site": "您的网站上有此链接",
+      "given": "您填写的网站地址",
+      "name_town": "名称和城市相同",
+      "part_town": "名称相近，城市相同",
+      "name": "名称相同",
+      "said": "由您添加"
+    },
+    "yes": "是我们的",
+    "no": "不是我们的",
+    "none": "我们没有",
+    "added": "已添加",
+    "open": "在新标签页中打开 {address}",
+    "town": "城市",
+    "find": "查找我们的主页",
+    "link": {
+      "label": "您主页的链接",
+      "add": "添加",
+      "another": "添加其他主页"
+    },
+    "noneAll": "我们没有主页",
+    "again": "重新查找",
+    "soon": "打开访谈",
+    "change": "更改",
+    "problem": {
+      "moved": "内容刚刚有变动，这是目前的情况。",
+      "not_a_page": "这不是主页链接。请复制您主页的地址。",
+      "not_a_town": "请只填写城市名称。",
+      "failed": "未能提交，请重试。"
+    }
+  },
+  "accountSettings": {
+    "title": "您的账户设置便于被人找到吗？",
+    "tabs": "账户",
+    "check": "立即检查",
+    "checking": "正在检查",
+    "connect": "连接 {platform}",
+    "count": {
+      "change": "{count, plural, other {# 项待更改}}",
+      "ask": "{count, plural, other {# 项待回答}}",
+      "right": "{count, plural, other {# 项正确}}"
+    },
+    "head": {
+      "change": "待更改",
+      "ask": "是这样吗？",
+      "right": "正确"
+    },
+    "yes": "是",
+    "no": "否",
+    "none": "不适用",
+    "done": "已完成",
+    "now": "目前：{value}",
+    "holiday": "下一个：{day}",
+    "source": "来源",
+    "sourceOf": "来源：{setting}",
+    "seen": "读取于 {day}",
+    "told": "由您确认，{day}",
+    "not": "已不是",
+    "applies": "其实适用",
+    "unread": "{count, plural, other {ScaleX 可以自行读取 # 项设置。}}",
+    "stale": "{count, plural, other {# 项回答已超过一个月。}}",
+    "same": "没有变化",
+    "allSet": "一切就绪。每月会再次检查。",
+    "outcome": {
+      "right": "已勾选。",
+      "still": "{platform} 仍显示原来的设置。",
+      "failed": "{platform} 没有响应，请一分钟后再试。"
+    },
+    "error": {
+      "signIn": "请先登录再操作。",
+      "running": "已在进行中，请一分钟后再试。",
+      "often": "今天已检查多次，请明天再试。",
+      "nothing": "无法读取任何已连接的账户，请重新连接。",
+      "failed": "操作失败，请稍后再试。"
+    },
+    "set": {
+      "ig_public": {
+        "goal": "公开账户",
+        "ask": "账户是公开的吗？",
+        "why": "私密帖子不会出现在搜索和“发现”中。",
+        "path": "主页 > 菜单 > 账户隐私设置 > 私密账户：关闭"
+      },
+      "ig_professional": {
+        "goal": "专业账户",
+        "ask": "这是专业账户，而不是个人账户吗？",
+        "why": "只有专业账户才可能出现在 Google 搜索结果中。",
+        "path": "主页 > 菜单 > 账户类型和工具"
+      },
+      "ig_status": {
+        "goal": "账户状态没有问题",
+        "ask": "账户状态页面显示一切正常吗？",
+        "why": "那里会说明 Instagram 是否推荐您。",
+        "path": "主页 > 菜单 > 设置 > 账户状态"
+      },
+      "ig_name": {
+        "goal": "名称中写明您做什么",
+        "ask": "名称是否写明您做什么？",
+        "why": "搜索会把它与人们输入的词进行比较。",
+        "path": "主页 > 编辑主页 > 名称"
+      },
+      "ig_bio": {
+        "goal": "简介中写明您做什么",
+        "ask": "简介是否写明您做什么？",
+        "why": "Instagram 建议这样做，便于被搜索到。",
+        "path": "主页 > 编辑主页 > 个人简介"
+      },
+      "ig_place": {
+        "goal": "简介中写明所在城市",
+        "ask": "简介是否写明您所在的城市？",
+        "why": "附近的人更容易找到您。",
+        "path": "主页 > 编辑主页 > 个人简介"
+      },
+      "ig_engines": {
+        "goal": "允许帖子出现在搜索引擎中",
+        "ask": "是否允许搜索引擎显示您的帖子？",
+        "why": "Google 和必应可以显示您的照片和视频。",
+        "path": "主页 > 菜单 > 账户隐私设置 > 搜索引擎结果：开启"
+      },
+      "ig_suggest": {
+        "goal": "在相似账户旁获得推荐",
+        "ask": "账户推荐是否已开启？",
+        "why": "关闭后，您不会在其他主页上被推荐。",
+        "path": "instagram.com > 主页 > 编辑主页 > 在主页中显示账户推荐"
+      },
+      "ig_age": {
+        "goal": "不设年龄下限，除非只面向成年人销售",
+        "ask": "年龄下限是否已关闭，或因法律要求而设？",
+        "why": "未达年龄的人看不到您的帖子。",
+        "path": "主页 > 菜单 > 账户类型和工具 > 其他 > 年龄下限"
+      },
+      "ig_quality": {
+        "goal": "以高清画质上传",
+        "ask": "是否已开启高清画质上传？",
+        "why": "低分辨率的 Reels 展示得更少。",
+        "path": "主页 > 菜单 > 影音内容质量 > 以高清画质上传"
+      },
+      "ig_comments": {
+        "goal": "所有人都能评论",
+        "ask": "所有人都能评论吗？",
+        "why": "Instagram 为“发现”挑选帖子时会考虑评论。",
+        "path": "主页 > 菜单 > 设置 > 评论"
+      },
+      "ig_facebook": {
+        "goal": "Reels 也在 Facebook 上获得推荐",
+        "ask": "您的 Reels 会在 Facebook 上被推荐吗？",
+        "why": "同一条 Reels 也能触达 Facebook 上的人。",
+        "path": "新建 Reels > 在 Facebook 上推荐 > 开启，适用于所有 Reels"
+      },
+      "fb_published": {
+        "goal": "公共主页已发布",
+        "ask": "公共主页已发布吗？",
+        "why": "没有人能找到未发布的公共主页。",
+        "path": "设置与隐私 > 设置 > 访问和控制 > 发布公共主页"
+      },
+      "fb_status": {
+        "goal": "公共主页状态没有问题",
+        "ask": "公共主页状态显示一切正常吗？",
+        "why": "多次违规会减少帖子的覆盖范围。",
+        "path": "设置与隐私 > 设置 > 公共主页设置 > 公共主页状态"
+      },
+      "fb_limits": {
+        "goal": "没有不必要的国家或年龄限制",
+        "ask": "公共主页没有不必要的限制吗？",
+        "why": "被限制的人看不到公共主页。",
+        "path": "设置与隐私 > 设置 > 粉丝和公开内容 > 国家和年龄限制"
+      },
+      "fb_category": {
+        "goal": "最贴切的类别",
+        "ask": "这是最贴切的类别吗？",
+        "why": "Facebook 在搜索和推荐中会用到它。",
+        "path": "公共主页 > 简介 > 类别"
+      },
+      "fb_place": {
+        "goal": "公共主页上有地址",
+        "ask": "公共主页上有您的地址吗？",
+        "why": "有地址，公共主页就可能出现在附近的搜索中。",
+        "path": "公共主页 > 简介 > 地址"
+      },
+      "fb_about": {
+        "goal": "写明您做什么的简介",
+        "ask": "公共主页是否写明您做什么？",
+        "why": "Facebook 会据此推荐公共主页。",
+        "path": "公共主页 > 简介 > 描述"
+      },
+      "fb_username": {
+        "goal": "设置用户名",
+        "ask": "公共主页有用户名吗？",
+        "why": "Facebook 表示，用户名有助于人们找到您。",
+        "path": "设置与隐私 > 设置 > 公共主页设置 > 名称 > 用户名"
+      },
+      "tt_public": {
+        "goal": "公开账户",
+        "ask": "账户是公开的吗？",
+        "why": "私密账户只有获准的人才能看到。",
+        "path": "主页 > 菜单 > 设置与隐私 > 私密账户：关闭"
+      },
+      "tt_status": {
+        "goal": "获得 TikTok 推荐",
+        "ask": "您的用户名下方没有提示吗？",
+        "why": "那里出现提示，表示 TikTok 不再推荐您。",
+        "path": "主页 > 用户名下方的提示 > 申诉"
+      },
+      "tt_audience": {
+        "goal": "面向所有年龄，除非只面向成年人销售",
+        "ask": "仅限成年人的限制是否已关闭，或因法律要求而设？",
+        "why": "开启后，未登录的人也看不到您。",
+        "path": "主页 > 菜单 > 设置与隐私 > 受众控制"
+      },
+      "tt_comments": {
+        "goal": "评论已开启",
+        "ask": "评论已开启吗？",
+        "why": "TikTok 挑选视频时会考虑评论。",
+        "path": "主页 > 菜单 > 设置与隐私 > 评论"
+      },
+      "tt_remix": {
+        "goal": "合拍和拼接已开启",
+        "ask": "合拍和拼接已开启吗？",
+        "why": "TikTok 把两者都列为扩大受众的方式。",
+        "path": "主页 > 菜单 > 设置与隐私 > 合拍，然后拼接"
+      },
+      "tt_suggest": {
+        "goal": "向他人推荐此账户",
+        "ask": "此账户会被推荐给他人吗？",
+        "why": "TikTok 会把它展示给与您互传链接的人。",
+        "path": "主页 > 菜单 > 设置与隐私 > 联系人和位置"
+      },
+      "yt_kids": {
+        "goal": "未标为面向儿童，除非确实如此",
+        "ask": "频道的观众设置正确吗？",
+        "why": "面向儿童的视频没有评论和通知铃铛。",
+        "path": "YouTube 工作室 > 设置 > 频道 > 高级设置 > 观众"
+      },
+      "yt_age": {
+        "goal": "没有不必要的年龄限制",
+        "ask": "您的视频没有年龄限制吗？",
+        "why": "未成年人和未登录的人无法观看受限视频。",
+        "path": "YouTube 工作室 > 内容 > 某个视频 > 年龄限制"
+      },
+      "yt_remix": {
+        "goal": "允许混剪",
+        "ask": "他人可以混剪您的视频吗？",
+        "why": "YouTube 表示，这可能带来新观众。",
+        "path": "YouTube 工作室 > 内容 > 某个视频 > 展开 > Shorts 混剪功能"
+      },
+      "yt_phone": {
+        "goal": "电话号码已验证",
+        "ask": "频道的电话号码已验证吗？",
+        "why": "验证后可以使用自定义缩略图。",
+        "path": "youtube.com/verify"
+      },
+      "gb_verified": {
+        "goal": "已验证",
+        "ask": "资料已验证吗？",
+        "why": "已验证的资料会显示在 Google 搜索和地图上。",
+        "path": "您的 Google 商家资料 > 验证"
+      },
+      "gb_open": {
+        "goal": "标为营业中",
+        "ask": "Google 显示您在营业，而不是已停业吗？",
+        "why": "标为停业的地点可能排在营业地点之后。",
+        "path": "您的 Google 商家资料 > 修改资料 > 营业时间"
+      },
+      "gb_category": {
+        "goal": "最贴切的主要类别",
+        "ask": "这是最贴切的主要类别吗？",
+        "why": "Google 表示，它会影响您的本地排名。",
+        "path": "您的 Google 商家资料 > 修改资料 > 类别"
+      },
+      "gb_hours": {
+        "goal": "真实的营业时间",
+        "ask": "营业时间已填写并且正确吗？",
+        "why": "营业中的地点排名更靠前。",
+        "path": "您的 Google 商家资料 > 修改资料 > 营业时间"
+      },
+      "gb_special": {
+        "goal": "下一个公众假期的营业时间",
+        "ask": "节假日营业时间已填写吗？",
+        "why": "Google 要求填写，用于本地排名。",
+        "path": "您的 Google 商家资料 > 修改资料 > 营业时间 > 特殊营业时间"
+      },
+      "gb_contact": {
+        "goal": "电话和网站",
+        "ask": "电话和网站已填写吗？",
+        "why": "完整的资料更有可能出现在本地搜索中。",
+        "path": "您的 Google 商家资料 > 修改资料 > 联系方式"
+      },
+      "gb_place": {
+        "goal": "地址或服务区域",
+        "ask": "地址或服务区域已填写吗？",
+        "why": "Google 会按距离排名。",
+        "path": "您的 Google 商家资料 > 修改资料 > 位置"
+      },
+      "gb_about": {
+        "goal": "简介",
+        "ask": "有写明您做什么的简介吗？",
+        "why": "完整的资料更有可能出现在本地搜索中。",
+        "path": "您的 Google 商家资料 > 修改资料 > 简介 > 说明"
+      },
+      "gb_photos": {
+        "goal": "地点和工作的照片",
+        "ask": "有地点和工作的照片吗？",
+        "why": "Google 在排名建议中提到照片。",
+        "path": "您的 Google 商家资料 > 照片 > 添加照片"
+      }
+    },
+    "more": "{count, plural, other {还有 # 项}}"
   }
 }

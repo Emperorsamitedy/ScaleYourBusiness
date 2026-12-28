@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   env,
   googleAdsMissing,
+  googleDataEnv,
   higgsfieldEnv,
   mediaProviderSetting,
   pushServiceSetting,
@@ -16,6 +17,27 @@ const saved = { ...process.env };
 
 afterEach(() => {
   process.env = { ...saved };
+});
+
+describe("Google's one button for Analytics and Search Console (task 120)", () => {
+  const shared = { GOOGLE_CLIENT_ID: "g", GOOGLE_CLIENT_SECRET: "s" };
+  const own = { GOOGLE_DATA_CLIENT_ID: "d", GOOGLE_DATA_CLIENT_SECRET: "t" };
+  it("is offered with a client and a stated access, its own client first", () => {
+    expect(googleDataEnv({ ...shared, GOOGLE_DATA_ACCESS: " Production " })).toMatchObject({
+      client_id: "g",
+      access: "production",
+    });
+    expect(googleDataEnv({ ...shared, ...own, GOOGLE_DATA_ACCESS: "testing" })).toMatchObject({
+      client_id: "d",
+      client_secret: "t",
+    });
+  });
+  it("isn't offered on a client alone, an unknown access, or half a client of its own", () => {
+    expect(googleDataEnv(shared)).toBeNull();
+    expect(googleDataEnv({ ...shared, GOOGLE_DATA_ACCESS: "live" })).toBeNull();
+    const half = { ...shared, GOOGLE_DATA_CLIENT_ID: "d", GOOGLE_DATA_ACCESS: "production" };
+    expect(googleDataEnv(half)).toBeNull();
+  });
 });
 
 describe("env", () => {

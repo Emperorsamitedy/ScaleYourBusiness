@@ -93,6 +93,9 @@ import { screenPrompt } from "./generate/guard";
 import { vendorMediaProvider } from "./generate/vendor";
 import { generateCandidatesFromProposal, proposeCandidates } from "./candidates";
 import { CANDIDATES_PER_BRIEF } from "./video-prompt";
+import { styleForClip } from "../style/rules";
+import { screenedStyle } from "../style/screen";
+import { ownerStyle } from "../style/store";
 import type { MediaStore } from "./media";
 import { configuredMediaStore } from "./media";
 import type { ContentItemRow } from "./media-item";
@@ -221,6 +224,8 @@ export function buildPrompt(args: {
   media: GeneratedMedia;
   brief?: BriefInput | null;
   direction?: string | null;
+  /** The owner's confirmed taste as a sentence (lib/style styleForClip); "" when there is none. */
+  style?: string;
 }): string {
   const planned = (args.item.provenance as { item?: { focus?: unknown; brief?: unknown } } | null)
     ?.item;
@@ -237,6 +242,7 @@ export function buildPrompt(args: {
       ? "A single still image, 4:5 portrait, for a social media post."
       : `A ${GENERATED_CLIP_SECONDS}-second vertical 9:16 video clip for a social media post.`,
     `Subject: ${wordsOf(subject)}.`,
+    ...(args.style ? [args.style] : []),
   ];
   const hook = args.brief?.hook?.trim();
   const script = args.brief?.script?.trim();
@@ -492,13 +498,16 @@ export async function proposeGeneration(args: {
     });
   }
 
+  const brands = await competitorNames(args.profileId);
+  const style = await ownerStyle(args.profileId);
   const prompt = buildPrompt({
     item,
     media,
     ...(brief ? { brief } : {}),
     ...(direction ? { direction } : {}),
+    style: style ? styleForClip(screenedStyle(style, brands), false) : "",
   });
-  const verdict = screenPrompt(prompt, await competitorNames(args.profileId));
+  const verdict = screenPrompt(prompt, brands);
   if (!verdict.ok) {
     throw new ContentError(
       `ScaleX won't propose that: ${verdict.reason} ("${verdict.matched}"). Reword the direction, or film it.`,

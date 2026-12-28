@@ -97,6 +97,9 @@ import type { ContentItemRow } from "./media-item";
 import { placeMedia } from "./media-item";
 import { ContentError } from "./plan";
 import { buildVideoPrompts, readVideoFacts } from "./video-prompt";
+import { styleForClip } from "../style/rules";
+import { screenedStyle } from "../style/screen";
+import { ownerStyle } from "../style/store";
 
 /** Rule 34: the budget line every candidate's cost is tagged with. */
 export const AI_VIDEO_WORKLOAD = "ai_video";
@@ -228,15 +231,17 @@ export async function proposeCandidates(args: {
   // P6-03b: a provider that can start from a still gets the owner's own photo,
   // so the clip shows the real thing the business sells.
   const reference = provider.jobs?.uploadImage ? await referencePhotoFor(args.profileId) : null;
+  const brands = await competitorNames(args.profileId);
+  const style = await ownerStyle(args.profileId);
   const built = buildVideoPrompts({
     facts,
     hook: found.hook,
     seconds: GENERATED_CLIP_SECONDS,
     photo: reference,
+    style: style ? styleForClip(screenedStyle(style, brands), reference !== null) : "",
   });
   if (!built) throw new ContentError(NEEDS_FACTS, 409);
   const prompts = built.slice(0, args.candidates);
-  const brands = await competitorNames(args.profileId);
   for (const prompt of prompts) {
     const verdict = screenPrompt(prompt, brands);
     if (!verdict.ok) {

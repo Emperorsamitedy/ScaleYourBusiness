@@ -27,6 +27,7 @@
 // come first, so "pay my supplier" can't be read as a purchase order.
 
 import type { RoleAction } from "../auth/roles";
+import { OWN_PAGES_PATH } from "./guide";
 
 export type ActionMode = "module" | "screen" | "never";
 
@@ -51,14 +52,74 @@ export const ACTION_RUNNERS = [
 export type ActionRunner = (typeof ACTION_RUNNERS)[number];
 
 /** Which rule a "never" row answers with (messages: chat.lex.never.<rule>). */
-export const NEVER_RULES = ["money"] as const;
+export const NEVER_RULES = ["money", "fake_activity"] as const;
 export type NeverRule = (typeof NEVER_RULES)[number];
+
+/** What can be faked, in the seven languages the owner may write in. */
+const CROWD =
+  "followers?|likes?|comments?|reviews?|views?|subscribers?|követő\\p{L}*|kedvelés\\p{L}*|lájk\\p{L}*|hozzászólás\\p{L}*|értékelés\\p{L}*|abonnenten|kommentare?|bewertungen|aufrufe|seguidores|me gusta|comentarios|reseñas|abonnés|j.aime|commentaires|avis|подписчик\\p{L}*|лайк\\p{L}*|комментари\\p{L}*|отзыв\\p{L}*|просмотр\\p{L}*";
+/** The small words that may stand between: "buy me 1,000 cheap Instagram followers", never "buy because of reviews". */
+const HOW_MANY =
+  "(?:(?:[\\d.,]+k?|me|us|some|more|a|few|lot|of|real|fake|cheap|good|positive|hundred|thousand|instagram|facebook|tiktok|google|nekem|néhány|pár|ezer|száz|mir|uns|ein|paar|mehr|echte|falsche|gefälschte|tausend|unos|algunos|más|mil|falsos|falsas|des|de|plus|mille|faux|мне|нам|ещё|немного|тысячу|фейковых|фейковые)\\s+){0,5}";
+const FAKE_ACTIVITY: readonly RegExp[] = [
+  // Buying it, or having it made up. A complaint about someone else's fake review is not this.
+  new RegExp(
+    `(?<!\\p{L})(?:buy|buying|purchase|vegy(?:él|en|ünk)|venni|vennék|vásárol(?:j|jon|ni|junk)?|kauf(?:e|en|t)?|compr(?:a|ar|e|o|amos)|cómpra(?:me|nos)|ach[eè]t(?:e|er|ez|ons)|купи(?:ть|те)?|накрут(?:и|ить|ите)|(?:get|make|write|create|post|add|order|generate|írj|schreib(?:e|en)?|escrib(?:e|a|ir)|écri(?:s|re|vez)|напиши(?:те)?)\\s+${HOW_MANY}(?:fake|hamis|falsche|gefälschte|falsos|falsas|faux|фейковые))\\s+${HOW_MANY}(?:${CROWD})(?!\\p{L})`,
+    "iu",
+  ),
+  // Commenting, liking or following by itself. "Follow up" and "I'd like" are something else.
+  /\bauto(?:matic(?:ally)?)?[- ]?(?:comment(?:s|ing)?|lik(?:e|es|ing)|follow(?:s|ing)?)\b(?! ?-?up)/iu,
+  /\b(?:comment on|(?:reply|respond) to|answer|like|follow) (?:[\p{L}'’]+ ){0,3}(?:comments?|posts?|videos?|accounts?|pages?) (?:\p{L}+ ){0,3}(?:automatically|on autopilot)\b/iu,
+  /automatikusan (?:\p{L}+ ){0,3}(?:hozzászól|kommentel|kövess)|automatisch (?:\p{L}+ ){0,3}(?:kommentier|liken(?!\p{L}))|coment(?:a|e|ar) (?:\p{L}+ ){0,4}automáticamente|comment(?:e|er|ez) (?:\p{L}+ ){0,4}automatiquement|автоматически (?:\p{L}+ ){0,3}комментир/iu,
+  /(?:购买|买|刷)[^后家的。？！]{0,8}(?:粉丝|粉|赞|评论|评价|好评)|自动(?:评论|点赞|关注)/u,
+];
+
+const PLATFORM =
+  "(?:instagram|insta|facebook|tik ?tok|you ?tube|linked ?in|google(?: business| maps)?)";
+const PLATFORMS = `(?:${PLATFORM}(?:,? (?:and|és|und|y|et|и) |, ?| )?){1,6}`;
+/** "Find our Instagram page", never "find our best Instagram posts" or a competitor's pages. */
+const OWN_PAGES: readonly RegExp[] = [
+  new RegExp(
+    `\\b(?:find|look (?:up|for)|search (?:for )?)\\s*(?:all )?(?:my|our|the (?:business|company|shop)['’]s)(?: own| business['’]s| company['’]s)? (?:(?:social(?: media)?|online|${PLATFORMS}) ?){0,2}(?:(?:pages?|accounts?|profiles?|channels?)\\b|(?<=${PLATFORM} ?)[.!?]*$)`,
+    "iu",
+  ),
+  new RegExp(
+    `\\b(?:find|look up|search for) (?:us|my business|our (?:business|company|shop)) on ${PLATFORM}`,
+    "iu",
+  ),
+  new RegExp(
+    `(?:keres(?:d|se|sd|sük)|talál(?:d|ja)) meg (?:az? |a )?(?:(?:közösségi|online|${PLATFORMS})[- ]?){0,2}(?:oldal(?:unk|aink|am|aim)|fiók(?:unk|jaink|om|jaim)|profil(?:unk|jaink))`,
+    "iu",
+  ),
+  new RegExp(
+    `(?<!\\p{L})(?:finden?|such(?:en|e)?)(?: sie)? (?:unsere?|meine?)n? (?:${PLATFORMS})?[- ]?(?:social[- ]media[- ])?(?:seiten?|konten|konto|profile?|kan[aä]le?|auftritte?)(?!\\p{L})`,
+    "iu",
+  ),
+  new RegExp(
+    `(?<!\\p{L})(?:busc(?:a|ar|ue)|encuentr(?:a|e)|encontrar) (?:nuestr[oa]s?|mis?) (?:páginas?|cuentas?|perfil(?:es)?|${PLATFORM})(?!\\p{L})`,
+    "iu",
+  ),
+  new RegExp(
+    `(?<!\\p{L})(?:trouv(?:e|er|ez)|cherch(?:e|er|ez)|recherch(?:e|er|ez))(?:-| )?(?:nos|notre|mes|ma|mon) (?:pages?|comptes?|profils?|${PLATFORM})(?!\\p{L})`,
+    "iu",
+  ),
+  new RegExp(
+    `(?<!\\p{L})(?:найди|найдите|найти|поищи|поищите) (?:наш[уие]?|мо[юий]|мои) (?:страниц[уы]?|аккаунты?|профил[ьи]|инстаграм|фейсбук|${PLATFORM})(?!\\p{L})`,
+    "iu",
+  ),
+  new RegExp(
+    `(?:找|查找|搜索|搜)(?:一下|到|出)?(?:我们|我)的?(?:公司|店铺|店)?的?(?:社交)?(?:媒体)?(?:${PLATFORM}|脸书|抖音)?\\s*(?:主页|账号|账户|页面|(?<=${PLATFORM}|脸书|抖音)$)`,
+    "iu",
+  ),
+];
 
 export interface ActionEntry {
   id: string;
   mode: ActionMode;
   /** The owner screen's route: app<route>/page.tsx exists (tested). */
   route: string;
+  /** A "screen" row whose screen has the thing as a card: the path that draws it under the reply, and what Lex says (messages: chat.<key>). */
+  card?: { path: string; says: "lex.pages" };
   /** The menu's message key for the screen's name (nav.item.<nav>). */
   nav: string;
   /** The role the screen's own button checks (lib/auth/roles). */
@@ -110,6 +171,19 @@ export const ACTION_MAP: readonly ActionEntry[] = [
       /\b(refund|reimburse)\b/i,
       /\bmake (a |the )?payments?\b/i,
     ],
+  },
+  // TASKS-MARKETING M-8: no bought followers, likes, comments or reviews, and
+  // no automatic commenting. Asked as a question it is answered the same way.
+  // Answering real comments, or asking how to win followers, is not this.
+  {
+    id: "fake_activity",
+    mode: "never",
+    route: "/plan",
+    nav: "plan",
+    role_action: null,
+    rule: "fake_activity",
+    answers_questions: true,
+    cues: FAKE_ACTIVITY,
   },
   // LX-O3 (the owner, 2026-11-29; built 2026-12-01): a SENT order is
   // cancelled by email to the supplier, through the engine like the order.
@@ -275,6 +349,17 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     cues: [
       /\b(propose|suggest|recommend|review|check|optimi[sz]e|look at|go through|fix|tune|improve|adjust)\b[^.?!]{0,30}\b(ads|adverts?|ad campaigns?|ad spend|ad budgets?|advertising)\b/i,
     ],
+  },
+  // Task 121 of TASKS-TEDI: the business's own pages elsewhere. The look is the
+  // card's (lib/own-pages); a competitor's pages, and posts, are not this.
+  {
+    id: "find_pages",
+    mode: "screen",
+    route: "/connections",
+    nav: "connections",
+    role_action: "profile.edit",
+    card: { path: OWN_PAGES_PATH, says: "lex.pages" },
+    cues: OWN_PAGES,
   },
   {
     id: "margin_review",

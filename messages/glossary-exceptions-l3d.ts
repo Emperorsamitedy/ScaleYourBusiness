@@ -131,10 +131,6 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     terms: ["business"],
     reason: "Business: the kind of app, as Meta's own page writes it",
   },
-  "connections.guides.meta.system_users.do": {
-    terms: ["business"],
-    reason: "the address business.facebook.com, not a word to translate",
-  },
   "connections.guides.meta.make_key.back.do": {
     terms: ["business"],
     reason: "the address business.facebook.com, not a word to translate",

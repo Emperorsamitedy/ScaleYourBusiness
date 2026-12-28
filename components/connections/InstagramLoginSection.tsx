@@ -18,12 +18,14 @@ import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
+import { CardState } from "./LiveWord";
 import { nowKey } from "./openings";
+import { Refusal } from "./Refusal";
 import { Guide } from "./guide";
 import { guideScene } from "./guide-scenes";
 import { INSTAGRAM_STEPS } from "./setup-steps";
 import { bold, useCn, useSaid } from "./useCn";
-import { joinSentences, storedDay } from "./words";
+import { joinSentences } from "./words";
 
 export interface InstagramLoginView {
   label: string;
@@ -121,7 +123,7 @@ export function InstagramLoginSection({
   const c = view.connection;
   // Paused: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
   const grantable = c === null || c.status === "paused";
-  const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
+  const signInAgain = c !== null && heldAt(c.status, c.last_error) === "sign_in";
   const confirmed = consentWordMatches(typed);
   const who = view.account?.username ? `@${view.account.username}` : null;
 
@@ -182,19 +184,12 @@ export function InstagramLoginSection({
             <h2 className="cs-title" id={INSTAGRAM_TITLE}>
               {t("label")}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? t("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: status(c.status),
-                  })
-                : t("notGranted")}
-            </p>
+            <CardState held={c} none={t("notGranted")} locale={locale} />
           </div>
           {grantable && view.configured && (
             <button
               type="button"
-              className="prop-btn"
+              className={signInAgain && !open ? "prop-btn cn-lead" : "prop-btn"}
               aria-expanded={open}
               aria-controls="cn-grant-instagram"
               onClick={() => setOpen(!open)}
@@ -220,10 +215,13 @@ export function InstagramLoginSection({
                 </dl>
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <p className="cn-error">{said(c.last_error)}</p>
-                    <FixNote
+                    <Refusal
                       id="instagram"
-                      point={heldAt(c.status, c.last_error)}
+                      platform="Instagram"
+                      text={c.last_error}
+                      status={c.status}
+                      // Signing in again is the button at the top.
+                      point={signInAgain ? null : heldAt(c.status, c.last_error)}
                       onStep={showStep}
                     />
                   </div>

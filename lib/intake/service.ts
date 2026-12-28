@@ -127,6 +127,7 @@ import {
 import { fillRowName, givenAnotherWay } from "./fill-fields";
 import { takesOwnWords } from "./closed-lists";
 import { ownWordsAmong } from "./own-answer";
+import { PRESENCE_FIELDS } from "../presence/detect";
 import { canSuggest } from "./suggest";
 import type {
   AnswerAction,
@@ -511,6 +512,7 @@ export async function toIntakeQuestion(
   };
   // Beside the list's own "Not sure" too, where that stands in for ours.
   if (canLookUp(q)) base.can_look_up = true;
+  if (q.writes_to === PRESENCE_FIELDS.social.field) base.finds_pages = true;
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
   if (takesOwnWords(spec)) base.own_words = true;
   if (spec.suggest === true && (await canSuggest(profileId))) base.can_suggest = true;

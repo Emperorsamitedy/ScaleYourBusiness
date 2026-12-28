@@ -1,0 +1,473 @@
+{
+  "ga4": {
+    "start": {
+      "src": "/connect-guide/ga4/start.webp",
+      "w": 1492,
+      "h": 932,
+      "density": 1.7,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.5174,
+          "y": 0.3412,
+          "w": 0.4236,
+          "h": 0.0987,
+          "n": 1
+        }
+      ]
+    },
+    "project": {
+      "src": "/connect-guide/ga4/project.webp",
+      "w": 1165,
+      "h": 728,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0576,
+          "y": 0.1868,
+          "w": 0.8859,
+          "h": 0.1154,
+          "n": 1
+        },
+        {
+          "x": 0.0609,
+          "y": 0.8626,
+          "w": 0.1176,
+          "h": 0.0879,
+          "n": 2
+        }
+      ]
+    },
+    "api": {
+      "src": "/connect-guide/ga4/api.webp",
+      "w": 1258,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.3052,
+          "y": 0.675,
+          "w": 0.1081,
+          "h": 0.08,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "search_console": {
+    "start": {
+      "src": "/connect-guide/ga4/start.webp",
+      "w": 1492,
+      "h": 932,
+      "density": 1.7,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.5174,
+          "y": 0.3412,
+          "w": 0.4236,
+          "h": 0.0987,
+          "n": 1
+        }
+      ]
+    },
+    "project": {
+      "src": "/connect-guide/ga4/project.webp",
+      "w": 1165,
+      "h": 728,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0576,
+          "y": 0.1868,
+          "w": 0.8859,
+          "h": 0.1154,
+          "n": 1
+        },
+        {
+          "x": 0.0609,
+          "y": 0.8626,
+          "w": 0.1176,
+          "h": 0.0879,
+          "n": 2
+        }
+      ]
+    },
+    "api": {
+      "src": "/connect-guide/search_console/api.webp",
+      "w": 1389,
+      "h": 868,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.2664,
+          "y": 0.5991,
+          "w": 0.095,
+          "h": 0.0726,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "google_ads": {
+    "sign_in": {
+      "src": "/connect-guide/ga4/start.webp",
+      "w": 1492,
+      "h": 932,
+      "density": 1.7,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.5174,
+          "y": 0.3412,
+          "w": 0.4236,
+          "h": 0.0987,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "google_business_reviews": {
+    "sign_in": {
+      "src": "/connect-guide/ga4/start.webp",
+      "w": 1492,
+      "h": 932,
+      "density": 1.7,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.5174,
+          "y": 0.3412,
+          "w": 0.4236,
+          "h": 0.0987,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "meta_ads": {
+    "start": {
+      "src": "/connect-guide/meta_ads/start.webp",
+      "w": 1568,
+      "h": 980,
+      "density": 1.5,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.861,
+          "y": 0.0265,
+          "w": 0.0855,
+          "h": 0.051,
+          "n": 1
+        }
+      ]
+    },
+    "system_users": {
+      "src": "/connect-guide/meta_ads/system_users.webp",
+      "w": 1389,
+      "h": 868,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0432,
+          "y": 0.6889,
+          "w": 0.2779,
+          "h": 0.0622,
+          "n": 1
+        },
+        {
+          "x": 0.0374,
+          "y": 0.9194,
+          "w": 0.2981,
+          "h": 0.068,
+          "n": 2
+        }
+      ]
+    }
+  },
+  "own_app.meta_publish": {
+    "start": {
+      "src": "/connect-guide/meta_ads/start.webp",
+      "w": 1568,
+      "h": 980,
+      "density": 1.5,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.861,
+          "y": 0.0265,
+          "w": 0.0855,
+          "h": 0.051,
+          "n": 1
+        }
+      ]
+    },
+    "system_users": {
+      "src": "/connect-guide/meta_ads/system_users.webp",
+      "w": 1389,
+      "h": 868,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0432,
+          "y": 0.6889,
+          "w": 0.2779,
+          "h": 0.0622,
+          "n": 1
+        },
+        {
+          "x": 0.0374,
+          "y": 0.9194,
+          "w": 0.2981,
+          "h": 0.068,
+          "n": 2
+        }
+      ]
+    }
+  },
+  "own_app.meta_ads": {
+    "start": {
+      "src": "/connect-guide/meta_ads/start.webp",
+      "w": 1568,
+      "h": 980,
+      "density": 1.5,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.861,
+          "y": 0.0265,
+          "w": 0.0855,
+          "h": 0.051,
+          "n": 1
+        }
+      ]
+    },
+    "system_users": {
+      "src": "/connect-guide/meta_ads/system_users.webp",
+      "w": 1389,
+      "h": 868,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0432,
+          "y": 0.6889,
+          "w": 0.2779,
+          "h": 0.0622,
+          "n": 1
+        },
+        {
+          "x": 0.0374,
+          "y": 0.9194,
+          "w": 0.2981,
+          "h": 0.068,
+          "n": 2
+        }
+      ]
+    }
+  },
+  "facebook.meta_publish": {
+    "sign_in": {
+      "src": "/connect-guide/facebook.meta_publish/sign_in.webp",
+      "w": 1280,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0813,
+          "y": 0.7225,
+          "w": 0.8375,
+          "h": 0.1125,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "facebook.meta_ads": {
+    "sign_in": {
+      "src": "/connect-guide/facebook.meta_publish/sign_in.webp",
+      "w": 1280,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0813,
+          "y": 0.7225,
+          "w": 0.8375,
+          "h": 0.1125,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "instagram": {
+    "sign_in": {
+      "src": "/connect-guide/instagram/sign_in.webp",
+      "w": 1280,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0813,
+          "y": 0.61,
+          "w": 0.8375,
+          "h": 0.115,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "tiktok_publish": {
+    "sign_in": {
+      "src": "/connect-guide/tiktok_publish/sign_in.webp",
+      "w": 1504,
+      "h": 940,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.2699,
+          "y": 0.3277,
+          "w": 0.4588,
+          "h": 0.5915,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "woocommerce": {
+    "permalinks": {
+      "src": "/connect-guide/woocommerce/permalinks.webp",
+      "w": 1440,
+      "h": 888,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0201,
+          "y": 0.6982,
+          "w": 0.1125,
+          "h": 0.0349,
+          "n": 1
+        },
+        {
+          "x": 0.0201,
+          "y": 0.9583,
+          "w": 0.1125,
+          "h": 0.0304,
+          "n": 2
+        }
+      ]
+    },
+    "make_key": {
+      "src": "/connect-guide/woocommerce/make_key.webp",
+      "w": 1440,
+      "h": 888,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0201,
+          "y": 0.2995,
+          "w": 0.1125,
+          "h": 0.0349,
+          "n": 1
+        },
+        {
+          "x": 0.0201,
+          "y": 0.491,
+          "w": 0.1125,
+          "h": 0.027,
+          "n": 2
+        },
+        {
+          "x": 0.8118,
+          "y": 0.1205,
+          "w": 0.0514,
+          "h": 0.0439,
+          "n": 3
+        },
+        {
+          "x": 0.2188,
+          "y": 0.1869,
+          "w": 0.0694,
+          "h": 0.0304,
+          "n": 4
+        },
+        {
+          "x": 0.5153,
+          "y": 0.4617,
+          "w": 0.1056,
+          "h": 0.0507,
+          "n": 5
+        }
+      ]
+    },
+    "permissions": {
+      "src": "/connect-guide/woocommerce/permissions.webp",
+      "w": 1440,
+      "h": 900,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.3312,
+          "y": 0.4333,
+          "w": 0.3125,
+          "h": 0.05,
+          "n": 1
+        },
+        {
+          "x": 0.3312,
+          "y": 0.5633,
+          "w": 0.3125,
+          "h": 0.05,
+          "n": 2
+        },
+        {
+          "x": 0.3312,
+          "y": 0.6667,
+          "w": 0.3125,
+          "h": 0.05,
+          "n": 3
+        },
+        {
+          "x": 0.1486,
+          "y": 0.8067,
+          "w": 0.1056,
+          "h": 0.05,
+          "n": 4
+        }
+      ]
+    },
+    "make_key.phone": {
+      "src": "/connect-guide/woocommerce/make_key.phone.webp",
+      "w": 1200,
+      "h": 720,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1517,
+          "y": 0.1472,
+          "w": 0.1283,
+          "h": 0.0569,
+          "n": 1
+        },
+        {
+          "x": 0.7017,
+          "y": 0.6708,
+          "w": 0.1958,
+          "h": 0.0958,
+          "n": 2
+        }
+      ]
+    }
+  }
+}

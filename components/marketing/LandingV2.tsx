@@ -16,8 +16,9 @@
 // in by the page. What moves is landing-v2-motion.ts.
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from "next-intl";
 import { eurText, type ShownRate } from "../../lib/fx/shown";
 import { dayMonth, dayMonthYear } from "../../lib/i18n/format";
 import {
@@ -41,10 +42,18 @@ import {
 } from "../../lib/marketing/landing-v2";
 import { Mark, Wordmark } from "../brand/Mark";
 import { LanguageToggle } from "../locale/LanguageToggle";
+import { crossFade } from "../locale/words-fade";
 import { ratioBp } from "../../lib/core/money";
 import { moneyExact, moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { TOUR_START, chartGeo, mountLandingV2, type MotionWords } from "./landing-v2-motion";
+import {
+  TOUR_START,
+  chartGeo,
+  holdPlace,
+  mountLandingV2,
+  type Kept,
+  type MotionWords,
+} from "./landing-v2-motion";
 
 export interface Money {
   amount_minor: number;
@@ -84,6 +93,20 @@ const SCENES = [
   { g: 7, shade: 0.36, film: false, cls: " still" },
   { g: 8, shade: 0.3, film: false, cls: " still" },
 ] as const;
+
+/**
+ * A scene's still frame. The first one is asked for at once; the others wait in
+ * data-* until the reader comes near them (landing-v2-motion.ts), so the first
+ * screen never shares its connection with eight pictures nobody can see yet.
+ */
+function still(g: number, pan: boolean) {
+  const src = pan ? `${MEDIA}/g${g}-2x.jpg` : `${MEDIA}/g${g}.jpg`;
+  const set = pan ? undefined : `${MEDIA}/g${g}.jpg 1600w, ${MEDIA}/g${g}-2x.jpg 2560w`;
+  const sizes = pan ? undefined : "100vw";
+  return g === 0
+    ? { src, srcSet: set, sizes, fetchPriority: "high" as const }
+    : { "data-src": src, "data-srcset": set, sizes };
+}
 
 /** The client book's longest bar: the most any row leaks. */
 const MAX_LEAK_MINOR = Math.max(...V2.firm.rows.map((r) => r.leaking_minor));
@@ -139,14 +162,53 @@ function Bar({ who, screen, children }: { who: string; screen: ReactNode; childr
   );
 }
 
-export function LandingV2({
-  prices,
-  rate = null,
-}: {
+/** Two texts that take turns in one place: both hold the room, and the one that shows fades to the other. */
+function Turns({ first, then, names }: { first: string; then: string; names: [string, string] }) {
+  return (
+    <span className="hold fade">
+      <span data-m={names[0]}>{first}</span>
+      <span className="off" data-m={names[1]}>
+        {then}
+      </span>
+    </span>
+  );
+}
+
+interface LandingProps {
   prices: V2Prices;
   /** The rate the free-check demo is shown at (Hungarian: forints); null shows euros. */
   rate?: ShownRate | null;
-}) {
+}
+
+/**
+ * The page in the reader's language. When the corner switch brings another
+ * language, the page keeps the words it has until the browser is ready to
+ * cross-fade, then changes them all at once, with the reader still on the
+ * same place (TASKS-TEDI 134).
+ */
+export function LandingV2(props: LandingProps) {
+  const now = { locale: useLocale(), messages: useMessages(), props };
+  const latest = useRef(now);
+  latest.current = now;
+  const [kept, setKept] = useState(now);
+  const shown = kept.locale === now.locale ? now : kept;
+  const behind = shown !== now;
+  useEffect(() => {
+    if (!behind) return;
+    crossFade(() => {
+      const back = holdPlace();
+      flushSync(() => setKept(latest.current));
+      back();
+    });
+  }, [behind, now.locale]);
+  return (
+    <NextIntlClientProvider locale={shown.locale} messages={shown.messages}>
+      <LandingPage {...shown.props} />
+    </NextIntlClientProvider>
+  );
+}
+
+function LandingPage({ prices, rate = null }: LandingProps) {
   const { tr, locale } = useTr("landingV2");
   const rich = useTranslations("landingV2" as "common") as unknown as Rich;
   const jt = useTranslations("journey");
@@ -260,14 +322,7 @@ export function LandingV2({
         source: tr("s1.srcTold"),
       },
     ],
-    leaking: tr("s3.leaking"),
-    paused: tr("s3.paused"),
-    approvePause: tr("s3.approvePause"),
-    undoPause: tr("s3.undoPause"),
-    leakAmount: eur(monthly),
-    leakNone: eur(0),
-    approve: tr("decide.approve"),
-    undo: tr("decide.undo"),
+    leak_minor: monthly,
     onRecord: (count) => tr("s4.onRecord", { count }),
     scanned: (n) => tr("s2.scanned", { pct: pct(n) }),
     found: (count, unpriced) =>
@@ -301,10 +356,17 @@ export function LandingV2({
   const wordsRef = useRef(words);
   wordsRef.current = words;
 
+  // The motion writes the drawn screens' words, so another language starts it
+  // again, from where each demonstration stood.
+  const before = useRef<{ locale: string; kept: Kept } | null>(null);
   useEffect(() => {
     if (!root.current) return;
-    return mountLandingV2(root.current, wordsRef.current);
-  }, []);
+    const was = before.current && before.current.locale !== locale ? before.current.kept : null;
+    const stop = mountLandingV2(root.current, wordsRef.current, was);
+    return () => {
+      before.current = { locale, kept: stop() };
+    };
+  }, [locale]);
 
   const top = series.map((c, i) => `${geo.x(i).toFixed(1)},${geo.y(c.slipped_minor).toFixed(1)}`); // not money: a chart pixel
   const bottom = series
@@ -352,17 +414,7 @@ export function LandingV2({
         {SCENES.map((s) => (
           <div key={s.g} className={`bg${s.cls}`} data-g={s.g} data-shade={s.shade}>
             {/* A plain img: a fixed backdrop the motion code pans and fades; next/image's wrapper would break both. */}
-            <img
-              src={s.cls === " pan" ? `${MEDIA}/g${s.g}-2x.jpg` : `${MEDIA}/g${s.g}.jpg`}
-              srcSet={
-                s.cls === " pan"
-                  ? undefined
-                  : `${MEDIA}/g${s.g}.jpg 1600w, ${MEDIA}/g${s.g}-2x.jpg 2560w`
-              }
-              sizes={s.cls === " pan" ? undefined : "100vw"}
-              alt=""
-              loading={s.g === 0 ? "eager" : "lazy"}
-            />
+            <img {...still(s.g, s.cls === " pan")} alt="" decoding="async" />
             {s.film && (
               <video muted loop playsInline preload="none">
                 <source data-src={`${MEDIA}/g${s.g}.webm`} type="video/webm" />
@@ -387,12 +439,16 @@ export function LandingV2({
             <Link href="/check">{tr("nav.check")}</Link>
             <Link href="/login">{tr("nav.signIn")}</Link>
           </nav>
+          {/* Where the links have no room, the way back in stays. */}
+          <Link className="hd-in" href="/login">
+            {tr("nav.signIn")}
+          </Link>
           {/* The journey (ux-spec §7.0): the one door for a new owner is an account. */}
           <Link className="btn sm go" href="/signup">
             {jt("public.startFree")}
           </Link>
           {/* The owner, 2026-11-20: a button in the top right corner between Hungarian and English. */}
-          <LanguageToggle className="hd-lang" />
+          <LanguageToggle className="hd-lang" ownFade />
         </div>
       </header>
 
@@ -405,7 +461,7 @@ export function LandingV2({
         ))}
       </nav>
 
-      <main>
+      <main key={locale}>
         {/* 0 · hero */}
         <section className="s hero" id="s0" data-g="0">
           <div className="in">
@@ -819,8 +875,13 @@ export function LandingV2({
                 <div className="sh">
                   <p className="lb st2">
                     <span>{tr("s3.kicker")}</span>
-                    <span className="flag alarm" data-m="leakState">
-                      {tr("s3.leaking")}
+                    <span className="hold fade states" role="status">
+                      <span className="flag alarm" data-m="leakOn">
+                        {tr("s3.leaking")}
+                      </span>
+                      <span className="flag ok off" data-m="leakOff">
+                        {tr("s3.paused")}
+                      </span>
                     </span>
                   </p>
                   <h3 className="st2" style={at(1)}>
@@ -853,7 +914,11 @@ export function LandingV2({
                     })}
                   </p>
                   <button className="lx-act st2" style={at(6)} data-m="sealBtn" type="button">
-                    <span data-m="sealLabel">{tr("s3.approvePause")}</span>
+                    <Turns
+                      first={tr("s3.approvePause")}
+                      then={tr("s3.undoPause")}
+                      names={["sealAsks", "sealUndo"]}
+                    />
                   </button>
                 </div>
               </div>
@@ -917,7 +982,11 @@ export function LandingV2({
                       <span>{tr("decide.undoHow")}</span>
                     </div>
                     <button className="lx-act st2" style={at(6)} data-m="approveBtn" type="button">
-                      <span data-m="approveLabel">{tr("decide.approve")}</span>
+                      <Turns
+                        first={tr("decide.approve")}
+                        then={tr("decide.undo")}
+                        names={["approveAsks", "approveUndo"]}
+                      />
                     </button>
                   </div>
                   <div className="stamp">
@@ -1027,7 +1096,7 @@ export function LandingV2({
                   ))}
                 </div>
                 <div className="sb tight">
-                  <div className="rw last">
+                  <div className="rw last wraps">
                     <span>
                       {tr("s5.forecastFor", {
                         from: day(V2.forecast.from),
@@ -1096,7 +1165,10 @@ export function LandingV2({
                         </h3>
                         <p>
                           {p.tier === "autonomous"
-                            ? tr("s6.what.autonomous", { times: num(V2.guaranteeTimes, 0, locale) })
+                            ? tr("s6.what.autonomous", {
+                                times: num(V2.guaranteeTimes, 0, locale),
+                                min: num(V2.guaranteeMin, 0, locale),
+                              })
                             : tr(`s6.what.${p.tier}`)}
                         </p>
                       </div>
@@ -1228,7 +1300,7 @@ export function LandingV2({
         <section className="s" id="s9" data-g="0">
           <div className="in one">
             <div className="faq rv">
-              <span className="lab">{tr("s9.title")}</span>
+              <h2>{tr("s9.title")}</h2>
               <details>
                 <summary>{tr("s9.passwordQ")}</summary>
                 <p>{tr("s9.passwordA")}</p>
@@ -1242,6 +1314,10 @@ export function LandingV2({
                 <p>{tr("s9.sizeA")}</p>
               </details>
               <details>
+                <summary>{tr("s9.bigQ")}</summary>
+                <p>{tr("s9.bigA")}</p>
+              </details>
+              <details>
                 <summary>{tr("s9.eraseQ")}</summary>
                 <p>{tr("s9.eraseA")}</p>
               </details>
@@ -1250,9 +1326,9 @@ export function LandingV2({
               <h2>{heading}</h2>
               <div className="ctas">
                 {run}
-                <a className="btn" href="#s1">
-                  {tr("hero.see")}
-                </a>
+                <Link className="btn" href="/signup">
+                  {jt("public.startFree")}
+                </Link>
               </div>
             </div>
           </div>

@@ -37,15 +37,17 @@ import { consentWord, consentWordMatches } from "../../lib/execution/consent-wor
 import type { ConsentId } from "./ConsentFold";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import { FixNote, KeyNote, ShowMeHow, WithSteps, useKeyCheck, useSteps } from "./ConnectSteps";
-import type { FixPoint, FixStep } from "./fix";
-import { refusedAt } from "./fix";
+import { KeyNote, ShowMeHow, WithSteps, useKeyCheck, useSteps } from "./ConnectSteps";
+import type { FixStep } from "./fix";
+import { refusedAt, stepAt } from "./fix";
 import { Guide } from "./guide";
 import { guideScene } from "./guide-scenes";
+import { CardState } from "./LiveWord";
 import type { OwnAppId } from "./openings";
 import { nowKey, openingKey } from "./openings";
 import { platformGroup } from "./patch";
 import { WRITE_CARDS, metaReturnCard } from "./raise";
+import { Refusal, WriteRefusal } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";
@@ -194,9 +196,6 @@ export function writeLabel(t: CnTr, provider: string, label: string, locale: App
 /** The connection of the owner's own app behind a permission: its opening, its steps, its key. */
 const ownAppId = (card: ExecCard): OwnAppId => `own_app.${card}`;
 
-const statusOf = (t: CnTr, status: string) =>
-  t.has(`status.${status}`) ? t(`status.${status}`) : status;
-
 /** An operation's description in the reader's words; the registry's otherwise. */
 function opWords(t: CnTr, o: Operation): string {
   return t.has(`op.${o.op}`) ? t(`op.${o.op}`) : o.description;
@@ -259,7 +258,7 @@ function ActionLines({
 function ConnectedWrite({
   c,
   tierNote: tierNoteText,
-  onDone,
+  onDisconnected,
   onReconnect,
   reconnecting,
   card,
@@ -273,7 +272,7 @@ function ConnectedWrite({
   onStep: (step: FixStep) => void;
   /** P3-22d: shown under an ad connection, beside its access tier. */
   tierNote: string | null;
-  onDone: (message: string) => Promise<void>;
+  onDisconnected: (message: string) => Promise<void>;
   /** P3-24b: open the two ways in again, for a paused connection. */
   onReconnect: () => void;
   reconnecting: boolean;
@@ -293,7 +292,7 @@ function ConnectedWrite({
         setError(errorText(payload, t("disconnectFailed"), said));
         return;
       }
-      await onDone(t("disconnected", { label }));
+      await onDisconnected(t("disconnected", { label }));
     } catch {
       setError(t("unreachable"));
     } finally {
@@ -303,39 +302,26 @@ function ConnectedWrite({
 
   return (
     <div className="cn-wp-detail">
-      <dl className="cn-facts">
-        <dt>{t("fact.permissions")}</dt>
-        <dd>
-          <span className="cn-scope">{c.granted_scopes.join(" · ")}</span>
-        </dd>
-        <dt>{t("fact.consented")}</dt>
-        <dd>{storedDay(c.created_at, locale)}</dd>
-        {c.access_tier_words != null && (
-          <>
-            <dt>{t("fact.accessTier")}</dt>
-            <dd>
-              {c.access_tier != null && <span className="cn-scope">{c.access_tier}</span>}{" "}
-              {tierWords(c.access_tier ?? null, t)}
-              {c.access_tier_seen_at != null &&
-                ` · ${t("fact.seen", { day: storedDay(c.access_tier_seen_at, locale) })}`}
-            </dd>
-          </>
-        )}
-      </dl>
+      {c.access_tier_words != null && (
+        <dl className="cn-facts">
+          <dt>{t("fact.accessTier")}</dt>
+          <dd>
+            {tierWords(c.access_tier ?? null, t)}
+            {c.access_tier_seen_at != null &&
+              ` · ${t("fact.seen", { day: storedDay(c.access_tier_seen_at, locale) })}`}
+          </dd>
+        </dl>
+      )}
       {c.earlier_consent === true && <p className="cn-note">{t("earlier")}</p>}
       {c.status === "paused" && (
-        <div className="cn-wrong" role="alert">
-          <p className="cn-error">
-            {c.last_error != null ? said(c.last_error) : t("pausedDefault")}
-          </p>
-          {ownApp && (
-            <FixNote
-              id={ownAppId(card)}
-              point={(c.last_error != null ? refusedAt(c.last_error) : null) ?? "copy_key"}
-              onStep={onStep}
-            />
-          )}
-        </div>
+        <Refusal
+          id={ownApp ? ownAppId(card) : null}
+          platform={label}
+          text={c.last_error ?? t("pausedDefault")}
+          status={c.status}
+          point={(c.last_error != null ? refusedAt(c.last_error) : null) ?? "copy_key"}
+          onStep={onStep}
+        />
       )}
       <div className="cn-acts">
         {c.status === "paused" && (
@@ -423,11 +409,14 @@ function MetaPicker({
   card,
   onDone,
   onCancel,
+  onSignIn,
 }: {
   provider: ExecProvider;
   card: ExecCard;
   onDone: (message: string) => Promise<void>;
   onCancel: (message: string) => void;
+  /** Facebook's sign-in again, or the owner's own app at its first step. */
+  onSignIn: (by: "facebook" | "own") => void;
 }) {
   const { t, locale } = useCn("connections.write");
   const { t: tc } = useCn();
@@ -435,7 +424,10 @@ function MetaPicker({
   const [list, setList] = useState<Candidates | null>(null);
   const [picked, setPicked] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
+  /** The server's own words when the pick was refused. */
+  const [refused, setRefused] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const label = writeLabel(t, provider.id, provider.label, locale);
 
   useEffect(() => {
     let live = true;
@@ -465,6 +457,7 @@ function MetaPicker({
   const connect = async () => {
     setBusy(true);
     setError(null);
+    setRefused(null);
     try {
       const res = await fetch("/api/connections/meta/finish", {
         method: "POST",
@@ -473,17 +466,12 @@ function MetaPicker({
       });
       const payload = (await res.json().catch(() => null)) as Payload;
       if (!res.ok) {
-        setError(errorText(payload, t("connectFailed"), said));
+        if (typeof payload?.error === "string") setRefused(payload.error);
+        else setError(t("connectFailed"));
         return;
       }
       await onDone(
-        joinSentences(
-          [
-            t("pick.connected", { label: writeLabel(t, provider.id, provider.label, locale) }),
-            tc(nowKey(ownAppId(card))),
-          ],
-          locale,
-        ),
+        joinSentences([t("pick.connected", { label }), tc(nowKey(ownAppId(card)))], locale),
       );
     } catch {
       setError(t("unreachable"));
@@ -492,12 +480,16 @@ function MetaPicker({
     }
   };
 
-  const cancel = async () => {
+  const drop = async () => {
     setBusy(true);
     await fetch("/api/connections/meta/candidates", { method: "DELETE" }).catch(() => null);
     setBusy(false);
+  };
+  const cancel = async () => {
+    await drop();
     onCancel(t("pick.cancelled"));
   };
+  const signIn = (by: "facebook" | "own") => void drop().then(() => onSignIn(by));
 
   const what = provider.id === "meta_ads" ? "ad" : "page";
   return (
@@ -556,6 +548,16 @@ function MetaPicker({
           {error}
         </p>
       )}
+      {refused !== null && (
+        <WriteRefusal
+          id={ownAppId(card)}
+          platform={label}
+          text={refused}
+          writes={provider.consent.map((c) => c.scope)}
+          onStep={() => signIn("own")}
+          facebook={{ again: () => signIn("facebook"), own: () => signIn("own") }}
+        />
+      )}
       <div className="cn-acts">
         <button
           type="button"
@@ -593,12 +595,14 @@ function ConsentForm({
 }) {
   const { t, locale } = useCn("connections.write");
   const { t: tc } = useCn();
-  const said = useSaid();
   const id = ownAppId(card);
-  const steps = useSteps(start);
+  const label = writeLabel(t, provider.id, provider.label, locale);
+  // TASKS-TEDI 116: the shop's second app is all there is to do here, so its steps stand open.
+  const steps = useSteps(start, platformGroup(provider.id) === "other");
   const [values, setValues] = useState<Record<string, string>>({});
   const { verdict, look, forget, wrong } = useKeyCheck(id, values);
-  const [refused, setRefused] = useState<FixPoint | null>(null);
+  /** The server's own words when it said no. */
+  const [refused, setRefused] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -632,21 +636,13 @@ function ConsentForm({
         confirmation: typed,
       });
       if (!ok) {
-        setError(errorText(payload, t("connectFailed"), said));
-        setRefused(typeof payload?.error === "string" ? refusedAt(payload.error) : null);
+        if (typeof payload?.error === "string") setRefused(payload.error);
+        else setError(t("connectFailed"));
         return;
       }
       setValues({});
       setTyped("");
-      await onDone(
-        joinSentences(
-          [
-            t("connected", { label: writeLabel(t, provider.id, provider.label, locale) }),
-            tc(nowKey(id)),
-          ],
-          locale,
-        ),
-      );
+      await onDone(joinSentences([t("connected", { label }), tc(nowKey(id))], locale));
     } catch {
       setError(t("unreachable"));
     } finally {
@@ -711,10 +707,18 @@ function ConsentForm({
         />
       </label>
       {error !== null && (
-        <div role="alert">
-          <p className="cn-error">{error}</p>
-          <FixNote id={id} point={refused} onStep={steps.show} />
-        </div>
+        <p className="cn-error" role="alert">
+          {error}
+        </p>
+      )}
+      {refused !== null && (
+        <WriteRefusal
+          id={id}
+          platform={label}
+          text={refused}
+          writes={provider.consent.map((c) => c.scope)}
+          onStep={steps.show}
+        />
       )}
       <button className="next" type="submit" disabled={busy || !complete || !confirmed || wrong}>
         {busy ? t("checking") : t("allowConnect")}
@@ -774,7 +778,12 @@ export function ExecutionSection({
   const shop = platformGroup(provider) === "other";
   const [notice, setNotice] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
-  const [isOpen, setOpen] = useState(false);
+  const c =
+    view.connections.find((x) => x.provider === provider && x.status !== "disconnected") ?? null;
+  // P3-24b: a paused connection is granted again through the same two ways in.
+  const grantable = c === null || c.status === "paused";
+  // TASKS-TEDI 116: the shop's form stands open until its permission is given; closed, it stays so this visit.
+  const [isOpen, setOpen] = useState(shop && grantable);
   const [picking, setPicking] = useState(false);
   /** The step the form opens at, for a connection whose key was refused; asked twice, it opens twice. */
   const [startAt, setStartAt] = useState<{ step: FixStep; round: number } | null>(null);
@@ -808,11 +817,12 @@ export function ExecutionSection({
     await onChanged();
   };
 
+  const disconnected = async (message: string) => {
+    await done(message);
+    setOpen(shop);
+  };
+
   if (p === undefined) return null;
-  const c =
-    view.connections.find((x) => x.provider === provider && x.status !== "disconnected") ?? null;
-  // P3-24b: a paused connection is granted again through the same two ways in.
-  const grantable = c === null || c.status === "paused";
   const consent = (
     <ConsentFold
       of={p.id as ConsentId}
@@ -822,6 +832,11 @@ export function ExecutionSection({
       <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
       {c !== null && <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>}
       <ConsentLines provider={p} />
+      {c !== null && c.granted_scopes.length > 0 && (
+        <p className="cn-note">
+          {t("fact.permissions")} <span className="cn-scope">{c.granted_scopes.join(" · ")}</span>
+        </p>
+      )}
       {grantable && <ActionLines provider={p} login={view.facebook_login} />}
     </ConsentFold>
   );
@@ -843,14 +858,7 @@ export function ExecutionSection({
             <h2 className="cs-title" id={titleId}>
               {writeLabel(t, p.id, p.label, locale)}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? t("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: statusOf(t, c.status),
-                  })
-                : t("notGranted")}
-            </p>
+            <CardState held={c} locale={locale} />
           </div>
           {c === null && !picking && (
             <button
@@ -900,7 +908,7 @@ export function ExecutionSection({
                     ? tierNote(t, percent(ADS_TIER_FIGURES.pauseAt, locale))
                     : null
                 }
-                onDone={done}
+                onDisconnected={disconnected}
                 onReconnect={() => {
                   setStartAt(null);
                   setOpen(!isOpen);
@@ -922,6 +930,14 @@ export function ExecutionSection({
                 onCancel={(message) => {
                   setPicking(false);
                   setNotice(message);
+                }}
+                onSignIn={(by) => {
+                  const step = by === "own" ? stepAt(ownAppId(provider), "start") : null;
+                  setPicking(false);
+                  setStartAt((was) =>
+                    step === null ? null : { step, round: (was?.round ?? 0) + 1 },
+                  );
+                  setOpen(true);
                 }}
               />
             )}

@@ -2494,7 +2494,27 @@
       "past": "{label} is disconnected. ScaleX's access was deleted. The figures already read stay in your profile.",
       "foot": "Measured figures replace your estimates in the report, and your estimates stay in your history.",
       "platforms": "Platforms",
-      "readOnly": "ScaleX only reads these platforms. Posting and changing need a separate permission."
+      "readOnly": "ScaleX only reads these platforms. Posting and changing need a separate permission.",
+      "fix": "Fix",
+      "readAt": "read {at}",
+      "start": "Best to connect first",
+      "more": "Everything else",
+      "gives": {
+        "stripe": "Your sales and refunds",
+        "shopify": "Your orders, products and stock",
+        "woocommerce": "Your orders and products",
+        "ga4": "Who visits your website, and from where",
+        "search_console": "What people search for before they find you",
+        "square": "What your tills take",
+        "meta_ads": "What your Facebook and Instagram ads cost and sell",
+        "google_ads": "What your Google ads cost and bring in",
+        "tiktok_ads": "What your TikTok ads cost and bring in",
+        "google_business_reviews": "Your Google reviews, with the replies you approve"
+      },
+      "tiktok": {
+        "soon": "For now, post your videos in the TikTok app",
+        "private": "For now, only you can see the posts"
+      }
     },
     "raise": {
       "title": "Give more access",
@@ -2898,8 +2918,8 @@
         "disconnected": "disconnected"
       },
       "consentedOn": "consented {day} · {status}",
-      "notGranted": "Not granted",
-      "grant": "Grant",
+      "notGranted": "Not allowed yet",
+      "grant": "Allow",
       "allows": "What this allows",
       "close": "Close",
       "reconnect": "Reconnect",
@@ -3020,7 +3040,7 @@
           },
           "ig_user_id": {
             "label": "Instagram account id",
-            "placeholder": "Instagram account id (to publish there too)"
+            "placeholder": "to publish there too"
           }
         },
         "meta_ads": {
@@ -3030,7 +3050,7 @@
           },
           "ad_account_id": {
             "label": "ad account id",
-            "placeholder": "Ad account id, with or without act_"
+            "placeholder": "with or without act_"
           }
         },
         "shopify_write": {
@@ -3039,11 +3059,11 @@
             "placeholder": "your-store.myshopify.com"
           },
           "client_id": {
-            "label": "client ID",
+            "label": "Client ID of the second app",
             "placeholder": "Client ID"
           },
           "client_secret": {
-            "label": "client secret",
+            "label": "Client secret of the second app",
             "placeholder": "Client secret"
           }
         }
@@ -3123,7 +3143,7 @@
       },
       "consentedOn": "consented {day} · {status}",
       "notGranted": "Not granted",
-      "grant": "Grant",
+      "grant": "Allow",
       "close": "Close",
       "disconnect": "Disconnect",
       "disconnecting": "Disconnecting…",
@@ -3355,7 +3375,7 @@
       "fact": {
         "account": "TikTok account",
         "whoSees": "who can see posts",
-        "private": "only you, until TikTok audits ScaleX's app",
+        "private": "only you, until TikTok has checked ScaleX",
         "chosen": "you choose for each post"
       },
       "access": {
@@ -3571,7 +3591,7 @@
       "expect": "You should see",
       "do": "What to do",
       "back": "Back",
-      "next": "Next",
+      "next": "Done",
       "different": "Mine looks different",
       "all": "All steps",
       "device": "Your device",
@@ -3587,7 +3607,15 @@
       "doneFill": "Fill in ScaleX’s own form, then press <b>{button}</b>.",
       "doneSignIn": "Allow it on {platform}’s own page. It then brings you back to ScaleX.",
       "donePicture": "ScaleX: the form is filled in and {platform} is connected",
-      "donePictureSignIn": "ScaleX: {platform} is connected"
+      "donePictureSignIn": "ScaleX: {platform} is connected",
+      "drawing": "Drawing",
+      "open": "Open {name}",
+      "larger": "See it larger",
+      "close": "Close",
+      "step": "Step {step}: {name}",
+      "stepDone": "Step {step}, done: {name}",
+      "finish": "Finish in ScaleX",
+      "finishDo": "Fill this in, then press <b>{button}</b>."
     },
     "unavailable": "{label} isn’t available in ScaleX yet.",
     "opening": {
@@ -3848,7 +3876,7 @@
         "word": {
           "name": "Say yes in ScaleX",
           "expect": "What ScaleX may do, what it never does, and a box for one word.",
-          "do": "Read the next steps first: the platform’s page opens in place of ScaleX and brings you back. Then type the word ScaleX shows and press the button below it.",
+          "do": "Type the word ScaleX shows, then press the button below it. The platform’s page opens here and brings you back.",
           "pale": {
             "says": "The button stays pale.",
             "do": "The word isn’t typed as shown. Type it letter for letter."
@@ -3871,7 +3899,7 @@
         "start": {
           "name": "Open Google Cloud",
           "expect": "Google asks who you are, then shows a page with Google Cloud at the top. It holds the settings behind Google’s programs.",
-          "do": "Open <link>console.cloud.google.com</link> with the Google account your shop uses.",
+          "do": "Sign in with the Google account your shop uses.",
           "terms": {
             "when": "A window with terms opens first.",
             "do": "Choose your country, read the terms and agree."
@@ -3884,7 +3912,7 @@
         "project": {
           "name": "Make a project",
           "expect": "A form with a box for a name. A project is a folder for your Google settings.",
-          "do": "Press the three lines at the top left to open the menu. Choose <b>IAM & Admin</b>, then <b>Create a Project</b>. Type ScaleX and press <b>Create</b>.",
+          "do": "In the menu, choose <b>IAM & Admin</b>, then <b>Create a Project</b>. Type ScaleX and press <b>Create</b>.",
           "have": {
             "when": "You already have a project, or made one for Google Analytics.",
             "do": "Use that one. Its name has to stand at the top on every page that follows."
@@ -3942,7 +3970,7 @@
         "access": {
           "name": "Go to Google Analytics",
           "expect": "Google Analytics, with your shop’s property at the top. A property holds the figures of one website.",
-          "do": "Open <link>analytics.google.com</link> and press <b>Admin</b> at the bottom left. Under the property, press <b>Access Management</b>.",
+          "do": "Press <b>Admin</b> at the bottom left, then <b>Access Management</b> under the property.",
           "older": {
             "when": "The line has a longer name, or stands there twice.",
             "do": "<b>Property access management</b> is the same page. Take the one under the property, not the one above it."
@@ -3996,9 +4024,9 @@
         "settings": {
           "name": "Go to Search Console",
           "expect": "Search Console, with your site’s name in the box at the top left.",
-          "do": "Open <link>search.google.com/search-console</link>, choose your site, then press <b>Settings</b> at the bottom of the menu.",
+          "do": "Choose your site, then press <b>Settings</b> at the bottom of the menu.",
           "welcome": {
-            "when": "A welcome page with two boxes for an address.",
+            "when": "A welcome page that offers to add a website.",
             "do": "No site is set up with this login. Use the one that has it, often that of whoever made your website."
           }
         },
@@ -4187,7 +4215,7 @@
         "account": {
           "name": "Open the account type",
           "expect": "Instagram in your browser, signed in to your shop’s account.",
-          "do": "Open <link>instagram.com</link>, press <b>More</b>, then <b>Settings</b>, then <b>Account type and tools</b>.",
+          "do": "Press <b>More</b>, then <b>Settings</b>, then <b>Account type and tools</b>.",
           "phone": {
             "expect": "The Instagram app, on your shop’s profile.",
             "do": "Press the three lines at the top right, then <b>Account type and tools</b>."
@@ -4196,7 +4224,7 @@
         "switch": {
           "name": "Make it a professional account",
           "expect": "A line about professional accounts. Only these can be posted to by ScaleX.",
-          "do": "Press <b>Switch to professional account</b>, choose <b>Business</b>, and follow the pages to the end. A private account becomes public.",
+          "do": "Press <b>Switch to professional account</b> and choose <b>Business</b>. A private account becomes public.",
           "already": {
             "when": "There is no such line, but tools for professionals.",
             "do": "Your account is professional already. Go on to the next step."
@@ -4281,7 +4309,7 @@
         "start": {
           "name": "Open your keys in Stripe",
           "expect": "A page called API keys with a list. A key is a long password a program uses.",
-          "do": "Open <link>dashboard.stripe.com/apikeys</link> and press <b>Create secret key</b>.",
+          "do": "Press <b>Create secret key</b>.",
           "sandbox": {
             "when": "The keys in the list have the word test in them.",
             "do": "This is Stripe’s sandbox, a place for practice sales. Switch to live mode first: that is where your real sales are."
@@ -4316,7 +4344,7 @@
         "balance": {
           "name": "Let it read one thing",
           "expect": "A long list where every line stands at <b>None</b>, with a search box above it.",
-          "do": "Search for balance, and set the line about balance transactions to <b>Read</b>: your sales, refunds and fees. Leave the rest and go on to the next page.",
+          "do": "Search for balance, and set the line about balance transactions to <b>Read</b>. Leave the rest.",
           "missing": {
             "says": "ScaleX later says a read permission is missing.",
             "do": "In Stripe’s list, press the three dots beside the key, then <b>Edit key</b>, and set this line to <b>Read</b>. The key stays the same."
@@ -4349,7 +4377,7 @@
         "start": {
           "name": "Make an app in Shopify",
           "expect": "Shopify’s Dev Dashboard, with <b>Apps</b> in the menu on the left. Your app is only a pass that lets ScaleX in.",
-          "do": "Open <link>dev.shopify.com/dashboard</link>, press <b>Apps</b>, then <b>Create app</b> at the top right.",
+          "do": "Press <b>Apps</b>, then <b>Create app</b> at the top right.",
           "org": {
             "when": "The name at the top isn’t your shop’s.",
             "do": "Switch there to the organization your shop is in, before you make the app. It works only in that one."
@@ -4469,7 +4497,7 @@
         "permalinks": {
           "name": "Check how addresses are written",
           "expect": "WordPress, with several ways to write your site’s addresses.",
-          "do": "Go to your shop’s address with <b>/wp-admin</b> after it and sign in. Open <b>Settings</b>, then <b>Permalinks</b>. If <b>Plain</b> is chosen, choose another and save. Otherwise change nothing.",
+          "do": "Sign in at your shop’s address with <b>/wp-admin</b> after it. Open <b>Settings</b>, then <b>Permalinks</b>. If <b>Plain</b> is chosen, choose another and save.",
           "folded": {
             "when": "You see no menu on the left, as on a phone.",
             "do": "Press the three lines at the top left: the menu opens."
@@ -4521,7 +4549,7 @@
         "start": {
           "name": "Open your application in Square",
           "expect": "Square’s page of applications. Know this first: Square’s own token opens everything, and ScaleX takes only reading, so it will most likely refuse it.",
-          "do": "Open <link>developer.squareup.com/apps</link> with the owner’s Square login. Open your application, or make one named ScaleX."
+          "do": "Sign in as the owner. Open your application, or make one named ScaleX."
         },
         "credentials": {
           "name": "Switch to the real shop",
@@ -4546,16 +4574,20 @@
         "start": {
           "name": "Sign up as a Meta developer",
           "expect": "Meta’s page for developers. You won’t write any code: Meta only gives keys to people signed up here.",
-          "do": "Open <link>developers.facebook.com</link>, press <b>Get Started</b> and follow the pages. Meta sends codes to your phone and email.",
+          "do": "Press <b>Get Started</b> and follow the pages. Meta sends codes to your phone and email.",
           "done": {
             "when": "There is no <b>Get Started</b>, but your apps.",
             "do": "You signed up before. Go on to the next step."
+          },
+          "login": {
+            "when": "It says <b>Login</b> where <b>Get Started</b> should be.",
+            "do": "Press it and sign in with your own Facebook account. Then <b>Get Started</b> stands there."
           }
         },
         "app": {
           "name": "Make an app",
           "expect": "A box for a name and one for your email. The app only holds the permission: nobody else uses it.",
-          "do": "Open <link>developers.facebook.com/apps/creation</link>, type ScaleX and press <b>Next</b>."
+          "do": "Type ScaleX and press <b>Next</b>."
         },
         "use_case": {
           "name": "Say what the app is for",
@@ -4592,7 +4624,7 @@
         "system_users": {
           "name": "Find the system users",
           "expect": "The settings of your portfolio, its name at the top left. A system user is a login for a program, not a person.",
-          "do": "Open <link>business.facebook.com/settings</link>, press <b>Users</b>, then <b>System users</b>.",
+          "do": "Press <b>Users</b>, then <b>System users</b>.",
           "other": {
             "when": "The name at the top left is another company’s.",
             "do": "Press the name and switch to the portfolio you made the app in."
@@ -4605,7 +4637,11 @@
         "new_user": {
           "name": "Make a system user",
           "expect": "A list, empty the first time, then a small window with a name and a role.",
-          "do": "Press <b>Add</b>, type ScaleX, choose <b>Employee</b>, then press <b>Create system user</b>."
+          "do": "Press <b>Add</b>, type ScaleX, choose <b>Employee</b>, then press <b>Create system user</b>.",
+          "pale": {
+            "says": "<b>Add</b> stays pale.",
+            "do": "Meta wants an app in this portfolio first. Make the app in this same portfolio, then load the page again."
+          }
         },
         "assign_app": {
           "name": "Give it your app",
@@ -4684,7 +4720,7 @@
         "number": {
           "name": "Copy your ad account’s number",
           "expect": "Your ads, with the ad account’s name and number in the list at the top.",
-          "do": "Open <link>adsmanager.facebook.com</link> and copy the number into ScaleX.",
+          "do": "Copy the number into ScaleX.",
           "hidden": {
             "when": "You can’t see the number.",
             "do": "Look at the address at the top of the browser: it stands after act=, up to the next sign."
@@ -4759,6 +4795,160 @@
         "from": "(from)",
         "to": "(to)",
         "statement": "Bank statement"
+      }
+    },
+    "card": {
+      "since": "allowed {day}"
+    },
+    "refusal": {
+      "details": "Details",
+      "lacks": "Still needed",
+      "over": "To take off",
+      "shop": {
+        "reader": "This app can only read. To make changes, ScaleX needs a second app of its own.",
+        "none": "This app has no permissions yet. Add them, then connect again.",
+        "missing": "This is the right app, but a permission is missing. Add it, accept the change in Shopify, then connect again.",
+        "extra": "This app may do more than ScaleX needs. Take the extra permissions off, then connect again.",
+        "mixed": "This app’s permissions are not the ones ScaleX needs. Set them as the step shows, then connect again."
+      },
+      "key": {
+        "reader": "This key can only read. To make changes, ScaleX needs a second key of its own.",
+        "none": "This key has no permissions yet. Make one with them ticked, then paste it here.",
+        "missing": "This key is missing a permission. Make a new one with everything ticked, then paste it here.",
+        "extra": "This key may do more than ScaleX needs. Make a new one with only the permissions shown, then paste it here.",
+        "mixed": "This key’s permissions are not the ones ScaleX needs. Make a new one as the step shows, then paste it here."
+      },
+      "facebook": {
+        "missing": "Facebook left a permission out. Sign in again and leave everything switched on.",
+        "extra": "This Facebook login already gives ScaleX other permissions. Use your own Meta app for this one.",
+        "again": "Sign in again",
+        "own": "Use my own Meta app"
+      },
+      "read": {
+        "waiting": "{platform} didn’t answer. ScaleX tries again by itself.",
+        "stopped": "{platform} stopped answering, so reading stopped. Connect it again.",
+        "retry": "{platform} didn’t answer. Press the button again in a minute.",
+        "lacks": "{platform}: a permission to read is missing. Add it, then try again.",
+        "over": "{platform}: this may do more than read. Take the extra permissions off, then try again.",
+        "closed": "{platform} hasn’t let ScaleX in yet. Add ScaleX there, then try again.",
+        "other": "{platform} said no. Try again."
+      },
+      "perm": {
+        "write_products": "Change products",
+        "write_online_store_pages": "Change the words on your pages",
+        "read_products": "Read products",
+        "read_orders": "Read orders",
+        "read_customers": "Read customers",
+        "read_inventory": "Read stock",
+        "ads_management": "Change ads",
+        "ads_read": "Read ads",
+        "business_management": "Manage your business on Meta",
+        "pages_manage_posts": "Post to your Page",
+        "pages_show_list": "See your Pages",
+        "pages_read_engagement": "See how your Page does",
+        "read_insights": "Read the Page’s figures",
+        "instagram_basic": "See your Instagram account",
+        "instagram_content_publish": "Post to Instagram",
+        "instagram_manage_contents": "Delete Instagram posts",
+        "instagram_manage_insights": "Read Instagram’s figures"
+      }
+    },
+    "googleData": {
+      "button": "Continue with Google",
+      "opening": "Opening Google…",
+      "again": "Sign in again",
+      "only": "ScaleX only reads. It never sees your password and changes nothing.",
+      "keyFile": "Use a key file instead",
+      "which": "Which website is yours?",
+      "connect": "Connect this website",
+      "connecting": "Connecting…",
+      "notNow": "Not now",
+      "cancelled": "You stopped on Google’s page. Nothing was connected.",
+      "leftOut": "{label} wasn’t ticked on Google’s page, so only {other} connects.",
+      "unread": "Google didn’t show {label} just now, so only {other} connects.",
+      "gives": {
+        "title": "One sign-in connects your visitors and your Google searches.",
+        "both": "Visitors and searches",
+        "visitors": "Visitors",
+        "searches": "Searches"
+      },
+      "none": {
+        "title": "Google shows no website here",
+        "line": "Sign in with the Google account that looks after your website."
+      },
+      "reason": {
+        "start_here": "Start with the button here.",
+        "signed_out": "Sign in to ScaleX first, then connect Google.",
+        "owner_only": "Only an owner can connect Google.",
+        "unavailable": "Signing in with Google isn’t available right now. Use a key file.",
+        "already_connected": "This is connected already. Disconnect it first to connect another website.",
+        "start_again": "That sign-in has expired. Press the button again.",
+        "foreign": "That sign-in belongs to another ScaleX account. Press the button again.",
+        "admin_blocked": "Your company’s Google administrator blocks this. Ask them to allow ScaleX.",
+        "google_error": "Google didn’t finish the sign-in. Press the button again.",
+        "too_much": "Google gave more than ScaleX asked for, so nothing was connected. Press the button again.",
+        "nothing_allowed": "Nothing was ticked on Google’s page. Press the button again and leave both ticked.",
+        "no_refresh": "Google gave access for one visit only. Press the button again and allow it.",
+        "google_auth": "Google didn’t accept the sign-in. Press the button again.",
+        "google_permission": "Google doesn’t let ScaleX read this account. Sign in with the one that looks after your website.",
+        "google_busy": "Google didn’t answer. Try again in a few minutes.",
+        "google_refused": "Google said no. Press the button again.",
+        "internal": "Something went wrong at ScaleX. Nothing was connected. Try again.",
+        "generic": "The sign-in didn’t finish. Press the button again."
+      }
+    },
+    "oneButton": {
+      "address": "Your shop’s website",
+      "addressExample": "www.your-shop.com",
+      "opening": "Opening {label}…",
+      "how": "You sign in at {label}, say yes there, and come back here. There is no key to copy.",
+      "howOwnSite": "You sign in to your own website, say yes there, and come back here. There is no key to copy.",
+      "reads": "ScaleX reads",
+      "never": "Never",
+      "neverLine": "Changes anything there, moves money or sees your password.",
+      "key": "Use a key you make yourself",
+      "again": "Disconnect and connect again",
+      "cancelled": "You said no at {label}. Nothing was connected.",
+      "read": {
+        "square": "Payments, till orders, bookings and your locations.",
+        "stripe": "Sales, refunds and fees.",
+        "shopify": "Orders, unfinished checkouts, products and stock.",
+        "woocommerce": "Orders and products. The page you say yes on also names customers and coupons; ScaleX doesn’t open those lists."
+      },
+      "reason": {
+        "start_here": "Start with the button here. Nothing was sent to {label}.",
+        "signed_out": "Sign in to ScaleX first, then connect {label} again.",
+        "owner_only": "Only an owner can connect {label}. Nothing was connected.",
+        "unavailable": "This button isn’t on yet. Use a key you make yourself.",
+        "already_connected": "{label} is already connected.",
+        "address": "That isn’t a website ScaleX can open. Type your shop’s address as your customers see it.",
+        "start_again": "That took too long, or was already used. Press the button again.",
+        "foreign": "This was started from another ScaleX account. Nothing was connected.",
+        "too_much": "{label} gave more than reading, so ScaleX refused it. Nothing was connected.",
+        "not_readable": "You said yes, but the figures couldn’t be read. Press the button again and allow everything it lists.",
+        "busy": "{label} didn’t answer. Press the button again in a few minutes.",
+        "refused": "{label} didn’t accept the sign-in. Press the button again.",
+        "unfinished": "It wasn’t finished at {label}. Nothing was connected. Press the button again.",
+        "internal": "That didn’t connect. Press the button again."
+      }
+    },
+    "showLex": {
+      "ask": "Stuck? Show Lex your screen",
+      "choose": "Choose a picture of your screen",
+      "another": "Show another picture",
+      "or": "or paste or drop one here",
+      "notKept": "Cover any key or password first. ScaleX doesn’t keep the picture.",
+      "looking": "Lex is looking…",
+      "at": "You’re at <b>{step}</b>.",
+      "private": "A key or password can be read in this picture. Keep it private and don’t share the picture.",
+      "elsewhere": "This page isn’t one of these steps. Go back to the page in the picture above.",
+      "unclear": "Lex can’t tell which step this is. Show the whole page, with its title.",
+      "reason": {
+        "picture": "This picture can’t be opened here. Take a screenshot and choose that.",
+        "too_big": "This picture is too big. Take a screenshot and choose that.",
+        "too_many": "Lex has looked at as many pictures as it can today. Try again tomorrow.",
+        "not_allowed": "Only an owner can do this. Sign in as one and try again.",
+        "unavailable": "Lex couldn’t look just now. Try again in a minute."
       }
     }
   },
@@ -7024,7 +7214,8 @@
       "queuedOnly": "It's written up and waiting for your yes. Approving it records your decision; ScaleX can't carry this one out itself yet, so doing it stays with you.",
       "recordedOnWord": "Approved on your word. ScaleX can't carry this one out itself yet, so doing it stays with you:",
       "never": {
-        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank."
+        "money": "Moving money needs a link to a payment provider, and ScaleX doesn't have one yet. Until it does, I can prepare the payment on {screen} for you to make in your own bank.",
+        "fake_activity": "I don't buy followers, likes, comments or reviews, and I don't comment automatically. That activity is not real customers, and Instagram removes it. {screen} shows the posts and proof to use instead."
       },
       "do": {
         "failed": "That didn't go through: {why}",
@@ -7050,7 +7241,8 @@
         "ladderDone": "Done: {capability} is now at station {station}.",
         "cancelNone": "There's no order sent to a supplier that I could cancel.",
         "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one."
-      }
+      },
+      "pages": "I look for your pages by your business’s name, town and website. None is saved before your yes."
     }
   },
   "mode": {
@@ -7602,7 +7794,7 @@
       "country": "{count, plural, one {# country wasn't recognised and was left unknown.} other {# countries weren't recognised and were left unknown.}}",
       "label": "Import",
       "title": "Bring in your customer list",
-      "prose": "Paste a CSV from your till, booking system, online shop or spreadsheet. It can have these columns: email, name, phone, country (this decides which email rules apply), last order date, order count, total spent. Say what these people agreed to receive and how. That is recorded for every one of them.",
+      "prose": "Paste a CSV from your till, booking system, online shop or spreadsheet. It can have these columns: email, name, phone, country (this decides which email rules apply), last order date, order count, total spent. Say what these people agreed to receive and how. That is recorded for every one of them. An orders export works too: one row per order.",
       "csv": "Your list (CSV)",
       "status": "What they agreed to",
       "option": {
@@ -7726,7 +7918,8 @@
         "message_incomplete": "the email lacked something their law requires",
         "no_email": "no email address",
         "contact_gone": "no longer in your customers",
-        "duplicate_address": "same address as another recipient"
+        "duplicate_address": "same address as another recipient",
+        "written_recently": "written to in the last month"
       },
       "unknown": "{count, plural, one {# email may have gone out: the email service didn't confirm either way. I won't send to that customer again for this campaign.} other {# emails may have gone out: the email service didn't confirm either way. I won't send to those customers again for this campaign.}}",
       "verdict": {
@@ -7760,6 +7953,63 @@
       },
       "subjectFrom": "A note from {business}",
       "subjectPlain": "A note from us"
+    },
+    "today": {
+      "title": "People to write to today",
+      "notNow": "Not now",
+      "notNowName": "Not now: {name}",
+      "subject": "Subject line",
+      "message": "Message",
+      "change": "Change",
+      "again": "Write another",
+      "write": "Write the message",
+      "writing": "Writing…",
+      "noMessage": "The message for them isn’t written yet.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "send": "{count, plural, one {Send to # person} other {Send to # people}}",
+      "sending": "Sending…",
+      "chooseSomebody": "Choose somebody",
+      "sent": "{count, plural, one {Sent to # person.} other {Sent to # people.}}",
+      "later": "{count, plural, one {# more on the next days.} other {# more on the next days.}}",
+      "notAgreed": "{count, plural, one {# other hasn’t said yes to email.} other {# others haven’t said yes to email.}}",
+      "nobody": "Nobody to write to today.",
+      "noDates": "Add your order dates to see who is due back.",
+      "addDates": "Import order dates",
+      "results": "Last {days} days: {written, plural, one {# person written to} other {# people written to}}, {back} came again.",
+      "second": "{came} of {of} first-time customers came a second time.",
+      "needs": "Before it can go, the email needs: {gaps}.",
+      "unsubscribe": "[their own unsubscribe link]",
+      "group": {
+        "righted": "Put right",
+        "second": "Came once",
+        "late": "Later than usual",
+        "thanks": "Worth a thank-you"
+      },
+      "why": {
+        "righted": "{days, plural, one {Answered # day ago} other {Answered # days ago}}",
+        "second": "{days, plural, one {Last here # day ago} other {Last here # days ago}}",
+        "lateOwn": "Usually {usual, plural, one {every day} other {every # days}}, now {days, plural, one {# day} other {# days}}",
+        "lateMost": "{days, plural, one {# day} other {# days}} since the last visit, most come {usual, plural, one {every day} other {every # days}}",
+        "thanks": "{visits, plural, one {Came # time} other {Came # times}}",
+        "best": "One of your best customers"
+      },
+      "error": {
+        "failed": "That didn’t go through. Try again.",
+        "nobody": "The list has changed. This is how it stands now.",
+        "changed": "The message has changed. Read it once more, then send it.",
+        "gaps": "The email still needs something by law. Nothing was sent.",
+        "limit": "You set a limit: {limit}",
+        "empty": "Write a subject and a message.",
+        "too_long": "That is too long for one email.",
+        "slot": "The unsubscribe link is added by itself. Take it out of the text.",
+        "not_written": "The message for them isn’t written yet.",
+        "written_enough": "Enough new messages for today. Change this one, or ask again tomorrow.",
+        "signed_out": "Sign in to do this."
+      },
+      "suggests": "Lex only suggests emails for now: your yes is kept, nothing is sent.",
+      "recorded": "Your yes is kept. Nothing was sent.",
+      "ladder": "What Lex may do"
     }
   },
   "studio": {
@@ -9724,6 +9974,14 @@
         "lineTotal": "Line total",
         "toConfirm": "to be confirmed",
         "foot": "Prepared with ScaleX. ScaleX cancels an order only when the business approves it, and never pays one."
+      }
+    },
+    "today": {
+      "subject": {
+        "righted": "Is everything all right now?",
+        "second": "Thank you for coming to us",
+        "late": "It would be good to see you again",
+        "thanks": "Thank you"
       }
     }
   },
@@ -11707,7 +11965,11 @@
         "metaCantRead": "{provider}: the token can't read ad account act_{account}. Assign the ad account to the system user and give the token ads_read",
         "metaNeedsAdsRead": "{provider}: the token needs the ads_read permission",
         "metaPerms": "{provider}: could not read the token's permissions",
-        "shopifyProtected": "{provider}: the app isn't allowed to read orders yet. In its Settings, choose Manage beside the protected customer data, then Request access"
+        "shopifyProtected": "{provider}: the app isn't allowed to read orders yet. In its Settings, choose Manage beside the protected customer data, then Request access",
+        "accessEnded": "{provider}: the permission you gave ScaleX has ended. Connect it again and sign in",
+        "renewalUnavailable": "{provider}: ScaleX couldn't renew its access just now",
+        "gaSignedInCantRead": "{provider}: the Google account you signed in with can't read property {property} any more",
+        "scSignedInCantRead": "{provider}: the Google account you signed in with can't read {site} any more"
       },
       "posting": {
         "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connected platforms.",
@@ -11815,7 +12077,11 @@
         "lapsing": "Lapsing customers",
         "new": "New customers",
         "vip": "Best customers",
-        "abandoned_cart": "Shoppers who left a cart"
+        "abandoned_cart": "Shoppers who left a cart",
+        "today_righted": "Put right",
+        "today_second": "Came once",
+        "today_late": "Later than usual",
+        "today_thanks": "Worth a thank-you"
       },
       "all": "every segment",
       "evidence": {
@@ -11853,6 +12119,12 @@
         "winbackUpside": "They start buying again. Your records hold {count, plural, one {{n} order} other {{n} orders}} from them so far.",
         "winbackUpsideUnknown": "They start buying again. How many orders they placed before is not in your records.",
         "winbackUpsideEarlier": "A lapsed customer is cheaper to win back than a stranger is to win."
+      },
+      "today": {
+        "righted": "{count, plural, one {Write to # customer whose problem was answered} other {Write to # customers whose problem was answered}}",
+        "second": "{count, plural, one {Invite # customer who came once} other {Invite # customers who came once}}",
+        "late": "{count, plural, one {Write to # regular who is later than usual} other {Write to # regulars who are later than usual}}",
+        "thanks": "{count, plural, one {Thank # of your best customers} other {Thank # of your best customers}}"
       }
     },
     "compliance": {
@@ -11896,7 +12168,9 @@
       "law_review_stale": "The email-law rules changed after their last review ({date}), so that review no longer covers them and no campaign sends until they are reviewed again.",
       "first_campaign_unreviewed": "This is your first campaign, so a person at ScaleX reads it before it goes out. Campaigns share ScaleX's sending address, and this keeps it trusted for everyone. It sends once that review is recorded.",
       "real_sends_off": "{label} is switched off until the two-week unattended test completes. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
-      "real_sends_label": "Campaign email"
+      "real_sends_label": "Campaign email",
+      "list_lapsed": "This list is more than a week old, so it isn't sent. Anyone still due is on today's list.",
+      "ladder_off": "Lex only watches campaign email for now. Raise it on What Lex may do first."
     },
     "send": {
       "sent": "Sent. Every recipient was checked again at the moment it went.",
@@ -13917,7 +14191,7 @@
     },
     "hero": {
       "kicker": "For businesses of every size",
-      "lede": "ScaleX runs your marketing, ads and website, finds what loses money, and fixes it once you approve.",
+      "lede": "ScaleX finds where your marketing, ads and website lose money or could earn more, and prepares each fix.",
       "run": "Check my business for free",
       "see": "See how it works",
       "trust": "Read-only. No passwords. Nothing changes without you.",
@@ -13926,7 +14200,7 @@
       "trustRead": "Reads only",
       "trustPw": "No passwords",
       "trustYes": "Nothing changes without your yes",
-      "titleA": "Manage your business's online presence"
+      "titleA": "Manage your business’s online presence"
     },
     "tour": {
       "aria": "Product tour: ScaleX connects to a shop, builds its fact sheet, finds what loses money, works out a plan, and carries it out after the owner says yes",
@@ -13941,7 +14215,7 @@
       "connecting": "Connecting…",
       "connected": "Read-only · connected",
       "noPasswords": "No passwords. You can remove a connection at any time.",
-      "twoMore": "Two more can't be priced yet. That is good to know too.",
+      "twoMore": "Two more can’t be priced yet. That is good to know too.",
       "tab": {
         "connect": "Connect",
         "facts": "Facts",
@@ -14016,7 +14290,7 @@
     "s1": {
       "kicker": "Step {n}: connect and answer",
       "title": "A few questions. <em>Every answer</em> is kept with its source.",
-      "lede": "One question at a time, and \"Not sure\" is fine. Every fact keeps its date and source.",
+      "lede": "One question at a time, and “Not sure” is fine. Every fact keeps its date and source.",
       "interview": "Interview",
       "asks": "ScaleX asks",
       "oneAtATime": "one question at a time",
@@ -14024,7 +14298,7 @@
       "q": {
         "shipping": "Roughly what does shipping cost you per order?",
         "repeat": "How many of your sales are repeat customers?",
-        "cash": "What's the least cash you want in the bank?"
+        "cash": "What’s the least cash you want in the bank?"
       },
       "under": "Under {amount}",
       "over": "Over {amount}",
@@ -14054,19 +14328,19 @@
       "lost": "Lost {lost} of {spent} spent",
       "returns": "One ad campaign returns {amount} for every euro spent",
       "aMonthLeaking": "a month, leaking",
-      "working": "{lost} lost in {days} days × {month} ÷ {days} = {monthly} a month. From Meta's own figures."
+      "working": "{lost} lost in {days} days × {month} ÷ {days} = {monthly} a month. From Meta’s own figures."
     },
     "s4": {
       "kicker": "Step {n}: your yes",
       "title": "Nothing happens <em>until you say yes.</em>",
-      "lede": "Each card shows what changes, what it is worth, and how to undo it.",
+      "lede": "Each card shows what changes, what it is worth, and whether it can be undone.",
       "proof": {
         "readOnly": "Reads only",
-        "readOnlyWhy": "ScaleX can read your accounts but never change them.",
+        "readOnlyWhy": "Connecting an account only lets ScaleX read it. Changing anything needs a separate yes.",
         "graded": "Checked",
         "gradedWhy": "Every forecast is compared with what really happened.",
         "undo": "Undo",
-        "undoWhy": "Every change says how to undo it before you say yes.",
+        "undoWhy": "Before your yes, every change says whether it can be undone, and how.",
         "labelled": "Labelled",
         "labelledWhy": "Anything the AI makes for you is marked as made by AI."
       },
@@ -14118,8 +14392,8 @@
       "stepN": "Step {n}",
       "what": {
         "watch": "Checks your numbers every month and suggests fixes. Changes nothing.",
-        "act": "Does what you say yes to: posts, ads, the words on your site.",
-        "autonomous": "Acts on its own within limits you set. If it doesn't earn {times} times its fee in a quarter, the next quarter is free."
+        "act": "Prepares your posts and ads, updates the words on your site, and asks you before each one.",
+        "autonomous": "Acts on its own within limits you set. If {min} or more measured results earn less than {times} times the fee in a quarter, the next quarter is free."
       },
       "perMonth": "a month"
     },
@@ -14144,7 +14418,7 @@
     "s8": {
       "kicker": "The free check",
       "title": "Where your business stands, <em>in {minutes} minutes.</em>",
-      "lede": "Your sales beside Eurostat's figure for businesses like yours. No account needed.",
+      "lede": "Your sales beside Eurostat’s figure for businesses like yours. No account needed.",
       "try": "try it, demo data",
       "yourBusiness": "Your business",
       "shop": "An online shop",
@@ -14155,18 +14429,20 @@
       "average": "EU average, up to {people} people: {amount} (Eurostat, {year}{estimated, select, yes {, estimated} other {}})"
     },
     "s9": {
-      "sizeA": "ScaleX is built for small businesses with sales every week. If yours is too small to read, it tells you before you pay.",
+      "sizeA": "ScaleX is built for small businesses with sales every week. The free check shows where yours stands before you pay anything.",
       "eraseQ": "What does the AI see, and can I erase it?",
-      "eraseA": "Only what you connect and tell it. You can erase your business at any time.",
+      "eraseA": "Only what you connect and tell it. You can ask us to erase your business at any time.",
       "title": "Questions",
       "passwordQ": "Do you need my passwords?",
       "passwordA": "No. You connect your accounts with read-only access, and you can remove it any time.",
       "changeQ": "Can ScaleX change something without me?",
-      "changeA": "No. Nothing changes until you press Approve. Every change can be undone.",
-      "sizeQ": "Is my business the right size?"
+      "changeA": "No. You say yes to each change, or set the limits it may act within. Each one says whether it can be undone.",
+      "sizeQ": "Is my business too small?",
+      "bigQ": "Is my business too big?",
+      "bigA": "The price stays the same however many people work for you. A company with its own in-house systems and departments will need more than ScaleX offers."
     },
     "meta": {
-      "title": "ScaleX: manage your business's online presence"
+      "title": "ScaleX: manage your business’s online presence"
     },
     "foot": {
       "company": "[Company details]",
@@ -14791,7 +15067,12 @@
       "test_big_change": "With this few orders, only a big change shows in one test.",
       "test_ad_chance": "An ad that does pay ends under {stop, number} at most {percent, number}% of the time. That limit is our assumption.",
       "last_channel_twice": "Two tests in a row here were too close to call, so this channel stops.",
-      "last_ad_twice": "Two ads in a row for this offer were too close to call, so nothing is spent on ads for it."
+      "last_ad_twice": "Two ads in a row for this offer were too close to call, so nothing is spent on ads for it.",
+      "pages_published": "{posts, plural, one {# post} other {# posts}} already went out from here, so there is something to see.",
+      "pages_empty": "You said nothing is posted yet, so things to see and proof come first.",
+      "pages_posting": "You said you already post, so there is something to see.",
+      "pages_new": "No sales yet, so your pages are taken to be new too. That is our assumption.",
+      "money_nothing_to_see": "An ad sends people to look at your page, so the posts and proof go up first."
     },
     "over": "These four weeks are over. The next plan builds on what they showed.",
     "result": {
@@ -14825,6 +15106,93 @@
       "twice": {
         "one_ad": "Too close to call a second time. Stop the ad.",
         "main_channel": "Too close to call a second time. Try the next channel."
+      }
+    },
+    "funnel": {
+      "name": "From first look to sale",
+      "label": "The plan in three stages: people see you, people trust you, people buy.",
+      "title": {
+        "empty": "First something to see and to trust, <g>then the sale</g>.",
+        "start": "Your four weeks in three stages, <g>each with its own posts</g>.",
+        "counted": "Your four weeks in three stages, <g>with what was counted at each</g>.",
+        "look": "Most people stop <b>between seeing a post and visiting your site</b>.",
+        "buy": "Most people stop <b>between visiting your site and ordering</b>.",
+        "even": "Both steps lose about the same share, <g>so start with the first</g>."
+      },
+      "stage": {
+        "get_noticed": "People see you",
+        "build_trust": "People trust you",
+        "ask_for_the_sale": "People buy"
+      },
+      "unit": {
+        "views": "{count, plural, one {view of your posts} other {views of your posts}}",
+        "visits": "{count, plural, one {visit to your site} other {visits to your site}}",
+        "orders": "{count, plural, one {order} other {orders}}",
+        "bookings": "{count, plural, one {completed booking} other {completed bookings}}",
+        "social": "{count, plural, one {{n} from social media} other {{n} from social media}}",
+        "viewsSome": "{count, plural, one {view} other {views}}, read for {read} of {posts} {posts, plural, one {post} other {posts}}"
+      },
+      "why": {
+        "get_noticed": "Not counted. Connect Instagram or Facebook.",
+        "build_trust": "Not counted. Connect Google Analytics.",
+        "ask_for_the_sale": "Not counted. Connect your shop.",
+        "no_posts": "No post went out in these four weeks.",
+        "soon": "Not counted for all four weeks yet.",
+        "not_read": "Views of these posts are not read yet.",
+        "no_site": "Not counted. We have no website for you."
+      },
+      "share": {
+        "some": "{n} in {per} go on",
+        "under": "under {one} in {per} go on",
+        "none": "no one went on",
+        "short": "{n} in {per}",
+        "shortUnder": "under {one} in {per}"
+      },
+      "out": "{out} of {planned} out",
+      "mean": {
+        "next": "Next one: {day}",
+        "late": "{count, plural, one {# piece is} other {# pieces are}} late",
+        "pace": "A steady pace: {count, number} a week",
+        "proof": "Your own proof goes into the posts",
+        "proofNone": "Tell us what you can show as proof",
+        "reviews": "{count, plural, one {# recent review} other {# recent reviews}}",
+        "reviewsNone": "Ask happy customers for a review",
+        "profile": "Keep your profile complete",
+        "comments": "Answer every comment yourself",
+        "offer": "One offer: {offer}",
+        "offerNone": "Tell us what you sell",
+        "link": "One link: {site}",
+        "linkNone": "Add the one link people can follow",
+        "email": "{count, plural, one {# customer agreed} other {# customers agreed}} to your emails",
+        "emailNone": "Ask customers if you may email them",
+        "ad": "One small ad test, once you approve it",
+        "adHeld": "The ad waits for your first posts",
+        "adNone": "No ad in this plan"
+      },
+      "how": {
+        "dots": "Each dot is one piece of your plan. A filled one is out.",
+        "band": "The green band is visits from social media, then orders.",
+        "stop": "The striped red part is where the largest share stopped.",
+        "bandBuy": "The green band is the visits that ended in an order."
+      },
+      "src": "{from} to {to}. Counted by {sources}.",
+      "srcNone": "The pieces come from your plan. Nothing is counted yet.",
+      "next": {
+        "calendar": "Plan the posts",
+        "first": "Publish the first post",
+        "address": "Add your website",
+        "link": "Put one clear link in your posts",
+        "site": "Check the page they land on",
+        "views": "Connect Instagram or Facebook",
+        "visits": "Connect Google Analytics",
+        "sales": "Connect your shop",
+        "post": "See the next post"
+      },
+      "table": {
+        "stage": "Stage",
+        "people": "Counted",
+        "out": "Out",
+        "planned": "Planned"
       }
     }
   },
@@ -15364,9 +15732,9 @@
       "title": {
         "likely": "You’re <g>{pct}</g> likely to reach {target} a month by {day}",
         "even": "Too close to call: {pct} likely to reach {target} a month by {day}",
-        "unlikely": "You’re only <b>{pct}</b> likely to reach {target} a month by {day}",
+        "unlikely": "You’re <b>{pct}</b> likely to reach {target} a month by {day}",
         "holding": "You’ve reached {target} a month, and you’re <g>{pct}</g> likely to be there on {day}",
-        "slipping": "You’ve reached {target} a month, but you’re only <b>{pct}</b> likely to be there on {day}",
+        "slipping": "You’ve reached {target} a month, but you’re <b>{pct}</b> likely to be there on {day}",
         "past_hit": "You <g>reached</g> your goal of {target} a month on {day}",
         "past_missed": "You finished at <b>{now}</b> on {day}; the goal was {target} a month"
       },
@@ -15472,5 +15840,412 @@
         "graded": "needs {need} forecasts with a result; you have {have}."
       }
     }
+  },
+  "style": {
+    "title": "Your style",
+    "quoted": "“{word}”",
+    "rest": {
+      "none": "Say how your posts, videos and emails should look and sound.",
+      "start": "Describe it",
+      "change": "Change",
+      "used": "Used in every new draft.",
+      "stop": "Stop using it",
+      "stopAsk": "Go back to ScaleX’s usual style?",
+      "stopYes": "Yes, stop",
+      "keep": "Keep mine"
+    },
+    "write": {
+      "ask": "How should your posts and videos look and sound?",
+      "already": "From your interview: {words}",
+      "examples": "Or start from an example",
+      "more": "Words, limits and examples you like",
+      "comma": "Separated by commas",
+      "say": "Words to use",
+      "neverSay": "Words never to use",
+      "neverShow": "Never show",
+      "neverOther": "Anything else",
+      "links": "Links to posts or videos you like",
+      "pictures": "Pictures you like",
+      "picture": "Picture",
+      "addPicture": "Add a picture",
+      "sending": "Adding…",
+      "remove": "Remove",
+      "go": "Continue",
+      "reading": "Reading it…",
+      "cancel": "Cancel",
+      "linksHint": "{count, plural, one {Up to # link, one per line} other {Up to # links, one per line}}"
+    },
+    "example": {
+      "calm": "Calm and warm. Natural light, slow shots, close-ups of hands at work. Plain words, no exclamation marks.",
+      "bold": "Fast and bold. Quick cuts, strong colours, a bit cheeky. Short sentences that get to the point.",
+      "maker": "Like a workshop visit. Show how it is made, honest and unpolished, with me explaining things simply."
+    },
+    "never": {
+      "faces": "Faces",
+      "children": "Children",
+      "prices": "Prices",
+      "staff": "Our team",
+      "interior": "Our premises inside",
+      "competitors": "Other businesses"
+    },
+    "check": {
+      "meta": "Not in use yet",
+      "lead": "This is how we understood it. Change anything that isn’t right.",
+      "failed": "Write a few words on each line you care about.",
+      "open": "Up to ScaleX",
+      "use": "Use this style",
+      "back": "Change what I wrote",
+      "limit": "Write a few words on each line you care about.",
+      "nothing_to_read": "Write a few words on each line you care about.",
+      "unread": "{count, plural, one {# example couldn’t be opened.} other {# examples couldn’t be opened.}}"
+    },
+    "line": {
+      "mood": "Mood",
+      "pace": "Pace",
+      "colours": "Colours and light",
+      "framing": "Framing",
+      "words": "Wording"
+    },
+    "short": {
+      "mood": "mood",
+      "pace": "pace",
+      "colours": "colours",
+      "framing": "framing",
+      "words": "wording"
+    },
+    "followed": {
+      "lines": "Follows your style: {lines}.",
+      "none": "Nothing in your style applied to this one.",
+      "said": "Your words in it: {words}.",
+      "still": "Still contains {words}, which you never want."
+    },
+    "error": {
+      "empty": "Write a few words first.",
+      "nothing": "Fill in at least one line.",
+      "too_long": "That is too long. Please shorten it.",
+      "link": "One of the links isn’t a web address.",
+      "never_and_say": "A word is in both lists: words to use and words never to use.",
+      "line": "Only how it looks or sounds: no prices, discounts or links.",
+      "no_draft": "This was changed in another window. Reload the page.",
+      "picture": "{name} could not be added.",
+      "sign_in": "Please sign in first.",
+      "failed": "That didn’t work. Please try again."
+    }
+  },
+  "ownPages": {
+    "title": {
+      "found": "{count, plural, one {Is this yours?} other {Are these yours?}}",
+      "looking": "Looking for your pages",
+      "town": "Find your pages",
+      "nothing": "No page of yours found",
+      "kept": "Your pages",
+      "soon": "The name and country come first"
+    },
+    "why": {
+      "site": "Linked from your website",
+      "given": "You gave this as your website",
+      "name_town": "Same name and town",
+      "part_town": "Similar name, same town",
+      "name": "Same name",
+      "said": "Added by you"
+    },
+    "yes": "Yes, that’s us",
+    "no": "Not us",
+    "none": "We don’t have one",
+    "added": "Added",
+    "open": "Open {address} in a new tab",
+    "town": "Town or city",
+    "find": "Find our pages",
+    "link": {
+      "label": "Link to your page",
+      "add": "Add",
+      "another": "Add another page"
+    },
+    "noneAll": "We have no pages",
+    "again": "Look again",
+    "soon": "Open the interview",
+    "change": "Change",
+    "problem": {
+      "moved": "This changed in the meantime. This is how it stands now.",
+      "not_a_page": "That isn’t a link to a page. Copy the address of your page.",
+      "not_a_town": "Type only the name of the town.",
+      "failed": "That didn’t go through. Please try again."
+    }
+  },
+  "accountSettings": {
+    "title": "Is your account set up to be found?",
+    "tabs": "Accounts",
+    "check": "Check now",
+    "checking": "Checking",
+    "connect": "Connect {platform}",
+    "count": {
+      "change": "{count, plural, one {# to change} other {# to change}}",
+      "ask": "{count, plural, one {# to answer} other {# to answer}}",
+      "right": "{count, plural, one {# right} other {# right}}"
+    },
+    "head": {
+      "change": "To change",
+      "ask": "Is this so?",
+      "right": "Right"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "none": "Doesn’t apply",
+    "done": "Done",
+    "now": "Now: {value}",
+    "holiday": "Next one: {day}",
+    "source": "Source",
+    "sourceOf": "Source for: {setting}",
+    "seen": "read {day}",
+    "told": "you said so, {day}",
+    "not": "Not any more",
+    "applies": "It does apply",
+    "unread": "{count, plural, one {ScaleX can read # setting itself.} other {ScaleX can read # settings itself.}}",
+    "stale": "{count, plural, one {# answer is over a month old.} other {# answers are over a month old.}}",
+    "same": "Nothing changed",
+    "allSet": "All set. Checked again every month.",
+    "outcome": {
+      "right": "Ticked.",
+      "still": "{platform} still shows it as before.",
+      "failed": "{platform} gave no answer. Try again in a minute."
+    },
+    "error": {
+      "signIn": "Sign in to do this.",
+      "running": "This is already running. Try again in a minute.",
+      "often": "Checked many times today. Try again tomorrow.",
+      "nothing": "No connected account could be read. Connect it again.",
+      "failed": "That didn’t work. Try again in a moment."
+    },
+    "set": {
+      "ig_public": {
+        "goal": "Public account",
+        "ask": "Is the account public?",
+        "why": "Private posts stay out of search and Explore.",
+        "path": "Profile > Menu > Account privacy > Private account: off"
+      },
+      "ig_professional": {
+        "goal": "Professional account",
+        "ask": "Is it a professional account, not a personal one?",
+        "why": "Only these can appear in Google results.",
+        "path": "Profile > Menu > Account type and tools"
+      },
+      "ig_status": {
+        "goal": "No problems in Account Status",
+        "ask": "Does Account Status show no problems?",
+        "why": "It says whether Instagram recommends you.",
+        "path": "Profile > Menu > Settings > Account Status"
+      },
+      "ig_name": {
+        "goal": "What you do, in the profile name",
+        "ask": "Does the profile name say what you do?",
+        "why": "Search compares it with the words people type.",
+        "path": "Profile > Edit profile > Name"
+      },
+      "ig_bio": {
+        "goal": "What you do, in the bio",
+        "ask": "Does the bio say what you do?",
+        "why": "Instagram advises it for search.",
+        "path": "Profile > Edit profile > Bio"
+      },
+      "ig_place": {
+        "goal": "Your town, in the bio",
+        "ask": "Does the bio say your town?",
+        "why": "People nearby find you more easily.",
+        "path": "Profile > Edit profile > Bio"
+      },
+      "ig_engines": {
+        "goal": "Posts allowed in search engines",
+        "ask": "Are your posts allowed in search engines?",
+        "why": "Google and Bing can show your photos and videos.",
+        "path": "Profile > Menu > Account privacy > search engine results: on"
+      },
+      "ig_suggest": {
+        "goal": "Suggested beside similar accounts",
+        "ask": "Are account suggestions switched on?",
+        "why": "When off, you are not suggested on other profiles.",
+        "path": "instagram.com > Profile > Edit profile > Show account suggestions on profiles"
+      },
+      "ig_age": {
+        "goal": "No minimum age, unless you sell to adults only",
+        "ask": "Is the minimum age off, or needed by law?",
+        "why": "Younger people can’t see your posts.",
+        "path": "Profile > Menu > Account type and tools > Other > Minimum age"
+      },
+      "ig_quality": {
+        "goal": "Uploads at the highest quality",
+        "ask": "Is upload at highest quality on?",
+        "why": "Low-resolution reels are shown less.",
+        "path": "Profile > Menu > Media quality > Upload at highest quality"
+      },
+      "ig_comments": {
+        "goal": "Comments open to everyone",
+        "ask": "Can everyone comment?",
+        "why": "Comments count when Instagram picks posts for Explore.",
+        "path": "Profile > Menu > Settings > Comments"
+      },
+      "ig_facebook": {
+        "goal": "Reels recommended on Facebook too",
+        "ask": "Are your reels recommended on Facebook?",
+        "why": "The same reel reaches people on Facebook.",
+        "path": "New reel > Recommend on Facebook > on, for all reels"
+      },
+      "fb_published": {
+        "goal": "Page published",
+        "ask": "Is the Page published?",
+        "why": "Nobody finds an unpublished Page.",
+        "path": "Settings and privacy > Settings > Access and control > Publish Page"
+      },
+      "fb_status": {
+        "goal": "No problems in Page Status",
+        "ask": "Does Page Status show no problems?",
+        "why": "Repeated violations cut how far posts go.",
+        "path": "Settings and privacy > Settings > Page setup > Page Status"
+      },
+      "fb_limits": {
+        "goal": "No country or age limits you don’t need",
+        "ask": "Is the Page free of limits you don’t need?",
+        "why": "People outside them can’t see the Page.",
+        "path": "Settings and privacy > Settings > Followers and public content > Country and age restrictions"
+      },
+      "fb_category": {
+        "goal": "The closest category",
+        "ask": "Is this the closest category?",
+        "why": "Facebook uses it in search and suggestions.",
+        "path": "Page > About > Category"
+      },
+      "fb_place": {
+        "goal": "Address on the Page",
+        "ask": "Is your address on the Page?",
+        "why": "With an address, the Page can show in searches nearby.",
+        "path": "Page > About > Address"
+      },
+      "fb_about": {
+        "goal": "A description of what you do",
+        "ask": "Does the Page say what you do?",
+        "why": "Facebook uses it to suggest Pages.",
+        "path": "Page > About > Description"
+      },
+      "fb_username": {
+        "goal": "A username",
+        "ask": "Does the Page have a username?",
+        "why": "Facebook says it helps people find you.",
+        "path": "Settings and privacy > Settings > Page setup > Name > Username"
+      },
+      "tt_public": {
+        "goal": "Public account",
+        "ask": "Is the account public?",
+        "why": "Only approved people see a private one.",
+        "path": "Profile > Menu > Settings and privacy > Private account: off"
+      },
+      "tt_status": {
+        "goal": "Recommended by TikTok",
+        "ask": "Is the space under your username free of notices?",
+        "why": "A notice there means TikTok stopped recommending you.",
+        "path": "Profile > the notice under your username > Appeal"
+      },
+      "tt_audience": {
+        "goal": "Open to all ages, unless you sell to adults only",
+        "ask": "Is the adults-only limit off, or needed by law?",
+        "why": "With it on, signed-out people can’t see you either.",
+        "path": "Profile > Menu > Settings and privacy > Audience controls"
+      },
+      "tt_comments": {
+        "goal": "Comments on",
+        "ask": "Are comments on?",
+        "why": "TikTok counts them when it picks videos.",
+        "path": "Profile > Menu > Settings and privacy > Comments"
+      },
+      "tt_remix": {
+        "goal": "Duet and Stitch on",
+        "ask": "Are Duet and Stitch on?",
+        "why": "TikTok names both as ways to grow your audience.",
+        "path": "Profile > Menu > Settings and privacy > Duet, then Stitch"
+      },
+      "tt_suggest": {
+        "goal": "Suggested to others",
+        "ask": "Is the account suggested to others?",
+        "why": "TikTok shows it to people you share links with.",
+        "path": "Profile > Menu > Settings and privacy > Contacts and location"
+      },
+      "yt_kids": {
+        "goal": "Not marked as made for kids, unless it is",
+        "ask": "Is the channel’s audience set correctly?",
+        "why": "Videos made for kids get no comments and no bell.",
+        "path": "YouTube Studio > Settings > Channel > Advanced settings > Audience"
+      },
+      "yt_age": {
+        "goal": "No age limit your videos don’t need",
+        "ask": "Are your videos free of an age limit?",
+        "why": "Minors and signed-out people can’t watch.",
+        "path": "YouTube Studio > Content > a video > Age restriction"
+      },
+      "yt_remix": {
+        "goal": "Remixing allowed",
+        "ask": "Can others remix your videos?",
+        "why": "YouTube says it can bring new audiences.",
+        "path": "YouTube Studio > Content > a video > Show more > Shorts remixing"
+      },
+      "yt_phone": {
+        "goal": "Phone number verified",
+        "ask": "Is the channel’s phone number verified?",
+        "why": "It unlocks your own thumbnails.",
+        "path": "youtube.com/verify"
+      },
+      "gb_verified": {
+        "goal": "Verified",
+        "ask": "Is the profile verified?",
+        "why": "Verified profiles show on Search and Maps.",
+        "path": "Your Google profile > Get verified"
+      },
+      "gb_open": {
+        "goal": "Marked as open",
+        "ask": "Does Google show you as open, not closed?",
+        "why": "A place marked closed can rank below open ones.",
+        "path": "Your Google profile > Edit profile > Hours"
+      },
+      "gb_category": {
+        "goal": "The closest main category",
+        "ask": "Is this the closest main category?",
+        "why": "Google says it affects your local ranking.",
+        "path": "Your Google profile > Edit profile > Category"
+      },
+      "gb_hours": {
+        "goal": "Opening hours, as they really are",
+        "ask": "Are your opening hours there and right?",
+        "why": "Open places rank higher while they are open.",
+        "path": "Your Google profile > Edit profile > Hours"
+      },
+      "gb_special": {
+        "goal": "Hours for the next public holiday",
+        "ask": "Are your public holiday hours entered?",
+        "why": "Google asks for them for local ranking.",
+        "path": "Your Google profile > Edit profile > Hours > Special hours"
+      },
+      "gb_contact": {
+        "goal": "Phone and website",
+        "ask": "Are your phone and website there?",
+        "why": "Complete profiles are more likely to show in local search.",
+        "path": "Your Google profile > Edit profile > Contact"
+      },
+      "gb_place": {
+        "goal": "Address or service area",
+        "ask": "Is your address or service area there?",
+        "why": "Google ranks by distance.",
+        "path": "Your Google profile > Edit profile > Location"
+      },
+      "gb_about": {
+        "goal": "A description",
+        "ask": "Is there a description of what you do?",
+        "why": "Complete profiles are more likely to show in local search.",
+        "path": "Your Google profile > Edit profile > About > Description"
+      },
+      "gb_photos": {
+        "goal": "Photos of the place and the work",
+        "ask": "Are there photos of the place and the work?",
+        "why": "Google lists photos among its ranking tips.",
+        "path": "Your Google profile > Photos > Add photos"
+      }
+    },
+    "more": "{count, plural, one {# more} other {# more}}"
   }
 }

@@ -144,6 +144,10 @@
       "schedule": "50 3 * * *"
     },
     {
+      "path": "/api/cron/customers-today",
+      "schedule": "10 5 * * *"
+    },
+    {
       "path": "/api/cron/daily-warnings",
       "schedule": "20 5 * * 0,2-6"
     }

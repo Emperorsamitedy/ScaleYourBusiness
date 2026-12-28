@@ -176,10 +176,11 @@ export function serverKey(text: string): string | null {
 /**
  * A server sentence in the reader's language: said again from the
  * catalogue when it is one of SYB's own, and shown as it came when it is
- * not. English is always as it came.
+ * not. English is as it came, unless it is asked for `again`: the brand in
+ * place of the connector's id, without the stored class name.
  */
-export function sayServer(text: string, tr: Tr, locale: AppLocale): string {
-  if (locale === "en" || text === "") return text;
+export function sayServer(text: string, tr: Tr, locale: AppLocale, again = false): string {
+  if ((locale === "en" && !again) || text === "") return text;
   const named = NAMED.exec(text);
   // A stored class name ("ProviderError: …") is not part of SYB's sentence: read past it first.
   const parsed = (named ? parseServer(named[2] as string) : null) ?? parseServer(text);

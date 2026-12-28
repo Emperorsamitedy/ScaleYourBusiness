@@ -36,6 +36,25 @@ export const NEEDS_COMPUTER: Readonly<Record<ConnectId, boolean>> = {
   "own_app.shopify_write": true,
 };
 
+/** Connected on the platform's own page: there is no key to fetch first. */
+export const SIGNS_IN: Readonly<Record<ConnectId, boolean>> = {
+  stripe: false,
+  shopify: false,
+  woocommerce: false,
+  ga4: false,
+  square: false,
+  search_console: false,
+  meta_ads: false,
+  instagram: true,
+  tiktok_publish: true,
+  tiktok_ads: true,
+  google_ads: true,
+  google_business_reviews: true,
+  "own_app.meta_publish": false,
+  "own_app.meta_ads": false,
+  "own_app.shopify_write": false,
+};
+
 export const CONNECT_IDS = Object.keys(NEEDS_COMPUTER) as readonly ConnectId[];
 
 export function isConnectId(id: string): id is ConnectId {

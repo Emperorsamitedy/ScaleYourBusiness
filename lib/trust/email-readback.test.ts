@@ -702,7 +702,11 @@ describe("P4-17 — the delivery webhook", () => {
       .where(and(eq(decisionLog.kind, "complaint"), eq(decisionLog.ref_id, annRow.id)));
     expect(logged).toHaveLength(1);
 
-    // The next campaign: Ben gets it, Ann provably does not.
+    // The next campaign, once Ben has rested (lib/crm/rest): he gets it, Ann provably does not.
+    await db
+      .update(campaignSends)
+      .set({ claimed_at: new Date(Date.now() - 40 * 86_400_000).toISOString() })
+      .where(eq(campaignSends.account_id, b.account_id));
     const fake = fakeResend();
     const second = await campaign(b, [ann.id, ben.id]);
     await send(b, second, fake);

@@ -30,6 +30,7 @@ import {
   allowedEndpoint,
   gbpRequest,
   listReviewsPage,
+  readListing,
   readReview,
 } from "./client";
 import { fakeGoogle } from "./fake";
@@ -206,6 +207,55 @@ describe("I-45a — gbpRequest refuses before it sends", () => {
       ),
     ).rejects.toMatchObject({ kind: "fence" });
     expect(fake.requests).toEqual([]);
+  });
+
+  it("the listing is read by one GET with the token in a header, and an empty field is not filled in", async () => {
+    const sent: { url: string; method: string; auth: string | null }[] = [];
+    const answer = (body: unknown) =>
+      (async (url: string | URL | Request, init?: RequestInit) => {
+        const auth = new Headers(init?.headers).get("authorization");
+        sent.push({ url: String(url), method: init?.method ?? "GET", auth });
+        return Response.json(body);
+      }) as typeof fetch;
+    const full = await readListing(
+      "tok",
+      "locations/222",
+      answer({
+        title: "Bodza",
+        categories: { primaryCategory: { displayName: "Florist" } },
+        phoneNumbers: { primaryPhone: "+36 1 000 0000" },
+        regularHours: { periods: [{ openDay: "MONDAY" }] },
+        specialHours: { specialHourPeriods: [{ startDate: { year: 2027, month: 1, day: 1 } }, {}] },
+        openInfo: { status: "OPEN" },
+        storefrontAddress: { regionCode: "HU" },
+        metadata: { hasVoiceOfMerchant: true },
+      }),
+    );
+    expect(full).toEqual({
+      title: "Bodza",
+      category: "Florist",
+      has_phone: true,
+      has_website: false,
+      has_hours: true,
+      special_days: ["2027-01-01"],
+      has_place: true,
+      has_description: false,
+      open: true,
+      verified: true,
+    });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ method: "GET", auth: "Bearer tok" });
+    expect(sent[0]!.url).toContain("/v1/locations/222?readMask=");
+    const shut = await readListing(
+      "tok",
+      "locations/222",
+      answer({ openInfo: { status: "CLOSED_TEMPORARILY" } }),
+    );
+    expect(shut).toMatchObject({ open: false, verified: null, has_hours: false });
+    await expect(readListing("tok", "locations/222/media", answer({}))).rejects.toMatchObject({
+      kind: "fence",
+    });
+    expect(sent).toHaveLength(2);
   });
 
   it("Google's answers become fixed kinds, never Google's text", async () => {

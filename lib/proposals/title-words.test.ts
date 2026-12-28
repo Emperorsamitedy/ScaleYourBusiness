@@ -485,6 +485,7 @@ describe("the catalogue's English is what the code writes", () => {
       "lib/content/shotlist.ts", // shotListOffer
       "lib/crm/knowledge.ts", // supportWords
       "lib/crm/segment-proposals.ts", // customersWords
+      "lib/crm/today-send.ts", // the day's list: campaign.today.*
       "lib/pipeline/followups.ts", // quiet*
       "lib/proposals/margin-review.ts", // margin
       "lib/purchasing/cancel.ts", // poCancel, poReplace

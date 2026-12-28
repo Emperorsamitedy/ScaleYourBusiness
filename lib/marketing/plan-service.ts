@@ -66,7 +66,13 @@ const dayOf = (now: Date) => now.toISOString().slice(0, 10);
 
 async function outdated(row: PlanRow, now: Date): Promise<boolean> {
   if (row.status !== "draft" && row.status !== "approved") return false;
-  const inputs = await planInputs(row.profile_id, now);
+  const inputs = {
+    ...(await planInputs(row.profile_id, now)),
+    // M-8: a running plan isn't unsettled by the posts it asked for, nor an older one by a choice it never made.
+    ...(row.status === "approved" || !row.body.funnel
+      ? { account: row.body.funnel?.account ?? null }
+      : {}),
+  };
   return isOutdated(row, { today: inputs.today, basis: basisOf(choosePlan(inputs)) });
 }
 

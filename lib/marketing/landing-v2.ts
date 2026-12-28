@@ -55,6 +55,8 @@ export const V2 = {
   checkMinutes: 3,
   /** The Autonomous guarantee: verified gains of this many times the fee. */
   guaranteeTimes: 3,
+  /** … and it is computed only with at least this many finished measurements in the quarter. */
+  guaranteeMin: 8,
   firm: {
     clients: 48,
     rows: [

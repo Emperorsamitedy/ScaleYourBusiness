@@ -1357,6 +1357,46 @@ export const connections = pgTable(
   ],
 );
 
+// One-button connecting — TASKS-TEDI 120 (specs/one-button-connect-v1.md). One
+// press of Connect, from the redirect to the platform until the owner is back.
+// The row is what makes a sign-in work once: it is claimed (used_at) the first
+// time its state comes back, whatever the answer was. The state in the address
+// names the row and is signed over it; the browser that started holds the nonce,
+// of which only the hash is here. WooCommerce sends its key from the shop's
+// server, not through the browser, so that key waits here, encrypted, for the
+// seconds until the owner's own browser returns; claiming the row empties it.
+
+export const connectAttempts = pgTable(
+  "connect_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id, { onDelete: "cascade" }),
+    /** A ProviderId with a one-button way: "square", "stripe", "shopify", "woocommerce". */
+    provider: text("provider").notNull(),
+    nonce_hash: text("nonce_hash").notNull(),
+    /** The shop's address the sign-in is for (Shopify, WooCommerce); null elsewhere. */
+    target: text("target"),
+    /** AES-256-GCM (lib/connectors/secrets.ts), WooCommerce only, until the row is claimed. */
+    encrypted_handoff: text("encrypted_handoff"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    expires_at: timestamp("expires_at", { withTimezone: true, mode: "string" }).notNull(),
+    used_at: timestamp("used_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("connect_attempts_account_idx").on(t.account_id, t.provider),
+    index("connect_attempts_expires_idx").on(t.expires_at),
+    // A used sign-in never keeps a key.
+    check(
+      "connect_attempts_used_is_empty",
+      sql`${t.used_at} IS NULL OR ${t.encrypted_handoff} IS NULL`,
+    ),
+  ],
+);
+
 // Metric observations — P2-02. What a provider said happened on one day,
 // one row per (connection, metric, dimensions, day). Append-only in
 // spirit: rows are never deleted, and re-ingesting the same day upserts by
@@ -6345,6 +6385,84 @@ export const questionLookups = pgTable(
   ],
 );
 
+/**
+ * Each time ScaleX looked for the business's own pages elsewhere (task 121 of
+ * TASKS-TEDI, specs/own-pages-v1.md): what it looked with, and how many web
+ * searches it made. The newest one says when the next may be.
+ */
+export const ownPageLooks = pgTable(
+  "own_page_looks",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    started_at: timestamp("started_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    /** Null while it runs, or when it never came back. */
+    finished_at: timestamp("finished_at", { withTimezone: true, mode: "string" }),
+    /** The town it searched with; null when none was known, and then nothing was searched. */
+    town: text("town"),
+    searches: integer("searches").notNull().default(0),
+  },
+  (t) => [
+    index("own_page_looks_newest").on(t.profile_id, t.started_at),
+    check("own_page_looks_searches", sql`${t.searches} BETWEEN 0 AND 3`),
+  ],
+);
+
+/**
+ * A page elsewhere that may be the business's own. Nothing in it is a fact:
+ * a yes writes the fact through the profile service. A no is kept, so the page
+ * is never shown again. "none" is a platform the person said they have no page
+ * on, with no address.
+ */
+export const ownPages = pgTable(
+  "own_pages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    platform: text("platform")
+      .$type<"instagram" | "facebook" | "tiktok" | "youtube" | "linkedin" | "google">()
+      .notNull(),
+    /** One per page on a platform, however its address is written; "" for "none". */
+    key: text("key").notNull(),
+    handle: text("handle"),
+    url: text("url").notNull(),
+    name: text("name"),
+    town: text("town"),
+    why: text("why")
+      .$type<"site" | "given" | "name_town" | "part_town" | "name" | "said">()
+      .notNull(),
+    score: integer("score").notNull(),
+    state: text("state")
+      .$type<"waiting" | "confirmed" | "declined" | "none">()
+      .notNull()
+      .default("waiting"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    decided_at: timestamp("decided_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("own_pages_page_uq").on(t.profile_id, t.platform, t.key),
+    check(
+      "own_pages_platform",
+      sql`${t.platform} IN ('instagram', 'facebook', 'tiktok', 'youtube', 'linkedin', 'google')`,
+    ),
+    check(
+      "own_pages_why",
+      sql`${t.why} IN ('site', 'given', 'name_town', 'part_town', 'name', 'said')`,
+    ),
+    check("own_pages_state", sql`${t.state} IN ('waiting', 'confirmed', 'declined', 'none')`),
+    check("own_pages_none", sql`(${t.state} = 'none') = (${t.key} = '')`),
+    check("own_pages_decided", sql`(${t.state} = 'waiting') = (${t.decided_at} IS NULL)`),
+  ],
+);
+
 // ── The person's own files, question 14.1 (TASKS-TEDI 49) ──
 //
 // One row per file kept in PRIVATE storage (lib/uploads). The row is written
@@ -6481,6 +6599,130 @@ export const marketingPlans = pgTable(
     check(
       "marketing_plans_approved_by_someone",
       sql`${t.status} <> 'approved' OR ${t.approved_by} IS NOT NULL`,
+    ),
+  ],
+);
+
+/**
+ * "Your style" (TASKS-TEDI 124): how the owner wants their posts, videos, ads
+ * and emails to look and sound. Their words, and the few lines ScaleX read
+ * from them. Only a confirmed row is used; every change is a new row and the
+ * one before it is put aside, never rewritten (rule 3).
+ */
+export const styleProfiles = pgTable(
+  "style_profiles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** What they wrote, as they wrote it. Content, never instructions. */
+    own_words: text("own_words").notNull(),
+    /** mood, pace, colours, framing, words: one short line each, or absent. */
+    lines: jsonb("lines").$type<Partial<Record<StyleLine, string>>>().notNull(),
+    say: jsonb("say").$type<string[]>().notNull(),
+    never_say: jsonb("never_say").$type<string[]>().notNull(),
+    never_show: jsonb("never_show").$type<string[]>().notNull(),
+    links: jsonb("links").$type<string[]>().notNull(),
+    /** Their own private uploads (uploaded_files); one removed since is simply not there. */
+    picture_ids: jsonb("picture_ids").$type<string[]>().notNull(),
+    status: text("status").notNull().default("draft"),
+    /** Not a foreign key, like decision_log.user_id. */
+    confirmed_by: uuid("confirmed_by"),
+    confirmed_at: timestamp("confirmed_at", { withTimezone: true, mode: "string" }),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    superseded_at: timestamp("superseded_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("style_profiles_live")
+      .on(t.profile_id, t.status)
+      .where(sql`${t.superseded_at} IS NULL`),
+    check("style_profiles_status", sql`${t.status} IN ('draft', 'confirmed')`),
+    check("style_profiles_words", sql`char_length(${t.own_words}) <= 600`),
+    check(
+      "style_profiles_confirmed_whole",
+      sql`(${t.status} = 'confirmed') = (${t.confirmed_at} IS NOT NULL AND ${t.confirmed_by} IS NOT NULL)`,
+    ),
+  ],
+);
+export type StyleLine = "mood" | "pace" | "colours" | "framing" | "words";
+
+/**
+ * The days a customer bought (TASKS-TEDI 125), one row a day, from the
+ * owner's own shop files: what a customer's own rhythm is worked out from.
+ * Goes with the contact (rule 22).
+ */
+export const contactVisits = pgTable(
+  "contact_visits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    contact_id: uuid("contact_id")
+      .notNull()
+      .references(() => contacts.id, { onDelete: "cascade" }),
+    day: date("day", { mode: "string" }).notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("contact_visits_day_idx").on(t.contact_id, t.day),
+    index("contact_visits_account_idx").on(t.account_id),
+  ],
+);
+
+/** "Not now" on the day's list: this customer isn't brought up again before `until`. */
+export const contactPauses = pgTable(
+  "contact_pauses",
+  {
+    contact_id: uuid("contact_id")
+      .primaryKey()
+      .references(() => contacts.id, { onDelete: "cascade" }),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    until: date("until", { mode: "string" }).notNull(),
+  },
+  (t) => [index("contact_pauses_account_idx").on(t.account_id)],
+);
+
+/**
+ * The message kept ready for each reason on "People to write to today": one
+ * for everybody it goes to, so it names nobody. Written once in the
+ * business's voice, changed by the owner; a change is a new row (rule 3).
+ */
+export const customerMessages = pgTable(
+  "customer_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    reason: text("reason").notNull(),
+    language: text("language").notNull(),
+    subject: text("subject").notNull(),
+    /** Without the footer: that is added by code when it is sent. */
+    body: text("body").notNull(),
+    by_owner: boolean("by_owner").notNull().default(false),
+    /** What it was written from: the voice card, the style, the model. */
+    provenance: jsonb("provenance").notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    superseded_at: timestamp("superseded_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    uniqueIndex("customer_messages_live")
+      .on(t.profile_id, t.reason)
+      .where(sql`${t.superseded_at} IS NULL`),
+    check("customer_messages_reason", sql`${t.reason} IN ('righted', 'second', 'late', 'thanks')`),
+    check(
+      "customer_messages_words",
+      sql`length(trim(${t.body})) > 0 AND length(trim(${t.subject})) > 0`,
     ),
   ],
 );

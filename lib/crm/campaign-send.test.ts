@@ -438,6 +438,14 @@ function provider(
   });
 }
 
+/** As if everything sent so far went out over a month ago. */
+async function rested(accountId: string) {
+  await db
+    .update(campaignSends)
+    .set({ claimed_at: new Date(Date.now() - 40 * 86_400_000).toISOString() })
+    .where(eq(campaignSends.account_id, accountId));
+}
+
 async function sendsOf(proposalId: string) {
   return db.select().from(campaignSends).where(eq(campaignSends.proposal_id, proposalId));
 }
@@ -537,6 +545,9 @@ describe("P4-15 — THE DONE-WHEN", () => {
         ),
       );
     expect(supp?.reason).toBe("unsubscribed");
+
+    // Ben rests after an email (lib/crm/rest); the next campaign is a month and more later.
+    await rested(b.account_id);
 
     // The next campaign skips the address, immediately.
     const next = await campaign(b, [ann.id, ben.id]);

@@ -31,7 +31,7 @@ import { enumCode, ownWordsIn } from "../core/enum-value";
 import { isOwnersAnswer } from "../core/source-ref";
 import { approvedPlan } from "../marketing/running";
 import type { PieceJob } from "../marketing/types";
-import { followPlan } from "./follow-plan";
+import { followPlan, takeJob } from "./follow-plan";
 import type { Assumption, ScenarioBlock } from "../diagnosis/recommendations";
 import type { SimulationAttachment } from "../simulate/scenario";
 import { attachSimulation } from "../simulate/scenario";
@@ -384,6 +384,12 @@ export async function proposeContentPlan(
   const themes = args.firstPosts ? [] : await slotThemes(profileId, focus?.name ?? "the business");
   const themed = { post: 0, email: 0 };
   const themedFor = new Map<PieceJob, number>();
+  /** M-8: the stages this calendar's pieces take, in the plan's order. */
+  const perWeek = follow?.channels.reduce((n, c) => n + c.per_week, 0) ?? 0;
+  const jobsLeft = Array.from(
+    { length: perWeek * weeks },
+    (_, n) => follow?.jobAt(n) ?? null,
+  ).filter((j): j is PieceJob => j !== null);
   /** M-2: the plan says what a piece is for, so its theme is the next one with that job. */
   const themeFor = (job: PieceJob, what: string): SlotTheme => {
     const fits = themes.filter((t) => t.key !== null && t.job === job);
@@ -403,7 +409,7 @@ export async function proposeContentPlan(
         const goal = goals[items.length % Math.max(goals.length, 1)] ?? null;
         const what = focus?.name ?? "the business";
         let angle: VideoAngle | undefined;
-        const planned = follow?.jobAt(items.length) ?? null;
+        const planned = follow ? takeJob(jobsLeft, cadence.format === "email") : null;
         let job: PieceJob | null = planned;
         if (cadence.format === "short_video") {
           const n = videoSlots.get(channel.channel_id) ?? 0;
@@ -436,7 +442,9 @@ export async function proposeContentPlan(
               : angle === "trend_bridge"
                 ? `A trend-bridge video about ${what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into ${what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.`
                 : angle === "demo"
-                  ? `A problem-and-demo video about ${what}: the problem in the first 2 seconds, then ${what} solving it, filmed for real, in the owner's voice.`
+                  ? planned === "build_trust"
+                    ? `A proof video about ${what}: one real before and after, or one question customers ask, answered on camera. Filmed for real, in the owner's voice, and only what is true.`
+                    : `A problem-and-demo video about ${what}: the problem in the first 2 seconds, then ${what} solving it, filmed for real, in the owner's voice.`
                   : `A post ${theme?.about ?? `about ${what}`}, in the owner's voice.`,
           ...(angle ? { angle } : {}),
           ...(job ? { job } : {}),

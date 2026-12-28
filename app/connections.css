@@ -123,11 +123,62 @@
 .cn-table tbody tr.on > * {
   background: var(--inset);
 }
+/* Connected: the word, and under it when it was last read. It breathes: scale
+   only, so nothing beside it moves; still while it is off the screen
+   (LiveWord.tsx) and for people who turned motion off. */
+.cn-live {
+  display: inline-block;
+  animation: cn-breathe 3.6s ease-in-out infinite;
+  animation-play-state: paused;
+  /* It grows away from the edge it stands on. */
+  transform-origin: left center;
+}
+.cn-last > .cn-live {
+  transform-origin: right center;
+}
+.cn-live[data-seen] {
+  animation-play-state: running;
+}
+@keyframes cn-breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-live {
+    animation: none;
+  }
+}
+.cn-live::first-letter {
+  text-transform: uppercase;
+}
+.cn-last > .cn-at {
+  display: block;
+  margin-top: 2px;
+}
+.cn-last > .word.alarm {
+  display: inline-block;
+}
+.cn-last > .word.alarm::first-letter {
+  text-transform: uppercase;
+}
+.cn-table tbody:last-child > tr:last-child > * {
+  border-bottom: 0;
+}
+/* The one thing to do next. */
+.cn-screen .prop-btn.cn-lead {
+  border-color: var(--sheet-ink);
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+.cn-screen .prop-btn.cn-lead:hover {
+  background: var(--sheet-ink-2);
+}
 /* The two lists: what is connected, in full ink; what isn't yet, lighter, after a gap. */
 .cn-table .cn-on .cn-group th {
   color: var(--sheet-ink);
 }
-.cn-table .cn-on + .cn-off .cn-group th {
+.cn-table tbody + .cn-off .cn-group th {
   padding-top: 36px;
 }
 .cn-off .cn-name {
@@ -167,6 +218,12 @@
 }
 .cn-two[hidden] {
   display: none;
+}
+/* What stopped comes before what more could be given. */
+@container cn-page (max-width: 779.98px) {
+  .cn-two:has(.cn-table .word.alarm) > .cn-raise {
+    order: 1;
+  }
 }
 @container cn-page (min-width: 780px) {
   .cn-two {
@@ -276,7 +333,20 @@
 .cn-how {
   min-height: 44px;
   margin-top: 14px;
+}
+.cn-how.ghost:not(.quiet) {
   background: var(--paper);
+}
+.ghost.quiet.cn-how {
+  min-height: 44px;
+  margin-top: 4px;
+  padding-inline: 0;
+}
+/* With the key in its box, connecting is the next thing to press; while it is checked, nothing is. */
+.cn-with:has(.cn-with-box :is(.next:not(:disabled), .cn-input:disabled)) .cn-how.next {
+  border-color: var(--sheet-ink);
+  background: var(--paper);
+  color: var(--sheet-ink);
 }
 .cn-steps-box {
   margin-top: 18px;
@@ -302,6 +372,48 @@
 }
 .cn-wrong {
   margin: 10px 0 16px;
+}
+/* A refusal: what to do, one button, and what the platform said behind "Details". */
+.cn-refused {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: var(--measure);
+}
+.cn-refused .cn-error {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cn-refused .prop-btn {
+  min-height: 44px;
+  background: var(--paper);
+}
+.cn-refused .fold,
+.cn-proof {
+  margin: 0;
+}
+.cn-proof {
+  margin-bottom: 15px;
+}
+.cn-refused-of {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.cn-refused-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cn-refused-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  padding: 3px 0;
+}
+.cn-refused-list .cn-scope {
+  color: var(--sheet-ink-2);
 }
 .cn-facts {
   display: grid;
@@ -401,6 +513,18 @@
 .cn-form .next {
   justify-self: start;
 }
+/* A long sign-in button takes two lines on a phone. Named from the root: the app's button rule (app/sheet.css) is the stronger one. */
+:root:has(.app-frame, .q-app, .rq) .cn-form .next:not(.quiet) {
+  padding-block: 8px;
+  line-height: 1.3;
+}
+.cn-field-said {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cn-field-said > .fold {
+  margin-top: 12px;
+}
 /* The column gives way: a long file name or option is cut inside its box, never past the card. */
 .cn-field {
   display: grid;
@@ -412,6 +536,9 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--sheet-ink-2);
+}
+.cn-field-label::first-letter {
+  text-transform: uppercase;
 }
 .cn-field-label strong {
   color: var(--sheet-ink);
@@ -429,6 +556,9 @@
 }
 .cn-input::placeholder {
   color: var(--sheet-ink-2);
+}
+.cn-input:placeholder-shown {
+  text-overflow: ellipsis;
 }
 .cn-input:disabled {
   border-style: dashed;
@@ -557,13 +687,23 @@
 .cn-write-head .cs-title {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
+/* It takes the keyboard's place when its card is opened from the list, but it is nothing to press. */
+.cn-write-head .cs-title:focus {
+  outline: none;
+}
 .cn-wp-state {
   margin: 4px 0 0;
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
-.cn-wp-state::first-letter {
+.cn-stopped {
+  display: inline-block;
+}
+.cn-stopped::first-letter {
   text-transform: uppercase;
+}
+.cn-wp-state > .word {
+  margin-right: 6px;
 }
 .cn-wp > .cn-allows {
   margin-top: 0;
@@ -709,6 +849,9 @@
   .cn-table td.cn-last:empty {
     display: none;
   }
+  .cn-last > .cn-live {
+    transform-origin: left center;
+  }
   .cn-table .cn-act {
     grid-column: 2;
     grid-row: 1 / span 2;
@@ -850,8 +993,9 @@
   font-size: 14px;
 }
 /* While a card's form is open the page is long enough to bring that card to the
-   top (show-card.ts): a short one near the end would otherwise stop halfway. */
-.cn-writes:has(> .cn-slot:not([hidden]) [id^="cn-grant-"])::after {
+   top (show-card.ts): a short one near the end would otherwise stop halfway.
+   The shop's stands open by itself, and is long enough with its steps. */
+.cn-writes:has(> .cn-slot:not([hidden]) [id^="cn-grant-"]:not(#cn-grant-shopify_write))::after {
   content: "";
   grid-column: 1 / -1;
   height: calc(100vh / var(--sx-zoom, 1) - var(--sx-top, 0px) - 360px);
@@ -1081,4 +1225,14 @@
 
 .cn-screen .ui-tabs {
   margin-bottom: 16px;
+}
+/* On a phone each part's name is read whole, on two lines where it has to be. */
+@media (max-width: 719px) {
+  .cn-screen .ui-tabs > .ui-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 6px;
+    line-height: 1.25;
+    white-space: normal;
+  }
 }

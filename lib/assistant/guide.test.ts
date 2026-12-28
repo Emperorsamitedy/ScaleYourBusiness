@@ -14,6 +14,7 @@ import {
   guideText,
   linksIn,
   screenFor,
+  showsPages,
   withoutCitations,
 } from "./guide";
 
@@ -185,5 +186,19 @@ describe("the chart a reply cites", () => {
     expect(chartIn("Open Cash flow [/cash].")).toBeNull();
     expect(chartIn("Open Charts [/charts].")).toBeNull();
     expect(linksIn("Open Charts [/charts].").map((s) => s.route)).toEqual(["/charts"]);
+  });
+});
+
+describe("the card of the business's own pages (task 121 of TASKS-TEDI)", () => {
+  it("is drawn for its own path, with the button to Connected platforms", () => {
+    const reply = "I look for them by name and town. [/connections/pages]";
+    expect(showsPages(reply)).toBe(true);
+    expect(linksIn(reply).map((s) => s.route)).toEqual(["/connections"]);
+    expect(withoutCitations(reply)).toBe("I look for them by name and town.");
+  });
+  it("is not drawn for the screen alone, or a path that isn't it", () => {
+    expect(showsPages("Open Connected platforms [/connections].")).toBe(false);
+    expect(showsPages("See [/connections/pages/x].")).toBe(false);
+    expect(linksIn("See [/connections/pages/x].")).toEqual([]);
   });
 });

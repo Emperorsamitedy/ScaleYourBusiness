@@ -11,6 +11,9 @@
 //      behind (the interview, the conversation with SYB, a document, a
 //      connector, or an inference that names what it came from). Each one
 //      used is recorded with its field record id, status, source and date.
+//      "Your style" (lib/style) is one of them: only the short lines the
+//      owner read and confirmed, and only how it looks. It comes after what
+//      the shot must be and is screened line by line (./candidates).
 //   2. the creative brief's hook the item was made from, and the first
 //      frame it opens on (D110) — the brief pipeline's own output, where every claim cites its sources (P3-51).
 //
@@ -154,6 +157,8 @@ export function buildVideoPrompts(args: {
   seconds?: number;
   /** P6-03b: the clip starts from the owner's photo, described in their words. */
   photo?: { description: string } | null;
+  /** The owner's confirmed taste as a sentence (lib/style styleForClip); "" when there is none. */
+  style?: string;
 }): string[] | null {
   const usable = args.facts.filter(
     (f) =>
@@ -203,6 +208,7 @@ export function buildVideoPrompts(args: {
         ? `Start from the supplied photo, which is the business's own${photo ? ` and shows: ${photo}` : ""}. Keep what is in it exactly as it is: the same object, shape, colour, surface and setting; add nothing and remove nothing. Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, one continuous shot, ${seconds} seconds. No on-screen text or captions. No people. Not animated, not illustrated.`
         : `Photorealistic, true-to-life footage, as if filmed on a modern phone: natural light, real materials, gentle handheld movement, one continuous shot, vertical 9:16, ${seconds} seconds. No on-screen text or captions. Not animated, not illustrated.`,
       `The shot: ${angle}.`,
+      ...(args.style ? [args.style] : []),
       ...lines,
     ]
       .join(" ")

@@ -20,8 +20,8 @@ import { emailConsentLines, senderIdentity } from "../../lib/execution/email-sen
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { CardState } from "./LiveWord";
 import { bold, useCn, useSaid } from "./useCn";
-import { storedDay } from "./words";
 
 export interface EmailView {
   label: string;
@@ -74,7 +74,6 @@ export function EmailCampaignSection({
   const [notice, setNotice] = useState<string | null>(null);
 
   const c = view.connection;
-  const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const ready = name.trim() !== "" && replyTo.trim() !== "";
   const confirmed = consentWordMatches(typed);
   const lines =
@@ -131,14 +130,7 @@ export function EmailCampaignSection({
             <h2 className="cs-title" id="cn-email-title">
               {t("label")}
             </h2>
-            <p className="cn-wp-state">
-              {c
-                ? t("consentedOn", {
-                    day: storedDay(c.created_at, locale),
-                    status: status(c.status),
-                  })
-                : t("notGranted")}
-            </p>
+            <CardState held={c} locale={locale} />
           </div>
           {c === null && (
             <button

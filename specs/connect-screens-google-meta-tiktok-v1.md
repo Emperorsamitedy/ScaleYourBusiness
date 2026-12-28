@@ -540,6 +540,21 @@ Google's sign-in page has its own language list at the bottom left [22].
 
 ---
 
+## Seen live, 28 December 2026
+
+Looked at signed in (Google, Facebook) or as a public page; nothing was pressed that changes anything. `verified: true` for all of these.
+
+| Where | What it says there |
+| --- | --- |
+| console.cloud.google.com/projectcreate | The page is titled **New Project**; the box is **Project name**, filled in already with a made-up name; then **Organization**, **Parent resource**, **Create** |
+| Google Cloud, the page of each API | **Product details**, the API's name, **Enable**. With no project yet the bar at the top says **Select a project** |
+| Google Cloud, Service Accounts, with no project | "To view this page, select a project." and **Create project** |
+| Search Console with no site | One button, **Add a website**, then platform accounts to add. Not two boxes |
+| developers.facebook.com | Top right: **Login** when not signed in to Facebook, **Get Started** when signed in and not registered |
+| business.facebook.com, Settings, Users, System users | **Add** stays pale until the portfolio has an app: "In order to add a system user, an app must be part of this business portfolio. Please add an app." |
+| adsmanager.facebook.com, first visit | Meta's non-discrimination policy has to be accepted before the page can be used |
+| tiktok.com/login | **Use QR code**, **Use phone / email / username**, then Facebook, Google, Apple |
+
 ## To correct in ScaleX
 
 Reported here, not changed. Ordered by what stops an owner first.

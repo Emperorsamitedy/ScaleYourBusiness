@@ -3,9 +3,9 @@
 // each sale, and which of the business's measured posts did well. Reads only;
 // no model is called and no fact is written.
 
-import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { and, count as countRows, desc, eq, inArray, isNotNull } from "drizzle-orm";
 import { db } from "../../db";
-import { accounts, businessProfiles, marketingPlans } from "../../db/schema";
+import { accounts, businessProfiles, contentItems, marketingPlans } from "../../db/schema";
 import { isMeasuredSource } from "../connectors/measured";
 import { listGoals } from "../content/goals";
 import { isLessonPlatform } from "../content/lessons";
@@ -112,6 +112,21 @@ async function lastTest(profileId: string): Promise<LastTest | null> {
     verdict: row.result.verdict,
     ...(closeTwice(row.body.test.value, row.result) ? { twice: true as const } : {}),
   };
+}
+
+/** M-8: posts and videos published through ScaleX that are still up. */
+async function publishedPosts(profileId: string): Promise<number> {
+  const [row] = await db
+    .select({ n: countRows() })
+    .from(contentItems)
+    .where(
+      and(
+        eq(contentItems.profile_id, profileId),
+        eq(contentItems.status, "published"),
+        inArray(contentItems.kind, ["post", "video"]),
+      ),
+    );
+  return row?.n ?? 0;
 }
 
 /** Everything the plan is chosen from, for one business, as of `now`. */
@@ -222,6 +237,10 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
     do_not_repeat: text("goals.do_not_repeat"),
     orders_monthly: known("revenue.order_count_monthly", count),
     last: await lastTest(profileId),
+    pages: {
+      creates: known("marketing.creates_content", (v) => (typeof v === "boolean" ? v : null)),
+      published: await publishedPosts(profileId),
+    },
     has_sales: revenue === null ? null : revenue === "yes" || revenue === "previously",
   };
 }

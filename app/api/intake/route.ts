@@ -49,6 +49,7 @@ import {
   submitEntities,
   submitEntityCount,
 } from "../../../lib/intake/service";
+import { scheduleOwnPages } from "../../../lib/own-pages/after";
 import { scheduleLookUps } from "../../../lib/intake/look-up/after";
 import { changeAnswer, changeRows, openChange } from "../../../lib/intake/change";
 import { recordFunnelEvent } from "../../../lib/intake/telemetry";
@@ -230,6 +231,8 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
     );
     // A question handed to Lex, or a website that was not there before.
     scheduleLookUps(session.account_id, session.profile_id, locale);
+    // The name, the country or the town may have just become known (lib/own-pages).
+    scheduleOwnPages(session.account_id, session.profile_id);
     return NextResponse.json(saved);
   } catch (error) {
     return errorResponse(error);

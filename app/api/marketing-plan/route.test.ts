@@ -39,6 +39,7 @@ import {
   readByOwner,
 } from "../../../lib/marketing/plan-service";
 import { testDays } from "../../../lib/marketing/result";
+import type { FunnelView } from "../../../lib/marketing/funnel";
 import type { MarketingPlanView } from "../../../lib/marketing/types";
 import { writeField } from "../../../lib/profile/field-store";
 import { shiftDay } from "../../../lib/trust/series";
@@ -136,7 +137,10 @@ async function post(body: unknown) {
       body: JSON.stringify(body),
     }),
   );
-  return { status: res.status, body: (await res.json()) as { plan: MarketingPlanView } };
+  return {
+    status: res.status,
+    body: (await res.json()) as { plan: MarketingPlanView; funnel: FunnelView | null },
+  };
 }
 const logged = async (profileId: string) =>
   (await db.select().from(decisionLog).where(eq(decisionLog.profile_id, profileId)))
@@ -148,13 +152,25 @@ describe("the marketing plan's route", () => {
     const b = await business();
     const owner = await person(b.account_id, "owner");
     signIn(owner.token, b.profile_id);
-    expect(await (await GET()).json()).toEqual({ plan: null, can_decide: true });
+    expect(await (await GET()).json()).toEqual({
+      plan: null,
+      can_decide: true,
+      funnel: null,
+    });
 
     const drawn = await post({ action: "draw_up" });
     expect(drawn.status).toBe(200);
     const { plan } = drawn.body;
     expect(plan).toMatchObject({ status: "draft", outdated: false, approved_at: null });
     expect(plan.body.missing).toEqual([]);
+    // M-8: its stages come with it, nothing counted yet and nothing made up.
+    expect(drawn.body.funnel?.stages.map((x) => [x.planned, x.out, x.count])).toEqual(
+      (["get_noticed", "build_trust", "ask_for_the_sale"] as const).map((j) => [
+        plan.body.jobs[j],
+        0,
+        null,
+      ]),
+    );
     expect(plan.body.goal?.value.field_key).toBe(`goals.${b.goal}.statement`);
     expect(plan.body.audience?.value.text).toBe("Office workers nearby");
     expect(plan.body.offer?.value).toEqual({
@@ -223,6 +239,23 @@ describe("the marketing plan's route", () => {
     expect((await currentPlan(b.profile_id))?.outdated).toBe(true);
     expect((await post({ action: "approve", id: plan.id })).status).toBe(409);
     expect((await currentPlan(b.profile_id))?.status).toBe("draft");
+  });
+
+  it("holds the ad back while nothing is posted, and posts going out never unsettle the running plan (M-8)", async () => {
+    const b = await business();
+    const owner = await person(b.account_id, "owner");
+    await say(b.profile_id, "marketing.creates_content", false);
+    const drawn = await drawUp(b.profile_id);
+    expect(drawn.body.funnel).toMatchObject({ account: "empty", ad: "held" });
+    expect(drawn.body.money?.value.test_budget).toBeNull();
+    await approve(drawn.id, b.profile_id, owner.id);
+    await say(b.profile_id, "marketing.creates_content", true);
+    expect((await currentPlan(b.profile_id))?.outdated).toBe(false);
+    // A draft is still weighed again.
+    const draft = await drawUp(b.profile_id);
+    expect(draft.body.funnel).toMatchObject({ account: "running", ad: "planned" });
+    await say(b.profile_id, "marketing.creates_content", false);
+    expect((await currentPlan(b.profile_id))?.outdated).toBe(true);
   });
 
   it("asks for the cost instead of guessing one", async () => {

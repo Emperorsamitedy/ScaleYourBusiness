@@ -624,6 +624,17 @@ export const REACH: readonly ReachEntry[] = [
       return formatPayments(rows.map((r) => ({ stage: String(r.stage), amount: r.amount })));
     },
   },
+  {
+    id: "account_settings",
+    route: "/content",
+    screen: "Posts",
+    read_action: null,
+    load: async ({ profileId, accountId, now }) => {
+      const { settingsAccounts } = await import("../social-settings/store");
+      const { settingsLines } = await import("../social-settings/lines");
+      return settingsLines(await settingsAccounts({ profileId, accountId }, now));
+    },
+  },
 ];
 
 /** Pure: the rows this role's screens would show it. */

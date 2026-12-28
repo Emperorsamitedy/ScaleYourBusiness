@@ -2,7 +2,21 @@
 
 import { describe, expect, it } from "vitest";
 import { scanLeaks, scanTotal } from "./landing-v2";
-import { YES_AT, heldFor, leakShown, part, pinFits, stepMs, yesBy } from "./tour";
+import {
+  FIRST_AT,
+  FIRST_MS,
+  YES_AT,
+  glide,
+  glideMs,
+  heldFor,
+  leakShown,
+  part,
+  pinFits,
+  samePlace,
+  settle,
+  stepMs,
+  yesBy,
+} from "./tour";
 
 describe("how long a tour step plays", () => {
   it("is three seconds by itself and on the first press", () => {
@@ -17,6 +31,14 @@ describe("how long a tour step plays", () => {
   it("never goes past eight seconds", () => {
     expect(stepMs(6)).toBe(8_000);
     expect(stepMs(60)).toBe(8_000);
+  });
+});
+
+describe("the first screen a visitor sees", () => {
+  it("opens with its first findings already landed, and still plays as long as any other", () => {
+    // The third line starts at 0.03 + 3 × 0.055 of the step and takes a fifth of it.
+    expect(settle(part(FIRST_AT, 0.03 + 3 * 0.055, 0.23 + 3 * 0.055))).toBe(1);
+    expect(FIRST_MS * (1 - FIRST_AT)).toBeGreaterThanOrEqual(2_500);
   });
 });
 
@@ -73,6 +95,36 @@ describe("the pinned check", () => {
       expect(scanTotal(l.at).found).toBe(i + 1);
       expect(scanTotal(l.at - 0.05).found).toBe(i);
     });
+  });
+});
+
+describe("gliding to a part of the page", () => {
+  it("takes longer for a longer way, up or down, inside its limits", () => {
+    expect(glideMs(900, 900)).toBe(750);
+    expect(glideMs(-900, 900)).toBe(750);
+    expect(glideMs(1_800, 900)).toBeGreaterThan(glideMs(900, 900));
+    expect(glideMs(20, 900)).toBe(600);
+    expect(glideMs(90_000, 900)).toBe(1_400);
+  });
+
+  it("starts and stops slowly, and never goes back", () => {
+    expect(glide(0)).toBe(0);
+    expect(glide(0.5)).toBeCloseTo(0.5, 10);
+    expect(glide(1)).toBe(1);
+    expect(glide(0.1)).toBeLessThan(0.1);
+    expect(glide(0.9)).toBeGreaterThan(0.9);
+    for (let k = 0.01; k <= 1; k += 0.01) expect(glide(k)).toBeGreaterThanOrEqual(glide(k - 0.01));
+  });
+});
+
+describe("keeping the reader's place when the words change", () => {
+  it("does not scroll when nothing grew", () => {
+    // Section from 2,000 to 3,000 on a 900px screen, scrolled to 2,050: its half is in the middle.
+    expect(samePlace(0.5, 2_000, 1_000, 900)).toBe(2_050);
+  });
+  it("follows the section when what is above it grew, and stops at the top", () => {
+    expect(samePlace(0.5, 2_300, 1_200, 900)).toBe(2_450);
+    expect(samePlace(0.2, 0, 900, 900)).toBe(0);
   });
 });
 

@@ -17,11 +17,16 @@ import {
   type CheckKind,
 } from "../../lib/marketing/landing-v2";
 import {
+  FIRST_AT,
+  FIRST_MS,
   YES_AT,
+  glide,
+  glideMs,
   heldFor,
   leakShown,
   part,
   pinFits,
+  samePlace,
   settle,
   stepMs,
   yesBy,
@@ -42,14 +47,8 @@ export interface MotionWords {
   screens: string[];
   facts: (count: number) => string;
   questions: MotionQuestion[];
-  leaking: string;
-  paused: string;
-  approvePause: string;
-  undoPause: string;
-  leakAmount: string;
-  leakNone: string;
-  approve: string;
-  undo: string;
+  /** What the campaign loses a month, before it is paused. */
+  leak_minor: number;
   onRecord: (count: number) => string;
   scanned: (pct: number) => string;
   found: (count: number, unpriced: number) => string;
@@ -87,8 +86,55 @@ export function chartGeo(series: Candle[]) {
 /** The tour opens on the diagnosis: the money at stake is the first thing a visitor reads. */
 export const TOUR_START = 2;
 
-/** Start the page's motion on a rendered LandingV2; the returned function stops all of it. */
-export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
+/** Where each demonstration stood when the page changed its language. */
+export interface Kept {
+  step: number;
+  played: number;
+  lasts: number;
+  /** How many of the interview's questions had been answered. */
+  asked: number;
+  sealed: boolean;
+  approved: boolean;
+  plan: number;
+  sorted: boolean;
+  kind: string;
+  sales: string;
+  /** Which questions at the foot of the page were open. */
+  open: boolean[];
+}
+
+/**
+ * Remember which part of which section is in the middle of the screen; the
+ * returned function scrolls back to it after the words, and so the heights,
+ * have changed.
+ */
+export function holdPlace(): () => void {
+  if (window.scrollY < 1) return () => undefined;
+  const vh = window.innerHeight;
+  const at = Array.from(document.querySelectorAll<HTMLElement>(".lx .s")).find(
+    (s) => s.getBoundingClientRect().bottom > vh / 2,
+  );
+  if (!at) return () => undefined;
+  const r = at.getBoundingClientRect();
+  const share = (vh / 2 - r.top) / r.height;
+  return () => {
+    const s = document.getElementById(at.id)?.getBoundingClientRect();
+    if (!s) return;
+    const top = samePlace(share, s.top + window.scrollY, s.height, vh);
+    window.scrollTo({ top, behavior: "instant" });
+  };
+}
+
+/**
+ * Start the page's motion on a rendered LandingV2; the returned function
+ * stops all of it and says where each demonstration stood, for the page to
+ * go on from in another language (`was`).
+ */
+export function mountLandingV2(
+  root: HTMLElement,
+  w: MotionWords,
+  was: Kept | null = null,
+): () => Kept {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /** One column (the breakpoint of app/landing-v2.css). */
   const oneColumn = window.matchMedia("(max-width: 900px)");
@@ -123,8 +169,23 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     return node;
   };
 
+  // Opened on a link to one of its parts: the pinned sections above grow once the motion
+  // starts, so the reader is put back on that part after they have (in "the filmed world").
+  const linked = was ? null : document.getElementById(window.location.hash.slice(1));
+  const landed = linked && Math.abs(linked.getBoundingClientRect().top) < 2 ? linked : null;
+
   root.classList.add("js");
   offs.push(() => root.classList.remove("js"));
+
+  // What the reader already sees stands as it is: it is never taken away to be shown again.
+  root.classList.add("steady");
+  for (const n of all(".rv, .win.pre")) {
+    if (n.getBoundingClientRect().top >= window.innerHeight) continue;
+    n.classList.add("shown", "stood");
+  }
+  const loose = () => root.classList.remove("steady");
+  requestAnimationFrame(() => requestAnimationFrame(loose));
+  offs.push(loose);
 
   // Reveals: copy rises in; a screen is printed top to bottom, then tells its demo to start.
   const io = new IntersectionObserver(
@@ -138,8 +199,62 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     },
     { rootMargin: "0px 0px -14% 0px" },
   );
-  all(".rv, .win.pre").forEach((n) => io.observe(n));
+  all(".rv, .win.pre")
+    .filter((n) => !n.classList.contains("stood"))
+    .forEach((n) => io.observe(n));
   offs.push(() => io.disconnect());
+
+  /** Run `then` once this screen is on the page: now, if it already stands. */
+  const whenShown = (screen: HTMLElement, then: () => void) => {
+    if (screen.classList.contains("shown")) then();
+    else on(screen, "shown", then, { once: true });
+  };
+  /** One of two texts in the same place shows; the change between them is the stylesheet's. */
+  const turn = (first: string, second: string, done: boolean) => {
+    one(first).classList.toggle("off", done);
+    one(second).classList.toggle("off", !done);
+  };
+
+  // ── a link to a part of the page glides there, and the keyboard goes with it ──
+  {
+    let frame = 0;
+    const halt = () => cancelAnimationFrame(frame);
+    const go = (to: HTMLElement) => {
+      halt();
+      const from = window.scrollY;
+      // A section's own top room is taller than the fixed header, so its top is where to stop.
+      const end = () =>
+        Math.min(
+          to.getBoundingClientRect().top + window.scrollY,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+      const lasts = reduced ? 0 : glideMs(end() - from, window.innerHeight);
+      const start = performance.now();
+      const move = () => {
+        const k = lasts === 0 ? 1 : part(performance.now() - start, 0, lasts);
+        window.scrollTo({ top: from + (end() - from) * glide(k), behavior: "instant" });
+        if (k < 1) frame = requestAnimationFrame(move);
+      };
+      move();
+    };
+    on(root, "click", (ev) => {
+      const e = ev as MouseEvent;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      const hash = link?.getAttribute("href") ?? "";
+      const to = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+      if (!to) return;
+      e.preventDefault();
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+      go(to);
+      const heading = to.querySelector<HTMLElement>("h1, h2");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+    });
+    // The reader's own hand always wins.
+    for (const ev of ["wheel", "touchstart", "keydown"]) on(window, ev, halt, { passive: true });
+    offs.push(halt);
+  }
 
   /** Move a screen's pointer onto something inside the same box, the way a screen recording looks. */
   const pointTo = (cur: HTMLElement, target: Element, then?: () => void) => {
@@ -153,6 +268,16 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     cur.classList.add("show");
     cur.style.transform = `translate(${x}px,${y}px)`;
     if (then) later(950, then);
+  };
+
+  /** Each demonstration says here where it stands. */
+  const state = {
+    tour: () => ({ step: TOUR_START, played: 0, lasts: stepMs(0) }),
+    asked: () => 0,
+    sealed: () => false,
+    approved: () => false,
+    plan: () => 0,
+    sorted: () => false,
   };
 
   // ── hero: the product tour, five steps on a loop ──
@@ -335,7 +460,12 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       played = yesBy(played, lasts);
       draw(step, played / lasts);
     });
-    open(TOUR_START, stepMs(0));
+    open(was?.step ?? TOUR_START, was?.lasts ?? FIRST_MS);
+    if (!reduced) {
+      played = was?.played ?? FIRST_AT * FIRST_MS;
+      draw(step, Math.min(1, played / lasts));
+    }
+    state.tour = () => ({ step, played, lasts });
 
     if (!reduced) {
       // It plays only while someone can see it, and goes on from where it stopped.
@@ -388,6 +518,27 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
           el("span", picked && k === q.pick ? "lx-opt pick" : "lx-opt", o),
         ),
       );
+    /** The answer is written on the sheet, newest first. */
+    const write = (q: MotionQuestion, cls: string): HTMLElement => {
+      // A newer answer supersedes the older row for the same fact; it is not stacked beside it.
+      Array.from(facts.children).forEach((r) => {
+        if (r instanceof HTMLElement && r.dataset.k === q.label) r.remove();
+      });
+      const row = el("div", cls);
+      row.dataset.k = q.label;
+      const left = el("span", "", q.label);
+      left.append(el("small", "", q.source));
+      const right = el("span", "v");
+      const ink = el("span", "mk", q.value);
+      right.append(ink);
+      row.append(left, right);
+      facts.prepend(row);
+      while (facts.children.length > 4) facts.lastElementChild?.remove();
+      if (i < w.questions.length) n += 1;
+      counter.textContent = w.facts(n);
+      i += 1;
+      return ink;
+    };
     const show = () => {
       const q = w.questions[i % w.questions.length];
       if (!q) return;
@@ -399,35 +550,24 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
         pointTo(cur, target, () => {
           target.classList.add("pick");
           later(600, () => {
-            // A newer answer supersedes the older row for the same fact; it is not stacked beside it.
-            Array.from(facts.children).forEach((r) => {
-              if (r instanceof HTMLElement && r.dataset.k === q.label) r.remove();
-            });
-            const row = el("div", "rw fact new");
-            row.dataset.k = q.label;
-            const left = el("span", "", q.label);
-            left.append(el("small", "", q.source));
-            const right = el("span", "v");
-            const ink = el("span", "mk", q.value);
-            right.append(ink);
-            row.append(left, right);
-            facts.prepend(row);
+            const ink = write(q, "rw fact new");
             requestAnimationFrame(() => ink.classList.add("dry"));
-            while (facts.children.length > 4) facts.lastElementChild?.remove();
-            if (i < w.questions.length) n += 1;
-            counter.textContent = w.facts(n);
-            i += 1;
             later(2400, show);
           });
         });
       });
     };
-    const first = w.questions[0];
+    for (let answered = was?.asked ?? 0; answered > 0; answered -= 1) {
+      const q = w.questions[i % w.questions.length];
+      if (q) write(q, "rw fact").classList.add("dry");
+    }
+    state.asked = () => i;
+    const first = w.questions[i % w.questions.length];
     if (first) {
       qText.textContent = first.question;
       options(first, reduced);
     }
-    if (!reduced) on(one("w1"), "shown", () => later(1500, show), { once: true });
+    if (!reduced) whenShown(one("w1"), () => later(1500, show));
   }
 
   // ── 2 · the box stops on the screen, then the scan follows the scroll: five leaks, an equal
@@ -448,12 +588,10 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     scanSum.textContent = total.high_minor > 0 ? w.aMonth(total.low_minor, total.high_minor) : "—";
   };
 
-  // ── 3 · seal the leak ──
+  // ── 3 · seal the leak: "Leaking" fades to "Paused" while the loss runs down to nothing ──
   {
     const btn = one("sealBtn");
-    const label = one("sealLabel");
     const amount = one("leakNum");
-    const state = one("leakState");
     const lost = one("splitLost");
     const back = one("splitBack");
     const open = {
@@ -461,16 +599,36 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       back: back.style.getPropertyValue("--w"),
     };
     let sealed = false;
+    let left = 1; // the share of the loss still shown
+    let frame = 0;
+    const write = (share: number) => {
+      left = share;
+      amount.textContent = w.money(Math.round((w.leak_minor / 100) * share) * 100); // not money: the figure running down to V2's own
+    };
+    const set = (to: boolean, still: boolean) => {
+      sealed = to;
+      amount.classList.toggle("sealed", to);
+      turn("leakOn", "leakOff", to);
+      turn("sealAsks", "sealUndo", to);
+      lost.style.setProperty("--w", to ? "0%" : open.lost);
+      back.style.setProperty("--w", to ? "100%" : open.back);
+      cancelAnimationFrame(frame);
+      const from = left;
+      const start = performance.now();
+      const run = () => {
+        const k = still ? 1 : part(performance.now() - start, 0, 600);
+        write(from + ((to ? 0 : 1) - from) * settle(k));
+        if (k < 1) frame = requestAnimationFrame(run);
+      };
+      run();
+    };
     on(btn, "click", () => {
-      sealed = !sealed;
-      amount.textContent = sealed ? w.leakNone : w.leakAmount;
-      amount.classList.toggle("sealed", sealed);
-      state.textContent = sealed ? w.paused : w.leaking;
-      state.className = `flag ${sealed ? "ok" : "alarm"}`;
-      lost.style.setProperty("--w", sealed ? "0%" : open.lost);
-      back.style.setProperty("--w", sealed ? "100%" : open.back);
-      label.textContent = sealed ? w.undoPause : w.approvePause;
+      lost.parentElement?.classList.add("now"); // its first drawing waits a moment; an answer to a press does not
+      set(!sealed, reduced);
     });
+    if (was?.sealed) set(true, true);
+    state.sealed = () => sealed;
+    offs.push(() => cancelAnimationFrame(frame));
   }
 
   // ── 4 · approval: the stamp lands and the record's next line is written. Both texts of that
@@ -478,17 +636,16 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
   {
     const sheet = one("dsheet");
     const btn = one("approveBtn");
-    const label = one("approveLabel");
     const record = one("ledgerCount");
     const waits = one("ledgerWaits");
     const row = one("ledgerRow");
     const clock = one("ledgerClock");
     const inked = row.querySelector(".mk");
     clock.textContent = w.clock();
-    on(btn, "click", () => {
+    const press = () => {
       const yes = !sheet.classList.contains("is-done");
       sheet.classList.toggle("is-done", yes);
-      label.textContent = yes ? w.undo : w.approve;
+      turn("approveAsks", "approveUndo", yes);
       record.textContent = w.onRecord(V2.ledger.onRecord + (yes ? 1 : 0));
       waits.classList.toggle("off", yes);
       row.classList.toggle("off", !yes);
@@ -496,7 +653,10 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       if (!yes) return;
       clock.textContent = w.clock();
       requestAnimationFrame(() => inked?.classList.add("dry"));
-    });
+    };
+    on(btn, "click", press);
+    if (was?.approved) press();
+    state.approved = () => sheet.classList.contains("is-done");
   }
 
   // ── 5 · market view: a reading line follows the scroll across sixty daily candles ──
@@ -531,7 +691,9 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
   {
     const steps = Array.from(one("ladder").children);
     const plans = all(".plan");
+    let at = was?.plan || 3;
     const set = (n: number) => {
+      at = n;
       steps.forEach((d, i) => {
         d.classList.toggle("lit", i < n - 1);
         d.classList.toggle("at", i === n - 1);
@@ -543,7 +705,8 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       on(p, "mouseenter", pick);
       on(p, "click", pick);
     });
-    set(3);
+    set(at);
+    state.plan = () => at;
   }
 
   // ── 7 · the client book arrives A–Z, then sorts itself by money leaking ──
@@ -554,12 +717,14 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       Array.from(book.children).sort(
         (a, b) => Number((b as HTMLElement).dataset.v) - Number((a as HTMLElement).dataset.v),
       );
-    const sort = () => {
+    let sorted = false;
+    const sort = (still = reduced) => {
+      sorted = true;
       const rows = Array.from(book.children) as HTMLElement[];
       const before = rows.map((r) => r.getBoundingClientRect().top);
       byLeak().forEach((r) => book.appendChild(r));
       head.textContent = w.sorted;
-      if (reduced) return;
+      if (still) return;
       rows.forEach((r, i) => {
         const dy = (before[i] ?? 0) - r.getBoundingClientRect().top;
         r.style.transition = "none";
@@ -572,14 +737,19 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
         );
       });
     };
-    if (reduced) sort();
-    else on(one("w7"), "shown", () => later(1900, sort), { once: true });
+    if (reduced || was?.sorted) sort(true);
+    else whenShown(one("w7"), () => later(1900, () => sort()));
+    state.sorted = () => sorted;
   }
 
   // ── 8 · free check ──
+  const kind = one<HTMLSelectElement>("ckType");
+  const sales = one<HTMLInputElement>("ckRev");
   {
-    const kind = one<HTMLSelectElement>("ckType");
-    const sales = one<HTMLInputElement>("ckRev");
+    if (was) {
+      kind.value = was.kind;
+      sales.value = was.sales;
+    }
     const salesOut = one("ckRevOut");
     const out = one("ckOut");
     const average = one("ckAvg");
@@ -595,6 +765,12 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     update();
   }
 
+  // ── 9 · the questions stay open that were ──
+  const questions = all<HTMLDetailsElement>("details");
+  questions.forEach((d, i) => {
+    if (was?.open[i]) d.open = true;
+  });
+
   // ══ the filmed world: one scene per section, mixed by scroll ══
   {
     const sections = all(".s");
@@ -607,6 +783,14 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     const shadeOf = layers.map((l) => Number(l.dataset.shade));
     const N = layers.length;
 
+    /** The still frame, before the reader gets to it. */
+    const loadStill = (layer: HTMLElement | undefined) => {
+      const im = layer?.querySelector("img");
+      if (!im?.dataset.src) return;
+      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+      im.src = im.dataset.src;
+      delete im.dataset.src;
+    };
     const load = (layer: HTMLElement) => {
       const v = layer.querySelector("video");
       if (!v || v.dataset.on || reduced) return;
@@ -617,6 +801,17 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       v.load();
       v.addEventListener("playing", () => v.classList.add("playing"), { once: true });
     };
+
+    // The other scenes' stills come once the page is drawn and the browser is idle, so
+    // nobody who scrolls fast or takes a link meets a scene still dark. Not where the
+    // reader has asked for less data: there each comes as its scene draws near.
+    const quiet = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const loadRest = () => {
+      if (quiet.connection?.saveData) return;
+      later(1200, () => layers.forEach(loadStill));
+    };
+    if (document.readyState === "complete") loadRest();
+    else on(window, "load", loadRest);
 
     // The two pinned sections: what is held (both columns, or the screen alone in one column),
     // and how far through its hold it is, smoothed a little so a wheel's steps do not show.
@@ -651,6 +846,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       on(window, "resize", measure);
       measure();
     }
+    landed?.scrollIntoView({ behavior: "instant", block: "start" });
     const holds = (dt: number) =>
       pins.forEach((p) => {
         const box = held(p);
@@ -678,6 +874,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
         const c = Math.max(r.top, Math.min(mid, r.bottom));
         const d = Math.abs(mid - c) / vh;
         const p = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
+        if (r.top < vh * 2 && r.bottom > -vh) loadStill(layers[Number(s.dataset.g)]);
         return { w: Math.max(0, 1 - d * 2.2), p, g: Number(s.dataset.g) };
       });
     };
@@ -748,6 +945,7 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
           } else if (!v.paused) v.pause();
         }
       });
+      header?.classList.toggle("past", window.scrollY > 24);
       if (sum > 0) {
         sh += (shT / sum - sh) * (reduced || first ? 1 : 1 - Math.pow(0.01, dt));
         shade.style.setProperty("--sh", sh.toFixed(3));
@@ -789,7 +987,9 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
       on(window, "scroll", again, { passive: true });
       on(window, "resize", again);
     }
-    frame = requestAnimationFrame(step);
+    // In another language the page is drawn whole before anyone sees it.
+    if (was) step(performance.now());
+    else frame = requestAnimationFrame(step);
     offs.push(() => cancelAnimationFrame(frame));
     on(document, "visibilitychange", () => {
       last = performance.now();
@@ -801,5 +1001,16 @@ export function mountLandingV2(root: HTMLElement, w: MotionWords): () => void {
     timers.forEach((id) => window.clearTimeout(id));
     timers.clear();
     offs.forEach((off) => off());
+    return {
+      ...state.tour(),
+      asked: state.asked(),
+      sealed: state.sealed(),
+      approved: state.approved(),
+      plan: state.plan(),
+      sorted: state.sorted(),
+      kind: kind.value,
+      sales: sales.value,
+      open: questions.map((d) => d.open),
+    };
   };
 }

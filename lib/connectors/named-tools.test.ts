@@ -69,7 +69,7 @@ describe("the table", () => {
       .map((f) => readFileSync(`${dir}/${f}`, "utf8"))
       .join("\n");
     // The rows of what is read are drawn from a list, one id per provider.
-    expect(drawn).toContain("id={`cn-src-${r.id}`}");
+    expect(drawn).toContain("id={`cn-src-${row.id}`}");
     for (const p of NAMED_PLATFORMS) {
       const place = new URLSearchParams(PLATFORMS[p].href().split("?")[1]).get("focus") ?? "";
       if (place.startsWith("cn-src-")) {

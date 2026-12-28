@@ -66,6 +66,14 @@ export function foundAt(
   return null;
 }
 
+/** The whole answer is "none" or "not yet", in one of the seven languages. */
+const NONE =
+  /^(?:none|no|nothing|not|nincs|nem|semmi|még|keine?|nichts|noch|nein|ningun[oa]?|nada|no|todav[ií]a|a[uú]n|aucune?|rien|non|pas|encore|нет|ничего|пока|没有|无|暂无|还没有)(?:[\s,.!。]+(?:yet|sincs|noch|nicht|keine?|no|encore|aucune?|rien|нет|ничего|nada|semmi|nincs|még|ningun[oa]))*[\s.!。]*$/iu;
+
+/** Pure: what the owner says they can show as proof is something, not "none yet". */
+export const showsProof = (words: string | null): boolean =>
+  words !== null && words.trim() !== "" && !NONE.test(words.trim());
+
 const KM =
   /(\d{1,3})\s*[-‑]?\s*(?:km(?!\p{L}|\/)|kilomet\p{L}*|kilómet\p{L}*|kilomèt\p{L}*|км|километр\p{L}*|公里|千米)/giu;
 

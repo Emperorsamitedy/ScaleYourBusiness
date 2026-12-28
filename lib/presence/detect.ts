@@ -57,6 +57,12 @@ export interface PresenceFacts {
   channels: readonly { type: string | null; platform: string | null }[];
   /** What the publishing connections hold today. */
   connected: { facebook: boolean; instagram: boolean; tiktok: boolean };
+  /**
+   * The answer about social accounts was made page by page from what ScaleX
+   * found (lib/own-pages), and these were never said to be missing: not
+   * naming one is then a question, not a gap.
+   */
+  not_said?: readonly PresenceKind[];
   /** A page ScaleX hosts for the business is live (P-4a); optional, false when absent. */
   hosted?: boolean;
 }
@@ -282,7 +288,16 @@ function social(facts: PresenceFacts, kind: Exclude<PresenceKind, "website">): P
   const field = PRESENCE_FIELDS.social.field;
   if (said !== null) {
     // "Nincs Instagramunk, csak Facebook" names two and has one (TASKS-TEDI 26).
-    return saidInUse(said, SOCIAL_KINDS, namesPlatform).includes(kind)
+    const named = saidInUse(said, SOCIAL_KINDS, namesPlatform).includes(kind);
+    if (!named && facts.not_said?.includes(kind)) {
+      return {
+        kind,
+        state: "unknown",
+        question: PRESENCE_FIELDS.social.question,
+        basis: { field, how: "not_asked" },
+      };
+    }
+    return named
       ? { kind, state: "present", basis: { field, how: "social_answer_names", quote: said } }
       : { kind, state: "missing", basis: { field, how: "social_answer_names_other", quote: said } };
   }

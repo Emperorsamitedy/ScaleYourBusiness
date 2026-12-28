@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import type { ReadinessEnv, ReadinessFacts, ReadinessItem, ReadinessStatus } from "./readiness";
 import {
   GOOGLE_ADS_CALLBACK_PATH,
+  GOOGLE_DATA_CALLBACK_PATH,
   PHONE_RECORDING_PATH,
   PHONE_STATUS_PATH,
   PHONE_VOICE_PATH,
@@ -91,6 +92,7 @@ describe("launch readiness — the order and the counts", () => {
       "tiktok_posting",
       "google_ads",
       "tiktok_ads",
+      "one_button",
       "writes",
       "payments",
       "phone",
@@ -624,6 +626,26 @@ const ADS: ReadinessEnv = {
   GOOGLE_ADS_CLIENT_SECRET: "ads-secret",
 };
 
+describe("Analytics and Search Console with one button (task 120)", () => {
+  const CLIENT = { GOOGLE_DATA_CLIENT_ID: "data-id", GOOGLE_DATA_CLIENT_SECRET: "data-secret" };
+  it("is ready once Google has verified the app, with the address to register", () => {
+    const on = find({ ...GOOD, ...CLIENT, GOOGLE_DATA_ACCESS: "production" }, "GOOGLE_DATA_ACCESS");
+    expect(on.status).toBe("ready");
+    expect(on.paste).toEqual([`https://app.syb.example${GOOGLE_DATA_CALLBACK_PATH}`]);
+  });
+  it("in testing it says who can sign in, and for how long", () => {
+    const on = find({ ...GOOD, ...CLIENT, GOOGLE_DATA_ACCESS: "testing" }, "GOOGLE_DATA_ACCESS");
+    expect(on.status).toBe("check");
+    expect(on.says).toContain("seven days");
+  });
+  it("is off until started, and missing when half set", () => {
+    expect(status({ ...GOOD, GOOGLE_DATA_ACCESS: "" }, "GOOGLE_DATA_ACCESS")).toBe("off");
+    expect(status({ ...GOOD, ...CLIENT }, "GOOGLE_DATA_ACCESS")).toBe("missing");
+    const half = { ...GOOD, GOOGLE_DATA_CLIENT_ID: "data-id", GOOGLE_DATA_ACCESS: "production" };
+    expect(status(half, "GOOGLE_DATA_ACCESS")).toBe("missing");
+  });
+});
+
 describe("Google Ads (P2-20 / P3-22)", () => {
   it("its own client and a level is READY; the callback to register is shown", () => {
     expect(status(ADS, "GOOGLE_ADS_ACCESS_LEVEL")).toBe("ready");
@@ -742,6 +764,26 @@ describe("TikTok posting", () => {
   });
 });
 
+describe("launch readiness — one-button connecting", () => {
+  const SQUARE = "SQUARE_APP_ID + SQUARE_APP_SECRET";
+  it("each platform on its own: ready, half set, or off with the guided way named", () => {
+    const set = { ...GOOD, SQUARE_APP_ID: "sq0idp-x", SQUARE_APP_SECRET: "x" };
+    expect(status(set, SQUARE)).toBe("ready");
+    expect(find(set, SQUARE).paste?.[0]).toMatch(/\/api\/connections\/square\/callback$/);
+    expect(status({ ...set, SQUARE_APP_SECRET: "" }, SQUARE)).toBe("missing");
+    expect(status(GOOD, SQUARE)).toBe("off");
+    expect(find(GOOD, SQUARE).says).toContain("guided way");
+    expect(status(GOOD, "WooCommerce button")).toBe("ready");
+  });
+
+  it("a review I can't see is said, not assumed", () => {
+    const name = "STRIPE_APP_CLIENT_ID + STRIPE_APP_KEY";
+    expect(status({ ...GOOD, STRIPE_APP_CLIENT_ID: "ca_x", STRIPE_APP_KEY: "x" }, name)).toBe(
+      "check",
+    );
+  });
+});
+
 const TIKTOK_ADS: ReadinessEnv = {
   ...GOOD,
   TIKTOK_ADS_APP_ID: "tta-id",
@@ -806,12 +848,14 @@ describe("the panel and the feature agree", () => {
     process.env.DATABASE_URL ??= "postgresql://unused@localhost:5432/unused";
     const line = await import("../phone/line");
     const gads = await import("../google-ads/login");
+    const gdata = await import("../connectors/oauth-google/login");
     const posting = await import("../execution/tiktok-posting");
     const ttAds = await import("../tiktok/login");
     expect(PHONE_VOICE_PATH).toBe(line.VOICE_PATH);
     expect(PHONE_STATUS_PATH).toBe(line.stepUrl("status"));
     expect(PHONE_RECORDING_PATH).toBe(line.RECORDING_PATH);
     expect(GOOGLE_ADS_CALLBACK_PATH).toBe(gads.GADS_CALLBACK_PATH);
+    expect(GOOGLE_DATA_CALLBACK_PATH).toBe(gdata.GOOGLE_DATA_CALLBACK_PATH);
     expect(TIKTOK_POSTING_CALLBACK_PATH).toBe(posting.TIKTOK_CALLBACK_PATH);
     expect(TIKTOK_ADS_CALLBACK_PATH).toBe(ttAds.TIKTOK_CALLBACK_PATH);
   });
@@ -1012,6 +1056,8 @@ describe("no secret value appears anywhere in the readiness output", () => {
     "STRIPE_WEBHOOK_SECRET",
     "GOOGLE_CLIENT_ID",
     "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_DATA_CLIENT_ID",
+    "GOOGLE_DATA_CLIENT_SECRET",
     "MICROSOFT_CLIENT_ID",
     "MICROSOFT_CLIENT_SECRET",
     "APPLE_CLIENT_ID",
@@ -1033,6 +1079,12 @@ describe("no secret value appears anywhere in the readiness output", () => {
     "TIKTOK_CLIENT_SECRET",
     "TIKTOK_ADS_APP_ID",
     "TIKTOK_ADS_SECRET",
+    "SQUARE_APP_ID",
+    "SQUARE_APP_SECRET",
+    "STRIPE_APP_CLIENT_ID",
+    "STRIPE_APP_KEY",
+    "SHOPIFY_APP_CLIENT_ID",
+    "SHOPIFY_APP_CLIENT_SECRET",
   ] as const;
 
   // A digest, not the key's name: a window of "cronsecret" would match the

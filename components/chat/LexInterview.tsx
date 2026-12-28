@@ -36,6 +36,7 @@ import type {
   LeftOutField,
   ReconcileResponse,
 } from "../../lib/intake/types";
+import { OwnPages } from "../pages/OwnPages";
 import {
   CLOSING_HREF,
   areaAskable,
@@ -849,6 +850,8 @@ export function LexInterview({
     };
   }, [ask, openAgain, adopt, attempt]);
 
+  const [pagesSaid, setPagesSaid] = useState<{ of: string; said: string } | null>(null);
+
   /** What Lex found waits for a yes or a no before anything else is asked. */
   const check = state?.check ?? null;
   const question = check ? null : (state?.question ?? null);
@@ -938,6 +941,22 @@ export function LexInterview({
       (next) => {
         keep(q, said, action.kind !== "skip");
         adopt(next.state, focus);
+      },
+    );
+  };
+
+  /** Pages found for the business were said yes to on their card: that is the answer. */
+  const pagesAre = pagesSaid !== null && pagesSaid.of === question?.id ? pagesSaid.said : null;
+  const goOn = () => {
+    if (!question || pagesAre === null) return;
+    const q = question;
+    void call<IntakeState>(
+      `/api/intake?${new URLSearchParams({ ...(focus ? { section: focus } : {}), ...(again ? { again } : {}) })}`,
+      undefined,
+      "error.open",
+      (next) => {
+        keep(q, pagesAre, true);
+        adopt(next, focus);
       },
     );
   };
@@ -1186,7 +1205,20 @@ export function LexInterview({
             <p className="lxi-prompt">{question.prompt}</p>
           </Explain>
 
-          {kind === "rows" ? (
+          {question.finds_pages && (
+            <OwnPages
+              key={`p-${question.id}`}
+              place="question"
+              onKept={(said) => setPagesSaid(said === null ? null : { of: question.id, said })}
+            />
+          )}
+          {pagesAre !== null ? (
+            <p className="lxi-row">
+              <button type="button" className="act solid" disabled={busy} onClick={goOn}>
+                {it("question.next")}
+              </button>
+            </p>
+          ) : kind === "rows" ? (
             <RowsAnswer
               key={question.id}
               question={question}
@@ -1259,46 +1291,48 @@ export function LexInterview({
             </p>
           )}
 
-          <p className="lxi-row lxi-quiet">
-            {question.allow_none && (
+          {pagesAre === null && (
+            <p className="lxi-row lxi-quiet">
+              {question.allow_none && (
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  onClick={() => answer({ kind: "none" }, it("question.none"))}
+                >
+                  {it("question.none")}
+                </button>
+              )}
+              {question.allow_unknown && (
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  onClick={() => answer({ kind: "unknown" }, it("question.unknown"))}
+                >
+                  {it("question.unknown")}
+                </button>
+              )}
+              {question.can_look_up && (
+                <button
+                  type="button"
+                  className="lxi-link"
+                  disabled={busy}
+                  onClick={() => answer({ kind: "look_up" }, it("question.lookUp"))}
+                >
+                  {it("question.lookUp")}
+                </button>
+              )}
               <button
                 type="button"
                 className="lxi-link"
                 disabled={busy}
-                onClick={() => answer({ kind: "none" }, it("question.none"))}
+                onClick={() => answer({ kind: "skip" }, tr("interview.skipped"))}
               >
-                {it("question.none")}
+                {it("question.skip")}
               </button>
-            )}
-            {question.allow_unknown && (
-              <button
-                type="button"
-                className="lxi-link"
-                disabled={busy}
-                onClick={() => answer({ kind: "unknown" }, it("question.unknown"))}
-              >
-                {it("question.unknown")}
-              </button>
-            )}
-            {question.can_look_up && (
-              <button
-                type="button"
-                className="lxi-link"
-                disabled={busy}
-                onClick={() => answer({ kind: "look_up" }, it("question.lookUp"))}
-              >
-                {it("question.lookUp")}
-              </button>
-            )}
-            <button
-              type="button"
-              className="lxi-link"
-              disabled={busy}
-              onClick={() => answer({ kind: "skip" }, tr("interview.skipped"))}
-            >
-              {it("question.skip")}
-            </button>
-          </p>
+            </p>
+          )}
         </div>
       )}
 

@@ -25,11 +25,11 @@
 
 import { countryCode } from "../hours/timezone";
 import { createHash } from "node:crypto";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import type { PgUpdateSetSource } from "drizzle-orm/pg-core";
 import { db } from "../../db";
 import { parseMoneyMinor } from "../core/money";
-import { businessProfiles, contacts, decisionLog } from "../../db/schema";
+import { businessProfiles, contactVisits, contacts, decisionLog } from "../../db/schema";
 import type { ConsentStatus } from "./contacts";
 import { ContactError, isSuppressed, normalizeEmail } from "./contacts";
 
@@ -84,7 +84,16 @@ interface Columns {
   orders: number;
   spent: number;
   country: number;
+  /** One row per order (a shop's orders export): the day of each. -1 for a customers export. */
+  order_date: number;
+  /** Set when that order didn't stand: a cancelled or refunded one is no visit. */
+  order_status: number;
+  order_cancelled: number;
 }
+
+const NOT_AN_ORDER = /^(?:cancell?ed|voided|refunded|failed)$/i;
+/** A column only an orders export has: "Created at" beside one of them is an order's date, not a customer's. */
+const ORDER_MARKS = ["financialstatus", "lineitemname", "ordernumber", "orderid", "orderno"];
 
 /** Header → column role, tolerant of the spellings spreadsheets (and shop exports) grow. */
 function mapHeader(header: string[]): Columns {
@@ -97,9 +106,17 @@ function mapHeader(header: string[]): Columns {
           .replace(/[\s_-]+/g, ""),
       ),
     );
+  const named = find("orderdate", "orderedat", "dateoforder", "purchasedate", "purchasedat");
+  const order_date =
+    named !== -1 || find(...ORDER_MARKS) === -1 ? named : find("createdat", "paidat", "date");
+  const buyer = order_date === -1 ? -1 : find("billingname", "shippingname", "customername");
   return {
-    email: find("email", "emailaddress", "e-mail", "mail"),
-    name: find("name", "fullname", "contactname", "customer"),
+    order_date,
+    order_status: order_date === -1 ? -1 : find("financialstatus", "orderstatus", "status"),
+    order_cancelled: order_date === -1 ? -1 : find("cancelledat", "canceledat"),
+    email: find("email", "emailaddress", "e-mail", "mail", "billingemail", "customeremail"),
+    // In an orders export "Name" is the order's own number.
+    name: buyer !== -1 ? buyer : find("name", "fullname", "contactname", "customer"),
     phone: find("phone", "phonenumber", "tel", "telephone", "mobile"),
     last_purchase: find(
       "lastpurchase",
@@ -182,6 +199,8 @@ export type RowOutcome =
   | { outcome: "suppressed"; reason: string }
   | { outcome: "already_exists"; refreshed?: true }
   | { outcome: "duplicate_in_batch" }
+  /** An orders export: one more order of someone already read from this file. */
+  | { outcome: "another_order" }
   | { outcome: "invalid"; reason: string };
 
 export interface ImportResult {
@@ -245,9 +264,31 @@ export async function importContacts(
       422,
     );
   }
+  const orderFile = columns.order_date !== -1;
   const purchaseColumns = (["last_purchase", "orders", "spent"] as const).filter(
-    (c) => columns[c] !== -1,
+    (c) => columns[c] !== -1 || (c === "last_purchase" && orderFile),
   );
+  let unreadable = 0;
+  // The days each address bought on (TASKS-TEDI 125): every order of an orders
+  // export, or the one last order a customers export gives.
+  const days = new Map<string, Set<string>>();
+  for (const raw of parsed.slice(1)) {
+    const cell = (i: number) => (i >= 0 ? (raw[i] ?? "").trim() : "");
+    const email = cell(columns.email);
+    if (!email.includes("@")) continue;
+    if (cell(columns.order_cancelled) !== "" || NOT_AN_ORDER.test(cell(columns.order_status)))
+      continue;
+    for (const v of [cell(columns.order_date), cell(columns.last_purchase)]) {
+      if (v === "") continue;
+      const at = parseDate(v);
+      if (at === null) {
+        if (v === cell(columns.order_date)) unreadable++;
+        continue;
+      }
+      const key = normalizeEmail(email);
+      days.set(key, (days.get(key) ?? new Set()).add(at.slice(0, 10)));
+    }
+  }
 
   const batchId = crypto.randomUUID();
   const source = `import batch ${batchId}: "${attestation.statement.trim()}"`;
@@ -256,14 +297,14 @@ export async function importContacts(
   const counts = { suppressed: 0, already_exists: 0, duplicate_in_batch: 0, invalid: 0 };
   let imported = 0;
   let refreshed = 0;
-  let unreadable = 0;
   let countryUnreadable = 0;
   const hasCountry = columns.country !== -1;
 
   for (const raw of parsed.slice(1)) {
     const cell = (i: number) => (i >= 0 ? (raw[i] ?? "").trim() : "");
     const email = cell(columns.email);
-    const name = cell(columns.name);
+    const named = cell(columns.name);
+    const name = orderFile && /^#?\d+$/.test(named) ? "" : named;
     const phone = cell(columns.phone);
 
     if (!email && !name && !phone) {
@@ -278,6 +319,10 @@ export async function importContacts(
     }
     const normalized = email ? normalizeEmail(email) : null;
     if (normalized) {
+      if (orderFile && seenInBatch.has(normalized)) {
+        rows.push({ outcome: "another_order" });
+        continue;
+      }
       if (seenInBatch.has(normalized)) {
         counts.duplicate_in_batch++;
         rows.push({ outcome: "duplicate_in_batch" });
@@ -291,10 +336,18 @@ export async function importContacts(
     const lastPurchaseRaw = cell(columns.last_purchase);
     const ordersRaw = cell(columns.orders);
     const spentRaw = cell(columns.spent);
-    const lastPurchase = lastPurchaseRaw ? parseDate(lastPurchaseRaw) : null;
-    const orders = ordersRaw ? parseCount(ordersRaw) : null;
+    const bought = orderFile && normalized ? [...(days.get(normalized) ?? [])].sort() : [];
+    const lastPurchase = orderFile
+      ? bought.length > 0
+        ? `${bought.at(-1)}T00:00:00.000Z`
+        : null
+      : lastPurchaseRaw
+        ? parseDate(lastPurchaseRaw)
+        : null;
+    // Days, not rows: an export has a row per item, and two orders in a day are one visit.
+    const orders = ordersRaw ? parseCount(ordersRaw) : bought.length > 0 ? bought.length : null;
     const spent = spentRaw ? parseMoneyMinor(spentRaw, currency) : null;
-    if (lastPurchaseRaw && lastPurchase === null) unreadable++;
+    if (!orderFile && lastPurchaseRaw && lastPurchase === null) unreadable++;
     if (ordersRaw && orders === null) unreadable++;
     if (spentRaw && spent === null) unreadable++;
     const countryRaw = cell(columns.country);
@@ -303,12 +356,13 @@ export async function importContacts(
 
     // P4-17: a file with a last-order column measures purchases as of now.
     const at = new Date().toISOString();
-    const hasDates = columns.last_purchase !== -1;
+    const hasDates = columns.last_purchase !== -1 || orderFile;
     const refresh = (email: string) =>
       purchaseColumns.length > 0
         ? refreshPurchases(accountId, email, {
             lastPurchase,
             orders,
+            ordersAtLeast: !ordersRaw,
             spent,
             currency,
             at: hasDates ? at : null,
@@ -366,6 +420,8 @@ export async function importContacts(
     }
   }
 
+  await keepVisits(accountId, days);
+
   // The batch on the record — counts and a hash, no PII (rule 22).
   const [profile] = await db
     .select({ id: businessProfiles.id })
@@ -418,6 +474,36 @@ export async function importContacts(
   };
 }
 
+/** The days bought, on the contacts these addresses belong to now. A day already there is one visit. */
+async function keepVisits(
+  accountId: string,
+  days: ReadonlyMap<string, ReadonlySet<string>>,
+): Promise<void> {
+  const STEP = 500;
+  const emails = [...days.keys()];
+  for (let i = 0; i < emails.length; i += STEP) {
+    const found = await db
+      .select({ id: contacts.id, email: contacts.email })
+      .from(contacts)
+      .where(
+        and(eq(contacts.account_id, accountId), inArray(contacts.email, emails.slice(i, i + STEP))),
+      );
+    const rows = found.flatMap((c) =>
+      [...(days.get(c.email!) ?? [])].map((day) => ({
+        account_id: accountId,
+        contact_id: c.id,
+        day,
+      })),
+    );
+    for (let j = 0; j < rows.length; j += STEP) {
+      await db
+        .insert(contactVisits)
+        .values(rows.slice(j, j + STEP))
+        .onConflictDoNothing();
+    }
+  }
+}
+
 /**
  * P4-17: refresh an existing contact's purchase history from a later shop
  * export. Only readable values are written; the last order date is the
@@ -431,6 +517,8 @@ async function refreshPurchases(
   v: {
     lastPurchase: string | null;
     orders: number | null;
+    /** Counted from the orders in a file, which may hold only some of them: never lowers what is stored. */
+    ordersAtLeast: boolean;
     spent: number | null;
     currency: string;
     at: string | null;
@@ -441,7 +529,11 @@ async function refreshPurchases(
     set.last_purchase_at = sql`GREATEST(${contacts.last_purchase_at}, ${v.lastPurchase}::timestamptz)`;
     set.last_activity_at = sql`GREATEST(${contacts.last_activity_at}, ${v.lastPurchase}::timestamptz)`;
   }
-  if (v.orders !== null) set.orders_count = v.orders;
+  if (v.orders !== null) {
+    set.orders_count = v.ordersAtLeast
+      ? sql`GREATEST(${contacts.orders_count}, ${v.orders}::int)`
+      : v.orders;
+  }
   if (v.spent !== null) {
     set.total_spent_minor = v.spent;
     set.spent_currency = v.currency;
