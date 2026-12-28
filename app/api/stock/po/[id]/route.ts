@@ -2,17 +2,21 @@
 //
 // The order the owner made (and approved, or not yet), laid out as a
 // printable page in the business's language: what they download, keep,
-// print or save as a PDF from the browser. With ?download=1 it comes as a
-// file. With ?format=pdf (P6-09) it is a real PDF, always as a file
-// (PO-0007.pdf): the same order and words, in the business's language when
-// the PDF's font covers it, else English (lib/purchasing/pdf). Read-only,
+// print or save as a PDF from the browser. With ?download=1, an old link,
+// it comes as a file. With ?format=pdf (P6-09) it is a real PDF, always as a
+// file (PO-0007.pdf): the same order and words, in the business's language
+// when the PDF's font covers it, else English (lib/purchasing/pdf). With
+// ?format=xlsx it is the order as an Excel file (TASKS-TEDI 129,
+// lib/purchasing/order-download), in the business's language. Read-only,
 // behind the one door (lib/auth/access), and only the caller's own
 // business's order: a foreign id is "no such order" (404).
 
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { logSafeError } from "../../../../../lib/core/log-safe";
+import { formatFrom, respond } from "../../../../../lib/download/respond";
 import { wordsFor } from "../../../../../lib/i18n/recipient";
+import { orderDoc } from "../../../../../lib/purchasing/order-download";
 import {
   pdfLocale,
   poPdfFilename,
@@ -26,15 +30,30 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
-): Promise<NextResponse> {
+): Promise<Response> {
   const access = await resolveAccess();
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   const { id } = await params;
   if (!UUID_RE.test(id)) return NextResponse.json({ error: "no such order" }, { status: 404 });
+  const format = request.nextUrl.searchParams.get("format");
+  // Without a format it is the page to print; one ScaleX doesn't make is refused, as everywhere.
+  if (format !== null && formatFrom(format) === null) {
+    return NextResponse.json({ error: "format must be xlsx or pdf" }, { status: 400 });
+  }
   try {
     const found = await poForDocument(access.profile_id, id);
     if (!found) return NextResponse.json({ error: "no such order" }, { status: 404 });
-    if (request.nextUrl.searchParams.get("format") === "pdf") {
+    if (format === "xlsx") {
+      const doc = orderDoc({
+        po: found.po,
+        status: found.status,
+        words: await wordsFor(found.locale, PO_WORDS),
+        tr: (await wordsFor(found.locale, "exports")).t,
+        now: new Date(),
+      });
+      return await respond(doc, "xlsx");
+    }
+    if (format === "pdf") {
       const pdf = await renderPurchaseOrderPdf(
         found.po,
         await wordsFor(pdfLocale(found.locale), PO_WORDS),

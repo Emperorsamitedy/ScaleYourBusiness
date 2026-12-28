@@ -123,7 +123,7 @@ function ReviewEntry({
   const site = r.platform === "other" ? tr("entry.theSite") : r.platform_label;
 
   return (
-    <li className={`rv-item${r.worth_knowing ? " rv-worth" : ""}`}>
+    <li className={`rv-item${r.worth_knowing ? " rv-worth" : ""}`} data-lex={`review-${r.id}`}>
       <p className="rv-line">
         <span className="rv-platform">{platformLabel}</span>
         <span>{starsWords(r.stars, tr, locale)}</span>

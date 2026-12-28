@@ -22,6 +22,11 @@ export interface ChangeCardView {
   result: string | null;
 }
 
+/** Pure: the rows that have a card. An action ("do.…") is shown, not carded (./showing). */
+export function cardRows(rows: readonly AssistantChangeRow[]): AssistantChangeRow[] {
+  return rows.filter((r) => isChangeKind(r.kind));
+}
+
 export function cardView(row: AssistantChangeRow): ChangeCardView {
   const entry = isChangeKind(row.kind) ? entryFor(row.kind) : null;
   return {

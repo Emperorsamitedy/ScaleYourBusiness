@@ -33,24 +33,36 @@
 // where the facts came from, counted, is in the record's "How this works".
 
 import "../../app/factsheet.css";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FoundAnswer, decideFoundAnswer } from "../intake/FoundAnswer";
 import { LeftoverPanel, useLeftover } from "../intake/LeftoverPanel";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { Fold } from "../sheet/Fold";
 import { ChartsPanel } from "../charts/ChartsPanel";
+import { useRole } from "../auth/RoleContext";
+import { DownloadButtons } from "../download/DownloadButtons";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { useNavRefresh } from "../nav/NavContext";
 import { PageHead } from "../sheet/PageHead";
 import { num } from "../sheet/num";
 import { useAppLocale, useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { decimalsOf } from "../../lib/intake/amount-input";
 import { estimatedCell } from "../../lib/intake/basis";
 import { rowCurrencyChoices } from "../../lib/intake/row-currency";
 import type { FoundCheck } from "../../lib/intake/types";
+import { nameHash, rowInHash, unnamedLine, type UnnamedRow } from "../../lib/intake/unnamed-row";
 import { MARGIN_FIELD } from "../../lib/profile/margin";
 import {
   columnOf,
@@ -67,7 +79,8 @@ import {
   groupFillRows,
   PERCENT,
   missingCount,
-  splitRowName,
+  namingFieldOf,
+  rowTitle,
   type FillableField,
   type FillableRow,
   type FillColumn,
@@ -76,7 +89,16 @@ import {
 import { readFillWords } from "./fill-read";
 import { fmtDay } from "../report/figures";
 import { ToConnect } from "./ToConnect";
-import type { DisplaySection, FactSheet, FsPart, FsWords, GapRow, Mode, WithLexRow } from "./model";
+import type {
+  DisplaySection,
+  FactGroupRef,
+  FactSheet,
+  FsPart,
+  FsWords,
+  GapRow,
+  Mode,
+  WithLexRow,
+} from "./model";
 import {
   basisCounts,
   businessName,
@@ -90,6 +112,7 @@ import {
   focusSection,
   gapKey,
   isLongValue,
+  mayTakeMoneyFigures,
   partFromSearch,
   valueView,
   whereView,
@@ -274,6 +297,8 @@ function SectionTable({
   changed,
   showSuperseded,
   withLex,
+  unnamed,
+  onNameIt,
 }: {
   s: DisplaySection;
   history: NonNullable<FactSheet["history"]>;
@@ -281,12 +306,33 @@ function SectionTable({
   showSuperseded: boolean;
   /** The facts Lex looks for, or found nothing for, by field. */
   withLex: ReadonlyMap<string, WithLexRow>;
+  /** The records with no name yet, as "Details still missing" calls them, by id. */
+  unnamed: ReadonlyMap<string, UnnamedRow>;
+  /** A press on "Name it": a search or filter hides the boxes it leads to. */
+  onNameIt: (entity: string) => void;
 }) {
   const t = useTranslations("factsheet");
   const lookUp = useTranslations("lookUp");
   const p = useTr("factsheet.plain").tr;
   const w = useFsWords();
   const gapText = (f: { status: string; source_kind: string }) => p(`value.${gapKey(f)}`);
+  const heading = (group: FactGroupRef) => {
+    const u = unnamed.get(group.id);
+    if (!u) return group.heading;
+    return (
+      <>
+        {unnamedLine(u)}{" "}
+        <a
+          className="fs-link fs-name-it"
+          href={nameHash(group.id)}
+          aria-label={`${t("noName.nameIt")}: ${unnamedLine(u)}`}
+          onClick={() => onNameIt(group.id)}
+        >
+          {t("noName.nameIt")}
+        </a>
+      </>
+    );
+  };
   return (
     <table className="fs-table">
       <caption className="sr-only">{p("caption", { section: s.label })}</caption>
@@ -309,7 +355,7 @@ function SectionTable({
           {run.group && (
             <tr className="fs-grp-h">
               <th scope="rowgroup" colSpan={4}>
-                {run.group.heading}
+                {heading(run.group)}
               </th>
             </tr>
           )}
@@ -388,6 +434,13 @@ function without<T>(record: Record<string, T>, id: string): Record<string, T> {
 /** One re-read after a look-up started: it runs after the response and takes under a minute. */
 const LOOKUP_REREAD_MS = 45_000;
 
+const onHash = (changed: () => void) => {
+  window.addEventListener("hashchange", changed);
+  return () => window.removeEventListener("hashchange", changed);
+};
+const hashNow = () => window.location.hash;
+const noHash = () => "";
+
 /**
  * A saved row's never-recorded details (POST /api/intake/fill), as one
  * table per list (the canvas design the owner approved on 2026-12-21): a
@@ -399,7 +452,10 @@ function MissingDetails({
   details,
   main,
   onChanged,
+  onUnnamed,
 }: {
+  /** The records with no name yet, by id, each time the table is read. */
+  onUnnamed: (rows: ReadonlyMap<string, UnnamedRow>) => void;
   /** Its "Save changes" is the screen's one filled button: no question is open. */
   main: boolean;
   /** What tells same-named records apart, by id: as the facts' headings say it. */
@@ -407,6 +463,7 @@ function MissingDetails({
   onChanged: () => Promise<void>;
 }) {
   const t = useTranslations("factsheet.fill");
+  const nameless = useTranslations("factsheet.noName");
   const noun = useTranslations("factsheet.spine");
   const say = useTranslations("intake");
   const locale = useAppLocale();
@@ -431,11 +488,12 @@ function MissingDetails({
       const next = ((await res.json()) as { rows: FillableRow[] }).rows;
       setRows(next);
       setAtStart((n) => n ?? missingCount(next));
+      onUnnamed(new Map(next.flatMap((r) => (r.unnamed ? [[r.entity, r.unnamed] as const] : []))));
     } catch {
       // A failed re-read leaves the table, and anything typed in it, as it was.
       setRows((r) => r ?? []);
     }
-  }, []);
+  }, [onUnnamed]);
 
   // Read again when the language changes: the fields' names come from the server.
   useEffect(() => {
@@ -458,6 +516,32 @@ function MissingDetails({
   const groups = useMemo(() => groupFillRows(rows ?? []), [rows]);
   const edited = useMemo(() => editedIds(rows ?? [], values), [rows, values]);
   const typing = useMemo(() => ({ values, picks, currencies }), [values, picks, currencies]);
+
+  // "#name-channels.<id>" (lib/intake/unnamed-row nameHref): its list opens, its naming box ready.
+  const asked = rowInHash(useSyncExternalStore(onHash, hashNow, noHash));
+  const askedRow = asked === null ? undefined : (rows ?? []).find((r) => r.entity === asked);
+  const askedBox = askedRow && (namingFieldOf(askedRow) ?? askedRow.fields[0]);
+  const askedId = askedRow && askedBox ? `fill-${fieldId(askedRow, askedBox)}` : null;
+  const askedGroup = asked === null ? undefined : groups.find((g) => asked.startsWith(`${g.key}.`));
+  /** The address already followed: a save's re-read must not take the reader back to it. */
+  const followed = useRef<string | null>(null);
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    // Another row's link is a new visit, whatever list was open.
+    return onHash(() => {
+      followed.current = null;
+      setTab(null);
+      setVisit((n) => n + 1);
+    });
+  }, []);
+  useEffect(() => {
+    if (askedId === null || followed.current === asked) return;
+    const box = document.getElementById(askedId);
+    if (!box) return;
+    followed.current = asked;
+    box.scrollIntoView({ block: "center" });
+    box.focus({ preventScroll: true });
+  }, [asked, askedId, tab, visit]);
 
   const saveAll = useCallback(async () => {
     if (!rows || edited.length === 0) return;
@@ -576,7 +660,8 @@ function MissingDetails({
   const total = Math.max(atStart ?? left, left);
   const filled = total - left;
   // A list whose last gap was just filled has no tab any more: the next one opens.
-  const open = tab === "all" || groups.some((g) => g.key === tab) ? tab : (groups[0]?.key ?? "all");
+  const first = askedGroup?.key ?? groups[0]?.key ?? "all";
+  const open = tab === "all" || groups.some((g) => g.key === tab) ? (tab ?? first) : first;
   const shown = open === "all" ? groups : groups.filter((g) => g.key === open);
 
   return (
@@ -639,7 +724,9 @@ function MissingDetails({
               <span>
                 <b>{t("researching", { count: lookingUp.length })}</b>
                 {" · "}
-                {lookingUp.map((r) => r.name ?? t("unnamed")).join(", ")}
+                {lookingUp
+                  .map((r) => r.name ?? (r.unnamed ? unnamedLine(r.unnamed) : ""))
+                  .join(", ")}
                 {" · "}
                 {t("researchingNote")}
               </span>
@@ -651,8 +738,13 @@ function MissingDetails({
       {shown.map((group) => {
         // Read only where the columns fit (app/factsheet.css); elsewhere each box carries its name.
         const cols = { "--fill-cols": fillTracks(group.columns) } as CSSProperties;
+        // One line for the list, not one a row: which box gives a row its name.
+        const naming = group.rows.map(namingFieldOf).find((f) => f !== null);
         return (
           <div className="fs-fill-group" key={group.key}>
+            {naming && (
+              <p className="fs-fill-note">{nameless("first", { field: columnOf(naming).label })}</p>
+            )}
             <div
               className="fs-fill-table"
               role="table"
@@ -674,10 +766,7 @@ function MissingDetails({
                 </span>
               </div>
               {group.rows.map((row) => {
-                const name = splitRowName(
-                  row.name ?? t("unnamed"),
-                  details.get(row.entity) ?? null,
-                );
+                const name = rowTitle(row, details.get(row.entity) ?? null, values);
                 const failed = row.fields.filter((f) => errors[fieldId(row, f)] !== undefined);
                 const typed = row.fields.some((f) => (values[fieldId(row, f)] ?? "").trim() !== "");
                 // A cost with no category yet takes the one being chosen beside it.
@@ -693,6 +782,11 @@ function MissingDetails({
                       <span role="cell" className="fs-fill-name">
                         <b>{name.lead}</b>
                         {name.rest && <span>{name.rest}</span>}
+                        {row.unnamed?.remove && (
+                          <Link className="fs-link" href={row.unnamed.remove}>
+                            {nameless("remove")}
+                          </Link>
+                        )}
                       </span>
                       <span className="fs-fill-cells" role="presentation">
                         {group.columns.map((c) => {
@@ -1063,10 +1157,12 @@ export function FactSheetScreen() {
   const t = useTranslations("factsheet");
   const p = useTr("factsheet.plain").tr;
   // Read from the address before anything is drawn: Home's chart tiles land here.
-  const [part, setPart] = useState<FsPart>(() =>
-    typeof window === "undefined" ? "record" : partFromSearch(window.location.search),
-  );
+  // Through the router: on the way in from another page (a tile, or Lex going to
+  // a fact) this is drawn before the address bar holds the new address.
+  const address = useSearchParams();
+  const [part, setPart] = useState<FsPart>(() => partFromSearch(address.toString()));
   const w = useFsWords();
+  const takesFigures = mayTakeMoneyFigures(useRole().access);
   const n = (x: number) => num(x, 0, w.locale);
   const [sheet, setSheet] = useState<FactSheet | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -1074,6 +1170,15 @@ export function FactSheetScreen() {
   const [mode, setMode] = useState<Mode>("all");
   const [showSuperseded, setShowSuperseded] = useState(true);
   const [active, setActive] = useState<string>("");
+  const [unnamed, setUnnamed] = useState<ReadonlyMap<string, UnnamedRow>>(() => new Map());
+  /** The boxes are not drawn while a search or filter is on. */
+  const nameIt = useCallback((entity: string) => {
+    setQuery("");
+    setMode("all");
+    // The same link pressed twice leaves the address as it was: said again, so it still leads there.
+    if (window.location.hash === nameHash(entity))
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }, []);
   const pane = useRef<HTMLDivElement>(null);
   const businessNoun = useBusinessNoun();
   // "your salon" is English's own table (lib/core/business-noun); another language says "your business".
@@ -1139,7 +1244,7 @@ export function FactSheetScreen() {
   // is always current: the reader's pick, else the section holding the fact
   // a deep link asks for (components/sheet/DeepLinkMark waits for it to be
   // visible), else the first.
-  const [asked] = useState(() => (typeof window === "undefined" ? "" : window.location.search));
+  const [asked] = useState(() => address.toString());
   const listed = useMemo(() => visible.map((s) => anchor(s.section)), [visible]);
   const holder = useMemo(() => {
     const s = focusSection(asked, sections);
@@ -1248,9 +1353,9 @@ export function FactSheetScreen() {
       {part === "charts" && (
         <section className="fs-charts" aria-label={p("all.chart")}>
           <p className="fs-back">
-            <button type="button" className="fs-link" onClick={() => setPart("record")}>
+            <InPlaceLink className="fs-link" href="/profile" onOpen={() => setPart("record")}>
               {p("all.back")}
-            </button>
+            </InPlaceLink>
           </p>
           <ChartsPanel />
         </section>
@@ -1273,17 +1378,27 @@ export function FactSheetScreen() {
           <div className="fs-head">
             <h2 id="fs-all-h">{p("all.heading")}</h2>
             {/* Idea 49: the money facts for whoever keeps the books. Signed-in owners only. */}
-            <p className="fs-links">
-              <button type="button" className="fs-link" onClick={() => setPart("charts")}>
+            <div className="fs-links">
+              <InPlaceLink
+                className="fs-link"
+                href="/profile?tab=charts"
+                onOpen={() => setPart("charts")}
+              >
                 {p("all.chart")}
-              </button>
-              <a href="/api/profile/export?part=current" download>
-                {p("all.download")}
-              </a>
-              <a href="/api/profile/export?part=history" download>
-                {p("all.earlier")}
-              </a>
-            </p>
+              </InPlaceLink>
+              {takesFigures && (
+                <>
+                  <DownloadButtons
+                    href="/api/profile/export?part=current"
+                    label={p("all.download")}
+                  />
+                  <DownloadButtons
+                    href="/api/profile/export?part=history"
+                    label={p("all.earlier")}
+                  />
+                </>
+              )}
+            </div>
           </div>
           <div className="fs-top">
             <div className="fs-search">
@@ -1377,6 +1492,8 @@ export function FactSheetScreen() {
                       changed={changed}
                       showSuperseded={showSuperseded}
                       withLex={withLex}
+                      unnamed={unnamed}
+                      onNameIt={nameIt}
                     />
                     {s.section === "competitors" && <CompetitorFinder onChanged={answered} />}
                   </section>
@@ -1419,7 +1536,12 @@ export function FactSheetScreen() {
         {!filtering && <LeftoverPanel leftover={leftover} place="sheet" />}
         {!filtering && <ToConnect />}
         {!filtering && (
-          <MissingDetails details={details} main={gaps.length === 0} onChanged={answered} />
+          <MissingDetails
+            details={details}
+            main={gaps.length === 0}
+            onChanged={answered}
+            onUnnamed={setUnnamed}
+          />
         )}
       </div>
     </main>

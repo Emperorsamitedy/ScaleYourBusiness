@@ -21,10 +21,18 @@ import {
   panelKey,
   performanceBars,
   performanceLine,
+  pieceHref,
   publishLine,
   stateWord,
   tileMedia,
 } from "./content-view";
+
+describe("one piece's own address", () => {
+  it("opens /content with that piece, and lands on it", () => {
+    expect(pieceHref("a1")).toBe("/content?item=a1&focus=ct-open");
+    expect(pieceHref("a&b")).not.toContain("a&b");
+  });
+});
 
 const item = (over: Partial<QueueItem>): QueueItem => ({
   id: "64e2a1a7-b362-4bef-9f5f-318a2d4a0aaa",

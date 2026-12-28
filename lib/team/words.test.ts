@@ -188,7 +188,9 @@ describe("English is the code's own words, byte for byte", () => {
     expect(rangeWords({ low: 0.91, high: 1 }, 8, "Saturdays")).toBe(
       "(91 to 100% on the middle half of the 8 Saturdays read)",
     );
-    expect(rolesOf([{ role_title: null, hours_per_week: 4 }], 4)[0]?.role).toBe("Untitled role");
+    expect(rolesOf([{ role_title: null, hours_per_week: 4 }], 4)[0]?.role).toBe(
+      "A role you haven't named",
+    );
   });
 
   it("agrees at one, where the old words said “1 … aren't”", () => {
@@ -238,7 +240,7 @@ describe("German: the reader's figures, dates and weekdays", () => {
       "Sie haben mir nicht gesagt, wie viele Termine Sie pro Woche annehmen können (Frage 1.4.2.3b), und eine Annahme treffe ich dazu nicht.",
     );
     expect(rolesOf([{ role_title: "  ", hours_per_week: 4 }], 4, de)[0]?.role).toBe(
-      "Rolle ohne Titel",
+      "Eine Rolle noch ohne Namen",
     );
     expect(daysText(["tue", "wed", "thu"], de)).toBe("Dienstag bis Donnerstag");
   });

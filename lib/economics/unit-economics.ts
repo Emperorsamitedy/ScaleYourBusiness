@@ -18,6 +18,7 @@
 // Everything reads a snapshot, so a report's numbers stay reproducible
 // long after the profile has moved on.
 
+import { UNNAMED_PRODUCT } from "../intake/unnamed-row";
 import { isMeasuredSource } from "../connectors/measured";
 import type { StatedVsMeasured } from "../connectors/measured";
 import type { Money } from "../core/money";
@@ -237,7 +238,7 @@ function offerEconomics(view: SnapshotView, entities: SnapshotEntity[]): OfferEc
     const costFact = f.get("cost_to_deliver") ?? null;
     const cost = asMoney(costFact?.value);
     const nameFact = f.get("name");
-    const name = typeof nameFact?.value === "string" ? nameFact.value : "Unnamed offer";
+    const name = typeof nameFact?.value === "string" ? nameFact.value : UNNAMED_PRODUCT;
     const volume = asNumber(f.get("volume_period")?.value ?? null);
 
     let marginPct: Computed<number> | null = null;

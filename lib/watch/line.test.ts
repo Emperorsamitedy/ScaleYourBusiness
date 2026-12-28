@@ -104,12 +104,12 @@ describe("a cash warning", () => {
     const { t } = tight({ costs });
     // The stored English is what it was.
     expect(t.sentence).toContain("ÁFA (€9,000, quarterly), Insurance (€9,000, quarterly)");
-    expect(t.sentence).toContain("A cost (€9,000, quarterly)");
+    expect(t.sentence).toContain("A cost you haven't named (€9,000, quarterly)");
     const meta = stored({ facts: t.facts });
     const said = hu("cash_warning", t.sentence, meta);
     expect(said).toContain("ÁFA (9000 EUR, negyedéves)");
     expect(said).toContain("Biztosítás (9000 EUR, negyedéves)");
-    expect(said).toContain("Egy költség (9000 EUR, negyedéves)");
+    expect(said).toContain("Még meg nem nevezett költség (9000 EUR, negyedéves)");
     for (const l of OTHERS) {
       const line = lineIn({ kind: "cash_warning", detail: t.sentence, meta }, l);
       expect(line, l).toContain("ÁFA");

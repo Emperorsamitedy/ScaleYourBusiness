@@ -34,7 +34,7 @@
 // thread with the bar at its foot. Home no longer has a composer of its
 // own: Lex is the one place to ask.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import Link from "next/link";
 import { Maximize2, X } from "lucide-react";
@@ -46,21 +46,27 @@ import { chipQuestions } from "../chat/ChatScreen";
 import { InPlaceDecision } from "../chat/InPlaceDecision";
 import { InterviewOffer } from "../chat/InterviewOffer";
 import { LexInterview } from "../chat/LexInterview";
+import { LexShow } from "../chat/LexShow";
 import { Longer } from "../chat/Longer";
 import { TryAgain } from "../chat/TryAgain";
 import type { Turn } from "../chat/chat-view";
 import { asksForInterview } from "../chat/interview-model";
+import { shownUnder } from "../chat/lex-show-model";
 import { SharedChatProvider, useChatCore } from "../chat/useChat";
 import type { Chat } from "../chat/useChat";
 import { knowsNothing } from "../home/next-steps";
 import { useTr } from "../sheet/useTr";
 import { IconButton } from "../ui/IconButton";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { Sheet } from "../ui/Sheet";
 import {
   LexApiProvider,
   LexBusyProvider,
+  LexShowProvider,
   LexWaitingProvider,
+  PageAgainProvider,
   ReviewOpenerProvider,
+  useLexShow,
 } from "./NavContext";
 import type { LexApi } from "./NavContext";
 import "../../app/chat.css";
@@ -182,6 +188,7 @@ function LexThread({
 }: Pick<LexViewProps, "chat" | "open" | "facts" | "interview" | "onInterview">) {
   const { tr, locale } = useTr("chat");
   const chips = chipQuestions(useMessages());
+  const onShow = useLexShow();
   const end = useRef<HTMLDivElement | null>(null);
   const asideEnd = useRef<HTMLDivElement | null>(null);
   const s = chat.state;
@@ -215,11 +222,16 @@ function LexThread({
         now={now}
         locale={locale}
         tr={tr}
+        shows={{ showing: s.showing, checking: s.checking, onShow, onPress: chat.press }}
         {...(interview ? {} : { onInterview: () => onInterview(true) })}
       >
-        {last && turn.role === "system" && s.lastProposal && (
-          <InPlaceDecision id={s.lastProposal} />
-        )}
+        {/* One Lex shows on its page is answered there, under its exact words. */}
+        {last &&
+          turn.role === "system" &&
+          s.lastProposal &&
+          shownUnder(turn.id, s.showing, s.cards).length === 0 && (
+            <InPlaceDecision id={s.lastProposal} />
+          )}
         <TryAgain chat={chat} turn={turn} last={last} tr={tr} />
       </ChatTurn>
     );
@@ -285,9 +297,13 @@ function LexThread({
           {s.busy && <ChatBusy text={tr("thinking")} />}
           {!knowsNothing(facts) && !s.busy && (
             <p className="lxi-start">
-              <button type="button" className="lxi-link" onClick={() => onInterview(true)}>
+              <InPlaceLink
+                className="lxi-link"
+                href="/chat?interview=1"
+                onOpen={() => onInterview(true)}
+              >
                 {tr("interview.withLex")}
-              </button>
+              </InPlaceLink>
               <Longer chat={chat} />
             </p>
           )}
@@ -367,6 +383,9 @@ function PassingQuestions({ chat }: { chat: Chat }) {
     </div>
   );
 }
+
+/** A tab that comes back reads the rows again, but not more often than this. */
+const REREAD_GAP_MS = 10_000;
 
 /** How long Lex takes to leave: app/chat.css lx-pop-out. */
 const LEAVE_MS = 200;
@@ -535,9 +554,38 @@ export function LexHost({
   // The page changed. The pop-up stays beside it (L4b); the sheet, which
   // covers the page, has done its job, and so has either on a page that
   // holds the conversation itself.
+  // Lex that left the conversation page to show a change opens beside the new one.
+  const beside = useRef(false);
   useEffect(() => {
     if (!staysOpen(path, live.current.wide)) setOpen(false);
+    else if (beside.current) setOpen(true);
+    beside.current = false;
   }, [path]);
+
+  // TASKS-TEDI 126: what Lex is asked to show, and the page drawn again for it.
+  const [toShow, setToShow] = useState<{ id: string } | null>(null);
+  const show = useCallback((id: string) => setToShow({ id }), []);
+  const [again, setAgain] = useState(0);
+  const drawAgain = useCallback(() => setAgain((n) => n + 1), []);
+
+  // Another tab may have pressed meanwhile: what waits is read again on coming back.
+  const started = shared.chat.state.phase === "ready";
+  const { reread } = shared.chat;
+  useEffect(() => {
+    if (!started) return;
+    let last = Date.now();
+    const back = () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < REREAD_GAP_MS) return;
+      last = Date.now();
+      void reread();
+    };
+    window.addEventListener("focus", back);
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      window.removeEventListener("focus", back);
+      document.removeEventListener("visibilitychange", back);
+    };
+  }, [started, reread]);
 
   const api = useMemo<LexApi>(
     () => ({
@@ -588,24 +636,15 @@ export function LexHost({
     <SharedChatProvider value={shared}>
       <LexApiProvider value={api}>
         <LexBusyProvider value={busy}>
-          <LexWaitingProvider value={waiting}>{children}</LexWaitingProvider>
-          <p className="sr-only" role="status" aria-live="polite">
-            {waiting ? tn("answered") : ""}
-          </p>
-          {wide ? (
-            <LexPop
-              chat={shared.chat}
-              open={open}
-              onClose={() => setOpen(false)}
-              business={business}
-              facts={facts}
-              interview={interview}
-              onInterview={onInterview}
-            />
-          ) : (
-            // The sheet covers the page already: a decision in it keeps its own page.
-            <ReviewOpenerProvider value={null}>
-              <LexSheet
+          <LexShowProvider value={show}>
+            <LexWaitingProvider value={waiting}>
+              <PageAgainProvider value={again}>{children}</PageAgainProvider>
+            </LexWaitingProvider>
+            <p className="sr-only" role="status" aria-live="polite">
+              {waiting ? tn("answered") : ""}
+            </p>
+            {wide ? (
+              <LexPop
                 chat={shared.chat}
                 open={open}
                 onClose={() => setOpen(false)}
@@ -614,8 +653,39 @@ export function LexHost({
                 interview={interview}
                 onInterview={onInterview}
               />
-            </ReviewOpenerProvider>
-          )}
+            ) : (
+              // The sheet covers the page already: a decision in it keeps its own page.
+              <ReviewOpenerProvider value={null}>
+                <LexSheet
+                  chat={shared.chat}
+                  open={open}
+                  onClose={() => setOpen(false)}
+                  business={business}
+                  facts={facts}
+                  interview={interview}
+                  onInterview={onInterview}
+                />
+              </ReviewOpenerProvider>
+            )}
+            {/* useSearchParams must not hold a static page back from prerendering. */}
+            <Suspense fallback={null}>
+              <LexShow
+                chat={shared.chat}
+                ensure={shared.ensure}
+                path={path}
+                wide={wide}
+                covered={open && !wide}
+                toShow={toShow}
+                again={again}
+                onAgain={drawAgain}
+                onFold={() => setOpen(false)}
+                onBeside={() => {
+                  beside.current = inlineComposer(path) !== null;
+                }}
+                onOpen={() => setOpen(true)}
+              />
+            </Suspense>
+          </LexShowProvider>
         </LexBusyProvider>
       </LexApiProvider>
     </SharedChatProvider>

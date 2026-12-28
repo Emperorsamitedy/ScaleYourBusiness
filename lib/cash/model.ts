@@ -403,6 +403,17 @@ function nextMonth(first: string): string {
 const daysFrom = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 
+/**
+ * Pure: the words for what goes out when no cost of any kind is listed: that
+ * is not known, and never a zero (rule 5). Null once anything is counted.
+ */
+export function outUncounted(f: Pick<CashReady, "sources">): string | null {
+  const costs = f.sources.filter(
+    (x) => x.key === "fixed" || x.key === "variable" || x.key === "debt",
+  );
+  return costs.every((x) => x.basis === null) ? (costs[0]?.value ?? null) : null;
+}
+
 /** The month a quarterly cost is counted in, when no date is stated: the quarter's first. */
 const QUARTER_MONTHS: ReadonlySet<string> = new Set(["01", "04", "07", "10"]);
 
@@ -1054,7 +1065,11 @@ export function forecastCash(
     {
       key: "fixed",
       label: label("fixed"),
-      value: tr("source.aboutMonth", { amount: whole(fixedMonthly) }),
+      // Nothing listed is nothing counted, never a cost of zero (rule 5).
+      value:
+        fixedMonthly > 0
+          ? tr("source.aboutMonth", { amount: whole(fixedMonthly) })
+          : tr("source.debtNone"),
       basis: fixedMonthly > 0 ? "STATED" : null,
       source:
         fixedMonthly > 0
@@ -1066,7 +1081,7 @@ export function forecastCash(
     {
       key: "variable",
       label: label("variable"),
-      value: pctText(variable.ratio, locale),
+      value: variable.ratio > 0 ? pctText(variable.ratio, locale) : tr("source.debtNone"),
       basis: variable.ratio > 0 ? variable.basis : null,
       source: variable.lines.join(" "),
     },

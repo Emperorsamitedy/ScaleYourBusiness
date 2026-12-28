@@ -31,6 +31,7 @@ import {
   stepMs,
   yesBy,
 } from "../../lib/marketing/tour";
+import { isPlainClick } from "../../lib/nav/new-tab";
 
 export interface MotionQuestion {
   question: string;
@@ -239,7 +240,7 @@ export function mountLandingV2(
     };
     on(root, "click", (ev) => {
       const e = ev as MouseEvent;
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.defaultPrevented || !isPlainClick(e)) return;
       const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       const hash = link?.getAttribute("href") ?? "";
       const to = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;

@@ -16,11 +16,14 @@ import type { Basis, BasisInput } from "../report/basis";
 import { basisName, basisOf, gapWord } from "../report/basis";
 import { isFigureText, keyWords, refigureNumber } from "../report/figures";
 import type { Seg, Tone } from "../charts/Viz";
+import type { Role } from "../../lib/auth/role-actions";
+import { roleAllows } from "../../lib/auth/role-actions";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { FROM_EARLIER_METHOD } from "../../lib/intake/leftover/types";
 import type { FoundCheck } from "../../lib/intake/types";
+import { unnamedKind } from "../../lib/intake/unnamed-row";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
 
 /** The fact sheet's words and the reader's locale. */
@@ -216,7 +219,9 @@ export function entityHeadings(
   for (const g of entities) {
     const noun = nounOf(g.spine, w);
     const name = g.name ?? shown(namerOf(g) ?? undefined);
-    base.set(g.id, name !== null ? w.tr("group.of", { noun, name: sentence(name) }) : noun);
+    // One with no name says so, and what it is (TASKS-TEDI 127).
+    const nameless = unnamedKind(g.spine, (key, values) => w.tr(`noName.${key}`, values)) ?? noun;
+    base.set(g.id, name !== null ? w.tr("group.of", { noun, name: sentence(name) }) : nameless);
   }
   const out = new Map(base);
   for (const [id, detail] of entityDetails(entities)) {
@@ -472,6 +477,15 @@ export function valueView(
  * The screen's two parts (the owner's third round, L6): the record is what
  * the screen is for and opens first; the charts are one press away.
  */
+/**
+ * Pure: whether this person can take the money figures as a file. The route
+ * gives them to a signed-in owner only (app/api/profile/export), so nobody
+ * else is shown a button that could only fail. Null while the role loads.
+ */
+export function mayTakeMoneyFigures(access: { role: Role; signed_in: boolean } | null): boolean {
+  return access !== null && access.signed_in && roleAllows(access.role, "payments.read");
+}
+
 export type FsPart = "record" | "charts";
 
 /** Pure: the part an address opens on. `?tab=charts` is Home's link to a chart. */

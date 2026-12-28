@@ -342,7 +342,7 @@ function Trials({ trials }: { trials: Trial[] }) {
       <h3 className="hr-h3">{tr("trials.title")}</h3>
       <ul className="hr-trials">
         {trials.map((t) => (
-          <li key={t.id}>
+          <li key={t.id} data-lex={`proposal-${t.id}`}>
             <span>
               {t.summary}
               {t.verdict && <span className="hr-trial-sub">{verdictLine(t.verdict)}</span>}
@@ -410,7 +410,7 @@ function TrialsCard({ trials }: { trials: Trial[] }) {
       {trials.length > 0 && (
         <ul className="hr-trials">
           {trials.map((t) => (
-            <li key={t.id}>
+            <li key={t.id} data-lex={`proposal-${t.id}`}>
               <span>
                 {t.summary}
                 {t.verdict && <span className="hr-trial-sub">{verdictLine(t.verdict)}</span>}

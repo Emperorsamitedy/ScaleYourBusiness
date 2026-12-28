@@ -28,6 +28,7 @@ import { useTranslations } from "next-intl";
 import type { AreaRecord, IntakeUnlock, RecordFact } from "@/lib/intake/types";
 import { basisOf } from "../report/basis";
 import { areaName, basisWord, changeable, factLabel, factValue, sourceWord } from "./record";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { useIntakeWords } from "./words";
 
 function ChangeRow({
@@ -53,9 +54,13 @@ function ChangeRow({
         <span className="ix-note">
           {fact.status === "skipped" ? t("skippedEarlier") : t("notSureEarlier")}
         </span>
-        <button type="button" className="act" onClick={() => onAsk(qid)}>
+        <InPlaceLink
+          className="act"
+          href={`/intake?ask=${encodeURIComponent(qid)}`}
+          onOpen={() => onAsk(qid)}
+        >
           {t("answerNow")}
-        </button>
+        </InPlaceLink>
         <button type="button" className="ix-link" onClick={onClose}>
           {fact.status === "skipped" ? t("keepSkipped") : t("leave")}
         </button>

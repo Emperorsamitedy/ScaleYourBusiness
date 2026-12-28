@@ -1,0 +1,48 @@
+/* "Download: Excel | PDF" (components/download/DownloadButtons, TASKS-TEDI
+   129): one outline around two links. It takes the colour of the text
+   around it, so it reads on the paper and on the desk alike. */
+
+.dl {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-family: var(--f-prose);
+  font-size: 14px;
+}
+.dl-label {
+  opacity: 0.85;
+}
+.dl-links {
+  display: inline-flex;
+  border: 1px solid currentColor;
+  border-radius: var(--r-ctl, 0);
+}
+.dl-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  min-height: 36px;
+  padding: 0 14px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dl-link + .dl-link {
+  border-left: 1px solid currentColor;
+}
+.dl-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dl-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .dl-link {
+    min-width: 72px;
+    min-height: 44px;
+  }
+}

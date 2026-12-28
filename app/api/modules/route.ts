@@ -13,6 +13,7 @@ import { accountModules } from "../../../db/schema";
 import { TEAM_DEFAULT_ON, TEAM_MODULE, TEAM_WHY } from "../../../lib/team/module";
 import { requireRole } from "../../../lib/auth/roles";
 import { LEX_ACTS_DEFAULT_ON, LEX_ACTS_MODULE } from "../../../lib/assistant/on-word";
+import { LEX_SHOWS_DEFAULT_ON, LEX_SHOWS_MODULE } from "../../../lib/assistant/show";
 
 /**
  * The Phase 2+ modules an owner can opt into ahead of time, and P5-18's
@@ -27,6 +28,8 @@ export const SELECTABLE_MODULES = [
   TEAM_MODULE,
   // TASKS-LEX LX-O1 (the owner, 2026-11-29): "Lex acts on my word", on by default.
   LEX_ACTS_MODULE,
+  // TASKS-TEDI 126 (the owner, 2026-12-28): "Show me before anything is sent", on by default.
+  LEX_SHOWS_MODULE,
 ] as const;
 
 type SelectableModule = (typeof SELECTABLE_MODULES)[number];
@@ -40,6 +43,7 @@ const DEFAULT_ON: Record<SelectableModule, boolean> = {
   finance: true,
   [TEAM_MODULE]: TEAM_DEFAULT_ON,
   [LEX_ACTS_MODULE]: LEX_ACTS_DEFAULT_ON,
+  [LEX_SHOWS_MODULE]: LEX_SHOWS_DEFAULT_ON,
 };
 
 /** The line beside a switch whose meaning isn't "for when I start acting". */

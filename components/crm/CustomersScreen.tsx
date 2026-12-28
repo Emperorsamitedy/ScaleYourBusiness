@@ -29,6 +29,8 @@ import { ToolIntro } from "../grow/ToolIntro";
 import { moneyExact, num } from "../sheet/num";
 import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { TabPanel, Tabs } from "../ui/Tabs";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { dayMonth, dayMonthYear } from "../../lib/i18n/format";
@@ -44,6 +46,7 @@ import {
   filterContacts,
   lifecycleWord,
   maskEmail,
+  openContact,
 } from "./customers-view";
 import { Logo } from "../brand/Mark";
 
@@ -186,6 +189,9 @@ function lastOrder(iso: string | null, locale: AppLocale): string {
 /** The screen's parts: the list and the open record, the segments, the import. */
 type CuTab = "list" | "segments" | "import";
 
+/** The open customer's heading: where a link to one customer lands. */
+const RECORD_NAME = "cu-record-name";
+
 export function CustomersScreen() {
   const { tr, locale } = useTr("customers");
   const common = useTr("common").tr;
@@ -223,7 +229,11 @@ export function CustomersScreen() {
       showEvidence: null,
       query: cur.phase === "ready" ? cur.query : "",
       filter: cur.phase === "ready" ? cur.filter : "all",
-      open: cur.phase === "ready" && j.contacts.some((c) => c.id === cur.open) ? cur.open : null,
+      open: openContact(
+        j.contacts,
+        // A customer opened in a tab of its own is named in the address.
+        cur.phase === "ready" ? cur.open : askedOpen(window.location.search, "contact"),
+      ),
       confirmErase: null,
       shown: cur.phase === "ready" ? cur.shown : FIRST,
     }));
@@ -404,15 +414,15 @@ export function CustomersScreen() {
                         <tr key={c.id} className={open?.id === c.id ? "on" : undefined}>
                           <th scope="row">
                             {/* The name is the row's control, and it covers the whole row. */}
-                            <button
-                              type="button"
+                            <InPlaceLink
                               className="cu-pick"
-                              aria-pressed={open?.id === c.id}
+                              href={openAt("/customers", { contact: c.id, focus: RECORD_NAME })}
+                              aria-current={open?.id === c.id ? "true" : undefined}
                               aria-label={tr("list.openWho", { name: who(c) })}
-                              onClick={() => pick(c.id)}
+                              onOpen={() => pick(c.id)}
                             >
                               <span className="cu-name">{who(c)}</span>
-                            </button>
+                            </InPlaceLink>
                             {c.name && <span className="src cu-sub">{maskEmail(c.email, tr)}</span>}
                           </th>
                           <td className="num" data-label={tr("list.purchases")}>
@@ -467,11 +477,11 @@ export function CustomersScreen() {
             <section
               className="cs cu-record"
               ref={recordRef}
-              aria-labelledby="cu-record-name"
+              aria-labelledby={RECORD_NAME}
               aria-live="polite"
             >
               <header className="cu-rec-head">
-                <h2 className="cs-title" id="cu-record-name">
+                <h2 className="cs-title" id={RECORD_NAME}>
                   {open.name ?? tr("record.noName")}
                 </h2>
                 <p className="cu-rec-sub">

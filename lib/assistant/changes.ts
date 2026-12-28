@@ -12,6 +12,12 @@
 //   link_only  the change needs the owner's own hands (a login, the
 //              explicit settings path) — the deep link and what is set now
 //
+// A row whose kind starts "do." is an action, not a change: it is kept,
+// pressed and undone in ./showing, which also takes the press on the rows
+// here when it says what was on screen (specs/lex-shows-v1.md, 2026-12-28).
+// That one press confirms, approves and publishes; the click below alone
+// still only queues what a proposal row holds.
+//
 // confirmChange() is the click. It claims the row once (a double click
 // changes nothing), refuses if what the change was drafted against has
 // moved since (stale — the owner sees the new value, nothing is
@@ -298,9 +304,11 @@ function prepared(
   },
 ): Prepared {
   const how =
-    entry.prepare === "proposal"
-      ? `I've drafted it below: “${entry.confirm}” sends it to your approval queue, and nothing happens until you approve it there.`
-      : `I've drafted the change below. Nothing changes until you press “${entry.confirm}”.`;
+    entry.kind === "knowledge_answer"
+      ? "I've drafted it below. Customers don't see it before your yes."
+      : entry.prepare === "proposal"
+        ? "I've drafted it below. Nothing changes on your calendar before your yes."
+        : `I've drafted the change below. Nothing changes until you press “${entry.confirm}”.`;
   return {
     status: "prepared",
     reply: [
@@ -1701,16 +1709,17 @@ export async function confirmChange(args: {
       )
       .returning();
     if (!claimed) return null;
-    const settle = async (result_text: string) => {
+    // "refused" beside the words tells a refusal (the watch) from a value that moved.
+    const settle = async (result_text: string, result_ref: string | null = null) => {
       const [stale] = await tx
         .update(assistantChanges)
-        .set({ status: "stale", result_text })
+        .set({ status: "stale", result_text, result_ref })
         .where(eq(assistantChanges.id, row.id))
         .returning();
       return { row: stale as AssistantChangeRow, validate: [] as string[] };
     };
     const refusal = handler.refuse ? await handler.refuse(ctx, row) : null;
-    if (refusal !== null) return settle(refusal);
+    if (refusal !== null) return settle(refusal, "refused");
     if (handler.basisNow && row.basis !== null) {
       const live = await handler.basisNow(ctx, row);
       if (live.basis !== row.basis) {

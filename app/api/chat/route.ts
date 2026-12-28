@@ -2,10 +2,15 @@
 //
 //   GET  /api/chat                          the thread, oldest first, with
 //                                           each reply's change card; a
-//                                           payment's words for its owner only
+//                                           payment's words for its owner only,
+//                                           and what Lex has shown (`showing`)
 //   POST /api/chat { text }                 one owner message, handled end to end
-//   POST /api/chat { action: "confirm",     the owner's click on a drafted
-//                    change_id }            change — the only write a click makes
+//   POST /api/chat { action: "confirm",     the owner's press on what is drafted.
+//                    change_id, seen }      `seen` is the stamp of what was on
+//                                           screen: only that is carried out,
+//                                           once (lib/assistant/showing)
+//   POST /api/chat { action: "undo",        puts back what the engine kept the
+//                    change_id }            undo of, and nothing else
 //
 // The channel is grounded in ONE profile (the intake cookie's). A message
 // can only ever DRAFT a change or produce a proposal; the click writes
@@ -16,8 +21,11 @@ import { logSafeError } from "../../../lib/core/log-safe";
 import { isMissingEnvError } from "../../../lib/env";
 import { resolveAccess } from "../../../lib/auth/access";
 import { type NextRequest, NextResponse } from "next/server";
-import { ChangeError, confirmChange, listChanges } from "../../../lib/assistant/changes";
-import { cardView } from "../../../lib/assistant/view";
+import { ChangeError, listChanges } from "../../../lib/assistant/changes";
+import { assistantNameOf } from "../../../lib/assistant/name-store";
+import type { Reader } from "../../../lib/assistant/showing";
+import { pressShown, undoShown, viewsOf } from "../../../lib/assistant/showing";
+import { cardRows, cardView } from "../../../lib/assistant/view";
 import { ChatError, postMessage, readThread } from "../../../lib/chat/service";
 import { threadFor } from "../../../lib/chat/readable";
 import { refusalFor, requireRole, roleOf } from "../../../lib/auth/roles";
@@ -28,11 +36,18 @@ export async function GET(): Promise<NextResponse> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
   const access = await resolveAccess();
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
-  const [turns, changes, locale] = await Promise.all([
+  const [turns, changes, locale, assistant] = await Promise.all([
     readThread(access.profile_id),
     listChanges(access.profile_id),
     requestLocale(),
+    assistantNameOf(access.profile_id),
   ]);
+  const showing = await viewsOf(changes, {
+    role: roleOf(access),
+    userId: access.session?.user_id ?? null,
+    locale,
+    assistant,
+  });
   const notTheirs = refusalFor("payments.read", trFor(locale, "roleWords"));
   return NextResponse.json({
     turns: threadFor(turns, roleOf(access), notTheirs).map((t) => ({
@@ -42,7 +57,8 @@ export async function GET(): Promise<NextResponse> {
       at: t.at,
       intent: t.intent,
     })),
-    changes: changes.map(cardView),
+    changes: cardRows(changes).map(cardView),
+    showing,
   });
 }
 
@@ -56,30 +72,39 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       text?: unknown;
       action?: unknown;
       change_id?: unknown;
+      seen?: unknown;
       path?: unknown;
     };
-    if (body.action === "confirm") {
+    if (body.action === "confirm" || body.action === "undo") {
       if (typeof body.change_id !== "string") {
         return NextResponse.json({ error: "change_id is required" }, { status: 422 });
       }
-      const row = await confirmChange({
+      const who: Reader = {
+        // The drafted change asks for its own screen's role too (lib/assistant/showing pressRoles).
+        role: roleOf(access),
+        userId: access.session?.user_id ?? null,
+        locale: await requestLocale(),
+        assistant: await assistantNameOf(access.profile_id),
+      };
+      const which = {
         profileId: access.profile_id,
         accountId: access.account_id,
         changeId: body.change_id,
-        signedIn: access.session !== null,
-        // The drafted change asks for its own screen's role too (lib/assistant/catalogue).
-        role: roleOf(access),
-        userId: access.session?.user_id ?? null,
-      });
+        who,
+      };
+      const { view, change } =
+        body.action === "undo"
+          ? await undoShown(which)
+          : await pressShown({ ...which, seen: body.seen });
       console.log(
         JSON.stringify({
-          event: "assistant_change_confirmed",
+          event: body.action === "undo" ? "assistant_change_undone" : "assistant_change_confirmed",
           account_id: access.account_id,
-          kind: row.kind,
-          status: row.status,
+          kind: view.subject,
+          state: view.state,
         }),
       );
-      return NextResponse.json({ change: cardView(row) });
+      return NextResponse.json({ change: change ? cardView(change) : null, showing: [view] });
     }
     if (typeof body.text !== "string") {
       return NextResponse.json({ error: "text is required" }, { status: 422 });
@@ -108,6 +133,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         at: outcome.reply.at,
       },
       change: outcome.change ? cardView(outcome.change) : null,
+      showing: outcome.showing,
     });
   } catch (error) {
     if (error instanceof ChatError || error instanceof ChangeError) {

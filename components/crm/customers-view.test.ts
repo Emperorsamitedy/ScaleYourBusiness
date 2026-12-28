@@ -6,6 +6,7 @@ import {
   filterContacts,
   maskEmail,
   matchesQuery,
+  openContact,
 } from "./customers-view";
 
 describe("customersHeadline", () => {
@@ -54,6 +55,13 @@ describe("search and filter", () => {
     expect(matchesQuery(people[0]!, "HOF")).toBe(true);
     expect(matchesQuery(people[1]!, "walk")).toBe(true);
     expect(matchesQuery(people[1]!, "lena")).toBe(false);
+  });
+
+  it("opens the customer an address names only while they are on the list", () => {
+    const list = [{ id: "a" }, { id: "b" }];
+    expect(openContact(list, "b")).toBe("b");
+    expect(openContact(list, "gone")).toBeNull();
+    expect(openContact(list, null)).toBeNull();
   });
 
   it("filters by lifecycle and query together", () => {

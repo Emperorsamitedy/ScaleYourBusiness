@@ -593,7 +593,7 @@ Recommendations carry two actions — "Look into this" and "Not for us". Declini
 
 The shared view at `/shared/<token>` is the same report body, read only. Its masthead has the business, platform and currency, plus "Shared report · read only". There is no rail, no sub-nav and no link on the wordmark. The recommendations show without the owner's answers or the answer buttons. "Answer now" and "See every weekday" are left out. The footer says it is a shared snapshot, when it was made, and from which report. A dead link of any kind gets one plain sheet: "This link is no longer active."
 
-**Accountant export (idea 49, 2026-10-26).** On `/profile`, the page head's aside holds two plain links: "Money facts, CSV" and "Earlier figures, CSV". They are file downloads, not screens. (The "For your accountant" caption over them was decluttered 2026-11-09 on the owner's instruction.)
+**Accountant export (idea 49, 2026-10-26).** On `/profile`, the page head's aside held two plain links, "Money facts, CSV" and "Earlier figures, CSV". Since TASKS-TEDI 129 (2026-12-28) they stand beside "All facts", each as Excel or PDF with the ScaleX brand: "Money figures" and "Earlier figures". They are file downloads, not screens. (The "For your accountant" caption over them was decluttered 2026-11-09 on the owner's instruction.)
 
 ### 7.0 The journey: from the front page to Home (owner, 2026-11-28)
 

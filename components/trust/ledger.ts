@@ -1,5 +1,5 @@
-// The history ledger's rows — pure, so the screen and its CSV export read
-// the same lines (the owner's History design, 2026-10-17).
+// The history ledger's rows — pure, so the screen and the file it gives
+// (lib/trust/history-download.ts) read the same lines (the owner's History design, 2026-10-17).
 //
 // Every line is a dated thing that happened, taken from the record: a
 // proposal raised, the owner's decision, an execution, the measured
@@ -16,7 +16,6 @@
 // sentence and a decline's reason are stored as they were written and
 // print as they are (rule 4).
 
-import { csvCell } from "../../lib/core/csv";
 import { intlMoney, intlNumber, dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -34,7 +33,9 @@ const LW = (): LedgerWords => ({ tr: englishTr("ledgerWords"), locale: "en" });
 export type LedgerKind =
   "proposed" | "withheld" | "approved" | "declined" | "expired" | "ran" | "measured" | "superseded";
 
-export type LedgerFilter = "everything" | "decisions" | "ran" | "measured" | "facts";
+/** The tabs, in the order the screen shows them. */
+export const LEDGER_FILTERS = ["everything", "decisions", "ran", "measured", "facts"] as const;
+export type LedgerFilter = (typeof LEDGER_FILTERS)[number];
 
 export type Verdict = "helped" | "did_nothing" | "backfired" | "too_early" | "unmeasured";
 
@@ -89,7 +90,7 @@ export interface LedgerRow {
   tone: "ok" | "drift" | "alarm" | "low" | null;
   /**
    * Said plainly (2026-11-28): the parts the screen words itself, beside the
-   * note and detail the CSV keeps as they were. The verdict and its signed
+   * note and detail the file keeps as they were. The verdict and its signed
    * percentage on a measured line; a decline's reason or a limit's rule as
    * written; a proposal still waiting for the owner; when an approved one runs.
    */
@@ -451,7 +452,7 @@ export interface LedgerItem {
 }
 
 /**
- * Pure, for the screen only (the CSV keeps every row): within one day's rows,
+ * Pure, for the screen only (the file keeps every row): within one day's rows,
  * newest first, measured lines that read the same way at the same moment, and
  * figures updated by the same source in the same minute, become one item.
  * Suggestions and decisions are never merged: each one's title matters.
@@ -474,33 +475,4 @@ export function groupRows(rows: readonly LedgerRow[]): LedgerItem[] {
     else items.push({ key: r.key, kind: r.kind, rows: [r] });
   }
   return items;
-}
-
-/** The CSV's columns, as exports.history in messages/<locale>.json names them. */
-export const CSV_COLUMNS = ["when", "kind", "entry", "reference", "detail", "by", "note"] as const;
-
-/**
- * The visible rows as CSV — what the owner sees, nothing more. L-6: the
- * header in the reader's language (`heading`, exports.history); the times
- * stay ISO 8601 and the kind its code, so the file stays machine-readable.
- */
-export function toCsv(
-  rows: readonly LedgerRow[],
-  heading: (column: (typeof CSV_COLUMNS)[number]) => string = (c) => c,
-): string {
-  const head = CSV_COLUMNS.map((c) => csvCell(heading(c)));
-  const lines = rows.map((r) =>
-    [
-      r.timed ? new Date(r.at).toISOString() : new Date(r.at).toISOString().slice(0, 10),
-      r.kind,
-      r.title,
-      r.ref,
-      r.detail ?? "",
-      r.actor,
-      r.note,
-    ]
-      .map(csvCell)
-      .join(","),
-  );
-  return [head.join(","), ...lines].join("\r\n");
 }

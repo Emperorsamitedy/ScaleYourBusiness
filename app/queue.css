@@ -235,6 +235,7 @@
   color: var(--desk-ink);
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .q-item-btn:hover .q-item-title {

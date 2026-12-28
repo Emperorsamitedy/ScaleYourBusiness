@@ -445,6 +445,24 @@ describe("a standing rule and a goal", () => {
 });
 
 describe("settings and the stop", () => {
+  it("a change made on the owner's words says it is done, not that it waits for a press", async () => {
+    const s = await fresh();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Change our reply time to 4 hours",
+      { intentLlm: noModel, lexActsOn: async () => true },
+      "owner",
+      "en",
+      null,
+      crypto.randomUUID(),
+    );
+    expect(out.change?.status).toBe("applied");
+    expect(out.reply.text).toBe("Done. Before: no reply time set.");
+    const [kept] = await db.select().from(utterances).where(eq(utterances.id, out.reply.id));
+    expect(kept?.text).toBe(out.reply.text);
+  });
+
   it("the reply time needs a signed-in owner, as the Support page does, then sets one setting", async () => {
     const s = await fresh();
     const out = await postMessage(s.profile_id, s.account_id, "Change our reply time to 4 hours", {

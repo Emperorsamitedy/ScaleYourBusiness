@@ -44,7 +44,7 @@
       "help_text": "Azt válassza, ami ma igaz, ne azt, amit remél. A „Stabil” azt jelenti, hogy nagyjából minden úgy megy, mint eddig, az „Újjáépítés alatt” pedig azt, hogy egy nehéz időszak után átalakítja a vállalkozás működését. Ha még nem nyitott meg, az első kettő közül válasszon."
     },
     "1.5b": {
-      "prompt": "Mikor kezdte meg működését a vállalkozás?",
+      "prompt": "Mikor indult a vállalkozás?",
       "help_text": "Az a hónap, amikor az első ügyfeleit kiszolgálta, vagy az első rendelést felvette, nem az, amikor a vállalkozást bejegyezték. Elég nagyjából, például 2019. március."
     },
     "1.5c": {

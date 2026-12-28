@@ -8,6 +8,7 @@ import { basisOf } from "../../components/report/basis";
 import { displaySourceKind } from "../connectors/measured";
 import { enumCode } from "../core/enum-value";
 import type { Field } from "../core/field";
+import { nameHref, numbered } from "../intake/unnamed-row";
 import type { SnapshotView } from "../profile/snapshot";
 import type { Asks, CountFact, MoneyFact, PriceItemRaw, PricingInputs } from "./pricing";
 import { PRICING } from "./pricing";
@@ -77,20 +78,22 @@ function countFact(f: Field<unknown> | undefined, w: SimText): CountFact | null 
 /** Pure: the priced items from a profile snapshot — one per offer that isn't discontinued. */
 export function offerItems(view: SnapshotView, w: SimText = englishSimText()): PriceItemRaw[] {
   const out: PriceItemRaw[] = [];
+  let nameless = 0;
   for (const e of view.entities.filter((x) => x.spine === "offers")) {
     const fact = (k: string) => view.facts.get(`offers.${e.id}.${k}`);
     if (enumCode(fact("lifecycle")?.value) === "discontinued") continue;
     const nameValue = fact("name")?.value;
-    const name =
-      typeof nameValue === "string" && nameValue.trim() !== ""
-        ? nameValue
-        : section(w, "items")("unnamed");
+    const named = typeof nameValue === "string" && nameValue.trim() !== "";
+    if (!named) nameless += 1;
+    // Two of them never read the same: each after the first says its number.
+    const name = named ? nameValue : numbered(section(w, "items")("unnamed"), nameless, nameless);
     const price = moneyFact(fact("price"), w);
     const cost = moneyFact(fact("cost_to_deliver"), w);
     out.push({
       key: `offer:${e.id}`,
       kind: "offer",
       name,
+      ...(named ? {} : { name_href: nameHref(`offers.${e.id}`) }),
       currency: price?.currency ?? cost?.currency ?? "",
       price,
       unit_cost: cost,

@@ -18,6 +18,7 @@
 // one in history, and derivations read the current one, so a correction
 // takes effect on the next derivation without re-reading the provider.
 
+import { UNNAMED_CHANNEL, UNNAMED_PRODUCT } from "../intake/unnamed-row";
 import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, channels, offers } from "../../db/schema";
@@ -293,7 +294,7 @@ async function entityRows(
       const name = await readCurrentField<unknown>(profileId, `offers.${id}.name`);
       rows.push({
         entity_id: id,
-        name: typeof name?.value === "string" && name.value !== "" ? name.value : "Unnamed offer",
+        name: typeof name?.value === "string" && name.value !== "" ? name.value : UNNAMED_PRODUCT,
         mapped,
         no_match,
       });
@@ -306,7 +307,7 @@ async function entityRows(
       const name =
         [ownWordsIn(saidType) ?? words(type), ownWordsIn(saidPlatform) ?? words(platform)]
           .filter((w): w is string => w !== null)
-          .join(" · ") || "Channel";
+          .join(" · ") || UNNAMED_CHANNEL;
       rows.push({ entity_id: id, name, type, platform, mapped, no_match });
     }
   }

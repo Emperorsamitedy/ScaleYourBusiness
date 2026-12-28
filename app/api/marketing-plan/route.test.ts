@@ -143,7 +143,13 @@ async function post(body: unknown) {
   };
 }
 const logged = async (profileId: string) =>
-  (await db.select().from(decisionLog).where(eq(decisionLog.profile_id, profileId)))
+  (
+    await db
+      .select()
+      .from(decisionLog)
+      .where(eq(decisionLog.profile_id, profileId))
+      .orderBy(decisionLog.at)
+  )
     .filter((d) => d.kind.startsWith("marketing_plan"))
     .map((d) => [d.kind, d.user_id]);
 

@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from "react";
 import type { DerivedPiece, KitFactKey, PageKit } from "../../lib/pages/kit";
 import type { GoogleKit, PlaceFactKey, SocialKit } from "../../lib/pages/places";
 import { TIKTOK_LIMITS, X_LIMITS } from "../../lib/pages/places";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { useCn } from "./useCn";
 import { storedDay } from "./words";
 
@@ -445,16 +446,15 @@ export function PageSetupSection({
     return (
       <p className="cn-setup-line">
         {title}{" "}
-        <Link
+        <InPlaceLink
           href="/connections?guide=page"
-          onClick={(e) => {
-            e.preventDefault();
+          onOpen={() => {
             pressed.current = true;
             setOpen(true);
           }}
         >
           {t("show")}
-        </Link>
+        </InPlaceLink>
       </p>
     );
   }

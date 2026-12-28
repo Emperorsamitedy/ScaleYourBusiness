@@ -85,6 +85,7 @@ import { ChangeList } from "./ChangeList";
 import { WaitingParts, useWaiting } from "./WaitingParts";
 import { inWaitingParts } from "./waiting-model";
 import { Fold } from "../sheet/Fold";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { Logo } from "../brand/Mark";
 import { rollbackThresholdMs } from "../../lib/site/health-rule";
 import { basisCounts, valueScaleTop, wordChange } from "./chart-model";
@@ -340,7 +341,7 @@ export function QueueScreen() {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [bulkSchedule, setBulkSchedule] = useState<ScheduleKey | "">("");
 
-  const itemRefs = useRef(new Map<string, HTMLButtonElement>());
+  const itemRefs = useRef(new Map<string, HTMLAnchorElement>());
   const emptyRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -1536,16 +1537,16 @@ export function QueueScreen() {
                         }
                       />
                     )}
-                    <button
-                      type="button"
+                    <InPlaceLink
                       className="q-item-btn"
+                      href={`/proposals/${p.id}`}
                       ref={(el) => {
                         if (el) itemRefs.current.set(p.id, el);
                         else itemRefs.current.delete(p.id);
                       }}
                       aria-current={on ? "true" : undefined}
                       tabIndex={current === p.id ? 0 : -1}
-                      onClick={() => {
+                      onOpen={() => {
                         setCurrentId(p.id);
                         if (bulk) setBulk(false);
                       }}
@@ -1575,7 +1576,7 @@ export function QueueScreen() {
                           }
                         />
                       )}
-                    </button>
+                    </InPlaceLink>
                   </li>
                 );
               })}

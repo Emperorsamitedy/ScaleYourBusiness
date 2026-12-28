@@ -14,6 +14,7 @@
 
 import { useEffect, useState } from "react";
 import type { RecordFact } from "@/lib/intake/types";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { tapeEntries } from "./record";
 import { useIntakeWords } from "./words";
 
@@ -42,17 +43,19 @@ export function Tape({
       <ol className="ix-tape-line" tabIndex={0}>
         {entries.map((e) => (
           <li key={e.id}>
-            <button
-              type="button"
+            <InPlaceLink
               className="ix-tape-fact"
               data-fact={e.key}
-              aria-pressed={open === e.key}
-              disabled={busy}
-              onClick={() => onOpen(e.key)}
+              href={`/intake?change=${encodeURIComponent(e.key)}`}
+              aria-current={open === e.key ? "true" : undefined}
+              aria-disabled={busy || undefined}
+              onOpen={() => {
+                if (!busy) onOpen(e.key);
+              }}
             >
               <span className="fig">{e.stamp}</span> {e.label} <b>{e.value}</b> · {e.source}
               <span className="sr-only">, {tr(e.opens ? "record.srChange" : "record.srOpen")}</span>
-            </button>
+            </InPlaceLink>
           </li>
         ))}
       </ol>

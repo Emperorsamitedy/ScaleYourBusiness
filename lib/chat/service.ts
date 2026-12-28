@@ -42,7 +42,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
 import { QuotaError, assertWithinQuota } from "../billing/usage";
-import { diagnosisReports, proposals, utterances } from "../../db/schema";
+import { assistantChanges, diagnosisReports, proposals, utterances } from "../../db/schema";
 import type { AssistantChangeRow, ChangeSeams } from "../assistant/changes";
 import {
   confirmChange,
@@ -87,12 +87,18 @@ import type { ActionEntry } from "../assistant/actions";
 import { recogniseAction } from "../assistant/actions";
 import { readReach } from "../assistant/reach";
 import type { ActionRunners, Say } from "../assistant/run-action";
+import type { ShowingView } from "../assistant/show";
+import { SHOW_RULES, mustWaitForPress } from "../assistant/show";
+import type { ShowSeams, Shown } from "../assistant/showing";
+import { keepShown, readyToShow, routedNow, viewsOf } from "../assistant/showing";
 import { maskIbansIn } from "../assistant/sentence-parse";
 import { LONGER_LINE, questionBefore, saysLonger } from "./longer";
 import { LIVE_ACTION_RUNNERS } from "../assistant/run-action";
 import type { ApprovedOnWord } from "../assistant/on-word";
-import { approveOnWord, lexActsOn, mayApproveOnWord } from "../assistant/on-word";
+import { approveOnWord, lexActsOn, lexShowsOn, mayApproveOnWord } from "../assistant/on-word";
 import { sessionDRealWritesOn } from "../env";
+import { logSafeError } from "../core/log-safe";
+import type { ProposalRow } from "../proposals/service";
 import { trFor } from "../i18n/server-tr";
 
 export const INTENT_MODEL = "claude-haiku-5-5";
@@ -319,6 +325,12 @@ export interface ChatSeams extends ChangeSeams {
   lexActsOn?: (accountId: string) => Promise<boolean>;
   /** TASKS-LEX LX-O1: the approval on the word (tests pass a fake). */
   approveOnWord?: typeof approveOnWord;
+  /** TASKS-TEDI 126: the "Show me before anything is sent" switch (tests pass a fake). */
+  lexShowsOn?: (accountId: string) => Promise<boolean>;
+  /** TASKS-TEDI 126: whether approving this one changes something outside (tests pass a fake). */
+  routed?: (proposal: ProposalRow) => Promise<boolean | null>;
+  /** TASKS-TEDI 126: where what is shown is kept (tests pass a fake). */
+  show?: ShowSeams;
 }
 
 export interface ChatOutcome {
@@ -328,6 +340,8 @@ export interface ChatOutcome {
   proposal_id: string | null;
   /** Feature 33: the drafted change, question or link the reply carries. */
   change: AssistantChangeRow | null;
+  /** TASKS-TEDI 126: what this message made for the page to show, waiting or done. */
+  showing: ShowingView[];
 }
 
 /** I-52c: the reply to a message asking for something the asker's role can't do. */
@@ -489,7 +503,7 @@ export async function postMessage(
     const action = entryFor(change.kind).role_action;
     if (!roleAllows(role, action)) {
       const reply = await say(profileId, notYours(action), 0);
-      return { owner: ownerRow, reply, intent, proposal_id: null, change: null };
+      return { owner: ownerRow, reply, intent, proposal_id: null, change: null, showing: [] };
     }
     if (answered !== null) await supersede(answered);
     const outcome = await handleChange(profileId, accountId, trimmed, ownerRow, change, seams);
@@ -499,11 +513,23 @@ export async function postMessage(
     // A proposal row (a post's day or title, a customer-assistant answer) is
     // queued and approved on the word too (2026-12-01, "make it do all
     // those"), and an answer is published as Support's Publish does.
+    // TASKS-TEDI 126 (2026-12-28): an answer leaves ScaleX, customers read it,
+    // so it waits for the press while "Show me before anything is sent" is on.
     const word = await onWordFor(accountId, userId, role, seams);
     const prepare = entryFor(change.kind).prepare;
-    if (word.onWord && outcome.change.status === "prepared" && prepare !== "link") {
+    const waits = mustWaitForPress({
+      subject: change.kind,
+      routed: null,
+      acts_on_word: word.onWord,
+      show_first: word.showFirst,
+    });
+    const showing = async (row: AssistantChangeRow): Promise<ShowingView[]> =>
+      word.showFirst === false
+        ? []
+        : shownTo([row], { profileId, accountId, role, userId, locale }, seams);
+    if (!waits && outcome.change.status === "prepared" && prepare !== "link") {
       try {
-        const done = await confirmChange({
+        let done = await confirmChange({
           profileId,
           accountId,
           changeId: outcome.change.id,
@@ -513,19 +539,50 @@ export async function postMessage(
         });
         const ref = /^proposal:(.+)$/.exec(done.result_ref ?? "")?.[1];
         if (prepare === "proposal" && ref && word.userId !== null) {
-          await approveQueuedOnWord(profileId, ref, word.userId, ownerRow.id, role, seams);
+          const yes = await approveQueuedOnWord(
+            profileId,
+            ref,
+            word.userId,
+            ownerRow.id,
+            role,
+            seams,
+          );
+          // The card said it waits in the queue; it was approved by the same sentence.
+          if (yes) {
+            await db
+              .update(assistantChanges)
+              .set({ result_text: APPROVED_ON_WORD })
+              .where(eq(assistantChanges.id, done.id));
+            done = { ...done, result_text: APPROVED_ON_WORD };
+          }
         }
-        return { owner: ownerRow, ...outcome, change: done, intent, proposal_id: null };
+        // The draft's sentence ("nothing changes until you press") isn't true of a made one.
+        const reply = await saidDone(outcome.reply, done);
+        return {
+          owner: ownerRow,
+          ...outcome,
+          reply,
+          change: done,
+          intent,
+          proposal_id: null,
+          showing: await showing(done),
+        };
       } catch {
         // Couldn't be made on the word (it moved since the draft): the card stays for a click.
       }
     }
-    return { owner: ownerRow, ...outcome, intent, proposal_id: null };
+    return {
+      owner: ownerRow,
+      ...outcome,
+      intent,
+      proposal_id: null,
+      showing: await showing(outcome.change),
+    };
   }
 
   if (intent === "request" && !roleAllows(role, "proposals.generate")) {
     const reply = await say(profileId, notYours("proposals.generate"), 0);
-    return { owner: ownerRow, reply, intent, proposal_id: null, change: null };
+    return { owner: ownerRow, reply, intent, proposal_id: null, change: null, showing: [] };
   }
 
   if (intent === "request") {
@@ -540,7 +597,7 @@ export async function postMessage(
       { ...word, utteranceId: ownerRow.id },
       role,
     );
-    return { owner: ownerRow, ...outcome, intent, change: null };
+    return { owner: ownerRow, ...outcome, intent, change: null, showing: [] };
   }
 
   if (intent === "tell" || intent === "correct") {
@@ -551,7 +608,7 @@ export async function postMessage(
         "your yes. The fact sheet shows every value with its source.",
       0,
     );
-    return { owner: ownerRow, reply, intent, proposal_id: null, change: null };
+    return { owner: ownerRow, reply, intent, proposal_id: null, change: null, showing: [] };
   }
 
   // ask + social → grounded answer.
@@ -587,7 +644,7 @@ export async function postMessage(
     answer.trim() === "" ? "I don't have an answer worth giving on that." : answer.trim(),
     costOf(answerCalls),
   );
-  return { owner: ownerRow, reply, intent, proposal_id: null, change: null };
+  return { owner: ownerRow, reply, intent, proposal_id: null, change: null, showing: [] };
 }
 
 /**
@@ -636,6 +693,8 @@ async function watchBlock(profileId: string): Promise<string | null> {
 interface OnWord {
   onWord: boolean;
   userId: string | null;
+  /** "Show me before anything is sent"; null when it couldn't be read, which waits. */
+  showFirst: boolean | null;
 }
 
 async function onWordFor(
@@ -650,7 +709,97 @@ async function onWordFor(
   } catch {
     on = false; // fails closed: unreadable switch, no approval on the word
   }
-  return { onWord: mayApproveOnWord({ on, userId, role }), userId };
+  let showFirst: boolean | null;
+  try {
+    showFirst = await (seams.lexShowsOn ?? lexShowsOn)(accountId);
+  } catch {
+    showFirst = null; // fails closed: what leaves ScaleX waits for the press
+  }
+  return { onWord: mayApproveOnWord({ on, userId, role }), userId, showFirst };
+}
+
+/** Who reads what is shown, and whose business it is. */
+interface ShownFor {
+  profileId: string;
+  accountId: string;
+  role: Role;
+  userId: string | null;
+  locale: AppLocale;
+}
+
+/** The rows as the page shows them. They are kept already, so a failed read never fails the message. */
+async function shownTo(
+  rows: readonly AssistantChangeRow[],
+  who: ShownFor,
+  seams: ChatSeams,
+): Promise<ShowingView[]> {
+  if (rows.length === 0) return [];
+  try {
+    const { role, userId, locale } = who;
+    const assistant = await assistantNameOf(who.profileId);
+    return await viewsOf(rows, { role, userId, locale, assistant }, seams.show);
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "lex_show_failed",
+        account_id: who.accountId,
+        ...logSafeError(error),
+      }),
+    );
+    return [];
+  }
+}
+
+const APPROVED_ON_WORD = "Approved on your word.";
+
+/** The reply beside a change made on the words: that it is made, and what it was before. */
+async function saidDone<T extends { id: string; text: string }>(
+  reply: T,
+  made: Pick<AssistantChangeRow, "status" | "current_text" | "result_text">,
+): Promise<T> {
+  const approved = made.status === "queued" && made.result_text === APPROVED_ON_WORD;
+  if (made.status !== "applied" && !approved) return reply;
+  const before = made.current_text?.trim();
+  const text = approved
+    ? APPROVED_ON_WORD
+    : before
+      ? `Done. Before: ${before.replace(/[.]+$/, "")}.`
+      : "Done.";
+  await db.update(utterances).set({ text }).where(eq(utterances.id, reply.id));
+  return { ...reply, text };
+}
+
+/** Keep what was drafted beside its reply. One that can't be kept is left to the queue's card. */
+async function keepAll(
+  items: readonly { shown: Shown; made?: { result_text: string } }[],
+  replyId: string,
+  who: ShownFor,
+  seams: ChatSeams,
+): Promise<{ showing: ShowingView[]; unkept: string[] }> {
+  const rows: AssistantChangeRow[] = [];
+  const unkept: string[] = [];
+  for (const { shown, made } of items) {
+    try {
+      rows.push(
+        await keepShown(
+          { ...shown, profileId: who.profileId, replyId, ...(made ? { made } : {}) },
+          seams.show,
+        ),
+      );
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          event: "lex_show_keep_failed",
+          account_id: who.accountId,
+          runner: shown.runner,
+          ...logSafeError(error),
+        }),
+      );
+      // Nothing was sent, and the proposal still waits in the queue.
+      if (!made && shown.payload.proposal_id) unkept.push(shown.payload.proposal_id);
+    }
+  }
+  return { showing: await shownTo(rows, who, seams), unkept };
 }
 
 /**
@@ -664,9 +813,9 @@ async function approveQueuedOnWord(
   utteranceId: string,
   role: Role,
   seams: ChatSeams,
-): Promise<void> {
+): Promise<boolean> {
   const [row] = await db.select().from(proposals).where(eq(proposals.id, proposalId));
-  if (!row || row.profile_id !== profileId) return;
+  if (!row || row.profile_id !== profileId) return false;
   const approved = await (seams.approveOnWord ?? approveOnWord)({
     profileId,
     userId,
@@ -679,6 +828,7 @@ async function approveQueuedOnWord(
     const { publishKnowledgeFromProposal } = await import("../crm/knowledge");
     await publishKnowledgeFromProposal(proposalId, { expectedProfileId: profileId });
   }
+  return approved.length > 0;
 }
 
 /** The sentence listing exactly what was approved on the owner's word (shown back, LX-O1). */
@@ -699,6 +849,12 @@ function approvedLines(approved: readonly ApprovedOnWord[]): string {
  * approveProposal, recorded, and listed back; the watch does not stop an
  * owner-asked action (LX-O6). Otherwise the first one is shown in place
  * for the yes (C10).
+ *
+ * TASKS-TEDI 126 (the owner, 2026-12-28): what leaves ScaleX isn't approved
+ * on the word any more while "Show me before anything is sent" is on. It is
+ * drafted, kept in a row beside the reply, and waits for the press
+ * (lib/assistant/showing). An email is written first, which takes the
+ * approval of the follow-up or campaign; the email itself is not approved.
  */
 async function handleAction(
   profileId: string,
@@ -709,7 +865,7 @@ async function handleAction(
   role: Role,
   locale: AppLocale,
   word: OnWord & { utteranceId: string },
-): Promise<{ reply: ChatTurn; proposal_id: string | null }> {
+): Promise<{ reply: ChatTurn; proposal_id: string | null; showing: ShowingView[] }> {
   const tr = trFor(locale, "chat", await assistantNameOf(profileId));
   const screen = trFor(locale, "nav", await assistantNameOf(profileId))(`item.${entry.nav}`);
   // The path in brackets is drawn as a button to the screen (lib/assistant/guide linksIn).
@@ -719,65 +875,162 @@ async function handleAction(
 
   if (entry.mode === "never") {
     const reply = await say(profileId, cite(tr(`lex.never.${entry.rule}`, { screen })), 0);
-    return { reply, proposal_id: null };
+    return { reply, proposal_id: null, showing: [] };
   }
   if (entry.role_action !== null && !roleAllows(role, entry.role_action)) {
-    return { reply: await say(profileId, notYours(entry.role_action), 0), proposal_id: null };
+    return {
+      reply: await say(profileId, notYours(entry.role_action), 0),
+      proposal_id: null,
+      showing: [],
+    };
   }
   if (entry.card) {
     // The card itself is drawn under the words (components/chat/ChatTurn).
     const reply = await say(profileId, `${tr(entry.card.says)} [${entry.card.path}]`, 0);
-    return { reply, proposal_id: null };
+    return { reply, proposal_id: null, showing: [] };
   }
   if (entry.mode === "screen") {
     return {
       reply: await say(profileId, cite(tr("lex.screen", { screen })), 0),
       proposal_id: null,
+      showing: [],
     };
   }
   if (!word.onWord) {
     const blocked = await watchBlock(profileId);
-    if (blocked !== null) return { reply: await say(profileId, blocked, 0), proposal_id: null };
+    if (blocked !== null)
+      return { reply: await say(profileId, blocked, 0), proposal_id: null, showing: [] };
   }
 
   const runners: ActionRunners = { ...LIVE_ACTION_RUNNERS, ...seams.actionRunners };
-  if (!entry.runner) throw new Error(`action ${entry.id} names no runner`);
-  const run = await runners[entry.runner]({
+  const { runner } = entry;
+  if (!runner) throw new Error(`action ${entry.id} names no runner`);
+  const run = await runners[runner]({
     profileId,
     accountId,
     text,
     role,
     userId: word.userId,
     onWord: word.onWord,
+    showFirst: word.showFirst !== false,
     locale,
     now: new Date(),
     ...(seams.limitLlm ? { limitLlm: seams.limitLlm } : {}),
   });
   if (run.ask) {
-    return { reply: await say(profileId, cite(said(run.ask)), 0), proposal_id: null };
+    return { reply: await say(profileId, cite(said(run.ask)), 0), proposal_id: null, showing: [] };
   }
   const shown = run.show ?? [];
   const notes = (run.notes ?? []).map(said);
-  if (run.created.length === 0 && run.blocked.length === 0) {
-    const lines = notes.length > 0 ? notes.join(" ") : tr("lex.nothing", { screen });
-    return { reply: await say(profileId, cite(lines) + quote(shown), 0), proposal_id: null };
+  const who: ShownFor = { profileId, accountId, role, userId: word.userId, locale };
+  const outside = () => (sessionDRealWritesOn() ? [] : [tr("lex.realWritesOff")]);
+
+  // A review reply has no proposal before the press: the words are kept, and posted by it.
+  if (run.reply) {
+    const kept = await readyToShow(
+      {
+        runner,
+        utteranceId: word.utteranceId,
+        profileId,
+        accountId,
+        proposal: null,
+        ...run.reply,
+      },
+      seams.show,
+    );
+    if (kept === null) {
+      const text = cite(tr("lex.shown.reviewOnScreen", { screen })) + quote(shown);
+      return { reply: await say(profileId, text, 0), proposal_id: null, showing: [] };
+    }
+    const lines = [tr("lex.shown.wait", { count: 1 }), ...outside()];
+    const reply = await say(profileId, cite(lines.join(" ")) + quote(shown), 0);
+    const { showing } = await keepAll([{ shown: kept }], reply.id, who, seams);
+    return { reply, proposal_id: null, showing };
   }
 
-  const approved =
-    word.onWord && word.userId !== null && run.created.length > 0
-      ? await (seams.approveOnWord ?? approveOnWord)({
+  if (run.created.length === 0 && run.blocked.length === 0) {
+    const lines = notes.length > 0 ? notes.join(" ") : tr("lex.nothing", { screen });
+    const reply = await say(profileId, cite(lines) + quote(shown), 0);
+    // A setting changed on the words: made already, and the page can show it.
+    const made = run.made && word.showFirst !== false ? run.made : null;
+    if (made === null) return { reply, proposal_id: null, showing: [] };
+    const payload = {
+      utterance_id: word.utteranceId,
+      leaves: false,
+      draft: { slot: made.slot, line: made.line, now: null, next: null, exact: null, pin: null },
+    };
+    const { showing } = await keepAll(
+      [{ shown: { runner, payload }, made: { result_text: lines } }],
+      reply.id,
+      who,
+      seams,
+    );
+    return { reply, proposal_id: null, showing };
+  }
+
+  // What the word carries out now, and what waits for the press.
+  const { userId } = word;
+  const go: ProposalRow[] = [];
+  const held: ProposalRow[] = [];
+  if (word.onWord && userId !== null) {
+    for (const p of run.created) {
+      const routed =
+        SHOW_RULES[runner].leaves === "when_routed"
+          ? await (seams.routed ?? routedNow)(p).catch(() => null)
+          : null;
+      const waits = mustWaitForPress({
+        subject: runner,
+        routed,
+        acts_on_word: word.onWord,
+        show_first: word.showFirst,
+      });
+      (waits ? held : go).push(p);
+    }
+  }
+  const approve = async (list: readonly ProposalRow[]): Promise<ApprovedOnWord[]> =>
+    userId === null || list.length === 0
+      ? []
+      : (seams.approveOnWord ?? approveOnWord)({
           profileId,
-          userId: word.userId,
+          userId,
           utteranceId: word.utteranceId,
           role,
-          proposals: run.created,
-        })
-      : [];
-  const waiting = run.created.filter((p) => !approved.some((a) => a.id === p.id));
+          proposals: list,
+        });
+  const approved = await approve(go);
   // The screen's second step (send the exact email, apply the change, send the
-  // order), only for what the owner's own word approved.
+  // order), only for what the owner's own word approved and the showing let go.
   const after =
     approved.length > 0 && run.after ? await run.after(approved.map((a) => a.id)) : null;
+
+  // An email can't be read before it is written, and only an approved
+  // follow-up or campaign may be written. Written, it stops: its own yes is
+  // the press, and without that yes nothing picks it up.
+  const written = held.length > 0 && run.draft ? await approve(held) : [];
+  const drafts = written.length > 0 && run.draft ? await run.draft(written.map((a) => a.id)) : null;
+  const ready: Shown[] = [];
+  for (const p of held) {
+    const email = drafts?.emails.find((e) => e.proposal_id === p.id);
+    if (run.draft && !email) continue;
+    const one = await readyToShow(
+      {
+        runner,
+        utteranceId: word.utteranceId,
+        profileId,
+        accountId,
+        proposal: p,
+        ...(email ? { subject: email.subject } : {}),
+      },
+      seams.show,
+    );
+    if (one) ready.push(one);
+  }
+  const isReady = (p: ProposalRow) => ready.some((x) => x.payload.proposal_id === p.id);
+  const done = [...approved, ...written];
+  // Neither approved nor shown: the queue's own card, as ever.
+  const waiting = run.created.filter((p) => !done.some((a) => a.id === p.id) && !isReady(p));
+  // An email approved to be written that couldn't be shown whole: read and sent on its screen.
+  const onScreen = held.filter((p) => written.some((a) => a.id === p.id) && !isReady(p));
 
   const parts: string[] = [];
   if (approved.length > 0) {
@@ -785,13 +1038,15 @@ async function handleAction(
       tr("lex.approvedOnWord", { count: approved.length, screen }) + approvedLines(approved),
     );
   }
+  if (ready.length > 0) parts.push(tr("lex.shown.wait", { count: ready.length }));
   if (waiting.length > 0) {
     parts.push(tr("lex.queued", { count: waiting.length, screen }), tr("lex.wait"));
   }
-  parts.push(...notes);
+  parts.push(...notes, ...(drafts?.notes ?? []).map(said));
+  if (onScreen.length > 0) parts.push(tr("lex.emailStep", { screen }));
   if (after) {
     parts.push(...after.notes.map(said));
-  } else if (run.created.length > 0) {
+  } else if (approved.length > 0 || waiting.length > 0) {
     parts.push(
       entry.carried_by === "owner"
         ? tr("lex.carriedOwner")
@@ -800,9 +1055,9 @@ async function handleAction(
           : tr("lex.carriedEngine"),
     );
     if (entry.email_step) parts.push(tr("lex.emailStep", { screen }));
-    if (entry.carried_by !== "owner" && !sessionDRealWritesOn()) {
-      parts.push(tr("lex.realWritesOff"));
-    }
+    if (entry.carried_by !== "owner") parts.push(...outside());
+  } else if (ready.length > 0 && entry.carried_by !== "owner") {
+    parts.push(...outside());
   }
   if (approved.length > 0) parts.push(tr("lex.stopHint"));
   if (run.blocked.length > 0) parts.push(tr("lex.held", { count: run.blocked.length }));
@@ -811,8 +1066,24 @@ async function handleAction(
     cite(parts.join(" ")) + quote([...shown, ...(after?.show ?? [])]),
     0,
   );
-  // A waiting one is shown in place for the yes; an approved one needs no card.
-  return { reply, proposal_id: waiting[0]?.id ?? null };
+
+  // Beside the reply: what waits for the press, and what was made inside ScaleX on the words.
+  const items: { shown: Shown; made?: { result_text: string } }[] = ready.map((x) => ({
+    shown: x,
+  }));
+  if (word.showFirst !== false) {
+    for (const p of go.filter((x) => approved.some((a) => a.id === x.id))) {
+      const one = await readyToShow(
+        { runner, utteranceId: word.utteranceId, profileId, accountId, proposal: p },
+        seams.show,
+      );
+      if (one) items.push({ shown: one, made: { result_text: "" } });
+    }
+  }
+  const { showing, unkept } = await keepAll(items, reply.id, who, seams);
+  // A waiting one with no row is shown in place for the yes; an approved one needs no card.
+  const card = waiting[0]?.id ?? unkept.find((id) => !done.some((a) => a.id === id)) ?? null;
+  return { reply, proposal_id: card, showing };
 }
 
 async function handleRequest(

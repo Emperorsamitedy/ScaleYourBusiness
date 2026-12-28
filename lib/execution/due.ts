@@ -358,6 +358,37 @@ async function accountOf(profileId: string): Promise<string> {
   return row?.account_id ?? "00000000-0000-0000-0000-000000000000";
 }
 
+/**
+ * What the runner would run for this proposal: its plan, the reason it can't
+ * be routed now, or null when no planner knows it. Reads only. Also asked by
+ * the assistant before anything is approved (lib/assistant/showing.ts), so
+ * "would this leave ScaleX" and "what leaves" have the one answer.
+ */
+export async function planFor(
+  proposal: ProposalRow,
+): Promise<{ plan: DispatchPlan } | { unroutable: string } | null> {
+  const prebound = preboundPlan(proposal);
+  if (prebound) return { plan: prebound };
+  if (isPublishProposal(proposal.action)) return publishPlan(proposal);
+  const plan =
+    campaignPlanFor(proposal) ??
+    purchaseOrderPlanFor(proposal) ??
+    poCancellationPlanFor(proposal) ??
+    followUpPlanFor(proposal) ??
+    googleReplyPlanFor(proposal) ??
+    hoursPlanFor(proposal) ??
+    presencePlanFor(proposal);
+  if (plan) return { plan };
+  const shop = shopPlanFor(proposal);
+  if (shop) return shop;
+  return isAdProposal(proposal) ? adsPlan(proposal) : null;
+}
+
+/** Whether anything outside ScaleX would change once it is approved. A site change has its own path. */
+export async function isRouted(proposal: ProposalRow): Promise<boolean> {
+  return proposal.module === "site" || (await planFor(proposal)) !== null;
+}
+
 async function runOne(
   proposal: ProposalRow,
   accountId: string,
@@ -377,35 +408,11 @@ async function runOne(
   }
 
   try {
-    let plan = preboundPlan(proposal);
-    if (!plan && isPublishProposal(proposal.action)) {
-      const routed = await publishPlan(proposal);
-      if ("unroutable" in routed) {
-        return { ...base, result: "unroutable", detail: `${routed.unroutable}: left approved` };
-      }
-      plan = routed.plan;
+    const found = await planFor(proposal);
+    if (found !== null && "unroutable" in found) {
+      return { ...base, result: "unroutable", detail: `${found.unroutable}: left approved` };
     }
-    if (!plan) plan = campaignPlanFor(proposal);
-    if (!plan) plan = purchaseOrderPlanFor(proposal);
-    if (!plan) plan = poCancellationPlanFor(proposal);
-    if (!plan) plan = followUpPlanFor(proposal);
-    if (!plan) plan = googleReplyPlanFor(proposal);
-    if (!plan) plan = hoursPlanFor(proposal);
-    if (!plan) plan = presencePlanFor(proposal);
-    if (!plan) {
-      const routed = shopPlanFor(proposal);
-      if (routed && "unroutable" in routed) {
-        return { ...base, result: "unroutable", detail: `${routed.unroutable}: left approved` };
-      }
-      if (routed) plan = routed.plan;
-    }
-    if (!plan && isAdProposal(proposal)) {
-      const routed = adsPlan(proposal);
-      if ("unroutable" in routed) {
-        return { ...base, result: "unroutable", detail: `${routed.unroutable}: left approved` };
-      }
-      plan = routed.plan;
-    }
+    const plan = found?.plan ?? null;
     if (plan && isPausableProvider(plan.provider)) {
       // P3-24b: nothing retries on a paused connection until the reconnect.
       const conn = await activeExecutionConnection(accountId, plan.provider);

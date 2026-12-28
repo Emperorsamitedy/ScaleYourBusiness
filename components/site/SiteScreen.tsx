@@ -36,6 +36,8 @@ import { PageHead, SheetCard } from "../sheet/PageHead";
 import { Retry } from "../sheet/Retry";
 import { ToolIntro } from "../grow/ToolIntro";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { SiteAuditSheet } from "./SiteAuditSheet";
@@ -98,6 +100,24 @@ export interface SiteAudit {
 
 type Tab =
   { kind: "change"; id: string } | { kind: "measured" } | { kind: "audit" } | { kind: "propose" };
+
+/** A tab's name in the address and in its button's id. */
+const tabKey = (tab: Tab): string => (tab.kind === "change" ? tab.id : tab.kind);
+
+/** /site with that tab open, landing on the tab. */
+export function tabHref(tab: Tab): string {
+  return openAt("/site", { tab: tabKey(tab), focus: `st-tab-${tabKey(tab)}` });
+}
+
+/** Pure: the tab an address names, while the screen has it; null otherwise. */
+export function tabAt(
+  asked: string | null,
+  has: { changes: readonly string[]; audit: boolean },
+): Tab | null {
+  if (asked === "measured" || asked === "propose") return { kind: asked };
+  if (asked === "audit") return has.audit ? { kind: "audit" } : null;
+  return asked !== null && has.changes.includes(asked) ? { kind: "change", id: asked } : null;
+}
 
 /** P5-13: the measured audit, read on the server by app/site/page.tsx. */
 export interface MeasuredAudit {
@@ -166,14 +186,14 @@ export function Glance({
   // Every tile that has something behind it opens it, wherever it is pressed
   // (.st-tile-go covers its tile); one with nothing read yet has no button.
   const go = (lab: string, tab: Tab, look = " quiet") => (
-    <button
-      type="button"
+    <InPlaceLink
       className={`prop-btn${look} st-tile-go`}
       aria-describedby={lab}
-      onClick={() => onOpen(tab)}
+      href={tabHref(tab)}
+      onOpen={() => onOpen(tab)}
     >
       {tr("glance.open")}
-    </button>
+    </InPlaceLink>
   );
   return (
     <section className="st-glance" aria-label={tr("glance.label")}>
@@ -448,7 +468,13 @@ export function SiteScreen({
   ];
   const missing = audit ? audit.notes.filter((n) => n.found_on === null).length : 0;
   const tab: Tab =
-    s.tab ?? (ordered[0] ? { kind: "change", id: ordered[0].id } : { kind: "measured" });
+    s.tab ??
+    // A tab opened beside this page is named in the address.
+    tabAt(askedOpen(window.location.search, "tab"), {
+      changes: ordered.map((p) => p.id),
+      audit: audit !== null,
+    }) ??
+    (ordered[0] ? { kind: "change", id: ordered[0].id } : { kind: "measured" });
   const current = tab.kind === "change" ? (ordered.find((p) => p.id === tab.id) ?? null) : null;
 
   const tabs: { key: string; label: string; tab: Tab }[] = [
@@ -541,6 +567,7 @@ export function SiteScreen({
             id={`st-tab-${t.key}`}
             aria-selected={isOn(t.tab)}
             aria-controls="st-panel"
+            data-lex-opens={t.tab.kind === "change" ? `proposal-${t.tab.id}` : undefined}
             className={`st-tab${isOn(t.tab) ? " on" : ""}`}
             onClick={() => setState({ ...s, tab: t.tab })}
           >
@@ -693,7 +720,11 @@ function ChangeSheet({
   const canApply = p.status === "approved" && !d.manual_instructions && !p.execution;
   const canUndo = p.execution?.status === "succeeded";
   return (
-    <section className="cs st-sheet" aria-labelledby={`st-title-${p.id}`}>
+    <section
+      className="cs st-sheet"
+      aria-labelledby={`st-title-${p.id}`}
+      data-lex={`proposal-${p.id}`}
+    >
       <header className="cs-head">
         <div>
           <p className="cs-label">

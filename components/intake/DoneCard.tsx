@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 import type { IntakeState } from "@/lib/intake/types";
 import { QUESTIONS_LEFT } from "@/lib/journey/stage";
 import { num } from "../sheet/num";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { KeepAccess } from "./KeepAccess";
 import { CLOSING_HREF, closingOf, completenessWord } from "./record";
 import { useIntakeWords } from "./words";
@@ -93,9 +94,9 @@ export function DoneCard({
           {acts.map((act, i) => {
             const look = i === 0 ? "act solid" : "act";
             return act === "questions" ? (
-              <button key={act} type="button" className={look} onClick={onAnswer}>
+              <InPlaceLink key={act} className={look} href="/intake?again=start" onOpen={onAnswer}>
                 {t("answer", { count: closing.count, kind: closing.kind })}
-              </button>
+              </InPlaceLink>
             ) : (
               <Link key={act} className={look} href={CLOSING_HREF[act]}>
                 {act === "home"

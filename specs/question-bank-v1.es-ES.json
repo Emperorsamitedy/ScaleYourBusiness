@@ -44,7 +44,7 @@
       "help_text": "Elija lo que es cierto hoy, no lo que espera que pase. «Estable» significa que va más o menos como antes, y «En reconstrucción», que está cambiando la forma en que funciona el negocio tras una mala época. Si aún no ha abierto, será una de las dos primeras opciones."
     },
     "1.5b": {
-      "prompt": "¿Cuándo empezó a operar el negocio?",
+      "prompt": "¿Cuándo empezó a funcionar el negocio?",
       "help_text": "El mes en que atendió a los primeros clientes o recibió los primeros pedidos, no la fecha en que registró el negocio. Vale un mes aproximado, por ejemplo marzo de 2019."
     },
     "1.5c": {

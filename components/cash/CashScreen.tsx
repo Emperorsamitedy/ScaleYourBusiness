@@ -42,6 +42,7 @@ import {
   regionName,
   weekHolidayLine,
 } from "../signals/holiday-words";
+import { DownloadButtons } from "../download/DownloadButtons";
 import { CashChart } from "../charts/CashChart";
 import { FigureList, takesPlace, useFigures, type FiguresRead } from "../graphs/Figures";
 import { shortAhead } from "../../lib/graphs/cash";
@@ -265,17 +266,20 @@ function Weeks({ f, outside }: { f: CashReady; outside: OutsideView | null }) {
         )
       }
       meta={
-        rows.length > FIRST_WEEKS ? (
-          <button
-            type="button"
-            className="cf-btn"
-            aria-expanded={all}
-            aria-controls="cf-weeks"
-            onClick={() => setAll((v) => !v)}
-          >
-            {all ? tr("weeks.showFewer") : tr("weeks.showAll", { count: rows.length })}
-          </button>
-        ) : undefined
+        <div className="cf-acts">
+          {rows.length > FIRST_WEEKS && (
+            <button
+              type="button"
+              className="cf-btn"
+              aria-expanded={all}
+              aria-controls="cf-weeks"
+              onClick={() => setAll((v) => !v)}
+            >
+              {all ? tr("weeks.showFewer") : tr("weeks.showAll", { count: rows.length })}
+            </button>
+          )}
+          <DownloadButtons href="/api/cash/download" />
+        </div>
       }
     >
       <div className="cf-wrap">

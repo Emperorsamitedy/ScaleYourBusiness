@@ -5,7 +5,8 @@
 // say), and opening Lex's sheet, optionally with a question to ask. Both
 // are no-ops outside the frame, so a component never needs to check.
 
-import { createContext, useContext } from "react";
+import { Fragment, createContext, createElement, useContext } from "react";
+import type { ReactNode } from "react";
 import type { ConnectReminder } from "../../lib/connectors/named-tools";
 
 const RefreshCtx = createContext<() => void>(() => undefined);
@@ -67,6 +68,26 @@ export const LexApiProvider = LexCtx.Provider;
 /** Opens the conversation from anywhere; a no-op outside the frame. */
 export function useLex(): LexApi {
   return useContext(LexCtx);
+}
+
+const ShowCtx = createContext<((changeId: string) => void) | null>(null);
+export const LexShowProvider = ShowCtx.Provider;
+
+/** Lex goes to the change's place and shows it there; null outside the frame. */
+export function useLexShow(): ((changeId: string) => void) | null {
+  return useContext(ShowCtx);
+}
+
+const AgainCtx = createContext(0);
+export const PageAgainProvider = AgainCtx.Provider;
+
+/**
+ * The page, drawn anew (and so read again from the server) each time Lex
+ * asks for it: after a change was made, and when the page Lex goes to is the
+ * one already open.
+ */
+export function PageAgain({ children }: { children: ReactNode }): ReactNode {
+  return createElement(Fragment, { key: useContext(AgainCtx) }, children);
 }
 
 const BusyCtx = createContext(false);

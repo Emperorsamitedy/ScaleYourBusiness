@@ -269,11 +269,14 @@ Listed to the owner on 28 December; none starts before they say which.
       ("Your style" on /content, `lib/style`: used only once the owner confirms it, below the rules, above our defaults)
 - [x] 125. A "CRM agent": "People to write to today" on /customers, worked out every morning
       (`lib/crm/today*.ts`, `lib/crm/rhythm.ts`, `lib/crm/rest.ts`). Not tried on a real send yet
-- [ ] 126. The owner sees Lex go to the page and make the change, and confirms before anything is sent
-- [ ] 127. "A row with no name" says what is missing and what to fill in
-- [ ] 128. The middle mouse button opens anything that leads to a page in a new tab
-- [ ] 129. Downloads as Excel or PDF with the ScaleX brand, not .csv
-- [ ] 130. "Started trading" in plainer words
+- [x] 126. The owner sees Lex go to the page and make the change, and confirms before anything is sent (lib/assistant/show.ts, showing.ts, components/chat/LexShow.tsx, app/lex-show.css; tested in memory, not yet tried in a browser or on a database)
+- [x] 127. "A row with no name" says what is missing and what to fill in
+      (`lib/intake/unnamed-row.ts`, `components/profile/FactSheet.tsx`: what it is, which one, its name asked first; walked in English, Hungarian and German, and the money file names rows the same way). Not tried in a browser or on a database yet
+- [x] 128. The middle mouse button opens anything that leads to a page in a new tab
+      (`lib/nav/new-tab.ts`, `components/ui/InPlaceLink.tsx`; `lib/nav/new-tab.test.ts` reads every screen; Lex's face, the interview, "Show me" and the fact sheet's charts are links too). Not tried in a browser yet
+- [x] 129. Downloads as Excel or PDF with the ScaleX brand, not .csv (`lib/download`, `components/download/DownloadButtons.tsx`, one `*-download.ts` each for money facts, history, stock, cash flow, statement and purchase orders). The fact sheet's two are shown to a signed-in owner only, as the route is; every money figure has a short name in seven languages, and costs nobody listed read "None counted", never 0. The Excel files opened in the real Excel with no repair notice before the last wording changes, every cell the same after them, and the PDFs were looked at page by page. Not tried in a browser, against the database, or in LibreOffice, Numbers or Google Sheets; Chinese letters in a PDF come from the reader's own computer
+- [x] 130. "Started trading" in plainer words
+      (`specs/field-names-en.json`: "when the business started", and 23 more names; the Hungarian, Spanish and Russian questions need `npm run db:seed` to show)
 - [ ] 131. A watching period of 2 weeks too (the project's rule says 4 to 8: the owner's yes is needed)
 - [x] 132. Landing page: "See how it works" glides instead of jumping
 - [x] 133. Landing page: "Leaking" fades to "Paused"

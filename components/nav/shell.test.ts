@@ -23,6 +23,8 @@ describe("the loading bar", () => {
     expect(leavesPage({ href: "https://example.com/cash" }, here)).toBe(false);
     expect(leavesPage({ href: "/cash", target: "_blank" }, here)).toBe(false);
     expect(leavesPage({ href: "/api/statement.pdf", download: true }, here)).toBe(false);
+    // A decision that opens in place on a plain click (components/ui/InPlaceLink.tsx).
+    expect(leavesPage({ href: "/proposals/1", inPlace: true }, here)).toBe(false);
     expect(leavesPage({ href: "http://[bad" }, here)).toBe(false);
   });
 });

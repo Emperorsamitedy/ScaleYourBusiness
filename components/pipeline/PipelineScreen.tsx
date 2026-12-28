@@ -238,7 +238,7 @@ function StaleRow({ s, busy, act }: { s: StaleView; busy: boolean; act: Act }) {
     !f.email_approved &&
     f.send === null;
   return (
-    <li className="pl-stale-row">
+    <li className="pl-stale-row" data-lex={`deal-${s.deal.id}`}>
       <div>
         <p className="pl-stale-head">
           <strong>{quietSentence(s.deal.who, s.deal.age, words)}</strong>

@@ -11,7 +11,7 @@ import { LOCALES } from "../../lib/i18n/locales";
 import { localeTr } from "../../lib/i18n/request-tr";
 import { englishTr } from "../../lib/i18n/tr";
 import type { SiteAuditView } from "../../lib/site/audit/view";
-import { Glance } from "./SiteScreen";
+import { Glance, tabAt } from "./SiteScreen";
 import type { SiteAudit } from "./SiteScreen";
 import { newestAudit, phoneSpeed } from "./site-view";
 
@@ -103,10 +103,21 @@ describe("the tiles", () => {
     expect(opens(tiles(null))).toBe(0);
     expect(opens(tiles(audit()))).toBe(2);
     expect(opens(tiles(audit(), englishTr("site"), looked, waiting))).toBe(4);
+    // Each is a link to that tab, so a middle click opens it beside this one.
+    expect(tiles(audit())).toContain('href="/site?tab=measured&amp;focus=st-tab-measured"');
     // The tab it opens may be the open one already, so the press also goes there.
     expect(readFileSync("components/site/SiteScreen.tsx", "utf8")).toContain(
       'scrollIntoView({ block: "start" })',
     );
+  });
+
+  it("open the tab their address names, while the page has it", () => {
+    const has = { changes: ["p1"], audit: false };
+    expect(tabAt("measured", has)).toEqual({ kind: "measured" });
+    expect(tabAt("p1", has)).toEqual({ kind: "change", id: "p1" });
+    expect(tabAt("audit", { ...has, audit: true })).toEqual({ kind: "audit" });
+    // No words check to show, a change that is gone, or nothing asked: the usual tab.
+    for (const asked of ["audit", "p2", null]) expect(tabAt(asked, has)).toBeNull();
   });
 
   it("call the site quick only when its speed on a phone was measured", () => {

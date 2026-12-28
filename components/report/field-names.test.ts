@@ -26,6 +26,24 @@ describe("English field names", () => {
     expect([...WRITES].filter((k) => NAMES[k] === undefined)).toEqual([]);
   });
 
+  it("say it as an owner would, with no trade words (TASKS-TEDI 130)", () => {
+    const jargon =
+      /started trading|churn|seasonality|carriers|sensitivity|underperforming|\bleads\b|dead stock|cash flow|automations|procedures/;
+    for (const [key, name] of Object.entries(NAMES)) expect(name, key).not.toMatch(jargon);
+    expect("started trading").toMatch(jargon);
+    // Still true before the doors open, and never the same as the day they did.
+    expect(keyWords("identity.founded")).toBe("when the business started");
+    expect(keyWords("identity.founded")).not.toBe(keyWords("identity.opened_on"));
+    // No two fields share a name, so a line says which one it is.
+    expect(new Set(Object.values(NAMES)).size).toBe(Object.keys(NAMES).length);
+  });
+
+  it("a row's own fields are plain words too", () => {
+    const id = "f8872a88-1607-4a5f-a35d-75fbdea4192b";
+    expect(keyWords(`suppliers.${id}.moq`)).toBe("smallest order");
+    expect(keyWords(`suppliers.${id}.country`)).toBe("country");
+  });
+
   it("name measured facts no question writes, and keyWords says them", () => {
     const measured = (fieldNames as { measured: Record<string, string> }).measured;
     for (const [key, name] of Object.entries(measured)) {

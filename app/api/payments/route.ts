@@ -30,7 +30,9 @@ import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../lib/auth/access";
 import { requireRole, roleAllows, roleOf } from "../../../lib/auth/roles";
 import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
+import { costKindIn } from "../../../lib/cash/cost-names";
 import { logSafeError } from "../../../lib/core/log-safe";
+import { requestLocaleOrEnglish } from "../../../lib/i18n/request-tr";
 import type { ExportListing } from "../../../lib/payments/exports";
 import { listExports } from "../../../lib/payments/exports";
 import { maskIban } from "../../../lib/payments/iban";
@@ -82,6 +84,7 @@ export async function GET(): Promise<NextResponse> {
     ]);
     const bars = new Map(ready.map((p) => [p.id, sepaBar(p, payer)]));
     const role = roleOf(access);
+    const locale = await requestLocaleOrEnglish();
     return NextResponse.json({
       payer: payer
         ? {
@@ -93,7 +96,14 @@ export async function GET(): Promise<NextResponse> {
         : null,
       payments: list.map((p) => ({ ...p, file_bar: bars.get(p.id) ?? null })),
       exports,
-      things,
+      things: {
+        ...things,
+        fixed_costs: things.fixed_costs.map((c) =>
+          c.label === null && c.category !== undefined
+            ? { ...c, label: costKindIn(c.category, locale) }
+            : c,
+        ),
+      },
       can_prepare: role !== null && roleAllows(role, "payments.prepare"),
       today: new Date().toISOString().slice(0, 10),
     } satisfies PaymentsView);

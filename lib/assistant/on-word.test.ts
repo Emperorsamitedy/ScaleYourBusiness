@@ -2,15 +2,38 @@
 // those"): the owner's word as the approval, and a rule removed in chat.
 // The pure parts, each with a passing and a failing case.
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   LEX_ACTS_DEFAULT_ON,
   LEX_ACTS_MODULE,
   approvableOnWord,
   lexActsOnFrom,
   mayApproveOnWord,
+  waitsForPress,
 } from "./on-word";
 import { ruleToRemove } from "./rule-remove";
+
+// waitsForPress is the only read here: a row, no row, or a database that doesn't answer.
+let found: () => Promise<{ id: string }[]> = async () => [];
+vi.mock("../../db", () => ({
+  db: { select: () => ({ from: () => ({ where: () => ({ limit: () => found() }) }) }) },
+}));
+
+// TASKS-TEDI 126: station 4 leaves alone what the owner is still being shown.
+describe("a proposal waiting for the press", () => {
+  it("waits while its row does, and not without one", async () => {
+    found = async () => [{ id: "row-1" }];
+    expect(await waitsForPress("p-1")).toBe(true);
+    found = async () => [];
+    expect(await waitsForPress("p-1")).toBe(false);
+  });
+  it("waits when that can't be read", async () => {
+    found = async () => {
+      throw new Error("the connection dropped");
+    };
+    expect(await waitsForPress("p-1")).toBe(true);
+  });
+});
 
 describe("the switch: Lex acts on my word", () => {
   it("passes: on by default, by the owner's words", () => {

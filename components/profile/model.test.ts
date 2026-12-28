@@ -23,6 +23,7 @@ import {
   filterSections,
   focusSection,
   isLongValue,
+  mayTakeMoneyFigures,
   partFromSearch,
   providerOf,
   sourceText,
@@ -152,9 +153,9 @@ describe("entityHeadings — every instance named, no two headings alike", () =>
     expect(h.get(SUP1)).not.toBe(h.get(SUP2));
   });
 
-  it("an unnamed instance is its kind alone", () => {
+  it("an unnamed instance says what it is, and that it has no name", () => {
     const role: EntityGroup = { id: "staff_roles.x", spine: "staff_roles", name: null, facts: [] };
-    expect(entityHeadings([role]).get("staff_roles.x")).toBe("Role");
+    expect(entityHeadings([role]).get("staff_roles.x")).toBe("A person or role you haven't named");
   });
 });
 
@@ -174,7 +175,7 @@ describe("factRuns — each instance's rows together under its heading", () => {
     expect(runs[1]!.facts.map((d) => d.label)).toEqual([
       "Supplier name",
       "Country",
-      "Lead time days",
+      "Days until it arrives",
       "Payment terms",
     ]);
     expect(runs[2]!.facts.every((d) => d.key.startsWith(SUP2))).toBe(true);
@@ -183,7 +184,7 @@ describe("factRuns — each instance's rows together under its heading", () => {
   it("does not merge two instances, nor split one, under a filter", () => {
     const filtered = filterSections([offers()], {
       mode: "all",
-      query: "lead time",
+      query: "days until",
       changed: new Set(),
     })[0]!;
     const runs = factRuns(filtered.facts);
@@ -538,5 +539,17 @@ describe("said plainly", () => {
       whereView(fact("a", { source_kind: "connector", status: "inferred", source_detail: "x" }))
         .line,
     ).toBe("Measured by your connection");
+  });
+});
+
+describe("mayTakeMoneyFigures — who is shown the money downloads", () => {
+  it("a signed-in owner", () => {
+    expect(mayTakeMoneyFigures({ role: "owner", signed_in: true })).toBe(true);
+  });
+  it("nobody the route would refuse, and nobody before the role is known", () => {
+    expect(mayTakeMoneyFigures({ role: "manager", signed_in: true })).toBe(false);
+    expect(mayTakeMoneyFigures({ role: "viewer", signed_in: true })).toBe(false);
+    expect(mayTakeMoneyFigures({ role: "owner", signed_in: false })).toBe(false);
+    expect(mayTakeMoneyFigures(null)).toBe(false);
   });
 });

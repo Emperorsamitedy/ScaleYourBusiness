@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LedgerProposal } from "./ledger";
-import {
-  arithmeticWords,
-  byDay,
-  factRow,
-  filterRows,
-  parseTs,
-  proposalRows,
-  toCsv,
-} from "./ledger";
+import { arithmeticWords, byDay, factRow, filterRows, parseTs, proposalRows } from "./ledger";
 
 const NOW = Date.parse("2026-10-17T14:00:00Z");
 
@@ -149,7 +141,7 @@ describe("proposalRows", () => {
   });
 });
 
-describe("filters, grouping and CSV", () => {
+describe("filters and grouping", () => {
   const rows = [
     ...proposalRows(
       proposal({ status: "rejected", decided_at: "2026-10-17 11:40:00+00" }),
@@ -204,15 +196,6 @@ describe("filters, grouping and CSV", () => {
 
   it("groups by day", () => {
     expect(byDay(filterRows(rows, "everything")).map((g) => g.rows.length)).toEqual([2, 1]);
-  });
-
-  it("exports exactly the rows given, quoting commas", () => {
-    const csv = toCsv(filterRows(rows, "facts"));
-    const lines = csv.split("\r\n");
-    expect(lines).toHaveLength(2);
-    expect(lines[0]).toBe("when,kind,entry,reference,detail,by,note");
-    expect(lines[1]).toContain("superseded,shipping cost: 8.9 EUR → 9.38 EUR");
-    expect(toCsv([{ ...rows[0]!, title: 'a, "b"' }])).toContain('"a, ""b"""');
   });
 });
 

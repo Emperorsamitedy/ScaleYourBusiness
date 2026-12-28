@@ -9,6 +9,7 @@
 import { useTranslations } from "next-intl";
 import { changeLines } from "../proposals/queue-model";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import type { MadeProposal, MadeRow, MadeState } from "./made-model";
 import { previewOf } from "./made-model";
 
@@ -40,13 +41,17 @@ export function MadeList<P extends MadeProposal>({
         const preview = previewOf(p.action.detail, changeLines(p.action, undefined, qw));
         return (
           <li key={p.id}>
-            <button type="button" className="hm-row" onClick={() => onReview(p.id)}>
+            <InPlaceLink
+              className="hm-row"
+              href={`/proposals/${p.id}`}
+              onOpen={() => onReview(p.id)}
+            >
               <span className="hm-title">{p.action.summary}</span>
               {preview && <span className="hm-prev">{preview}</span>}
               <span className={`flag ${TONE[state]}`.trim()}>
                 {state === "waiting" ? t("made.waiting") : t(`feed.tag.${state}`)}
               </span>
-            </button>
+            </InPlaceLink>
           </li>
         );
       })}

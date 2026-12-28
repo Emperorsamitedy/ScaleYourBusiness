@@ -9,8 +9,10 @@
 // the queue's own approveProposal. The two exceptions call the module's own
 // "approve and do" function, because that module has no other path:
 //   - a Google review reply: approveGoogleReply records and approves at once,
-//     so it runs only on the owner's word, and otherwise the words are shown
-//     back for the Reviews screen;
+//     so it runs only on the owner's word with the showing switched off.
+//     Shown first, the words are handed back and posted on the press
+//     (lib/assistant/showing.ts); without the word, they are for the Reviews
+//     screen;
 //   - the Trust Ladder: a station is a setting, not a proposal; the owner's
 //     word moves it through the ladder's own changeStation / request +
 //     confirm, with every eligibility check the screen runs (D21).
@@ -19,7 +21,9 @@ import { addressIn } from "../presence/detect";
 import type { ProposalRow } from "../proposals/service";
 import type { ActionRunOutcome, RunAction, RunContext, Say } from "./run-action";
 import {
+  amountsFor,
   ibanIn,
+  itemWords,
   moneyIn,
   orderNumberIn,
   payeeIn,
@@ -120,6 +124,10 @@ const reviewReply: RunAction = async (ctx) => {
   const show = [`${reviewLabel(review)}: “${(review.text ?? "").slice(0, 200)}”\n→ ${words}`];
   if (!ctx.onWord || ctx.userId === null) {
     return { created: [], blocked: [], show, notes: [{ key: "lex.do.reviewOnScreen" }] };
+  }
+  if (ctx.showFirst !== false) {
+    // Not posted: it waits for the press, which posts these words and no others.
+    return { created: [], blocked: [], show, reply: { review_id: review.id, words } };
   }
   const { approveGoogleReply } = await import("../review-desk/post");
   try {
@@ -291,10 +299,8 @@ const purchaseOrder: RunAction = async (ctx) => {
   const live = drafts.filter((d) => d.lines.length > 0);
   if (live.length === 0) return nothing({ key: "lex.do.poNone" });
   const picked =
-    pickByWords(
-      ctx.text,
-      live,
-      (d) => `${d.supplier.name} ${d.lines.map((l) => l.name).join(" ")}`,
+    pickByWords(itemWords(ctx.text), live, (d) =>
+      itemWords(`${d.supplier.name} ${d.lines.map((l) => l.name).join(" ")}`),
     ) ?? (live.length === 1 ? live[0]! : "tie");
   if (picked === "tie") {
     return nothing({
@@ -310,12 +316,21 @@ const purchaseOrder: RunAction = async (ctx) => {
   }
   if (!picked.email)
     return nothing({ key: "lex.do.poNoEmail", values: { supplier: picked.supplier.name } });
+  // "Order 40 more mugs" is 40 mugs and nothing else, not the suggested order.
+  const amounts = amountsFor(ctx.text, picked.lines);
+  if (amounts === "unknown") {
+    return nothing({
+      key: "lex.do.which",
+      values: { options: picked.lines.map((l) => l.name).join("; ") },
+    });
+  }
   let proposal: ProposalRow;
   try {
     proposal = await proposePurchaseOrder({
       profileId: ctx.profileId,
       supplierId: picked.supplier.id,
       email: picked.email,
+      ...(amounts === null ? {} : { quantities: amounts, include: Object.keys(amounts) }),
       view,
       now: ctx.now,
       ...(ctx.limitLlm ? { limitLlm: ctx.limitLlm } : {}),
@@ -325,7 +340,10 @@ const purchaseOrder: RunAction = async (ctx) => {
   }
   const show = [
     `${picked.supplier.name} <${picked.email}>\n` +
-      picked.lines.map((l) => `• ${l.name} × ${l.suggested}`).join("\n"),
+      picked.lines
+        .filter((l) => amounts === null || Object.hasOwn(amounts, l.key))
+        .map((l) => `• ${l.name} × ${amounts?.[l.key] ?? l.suggested}`)
+        .join("\n"),
   ];
   if (proposal.status === "blocked") return { created: [], blocked: [proposal], show };
   return {
@@ -486,7 +504,13 @@ const promoteStation: RunAction = async (ctx) => {
       }
       station = next;
     }
-    return nothing({ key: "lex.do.ladderDone", values: { capability: row.label, station: to } });
+    return {
+      ...nothing({ key: "lex.do.ladderDone", values: { capability: row.label, station: to } }),
+      made: {
+        slot: row.capability,
+        line: { key: "lex.shown.line.promote", values: { capability: row.label, station: to } },
+      },
+    };
   } catch (error) {
     return nothing({ key: "lex.do.failed", values: { why: why(error) } });
   }

@@ -17,6 +17,8 @@ import {
   marginCurrency,
   marginPreview,
   missingCount,
+  namingFieldOf,
+  rowTitle,
   splitRowName,
   type FillableField,
   type FillableRow,
@@ -108,6 +110,42 @@ describe("groupFillRows", () => {
       row("staff_roles.k", "Baker", [price]),
     ]);
     expect(groups).toEqual([]);
+  });
+});
+
+describe("a row with no name (TASKS-TEDI 127)", () => {
+  const type: FillableField = {
+    ...field("type", "Channel type", "single_select"),
+    options: [{ code: "marketplace", label: "Marketplace" }],
+  };
+  const revenue = field("revenue_monthly", "Revenue per month from this channel", "money");
+  const nameless: FillableRow = {
+    ...row("channels.1", null, [revenue, type]),
+    unnamed: {
+      called: "A sales channel you haven't named",
+      detail: "number 1 of 3 in your list",
+      remove: null,
+    },
+  };
+
+  it("asks what names it first, ahead of the figures", () => {
+    const [group] = groupFillRows([nameless]);
+    expect(group!.columns.map((c) => c.key)).toEqual(["type", "revenue_monthly"]);
+    expect(namingFieldOf(nameless)?.key).toBe("type");
+  });
+  it("a named row has nothing to name", () => {
+    expect(namingFieldOf({ ...nameless, name: "Etsy" })).toBeNull();
+  });
+  it("says what it is and which one, then the name as it is chosen", () => {
+    expect(rowTitle(nameless, null, {})).toEqual({
+      lead: "A sales channel you haven't named",
+      rest: "number 1 of 3 in your list",
+    });
+    expect(rowTitle(nameless, null, { "channels.1.type": "marketplace" }).lead).toBe("Marketplace");
+    // Another box typed in names nothing.
+    expect(rowTitle(nameless, null, { "channels.1.revenue_monthly": "900" }).lead).toBe(
+      "A sales channel you haven't named",
+    );
   });
 });
 

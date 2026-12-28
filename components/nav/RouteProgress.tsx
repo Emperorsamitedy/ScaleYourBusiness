@@ -8,6 +8,7 @@
 // the path changes, or after fifteen seconds whatever happens.
 
 import { useEffect, useState } from "react";
+import { isPlainClick } from "../../lib/nav/new-tab";
 
 /** Fired on `window` by code that moves the page itself (router.push). */
 export const NAVIGATE = "scalex:navigate";
@@ -16,10 +17,16 @@ const AT_MOST_MS = 15_000;
 
 /** Pure: whether a click on this link leaves the page for another in-app one. */
 export function leavesPage(
-  link: { href: string; target?: string | null; download?: boolean },
+  link: {
+    href: string;
+    target?: string | null;
+    download?: boolean;
+    /** A plain click opens it here (components/ui/InPlaceLink.tsx). */
+    inPlace?: boolean;
+  },
   here: { origin: string; pathname: string },
 ): boolean {
-  if (link.download || (link.target && link.target !== "_self")) return false;
+  if (link.inPlace || link.download || (link.target && link.target !== "_self")) return false;
   let to: URL;
   try {
     to = new URL(link.href, here.origin);
@@ -39,12 +46,17 @@ export function RouteProgress({ path }: { path: string }) {
     const start = () => setMoving(true);
     // Capture: the router's own handler takes the click before it bubbles.
     const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!isPlainClick(e)) return;
       const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
       if (!(a instanceof HTMLAnchorElement)) return;
       if (
         leavesPage(
-          { href: a.href, target: a.getAttribute("target"), download: a.hasAttribute("download") },
+          {
+            href: a.href,
+            target: a.getAttribute("target"),
+            download: a.hasAttribute("download"),
+            inPlace: a.dataset.inPlace !== undefined,
+          },
           window.location,
         )
       ) {

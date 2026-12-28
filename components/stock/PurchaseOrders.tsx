@@ -7,8 +7,8 @@
 // delivery address and a note. Submitting puts the order in the approval
 // queue; nothing goes out until the owner approves it (rule 12). Below, the
 // orders made: where each stands, "Send now" for an approved one (through
-// the engine), "Mark as sent by hand", and the order as a PDF (P6-09) or a
-// page to download or print. When email can't really go out yet, the card
+// the engine), "Mark as sent by hand", and the order as an Excel file, a PDF
+// (P6-09) or a page to print. When email can't really go out yet, the card
 // says so before anything is made, and an approved order is HELD, not done
 // (2026-11-09): it says why and that it goes out on its own once sending is
 // on — or, approved more than 14 days before, that it waits for a yes again.
@@ -24,6 +24,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { PoBlock, PoDraftView } from "../../app/api/stock/route";
+import { DownloadButtons } from "../download/DownloadButtons";
 import { Fold } from "../sheet/Fold";
 import { Needs } from "../sheet/Needs";
 import { moneyText } from "../sheet/num";
@@ -291,7 +292,7 @@ export function Orders({ block, onChange }: { block: PoBlock; onChange: () => Pr
             const state = orderState(o, w);
             const waiting = waitingWords(o, PO_APPROVAL_MAX_AGE_DAYS, w);
             return (
-              <tr key={o.id}>
+              <tr key={o.id} data-lex={`proposal-${o.id}`}>
                 <th scope="row">
                   {o.number}
                   <span className="st-src">{o.supplier}</span>
@@ -319,7 +320,7 @@ export function Orders({ block, onChange }: { block: PoBlock; onChange: () => Pr
                   {said?.id === o.id && <span className="st-src">{said.text}</span>}
                 </td>
                 <td>
-                  <span className="st-po-acts">
+                  <div className="st-po-acts">
                     {o.status === "approved" && (
                       <button
                         type="button"
@@ -342,16 +343,11 @@ export function Orders({ block, onChange }: { block: PoBlock; onChange: () => Pr
                           : tr("po.markByHand")}
                       </button>
                     )}
-                    <a href={`/api/stock/po/${o.id}?format=pdf`} download={`${o.number}.pdf`}>
-                      {tr("po.downloadPdf")}
-                    </a>
-                    <a href={`/api/stock/po/${o.id}?download=1`} download={`${o.number}.html`}>
-                      {tr("po.download")}
-                    </a>
+                    <DownloadButtons href={`/api/stock/po/${o.id}`} />
                     <a href={`/api/stock/po/${o.id}`} target="_blank" rel="noopener noreferrer">
                       {tr("po.print")}
                     </a>
-                  </span>
+                  </div>
                 </td>
               </tr>
             );

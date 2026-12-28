@@ -11,6 +11,7 @@
 
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { SHOW_PARAM } from "../../lib/assistant/show";
 
 /** How long the target may take to render before the watch gives up. */
 const WAIT_MS = 8_000;
@@ -33,9 +34,12 @@ function Mark() {
   const path = usePathname();
   // Read through the router, not window.location: on a client-side
   // navigation the effect can run before the address bar is updated.
-  const focus = useSearchParams().get("focus");
+  const query = useSearchParams();
+  const focus = query.get("focus");
+  // Lex is showing a change there and marks it itself (components/chat/LexShow).
+  const lex = query.has(SHOW_PARAM);
   useEffect(() => {
-    if (!focus) return;
+    if (!focus || lex) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
     let marked: HTMLElement | null = null;
     const unmark = () => {
@@ -68,7 +72,7 @@ function Mark() {
       clearTimeout(giveUp);
       unmark();
     };
-  }, [path, focus]);
+  }, [path, focus, lex]);
   return null;
 }
 

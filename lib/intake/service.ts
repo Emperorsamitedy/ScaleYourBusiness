@@ -53,7 +53,7 @@ import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
 import { readCurrentField, writeField } from "../profile/field-store";
-import { rowsOfList, rowsStillNamed } from "../profile/named-rows";
+import { rowsComeOff, rowsOfList, rowsStillNamed } from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
   competitorLookUpStates,
@@ -124,7 +124,8 @@ import {
   readCell,
   valueSaysUnknown,
 } from "./basis";
-import { fillRowName, givenAnotherWay } from "./fill-fields";
+import { fillRowName, givenAnotherWay, namingFirst, recordedForFill } from "./fill-fields";
+import { unnamedLine, unnamedRow, type UnnamedRow } from "./unnamed-row";
 import { takesOwnWords } from "./closed-lists";
 import { ownWordsAmong } from "./own-answer";
 import { PRESENCE_FIELDS } from "../presence/detect";
@@ -455,7 +456,7 @@ export async function optionsFor(
   if (!spec.vocabulary_id) return [];
   // Dynamic vocabularies are the owner's own entities, not bank codes.
   if (isDynamicVocabulary(spec.vocabulary_id)) {
-    return dynamicVocabularyOptions(profileId, spec.vocabulary_id);
+    return dynamicVocabularyOptions(profileId, spec.vocabulary_id, words.locale);
   }
   const vocabularyId = spec.vocabulary_id;
   const codes = await vocabularyCodes(vocabularyId);
@@ -1845,6 +1846,7 @@ export async function submitEntities(
       rows,
       currency,
       note: opts.note ?? null,
+      locale,
       ...(fromSite
         ? {
             read: (typed: string[]) =>
@@ -1988,8 +1990,8 @@ interface RowField {
   key: string;
   /** The table the row belongs to. */
   question: ApplicableQuestion;
-  /** The row's own name, when it has one. */
-  name: string | null;
+  /** The row's own name, or what an unnamed one is called until it has one. */
+  name: string;
   field: EntityFieldSpec;
   status: FieldStatus | undefined;
 }
@@ -2022,7 +2024,9 @@ async function rowFieldOf(
   return {
     key,
     question: list.question,
-    name: fillRowName(fields, (k) => view.byKey.get(`${prefix}.${id}.${k}`)?.value),
+    name:
+      fillRowName(fields, (k) => view.byKey.get(`${prefix}.${id}.${k}`)?.value) ??
+      unnamedLine(unnamedOf(list, id!, fields, view, words.locale)),
     field,
     status: view.byKey.get(key)?.status,
   };
@@ -2210,12 +2214,42 @@ async function changeableKeys(
   return keys;
 }
 
+/** What a row with no name yet is called, from its list and what it holds (TASKS-TEDI 127). */
+function unnamedOf(
+  list: RowList,
+  id: string,
+  fields: readonly EntityFieldSpec[],
+  view: RecordsView,
+  locale: AppLocale,
+): UnnamedRow {
+  const entity = `${list.prefix}.${id}`;
+  const answer = view.byKey.get(list.question.writes_to);
+  return unnamedRow({
+    prefix: list.prefix,
+    writesTo: list.question.writes_to,
+    fields,
+    valueOf: (key) => view.byKey.get(`${entity}.${key}`)?.value,
+    n: list.ids.indexOf(id) + 1,
+    of: list.ids.length,
+    blank: recordedFieldsOf(entity, view.byKey).size === 0,
+    // Only an answer the owner gave can be opened to take a row off it (./change).
+    removable:
+      rowsComeOff(list.question.writes_to) &&
+      answer !== undefined &&
+      ["owner_input", "conversation"].includes(displaySourceKind(answer.source)),
+    tr: trFor(locale, "factsheet.noName"),
+    locale,
+  });
+}
+
 export interface FillableRow {
   /** "offers.<id>": the prefix the row's field keys share. */
   entity: string;
   question_id: string;
   /** The row's own name, when it has one. */
   name: string | null;
+  /** What it is called until it has one, and what tells it from the others; null once named. */
+  unnamed: UnnamedRow | null;
   fields: EntityField[];
   /** A competitor ScaleX hasn't looked up yet: its site's facts are still to come (D109). */
   looking_up: boolean;
@@ -2252,13 +2286,17 @@ export async function fillableEntityRows(
     );
     for (const id of list.ids) {
       const entity = `${list.prefix}.${id}`;
-      const recorded = recordedFieldsOf(entity, view.byKey);
+      const name = fillRowName(fields, (key) => view.byKey.get(`${entity}.${key}`)?.value);
+      const recorded = recordedForFill(list.prefix, recordedFieldsOf(entity, view.byKey), name);
       // D109: a competitor's site facts are looked up, never asked of the owner.
-      const missing = missingEntityFields(
-        list.schema,
-        fields,
-        recorded,
-        view.byKey.get(`${entity}.share_of_sale`)?.value === 0,
+      const missing = namingFirst(
+        list.prefix,
+        missingEntityFields(
+          list.schema,
+          fields,
+          recorded,
+          view.byKey.get(`${entity}.share_of_sale`)?.value === 0,
+        ),
       ).filter((f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key));
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
       const lookingUp = state !== undefined && lookUpPending(state);
@@ -2266,7 +2304,8 @@ export async function fillableEntityRows(
       out.push({
         entity,
         question_id: list.question.id,
-        name: fillRowName(fields, (key) => view.byKey.get(`${entity}.${key}`)?.value),
+        name,
+        unnamed: name === null ? unnamedOf(list, id, fields, view, locale) : null,
         // The wire shape the interview's rows use; the input spec stays on the server.
         fields: missing.map((f) => ({
           key: f.key,
@@ -2318,7 +2357,11 @@ export async function fillEntityField(
     throw new IntakeError(`unknown field "${fieldKey}"`, 422, "unknown_field", { field: fieldKey });
   }
   const key = `${entity}.${fieldKey}`;
-  const recorded = recordedFieldsOf(entity, view.byKey);
+  const recorded = recordedForFill(
+    prefix,
+    recordedFieldsOf(entity, view.byKey),
+    fillRowName(fields, (k) => view.byKey.get(`${entity}.${k}`)?.value),
+  );
   const zeroShare = view.byKey.get(`${entity}.share_of_sale`)?.value === 0;
   if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");

@@ -13,6 +13,9 @@
 import { and, eq, isNull, like } from "drizzle-orm";
 import { db } from "../../db";
 import { ownWordsIn } from "../core/enum-value";
+import type { AppLocale } from "../i18n/locales";
+import { trFor } from "../i18n/server-tr";
+import { numbered, unnamedKind } from "../intake/unnamed-row";
 import {
   channels,
   competitors,
@@ -37,7 +40,7 @@ interface SpineSpec {
     | typeof goals;
   /** Entity sub-fields to try, in order, for a human label. */
   labelKeys: readonly string[];
-  /** "Product 1", "Channel 2" — when the owner named nothing yet. */
+  /** "Cost 1": only for a list lib/intake/unnamed-row has no words for. */
   fallback: string;
 }
 
@@ -80,6 +83,7 @@ function labelOf(value: unknown): string | null {
 export async function dynamicVocabularyOptions(
   profileId: string,
   vocabularyId: string,
+  locale: AppLocale = "en",
 ): Promise<{ code: string; label: string }[]> {
   const spec = DYNAMIC[vocabularyId];
   if (!spec) return [];
@@ -111,12 +115,20 @@ export async function dynamicVocabularyOptions(
     byEntity.set(entityId, bucket);
   }
 
+  // "A sales channel you haven't named (2)": what it is, never a bare "Channel 2" (TASKS-TEDI 127).
+  const nameless = unnamedKind(prefix, trFor(locale, "factsheet.noName"));
   return rows.map((row, index) => {
     const fields = byEntity.get(row.id);
     for (const key of spec.labelKeys) {
       const label = fields ? labelOf(fields.get(key)) : null;
       if (label !== null) return { code: row.id, label };
     }
-    return { code: row.id, label: `${spec.fallback} ${index + 1}` };
+    return {
+      code: row.id,
+      label:
+        nameless === null
+          ? `${spec.fallback} ${index + 1}`
+          : numbered(nameless, index + 1, rows.length),
+    };
   });
 }

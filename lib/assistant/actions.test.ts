@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ROLE_ACTIONS } from "../auth/role-actions";
 import { ACTION_MAP, ACTION_RUNNERS, NEVER_RULES, actionById, recogniseAction } from "./actions";
-import { LIVE_ACTION_RUNNERS } from "./run-action";
+import { LIVE_ACTION_RUNNERS, adChangesAsked } from "./run-action";
 
 const ROOT = process.cwd();
 const id = (text: string) => recogniseAction(text)?.id ?? null;
@@ -226,5 +226,31 @@ describe("find_pages: the business's own pages elsewhere (task 121 of TASKS-TEDI
     ]) {
       expect(id(asked), asked).not.toBe("find_pages");
     }
+  });
+});
+
+describe("pausing the ads that lose money (TASKS-TEDI 126)", () => {
+  const ad = (idOf: string, kind: string, name: string) =>
+    ({ id: idOf, action: { kind, summary: name, detail: { campaign_name: name } } }) as never;
+  const pause = ad("p1", "paid_ads_decrease_or_pause", "Summer sale");
+  const raise = ad("p2", "paid_ads_increase", "Winter coats");
+  const ids = (o: { created: { id: string }[] }) => o.created.map((p) => p.id);
+
+  it("passes: is the ads' own action, and takes only the cut", () => {
+    expect(id("Pause the losing ad")).toBe("ad_changes");
+    expect(id("Can you pause my losing ads?")).toBe("ad_changes");
+    expect(id("Stop the summer sale ad")).toBe("ad_changes");
+    const out = adChangesAsked("Pause the losing ad", [pause, raise]);
+    expect(ids(out)).toEqual(["p1"]);
+    expect(out.notes).toEqual([{ key: "lex.queued", values: { count: 1 } }]);
+    // One drafted yesterday is found in the queue.
+    expect(ids(adChangesAsked("Pause the losing ad", [], [pause, raise]))).toEqual(["p1"]);
+  });
+  it("fails: a question starts nothing, and a raise is never approved by a wish to pause", () => {
+    expect(id("Did the losing ad pause?")).toBeNull();
+    const out = adChangesAsked("Pause the losing ad", [raise]);
+    expect(out.created).toEqual([]);
+    expect(out.notes?.map((n) => n.key)).toEqual(["lex.nothing", "lex.queued"]);
+    expect(ids(adChangesAsked("Review my ads", [pause, raise]))).toEqual(["p1", "p2"]);
   });
 });

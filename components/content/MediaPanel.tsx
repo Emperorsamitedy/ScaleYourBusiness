@@ -26,7 +26,8 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
-import { formatMinor, type MediaState } from "./content-view";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { formatMinor, type MediaState, pieceHref } from "./content-view";
 
 interface Item {
   id: string;
@@ -242,13 +243,13 @@ export function MediaPanel(props: {
           {footage.render.status === "rendered" && footage.render.result_item_id && (
             <>
               {" "}
-              <button
-                type="button"
+              <InPlaceLink
                 className="ct-pick"
-                onClick={() => props.onPick(footage.render?.result_item_id as string)}
+                href={pieceHref(footage.render.result_item_id)}
+                onOpen={() => props.onPick(footage.render?.result_item_id as string)}
               >
                 {tr("mediaPanel.render.open")}
-              </button>
+              </InPlaceLink>
             </>
           )}
         </p>

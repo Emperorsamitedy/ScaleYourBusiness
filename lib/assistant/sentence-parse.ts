@@ -206,6 +206,93 @@ export function pickByWords<T>(
   return top.length === 1 ? top[0]!.c : "tie";
 }
 
+/* ── how many of what ("order 40 more mugs") ── */
+
+/** What follows a number and isn't a thing to order: a time, a day, a price. */
+const NOT_ITEMS =
+  /^(?:days?|weeks?|months?|years?|hours?|minutes?|am|pm|o'?clock|euros?|dollars?|pounds?|forints?|huf|eur|usd|gbp|per\s?cent|times?|jan\w*|feb\w*|march|april|may|june|july|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b/i;
+const AMOUNT = String.raw`(\d{1,3}(?:[ .,]\d{3})+|\d{1,6})(?![\d.,]*\d)`;
+const AMOUNTS = new RegExp(
+  String.raw`(?:\b(?:order|buy|reorder|re-order|restock|get|and)|,)\s+(?:me\s+|us\s+|another\s+)?${AMOUNT}\s*` +
+    String.raw`((?:(?:x|more|extra|units?|pieces?|of|the)\b\s*)*)((?!(?:from|for|by|before|to|and|at|please)\b)[\p{L}][\p{L}\p{N}\s'’-]*?)?` +
+    String.raw`(?=\s*(?:\b(?:from|for|by|before|to|and|at|please)\b|[.,;!?]|$))`,
+  "giu",
+);
+
+/**
+ * Pure: each amount the sentence orders, with the words that name the item.
+ * "" when it names none ("40 more"); a bare number is an order's own number
+ * ("send order 12"), never an amount.
+ */
+export function amountsIn(text: string): { quantity: number; item: string }[] {
+  return [...text.matchAll(AMOUNTS)].flatMap((m) => {
+    const item = (m[3] ?? "").trim();
+    if (NOT_ITEMS.test(item) || (item === "" && (m[2] ?? "").trim() === "")) return [];
+    return [{ quantity: Number((m[1] ?? "").replace(/[ .,]/g, "")), item }];
+  });
+}
+
+/** Pure: the words of a text with a plural's s taken off, so "mugs" finds "Coffee mug". */
+export const itemWords = (text: string): string =>
+  wordsOf(text)
+    .map((w) => w.replace(/(?<=\p{L}{3})s$/u, ""))
+    .join(" ");
+
+/**
+ * Pure: the order lines the sentence gives an amount for. null when it gives
+ * none, so the suggested amounts stand; "unknown" when an amount belongs to
+ * no one line, so the action asks back and never orders something else.
+ */
+export function amountsFor(
+  text: string,
+  lines: readonly { key: string; name: string }[],
+): Record<string, number> | "unknown" | null {
+  const asked = amountsIn(text);
+  if (asked.length === 0) return null;
+  const out: Record<string, number> = {};
+  for (const { quantity, item } of asked) {
+    const words = itemWords(item);
+    const line =
+      words === "" && lines.length === 1
+        ? lines[0]!
+        : pickByWords(words, lines, (l) => itemWords(l.name));
+    if (line === null || line === "tie" || quantity < 1) return "unknown";
+    out[line.key] = quantity;
+  }
+  return out;
+}
+
+/* ── which ads to pause or cut ("pause the losing ad") ── */
+
+const LESS_ADS =
+  /\b(?:pause|turn off|switch off|stop|cut|lower|reduce)\b[^.?!]{0,40}\b(?:ads?|adverts?|ad campaigns?|ad spend|ad budgets?)\b/i;
+/** "The losing ad", one of them: with several, it is asked which. */
+const ONE_AD = /\b(?:ad|advert|campaign)\b(?!\s+(?:spend|budgets?|campaigns)\b)/i;
+
+export const wantsLessAds = (text: string): boolean => LESS_ADS.test(text);
+
+/** The words of the wish itself: what is left may be a campaign's name. */
+const LESS_WORDS =
+  /\b(?:pause|turn|switch|off|stop|cut|lower|reduce|ads?|adverts?|campaigns?|spend|budgets?|losing|bad|worst|weak|failing|money|all|now)\b/gi;
+
+/**
+ * Pure: when the owner asks for less advertising, only the drafted cuts and
+ * pauses that wish covers: the campaign it names, else all of them when it
+ * names none. "which": it means one and that one can't be told, so it is
+ * asked. null: the sentence is no such wish, and every change stands.
+ */
+export function lessAds<T>(
+  text: string,
+  cuts: readonly T[],
+  nameOf: (c: T) => string,
+): readonly T[] | "which" | null {
+  if (!wantsLessAds(text)) return null;
+  const rest = text.replace(LESS_WORDS, " ");
+  if (wordsOf(rest).length === 0) return cuts.length > 1 && ONE_AD.test(text) ? "which" : cuts;
+  const named = pickByWords(rest, cuts, nameOf);
+  return named === null || named === "tie" ? (cuts.length === 0 ? cuts : "which") : [named];
+}
+
 /** "order 12", "PO-0012", "#12" → "12" (the order's number as written, digits only). */
 export function orderNumberIn(text: string): string | null {
   const m =

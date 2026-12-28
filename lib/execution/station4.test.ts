@@ -9,6 +9,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
+  assistantChanges,
   businessProfiles,
   capabilityCaps,
   capabilityStations,
@@ -20,6 +21,7 @@ import {
   limitActions,
   modeDecisions,
   proposals,
+  utterances,
 } from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
 import { setCaps } from "../ladder/caps";
@@ -45,6 +47,8 @@ afterAll(async () => {
       ),
     );
   await db.delete(executions).where(inArray(executions.profile_id, ids));
+  await db.delete(assistantChanges).where(inArray(assistantChanges.profile_id, ids));
+  await db.delete(utterances).where(inArray(utterances.profile_id, ids));
   await db.delete(proposals).where(inArray(proposals.profile_id, ids));
   await db.delete(modeDecisions).where(inArray(modeDecisions.profile_id, ids));
   await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
@@ -216,5 +220,45 @@ describe("station 4 — acts within the owner's limits, reports after", () => {
     ).rejects.toMatchObject({
       code: "not_approved",
     });
+  });
+
+  // TASKS-TEDI 126: the owner asked to be shown it first, so the ladder doesn't get ahead of the press.
+  it("one still waiting for the owner's press isn't run, and runs as before once it isn't", async () => {
+    const s = await atStation4();
+    const p = await pending(s.profile_id);
+    const [said] = await db
+      .insert(utterances)
+      .values({
+        profile_id: s.profile_id,
+        thread_id: s.profile_id,
+        role: "owner",
+        text: "do it",
+        at: new Date().toISOString(),
+      })
+      .returning();
+    const [row] = await db
+      .insert(assistantChanges)
+      .values({
+        profile_id: s.profile_id,
+        owner_utterance_id: said!.id,
+        reply_utterance_id: said!.id,
+        kind: "do.site_change",
+        status: "prepared",
+        summary: "waiting",
+        link: "/site",
+        payload: { proposal_id: p.id },
+        basis: "stamp",
+      })
+      .returning();
+    await expect(run(p.id, { key: "k", value: "v" })).rejects.toMatchObject({
+      code: "not_approved",
+    });
+    expect(fixtureExecuteCalls()).toBe(0);
+    await db
+      .update(assistantChanges)
+      .set({ status: "superseded" })
+      .where(eq(assistantChanges.id, row!.id));
+    await run(p.id, { key: "k", value: "v" });
+    expect(fixtureExecuteCalls()).toBe(1);
   });
 });

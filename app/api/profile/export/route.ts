@@ -1,6 +1,7 @@
-// GET /api/profile/export?part=current|history — idea 49, the accountant
-// export: the business's money facts as a CSV download (lib/profile/
-// money-export.ts).
+// GET /api/profile/export?part=current|history&format=xlsx|pdf — idea 49,
+// the accountant export: the business's money facts as an Excel file or a
+// PDF (lib/profile/money-download.ts, TASKS-TEDI 129). An address without a
+// format is the old CSV link: it gives Excel.
 //
 // Owner-only: the one door (lib/auth/access) AND a signed-in session for
 // this profile's account. An anonymous intake (cookie only) can read its
@@ -10,20 +11,18 @@
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { requestAssistantName } from "../../../../lib/assistant/name-store";
 import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
 import { loadFactWords } from "../../../../lib/bank/words";
 import { logSafeError } from "../../../../lib/core/log-safe";
-import { wordsFor } from "../../../../lib/i18n/recipient";
+import { businessOn, wantedFormat } from "../../../../lib/download/request";
+import { respond } from "../../../../lib/download/respond";
 import { requestLocale } from "../../../../lib/i18n/server";
+import { trFor } from "../../../../lib/i18n/server-tr";
+import { moneyDoc } from "../../../../lib/profile/money-download";
 import type { ExportPart } from "../../../../lib/profile/money-export";
-import {
-  CURRENT_COLUMNS,
-  HISTORY_COLUMNS,
-  exportFileName,
-  moneyExportRows,
-  toCsv,
-} from "../../../../lib/profile/money-export";
+import { moneyExportRows } from "../../../../lib/profile/money-export";
 
 export async function GET(request: NextRequest): Promise<NextResponse | Response> {
   const access = await resolveAccess();
@@ -39,35 +38,44 @@ export async function GET(request: NextRequest): Promise<NextResponse | Response
     return NextResponse.json({ error: "part must be current or history" }, { status: 400 });
   }
   const part: ExportPart = requested;
+  const format = wantedFormat(request.nextUrl.searchParams);
+  if (!format) {
+    return NextResponse.json({ error: "format must be xlsx or pdf" }, { status: 400 });
+  }
   try {
-    // L-6: headings and labels in the reader's language; every cell stays machine-readable.
+    // L-6: every word in the reader's language.
     const locale = await requestLocale();
-    const words = await wordsFor(locale, "exports.money");
-    const rows = await moneyExportRows({
-      accountId: access.account_id,
-      profileId: access.profile_id,
+    const [rows, business, assistant] = await Promise.all([
+      loadFactWords(locale).then((words) =>
+        moneyExportRows({
+          accountId: access.account_id,
+          profileId: access.profile_id,
+          part,
+          words,
+          locale,
+        }),
+      ),
+      businessOn(access.profile_id, locale),
+      requestAssistantName(),
+    ]);
+    const doc = moneyDoc({
       part,
-      ...(locale !== "en" ? { words: await loadFactWords(locale) } : {}),
+      rows,
+      business,
+      now: new Date(),
+      fs: { tr: trFor(locale, "factsheet", assistant), st: trFor(locale, "sheet"), locale },
+      tr: trFor(locale, "exports"),
     });
-    const csv = toCsv(part === "current" ? CURRENT_COLUMNS : HISTORY_COLUMNS, rows, (c) =>
-      words.t(c),
-    );
     console.log(
       JSON.stringify({
         event: "money_export",
         account_id: access.account_id,
         part,
+        format,
         rows: rows.length,
       }),
     );
-    return new Response(csv, {
-      status: 200,
-      headers: {
-        "content-type": "text/csv; charset=utf-8",
-        "content-disposition": `attachment; filename="${exportFileName(part)}"`,
-        "cache-control": "private, no-store",
-      },
-    });
+    return await respond(doc, format);
   } catch (error) {
     console.error(
       JSON.stringify({

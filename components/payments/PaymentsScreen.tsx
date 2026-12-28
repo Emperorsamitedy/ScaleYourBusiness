@@ -48,6 +48,7 @@ import {
 } from "./payments-view";
 import type { DueBill } from "./payments-view";
 import { shortDate } from "../../lib/charts/model";
+import { nameHref, numbered } from "../../lib/intake/unnamed-row";
 
 /** Resolves true once it is done, so a form is emptied only then and never on a refusal. */
 type Act = (body: Record<string, unknown>, done: string) => Promise<boolean>;
@@ -89,6 +90,9 @@ function DueCard({
   locale: AppLocale;
 }) {
   const p = useTr("payments.plain").tr;
+  const nameless = useTr("factsheet.noName").tr;
+  // The due list and the form below call an unnamed cost the same thing.
+  const none = [...new Set(bills.flatMap((b) => (b.label === null ? [b.id] : [])))];
   return (
     <SheetCard title={p("due.title")}>
       <div className="py-due-wrap">
@@ -110,7 +114,13 @@ function DueCard({
               <tr key={b.id}>
                 <td className="py-due-day">{shortDate(b.on, locale)}</td>
                 <th scope="row">
-                  {b.label ?? p("due.unnamed")}
+                  {b.label ??
+                    numbered(nameless("kind.cost_fixed"), none.indexOf(b.id) + 1, none.length)}
+                  {b.label === null && (
+                    <span className="py-fine">
+                      <Link href={nameHref(`costs.${b.id}`)}>{nameless("nameIt")}</Link>
+                    </span>
+                  )}
                   {b.cadence === "quarterly" && (
                     <span className="py-fine">{p("due.quarterly")}</span>
                   )}
@@ -182,7 +192,7 @@ function ReadyCard({
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} data-lex={`proposal-${r.proposal_id}`}>
                   <th scope="row">{r.payee_name ?? tr("erased")}</th>
                   <td className="py-mono" data-label={tr("col.iban")}>
                     {r.iban_masked || "-"}
@@ -341,7 +351,7 @@ function WaitingCard({ rows }: { rows: PaymentRow[] }) {
     <SheetCard title={tr("waiting.title", { count: rows.length })}>
       <ul className="py-list">
         {rows.map((r) => (
-          <li key={r.id}>
+          <li key={r.id} data-lex={`proposal-${r.proposal_id}`}>
             <span className="py-who">{r.payee_name ?? tr("erased")}</span>{" "}
             <span className="py-mono">{moneyText(r.amount, locale)}</span>{" "}
             {stageWord(r, tr) !== tr("stage.waiting") && (
@@ -493,6 +503,16 @@ function NewPaymentCard({
     reference: preset?.label ?? "",
     execution_date: preset && preset.on >= view.today ? preset.on : view.today,
   };
+  const nameless = useTr("factsheet.noName").tr;
+  /** One with no name: what it is, and its number when several have none. */
+  const called = (
+    list: readonly { id: string; name?: string | null; label?: string | null }[],
+    id: string,
+    kind: string,
+  ): string => {
+    const none = list.filter((x) => (x.name ?? x.label ?? null) === null);
+    return numbered(nameless(kind), none.findIndex((x) => x.id === id) + 1, none.length);
+  };
   const [f, setF] = useState(blank);
   const minor = amountToMinor(f.amount, f.currency);
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) =>
@@ -561,24 +581,36 @@ function NewPaymentCard({
             <select value={f.supplier_id} onChange={set("supplier_id")}>
               {view.things.suppliers.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.name ?? tr("form.unnamedSupplier")}
+                  {s.name ?? called(view.things.suppliers, s.id, "kind.supplier")}
                 </option>
               ))}
             </select>
           </label>
         )}
+        {f.kind === "supplier" &&
+          view.things.suppliers.some((s) => s.id === f.supplier_id && s.name === null) && (
+            <p className="py-fine">
+              <Link href={nameHref(`suppliers.${f.supplier_id}`)}>{nameless("nameIt")}</Link>
+            </p>
+          )}
         {f.kind === "fixed_cost" && (
           <label className="py-field">
             <span className="label">{tr("form.cost")}</span>
             <select value={f.cost_item_id} onChange={(e) => pickCost(e.target.value)}>
               {view.things.fixed_costs.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.label ?? tr("form.unnamedCost")}
+                  {c.label ?? called(view.things.fixed_costs, c.id, "kind.cost_fixed")}
                 </option>
               ))}
             </select>
           </label>
         )}
+        {f.kind === "fixed_cost" &&
+          view.things.fixed_costs.some((c) => c.id === f.cost_item_id && c.label === null) && (
+            <p className="py-fine">
+              <Link href={nameHref(`costs.${f.cost_item_id}`)}>{nameless("nameIt")}</Link>
+            </p>
+          )}
         {f.kind === "purchase_order" && (
           <label className="py-field">
             <span className="label">{tr("form.order")}</span>

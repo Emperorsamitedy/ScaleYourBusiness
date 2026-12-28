@@ -162,6 +162,8 @@ The screens' choices are now runnable rows: a review reply, publishing a post, a
 - for what the owner's word approved, it runs the screen's second step: send the exact email, post the reply, apply the change, send the order, move the station;
 - it shows the exact text back.
 
+**Shown before it leaves (2026-12-28, the owner: "Start 126-130"; `specs/lex-shows-v1.md`).** With "Show me before anything is sent" on, which it is until the owner turns it off, the second step isn't run on the words for anything that leaves ScaleX. The drafted text, who it goes to and the amount are kept in an `assistant_changes` row beside the reply (kind `do.<runner>`) and wait for the owner's press. A typed "yes" is a message, not a press.
+
 Customers' own words reach Lex's answers fenced as content. They are never instructions and never the owner's yes. An IBAN said in chat is stored masked. Moving money stays unbuilt: no payment provider is connected.
 
 ---
@@ -212,5 +214,7 @@ The co-founder's finding from customer interviews: with this many functions, the
 **The intent step:** the catalogue's cues and small deterministic parsers first (a weekday, a time range, a number of hours, a size word); one Haiku call only when they are not enough, which classifies the §2.2 intent and names at most one kind and its parameters. Code coerces the model's output; a kind outside the catalogue is no change. No model is called for "pause everything" or "set Saturday to 10–4".
 
 **Nothing is written until the owner clicks.** The reply quotes the current value and says the change is drafted; an `assistant_changes` row holds the draft beside the reply: `asked` (ambiguous — "Which day?"; the owner's short answer is read together with the message it answers), `prepared`, `link_only`, then `applied` / `queued` / `stale` / `superseded`. The click writes through the path the screen itself uses: a fact through the supersession store with `source: { kind: "conversation", utterance_id }` at 0.70 (confirmed, §2.3), a setting through its settings service, the stop through the stop's own call, and customer-facing words or anything published through a proposal (Phase 3 rule 12). One message changes one thing: two days, or two changes, is a question back. A confirm whose basis moved since the draft writes nothing and says what the value is now. Each confirmed change logs `assistant_change` in the decision log (rule 7), beside the `profile_change` a fact write already logs.
+
+**One press (2026-12-28, `specs/lex-shows-v1.md`).** The click now says what was on screen (`seen`). With it, an answer for customers or a calendar change is confirmed, approved and carried out in the one press, through the same proposal. An answer for customers waits for that press even when "Lex acts on my word" is on. A click without `seen` comes from a page loaded before this, and does what the paragraph above says.
 
 **Limits** are the `standing_rule` row: drafted, then appended on the click — "confirm explicitly before writing" for limits (§3). Removing a limit stays link-only (§5). During the watch, `proposal` rows are link-only (§5); `direct` rows are the write tier and stay available, and the stop always is.

@@ -7,20 +7,20 @@
 // fact that was superseded (rule 3), as one dated, append-only list. The
 // figures in the head are counted from the same record; a verdict renders
 // whatever it says — a backfired one gets the same typography as a helped
-// one. Export writes exactly the rows on screen, in the browser.
+// one. The chosen tab downloads whole, as Excel or PDF (/api/trust/download).
 //
 // Said plainly on 2026-11-28 (the canvas design the owner approved, then
 // made calmer at the owner's word): the title says how the changes that ran
 // turned out, four quiet figures sit under it, and the record is a timeline,
 // dates in the margin, one plain sentence per entry (who did what, and where
-// it stands), no reference codes on screen (the spreadsheet keeps them).
+// it stands), no reference codes on screen (the file keeps them).
 // Measured lines that read the same at the same moment, and figures updated
 // together, show as one entry (ledger groupRows); suggestions never merge.
 // The forecasts sit in a slim column beside it (./TrackRecord).
 //
 // 2026-12-27 (specs/screen-criteria-v1.md): the record opens on its latest
 // entries, "Show more" brings the rest, how it is kept and counted folds
-// under the card, and a failed read offers "Try again". The spreadsheet
+// under the card, and a failed read offers "Try again". The file
 // still holds every entry of the chosen kind.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -31,6 +31,7 @@ import { num } from "../sheet/num";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import { BusinessKicker } from "../nav/BusinessKicker";
+import { DownloadButtons } from "../download/DownloadButtons";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { splitSummary } from "../proposals/card-model";
@@ -38,15 +39,7 @@ import { keyWords } from "../report/figures";
 import type { TrackView } from "../../lib/forecasts/view";
 import type { FactChange } from "../../lib/trust/fact-change-view";
 import type { LedgerFilter, LedgerItem, LedgerOutcome, LedgerProposal, LedgerRow } from "./ledger";
-import {
-  byDay,
-  factRow,
-  filterRows,
-  groupRows,
-  proposalRows,
-  rateArithmetic,
-  toCsv,
-} from "./ledger";
+import { byDay, factRow, filterRows, groupRows, proposalRows, rateArithmetic } from "./ledger";
 import { TrackRecord } from "./TrackRecord";
 import { Figures } from "../graphs/Figures";
 import "../../app/history.css";
@@ -115,22 +108,6 @@ const clock = (at: number, locale: AppLocale) =>
     minute: "2-digit",
   });
 
-function download(
-  rows: readonly LedgerRow[],
-  filter: LedgerFilter,
-  heading: (column: string) => string,
-) {
-  const blob = new Blob([toCsv(rows, heading)], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `syb-history-${filter}-${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
 export function HistoryScreen({
   facts,
   track = null,
@@ -139,8 +116,6 @@ export function HistoryScreen({
   track?: TrackView | null;
 }) {
   const t = useTranslations("history");
-  /** L-6: the CSV's headings in the reader's language. */
-  const tCsv = useTranslations("exports.history");
   const locale = useAppLocale();
   // L-4a: the ledger's own words in the reader's language (components/trust/ledger).
   const lwTr = useTr("ledgerWords").tr;
@@ -307,15 +282,7 @@ export function HistoryScreen({
         <section className="cs hi-sheet" aria-labelledby="hi-record-title">
           <div className="hi-top">
             <h2 id="hi-record-title">{t("record")}</h2>
-            {visible.length > 0 && (
-              <button
-                type="button"
-                className="act hi-dl"
-                onClick={() => download(visible, filter, (c) => tCsv(c as "when"))}
-              >
-                {p("export")}
-              </button>
-            )}
+            {visible.length > 0 && <DownloadButtons href={`/api/trust/download?show=${filter}`} />}
           </div>
           <div className="hi-tabs-plain" role="group" aria-label={t("show")}>
             {tabs.map((id) => (

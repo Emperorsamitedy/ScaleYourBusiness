@@ -665,6 +665,8 @@ describe("TASKS-LEX LX-O1: the owner's word is the approval", () => {
           throw new Error("no model may be asked for a recognised action");
         },
         lexActsOn: async () => on,
+        // The road without the showing (TASKS-TEDI 126); with it on, see show-first.test.ts.
+        lexShowsOn: async () => false,
         actionRunners: {
           deal_followups: async (ctx: RunContext): Promise<ActionRunOutcome> => {
             runs.push(ctx.profileId);
@@ -799,6 +801,7 @@ describe("TASKS-LEX LX-6..8: one sentence, the whole action", () => {
       {
         intentLlm: noModel,
         lexActsOn: async () => true,
+        lexShowsOn: async () => false,
         approveOnWord: approveFake,
         actionRunners: {
           site_change: async () => ({

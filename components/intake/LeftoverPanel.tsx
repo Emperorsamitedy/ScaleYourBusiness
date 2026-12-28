@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import type { LeftoverAction, LeftoverItem, LeftoverView } from "../../lib/intake/leftover/types";
 import { num } from "../sheet/num";
 import { useAppLocale } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import "../../app/leftover.css";
 
 const URL = "/api/intake/leftover";
@@ -169,15 +170,14 @@ export function LeftoverPanel({
     const props = {
       className: solid ? look.button : look.link,
       "aria-describedby": `lo-${id}`,
+      href: `/intake?ask=${encodeURIComponent(id)}`,
     };
     return onAsk ? (
-      <button type="button" {...props} onClick={() => onAsk(id)}>
+      <InPlaceLink {...props} onOpen={() => onAsk(id)}>
         {words}
-      </button>
+      </InPlaceLink>
     ) : (
-      <Link {...props} href={`/intake?ask=${encodeURIComponent(id)}`}>
-        {words}
-      </Link>
+      <Link {...props}>{words}</Link>
     );
   };
 

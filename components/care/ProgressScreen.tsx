@@ -425,7 +425,7 @@ function GoalCard({
               <dd>{fig(nowValue)}</dd>
               <span>{tr("plain.nowSub", { days: 28 })}</span>
             </div>
-            <div>
+            <div data-lex-value="">
               <dt>{tr("card.target")}</dt>
               <dd>{fig(m.target_per_30d)}</dd>
               <span>{tr("plain.perMonth")}</span>

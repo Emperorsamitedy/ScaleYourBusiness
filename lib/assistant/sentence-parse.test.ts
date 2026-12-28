@@ -4,7 +4,9 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  amountsFor,
   ibanIn,
+  lessAds,
   maskIbansIn,
   moneyIn,
   orderNumberIn,
@@ -185,5 +187,45 @@ describe("picking one of several", () => {
   it("fails: neither named is a question back", () => {
     expect(pickOrder("cancel my order", orders)).toBe("tie");
     expect(pickByWords("nothing in common", ["alpha beta"], (s) => s)).toBeNull();
+  });
+});
+
+describe("how many of what", () => {
+  const lines = [
+    { key: "a", name: "Coffee mug" },
+    { key: "b", name: "Dinner plate" },
+  ];
+  it("passes: the amount said, on the line it names, and no other line", () => {
+    expect(amountsFor("Order 40 more mugs from the supplier", lines)).toEqual({ a: 40 });
+    expect(amountsFor("order 1,200 mugs and 20 plates from the mill", lines)).toEqual({
+      a: 1200,
+      b: 20,
+    });
+    expect(amountsFor("Order 40 more from the mill", [lines[0]!])).toEqual({ a: 40 });
+  });
+  it("fails: no amount leaves the suggested ones, and an amount of something else is asked", () => {
+    expect(amountsFor("Order more mugs from the supplier", lines)).toBeNull();
+    expect(amountsFor("Send order 12 to the mill", [lines[0]!])).toBeNull();
+    expect(amountsFor("Order 3 days before the holiday", lines)).toBeNull();
+    expect(amountsFor("Order 40 chairs from the mill", lines)).toBe("unknown");
+    expect(amountsFor("Order 40 more from the mill", lines)).toBe("unknown");
+    expect(amountsFor("Order 0 mugs", lines)).toBe("unknown");
+  });
+});
+
+describe("less advertising", () => {
+  const cuts = ["Summer sale", "Winter coats"];
+  const pick = (text: string, list = cuts) => lessAds(text, list, (c) => c);
+  it("passes: the one named, the only one, or all of them", () => {
+    expect(pick("Pause the winter coats ad")).toEqual(["Winter coats"]);
+    expect(pick("Pause the losing ad", ["Summer sale"])).toEqual(["Summer sale"]);
+    expect(pick("Pause my losing ads")).toEqual(cuts);
+    expect(pick("Cut my ad spend")).toEqual(cuts);
+  });
+  it("fails: one of several isn't guessed, and another wish takes nothing away", () => {
+    expect(pick("Pause the losing ad")).toBe("which");
+    expect(pick("Pause the spring ad")).toBe("which");
+    expect(pick("Review my ads")).toBeNull();
+    expect(pick("Pause the losing ad", [])).toEqual([]);
   });
 });

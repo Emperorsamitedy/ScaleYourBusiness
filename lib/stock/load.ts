@@ -13,6 +13,7 @@
 // ConditionExpr over the bank's own answers, evaluated by the resolver's
 // evaluator.
 
+import { UNNAMED_PRODUCT } from "../intake/unnamed-row";
 import { and, eq, gte, inArray, ne, or } from "drizzle-orm";
 import { db } from "../../db";
 import { connections, metricObservations, offers } from "../../db/schema";
@@ -94,7 +95,7 @@ async function offerInfo(profileId: string, providers: readonly string[]): Promi
     const c = cost?.status === "answered" ? cost.value : null;
     out.push({
       id,
-      name: typeof name?.value === "string" ? name.value : "Unnamed offer",
+      name: typeof name?.value === "string" ? name.value : UNNAMED_PRODUCT,
       cost: c && Number.isSafeInteger(c.amount_minor) && typeof c.currency === "string" ? c : null,
       refs,
     });

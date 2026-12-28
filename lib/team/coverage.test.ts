@@ -317,7 +317,8 @@ describe("rolesOf — roles grouped by title, never by row", () => {
         on_per_open_hour: 0.5,
       },
       {
-        role: "Untitled role",
+        role: "A role you haven't named",
+        untitled: true,
         rows: 1,
         hours_per_week: 10,
         unstated_rows: 0,

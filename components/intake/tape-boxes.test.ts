@@ -7,9 +7,10 @@ const file = (name: string): string =>
   readFileSync(new URL(name, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 
 describe("a box of the tape", () => {
-  it("is always a button, never a plain box", () => {
+  it("is always a link to its answer, never a plain box", () => {
     const tape = file("./Tape.tsx");
     expect(tape).toContain('className="ix-tape-fact"');
+    expect(tape).toContain("href={`/intake?change=${encodeURIComponent(e.key)}`}");
     expect(tape).not.toMatch(/<span className="ix-tape-fact"/);
   });
 

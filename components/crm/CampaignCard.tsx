@@ -88,7 +88,7 @@ export function CampaignCard({
     typeof j.message === "string" ? j.message : tr("done");
 
   return (
-    <article className="cu-campaign">
+    <article className="cu-campaign" data-lex={`proposal-${c.proposal_id}`}>
       <div className="cu-campaign-head">
         <span className="word boxed low">{c.label ?? tr("fallbackLabel")}</span>
         <span className="cu-campaign-title">{c.summary}</span>

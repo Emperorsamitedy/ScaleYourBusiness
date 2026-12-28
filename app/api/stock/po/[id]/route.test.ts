@@ -122,6 +122,27 @@ describe("/api/stock/po/:id?format=pdf — the owner's own order only", () => {
     expect(page).toContain('lang="zh-Hans"');
   });
 
+  it("format=xlsx gives the owner the order as an Excel file; another business gets none", async () => {
+    resolveAccess.mockResolvedValue(access(OWN));
+    const res = await get(ORDER, "?format=xlsx");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-disposition")).toContain('filename="PO-0001.xlsx"');
+    expect(
+      Buffer.from(await res.arrayBuffer())
+        .subarray(0, 2)
+        .toString(),
+    ).toBe("PK");
+    resolveAccess.mockResolvedValue(access("33333333-3333-4333-8333-333333333333"));
+    expect((await get(ORDER, "?format=xlsx")).status).toBe(404);
+  });
+
+  it("refuses a format ScaleX doesn't make, and reads nothing for it", async () => {
+    resolveAccess.mockResolvedValue(access(OWN));
+    poForDocument.mockClear();
+    expect((await get(ORDER, "?format=csv")).status).toBe(400);
+    expect(poForDocument).not.toHaveBeenCalled();
+  });
+
   it("without format=pdf, the page is unchanged: HTML", async () => {
     resolveAccess.mockResolvedValue(access(OWN));
     const res = await get(ORDER, "?download=1");

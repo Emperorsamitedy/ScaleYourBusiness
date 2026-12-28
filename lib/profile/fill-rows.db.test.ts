@@ -164,15 +164,20 @@ describe("a margin in money", () => {
     };
     const exported = async (locale: "hu-HU" | "en") => {
       const words = locale === "en" ? {} : { words: await loadFactWords(locale) };
-      const rows = await moneyExportRows({ accountId, profileId, part: "current", ...words });
+      const rows = await moneyExportRows({
+        accountId,
+        profileId,
+        part: "current",
+        locale,
+        ...words,
+      });
       return rows.find((r) => r.field === key)?.label;
     };
-    const hu = "Bögre · Árrés eladásonként, ahogy megadta";
-    expect(await recorded("hu-HU")).toBe(hu);
-    expect(await exported("hu-HU")).toBe(hu);
-    const en = "Bögre · margin per sale, as you gave it";
-    expect(await recorded("en")).toBe(en);
-    expect(await exported("en")).toBe(en);
+    // The record says whose words it is; in the file a column of its own says that.
+    expect(await recorded("hu-HU")).toBe("Bögre · Árrés eladásonként, ahogy megadta");
+    expect(await exported("hu-HU")).toBe("Bögre · egy eladás nyeresége");
+    expect(await recorded("en")).toBe("Bögre · margin per sale, as you gave it");
+    expect(await exported("en")).toBe("Bögre · profit on one sale");
   });
 
   it("is refused once the product has a margin", async () => {

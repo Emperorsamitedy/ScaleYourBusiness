@@ -1153,7 +1153,6 @@
         "forecasts": "previsiones acertadas"
       },
       "of": "{a} de {b}",
-      "export": "Descargar CSV",
       "tab": {
         "everything": "Todo",
         "decisions": "Decisiones",
@@ -1456,10 +1455,6 @@
     "failed": "Sus datos no se han cargado. No se ha perdido nada; inténtelo de nuevo en un momento.",
     "retry": "Reintentar",
     "reading": "Leyendo su perfil…",
-    "export": {
-      "current": "Datos económicos, CSV",
-      "history": "Cifras anteriores, CSV"
-    },
     "counts": {
       "observed": "{count, plural, one {<b>#</b> observado} many {<b>#</b> observados} other {<b>#</b> observados}}",
       "derived": "{count, plural, one {<b>#</b> derivado} many {<b>#</b> derivados} other {<b>#</b> derivados}}",
@@ -1602,8 +1597,8 @@
         "heading": "Todos los datos",
         "chart": "Ver gráficos",
         "back": "Volver a los datos",
-        "download": "Exportar datos económicos",
-        "earlier": "Exportar cifras anteriores"
+        "download": "Datos económicos",
+        "earlier": "Datos anteriores"
       },
       "search": "Buscar en los datos",
       "showEarlier": "Mostrar valores anteriores",
@@ -1643,7 +1638,6 @@
     "fill": {
       "heading": "Datos que aún faltan",
       "lede": "Complete lo que sepa. Lo demás no cambia.",
-      "unnamed": "Una fila sin nombre",
       "lookingUp": "{name}: ScaleX busca su web, sus precios, la entrega, el horario, sus puntos fuertes y débiles. Aquí no hay nada que rellenar.",
       "choose": "Elegir…",
       "yes": "Sí",
@@ -1729,7 +1723,27 @@
       "connect": "Conectar",
       "connectNamed": "Conectar {name}"
     },
-    "testPlan": "Probar un plan"
+    "testPlan": "Probar un plan",
+    "noName": {
+      "kind": {
+        "offer": "Un producto o servicio aún sin nombre",
+        "supplier": "Un proveedor aún sin nombre",
+        "competitor": "Un competidor aún sin nombre",
+        "channel": "Un canal de venta aún sin nombre",
+        "cost_fixed": "Un coste habitual aún sin nombre",
+        "cost_variable": "Un coste por venta aún sin nombre",
+        "cost_item": "Un coste aún sin nombre",
+        "staff_role": "Una persona o un puesto aún sin nombre",
+        "customer_segment": "Un tipo de cliente aún sin nombre",
+        "goal": "Un objetivo aún sin escribir"
+      },
+      "blank": "Aún no hay nada anotado",
+      "place": "número {n} de {of} en su lista",
+      "fact": "{label}: {value}",
+      "nameIt": "Ponerle nombre",
+      "remove": "Quitar de la lista",
+      "first": "Rellene primero «{field}». Después, la fila mostrará su nombre."
+    }
   },
   "watch": {
     "meta": {
@@ -1792,7 +1806,7 @@
     },
     "modules": {
       "label": "Módulos",
-      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} lex_acts {Lex actúa con mi palabra} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventas} support {soporte} operations {operaciones} finance {finanzas} team {equipo} lex_acts {Lex actúa con mi palabra} lex_shows {Mostrármelo antes de enviar nada} other {{module}}}",
       "analytics": "analítica, siempre activa",
       "rolesNotPeople": "{module, select, team {equipo} other {{module}}}, por funciones, no por personas",
       "teamLink": "Ver la pantalla del equipo"
@@ -7051,8 +7065,6 @@
       "sendingNow": "Enviando…",
       "markByHand": "Marcar como enviado a mano",
       "markingByHand": "Guardando…",
-      "download": "Descargar",
-      "downloadPdf": "Descargar PDF",
       "print": "Abrir para imprimir",
       "result": {
         "sent": "Enviado al proveedor.",
@@ -7242,7 +7254,51 @@
         "cancelNone": "No hay ningún pedido enviado a un proveedor que pueda cancelar.",
         "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo."
       },
-      "pages": "Busco sus páginas por el nombre, la localidad y el sitio web de su negocio. No se guarda ninguna antes de su sí."
+      "pages": "Busco sus páginas por el nombre, la localidad y el sitio web de su negocio. No se guarda ninguna antes de su sí.",
+      "shown": {
+        "wait": "{count, plural, one {Lo he preparado y no ha salido nada. Espera a que usted lo pulse.} many {He preparado # y no ha salido nada. Cada uno espera a que usted lo pulse.} other {He preparado # y no ha salido nada. Cada uno espera a que usted lo pulse.}}",
+        "reviewOnScreen": "Esta es la respuesta que publicaría. Aún no se ha publicado nada. Puede publicarla desde {screen}.",
+        "signIn": "Primero inicie sesión, para que conste su nombre.",
+        "noUndo": "Esto no se puede deshacer desde aquí.",
+        "ownLink": "[el enlace de baja propio de cada persona]",
+        "to": {
+          "people": "{count, plural, one {# persona de {group}} many {# de personas de {group}} other {# personas de {group}}}"
+        },
+        "where": {
+          "assistant": "Las respuestas que su asistente da a los clientes",
+          "email": "Un correo a sus clientes",
+          "shop": "Su tienda"
+        },
+        "line": {
+          "followUp": "Correo de seguimiento para {who}",
+          "campaign": "{count, plural, one {Correo a # persona de {group}} many {Correo a # de personas de {group}} other {Correo a # personas de {group}}}",
+          "review": "Su respuesta a {who} en Google",
+          "post": "Su publicación: {title}",
+          "site": "Un cambio en el texto de su web",
+          "order": "Pedido {number} a {supplier}",
+          "cancel": "Cancelación del pedido {number} con {supplier}",
+          "payment": "Un pago a {payee}, para que lo envíe desde su banco",
+          "promote": "{capability} está ahora en la estación {station}"
+        },
+        "said": {
+          "posted": "Ya está publicado.",
+          "published": "Ya está publicado. Su asistente puede dar esta respuesta desde ahora.",
+          "changed": "Ya está cambiado.",
+          "paymentReady": "Ya está listo. El archivo para el banco está en Pagos, para que lo envíe desde su propio banco.",
+          "approvedEmail": "El plan tiene su sí. El correo en sí todavía espera el suyo.",
+          "approvedOwner": "Su sí queda registrado. Llevarlo a cabo sigue siendo cosa suya.",
+          "approvedAt": "Tiene su sí. Sale el {when}.",
+          "approvedNext": "Tiene su sí y sale en breve.",
+          "realWritesOff": "Tiene su sí. Los cambios fuera de ScaleX están desactivados ahora mismo, así que no ha salido.",
+          "running": "Se está llevando a cabo ahora.",
+          "undone": "Ha vuelto a quedar como estaba.",
+          "declined": "Usted dijo que no a esto, así que no ha salido nada.",
+          "closed": "Esto está cerrado y no ha salido nada.",
+          "unknown": "No puedo saber si esto ha salido adelante. Compruébelo en la página antes de volver a pedirlo.",
+          "moved": "Esto ha cambiado desde que se lo mostré, así que no ha salido nada. Así está ahora.",
+          "cantRead": "Ahora mismo no puedo mostrarlo entero, así que no ha salido nada."
+        }
+      }
     }
   },
   "mode": {
@@ -10013,29 +10069,96 @@
     }
   },
   "exports": {
+    "total": "Total",
     "money": {
-      "field": "Campo",
-      "label": "Etiqueta",
+      "title": "Datos económicos",
+      "earlierTitle": "Datos económicos anteriores",
+      "figure": "Dato",
       "amount": "Importe",
-      "currency": "Moneda",
-      "status": "Estado",
-      "source": "Fuente",
-      "source_detail": "Detalle de la fuente",
-      "confidence": "Confianza",
-      "observed_at": "Observado el",
-      "recorded_at": "Registrado el",
-      "derived_from": "Derivado de",
-      "formula": "Fórmula",
-      "superseded_at": "Sustituido el"
+      "from": "De dónde sale",
+      "since": "Vigente desde",
+      "until": "Vigente hasta",
+      "how": "Cómo se calculó",
+      "uses": "Usa: {list}",
+      "names": {
+        "presence_open_hour_cost": "coste de una hora de apertura",
+        "offers_physical_inventory_storage_cost_monthly": "coste de almacenamiento al mes",
+        "offers_physical_inventory_dead_stock_value": "valor de las existencias que no se pueden vender",
+        "revenue_monthly_revenue": "ingresos mensuales",
+        "costs_debt": "préstamos y créditos por devolver",
+        "costs_cash_available": "dinero disponible",
+        "costs_cash_buffer": "mínimo que mantener en la cuenta",
+        "costs_gross_margin": "margen bruto",
+        "marketing_monthly_ad_spend": "gasto en anuncios al mes",
+        "marketing_monthly_ad_ceiling": "gasto máximo en anuncios al mes",
+        "marketing_cost_per_purchase": "coste de una venta con anuncios",
+        "price": "precio",
+        "cost_to_deliver": "coste por unidad",
+        "margin_amount_stated": "beneficio por venta",
+        "purchase_price": "precio de compra habitual",
+        "revenue_monthly": "ingresos al mes",
+        "cost_monthly": "coste al mes",
+        "amount": "importe",
+        "average_spend": "gasto medio"
+      }
     },
     "history": {
-      "when": "Fecha",
-      "kind": "Tipo",
-      "entry": "Entrada",
+      "when": "Cuándo",
+      "what": "Qué pasó",
+      "about": "De qué se trataba",
+      "detail": "Detalles",
+      "by": "Quién",
       "reference": "Referencia",
-      "detail": "Detalle",
-      "by": "Realizado por",
-      "note": "Nota"
+      "runs": "se ejecuta el {day}"
+    },
+    "stock": {
+      "title": "Lista de existencias",
+      "counted": "Contado el",
+      "source": "Leído de",
+      "delivery": "Plazo de entrega en días",
+      "deliveryNone": "Aún sin indicar",
+      "statedCost": "Algunos importes usan el coste que usted indicó, no uno leído de su tienda."
+    },
+    "cash": {
+      "title": "Flujo de caja, semana a semana",
+      "slowGood": "«Flojo» es el extremo bajo de sus propias ventas; «bueno», el alto.",
+      "week": "Semana del",
+      "inSlow": "Entra, flojo",
+      "inGood": "Entra, bueno",
+      "outSlow": "Sale, flojo",
+      "outGood": "Sale, bueno",
+      "leftSlow": "Queda al final, flojo",
+      "leftGood": "Queda al final, bueno",
+      "bills": "Facturas de estas semanas",
+      "day": "Día",
+      "bill": "Factura",
+      "built": "En qué se basa",
+      "what": "Qué",
+      "figure": "Dato",
+      "start": "En el banco",
+      "startOn": "Saldo del día",
+      "keep": "Lo que quiere conservar"
+    },
+    "statement": {
+      "what": "Qué",
+      "figure": "Dato",
+      "undone": "Cambios deshechos",
+      "queued": "Esperan su sí o su no",
+      "problem": "Problema",
+      "low": "Valor bajo, al mes",
+      "high": "Valor alto, al mes",
+      "status": "En qué punto está",
+      "sure": "Qué seguridad tiene la cifra"
+    },
+    "order": {
+      "email": "Correo del proveedor",
+      "deliverTo": "Entregar en",
+      "prepared": "Preparado el",
+      "status": "En qué punto está",
+      "note": "Nota",
+      "total": "Total previsto",
+      "unpriced": "Precio por confirmar",
+      "lines": "{count, plural, one {# línea} many {# líneas} other {# líneas}}"
     }
   },
   "shared": {
@@ -10213,7 +10336,7 @@
       "quietStretch": "un periodo tranquilo (el año pasado {count, plural, one {esa misma semana se quedó} many {esas mismas # semanas se quedaron} other {esas mismas # semanas se quedaron}} en {spread} su semana normal)",
       "outrun": "en el extremo prudente, unos {amount} más de salidas que de entradas cada semana",
       "startClose": "un punto de partida cercano a la línea: su efectivo de hoy es {amount}",
-      "unnamedCost": "Un coste",
+      "unnamedCost": "Un coste aún sin nombre",
       "sentence": "El dinero podría apretar {when, select, now {esta semana} other {la semana del {day}}}: en el extremo prudente el saldo queda en unos {low}, {line, select, buffer {por debajo de los {buffer} que quiere conservar} other {por debajo de cero, con la cuenta en descubierto}}{both, select, yes {; incluso en el extremo optimista se queda en unos {high}} other {}}. Por qué: {reasons}."
     },
     "scenario": {
@@ -10792,7 +10915,7 @@
       "estimated": "su estimación",
       "derived": "calculado a partir de sus otras cifras",
       "told": "tal como me lo indicó",
-      "unnamed": "Sin nombre",
+      "unnamed": "Un producto aún sin nombre",
       "perOrderCost": "Un coste por pedido",
       "bookingsExport": "su exportación de reservas",
       "capacitySource": "las {perWeek} citas a la semana que indicó × {weeks} semanas, menos las {taken} completadas del {from} al {to}",
@@ -11180,7 +11303,7 @@
       "noPrice": "no me ha indicado su precio",
       "currencies": "su precio está en {theirs} y el de usted en {yours}; sin convertir"
     },
-    "unnamed": "Competidor sin nombre",
+    "unnamed": "Un competidor aún sin nombre",
     "reason": {
       "notAddress": "no es una dirección web que yo pueda leer",
       "login": "pide iniciar sesión, y nunca leo páginas protegidas por un inicio de sesión",
@@ -11378,7 +11501,7 @@
     "failed": "No ha funcionado."
   },
   "teamWords": {
-    "untitledRole": "Rol sin título",
+    "untitledRole": "Un puesto aún sin nombre",
     "source": {
       "square": "las reservas de Square",
       "export": "su exportación de reservas"
@@ -12532,8 +12655,6 @@
       "supplier": "Proveedor",
       "cost": "Coste fijo",
       "order": "Número del pedido de compra",
-      "unnamedSupplier": "Un proveedor sin nombre",
-      "unnamedCost": "Un coste sin nombre",
       "payee": "Pagado a",
       "payeeOptional": "Pagado a (vacío: el nombre del proveedor)",
       "iban": "IBAN",
@@ -12610,7 +12731,6 @@
         "what": "Qué",
         "amount": "Importe",
         "prepare": "Preparar",
-        "unnamed": "Un coste de su lista",
         "quarterly": "Trimestral"
       }
     }
@@ -16247,5 +16367,51 @@
       }
     },
     "more": "{count, plural, one {# más} many {# más} other {# más}}"
+  },
+  "download": {
+    "label": "Descargar",
+    "excel": "Descargar en Excel",
+    "pdf": "Descargar en PDF"
+  },
+  "lexShow": {
+    "aria": "Lo que Lex está a punto de hacer",
+    "press": {
+      "change": "Hacer este cambio",
+      "stop": "Detenerlo todo",
+      "send": "Enviar",
+      "post": "Publicar",
+      "order": "Hacer el pedido",
+      "publish": "Publicar",
+      "prepare": "Prepararlo"
+    },
+    "notNow": "Ahora no",
+    "showMe": "Mostrármelo",
+    "undo": "Deshacer",
+    "close": "Cerrar",
+    "open": "Abrir la conversación",
+    "now": "Ahora",
+    "new": "Nuevo",
+    "exact": "Exactamente lo que sale",
+    "waiting": "Pendiente de usted",
+    "notFound": "No he podido señalar el sitio exacto, así que lo pongo aquí.",
+    "changed": "Esto ha cambiado desde que se lo mostré. No se ha enviado nada.",
+    "working": "Estoy en ello",
+    "checking": "No he podido conectar con ScaleX. Compruebo si ha salido adelante.",
+    "cantPress": "Tiene que pulsarlo alguien que pueda aprobarlo.",
+    "incomplete": "Todavía falta algo, así que esto aún no puede salir.",
+    "signIn": "Primero inicie sesión",
+    "part": {
+      "to": "Para",
+      "where": "Dónde",
+      "when": "Cuándo",
+      "subject": "Asunto",
+      "text": "Texto",
+      "amount": "Importe"
+    },
+    "amount": {
+      "none": "Este pedido no tiene precio",
+      "unpriced": "{count, plural, one {# línea no tiene precio} many {# de líneas no tienen precio} other {# líneas no tienen precio}}"
+    },
+    "rest": "{count, plural, one {# más después de este} many {# más después de este} other {# más después de este}}"
   }
 }

@@ -1,0 +1,259 @@
+/* Lex shows a change where it belongs (components/chat/LexShow.tsx;
+   specs/lex-shows-v1.md, 8): the calm mark on the place, the new value
+   written in beside the one set now, and the one bar that stays with it. */
+
+/* The place. The paper is tinted for as long as it waits; the full marker is
+   kept for the new value itself, the ink that would be laid down. */
+[data-lex-mark],
+[data-lex-mark] > th,
+[data-lex-mark] > td {
+  background-color: color-mix(in srgb, var(--marker) 26%, var(--paper)) !important;
+  color: var(--sheet-ink) !important;
+}
+[data-lex-mark] {
+  outline: 2px solid var(--marker);
+  outline-offset: 2px;
+  border-radius: var(--r-ctl, 0);
+  scroll-margin: calc(var(--sx-top, 60px) + 16px) 0 24px;
+}
+
+/* The new value beside the one set now. Whole from the first frame; it only
+   comes into sight from the left. */
+.ls-slot {
+  display: block;
+  flex: 1 1 100%;
+  margin-top: 6px;
+  text-align: inherit;
+}
+.ls-slot:empty {
+  display: none;
+}
+.ls-written {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sheet-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: ls-write var(--d-record) var(--ease-out) var(--d-move) backwards;
+}
+@keyframes ls-write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+.ls-now {
+  margin-right: 12px;
+  color: var(--sheet-ink-2);
+}
+.ls-new {
+  font-weight: 600;
+}
+.ls-k {
+  font-weight: 400;
+  color: var(--sheet-ink-2);
+}
+
+/* The bar: at the foot of the page's own column, left of Lex's dock. */
+.ls-wrap {
+  position: fixed;
+  right: 0;
+  bottom: 16px;
+  left: var(--sx-rail, 0px);
+  z-index: 46;
+  display: flex;
+  justify-content: center;
+  padding: 0 22px;
+  pointer-events: none;
+}
+:root:has(.lx-dock:not(.lx-leaving)) .ls-wrap {
+  right: var(--lx-dock);
+}
+.ls-bar.sheet {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--sheet-ink);
+  border-radius: var(--r-ctl, 0);
+  pointer-events: auto;
+  animation: ls-in var(--d-move) var(--ease-out);
+}
+/* The cursor rests on the bar itself only to say where it is. */
+.ls-bar:focus:not(:focus-visible) {
+  outline: none;
+}
+@keyframes ls-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.ls-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ls-head > svg {
+  flex: none;
+}
+.ls-say {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ls-note,
+.ls-line,
+.ls-values,
+.ls-error {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ls-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+}
+.ls-line {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ls-values {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ls-error {
+  font-size: 14px;
+  color: var(--alarm);
+}
+.ls-quiet {
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.ls-open {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -8px -8px -8px 0;
+}
+
+/* What would leave, word for word. Long text scrolls here and is never cut. */
+.ls-exact {
+  display: grid;
+  gap: 8px;
+  max-height: 40vh;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--rule-soft);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ls-exact > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0 12px;
+}
+.ls-exact dt {
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--sheet-ink-2);
+}
+.ls-exact dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ls-exact .ls-text dd {
+  white-space: pre-wrap;
+}
+
+.ls-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ls-acts:empty {
+  display: none;
+}
+.ls-acts .act {
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* The bar covers nothing: the page has its height to spare at its end, and
+   what is said at the foot of the screen stands above it. */
+:root:has(.ls-bar) .app-frame .app-main {
+  padding-bottom: calc(var(--ls-h, 140px) + 56px);
+}
+:root:has(.ls-bar) .ui-toasts {
+  bottom: calc(var(--ls-h, 140px) + 32px);
+}
+
+/* Lex's face gives way where there is no room for both. */
+@media (max-width: 1099px) {
+  :root:has(.ls-bar) .sx-fab {
+    display: none;
+  }
+}
+
+/* A phone: the full width, above the places. */
+@media (max-width: 759px) {
+  .ls-wrap {
+    bottom: calc(67px + env(safe-area-inset-bottom));
+    left: 0;
+    padding: 0;
+  }
+  .ls-bar.sheet {
+    max-width: none;
+    padding: 12px 14px;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .ls-exact > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ls-acts .act {
+    flex: 1 1 auto;
+  }
+  :root:has(.ls-bar) .app-frame .app-main {
+    padding-bottom: calc(var(--ls-h, 140px) + 92px + env(safe-area-inset-bottom));
+  }
+  :root:has(.ls-bar) .ui-toasts {
+    bottom: calc(var(--ls-h, 140px) + 80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The frame is drawn larger in a very wide window (app/shell.css); the bar
+   stands outside it and starts where the rail really ends. */
+@media (min-width: 1800px) {
+  .ls-wrap {
+    left: calc(var(--sx-rail, 0px) * 1.08);
+  }
+}
+@media (min-width: 2400px) {
+  .ls-wrap {
+    left: calc(var(--sx-rail, 0px) * 1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-written,
+  .ls-bar.sheet {
+    animation: none;
+  }
+}
+@media print {
+  .ls-wrap {
+    display: none;
+  }
+}

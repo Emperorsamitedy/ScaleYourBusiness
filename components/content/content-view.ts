@@ -15,6 +15,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import { openAt } from "../../lib/nav/new-tab";
 import { num } from "../sheet/num";
 
 const EN = (): Tr => englishTr("content");
@@ -32,6 +33,14 @@ export interface QueueItem {
   published_at: string | null;
   /** The owner's sentence: why it failed, why it's waiting, or that Meta didn't confirm it. */
   last_error?: string | null;
+}
+
+/** The open piece's heading: where a link to one piece lands. */
+export const OPEN_PIECE = "ct-open";
+
+/** One piece's own address: /content with that piece open. */
+export function pieceHref(id: string): string {
+  return openAt("/content", { item: id, focus: OPEN_PIECE });
 }
 
 export interface ChannelStrip {

@@ -16,9 +16,13 @@ import { LexFace } from "../brand/LexFace";
 import { Figures, figureAnchor } from "../graphs/Figures";
 import { OwnPages } from "../pages/OwnPages";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { ChangeCard } from "./ChangeCard";
+import { ShownLine } from "./ShownLine";
+import type { ShownHere } from "./ShownLine";
 import type { ChangeCardView, Turn } from "./chat-view";
 import { cardsFor, paragraphs, stamp } from "./chat-view";
+import { shownUnder } from "./lex-show-model";
 
 /** Lex's name with its face before it; the face works while an answer is on its way. */
 export function Speaker({ live = false }: { live?: boolean }) {
@@ -39,6 +43,7 @@ export function ChatTurn({
   locale,
   tr,
   onInterview,
+  shows = null,
   children,
 }: {
   turn: Turn;
@@ -55,6 +60,8 @@ export function ChatTurn({
    * from it.
    */
   onInterview?: () => void;
+  /** What Lex shows on its pages, and the way there (TASKS-TEDI 126). */
+  shows?: ShownHere | null;
   /** Anything the caller lays under the reply, such as the proposal it became. */
   children?: ReactNode;
 }) {
@@ -98,9 +105,9 @@ export function ChatTurn({
         {screens.length > 0 && (
           <p className="ak-links">
             {onInterview && screens.some((s) => s.route === "/intake") && (
-              <button type="button" className="act solid" onClick={onInterview}>
+              <InPlaceLink className="act solid" href="/chat?interview=1" onOpen={onInterview}>
                 {tr("interview.withLex")}
-              </button>
+              </InPlaceLink>
             )}
             {screens.map((s) => (
               <Link key={s.route} className="act" href={hrefOf(s)}>
@@ -111,7 +118,18 @@ export function ChatTurn({
         )}
         {turn.role === "system" &&
           cardsFor(turn.id, cards).map((c) => (
-            <ChangeCard key={c.id} card={c} onChanged={onChanged} />
+            <ChangeCard
+              key={c.id}
+              card={c}
+              onChanged={onChanged}
+              view={shows?.showing.find((v) => v.id === c.id) ?? null}
+              shows={shows}
+            />
+          ))}
+        {turn.role === "system" &&
+          shows &&
+          shownUnder(turn.id, shows.showing, cards).map((v) => (
+            <ShownLine key={v.id} view={v} onShow={shows.onShow} said={turn.text} />
           ))}
         {children}
       </div>

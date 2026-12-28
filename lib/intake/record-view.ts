@@ -154,15 +154,21 @@ export function toRecordFact(
   };
 }
 
-/** The fields that name a row, the best first: a cost has no name, but a label or what it is for. */
-const NAMING = ["name", "label", "category"];
+/**
+ * The fields that name a row, the best first: a cost has no name, but a label
+ * or what it is for; a role goes by its title, a goal by its own words.
+ */
+const NAMING = ["name", "label", "category", "role_title", "statement"];
+/** A sales channel is known by its type, else its platform (TASKS-TEDI 127). */
+const NAMING_CHANNEL = ["type", "platform"];
 
 /** Entity names, from each entity's own naming field: "offers.<id>" → "Mug", "costs.<id>" → "Rent". */
 function entityNames(rows: readonly CurrentRow[], words?: FactWords): Map<string, string> {
   const names = new Map<string, { text: string; rank: number }>();
   for (const row of rows) {
     const m = ENTITY_KEY.exec(row.field_key);
-    const rank = m ? NAMING.indexOf(m[3] ?? "") : -1;
+    const naming = m?.[1] === "channels" ? NAMING_CHANNEL : NAMING;
+    const rank = m ? naming.indexOf(m[3] ?? "") : -1;
     if (!m || rank === -1 || !VALUE_BEARING.has(row.status)) continue;
     const id = `${m[1]}.${m[2]}`;
     const text = words?.value(row.field_key, row.value) ?? repr(row.value);

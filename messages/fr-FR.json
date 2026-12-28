@@ -1336,10 +1336,6 @@
     "failed": "Vos faits ne se sont pas chargés. Rien n’est perdu, réessayez dans un instant.",
     "retry": "Réessayer",
     "reading": "Lecture de votre profil…",
-    "export": {
-      "current": "Faits financiers, CSV",
-      "history": "Chiffres antérieurs, CSV"
-    },
     "counts": {
       "observed": "{count, plural, one {<b>#</b> observé} many {<b>#</b> observés} other {<b>#</b> observés}}",
       "derived": "{count, plural, one {<b>#</b> calculé} many {<b>#</b> calculés} other {<b>#</b> calculés}}",
@@ -1482,8 +1478,8 @@
         "heading": "Tous les faits",
         "chart": "Voir les graphiques",
         "back": "Retour aux faits",
-        "download": "Exporter les faits financiers",
-        "earlier": "Exporter les chiffres antérieurs"
+        "download": "Données financières",
+        "earlier": "Données antérieures"
       },
       "search": "Chercher dans les faits",
       "showEarlier": "Afficher les valeurs antérieures",
@@ -1523,7 +1519,6 @@
     "fill": {
       "heading": "Informations encore manquantes",
       "lede": "Remplissez ce que vous savez. Le reste ne change pas.",
-      "unnamed": "Une ligne sans nom",
       "lookingUp": "Pour {name}, ScaleX cherche le site, les prix, la livraison, les horaires, les points forts et les points faibles. Rien à remplir ici.",
       "choose": "Choisir…",
       "yes": "Oui",
@@ -1609,7 +1604,27 @@
       "connect": "Connecter",
       "connectNamed": "Connecter {name}"
     },
-    "testPlan": "Tester un plan"
+    "testPlan": "Tester un plan",
+    "noName": {
+      "kind": {
+        "offer": "Un produit ou service encore sans nom",
+        "supplier": "Un fournisseur encore sans nom",
+        "competitor": "Un concurrent encore sans nom",
+        "channel": "Un canal de vente encore sans nom",
+        "cost_fixed": "Un coût régulier encore sans nom",
+        "cost_variable": "Un coût par vente encore sans nom",
+        "cost_item": "Un coût encore sans nom",
+        "staff_role": "Une personne ou un rôle encore sans nom",
+        "customer_segment": "Un type de client encore sans nom",
+        "goal": "Un objectif pas encore rédigé"
+      },
+      "blank": "Rien n’est encore noté",
+      "place": "numéro {n} sur {of} dans votre liste",
+      "fact": "{label} : {value}",
+      "nameIt": "Lui donner un nom",
+      "remove": "Retirer de la liste",
+      "first": "Remplissez d’abord « {field} ». La ligne affichera ensuite son nom."
+    }
   },
   "watch": {
     "meta": {
@@ -1672,7 +1687,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} lex_acts {Lex agit sur ma parole} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} lex_acts {Lex agit sur ma parole} lex_shows {Me montrer avant tout envoi} other {{module}}}",
       "analytics": "analyse, toujours active",
       "rolesNotPeople": "{module, select, team {équipe} other {{module}}} : des rôles, pas des personnes",
       "teamLink": "Voir l’écran de l’équipe"
@@ -2251,7 +2266,6 @@
         "forecasts": "prévisions justes"
       },
       "of": "{a} sur {b}",
-      "export": "Télécharger le CSV",
       "tab": {
         "everything": "Tout",
         "decisions": "Décisions",
@@ -7051,8 +7065,6 @@
       "sendingNow": "Envoi…",
       "markByHand": "Marquer comme envoyée à la main",
       "markingByHand": "Enregistrement…",
-      "download": "Télécharger",
-      "downloadPdf": "Télécharger le PDF",
       "print": "Ouvrir pour imprimer",
       "result": {
         "sent": "Envoyée au fournisseur.",
@@ -7242,7 +7254,51 @@
         "cancelNone": "Il n'y a aucune commande envoyée à un fournisseur que je puisse annuler.",
         "cancelThenOrder": "L'e-mail prévient le fournisseur qu'une nouvelle commande suit. Demandez-la-moi et j'enverrai la nouvelle."
       },
-      "pages": "Je cherche vos pages d’après le nom, la ville et le site de votre entreprise. Aucune n’est enregistrée avant votre oui."
+      "pages": "Je cherche vos pages d’après le nom, la ville et le site de votre entreprise. Aucune n’est enregistrée avant votre oui.",
+      "shown": {
+        "wait": "{count, plural, one {C’est préparé, et rien n’est parti. J’attends que vous appuyiez.} many {J’en ai préparé #, et rien n’est parti. Chacun attend que vous appuyiez.} other {J’en ai préparé #, et rien n’est parti. Chacun attend que vous appuyiez.}}",
+        "reviewOnScreen": "Voici la réponse que je publierais. Rien n’est encore publié. Vous pouvez la publier depuis {screen}.",
+        "signIn": "Connectez-vous d’abord, pour que votre nom y figure.",
+        "noUndo": "Ceci ne peut pas être annulé d’ici.",
+        "ownLink": "[le lien de désinscription propre à chaque personne]",
+        "to": {
+          "people": "{count, plural, one {# personne de {group}} many {# de personnes de {group}} other {# personnes de {group}}}"
+        },
+        "where": {
+          "assistant": "Les réponses que votre assistant donne aux clients",
+          "email": "Un e-mail à vos clients",
+          "shop": "Votre boutique"
+        },
+        "line": {
+          "followUp": "E-mail de relance à {who}",
+          "campaign": "{count, plural, one {E-mail à # personne de {group}} many {E-mail à # de personnes de {group}} other {E-mail à # personnes de {group}}}",
+          "review": "Votre réponse à {who} sur Google",
+          "post": "Votre publication : {title}",
+          "site": "Une modification du texte de votre site",
+          "order": "Commande {number} à {supplier}",
+          "cancel": "Annulation de la commande {number} auprès de {supplier}",
+          "payment": "Un paiement à {payee}, à envoyer depuis votre banque",
+          "promote": "{capability} est maintenant au niveau {station}"
+        },
+        "said": {
+          "posted": "C’est publié.",
+          "published": "C’est publié. Votre assistant peut donner cette réponse dès maintenant.",
+          "changed": "C’est modifié.",
+          "paymentReady": "C’est prêt. Le fichier bancaire est sur Paiements, à envoyer depuis votre propre banque.",
+          "approvedEmail": "Le plan a votre accord. L’e-mail lui-même attend encore le sien.",
+          "approvedOwner": "Votre accord est enregistré. La mise en œuvre reste à votre charge.",
+          "approvedAt": "Vous avez donné votre accord. Départ prévu le {when}.",
+          "approvedNext": "Vous avez donné votre accord, et cela part sous peu.",
+          "realWritesOff": "Vous avez donné votre accord. Les modifications hors de ScaleX sont désactivées en ce moment, donc rien n’est parti.",
+          "running": "C’est en cours d’exécution.",
+          "undone": "Tout est revenu comme avant.",
+          "declined": "Vous avez dit non, donc rien n’est parti.",
+          "closed": "C’est clos, et rien n’est parti.",
+          "unknown": "Je ne peux pas savoir si cela est passé. Vérifiez sur la page avant de le redemander.",
+          "moved": "Ceci a changé depuis que je vous l’ai montré, donc rien n’est parti. Voici où cela en est.",
+          "cantRead": "Je ne peux pas tout montrer pour l’instant, donc rien n’est parti."
+        }
+      }
     }
   },
   "mode": {
@@ -10013,29 +10069,96 @@
     }
   },
   "exports": {
+    "total": "Total",
     "money": {
-      "field": "champ",
-      "label": "libellé",
-      "amount": "montant",
-      "currency": "devise",
-      "status": "statut",
-      "source": "source",
-      "source_detail": "détail de la source",
-      "confidence": "confiance",
-      "observed_at": "observé le",
-      "recorded_at": "enregistré le",
-      "derived_from": "dérivé de",
-      "formula": "formule",
-      "superseded_at": "remplacé le"
+      "title": "Données financières",
+      "earlierTitle": "Données financières antérieures",
+      "figure": "Donnée",
+      "amount": "Montant",
+      "from": "D’où elle vient",
+      "since": "Valable depuis",
+      "until": "Valable jusqu’au",
+      "how": "Comment elle est calculée",
+      "uses": "Utilise : {list}",
+      "names": {
+        "presence_open_hour_cost": "coût d’une heure d’ouverture",
+        "offers_physical_inventory_storage_cost_monthly": "coût du stockage par mois",
+        "offers_physical_inventory_dead_stock_value": "valeur du stock invendable",
+        "revenue_monthly_revenue": "chiffre d’affaires mensuel",
+        "costs_debt": "prêts et crédits à rembourser",
+        "costs_cash_available": "trésorerie disponible",
+        "costs_cash_buffer": "minimum à garder sur le compte",
+        "costs_gross_margin": "marge brute",
+        "marketing_monthly_ad_spend": "dépenses publicitaires par mois",
+        "marketing_monthly_ad_ceiling": "plafond de dépenses publicitaires par mois",
+        "marketing_cost_per_purchase": "coût d’une vente par la publicité",
+        "price": "prix",
+        "cost_to_deliver": "coût unitaire",
+        "margin_amount_stated": "bénéfice par vente",
+        "purchase_price": "prix d’achat habituel",
+        "revenue_monthly": "chiffre d’affaires par mois",
+        "cost_monthly": "coût par mois",
+        "amount": "montant",
+        "average_spend": "dépense moyenne"
+      }
     },
     "history": {
-      "when": "date",
-      "kind": "type",
-      "entry": "entrée",
-      "reference": "référence",
-      "detail": "détail",
-      "by": "effectué par",
-      "note": "note"
+      "when": "Quand",
+      "what": "Ce qui s’est passé",
+      "about": "De quoi il s’agissait",
+      "detail": "Détails",
+      "by": "Qui",
+      "reference": "Référence",
+      "runs": "s’exécute le {day}"
+    },
+    "stock": {
+      "title": "Liste du stock",
+      "counted": "Compté le",
+      "source": "Lu depuis",
+      "delivery": "Délai de livraison en jours",
+      "deliveryNone": "Pas encore indiqué",
+      "statedCost": "Certains montants utilisent le coût que vous avez donné, et non un coût lu dans votre boutique."
+    },
+    "cash": {
+      "title": "Trésorerie, semaine par semaine",
+      "slowGood": "« Faible » est le bas de vos propres ventes, « bon » est le haut.",
+      "week": "Semaine du",
+      "inSlow": "Entre, faible",
+      "inGood": "Entre, bon",
+      "outSlow": "Sort, faible",
+      "outGood": "Sort, bon",
+      "leftSlow": "Reste à la fin, faible",
+      "leftGood": "Reste à la fin, bon",
+      "bills": "Factures de ces semaines",
+      "day": "Jour",
+      "bill": "Facture",
+      "built": "Sur quoi cela repose",
+      "what": "Quoi",
+      "figure": "Donnée",
+      "start": "En banque",
+      "startOn": "Solde du",
+      "keep": "Ce que vous voulez garder"
+    },
+    "statement": {
+      "what": "Quoi",
+      "figure": "Donnée",
+      "undone": "Changements annulés",
+      "queued": "Attendent votre oui ou votre non",
+      "problem": "Problème",
+      "low": "Bas de la fourchette, par mois",
+      "high": "Haut de la fourchette, par mois",
+      "status": "Où cela en est",
+      "sure": "Fiabilité du chiffre"
+    },
+    "order": {
+      "email": "E-mail du fournisseur",
+      "deliverTo": "Livrer à",
+      "prepared": "Préparée le",
+      "status": "Où elle en est",
+      "note": "Remarque",
+      "total": "Total prévu",
+      "unpriced": "Prix à confirmer",
+      "lines": "{count, plural, one {# ligne} many {# lignes} other {# lignes}}"
     }
   },
   "shared": {
@@ -10213,7 +10336,7 @@
       "quietStretch": "une période calme (l’an dernier, {count, plural, one {la même semaine a tourné} many {les # mêmes semaines ont tourné} other {les # mêmes semaines ont tourné}} à {spread} votre semaine normale)",
       "outrun": "environ {amount} de plus qui sort qu’il n’en entre chaque semaine, dans le cas prudent",
       "startClose": "un point de départ proche de la ligne : votre trésorerie aujourd’hui est de {amount}",
-      "unnamedCost": "Un coût",
+      "unnamedCost": "Un coût encore sans nom",
       "sentence": "L’argent pourrait se faire rare {when, select, now {cette semaine} other {la semaine du {day}}} : dans le cas prudent, le solde est d’environ {low}, {line, select, buffer {sous la réserve de {buffer} que vous voulez garder} other {sous zéro, un compte à découvert}}{both, select, yes { ; même dans le cas optimiste, il est d’environ {high}} other {}}. Pourquoi : {reasons}."
     },
     "scenario": {
@@ -10792,7 +10915,7 @@
       "estimated": "votre estimation",
       "derived": "calculé à partir de vos autres chiffres",
       "told": "comme vous me l’avez dit",
-      "unnamed": "Sans nom",
+      "unnamed": "Un produit encore sans nom",
       "perOrderCost": "Un coût par commande",
       "bookingsExport": "votre export de réservations",
       "capacitySource": "vos {perWeek} rendez-vous par semaine déclarés × {weeks} semaines, moins les {taken} honorés du {from} au {to}",
@@ -11180,7 +11303,7 @@
       "noPrice": "vous ne m’avez pas indiqué votre prix",
       "currencies": "prix en {theirs}, le vôtre en {yours} ; non converti"
     },
-    "unnamed": "Concurrent sans nom",
+    "unnamed": "Un concurrent encore sans nom",
     "reason": {
       "notAddress": "ce n’est pas une adresse web que je peux lire",
       "login": "elle demande une connexion, et je ne lis jamais les pages qui en exigent une",
@@ -11378,7 +11501,7 @@
     "failed": "Cela n’a pas fonctionné."
   },
   "teamWords": {
-    "untitledRole": "Rôle sans titre",
+    "untitledRole": "Un rôle encore sans nom",
     "source": {
       "square": "les réservations Square",
       "export": "votre export de réservations"
@@ -12532,8 +12655,6 @@
       "supplier": "Fournisseur",
       "cost": "Coût fixe",
       "order": "Numéro du bon de commande",
-      "unnamedSupplier": "Un fournisseur sans nom",
-      "unnamedCost": "Un coût sans nom",
       "payee": "Payé à",
       "payeeOptional": "Payé à (vide : le nom du fournisseur)",
       "iban": "IBAN",
@@ -12610,7 +12731,6 @@
         "what": "Quoi",
         "amount": "Montant",
         "prepare": "Préparer",
-        "unnamed": "Un coût de votre liste",
         "quarterly": "Trimestriel"
       }
     }
@@ -16247,5 +16367,51 @@
       }
     },
     "more": "{count, plural, one {# de plus} many {# de plus} other {# de plus}}"
+  },
+  "download": {
+    "label": "Télécharger",
+    "excel": "Télécharger en Excel",
+    "pdf": "Télécharger en PDF"
+  },
+  "lexShow": {
+    "aria": "Ce que Lex s’apprête à faire",
+    "press": {
+      "change": "Faire cette modification",
+      "stop": "Tout arrêter",
+      "send": "Envoyer",
+      "post": "Publier",
+      "order": "Commander",
+      "publish": "Publier",
+      "prepare": "Préparer"
+    },
+    "notNow": "Pas maintenant",
+    "showMe": "Me montrer",
+    "undo": "Annuler l’action",
+    "close": "Fermer",
+    "open": "Ouvrir la conversation",
+    "now": "Actuel",
+    "new": "Nouveau",
+    "exact": "Exactement ce qui part",
+    "waiting": "En attente de votre décision",
+    "notFound": "Je n’ai pas pu montrer l’endroit exact, alors le voici.",
+    "changed": "Ceci a changé depuis que je vous l’ai montré. Rien n’a été envoyé.",
+    "working": "Je m’en occupe",
+    "checking": "Je n’ai pas pu joindre ScaleX. Je vérifie si c’est passé.",
+    "cantPress": "Quelqu’un qui peut valider doit appuyer ici.",
+    "incomplete": "Il manque encore quelque chose, donc ceci ne peut pas partir pour l’instant.",
+    "signIn": "Connectez-vous d’abord",
+    "part": {
+      "to": "À",
+      "where": "Où",
+      "when": "Quand",
+      "subject": "Objet",
+      "text": "Texte",
+      "amount": "Montant"
+    },
+    "amount": {
+      "none": "Aucun prix sur cette commande",
+      "unpriced": "{count, plural, one {# ligne n’a pas de prix} many {# de lignes n’ont pas de prix} other {# lignes n’ont pas de prix}}"
+    },
+    "rest": "{count, plural, one {Encore # ensuite} many {Encore # ensuite} other {Encore # ensuite}}"
   }
 }

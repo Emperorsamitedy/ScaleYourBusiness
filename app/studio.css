@@ -151,7 +151,7 @@ form.st-brief-form > button.act {
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.st-link[aria-pressed="true"] {
+.st-link[aria-current="true"] {
   font-weight: 600;
   text-decoration-thickness: 2px;
 }

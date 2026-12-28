@@ -3,6 +3,7 @@
 
 import type { InputSpec } from "../interviewer/harness/answers";
 import { ownWordsIn } from "../core/enum-value";
+import { namingFieldsOf } from "./unnamed-row";
 
 /** Input types a single field can be filled with from the fact sheet. */
 export const FILLABLE_INPUTS: ReadonlySet<string> = new Set([
@@ -37,6 +38,30 @@ export function missingEntityFields<F extends { key: string; input: InputSpec }>
       !(schemaKey === "offer" && f.key === "kind") &&
       !givenAnotherWay(schemaKey, f.key, recordedKeys, zeroShare),
   );
+}
+
+/**
+ * Pure: the fields that count as recorded, given what the row is called. A row
+ * with no name is asked for the field that names it even after a "not sure"
+ * (TASKS-TEDI 127): without one, nobody can tell which row the rest is about.
+ */
+export function recordedForFill(
+  prefix: string,
+  recorded: ReadonlySet<string>,
+  name: string | null,
+): ReadonlySet<string> {
+  if (name !== null) return recorded;
+  const naming = namingFieldsOf(prefix);
+  return new Set([...recorded].filter((key) => !naming.includes(key)));
+}
+
+/** Pure: a row's fields with the ones that name it first, each group in the bank's order. */
+export function namingFirst<F extends { key: string }>(prefix: string, fields: readonly F[]): F[] {
+  const naming = namingFieldsOf(prefix);
+  return [
+    ...fields.filter((f) => naming.includes(f.key)),
+    ...fields.filter((f) => !naming.includes(f.key)),
+  ];
 }
 
 /** Pure: a cost's field the row's other fields already stand in for. */
@@ -76,11 +101,12 @@ export function fillRowName(
         : raw;
     if (typeof value !== "string" || value.trim() === "") return null;
     const option = fields.find((f) => f.key === key)?.options.find((o) => o.code === value);
-    return option?.label ?? value;
+    return option?.label ?? value.trim();
   };
-  const name = word("name");
-  if (name !== null) return name;
-  if (fields.some((f) => f.key === "name")) return null;
+  // One field is the name of these: a product's name, a role's title, a goal's own words.
+  for (const key of ["name", "role_title", "statement"]) {
+    if (fields.some((f) => f.key === key)) return word(key);
+  }
   // A cost goes by its label, else its category ("Software").
   const label = word("label") ?? word("category");
   if (label !== null) return label;

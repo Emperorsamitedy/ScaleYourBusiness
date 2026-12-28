@@ -24,6 +24,9 @@ import {
 import type { MutableRefObject } from "react";
 import type { ChangeCardView, Turn } from "./chat-view";
 import { upsertCard } from "./chat-view";
+import type { ShowPress, ShowingView } from "../../lib/assistant/show";
+import type { Arrival, PressResult } from "./lex-show-model";
+import { mergeShowing, pressResult, readAgainIn } from "./lex-show-model";
 
 export type ChatState =
   | { phase: "loading" }
@@ -43,6 +46,12 @@ export type ChatState =
        * for a refusal that gave its reason.
        */
       retry: string | null;
+      /** What Lex shows on its page (TASKS-TEDI 126), one for each row in the thread. */
+      showing: ShowingView[];
+      /** What the last message made: Lex goes there once (components/chat/LexShow). */
+      arrived: Arrival | null;
+      /** A press nobody answered: its row is read until it says what happened. */
+      checking: string | null;
     };
 
 /** The service's own ceiling on one message (lib/chat/service.ts). */
@@ -104,6 +113,12 @@ export interface Chat {
   retry: (failed: string) => Promise<void>;
   /** A change card after a click on it. */
   onChanged: (card: ChangeCardView) => void;
+  /** The press on what is shown: its row, and the stamp of what was on screen. */
+  press: (id: string, seen: string) => Promise<PressResult>;
+  /** Undoes one that was carried out, where the engine kept what it needs. */
+  undo: (id: string) => Promise<PressResult>;
+  /** Reads the rows again without touching the draft; false when it couldn't. */
+  reread: () => Promise<boolean>;
   reload: () => Promise<void>;
 }
 
@@ -127,13 +142,19 @@ export function useChatCore(lazy = false): SharedChat {
   const draftRef = useRef("");
   const started = useRef(false);
   const queued = useRef<{ text: string; failed: string } | null>(null);
+  // Raised by every answer that changes a row: a read that began before it is old news.
+  const turn = useRef(0);
 
   const reload = useCallback(async () => {
     try {
       const res = await fetch("/api/chat");
       if (res.status === 401) return setState({ phase: "signedout" });
       if (!res.ok) return setState({ phase: "error" });
-      const j = (await res.json()) as { turns: Turn[]; changes?: ChangeCardView[] };
+      const j = (await res.json()) as {
+        turns: Turn[];
+        changes?: ChangeCardView[];
+        showing?: ShowingView[];
+      };
       setState({
         phase: "ready",
         turns: j.turns,
@@ -142,11 +163,121 @@ export function useChatCore(lazy = false): SharedChat {
         busy: false,
         lastProposal: null,
         retry: null,
+        showing: j.showing ?? [],
+        arrived: null,
+        checking: null,
       });
     } catch {
       setState({ phase: "error" });
     }
   }, []);
+
+  const reread = useCallback(async (): Promise<boolean> => {
+    const began = turn.current;
+    try {
+      const res = await fetch("/api/chat", { cache: "no-store" });
+      if (res.status === 401) {
+        setState({ phase: "signedout" });
+        return true;
+      }
+      if (!res.ok) return false;
+      const j = (await res.json()) as {
+        turns: Turn[];
+        changes?: ChangeCardView[];
+        showing?: ShowingView[];
+      };
+      if (began !== turn.current) return false;
+      setState((cur) =>
+        cur.phase !== "ready"
+          ? cur
+          : {
+              ...cur,
+              // A message on its way, or one that failed, is only on this screen.
+              turns: cur.busy || cur.retry !== null ? cur.turns : j.turns,
+              cards: j.changes ?? [],
+              showing: j.showing ?? [],
+            },
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const tell = useCallback(async (body: ShowPress): Promise<PressResult> => {
+    let status: number | null = null;
+    let j: { showing?: ShowingView[]; change?: ChangeCardView | null; error?: string } = {};
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      status = res.status;
+      j = (await res.json().catch(() => ({}))) as typeof j;
+    } catch {
+      // No answer: the row is read until it says what happened.
+    }
+    turn.current += 1;
+    const result = pressResult(status, j);
+    const fresh = Array.isArray(j.showing) ? j.showing : [];
+    const card = j.change ?? null;
+    setState((cur) =>
+      cur.phase === "ready"
+        ? {
+            ...cur,
+            showing: mergeShowing(cur.showing, fresh),
+            cards: card ? upsertCard(cur.cards, card) : cur.cards,
+            checking: result.kind === "unknown" ? body.change_id : cur.checking,
+          }
+        : cur,
+    );
+    return result;
+  }, []);
+
+  const unsure = state.phase === "ready" ? state.checking : null;
+  useEffect(() => {
+    if (unsure === null) return;
+    let alive = true;
+    let reading = false;
+    let attempt = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const read = async () => {
+      if (reading) return;
+      reading = true;
+      attempt += 1;
+      const known = await reread();
+      reading = false;
+      if (!alive) return;
+      if (known) {
+        setState((cur) =>
+          cur.phase === "ready" && cur.checking === unsure ? { ...cur, checking: null } : cur,
+        );
+      } else wait();
+    };
+    const wait = () => {
+      const ms = readAgainIn(attempt);
+      if (ms !== null) timer = setTimeout(() => void read(), ms);
+    };
+    const online = () => {
+      clearTimeout(timer);
+      attempt = 0;
+      void read();
+    };
+    window.addEventListener("online", online);
+    wait();
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      window.removeEventListener("online", online);
+    };
+  }, [unsure, reread]);
+
+  const press = useCallback(
+    (id: string, seen: string) => tell({ action: "confirm", change_id: id, seen }),
+    [tell],
+  );
+  const undo = useCallback((id: string) => tell({ action: "undo", change_id: id }), [tell]);
 
   const ensure = useCallback(() => {
     if (started.current) return;
@@ -185,6 +316,8 @@ export function useChatCore(lazy = false): SharedChat {
         intent: null,
       };
       if (fromDraft) draftRef.current = "";
+      // The screen the question is asked from, so Lex knows where the owner is.
+      const asked = window.location.pathname;
       setState({
         ...s,
         turns: [...before, optimistic],
@@ -198,27 +331,30 @@ export function useChatCore(lazy = false): SharedChat {
       let error: string | null = null;
       let proposal: string | null = null;
       let card: ChangeCardView | null = null;
+      let made: ShowingView[] = [];
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          // The screen the question is asked from, so Lex knows where the owner is.
-          body: JSON.stringify({ text, path: window.location.pathname }),
+          body: JSON.stringify({ text, path: asked }),
         });
         status = res.status;
         const j = (await res.json().catch(() => ({}))) as {
           reply?: Turn;
           proposal_id?: string | null;
           change?: ChangeCardView | null;
+          showing?: ShowingView[];
           error?: string;
         };
         reply = j.reply ? { ...j.reply, intent: j.reply.intent ?? null } : null;
         error = j.error ?? null;
         proposal = j.proposal_id ?? null;
         card = j.change ?? null;
+        made = j.showing ?? [];
       } catch {
         // Unreachable server: `failed` says so below.
       }
+      turn.current += 1;
       setState((cur) => {
         if (cur.phase !== "ready") return cur;
         const turns = reply
@@ -240,6 +376,11 @@ export function useChatCore(lazy = false): SharedChat {
           busy: false,
           lastProposal: proposal,
           retry: reply === null && canRetry(status) ? text : null,
+          showing: mergeShowing(cur.showing, made),
+          arrived:
+            made.length > 0
+              ? { ids: made.map((v) => v.id), path: asked, n: (cur.arrived?.n ?? 0) + 1 }
+              : cur.arrived,
         };
       });
     },
@@ -284,8 +425,20 @@ export function useChatCore(lazy = false): SharedChat {
   }, [phase, post]);
 
   const chat = useMemo<Chat>(
-    () => ({ state, draftRef, setDraft, send, ask, retry, onChanged, reload }),
-    [state, setDraft, send, ask, retry, onChanged, reload],
+    () => ({
+      state,
+      draftRef,
+      setDraft,
+      send,
+      ask,
+      retry,
+      onChanged,
+      press,
+      undo,
+      reread,
+      reload,
+    }),
+    [state, setDraft, send, ask, retry, onChanged, press, undo, reread, reload],
   );
   return useMemo(() => ({ chat, ensure }), [chat, ensure]);
 }

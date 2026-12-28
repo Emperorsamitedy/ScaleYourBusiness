@@ -110,7 +110,7 @@
   margin-top: 2px;
   font-weight: 400;
 }
-/* A row is its own control (2026-11-20): the name is a button and its reach
+/* A row is its own control (2026-11-20): the name is a link and its reach
    covers the whole row, where a column of fifteen "Open" buttons stood. The
    open customer's row is tinted; the keyboard's place is ringed on the row. */
 .cu-screen .cu-table tbody tr {
@@ -130,6 +130,7 @@
   font: inherit;
   font-weight: 600;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .cu-screen .cu-pick::after {

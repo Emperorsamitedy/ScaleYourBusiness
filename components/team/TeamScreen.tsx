@@ -183,6 +183,7 @@ function RefusedView({ r }: { r: Refused }) {
 function RolesCard({ roles }: { roles: Ok["roles"] }) {
   const t = useTranslations("team");
   const { tr, locale } = useTr("team");
+  const nameIt = useTr("factsheet.noName").tr;
   return (
     <SheetCard title={tr("roles.label")}>
       {roles.length === 0 ? (
@@ -196,6 +197,12 @@ function RolesCard({ roles }: { roles: Ok["roles"] }) {
               <span>
                 {r.role}
                 {r.rows > 1 && <span className="tm-sub"> × {fig(r.rows, locale)}</span>}
+                {r.untitled && (
+                  <>
+                    {" "}
+                    <Link href="/intake?change=operations.staff">{nameIt("nameIt")}</Link>
+                  </>
+                )}
               </span>
               <span className="tm-fig">
                 {r.hours_per_week === null

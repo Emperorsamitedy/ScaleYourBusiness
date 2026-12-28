@@ -32,6 +32,8 @@ import { Figures } from "../graphs/Figures";
 import { AdsTabs } from "../grow/AdsTabs";
 import { ToolIntro } from "../grow/ToolIntro";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { followedWords } from "../style/followed";
 import type { Tr } from "../../lib/i18n/tr";
 import {
@@ -356,6 +358,9 @@ function BriefForm({
   );
 }
 
+/** The brief's name: where a link to an earlier brief lands. */
+const OPEN_BRIEF = "st-open-brief";
+
 function BriefCard({
   brief,
   watchingUntil,
@@ -373,7 +378,7 @@ function BriefCard({
   return (
     <SheetCard
       label={dayText(brief.created_at, locale)}
-      title={brief.campaign}
+      title={<span id={OPEN_BRIEF}>{brief.campaign}</span>}
       meta={
         <>
           {brief.trend &&
@@ -1008,7 +1013,9 @@ export function StudioScreen() {
   }
   if (!data) return <Frame title={tr("loading")} />;
 
-  const brief = data.briefs.find((b) => b.id === shown) ?? data.briefs[0] ?? null;
+  // A brief opened in a tab of its own is named in the address.
+  const wanted = shown ?? askedOpen(window.location.search, "brief");
+  const brief = data.briefs.find((b) => b.id === wanted) ?? data.briefs[0] ?? null;
 
   return (
     <Frame title={tr("headline.next")}>
@@ -1045,14 +1052,14 @@ export function StudioScreen() {
             {data.briefs.map((b, i) => (
               <span key={b.id}>
                 {i > 0 && " · "}
-                <button
-                  type="button"
+                <InPlaceLink
                   className="st-link"
-                  aria-pressed={brief?.id === b.id}
-                  onClick={() => setShown(b.id)}
+                  href={openAt("/studio", { brief: b.id, focus: OPEN_BRIEF })}
+                  aria-current={brief?.id === b.id ? "true" : undefined}
+                  onOpen={() => setShown(b.id)}
                 >
                   {b.campaign} ({dayText(b.created_at, locale)})
-                </button>
+                </InPlaceLink>
               </span>
             ))}
           </p>

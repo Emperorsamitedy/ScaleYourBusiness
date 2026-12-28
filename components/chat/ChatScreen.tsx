@@ -37,6 +37,7 @@ import Link from "next/link";
 import { useMessages } from "next-intl";
 import { businessNoun } from "../../lib/core/business-noun";
 import { knowsNothing } from "../home/next-steps";
+import { useLexShow } from "../nav/NavContext";
 import { useTr } from "../sheet/useTr";
 import { Skeleton } from "../ui/Skeleton";
 import { ChatBusy, ChatTurn } from "./ChatTurn";
@@ -50,6 +51,7 @@ import { earlierQuestions } from "./chat-view";
 import type { Turn } from "./chat-view";
 import { asksForInterview } from "./interview-model";
 import type { InterviewStart } from "./interview-model";
+import { shownUnder } from "./lex-show-model";
 import { useChat } from "./useChat";
 import "../../app/chat.css";
 
@@ -67,6 +69,7 @@ export function chipQuestions(messages: unknown): string[] {
 export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
   const chat = useChat();
   const { state } = chat;
+  const onShow = useLexShow();
   // "your salon", "your gym" — from the business_type answer; "your business" until known.
   const [englishNoun, setNoun] = useState(businessNoun(null));
   // How many facts the business has told; null until the menu's read answers.
@@ -186,11 +189,16 @@ export function ChatScreen({ asked }: { asked: InterviewStart | null }) {
       now={now}
       locale={locale}
       tr={tr}
+      shows={{ showing: s.showing, checking: s.checking, onShow, onPress: chat.press }}
       {...(interviewing ? {} : { onInterview: startInterview })}
     >
-      {i === s.turns.length - 1 && turn.role === "system" && s.lastProposal && (
-        <InPlaceDecision id={s.lastProposal} />
-      )}
+      {/* One Lex shows on its page is answered there, under its exact words. */}
+      {i === s.turns.length - 1 &&
+        turn.role === "system" &&
+        s.lastProposal &&
+        shownUnder(turn.id, s.showing, s.cards).length === 0 && (
+          <InPlaceDecision id={s.lastProposal} />
+        )}
       <TryAgain chat={chat} turn={turn} last={i === s.turns.length - 1} tr={tr} />
     </ChatTurn>
   );

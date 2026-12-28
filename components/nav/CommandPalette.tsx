@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import type { NavAccess } from "../../app/api/nav/route";
 import { IconButton } from "../ui/IconButton";
 import { Kbd } from "../ui/Kbd";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { useOverlay } from "../ui/overlay";
 import { useLex } from "./NavContext";
 import type { PaletteItem, PaletteKind } from "./palette-model";
@@ -102,7 +103,8 @@ export function CommandPalette({
     }));
     const others = access?.businesses.filter((b) => !b.current) ?? [];
     const actions: PaletteItem[] = [
-      { id: "action:ask", kind: "action", label: nav("ask") },
+      // Lex opens beside the page; in a tab of his own he is the conversation.
+      { id: "action:ask", kind: "action", label: nav("ask"), href: "/chat" },
       ...others.map((b): PaletteItem => ({
         id: `action:switch:${b.account_id}`,
         kind: "action",
@@ -222,7 +224,11 @@ export function CommandPalette({
               } else if (e.key === "Enter" && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 const row = rows[at];
-                if (row) run(row);
+                if (!row) return;
+                // The field keeps the keyboard, so Ctrl or Cmd with Enter is answered here.
+                if (row.href && (e.ctrlKey || e.metaKey))
+                  window.open(row.href, "_blank", "noopener");
+                else run(row);
               }
             }}
           />
@@ -233,28 +239,41 @@ export function CommandPalette({
         </div>
         <div id={`${id}-list`} className="ui-palette-list" role="listbox" aria-label={t("label")}>
           {rows.length === 0 && <p className="ui-palette-empty">{t("empty")}</p>}
-          {rows.map((row, i) => (
-            <div key={row.id} role="presentation">
-              {(i === 0 || rows[i - 1]?.kind !== row.kind) && (
-                <p className="ui-palette-group" role="presentation">
-                  {heading[row.kind]}
-                </p>
-              )}
-              <div
-                id={`${id}-${i}`}
-                role="option"
-                aria-selected={i === at}
-                className={`ui-palette-row${i === at ? " on" : ""}`}
-                onPointerMove={() => setActive(i)}
-                onClick={() => run(row)}
-              >
+          {rows.map((row, i) => {
+            const option = {
+              id: `${id}-${i}`,
+              role: "option",
+              "aria-selected": i === at,
+              className: `ui-palette-row${i === at ? " on" : ""}`,
+              onPointerMove: () => setActive(i),
+            };
+            const words = (
+              <>
                 <span className="ui-palette-label">
                   {row.kind === "ask" ? t("askLine", { question: row.label }) : row.label}
                 </span>
                 {row.hint && <span className="ui-palette-hint">{row.hint}</span>}
+              </>
+            );
+            return (
+              <div key={row.id} role="presentation">
+                {(i === 0 || rows[i - 1]?.kind !== row.kind) && (
+                  <p className="ui-palette-group" role="presentation">
+                    {heading[row.kind]}
+                  </p>
+                )}
+                {row.href ? (
+                  <InPlaceLink {...option} href={row.href} tabIndex={-1} onOpen={() => run(row)}>
+                    {words}
+                  </InPlaceLink>
+                ) : (
+                  <div {...option} onClick={() => run(row)}>
+                    {words}
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <p className="ui-palette-foot" aria-hidden="true">
           <span>

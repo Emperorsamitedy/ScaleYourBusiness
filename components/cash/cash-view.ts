@@ -12,7 +12,7 @@
 
 import type { CashView } from "../../app/api/cash/route";
 import type { CashForecast, CashReady, Range, SourceLine } from "../../lib/cash/model";
-import { CASH, wholeMoney } from "../../lib/cash/model";
+import { CASH, outUncounted, wholeMoney } from "../../lib/cash/model";
 import type { ScenarioCell } from "../../lib/cash/scenarios";
 import { cashEnglish } from "../../lib/cash/words";
 import { shortDate } from "../../lib/charts/model";
@@ -255,6 +255,7 @@ export interface WeekRow {
 export function weekRows(f: CashReady, words: CashWords = ENGLISH()): WeekRow[] {
   const { tr, locale } = words;
   const cur = f.currency;
+  const none = outUncounted(f);
   return f.weeks.map((w) => {
     const dated = w.fixed_out + w.debt_out;
     const out: Range = {
@@ -265,11 +266,13 @@ export function weekRows(f: CashReady, words: CashWords = ENGLISH()): WeekRow[] 
       key: w.start,
       week: tr("view.weekOf", { day: shortDate(w.start, locale) }),
       money_in: rangeText(w.money_in, cur, words),
-      going_out: rangeText(
-        { low: Math.min(out.low, out.high), high: Math.max(out.low, out.high) },
-        cur,
-        words,
-      ),
+      going_out:
+        none ??
+        rangeText(
+          { low: Math.min(out.low, out.high), high: Math.max(out.low, out.high) },
+          cur,
+          words,
+        ),
       due:
         w.due.length === 0
           ? "-"

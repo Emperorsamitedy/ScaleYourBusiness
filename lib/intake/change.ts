@@ -480,6 +480,7 @@ export async function changeRows(
         fields: list.fields,
         rows: added,
         currency: o.currency,
+        locale: from.locale ?? "en",
         keep: stay,
       });
     } catch (error) {

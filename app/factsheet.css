@@ -818,7 +818,7 @@
   margin: 8px 0 0;
 }
 
-/* the record's head: its name, then the chart and the two spreadsheets */
+/* the record's head: its name, then the chart and the two downloads */
 .fs-head {
   display: flex;
   justify-content: space-between;
@@ -830,7 +830,8 @@
 .fs-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  align-items: center;
+  gap: 8px 20px;
   margin: 0;
   font-size: 13px;
 }
@@ -954,15 +955,14 @@
     margin: 0 -8px;
     padding: 9px 8px 14px;
   }
-  .fs-link,
-  .fs-links a {
+  .fs-link {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
   }
-  .fs-links {
-    gap: 0 18px;
-    margin: -8px 0;
+  .fs-table .fs-name-it,
+  .fs-fill-name .fs-link {
+    min-height: 44px;
   }
   .fs-back {
     margin: -8px 0 2px;
@@ -1228,6 +1228,17 @@
   gap: 0 8px;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.fs-fill-name .fs-link {
+  flex: 1 0 100%;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.fs-table .fs-name-it {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .fs-fill-name b {
   font-weight: 600;

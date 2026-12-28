@@ -8,13 +8,23 @@
 // assistant never says "done" before it is (the reply says "drafted").
 // Cobalt appears only while the change is genuinely being made.
 //
+// TASKS-TEDI 126: with the change's own view the card knows whether it leaves
+// ScaleX. One that does is pressed on its page, under its exact words; here it
+// has only the way there. One that doesn't may be pressed here too, with the
+// stamp of what this card shows.
+//
 // L-3c: the card's frame is the "chat" catalogue; the change's own words
 // (summary, values, the screen's name, the button, the result) are built
 // on the server and shown as they are (L-4).
 
 import { useState } from "react";
 import Link from "next/link";
+import { pressable, showHref } from "../../lib/assistant/show";
+import type { ShowingView } from "../../lib/assistant/show";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import type { ShownHere } from "./ShownLine";
+import { stillWaits } from "./lex-show-model";
 import type { ChangeCardView } from "./chat-view";
 import { canConfirm, cardKicker } from "./chat-view";
 
@@ -27,18 +37,41 @@ const sentence = (s: string) => (/[.!?”"]$/.test(s) ? s : `${s}.`);
 export function ChangeCard({
   card,
   onChanged,
+  view = null,
+  shows = null,
 }: {
   card: ChangeCardView;
   onChanged: (card: ChangeCardView) => void;
+  /** The same change as Lex shows it on its page; null for one from before that. */
+  view?: ShowingView | null;
+  shows?: ShownHere | null;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { tr } = useTr("chat");
+  const { tr: show } = useTr("lexShow");
+  const waits = view !== null && stillWaits(view);
+  // A press nobody answered: the row is being read, and no press is offered meanwhile.
+  const checking = view !== null && shows?.checking === view.id;
+  const label = view
+    ? !checking && !view.leaves && pressable(view) && view.press !== null
+      ? show(`press.${view.press}`)
+      : null
+    : canConfirm(card)
+      ? card.confirm
+      : null;
+  const onShow = waits ? (shows?.onShow ?? null) : null;
 
   const confirm = async () => {
     if (busy) return;
     setBusy(true);
     setError(null);
+    if (view && shows) {
+      const result = await shows.onPress(view.id, view.stamp);
+      if (result.kind === "refused") setError(result.words ?? tr("change.failed"));
+      setBusy(false);
+      return;
+    }
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -60,7 +93,12 @@ export function ChangeCard({
 
   return (
     <section className="ak-change inset" aria-label={tr("change.aria")}>
-      <p className="ak-change-k">{cardKicker(card, tr)}</p>
+      {!checking && (
+        <p className="ak-change-k">
+          {/* It waits for this press, not in the queue. */}
+          {cardKicker(waits ? { ...card, prepare: "direct" } : card, tr)}
+        </p>
+      )}
       <p className="ak-change-what">{sentence(card.summary)}</p>
       {(card.current !== null || card.proposed !== null) && (
         <dl className="ak-change-vals">
@@ -85,18 +123,33 @@ export function ChangeCard({
         </dl>
       )}
       <div className="ak-change-acts">
-        {canConfirm(card) && (
+        {label !== null && (
           <button type="button" className="act" disabled={busy} onClick={() => void confirm()}>
-            {card.confirm}
+            {label}
           </button>
         )}
-        <Link className="act" href={card.link}>
-          {tr("change.open")}
-        </Link>
+        {onShow && view ? (
+          <InPlaceLink
+            className="act"
+            href={showHref(view.place, view.id)}
+            onOpen={() => onShow(card.id)}
+          >
+            {show("showMe")}
+          </InPlaceLink>
+        ) : (
+          <Link className="act" href={card.link}>
+            {tr("change.open")}
+          </Link>
+        )}
       </div>
       {busy && (
         <p className="ak-change-live" role="status">
           <span className="live-dot" aria-hidden="true" /> {tr("change.making")}
+        </p>
+      )}
+      {checking && (
+        <p className="ak-change-result" role="status">
+          {show("checking")}
         </p>
       )}
       {/* The line above the change already says whether it was made. */}

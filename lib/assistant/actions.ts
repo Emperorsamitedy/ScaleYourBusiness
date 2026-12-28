@@ -348,6 +348,9 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     carried_by: "engine",
     cues: [
       /\b(propose|suggest|recommend|review|check|optimi[sz]e|look at|go through|fix|tune|improve|adjust)\b[^.?!]{0,30}\b(ads|adverts?|ad campaigns?|ad spend|ad budgets?|advertising)\b/i,
+      // "Pause the losing ad": only the drafted cuts and pauses are taken (run-action adChangesAsked).
+      /\b(pause|turn off|switch off|cut|lower|reduce)\b[^.?!]{0,40}\b(ads?|adverts?|ad campaigns?|ad spend|ad budgets?)\b/i,
+      /\bstop\s+(the|my|our|that|this|those)\s+([\p{L}-]+\s+){0,3}(ads?|adverts?|ad campaigns?)\b/iu,
     ],
   },
   // Task 121 of TASKS-TEDI: the business's own pages elsewhere. The look is the

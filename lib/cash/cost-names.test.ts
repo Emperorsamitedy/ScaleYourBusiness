@@ -19,7 +19,7 @@ describe("a cost with no name, in the reader's language", () => {
     ).costs;
     expect(rent!.label).toBe(unnamedCostIn("rent", "hu-HU"));
     expect(rent!.label).not.toBe("Rent");
-    expect(none!.label).toBe("Egy költség");
+    expect(none!.label).toBe("Még meg nem nevezett költség");
   });
 
   it("leaves a name the owner gave, an unknown category and English alone", () => {

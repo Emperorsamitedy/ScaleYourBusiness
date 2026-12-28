@@ -16,16 +16,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { HBars } from "../../components/charts/Viz";
+import { DownloadButtons } from "../../components/download/DownloadButtons";
 import { BusinessKicker } from "../../components/nav/BusinessKicker";
 import { Fold } from "../../components/sheet/Fold";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
 import { resolveAccess } from "../../lib/auth/access";
-import type { Grade } from "../../lib/core/grade";
-import { headlineMoneyAllowed } from "../../lib/diagnosis/diagnosis-grade";
 import { leaksOf } from "../../lib/diagnosis/leaks";
-import type { Leak } from "../../lib/diagnosis/leaks";
 import { monthlyStatement } from "../../lib/diagnosis/statement";
 import { worthBars } from "../../lib/diagnosis/statement-bars";
+import { byStanding, gradeWords, shownRange } from "../../lib/diagnosis/statement-download";
 import { presentMoney } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { requestAssistantName } from "../../lib/assistant/name-store";
@@ -50,26 +49,6 @@ function amounts(list: MoneyList, locale: AppLocale, none: string): string {
     ? none
     : list.map((m) => presentMoney(m, locale, { whole: true })).join(" · ");
 }
-
-/** §6.2: a leak's money shows only at grade A or B; below, the grade says why not. */
-function shownRange(l: Leak): { currency: string; low_minor: number; high_minor: number } | null {
-  return headlineMoneyAllowed(l.grade as Grade) &&
-    l.currency !== null &&
-    l.low_minor !== null &&
-    l.high_minor !== null
-    ? { currency: l.currency, low_minor: l.low_minor, high_minor: l.high_minor }
-    : null;
-}
-
-const ORDER: Record<Leak["status"], number> = {
-  open: 0,
-  in_progress: 1,
-  accepted: 2,
-  fixed_and_verified: 3,
-};
-
-/** The grades this page words ("found.grade.<g>"); another prints as its letter. */
-const GRADES = new Set(["A", "B", "C", "D"]);
 
 export default async function StatementPage({
   searchParams,
@@ -104,9 +83,7 @@ export default async function StatementPage({
   const dash = tr("nothing");
   // On its own in a row, "nothing yet" starts a line, so it starts with a capital.
   const rowDash = dash.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-  const sorted = [...leaks].sort(
-    (a, b) => ORDER[a.status] - ORDER[b.status] || a.created_at.localeCompare(b.created_at),
-  );
+  const sorted = byStanding(leaks);
   const whole = (m: { amount_minor: number; currency: string }) =>
     presentMoney(m, locale, { whole: true });
   const rangeWords = (r: { currency: string; low_minor: number; high_minor: number }) =>
@@ -124,11 +101,15 @@ export default async function StatementPage({
   // Nothing has run and nothing is counted: "what it was worth" has no rows to say it in yet.
   const counted = s.did.actions > 0 || s.worth.verified.length > 0 || s.worth.losses.length > 0;
   const unproven = s.worth.not_yet_proven.inconclusive + s.worth.not_yet_proven.unmeasurable;
-  const grade = (g: string) => (GRADES.has(g) ? tr(`found.grade.${g}`) : g);
+  const grade = (g: string) => gradeWords(g, tr);
 
   return (
     <main className="screen pg">
-      <PageHead kicker={kicker} title={tr("plainTitle", { month: monthWords })} />
+      <PageHead
+        kicker={kicker}
+        title={tr("plainTitle", { month: monthWords })}
+        aside={<DownloadButtons href={`/api/statement/download?month=${month}`} />}
+      />
       <div className="pg-stack">
         <div className="pg-cols st-cols">
           <SheetCard title={tr("month.title")}>

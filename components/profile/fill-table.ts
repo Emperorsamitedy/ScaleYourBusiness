@@ -2,12 +2,15 @@
 // fields out as a table (the canvas design the owner approved on
 // 2026-12-21). Rows are grouped by their list (products, suppliers,
 // competitors, channels); each group's columns are the fields any of its
-// rows still lacks: figures first, then in the order the bank asks them.
+// rows still lacks: the ones that name a row first (TASKS-TEDI 127), then
+// figures, then in the order the bank asks them.
 
 import { displayDecimals } from "../../lib/core/currency-table";
 import type { Money } from "../../lib/core/money";
 import { parseAmountMinor } from "../../lib/core/money";
+import { fillRowName } from "../../lib/intake/fill-fields";
 import { amountWire, readFigure } from "../../lib/intake/row-currency";
+import { namingFieldsOf, type UnnamedRow } from "../../lib/intake/unnamed-row";
 import type { MarginReading } from "../../lib/profile/margin";
 import { MARGIN_FIELD, marginPercent } from "../../lib/profile/margin";
 
@@ -24,6 +27,8 @@ export interface FillableRow {
   entity: string;
   question_id: string;
   name: string | null;
+  /** What it is called until it has a name (lib/intake/unnamed-row). */
+  unnamed?: UnnamedRow | null;
   fields: FillableField[];
   /** A competitor ScaleX is still looking up (D109): its site facts are never asked. */
   looking_up: boolean;
@@ -111,10 +116,24 @@ export function groupFillRows(rows: readonly FillableRow[]): FillGroup[] {
   return FILL_GROUPS.flatMap((k) => {
     const g = groups.get(k);
     if (!g) return [];
-    // Figures first, so a column keeps its place when a save fills some rows' gaps.
-    const columns = [...g.columns.filter((c) => c.numeric), ...g.columns.filter((c) => !c.numeric)];
+    // What names a row, then figures: a column keeps its place when a save fills some rows' gaps.
+    const naming = namingFieldsOf(k);
+    const names = naming.flatMap((key) => g.columns.filter((c) => c.key === key));
+    const rest = g.columns.filter((c) => !naming.includes(c.key));
+    const columns = [...names, ...rest.filter((c) => c.numeric), ...rest.filter((c) => !c.numeric)];
     return [{ ...g, columns }];
   });
+}
+
+/** The box that names a row, when it has no name: the first one it still lacks. */
+export function namingFieldOf(row: Pick<FillableRow, "entity" | "name" | "fields">) {
+  if (row.name !== null) return null;
+  const naming = namingFieldsOf(row.entity.slice(0, Math.max(0, row.entity.indexOf("."))));
+  for (const key of naming) {
+    const field = row.fields.find((f) => f.key === key);
+    if (field) return field;
+  }
+  return null;
 }
 
 /** How many fields the rows still lack, in all. */
@@ -133,6 +152,21 @@ export function splitRowName(
   const tag = detail !== null && !name.includes(detail) ? `(${detail})` : null;
   const rest = [split ? name.slice(at + 2) : null, tag].filter((p) => p !== null).join(" ");
   return { lead: split ? name.slice(0, at) : name, rest: rest === "" ? null : rest };
+}
+
+/**
+ * Pure: what stands at the head of a row. One with no name takes the name
+ * being typed in its own box; until then it says what it is and which one.
+ */
+export function rowTitle(
+  row: Pick<FillableRow, "entity" | "name" | "unnamed" | "fields">,
+  detail: string | null,
+  values: Readonly<Record<string, string>>,
+): { lead: string; rest: string | null } {
+  if (row.name !== null) return splitRowName(row.name, detail);
+  const typed = fillRowName(row.fields, (key) => values[fieldId(row, { key })] ?? null);
+  if (typed !== null) return splitRowName(typed);
+  return { lead: row.unnamed?.called ?? "", rest: row.unnamed?.detail ?? null };
 }
 
 /** The ids of fields with something typed in them that are still on the table. */

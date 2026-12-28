@@ -20,6 +20,7 @@ import { CONNECTABLE, PLATFORM_NAME } from "../../lib/research/social-profiles";
 import { Fold } from "../sheet/Fold";
 import { PageHead } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { bareUrl } from "./site-view";
 
 type Busy = "look" | "find" | "confirm" | null;
@@ -120,12 +121,15 @@ export async function reopenAnswer(id: string, ask: typeof fetch = fetch): Promi
 /** To a question of the interview: straight to it when it is open, reopened first when it is answered. */
 export function ToQuestion({
   q,
+  fact,
   can,
   answer,
   change,
   failed,
 }: {
   q: AskedQuestion;
+  /** What the question writes: a new tab opens that answer to change (/intake?change=). */
+  fact: string;
   can: boolean;
   /** What the link says while there is no answer, and once there is one. */
   answer: string;
@@ -139,11 +143,12 @@ export function ToQuestion({
   if (!can) return null;
   return (
     <>
-      <button
-        type="button"
+      <InPlaceLink
         className="ou-link"
-        disabled={state === "busy"}
-        onClick={() => {
+        href={`/intake?change=${encodeURIComponent(fact)}`}
+        aria-disabled={state === "busy" || undefined}
+        onOpen={() => {
+          if (state === "busy") return;
           setState("busy");
           void reopenAnswer(q.id).then((open) => {
             if (open) router.push(href);
@@ -152,7 +157,7 @@ export function ToQuestion({
         }}
       >
         {change}
-      </button>
+      </InPlaceLink>
       <span role="status">{state === "failed" ? failed : ""}</span>
     </>
   );
@@ -282,6 +287,7 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
       <div className="ou-act">
         <ToQuestion
           q={view.questions.social}
+          fact="marketing.social_accounts"
           can={view.can.save}
           answer={tr("social.addresses")}
           change={tr("social.addresses")}
@@ -454,6 +460,7 @@ function Rules({ view, busy, post, said, tr, locale }: PartProps) {
               {forCountries}{" "}
               <ToQuestion
                 q={view.questions.countries}
+                fact="customers.countries"
                 can={view.can.save}
                 answer={tr("rules.sayCountries")}
                 change={tr("rules.changeCountries")}

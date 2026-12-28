@@ -49,7 +49,7 @@ import { isDecimalStyle } from "../../../lib/core/money";
 import { StockImportError, importStockFile } from "../../../lib/stock/import";
 import { stockApplies } from "../../../lib/stock/load";
 import type { CoverFlag } from "../../../lib/stock/cover";
-import { COVER, coverColumn, coverFlag } from "../../../lib/stock/cover";
+import { COVER, coverColumn, coverFlag, soldRecently } from "../../../lib/stock/cover";
 import { loadCover } from "../../../lib/stock/cover-load";
 import { proposeReorders, reorderRef } from "../../../lib/stock/reorder";
 import { loadStockHistory } from "../../../lib/charts/load";
@@ -333,12 +333,7 @@ export async function GET(): Promise<NextResponse> {
           source: r.source,
           as_of: r.item.as_of,
           on_hand: r.item.on_hand,
-          sold_recent:
-            st.status === "ready"
-              ? st.a.units
-              : c.rate && c.rate.over_days === COVER.window_days
-                ? c.rate.units
-                : null,
+          sold_recent: soldRecently(c),
           vs_prior:
             st.status === "ready"
               ? { change: st.change, band: st.band, direction: st.direction }

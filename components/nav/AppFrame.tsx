@@ -74,6 +74,7 @@ import { useStopped } from "../execution/useStopped";
 import { LexFace, lexState } from "../brand/LexFace";
 import { Logo } from "../brand/Mark";
 import { LanguageToggle } from "../locale/LanguageToggle";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import { Kbd } from "../ui/Kbd";
 import { Sheet } from "../ui/Sheet";
 import { ToastProvider, useToast } from "../ui/Toast";
@@ -88,6 +89,7 @@ import {
   BusinessNameProvider,
   ConnectRemindersProvider,
   NavRefreshProvider,
+  PageAgain,
   RelatedProvider,
   ReviewOpenerProvider,
   useLex,
@@ -816,18 +818,18 @@ function LexFab({ path, stopped }: { path: string; stopped: boolean | null }) {
   const aside = useStepAside();
   if (inlineComposer(path) !== null) return null;
   return (
-    <button
-      type="button"
+    <InPlaceLink
+      href="/chat"
       className="sx-fab"
       data-aside={(aside && !waiting) || undefined}
       aria-label={waiting ? t("answered") : t("ask")}
       title={waiting ? t("answered") : undefined}
-      onClick={() => lex.open()}
+      onOpen={() => lex.open()}
     >
       <LexFace size={46} state={lexState({ stopped: stopped === true, working: busy })} />
       {/* An answer that came while Lex was closed (components/nav/LexPanel arrivedUnseen). */}
       {waiting && <span className="sx-answer" aria-hidden="true" />}
-    </button>
+    </InPlaceLink>
   );
 }
 
@@ -1221,7 +1223,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
                       <DeepLinkMark />
                       <BusinessNameProvider value={counts?.business ?? null}>
                         <ConnectRemindersProvider value={reminders}>
-                          <RelatedProvider value={near}>{children}</RelatedProvider>
+                          <RelatedProvider value={near}>
+                            <PageAgain>{children}</PageAgain>
+                          </RelatedProvider>
                         </ConnectRemindersProvider>
                       </BusinessNameProvider>
                     </div>

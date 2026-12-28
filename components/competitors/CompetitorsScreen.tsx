@@ -233,15 +233,25 @@ interface Draft {
   price_pages: string;
 }
 
+/** What is saved: a name left out stays as it was. */
+type DraftSent = Omit<Draft, "name"> & { name?: string };
+
 const emptyDraft: Draft = { name: "", url: "", listing_url: "", price_pages: "" };
 
 function draftOf(c: CompetitorCard): Draft {
   return {
-    name: c.name,
+    // What stands in for a name is never saved as one.
+    name: c.name_href ? "" : c.name,
     url: c.url ?? "",
     listing_url: c.listing_url ?? "",
     price_pages: c.price_pages.join("\n"),
   };
+}
+
+/** Its website alone, for one that may have no name yet. */
+function withSite(c: CompetitorCard, url: string): DraftSent {
+  const { name, ...rest } = draftOf(c);
+  return { ...rest, ...(name === "" ? {} : { name }), url };
 }
 
 function CompetitorForm({
@@ -331,10 +341,11 @@ function WatchList({
   ads: CompetitorAds | undefined;
   reading: string | null;
   onRead: (id: string) => void;
-  onSave: (id: string | null, d: Draft) => Promise<string | null>;
+  onSave: (id: string | null, d: DraftSent) => Promise<string | null>;
   onRemove: (id: string) => void;
 }) {
   const { tr, locale } = useTr("competitors");
+  const nameIt = useTr("factsheet.noName").tr;
   const p = useTr("competitors.plain").tr;
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const list = view.competitors;
@@ -394,6 +405,7 @@ function WatchList({
                   <div className="cp-row">
                     <div className="cp-who">
                       <strong>{c.name}</strong>
+                      {c.name_href && <Link href={c.name_href}>{nameIt("nameIt")}</Link>}
                       {c.pages === 0 ? (
                         <span className="cp-src">{p("noSite")}</span>
                       ) : (
@@ -406,7 +418,7 @@ function WatchList({
                       )}
                       <AdNote c={c} ads={ads} />
                       {c.pages === 0 && (
-                        <AddSite c={c} onSave={(url) => onSave(c.id, { ...draftOf(c), url })} />
+                        <AddSite c={c} onSave={(url) => onSave(c.id, withSite(c, url))} />
                       )}
                     </div>
                     <div className="cp-state">
@@ -695,7 +707,7 @@ export function CompetitorsScreen() {
     void load();
   }, [load]);
 
-  const save = async (id: string | null, d: Draft): Promise<string | null> => {
+  const save = async (id: string | null, d: DraftSent): Promise<string | null> => {
     const res = await fetch(id ? `/api/competitors/${id}` : "/api/competitors", {
       method: id ? "PATCH" : "POST",
       headers: { "content-type": "application/json" },

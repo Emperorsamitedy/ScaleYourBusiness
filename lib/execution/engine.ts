@@ -80,7 +80,7 @@ import { sessionDRealWritesOn } from "../env";
 import { businessCountryIso, check as complianceCheck } from "../compliance/gate";
 import { releaseUnpublishedMedia } from "../content/media";
 import { authorize, resumeAll, stopAll } from "../ladder/ladder";
-import { approvedOnWord } from "../assistant/on-word";
+import { approvedOnWord, waitsForPress } from "../assistant/on-word";
 import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
 import { modeInForce } from "../mode/service";
@@ -363,8 +363,10 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // The v1 spec §4.1, D21/D36: at station 4 a pending proposal acts without
   // a per-action approval — only within the owner's stored caps and
   // standing rules, and never for a capability capped below 4. Anything
-  // else waits for the owner's yes, as at station 3.
-  if (proposal.status === "pending") {
+  // else waits for the owner's yes, as at station 3. So does one Lex drafted
+  // and is showing the owner first (specs/lex-shows-v1.md section 7): the
+  // limits never stand in for a press the owner asked for.
+  if (proposal.status === "pending" && !(await waitsForPress(proposal.id))) {
     const within = await withinLimits({
       profileId: proposal.profile_id,
       capability: args.provider.id,

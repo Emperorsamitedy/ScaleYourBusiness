@@ -342,16 +342,16 @@
 }
 .hi-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
 }
 .hi-top h2 {
   margin: 0;
   font-size: 16px;
   font-weight: 650;
 }
-.hi-dl,
 .hi-more-btn {
   min-height: 36px;
   padding: 0 14px;
@@ -611,7 +611,6 @@
   .hi-tabs-plain button {
     flex: none;
   }
-  .hi-dl,
   .hi-more-btn,
   .hi-tabs-plain button {
     min-height: 44px;

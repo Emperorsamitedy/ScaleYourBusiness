@@ -13,6 +13,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 
 export function InterviewOffer({ onWithLex }: { onWithLex?: () => void }) {
   const t = useTranslations("home.fresh");
@@ -24,9 +25,9 @@ export function InterviewOffer({ onWithLex }: { onWithLex?: () => void }) {
       </p>
       <p className="ak-offer-acts">
         {onWithLex && (
-          <button type="button" className="act solid" onClick={onWithLex}>
+          <InPlaceLink className="act solid" href="/chat?interview=1" onOpen={onWithLex}>
             {tr("interview.withLex")}
-          </button>
+          </InPlaceLink>
         )}
         <Link className={onWithLex ? "act" : "act solid"} href="/intake">
           {t("start")}

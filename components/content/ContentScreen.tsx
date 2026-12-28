@@ -64,6 +64,8 @@ import { followedWords } from "../style/followed";
 import type { StyleFollowed } from "../../lib/style/rules";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { askedOpen } from "../../lib/nav/new-tab";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { rangeOf } from "../../lib/i18n/range";
 import { intlTag } from "../../lib/i18n/locales";
@@ -94,6 +96,8 @@ import {
   CALL_CONTINUES,
   CALL_TONE,
   WINNER_MIN_BASELINE,
+  OPEN_PIECE,
+  pieceHref,
 } from "./content-view";
 import { slotLink } from "../studio/studio-view";
 import { Logo } from "../brand/Mark";
@@ -455,7 +459,8 @@ export function ContentScreen() {
       busy: false,
       notice: null,
       newGoal: "",
-      open: cur.phase === "ready" ? cur.open : null,
+      // A piece opened in a tab of its own is named in the address.
+      open: cur.phase === "ready" ? cur.open : askedOpen(window.location.search, "item"),
     }));
   }, [common]);
 
@@ -786,11 +791,11 @@ export function ContentScreen() {
               const failed = () => setUnloadable((cur) => new Set(cur).add(media.src));
               return (
                 <li key={item.id}>
-                  <button
-                    type="button"
+                  <InPlaceLink
                     className="ct-tile"
-                    aria-pressed={open?.id === item.id}
-                    onClick={() => pick(item.id)}
+                    href={pieceHref(item.id)}
+                    aria-current={open?.id === item.id ? "true" : undefined}
+                    onOpen={() => pick(item.id)}
                   >
                     <span className="ct-tile-frame" title={titleOf(item)}>
                       {media.kind === "video" ? (
@@ -821,7 +826,7 @@ export function ContentScreen() {
                     </span>
                     <span className={`word boxed ${w.tone}`}>{w.word}</span>
                     {ai && <span className="ct-tile-ai">{ai}</span>}
-                  </button>
+                  </InPlaceLink>
                 </li>
               );
             })}
@@ -888,17 +893,17 @@ export function ContentScreen() {
                         const item = itemById.get(e.id);
                         if (!item) return null;
                         return (
-                          <button
+                          <InPlaceLink
                             key={e.id}
-                            type="button"
                             className="ct-cal-pick"
+                            href={pieceHref(e.id)}
                             title={titleOf(item)}
                             aria-label={`${titleOf(item)} · ${stateWord(item, short, tr).word}`}
-                            aria-pressed={open?.id === e.id}
-                            onClick={() => pick(e.id)}
+                            aria-current={open?.id === e.id ? "true" : undefined}
+                            onOpen={() => pick(e.id)}
                           >
                             <span className={MARK_TONE[e.mark]} aria-hidden="true" />
-                          </button>
+                          </InPlaceLink>
                         );
                       })}
                     </div>
@@ -951,16 +956,20 @@ export function ContentScreen() {
                     const w = stateWord(item, short, tr);
                     const goal = item.goal_id ? goalById.get(item.goal_id) : undefined;
                     return (
-                      <tr key={item.id} className={open?.id === item.id ? "on" : undefined}>
-                        <th scope="row" data-label={tr("col.draft")}>
-                          <button
-                            type="button"
+                      <tr
+                        key={item.id}
+                        className={open?.id === item.id ? "on" : undefined}
+                        data-lex={`item-${item.id}`}
+                      >
+                        <th scope="row" data-label={tr("col.draft")} data-lex-value="title">
+                          <InPlaceLink
                             className="ct-pick"
-                            aria-pressed={open?.id === item.id}
-                            onClick={() => pick(item.id)}
+                            href={pieceHref(item.id)}
+                            aria-current={open?.id === item.id ? "true" : undefined}
+                            onOpen={() => pick(item.id)}
                           >
                             {titleOf(item)}
-                          </button>
+                          </InPlaceLink>
                           <span className="src ct-sub">
                             {channelWord(item.channel_label, tr)}
                             {item.channel_label !== item.kind && ` · ${kindWord(item.kind)}`}
@@ -975,7 +984,7 @@ export function ContentScreen() {
                         <td className="ct-state">
                           <span className={`word ${w.tone}`}>{w.word}</span>
                         </td>
-                        <td data-label={tr("col.date")} className="num">
+                        <td data-label={tr("col.date")} className="num" data-lex-value="">
                           {item.scheduled_for ? short(item.scheduled_for) : tr("anytime")}
                         </td>
                       </tr>
@@ -1000,7 +1009,9 @@ export function ContentScreen() {
                   {open.channel_label !== open.kind && ` · ${kindWord(open.kind)}`}
                   {jobWord(open)} · {open.scheduled_for ? day(open.scheduled_for) : tr("anytime")}
                 </p>
-                <h2 className="cs-title">{titleOf(open)}</h2>
+                <h2 className="cs-title" id={OPEN_PIECE}>
+                  {titleOf(open)}
+                </h2>
               </div>
               <div className="cs-meta">
                 <span className={`word ${stateWord(open, short, tr).tone}`}>

@@ -1,5 +1,5 @@
 // What a cost the owner gave no name is called, in the reader's language: its
-// category in the question bank's own words, else "A cost". Server only: it
+// category in the question bank's own words, else "A cost you haven't named". Server only: it
 // holds every language's bank words, so the cash screen never imports it.
 
 import de from "../../specs/question-bank-v1.de-DE.json";
@@ -8,6 +8,7 @@ import fr from "../../specs/question-bank-v1.fr-FR.json";
 import hu from "../../specs/question-bank-v1.hu-HU.json";
 import ru from "../../specs/question-bank-v1.ru-RU.json";
 import zh from "../../specs/question-bank-v1.zh-Hans.json";
+import { englishLabel } from "../bank/english-labels";
 import type { AppLocale } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import type { CashInputs } from "./model";
@@ -27,6 +28,12 @@ export function unnamedCostIn(category: string | null, locale: AppLocale): strin
   return category === null
     ? trFor(locale, "cashWords")("tight.unnamedCost")
     : COST_CATEGORY[locale]?.[category];
+}
+
+/** Pure: a cost's kind in the reader's language, English too: "Rent", "Payment fees". */
+export function costKindIn(category: string, locale: AppLocale): string {
+  const phrase = category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+  return COST_CATEGORY[locale]?.[category] ?? englishLabel("cost_category", category) ?? phrase;
 }
 
 /** Pure: the forecast's inputs with each unnamed cost called what the reader calls it. */

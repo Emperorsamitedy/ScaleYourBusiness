@@ -200,6 +200,15 @@ const UUID_SEG = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
 const KEY_LABEL: Record<string, string> = {
   volume_period: "sold per month",
   margin_stated: "margin",
+  // A row's fields whose own words are a specialist's (TASKS-TEDI 130).
+  moq: "smallest order",
+  lead_time_days: "days until it arrives",
+  cadence: "how often",
+  monthly_leads: "interested people per month",
+  conversion_rate: "interested people who buy",
+  replaceability: "how easily someone else could take over",
+  acquisition_source: "where they come from",
+  import_duties_apply: "import duties apply",
   // No question writes it: the same words as factsheet.plain.marginAmount.
   margin_amount_stated: "margin per sale, as you gave it",
 };

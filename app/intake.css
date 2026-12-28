@@ -1330,7 +1330,7 @@ button.ix-tile:disabled {
 .ix-tape-line li {
   flex: none;
 }
-/* One fact in its small box. A button where its answer opens to change. */
+/* One fact in its small box. A link to its answer, which opens to change here. */
 .ix-tape-fact {
   position: relative;
   display: block;
@@ -1340,24 +1340,28 @@ button.ix-tile:disabled {
   background: none;
   color: var(--sheet-ink-2);
   font: inherit;
+  cursor: pointer;
 }
 .ix-tape-fact b {
   font-weight: 600;
   color: var(--sheet-ink);
 }
-button.ix-tape-fact {
-  cursor: pointer;
+.ix a.ix-tape-fact {
+  text-decoration: none;
 }
-button.ix-tape-fact:hover:not(:disabled) {
+.ix a.ix-tape-fact[aria-disabled="true"] {
+  cursor: default;
+}
+.ix a.ix-tape-fact:hover:not([aria-disabled="true"]) {
   border-color: var(--sheet-ink-2);
   color: var(--sheet-ink);
 }
-button.ix-tape-fact[aria-pressed="true"] {
+.ix a.ix-tape-fact[aria-current="true"] {
   border-color: var(--sheet-ink);
   color: var(--sheet-ink);
 }
 @media (pointer: coarse) {
-  button.ix-tape-fact {
+  .ix a.ix-tape-fact {
     padding-block: 11px;
   }
 }

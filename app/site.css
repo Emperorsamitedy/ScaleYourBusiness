@@ -410,7 +410,15 @@
   margin-top: auto;
   padding-inline: 0;
 }
-/* The button's press reaches over its whole tile. */
+/* A boxed one keeps its box, whatever a screen that shares .st-screen says of
+   the links in its text (stock.css, studio.css). */
+main.st-screen a.st-tile-go:not(.quiet) {
+  text-decoration: none;
+}
+main.st-screen a.st-tile-go:not(.quiet):is(:hover, :active) {
+  color: var(--on-ember);
+}
+/* The link's press reaches over its whole tile. */
 .st-tile-go::after {
   content: "";
   position: absolute;

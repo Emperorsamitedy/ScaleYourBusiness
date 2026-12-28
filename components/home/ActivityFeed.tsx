@@ -23,6 +23,7 @@ import { useTranslations } from "next-intl";
 import type en from "../../messages/en.json";
 import { logWords } from "../../lib/watch/words";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import type { FeedRow, FeedTag } from "./activity-model";
 import { stackFeed } from "./activity-model";
 import { summaryHead, agoText, clockTime, fullWhen } from "./format";
@@ -143,13 +144,13 @@ export function ActivityFeed({
                     </ul>
                   )}
                   {r.proposal ? (
-                    <button
-                      type="button"
+                    <InPlaceLink
                       className="home-btn"
-                      onClick={() => onReview(r.proposal!)}
+                      href={`/proposals/${r.proposal}`}
+                      onOpen={() => onReview(r.proposal!)}
                     >
                       {t("decide.open")}
-                    </button>
+                    </InPlaceLink>
                   ) : (
                     r.href &&
                     screen && (

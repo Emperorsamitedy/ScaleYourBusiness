@@ -12,7 +12,8 @@
 //
 // With `onReview` (Home, 2026-11-17) the title and "Open" open the
 // decision in place for a full read (components/proposals/ReviewSheet.tsx);
-// without it the card links to the proposal's own page, as before.
+// without it the card links to the proposal's own page, as before. Either way
+// it is a link: a middle click opens that page in a new tab (TASKS-TEDI 128).
 
 import { summaryHead } from "./format";
 import { useId, useState } from "react";
@@ -30,6 +31,7 @@ import {
   consequence,
 } from "../proposals/queue-model";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
 
 /**
  * Only a finding to look into is shortened, with its figures one press away.
@@ -137,9 +139,13 @@ export function DecisionCard({
     <article className="hd" aria-label={t("decide.label")}>
       {by && <p className="hd-lab">{by}</p>}
       {onReview ? (
-        <button type="button" className="hd-title hd-title-btn" onClick={() => onReview(p.id)}>
+        <InPlaceLink
+          className="hd-title hd-title-btn"
+          href={`/proposals/${p.id}`}
+          onOpen={() => onReview(p.id)}
+        >
           {cardTitle(p.action)}
-        </button>
+        </InPlaceLink>
       ) : (
         <p className="hd-title">{cardTitle(p.action)}</p>
       )}
@@ -261,9 +267,13 @@ export function DecisionCard({
       )}
       {onReview ? (
         !recorded && (
-          <button type="button" className="hd-more" onClick={() => onReview(p.id)}>
+          <InPlaceLink
+            className="hd-more"
+            href={`/proposals/${p.id}`}
+            onOpen={() => onReview(p.id)}
+          >
             {h("decide.open")}
-          </button>
+          </InPlaceLink>
         )
       ) : (
         <Link className="hd-more" href={`/proposals/${p.id}`}>

@@ -66,6 +66,7 @@ import {
 } from "./pricing-view";
 import { basisWords, cellView, sharedBasis } from "./view";
 import { Retry } from "../sheet/Retry";
+import { useTr } from "../sheet/useTr";
 
 type Load =
   | { phase: "loading" }
@@ -118,6 +119,7 @@ function ItemPicker({
 }) {
   const words = useSimWords();
   const { tr } = words;
+  const nameIt = useTr("factsheet.noName").tr;
   const services = items.filter((i) => i.kind === "service").length;
   const offers = items.length - services;
   const meta = [
@@ -147,7 +149,15 @@ function ItemPicker({
               const on = i.key === current;
               return (
                 <tr key={i.key} className={on ? "on" : undefined}>
-                  <th scope="row">{i.name}</th>
+                  <th scope="row">
+                    {i.name}
+                    {i.name_href && (
+                      <>
+                        {" "}
+                        <Link href={i.name_href}>{nameIt("nameIt")}</Link>
+                      </>
+                    )}
+                  </th>
                   <td className="src" data-label={fromHead}>
                     {itemLine(i, words)}
                   </td>

@@ -34,6 +34,8 @@ import { ToolIntro } from "../grow/ToolIntro";
 import { num } from "../sheet/num";
 import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
+import { InPlaceLink } from "../ui/InPlaceLink";
+import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { PhoneLine } from "./PhoneLine";
 import { type Reply, ReplyBox } from "./ReplyBox";
 import {
@@ -226,6 +228,9 @@ function threadsOf(conversations: Conversation[], tickets: Ticket[]): Thread[] {
   });
 }
 
+/** The open conversation's first line: where a link to one conversation lands. */
+const OPEN_THREAD = "sp-open";
+
 export function SupportScreen() {
   const { tr, locale } = useTr("support");
   const common = useTr("common").tr;
@@ -268,7 +273,8 @@ export function SupportScreen() {
       ...j,
       busy: false,
       notice: null,
-      open: cur.phase === "ready" ? cur.open : null,
+      // A conversation opened in a tab of its own is named in the address.
+      open: cur.phase === "ready" ? cur.open : askedOpen(window.location.search, "thread"),
       transcript: cur.phase === "ready" ? cur.transcript : [],
       transcriptOf: cur.phase === "ready" ? cur.transcriptOf : null,
       emails: cur.phase === "ready" ? cur.emails : [],
@@ -554,27 +560,28 @@ export function SupportScreen() {
                       );
                       const turns = th.conversation?.turns ?? 0;
                       return (
-                        // The whole row opens it; the name's button bubbles here, so keys work too.
-                        <tr
-                          key={th.key}
-                          className={on ? "on" : undefined}
-                          onClick={() => {
-                            setState({ ...s, open: th.key, confirmErase: null });
-                            // On a phone the conversation opens under the list, off the screen.
-                            if (window.matchMedia("(max-width: 719px)").matches) {
-                              requestAnimationFrame(() =>
-                                threadRef.current?.scrollIntoView({ block: "start" }),
-                              );
-                            }
-                          }}
-                        >
+                        // The whole row opens it: the name's link covers it (.sp-pick::after).
+                        <tr key={th.key} className={on ? "on" : undefined}>
                           <td className="src" data-label={tr("col.channel")}>
                             {line?.channel ?? tr("channel.chat")}
                           </td>
                           <th scope="row">
-                            <button type="button" className="sp-pick" aria-pressed={on}>
+                            <InPlaceLink
+                              className="sp-pick"
+                              href={openAt("/support", { thread: th.key, focus: OPEN_THREAD })}
+                              aria-current={on ? "true" : undefined}
+                              onOpen={() => {
+                                setState({ ...s, open: th.key, confirmErase: null });
+                                // On a phone the conversation opens under the list, off the screen.
+                                if (window.matchMedia("(max-width: 719px)").matches) {
+                                  requestAnimationFrame(() =>
+                                    threadRef.current?.scrollIntoView({ block: "start" }),
+                                  );
+                                }
+                              }}
+                            >
                               {line ? line.who : tr("who.visitor")}
-                            </button>
+                            </InPlaceLink>
                             {th.ticket?.sender_note && (
                               <span className="sp-fine">
                                 {" "}
@@ -613,7 +620,7 @@ export function SupportScreen() {
               <div className="sp-split" ref={threadRef} aria-live="polite">
                 <div className="sp-thread-view">
                   {selected && (
-                    <p className="sp-via">
+                    <p className="sp-via" id={OPEN_THREAD}>
                       {whoOf(ticket, tr)}
                       {ticket?.sender_note && ` (${senderNoteWord(ticket.sender_note, tr)})`} ·{" "}
                       {conversation
@@ -875,6 +882,7 @@ export function SupportScreen() {
             </button>
           </header>
           <div className="cs-body">
+            <div data-lex-value="" />
             {s.writing && (
               <form
                 id="sp-write"
@@ -1155,6 +1163,7 @@ function ReplyTime({
       <div className="cs-body">
         <form
           className="sp-row sp-time"
+          data-lex-value="reply_time"
           onSubmit={(e) => {
             e.preventDefault();
             if (!valid) return;
@@ -1189,7 +1198,7 @@ function ReplyTime({
             </button>
           )}
         </form>
-        <label className="sp-row sp-check">
+        <label className="sp-row sp-check" data-lex-value="support_notify">
           <input
             type="checkbox"
             checked={settings.notify_owner}

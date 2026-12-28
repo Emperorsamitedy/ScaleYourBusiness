@@ -1,9 +1,9 @@
-// Idea 49 — the accountant export. The claims: amounts leave as exact
-// decimal strings beside their currency (rule 1, no float), a cell a
-// spreadsheet would evaluate is neutralised, inferred figures carry their
-// inputs and formula (rule 6), an unknown money fact keeps its row (rule
-// 5), superseded figures go in the history file (rule 3), and the route
-// opens only to the signed-in owner of THIS business.
+// Idea 49 — the accountant export. The claims: amounts stay exact minor
+// units beside their currency (rule 1, no float), inferred figures carry
+// their inputs and formula (rule 6), an unknown money fact keeps its row
+// (rule 5), superseded figures go in the history file (rule 3), and the
+// route opens only to the signed-in owner of THIS business. What the file
+// says is money-download.test.ts's.
 
 import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
@@ -36,52 +36,15 @@ import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import type { SourceRef } from "../core/source-ref";
 import { writeField } from "./field-store";
-import type { MoneyExportRow, StoredFact } from "./money-export";
-import {
-  CURRENT_COLUMNS,
-  csvCell,
-  entityNames,
-  isMoneyFact,
-  isoInstant,
-  moneyExportRows,
-  toCsv,
-  toExportRow,
-} from "./money-export";
-
-describe("CSV cells — RFC 4180 quoting and formula neutralising", () => {
-  it("prefixes a cell a spreadsheet would evaluate with a quote", () => {
-    expect(csvCell('=HYPERLINK("http://x")')).toBe(`"'=HYPERLINK(""http://x"")"`);
-    expect(csvCell("+1+1")).toBe("'+1+1");
-    expect(csvCell("-2+3")).toBe("'-2+3");
-    expect(csvCell("@SUM(A1)")).toBe("'@SUM(A1)");
-    expect(csvCell("\tcmd")).toBe("'\tcmd");
-  });
-
-  it("leaves plain numbers, negative ones included, readable as numbers", () => {
-    expect(csvCell("-12.50")).toBe("-12.50");
-    expect(csvCell("4990.00")).toBe("4990.00");
-    expect(csvCell("0.750")).toBe("0.750");
-  });
-
-  it("quotes commas, quotes and line breaks, and leaves ordinary text alone", () => {
-    expect(csvCell("price, per unit")).toBe(`"price, per unit"`);
-    expect(csvCell('the "big" one')).toBe(`"the ""big"" one"`);
-    expect(csvCell("two\nlines")).toBe(`"two\nlines"`);
-    expect(csvCell("Szörp 0.5L")).toBe("Szörp 0.5L");
-  });
-
-  it("writes a BOM, the header and CRLF lines", () => {
-    const row = { field: "revenue.monthly_revenue", amount: "-1.00" } as MoneyExportRow;
-    const csv = toCsv(["field", "amount"], [row]);
-    expect(csv).toBe("\uFEFFfield,amount\r\nrevenue.monthly_revenue,-1.00\r\n");
-  });
-});
+import type { StoredFact } from "./money-export";
+import { isMoneyFact, isoInstant, moneyExportRows, toExportRow } from "./money-export";
 
 const fact = (over: Partial<StoredFact>): StoredFact => ({
   field_key: "revenue.monthly_revenue",
   value: { amount_minor: 420_000_050, currency: "HUF" },
   status: "answered",
   confidence: "0.750",
+  note: null,
   source: { kind: "owner_input" },
   observed_at: "2026-10-01T00:00:00.000Z",
   recorded_at: "2026-10-02T00:00:00.000Z",
@@ -89,35 +52,22 @@ const fact = (over: Partial<StoredFact>): StoredFact => ({
   ...over,
 });
 
-describe("labels and dates", () => {
-  const id = "3c941b9e-a4e2-48ad-8e6a-4f22ff2b20ee";
-  it("an entity goes by its name, else its label, role or platform", () => {
-    const names = entityNames([
-      { field_key: `offers.${id}.name`, value: "Szörp 0.5L" },
-      { field_key: `offers.${id}.type`, value: "physical" },
-      { field_key: `costs.${id}.label`, value: "Studio rent" },
-      { field_key: `channels.${id}.platform`, value: "instagram_shop" },
-      { field_key: "identity.legal_name", value: "not an entity" },
-    ]);
-    expect(names.get(`offers.${id}`)).toBe("Szörp 0.5L");
-    expect(names.get(`costs.${id}`)).toBe("Studio rent");
-    expect(names.get(`channels.${id}`)).toBe("instagram shop");
-    expect(names.size).toBe(3);
-  });
-
+describe("dates", () => {
   it("timestamps leave as ISO 8601 UTC", () => {
     expect(isoInstant("2026-09-30 20:10:07.079+00")).toBe("2026-09-30T20:10:07.079Z");
     expect(isoInstant(null)).toBe("");
   });
 });
 
-describe("rows — money in major units, provenance kept", () => {
-  it("prints the amount from minor units exactly, with its currency", () => {
-    const row = toExportRow(fact({}), "Monthly revenue", false);
-    expect(row.amount).toBe("4200000.50");
-    expect(row.currency).toBe("HUF");
+const named = (key: string) => `the ${key}`;
+
+describe("rows — money in minor units, provenance kept", () => {
+  it("keeps the amount in minor units, with its currency", () => {
+    const row = toExportRow(fact({}), named, false);
+    expect(row.money).toEqual({ amount_minor: 420_000_050, currency: "HUF" });
+    expect(row.label).toBe("the revenue.monthly_revenue");
     expect(row.source).toBe("owner_input");
-    expect(row.derived_from).toBe("");
+    expect(row.derived_from).toEqual([]);
     expect(row.superseded_at).toBeUndefined();
   });
 
@@ -131,17 +81,17 @@ describe("rows — money in major units, provenance kept", () => {
           method: "revenue = price × volume",
         },
       }),
-      "",
+      named,
       false,
     );
-    expect(row.derived_from).toBe("offers.a.price | offers.a.volume_period");
+    expect(row.derived_from).toEqual(["the offers.a.price", "the offers.a.volume_period"]);
     expect(row.formula).toBe("revenue = price × volume");
   });
 
   it("an unknown amount keeps its row with no figure (rule 5)", () => {
-    const row = toExportRow(fact({ value: null, status: "unknown" }), "", false);
-    expect(row.amount).toBe("");
-    expect(row.currency).toBe("");
+    const row = toExportRow(fact({ value: null, status: "unknown" }), named, false);
+    expect(row.money).toBeNull();
+    expect(row.other).toBeNull();
     expect(row.status).toBe("unknown");
   });
 
@@ -244,21 +194,24 @@ describe("the read — one business's money facts", () => {
   it("current: the corrected revenue, the unknown debt, the offer price; no non-money facts", async () => {
     const rows = await moneyExportRows({ accountId, profileId, part: "current" });
     const byField = new Map(rows.map((r) => [r.field, r]));
-    expect(byField.get("revenue.monthly_revenue")?.amount).toBe("4200000.50");
+    expect(byField.get("revenue.monthly_revenue")?.money).toEqual({
+      amount_minor: 420_000_050,
+      currency: "HUF",
+    });
     expect(byField.get("costs.debt")?.status).toBe("unknown");
     const price = byField.get(`offers.${offerId}.price`);
-    expect(price?.amount).toBe("4990.00");
+    expect(price?.money).toEqual({ amount_minor: 499_000, currency: "HUF" });
     expect(price?.label).toBe("=Szörp 0.5L · price");
     expect(byField.has("identity.team_size")).toBe(false);
     expect(byField.has(`offers.${offerId}.name`)).toBe(false);
-    // The bank's own words label a scalar field.
+    // A scalar field goes by its short name.
     expect(byField.get("revenue.monthly_revenue")?.label).not.toBe("");
   });
 
   it("history: the superseded figure, with when it was replaced", async () => {
     const rows = await moneyExportRows({ accountId, profileId, part: "history" });
     expect(rows).toHaveLength(1);
-    expect(rows[0]!.amount).toBe("3000000.00");
+    expect(rows[0]!.money).toEqual({ amount_minor: 300_000_000, currency: "HUF" });
     expect(rows[0]!.superseded_at).not.toBe("");
   });
 
@@ -270,20 +223,11 @@ describe("the read — one business's money facts", () => {
     });
     expect(rows).toEqual([]);
   });
-
-  it("the file neutralises the entity name that starts with '='", async () => {
-    const csv = toCsv(
-      CURRENT_COLUMNS,
-      await moneyExportRows({ accountId, profileId, part: "current" }),
-    );
-    expect(csv).toContain("'=Szörp 0.5L · price");
-    expect(csv).not.toMatch(/,=Szörp/);
-  });
 });
 
 describe("GET /api/profile/export — the signed-in owner only", () => {
-  const get = (part = "current") =>
-    new NextRequest(`http://localhost:3000/api/profile/export?part=${part}`);
+  const get = (part = "current", format = "") =>
+    new NextRequest(`http://localhost:3000/api/profile/export?part=${part}${format}`);
 
   it("no cookie at all: 401", async () => {
     jar.clear();
@@ -309,18 +253,25 @@ describe("GET /api/profile/export — the signed-in owner only", () => {
     try {
       const res = await GET(get());
       expect(res.status).toBe(200);
-      expect(res.headers.get("content-type")).toBe("text/csv; charset=utf-8");
+      // The old link, without a format, gives Excel: a zip, so it starts "PK".
       expect(res.headers.get("content-disposition")).toMatch(
-        /^attachment; filename="syb-money-facts-\d{4}-\d{2}-\d{2}\.csv"$/,
+        /^attachment; filename="scalex-money-facts-\d{4}-\d{2}-\d{2}\.xlsx"/,
       );
       expect(res.headers.get("cache-control")).toBe("private, no-store");
-      const body = await res.text();
-      expect(body).toContain("revenue.monthly_revenue");
-      expect(body).toContain("4200000.50,HUF");
-      expect(body).not.toContain(ownerEmail);
-      const history = await GET(get("history"));
-      expect(await history.text()).toContain("3000000.00,HUF");
+      expect(
+        Buffer.from(await res.arrayBuffer())
+          .subarray(0, 2)
+          .toString(),
+      ).toBe("PK");
+      const pdf = await GET(get("history", "&format=pdf"));
+      expect(pdf.headers.get("content-type")).toBe("application/pdf");
+      expect(
+        Buffer.from(await pdf.arrayBuffer())
+          .subarray(0, 4)
+          .toString(),
+      ).toBe("%PDF");
       expect((await GET(get("everything"))).status).toBe(400);
+      expect((await GET(get("current", "&format=csv"))).status).toBe(400);
     } finally {
       log.mockRestore();
     }

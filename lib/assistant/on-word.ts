@@ -16,9 +16,14 @@
 // LX-O7 lets Lex read and propose from them, and the yes stays the owner's),
 // and the switch is the owner's: "Lex acts on my word", on by default by the
 // owner's words, off on /watch's Modules card.
+//
+// Amended by the owner on 2026-12-28 ("Start 126-130", TASKS-TEDI 126): what
+// leaves ScaleX is shown first and waits for the press, whatever this switch
+// says, while "Show me before anything is sent" (`lex_shows`) is on.
 
 import type { Role } from "../auth/role-actions";
 import { roleAllows } from "../auth/role-actions";
+import { LEX_SHOWS_MODULE, lexShowsOnFrom } from "./show";
 
 /** The account_modules row that switches it (missing row = the default). */
 export const LEX_ACTS_MODULE = "lex_acts";
@@ -42,6 +47,20 @@ export async function lexActsOn(accountId: string): Promise<boolean> {
       and(eq(accountModules.account_id, accountId), eq(accountModules.module, LEX_ACTS_MODULE)),
     );
   return lexActsOnFrom(rows);
+}
+
+/** "Show me before anything is sent" for this account. A caller that can't read it waits. */
+export async function lexShowsOn(accountId: string): Promise<boolean> {
+  const { and, eq } = await import("drizzle-orm");
+  const { db } = await import("../../db");
+  const { accountModules } = await import("../../db/schema");
+  const rows = await db
+    .select({ module: accountModules.module, enabled: accountModules.enabled })
+    .from(accountModules)
+    .where(
+      and(eq(accountModules.account_id, accountId), eq(accountModules.module, LEX_SHOWS_MODULE)),
+    );
+  return lexShowsOnFrom(rows);
 }
 
 /**
@@ -81,6 +100,8 @@ export async function approveOnWord(args: {
   utteranceId: string;
   role: Role;
   proposals: readonly { id: string; module: string; action: unknown }[];
+  /** Told why one couldn't be approved, for a press that has to say so. */
+  onRefused?: (proposalId: string, error: unknown) => void;
 }): Promise<ApprovedOnWord[]> {
   const { approveProposal } = await import("../proposals/service");
   const { db } = await import("../../db");
@@ -89,7 +110,8 @@ export async function approveOnWord(args: {
   for (const p of approvableOnWord(args.proposals, args.role)) {
     try {
       await approveProposal({ proposalId: p.id, userId: args.userId, profileId: args.profileId });
-    } catch {
+    } catch (error) {
+      args.onRefused?.(p.id, error);
       continue;
     }
     await db
@@ -124,5 +146,33 @@ export async function approvedOnWord(proposalId: string): Promise<boolean> {
     return row !== undefined;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Whether Lex drafted this proposal and it still waits for the owner's press
+ * (specs/lex-shows-v1.md section 7). The engine asks before the Trust Ladder
+ * approves a pending one by itself. It fails closed: a row that can't be read
+ * counts as waiting.
+ */
+export async function waitsForPress(proposalId: string): Promise<boolean> {
+  try {
+    const { and, eq, like, sql } = await import("drizzle-orm");
+    const { db } = await import("../../db");
+    const { assistantChanges } = await import("../../db/schema");
+    const [row] = await db
+      .select({ id: assistantChanges.id })
+      .from(assistantChanges)
+      .where(
+        and(
+          eq(assistantChanges.status, "prepared"),
+          like(assistantChanges.kind, "do.%"),
+          sql`${assistantChanges.payload}->>'proposal_id' = ${proposalId}`,
+        ),
+      )
+      .limit(1);
+    return row !== undefined;
+  } catch {
+    return true;
   }
 }

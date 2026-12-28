@@ -41,6 +41,7 @@ import { fullStop, listSep } from "../../lib/i18n/punctuation";
 import { DraftForm, Orders } from "./PurchaseOrders";
 import { Fold } from "../sheet/Fold";
 import { Needs } from "../sheet/Needs";
+import { DownloadButtons } from "../download/DownloadButtons";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
@@ -262,7 +263,11 @@ function LastsCard({ view, cover }: { view: StockView; cover: CoverBlock }) {
   const slowKeys = new Set((view.slow ?? []).filter((s) => s.flag === "SLOW").map((s) => s.key));
   const leads = [...new Set(cover.items.map((i) => i.lead.days))];
   return (
-    <SheetCard className="st-card" title={tr("lasts.title")}>
+    <SheetCard
+      className="st-card"
+      title={tr("lasts.title")}
+      meta={<DownloadButtons href="/api/stock/download" />}
+    >
       <table className="st-lasts">
         <thead>
           <tr>

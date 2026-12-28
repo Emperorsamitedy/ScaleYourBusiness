@@ -140,6 +140,7 @@ describe("the way to a question", () => {
     renderToStaticMarkup(
       createElement(ToQuestion, {
         q: { id: "8.1h", answered },
+        fact: "marketing.social_accounts",
         can,
         answer: "Give",
         change: "Change",
@@ -149,8 +150,10 @@ describe("the way to a question", () => {
 
   it("links to an open question, and reopens an answered one first", async () => {
     expect(draw(false)).toContain('href="/intake?ask=8.1h"');
-    expect(draw(true)).toContain("<button");
-    expect(draw(true)).not.toContain("href");
+    // A plain click reopens it; a new tab opens the answer to change.
+    expect(draw(true)).toContain('href="/intake?change=marketing.social_accounts"');
+    expect(draw(true)).toContain("data-in-place");
+    expect(draw(false)).not.toContain("data-in-place");
     expect(draw(true, false)).toBe("");
   });
 

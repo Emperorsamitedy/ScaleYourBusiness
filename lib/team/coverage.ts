@@ -175,8 +175,10 @@ export interface WeekdayCover {
 }
 
 export interface RoleCover {
-  /** The role title as the owner wrote it ("Untitled role" when none). */
+  /** The role title as the owner wrote it ("A role you haven't named" when none). */
   role: string;
+  /** No title was given: the screen leads to where it gets one. */
+  untitled?: true;
   /** How many 9.2 rows share this title. */
   rows: number;
   /** Their stated hours a week, summed; null when none of them stated hours. */
@@ -447,14 +449,17 @@ export function rolesOf(
   openHoursPerWeek: number | null,
   L: TeamLang = englishTeam(),
 ): RoleCover[] {
-  const groups = new Map<string, { role: string; rows: number; hours: number; stated: number }>();
+  const groups = new Map<
+    string,
+    { role: string; untitled: boolean; rows: number; hours: number; stated: number }
+  >();
   for (const r of roles) {
-    const title =
-      typeof r.role_title === "string" && r.role_title.trim() !== ""
-        ? r.role_title.trim().replace(/\s+/g, " ")
-        : L.tr("untitledRole");
+    const untitled = typeof r.role_title !== "string" || r.role_title.trim() === "";
+    const title = untitled
+      ? L.tr("untitledRole")
+      : String(r.role_title).trim().replace(/\s+/g, " ");
     const key = title.toLowerCase();
-    const g = groups.get(key) ?? { role: title, rows: 0, hours: 0, stated: 0 };
+    const g = groups.get(key) ?? { role: title, untitled, rows: 0, hours: 0, stated: 0 };
     g.rows += 1;
     const h = r.hours_per_week;
     if (typeof h === "number" && Number.isFinite(h) && h > 0) {
@@ -466,6 +471,7 @@ export function rolesOf(
   return [...groups.values()]
     .map((g) => ({
       role: g.role,
+      ...(g.untitled ? { untitled: true as const } : {}),
       rows: g.rows,
       hours_per_week: g.stated > 0 ? g.hours : null,
       unstated_rows: g.rows - g.stated,

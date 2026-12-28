@@ -303,6 +303,7 @@
   background: none;
   color: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .hd-title-btn:hover {
@@ -479,6 +480,7 @@
   font-family: var(--f-mono);
   font-size: 12px;
   font-weight: 500;
+  line-height: 32px;
   letter-spacing: var(--caps-ls, 0.06em);
   text-transform: var(--caps, uppercase);
   text-decoration: underline;
@@ -736,6 +738,7 @@
   color: inherit;
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .hm-row:hover {

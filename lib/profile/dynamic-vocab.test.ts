@@ -89,7 +89,9 @@ describe("options are the owner's own rows, labelled with what they told us", ()
     expect(options).toHaveLength(2);
     expect(options.find((o) => o.code === named.id)?.label).toBe("Weekend markets");
     // The unnamed row still gets a usable label rather than an empty one.
-    expect(options.find((o) => o.code === bare.id)?.label).toMatch(/^Channel \d$/);
+    expect(options.find((o) => o.code === bare.id)?.label).toMatch(
+      /^A sales channel you haven't named \(\d\)$/,
+    );
   });
 
   it("returns an empty list — never throws — when the profile has no rows", async () => {

@@ -222,7 +222,7 @@ export function Row({
   const panel = `tl-more-${row.capability}`;
   const segs = recordSegs(row.record, (part) => tr(`viz.${part}`));
   return (
-    <li className={`tl-row${open ? " open" : ""}`}>
+    <li className={`tl-row${open ? " open" : ""}`} data-lex={`ladder-${row.capability}`}>
       <button
         type="button"
         className="tl-row-btn tl-grid"

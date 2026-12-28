@@ -883,6 +883,12 @@ export function coverColumn(c: CoverAssessment, w: Words = englishStock()): stri
   return rangeWords(int(a, locale), int(b, locale), locale);
 }
 
+/** Pure: units sold in the recent window; null when it wasn't measured in full. */
+export function soldRecently(c: Pick<CoverAssessment, "sell_through" | "rate">): number | null {
+  if (c.sell_through.status === "ready") return c.sell_through.a.units;
+  return c.rate && c.rate.over_days === COVER.window_days ? c.rate.units : null;
+}
+
 /** Pure: the warned items, ACT NOW first, then the soonest out. */
 export function rankWarnings<T extends { name: string; cover: CoverAssessment }>(
   rows: readonly T[],

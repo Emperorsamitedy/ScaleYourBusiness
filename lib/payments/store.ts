@@ -37,7 +37,7 @@ import {
 } from "../../db/schema";
 import type { Money } from "../core/money";
 import { isIsoCurrency, money } from "../core/money";
-import { enumCode } from "../core/enum-value";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
@@ -234,6 +234,8 @@ export interface PayableThings {
   fixed_costs: {
     id: string;
     label: string | null;
+    /** What it is for, when that is all the owner said of it: it then goes by its kind ("rent"). */
+    category?: string;
     amount: Money | null;
     /** How often it falls due, as the owner gave it (monthly, quarterly, annual …); null when not given. */
     cadence: string | null;
@@ -244,6 +246,20 @@ export interface PayableThings {
 function codeOf(v: unknown): string | null {
   const first = Array.isArray(v) ? v[0] : v;
   return enumCode(first);
+}
+
+/** A cost by its own label, else by what it is for: the owner's words, or the list's code. */
+async function costCalled(
+  profileId: string,
+  id: string,
+): Promise<{ label: string | null; category?: string }> {
+  const label = text(await currentValue(profileId, `costs.${id}.label`));
+  if (label !== null) return { label };
+  const kind = await currentValue(profileId, `costs.${id}.category`);
+  const own = ownWordsIn(kind);
+  if (own !== null) return { label: own };
+  const code = codeOf(kind);
+  return code === null ? { label } : { label, category: code };
 }
 
 export async function payableThings(profileId: string): Promise<PayableThings> {
@@ -278,7 +294,7 @@ export async function payableThings(profileId: string): Promise<PayableThings> {
         () => "fixed",
       ).map(async (c) => ({
         id: c.id,
-        label: text(await currentValue(profileId, `costs.${c.id}.label`)),
+        ...(await costCalled(profileId, c.id)),
         amount: moneyOf(await currentValue(profileId, `costs.${c.id}.amount`)),
         cadence: codeOf(await currentValue(profileId, `costs.${c.id}.cadence`)),
       })),

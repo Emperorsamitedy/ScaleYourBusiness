@@ -126,6 +126,11 @@
   text-align: left;
   cursor: pointer;
 }
+/* Pieces are links drawn as they are: no line of their own, whatever another
+   screen that shares this class says of the links in its text (carts.css). */
+main.ct-screen a:is(.ct-tile, .ct-cal-pick, .ct-pick) {
+  text-decoration: none;
+}
 .ct-screen .ct-tile-frame {
   display: block;
   width: 100%;
@@ -134,7 +139,7 @@
   border: 1px solid var(--rule);
   background: var(--rule-soft);
 }
-.ct-screen .ct-tile[aria-pressed="true"] .ct-tile-frame {
+.ct-screen .ct-tile[aria-current="true"] .ct-tile-frame {
   border-color: var(--sheet-ink);
   outline: 1px solid var(--sheet-ink);
 }
@@ -228,7 +233,7 @@
   width: 12px;
   height: 12px;
 }
-.ct-screen .ct-cal-pick[aria-pressed="true"] > span {
+.ct-screen .ct-cal-pick[aria-current="true"] > span {
   outline: 1.5px solid var(--sheet-ink);
   outline-offset: 1.5px;
 }
@@ -265,6 +270,7 @@
 }
 .ct-screen .ct-pick {
   display: block;
+  width: fit-content;
   padding: 0;
   border: 0;
   background: none;
@@ -276,7 +282,7 @@
   text-align: left;
   cursor: pointer;
 }
-.ct-screen .ct-pick:hover {
+main.ct-screen a.ct-pick:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -2,7 +2,13 @@
 // as missing. Pure, so no database is needed.
 
 import { describe, expect, it } from "vitest";
-import { FILLABLE_INPUTS, fillRowName, missingEntityFields } from "./fill-fields";
+import {
+  FILLABLE_INPUTS,
+  fillRowName,
+  missingEntityFields,
+  namingFirst,
+  recordedForFill,
+} from "./fill-fields";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 const f = (key: string, type: string): { key: string; input: InputSpec } => ({
@@ -68,6 +74,43 @@ describe("missingEntityFields", () => {
     expect(FILLABLE_INPUTS.has("multi_select")).toBe(false);
     const missing = missingEntityFields("offer", OFFER, new Set());
     expect(missing.map((m) => m.key)).not.toContain("problems");
+  });
+});
+
+describe("a row with no name is asked for one first (TASKS-TEDI 127)", () => {
+  const CHANNEL = [
+    f("revenue_monthly", "money"),
+    f("type", "single_select"),
+    f("platform", "text"),
+  ];
+
+  it("puts the fields that name it ahead of the rest, in the bank's order", () => {
+    expect(namingFirst("channels", CHANNEL).map((x) => x.key)).toEqual([
+      "type",
+      "platform",
+      "revenue_monthly",
+    ]);
+  });
+  it("leaves a list with no naming field as it was", () => {
+    expect(namingFirst("locations", CHANNEL)).toEqual(CHANNEL);
+  });
+  it("offers a 'not sure' type again while nothing names the row", () => {
+    const recorded = new Set(["type", "revenue_monthly"]);
+    expect([...recordedForFill("channels", recorded, null)]).toEqual(["revenue_monthly"]);
+  });
+  it("never asks again once the row has a name", () => {
+    const recorded = new Set(["type", "revenue_monthly"]);
+    expect(recordedForFill("channels", recorded, "Etsy")).toBe(recorded);
+  });
+  it("names a role by its title and a goal by its own words, never by another field", () => {
+    const role = [
+      { key: "role_title", options: [] },
+      { key: "main_tasks", options: [] },
+    ];
+    expect(fillRowName(role, (k) => (k === "role_title" ? "Barista" : "Coffee"))).toBe("Barista");
+    expect(fillRowName(role, (k) => (k === "main_tasks" ? "Coffee" : null))).toBeNull();
+    const goal = [{ key: "statement", options: [] }];
+    expect(fillRowName(goal, () => "Open a second shop")).toBe("Open a second shop");
   });
 });
 

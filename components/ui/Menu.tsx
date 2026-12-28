@@ -10,6 +10,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode, Ref } from "react";
+import { isPlainClick } from "../../lib/nav/new-tab";
 import { nudgeInto } from "./overlay";
 import "../../app/ui.css";
 
@@ -131,6 +132,8 @@ export function Menu({
           aria-label={label}
           tabIndex={-1}
           onClick={(e) => {
+            // A row opened in a new tab leaves the list open for the next one.
+            if (!isPlainClick(e)) return;
             if (e.target instanceof Element && e.target.closest('[role="menuitem"]')) {
               setOpen(false);
             }

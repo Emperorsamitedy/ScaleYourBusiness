@@ -1336,10 +1336,6 @@
     "failed": "Your facts didn’t load. Nothing is lost, so try again in a moment.",
     "retry": "Try again",
     "reading": "Reading your profile…",
-    "export": {
-      "current": "Money facts, CSV",
-      "history": "Earlier figures, CSV"
-    },
     "counts": {
       "observed": "{count, plural, one {<b>#</b> observed} other {<b>#</b> observed}}",
       "derived": "{count, plural, one {<b>#</b> derived} other {<b>#</b> derived}}",
@@ -1482,8 +1478,8 @@
         "heading": "All facts",
         "chart": "See charts",
         "back": "Back to the facts",
-        "download": "Export money facts",
-        "earlier": "Export earlier figures"
+        "download": "Money figures",
+        "earlier": "Earlier figures"
       },
       "search": "Search the facts",
       "showEarlier": "Show earlier values",
@@ -1523,7 +1519,6 @@
     "fill": {
       "heading": "Details still missing",
       "lede": "Fill in what you know. Everything else stays as it is.",
-      "unnamed": "A row with no name",
       "lookingUp": "{name}: ScaleX looks up their website, prices, delivery, opening hours, strengths and weaknesses. Nothing to fill in here.",
       "choose": "Choose…",
       "yes": "Yes",
@@ -1609,7 +1604,27 @@
       "connect": "Connect",
       "connectNamed": "Connect {name}"
     },
-    "testPlan": "Test a plan"
+    "testPlan": "Test a plan",
+    "noName": {
+      "kind": {
+        "offer": "A product or service you haven't named",
+        "supplier": "A supplier you haven't named",
+        "competitor": "A competitor you haven't named",
+        "channel": "A sales channel you haven't named",
+        "cost_fixed": "A regular cost you haven't named",
+        "cost_variable": "A cost per sale you haven't named",
+        "cost_item": "A cost you haven't named",
+        "staff_role": "A person or role you haven't named",
+        "customer_segment": "A customer type you haven't named",
+        "goal": "A goal you haven't written down"
+      },
+      "blank": "Nothing recorded yet",
+      "place": "number {n} of {of} in your list",
+      "fact": "{label}: {value}",
+      "nameIt": "Name it",
+      "remove": "Take it off the list",
+      "first": "Fill in “{field}” first. The row then shows its name."
+    }
   },
   "watch": {
     "meta": {
@@ -1672,7 +1687,7 @@
     },
     "modules": {
       "label": "Modules",
-      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} lex_acts {Lex acts on my word} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} lex_acts {Lex acts on my word} lex_shows {Show me before anything is sent} other {{module}}}",
       "analytics": "analytics, always on",
       "rolesNotPeople": "{module, select, team {team} other {{module}}}, roles not people",
       "teamLink": "See the team screen"
@@ -2251,7 +2266,6 @@
         "forecasts": "forecasts came true"
       },
       "of": "{a} of {b}",
-      "export": "Download CSV",
       "tab": {
         "everything": "Everything",
         "decisions": "Decisions",
@@ -7051,8 +7065,6 @@
       "sendingNow": "Sending…",
       "markByHand": "Mark as sent by hand",
       "markingByHand": "Saving…",
-      "download": "Download",
-      "downloadPdf": "Download PDF",
       "print": "Open to print",
       "result": {
         "sent": "Sent to the supplier.",
@@ -7242,7 +7254,51 @@
         "cancelNone": "There's no order sent to a supplier that I could cancel.",
         "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one."
       },
-      "pages": "I look for your pages by your business’s name, town and website. None is saved before your yes."
+      "pages": "I look for your pages by your business’s name, town and website. None is saved before your yes.",
+      "shown": {
+        "wait": "{count, plural, one {I've drafted it, and nothing has gone out. It waits for your press.} other {I've drafted # of them, and nothing has gone out. Each one waits for your press.}}",
+        "reviewOnScreen": "Here's the reply I'd post. Nothing is posted yet. You can post it from {screen}.",
+        "signIn": "Sign in first, so your name is on this one.",
+        "noUndo": "This one can't be undone from here.",
+        "ownLink": "[each person's own unsubscribe link]",
+        "to": {
+          "people": "{count, plural, one {# person in {group}} other {# people in {group}}}"
+        },
+        "where": {
+          "assistant": "The answers your assistant gives customers",
+          "email": "An email to your customers",
+          "shop": "Your shop"
+        },
+        "line": {
+          "followUp": "Follow-up email to {who}",
+          "campaign": "{count, plural, one {Email to # person in {group}} other {Email to # people in {group}}}",
+          "review": "Your reply to {who} on Google",
+          "post": "Your post: {title}",
+          "site": "A change to the words on your website",
+          "order": "Order {number} to {supplier}",
+          "cancel": "Cancelling order {number} with {supplier}",
+          "payment": "A payment to {payee}, for you to send from your bank",
+          "promote": "{capability} is now at station {station}"
+        },
+        "said": {
+          "posted": "It's posted.",
+          "published": "It's published. Your assistant can give this answer now.",
+          "changed": "It's changed.",
+          "paymentReady": "It's ready. The bank file is on Payments, for you to send from your own bank.",
+          "approvedEmail": "The plan has your yes. The email itself still waits for its own.",
+          "approvedOwner": "Your yes is recorded. Carrying it out stays with you.",
+          "approvedAt": "It has your yes. It goes out {when}.",
+          "approvedNext": "It has your yes, and goes out shortly.",
+          "realWritesOff": "It has your yes. Changes outside ScaleX are switched off right now, so it hasn't gone out.",
+          "running": "It's being carried out now.",
+          "undone": "It's back as it was before.",
+          "declined": "You said no to this one, so nothing went out.",
+          "closed": "This one is closed, and nothing went out.",
+          "unknown": "I can't tell whether this went through. Check on the page before you ask for it again.",
+          "moved": "This changed since I showed it, so nothing went out. This is how it is now.",
+          "cantRead": "I can't show all of this one right now, so nothing went out."
+        }
+      }
     }
   },
   "mode": {
@@ -10013,29 +10069,96 @@
     }
   },
   "exports": {
+    "total": "Total",
     "money": {
-      "field": "field",
-      "label": "label",
-      "amount": "amount",
-      "currency": "currency",
-      "status": "status",
-      "source": "source",
-      "source_detail": "source_detail",
-      "confidence": "confidence",
-      "observed_at": "observed_at",
-      "recorded_at": "recorded_at",
-      "derived_from": "derived_from",
-      "formula": "formula",
-      "superseded_at": "superseded_at"
+      "title": "Money figures",
+      "earlierTitle": "Earlier money figures",
+      "figure": "Figure",
+      "amount": "Amount",
+      "from": "Where it came from",
+      "since": "True since",
+      "until": "Until",
+      "how": "How it was worked out",
+      "uses": "Uses: {list}",
+      "names": {
+        "presence_open_hour_cost": "cost of an open hour",
+        "offers_physical_inventory_storage_cost_monthly": "storage cost a month",
+        "offers_physical_inventory_dead_stock_value": "value of stock you can't sell",
+        "revenue_monthly_revenue": "monthly revenue",
+        "costs_debt": "loans and credit to pay back",
+        "costs_cash_available": "cash available",
+        "costs_cash_buffer": "least to keep in the bank",
+        "costs_gross_margin": "left after paying for what you sold (gross margin)",
+        "marketing_monthly_ad_spend": "ad spend a month",
+        "marketing_monthly_ad_ceiling": "most to spend on ads a month",
+        "marketing_cost_per_purchase": "cost of a sale from ads",
+        "price": "price",
+        "cost_to_deliver": "cost to buy, make or provide one",
+        "margin_amount_stated": "profit on one sale",
+        "purchase_price": "usual purchase price",
+        "revenue_monthly": "revenue a month",
+        "cost_monthly": "cost a month",
+        "amount": "amount",
+        "average_spend": "average spend"
+      }
     },
     "history": {
-      "when": "when",
-      "kind": "kind",
-      "entry": "entry",
-      "reference": "reference",
-      "detail": "detail",
-      "by": "by",
-      "note": "note"
+      "when": "When",
+      "what": "What happened",
+      "about": "What it was about",
+      "detail": "Details",
+      "by": "Who",
+      "reference": "Reference",
+      "runs": "runs on {day}"
+    },
+    "stock": {
+      "title": "Stock list",
+      "counted": "Counted on",
+      "source": "Read from",
+      "delivery": "Delivery time, in days",
+      "deliveryNone": "Not given yet",
+      "statedCost": "Some of these amounts use the cost you gave, not one read from your shop."
+    },
+    "cash": {
+      "title": "Cash flow, week by week",
+      "slowGood": "“Slow” is the low end of your own sales, “good” is the high end.",
+      "week": "Week from",
+      "inSlow": "Comes in, slow",
+      "inGood": "Comes in, good",
+      "outSlow": "Goes out, slow",
+      "outGood": "Goes out, good",
+      "leftSlow": "Left at the end, slow",
+      "leftGood": "Left at the end, good",
+      "bills": "Bills in these weeks",
+      "day": "Day",
+      "bill": "Bill",
+      "built": "What this is built on",
+      "what": "What",
+      "figure": "Figure",
+      "start": "In the bank",
+      "startOn": "In the bank on",
+      "keep": "What you want to keep"
+    },
+    "statement": {
+      "what": "What",
+      "figure": "Figure",
+      "undone": "Changes undone",
+      "queued": "Waiting for your yes or no",
+      "problem": "Problem",
+      "low": "Low end, a month",
+      "high": "High end, a month",
+      "status": "Where it stands",
+      "sure": "How sure the figure is"
+    },
+    "order": {
+      "email": "Supplier's email",
+      "deliverTo": "Deliver to",
+      "prepared": "Prepared on",
+      "status": "Where it stands",
+      "note": "Note",
+      "total": "Expected total",
+      "unpriced": "Price still to be confirmed",
+      "lines": "{count, plural, one {# line} other {# lines}}"
     }
   },
   "shared": {
@@ -10213,7 +10336,7 @@
       "quietStretch": "a quiet stretch (last year the same {count, plural, one {# week} other {# weeks}} ran {spread} your normal week)",
       "outrun": "about {amount} a week more going out than coming in at the cautious end",
       "startClose": "a start close to the line: your cash today is {amount}",
-      "unnamedCost": "A cost",
+      "unnamedCost": "A cost you haven't named",
       "sentence": "Money could get tight {when, select, now {this week} other {in the week of {day}}}: at the cautious end the balance is about {low}, {line, select, buffer {under the {buffer} you want to keep} other {below zero, an overdrawn account}}{both, select, yes {; even at the hopeful end it is about {high}} other {}}. Why: {reasons}."
     },
     "scenario": {
@@ -10792,7 +10915,7 @@
       "estimated": "your estimate",
       "derived": "worked out from your other figures",
       "told": "as you told me",
-      "unnamed": "Unnamed",
+      "unnamed": "A product you haven't named",
       "perOrderCost": "A per-order cost",
       "bookingsExport": "your bookings export",
       "capacitySource": "your stated {perWeek} appointments a week × {weeks} weeks, less the {taken} completed {from} to {to}",
@@ -11180,7 +11303,7 @@
       "noPrice": "you haven't told me your price",
       "currencies": "priced in {theirs}, yours in {yours}; not converted"
     },
-    "unnamed": "Unnamed competitor",
+    "unnamed": "A competitor you haven't named",
     "reason": {
       "notAddress": "that isn't a web address I can read",
       "login": "it asks for a login, and I never read pages behind one",
@@ -11649,7 +11772,7 @@
     }
   },
   "teamWords": {
-    "untitledRole": "Untitled role",
+    "untitledRole": "A role you haven't named",
     "source": {
       "square": "Square bookings",
       "export": "your bookings export"
@@ -12532,8 +12655,6 @@
       "supplier": "Supplier",
       "cost": "Fixed cost",
       "order": "Purchase order number",
-      "unnamedSupplier": "A supplier with no name",
-      "unnamedCost": "A cost with no name",
       "payee": "Paid to",
       "payeeOptional": "Paid to (empty: the supplier's name)",
       "iban": "IBAN",
@@ -12610,7 +12731,6 @@
         "what": "What",
         "amount": "Amount",
         "prepare": "Prepare",
-        "unnamed": "A cost from your list",
         "quarterly": "Quarterly"
       }
     }
@@ -16247,5 +16367,51 @@
       }
     },
     "more": "{count, plural, one {# more} other {# more}}"
+  },
+  "download": {
+    "label": "Download",
+    "excel": "Download as Excel",
+    "pdf": "Download as PDF"
+  },
+  "lexShow": {
+    "aria": "What Lex is about to do",
+    "press": {
+      "change": "Make this change",
+      "stop": "Stop everything",
+      "send": "Send it",
+      "post": "Post it",
+      "order": "Order it",
+      "publish": "Publish it",
+      "prepare": "Get it ready"
+    },
+    "notNow": "Not now",
+    "showMe": "Show me",
+    "undo": "Undo",
+    "close": "Close",
+    "open": "Open the conversation",
+    "now": "Now",
+    "new": "New",
+    "exact": "Exactly what goes out",
+    "waiting": "Waiting for you",
+    "notFound": "I couldn't point to the exact place, so here it is.",
+    "changed": "This changed since I showed it. Nothing was sent.",
+    "working": "Working on it",
+    "checking": "I couldn't reach ScaleX. Checking whether it went through.",
+    "cantPress": "Someone who can approve this has to press it.",
+    "incomplete": "Something is still missing, so this can't go out yet.",
+    "signIn": "Sign in first",
+    "part": {
+      "to": "To",
+      "where": "Where",
+      "when": "When",
+      "subject": "Subject",
+      "text": "Text",
+      "amount": "Amount"
+    },
+    "amount": {
+      "none": "No price on this order",
+      "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}"
+    },
+    "rest": "{count, plural, one {# more after this} other {# more after this}}"
   }
 }

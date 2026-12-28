@@ -13,7 +13,7 @@ export interface PaletteItem {
   label: string;
   /** A quiet second text: the screen's group. Matched too, after the label. */
   hint?: string;
-  /** Where a screen row goes. */
+  /** Where the row goes, for one that has a page of its own. */
   href?: string;
   /** More text to match on that is not shown (the English name of a screen). */
   keywords?: string;

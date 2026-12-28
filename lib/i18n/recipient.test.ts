@@ -32,7 +32,6 @@ import { sendLoginEmail } from "../auth/email";
 import { inviteEmailContent, loginEmailContent } from "../auth/email-content";
 import { complianceFooter } from "../crm/campaign-draft";
 import { bootstrapIntake } from "../intake/service";
-import { toCsv as moneyCsv, CURRENT_COLUMNS } from "../profile/money-export";
 import { createProposal } from "../proposals/service";
 import { flushPushes } from "../push/flush";
 import { pushWords } from "../push/plan";
@@ -44,7 +43,6 @@ import type { SummaryInput } from "../summary/compose";
 import { runWeeklySummaries } from "../summary/run";
 import { summaryWindow } from "../summary/week";
 import { tokenHash } from "../unsubscribe/unsubscribe";
-import { toCsv as ledgerCsv } from "../../components/trust/ledger";
 import { addressLocale } from "./people";
 import { customerLocale, englishWords, personLocale, wordsFor } from "./recipient";
 
@@ -484,38 +482,5 @@ describe("L-6 — the business's customers", () => {
     expect(complianceFooter(null, null)).toBe(
       "---\nThis business\nYou're getting this because you agreed to hear from This business. Unsubscribe: {{unsubscribe_url}}",
     );
-  });
-});
-
-describe("L-6 — exports: headings in the reader's language, cells machine-readable", () => {
-  it("the accountant export and the history CSV", async () => {
-    const de = await wordsFor("de-DE", "exports.money");
-    const row = {
-      field: "revenue.monthly_revenue",
-      label: "",
-      amount: "4990.00",
-      currency: "EUR",
-      status: "answered",
-      source: "owner",
-      source_detail: "",
-      confidence: "high",
-      observed_at: "2026-10-01T00:00:00.000Z",
-      recorded_at: "2026-10-01T00:00:00.000Z",
-      derived_from: "",
-      formula: "",
-    };
-    const csv = moneyCsv(CURRENT_COLUMNS, [row], (c) => de.t(c));
-    const [head, line] = csv.slice(1).split("\r\n");
-    expect(head).not.toBe(CURRENT_COLUMNS.join(","));
-    expect(head!.split(",")).toHaveLength(CURRENT_COLUMNS.length);
-    expect(line).toBe(
-      "revenue.monthly_revenue,,4990.00,EUR,answered,owner,,high,2026-10-01T00:00:00.000Z,2026-10-01T00:00:00.000Z,,",
-    );
-    expect(moneyCsv(["field", "amount"], [row])).toBe(
-      "﻿field,amount\r\nrevenue.monthly_revenue,4990.00\r\n",
-    );
-    const zh = await wordsFor("zh-Hans", "exports.history");
-    expect(ledgerCsv([], (c) => zh.t(c))).not.toContain("when");
-    expect(ledgerCsv([])).toBe("when,kind,entry,reference,detail,by,note");
   });
 });

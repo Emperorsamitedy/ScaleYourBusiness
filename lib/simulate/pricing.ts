@@ -96,6 +96,8 @@ export interface PriceItemRaw {
   key: string;
   kind: "offer" | "service";
   name: string;
+  /** Where a product with no name yet gets one; absent once it has it. */
+  name_href?: string;
   /** The item's currency: its price's. */
   currency: string;
   price: MoneyFact | null;

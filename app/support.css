@@ -236,6 +236,7 @@
 .sp-screen .sp-tickets thead th {
   position: sticky;
   top: 0;
+  z-index: 1;
   background: var(--paper);
 }
 .sp-screen .sp-tickets tbody th,
@@ -256,10 +257,17 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+/* The name is the row's link, and it covers the whole row. */
+.sp-screen .sp-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .sp-screen .sp-tickets tr.on .sp-pick {
   text-decoration-thickness: 2px;
 }
 .sp-screen .sp-tickets tbody tr {
+  position: relative;
   cursor: pointer;
 }
 .sp-screen .sp-tickets tbody tr:hover {
@@ -427,7 +435,7 @@
   }
   /* a finger's height, in the room the word already had */
   .sp-screen .sp-tickets .sp-pick {
-    min-height: 40px;
+    padding: 10px 0;
     margin: -10px 0;
   }
   .sp-screen .sp-check {

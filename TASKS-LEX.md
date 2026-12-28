@@ -226,6 +226,20 @@ All seven were approved, and each is recorded in CLAUDE.md and in its rule's own
   - A customer's words never approve or execute anything. With approval on the owner's word in place, and money approved in principle, that line keeps a stranger's email from acting for the business.
   - The reading itself is built (LX-11, 2026-12-01).
 
+## The owner's order of 28 December 2026: "Start 126-130"
+
+It amends LX-O1 for what leaves ScaleX. The spec is `specs/lex-shows-v1.md` and the tick is TASKS-TEDI 126, once the screen's half is in too.
+
+- **What waits.** An email, a post, a review reply, an ad change, a website or shop change, Google's hours, a supplier order or its cancellation, a prepared payment, and an answer customers will read. Lex drafts it, shows it whole (the text, who it goes to, the amount) and stops, with "Lex acts on my word" on too. The press carries it out.
+- **What doesn't.** A change inside ScaleX is still made on the words (LX-O1), then shown.
+- **The switch.** "Show me before anything is sent" (`lex_shows` in `account_modules`, no row means on). Off, everything is as it was before this order. A switch that can't be read counts as on.
+- **The press is the button, never a typed "yes".** It carries the stamp of what was on screen. If the draft has changed since, it is shown again and not sent. A second press, or a second tab, finds it done.
+- **An email** can't be read before it is written, and only an approved follow-up or campaign may be written. So the words still approve the plan (recorded in `prompt_approvals`), and the email itself waits for the press.
+- **Station 4** (D21) leaves a proposal alone while it waits for the press.
+- **The record.** The press approves through LX-O1's own door, from the message that asked, so LX-O6 reads it as before. With "Lex acts on my word" off, nothing here changes: the proposal waits in the queue.
+- Unchanged: the roles, the stop, `SESSION_D_REAL_WRITES`, the ladder, ComplianceGate, the ledger, and that a customer's words start nothing (LX-O7).
+- Code: `lib/assistant/show.ts` (the rules), `lib/assistant/showing.ts` (the rows, the press, the undo), `lib/chat/service.ts`, `lib/execution/due.ts` (`planFor`), `lib/execution/engine.ts`, `app/api/chat/route.ts`, `app/api/modules/route.ts`. No migration.
+
 ### Next
 
 - [ ] **LX-13** LX-O2, once the owner picks a payment provider.

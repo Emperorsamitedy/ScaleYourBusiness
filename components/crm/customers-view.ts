@@ -86,6 +86,11 @@ export function matchesQuery(c: ContactLite, query: string): boolean {
   return (c.name ?? "").toLowerCase().includes(q) || (c.email ?? "").toLowerCase().includes(q);
 }
 
+/** The customer to open, while they are still on the list. */
+export function openContact(list: readonly { id: string }[], id: string | null): string | null {
+  return id !== null && list.some((c) => c.id === id) ? id : null;
+}
+
 export function filterContacts<T extends ContactLite>(
   contacts: readonly T[],
   lifecycle: Lifecycle | "all",

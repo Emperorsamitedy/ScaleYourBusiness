@@ -148,7 +148,11 @@ export function ProposalCard({ id }: { id: string }) {
     <div className="q-app q-m q-one">
       {masthead}
       <main className="q-m-main">
-        <article className="q-sheet q-mcard" aria-labelledby={titleId}>
+        <article
+          className="q-sheet q-mcard"
+          aria-labelledby={titleId}
+          data-lex={`proposal-${data.proposal.id}`}
+        >
           <ProposalSections data={data} titleId={titleId} />
           <ProposalAnswers
             data={data}

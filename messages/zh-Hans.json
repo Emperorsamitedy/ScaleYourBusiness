@@ -1336,10 +1336,6 @@
     "failed": "您的事实未能加载。没有任何内容丢失，请稍后重试。",
     "retry": "重试",
     "reading": "正在读取您的档案…",
-    "export": {
-      "current": "资金类事实，CSV",
-      "history": "早期数字，CSV"
-    },
     "counts": {
       "observed": "{count, plural, other {<b>#</b> 项已观测}}",
       "derived": "{count, plural, other {<b>#</b> 项推导}}",
@@ -1482,8 +1478,8 @@
         "heading": "全部事实",
         "chart": "查看图表",
         "back": "返回事实",
-        "download": "导出金额事实",
-        "earlier": "导出早前数字"
+        "download": "财务数据",
+        "earlier": "以往数据"
       },
       "search": "搜索事实",
       "showEarlier": "显示早前的值",
@@ -1523,7 +1519,6 @@
     "fill": {
       "heading": "仍缺少的信息",
       "lede": "填写您知道的内容。其他内容保持不变。",
-      "unnamed": "未命名的行",
       "lookingUp": "{name}：网站、价格、配送、营业时间、优势和劣势由 ScaleX 自行查找，这里无需填写。",
       "choose": "请选择…",
       "yes": "是",
@@ -1609,7 +1604,27 @@
       "connect": "连接",
       "connectNamed": "连接 {name}"
     },
-    "testPlan": "测试计划"
+    "testPlan": "测试计划",
+    "noName": {
+      "kind": {
+        "offer": "尚未命名的产品或服务",
+        "supplier": "尚未命名的供应商",
+        "competitor": "尚未命名的竞争对手",
+        "channel": "尚未命名的销售渠道",
+        "cost_fixed": "尚未命名的经常性成本",
+        "cost_variable": "尚未命名的每笔销售成本",
+        "cost_item": "尚未命名的成本",
+        "staff_role": "尚未命名的人员或岗位",
+        "customer_segment": "尚未命名的客户类型",
+        "goal": "尚未写下的目标"
+      },
+      "blank": "尚未记录任何内容",
+      "place": "您列表中的第 {n} 项，共 {of} 项",
+      "fact": "{label}：{value}",
+      "nameIt": "命名",
+      "remove": "从列表中移除",
+      "first": "请先填写“{field}”，之后这一行就会显示名称。"
+    }
   },
   "watch": {
     "meta": {
@@ -1672,7 +1687,7 @@
     },
     "modules": {
       "label": "模块",
-      "name": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} lex_acts {Lex 按我的话执行} other {{module}}}",
+      "name": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} lex_acts {Lex 按我的话执行} lex_shows {发送任何内容前先给我看} other {{module}}}",
       "analytics": "分析，始终开启",
       "rolesNotPeople": "{module, select, team {团队} other {{module}}}，按岗位而非个人",
       "teamLink": "查看团队页面"
@@ -2251,7 +2266,6 @@
         "forecasts": "项预测应验"
       },
       "of": "{a}/{b}",
-      "export": "下载 CSV",
       "tab": {
         "everything": "全部",
         "decisions": "决定",
@@ -7051,8 +7065,6 @@
       "sendingNow": "正在发送…",
       "markByHand": "标记为已手动发送",
       "markingByHand": "正在保存…",
-      "download": "下载",
-      "downloadPdf": "下载 PDF",
       "print": "打开以打印",
       "result": {
         "sent": "已发给供应商。",
@@ -7242,7 +7254,51 @@
         "cancelNone": "没有可以取消的、已发给供应商的订单。",
         "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。"
       },
-      "pages": "我会按您企业的名称、城市和网站查找主页。在您确认之前，不会保存任何一个。"
+      "pages": "我会按您企业的名称、城市和网站查找主页。在您确认之前，不会保存任何一个。",
+      "shown": {
+        "wait": "{count, plural, other {我已拟好 # 项，什么都没有发出。等您按下后才会执行。}}",
+        "reviewOnScreen": "这是我会发布的回复。目前还没有发布。您可以在{screen}上发布。",
+        "signIn": "请先登录，以便记录您的名字。",
+        "noUndo": "这一项无法在这里撤销。",
+        "ownLink": "[每个人各自的退订链接]",
+        "to": {
+          "people": "{count, plural, other {{group}中的 # 人}}"
+        },
+        "where": {
+          "assistant": "您的助手给客户的回答",
+          "email": "发给您客户的邮件",
+          "shop": "您的店铺"
+        },
+        "line": {
+          "followUp": "给 {who} 的跟进邮件",
+          "campaign": "{count, plural, other {给{group}中 # 人的邮件}}",
+          "review": "您在 Google 上对 {who} 的回复",
+          "post": "您的帖子：{title}",
+          "site": "修改您网站上的文字",
+          "order": "发给 {supplier} 的订单 {number}",
+          "cancel": "取消在 {supplier} 的订单 {number}",
+          "payment": "付给 {payee} 的款项，由您从自己的银行发出",
+          "promote": "{capability}现在处于第 {station} 级"
+        },
+        "said": {
+          "posted": "已发布。",
+          "published": "已公开发布。您的助手现在可以给出这个回答。",
+          "changed": "已更改。",
+          "paymentReady": "已准备好。银行文件在“付款”页面上，供您从自己的银行发出。",
+          "approvedEmail": "您已同意这项计划。邮件本身还在等您点头。",
+          "approvedOwner": "您的同意已记录。执行仍由您来做。",
+          "approvedAt": "您已同意。将于 {when} 发出。",
+          "approvedNext": "您已同意，很快就会发出。",
+          "realWritesOff": "您已同意。目前 ScaleX 以外的更改已关闭，所以还没有发出。",
+          "running": "正在执行。",
+          "undone": "已恢复原样。",
+          "declined": "您没有同意这一项，所以什么都没有发出。",
+          "closed": "这一项已结束，什么都没有发出。",
+          "unknown": "我无法确定是否已完成。请先在页面上查看，再决定是否重新提出。",
+          "moved": "我给您看过之后，内容有变，所以什么都没有发出。现在是这样的。",
+          "cantRead": "我暂时无法完整展示这一项，所以什么都没有发出。"
+        }
+      }
     }
   },
   "mode": {
@@ -10013,29 +10069,96 @@
     }
   },
   "exports": {
+    "total": "合计",
     "money": {
-      "field": "字段",
-      "label": "标签",
+      "title": "财务数据",
+      "earlierTitle": "以往的财务数据",
+      "figure": "项目",
       "amount": "金额",
-      "currency": "货币",
-      "status": "状态",
-      "source": "来源",
-      "source_detail": "来源详情",
-      "confidence": "置信度",
-      "observed_at": "观测时间",
-      "recorded_at": "记录时间",
-      "derived_from": "推导自",
-      "formula": "公式",
-      "superseded_at": "取代时间"
+      "from": "来源",
+      "since": "起始日期",
+      "until": "截止日期",
+      "how": "计算方式",
+      "uses": "用到：{list}",
+      "names": {
+        "presence_open_hour_cost": "每营业小时成本",
+        "offers_physical_inventory_storage_cost_monthly": "每月仓储成本",
+        "offers_physical_inventory_dead_stock_value": "滞销库存价值",
+        "revenue_monthly_revenue": "每月营收",
+        "costs_debt": "待偿还的贷款和赊账",
+        "costs_cash_available": "可用现金",
+        "costs_cash_buffer": "账户最低保留金额",
+        "costs_gross_margin": "毛利率",
+        "marketing_monthly_ad_spend": "每月广告支出",
+        "marketing_monthly_ad_ceiling": "每月广告支出上限",
+        "marketing_cost_per_purchase": "每笔广告销售的成本",
+        "price": "价格",
+        "cost_to_deliver": "单位成本",
+        "margin_amount_stated": "每笔销售的利润",
+        "purchase_price": "通常进货价",
+        "revenue_monthly": "每月营收",
+        "cost_monthly": "每月成本",
+        "amount": "金额",
+        "average_spend": "平均消费"
+      }
     },
     "history": {
       "when": "时间",
-      "kind": "类型",
-      "entry": "条目",
-      "reference": "引用",
+      "what": "发生了什么",
+      "about": "涉及内容",
       "detail": "详情",
       "by": "操作人",
-      "note": "备注"
+      "reference": "编号",
+      "runs": "将于 {day} 执行"
+    },
+    "stock": {
+      "title": "库存清单",
+      "counted": "盘点日期",
+      "source": "读取自",
+      "delivery": "交货时间（天）",
+      "deliveryNone": "尚未填写",
+      "statedCost": "部分金额按您提供的成本计算，而不是从网店读取的成本。"
+    },
+    "cash": {
+      "title": "逐周现金流",
+      "slowGood": "“淡”指您自己销售的低端，“旺”指高端。",
+      "week": "周起始日",
+      "inSlow": "流入（淡）",
+      "inGood": "流入（旺）",
+      "outSlow": "流出（淡）",
+      "outGood": "流出（旺）",
+      "leftSlow": "周末余额（淡）",
+      "leftGood": "周末余额（旺）",
+      "bills": "这几周的账单",
+      "day": "日期",
+      "bill": "账单",
+      "built": "依据",
+      "what": "项目",
+      "figure": "数据",
+      "start": "银行余额",
+      "startOn": "余额日期",
+      "keep": "您想保留的金额"
+    },
+    "statement": {
+      "what": "项目",
+      "figure": "数据",
+      "undone": "已撤销的更改",
+      "queued": "等待您决定",
+      "problem": "问题",
+      "low": "每月低值",
+      "high": "每月高值",
+      "status": "进展",
+      "sure": "数字的可靠程度"
+    },
+    "order": {
+      "email": "供应商邮箱",
+      "deliverTo": "送货地址",
+      "prepared": "制作日期",
+      "status": "进展",
+      "note": "备注",
+      "total": "预计总额",
+      "unpriced": "价格待确认",
+      "lines": "{count, plural, other {# 行}}"
     }
   },
   "shared": {
@@ -10213,7 +10336,7 @@
       "quietStretch": "一段清淡时期（去年同期的{count, plural, other { # 周}}为您常态周的 {spread}）",
       "outrun": "在谨慎端，每周出账比进账多约 {amount}",
       "startClose": "起点接近这条线：您今天的现金为 {amount}",
-      "unnamedCost": "一项成本",
+      "unnamedCost": "尚未命名的成本",
       "sentence": "{when, select, now {本周} other {{day} 当周}}资金可能吃紧：在谨慎端，余额约为 {low}，{line, select, buffer {低于您希望保留的 {buffer}} other {低于零，即账户透支}}{both, select, yes {；即使在乐观端也只有约 {high}} other {}}。原因：{reasons}。"
     },
     "scenario": {
@@ -10792,7 +10915,7 @@
       "estimated": "您的估计",
       "derived": "根据您的其他数字计算得出",
       "told": "按您告诉我的",
-      "unnamed": "未命名",
+      "unnamed": "尚未命名的产品",
       "perOrderCost": "一项按订单计的成本",
       "bookingsExport": "您的预约导出文件",
       "capacitySource": "您陈述的每周 {perWeek} 个预约 × {weeks} 周，减去 {from} 至 {to} 已完成的 {taken} 个",
@@ -11180,7 +11303,7 @@
       "noPrice": "您还没有告诉我您的价格",
       "currencies": "以 {theirs} 定价，您的以 {yours} 定价；未做换算"
     },
-    "unnamed": "未命名的竞争对手",
+    "unnamed": "尚未命名的竞争对手",
     "reason": {
       "notAddress": "这不是我能读取的网址",
       "login": "它要求登录，而我从不读取需要登录的页面",
@@ -11378,7 +11501,7 @@
     "failed": "没有成功。"
   },
   "teamWords": {
-    "untitledRole": "未命名岗位",
+    "untitledRole": "尚未命名的岗位",
     "source": {
       "square": "Square 预约",
       "export": "您导出的预约文件"
@@ -12532,8 +12655,6 @@
       "supplier": "供应商",
       "cost": "固定成本",
       "order": "采购订单编号",
-      "unnamedSupplier": "未命名的供应商",
-      "unnamedCost": "未命名的成本",
       "payee": "收款人",
       "payeeOptional": "收款人（留空：使用供应商名称）",
       "iban": "IBAN",
@@ -12610,7 +12731,6 @@
         "what": "项目",
         "amount": "金额",
         "prepare": "准备",
-        "unnamed": "您列表中的一项成本",
         "quarterly": "每季度"
       }
     }
@@ -16247,5 +16367,51 @@
       }
     },
     "more": "{count, plural, other {还有 # 项}}"
+  },
+  "download": {
+    "label": "下载",
+    "excel": "下载 Excel 文件",
+    "pdf": "下载 PDF 文件"
+  },
+  "lexShow": {
+    "aria": "Lex 即将执行的操作",
+    "press": {
+      "change": "进行此更改",
+      "stop": "全部停止",
+      "send": "发送",
+      "post": "发布",
+      "order": "下单",
+      "publish": "公开发布",
+      "prepare": "准备好"
+    },
+    "notNow": "暂时不要",
+    "showMe": "带我看看",
+    "undo": "撤销",
+    "close": "关闭",
+    "open": "打开对话",
+    "now": "现在",
+    "new": "新的",
+    "exact": "将要发出的确切内容",
+    "waiting": "等待您处理",
+    "notFound": "我无法指出确切的位置，所以写在这里。",
+    "changed": "我给您看过之后，内容有变。什么都没有发送。",
+    "working": "正在处理",
+    "checking": "无法连接 ScaleX。正在确认是否已完成。",
+    "cantPress": "需要由有权批准的人来按。",
+    "incomplete": "还缺少一些内容，所以暂时无法发出。",
+    "signIn": "请先登录",
+    "part": {
+      "to": "收件方",
+      "where": "位置",
+      "when": "时间",
+      "subject": "主题",
+      "text": "正文",
+      "amount": "金额"
+    },
+    "amount": {
+      "none": "此订单没有价格",
+      "unpriced": "{count, plural, other {# 行没有价格}}"
+    },
+    "rest": "{count, plural, other {之后还有 # 项}}"
   }
 }

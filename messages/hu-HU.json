@@ -1336,10 +1336,6 @@
     "failed": "A tényei nem töltődtek be. Semmi sem veszett el, próbálja újra egy pillanat múlva.",
     "retry": "Újrapróbálás",
     "reading": "A profil olvasása…",
-    "export": {
-      "current": "Pénzügyi tények, CSV",
-      "history": "Korábbi számok, CSV"
-    },
     "counts": {
       "observed": "{count, plural, one {<b>#</b> megfigyelt} other {<b>#</b> megfigyelt}}",
       "derived": "{count, plural, one {<b>#</b> számított} other {<b>#</b> számított}}",
@@ -1482,8 +1478,8 @@
         "heading": "Minden tény",
         "chart": "Diagramok megnyitása",
         "back": "Vissza a tényekhez",
-        "download": "Pénzügyi tények exportálása",
-        "earlier": "Korábbi számok exportálása"
+        "download": "Pénzügyi adatok",
+        "earlier": "Korábbi adatok"
       },
       "search": "Keresés a tények között",
       "showEarlier": "Korábbi értékek mutatása",
@@ -1523,7 +1519,6 @@
     "fill": {
       "heading": "Még hiányzó adatok",
       "lede": "Töltse ki, amit tud. Minden más változatlan marad.",
-      "unnamed": "Név nélküli sor",
       "lookingUp": "{name}: a weboldalát, az árait, a szállítást, a nyitvatartást, az erősségeit és a gyengeségeit a ScaleX keresi ki. Itt nincs mit kitölteni.",
       "choose": "Válasszon…",
       "yes": "Igen",
@@ -1609,7 +1604,27 @@
       "connect": "Összekapcsolás",
       "connectNamed": "Összekapcsolás: {name}"
     },
-    "testPlan": "Terv kipróbálása"
+    "testPlan": "Terv kipróbálása",
+    "noName": {
+      "kind": {
+        "offer": "Még meg nem nevezett termék vagy szolgáltatás",
+        "supplier": "Még meg nem nevezett beszállító",
+        "competitor": "Még meg nem nevezett versenytárs",
+        "channel": "Még meg nem nevezett értékesítési csatorna",
+        "cost_fixed": "Még meg nem nevezett rendszeres költség",
+        "cost_variable": "Még meg nem nevezett, eladásonként fizetett költség",
+        "cost_item": "Még meg nem nevezett költség",
+        "staff_role": "Még meg nem nevezett munkatárs vagy szerepkör",
+        "customer_segment": "Még meg nem nevezett ügyféltípus",
+        "goal": "Még le nem írt cél"
+      },
+      "blank": "Még semmi sincs feljegyezve róla",
+      "place": "a listája {n}. sora, összesen {of}",
+      "fact": "{label}: {value}",
+      "nameIt": "Nevezze el",
+      "remove": "Levétel a listáról",
+      "first": "Először ezt töltse ki: „{field}”. A sor utána már a nevén jelenik meg."
+    }
   },
   "watch": {
     "meta": {
@@ -1672,7 +1687,7 @@
     },
     "modules": {
       "label": "Modulok",
-      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} lex_acts {Lex a szavamra cselekszik} other {{module}}}",
+      "name": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} lex_acts {Lex a szavamra cselekszik} lex_shows {Mutassa meg, mielőtt bármi kimegy} other {{module}}}",
       "analytics": "elemzés, mindig bekapcsolva",
       "rolesNotPeople": "{module, select, team {csapat} other {{module}}}: szerepkörök, nem személyek",
       "teamLink": "A csapat képernyőjének megnyitása"
@@ -2251,7 +2266,6 @@
         "forecasts": "beigazolódott előrejelzés"
       },
       "of": "{a}/{b}",
-      "export": "CSV letöltése",
       "tab": {
         "everything": "Minden",
         "decisions": "Döntések",
@@ -7051,8 +7065,6 @@
       "sendingNow": "Küldés…",
       "markByHand": "Megjelölés kézzel elküldöttként",
       "markingByHand": "Mentés…",
-      "download": "Letöltés",
-      "downloadPdf": "PDF letöltése",
       "print": "Megnyitás nyomtatáshoz",
       "result": {
         "sent": "Elküldve a beszállítónak.",
@@ -7242,7 +7254,51 @@
         "cancelNone": "Nincs olyan beszállítónak elküldött rendelés, amelyet lemondhatnék.",
         "cancelThenOrder": "Az e-mail jelzi a beszállítónak, hogy új rendelés következik. Kérje, és elküldöm az újat."
       },
-      "pages": "A vállalkozás neve, települése és weboldala alapján keresem az oldalaikat. Az Ön igenje előtt egyiket sem mentem el."
+      "pages": "A vállalkozás neve, települése és weboldala alapján keresem az oldalaikat. Az Ön igenje előtt egyiket sem mentem el.",
+      "shown": {
+        "wait": "{count, plural, one {Megírtam, és semmi sem ment ki. Az Ön gombnyomására vár.} other {# darabot írtam meg, és semmi sem ment ki. Mindegyik az Ön gombnyomására vár.}}",
+        "reviewOnScreen": "Ezt a választ tenném közzé. Még semmi sem került ki. Innen teheti közzé: {screen}.",
+        "signIn": "Előbb szükség van a bejelentkezésre, hogy az Ön neve szerepeljen mellette.",
+        "noUndo": "Ezt innen nem lehet visszavonni.",
+        "ownLink": "[mindenkinek a saját leiratkozási linkje]",
+        "to": {
+          "people": "{count, plural, one {# személy ({group})} other {# személy ({group})}}"
+        },
+        "where": {
+          "assistant": "A válaszok, amelyeket az asszisztens az ügyfeleknek ad",
+          "email": "E-mail az ügyfeleinek",
+          "shop": "Az Ön boltja"
+        },
+        "line": {
+          "followUp": "Utánkövető e-mail neki: {who}",
+          "campaign": "{count, plural, one {E-mail # személynek ({group})} other {E-mail # személynek ({group})}}",
+          "review": "Az Ön válasza a Google-on neki: {who}",
+          "post": "Az Ön bejegyzése: {title}",
+          "site": "Szövegmódosítás a weboldalán",
+          "order": "Megrendelés ({number}): {supplier}",
+          "cancel": "Megrendelés ({number}) lemondása nála: {supplier}",
+          "payment": "Kifizetés, amelyet a saját bankjából indít: {payee}",
+          "promote": "{capability}, mostani szint: {station}"
+        },
+        "said": {
+          "posted": "Kikerült.",
+          "published": "Közzétéve. Az asszisztens mostantól adhatja ezt a választ.",
+          "changed": "Módosítva.",
+          "paymentReady": "Elkészült. A banki fájl a Kifizetések oldalon van, onnan a saját bankjában küldheti el.",
+          "approvedEmail": "A tervre igent mondott. Maga az e-mail még a saját igenjére vár.",
+          "approvedOwner": "Az igenjét rögzítettem. A végrehajtás az Ön dolga marad.",
+          "approvedAt": "Igent mondott rá. Ekkor megy ki: {when}.",
+          "approvedNext": "Igent mondott rá, hamarosan kimegy.",
+          "realWritesOff": "Igent mondott rá. A ScaleX-en kívüli módosítások most ki vannak kapcsolva, ezért nem ment ki.",
+          "running": "Most hajtom végre.",
+          "undone": "Visszaállt a korábbi állapot.",
+          "declined": "Erre nemet mondott, így semmi sem ment ki.",
+          "closed": "Ez lezárult, és semmi sem ment ki.",
+          "unknown": "Nem tudom megállapítani, hogy ez végbement-e. Nézze meg az oldalon, mielőtt újra kérné.",
+          "moved": "Ez megváltozott, mióta megmutattam, ezért semmi sem ment ki. Most így áll.",
+          "cantRead": "Ezt most nem tudom teljes egészében megmutatni, ezért semmi sem ment ki."
+        }
+      }
     }
   },
   "mode": {
@@ -10013,29 +10069,96 @@
     }
   },
   "exports": {
+    "total": "Összesen",
     "money": {
-      "field": "mező",
-      "label": "címke",
-      "amount": "összeg",
-      "currency": "pénznem",
-      "status": "állapot",
-      "source": "forrás",
-      "source_detail": "forrás részletei",
-      "confidence": "megbízhatóság",
-      "observed_at": "megfigyelés ideje",
-      "recorded_at": "rögzítés ideje",
-      "derived_from": "származtatás alapja",
-      "formula": "képlet",
-      "superseded_at": "felváltás ideje"
+      "title": "Pénzügyi adatok",
+      "earlierTitle": "Korábbi pénzügyi adatok",
+      "figure": "Adat",
+      "amount": "Összeg",
+      "from": "Honnan származik",
+      "since": "Mikortól érvényes",
+      "until": "Meddig volt érvényes",
+      "how": "Hogyan jött ki",
+      "uses": "Ezekből: {list}",
+      "names": {
+        "presence_open_hour_cost": "egy nyitvatartási óra költsége",
+        "offers_physical_inventory_storage_cost_monthly": "havi tárolási költség",
+        "offers_physical_inventory_dead_stock_value": "az eladhatatlan készlet értéke",
+        "revenue_monthly_revenue": "havi árbevétel",
+        "costs_debt": "visszafizetendő hitelek",
+        "costs_cash_available": "rendelkezésre álló készpénz",
+        "costs_cash_buffer": "a bankszámlán mindig megtartandó összeg",
+        "costs_gross_margin": "bruttó árrés",
+        "marketing_monthly_ad_spend": "havi hirdetési költség",
+        "marketing_monthly_ad_ceiling": "a hirdetésekre havonta legfeljebb elkölthető összeg",
+        "marketing_cost_per_purchase": "egy hirdetésből származó eladás költsége",
+        "price": "ár",
+        "cost_to_deliver": "egy darab önköltsége",
+        "margin_amount_stated": "egy eladás nyeresége",
+        "purchase_price": "szokásos beszerzési ár",
+        "revenue_monthly": "havi árbevétel",
+        "cost_monthly": "havi költség",
+        "amount": "összeg",
+        "average_spend": "átlagos költés"
+      }
     },
     "history": {
-      "when": "időpont",
-      "kind": "típus",
-      "entry": "bejegyzés",
-      "reference": "hivatkozás",
-      "detail": "részletek",
-      "by": "végrehajtó",
-      "note": "megjegyzés"
+      "when": "Mikor",
+      "what": "Mi történt",
+      "about": "Miről szólt",
+      "detail": "Részletek",
+      "by": "Ki",
+      "reference": "Hivatkozás",
+      "runs": "ekkor fut le: {day}"
+    },
+    "stock": {
+      "title": "Készletlista",
+      "counted": "Számlálás napja",
+      "source": "Forrás",
+      "delivery": "Szállítási idő napokban",
+      "deliveryNone": "Még nincs megadva",
+      "statedCost": "Egyes összegek az Ön által megadott költséggel számolnak, nem a webshopból olvasottal."
+    },
+    "cash": {
+      "title": "Pénzáramlás hétről hétre",
+      "slowGood": "A „gyenge” a saját eladásainak alsó, az „erős” a felső széle.",
+      "week": "Hét kezdete",
+      "inSlow": "Bejön, gyenge",
+      "inGood": "Bejön, erős",
+      "outSlow": "Kimegy, gyenge",
+      "outGood": "Kimegy, erős",
+      "leftSlow": "Marad a végén, gyenge",
+      "leftGood": "Marad a végén, erős",
+      "bills": "Számlák ezekben a hetekben",
+      "day": "Nap",
+      "bill": "Számla",
+      "built": "Mire épül",
+      "what": "Mi",
+      "figure": "Adat",
+      "start": "A bankszámlán",
+      "startOn": "Az egyenleg napja",
+      "keep": "Amennyit meg szeretne tartani"
+    },
+    "statement": {
+      "what": "Mi",
+      "figure": "Adat",
+      "undone": "Visszavont változtatások",
+      "queued": "Az Ön igenjére vagy nemjére vár",
+      "problem": "Probléma",
+      "low": "Alsó érték, havonta",
+      "high": "Felső érték, havonta",
+      "status": "Hol tart",
+      "sure": "Mennyire biztos a szám"
+    },
+    "order": {
+      "email": "A beszállító e-mail-címe",
+      "deliverTo": "Szállítási cím",
+      "prepared": "Készült",
+      "status": "Hol tart",
+      "note": "Megjegyzés",
+      "total": "Várható végösszeg",
+      "unpriced": "Megerősítendő ár",
+      "lines": "{count, plural, one {# sor} other {# sor}}"
     }
   },
   "shared": {
@@ -10213,7 +10336,7 @@
       "quietStretch": "egy csendes időszak (tavaly ugyanezen {count, plural, one {# hét} other {# hét}} alatt az érték a szokásos hetéhez képest {spread} volt)",
       "outrun": "az óvatos végen hetente nagyjából {amount} összeggel több megy ki, mint amennyi bejön",
       "startClose": "a vonalhoz közeli kiindulás: a mai pénzkészlete {amount}",
-      "unnamedCost": "Egy költség",
+      "unnamedCost": "Még meg nem nevezett költség",
       "sentence": "{when, select, now {Ezen a héten} other {Azon a héten, amelynek első napja {day},}} szűkös lehet a pénz: az óvatos végen az egyenleg nagyjából {low}, {line, select, buffer {a megtartani kívánt {buffer} alatt} other {nulla alatt, vagyis a számla mínuszba kerül}}{both, select, yes {; még a bizakodó végen is csak nagyjából {high}} other {}}. Miért: {reasons}."
     },
     "scenario": {
@@ -10792,7 +10915,7 @@
       "estimated": "az Ön becslése",
       "derived": "a többi számából kiszámítva",
       "told": "ahogy Ön elmondta",
-      "unnamed": "Névtelen",
+      "unnamed": "Még meg nem nevezett termék",
       "perOrderCost": "Egy rendelésenkénti költség",
       "bookingsExport": "a foglalási exportfájlja",
       "capacitySource": "az Ön által megadott heti {perWeek} időpont × {weeks} hét, levonva a teljesített {taken} időpontot ({from} - {to})",
@@ -11180,7 +11303,7 @@
       "noPrice": "nem adta meg az árát",
       "currencies": "az ő áruk pénzneme {theirs}, az Öné {yours}; nincs átváltva"
     },
-    "unnamed": "Névtelen versenytárs",
+    "unnamed": "Még meg nem nevezett versenytárs",
     "reason": {
       "notAddress": "ez nem olyan webcím, amelyet be tudok olvasni",
       "login": "bejelentkezést kér, én pedig soha nem olvasok bejelentkezés mögötti oldalakat",
@@ -11378,7 +11501,7 @@
     "failed": "Ez nem sikerült."
   },
   "teamWords": {
-    "untitledRole": "Cím nélküli szerepkör",
+    "untitledRole": "Még meg nem nevezett szerepkör",
     "source": {
       "square": "Square-foglalások",
       "export": "az Ön foglalási exportja"
@@ -12532,8 +12655,6 @@
       "supplier": "Beszállító",
       "cost": "Fix költség",
       "order": "A megrendelés száma",
-      "unnamedSupplier": "Egy név nélküli beszállító",
-      "unnamedCost": "Egy név nélküli költség",
       "payee": "Kedvezményezett",
       "payeeOptional": "Kedvezményezett (üresen: a beszállító neve)",
       "iban": "IBAN",
@@ -12610,7 +12731,6 @@
         "what": "Tétel",
         "amount": "Összeg",
         "prepare": "Előkészítés",
-        "unnamed": "Egy költség a listájáról",
         "quarterly": "Negyedévente"
       }
     }
@@ -16247,5 +16367,51 @@
       }
     },
     "more": "{count, plural, one {Még #} other {Még #}}"
+  },
+  "download": {
+    "label": "Letöltés",
+    "excel": "Letöltés Excelben",
+    "pdf": "Letöltés PDF-ben"
+  },
+  "lexShow": {
+    "aria": "Amit Lex tenni készül",
+    "press": {
+      "change": "Módosítás elvégzése",
+      "stop": "Minden leállítása",
+      "send": "Küldés",
+      "post": "Közzététel",
+      "order": "Megrendelés",
+      "publish": "Közzététel",
+      "prepare": "Előkészítés"
+    },
+    "notNow": "Most nem",
+    "showMe": "Mutassa meg",
+    "undo": "Visszavonás",
+    "close": "Bezárás",
+    "open": "A beszélgetés megnyitása",
+    "now": "Most",
+    "new": "Új",
+    "exact": "Pontosan ez megy ki",
+    "waiting": "Önre vár",
+    "notFound": "A pontos helyet nem tudtam megmutatni, ezért itt írom le.",
+    "changed": "Ez megváltozott, mióta megmutattam. Semmi sem ment ki.",
+    "working": "Dolgozom rajta",
+    "checking": "Nem értem el a ScaleX-et. Ellenőrzöm, hogy végbement-e.",
+    "cantPress": "Ezt olyasvalakinek kell megnyomnia, aki jóváhagyhatja.",
+    "incomplete": "Valami még hiányzik, ezért ez most nem mehet ki.",
+    "signIn": "Bejelentkezés a folytatáshoz",
+    "part": {
+      "to": "Címzett",
+      "where": "Hol",
+      "when": "Mikor",
+      "subject": "Tárgy",
+      "text": "Szöveg",
+      "amount": "Összeg"
+    },
+    "amount": {
+      "none": "Ezen a megrendelésen nincs ár",
+      "unpriced": "{count, plural, one {# tételnek nincs ára} other {# tételnek nincs ára}}"
+    },
+    "rest": "{count, plural, one {Ezután még #} other {Ezután még #}}"
   }
 }

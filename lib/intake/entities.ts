@@ -42,6 +42,9 @@ import {
   valueSaysUnknown,
 } from "./basis";
 import { fillRowName } from "./fill-fields";
+import { unnamedLine, unnamedRow } from "./unnamed-row";
+import type { AppLocale } from "../i18n/locales";
+import { trFor } from "../i18n/server-tr";
 import { ownWordsIn } from "../core/enum-value";
 import { takesOwnWords } from "./closed-lists";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
@@ -280,6 +283,8 @@ export async function writeEntityRows(args: {
   keep?: readonly string[];
   /** Where the rows were read from, for recon's confirmed rows (specs/recon-v1.md R1). */
   note?: string | null;
+  /** The language the fields left out are named in; English without one. */
+  locale?: AppLocale;
   /**
    * Products read from the business's site and ticked (TASKS-TEDI 50): written
    * once every typed row is known to be good, ahead of them, with their own
@@ -382,6 +387,8 @@ export async function writeEntityRows(args: {
     }
   }
 
+  // The rows read from the site stand ahead of the typed ones.
+  const readRows = entityIds.length;
   for (const { row, values, estimated, gaps } of prepared) {
     const kindWire = typeof row.kind === "string" ? row.kind : null;
     const entityId = await createSpineRow(
@@ -434,7 +441,22 @@ export async function writeEntityRows(args: {
       }
     }
     const held = new Map(values);
-    const name = fillRowName(args.fields, (key) => held.get(key));
+    const name =
+      fillRowName(args.fields, (key) => held.get(key)) ??
+      unnamedLine(
+        unnamedRow({
+          prefix,
+          writesTo: args.question.writes_to,
+          fields: args.fields,
+          valueOf: (key) => held.get(key),
+          n: (args.keep?.length ?? 0) + entityIds.length,
+          of: (args.keep?.length ?? 0) + readRows + prepared.length,
+          blank: held.size === 0,
+          removable: false,
+          tr: trFor(args.locale ?? "en", "factsheet.noName"),
+          locale: args.locale ?? "en",
+        }),
+      );
     for (const [key, gap] of gaps) {
       const id = `${prefix}.${entityId}.${key}`;
       await writeField(
@@ -480,8 +502,8 @@ export async function writeEntityRows(args: {
 }
 
 /** One field of a saved row, asked on its own: "Mug · What does one cost you?" */
-export const rowFieldPrompt = (name: string | null, field: Pick<EntityField, "prompt">): string =>
-  name === null ? field.prompt : `${name} · ${field.prompt}`;
+export const rowFieldPrompt = (name: string, field: Pick<EntityField, "prompt">): string =>
+  `${name} · ${field.prompt}`;
 
 /** "4 products · 3 with costs" — the collapsed chip line (P0-70). */
 export function entityChipDisplay(result: EntityWriteResult): string {
